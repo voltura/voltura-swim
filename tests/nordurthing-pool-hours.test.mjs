@@ -4,25 +4,17 @@ import { parseNordurthingPool, nordurthingVenuesForRefresh } from "../scripts/no
 
 const source = { url: "https://www.nordurthing.is/is/thjonusta/ithrottir-og-tomstundir/ithrottamannvirki/sundlaug-husavikur", checkedAt: "2026-12-08T10:00:00Z" };
 
-// Captured page text, 2026-12-08.
+// Captured page HTML shapes, 2026-12-09 (live raw HTML: Húsavík is
+// one <p> under "Opnunartími 2026:"; Raufarhöfn is one line on the
+// institutions page, open days only).
 const husavik = `<main>
 <h2>Sundlaug Húsavíkur</h2>
-<ul>
-<li>Mánudaga - fimmtudaga 07:15 - 20:15</li>
-<li>Föstudaga 07:15 - 17:45</li>
-<li>Laugardaga - sunnudaga 10:00 - 16:15</li>
-</ul>
+<p><strong>Opnunartími 2026:</strong><br>Mán – Fim: 07:15-20:15<br>Föstudagur: 07:15 – 17:45<br>Lau-Sun: 10:00 – 16:15</p>
 </main>`;
 
 const raufarhofn = `<main>
-<h2>Sundlaug Raufarhafnar</h2>
-<ul>
-<li>Mánudaga, miðvikudaga og föstudaga 17:00 - 19:00</li>
-<li>Þriðjudaga Lokað</li>
-<li>Fimmtudaga Lokað</li>
-<li>Laugardaga 14:00 - 16:30</li>
-<li>Sunnudaga Lokað</li>
-</ul>
+<h2>Opnunartímar stofnana</h2>
+<p>Sundlaug Raufarhafnar<br>Mánudaga, miðvikudaga og föstudaga: 17:00-19:00<br>Laugardaga: 14:00-16:30</p>
 </main>`;
 
 const I = (start, end) => [{ start, end }];
@@ -39,7 +31,7 @@ test("Norðurþing: Raufarhöfn Mon/Wed/Fri evenings + Saturday", () => {
 });
 
 test("Norðurþing: throws on the stale summer weekend close", () => {
-  const stale = husavik.replace("Laugardaga - sunnudaga 10:00 - 16:15", "Laugardaga - sunnudaga 10:00 - 17:00");
+  const stale = husavik.replace("Lau-Sun: 10:00 – 16:15", "Lau-Sun: 10:00 – 17:00");
   assert.throws(() => parseNordurthingPool(stale, source, "husavik"), /Missing captured/);
   assert.throws(() => parseNordurthingPool(husavik, source, "lundur"), /Unknown/);
 });

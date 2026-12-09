@@ -17,11 +17,12 @@
 // variants (Fri to 19:00/21:00, Mon 14:00) — stale. sundlaugar.is lists
 // summer-only Mon/Wed/Sat — stale/incomplete. Christmas 2026 unpublished.
 //
-// Validation status: asserted-lines pattern (see shared module) — the
-// exact captured schedule lines must all be present verbatim in the
-// fetched page text, else the parse throws. Heading levels / exact table
-// markup NOT verified — validate against raw HTML on the Lenovo before
-// wiring. Not wired into scripts/prepare-nordic-catalogue.mjs. No merge.
+// Validation status: validated against the live page's raw HTML
+// 2026-12-09. The hours are <li> lines under "Opnunartími
+// íþróttamannvirkja", nominative-plural day names with a colon
+// ("Mánudagar: 14:00–21:00"). The basketball game-day 17:00–19:00
+// note is a special exception, not regular hours, and is not parsed.
+// Not wired into scripts/prepare-nordic-catalogue.mjs. No merge.
 
 import { load } from "cheerio";
 import {
@@ -41,13 +42,13 @@ export const grindavikPools = {
 export const isGrindavikPool = slug => Object.hasOwn(grindavikPools, slug);
 
 const WINTER_LINES = [
-  "Mánudaga 14:00 - 21:00",
-  "Þriðjudaga 08:00 - 18:00",
-  "Miðvikudaga 08:00 - 21:00",
-  "Fimmtudaga 08:00 - 18:00",
-  "Föstudaga 08:00 - 18:00",
-  "Laugardaga 12:00 - 17:00",
-  "Sunnudaga Lokað",
+  "Mánudagar: 14:00–21:00",
+  "Þriðjudagar: 08:00–18:00",
+  "Miðvikudagar: 08:00–21:00",
+  "Fimmtudagar: 08:00–18:00",
+  "Föstudagar: 08:00–18:00",
+  "Laugardagar: 12:00–17:00",
+  "Sunnudagar: Lokað",
 ];
 
 export function parseGrindavikPool(html, source, slug) {

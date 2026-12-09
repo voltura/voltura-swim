@@ -18,17 +18,19 @@
 // Prices: adult single 1,300 kr, 10-visit 5,850 kr, annual 44,500 kr.
 // Summer hours unknown for both pools; Christmas 2026 unpublished.
 //
-// Validation status: asserted-lines pattern (see shared module) — the
-// exact captured schedule lines must all be present verbatim in the
-// fetched page text, else the parse throws. Heading levels / exact table
-// markup NOT verified — validate against raw HTML on the Lenovo before
-// wiring. Not wired into scripts/prepare-nordic-catalogue.mjs. No merge.
+// Validation status: validated against the live page's raw HTML
+// 2026-12-09. Each pool's hours are one combined line: Lágafellslaug
+// carries the desk note in parentheses ("afgreiðslan er opin til kl.
+// 22:30" — the desk, not the pool), Varmárlaug carries a "Vetraropnun"
+// prefix. Both are stripped before parsing with parseDayValuePairs.
+// The page writes soft hyphens in places (handled by normalized()).
+// Not wired into scripts/prepare-nordic-catalogue.mjs. No merge.
 
 import { load } from "cheerio";
 import {
-  assertCapturedLines, checkEdition, CHRISTMAS_DATES, EDITION_END,
-  EDITION_START, pageLines, regularHours, unconfirmedExceptions,
-  weekFromLines,
+  checkEdition, CHRISTMAS_DATES, EDITION_END,
+  EDITION_START, pageLines, parseDayValuePairs, regularHours,
+  unconfirmedExceptions, weekFromPairs,
 } from "./iceland-pool-hours-shared.mjs";
 
 export const mosfellsbaerHoursUrl = "https://mos.is/mannlif/ithrottir-og-utivist/sundlaugar/";
@@ -42,16 +44,10 @@ export const mosfellsbaerPools = {
 
 export const isMosfellsbaerPool = slug => Object.hasOwn(mosfellsbaerPools, slug);
 
+// Live pageLines lines, verbatim from the raw HTML 2026-12-09.
 const WINTER_LINES = {
-  lagafellslaug: [
-    "Mánudaga - föstudaga 06:30 - 22:00",
-    "Laugardaga - sunnudaga 08:00 - 21:00",
-  ],
-  varmarlaug: [
-    "Mánudaga - föstudaga 06:30 - 08:00 og 15:00 - 21:30",
-    "Laugardaga 08:00 - 17:00",
-    "Sunnudaga 08:00 - 16:00",
-  ],
+  lagafellslaug: "Mán. – fös. kl. 6:30 – 22:00 (afgreiðslan er opin til kl. 22:30) Lau. – sun. kl. 08:00 – 21:00",
+  varmarlaug: "Vetraropnun Mán. – fös. kl. 06:30 – 08:00 og 15:00 – 21:30 Lau. kl. 08:00 – 17:00 Sun. kl. 08:00 – 16:00",
 };
 
 export function parseMosfellsbaerPool(html, source, slug) {
@@ -59,9 +55,18 @@ export function parseMosfellsbaerPool(html, source, slug) {
   if (!isMosfellsbaerPool(slug)) throw new Error("Unknown Mosfellsbær pool: " + slug);
   const $ = load(html);
   const lines = pageLines($);
-  assertCapturedLines(lines, WINTER_LINES[slug]);
+  if (!lines.includes(WINTER_LINES[slug])) {
+    throw new Error("Missing captured Mosfellsbær winter line: " + WINTER_LINES[slug]);
+  }
+  let rest = WINTER_LINES[slug];
+  if (slug === "lagafellslaug") {
+    // Drop the desk-hours parenthetical (the desk is not the pool).
+    rest = rest.replace(/ \([^)]*\)/u, "");
+  } else {
+    rest = rest.replace(/^Vetraropnun /u, "");
+  }
   return {
-    hours: [regularHours("Vetraropnun", "swim", weekFromLines(WINTER_LINES[slug]), EDITION_START, EDITION_END, source)],
+    hours: [regularHours("Vetraropnun", "swim", weekFromPairs(parseDayValuePairs(rest)), EDITION_START, EDITION_END, source)],
     exceptions: unconfirmedExceptions(CHRISTMAS_DATES),
   };
 }

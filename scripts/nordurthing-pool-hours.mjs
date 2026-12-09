@@ -26,17 +26,19 @@
 // Raufarhöfn (institutions page): Mon/Wed/Fri 17:00–19:00,
 // Sat 14:00–16:30, other days closed. Christmas 2026 unpublished.
 //
-// Validation status: asserted-lines pattern (see shared module) — the
-// exact captured schedule lines must all be present verbatim in the
-// fetched page text, else the parse throws. Heading levels / exact table
-// markup NOT verified — validate against raw HTML on the Lenovo before
-// wiring. Not wired into scripts/prepare-nordic-catalogue.mjs. No merge.
+// Validation status: validated against the live pages' raw HTML
+// 2026-12-09. Húsavík's hours are one combined line under "Opnunartími
+// 2026:" on its own page. Raufarhöfn's hours are one combined line on
+// the institutions page ("Sundlaug Raufarhafnar ..."), which lists
+// open days only — Tue/Thu/Sun are closed by omission (see below).
+// Both are parsed with parseDayValuePairs. Not wired into
+// scripts/prepare-nordic-catalogue.mjs. No merge.
 
 import { load } from "cheerio";
 import {
-  assertCapturedLines, checkEdition, CHRISTMAS_DATES, EDITION_END,
-  EDITION_START, pageLines, regularHours, unconfirmedExceptions,
-  weekFromLines,
+  checkEdition, CHRISTMAS_DATES, EDITION_END,
+  EDITION_START, pageLines, parseDayValuePairs, regularHours,
+  unconfirmedExceptions, weekFromPairs,
 } from "./iceland-pool-hours-shared.mjs";
 
 export const nordurthingHoursUrls = {
@@ -53,29 +55,34 @@ export const nordurthingPools = {
 
 export const isNordurthingPool = slug => Object.hasOwn(nordurthingPools, slug);
 
+// Live pageLines lines, verbatim from the raw HTML 2026-12-09.
 const WINTER_LINES = {
-  husavik: [
-    "Mánudaga - fimmtudaga 07:15 - 20:15",
-    "Föstudaga 07:15 - 17:45",
-    "Laugardaga - sunnudaga 10:00 - 16:15",
-  ],
-  raufarhofn: [
-    "Mánudaga, miðvikudaga og föstudaga 17:00 - 19:00",
-    "Þriðjudaga Lokað",
-    "Fimmtudaga Lokað",
-    "Laugardaga 14:00 - 16:30",
-    "Sunnudaga Lokað",
-  ],
+  husavik: "Opnunartími 2026: Mán – Fim: 07:15-20:15 Föstudagur: 07:15 – 17:45 Lau-Sun: 10:00 – 16:15",
+  raufarhofn: "Sundlaug Raufarhafnar Mánudaga, miðvikudaga og föstudaga: 17:00-19:00 Laugardaga: 14:00-16:30",
 };
+const WINTER_PREFIXES = {
+  husavik: "Opnunartími 2026: ",
+  raufarhofn: "Sundlaug Raufarhafnar ",
+};
+// Days the Raufarhöfn line leaves unlisted: the institutions page
+// lists open days only, so an unlisted day is closed. Only filled in
+// when absent — if the operator ever opens one, its hours parse.
+const RAUFARHOFN_CLOSED = [1, 3, 6];
 
 export function parseNordurthingPool(html, source, slug) {
   checkEdition(source);
   if (!isNordurthingPool(slug)) throw new Error("Unknown Norðurþing pool: " + slug);
   const $ = load(html);
   const lines = pageLines($);
-  assertCapturedLines(lines, WINTER_LINES[slug]);
+  if (!lines.includes(WINTER_LINES[slug])) {
+    throw new Error("Missing captured Norðurþing winter line: " + WINTER_LINES[slug]);
+  }
+  const pairs = parseDayValuePairs(WINTER_LINES[slug].slice(WINTER_PREFIXES[slug].length));
+  if (slug === "raufarhofn") {
+    for (const index of RAUFARHOFN_CLOSED) if (!pairs.has(index)) pairs.set(index, []);
+  }
   return {
-    hours: [regularHours("Vetraropnun", "swim", weekFromLines(WINTER_LINES[slug]), EDITION_START, EDITION_END, source)],
+    hours: [regularHours("Vetraropnun", "swim", weekFromPairs(pairs), EDITION_START, EDITION_END, source)],
     exceptions: unconfirmedExceptions(CHRISTMAS_DATES),
   };
 }

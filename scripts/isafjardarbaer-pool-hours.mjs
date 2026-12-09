@@ -3,25 +3,34 @@
 //   Sundlaugin á Flateyri, Sundlaugin á Suðureyri, Sundhöll Ísafjarðar,
 //   Sundlaugin á Þingeyri.
 //
-// Page shape (fresh crawl 2026-12-08 22:01 UTC): each pool has an
-// "Opnunartímar" subsection with three blocks, in either order:
+// Page shape (raw HTML fetched 2026-12-09, curl): each pool lives in a
+// div.item; its h3 pool heading and the h3 "Opnunartímar" are nested in
+// div.intro inside div.description > div.content > div.item, and the
+// three hour blocks are <p>s (with <br>-separated lines) that are
+// SIBLINGS of the "Opnunartímar" h3 — not siblings of the pool heading,
+// which is why a flat sibling walk misses them. Blocks, in either
+// order:
 //   "**Sumaropnun, frá 2. júní:**" + weekday pairs
 //   "**Vetraropnun, frá 23. ágúst:**" + weekday pairs (Þingeyri: 1. sep.)
-//   "**Jólaopnun <start>. desember -<end>. janúar**" + dated rows
+//   "**Jólaopnun <start>. desember -<end>. janúar**" + one dated row per
+//     line (the earlier "several comma-separated rows on one line" claim
+//     was a rendered-text misread; the raw HTML has one row per line)
 // The winter heading and its first weekday pair may share one line
 // (Þingeyri). The summer/winter pairs may be one comma-separated line
-// (Flateyri, Suðureyri) or one line per day (Sundhöll).
-// Summer is asserted parseable only (outside the edition window).
+// (Flateyri, Suðureyri — in the OLD fixture shape) or one line per day
+// (raw HTML: one <br> line per day). Summer is asserted parseable only
+// (outside the edition window).
 //
 // Christmas rows look like:
 //   "Þriðjudagur 22.des 13 - 20" / "Fimmtudagur 24.des 09 - 12 ( frítt í sund )"
 //   "Föstudagur 25.des LOKAÐ" / "Mánudagur 21.des 8-11 og 17-21"
-// One line may carry several comma-separated rows (Sundhöll 25-31 Dec).
-// The heading gives the block range (e.g. "Jólaopnun 22. desember
-// -1. janúar"); the parser requires EVERY consecutive date in that range
-// to appear exactly once, and the named weekday to match the real weekday
-// of the date. "( frítt í sund )" means free entry on 24 Dec for all four
-// pools — accepted and dropped (the exception shape has no notes field).
+// One line may still carry several comma-separated rows (tolerated);
+// the raw HTML has one row per line. The heading gives the block range
+// (e.g. "Jólaopnun 22. desember -1. janúar"); the parser requires EVERY
+// consecutive date in that range to appear exactly once, and the named
+// weekday to match the real weekday of the date. "( frítt í sund )"
+// means free entry on 24 Dec for all four pools — accepted and dropped
+// (the exception shape has no notes field).
 // Block ranges: Flateyri 22 Dec-1 Jan (11 rows), Suðureyri 21 Dec-1 Jan
 // (12 rows), Sundhöll 21 Dec-1 Jan (12 rows), Þingeyri 20 Dec-2 Jan
 // (14 rows). All six CHRISTMAS_DATES are inside every block.
@@ -30,7 +39,8 @@
 //
 // Distractors inside the sections: the price table (before the pools),
 // the sauna gender-rotation lines after Sundhöll's Christmas block
-// ("Sánabað:" + Kvennaklefi/Karlaklefi weekday lists — not swim hours),
+// ("Sánabað:" + Kvennaklefi/Karlaklefi weekday lists — not swim hours,
+// followed by an inline <script> whose text leaks into elementLines),
 // and the "Breytingar á opnunartíma ..." Facebook line after each
 // Christmas block. The Christmas reader stops at the first non-row line
 // after rows have started, so those are never parsed as hours.
@@ -40,10 +50,10 @@
 // Weekday check: Iceland is UTC+0 year-round (no DST), so UTC noon on the
 // date is the same civil date in Atlantic/Reykjavik.
 //
-// Validation status: selectors from rendered text captured 2026-12-08.
-// Heading levels are NOT verified — validate against raw HTML on the
-// Lenovo before wiring. Not wired into scripts/prepare-nordic-catalogue.mjs.
-// No merge.
+// Validation status: raw-HTML validated 2026-12-09 (curl fetch; the
+// nested div.item shape was found then — the flat sibling-walk
+// assumption from rendered text was wrong). Not wired into
+// scripts/prepare-nordic-catalogue.mjs. No merge.
 
 import { load } from "cheerio";
 import {
@@ -76,27 +86,24 @@ function addDays(iso, days) {
   return date.toISOString().slice(0, 10);
 }
 
-// Elements of one pool's section: from its h3 heading until the next h3
-// that is also a pool heading. "Opnunartímar" is an h3 inside the section.
-function poolSectionElements($, headingText) {
+// Lines of the "Opnunartímar" subsection inside a pool's div.item:
+// the hours <p>s are siblings of the "Opnunartímar" h3 within the
+// item (the pool h3 itself is nested in the same item).
+function hoursLines($, headingText) {
   const headings = $("h3").toArray().filter(node => POOL_HEADING_RE.test(normalized($(node).text())));
   const anchor = headings.find(node => normalized($(node).text()) === normalized(headingText));
   if (!anchor) throw new Error("Missing Ísafjörður pool heading: " + headingText);
+  const item = $(anchor).closest("div.item");
+  if (!item.length) throw new Error("Missing Ísafjörður pool container: " + headingText);
+  const at = item.find("h3").toArray().find(node => normalized($(node).text()) === "Opnunartímar");
+  if (!at) throw new Error("Missing Ísafjörður Opnunartímar subsection");
   const out = [];
-  let node = $(anchor).next();
+  let node = $(at).next();
   while (node.length) {
-    if (node[0].tagName === "h3" && POOL_HEADING_RE.test(normalized($(node).text()))) break;
     out.push(node[0]);
     node = node.next();
   }
-  return out;
-}
-
-// Lines of the "Opnunartímar" subsection inside a pool's section.
-function hoursLines($, section) {
-  const at = section.findIndex(el => el.tagName === "h3" && normalized($(el).text()) === "Opnunartímar");
-  if (at < 0) throw new Error("Missing Ísafjörður Opnunartímar subsection");
-  return elementLines($, section.slice(at + 1));
+  return elementLines($, out);
 }
 
 // A marker line ("Vetraropnun, frá 23. ágúst: ..." / "Jólaopnun ...") may
@@ -204,7 +211,7 @@ export function parseIsafjardarbaerPool(html, source, slug) {
   if (!isIsafjardarbaerPool(slug)) throw new Error("Unknown Ísafjörður pool: " + slug);
   const { heading, winterFrom } = isafjardarbaerPools[slug];
   const $ = load(html);
-  const lines = hoursLines($, poolSectionElements($, heading));
+  const lines = hoursLines($, heading);
   const winterBlock = blockLines(lines, /^Vetraropnun,/iu, [/^Sumaropnun,/iu, /^Jólaopnun /iu]);
   const summerBlock = blockLines(lines, /^Sumaropnun,/iu, [/^Vetraropnun,/iu, /^Jólaopnun /iu]);
   const christmasBlock = blockLines(lines, /^Jólaopnun /iu, [/^Vetraropnun,/iu, /^Sumaropnun,/iu]);

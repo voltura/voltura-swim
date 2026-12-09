@@ -4,14 +4,15 @@ import { parseBolungarvikPool, bolungarvikVenuesForRefresh } from "../scripts/bo
 
 const source = { url: "https://www.bolungarvik.is/opnunartimar", checkedAt: "2026-12-08T10:00:00Z" };
 
-// Captured page text, 2026-12-08 (round-1 research; all three official
-// pages agree).
+// Captured page HTML shape, 2026-12-09 (live raw HTML: the pool hours
+// are one <p> inside the "Musteri vatns og vellíðunar" table cell,
+// weekday and weekend pairs on either side of a <br>).
 const page = `<main>
-<h2>Sundlaug Bolungarvíkur</h2>
-<ul>
-<li>Mánudaga - föstudaga 06:00 - 21:00</li>
-<li>Laugardaga - sunnudaga 10:00 - 18:00</li>
-</ul>
+<h1>Opnunartímar</h1>
+<table><tbody>
+<tr><td class="title">Musteri vatns og vellíðunar</td>
+<td class="openingText"><p>Virkir dagar 06:00-21:00<br>Helgar 10:00-18:00</p></td></tr>
+</tbody></table>
 </main>`;
 
 const I = (start, end) => [{ start, end }];
@@ -23,7 +24,7 @@ test("Bolungarvík: weekday close is 21:00 (official), not 22:00", () => {
 });
 
 test("Bolungarvík: throws on the tourism-mirror 22:00 close", () => {
-  const mirror = page.replace("06:00 - 21:00", "06:00 - 22:00");
+  const mirror = page.replace("06:00-21:00", "06:00-22:00");
   assert.throws(() => parseBolungarvikPool(mirror, source, "bolungarvik"), /Missing captured/);
 });
 

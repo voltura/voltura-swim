@@ -31,14 +31,15 @@
 // Fri 09:00–13:00, Sat 11:00–14:00, Sun closed) — stale.
 // Bylta, Bíldudalur has NO pool (sports hall, gym, hot tub, steam
 // bath) — excluded. Laugarneslaug (Barðaströnd) summer-only.
-// Christmas 2026 unpublished for both pools. Summer blocks are asserted
-// parseable only (guard) — summer is outside the edition window.
+// Christmas 2026 unpublished for both pools.
 //
-// Validation status: asserted-lines pattern (see shared module) — the
-// exact captured schedule lines must all be present verbatim in the
-// fetched page text, else the parse throws. Heading levels / exact table
-// markup NOT verified — validate against raw HTML on the Lenovo before
-// wiring. Not wired into scripts/prepare-nordic-catalogue.mjs. No merge.
+// Validation status: validated against the live pages' raw HTML
+// 2026-12-09. The winter lines are per-day <li> rows in the "Sundlaug"
+// opening-hours tooltip (the gym, "Þreksalur", has its own tooltip
+// and is not parsed). The summer hours live only in municipal news,
+// NOT on these pages, so there is no summer block to assert — the
+// earlier summer guard is removed. Not wired into
+// scripts/prepare-nordic-catalogue.mjs. No merge.
 
 import { load } from "cheerio";
 import {
@@ -83,36 +84,12 @@ const WINTER_LINES = {
   ],
 };
 
-// Summer guard only (see header). Tálknafjörður summer weekends are
-// 10:00–18:00 per the 12 Jun 2026 municipal news.
-const SUMMER_LINES = {
-  brattahlid: [
-    "Mánudagur 08:00 – 21:30",
-    "Þriðjudagur 08:00 – 21:30",
-    "Miðvikudagur 08:00 – 21:30",
-    "Fimmtudagur 08:00 – 21:30",
-    "Föstudagur 08:00 – 20:30",
-    "Laugardagur 10:00 – 18:00",
-    "Sunnudagur 10:00 – 18:00",
-  ],
-  talknafjordur: [
-    "Mánudagur 08:00 – 20:00",
-    "Þriðjudagur 08:00 – 20:00",
-    "Miðvikudagur 08:00 – 20:00",
-    "Fimmtudagur 08:00 – 20:00",
-    "Föstudagur 08:00 – 20:00",
-    "Laugardagur 10:00 – 18:00",
-    "Sunnudagur 10:00 – 18:00",
-  ],
-};
-
 export function parseVesturbyggdPool(html, source, slug) {
   checkEdition(source);
   if (!isVesturbyggdPool(slug)) throw new Error("Unknown Vesturbyggð pool: " + slug);
   const $ = load(html);
   const lines = pageLines($);
   assertCapturedLines(lines, WINTER_LINES[slug]);
-  assertCapturedLines(lines, SUMMER_LINES[slug]);
   return {
     hours: [regularHours("Vetraropnun", "swim", weekFromLines(WINTER_LINES[slug]), EDITION_START, EDITION_END, source)],
     exceptions: unconfirmedExceptions(CHRISTMAS_DATES),

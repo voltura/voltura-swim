@@ -9,17 +9,16 @@
 // hunabyggd.is pages — likely switchboard/outdated), imb@hunabyggd.is.
 // New infrared sauna (imb.is). Entry stops 30 min before close;
 // guests must leave max 15 min after close. Manager snorri@imb.is.
-// Holiday hours Apr–May 2026 (imb.is): Maundy Thu 10–17, Good Fri
-// closed, Sat 10–18, Easter Sun closed, Easter Mon 10–17; 1 May 10–17;
-// Ascension 10–17; Whit Sun closed, Whit Mon 10–17. Christmas 2026
-// not published — unknown. Summer block is asserted parseable only
-// (guard) — summer is outside the edition window.
+// Summer hours are NOT published on this page (the summer timetable
+// is an image, Stundatafla sundlaugar) — there is no summer block to
+// assert. The winter lines below are the only published hours.
 //
-// Validation status: asserted-lines pattern (see shared module) — the
-// exact captured schedule lines must all be present verbatim in the
-// fetched page text, else the parse throws. Heading levels / exact table
-// markup NOT verified — validate against raw HTML on the Lenovo before
-// wiring. Not wired into scripts/prepare-nordic-catalogue.mjs. No merge.
+// Validation status: validated against the live page's raw HTML
+// 2026-12-09 (see docs/gapfill-round5-iceland-2026-12-09.md for the
+// earlier rendered-text capture). The winter lines below are verbatim
+// from the raw HTML <p> elements. Operator site imb.is returned
+// HTTP 502 on 2026-12-09; the municipal page is the parse source.
+// Not wired into scripts/prepare-nordic-catalogue.mjs. No merge.
 
 import { load } from "cheerio";
 import {
@@ -39,15 +38,9 @@ export const blonduosPools = {
 export const isBlonduosPool = slug => Object.hasOwn(blonduosPools, slug);
 
 const WINTER_LINES = [
-  "Mánudaga - fimmtudaga 06:30 - 22:00",
-  "Föstudaga 06:30 - 20:00",
-  "Laugardaga - sunnudaga 10:00 - 17:00",
-];
-
-// Summer guard only (see header).
-const SUMMER_LINES = [
-  "Mánudaga - föstudaga 08:00 - 21:00",
-  "Laugardaga - sunnudaga 10:00 - 20:00",
+  "Mánudaga-fimmtudaga: kl. 6:30-22:00",
+  "Föstudaga: kl. 6:30-20:00",
+  "Laugardaga-sunnudaga: kl. 10:00-17:00",
 ];
 
 export function parseBlonduosPool(html, source, slug) {
@@ -56,7 +49,6 @@ export function parseBlonduosPool(html, source, slug) {
   const $ = load(html);
   const lines = pageLines($);
   assertCapturedLines(lines, WINTER_LINES);
-  assertCapturedLines(lines, SUMMER_LINES);
   return {
     hours: [regularHours("Vetraropnun", "swim", weekFromLines(WINTER_LINES), EDITION_START, EDITION_END, source)],
     exceptions: unconfirmedExceptions(CHRISTMAS_DATES),

@@ -4,20 +4,15 @@ import { parseMosfellsbaerPool, mosfellsbaerVenuesForRefresh } from "../scripts/
 
 const source = { url: "https://mos.is/mannlif/ithrottir-og-utivist/sundlaugar/", checkedAt: "2026-12-08T10:00:00Z" };
 
-// Captured page text, 2026-12-08.
+// Captured page HTML shape, 2026-12-09 (live raw HTML: one combined
+// line per pool; Lágafellslaug carries the desk note in parentheses,
+// Varmárlaug a "Vetraropnun" prefix).
 const page = `<main>
 <h2>Sundlaugar</h2>
 <h3>Lágafellslaug</h3>
-<ul>
-<li>Mánudaga - föstudaga 06:30 - 22:00</li>
-<li>Laugardaga - sunnudaga 08:00 - 21:00</li>
-</ul>
+<p>Mán. – fös. kl. 6:30 – 22:00 (afgreiðslan er opin til kl. 22:30) Lau. – sun. kl. 08:00 – 21:00</p>
 <h3>Varmárlaug</h3>
-<ul>
-<li>Mánudaga - föstudaga 06:30 - 08:00 og 15:00 - 21:30</li>
-<li>Laugardaga 08:00 - 17:00</li>
-<li>Sunnudaga 08:00 - 16:00</li>
-</ul>
+<p>Vetraropnun Mán. – fös. kl. 06:30 – 08:00 og 15:00 – 21:30 Lau. kl. 08:00 – 17:00 Sun. kl. 08:00 – 16:00</p>
 </main>`;
 
 const I = (start, end) => [{ start, end }];
@@ -33,7 +28,7 @@ test("Mosfellsbær: Lágafellslaug weekend 21:00 and Varmárlaug split weekdays"
 });
 
 test("Mosfellsbær: throws on the stale 19:00 weekend close", () => {
-  const stale = page.replace("Laugardaga - sunnudaga 08:00 - 21:00", "Laugardaga - sunnudaga 08:00 - 19:00");
+  const stale = page.replace("Lau. – sun. kl. 08:00 – 21:00", "Lau. – sun. kl. 08:00 – 19:00");
   assert.throws(() => parseMosfellsbaerPool(stale, source, "lagafellslaug"), /Missing captured/);
   assert.throws(() => parseMosfellsbaerPool(page, source, "sundlaug-arborg"), /Unknown/);
 });

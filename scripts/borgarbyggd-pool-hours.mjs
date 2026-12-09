@@ -21,17 +21,20 @@
 // summer hours in winter.
 // Christmas 2026 unpublished for all three pools.
 //
-// Validation status: asserted-lines pattern (see shared module) — the
-// exact captured schedule lines must all be present verbatim in the
-// fetched page text, else the parse throws. Heading levels / exact table
-// markup NOT verified — validate against raw HTML on the Lenovo before
-// wiring. Not wired into scripts/prepare-nordic-catalogue.mjs. No merge.
+// Validation status: validated against the live page's raw HTML
+// 2026-12-09. The hours are <li> lines under per-pool <h3> headings.
+// Borgarnes: one combined line per pool ("Útisundlaug : ..." /
+// "Innisundlaug: ...") with the weekend written in the operator's
+// abbreviated form "Laugar – og sunnudaga" (= Laugardaga og sunnudaga),
+// normalised before parsing. The summer-only pools publish only their
+// summer line (plus Varmaland's winter-closure line). Not wired into
+// scripts/prepare-nordic-catalogue.mjs. No merge.
 
 import { load } from "cheerio";
 import {
-  assertCapturedLines, checkEdition, CHRISTMAS_DATES, EDITION_END,
-  EDITION_START, pageLines, regularHours, unconfirmedExceptions,
-  weekFromLines,
+  checkEdition, CHRISTMAS_DATES, EDITION_END,
+  EDITION_START, pageLines, parseDayValuePairs, regularHours,
+  unconfirmedExceptions, weekFromPairs,
 } from "./iceland-pool-hours-shared.mjs";
 
 export const borgarbyggdHoursUrl = "https://borgarbyggd.is/sidur/is/thjonusta/ithrottir-og-tomstundarstarf/sundlaugar";
@@ -47,20 +50,15 @@ export const borgarbyggdPools = {
 
 export const isBorgarbyggdPool = slug => Object.hasOwn(borgarbyggdPools, slug);
 
-const WINTER_LINES = {
-  "borgarnes-indoor": [
-    "Mánudaga - föstudaga 06:30 - 22:00",
-    "Laugardaga - sunnudaga 09:00 - 18:00",
-  ],
-  "borgarnes-outdoor": [
-    "Mánudaga - föstudaga 06:30 - 22:00",
-    "Laugardaga - sunnudaga 09:00 - 18:00",
-  ],
+// Live lines, verbatim from the raw HTML 2026-12-09.
+const BORGARNES_LINES = {
+  "borgarnes-outdoor": "Útisundlaug : Mánudaga – föstudaga: 06:30 – 22:00, Laugar – og sunnudaga: 09:00 – 18:00.",
+  "borgarnes-indoor": "Innisundlaug: Mánudaga – föstudaga: 06:30 – 22:00, Laugar – og sunnudaga: 09:00 – 18:00.",
 };
 
 const SUMMER_LINES = {
-  kleppjarnsreykir: ["Alla daga 09:00 - 18:00"],
-  varmaland: ["Alla daga 12:00 - 20:00"],
+  kleppjarnsreykir: "Sumaropnun 7. júní – 14. ágúst. Alla daga frá 09:00 – 18:00.",
+  varmaland: "Sumaropnun 10. júní – 17. ágúst- Alla daga frá 12:00 – 20:00.",
 };
 
 const CLOSED_WEEK = [[], [], [], [], [], [], []];
@@ -72,10 +70,12 @@ export function parseBorgarbyggdPool(html, source, slug) {
   const $ = load(html);
   const lines = pageLines($);
   if (pool.summerOnly) {
-    // Summer-only pool: assert the summer table is still on the page
-    // (a changed summer table means a human must review), but publish
+    // Summer-only pool: assert the summer line is still on the page
+    // (a changed summer line means a human must review), but publish
     // a closed week for the winter edition.
-    assertCapturedLines(lines, SUMMER_LINES[slug]);
+    if (!lines.includes(SUMMER_LINES[slug])) {
+      throw new Error("Missing captured Borgarbyggð summer line: " + SUMMER_LINES[slug]);
+    }
     const result = {
       hours: [regularHours("Lokað yfir veturinn", "swim", CLOSED_WEEK, EDITION_START, EDITION_END, source)],
       exceptions: unconfirmedExceptions(CHRISTMAS_DATES),
@@ -87,9 +87,15 @@ export function parseBorgarbyggdPool(html, source, slug) {
     );
     return result;
   }
-  assertCapturedLines(lines, WINTER_LINES[slug]);
+  if (!lines.includes(BORGARNES_LINES[slug])) {
+    throw new Error("Missing captured Borgarbyggð Borgarnes line: " + BORGARNES_LINES[slug]);
+  }
+  // Hours part after the pool label; the operator writes the weekend as
+  // "Laugar – og sunnudaga" (abbreviated Laugardaga og sunnudaga).
+  const hoursText = BORGARNES_LINES[slug].slice(BORGARNES_LINES[slug].indexOf(":") + 1).trim()
+    .replace(/\.$/u, "").replace("Laugar – og sunnudaga", "Laugardaga og sunnudaga");
   return {
-    hours: [regularHours("Vetraropnun", "swim", weekFromLines(WINTER_LINES[slug]), EDITION_START, EDITION_END, source)],
+    hours: [regularHours("Vetraropnun", "swim", weekFromPairs(parseDayValuePairs(hoursText)), EDITION_START, EDITION_END, source)],
     exceptions: unconfirmedExceptions(CHRISTMAS_DATES),
   };
 }

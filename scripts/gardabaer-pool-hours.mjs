@@ -42,16 +42,21 @@
 // news post mentions 30 min before close — not current-page verified),
 // so only swim hours are emitted. Do not invent an entry timetable.
 //
-// Validation status: selectors from rendered text captured 2026-12-08.
-// Heading levels and the exact table markup are NOT verified — validate
-// against raw HTML on the Lenovo before wiring.
-// Not wired into scripts/prepare-nordic-catalogue.mjs. No merge.
+// Validation status: raw-HTML validated 2026-12-09 (curl fetch). The
+// live pages are a site-builder layout: the hub Christmas dated lines
+// are NOT siblings of their h2 (heading in a header div, lines in a
+// separate content div), so the hub notice is parsed from the whole
+// page's lines starting at its intro line; each pool page carries TWO
+// "Opnunartími" h2s (a card with the schedule lines, and an empty
+// section header) — the parser uses the heading whose section holds
+// the schedule lines. Not wired into
+// scripts/prepare-nordic-catalogue.mjs. No merge.
 
 import { load } from "cheerio";
 import {
   checkEdition, EDITION_END, EDITION_START, elementLines, findHeadings,
-  holidayName, icelandInterval, normalized, parseDayValuePairs,
-  readTables, regularHours, sectionElements,
+  holidayName, icelandInterval, normalized, pageLines,
+  parseDayValuePairs, readTables, regularHours, sectionElements,
 } from "./iceland-pool-hours-shared.mjs";
 
 export const gardabaerHubUrl = "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae";
@@ -128,11 +133,18 @@ function parseHubNotice(hubHtml) {
   const $ = load(hubHtml);
   const headings = findHeadings($, "Opnunartími yfir jól og áramót");
   if (headings.length !== 1) throw new Error("Missing Garðabær hub Christmas heading");
-  const lines = elementLines($, sectionElements($, headings[0]));
+  // The dated lines are NOT siblings of the h2 on the live page (the
+  // site builder puts the heading in a header div and the lines in a
+  // separate content div inside the same section), so read the whole
+  // page's lines and parse the contiguous dated block that starts at
+  // the intro line.
+  const lines = pageLines($);
   const found = new Map();
+  let started = false;
   for (const line of lines) {
     // Intro line before the dated block.
-    if (/^Opnunartími sundlauganna/iu.test(line)) continue;
+    if (/^Opnunartími sundlauganna/iu.test(line)) { started = true; continue; }
+    if (!started) continue;
     const match = /^(\d{1,2}\.\s*(?:des|jan)\.\s*(?:\([^)]+\)\s*)?|27\., 28\., 29\. og 30\. des\.|2\. jan\.)\s*(.+)$/iu.exec(line);
     if (!match) {
       // The dated block is contiguous; once all 8 lines are found, the
@@ -164,9 +176,15 @@ export function parseGardabaerPool(html, source, slug, hubHtml) {
   const $ = load(html);
 
   // Regular hours from the summary lines (authoritative, current).
+  // Two "Opnunartími" h2s exist on the live page: a card whose section
+  // holds the schedule lines, and a section header whose section is
+  // empty (site-builder layout) — use the heading whose section
+  // actually contains a "Virka daga" line.
   const summaryHeadings = findHeadings($, "Opnunartími");
-  if (summaryHeadings.length < 1) throw new Error("Missing Garðabær Opnunartími section");
-  const summaryLines = elementLines($, sectionElements($, summaryHeadings[0]));
+  const summaryHeading = summaryHeadings.find(heading =>
+    elementLines($, sectionElements($, heading)).some(line => /^Virka daga:/iu.test(line)));
+  if (!summaryHeading) throw new Error("Missing Garðabær Opnunartími section");
+  const summaryLines = elementLines($, sectionElements($, summaryHeading));
   // The "Opið í dag frá ..." today-widget line is not a schedule line.
   const scheduleText = normalized(summaryLines
     .filter(line => !/^Opið í dag frá /iu.test(line)).join(" "));

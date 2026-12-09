@@ -1,10 +1,17 @@
 // Fjarðabyggð — 5 pools on ONE official page.
 // Source: https://fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar
-// Captured live 2026-12-08 (fresh crawl). Each pool has a heading + a table
-// with header "Opnun | Mánudagur | ... | Sunnudagur" and two rows:
-//   "Vetur DD.MM.-DD.MM." and "Sumar DD.MM.-DD.MM.", 7 cells Mon..Sun.
-// (Stöðvarfjörður's table has no header row in the crawl; the parser does
-// not require one — it reads rows by their Vetur/Sumar first cell.)
+// Captured live 2026-12-08 (fresh crawl). Each pool is one
+// section.accordion inside div.accordionContainer: its name is a <label>
+// (NOT a heading — there are no per-pool headings on the page), then a
+// descriptive <p> and a table with header "Opnun | Mánudagur | ... |
+// Sunnudagur" and two rows: "Vetur DD.MM.-DD.MM." and
+// "Sumar DD.MM.-DD.MM.", 7 cells Mon..Sun. (Stöðvarfjörður's table has
+// no header row; the parser does not require one — it reads rows by
+// their Vetur/Sumar first cell.) The parser anchors on the pool's
+// <label> and reads only the table inside that label's section, so the
+// gym price tables ("Líkamsræktarstöðvar") later on the page are never
+// read. The timetable VALUES were verified cell by cell against the raw
+// HTML fetched 2026-12-09 — they match the captured rows exactly.
 //
 // Winter rows (edition window 2026-12-08 -> 2027-01-31):
 //   Stefánslaug Norðfirði: Mon-Thu 07:00-20:00, Fri 07:00-18:00,
@@ -28,20 +35,20 @@
 // year's dates forward.
 //
 // The page also carries gym price tables ("Líkamsræktarstöðvar") — the
-// parser scopes to each pool's heading section only and never reads them.
+// parser scopes to each pool's <label> section only and never reads them.
 // Pool facts (lengths, temps, contacts) are NOT adapter output; they go
 // via the reviewed seed.
 //
-// Validation status: selectors from rendered text captured 2026-12-08.
-// Heading level (h2 vs h3) is NOT verified — the parser anchors on heading
-// TEXT at any level. Validate against raw HTML on the Lenovo before wiring.
+// Validation status: raw-HTML validated 2026-12-09 (curl fetch; the
+// <label>/section.accordion shape was found then — the heading anchor
+// from rendered text was wrong, the timetable values were exact).
 // Not wired into scripts/prepare-nordic-catalogue.mjs. No merge.
 
 import { load } from "cheerio";
 import {
   checkEdition, CHRISTMAS_DATES, EDITION_END, EDITION_START,
-  findHeadings, icelandInterval, readTables,
-  regularHours, requireSeasonLabel, sectionElements, unconfirmedExceptions,
+  icelandInterval, normalized, readTables,
+  regularHours, requireSeasonLabel, unconfirmedExceptions,
 } from "./iceland-pool-hours-shared.mjs";
 
 export const fjardabyggdHoursUrl = "https://fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar";
@@ -74,17 +81,25 @@ function parseSeasonRow(row) {
   return row.slice(1).map(cell => icelandInterval(cell));
 }
 
+// The pool's timetable table, inside its section.accordion: the pool
+// name is a <label> (exact match — the page also has empty/form labels),
+// and the section holds the description <p> + the one timetable.
+function poolTimetable($, heading) {
+  const labels = $("label").toArray().filter(node => normalized($(node).text()) === normalized(heading));
+  if (labels.length !== 1) throw new Error("Missing Fjarðabyggð pool label: " + heading);
+  const section = $(labels[0]).closest("section.accordion");
+  if (!section.length) throw new Error("Missing Fjarðabyggð pool section: " + heading);
+  const tables = readTables($, [section[0]]);
+  if (tables.length !== 1) throw new Error("Expected exactly one Fjarðabyggð timetable for " + heading);
+  return tables[0];
+}
+
 export function parseFjardabyggdPool(html, source, slug) {
   checkEdition(source);
   const pool = fjardabyggdPools[slug];
   if (!pool) throw new Error("Unknown Fjarðabyggð pool: " + slug);
   const $ = load(html);
-  const headings = findHeadings($, pool.heading);
-  if (headings.length !== 1) throw new Error("Missing Fjarðabyggð pool heading: " + pool.heading);
-  const elements = sectionElements($, headings[0]);
-  const tables = readTables($, elements);
-  if (tables.length !== 1) throw new Error("Expected exactly one Fjarðabyggð timetable for " + pool.heading);
-  const rows = tables[0];
+  const rows = poolTimetable($, pool.heading);
   const winter = rows.filter(row => (row[0] ?? "").startsWith("Vetur "));
   const summer = rows.filter(row => (row[0] ?? "").startsWith("Sumar "));
   if (winter.length !== 1 || summer.length !== 1) {

@@ -4,29 +4,28 @@ import { parseRangarthingYtraPool, rangarthingYtraVenuesForRefresh } from "../sc
 
 const source = { url: "https://ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar/sundlaugin-laugalandi", checkedAt: "2026-12-08T10:00:00Z" };
 
-// Captured page text, 2026-12-08.
+// Raw-HTML shapes, fetched 2026-12-09 (curl). Hellu is the 18 Aug 2026
+// news item: winter hours are one line, not per-day lines.
 const hella = `<main>
-<h2>Sundlaugin Hellu</h2>
-<ul>
-<li>Mánudaga - föstudaga 06:30 - 21:00</li>
-<li>Laugardaga - sunnudaga 10:00 - 16:00</li>
-<li>Laugardaga - sunnudaga 10:00 - 19:00</li>
-</ul>
+<h2>Vetraropnun sundlauga í Rangárþingi ytra</h2>
+<p>Sundlaugin Laugalandi færist yfir í vetraropnun frá og með deginum í dag og eru opnunartímar eftirfarandi:</p>
+<p>Þriðju- og fimmtudaga frá 15:00-19:00</p>
+<p>Sundlaugin Hellu heldur sumaropnun fram yfir næstu helgi en vetraropnun fer af stað helgina 29.-30. ágúst.</p>
+<p>Virka daga: 06:30 - 21:00 Helgar: 10:00 - 16:00</p>
 </main>`;
 
 const laugaland = `<main>
-<h2>Sundlaugin Laugalandi</h2>
+<h2>Opnunartími</h2>
+<h3>Sumaropnun 2026</h3>
 <ul>
-<li>Mánudaga Lokað</li>
-<li>Þriðjudaga 15:00 - 19:00</li>
-<li>Miðvikudaga Lokað</li>
-<li>Fimmtudaga 15:00 - 19:00</li>
-<li>Föstudaga Lokað</li>
-<li>Laugardaga Lokað</li>
-<li>Sunnudaga Lokað</li>
-<li>Föstudaga 14:00 - 21:00</li>
-<li>Laugardaga 10:00 - 19:00</li>
-<li>Sunnudaga 10:00 - 15:00</li>
+<li>Föstudagar: 14:00 – 21:00</li>
+<li>Laugardagar: 10:00 – 19:00</li>
+<li>Sunnudagar: 10:00 – 15:00</li>
+</ul>
+<h3>Vetraropnun 2026-2027</h3>
+<ul>
+<li>Þriðjudagar 15:00 - 19:00</li>
+<li>Fimmtudagar 15:00-19:00</li>
 </ul>
 </main>`;
 
@@ -53,9 +52,14 @@ test("Rangárþing ytra: Laugaland Tue/Thu only in winter", () => {
 });
 
 test("Rangárþing ytra: throws on the school-site 20:00 close", () => {
-  const changed = laugaland.replace("Þriðjudaga 15:00 - 19:00", "Þriðjudaga 15:00 - 20:00");
+  const changed = laugaland.replace("Þriðjudagar 15:00 - 19:00", "Þriðjudagar 15:00 - 20:00");
   assert.throws(() => parseRangarthingYtraPool(changed, source, "laugaland"), /Missing captured/);
   assert.throws(() => parseRangarthingYtraPool(hella, source, "hvolsvollur"), /Unknown/);
+});
+
+test("Rangárþing ytra: throws when Hellu winter hours change", () => {
+  const changed = hella.replace("Helgar: 10:00 - 16:00", "Helgar: 10:00 - 17:00");
+  assert.throws(() => parseRangarthingYtraPool(changed, source, "hella"), /Missing captured/);
 });
 
 test("Rangárþing ytra: refresh descriptors cover 2 pools", () => {

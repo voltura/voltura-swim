@@ -13,17 +13,19 @@
 // a steam bath — official page mentions sauna only; do not add steam bath
 // as fact.) Christmas 2026 unpublished — unknown.
 //
-// Validation status: asserted-lines pattern (see shared module) — the
-// exact captured schedule lines must all be present verbatim in the
-// fetched page text, else the parse throws. Heading levels / exact table
-// markup NOT verified — validate against raw HTML on the Lenovo before
-// wiring. Not wired into scripts/prepare-nordic-catalogue.mjs. No merge.
+// Validation status: validated against the live page's raw HTML
+// 2026-12-09. The pool hours live in the "Musteri vatns og
+// vellíðunar" table cell as one colon-less line, "Virkir dagar
+// 06:00-21:00 Helgar 10:00-18:00", parsed with parseDayValuePairs
+// (colon-less pairs, see the shared module). The same line also
+// appears under "Íþróttamiðstöðin Árbær" on the same page. Not wired
+// into scripts/prepare-nordic-catalogue.mjs. No merge.
 
 import { load } from "cheerio";
 import {
-  assertCapturedLines, checkEdition, CHRISTMAS_DATES, EDITION_END,
-  EDITION_START, pageLines, regularHours, unconfirmedExceptions,
-  weekFromLines,
+  buildWeek, checkEdition, CHRISTMAS_DATES, EDITION_END,
+  EDITION_START, pageLines, parseDayValuePairs, regularHours,
+  unconfirmedExceptions,
 } from "./iceland-pool-hours-shared.mjs";
 
 export const bolungarvikHoursUrl = "https://www.bolungarvik.is/opnunartimar";
@@ -36,19 +38,21 @@ export const bolungarvikPools = {
 
 export const isBolungarvikPool = slug => Object.hasOwn(bolungarvikPools, slug);
 
-const WINTER_LINES = [
-  "Mánudaga - föstudaga 06:00 - 21:00",
-  "Laugardaga - sunnudaga 10:00 - 18:00",
-];
+// The live line, verbatim from the raw HTML (table cell text).
+const SCHEDULE_LINE = "Virkir dagar 06:00-21:00 Helgar 10:00-18:00";
 
 export function parseBolungarvikPool(html, source, slug) {
   checkEdition(source);
   if (!isBolungarvikPool(slug)) throw new Error("Unknown Bolungarvík pool: " + slug);
   const $ = load(html);
   const lines = pageLines($);
-  assertCapturedLines(lines, WINTER_LINES);
+  if (!lines.includes(SCHEDULE_LINE)) {
+    throw new Error("Missing captured Bolungarvík schedule line: " + SCHEDULE_LINE);
+  }
+  const pairs = parseDayValuePairs(SCHEDULE_LINE);
+  const week = buildWeek([...pairs].map(([index, slots]) => ({ indexes: [index], slots })));
   return {
-    hours: [regularHours("Vetraropnun", "swim", weekFromLines(WINTER_LINES), EDITION_START, EDITION_END, source)],
+    hours: [regularHours("Vetraropnun", "swim", week, EDITION_START, EDITION_END, source)],
     exceptions: unconfirmedExceptions(CHRISTMAS_DATES),
   };
 }

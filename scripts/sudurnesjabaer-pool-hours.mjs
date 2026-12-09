@@ -32,20 +32,18 @@
 // "Skólastræti". Opening conflict resolved: 06:30 (ig.is + FAR Travel)
 // beats 07:00 (Ferdalag, nat.is 2022).
 //
-// Validation status: asserted-lines pattern (see shared module) — the
-// exact captured schedule lines must all be present verbatim in the
-// fetched page text, else the parse throws. The winter weekday lines
-// carry gym notes in the same line, so they are parsed with strict
-// line regexes (pool intervals extracted, gym interval asserted as a
-// cross-check) instead of parseWeekdayLine. Heading levels / exact
-// table markup NOT verified — validate against raw HTML on the Lenovo
-// before wiring. Not wired into scripts/prepare-nordic-catalogue.mjs.
-// No merge.
+// Validation status: raw-HTML validated 2026-12-09 (curl fetch). The
+// live pages carry each season's hours as ONE combined <p> (season
+// prefix + weekday + weekend in a single line), not the separate lines
+// captured from rendered text in round 2 — the parsers below match the
+// raw HTML, and still assert the full combined lines verbatim, so any
+// changed hour throws instead of publishing stale hours. Not wired into
+// scripts/prepare-nordic-catalogue.mjs. No merge.
 
 import { load } from "cheerio";
 import {
   assertCapturedLines, buildWeek, checkEdition, EDITION_END,
-  EDITION_START, interval, normalized, pageLines, parseWeekdayLine,
+  EDITION_START, interval, normalized, pageLines,
   regularHours, splitIntervals,
 } from "./iceland-pool-hours-shared.mjs";
 
@@ -63,19 +61,21 @@ export const sudurnesjabaerPools = {
 
 export const isSudurnesjabaerPool = slug => Object.hasOwn(sudurnesjabaerPools, slug);
 
-// Captured lines, Garður page (2026-12-08 22:46 UTC).
-const GARDUR_WINTER_WEEKDAY = "Mánudaga- föstudaga 06:00-08:00 og 14:30-20:30 (Þrek og ljós frá 06:00 - 21:00)";
-const GARDUR_WINTER_WEEKEND = "Laugardaga og sunnudaga 10:00 - 16:00";
-const GARDUR_SUMMER_WEEKDAY = "Mánudaga-föstudaga 06:00 - 21:00";
-const GARDUR_SUMMER_WEEKEND = "Laugardaga og sunnudaga 10:00 - 16:00";
-// 23–31 Aug variant (guard only — outside the edition window).
-const GARDUR_LATE_AUGUST = "( 06:00 - 08:00 og 14:30 -21:00 23.ágúst - 31 ágúst )";
+// Captured lines, Garður page (2026-12-09, raw HTML). Winter and
+// summer are each one combined <p>: season prefix + weekday + weekend.
+const GARDUR_WINTER_LINE = "Vetraropnunartími er frá 1.sept - 31.maí: Garður Mánudaga- föstudaga 06:00-08:00 og 14:30-20:30 (Þrek og ljós frá 06:00 - 21:00) Laugardaga og sunnudaga 10:00 - 16:00";
+const GARDUR_SUMMER_LINES = [
+  "Sumaropnunartími er frá 1.júní – 22.ágúst Garður",
+  "Mánudaga-föstudaga 06:00 - 21:00 Laugardaga og sunnudaga 10:00 - 16:00",
+  // 23–31 Aug variant (guard only — outside the edition window).
+  "( 06:00 - 08:00 og 14:30 -21:00 23.ágúst - 31 ágúst )",
+];
 
-// Captured lines, Sandgerði page (2026-12-08 22:41 UTC).
-const SANDGERDI_WINTER_WEEKDAY = "Sundlaug, mánudaga - föstudaga 06:30-20:30. Þreksalur 06:30 - 21:00";
-const SANDGERDI_WINTER_WEEKEND = "Laugardaga og sunnudaga 10:00 - 16:00";
-const SANDGERDI_SUMMER_WEEKDAY = "Mánudaga - föstudaga 06:30 - 21:00";
-const SANDGERDI_SUMMER_WEEKEND = "Laugardaga og sunnudaga 10:00 - 16:00";
+// Captured lines, Sandgerði page (2026-12-09, raw HTML).
+const SANDGERDI_WINTER_LINE = "Vetraropnunartími er frá 1.sept - 31.maí: Sundlaug, mánudaga - föstudaga 06:30-20:30. Þreksalur 06:30 - 21:00 Laugardaga og sunnudaga 10:00 - 16:00";
+const SANDGERDI_SUMMER_LINES = [
+  "Sumaropnunartími er frá 1.júní – 31.ágúst: Mánudaga - föstudaga 06:30 - 21:00 Laugardaga og sunnudaga 10:00 - 16:00",
+];
 
 // Jólin 2026 — identical normalised text on both pages.
 const JOLIN_LINES = [
@@ -88,32 +88,39 @@ const JOLIN_LINES = [
   "1.jan Nýársdagur Lokað",
 ];
 
-// Garður winter weekday line: pool 06:00–08:00 & 14:30–20:30, gym/tanning
-// 06:00–21:00 asserted as a cross-check (not emitted).
+// Garður winter line: pool 06:00–08:00 & 14:30–20:30, gym/tanning
+// 06:00–21:00 asserted as a cross-check (not emitted), weekends
+// 10:00–16:00 — all in one combined <p>.
 function parseGardurWinterWeekday(line) {
-  const match = /^Mánudaga-\s*föstudaga\s+(\d{1,2}:\d{2})-(\d{1,2}:\d{2})\s+og\s+(\d{1,2}:\d{2})-(\d{1,2}:\d{2})\s+\(Þrek og ljós frá (\d{1,2}:\d{2}) - (\d{1,2}:\d{2})\)$/u
+  const match = /^Vetraropnunartími er frá 1\.sept - 31\.maí: Garður Mánudaga- föstudaga (\d{1,2}:\d{2})-(\d{1,2}:\d{2}) og (\d{1,2}:\d{2})-(\d{1,2}:\d{2}) \(Þrek og ljós frá (\d{1,2}:\d{2}) - (\d{1,2}:\d{2})\) Laugardaga og sunnudaga (\d{1,2}:\d{2}) - (\d{1,2}:\d{2})$/u
     .exec(normalized(line));
-  if (!match) throw new Error("Unexpected Garður winter weekday line: " + line);
-  const [, s1, e1, s2, e2, gs, ge] = match;
+  if (!match) throw new Error("Unexpected Garður winter line: " + line);
+  const [, s1, e1, s2, e2, gs, ge, ws, we] = match;
   const gym = interval(`${gs}-${ge}`);
   if (gym.start !== 360 || gym.end !== 1260) {
     throw new Error("Unexpected Garður gym hours in: " + line);
   }
-  return { indexes: [0, 1, 2, 3, 4], slots: splitIntervals(`${s1}-${e1} og ${s2}-${e2}`) };
+  return [
+    { indexes: [0, 1, 2, 3, 4], slots: splitIntervals(`${s1}-${e1} og ${s2}-${e2}`) },
+    { indexes: [5, 6], slots: [interval(`${ws}-${we}`)] },
+  ];
 }
 
-// Sandgerði winter weekday line: pool 06:30–20:30, gym 06:30–21:00
-// asserted as a cross-check (not emitted).
+// Sandgerði winter line: pool 06:30–20:30, gym 06:30–21:00 asserted
+// as a cross-check (not emitted), weekends 10:00–16:00.
 function parseSandgerdiWinterWeekday(line) {
-  const match = /^Sundlaug, mánudaga - föstudaga (\d{1,2}:\d{2})-(\d{1,2}:\d{2})\. Þreksalur (\d{1,2}:\d{2}) - (\d{1,2}:\d{2})$/u
+  const match = /^Vetraropnunartími er frá 1\.sept - 31\.maí: Sundlaug, mánudaga - föstudaga (\d{1,2}:\d{2})-(\d{1,2}:\d{2})\. Þreksalur (\d{1,2}:\d{2}) - (\d{1,2}:\d{2}) Laugardaga og sunnudaga (\d{1,2}:\d{2}) - (\d{1,2}:\d{2})$/u
     .exec(normalized(line));
-  if (!match) throw new Error("Unexpected Sandgerði winter weekday line: " + line);
-  const [, s, e, gs, ge] = match;
+  if (!match) throw new Error("Unexpected Sandgerði winter line: " + line);
+  const [, s, e, gs, ge, ws, we] = match;
   const gym = interval(`${gs}-${ge}`);
   if (gym.start !== 390 || gym.end !== 1260) {
     throw new Error("Unexpected Sandgerði gym hours in: " + line);
   }
-  return { indexes: [0, 1, 2, 3, 4], slots: [interval(`${s}-${e}`)] };
+  return [
+    { indexes: [0, 1, 2, 3, 4], slots: [interval(`${s}-${e}`)] },
+    { indexes: [5, 6], slots: [interval(`${ws}-${we}`)] },
+  ];
 }
 
 // Parse the asserted Jólin 2026 lines into per-pool decisions:
@@ -161,16 +168,14 @@ function parseJolin2026(lines) {
 
 const WINTER = {
   gardur: {
-    weekday: parseGardurWinterWeekday,
-    weekdayLine: GARDUR_WINTER_WEEKDAY,
-    weekendLine: GARDUR_WINTER_WEEKEND,
-    summerLines: [GARDUR_SUMMER_WEEKDAY, GARDUR_SUMMER_WEEKEND, GARDUR_LATE_AUGUST],
+    parse: parseGardurWinterWeekday,
+    winterLine: GARDUR_WINTER_LINE,
+    summerLines: GARDUR_SUMMER_LINES,
   },
   sandgerdi: {
-    weekday: parseSandgerdiWinterWeekday,
-    weekdayLine: SANDGERDI_WINTER_WEEKDAY,
-    weekendLine: SANDGERDI_WINTER_WEEKEND,
-    summerLines: [SANDGERDI_SUMMER_WEEKDAY, SANDGERDI_SUMMER_WEEKEND],
+    parse: parseSandgerdiWinterWeekday,
+    winterLine: SANDGERDI_WINTER_LINE,
+    summerLines: SANDGERDI_SUMMER_LINES,
   },
 };
 
@@ -180,14 +185,11 @@ export function parseSudurnesjabaerPool(html, source, slug) {
   const config = WINTER[slug];
   const $ = load(html);
   const lines = pageLines($);
-  // Winter lines (parsed + published) and summer lines (guard only —
+  // Winter line (parsed + published) and summer lines (guard only —
   // summer is outside the edition window).
-  assertCapturedLines(lines, [config.weekdayLine, config.weekendLine]);
+  assertCapturedLines(lines, [config.winterLine]);
   assertCapturedLines(lines, config.summerLines);
-  const week = buildWeek([
-    config.weekday(config.weekdayLine),
-    parseWeekdayLine(config.weekendLine),
-  ]);
+  const week = buildWeek(config.parse(config.winterLine));
   const decisions = parseJolin2026(lines);
   const exceptions = Object.entries(decisions).map(([day, perPool]) => ({
     from: day, to: day, kind: "swim", intervals: perPool[slug],

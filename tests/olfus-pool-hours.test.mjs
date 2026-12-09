@@ -2,15 +2,31 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { parseOlfusPool, olfusVenuesForRefresh } from "../scripts/olfus-pool-hours.mjs";
 
-const source = { url: "https://www.olfus.is/is/thjonusta/tomstundastarf/sundlaug-thorlakshafnar", checkedAt: "2026-12-08T10:00:00Z" };
+const source = { url: "https://sundlaugar.is/sundlaugasafn/thorlakshofn/", checkedAt: "2026-12-08T10:00:00Z" };
 
-// Captured page text, 2026-12-08.
+// Raw-HTML page shape (sundlaugar.is), fetched 2026-12-09 (curl).
+// The official municipal page soft-404s; this aggregator page carries
+// the same winter/summer/Christmas tables.
 const page = `<main>
 <h2>Sundlaug Þorlákshafnar</h2>
+<h3>Sumaropnun 1. júní til 31. ágúst</h3>
 <ul>
-<li>Mánudaga - föstudaga 07:00 - 21:00</li>
-<li>Laugardaga - sunnudaga 10:00 - 17:00</li>
-<li>Laugardaga - sunnudaga 10:00 - 18:00</li>
+<li>Mánudaga – föstudaga: 07:00 – 21:00</li>
+<li>Laugar- og sunnudaga: 10:00 – 18:00</li>
+</ul>
+<h3>Vetraropnun, 1. september til 31. maí</h3>
+<ul>
+<li>Virka daga: 07:00 – 21:00</li>
+<li>Laugar – og sunnudaga: 10:00-17:00</li>
+</ul>
+<h3>Jól og áramót</h3>
+<ul>
+<li>23. des Þorláksmessa 07:00 – 15:00</li>
+<li>24. des Aðfangadagur jóla 09:00– 12:00</li>
+<li>25. des Jóladagur Lokað</li>
+<li>26. des Annar í jólum Lokað</li>
+<li>31.des Gamlársdagur 09:00 – 12:00</li>
+<li>1. jan Nýársdagur Lokað</li>
 </ul>
 </main>`;
 
@@ -31,8 +47,10 @@ test("Ölfus: Þorlákshöfn winter week and published Christmas table", () => {
 });
 
 test("Ölfus: throws on a changed line", () => {
-  const changed = page.replace("Laugardaga - sunnudaga 10:00 - 17:00", "Laugardaga - sunnudaga 10:00 - 18:00");
+  const changed = page.replace("Laugar – og sunnudaga: 10:00-17:00", "Laugar – og sunnudaga: 10:00-18:00");
   assert.throws(() => parseOlfusPool(changed, source, "thorlakshofn"), /Missing captured/);
+  const changedChristmas = page.replace("23. des Þorláksmessa 07:00 – 15:00", "23. des Þorláksmessa 07:00 – 16:00");
+  assert.throws(() => parseOlfusPool(changedChristmas, source, "thorlakshofn"), /Missing captured/);
 });
 
 test("Ölfus: refresh descriptors cover 1 pool", () => {

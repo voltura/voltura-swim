@@ -4,7 +4,9 @@ import { parseSeltjarnarnesPool, seltjarnarnesVenuesForRefresh } from "../script
 
 const source = { url: "https://seltjarnarnes.is/is/ibuar/ithrottir-og-tomstundir/sundlaug", checkedAt: "2026-12-08T10:00:00Z" };
 
-// Captured page text, 2026-12-08 (fresh crawl).
+// Raw-HTML page shape, fetched 2026-12-09 (curl): the regular hours
+// live in a sidebar box (div.box > .boxTitle h2 + .boxText), the
+// holiday table in the main content.
 const page = `<main>
 <h2>Sundlaug Seltjarnarness</h2>
 <p>Opið í dag kl. 09-15</p>
@@ -24,16 +26,14 @@ const page = `<main>
 <tr><td>Annar í jólum</td><td>Lokað</td></tr>
 <tr><td>Gamlársdagur</td><td>9:00 - 12:30</td></tr>
 </table>
-<h3>Opnunartími</h3>
-<p>Mán-fös: Kl. 06:30-22:00</p>
-<p>Lau-sun: Kl. 08:00-19:30</p>
-<p>Rauðir virkir dagar: 8:00-19:30</p>
-<p>Opnun/Lokun á almennum frídögum</p>
-<p>má skoða í töflunni hér til hliðar.</p>
 <h3>Skólasund</h3>
 <p>Skólasund í Litlu sundlauginni: Mánudaga-fimmtudaga kl. 08:00-14:00.</p>
 <p>Skólasund í Stóru sundlauginni: Föstudaga kl. 08:00-12:00.</p>
-</main>`;
+</main>
+<aside>
+<div class="box box_tiny"><div class="boxTitle"><h2>Opnunartími</h2></div><div class="boxText"><p>Mán-fös: Kl. 06:30-22:00<br>Lau-sun: Kl. 08:00-19:30<br>Rauðir virkir dagar: 8:00-19:30</p>
+<p>Opnun/Lokun á almennum frídögum <br>má skoða í töflunni hér til hliðar.</p></div></div>
+</aside>`;
 
 const I = (start, end) => [{ start, end }];
 

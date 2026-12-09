@@ -20,7 +20,11 @@ export const CHRISTMAS_DATES = [
   "2027-01-01",
 ];
 
-export const normalized = value => value.replace(/\s+/gu, " ").trim();
+// Normalise whitespace (and drop soft hyphens, U+00AD: several Icelandic
+// municipal pages hyphenate headings and notes with them — mos.is,
+// gardabaer.is, grindavik.is — and they are invisible formatting hints,
+// not content, so a captured line must match with or without them).
+export const normalized = value => value.replace(/\u00AD/gu, "").replace(/\s+/gu, " ").trim();
 
 export const dateIn = (source, timeZone) =>
   new Intl.DateTimeFormat("en-CA", { timeZone }).format(new Date(source.checkedAt));
@@ -160,6 +164,13 @@ export function parseWeekdayLine(line) {
 // Returns a Map of day index -> slots. Throws on duplicates, on a pair whose
 // label/value cannot be parsed, or on any leftover text that is not a bare
 // separator. `prefix` (e.g. "Opnunartími") is stripped first when present.
+//
+// Raw-HTML note (validated 2026-12-09): several live pages write the pairs
+// WITHOUT a colon ("Virkir dagar 06:00-21:00 Helgar 10:00-18:00") and/or
+// with a "kl." prefix on the value ("Mán - fös: kl. 6:00 - 21:00"), so the
+// colon is optional and an optional "kl." before the value is accepted.
+// The leftover check still rejects any unparsed text, so a changed line
+// still throws instead of publishing stale hours.
 export function parseDayValuePairs(text, prefix) {
   let rest = normalized(text);
   if (prefix) {
@@ -169,7 +180,7 @@ export function parseDayValuePairs(text, prefix) {
   const groupSource = "helgar og rauðir dagar|virkir dagar|virka daga|alla daga|helgar";
   const labelSource = `(?:${groupSource}|${DAY_TOKEN_SOURCE})(?:\\s*(?:,|og|-|\\u2013|\\u2014|til)\\s*(?:${groupSource}|${DAY_TOKEN_SOURCE}))*`;
   const valueSource = `(?:lokað(?:\\s*\\(closed\\))?|\\d{1,2}(?:[:.]\\d{2})?\\s*(?:[-–—]|til)\\s*\\d{1,2}(?:[:.]\\d{2})?(?:\\s*og\\s*\\d{1,2}(?:[:.]\\d{2})?\\s*(?:[-–—]|til)\\s*\\d{1,2}(?:[:.]\\d{2})?)?)`;
-  const pairRe = new RegExp(`(${labelSource})\\s*:\\s*(${valueSource})`, "giu");
+  const pairRe = new RegExp(`(${labelSource})\\s*:?\\s*(?:kl\\.\\s*)?(${valueSource})`, "giu");
   const found = new Map();
   let match;
   while ((match = pairRe.exec(rest)) !== null) {
@@ -361,6 +372,11 @@ export function assertCapturedLines(lines, expected) {
     }
   }
   return lines;
+}
+
+// Build a 7-day week from a parseDayValuePairs result (Map day -> slots).
+export function weekFromPairs(pairs) {
+  return buildWeek([...pairs].map(([index, slots]) => ({ indexes: [index], slots })));
 }
 
 // Build a 7-day week from captured schedule lines (each parsed with

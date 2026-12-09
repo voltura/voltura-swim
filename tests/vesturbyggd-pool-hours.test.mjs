@@ -4,54 +4,35 @@ import { parseVesturbyggdPool, vesturbyggdVenuesForRefresh } from "../scripts/ve
 
 const source = { url: "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/brattahlid/", checkedAt: "2026-12-08T10:00:00Z" };
 
-// Captured page text, 2026-12-08. The official pages list single-day
-// lines ("Mánudag 08:00 – 21:00"); the summer news (12 Jun 2026) lists
-// nominative lines.
+// Captured page HTML shapes, 2026-12-09 (live raw HTML: per-day <li>
+// rows in the "Sundlaug" opening-hours tooltip; summer hours are NOT
+// on the pages — they live only in municipal news — so no summer
+// block is asserted).
 const brattahlid = `<main>
 <h2>Brattahlíð</h2>
 <h3>Sundlaug</h3>
-<ul>
-<li>Mánudag 08:00 – 21:00</li>
-<li>Þriðjudag 08:00 – 21:00</li>
-<li>Miðvikudag 08:00 – 21:00</li>
-<li>Fimmtudag 08:00 – 21:00</li>
-<li>Föstudag 08:00 – 19:30</li>
-<li>Laugardag 10:00 – 15:00</li>
-<li>Sunnudag 10:00 – 15:00</li>
-</ul>
-<h3>Sumaropnun</h3>
-<ul>
-<li>Mánudagur 08:00 – 21:30</li>
-<li>Þriðjudagur 08:00 – 21:30</li>
-<li>Miðvikudagur 08:00 – 21:30</li>
-<li>Fimmtudagur 08:00 – 21:30</li>
-<li>Föstudagur 08:00 – 20:30</li>
-<li>Laugardagur 10:00 – 18:00</li>
-<li>Sunnudagur 10:00 – 18:00</li>
+<ul class="opening_hours">
+<li><span>Mánudag</span><span class="hours">08:00 – 21:00</span></li>
+<li><span>Þriðjudag</span><span class="hours">08:00 – 21:00</span></li>
+<li><span>Miðvikudag</span><span class="hours">08:00 – 21:00</span></li>
+<li><span>Fimmtudag</span><span class="hours">08:00 – 21:00</span></li>
+<li><span>Föstudag</span><span class="hours">08:00 – 19:30</span></li>
+<li><span>Laugardag</span><span class="hours">10:00 – 15:00</span></li>
+<li><span>Sunnudag</span><span class="hours">10:00 – 15:00</span></li>
 </ul>
 </main>`;
 
 const talknafjordur = `<main>
 <h2>Íþróttamiðstöðin á Tálknafirði</h2>
-<h3>Íþróttamiðstöð opnunartímar</h3>
-<ul>
-<li>Mánudag 08:00 – 20:00</li>
-<li>Þriðjudag 08:00 – 20:00</li>
-<li>Miðvikudag 08:00 – 20:00</li>
-<li>Fimmtudag 08:00 – 20:00</li>
-<li>Föstudag 08:00 – 19:00</li>
-<li>Laugardag 10:00 – 15:00</li>
-<li>Sunnudag 10:00 – 14:00</li>
-</ul>
-<h3>Sumaropnun</h3>
-<ul>
-<li>Mánudagur 08:00 – 20:00</li>
-<li>Þriðjudagur 08:00 – 20:00</li>
-<li>Miðvikudagur 08:00 – 20:00</li>
-<li>Fimmtudagur 08:00 – 20:00</li>
-<li>Föstudagur 08:00 – 20:00</li>
-<li>Laugardagur 10:00 – 18:00</li>
-<li>Sunnudagur 10:00 – 18:00</li>
+<h3>Sundlaug</h3>
+<ul class="opening_hours">
+<li><span>Mánudag</span><span class="hours">08:00 – 20:00</span></li>
+<li><span>Þriðjudag</span><span class="hours">08:00 – 20:00</span></li>
+<li><span>Miðvikudag</span><span class="hours">08:00 – 20:00</span></li>
+<li><span>Fimmtudag</span><span class="hours">08:00 – 20:00</span></li>
+<li><span>Föstudag</span><span class="hours">08:00 – 19:00</span></li>
+<li><span>Laugardag</span><span class="hours">10:00 – 15:00</span></li>
+<li><span>Sunnudag</span><span class="hours">10:00 – 14:00</span></li>
 </ul>
 </main>`;
 
@@ -69,7 +50,7 @@ test("Vesturbyggð: Tálknafjörður winter week (Fri 19:00, Sun 14:00)", () => 
 });
 
 test("Vesturbyggð: throws on the stale Friday close and an unknown pool", () => {
-  const stale = brattahlid.replace("Föstudag 08:00 – 19:30", "Föstudag 09:00 – 20:30");
+  const stale = brattahlid.replace('<span>Föstudag</span><span class="hours">08:00 – 19:30</span>', '<span>Föstudag</span><span class="hours">09:00 – 20:30</span>');
   assert.throws(() => parseVesturbyggdPool(stale, source, "brattahlid"), /Missing captured/);
   assert.throws(() => parseVesturbyggdPool(brattahlid, source, "bylta"), /Unknown/);
 });

@@ -4,14 +4,12 @@ import { parseBorgPool, borgVenuesForRefresh } from "../scripts/borg-pool-hours.
 
 const source = { url: "https://gogg.is/is/thjonusta/ithrottir-og-utivist/sundlaug", checkedAt: "2026-12-08T10:00:00Z" };
 
-// Captured page text, 2026-12-08.
+// Captured page HTML shape, 2026-12-09 (live raw HTML: one <p> per
+// season, season label + both day-groups, <br>-separated).
 const page = `<main>
 <h2>Sundlaug</h2>
-<ul>
-<li>Mánudaga - föstudaga 09:30 - 21:30</li>
-<li>Laugardaga - sunnudaga 10:00 - 18:00</li>
-<li>Mánudaga - föstudaga 10:00 - 21:30</li>
-</ul>
+<p><strong>Vetraropnun<br></strong>18. ágúst – 1. júní<br>Mánudaga – föstudaga kl. 9:30-21:30<br>Laugardaga og sunnudaga&nbsp;kl. 10:00-18:00</p>
+<p><strong>Sumaropnun<br></strong>1. júní - 18. ágúst<br>Mánudaga - föstudaga kl. 10:00 - 21:30<br>Laugardaga og sunnudaga 10:00 - 18:00</p>
 </main>`;
 
 const I = (start, end) => [{ start, end }];
@@ -23,7 +21,7 @@ test("Borg (gogg.is): winter week parses, summer block is guard-only", () => {
 });
 
 test("Borg (gogg.is): throws when the summer guard line is missing", () => {
-  const noSummer = page.replace("<li>Mánudaga - föstudaga 10:00 - 21:30</li>", "");
+  const noSummer = page.replace("1. júní - 18. ágúst", "1. júní - 19. ágúst");
   assert.throws(() => parseBorgPool(noSummer, source, "borg"), /Missing captured/);
   assert.throws(() => parseBorgPool(page, source, "borgarnes"), /Unknown/);
 });

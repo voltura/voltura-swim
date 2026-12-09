@@ -17,17 +17,18 @@
 // the edition window and may legitimately change mid-winter; only winter
 // times are published.
 //
-// Validation status: asserted-lines pattern (see shared module) — the
-// exact captured schedule lines must all be present verbatim in the
-// fetched page text, else the parse throws. Heading levels / exact table
-// markup NOT verified — validate against raw HTML on the Lenovo before
-// wiring. Not wired into scripts/prepare-nordic-catalogue.mjs. No merge.
+// Validation status: validated against the live page's raw HTML
+// 2026-12-09. Winter and summer hours are single <p> blocks (season
+// label + both day-groups, <br>-separated in the markup, one pageLines
+// line each) — parsed with parseDayValuePairs after stripping the
+// season prefix. Not wired into scripts/prepare-nordic-catalogue.mjs.
+// No merge.
 
 import { load } from "cheerio";
 import {
-  assertCapturedLines, checkEdition, CHRISTMAS_DATES, EDITION_END,
-  EDITION_START, pageLines, regularHours, unconfirmedExceptions,
-  weekFromLines,
+  checkEdition, CHRISTMAS_DATES, EDITION_END,
+  EDITION_START, pageLines, parseDayValuePairs, regularHours,
+  unconfirmedExceptions, weekFromPairs,
 } from "./iceland-pool-hours-shared.mjs";
 
 export const borgHoursUrl = "https://gogg.is/is/thjonusta/ithrottir-og-utivist/sundlaug";
@@ -40,26 +41,32 @@ export const borgPools = {
 
 export const isBorgPool = slug => Object.hasOwn(borgPools, slug);
 
-const WINTER_LINES = [
-  "Mánudaga - föstudaga 09:30 - 21:30",
-  "Laugardaga - sunnudaga 10:00 - 18:00",
-];
+// Live pageLines lines, verbatim from the raw HTML 2026-12-09.
+const WINTER_LINE = "Vetraropnun 18. ágúst – 1. júní Mánudaga – föstudaga kl. 9:30-21:30 Laugardaga og sunnudaga kl. 10:00-18:00";
+const WINTER_PREFIX = "Vetraropnun 18. ágúst – 1. júní ";
 
 // Summer guard only (see header).
-const SUMMER_LINES = [
-  "Mánudaga - föstudaga 10:00 - 21:30",
-  "Laugardaga - sunnudaga 10:00 - 18:00",
-];
+const SUMMER_LINE = "Sumaropnun 1. júní - 18. ágúst Mánudaga - föstudaga kl. 10:00 - 21:30 Laugardaga og sunnudaga 10:00 - 18:00";
+const SUMMER_PREFIX = "Sumaropnun 1. júní - 18. ágúst ";
 
 export function parseBorgPool(html, source, slug) {
   checkEdition(source);
   if (!isBorgPool(slug)) throw new Error("Unknown Borg pool: " + slug);
   const $ = load(html);
   const lines = pageLines($);
-  assertCapturedLines(lines, WINTER_LINES);
-  assertCapturedLines(lines, SUMMER_LINES);
+  if (!lines.includes(WINTER_LINE)) {
+    throw new Error("Missing captured Borg winter line: " + WINTER_LINE);
+  }
+  if (!lines.includes(SUMMER_LINE)) {
+    throw new Error("Missing captured Borg summer line: " + SUMMER_LINE);
+  }
+  const week = weekFromPairs(parseDayValuePairs(WINTER_LINE.slice(WINTER_PREFIX.length)));
+  // Summer is outside the edition window: assert the block parses (a
+  // garbled summer block means the page changed shape) but do not publish
+  // its times.
+  weekFromPairs(parseDayValuePairs(SUMMER_LINE.slice(SUMMER_PREFIX.length)));
   return {
-    hours: [regularHours("Vetraropnun", "swim", weekFromLines(WINTER_LINES), EDITION_START, EDITION_END, source)],
+    hours: [regularHours("Vetraropnun", "swim", week, EDITION_START, EDITION_END, source)],
     exceptions: unconfirmedExceptions(CHRISTMAS_DATES),
   };
 }

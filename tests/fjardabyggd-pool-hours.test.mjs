@@ -11,18 +11,32 @@ ${header ? "<tr><th>Opnun</th><th>Mánudagur</th><th>Þriðjudagur</th><th>Miðv
 <tr><td>${summerLabel}</td>${summer.map(cell => `<td>${cell}</td>`).join("")}</tr>
 </table>`;
 
-// Captured winter/summer rows, 2026-12-08 (fresh crawl).
+// Raw-HTML page shape, fetched 2026-12-09 (curl): each pool is a
+// section.accordion (label + description <p> + timetable in
+// div.wrap > div.tableWrapper) inside div.accordionContainer; the gym
+// price table follows outside the accordion.
+const section = (label, desc, tableHtml) => `
+<section class="accordion v1">
+<label>${label}</label>
+<div><p>${desc}</p><div class="wrap"><div class="tableWrapper">${tableHtml}</div></div></div>
+</section>`;
+
+// Captured winter/summer rows, 2026-12-08 (fresh crawl) — values verified
+// cell by cell against the raw HTML.
 const page = `<main>
-<h2>Stefánslaug Neskaupstað á Norðfirði</h2>
-${table("Vetur 01.09.-31.05", ["07:00-20:00", "07:00-20:00", "07:00-20:00", "07:00-20:00", "07:00-18:00", "11:00-18:00", "13:00-18:00"], "Sumar 01.06.-31.08", ["07:00-21:00", "07:00-21:00", "07:00-21:00", "07:00-21:00", "07:00-21:00", "10:00-18:00", "10:00-18:00"])}
-<h2>Sundlaug Eskifjarðar</h2>
-${table("Vetur 01.09.-31.05", ["07:00-20:00", "07:00-20:00", "07:00-20:00", "07:00-20:00", "07:00-18:00", "11:00-16:00", "11:00-16:00"], "Sumar 01.06.-31.08", ["07:00-21:00", "07:00-21:00", "07:00-21:00", "07:00-21:00", "07:00-21:00", "10:00-18:00", "10:00-18:00"])}
-<h2>Sundlaug Fáskrúðsfjarðar</h2>
-${table("Vetur 01.09.-14.05", ["16:00-19:00", "16:00-20:00", "16:00-19:00", "16:00-19:00", "16:00-20:00", "Lokað", "Lokað"], "Sumar 15.05.-31.08", ["Lokað", "Lokað", "Lokað", "Lokað", "Lokað", "Lokað", "Lokað"])}
-<h2>Sundlaug Stöðvarfjarðar</h2>
-${table("Vetur 01.09.-14.05", ["Lokað", "Lokað", "Lokað", "Lokað", "Lokað", "Lokað", "Lokað"], "Sumar 15.05.-31.08", ["10:00-19:00", "10:00-19:00", "10:00-19:00", "10:00-19:00", "10:00-19:00", "13:00-17:00", "13:00-17:00"], false)}
-<h2>Sundlaug Breiðdals</h2>
-${table("Vetur 01.09.-14.05", ["Lokað", "Lokað", "Lokað", "Lokað", "Lokað", "Lokað", "Lokað"], "Sumar 01.06.-15.09", ["14:00-20:00", "14:00-20:00", "14:00-20:00", "14:00-20:00", "14:00-20:00", "13:00-17:00", "13:00-17:00"])}
+<h1>Sundlaugar</h1>
+<div class="accordionContainer">
+${section("Stefánslaug Neskaupstað á Norðfirði", "Útilaug, pottar, gufubað.",
+  table("Vetur 01.09.-31.05", ["07:00-20:00", "07:00-20:00", "07:00-20:00", "07:00-20:00", "07:00-18:00", "11:00-18:00", "13:00-18:00"], "Sumar 01.06.-31.08", ["07:00-21:00", "07:00-21:00", "07:00-21:00", "07:00-21:00", "07:00-21:00", "10:00-18:00", "10:00-18:00"]))}
+${section("Sundlaug Eskifjarðar", "Góð útilaug með heitum pottum.",
+  table("Vetur 01.09.-31.05", ["07:00-20:00", "07:00-20:00", "07:00-20:00", "07:00-20:00", "07:00-18:00", "11:00-16:00", "11:00-16:00"], "Sumar 01.06.-31.08", ["07:00-21:00", "07:00-21:00", "07:00-21:00", "07:00-21:00", "07:00-21:00", "10:00-18:00", "10:00-18:00"]))}
+${section("Sundlaug Fáskrúðsfjarðar", "Innilaug með heitum útipotti.",
+  table("Vetur 01.09.-14.05", ["16:00-19:00", "16:00-20:00", "16:00-19:00", "16:00-19:00", "16:00-20:00", "Lokað", "Lokað"], "Sumar 15.05.-31.08", ["Lokað", "Lokað", "Lokað", "Lokað", "Lokað", "Lokað", "Lokað"]))}
+${section("Sundlaug Stöðvarfjarðar", "Lítil útilaug og heitur pottur.",
+  table("Vetur 01.09.-14.05", ["Lokað", "Lokað", "Lokað", "Lokað", "Lokað", "Lokað", "Lokað"], "Sumar 15.05.-31.08", ["10:00-19:00", "10:00-19:00", "10:00-19:00", "10:00-19:00", "10:00-19:00", "13:00-17:00", "13:00-17:00"], false))}
+${section("Sundlaug Breiðdals", "Lítil útilaug og heitur pottur.",
+  table("Vetur 01.09.-14.05", ["Lokað", "Lokað", "Lokað", "Lokað", "Lokað", "Lokað", "Lokað"], "Sumar 01.06.-15.09", ["14:00-20:00", "14:00-20:00", "14:00-20:00", "14:00-20:00", "14:00-20:00", "13:00-17:00", "13:00-17:00"]))}
+</div>
 <h2>Líkamsræktarstöðvar</h2>
 <table><tr><th>Gjaldskrá</th><th>Verð</th></tr><tr><td>Árskort</td><td>25.000 kr.</td></tr></table>
 </main>`;

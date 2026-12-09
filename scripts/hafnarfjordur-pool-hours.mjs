@@ -39,12 +39,15 @@
 // REPLACES the expiring catalogue live adapters for these 3 pools
 // (expire 2027-01-06); do not wire alongside them.
 //
-// Validation status: asserted-lines / asserted-table pattern (see shared
-// module) — the exact captured schedule lines and holiday-table rows
-// must all be present verbatim in the fetched page, else the parse
-// throws. Heading levels / exact table markup NOT verified — validate
-// against raw HTML on the Lenovo before wiring. Not wired into
-// scripts/prepare-nordic-catalogue.mjs. No merge.
+// Validation status: validated against the live pages' raw HTML
+// 2026-12-09. Regular hours are per-day lines under "Almennur
+// opnunartími" (en-dash, no spaces: "Mánudaga–fimmtudaga 06:30–22:00");
+// the Sundhöll weekend line is singular ("Laugardag - sunnudag
+// Lokað"). The holiday tables match the captured rows; Ásvallalaug's
+// table misspells "Annar í páskum" as "Anna í páskum" (operator typo,
+// normalised in parseHolidayTable). Suðurbæjarlaug writes Gamlársdagur
+// as "06:30-13.00" (dot separator — interval() accepts it). Not wired
+// into scripts/prepare-nordic-catalogue.mjs. No merge.
 
 import { load } from "cheerio";
 import {
@@ -71,20 +74,20 @@ export const isHafnarfjordurPool = slug => Object.hasOwn(hafnarfjordurPools, slu
 
 const WINTER_LINES = {
   asvallalaug: [
-    "Mánudaga - fimmtudaga 06:30 - 22:00",
-    "Föstudaga 06:30 - 20:00",
-    "Laugardaga 08:00 - 18:00",
-    "Sunnudaga 08:00 - 17:00",
+    "Mánudaga–fimmtudaga 06:30–22:00",
+    "Föstudaga 06:30–20:00",
+    "Laugardaga 08:00–18:00",
+    "Sunnudaga 08:00–17:00",
   ],
   sudurbaejarlaug: [
-    "Mánudaga - fimmtudaga 06:30 - 22:00",
-    "Föstudaga 06:30 - 20:00",
-    "Laugardaga 08:00 - 18:00",
-    "Sunnudaga 08:00 - 21:00",
+    "Mánudaga–fimmtudaga 06:30–22:00",
+    "Föstudaga 06:30–20:00",
+    "Laugardaga 08:00–18:00",
+    "Sunnudaga 08:00–21:00",
   ],
   sundholl: [
     "Mánudaga - föstudaga 06:30 - 21:00",
-    "Laugardaga - sunnudaga Lokað",
+    "Laugardag - sunnudag Lokað",
   ],
 };
 
@@ -153,20 +156,28 @@ const SUNDHOLL_HOLIDAY_ROWS = [
 // Read the holiday table: every 2-cell row must name a known holiday
 // (holidayName throws otherwise) with a valid interval or Lokað; the
 // header row is skipped. Returns a Map of Christmas date -> slots;
-// throws unless all six Christmas dates are present.
+// throws unless all six Christmas dates are present. Only the table
+// headed "Frídagar | Opnunartímar" is read — the page also carries a
+// price table ("Verðskrá | kr.") whose rows are not holidays.
 function parseHolidayTable(tables) {
   const found = new Map();
   const seen = new Set();
-  for (const row of tables.flat()) {
-    if (row.length !== 2) continue;
-    const [name, value] = row.map(normalized);
-    if (!name || /^frídagar$/iu.test(name)) continue;
-    const holiday = holidayName(name);
-    if (seen.has(holiday)) throw new Error("Duplicate Hafnarfjörður holiday row: " + holiday);
-    seen.add(holiday);
-    const slots = /^lokað$/iu.test(value) ? [] : [interval(value)];
-    const day = CHRISTMAS_DAYS[holiday];
-    if (day) found.set(day, slots);
+  for (const table of tables) {
+    const header = table[0]?.map(normalized) ?? [];
+    if (header[0] !== "Frídagar" || header[1] !== "Opnunartímar") continue;
+    for (const row of table) {
+      if (row.length !== 2) continue;
+      const [rawName, value] = row.map(normalized);
+      if (!rawName || /^frídagar$/iu.test(rawName)) continue;
+      // Operator typo on the Ásvallalaug page: "Anna í páskum".
+      const name = rawName === "Anna í páskum" ? "Annar í páskum" : rawName;
+      const holiday = holidayName(name);
+      if (seen.has(holiday)) throw new Error("Duplicate Hafnarfjörður holiday row: " + holiday);
+      seen.add(holiday);
+      const slots = /^lokað$/iu.test(value) ? [] : [interval(value)];
+      const day = CHRISTMAS_DAYS[holiday];
+      if (day) found.set(day, slots);
+    }
   }
   for (const day of CHRISTMAS_DATES) {
     if (!found.has(day)) throw new Error("Missing Hafnarfjörður Christmas row: " + day);

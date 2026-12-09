@@ -4,21 +4,28 @@ import { parseLaugarvatnPool, laugarvatnVenuesForRefresh } from "../scripts/laug
 
 const source = { url: "https://blaskogabyggd.is/static/files/pdf/2026/09/vetraropnun-lv-haust-2026-enskaisl.pdf", checkedAt: "2026-12-08T10:00:00Z" };
 
-// Captured PDF text, autumn 2026 ("Vetraropnunartími").
-const pdfText = `Vetraropnunartími
-Sundlaug
-Mánudaga - fimmtudaga 13:00 - 21:00
-Föstudaga 13:00 - 18:00
-Laugardaga 10:00 - 18:00
-Sunnudaga 13:00 - 18:00
-Líkamsrækt
-Mánudaga - fimmtudaga 10:00 - 22:00
-Föstudaga 10:00 - 18:00
-Laugardaga 10:00 - 18:00
-Sunnudaga 13:00 - 18:00
-Sumaropnun
-Mánudaga - fimmtudaga 09:00 - 21:00
-Föstudaga - sunnudaga 10:00 - 18:00`;
+// Real extracted PDF text (pdftotext -layout, 2026-12-09): abbreviated
+// hour-only lines, Icelandic + English, two columns (pool | gym).
+const pdfText = `Íþróttahús og Sundlaug Bláskógabyggðar
+      Sports center and swimming pool of Bláskógabyggð
+                          Laugarvatn
+                         Tel: 480 3041
+            Vetraropnunartími
+                 Winter opening hours
+Sundlaug - Swimming pool                 Rækt - Gym
+     Mán-Fim: 13 - 21                    Mán-Fim: 10 - 22
+        Mon-Thu: 13-21                     Mon-Thu: 10-22
+
+        Fös: 13-18                         Fös: 10-18
+          Fri: 13-18                         Fri: 10-18
+
+        Lau: 10-18                         Lau: 10-18
+          Sat: 10-18                         Sat: 10-18
+
+       Sun: 13-18                          Sun: 13-18
+
+
+                 Velkomin á Laugarvatn`;
 
 const I = (start, end) => [{ start, end }];
 
@@ -34,8 +41,10 @@ test("Laugarvatn: gym winter week from the same PDF", () => {
 });
 
 test("Laugarvatn: throws on a changed PDF row or a missing header", () => {
-  const changed = pdfText.replace("Mánudaga - fimmtudaga 13:00 - 21:00", "Mánudaga - fimmtudaga 14:00 - 21:00");
-  assert.throws(() => parseLaugarvatnPool(changed, source, "laugarvatn"), /Missing captured Laugarvatn PDF line/);
+  const changed = pdfText.replace("Mán-Fim: 13 - 21", "Mán-Fim: 14 - 21");
+  assert.throws(() => parseLaugarvatnPool(changed, source, "laugarvatn"), /Unexpected Laugarvatn PDF day cells/);
+  const changedGym = pdfText.replace("Mán-Fim: 10 - 22", "Mán-Fim: 10 - 21");
+  assert.throws(() => parseLaugarvatnPool(changedGym, source, "laugarvatn-gym"), /Unexpected Laugarvatn PDF day cells/);
   assert.throws(() => parseLaugarvatnPool("Some other document", source, "laugarvatn"), /Unexpected Laugarvatn PDF/);
   assert.throws(() => parseLaugarvatnPool(pdfText, source, "fontana"), /Unknown/);
 });

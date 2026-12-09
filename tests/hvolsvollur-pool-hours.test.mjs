@@ -4,14 +4,13 @@ import { parseHvolsvollurPool, hvolsvollurVenuesForRefresh } from "../scripts/hv
 
 const source = { url: "https://sudurlif.is/is/hreyfing-og-utivist/sundlaugar/sundlaugin-a-hvolsvelli", checkedAt: "2026-12-08T10:00:00Z" };
 
-// Captured page text, 2026-12-08 (fresh crawl 22:22 UTC).
+// Captured page HTML shape, 2026-12-09 (live raw HTML: one combined
+// <p> line per season, "Mán - fös: ... Lau - sun: ...").
 const page = `<main>
 <h2>Sundlaugin á Hvolsvelli</h2>
-<ul>
-<li>Mánudaga - föstudaga 06:00 - 21:00</li>
-<li>Laugardaga - sunnudaga 10:00 - 17:00</li>
-<li>Laugardaga - sunnudaga 10:00 - 19:00</li>
-</ul>
+<p>Mán - fös: 06:00 – 21:00 Lau - sun: 10:00 – 19:00</p>
+<p>Opnunartími SUMAR (1. maí- 31. ágúst): Mán - fös: 06:00 – 21:00 Lau - sun: 10:00 – 19:00</p>
+<p>VETUR: (1. september - 31. apríl) Mán - fös: kl. 6:00 - 21:00 Lau - sun: kl. 10:00 - 17:00</p>
 </main>`;
 
 const I = (start, end) => [{ start, end }];
@@ -23,7 +22,7 @@ test("Hvolsvöllur: winter week from the Suðurlíf mirror (weekends 17:00)", ()
 });
 
 test("Hvolsvöllur: throws on the stale 15:00 weekend close", () => {
-  const stale = page.replace("Laugardaga - sunnudaga 10:00 - 17:00", "Laugardaga - sunnudaga 10:00 - 15:00");
+  const stale = page.replace("Lau - sun: kl. 10:00 - 17:00", "Lau - sun: kl. 10:00 - 15:00");
   assert.throws(() => parseHvolsvollurPool(stale, source, "hvolsvollur"), /Missing captured/);
 });
 

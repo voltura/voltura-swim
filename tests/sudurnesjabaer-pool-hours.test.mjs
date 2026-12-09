@@ -5,43 +5,37 @@ import { parseSudurnesjabaerPool, sudurnesjabaerVenuesForRefresh } from "../scri
 const gardurSource = { url: "https://www.ig.is/opnunartimi", checkedAt: "2026-12-08T10:00:00Z" };
 const sandgerdiSource = { url: "https://www.ig.is/sandgerdi/opnunartimi", checkedAt: "2026-12-08T10:00:00Z" };
 
-// Captured page text, Garður, 2026-12-08 22:46 UTC.
+// Raw-HTML page shapes, Garður, fetched 2026-12-09 (curl): each
+// season's hours are one combined <p>.
 const gardurPage = `<main>
 <h1>Opnunartími</h1>
-<p><strong>Vetraropnunartími er frá 1.sept - 31.maí: Garður</strong></p>
-<p>Mánudaga- föstudaga 06:00-08:00 og 14:30-20:30 <strong>(Þrek og ljós frá 06:00 - 21:00)</strong></p>
-<p>Laugardaga og sunnudaga 10:00 - 16:00</p>
-<p><strong>Sumaropnunartími er frá 1.júní – 22.ágúst Garður</strong></p>
-<p>Mánudaga-föstudaga 06:00 - 21:00</p>
-<p>Laugardaga og sunnudaga 10:00 - 16:00</p>
-<p><strong>(</strong> 06:00 - 08:00 og 14:30 -21:00 <strong>23.ágúst - 31 ágúst )</strong></p>
+<p>Vetraropnunartími er frá 1.sept - 31.maí: Garður Mánudaga- föstudaga 06:00-08:00 og 14:30-20:30 (Þrek og ljós frá 06:00 - 21:00) Laugardaga og sunnudaga 10:00 - 16:00</p>
+<p>Sumaropnunartími er frá 1.júní – 22.ágúst Garður</p>
+<p>Mánudaga-föstudaga 06:00 - 21:00 Laugardaga og sunnudaga 10:00 - 16:00</p>
+<p>( 06:00 - 08:00 og 14:30 -21:00 23.ágúst - 31 ágúst )</p>
 <p><strong>Jólin 2026</strong></p>
-<p><strong>23.des Þorláksmessa</strong> Opið 06:00 - 18:00 Garði. Opið 06:30 - 18:00 í Sandgerði.</p>
-<p><strong>24.des Aðfangadagur</strong> Opið 09:00 - 11:00 á báðum stöðum.</p>
-<p><strong>25.des Jóladagur</strong> Lokað</p>
-<p><strong>26.des Annar í jólum</strong> Lokað</p>
-<p><strong>27.des - 30.des</strong> venjuleg opnun</p>
-<p><strong>31.des Gamlársdagur</strong> Opið í Garði 06:00 - 11:00 . Lokað í Sandgerði</p>
-<p><strong>1.jan Nýársdagur</strong> Lokað</p>
+<p>23.des Þorláksmessa Opið 06:00 - 18:00 Garði. Opið 06:30 - 18:00 í Sandgerði.</p>
+<p>24.des Aðfangadagur Opið 09:00 - 11:00 á báðum stöðum.</p>
+<p>25.des Jóladagur Lokað</p>
+<p>26.des Annar í jólum Lokað</p>
+<p>27.des - 30.des venjuleg opnun</p>
+<p>31.des Gamlársdagur Opið í Garði 06:00 - 11:00 . Lokað í Sandgerði</p>
+<p>1.jan Nýársdagur Lokað</p>
 </main>`;
 
-// Captured page text, Sandgerði, 2026-12-08 22:41 UTC.
+// Raw-HTML page shape, Sandgerði, fetched 2026-12-09 (curl).
 const sandgerdiPage = `<main>
 <h1>Opnunartími</h1>
-<p><strong>Vetraropnunartími er frá 1.sept - 31.maí:</strong></p>
-<p>Sundlaug, mánudaga - föstudaga 06:30-20:30. Þreksalur 06:30 - 21:00</p>
-<p>Laugardaga og sunnudaga 10:00 - 16:00</p>
-<p><strong>Sumaropnunartími er frá 1.júní – 31.ágúst:</strong></p>
-<p>Mánudaga - föstudaga 06:30 - 21:00</p>
-<p>Laugardaga og sunnudaga 10:00 - 16:00</p>
+<p>Vetraropnunartími er frá 1.sept - 31.maí: Sundlaug, mánudaga - föstudaga 06:30-20:30. Þreksalur 06:30 - 21:00 Laugardaga og sunnudaga 10:00 - 16:00</p>
+<p>Sumaropnunartími er frá 1.júní – 31.ágúst: Mánudaga - föstudaga 06:30 - 21:00 Laugardaga og sunnudaga 10:00 - 16:00</p>
 <p><strong>Jólin 2026</strong></p>
-<p>23.des <strong>Þorláksmessa</strong> Opið 06:00 - 18:00 Garði. Opið 06:30 - 18:00 í Sandgerði.</p>
-<p>24.des <strong>Aðfangadagur</strong> Opið 09:00 - 11:00 á báðum stöðum.</p>
-<p>25.des <strong>Jóladagur</strong> Lokað</p>
-<p>26.des <strong>Annar í jólum</strong> Lokað</p>
+<p>23.des Þorláksmessa Opið 06:00 - 18:00 Garði. Opið 06:30 - 18:00 í Sandgerði.</p>
+<p>24.des Aðfangadagur Opið 09:00 - 11:00 á báðum stöðum.</p>
+<p>25.des Jóladagur Lokað</p>
+<p>26.des Annar í jólum Lokað</p>
 <p>27.des - 30.des venjuleg opnun</p>
-<p>31.des <strong>Gamlársdagur</strong> Opið í Garði 06:00 - 11:00 . Lokað í Sandgerði</p>
-<p>1.jan <strong>Nýársdagur</strong> Lokað</p>
+<p>31.des Gamlársdagur Opið í Garði 06:00 - 11:00 . Lokað í Sandgerði</p>
+<p>1.jan Nýársdagur Lokað</p>
 </main>`;
 
 const I = (start, end) => [{ start, end }];

@@ -4,7 +4,8 @@ import { parseHafnarfjordurPool, hafnarfjordurVenuesForRefresh } from "../script
 
 const source = { url: "https://hafnarfjordur.is/sundlaug/asvallalaug/", checkedAt: "2026-12-08T10:00:00Z" };
 
-// Captured page text, 2026-12-08: regular lines + the standing holiday table.
+// Captured page HTML shape, 2026-12-09 (live raw HTML: per-day <li>
+// lines under "Almennur opnunartími" + the standing holiday table).
 const poolPage = (regular, rows) => `<main>
 <h2>Sundlaug</h2>
 <ul>${regular.map(line => `<li>${line}</li>`).join("")}</ul>
@@ -13,15 +14,52 @@ const poolPage = (regular, rows) => `<main>
 <tr><th>Frídagar</th><th>Opnunartímar</th></tr>
 ${rows.map(([name, value]) => `<tr><td>${name}</td><td>${value}</td></tr>`).join("")}
 </table>
+<table>
+<tr><th>Verðskrá</th><th>kr.</th></tr>
+<tr><td>Eitt skipti fullorðinna (18–66 ára)</td><td>1.250 kr.</td></tr>
+</table>
 </main>`;
 
 const christmasRows = (gamlardagur) => [
   ["Þorláksmessa", "06:30-17:00"],
-  ["Aðfangadagur", "06:30-13:00"],
+  ["Aðfangadagur jóla", "06:30-13:00"],
   ["Jóladagur", "Lokað"],
   ["Annar í jólum", "08:00-17:00"],
   ["Gamlársdagur", gamlardagur],
   ["Nýársdagur", "Lokað"],
+];
+
+// Full 17-row standing holiday tables, verbatim from the live pages
+// 2026-12-09. Ásvallalaug's page misspells "Annar í páskum" as
+// "Anna í páskum"; Suðurbæjarlaug writes Gamlársdagur "06:30-13.00".
+const asvallalaugRows = [
+  ["Skírdagur", "08:00-17:00"],
+  ["Föstudagurinn langi", "Lokað"],
+  ["Páskadagur", "08:00-17:00"],
+  ["Anna í páskum", "08:00-17:00"],
+  ["Sumardagurinn fyrsti", "08:00-17:00"],
+  ["Verkalýðsdagurinn", "Lokað"],
+  ["Uppstigningardagur", "08:00-17:00"],
+  ["Hvítasunnudagur", "Lokað"],
+  ["Annar í hvítasunnu", "08:00-17:00"],
+  ["Þjóðhátíðardagurinn", "Lokað"],
+  ["Frídagur verslunarmanna", "08:00-17:00"],
+  ...christmasRows("06:30-11:00"),
+];
+
+const sudurbaejarlaugRows = [
+  ["Skírdagur", "08:00-17:00"],
+  ["Föstudagurinn langi", "08:00-17:00"],
+  ["Páskadagur", "Lokað"],
+  ["Annar í páskum", "08:00-17:00"],
+  ["Sumardagurinn fyrsti", "08:00-17:00"],
+  ["Verkalýðsdagurinn", "Lokað"],
+  ["Uppstigningardagur", "08:00-17:00"],
+  ["Hvítasunnudagur", "08:00-17:00"],
+  ["Annar í hvítasunnu", "08:00-17:00"],
+  ["Þjóðhátíðardagurinn", "Lokað"],
+  ["Frídagur verslunarmanna", "08:00-21:00"],
+  ...christmasRows("06:30-13.00"),
 ];
 
 const sundhollRows = [
@@ -45,22 +83,22 @@ const sundhollRows = [
 ];
 
 const asvallalaug = poolPage([
-  "Mánudaga - fimmtudaga 06:30 - 22:00",
-  "Föstudaga 06:30 - 20:00",
-  "Laugardaga 08:00 - 18:00",
-  "Sunnudaga 08:00 - 17:00",
-], christmasRows("06:30-11:00"));
+  "Mánudaga–fimmtudaga 06:30–22:00",
+  "Föstudaga 06:30–20:00",
+  "Laugardaga 08:00–18:00",
+  "Sunnudaga 08:00–17:00",
+], asvallalaugRows);
 
 const sudurbaejarlaug = poolPage([
-  "Mánudaga - fimmtudaga 06:30 - 22:00",
-  "Föstudaga 06:30 - 20:00",
-  "Laugardaga 08:00 - 18:00",
-  "Sunnudaga 08:00 - 21:00",
-], christmasRows("06:30-13:00"));
+  "Mánudaga–fimmtudaga 06:30–22:00",
+  "Föstudaga 06:30–20:00",
+  "Laugardaga 08:00–18:00",
+  "Sunnudaga 08:00–21:00",
+], sudurbaejarlaugRows);
 
 const sundholl = poolPage([
   "Mánudaga - föstudaga 06:30 - 21:00",
-  "Laugardaga - sunnudaga Lokað",
+  "Laugardag - sunnudag Lokað",
 ], sundhollRows);
 
 const I = (start, end) => [{ start, end }];
@@ -102,10 +140,10 @@ test("Hafnarfjörður: Sundhöll weekdays only, full holiday table, 1 Jan closed
 
 test("Hafnarfjörður: throws on the 2025-notice values and an unknown pool", () => {
   const notice2025 = poolPage([
-    "Mánudaga - fimmtudaga 06:30 - 22:00",
-    "Föstudaga 06:30 - 20:00",
-    "Laugardaga 08:00 - 18:00",
-    "Sunnudaga 08:00 - 17:00",
+    "Mánudaga–fimmtudaga 06:30–22:00",
+    "Föstudaga 06:30–20:00",
+    "Laugardaga 08:00–18:00",
+    "Sunnudaga 08:00–17:00",
   ], [
     ["Þorláksmessa", "06:30-18:00"],
     ["Aðfangadagur", "08:00-13:00"],

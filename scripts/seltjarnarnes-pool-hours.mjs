@@ -27,16 +27,19 @@
 //   - the annual May closure (5 weekdays, dates announced separately) —
 //     outside the edition window, noted here, not modelled.
 //
-// Validation status: selectors from rendered text captured 2026-12-08.
-// Heading levels are NOT verified — the parser anchors on heading TEXT at
-// any level. Validate against raw HTML on the Lenovo before wiring.
-// Not wired into scripts/prepare-nordic-catalogue.mjs. No merge.
+// Validation status: raw-HTML validated 2026-12-09 (curl fetch). The
+// regular hours do NOT sit under the main-content "Opnunartími"
+// heading — they live in a sidebar box (div.box#box_tiny_125, h2
+// "Opnunartími" inside .boxTitle, hours <p> inside .boxText), so the
+// parser anchors on that box, not on heading siblings. The holiday
+// table is in the main content. Not wired into
+// scripts/prepare-nordic-catalogue.mjs. No merge.
 
 import { load } from "cheerio";
 import {
   buildWeek, checkEdition, EDITION_END, EDITION_START, elementLines,
   findHeadings, holidayName, icelandInterval, normalized, parseWeekdayLine,
-  readTables, regularHours, sectionElements,
+  readTables, regularHours,
 } from "./iceland-pool-hours-shared.mjs";
 
 export const seltjarnarnesHoursUrl = "https://seltjarnarnes.is/is/ibuar/ithrottir-og-tomstundir/sundlaug";
@@ -80,11 +83,15 @@ export function parseSeltjarnarnesPool(html, source, slug = "seltjarnarneslaug")
   if (!isSeltjarnarnesPool(slug)) throw new Error("Unknown Seltjarnarnes pool: " + slug);
   const $ = load(html);
 
-  // Regular hours: the "Opnunartími" section only (school-swim lines and
-  // the "Opið í dag" widget live elsewhere on the page).
+  // Regular hours: the sidebar "Opnunartími" box only (school-swim
+  // lines and the "Opið í dag" widget live elsewhere on the page).
+  // The h2 sits inside .boxTitle, so heading siblings are empty — read
+  // the .boxText of the enclosing div.box instead.
   const openingHeadings = findHeadings($, "Opnunartími");
   if (openingHeadings.length !== 1) throw new Error("Missing Seltjarnarnes Opnunartími section");
-  const lines = elementLines($, sectionElements($, openingHeadings[0]));
+  const boxText = $(openingHeadings[0]).closest("div.box").find("div.boxText");
+  if (boxText.length !== 1) throw new Error("Missing Seltjarnarnes Opnunartími box");
+  const lines = elementLines($, boxText.toArray());
   const groups = [];
   let redDayLine = null;
   for (const line of lines) {

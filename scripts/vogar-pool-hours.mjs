@@ -12,15 +12,18 @@
 // 440 6220, Hafnargata 17. Local Iceland copies old hours
 // (06:30–21:00 / Fri to 20:00) — stale. Christmas 2026 unpublished.
 //
-// Validation status: asserted-lines pattern (see shared module) — the
-// exact captured schedule lines must all be present verbatim in the
-// fetched page text, else the parse throws. Heading levels / exact table
-// markup NOT verified — validate against raw HTML on the Lenovo before
-// wiring. Not wired into scripts/prepare-nordic-catalogue.mjs. No merge.
+// Validation status: validated against the live page's raw HTML
+// 2026-12-09. The pool hours are two <p> blocks: the weekday block
+// lists the building, gym, pool and halls together (only the
+// "Sundlaug kl. ..." time is the pool's), the weekend block lists
+// pool+gym together. The parser asserts both blocks verbatim and
+// extracts the pool's own times. The "*" footnote (leave the pool
+// 15 min before close) does not change the hours. Not wired into
+// scripts/prepare-nordic-catalogue.mjs. No merge.
 
 import { load } from "cheerio";
 import {
-  assertCapturedLines, checkEdition, CHRISTMAS_DATES, EDITION_END,
+  checkEdition, CHRISTMAS_DATES, EDITION_END,
   EDITION_START, pageLines, regularHours, unconfirmedExceptions,
   weekFromLines,
 } from "./iceland-pool-hours-shared.mjs";
@@ -35,19 +38,30 @@ export const vogarPools = {
 
 export const isVogarPool = slug => Object.hasOwn(vogarPools, slug);
 
-const WINTER_LINES = [
-  "Mánudaga - föstudaga 06:15 - 21:00",
-  "Laugardaga - sunnudaga 10:00 - 16:00",
-];
+// Live pageLines lines, verbatim from the raw HTML 2026-12-09.
+const WEEKDAY_LINE = "Mánudaga – Föstudaga Húsið opið frá kl. 06:00 – 21:30 GYM Heilsa kl. 06:00 - 21:00 Sundlaug kl. 06:15 - 21:00* Salir íþróttamiðstöðvar kl. 06:00 - 21:30";
+const WEEKEND_LINE = "Laugardaga – Sunnudaga Sundlaug og GYM Heilsa kl. 10:00 – 16:00*";
 
 export function parseVogarPool(html, source, slug) {
   checkEdition(source);
   if (!isVogarPool(slug)) throw new Error("Unknown Vogar pool: " + slug);
   const $ = load(html);
   const lines = pageLines($);
-  assertCapturedLines(lines, WINTER_LINES);
+  if (!lines.includes(WEEKDAY_LINE)) {
+    throw new Error("Missing captured Vogar weekday line: " + WEEKDAY_LINE);
+  }
+  if (!lines.includes(WEEKEND_LINE)) {
+    throw new Error("Missing captured Vogar weekend line: " + WEEKEND_LINE);
+  }
+  // The pool's own times inside the multi-facility blocks.
+  const weekdayPool = /Sundlaug kl\. (\d{1,2}:\d{2} - \d{1,2}:\d{2})/u.exec(WEEKDAY_LINE);
+  const weekendPool = /Sundlaug og GYM Heilsa kl\. (\d{1,2}:\d{2} – \d{1,2}:\d{2})/u.exec(WEEKEND_LINE);
+  if (!weekdayPool || !weekendPool) throw new Error("Unexpected Vogar pool-hours shape");
   return {
-    hours: [regularHours("Vetraropnun", "swim", weekFromLines(WINTER_LINES), EDITION_START, EDITION_END, source)],
+    hours: [regularHours("Vetraropnun", "swim", weekFromLines([
+      `Mánudaga – Föstudaga ${weekdayPool[1]}`,
+      `Laugardaga – Sunnudaga ${weekendPool[1]}`,
+    ]), EDITION_START, EDITION_END, source)],
     exceptions: unconfirmedExceptions(CHRISTMAS_DATES),
   };
 }

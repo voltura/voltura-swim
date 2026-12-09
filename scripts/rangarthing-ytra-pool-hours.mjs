@@ -3,6 +3,11 @@
 //   https://www.ry.is/is/frettir/vetraropnun-hefst-i-dag (news 18 Aug 2026)
 //   https://ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar/sundlaugin-laugalandi
 // Captured 2026-12-08 (search results + round-1 research; rendered text).
+// Raw-HTML validated 2026-12-09: the live pages do NOT carry the
+// per-day lines captured earlier. Hellu winter is one news line
+// ("Virka daga: 06:30 - 21:00 Helgar: 10:00 - 16:00"); Laugaland
+// lists only its open days under "Vetraropnun 2026-2027" /
+// "Sumaropnun 2026" headings. The parsers below match the raw HTML.
 //
 // Hellu winter 2026–27 from 29 Aug 2026: weekdays 06:30–21:00, winter
 // weekends 10:00–16:00, summer weekends 10:00–19:00. Facilities: 25×11 m
@@ -24,17 +29,16 @@
 // Summer blocks are asserted parseable only (guard) — summer is outside
 // the edition window.
 //
-// Validation status: asserted-lines pattern (see shared module) — the
-// exact captured schedule lines must all be present verbatim in the
-// fetched page text, else the parse throws. Heading levels / exact table
-// markup NOT verified — validate against raw HTML on the Lenovo before
-// wiring. Not wired into scripts/prepare-nordic-catalogue.mjs. No merge.
+// Validation status: raw-HTML validated 2026-12-09 (curl fetch, real
+// page shapes in test fixtures). Not wired into
+// scripts/prepare-nordic-catalogue.mjs. No merge.
 
 import { load } from "cheerio";
 import {
-  assertCapturedLines, checkEdition, CHRISTMAS_DATES, EDITION_END,
-  EDITION_START, pageLines, regularHours, splitIntervals,
-  unconfirmedExceptions, weekFromLines,
+  assertCapturedLines, buildWeek, checkEdition, CHRISTMAS_DATES,
+  EDITION_END, EDITION_START, pageLines, parseDayValuePairs,
+  parseWeekdayLine, regularHours, splitIntervals,
+  unconfirmedExceptions, weekFromPairs,
 } from "./iceland-pool-hours-shared.mjs";
 
 export const rangarthingYtraHoursUrls = {
@@ -51,34 +55,26 @@ export const rangarthingYtraPools = {
 
 export const isRangarthingYtraPool = slug => Object.hasOwn(rangarthingYtraPools, slug);
 
-const WINTER_LINES = {
-  hella: [
-    "Mánudaga - föstudaga 06:30 - 21:00",
-    "Laugardaga - sunnudaga 10:00 - 16:00",
-  ],
-  laugaland: [
-    "Mánudaga Lokað",
-    "Þriðjudaga 15:00 - 19:00",
-    "Miðvikudaga Lokað",
-    "Fimmtudaga 15:00 - 19:00",
-    "Föstudaga Lokað",
-    "Laugardaga Lokað",
-    "Sunnudaga Lokað",
-  ],
-};
+// Hellu winter, one line in the 18 Aug 2026 news item (raw HTML).
+const HELLA_WINTER_LINE = "Virka daga: 06:30 - 21:00 Helgar: 10:00 - 16:00";
+// Guard: the same news item's prose line about the winter start — a
+// changed news item must fail loudly instead of publishing stale hours.
+// (No explicit summer-weekend line exists on the page, so there is no
+// summer guard for Hellu.)
+const HELLA_NEWS_GUARD = "Sundlaugin Hellu heldur sumaropnun fram yfir næstu helgi en vetraropnun fer af stað helgina 29.-30. ágúst.";
 
-// Summer guard only (see header).
-const SUMMER_LINES = {
-  hella: [
-    "Mánudaga - föstudaga 06:30 - 21:00",
-    "Laugardaga - sunnudaga 10:00 - 19:00",
-  ],
-  laugaland: [
-    "Föstudaga 14:00 - 21:00",
-    "Laugardaga 10:00 - 19:00",
-    "Sunnudaga 10:00 - 15:00",
-  ],
-};
+// Laugaland winter: only the two open days are listed (raw HTML).
+const LAUGALAND_WINTER_LINES = [
+  "Þriðjudagar 15:00 - 19:00",
+  "Fimmtudagar 15:00-19:00",
+];
+
+// Laugaland summer (guard only — summer is outside the edition window).
+const LAUGALAND_SUMMER_LINES = [
+  "Föstudagar: 14:00 – 21:00",
+  "Laugardagar: 10:00 – 19:00",
+  "Sunnudagar: 10:00 – 15:00",
+];
 
 // Hellu Christmas 2026, from the official holiday rules (see header).
 // 23 Dec is a normal weekday — no exception.
@@ -97,15 +93,33 @@ function christmasExceptions(rows) {
   }));
 }
 
+function parseHella(lines) {
+  assertCapturedLines(lines, [HELLA_WINTER_LINE, HELLA_NEWS_GUARD]);
+  return weekFromPairs(parseDayValuePairs(HELLA_WINTER_LINE));
+}
+
+function parseLaugaland(lines) {
+  assertCapturedLines(lines, [
+    "Sumaropnun 2026",
+    "Vetraropnun 2026-2027",
+    ...LAUGALAND_SUMMER_LINES,
+    ...LAUGALAND_WINTER_LINES,
+  ]);
+  // Winter lists only the open days; every other day is closed.
+  return buildWeek([
+    ...LAUGALAND_WINTER_LINES.map(line => parseWeekdayLine(line)),
+    { indexes: [0, 2, 4, 5, 6], slots: [] },
+  ]);
+}
+
 export function parseRangarthingYtraPool(html, source, slug) {
   checkEdition(source);
   if (!isRangarthingYtraPool(slug)) throw new Error("Unknown Rangárþing ytra pool: " + slug);
   const $ = load(html);
   const lines = pageLines($);
-  assertCapturedLines(lines, WINTER_LINES[slug]);
-  assertCapturedLines(lines, SUMMER_LINES[slug]);
+  const week = slug === "hella" ? parseHella(lines) : parseLaugaland(lines);
   return {
-    hours: [regularHours("Vetraropnun", "swim", weekFromLines(WINTER_LINES[slug]), EDITION_START, EDITION_END, source)],
+    hours: [regularHours("Vetraropnun", "swim", week, EDITION_START, EDITION_END, source)],
     exceptions: slug === "hella" ? christmasExceptions(HELLA_CHRISTMAS) : unconfirmedExceptions(CHRISTMAS_DATES),
   };
 }

@@ -4,17 +4,18 @@ import { parseGrindavikPool, grindavikVenuesForRefresh } from "../scripts/grinda
 
 const source = { url: "https://grindavik.is/ithrottamannvirki", checkedAt: "2026-12-08T10:00:00Z" };
 
-// Captured page text, 2026-12-08 (18 Nov 2026 news).
+// Captured page HTML shape, 2026-12-09 (live raw HTML: <li> lines
+// under "Opnunartími íþróttamannvirkja", nominative-plural day names).
 const page = `<main>
 <h2>Íþróttamannvirki</h2>
 <ul>
-<li>Mánudaga 14:00 - 21:00</li>
-<li>Þriðjudaga 08:00 - 18:00</li>
-<li>Miðvikudaga 08:00 - 21:00</li>
-<li>Fimmtudaga 08:00 - 18:00</li>
-<li>Föstudaga 08:00 - 18:00</li>
-<li>Laugardaga 12:00 - 17:00</li>
-<li>Sunnudaga Lokað</li>
+<li>Mánudagar: 14:00–21:00</li>
+<li>Þriðjudagar: 08:00–18:00</li>
+<li>Miðvikudagar: 08:00–21:00</li>
+<li>Fimmtudagar: 08:00–18:00</li>
+<li>Föstudagar: 08:00–18:00</li>
+<li>Laugardagar: 12:00–17:00</li>
+<li>Sunnudagar: Lokað</li>
 </ul>
 </main>`;
 
@@ -27,7 +28,7 @@ test("Grindavík: irregular week, Sunday closed", () => {
 });
 
 test("Grindavík: throws on the September short-hours variant", () => {
-  const stale = page.replace("Þriðjudaga 08:00 - 18:00", "Þriðjudaga 08:00 - 13:00");
+  const stale = page.replace("Þriðjudagar: 08:00–18:00", "Þriðjudagar: 08:00–13:00");
   assert.throws(() => parseGrindavikPool(stale, source, "grindavik"), /Missing captured/);
 });
 
