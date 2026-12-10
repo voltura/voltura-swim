@@ -4518,16 +4518,286 @@
         {
           "id": "fi-hameenlinnan-uimahalli",
           "name": "Hämeenlinnan uimahalli",
-          "website": "https://api.lipas.fi/v1/sports-places/505815",
+          "website": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntapaikat/uimahallit/hameenlinnan-uimahalli/",
           "environment": "indoor",
           "address": "Uimarinkatu 14, 13100 HÄMEENLINNA",
           "location": [
             60.99189470653066,
             24.4665541038503
           ],
-          "hours": [],
+          "hours": [
+            {
+              "label": "Kassan aukiolo",
+              "kind": "entry",
+              "validFrom": "2026-12-05",
+              "validTo": "2027-01-10",
+              "week": [
+                [
+                  {
+                    "start": 360,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 960
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 960
+                  }
+                ]
+              ],
+              "notes": [],
+              "source": {
+                "url": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntapaikat/uimahallit/hameenlinnan-uimahalli/",
+                "checkedAt": "2026-12-10T21:46:00.000Z"
+              }
+            },
+            {
+              "label": "Yleisöuinti",
+              "kind": "swim",
+              "validFrom": "2026-12-05",
+              "validTo": "2027-01-10",
+              "week": [
+                [
+                  {
+                    "start": 360,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 990
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 990
+                  }
+                ]
+              ],
+              "notes": [],
+              "source": {
+                "url": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntapaikat/uimahallit/hameenlinnan-uimahalli/",
+                "checkedAt": "2026-12-10T21:46:00.000Z"
+              }
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-05",
+              "to": "2026-12-05",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 960
+                }
+              ]
+            },
+            {
+              "from": "2026-12-06",
+              "to": "2026-12-06",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 1170
+                }
+              ]
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 960
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 840
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 960
+                }
+              ]
+            },
+            {
+              "from": "2026-12-05",
+              "to": "2026-12-05",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 990
+                }
+              ]
+            },
+            {
+              "from": "2026-12-06",
+              "to": "2026-12-06",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 990
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 870
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 990
+                }
+              ]
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -4571,38 +4841,76 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntapaikat/uimahallit/hameenlinnan-uimahalli/",
+                "checkedAt": "2026-12-10T21:46:00.000Z"
+              }
             },
             "hotTub": {
               "available": null
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntapaikat/uimahallit/hameenlinnan-uimahalli/",
+                "checkedAt": "2026-12-10T21:46:00.000Z"
+              }
             },
             "classes": {
               "available": null
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntapaikat/uimahallit/hameenlinnan-uimahalli/",
+                "checkedAt": "2026-12-10T21:46:00.000Z"
+              }
+            },
+            "relaxArea": {
+              "available": true,
+              "source": {
+                "url": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntapaikat/uimahallit/hameenlinnan-uimahalli/",
+                "checkedAt": "2026-12-10T21:46:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntapaikat/uimahallit/hameenlinnan-uimahalli/",
+                "checkedAt": "2026-12-10T21:46:00.000Z"
+              }
             }
           },
           "schedules": [],
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://api.lipas.fi/v1/sports-places/505815",
-              "checkedAt": ""
+              "url": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntapaikat/uimahallit/hameenlinnan-uimahalli/",
+              "checkedAt": "2026-12-10T21:46:00.000Z"
             },
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505815",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "visit": {
+              "url": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntapaikat/uimahallit/hameenlinnan-uimahalli/",
+              "checkedAt": "2026-12-10T21:46:00.000Z"
             }
           },
           "visit": {
             "notes": [
-              "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä."
+              "Lipunmyynti päättyy tuntia ja uinti puoli tuntia ennen uimahallin sulkemista. Uinti- ja kuntoiluaika on enintään kaksi tuntia.",
+              "Vesivoimistelualtaaseen johtaa luiska. Esteettömän erillispukutilan voi varata; siellä on oma pesutila ja sauna."
             ],
             "links": [
               {
                 "title": "Aukiolo ja sisäänpääsy",
-                "url": "https://api.lipas.fi/v1/sports-places/505815"
+                "url": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntapaikat/uimahallit/hameenlinnan-uimahalli/"
+              },
+              {
+                "title": "Poikkeusaukiolot",
+                "url": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntatilojen-varaukset/liikuntahallien-poikkeusaukiolot/"
               },
               {
                 "title": "LIPAS · Jyväskylän yliopisto",
@@ -21514,16 +21822,266 @@
         {
           "id": "fi-lammin-uimahalli",
           "name": "Lammin uimahalli",
-          "website": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/",
+          "website": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntapaikat/uimahallit/lammin-uimahalli/",
           "environment": "indoor",
           "address": "Lamminraitti 37, 16900 Lammi",
           "location": [
             61.0825568307613,
             25.0055157328643
           ],
-          "hours": [],
+          "hours": [
+            {
+              "label": "Kassan aukiolo",
+              "kind": "entry",
+              "validFrom": "2026-12-05",
+              "validTo": "2027-01-10",
+              "week": [
+                [],
+                [
+                  {
+                    "start": 360,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 780,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 780,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 960
+                  }
+                ],
+                []
+              ],
+              "notes": [],
+              "source": {
+                "url": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntapaikat/uimahallit/lammin-uimahalli/",
+                "checkedAt": "2026-12-10T21:46:00.000Z"
+              }
+            },
+            {
+              "label": "Yleisöuinti",
+              "kind": "swim",
+              "validFrom": "2026-12-05",
+              "validTo": "2027-01-10",
+              "week": [
+                [],
+                [
+                  {
+                    "start": 360,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 780,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 780,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 990
+                  }
+                ],
+                []
+              ],
+              "notes": [],
+              "source": {
+                "url": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntapaikat/uimahallit/lammin-uimahalli/",
+                "checkedAt": "2026-12-10T21:46:00.000Z"
+              }
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-05",
+              "to": "2026-12-05",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 960
+                }
+              ]
+            },
+            {
+              "from": "2026-12-06",
+              "to": "2026-12-06",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 780,
+                  "end": 1140
+                }
+              ]
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 960
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 840
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 780,
+                  "end": 1140
+                }
+              ]
+            },
+            {
+              "from": "2026-12-05",
+              "to": "2026-12-05",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 990
+                }
+              ]
+            },
+            {
+              "from": "2026-12-06",
+              "to": "2026-12-06",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 780,
+                  "end": 1170
+                }
+              ]
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 990
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 870
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 780,
+                  "end": 1170
+                }
+              ]
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -21557,36 +22115,62 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntapaikat/uimahallit/lammin-uimahalli/",
+                "checkedAt": "2026-12-10T21:46:00.000Z"
+              }
             },
             "hotTub": {
               "available": null
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntapaikat/uimahallit/lammin-uimahalli/",
+                "checkedAt": "2026-12-10T21:46:00.000Z"
+              }
             },
             "classes": {
               "available": null
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntapaikat/uimahallit/lammin-uimahalli/",
+                "checkedAt": "2026-12-10T21:46:00.000Z"
+              }
             }
           },
           "schedules": [],
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/",
-              "checkedAt": ""
+              "url": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntapaikat/uimahallit/lammin-uimahalli/",
+              "checkedAt": "2026-12-10T21:46:00.000Z"
             },
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505879",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "visit": {
+              "url": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntapaikat/uimahallit/lammin-uimahalli/",
+              "checkedAt": "2026-12-10T21:46:00.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Lipunmyynti päättyy tuntia ja uinti puoli tuntia ennen uimahallin sulkemista. Uinti- ja kuntoiluaika on enintään kaksi tuntia.",
+              "Henkilökunta avustaa tarvittaessa allashissin käytössä isoon altaaseen ja terapia-altaaseen. Sisäänkäynnin ovi on raskas, ja kynnykset ovat yli 2 cm."
+            ],
             "links": [
               {
                 "title": "Aukiolo ja sisäänpääsy",
-                "url": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/"
+                "url": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntapaikat/uimahallit/lammin-uimahalli/"
+              },
+              {
+                "title": "Poikkeusaukiolot",
+                "url": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntatilojen-varaukset/liikuntahallien-poikkeusaukiolot/"
               },
               {
                 "title": "LIPAS · Jyväskylän yliopisto",
