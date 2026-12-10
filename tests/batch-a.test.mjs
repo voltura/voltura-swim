@@ -254,11 +254,15 @@ test("Nora reads the h2 ordinary rows and closes on unlisted Christmas dates", (
     <h2>Öppettider under jul och nyår 2026</h2>
     <p>Vecka 52</p><p>21 december 13–14 pensionärsbad</p><p>22 december 6–8 motionssim, 13–19 alla</p>
     <p>23 december 13–17</p><p>29 december 6–8 motionssim, 13–19 alla</p>
-    <p>Övriga dagar och tider stängt. Ordinarie öppettider från 11 januari.</p></article></main>`;
+    <div>5 januari 13-18 öppet för alla</div><p>Övriga dagar och tider stängt. Ordinarie öppettider från 11 januari.</p></article></main>`;
   const school = `<main><article><h3>Höstterminen 2026</h3><p>Terminsstart: onsdag 19 augusti</p>
     <p>Höstlov: vecka 44 (26 – 30 oktober)</p><p>Jullov: måndag 21 december – fredag 8 januari 2027</p>
     <h3>Vårterminen 2027</h3><p>Sportlov: vecka 8 (22 – 26 februari)</p><p>Påsklov vecka 13 (29 mars – 2 april)</p></article></main>`;
   const section = parse("nora-simhall", html, school);
+  const january = parseRegistered(venue("nora-simhall"), html, undefined, "2027-01-02", "2027-01-02T05:10:00Z", school).sections[0];
+  assert.deepEqual(hoursFor(january, january.hours[0], "2027-01-05"), [{ start: 780, end: 1080 }]);
+  assert.equal(january.exceptions.some(item => item.from.startsWith("2028")), false);
+  assert.throws(() => parse("nora-simhall", html, school.replace("<h3>Höstterminen 2026</h3>", "")), /term year/u);
   assert.equal(opens(section), "opens");
   assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-10"), [{ start: 900, end: 1140 }]);
   assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-22"), [
@@ -413,13 +417,21 @@ test("Tranås reads strong headings and two-column Christmas rows", () => {
 
 test("Strandbadet accepts the v. 50-5 week wrap and no holiday section", () => {
   const table = rows => `<table><tr><th>Dag</th><th>Tid</th></tr>${rows.map(([day, time]) => `<tr><td>${day}</td><td>${time}</td></tr>`).join("")}</table>`;
-  const html = `<main>
+  const html = `<main><time datetime="2026-12-08T15:56:13+01:00">2026-12-08</time>
     <div class="sv-text-portlet"><h3>Öppettider Allmänhetens bad</h3>${table([["Måndag", "09.00–14.00"], ["Tisdag", "11.30–19.30"], ["Onsdag", "11.30–19.30"], ["Torsdag", "11.30–16.00"], ["Fredag", "11.30–19.30"], ["Lördag", "09.00–15.00"], ["Söndag", "10.00–15.00"]])}</div>
     <div class="sv-text-portlet"><h3>Öppettider Djungelbadet</h3>${table([["Måndag", "09.00–14.00"], ["Tisdag", "11.30–19.30"], ["Onsdag", "11.30–19.30"], ["Torsdag", "11.30–16.00"], ["Fredag", "11.30–19.30"], ["Lördag", "09.00–15.00"], ["Söndag", "09.00–15.00"]])}</div>
     <div class="sv-text-portlet"><h3>Öppettider Motionssim utan allmänhetens bad</h3>${table([["Tisdag", "06.15–08.00, 10.30–11.30"], ["Onsdag", "06.15–08.00"], ["Torsdag", "16.00 - 19.30 (v. 50-5)"], ["Fredag", "06.15–08.00, 09.30–11.30"], ["Söndag", "09.00–10.00"]])}</div>
     <div class="sv-text-portlet"><h3>Gym/träningspassets ordinarie öppettider</h3>${table([["Måndag", "06.00–21.00"], ["Tisdag", "06.00–21.00"], ["Onsdag", "06.00–21.00"], ["Torsdag", "06.00–21.00"], ["Fredag", "06.00–21.00"], ["Lördag", "06.00–21.00"], ["Söndag", "06.00–21.00"]])}</div></main>`;
   const section = parse("strandbadet-karlskoga", html);
   assert.equal(opens(section), "opens");
+  assert.throws(() => parse("strandbadet-karlskoga", html.replace(/<time.*?<\/time>/u, "")), /publication date/u);
+  const january = parseRegistered(venue("strandbadet-karlskoga"), html, undefined, "2027-01-02", "2027-01-02T05:10:00Z").sections[0];
+  assert.deepEqual(january.exceptions, section.exceptions);
+  assert.deepEqual(section.exceptions.map(item => item.from), ["2026-12-10", "2026-12-17", "2026-12-24", "2026-12-31",
+    "2027-01-07", "2027-01-14", "2027-01-21", "2027-01-28", "2027-02-04"]);
+  const noWeek53 = parse("strandbadet-karlskoga", html.replaceAll("2026-12-08", "2027-12-08"));
+  assert.equal(noWeek53.exceptions.length, 8);
+  assert.equal(new Set(noWeek53.exceptions.map(item => item.from)).size, 8);
   const motion = section.hours.find(group => group.label === "Motionssim utan allmänhetens bad");
   assert.deepEqual(hoursFor(section, motion, "2026-12-10"), [{ start: 960, end: 1170 }]);
   assert.deepEqual(hoursFor(section, motion, "2026-12-11"), [{ start: 375, end: 480 }, { start: 570, end: 690 }]);
@@ -477,7 +489,7 @@ test("Vetlanda reads the flat h2 sections for both the bath and Myresjö", () =>
 });
 
 test("Västervik reads the flat weekday rows and the comma-separated deviations", () => {
-  const html = `<main><h1>Öppettider</h1>
+  const html = `<main><h1>Öppettider</h1><h2>Öppettider i bassängerna 17 augusti till och med 11 juni</h2>
     <p>Måndagar 13.00-15.30</p>
     <p>Tisdagar 6.00-20.30 Vuxenkväll från klockan 18.30</p>
     <p>Onsdagar 6.00-12.00, 14.00-19.30, Torsdagar 6.00-20.30, Fredagar 8.00-19.30, Lördagar 9.00-15.30, Söndagar 9.00-14.30</p>
@@ -485,9 +497,16 @@ test("Västervik reads the flat weekday rows and the comma-separated deviations"
     <p><strong>Omklädningsrummen och anläggningen stänger 30 minuter efter bassängen.</strong></p>
     <h2>Avvikande öppettider:</h2>
     <p>23 december 6.00-10.30, 14.00-17.30</p>
-    <p>24 december Stängt, 25 december 9.00-14.30, 26 december 9.00-14.30, 30 december 6.00-17.30, 31 december 9.00-12.30, 1 januari Stängt, 5 januari 6.00-17.30, 6 januari 9.00-14.30</p></main>`;
+    <p>24 december Stängt, 25 december 9.00-14.30, 26 december 9.00-14.30, 30 december 6.00-17.30, 31 december 9.00-12.30, 1 januari Stängt, 5 januari 6.00-17.30, 6 januari 9.00-14.30</p><p>Sidan senast granskad den 18 november 2026</p></main>`;
   const section = parse("vasterviks-simhall", html);
   assert.equal(opens(section), "opens");
+  const january = parseRegistered(venue("vasterviks-simhall"), html, undefined, "2027-01-02", "2027-01-02T05:10:00Z").sections[0];
+  assert.deepEqual(january.exceptions, section.exceptions);
+  assert.deepEqual([january.hours[0].validFrom, january.hours[0].validTo], ["2026-08-17", "2027-06-11"]);
+  assert.deepEqual(hoursFor(january, january.hours[0], "2027-01-06"), [{ start: 540, end: 870 }]);
+  assert.equal(hoursFor(january, january.hours[0], "2028-01-06"), null);
+  assert.equal(hoursFor(january, january.hours[0], "2027-06-12"), null);
+  assert.throws(() => parse("vasterviks-simhall", html.replace(/<p>Sidan senast.*?<\/p>/u, "")), /unambiguous/u);
   assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-10"), [{ start: 360, end: 1230 }]);
   assert.deepEqual(publicHoursFor(section, section.hours[0], "2026-12-10"), [{ start: 360, end: 1170 }]);
   assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-24"), []);

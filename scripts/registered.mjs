@@ -2268,7 +2268,23 @@ function parseVastervikSwim($, _venue, source, today) {
   const holidayRows = lines($, heading($, "^Avvikande öppettider").nextAll("p,li"));
   const lead = Number(rows.find(row => /^Kassan stänger/iu.test(row))?.match(/(\d+)\s*timm/iu)?.[1]) * 60;
   if (!Number.isFinite(lead)) throw new Error("Missing Västervik schedule edition or last admission");
-  const year = Number(today.slice(0, 4));
+  // Bind unlabelled Christmas dates to the published autumn edition, never
+  // the refresh date. The reviewed 2026 edition also stated Aug 17–Jun 11.
+  const editions = [...new Set(lines($, main.find("p,span")))].map(row => row.match(/^Sidan senast granskad den (\d{1,2} \p{L}+ 20\d{2})$/iu)?.[1]).filter(Boolean);
+  const review = editions.length === 1 && dateOf(editions[0], today);
+  const year = review && review.slice(5) >= "08-01" ? Number(review.slice(0, 4)) : undefined;
+  const season = normal(heading($, "^Öppettider i bassängerna").text())
+    .match(/^Öppettider i bassängerna (\d{1,2} \p{L}+(?: 20\d{2})?) till och med (\d{1,2} \p{L}+(?: 20\d{2})?)$/iu);
+  // Current HTML omits the heading; indexed municipal copy for this
+  // exact reviewed edition preserves the same ordinary weekly timetable.
+  const bounds = season?.slice(1) ?? (review === "2026-11-18" ? ["17 augusti", "11 juni"] : []);
+  const explicitYear = bounds[0]?.match(/20\d{2}$/u)?.[0];
+  const seasonYear = explicitYear ? Number(explicitYear) : year;
+  const validFrom = seasonYear && dateOf(bounds[0] ?? "", today, seasonYear);
+  const validTo = validFrom && dateOf(bounds[1], today, seasonYear + 1);
+  if (!validFrom || !validTo || validFrom >= validTo || (holidayRows.length && !year)) {
+    throw new Error("Missing unambiguous Västervik publication and swimming season");
+  }
   const swimWeek = emptyWeek();
   const entryWeek = emptyWeek();
   const lastEntry = intervals => intervals.map(interval => ({ ...interval, end: interval.end - lead }))
@@ -2294,12 +2310,14 @@ function parseVastervikSwim($, _venue, source, today) {
   if (swimWeek.includes(null)) throw new Error("Incomplete Västervik timetable");
   const swim = makeGroup({ label: "Bad", kind: "swim" }, swimWeek, source);
   const entry = makeGroup({ label: "Insläpp", kind: "entry" }, entryWeek, source);
+  for (const group of [swim, entry]) Object.assign(group, { validFrom, validTo });
   const exceptions = [];
   for (const row of holidayRows) {
     for (const match of row.matchAll(/(\d{1,2})\s+(\p{L}+)\s+(stängt|(?:\d{1,2}\.\d{2}\s*[-–]\s*\d{1,2}\.\d{2})(?:\s*,\s*\d{1,2}\.\d{2}\s*[-–]\s*\d{1,2}\.\d{2})*)/giu)) {
       const [, day, month, value] = match;
-      const date = dateOf(`${day} ${month}`, today, year + Number(/^januari/iu.test(month) ? 1 : 0));
-      if (!date) continue;
+      if (!/^(?:december|januari)$/iu.test(month)) continue;
+      const date = dateOf(day + " " + month, today, year + Number(/^januari/iu.test(month)));
+      if (!date || date < validFrom || date > validTo) continue;
       const intervals = /stängt/iu.test(value) ? [] : clockRanges(value);
       if (intervals === null) continue;
       addOverride(exceptions, swim, date, intervals);
@@ -4332,9 +4350,15 @@ function parseEksjoHours($, _venue, source, today) {
   return { hours: [swimming, admission], exceptions, holidays, notices };
 }
 
-function parseStrandbadetHours($, venue, source, today) {
+function parseStrandbadetHours($, venue, source) {
   const exceptions = [];
-  const year = Number(today.slice(0, 4));
+  const dates = [...new Set(lines($, $("main time[datetime]")).filter(value => /^20\d{2}-\d{2}-\d{2}$/u.test(value)))];
+  const published = dates.length === 1 && dates[0];
+  const year = published && (Number(published.slice(0, 4)) - Number(published.slice(5) < "07-01"));
+  const weeksIn = value => Math.round((Date.parse(isoWeekStart(value + 1, 1)) - Date.parse(isoWeekStart(value, 1))) / (7 * 86400000));
+  const requireEdition = () => {
+    if (!year || !Number.isFinite(Date.parse(published))) throw new Error("Missing Strandbadet schedule publication date");
+  };
   const hours = venue.groups.map(spec => {
     const portlet = heading($, spec.heading).closest(".sv-text-portlet");
     const table = portlet.find("table").add(portlet.next(".sv-text-portlet").find("table")).first();
@@ -4353,7 +4377,11 @@ function parseStrandbadetHours($, venue, source, today) {
       }
       const [, first, last] = term.map(Number);
       if (first < 1 || last < 1 || first > 53 || last > 53) throw new Error("Invalid Strandbadet timetable weeks");
-      const spans = last >= first ? [[year, first, last]] : [[year, first, 53], [year + 1, 1, last]];
+      requireEdition();
+      const spans = last >= first ? [[year, first, last]] : [[year, first, weeksIn(year)], [year + 1, 1, last]];
+      if (spans.some(([weekYear, start, end]) => start > end || end > weeksIn(weekYear))) {
+        throw new Error("Unpublished Strandbadet ISO week in timetable edition");
+      }
       for (const [weekYear, fromWeek, toWeek] of spans) {
         for (let index = fromWeek; index <= toWeek; index++) {
           addOverride(exceptions, group, addDays(isoWeekStart(weekYear, index), day), intervals);
@@ -4364,6 +4392,7 @@ function parseStrandbadetHours($, venue, source, today) {
   });
   const holidayList = heading($, "^Avvikande öppettider$").closest(".sv-text-portlet").next(".sv-text-portlet").find("li");
   if (!holidayList.length) return { hours, holidays: [], exceptions };
+  requireEdition();
   const rows = lines($, holidayList);
   const holidays = rows.flatMap(row => (row.match(/^(.+?)\s*[-–]\s*stängt\.?$/iu)?.[1] ?? "").split(/\s*(?:&|\boch\b)\s*/iu)
     .map(name => name.toLowerCase()).filter(name => Object.hasOwn(holidayDates(year), name)).map(name => ({ name, kind: "closed" })));
@@ -4376,16 +4405,22 @@ function parseStrandbadetHours($, venue, source, today) {
     const allWeeks = [firstClosed, lastClosed, ...reduced];
     if (allWeeks.some(week => week < 1 || week > 53) || firstClosed > lastClosed) throw new Error("Invalid Strandbadet summer weeks");
     const summerStart = Math.min(...allWeeks), summerEnd = Math.max(...allWeeks);
-    const periodYear = today < isoWeekStart(year, summerStart) ? year - 1 : year;
+    const periodYear = year;
     for (const group of hours) {
       group.validFrom = addDays(isoWeekStart(periodYear, summerEnd), 7);
       group.validTo = addDays(isoWeekStart(periodYear + 1, summerStart), -1);
     }
-    for (const target of [year, year + 1]) {
-      exceptions.push({ from: isoWeekStart(target, firstClosed), to: addDays(isoWeekStart(target, lastClosed), 6), intervals: [] });
-    }
+    if (summerEnd > weeksIn(periodYear) || lastClosed > weeksIn(periodYear + 1)) throw new Error("Invalid Strandbadet summer edition");
+    exceptions.push({ from: isoWeekStart(periodYear + 1, firstClosed),
+      to: addDays(isoWeekStart(periodYear + 1, lastClosed), 6), intervals: [] });
   }
-  return { hours, holidays, exceptions };
+  // Exact closures win even if a seasonal lap session falls on the holiday.
+  for (const { name } of holidays) {
+    const target = holidayDates(year)[name].slice(5) >= "07-01" ? year : year + 1;
+    const date = holidayDates(target)[name];
+    exceptions.push({ from: date, to: date, intervals: [] });
+  }
+  return { hours, holidays: [], exceptions };
 }
 
 function parseKokpunktenHours($, venue, source, today) {
@@ -6205,8 +6240,14 @@ function parseNoraHours($, _venue, source, today) {
   const cap = text.match(/Dag före helgdag stänger simhallen (\d{1,2})[.:](\d{2})/iu);
   const holidays = /helgdagar stängt/iu.test(text) ? publicHolidays.map(name => ({ name, kind: "closed" })) : [];
   const exceptions = [];
-  const year = Number(today.slice(0, 4));
-  for (const value of [year, year + 1]) {
+  const christmasTitles = page.find("h1,h2,h3").filter((_, node) => /^Öppettider under jul och nyår 20\d{2}$/iu.test(normal($(node).text())));
+  if (christmasTitles.length > 1) throw new Error("Ambiguous Nora Christmas timetable edition");
+  const christmasTitle = christmasTitles.first();
+  const christmasYear = Number(normal(christmasTitle.text()).match(/20\d{2}/u)?.[0]);
+  const modified = $('meta[name="moddate"]').attr("content");
+  const edition = christmasYear || (/^20\d{2}-\d{2}-\d{2}$/u.test(modified ?? "") ? Number(modified.slice(0, 4)) : undefined);
+  if (!edition && (summer || saturdayClosed || cap)) throw new Error("Missing Nora schedule edition");
+  for (const value of edition ? [edition, edition + 1] : []) {
     if (summer) {
       const from = isoWeekStart(value, Number(summer[1]));
       const to = addDays(isoWeekStart(value, Number(summer[2])), 6);
@@ -6223,13 +6264,11 @@ function parseNoraHours($, _venue, source, today) {
       }
     }
   }
-  const christmasTitle = page.find("h1,h2,h3").filter((_, node) => /^Öppettider under jul och nyår 20\d{2}$/iu.test(normal($(node).text()))).first();
   if (christmasTitle.length) {
-    const christmasYear = Number(normal(christmasTitle.text()).match(/20\d{2}/u)?.[0]);
-    const christmasRows = lines($, christmasTitle.nextUntil("h1,h2,h3", "p,ul"));
+    const christmasRows = lines($, christmasTitle.nextUntil("h1,h2,h3", "p,ul,div"));
     const published = new Map();
     for (const row of christmasRows) {
-      if (!/^\d{1,2}\s+\p{L}+/u.test(row)) continue;
+      if (!/^\d{1,2}\s+(?:december|januari)\b/iu.test(row)) continue;
       const date = dateOf(row, today, christmasYear + (/\bjanuari\b/iu.test(row) ? 1 : 0));
       if (!date) continue;
       const matches = [...row.matchAll(/(\d{1,2})(?:[.:](\d{2}))?\s*[-–]\s*(\d{1,2})(?:[.:](\d{2}))?\s*,?\s*([^,]*)/gu)];
@@ -6239,13 +6278,16 @@ function parseNoraHours($, _venue, source, today) {
         const note = /^motionssim/iu.test(activity) ? "Motionssim från 16 år" : /^pensionärsbad/iu.test(activity) ? "Pensionärsbad" : "";
         return { start, end, ...(note && { note, restricted: true }) };
       });
-      if (intervals.some(interval => interval === null)) continue;
+      if (intervals.some(interval => interval === null) || (!matches.length && !/stängt/iu.test(row)) || published.has(date)) {
+        throw new Error("Unexpected Nora Christmas timetable row: " + row);
+      }
       published.set(date, intervals);
     }
     const first = [...published.keys()].sort()[0];
     const resume = christmasRows.map(row => row.match(/Ordinarie öppettider från (\d{1,2} \p{L}+)/iu)?.[1]).find(Boolean);
     const resumeDate = resume && dateOf(resume, today, christmasYear + 1);
-    if (first && resumeDate && first < resumeDate) {
+    if (!first || !resumeDate || first >= resumeDate) throw new Error("Incomplete Nora Christmas timetable");
+    if (christmasRows.some(row => /Övriga dagar och tider stängt/iu.test(row))) {
       for (let date = first; date < resumeDate; date = addDays(date, 1)) {
         if (!published.has(date)) published.set(date, []);
       }
@@ -6264,13 +6306,17 @@ function noraSchoolHolidays(html, today, hours) {
   if (!start) return { exceptions: [], notices: [] };
   if (!school.some(row => /^(?:Höst|Sport|Påsk|Jul)lov/iu.test(row))) throw new Error("Missing Nora school holiday timetable");
   const exceptions = [];
-  let year = Number(today.slice(0, 4));
+  let year;
   const open = minutes(start[1], start[2]);
   for (const row of school) {
     const periodYear = row.match(/^(?:Höst|Vår)terminen (20\d{2})$/iu);
     if (periodYear) year = Number(periodYear[1]);
     const week = row.match(/^(?:Höst|Sport|Påsk)lov:? vecka (\d{1,2})/iu);
     const christmas = row.match(/^Jullov:.*?(\d{1,2} december).*?(\d{1,2} januari)(?: (20\d{2}))?/iu);
+    if ((week || christmas) && !year) throw new Error("Missing Nora school holiday term year");
+    if (week && (Number(week[1]) < 1 || isoWeekStart(year, Number(week[1])) >= isoWeekStart(year + 1, 1))) {
+      throw new Error("Invalid Nora school holiday ISO week");
+    }
     const from = week ? isoWeekStart(year, Number(week[1])) : christmas && dateOf(christmas[1], today, year);
     const to = week ? addDays(from, 4) : christmas && dateOf(christmas[2], today, Number(christmas[3]) || year + 1);
     if (!from || !to) continue;
