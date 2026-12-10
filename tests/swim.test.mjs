@@ -471,10 +471,10 @@ test("Småland venue sources scope Strandvägen contact and verify Kaskad's reop
   const booking = `<main><p>${nybro.requiredText}</p><div id="contact"><div class="contactContent"><h3>Sport och fritid</h3>
     <p>Telefon: 0481-453 21<br>E-post: <a href="mailto:fritid@nybro.se">fritid@nybro.se</a></p></div></div></main>
     <footer><a href="tel:048145000">0481-45 000</a></footer>`;
-  const renovation = `<main><h1>Vattenpalatset Kaskad har stängt för renovering</h1><div class="c-article">
-    <p>Den 30 juni stängde Kaskad för renovering. Den beräknade renoveringstiden är 12 till 18 månader och innebär att både bad och gym hålls stängt.</p>
-    <p>Det kommunala bolaget TUFAB äger fastigheten och är ansvarig för genomförandet av renoveringen.</p>
-  </div></main>`;
+  const renovation = `<main><article class="c-article"><h1>Vattenpalatset Kaskad har stängt för renovering</h1>
+    <div><div dir="auto">Den 30 juni stängde Kaskad för renovering. Den beräknade renoveringstiden är 12 till 18 månader och innebär att både bad och gym hålls stängt.</div></div>
+    <div dir="auto">Det kommunala bolaget TUFAB äger fastigheten och är ansvarig för genomförandet av renoveringen.</div>
+  </article></main>`;
   const project = opening => `<main><div class="c-article"><p>Planering inför ${opening}.</p></div></main>`;
   const collect = (opening, prior) => importRegistered(async url => {
     if (url === nybro.contactUrl && prior) throw new Error("Contact request failed");

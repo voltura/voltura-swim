@@ -34619,7 +34619,7 @@
     }, {
       "url": "https://tingsryd.se/nyheter/vattenpalatset-kaskad-stanger-den-30-juni/",
       "title": "Kommunens information om renoveringen",
-      "selector": "main .c-article p",
+      "selector": "main article.c-article div[dir='auto']",
       "rules": [{
         "pattern": "^Den 30 juni stängde Kaskad för renovering\\..*både bad och gym hålls stängt\\.",
         "text": "Både bad och gym är stängda sedan 30 juni 2026."
