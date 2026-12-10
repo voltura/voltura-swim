@@ -4647,26 +4647,26 @@
       }]
     }],
     "amenitiesPage": {
-      "url": "https://tranas.se/uppleva-och-gora/simhallen/trivselregler-i-simhallen/",
+      "url": "https://tranas.se/uppleva-och-gora/idrott-och-anlaggningar/simhallen/trivselregler-i-simhallen/",
       "keys": ["cafe"],
       "evidence": { "cafe": "^Går bra att använda mobilen när du swishar caféet\\.$" }
     },
     "poolTemperatures": {
-      "url": "https://tranas.se/uppleva-och-gora/simhallen/minibad-och-intygsbad/",
+      "url": "https://tranas.se/uppleva-och-gora/idrott-och-anlaggningar/simhallen/minibad-och-intygsbad/",
       "heading": "Varmare temperatur i lilla bassängen",
       "prefixes": { "Undervisningsbassängen": "Lilla bassängen är nu tempererad till " }
     },
     "poolLaneCounts": {
-      "url": "https://tranas.se/uppleva-och-gora/simhallen/",
+      "url": "https://tranas.se/uppleva-och-gora/idrott-och-anlaggningar/simhallen/",
       "prefixes": { "Stora bassängen": "Välkommen till Tranås simhall!" }
     },
     "name": "Tranås simhall",
     "operator": "Tranås kommun",
     "municipalityCode": "0687",
     "format": "tranasHours",
-    "url": "https://tranas.se/uppleva-och-gora/simhallen/",
-    "hoursUrl": "https://tranas.se/uppleva-och-gora/simhallen/oppettider-i-simhallen/",
-    "factsUrl": "https://tranas.se/uppleva-och-gora/simhallen/information-om-tranas-simhall/",
+    "url": "https://tranas.se/uppleva-och-gora/idrott-och-anlaggningar/simhallen/",
+    "hoursUrl": "https://tranas.se/uppleva-och-gora/idrott-och-anlaggningar/simhallen/oppettider-i-simhallen/",
+    "factsUrl": "https://tranas.se/uppleva-och-gora/idrott-och-anlaggningar/simhallen/information-om-tranas-simhall/",
     "address": "Frejavägen 2",
     "district": "Tranås",
     "location": [58.031809, 14.988314],
@@ -4687,8 +4687,8 @@
     "visit": {
       "notes": [],
       "links": [
-        { "title": "Minibad och intygsbad", "url": "https://tranas.se/uppleva-och-gora/simhallen/minibad-och-intygsbad/" },
-        { "title": "Aktuellt från simhallen", "url": "https://tranas.se/uppleva-och-gora/simhallen/aktuellt-fran-simhallen/" }
+        { "title": "Minibad och intygsbad", "url": "https://tranas.se/uppleva-och-gora/idrott-och-anlaggningar/simhallen/minibad-och-intygsbad/" },
+        { "title": "Aktuellt från simhallen", "url": "https://tranas.se/uppleva-och-gora/idrott-och-anlaggningar/simhallen/aktuellt-fran-simhallen/" }
       ]
     },
     "photoSources": [

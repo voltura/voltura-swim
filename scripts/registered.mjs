@@ -2847,19 +2847,22 @@ function parseKirunaSwim($, venue, source, today) {
     const group = makeGroup(spec, week.map(windows => windows ?? []), source);
     if (venue.schoolYearEnds) group.validTo = venue.schoolYearEnds;
     const season = normal(header.text()).match(/(20\d{2})\s*[-–/]\s*(20\d{2})/u);
+    if (venue.id === "karesuando-simhall" && (!season || Number(season[1]) + 1 !== Number(season[2]))) {
+      throw new Error("Missing Karesuando timetable season");
+    }
     if (season) {
+      // A metadata touch does not supersede Karesuando's explicit timetable season.
       const seasonEnd = season[2] + "-06-30";
-      // The operator republishes the page when the timetable changes: a page
-      // updated after the labelled season ended still shows the current
-      // hours (Karesuando: heading still says 2025-2026, page updated
-      // 24 Nov 2026). Only cap on the season when the page was not
-      // republished after the season ended.
       const modified = $("meta[name='rek:moddate']").attr("content")?.slice(0, 10);
-      if ((!modified || modified <= seasonEnd) && (!group.validTo || seasonEnd < group.validTo)) group.validTo = seasonEnd;
+      if ((venue.id === "karesuando-simhall" || !modified || modified <= seasonEnd) &&
+          (!group.validTo || seasonEnd < group.validTo)) group.validTo = seasonEnd;
     }
     if (group.validTo && group.validTo < today) group.week = emptyWeek();
     return group;
   });
+  if (venue.id === "karesuando-simhall" && groups.every(group => group.validTo < today)) {
+    return { hours: groups, exceptions: [] };
+  }
   const exceptions = [];
   const lead = Number(main.text().match(/(?:sista insläpp|kassan(?: och bassängen)?) stänger (\d+) min(?:ut(?:er)?)? innan/iu)?.[1] ?? 0);
   const shorten = (windows, minutes) => windows?.map(window => ({ start: window.start, end: window.end - minutes }))
@@ -4993,54 +4996,59 @@ function parsePajalaWeeks($, venue, source, today) {
   const [general, lapOnly] = hours;
   const exceptions = [];
   const splitDay = values => {
+    if (!values.length) throw new Error("Missing Pajala swim hours");
     const generalTimes = [];
     const lapTimes = [];
+    if (values.length === 1 && /^stängt\.?$/iu.test(values[0])) return { generalTimes, lapTimes };
     for (const rawLine of values) {
-      // The Christmas table ends some lines with a full stop ("... 08.25."),
-      // which the clock parser would otherwise reject.
       const line = rawLine.replace(/\.+$/u, "");
-      const times = clockRanges(line.replace(/(?<![\d.:])(\d{1,2})\s*[-–]\s*(\d{1,2})(?![\d.:])/gu, "$1:00–$2:00"));
-      if (times === null) throw new Error("Unrecognized Pajala swim hours: " + rawLine);
-      const onlyLap = /^(?:endast\s+)?motionssim\s+\d/iu.test(line);
+      const scope = line.match(/^(motionssim och bad|(?:endast\s+)?motionssim)\s+(\d.*)$/iu);
+      const times = scope && clockRanges(scope[2].replace(/(?<![\d.:])(\d{1,2})\s*[-–]\s*(\d{1,2})(?![\d.:])/gu, "$1:00-$2:00"));
+      if (!times?.length) throw new Error("Unrecognized Pajala swim hours: " + rawLine);
+      const onlyLap = !/\boch bad$/iu.test(scope[1]);
       (onlyLap ? lapTimes : generalTimes).push(...times);
     }
     return { generalTimes, lapTimes };
   };
   let standing = false;
+  let holidayHeader = false;
+  const dates = new Set();
   for (const table of $("main table").toArray()) {
+    let title;
     const rows = $(table).find("tr").toArray();
-    if (!rows.length) continue;
-    const header = $(rows[0]).children("th,td");
-    const title = normal(header.eq(0).text());
-    if (!/bad\s+allmänhet/iu.test(header.eq(1).text())) continue;
-    // Current layout (Dec 2026): one standing weekly table plus a dated
-    // Christmas table. The old layout (one table per week) is kept below
-    // as a fallback.
-    if (/^öppettider jul$/iu.test(title)) {
-      for (const row of rows.slice(1)) {
-        const cells = $(row).children("th,td");
-        const date = dateOf(normal(cells.eq(0).text()), today);
-        if (!date) throw new Error("Unrecognized Pajala holiday date: " + normal(cells.eq(0).text()));
+    const interim = [];
+    for (const row of rows) {
+      const cells = $(row).children("th,td");
+      const label = normal(cells.eq(0).text());
+      if (/bad\s+allmänhet/iu.test(cells.eq(1).text())) {
+        title = label;
+        if (/^Öppettider jul$/iu.test(title)) {
+          if (holidayHeader || updated.slice(5) < "08-01") throw new Error("Ambiguous Pajala Christmas edition");
+          holidayHeader = true;
+        }
+        continue;
+      }
+      if (/^Öppettider jul$/iu.test(title ?? "")) {
+        const match = label.match(/^(måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag|julafton)\s+(\d{1,2})\/(12|1)$/iu);
+        const date = match && dateOf(match[2] + "/" + match[3], today, year + Number(match[3] === "1"));
+        const weekday = date && weekdays[(new Date(date).getUTCDay() + 6) % 7];
+        if (!date || dates.has(date) || (match[1].toLowerCase() === "julafton" ? !date.endsWith("-12-24") : match[1].toLowerCase() !== weekday)) {
+          throw new Error("Unrecognized Pajala holiday date: " + label);
+        }
         const { generalTimes, lapTimes } = splitDay(lines($, cells.eq(1)));
+        dates.add(date);
         addOverride(exceptions, general, date, generalTimes);
         addOverride(exceptions, lapOnly, date, lapTimes);
-      }
-      continue;
-    }
-    if (/^öppettider$/iu.test(title)) {
-      standing = true;
-      for (const row of rows.slice(1)) {
-        const cells = $(row).children("th,td");
-        const day = weekdays.indexOf(normal(cells.eq(0).text()).toLowerCase());
-        if (day < 0) continue;
-        const values = lines($, cells.eq(1));
-        if (!values.length) continue;
-        const { generalTimes, lapTimes } = splitDay(values);
+      } else if (/^Öppettider$/iu.test(title ?? "")) {
+        standing = true;
+        const day = weekdays.indexOf(label.toLowerCase());
+        if (day < 0 || general.week[day] !== null) throw new Error("Unrecognized Pajala standing timetable day: " + label);
+        const { generalTimes, lapTimes } = splitDay(lines($, cells.eq(1)));
         general.week[day] = generalTimes;
         lapOnly.week[day] = lapTimes;
-      }
-      continue;
+      } else if (title) interim.push(row);
     }
+    if (!title || !interim.length) continue;
     const number = Number(title.match(/\bv(?:ecka)?\.?\s*(\d{1,2})\b/iu)?.[1]);
     if (!(number >= 1 && number <= 53)) continue;
     const publishedYear = Number(title.match(/\b20\d{2}\b/u)?.[0]);
@@ -5048,7 +5056,7 @@ function parsePajalaWeeks($, venue, source, today) {
       .map(value => isoWeekStart(value, number))
       .sort((a, b) => Math.abs(Date.parse(a) - Date.parse(updated)) - Math.abs(Date.parse(b) - Date.parse(updated)))[0];
     if (addDays(first, 6) < today) continue;
-    for (const row of rows.slice(1)) {
+    for (const row of interim) {
       const cells = $(row).children("th,td");
       const [startDay, endDay = startDay] = normal(cells.eq(0).text()).toLowerCase().split(/\s*[-–]\s*/u);
       const from = weekdays.indexOf(startDay);
@@ -5061,6 +5069,25 @@ function parsePajalaWeeks($, venue, source, today) {
         const date = addDays(first, day);
         addOverride(exceptions, general, date, generalTimes);
         addOverride(exceptions, lapOnly, date, lapTimes);
+      }
+    }
+  }
+  if (standing && general.week.includes(null)) throw new Error("Incomplete Pajala standing timetable");
+  if (holidayHeader && !dates.size) throw new Error("Missing Pajala Christmas hours");
+  if (standing && year === 2026 && updated.slice(5) >= "08-01") {
+    // The reviewed autumn 2026 edition advertises a Dec 21–Jan 9 holiday table.
+    // Omitted dates may be closed or unpublished; ordinary hours do not prove either.
+    for (let date = "2026-12-21"; date <= "2027-01-09"; date = addDays(date, 1)) {
+      if (!dates.has(date)) for (const group of hours) {
+        exceptions.push({ from: date, to: date, label: group.label, kind: group.kind, unconfirmed: true });
+      }
+    }
+  } else if (holidayHeader && dates.size) {
+    const listed = [...dates].sort();
+    const first = listed[0], last = listed.at(-1);
+    for (let date = first; date <= last; date = addDays(date, 1)) {
+      if (!dates.has(date)) for (const group of hours) {
+        exceptions.push({ from: date, to: date, label: group.label, kind: group.kind, unconfirmed: true });
       }
     }
   }

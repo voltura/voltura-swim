@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { parseRegistered } from "../scripts/registered.mjs";
+import { importRegistered, parseRegistered } from "../scripts/registered.mjs";
 
 // Batch B (Gothenburg hours batches): municipal pools, north/central half.
 // Fixture pages mirror the live official pages as fetched 2026-12-10.
@@ -45,7 +45,19 @@ test("Pajala parses the standing weekly table and the dated Christmas table", ()
   assert.deepEqual(override(section, "2026-12-24", "Allmänbad").intervals, [{ start: 600, end: 780 }]);
   assert.deepEqual(override(section, "2026-12-24", "Endast motionssim").intervals, []);
   assert.deepEqual(override(section, "2027-01-02", "Allmänbad").intervals, [{ start: 600, end: 900 }]);
+
   assert.deepEqual(override(section, "2027-01-07", "Endast motionssim").intervals, [{ start: 420, end: 505 }]);
+  assert.equal(override(section, "2027-01-01", "Allmänbad").unconfirmed, true);
+  assert.equal(override(section, "2027-01-01", "Endast motionssim").unconfirmed, true);
+  const inline = page.replace(/<\/tbody><\/table><table><thead>(<tr>[\s\S]*?<\/tr>)<\/thead><tbody>/u, "$1");
+  const actualShape = parse(venue("pajala-badhus"), inline, "2026-12-10");
+  assert.deepEqual(actualShape.exceptions, section.exceptions);
+  const rollover = parse(venue("pajala-badhus"), inline, "2028-01-02");
+  assert.deepEqual(rollover.exceptions, section.exceptions);
+  const partial = inline.replace(row(["Julafton 24/12", "Motionssim och bad 10.00-13.00"]), "");
+  assert.equal(override(parse(venue("pajala-badhus"), partial, "2026-12-10"), "2026-12-24", "Allmänbad").unconfirmed, true);
+  assert.throws(() => parse(venue("pajala-badhus"), inline.replace("Lördag 2/1","Söndag 2/1"), "2026-12-10"), /Unrecognized Pajala holiday date/u);
+  assert.throws(() => parse(venue("pajala-badhus"), inline.replace("Motionssim och bad 10.00-13.00","Skolbad 10.00-13.00"), "2026-12-10"), /Unrecognized Pajala swim hours/u);
 });
 
 test("Pajala still reads the older one-table-per-week layout", () => {
@@ -60,17 +72,35 @@ test("Pajala still reads the older one-table-per-week layout", () => {
   assert.deepEqual(override(section, "2026-12-08", "Allmänbad").intervals, [{ start: 840, end: 1200 }]);
 });
 
-test("Karesuando keeps hours labelled 2025-2026 when the page was republished after that season", () => {
+test("Pajala malformed publication retains the previous Swedish source stamp and programme", async () => {
+  const priorStamp = "2026-12-11T00:00:00Z";
+  const old = JSON.parse(await readFile(new URL("../public/data/catalog.v1.json", import.meta.url), "utf8"))
+    .facilities.find(facility => facility.id === "pajala-badhus");
+  old.sections[0].sources.hours.checkedAt = priorStamp;
+  const [retained] = await importRegistered(async url => {
+    if (url === venue("pajala-badhus").url) return '<main><p class="last-update-date">Senast uppdaterad 18 nov. 2026</p><table><tr><th>Öppettider</th><th>bad allmänhet</th></tr><tr><td>Måndag</td><td>Skolbad 10.00-13.00</td></tr></table></main>';
+    throw new Error("Unrelated source");
+  }, async (_, action, fallback) => {
+    try { return await action(); } catch { return fallback; }
+  }, { facilities: [old] }, "2026-12-11T01:00:00Z", "2026-12-11");
+  assert.deepEqual(retained.sections[0].hours, old.sections[0].hours);
+  assert.deepEqual(retained.sections[0].exceptions, old.sections[0].exceptions);
+  assert.equal(retained.sections[0].sources.hours.checkedAt, priorStamp);
+});
+
+test("Karesuando does not renew an old season from newer page metadata", () => {
   const page = `<main><meta name="rek:moddate" content="2026-11-24">`
     + `<p>Vi måste stänga simhallen i Karesuando med omedelbar verkan från och med torsdag 8/1 och fortsatt stängt hela helgen 9-11/1.</p>`
     + `<h3>Öppettider 2025-2026</h3><ul><li>Måndag 16.30-20.30</li><li>Onsdag 16.30-20.30</li><li>Söndag 15.00-18.00</li></ul></main>`;
   const section = parse(venue("karesuando-simhall"), page, "2026-12-10");
   const [simhall] = section.hours;
-  assert.equal(simhall.validTo, "2027-06-10");
-  assert.deepEqual(simhall.week, [
-    [{ start: 990, end: 1230 }], [], [{ start: 990, end: 1230 }], [], [], [],
-    [{ start: 900, end: 1080 }],
-  ]);
+  assert.equal(simhall.validTo, "2026-06-30");
+  assert.deepEqual(simhall.week, Array(7).fill(null));
+  assert.deepEqual(section.exceptions, []);
+  const current = parse(venue("karesuando-simhall"), page.replace("2025-2026", "2026-2027"), "2026-12-10");
+  assert.equal(current.hours[0].validTo, "2027-06-10");
+  assert.deepEqual(current.hours[0].week[0], [{ start: 990, end: 1230 }]);
+  assert.throws(() => parse(venue("karesuando-simhall"), page.replace(" 2025-2026", ""), "2026-12-10"), /Missing Karesuando/u);
 });
 
 test("Karesuando still expires hours labelled 2025-2026 when the page was not republished", () => {
