@@ -24259,9 +24259,133 @@
           ],
           "spaSource": "https://www.levihotelspa.fi",
           "spaName": "Levi Hotel Spa",
-          "hours": [],
+          "hours": [
+            {
+              "label": "Water World Levi – altaat",
+              "kind": "swim",
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-17",
+              "notes": [],
+              "source": {
+                "url": "https://www.levihotelspa.fi/aukioloajat/",
+                "checkedAt": "2026-12-10T22:33:29.109Z"
+              },
+              "week": [
+                [
+                  {
+                    "start": 720,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1170
+                  }
+                ]
+              ]
+            },
+            {
+              "label": "Water World Levi – sisäänpääsy",
+              "kind": "entry",
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-17",
+              "notes": [],
+              "source": {
+                "url": "https://www.levihotelspa.fi/aukioloajat/",
+                "checkedAt": "2026-12-10T22:33:29.109Z"
+              },
+              "week": [
+                [
+                  {
+                    "start": 720,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1140
+                  }
+                ]
+              ]
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-24",
+              "to": "2027-01-06",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2027-01-06",
+              "kind": "entry",
+              "unconfirmed": true
+            }
+          ],
           "notices": [],
           "pools": [],
           "amenities": {
@@ -24286,8 +24410,8 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://www.levihotelspa.fi",
-              "checkedAt": ""
+              "url": "https://www.levihotelspa.fi/aukioloajat/",
+              "checkedAt": "2026-12-10T22:33:29.109Z"
             },
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505755",
@@ -24295,11 +24419,14 @@
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Jouluaattona 24.12.2026 Water World Levi on avoinna klo 10–16. Altaiden sulkemisaikaa ja viimeistä sisäänpääsyä ei ole vahvistettu.",
+              "Aamu-uinti maanantaisin 18.1.–19.4.2027 klo 9–12; sisäänpääsy klo 11 asti. Käytössä ovat kuntouintiallas, kaksi lastenallasta, poreallas ja saunat."
+            ],
             "links": [
               {
                 "title": "Aukiolo ja sisäänpääsy",
-                "url": "https://www.levihotelspa.fi"
+                "url": "https://www.levihotelspa.fi/aukioloajat/"
               },
               {
                 "title": "LIPAS · Jyväskylän yliopisto",
@@ -24308,6 +24435,10 @@
               {
                 "title": "CC BY 4.0",
                 "url": "https://creativecommons.org/licenses/by/4.0/"
+              },
+              {
+                "title": "Visit Levi – altaista poistuminen normaaleina aukiolopäivinä",
+                "url": "https://www.levi.fi/en/info/openinghours/gyms-and-spa/"
               }
             ]
           },
