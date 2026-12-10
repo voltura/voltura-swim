@@ -319,6 +319,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         // The 3 Hafnarfjörður venues never reach this branch: the
         // pre-existing hafnarfjordur handler above runs first for them.
         const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
+          if (iceland.collect) return iceland.collect(source, { fetchImpl });
           const html = await fetchNordicSource(url, { fetchImpl });
           let extra;
           if (iceland.extra) {
