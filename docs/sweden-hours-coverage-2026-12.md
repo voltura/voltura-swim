@@ -67,8 +67,9 @@ schema change.
 - **F2 — long tail, second half (50):** 27 gained (mostly
   `spaDayHours`, plus a dedicated Marholmen parser) and 7 parser
   fixes (Johannesberg, Corallen, Högbo, Kivik, Brösarp, Viitalize,
-  Smögen). Winery lost its published hours: the pool is hotel
-  guests only. 11 booking-only, 1 missing (Junosuando — official
+  Smögen). Winery has no verified public timetable: ordinary pool use is for
+  hotel guests; the hotel also mentions selected-date day packages
+  without confirming availability. 11 booking-only, 1 missing (Junosuando — official
   site unreachable), 2 seasonal closures (Skara Sommarland,
   Gästhamnspoolen), 1 verified, 1 blocked (Copperhill — JS-rendered
   hours page, no patch written).

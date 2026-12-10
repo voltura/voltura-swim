@@ -347,13 +347,10 @@ test("Viitalize reads the contact-page hours even outside <p> elements", () => {
   }
 });
 
-test("Winery pool publishes no public swim hours (hotel guests only)", () => {
+test("Winery does not use former Daycation text as a current public admission decision", () => {
   const html = `<main><p>Tillgång till takterrass, rooftop pool och gym</p>`
-    + `<p>Poolen är enbart till för gäster som bor på hotellet.</p>`
-    + `<p>Poolen är uppvärmd året runt.</p></main>`;
-  const section = read("the-winery-hotel-rooftop-pool", html);
-  assert.deepEqual(section.hours, []);
-  assert.equal(section.reservationOnly, true);
+    + `<p>Poolen är enbart till för gäster som bor på hotellet.</p></main>`;
+  assert.throws(() => read("the-winery-hotel-rooftop-pool", html), /Unrecognized facility page/u);
 });
 
 test("Smögen publishes the ordinary week and the summer exceptions in every page shape", () => {

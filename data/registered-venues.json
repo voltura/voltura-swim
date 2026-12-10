@@ -53154,10 +53154,10 @@
     "name": "The Winery Hotel Rooftop Pool",
     "operator": "The Winery Hotel",
     "municipalityCode": "0184",
-    "format": "factsOnly",
-    "url": "https://www.thewineryhotel.se/erbjudanden/winery-daycation",
-    "factsUrl": "https://www.thewineryhotel.se/besok/pool",
-    "requiredText": "Tillgång till takterrass, rooftop pool och gym",
+    "format": "wineryHotelGuestPool",
+    "url": "https://www.thewineryhotel.se/besok/pool",
+    "hoursCalendarUrl": "https://www.thewineryhotel.se/besok/faq",
+    "requiredSourceHeading": "ROOFTOP POOL",
     "environment": "outdoor",
     "address": "Rosenborgsgatan 20",
     "location": [
@@ -53176,22 +53176,12 @@
       }
     ],
     "reservationOnly": true,
-    "booking": [
-      {
-        "title": "Boka Daycation och se aktuellt pris",
-        "url": "https://boka.thewineryhotel.se/extras/c1b30c23-4ae6-4f34-bca0-3f87ee2fea78?channelId=60ad81f8-0bf8-4d89-b3f5-34850333692c&culture=sv-SE"
-      }
-    ],
     "visit": {
-      "notes": [
-        "Winery Daycation bokas på utvalda datum. Paketet omfattar rum kl. 09.00–17.00, uppvärmd takpool, gym, italiensk tvårätterslunch kl. 13.00 och fri parkering.",
-        "Barn får bada fram till kl. 12.00. Därefter gäller 16-årsgräns. Takbaren är öppen under den varma delen av året när vädret tillåter.",
-        "Poolen är enbart för hotellgäster. Extern tillgång endast via Winery Daycation på utvalda lördagar (rum 09.00–17.00)."
-      ],
+      "notes": [],
       "links": [
         {
-          "title": "Daycation och vad som ingår",
-          "url": "https://www.thewineryhotel.se/erbjudanden/winery-daycation"
+          "title": "Vanliga frågor om takpoolen",
+          "url": "https://www.thewineryhotel.se/besok/faq"
         },
         {
           "title": "Takpool och badregler",
@@ -53203,19 +53193,6 @@
         }
       ]
     },
-    "spaAmenityPages": [
-      {
-        "url": "https://www.thewineryhotel.se/erbjudanden/winery-daycation",
-        "keys": [
-          "gym",
-          "cafe"
-        ],
-        "evidence": {
-          "gym": "Tillgång till takterrass, rooftop pool och gym",
-          "cafe": "Tvårätterslunch i vår italienska trattoria"
-        }
-      }
-    ],
     "photoSources": [
       {
         "url": "https://www.thewineryhotel.se/besok/pool",
