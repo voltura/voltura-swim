@@ -113,8 +113,14 @@ function applyReviewedSections(candidate, seed, checkedAt) {
     if (reviewed?.visit && validReview(reviewed.sources?.visit, section.sources?.visit)) {
       const links = new Map((reviewed.visit.links ?? []).map(link => [link.url, link]));
       for (const link of section.visit?.links ?? []) if (!links.has(link.url)) links.set(link.url, link);
+      const reviewedNotes = reviewed.visit.notes ?? [];
+      const replacesNautholsvikPrice = candidate.market === "is" && section.id === "is-nautholsvik" &&
+        reviewed.sources.visit.url === "https://reykjavik.is/en/geothermal-beach/fees" &&
+        reviewedNotes.some(note => note.startsWith("Adult single admission to the managed bathing facilities is 2,100 ISK"));
+      const priorNotes = (section.visit?.notes ?? []).filter(note => !replacesNautholsvikPrice ||
+        !note.startsWith("Public day access: adults 1,500 kr, children "));
       section.visit = {
-        notes: [...new Set([...(section.visit?.notes ?? []), ...(reviewed.visit.notes ?? [])])],
+        notes: [...new Set([...priorNotes, ...reviewedNotes])],
         links: [...links.values()],
       };
       section.sources = { ...section.sources, visit: reviewed.sources.visit };
