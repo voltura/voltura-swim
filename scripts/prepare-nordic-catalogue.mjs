@@ -305,7 +305,18 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
             if (section.hours.length === 1) section.sources = { ...section.sources, hours: source };
           }
         } else {
-          Object.assign(section, { hours: parsed.hours, ...(!norwegian.ordinaryOnly && { exceptions: parsed.exceptions ?? [] }),
+          // Ordinary-only sources may add precautionary, scoped defaults
+          // only on days not covered by a separately published exception.
+          const defaults = parsed.exceptions ?? [];
+          const matchesProgramme = (item, fallback) => (!item.kind || item.kind === fallback.kind) && (!item.label || item.label === fallback.label);
+          const coverage = (item, fallback) => item.from <= fallback.from && item.to >= fallback.to && matchesProgramme(item, fallback);
+          const existing = norwegian.ordinaryOnly ? section.exceptions.filter(item =>
+            !item.unconfirmed || item.intervals || item.cap !== undefined || item.floor !== undefined ||
+            !defaults.some(fallback => item.kind === fallback.kind && item.label === fallback.label &&
+              item.from === fallback.from && item.to === fallback.to)) : [];
+          const exceptions = norwegian.ordinaryOnly ? [...existing, ...defaults.filter(fallback =>
+            fallback.from === fallback.to && fallback.unconfirmed && !existing.some(item => coverage(item, fallback)))] : defaults;
+          Object.assign(section, { hours: parsed.hours, exceptions,
             sources: { ...section.sources, hours: source } });
           const correction = parsed.visitNoteReplacement;
           if (correction && section.visit?.notes?.includes(correction.before)) {
