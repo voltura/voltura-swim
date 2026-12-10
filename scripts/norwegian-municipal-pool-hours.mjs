@@ -2,6 +2,7 @@ import { nordnesPool } from "./norwegian-nordnes-hours.mjs";
 import { baerumHolidayPools } from "./norwegian-baerum-holiday-closures.mjs";
 import { husebyPool } from "./norwegian-husebybadet-hours.mjs";
 import { aquaramaPool } from "./norwegian-aquarama-pool-hours.mjs";
+import { narvikPools } from "./norwegian-narvik-pool-hours.mjs";
 // Norwegian municipal pool-hour adapters (round 5, 2026-12-08/09) — WIRED 2026-12-09 (see Status below).
 // Round 1–4 venues (see round-4 file header) plus round-5 changes:
 // - Risenga + Holmen (Asker) NEW, Christmas exceptions only (weeks 52–53,
@@ -2381,6 +2382,7 @@ export const norwegianPools = [
   nordnesPool,
   husebyPool,
   aquaramaPool,
+  ...narvikPools,
   { id: "no-algard-svommehall", url: algardClosureUrl, parse: parseAlgardClosure, through: algardClosureThrough },
   ...baerumHolidayPools,
   { id: "no-tromsobadet", url: tromsobadetPoolUrl, parse: parseTromsobadetPool },
