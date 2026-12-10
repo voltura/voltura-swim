@@ -217,6 +217,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     try {
       if (officialClosure) {
         const { closure, status } = await fetchIcelandOfficialClosure(officialClosure, checkedAt, fetchImpl);
+        if (section.sources?.status?.url === status.url && !newerSource(status, section.sources.status)) continue;
         Object.assign(section, { closure, sources: { ...section.sources, status } });
         if (facility.id === "is-bjorbodin" && section.visit) {
           // Remove only the two obsolete positive claims, not unrelated visitor information.

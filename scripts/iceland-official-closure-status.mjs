@@ -16,7 +16,8 @@ export async function fetchIcelandOfficialClosure(descriptor, checkedAt, fetchIm
     redirect: "manual", signal: AbortSignal.timeout(15000), headers: { accept: "text/html" },
   });
   const type = response.headers.get("content-type") ?? "";
-  const age = Number(response.headers.get("age") ?? "0");
+  const rawAge = response.headers.get("age") ?? "0";
+  const age = /^[0-9]+$/u.test(rawAge) ? Number(rawAge) : NaN;
   if (response.url !== official.url || !/^text\/html(?:[;\s]|$)/iu.test(type) ||
       !Number.isFinite(age) || age < 0 || age >= 10800 ||
       (response.status !== 200 && !(official === beerSpa && response.status === 401))) {
@@ -42,5 +43,7 @@ export async function fetchIcelandOfficialClosure(descriptor, checkedAt, fetchIm
     closure.text = "Sundlaugin og líkamsræktin í Reykholti eru lokaðar vegna framkvæmda. Íþróttahúsið er opið.";
     closure.unavailableAmenities = ["gym"];
   }
-  return { closure, status: { url: official.url, checkedAt } };
+  // Cached evidence must not gain a new freshness window on each fetch.
+  const evidenceAt = age ? new Date(Date.parse(checkedAt) - age * 1000).toISOString() : checkedAt;
+  return { closure, status: { url: official.url, checkedAt: evidenceAt } };
 }

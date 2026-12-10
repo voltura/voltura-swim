@@ -75,6 +75,11 @@ test("Iceland publisher confirms closures while retaining prior schedules and is
   const failed = await refreshNordicCatalogue(output, { now: new Date("2026-12-11T00:00:00Z"),
     report: () => {}, fetchImpl: async () => { throw new Error("offline"); } });
   assert.deepEqual(failed, output);
+  const olderCache = await refreshNordicCatalogue(output, { now: new Date("2026-12-10T22:01:00Z"),
+    report: () => {}, fetchImpl: async (url, options) => url === beerSpa.url
+      ? responder(beerSpa, beerHtml, { status: 401, age: "120" })(url, options)
+      : responder(reykholt, reykholtHtml, { age: "120" })(url, options) });
+  assert.deepEqual(olderCache, output);
 });
 
 test("Iceland reviewed contact updates only its evidenced field and preserves hours and other contact details", async () => {
@@ -96,4 +101,12 @@ test("Iceland reviewed contact updates only its evidenced field and preserves ho
   assert.equal(output.facilities[0].sections[0].contact.email, "legacy@example.org");
   assert.deepEqual(output.facilities[0].sections[0].hours, old.hours);
   assert.deepEqual(await refreshNordicCatalogue(snapshot, { ...options, now: new Date("2026-12-10T21:59:59Z") }), snapshot);
+});
+
+test("a cached Iceland closure keeps the evidence age instead of restarting freshness", async () => {
+  const result = await fetchIcelandOfficialClosure(beerSpa, checkedAt,
+    responder(beerSpa, beerHtml, { status: 401, age: "10799" }));
+  assert.equal(result.status.checkedAt, "2026-12-10T19:00:01.000Z");
+  await assert.rejects(fetchIcelandOfficialClosure(beerSpa, checkedAt,
+    responder(beerSpa, beerHtml, { status: 401, age: "1.5" })));
 });
