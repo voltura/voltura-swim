@@ -1505,7 +1505,9 @@
             "notes": [
               "Bastu och pool kan förbokas även som ett sällskap på 1–2 personer.",
               "Dagsbesök bokas i förväg. Hotellets publicerade gästtider gäller boende gäster.",
-              "Boendegästers bastu och pool: 08.30–10.30 och 16.00–18.00. Endast pool 14.00–16.00. Dagsbesök får en tid vid bokningen."
+              "Boendegästers bastu och pool: 08.30–10.30 och 16.00–18.00. Endast pool 14.00–16.00. Dagsbesök får en tid vid bokningen.",
+              "Poolavdelningen har två bastur och en lounge med tv. När hotellet är stängt eller abonnerat anger hotellet att bastu och pool endast är tillgängliga enligt bokning.",
+              "För förbokade grupper på minst 10 personer anger hotellet 100 € per grupp, inklusive 1,5 timmes bastutid. Bekräfta poolens tillgång när ni bokar."
             ],
             "links": [
               {
@@ -1529,7 +1531,7 @@
             },
             "visit": {
               "url": "https://www.alandhotels.fi/sv/hotell-adlon/bastu-pool",
-              "checkedAt": "2026-12-10T21:19:35.371Z"
+              "checkedAt": "2026-12-10T23:57:17.176Z"
             }
           },
           "reservationOnly": true,
@@ -1636,7 +1638,9 @@
             "notes": [
               "Bastu och pool bokas via Ålandhotels. Poolen är bara tillgänglig när hotellet är bemannat.",
               "Hotellet anger att receptionen är obemannad 29 november 2026–18 mars 2027.",
-              "När hotellet är bemannat har boendegäster gemensam pooltid 14.00–16.00. Bastu och pool för damer 08.00–09.00 och 16.00–17.00, för herrar 09.00–10.00 och 17.00–18.00."
+              "När hotellet är bemannat har boendegäster gemensam pooltid 14.00–16.00. Bastu och pool för damer 08.00–09.00 och 16.00–17.00, för herrar 09.00–10.00 och 17.00–18.00.",
+              "Hotellet anger dessutom obemannad reception söndag–torsdag under perioden 21 mars–29 april 2027. Poolen och bastun på Savoy är då inte öppna.",
+              "När Savoy är obemannat hänvisas boendegäster till Hotell Pommern för incheckning, frukost och bastu enligt Pommerns öppettider. Det är inte ett besked om tillgång till en ersättningspool."
             ],
             "links": [
               {
@@ -1663,8 +1667,8 @@
               "checkedAt": "2026-12-07T14:44:23.842Z"
             },
             "visit": {
-              "url": "https://www.alandhotels.fi/sv/hotell-savoy/bastu-pool",
-              "checkedAt": "2026-12-10T21:19:35.344Z"
+              "url": "https://www.alandhotels.fi/sv/hotell-savoy",
+              "checkedAt": "2026-12-10T23:57:17.176Z"
             }
           },
           "reservationOnly": true,
@@ -1794,7 +1798,8 @@
             "notes": [
               "Dagpaketet inkluderar poolerna när de är öppna, samt lunch och aktivitetsarmband.",
               "Poolerna är väderberoende. Barnpoolen kan ha kortare säsong än den stora poolen.",
-              "Strandbastu och vedeldade badtunnor bokas separat."
+              "Strandbastu och vedeldade badtunnor bokas separat.",
+              "Resorten anger två strandbastur för 8–10 personer vardera och tre vedeldade badtunnor. Privatpersoner och familjer kan boka; strandbastu på egen hand kostar 40 € per bastu och timme."
             ],
             "links": [
               {
@@ -1823,6 +1828,10 @@
             "details": {
               "url": "https://destination.eckerolinjen.se/sv/karingsund-resort-conference",
               "checkedAt": "2026-12-07T14:44:23.842Z"
+            },
+            "visit": {
+              "url": "https://www.karingsund.ax/aktiviteter/bastu-bad-chillax",
+              "checkedAt": "2026-12-10T23:57:17.176Z"
             }
           },
           "reservationOnly": true,
