@@ -18778,7 +18778,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             },
             {
               "from": "2026-12-25",
@@ -18791,7 +18792,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             },
             {
               "from": "2026-12-26",
@@ -18804,7 +18806,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             },
             {
               "from": "2026-12-27",
@@ -18817,7 +18820,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             },
             {
               "from": "2026-12-28",
@@ -18830,7 +18834,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             },
             {
               "from": "2026-12-29",
@@ -18843,7 +18848,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             },
             {
               "from": "2026-12-30",
@@ -18856,7 +18862,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             },
             {
               "from": "2026-12-31",
@@ -18869,7 +18876,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             },
             {
               "from": "2027-01-01",
@@ -18882,7 +18890,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             }
           ],
           "notices": [],
@@ -18926,7 +18935,8 @@
             "notes": [
               "Dagsbesøg er muligt. Tjek ledige billetter og adgang før afgang.",
               "Aquadomes åbningstider viser ikke, om dagsbilletter er til salg. Forudbestilling anbefales, særligt i ferier og weekender. Rutsjebanerne kan have andre åbningstider.",
-              "På nogle datoer er der ikke adgang for dagsgæster. Tjek billetsalget for den ønskede dato, selv når vandlandet er åbent."
+              "På nogle datoer er der ikke adgang for dagsgæster. Tjek billetsalget for den ønskede dato, selv når vandlandet er åbent.",
+              "Aquadomes driftstider julen 2026 og nytåret 2027: 24.12, 31.12 kl. 09:30–16:30; 25.12, 26.12 kl. 09:30–19:30; 27.12, 28.12, 29.12, 30.12 kl. 09:30–20:00; 1.1.2027 kl. 10:00–19:30. Det er ikke en bekræftelse af dagsbilletter."
             ],
             "links": [
               {
@@ -18999,7 +19009,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             },
             {
               "from": "2026-12-25",
@@ -19012,7 +19023,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             },
             {
               "from": "2026-12-26",
@@ -19025,7 +19037,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             },
             {
               "from": "2026-12-27",
@@ -19038,7 +19051,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             },
             {
               "from": "2026-12-28",
@@ -19051,7 +19065,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             },
             {
               "from": "2026-12-29",
@@ -19064,7 +19079,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             },
             {
               "from": "2026-12-30",
@@ -19077,7 +19093,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             },
             {
               "from": "2026-12-31",
@@ -19090,7 +19107,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             },
             {
               "from": "2027-01-01",
@@ -19103,7 +19121,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             }
           ],
           "notices": [],
@@ -19147,7 +19166,8 @@
             "notes": [
               "Dagsbesøg er muligt. Tjek ledige billetter og adgang før afgang.",
               "Aquadomes åbningstider viser ikke, om dagsbilletter er til salg. Forudbestilling anbefales, særligt i ferier og weekender. Rutsjebanerne kan have andre åbningstider.",
-              "På nogle datoer er der ikke adgang for dagsgæster. Tjek billetsalget for den ønskede dato, selv når vandlandet er åbent."
+              "På nogle datoer er der ikke adgang for dagsgæster. Tjek billetsalget for den ønskede dato, selv når vandlandet er åbent.",
+              "Aquadomes driftstider julen 2026 og nytåret 2027: 24.12, 31.12 kl. 08:00–15:30; 25.12, 26.12, 27.12, 28.12, 29.12, 30.12, 1.1.2027 kl. 09:00–18:30. Det er ikke en bekræftelse af dagsbilletter."
             ],
             "links": [
               {
@@ -19221,7 +19241,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             },
             {
               "from": "2026-12-25",
@@ -19234,7 +19255,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             },
             {
               "from": "2026-12-26",
@@ -19247,7 +19269,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             },
             {
               "from": "2026-12-27",
@@ -19260,7 +19283,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             },
             {
               "from": "2026-12-28",
@@ -19273,7 +19297,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             },
             {
               "from": "2026-12-29",
@@ -19286,7 +19311,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             },
             {
               "from": "2026-12-30",
@@ -19299,7 +19325,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             },
             {
               "from": "2026-12-31",
@@ -19312,7 +19339,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             },
             {
               "from": "2027-01-01",
@@ -19325,7 +19353,8 @@
                   "restricted": true,
                   "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
-              ]
+              ],
+              "unconfirmed": true
             }
           ],
           "notices": [],
@@ -19369,7 +19398,8 @@
             "notes": [
               "Dagsbesøg er muligt. Tjek ledige billetter og adgang før afgang.",
               "Aquadomes åbningstider viser ikke, om dagsbilletter er til salg. Forudbestilling anbefales, særligt i ferier og weekender. Rutsjebanerne kan have andre åbningstider.",
-              "På nogle datoer er der ikke adgang for dagsgæster. Tjek billetsalget for den ønskede dato, selv når vandlandet er åbent."
+              "På nogle datoer er der ikke adgang for dagsgæster. Tjek billetsalget for den ønskede dato, selv når vandlandet er åbent.",
+              "Aquadomes driftstider julen 2026 og nytåret 2027: 24.12, 31.12 kl. 10:00–15:30; 25.12, 26.12, 27.12, 28.12, 29.12, 30.12, 1.1.2027 kl. 10:00–19:30. Det er ikke en bekræftelse af dagsbilletter."
             ],
             "links": [
               {

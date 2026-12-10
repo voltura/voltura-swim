@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { plannedSwimWindows } from "../src/availability.ts";
+import { availability, plannedSwimWindows } from "../src/availability.ts";
 import { lalandiaPools } from "../scripts/lalandia-holiday-hours.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 
@@ -55,5 +55,9 @@ test("Aquadome operating hours do not confirm whether day tickets are available"
   const snapshot = await refresh(await getSeed(), fixtures);
   const pools = snapshot.facilities.map(({ sections: [s] }) => s);
   const plan = { date: "2026-12-24", minute: 660, duration: 30 };
-  for (const pool of pools) assert.equal(plannedSwimWindows(pool, pool.hours[0], now, plan).length, 0);
+  for (const [i,pool] of pools.entries()) {
+    assert.equal(plannedSwimWindows(pool, pool.hours[0], now, plan).length, 0);
+    assert.equal(availability(snapshot.facilities[i], now, true, [pool], plan).kind, "unconfirmed");
+    assert.ok(pool.visit.notes.some(note => note.includes("Aquadomes driftstider")));
+  }
 });
