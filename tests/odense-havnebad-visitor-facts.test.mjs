@@ -36,6 +36,8 @@ test("Odense Havnebad publishes visit guidance without confirming a swim or an e
     note.includes("lukket 25. december og 1. januar")));
   assert.ok(section.visit.notes.some(note => note.includes("30 minutter efter opkald fra bassinet")));
   assert.ok(section.visit.notes.some(note => note.includes("et klorbassin") && note.includes("adskilt fra havnevandet")));
+  assert.ok(section.visit.notes.some(note => note.includes("Det er ikke tilladt at hoppe i havnevandet fra Havnebadets område.")));
+  assert.ok(section.visit.links.some(link => link.url === "https://odense-idraetspark.dk/oredensregler-for-odense-havnebad"));
   assert.deepEqual(section.pools, [{ name: "Motionsbassin", kind: "lap", length: 33.3 }]);
   assert.equal(section.amenities.sauna.available, true);
   checkUnconfirmed(venue);
