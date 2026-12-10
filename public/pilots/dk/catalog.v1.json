@@ -18743,9 +18743,130 @@
           "environment": "mixed",
           "address": "Ellehammers Allé 3, 7190 Billund",
           "website": "https://www.lalandia.dk/en/billund/go%20exploring/the%20aquadome",
-          "hours": [],
+          "hours": [
+            {
+              "label": "Aquadome",
+              "kind": "swim",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-24",
+              "validTo": "2027-01-01",
+              "notes": [],
+              "source": {
+                "url": "https://www.lalandia.dk/EventCalendarEvents?startDate=2026-12-24T11%3A00%3A00.000Z&getDays=9&hideClosedDays=false&resortId=LB&languageName=da-DK&useBookingCookie=false&showActivities=false&showOpeningHours=true&activitiesOnTop=false",
+                "checkedAt": "2026-12-10T21:36:03.695Z"
+              }
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 570,
+                  "end": 990
+                }
+              ]
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 570,
+                  "end": 1170
+                }
+              ]
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 570,
+                  "end": 1170
+                }
+              ]
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 570,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 570,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 570,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 570,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 570,
+                  "end": 990
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 1170
+                }
+              ]
+            }
+          ],
           "notices": [],
           "pools": [],
           "amenities": {
@@ -18771,22 +18892,31 @@
           ],
           "sources": {
             "hours": {
-              "url": "https://www.lalandia.dk/en/billund/go%20exploring/the%20aquadome",
-              "checkedAt": ""
+              "url": "https://www.lalandia.dk/EventCalendarEvents?startDate=2026-12-24T11%3A00%3A00.000Z&getDays=9&hideClosedDays=false&resortId=LB&languageName=da-DK&useBookingCookie=false&showActivities=false&showOpeningHours=true&activitiesOnTop=false",
+              "checkedAt": "2026-12-10T21:36:03.695Z"
             },
             "facts": {
               "url": "https://www.lalandia.dk/en/billund/go%20exploring/the%20aquadome",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "visit": {
+              "url": "https://www.lalandia.dk/da-dk/billund/ga-pa-opdagelse/aquadome",
+              "checkedAt": "2026-12-10T21:36:03.695Z"
             }
           },
           "visit": {
             "notes": [
-              "Dagsbesøg er muligt. Tjek ledige billetter og adgang før afgang."
+              "Dagsbesøg er muligt. Tjek ledige billetter og adgang før afgang.",
+              "Aquadomes åbningstider viser ikke, om dagsbilletter er til salg. Forudbestilling anbefales, særligt i ferier og weekender. Rutsjebanerne kan have andre åbningstider."
             ],
             "links": [
               {
                 "title": "Se åbningstider og adgang",
                 "url": "https://www.lalandia.dk/en/billund/go%20exploring/the%20aquadome"
+              },
+              {
+                "title": "Aquadome, dagsbilletter og adgang",
+                "url": "https://www.lalandia.dk/da-dk/billund/ga-pa-opdagelse/aquadome"
               }
             ]
           },
@@ -18815,9 +18945,130 @@
           "name": "Lalandia Rødby Aquadome",
           "environment": "mixed",
           "website": "https://www.lalandia.dk/en/rodby/go-exploring/the-aquadome",
-          "hours": [],
+          "hours": [
+            {
+              "label": "Aquadome",
+              "kind": "swim",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-24",
+              "validTo": "2027-01-01",
+              "notes": [],
+              "source": {
+                "url": "https://www.lalandia.dk/EventCalendarEvents?startDate=2026-12-24T11%3A00%3A00.000Z&getDays=9&hideClosedDays=false&resortId=LL&languageName=da-DK&useBookingCookie=false&showActivities=false&showOpeningHours=true&activitiesOnTop=false",
+                "checkedAt": "2026-12-10T21:36:09.284Z"
+              }
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 930
+                }
+              ]
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 1110
+                }
+              ]
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 1110
+                }
+              ]
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 1110
+                }
+              ]
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 1110
+                }
+              ]
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 1110
+                }
+              ]
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 1110
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 930
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 1110
+                }
+              ]
+            }
+          ],
           "notices": [],
           "pools": [],
           "amenities": {
@@ -18843,22 +19094,31 @@
           ],
           "sources": {
             "hours": {
-              "url": "https://www.lalandia.dk/en/rodby/go-exploring/the-aquadome",
-              "checkedAt": ""
+              "url": "https://www.lalandia.dk/EventCalendarEvents?startDate=2026-12-24T11%3A00%3A00.000Z&getDays=9&hideClosedDays=false&resortId=LL&languageName=da-DK&useBookingCookie=false&showActivities=false&showOpeningHours=true&activitiesOnTop=false",
+              "checkedAt": "2026-12-10T21:36:09.284Z"
             },
             "facts": {
               "url": "https://www.lalandia.dk/en/rodby/go-exploring/the-aquadome",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "visit": {
+              "url": "https://www.lalandia.dk/da-dk/rodby/ga-pa-opdagelse/aquadome",
+              "checkedAt": "2026-12-10T21:36:09.284Z"
             }
           },
           "visit": {
             "notes": [
-              "Dagsbesøg er muligt. Tjek ledige billetter og adgang før afgang."
+              "Dagsbesøg er muligt. Tjek ledige billetter og adgang før afgang.",
+              "Aquadomes åbningstider viser ikke, om dagsbilletter er til salg. Forudbestilling anbefales, særligt i ferier og weekender. Rutsjebanerne kan have andre åbningstider."
             ],
             "links": [
               {
                 "title": "Se åbningstider og adgang",
                 "url": "https://www.lalandia.dk/en/rodby/go-exploring/the-aquadome"
+              },
+              {
+                "title": "Aquadome, dagsbilletter og adgang",
+                "url": "https://www.lalandia.dk/da-dk/rodby/ga-pa-opdagelse/aquadome"
               }
             ]
           },
@@ -18888,9 +19148,130 @@
           "name": "Lalandia Søndervig Aquadome",
           "environment": "mixed",
           "website": "https://www.lalandia.dk/da-dk/sondervig/ga-pa-opdagelse/aquadome",
-          "hours": [],
+          "hours": [
+            {
+              "label": "Aquadome",
+              "kind": "swim",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-24",
+              "validTo": "2027-01-01",
+              "notes": [],
+              "source": {
+                "url": "https://www.lalandia.dk/EventCalendarEvents?startDate=2026-12-24T11%3A00%3A00.000Z&getDays=9&hideClosedDays=false&resortId=SL&languageName=da-DK&useBookingCookie=false&showActivities=false&showOpeningHours=true&activitiesOnTop=false",
+                "checkedAt": "2026-12-10T21:36:13.191Z"
+              }
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 930
+                }
+              ]
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 1170
+                }
+              ]
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 1170
+                }
+              ]
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 1170
+                }
+              ]
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 1170
+                }
+              ]
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 1170
+                }
+              ]
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 1170
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 930
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 1170
+                }
+              ]
+            }
+          ],
           "notices": [],
           "pools": [],
           "amenities": {
@@ -18916,21 +19297,30 @@
           ],
           "sources": {
             "hours": {
-              "url": "https://www.lalandia.dk/da-dk/sondervig/ga-pa-opdagelse/aquadome",
-              "checkedAt": ""
+              "url": "https://www.lalandia.dk/EventCalendarEvents?startDate=2026-12-24T11%3A00%3A00.000Z&getDays=9&hideClosedDays=false&resortId=SL&languageName=da-DK&useBookingCookie=false&showActivities=false&showOpeningHours=true&activitiesOnTop=false",
+              "checkedAt": "2026-12-10T21:36:13.191Z"
             },
             "facts": {
               "url": "https://www.lalandia.dk/da-dk/sondervig/ga-pa-opdagelse/aquadome",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "visit": {
+              "url": "https://www.lalandia.dk/da-dk/sondervig/ga-pa-opdagelse/aquadome",
+              "checkedAt": "2026-12-10T21:36:13.191Z"
             }
           },
           "visit": {
             "notes": [
-              "Dagsbesøg er muligt. Tjek ledige billetter og adgang før afgang."
+              "Dagsbesøg er muligt. Tjek ledige billetter og adgang før afgang.",
+              "Aquadomes åbningstider viser ikke, om dagsbilletter er til salg. Forudbestilling anbefales, særligt i ferier og weekender. Rutsjebanerne kan have andre åbningstider."
             ],
             "links": [
               {
                 "title": "Se åbningstider og adgang",
+                "url": "https://www.lalandia.dk/da-dk/sondervig/ga-pa-opdagelse/aquadome"
+              },
+              {
+                "title": "Aquadome, dagsbilletter og adgang",
                 "url": "https://www.lalandia.dk/da-dk/sondervig/ga-pa-opdagelse/aquadome"
               }
             ]
