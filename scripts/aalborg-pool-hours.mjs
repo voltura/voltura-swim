@@ -80,14 +80,28 @@ export function parseSkansenHours(html, source, id, holidayHtml) {
       throw new Error("Skansen holiday admission and swimming contradict");
     }
   }
+  const lapLabel = "50 meter bassin";
+  const holidayLabel = "Svøm og wellness i juleferien";
+  const ordinaryLap = {
+    ...group(source, lapLabel, "swim", week, from, to),
+    poolLength: 50,
+  };
   return {
     hours: [
-      group(source, "Offentlig svømning", "swim", week, from, to, [
-        "Ugetiderne gælder 50-meter bassinet. Ferietiderne gælder svøm og wellness som helhed; de garanterer ikke enkelte bassiner eller baner.",
+      ordinaryLap,
+      group(source, holidayLabel, "swim", Array.from({ length: 7 }, () => []), from, to, [
+        "Ferietiderne gælder svøm og wellness som helhed; de garanterer ikke enkelte bassiner eller baner.",
       ]),
       group(source, "Billetsalg", "entry", admissions, from, to),
     ],
-    exceptions: [...specialSwim, ...specialEntry],
+    exceptions: [
+      ...specialSwim.flatMap(row => [
+        { ...row, label: holidayLabel },
+        row.intervals.length ? { from: row.from, to: row.to, kind: "swim", label: lapLabel, unconfirmed: true }
+          : { ...row, label: lapLabel },
+      ]),
+      ...specialEntry,
+    ],
   };
 }
 
@@ -124,10 +138,16 @@ export function parseGigantiumHours(html, source, id, ticketHtml) {
   // the named shutdowns above. These are Easter holidays inside this edition.
   const easter = ["2027-03-25", "2027-03-26", "2027-03-28", "2027-03-29"];
   return {
-    hours: [group(source, "Offentlig svømning", "swim", week, from, to, [
-      "Billetsalgets sidste tidspunkt er ikke bekræftet: operatørens sider angiver henholdsvis 30 og 60 minutter før bassinlukning.",
-      "Undervisning og klubtræning kan begrænse adgangen til enkelte bassiner eller baner.",
-    ])],
+    hours: [
+      group(source, "Offentlig svømning", "swim", week, from, to, [
+        "Undervisning og klubtræning kan begrænse adgangen til enkelte bassiner eller baner.",
+      ]),
+      // Null entry windows keep the pool timetable visible but prevent
+      // the planner from treating any unchecked arrival as confirmed.
+      group(source, "Billetsalg ikke bekræftet", "entry", Array(7).fill(null), from, to, [
+        "Billetsalgets sidste tidspunkt er ikke bekræftet: operatørens sider angiver henholdsvis 30 og 60 minutter før bassinlukning.",
+      ]),
+    ],
     exceptions: [...closed.map(day => exception(day, "swim", [])), ...easter.map(day => exception(day, "swim", week[6]))],
   };
 }
