@@ -11792,6 +11792,25 @@
     "operator": "Actic",
     "directory": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
     "id": "delphinenbadet",
+    "visitPages": [
+      {
+        "url": "https://www.afbostader.se/om-oss/nyhetsarkiv/2025/10/15/delphinenbadet-kvar-till-2027/",
+        "title": "AF Bostäder om Delphinenbadets bassängdel",
+        "selector": "main .two-columnpage-content p",
+        "requiredText": "^Delphinenbadet byggdes.*Badet, som ägs av AF Bostäder,",
+        "rules": [
+          {
+            "pattern": "^Delphinenbadet byggdes.*Badet, som ägs av AF Bostäder,.*en del av Actics träningsanläggning på Delphi\\.$",
+            "text": "Badet ägs av AF Bostäder och är en del av Actics träningsanläggning på Delphi."
+          },
+          {
+            "pattern": "^Efter nästan 60 år i drift har badet nått sin tekniska livslängd\\. Därför kommer bassängdelen av anläggningen att avvecklas\\.",
+            "nextLinePattern": "^Badet kommer som längst att vara öppet till och med den 31 december 2027\\.$",
+            "text": "AF Bostäder meddelade i oktober 2025 att bassängdelen ska avvecklas. Badet kan stänga tidigare, men ska enligt beskedet som längst vara öppet till och med 31 december 2027. Beskedet gäller bassängdelen, inte gymmet."
+          }
+        ]
+      }
+    ],
     "acticLaneCalendar": {
       "url": "https://www.actic.se/hitta-gym/gym-i-lund/lund-delphinenbadet/",
       "center": 24,
@@ -20938,6 +20957,20 @@
   },
   {
     "id": "vattenpalatset-lerum",
+    "visitPages": [
+      {
+        "url": "https://lerum.se/bygga-bo-och-miljo/samhallsutveckling/byggprojekt/pagaende-projekt/renovering-av-badet-i-vattenpalatset",
+        "title": "Projektinformation från Lerums kommun",
+        "selector": "main .pagecontent .sv-text-portlet-content p",
+        "validTo": "2027-08-31",
+        "rules": [
+          {
+            "pattern": "^Badet i Vattenpalatset renoveras\\. Renoveringen startade våren 2025 och beräknas pågå till sommaren 2027\\.$",
+            "text": "Lerums kommun bedömer att renoveringen av badet pågår till sommaren 2027. Något datum för återöppning är inte bekräftat."
+          }
+        ]
+      }
+    ],
     "closureUnavailableAmenities": ["sauna", "hotTub", "cafe"],
     "amenitiesPage": {
       "url": "https://lerum.se/bygga-bo-och-miljo/samhallsutveckling/byggprojekt/pagaende-projekt/renovering-av-badet-i-vattenpalatset",
