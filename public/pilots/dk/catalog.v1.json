@@ -21432,19 +21432,89 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Aqua Arena",
+              "kind": "lap",
+              "length": 50,
+              "lanes": 8,
+              "lanesSource": {
+                "url": "https://www.naestvedsvoemmehal.dk/bassiner-og-faciliteter",
+                "checkedAt": "2026-12-10T22:43:00.000Z"
+              },
+              "temperature": [
+                26.5,
+                26.5
+              ],
+              "temperatureSource": {
+                "url": "https://www.naestvedsvoemmehal.dk/bassiner-og-faciliteter",
+                "checkedAt": "2026-12-10T22:43:00.000Z"
+              }
+            },
+            {
+              "name": "Springdybet",
+              "kind": "leisure",
+              "length": 25,
+              "lanes": 4,
+              "lanesSource": {
+                "url": "https://www.naestvedsvoemmehal.dk/bassiner-og-faciliteter",
+                "checkedAt": "2026-12-10T22:43:00.000Z"
+              },
+              "temperature": [
+                30,
+                30
+              ],
+              "temperatureSource": {
+                "url": "https://www.naestvedsvoemmehal.dk/bassiner-og-faciliteter",
+                "checkedAt": "2026-12-10T22:43:00.000Z"
+              }
+            },
+            {
+              "name": "Plaskelandet",
+              "kind": "leisure"
+            }
+          ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.naestvedsvoemmehal.dk/bassiner-og-faciliteter",
+                "checkedAt": "2026-12-10T22:43:00.000Z"
+              }
             },
             "hotTub": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.naestvedsvoemmehal.dk/bassiner-og-faciliteter",
+                "checkedAt": "2026-12-10T22:43:00.000Z"
+              }
             },
             "gym": {
               "available": null
             },
             "classes": {
               "available": null
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.naestvedsvoemmehal.dk/bassiner-og-faciliteter",
+                "checkedAt": "2026-12-10T22:43:00.000Z"
+              }
+            },
+            "divingTower": {
+              "available": true,
+              "source": {
+                "url": "https://www.naestvedsvoemmehal.dk/bassiner-og-faciliteter",
+                "checkedAt": "2026-12-10T22:43:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.naestvedsvoemmehal.dk/planlaeg-dit-besoeg",
+                "checkedAt": "2026-12-10T22:43:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -21455,16 +21525,36 @@
               "checkedAt": ""
             },
             "facts": {
+              "url": "https://www.naestvedsvoemmehal.dk/bassiner-og-faciliteter",
+              "checkedAt": "2026-12-10T22:43:00.000Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.naestvedsvoemmehal.dk/bassiner-og-faciliteter",
+              "checkedAt": "2026-12-10T22:43:00.000Z"
+            },
+            "visit": {
               "url": "https://www.naestvedsvoemmehal.dk/planlaeg-dit-besoeg",
-              "checkedAt": "2026-12-07T15:38:04.198Z"
+              "checkedAt": "2026-12-10T22:43:00.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Aqua Arena har otte fysiske baner. Offentlig banesvømning kan foregå på kortere baner, når bassinet er delt. Se den aktuelle baneoversigt for længde og tilgængelighed.",
+              "Der er rampe med gelænder til 25 m-bassinet og varmtvandsbassinet samt en PandaPool-lift til blandt andet 50 m-bassinet. Handicapomklædningen har brede døre, leje og loftlift.",
+              "Fælles finsk sauna, dampbad og infrarød sauna er adskilt fra saunagus, hvor aldersgrænsen er 16 år. Varmtvandsbassinet og aktiviteter har egen oversigt."
+            ],
             "links": [
               {
                 "title": "Se åbningstider og adgang",
                 "url": "https://www.naestvedsvoemmehal.dk/planlaeg-dit-besoeg"
+              },
+              {
+                "title": "Bassiner og officiel baneoversigt",
+                "url": "https://www.naestvedsvoemmehal.dk/bassiner-og-faciliteter"
+              },
+              {
+                "title": "Adgang, baderegler og saunagus",
+                "url": "https://www.naestvedsvoemmehal.dk/spoergsmaal-og-svar"
               }
             ]
           },
@@ -21476,7 +21566,8 @@
               "caption": "Simbassäng",
               "cover": true
             }
-          ]
+          ],
+          "poolCount": 7
         }
       ]
     },
