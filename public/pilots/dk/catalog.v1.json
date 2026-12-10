@@ -26021,14 +26021,28 @@
             "directory": {
               "url": "https://svomning.dk/haller/",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "visit": {
+              "url": "https://akturum.dk/event/nytaarsgus/",
+              "checkedAt": "2026-12-10T22:40:00.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Jule- og nytårsgus er særskilte saunaarrangementer, ikke svømme- eller indgangstider. Nytårsgus 31. december 2026 kl. 10:00–10:45 kræver tilkøbsbillet ud over almindelig entré."
+            ],
             "links": [
               {
                 "title": "Se åbningstider og adgang",
                 "url": "https://akturum.dk/slotssobadet/"
+              },
+              {
+                "title": "Offentlige svømme- og juleåbningstider",
+                "url": "https://akturum.dk/slotssobadet/aabningstider/"
+              },
+              {
+                "title": "Særskilt nytårsgus 2026",
+                "url": "https://akturum.dk/event/nytaarsgus/"
               }
             ]
           },

@@ -90,11 +90,14 @@ import { loekkenId, loekkenUrl, parseLoekkenPool } from "./loekken-pool-hours.mj
 import { egtvedId, egtvedUrl, fetchEgtvedPosters, parseEgtvedPool } from "./egtved-pool-hours.mjs";
 import { thyregodId, thyregodUrl, parseThyregodHours } from "./thyregod-pool-hours.mjs";
 
+import { slotsoebadetPool } from "./slotsoebadet-pool-hours.mjs";
+
 export const danishPools = [
+  slotsoebadetPool,
   { id: naestvedId, url: naestvedUrl, parse: parseNaestvedPool, extra: fetchNaestvedRules },
   { id: loekkenId, url: loekkenUrl, parse: parseLoekkenPool },
   { id: thyregodId, url: thyregodUrl, parse: parseThyregodHours },
-  { id: egtvedId, url: egtvedUrl, parse: parseEgtvedPool, extra: fetchEgtvedPosters },
+  { id: egtvedId, url: egtvedUrl, parse: parseEgtvedPool, extra: fetchEgtvedPosters },
   ...aalborgPools,
   ...lalandiaPools,
   ...copenhagenOutdoorPools,
@@ -118,3 +121,4 @@ export const danishPools = [
   { id: "dk-maribo-svoemmehal", url: "https://maribohallerne.dk/svoemmehallen/", parse: parseMariboPool },
   { id: "dk-fladsaa-svoemmehal", url: "https://fladsaahallen.dk/", parse: parseFladsaaPool },
 ];
+
