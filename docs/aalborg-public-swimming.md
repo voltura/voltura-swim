@@ -1,0 +1,8 @@
+# Aalborg public swimming evidence
+
+Checked 10 December 2026 against Danish catalogue release `20261210T221808663Z`: Skansen and Gigantium had no timetable and no dated hours check.
+
+- [Skansen regular hours](https://oplevskansen.dk/bad-wellness/aabningstider.aspx) distinguish water-out for the 50 m pool from the last admission, and separate family, therapy and adults' relax programming. The [2026 Christmas edition](https://oplevskansen.dk/bad-wellness/aabningstider/juleaabningstider-2026.aspx) supplies the swim & wellness and reception tables independently. December 24–26 and January 1 are closed; December 31 lists 09:00–12:00 for both swim and admission. No arbitrary deduction from the actual holiday water-out or admission. Holiday tables do not confirm individual basins, family sessions or lane availability. This first adapter is bounded through January 2 pending review of the next holiday edition.
+- [Gigantium pool programme](https://gigantium.dk/vand-wellness/) gives 17 August 2026–2 May 2027, dates of Christmas closure, and pool exit times. It groups ordinary public holidays with Sundays. The dedicated pool page says last ticket sales are one hour before exit; its [general opening-hours page](https://gigantium.dk/aabningstider/) says 30 minutes. The adapter exposes the verified pool programme with a visible source-conflict note rather than an invented last-admission time. Pool-specific lessons and lane bookings do not establish hall-wide closures or the number of public lanes.
+
+Both official inputs must parse before a venue is updated; changed inputs preserve the previous section and the original check time. Test the positive pathways and fail-closed behaviour in `tests/aalborg-pool-hours.test.mjs`.
