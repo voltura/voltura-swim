@@ -508,6 +508,31 @@ function parseJokkmokkSummer($, venue, source, today) {
   return { visit };
 }
 
+const halmstadSimhallsbadetId = "actic-halmstad-simhallsbadet";
+const halmstadRenovationUrl = "https://www.actic.se/renovering-actic-halmstad-simhallsbadet/";
+const halmstadClosureFrom = "2026-11-16", halmstadClosureTo = "2026-12-18";
+function halmstadRenovationTimetable(project, prior, today, checkedAt) {
+  const active = today <= halmstadClosureTo;
+  // The range is year-pinned reviewed evidence, not an annually recurring
+  // closure. Re-observe the official wording before advancing its timestamp.
+  const confirmed = active && project && project('meta[property="og:url"]').attr("content") === halmstadRenovationUrl &&
+    heading(project, "^Renovering Actic Halmstad Simhallsbadet$").length &&
+    lines(project, project("main li")).some(line => /i övrigt håller badet stängt mellan 16 november\s*[-–]\s*18 december/u.test(line)) &&
+    lines(project, project("main p, main li")).some(line => /Lördagen den 19 december (?:öppnar vi|slår vi)/u.test(line));
+  const old = prior?.sources?.hours;
+  const oldMatches = prior?.closure?.url === halmstadRenovationUrl && prior.closure.from === halmstadClosureFrom &&
+    prior.closure.to === halmstadClosureTo && old?.url === halmstadRenovationUrl;
+  return {
+    hours: [], exceptions: [], holidays: [],
+    closure: active ? { from: halmstadClosureFrom, to: halmstadClosureTo, text: "Stängt för allmän simning under renoveringen. Begränsade bokningsbara vattenpass är separata.", url: halmstadRenovationUrl } : undefined,
+    notices: active || today === "2026-12-19" ? [{ from: "2026-12-10", to: "2026-12-19",
+      text: "Actic annonserar nyinvigning den 19 december. Allmänna simtider efter renoveringen är inte bekräftade.", url: halmstadRenovationUrl }] : [],
+    // Generic recurring hours may be pre-renovation. Leave public swimming
+    // unknown after the announced relaunch until an actual timetable is verified.
+    hoursSource: { url: halmstadRenovationUrl, checkedAt: confirmed ? checkedAt : active && oldMatches ? old.checkedAt : "" },
+  };
+}
+
 function parseActic($, venue, source, today) {
   const sharedHolidayHours = venue.acticSharedHolidayHours;
   if (sharedHolidayHours && !heading($, "^" + RegExp.escape(sharedHolidayHours.facilityHeading) + "$").length) {
@@ -17822,7 +17847,9 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     source.referenceDate = reference.date;
   }
   let factsClosure;
-  if (venue.id === grosvadId && today >= grosvadClosureFrom) {
+  if (venue.id === halmstadSimhallsbadetId && today >= halmstadClosureFrom) {
+    factsClosure = halmstadRenovationTimetable(supportingPage, previousSection, today, checkedAt);
+  } else if (venue.id === grosvadId && today >= grosvadClosureFrom) {
     factsClosure = parseGrosvadMunicipalClosure(supportingPage, venue, checkedAt);
   } else if (venue.factsClosedHeading) {
     if (parsedFactsPage && heading(parsedFactsPage, "^" + RegExp.escape(venue.factsClosedHeading) + "$").length) {
@@ -17858,7 +17885,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     text: "Stängt för säsongen", url: hoursUrl,
   } : undefined);
   const seasonal = ["summer", "seasonNotice", "factsOnly", "wineryHotelGuestPool", "ursandSeason", "jokkmokkSummer", "overkalixSummer", "arildSummer", "lyckseleKristineberg", "kalarneTerms", "ratansSeason", "oasenKungsholmen", "sturebadetDayPass"].includes(venue.format);
-  const scheduleMayBeUnpublished = Boolean(venue.spaDayHours?.reviewedThrough)
+  const scheduleMayBeUnpublished = (venue.id === halmstadSimhallsbadetId && today >= halmstadClosureFrom) || Boolean(venue.spaDayHours?.reviewedThrough)
     || ["datedHjortvikenPass", "datedPiteOutdoor", "datedMarieviksbadet", "vastervikResort", "solvikenPool", "blackstadPool", "summerHalf", "datedBergsjoSwim", "datedHasselaSwim", "datedHasselabadetSummer", "datedVargardaWeek", "datedTangaSeason", "datedNossebroHours", "datedVitaSandarsPool", "hindasgardenHours", "datedStodeSummer", "datedObbolabadet", "datedSkultunabadet", "datedDrottninghogsbadet", "datedVisbySummerPools", "datedDayVisitorPool"].includes(venue.format);
   if (((seasonal || scheduleMayBeUnpublished) && !hours.length || missingOptionalHours) && !closure) source.checkedAt = "";
   const datedOnly = venue.format.startsWith("dated") || scheduleMayBeUnpublished;
@@ -18263,7 +18290,8 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           ? fetchOfficial(hours, "bytes").then(async bytes => {
             const { text } = await extractText(bytes, { mergePages: true });
             return "<main>" + text.replaceAll("&", "&amp;").replaceAll("<", "&lt;") + "</main>";
-          }) : venue.hoursOptional || (venue.id === grosvadId && today >= grosvadClosureFrom) ? trySource(hours, () => fetchOfficial(hours)) : fetchOfficial(hours);
+          }) : venue.hoursOptional || (venue.id === grosvadId && today >= grosvadClosureFrom) ||
+            (venue.id === halmstadSimhallsbadetId && today >= halmstadClosureFrom) ? trySource(hours, () => fetchOfficial(hours)) : fetchOfficial(hours);
         const gymUrl = venue.medleyGymUrl && new URL("oppettider/", venue.medleyGymUrl).href;
         const [openingHtml, factsHtml, hoursCalendar, special, gym] = await Promise.all([opening,
           facts === hours && !serviceGuide ? limepark ? opening.then(pages => pages[0]) : opening : trySource(facts, () => fetchOfficial(facts)),
