@@ -25,14 +25,33 @@ const first = today + "T10:00:00Z";
 const next = today + "T11:00:00Z";
 const unpack = facilities => facilities.find(facility => facility.id === id);
 const at = (facility, stamp) => availability(facility, new Date(stamp), true, facility.sections, { date: today, minute: 720 });
-const collect = (pages, stamp, prior) => importRegistered(async url => {
+const collect = (pages, stamp, prior, date = today) => importRegistered(async url => {
   if (!pages.has(url)) throw new Error("HTTP 503");
   const content = pages.get(url);
   if (content instanceof Error) throw content;
   return content;
 }, async (_name, run) => { try { return await run(); } catch { return undefined; } },
-prior && { facilities: [prior] }, stamp, today);
+prior && { facilities: [prior] }, stamp, date);
 const operatorPages = [[venue.hoursUrl, ordinary], [venue.factsUrl, facts]];
+
+test("Grosvad shows the confirmed minimum closure duration without expiring the closure", async () => {
+  const support = venue.visitPages[0];
+  const note = support.rules[0].text;
+  const update = "<main><p>Utredningen pågår under december månad 2026 samt första kvartalet 2027. Under den perioden kommer lokalerna vara stängda. Vi återkommer med mer information under utredningens gång.</p></main>";
+  const pages = new Map([...operatorPages, [municipalUrl, municipal], [support.url, update]]);
+  const initial = unpack(await collect(pages, first));
+  assert.ok(initial.sections[0].visit.notes.includes(note));
+  assert.ok(initial.sections[0].visit.links.some(link => link.url === support.url));
+  assert.equal(initial.sections[0].closure.to, undefined);
+  const failed = new Map(pages);
+  failed.delete(support.url);
+  const retained = unpack(await collect(failed, next, initial));
+  assert.ok(retained.sections[0].visit.notes.includes(note));
+  const april = unpack(await collect(pages, "2027-04-01T10:00:00Z", initial, "2027-04-01"));
+  assert.ok(!april.sections[0].visit.notes.includes(note));
+  assert.equal(april.sections[0].closure.to, undefined);
+  assert.deepEqual(april.sections[0].hours, []);
+});
 
 test("Arena Grosvad municipal closure precedes old Actic swim and gym hours, with no reopening date", async () => {
   const section = parseRegistered(venue, ordinary, facts, today, first, undefined, undefined, municipal).sections[0];

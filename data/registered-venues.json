@@ -10336,6 +10336,16 @@
       "evidence": { "cafe": "^Välkommen till vårt café på Actic Grosvad i Finspång" }
     }],
     "name": "Arena Grosvad",
+    "visitPages": [{
+      "url": "https://finspang.se/kulturochfritid/idrott-motion-och-friluftsliv/arena-grosvad---en-multisportarena/arena-grosvad-stangd",
+      "title": "Finspångs kommun: aktuell information om stängningen",
+      "selector": "main p",
+      "validTo": "2027-03-31",
+      "rules": [{
+        "pattern": "^Utredningen pågår under december månad 2026 samt första kvartalet 2027\\. Under den perioden kommer lokalerna vara stängda\\.",
+        "text": "Kommunen håller simhallen och relaxen stängda minst till och med 31 mars 2027. Inget datum för återöppning är bekräftat."
+      }]
+    }],
     "municipalityCode": "0562",
     "operator": "Actic",
     "format": "acticCarousel",
@@ -34605,6 +34615,17 @@
       "rules": [{
         "pattern": "\\bdet planerade öppnandet i början av år 2028\\.",
         "text": "Kommunen planerar att öppna igen i början av 2028."
+      }]
+    }, {
+      "url": "https://tingsryd.se/nyheter/vattenpalatset-kaskad-stanger-den-30-juni/",
+      "title": "Kommunens information om renoveringen",
+      "selector": "main .c-article p",
+      "rules": [{
+        "pattern": "^Den 30 juni stängde Kaskad för renovering\\..*både bad och gym hålls stängt\\.",
+        "text": "Både bad och gym är stängda sedan 30 juni 2026."
+      }, {
+        "pattern": "^Det kommunala bolaget TUFAB äger fastigheten och är ansvarig för genomförandet av renoveringen\\.",
+        "text": "Tingsryds kommunala fastighetsbolag TUFAB äger fastigheten och ansvarar för renoveringen."
       }]
     }],
     "photoSources": [
