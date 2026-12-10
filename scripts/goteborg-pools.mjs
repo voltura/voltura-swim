@@ -121,4 +121,23 @@ export async function collectGoteborgAccessibility(section, prior, venue, fetchO
   const url = new URL("infor-ditt-besok/sa-funkar-det-hos-oss", venue.contactUrl).href;
   const guide = await trySource(url, async () => ({ description: accessibilityGuide(await fetchOfficial(url), venue.name) }));
   applyAccessibilityGuide(section, prior, url, checkedAt, guide);
+  if (section.id !== "lundbybadet") return;
+
+  // Keep the separately sourced changing-room adaptations alongside the reviewed
+  // warm-pool/combi-room guide. Its generic note is otherwise replaced later.
+  const verified = "Toaletter anpassade för personer med funktionsnedsättning finns i varje omklädningsrum. I duschrummen finns duschstolar.";
+  const note = "Tillgänglighet i omklädningsrummen – " + verified;
+  const title = "Tillgänglighet i omklädningsrummen";
+  const had = prior?.visit?.notes?.includes(note) && prior.visit.links?.some(link => link.url === url);
+  const keep = guide?.description === verified || (!guide && had);
+  if (!section.visit && !keep) return;
+  const visit = section.visit ?? { notes: [], links: [] };
+  const notes = visit.notes.filter(line => line !== note);
+  const links = visit.links.filter(link => link.url !== url || link.title !== title);
+  if (keep) {
+    notes.push(note);
+    if (!links.some(link => link.url === url)) links.push({ title, url });
+
+  }
+  section.visit = { notes, links };
 }

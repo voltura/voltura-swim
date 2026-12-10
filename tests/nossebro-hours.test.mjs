@@ -22,5 +22,10 @@ test("Nossebro's indoor holiday closures do not become outdoor closures", () => 
   const outdoor = parse("nossebrobadet-utebad");
   assert.deepEqual(outdoor.hours, []);
   assert.deepEqual(outdoor.exceptions, []);
-  assert.equal(outdoor.sources.hours.checkedAt, "");
+  // The outdoor pool carries its own seasonal closure (no hours on the
+  // page in December), not the indoor holiday closures above.
+  assert.deepEqual(outdoor.closure, { from: "2026-12-03",
+    text: "Utomhusbadet är stängt för säsongen",
+    url: "https://essunga.se/uppleva--gora/nossebro-bad-och-camping/oppettider.html" });
+  assert.equal(outdoor.sources.hours.checkedAt, "2026-12-03T11:00:00Z");
 });
