@@ -1,66 +1,64 @@
-// Bolungarvík — Sundlaug Bolungarvíkur.
-// Source: https://www.bolungarvik.is/opnunartimar (opening-hours page;
-// the pool page and sports-centre page agree — all three official pages)
-// Captured 2026-12-08 (round-1 research; rendered text).
-//
-// Weekdays 06:00–21:00, weekends 10:00–18:00. Use 21:00 — the 22:00
-// figure appears only on tourism mirrors (westfjords.is, Ferdalag,
-// Vestfjarðaleiðin). sundlaugar.is, leika.is (checked 14 Nov 2026) and
-// paskar.is also say 21:00.
-// Facilities (official): indoor pool 8 × 16.66 m; outdoor area: two hot
-// tubs (41 °C and 39 °C, one with water massage), wading pool, water
-// slide for children, cold tub; sauna with rest area. (laug.is also lists
-// a steam bath — official page mentions sauna only; do not add steam bath
-// as fact.) Christmas 2026 unpublished — unknown.
-//
-// Validation status: validated against the live page's raw HTML
-// 2026-12-09. The pool hours live in the "Musteri vatns og
-// vellíðunar" table cell as one colon-less line, "Virkir dagar
-// 06:00-21:00 Helgar 10:00-18:00", parsed with parseDayValuePairs
-// (colon-less pairs, see the shared module). The same line also
-// appears under "Íþróttamiðstöðin Árbær" on the same page. Wired 2026-12-09 into scripts/prepare-nordic-catalogue.mjs via
-// scripts/iceland-pool-hours-registry.mjs. Live validation on Lenovo is
-// still outstanding before relying on the wired venues in production.
-
 import { load } from "cheerio";
+import { addDays, holidayDates } from "../src/availability.ts";
 import {
-  buildWeek, checkEdition, CHRISTMAS_DATES, EDITION_END,
-  EDITION_START, pageLines, parseDayValuePairs, regularHours,
-  unconfirmedExceptions,
+  buildWeek, dateIn, ICELAND_TZ, normalized, parseDayValuePairs,
+  regularHours, unconfirmedExceptions,
 } from "./iceland-pool-hours-shared.mjs";
 
-export const bolungarvikHoursUrl = "https://www.bolungarvik.is/opnunartimar";
+export const bolungarvikHoursUrl = "https://www.bolungarvik.is/thjonusta/heilsa-og-fristund/musteri-vatns-og-vellidunar";
+const slug = "bolungarvik";
+const scheduleLine = "Virkir dagar 06:00-21:00 Helgar 10:00-18:00";
 
-// Catalogue ids are NOT in this module: they live in
-// public/pilots/is/catalog.v1.json and must be mapped at wiring time.
-export const bolungarvikPools = {
-  bolungarvik: { url: bolungarvikHoursUrl },
-};
+const nextWeekday = (day, target) => addDays(day, (target - new Date(day).getUTCDay() + 7) % 7);
 
-export const isBolungarvikPool = slug => Object.hasOwn(bolungarvikPools, slug);
-
-// The live line, verbatim from the raw HTML (table cell text).
-const SCHEDULE_LINE = "Virkir dagar 06:00-21:00 Helgar 10:00-18:00";
-
-export function parseBolungarvikPool(html, source, slug) {
-  checkEdition(source);
-  if (!isBolungarvikPool(slug)) throw new Error("Unknown Bolungarvík pool: " + slug);
-  const $ = load(html);
-  const lines = pageLines($);
-  if (!lines.includes(SCHEDULE_LINE)) {
-    throw new Error("Missing captured Bolungarvík schedule line: " + SCHEDULE_LINE);
-  }
-  const pairs = parseDayValuePairs(SCHEDULE_LINE);
-  const week = buildWeek([...pairs].map(([index, slots]) => ({ indexes: [index], slots })));
-  return {
-    hours: [regularHours("Vetraropnun", "swim", week, EDITION_START, EDITION_END, source)],
-    exceptions: unconfirmedExceptions(CHRISTMAS_DATES),
-  };
+// Calendar only, not operator opening hours. Icelandic holiday families:
+// https://island.is/en/o/hvest/opening-hours (public-holiday list).
+// Easter-derived dates are also the same civil dates in the app's calendar.
+// The 23 December / Easter Saturday planning days are precautionary unknowns.
+// Do not treat any of these days as closed without operator evidence.
+function potentiallyExceptionalDates(year) {
+  const civil = holidayDates(year);
+  return [
+    `${year}-01-01`, civil["skärtorsdag"], civil["långfredagen"], civil["påskafton"],
+    civil["påskdagen"], civil["annandag påsk"], nextWeekday(`${year}-04-19`, 4),
+    `${year}-05-01`, civil["kristi himmelsfärd"], civil["pingstdagen"],
+    addDays(civil["pingstdagen"], 1), `${year}-06-17`, nextWeekday(`${year}-08-01`, 1),
+    ...[23, 24, 25, 26, 31].map(day => `${year}-12-${day}`),
+  ];
 }
 
-// Descriptors for refreshNordicVenues() (see nordic-source-resilience.mjs).
+export function parseBolungarvikPool(html, source, requested) {
+  if (requested !== slug || source?.url !== bolungarvikHoursUrl || !Number.isFinite(Date.parse(source.checkedAt))) {
+    throw new Error("Unexpected Bolungarvík municipal pool source");
+  }
+  const $ = load(html);
+  // Only accept the pool's visitor information card, not the matching
+  // weekly text elsewhere on the municipal site or in the sports centre.
+  const cards = $("#mainContent .subpageAbove").filter((_, node) =>
+    normalized($(node).children("h1").text()) === "Musteri vatns og vellíðunar");
+  const info = cards.children(".addressInfo");
+  const hours = info.children(".openingHours");
+  const address = normalized(info.children(".address").text());
+  const candidates = hours.children("p");
+  const rows = candidates.html()?.replace(/<br\s*\/?>/giu, " ") ?? "";
+  if (cards.length !== 1 || info.length !== 1 || hours.length !== 1 || candidates.length !== 1 ||
+      address !== "Höfðastígur 1, 415 Bolungarvík" ||
+      info.find(".email a").attr("href") !== "mailto:sundlaug@bolungarvik.is" ||
+      normalized(load(rows).text()) !== scheduleLine) {
+    throw new Error("Bolungarvík pool identity or ordinary timetable changed; re-review");
+  }
+  const pairs = parseDayValuePairs(scheduleLine);
+  const week = buildWeek([...pairs].map(([index, slots]) => ({ indexes: [index], slots })));
+  const today = dateIn(source, ICELAND_TZ);
+  // Undated ordinary schedule, rechecked each run. Give the 32-day planner
+  // room to operate while never promising that hours will apply indefinitely.
+  const through = addDays(today, 45);
+  const years = [...new Set([today, through].map(day => Number(day.slice(0, 4))))];
+  const exceptions = unconfirmedExceptions([...new Set(years.flatMap(potentiallyExceptionalDates))]
+    .filter(day => day >= today && day <= through).sort());
+  return { hours: [regularHours("Almennir opnunartímar", "swim", week, today, through, source)], exceptions };
+}
+
 export function bolungarvikVenuesForRefresh() {
-  return Object.entries(bolungarvikPools).map(([slug, { url }]) => ({
-    slug, url, parse: (html, source, id) => parseBolungarvikPool(html, source, id),
-  }));
+  return [{ slug, url: bolungarvikHoursUrl, parse: parseBolungarvikPool }];
 }
