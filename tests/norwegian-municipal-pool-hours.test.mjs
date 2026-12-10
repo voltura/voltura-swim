@@ -461,7 +461,10 @@ const askerHtml = `<main><h1>Avvikende åpningstider Askerbadene</h1>
 </ul>
 <p>Åpningstidene gjelder for bassengområdet, alle må være ute av bygget til hel. Billettsalg og inngang avsluttes 45 minutter før stenging av bassengområdet.</p>
 <p>Det vil nok foregå noe trening i 25 metersbassenget, timeplaner kommer nærmere.</p>
-<h2>Kommende stevner (kun Holmen svømmehall)</h2></main>`;
+<h2>Kommende stevner (kun Holmen svømmehall)</h2>
+<h3>NM Ungdom 2026 11.-13. desember</h3>
+<ul><li>Torsdag 10.: Svømmehallen åpent frem til kl. 15:45, billettsalg avsluttes kl. 15, alle må være ute av hallen til kl. 16:00.</li><li> Fredag - søndag 11.-13.: Svømmehallen stengt.</li></ul>
+</main>`;
 
 test("Norwegian URL helpers map the twenty-seven reviewed venues", () => {
   assert.equal(tromsobadetPoolUrl("no-tromsobadet"), "https://www.tromsobadet.no/apningstider");
@@ -965,10 +968,17 @@ test("Risenga parser publishes Christmas exceptions only, no week", () => {
   assert.deepEqual(byDay["2027-01-01"], []);
 });
 
-test("Holmen parser publishes Christmas exceptions only, no week", () => {
+test("Holmen remains exceptions-only and publishes the three competition closure days", () => {
   const { hours, exceptions } = parseHolmenPool(askerHtml, source, "no-holmen-svommehall");
   assert.deepEqual(hours, []);
-  assert.equal(exceptions.length, 12);
+  assert.equal(exceptions.length, 15);
+  for (const date of ["2026-12-11", "2026-12-12", "2026-12-13"]) {
+    assert.deepEqual(exceptions.find(x => x.from === date), {from: date, to: date, kind: "swim", intervals: []});
+  }
+  assert.throws(() => parseHolmenPool(askerHtml.replace("Svømmehallen stengt.", "Svømmehallen åpen."), source,
+    "no-holmen-svommehall"), /competition closure needs review/u);
+  const later = { ...source, checkedAt: "2026-12-14T12:00:00Z" };
+  assert.equal(parseHolmenPool(askerHtml, later, "no-holmen-svommehall").exceptions.length, 12);
   const byDay = Object.fromEntries(exceptions.map(({ from, intervals }) => [from, intervals]));
   assert.deepEqual(byDay["2026-12-21"], [{ start: 360, end: 1245 }]);
   assert.deepEqual(byDay["2026-12-23"], [{ start: 360, end: 1065 }]);

@@ -2330,7 +2330,16 @@ export function parseRisengaPool(html, source, id) {
   return parseAskerChristmasPool(html, source, id);
 }
 export function parseHolmenPool(html, source, id) {
-  return parseAskerChristmasPool(html, source, id);
+  const holiday = parseAskerChristmasPool(html, source, id);
+  const localDay = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo" }).format(new Date(source.checkedAt));
+  if (localDay > "2026-12-13") return holiday;
+  const $ = load(html);
+  const heading = $("main h3").filter((_, node) => normalized($(node).text()) === "NM Ungdom 2026 11.-13. desember");
+  const eventInfo = "Torsdag 10.: Svømmehallen åpent frem til kl. 15:45, billettsalg avsluttes kl. 15, alle må være ute av hallen til kl. 16:00. Fredag - søndag 11.-13.: Svømmehallen stengt.";
+  if (heading.length !== 1 || normalized(heading.next("ul").text()) !== eventInfo) {
+    throw new Error("Holmen December competition closure needs review");
+  }
+  return { ...holiday, exceptions: [...["2026-12-11", "2026-12-12", "2026-12-13"].map(day => closedDay(day)), ...holiday.exceptions] };
 }
 
 // Wired registry — scripts/prepare-nordic-catalogue.mjs refreshes exactly
