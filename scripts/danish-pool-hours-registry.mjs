@@ -1,11 +1,12 @@
 // Wired registry — scripts/prepare-nordic-catalogue.mjs refreshes exactly
-// these Danish venues. One entry per venue: { id, url, parse } where `id`
+// these Danish venues. One entry per venue: { id, url, parse, extra? } where `id`
 // is the catalogue facility id in public/pilots/dk/catalog.v1.json, `url`
-// is the source page, and `parse` is (html, source, id) ->
-// { hours, exceptions } (the Norway/Iceland contract). Parsers come from
+// is the source page, and `parse` is (html, source, id, extra?) ->
+// { hours, exceptions, closure? }. `extra` can fetch related official
+// evidence, for example the original JPEG and rules for Skagen. Other parsers come from
 // scripts/danish-municipal-pool-hours.mjs (4), scripts/danish-gapfill-
 // pool-hours.mjs (10 of its 13) and scripts/danish-gapfill-round2-
-// pool-hours.mjs (Fladså only). The gapfill batch runners
+// pool-hours.mjs (Fladså), plus the north-coast batch. The gapfill runners
 // (refreshDanishGapfillPools etc.) are NOT this wiring — they are
 // standalone runners on the shared resilience helpers; this registry is
 // the prepare-nordic-catalogue wiring surface.
@@ -37,11 +38,6 @@
 //   (returns { status }, no hours) for the SAME facility as the wired
 //   Erritsø hours parser — wire hours only. The 27.5 vs 26.5 °C temp
 //   conflict stands unresolved; no single temp may be published.
-// - dk-helsingoer-svoemmearena (Helsingør): status-only parser
-//   (returns { status }, no hours) AND an ISO-8859-1 source with no
-//   header charset — fetchNordicSource's plain response.text() would
-//   mojibake the Danish characters and the parser would throw. Needs
-//   a charset-aware fetch path plus a status -> exceptions mapping.
 // - dk-sjoerring-svoemmehal (Sjørring): no catalogue id, watch-only
 //   parser that never publishes hours (Thursday free-swim time is
 //   unpublished anywhere).
@@ -76,7 +72,15 @@ import { parseAlsikPool, parseDurupPool, parseErritsoePool, parseFredericiaPool,
   parseKcsBadeland, parseKurbadLimfjorden, parseMariboPool, parseStribPool, parseTangsoePool } from "./danish-gapfill-pool-hours.mjs";
 import { parseFladsaaPool } from "./danish-gapfill-round2-pool-hours.mjs";
 
+import {
+  fetchSkagenPoster, frederikshavnHoursUrl, helsingoerStatusUrl, parseFrederikshavnPool,
+  parseHelsingoerStatus, parseSkagenPool, skagenHoursUrl,
+} from "./danish-north-coast-hours.mjs";
+
 export const danishPools = [
+  { id: "dk-frederikshavn-svoemmehal", url: frederikshavnHoursUrl, parse: parseFrederikshavnPool },
+  { id: "dk-skagen-kultur-og-fritidscenter", url: skagenHoursUrl, parse: parseSkagenPool, extra: fetchSkagenPoster },
+  { id: "dk-helsingoer-svoemmearena", url: helsingoerStatusUrl, parse: parseHelsingoerStatus },
   { id: "dk-humlehoej-svoemmehal", url: "https://sonderborg.dk/kultur/svoemmehal/", parse: parseSonderborgPool },
   { id: "dk-svoemmestadion-danmark", url: "https://svdk.dk/aabningstider-svdk/", parse: parseEsbjergPool },
   { id: "dk-vandhuset-hjoerring", url: "https://hjoerringhallerne.hjoerring.dk/vandhuset/aabningstider-and-priser", parse: parseHjoerringPool },

@@ -1,0 +1,14 @@
+# Nordic visitor data: coverage and review
+
+Run `node scripts/audit-nordic-hours.mjs --live` to inspect the published catalogue for Denmark, Finland, Iceland, Norway and Åland. Omit `--live` to inspect this checkout's reviewed seeds. `noPublicProgramme` is a discovery queue, not proof a facility is closed. Review seasonal sites, saunas, hotels, bookings and member-only activities separately. `stalePublicThisWeek` identifies schedules to repair without replacing their last-good data.
+
+## Source review
+
+- Use Sweden's model: keep the evidence URL and check time on the specific programme, measurement or amenity. Check official parent pages, activity pages, dated calendars, booking pages and operator notices when a directory record is thin. Do not copy one branch's facts to another without an explicit operator statement.
+- Read timetables in images and PDFs as well as HTML. For a manually read poster, record the exact original file and check that the authoritative page still advertises it. If the file changes or disappears, keep the last-good hours and their original timestamp. Review a new edition before extending validity. Do not apply a regular week to holiday dates when the source has not confirmed them.
+- Keep public swimming, membership, booking-only access, last admission and leaving the water separate. An explicit closure is not an unconfirmed schedule. A booking link is not proof that booking is required.
+- Record pool features at the correct section or basin. Keep spa and relaxation separate, list only verified pool dimensions and temperatures, and keep source silence unknown rather than no. Review official operator branding separately from facility photos, following the existing local asset map.
+
+## Next source batches
+
+Use the report's source groups as leads, then regroup by the actual operator rather than treating a directory host as the schedule source. Denmark: Odsherred public-swim tables and Aabenraa facility pages; Finland: LIPAS operator follow-ups and Helsinki Service Map; Iceland: remote municipal pools and spa chains; Norway: municipal follow-ups and mixed public/club slots; Åland: distinguish hotel and member access from ordinary public admission. Re-measure after each batch without inferring access or amenities for unresolved facilities.

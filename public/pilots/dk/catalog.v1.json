@@ -8633,21 +8633,113 @@
               "lanesSource": {
                 "url": "https://svomning.dk/haller/haller_info.php?id=110&tilf=111",
                 "checkedAt": "2026-12-07T15:38:04.198Z"
+              },
+              "temperature": [
+                27,
+                28
+              ],
+              "temperatureSource": {
+                "url": "https://svommehal.frederikshavn.dk/svoemmehal/de-4-bassiner/",
+                "checkedAt": "2026-12-10T20:17:04.652Z"
+              }
+            },
+            {
+              "name": "Øvebassin",
+              "length": 16.67,
+              "kind": "teaching",
+              "temperature": [
+                33,
+                33
+              ],
+              "temperatureSource": {
+                "url": "https://svommehal.frederikshavn.dk/svoemmehal/de-4-bassiner/",
+                "checkedAt": "2026-12-10T20:17:04.652Z"
+              }
+            },
+            {
+              "name": "Morskabsbassin",
+              "kind": "leisure",
+              "temperature": [
+                30,
+                30
+              ],
+              "temperatureSource": {
+                "url": "https://svommehal.frederikshavn.dk/svoemmehal/de-4-bassiner/",
+                "checkedAt": "2026-12-10T20:17:04.652Z"
+              }
+            },
+            {
+              "name": "Børnebassin",
+              "kind": "leisure",
+              "temperature": [
+                30,
+                30
+              ],
+              "temperatureSource": {
+                "url": "https://svommehal.frederikshavn.dk/svoemmehal/de-4-bassiner/",
+                "checkedAt": "2026-12-10T20:17:04.652Z"
               }
             }
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://svommehal.frederikshavn.dk/svoemmehal/",
+                "checkedAt": "2026-12-10T20:17:04.652Z"
+              }
             },
             "hotTub": {
               "available": null
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://svommehal.frederikshavn.dk/svoemmehal/",
+                "checkedAt": "2026-12-10T20:17:04.652Z"
+              }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://svommehal.frederikshavn.dk/svoemmehal/faciliteter/",
+                "checkedAt": "2026-12-10T20:17:04.652Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://svommehal.frederikshavn.dk/svoemmehal/",
+                "checkedAt": "2026-12-10T20:17:04.652Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://svommehal.frederikshavn.dk/svoemmehal/",
+                "checkedAt": "2026-12-10T20:17:04.652Z"
+              }
+            },
+            "divingTower": {
+              "available": true,
+              "source": {
+                "url": "https://svommehal.frederikshavn.dk/svoemmehal/faciliteter/",
+                "checkedAt": "2026-12-10T20:17:04.652Z"
+              }
+            },
+            "babysim": {
+              "available": true,
+              "source": {
+                "url": "https://svommehal.frederikshavn.dk/svoemmehal/faciliteter/",
+                "checkedAt": "2026-12-10T20:17:04.652Z"
+              }
+            },
+            "relaxArea": {
+              "available": true,
+              "source": {
+                "url": "https://svommehal.frederikshavn.dk/svoemmehal/faciliteter/",
+                "checkedAt": "2026-12-10T20:17:04.652Z"
+              }
             }
           },
           "schedules": [],
@@ -8662,20 +8754,34 @@
               "checkedAt": "2026-12-07T15:38:04.198Z"
             },
             "poolMeasurements": {
-              "url": "https://svomning.dk/haller/haller_info.php?id=110&tilf=111",
-              "checkedAt": "2026-12-07T15:38:04.198Z"
+              "url": "https://svommehal.frederikshavn.dk/svoemmehal/de-4-bassiner/",
+              "checkedAt": "2026-12-10T20:17:04.652Z"
             },
             "directory": {
               "url": "https://svomning.dk/haller/",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "visit": {
+              "url": "https://svommehal.frederikshavn.dk/svoemmehal/de-4-bassiner/",
+              "checkedAt": "2026-12-10T20:17:04.652Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Lift ved 25 m-bassinet og øvebassinet. Handicapomklædning og -toilet findes."
+            ],
             "links": [
               {
                 "title": "Se åbningstider og adgang",
                 "url": "https://svommehal.frederikshavn.dk/"
+              },
+              {
+                "title": "Bassinreservationer",
+                "url": "https://svommehal.frederikshavn.dk/kalender/"
+              },
+              {
+                "title": "Bassiner, lift og handicapomklædning",
+                "url": "https://svommehal.frederikshavn.dk/svoemmehal/"
               }
             ]
           },
@@ -8687,7 +8793,8 @@
               "caption": "Simbassäng",
               "cover": true
             }
-          ]
+          ],
+          "poolCount": 4
         }
       ]
     },
@@ -12467,11 +12574,33 @@
                 "url": "https://www.helsingor.dk/nyheder-og-fakta/nyheder-og-presse/nyheder/2026/april/svoemmearenaen-blev-indviet",
                 "checkedAt": "2026-12-07T16:07:08.110Z"
               }
+            },
+            {
+              "name": "50 m bassin",
+              "length": 50,
+              "kind": "lap"
+            },
+            {
+              "name": "Relax-varmtvandsbassin",
+              "kind": "leisure",
+              "restricted": true,
+              "temperature": [
+                34,
+                34
+              ],
+              "temperatureSource": {
+                "url": "https://www.helsingor.dk/nyheder-og-fakta/nyheder-og-presse/nyheder/2026/april/svoemmearenaen-blev-indviet",
+                "checkedAt": "2026-12-10T20:17:04.652Z"
+              }
             }
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.helsingor.dk/nyheder-og-fakta/nyheder-og-presse/nyheder/2026/april/svoemmearenaen-blev-indviet",
+                "checkedAt": "2026-12-10T20:17:04.652Z"
+              }
             },
             "hotTub": {
               "available": null
@@ -12481,6 +12610,13 @@
             },
             "classes": {
               "available": null
+            },
+            "relaxArea": {
+              "available": true,
+              "source": {
+                "url": "https://www.helsingor.dk/nyheder-og-fakta/nyheder-og-presse/nyheder/2026/april/svoemmearenaen-blev-indviet",
+                "checkedAt": "2026-12-10T20:17:04.652Z"
+              }
             }
           },
           "schedules": [],
@@ -12504,8 +12640,12 @@
               "checkedAt": "2026-12-07T16:03:28.976Z"
             },
             "poolMeasurements": {
-              "url": "https://www.helsingor.dk/nyheder-og-fakta/nyheder-og-presse/nyheder/2026/april/svoemmearenaen-blev-indviet",
-              "checkedAt": "2026-12-07T16:07:08.110Z"
+              "url": "https://helsingor.halbooking.dk/newlook/proc_info.asp?pid=02&side=46",
+              "checkedAt": "2026-12-10T20:17:04.652Z"
+            },
+            "visit": {
+              "url": "https://helsingor.halbooking.dk/newlook/proc_info.asp?pid=02&side=46",
+              "checkedAt": "2026-12-10T20:17:04.652Z"
             }
           },
           "visit": {
@@ -12514,6 +12654,10 @@
               {
                 "title": "Se åbningstider og adgang",
                 "url": "https://www.helsingor.dk/borger/idraets-og-foreningsliv/helsingoer-svoemmearena"
+              },
+              {
+                "title": "Driftsinformation og bassiner",
+                "url": "https://helsingor.halbooking.dk/newlook/proc_info.asp?pid=02&side=46"
               }
             ]
           },
@@ -24033,12 +24177,37 @@
               "lanesSource": {
                 "url": "https://svomning.dk/haller/haller_info.php?id=140&tilf=111",
                 "checkedAt": "2026-12-07T15:38:04.198Z"
+              },
+              "temperature": [
+                28,
+                28
+              ],
+              "temperatureSource": {
+                "url": "https://skfc.dk/info-svoemmehal/",
+                "checkedAt": "2026-12-10T20:17:04.652Z"
+              }
+            },
+            {
+              "name": "Lille bassin",
+              "length": 15,
+              "kind": "leisure",
+              "temperature": [
+                34,
+                34
+              ],
+              "temperatureSource": {
+                "url": "https://skfc.dk/info-svoemmehal/",
+                "checkedAt": "2026-12-10T20:17:04.652Z"
               }
             }
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://skfc.dk/info-svoemmehal/",
+                "checkedAt": "2026-12-10T20:17:04.652Z"
+              }
             },
             "hotTub": {
               "available": null
@@ -24048,6 +24217,20 @@
             },
             "classes": {
               "available": null
+            },
+            "divingTower": {
+              "available": true,
+              "source": {
+                "url": "https://skfc.dk/info-svoemmehal/",
+                "checkedAt": "2026-12-10T20:17:04.652Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://skfc.dk/",
+                "checkedAt": "2026-12-10T20:17:04.652Z"
+              }
             }
           },
           "schedules": [],
@@ -24062,8 +24245,8 @@
               "checkedAt": "2026-12-07T15:38:04.198Z"
             },
             "poolMeasurements": {
-              "url": "https://svomning.dk/haller/haller_info.php?id=140&tilf=111",
-              "checkedAt": "2026-12-07T15:38:04.198Z"
+              "url": "https://skfc.dk/info-svoemmehal/",
+              "checkedAt": "2026-12-10T20:17:04.652Z"
             },
             "directory": {
               "url": "https://svomning.dk/haller/",
@@ -24076,6 +24259,10 @@
               {
                 "title": "Se åbningstider og adgang",
                 "url": "https://skfc.dk/"
+              },
+              {
+                "title": "Svømmehallens åbningstider",
+                "url": "https://skfc.dk/svoemmehal-aabningstider/"
               }
             ]
           },
@@ -24087,7 +24274,8 @@
               "caption": "Simbassäng",
               "cover": true
             }
-          ]
+          ],
+          "poolCount": 2
         }
       ]
     },
