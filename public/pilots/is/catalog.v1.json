@@ -22967,8 +22967,14 @@
           "notices": [],
           "pools": [
             {
-              "name": "Sundlaug",
-              "kind": "lap"
+              "name": "25 m laug",
+              "kind": "lap",
+              "length": 25,
+              "lanes": 5,
+              "lanesSource": {
+                "url": "https://laug.is/laug/sundlaugin-storutjornum",
+                "checkedAt": "2026-12-07T22:48:28.115Z"
+              }
             }
           ],
           "amenities": {
