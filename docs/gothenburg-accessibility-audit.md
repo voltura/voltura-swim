@@ -2,38 +2,24 @@
 
 Municipal pools in Göteborg, checked against goteborg.se and
 Tillgänglighetsdatabasen (t-d.se). Each fact carries its official source;
-missing information stays unknown. Only
-`data/accessibility-sources.json` changed (five new rules); no hours, no
-shared refresh logic, no schema change.
+missing information stays unknown. Four new reviewed rules and one Lundbybadet-specific note preservation change; no hours or schema changes in this workstream.
 
 ## Added (rules in `data/accessibility-sources.json`)
 
 - **Lundbybadet** — mobile lift by the warm pool (varmbassängen),
   companion-operated with staff available; gender-neutral kombi changing
-  room with wheelchair space and shower bench. City omklädning page.
-  Replaces the previous toilets-only note: the lift and kombi-room facts
-  are more specific, but the "adapted toilets in every changing room"
-  line from the old note is no longer published. Its page state was
-  unclear in this round (see below).
+  room with wheelchair space and shower bench. City omklädning page; ask reception for access to the combi room. The already-verified adapted toilets in each changing room and shower chairs are preserved separately with their own municipal visitor-guide URL.
 - **Angered Arena** — staff-operated lift in the simhall, height-adjustable
   lift to the basin, height-adjustable bottom in the teaching/rehab pool,
   flex changing rooms. City "Så funkar det hos oss" page. No basin is
   named for the lifts — the source does not tie them to one.
 - **Askims simhall** — no ramp or lift into the water, no own accessible
-  changing room, adapted toilets and shower chairs. Marked
-  `available: false`: the previous note said the same facts but the flag
-  was `true`. City page, cross-checked against TD record 1003/6812.
+  changing room, adapted toilets and shower chairs. Keep `available: true` for the verified accessibility adaptations; the note explicitly rules out a ramp or lift into the water. City page, cross-checked against TD record 1003/6812.
 - **Kärra simhall** — ramp down into the 25 m pool and the teaching pool,
   lift missing, no own changing room, adapted toilets. City page.
   TD has no pool inventory for Kärra (only the sports hall).
-- **Valhallabadet (main hall)** — entrance has two ramps with a landing
-  (200 cm, 7%), large toilet and single changing exist. TD record
-  1003/10276, already in the TD facilities map. The inventory has no
-  pool-hall panel, so lift/ramp into the 25 m and 50 m pools stays
-  unknown and the summary says so. Needs a live-render check on the
-  Lenovo before production use: the evidence was verified against the
-  TD inventory API data (the same data the site renders), not through
-  the repo's Playwright reader, which cannot run from this VM.
+
+**Valhallabadet (main hall)** is unchanged. The main-hall TD rule is withheld until its rendered panels can be independently replayed and any rail or entrance measurements are directly verified. The Varmbadet inventory is a separate record.
 
 No change: **Styrsö simhall** and **Valhallabadet Varmbadet** — their
 rules already in the file were re-verified against live TD data.
