@@ -22894,14 +22894,18 @@
               "checkedAt": "2026-12-07T19:48:57.954Z"
             },
             "visit": {
-              "url": "https://lappeenranta.fi/fi/palvelupaikat/lappeenrannan-uimahalli",
-              "checkedAt": "2026-12-10T22:30:30.480Z"
+              "url": "https://www.lappeenranta.fi/fi/palvelupaikat/lappeenrannan-uimahalli",
+              "checkedAt": "2026-12-10T23:15:00.000Z"
             }
           },
           "visit": {
             "notes": [
               "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä.",
-              "11.12. yleisöuinti päättyy klo 14.30. Lasten vesitapahtuma on erillinen. Kynttiläuinnin aikana 14. ja 16.12. lastenallas ja hyppyallas ovat suljettuina."
+              "11.12. yleisöuinti päättyy klo 14.30. Lasten vesitapahtuma on erillinen. Kynttiläuinnin aikana 14. ja 16.12. lastenallas ja hyppyallas ovat suljettuina.",
+              "Hallissa on kolme allasta: 25 m pääallas, lastenallas ja erillinen hyppyallas (1, 3 ja 5 m hyppypaikat) sekä vesiliukumäki. Hyppypaikkojen käyttöajat on tarkistettava erikseen.",
+              "Rata 8 on varattu liikuntarajoitteisille ja siinä on loivemmat portaat. Allasalueella on siirrettävä tuolihissi, ja lastenaltaassa on luiska.",
+              "Esteetön sisäänkäynti on urheilutalon liukuovien ja keilahallin kautta. Hallissa on erilliset esteettömät puku- ja suihkutilat sekä esteettömiä WC-tiloja.",
+              "Hallissa on kaksi saunaa ja yksi höyrysauna. Erillinen sauna- ja uintipaketti varataan kahdeksi tunniksi. Pelkän kokoustilan voi varata tunneittain."
             ],
             "links": [
               {
@@ -22923,6 +22927,10 @@
               {
                 "title": "Kaupungin yhteiset aukiolo- ja lipunmyyntitiedot",
                 "url": "https://lappeenranta.fi/fi/ajankohtaista/uimahallien-aukioloajat-11-8-2025-alkaen"
+              },
+              {
+                "title": "Uimahallin erikseen varattavat tilaussaunat",
+                "url": "https://www.lappeenranta.fi/fi/kulttuuri-ja-liikunta/liikunta/liikuntapaikat/saunat/lappeenrannan-uimahallin-tilaussaunat"
               }
             ]
           },
@@ -23440,15 +23448,19 @@
               "checkedAt": "2026-12-07T19:48:57.954Z"
             },
             "visit": {
-              "url": "https://lappeenranta.fi/fi/ajankohtaista/uimahallien-aukioloajat-11-8-2025-alkaen",
-              "checkedAt": "2026-12-10T22:30:30.480Z"
+              "url": "https://www.lappeenranta.fi/fi/palvelupaikat/lauritsalan-uimahalli",
+              "checkedAt": "2026-12-10T23:15:00.000Z"
             }
           },
           "visit": {
             "notes": [
               "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä.",
               "12.12. lasten vesipeuhu klo 11–13 ennen yleisöuintia. Lastenallas on suljettu 15.12. kynttiläuinnin aikana. Naisten erillinen vuoro 13.12. klo 18–19.30, sisään klo 18–18.30.",
-              "Kassapisteen lipunmyynti päättyy 45 minuuttia ennen hallin sulkemista. Sen jälkeen lippuja saa kortilla automaatista, mutta viimeistä sisäänpääsyaikaa ei ole vahvistettu. Uintiaika päättyy 30 minuuttia ennen hallin sulkemista."
+              "Kassapisteen lipunmyynti päättyy 45 minuuttia ennen hallin sulkemista. Sen jälkeen lippuja saa kortilla automaatista, mutta viimeistä sisäänpääsyaikaa ei ole vahvistettu. Uintiaika päättyy 30 minuuttia ennen hallin sulkemista.",
+              "Hallissa on kaksi allasta: 25 m pääallas ja lastenallas. Pääaltaan radalla 1 on allashissi ja loivat, molemmin puolin kaiteelliset portaat. Lastenaltaaseen pääsee luiskaa pitkin.",
+              "Aulan esteettömän puku- ja pesuhuoneen voi varata kassalta tai sähköisellä tilavarauslomakkeella. Yleisissä pukutiloissa on myös esteettömiä pesu- ja WC-tiloja; pyydä kassaa avaamaan pukuhuonekäytävän esteetön portti.",
+              "Hallissa on kaksi kuntosalia. Katutasossa sijaitsevassa esteettömässä kuntosalissa on HUR-paineilmalaitteita.",
+              "Kaupungin kokeilussa lastenaltaan vesi on 32 °C ajalla 11.9.–31.12.2026. Kaupungin ilmoitus ei vahvista lämpötilaa vuoden 2027 puolella."
             ],
             "links": [
               {
@@ -23470,6 +23482,10 @@
               {
                 "title": "Kaupungin yhteiset aukiolo- ja lipunmyyntitiedot",
                 "url": "https://lappeenranta.fi/fi/ajankohtaista/uimahallien-aukioloajat-11-8-2025-alkaen"
+              },
+              {
+                "title": "Lastenaltaan lämpötilakokeilu 11.9.–31.12.2026",
+                "url": "https://www.lappeenranta.fi/fi/ajankohtaista/lappeenrannan-liikuntatoimi-nostaa-lauritsalan-uimahallin-lastenaltaan-veden-lampotilaa-entisestaan-vuoden-2026-loppuun-saakka"
               }
             ]
           },
@@ -35818,23 +35834,16 @@
           "notices": [],
           "pools": [
             {
-              "name": "Pääallas",
-              "length": 31,
-              "kind": "lap",
-              "temperature": 32,
-              "temperatureSource": {
-                "url": "https://api.lipas.fi/v1/sports-places/505944",
-                "checkedAt": "2026-12-07T17:43:22.149Z"
-              }
-            },
-            {
               "name": "Allas 2",
               "length": 25,
               "kind": "lap",
-              "temperature": 28,
+              "temperature": [
+                27,
+                27
+              ],
               "temperatureSource": {
-                "url": "https://api.lipas.fi/v1/sports-places/505944",
-                "checkedAt": "2026-12-07T17:43:22.149Z"
+                "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/uimahallin-altaat/",
+                "checkedAt": "2026-12-10T23:19:00.000Z"
               }
             },
             {
@@ -35867,16 +35876,42 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/uimahallin-muut-tilat/",
+                "checkedAt": "2026-12-10T23:19:00.000Z"
+              }
             },
             "hotTub": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/uimahallin-altaat/",
+                "checkedAt": "2026-12-10T23:19:00.000Z"
+              }
             },
             "gym": {
               "available": null
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/uimakoulut/",
+                "checkedAt": "2026-12-10T23:19:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/esteettomyys-uimahallissa/",
+                "checkedAt": "2026-12-10T23:19:00.000Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/",
+                "checkedAt": "2026-12-10T23:19:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -35889,11 +35924,20 @@
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505944",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "visit": {
+              "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/uimahallin-altaat/",
+              "checkedAt": "2026-12-10T23:19:00.000Z"
             }
           },
           "visit": {
             "notes": [
-              "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä."
+              "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä.",
+              "Kunto- ja kilpauintiallas on 25 m, siinä on kuusi fyysistä rataa ja veden lämpötila on kaupungin mukaan 27 °C. Ratavaraustilanne tarkistetaan erikseen.",
+              "Sisähallissa on lisäksi opetusallas (29 °C), hyppyallas (27 °C), virkistysallas (29 °C), tenava-allas (32 °C), kylmävesiallas (8–11 °C) ja poreallas (32 °C). Vesiliukumäki on 23 m pitkä. Opetus- ja hyppyallas eivät ole yleisön käytössä lasten uimakoulujen tai aikuisten ja senioreiden vesiliikuntaryhmien aikana.",
+              "25 m altaassa ja hyppyaltaassa on allasnostin. Virkistysaltaaseen pääsee pyörätuolilla. Esteettömiin naisten keltaiseen ja miesten siniseen pukuhuoneeseen pääsee hissillä.",
+              "Eri sukupuolta olevan avustajan kanssa varataan tilaussauna puhelimitse. Tässä tapauksessa varaus maksaa tavallisen sisäänpääsymaksun. Tämä ei ole yleinen uimahallin varausvaatimus.",
+              "Pesutiloissa on tavallinen sauna ja höyrysauna. Hallissa on lounaskahvila Toffes sekä erikseen ilmoittauduttavia uimakouluja."
             ],
             "links": [
               {
@@ -35911,6 +35955,22 @@
               {
                 "title": "Porvoon kaupungin poikkeavat aukioloajat",
                 "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/uimahallin-poikkeavat-aukioloajat/"
+              },
+              {
+                "title": "Kaupungin allaskuvaus ja ratavaraukset",
+                "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/uimahallin-altaat/"
+              },
+              {
+                "title": "Esteettömyys ja avustajan kanssa asiointi",
+                "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/esteettomyys-uimahallissa/"
+              },
+              {
+                "title": "Saunat ja hallin muut tilat",
+                "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/uimahallin-muut-tilat/"
+              },
+              {
+                "title": "Uimakoulut ja ilmoittautuminen",
+                "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/uimakoulut/"
               }
             ]
           },
