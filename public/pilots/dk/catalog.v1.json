@@ -2097,7 +2097,88 @@
             55.8139425,
             11.5017843
           ],
-          "hours": [],
+          "hours": [
+            {
+              "notes": [],
+              "source": {
+                "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/asnaes/",
+                "checkedAt": "2026-12-10T19:56:54.123Z"
+              },
+              "label": "Offentlig svømning",
+              "kind": "swim",
+              "week": [
+                [],
+                [
+                  {
+                    "start": 900,
+                    "end": 1110
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 900,
+                    "end": 1170
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 600,
+                    "end": 930
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 930
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-07",
+              "validTo": "2026-12-20"
+            },
+            {
+              "notes": [],
+              "source": {
+                "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/asnaes/",
+                "checkedAt": "2026-12-10T19:56:54.123Z"
+              },
+              "label": "Sidste indgang",
+              "kind": "entry",
+              "week": [
+                [],
+                [
+                  {
+                    "start": 900,
+                    "end": 1080
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 900,
+                    "end": 1140
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 600,
+                    "end": 900
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 900
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-07",
+              "validTo": "2026-12-20"
+            }
+          ],
           "holidays": [],
           "exceptions": [],
           "notices": [],
@@ -2132,7 +2213,7 @@
           "sources": {
             "hours": {
               "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/asnaes/",
-              "checkedAt": ""
+              "checkedAt": "2026-12-10T19:56:54.123Z"
             },
             "facts": {
               "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/asnaes/",
@@ -2724,9 +2805,291 @@
             12.4323392
           ],
           "website": "https://idraet.gladsaxe.dk/idraetsanlaeg/bagsvaerd-svoemmehal/aabningstider-for-bagsvaerd-svoemmehal",
-          "hours": [],
+          "hours": [
+            {
+              "notes": [],
+              "source": {
+                "url": "https://idraet.gladsaxe.dk/idraetsanlaeg/bagsvaerd-svoemmehal/aabningstider-for-bagsvaerd-svoemmehal",
+                "checkedAt": "2026-12-10T19:56:54.123Z"
+              },
+              "label": "Offentlig svømning",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 420,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 780,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 780,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 990
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 990
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-07",
+              "validTo": "2027-01-03"
+            },
+            {
+              "notes": [],
+              "source": {
+                "url": "https://idraet.gladsaxe.dk/idraetsanlaeg/bagsvaerd-svoemmehal/aabningstider-for-bagsvaerd-svoemmehal",
+                "checkedAt": "2026-12-10T19:56:54.123Z"
+              },
+              "label": "Sidste indgang",
+              "kind": "entry",
+              "week": [
+                [
+                  {
+                    "start": 420,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 780,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 780,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 960
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 960
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-07",
+              "validTo": "2027-01-03"
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 960
+                }
+              ],
+              "kind": "entry"
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 990
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "intervals": [],
+              "kind": "entry"
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "intervals": [],
+              "kind": "entry"
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 960
+                }
+              ],
+              "kind": "entry"
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 990
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 960
+                }
+              ],
+              "kind": "entry"
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 990
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1140
+                }
+              ],
+              "kind": "entry"
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1170
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1140
+                }
+              ],
+              "kind": "entry"
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1170
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "intervals": [],
+              "kind": "entry"
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "intervals": [],
+              "kind": "entry"
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "intervals": [],
+              "kind": "swim"
+            }
+          ],
           "notices": [],
           "pools": [],
           "amenities": {
@@ -2748,7 +3111,7 @@
           "sources": {
             "hours": {
               "url": "https://idraet.gladsaxe.dk/idraetsanlaeg/bagsvaerd-svoemmehal/aabningstider-for-bagsvaerd-svoemmehal",
-              "checkedAt": ""
+              "checkedAt": "2026-12-10T19:56:54.123Z"
             },
             "facts": {
               "url": "https://idraet.gladsaxe.dk/idraetsanlaeg/bagsvaerd-svoemmehal/aabningstider-for-bagsvaerd-svoemmehal",
@@ -3547,9 +3910,155 @@
             9.6436778
           ],
           "website": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/boerkop-svoemmehal/",
-          "hours": [],
+          "hours": [
+            {
+              "notes": [],
+              "source": {
+                "url": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/boerkop-svoemmehal/",
+                "checkedAt": "2026-12-10T19:56:54.123Z"
+              },
+              "label": "Offentlig svømning",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 420,
+                    "end": 465
+                  },
+                  {
+                    "start": 720,
+                    "end": 930
+                  }
+                ],
+                [
+                  {
+                    "start": 840,
+                    "end": 1200
+                  },
+                  {
+                    "start": 1200,
+                    "end": 1290,
+                    "note": "Kun for voksne",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 465
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 420,
+                    "end": 570,
+                    "note": "Kun for voksne",
+                    "restricted": true
+                  },
+                  {
+                    "start": 840,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 750
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 750
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-07",
+              "validTo": "2026-12-31"
+            },
+            {
+              "notes": [],
+              "source": {
+                "url": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/boerkop-svoemmehal/",
+                "checkedAt": "2026-12-10T19:56:54.123Z"
+              },
+              "label": "Sidste indgang",
+              "kind": "entry",
+              "week": [
+                [
+                  {
+                    "start": 420,
+                    "end": 450
+                  },
+                  {
+                    "start": 720,
+                    "end": 900
+                  }
+                ],
+                [
+                  {
+                    "start": 840,
+                    "end": 1200
+                  },
+                  {
+                    "start": 1200,
+                    "end": 1260,
+                    "note": "Kun for voksne",
+                    "restricted": true
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 450
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 420,
+                    "end": 540,
+                    "note": "Kun for voksne",
+                    "restricted": true
+                  },
+                  {
+                    "start": 840,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 720
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 720
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-07",
+              "validTo": "2026-12-31"
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-21",
+              "to": "2027-01-01",
+              "intervals": [],
+              "kind": "entry"
+            },
+            {
+              "from": "2026-12-21",
+              "to": "2027-01-01",
+              "intervals": [],
+              "kind": "swim"
+            }
+          ],
           "notices": [],
           "pools": [],
           "amenities": {
@@ -3571,7 +4080,7 @@
           "sources": {
             "hours": {
               "url": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/boerkop-svoemmehal/",
-              "checkedAt": ""
+              "checkedAt": "2026-12-10T19:56:54.123Z"
             },
             "facts": {
               "url": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/boerkop-svoemmehal/",
@@ -9284,9 +9793,347 @@
             55.735314,
             12.4980748
           ],
-          "hours": [],
+          "hours": [
+            {
+              "notes": [],
+              "source": {
+                "url": "https://idraet.gladsaxe.dk/idraetsanlaeg/gladsaxe-svoemmehal/aabningstider-for-gladsaxe-svoemmehal",
+                "checkedAt": "2026-12-10T19:56:54.123Z"
+              },
+              "label": "Offentlig svømning",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 420,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 930
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 930
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 930
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 870
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 870
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-07",
+              "validTo": "2026-12-31"
+            },
+            {
+              "notes": [],
+              "source": {
+                "url": "https://idraet.gladsaxe.dk/idraetsanlaeg/gladsaxe-svoemmehal/aabningstider-for-gladsaxe-svoemmehal",
+                "checkedAt": "2026-12-10T19:56:54.123Z"
+              },
+              "label": "Sidste indgang",
+              "kind": "entry",
+              "week": [
+                [
+                  {
+                    "start": 420,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 900
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 900
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 900
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 840
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 840
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-07",
+              "validTo": "2026-12-31"
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-16",
+              "to": "2026-12-16",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 660
+                }
+              ],
+              "kind": "entry"
+            },
+            {
+              "from": "2026-12-16",
+              "to": "2026-12-16",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 690
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-17",
+              "to": "2026-12-20",
+              "intervals": [],
+              "kind": "entry"
+            },
+            {
+              "from": "2026-12-17",
+              "to": "2026-12-20",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 840
+                }
+              ],
+              "kind": "entry"
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 870
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "intervals": [],
+              "kind": "entry"
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "intervals": [],
+              "kind": "entry"
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 840
+                }
+              ],
+              "kind": "entry"
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 870
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 840
+                }
+              ],
+              "kind": "entry"
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 870
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1200
+                }
+              ],
+              "kind": "entry"
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1230
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 900
+                }
+              ],
+              "kind": "entry"
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 930
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1200
+                }
+              ],
+              "kind": "entry"
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1230
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "intervals": [],
+              "kind": "entry"
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "intervals": [],
+              "kind": "entry"
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-01-04",
+              "to": "2027-01-04",
+              "intervals": [],
+              "kind": "entry"
+            },
+            {
+              "from": "2027-01-04",
+              "to": "2027-01-04",
+              "intervals": [],
+              "kind": "swim"
+            }
+          ],
           "notices": [],
           "pools": [],
           "amenities": {
@@ -9308,7 +10155,7 @@
           "sources": {
             "hours": {
               "url": "https://idraet.gladsaxe.dk/idraetsanlaeg/gladsaxe-svoemmehal/aabningstider-for-gladsaxe-svoemmehal",
-              "checkedAt": ""
+              "checkedAt": "2026-12-10T19:56:54.123Z"
             },
             "facts": {
               "url": "https://idraet.gladsaxe.dk/idraetsanlaeg/gladsaxe-svoemmehal/aabningstider-for-gladsaxe-svoemmehal",
@@ -20442,7 +21289,118 @@
             55.9258778,
             11.6624004
           ],
-          "hours": [],
+          "hours": [
+            {
+              "notes": [],
+              "source": {
+                "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/nykoebing-sj/",
+                "checkedAt": "2026-12-10T19:56:54.123Z"
+              },
+              "label": "Offentlig svømning",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 900,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 900,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 900,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 900,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 900,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 930
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 930
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-07",
+              "validTo": "2026-12-20"
+            },
+            {
+              "notes": [],
+              "source": {
+                "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/nykoebing-sj/",
+                "checkedAt": "2026-12-10T19:56:54.123Z"
+              },
+              "label": "Sidste indgang",
+              "kind": "entry",
+              "week": [
+                [
+                  {
+                    "start": 900,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 900,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 900,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 900,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 900,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 900
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 900
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-07",
+              "validTo": "2026-12-20"
+            }
+          ],
           "holidays": [],
           "exceptions": [],
           "notices": [],
@@ -20484,7 +21442,7 @@
           "sources": {
             "hours": {
               "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/nykoebing-sj/",
-              "checkedAt": ""
+              "checkedAt": "2026-12-10T19:56:54.123Z"
             },
             "facts": {
               "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/nykoebing-sj/",
