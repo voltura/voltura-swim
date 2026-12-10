@@ -1,4 +1,5 @@
 import { baerumHolidayPools } from "./norwegian-baerum-holiday-closures.mjs";
+import { husebyPool } from "./norwegian-husebybadet-hours.mjs";
 // Norwegian municipal pool-hour adapters (round 5, 2026-12-08/09) — WIRED 2026-12-09 (see Status below).
 // Round 1–4 venues (see round-4 file header) plus round-5 changes:
 // - Risenga + Holmen (Asker) NEW, Christmas exceptions only (weeks 52–53,
@@ -72,6 +73,7 @@ import { baerumHolidayPools } from "./norwegian-baerum-holiday-closures.mjs";
 // See README.md for the full per-venue validation status.
 import { load } from "cheerio";
 import { larvikPools } from "./norwegian-larvik-pool-hours.mjs";
+import { solaPools } from "./norwegian-sola-pool-hours.mjs";
 
 const noWeekdays = ["mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag", "søndag"];
 // Nynorsk spellings the Høyangerbadet sub-page uses alongside Bokmål
@@ -2373,6 +2375,7 @@ function parseAlgardClosure(html, source) {
 }
 
 export const norwegianPools = [
+  husebyPool,
   { id: "no-algard-svommehall", url: algardClosureUrl, parse: parseAlgardClosure, through: algardClosureThrough },
   ...baerumHolidayPools,
   { id: "no-tromsobadet", url: tromsobadetPoolUrl, parse: parseTromsobadetPool },
@@ -2405,4 +2408,5 @@ export const norwegianPools = [
   { id: "no-risenga-svommehall", url: risengaPoolUrl, parse: parseRisengaPool },
   { id: "no-holmen-svommehall", url: holmenPoolUrl, parse: parseHolmenPool },
   ...larvikPools,
+  ...solaPools,
 ];

@@ -304,7 +304,12 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
             if (section.hours.length === 1) section.sources = { ...section.sources, hours: source };
           }
         } else {
-          Object.assign(section, { hours: parsed.hours, exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
+          Object.assign(section, { hours: parsed.hours, ...(!norwegian.ordinaryOnly && { exceptions: parsed.exceptions ?? [] }),
+            sources: { ...section.sources, hours: source } });
+          const correction = parsed.visitNoteReplacement;
+          if (correction && section.visit?.notes?.includes(correction.before)) {
+            section.visit.notes = [...new Set(section.visit.notes.map(note => note === correction.before ? correction.after : note))];
+          }
         }
       } else if (iceland) {
         // Wired Icelandic pools: resilient fetch (16 s timeout, retries
