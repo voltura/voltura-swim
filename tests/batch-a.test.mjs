@@ -504,17 +504,37 @@ test("Västervik reads the flat weekday rows and the comma-separated deviations"
     .replace("23/12", "2 3/12").replace("1/1 Stängt", "1 / 1 Stängt");
   const slashSection = parse("vasterviks-simhall", slash);
   assert.deepEqual(slashSection.exceptions, section.exceptions);
-  // Same operator's indexed format with its separately published clocks.
-  const variant = parse("vasterviks-simhall", slash.replace("6.00-10.30, 14.00-17.30", "6.00-18.00"));
+  // Full holiday list from the alternate indexed municipal edition. It
+  // uses slash dates and earlier versions of these specific opening times.
+  const indexedRows = `<p>2 3/12 6.00-18.00</p><p>24/12 Stängt</p>
+    <p>25/12 9.00-15.00</p><p>26/12 9.00-15.00</p><p>30/12 6.00-18.00</p>
+    <p>31/12 9.00-13.00</p><p>1/1 Stängt</p>`;
+  const variant = parse("vasterviks-simhall", html.replace(/(<h2>Avvikande öppettider:<\/h2>)[\s\S]*?(?=<p>Sidan senast)/u, "$1" + indexedRows));
   assert.deepEqual(hoursFor(variant, variant.hours[0], "2026-12-23"), [{ start: 360, end: 1080 }]);
   assert.deepEqual(publicHoursFor(variant, variant.hours[0], "2026-12-23"), [{ start: 360, end: 1020 }]);
-  for (const date of ["2026-12-24", "2027-01-01"]) assert.deepEqual(hoursFor(variant, variant.hours[0], date), []);
-  const missing = parse("vasterviks-simhall", html.replace("23 december 6.00-10.30, 14.00-17.30", "")
-    .replace("24 december Stängt, ", "").replace("1 januari Stängt, ", ""));
-  for (const date of ["2026-12-23", "2026-12-24", "2027-01-01"]) {
-    assert.equal(hoursFor(missing, missing.hours[0], date), null);
-    assert.equal(hoursFor(missing, missing.hours[1], date), null);
+  for (const date of ["2026-12-25", "2026-12-26"]) {
+    assert.deepEqual(hoursFor(variant, variant.hours[0], date), [{ start: 540, end: 900 }]);
+    assert.deepEqual(hoursFor(variant, variant.hours[1], date), [{ start: 540, end: 840 }]);
   }
+  assert.deepEqual(hoursFor(variant, variant.hours[0], "2026-12-31"), [{ start: 540, end: 780 }]);
+  for (const date of ["2026-12-24", "2027-01-01"]) assert.deepEqual(hoursFor(variant, variant.hours[0], date), []);
+  for (const date of ["2027-01-05", "2027-01-06"]) for (const group of variant.hours) assert.equal(hoursFor(variant, group, date), null);
+  const omit = [
+    "23 december 6.00-10.30, 14.00-17.30",
+    "24 december Stängt, ", "25 december 9.00-14.30, ", "26 december 9.00-14.30, ",
+    "30 december 6.00-17.30, ", "31 december 9.00-12.30, ", "1 januari Stängt, ",
+    "5 januari 6.00-17.30, ", "6 januari 9.00-14.30",
+  ];
+  const missing = parse("vasterviks-simhall", omit.reduce((page, row) => page.replace(row, ""), html));
+  for (const date of [...["23", "24", "25", "26", "30", "31"].map(day => "2026-12-" + day),
+    ...["01", "05", "06"].map(day => "2027-01-" + day)]) {
+    for (const group of missing.hours) assert.equal(hoursFor(missing, group, date), null);
+  }
+  for (const closure of ["Stängt för allmänheten", "Stängt för allmänheten (simtävling)", "Stängt för allmänheten på grund av simtävling"]) {
+    const scoped = parse("vasterviks-simhall", slash.replace("24/12 Stängt", "24/12 " + closure));
+    for (const group of scoped.hours) assert.deepEqual(hoursFor(scoped, group, "2026-12-24"), []);
+  }
+  assert.throws(() => parse("vasterviks-simhall", slash.replace("24/12 Stängt", "24/12 Stängt i receptionen – schema uppdateras")), /Unconfirmed Västervik holiday row/u);
   assert.throws(() => parse("vasterviks-simhall", slash.replace("24/12 Stängt", "24/12 Öppettider uppdateras")), /Unconfirmed Västervik holiday row/u);
   assert.throws(() => parse("vasterviks-simhall", html.replace("17 augusti till", "17 augusti 2027 till")), /Conflicting Västervik/u);
   assert.throws(() => parse("vasterviks-simhall", html.replace("11 juni</h2>", "11 juni 2028</h2>")), /unambiguous/u);

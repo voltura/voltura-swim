@@ -2328,19 +2328,23 @@ function parseVastervikSwim($, _venue, source, today) {
         .replace(/^\s*[:–-]?\s*|[,;\s]+$/gu, "").trim();
       const date = (month === 12 || month === 1) && dateOf(day + "/" + month, today, year + Number(month === 1));
       const validClockRow = /^(?:\d{1,2}[.:]\d{2}\s*[–-]\s*\d{1,2}[.:]\d{2})(?:\s*,\s*\d{1,2}[.:]\d{2}\s*[–-]\s*\d{1,2}[.:]\d{2})*$/u.test(value);
-      if (!date || date < validFrom || date > validTo || holidayDatesSeen.has(date) ||
-          (!/^stängt\.?$/iu.test(value) && !validClockRow)) {
+      const closed = /^stängt(?: för allmänheten)?(?:\s+(?:på grund av simtävling|\(simtävling\)))?\.?$/iu.test(value);
+      if (!date || date < validFrom || date > validTo || holidayDatesSeen.has(date) || (!closed && !validClockRow)) {
         throw new Error("Unconfirmed Västervik holiday row: " + raw);
       }
-      const intervals = clockRanges(value);
+      const intervals = closed ? [] : clockRanges(value);
       holidayDatesSeen.add(date);
       addOverride(exceptions, swim, date, intervals);
       addOverride(exceptions, entry, date, lastEntry(intervals));
     }
   }
-  // Missing high-impact dates must not appear open on ordinary hours. Use
-  // only the bounded source edition, never synthesize future holiday dates.
-  for (const date of [seasonYear + "-12-23", seasonYear + "-12-24", (seasonYear + 1) + "-01-01"]) {
+  // Cover all dates in the reviewed holiday table. If an edition omits a
+  // row, do not imply ordinary hours, closure, or future-edition data.
+  const expectedDates = [
+    ...["23", "24", "25", "26", "30", "31"].map(day => seasonYear + "-12-" + day),
+    ...["01", "05", "06"].map(day => (seasonYear + 1) + "-01-" + day),
+  ];
+  for (const date of expectedDates) {
     if (date < validFrom || date > validTo || holidayDatesSeen.has(date)) continue;
     for (const group of [swim, entry]) exceptions.push({ from: date, to: date, label: group.label, kind: group.kind, unconfirmed: true });
   }
