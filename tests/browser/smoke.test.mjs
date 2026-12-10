@@ -100,6 +100,53 @@ async function serveSearchFixture(page, updateSection) {
   return section;
 }
 
+test("published Swedish facility details survive an unavailable catalogue and recover on retry", async t => {
+  const page = await openPage(t);
+  const pointer = dataHost + "data/current.v1.json";
+  let unavailable = true;
+  await page.route(pointer, route => unavailable ? reply(route, {}, 503) : reply(route, catalogue));
+  const path = "/sv/bad/eriksdalsbadet/";
+  const response = await page.goto(origin + path, { waitUntil: "domcontentloaded" });
+  assert.equal(response.status(), 200);
+  const retry = page.locator('[data-action="retry"]');
+  await retry.waitFor();
+  assert.equal(await page.getByRole("heading", { name: poolName, exact: true, level: 1 }).count(), 1);
+  assert.match(await page.locator("main").textContent(), /Angivna bassänglängder/u);
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://swim.voltura.se" + path);
+  unavailable = false;
+  await retry.click();
+  await page.locator(".detail-tabs").waitFor();
+  await page.getByRole("heading", { name: poolName, exact: true, level: 1 }).waitFor();
+  await retry.waitFor({ state: "hidden" });
+});
+
+test("Swedish municipality and facility pages are crawlable and an unknown facility is a real 404", async t => {
+  const page = await openPage(t, { ...devices["iPhone 13"], javaScriptEnabled: false });
+  const guide = "/sv/cities/stockholm/";
+  const response = await page.goto(origin + guide);
+  assert.equal(response.status(), 200);
+  assert.match(await page.getByRole("heading", { level: 1 }).textContent(), /Stockholm/u);
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://swim.voltura.se" + guide);
+  assert.equal(await page.locator('a[href="/sv/bad/eriksdalsbadet/"]').count(), 1);
+  const facility = await Promise.all([
+    page.waitForResponse(response => response.request().isNavigationRequest() && response.url().endsWith("/sv/bad/eriksdalsbadet/")),
+    page.getByRole("link", { name: poolName, exact: true }).click(),
+  ]).then(([response]) => response);
+  assert.equal(facility.status(), 200);
+  assert.equal(await page.locator("html").getAttribute("lang"), "sv");
+  assert.equal(await page.getByRole("heading", { name: poolName, level: 1, exact: true }).count(), 1);
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://swim.voltura.se/sv/bad/eriksdalsbadet/");
+  assert.equal(await page.locator('link[rel="alternate"][hreflang="en"]').getAttribute("href"), "https://swim.voltura.se/bad/eriksdalsbadet/");
+  const metadata = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  assert.equal(metadata.name, poolName);
+  assert.equal(metadata.address.addressCountry, "SE");
+  assert.equal(metadata.openingHoursSpecification, undefined);
+  assert.match(await page.locator("[data-published-page]").textContent(), /Angivna bassänglängder/u);
+  const missing = await page.goto(origin + "/sv/bad/nonexistent-venue-test-2178/");
+  assert.equal(missing.status(), 404);
+  assert.equal(await page.locator("[data-published-page]").count(), 0);
+});
+
 test("the desktop empty search applies a confirmed time and preserves search and filters", async t => {
   const page = await openPage(t);
   await page.clock.setFixedTime(new Date("2026-12-07T08:00:00Z"));
