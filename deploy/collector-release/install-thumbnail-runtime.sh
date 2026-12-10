@@ -38,6 +38,9 @@ printf '%s\n' "$previous" > "$backup.runtime"
 next=$(mktemp "$lib/baseline-next.XXXXXXXX")
 next_helper=$(mktemp "$(dirname -- "$helper")/.voltura-swim-release-next.XXXXXXXX")
 next_launcher=$(mktemp "$lib/run-active-next.XXXXXXXX")
+next_pruner=
+prune_timer=voltura-swim-collector-prune.timer
+prune_timer_was_active=0
 armed=0
 cleanup() {
   result=$?
@@ -50,25 +53,41 @@ cleanup() {
     mv -Tf -- "$next" "$config"
   fi
   rm -f -- "$log" "$next" "$next_helper" "$next_launcher"
+  if [[ -n "$next_pruner" ]]; then rm -f -- "$next_pruner"; fi
+  if (( prune_timer_was_active )) && ! systemctl start "$prune_timer"; then
+    echo "Unable to restart collector retention timer" >&2
+    result=1
+  fi
   exit "$result"
 }
 trap cleanup EXIT
-python3 -I - "$runtime" "$sha" "$src/deploy/collector-release" > "$next" <<'PY'
+python3 -I - "$runtime" "$sha" "$src/deploy/collector-release" "$previous" > "$next" <<'PY'
 import hashlib
 import json
 import sys
 from pathlib import Path
-runtime, sha, folder = sys.argv[1:]
+runtime, sha, folder, previous = sys.argv[1:]
 policy = {}
 for name in ("release.py", "install.sh", "run-active.sh"):
     data = (Path(folder) / name).read_bytes()
     policy[f"deploy/collector-release/{name}"] = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
-print(json.dumps({"runtime": runtime, "sha": sha, "policy": policy}))
+print(json.dumps({"runtime": runtime, "sha": sha, "policy": policy, "previousRuntime": previous}))
 PY
 chmod 0644 "$next"
 install -m 0755 "$src/deploy/collector-release/release.py" "$next_helper"
 install -m 0755 "$src/deploy/collector-release/run-active.sh" "$next_launcher"
 runuser -u "$account" -- "$next_helper" --verify-baseline "$next"
+# Quiesce an installed timer and its service before switching. A process
+# that loaded the old pruner before this update must not run against the
+# new baseline after we release the lock. The new pruner also accepts
+# the old configuration if activation fails.
+if [[ -f "$lib/prune-releases.py" ]]; then
+  if systemctl is-active --quiet "$prune_timer"; then prune_timer_was_active=1; fi
+  systemctl stop "$prune_timer" voltura-swim-collector-prune.service
+  next_pruner=$(mktemp "$lib/.prune-releases-next.XXXXXXXX")
+  install -m 0644 "$src/deploy/collector-release/prune-releases.py" "$next_pruner"
+  mv -Tf -- "$next_pruner" "$lib/prune-releases.py"
+fi
 armed=1
 mv -Tf -- "$next_helper" "$helper"
 mv -Tf -- "$next_launcher" "$launcher"

@@ -12,7 +12,9 @@ import subprocess
 STORE = Path("/opt/voltura-swim/collector-releases")
 CONFIG = Path("/usr/local/lib/voltura-swim-release/baseline.json")
 RUNTIME_NAME = re.compile(r"runtime\.([0-9a-f]{12})\.[a-z0-9_]{8}")
-PUBLISHER_UNITS = ("voltura-swim-refresh.service", "voltura-swim-rollback.service")
+PUBLISHER_UNITS = ("voltura-swim-refresh.service", "voltura-swim-rollback.service", *(
+    f"voltura-swim-nordic-refresh@{market}.service" for market in ("ax", "dk", "fi", "is", "no")
+))
 
 
 def managed_path(store, path):
@@ -68,12 +70,19 @@ def prune(store, config):
         except BlockingIOError:
             print("Collector deployment is in progress. Cleanup will retry on the next timer run.")
             return
-        baseline = Path(json.loads(config.read_bytes())["runtime"]).resolve(strict=True)
+        installed = json.loads(config.read_bytes())
+        baseline = Path(installed["runtime"]).resolve(strict=True)
         # With activation locked, any new publisher run can only start on the retained active runtime.
         if not publisher_idle():
             print("Catalogue publication is in progress. Cleanup will retry on the next timer run.")
             return
         retained = retained_releases(store, baseline)
+        if previous_runtime := installed.get("previousRuntime"):
+            previous = Path(previous_runtime)
+            # Backups after a dependency update point to the formerly active runtime.
+            # The previous baseline may be outside the store and is never pruned here.
+            if managed_path(store, previous) and previous.is_dir():
+                retained.add(previous)
         removed = 0
         for path in store.iterdir():
             if path in retained or not managed_path(store, path) or not path.is_dir():

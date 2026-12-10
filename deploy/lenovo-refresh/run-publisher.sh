@@ -45,7 +45,7 @@ candidate="$workspace/candidate"
 if [[ "$mode" == rollback ]]; then
   cp -R -- "$seed" "$candidate"
 elif [[ "$market" != se ]]; then
-  node scripts/prepare-nordic-catalogue.mjs "$seed/catalog.v1.json" "$candidate"
+  node scripts/prepare-nordic-catalogue.mjs "$seed/catalog.v1.json" "$candidate" "$state/nordic-refresh-cursor"
 else
   if ! "$runtime/python/bin/python" deploy/lenovo-refresh/build-candidate.py "$candidate" "$seed" "$PWD/public/data/catalog.v1.json"; then
     echo "Catalogue build failed; retrying in 15s"

@@ -1,0 +1,53 @@
+Teuva Christmas / New Year hours 2026–2027 — transcription of the image
+https://teuva.fi/wp-content/uploads/2026/11/Uimahalli-joulukuu-tammikuun-alku-840x594.png
+(840×594, "Uimahalli joulukuu – tammikuun alku"), read visually 2026-12-08.
+Image saved as gapfill-2026-12-09/round2/images/teuva-christmas-2026.png.
+
+NO PARSER consumes this file yet. It is kept so a future OCR-based adapter
+can be built from it; Lenovo must re-transcribe the image before any parser
+is built. Weekdays verified against the calendar: 5.12.2026 is a Saturday,
+6.12 a Sunday, 21.12 a Monday, 1.1.2027 a Friday, 5.1 a Tuesday, 6.1 a
+Wednesday, 7.1 a Thursday.
+
+ROUND-3 UPDATE (2026-12-08): the round-3 Teuva parser
+(parseTeuvaPool in finnish-pool-hours-r3.mjs) hard-codes the dated records
+below from this transcription, and its test verifies them against this file.
+The "OPEN CONFLICT" note at the bottom is RESOLVED in round 3: the table
+showing Wednesday 13–17:30 is the gym table, not the pool table.
+
+Calendar weeks 49–1 (Sat 5.12.2026 – Wed 7.1.2027):
+- La 5.12.2026: Suljettu (closed)
+- Su 6.12.2026: Suljettu (Itsenäisyyspäivä / Independence Day)
+- Ma 7.12.2026 – Pe 11.12.2026: normal week (Tue–Fri 13–15 seniors/adults + 15–20 public; Mon closed)
+- La 12.12.2026: 11–17 public; Su 13.12.2026: closed
+- Ma 14.12.2026 – Pe 18.12.2026: normal week; La 19.12.2026: 11–17; Su 20.12.2026: closed
+- Ma 21.12.2026: Suljettu
+- Ti 22.12.2026: Suljettu
+- Ke 23.12.2026: Suljettu
+- To 24.12.2026: Suljettu
+- Pe 25.12.2026: Suljettu
+- La 26.12.2026: Suljettu
+- Su 27.12.2026: Suljettu
+- Ma 28.12.2026: Suljettu
+- Ti 29.12.2026: Suljettu
+- Ke 30.12.2026: Suljettu
+- To 31.12.2026: Suljettu
+- Pe 1.1.2027: Suljettu
+- La 2.1.2027: Suljettu
+- Su 3.1.2027: Suljettu
+- Ma 4.1.2027: Suljettu
+- Ti 5.1.2027: Suljetaan klo 18 (closes 18:00)
+- Ke 6.1.2027: Suljettu (Loppiainen / Epiphany)
+- To 7.1.2027: normal hours resume
+
+Normal week (from the teuva.fi page text, 2026-12-08):
+- Ma: Suljettu; Ti–Pe: klo 13–15 Eläk./aik./sop.as. uintivuoro, klo 15–20 Yleinen uintiaika;
+  La: klo 11–17 Yleinen uintiaika; Su: Suljettu.
+- Allastilat suljetaan 30 min ennen sulkemisaikaa.
+- Syksyn 2026 ohjatut vesijumpat päättyneet pe 27.11.2026; jatkuvat keväällä 2027.
+- PERJANTAISIN klo 15–18 teuvalaiset lapset ja lapsiperheet ilmaiseksi uimaan.
+- PERHELIPPU LAUANTAISIN – koko perhe kympillä uimaan.
+
+OPEN CONFLICT (same teuva.fi page): the page text + this image say
+Wednesday 13–15 + 15–20 (= 13–20), but a table on the same page says
+Wednesday 13–17:30. Do not publish Wednesday hours until resolved on Lenovo.

@@ -1,4 +1,5 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { randomUUID } from "node:crypto";
+import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { validateMarketCatalogue } from "./market-catalogue.mjs";
@@ -14,11 +15,23 @@ import { finnishCityPoolUrl, hafnarfjordurPoolUrl, isReykjavikPool, kopavogurHou
   reykjavikHoursUrl } from "./finnish-icelandic-pool-hours.mjs";
 import { fetchSourceResponse, readSourceResponse, sourceDiagnostic } from "./source-response.mjs";
 import { applyReviewedPhotos } from "./reviewed-photos.mjs";
+import { norwegianPools } from "./norwegian-municipal-pool-hours.mjs";
+import { isBrowserFallbackError, norwegianBrowserSource } from "./norwegian-browser-source.mjs";
+import { icelandPools } from "./iceland-pool-hours-registry.mjs";
+import { danishPools } from "./danish-pool-hours-registry.mjs";
+import { finnishPools } from "./finnish-pool-hours-registry.mjs";
+import { kinnulaR4PoolUrl, isSupersededKinnulaClosure } from "./finnish-pool-hours-r4.mjs";
+import { fetchNordicSource, tryNordicSource } from "./nordic-source-resilience.mjs";
 
 async function sourceHtml(url) {
   const response = await fetchSourceResponse(url, { signal: AbortSignal.timeout(15000), headers: { accept: "text/html" } });
-  if (!response.ok) throw new Error(`${url} returned HTTP ${response.status}`);
-  return readSourceResponse(response, "html");
+  if (!response.ok) {
+    await response.body?.cancel();
+    throw new Error(`${url} returned HTTP ${response.status}`);
+  }
+  const html = await readSourceResponse(response, "html");
+  if (!html.trim()) throw new Error("Empty official source response");
+  return html;
 }
 
 // KAI has pool-specific exceptions. Ørestad and the outdoor pools have separate formats.
@@ -26,6 +39,8 @@ const copenhagenPools = new Set([
   "dk-bellahoej-svoemmestadion", "dk-emdrup-bad", "dk-frankrigsgade", "dk-hilleroedgade",
   "dk-sundby-bad", "dk-valby", "dk-vesterbro", "dk-oebro-hallen", "dk-tingbjerg",
 ]);
+
+const norwegianHolidayProgramme = "Avvikende åpningstider";
 
 const newerSource = (review, active) => {
   const reviewedAt = Date.parse(review?.checkedAt ?? "");
@@ -81,22 +96,58 @@ function applyReviewedSections(candidate, seed) {
 }
 
 export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, now = new Date(), report = console.warn,
-  reviewedSeed } = {}) {
+  reviewedSeed, fetchImpl = globalThis.fetch,
+  norwegianBrowser = norwegianBrowserSource, canStartSource = () => true,
+  resumeAt, onBudgetReached = () => {} } = {}) {
   validateMarketCatalogue(snapshot.market, snapshot);
   const candidate = structuredClone(snapshot);
   const checkedAt = now.toISOString();
+  const requiredPage = async url => {
+    const html = await download(url);
+    if (typeof html !== "string" || !html.trim()) throw new Error("Missing required official source page: " + url);
+    return html;
+  };
   if (reviewedSeed) {
     validateMarketCatalogue(snapshot.market, reviewedSeed);
     const added = addReviewedVenues(candidate, reviewedSeed);
     if (applyReviewedSections(candidate, reviewedSeed) || added) candidate.generatedAt = checkedAt;
   }
+  // Norwegian wired venues (norwegianPools): per-venue failure records
+  // for tryNordicSource. There is NO coverage threshold in the live
+  // refresh: a run publishes whatever refreshed, and a failed venue
+  // keeps its prior section verbatim (see the per-venue branches) —
+  // even a 15% refresh is 15% more than main has today, and the next
+  // run keeps the 5% the previous pull already refreshed.
+  const norwegianFailures = new Map();
+  // Icelandic wired venues (icelandPools): same per-venue isolation as
+  // Norway, no coverage threshold. The 3 Hafnarfjörður venues in the
+  // registry refresh via the pre-existing hafnarfjordur handler (see
+  // the Iceland branch), so they never reach the registry branch below.
+  const icelandFailures = new Map();
+  // Danish wired venues (danishPools): same per-venue isolation as
+  // Norway/Iceland, no coverage threshold.
+  const danishFailures = new Map();
+  // Finnish wired venues (finnishPools): same per-venue isolation as
+  // Norway/Iceland/Denmark, no coverage threshold. The pre-existing
+  // Finnish-city and Oulu branches run first for their venues and are
+  // not in the registry, so no venue is refreshed twice.
+  const finnishFailures = new Map();
   let bergenPage;
   const sharedPages = new Map();
   const sharedDownload = url => {
-    if (!sharedPages.has(url)) sharedPages.set(url, download(url));
+    if (!sharedPages.has(url)) sharedPages.set(url, requiredPage(url));
     return sharedPages.get(url);
   };
-  for (const facility of candidate.facilities) {
+  // Resume at the first unattempted source after a partial run. Rotate
+  // traversal only, not the public catalogue or any last-good timestamps.
+  const resumeIndex = candidate.facilities.findIndex(facility => facility.id === resumeAt);
+  const firstIndex = Math.max(0, resumeIndex);
+  for (let offset = 0; offset < candidate.facilities.length; offset++) {
+    const index = (firstIndex + offset) % candidate.facilities.length;
+    const previous = candidate.facilities[index];
+    // Update a draft until every section from this source is validated.
+    // A bad parser result must not replace the last known good record.
+    const facility = structuredClone(previous);
     const section = facility.sections[0];
     const finnishCity = snapshot.market === "fi" && finnishCityPoolUrl(facility.id);
     const oulu = snapshot.market === "fi" && ouluPoolUrl(facility.id);
@@ -114,67 +165,223 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       && /^https:\/\/odense-idraetspark\.dk\/aabningstider-og-info\/svoemmehallen-(?:bolbro|hoejme|klosterbakken|universitetet)$/u.test(section.website);
     const mariehamn = facility.id === "ax-mariebad" && section.website === mariebad;
     const finstrom = facility.id === "ax-alands-idrottscenter" && section.website === godby;
+    const norwegian = snapshot.market === "no" ? norwegianPools.find(entry => entry.id === facility.id) : undefined;
+    const iceland = snapshot.market === "is" ? icelandPools.find(entry => entry.id === facility.id) : undefined;
+    const danish = snapshot.market === "dk" ? danishPools.find(entry => entry.id === facility.id) : undefined;
+    const finnish = snapshot.market === "fi" ? finnishPools.find(entry => entry.id === facility.id) : undefined;
     const shared = reykjavik ? reykjavikHoursUrl : "";
-    if (!shared && !finnishCity && !oulu && !kopavogur && !hafnarfjordur && !bergen && !stavanger && !aarhus && !oslo && !kai && !copenhagen && !odense && !mariehamn && !finstrom) continue;
-    const url = kai ? kaiHoursUrl : shared || finnishCity || oulu || kopavogur || hafnarfjordur || aarhus || stavanger || section.website;
+    if (!shared && !finnishCity && !oulu && !kopavogur && !hafnarfjordur && !bergen && !stavanger && !aarhus && !oslo && !kai && !copenhagen && !odense && !mariehamn && !finstrom && !norwegian && !iceland && !danish && !finnish) continue;
+    const url = norwegian ? norwegian.url(facility.id) : iceland ? iceland.url : danish ? danish.url : finnish ? finnish.url : kai ? kaiHoursUrl : shared || finnishCity || oulu || kopavogur || hafnarfjordur || aarhus || stavanger || section.website;
     const supplementaryUrl = kai ? kaiStatusUrl : oulu ? ouluDirectoryUrl(facility.id) : mariehamn ? mariebadExceptions : finstrom ? godbyExceptions : undefined;
     const source = { url, checkedAt };
+    if (!canStartSource()) {
+      onBudgetReached(facility.id);
+      report(`Nordic ${snapshot.market}: source refresh budget reached; preserving unprocessed venues`);
+      break;
+    }
     try {
       if (kai) {
-        const [regular, status] = await Promise.all([download(url), download(supplementaryUrl)]);
+        const [regular, status] = await Promise.all([requiredPage(url), requiredPage(supplementaryUrl)]);
         for (const { section: pool, hours, exceptions } of parseKaiPool(regular, status, source, facility.sections)) {
-          Object.assign(pool, { hours, exceptions, sources: { ...pool.sources, hours: source } });
+          Object.assign(pool, { hours, exceptions, sources: { ...pool.sources, hours: source,
+            hoursSupplement: { url: kaiStatusUrl, checkedAt } } });
         }
       } else if (oulu) {
-        const [html, directory] = await Promise.all([download(url), download(supplementaryUrl)]);
+        const [html, directory] = await Promise.all([requiredPage(url), requiredPage(supplementaryUrl)]);
         const { hours, exceptions } = parseOuluPool(html, source, directory);
         Object.assign(section, { hours, exceptions, sources: { ...section.sources, hours: source } });
       } else if (shared || finnishCity || kopavogur || hafnarfjordur) {
-        const html = await (shared ? sharedDownload(url) : download(url));
+        const html = await (shared ? sharedDownload(url) : requiredPage(url));
         const parse = reykjavik ? parseReykjavikPool : finnishCity ? parseFinnishCityPool
           : hafnarfjordur ? parseHafnarfjordurPool : parseKopavogurPool;
         const { hours, exceptions } = parse(html, source, facility.id);
         Object.assign(section, { hours, exceptions, sources: { ...section.sources, hours: source } });
       } else if (bergen || stavanger || aarhus) {
-        const html = await (bergen ? bergenPage ??= download(url) : download(url));
+        const html = await (bergen ? bergenPage ??= requiredPage(url) : requiredPage(url));
         const { hours, exceptions } = bergen ? parseBergenPool(html, source, facility.id)
           : aarhus ? parseAarhusPool(html, source, facility.id)
           : { hours: parseStavangerPool(html, source, facility.id), exceptions: [] };
         Object.assign(section, { hours, exceptions, sources: { ...section.sources, hours: source } });
+      } else if (norwegian) {
+        // Wired Norwegian municipal pools: resilient fetch (16 s timeout,
+        // retries honouring Retry-After) with per-venue isolation. A failed
+        // fetch or a throwing parser logs, counts as failed, and keeps the
+        // prior section verbatim — it never stops the batch or wipes
+        // last-good hours. Exceptions-only parsers (Kippermoen, Risenga,
+        // Holmen: hours []) keep the venue's ordinary hours and publish
+        // only their dated exceptions.
+        //
+        // Browser-flagged venues (the 5 JavaScript-only pools,
+        // `browser: true` in the registry) publish their hours only
+        // after JavaScript runs, so a plain fetch returns a shell with
+        // no timetable and the parse above throws. On such a failure
+        // the page is rendered once in headless Chromium and the same
+        // strict parser runs on the rendered DOM — changed hours throw
+        // there too, so the venue still fails closed. Edition-expiry
+        // errors never fall back: the next edition needs a review, not
+        // a re-render. A browser failure throws into the same
+        // per-venue isolation as any other failure.
+        const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
+          try {
+            const html = await fetchNordicSource(url, { fetchImpl });
+            return norwegian.parse(html, source, facility.id);
+          } catch (error) {
+            if (!norwegian.browser || !isBrowserFallbackError(error)) throw error;
+            const rendered = await norwegianBrowser(url, "text", "GET");
+            if (rendered === undefined) throw error;
+            return norwegian.parse(rendered, source, facility.id);
+          }
+        }, norwegianFailures, report);
+        if (parsed === undefined) continue;
+        if (!parsed.hours.length && !parsed.exceptions?.length) throw new Error("No usable timetable or dated exceptions");
+        if (parsed.hours.length === 0) {
+          const exceptions = parsed.exceptions ?? [];
+          section.exceptions = exceptions;
+          // The planner resolves dated exceptions against an hours group.
+          // These operators supplied no ordinary timetable, so leave all
+          // ordinary days unknown, not closed or open. Do not refresh the
+          // provenance of any separately verified ordinary timetable.
+          if (!section.hours.some(group => group.kind === "swim" &&
+            group.label !== norwegianHolidayProgramme) && exceptions.length) {
+            section.hours = [...section.hours.filter(group => group.label !== norwegianHolidayProgramme), {
+              label: norwegianHolidayProgramme, kind: "swim", week: Array(7).fill(null), notes: [], source,
+            }];
+            if (section.hours.length === 1) section.sources = { ...section.sources, hours: source };
+          }
+        } else {
+          Object.assign(section, { hours: parsed.hours, exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
+        }
+      } else if (iceland) {
+        // Wired Icelandic pools: resilient fetch (16 s timeout, retries
+        // honouring Retry-After) with per-venue isolation. A failed fetch
+        // or a throwing parser logs, counts as failed, and keeps the prior
+        // section verbatim — it never stops the batch or wipes last-good
+        // hours. Entries with extraUrl (the Garðabær hub notice)
+        // fetch it inside the SAME per-venue try/catch and pass it as the
+        // 4th parse argument; either fetch failing fails the venue.
+        // Exceptions-only results (hours []) keep the venue's ordinary
+        // hours and publish only their dated exceptions, as in Norway.
+        // The 3 Hafnarfjörður venues never reach this branch: the
+        // pre-existing hafnarfjordur handler above runs first for them.
+        const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
+          const html = await fetchNordicSource(url, { fetchImpl });
+          const extraHtml = iceland.extraUrl ? await fetchNordicSource(iceland.extraUrl, { fetchImpl }) : undefined;
+          return iceland.parse(html, source, facility.id, extraHtml);
+        }, icelandFailures, report);
+        if (parsed === undefined) continue;
+        if (!parsed.hours.length && !parsed.exceptions?.length) throw new Error("No usable timetable or dated exceptions");
+        if (parsed.hours.length === 0) {
+          section.exceptions = parsed.exceptions;
+        } else {
+          Object.assign(section, { hours: parsed.hours, exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
+        }
+      } else if (danish) {
+        // Wired Danish pools: resilient fetch (16 s timeout, retries
+        // honouring Retry-After) with per-venue isolation. A failed fetch
+        // or a throwing parser logs, counts as failed, and keeps the prior
+        // section verbatim — it never stops the batch or wipes last-good
+        // hours. Exceptions-only results (hours []) keep the venue's
+        // ordinary hours and publish only their dated exceptions, as in
+        // Norway/Iceland. Sønderborg returns two windows (Wednesday
+        // gains morning swim 1 Jan 2027); they are assigned wholesale.
+        // The pre-existing Aarhus / Copenhagen / Odense branches above
+        // run first for their venues, so no venue is refreshed twice.
+        const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
+          const html = await fetchNordicSource(url, { fetchImpl });
+          return danish.parse(html, source, facility.id);
+        }, danishFailures, report);
+        if (parsed === undefined) continue;
+        if (!parsed.hours.length && !parsed.exceptions?.length) throw new Error("No usable timetable or dated exceptions");
+        if (parsed.hours.length === 0) {
+          section.exceptions = parsed.exceptions;
+        } else {
+          Object.assign(section, { hours: parsed.hours, exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
+        }
+      } else if (finnish) {
+        // Wired Finnish pools: resilient fetch (16 s timeout, retries
+        // honouring Retry-After) with per-venue isolation. A failed fetch
+        // or a throwing parser logs, counts as failed, and keeps the prior
+        // section verbatim — it never stops the batch or wipes last-good
+        // hours. Entries with extraUrl (the three Kouvola halls share
+        // the exceptions table; the two Äänekoski halls share the news
+        // page) fetch it inside the SAME per-venue try/catch and pass it
+        // as the 4th parse argument; either fetch failing fails the venue.
+        // Exceptions-only results (hours []) keep the venue's ordinary
+        // hours and publish only their dated exceptions, as in
+        // Norway/Iceland/Denmark. The pre-existing Finnish-city and Oulu
+        // branches above run first for their venues, so no venue is
+        // refreshed twice.
+        const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
+          const html = await fetchNordicSource(url, { fetchImpl });
+          const extraHtml = finnish.extraUrl ? await fetchNordicSource(finnish.extraUrl, { fetchImpl }) : undefined;
+          return finnish.parse(html, source, facility.id, extraHtml);
+        }, finnishFailures, report);
+        if (parsed === undefined) continue;
+        if (!parsed.hours.length && !parsed.exceptions?.length) throw new Error("No usable timetable or dated exceptions");
+        if (parsed.hours.length === 0) {
+          section.exceptions = parsed.exceptions;
+        } else {
+          Object.assign(section, { hours: parsed.hours, exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
+          if (url === kinnulaR4PoolUrl(facility.id) && isSupersededKinnulaClosure(section.closure)) delete section.closure;
+        }
       } else if (mariehamn) {
-        const [regular, holidays] = await Promise.all([download(mariebad), download(mariebadExceptions)]);
+        const [regular, holidays] = await Promise.all([requiredPage(mariebad), requiredPage(mariebadExceptions)]);
         const { hours, exceptions, notices } = parseMariebad(regular, holidays, checkedAt);
-        Object.assign(section, { hours, exceptions, notices, sources: { ...section.sources, hours: source, status: source } });
+        Object.assign(section, { hours, exceptions, notices, sources: { ...section.sources, hours: source, status: source,
+          hoursExceptions: { url: mariebadExceptions, checkedAt } } });
       } else if (finstrom) {
-        const [regular, holidays] = await Promise.all([download(godby), download(godbyExceptions)]);
+        const [regular, holidays] = await Promise.all([requiredPage(godby), requiredPage(godbyExceptions)]);
         const { sources, ...schedule } = parseGodby(regular, holidays, checkedAt);
         Object.assign(section, schedule, { sources: { ...section.sources, ...sources } });
       } else if (copenhagen || odense) {
-        const hours = (copenhagen ? parseCopenhagenPool : parseOdensePool)(await download(url), source);
+        const hours = (copenhagen ? parseCopenhagenPool : parseOdensePool)(await requiredPage(url), source);
         Object.assign(section, { hours, sources: { ...section.sources, hours: source } });
       } else {
-        const hours = parseOsloPool(await download(url), source);
+        const hours = parseOsloPool(await requiredPage(url), source);
         const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo" }).format(now);
         if (!hours.some(window => window.validFrom <= today && today <= window.validTo)) throw new Error("No Oslo timetable covers today");
         Object.assign(section, { hours, sources: { ...section.sources, hours: source } });
       }
+      validateMarketCatalogue(snapshot.market, { ...candidate, cardThumbnails: undefined, facilities: [facility] });
+      candidate.facilities[index] = facility;
       candidate.generatedAt = checkedAt;
     } catch (error) {
       report(`${facility.name} · ${url}${supplementaryUrl ? " · " + supplementaryUrl : ""} · ${sourceDiagnostic(error.message)}`);
     }
   }
+  // No coverage threshold: publish whatever refreshed. A failed venue
+  // kept its prior section verbatim above, so a partial run still
+  // improves the catalogue — blocking the whole publish would protect
+  // nothing. (The 75% guard was deleted 2026-12-09; no percentage
+  // check anywhere in this branch may stop data reaching the site.)
   if (applyReviewedPhotos(candidate.facilities)) candidate.generatedAt = checkedAt;
   validateMarketCatalogue(candidate.market, candidate);
   return candidate;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const [input, output] = process.argv.slice(2);
-  if (!input || !output) throw new Error("Usage: node scripts/prepare-nordic-catalogue.mjs <catalogue.json> <new-candidate-directory>");
+  const [input, output, cursorFile] = process.argv.slice(2);
+  if (!input || !output) throw new Error("Usage: node scripts/prepare-nordic-catalogue.mjs <catalogue.json> <new-candidate-directory> [private-resume-file]");
   const snapshot = JSON.parse(await readFile(input, "utf8"));
   validateMarketCatalogue(snapshot.market, snapshot);
   const reviewedSeed = JSON.parse(await readFile(new URL(`../public/pilots/${snapshot.market}/catalog.v1.json`, import.meta.url), "utf8"));
-  const candidate = await refreshNordicCatalogue(snapshot, { reviewedSeed });
+  // The installed Nordic publisher is a 20-minute systemd service. Keep
+  // enough headroom for the last in-flight source and publication when a
+  // market has many slow or unavailable sources. This is not a coverage gate.
+  let resumeAt;
+  let next;
+  if (cursorFile) {
+    try {
+      resumeAt = (await readFile(cursorFile, "utf8")).trim();
+    } catch (error) {
+      if (error.code !== "ENOENT") console.warn(`Nordic refresh cursor unavailable: ${sourceDiagnostic(error.message)}`);
+    }
+  }
+  const sourceDeadline = performance.now() + 12 * 60 * 1000;
+  const candidate = await refreshNordicCatalogue(snapshot, {
+    reviewedSeed, canStartSource: () => performance.now() < sourceDeadline,
+    resumeAt, onBudgetReached: id => { next = id; },
+  });
   const index = { version: 1, generatedAt: candidate.generatedAt, ids: candidate.facilities.map(({ id }) => id).sort() };
   const directory = resolve(output);
   await mkdir(directory);
@@ -182,4 +389,18 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     writeFile(resolve(directory, "catalog.v1.json"), JSON.stringify(candidate) + "\n", { flag: "wx" }),
     writeFile(resolve(directory, "facility-ids.v1.json"), JSON.stringify(index) + "\n", { flag: "wx" }),
   ]);
+  if (cursorFile) {
+    const pending = `${cursorFile}.${randomUUID()}.tmp`;
+    try {
+      if (next) {
+        await writeFile(pending, next + "\n", { flag: "wx", mode: 0o600 });
+        await rename(pending, cursorFile);
+      } else {
+        await rm(cursorFile, { force: true });
+      }
+    } catch (error) {
+      console.warn(`Unable to save Nordic refresh cursor: ${sourceDiagnostic(error.message)}`);
+      await rm(pending, { force: true }).catch(() => {});
+    }
+  }
 }

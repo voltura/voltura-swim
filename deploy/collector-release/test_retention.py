@@ -3,6 +3,7 @@ import importlib.util
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -59,6 +60,26 @@ class CollectorRetention(unittest.TestCase):
             with patch.object(retention, "publisher_idle", side_effect=AssertionError):
                 retention.prune(self.store, self.config)
         self.assertTrue(self.old.exists())
+
+    def test_nordic_refresh_counts_as_active_publication(self):
+        with patch.object(retention.subprocess, "run",
+                          return_value=SimpleNamespace(stdout="inactive inactive inactive active inactive inactive inactive")) as command:
+            self.assertFalse(retention.publisher_idle())
+        (args,), _ = command.call_args
+        for market in ("ax", "dk", "fi", "is", "no"):
+            self.assertIn(f"voltura-swim-nordic-refresh@{market}.service", args)
+
+    def test_admin_runtime_switch_keeps_previous_active_runtime(self):
+        new_baseline = self.baseline.parent / "updated"
+        new_baseline.mkdir()
+        (self.store / "active").unlink()
+        (self.store / "active").symlink_to(new_baseline)
+        self.config.write_text(json.dumps({"runtime": str(new_baseline), "previousRuntime": str(self.active)}))
+        with patch.object(retention, "publisher_idle", return_value=True):
+            retention.prune(self.store, self.config)
+        self.assertTrue(self.active.is_dir())
+        self.assertTrue(new_baseline.is_dir())
+        self.assertFalse(self.first.exists())
 
     def test_invalid_predecessor_leaves_all_releases_intact(self):
         (self.active / "release.json").write_text(json.dumps({"sha": "4" * 40, "previous": str(self.baseline.parent)}))
