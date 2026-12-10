@@ -22,7 +22,7 @@ test("Arborg verified visitor facts reach a live snapshot without changing hours
   const stokkseyri = old.facilities[1].sections[0];
   stokkseyri.amenities.hotTub = { available: null };
 
-  const refreshed = await refreshNordicCatalogue(old, { reviewedSeed, canStartSource: () => false, report: () => {} });
+  const refreshed = await refreshNordicCatalogue(old, { reviewedSeed, now: new Date("2026-12-11T00:00:00Z"), canStartSource: () => false, report: () => {} });
   refreshed.facilities.forEach((venue, i) => {
     const section = venue.sections[0];
     const prior = old.facilities[i].sections[0];
@@ -52,10 +52,10 @@ test("Arborg verified visitor facts reach a live snapshot without changing hours
   assert.equal(refreshedStokkseyri.amenities.sauna.available, null);
   assert.equal(refreshedStokkseyri.amenities.gym.available, null);
   assert.equal(refreshedStokkseyri.hours.length, 0);
-  // Contact and facts sources are verified on the official pages; the
-  // refresh does not rewrite them, so the reviewed seed itself is the record.
   assert.equal(reviewedSeed.facilities[0].sections[0].sources.facts.url, reviewedSeed.facilities[0].sections[0].website);
-  assert.equal(reviewedSeed.facilities[0].sections[0].contact.email, "magnus.gisli@arborg.is");
-  assert.equal(reviewedSeed.facilities[0].sections[0].contact.phoneSource, reviewedSeed.facilities[0].sections[0].website);
-  assert.equal(reviewedSeed.facilities[1].sections[0].contact.phoneSource, reviewedSeed.facilities[1].sections[0].website);
+  // Contact proposed in the first draft is not part of this verified batch.
+  for (const [i, venue] of refreshed.facilities.entries()) {
+    assert.equal(reviewedSeed.facilities[i].sections[0].sources.contact, undefined);
+    assert.deepEqual(venue.sections[0].contact, old.facilities[i].sections[0].contact);
+  }
 });
