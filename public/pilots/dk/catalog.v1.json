@@ -21845,6 +21845,30 @@
             {
               "name": "Plaskelandet",
               "kind": "leisure"
+            },
+            {
+              "name": "Oasen",
+              "kind": "teaching",
+              "temperature": [
+                33.5,
+                33.5
+              ],
+              "temperatureSource": {
+                "url": "https://www.naestvedsvoemmehal.dk/bassiner-og-faciliteter",
+                "checkedAt": "2026-12-10T23:10:00.000Z"
+              }
+            },
+            {
+              "name": "Spa i Oasen",
+              "kind": "leisure",
+              "temperature": [
+                39,
+                39
+              ],
+              "temperatureSource": {
+                "url": "https://www.naestvedsvoemmehal.dk/bassiner-og-faciliteter",
+                "checkedAt": "2026-12-10T23:10:00.000Z"
+              }
             }
           ],
           "amenities": {
@@ -21866,7 +21890,11 @@
               "available": null
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.naestvedsvoemmehal.dk/aktiviteter",
+                "checkedAt": "2026-12-10T23:10:00.000Z"
+              }
             },
             "cafe": {
               "available": true,
@@ -21888,6 +21916,13 @@
                 "url": "https://www.naestvedsvoemmehal.dk/planlaeg-dit-besoeg",
                 "checkedAt": "2026-12-10T22:43:00.000Z"
               }
+            },
+            "babysim": {
+              "available": true,
+              "source": {
+                "url": "https://naestvedsvoemmeklub.dk/plankton--baby",
+                "checkedAt": "2026-12-10T23:10:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -21903,18 +21938,22 @@
             },
             "poolMeasurements": {
               "url": "https://www.naestvedsvoemmehal.dk/bassiner-og-faciliteter",
-              "checkedAt": "2026-12-10T22:43:00.000Z"
+              "checkedAt": "2026-12-10T23:10:00.000Z"
             },
             "visit": {
               "url": "https://www.naestvedsvoemmehal.dk/planlaeg-dit-besoeg",
-              "checkedAt": "2026-12-10T22:43:00.000Z"
+              "checkedAt": "2026-12-10T23:10:00.000Z"
             }
           },
           "visit": {
             "notes": [
               "Aqua Arena har otte fysiske baner. Offentlig banesvømning kan foregå på kortere baner, når bassinet er delt. Se den aktuelle baneoversigt for længde og tilgængelighed.",
               "Der er rampe med gelænder til 25 m-bassinet og varmtvandsbassinet samt en PandaPool-lift til blandt andet 50 m-bassinet. Handicapomklædningen har brede døre, leje og loftlift.",
-              "Fælles finsk sauna, dampbad og infrarød sauna er adskilt fra saunagus, hvor aldersgrænsen er 16 år. Varmtvandsbassinet og aktiviteter har egen oversigt."
+              "Fælles finsk sauna, dampbad og infrarød sauna er adskilt fra saunagus, hvor aldersgrænsen er 16 år. Varmtvandsbassinet og aktiviteter har egen oversigt.",
+              "Plaskelandet: Strandbredden er 0–30 cm dyb, Vandboblen 90 cm og Strømmen 150 cm. Alle tre bassiner er 30 °C. Den 80 m lange vandrutsjebane kører delvist udenfor og ender i et lavt bassin.",
+              "Oasen er et særskilt 33,5 °C varmtvandsbassin, 1,3 m dybt, med rampe og gelænder. Spaen i Oasen er 39 °C og har otte pladser. Se den officielle bassinoversigt for offentlig adgang til Oasen.",
+              "Niveaufri adgang fra parkering til ramperne, to tilgængelige toiletter med bruser og mulighed for at låne kørestol eller rollator. Med ledsagerkort betaler man kun for egen billet.",
+              "Børn under 10 år skal være sammen med en badende voksen. Børn til og med 3 år bruger badeble og tætsiddende neoprenbadebukser. Babysvømning i varmtvandsbassinet tilbydes særskilt af Næstved Svømmeklub."
             ],
             "links": [
               {
@@ -21928,6 +21967,14 @@
               {
                 "title": "Adgang, baderegler og saunagus",
                 "url": "https://www.naestvedsvoemmehal.dk/spoergsmaal-og-svar"
+              },
+              {
+                "title": "Operatorens aktiviteter",
+                "url": "https://www.naestvedsvoemmehal.dk/aktiviteter"
+              },
+              {
+                "title": "Næstved Svømmeklubs babysvømning",
+                "url": "https://naestvedsvoemmeklub.dk/plankton--baby"
               }
             ]
           },
@@ -25995,16 +26042,49 @@
           "pools": [],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://akturum.dk/slotssobadet/",
+                "checkedAt": "2026-12-10T23:10:00.000Z"
+              }
             },
             "hotTub": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://akturum.dk/slotssobadet/bassiner/",
+                "checkedAt": "2026-12-10T23:10:00.000Z"
+              }
             },
             "gym": {
               "available": null
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://akturum.dk/slotssobadet/aquafitness-side/",
+                "checkedAt": "2026-12-10T23:10:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://akturum.dk/slotssobadet/handicapforhold/",
+                "checkedAt": "2026-12-10T23:10:00.000Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://akturum.dk/slotssobadet/barfodscafe-2/",
+                "checkedAt": "2026-12-10T23:10:00.000Z"
+              }
+            },
+            "babysim": {
+              "available": true,
+              "source": {
+                "url": "https://akturum.dk/slotssobadet/babysvoemning-side/",
+                "checkedAt": "2026-12-10T23:10:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -26023,13 +26103,19 @@
               "checkedAt": "2026-12-07T15:38:04.198Z"
             },
             "visit": {
-              "url": "https://akturum.dk/event/nytaarsgus/",
-              "checkedAt": "2026-12-10T22:40:00.000Z"
+              "url": "https://akturum.dk/slotssobadet/bassiner/",
+              "checkedAt": "2026-12-10T23:10:00.000Z"
             }
           },
           "visit": {
             "notes": [
-              "Jule- og nytårsgus er særskilte saunaarrangementer, ikke svømme- eller indgangstider. Nytårsgus 31. december 2026 kl. 10:00–10:45 kræver tilkøbsbillet ud over almindelig entré."
+              "Jule- og nytårsgus er særskilte saunaarrangementer, ikke svømme- eller indgangstider. Nytårsgus 31. december 2026 kl. 10:00–10:45 kræver tilkøbsbillet ud over almindelig entré.",
+              "Bassiner: Konkurrencebassinet er 25 × 21 m, ca. 27 °C, med 1 m- og 3 m-vipper. Træningsbassinet er 25 × 12,5 m, 28 °C. I weekenden henvises motionssvømmere til træningsbassinet. Brug operatørens bassinoversigt til at se reservationer.",
+              "Øvebassinet er 12,05 × 5 m, 28 °C. Varmtvandsbassinet er 12,5 × 8 m, 34,8 °C. Børnebassinet er 32 °C og forbeholdt børn op til 8 år. Morskabsbassinet er 34 °C. Spabadet er 38 °C og har ti pladser.",
+              "Badelandet har romersk dampbad, 55 m vandrutsjebane, barfodscafé og et særskilt udendørs årstidsbassin med koldt vand.",
+              "Kørestolsvenlig indgang og elevator til badelandet. Der er ét handicapomklædningsrum og ét rum til familier med særlige behov. En mobil lift kan bruges ved nogle bassiner; spørg livredderne om det enkelte bassin og hjælp.",
+              "Dronning Dorotheas Badstue ligger ovenpå med særskilt entré, aldersgrænse 13 år og egen booking.",
+              "Babysvømning med instruktør afholdes flere gange om ugen. Baby skal være mindst 2 måneder eller veje mindst 5 kg. Se operatørens kalender for den enkelte aktivitet."
             ],
             "links": [
               {
@@ -26043,6 +26129,34 @@
               {
                 "title": "Særskilt nytårsgus 2026",
                 "url": "https://akturum.dk/event/nytaarsgus/"
+              },
+              {
+                "title": "Bassiner og officiel reservationsoversigt",
+                "url": "https://akturum.dk/slotssobadet/bassiner/"
+              },
+              {
+                "title": "Tilgængelighed og hjælp med lift",
+                "url": "https://akturum.dk/slotssobadet/handicapforhold/"
+              },
+              {
+                "title": "Barfodscafé",
+                "url": "https://akturum.dk/slotssobadet/barfodscafe-2/"
+              },
+              {
+                "title": "Babysvømning",
+                "url": "https://akturum.dk/slotssobadet/babysvoemning-side/"
+              },
+              {
+                "title": "Udendørs årstidsbassin",
+                "url": "https://akturum.dk/slotssobadet/vinterbadning/"
+              },
+              {
+                "title": "Særskilt adgang til Dronning Dorotheas Badstue",
+                "url": "https://akturum.dk/badstue/forkaelende-spaoplevelse/"
+              },
+              {
+                "title": "AquaFitness",
+                "url": "https://akturum.dk/slotssobadet/aquafitness-side/"
               }
             ]
           },
@@ -33315,8 +33429,16 @@
               "kind": "lap",
               "lanes": 8,
               "lanesSource": {
-                "url": "https://svomning.dk/haller/haller_info.php?id=101&tilf=111",
-                "checkedAt": "2026-12-07T15:38:04.198Z"
+                "url": "https://www.waterwellness.dk/svommehal",
+                "checkedAt": "2026-12-10T23:10:00.000Z"
+              },
+              "temperature": [
+                27,
+                27
+              ],
+              "temperatureSource": {
+                "url": "https://www.waterwellness.dk/svommehal",
+                "checkedAt": "2026-12-10T23:10:00.000Z"
               }
             }
           ],
@@ -33328,10 +33450,32 @@
               "available": null
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.waterwellness.dk/fitness",
+                "checkedAt": "2026-12-10T23:10:00.000Z"
+              }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.waterwellness.dk/fitness",
+                "checkedAt": "2026-12-10T23:10:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.waterwellness.dk/badeland/omklaedningsfaciliteter",
+                "checkedAt": "2026-12-10T23:10:00.000Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.waterwellness.dk/badeland/badelandscafeen",
+                "checkedAt": "2026-12-10T23:10:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -33346,16 +33490,16 @@
               "checkedAt": "2026-12-07T15:38:04.198Z"
             },
             "poolMeasurements": {
-              "url": "https://svomning.dk/haller/haller_info.php?id=101&tilf=111",
-              "checkedAt": "2026-12-07T15:38:04.198Z"
+              "url": "https://www.waterwellness.dk/svommehal",
+              "checkedAt": "2026-12-10T23:10:00.000Z"
             },
             "directory": {
               "url": "https://svomning.dk/haller/",
               "checkedAt": "2026-12-07T15:38:04.198Z"
             },
             "visit": {
-              "url": "https://www.waterwellness.dk/priser-og-abningstider/abningstider",
-              "checkedAt": "2026-12-10T22:43:00.000Z"
+              "url": "https://www.waterwellness.dk/svommehal",
+              "checkedAt": "2026-12-10T23:10:00.000Z"
             }
           },
           "visit": {
@@ -33363,7 +33507,12 @@
               "Konkurrencebassinet, almindelige tider i vandet: mandag–torsdag 06:00–20:30, fredag 06:00–18:30, lørdag–søndag 08:00–17:30. Svømmehallen sælger enkeltbillet til konkurrencebassinet. Broen kan dele bassinet, så 25 eller 50 m afhænger af opdelingen; banelængde og antal ledige baner er ikke bekræftet for et bestemt tidspunkt.",
               "Badeland har en anden billet. Almindelige tider i vandet: mandag–torsdag 11:00–19:30, fredag 11:00–18:30, lørdag–søndag 08:00–17:30. Varmtvandsbassinet er udlejet på hverdage 08:00–16:00 uden for skoleferier og helligdage.",
               "Operatøren kalder gæster op af bassinerne 30 minutter før afdelingen lukker. Det er ikke en oplyst sidste indgangstid. De almindelige tider er ikke en bekræftelse af åbning 24.–26. eller 31. december 2026 eller 1. januar 2027.",
-              "Wellness har sin egen adgang og er normalt for gæster fra 18 år. Familiewellness den første søndag i måneden 14:30–18:00 er et særskilt tilbud; de almindelige svømmetider gælder ikke wellness."
+              "Wellness har sin egen adgang og er normalt for gæster fra 18 år. Familiewellness den første søndag i måneden 14:30–18:00 er et særskilt tilbud; de almindelige svømmetider gælder ikke wellness.",
+              "Konkurrencebassinet har otte fysiske baner og er 27 °C. En flytbar bro kan dele det op. Der er særskilt svømmebillet; benyttelse af badeland kræver en anden billet.",
+              "Badeland: Morskabsbassinet hænger sammen med et udendørs bassin, begge 29 °C. Der er to rutsjebaner og et børne- og babybassin på 32 °C. Små børn skal bruge badeble og tætsiddende neoprenbadebukser (fx Happy Nappy). Badelandets 34 °C varmtvandsbassin er 1,20 m dybt og kan være udlejet.",
+              "To handicapomklædningsrum har lift, tilgængelige brusere, badebårer og badestole med hjul. Det bekræfter en lift i omklædningen, ikke en lift til et bassin.",
+              "Wellness har sin egen billet og normalt aldersgrænse 18 år. På første sal er der et særskilt 34 °C varmtvandsbassin kun for wellnessgæster, fodbad, sauna og dampbad, loungecafé og et uopvarmet udendørs koldtvandsbassin. Relax Sauna har bænke, som kan skubbes ind til kørestolsbrug.",
+              "Fitness og hold har egne adgangsprodukter. Saunaen ved 50 m-bassinet er nævnt i fitnessmedlemskabet; adgang med en almindelig svømmebillet er ikke bekræftet. Badelandet har sin egen café."
             ],
             "links": [
               {
@@ -33377,6 +33526,30 @@
               {
                 "title": "Særskilt adgang til wellness",
                 "url": "https://www.waterwellness.dk/wellness"
+              },
+              {
+                "title": "Badelandets bassiner",
+                "url": "https://www.waterwellness.dk/badeland"
+              },
+              {
+                "title": "Badelandscaféen",
+                "url": "https://www.waterwellness.dk/badeland/badelandscafeen"
+              },
+              {
+                "title": "Tilgængelig omklædning",
+                "url": "https://www.waterwellness.dk/badeland/omklaedningsfaciliteter"
+              },
+              {
+                "title": "Wellnessbassin",
+                "url": "https://www.waterwellness.dk/wellness/varmtvandsbassinet-i-wellness"
+              },
+              {
+                "title": "Sauna og dampbad",
+                "url": "https://www.waterwellness.dk/wellness/sauna-dampbad"
+              },
+              {
+                "title": "Fitness og hold",
+                "url": "https://www.waterwellness.dk/fitness"
               }
             ]
           },

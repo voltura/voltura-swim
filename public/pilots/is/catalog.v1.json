@@ -8450,15 +8450,18 @@
               "checkedAt": "2026-12-08T00:00:00.000Z"
             },
             "visit": {
-              "url": "https://reykjavik.is/ylstrondin",
-              "checkedAt": "2026-12-08T00:00:00.000Z"
+              "url": "https://reykjavik.is/en/geothermal-beach/fees",
+              "checkedAt": "2026-12-10T23:09:00.000Z"
             }
           },
           "visit": {
             "notes": [
               "Skráð aðstaða er heiti potturinn og vaðlaugin við þjónustumiðstöðina. Aðgengi að sjópotinum fer eftir sjávarföllum.",
               "Geothermal beach (Ylströndin), not a swimming pool; sea lagoon open in summer only.",
-              "Public day access: adults 1,500 kr, children 0–9 free with a guardian, 10–17 400 kr (official page, checked 2026-12-08)."
+              "Adult single admission to the managed bathing facilities is 2,100 ISK from 8 December 2026. See the city fee schedule for children, resident passes and exemptions.",
+              "Four marked accessible parking spaces and a wheelchair-accessible route to the service building. Both changing rooms have accessible toilets and showers; a private changing room is also available.",
+              "The steam room is not wheelchair accessible and staff have no specialized hot-tub transfer equipment. The hot tub by the building is 37–39°C; the shoreline hot tub is listed at 30–36°C in summer only.",
+              "The city offers group booking for schools and youth programmes. It requires one staff member per eight children ages 6–10 and says groups over ten cannot store clothing in the changing rooms."
             ],
             "links": [
               {
@@ -8468,6 +8471,18 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/nautholsvik"
+              },
+              {
+                "title": "Reykjavík: geothermal beach facilities and accessibility",
+                "url": "https://reykjavik.is/en/geothermal-beach/accessibility"
+              },
+              {
+                "title": "Reykjavík: geothermal beach fees",
+                "url": "https://reykjavik.is/en/geothermal-beach/fees"
+              },
+              {
+                "title": "Reykjavík: group bookings at the geothermal beach",
+                "url": "https://reykjavik.is/en/geothermal-beach/bookings"
               }
             ]
           },
@@ -16868,10 +16883,10 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null,
+              "available": true,
               "source": {
-                "url": "https://www.stykkisholmur.is/is/mannlif/afthreying/yfirlit-thjonustu/sundlaug",
-                "checkedAt": "2026-12-10T21:30:00.000Z"
+                "url": "https://www.stykkisholmur.is/is/frettir/syndum-i-november",
+                "checkedAt": "2026-12-10T23:09:00.000Z"
               }
             },
             "hotTub": {
@@ -16893,6 +16908,13 @@
               "source": {
                 "url": "https://www.stykkisholmur.is/is/mannlif/afthreying/yfirlit-thjonustu/sundlaug",
                 "checkedAt": "2026-12-10T21:30:00.000Z"
+              }
+            },
+            "babysim": {
+              "available": true,
+              "source": {
+                "url": "https://www.stykkisholmur.is/is/frettir/syndum-i-november",
+                "checkedAt": "2026-12-10T23:09:00.000Z"
               }
             }
           },
@@ -16916,8 +16938,8 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.stykkisholmur.is/is/mannlif/afthreying/yfirlit-thjonustu/sundlaug",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.stykkisholmur.is/is/frettir/syndum-i-november",
+              "checkedAt": "2026-12-10T23:09:00.000Z"
             }
           },
           "visit": {
@@ -16925,7 +16947,9 @@
               "25×12 m outdoor pool ~29°C with 57 m slide, wading pool, two hot tubs 38–40°C / 40–42°C and a cold tub 4–6°C.",
               "12 m indoor pool ~33°C — teaching/training pool, also for children and baby swim (ungbarnsund, temp raised to ~35°C).",
               "No entry 30 min before closing.",
-              "Hot tubs use healing water direct from the Hofstaðir borehole."
+              "Hot tubs use healing water direct from the Hofstaðir borehole.",
+              "The pool has a sauna and infrared cabin. The Átak gym is in the sports building and is separately operated; a swim ticket does not confirm gym access.",
+              "Municipal 2026 tariff: adult single swim 1,750 ISK; children’s single swim 550 ISK. Private hire of the indoor pool is listed separately."
             ],
             "links": [
               {
@@ -16939,6 +16963,14 @@
               {
                 "title": "Opnunartími og aðstaða",
                 "url": "https://www.stykkisholmur.is/is/mannlif/afthreying/yfirlit-thjonustu/sundlaug"
+              },
+              {
+                "title": "Stykkishólmur: sauna, infrared cabin and pool facilities",
+                "url": "https://www.stykkisholmur.is/is/frettir/syndum-i-november"
+              },
+              {
+                "title": "Stykkishólmur: sauna installation",
+                "url": "https://www.stykkisholmur.is/is/frettir/sauna-og-infraraudur-klefi-kominn-a-bakkann"
               }
             ]
           },
@@ -17496,19 +17528,34 @@
               "checkedAt": "2026-12-08T12:00:00.000Z"
             },
             "visit": {
-              "url": "https://vestmannaeyjar.is/menning-mannlif/ithrottir/sundlaug",
-              "checkedAt": "2026-12-08T12:00:00.000Z"
+              "url": "https://www.vestmannaeyjar.is/menning-mannlif/ithrottir/sundlaug",
+              "checkedAt": "2026-12-10T23:09:00.000Z"
             }
           },
           "visit": {
             "notes": [
               "Indoor pool + outdoor area; length, lanes and temp are not published on the official page.",
-              "Diving only from designated platforms. Separate changing rooms available if gendered rooms don't suit; staff can accompany a child through the changing room."
+              "Diving only from designated platforms. Separate changing rooms available if gendered rooms don't suit; staff can accompany a child through the changing room.",
+              "Children can swim without an escort from 1 June of the year they turn 10. Until then, they need a companion aged at least 15 who can swim. A companion may supervise up to two children unless they are the parent or guardian.",
+              "Municipal single swim ticket: adults 1,200 ISK (18 or turning 18 that year); youth 300 ISK, starting 1 June of the year they turn 10. Private pool hire is listed separately.",
+              "World Class has a separate gym in the sports complex and lists hot and cold tubs as part of the shared pool area. A municipal swim ticket does not confirm gym access."
             ],
             "links": [
               {
                 "title": "Opnun og aðgangur",
                 "url": "https://laug.is/laug/sundlaug-vestmannaeyja"
+              },
+              {
+                "title": "Vestmannaeyjar: municipal pool safety and child rules",
+                "url": "https://www.vestmannaeyjar.is/menning-mannlif/ithrottir/sundlaug"
+              },
+              {
+                "title": "Vestmannaeyjar: municipal swim fees and pool hire",
+                "url": "https://www.vestmannaeyjar.is/stjornsysla/fjarmal/gjaldskrar#gjaldskra-sundlaug-vestmannaeyja"
+              },
+              {
+                "title": "World Class: gym and shared pool-area facilities",
+                "url": "https://www.worldclass.is/stodvar-og-sundlaugar/vestmannaeyjar"
               }
             ]
           },
