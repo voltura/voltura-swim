@@ -916,11 +916,11 @@ const icelandPages = {
 };
 const icelandNow = new Date("2026-12-08T17:00:00Z");
 
-test("Icelandic wiring registry covers exactly the 55 validated venues", async () => {
+test("Icelandic wiring registry covers exactly the 57 validated venues", async () => {
   const snapshot = await pilot("is");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  assert.equal(icelandPools.length, 55);
-  assert.equal(new Set(icelandPools.map(entry => entry.id)).size, 55);
+  assert.equal(icelandPools.length, 57);
+  assert.equal(new Set(icelandPools.map(entry => entry.id)).size, 57);
   for (const entry of icelandPools) {
     assert.ok(ids.has(entry.id), entry.id);
     assert.equal(typeof entry.url, "string");
@@ -935,11 +935,11 @@ test("Icelandic wiring registry covers exactly the 55 validated venues", async (
   );
 });
 
-test("Icelandic wiring excludes the five unwired slugs", () => {
-  for (const slug of ["siglufjordur", "olafsfjordur", "laugarvatn", "laugarvatn-gym", "sundlaugin-i-grimsey"]) {
+test("Icelandic wiring excludes the unwired slugs", () => {
+  for (const slug of ["laugarvatn", "laugarvatn-gym", "sundlaugin-i-grimsey"]) {
     assert.ok(!icelandPools.some(entry => entry.slug === slug), slug);
   }
-  for (const id of ["is-sundlaug-siglufjardar", "is-sundlaug-olafsfjardar", "is-sundlaugin-laugarvatni", "is-sundlaugin-i-grimsey"]) {
+  for (const id of ["is-sundlaugin-laugarvatni", "is-sundlaugin-i-grimsey"]) {
     assert.ok(!icelandPools.some(entry => entry.id === id), id);
   }
 });

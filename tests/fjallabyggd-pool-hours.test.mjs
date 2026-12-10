@@ -1,85 +1,94 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { parseFjallabyggdPool, fjallabyggdVenuesForRefresh } from "../scripts/fjallabyggd-pool-hours.mjs";
+import { hoursFor, publicHoursFor } from "../src/availability.ts";
+import {
+  assertFjallabyggdPage, buildFjallabyggdTimetable, fjallabyggdHoursUrl,
+  fjallabyggdPosterUrls, fjallabyggdVenuesForRefresh, parseFjallabyggdPool,
+} from "../scripts/fjallabyggd-pool-hours.mjs";
+import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 
-const source = { url: "https://leika.is/bod-sofn/sundlaugar/sundlaugin-siglufirdi/", checkedAt: "2026-12-08T10:00:00Z" };
+const source = { url: fjallabyggdHoursUrl, checkedAt: "2026-12-10T12:00:00Z" };
+const cutoff = "ATH! Sölu ofan í laugarnar lýkur 15 mínútum fyrir lokun.";
+const page = `<main id="main"><h1>Íþróttamiðstöðvar Fjallabyggðar</h1><div class="entryContent">
+<img src="${new URL(fjallabyggdPosterUrls.holiday).pathname}"><img src="${new URL(fjallabyggdPosterUrls.winter).pathname}">
+<section><h3>Sundhöllin á Siglufirði</h3><p>${cutoff}</p></section>
+<section><h3>Sundlaugin í Ólafsfirði</h3><p>${cutoff}</p></section>
+</div></main>`;
+const pairs = spans => spans.map(({ start, end }) => [start, end]);
 
-// Raw-HTML page shapes (leika.is), fetched 2026-12-09 (curl): the
-// winter hours are one 7-row table (day | times), with the season line
-// and the "Síðast staðfest 14. nóv." confirmation line.
-const table = rows => `<table>${rows.map(([day, times]) => `<tr><td>${day}</td><td>${times}</td></tr>`).join("")}</table>`;
-const leikaPage = (title, rows) => `<main>
-<h2>${title}</h2>
-<h3>Opnunartími</h3>
-<p>Opnunartími frá og með 20. ágúst 2026</p>
-${table(rows)}
-<p>Athugið vef laugarinnar → Opnunartími getur breyst, til dæmis á hátíðisdögum og vegna viðhalds. Síðast staðfest 14. nóv.</p>
-</main>`;
-
-const siglufjordur = leikaPage("Sundlaugin á Siglufirði", [
-  ["Mánudagur", "06:30–19:45"],
-  ["Þriðjudagur", "06:30–08:30, 12:00–19:45"],
-  ["Miðvikudagur", "06:30–12:30, 13:30–19:45"],
-  ["Fimmtudagur", "06:30–08:30, 13:30–19:45"],
-  ["Föstudagur", "06:30–19:45"],
-  ["Laugardagur", "14:00–18:00"],
-  ["Sunnudagur", "10:00–14:00"],
-]);
-
-const olafsfjordur = leikaPage("Sundlaugin í Ólafsfirði", [
-  ["Mánudagur", "06:30–08:10, 09:10–12:00, 13:00–19:45"],
-  ["Þriðjudagur", "06:30–19:45"],
-  ["Miðvikudagur", "06:30–09:30, 12:00–19:45"],
-  ["Fimmtudagur", "06:30–19:45"],
-  ["Föstudagur", "06:30–08:10, 13:10–19:45"],
-  ["Laugardagur", "10:00–14:00"],
-  ["Sunnudagur", "14:00–18:00"],
-]);
-
-// Raw-HTML summer-guard shape (sundlaugar.is), fetched 2026-12-09.
-const summerPage = `<main>
-<h2>Opnunartímar</h2>
-<p>Vetraropnun.</p>
-<p>Sumaropnun</p>
-<ul>
-<li>Mánudaga – föstudaga: 06:30 – 19:00</li>
-<li>Laugar- og sunnudaga: 10:00 – 18:00</li>
-</ul>
-</main>`;
-
-const I = (start, end) => [{ start, end }];
-
-test("Fjallabyggð: Siglufjörður school-swim windows", () => {
-  assert.deepEqual(parseFjallabyggdPool(siglufjordur, source, "siglufjordur", summerPage).hours[0].week,
-    [I(390, 1185),
-     [{ start: 390, end: 510 }, { start: 720, end: 1185 }],
-     [{ start: 390, end: 750 }, { start: 810, end: 1185 }],
-     [{ start: 390, end: 510 }, { start: 810, end: 1185 }],
-     I(390, 1185), I(840, 1080), I(600, 840)]);
-  assert.ok(parseFjallabyggdPool(siglufjordur, source, "siglufjordur", summerPage).exceptions.every(exception => exception.unconfirmed === true));
+test("Fjallabyggð winter timetable excludes venue-specific school hours and does not swap weekends", () => {
+  const [sig, sigEntry] = buildFjallabyggdTimetable(source, "siglufjordur").hours;
+  const [olf, olfEntry] = buildFjallabyggdTimetable(source, "olafsfjordur").hours;
+  assert.deepEqual(sig.week.map(pairs), [
+    [[390,1185]], [[390,510],[720,1185]], [[390,750],[810,1185]],
+    [[390,510],[810,1185]], [[390,1185]], [[840,1080]], [[600,840]],
+  ]);
+  assert.deepEqual(olf.week.map(pairs), [
+    [[390,490],[550,720],[780,1185]], [[390,1185]], [[390,570],[720,1185]],
+    [[390,1185]], [[390,490],[790,1185]], [[600,840]], [[840,1080]],
+  ]);
+  assert.deepEqual(pairs(sigEntry.week[1]), [[390,510],[720,1170]]);
+  assert.deepEqual(pairs(olfEntry.week[0]), [[390,490],[550,720],[780,1170]]);
+  assert.equal(olf.validTo, "2027-01-31");
+  assert.throws(() => buildFjallabyggdTimetable({ ...source, checkedAt: "2027-02-01T00:00:00Z" }, "olafsfjordur"), /next edition/);
 });
 
-test("Fjallabyggð: Ólafsfjörður 2026–27 table (three Monday windows)", () => {
-  assert.deepEqual(parseFjallabyggdPool(olafsfjordur, source, "olafsfjordur", summerPage).hours[0].week,
-    [[{ start: 390, end: 490 }, { start: 550, end: 720 }, { start: 780, end: 1185 }],
-     I(390, 1185),
-     [{ start: 390, end: 570 }, { start: 720, end: 1185 }],
-     I(390, 1185),
-     [{ start: 390, end: 490 }, { start: 790, end: 1185 }],
-     I(600, 840), I(840, 1080)]);
+test("shared holiday poster overrides both kinds, with unknown Dec 23 and explicit closed Dec 25 and Jan 1", () => {
+  for (const slug of ["siglufjordur", "olafsfjordur"]) {
+    const data = buildFjallabyggdTimetable(source, slug);
+    const section = { ...data, holidays: [] };
+    const [swim, entry] = data.hours;
+    for (const [date, full, admission] of [
+      ["2026-12-24", [[540,660]], [[540,645]]], ["2026-12-25", [], []],
+      ["2026-12-26", [[600,840]], [[600,825]]], ["2026-12-31", [[540,660]], [[540,645]]],
+      ["2027-01-01", [], []],
+    ]) {
+      assert.deepEqual(pairs(hoursFor(section, swim, date)), full);
+      assert.deepEqual(pairs(hoursFor(section, entry, date)), admission);
+      assert.deepEqual(pairs(publicHoursFor(section, swim, date)), admission);
+    }
+    assert.equal(publicHoursFor(section, swim, "2026-12-23"), null);
+  }
 });
 
-test("Fjallabyggð: throws on the stale 2025–26 Ólafsfjörður Monday and without the summer guard", () => {
-  const stale = olafsfjordur.replace(
-    "06:30–08:10, 09:10–12:00, 13:00–19:45",
-    "06:30–08:10, 13:10–19:45");
-  assert.throws(() => parseFjallabyggdPool(stale, source, "olafsfjordur", summerPage), /Changed Fjallabyggð winter table row/);
-  assert.throws(() => parseFjallabyggdPool(olafsfjordur, source, "olafsfjordur"), /Missing Fjallabyggð summer guard/);
-  assert.throws(() => parseFjallabyggdPool(siglufjordur, source, "dalvik", summerPage), /Unknown/);
-});
-
-test("Fjallabyggð: refresh descriptors cover 2 pools, each with a summer-guard extraUrl", () => {
+test("Fjallabyggð requires both image links, evidence bytes and each pool's own last admission note", () => {
+  assert.doesNotThrow(() => assertFjallabyggdPage(page, "siglufjordur"));
+  assert.doesNotThrow(() => assertFjallabyggdPage(page.replace(cutoff, "Changed in Siglufjörður only"), "olafsfjordur"));
+  assert.throws(() => assertFjallabyggdPage(page.replace(cutoff, "Changed"), "siglufjordur"), /admission rule changed/);
+  assert.throws(() => assertFjallabyggdPage(page.replace(new URL(fjallabyggdPosterUrls.holiday).pathname, "/old.png"), "siglufjordur"), /poster link changed/);
+  assert.throws(() => parseFjallabyggdPool(page, source, "siglufjordur",
+    { winter: new Uint8Array([0]), holiday: new Uint8Array([1]) }), /winter poster changed/);
   const venues = fjallabyggdVenuesForRefresh();
   assert.equal(venues.length, 2);
-  assert.ok(venues.every(venue => venue.extraUrl.includes("sundlaugar.is")));
+  assert.equal(venues[0].extra, venues[1].extra);
+});
+
+test("Fjallabyggð refresh retains last-good hours and stamps when linked image bytes or admission copy change", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../public/pilots/is/catalog.v1.json", import.meta.url), "utf8"));
+  const facilities = catalog.facilities.filter(facility =>
+    ["is-sundlaug-siglufjardar", "is-sundlaug-olafsfjardar"].includes(facility.id));
+  assert.equal(facilities.length, 2);
+  for (const venue of facilities) {
+    const slug = venue.id.includes("siglu") ? "siglufjordur" : "olafsfjordur";
+    Object.assign(venue.sections[0], buildFjallabyggdTimetable(source, slug));
+    venue.sections[0].sources.hours = source;
+  }
+  for (const [html, note] of [[page, /poster changed/], [page.replaceAll(cutoff, "30 minutes"), /admission rule changed/]]) {
+    const reports = [];
+    let posterRequests = 0;
+    const result = await refreshNordicCatalogue({ ...catalog, facilities }, {
+      now: new Date("2026-12-11T12:00:00Z"),
+      fetchImpl: async (url) => {
+        if (url === fjallabyggdHoursUrl) return new Response(html, { headers: { "content-type": "text/html" } });
+        assert.ok(Object.values(fjallabyggdPosterUrls).includes(url));
+        posterRequests++;
+        return new Response(new Uint8Array([1, 2]), { headers: { "content-type": "image/png" } });
+      },
+      report: line => reports.push(line),
+    });
+    assert.equal(posterRequests, 2);
+    assert.deepEqual(result.facilities, facilities);
+    assert.equal(reports.filter(line => note.test(line)).length, 2, reports.join("\n"));
+  }
 });

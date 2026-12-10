@@ -1,7 +1,7 @@
 // Wired registry — scripts/prepare-nordic-catalogue.mjs refreshes exactly
 // these Icelandic venues. Built from the 29 `*VenuesForRefresh()`
 // descriptor functions (one per module); each descriptor returns
-// [{ slug, url, parse, extraUrl? }] where `parse` dispatches on the SLUG:
+// [{ slug, url, parse, extraUrl?, extra? }] where `parse` dispatches on the SLUG:
 // (html, source, slug, extra?) -> { hours, exceptions }.
 //
 // Slug -> catalogue id is NOT mechanical: only 15 of 61 slugs map as
@@ -11,9 +11,7 @@
 // parser dispatches on, and `parse` is wrapped so the caller passes the
 // catalogue id (Norway's contract) while the slug is translated inside.
 //
-// NOT wired (6 slugs):
-// - siglufjordur, olafsfjordur (Fjallabyggð): Christmas-hours image on the
-//   official page still unread — needs a visual read on Lenovo.
+// NOT wired (4 slugs):
 // - laugarvatn, laugarvatn-gym (Laugarvatn PDF): the refresh extractor
 //   unpdf on Lenovo may lay out the two columns differently from
 //   pdftotext — validate before wiring.
@@ -134,8 +132,6 @@ const slugToId = {
 };
 
 const excludedSlugs = new Set([
-  "siglufjordur",
-  "olafsfjordur",
   "laugarvatn",
   "laugarvatn-gym",
   "sundlaugin-i-grimsey",
@@ -195,6 +191,7 @@ export const icelandPools = descriptors
       slug: entry.slug,
       url: entry.url,
       ...(entry.extraUrl ? { extraUrl: entry.extraUrl } : {}),
+      ...(entry.extra ? { extra: entry.extra } : {}),
       parse,
     };
   });
@@ -202,6 +199,6 @@ export const icelandPools = descriptors
 if (new Set(icelandPools.map(entry => entry.id)).size !== icelandPools.length) {
   throw new Error("Iceland registry contains duplicate catalogue ids");
 }
-if (icelandPools.length !== 55) {
-  throw new Error(`Iceland registry changed: expected 55 wired venues, found ${icelandPools.length}`);
+if (icelandPools.length !== 57) {
+  throw new Error(`Iceland registry changed: expected 57 wired venues, found ${icelandPools.length}`);
 }
