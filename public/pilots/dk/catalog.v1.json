@@ -18774,7 +18774,9 @@
               "intervals": [
                 {
                   "start": 570,
-                  "end": 990
+                  "end": 990,
+                  "restricted": true,
+                  "note": "Dagsgæster skal bestille billet før ankomst."
                 }
               ]
             },
@@ -18785,7 +18787,9 @@
               "intervals": [
                 {
                   "start": 570,
-                  "end": 1170
+                  "end": 1170,
+                  "restricted": true,
+                  "note": "Dagsgæster skal bestille billet før ankomst."
                 }
               ]
             },
@@ -18796,7 +18800,9 @@
               "intervals": [
                 {
                   "start": 570,
-                  "end": 1170
+                  "end": 1170,
+                  "restricted": true,
+                  "note": "Dagsgæster skal bestille billet før ankomst."
                 }
               ]
             },
@@ -18807,7 +18813,9 @@
               "intervals": [
                 {
                   "start": 570,
-                  "end": 1200
+                  "end": 1200,
+                  "restricted": true,
+                  "note": "Dagsgæster skal bestille billet før ankomst."
                 }
               ]
             },
@@ -18818,7 +18826,9 @@
               "intervals": [
                 {
                   "start": 570,
-                  "end": 1200
+                  "end": 1200,
+                  "restricted": true,
+                  "note": "Dagsgæster skal bestille billet før ankomst."
                 }
               ]
             },
@@ -18829,7 +18839,9 @@
               "intervals": [
                 {
                   "start": 570,
-                  "end": 1200
+                  "end": 1200,
+                  "restricted": true,
+                  "note": "Dagsgæster skal bestille billet før ankomst."
                 }
               ]
             },
@@ -18840,7 +18852,9 @@
               "intervals": [
                 {
                   "start": 570,
-                  "end": 1200
+                  "end": 1200,
+                  "restricted": true,
+                  "note": "Dagsgæster skal bestille billet før ankomst."
                 }
               ]
             },
@@ -18851,7 +18865,9 @@
               "intervals": [
                 {
                   "start": 570,
-                  "end": 990
+                  "end": 990,
+                  "restricted": true,
+                  "note": "Dagsgæster skal bestille billet før ankomst."
                 }
               ]
             },
@@ -18862,7 +18878,9 @@
               "intervals": [
                 {
                   "start": 600,
-                  "end": 1170
+                  "end": 1170,
+                  "restricted": true,
+                  "note": "Dagsgæster skal bestille billet før ankomst."
                 }
               ]
             }
@@ -18907,7 +18925,8 @@
           "visit": {
             "notes": [
               "Dagsbesøg er muligt. Tjek ledige billetter og adgang før afgang.",
-              "Aquadomes åbningstider viser ikke, om dagsbilletter er til salg. Forudbestilling anbefales, særligt i ferier og weekender. Rutsjebanerne kan have andre åbningstider."
+              "Aquadomes åbningstider viser ikke, om dagsbilletter er til salg. Forudbestilling anbefales, særligt i ferier og weekender. Rutsjebanerne kan have andre åbningstider.",
+              "I Billund skal dagsgæster bestille billet før ankomst. På enkelte dage er Aquadome kun for overnattende gæster."
             ],
             "links": [
               {

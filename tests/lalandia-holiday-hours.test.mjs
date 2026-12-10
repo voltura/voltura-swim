@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { plannedSwimWindows } from "../src/availability.ts";
 import { lalandiaPools } from "../scripts/lalandia-holiday-hours.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 
@@ -34,7 +35,9 @@ test("Lalandia selects the resort-specific Aquadome and never the shop or an inf
   for (const [i,s] of byResort.entries()) {
     assert.equal(s.hours.length, 1);
     assert.ok(s.hours[0].week.every(day => day === null));
-    assert.deepEqual(s.exceptions[0].intervals, [{ start: expected[i][0], end: expected[i][1] }]);
+    const [interval] = s.exceptions[0].intervals;
+    assert.deepEqual([interval.start, interval.end], expected[i]);
+    assert.equal(Boolean(interval.restricted), i === 0);
     assert.equal(s.exceptions[8].from, "2027-01-01");
     assert.ok(s.exceptions.every(e => e.kind === "swim"));
   }
@@ -46,4 +49,12 @@ test("Lalandia keeps last-good data if the endpoint mixes resorts or date headin
   assert.deepEqual(result.facilities[0].sections[0], prior.facilities[0].sections[0]);
   assert.deepEqual(result.facilities[1].sections[0], prior.facilities[1].sections[0]);
   assert.notEqual(result.facilities[2].sections[0].sources.hours.checkedAt, prior.facilities[2].sections[0].sources.hours.checkedAt);
+});
+
+test("Billund shows operating hours without treating advance-booking day access as a confirmed swim", async () => {
+  const snapshot = await refresh(await getSeed(), fixtures);
+  const [billund, rodby] = snapshot.facilities.map(({ sections: [s] }) => s);
+  const plan = { date: "2026-12-24", minute: 660, duration: 30 };
+  assert.equal(plannedSwimWindows(billund, billund.hours[0], now, plan).length, 0);
+  assert.equal(plannedSwimWindows(rodby, rodby.hours[0], now, plan).length, 1);
 });

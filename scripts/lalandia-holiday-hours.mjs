@@ -61,7 +61,7 @@ export function parseLalandiaHolidays(html, source, id) {
       throw Error("Lalandia interval or resort fingerprint changed");
     }
     const day = dates[i].toISOString().slice(0, 10);
-    return { from: day, to: day, kind: "swim", intervals: [{ start, end }] };
+    return { from: day, to: day, kind: "swim", intervals: [{ start, end, ...(facility[1] === "LB" ? { restricted: true, note: "Dagsgæster skal bestille billet før ankomst." } : {}) }] };
   });
   return { hours: [{ label: "Aquadome", kind: "swim", week: Array(7).fill(null), validFrom: from, validTo: to, notes: [], source }], exceptions };
 }
