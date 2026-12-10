@@ -139,6 +139,14 @@ export function kinnulaR4PoolUrl(id) {
     ? "https://www.kinnula.fi/vapaa-aikapalvelut/liikuntapalvelut/uimahalli/aukioloajat.html"
     : undefined;
 }
+// The municipality's old indefinite-closure URL now leads to the current
+// facility page without that notice. Retire only that exact stored notice
+// after successfully validating the current municipal timetable.
+export function isSupersededKinnulaClosure(closure) {
+  return closure?.url === "https://www.kinnula.fi/hyvinvointi-liikunta-ja-sote-palvelut/liikuntapalvelut/uimahalli.html"
+    && closure.text === "Uimahalli on kunnan mukaan suljettu toistaiseksi." && !closure.from && !closure.to;
+}
+
 export function parseKinnulaR4Pool(html, source, id) {
   if (!kinnulaR4PoolUrl(id)) throw new Error(`Not a Kinnula pool: ${id}`);
   assertEdition(source);
@@ -186,6 +194,14 @@ export function parseKinnulaR4Pool(html, source, id) {
   checkWeekday("la", "2027-01-16");
   checkWeekday("la", "2027-01-30");
   const dated = new Map();
+  const special = lines.flatMap((line, index) => /^UIMAHALLI POIKKEUKSELLISESTI AVOINNA/iu.test(line)
+    ? [line.includes("KLO") ? line : line + " " + (lines[index + 1] ?? "")] : []);
+  if (special.length) {
+    if (special.length !== 1 || !/^UIMAHALLI POIKKEUKSELLISESTI AVOINNA TORSTAINA 10\.12\.2026 KLO 18\.00-20\.00 \(Kansalaisopisto 14\.00-17\.30\)$/iu.test(special[0])) {
+      throw new Error("Unreviewed Kinnula special opening");
+    }
+    dated.set("2026-12-10", [{ start: 1080, end: 1200 }]);
+  }
   dated.set("2026-12-12", [{ start: 600, end: 1080 }]);
   dated.set("2026-12-21", [{ start: 840, end: 1200 }]);
   dated.set("2026-12-22", [{ start: 840, end: 1200 }]);

@@ -1,3 +1,6 @@
+import { availability } from "../src/availability.ts";
+import { readFile } from "node:fs/promises";
+import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
@@ -206,10 +209,30 @@ test("Alsik parser returns SpaDag hours for both pools and Christmas exceptions 
   assert.equal(spaPool.label, "Alsik Spa Pool");
   assert.ok(spaPool.week.every(day => JSON.stringify(day) === JSON.stringify([{ start: 450, end: 1230 }])));
   assert.ok(nordisk.week.every(day => JSON.stringify(day) === JSON.stringify([{ start: 450, end: 1200 }])));
-  assert.equal(exceptions.length, 12);
-  assert.deepEqual(exceptions[0], { from: "2026-12-21", to: "2026-12-21", kind: "swim", intervals: [{ start: 420, end: 1260 }] });
-  assert.deepEqual(exceptions.at(-1), { from: "2027-01-01", to: "2027-01-01", kind: "swim", intervals: [{ start: 540, end: 1260 }] });
+  const spaExceptions = exceptions.filter(item => item.label === spaPool.label);
+  assert.equal(spaExceptions.length, 12);
+  assert.deepEqual(spaExceptions[0], { from: "2026-12-21", to: "2026-12-21", kind: "swim", label: spaPool.label,
+    intervals: [{ start: 420, end: 1260 }] });
+  assert.deepEqual(spaExceptions.at(-1), { from: "2027-01-01", to: "2027-01-01", kind: "swim", label: spaPool.label,
+    intervals: [{ start: 540, end: 1260 }] });
+  assert.deepEqual(exceptions.at(-1), { from: "2026-12-21", to: "2027-01-01", kind: "swim", label: nordisk.label,
+    unconfirmed: true });
   assert.ok(exceptions.every(item => item.kind === "swim"));
+});
+
+test("Alsik planner cannot extend confirmed Christmas Eve hours with unscoped Nordisk Spa hours", async () => {
+  const snapshot = JSON.parse(await readFile(new URL("../public/pilots/dk/catalog.v1.json", import.meta.url), "utf8"));
+  snapshot.facilities = snapshot.facilities.filter(facility => facility.id === "dk-alsik");
+  const now = new Date("2026-12-10T12:00:00Z");
+  const { facilities: [facility] } = await refreshNordicCatalogue(snapshot, { now,
+    fetchImpl: async url => {
+      assert.equal(url, alsikPoolUrl("dk-alsik"));
+      return new Response(alsikHtml);
+    },
+  });
+  assert.equal(availability(facility, now, true, undefined, {date: "2026-12-24", minute: 13 * 60}).kind, "open");
+  assert.equal(availability(facility, now, true, undefined, {date: "2026-12-24", minute: 17 * 60}).kind, "unconfirmed");
+  assert.equal(availability(facility, now, true, undefined, {date: "2026-12-10", minute: 17 * 60}).kind, "open");
 });
 
 test("Alsik parser reads the operator's 07-00 Christmas typo as 07.00 and throws if the SpaDag section is gone", () => {

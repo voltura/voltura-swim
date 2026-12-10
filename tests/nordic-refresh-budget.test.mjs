@@ -82,3 +82,31 @@ test("failed refresh retains last-good hours and their exact three-hour freshnes
     assert.deepEqual(stale.today, [{start: 480, end: 1020}]);
   }
 });
+
+test("consecutive budget-limited runs reach new venues without changing catalogue order", async () => {
+  const snapshot = JSON.parse(await readFile(new URL("../public/pilots/dk/catalog.v1.json", import.meta.url), "utf8"));
+  const ids = ["dk-durup-svoemmehal", "dk-maribo-svoemmehal", "dk-erritsoe-idraetscenter"];
+  snapshot.facilities = ids.map(id => snapshot.facilities.find(facility => facility.id === id));
+  const attempts = [];
+  let candidate = snapshot;
+  let resumeAt;
+  for (let run = 0; run < 4; run++) {
+    let count = 0;
+    let next;
+    candidate = await refreshNordicCatalogue(candidate, {
+      now: new Date("2026-12-10T12:00:00Z"),
+      resumeAt,
+      onBudgetReached: id => { next = id; },
+      canStartSource: () => count++ < 1,
+      fetchImpl: async url => {
+        attempts.push(url);
+        return new Response("This source fails without changing its last-good data.", { status: 404 });
+      },
+      report: () => {},
+    });
+    resumeAt = next;
+  }
+  assert.equal(new Set(attempts.slice(0, 3)).size, 3);
+  assert.equal(attempts[3], attempts[0]);
+  assert.deepEqual(candidate.facilities, snapshot.facilities);
+});

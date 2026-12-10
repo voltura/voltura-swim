@@ -664,8 +664,8 @@ export function parseStribPool(html, source, id) {
 // are different access classes and are NOT parsed. The dated
 // Christmas list ("Særlige åbningstider jul & nytår 2026/2027") is
 // applied to the SPA POOL ONLY — whether Nordisk Spa follows the
-// same Christmas hours is NOT stated on the page, so no Christmas
-// exceptions are invented for it. NOTE the operator's own typo in
+// same Christmas hours is NOT stated on the page, so its availability is
+// unconfirmed on those dates instead of inheriting either timetable. NOTE the operator's own typo in
 // that list: "27.12 – 30.12 07-00 – 21.00" — read as 07.00.
 // SpaDag booking slots (07:30–10:00, 10:30–13:30, 14:00–17:00,
 // 17:30–20:30) are booking slots, not opening hours.
@@ -717,13 +717,18 @@ export function parseAlsikPool(html, source, id) {
       exceptions.push({ from: iso, to: iso, kind: "swim", intervals: [interval(`${sh}.${sm}-${eh}.${em}`)] });
     }
   });
+  const spaPoolLabel = "Alsik Spa Pool";
+  const nordiskLabel = "Alsik Nordisk Spa";
   const allWeek = slots => Array.from({ length: 7 }, () => slots);
   return {
     hours: [
-      regularHours("Alsik Spa Pool", "swim", allWeek([{ start: 450, end: 1230 }]), editionStart, editionUntil, source),
-      regularHours("Alsik Nordisk Spa", "swim", allWeek([{ start: 450, end: 1200 }]), editionStart, editionUntil, source),
+      regularHours(spaPoolLabel, "swim", allWeek([{ start: 450, end: 1230 }]), editionStart, editionUntil, source),
+      regularHours(nordiskLabel, "swim", allWeek([{ start: 450, end: 1200 }]), editionStart, editionUntil, source),
     ],
-    exceptions,
+    exceptions: [
+      ...exceptions.map(entry => ({ ...entry, label: spaPoolLabel })),
+      { from: exceptions[0].from, to: exceptions.at(-1).to, kind: "swim", label: nordiskLabel, unconfirmed: true },
+    ],
   };
 }
 

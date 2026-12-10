@@ -1,4 +1,5 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { randomUUID } from "node:crypto";
+import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { validateMarketCatalogue } from "./market-catalogue.mjs";
@@ -19,6 +20,7 @@ import { isBrowserFallbackError, norwegianBrowserSource } from "./norwegian-brow
 import { icelandPools } from "./iceland-pool-hours-registry.mjs";
 import { danishPools } from "./danish-pool-hours-registry.mjs";
 import { finnishPools } from "./finnish-pool-hours-registry.mjs";
+import { kinnulaR4PoolUrl, isSupersededKinnulaClosure } from "./finnish-pool-hours-r4.mjs";
 import { fetchNordicSource, tryNordicSource } from "./nordic-source-resilience.mjs";
 
 async function sourceHtml(url) {
@@ -95,7 +97,8 @@ function applyReviewedSections(candidate, seed) {
 
 export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, now = new Date(), report = console.warn,
   reviewedSeed, fetchImpl = globalThis.fetch,
-  norwegianBrowser = norwegianBrowserSource, canStartSource = () => true } = {}) {
+  norwegianBrowser = norwegianBrowserSource, canStartSource = () => true,
+  resumeAt, onBudgetReached = () => {} } = {}) {
   validateMarketCatalogue(snapshot.market, snapshot);
   const candidate = structuredClone(snapshot);
   const checkedAt = now.toISOString();
@@ -135,7 +138,13 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     if (!sharedPages.has(url)) sharedPages.set(url, requiredPage(url));
     return sharedPages.get(url);
   };
-  for (const [index, previous] of candidate.facilities.entries()) {
+  // Resume at the first unattempted source after a partial run. Rotate
+  // traversal only, not the public catalogue or any last-good timestamps.
+  const resumeIndex = candidate.facilities.findIndex(facility => facility.id === resumeAt);
+  const firstIndex = Math.max(0, resumeIndex);
+  for (let offset = 0; offset < candidate.facilities.length; offset++) {
+    const index = (firstIndex + offset) % candidate.facilities.length;
+    const previous = candidate.facilities[index];
     // Update a draft until every section from this source is validated.
     // A bad parser result must not replace the last known good record.
     const facility = structuredClone(previous);
@@ -166,6 +175,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const supplementaryUrl = kai ? kaiStatusUrl : oulu ? ouluDirectoryUrl(facility.id) : mariehamn ? mariebadExceptions : finstrom ? godbyExceptions : undefined;
     const source = { url, checkedAt };
     if (!canStartSource()) {
+      onBudgetReached(facility.id);
       report(`Nordic ${snapshot.market}: source refresh budget reached; preserving unprocessed venues`);
       break;
     }
@@ -312,6 +322,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           section.exceptions = parsed.exceptions;
         } else {
           Object.assign(section, { hours: parsed.hours, exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
+          if (url === kinnulaR4PoolUrl(facility.id) && isSupersededKinnulaClosure(section.closure)) delete section.closure;
         }
       } else if (mariehamn) {
         const [regular, holidays] = await Promise.all([requiredPage(mariebad), requiredPage(mariebadExceptions)]);
@@ -349,17 +360,27 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const [input, output] = process.argv.slice(2);
-  if (!input || !output) throw new Error("Usage: node scripts/prepare-nordic-catalogue.mjs <catalogue.json> <new-candidate-directory>");
+  const [input, output, cursorFile] = process.argv.slice(2);
+  if (!input || !output) throw new Error("Usage: node scripts/prepare-nordic-catalogue.mjs <catalogue.json> <new-candidate-directory> [private-resume-file]");
   const snapshot = JSON.parse(await readFile(input, "utf8"));
   validateMarketCatalogue(snapshot.market, snapshot);
   const reviewedSeed = JSON.parse(await readFile(new URL(`../public/pilots/${snapshot.market}/catalog.v1.json`, import.meta.url), "utf8"));
   // The installed Nordic publisher is a 20-minute systemd service. Keep
   // enough headroom for the last in-flight source and publication when a
   // market has many slow or unavailable sources. This is not a coverage gate.
+  let resumeAt;
+  let next;
+  if (cursorFile) {
+    try {
+      resumeAt = (await readFile(cursorFile, "utf8")).trim();
+    } catch (error) {
+      if (error.code !== "ENOENT") console.warn(`Nordic refresh cursor unavailable: ${sourceDiagnostic(error.message)}`);
+    }
+  }
   const sourceDeadline = performance.now() + 12 * 60 * 1000;
   const candidate = await refreshNordicCatalogue(snapshot, {
     reviewedSeed, canStartSource: () => performance.now() < sourceDeadline,
+    resumeAt, onBudgetReached: id => { next = id; },
   });
   const index = { version: 1, generatedAt: candidate.generatedAt, ids: candidate.facilities.map(({ id }) => id).sort() };
   const directory = resolve(output);
@@ -368,4 +389,18 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     writeFile(resolve(directory, "catalog.v1.json"), JSON.stringify(candidate) + "\n", { flag: "wx" }),
     writeFile(resolve(directory, "facility-ids.v1.json"), JSON.stringify(index) + "\n", { flag: "wx" }),
   ]);
+  if (cursorFile) {
+    const pending = `${cursorFile}.${randomUUID()}.tmp`;
+    try {
+      if (next) {
+        await writeFile(pending, next + "\n", { flag: "wx", mode: 0o600 });
+        await rename(pending, cursorFile);
+      } else {
+        await rm(cursorFile, { force: true });
+      }
+    } catch (error) {
+      console.warn(`Unable to save Nordic refresh cursor: ${sourceDiagnostic(error.message)}`);
+      await rm(pending, { force: true }).catch(() => {});
+    }
+  }
 }

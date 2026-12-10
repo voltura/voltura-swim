@@ -1,3 +1,6 @@
+import { availability } from "../src/availability.ts";
+import { readFile } from "node:fs/promises";
+import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
@@ -169,4 +172,29 @@ test("Rautalampi dated records match the poster transcription fixture", () => {
 
 test("Rautalampi round 4 throws when the season poster is replaced", () => {
   assert.throws(() => parseRautalampiR4Pool(rautalampiHtml.replace("Uimahallin-aukioloajat-26-27", "Uimahallin-aukioloajat-27-28"), source, "fi-rautalammin-uimahalli"), /season poster changed/);
+});
+
+test("Kinnula's verified hours retire only the superseded open-ended closure", async () => {
+  const snapshot = JSON.parse(await readFile(new URL("../public/pilots/fi/catalog.v1.json", import.meta.url), "utf8"));
+  const id = "fi-uimahalli-heikinhalli";
+  snapshot.facilities = snapshot.facilities.filter(facility => facility.id === id);
+  const oldClosure = snapshot.facilities[0].sections[0].closure;
+  assert.ok(oldClosure, "exercise the real checked-in closure record");
+  const now = new Date("2026-12-10T12:00:00Z");
+  const options = { now, report: () => {}, fetchImpl: async url => {
+    assert.equal(url, kinnulaR4PoolUrl(id));
+    return new Response(kinnulaHtml.replace("<main>", `<main><p>UIMAHALLI POIKKEUKSELLISESTI AVOINNA
+      TORSTAINA 10.12.2026 KLO 18.00-20.00 (Kansalaisopisto 14.00-17.30)</p>`));
+  } };
+  const failed = await refreshNordicCatalogue(snapshot, { ...options, fetchImpl: async () => new Response(null, {status: 404}) });
+  assert.deepEqual(failed.facilities[0].sections[0].closure, oldClosure);
+  const { facilities: [facility] } = await refreshNordicCatalogue(snapshot, options);
+  assert.equal(facility.sections[0].closure, undefined);
+  const at = (date, minute) => availability(facility, now, true, undefined, {date, minute}).kind;
+  assert.notEqual(at("2026-12-10", 16 * 60), "open");
+  assert.equal(at("2026-12-10", 19 * 60), "open");
+  assert.equal(at("2026-12-26", 12 * 60), "open");
+  snapshot.facilities[0].sections[0].closure = { ...oldClosure, from: "2026-12-26", to: "2026-12-26" };
+  const { facilities: [withNewClosure] } = await refreshNordicCatalogue(snapshot, options);
+  assert.deepEqual(withNewClosure.sections[0].closure, snapshot.facilities[0].sections[0].closure);
 });
