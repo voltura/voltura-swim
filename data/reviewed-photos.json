@@ -6629,6 +6629,28 @@
       "source": "https://www.aktivisandnes.no/aktivitet/ta-en-tur-i-svommehallen",
       "publisher": "Sandnes kommune",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Forsand_kulturhus_-_sv%C3%B8mmehall.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Forsand_kulturhus_-_sv%C3%B8mmehall.jpg",
+      "publisher": "Hallvard Nygård",
+      "caption": "Forsand kulturhus - svømmehall.jpg (Arkivfoto, 2006; CC BY-SA 3.0)",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Forsand_kulturhus_-_terapibasseng.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Forsand_kulturhus_-_terapibasseng.jpg",
+      "publisher": "Hallvard Nygård",
+      "caption": "Forsand kulturhus - terapibasseng.jpg (Arkivfoto, 2006; CC BY-SA 3.0)",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
     }
   ],
   "no-hokksund-svommehall": [
