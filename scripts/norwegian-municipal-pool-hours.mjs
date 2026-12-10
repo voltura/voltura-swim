@@ -70,6 +70,7 @@
 //   parseKippermoenPool and README.md. Do not wire it as a week parser.
 // See README.md for the full per-venue validation status.
 import { load } from "cheerio";
+import { larvikPools } from "./norwegian-larvik-pool-hours.mjs";
 
 const noWeekdays = ["mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag", "søndag"];
 // Nynorsk spellings the Høyangerbadet sub-page uses alongside Bokmål
@@ -2372,6 +2373,7 @@ function parseAlgardClosure(html, source) {
 
 export const norwegianPools = [
   { id: "no-algard-svommehall", url: algardClosureUrl, parse: parseAlgardClosure, through: algardClosureThrough },
+  ...larvikPools,
   { id: "no-tromsobadet", url: tromsobadetPoolUrl, parse: parseTromsobadetPool },
   { id: "no-jessheimbadet", url: jessheimbadetPoolUrl, parse: parseJessheimbadetPool, browser: true },
   { id: "no-nes-svommehall", url: nesPoolUrl, parse: parseNesPool, browser: true },
@@ -2401,4 +2403,5 @@ export const norwegianPools = [
   { id: "no-kippermoen-idrettssenter", url: kippermoenPoolUrl, parse: parseKippermoenPool },
   { id: "no-risenga-svommehall", url: risengaPoolUrl, parse: parseRisengaPool },
   { id: "no-holmen-svommehall", url: holmenPoolUrl, parse: parseHolmenPool },
+  ...larvikPools,
 ];
