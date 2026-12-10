@@ -83,7 +83,10 @@ import { copenhagenOutdoorPools } from "./copenhagen-outdoor-season.mjs";
 
 import { lalandiaPools } from "./lalandia-holiday-hours.mjs";
 
+import { egtvedId, egtvedUrl, fetchEgtvedPosters, parseEgtvedPool } from "./egtved-pool-hours.mjs";
+
 export const danishPools = [
+  { id: egtvedId, url: egtvedUrl, parse: parseEgtvedPool, extra: fetchEgtvedPosters },
   ...lalandiaPools,
   ...copenhagenOutdoorPools,
   ...aabenraaPools,
