@@ -171,6 +171,12 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   // Danish wired venues (danishPools): same per-venue isolation as
   // Norway/Iceland, no coverage threshold.
   const danishFailures = new Map();
+  // Only venues explicitly sharing municipal evidence use this run-local cache.
+  const danishSharedPages = new Map();
+  const danishSharedPage = url => {
+    if (!danishSharedPages.has(url)) danishSharedPages.set(url, fetchNordicSource(url, { fetchImpl }));
+    return danishSharedPages.get(url);
+  };
   // Finnish wired venues (finnishPools): same per-venue isolation as
   // Norway/Iceland/Denmark, no coverage threshold. The pre-existing
   // Finnish-city and Oulu branches run first for their venues and are
@@ -392,8 +398,8 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         // The pre-existing Aarhus / Copenhagen / Odense branches above
         // run first for their venues, so no venue is refreshed twice.
         const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
-          const html = await fetchNordicSource(url, { fetchImpl });
-          const extra = danish.extra ? await danish.extra({ fetchImpl, source, html, section }) : undefined;
+          const html = await (danish.shareEvidence ? danishSharedPage(url) : fetchNordicSource(url, { fetchImpl }));
+          const extra = danish.extra ? await danish.extra({ fetchImpl, source, html, section, sharedPage: danishSharedPage }) : undefined;
           return danish.parse(html, source, facility.id, extra);
         }, danishFailures, report);
         if (parsed === undefined) continue;
