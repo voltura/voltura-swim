@@ -38981,7 +38981,118 @@
           ],
           "spaSource": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
           "spaName": "Saimaan Rauhan kylpylä",
-          "hours": [],
+          "hours": [
+            {
+              "label": "Kylpylän altaat",
+              "kind": "swim",
+              "validFrom": "2026-12-10",
+              "validTo": "2026-12-23",
+              "notes": [],
+              "source": {
+                "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
+                "checkedAt": "2026-12-10T22:22:52.550Z"
+              },
+              "week": [
+                [
+                  {
+                    "start": 720,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1050
+                  }
+                ]
+              ]
+            },
+            {
+              "label": "Kylpylän altaat",
+              "kind": "swim",
+              "validFrom": "2026-12-24",
+              "validTo": "2027-01-02",
+              "notes": [],
+              "source": {
+                "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
+                "checkedAt": "2026-12-10T22:22:52.550Z"
+              },
+              "week": [
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ]
+              ]
+            }
+          ],
           "holidays": [],
           "exceptions": [],
           "notices": [],
@@ -39009,15 +39120,22 @@
           "sources": {
             "hours": {
               "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
-              "checkedAt": ""
+              "checkedAt": "2026-12-10T22:22:52.550Z"
             },
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/508102",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "visit": {
+              "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
+              "checkedAt": "2026-12-10T22:22:52.550Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Allasosasto sulkeutuu puoli tuntia ennen kylpylän sulkemista. Kertalippuja myydään paikan päällä; viimeistä sisäänpääsyaikaa ei ole ilmoitettu.",
+              "Toisen kerroksen saunamaailma vaatii kylpylälipun lisäksi erillisen lipun. Tarkista sen aukioloajat ja mahdolliset tapahtumat kylpylän sivulta."
+            ],
             "links": [
               {
                 "title": "Aukiolo ja sisäänpääsy",
