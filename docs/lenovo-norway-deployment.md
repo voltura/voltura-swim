@@ -14,34 +14,19 @@ The deploy below only accepts a SHA that is already on `main`.
 
 ## 2. Deploy to the Lenovo
 
-From the Windows 11 PC, one command over SSH. Run `printf` on the Lenovo,
-inside the SSH command — the release helper expects Unix line endings and
-rejects PowerShell CRLF input.
+This PR changes the dependency lockfile as well as the collector. The
+routine release command intentionally rejects protected dependency changes.
+After merge, use the administrator runtime-update path documented in
+[Lenovo collector releases](../deploy/collector-release/README.md#publish-a-collector-change)
+from a clean, reviewed upstream checkout on the Lenovo. Future script-only
+releases can use the routine release command once that runtime is active.
 
-```powershell
-ssh <your-lenovo-host> 'printf "deploy <full-main-sha>\n" | sudo -n -u voltura-swim-release /usr/local/bin/voltura-swim-release'
+Verify the active runtime and Nordic timers after the update:
+
+```sh
+readlink -e /opt/voltura-swim/current
+systemctl list-timers 'voltura-swim-nordic-refresh@*' --no-pager
 ```
-
-Replace `<full-main-sha>` with the SHA from step 1. If another commit lands
-on `main` first, deploy that newer head instead (it includes this PR).
-The sudo for this one command is password-free by design. If it errors,
-stop — nothing has switched.
-
-Check the switch:
-
-```powershell
-ssh <your-lenovo-host> 'readlink -e /opt/voltura-swim/current; systemctl list-timers voltura-swim-nordic-refresh@* --no-pager'
-```
-
-The runtime path should now point at a new
-`collector-releases/runtime.<sha…>` directory.
-
-This is a routine collector release: it changes scripts only, no protected
-files, so no file copying to the Lenovo is needed — the Lenovo fetches the
-changed files from GitHub itself and verifies them against the commit's
-Git blob hashes. If the collector-release helper is not installed on the
-Lenovo yet, stop here: the one-time install has to happen first
-(see `deploy/collector-release/README.md`).
 
 ## 3. Verify publication
 
