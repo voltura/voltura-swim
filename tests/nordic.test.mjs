@@ -17,6 +17,7 @@ import { bergenHoursUrl, parseAarhusPool, parseBergenPool, parseStavangerPool } 
 import { isBrowserFallbackError, norwegianBrowserSource, norwegianBrowserUrls } from "../scripts/norwegian-browser-source.mjs";
 import { norwegianPools } from "../scripts/norwegian-municipal-pool-hours.mjs";
 import { icelandPools } from "../scripts/iceland-pool-hours-registry.mjs";
+import { drammenPools } from "../scripts/norwegian-drammen-hours.mjs";
 import { danishPools } from "../scripts/danish-pool-hours-registry.mjs";
 import { finnishPools } from "../scripts/finnish-pool-hours-registry.mjs";
 import { ouluDirectoryUrl, parseFinnishCityPool, parseHafnarfjordurPool, parseKopavogurPool, parseOuluPool, parseReykjavikPool,
@@ -601,6 +602,14 @@ test("Norwegian wiring registry covers exactly the 32 wired venues, five of them
   }
   assert.equal(norwegianPools.filter(entry => entry.browser).length, 5);
   assert.equal(norwegianBrowserUrls.length, 5);
+});
+
+test("Norwegian municipal and Drammen registries wire each venue only once", async () => {
+  const snapshot = await pilot("no");
+  const catalogueIds = new Set(snapshot.facilities.map(facility => facility.id));
+  const adapterIds = [...norwegianPools.map(entry => entry.id), ...drammenPools.keys()];
+  assert.equal(adapterIds.length, new Set(adapterIds).size);
+  for (const id of adapterIds) assert.ok(catalogueIds.has(id), id);
 });
 
 test("Norwegian refresh publishes the Tromsø and Moldebadet weeks and stamps the check", async () => {
