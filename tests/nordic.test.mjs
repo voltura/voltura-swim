@@ -17,6 +17,7 @@ import { bergenHoursUrl, parseAarhusPool, parseBergenPool, parseStavangerPool } 
 import { isBrowserFallbackError, norwegianBrowserSource, norwegianBrowserUrls } from "../scripts/norwegian-browser-source.mjs";
 import { norwegianPools } from "../scripts/norwegian-municipal-pool-hours.mjs";
 import { icelandPools } from "../scripts/iceland-pool-hours-registry.mjs";
+import { drammenPools } from "../scripts/norwegian-drammen-hours.mjs";
 import { danishPools } from "../scripts/danish-pool-hours-registry.mjs";
 import { finnishPools } from "../scripts/finnish-pool-hours-registry.mjs";
 import { ouluDirectoryUrl, parseFinnishCityPool, parseHafnarfjordurPool, parseKopavogurPool, parseOuluPool, parseReykjavikPool,
@@ -576,11 +577,11 @@ const norwegianPages = {
 };
 const norwegianNow = new Date("2026-12-08T17:00:00Z");
 
-test("Norwegian wiring registry covers exactly the 29 wired venues, five of them browser-only", async () => {
+test("Norwegian wiring registry covers exactly the 32 wired venues, five of them browser-only", async () => {
   const snapshot = await pilot("no");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  assert.equal(norwegianPools.length, 29);
-  assert.equal(new Set(norwegianPools.map(entry => entry.id)).size, 29);
+  assert.equal(norwegianPools.length, 32);
+  assert.equal(new Set(norwegianPools.map(entry => entry.id)).size, 32);
   for (const entry of norwegianPools) {
     assert.ok(ids.has(entry.id), entry.id);
     assert.equal(typeof entry.url, "function");
@@ -589,7 +590,7 @@ test("Norwegian wiring registry covers exactly the 29 wired venues, five of them
     assert.equal(entry.url("no-not-a-pool"), undefined);
   }
   // The five JavaScript-only venues are wired with the Playwright
-  // browser source; the other 24 refresh by plain fetch only.
+  // browser source; the other 25 refresh by plain fetch only.
   for (const id of ["no-jessheimbadet", "no-nes-svommehall", "no-orklandbadet", "no-ringeriksbadet", "no-hoyangerbadet"]) {
     const entry = norwegianPools.find(item => item.id === id);
     assert.ok(entry, id);
@@ -601,6 +602,14 @@ test("Norwegian wiring registry covers exactly the 29 wired venues, five of them
   }
   assert.equal(norwegianPools.filter(entry => entry.browser).length, 5);
   assert.equal(norwegianBrowserUrls.length, 5);
+});
+
+test("Norwegian municipal and Drammen registries wire each venue only once", async () => {
+  const snapshot = await pilot("no");
+  const catalogueIds = new Set(snapshot.facilities.map(facility => facility.id));
+  const adapterIds = [...norwegianPools.map(entry => entry.id), ...drammenPools.keys()];
+  assert.equal(adapterIds.length, new Set(adapterIds).size);
+  for (const id of adapterIds) assert.ok(catalogueIds.has(id), id);
 });
 
 test("Norwegian refresh publishes the Tromsø and Moldebadet weeks and stamps the check", async () => {

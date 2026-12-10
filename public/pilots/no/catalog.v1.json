@@ -14478,7 +14478,15 @@
           "notices": [],
           "pools": [
             {
-              "name": "Svømmebasseng"
+              "name": "Svømmebasseng",
+              "temperature": [
+                28,
+                28
+              ],
+              "temperatureSource": {
+                "url": "https://gjesdal.friskus.com/events/ca792295-3d3c-4151-a18f-0218811a57bf",
+                "checkedAt": "2026-12-10T21:46:19.214Z"
+              }
             }
           ],
           "amenities": {
@@ -14507,13 +14515,23 @@
               "checkedAt": "2026-12-07T23:31:42.982Z"
             },
             "directory": {
-              "url": "https://gjesdal.friskus.com/events/dd0f3ea5-2b74-4320-903e-6411771a67aa",
-              "checkedAt": "2026-12-07T23:31:42.982Z"
+              "url": "https://gjesdal.friskus.com/events/ca792295-3d3c-4151-a18f-0218811a57bf",
+              "checkedAt": "2026-12-10T21:46:19.214Z"
+            },
+            "visit": {
+              "url": "https://gjesdal.friskus.com/events/ca792295-3d3c-4151-a18f-0218811a57bf",
+              "checkedAt": "2026-12-10T21:46:19.214Z"
+            },
+            "poolMeasurements": {
+              "url": "https://gjesdal.friskus.com/events/ca792295-3d3c-4151-a18f-0218811a57bf",
+              "checkedAt": "2026-12-10T21:46:19.214Z"
             }
           },
           "visit": {
             "notes": [
-              "Kommunen har flyttet offentlig bading hit under rehabiliteringen av Ålgård svømmehall. Sjekk kommunens aktivitetskalender for aktuelle tider."
+              "Kommunen har flyttet offentlig bading hit under rehabiliteringen av Ålgård svømmehall.",
+              "Arrangøren oppgir familiebading 15. og 17. desember 2026, men klokkeslettene spriker. Sjekk arrangementet før besøket.",
+              "Barn under 10 år må ha med en svømmedyktig voksen. Arrangøren oppgir maks 30 badende og enkeltbillett på 40 kr for barn og 60 kr for voksne."
             ],
             "links": [
               {
@@ -14521,8 +14539,8 @@
                 "url": "https://www.gjesdal.kommune.no/aktuelt/algard-svommehall-pusses-opp.533783.aspx"
               },
               {
-                "title": "Aktivitetskalender",
-                "url": "https://gjesdal.friskus.com/"
+                "title": "Arrangørens familiebading høsten 2026",
+                "url": "https://gjesdal.friskus.com/events/ca792295-3d3c-4151-a18f-0218811a57bf"
               }
             ]
           }
@@ -24699,10 +24717,20 @@
             "directory": {
               "url": "https://svom.no/svommehall/algard-svommehall",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "status": {
+              "url": "https://www.gjesdal.kommune.no/aktuelt/algard-svommehall-pusses-opp-slik-at-innbyggere-vil-far-mye-bedre-svommeopplevelser.534265.aspx",
+              "checkedAt": "2026-12-10T21:46:19.214Z"
+            },
+            "visit": {
+              "url": "https://www.gjesdal.kommune.no/aktuelt/algard-svommehall-pusses-opp-slik-at-innbyggere-vil-far-mye-bedre-svommeopplevelser.534265.aspx",
+              "checkedAt": "2026-12-10T21:46:19.214Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Gjenåpningsdato er ikke fastsatt."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
@@ -24711,13 +24739,18 @@
               {
                 "title": "Midlertidig publikumsbading i Oltedal",
                 "url": "https://www.gjesdal.kommune.no/aktuelt/algard-svommehall-pusses-opp.533783.aspx"
+              },
+              {
+                "title": "Kommunens oppdatering om rehabiliteringen",
+                "url": "https://www.gjesdal.kommune.no/aktuelt/algard-svommehall-pusses-opp-slik-at-innbyggere-vil-far-mye-bedre-svommeopplevelser.534265.aspx"
               }
             ]
           },
           "closure": {
             "from": "2026-04-13",
-            "text": "Stengt for rehabilitering. Offentlig bading er flyttet til Oltedal. Gjenåpningsdato er ikke fastsatt.",
-            "url": "https://www.gjesdal.kommune.no/aktuelt/algard-svommehall-pusses-opp.533783.aspx"
+            "to": "2026-12-31",
+            "text": "Stengt for rehabilitering ut 2026. Offentlig bading er flyttet til Oltedal. Gjenåpningsdato er ikke fastsatt.",
+            "url": "https://www.gjesdal.kommune.no/aktuelt/algard-svommehall-pusses-opp-slik-at-innbyggere-vil-far-mye-bedre-svommeopplevelser.534265.aspx"
           },
           "photos": [
             {

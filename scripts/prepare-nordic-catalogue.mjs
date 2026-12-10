@@ -15,6 +15,7 @@ import { finnishCityPoolUrl, hafnarfjordurPoolUrl, isReykjavikPool, kopavogurHou
   reykjavikHoursUrl } from "./finnish-icelandic-pool-hours.mjs";
 import { fetchSourceResponse, readSourceResponse, sourceDiagnostic } from "./source-response.mjs";
 import { applyReviewedPhotos } from "./reviewed-photos.mjs";
+import { drammenPools, fetchDrammenProgramme } from "./norwegian-drammen-hours.mjs";
 import { norwegianPools } from "./norwegian-municipal-pool-hours.mjs";
 import { isBrowserFallbackError, norwegianBrowserSource } from "./norwegian-browser-source.mjs";
 import { fetchIcelandOfficialClosure, icelandOfficialClosures } from "./iceland-official-closure-status.mjs";
@@ -200,14 +201,16 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const savoy = snapshot.market === "ax" && facility.id === savoyId && section.website === savoyPoolUrl;
     const mariehamn = facility.id === "ax-mariebad" && section.website === mariebad;
     const finstrom = facility.id === "ax-alands-idrottscenter" && section.website === godby;
+    const drammen = snapshot.market === "no" && drammenPools.get(facility.id);
     const norwegian = snapshot.market === "no" ? norwegianPools.find(entry => entry.id === facility.id) : undefined;
+    if (norwegian?.through && new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo" }).format(now) > norwegian.through) continue;
     const officialClosure = snapshot.market === "is" && icelandOfficialClosures.find(entry => entry.id === facility.id);
     const iceland = snapshot.market === "is" ? icelandPools.find(entry => entry.id === facility.id) : undefined;
     const danish = snapshot.market === "dk" ? danishPools.find(entry => entry.id === facility.id) : undefined;
     const finnish = snapshot.market === "fi" ? finnishPools.find(entry => entry.id === facility.id) : undefined;
     const shared = reykjavik ? reykjavikHoursUrl : "";
-    if (!shared && !finnishCity && !oulu && !kopavogur && !hafnarfjordur && !bergen && !stavanger && !aarhus && !oslo && !kai && !copenhagen && !odense && !mariehamn && !finstrom && !savoy && !norwegian && !officialClosure && !iceland && !danish && !finnish) continue;
-    const url = officialClosure ? officialClosure.url : norwegian ? norwegian.url(facility.id) : iceland ? iceland.url : danish ? danish.url : finnish ? finnish.url : kai ? kaiHoursUrl : shared || finnishCity || oulu || kopavogur || hafnarfjordur || aarhus || stavanger || section.website;
+    if (!shared && !finnishCity && !oulu && !kopavogur && !hafnarfjordur && !bergen && !stavanger && !aarhus && !oslo && !kai && !copenhagen && !odense && !mariehamn && !finstrom && !savoy && !norwegian && !drammen && !officialClosure && !iceland && !danish && !finnish) continue;
+    const url = drammen ? drammen.url : officialClosure ? officialClosure.url : norwegian ? norwegian.url(facility.id) : iceland ? iceland.url : danish ? danish.url : finnish ? finnish.url : kai ? kaiHoursUrl : shared || finnishCity || oulu || kopavogur || hafnarfjordur || aarhus || stavanger || section.website;
     const supplementaryUrl = savoy ? savoyStatusUrl : kai ? kaiStatusUrl : oulu ? ouluDirectoryUrl(facility.id) : mariehamn ? mariebadExceptions : finstrom ? godbyExceptions : undefined;
     const source = { url, checkedAt };
     if (!canStartSource()) {
@@ -247,6 +250,9 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           : aarhus ? parseAarhusPool(html, source, facility.id)
           : { hours: parseStavangerPool(html, source, facility.id), exceptions: [] };
         Object.assign(section, { hours, exceptions, sources: { ...section.sources, hours: source } });
+      } else if (drammen) {
+        const { hours, exceptions, posterSource } = await fetchDrammenProgramme(facility.id, checkedAt, fetchImpl);
+        Object.assign(section, { hours, exceptions, sources: { ...section.sources, hours: source, hoursSupplement: posterSource } });
       } else if (norwegian) {
         // Wired Norwegian municipal pools: resilient fetch (16 s timeout,
         // retries honouring Retry-After) with per-venue isolation. A failed
@@ -278,8 +284,12 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           }
         }, norwegianFailures, report);
         if (parsed === undefined) continue;
-        if (!parsed.hours.length && !parsed.exceptions?.length) throw new Error("No usable timetable or dated exceptions");
-        if (parsed.hours.length === 0) {
+        if (parsed.closure) {
+          section.closure = parsed.closure;
+          section.sources = { ...section.sources, status: source };
+        } else if (!parsed.hours.length && !parsed.exceptions?.length) {
+          throw new Error("No usable timetable or dated exceptions");
+        } else if (parsed.hours.length === 0) {
           const exceptions = parsed.exceptions ?? [];
           section.exceptions = exceptions;
           // The planner resolves dated exceptions against an hours group.
