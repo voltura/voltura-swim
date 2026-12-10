@@ -5837,7 +5837,7 @@ function parseGullmarsborgHours($, venue, source, today) {
   return { hours, exceptions, notices, visit };
 }
 
-function parsePoolScheduleTable($, venue, source, today) {
+function parsePoolScheduleTable($, venue, source, today, _supportingPage, previousSection) {
   const tables = $("main table").filter((_, node) => {
     const header = tableRows($, node)[0] ?? [];
     return header[0] === "Dag" && venue.groups.every(spec => header.some(label => new RegExp(spec.column, "iu").test(label)));
@@ -5873,6 +5873,10 @@ function parsePoolScheduleTable($, venue, source, today) {
   const holidays = venue.closesPublicHolidays && /stängt på helgdagar/iu.test($("main").text())
     ? publicHolidays.map(name => ({ name, kind: "closed" })) : [];
   const exceptions = [];
+  const priorClosures = previousSection?.sources?.hours?.url === source.url
+    ? previousSection.exceptions.filter(override => override.from === override.to && override.from >= today &&
+      Array.isArray(override.intervals) && !override.intervals.length &&
+      hours.some(group => group.kind === override.kind && group.label === override.label)) : [];
   for (const table of tables) {
     if (table === ordinary) continue;
     const datedHeader = tableRows($, table)[0];
@@ -5884,10 +5888,21 @@ function parsePoolScheduleTable($, venue, source, today) {
         const column = datedHeader.findIndex(name => new RegExp(spec.column, "iu").test(name));
         if (column < 0) continue;
         const windows = readCell(spec, cells.eq(column));
-        if (windows === null) continue;
-        addOverride(exceptions, hours[index], date, windows);
+        const group = hours[index];
+        if (windows === null) {
+          exceptions.push({ from: date, to: date, label: group.label, kind: group.kind, unconfirmed: true });
+        } else {
+          addOverride(exceptions, group, date, windows);
+        }
       }
     });
+  }
+  // A partial 200 must not make a previously verified holiday closure
+  // disappear under freshly stamped ordinary hours. A complete replacement
+  // for the same date/programme can explicitly revise it.
+  if (priorClosures.some(prior => !exceptions.some(next => next.from === prior.from &&
+      next.kind === prior.kind && next.label === prior.label && !next.unconfirmed))) {
+    throw new Error("Unconfirmed replacement for previously published pool closure");
   }
   return { hours, holidays, exceptions };
 }
@@ -17649,7 +17664,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     }
   }
   const timetable = factsClosure ?? (reference ? karlskronaHours(reference.rows, venue, source, reference.date, reference.admissionOffset)
-    : missingOptionalHours ? {} : parsers[venue.format](published, venue, source, today, supportingPage));
+    : missingOptionalHours ? {} : parsers[venue.format](published, venue, source, today, supportingPage, previousSection));
   if (venue.format === "kristianstadBadrike" && venue.hoursCalendarUrl) {
     applyBadrikeWarmPoolHours(venue, supportingPage, timetable, previousSection, checkedAt);
   }
