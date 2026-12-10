@@ -2275,10 +2275,41 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Treningsbasseng",
+              "kind": "lap",
+              "length": 50,
+              "temperature": [
+                27,
+                28
+              ],
+              "temperatureSource": {
+                "url": "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/barum-idrettspark-svommehall/",
+                "checkedAt": "2026-12-10T21:24:59.000Z"
+              }
+            },
+            {
+              "name": "Opplæringsbasseng",
+              "kind": "teaching",
+              "length": 12.5,
+              "temperature": [
+                32,
+                34
+              ],
+              "temperatureSource": {
+                "url": "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/barum-idrettspark-svommehall/",
+                "checkedAt": "2026-12-10T21:24:59.000Z"
+              }
+            }
+          ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/barum-idrettspark-svommehall/",
+                "checkedAt": "2026-12-10T21:24:59.000Z"
+              }
             },
             "hotTub": {
               "available": null
@@ -2288,6 +2319,20 @@
             },
             "classes": {
               "available": null
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/barum-idrettspark-svommehall/",
+                "checkedAt": "2026-12-10T21:24:59.000Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/barum-idrettspark-svommehall/",
+                "checkedAt": "2026-12-10T21:24:59.000Z"
+              }
             }
           },
           "schedules": [],
@@ -2304,10 +2349,22 @@
             "directory": {
               "url": "https://svom.no/svommehall/baerum-idrettspark-svommehall",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/barum-idrettspark-svommehall/",
+              "checkedAt": "2026-12-10T21:24:59.000Z"
+            },
+            "visit": {
+              "url": "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/barum-idrettspark-svommehall/",
+              "checkedAt": "2026-12-10T21:24:59.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Treningsbassenget kan deles, men kommunen oppgir at det alltid har 50 m-baner. Antall ledige baner må sjekkes i resepsjonen.",
+              "Opplæringsbassenget kan være opptatt av organiserte aktiviteter.",
+              "Treningsbassenget har mobil bassengheis; det lille bassenget har egen heis. Tilrettelagt garderobe og dusj finnes. Spør hallen om utstyr og hjelp før besøket."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
@@ -2323,7 +2380,8 @@
               "caption": "Exteriör",
               "cover": true
             }
-          ]
+          ],
+          "poolCount": 2
         }
       ]
     },
@@ -13336,16 +13394,50 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Hovedbasseng",
+              "kind": "lap",
+              "length": 25
+            },
+            {
+              "name": "Undervisningsbasseng",
+              "kind": "teaching",
+              "temperature": [
+                32,
+                32
+              ],
+              "temperatureSource": {
+                "url": "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/nadderudhallen/",
+                "checkedAt": "2026-12-10T21:24:59.000Z"
+              }
+            },
+            {
+              "name": "Plaskebasseng",
+              "kind": "leisure"
+            }
+          ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/nadderudhallen/",
+                "checkedAt": "2026-12-10T21:24:59.000Z"
+              }
             },
             "hotTub": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/nadderudhallen/",
+                "checkedAt": "2026-12-10T21:24:59.000Z"
+              }
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/nadderudhallen/",
+                "checkedAt": "2026-12-10T21:24:59.000Z"
+              }
             },
             "classes": {
               "available": null
@@ -13354,7 +13446,14 @@
               "available": true,
               "source": {
                 "url": "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/nadderudhallen/",
-                "checkedAt": "2026-12-07T18:34:10.479Z"
+                "checkedAt": "2026-12-10T21:24:59.000Z"
+              }
+            },
+            "relaxArea": {
+              "available": true,
+              "source": {
+                "url": "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/nadderudhallen/",
+                "checkedAt": "2026-12-10T21:24:59.000Z"
               }
             }
           },
@@ -13372,10 +13471,23 @@
             "directory": {
               "url": "https://svom.no/svommehall/nadderudhallen",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/nadderudhallen/",
+              "checkedAt": "2026-12-10T21:24:59.000Z"
+            },
+            "visit": {
+              "url": "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/nadderudhallen/",
+              "checkedAt": "2026-12-10T21:24:59.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Ordinær banesvømming er ikke tilgjengelig på barnas lekedager: onsdag fra 17.00 og lørdag og søndag fra 14.00.",
+              "Undervisningsbassenget er reservert skolen tirsdag og onsdag 08.00–15.00, og fredag 08.00–14.00.",
+              "Velværeavdelingen med boblebad og badstuer har aldersgrense over 18 år og krever armbånd med chip. Avdelingen og badstuene stenger under barnas lekedager.",
+              "Stupetårnet har høyder på 1, 3 og 5 m. 48 m er lengden på vannsklien, ikke på et basseng."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
