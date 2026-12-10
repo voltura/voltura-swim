@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
-import { availability } from "../src/availability.ts";
+import { availability, hoursFor, plannedSwimWindows } from "../src/availability.ts";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
-import { frederikshavnHoursUrl, helsingoerStatusUrl, parseFrederikshavnPool, parseHelsingoerStatus,
+import { buildReviewedSkagenWeek, frederikshavnHoursUrl, helsingoerStatusUrl, parseFrederikshavnPool, parseHelsingoerStatus,
   parseSkagenPool, skagenHoursUrl, skagenPosterUrl } from "../scripts/danish-north-coast-hours.mjs";
 
 registerHooks({
@@ -79,4 +79,61 @@ test("Nordic reviewed visitor facts apply without replacing last-good hours or u
   assert.ok(section.visit.links.some(l=>l.url==="https://example.com/retained"));
   assert.ok(section.visit.links.some(l=>l.url.endsWith("/kalender/")));
   assert.equal(section.sources.visit.url,seed.facilities[0].sections[0].sources.visit.url);
+});
+
+test("Skagen uses the poster’s dated weekday rows and separate water-exit and ticket cutoffs", () => {
+  const validatedAt = new Date("2026-12-10T12:00:00Z");
+  const parsed = buildReviewedSkagenWeek({ url: skagenHoursUrl, checkedAt: validatedAt.toISOString() });
+  const catalogueSection = { ...parsed, holidays: [] };
+  const [swim, entry] = parsed.hours;
+  // Independently transcribed wall-clock values for all dates, not the parser’s
+  // minute pairs. These dates must exercise the app’s actual Monday-first week.
+  const actual = [
+    ["2026-12-14", [["19:00", "21:00"]]],
+    ["2026-12-15", [["06:00", "08:00"]]],
+    ["2026-12-16", [["10:00", "12:00"]]],
+    ["2026-12-17", [["06:00", "08:00"], ["19:00", "21:00"]]],
+    ["2026-12-18", [["14:00", "17:00"]]],
+    ["2026-12-19", [["10:00", "13:00"]]],
+    ["2026-12-20", [["10:00", "13:00"]]],
+  ];
+  const minute = value => { const [h, m] = value.split(":").map(Number); return h * 60 + m; };
+  for (const [date, spans] of actual) {
+    assert.deepEqual(hoursFor(catalogueSection, swim, date), spans.map(([start, end]) =>
+      ({ start: minute(start), end: minute(end) - 15 })), date);
+    assert.deepEqual(hoursFor(catalogueSection, entry, date), spans.map(([start, end]) =>
+      ({ start: minute(start), end: minute(end) - 45 })), date);
+    for (const [start, end] of spans) {
+      const first = minute(start), rawClose = minute(end);
+      assert.deepEqual(plannedSwimWindows(catalogueSection, swim, validatedAt, { date, minute: first, duration: 30 }),
+        [{ start: first, end: rawClose - 15, swimFrom: first, lastEntry: rawClose - 45 }], date);
+      assert.deepEqual(plannedSwimWindows(catalogueSection, swim, validatedAt, { date, minute: rawClose - 45, duration: 20 }), [], date);
+    }
+  }
+  for (const [date, at] of [["2026-12-15", "10:30"], ["2026-12-16", "15:30"], ["2026-12-18", "18:00"]]) {
+    assert.deepEqual(plannedSwimWindows(catalogueSection, swim, validatedAt, { date, minute: minute(at) }), [], date);
+  }
+  for (const date of ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01"]) {
+    assert.equal(hoursFor(catalogueSection, swim, date), null);
+    assert.deepEqual(plannedSwimWindows(catalogueSection, swim, validatedAt, { date, minute: 660 }), []);
+  }
+});
+
+test("Skagen refresh keeps confirmed data and original check time if current poster bytes change", async () => {
+  const seed = JSON.parse(await readFile(new URL("../public/pilots/dk/catalog.v1.json", import.meta.url), "utf8"));
+  seed.facilities = seed.facilities.filter(f => f.id === "dk-skagen-kultur-og-fritidscenter");
+  const section = seed.facilities[0].sections[0];
+  const source = { url: skagenHoursUrl, checkedAt: at };
+  Object.assign(section, buildReviewedSkagenWeek(source));
+  section.sources.hours = source;
+  const reports = [];
+  const refreshed = await refreshNordicCatalogue(seed, {
+    now: new Date("2026-12-10T12:30:00Z"),
+    report: report => reports.push(report),
+    fetchImpl: async url => new Response(url === skagenPosterUrl ? Buffer.from("changed") :
+      `<div class="fusion-imageframe"><img src="${skagenPosterUrl}"></div>`,
+    { headers: { "content-type": url === skagenPosterUrl ? "image/jpeg" : "text/html" } }),
+  });
+  assert.equal(reports.filter(report => /poster changed or is missing/u.test(report)).length, 1);
+  assert.deepEqual(refreshed, seed);
 });
