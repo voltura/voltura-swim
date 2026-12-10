@@ -2373,7 +2373,6 @@ function parseAlgardClosure(html, source) {
 
 export const norwegianPools = [
   { id: "no-algard-svommehall", url: algardClosureUrl, parse: parseAlgardClosure, through: algardClosureThrough },
-  ...larvikPools,
   { id: "no-tromsobadet", url: tromsobadetPoolUrl, parse: parseTromsobadetPool },
   { id: "no-jessheimbadet", url: jessheimbadetPoolUrl, parse: parseJessheimbadetPool, browser: true },
   { id: "no-nes-svommehall", url: nesPoolUrl, parse: parseNesPool, browser: true },
