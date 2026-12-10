@@ -1,71 +1,94 @@
-# Lenovo deployment — PR #9 (Nordic wiring)
+# Update the Voltura Swim collector on the Lenovo
 
-What this PR does: wires 142 Nordic venues into the live refresh
-(Norway 29, Iceland 55, Denmark 15, Finland 43). No coverage threshold:
-whatever refreshes is published, failed venues keep their last-good hours.
+GitHub Pages updates the **website** after a merge. The Lenovo runs the
+**data collector** and needs a separate update. Do not copy individual
+scripts into the active runtime.
 
-SSH details (host, user, key) are not in this repo. See the local
-git-ignored note `reports/lenovo-ssh-local.md` in your own checkout.
+## This release: install the updated runtime once
 
-## 1. Merge PR #9 on GitHub
+PR #9 changes the dependency lockfile, so the normal script-only release
+command will reject it. Wait for the PR checks to pass, merge the changes
+you want, and copy the full SHA of the reviewed commit on GitHub `main`.
 
-Merge the PR, then copy the full 40-character SHA of the new `main` head.
-The deploy below only accepts a SHA that is already on `main`.
+**On your Windows 11 PC:** open PowerShell and connect using the SSH
+destination you already use. Replace the placeholder with your own SSH
+alias or destination (do not put it in this repository).
 
-## 2. Deploy to the Lenovo
+```powershell
+ssh YOUR_LENOVO_SSH_DESTINATION
+```
 
-This PR changes the dependency lockfile as well as the collector. The
-routine release command intentionally rejects protected dependency changes.
-After merge, use the administrator runtime-update path documented in
-[Lenovo collector releases](../deploy/collector-release/README.md#publish-a-collector-change)
-from a clean, reviewed upstream checkout on the Lenovo. Future script-only
-releases can use the routine release command once that runtime is active.
+**After SSH connects:** these commands run on the **Lenovo**, not in
+PowerShell. Replace the SHA placeholder before running the block.
 
-Verify the active runtime and Nordic timers after the update:
+```bash
+SHA='PASTE_THE_FULL_REVIEWED_MAIN_COMMIT_SHA'
+before=$(readlink -e /opt/voltura-swim/current)
+printf 'Active runtime before update: %s\n' "$before"
 
-```sh
+checkout=$(mktemp -d "$HOME/voltura-swim-deploy.XXXXXX")
+git clone --single-branch --branch main https://github.com/voltura/voltura-swim.git "$checkout" &&
+  cd "$checkout" &&
+  git merge-base --is-ancestor "$SHA" origin/main &&
+  git switch --detach "$SHA" &&
+  sudo bash deploy/collector-release/install-thumbnail-runtime.sh "$SHA"
+```
+
+The installer builds and verifies a new runtime before it switches the
+active one. Keep its final output, including the previous runtime and
+backup path. This assumes the collector release helper is already installed
+and you have administrator sudo rights. It needs network access to
+download and verify the runtime. No file transfer from Windows is needed.
+
+## Check the result
+
+Still in SSH:
+
+```bash
 readlink -e /opt/voltura-swim/current
 systemctl list-timers 'voltura-swim-nordic-refresh@*' --no-pager
 ```
 
-## 3. Verify publication
+The first command should show a **different path** from the one recorded
+before the update. Let the next Nordic run finish (the timers fire at
+:15 and :45 UTC). Then check Norway's service log and the public catalogues
+from the same checkout:
 
-Wait for the next Nordic timer run (:15/:45 UTC), or trigger one market
-manually and watch its log:
-
-```sh
-sudo systemctl start voltura-swim-nordic-refresh@no.service
-sudo journalctl -u voltura-swim-nordic-refresh@no.service -n 100 --no-pager
+```bash
+sudo journalctl -u voltura-swim-nordic-refresh@no.service -n 80 --no-pager
+runtime=$(readlink -e /opt/voltura-swim/current)
+VITE_SWIM_PUBLISHED_MARKETS=ax,dk,fi,is,no \
+  "$runtime/node/bin/node" scripts/check-nordic-publication.mjs
 ```
 
-Repeat for `@is`, `@dk`, `@fi` as needed. A manual refresh also
-generates thumbnails; there is no separate thumbnail command.
+Use `@dk`, `@fi`, `@is` and `@ax` in the log command for the other
+markets. An individual source warning is not a failed release: its last
+known timetable is retained with the original check time. If the
+installer or service fails, check the active path and log before retrying.
+An error is not proof that the switch did not happen.
 
-Then check the published data and the site:
+## Future script-only updates
 
-```sh
-node scripts/check-nordic-publication.mjs
-curl -s https://voltura.se/swim/data/no/current.v1.json
+After the dependency update above, use the normal release helper for a
+reviewed upstream `main` change that does not alter protected runtime files.
+Run this **inside SSH** with the correct full merged SHA:
+
+```bash
+printf 'deploy %s\n' "$SHA" | sudo -n -u voltura-swim-release /usr/local/bin/voltura-swim-release
 ```
 
-Also check `swim.voltura.se` in a browser.
+For a **routine** rollback, the helper takes the currently active release's
+SHA (not the previous SHA):
 
-## 4. Roll back if wrong
-
-Roll back the runtime to the previous SHA:
-
-```powershell
-ssh <your-lenovo-host> 'printf "rollback <previous-sha>\n" | sudo -n -u voltura-swim-release /usr/local/bin/voltura-swim-release'
+```bash
+printf 'rollback %s\n' "$ACTIVE_SHA" | sudo -n -u voltura-swim-release /usr/local/bin/voltura-swim-release
 ```
 
-Or roll back the catalogue via the publisher's rollback flow
-(`run-publisher.sh rollback`). Do not force another refresh while a
-rollback is unconfirmed.
+That command does not undo an administrator runtime update. If this
+one-time update needs to be reversed, keep the installer output and the
+previous baseline backup and treat it as an administrator recovery. Do
+not manually copy files over the active runtime. See
+[collector operations](../deploy/collector-release/README.md) for the
+release and data rollback details.
 
-## Notes
-
-- **JS venues:** 5 Norwegian venues use the Playwright browser source.
-  4 are validated against live rendered pages (Jessheimbadet,
-  Orklandbadet, Ringeriksbadet, Høyangerbadet). Only **Nes** is
-  unvalidated — it fails closed and keeps last-good hours.
-- **Bergen adapter expires 22 Dec 2026.** Re-review before then.
+Do not put SSH addresses, private aliases, credentials or keys in GitHub.

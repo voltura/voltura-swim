@@ -93,6 +93,12 @@ export function parseKaiPool(hoursHtml, statusHtml, source, sections) {
     if (addDays(date, 0) !== date || published.has(date)) throw new Error("Invalid KAI holiday date");
     published.set(date, { from: date, to: date, kind: "swim", intervals: sh ? [interval(sh, sm, eh, em)] : [] });
   }
+  const today = localDate.format(new Date(source.checkedAt));
+  const missing = sections.filter(section => !section.reservationOnly)
+    .flatMap(section => section.exceptions)
+    .find(override => override.kind === "swim" && !override.label && override.from === override.to &&
+      override.from >= today && Array.isArray(override.intervals) && !published.has(override.from));
+  if (missing) throw new Error("Missing previously verified KAI holiday hours for " + missing.from);
   return sections.filter(section => !section.reservationOnly).map(section => {
     const hours = section.hours.map(group => {
       const week = Array.from({ length: 7 }, () => [regular]);

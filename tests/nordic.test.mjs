@@ -19,7 +19,7 @@ import { norwegianPools } from "../scripts/norwegian-municipal-pool-hours.mjs";
 import { icelandPools } from "../scripts/iceland-pool-hours-registry.mjs";
 import { danishPools } from "../scripts/danish-pool-hours-registry.mjs";
 import { finnishPools } from "../scripts/finnish-pool-hours-registry.mjs";
-import { parseFinnishCityPool, parseHafnarfjordurPool, parseKopavogurPool, parseOuluPool, parseReykjavikPool,
+import { ouluDirectoryUrl, parseFinnishCityPool, parseHafnarfjordurPool, parseKopavogurPool, parseOuluPool, parseReykjavikPool,
   reykjavikHoursUrl } from "../scripts/finnish-icelandic-pool-hours.mjs";
 import { geographyForMarket } from "../src/market-geography.ts";
 import { suggestMarket } from "../src/market-location.ts";
@@ -134,7 +134,7 @@ test("Espoo distinguishes the ticket gate, pool exit and unconfirmed holiday dat
   assert.equal(hoursFor(section, swim, "2027-01-01"), null);
 });
 
-test("Oulu applies dated Christmas hours and withholds contradictory weekday hours", () => {
+test("Oulu applies dated Christmas hours and keeps checks unchanged when a required page goes blank", async () => {
   const html = `<div><h3>Aukioloajat:</h3><table>
     ${["ma", "ti", "ke", "to", "pe", "la", "su"].map(day =>
       `<tr><td>${day}</td><td>klo 6.15 - 22.00</td><td>${day === "su" ? "suljettu" : ""}</td></tr>`).join("")}</table>
@@ -157,6 +157,21 @@ test("Oulu applies dated Christmas hours and withholds contradictory weekday hou
   const verifiedSection = { exceptions: verified.exceptions, holidays: [] };
   assert.deepEqual(hoursFor(verifiedSection, swim, "2026-12-13"), [{ start: 375, end: 1290 }]);
   assert.deepEqual(hoursFor(verifiedSection, entry, "2027-01-06"), [{ start: 420, end: 870 }]);
+  const snapshot = await pilot("fi");
+  snapshot.facilities = snapshot.facilities.filter(({ id }) => id === "fi-linnanmaan-uimahalli");
+  const secondary = ouluDirectoryUrl(snapshot.facilities[0].id);
+  const known = await refreshNordicCatalogue(snapshot, { now: new Date("2026-12-09T18:00:00Z"),
+    download: async url => url === secondary ? directory : html });
+  const [knownSection] = known.facilities[0].sections;
+  assert.deepEqual(hoursFor(knownSection, knownSection.hours[0], "2027-01-06"), [{ start: 420, end: 900 }]);
+  assert.equal(knownSection.sources.hours.checkedAt, "2026-12-09T18:00:00.000Z");
+  const reports = [];
+  const missing = await refreshNordicCatalogue(known, { now: new Date("2026-12-10T18:00:00Z"),
+    download: async url => url === secondary ? "" : html, report: message => reports.push(message) });
+  assert.equal(missing.generatedAt, known.generatedAt);
+  assert.deepEqual(missing.facilities, known.facilities);
+  assert.match(reports[0], /Missing required official source page/);
+
 });
 
 test("Hafnarfjörður reads each pool's holiday table independently of its regular week", () => {

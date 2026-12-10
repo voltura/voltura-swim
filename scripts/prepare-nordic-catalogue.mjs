@@ -23,8 +23,13 @@ import { fetchNordicSource, tryNordicSource } from "./nordic-source-resilience.m
 
 async function sourceHtml(url) {
   const response = await fetchSourceResponse(url, { signal: AbortSignal.timeout(15000), headers: { accept: "text/html" } });
-  if (!response.ok) throw new Error(`${url} returned HTTP ${response.status}`);
-  return readSourceResponse(response, "html");
+  if (!response.ok) {
+    await response.body?.cancel();
+    throw new Error(`${url} returned HTTP ${response.status}`);
+  }
+  const html = await readSourceResponse(response, "html");
+  if (!html.trim()) throw new Error("Empty official source response");
+  return html;
 }
 
 // KAI has pool-specific exceptions. Ørestad and the outdoor pools have separate formats.
@@ -94,6 +99,11 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   validateMarketCatalogue(snapshot.market, snapshot);
   const candidate = structuredClone(snapshot);
   const checkedAt = now.toISOString();
+  const requiredPage = async url => {
+    const html = await download(url);
+    if (typeof html !== "string" || !html.trim()) throw new Error("Missing required official source page: " + url);
+    return html;
+  };
   if (reviewedSeed) {
     validateMarketCatalogue(snapshot.market, reviewedSeed);
     const added = addReviewedVenues(candidate, reviewedSeed);
@@ -122,10 +132,13 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   let bergenPage;
   const sharedPages = new Map();
   const sharedDownload = url => {
-    if (!sharedPages.has(url)) sharedPages.set(url, download(url));
+    if (!sharedPages.has(url)) sharedPages.set(url, requiredPage(url));
     return sharedPages.get(url);
   };
-  for (const facility of candidate.facilities) {
+  for (const [index, previous] of candidate.facilities.entries()) {
+    // Update a draft until every section from this source is validated.
+    // A bad parser result must not replace the last known good record.
+    const facility = structuredClone(previous);
     const section = facility.sections[0];
     const finnishCity = snapshot.market === "fi" && finnishCityPoolUrl(facility.id);
     const oulu = snapshot.market === "fi" && ouluPoolUrl(facility.id);
@@ -156,28 +169,25 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       report(`Nordic ${snapshot.market}: source refresh budget reached; preserving unprocessed venues`);
       break;
     }
-    let norwegianRefreshFailed = false;
-    let icelandRefreshFailed = false;
-    let danishRefreshFailed = false;
-    let finnishRefreshFailed = false;
     try {
       if (kai) {
-        const [regular, status] = await Promise.all([download(url), download(supplementaryUrl)]);
+        const [regular, status] = await Promise.all([requiredPage(url), requiredPage(supplementaryUrl)]);
         for (const { section: pool, hours, exceptions } of parseKaiPool(regular, status, source, facility.sections)) {
-          Object.assign(pool, { hours, exceptions, sources: { ...pool.sources, hours: source } });
+          Object.assign(pool, { hours, exceptions, sources: { ...pool.sources, hours: source,
+            hoursSupplement: { url: kaiStatusUrl, checkedAt } } });
         }
       } else if (oulu) {
-        const [html, directory] = await Promise.all([download(url), download(supplementaryUrl)]);
+        const [html, directory] = await Promise.all([requiredPage(url), requiredPage(supplementaryUrl)]);
         const { hours, exceptions } = parseOuluPool(html, source, directory);
         Object.assign(section, { hours, exceptions, sources: { ...section.sources, hours: source } });
       } else if (shared || finnishCity || kopavogur || hafnarfjordur) {
-        const html = await (shared ? sharedDownload(url) : download(url));
+        const html = await (shared ? sharedDownload(url) : requiredPage(url));
         const parse = reykjavik ? parseReykjavikPool : finnishCity ? parseFinnishCityPool
           : hafnarfjordur ? parseHafnarfjordurPool : parseKopavogurPool;
         const { hours, exceptions } = parse(html, source, facility.id);
         Object.assign(section, { hours, exceptions, sources: { ...section.sources, hours: source } });
       } else if (bergen || stavanger || aarhus) {
-        const html = await (bergen ? bergenPage ??= download(url) : download(url));
+        const html = await (bergen ? bergenPage ??= requiredPage(url) : requiredPage(url));
         const { hours, exceptions } = bergen ? parseBergenPool(html, source, facility.id)
           : aarhus ? parseAarhusPool(html, source, facility.id)
           : { hours: parseStavangerPool(html, source, facility.id), exceptions: [] };
@@ -212,9 +222,9 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
             return norwegian.parse(rendered, source, facility.id);
           }
         }, norwegianFailures, report);
-        if (parsed === undefined) {
-          norwegianRefreshFailed = true;
-        } else if (parsed.hours.length === 0) {
+        if (parsed === undefined) continue;
+        if (!parsed.hours.length && !parsed.exceptions?.length) throw new Error("No usable timetable or dated exceptions");
+        if (parsed.hours.length === 0) {
           const exceptions = parsed.exceptions ?? [];
           section.exceptions = exceptions;
           // The planner resolves dated exceptions against an hours group.
@@ -248,10 +258,10 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           const extraHtml = iceland.extraUrl ? await fetchNordicSource(iceland.extraUrl, { fetchImpl }) : undefined;
           return iceland.parse(html, source, facility.id, extraHtml);
         }, icelandFailures, report);
-        if (parsed === undefined) {
-          icelandRefreshFailed = true;
-        } else if (parsed.hours.length === 0) {
-          Object.assign(section, { exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
+        if (parsed === undefined) continue;
+        if (!parsed.hours.length && !parsed.exceptions?.length) throw new Error("No usable timetable or dated exceptions");
+        if (parsed.hours.length === 0) {
+          section.exceptions = parsed.exceptions;
         } else {
           Object.assign(section, { hours: parsed.hours, exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
         }
@@ -270,10 +280,10 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           const html = await fetchNordicSource(url, { fetchImpl });
           return danish.parse(html, source, facility.id);
         }, danishFailures, report);
-        if (parsed === undefined) {
-          danishRefreshFailed = true;
-        } else if (parsed.hours.length === 0) {
-          Object.assign(section, { exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
+        if (parsed === undefined) continue;
+        if (!parsed.hours.length && !parsed.exceptions?.length) throw new Error("No usable timetable or dated exceptions");
+        if (parsed.hours.length === 0) {
+          section.exceptions = parsed.exceptions;
         } else {
           Object.assign(section, { hours: parsed.hours, exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
         }
@@ -296,33 +306,34 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           const extraHtml = finnish.extraUrl ? await fetchNordicSource(finnish.extraUrl, { fetchImpl }) : undefined;
           return finnish.parse(html, source, facility.id, extraHtml);
         }, finnishFailures, report);
-        if (parsed === undefined) {
-          finnishRefreshFailed = true;
-        } else if (parsed.hours.length === 0) {
-          Object.assign(section, { exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
+        if (parsed === undefined) continue;
+        if (!parsed.hours.length && !parsed.exceptions?.length) throw new Error("No usable timetable or dated exceptions");
+        if (parsed.hours.length === 0) {
+          section.exceptions = parsed.exceptions;
         } else {
           Object.assign(section, { hours: parsed.hours, exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
         }
       } else if (mariehamn) {
-        const [regular, holidays] = await Promise.all([download(mariebad), download(mariebadExceptions)]);
+        const [regular, holidays] = await Promise.all([requiredPage(mariebad), requiredPage(mariebadExceptions)]);
         const { hours, exceptions, notices } = parseMariebad(regular, holidays, checkedAt);
-        Object.assign(section, { hours, exceptions, notices, sources: { ...section.sources, hours: source, status: source } });
+        Object.assign(section, { hours, exceptions, notices, sources: { ...section.sources, hours: source, status: source,
+          hoursExceptions: { url: mariebadExceptions, checkedAt } } });
       } else if (finstrom) {
-        const [regular, holidays] = await Promise.all([download(godby), download(godbyExceptions)]);
+        const [regular, holidays] = await Promise.all([requiredPage(godby), requiredPage(godbyExceptions)]);
         const { sources, ...schedule } = parseGodby(regular, holidays, checkedAt);
         Object.assign(section, schedule, { sources: { ...section.sources, ...sources } });
       } else if (copenhagen || odense) {
-        const hours = (copenhagen ? parseCopenhagenPool : parseOdensePool)(await download(url), source);
+        const hours = (copenhagen ? parseCopenhagenPool : parseOdensePool)(await requiredPage(url), source);
         Object.assign(section, { hours, sources: { ...section.sources, hours: source } });
       } else {
-        const hours = parseOsloPool(await download(url), source);
+        const hours = parseOsloPool(await requiredPage(url), source);
         const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo" }).format(now);
         if (!hours.some(window => window.validFrom <= today && today <= window.validTo)) throw new Error("No Oslo timetable covers today");
         Object.assign(section, { hours, sources: { ...section.sources, hours: source } });
       }
-      // A failed Norwegian, Icelandic, Danish or Finnish refresh must not stamp
-      // the candidate as changed: the venue kept its prior section verbatim.
-      if (!norwegianRefreshFailed && !icelandRefreshFailed && !danishRefreshFailed && !finnishRefreshFailed) candidate.generatedAt = checkedAt;
+      validateMarketCatalogue(snapshot.market, { ...candidate, cardThumbnails: undefined, facilities: [facility] });
+      candidate.facilities[index] = facility;
+      candidate.generatedAt = checkedAt;
     } catch (error) {
       report(`${facility.name} · ${url}${supplementaryUrl ? " · " + supplementaryUrl : ""} · ${sourceDiagnostic(error.message)}`);
     }

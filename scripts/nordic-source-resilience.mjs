@@ -1,3 +1,5 @@
+import { fetchSourceResponse, readSourceResponse, sourceDiagnostic } from "./source-response.mjs";
+
 // Shared Nordic source-resilience helpers — Sweden-compatible.
 // Verified against scripts/import.mjs (Sweden) and
 // scripts/prepare-nordic-catalogue.mjs (Nordic) on repo voltura/voltura-swim,
@@ -126,7 +128,7 @@ export async function tryNordicSource(name, runOrUrl, failuresOrRun, report = co
       return await run();
     } catch (error) {
       const at = new Date().toISOString();
-      const reason = error?.message ?? String(error);
+      const reason = sourceDiagnostic(error?.message ?? error);
       nordicSourceFailures.set(url, reason);
       report(`Source refresh: ${name} · ${url} · ${reason} · ${at}`);
       return undefined;
@@ -142,7 +144,7 @@ export async function tryNordicSource(name, runOrUrl, failuresOrRun, report = co
     return await run();
   } catch (error) {
     const at = new Date().toISOString();
-    const reason = error?.message ?? String(error);
+    const reason = sourceDiagnostic(error?.message ?? error);
     failures?.set(name, { reason, at });
     report(`${name} · ${reason} · ${at}`);
     return undefined;
@@ -171,11 +173,16 @@ export async function fetchNordicSource(url, {
   const sleeper = sleepImpl ?? sleepOption ?? sleep;
   for (let attempt = 0; attempt <= retries; attempt += 1) {
     try {
-      const response = await fetchImpl(url, {
+      const response = await fetchSourceResponse(url, {
         signal: AbortSignal.timeout(timeoutMs),
         headers: { "User-Agent": userAgent },
-      });
-      if (response.ok) return await response.text();
+      }, (destination, options) => fetchImpl(destination.href, options));
+      if (response.ok) {
+        const text = "body" in response ? await readSourceResponse(response, "html") : await response.text();
+        if (!text.trim()) throw new Error("Empty official source response");
+        return text;
+      }
+      await response.body?.cancel();
       const status = response.status;
       const backoff = retryAfterMs(response.headers?.get?.("retry-after"))
         ?? (status === 429 ? 2000 : 500) * (attempt + 1);
