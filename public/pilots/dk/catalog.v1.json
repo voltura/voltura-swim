@@ -5366,15 +5366,48 @@
             55.7064175,
             9.518044
           ],
-          "website": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/",
+          "website": "https://dgihusetvejle.dk/om-os/aabningstider/aabningstider-svoemmehallen",
           "hours": [],
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Sportsbassin",
+              "kind": "lap",
+              "temperature": [
+                27,
+                27
+              ],
+              "temperatureSource": {
+                "url": "https://dgihusetvejle.dk/om-os/aabningstider/aabningstider-svoemmehallen",
+                "checkedAt": "2026-12-10T22:23:24.242Z"
+              }
+            },
+            {
+              "name": "Varmtvandsbassin",
+              "kind": "leisure"
+            },
+            {
+              "name": "Undervisningsbassin",
+              "kind": "teaching"
+            },
+            {
+              "name": "Springbassin",
+              "kind": "diving"
+            },
+            {
+              "name": "Soppebassin",
+              "kind": "leisure"
+            }
+          ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://dgihusetvejle.dk/vand-og-motion/vand/faciliteter-og-aktiviteter",
+                "checkedAt": "2026-12-10T22:23:24.242Z"
+              }
             },
             "hotTub": {
               "available": null
@@ -5384,6 +5417,13 @@
             },
             "classes": {
               "available": null
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://dgihusetvejle.dk/vand-og-motion/vand/praktik-og-retningslinjer",
+                "checkedAt": "2026-12-10T22:23:24.242Z"
+              }
             }
           },
           "schedules": [],
@@ -5396,11 +5436,43 @@
             "facts": {
               "url": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "poolMeasurements": {
+              "url": "https://dgihusetvejle.dk/vand-og-motion/vand/faciliteter-og-aktiviteter",
+              "checkedAt": "2026-12-10T22:23:24.242Z"
+            },
+            "visit": {
+              "url": "https://dgihusetvejle.dk/vand-og-motion/vand/praktik-og-retningslinjer",
+              "checkedAt": "2026-12-10T22:23:24.242Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Bassinområdet, kontrolleret 10. december 2026: Sportsbassinet er åbent mandag–torsdag 05:30–21:30, fredag 05:30–20:00, lørdag 07:00–18:00 og søndag 08:00–19:00. Varmtvands-, undervisnings- og springbassinerne åbner kl. 07:00 på hverdage og følger ellers de samme tider. Undervisningsbassinet er reserveret mandag 14:00–17:00 og fredag 14:00–18:00.",
+              "Bassinområdets juleprogram 2026: 24. og 31. december 08:00–12:00; 26.–27. december 08:00–19:00; 28.–30. december sportsbassin 05:30–21:30 og varmtvand 07:00–21:30. Lukket 25. december og 1. januar. De angivne tider er ikke en bekræftelse på, at der sælges billetter.",
+              "Sportsbassinet har både 25 og 50 m baner. 50 m har et særskilt program; adgangen kan være begrænset i skoleferierne.",
+              "De angivne lukketider for bassinerne er, når du skal forlade bassinområdet. Receptionens billetsalg har sit eget program. Se særskilte tider for billetsalg, hvis du skal købe billet på stedet. Disse tider er ikke en generel frist for indgang.",
+              "Betjent billetsalg, kontrolleret 10. december 2026: mandag–torsdag 06:00–21:00, fredag 06:00–19:00, lørdag 07:00–17:30, søndag 08:00–18:30. Julen 2026: 24. og 26. december lukket; 27.–30. december 09:00–14:00, 31. december 08:00–11:00.",
+              "Handicapadgangen betjenes af receptionen. Der er to handicapvenlige omklædnings- og baderum, fire familieomklædningsrum og to badestole på hjul.",
+              "Receptionen kan stille en mobil lift til vandet til rådighed på anmodning fra gæsten og ledsageren. Der er også en separat lift til overflytning til badestol; medbring selv sejl til den."
+            ],
             "links": [
+              {
+                "title": "Bassintider og julens særåbningstider",
+                "url": "https://dgihusetvejle.dk/om-os/aabningstider/aabningstider-svoemmehallen"
+              },
+              {
+                "title": "Reception og billetsalg",
+                "url": "https://dgihusetvejle.dk/om-os/aabningstider/aabningstider-receptionen"
+              },
+              {
+                "title": "Faciliteter og aktiviteter",
+                "url": "https://dgihusetvejle.dk/vand-og-motion/vand/faciliteter-og-aktiviteter"
+              },
+              {
+                "title": "Handicapadgang, lift og omklædning",
+                "url": "https://dgihusetvejle.dk/vand-og-motion/vand/praktik-og-retningslinjer"
+              },
               {
                 "title": "Se åbningstider og adgang",
                 "url": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/"
@@ -5422,7 +5494,8 @@
               "caption": "Simbassäng",
               "cover": false
             }
-          ]
+          ],
+          "poolCount": 5
         }
       ]
     },

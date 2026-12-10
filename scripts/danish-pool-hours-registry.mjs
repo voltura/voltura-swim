@@ -83,7 +83,10 @@ import { copenhagenOutdoorPools } from "./copenhagen-outdoor-season.mjs";
 
 import { lalandiaPools } from "./lalandia-holiday-hours.mjs";
 
+import { aalborgPools } from "./aalborg-pool-hours.mjs";
+
 export const danishPools = [
+  ...aalborgPools,
   ...lalandiaPools,
   ...copenhagenOutdoorPools,
   ...aabenraaPools,
