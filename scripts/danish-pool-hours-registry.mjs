@@ -81,7 +81,10 @@ import { aabenraaPools } from "./aabenraa-pool-hours.mjs";
 
 import { copenhagenOutdoorPools } from "./copenhagen-outdoor-season.mjs";
 
+import { lalandiaPools } from "./lalandia-holiday-hours.mjs";
+
 export const danishPools = [
+  ...lalandiaPools,
   ...copenhagenOutdoorPools,
   ...aabenraaPools,
   { id: "dk-frederikshavn-svoemmehal", url: frederikshavnHoursUrl, parse: parseFrederikshavnPool },
