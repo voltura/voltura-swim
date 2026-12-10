@@ -9322,23 +9322,168 @@
             63.3652201,
             10.3518076
           ],
-          "hours": [],
+          "hours": [
+            {
+              "label": "Ordinær publikumsbading",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 900,
+                    "end": 1020
+                  },
+                  {
+                    "start": 1200,
+                    "end": 1350
+                  }
+                ],
+                [
+                  {
+                    "start": 900,
+                    "end": 1020
+                  },
+                  {
+                    "start": 1200,
+                    "end": 1350
+                  }
+                ],
+                [
+                  {
+                    "start": 900,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 900,
+                    "end": 1020
+                  },
+                  {
+                    "start": 1200,
+                    "end": 1350
+                  }
+                ],
+                [
+                  {
+                    "start": 900,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 960
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 960
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-31",
+              "notes": [],
+              "source": {
+                "url": "https://www.trondheim.kommune.no/tema/kultur-og-fritid/lokaler/husebybadet/",
+                "checkedAt": "2026-12-10T22:34:06.147Z"
+              }
+            },
+            {
+              "label": "Morgenbading",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 390,
+                    "end": 510
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 510
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 510
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 510
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 510
+                  }
+                ],
+                [],
+                []
+              ],
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-31",
+              "notes": [],
+              "source": {
+                "url": "https://www.trondheim.kommune.no/tema/kultur-og-fritid/lokaler/husebybadet/",
+                "checkedAt": "2026-12-10T22:34:06.147Z"
+              }
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-24",
+              "to": "2027-01-03",
+              "kind": "swim",
+              "unconfirmed": true
+            }
+          ],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Idrettsbasseng",
+              "length": 25,
+              "kind": "lap"
+            },
+            {
+              "name": "Terapibasseng"
+            },
+            {
+              "name": "Plaskebasseng for de minste",
+              "kind": "leisure"
+            }
+          ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.trondheim.kommune.no/tema/kultur-og-fritid/lokaler/husebybadet/",
+                "checkedAt": "2026-12-10T22:34:06.147Z"
+              }
             },
             "hotTub": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.trondheim.kommune.no/tema/kultur-og-fritid/lokaler/husebybadet/",
+                "checkedAt": "2026-12-10T22:34:06.147Z"
+              }
             },
             "gym": {
               "available": null
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.trondheim.kommune.no/tema/kultur-og-fritid/lokaler/husebybadet/",
+                "checkedAt": "2026-12-10T22:34:06.147Z"
+              }
             }
           },
           "schedules": [],
@@ -9346,7 +9491,7 @@
           "sources": {
             "hours": {
               "url": "https://www.trondheim.kommune.no/tema/kultur-og-fritid/lokaler/husebybadet/",
-              "checkedAt": ""
+              "checkedAt": "2026-12-10T22:34:06.147Z"
             },
             "facts": {
               "url": "https://www.trondheim.kommune.no/tema/kultur-og-fritid/lokaler/husebybadet/",
@@ -9355,10 +9500,22 @@
             "directory": {
               "url": "https://svom.no/svommehall/husebybadet",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.trondheim.kommune.no/tema/kultur-og-fritid/lokaler/husebybadet/",
+              "checkedAt": "2026-12-10T22:34:06.147Z"
+            },
+            "visit": {
+              "url": "https://www.trondheim.kommune.no/tema/kultur-og-fritid/lokaler/husebybadet/",
+              "checkedAt": "2026-12-10T22:34:06.147Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Garderoben åpner tidligst kl. 06.15 til morgenbading. Svømmingen starter kl. 06.30.",
+              "Trimsvømming for voksne er kl. 14–15 på hverdager. Vanngym eller babysvømming kan foregå samtidig i deler av badet.",
+              "Babysvømming er drop-in mandag, onsdag og fredag kl. 14–15. Badstuene er i garderobene."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
@@ -9374,7 +9531,8 @@
               "caption": "Simbassäng",
               "cover": true
             }
-          ]
+          ],
+          "poolCount": 3
         }
       ]
     },
