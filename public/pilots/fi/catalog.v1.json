@@ -22454,8 +22454,15 @@
           ],
           "hours": [
             {
-              "kind": "entry",
               "label": "Lipunmyynti",
+              "kind": "entry",
+              "source": {
+                "url": "https://lappeenranta.fi/fi/palvelupaikat/lappeenrannan-uimahalli",
+                "checkedAt": "2026-12-10T22:30:30.480Z"
+              },
+              "validFrom": "2026-12-07",
+              "validTo": "2027-01-23",
+              "notes": [],
               "week": [
                 [
                   {
@@ -22499,18 +22506,18 @@
                     "end": 1035
                   }
                 ]
-              ],
-              "validFrom": "2026-12-07",
-              "validTo": "2027-01-06",
-              "notes": [],
-              "source": {
-                "url": "https://lappeenranta.fi/fi/palvelupaikat/lappeenrannan-uimahalli",
-                "checkedAt": "2026-12-07T19:48:57.954Z"
-              }
+              ]
             },
             {
-              "kind": "swim",
               "label": "Yleisöuinti",
+              "kind": "swim",
+              "source": {
+                "url": "https://lappeenranta.fi/fi/palvelupaikat/lappeenrannan-uimahalli",
+                "checkedAt": "2026-12-10T22:30:30.480Z"
+              },
+              "validFrom": "2026-12-07",
+              "validTo": "2027-01-23",
+              "notes": [],
               "week": [
                 [
                   {
@@ -22554,33 +22561,21 @@
                     "end": 1050
                   }
                 ]
-              ],
-              "validFrom": "2026-12-07",
-              "validTo": "2027-01-06",
-              "notes": [],
-              "source": {
-                "url": "https://lappeenranta.fi/fi/palvelupaikat/lappeenrannan-uimahalli",
-                "checkedAt": "2026-12-07T19:48:57.954Z"
-              }
+              ]
             }
           ],
           "holidays": [],
           "exceptions": [
             {
-              "from": "2026-12-23",
-              "to": "2026-12-23",
+              "from": "2026-12-24",
+              "to": "2026-12-24",
               "kind": "entry",
-              "intervals": [
-                {
-                  "start": 360,
-                  "end": 915
-                }
-              ]
+              "intervals": []
             },
             {
               "from": "2026-12-24",
               "to": "2026-12-24",
-              "kind": "entry",
+              "kind": "swim",
               "intervals": []
             },
             {
@@ -22590,9 +22585,21 @@
               "intervals": []
             },
             {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
               "from": "2026-12-26",
               "to": "2026-12-26",
               "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
               "intervals": []
             },
             {
@@ -22607,9 +22614,26 @@
               ]
             },
             {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 930
+                }
+              ]
+            },
+            {
               "from": "2027-01-01",
               "to": "2027-01-01",
               "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
               "intervals": []
             },
             {
@@ -22624,52 +22648,6 @@
               ]
             },
             {
-              "from": "2026-12-23",
-              "to": "2026-12-23",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 360,
-                  "end": 930
-                }
-              ]
-            },
-            {
-              "from": "2026-12-24",
-              "to": "2026-12-24",
-              "kind": "swim",
-              "intervals": []
-            },
-            {
-              "from": "2026-12-25",
-              "to": "2026-12-25",
-              "kind": "swim",
-              "intervals": []
-            },
-            {
-              "from": "2026-12-26",
-              "to": "2026-12-26",
-              "kind": "swim",
-              "intervals": []
-            },
-            {
-              "from": "2026-12-31",
-              "to": "2026-12-31",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 360,
-                  "end": 930
-                }
-              ]
-            },
-            {
-              "from": "2027-01-01",
-              "to": "2027-01-01",
-              "kind": "swim",
-              "intervals": []
-            },
-            {
               "from": "2027-01-06",
               "to": "2027-01-06",
               "kind": "swim",
@@ -22681,6 +22659,46 @@
               ]
             },
             {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 915
+                }
+              ]
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 930
+                }
+              ]
+            },
+            {
+              "from": "2027-01-23",
+              "to": "2027-01-23",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-23",
+              "to": "2027-01-23",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-11",
+              "to": "2026-12-11",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
               "from": "2026-12-11",
               "to": "2026-12-11",
               "kind": "swim",
@@ -22690,12 +22708,6 @@
                   "end": 870
                 }
               ]
-            },
-            {
-              "from": "2026-12-11",
-              "to": "2026-12-11",
-              "kind": "entry",
-              "unconfirmed": true
             }
           ],
           "notices": [],
@@ -22786,7 +22798,7 @@
           "sources": {
             "hours": {
               "url": "https://lappeenranta.fi/fi/palvelupaikat/lappeenrannan-uimahalli",
-              "checkedAt": "2026-12-07T19:48:57.954Z"
+              "checkedAt": "2026-12-10T22:30:30.480Z"
             },
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505882",
@@ -22795,6 +22807,10 @@
             "poolMeasurements": {
               "url": "https://lappeenranta.fi/fi/palvelupaikat/lappeenrannan-uimahalli",
               "checkedAt": "2026-12-07T19:48:57.954Z"
+            },
+            "visit": {
+              "url": "https://lappeenranta.fi/fi/palvelupaikat/lappeenrannan-uimahalli",
+              "checkedAt": "2026-12-10T22:30:30.480Z"
             }
           },
           "visit": {
@@ -22818,6 +22834,10 @@
               {
                 "title": "Kaupungin poikkeusaukioloajat",
                 "url": "https://lappeenranta.fi/fi/palvelupaikat/lappeenrannan-uimahalli"
+              },
+              {
+                "title": "Kaupungin yhteiset aukiolo- ja lipunmyyntitiedot",
+                "url": "https://lappeenranta.fi/fi/ajankohtaista/uimahallien-aukioloajat-11-8-2025-alkaen"
               }
             ]
           },
@@ -22965,63 +22985,35 @@
           ],
           "hours": [
             {
+              "label": "Sisäänpääsy (viimeinen aika vahvistamatta)",
               "kind": "entry",
-              "label": "Lipunmyynti",
-              "week": [
-                [
-                  {
-                    "start": 720,
-                    "end": 1155
-                  }
-                ],
-                [
-                  {
-                    "start": 360,
-                    "end": 1155
-                  }
-                ],
-                [
-                  {
-                    "start": 720,
-                    "end": 1155
-                  }
-                ],
-                [
-                  {
-                    "start": 360,
-                    "end": 1155
-                  }
-                ],
-                [
-                  {
-                    "start": 360,
-                    "end": 1155
-                  }
-                ],
-                [
-                  {
-                    "start": 660,
-                    "end": 1095
-                  }
-                ],
-                [
-                  {
-                    "start": 600,
-                    "end": 1035
-                  }
-                ]
-              ],
-              "validFrom": "2026-12-07",
-              "validTo": "2027-01-06",
-              "notes": [],
               "source": {
                 "url": "https://www.lappeenranta.fi/fi/palvelupaikat/lauritsalan-uimahalli",
-                "checkedAt": "2026-12-07T19:48:57.954Z"
-              }
+                "checkedAt": "2026-12-10T22:30:30.480Z"
+              },
+              "validFrom": "2026-12-07",
+              "validTo": "2027-04-03",
+              "notes": [],
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
             },
             {
-              "kind": "swim",
               "label": "Yleisöuinti",
+              "kind": "swim",
+              "source": {
+                "url": "https://www.lappeenranta.fi/fi/palvelupaikat/lauritsalan-uimahalli",
+                "checkedAt": "2026-12-10T22:30:30.480Z"
+              },
+              "validFrom": "2026-12-07",
+              "validTo": "2027-04-03",
+              "notes": [],
               "week": [
                 [
                   {
@@ -23065,33 +23057,21 @@
                     "end": 1050
                   }
                 ]
-              ],
-              "validFrom": "2026-12-07",
-              "validTo": "2027-01-06",
-              "notes": [],
-              "source": {
-                "url": "https://www.lappeenranta.fi/fi/palvelupaikat/lauritsalan-uimahalli",
-                "checkedAt": "2026-12-07T19:48:57.954Z"
-              }
+              ]
             }
           ],
           "holidays": [],
           "exceptions": [
             {
-              "from": "2026-12-23",
-              "to": "2026-12-23",
+              "from": "2026-12-24",
+              "to": "2026-12-24",
               "kind": "entry",
-              "intervals": [
-                {
-                  "start": 600,
-                  "end": 915
-                }
-              ]
+              "intervals": []
             },
             {
               "from": "2026-12-24",
               "to": "2026-12-24",
-              "kind": "entry",
+              "kind": "swim",
               "intervals": []
             },
             {
@@ -23101,19 +23081,37 @@
               "intervals": []
             },
             {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
               "from": "2026-12-26",
               "to": "2026-12-26",
               "kind": "entry",
               "intervals": []
             },
             {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
               "from": "2026-12-31",
               "to": "2026-12-31",
               "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
               "intervals": [
                 {
                   "start": 360,
-                  "end": 915
+                  "end": 930
                 }
               ]
             },
@@ -23121,75 +23119,19 @@
               "from": "2027-01-01",
               "to": "2027-01-01",
               "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
               "intervals": []
             },
             {
               "from": "2027-01-06",
               "to": "2027-01-06",
               "kind": "entry",
-              "intervals": [
-                {
-                  "start": 600,
-                  "end": 1035
-                }
-              ]
-            },
-            {
-              "from": "2026-12-12",
-              "to": "2026-12-12",
-              "kind": "entry",
-              "intervals": [
-                {
-                  "start": 780,
-                  "end": 1095
-                }
-              ]
-            },
-            {
-              "from": "2026-12-23",
-              "to": "2026-12-23",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 600,
-                  "end": 930
-                }
-              ]
-            },
-            {
-              "from": "2026-12-24",
-              "to": "2026-12-24",
-              "kind": "swim",
-              "intervals": []
-            },
-            {
-              "from": "2026-12-25",
-              "to": "2026-12-25",
-              "kind": "swim",
-              "intervals": []
-            },
-            {
-              "from": "2026-12-26",
-              "to": "2026-12-26",
-              "kind": "swim",
-              "intervals": []
-            },
-            {
-              "from": "2026-12-31",
-              "to": "2026-12-31",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 360,
-                  "end": 930
-                }
-              ]
-            },
-            {
-              "from": "2027-01-01",
-              "to": "2027-01-01",
-              "kind": "swim",
-              "intervals": []
+              "unconfirmed": true
             },
             {
               "from": "2027-01-06",
@@ -23203,6 +23145,29 @@
               ]
             },
             {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 930
+                }
+              ]
+            },
+            {
+              "from": "2026-12-12",
+              "to": "2026-12-12",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
               "from": "2026-12-12",
               "to": "2026-12-12",
               "kind": "swim",
@@ -23212,6 +23177,110 @@
                   "end": 1110
                 }
               ]
+            },
+            {
+              "from": "2027-01-09",
+              "to": "2027-01-09",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-09",
+              "to": "2027-01-09",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 780,
+                  "end": 1110
+                }
+              ]
+            },
+            {
+              "from": "2027-02-06",
+              "to": "2027-02-06",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-02-06",
+              "to": "2027-02-06",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 780,
+                  "end": 1110
+                }
+              ]
+            },
+            {
+              "from": "2027-03-06",
+              "to": "2027-03-06",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-03-06",
+              "to": "2027-03-06",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 780,
+                  "end": 1110
+                }
+              ]
+            },
+            {
+              "from": "2027-04-03",
+              "to": "2027-04-03",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-04-03",
+              "to": "2027-04-03",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 780,
+                  "end": 1110
+                }
+              ]
+            },
+            {
+              "from": "2027-03-26",
+              "to": "2027-03-26",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-03-26",
+              "to": "2027-03-26",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-03-28",
+              "to": "2027-03-28",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-03-28",
+              "to": "2027-03-28",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-03-29",
+              "to": "2027-03-29",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-03-29",
+              "to": "2027-03-29",
+              "kind": "swim",
+              "unconfirmed": true
             }
           ],
           "notices": [],
@@ -23275,7 +23344,7 @@
           "sources": {
             "hours": {
               "url": "https://www.lappeenranta.fi/fi/palvelupaikat/lauritsalan-uimahalli",
-              "checkedAt": "2026-12-07T19:48:57.954Z"
+              "checkedAt": "2026-12-10T22:30:30.480Z"
             },
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505885",
@@ -23284,12 +23353,17 @@
             "poolMeasurements": {
               "url": "https://www.lappeenranta.fi/fi/palvelupaikat/lauritsalan-uimahalli",
               "checkedAt": "2026-12-07T19:48:57.954Z"
+            },
+            "visit": {
+              "url": "https://lappeenranta.fi/fi/ajankohtaista/uimahallien-aukioloajat-11-8-2025-alkaen",
+              "checkedAt": "2026-12-10T22:30:30.480Z"
             }
           },
           "visit": {
             "notes": [
               "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä.",
-              "12.12. lasten vesipeuhu klo 11–13 ennen yleisöuintia. Lastenallas on suljettu 15.12. kynttiläuinnin aikana. Naisten erillinen vuoro 13.12. klo 18–19.30, sisään klo 18–18.30."
+              "12.12. lasten vesipeuhu klo 11–13 ennen yleisöuintia. Lastenallas on suljettu 15.12. kynttiläuinnin aikana. Naisten erillinen vuoro 13.12. klo 18–19.30, sisään klo 18–18.30.",
+              "Kassapisteen lipunmyynti päättyy 45 minuuttia ennen hallin sulkemista. Sen jälkeen lippuja saa kortilla automaatista, mutta viimeistä sisäänpääsyaikaa ei ole vahvistettu. Uintiaika päättyy 30 minuuttia ennen hallin sulkemista."
             ],
             "links": [
               {
@@ -23307,6 +23381,10 @@
               {
                 "title": "Kaupungin poikkeusaukioloajat",
                 "url": "https://www.lappeenranta.fi/fi/palvelupaikat/lauritsalan-uimahalli"
+              },
+              {
+                "title": "Kaupungin yhteiset aukiolo- ja lipunmyyntitiedot",
+                "url": "https://lappeenranta.fi/fi/ajankohtaista/uimahallien-aukioloajat-11-8-2025-alkaen"
               }
             ]
           },
