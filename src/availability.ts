@@ -192,6 +192,29 @@ export function swimProgrammeKey(hours: Hours) {
   return JSON.stringify([hours.label, hours.poolName ?? "", hours.poolLength ?? 0, hours.poolKind ?? ""]);
 }
 
+// An ordinary ticket-sale restriction changes when a walk-up can start,
+// not when someone already admitted must leave the water. Read only a
+// supported same-group pair; never reinterpret an entry gate or override.
+function ordinaryTicketTail(section: Section, hours: Hours, date: string, now: Date,
+  swimming: Interval[] | null, session: Interval): Interval | undefined {
+  if (!swimming?.some(interval => interval.ticketSalesClosed === true) || hours.kind !== "swim" || !fresh(hours.source, now)
+    || section.hours.some(group => group.kind === "entry")
+    || section.exceptions.some(rule => noticeApplies(rule, date) && (!rule.kind || rule.kind === "swim")
+      && (!rule.label || rule.label === hours.label))) return;
+  const regular = hours.week[weekday(date)];
+  const sameSpan = (a: Interval, b: Interval) => a.start === b.start && a.end === b.end;
+  const index = regular?.findIndex(interval => sameSpan(interval, session) && !interval.restricted) ?? -1;
+  if (!regular || index < 0) return;
+  const before = regular[index], tail = regular[index + 1];
+  if (!tail || tail.ticketSalesClosed !== true || tail.restricted !== true || !tail.note?.trim()
+    || tail.start !== before.end || tail.end <= tail.start || tail.end >= 1440
+    || regular.some((other, i) => i !== index && i !== index + 1 && other.start < tail.end && other.end > before.start)) return;
+  // Do not extend a clipped day (e.g. holiday floor/cap), even if some of the
+  // marked interval is still visible in the ordinary detail view.
+  if (!swimming.some(interval => sameSpan(interval, before) && !interval.restricted)) return;
+  return swimming.find(interval => sameSpan(interval, tail) && interval.restricted === true && interval.ticketSalesClosed === true);
+}
+
 export function plannedSwimWindows(section: Section, hours: Hours, now: Date, plan: SwimPlan) {
   const swimming = hoursFor(section, hours, plan.date);
   const sessions = merge((swimming ?? []).filter(interval => !interval.restricted));
@@ -201,8 +224,9 @@ export function plannedSwimWindows(section: Section, hours: Hours, now: Date, pl
     const session = sessions.find(interval => interval.start <= starts && starts < interval.end);
     if (!session) return [];
     const swimFrom = Math.max(starts, plan.minute);
-    if (swimFrom + (plan.duration ?? 0) > session.end) return [];
-    return [{ start: session.start, end: session.end, swimFrom,
+    const swimEnd = ordinaryTicketTail(section, hours, plan.date, now, swimming, session)?.end ?? session.end;
+    if (swimFrom + (plan.duration ?? 0) > swimEnd) return [];
+    return [{ start: session.start, end: swimEnd, swimFrom,
       lastEntry: window.gateEnd !== undefined && window.gateEnd < session.end ? window.gateEnd : undefined }];
   });
 }

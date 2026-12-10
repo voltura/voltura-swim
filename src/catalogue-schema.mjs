@@ -22,6 +22,13 @@ export function isCatalogue(data, minimumFacilities = 1) {
   const bounds = value => Number.isInteger(value?.start) && Number.isInteger(value.end)
     && value.start >= 0 && value.start < value.end && value.end <= 1440;
   const interval = value => bounds(value) && optional(value.note, text) && optional(value.restricted, flag => typeof flag === "boolean");
+  const ordinaryIntervals = (entries, isSwim) => list(entries, interval) && entries.every((item, index) => {
+    if (item.ticketSalesClosed === undefined) return true;
+    const before = entries[index - 1];
+    return isSwim && item.ticketSalesClosed === true && item.restricted === true && item.end < 1440
+      && Boolean(item.note?.trim()) && before && !before.restricted && before.end === item.start
+      && !entries.some((other, i) => i !== index && i !== index - 1 && other.start < item.end && other.end > before.start);
+  });
   const link = value => url(value?.url) && text(value.title ?? value.label);
   const validDates = value => optional(value.from, date) && optional(value.to, date) && (!value.from || !value.to || value.from <= value.to);
   const amenityKeys = ["sauna", "hotTub", "gym", "classes", "babysim", "divingTower", "cafe", "accessible", "relaxArea"];
@@ -55,12 +62,12 @@ export function isCatalogue(data, minimumFacilities = 1) {
         && optional(group.facilityOnly, flag => flag === true && group.kind === "swim"
           && group.poolKind === undefined && group.poolLength === undefined && group.poolName === undefined)
         && optional(group.entryBeforeSwim, flag => group.kind === "entry" && flag === true)
-        && list(group.week, day => day === null || list(day, interval)) && group.week.length === 7)
+        && list(group.week, day => day === null || ordinaryIntervals(day, group.kind === "swim")) && group.week.length === 7)
       && list(section.holidays, holiday)
       && list(section.exceptions, value => date(value?.from) && date(value.to) && validDates(value)
         && optional(value.label, text) && optional(value.kind, kind) && optional(value.floor, minute) && optional(value.cap, minute)
         && optional(value.unconfirmed, flag => flag === true)
-        && optional(value.intervals, entries => list(entries, interval)))
+        && optional(value.intervals, entries => list(entries, entry => interval(entry) && entry.ticketSalesClosed === undefined)))
       && optional(section.closure, notice) && list(section.notices, notice)
       && list(section.pools, pool => text(pool?.name) && optional(pool.temperature, temperature)
         && optional(pool.swimLength, value => Number.isFinite(value) && value > 0)

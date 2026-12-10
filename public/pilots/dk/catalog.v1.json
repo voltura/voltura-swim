@@ -17960,7 +17960,11 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.taarnby.dk/kultur-og-fritid/vandet-i-byen/svommehaller/kastrup-svommehal/faciliteter/",
+                "checkedAt": "2026-12-10T23:30:00Z"
+              }
             },
             "hotTub": {
               "available": null
@@ -17997,6 +18001,10 @@
             "holidayHours": {
               "url": "https://www.taarnby.dk/kultur-og-fritid/vandet-i-byen/svommehaller/kastrup-svommehal/lukkedage/",
               "checkedAt": "2026-12-08T00:20:58.078Z"
+            },
+            "visit": {
+              "url": "https://www.taarnby.dk/kultur-og-fritid/vandet-i-byen/svommehaller/kastrup-svommehal/",
+              "checkedAt": "2026-12-10T23:30:00Z"
             }
           },
           "visit": {
@@ -18012,11 +18020,27 @@
               {
                 "title": "Billetter",
                 "url": "https://www.taarnby.dk/kultur-og-fritid/vandet-i-byen/svommehaller/kastrup-svommehal/priser/"
+              },
+              {
+                "title": "Faciliteter i Kastrup Svømmehal",
+                "url": "https://www.taarnby.dk/kultur-og-fritid/vandet-i-byen/svommehaller/kastrup-svommehal/faciliteter/"
+              },
+              {
+                "title": "Regler i varmtvandsbassinet",
+                "url": "https://www.taarnby.dk/kultur-og-fritid/vandet-i-byen/svommehaller/kastrup-svommehal/varmtvandsbassin/"
+              },
+              {
+                "title": "Regler i svømmehallen",
+                "url": "https://www.taarnby.dk/kultur-og-fritid/vandet-i-byen/svommehaller/kastrup-svommehal/regler-i-svommehallen/"
               }
             ],
             "notes": [
-              "I den almindelige åbningstid lukker billetsalget 60 minutter før hallen og bassinerne 30 minutter før hallen.",
-              "Lørdag og søndag åbner vipperne klokken 9.00."
+              "I den almindelige åbningstid slutter billetsalget tirsdag og torsdag kl. 21.00, lørdag kl. 14.00 og søndag kl. 12.00. Bassinerne lukker 30 minutter efter billetsalget; sidste adgang med billet eller kort er ikke bekræftet.",
+              "Lørdag og søndag åbner vipperne klokken 9.00.",
+              "Kastrup har en sauna, et 25 m bassin med seks baner, et undervisningsbassin, et varmtvandsbassin og vipper.",
+              "Et besøg i varmtvandsbassinet må vare op til 30 minutter. Børn under 10 år skal være sammen med en voksen. For 10–18-årige kræves normalt også en søskende under 10 år. Børn og unge med handicap er undtaget fra alderskravet.",
+              "Billetter kan købes online eller i hallen. En online-enkeltbillet gælder i 90 dage og er ikke en reservation af en bestemt tid.",
+              "Børn under 7 år skal følges med en voksen. Børn, der bruger ble, skal have svømmeble og tætsiddende badebukser."
             ]
           },
           "closure": {
@@ -31904,6 +31928,10 @@
             "directory": {
               "url": "https://svomning.dk/haller/haller_info.php?id=282&tilf=111",
               "checkedAt": "2026-12-07T16:03:28.976Z"
+            },
+            "visit": {
+              "url": "https://www.taarnby.dk/kultur-og-fritid/vandet-i-byen/svommehaller/vestamager-svommehal/",
+              "checkedAt": "2026-12-10T23:30:00Z"
             }
           },
           "visit": {
@@ -31919,10 +31947,26 @@
               {
                 "title": "Billetter og driftsstatus",
                 "url": "https://www.taarnby.dk/kultur-og-fritid/vandet-i-byen/svommehaller/vestamager-svommehal/"
+              },
+              {
+                "title": "Kommunens lukkedage",
+                "url": "https://www.taarnby.dk/kultur-og-fritid/vandet-i-byen/svommehaller/vestamager-svommehal/lukkedage/"
+              },
+              {
+                "title": "Priser og billetter",
+                "url": "https://www.taarnby.dk/kultur-og-fritid/vandet-i-byen/svommehaller/vestamager-svommehal/priser/"
+              },
+              {
+                "title": "Regler i svømmehallen",
+                "url": "https://www.taarnby.dk/kultur-og-fritid/vandet-i-byen/svommehaller/vestamager-svommehal/regler-i-svommehallen/"
               }
             ],
             "notes": [
-              "Banebassinet bruges med forskellige banelængder. Se kommunens skema for tider, og køb billet senest én time før hallen lukker."
+              "Banebassinet bruges med forskellige banelængder. I den almindelige åbningstid slutter billetsalget kl. 20.00 på hverdage og kl. 15.00 i weekenden. Se bassinskemaet for badetider; sidste adgang med billet eller kort er ikke bekræftet.",
+              "Banebassinet har konfigurationer med 10 baner på 25 m eller fire baner på 50 m. De fysiske banetal er ikke altid til rådighed for offentlig svømning.",
+              "De store bassiner er ifølge kommunen foreløbigt nedsat til 26 °C. Der er også et morskabsbassin, et varmtvandsbassin, en klatrevæg, en rutsjebane, 1 og 3 m platforme og sauna.",
+              "Café Livredderen har særskilte åbningstider: hverdage kl. 08.00–11.00 og 16.00–19.00, weekend kl. 09.00–15.00.",
+              "Børn under 7 år skal følges med en voksen. Børn, der bruger ble, skal have svømmeble og tætsiddende badebukser."
             ]
           },
           "photos": [

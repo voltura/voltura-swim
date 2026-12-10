@@ -1,0 +1,100 @@
+{
+  "/kultur-og-fritid/vandet-i-byen/svommehaller/vestamager-svommehal/adgang-til-bassiner/": {
+    "Headline": "Offentlig adgang til bassiner",
+    "Breadcrumb": [
+      {
+        "Name": "Vestamager Svømmehal",
+        "Url": "/kultur-og-fritid/vandet-i-byen/svommehaller/vestamager-svommehal/"
+      },
+      {
+        "Name": "Adgang til bassiner",
+        "Url": "/kultur-og-fritid/vandet-i-byen/svommehaller/vestamager-svommehal/adgang-til-bassiner/"
+      }
+    ],
+    "MainContent": "<p>På bestemte tidspunkter er svømmehallens bassiner åbne for alle. Det følger ugedagene. Bliv klogere på, hvornår du må bruge de forskellige bassiner.</p>\n<p>I skoleferier kan der forekomme ændrede åbningstider for de enkelte bassiner.</p>\n<h3>25 meter bassin</h3>\n<ul>\n<li>Mandage: klokken 6.00-9.00 og 13.00-20.30</li>\n<li>Tirsdage: klokken 6.00-10 og 12-20.30</li>\n<li>Onsdage: klokken 6.00-9.00 og 13.30-20.30</li>\n<li>Torsdage: klokken 6.00-8.00 og 15.30-20.30</li>\n<li>Fredage: klokken 6.00-8.00 og 14.00-20.30</li>\n<li>Lørdage: klokken 8.00-15.30</li>\n<li>Søndage: klokken 8.00-15.30</li>\n</ul>\n<h3>50 meter bassin</h3>\n<ul>\n<li>Mandage: klokken 8.00-15.00, 1 bane er åben klokken 6.00-8.00</li>\n<li>Tirsdage: klokken 8.00-10.00 og 12.00-20.30, 1 bane er åben klokken 6.00-8.00</li>\n<li>Onsdage: klokken 6.00-15.00</li>\n<li>Torsdage: klokken 8.00-15.00, 1 bane er åben klokken 6.00-8.00</li>\n<li>Fredage: klokken 6.00-15.00, 1 bane er åben klokken 6.00-8.00</li>\n<li>Lørdage klokken 08.00-09.30</li>\n<li>Søndage klokken 08.00 - 09.30</li>\n</ul>\n<h3>Morskabsbassin</h3>\n<ul>\n<li>Mandage: klokken 6.00-20.30</li>\n<li>Tirsdage: klokken 6.00-20.30</li>\n<li>Onsdage: klokken 6.00-20.30</li>\n<li>Torsdage: klokken 6.00-08.00 og 09.00-20.30</li>\n<li>Fredage: klokken 6.00-20.30</li>\n<li>Lørdage: klokken 8.00-15.30</li>\n<li>Søndage: klokken 8.00-15.30</li>\n</ul>\n<h3>Varmtvandsbassin</h3>\n<ul>\n<li>Mandage: klokken 6.00-10.00, 12.00-14.00 og 16.00-20.30</li>\n<li>Tirsdage: klokken 6.00-18.00</li>\n<li>Onsdage: klokken 6.00-10.00, 12.00-14.00 og 16.00-20.30</li>\n<li>Torsdage: klokken 6.00-9.00 og 10.00-20.30</li>\n<li>Fredage: klokken 6.00-10.00, 12.10-14.00 og 16.00-20.30</li>\n<li>Lørdage: klokken 8.00-15.30</li>\n<li>Søndage: klokken 8.00-15.30</li>\n</ul>"
+  },
+  "/kultur-og-fritid/vandet-i-byen/svommehaller/vestamager-svommehal/": {
+    "Headline": "Vestamager Svømmehal",
+    "Breadcrumb": [
+      {
+        "Name": "Svømmehaller",
+        "Url": "/kultur-og-fritid/vandet-i-byen/svommehaller/"
+      },
+      {
+        "Name": "Vestamager Svømmehal",
+        "Url": "/kultur-og-fritid/vandet-i-byen/svommehaller/vestamager-svommehal/"
+      }
+    ],
+    "MainContent": "<p>Billetsalget stopper en time før lukketid.</p>",
+    "RightBlocks": [
+      {
+        "BlockHeadline": "Vestamager Svømmehal",
+        "BlockContactText": "<p>Ugandavej 91, 2770 Kastrup</p>\n<p>Telefon: <a href=\"tel:29648221\">29 64 82 21</a></p>\n<h4>Åbningstid</h4>\n<p>Mandag til fredag: klokken 6.00-21.00</p>\n<p>Lørdag til søndag: klokken 8.00-16.00</p>\n<h4>OBS!</h4>\n<p>Vær opmærksom på lukkedage.</p>",
+        "Alias": "BlockContact"
+      }
+    ]
+  },
+  "/kultur-og-fritid/vandet-i-byen/svommehaller/vestamager-svommehal/lukkedage/": {
+    "Headline": "Lukkedage i 2026",
+    "Breadcrumb": [
+      {
+        "Name": "Vestamager Svømmehal",
+        "Url": "/kultur-og-fritid/vandet-i-byen/svommehaller/vestamager-svommehal/"
+      },
+      {
+        "Name": "Lukkedage",
+        "Url": "/kultur-og-fritid/vandet-i-byen/svommehaller/vestamager-svommehal/lukkedage/"
+      }
+    ],
+    "MainContent": "<p>Svømmehallen er lukket på helligdage og i sommerferien uge 27.</p><h3>December</h3><p>24. december: Juleaftensdag<br>25. december: 1. juledag<br>26. december: 2. juledag<br>31. december: Nytårsaftensdag</p><h3>Januar 2027</h3><p>1. januar: Nytårsdag</p>"
+  },
+  "/kultur-og-fritid/vandet-i-byen/svommehaller/kastrup-svommehal/": {
+    "Headline": "Kastrup Svømmehal",
+    "Breadcrumb": [
+      {
+        "Name": "Svømmehaller",
+        "Url": "/kultur-og-fritid/vandet-i-byen/svommehaller/"
+      },
+      {
+        "Name": "Kastrup Svømmehal",
+        "Url": "/kultur-og-fritid/vandet-i-byen/svommehaller/kastrup-svommehal/"
+      }
+    ],
+    "MainContent": "<p>På grund af stævneaktivitet holder svømmehallen lukket:</p><p>Fredag den 11.12.2026<br>Lørdag den 12.12.2026<br>Søndag den 13.12.2026</p>",
+    "RightBlocks": [
+      {
+        "Alias": "BlockContact",
+        "BlockHeadline": "Kastrup Svømmehal",
+        "BlockContactText": "<p>Røllikevej 4, 2770 Kastrup</p>\n<p>Telefon: <a href=\"tel:32515135\" title=\"Ring til Kastrup Svømmehal\">32 51 51 35</a></p>\n<h4>Åbningstider alle bassiner</h4>\n<p>Tirsdag: klokken 18.00-22.00</p>\n<p>Torsdag: klokken 19.00-22.00</p>\n<p>Lørdag: klokken 8.00-15.00</p>\n<p>Søndag: klokken 8.00-13.00</p>\n<p>Bassinerne lukker en halv time før lukketid.</p>\n<p>Lørdag og søndag åbner vipperne klokken 9.00.</p>\n<h4>Åbningstider for morgensvømning i 25m bassin</h4>\n<p>Tirsdag: klokken 6.00-8.00</p>\n<p>Torsdag: klokken 6.00-8.00</p>\n<h4>Åbningstid i varmtvandsbassinet for småbørnsfamilier</h4>\n<p>Onsdag: klokken 9.00-12.00</p>\n<p>Fredag: klokken 14.00-17.00</p>\n<h4>Åbningstid i varmtvandsbassinet for pensionister og ældre</h4>\n<p>Mandag: klokken 9.00-12.00</p>\n<p>Torsdag: klokken 9.00-12.00</p>"
+      }
+    ]
+  },
+  "/kultur-og-fritid/vandet-i-byen/svommehaller/kastrup-svommehal/lukkedage/": {
+    "Headline": "Lukkedage i 2026",
+    "Breadcrumb": [
+      {
+        "Name": "Kastrup Svømmehal",
+        "Url": "/kultur-og-fritid/vandet-i-byen/svommehaller/kastrup-svommehal/"
+      },
+      {
+        "Name": "Lukkedage",
+        "Url": "/kultur-og-fritid/vandet-i-byen/svommehaller/kastrup-svommehal/lukkedage/"
+      }
+    ],
+    "MainContent": "<p>Svømmehallen er lukket på helligdage og i sommerferien (uge 30, 31 og 32).</p><h3>December</h3><p>24. december: Juleaftensdag<br>25. december: 1. juledag<br>26. december: 2. juledag<br>31. december: Nytårsaftensdag</p><h3>Januar 2027</h3><p>1. januar: Nytårsdag</p>"
+  },
+  "/kultur-og-fritid/vandet-i-byen/svommehaller/kastrup-svommehal/priser/": {
+    "Headline": "Priser",
+    "Breadcrumb": [
+      {
+        "Name": "Kastrup Svømmehal",
+        "Url": "/kultur-og-fritid/vandet-i-byen/svommehaller/kastrup-svommehal/"
+      },
+      {
+        "Name": "Priser",
+        "Url": "/kultur-og-fritid/vandet-i-byen/svommehaller/kastrup-svommehal/priser/"
+      }
+    ],
+    "MainContent": "<p>Du kan købe billet online eller i svømmehallen. Køb din billet senest 1 time før lukketid.</p>"
+  }
+}

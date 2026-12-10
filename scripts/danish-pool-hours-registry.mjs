@@ -94,7 +94,10 @@ import { slotsoebadetPool } from "./slotsoebadet-pool-hours.mjs";
 
 import { parseRoskildePublicHours, roskildeId, roskildeUrl } from "./roskilde-pool-hours.mjs";
 
+import { taarnbyPools } from "./taarnby-pool-hours.mjs";
+
 export const danishPools = [
+  ...taarnbyPools,
   { id: roskildeId, url: roskildeUrl, parse: parseRoskildePublicHours },
   slotsoebadetPool,
   { id: naestvedId, url: naestvedUrl, parse: parseNaestvedPool, extra: fetchNaestvedRules },

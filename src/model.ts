@@ -8,6 +8,8 @@ export type Interval = {
   start: number;
   end: number;
   restricted?: boolean;
+  /** Restricted ordinary water time after walk-up ticket sales stop; not a universal entry cutoff. */
+  ticketSalesClosed?: true;
   note?: string;
 };
 export type Hours = {
