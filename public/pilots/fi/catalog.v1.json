@@ -6701,9 +6701,193 @@
           ],
           "spaSource": "https://www.holidayclubresorts.com/fi/loma-asunnot/salla/kylpyla/",
           "spaName": "Holiday Club Salla",
-          "hours": [],
+          "hours": [
+            {
+              "label": "Kassan aukiolo",
+              "kind": "entry",
+              "source": {
+                "url": "https://www.holidayclubresorts.com/fi/loma-asunnot/salla/kylpyla/",
+                "checkedAt": "2026-12-10T21:32:29.311Z"
+              },
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-10",
+              "notes": [],
+              "week": [
+                [
+                  {
+                    "start": 840,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 840,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 840,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 840,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 840,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 840,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 840,
+                    "end": 1140
+                  }
+                ]
+              ]
+            },
+            {
+              "label": "Kylpylän altaat",
+              "kind": "swim",
+              "source": {
+                "url": "https://www.holidayclubresorts.com/fi/loma-asunnot/salla/kylpyla/",
+                "checkedAt": "2026-12-10T21:32:29.311Z"
+              },
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-10",
+              "notes": [],
+              "week": [
+                [
+                  {
+                    "start": 840,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 840,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 840,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 840,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 840,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 840,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 840,
+                    "end": 1170
+                  }
+                ]
+              ]
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "swim",
+              "unconfirmed": true
+            }
+          ],
           "notices": [],
           "pools": [],
           "amenities": {
@@ -6729,15 +6913,21 @@
           "sources": {
             "hours": {
               "url": "https://www.holidayclubresorts.com/fi/loma-asunnot/salla/kylpyla/",
-              "checkedAt": ""
+              "checkedAt": "2026-12-10T21:32:29.311Z"
             },
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/508103",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "visit": {
+              "url": "https://www.holidayclubresorts.com/fi/loma-asunnot/salla/kylpyla/",
+              "checkedAt": "2026-12-10T21:32:29.311Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Päivälippuja voi ostaa vastaanotosta tai ennakkoon."
+            ],
             "links": [
               {
                 "title": "Aukiolo ja sisäänpääsy",
@@ -12073,9 +12263,574 @@
           ],
           "spaSource": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/katinkulta/",
           "spaName": "Katinkullan kylpylä",
-          "hours": [],
+          "hours": [
+            {
+              "label": "Kassan aukiolo",
+              "kind": "entry",
+              "source": {
+                "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/katinkulta/kylpyla-ja-hoidot/",
+                "checkedAt": "2026-12-10T21:32:29.526Z"
+              },
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-10",
+              "notes": [],
+              "week": [
+                [
+                  {
+                    "start": 660,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1140
+                  }
+                ]
+              ]
+            },
+            {
+              "label": "Kylpylän altaat",
+              "kind": "swim",
+              "source": {
+                "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/katinkulta/kylpyla-ja-hoidot/",
+                "checkedAt": "2026-12-10T21:32:29.526Z"
+              },
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-10",
+              "notes": [],
+              "week": [
+                [
+                  {
+                    "start": 660,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1170
+                  }
+                ]
+              ],
+              "poolKind": "leisure"
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-20",
+              "to": "2026-12-20",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2026-12-21",
+              "to": "2026-12-21",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2026-12-22",
+              "to": "2026-12-22",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-02",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-01-03",
+              "to": "2027-01-03",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-01-04",
+              "to": "2027-01-04",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-01-05",
+              "to": "2027-01-05",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-01-07",
+              "to": "2027-01-07",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-01-08",
+              "to": "2027-01-08",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-01-09",
+              "to": "2027-01-09",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2026-12-20",
+              "to": "2026-12-20",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2026-12-21",
+              "to": "2026-12-21",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2026-12-22",
+              "to": "2026-12-22",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-02",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-01-03",
+              "to": "2027-01-03",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-01-04",
+              "to": "2027-01-04",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-01-05",
+              "to": "2027-01-05",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-01-07",
+              "to": "2027-01-07",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-01-08",
+              "to": "2027-01-08",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-01-09",
+              "to": "2027-01-09",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1230
+                }
+              ]
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -12087,6 +12842,10 @@
                 "url": "https://api.lipas.fi/v1/sports-places/505746",
                 "checkedAt": "2026-12-07T17:43:22.149Z"
               }
+            },
+            {
+              "name": "Roomalainen allas",
+              "kind": "leisure"
             }
           ],
           "amenities": {
@@ -12111,16 +12870,28 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/katinkulta/",
-              "checkedAt": ""
+              "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/katinkulta/kylpyla-ja-hoidot/",
+              "checkedAt": "2026-12-10T21:32:29.526Z"
             },
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505746",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "visit": {
+              "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/katinkulta/kylpyla-ja-hoidot/",
+              "checkedAt": "2026-12-10T21:32:29.526Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/katinkulta/kylpyla-ja-hoidot/",
+              "checkedAt": "2026-12-10T21:32:29.526Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Jouluaaton 2026 aukioloajat poikkeavat toisistaan kylpylän sivulla ja jouluohjelmassa. Tarkista sisäänpääsy ennen lähtöä.",
+              "Ulkoallas, lastenallas, paljut, lampi ja savusaunat on ilmoitettu suljetuiksi toistaiseksi. Sisäaltaat ovat käytössä.",
+              "Kuntouintialtaan ratavuorot voivat poiketa kylpylän yleisistä aukioloajoista."
+            ],
             "links": [
               {
                 "title": "Aukiolo ja sisäänpääsy",
@@ -12133,6 +12904,14 @@
               {
                 "title": "CC BY 4.0",
                 "url": "https://creativecommons.org/licenses/by/4.0/"
+              },
+              {
+                "title": "Kylpylän aukiolo ja remontti",
+                "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/katinkulta/kylpyla-ja-hoidot/"
+              },
+              {
+                "title": "Holiday Clubin jouluohjelma",
+                "url": "https://www.holidayclubresorts.com/joulu"
               }
             ]
           },
@@ -18731,9 +19510,203 @@
           ],
           "spaSource": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/kuusamon-tropiikki/kylpyla-ja-hoidot/",
           "spaName": "Kuusamon Tropiikin kylpylä",
-          "hours": [],
+          "hours": [
+            {
+              "label": "Kassan aukiolo",
+              "kind": "entry",
+              "source": {
+                "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/kuusamon-tropiikki/kylpyla-ja-hoidot/",
+                "checkedAt": "2026-12-10T21:32:29.683Z"
+              },
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-10",
+              "notes": [],
+              "week": [
+                [
+                  {
+                    "start": 720,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1140
+                  }
+                ]
+              ]
+            },
+            {
+              "label": "Kylpylän altaat",
+              "kind": "swim",
+              "source": {
+                "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/kuusamon-tropiikki/kylpyla-ja-hoidot/",
+                "checkedAt": "2026-12-10T21:32:29.683Z"
+              },
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-10",
+              "notes": [],
+              "week": [
+                [
+                  {
+                    "start": 720,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1170
+                  }
+                ]
+              ]
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 840
+                }
+              ]
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 870
+                }
+              ]
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "swim",
+              "unconfirmed": true
+            }
+          ],
           "notices": [],
           "pools": [],
           "amenities": {
@@ -18759,15 +19732,21 @@
           "sources": {
             "hours": {
               "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/kuusamon-tropiikki/kylpyla-ja-hoidot/",
-              "checkedAt": ""
+              "checkedAt": "2026-12-10T21:32:29.683Z"
             },
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/506135",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "visit": {
+              "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/kuusamon-tropiikki/kylpyla-ja-hoidot/",
+              "checkedAt": "2026-12-10T21:32:29.683Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Saunat sulkeutuvat 15 minuuttia ennen kylpylän sulkemista."
+            ],
             "links": [
               {
                 "title": "Aukiolo ja sisäänpääsy",
