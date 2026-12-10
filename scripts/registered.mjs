@@ -16115,6 +16115,9 @@ function parseFilipstadSwim($, venue, source, today) {
     ?.match(/(\d+) minuter innan badet stänger/iu)?.[1]);
   if (!Number.isFinite(cutoff)) throw new Error("Missing Spångbergshallen pool cutoff");
   const patterns = [/^Allmänt bad/iu, /^Morgonsim|^Allmänt bad/iu, /^Rehab/iu, /^Knattebad/iu, /^Vuxenbad|^Pensionärsbad/iu];
+  const restriction = (index, label) => index === 2 ? { restricted: true, note: "Avsatt tid för rehabträning i multibassängen" }
+    : index === 3 ? { restricted: true, note: "Leklandet: barn 0–5 år med medföljande vuxen" }
+    : index === 4 ? { restricted: true, note: label.split(",")[0] } : {};
   const week = venue.groups.map(() => weekdays.map(() => []));
   const days = new Set();
   let weekday = -1;
@@ -16134,8 +16137,7 @@ function parseFilipstadSwim($, venue, source, today) {
     const windows = clockRanges(fullClock(time)) ?? [];
     for (const [index, pattern] of patterns.entries()) {
       if (!pattern.test(label)) continue;
-      const restriction = index === 4 ? { restricted: true, note: label.split(",")[0] } : {};
-      week[index][weekday].push(...windows.map(window => ({ ...window, ...restriction })));
+      week[index][weekday].push(...windows.map(window => ({ ...window, ...restriction(index, label) })));
     }
   }
   if (days.size !== 7 || !week[0].some(day => day.length)) throw new Error("Incomplete Spångbergshallen public schedule");
@@ -16146,6 +16148,8 @@ function parseFilipstadSwim($, venue, source, today) {
   }
   const hours = venue.groups.map((group, index) => makeGroup(group, week[index], source));
   const exceptions = [];
+  const holidayFrom = "2026-12-21", holidayTo = "2027-01-10";
+  const inHoliday = date => date >= holidayFrom && date <= holidayTo;
   let year;
   for (const node of rows) {
     const text = lines($, node)[0] ?? "";
@@ -16155,7 +16159,7 @@ function parseFilipstadSwim($, venue, source, today) {
     }
     if (!year || node.name !== "p") continue;
     const date = /^\d{1,2}\/\d{1,2}/u.test(text) && dateOf(text, today, year);
-    if (!date) continue;
+    if (!date || inHoliday(date)) continue;
     const closes = text.match(/stänger\s*(\d{1,2})[.:](\d{2})/iu);
     const opens = text.match(/öppnar\s*(\d{1,2})[.:](\d{2})/iu);
     if (!/\bstängt\b/iu.test(text) && !closes && !opens) continue;
@@ -16168,45 +16172,46 @@ function parseFilipstadSwim($, venue, source, today) {
       addOverride(exceptions, group, date, intervals);
     }
   }
-  const christmasTitle = heading($, "^Öppettider jul och nyår 20\\d{2}/20\\d{2}$");
-  if (christmasTitle.length) {
-    const christmasYears = normal(christmasTitle.text()).match(/20\d{2}\/20\d{2}/u)?.[0].split("/").map(Number);
-    const table = christmasTitle.nextAll("table").first();
-    const typePatterns = [/^Allmänt bad/iu, /^Motionssim/iu, /^Rehab/iu, /^Knattebad/iu, /^Vuxenbad|^Pensionärsbad/iu];
+  // The municipality explicitly says to use its dated holiday table rather
+  // than the ordinary timetable. Do not recover missing slots from weekdays.
+  const table = $("main table").filter((_, node) => normal($(node).children("caption").text()) === "Öppettider jul och nyår 2026/2027");
+  const records = new Map();
+  const typePatterns = [/^Allmänt bad/iu, /^Motionssim|^Allmänt bad/iu, /^Rehab/iu, /^Knattebad/iu, /^Vuxenbad|^Pensionärsbad/iu];
+  if (table.length === 1 && /Typ av bad/iu.test($(table.find("tr").first()).text())) {
     for (const row of table.find("tr").toArray()) {
       const cells = $(row).children("th,td");
       const label = normal(cells.eq(0).text());
-      const dateMatch = label.match(/^(\p{L}+)\s+(\d{1,2})\/(\d{1,2})/u);
+      const dateMatch = label.match(/^(\p{L}+)\s+(\d{1,2})\/(\d{1,2})\b/u);
       if (!dateMatch) continue;
-      const [, , day, month] = dateMatch;
-      const date = dateOf(`${day}/${month}`, today, christmasYears ? christmasYears[month === "12" ? 0 : 1] : undefined);
-      if (!date || date < today) continue;
-      const time = lines($, cells.eq(1)).join(" ");
-      if (/^\s*stängt\s*$/iu.test(time)) {
-        for (const group of hours) addOverride(exceptions, group, date, []);
+      const [, dayName, day, month] = dateMatch;
+      const date = dateOf(day + "/" + month, today, Number(month) === 12 ? 2026 : 2027);
+      if (!date || !inHoliday(date)) continue;
+      if (records.has(date) || weekdays.indexOf(dayName.toLowerCase()) !== (new Date(date + "T12:00:00Z").getUTCDay() + 6) % 7) {
+        records.set(date, null);
         continue;
       }
-      const slots = lines($, cells.eq(1)).map((line, lineIndex) => ({
-        interval: clockRanges(fullClock(line))?.[0],
-        type: lines($, cells.eq(2))[lineIndex] ?? "",
-      })).filter(slot => slot.interval);
-      const weekday = (new Date(date + "T12:00:00Z").getUTCDay() + 6) % 7;
-      // The weekly windows already end at (published close − cutoff), so the
-      // cap is the week's max end as-is — subtracting the cutoff again would
-      // close the pool an hour early. On weekdays with no ordinary hours
-      // (e.g. Sundays, normally Uthyrning only) there is no cap: the
-      // Christmas row's own times stand.
-      const ends = week.flatMap(group => group[weekday].map(window => window.end));
-      const poolEnd = ends.length ? Math.max(...ends) : Infinity;
-      for (const [index, pattern] of typePatterns.entries()) {
-        const intervals = slots.filter(slot => pattern.test(slot.type)).map(slot => slot.interval);
-        if (!intervals.length) continue;
-        const capped = intervals.map(window => ({ ...window, end: Math.min(window.end, poolEnd) }))
-          .filter(window => window.start < window.end);
-        const restriction = index === 4
-          ? { restricted: true, note: slots.find(slot => pattern.test(slot.type))?.type.split(",")[0] } : {};
-        addOverride(exceptions, hours[index], date, capped.map(window => ({ ...window, ...restriction })));
+      const times = lines($, cells.eq(1)), labels = lines($, cells.eq(2));
+      if (times.length === 1 && /^stängt$/iu.test(times[0]) && !labels.length) {
+        records.set(date, hours.map(() => []));
+        continue;
       }
+      const slots = times.map((time, index) => ({ intervals: clockRanges(fullClock(time)), type: labels[index] }));
+      if (!times.length || times.length !== labels.length || slots.some(slot =>
+        slot.intervals?.length !== 1 || !typePatterns.some(pattern => pattern.test(slot.type)))) {
+        records.set(date, null);
+        continue;
+      }
+      const poolEnd = Math.max(...slots.map(slot => slot.intervals[0].end)) - cutoff;
+      records.set(date, typePatterns.map((pattern, index) => slots.filter(slot => pattern.test(slot.type))
+        .flatMap(slot => slot.intervals.map(window => ({ ...window, end: Math.min(window.end, poolEnd), ...restriction(index, slot.type) })))
+        .filter(window => window.start < window.end)));
+    }
+  }
+  for (let date = holidayFrom; date <= holidayTo; date = addDays(date, 1)) {
+    const confirmed = records.get(date);
+    for (const [index, group] of hours.entries()) {
+      if (confirmed) addOverride(exceptions, group, date, confirmed[index]);
+      else exceptions.push({ from: date, to: date, label: group.label, kind: group.kind, unconfirmed: true });
     }
   }
   return { hours, exceptions };

@@ -364,10 +364,13 @@ test("Pontusbadet reads tables headed by paragraphs, not captions", () => {
 });
 
 test("Spångbergshallen ignores the italic Avvikande note and parses the Christmas table", () => {
-  const html = `<main><h3>Öppettider jul och nyår 2026/2027</h3>
-    <table><tr><th>Dag</th><th>Öppettid</th><th>Typ av bad</th></tr>
+  const html = `<main><table><caption><strong>Öppettider jul och nyår 2026/2027</strong></caption><tr><th>Dag</th><th>Öppettid</th><th>Typ av bad</th></tr>
     <tr><td>Måndag 21/12</td><td>Stängt</td><td></td></tr>
     <tr><td>Tisdag 22/12</td><td>10-20<br>12-14</td><td>Allmänt bad<br>Rehab</td></tr>
+    <tr><td>Onsdag 23/12</td><td>10-16</td><td>Allmänt bad</td></tr>
+    <tr><td>Torsdag 24/12 Julafton</td><td>Stängt</td><td></td></tr>
+    <tr><td>Lördag 26/12 Annandag jul</td><td>10-16</td><td>Allmänt bad</td></tr>
+    <tr><td>Söndag 3/1</td><td>10-14</td><td>Allmänt bad</td></tr>
     <tr><td>Söndag 27/12</td><td>10-14</td><td>Allmänt bad</td></tr>
     <tr><td>Torsdag 7/1</td><td>6-20</td><td>Vuxenbad 18+</td></tr></table>
     <ul><li>Uppstigning ur bassängerna 30 minuter innan badet stänger.</li></ul>
@@ -383,11 +386,26 @@ test("Spångbergshallen ignores the italic Avvikande note and parses the Christm
     <p><strong>24/12</strong> Stängt</p><p><strong>25/12</strong> Stängt</p><p><strong>28/12</strong> Stängt</p><p><strong>31/12</strong> Stängt</p></main>`;
   const section = parse("spangbergshallen-bad", html);
   assert.equal(opens(section), "opens");
-  const [all, _motion, rehab, _knatte, adult] = section.hours;
+  const [all, motion, rehab, knatte, adult] = section.hours;
   assert.deepEqual(hoursFor(section, all, "2026-12-22"), [{ start: 600, end: 1170 }]);
-  assert.deepEqual(hoursFor(section, rehab, "2026-12-22"), [{ start: 720, end: 840 }]);
+  assert.deepEqual(hoursFor(section, rehab, "2026-12-22"), [{ start: 720, end: 840, restricted: true, note: "Avsatt tid för rehabträning i multibassängen" }]);
   assert.deepEqual(hoursFor(section, all, "2026-12-24"), []);
-  assert.deepEqual(hoursFor(section, all, "2026-12-27"), [{ start: 600, end: 840 }]);
+  for (const date of ["2026-12-23", "2026-12-26", "2026-12-27", "2027-01-03"]) {
+    const end = date < "2026-12-27" ? 930 : 810;
+    assert.deepEqual(hoursFor(section, all, date), [{ start: 600, end }]);
+    assert.deepEqual(hoursFor(section, motion, date), [{ start: 600, end }]);
+    assert.deepEqual(hoursFor(section, knatte, date), []);
+  }
+  assert.equal(hoursFor(section, all, "2026-12-29"), null);
+  assert.equal(hoursFor(section, motion, "2026-12-29"), null);
+  assert.equal(knatte.poolName, "Leklandet");
+  assert.equal(rehab.poolName, "Multibassängen");
+  assert.ok(knatte.week.flat().every(slot => slot.restricted));
+  assert.equal(plannedSwimWindows(section, rehab, now, { date: "2026-12-22", minute: 750, duration: 20 }).length, 0);
+  const incomplete = parse("spangbergshallen-bad", html.replace("Allmänt bad<br>Rehab", "Allmänt bad"));
+  assert.equal(hoursFor(incomplete, incomplete.hours[0], "2026-12-22"), null);
+  const duplicated = parse("spangbergshallen-bad", html.replace("</table>", "<tr><td>Onsdag 23/12</td><td>10-16</td><td>Allmänt bad</td></tr></table>"));
+  assert.equal(hoursFor(duplicated, duplicated.hours[0], "2026-12-23"), null);
   assert.deepEqual(hoursFor(section, adult, "2027-01-07"), [{ start: 360, end: 1170, restricted: true, note: "Vuxenbad 18+" }]);
 });
 

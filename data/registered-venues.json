@@ -599,9 +599,9 @@
     "amenities": ["sauna", "hotTub", "classes"],
     "groups": [
       { "label": "Allmänt bad", "kind": "swim", "poolKind": "leisure" },
-      { "label": "Motionssim", "kind": "swim", "poolKind": "lap", "poolLength": 25 },
-      { "label": "Rehab", "kind": "swim", "poolKind": "teaching" },
-      { "label": "Knattebad (0–5 år med vuxen)", "kind": "swim", "poolKind": "leisure" },
+      { "label": "Motionssim", "kind": "swim", "poolKind": "lap", "poolLength": 25, "poolName": "25-metersbassängen" },
+      { "label": "Rehab", "kind": "swim", "poolKind": "teaching", "poolName": "Multibassängen" },
+      { "label": "Knattebad (0–5 år med vuxen)", "kind": "swim", "poolKind": "leisure", "poolName": "Leklandet" },
       { "label": "Vuxenbad och pensionärsbad", "kind": "swim" }
     ],
     "pools": [
