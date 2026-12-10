@@ -17353,7 +17353,18 @@
               }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.urheiluhallit.fi/hallit/kontula/",
+                "checkedAt": "2026-12-10T23:10:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.urheiluhallit.fi/asiakasinfo/esteettomyys/",
+                "checkedAt": "2026-12-10T23:10:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -17366,10 +17377,23 @@
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505856",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.urheiluhallit.fi/hallit/kontula/",
+              "checkedAt": "2026-12-10T23:10:00.000Z"
+            },
+            "visit": {
+              "url": "https://www.urheiluhallit.fi/hallit/kontula/",
+              "checkedAt": "2026-12-10T23:10:00.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "25 m pääaltaan ja lasten-/opetusaltaan lisäksi hallissa on kylmävesiallas (7–9 °C) ja vesihieronta-allas. Kesäinen auringonottoalue ei ole ulkoallas.",
+              "Allashissi on suuressa altaassa. Sisääntulokerroksen puku-, pesu- ja saunatiloista pääsee allasalueelle esteettömällä hissillä. Suihkupyörätuoleja, pyörätuoleja ja rollaattoreita on lainattavissa.",
+              "Hallissa on tavalliset saunat sekä ryhmäliikuntaa. Isossa altaassa on neljä fyysistä rataa; ratavaraustilanne kannattaa tarkistaa erikseen.",
+              "Uinnin kertalipun voi ostaa asiakaspalvelusta ilman rekisteröitymistä. Verkkokaupasta ostamiseen tarvitaan asiakastili."
+            ],
             "links": [
               {
                 "title": "Aukiolo ja sisäänpääsy",
@@ -17386,6 +17410,14 @@
               {
                 "url": "https://www.urheiluhallit.fi/aukioloajat/kontula/",
                 "title": "Aukioloajat ja poikkeukset"
+              },
+              {
+                "title": "Esteettömyystiedot hallikohtaisesti",
+                "url": "https://www.urheiluhallit.fi/asiakasinfo/esteettomyys/"
+              },
+              {
+                "title": "Uinnin kertakäynti ja rekisteröityminen",
+                "url": "https://www.urheiluhallit.fi/asiakasinfo/uinti-ja-vesiliikunta-asiakasinfo/"
               }
             ]
           },
@@ -17431,7 +17463,8 @@
               "caption": "Liten bassäng",
               "cover": false
             }
-          ]
+          ],
+          "poolCount": 4
         }
       ]
     },
@@ -27447,11 +27480,21 @@
             },
             "poolMeasurements": {
               "url": "https://www.urheiluhallit.fi/hallit/makelanrinne/",
-              "checkedAt": "2026-12-07T18:34:10.479Z"
+              "checkedAt": "2026-12-10T23:10:00.000Z"
+            },
+            "visit": {
+              "url": "https://www.urheiluhallit.fi/hallit/makelanrinne/",
+              "checkedAt": "2026-12-10T23:10:00.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "50 m ja 25 m radat kuuluvat samaan pääaltaaseen; ne eivät ole kaksi erillistä allasta. Erillisessä hyppy- ja vesijuoksualtaassa on 10 m hyppytorni.",
+              "Terapia-altaassa on allashissi ja loivat kaiteelliset portaat. Eri kerroksiin on hissiyhteys. Hallissa on esteettömiä puku- ja WC-tiloja sekä suihkupyörätuoleja.",
+              "Hallissa on tavalliset, kuumat ja höyrysaunat. Kolmannen kerroksen erillinen tilaussauna ja sen lounge ovat yksityisvarauksella (enintään 20 henkilöä, vähintään 2 tuntia).",
+              "Uinnin kertalipun voi ostaa asiakaspalvelusta ilman rekisteröitymistä. Verkkokaupasta ostamiseen tarvitaan asiakastili.",
+              "Yleisön hyppytorni avataan tasatunnein: arkisin 3–5 m tasot 15 minuutiksi, lauantaina klo 13:n ja sunnuntaina klo 12:n jälkeen 3–10 m tasot 20 minuutiksi. Halli voi poiketa ajoista ilman ennakkoilmoitusta."
+            ],
             "links": [
               {
                 "title": "Aukiolo ja sisäänpääsy",
@@ -27467,7 +27510,19 @@
               },
               {
                 "url": "https://www.urheiluhallit.fi/aukioloajat/makelanrinne/",
-                "title": "Aukioloajat ja poikkeukset"
+                "title": "Aukioloajat, poikkeukset ja hyppytorni"
+              },
+              {
+                "title": "Esteettömyystiedot hallikohtaisesti",
+                "url": "https://www.urheiluhallit.fi/asiakasinfo/esteettomyys/"
+              },
+              {
+                "title": "Uinnin kertakäynti ja rekisteröityminen",
+                "url": "https://www.urheiluhallit.fi/asiakasinfo/uinti-ja-vesiliikunta-asiakasinfo/"
+              },
+              {
+                "title": "Yksityisesti varattava sauna",
+                "url": "https://www.urheiluhallit.fi/palvelut/vuokrattavat-tilat/tilaussaunat/makelanrinne/"
               }
             ]
           },
@@ -27542,7 +27597,8 @@
               "caption": "Bastu för privat bokning",
               "cover": false
             }
-          ]
+          ],
+          "poolCount": 6
         }
       ]
     },
@@ -27755,10 +27811,23 @@
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/513918",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.urheiluhallit.fi/hallit/malmi/",
+              "checkedAt": "2026-12-10T23:10:00.000Z"
+            },
+            "visit": {
+              "url": "https://www.urheiluhallit.fi/hallit/malmi/",
+              "checkedAt": "2026-12-10T23:10:00.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "25 m pääaltaan lisäksi hallissa on lastenallas ja kahluuallas (31 °C, syvyydet 40–75 cm ja 22 cm), erillinen opetusallas (31 °C), vesihieronta-/virkistysallas (31 °C) ja kylmävesiallas (6–8 °C).",
+              "Allasalueella on allashissi ja loivat kaiteelliset portaat. Portaat eivät ole käytössä ohjattujen vesituntien aikana. Esteettömän pukuhuoneen avaimen saa asiakaspalvelusta.",
+              "Hallissa on tavalliset saunat, höyrysaunat ja Kahvila Pelinainen.",
+              "Uinnin kertalipun voi ostaa asiakaspalvelusta ilman rekisteröitymistä. Verkkokaupasta ostamiseen tarvitaan asiakastili."
+            ],
             "links": [
               {
                 "title": "Aukiolo ja sisäänpääsy",
@@ -27775,6 +27844,14 @@
               {
                 "url": "https://www.urheiluhallit.fi/aukioloajat/malmi/",
                 "title": "Aukioloajat ja poikkeukset"
+              },
+              {
+                "title": "Esteettömyystiedot hallikohtaisesti",
+                "url": "https://www.urheiluhallit.fi/asiakasinfo/esteettomyys/"
+              },
+              {
+                "title": "Uinnin kertakäynti ja rekisteröityminen",
+                "url": "https://www.urheiluhallit.fi/asiakasinfo/uinti-ja-vesiliikunta-asiakasinfo/"
               }
             ]
           },
@@ -27814,7 +27891,8 @@
               "caption": "Liten bassäng",
               "cover": false
             }
-          ]
+          ],
+          "poolCount": 6
         }
       ]
     },
@@ -45714,6 +45792,11 @@
               "temperatureSource": {
                 "url": "https://api.lipas.fi/v1/sports-places/505987",
                 "checkedAt": "2026-12-07T17:43:22.149Z"
+              },
+              "lanes": 3,
+              "lanesSource": {
+                "url": "https://www.urheiluhallit.fi/hallit/toolo/",
+                "checkedAt": "2026-12-10T23:10:00.000Z"
               }
             },
             {
@@ -45763,7 +45846,25 @@
               }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.urheiluhallit.fi/hallit/toolo/",
+                "checkedAt": "2026-12-10T23:10:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.urheiluhallit.fi/asiakasinfo/esteettomyys/",
+                "checkedAt": "2026-12-10T23:10:00.000Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.urheiluhallit.fi/hallit/toolo/",
+                "checkedAt": "2026-12-10T23:10:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -45776,10 +45877,23 @@
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505987",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.urheiluhallit.fi/hallit/toolo/",
+              "checkedAt": "2026-12-10T23:10:00.000Z"
+            },
+            "visit": {
+              "url": "https://www.urheiluhallit.fi/hallit/toolo/",
+              "checkedAt": "2026-12-10T23:10:00.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "25 m pääaltaassa (28 °C) on kolme fyysistä uimarataa ja erillinen leveä vesijuoksurata. Hallissa on erilliset vesiliikunta-, hieronta-/virkistys-, lasten-/opetus- ja kahluualtaat (30 °C) sekä kylmävesiallas (6–8 °C).",
+              "Allasalueella on kaksi allashissiä ja loivat kaiteelliset portaat. Hallissa on erillisiä esteettömiä pukuhuoneita ja lainattavia apuvälineitä.",
+              "Hallissa on tavalliset, kuumat ja höyrysaunat sekä vesiliikuntatunteja. Lounaskahvila Welldone toimii hallissa.",
+              "Uinnin kertalipun voi ostaa asiakaspalvelusta ilman rekisteröitymistä. Verkkokaupasta ostamiseen tarvitaan asiakastili."
+            ],
             "links": [
               {
                 "title": "Aukiolo ja sisäänpääsy",
@@ -45796,6 +45910,14 @@
               {
                 "url": "https://www.urheiluhallit.fi/aukioloajat/toolo/",
                 "title": "Aukioloajat ja poikkeukset"
+              },
+              {
+                "title": "Esteettömyystiedot hallikohtaisesti",
+                "url": "https://www.urheiluhallit.fi/asiakasinfo/esteettomyys/"
+              },
+              {
+                "title": "Uinnin kertakäynti ja rekisteröityminen",
+                "url": "https://www.urheiluhallit.fi/asiakasinfo/uinti-ja-vesiliikunta-asiakasinfo/"
               }
             ]
           },
@@ -45891,7 +46013,8 @@
               "caption": "Relaxavdelning",
               "cover": false
             }
-          ]
+          ],
+          "poolCount": 6
         }
       ]
     },
@@ -47621,10 +47744,13 @@
             {
               "name": "Allas 2",
               "length": 12,
-              "temperature": 28,
+              "temperature": [
+                30,
+                30
+              ],
               "temperatureSource": {
-                "url": "https://api.lipas.fi/v1/sports-places/505803",
-                "checkedAt": "2026-12-07T17:43:22.149Z"
+                "url": "https://www.urheiluhallit.fi/hallit/kallio/",
+                "checkedAt": "2026-12-10T23:10:00.000Z"
               }
             }
           ],
@@ -47647,7 +47773,25 @@
               }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.urheiluhallit.fi/hallit/kallio/",
+                "checkedAt": "2026-12-10T23:10:00.000Z"
+              }
+            },
+            "divingTower": {
+              "available": false,
+              "source": {
+                "url": "https://www.urheiluhallit.fi/hallit/kallio/",
+                "checkedAt": "2026-12-10T23:10:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.urheiluhallit.fi/asiakasinfo/esteettomyys/",
+                "checkedAt": "2026-12-10T23:10:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -47660,10 +47804,24 @@
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505803",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.urheiluhallit.fi/hallit/kallio/",
+              "checkedAt": "2026-12-10T23:10:00.000Z"
+            },
+            "visit": {
+              "url": "https://www.urheiluhallit.fi/hallit/kallio/",
+              "checkedAt": "2026-12-10T23:10:00.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "25 m pääaltaan lisäksi hallissa on 12 × 6 m lasten- ja opetusallas (30 °C), vesihieronta-allas (30 °C) ja kylmävesiallas (6–8 °C).",
+              "Isossa altaassa on allashissi ja loivat kaiteelliset portaat. Rakennuksen kaikkiin kerroksiin pääsee hissillä.",
+              "Hallissa on tavalliset ja kuumat saunat sekä ryhmäliikuntaa salissa ja vedessä.",
+              "Uinnin kertalipun voi ostaa asiakaspalvelusta ilman rekisteröitymistä. Verkkokaupasta ostamiseen tarvitaan asiakastili.",
+              "Hyppytorni on käytössä vain koululaisuinneissa eikä ole yleisön käytössä."
+            ],
             "links": [
               {
                 "title": "Aukiolo ja sisäänpääsy",
@@ -47680,6 +47838,18 @@
               {
                 "url": "https://www.urheiluhallit.fi/aukioloajat/kallio/",
                 "title": "Aukioloajat ja poikkeukset"
+              },
+              {
+                "title": "Esteettömyystiedot hallikohtaisesti",
+                "url": "https://www.urheiluhallit.fi/asiakasinfo/esteettomyys/"
+              },
+              {
+                "title": "Uinnin kertakäynti ja rekisteröityminen",
+                "url": "https://www.urheiluhallit.fi/asiakasinfo/uinti-ja-vesiliikunta-asiakasinfo/"
+              },
+              {
+                "title": "Helsingin palvelukartta",
+                "url": "https://palvelukartta.hel.fi/fi/unit/56351"
               }
             ]
           },
@@ -47719,7 +47889,8 @@
               "caption": "Bastu",
               "cover": false
             }
-          ]
+          ],
+          "poolCount": 4
         }
       ]
     },
