@@ -121,4 +121,3 @@ export const danishPools = [
   { id: "dk-maribo-svoemmehal", url: "https://maribohallerne.dk/svoemmehallen/", parse: parseMariboPool },
   { id: "dk-fladsaa-svoemmehal", url: "https://fladsaahallen.dk/", parse: parseFladsaaPool },
 ];
-

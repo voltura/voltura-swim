@@ -33352,14 +33352,31 @@
             "directory": {
               "url": "https://svomning.dk/haller/",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "visit": {
+              "url": "https://www.waterwellness.dk/priser-og-abningstider/abningstider",
+              "checkedAt": "2026-12-10T22:43:00.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Konkurrencebassinet, almindelige tider i vandet: mandag–torsdag 06:00–20:30, fredag 06:00–18:30, lørdag–søndag 08:00–17:30. Svømmehallen sælger enkeltbillet til konkurrencebassinet. Broen kan dele bassinet, så 25 eller 50 m afhænger af opdelingen; banelængde og antal ledige baner er ikke bekræftet for et bestemt tidspunkt.",
+              "Badeland har en anden billet. Almindelige tider i vandet: mandag–torsdag 11:00–19:30, fredag 11:00–18:30, lørdag–søndag 08:00–17:30. Varmtvandsbassinet er udlejet på hverdage 08:00–16:00 uden for skoleferier og helligdage.",
+              "Operatøren kalder gæster op af bassinerne 30 minutter før afdelingen lukker. Det er ikke en oplyst sidste indgangstid. De almindelige tider er ikke en bekræftelse af åbning 24.–26. eller 31. december 2026 eller 1. januar 2027.",
+              "Wellness har sin egen adgang og er normalt for gæster fra 18 år. Familiewellness den første søndag i måneden 14:30–18:00 er et særskilt tilbud; de almindelige svømmetider gælder ikke wellness."
+            ],
             "links": [
               {
-                "title": "Se åbningstider og adgang",
-                "url": "https://www.waterwellness.dk/"
+                "title": "Offentlige tider efter afdeling",
+                "url": "https://www.waterwellness.dk/priser-og-abningstider/abningstider"
+              },
+              {
+                "title": "Konkurrencebassinet og svømmebillet",
+                "url": "https://www.waterwellness.dk/svommehal"
+              },
+              {
+                "title": "Særskilt adgang til wellness",
+                "url": "https://www.waterwellness.dk/wellness"
               }
             ]
           },
