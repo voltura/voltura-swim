@@ -443,7 +443,8 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         // refreshed twice.
         const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
           const html = await fetchNordicSource(url, { fetchImpl });
-          const extraHtml = finnish.extraUrl ? await fetchNordicSource(finnish.extraUrl, { fetchImpl }) : undefined;
+          const extraHtml = finnish.extra ? await finnish.extra({ fetchImpl }) :
+            finnish.extraUrl ? await fetchNordicSource(finnish.extraUrl, { fetchImpl }) : undefined;
           return finnish.parse(html, source, facility.id, extraHtml);
         }, finnishFailures, report);
         if (parsed === undefined) continue;
@@ -451,7 +452,8 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         if (parsed.hours.length === 0) {
           section.exceptions = parsed.exceptions;
         } else {
-          Object.assign(section, { hours: parsed.hours, exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
+          Object.assign(section, { hours: parsed.hours, exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source,
+            ...(parsed.hoursSupplement && { hoursSupplement: parsed.hoursSupplement }) } });
           if (url === kinnulaR4PoolUrl(facility.id) && isSupersededKinnulaClosure(section.closure)) delete section.closure;
         }
       } else if (savoy) {

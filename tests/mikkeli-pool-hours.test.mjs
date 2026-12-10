@@ -1,0 +1,62 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { hoursFor } from "../src/availability.ts";
+import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
+import { mikkeliPools } from "../scripts/mikkeli-pool-hours.mjs";
+
+const now = new Date("2026-12-10T21:00:00Z");
+const seed = JSON.parse(readFileSync(new URL("../public/pilots/fi/catalog.v1.json", import.meta.url)));
+seed.facilities = seed.facilities.filter(facility => mikkeliPools.some(pool => pool.id === facility.id));
+const assets = [
+  ["Viihdeuimala Rantakeidas", "RK-poikkeavat-aukioloajat-2026-2027-pptx.pdf",
+    "43695dcd9e1844adafb86767c3588efd0c5bdd9c9448c1e1505ac68480e7b6e8",
+    "ma-pe 13.15-20.30<br>ti ja to 7.00-9.15<br>la-su 11.00-18.00 Lipunmyynti päättyy 60 minuuttia ja uintiaika 30 minuuttia ennen sulkemista. Aamu-uinneille<br>vain kausi- ja sarjakorteilla."],
+  ["Naisvuoren uimahallin aukioloajat", "NV-poikkeavat-aukioloajat-2026-2027-1.pdf",
+    "998c28c8df25d6dd03caaee83225aa419a7ae99eeaad53009e05fac4194f4b4a",
+    "Maanantai – torstai 14.15-20.00 Perjantaisin 13.30-20.00 Lauantaisin naistenuinti klo 12.00-13.00 ja yleisöuinti 13.00-18.00 (syys-maaliskuu) Kassa sulkeutuu tuntia ennen ja uinti- ja kuntosaliaika päättyy 30 minuuttia ennen uimahallin sulkeutumista."],
+];
+const pdfUrl = asset => "https://mikkeli.fi/wp-content/uploads/2026/06/" + asset[1];
+const html = asset => '<main><h1>' + asset[0] + '</h1><p>' + asset[3] + '</p><a href="' + pdfUrl(asset) + '">2026–2027</a></main>';
+const source = pool => ({ url: pool.url, checkedAt: now.toISOString() });
+const section = index => {
+  const pool = mikkeliPools[index], input = assets[index];
+  return pool.parse(html(input), source(pool), pool.id, input[2]);
+};
+
+test("Mikkeli publishes only supported facility swimming and exact 2026–27 dates", () => {
+  const [rant, nais] = [section(0), section(1)];
+  assert.deepEqual(hoursFor(rant, rant.hours[0], "2026-12-15"), [{start:795,end:1200}]);
+  assert.deepEqual(hoursFor(rant, rant.hours[0], "2026-12-29"), [{start:660,end:1200}]);
+  assert.deepEqual(hoursFor(rant, rant.hours[0], "2026-12-14"), []);
+  assert.equal(hoursFor(rant, rant.hours[0], "2027-01-01"), null);
+  assert.deepEqual(hoursFor(nais, nais.hours[0], "2026-12-19"), [{start:780,end:1050}]);
+  assert.deepEqual(hoursFor(nais, nais.hours[0], "2026-12-31"), [{start:720,end:990}]);
+  assert.deepEqual(hoursFor(nais, nais.hours[0], "2027-01-01"), []);
+  assert.equal(hoursFor(nais, nais.hours[0], "2027-01-07"), null);
+  assert.equal(hoursFor(nais, nais.hours[1], "2026-12-31"), null);
+  assert.ok([rant, nais].every(data => data.hours[0].facilityOnly));
+});
+
+test("Mikkeli rejects a changed PDF or conflicting HTML and retains unchanged last-good schedule", async () => {
+  for (const [i, pool] of mikkeliPools.entries()) {
+    const asset = assets[i];
+    const facility = seed.facilities.find(candidate => candidate.id === pool.id);
+    const prior = facility.sections[0];
+    const parsed = section(i);
+    Object.assign(prior, {hours: parsed.hours, exceptions: parsed.exceptions, sources: {
+      ...prior.sources, hours: source(pool), hoursSupplement: parsed.hoursSupplement,
+    }});
+    assert.throws(() => pool.parse(html(asset).replace(asset[0], "Wrong venue"), source(pool), pool.id, asset[2]), /listing changed/);
+  }
+  for (const code of [200, 404]) {
+    const result = await refreshNordicCatalogue(seed, {
+      now: new Date("2026-12-11T21:00:00Z"), report: () => {},
+      fetchImpl: async url => {
+        const index = mikkeliPools.findIndex(pool => pool.url === url);
+        return index >= 0 ? new Response(html(assets[index])) : new Response("Changed or missing", {status: code});
+      },
+    });
+    for (const prior of seed.facilities) assert.deepEqual(result.facilities.find(f => f.id === prior.id).sections[0], prior.sections[0]);
+  }
+});
