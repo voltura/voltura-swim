@@ -39829,7 +39829,174 @@
           ],
           "spaSource": "https://santasport.fi/vapaa-aika/kylpyla/",
           "spaName": "Santasportin kylpylä",
-          "hours": [],
+          "hours": [
+            {
+              "label": "Kylpylän altaat",
+              "kind": "swim",
+              "validFrom": "2026-12-10",
+              "validTo": "2026-12-20",
+              "notes": [],
+              "source": {
+                "url": "https://santasport.fi/vapaa-aika/kylpyla/",
+                "checkedAt": "2026-12-10T22:29:25.194Z"
+              },
+              "week": [
+                [
+                  {
+                    "start": 390,
+                    "end": 465
+                  },
+                  {
+                    "start": 840,
+                    "end": 1245
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 465
+                  },
+                  {
+                    "start": 840,
+                    "end": 1245
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 465
+                  },
+                  {
+                    "start": 840,
+                    "end": 1245
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 465
+                  },
+                  {
+                    "start": 840,
+                    "end": 1245
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 465
+                  },
+                  {
+                    "start": 840,
+                    "end": 1245
+                  }
+                ],
+                [
+                  {
+                    "start": 450,
+                    "end": 525
+                  },
+                  {
+                    "start": 720,
+                    "end": 1125
+                  }
+                ],
+                [
+                  {
+                    "start": 450,
+                    "end": 525
+                  },
+                  {
+                    "start": 720,
+                    "end": 1125
+                  }
+                ]
+              ]
+            },
+            {
+              "label": "Kylpylän altaat",
+              "kind": "swim",
+              "validFrom": "2026-12-21",
+              "validTo": "2027-01-08",
+              "notes": [],
+              "source": {
+                "url": "https://santasport.fi/vapaa-aika/kylpyla/",
+                "checkedAt": "2026-12-10T22:29:25.194Z"
+              },
+              "week": [
+                [
+                  {
+                    "start": 450,
+                    "end": 525
+                  },
+                  {
+                    "start": 840,
+                    "end": 1245
+                  }
+                ],
+                [
+                  {
+                    "start": 450,
+                    "end": 525
+                  },
+                  {
+                    "start": 840,
+                    "end": 1245
+                  }
+                ],
+                [
+                  {
+                    "start": 450,
+                    "end": 525
+                  },
+                  {
+                    "start": 840,
+                    "end": 1245
+                  }
+                ],
+                [
+                  {
+                    "start": 450,
+                    "end": 525
+                  },
+                  {
+                    "start": 840,
+                    "end": 1245
+                  }
+                ],
+                [
+                  {
+                    "start": 450,
+                    "end": 525
+                  },
+                  {
+                    "start": 840,
+                    "end": 1245
+                  }
+                ],
+                [
+                  {
+                    "start": 450,
+                    "end": 525
+                  },
+                  {
+                    "start": 720,
+                    "end": 1125
+                  }
+                ],
+                [
+                  {
+                    "start": 450,
+                    "end": 525
+                  },
+                  {
+                    "start": 720,
+                    "end": 1125
+                  }
+                ]
+              ]
+            }
+          ],
           "holidays": [],
           "exceptions": [],
           "notices": [],
@@ -39904,7 +40071,7 @@
           "sources": {
             "hours": {
               "url": "https://santasport.fi/vapaa-aika/kylpyla/",
-              "checkedAt": ""
+              "checkedAt": "2026-12-10T22:29:25.194Z"
             },
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505880",
