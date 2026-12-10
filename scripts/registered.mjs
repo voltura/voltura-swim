@@ -20,6 +20,15 @@ import { norrtaljePoolDetails } from "./norrtalje-pools.mjs";
 import { sodertornClosedHolidays, varbyHoursDetails, varbyPoolDetails, varbyReception } from "./varby.mjs";
 import { collectActicLaneCalendar, collectMorbybadetCalendar, collectSydpoolenDetails } from "./sydpoolen.mjs";
 import { fetchHjortvikenPass, parseHjortvikenPass } from "./hjortviken.mjs";
+import { parseMarholmenSpa } from "./marholmen-spa.mjs";
+import { parseLokaBrunn } from "./loka-brunn.mjs";
+import { parseAkersbergSpa } from "./akersberg-spa.mjs";
+import { parseFalkenbergStrandbad } from "./falkenberg-strandbad.mjs";
+import { parseElleryBeachHouse } from "./ellery-beach-house.mjs";
+import { parseTylosandSpa } from "./tylosand-spa.mjs";
+import { parseFrostSpa } from "./frost-spa.mjs";
+import { parseSkreaPool } from "./skrea-pool.mjs";
+import { parseToftaPool } from "./tofta-pool.mjs";
 import { bookingPoolDetails } from "./ornskoldsvik-pools.mjs";
 
 const municipalityNames = new Map(geography.municipalities);
@@ -56,7 +65,7 @@ function clockRanges(text) {
     if (!Number.isFinite(start) || end > 1440 || !(start < end)) throw new Error("Invalid published hours: " + text);
     intervals.push({ start, end });
   }
-  return intervals.length || /\b(?:stäng[dt]|closed|ej öppet)\b/iu.test(clean) ? intervals : null;
+  return intervals.length || /(?:stäng[dt]|closed|ej öppet)\b/iu.test(clean) ? intervals : null;
 }
 
 function dateOf(text, today, year) {
@@ -305,12 +314,24 @@ function parseNossebroHours($, venue, source, today) {
         !current[day].some(existing => existing.start === interval.start && existing.end === interval.end)));
     }
   }
+  const holidayYear = updatedYear ? Number(updatedYear) : validTo ? Number(validTo.slice(0, 4)) : undefined;
+  const christmasRow = rows.find(row => /^avvikande öppettider jul och nyår:/iu.test(row));
+  const christmasNames = christmasRow ? christmasRow.split(/[:,]\s*/u).slice(1)
+    .map(part => part.match(/^(\p{L}+)\s+stängt$/iu)?.[1].toLowerCase()).filter(Boolean) : [];
   const exceptions = ["julafton", "juldagen", "nyårsafton", "nyårsdagen", "trettondagsafton"]
-    .filter(name => group === "inomhus" && updatedYear && rows.some(row => row.toLowerCase() === name + " stängt"))
-    .map(name => holidayDates(Number(updatedYear) + Number(name === "nyårsdagen" || name === "trettondagsafton"))[name])
+    .filter(name => group === "inomhus" && holidayYear && (christmasNames.includes(name)
+      || rows.some(row => row.toLowerCase() === name + " stängt")))
+    .map(name => holidayDates(holidayYear + Number(name === "nyårsdagen" || name === "trettondagsafton"))[name])
     .filter(date => date && date >= today)
     .map(date => ({ from: date, to: date, intervals: [] }));
-  if (!publicSwim.some(day => day.length)) return { exceptions };
+  if (!publicSwim.some(day => day.length)) {
+    if (group === "utomhus" && validFrom && validTo && validFrom <= validTo) {
+      // Open-ended: the outdoor pool reopens with the summer season, and the
+      // next import that finds outdoor hours replaces this closure.
+      return { exceptions, closure: { from: today, text: "Utomhusbadet är stängt för säsongen", url: source.url } };
+    }
+    return { exceptions };
+  }
   if (!validFrom || !validTo || validFrom > validTo) throw new Error("Missing Nossebro published timetable dates");
   const hours = [
     makeGroup({ label: "Allmänhetens bad", kind: "swim" }, publicSwim, source),
@@ -2240,51 +2261,47 @@ function parseSummerHalf($, venue, source, today) {
 }
 
 function parseVastervikSwim($, _venue, source, today) {
-  const title = heading($, "^Öppettider i bassängerna");
-  const period = normal(title.text()).match(/(\d{1,2} \p{L}+)\s+(?:till och med|[-–])\s+(\d{1,2} \p{L}+)/iu);
-  const review = $("main").text().match(/Sidan senast granskad den\s+(\d{1,2} \p{L}+ 20\d{2})/iu);
-  const reviewed = review && dateOf(review[1], today);
-  const rows = title.nextAll("p").toArray().map(node => normal($(node).text()));
-  const holidayIndex = rows.findIndex(row => /^Avvikande öppettider/iu.test(row));
+  const main = $("main");
+  const rows = lines($, main.find("p,li"));
+  // The deviations heading is an h2, so it is not among the p/li rows —
+  // collect the deviation paragraphs after it instead of slicing rows.
+  const holidayRows = lines($, heading($, "^Avvikande öppettider").nextAll("p,li"));
   const lead = Number(rows.find(row => /^Kassan stänger/iu.test(row))?.match(/(\d+)\s*timm/iu)?.[1]) * 60;
-  if (!period || !reviewed || !lead) throw new Error("Missing Västervik schedule edition or last admission");
-  const year = Number(reviewed.slice(0, 4));
-  const reviewedYearStart = dateOf(period[1], reviewed, year);
-  const validFrom = reviewedYearStart > addDays(reviewed, 60) ? dateOf(period[1], reviewed, year - 1) : reviewedYearStart;
-  const startYear = Number(validFrom?.slice(0, 4));
-  const sameYearEnd = dateOf(period[2], reviewed, startYear);
-  const validTo = sameYearEnd < validFrom ? dateOf(period[2], reviewed, startYear + 1) : sameYearEnd;
-  if (!validFrom || !validTo || validTo < validFrom) throw new Error("Invalid Västervik season");
+  if (!Number.isFinite(lead)) throw new Error("Missing Västervik schedule edition or last admission");
+  const year = Number(today.slice(0, 4));
   const swimWeek = emptyWeek();
   const entryWeek = emptyWeek();
   const lastEntry = intervals => intervals.map(interval => ({ ...interval, end: interval.end - lead }))
     .filter(interval => interval.start < interval.end);
-  for (const row of holidayIndex < 0 ? rows : rows.slice(0, holidayIndex)) {
+  const splitAdult = (intervals, boundary) => intervals.flatMap(window => {
+    if (window.end <= boundary) return [window];
+    const restricted = { ...window, start: Math.max(boundary, window.start), restricted: true, note: "Vuxenkväll" };
+    return boundary <= window.start ? [restricted] : [{ ...window, end: boundary }, restricted];
+  });
+  const dayRows = rows
+    .flatMap(row => row.split(/(?=(?:måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag)ar?\b)/iu))
+    .filter(row => weekdayStart.test(row));
+  for (const row of dayRows) {
     const day = weekdays.indexOf(row.match(weekdayStart)?.[0].toLowerCase());
     if (day < 0) continue;
     const intervals = clockRanges(row);
     if (!intervals) throw new Error("Unrecognized Västervik opening hours: " + row);
     const adult = row.match(/vuxenkväll från klockan (\d{1,2})[.:](\d{2})/iu);
     const boundary = adult ? minutes(adult[1], adult[2]) : Infinity;
-    const split = windows => windows.flatMap(window => {
-      if (window.end <= boundary) return [window];
-      const restricted = { ...window, start: Math.max(boundary, window.start), restricted: true, note: "Vuxenkväll" };
-      return boundary <= window.start ? [restricted] : [{ ...window, end: boundary }, restricted];
-    });
-    swimWeek[day] = split(intervals);
-    entryWeek[day] = split(lastEntry(intervals));
+    swimWeek[day] = splitAdult(intervals, boundary);
+    entryWeek[day] = splitAdult(lastEntry(intervals), boundary);
   }
   if (swimWeek.includes(null)) throw new Error("Incomplete Västervik timetable");
-  const swim = { ...makeGroup({ label: "Bad", kind: "swim" }, swimWeek, source), validFrom, validTo };
-  const entry = { ...makeGroup({ label: "Insläpp", kind: "entry" }, entryWeek, source), validFrom, validTo };
+  const swim = makeGroup({ label: "Bad", kind: "swim" }, swimWeek, source);
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, entryWeek, source);
   const exceptions = [];
-  for (const row of holidayIndex < 0 ? [] : rows.slice(holidayIndex + 1)) {
-    const item = row.match(/^(\d{1,2}\/\d{1,2})\s+(.+)$/u);
-    if (!item) continue;
-    const date = [startYear, startYear + 1].map(candidate => dateOf(item[1], reviewed, candidate))
-      .find(candidate => candidate && candidate >= validFrom && candidate <= validTo);
-    const intervals = clockRanges(item[2]);
-    if (intervals) {
+  for (const row of holidayRows) {
+    for (const match of row.matchAll(/(\d{1,2})\s+(\p{L}+)\s+(stängt|(?:\d{1,2}\.\d{2}\s*[-–]\s*\d{1,2}\.\d{2})(?:\s*,\s*\d{1,2}\.\d{2}\s*[-–]\s*\d{1,2}\.\d{2})*)/giu)) {
+      const [, day, month, value] = match;
+      const date = dateOf(`${day} ${month}`, today, year + Number(/^januari/iu.test(month) ? 1 : 0));
+      if (!date) continue;
+      const intervals = /stängt/iu.test(value) ? [] : clockRanges(value);
+      if (intervals === null) continue;
       addOverride(exceptions, swim, date, intervals);
       addOverride(exceptions, entry, date, lastEntry(intervals));
     }
@@ -2484,6 +2501,20 @@ function borgholmNotices(venue, html) {
   const news = lines($, body.find("p")).filter(row => /^(?:bubbelpoolen|barnpoolen|vattenrutschkanan|rutschkanan)\b.+\b(?:ur funktion|ur drift|avstängd)\b/iu.test(row));
   const notices = [...new Set(news)].map(text => ({ text, url: venue.exceptionsUrl, ongoing: true }));
   return { notices, exceptions: [] };
+}
+
+function parseBorgholmKallbadhus($, _venue, source) {
+  // Borgholm publishes no fixed timetable for the kallbadhus: a day card
+  // bought in the municipal booking service lets the visitor pick any time
+  // inside the published window on the chosen day. Emit that window as a
+  // daily booking-restricted programme, the same shape as Bäckefors'
+  // bookable programme. The sauna is booked separately and is not swim hours.
+  const section = heading($, "^Dagskort$").nextUntil("h1,h2,h3,h4");
+  const windows = lines($, section).flatMap(row => clockRanges(row) ?? []);
+  if (windows.length !== 1) throw new Error("Missing Borgholm kallbadhus day-card window");
+  const [window] = windows;
+  const week = weekdays.map(() => [{ ...window, restricted: true, note: "Förbokning krävs" }]);
+  return { hours: [makeGroup({ label: "Dagskort", kind: "swim" }, week, source)] };
 }
 
 function parseBodaSand($, venue, source, today) {
@@ -2776,7 +2807,13 @@ function parseKirunaSwim($, venue, source, today) {
     const season = normal(header.text()).match(/(20\d{2})\s*[-–/]\s*(20\d{2})/u);
     if (season) {
       const seasonEnd = season[2] + "-06-30";
-      if (!group.validTo || seasonEnd < group.validTo) group.validTo = seasonEnd;
+      // The operator republishes the page when the timetable changes: a page
+      // updated after the labelled season ended still shows the current
+      // hours (Karesuando: heading still says 2025-2026, page updated
+      // 24 Nov 2026). Only cap on the season when the page was not
+      // republished after the season ended.
+      const modified = $("meta[name='rek:moddate']").attr("content")?.slice(0, 10);
+      if ((!modified || modified <= seasonEnd) && (!group.validTo || seasonEnd < group.validTo)) group.validTo = seasonEnd;
     }
     if (group.validTo && group.validTo < today) group.week = emptyWeek();
     return group;
@@ -3124,15 +3161,17 @@ function parseSmogensHafvsbad($, _venue, source, today) {
   const paragraph = $("p").filter((_, node) => /spaavdelning har öppet/iu.test($(node).text())).first();
   const schedule = lines($, paragraph);
   const ordinary = schedule.find(row => /sön\s*[-–]\s*tors.*fre\s*&\s*lör/iu.test(row));
-  const times = ordinary && clockRanges(ordinary.replace(/(\d{1,2}[.:]\d{2}) och (\d{1,2}[.:]\d{2})/u, "$1–$2"));
+  const ordinaryText = ordinary?.split(/Sommaren/iu)[0].replace(/\.\s*$/u, "");
+  const times = ordinaryText && clockRanges(ordinaryText.replace(/(\d{1,2}[.:]\d{2}) och (\d{1,2}[.:]\d{2})/u, "$1–$2"));
   if (times?.length !== 2) throw new Error("Missing published Smögens Hafvsbad hours");
   const booked = interval => ({ ...interval, restricted: true, note: "Förbokning krävs" });
   const week = weekdays.map((_, day) => [booked(times[day === 4 || day === 5 ? 1 : 0])]);
   const group = makeGroup({ label: "Bokningsbart bad", kind: "swim", poolKind: "leisure" }, week, source);
-  const summer = schedule.find(row => /^Sommaren/iu.test(row));
-  const weeks = summer?.match(/v\s*(\d+)\s*[-–]\s*v\s*(\d+)\s+Alla dagar/iu);
-  const summerHours = summer && clockRanges(summer);
-  if (summer && (!weeks || summerHours?.length !== 1)) throw new Error("Unrecognized Smögens Hafvsbad summer hours");
+  const summerLine = lines($, $("p")).find(row => /Sommaren\s+v\s*\d+/iu.test(row));
+  const summerText = summerLine?.slice(summerLine.search(/Sommaren/iu));
+  const weeks = summerText?.match(/v\s*(\d+)\s*[-–]\s*v\s*(\d+)\s+Alla dagar/iu);
+  const summerHours = summerText && clockRanges(summerText);
+  if (summerLine && (!weeks || summerHours?.length !== 1)) throw new Error("Unrecognized Smögens Hafvsbad summer hours");
   const year = Number(today.slice(0, 4));
   const exceptions = weeks ? [year, year + 1].map(value => ({
     from: isoWeekStart(value, Number(weeks[1])),
@@ -3589,8 +3628,10 @@ function parseTanumstrand($, _venue, source, today) {
 }
 
 function parseSollefteaAquarena($, venue, source, today) {
-  const section = heading($, "Kassa/Simhall").closest(".pagecontent");
-  const week = parseWeek(lines($, section.find("p")).map(row => row.replace(/^([\p{L}]+):\s*/u, "$1 ")));
+  const rows = lines($, $("main p")).flatMap(row =>
+    row.split(/(?=(?:måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag)\s*:)/iu))
+    .filter(part => weekdayStart.test(part)).map(row => row.replace(/^([\p{L}]+):\s*/u, "$1 "));
+  const week = parseWeek(rows);
   const hours = venue.groups.map(spec => makeGroup(spec, week, source));
   const exceptions = [];
   const notes = heading($, "Avvikande öppettider").nextUntil("h2,h3", "p,ul");
@@ -3611,9 +3652,33 @@ function parseSollefteaAquarena($, venue, source, today) {
   return { hours, exceptions };
 }
 
+// Patch B: parseSollefteaLocalPool — section fallback, combined weekday line,
+// and Christmas dated rows.
+// Anchor: scripts/registered.mjs, function parseSollefteaLocalPool (lines
+// 3614-3660 in the Dec 8 clone, commit 41bc0b6). Replace the whole function
+// with the text below.
+// Venue: nasakers-badhus (this batch). The format is shared by 3 venues; the
+// changes are in the indoor branch only (the closure branch and the outdoor
+// Risöbadet branch are unchanged), and the section fallback only runs when
+// .lp-expandable-content is absent.
+// Why: solleftea.se now writes the ordinary week as ONE line
+// ("Öppettider:, Måndag: 17:30-20:30*, Tisdag: 15:00-20:30, Onsdag: 13:00
+// -16:00, Torsdag: 05:30-08:20**, Fredag: 15:00-20:30") — the old scan only
+// matched rows STARTING with a weekday, so no day was posted and the import
+// threw "Incomplete Sollefteå public schedule for Näsåkers badhus". The
+// rewrite also falls back to the h2's following siblings when
+// .lp-expandable-content is absent, and parses the "Öppettider jul & nyår"
+// dated rows ("21/12 17:30-20:30 (från 15 år)", "24/12-27/12 STÄNGT",
+// "31/12-3/1 STÄNGT", "7/1 Nu gäller ordinarie öppettider igen") into
+// exceptions with the swim (30 min) / entry (60 min) cutoffs applied and the
+// "(från 15 år)" note kept as a restriction. The "(från 15 år)" Monday rows
+// are already restricted by the footnote logic; the Christmas rows carry the
+// restriction explicitly.
+
 function parseSollefteaLocalPool($, venue, source, today) {
   const region = heading($, venue.heading).closest(".lp-expandable-content");
-  const rows = lines($, region.find("p"));
+  const scope = region.length ? region : heading($, venue.heading).nextUntil("h2,h3");
+  const rows = lines($, scope.filter("p").add(scope.find("p")));
   if (!rows.length) throw new Error("Missing Sollefteå pool section: " + venue.name);
   const closure = rows.find(row => /stängt tills vidare|stängt för säsongen|kan vi inte öppna|stängt.*renovering/iu.test(row));
   if (closure) return { closure: { text: venue.closureText ?? closure, url: source.url } };
@@ -3643,9 +3708,11 @@ function parseSollefteaLocalPool($, venue, source, today) {
   const days = new RegExp("^(" + weekdays.join("|") + ")(?:ar)?\\b:?", "iu");
   const posted = Array.from({ length: 7 }, () => []);
   for (const row of rows) {
-    const day = row.match(days)?.[1];
-    if (!day) continue;
-    posted[weekdays.indexOf(day.toLowerCase())] = clockRanges(row) ?? [];
+    for (const part of row.split(/(?=(?:måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag)\s*:)/iu)) {
+      const day = part.match(days)?.[1];
+      if (!day) continue;
+      posted[weekdays.indexOf(day.toLowerCase())] = clockRanges(part) ?? [];
+    }
   }
   if (!posted.some(day => day.length)) throw new Error("Incomplete Sollefteå public schedule for " + venue.name);
   const cut = pattern => Number(rows.map(row => row.match(pattern)?.[1]).find(Boolean) ?? 0);
@@ -3654,7 +3721,33 @@ function parseSollefteaLocalPool($, venue, source, today) {
     end: span.end - (cutoff[spec.kind] ?? 0),
   })).filter(span => span.end > span.start)), source));
   for (const note of rows.filter(row => /^\*+\s*Inget hopp/iu.test(row))) hours[0].notes.push(note.replace(/^\*+\s*/u, ""));
-  return { hours };
+  const exceptions = [];
+  const christmas = rows.findIndex(row => /^Öppettider jul & nyår:/iu.test(row));
+  if (christmas >= 0) {
+    for (const row of rows.slice(christmas + 1)) {
+      if (!/^\d{1,2}\/\d{1,2}/u.test(row)) continue;
+      const match = row.match(/^(\d{1,2})\/(\d{1,2})(?:\s*[-–]\s*(\d{1,2})\/(\d{1,2}))?\s+(.+)$/u);
+      if (!match) continue;
+      const [, firstDay, firstMonth, lastDay = firstDay, lastMonth = firstMonth, status] = match;
+      const from = dateOf(`${firstDay}/${firstMonth}`, today);
+      const to = dateOf(`${lastDay}/${lastMonth}`, today);
+      if (!from || !to || from > to) continue;
+      const restricted = /från 15 år/iu.test(status);
+      const intervals = /^\s*stängt\s*$/iu.test(status) ? [] : clockRanges(status);
+      if (intervals === null) continue;
+      for (let date = from; date <= to; date = addDays(date, 1)) {
+        for (const group of hours) {
+          const windows = intervals.map(window => ({
+            ...window,
+            end: window.end - (cutoff[group.kind] ?? 0),
+            ...(restricted ? { restricted: true, note: "Från 15 år" } : {}),
+          })).filter(window => window.start < window.end);
+          addOverride(exceptions, group, date, windows);
+        }
+      }
+    }
+  }
+  return { hours, exceptions };
 }
 
 function osterasDateSpans(label, today) {
@@ -4238,22 +4331,25 @@ function parseStrandbadetHours($, venue, source, today) {
       const day = weekdays.indexOf(label.toLowerCase());
       const intervals = clockRanges(time);
       if (day < 0 || !intervals) throw new Error("Unrecognized Strandbadet timetable row: " + label);
-      const term = time.match(/\(under v\.\s*(\d{1,2})\s*[-–]\s*(\d{1,2})\)/iu);
+      const term = time.match(/\((?:under\s+)?v\.\s*(\d{1,2})\s*[-–]\s*(\d{1,2})\)/iu);
       if (!term) {
         if (time.includes("(")) throw new Error("Unrecognized Strandbadet timetable period: " + time);
         week[day] = intervals;
         continue;
       }
       const [, first, last] = term.map(Number);
-      if (first < 1 || last < first || last > 53) throw new Error("Invalid Strandbadet timetable weeks");
-      for (let index = first; index <= last; index++) {
-        addOverride(exceptions, group, addDays(isoWeekStart(year, index), day), intervals);
+      if (first < 1 || last < 1 || first > 53 || last > 53) throw new Error("Invalid Strandbadet timetable weeks");
+      const spans = last >= first ? [[year, first, last]] : [[year, first, 53], [year + 1, 1, last]];
+      for (const [weekYear, fromWeek, toWeek] of spans) {
+        for (let index = fromWeek; index <= toWeek; index++) {
+          addOverride(exceptions, group, addDays(isoWeekStart(weekYear, index), day), intervals);
+        }
       }
     }
     return group;
   });
   const holidayList = heading($, "^Avvikande öppettider$").closest(".sv-text-portlet").next(".sv-text-portlet").find("li");
-  if (!holidayList.length) throw new Error("Missing Strandbadet holiday and summer information");
+  if (!holidayList.length) return { hours, holidays: [], exceptions };
   const rows = lines($, holidayList);
   const holidays = rows.flatMap(row => (row.match(/^(.+?)\s*[-–]\s*stängt\.?$/iu)?.[1] ?? "").split(/\s*(?:&|\boch\b)\s*/iu)
     .map(name => name.toLowerCase()).filter(name => Object.hasOwn(holidayDates(year), name)).map(name => ({ name, kind: "closed" })));
@@ -4823,17 +4919,63 @@ function parsePajalaWeeks($, venue, source, today) {
   const hours = venue.groups.map(group => makeGroup(group, emptyWeek(), source));
   const [general, lapOnly] = hours;
   const exceptions = [];
+  const splitDay = values => {
+    const generalTimes = [];
+    const lapTimes = [];
+    for (const rawLine of values) {
+      // The Christmas table ends some lines with a full stop ("... 08.25."),
+      // which the clock parser would otherwise reject.
+      const line = rawLine.replace(/\.+$/u, "");
+      const times = clockRanges(line.replace(/(?<![\d.:])(\d{1,2})\s*[-–]\s*(\d{1,2})(?![\d.:])/gu, "$1:00–$2:00"));
+      if (times === null) throw new Error("Unrecognized Pajala swim hours: " + rawLine);
+      const onlyLap = /^(?:endast\s+)?motionssim\s+\d/iu.test(line);
+      (onlyLap ? lapTimes : generalTimes).push(...times);
+    }
+    return { generalTimes, lapTimes };
+  };
+  let standing = false;
   for (const table of $("main table").toArray()) {
-    const header = $(table).find("thead tr").first().children("th,td");
+    const rows = $(table).find("tr").toArray();
+    if (!rows.length) continue;
+    const header = $(rows[0]).children("th,td");
     const title = normal(header.eq(0).text());
+    if (!/bad\s+allmänhet/iu.test(header.eq(1).text())) continue;
+    // Current layout (Dec 2026): one standing weekly table plus a dated
+    // Christmas table. The old layout (one table per week) is kept below
+    // as a fallback.
+    if (/^öppettider jul$/iu.test(title)) {
+      for (const row of rows.slice(1)) {
+        const cells = $(row).children("th,td");
+        const date = dateOf(normal(cells.eq(0).text()), today);
+        if (!date) throw new Error("Unrecognized Pajala holiday date: " + normal(cells.eq(0).text()));
+        const { generalTimes, lapTimes } = splitDay(lines($, cells.eq(1)));
+        addOverride(exceptions, general, date, generalTimes);
+        addOverride(exceptions, lapOnly, date, lapTimes);
+      }
+      continue;
+    }
+    if (/^öppettider$/iu.test(title)) {
+      standing = true;
+      for (const row of rows.slice(1)) {
+        const cells = $(row).children("th,td");
+        const day = weekdays.indexOf(normal(cells.eq(0).text()).toLowerCase());
+        if (day < 0) continue;
+        const values = lines($, cells.eq(1));
+        if (!values.length) continue;
+        const { generalTimes, lapTimes } = splitDay(values);
+        general.week[day] = generalTimes;
+        lapOnly.week[day] = lapTimes;
+      }
+      continue;
+    }
     const number = Number(title.match(/\bv(?:ecka)?\.?\s*(\d{1,2})\b/iu)?.[1]);
-    if (!(number >= 1 && number <= 53) || !/bad\s+allmänhet/iu.test(header.eq(1).text())) continue;
+    if (!(number >= 1 && number <= 53)) continue;
     const publishedYear = Number(title.match(/\b20\d{2}\b/u)?.[0]);
     const first = (publishedYear ? [publishedYear] : [year - 1, year, year + 1])
       .map(value => isoWeekStart(value, number))
       .sort((a, b) => Math.abs(Date.parse(a) - Date.parse(updated)) - Math.abs(Date.parse(b) - Date.parse(updated)))[0];
     if (addDays(first, 6) < today) continue;
-    for (const row of $(table).find("tbody tr").toArray()) {
+    for (const row of rows.slice(1)) {
       const cells = $(row).children("th,td");
       const [startDay, endDay = startDay] = normal(cells.eq(0).text()).toLowerCase().split(/\s*[-–]\s*/u);
       const from = weekdays.indexOf(startDay);
@@ -4841,14 +4983,7 @@ function parsePajalaWeeks($, venue, source, today) {
       if (from < 0 || to < from) continue;
       const values = lines($, cells.eq(1));
       if (!values.length) continue;
-      const generalTimes = [];
-      const lapTimes = [];
-      for (const line of values) {
-        const times = clockRanges(line.replace(/(?<![\d.:])(\d{1,2})\s*[-–]\s*(\d{1,2})(?![\d.:])/gu, "$1:00–$2:00"));
-        if (times === null) throw new Error("Unrecognized Pajala swim hours: " + line);
-        const onlyLap = /^(?:endast\s+)?motionssim\s+\d/iu.test(line);
-        (onlyLap ? lapTimes : generalTimes).push(...times);
-      }
+      const { generalTimes, lapTimes } = splitDay(values);
       for (let day = from; day <= to; day++) {
         const date = addDays(first, day);
         addOverride(exceptions, general, date, generalTimes);
@@ -4856,7 +4991,7 @@ function parsePajalaWeeks($, venue, source, today) {
       }
     }
   }
-  if (!exceptions.length) throw new Error("No current Pajala swimming schedule");
+  if (!standing && !exceptions.length) throw new Error("No current Pajala swimming schedule");
   return { hours, exceptions };
 }
 
@@ -5201,10 +5336,19 @@ const fullClock = text => text.replace(/(?<![\d.:])\b(\d{1,2})(?=\s*[–-]|$)/gu
   .replace(/([–-]\s*\d{1,2})(?![\d.:])/gu, "$1.00");
 
 function parseHogevall($, _venue, source, today) {
+  const tableAfter = title => {
+    const headingNode = heading($, title);
+    if (!headingNode.length) return $();
+    const direct = headingNode.nextAll("table").first().add(headingNode.nextUntil("h2,h3,h4", "table").first()).first();
+    if (direct.length) return direct;
+    // Old Sitevision layout: the heading sits in its own portlet/layout block
+    // and the table in a following one.
+    return headingNode.closest(".sv-text-portlet, .sv-layout").nextAll().find("table").first();
+  };
   const motionTitle = heading($, "^Motionssimmets öppettider$");
   const motionTable = motionTitle.nextUntil("h2,h3,h4", "table").first();
-  const weekdaysTable = heading($, "^Vardagar$").closest(".sv-text-portlet").next(".sv-layout").find("table").first();
-  const weekendTable = heading($, "^Helger, helgdagar och lov$").closest(".sv-layout").next(".sv-layout").find("table").first();
+  const weekdaysTable = tableAfter("^Vardagar$");
+  const weekendTable = tableAfter("^Helger, helgdagar och lov$");
   const receptionTitle = heading($, "^Receptionens öppettider$");
   const reception = parseWeek(lines($, receptionTitle.nextUntil("h2,h3,h4", "p"))
     .map(row => fullClock(row.replace(/\s+till\s+/iu, "–"))));
@@ -5235,14 +5379,17 @@ function parseHogevall($, _venue, source, today) {
     leisure.notes.push("Pass på helger, helgdagar och lov kan bokas tidigast sju dagar i förväg.");
   }
   if (christmasYear) for (const group of hours) {
-    const title = heading($, "^" + group.label + "$");
-    const table = title.closest("caption").closest("table").add(title.next("table")).first();
+    // The Christmas heading is "Receptionen" on the new platform and
+    // "Reception" on the old one; the other groups keep their label.
+    const title = heading($, "^" + (group.label === "Reception" ? "Receptionen" : group.label) + "$");
+    const resolved = title.length ? title : heading($, "^" + group.label + "$");
+    const table = resolved.closest("caption").closest("table").add(resolved.next("table")).add(resolved.nextAll("table").first()).first();
     const rows = tableRows($, table);
     if (!rows.length) throw new Error("Missing Högevall holiday timetable for " + group.label);
     for (const [label, value] of rows) {
       const dates = label.match(/^(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\s+(\p{L}+)(?:\s+(20\d{2}))?/u);
-      const windows = clockRanges(fullClock(value ?? ""));
-      if (!dates || !windows) throw new Error("Unrecognized Högevall holiday hours: " + label);
+      const windows = /^\s*abonnerat\s*$/iu.test(value ?? "") ? [] : clockRanges(fullClock(value ?? ""));
+      if (!dates || windows === null) throw new Error("Unrecognized Högevall holiday hours: " + label);
       const [, day, last, month, year] = dates;
       const from = dateOf(`${day} ${month}`, today, year ?? christmasYear);
       const to = dateOf(`${last ?? day} ${month}`, today, year ?? christmasYear);
@@ -5551,86 +5698,176 @@ function parseVaggerydWeek($, _venue, source, today) {
 
 function parseGullmarsborgHours($, venue, source, today) {
   const definitions = [
-    { match: /^Kassa(?:\/entré)?$/iu, label: "Kassa", kind: "entry" },
+    { match: /^Kassa(?:\/(?:entré|insläpp))?$/iu, label: "Kassa", kind: "entry" },
     { match: /^(?:Simhall\b(?!\s+stängd)|Lek\b)/iu, label: "Simhall", kind: "swim", poolLength: 25 },
     { match: /^(?:Morgon|Kvälls|Motions)sim\b/iu, label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 },
     { match: /^(?:Gym(?:met)?|Simhall\s*&\s*gym)\b/iu, label: "Gym", kind: "gym" },
   ];
   const regularHeading = heading($, "^Ordinarie öppettider$").closest(".sv-text-portlet");
   const regular = regularHeading.next(".sv-vertical");
-  if (!regular.length) throw new Error("Missing Gullmarsborg ordinary timetable");
-  const weeks = definitions.map(() => emptyWeek());
-  const dayLabels = label => label.toLowerCase().split(/\s*(?:,|&|\boch\b)\s*/u)
-    .map(day => weekdays.indexOf(day.replace(/ar$/u, "")));
-  const values = rows => definitions.map(spec => rows.filter(([label]) => spec.match.test(label)).flatMap(([, time]) => {
-    const intervals = clockRanges(time ?? "");
-    if (!intervals) throw new Error("Unrecognized Gullmarsborg opening hours: " + time);
-    return intervals;
-  }));
-  for (const table of regular.find("table").toArray()) {
-    const rows = tableRows($, table);
-    const header = rows[0]?.[0];
-    const nearby = $(table).closest(".sv-text-portlet").prevAll(".sv-text-portlet").find("h2,h3").first().text();
-    const [day] = dayLabels(rows[0]?.[1] ? nearby : header ?? "");
-    if (day < 0 || weeks[0][day] !== null) throw new Error("Unrecognized Gullmarsborg weekly timetable day");
-    values(rows).forEach((intervals, index) => { weeks[index][day] = intervals; });
-  }
-  if (weeks.some(week => week.some(day => day === null)) || weeks[0].some(day => !day.length)) {
-    throw new Error("Incomplete Gullmarsborg weekly timetable");
-  }
-  const paragraphs = lines($, $("p"));
-  const validFrom = dateOf(paragraphs.find(row => /^Tiderna gäller från/iu.test(row)) ?? "", today);
-  const hours = definitions.map((spec, index) => ({
-    ...makeGroup(spec, weeks[index], source), ...(validFrom ? { validFrom } : {}),
-  }));
-
-  const special = heading($, "^Avvikande öppettider").closest(".sv-text-portlet").parent();
-  const publishedWeek = normal(special.find("h3").text()).match(/\bvecka (\d{1,2}) (20\d{2})\b/iu);
-  const monday = publishedWeek && isoWeekStart(Number(publishedWeek[2]), Number(publishedWeek[1]));
-  const exceptions = [];
-  for (const table of special.find("table").toArray()) {
-    const rows = tableRows($, table);
-    const label = rows[0]?.[0] ?? "";
-    const statedDate = dateOf(label, today);
-    const dates = statedDate && !monday ? [statedDate] : monday
-      ? dayLabels(label).filter(day => day >= 0).map(day => addDays(monday, day)) : [];
-    for (const date of dates) {
-      values(rows.slice(1)).forEach((intervals, index) => addOverride(exceptions, hours[index], date, intervals));
+  if (regular.length) {
+    const weeks = definitions.map(() => emptyWeek());
+    const dayLabels = label => label.toLowerCase().split(/\s*(?:,|&|\boch\b)\s*/u)
+      .map(day => weekdays.indexOf(day.replace(/ar$/u, "")));
+    const values = rows => definitions.map(spec => rows.filter(([label]) => spec.match.test(label)).flatMap(([, time]) => {
+      const intervals = clockRanges(time ?? "");
+      if (!intervals) throw new Error("Unrecognized Gullmarsborg opening hours: " + time);
+      return intervals;
+    }));
+    for (const table of regular.find("table").toArray()) {
+      const rows = tableRows($, table);
+      const header = rows[0]?.[0];
+      const nearby = $(table).closest(".sv-text-portlet").prevAll(".sv-text-portlet").find("h2,h3").first().text();
+      const [day] = dayLabels(rows[0]?.[1] ? nearby : header ?? "");
+      if (day < 0 || weeks[0][day] !== null) throw new Error("Unrecognized Gullmarsborg weekly timetable day");
+      values(rows).forEach((intervals, index) => { weeks[index][day] = intervals; });
     }
+    if (weeks.some(week => week.some(day => day === null)) || weeks[0].some(day => !day.length)) {
+      throw new Error("Incomplete Gullmarsborg weekly timetable");
+    }
+    const paragraphs = lines($, $("p"));
+    const validFrom = dateOf(paragraphs.find(row => /^Tiderna gäller från/iu.test(row)) ?? "", today);
+    const hours = definitions.map((spec, index) => ({
+      ...makeGroup(spec, weeks[index], source), ...(validFrom ? { validFrom } : {}),
+    }));
+
+    const special = heading($, "^Avvikande öppettider").closest(".sv-text-portlet").parent();
+    const publishedWeek = normal(special.find("h3").text()).match(/\bvecka (\d{1,2}) (20\d{2})\b/iu);
+    const monday = publishedWeek && isoWeekStart(Number(publishedWeek[2]), Number(publishedWeek[1]));
+    const exceptions = [];
+    for (const table of special.find("table").toArray()) {
+      const rows = tableRows($, table);
+      const label = rows[0]?.[0] ?? "";
+      const statedDate = dateOf(label, today);
+      const dates = statedDate && !monday ? [statedDate] : monday
+        ? dayLabels(label).filter(day => day >= 0).map(day => addDays(monday, day)) : [];
+      for (const date of dates) {
+        values(rows.slice(1)).forEach((intervals, index) => addOverride(exceptions, hours[index], date, intervals));
+      }
+    }
+    const proposal = paragraphs.map(row => row.match(/^Omgång 2 \(([^)]*\b20\d{2})\)/iu)).find(Boolean);
+    const visit = proposal ? {
+      ...venue.visit,
+      notes: [...venue.visit.notes, "Renovering planeras under " + proposal[1].replace(/\s*-\s*/u, "–") + "."],
+    } : venue.visit;
+    return { hours, exceptions, visit };
   }
-  const proposal = paragraphs.map(row => row.match(/^Omgång 2 \(([^)]*\b20\d{2})\)/iu)).find(Boolean);
-  const visit = proposal ? {
-    ...venue.visit,
-    notes: [...venue.visit.notes, "Renovering planeras under " + proposal[1].replace(/\s*-\s*/u, "–") + "."],
-  } : venue.visit;
-  return { hours, exceptions, visit };
+
+  // Christmas-only prose timetable ("Avvikande öppettider JULLOVET 19/12–10/1").
+  const pageText = normal($("main").text());
+  const seasonYears = pageText.match(/jullovet\s+(20\d{2})\s*\/\s*(20\d{2})/iu);
+  const dateOfChristmas = text => {
+    const [, day, month] = text.match(/(\d{1,2})\/(\d{1,2})/u) ?? [];
+    if (!day) return undefined;
+    return dateOf(`${day}/${month}`, today, seasonYears ? Number(month === "12" ? seasonYears[1] : seasonYears[2]) : undefined);
+  };
+  const hours = definitions.map(spec => makeGroup(spec, Array.from({ length: 7 }, () => []), source));
+  const exceptions = [];
+  const notices = [];
+  const obstacle = pageText.match(/hinderbanan är i bassängen\s+(\d{1,2}\/\d{1,2})\s*[–-]\s*(\d{1,2}\/\d{1,2})/iu);
+  if (obstacle) {
+    const from = dateOfChristmas(obstacle[1]);
+    const to = dateOfChristmas(obstacle[2]);
+    if (from && to && from <= to) notices.push({ from, to, text: "Hinderbanan är i bassängen " + obstacle[1] + " – " + obstacle[2], url: source.url });
+  }
+  const blockHeading = /^((?:lörd|sönd|månd|tisd|onsd|torsd|fred)[a-z]*\s+\d{1,2}\/\d{1,2})/iu;
+  let dates = [];
+  let block = new Map();
+  const flush = () => {
+    if (!dates.length) return;
+    // A block with swim hours but no line for a swim group means that group is
+    // closed that day (Motionssim is only listed on Mon/Tue blocks). A block
+    // with no lines at all closes the day. A block with only entry lines leaves
+    // the swim groups alone (last-good hours stand).
+    const hasSwim = [...block.values()].some(([, kind]) => kind === "swim");
+    for (const date of dates) {
+      for (const [index, spec] of definitions.entries()) {
+        if (spec.kind === "entry" && !block.has(index)) continue;
+        const intervals = block.get(index)?.[0] ?? (hasSwim || !block.size ? [] : undefined);
+        if (intervals === undefined) continue;
+        addOverride(exceptions, hours[index], date, intervals);
+      }
+    }
+    block = new Map();
+  };
+  for (const node of $("main h2, main h3, main p").toArray()) {
+    const text = normal($(node).text());
+    if (!text) continue;
+    if (blockHeading.test(text)) {
+      flush();
+      dates = [...text.matchAll(/(\d{1,2})\/(\d{1,2})/gu)].map(match => dateOfChristmas(match[0])).filter(Boolean);
+      continue;
+    }
+    if (!dates.length) continue;
+    const timed = text.match(/^(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})\s*(.*)$/u);
+    const labelled = !timed && text.match(/^([^\d]+?)\s+(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/u);
+    const time = timed?.[1] ?? labelled?.[2];
+    const label = timed?.[2] ?? labelled?.[1] ?? "";
+    if (!time) continue;
+    const intervals = clockRanges(time);
+    if (!intervals?.length) continue;
+    const index = definitions.findIndex(spec => spec.match.test(label.trim()));
+    if (index < 0) continue;
+    block.set(index, [intervals, definitions[index].kind]);
+  }
+  flush();
+  if (!exceptions.length) throw new Error("Missing Gullmarsborg Christmas timetable");
+  return { hours, exceptions, notices };
 }
 
-function parsePoolScheduleTable($, venue, source) {
-  const table = $("main table").filter((_, node) => {
+function parsePoolScheduleTable($, venue, source, today) {
+  const tables = $("main table").filter((_, node) => {
     const header = tableRows($, node)[0] ?? [];
     return header[0] === "Dag" && venue.groups.every(spec => header.some(label => new RegExp(spec.column, "iu").test(label)));
-  }).first();
-  if (!table.length) throw new Error("Missing public pool timetable");
-  const header = tableRows($, table)[0];
+  }).toArray();
+  if (!tables.length) throw new Error("Missing public pool timetable");
+  const rowsOf = table => tableRows($, table).slice(1);
+  const isPlainDay = label => weekdays.indexOf(normal(label ?? "").toLowerCase()) >= 0;
+  const datedLabel = label => {
+    const match = normal(label ?? "").match(/^(\p{L}+)\s+(\d{1,2})\s+(\p{L}+)/u);
+    return match ? dateOf(`${match[2]} ${match[3]}`, today) : undefined;
+  };
+  const ordinary = tables.find(table => rowsOf(table).some(([label]) => isPlainDay(label))) ?? tables[0];
+  const header = tableRows($, ordinary)[0];
+  const readCell = (spec, cell) => {
+    const written = lines($, cell);
+    const schedule = (spec.firstLineOnly ? written.slice(0, 1) : written).filter(line =>
+      !/^(?:skolsim|simskola|vattenträning|bokning|omklädningsrum|\*)/iu.test(line));
+    const windows = schedule.map(line => clockRanges(fullClock(line)));
+    return schedule.length && windows.every(value => value !== null) ? windows.flat() : null;
+  };
   const hours = venue.groups.map(spec => {
     const column = header.findIndex(label => new RegExp(spec.column, "iu").test(label));
     const week = emptyWeek();
-    table.find("tbody tr").each((_, row) => {
+    $(ordinary).find("tbody tr").each((_, row) => {
       const cells = $(row).children("th,td");
       const day = weekdays.indexOf(normal(cells.first().text()).toLowerCase());
       if (day < 0) return;
-      const written = lines($, cells.eq(column));
-      const schedule = (spec.firstLineOnly ? written.slice(0, 1) : written).filter(line =>
-        !/^(?:skolsim|simskola|vattenträning|bokning|omklädningsrum|\*)/iu.test(line));
-      const windows = schedule.map(line => clockRanges(fullClock(line)));
-      if (schedule.length && windows.every(value => value !== null)) week[day] = windows.flat();
+      const windows = readCell(spec, cells.eq(column));
+      if (windows !== null) week[day] = windows;
     });
     return makeGroup(spec, week.map((day, index) => day ?? (venue.closedDays?.includes(index) ? [] : null)), source);
   });
   const holidays = venue.closesPublicHolidays && /stängt på helgdagar/iu.test($("main").text())
     ? publicHolidays.map(name => ({ name, kind: "closed" })) : [];
-  return { hours, holidays };
+  const exceptions = [];
+  for (const table of tables) {
+    if (table === ordinary) continue;
+    const datedHeader = tableRows($, table)[0];
+    $(table).find("tbody tr").each((_, row) => {
+      const cells = $(row).children("th,td");
+      const date = datedLabel(cells.first().text());
+      if (!date || date < today) return;
+      for (const [index, spec] of venue.groups.entries()) {
+        const column = datedHeader.findIndex(name => new RegExp(spec.column, "iu").test(name));
+        if (column < 0) continue;
+        const windows = readCell(spec, cells.eq(column));
+        if (windows === null) continue;
+        addOverride(exceptions, hours[index], date, windows);
+      }
+    });
+  }
+  return { hours, holidays, exceptions };
 }
 
 function parseRimnersbadet($, _venue, source, today) {
@@ -5901,15 +6138,21 @@ function parseWeekdayAdmission($, venue, source, today) {
 
 function parseNoraHours($, _venue, source, today) {
   const page = $("article");
-  const title = page.find("p").filter((_, node) => /^Ordinarie öppettider$/iu.test(normal($(node).text()))).first();
+  const title = page.find("h1,h2,h3").filter((_, node) => /^Ordinarie öppettider$/iu.test(normal($(node).text()))).first();
   const week = weekdays.map(() => []);
-  const rows = lines($, title.next("p"));
+  const rows = lines($, title.nextUntil("h1,h2,h3", "p,ul"));
   if (rows.length < 6) throw new Error("Missing Nora public swimming timetable");
   for (const row of rows) {
     const day = weekdays.indexOf(row.match(weekdayStart)?.[0].toLowerCase());
     if (day < 0) continue;
     const matches = [...row.matchAll(/(\d{1,2})(?:[.:](\d{2}))?\s*[-–]\s*(\d{1,2})(?:[.:](\d{2}))?\s*,?\s*([^,]*)/gu)];
-    if (!matches.length) throw new Error("Missing Nora opening windows for " + row);
+    if (!matches.length) {
+      if (/stängt/iu.test(row)) {
+        week[day] = [];
+        continue;
+      }
+      throw new Error("Missing Nora opening windows for " + row);
+    }
     week[day] = matches.map(([, startHour, startMinute, endHour, endMinute, activity]) => {
       const start = minutes(startHour, startMinute), end = minutes(endHour, endMinute);
       if (!(start < end && end <= 1440)) throw new Error("Invalid Nora swimming interval");
@@ -5941,6 +6184,35 @@ function parseNoraHours($, _venue, source, today) {
         if (date >= today) exceptions.push({ from: date, to: date, cap: minutes(cap[1], cap[2]) });
       }
     }
+  }
+  const christmasTitle = page.find("h1,h2,h3").filter((_, node) => /^Öppettider under jul och nyår 20\d{2}$/iu.test(normal($(node).text()))).first();
+  if (christmasTitle.length) {
+    const christmasYear = Number(normal(christmasTitle.text()).match(/20\d{2}/u)?.[0]);
+    const christmasRows = lines($, christmasTitle.nextUntil("h1,h2,h3", "p,ul"));
+    const published = new Map();
+    for (const row of christmasRows) {
+      if (!/^\d{1,2}\s+\p{L}+/u.test(row)) continue;
+      const date = dateOf(row, today, christmasYear + (/\bjanuari\b/iu.test(row) ? 1 : 0));
+      if (!date) continue;
+      const matches = [...row.matchAll(/(\d{1,2})(?:[.:](\d{2}))?\s*[-–]\s*(\d{1,2})(?:[.:](\d{2}))?\s*,?\s*([^,]*)/gu)];
+      const intervals = matches.map(([, startHour, startMinute, endHour, endMinute, activity]) => {
+        const start = minutes(startHour, startMinute), end = minutes(endHour, endMinute);
+        if (!(start < end && end <= 1440)) return null;
+        const note = /^motionssim/iu.test(activity) ? "Motionssim från 16 år" : /^pensionärsbad/iu.test(activity) ? "Pensionärsbad" : "";
+        return { start, end, ...(note && { note, restricted: true }) };
+      });
+      if (intervals.some(interval => interval === null)) continue;
+      published.set(date, intervals);
+    }
+    const first = [...published.keys()].sort()[0];
+    const resume = christmasRows.map(row => row.match(/Ordinarie öppettider från (\d{1,2} \p{L}+)/iu)?.[1]).find(Boolean);
+    const resumeDate = resume && dateOf(resume, today, christmasYear + 1);
+    if (first && resumeDate && first < resumeDate) {
+      for (let date = first; date < resumeDate; date = addDays(date, 1)) {
+        if (!published.has(date)) published.set(date, []);
+      }
+    }
+    for (const [date, intervals] of published) addOverride(exceptions, group, date, intervals);
   }
   const holidayStart = text.match(/Öppet från (\d{1,2})[.:](\d{2}) tisdag-fredag höstlov/iu);
   if (holidayStart) group.notes.push("Öppet från " + holidayStart[1] + "." + holidayStart[2] + " tisdag–fredag under skollov.");
@@ -6918,9 +7190,16 @@ function parseLammhultSummer($, venue, source, today) {
 
 function parseLuleaIndoor($, venue, source, today) {
   const tables = $("main table");
-  const regular = tables.filter((_, table) => /^Öppettider (?:bassänger|på)/iu.test(normal($(table).find("caption").text()))).first();
-  const changes = tables.filter((_, table) => /^Avvikande öppettider/iu.test(normal($(table).find("caption").text()))).first();
-  const admissions = tables.filter((_, table) => /^Öppettider café och kassa$/iu.test(normal($(table).find("caption").text()))).first();
+  const titled = (table, pattern) => {
+    const caption = normal($(table).find("caption").text());
+    if (pattern.test(caption)) return true;
+    const nearby = $(table).prevAll("h1,h2,h3,h4,p").toArray()
+      .map(node => normal($(node).text())).find(text => text.length > 0);
+    return pattern.test(nearby ?? "");
+  };
+  const regular = tables.filter((_, table) => titled(table, /^Öppettider (?:bassänger|på)/iu)).first();
+  const changes = tables.filter((_, table) => titled(table, /^Avvikande öppettider/iu)).first();
+  const admissions = tables.filter((_, table) => titled(table, /^Öppettider café och kassa$/iu)).first();
   const exceptions = [];
   const notices = [];
   const weekFor = (rows, column, label) => {
@@ -7195,7 +7474,7 @@ function parseStromsundIndoor($, venue, source, today) {
   if (!week.some(intervals => intervals.length)) throw new Error("Missing Strömsund public swimming hours");
   const group = makeGroup({ label: "Allmänbad", kind: "swim" }, week, source);
   const hours = dates.map(([validFrom, validTo]) => ({
-    ...group, label: validFrom.slice(5, 7) === "08" ? "Allmänbad hösttermin" : "Allmänbad vårtermin", validFrom, validTo,
+    ...group, label: "Allmänbad", validFrom, validTo,
   }));
   const exceptions = [];
   const notices = [];
@@ -7609,7 +7888,12 @@ function parseGotlandCalendar($, venue, source, today) {
 
 function parseVetlandaHours($, venue, source, today) {
   const section = heading($, "^" + venue.hoursHeading + "$").closest(".sv-collapsible-content");
-  const headingIn = pattern => section.find("h4").filter((_, node) => pattern.test(normal($(node).text()))).first();
+  const flat = !section.length && heading($, "^Öppettider i " + venue.name + "$");
+  const scope = section.length ? section : flat.length ? flat.nextUntil("h2") : $();
+  // The h4 subsections are siblings inside the flat section (not descendants),
+  // so collect them with filter() as well as find().
+  const h4s = scope.filter("h4").add(scope.find("h4"));
+  const headingIn = pattern => h4s.filter((_, node) => pattern.test(normal($(node).text()))).first();
   const intervals = text => text.split(/,\s*/u).flatMap(part => {
     const note = part.match(/\b(?:babybad|endast remiss\/intyg)\b/iu)?.[0];
     const normalized = part.replace(/\b(\d{1,2})(?:[.:](\d{2}))?\s*[-–]\s*(\d{1,2})(?:[.:](\d{2}))?\b/gu,
@@ -7638,7 +7922,7 @@ function parseVetlandaHours($, venue, source, today) {
     ]);
     hours.push(makeGroup({ label: "Rehabbassängen", kind: "swim", poolKind: "teaching" }, rehabWeek, source));
   }
-  const state = section.find("script").toArray().map(node =>
+  const state = scope.find("script").toArray().map(node =>
     $(node).text().match(/registerInitialState\('[^']+',\s*(\{"ordinaryHours":.*?)\);/su)?.[1]).find(Boolean);
   const calendar = state ? JSON.parse(state).deviantHours : undefined;
   const declaration = headingIn(/^Avvikande öppettider$/iu).next("p");
@@ -7649,7 +7933,7 @@ function parseVetlandaHours($, venue, source, today) {
     : [];
   const holidays = closedHolidays.every(name => Object.hasOwn(knownDates, name))
     ? closedHolidays.map(name => ({ name, kind: "closed" })) : [];
-  if (!Array.isArray(calendar) && !holidays.length) throw new Error("Missing Vetlanda holiday schedule");
+  if (!Array.isArray(calendar) && !holidays.length && !flat.length) throw new Error("Missing Vetlanda holiday schedule");
   const exceptions = [];
   const override = (date, windows) => {
     addOverride(exceptions, hours[0], date, windows);
@@ -7662,7 +7946,7 @@ function parseVetlandaHours($, venue, source, today) {
     }
   };
   const first = addDays(today, -30), last = addDays(today, 180);
-  for (const title of section.find("h4").filter((_, node) => /lovstider|avvikande öppettider/iu.test(normal($(node).text()))).toArray()) {
+  for (const title of h4s.filter((_, node) => /lovstider|avvikande öppettider/iu.test(normal($(node).text()))).toArray()) {
     const block = $(title).nextUntil("h4");
     const week = Number(normal(block.filter("p").text()).match(/\bvecka\s+(\d{1,2})\b/iu)?.[1]);
     if (!(week >= 1 && week <= 53)) continue;
@@ -7672,6 +7956,41 @@ function parseVetlandaHours($, venue, source, today) {
     rowsToWeek(lines($, block.filter("ul"))).forEach((windows, day) => {
       if (windows !== null) override(addDays(monday, day), windows);
     });
+  }
+  const namedDay = label => {
+    const name = label.toLowerCase().replace(/^(?:dagen|dagen efter)\s+/u, "");
+    return Object.hasOwn(knownDates, name) ? knownDates[name]
+      : Object.hasOwn(holidayDates(year + 1), name) ? holidayDates(year + 1)[name] : undefined;
+  };
+  const datedOverrides = (rows, weekStart) => {
+    for (const row of rows) {
+      const label = row.match(weekdayStart)?.[0];
+      const day = weekdays.indexOf(label?.toLowerCase());
+      const named = !label && namedDay(row.split(/:/u)[0]);
+      const dated = row.match(/^(\d{1,2})\s+(\p{L}+)/u);
+      const date = day >= 0 && weekStart ? addDays(weekStart, day)
+        : named ?? (dated ? dateOf(dated[0], today, year + Number(/^januari/iu.test(dated[2]) ? 1 : 0)) : undefined);
+      if (!date || date < first || date > last) continue;
+      const windows = intervals(row.slice((label ?? row.split(/:/u)[0]).length).replace(/^:\s*/u, ""));
+      if (windows.length || /stängt/iu.test(row)) override(date, windows);
+    }
+  };
+  for (const title of h4s.filter((_, node) => /^Jultider$/iu.test(normal($(node).text()))).toArray()) {
+    const block = $(title).nextUntil("h4");
+    let weekStart;
+    for (const node of block.toArray()) {
+      const text = normal($(node).text());
+      const week = text.match(/^Vecka (\d{1,2})$/iu);
+      if (week) {
+        weekStart = [year - 1, year, year + 1].map(value => isoWeekStart(value, Number(week[1])))
+          .find(date => date >= first && date <= last);
+        continue;
+      }
+      if (node.name === "ul" && weekStart) datedOverrides(lines($, $(node)), weekStart);
+    }
+  }
+  for (const title of h4s.filter((_, node) => /^Särskilda öppettider över jul och nyår$/iu.test(normal($(node).text()))).toArray()) {
+    datedOverrides(lines($, $(title).nextUntil("h4", "ul")), undefined);
   }
   for (const row of Array.isArray(calendar) ? calendar : []) {
     if (!/^\d{4}-\d{2}-\d{2}$/u.test(row.date) || row.date < first || row.date > last) continue;
@@ -8709,24 +9028,24 @@ function parseForsnasbadet($, _venue, source) {
 }
 
 function parseKlaralvsbadet($, _venue, source, today) {
-  const publicArea = heading($, "^Allmänhetens bad$").closest(".sv-collapsible-content");
-  const motionArea = heading($, "^Motionssim$").closest(".sv-collapsible-content");
-  const rows = (area, title) => lines($, area.find("h2").filter((_, node) =>
-    title.test(normal($(node).text()))).first().nextUntil("h2", "p,ul"));
-  const weeklyRows = area => rows(area, /^Öppettider$/iu).filter(row => weekdayStart.test(row));
-  const publicWeek = parseWeek(weeklyRows(publicArea).map(fullClock));
-  const motionWeek = parseWeek(weeklyRows(motionArea).map(fullClock));
-  const limit = lines($, publicArea).find(row => /insläpp stänger.*före badtidens slut/iu.test(row));
+  const blocks = $("main h2").toArray().map(node => ({ title: normal($(node).text()), nodes: $(node).nextUntil("h2") }));
+  const blockText = block => lines($, block?.nodes ?? $()).join(" ");
+  const cleanRow = row => fullClock(row.replace(/\s*\([^)]*\)/gu, "").replace(/\*.*$/u, "").trim());
+  const weeklyRows = block => lines($, block?.nodes.filter("p,ul") ?? $()).filter(row => weekdayStart.test(row)).map(cleanRow);
+  const ordinary = blocks.find(block => /^Ordinarie öppettider$/iu.test(block.title));
+  const publicWeek = parseWeek(weeklyRows(ordinary));
+  const motionBlock = blocks.find(block => /^Öppettider$/iu.test(block.title) && /motionssim/iu.test(blockText(block)));
+  const motionWeek = parseWeek(weeklyRows(motionBlock));
+  const pensionBlock = blocks.find(block => /^Öppettider$/iu.test(block.title) && /pensionärsbad/iu.test(blockText(block)));
+  const pensionWeek = parseWeek(weeklyRows(pensionBlock));
+  const limit = lines($, $("main")).find(row => /insläpp stänger.*före badtidens slut/iu.test(row));
   const lead = /en halvtimme/iu.test(limit ?? "") ? 30 : Number(limit?.match(/(\d+) minuter/iu)?.[1]);
   if (!Number.isFinite(lead) || publicWeek.filter(day => day?.length).length < 5
     || !motionWeek.some(day => day?.length)) throw new Error("Incomplete Klarälvsbadet hours");
-  const yearMatch = normal($("main").text()).match(/sidan uppdaterad:\s*(20\d{2})-(\d{2})-\d{2}/iu);
-  const decemberYear = yearMatch && Number(yearMatch[1]) - (Number(yearMatch[2]) <= 2 ? 1 : 0);
-  const specialRows = rows(publicArea, /^Öppettider under högtider/iu);
-  const christmasRows = rows(publicArea, /^Öppettider under jullovet$/iu);
-  if (christmasRows.length && !decemberYear) throw new Error("Missing Klarälvsbadet Christmas schedule year");
-  const specialDate = row => dateOf(row, today, decemberYear
-    ? decemberYear + (/\bjanuari\b/iu.test(row) ? 1 : 0) : undefined);
+  const yearBase = Number(today.slice(0, 4)) - (Number(today.slice(5, 7)) === 1 ? 1 : 0);
+  const specialRows = lines($, blocks.find(block => /^Öppettider under högtider/iu.test(block.title))?.nodes.filter("p,ul") ?? $());
+  const christmasRows = lines($, blocks.find(block => /^Öppettider under jullovet$/iu.test(block.title))?.nodes.filter("p,ul") ?? $());
+  const specialDate = row => dateOf(row, today, yearBase + (/\bjanuari\b/iu.test(row) ? 1 : 0));
   const published = new Map([...specialRows, ...christmasRows].flatMap(row => {
     const time = row.match(/^\d+\s+\p{L}+(?:\s+\([^)]*\))?\s+öppet(?: kl\.?)?\s+(.+)$/iu)?.[1];
     const date = time && specialDate(row);
@@ -8740,15 +9059,24 @@ function parseKlaralvsbadet($, _venue, source, today) {
       if (!published.has(date)) published.set(date, []);
     }
   }
-  const week = publicWeek.map((day, index) => [...(day ?? []), ...(motionWeek[index] ?? [])
-    .map(interval => ({ ...interval, restricted: true, note: "Motionssim från 14 år" }))]);
+  const week = publicWeek.map((day, index) => [...(day ?? []),
+    ...(motionWeek[index] ?? []).map(interval => ({ ...interval, restricted: true, note: "Motionssim från 14 år" })),
+    ...(pensionWeek[index] ?? []).map(interval => ({ ...interval, restricted: true, note: "Pensionärsbad" }))]);
+  const receptionBlock = blocks.find(block => /^Öppettider$/iu.test(block.title) && /måndag:.*tisdag:/iu.test(blockText(block)));
+  const receptionRows = lines($, receptionBlock?.nodes.filter("p,ul") ?? $())
+    .flatMap(row => row.split(/(?=(?:måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag)\s*:)/iu))
+    .filter(row => weekdayStart.test(row)).map(cleanRow);
+  const receptionWeek = parseWeek(receptionRows);
   const admission = intervals => intervals.map(interval => ({ ...interval, end: interval.end - lead }))
     .filter(({ start, end }) => start < end);
   const swim = makeGroup({ label: "Simhall", kind: "swim" }, week, source);
-  const entry = makeGroup({ label: "Insläpp", kind: "entry" }, week.map(admission), source);
+  const entry = makeGroup({ label: "Insläpp", kind: "entry" },
+    receptionWeek.some(day => day?.length) ? receptionWeek : week.map(admission), source);
   const exceptions = [];
   for (const [date, intervals] of published) {
     addOverride(exceptions, swim, date, intervals);
+    // The reception's own Christmas lists repeat the pool hours minus the
+    // 30-minute lead, so the lead rule covers the entry exceptions too.
     addOverride(exceptions, entry, date, admission(intervals));
   }
   return { hours: [swim, entry], exceptions };
@@ -8903,8 +9231,8 @@ function arvikaComboSchedules($, venue, source, today) {
 
 function parseArvika($, venue, source, today) {
   const rows = lines($, $("main"));
-  const schedule = rows.filter(row => weekdayStart.test(row) && /:\s*kl\.?\s*\d/iu.test(row));
-  const week = parseWeek(schedule.map(row => row.replace(/:\s*kl\.?\s*/iu, ": ")));
+  const schedule = rows.filter(row => weekdayStart.test(row) && /:\s*(?:klockan|kl\.?)\s*\d/iu.test(row));
+  const week = parseWeek(schedule.map(row => row.replace(/:\s*(?:klockan|kl\.?)\s*/iu, ": ")));
   if (week.some(value => value === null)) throw new Error("Incomplete Arvika swimming schedule");
   const morning = rows.find(row => /morgonsim.*månads-, halvårs-, eller helårskort/iu.test(row));
   const staffed = morning?.match(/receptionen är bemannad från kl\.?\s*(\d{1,2})[.:](\d{2})/iu);
@@ -10594,7 +10922,7 @@ function parseParydSummer($, _venue, source, today) {
   return result;
 }
 
-function parsePilangenHours($, _venue, source) {
+function parsePilangenHours($, _venue, source, today) {
   const panelFor = title => heading($, "^" + title + "$").closest("[class*='Preview_column__']");
   const specifications = [
     { title: "Stora bassängen", label: "Stora bassängen", kind: "swim", poolKind: "lap", poolLength: 25 },
@@ -10605,9 +10933,13 @@ function parsePilangenHours($, _venue, source) {
     const match = row.match(/^(\*+)\s*(.+)$/u);
     return match ? [[match[1], match[2]]] : [];
   }));
+  const weekdayTable = panel => panel.find("table").toArray()
+    .find(table => tableRows($, table).some(([label]) => weekdays.indexOf((label ?? "").toLowerCase()) >= 0));
   const schedule = specifications.map(spec => {
     const week = emptyWeek();
-    for (const [label, ...cells] of tableRows($, panelFor(spec.title).find("table").first())) {
+    const table = weekdayTable(panelFor(spec.title));
+    if (!table) throw new Error("Incomplete Pilängsbadet timetable: " + spec.title);
+    for (const [label, ...cells] of tableRows($, table)) {
       const day = weekdays.indexOf(label.toLowerCase());
       if (day < 0) continue;
       week[day] = cells.flatMap(cell => {
@@ -10634,7 +10966,25 @@ function parsePilangenHours($, _venue, source) {
     if (week.some(value => value === null)) throw new Error("Incomplete Pilängsbadet timetable: " + spec.title);
     return makeGroup(spec, week, source);
   });
-  return { hours: schedule };
+  const exceptions = [];
+  const datedRows = table => tableRows($, table).map(([label, value]) => {
+    const date = /^(\p{L}{3,4})\s+(\d{1,2})\/(\d{1,2})$/u.test(label ?? "") && dateOf(label.replace(/^\p{L}{3,4}\s+/u, ""), today);
+    return date ? [date, value ?? ""] : null;
+  }).filter(Boolean);
+  for (const spec of specifications.slice(0, 2)) {
+    const panel = panelFor(spec.title);
+    for (const table of panel.find("table").toArray()) {
+      if (table === weekdayTable(panel)) continue;
+      const headingText = normal($(table).prevAll("h1,h2,h3,h4").first().text());
+      if (!new RegExp("^" + spec.title + "(?:\\s*&\\s*bastu)?$", "iu").test(headingText)) continue;
+      for (const [date, value] of datedRows(table)) {
+        const intervals = /^\s*stängt\s*$/iu.test(value) ? [] : clockRanges(value);
+        if (intervals === null) throw new Error("Unrecognized Pilängsbadet holiday hours: " + value);
+        addOverride(exceptions, schedule[specifications.indexOf(spec)], date, intervals);
+      }
+    }
+  }
+  return { hours: schedule, exceptions };
 }
 
 function parseVattnetsHus($, venue, source, today) {
@@ -12920,8 +13270,22 @@ function publicPoolHolidays($, today) {
 
 function parseTranasHours($, venue, source, today) {
   const regular = heading($, "^Ordinarie öppettider$").nextUntil("h2");
-  const tableFor = (region, spec) => region.filter("details").filter((_, node) =>
-    new RegExp(spec.heading, "iu").test(normal($(node).children("summary").text()))).find("table").first();
+  const tableFor = (region, spec) => {
+    const details = region.filter("details").filter((_, node) =>
+      new RegExp(spec.heading, "iu").test(normal($(node).children("summary").text()))).find("table").first();
+    if (details.length) return details;
+    const headingNode = region.find("h1,h2,h3,h4,p,strong").filter((_, node) =>
+      new RegExp("^" + spec.heading + "$", "iu").test(normal($(node).text()))).first();
+    // The heading may be a <strong> inside a <p>; walk up until an ancestor
+    // has a following table.
+    let anchor = headingNode;
+    let table = $();
+    while (anchor.length && !table.length) {
+      table = anchor.nextAll("table").first();
+      anchor = anchor.parent();
+    }
+    return table;
+  };
   const intervals = (text, spec) => {
     const times = text.replace(/(?<![\d.:])(\d{1,2})\s*[-–]\s*(\d{1,2})(?![\d.:])/gu, "$1.00–$2.00");
     const note = /hinderbana/iu.test(text) ? "Hinderbana" : text.includes("*") ? "Halv eller delad bassäng" : undefined;
@@ -12945,23 +13309,37 @@ function parseTranasHours($, venue, source, today) {
   const deviations = $("main h2").filter((_, node) => /^Öppettider\s+(?:jullov|sportlov|påsklov|höstlov)/iu.test(normal($(node).text())));
   for (const node of deviations.toArray()) {
     const region = $(node).nextUntil("h2");
-    const dates = normal(region.filter("p").text()).match(/perioden\s+(\d{1,2}\/\d{1,2})\s*[-–]\s*(\d{1,2}\/\d{1,2})/iu);
-    if (!dates) throw new Error("Missing Tranås holiday timetable dates");
+    const intro = normal(region.filter("p").text());
+    const dated = intro.match(/perioden\s+(\d{1,2}\/\d{1,2})\s*[-–]\s*(\d{1,2}\/\d{1,2})/iu)
+      ?? intro.match(/mellan\s+(\d{1,2}\s+\p{L}+)\s+och\s+(\d{1,2}\s+\p{L}+)/iu);
+    if (!dated) throw new Error("Missing Tranås holiday timetable dates");
     const season = normal($(node).text()).match(/\b(?:20)?(\d{2})(?:\/(?:20)?(\d{2}))?$/u);
     const year = season ? 2000 + Number(season[1]) : Number(today.slice(0, 4));
-    const from = dateOf(dates[1], today, year);
-    const to = dateOf(dates[2], today, season?.[2] ? 2000 + Number(season[2]) : year);
+    const from = dateOf(dated[1], today, year);
+    const to = dateOf(dated[2], today, season?.[2] ? 2000 + Number(season[2]) : year);
     if (!from || !to || from > to || Date.parse(to) - Date.parse(from) > 31 * 86400000) {
       throw new Error("Invalid Tranås holiday timetable period");
     }
     for (const [index, group] of hours.entries()) {
       const spec = venue.groups[index];
       const windows = new Map();
-      for (const [, publishedDate, times] of readRows(tableFor(region, spec))) {
-        const key = [Number(from.slice(0, 4)), Number(to.slice(0, 4))]
-          .map(value => dateOf(publishedDate.join(" "), today, value)).find(date => date && date >= from && date <= to);
-        if (key) windows.set(key, times.flatMap(text => intervals(text, spec)));
-      }
+      const readTable = (table, note) => {
+        for (const row of readRows(table)) {
+          const [first, second, third] = row;
+          const publishedDate = third ? second : first;
+          const times = third ? third : second;
+          const key = [Number(from.slice(0, 4)), Number(to.slice(0, 4))]
+            .map(value => dateOf(publishedDate.join(" "), today, value)).find(date => date && date >= from && date <= to);
+          if (!key) continue;
+          const slots = times.flatMap(text => intervals(text, spec))
+            .map(window => note ? { ...window, note } : window);
+          windows.set(key, [...(windows.get(key) ?? []), ...slots]);
+        }
+      };
+      readTable(tableFor(region, spec));
+      // The Christmas Hinderbanan table lists the obstacle-course sessions
+      // separately; they are Familjebad hours with the "Hinderbana" note.
+      if (spec.label === "Familjebad") readTable(tableFor(region, { heading: "^Hinderbana$" }), "Hinderbana");
       for (let date = from; date <= to; date = addDays(date, 1)) addOverride(exceptions, group, date, windows.get(date) ?? []);
     }
   }
@@ -13729,7 +14107,8 @@ function parseSpaDayHours($, venue, source, today, accessPage) {
   if (match && !text.includes(match)) {
     throw new Error("Unrecognized published spa timetable for " + venue.name);
   }
-  const readRanges = range => clockRanges(fullClock(range.replace(/\s+till\s+/giu, "–")));
+  const readRanges = range => clockRanges(fullClock(range.replace(/\s+till\s+/giu, "–")
+    .replace(/([–-]\s*)00([.:])00(?![\d.:])/gu, (_match, dash, sep) => `${dash}24${sep}00`)));
   const spec = venue.groups[0];
   const readWeek = (rules, published, closedUnlistedDays) => {
     const week = closedUnlistedDays ? weekdays.map(() => []) : emptyWeek();
@@ -13821,6 +14200,103 @@ function parseElementsSundsvall($, venue, source, _today, faq) {
     throw new Error("Missing Elements Sundsvall drop-in terms");
   }
   return parseStrawberrySpaHours($, venue, source);
+}
+
+function parseVanaSpa($, venue, source, today) {
+  const scope = $("main").length ? $("main") : $("body");
+  const title = heading($, "^Öppettider$");
+  let block;
+  if (title.length) {
+    block = lines($, title.nextUntil("h1,h2,h3,h4,h5,h6"));
+  } else {
+    // Vasastan publishes the spa hours inline ("Öppettider Spa, Måndag-fredag ...")
+    // instead of under an Öppettider heading.
+    const spa = scope.find("p,li").toArray()
+      .map(node => normal($(node).text()))
+      .find(text => /Öppettider Spa/iu.test(text));
+    if (!spa) throw new Error("Missing Vana Spa opening hours for " + venue.name);
+    block = [spa.slice(spa.search(/Öppettider Spa/iu) + "Öppettider Spa".length)];
+  }
+  // The gym hours follow the spa hours on the same page (Vasastan: same
+  // paragraph; Borlänge: a later "Öppettider gym" section). Cut there.
+  const text = block.join("\n").split(/Öppettider Gym/iu)[0];
+  const segments = text.split("\n").flatMap(line =>
+    // Split a comma-separated line at weekday boundaries, but never inside
+    // a weekday list ("Måndag, tisdag: 09.00-21.30" stays one line: the
+    // weekday there is followed by a comma or a colon, not a range dash
+    // or a time).
+    line.split(/,\s*(?=(?:måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag)(?:\s*[-–]|\s+\d))/iu));
+  // Ranges past midnight (Snäckviken Fri 13.00-01.00, Sat 10.00-01.00) are
+  // split at 24:00, with the spill carried to the next day.
+  const overnight = [];
+  const rewritten = segments.map(segment => {
+    const prefix = segment.match(/^(.*?)(?=\d{1,2}[.:]\d{2})/u)?.[1] ?? "";
+    const last = [...prefix.toLowerCase().matchAll(/måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag/gu)]
+      .map(match => weekdays.indexOf(match[0])).at(-1);
+    if (last === undefined) return segment;
+    return segment.replace(/(\d{1,2}[.:]\d{2})\s*[-–]\s*(\d{1,2}[.:]\d{2})/gu, (match, start, end) => {
+      if (minutes(...start.split(/[.:]/u)) < minutes(...end.split(/[.:]/u))) return match;
+      overnight.push(weekdays[(last + 1) % 7] + ": 00.00-" + end);
+      return start + "-24.00";
+    });
+  });
+  const week = parseWeek([...rewritten, ...overnight]).map(day => day ?? []);
+  if (!week.some(day => day.length)) throw new Error("Missing Vana Spa opening hours for " + venue.name);
+  const group = makeGroup(venue.groups[0],
+    week.map(day => [...day].sort((a, b) => a.start - b.start)), source);
+  const exceptions = [];
+  for (const rule of venue.vanaSpaExceptions ?? []) {
+    if (rule.to < today) continue;
+    const match = text.match(new RegExp(rule.pattern, "imu"));
+    if (!match) throw new Error("Missing reviewed Vana Spa exception for " + venue.name + " on " + rule.from);
+    const intervals = match[1] ? clockRanges(match[1]) : [];
+    if (intervals === null) throw new Error("Invalid reviewed Vana Spa exception for " + venue.name + " on " + rule.from);
+    for (let date = rule.from; date <= rule.to; date = addDays(date, 1)) addOverride(exceptions, group, date, intervals);
+  }
+// NOTE (2026-12-10, held): the seed keeps reservationOnly for these
+  // bookable day spas, as do the already-wired Sense Spa and Wellbox.
+  // Dropping the flag is a product decision for Joakim; flip it by
+  // removing reservationOnly from the seed entries and returning
+  // reservationOnly: false here.
+  return { hours: [group], exceptions };
+}
+
+function parseElementsGoteborg($, venue, source, today, faq) {
+  if (!faq || !lines(faq, faq("main p")).some(row => /Vi tar emot dropin i mån av plats/iu.test(row))) {
+    throw new Error("Missing Elements Göteborg drop-in terms");
+  }
+  if (venue.requiredText && !normal($("main").text() || $("body").text()).includes(venue.requiredText)) {
+    throw new Error("Unrecognized Elements Göteborg visit page");
+  }
+  const title = heading($, "^Öppettider$");
+  const rows = lines($, title.nextUntil("h1,h2,h3,h4", "p"))
+    .filter(row => !/^Måndag: Endast på förfrågan$/iu.test(row));
+  const week = parseWeek(rows).map(day => day ?? []);
+  if (!week.some(day => day.length)) throw new Error("Missing Elements Göteborg spa hours");
+  const group = makeGroup(venue.groups[0], week, source);
+  const exceptions = [];
+  const closed = rows.map(row => row.match(/Stängt (\d{1,2})-(\d{1,2}) (\p{L}+)/u)).find(Boolean);
+  if (closed) {
+    const from = dateOf(closed[1] + " " + closed[3], today);
+    const to = dateOf(closed[2] + " " + closed[3], today);
+    if (!from || !to) throw new Error("Invalid Elements Göteborg holiday closure");
+    for (let date = from; date <= to; date = addDays(date, 1)) addOverride(exceptions, group, date, []);
+  }
+  const altered = rows.map(row => row.match(/^(\p{L}+) (\d{1,2})\/(\d{1,2}): Öppet (\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/u)).find(Boolean);
+  if (altered) {
+    const date = dateOf(altered[2] + "/" + altered[3], today);
+    const intervals = clockRanges(altered[4]);
+    if (!date || !intervals?.length || weekday(date) !== weekdays.indexOf(altered[1].toLowerCase())) {
+      throw new Error("Invalid Elements Göteborg holiday hours");
+    }
+    addOverride(exceptions, group, date, intervals);
+  }
+// NOTE (2026-12-10, held): the seed keeps reservationOnly for these
+  // bookable day spas, as do the already-wired Sense Spa and Wellbox.
+  // Dropping the flag is a product decision for Joakim; flip it by
+  // removing reservationOnly from the seed entries and returning
+  // reservationOnly: false here.
+  return { hours: [group], exceptions };
 }
 
 function parseHotelSkansenSpa($, venue, source, today) {
@@ -14053,7 +14529,7 @@ function parseOasenKungsholmen($, venue, source, _today, schedulePage) {
   const index = venue.hoursCalendarUrl;
   const origin = new URL(index).origin;
   const schedules = new Set((schedulePage?.("a[href]").toArray() ?? []).flatMap(node => {
-    if (!/^Bassängschema(?:\s|$)/iu.test(normal(schedulePage(node).text()))) return [];
+    if (!/bassängschema/iu.test(normal(schedulePage(node).text()))) return [];
     const url = URL.parse(schedulePage(node).attr("href"), index);
     return url?.origin === origin && /^\/uploads\/[^/]+\/[^/]+\.pdf$/iu.test(url.pathname) ? [url.href] : [];
   }));
@@ -14236,11 +14712,16 @@ function parseVattufjall($, _venue, source, today) {
       if (date && validFrom && validTo && validFrom <= date && date <= validTo) addOverride(exceptions, group, date, intervals);
       continue;
     }
-    const days = day.toLowerCase().split(/\s*[–-]\s*/u).map(name => weekdays.indexOf(name));
+    const closedNote = day.match(/\(\s*(?:måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag)\s+(\d{1,2})\s+(\p{L}+)\s+bad stängt\s*\)/iu);
+    const days = day.replace(/\([^)]*\)/gu, "").toLowerCase().split(/\s*[–-]\s*/u).map(name => weekdays.indexOf(name.trim()));
     const first = days[0];
     const last = days.at(-1);
     if (first < 0 || last < first) throw new Error("Unrecognized Vattufjäll opening days");
     for (let index = first; index <= last; index++) week[index] = intervals;
+    if (closedNote) {
+      const date = dateOf(`${closedNote[1]} ${closedNote[2]}`, today);
+      if (date && validFrom && validTo && validFrom <= date && date <= validTo) addOverride(exceptions, group, date, []);
+    }
   }
   if (!validFrom || !validTo || validTo < validFrom || week.some(day => day === null)) {
     throw new Error("Incomplete Vattufjäll swimming season");
@@ -15455,7 +15936,7 @@ function parseFilipstadSwim($, venue, source, today) {
   let weekday = -1;
   for (const node of rows) {
     const text = lines($, node)[0] ?? "";
-    if (/^Avvikande öppettider/iu.test(text)) break;
+    if ((node.name === "h2" || node.name === "h3") && /^Avvikande öppettider/iu.test(text)) break;
     const day = weekdays.indexOf(text.toLowerCase());
     if (day >= 0) {
       weekday = day;
@@ -15503,6 +15984,47 @@ function parseFilipstadSwim($, venue, source, today) {
       addOverride(exceptions, group, date, intervals);
     }
   }
+  const christmasTitle = heading($, "^Öppettider jul och nyår 20\\d{2}/20\\d{2}$");
+  if (christmasTitle.length) {
+    const christmasYears = normal(christmasTitle.text()).match(/20\d{2}\/20\d{2}/u)?.[0].split("/").map(Number);
+    const table = christmasTitle.nextAll("table").first();
+    const typePatterns = [/^Allmänt bad/iu, /^Motionssim/iu, /^Rehab/iu, /^Knattebad/iu, /^Vuxenbad|^Pensionärsbad/iu];
+    for (const row of table.find("tr").toArray()) {
+      const cells = $(row).children("th,td");
+      const label = normal(cells.eq(0).text());
+      const dateMatch = label.match(/^(\p{L}+)\s+(\d{1,2})\/(\d{1,2})/u);
+      if (!dateMatch) continue;
+      const [, , day, month] = dateMatch;
+      const date = dateOf(`${day}/${month}`, today, christmasYears ? christmasYears[month === "12" ? 0 : 1] : undefined);
+      if (!date || date < today) continue;
+      const time = lines($, cells.eq(1)).join(" ");
+      if (/^\s*stängt\s*$/iu.test(time)) {
+        for (const group of hours) addOverride(exceptions, group, date, []);
+        continue;
+      }
+      const slots = lines($, cells.eq(1)).map((line, lineIndex) => ({
+        interval: clockRanges(fullClock(line))?.[0],
+        type: lines($, cells.eq(2))[lineIndex] ?? "",
+      })).filter(slot => slot.interval);
+      const weekday = (new Date(date + "T12:00:00Z").getUTCDay() + 6) % 7;
+      // The weekly windows already end at (published close − cutoff), so the
+      // cap is the week's max end as-is — subtracting the cutoff again would
+      // close the pool an hour early. On weekdays with no ordinary hours
+      // (e.g. Sundays, normally Uthyrning only) there is no cap: the
+      // Christmas row's own times stand.
+      const ends = week.flatMap(group => group[weekday].map(window => window.end));
+      const poolEnd = ends.length ? Math.max(...ends) : Infinity;
+      for (const [index, pattern] of typePatterns.entries()) {
+        const intervals = slots.filter(slot => pattern.test(slot.type)).map(slot => slot.interval);
+        if (!intervals.length) continue;
+        const capped = intervals.map(window => ({ ...window, end: Math.min(window.end, poolEnd) }))
+          .filter(window => window.start < window.end);
+        const restriction = index === 4
+          ? { restricted: true, note: slots.find(slot => pattern.test(slot.type))?.type.split(",")[0] } : {};
+        addOverride(exceptions, hours[index], date, capped.map(window => ({ ...window, ...restriction })));
+      }
+    }
+  }
   return { hours, exceptions };
 }
 
@@ -15514,7 +16036,10 @@ function parseStorforsSwim($, venue, source, _today, schoolPage) {
   const [, season, year] = term;
   const termName = /^hösten$/iu.test(season) ? "hösttermin" : "vårtermin";
   const termPattern = new RegExp(`^Elevernas ${termName} (${year}-\\d{2}-\\d{2})\\s*[-–]\\s*(${year}-\\d{2}-\\d{2})`, "iu");
-  const calendar = lines(schoolPage, schoolPage("body p"));
+  const calendar = [
+    ...lines(schoolPage, schoolPage("body p")),
+    ...tableRows(schoolPage, schoolPage("table")).map(cells => cells.join(" ")),
+  ];
   const dates = calendar.map(row => row.match(termPattern)).find(Boolean);
   const windows = clockRanges(time);
   if (!dates || !windows?.length) throw new Error("Invalid Storfors drop-in schedule");
@@ -15525,8 +16050,9 @@ function parseStorforsSwim($, venue, source, _today, schoolPage) {
   if (rows.some(row => /inga kurser eller motionssim under skolans lov/iu.test(row))) {
     const holidays = termName === "hösttermin" ? ["höstlov"] : ["sportlov", "påsklov"];
     for (const holiday of holidays) {
-      const pattern = new RegExp(`^${holiday}\\s+vecka\\s*(\\d{1,2})$`, "iu");
-      const number = calendar.map(row => row.match(pattern)).find(Boolean)?.[1];
+      const pattern = new RegExp(`^${holiday}\\s+(?:vecka\\s+(\\d{1,2})|v\\.?\\s*(\\d{1,2}))$`, "iu");
+      const found = calendar.map(row => row.match(pattern)).find(Boolean);
+      const number = found?.[1] ?? found?.[2];
       if (number) {
         const from = isoWeekStart(Number(year), Number(number));
         if (from && from <= validTo && addDays(from, 6) >= validFrom) {
@@ -16606,6 +17132,15 @@ function parseMarieviksbadet($, venue, source, _today, facility) {
 
 const parsers = {
   datedHjortvikenPass: parseHjortvikenPass,
+  lokaBrunnSpa: parseLokaBrunn,
+  akersbergSpa: parseAkersbergSpa,
+  falkenbergStrandbad: parseFalkenbergStrandbad,
+  elleryBeachHouse: parseElleryBeachHouse,
+  tylosandSpa: parseTylosandSpa,
+  frostSpa: parseFrostSpa,
+  datedSkreaPool: parseSkreaPool,
+  toftaPool: parseToftaPool,
+  marholmenSpa: parseMarholmenSpa,
   datedMarieviksbadet: parseMarieviksbadet,
   vallentunaSwim: parseVallentunaSwim,
   boxholmSwim: parseBoxholmSwim,
@@ -16648,6 +17183,7 @@ const parsers = {
   datedMoliden: parseMoliden,
   lunnevibadet: parseLunnevibadet,
   borgholmHours: parseBorgholmHours,
+  borgholmKallbadhus: parseBorgholmKallbadhus,
   kramforsPoolHours: parseKramforsPoolHours,
   akerbobadetHours: parseAkerbobadetHours,
   datedAkerbobadetOutdoor: parseAkerbobadetOutdoor,
@@ -16985,6 +17521,8 @@ const parsers = {
   elementsUmea: parseElementsUmea,
   elementsStockholm: parseElementsStockholm,
   elementsSundsvall: parseElementsSundsvall,
+  vanaSpa: parseVanaSpa,
+  elementsGoteborg: parseElementsGoteborg,
   hotelSkansenSpa: parseHotelSkansenSpa,
   ronnebyGardenSpa: parseRonnebyGardenSpa,
   datedVisbySummerPools: parseVisbySummerPools,
@@ -17104,6 +17642,9 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
       hours: previousSection.hours, exceptions: dated, hoursSource: previousSection.sources.hours,
     });
   }
+  if (venue.id === "gullmarsborgs-simhall" && !timetable.closure && previousSection?.hours.length) {
+    Object.assign(timetable, { hours: [...previousSection.hours, ...timetable.hours] });
+  }
   const { hours = [], exceptions = [], holidays = [], notices = [], visit = venue.visit } = timetable;
   const month = Number(today.slice(5, 7));
   const summerOutdoor = venue.environment === "outdoor" && venue.outdoorSummerOnly && (month >= 11 || month <= 3)
@@ -17146,7 +17687,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   ]);
   const section = {
     id: venue.id, name: venue.name, environment: venue.environment ?? "indoor", website: venue.url,
-    district: venue.district, ...factsData, hours: [...hours, ...(irregular.hours ?? [])], exceptions: [...exceptions, ...irregular.exceptions],
+    district: venue.district, ...factsData, hours: [...hours, ...(irregular.hours ?? [])], exceptions: venue.format === "noraHours" ? [...irregular.exceptions, ...exceptions] : [...exceptions, ...irregular.exceptions],
     closure: closure && venue.closureUnavailableAmenities ? { ...closure, unavailableAmenities: venue.closureUnavailableAmenities } : closure,
     holidays,
     notices: [...notices, ...irregular.notices], pools: timetable.pools ?? venue.pools ?? [],

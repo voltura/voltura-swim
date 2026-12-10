@@ -20,6 +20,12 @@
     "evidence": ["^Handikapplift\\.?$"],
     "summary": "Simhallen har en lift för personer med rörelsenedsättning. Fråga simhallen var liften kan användas."
   },
+  "angered-arena": {
+    "url": "https://goteborg.se/wps/portal/enheter/angered-arena/infor-ditt-besok/sa-funkar-det-hos-oss",
+    "heading": "Tillgänglighet",
+    "evidence": ["Två flexomklädningsrum\\. Dessa är till för personer med funktionsnedsättning och deras ledsagare", "Undervisnings- och rehabbassängen har höj- och sänkbar botten", "En höj- och sänkbar hiss till bassängen", "En lift i simhallen, som hanteras av personalen, för att hjälpa besökaren upp och ner i vattnet"],
+    "summary": "Simhallen har en lift som personalen hanterar för att hjälpa besökare upp och ner i vattnet, och en höj- och sänkbar hiss till bassängen. Undervisnings- och rehabbassängen har höj- och sänkbar botten. Flexomklädningsrum finns för personer med funktionsnedsättning och deras ledsagare."
+  },
   "arena-skovde": {
     "url": "https://arenaskovde.se/om-arena-skovde/fragor-och-svar/",
     "evidence": ["Vi har omklädningsrum med könsneutralt omklädning-/duschrum.*brukare med assistent", "tillgängliga i mån av plats\\. Meddela er önskan i vår reception"],
@@ -30,6 +36,12 @@
     "heading": "Totalrenovering",
     "evidence": ["Även RWC-toaletten har gjorts större då den var en aning för liten tidigare\\. Här finns nu även en dusch\\."],
     "summary": "Omklädningsbyggnaden har en rullstolsanpassad toalett med dusch."
+  },
+  "askims-simhall": {
+    "available": false,
+    "url": "https://goteborg.se/wps/portal/enheter/askims-simhall/infor-ditt-besok/sa-funkar-det-hos-oss",
+    "evidence": ["Det finns inget eget omklädningsrum för personer med funktionsnedsättning\\.", "Det finns ingen ramp eller lift ner i vattnet\\.", "Toaletter anpassade för personer med funktionsnedsättning finns i omklädningsrummen för dam samt herr och ute vid receptionen\\.", "I duschrummen finns duschstolar\\."],
+    "summary": "I Askims simhall (25-metersbassäng och undervisningsbassäng) finns ingen ramp eller lift ner i vattnet. Det finns inget eget omklädningsrum för personer med funktionsnedsättning. Anpassade toaletter finns i dam- och herromklädningsrummen och ute vid receptionen, och det finns duschstolar i duschrummen."
   },
   "barnens-gard-vattenland": {
     "url": "https://barnensgard.se/vi-tipsar/planera-ditt-besok/",
@@ -53,6 +65,16 @@
     "heading": "Aurora Spa",
     "evidence": ["rullstol kommer in i vår entré och in i våra omklädningsrum", "handikappanpassad toalett och dusch", "komma in via en dörr i entrén", "flera trappor med ledstång", "kant som är 73 cm hög"],
     "summary": "Spaentrén och omklädningsrummen kan nås med rullstol. Anpassad toalett och dusch finns. En dörr vid entrén ger en annan väg in till spaet. Utomhuspoolen nås via trappor med ledstång. Inomhuspoolens kant är 60 respektive 73 cm hög."
+  },
+  "karra-simhall": {
+    "url": "https://goteborg.se/wps/portal/enheter/karra-simhall/infor-ditt-besok/sa-funkar-det-hos-oss",
+    "evidence": ["Det finns inget eget omklädningsrum för personer med funktionsnedsättning\\.", "Det finns en ramp ned i 25-metersbassängen och undervisningsbassängen\\. Lift saknas\\.", "Toaletter anpassade för personer med funktionsnedsättning finns i anslutning till varje omklädningsrum och i foajén\\."],
+    "summary": "Det finns en ramp ned i 25-metersbassängen och undervisningsbassängen. Lift saknas. Det finns inget eget omklädningsrum för personer med funktionsnedsättning. Anpassade toaletter finns i anslutning till varje omklädningsrum och i foajén."
+  },
+  "lundbybadet": {
+    "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/infor-ditt-besok/omkladning-och-bastu",
+    "evidence": ["könsneutralt omklädningsrum eller ett omklädningsrum med utrymme för rullstol och duschbrits finns kombiomklädningsrummet", "mobil lift invid varmbassängen", "Du som ledsagare ansvarar för att hantera liften, personal finns tillgänglig vid frågor"],
+    "summary": "Varmbassängen har en mobil lift som ledsagaren hanterar; personal finns tillgänglig vid frågor. Det könsneutrala kombiomklädningsrummet har plats för rullstol och en duschbrits."
   },
   "strannegarden-pool": {
     "url": "https://neuro.se/forening/foereningar-a-oe/goeteborg/d-j-strannegaarden/",
@@ -223,6 +245,15 @@
     "url": "https://meetingsplus.gavle.se/committees/gavle-kommuns-funktionsrattsrad/mote-2026-04-16",
     "evidence": ["När Valbobadet byggdes om installerades ingen lift i duschrummet\\. Det finns endast en lift inne i själva badet\\.", "Dörrarna från omklädningsrummet ut till badet är dessutom för smala så en duschsäng kan inte passera\\. I dagsläget måste man gå ut genom entrén via receptionen"],
     "summary": "Gävle kommuns funktionsrättsråd beskriver en lift inne i badet. Duschrummet saknar lift och en duschsäng måste ta vägen via receptionen."
+  },
+  "valhallabadet": {
+    "url": "https://www.t-d.se/sv/TD3/Avtal/Goteborgs-stad/Valhallabadet/",
+    "inventory": [
+      { "path": ["Allmän information"], "evidence": ["Stor toalett: finns", "Tillgång till enskild omklädning: ja"] },
+      { "path": ["Ingång", "Två ramper med vilplan", "Ramp", "Utformning"], "evidence": ["Bredd: 200 cm"] },
+      { "path": ["Ingång", "Två ramper med vilplan", "Ramp", "Lutar 7 %"], "evidence": ["Lutning längsled: 7 %", "Längd: 11 m"] }
+    ],
+    "summary": "Entrén har två ramper med vilplan, 200 cm breda med 7 procents lutning och ledstänger på båda sidor. Stor toalett och enskild omklädning finns. Inventeringen omfattar inte bassängrummet, så lift eller ramp ner i 25- och 50-metersbassängerna framgår inte av den."
   },
   "vallabadet": {
     "url": "https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/vallabadethornefors/inforbesoket.4.27a2de8b172da059ace1b5d.html",
