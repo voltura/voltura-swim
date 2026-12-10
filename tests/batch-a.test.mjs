@@ -363,8 +363,7 @@ test("Pontusbadet reads tables headed by paragraphs, not captions", () => {
   assert.deepEqual(hoursFor(section, small, "2026-12-10"), [{ start: 840, end: 1260 }]);
 });
 
-test("Spångbergshallen ignores the italic Avvikande note and parses the Christmas table", () => {
-  const html = `<main><table><caption><strong>Öppettider jul och nyår 2026/2027</strong></caption><tr><th>Dag</th><th>Öppettid</th><th>Typ av bad</th></tr>
+const filipstadFixture = `<main><table><caption><strong>Öppettider jul och nyår 2026/2027</strong></caption><tr><th>Dag</th><th>Öppettid</th><th>Typ av bad</th></tr>
     <tr><td>Måndag 21/12</td><td>Stängt</td><td></td></tr>
     <tr><td>Tisdag 22/12</td><td>10-20<br>12-14</td><td>Allmänt bad<br>Rehab</td></tr>
     <tr><td>Onsdag 23/12</td><td>10-16</td><td>Allmänt bad</td></tr>
@@ -384,6 +383,9 @@ test("Spångbergshallen ignores the italic Avvikande note and parses the Christm
     <h3>Söndag</h3><ul><li>Uthyrning</li></ul>
     <h2>Avvikande öppettider 2026</h2><p><strong>21/12</strong> Stängt</p><p><strong>23/12</strong> Badet stänger 16.00</p>
     <p><strong>24/12</strong> Stängt</p><p><strong>25/12</strong> Stängt</p><p><strong>28/12</strong> Stängt</p><p><strong>31/12</strong> Stängt</p></main>`;
+
+test("Spångbergshallen ignores the italic Avvikande note and parses the Christmas table", () => {
+  const html = filipstadFixture;
   const section = parse("spangbergshallen-bad", html);
   assert.equal(opens(section), "opens");
   const [all, motion, rehab, knatte, adult] = section.hours;
@@ -407,6 +409,35 @@ test("Spångbergshallen ignores the italic Avvikande note and parses the Christm
   const duplicated = parse("spangbergshallen-bad", html.replace("</table>", "<tr><td>Onsdag 23/12</td><td>10-16</td><td>Allmänt bad</td></tr></table>"));
   assert.equal(hoursFor(duplicated, duplicated.hours[0], "2026-12-23"), null);
   assert.deepEqual(hoursFor(section, adult, "2027-01-07"), [{ start: 360, end: 1170, restricted: true, note: "Vuxenbad 18+" }]);
+});
+
+test("Spångbergshallen importer retains verified holiday rows and stamp after partial loss", async () => {
+  const operator = venue("spangbergshallen-bad");
+  const refresh = async (html, prior, checkedAt = stamp, date = today) => {
+    const fetch = async url => {
+      if (url === operator.url) return html;
+      throw new Error("Unrelated source");
+    };
+    const trySource = async (_, attempt, fallback) => {
+      try { return await attempt(); } catch { return fallback; }
+    };
+    const result = await importRegistered(fetch, trySource, { facilities: prior ? [prior] : [] }, checkedAt, date);
+    return result.find(facility => facility.id === operator.id);
+  };
+  const first = await refresh(filipstadFixture);
+  for (const html of [filipstadFixture.replace("Onsdag 23/12", "Onsdag 33/12"),
+    filipstadFixture.replace("<caption>", "<caption hidden>").replace("Öppettider jul och nyår 2026/2027", "Tabell saknas")]) {
+    const cold = (await refresh(html)).sections[0];
+    assert.equal(hoursFor(cold, cold.hours[0], "2026-12-23"), null);
+    const retained = (await refresh(html, first, "2026-12-10T22:00:00Z")).sections[0];
+    assert.equal(retained.sources.hours.checkedAt, stamp);
+    assert.deepEqual(retained.exceptions, first.sections[0].exceptions);
+    assert.deepEqual(hoursFor(retained, retained.hours[0], "2026-12-23"), [{ start: 600, end: 930 }]);
+  }
+  const later = (await refresh(filipstadFixture.replace("2026/2027", "2027/2028"), first,
+    "2027-01-11T12:00:00Z", "2027-01-11")).sections[0];
+  assert.equal(later.sources.hours.checkedAt, "2027-01-11T12:00:00Z");
+  assert.equal(later.exceptions.some(rule => rule.from === "2026-12-23"), false);
 });
 
 test("Tranås reads strong headings and two-column Christmas rows", () => {

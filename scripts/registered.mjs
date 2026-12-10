@@ -16109,7 +16109,7 @@ function parseSaffleHours($, venue, source, today) {
   return { hours, exceptions };
 }
 
-function parseFilipstadSwim($, venue, source, today) {
+function parseFilipstadSwim($, venue, source, today, _supportingPage, previousSection) {
   const rows = $("main h2, main h3, main li, main p").toArray();
   const cutoff = Number(lines($, $("main li")).find(row => /Uppstigning ur bassängerna/iu.test(row))
     ?.match(/(\d+) minuter innan badet stänger/iu)?.[1]);
@@ -16174,7 +16174,8 @@ function parseFilipstadSwim($, venue, source, today) {
   }
   // The municipality explicitly says to use its dated holiday table rather
   // than the ordinary timetable. Do not recover missing slots from weekdays.
-  const table = $("main table").filter((_, node) => normal($(node).children("caption").text()) === "Öppettider jul och nyår 2026/2027");
+  const table = $("main table").filter((_, node) => !$(node).closest("[hidden],template").length &&
+    normal($(node).children("caption:not([hidden])").text()) === "Öppettider jul och nyår 2026/2027");
   const records = new Map();
   const typePatterns = [/^Allmänt bad/iu, /^Motionssim|^Allmänt bad/iu, /^Rehab/iu, /^Knattebad/iu, /^Vuxenbad|^Pensionärsbad/iu];
   if (table.length === 1 && /Typ av bad/iu.test($(table.find("tr").first()).text())) {
@@ -16207,7 +16208,18 @@ function parseFilipstadSwim($, venue, source, today) {
         .filter(window => window.start < window.end)));
     }
   }
-  for (let date = holidayFrom; date <= holidayTo; date = addDays(date, 1)) {
+  // Reject the new observation if an active verified same-edition day was
+  // lost. importRegistered retains this venue's last-good schedule and stamp.
+  const sameScopedSource = previousSection?.sources?.hours?.url === source.url && hours.every(group =>
+    previousSection.hours?.some(previous => previous.label === group.label && previous.kind === group.kind &&
+      previous.poolName === group.poolName));
+  if (sameScopedSource && (previousSection.exceptions ?? []).some(exception =>
+    exception.from === exception.to && inHoliday(exception.from) && exception.to >= today &&
+    hours.some(group => exception.kind === group.kind && exception.label === group.label) &&
+    !exception.unconfirmed && Array.isArray(exception.intervals) && !records.get(exception.from))) {
+    throw new Error("Spångbergshallen lost an active verified holiday row");
+  }
+  for (let date = today > holidayFrom ? today : holidayFrom; date <= holidayTo; date = addDays(date, 1)) {
     const confirmed = records.get(date);
     for (const [index, group] of hours.entries()) {
       if (confirmed) addOverride(exceptions, group, date, confirmed[index]);
