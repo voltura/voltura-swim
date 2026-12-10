@@ -2191,12 +2191,24 @@
               "lanesSource": {
                 "url": "https://svomning.dk/haller/haller_info.php?id=24&tilf=111",
                 "checkedAt": "2026-12-07T16:03:28.976Z"
+              },
+              "temperature": [
+                27,
+                28
+              ],
+              "temperatureSource": {
+                "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/asnaes/",
+                "checkedAt": "2026-12-10T21:10:57.061Z"
               }
             }
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/asnaes/",
+                "checkedAt": "2026-12-10T21:10:57.061Z"
+              }
             },
             "hotTub": {
               "available": null
@@ -2206,6 +2218,20 @@
             },
             "classes": {
               "available": null
+            },
+            "divingTower": {
+              "available": true,
+              "source": {
+                "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/asnaes/",
+                "checkedAt": "2026-12-10T21:10:57.061Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/asnaes/",
+                "checkedAt": "2026-12-10T21:10:57.061Z"
+              }
             }
           },
           "schedules": [],
@@ -2224,12 +2250,20 @@
               "checkedAt": "2026-12-07T16:03:28.976Z"
             },
             "poolMeasurements": {
-              "url": "https://svomning.dk/haller/haller_info.php?id=24&tilf=111",
-              "checkedAt": "2026-12-07T16:03:28.976Z"
+              "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/asnaes/",
+              "checkedAt": "2026-12-10T21:10:57.061Z"
+            },
+            "visit": {
+              "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/asnaes/",
+              "checkedAt": "2026-12-10T21:10:57.061Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "25-meterbassinet har et sammenhængende børneområde med 85 cm vanddybde.",
+              "Springvipper på 1, 3 og 5 m.",
+              "Der er en indgang til besøgende med hjælpemidler og omklædning til besøgende med særlige behov."
+            ],
             "links": [
               {
                 "title": "Se åbningstider og adgang",
@@ -21557,12 +21591,36 @@
               "lanesSource": {
                 "url": "https://svomning.dk/haller/haller_info.php?id=199&tilf=111",
                 "checkedAt": "2026-12-07T16:03:28.976Z"
+              },
+              "temperature": [
+                27,
+                28
+              ],
+              "temperatureSource": {
+                "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/nykoebing-sj/",
+                "checkedAt": "2026-12-10T21:10:57.387Z"
+              }
+            },
+            {
+              "name": "Varmtvandsbassin",
+              "kind": "leisure",
+              "temperature": [
+                32,
+                33
+              ],
+              "temperatureSource": {
+                "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/nykoebing-sj/",
+                "checkedAt": "2026-12-10T21:10:57.387Z"
               }
             }
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/nykoebing-sj/",
+                "checkedAt": "2026-12-10T21:10:57.387Z"
+              }
             },
             "hotTub": {
               "available": null
@@ -21577,7 +21635,14 @@
               "available": true,
               "source": {
                 "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/nykoebing-sj/",
-                "checkedAt": "2026-12-07T18:34:10.479Z"
+                "checkedAt": "2026-12-10T21:10:57.387Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/nykoebing-sj/",
+                "checkedAt": "2026-12-10T21:10:57.387Z"
               }
             }
           },
@@ -21597,12 +21662,20 @@
               "checkedAt": "2026-12-07T16:03:28.976Z"
             },
             "poolMeasurements": {
-              "url": "https://svomning.dk/haller/haller_info.php?id=199&tilf=111",
-              "checkedAt": "2026-12-07T16:03:28.976Z"
+              "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/nykoebing-sj/",
+              "checkedAt": "2026-12-10T21:10:57.387Z"
+            },
+            "visit": {
+              "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/nykoebing-sj/",
+              "checkedAt": "2026-12-10T21:10:57.387Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Varmtvandsbassinet er 1,3 m dybt.",
+              "50 m er vandrutsjebanens længde. Springvipperne er på 1 og 3 m.",
+              "Der er indgang og toilet til besøgende med handicap samt omklædning til besøgende med særlige behov."
+            ],
             "links": [
               {
                 "title": "Se åbningstider og adgang",
@@ -31523,12 +31596,36 @@
               "lanesSource": {
                 "url": "https://svomning.dk/haller/haller_info.php?id=77&tilf=111",
                 "checkedAt": "2026-12-07T16:03:28.976Z"
+              },
+              "temperature": [
+                27,
+                28
+              ],
+              "temperatureSource": {
+                "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/vig/",
+                "checkedAt": "2026-12-10T21:10:57.665Z"
+              }
+            },
+            {
+              "name": "Varmtvandsbassin",
+              "kind": "leisure",
+              "temperature": [
+                31,
+                32
+              ],
+              "temperatureSource": {
+                "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/vig/",
+                "checkedAt": "2026-12-10T21:10:57.665Z"
               }
             }
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/vig/",
+                "checkedAt": "2026-12-10T21:10:57.665Z"
+              }
             },
             "hotTub": {
               "available": null
@@ -31538,6 +31635,20 @@
             },
             "classes": {
               "available": null
+            },
+            "divingTower": {
+              "available": true,
+              "source": {
+                "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/vig/",
+                "checkedAt": "2026-12-10T21:10:57.665Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/vig/",
+                "checkedAt": "2026-12-10T21:10:57.665Z"
+              }
             }
           },
           "schedules": [],
@@ -31556,12 +31667,20 @@
               "checkedAt": "2026-12-07T16:03:28.976Z"
             },
             "poolMeasurements": {
-              "url": "https://svomning.dk/haller/haller_info.php?id=77&tilf=111",
-              "checkedAt": "2026-12-07T16:03:28.976Z"
+              "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/vig/",
+              "checkedAt": "2026-12-10T21:10:57.665Z"
+            },
+            "visit": {
+              "url": "https://www.odsherred.dk/da/kultur-og-fritid/fritid/svoemmehaller/vig/",
+              "checkedAt": "2026-12-10T21:10:57.665Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Varmtvandsbassinet er 70 cm dybt. Springvipper på 1 og 3 m.",
+              "Der er omklædning til besøgende med særlige behov.",
+              "Kommunen angiver kun morgensvømning, for selvstændige svømmere uden leg eller ophold i bassinerne. Spørg svømmehallen om adgang og billet til et enkelt besøg."
+            ],
             "links": [
               {
                 "title": "Se åbningstider og adgang",
