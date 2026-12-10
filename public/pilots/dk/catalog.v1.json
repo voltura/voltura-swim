@@ -18776,7 +18776,7 @@
                   "start": 570,
                   "end": 990,
                   "restricted": true,
-                  "note": "Dagsgæster skal bestille billet før ankomst."
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             },
@@ -18789,7 +18789,7 @@
                   "start": 570,
                   "end": 1170,
                   "restricted": true,
-                  "note": "Dagsgæster skal bestille billet før ankomst."
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             },
@@ -18802,7 +18802,7 @@
                   "start": 570,
                   "end": 1170,
                   "restricted": true,
-                  "note": "Dagsgæster skal bestille billet før ankomst."
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             },
@@ -18815,7 +18815,7 @@
                   "start": 570,
                   "end": 1200,
                   "restricted": true,
-                  "note": "Dagsgæster skal bestille billet før ankomst."
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             },
@@ -18828,7 +18828,7 @@
                   "start": 570,
                   "end": 1200,
                   "restricted": true,
-                  "note": "Dagsgæster skal bestille billet før ankomst."
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             },
@@ -18841,7 +18841,7 @@
                   "start": 570,
                   "end": 1200,
                   "restricted": true,
-                  "note": "Dagsgæster skal bestille billet før ankomst."
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             },
@@ -18854,7 +18854,7 @@
                   "start": 570,
                   "end": 1200,
                   "restricted": true,
-                  "note": "Dagsgæster skal bestille billet før ankomst."
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             },
@@ -18867,7 +18867,7 @@
                   "start": 570,
                   "end": 990,
                   "restricted": true,
-                  "note": "Dagsgæster skal bestille billet før ankomst."
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             },
@@ -18880,7 +18880,7 @@
                   "start": 600,
                   "end": 1170,
                   "restricted": true,
-                  "note": "Dagsgæster skal bestille billet før ankomst."
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             }
@@ -18926,7 +18926,7 @@
             "notes": [
               "Dagsbesøg er muligt. Tjek ledige billetter og adgang før afgang.",
               "Aquadomes åbningstider viser ikke, om dagsbilletter er til salg. Forudbestilling anbefales, særligt i ferier og weekender. Rutsjebanerne kan have andre åbningstider.",
-              "I Billund skal dagsgæster bestille billet før ankomst. På enkelte dage er Aquadome kun for overnattende gæster."
+              "På nogle datoer er der ikke adgang for dagsgæster. Tjek billetsalget for den ønskede dato, selv når vandlandet er åbent."
             ],
             "links": [
               {
@@ -18995,7 +18995,9 @@
               "intervals": [
                 {
                   "start": 480,
-                  "end": 930
+                  "end": 930,
+                  "restricted": true,
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             },
@@ -19006,7 +19008,9 @@
               "intervals": [
                 {
                   "start": 540,
-                  "end": 1110
+                  "end": 1110,
+                  "restricted": true,
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             },
@@ -19017,7 +19021,9 @@
               "intervals": [
                 {
                   "start": 540,
-                  "end": 1110
+                  "end": 1110,
+                  "restricted": true,
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             },
@@ -19028,7 +19034,9 @@
               "intervals": [
                 {
                   "start": 540,
-                  "end": 1110
+                  "end": 1110,
+                  "restricted": true,
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             },
@@ -19039,7 +19047,9 @@
               "intervals": [
                 {
                   "start": 540,
-                  "end": 1110
+                  "end": 1110,
+                  "restricted": true,
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             },
@@ -19050,7 +19060,9 @@
               "intervals": [
                 {
                   "start": 540,
-                  "end": 1110
+                  "end": 1110,
+                  "restricted": true,
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             },
@@ -19061,7 +19073,9 @@
               "intervals": [
                 {
                   "start": 540,
-                  "end": 1110
+                  "end": 1110,
+                  "restricted": true,
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             },
@@ -19072,7 +19086,9 @@
               "intervals": [
                 {
                   "start": 480,
-                  "end": 930
+                  "end": 930,
+                  "restricted": true,
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             },
@@ -19083,7 +19099,9 @@
               "intervals": [
                 {
                   "start": 540,
-                  "end": 1110
+                  "end": 1110,
+                  "restricted": true,
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             }
@@ -19128,7 +19146,8 @@
           "visit": {
             "notes": [
               "Dagsbesøg er muligt. Tjek ledige billetter og adgang før afgang.",
-              "Aquadomes åbningstider viser ikke, om dagsbilletter er til salg. Forudbestilling anbefales, særligt i ferier og weekender. Rutsjebanerne kan have andre åbningstider."
+              "Aquadomes åbningstider viser ikke, om dagsbilletter er til salg. Forudbestilling anbefales, særligt i ferier og weekender. Rutsjebanerne kan have andre åbningstider.",
+              "På nogle datoer er der ikke adgang for dagsgæster. Tjek billetsalget for den ønskede dato, selv når vandlandet er åbent."
             ],
             "links": [
               {
@@ -19198,7 +19217,9 @@
               "intervals": [
                 {
                   "start": 600,
-                  "end": 930
+                  "end": 930,
+                  "restricted": true,
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             },
@@ -19209,7 +19230,9 @@
               "intervals": [
                 {
                   "start": 600,
-                  "end": 1170
+                  "end": 1170,
+                  "restricted": true,
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             },
@@ -19220,7 +19243,9 @@
               "intervals": [
                 {
                   "start": 600,
-                  "end": 1170
+                  "end": 1170,
+                  "restricted": true,
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             },
@@ -19231,7 +19256,9 @@
               "intervals": [
                 {
                   "start": 600,
-                  "end": 1170
+                  "end": 1170,
+                  "restricted": true,
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             },
@@ -19242,7 +19269,9 @@
               "intervals": [
                 {
                   "start": 600,
-                  "end": 1170
+                  "end": 1170,
+                  "restricted": true,
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             },
@@ -19253,7 +19282,9 @@
               "intervals": [
                 {
                   "start": 600,
-                  "end": 1170
+                  "end": 1170,
+                  "restricted": true,
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             },
@@ -19264,7 +19295,9 @@
               "intervals": [
                 {
                   "start": 600,
-                  "end": 1170
+                  "end": 1170,
+                  "restricted": true,
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             },
@@ -19275,7 +19308,9 @@
               "intervals": [
                 {
                   "start": 600,
-                  "end": 930
+                  "end": 930,
+                  "restricted": true,
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             },
@@ -19286,7 +19321,9 @@
               "intervals": [
                 {
                   "start": 600,
-                  "end": 1170
+                  "end": 1170,
+                  "restricted": true,
+                  "note": "Tjek, om der er dagsbilletter til den ønskede dato."
                 }
               ]
             }
@@ -19331,7 +19368,8 @@
           "visit": {
             "notes": [
               "Dagsbesøg er muligt. Tjek ledige billetter og adgang før afgang.",
-              "Aquadomes åbningstider viser ikke, om dagsbilletter er til salg. Forudbestilling anbefales, særligt i ferier og weekender. Rutsjebanerne kan have andre åbningstider."
+              "Aquadomes åbningstider viser ikke, om dagsbilletter er til salg. Forudbestilling anbefales, særligt i ferier og weekender. Rutsjebanerne kan have andre åbningstider.",
+              "På nogle datoer er der ikke adgang for dagsgæster. Tjek billetsalget for den ønskede dato, selv når vandlandet er åbent."
             ],
             "links": [
               {

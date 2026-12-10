@@ -37,7 +37,7 @@ test("Lalandia selects the resort-specific Aquadome and never the shop or an inf
     assert.ok(s.hours[0].week.every(day => day === null));
     const [interval] = s.exceptions[0].intervals;
     assert.deepEqual([interval.start, interval.end], expected[i]);
-    assert.equal(Boolean(interval.restricted), i === 0);
+    assert.equal(interval.restricted, true);
     assert.equal(s.exceptions[8].from, "2027-01-01");
     assert.ok(s.exceptions.every(e => e.kind === "swim"));
   }
@@ -51,10 +51,9 @@ test("Lalandia keeps last-good data if the endpoint mixes resorts or date headin
   assert.notEqual(result.facilities[2].sections[0].sources.hours.checkedAt, prior.facilities[2].sections[0].sources.hours.checkedAt);
 });
 
-test("Billund shows operating hours without treating advance-booking day access as a confirmed swim", async () => {
+test("Aquadome operating hours do not confirm whether day tickets are available", async () => {
   const snapshot = await refresh(await getSeed(), fixtures);
-  const [billund, rodby] = snapshot.facilities.map(({ sections: [s] }) => s);
+  const pools = snapshot.facilities.map(({ sections: [s] }) => s);
   const plan = { date: "2026-12-24", minute: 660, duration: 30 };
-  assert.equal(plannedSwimWindows(billund, billund.hours[0], now, plan).length, 0);
-  assert.equal(plannedSwimWindows(rodby, rodby.hours[0], now, plan).length, 1);
+  for (const pool of pools) assert.equal(plannedSwimWindows(pool, pool.hours[0], now, plan).length, 0);
 });
