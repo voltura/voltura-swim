@@ -125,7 +125,10 @@ const kouvola = id => extra(id, kouvolaPoolUrl(id), kouvolaExceptionsUrl,
 const aanekoski = (id, urlFn, parse) => extra(id, urlFn(id), aanekoskiNewsUrl,
   (html, source, venueId, newsHtml) => parse(html, newsHtml, source, venueId));
 
+import { itakeskusHoursUrl, itakeskusPoolId, parseItakeskusPool } from "./helsinki-itakeskus-pool-hours.mjs";
+
 export const finnishPools = [
+  single(itakeskusPoolId, itakeskusHoursUrl, parseItakeskusPool),
   // Municipal (finnish-municipal-pool-hours.mjs): Lahti, Kuopio, Pori,
   // Tampere, Jyväskylä — 14.
   single("fi-lahden-uimahalli", lahtiPoolUrl("fi-lahden-uimahalli"), parseLahtiPool),
@@ -185,8 +188,8 @@ export const finnishPools = [
 if (new Set(finnishPools.map(entry => entry.id)).size !== finnishPools.length) {
   throw new Error("Finnish registry contains duplicate catalogue ids");
 }
-if (finnishPools.length !== 43) {
-  throw new Error(`Finnish registry changed: expected 43 wired venues, found ${finnishPools.length}`);
+if (finnishPools.length !== 44) {
+  throw new Error(`Finnish registry changed: expected 44 wired venues, found ${finnishPools.length}`);
 }
 for (const entry of finnishPools) {
   if (typeof entry.url !== "string" || !entry.url.startsWith("https://")) {
