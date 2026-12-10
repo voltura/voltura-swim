@@ -157,6 +157,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   // registry refresh via the pre-existing hafnarfjordur handler (see
   // the Iceland branch), so they never reach the registry branch below.
   const icelandFailures = new Map();
+  const icelandSupplement = new Map();
   // Danish wired venues (danishPools): same per-venue isolation as
   // Norway/Iceland, no coverage threshold.
   const danishFailures = new Map();
@@ -309,8 +310,15 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         // pre-existing hafnarfjordur handler above runs first for them.
         const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
           const html = await fetchNordicSource(url, { fetchImpl });
-          const extraHtml = iceland.extraUrl ? await fetchNordicSource(iceland.extraUrl, { fetchImpl }) : undefined;
-          return iceland.parse(html, source, facility.id, extraHtml);
+          let extra;
+          if (iceland.extra) {
+            // Fjallabyggð’s two venue slices share the same reviewed posters.
+            if (!icelandSupplement.has(iceland.extra)) icelandSupplement.set(iceland.extra, iceland.extra({ fetchImpl }));
+            extra = await icelandSupplement.get(iceland.extra);
+          } else if (iceland.extraUrl) {
+            extra = await fetchNordicSource(iceland.extraUrl, { fetchImpl });
+          }
+          return iceland.parse(html, source, facility.id, extra);
         }, icelandFailures, report);
         if (parsed === undefined) continue;
         if (!parsed.hours.length && !parsed.exceptions?.length) throw new Error("No usable timetable or dated exceptions");
