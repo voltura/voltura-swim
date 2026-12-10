@@ -577,11 +577,11 @@ const norwegianPages = {
 };
 const norwegianNow = new Date("2026-12-08T17:00:00Z");
 
-test("Norwegian wiring registry covers exactly the 35 wired venues, five of them browser-only", async () => {
+test("Norwegian wiring registry covers exactly the 38 wired venues, five of them browser-only", async () => {
   const snapshot = await pilot("no");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  assert.equal(norwegianPools.length, 35);
-  assert.equal(new Set(norwegianPools.map(entry => entry.id)).size, 35);
+  assert.equal(norwegianPools.length, 38);
+  assert.equal(new Set(norwegianPools.map(entry => entry.id)).size, 38);
   for (const entry of norwegianPools) {
     assert.ok(ids.has(entry.id), entry.id);
     assert.equal(typeof entry.url, "function");
@@ -590,7 +590,7 @@ test("Norwegian wiring registry covers exactly the 35 wired venues, five of them
     assert.equal(entry.url("no-not-a-pool"), undefined);
   }
   // The five JavaScript-only venues are wired with the Playwright
-  // browser source; the other 25 refresh by plain fetch only.
+  // browser source; the others in this registry refresh by plain fetch only.
   for (const id of ["no-jessheimbadet", "no-nes-svommehall", "no-orklandbadet", "no-ringeriksbadet", "no-hoyangerbadet"]) {
     const entry = norwegianPools.find(item => item.id === id);
     assert.ok(entry, id);

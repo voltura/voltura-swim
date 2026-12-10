@@ -73,6 +73,7 @@ import { husebyPool } from "./norwegian-husebybadet-hours.mjs";
 // See README.md for the full per-venue validation status.
 import { load } from "cheerio";
 import { larvikPools } from "./norwegian-larvik-pool-hours.mjs";
+import { solaPools } from "./norwegian-sola-pool-hours.mjs";
 
 const noWeekdays = ["mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag", "søndag"];
 // Nynorsk spellings the Høyangerbadet sub-page uses alongside Bokmål
@@ -2407,4 +2408,5 @@ export const norwegianPools = [
   { id: "no-risenga-svommehall", url: risengaPoolUrl, parse: parseRisengaPool },
   { id: "no-holmen-svommehall", url: holmenPoolUrl, parse: parseHolmenPool },
   ...larvikPools,
+  ...solaPools,
 ];
