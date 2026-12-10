@@ -69,6 +69,22 @@ export async function fetchSkagenPoster({ fetchImpl = globalThis.fetch } = {}) {
   return { poster, rules };
 }
 
+export function buildReviewedSkagenWeek(source) {
+  const today = dayInDenmark(source.checkedAt);
+  if (today < "2026-10-19" || today > "2026-12-31") throw new Error("No reviewed Skagen timetable edition for today");
+  // Monday through Sunday, as shown on Aabningstider2026_Alm_FB.jpg.
+  const week = [
+    [[1140,1260]], [[360,480]], [[600,720]], [[360,480],[1140,1260]],
+    [[840,1020]], [[600,780]], [[600,780]],
+  ]
+    .map(day => day.map(pair));
+  const posterSource = { ...source, url: skagenPosterUrl };
+  const entry = hours("entry","Sidste indgang",entryWeek(week,45),"2026-10-19","2026-12-31",{ ...source, url: skagenRulesUrl });
+  entry.notes = ["Ticket sales end 45 minutes before the posted closing time. The pool and sauna must be vacated 15 minutes before closing."];
+  return { hours: [hours("swim","Offentlig svømning",entryWeek(week,15),"2026-10-19","2026-12-31",posterSource), entry],
+    exceptions: christmasUnknown(2026) };
+}
+
 export function parseSkagenPool(html, source, _id, { poster, rules } = {}) {
   const $ = load(html);
   // Use the full-size image linked by the operator, not a resampled thumbnail.
@@ -79,20 +95,12 @@ export function parseSkagenPool(html, source, _id, { poster, rules } = {}) {
   if (image.length !== 1 || !poster || createHash("sha256").update(poster).digest("hex") !== posterSha) {
     throw new Error("Skagen timetable poster changed or is missing; re-review");
   }
-  const today = dayInDenmark(source.checkedAt);
-  if (today < "2026-10-19" || today > "2026-12-31") throw new Error("No reviewed Skagen timetable edition for today");
-  const week = [[], [[360,480],[600,720]], [[900,1140]], [[360,480]], [[900,1140]], [[600,780]], [[600,780]]]
-    .map(day => day.map(pair));
   const ruleText = norm(load(rules ?? "")("body").text());
   if (!ruleText.includes("Billetsalget stopper 45 min. før lukketid") ||
       !ruleText.includes("Svømmehal og sauna skal forlades 15 min. før lukketid")) {
     throw new Error("Skagen swim or admission cutoff rule changed; re-review");
   }
-  const posterSource = { ...source, url: skagenPosterUrl };
-  const entry = hours("entry","Sidste indgang",entryWeek(week,45),"2026-10-19","2026-12-31",{ ...source, url: skagenRulesUrl });
-  entry.notes = ["Operator pages give different last-admission cutoffs. Arrive at least 45 minutes before closing."];
-  return { hours: [hours("swim","Offentlig svømning",entryWeek(week,15),"2026-10-19","2026-12-31",posterSource), entry],
-    exceptions: christmasUnknown(2026) };
+  return buildReviewedSkagenWeek(source);
 }
 
 export function parseHelsingoerStatus(html, source) {
