@@ -1,5 +1,5 @@
 import { mkdir, writeFile } from "node:fs/promises";
-import { addDays, hoursFor, hoursInPeriod, localClock, noticeApplies, sameHoursProgramme, time, weekday } from "../src/availability.ts";
+import { addDays, hoursFor, hoursInPeriod, localClock, noticeApplies, sameHoursProgramme, time, visitDisruption, weekday } from "../src/availability.ts";
 import { coverageRow } from "../src/coverage-list.ts";
 import { cities, counties, countyName, facilityPageTitle, municipalities, municipalityCode, municipalityName, municipalityPagePath } from "../src/geography.ts";
 import { municipalityGuideTitle, spaCountLabel, spaGuideText } from "../src/guide-copy.ts";
@@ -32,6 +32,8 @@ const copy = {
     operator: name => `Official information from ${name}`,
     access: "Accessibility information",
     hours: "Swimming hours",
+    entry: "Entry hours",
+    notices: "Visit notices",
     checkHours: "Check current hours and entry rules with the operator.",
     amenities: "Amenities",
     contact: "Contact",
@@ -70,6 +72,8 @@ const copy = {
     operator: name => `Officiell information från ${name}`,
     access: "Tillgänglighetsinformation",
     hours: "Badtider",
+    entry: "Insläppstider",
+    notices: "Meddelanden inför besöket",
     checkHours: "Kontrollera aktuella badtider och insläppsregler hos arrangören.",
     amenities: "Utbud",
     contact: "Kontakt",
@@ -255,9 +259,9 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
       return `<tr><th scope="row">${html(formatDay(index))}</th><td>${intervals === null ? html(words.unpublished) : intervals.length ? intervals.map(interval =>
         `${time(interval.start)}–${time(interval.end)}${interval.restricted ? ` (${html(words.limited)})` : ""}${interval.note ? ` (${html(interval.note)})` : ""}`).join(" · ") : html(words.closed)}</td></tr>`;
     }).join("")}</tbody></table>`;
-    const swimProgrammes = section => {
+    const publishedProgrammes = (section, kind) => {
       const groups = [];
-      for (const group of section.hours.filter(item => item.kind === "swim")) {
+      for (const group of section.hours.filter(item => item.kind === kind)) {
         const existing = groups.find(([first]) => sameHoursProgramme(first, group));
         if (existing) existing.push(group);
         else groups.push([group]);
@@ -275,23 +279,44 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
     };
     const sectionDetails = (section, heading = "h2") => {
       const parts = [];
-      const closure = section.closure && noticeApplies(section.closure, today) ? section.closure : undefined;
-      if (closure) {
-        parts.push(`<p>${html(closure.text)}</p>`);
-      } else {
-        const programmes = swimProgrammes(section);
-        if (programmes.length) {
-          parts.push(`<${heading}>${html(words.hours)}</${heading}>`);
+      const dateRange = (from, to) => from && to ? words.validRange(formatDate(from), formatDate(to))
+        : from ? words.validFrom(formatDate(from)) : to ? words.validUntil(formatDate(to)) : "";
+      const closure = section.closure;
+      const notices = [
+        ...(closure && (!closure.to || closure.to >= today) ? [closure] : []),
+        ...section.notices.filter(notice => week.some(date => date >= today && visitDisruption(section, notice, date))),
+      ];
+      if (notices.length) {
+        parts.push(`<${heading}>${html(words.notices)}</${heading}>`);
+        parts.push(list(notices.map(notice => {
+          const url = href(notice.url);
+          const text = html(notice.text);
+          const dates = dateRange(notice.from, notice.to);
+          return `${url === "#" ? text : `<a href="${url}">${text}</a>`}${dates ? ` · ${html(dates)}` : ""}`;
+        })));
+      }
+      // A section-wide closure governs its own dates, not the rest of the week.
+      if (!closure || !week.every(date => noticeApplies(closure, date))) {
+        const programmes = [["swim", words.hours], ["entry", words.entry]].map(([kind, label]) =>
+          [label, publishedProgrammes(section, kind)]);
+        if (programmes.some(([, groups]) => groups.length)) {
           const official = href(section.sources.hours.url);
           parts.push(`<p>${official === "#" ? html(words.checkHours) : `<a href="${official}">${html(words.checkHours)}</a>`}</p>`);
           const programmeHeading = heading === "h2" ? "h3" : "h4";
-          for (const programme of programmes) {
-            const hours = programme.find(item => hoursInPeriod(item, today)) ?? programme.find(item => week.some(date => hoursInPeriod(item, date)));
-            if (programme[0].label) parts.push(`<${programmeHeading}>${html(programme[0].label)}</${programmeHeading}>`);
-            parts.push(hoursTable(section, programme));
-            const checked = hours && validityText(hours);
-            if (checked) parts.push(`<p>${html(checked)}</p>`);
-            if (hours?.notes.length) parts.push(list(hours.notes.map(html)));
+          for (const [label, groups] of programmes) {
+            if (!groups.length) continue;
+            parts.push(`<${heading}>${html(label)}</${heading}>`);
+            for (const programme of groups) {
+              const weekHours = [...new Set(week.flatMap(date => programme.find(item => hoursInPeriod(item, date)) ?? []))];
+              if (programme[0].label) parts.push(`<${programmeHeading}>${html(programme[0].label)}</${programmeHeading}>`);
+              parts.push(hoursTable(section, programme));
+              for (const hours of weekHours) {
+                const checked = validityText(hours);
+                if (checked) parts.push(`<p>${html(checked)}</p>`);
+              }
+              const notes = [...new Set(weekHours.flatMap(hours => hours.notes))];
+              if (notes.length) parts.push(list(notes.map(html)));
+            }
           }
         }
       }

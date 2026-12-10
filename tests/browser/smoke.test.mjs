@@ -120,14 +120,28 @@ test("published Swedish facility details survive an unavailable catalogue and re
   await retry.waitFor({ state: "hidden" });
 });
 
-test("a Swedish municipality guide is crawlable and an unknown facility is a real 404", async t => {
-  const page = await openPage(t, { javaScriptEnabled: false });
+test("Swedish municipality and facility pages are crawlable and an unknown facility is a real 404", async t => {
+  const page = await openPage(t, { ...devices["iPhone 13"], javaScriptEnabled: false });
   const guide = "/sv/cities/stockholm/";
   const response = await page.goto(origin + guide);
   assert.equal(response.status(), 200);
   assert.match(await page.getByRole("heading", { level: 1 }).textContent(), /Stockholm/u);
   assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://swim.voltura.se" + guide);
   assert.equal(await page.locator('a[href="/sv/bad/eriksdalsbadet/"]').count(), 1);
+  const facility = await Promise.all([
+    page.waitForResponse(response => response.request().isNavigationRequest() && response.url().endsWith("/sv/bad/eriksdalsbadet/")),
+    page.getByRole("link", { name: poolName, exact: true }).click(),
+  ]).then(([response]) => response);
+  assert.equal(facility.status(), 200);
+  assert.equal(await page.locator("html").getAttribute("lang"), "sv");
+  assert.equal(await page.getByRole("heading", { name: poolName, level: 1, exact: true }).count(), 1);
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://swim.voltura.se/sv/bad/eriksdalsbadet/");
+  assert.equal(await page.locator('link[rel="alternate"][hreflang="en"]').getAttribute("href"), "https://swim.voltura.se/bad/eriksdalsbadet/");
+  const metadata = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  assert.equal(metadata.name, poolName);
+  assert.equal(metadata.address.addressCountry, "SE");
+  assert.equal(metadata.openingHoursSpecification, undefined);
+  assert.match(await page.locator("[data-published-page]").textContent(), /Angivna bassänglängder/u);
   const missing = await page.goto(origin + "/sv/bad/nonexistent-venue-test-2178/");
   assert.equal(missing.status(), 404);
   assert.equal(await page.locator("[data-published-page]").count(), 0);

@@ -90,6 +90,27 @@ test("facility pages carry hours, photo, directions, contact and structured data
         hours: [{ ...section().hours[0], poolLength: 25,
           week: [[{ start: 540, end: 765, restricted: true, note: "Members only" }], [], [], [], [], [], []] }],
       })]),
+      facility("entry-cutoff", "Entry Cutoff", [section({
+        id: "section-entry",
+        hours: [section().hours[0], {
+          ...section().hours[0], kind: "entry", label: "Entré",
+          week: Array.from({ length: 7 }, () => [{ start: 540, end: 740 }]),
+        }, {
+          ...section().hours[0], kind: "gym", label: "Gym opening hours",
+        }],
+      })]),
+      facility("split-week", "Split Week", [section({
+        id: "section-split",
+        closure: { text: "Stängt för service", url: source.url, from: "2026-12-21", to: "2026-12-22" },
+        notices: [
+          { text: "25 m-bassängen stängd för tävling", url: source.url, from: "2026-12-26", to: "2026-12-26" },
+          { text: "Expired maintenance", url: source.url, from: "2026-12-19", to: "2026-12-20" },
+        ],
+        hours: [
+          { ...section().hours[0], validTo: "2026-12-23", notes: ["First period rules"] },
+          { ...section().hours[0], validFrom: "2026-12-24", notes: ["Second period rules"] },
+        ],
+      })]),
       facility("two-pools", "Two Pools", [
         section({ id: "section-4", name: "Indoor pool" }),
         section({ id: "section-5", name: "Outdoor pool", environment: "outdoor" }),
@@ -153,6 +174,25 @@ test("facility pages carry hours, photo, directions, contact and structured data
   const restricted = await readFile(join(dist, "bad/restricted-pool/index.html"), "utf8");
   assert.match(restricted, /09:00–12:45 \(Restricted access\) \(Members only\)/);
   assert.doesNotMatch(restricted, /OpeningHoursSpecification/);
+
+  const entry = await readFile(join(dist, "sv/bad/entry-cutoff/index.html"), "utf8");
+  assert.match(entry, /<h2>Badtider<\/h2>[\s\S]*?måndag<\/th><td>09:00–12:45/u);
+  assert.match(entry, /<h2>Insläppstider<\/h2>[\s\S]*?måndag<\/th><td>09:00–12:20/u);
+  assert.doesNotMatch(entry, /Gym opening hours|OpeningHoursSpecification/u);
+
+  const split = await readFile(join(dist, "sv/bad/split-week/index.html"), "utf8");
+  assert.match(split, /<h2>Meddelanden inför besöket<\/h2>/u);
+  assert.match(split, /<a href="https:\/\/pool\.example\/hours">Stängt för service<\/a>/u);
+  assert.match(split, /25 m-bassängen stängd för tävling/u);
+  assert.doesNotMatch(split, /Expired maintenance/u);
+  assert.match(split, /måndag<\/th><td>Stängt/u);
+  assert.match(split, /tisdag<\/th><td>Stängt/u);
+  assert.match(split, /onsdag<\/th><td>09:00–12:45/u);
+  assert.match(split, /lördag<\/th><td>10:00–15:00/u);
+  assert.match(split, /First period rules/u);
+  assert.match(split, /Second period rules/u);
+  assert.equal((split.match(/<table>/gu) ?? []).length, 1);
+  assert.doesNotMatch(split, /OpeningHoursSpecification/u);
 
   const two = await readFile(join(dist, "bad/two-pools/index.html"), "utf8");
   assert.match(two, /<h2>Indoor pool<\/h2>/);
