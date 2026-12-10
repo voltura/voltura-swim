@@ -11,10 +11,6 @@ const files = [
 const urls = files.map(([, path]) => "https://egtvedimc.dk/onewebmedia/" + path);
 const notBefore = "2026-12-10";
 const notAfter = "2027-01-10";
-const observed = [
-  [[375,480]], [[375,480],[900,990],[1200,1290]], [[375,480]], [[375,480],[1170,1260]],
-  [[375,480],[930,1080]], [[600,900]], [[600,900]],
-];
 const dated = {
   "2026-12-21": [420,600], "2026-12-22": [420,600], "2026-12-23": [], "2026-12-24": [], "2026-12-25": [],
   "2026-12-26": [], "2026-12-27": [600,900], "2026-12-28": [600,900], "2026-12-29": [600,900],
@@ -55,10 +51,10 @@ export function parseEgtvedPool(html, source, id, posters = []) {
     throw Error("Egtved posted hours or ticket conditions need review");
   }
   const span = ([start,end]) => ({ start, end });
-  return { hours: [{ label: "Offentlig svømning", kind: "swim", week: observed.map(day => day.map(span)),
+  return { hours: [{ label: "Svømmehallens åbningstider", kind: "swim", week: Array(7).fill(null),
     validFrom: notBefore, validTo: notAfter, notes: ["Dagsbilletter sælges i caféen. Tjek caféens åbningstid."],
     source: { ...source, url: urls[0] } }],
     exceptions: Object.entries(dated).map(([day, value]) => ({ from: day, to: day, kind: "swim",
-      intervals: value.length ? [span(value)] : [] })),
+      ...(value.length ? { unconfirmed: true, intervals: [{ ...span(value), restricted: true }] } : { intervals: [] }) })),
   };
 }
