@@ -44,7 +44,7 @@ test("Iceland verified visitor facts reach a live snapshot without changing hour
     }
   }
 
-  const refreshed = await refreshNordicCatalogue(old, { reviewedSeed, canStartSource: () => false, report: () => {} });
+  const refreshed = await refreshNordicCatalogue(old, { reviewedSeed, now: new Date("2026-12-11T00:00:00Z"), canStartSource: () => false, report: () => {} });
   assert.equal(refreshed.facilities.length, 149);
   refreshed.facilities.forEach((facility, i) => {
     const prior = old.facilities[i];

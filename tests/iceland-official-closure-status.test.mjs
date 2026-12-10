@@ -52,3 +52,48 @@ test("wrong identity, HTTP failure, stale cache, and changed wording do not retu
   await assert.rejects(fetchIcelandOfficialClosure({ ...beerSpa, url: beerSpa.url + "en/" }, checkedAt,
     () => assert.fail("unknown source must not fetch")));
 });
+
+test("Iceland publisher confirms closures while retaining prior schedules and isolates failed checks", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { refreshNordicCatalogue } = await import("../scripts/prepare-nordic-catalogue.mjs");
+  const snapshot = JSON.parse(await readFile(new URL("../public/pilots/is/catalog.v1.json", import.meta.url), "utf8"));
+  snapshot.facilities = snapshot.facilities.filter(facility => [beerSpa.id, reykholt.id].includes(facility.id));
+  const section = (catalogue, id) => catalogue.facilities.find(facility => facility.id === id).sections[0];
+  const beer = section(snapshot, beerSpa.id);
+  beer.visit.notes.push("Spa facilities available.", "Preserve unrelated note.");
+  const output = await refreshNordicCatalogue(snapshot, { now: new Date(checkedAt), report: () => {},
+    fetchImpl: async (url, options) => url === beerSpa.url
+      ? responder(beerSpa, beerHtml, { status: 401 })(url, options)
+      : responder(reykholt, reykholtHtml)(url, options) });
+  assert.equal(section(output, beerSpa.id).closure.ongoing, true);
+  assert.equal(section(output, beerSpa.id).sources.status.checkedAt, new Date(checkedAt).toISOString());
+  assert.deepEqual(section(output, beerSpa.id).hours, beer.hours);
+  assert.deepEqual(section(output, beerSpa.id).sources.hours, beer.sources.hours);
+  assert.equal(section(output, beerSpa.id).visit.notes.includes("Spa facilities available."), false);
+  assert.equal(section(output, beerSpa.id).visit.notes.includes("Preserve unrelated note."), true);
+  assert.deepEqual(section(output, reykholt.id).closure.unavailableAmenities, ["gym"]);
+  const failed = await refreshNordicCatalogue(output, { now: new Date("2026-12-11T00:00:00Z"),
+    report: () => {}, fetchImpl: async () => { throw new Error("offline"); } });
+  assert.deepEqual(failed, output);
+});
+
+test("Iceland reviewed contact updates only its evidenced field and preserves hours and other contact details", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { refreshNordicCatalogue } = await import("../scripts/prepare-nordic-catalogue.mjs");
+  const snapshot = JSON.parse(await readFile(new URL("../public/pilots/is/catalog.v1.json", import.meta.url), "utf8"));
+  snapshot.facilities = snapshot.facilities.filter(facility => facility.id === "is-sundlaugin-i-grimsey");
+  const seed = structuredClone(snapshot);
+  const old = snapshot.facilities[0].sections[0];
+  const review = seed.facilities[0].sections[0];
+  delete old.sources.contact;
+  old.contact = { phone: "467 3155", email: "legacy@example.org" };
+  review.sources.contact.checkedAt = checkedAt;
+  review.contact.email = "unverified@example.org";
+  review.contact.emailSource = "https://example.org/";
+  const options = { reviewedSeed: seed, canStartSource: () => false, report: () => {} };
+  const output = await refreshNordicCatalogue(snapshot, { ...options, now: new Date(checkedAt) });
+  assert.equal(output.facilities[0].sections[0].contact.phone, "461 3155");
+  assert.equal(output.facilities[0].sections[0].contact.email, "legacy@example.org");
+  assert.deepEqual(output.facilities[0].sections[0].hours, old.hours);
+  assert.deepEqual(await refreshNordicCatalogue(snapshot, { ...options, now: new Date("2026-12-10T21:59:59Z") }), snapshot);
+});

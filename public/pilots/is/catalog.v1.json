@@ -202,9 +202,9 @@
           },
           "contact": {
             "phone": "550 2350",
-            "phoneSource": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/alftaneslaug",
-            "email": "gardabaer@gardabaer.is",
-            "emailSource": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/alftaneslaug"
+            "phoneSource": "https://laug.is/laug/alftaneslaug",
+            "email": "thorkell@thorkell.lv",
+            "emailSource": "https://laug.is/laug/alftaneslaug"
           },
           "photos": [
             {
@@ -472,9 +472,7 @@
           },
           "contact": {
             "phone": "411 5200",
-            "phoneSource": "https://laug.is/laug/arbaejarlaug",
-            "email": "upplysingar@reykjavik.is",
-            "emailSource": "https://reykjavik.is/arbaejarlaug"
+            "phoneSource": "https://laug.is/laug/arbaejarlaug"
           },
           "photos": [
             {
@@ -669,10 +667,8 @@
             ]
           },
           "contact": {
-            "phone": "550 2300",
-            "phoneSource": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/asgardslaug",
-            "email": "gardabaer@gardabaer.is",
-            "emailSource": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/asgardslaug"
+            "phone": "5502300",
+            "phoneSource": "https://laug.is/laug/asgardslaug"
           },
           "photos": [
             {
@@ -956,10 +952,8 @@
             ]
           },
           "contact": {
-            "phone": "512 4050",
-            "phoneSource": "https://hafnarfjordur.is/sundlaug/asvallalaug/",
-            "email": "sundstadir@hafnarfjordur.is",
-            "emailSource": "https://hafnarfjordur.is/sundlaug/asvallalaug/"
+            "phone": "512 4050 ",
+            "phoneSource": "https://laug.is/laug/asvallalaug"
           },
           "photos": [
             {
@@ -1066,8 +1060,8 @@
             ]
           },
           "contact": {
-            "phone": "433-1130",
-            "phoneSource": "https://akranes.is/thjonusta/fristund/sundlaugar"
+            "phone": "4331100",
+            "phoneSource": "https://laug.is/laug/bjarnalaug"
           },
           "photos": [
             {
@@ -1161,16 +1155,12 @@
           },
           "visit": {
             "notes": [
-              "Bókanlegir baðtímar hjá rekstraraðila.",
-              "Spa facilities available.",
-              "LOKAÐ um óákveðinn tíma — selt í desember 2025 til nýs eiganda; vefur rekstraraðila segir 'temporarily closed' vegna endurbóta; enginn enduropnunardagur.",
-              "Visit Akureyri 2026 PDF (12. ágúst 2026): 'Closed through 2026 and into 2027 due to major renovations, including new accommodation and expanded experience packages.'",
               "Þegar opið: 7 einkaker úr harðviði (25-30 mín bað + 20-25 mín hvíld), heitir pottar utandyra, veitingastaður og bar; bókun nauðsynleg; yngri en 20 ára velkomin í bað, bjór við ker aðeins 20+, yngri en 16 ára með fullorðnum."
             ],
             "links": [
               {
-                "title": "Opnun og aðgangur",
-                "url": "https://www.northiceland.is/en/experiences/bathing-wellness/geothermal-baths/the-beer-spa"
+                "title": "Tilkynning rekstraraðila",
+                "url": "https://www.bjorbodin.is/"
               }
             ]
           },
@@ -1182,13 +1172,7 @@
               "caption": "Utomhuspool",
               "cover": true
             }
-          ],
-          "contact": {
-            "phone": "414 2828",
-            "phoneSource": "https://www.bjorbodin.is/eng/service/opening-hours",
-            "email": "bjorbodin@bjorbodin.is",
-            "emailSource": "https://www.bjorbodin.is/eng/service/opening-hours"
-          }
+          ]
         }
       ]
     },
@@ -1646,8 +1630,8 @@
             ]
           },
           "contact": {
-            "phone": "420 8800",
-            "phoneSource": "https://www.bluelagoon.com/day-visit/the-blue-lagoon"
+            "phone": "4208800",
+            "phoneSource": "https://laug.is/laug/blue-lagoon"
           },
           "photos": [
             {
@@ -2076,9 +2060,7 @@
           },
           "contact": {
             "phone": "411 5250",
-            "phoneSource": "https://laug.is/laug/breidholtslaug",
-            "email": "upplysingar@reykjavik.is",
-            "emailSource": "https://reykjavik.is/breidholtslaug"
+            "phoneSource": "https://laug.is/laug/breidholtslaug"
           },
           "photos": [
             {
@@ -2186,10 +2168,8 @@
             ]
           },
           "contact": {
-            "phone": "450 2354",
-            "phoneSource": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
-            "email": "bylta@vesturbyggd.is",
-            "emailSource": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/"
+            "phone": "4502354",
+            "phoneSource": "https://laug.is/laug/bylta"
           }
         }
       ]
@@ -2339,7 +2319,11 @@
               "name": "25 m laug",
               "kind": "lap",
               "length": 25,
-              "lanes": 6
+              "lanes": 6,
+              "lanesSource": {
+                "url": "https://reykjavik.is/dalslaug",
+                "checkedAt": "2026-12-07T22:48:28.115Z"
+              }
             },
             {
               "name": "Innilaug",
@@ -2446,9 +2430,7 @@
           },
           "contact": {
             "phone": "411 5650",
-            "phoneSource": "https://laug.is/laug/dalslaug",
-            "email": "upplysingar@reykjavik.is",
-            "emailSource": "https://reykjavik.is/dalslaug"
+            "phoneSource": "https://laug.is/laug/dalslaug"
           },
           "photos": [
             {
@@ -2647,13 +2629,7 @@
               "caption": "Geotermisk bassäng",
               "cover": true
             }
-          ],
-          "contact": {
-            "phone": "892 9795",
-            "phoneSource": "https://www.fjorubodin.is/hauganes-beach",
-            "email": "fjorubodin@fjorubodin.is",
-            "emailSource": "https://www.fjorubodin.is/hauganes-beach"
-          }
+          ]
         }
       ]
     },
@@ -2771,10 +2747,8 @@
             ]
           },
           "contact": {
-            "phone": "464 1210",
-            "phoneSource": "https://www.geosea.is/",
-            "email": "geosea@geosea.is",
-            "emailSource": "https://www.geosea.is/"
+            "phone": "4641210",
+            "phoneSource": "https://laug.is/laug/geosea"
           },
           "photos": [
             {
@@ -2887,10 +2861,8 @@
             ]
           },
           "contact": {
-            "phone": "+354 435 1551",
-            "phoneSource": "https://www.husafell.com/activities/husafell-canyon-baths",
-            "email": "info@hotelhusafell.is",
-            "emailSource": "https://www.husafell.com/activities/husafell-canyon-baths"
+            "phone": "435 1551",
+            "phoneSource": "https://laug.is/laug/giljabodin"
           },
           "photos": [
             {
@@ -3091,10 +3063,8 @@
             ]
           },
           "contact": {
-            "phone": "462 1539",
-            "phoneSource": "https://www.akureyri.is/ithrottir/sundlaugar/glerarlaug",
-            "email": "glerarlaug@akureyri.is",
-            "emailSource": "https://www.akureyri.is/ithrottir/sundlaugar/glerarlaug"
+            "phone": "4621539",
+            "phoneSource": "https://laug.is/laug/glerarlaug"
           },
           "photos": [
             {
@@ -3364,9 +3334,7 @@
           },
           "contact": {
             "phone": "4115300",
-            "phoneSource": "https://laug.is/laug/grafarvogslaug",
-            "email": "upplysingar@reykjavik.is",
-            "emailSource": "https://reykjavik.is/grafarvogslaug"
+            "phoneSource": "https://laug.is/laug/grafarvogslaug"
           },
           "photos": [
             {
@@ -3545,13 +3513,7 @@
               "caption": "Bubbelbad",
               "cover": true
             }
-          ],
-          "contact": {
-            "phone": "595 8580",
-            "phoneSource": "https://www.centerhotels.com/en/hotel-grandi-reykjavik/grandi-spa",
-            "email": "lobbygrandi@centerhotels.com",
-            "emailSource": "https://www.centerhotels.com/en/hotel-grandi-reykjavik/grandi-spa"
-          }
+          ]
         }
       ]
     },
@@ -3647,10 +3609,8 @@
             ]
           },
           "contact": {
-            "phone": "844 1193",
-            "phoneSource": "https://www.reykholar.is/is/stjornsysla/reykholahreppur/stofnanir/grettislaug",
-            "email": "grettislaug@reykholar.is",
-            "emailSource": "https://www.reykholar.is/is/stjornsysla/reykholahreppur/stofnanir/grettislaug"
+            "phone": "4347738",
+            "phoneSource": "https://laug.is/laug/grettislaug"
           },
           "photos": [
             {
@@ -3968,9 +3928,7 @@
           },
           "contact": {
             "phone": "451 3380",
-            "phoneSource": "https://laugarholl.is/is/sundlaug",
-            "email": "laugarholl@laugarholl.is",
-            "emailSource": "https://laugarholl.is/is/sundlaug"
+            "phoneSource": "https://laug.is/laug/gvendarlaug"
           },
           "photos": [
             {
@@ -4095,10 +4053,8 @@
             ]
           },
           "contact": {
-            "phone": "464-3903",
-            "phoneSource": "https://www.heidarbaer.is/sundlaug",
-            "email": "bjarmi68@gmail.com",
-            "emailSource": "https://www.heidarbaer.is/sundlaug"
+            "phone": "4643903",
+            "phoneSource": "https://laug.is/laug/heidarbaer"
           },
           "photos": [
             {
@@ -4196,10 +4152,8 @@
             ]
           },
           "contact": {
-            "phone": "433-8541",
-            "phoneSource": "https://www.hvalfjardarsveit.is/is/thjonusta/ithrottir-og-tomstundamal/sundlaugin-heidarborg",
-            "email": "heidarborg@hvalfjardarsveit.is",
-            "emailSource": "https://www.hvalfjardarsveit.is/is/thjonusta/ithrottir-og-tomstundamal/sundlaugin-heidarborg"
+            "phone": "4338541",
+            "phoneSource": "https://laug.is/laug/heidarborg"
           },
           "photos": [
             {
@@ -4565,11 +4519,7 @@
               "caption": "Utomhuspool",
               "cover": true
             }
-          ],
-          "contact": {
-            "email": "info@highlandbase.is",
-            "emailSource": "https://highlandbase.is/highland-baths"
-          }
+          ]
         }
       ]
     },
@@ -4796,13 +4746,7 @@
               "caption": "Bubbelbad",
               "cover": true
             }
-          ],
-          "contact": {
-            "phone": "444 5090",
-            "phoneSource": "https://www.hiltonreykjavikspa.is/en/spa",
-            "email": "spa@hiltonreykjavikspa.is",
-            "emailSource": "https://www.hiltonreykjavikspa.is/en/spa"
-          }
+          ]
         }
       ]
     },
@@ -4917,10 +4861,8 @@
             ]
           },
           "contact": {
-            "phone": "+354 661 7000",
-            "phoneSource": "https://hraunborgircamping.is/sundlaug/",
-            "email": "hraunborgir33@gmail.com",
-            "emailSource": "https://hraunborgircamping.is/sundlaug/"
+            "phone": "4864414",
+            "phoneSource": "https://laug.is/laug/hraunborgir"
           },
           "photos": [
             {
@@ -5037,13 +4979,7 @@
               "caption": "Utomhuspool",
               "cover": true
             }
-          ],
-          "contact": {
-            "phone": "+354 435 0111",
-            "phoneSource": "https://www.hraunsnef.is/nature-baths",
-            "email": "hraunsnef@hraunsnef.is",
-            "emailSource": "https://www.hraunsnef.is/nature-baths"
-          }
+          ]
         }
       ]
     },
@@ -5321,13 +5257,7 @@
               "publisher": "Hreyfing",
               "caption": "Utomhusbad på terrassen"
             }
-          ],
-          "contact": {
-            "phone": "414 4000",
-            "phoneSource": "https://www.hreyfing.is/um-hreyfingu/opnunartimi/",
-            "email": "hreyfing@hreyfing.is",
-            "emailSource": "https://www.hreyfing.is/um-hreyfingu/opnunartimi/"
-          }
+          ]
         }
       ]
     },
@@ -5460,13 +5390,7 @@
               "caption": "Geotermisk bassäng",
               "cover": true
             }
-          ],
-          "contact": {
-            "phone": "+354 615 2665",
-            "phoneSource": "https://hrunalaug.is/faq.html",
-            "email": "info@hrunalaug.is",
-            "emailSource": "https://hrunalaug.is/faq.html"
-          }
+          ]
         }
       ]
     },
@@ -5563,10 +5487,8 @@
             ]
           },
           "contact": {
-            "phone": "+354 435 1551",
-            "phoneSource": "https://www.husafell.is/afthreying/lindin",
-            "email": "info@hotelhusafell.is",
-            "emailSource": "https://www.husafell.is/afthreying/lindin"
+            "phone": "4351551",
+            "phoneSource": "https://laug.is/laug/husafell"
           },
           "photos": [
             {
@@ -5689,10 +5611,8 @@
             ]
           },
           "contact": {
-            "phone": "+354 510 5900",
-            "phoneSource": "https://hvammsvik.com/",
-            "email": "info@hvammsvik.com",
-            "emailSource": "https://hvammsvik.com/"
+            "phone": "510 5900",
+            "phoneSource": "https://laug.is/laug/hvammsvik"
           },
           "photos": [
             {
@@ -5790,13 +5710,7 @@
               "caption": "Geotermisk badbassäng vid fjällstugan",
               "cover": true
             }
-          ],
-          "contact": {
-            "phone": "+354 452 4200",
-            "phoneSource": "https://hveravellir.is/pricelist/",
-            "email": "info@hveravellir.is",
-            "emailSource": "https://hveravellir.is/pricelist/"
-          }
+          ]
         }
       ]
     },
@@ -5912,10 +5826,10 @@
             ]
           },
           "contact": {
-            "phone": "462 6199",
-            "phoneSource": "https://www.illugastadir.is/sundlaugin",
+            "phone": "4626199",
+            "phoneSource": "https://laug.is/laug/illugastadir",
             "email": "illugastadir@simnet.is",
-            "emailSource": "https://www.illugastadir.is/sundlaugin"
+            "emailSource": "https://laug.is/laug/illugastadir"
           },
           "photos": [
             {
@@ -6031,8 +5945,8 @@
             ]
           },
           "contact": {
-            "phone": "433-1100",
-            "phoneSource": "https://akranes.is/thjonusta/fristund/sundlaugar"
+            "phone": "4331100",
+            "phoneSource": "https://laug.is/laug/jadarsbakkalaug"
           },
           "photos": [
             {
@@ -6152,13 +6066,7 @@
               "caption": "Spaavdelning",
               "cover": true
             }
-          ],
-          "contact": {
-            "phone": "+354 420 7007",
-            "phoneSource": "https://en.kef.is/kefspa",
-            "email": "spa@kef.is",
-            "emailSource": "https://en.kef.is/kefspa"
-          }
+          ]
         }
       ]
     },
@@ -6403,9 +6311,7 @@
           },
           "contact": {
             "phone": "4117174",
-            "phoneSource": "https://laug.is/laug/klebergslaug",
-            "email": "upplysingar@reykjavik.is",
-            "emailSource": "https://reykjavik.is/klebergslaug"
+            "phoneSource": "https://laug.is/laug/klebergslaug"
           },
           "photos": [
             {
@@ -6520,10 +6426,8 @@
             ]
           },
           "contact": {
-            "phone": "+354 555 6066",
-            "phoneSource": "https://www.krauma.is/opnunartimar",
-            "email": "krauma@krauma.is",
-            "emailSource": "https://www.krauma.is/opnunartimar"
+            "phone": "5556066",
+            "phoneSource": "https://laug.is/laug/krauma"
           },
           "photos": [
             {
@@ -6636,7 +6540,7 @@
             "phone": "8885077",
             "phoneSource": "https://laug.is/laug/krossneslaug",
             "email": "info@krossneslaug.is",
-            "emailSource": "https://krossneslaug.is/"
+            "emailSource": "https://laug.is/laug/krossneslaug"
           },
           "photos": [
             {
@@ -6868,8 +6772,8 @@
             ]
           },
           "contact": {
-            "phone": "517-6080",
-            "phoneSource": "https://mos.is/mannlif/ithrottir-og-utivist/sundlaugar/"
+            "phone": "5176080",
+            "phoneSource": "https://laug.is/laug/lagafellslaug"
           },
           "photos": [
             {
@@ -7115,13 +7019,7 @@
               "caption": "Simbassäng",
               "cover": true
             }
-          ],
-          "contact": {
-            "phone": "533 1177",
-            "phoneSource": "https://laugarspa.is/en/badstofa",
-            "email": "laugarspa@laugarspa.is",
-            "emailSource": "https://laugarspa.is/en/badstofa"
-          }
+          ]
         }
       ]
     },
@@ -7250,13 +7148,7 @@
               "caption": "Geotermisk bassäng",
               "cover": true
             }
-          ],
-          "contact": {
-            "phone": "+354 591 7960",
-            "phoneSource": "https://www.laugaraslagoon.is/opening-hours",
-            "email": "info@laugaraslagoon.is",
-            "emailSource": "https://www.laugaraslagoon.is/opening-hours"
-          }
+          ]
         }
       ]
     },
@@ -7552,9 +7444,7 @@
           },
           "contact": {
             "phone": "4115100",
-            "phoneSource": "https://laug.is/laug/laugardalslaug",
-            "email": "upplysingar@reykjavik.is",
-            "emailSource": "https://reykjavik.is/laugardalslaug"
+            "phoneSource": "https://laug.is/laug/laugardalslaug"
           },
           "photos": [
             {
@@ -7880,9 +7770,7 @@
           },
           "contact": {
             "phone": "4861400",
-            "phoneSource": "https://laug.is/laug/laugarvatn-fontana",
-            "email": "sales@fontana.is",
-            "emailSource": "https://fontana.is/hours-and-prices"
+            "phoneSource": "https://laug.is/laug/laugarvatn-fontana"
           },
           "photos": [
             {
@@ -8183,11 +8071,7 @@
               "caption": "Bubbelbad",
               "cover": true
             }
-          ],
-          "contact": {
-            "email": "lobbymidgardur@centerhotels.com",
-            "emailSource": "https://www.centerhotels.com/en/hotel-midgardur-reykjavik-midgardur-spa"
-          }
+          ]
         }
       ]
     },
@@ -8311,9 +8195,9 @@
           },
           "contact": {
             "phone": "464 4411",
-            "phoneSource": "https://www.earthlagoon.is/is",
+            "phoneSource": "https://laug.is/laug/myvatn-nature-baths",
             "email": "info@jardbodin.is",
-            "emailSource": "https://www.earthlagoon.is/is"
+            "emailSource": "https://laug.is/laug/myvatn-nature-baths"
           },
           "photos": [
             {
@@ -8481,13 +8365,7 @@
               "caption": "Inomhuspool",
               "cover": true
             }
-          ],
-          "contact": {
-            "phone": "+354 510 5180",
-            "phoneSource": "https://www.islandshotel.is/hotels-in-iceland/hotel-reykjavik-askja/reykjavik-spa-askja/",
-            "email": "askja@reykjavikspa.is",
-            "emailSource": "https://www.islandshotel.is/hotels-in-iceland/hotel-reykjavik-askja/reykjavik-spa-askja/"
-          }
+          ]
         }
       ]
     },
@@ -8597,10 +8475,8 @@
             ]
           },
           "contact": {
-            "phone": "411 5330",
-            "phoneSource": "https://reykjavik.is/ylstrondin",
-            "email": "ylstrond@reykjavik.is",
-            "emailSource": "https://reykjavik.is/ylstrondin"
+            "phone": "4115330",
+            "phoneSource": "https://laug.is/laug/nautholsvik"
           },
           "photos": [
             {
@@ -8745,10 +8621,8 @@
             ]
           },
           "contact": {
-            "phone": "486 6117",
-            "phoneSource": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/neslaug-i-arnesi",
-            "email": "viktoriaros@skeidgnup.is",
-            "emailSource": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/neslaug-i-arnesi"
+            "phone": "4866117",
+            "phoneSource": "https://laug.is/laug/neslaug"
           },
           "photos": [
             {
@@ -8927,13 +8801,7 @@
               "caption": "Spaavdelning",
               "cover": true
             }
-          ],
-          "contact": {
-            "phone": "513 3100",
-            "phoneSource": "https://www.icelandhotelcollectionbyberjaya.com/en/hotels/reykjavik/iceland-parliament-hotel/parliament-spa",
-            "email": "parliamentspa@icehotels.is",
-            "emailSource": "https://www.icelandhotelcollectionbyberjaya.com/en/hotels/reykjavik/iceland-parliament-hotel/parliament-spa"
-          }
+          ]
         }
       ]
     },
@@ -9290,10 +9158,8 @@
             ]
           },
           "contact": {
-            "phone": "480 3040",
-            "phoneSource": "https://www.blaskogabyggd.is/is/thjonusta/ithrottir-og-utivist/ithrottamidstodvar-og-sundlaugar-1",
-            "email": "sund.reyk@blaskogabyggd.is",
-            "emailSource": "https://www.blaskogabyggd.is/is/thjonusta/ithrottir-og-utivist/ithrottamidstodvar-og-sundlaugar-1"
+            "phone": "4803040",
+            "phoneSource": "https://laug.is/laug/reykholtslaug"
           },
           "photos": [
             {
@@ -9450,11 +9316,7 @@
               "publisher": "Icelandia",
               "caption": "Lagun med utsikt mot dalen"
             }
-          ],
-          "contact": {
-            "email": "info@reykjabod.is",
-            "emailSource": "https://reykjabod.is/faq"
-          }
+          ]
         }
       ]
     },
@@ -9640,8 +9502,8 @@
             ]
           },
           "contact": {
-            "phone": "456 4844",
-            "phoneSource": "https://rnes.is/wellness/"
+            "phone": "4564844",
+            "phoneSource": "https://laug.is/laug/reykjanes-isafjardardjupi"
           },
           "photos": [
             {
@@ -9790,11 +9652,7 @@
               "caption": "Behandlingsrum",
               "cover": false
             }
-          ],
-          "contact": {
-            "email": "spa.rek@editionhotels.com",
-            "emailSource": "https://www.marriott.com/en-gb/hotels/hotel-information/fitness-spa-services/rekeb-the-reykjavik-edition/"
-          }
+          ]
         }
       ]
     },
@@ -9931,13 +9789,7 @@
               "caption": "Spaavdelning",
               "cover": false
             }
-          ],
-          "contact": {
-            "phone": "480 2500",
-            "phoneSource": "https://www.hotelselfoss.is/is/spa",
-            "email": "spa@hotelselfoss.is",
-            "emailSource": "https://www.hotelselfoss.is/is/spa"
-          }
+          ]
         }
       ]
     },
@@ -10299,9 +10151,7 @@
           },
           "contact": {
             "phone": "441 8500",
-            "phoneSource": "https://www.kopavogur.is/lif-i-baenum/hreyfing-og-utivist/sundlaugar/salalaug",
-            "email": "kopavogur@kopavogur.is",
-            "emailSource": "https://www.kopavogur.is/lif-i-baenum/hreyfing-og-utivist/sundlaugar/salalaug"
+            "phoneSource": "https://laug.is/laug/salalaug"
           },
           "photos": [
             {
@@ -10492,10 +10342,8 @@
             ]
           },
           "contact": {
-            "phone": "+354 555 3351",
-            "phoneSource": "https://secretlagoon.is/",
-            "email": "info@secretlagoon.is",
-            "emailSource": "https://secretlagoon.is/"
+            "phone": "555 3351",
+            "phoneSource": "https://laug.is/laug/secret-lagoon"
           },
           "photos": [
             {
@@ -10805,8 +10653,8 @@
             ]
           },
           "contact": {
-            "phone": "473 1499",
-            "phoneSource": "https://www.vopnafjardarhreppur.is/thjonusta/ithrottir-og-tomstundir/sundlaug",
+            "phone": "4731499",
+            "phoneSource": "https://laug.is/laug/selarlaug",
             "email": "skrifstofa@vfh.is",
             "emailSource": "https://laug.is/laug/selarlaug"
           },
@@ -11074,9 +10922,7 @@
           },
           "contact": {
             "phone": "561 1551",
-            "phoneSource": "https://www.seltjarnarnes.is/is/ibuar/ithrottir-og-tomstundir/sundlaug",
-            "email": "postur@seltjarnarnes.is",
-            "emailSource": "https://www.seltjarnarnes.is/is/ibuar/ithrottir-og-tomstundir/sundlaug"
+            "phoneSource": "https://laug.is/laug/seltjarnarneslaug"
           },
           "photos": [
             {
@@ -11199,10 +11045,8 @@
             ]
           },
           "contact": {
-            "phone": "486 5500",
-            "phoneSource": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/skeidalaug-i-brautarholti",
-            "email": "viktoriaros@skeidgnup.is",
-            "emailSource": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/skeidalaug-i-brautarholti"
+            "phone": "486 5500  ",
+            "phoneSource": "https://laug.is/laug/skeidalaug"
           },
           "photos": [
             {
@@ -11344,7 +11188,7 @@
           },
           "contact": {
             "phone": "585 0090",
-            "phoneSource": "https://www.forestlagoon.is/"
+            "phoneSource": "https://laug.is/laug/skogarbod"
           },
           "photos": [
             {
@@ -11691,8 +11535,8 @@
             ]
           },
           "contact": {
-            "phone": "420 1651",
-            "phoneSource": "https://www.reykjanesbaer.is/mannlif/sundlaugar/stapalaug"
+            "phone": "421 6700",
+            "phoneSource": "https://laug.is/laug/stapalaug"
           },
           "photos": [
             {
@@ -12276,9 +12120,7 @@
           },
           "contact": {
             "phone": "565 3080",
-            "phoneSource": "https://hafnarfjordur.is/sundlaug/sudurbaejarlaug/",
-            "email": "sundstadir@hafnarfjordur.is",
-            "emailSource": "https://hafnarfjordur.is/sundlaug/sudurbaejarlaug/"
+            "phoneSource": "https://laug.is/laug/sudurbaejarlaug"
           },
           "photos": [
             {
@@ -12505,10 +12347,8 @@
             ]
           },
           "contact": {
-            "phone": "555 0088",
-            "phoneSource": "https://hafnarfjordur.is/sundlaug/sundholl-hafnarfjardar/",
-            "email": "sundstadir@hafnarfjordur.is",
-            "emailSource": "https://hafnarfjordur.is/sundlaug/sundholl-hafnarfjardar/"
+            "phone": "555 0088 ",
+            "phoneSource": "https://laug.is/laug/sundholl-hafnarfjardar"
           },
           "photos": [
             {
@@ -12723,7 +12563,7 @@
           },
           "contact": {
             "phone": "450 8480",
-            "phoneSource": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar"
+            "phoneSource": "https://laug.is/laug/sundholl-isafjardar"
           },
           "photos": [
             {
@@ -13019,8 +12859,7 @@
           "contact": {
             "source": "https://reykjavik.is/en/sundholl-reykjavik-pool",
             "phone": "+3544115350",
-            "email": "upplysingar@reykjavik.is",
-            "emailSource": "https://reykjavik.is/sundholl-reykjavikur"
+            "email": "info@reykjavik.is"
           },
           "visit": {
             "notes": [
@@ -13231,9 +13070,7 @@
           },
           "contact": {
             "phone": "480 1960",
-            "phoneSource": "https://www.arborg.is/ibuar/fristund-og-sundlaugar/sundlaugar/sundholl-selfoss",
-            "email": "magnus.gisli@arborg.is",
-            "emailSource": "https://www.arborg.is/ibuar/fristund-og-sundlaugar/sundlaugar/sundholl-selfoss"
+            "phoneSource": "https://laug.is/laug/sundholl-selfoss"
           },
           "photos": [
             {
@@ -13352,9 +13189,9 @@
           },
           "contact": {
             "phone": "470 2340",
-            "phoneSource": "https://www.mulathing.is/is/thjonusta/ithrottir-og-fristundir/ithrottamidstod",
+            "phoneSource": "https://laug.is/laug/sundholl-seydisfjardar",
             "email": "sundholl.seydisfjardar@mulathing.is",
-            "emailSource": "https://www.mulathing.is/is/thjonusta/ithrottir-og-fristundir/ithrottamidstod"
+            "emailSource": "https://laug.is/laug/sundholl-seydisfjardar"
           },
           "photos": [
             {
@@ -13559,9 +13396,9 @@
           },
           "contact": {
             "phone": "461 4455",
-            "phoneSource": "https://www.akureyri.is/ithrottir/sundlaugar/sundlaug-akureyrar",
+            "phoneSource": "https://laug.is/laug/sundlaug-akureyrar",
             "email": "sund@akureyri.is",
-            "emailSource": "https://www.akureyri.is/ithrottir/sundlaugar/sundlaug-akureyrar"
+            "emailSource": "https://laug.is/laug/sundlaug-akureyrar"
           },
           "photos": [
             {
@@ -13801,9 +13638,7 @@
           },
           "contact": {
             "phone": "456 7381",
-            "phoneSource": "https://www.bolungarvik.is/thjonusta/heilsa-og-fristund/musteri-vatns-og-vellidunar",
-            "email": "sundlaug@bolungarvik.is",
-            "emailSource": "https://www.bolungarvik.is/thjonusta/heilsa-og-fristund/musteri-vatns-og-vellidunar"
+            "phoneSource": "https://laug.is/laug/sundlaug-bolungarvikur"
           },
           "photos": [
             {
@@ -13934,9 +13769,7 @@
           },
           "contact": {
             "phone": "460 4940",
-            "phoneSource": "https://www.dalvikurbyggd.is/thjonusta/fjolskyldan/ithrottir-og-tomstundir/ithrottamannvirki/throttamidstod-sundlaug-dalvikur",
-            "email": "sundlaug@dalvikurbyggd.is",
-            "emailSource": "https://www.dalvikurbyggd.is/thjonusta/fjolskyldan/ithrottir-og-tomstundir/ithrottamannvirki/throttamidstod-sundlaug-dalvikur"
+            "phoneSource": "https://laug.is/laug/sundlaug-dalvikur"
           },
           "photos": [
             {
@@ -14062,10 +13895,10 @@
             ]
           },
           "contact": {
-            "phone": "470 0777",
-            "phoneSource": "https://www.mulathing.is/is/thjonusta/ithrottir-og-fristundir/ithrottamidstod",
+            "phone": "470 0777 ",
+            "phoneSource": "https://laug.is/laug/sundlaug-egilsstada",
             "email": "ithrottamidstod.egilsstadir@mulathing.is",
-            "emailSource": "https://www.mulathing.is/is/thjonusta/ithrottir-og-fristundir/ithrottamidstod"
+            "emailSource": "https://laug.is/laug/sundlaug-egilsstada"
           },
           "photos": [
             {
@@ -14770,9 +14603,7 @@
           },
           "contact": {
             "phone": "430 8564",
-            "phoneSource": "https://www.grundarfjordur.is/is/eng/sports-leisure-activities/grundarfjordur-sports-center",
-            "email": "sund@gfb.is",
-            "emailSource": "https://www.grundarfjordur.is/is/eng/sports-leisure-activities/grundarfjordur-sports-center"
+            "phoneSource": "https://laug.is/laug/sundlaug-grundarfjardar"
           },
           "photos": [
             {
@@ -14957,9 +14788,9 @@
           },
           "contact": {
             "phone": "470 8477",
-            "phoneSource": "https://www.hornafjordur.is/thjonusta/ithrottir-og-fristundir/ithrottamannvirki/sundlaug-hafnar",
+            "phoneSource": "https://laug.is/laug/sundlaug-hafnar-i-hornafirdi",
             "email": "sundlaug@hornafjordur.is",
-            "emailSource": "https://www.hornafjordur.is/thjonusta/ithrottir-og-fristundir/ithrottamannvirki/sundlaug-hafnar"
+            "emailSource": "https://laug.is/laug/sundlaug-hafnar-i-hornafirdi"
           },
           "photos": [
             {
@@ -15146,9 +14977,9 @@
           },
           "contact": {
             "phone": "464 6190",
-            "phoneSource": "https://www.nordurthing.is/is/thjonusta/ithrottir-og-tomstundir/ithrottamannvirki/sundlaug-husavikur",
+            "phoneSource": "https://laug.is/laug/sundlaug-husavikur",
             "email": "sundlaug@nordurthing.is",
-            "emailSource": "https://www.nordurthing.is/is/thjonusta/ithrottir-og-tomstundir/ithrottamannvirki/sundlaug-husavikur"
+            "emailSource": "https://laug.is/laug/sundlaug-husavikur"
           },
           "photos": [
             {
@@ -15403,9 +15234,9 @@
           },
           "contact": {
             "phone": "441 8500",
-            "phoneSource": "https://www.kopavogur.is/lif-i-baenum/hreyfing-og-utivist/sundlaugar/kopavogslaug",
-            "email": "kopavogur@kopavogur.is",
-            "emailSource": "https://www.kopavogur.is/lif-i-baenum/hreyfing-og-utivist/sundlaugar/kopavogslaug"
+            "phoneSource": "https://laug.is/laug/sundlaug-kopavogs",
+            "email": "jakob@kopavogur.is",
+            "emailSource": "https://laug.is/laug/sundlaug-kopavogs"
           },
           "photos": [
             {
@@ -15620,8 +15451,8 @@
             ]
           },
           "contact": {
-            "phone": "420 1515 / 420 1516",
-            "phoneSource": "https://www.reykjanesbaer.is/mannlif/sundlaugar/sundlaug-njardvikur"
+            "phone": "420 1515",
+            "phoneSource": "https://laug.is/laug/sundlaug-njardvikur"
           },
           "photos": [
             {
@@ -15755,9 +15586,9 @@
           },
           "contact": {
             "phone": "464 9250",
-            "phoneSource": "https://www.fjallabyggd.is/is/thjonusta/ithrottir-og-tomstundastarf/ithrottamidstod-fjallabyggdar",
-            "email": "olosund@fjallabyggd.is",
-            "emailSource": "https://www.fjallabyggd.is/is/thjonusta/ithrottir-og-tomstundastarf/ithrottamidstod-fjallabyggdar"
+            "phoneSource": "https://laug.is/laug/sundlaug-olafsfjardar",
+            "email": "skarphedinn@fjallabyggd.is",
+            "emailSource": "https://laug.is/laug/sundlaug-olafsfjardar"
           },
           "photos": [
             {
@@ -15979,10 +15810,8 @@
             ]
           },
           "contact": {
-            "phone": "456 1301",
-            "phoneSource": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/brattahlid/",
-            "email": "brattahlid@vesturbyggd.is",
-            "emailSource": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/brattahlid/"
+            "phone": "450 2350",
+            "phoneSource": "https://laug.is/laug/sundlaug-patreksfjardar"
           },
           "photos": [
             {
@@ -16106,9 +15935,9 @@
           },
           "contact": {
             "phone": "694 4554",
-            "phoneSource": "https://www.nordurthing.is/is/thjonusta/ithrottir-og-tomstundir/ithrottamannvirki",
+            "phoneSource": "https://laug.is/laug/sundlaug-raufarhafnar",
             "email": "manouck@nordurthing.is",
-            "emailSource": "https://www.nordurthing.is/is/thjonusta/ithrottir-og-tomstundir/ithrottamannvirki"
+            "emailSource": "https://laug.is/laug/sundlaug-raufarhafnar"
           },
           "photos": [
             {
@@ -16232,9 +16061,7 @@
           },
           "contact": {
             "phone": "425 3140",
-            "phoneSource": "https://www.ig.is/sandgerdi/opnunartimi",
-            "email": "einarkarl@sudurnesjabaer.is",
-            "emailSource": "https://www.ig.is/sandgerdi/opnunartimi"
+            "phoneSource": "https://laug.is/laug/sundlaug-sandgerdis"
           },
           "photos": [
             {
@@ -16329,9 +16156,9 @@
           },
           "contact": {
             "phone": "453 5226",
-            "phoneSource": "https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar",
+            "phoneSource": "https://laug.is/laug/sundlaug-saudarkroks",
             "email": "sundlaug@skagafjordur.is",
-            "emailSource": "https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar"
+            "emailSource": "https://laug.is/laug/sundlaug-saudarkroks"
           },
           "photos": [
             {
@@ -16464,9 +16291,9 @@
           },
           "contact": {
             "phone": "464 9170",
-            "phoneSource": "https://www.fjallabyggd.is/is/thjonusta/ithrottir-og-tomstundastarf/ithrottamidstod-fjallabyggdar",
+            "phoneSource": "https://laug.is/laug/sundlaug-siglufjardar",
             "email": "siglosund@fjallabyggd.is",
-            "emailSource": "https://www.fjallabyggd.is/is/thjonusta/ithrottir-og-tomstundastarf/ithrottamidstod-fjallabyggdar"
+            "emailSource": "https://laug.is/laug/sundlaug-siglufjardar"
           },
           "photos": [
             {
@@ -17117,10 +16944,8 @@
             ]
           },
           "contact": {
-            "phone": "433-8150",
-            "phoneSource": "https://www.stykkisholmur.is/is/mannlif/afthreying/yfirlit-thjonustu/sundlaug",
-            "email": "sund@stykkisholmur.is",
-            "emailSource": "https://www.stykkisholmur.is/is/mannlif/afthreying/yfirlit-thjonustu/sundlaug"
+            "phone": "433 8150",
+            "phoneSource": "https://laug.is/laug/sundlaug-stykkisholms"
           },
           "photos": [
             {
@@ -17373,10 +17198,8 @@
             ]
           },
           "contact": {
-            "phone": "450 2356",
-            "phoneSource": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/ithrottamidstodin-a-talkanfirdi/",
-            "email": "sundlaugtalknafjardar@vesturbyggd.is",
-            "emailSource": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/ithrottamidstodin-a-talkanfirdi/"
+            "phone": "456 2639",
+            "phoneSource": "https://laug.is/laug/sundlaug-talknafjardar"
           },
           "photos": [
             {
@@ -17568,9 +17391,7 @@
           },
           "contact": {
             "phone": "480 3890",
-            "phoneSource": "https://www.olfus.is/is/thjonustan/tomstundastarf/sundlaug-thorlakshafnar",
-            "email": "sundlaug@olfus.is",
-            "emailSource": "https://www.olfus.is/is/thjonustan/tomstundastarf/sundlaug-thorlakshafnar"
+            "phoneSource": "https://laug.is/laug/sundlaug-thorlakshafnar"
           },
           "photos": [
             {
@@ -17693,10 +17514,8 @@
             ]
           },
           "contact": {
-            "phone": "488-2400",
-            "phoneSource": "https://vestmannaeyjar.is/menning-mannlif/ithrottir/sundlaug",
-            "email": "ithm@vestmannaeyjar.is",
-            "emailSource": "https://vestmannaeyjar.is/menning-mannlif/ithrottir/sundlaug"
+            "phone": "488 2400",
+            "phoneSource": "https://laug.is/laug/sundlaug-vestmannaeyja"
           },
           "photos": [
             {
@@ -17805,8 +17624,8 @@
             ]
           },
           "contact": {
-            "phone": "866 5045",
-            "phoneSource": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/sundlaugin-a-birkimel/"
+            "phone": "847 0606",
+            "phoneSource": "https://laug.is/laug/sundlaugin-a-birkimel"
           },
           "photos": [
             {
@@ -18116,7 +17935,7 @@
           },
           "contact": {
             "phone": "480 6625",
-            "phoneSource": "https://www.fludir.is/is/thjonusta/ithrottir-og-utivist/ithrottamannvirki/sundlaug"
+            "phoneSource": "https://laug.is/laug/sundlaugin-a-fludum"
           },
           "photos": [
             {
@@ -18218,11 +18037,7 @@
               "caption": "Utomhuspool",
               "cover": true
             }
-          ],
-          "contact": {
-            "phone": "+354 7775184",
-            "phoneSource": "https://hunavellir.is/campsite/"
-          }
+          ]
         }
       ]
     },
@@ -18587,10 +18402,10 @@
             ]
           },
           "contact": {
-            "phone": "451-2532",
-            "phoneSource": "https://www.hunathing.is/is/thjonusta/ithrottir-tomstundir/ithrottahus-raektin",
-            "email": "sundlaug@hunathing.is",
-            "emailSource": "https://www.hunathing.is/is/thjonusta/ithrottir-tomstundir/ithrottahus-raektin"
+            "phone": "451 2532",
+            "phoneSource": "https://laug.is/laug/sundlaugin-a-hvammstanga",
+            "email": "tanja@hunathing.is",
+            "emailSource": "https://laug.is/laug/sundlaugin-a-hvammstanga"
           },
           "photos": [
             {
@@ -18788,10 +18603,8 @@
             ]
           },
           "contact": {
-            "phone": "455-4780",
-            "phoneSource": "https://imb.is/",
-            "email": "imb@hunabyggd.is",
-            "emailSource": "https://imb.is/"
+            "phone": "455 4780",
+            "phoneSource": "https://laug.is/laug/sundlaugin-blonduosi"
           },
           "photos": [
             {
@@ -18915,10 +18728,8 @@
             ]
           },
           "contact": {
-            "phone": "480 5500",
-            "phoneSource": "https://gogg.is/is/thjonusta/ithrottir-og-utivist/sundlaug",
-            "email": "gogg@gogg.is",
-            "emailSource": "https://gogg.is/is/thjonusta/ithrottir-og-utivist/sundlaug"
+            "phone": "4805530",
+            "phoneSource": "https://laug.is/laug/sundlaugin-borg"
           },
           "photos": [
             {
@@ -19086,11 +18897,9 @@
             ]
           },
           "contact": {
-            "phone": "433-7140",
+            "phone": "+3544337140",
             "email": "sundlaug@borgarbyggd.is",
-            "source": "https://borgarbyggd.is/sidur/is/thjonusta/ithrottir-og-tomstundarstarf/sundlaugar",
-            "phoneSource": "https://www.borgarbyggd.is/sidur/is/thjonusta/ithrottir-og-tomstundarstarf/sundlaugar",
-            "emailSource": "https://www.borgarbyggd.is/sidur/is/thjonusta/ithrottir-og-tomstundarstarf/sundlaugar"
+            "source": "https://borgarbyggd.is/sidur/is/thjonusta/ithrottir-og-tomstundarstarf/sundlaugar"
           },
           "photos": [
             {
@@ -19395,9 +19204,9 @@
           },
           "contact": {
             "phone": "470 8730",
-            "phoneSource": "https://www.mulathing.is/is/thjonusta/ithrottir-og-fristundir/ithrottamidstod",
+            "phoneSource": "https://laug.is/laug/sundlaugin-djupavogi",
             "email": "ithrottamidstod.djupivogur@mulathing.is",
-            "emailSource": "https://www.mulathing.is/is/thjonusta/ithrottir-og-fristundir/ithrottamidstod"
+            "emailSource": "https://laug.is/laug/sundlaugin-djupavogi"
           },
           "photos": [
             {
@@ -19897,7 +19706,7 @@
           },
           "contact": {
             "phone": "450 8460",
-            "phoneSource": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar"
+            "phoneSource": "https://laug.is/laug/sundlaugin-flateyri"
           },
           "photos": [
             {
@@ -20006,9 +19815,7 @@
           },
           "contact": {
             "phone": "425 3145",
-            "phoneSource": "https://www.ig.is/opnunartimi",
-            "email": "einarkarl@sudurnesjabaer.is",
-            "emailSource": "https://www.ig.is/opnunartimi"
+            "phoneSource": "https://laug.is/laug/sundlaugin-gardi"
           },
           "photos": [
             {
@@ -20240,9 +20047,7 @@
           },
           "contact": {
             "phone": "414 5420",
-            "phoneSource": "https://www.grenivik.is/is/thjonusta/ithrottir-tomstundir/sundlaug",
-            "email": "bjornandri@grenivik.is",
-            "emailSource": "https://www.grenivik.is/is/thjonusta/ithrottir-tomstundir/sundlaug"
+            "phoneSource": "https://laug.is/laug/sundlaugin-grenivik"
           },
           "photos": [
             {
@@ -20375,8 +20180,8 @@
             ]
           },
           "contact": {
-            "phone": "488-7040",
-            "phoneSource": "https://ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar/sundlaugin-hellu-1",
+            "phone": "488 7040",
+            "phoneSource": "https://laug.is/laug/sundlaugin-hellu",
             "email": "ry@ry.is",
             "emailSource": "https://laug.is/laug/sundlaugin-hellu"
           },
@@ -20469,10 +20274,8 @@
             ]
           },
           "contact": {
-            "phone": "433 8500",
-            "phoneSource": "https://www.hvalfjardarsveit.is/is/thjonusta/ithrottir-og-tomstundamal/sundlaugin-ad-hlodum",
-            "email": "hvalfjardarsveit@hvalfjardarsveit.is",
-            "emailSource": "https://www.hvalfjardarsveit.is/is/thjonusta/ithrottir-og-tomstundamal/sundlaugin-ad-hlodum"
+            "phone": "433 8980",
+            "phoneSource": "https://laug.is/laug/sundlaugin-hlodum"
           },
           "photos": [
             {
@@ -20560,9 +20363,9 @@
           },
           "contact": {
             "phone": "455 6070",
-            "phoneSource": "https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar",
+            "phoneSource": "https://laug.is/laug/sundlaugin-hofsosi",
             "email": "sundhofsos@skagafjordur.is",
-            "emailSource": "https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar"
+            "emailSource": "https://laug.is/laug/sundlaugin-hofsosi"
           },
           "photos": [
             {
@@ -20806,10 +20609,8 @@
             ]
           },
           "contact": {
-            "phone": "451 3560",
-            "phoneSource": "https://www.strandabyggd.is/thjonusta/ithrottamidstodin-a-holmavik",
-            "email": "sundlaug@strandabyggd.is",
-            "emailSource": "https://www.strandabyggd.is/thjonusta/ithrottamidstodin-a-holmavik"
+            "phone": "451 3560 ",
+            "phoneSource": "https://laug.is/laug/sundlaugin-holmavik"
           },
           "photos": [
             {
@@ -21062,9 +20863,9 @@
           },
           "contact": {
             "phone": "464 8140",
-            "phoneSource": "https://www.esveit.is/eyjafjardarsveit/thjonusta/ferdathjonusta/sundlaug-eyjafjardarsveitar",
+            "phoneSource": "https://laug.is/laug/sundlaugin-hrafnagili",
             "email": "sundlaug@esveit.is",
-            "emailSource": "https://www.esveit.is/eyjafjardarsveit/thjonusta/ferdathjonusta/sundlaug-eyjafjardarsveitar"
+            "emailSource": "https://laug.is/laug/sundlaugin-hrafnagili"
           },
           "photos": [
             {
@@ -21245,7 +21046,7 @@
           },
           "contact": {
             "phone": "461 2255",
-            "phoneSource": "https://www.akureyri.is/ithrottir/sundlaugar"
+            "phoneSource": "https://laug.is/laug/sundlaugin-hrisey"
           },
           "photos": [
             {
@@ -21520,6 +21321,10 @@
             "poolMeasurements": {
               "url": "https://www.akureyri.is/ithrottir/sundlaugar",
               "checkedAt": "2026-12-10T21:30:00.000Z"
+            },
+            "contact": {
+              "url": "https://gamli.akureyri.is/grimsey/thjonusta/sundlaug-grimseyjar",
+              "checkedAt": "2026-12-10T21:49:46.718Z"
             }
           },
           "visit": {
@@ -21541,9 +21346,9 @@
           },
           "contact": {
             "phone": "461 3155",
-            "phoneSource": "https://www.akureyri.is/ithrottir/sundlaugar",
+            "phoneSource": "https://gamli.akureyri.is/grimsey/thjonusta/sundlaug-grimseyjar",
             "email": "sund@akureyri.is",
-            "emailSource": "https://www.akureyri.is/ithrottir/sundlaugar"
+            "emailSource": "https://laug.is/laug/sundlaugin-i-grimsey"
           },
           "photos": [
             {
@@ -21737,7 +21542,7 @@
           },
           "contact": {
             "phone": "440 6220",
-            "phoneSource": "https://www.vogar.is/is/thjonusta/irottir-og-tomstundir/ithrottamidstod-og-sundlaug"
+            "phoneSource": "https://laug.is/laug/sundlaugin-i-vogum"
           },
           "photos": [
             {
@@ -22034,9 +21839,7 @@
           },
           "contact": {
             "phone": "487 4656",
-            "phoneSource": "https://www.klaustur.is/is/ibuar/heilsa-og-fristundir/ithrottamidstodin-kirkjubaejarklaustri",
-            "email": "itrottamidstod@klaustur.is",
-            "emailSource": "https://www.klaustur.is/is/ibuar/heilsa-og-fristundir/ithrottamidstodin-kirkjubaejarklaustri"
+            "phoneSource": "https://www.klaustur.is/is/ibuar/heilsa-og-fristundir/ithrottamidstodin-kirkjubaejarklaustri"
           },
           "photos": [
             {
@@ -22251,7 +22054,7 @@
           },
           "contact": {
             "phone": "487 6545",
-            "phoneSource": "https://ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar/sundlaugin-laugalandi",
+            "phoneSource": "https://laug.is/laug/sundlaugin-laugalandi",
             "email": "ry@ry.is",
             "emailSource": "https://laug.is/laug/sundlaugin-laugalandi"
           },
@@ -22379,9 +22182,7 @@
           },
           "contact": {
             "phone": "480 3041",
-            "phoneSource": "https://www.blaskogabyggd.is/is/thjonusta/ithrottir-og-utivist/ithrottamidstodvar-og-sundlaugar-1",
-            "email": "kristbjorg@blaskogabyggd.is",
-            "emailSource": "https://www.blaskogabyggd.is/is/thjonusta/ithrottir-og-utivist/ithrottamidstodvar-og-sundlaugar-1"
+            "phoneSource": "https://laug.is/laug/sundlaugin-laugarvatni"
           },
           "photos": [
             {
@@ -22572,9 +22373,7 @@
           },
           "contact": {
             "phone": "483 4113",
-            "phoneSource": "https://laugaskard.is/",
-            "email": "laugaskard@hveragerdi.is",
-            "emailSource": "https://laugaskard.is/"
+            "phoneSource": "https://laug.is/laug/sundlaugin-laugaskardi"
           },
           "photos": [
             {
@@ -22704,9 +22503,9 @@
           },
           "contact": {
             "phone": "862 3822",
-            "phoneSource": "https://www.thingeyjarsveit.is/is/thjonusta/stofnanir/sundlaugar-og-ithrottahus/sundlaugin-a-laugum",
-            "email": "sundlaugin@thingeyjarsveit.is",
-            "emailSource": "https://www.thingeyjarsveit.is/is/thjonusta/stofnanir/sundlaugar-og-ithrottahus/sundlaugin-a-laugum"
+            "phoneSource": "https://laug.is/laug/sundlaugin-laugum",
+            "email": "magnus@thingeyjarsveit.is",
+            "emailSource": "https://laug.is/laug/sundlaugin-laugum"
           },
           "photos": [
             {
@@ -22941,9 +22740,9 @@
           },
           "contact": {
             "phone": "452 2806",
-            "phoneSource": "https://www.skagastrond.is/is/thjonusta/sundlaug",
+            "phoneSource": "https://laug.is/laug/sundlaugin-skagastrond",
             "email": "sundlaug@skagastrond.is",
-            "emailSource": "https://www.skagastrond.is/is/thjonusta/sundlaug"
+            "emailSource": "https://laug.is/laug/sundlaugin-skagastrond"
           },
           "photos": [
             {
@@ -23032,7 +22831,7 @@
           },
           "contact": {
             "phone": "467 1033",
-            "phoneSource": "https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar",
+            "phoneSource": "https://laug.is/laug/sundlaugin-solgordum",
             "email": "sundlaug@skagafjordur.is",
             "emailSource": "https://laug.is/laug/sundlaugin-solgordum"
           },
@@ -23130,7 +22929,7 @@
           },
           "contact": {
             "phone": "480 3260",
-            "phoneSource": "https://www.arborg.is/ibuar/fristund-og-sundlaugar/sundlaugar/sundlaug-stokkseyrar"
+            "phoneSource": "https://laug.is/laug/sundlaugin-stokkseyri"
           },
           "photos": [
             {
@@ -23256,9 +23055,7 @@
           },
           "contact": {
             "phone": "464 3220",
-            "phoneSource": "https://www.storutjarnaskoli.is/is/foreldrafelag/sundlaug",
-            "email": "postur@storutjarnaskoli.is",
-            "emailSource": "https://www.storutjarnaskoli.is/is/foreldrafelag/sundlaug"
+            "phoneSource": "https://laug.is/laug/sundlaugin-storutjornum"
           },
           "photos": [
             {
@@ -23506,7 +23303,7 @@
           },
           "contact": {
             "phone": "450 8490",
-            "phoneSource": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar"
+            "phoneSource": "https://laug.is/laug/sundlaugin-sudureyri"
           },
           "photos": [
             {
@@ -23786,7 +23583,7 @@
           },
           "contact": {
             "phone": "450 8470",
-            "phoneSource": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar"
+            "phoneSource": "https://laug.is/laug/sundlaugin-thingeyri"
           },
           "photos": [
             {
@@ -24099,9 +23896,9 @@
           },
           "contact": {
             "phone": "468 1515",
-            "phoneSource": "https://www.langanesbyggd.is/is/thjonusta/ithrottir-og-tomstundir/ithrottamannvirki",
-            "email": "sund@langanesbyggd.is",
-            "emailSource": "https://www.langanesbyggd.is/is/thjonusta/ithrottir-og-tomstundir/ithrottamannvirki"
+            "phoneSource": "https://laug.is/laug/sundlaugin-thorshofn",
+            "email": "langanesbyggd@langanesbyggd.is",
+            "emailSource": "https://laug.is/laug/sundlaugin-thorshofn"
           },
           "photos": [
             {
@@ -24195,9 +23992,9 @@
           },
           "contact": {
             "phone": "453 8824",
-            "phoneSource": "https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar",
+            "phoneSource": "https://laug.is/laug/sundlaugin-varmahlid",
             "email": "sundvhl@skagafjordur.is",
-            "emailSource": "https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar"
+            "emailSource": "https://laug.is/laug/sundlaugin-varmahlid"
           },
           "photos": [
             {
@@ -24469,7 +24266,7 @@
             ]
           },
           "contact": {
-            "phone": "487-1174",
+            "phone": "487 1174",
             "phoneSource": "https://www.vik.is/is/thjonusta/ithrottamannvirki/sundlaug",
             "email": "ithrottamidstod@vik.is",
             "emailSource": "https://www.vik.is/is/thjonusta/ithrottamannvirki/sundlaug"
@@ -24770,9 +24567,9 @@
           },
           "contact": {
             "phone": "460 1780",
-            "phoneSource": "https://www.horgarsveit.is/is/thjonusta/ithrottir-og-tomstundarstarf/ithrottamidstodin-a-thelamork",
+            "phoneSource": "https://laug.is/laug/thelamork",
             "email": "sundlaug@horgarsveit.is",
-            "emailSource": "https://www.horgarsveit.is/is/thjonusta/ithrottir-og-tomstundarstarf/ithrottamidstodin-a-thelamork"
+            "emailSource": "https://laug.is/laug/thelamork"
           },
           "photos": [
             {
@@ -24903,11 +24700,7 @@
               "caption": "Bubbelbad",
               "cover": true
             }
-          ],
-          "contact": {
-            "phone": "+354 595 8500",
-            "phoneSource": "https://www.centerhotels.com/is/hotel-thingholt-reykjavik-thingholt-spa"
-          }
+          ]
         }
       ]
     },
@@ -25138,8 +24931,8 @@
             ]
           },
           "contact": {
-            "phone": "566-6754",
-            "phoneSource": "https://mos.is/mannlif/ithrottir-og-utivist/sundlaugar/"
+            "phone": "566 6754",
+            "phoneSource": "https://laug.is/laug/varmarlaug"
           },
           "photos": [
             {
@@ -25374,7 +25167,7 @@
           },
           "contact": {
             "phone": "420 1500",
-            "phoneSource": "https://www.reykjanesbaer.is/mannlif/sundlaugar/vatnaverold"
+            "phoneSource": "https://laug.is/laug/vatnaverold-reykjanesbae"
           },
           "photos": [
             {
@@ -25661,9 +25454,7 @@
           },
           "contact": {
             "phone": "411 5150",
-            "phoneSource": "https://laug.is/laug/vesturbaejarlaug",
-            "email": "upplysingar@reykjavik.is",
-            "emailSource": "https://reykjavik.is/vesturbaejarlaug"
+            "phoneSource": "https://laug.is/laug/vesturbaejarlaug"
           },
           "photos": [
             {
@@ -25818,10 +25609,10 @@
             ]
           },
           "contact": {
-            "phone": "+354 470 9500",
-            "phoneSource": "https://www.vokbaths.is/",
+            "phone": "470 9500",
+            "phoneSource": "https://laug.is/laug/vok-baths",
             "email": "hello@vokbaths.is",
-            "emailSource": "https://www.vokbaths.is/"
+            "emailSource": "https://laug.is/laug/vok-baths"
           },
           "photos": [
             {

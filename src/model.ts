@@ -105,7 +105,7 @@ export type Section = {
   photos?: { url: string; preview?: string; source: string; caption: string; publisher?: string; cover?: boolean }[];
   visit?: { notes: string[]; links: { title: string; url: string }[] };
   admission?: (Source & { title: string; scope?: string; prices: string[]; terms: string[] })[];
-  sources: { hours: Source; facts: Source; status?: Source; details?: Source; directory?: Source; amenities?: Source; booking?: Source; poolMeasurements?: Source; accessibility?: Source; visit?: Source };
+  sources: { hours: Source; facts: Source; status?: Source; details?: Source; directory?: Source; amenities?: Source; booking?: Source; poolMeasurements?: Source; accessibility?: Source; visit?: Source; contact?: Source };
   outdoorStatusRequired?: boolean;
   statusRequired?: boolean;
   reservationOnly?: boolean;
