@@ -1,0 +1,70 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { availability, plannedSwimWindows } from "../src/availability.ts";
+import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
+import { vesihiisiId, vesihiisiUrl, vesihiisiEventUrl } from "../scripts/rovaniemi-vesihiisi-pool-hours.mjs";
+
+const hoursPage = `<h1>Uimahalli Vesihiisi</h1><ul><li>Ti 22.12. klo 6.30-10.00 &amp; klo 16.00-19.30</li></ul>
+<div><h2>Käyntitiedot</h2><h3>Aukioloajat</h3>
+<div><strong>Jouluaaton aatto (23.12.2026)</strong></div>Ke: 08:00 - 15:00<br><br>
+<div><strong>Muina aikoina altaat avoinna:</strong></div>Ma - Pe: 06:30 - 19:30<br>La - Su: 11:00 - 16:30<br><br>
+<div><strong>uudenvuoden aatto (31.12.2026)</strong></div>08:00 - 15:00<br><br>
+<div><strong>(27.12.2026)</strong></div>Su: 10:00 - 16:30<br><br>
+<div><strong>loppiainen (6.1.2027)</strong></div>10:00 - 16:30<br><br>
+<div><strong>tapaninpäivä (26.12.2026)</strong></div>10:00 - 16:30<br><br>
+<div><strong>uudenvuodenpäivä (suljettu) (1.1.2027)</strong></div><br>
+<div><strong>jouluaatto (suljettu) (24.12.2026)</strong></div><br>
+<div><strong>joulupäivä (suljettu) (25.12.2026)</strong></div></div>`;
+const eventPage = `<h1>Joulun 2026 kynttiläuinnit uimahalli Vesihiidessä</h1><div class="iw_text"><ul>
+<li>PE 18.12. klo 18.00-19.30 (ei musiikkia)</li><li>MA 22.12. klo 6.30-10.00 &amp; klo 16.00-19.30</li></ul>
+<p>Kynttiläuinti-iltoina allastilat suljetaan klo 17.30-18.00 tapahtuman valmistelua varten.</p></div>`;
+const seed = async () => {
+  const catalogue = JSON.parse(await readFile(new URL("../public/pilots/fi/catalog.v1.json", import.meta.url), "utf8"));
+  return { ...catalogue, facilities: catalogue.facilities.filter(venue => venue.id === vesihiisiId) };
+};
+const now = new Date("2026-12-11T08:00:00Z");
+const collect = (catalogue, { at = now, regular = hoursPage, event = eventPage, eventStatus = 200 } = {}) => refreshNordicCatalogue(catalogue, {
+  now: at, report: () => {}, fetchImpl: async url => {
+    if (url === vesihiisiUrl) return new Response(regular);
+    assert.equal(url, vesihiisiEventUrl);
+    return new Response(event, { status: eventStatus });
+  },
+});
+
+test("Vesihiisi publishes pool windows rather than changing-room time or guessed last entry", async () => {
+  const result = await collect(await seed());
+  const venue = result.facilities[0];
+  const section = venue.sections[0];
+  assert.deepEqual(section.hours.map(hour => hour.kind), ["swim"]);
+  const plan = (date, minute, duration = 1) => plannedSwimWindows(section, section.hours[0], now, { date, minute, duration });
+  const status = (date, minute) => availability(venue, now, true, venue.sections, { date, minute }).kind;
+  const entries = Object.fromEntries(section.exceptions.map(item => [item.from, item.intervals ?? "unconfirmed"]));
+  assert.deepEqual(entries, {
+    "2026-12-18": [{ start: 390, end: 1050 }, { start: 1080, end: 1170 }],
+    "2026-12-22": "unconfirmed", "2026-12-23": [{ start: 480, end: 900 }], "2026-12-24": [],
+    "2026-12-25": [], "2026-12-26": [{ start: 600, end: 990 }], "2026-12-27": [{ start: 600, end: 990 }],
+    "2026-12-31": [{ start: 480, end: 900 }], "2027-01-01": [], "2027-01-06": [{ start: 600, end: 990 }],
+  });
+  assert.equal(plan("2026-12-14", 390)[0].lastEntry, undefined);
+  assert.equal(plan("2026-12-19", 650).length, 0);
+  assert.equal(status("2026-12-18", 1065), "opens");
+  assert.equal(plan("2026-12-18", 1065).length, 0);
+  assert.equal(plan("2026-12-18", 1080).length, 1);
+  assert.equal(status("2026-12-22", 1065), "unconfirmed");
+  assert.equal(plan("2026-12-23", 870, 30).length, 1);
+  assert.equal(plan("2026-12-23", 870, 31).length, 0);
+  assert.equal(plan("2026-12-24", 480).length, 0);
+  assert.equal(status("2027-01-07", 720), "unconfirmed");
+});
+
+test("Vesihiisi keeps the entire last checked record on incomplete, changed, or expired sources", async () => {
+  const good = await collect(await seed());
+  const later = new Date("2026-12-12T08:00:00Z");
+  for (const change of [
+    { at: later, regular: hoursPage.replace(" (24.12.2026)", " (24.12.2025)") },
+    { at: later, event: eventPage.replace("17.30-18.00", "16.30-17.00") },
+    { at: later, eventStatus: 404 },
+    { at: new Date("2027-01-06T22:00:00Z") },
+  ]) assert.deepEqual((await collect(good, change)).facilities[0], good.facilities[0]);
+});

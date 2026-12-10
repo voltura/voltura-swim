@@ -136,7 +136,13 @@ import { holidayClubPools } from "./holiday-club-pool-hours.mjs";
 
 import { saimaaPool } from "./holiday-club-saimaa-pool-hours.mjs";
 
+import { vesihiisiPool } from "./rovaniemi-vesihiisi-pool-hours.mjs";
+
+import { santasportPool } from "./santasport-pool-hours.mjs";
+
 export const finnishPools = [
+  santasportPool,
+  vesihiisiPool,
   saimaaPool,
   ...hameenlinnaPools,
   ...holidayClubPools,
@@ -202,8 +208,8 @@ export const finnishPools = [
 if (new Set(finnishPools.map(entry => entry.id)).size !== finnishPools.length) {
   throw new Error("Finnish registry contains duplicate catalogue ids");
 }
-if (finnishPools.length !== 52) {
-  throw new Error(`Finnish registry changed: expected 52 wired venues, found ${finnishPools.length}`);
+if (finnishPools.length !== 54) {
+  throw new Error(`Finnish registry changed: expected 54 wired venues, found ${finnishPools.length}`);
 }
 for (const entry of finnishPools) {
   if (typeof entry.url !== "string" || !entry.url.startsWith("https://")) {
