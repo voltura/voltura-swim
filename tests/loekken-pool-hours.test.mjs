@@ -62,3 +62,19 @@ test("Løkken only rewires one venue and preserves last-good state when the sour
     assert.deepEqual(failing, result);
   }
 });
+
+test("Løkken refresh promotes verified pool measurements over the old live directory row", async () => {
+  const prior = structuredClone(seed);
+  const old = prior.facilities[0].sections[0];
+  old.sources.poolMeasurements = {url:"https://svomning.dk/haller/haller_info.php?id=127&tilf=111",
+    checkedAt:"2026-12-07T15:38:04.198Z"};
+  old.pools = [old.pools[0]];
+  delete old.pools[0].temperatureApproximate;
+  delete old.pools[0].temperatureSource;
+  const refreshed = await refreshNordicCatalogue(prior, {now, reviewedSeed:seed, report:assert.fail,
+    fetchImpl:async url => { assert.equal(url,loekkenUrl); return new Response(html); }});
+  const section=refreshed.facilities[0].sections[0];
+  assert.deepEqual(section.sources.poolMeasurements,source);
+  assert.deepEqual(section.pools.map(pool=>[pool.name,pool.temperatureApproximate]), [["25 m bassin",26.5],["Varmtvandsbassin",33]]);
+  assert.deepEqual(section.photos,old.photos);
+});
