@@ -83,7 +83,18 @@ function applyReviewedSections(candidate, seed) {
     }
     if (reviewed && newerSource(reviewed.sources?.poolMeasurements, section.sources?.poolMeasurements)) {
       section.pools = reviewed.pools;
+      if (reviewed.poolCount !== undefined) section.poolCount = reviewed.poolCount;
       section.sources = { ...section.sources, poolMeasurements: reviewed.sources.poolMeasurements };
+      changed = true;
+    }
+    if (reviewed?.visit && newerSource(reviewed.sources?.visit, section.sources?.visit)) {
+      const links = new Map((reviewed.visit.links ?? []).map(link => [link.url, link]));
+      for (const link of section.visit?.links ?? []) if (!links.has(link.url)) links.set(link.url, link);
+      section.visit = {
+        notes: [...new Set([...(section.visit?.notes ?? []), ...(reviewed.visit.notes ?? [])])],
+        links: [...links.values()],
+      };
+      section.sources = { ...section.sources, visit: reviewed.sources.visit };
       changed = true;
     }
     for (const [key, amenity] of Object.entries(reviewed?.amenities ?? {})) {
@@ -288,10 +299,12 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         // run first for their venues, so no venue is refreshed twice.
         const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
           const html = await fetchNordicSource(url, { fetchImpl });
-          return danish.parse(html, source, facility.id);
+          const extra = danish.extra ? await danish.extra({ fetchImpl }) : undefined;
+          return danish.parse(html, source, facility.id, extra);
         }, danishFailures, report);
         if (parsed === undefined) continue;
         if (!parsed.hours.length && !parsed.exceptions?.length) throw new Error("No usable timetable or dated exceptions");
+        if (parsed.closure) section.closure = parsed.closure;
         if (parsed.hours.length === 0) {
           section.exceptions = parsed.exceptions;
         } else {

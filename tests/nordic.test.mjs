@@ -1060,11 +1060,11 @@ const danishPages = {
 };
 const danishNow = new Date("2026-12-08T17:00:00Z");
 
-test("Danish wiring registry covers exactly the 15 validated venues", async () => {
+test("Danish wiring registry covers the 21 reviewed venue adapters", async () => {
   const snapshot = await pilot("dk");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  assert.equal(danishPools.length, 15);
-  assert.equal(new Set(danishPools.map(entry => entry.id)).size, 15);
+  assert.equal(danishPools.length, 21);
+  assert.equal(new Set(danishPools.map(entry => entry.id)).size, danishPools.length);
   for (const entry of danishPools) {
     assert.ok(ids.has(entry.id), entry.id);
     assert.equal(typeof entry.url, "string");
@@ -1079,7 +1079,7 @@ test("Danish wiring excludes the unwired venues", () => {
   // (Helsingør, Lyngby), no catalogue id (Sjørring), unmapped — no
   // catalogue facility (Hasle Vandland, Borup).
   for (const id of ["dk-oerestad-svoemmehal", "dk-soro-svoemmehal", "dk-hvide-sande-svoemmehal",
-    "dk-helsingoer-svoemmearena", "dk-lyngby-svoemmehal", "dk-sjoerring-svoemmehal",
+    "dk-lyngby-svoemmehal", "dk-sjoerring-svoemmehal",
     "dk-hasle-vandland", "dk-borup-varmtvandsbassin"]) {
     assert.ok(!danishPools.some(entry => entry.id === id), id);
   }
