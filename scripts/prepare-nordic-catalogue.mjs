@@ -17,6 +17,7 @@ import { fetchSourceResponse, readSourceResponse, sourceDiagnostic } from "./sou
 import { applyReviewedPhotos } from "./reviewed-photos.mjs";
 import { norwegianPools } from "./norwegian-municipal-pool-hours.mjs";
 import { isBrowserFallbackError, norwegianBrowserSource } from "./norwegian-browser-source.mjs";
+import { fetchIcelandOfficialClosure, icelandOfficialClosures } from "./iceland-official-closure-status.mjs";
 import { icelandPools } from "./iceland-pool-hours-registry.mjs";
 import { danishPools } from "./danish-pool-hours-registry.mjs";
 import { finnishPools } from "./finnish-pool-hours-registry.mjs";
@@ -67,12 +68,31 @@ function addReviewedVenues(candidate, seed) {
   return true;
 }
 
-function applyReviewedSections(candidate, seed) {
+function applyReviewedSections(candidate, seed, checkedAt) {
+  const validReview = (source, previous) => newerSource(source, previous) &&
+    (candidate.market !== "is" || Date.parse(source.checkedAt) <= Date.parse(checkedAt));
   const sections = new Map(seed.facilities.flatMap(facility => facility.sections.map(section => [section.id, section])));
   let changed = false;
   for (const facility of candidate.facilities) for (const section of facility.sections) {
     const reviewed = sections.get(section.id);
-    if (reviewed?.hours?.length && newerSource(reviewed.sources?.hours, section.sources?.hours)) {
+    const reviewedContact = reviewed?.sources?.contact;
+    if (candidate.market === "is" && Date.parse(reviewedContact?.checkedAt) <= Date.parse(checkedAt) &&
+        newerSource(reviewedContact, section.sources?.contact)) {
+      const fields = {};
+      for (const key of ["phone", "email"]) {
+        const sourceKey = key + "Source";
+        if (reviewed.contact?.[key] && reviewed.contact[sourceKey] === reviewedContact.url) {
+          fields[key] = reviewed.contact[key];
+          fields[sourceKey] = reviewed.contact[sourceKey];
+        }
+      }
+      if (Object.keys(fields).length) {
+        section.contact = { ...section.contact, ...fields };
+        section.sources = { ...section.sources, contact: reviewedContact };
+        changed = true;
+      }
+    }
+    if (reviewed?.hours?.length && validReview(reviewed.sources?.hours, section.sources?.hours)) {
       Object.assign(section, {
         website: reviewed.website,
         hours: reviewed.hours,
@@ -83,13 +103,13 @@ function applyReviewedSections(candidate, seed) {
       });
       changed = true;
     }
-    if (reviewed && newerSource(reviewed.sources?.poolMeasurements, section.sources?.poolMeasurements)) {
+    if (reviewed && validReview(reviewed.sources?.poolMeasurements, section.sources?.poolMeasurements)) {
       section.pools = reviewed.pools;
       if (reviewed.poolCount !== undefined) section.poolCount = reviewed.poolCount;
       section.sources = { ...section.sources, poolMeasurements: reviewed.sources.poolMeasurements };
       changed = true;
     }
-    if (reviewed?.visit && newerSource(reviewed.sources?.visit, section.sources?.visit)) {
+    if (reviewed?.visit && validReview(reviewed.sources?.visit, section.sources?.visit)) {
       const links = new Map((reviewed.visit.links ?? []).map(link => [link.url, link]));
       for (const link of section.visit?.links ?? []) if (!links.has(link.url)) links.set(link.url, link);
       section.visit = {
@@ -100,7 +120,7 @@ function applyReviewedSections(candidate, seed) {
       changed = true;
     }
     for (const [key, amenity] of Object.entries(reviewed?.amenities ?? {})) {
-      if (!newerSource(amenity.source, section.amenities?.[key]?.source)) continue;
+      if (!validReview(amenity.source, section.amenities?.[key]?.source)) continue;
       section.amenities = { ...section.amenities, [key]: amenity };
       changed = true;
     }
@@ -123,7 +143,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   if (reviewedSeed) {
     validateMarketCatalogue(snapshot.market, reviewedSeed);
     const added = addReviewedVenues(candidate, reviewedSeed);
-    if (applyReviewedSections(candidate, reviewedSeed) || added) candidate.generatedAt = checkedAt;
+    if (applyReviewedSections(candidate, reviewedSeed, checkedAt) || added) candidate.generatedAt = checkedAt;
   }
   // Norwegian wired venues (norwegianPools): per-venue failure records
   // for tryNordicSource. There is NO coverage threshold in the live
@@ -180,12 +200,13 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const mariehamn = facility.id === "ax-mariebad" && section.website === mariebad;
     const finstrom = facility.id === "ax-alands-idrottscenter" && section.website === godby;
     const norwegian = snapshot.market === "no" ? norwegianPools.find(entry => entry.id === facility.id) : undefined;
+    const officialClosure = snapshot.market === "is" && icelandOfficialClosures.find(entry => entry.id === facility.id);
     const iceland = snapshot.market === "is" ? icelandPools.find(entry => entry.id === facility.id) : undefined;
     const danish = snapshot.market === "dk" ? danishPools.find(entry => entry.id === facility.id) : undefined;
     const finnish = snapshot.market === "fi" ? finnishPools.find(entry => entry.id === facility.id) : undefined;
     const shared = reykjavik ? reykjavikHoursUrl : "";
-    if (!shared && !finnishCity && !oulu && !kopavogur && !hafnarfjordur && !bergen && !stavanger && !aarhus && !oslo && !kai && !copenhagen && !odense && !mariehamn && !finstrom && !savoy && !norwegian && !iceland && !danish && !finnish) continue;
-    const url = norwegian ? norwegian.url(facility.id) : iceland ? iceland.url : danish ? danish.url : finnish ? finnish.url : kai ? kaiHoursUrl : shared || finnishCity || oulu || kopavogur || hafnarfjordur || aarhus || stavanger || section.website;
+    if (!shared && !finnishCity && !oulu && !kopavogur && !hafnarfjordur && !bergen && !stavanger && !aarhus && !oslo && !kai && !copenhagen && !odense && !mariehamn && !finstrom && !savoy && !norwegian && !officialClosure && !iceland && !danish && !finnish) continue;
+    const url = officialClosure ? officialClosure.url : norwegian ? norwegian.url(facility.id) : iceland ? iceland.url : danish ? danish.url : finnish ? finnish.url : kai ? kaiHoursUrl : shared || finnishCity || oulu || kopavogur || hafnarfjordur || aarhus || stavanger || section.website;
     const supplementaryUrl = savoy ? savoyStatusUrl : kai ? kaiStatusUrl : oulu ? ouluDirectoryUrl(facility.id) : mariehamn ? mariebadExceptions : finstrom ? godbyExceptions : undefined;
     const source = { url, checkedAt };
     if (!canStartSource()) {
@@ -194,7 +215,16 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       break;
     }
     try {
-      if (kai) {
+      if (officialClosure) {
+        const { closure, status } = await fetchIcelandOfficialClosure(officialClosure, checkedAt, fetchImpl);
+        if (section.sources?.status?.url === status.url && !newerSource(status, section.sources.status)) continue;
+        Object.assign(section, { closure, sources: { ...section.sources, status } });
+        if (facility.id === "is-bjorbodin" && section.visit) {
+          // Remove only the two obsolete positive claims, not unrelated visitor information.
+          section.visit.notes = (section.visit.notes ?? []).filter(note =>
+            note !== "Bókanlegir baðtímar hjá rekstraraðila." && note !== "Spa facilities available.");
+        }
+      } else if (kai) {
         const [regular, status] = await Promise.all([requiredPage(url), requiredPage(supplementaryUrl)]);
         for (const { section: pool, hours, exceptions } of parseKaiPool(regular, status, source, facility.sections)) {
           Object.assign(pool, { hours, exceptions, sources: { ...pool.sources, hours: source,
