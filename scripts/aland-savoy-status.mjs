@@ -11,8 +11,7 @@ export function parseSavoyClosure(poolHtml, hotelHtml, status) {
   const label = (root, selector, text) => root(selector).filter((_, node) => normalize(root(node).text()) === text).length === 1;
   if (!label(page, "h1", "Bastu & pool") || !label(page, "p", "Bastu och pool öppet endast när hotellet är bemannat.") ||
       !label(hotel, "h1", "Hotell Savoy") || !label(hotel, "h2", "Receptionens bemanning") ||
-      !hotel("p").toArray().some(node =>
-        normalize(hotel(node).text()).startsWith("OBS! Hotell Savoy är obemannat under lågsäsong = alla dagar under perioden 1-26.11.2026 & 29.11.2026-18.3.2027 samt söndag till torsdag"))) {
+      !label(hotel, "p", "OBS! Hotell Savoy är obemannat under lågsäsong = alla dagar under perioden 1-26.11.2026 & 29.11.2026-18.3.2027 samt söndag till torsdag under perioderna 20.9-29.10.2026 och 21.3-29.4.2027.")) {
     throw new Error("Savoy pool restriction or staffing period requires review");
   }
   const from = "2026-11-29";

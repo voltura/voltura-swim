@@ -31,7 +31,7 @@ test("Savoy separates a confirmed pool closure from the hotel's other services a
 test("Savoy retains the last verified closure if staffing or pool-access evidence changes", async () => {
   const prior = await refresh(await getFixture());
   const next = new Date("2026-12-11T21:19:45Z");
-  for (const [building, poolPage] of [[hotel.replace("18.3.2027", "12.3.2027"), pool], [hotel, "<h1>Bastu &amp; pool</h1>"]]) {
+  for (const [building, poolPage] of [[hotel.replace("18.3.2027", "12.3.2027"), pool], [hotel, "<h1>Bastu &amp; pool</h1>"], [hotel.replace("29.4.2027.", "29.4.2027. Undantag: 24 december."), pool]]) {
     const result = await refresh(prior, building, next, poolPage);
     assert.deepEqual(result.facilities[0].sections[0], prior.facilities[0].sections[0]);
   }
