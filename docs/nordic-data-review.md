@@ -13,6 +13,10 @@ Bring Denmark, Finland, Åland, Iceland and Norway up to Sweden's standard for t
 - Keep public swimming, membership, booking-only access, last admission and leaving the water separate. An explicit closure is not an unconfirmed schedule. A booking link is not proof that booking is required.
 - Record pool features at the correct section or basin. Keep spa and relaxation separate, list only verified pool dimensions and temperatures, and keep source silence unknown rather than no. Review official operator branding separately from facility photos, following the existing local asset map.
 
+## Facility photos
+
+Check more than the cover. Prefer distinct views that explain the facility, such as a basin, sauna, spa area, accessible entrance or exterior. Use reviewed photo entries with the original source, creator and licence or recorded permission. Attribution identifies a source; it does not replace permission. Avoid misleading old photos (date them when still useful) and photos centered on identifiable swimmers. Link to the public source gallery instead of embedding when reuse terms are unclear. Photo counts in the audit count distinct displayed URLs, not verified viewing angles or licence status.
+
 ## Next source batches
 
 Use the report's source groups as leads, then regroup by the actual operator rather than treating a directory host as the schedule source. Denmark: Odsherred public-swim tables and further municipal batches; Finland: LIPAS operator follow-ups and Helsinki Service Map; Iceland: remote municipal pools and spa chains; Norway: municipal follow-ups and mixed public/club slots; Åland: distinguish hotel and member access from ordinary public admission. Re-measure after each batch without inferring access or amenities for unresolved facilities.
@@ -24,3 +28,4 @@ Use the report's source groups as leads, then regroup by the actual operator rat
 | --- | --- | --- |
 | North coast, Denmark | Skagen and Frederikshavn public hours; Helsingør closure | Dated holiday sources; Helsingør reopening |
 | Aktiv Aabenraa, Denmark | Rødekro and Tinglev public and dated holiday hours; Bov closure | Check regular hours after January; verify Bov reopening separately; confirm last admission before modeling it |
+| First gallery additions, Finland and Iceland | Itäkeskus entrance and Stykkishólmur water slide, with source and credit | Look for recent, distinct views including pool access and sauna |

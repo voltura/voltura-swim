@@ -34,7 +34,7 @@ for (const market of codes) {
     const minute = Number(parts.find(p=>p.type==="hour").value)*60 + Number(parts.find(p=>p.type==="minute").value);
     const counts = { total:0, verifiedPublicThisWeek:0, stalePublicThisWeek:0, noPublicProgramme:0, datedOnlyOrOutOfPeriod:0, closureNow:0, appUnconfirmed:0 };
     const metadata = { spa:0, poolLength:0, statedPoolCount:0, identifiedBasins:0, temperature:0, reservationOnly:0,
-      bookingLink:0, memberSwimming:0, indoor:0, outdoor:0, mixed:0 };
+      bookingLink:0, memberSwimming:0, indoor:0, outdoor:0, mixed:0, facilitiesWithPhoto:0, facilitiesWithMultiplePhotos:0 };
     const amenityEvidence = Object.fromEntries(amenityKeys.map(key=>[key,{ yes:0, no:0, unknown:0 }]));
     const bySource = new Map();
     for (const venue of catalogue.facilities) {
@@ -48,6 +48,9 @@ for (const market of codes) {
       if (any(s=>s.reservationOnly)) metadata.reservationOnly++;
       if (any(s=>s.booking.length>0)) metadata.bookingLink++;
       if (any(s=>s.memberSwimming)) metadata.memberSwimming++;
+      const photoUrls = new Set(venue.sections.flatMap(s=>(s.photos ?? []).map(photo=>photo.url)));
+      if (photoUrls.size > 0) metadata.facilitiesWithPhoto++;
+      if (photoUrls.size > 1) metadata.facilitiesWithMultiplePhotos++;
       const indoor = any(s=>s.environment!=="outdoor"), outdoor = any(s=>s.environment!=="indoor");
       metadata[indoor && outdoor ? "mixed" : indoor ? "indoor" : "outdoor"]++;
       for (const key of amenityKeys) {
