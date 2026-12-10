@@ -1,5 +1,5 @@
 import { mkdir, writeFile } from "node:fs/promises";
-import { hoursInPeriod, noticeApplies, sameHoursProgramme, time } from "../src/availability.ts";
+import { addDays, hoursFor, hoursInPeriod, localClock, noticeApplies, sameHoursProgramme, time, weekday } from "../src/availability.ts";
 import { coverageRow } from "../src/coverage-list.ts";
 import { cities, counties, countyName, facilityPageTitle, municipalities, municipalityCode, municipalityName, municipalityPagePath } from "../src/geography.ts";
 import { municipalityGuideTitle, spaCountLabel, spaGuideText } from "../src/guide-copy.ts";
@@ -31,7 +31,8 @@ const copy = {
     membership: "Swimming via membership",
     operator: name => `Official information from ${name}`,
     access: "Accessibility information",
-    hours: "Opening hours",
+    hours: "Swimming hours",
+    checkHours: "Check current hours and entry rules with the operator.",
     amenities: "Amenities",
     contact: "Contact",
     directions: "Directions",
@@ -68,7 +69,8 @@ const copy = {
     membership: "Bad via medlemskap",
     operator: name => `Officiell information från ${name}`,
     access: "Tillgänglighetsinformation",
-    hours: "Öppettider",
+    hours: "Badtider",
+    checkHours: "Kontrollera aktuella badtider och insläppsregler hos arrangören.",
     amenities: "Utbud",
     contact: "Kontakt",
     directions: "Vägbeskrivning",
@@ -95,7 +97,7 @@ export function withAppRevision(document, revision) {
   return document.replace("</head>", `<meta name="voltura-swim-revision" content="${revision}">\n  </head>`);
 }
 
-export async function publishSearchPages({ dist, template, base, site, catalogue, production, international = false, createRevision }) {
+export async function publishSearchPages({ dist, template, base, site, catalogue, production, international = false, createRevision, now = new Date() }) {
   const facilities = [...catalogue.facilities].sort(byName);
   const byMunicipality = Map.groupBy(facilities, municipalityCode);
   const byCounty = Map.groupBy(facilities, facility => municipalityCode(facility).slice(0, 2));
@@ -106,9 +108,11 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
   const spasByCounty = Map.groupBy(spas, facility => municipalityCode(facility).slice(0, 2));
   const locations = [];
   let revision;
-  // Static pages are a snapshot: pick the hours season valid on the build date,
-  // and show its validity range and checked date so the snapshot is visibly dated.
-  const today = new Date().toISOString().slice(0, 10);
+  // Use Stockholm dates even on UTC build hosts. The static timetable is for
+  // a dated week, not a promise that these hours repeat on future holidays.
+  const { date: today } = localClock(now);
+  const weekStart = addDays(today, -weekday(today));
+  const week = Array.from({ length: 7 }, (_, index) => addDays(weekStart, index));
   const thumbnails = facilityThumbnails(facilities);
   const dayNames = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
@@ -148,8 +152,8 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
         .replace("<title>Voltura Swim</title>", () => `<title>${pageTitle}</title>`)
         .replace('property="og:title" content="Voltura Swim"', () => `property="og:title" content="${pageTitle}"`)
         .replace(/((?:name|property)="(?:description|og:description)" content=")[^"]+/gu, (_match, prefix) => prefix + html(description))
-        .replace(/(property="og:image" content=")[^"]+/u, (_match, prefix) => prefix + (image ? href(image.url) : "https://swim.voltura.se/social.png"))
-        .replace(/(name="twitter:image" content=")[^"]+/u, (_match, prefix) => prefix + (image ? href(image.url) : "https://swim.voltura.se/social.png"))
+        .replace(/(property="og:image" content=")[^"]+/u, (_match, prefix) => image ? prefix + href(image.url) : _match)
+        .replace(/(name="twitter:image" content=")[^"]+/u, (_match, prefix) => image ? prefix + href(image.url) : _match)
         .replace(/(property="og:image:alt" content=")[^"]+/u, (_match, prefix) => prefix + html(image?.alt ?? `Voltura Swim. ${words.home}.`))
         .replace(/\n[ ]*<meta property="og:image:(?:width|height)" content="[^"]+">/gu, image ? "" : "$&")
         .replaceAll(site + '/"', html(location) + '"')
@@ -245,18 +249,21 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
       const destination = point?.join(",") || address;
       return destination ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}&dir_action=navigate` : "";
     };
-    const hoursTable = hours => `<table><tbody>${hours.week.map((intervals, index) => `<tr><th scope="row">${html(formatDay(index))}</th><td>${intervals === null ? html(words.unpublished) : intervals.length ? intervals.map(interval => `${time(interval.start)}–${time(interval.end)}${interval.note ? ` (${html(interval.note)})` : interval.restricted ? ` (${html(words.limited)})` : ""}`).join(" · ") : html(words.closed)}</td></tr>`).join("")}</tbody></table>`;
-    // Swim programmes come in seasons of the same programme (same label,
-    // source and pool); show the season valid on the build date, as the app does.
-    const swimSeasons = section => {
+    const hoursTable = (section, programme) => `<table><caption>${html(words.validRange(formatDate(week[0]), formatDate(week[6])))}</caption><tbody>${week.map((date, index) => {
+      const hours = programme.find(item => hoursInPeriod(item, date)) ?? programme[0];
+      const intervals = hoursFor(section, hours, date);
+      return `<tr><th scope="row">${html(formatDay(index))}</th><td>${intervals === null ? html(words.unpublished) : intervals.length ? intervals.map(interval =>
+        `${time(interval.start)}–${time(interval.end)}${interval.restricted ? ` (${html(words.limited)})` : ""}${interval.note ? ` (${html(interval.note)})` : ""}`).join(" · ") : html(words.closed)}</td></tr>`;
+    }).join("")}</tbody></table>`;
+    const swimProgrammes = section => {
       const groups = [];
       for (const group of section.hours.filter(item => item.kind === "swim")) {
         const existing = groups.find(([first]) => sameHoursProgramme(first, group));
         if (existing) existing.push(group);
         else groups.push([group]);
       }
-      return groups.map(group => group.find(item => hoursInPeriod(item, today)) ?? group[0])
-        .filter(hours => hours.week.some(day => day?.length));
+      return groups.filter(programme => week.some(date => hoursFor(section,
+        programme.find(item => hoursInPeriod(item, date)) ?? programme[0], date) !== null));
     };
     const validityText = hours => {
       // Some imported hours have no checked date; omit it rather than failing.
@@ -272,14 +279,19 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
       if (closure) {
         parts.push(`<p>${html(closure.text)}</p>`);
       } else {
-        const seasons = swimSeasons(section);
-        if (seasons.length) {
+        const programmes = swimProgrammes(section);
+        if (programmes.length) {
           parts.push(`<${heading}>${html(words.hours)}</${heading}>`);
-          for (const hours of seasons) {
-            if (seasons.length > 1 && hours.label) parts.push(`<h4>${html(hours.label)}</h4>`);
-            parts.push(hoursTable(hours));
-            parts.push(`<p>${html(validityText(hours))}</p>`);
-            if (hours.notes.length) parts.push(list(hours.notes.map(html)));
+          const official = href(section.sources.hours.url);
+          parts.push(`<p>${official === "#" ? html(words.checkHours) : `<a href="${official}">${html(words.checkHours)}</a>`}</p>`);
+          const programmeHeading = heading === "h2" ? "h3" : "h4";
+          for (const programme of programmes) {
+            const hours = programme.find(item => hoursInPeriod(item, today)) ?? programme.find(item => week.some(date => hoursInPeriod(item, date)));
+            if (programme[0].label) parts.push(`<${programmeHeading}>${html(programme[0].label)}</${programmeHeading}>`);
+            parts.push(hoursTable(section, programme));
+            const checked = hours && validityText(hours);
+            if (checked) parts.push(`<p>${html(checked)}</p>`);
+            if (hours?.notes.length) parts.push(list(hours.notes.map(html)));
           }
         }
       }
@@ -300,18 +312,26 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
       if (url) parts.push(`<p><a href="${href(url)}">${html(words.directions)}</a></p>`);
       return parts.join("\n        ");
     };
-    const openingHours = facility => facility.sections
-      // A section closed today must not advertise hours in structured data either.
-      .filter(section => !(section.closure && noticeApplies(section.closure, today)))
-      .flatMap(section => swimSeasons(section).flatMap(hours =>
-      hours.week.flatMap((intervals, index) => (intervals ?? []).map(interval => ({
+    const openingHours = facility => {
+      const [section] = facility.sections;
+      // Business hours are not the sum of pool programmes or access windows.
+      // Only emit a single regular unrestricted timetable with no other rules.
+      if (facility.upcoming || facility.sections.length !== 1 || section.hours.length !== 1 ||
+        section.closure || section.notices.length || section.holidays.length || section.exceptions.length ||
+        section.reservationOnly || section.memberSwimming || section.statusRequired || section.outdoorStatusRequired) return [];
+      const [hours] = section.hours;
+      if (hours.kind !== "swim" || !hoursInPeriod(hours, today) || hours.poolKind || hours.poolLength || hours.poolName ||
+        hours.closedOnEvenWeekday !== undefined || hours.notes.length ||
+        hours.week.some(intervals => intervals === null || intervals.some(interval => interval.restricted || interval.note || interval.end >= 1440))) return [];
+      return hours.week.flatMap((intervals, index) => intervals.map(interval => ({
         "@type": "OpeningHoursSpecification",
         dayOfWeek: dayNames[index],
         opens: time(interval.start),
         closes: time(interval.end),
         ...(hours.validFrom ? { validFrom: hours.validFrom } : {}),
         ...(hours.validTo ? { validTo: hours.validTo } : {}),
-      })))));
+      })));
+    };
     const structuredData = (facility, photo) => {
       const pageUrl = absolute(facilityPagePath(facility.id));
       const first = facility.sections.find(section => section.location) ?? facility.sections[0];

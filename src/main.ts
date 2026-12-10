@@ -771,9 +771,12 @@ function render({ restoreSearchFocus = true } = {}) {
   }
   const publishedGuide = (browse === "municipality" || browse === "spa" || browse === "spa-counties" || routedPath().startsWith("counties/")) &&
     new URLSearchParams(location.search).get("view") !== "map";
-  if (!catalogue && !fetchFailed && publishedContent && location.pathname === publishedPath && locale === publishedLanguage
+  if (!catalogue && publishedContent && location.pathname === publishedPath && locale === publishedLanguage
     && (selectedFacility || publishedGuide)) {
+    // Keep the published article readable even if live data is temporarily unavailable.
     content = publishedContent;
+    if (fetchFailed) content += `<p class="empty" role="status">${tHtml("failed")}</p>
+      <button class="button" data-action="retry">${tHtml("retry")}</button>`;
   }
   lastDetailMarkup = selectedFacility ? content : "";
   root.innerHTML = shell(content);
