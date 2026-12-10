@@ -11,7 +11,7 @@ registerHooks({
   },
 });
 
-const { availability, hoursFor, publicHoursFor } = await import("../src/availability.ts");
+const { availability, hoursFor, publicHoursFor, plannedSwimWindows } = await import("../src/availability.ts");
 const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
 const catalogue = JSON.parse(await readFile(new URL("../public/data/catalog.v1.json", import.meta.url), "utf8"));
 const venue = id => registry.find(entry => entry.id === id);
@@ -512,6 +512,11 @@ test("Näsåker splits the one-line weekday row and parses the Christmas rows", 
   assert.deepEqual(section.hours[0].notes, ["Inget hopp eller lek, åldersgräns 15 år", "Inget hopp eller lek."]);
   assert.deepEqual(hoursFor(section, swim, "2026-12-21"), [{ start: 1050, end: 1200, restricted: true, note: "Från 15 år" }]);
   assert.deepEqual(hoursFor(section, swim, "2026-12-24"), []);
+  assert.deepEqual(hoursFor(section, swim, "2027-01-11"), [{ start: 1050, end: 1200, restricted: true, note: "Från 15 år" }]);
+  assert.deepEqual(hoursFor(section, entry, "2027-01-11"), [{ start: 1050, end: 1170, restricted: true, note: "Från 15 år" }]);
+  assert.deepEqual(plannedSwimWindows(section, swim, now, { date: "2027-01-11", minute: 1080, duration: 30 }), []);
+  assert.equal(plannedSwimWindows(section, swim, now, { date: "2027-01-14", minute: 350, duration: 30 }).length, 1);
+  assert.throws(() => parse("nasakers-badhus", html.replace("åldersgräns 15 år", "se villkor")), /Unclear Näsåker age restriction/u);
 });
 
 test("Sollefteå Aquarena scans the page for the weekday rows", () => {

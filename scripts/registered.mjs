@@ -28,7 +28,6 @@ import { parseElleryBeachHouse } from "./ellery-beach-house.mjs";
 import { parseTylosandSpa } from "./tylosand-spa.mjs";
 import { parseFrostSpa } from "./frost-spa.mjs";
 import { parseSkreaPool } from "./skrea-pool.mjs";
-import { parseToftaPool } from "./tofta-pool.mjs";
 import { bookingPoolDetails } from "./ornskoldsvik-pools.mjs";
 
 const municipalityNames = new Map(geography.municipalities);
@@ -3705,13 +3704,27 @@ function parseSollefteaLocalPool($, venue, source, today) {
     }
     return { hours, exceptions };
   }
+  const restrictions = new Map(rows.map(row => row.match(/^(\*+)\s*(.+)$/u)).filter(Boolean)
+    .map(([, mark, note]) => [mark, note]));
   const days = new RegExp("^(" + weekdays.join("|") + ")(?:ar)?\\b:?", "iu");
   const posted = Array.from({ length: 7 }, () => []);
   for (const row of rows) {
     for (const part of row.split(/(?=(?:måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag)\s*:)/iu)) {
       const day = part.match(days)?.[1];
       if (!day) continue;
-      posted[weekdays.indexOf(day.toLowerCase())] = clockRanges(part) ?? [];
+      const dayIndex = weekdays.indexOf(day.toLowerCase());
+      let windows = clockRanges(part) ?? [];
+      if (venue.id === "nasakers-badhus") {
+        const mark = part.match(/\*+/u)?.[0];
+        const note = mark && restrictions.get(mark);
+        if (windows.length && ((mark && !note) || (dayIndex === 0 && !/åldersgräns\s*15\s*år/iu.test(note ?? "")))) {
+          throw new Error("Unclear Näsåker age restriction");
+        }
+        if (note && /åldersgräns\s*15\s*år/iu.test(note)) {
+          windows = windows.map(window => ({ ...window, restricted: true, note: "Från 15 år" }));
+        }
+      }
+      posted[dayIndex] = windows;
     }
   }
   if (!posted.some(day => day.length)) throw new Error("Incomplete Sollefteå public schedule for " + venue.name);
@@ -17148,7 +17161,6 @@ const parsers = {
   tylosandSpa: parseTylosandSpa,
   frostSpa: parseFrostSpa,
   datedSkreaPool: parseSkreaPool,
-  toftaPool: parseToftaPool,
   marholmenSpa: parseMarholmenSpa,
   datedMarieviksbadet: parseMarieviksbadet,
   vallentunaSwim: parseVallentunaSwim,

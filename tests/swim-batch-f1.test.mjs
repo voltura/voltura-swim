@@ -159,23 +159,16 @@ test("Skrea Camping pool turns the dated 2027 list into per-date exceptions and 
   assert.deepEqual(after.closure, { from: "2027-09-12", to: "2027-12-31", text: "Stängt för säsongen", url: "https://www.skreacamping.se/Om" });
 });
 
-test("Tofta Beach Club pool opens on the published 22 June and closes 13 August", () => {
-  const venue = operator("tofta-beach-club", "Tofta Beach Club", "https://www.toftacamping.se/q-a/",
-    "toftaPool", [{ label: "Pool", kind: "swim" }], { reservationOnly: undefined });
-  const html = "<main><h4>Att göra</h4><p><strong>När är poolen öppen?<br /> </strong>"
-    + "Poolen öppnar på midsommardagen den 22 juni och håller öppet dagligen 10.00-18.00 varje dag fram till 13 augusti.</p></main>";
-  const before = parseRegistered(venue, html, undefined, "2026-12-10", "2026-12-10T12:00:00Z").sections[0];
-  assert.deepEqual(before.closure, { from: "2026-12-10", to: "2027-06-21", text: "Stängt för säsongen", url: "https://www.toftacamping.se/q-a/" });
-  const [group] = before.hours;
-  assert.equal(group.validFrom, "2027-06-22");
-  assert.equal(group.validTo, "2027-08-13");
-  assert.deepEqual(hoursFor(before, group, "2027-06-22"), [{ start: 600, end: 1080 }]);
-  assert.deepEqual(hoursFor(before, group, "2027-08-13"), [{ start: 600, end: 1080 }]);
-  const during = parseRegistered(venue, html, undefined, "2027-07-01", "2027-07-01T12:00:00Z").sections[0];
-  assert.equal(during.closure, undefined);
-  assert.deepEqual(hoursFor(during, during.hours[0], "2027-07-01"), [{ start: 600, end: 1080 }]);
-  const after = parseRegistered(venue, html, undefined, "2027-08-14", "2027-08-14T12:00:00Z").sections[0];
-  assert.deepEqual(after.closure, { from: "2027-08-14", to: "2027-12-31", text: "Stängt för säsongen", url: "https://www.toftacamping.se/q-a/" });
+test("Tofta Beach Club remains facts-only without a confirmed season edition", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const venue = registry.find(entry => entry.id === "tofta-beach-club");
+  assert.equal(venue.format, "factsOnly");
+  assert.equal(venue.hoursUrl, undefined);
+  const html = "<main><p>Drop-in gäller.</p><p>Poolen öppnar på midsommardagen den 22 juni och håller öppet dagligen 10.00-18.00 varje dag fram till 13 augusti.</p></main>";
+  const section = parseRegistered(venue, html, undefined, "2026-12-10", "2026-12-10T12:00:00Z").sections[0];
+  assert.deepEqual(section.hours, []);
+  assert.equal(section.closure, undefined);
 });
 
 test("spaDayHours reads a daily line, split day ranges and multi-slot days", () => {

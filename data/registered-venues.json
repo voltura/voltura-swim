@@ -53725,8 +53725,9 @@
     "name": "Tofta Beach Club – Tofta Camping",
     "operator": "Tofta Camping",
     "municipalityCode": "0980",
-    "format": "toftaPool",
+    "format": "factsOnly",
     "url": "https://www.toftacamping.se/pool/",
+    "requiredText": "Drop-in gäller.",
     "environment": "outdoor",
     "district": "Gotlands Tofta",
     "address": "Toftavägen 362",
@@ -53786,13 +53787,6 @@
             "caption": "Sommarbad på Tofta Camping"
           }
         ]
-      }
-    ],
-    "hoursUrl": "https://www.toftacamping.se/q-a/",
-    "groups": [
-      {
-        "label": "Pool",
-        "kind": "swim"
       }
     ]
   },
