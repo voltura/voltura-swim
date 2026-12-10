@@ -1,3 +1,4 @@
+import { nordnesPool } from "./norwegian-nordnes-hours.mjs";
 import { baerumHolidayPools } from "./norwegian-baerum-holiday-closures.mjs";
 import { husebyPool } from "./norwegian-husebybadet-hours.mjs";
 // Norwegian municipal pool-hour adapters (round 5, 2026-12-08/09) — WIRED 2026-12-09 (see Status below).
@@ -2375,6 +2376,7 @@ function parseAlgardClosure(html, source) {
 }
 
 export const norwegianPools = [
+  nordnesPool,
   husebyPool,
   { id: "no-algard-svommehall", url: algardClosureUrl, parse: parseAlgardClosure, through: algardClosureThrough },
   ...baerumHolidayPools,

@@ -273,14 +273,15 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         // a re-render. A browser failure throws into the same
         // per-venue isolation as any other failure.
         const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
+          const extraHtml = norwegian.extraUrl ? await fetchNordicSource(norwegian.extraUrl, { fetchImpl }) : undefined;
           try {
             const html = await fetchNordicSource(url, { fetchImpl });
-            return norwegian.parse(html, source, facility.id);
+            return norwegian.parse(html, source, facility.id, extraHtml);
           } catch (error) {
             if (!norwegian.browser || !isBrowserFallbackError(error)) throw error;
             const rendered = await norwegianBrowser(url, "text", "GET");
             if (rendered === undefined) throw error;
-            return norwegian.parse(rendered, source, facility.id);
+            return norwegian.parse(rendered, source, facility.id, extraHtml);
           }
         }, norwegianFailures, report);
         if (parsed === undefined) continue;

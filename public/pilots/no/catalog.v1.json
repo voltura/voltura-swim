@@ -14236,9 +14236,71 @@
             5.3026143
           ],
           "outdoorStatusRequired": true,
-          "hours": [],
+          "hours": [
+            {
+              "label": "Vinterbading",
+              "kind": "swim",
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://nordnessjobad.no/apningstider/",
+                "checkedAt": "2026-12-10T22:40:52.474Z"
+              },
+              "notes": [
+                "Ordinære åpningstider. Sjekk driftsstatus og badeforhold hos Nordnes Sjøbad."
+              ],
+              "week": [
+                [],
+                [
+                  {
+                    "start": 420,
+                    "end": 780
+                  }
+                ],
+                [
+                  {
+                    "start": 960,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 960,
+                    "end": 1260
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 600,
+                    "end": 900
+                  }
+                ],
+                []
+              ]
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-20",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": []
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -14249,7 +14311,11 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://nordnessjobad.no/",
+                "checkedAt": "2026-12-10T22:40:52.474Z"
+              }
             },
             "hotTub": {
               "available": null
@@ -14265,8 +14331,8 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://nordnessjobad.no/",
-              "checkedAt": ""
+              "url": "https://nordnessjobad.no/apningstider/",
+              "checkedAt": "2026-12-10T22:40:52.474Z"
             },
             "facts": {
               "url": "https://nordnessjobad.no/",
@@ -14275,16 +14341,29 @@
             "directory": {
               "url": "https://svom.no/svommehall/nordnes-sjobad",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "visit": {
+              "url": "https://nordnessjobad.no/arrangementer/julebadet-2026/",
+              "checkedAt": "2026-12-10T22:40:52.474Z"
             }
           },
           "visit": {
             "notes": [
-              "Oppvarmet basseng og sjøbading. Se sesong og gjeldende tider hos Nordnes sjøbad."
+              "Oppvarmet basseng og sjøbading. Se sesong og gjeldende tider hos Nordnes sjøbad.",
+              "Julebad 24. desember 2026 kl. 09–12: forhåndsbestilt billett (175 kr per person) eller sesongkort for vinterbading oktober–desember. Ingen ordinær drop-in denne dagen."
             ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
                 "url": "https://nordnessjobad.no/"
+              },
+              {
+                "title": "Vinterbading – åpningstider",
+                "url": "https://nordnessjobad.no/apningstider/"
+              },
+              {
+                "title": "Julebadet 2026 – forhåndsbooking",
+                "url": "https://nordnessjobad.no/arrangementer/julebadet-2026/"
               }
             ]
           },
