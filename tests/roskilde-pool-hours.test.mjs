@@ -4,7 +4,7 @@ import test from "node:test";
 import { hoursFor } from "../src/availability.ts";
 import { isCatalogue } from "../src/catalogue-schema.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
-import { parseRoskildePublicHours, roskildeId, roskildeUrl } from "../scripts/roskilde-pool-hours.mjs";
+import { parseRoskildePublicHours, roskildeDecemberUrl, roskildeId, roskildeUrl } from "../scripts/roskilde-pool-hours.mjs";
 
 const holiday = [
  "Mandag den 21.december 8.00 – 18.00", "Tirsdag 22. december 8.00 – 18.00",
@@ -30,8 +30,9 @@ seed.facilities = seed.facilities.filter(facility => facility.id === roskildeId)
 
 test("Roskilde re-verifies public water hours without making basin/admission guarantees", async () => {
  const result = await refreshNordicCatalogue(seed, {now, fetchImpl: async url => {
-   assert.equal(url, roskildeUrl);
-   return new Response(html);
+   if (url === roskildeUrl) return new Response(html);
+   assert.equal(url, roskildeDecemberUrl);
+   return new Response('', {status: 404});
  }, report: () => {}});
  assert.equal(isCatalogue(result), true);
  const section = result.facilities[0].sections[0];
@@ -57,4 +58,48 @@ test("Roskilde fails closed on wrong dates, hidden substitutes, and a mismatched
 test("Roskilde source failure preserves the previous confirmed snapshot", async () => {
  const result = await refreshNordicCatalogue(seed, {now, fetchImpl: async () => new Response("No timetable", {status: 404}), report: () => {}});
  assert.deepEqual(result.facilities[0].sections[0], seed.facilities[0].sections[0]);
+});
+
+const december = '<main><h1>December i Roskilde Badet</h1><div class="c-block-list-accordion">' +
+ '<div class="c-accordion-group"><button aria-controls="week51"><h3>(Uge 51) Mandag den 14. dec. - Søndag den 20. dec.</h3></button>' +
+ '<div class="c-accordion-panel" role="region" id="week51" style="display:none">' +
+ '<p><strong>Lørdag den 19. december &nbsp;(Åbningstid 8.00 - 18.00)</strong></p><ul><li>Booked activity</li></ul>' +
+ '<p>Søndag den 20. december (Åbningstid 8.00 - 18.00)</p></div></div>' +
+ '<h3>(Uge 53+1) Mandag den 28. december 2026 - søndag den 3. januar 2027</h3></div></main>';
+const refresh = (input, content, checked = now, primary = html) => refreshNordicCatalogue(input, {
+ now: checked, report: () => {}, fetchImpl: async url => {
+   if (url === roskildeUrl) return new Response(primary, {status: primary ? 200 : 404});
+   assert.equal(url, roskildeDecemberUrl);
+   return new Response(content, {status: content ? 200 : 404});
+ },
+});
+const firstSection = catalogue => catalogue.facilities[0].sections[0];
+
+test("Roskilde December calendar corroborates only the two omitted weekends at facility swim scope", async () => {
+ const result = await refresh(seed, december);
+ const section = firstSection(result);
+ const base = firstSection(await refresh(seed, null));
+ assert.equal(isCatalogue(result), true);
+ assert.deepEqual(section.hours, base.hours);
+ assert.deepEqual(section.pools, base.pools);
+ assert.deepEqual(section.booking, base.booking);
+ assert.deepEqual(section.exceptions.slice(1), base.exceptions.slice(1));
+ assert.equal(section.hours[0].facilityOnly, true);
+ assert.deepEqual(section.sources.hoursSupplement, {url: roskildeDecemberUrl, checkedAt: now.toISOString()});
+ for (const date of ["2026-12-19", "2026-12-20"]) assert.deepEqual(hoursFor(section, section.hours[0], date), [{start: 480, end: 1050}]);
+});
+
+test("Roskilde rejects unsupported weekend variants and keeps exact previous snapshot on either source failure", async () => {
+ const good = await refresh(seed, december);
+ const next = new Date("2026-12-10T18:00:00Z");
+ for (const bad of [null, december.replace("2026", "2027"), december.replace('id="week51"', 'id="wrong"'),
+  december.replace("<p>S", "<p hidden>S"), december.replace("18.00)</p>", "17.00)</p>"),
+  december.replace("</strong></p>", "</strong></p><p>Lørdag den 19. december (Lukket)</p>")]) {
+   assert.deepEqual(firstSection(await refresh(good, bad, next)), firstSection(good));
+   const section = firstSection(await refresh(seed, bad, next));
+   assert.equal(section.sources.hoursSupplement, undefined);
+   assert.equal(hoursFor(section, section.hours[0], "2026-12-19"), null);
+   assert.equal(hoursFor(section, section.hours[0], "2026-12-20"), null);
+ }
+ assert.deepEqual(firstSection(await refresh(good, december, next, null)), firstSection(good));
 });

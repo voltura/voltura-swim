@@ -21380,12 +21380,19 @@
             "directory": {
               "url": "https://svomning.dk/haller/haller_info.php?id=178&tilf=111",
               "checkedAt": "2026-12-07T16:07:08.110Z"
+            },
+            "visit": {
+              "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/maglegardsbadet/",
+              "checkedAt": "2026-12-10T23:39:00Z"
             }
           },
           "visit": {
             "notes": [
               "Morgensvømning kræver et periodekort og et chiparmbånd. Første køb og udlevering sker i Roskilde Badet.",
-              "Morgensvømning på hverdage 06.30–07.50 uden for skoleferier og helligdage."
+              "Morgensvømning på hverdage 06.30–07.50 uden for skoleferier og helligdage.",
+              "Køb klippekort eller månedsadgang på forhånd, og hent chiparmbånd ved Roskilde Badets reception før første besøg; dette er ikke almindelig drop-in.",
+              "Skolebassinet er 25 m, 27 °C og 1,2–3,8 m dybt med seks fysiske baner og 1 m- og 3 m-vipper. Der er saunaer i omklædningsrummene.",
+              "Operatøren beskriver handicapparkering, elevator mellem etagerne og en separat lift til vandet."
             ],
             "links": [
               {
@@ -24766,11 +24773,20 @@
             "poolMeasurements": {
               "url": "https://www.roskildebadene.dk/da-dk/abningstider/",
               "checkedAt": "2026-12-07T18:50:06.463Z"
+            },
+            "visit": {
+              "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/roskilde-badet/badegaest/handicapforhold/",
+              "checkedAt": "2026-12-10T23:39:00Z"
             }
           },
           "visit": {
             "notes": [
-              "Bassinerne lukker 30 minutter før hallen. Se særskilte tider og ledige baner for hvert bassin."
+              "Bassinerne lukker 30 minutter før hallen. Se særskilte tider og ledige baner for hvert bassin.",
+              "Roskilde Badet har syv bassiner: 50 m og 25 m (begge 27 °C), terapibassin (34 °C), Fun-, børne- og babybassiner (32 °C) og koldtvandskar (12 °C). Se særskilte tider og adgang for hvert bassin.",
+              "Sig til ved ankomsten, hvis du har brug for hjælp med Panda-liften. En livredder henter den; koldtvandskarret er undtaget. Der er også en lift mellem vådcaféens og 50 m-bassinets niveauer.",
+              "Der er rampe med automatisk dør ved indgangen, udlånskørestole og rollatorer til badet samt tilgængeligt omklædningsrum med seng og lift, badestol og brede døre.",
+              "Aqua Baby-hold kræver tilmelding; almindelig adgang til babybassinet er ikke det samme som en plads på et hold. Boblebænken er en del af babybassinet, ikke et separat spabad.",
+              "Ved 50 m-bassinet er der 1 m- og 3 m-vipper; se bassinets egen plan for adgang."
             ],
             "links": [
               {
@@ -24780,6 +24796,22 @@
               {
                 "url": "https://www.roskildebadene.dk/da-dk/abningstider/",
                 "title": "Åbningstider og bassiner"
+              },
+              {
+                "title": "Bassiner og temperaturer",
+                "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/roskilde-badet/faciliteter/bassiner/"
+              },
+              {
+                "title": "Adgangsforhold og hjælp til lift",
+                "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/roskilde-badet/badegaest/handicapforhold/"
+              },
+              {
+                "title": "Baderegler og billetsalg",
+                "url": "https://www.roskildebadene.dk/da-dk/vores-svommehaller/roskilde-badet/badegaest/ordensregler/"
+              },
+              {
+                "title": "Tilmelding til Aqua Baby",
+                "url": "https://www.roskildebadene.dk/da-dk/aktiviteter/aqua-baby/"
               }
             ]
           },

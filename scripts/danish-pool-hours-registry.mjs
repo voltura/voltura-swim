@@ -92,13 +92,13 @@ import { thyregodId, thyregodUrl, parseThyregodHours } from "./thyregod-pool-hou
 
 import { slotsoebadetPool } from "./slotsoebadet-pool-hours.mjs";
 
-import { parseRoskildePublicHours, roskildeId, roskildeUrl } from "./roskilde-pool-hours.mjs";
+import { fetchRoskildeDecember, parseRoskildePublicHours, roskildeId, roskildeUrl } from "./roskilde-pool-hours.mjs";
 
 import { taarnbyPools } from "./taarnby-pool-hours.mjs";
 
 export const danishPools = [
   ...taarnbyPools,
-  { id: roskildeId, url: roskildeUrl, parse: parseRoskildePublicHours },
+  { id: roskildeId, url: roskildeUrl, parse: parseRoskildePublicHours, extra: fetchRoskildeDecember },
   slotsoebadetPool,
   { id: naestvedId, url: naestvedUrl, parse: parseNaestvedPool, extra: fetchNaestvedRules },
   { id: loekkenId, url: loekkenUrl, parse: parseLoekkenPool },
