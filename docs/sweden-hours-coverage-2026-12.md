@@ -8,6 +8,14 @@ were never treated as public swim hours. Only seed entries and parser
 code in `scripts/registered.mjs` change; no shared refresh logic, no
 schema change.
 
+> Review update, 11 December 2026: the counts and projection below describe
+> the original draft audit, not the corrected release or live coverage.
+> Independent replay changed several dispositions: Tofta has no verified
+> current-season timetable, Näsåker's Monday swim is restricted to ages 15+
+> and collector access still needs confirmation, and incomplete holiday
+> coverage must not be inferred from ordinary hours. Recount against the
+> public catalogue only after a successful publisher refresh.
+
 ## Baseline and result
 
 - Baseline, live 2026-12-10 ~22:00 CET: **605 of 806** Swedish
