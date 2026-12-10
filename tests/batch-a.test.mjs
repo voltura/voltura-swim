@@ -506,7 +506,7 @@ test("Västervik reads the flat weekday rows and the comma-separated deviations"
   assert.deepEqual(slashSection.exceptions, section.exceptions);
   // Full holiday list from the alternate indexed municipal edition. It
   // uses slash dates and earlier versions of these specific opening times.
-  const indexedRows = `<p>2 3/12 6.00-18.00</p><p>24/12 Stängt</p>
+  const indexedRows = `<p>5/12 Stängt för allmänheten på grund av tävling.</p><p>2 3/12 6.00-18.00</p><p>24/12 Stängt</p>
     <p>25/12 9.00-15.00</p><p>26/12 9.00-15.00</p><p>30/12 6.00-18.00</p>
     <p>31/12 9.00-13.00</p><p>1/1 Stängt</p>`;
   const variant = parse("vasterviks-simhall", html.replace(/(<h2>Avvikande öppettider:<\/h2>)[\s\S]*?(?=<p>Sidan senast)/u, "$1" + indexedRows));
@@ -517,7 +517,7 @@ test("Västervik reads the flat weekday rows and the comma-separated deviations"
     assert.deepEqual(hoursFor(variant, variant.hours[1], date), [{ start: 540, end: 840 }]);
   }
   assert.deepEqual(hoursFor(variant, variant.hours[0], "2026-12-31"), [{ start: 540, end: 780 }]);
-  for (const date of ["2026-12-24", "2027-01-01"]) assert.deepEqual(hoursFor(variant, variant.hours[0], date), []);
+  for (const date of ["2026-12-05", "2026-12-24", "2027-01-01"]) for (const group of variant.hours) assert.deepEqual(hoursFor(variant, group, date), []);
   for (const date of ["2027-01-05", "2027-01-06"]) for (const group of variant.hours) assert.equal(hoursFor(variant, group, date), null);
   const omit = [
     "23 december 6.00-10.30, 14.00-17.30",
@@ -541,7 +541,10 @@ test("Västervik reads the flat weekday rows and the comma-separated deviations"
   const january = parseRegistered(venue("vasterviks-simhall"), html, undefined, "2027-01-02", "2027-01-02T05:10:00Z").sections[0];
   assert.deepEqual(january.exceptions, section.exceptions);
   assert.deepEqual([january.hours[0].validFrom, january.hours[0].validTo], ["2026-08-17", "2027-06-11"]);
+  assert.deepEqual(hoursFor(january, january.hours[0], "2027-01-05"), [{ start: 360, end: 1050 }]);
+  assert.deepEqual(hoursFor(january, january.hours[1], "2027-01-05"), [{ start: 360, end: 990 }]);
   assert.deepEqual(hoursFor(january, january.hours[0], "2027-01-06"), [{ start: 540, end: 870 }]);
+  assert.deepEqual(hoursFor(january, january.hours[1], "2027-01-06"), [{ start: 540, end: 810 }]);
   assert.equal(hoursFor(january, january.hours[0], "2028-01-06"), null);
   assert.equal(hoursFor(january, january.hours[0], "2027-06-12"), null);
   assert.throws(() => parse("vasterviks-simhall", html.replace(/<p>Sidan senast.*?<\/p>/u, "")), /unambiguous/u);

@@ -2328,7 +2328,7 @@ function parseVastervikSwim($, _venue, source, today) {
         .replace(/^\s*[:–-]?\s*|[,;\s]+$/gu, "").trim();
       const date = (month === 12 || month === 1) && dateOf(day + "/" + month, today, year + Number(month === 1));
       const validClockRow = /^(?:\d{1,2}[.:]\d{2}\s*[–-]\s*\d{1,2}[.:]\d{2})(?:\s*,\s*\d{1,2}[.:]\d{2}\s*[–-]\s*\d{1,2}[.:]\d{2})*$/u.test(value);
-      const closed = /^stängt(?: för allmänheten)?(?:\s+(?:på grund av simtävling|\(simtävling\)))?\.?$/iu.test(value);
+      const closed = /^stängt(?: för allmänheten)?(?:\s+(?:på grund av (?:sim)?tävling|\(simtävling\)))?\.?$/iu.test(value);
       if (!date || date < validFrom || date > validTo || holidayDatesSeen.has(date) || (!closed && !validClockRow)) {
         throw new Error("Unconfirmed Västervik holiday row: " + raw);
       }
