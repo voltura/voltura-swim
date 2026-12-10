@@ -1,9 +1,11 @@
 import { mkdir, writeFile } from "node:fs/promises";
+import { hoursInPeriod, noticeApplies, sameHoursProgramme, time } from "../src/availability.ts";
 import { coverageRow } from "../src/coverage-list.ts";
 import { cities, counties, countyName, facilityPageTitle, municipalities, municipalityCode, municipalityName, municipalityPagePath } from "../src/geography.ts";
 import { municipalityGuideTitle, spaCountLabel, spaGuideText } from "../src/guide-copy.ts";
 import { browseAreaParam, countyPagePath, escape as html, facilityPagePath, filteredResultsHash, href, poolMapPath, swedishPagePath } from "../src/html.ts";
-import { backfillReviewedSpas, publicLapLengths, swimmingLength } from "../src/model.ts";
+import { amenityKeys, backfillReviewedSpas, publicLapLengths, sectionAmenity, swimmingLength } from "../src/model.ts";
+import { facilityThumbnails } from "../src/photos.ts";
 import { spaCountyIndexPath, spaFacilities, spaGuideCopy, spaPagePath } from "../src/spa-guides.ts";
 import { stockholmCountyCode, stockholmLongCourseBody, stockholmLongCourseCopy, stockholmLongCoursePath } from "../src/stockholm-long-course.ts";
 
@@ -29,6 +31,22 @@ const copy = {
     membership: "Swimming via membership",
     operator: name => `Official information from ${name}`,
     access: "Accessibility information",
+    hours: "Opening hours",
+    amenities: "Amenities",
+    contact: "Contact",
+    directions: "Directions",
+    closed: "Closed",
+    unpublished: "Hours not published",
+    limited: "Restricted access",
+    photoBy: "Photo source",
+    validRange: (from, to) => `Valid ${from} – ${to}`,
+    validFrom: from => `Valid from ${from}`,
+    validUntil: to => `Valid until ${to}`,
+    checked: date => `Checked ${date}`,
+    amenity: {
+      sauna: "Sauna", hotTub: "Hot tub", gym: "Gym", classes: "Classes", babysim: "Baby swimming",
+      divingTower: "Diving tower", cafe: "Café", accessible: "Accessibility adaptations", relaxArea: "Relaxation area",
+    },
     noScript: "Enable JavaScript for live opening hours, filters and directions.",
     alternate: "Svenska",
   },
@@ -50,6 +68,22 @@ const copy = {
     membership: "Bad via medlemskap",
     operator: name => `Officiell information från ${name}`,
     access: "Tillgänglighetsinformation",
+    hours: "Öppettider",
+    amenities: "Utbud",
+    contact: "Kontakt",
+    directions: "Vägbeskrivning",
+    closed: "Stängt",
+    unpublished: "Öppettider ej publicerade",
+    limited: "Begränsad tillgång",
+    photoBy: "Bildkälla",
+    validRange: (from, to) => `Gäller ${from} – ${to}`,
+    validFrom: from => `Gäller från ${from}`,
+    validUntil: to => `Gäller till ${to}`,
+    checked: date => `Kontrollerad ${date}`,
+    amenity: {
+      sauna: "Bastu", hotTub: "Bubbelpool", gym: "Gym", classes: "Gruppträning", babysim: "Babysim",
+      divingTower: "Hopptorn", cafe: "Café", accessible: "Tillgänglighetsanpassad", relaxArea: "Relaxavdelning",
+    },
     noScript: "Aktivera JavaScript för aktuella öppettider, filter och vägbeskrivningar.",
     alternate: "English",
   },
@@ -72,6 +106,11 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
   const spasByCounty = Map.groupBy(spas, facility => municipalityCode(facility).slice(0, 2));
   const locations = [];
   let revision;
+  // Static pages are a snapshot: pick the hours season valid on the build date,
+  // and show its validity range and checked date so the snapshot is visibly dated.
+  const today = new Date().toISOString().slice(0, 10);
+  const thumbnails = facilityThumbnails(facilities);
+  const dayNames = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
   for (const language of languages) {
     const words = copy[language];
@@ -91,7 +130,7 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
     const poolMap = link(poolMapPath, words.map);
     const countyLinks = list(sortedCounties.map(({ code, name }) => link(countyPagePath(code), name)));
 
-    async function publish(path, heading, description, body, { title = heading, navigation = "", intro = "", index = true } = {}) {
+    async function publish(path, heading, description, body, { title = heading, navigation = "", intro = "", index = true, image, structuredData } = {}) {
       const location = absolute(path);
       const pageTitle = html(`${title} · Voltura Swim`);
       const alternateLinks = index ? languages.map(lang =>
@@ -100,14 +139,21 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
         alternateLinks.push('<meta name="google-site-verification" content="IgaWcUJSeCeBDPc2B6g16qNweuWu149sjShGiNw_Cks">');
       }
       const languageLink = `<p><a lang="${alternate}" hreflang="${alternate}" href="${html(base + relative(path, alternate))}">${words.alternate}</a></p>`;
+      // A per-page photo replaces the generic social image; its size is unknown,
+      // so the 1000x525 dimensions of the generic image must not be kept.
+      const structuredDataScript = structuredData
+        ? `<script type="application/ld+json">${JSON.stringify(structuredData).replace(/</gu, "\\u003c")}</script>\n  ` : "";
       const document = template
         .replace('<html lang="en"', `<html lang="${language}"`)
         .replace("<title>Voltura Swim</title>", () => `<title>${pageTitle}</title>`)
         .replace('property="og:title" content="Voltura Swim"', () => `property="og:title" content="${pageTitle}"`)
         .replace(/((?:name|property)="(?:description|og:description)" content=")[^"]+/gu, (_match, prefix) => prefix + html(description))
-        .replace(/(property="og:image:alt" content=")[^"]+/u, (_match, prefix) => prefix + html(`Voltura Swim. ${words.home}.`))
+        .replace(/(property="og:image" content=")[^"]+/u, (_match, prefix) => prefix + (image ? href(image.url) : "https://swim.voltura.se/social.png"))
+        .replace(/(name="twitter:image" content=")[^"]+/u, (_match, prefix) => prefix + (image ? href(image.url) : "https://swim.voltura.se/social.png"))
+        .replace(/(property="og:image:alt" content=")[^"]+/u, (_match, prefix) => prefix + html(image?.alt ?? `Voltura Swim. ${words.home}.`))
+        .replace(/\n[ ]*<meta property="og:image:(?:width|height)" content="[^"]+">/gu, image ? "" : "$&")
         .replaceAll(site + '/"', html(location) + '"')
-        .replace("</head>", () => `  ${alternateLinks.join("\n    ")}\n  </head>`)
+        .replace("</head>", () => `  ${structuredDataScript}${alternateLinks.join("\n    ")}\n  </head>`)
         .replace('<div id="app"></div>', () => `<div id="app"><main class="page" data-published-page>
           ${navigation}<div class="title"><h1>${html(heading)}</h1>${intro ? `<p>${html(intro)}</p>` : ""}</div>${body}${languageLink}
         </main></div>`)
@@ -182,6 +228,116 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
         { navigation, intro: words.intro, index: !county || entries.length > 0 });
     }
 
+    const weekdayFormat = new Intl.DateTimeFormat(language, { weekday: "long", timeZone: "UTC" });
+    const dateFormat = new Intl.DateTimeFormat(language, { timeZone: "UTC", year: "numeric", month: "short", day: "numeric" });
+    const formatDay = index => weekdayFormat.format(new Date(Date.UTC(2026, 0, 5 + index)));
+    const formatDate = value => {
+      const date = new Date(`${value}T00:00:00Z`);
+      return Number.isNaN(date.getTime()) ? String(value) : dateFormat.format(date);
+    };
+    const formatChecked = value => {
+      const date = new Date(value);
+      return Number.isNaN(date.getTime()) ? "" : dateFormat.format(date);
+    };
+    // src/directory.ts cannot be imported from a Node script (extensionless
+    // imports), so the directions URL mirrors its Google Maps link exactly.
+    const directionsUrl = (point, address) => {
+      const destination = point?.join(",") || address;
+      return destination ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}&dir_action=navigate` : "";
+    };
+    const hoursTable = hours => `<table><tbody>${hours.week.map((intervals, index) => `<tr><th scope="row">${html(formatDay(index))}</th><td>${intervals === null ? html(words.unpublished) : intervals.length ? intervals.map(interval => `${time(interval.start)}–${time(interval.end)}${interval.note ? ` (${html(interval.note)})` : interval.restricted ? ` (${html(words.limited)})` : ""}`).join(" · ") : html(words.closed)}</td></tr>`).join("")}</tbody></table>`;
+    // Swim programmes come in seasons of the same programme (same label,
+    // source and pool); show the season valid on the build date, as the app does.
+    const swimSeasons = section => {
+      const groups = [];
+      for (const group of section.hours.filter(item => item.kind === "swim")) {
+        const existing = groups.find(([first]) => sameHoursProgramme(first, group));
+        if (existing) existing.push(group);
+        else groups.push([group]);
+      }
+      return groups.map(group => group.find(item => hoursInPeriod(item, today)) ?? group[0])
+        .filter(hours => hours.week.some(day => day?.length));
+    };
+    const validityText = hours => {
+      // Some imported hours have no checked date; omit it rather than failing.
+      const checked = formatChecked(hours.source.checkedAt);
+      const validity = hours.validFrom && hours.validTo ? words.validRange(formatDate(hours.validFrom), formatDate(hours.validTo))
+        : hours.validFrom ? words.validFrom(formatDate(hours.validFrom))
+        : hours.validTo ? words.validUntil(formatDate(hours.validTo)) : "";
+      return [validity, checked ? words.checked(checked) : ""].filter(Boolean).join(" · ");
+    };
+    const sectionDetails = (section, heading = "h2") => {
+      const parts = [];
+      const closure = section.closure && noticeApplies(section.closure, today) ? section.closure : undefined;
+      if (closure) {
+        parts.push(`<p>${html(closure.text)}</p>`);
+      } else {
+        const seasons = swimSeasons(section);
+        if (seasons.length) {
+          parts.push(`<${heading}>${html(words.hours)}</${heading}>`);
+          for (const hours of seasons) {
+            if (seasons.length > 1 && hours.label) parts.push(`<h4>${html(hours.label)}</h4>`);
+            parts.push(hoursTable(hours));
+            parts.push(`<p>${html(validityText(hours))}</p>`);
+            if (hours.notes.length) parts.push(list(hours.notes.map(html)));
+          }
+        }
+      }
+      const available = amenityKeys.filter(key => sectionAmenity(section, key).available === true);
+      if (available.length) {
+        parts.push(`<${heading}>${html(words.amenities)}</${heading}>`);
+        parts.push(list(available.map(key => html(words.amenity[key]))));
+      }
+      const contact = section.contact;
+      if (contact?.phone || contact?.email) {
+        const ways = [
+          contact.phone ? `<a href="tel:${html(contact.phone.replace(/\s/gu, ""))}">${html(contact.phone)}</a>` : "",
+          contact.email ? `<a href="mailto:${html(contact.email)}">${html(contact.email)}</a>` : "",
+        ].filter(Boolean);
+        parts.push(`<p>${html(words.contact)}: ${ways.join(" · ")}</p>`);
+      }
+      const url = directionsUrl(section.location, section.address);
+      if (url) parts.push(`<p><a href="${href(url)}">${html(words.directions)}</a></p>`);
+      return parts.join("\n        ");
+    };
+    const openingHours = facility => facility.sections
+      // A section closed today must not advertise hours in structured data either.
+      .filter(section => !(section.closure && noticeApplies(section.closure, today)))
+      .flatMap(section => swimSeasons(section).flatMap(hours =>
+      hours.week.flatMap((intervals, index) => (intervals ?? []).map(interval => ({
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: dayNames[index],
+        opens: time(interval.start),
+        closes: time(interval.end),
+        ...(hours.validFrom ? { validFrom: hours.validFrom } : {}),
+        ...(hours.validTo ? { validTo: hours.validTo } : {}),
+      })))));
+    const structuredData = (facility, photo) => {
+      const pageUrl = absolute(facilityPagePath(facility.id));
+      const first = facility.sections.find(section => section.location) ?? facility.sections[0];
+      const contact = facility.sections.find(section => section.contact?.phone || section.contact?.email)?.contact;
+      const data = {
+        "@context": "https://schema.org",
+        "@type": "SportsActivityLocation",
+        name: facility.name,
+        description: words.facilitySummary(facility.name, facility.municipality),
+        url: pageUrl,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: first?.address,
+          addressLocality: facility.municipality,
+          addressCountry: "SE",
+        },
+        ...(first?.location ? { geo: { "@type": "GeoCoordinates", latitude: first.location[0], longitude: first.location[1] } } : {}),
+        ...(photo ? { image: photo.preview ?? photo.url } : {}),
+        ...(contact?.phone ? { telephone: contact.phone } : {}),
+        ...(contact?.email ? { email: contact.email } : {}),
+      };
+      const hours = openingHours(facility);
+      if (hours.length) data.openingHoursSpecification = hours;
+      return data;
+    };
+
     for (const facility of facilities) {
       const code = municipalityCode(facility);
       const county = counties.find(item => item.code === code.slice(0, 2));
@@ -208,15 +364,28 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
         const details = [section.reservationOnly && words.booking, section.memberSwimming && words.membership].filter(Boolean);
         return details.map(detail => html(facility.sections.length > 1 ? `${section.name} · ${detail}` : detail));
       });
+      // Photos are hotlinked from the operator, never stored in Git; reuse the
+      // same cover-photo choice the app makes for this facility.
+      const photo = facility.sections.map(section => thumbnails.get(section.id)).find(Boolean);
+      const image = photo ? { url: photo.preview ?? photo.url, alt: photo.caption || facility.name } : undefined;
+      const figure = photo ? `<figure><img src="${href(image.url)}" alt="${html(image.alt)}" loading="lazy">${photo.caption || photo.publisher ? `<figcaption>${photo.caption ? `${html(photo.caption)} · ` : ""}<a href="${href(photo.source)}">${html(words.photoBy)}${photo.publisher ? ` ${html(photo.publisher)}` : ""}</a></figcaption>` : ""}</figure>` : "";
+      const sections = facility.sections.map(section => facility.sections.length > 1
+        ? `<h2>${html(section.name)}</h2>\n        ${sectionDetails(section, "h3")}` : sectionDetails(section, "h2")).join("\n        ");
       await publish(facilityPagePath(facility.id), facility.name, description, `
         <p>${html(description)}</p>
+        ${figure}
         ${addresses.length ? list(addresses.map(html)) : ""}
         ${sizes.length ? `<p>${words.sizes} · ${lengths(sizes)}</p>` : ""}
+        ${sections}
         ${visit.length ? list([...new Set(visit)]) : ""}
         ${sources.size ? list([...sources].map(([url, label]) => `<a href="${url}">${html(label)}</a>`)) : ""}
         ${list([...(municipality ? [municipalityLink({ code, name: municipality })] : []),
           county ? link(countyPagePath(county.code), words.county(county.name)) : countyDirectory])}`,
-      { title: facilityPageTitle(facility.name, facility.municipality, swedish) });
+      {
+        title: facilityPageTitle(facility.name, facility.municipality, swedish),
+        image,
+        structuredData: structuredData(facility, photo),
+      });
     }
   }
   return { revision, locations };
