@@ -362,7 +362,12 @@
             {
               "name": "25 m laug",
               "kind": "lap",
-              "length": 25
+              "length": 25,
+              "lanes": 6,
+              "lanesSource": {
+                "url": "https://armenningar.is/sund/aefingatafla/",
+                "checkedAt": "2026-12-07T22:48:28.115Z"
+              }
             },
             {
               "name": "Innilaug",
@@ -565,7 +570,12 @@
             {
               "name": "25 m sundlaug",
               "kind": "lap",
-              "length": 25
+              "length": 25,
+              "lanes": 5,
+              "lanesSource": {
+                "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/asgardslaug",
+                "checkedAt": "2026-12-07T22:48:28.115Z"
+              }
             },
             {
               "name": "Barnalaug",
@@ -578,7 +588,7 @@
           ],
           "amenities": {
             "sauna": {
-              "available": false,
+              "available": null,
               "source": {
                 "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/asgardslaug",
                 "checkedAt": "2026-12-10T21:30:00.000Z"
@@ -815,22 +825,45 @@
             {
               "name": "Aðallaug",
               "kind": "lap",
-              "length": 50
+              "length": 50,
+              "lanes": 10,
+              "lanesSource": {
+                "url": "https://www.sh.is/%C3%A1smegin-m%C3%B3t-2026",
+                "checkedAt": "2026-12-07T22:48:28.115Z"
+              },
+              "temperature": [
+                28,
+                28
+              ],
+              "temperatureSource": {
+                "url": "https://hafnarfjordur.is/sundlaug/asvallalaug/",
+                "checkedAt": "2026-12-07T18:34:10.479Z"
+              }
             },
             {
               "name": "Barnalaug",
               "kind": "leisure",
-              "length": 17
+              "length": 17,
+              "temperatureApproximate": 32,
+              "temperatureSource": {
+                "url": "https://hafnarfjordur.is/sundlaug/asvallalaug/",
+                "checkedAt": "2026-12-07T18:34:10.479Z"
+              }
             },
             {
               "name": "Vaðlaug",
               "kind": "leisure",
-              "length": 10
+              "length": 10,
+              "temperatureApproximate": 32,
+              "temperatureSource": {
+                "url": "https://hafnarfjordur.is/sundlaug/asvallalaug/",
+                "checkedAt": "2026-12-07T18:34:10.479Z"
+              }
             }
           ],
           "amenities": {
             "sauna": {
-              "available": false,
+              "available": null,
               "source": {
                 "url": "https://hafnarfjordur.is/sundlaug/asvallalaug/",
                 "checkedAt": "2026-12-10T21:30:00.000Z"
@@ -1132,7 +1165,6 @@
               "Spa facilities available.",
               "LOKAÐ um óákveðinn tíma — selt í desember 2025 til nýs eiganda; vefur rekstraraðila segir 'temporarily closed' vegna endurbóta; enginn enduropnunardagur.",
               "Visit Akureyri 2026 PDF (12. ágúst 2026): 'Closed through 2026 and into 2027 due to major renovations, including new accommodation and expanded experience packages.'",
-              "Opnunartímasíður bjorbodin.is eru úreltar — birta ENGA opnunartíma.",
               "Þegar opið: 7 einkaker úr harðviði (25-30 mín bað + 20-25 mín hvíld), heitir pottar utandyra, veitingastaður og bar; bókun nauðsynleg; yngri en 20 ára velkomin í bað, bjór við ker aðeins 20+, yngri en 16 ára með fullorðnum."
             ],
             "links": [
@@ -1933,11 +1965,17 @@
             {
               "name": "25 m laug",
               "kind": "lap",
-              "length": 25
+              "length": 25,
+              "lanes": 5,
+              "lanesSource": {
+                "url": "https://laug.is/laug/breidholtslaug",
+                "checkedAt": "2026-12-07T22:48:28.115Z"
+              }
             },
             {
               "name": "Innilaug",
-              "kind": "leisure"
+              "kind": "leisure",
+              "length": 12.5
             },
             {
               "name": "Barnalaug",
@@ -2081,7 +2119,7 @@
           "pools": [],
           "amenities": {
             "sauna": {
-              "available": false,
+              "available": null,
               "source": {
                 "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
                 "checkedAt": "2026-12-10T21:30:00.000Z"
@@ -2319,7 +2357,7 @@
           ],
           "amenities": {
             "sauna": {
-              "available": false,
+              "available": null,
               "source": {
                 "url": "https://reykjavik.is/dalslaug",
                 "checkedAt": "2026-12-10T21:26:00.000Z"
@@ -2384,7 +2422,7 @@
           "visit": {
             "notes": [
               "Skólasund og æfingar frá lok ágúst fram í júní — hluti lauga upptekinn.",
-              "Eimbað (steam) on site; no dry sauna is listed on the official page — catalogue sauna=true was aggregator-only (laug.is) and is corrected to false.",
+              "Steam room on site.",
               "Hot tubs include a massage tub and a cold tub."
             ],
             "links": [
@@ -3214,11 +3252,17 @@
             {
               "name": "25 m laug",
               "kind": "lap",
-              "length": 25
+              "length": 25,
+              "lanes": 5,
+              "lanesSource": {
+                "url": "https://laug.is/laug/grafarvogslaug",
+                "checkedAt": "2026-12-07T22:48:28.115Z"
+              }
             },
             {
               "name": "Innilaug",
-              "kind": "leisure"
+              "kind": "leisure",
+              "length": 12.5
             },
             {
               "name": "Barnalaug",
@@ -5504,7 +5548,6 @@
             "notes": [
               "Seldur er stakur aðgangur í afgreiðslu sundlaugarinnar.",
               "Two geothermal pools (one cascading into the next), two hot tubs, cold tub and steam bath (gufubað).",
-              "Open to the public year-round; not for hotel guests only. From 1 Oct open daily 10:00–20:00 (hours unchanged in this patch).",
               "Guests bathe at their own risk; pools very slippery, use handrails; no diving.",
               "Sauna vs steam: Icelandic page lists gufubað (steam); English operator page implies a sauna ('ice cold bath for sauna users') — both recorded."
             ],
@@ -5912,7 +5955,12 @@
             {
               "name": "25 m útilaug",
               "kind": "lap",
-              "length": 25
+              "length": 25,
+              "lanes": 5,
+              "lanesSource": {
+                "url": "https://laug.is/laug/jadarsbakkalaug",
+                "checkedAt": "2026-12-07T22:48:28.115Z"
+              }
             }
           ],
           "amenities": {
@@ -6458,7 +6506,6 @@
               "Spa facilities available.",
               "Spa venue, not a swim pool — no lap pool; geothermal water only, no chemicals.",
               "Relaxation room with loungers and fireplace; restaurant on site.",
-              "Baths daily 12:00–20:00; restaurant Fri–Sun 12:00–20:00; soup buffet Mon–Thu 12:00–15:00 (hours unchanged in this patch).",
               "Holidays published: Christmas Eve 12:00–16:00, Christmas Day CLOSED, New Year's Eve 12:00–16:00, New Year's Day CLOSED."
             ],
             "links": [
@@ -6739,7 +6786,7 @@
           ],
           "amenities": {
             "sauna": {
-              "available": false,
+              "available": null,
               "source": {
                 "url": "https://mos.is/mannlif/ithrottir-og-utivist/sundlaugar/",
                 "checkedAt": "2026-12-10T21:30:00.000Z"
@@ -6963,8 +7010,8 @@
             "sauna": {
               "available": true,
               "source": {
-                "url": "https://laugarspa.is/en/badstofa",
-                "checkedAt": "2026-12-10T21:27:00.000Z"
+                "url": "https://www.worldclass.is/en/algengar-spurningar",
+                "checkedAt": "2026-12-10T21:48:21Z"
               }
             },
             "hotTub": {
@@ -6975,10 +7022,10 @@
               }
             },
             "gym": {
-              "available": null,
+              "available": true,
               "source": {
-                "url": "https://laugarspa.is/en/badstofa",
-                "checkedAt": "2026-12-10T21:27:00.000Z"
+                "url": "https://www.worldclass.is/vellidan/laugar-spa/",
+                "checkedAt": "2026-12-10T21:48:21Z"
               }
             },
             "classes": {
@@ -7358,21 +7405,61 @@
               "name": "Aðallaug úti",
               "kind": "lap",
               "length": 50,
-              "lanes": 8
+              "lanes": 8,
+              "lanesSource": {
+                "url": "https://www.reykjavik.is/en/laugardalslaug-pool/about-laugardalslaug-pool",
+                "checkedAt": "2026-12-07T18:34:10.479Z"
+              },
+              "temperature": [
+                28,
+                28
+              ],
+              "temperatureSource": {
+                "url": "https://www.reykjavik.is/en/laugardalslaug-pool/about-laugardalslaug-pool",
+                "checkedAt": "2026-12-07T18:34:10.479Z"
+              }
             },
             {
               "name": "Innilaug",
               "kind": "lap",
               "length": 50,
-              "lanes": 10
+              "lanes": 10,
+              "lanesSource": {
+                "url": "https://www.reykjavik.is/en/laugardalslaug-pool/about-laugardalslaug-pool",
+                "checkedAt": "2026-12-07T18:34:10.479Z"
+              },
+              "temperature": [
+                28,
+                28
+              ],
+              "temperatureSource": {
+                "url": "https://www.reykjavik.is/en/laugardalslaug-pool/about-laugardalslaug-pool",
+                "checkedAt": "2026-12-07T18:34:10.479Z"
+              }
             },
             {
               "name": "Barnalaug",
-              "kind": "leisure"
+              "kind": "leisure",
+              "temperature": [
+                29,
+                29
+              ],
+              "temperatureSource": {
+                "url": "https://www.reykjavik.is/en/laugardalslaug-pool/about-laugardalslaug-pool",
+                "checkedAt": "2026-12-07T18:34:10.479Z"
+              }
             },
             {
               "name": "Vaðlaug",
-              "kind": "leisure"
+              "kind": "leisure",
+              "temperature": [
+                32,
+                32
+              ],
+              "temperatureSource": {
+                "url": "https://www.reykjavik.is/en/laugardalslaug-pool/about-laugardalslaug-pool",
+                "checkedAt": "2026-12-07T18:34:10.479Z"
+              }
             }
           ],
           "amenities": {
@@ -8140,7 +8227,7 @@
           ],
           "amenities": {
             "sauna": {
-              "available": false,
+              "available": null,
               "source": {
                 "url": "https://www.earthlagoon.is/is",
                 "checkedAt": "2026-12-10T21:30:00.000Z"
@@ -8369,7 +8456,7 @@
             "notes": [
               "Stakur aðgangur að baðstofu er í boði.",
               "Spa facilities available.",
-              "RESOLVED today: hotel is now Hotel Reykjavík Askja under Íslandshótel since 1 Sep 2026 (formerly Berjaya Reykjavík Natura Hotel); the spa is now Reykjavík Spa Askja. The old Berjaya operator page is stale — re-source to islandshotel.is.",
+              "Reykjavik Spa Askja is inside Hotel Reykjavik Askja, formerly Berjaya Reykjavik Natura Hotel.",
               "Heated indoor pool (floatation), sauna, relaxation room, hot saltwater tub, white-noise room; lounge with fireplace, drinks and light dishes after 14:00.",
               "Admission 6,900 ISK, hotel guests 3,800 ISK; last admission 30 minutes before closing.",
               "Children of hotel guests (12 and under) welcome with adults weekdays 11:00–15:00, weekends 10:00–13:00 (spa booking page).",
@@ -9188,7 +9275,7 @@
           },
           "visit": {
             "notes": [
-              "POOL + GYM CLOSED for renovation of the outdoor area — publish NO hours for this venue. Sports hall is open.",
+              "The pool and gym are closed for renovation. The sports hall is open.",
               "Pre-closure facilities (not currently available): outdoor pool with slide, 2 hot tubs, cold tub, gym, sports hall."
             ],
             "links": [
@@ -9923,8 +10010,7 @@
           },
           "visit": {
             "notes": [
-              "No official operator page — municipal page (dalir.is) returns 404; run by Dalahótel since Oct 2022; winter hours announced on the pool's Facebook page only.",
-              "Hours conflict unresolved (DMO all-year Mon–Fri 07:00–21:00 vs Facebook weekly posts) — hours stay unknown."
+              "Dalahotel operates the pool. Check the pool's Facebook page for winter hours."
             ],
             "links": [
               {
@@ -10113,7 +10199,12 @@
             {
               "name": "25 m útilaug",
               "kind": "lap",
-              "length": 25
+              "length": 25,
+              "lanes": 6,
+              "lanesSource": {
+                "url": "https://www.kopavogur.is/lif-i-baenum/hreyfing-og-utivist/sundlaugar/salalaug",
+                "checkedAt": "2026-12-07T19:03:18.556Z"
+              }
             },
             {
               "name": "16,67 m innilaug",
@@ -10887,7 +10978,12 @@
             {
               "name": "25 m sundlaug",
               "kind": "lap",
-              "length": 25
+              "length": 25,
+              "lanes": 4,
+              "lanesSource": {
+                "url": "https://laug.is/laug/seltjarnarneslaug",
+                "checkedAt": "2026-12-07T22:48:28.115Z"
+              }
             },
             {
               "name": "Barnalaug",
@@ -11575,7 +11671,7 @@
             "notes": [
               "Almenningsopnun er utan skólasunds.",
               "Two outdoor hot tubs, one cold tub, two wading pools (one indoor, one outdoor).",
-              "Steam bath (gufubað) and infrared cabin on site; no dry sauna is listed on the operator page, so catalogue sauna:true (laug.is) is corrected to unconfirmed.",
+              "Steam room and infrared cabin on site.",
               "Public opening is outside school swimming.",
               "No gym, cafe, classes or accessibility detail listed on the operator page."
             ],
@@ -11832,7 +11928,8 @@
           "pools": [
             {
               "name": "Útilaug",
-              "kind": "lap"
+              "kind": "lap",
+              "length": 25
             }
           ],
           "amenities": {
@@ -11905,7 +12002,7 @@
             ],
             "notes": [
               "Outdoor pool with hot tubs, steam bath (gufubað), sunbathing area and two long slides.",
-              "Steam bath only — no dry sauna is listed on the official page; the catalogue's sauna=true (sourced to this same page) should be corrected to null.",
+              "Steam room on site.",
               "Gym on the lower floor, same hours as the pool; cards usable outside normal hours.",
               "Cards valid in all Fjarðabyggð pools; under-16s swim free; 50% discount for seniors/disabled with TR card."
             ]
@@ -12780,22 +12877,64 @@
             {
               "name": "Innilaug",
               "kind": "lap",
-              "length": 25
+              "length": 25,
+              "lanes": 4,
+              "lanesSource": {
+                "url": "https://laug.is/laug/sundholl-reykjavikur",
+                "checkedAt": "2026-12-07T22:48:28.115Z"
+              },
+              "temperature": [
+                29,
+                29
+              ],
+              "temperatureSource": {
+                "url": "https://www.reykjavik.is/sundholl-reykjavikur/um-sundholl-reykjavikur",
+                "checkedAt": "2026-12-07T18:34:10.479Z"
+              }
             },
             {
               "name": "Útilaug",
               "kind": "lap",
-              "length": 25
+              "length": 25,
+              "lanes": 5,
+              "lanesSource": {
+                "url": "https://laug.is/laug/sundholl-reykjavikur",
+                "checkedAt": "2026-12-07T22:48:28.115Z"
+              },
+              "temperature": [
+                29,
+                29
+              ],
+              "temperatureSource": {
+                "url": "https://www.reykjavik.is/sundholl-reykjavikur/um-sundholl-reykjavikur",
+                "checkedAt": "2026-12-07T18:34:10.479Z"
+              }
             },
             {
               "name": "Barnalaug",
               "kind": "leisure",
-              "length": 7.2
+              "length": 7.2,
+              "temperature": [
+                30,
+                30
+              ],
+              "temperatureSource": {
+                "url": "https://www.reykjavik.is/sundholl-reykjavikur/um-sundholl-reykjavikur",
+                "checkedAt": "2026-12-07T18:34:10.479Z"
+              }
             },
             {
               "name": "Vaðlaug",
               "kind": "leisure",
-              "length": 12.5
+              "length": 12.5,
+              "temperature": [
+                38,
+                38
+              ],
+              "temperatureSource": {
+                "url": "https://www.reykjavik.is/sundholl-reykjavikur/um-sundholl-reykjavikur",
+                "checkedAt": "2026-12-07T18:34:10.479Z"
+              }
             }
           ],
           "booking": [],
@@ -14235,7 +14374,7 @@
             ],
             "notes": [
               "Outdoor pool with hot tubs and steam bath (gufubað); children's wading pool and three slides.",
-              "Steam bath only — no dry sauna is listed on the official page; the catalogue's sauna=true should be corrected to null.",
+              "Steam room on site.",
               "Gym covered by the shared Fjarðabyggð gym tariff (Eskifjörður / Norðfjörður / Breiðdalur, one card for all three).",
               "Cards valid in all Fjarðabyggð pools; under-16s swim free; 50% discount for seniors/disabled with TR card."
             ]
@@ -14423,7 +14562,6 @@
               "Pool presented as operating on the official town pages — no closure notice on grindavik.is/sundlaug or grindavik.is/ithrottamannvirki as of 2026-12-10. Hours are the sports-centre hours and can change with conditions; check status before visiting.",
               "Two hot tubs, one with massage jets; children's pool with mushroom; slide.",
               "Pool and gym are open 17:00–19:00 on basketball game days in winter.",
-              "No dry sauna is listed on the official pool page (catalogue sauna:true was laug.is-only); a steam/sauna claim appears only in secondary sources, so sauna stays unconfirmed.",
               "No cafe, classes or accessibility detail listed on the official pages."
             ],
             "links": [
@@ -14617,7 +14755,7 @@
               "Sundlaugin og heitu pottarnir eru opin allt árið. Athugaðu tilkynningar sundlaugarinnar um opnun á frídögum.",
               "16.67 m pool, wading pool for children and two hot tubs; pool and hot tubs open all year.",
               "Check the pool's Facebook page for holiday hours.",
-              "Winter hours per the official table: Mon–Fri 07:00–08:00 & 15:00–21:00, Sat 13:00–17:00, Sun closed — resolves the earlier ambiguous table layout (hours unchanged in this patch)."
+              "Winter hours per the official table: Mon–Fri 07:00–08:00 & 15:00–21:00, Sat 13:00–17:00, Sun closed — resolves the earlier ambiguous table layout."
             ],
             "links": [
               {
@@ -14804,7 +14942,7 @@
           "visit": {
             "notes": [
               "25 x 8.5 m outdoor pool (opened Apr 2009), wading pool, 2 hot tubs (1 massage tub), steam bath, 3 slides.",
-              "Steam bath (gufubað) only — no dry sauna is listed on the official page. Catalogue sauna=true was laug.is-only; set to null."
+              "Steam room on site."
             ],
             "links": [
               {
@@ -15168,7 +15306,12 @@
             {
               "name": "25 m innilaug",
               "kind": "lap",
-              "length": 25
+              "length": 25,
+              "lanes": 6,
+              "lanesSource": {
+                "url": "https://www.kopavogur.is/stjornsysla/fundargerdir/malsnumer/2102871",
+                "checkedAt": "2026-12-07T22:48:28.115Z"
+              }
             },
             {
               "name": "10 m innilaug",
@@ -15178,7 +15321,7 @@
           ],
           "amenities": {
             "sauna": {
-              "available": false,
+              "available": null,
               "source": {
                 "url": "https://www.kopavogur.is/lif-i-baenum/hreyfing-og-utivist/sundlaugar/kopavogslaug",
                 "checkedAt": "2026-12-10T21:30:00.000Z"
@@ -15455,7 +15598,7 @@
             "notes": [
               "Á sumrin getur sundlaugin verið lokuð þótt pottar og eimbað séu opin.",
               "Operator page lists the steam bath as 'Gufubað (sauna)' — sauna kept true on the operator's own wording.",
-              "Massi gym in the same centre (named on the operator page in the summer-hours text) — gym re-sourced from laug.is to the operator page.",
+              "The Massi gym is in the same centre.",
               "Gender-split steam times: women Mon 13:00–17:00, Tue 13:00–21:00, Thu 13:00–21:00, Sat 10:00–14:00; men Mon 17:00–21:00, Wed 13:00–21:00, Fri 13:00–21:00, Sat 14:00–17:00.",
               "In summer the pool is closed; hot tubs, Massi and steam only, Mon–Fri 10:00–20:00.",
               "Leave the sports centre within 10 minutes of closing.",
@@ -15710,7 +15853,6 @@
           "visit": {
             "notes": [
               "25 m indoor pool; indoor hot + cold tubs; outdoor slide, wading pool with children's slide, outdoor hot tubs, cold tub, steam bath and infrared steam.",
-              "CORRECTION: catalogue pool length 12.5 m is wrong — official page says 25 m indoor pool.",
               "Indoor pool closed to the public during school swim teaching in winter; outdoor area always open.",
               "Children under 10 only with a swimmer aged 15+.",
               "Discount cards valid at both Ólafsvík and Lýsulaugar."
@@ -15774,7 +15916,7 @@
           "pools": [],
           "amenities": {
             "sauna": {
-              "available": false,
+              "available": null,
               "source": {
                 "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/brattahlid/",
                 "checkedAt": "2026-12-10T21:30:00.000Z"
@@ -16073,7 +16215,7 @@
           "visit": {
             "notes": [
               "25 x 12.5 m competition pool, 29 °C; massage tub 38–40 °C, hot tub 40–42 °C, cold tub / ice bath 4–7 °C, wading pool 35–38 °C, slide pool 31–33 °C, steam bath 45 °C; slides 'Hrollur' and 'Buna'; sun loungers by the pool.",
-              "Steam bath (gufubað) on site; no dry sauna is listed on the operator page, so catalogue sauna:true (laug.is) is corrected to unconfirmed.",
+              "Steam room on site.",
               "Gym (líkamsræktarstöð / þreksalur) in the building; winter gym hours 06:30–21:00 weekdays.",
               "No cafe, classes or accessibility detail listed on the operator pages."
             ],
@@ -16532,7 +16674,6 @@
             ],
             "notes": [
               "Small outdoor pool with hot tub; summer-only — closed in winter 1 Sep-14 May.",
-              "No sauna or steam bath is listed on the official page — the catalogue's sauna=true comes from laug.is only and should be reverted to null.",
               "Cards valid in all Fjarðabyggð pools; under-16s swim free; 50% discount for seniors/disabled with TR card."
             ]
           },
@@ -16849,12 +16990,22 @@
             {
               "name": "Útilaug",
               "kind": "lap",
-              "length": 25
+              "length": 25,
+              "temperatureApproximate": 29,
+              "temperatureSource": {
+                "url": "https://www.stykkisholmur.is/is/mannlif/afthreying/yfirlit-thjonustu/sundlaug",
+                "checkedAt": "2026-12-07T23:45:16.183Z"
+              }
             },
             {
               "name": "Innilaug",
               "kind": "lap",
-              "length": 12
+              "length": 12,
+              "temperatureApproximate": 33,
+              "temperatureSource": {
+                "url": "https://www.stykkisholmur.is/is/mannlif/afthreying/yfirlit-thjonustu/sundlaug",
+                "checkedAt": "2026-12-07T23:45:16.183Z"
+              }
             },
             {
               "name": "Vaðlaug",
@@ -16862,11 +17013,27 @@
             },
             {
               "name": "Heitur pottur 38–40°C",
-              "kind": "leisure"
+              "kind": "leisure",
+              "temperature": [
+                38,
+                40
+              ],
+              "temperatureSource": {
+                "url": "https://www.stykkisholmur.is/is/mannlif/afthreying/yfirlit-thjonustu/sundlaug",
+                "checkedAt": "2026-12-07T23:45:16.183Z"
+              }
             },
             {
               "name": "Heitari pottur 40–42°C",
-              "kind": "leisure"
+              "kind": "leisure",
+              "temperature": [
+                40,
+                42
+              ],
+              "temperatureSource": {
+                "url": "https://www.stykkisholmur.is/is/mannlif/afthreying/yfirlit-thjonustu/sundlaug",
+                "checkedAt": "2026-12-07T23:45:16.183Z"
+              }
             },
             {
               "name": "Kaldur pottur 4–6°C",
@@ -17383,7 +17550,7 @@
           "visit": {
             "notes": [
               "25 m pool, 2 hot tubs, wading pool, 3 slides (Fossinn, Slangan, Drekinn — 2 new Dec 2025), indoor children's pool 45 cm deep with water toys.",
-              "Steam bath (vatnsgufa) only — no dry sauna is mentioned on the official page. Catalogue sauna=true was laug.is-only; set to null, do not conflate steam with sauna.",
+              "Steam room on site.",
               "Gym (Ræktin) in the same building: Mon-Fri 06:00-21:00, weekends 10:00-18:00 summer / 10:00-17:00 winter.",
               "Swim courses run in May-Jun.",
               "2 spacious changing rooms + 2 outdoor changing rooms; separate changing facility for those who wish."
@@ -17760,7 +17927,7 @@
           ],
           "amenities": {
             "sauna": {
-              "available": false,
+              "available": null,
               "source": {
                 "url": "https://www.drangsnes.is/sundlaugin-a-drangsnesi",
                 "checkedAt": "2026-12-10T21:30:00.000Z"
@@ -17937,7 +18104,7 @@
           "visit": {
             "notes": [
               "25 m outdoor pool, 2 hot tubs (1 massage), cold tub, natural steam bath, infrared cabin.",
-              "No dry sauna is listed — steam bath only. Catalogue sauna=true was laug.is-only; set to null.",
+              "Steam room on site.",
               "Separate gym room (tækjasalur) on site. Free for resident children 6-16 (Hrunamannahreppur); under-10s, disabled and seniors free."
             ],
             "links": [
@@ -18333,7 +18500,11 @@
               "name": "Útilaug",
               "kind": "lap",
               "length": 25,
-              "lanes": 4
+              "lanes": 4,
+              "lanesSource": {
+                "url": "https://www.visithunathing.is/is/afthreying/sund-og-heitar-laugar/sundlaugin-a-hvammstanga-1",
+                "checkedAt": "2026-12-07T23:45:16.183Z"
+              }
             },
             {
               "name": "Barnavaðlaug",
@@ -19209,8 +19380,7 @@
           },
           "visit": {
             "notes": [
-              "Sports centre with well-equipped sports hall, fitness room (þreksalur) and pool with hot tubs (plural).",
-              "No sauna or steam bath is listed on the official page — the catalogue's sauna=true comes from laug.is only and should be reverted to null."
+              "Sports centre with well-equipped sports hall, fitness room (þreksalur) and pool with hot tubs (plural)."
             ],
             "links": [
               {
@@ -19408,7 +19578,8 @@
           "pools": [
             {
               "name": "Innilaug",
-              "kind": "lap"
+              "kind": "lap",
+              "length": 12.5
             }
           ],
           "amenities": {
@@ -19822,9 +19993,8 @@
           "visit": {
             "notes": [
               "25 x 8 m outdoor competition pool; two hot tubs, cold tub, wading pool, steam bath, slide, good sunbathing area and sunbeds.",
-              "Steam bath (gufubað) on site; no dry sauna is listed on the operator page, so catalogue sauna:true (laug.is) is corrected to unconfirmed.",
+              "Steam room on site.",
               "Gym (þrek) and tanning (ljós) open longer than the pool in winter: weekdays 06:00–21:00, weekends 10:00–16:00.",
-              "Children 10 and younger only with someone 15 or older (secondary source; not confirmed on ig.is in this pass).",
               "No cafe, classes or accessibility detail listed on the operator pages."
             ],
             "links": [
@@ -20190,7 +20360,7 @@
           "visit": {
             "notes": [
               "25 x 11 m pool, competition-legal. 5 hot tubs (1 massage, 2 hot, 2 wading pools); 3 slides (2 large, 1 small); steam bath; sunbathing area.",
-              "Steam bath (eimbað) only — no dry sauna is listed. Catalogue sauna=true was laug.is-only; set to null.",
+              "Steam room on site.",
               "Pool is in one building with the sports hall. Closed 25/26 Dec and 1 Jan; red days 10:00-16:00."
             ],
             "links": [
@@ -20375,7 +20545,7 @@
           },
           "visit": {
             "notes": [
-              "Winter opening from 28 Sep (official hours page, saved raw HTML 2026-12-09): Mon–Fri 07:00–13:00 & 17:00–20:00, Sat–Sun 11:00–16:00 (hours unchanged in this patch)."
+              "Winter opening from 28 Sep: Mon–Fri 07:00–13:00 & 17:00–20:00, Sat–Sun 11:00–16:00."
             ],
             "links": [
               {
@@ -20811,7 +20981,7 @@
           ],
           "amenities": {
             "sauna": {
-              "available": false,
+              "available": null,
               "source": {
                 "url": "https://www.esveit.is/eyjafjardarsveit/thjonusta/ferdathjonusta/sundlaug-eyjafjardarsveitar",
                 "checkedAt": "2026-12-08T00:00:00.000Z"
@@ -21473,6 +21643,14 @@
             {
               "name": "Vaðlaug",
               "kind": "leisure"
+            },
+            {
+              "name": "Heitur pottur",
+              "temperature": 41,
+              "temperatureSource": {
+                "url": "https://www.vogar.is/is/thjonusta/irottir-og-tomstundir/ithrottamidstod-og-sundlaug",
+                "checkedAt": "2026-12-07T23:31:42.982Z"
+              }
             }
           ],
           "amenities": {
@@ -22185,7 +22363,7 @@
           "visit": {
             "notes": [
               "25 m outdoor pool, 3 hot tubs, cold tub, steam bath. Gym on site (age limit 14).",
-              "No dry sauna is listed — steam bath only. Catalogue sauna=true was laug.is-only; set to null.",
+              "Steam room on site.",
               "Winter hours live in the official PDF (autumn 2026, bilingual IS/EN, clean table layout — readable and reliable): pool Mon-Thu 13:00-21:00, Fri 13:00-18:00, Sat 10:00-18:00, Sun 13:00-18:00; gym Mon-Thu 10:00-22:00, Fri 10:00-18:00, Sat 10:00-18:00, Sun 13:00-18:00."
             ],
             "links": [
@@ -22377,7 +22555,7 @@
           "visit": {
             "notes": [
               "50 x 12 m outdoor flow-through geothermal pool (steam-heated, natural pH). Hot shallow sitting pool, cold tub, hot tub with massage, natural steam bath.",
-              "No dry sauna is listed on the official pages — steam bath only. Catalogue sauna=true was laug.is-only; set to null.",
+              "Steam room on site.",
               "Gym in the building is run by Íþróttafélagið Hamar, a separate operator.",
               "Lifeguard on the outdoor area plus a camera system."
             ],
@@ -22744,8 +22922,7 @@
             "notes": [
               "Small, cosy outdoor pool (12×6 m), recently much renovated; heated with district heating.",
               "Famous tradition: hot-tub guests are brought coffee.",
-              "Gym cards are also valid for swimming.",
-              "Summer (Jun–Aug) weekdays 10:00–20:00, Sat–Sun 13:00–17:00; Sep–May weekdays 16:00–20:00, Sat 13:00–17:00, Sun closed (hours unchanged in this patch)."
+              "Gym cards are also valid for swimming."
             ],
             "links": [
               {
@@ -22840,7 +23017,7 @@
           "visit": {
             "notes": [
               "Municipality leases out operation of the Sólgarðar pool (skagafjordur.is).",
-              "Winter hours (official hours page, saved raw HTML 2026-12-09): Mon closed, Tue 17:00–19:00, Wed/Thu closed, Fri 19:30–22:00, Sat 13:00–17:00, Sun closed (hours unchanged in this patch)."
+              "Winter hours: Mon closed, Tue 17:00–19:00, Wed/Thu closed, Fri 19:30–22:00, Sat 13:00–17:00, Sun closed."
             ],
             "links": [
               {
@@ -23538,7 +23715,7 @@
           ],
           "amenities": {
             "sauna": {
-              "available": false,
+              "available": null,
               "source": {
                 "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
                 "checkedAt": "2026-12-10T21:30:00.000Z"
@@ -24187,11 +24364,27 @@
             {
               "name": "Sundlaug",
               "kind": "lap",
-              "length": 16.7
+              "length": 16.7,
+              "temperature": [
+                28,
+                29
+              ],
+              "temperatureSource": {
+                "url": "https://www.vik.is/is/thjonusta/ithrottamannvirki/sundlaug",
+                "checkedAt": "2026-12-08T05:23:01.414Z"
+              }
             },
             {
               "name": "Barnalaug",
-              "kind": "leisure"
+              "kind": "leisure",
+              "temperature": [
+                37,
+                38
+              ],
+              "temperatureSource": {
+                "url": "https://www.vik.is/is/thjonusta/ithrottamannvirki/sundlaug",
+                "checkedAt": "2026-12-08T05:23:01.414Z"
+              }
             }
           ],
           "amenities": {
@@ -24492,7 +24685,7 @@
           ],
           "amenities": {
             "sauna": {
-              "available": false,
+              "available": null,
               "source": {
                 "url": "https://www.horgarsveit.is/is/thjonusta/ithrottir-og-tomstundarstarf/ithrottamidstodin-a-thelamork",
                 "checkedAt": "2026-12-10T21:30:00.000Z"
@@ -24856,7 +25049,8 @@
           "pools": [
             {
               "name": "Sundlaug",
-              "kind": "lap"
+              "kind": "lap",
+              "length": 25
             },
             {
               "name": "Barnalaug",
@@ -25159,7 +25353,7 @@
           "visit": {
             "notes": [
               "Four hot tubs (setlaugar); indoor heated water-play park with play equipment for families and younger children.",
-              "Steam bath (eimbað) on site; no dry sauna is listed on the operator page, so catalogue sauna:true (laug.is) is corrected to unconfirmed.",
+              "Steam room on site.",
               "Guests have 10 minutes after closing to leave the centre.",
               "No gym, cafe, classes or accessibility detail listed on the operator page."
             ],
@@ -25359,7 +25553,12 @@
             {
               "name": "25 m laug",
               "kind": "lap",
-              "length": 25
+              "length": 25,
+              "lanes": 5,
+              "lanesSource": {
+                "url": "https://laug.is/laug/vesturbaejarlaug",
+                "checkedAt": "2026-12-07T22:48:28.115Z"
+              }
             },
             {
               "name": "Barnalaug",

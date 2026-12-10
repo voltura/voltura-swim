@@ -114,7 +114,7 @@ test("Iceland catalogue facts are schema-valid and match the verified correction
   const reykholtslaug = venue("is-reykholtslaug", data).sections[0];
   assert.equal(reykholtslaug.hours.length, 0, "Reykholtslaug is closed for renovation and publishes no hours");
   const dalslaug = venue("is-dalslaug", data).sections[0];
-  assert.equal(dalslaug.amenities.sauna.available, false, "Dalslaug lists steam only, not a sauna");
+  assert.equal(dalslaug.amenities.sauna.available, null, "Dalslaug confirms steam, not whether a separate dry sauna exists");
   const grimsey = venue("is-sundlaugin-i-grimsey", data).sections[0];
   assert.equal(grimsey.contact.phone, "461 3155", "Grímsey phone corrected");
   const isafjordur = venue("is-sundholl-isafjardar", data).sections[0];
@@ -126,4 +126,20 @@ test("Iceland catalogue facts are schema-valid and match the verified correction
   const seljavellir = venue("is-seljavallalaug", data).sections[0];
   assert.equal(seljavellir.amenities.sauna.available, false, "Seljavallalaug has no sauna");
   assert.equal(seljavellir.amenities.accessible.available, false, "Seljavallalaug is not accessible");
+});
+
+test("Iceland basin additions retain independent lane and temperature evidence", async () => {
+  const data = await snapshot();
+  const arbaejarlaug = venue("is-arbaejarlaug", data).sections[0].pools.find(pool => pool.kind === "lap");
+  assert.equal(arbaejarlaug.lanes, 6);
+  assert.match(arbaejarlaug.lanesSource.url, /^https:\/\/armenningar\.is\//);
+  const city = venue("is-laugardalslaug", data).sections[0];
+  const outdoor = city.pools.find(pool => pool.length === 50 && pool.lanes === 8);
+  assert.deepEqual(outdoor.temperature, [28, 28]);
+  assert.match(outdoor.temperatureSource.url, /reykjavik\.is/);
+  assert.match(outdoor.lanesSource.url, /reykjavik\.is/);
+  const hafnarfjordur = venue("is-asvallalaug", data).sections[0];
+  const teaching = hafnarfjordur.pools.find(pool => pool.length === 17);
+  assert.equal(teaching.temperatureApproximate, 32);
+  assert.match(teaching.temperatureSource.url, /hafnarfjordur\.is/);
 });
