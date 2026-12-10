@@ -1138,9 +1138,10 @@
           "amenities": {
             "sauna": {
               "available": true,
+              "count": 2,
               "source": {
                 "url": "https://www.folkhalsan.fi/boka/konferens-och-moten/konferens-och-moten-i-allaktivitetshuset-i-mariehamn",
-                "checkedAt": "2026-12-07T14:42:13.411Z"
+                "checkedAt": "2026-12-10T21:19:35.344Z"
               }
             },
             "hotTub": {
@@ -1181,7 +1182,8 @@
           "visit": {
             "notes": [
               "Terapibassängen kan förbokas av privatpersoner. Simkurser, baby- och familjesim ordnas separat.",
-              "Receptionen är öppen vardagar 10–14. Bassängbesök gäller bokad tid."
+              "Receptionen är öppen vardagar 10–14. Bassängbesök gäller bokad tid.",
+              "Bassängavdelningen har två bastur. Café Vreten tar emot allmänheten på vardagar. Caféets och receptionens tider gäller inte bassängen."
             ],
             "links": [
               {
@@ -1206,6 +1208,10 @@
             "details": {
               "url": "https://www.google.com/maps/search/Skeppargatan+11+Folkhalsan+Mariehamn",
               "checkedAt": "2026-12-07T14:42:13.411Z"
+            },
+            "visit": {
+              "url": "https://www.folkhalsan.fi/boka/konferens-och-moten/konferens-och-moten-i-allaktivitetshuset-i-mariehamn",
+              "checkedAt": "2026-12-10T21:19:35.344Z"
             }
           },
           "reservationOnly": true,
@@ -1430,9 +1436,10 @@
           "amenities": {
             "sauna": {
               "available": true,
+              "count": 2,
               "source": {
                 "url": "https://www.alandhotels.fi/sv/hotell-adlon/bastu-pool",
-                "checkedAt": "2026-12-07T14:42:13.411Z"
+                "checkedAt": "2026-12-10T21:19:35.371Z"
               }
             },
             "hotTub": {
@@ -1462,7 +1469,8 @@
           "visit": {
             "notes": [
               "Bastu och pool kan förbokas även som ett sällskap på 1–2 personer.",
-              "Dagsbesök bokas i förväg. Hotellets publicerade gästtider gäller boende gäster."
+              "Dagsbesök bokas i förväg. Hotellets publicerade gästtider gäller boende gäster.",
+              "Boendegästers bastu och pool: 08.30–10.30 och 16.00–18.00. Endast pool 14.00–16.00. Dagsbesök får en tid vid bokningen."
             ],
             "links": [
               {
@@ -1483,6 +1491,10 @@
             "details": {
               "url": "https://www.openstreetmap.org/way/165234932",
               "checkedAt": "2026-12-07T14:42:13.411Z"
+            },
+            "visit": {
+              "url": "https://www.alandhotels.fi/sv/hotell-adlon/bastu-pool",
+              "checkedAt": "2026-12-10T21:19:35.371Z"
             }
           },
           "reservationOnly": true,
@@ -1588,7 +1600,8 @@
           "visit": {
             "notes": [
               "Bastu och pool bokas via Ålandhotels. Poolen är bara tillgänglig när hotellet är bemannat.",
-              "Hotellet anger att receptionen är obemannad 29 november 2026–18 mars 2027."
+              "Hotellet anger att receptionen är obemannad 29 november 2026–18 mars 2027.",
+              "När hotellet är bemannat har boendegäster gemensam pooltid 14.00–16.00. Bastu och pool för damer 08.00–09.00 och 16.00–17.00, för herrar 09.00–10.00 och 17.00–18.00."
             ],
             "links": [
               {
@@ -1613,6 +1626,10 @@
             "details": {
               "url": "https://www.coordinatesfinder.com/coordinates/91985-hotel-savoy-mariehamn",
               "checkedAt": "2026-12-07T14:44:23.842Z"
+            },
+            "visit": {
+              "url": "https://www.alandhotels.fi/sv/hotell-savoy/bastu-pool",
+              "checkedAt": "2026-12-10T21:19:35.344Z"
             }
           },
           "reservationOnly": true,

@@ -23,6 +23,8 @@ import { finnishPools } from "./finnish-pool-hours-registry.mjs";
 import { kinnulaR4PoolUrl, isSupersededKinnulaClosure } from "./finnish-pool-hours-r4.mjs";
 import { fetchNordicSource, tryNordicSource } from "./nordic-source-resilience.mjs";
 
+import { parseSavoyClosure, savoyId, savoyPoolUrl, savoyStatusUrl } from "./aland-savoy-status.mjs";
+
 async function sourceHtml(url) {
   const response = await fetchSourceResponse(url, { signal: AbortSignal.timeout(15000), headers: { accept: "text/html" } });
   if (!response.ok) {
@@ -174,6 +176,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       && /^https:\/\/svoemkbh\.kk\.dk\/(?:swimming-facilities\/swimming-centres|svoemmeanlaeg\/svoemmehaller)\/[a-z-]+$/u.test(section.website);
     const odense = snapshot.market === "dk" && facility.municipalityCode === "461"
       && /^https:\/\/odense-idraetspark\.dk\/aabningstider-og-info\/svoemmehallen-(?:bolbro|hoejme|klosterbakken|universitetet)$/u.test(section.website);
+    const savoy = snapshot.market === "ax" && facility.id === savoyId && section.website === savoyPoolUrl;
     const mariehamn = facility.id === "ax-mariebad" && section.website === mariebad;
     const finstrom = facility.id === "ax-alands-idrottscenter" && section.website === godby;
     const norwegian = snapshot.market === "no" ? norwegianPools.find(entry => entry.id === facility.id) : undefined;
@@ -181,9 +184,9 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const danish = snapshot.market === "dk" ? danishPools.find(entry => entry.id === facility.id) : undefined;
     const finnish = snapshot.market === "fi" ? finnishPools.find(entry => entry.id === facility.id) : undefined;
     const shared = reykjavik ? reykjavikHoursUrl : "";
-    if (!shared && !finnishCity && !oulu && !kopavogur && !hafnarfjordur && !bergen && !stavanger && !aarhus && !oslo && !kai && !copenhagen && !odense && !mariehamn && !finstrom && !norwegian && !iceland && !danish && !finnish) continue;
+    if (!shared && !finnishCity && !oulu && !kopavogur && !hafnarfjordur && !bergen && !stavanger && !aarhus && !oslo && !kai && !copenhagen && !odense && !mariehamn && !finstrom && !savoy && !norwegian && !iceland && !danish && !finnish) continue;
     const url = norwegian ? norwegian.url(facility.id) : iceland ? iceland.url : danish ? danish.url : finnish ? finnish.url : kai ? kaiHoursUrl : shared || finnishCity || oulu || kopavogur || hafnarfjordur || aarhus || stavanger || section.website;
-    const supplementaryUrl = kai ? kaiStatusUrl : oulu ? ouluDirectoryUrl(facility.id) : mariehamn ? mariebadExceptions : finstrom ? godbyExceptions : undefined;
+    const supplementaryUrl = savoy ? savoyStatusUrl : kai ? kaiStatusUrl : oulu ? ouluDirectoryUrl(facility.id) : mariehamn ? mariebadExceptions : finstrom ? godbyExceptions : undefined;
     const source = { url, checkedAt };
     if (!canStartSource()) {
       onBudgetReached(facility.id);
@@ -337,6 +340,11 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           Object.assign(section, { hours: parsed.hours, exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
           if (url === kinnulaR4PoolUrl(facility.id) && isSupersededKinnulaClosure(section.closure)) delete section.closure;
         }
+      } else if (savoy) {
+        const [pool, hotel] = await Promise.all([requiredPage(savoyPoolUrl), requiredPage(savoyStatusUrl)]);
+        const status = { url: savoyStatusUrl, checkedAt };
+        const closure = parseSavoyClosure(pool, hotel, status);
+        Object.assign(section, { closure, sources: { ...section.sources, status } });
       } else if (mariehamn) {
         const [regular, holidays] = await Promise.all([requiredPage(mariebad), requiredPage(mariebadExceptions)]);
         const { hours, exceptions, notices } = parseMariebad(regular, holidays, checkedAt);
