@@ -144,7 +144,10 @@ import { lappeenrantaPools } from "./lappeenranta-pool-hours.mjs";
 
 import { leviWaterWorld } from "./levi-water-world-pool-hours.mjs";
 
+import { porvooPool } from "./porvoo-pool-hours.mjs";
+
 export const finnishPools = [
+  porvooPool,
   leviWaterWorld,
   ...lappeenrantaPools,
   santasportPool,
@@ -214,8 +217,8 @@ export const finnishPools = [
 if (new Set(finnishPools.map(entry => entry.id)).size !== finnishPools.length) {
   throw new Error("Finnish registry contains duplicate catalogue ids");
 }
-if (finnishPools.length !== 57) {
-  throw new Error(`Finnish registry changed: expected 57 wired venues, found ${finnishPools.length}`);
+if (finnishPools.length !== 58) {
+  throw new Error(`Finnish registry changed: expected 58 wired venues, found ${finnishPools.length}`);
 }
 for (const entry of finnishPools) {
   if (typeof entry.url !== "string" || !entry.url.startsWith("https://")) {

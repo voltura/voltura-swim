@@ -35399,9 +35399,182 @@
             60.3887465433163,
             25.6728236850553
           ],
-          "hours": [],
+          "hours": [
+            {
+              "label": "Yleisuinti",
+              "kind": "swim",
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/",
+                "checkedAt": "2026-12-10T22:41:07.859Z"
+              },
+              "week": [
+                [
+                  {
+                    "start": 375,
+                    "end": 1240
+                  }
+                ],
+                [
+                  {
+                    "start": 375,
+                    "end": 1240
+                  }
+                ],
+                [
+                  {
+                    "start": 375,
+                    "end": 1240
+                  }
+                ],
+                [
+                  {
+                    "start": 375,
+                    "end": 1240
+                  }
+                ],
+                [
+                  {
+                    "start": 375,
+                    "end": 1240
+                  }
+                ],
+                [
+                  {
+                    "start": 630,
+                    "end": 1060
+                  }
+                ],
+                [
+                  {
+                    "start": 630,
+                    "end": 1060
+                  }
+                ]
+              ],
+              "notes": [
+                "Uimahallivierailu kestää enintään 2 tuntia. Altaista poistutaan 20 minuuttia ennen hallin sulkemista."
+              ]
+            },
+            {
+              "label": "Sisäänpääsyn viimeistä aikaa ei ole vahvistettu",
+              "kind": "entry",
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-31",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "source": {
+                "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/",
+                "checkedAt": "2026-12-10T22:41:07.859Z"
+              },
+              "notes": [
+                "Uimahallin kassa sulkeutuu arkisin klo 20.00 ja viikonloppuisin klo 17.00. Joulukuun 31. päivänä kassa sulkeutuu klo 15.00, tapaninpäivänä ja loppiaisena klo 17.00. Kassa-aika ei vahvista viimeistä pääsyä etukäteen ladatulla lipulla."
+              ]
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 375,
+                  "end": 1240
+                }
+              ]
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 630,
+                  "end": 1060
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 375,
+                  "end": 940
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-04",
+              "to": "2027-01-04",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-04",
+              "to": "2027-01-04",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 630,
+                  "end": 1060
+                }
+              ]
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -35470,8 +35643,8 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://api.lipas.fi/v1/sports-places/505944",
-              "checkedAt": ""
+              "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/",
+              "checkedAt": "2026-12-10T22:41:07.859Z"
             },
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505944",
@@ -35485,7 +35658,7 @@
             "links": [
               {
                 "title": "Aukiolo ja sisäänpääsy",
-                "url": "https://api.lipas.fi/v1/sports-places/505944"
+                "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/"
               },
               {
                 "title": "LIPAS · Jyväskylän yliopisto",
@@ -35494,6 +35667,10 @@
               {
                 "title": "CC BY 4.0",
                 "url": "https://creativecommons.org/licenses/by/4.0/"
+              },
+              {
+                "title": "Porvoon kaupungin poikkeavat aukioloajat",
+                "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/uimahallin-poikkeavat-aukioloajat/"
               }
             ]
           },
