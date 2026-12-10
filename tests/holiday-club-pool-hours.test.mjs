@@ -58,3 +58,15 @@ test("Katinkulta spa hours do not confirm a 25 m swim during pool activities", a
   assert.equal(search(0).length, 1);
   assert.equal(search(25).length, 0);
 });
+
+test("The verified indoor leisure basin reaches the live seed without replacing the retained lap basin", async () => {
+  const reviewedSeed = await getFixture();
+  const prior = structuredClone(reviewedSeed);
+  const old = prior.facilities.find(f => f.id === "fi-katinkullan-kylpyla").sections[0];
+  const lap = old.pools[0];
+  old.pools = [lap];
+  delete old.sources.poolMeasurements;
+  const result = await refreshNordicCatalogue(prior, { reviewedSeed, canStartSource: () => false, report: () => {} });
+  const s = result.facilities.find(f => f.id === "fi-katinkullan-kylpyla").sections[0];
+  assert.deepEqual(s.pools, [lap, { name: "Roomalainen allas", kind: "leisure" }]);
+});
