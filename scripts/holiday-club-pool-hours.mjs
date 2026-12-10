@@ -41,6 +41,7 @@ export function parseHolidayClubPool(html, source, id) {
   const labels = [["Kassan aukiolo", "entry", 60], ["Kylpylän altaat", "swim", 30]];
   const hours = labels.map(([label, kind, offset]) => ({
     label, kind, source, validFrom: from, validTo: to, notes: [],
+    ...(id === "fi-katinkullan-kylpyla" && kind === "swim" ? { poolKind: "leisure" } : {}),
     week: descriptor.ends.map(end => [{ start: descriptor.start, end: end - offset }]),
   }));
   const exceptions = labels.flatMap(([, kind, offset]) => [...dated].sort(([a], [b]) => a.localeCompare(b))

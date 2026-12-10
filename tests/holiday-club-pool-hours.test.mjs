@@ -1,9 +1,18 @@
 import test from "node:test";
+import { registerHooks } from "node:module";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { holidayClubPools } from "../scripts/holiday-club-pool-hours.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { plannedSwimWindows } from "../src/availability.ts";
+
+registerHooks({
+  resolve(specifier, context, next) {
+    if (context.parentURL?.includes("/src/") && /^\.\/[a-z0-9-]+$/u.test(specifier)) return next(specifier + ".ts", context);
+    return next(specifier, context);
+  },
+});
+const { findFacilities, initialFilters } = await import("../src/directory.ts");
 
 const common = "<p>Lipunmyynti sulkeutuu tuntia aiemmin ja altaat suljetaan 30 minuuttia ennen kylpylän ilmoitettua sulkeutumisaikaa.</p>";
 const fixtures = [
@@ -38,4 +47,14 @@ test("Holiday Club retains last-good timestamps when a source cutoff changes", a
   const result = await refresh(prior, changed, new Date("2026-12-11T21:32:30Z"));
   assert.deepEqual(result.facilities[0].sections[0], prior.facilities[0].sections[0]);
   assert.notEqual(result.facilities[1].sections[0].sources.hours.checkedAt, prior.facilities[1].sections[0].sources.hours.checkedAt);
+});
+
+test("Katinkulta spa hours do not confirm a 25 m swim during pool activities", async () => {
+  const snapshot = await refresh(await getFixture(), fixtures);
+  const venue = snapshot.facilities.find(f => f.id === "fi-katinkullan-kylpyla");
+  const search = length => findFacilities([venue], {
+    ...initialFilters(), length, plan: { date: "2026-12-25", minute: 845, duration: 30 },
+  }, "name", undefined, now, true);
+  assert.equal(search(0).length, 1);
+  assert.equal(search(25).length, 0);
 });

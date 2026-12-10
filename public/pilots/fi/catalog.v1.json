@@ -12372,7 +12372,8 @@
                     "end": 1170
                   }
                 ]
-              ]
+              ],
+              "poolKind": "leisure"
             }
           ],
           "holidays": [],
@@ -12841,6 +12842,10 @@
                 "url": "https://api.lipas.fi/v1/sports-places/505746",
                 "checkedAt": "2026-12-07T17:43:22.149Z"
               }
+            },
+            {
+              "name": "Roomalainen allas",
+              "kind": "leisure"
             }
           ],
           "amenities": {
@@ -12880,7 +12885,8 @@
           "visit": {
             "notes": [
               "Jouluaaton 2026 aukioloajat poikkeavat toisistaan kylpylän sivulla ja jouluohjelmassa. Tarkista sisäänpääsy ennen lähtöä.",
-              "Ulkoallas, lastenallas, paljut, lampi ja savusaunat on ilmoitettu suljetuiksi toistaiseksi. Sisäaltaat ovat käytössä."
+              "Ulkoallas, lastenallas, paljut, lampi ja savusaunat on ilmoitettu suljetuiksi toistaiseksi. Sisäaltaat ovat käytössä.",
+              "Kuntouintialtaan ratavuorot voivat poiketa kylpylän yleisistä aukioloajoista."
             ],
             "links": [
               {
