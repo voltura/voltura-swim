@@ -57,11 +57,13 @@ test("Frederiksberg Badene update all four exact sections with two shared reques
     assert.equal(section.sources.hoursSupplement.url, frederiksbergHolidayUrl);
   }
   assert.deepEqual(window(pool, 0, "2026-12-24"), [{ start: 540, end: 840 }]);
-  assert.deepEqual(window(pool, 1, "2026-12-24"), [{ start: 600, end: 840 }]);
-  assert.deepEqual(window(pool, 2, "2026-12-24"), [{ start: 540, end: 795 }]);
-  assert.deepEqual(window(pool, 2, "2026-12-27"), [{ start: 480, end: 1035 }]);
-  assert.deepEqual(window(pool, 1, "2026-12-29"), [{ start: 540, end: 960 }]);
-  assert.deepEqual(window(pool, 2, "2026-12-29"), [{ start: 375, end: 1185 }]);
+  assert.deepEqual(window(pool, 1, "2026-12-24"), [{ start: 540, end: 795 }]);
+  assert.deepEqual(window(pool, 1, "2026-12-27"), [{ start: 480, end: 1035 }]);
+  assert.deepEqual(window(pool, 1, "2026-12-29"), [{ start: 375, end: 1185 }]);
+  assert.deepEqual(pool.hours.map(h => h.kind), ["swim", "entry"]);
+  assert.equal(pool.hours[0].poolName, "Motionsbassin");
+  assert.equal(pool.hours[0].poolLength, 25);
+  assert.match(pool.hours[0].notes.join(" "), /24\. december 10:00–14:00/u);
   assert.deepEqual(window(pool, 0, "2026-12-31"), []);
   assert.equal(window(spa, 0, "2026-12-31"), null);
   assert.deepEqual(spa.exceptions.find(d => d.from === "2026-12-31").intervals.map(({ start, end }) => [start, end]), [[600, 830]]);
@@ -70,12 +72,14 @@ test("Frederiksberg Badene update all four exact sections with two shared reques
   assert.deepEqual(window(spa, 0, "2027-01-01"), []);
   for (const day of ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01"]) assert.deepEqual(window(flin, 0, day), []);
   assert.deepEqual(window(flin, 0, "2026-12-28"), [{ start: 480, end: 1080 }]);
-  assert.deepEqual(window(flin, 1, "2026-12-28"), [{ start: 510, end: 990 }]);
-  assert.deepEqual(window(flin, 1, "2026-12-29"), [{ start: 510, end: 1050 }]);
+  assert.equal(flin.hours[0].poolName, "25 m bassin");
+  assert.equal(flin.hours[0].poolLength, 25);
+  assert.equal(flin.hours.length, 1);
+  assert.match(flin.hours[0].notes.join(" "), /28\. december 08:30–16:30/u);
   assert.equal(flin.hours.some(group => group.kind === "entry"), false);
   assert.equal(window(flinSpa, 0, "2026-12-28"), null);
-  assert.match(flin.hours[1].notes[0], /21\. december-4\. januar/u);
-  assert.match(flin.hours[0].notes[0], /15 %-onlinebillet til 25 m gælder kun i Flintholm/u);
+  assert.match(flin.hours[0].notes.join(" "), /21\. december-4\. januar/u);
+  assert.match(flin.hours[0].notes.join(" "), /15 %-onlinebillet til 25 m gælder kun i Flintholm/u);
 });
 
 test("Frederiksberg Badene keeps last-good data after required page failure and isolates changed venue scope", async () => {

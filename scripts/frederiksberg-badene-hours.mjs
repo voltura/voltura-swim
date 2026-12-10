@@ -22,12 +22,16 @@ const descriptors = [
   {
     id: "dk-frederiksberg-svoemmehal", name: "Frederiksberg Svømmehal", short: "Frederiksberg", slug: "frederiksberg-svoemmehal",
     spaSite: root + "/wellness-og-saunagus-2",
-    familyTitle: "Familiehallen", familyLabel: "Familiehal",
+    familyTitle: "Familiehallen", lapPool: "Motionsbassin",
+    familyNotes: [
+      "Familiehallen: normalt hverdage 15:00–17:00, weekend og helligdage 09:00–16:00.",
+      "Familiehallen i julen 2026: 24. december 10:00–14:00 (seneste indgang 13:15), 27.–30. december 09:00–16:00. Lukket 25.–26. og 31. december samt 1. januar.",
+    ],
     rows: [
       ["kl. 6.15-20.30 - seneste indgang kl. 19.45", "kl. 8.00-18.00 - seneste indgang kl. 17.15"],
       ["15.00-17.00", "9.00-16.00"], ["kl. 9.00-22.05", "kl. 9.00-22.05"],
     ],
-    ordinary: [["6.15", "20.30", "8", "18"], ["15", "17", "9", "16"], ["6.15", "19.45", "8", "17.15"]],
+    ordinary: [["6.15", "20.30", "8", "18"], ["6.15", "19.45", "8", "17.15"]],
     holiday: [
       ["24. december:", ["25 meter-hal: 9-14", "Familiehal: 10-14", "Kurbad: 10-13.50", "Omklædninger 8.45-14.20", "Seneste indgang kl. 13.15"]],
       ["25.-26. december: lukket"],
@@ -41,9 +45,14 @@ const descriptors = [
   },
   {
     id: "dk-flintholm-svoemmehal", name: "Flintholm Svømmehal", short: "Flintholm", slug: "flintholm-svoemmehal", spaSite: frederiksbergHoursUrl,
-    familyTitle: "Familieområde", familyLabel: "Familieområde",
+    familyTitle: "Familieområde", lapPool: "25 m bassin",
+    familyNotes: [
+      "Familieområdet: normalt hverdage 08:00–19:00, weekend og helligdage 08:30–17:30.",
+      "Familieområdet i julen 2026: 27., 29. og 30. december 08:30–17:30; 28. december 08:30–16:30. Lukket 24.–26. og 31. december samt 1. januar.",
+      familyRule,
+    ],
     rows: [["kl. 6.15-21.00", "kl. 8.00-18.00"], ["kl. 8.00-19.00", "kl. 8.30-17.30"], ["kl. 13.00-20.50", "kl. 9.00-20.50"]],
-    ordinary: [["6.15", "21", "8", "18"], ["8", "19", "8.30", "17.30"]],
+    ordinary: [["6.15", "21", "8", "18"]],
     holiday: [
       ["24.-26. december: lukket"], ["27.-30. december:", ["25 meter-bassin: 8-18",
         "Familieområde: 8.30-17.30 (28/12 dog kun til 16.30)", "Omklædning: 7.45-21.30", "Kurbad: 9-20.50"]],
@@ -55,7 +64,8 @@ const descriptors = [
 export function frederiksbergVenue(facility) {
   const descriptor = descriptors.find(x => x.id === facility.id);
   if (!descriptor || facility.sections.length !== 2) return undefined;
-  const publicSection = facility.sections.find(s => s.id === descriptor.id && s.name === descriptor.name && s.website === root + "/" + descriptor.slug);
+  const publicSection = facility.sections.find(s => s.id === descriptor.id && s.name === descriptor.name && s.website === root + "/" + descriptor.slug &&
+    s.pools.some(p => p.name === descriptor.lapPool && p.length === 25 && p.kind === "lap"));
   const spaSection = facility.sections.find(s => s.id === descriptor.id + "-kurbad" && s.name === descriptor.short + " Kurbad" && s.website === descriptor.spaSite);
   return publicSection && spaSection ? { descriptor, publicSection, spaSection } : undefined;
 }
@@ -101,10 +111,14 @@ function verifyPages(normal, holiday, descriptor, source) {
 export function parseFrederiksbergBadene(normal, holiday, source, venue) {
   const { descriptor, publicSection, spaSection } = venue;
   verifyPages(normal, holiday, descriptor, source);
-  const styles = [["swim", "25 m bassin"], ["swim", descriptor.familyLabel], ["entry", "Sidste indgang"]];
+  const styles = [["swim", "25 m bassin"], ["entry", "Sidste indgang"]];
+  // Family zones publish operation, not a lane or a guaranteed admission
+  // window. In particular the 60-minute Flintholm cap cannot be represented
+  // as a planner duration, so keep these visitor facts as visible notes.
   const swimHours = descriptor.ordinary.map(([a, b, c, d], i) => ({ kind: styles[i][0], label: styles[i][1], source,
     validFrom: from, validTo: frederiksbergThrough, week: [a, a, a, a, a, c, c].map((start, day) => [slot(start, day < 5 ? b : d)]),
-    notes: i === 1 && descriptor.short === "Flintholm" ? [familyRule] : [] }));
+    ...(!i && { poolLength: 25, poolName: descriptor.lapPool }),
+    notes: i === 0 ? [...descriptor.familyNotes] : [] }));
   const ordinarySpa = descriptor.short === "Flintholm" ? "Hverdage 13:00–20:50, weekend og helligdage 09:00–20:50." : "Alle dage 09:00–22:05.";
   const holidaySpa = descriptor.short === "Flintholm"
     ? "Kurbadets juleåbningstider: 27.–30. december 2026 kl. 09:00–20:50; lukket 24.–26. og 31. december samt 1. januar."
@@ -117,17 +131,16 @@ export function parseFrederiksbergBadene(normal, holiday, source, venue) {
   const spa = (f, t, a, b) => add(spaExceptions, f, t,
     [{ ...slot(a, b), restricted: true, note: ticketNote }], { kind: "swim", unconfirmed: true });
   if (descriptor.short === "Frederiksberg") {
-    pool("2026-12-24", "2026-12-24", [["9", "14"], ["10", "14"], ["9", "13.15"]]);
-    pool("2026-12-27", "2026-12-27", [["8", "18"], ["9", "16"], ["8", "17.15"]]);
-    pool("2026-12-28", "2026-12-30", [["6.15", "20.30"], ["9", "16"], ["6.15", "19.45"]]);
+    pool("2026-12-24", "2026-12-24", [["9", "14"], ["9", "13.15"]]);
+    pool("2026-12-27", "2026-12-27", [["8", "18"], ["8", "17.15"]]);
+    pool("2026-12-28", "2026-12-30", [["6.15", "20.30"], ["6.15", "19.45"]]);
     add(publicExceptions, "2026-12-31", "2026-12-31", []);
     spa("2026-12-24", "2026-12-24", "10", "13.50");
     spa("2026-12-27", "2026-12-30", "9", "22.05");
     spa("2026-12-31", "2026-12-31", "10", "13.50");
     for (const target of [publicExceptions, spaExceptions]) add(target, "2026-12-25", "2026-12-26", []);
   } else {
-    pool("2026-12-27", "2026-12-30", [["8", "18"], ["8.30", "17.30"]]);
-    add(publicExceptions, "2026-12-28", "2026-12-28", [slot("8.30", "16.30")], { kind: "swim", label: descriptor.familyLabel });
+    pool("2026-12-27", "2026-12-30", [["8", "18"]]);
     spa("2026-12-27", "2026-12-30", "9", "20.50");
     for (const target of [publicExceptions, spaExceptions]) {
       add(target, "2026-12-24", "2026-12-26", []);
