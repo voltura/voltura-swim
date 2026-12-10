@@ -85,7 +85,10 @@ import { lalandiaPools } from "./lalandia-holiday-hours.mjs";
 
 import { egtvedId, egtvedUrl, fetchEgtvedPosters, parseEgtvedPool } from "./egtved-pool-hours.mjs";
 
+import { thyregodId, thyregodUrl, parseThyregodHours } from "./thyregod-pool-hours.mjs";
+
 export const danishPools = [
+  { id: thyregodId, url: thyregodUrl, parse: parseThyregodHours },
   { id: egtvedId, url: egtvedUrl, parse: parseEgtvedPool, extra: fetchEgtvedPosters },
   ...lalandiaPools,
   ...copenhagenOutdoorPools,
