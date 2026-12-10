@@ -637,6 +637,32 @@ test("facility photos expand, support touch swipes, and restore the current phot
   await viewer.getByRole("link", { name: "Öppna original" }).waitFor();
 });
 
+test("licensed archive photo keeps credits visible in fullscreen without changing an ordinary photo", async t => {
+  const page = await openPage(t, { locale: "en-US", viewport: { width: 390, height: 620 } });
+  const license = "https://creativecommons.org/licenses/by-sa/3.0/";
+  await serveSearchFixture(page, section => {
+    section.photos = [
+      { url: "https://example.com/archive.jpg", source: "https://example.com/archive-record", caption: "Historic pool view (2006)",
+        publisher: "Archive Photographer", license: { name: "CC BY-SA 3.0", url: license }, cover: false },
+      { url: "https://example.com/current.jpg", source: "https://example.com/current", caption: "Current pool view", cover: true },
+    ];
+  });
+  await openDirectory(page);
+  await page.locator(`[data-facility="${poolId}"] a[data-nav="detail"]`).first().click();
+  await page.locator('[data-tab="photos"]').click();
+  await page.locator('.photo-grid a[rel~="license"]').waitFor();
+  await page.locator('[data-photo="0"]').click();
+  const viewer = page.locator("#dialog");
+  await viewer.locator('[data-action="photo-fullscreen"]').click();
+  assert.ok(await viewer.getByText("Historic pool view (2006)").isVisible());
+  assert.equal(await viewer.getByRole("link", { name: /Archive Photographer/u }).getAttribute("href"), "https://example.com/archive-record");
+  assert.equal(await viewer.getByRole("link", { name: "CC BY-SA 3.0" }).getAttribute("href"), license);
+  await viewer.locator('[data-action="photo-next"]').click();
+  assert.equal(await viewer.locator(".photo-links").isVisible(), false);
+  await viewer.locator('[data-action="photo-prev"]').click();
+  assert.ok(await viewer.getByRole("link", { name: "CC BY-SA 3.0" }).isVisible());
+});
+
 test("switching to Map reveals the whole map across the app", async t => {
   const page = await openPage(t, { locale: "sv-SE", viewport: { width: 390, height: 620 }, reducedMotion: "reduce" });
   const directoryToggle = 'button[data-view="map"]';
