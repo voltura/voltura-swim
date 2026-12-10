@@ -8,6 +8,8 @@ import { mariebad, mariebadExceptions, parseMariebad } from "./mariebad.mjs";
 import { parseOsloPool } from "./oslo-pool.mjs";
 import { kaiHoursUrl, kaiPoolId, kaiStatusUrl, parseCopenhagenPool, parseKaiPool } from "./copenhagen-pool.mjs";
 import { parseOdensePool } from "./odense-pool.mjs";
+import { frederiksbergHoursUrl, frederiksbergHolidayUrl, frederiksbergThrough, frederiksbergVenue,
+  parseFrederiksbergBadene } from "./frederiksberg-badene-hours.mjs";
 import { aarhusHoursUrl, bergenHoursUrl, isBergenPool, parseAarhusPool, parseBergenPool,
   parseStavangerPool, stavangerHoursUrl } from "./nordic-public-hours.mjs";
 import { finnishCityPoolUrl, hafnarfjordurPoolUrl, isReykjavikPool, kopavogurHoursUrl, ouluDirectoryUrl, ouluPoolUrl,
@@ -183,6 +185,9 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   // not in the registry, so no venue is refreshed twice.
   const finnishFailures = new Map();
   let bergenPage;
+  let frederiksbergPages;
+  const frederiksbergInScope = snapshot.market === "dk" &&
+    new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen" }).format(now) <= frederiksbergThrough;
   const sharedPages = new Map();
   const sharedDownload = url => {
     if (!sharedPages.has(url)) sharedPages.set(url, requiredPage(url));
@@ -207,6 +212,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const bergen = snapshot.market === "no" && isBergenPool(facility.id) && section.website === bergenHoursUrl;
     const stavanger = snapshot.market === "no" && stavangerHoursUrl(facility.id);
     const aarhus = snapshot.market === "dk" && aarhusHoursUrl(facility.id);
+    const frederiksberg = frederiksbergInScope && frederiksbergVenue(facility);
     const oslo = snapshot.market === "no" && /^https:\/\/www\.oslo\.kommune\.no\/natur-kultur-og-fritid\/svommehaller-i-oslo\/[a-z0-9-]+\/$/u.test(section.website);
     const kai = snapshot.market === "dk" && facility.id === kaiPoolId;
     const copenhagen = snapshot.market === "dk" && copenhagenPools.has(facility.id)
@@ -224,8 +230,8 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const danish = snapshot.market === "dk" ? danishPools.find(entry => entry.id === facility.id) : undefined;
     const finnish = snapshot.market === "fi" ? finnishPools.find(entry => entry.id === facility.id) : undefined;
     const shared = reykjavik ? reykjavikHoursUrl : "";
-    if (!shared && !finnishCity && !oulu && !kopavogur && !hafnarfjordur && !bergen && !stavanger && !aarhus && !oslo && !kai && !copenhagen && !odense && !mariehamn && !finstrom && !savoy && !norwegian && !drammen && !officialClosure && !iceland && !danish && !finnish) continue;
-    const url = drammen ? drammen.url : officialClosure ? officialClosure.url : norwegian ? norwegian.url(facility.id) : iceland ? iceland.url : danish ? danish.url : finnish ? finnish.url : kai ? kaiHoursUrl : shared || finnishCity || oulu || kopavogur || hafnarfjordur || aarhus || stavanger || section.website;
+    if (!shared && !finnishCity && !oulu && !kopavogur && !hafnarfjordur && !bergen && !stavanger && !aarhus && !oslo && !kai && !copenhagen && !odense && !mariehamn && !finstrom && !savoy && !norwegian && !drammen && !officialClosure && !iceland && !danish && !finnish && !frederiksberg) continue;
+    const url = drammen ? drammen.url : officialClosure ? officialClosure.url : norwegian ? norwegian.url(facility.id) : iceland ? iceland.url : danish ? danish.url : finnish ? finnish.url : kai ? kaiHoursUrl : frederiksberg ? frederiksbergHoursUrl : shared || finnishCity || oulu || kopavogur || hafnarfjordur || aarhus || stavanger || section.website;
     const supplementaryUrl = savoy ? savoyStatusUrl : kai ? kaiStatusUrl : oulu ? ouluDirectoryUrl(facility.id) : mariehamn ? mariebadExceptions : finstrom ? godbyExceptions : undefined;
     const source = { url, checkedAt };
     if (!canStartSource()) {
@@ -248,7 +254,17 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       }
     }
     try {
-      if (officialClosure) {
+      if (frederiksberg) {
+        const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
+          // Both audited section pairs share one official edition, fetched once per run.
+          const [normal, holiday] = await (frederiksbergPages ??= Promise.all(
+            [frederiksbergHoursUrl, frederiksbergHolidayUrl].map(page => fetchNordicSource(page, { fetchImpl }))));
+          return parseFrederiksbergBadene(normal, holiday, source, frederiksberg);
+        }, danishFailures, report);
+        if (parsed === undefined) continue;
+        for (const [pool, hours, exceptions] of parsed) Object.assign(pool, { hours, exceptions,
+          sources: { ...pool.sources, hours: source, hoursSupplement: { url: frederiksbergHolidayUrl, checkedAt } } });
+      } else if (officialClosure) {
         const { closure, status } = await fetchIcelandOfficialClosure(officialClosure, checkedAt, fetchImpl);
         if (section.sources?.status?.url === status.url && !newerSource(status, section.sources.status)) continue;
         Object.assign(section, { closure, sources: { ...section.sources, status } });
