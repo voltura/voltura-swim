@@ -19,6 +19,7 @@ import { drammenPools, fetchDrammenProgramme } from "./norwegian-drammen-hours.m
 import { norwegianPools } from "./norwegian-municipal-pool-hours.mjs";
 import { isBrowserFallbackError, norwegianBrowserSource } from "./norwegian-browser-source.mjs";
 import { fetchIcelandOfficialClosure, icelandOfficialClosures } from "./iceland-official-closure-status.mjs";
+import { fetchLaugardalslaugAmenityNotice, laugardalslaugId, replaceLaugardalslaugAmenityNotice } from "./reykjavik-amenity-notice.mjs";
 import { icelandPools } from "./iceland-pool-hours-registry.mjs";
 import { danishPools } from "./danish-pool-hours-registry.mjs";
 import { finnishPools } from "./finnish-pool-hours-registry.mjs";
@@ -225,6 +226,20 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       onBudgetReached(facility.id);
       report(`Nordic ${snapshot.market}: source refresh budget reached; preserving unprocessed venues`);
       break;
+    }
+    if (reykjavik && facility.id === laugardalslaugId) {
+      try {
+        const notice = await fetchLaugardalslaugAmenityNotice(checkedAt, fetchImpl);
+        const notices = replaceLaugardalslaugAmenityNotice(section.notices, notice);
+        if (notices !== section.notices) {
+          section.notices = notices;
+          validateMarketCatalogue(snapshot.market, { ...candidate, cardThumbnails: undefined, facilities: [facility] });
+          candidate.facilities[index] = structuredClone(facility);
+          candidate.generatedAt = checkedAt;
+        }
+      } catch (error) {
+        report(`${facility.name} · visitor notice · ${sourceDiagnostic(error.message)}`);
+      }
     }
     try {
       if (officialClosure) {

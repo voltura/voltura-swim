@@ -438,8 +438,8 @@
               "checkedAt": "2026-12-10T21:26:00.000Z"
             },
             "visit": {
-              "url": "https://reykjavik.is/arbaejarlaug",
-              "checkedAt": "2026-12-10T21:26:00.000Z"
+              "url": "https://reykjavik.is/adgengi-i-sundlaugum",
+              "checkedAt": "2026-12-10T23:12:00.000Z"
             },
             "poolMeasurements": {
               "url": "https://reykjavik.is/arbaejarlaug",
@@ -449,7 +449,10 @@
           "visit": {
             "notes": [
               "Skólasund og æfingar frá lok ágúst fram í júní — hluti lauga upptekinn.",
-              "Eimbað (steam) and infrared sauna on site; hot tubs include a massage tub and a cold tub."
+              "Eimbað (steam) and infrared sauna on site; hot tubs include a massage tub and a cold tub.",
+              "Þrepalaus aðkoma og sjálfvirkur hurðaopnari. Sérklefi með baðbekk er við innilaugina; sturtustólar eru í öllum klefum.",
+              "Lyfta er við innilaugina og þaðan er aðgengi að útilauginni. Færanleg lyfta er fyrir heitu pottana.",
+              "Djúpið: 25 m og 29 °C. Innilaugin Áslaug: 10 m og 33 °C. Vaðlaugin Skeifan: 32 °C. Þetta eru upplýsingar um aðstöðu, ekki staðfestir sundtímar."
             ],
             "links": [
               {
@@ -467,6 +470,14 @@
               {
                 "url": "https://reykjavik.is/en/news/2026/holiday-hours-swimming-pools-museums-libraries-geothermal-beach-and-family-park-and-zoo",
                 "title": "Jóla- og áramótaopnun"
+              },
+              {
+                "title": "Aðgengi og sérklefar",
+                "url": "https://reykjavik.is/adgengi-i-sundlaugum"
+              },
+              {
+                "title": "Heiti og mál lauga",
+                "url": "https://www.reykjavik.is/arbaejarlaug/um-arbaejarlaug"
               }
             ]
           },
@@ -7413,14 +7424,15 @@
               "checkedAt": "2026-12-07T18:34:10.479Z"
             },
             "visit": {
-              "url": "https://reykjavik.is/laugardalslaug",
-              "checkedAt": "2026-12-10T21:26:00.000Z"
+              "url": "https://reykjavik.is/adgengi-i-sundlaugum",
+              "checkedAt": "2026-12-10T23:12:00.000Z"
             }
           },
           "visit": {
             "notes": [
               "Skólasund og æfingar frá lok ágúst fram í júní — hluti lauga upptekinn.",
-              "Eimbað (steam) on site; hot tubs include a massage tub, a cold tub and a sea tub (sjópottur)."
+              "Eimbað (steam) on site; hot tubs include a massage tub, a cold tub and a sea tub (sjópottur).",
+              "Aðgengisyfirlit borgarinnar tilgreinir færanlega lyftu við útilaugina og lyftu við sjópottinn; aðrir pottar henta ekki öllum. Athugaðu núverandi aðgengi og framboð sérklefa í afgreiðslu fyrir heimsókn."
             ],
             "links": [
               {
@@ -7438,6 +7450,14 @@
               {
                 "url": "https://reykjavik.is/en/news/2026/holiday-hours-swimming-pools-museums-libraries-geothermal-beach-and-family-park-and-zoo",
                 "title": "Jóla- og áramótaopnun"
+              },
+              {
+                "title": "Aðgengi og sérklefar",
+                "url": "https://reykjavik.is/adgengi-i-sundlaugum"
+              },
+              {
+                "title": "Tilkynning borgarinnar 2. júlí 2026",
+                "url": "https://www.reykjavik.is/frettir/2026/tilkynning-vegna-lokana-i-laugardalslaug"
               }
             ]
           },
@@ -12864,8 +12884,8 @@
               "checkedAt": "2026-12-07T18:34:10.479Z"
             },
             "visit": {
-              "url": "https://reykjavik.is/sundholl-reykjavikur",
-              "checkedAt": "2026-12-10T21:26:00.000Z"
+              "url": "https://reykjavik.is/adgengi-i-sundlaugum",
+              "checkedAt": "2026-12-10T23:12:00.000Z"
             }
           },
           "contact": {
@@ -12879,7 +12899,9 @@
               "Innilaug lokuð vegna skólasunds: mánudaga kl. 8:20–14:00, þriðjudaga–föstudaga kl. 08:20–15:00.",
               "Diving board (stökkbretti) winter hours published on the official page: Mon–Fri 15:00–15:45 plus evenings, Sat 12:00–21:00, Sun 11:00–21:00; hours may change without notice.",
               "Virtual water aerobics (sýndarvatnsleikfimi) with a schedule linked from the official page.",
-              "Women's changing room reopened 13 Nov 2026 and guest cap lifted — back to regular hours; men's changing room still the old downstairs one, reopening targeted early 2027 (city news, checked 2026-12-08)."
+              "Women's changing room reopened 13 Nov 2026 and guest cap lifted — back to regular hours; men's changing room still the old downstairs one, reopening targeted early 2027 (city news, checked 2026-12-08).",
+              "Tveir sérklefar eru við kvennaklefann. Lyftur eru í afgreiðslu og milli inni- og útisvæðis.",
+              "Lyfta er við útilaugina og færanleg lyfta við nuddpottinn úti. Að gömlu heitu pottunum liggja aðeins tröppur. Eimbaðið á nýja svæðinu er aðgengilegt; sánaklefinn er þröngur."
             ],
             "links": [
               {
@@ -12893,6 +12915,10 @@
               {
                 "url": "https://reykjavik.is/en/news/2026/holiday-hours-swimming-pools-museums-libraries-geothermal-beach-and-family-park-and-zoo",
                 "title": "Jóla- og áramótaopnun"
+              },
+              {
+                "title": "Aðgengi og sérklefar",
+                "url": "https://reykjavik.is/adgengi-i-sundlaugum"
               }
             ]
           },
