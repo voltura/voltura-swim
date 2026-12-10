@@ -42877,17 +42877,28 @@
               "available": true,
               "source": {
                 "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/tampereen-kehraamo/kylpyla-ja-hoidot/",
-                "checkedAt": "2026-12-07T17:43:22.149Z"
+                "checkedAt": "2026-12-10T22:25:05.374Z"
               }
             },
             "hotTub": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://loma.holidayclubresorts.com/destinations/79261/services/79889/details",
+                "checkedAt": "2026-12-10T22:25:05.374Z"
+              }
             },
             "gym": {
               "available": null
             },
             "classes": {
               "available": null
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/tampereen-kehraamo/hyva-tietaa/",
+                "checkedAt": "2026-12-10T22:25:05.374Z"
+              }
             }
           },
           "schedules": [],
@@ -42900,14 +42911,30 @@
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/508104",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "visit": {
+              "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/tampereen-kehraamo/kylpyla-ja-hoidot/",
+              "checkedAt": "2026-12-10T22:25:05.374Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Kylpylän tavalliset aukioloajat (tarkistettu 11.12.2026): Ma–to 14–21, pe 12–21, la 10–21, su 10–19. Päiväkäynti ei edellytä majoitusta; lipun voi ostaa ennakkoon. Poikkeuspäivien aukioloja, viimeistä sisäänpääsyä ja altaiden sulkemisaikaa ei ole vahvistettu.",
+              "Pääaltaaseen pääsee luiskaa pitkin ilman allashissiä. Altaiden ympärillä on käsijohteita.",
+              "Kylpylässä on suomalainen sauna, höyrysauna ja kolme poreallasta."
+            ],
             "links": [
               {
                 "title": "Aukiolo ja sisäänpääsy",
                 "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/tampereen-kehraamo/kylpyla-ja-hoidot/"
+              },
+              {
+                "title": "Esteettömyys",
+                "url": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/tampereen-kehraamo/hyva-tietaa/"
+              },
+              {
+                "title": "Kylpyläliput ja käyntitiedot",
+                "url": "https://loma.holidayclubresorts.com/destinations/79261/services/79889/details"
               },
               {
                 "title": "LIPAS · Jyväskylän yliopisto",
