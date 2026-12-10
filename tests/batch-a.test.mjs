@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
 import test from "node:test";
-import { parseRegistered } from "../scripts/registered.mjs";
+import { importRegistered, parseRegistered } from "../scripts/registered.mjs";
 
 registerHooks({
   resolve(specifier, context, next) {
@@ -81,33 +81,99 @@ test("Strömsund uses one Allmänbad label across both terms", () => {
   ]);
 });
 
-test("Gullmarsborg keeps last-good ordinary hours alongside the Christmas prose", () => {
-  const previous = catalogue.facilities.find(facility => facility.id === "gullmarsborgs-simhall").sections[0];
-  const christmas = `<main><h2>Avvikande öppettider JULLOVET 19/12 - 10/1</h2>
-    <p><strong>Gullmarsborg jullovet 2026/2027</strong></p>
-    <p><strong>Simhall, gym, omklädningsrum och bastu</strong></p>
-    <p><strong>Hinderbanan är i bassängen 21/12 – 10/1</strong></p>
-    <p><strong>Lörd 19/12 &amp; sönd 20/12</strong></p>
-    <p><strong>Kassa/insläpp 11.00-14.30</strong></p>
-    <p>11.00-15.00 Lek (två motionsbanor finns tillgängliga)</p>
-    <p>11.00-15.00 Gymmet</p><p>11.00-15.30 Bastu och omklädningsrum</p>
-    <p><strong>Månd 21/12 &amp; tisd 22/12</strong></p>
-    <p><strong>Kassa/insläpp 06.30-20.00</strong></p>
-    <p>06.30-11.00 Motionssim (ingen lek och de små bassängerna är stängda)</p>
-    <p>11.00-20.30 Lek (inga motionsbanor finns tillgängliga)</p>
-    <p>06.30-20.30 Gymmet</p><p>06.30-21.00 Bastu och omklädningsrum</p>
-    <p><strong>Torsd 24/12 Julafton</strong></p>
-    <p><strong>Kassa/insläpp 09.00-14.30</strong></p>
-    <p>09.00-15.00 Lek</p><p>09.00-15.00 Gymmet</p></main>`;
-  const section = parse("gullmarsborgs-simhall", christmas, undefined, previous);
-  assert.equal(opens(section), "opens");
-  const simhall = section.hours.find(group => group.label === "Simhall");
-  const motion = section.hours.find(group => group.label === "Motionssim");
-  assert.deepEqual(hoursFor(section, simhall, "2026-12-10"), [{ start: 660, end: 1230 }]);
-  assert.deepEqual(hoursFor(section, simhall, "2026-12-21"), [{ start: 660, end: 1230 }]);
-  assert.deepEqual(hoursFor(section, motion, "2026-12-21"), [{ start: 390, end: 660 }]);
-  assert.deepEqual(hoursFor(section, simhall, "2026-12-24"), [{ start: 540, end: 900 }]);
-  assert.deepEqual(section.notices.map(notice => notice.text), ["Hinderbanan är i bassängen 21/12 – 10/1"]);
+function gullmarsborgFixture({ regular = true } = {}) {
+  const ordinary = [
+    ["Måndag", "Morgonsim|06.30-08.30"], ["Tisdag", "Morgonsim|06.30-08.30"], ["Onsdag", "Kvällssim|18.00-20.30"],
+    ["Torsdag", "Morgonsim|06.30-08.30"], ["Fredag", "Morgonsim|06.30-08.30"], ["Lördag", ""], ["Söndag", ""],
+  ];
+  const weekdayTables = ordinary.slice(0, 5).map(([label, motion]) => {
+    const [activity, time] = motion.split("|");
+    return `<div class="sv-vertical"><div class="sv-text-portlet"><h3>${label}</h3></div><div class="sv-text-portlet"><table>
+      <tr><td>Obs! Se avvikande öppettider</td><td><br></td></tr><tr><td>Kassa</td><td>06.30-20.00</td></tr>
+      <tr><td>${activity}</td><td>${time}</td></tr><tr><td>Simhall</td><td>11.00-20.30</td></tr>
+      <tr><td>Gym</td><td>06.30-20.30</td></tr></table></div></div>`;
+  }).join("");
+  const weekend = ["Lördagar", "Söndagar"].map(label => `<div class="sv-text-portlet"><table>
+    <tr><th><p>${label}</p><p>Obs! Se avvikande öppettider</p></th><th><br></th></tr>
+    <tr><td>Kassa</td><td>11.00-14.30</td></tr><tr><td>Simhall &amp; gym</td><td>11.00-15.00</td></tr></table></div>`).join("");
+  const from = Date.parse("2026-12-19");
+  const days = ["Sönd", "Månd", "Tisd", "Onsd", "Torsd", "Fred", "Lörd"];
+  const itinerary = Array.from({ length: 23 }, (_, offset) => {
+    const date = new Date(from + offset * 86_400_000);
+    const open = offset === 5 || offset === 12 ? "09.00" : "11.00";
+    return `<p>${days[date.getUTCDay()]} ${date.getUTCDate()}/${date.getUTCMonth() + 1}</p>
+      <p>Kassa/insläpp ${open}-14.30</p><p>${open}-15.00 Lek (inga motionsbanor finns tillgängliga)</p>
+      <p>${open}-15.00 Gymmet</p>
+      ${offset === 2 ? "<p>06.30-11.00 Motionssim (ingen lek)</p>" : ""}`;
+  }).join("");
+  return `<main><div><div class="sv-text-portlet"><h2>Avvikande öppettider JULLOVET 19/12 - 10/1</h2></div>
+    <div><p>Gullmarsborg jullovet 2026/2027</p><p>Hinderbanan är i bassängen 21/12 - 10/1</p>${itinerary}</div></div>
+    ${regular ? `<div class="sv-text-portlet"><h2>Ordinarie öppettider</h2>
+      <p>Tiderna gäller från den 7 september 2026 och tillsvidare.</p></div>
+      <div class="sv-vertical">${weekdayTables}<div class="sv-vertical">
+      <div class="sv-text-portlet"><h3>Lördag &amp; söndag</h3></div>${weekend}</div></div>` : ""}</main>`;
+}
+
+test("Gullmarsborg replaces an accumulated timetable with one group set for ordinary and dated holiday hours", () => {
+  const previous = structuredClone(catalogue.facilities.find(facility => facility.id === "gullmarsborgs-simhall").sections[0]);
+  previous.hours = [...previous.hours, ...previous.hours, ...previous.hours];
+  const html = gullmarsborgFixture();
+  const id = "gullmarsborgs-simhall";
+  const first = parse(id, html, undefined, previous);
+  const second = parse(id, html, undefined, first);
+  const third = parse(id, html, undefined, second);
+  assert.deepEqual(second, first);
+  assert.deepEqual(third, first);
+  assert.equal(first.hours.length, 4);
+  assert.equal(first.exceptions.length, 92);
+  const [entry, general, motion, gym] = first.hours;
+  assert.equal(general.facilityOnly, true);
+  assert.deepEqual(hoursFor(first, general, "2026-12-10"), [{ start: 660, end: 1230 }]);
+  assert.deepEqual(hoursFor(first, general, "2026-12-13"), [{ start: 660, end: 900 }]);
+  assert.deepEqual(hoursFor(first, gym, "2026-12-13"), [{ start: 660, end: 900 }]);
+  assert.deepEqual(hoursFor(first, motion, "2026-12-21"), [{ start: 390, end: 660 }]);
+  assert.deepEqual(hoursFor(first, motion, "2026-12-24"), []);
+  assert.deepEqual(hoursFor(first, general, "2026-12-24"), [{ start: 540, end: 900 }]);
+  assert.deepEqual(hoursFor(first, entry, "2026-12-24"), [{ start: 540, end: 870 }]);
+  assert.deepEqual(hoursFor(first, general, "2027-01-11"), [{ start: 660, end: 1230 }]);
+  assert.equal(first.notices[0].to, "2027-01-10");
+  const changedHtml = html.replaceAll("11.00-20.30</td></tr>", "12.00-20.30</td></tr>");
+  const changed = parse(id, changedHtml, undefined, third);
+  assert.equal(changed.hours.length, 4);
+  assert.deepEqual(hoursFor(changed, changed.hours[1], "2026-12-10"), [{ start: 720, end: 1230 }]);
+  assert.deepEqual(changed.exceptions, first.exceptions);
+  assert.throws(() => parse(id, "<main></main>", undefined, changed), /No current Gullmarsborg/u);
+  assert.throws(() => parse(id, html.replace("<p>Torsd 24/12</p>", ""), undefined, changed), /Ambiguous|Missing Gullmarsborg/u);
+});
+
+test("Gullmarsborg collector retains changed last-good hours and their original timestamp when HTML is blank", async () => {
+  const operator = venue("gullmarsborgs-simhall");
+  const refresh = async (html, prior, checkedAt) => {
+    const fetch = async url => {
+      if (url === operator.url) return html;
+      throw new Error("Unrelated source");
+    };
+    const trySource = async (_, attempt, fallback) => {
+      try { return await attempt(); } catch { return fallback; }
+    };
+    const result = await importRegistered(fetch, trySource, { facilities: prior ? [prior] : [] }, checkedAt, today);
+    return result.find(facility => facility.id === operator.id);
+  };
+  const lastGood = await refresh(gullmarsborgFixture().replaceAll("11.00-20.30</td></tr>", "12.00-20.30</td></tr>"), undefined, stamp);
+  const blank = await refresh("<main></main>", lastGood, "2026-12-10T22:00:00Z");
+  assert.deepEqual(blank.sections[0].hours, lastGood.sections[0].hours);
+  assert.deepEqual(blank.sections[0].exceptions, lastGood.sections[0].exceptions);
+  assert.deepEqual(blank.sections[0].sources.hours, { url: operator.url, checkedAt: stamp });
+});
+
+test("Gullmarsborg seasonal-only publication expires without using stale ordinary hours", () => {
+  const html = gullmarsborgFixture({ regular: false });
+  const entry = venue("gullmarsborgs-simhall");
+  const holiday = parse(entry.id, html);
+  assert.equal(holiday.hours.length, 4);
+  assert.equal(hoursFor(holiday, holiday.hours[1], "2026-12-18"), null);
+  assert.equal(hoursFor(holiday, holiday.hours[1], "2027-01-11"), null);
+  assert.throws(() => parseRegistered(entry, html, undefined, "2027-01-11", stamp, undefined, holiday), /No current Gullmarsborg/u);
 });
 
 test("Högevall reads the new lund.se tables and treats Abonnerat as closed", () => {

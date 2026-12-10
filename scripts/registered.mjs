@@ -5699,120 +5699,129 @@ function parseVaggerydWeek($, _venue, source, today) {
 function parseGullmarsborgHours($, venue, source, today) {
   const definitions = [
     { match: /^Kassa(?:\/(?:entré|insläpp))?$/iu, label: "Kassa", kind: "entry" },
-    { match: /^(?:Simhall\b(?!\s+stängd)|Lek\b)/iu, label: "Simhall", kind: "swim", poolLength: 25 },
+    { match: /^(?:Simhall(?:\s*&\s*gym)?$|Lek\b)/iu, label: "Simhall", kind: "swim", facilityOnly: true },
     { match: /^(?:Morgon|Kvälls|Motions)sim\b/iu, label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 },
-    { match: /^(?:Gym(?:met)?|Simhall\s*&\s*gym)\b/iu, label: "Gym", kind: "gym" },
+    { match: /^(?:Gym(?:met)?|Simhall\s*&\s*gym)$/iu, label: "Gym", kind: "gym" },
   ];
+  const weeks = definitions.map(() => emptyWeek());
   const regularHeading = heading($, "^Ordinarie öppettider$").closest(".sv-text-portlet");
   const regular = regularHeading.next(".sv-vertical");
-  if (regular.length) {
-    const weeks = definitions.map(() => emptyWeek());
-    const dayLabels = label => label.toLowerCase().split(/\s*(?:,|&|\boch\b)\s*/u)
-      .map(day => weekdays.indexOf(day.replace(/ar$/u, "")));
-    const values = rows => definitions.map(spec => rows.filter(([label]) => spec.match.test(label)).flatMap(([, time]) => {
-      const intervals = clockRanges(time ?? "");
-      if (!intervals) throw new Error("Unrecognized Gullmarsborg opening hours: " + time);
-      return intervals;
-    }));
+  const weekDay = label => weekdays.findIndex(day => new RegExp("^" + day + "(?:ar)?(?:\\s|$)", "iu").test(label));
+  let validFrom;
+  if (regularHeading.length) {
     for (const table of regular.find("table").toArray()) {
       const rows = tableRows($, table);
-      const header = rows[0]?.[0];
-      const nearby = $(table).closest(".sv-text-portlet").prevAll(".sv-text-portlet").find("h2,h3").first().text();
-      const [day] = dayLabels(rows[0]?.[1] ? nearby : header ?? "");
+      const weekdayCell = normal($(table).find("tr").first().find("th").first().find("p").first().text());
+      const nearby = normal($(table).closest(".sv-text-portlet").prevAll(".sv-text-portlet").find("h2,h3").first().text());
+      const day = weekDay(weekdayCell) < 0 ? weekDay(nearby) : weekDay(weekdayCell);
       if (day < 0 || weeks[0][day] !== null) throw new Error("Unrecognized Gullmarsborg weekly timetable day");
-      values(rows).forEach((intervals, index) => { weeks[index][day] = intervals; });
+      const values = definitions.map(spec => rows.filter(([label]) => spec.match.test(label)).flatMap(([, time]) => {
+        const intervals = clockRanges(time ?? "");
+        if (!intervals?.length) throw new Error("Unrecognized Gullmarsborg opening hours: " + time);
+        return intervals;
+      }));
+      if (!values[0].length || !values[1].length || !values[3].length) throw new Error("Incomplete Gullmarsborg weekly timetable row");
+      values.forEach((value, index) => { weeks[index][day] = value; });
     }
-    if (weeks.some(week => week.some(day => day === null)) || weeks[0].some(day => !day.length)) {
-      throw new Error("Incomplete Gullmarsborg weekly timetable");
-    }
-    const paragraphs = lines($, $("p"));
-    const validFrom = dateOf(paragraphs.find(row => /^Tiderna gäller från/iu.test(row)) ?? "", today);
-    const hours = definitions.map((spec, index) => ({
-      ...makeGroup(spec, weeks[index], source), ...(validFrom ? { validFrom } : {}),
-    }));
-
-    const special = heading($, "^Avvikande öppettider").closest(".sv-text-portlet").parent();
-    const publishedWeek = normal(special.find("h3").text()).match(/\bvecka (\d{1,2}) (20\d{2})\b/iu);
-    const monday = publishedWeek && isoWeekStart(Number(publishedWeek[2]), Number(publishedWeek[1]));
-    const exceptions = [];
-    for (const table of special.find("table").toArray()) {
-      const rows = tableRows($, table);
-      const label = rows[0]?.[0] ?? "";
-      const statedDate = dateOf(label, today);
-      const dates = statedDate && !monday ? [statedDate] : monday
-        ? dayLabels(label).filter(day => day >= 0).map(day => addDays(monday, day)) : [];
-      for (const date of dates) {
-        values(rows.slice(1)).forEach((intervals, index) => addOverride(exceptions, hours[index], date, intervals));
-      }
-    }
-    const proposal = paragraphs.map(row => row.match(/^Omgång 2 \(([^)]*\b20\d{2})\)/iu)).find(Boolean);
-    const visit = proposal ? {
-      ...venue.visit,
-      notes: [...venue.visit.notes, "Renovering planeras under " + proposal[1].replace(/\s*-\s*/u, "–") + "."],
-    } : venue.visit;
-    return { hours, exceptions, visit };
+    const term = lines($, regularHeading).find(line => /^Tiderna gäller från/iu.test(line));
+    const announced = term ?? lines($, regular).find(line => /^Tiderna gäller från/iu.test(line));
+    const effectiveDate = announced?.match(/\b(\d{1,2}\s+\p{L}+\s+20\d{2})\s+och\s+tillsvidare\b/iu);
+    validFrom = effectiveDate && dateOf(effectiveDate[1], today);
+    if (!validFrom || weeks.some(week => week.includes(null))) throw new Error("Incomplete Gullmarsborg weekly timetable");
   }
 
-  // Christmas-only prose timetable ("Avvikande öppettider JULLOVET 19/12–10/1").
-  const pageText = normal($("main").text());
-  const seasonYears = pageText.match(/jullovet\s+(20\d{2})\s*\/\s*(20\d{2})/iu);
-  const dateOfChristmas = text => {
-    const [, day, month] = text.match(/(\d{1,2})\/(\d{1,2})/u) ?? [];
-    if (!day) return undefined;
-    return dateOf(`${day}/${month}`, today, seasonYears ? Number(month === "12" ? seasonYears[1] : seasonYears[2]) : undefined);
-  };
-  const hours = definitions.map(spec => makeGroup(spec, Array.from({ length: 7 }, () => []), source));
-  const exceptions = [];
+  const specialHeading = heading($, "^Avvikande öppettider JULLOVET");
+  if (!specialHeading.length && /jullovet/iu.test(regular.text())) {
+    throw new Error("Missing Gullmarsborg Christmas timetable referenced by ordinary hours");
+  }
+  const scope = specialHeading.closest(".sv-text-portlet").parent();
+  const holidays = scope.length ? scope.find("h2,h3,p") : $("main h2, main h3, main p");
+  const exceptionRows = [];
   const notices = [];
-  const obstacle = pageText.match(/hinderbanan är i bassängen\s+(\d{1,2}\/\d{1,2})\s*[–-]\s*(\d{1,2}\/\d{1,2})/iu);
-  if (obstacle) {
-    const from = dateOfChristmas(obstacle[1]);
-    const to = dateOfChristmas(obstacle[2]);
-    if (from && to && from <= to) notices.push({ from, to, text: "Hinderbanan är i bassängen " + obstacle[1] + " – " + obstacle[2], url: source.url });
-  }
-  const blockHeading = /^((?:lörd|sönd|månd|tisd|onsd|torsd|fred)[a-z]*\s+\d{1,2}\/\d{1,2})/iu;
-  let dates = [];
-  let block = new Map();
-  const flush = () => {
-    if (!dates.length) return;
-    // A block with swim hours but no line for a swim group means that group is
-    // closed that day (Motionssim is only listed on Mon/Tue blocks). A block
-    // with no lines at all closes the day. A block with only entry lines leaves
-    // the swim groups alone (last-good hours stand).
-    const hasSwim = [...block.values()].some(([, kind]) => kind === "swim");
-    for (const date of dates) {
-      for (const [index, spec] of definitions.entries()) {
-        if (spec.kind === "entry" && !block.has(index)) continue;
-        const intervals = block.get(index)?.[0] ?? (hasSwim || !block.size ? [] : undefined);
-        if (intervals === undefined) continue;
-        addOverride(exceptions, hours[index], date, intervals);
+  let bounds;
+  if (specialHeading.length) {
+    const texts = holidays.toArray().map(node => normal($(node).text())).filter(Boolean);
+    const years = texts.map(line => line.match(/^Gullmarsborg jullovet\s+(20\d{2})\s*\/\s*(20\d{2})$/iu)).filter(Boolean);
+    const declared = normal(specialHeading.text()).match(/(\d{1,2}\/12)\s*[-–]\s*(\d{1,2}\/1)$/u);
+    if (!declared || years.length !== 1 || Number(years[0][1]) + 1 !== Number(years[0][2])) {
+      throw new Error("Unrecognized Gullmarsborg Christmas edition");
+    }
+    const dateOfChristmas = text => {
+      const month = text.split("/")[1];
+      return ["12", "1"].includes(month) ? dateOf(text, today, Number(years[0][month === "12" ? 1 : 2])) : undefined;
+    };
+    const [from, to] = declared.slice(1).map(dateOfChristmas);
+    if (!from || !to || from > to) throw new Error("Invalid Gullmarsborg Christmas dates");
+    bounds = { validFrom: from, validTo: to };
+    if (to >= today) {
+      const dayText = /((?:månd|tisd|onsd|torsd|fred|lörd|sönd)[a-z]*)\s+(\d{1,2}\/\d{1,2})/giu;
+      const used = new Set();
+      let dates = [];
+      let block = new Map();
+      const flush = () => {
+        if (!dates.length) return;
+        if (!block.has(0) || !block.has(1) || !block.has(3)) throw new Error("Incomplete Gullmarsborg Christmas day");
+        for (const date of dates) {
+          if (used.has(date)) throw new Error("Duplicate Gullmarsborg Christmas date");
+          used.add(date);
+          exceptionRows.push([date, definitions.map((_, index) => block.get(index) ?? [])]);
+        }
+        block = new Map();
+      };
+      for (const text of texts) {
+        const obstacle = text.match(/^Hinderbanan är i bassängen\s+(\d{1,2}\/\d{1,2})\s*[-–]\s*(\d{1,2}\/\d{1,2})$/iu);
+        if (obstacle) {
+          const [start, end] = obstacle.slice(1).map(dateOfChristmas);
+          if (!start || !end || start < from || end > to || start > end) throw new Error("Invalid Gullmarsborg obstacle dates");
+          notices.push({ from: start, to: end, text: "Hinderbanan är i bassängen " + obstacle[1] + " - " + obstacle[2], url: source.url });
+          continue;
+        }
+        const days = [...text.matchAll(dayText)];
+        if (days.length) {
+          flush();
+          dates = days.map(([, weekdayName, raw]) => {
+            const date = dateOfChristmas(raw);
+            const day = weekdays.findIndex(name => weekdayName.toLowerCase().startsWith(name.slice(0, 4)));
+            if (!date || date < from || date > to || (new Date(date).getUTCDay() + 6) % 7 !== day) {
+              throw new Error("Invalid Gullmarsborg Christmas weekday");
+            }
+            return date;
+          });
+          continue;
+        }
+        if (!dates.length) continue;
+        const timed = text.match(/^(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})\s+(.+)$/u);
+        const labelled = !timed && text.match(/^(\D+?)\s+(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})$/u);
+        const label = timed?.[2] ?? labelled?.[1] ?? text;
+        const index = definitions.findIndex(spec => spec.match.test(label));
+        if (index < 0) continue;
+        const intervals = clockRanges(timed?.[1] ?? labelled?.[2] ?? "");
+        if (!intervals?.length || block.has(index)) throw new Error("Ambiguous Gullmarsborg Christmas time");
+        block.set(index, intervals);
+      }
+      flush();
+      for (let date = from; date <= to; date = addDays(date, 1)) {
+        if (!used.has(date)) throw new Error("Missing Gullmarsborg Christmas date " + date);
       }
     }
-    block = new Map();
-  };
-  for (const node of $("main h2, main h3, main p").toArray()) {
-    const text = normal($(node).text());
-    if (!text) continue;
-    if (blockHeading.test(text)) {
-      flush();
-      dates = [...text.matchAll(/(\d{1,2})\/(\d{1,2})/gu)].map(match => dateOfChristmas(match[0])).filter(Boolean);
-      continue;
-    }
-    if (!dates.length) continue;
-    const timed = text.match(/^(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})\s*(.*)$/u);
-    const labelled = !timed && text.match(/^([^\d]+?)\s+(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/u);
-    const time = timed?.[1] ?? labelled?.[2];
-    const label = timed?.[2] ?? labelled?.[1] ?? "";
-    if (!time) continue;
-    const intervals = clockRanges(time);
-    if (!intervals?.length) continue;
-    const index = definitions.findIndex(spec => spec.match.test(label.trim()));
-    if (index < 0) continue;
-    block.set(index, [intervals, definitions[index].kind]);
   }
-  flush();
-  if (!exceptions.length) throw new Error("Missing Gullmarsborg Christmas timetable");
-  return { hours, exceptions, notices };
+  if (!validFrom && !exceptionRows.length) throw new Error("No current Gullmarsborg timetable");
+  const hours = definitions.map((spec, index) => ({
+    ...makeGroup(spec, validFrom ? weeks[index] : Array.from({ length: 7 }, () => []), source),
+    ...(spec.facilityOnly ? { facilityOnly: true } : {}),
+    ...(validFrom ? { validFrom } : bounds),
+  }));
+  const exceptions = [];
+  for (const [date, values] of exceptionRows) {
+    values.forEach((intervals, index) => addOverride(exceptions, hours[index], date, intervals));
+  }
+  const paragraphs = lines($, $("main p"));
+  const proposal = paragraphs.map(row => row.match(/^Omgång 2 \(([^)]*\b20\d{2})\)/iu)).find(Boolean);
+  const visit = proposal ? {
+    ...venue.visit,
+    notes: [...venue.visit.notes, "Renovering planeras under " + proposal[1].replace(/\s*-\s*/u, "-") + "."],
+  } : venue.visit;
+  return { hours, exceptions, notices, visit };
 }
 
 function parsePoolScheduleTable($, venue, source, today) {
@@ -17641,9 +17650,6 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     if (dated.length) Object.assign(timetable, {
       hours: previousSection.hours, exceptions: dated, hoursSource: previousSection.sources.hours,
     });
-  }
-  if (venue.id === "gullmarsborgs-simhall" && !timetable.closure && previousSection?.hours.length) {
-    Object.assign(timetable, { hours: [...previousSection.hours, ...timetable.hours] });
   }
   const { hours = [], exceptions = [], holidays = [], notices = [], visit = venue.visit } = timetable;
   const month = Number(today.slice(5, 7));
