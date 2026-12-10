@@ -5372,10 +5372,32 @@
               "available": null
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://centerthyregod.dk/motionscenter",
+                "checkedAt": "2026-12-10T23:11:00.000Z"
+              }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.thyregodsvommeklub.dk/holdoversigt/",
+                "checkedAt": "2026-12-10T23:11:00.000Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://centerthyregod.dk/cafeteria",
+                "checkedAt": "2026-12-10T23:11:00.000Z"
+              }
+            },
+            "babysim": {
+              "available": true,
+              "source": {
+                "url": "https://www.thyregodsvommeklub.dk/holdoversigt/",
+                "checkedAt": "2026-12-10T23:11:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -5395,18 +5417,41 @@
             },
             "visit": {
               "url": "https://centerthyregod.dk/svommehal-badeland",
-              "checkedAt": "2026-12-10T21:42:46.929Z"
+              "checkedAt": "2026-12-10T23:11:00.000Z"
             }
           },
           "visit": {
             "notes": [
               "Onsdag kl. 15.00–16.00 er kun for voksne. For alle andre starter den efterfølgende badetid kl. 16.00.",
-              "Centeret ændrer åbningstiderne i skoleferierne. Tjek med svømmehallen om julen."
+              "Centeret ændrer åbningstiderne i skoleferierne. Tjek med svømmehallen om julen.",
+              "Indendørs svømmehal med 25 m bassin og subtropisk badeland med børne- og babybassin, bølgeanlæg og 42 m vandrutsjebane. VisitVejle beskriver stedet som handicapvenligt, men angiver ikke bassiner med lift eller rampe.",
+              "Motionscenter og cafeteria findes i centeret. Vejle Kommune beskriver også et varmtvandsbassin i forbindelse med et voksenhold. Brug af bassinet i den almindelige badetid er ikke bekræftet.",
+              "Thyregod Svømmeklub har hold med særskilt tilmelding. Klubbens 2026–27-oversigt viser babysvømning i badelandet i perioden januar–marts 2027; det er ikke offentlig badetid."
             ],
             "links": [
               {
                 "title": "Se åbningstider og adgang",
                 "url": "https://centerthyregod.dk/svommehal-badeland"
+              },
+              {
+                "title": "Badelandets faciliteter",
+                "url": "https://www.visitvejle.dk/vejle/planlaeg-ferien/thyregod-svoemmehal-og-badeland-gdk608140"
+              },
+              {
+                "title": "Centerets motionscenter",
+                "url": "https://centerthyregod.dk/motionscenter"
+              },
+              {
+                "title": "Centerets cafeteria",
+                "url": "https://centerthyregod.dk/cafeteria"
+              },
+              {
+                "title": "Vand og velvære for voksne",
+                "url": "https://www.vejle.dk/da/fritid-og-faellesskaber/faellesskaber-for-alle/find-dit-faellesskab/vand-og-velvaere-i-thyregod/"
+              },
+              {
+                "title": "Thyregod Svømmeklubs holdoversigt",
+                "url": "https://www.thyregodsvommeklub.dk/holdoversigt/"
               }
             ]
           },
@@ -6578,16 +6623,42 @@
           "pools": [],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://egtvedimc.dk/tr-nings-ophold-i-egtved-imc",
+                "checkedAt": "2026-12-10T23:11:00.000Z"
+              }
             },
             "hotTub": {
               "available": null
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://egtvedimc.dk/tr-nings-ophold-i-egtved-imc",
+                "checkedAt": "2026-12-10T23:11:00.000Z"
+              }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://vingstedswim.dk/Holdoversigt-2026-2027",
+                "checkedAt": "2026-12-10T23:11:00.000Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://egtvedimc.dk/Cafe6040/",
+                "checkedAt": "2026-12-10T23:11:00.000Z"
+              }
+            },
+            "babysim": {
+              "available": true,
+              "source": {
+                "url": "https://vingstedswim.dk/Holdoversigt-2026-2027",
+                "checkedAt": "2026-12-10T23:11:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -6603,7 +6674,7 @@
             },
             "visit": {
               "url": "https://egtvedimc.dk/faciliteter/svoemmehal",
-              "checkedAt": "2026-12-10T21:39:57.848Z"
+              "checkedAt": "2026-12-10T23:11:00.000Z"
             }
           },
           "visit": {
@@ -6611,7 +6682,10 @@
               "Dagsbilletter sælges kun i caféen. Der er ikke offentliggjort et tidspunkt for sidste indgang. Omklædningsrummet skal forlades senest 15 minutter efter badetidens afslutning.",
               "Svømmehallens normale tider: man–fre 06.15–08.00; tirsdag også 15.00–16.30 og 20.00–21.30; torsdag også 19.30–21.00; fredag også 15.30–18.00; lør–søn 10.00–15.00.",
               "Juleferien 2026–27: 21.–22.12 kl. 07.00–10.00 og 27.–29.12 samt 2.–3.1 kl. 10.00–15.00. Tjek billetsalg før afgang.",
-              "Caféens åbningstider afviger fra svømmehallens. Fredag er caféen normalt lukket undtagen ved arrangementer. Det er ikke bekræftet, hvornår dagsbilletter kan købes i juleferien."
+              "Caféens åbningstider afviger fra svømmehallens. Fredag er caféen normalt lukket undtagen ved arrangementer. Det er ikke bekræftet, hvornår dagsbilletter kan købes i juleferien.",
+              "Svømmehallen har to indendørs bassiner: et 25 m bassin på 29 °C og 1,20–3,80 m dybde med 1 m- og 3 m-vipper, samt et mindre bassin på 31,8 °C og 0,60–0,80 m dybde.",
+              "Man skal kunne svømme 25 m for at benytte det dybe vand. Børn under 3 år skal bruge både svømmeble og Happy Nappy. Svømmehal og omklædningsrum er mobilfri.",
+              "Centeret har sauna og motionscenter. Vingsted Svømmeklub tilbyder særskilt tilmelding til baby-, børne- og voksenhold samt Aqua Fitness i Egtved Svømmehal."
             ],
             "links": [
               {
@@ -6625,6 +6699,18 @@
               {
                 "title": "Caféens egne åbningstider",
                 "url": "https://egtvedimc.dk/Cafe6040/"
+              },
+              {
+                "title": "Bassinbeskrivelser",
+                "url": "https://egtvedimc.dk/faciliteter/"
+              },
+              {
+                "title": "Centerets sauna og motionscenter",
+                "url": "https://egtvedimc.dk/tr-nings-ophold-i-egtved-imc"
+              },
+              {
+                "title": "Vingsted Svømmeklubs holdoversigt 2026–27",
+                "url": "https://vingstedswim.dk/Holdoversigt-2026-2027"
               }
             ]
           },
@@ -20335,10 +20421,18 @@
               }
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://lic.dk/motionscenter",
+                "checkedAt": "2026-12-10T23:11:00.000Z"
+              }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://lic.dk/holdtraeninger",
+                "checkedAt": "2026-12-10T23:11:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -20362,19 +20456,37 @@
             },
             "visit": {
               "url": "https://lic.dk/svoemmehal",
-              "checkedAt": "2026-12-10T22:40:00.000Z"
+              "checkedAt": "2026-12-10T23:11:00.000Z"
             }
           },
           "visit": {
             "notes": [
               "Morgensvømning mandag, onsdag og fredag kl. 06:30–08:00 er kun for medlemmer.",
               "Det 25 m lange bassin har seks afmærkede baner og vipper på 1 og 3 m. Antal baner, som er tilgængelige for motionssvømning, er ikke oplyst.",
-              "Varmtvandsbassinet måler 8,5 × 14,5 m. Spa-badet er ca. 37 °C med plads til syv personer. Separate saunaer og en vandrutschebane."
+              "Varmtvandsbassinet måler 8,5 × 14,5 m. Spa-badet er ca. 37 °C med plads til syv personer. Separate saunaer og en vandrutschebane.",
+              "Motionscenteret har egne adgangsprodukter. Centret viser tilmelding separat for Aqua Fitness i varmtvandsbassinet og SvømmeCross. Se den aktuelle holdoversigt; hold er ikke almindelig badetid.",
+              "Idrætscenteret har et cafeteria, som bruges ved senioraktiviteter. Almindelig cafébetjening for badegæster er ikke bekræftet."
             ],
             "links": [
               {
                 "title": "Se åbningstider og adgang",
                 "url": "https://lic.dk/svoemmehal"
+              },
+              {
+                "title": "Motionscenter",
+                "url": "https://lic.dk/motionscenter"
+              },
+              {
+                "title": "Medlemskab og adgang",
+                "url": "https://lic.dk/medlemskab"
+              },
+              {
+                "title": "Hold og tilmelding",
+                "url": "https://lic.dk/holdtraeninger"
+              },
+              {
+                "title": "Senioraktiviteter og cafeteria",
+                "url": "https://lic.dk/seniormotion"
               }
             ]
           },
