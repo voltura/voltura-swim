@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFile } from "node:fs/promises";
+import { plannedSwimWindows } from "../src/availability.ts";
+import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { esbjergPoolUrl, hjoerringPoolUrl, parseEsbjergPool, parseHjoerringPool, parseSonderborgPool, parseViborgPool, sonderborgPoolUrl, viborgPoolUrl } from "../scripts/danish-municipal-pool-hours.mjs";
 
 const source = { url: "https://example.test/dk", checkedAt: "2026-12-08T17:00:00Z" };
@@ -13,7 +16,15 @@ const sonderborgHtml = `<div><h3>Aktuelt</h3><p><strong>Åbningstider i juleferi
 // 2026-12-09): price-list items under the Hverdage / Weekender og
 // helligdage headings, then the dated holiday lists.
 const esbjergItem = (title, price) => `<li class="elementor-price-list-item"><span class="elementor-price-list-title">${title}</span><span class="elementor-price-list-price">${price}</span></li>`;
-const esbjergHtml = `<main><h1>Åbningstider i Svømmestadion Danmark</h1><h2>Åbningstider</h2><h3>Hverdage</h3><ul class="elementor-price-list">${esbjergItem("Mandag - torsdag", "kl. 06.00 - 21.00")}${esbjergItem("Fredag", "kl. 06.00 - 18.00")}</ul><h3>Weekender og helligdage</h3><ul class="elementor-price-list">${esbjergItem("Lørdage, søn- og helligdage", "kl. 09.00 - 18.00")}</ul><h3>Vi har åben som normalt i Vinterferien og Efterårsferien</h3><h3>OBS</h3><h2>Åbningstider Helligdage</h2><h3>Påskeugen</h3><ul class="elementor-price-list">${esbjergItem("Mandag", "kl. 06.00 - 21.00")}${esbjergItem("Tirsdag", "kl. 06.00 - 21.00")}${esbjergItem("Onsdag", "kl. 06.00 - 21.00")}${esbjergItem("Skærtorsdag", "kl. 09.00 - 18.00")}${esbjergItem("Langfredag", "kl. 09.00 - 18.00")}${esbjergItem("Lørdag", "kl. 09.00 - 18.00")}${esbjergItem("Påskedag", "kl. 09.00 - 18.00")}${esbjergItem("2. Påskedag", "kl. 09.00 - 18.00")}</ul><h3>Kr. Himmelfart</h3><ul class="elementor-price-list">${esbjergItem("Torsdag", "kl. 09.00 - 18.00")}${esbjergItem("Fredag", "kl. 06.00 - 18.00")}</ul><h3>Pinsen</h3><ul class="elementor-price-list">${esbjergItem("Pinsedag", "kl. 09.00 - 18.00")}${esbjergItem("2. Pinsedag", "kl. 09.00 - 18.00")}</ul><h3>Åbningstider jul</h3><ul class="elementor-price-list">${esbjergItem("23.12", "kl. 06.00 - 21.00")}${esbjergItem("24.12", "kl. 06.00 - 13.00")}${esbjergItem("25.12", "kl. 09.00 - 18.00")}${esbjergItem("26.12", "kl. 09.00 - 18.00")}${esbjergItem("27.12", "kl. 09.00 - 18.00")}${esbjergItem("28.12", "kl. 06.00 - 21.00")}${esbjergItem("29.12", "kl. 06.00 - 21.00")}${esbjergItem("30.12", "kl. 06.00 - 21.00")}${esbjergItem("31.12", "kl. 06.00 - 13.00")}${esbjergItem("01.01", "kl. 11.00 - 18.00")}</ul></main>`;
+const esbjergWaterOut = '<p>Man bliver kaldt op af bassinerne 20 minutter før lukketid.</p>';
+const esbjergClock = `<script>
+  holidays[today.year + '-01-01'] = '11:00-18:00';
+  holidays[today.year + '-12-24'] = '06:00-13:00';
+  holidays[today.year + '-12-25'] = '09:00-18:00';
+  holidays[today.year + '-12-26'] = '09:00-18:00';
+  holidays[today.year + '-12-31'] = '06:00-13:00';
+</script>`;
+const esbjergHtml = `<meta property="article:modified_time" content="2026-10-21T07:22:37+00:00"><main>${esbjergWaterOut}${esbjergWaterOut}${esbjergClock}<h1>Åbningstider i Svømmestadion Danmark</h1><h2>Åbningstider</h2><h3>Hverdage</h3><ul class="elementor-price-list">${esbjergItem("Mandag - torsdag", "kl. 06.00 - 21.00")}${esbjergItem("Fredag", "kl. 06.00 - 18.00")}</ul><h3>Weekender og helligdage</h3><ul class="elementor-price-list">${esbjergItem("Lørdage, søn- og helligdage", "kl. 09.00 - 18.00")}</ul><h3>Vi har åben som normalt i Vinterferien og Efterårsferien</h3><h3>OBS</h3><h2>Åbningstider Helligdage</h2><h3>Påskeugen</h3><ul class="elementor-price-list">${esbjergItem("Mandag", "kl. 06.00 - 21.00")}${esbjergItem("Tirsdag", "kl. 06.00 - 21.00")}${esbjergItem("Onsdag", "kl. 06.00 - 21.00")}${esbjergItem("Skærtorsdag", "kl. 09.00 - 18.00")}${esbjergItem("Langfredag", "kl. 09.00 - 18.00")}${esbjergItem("Lørdag", "kl. 09.00 - 18.00")}${esbjergItem("Påskedag", "kl. 09.00 - 18.00")}${esbjergItem("2. Påskedag", "kl. 09.00 - 18.00")}</ul><h3>Kr. Himmelfart</h3><ul class="elementor-price-list">${esbjergItem("Torsdag", "kl. 09.00 - 18.00")}${esbjergItem("Fredag", "kl. 06.00 - 18.00")}</ul><h3>Pinsen</h3><ul class="elementor-price-list">${esbjergItem("Pinsedag", "kl. 09.00 - 18.00")}${esbjergItem("2. Pinsedag", "kl. 09.00 - 18.00")}</ul><h3>Åbningstider jul</h3><ul class="elementor-price-list">${esbjergItem("23.12", "kl. 06.00 - 21.00")}${esbjergItem("24.12", "kl. 06.00 - 13.00")}${esbjergItem("25.12", "kl. 09.00 - 18.00")}${esbjergItem("26.12", "kl. 09.00 - 18.00")}${esbjergItem("27.12", "kl. 09.00 - 18.00")}${esbjergItem("28.12", "kl. 06.00 - 21.00")}${esbjergItem("29.12", "kl. 06.00 - 21.00")}${esbjergItem("30.12", "kl. 06.00 - 21.00")}${esbjergItem("31.12", "kl. 06.00 - 13.00")}${esbjergItem("01.01", "kl. 11.00 - 18.00")}</ul></main>`;
 // Hjørring fixture mirrors the live page (raw HTML fetched 2026-12-09):
 // the full week is a table in the "Almindelige Åbningstider" section,
 // Thursday twice, "Søn- og helligdage" last, morning-swim lines below.
@@ -62,14 +73,45 @@ test("Sønderborg parser throws if Monday hours appear on the page", () => {
 
 test("Esbjerg parser handles the price lists and the dated Jul exceptions", () => {
   const { hours: [swim], exceptions } = parseEsbjergPool(esbjergHtml, source, "dk-svoemmestadion-danmark");
-  assert.deepEqual(swim.week[0], [{ start: 360, end: 1260 }]);
-  assert.deepEqual(swim.week[3], [{ start: 360, end: 1260 }]);
-  assert.deepEqual(swim.week[4], [{ start: 360, end: 1080 }]);
-  assert.deepEqual(swim.week[6], [{ start: 540, end: 1080 }]);
+  assert.deepEqual(swim.week[0], [{ start: 360, end: 1240 }]);
+  assert.deepEqual(swim.week[3], [{ start: 360, end: 1240 }]);
+  assert.deepEqual(swim.week[4], [{ start: 360, end: 1060 }]);
+  assert.deepEqual(swim.week[6], [{ start: 540, end: 1060 }]);
   assert.deepEqual(exceptions.map(item => item.from), ["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"]);
-  assert.deepEqual(exceptions[0].intervals, [{ start: 360, end: 780 }]);
-  assert.deepEqual(exceptions[1].intervals, [{ start: 540, end: 1080 }]);
-  assert.deepEqual(exceptions[3].intervals, [{ start: 660, end: 1080 }]);
+  assert.deepEqual(exceptions[0].intervals, [{ start: 360, end: 760 }]);
+  assert.deepEqual(exceptions[1].intervals, [{ start: 540, end: 1060 }]);
+  assert.deepEqual(exceptions[3].intervals, [{ start: 660, end: 1060 }]);
+});
+
+test("Esbjerg planner uses water-out but does not infer general last entry, with last-good retention", async () => {
+  const id = "dk-svoemmestadion-danmark";
+  const full = JSON.parse(await readFile(new URL("../public/pilots/dk/catalog.v1.json", import.meta.url), "utf8"));
+  const seed = { ...full, facilities: full.facilities.filter(venue => venue.id === id) };
+  const now = new Date("2026-12-10T22:30:00Z");
+  const refresh = (data, input, at = now) => refreshNordicCatalogue(data, { now: at, report: () => {}, fetchImpl: async url => {
+    assert.equal(url, esbjergPoolUrl(id));
+    return input instanceof Error ? new Response("Unavailable", { status: 503 }) : new Response(input);
+  } });
+  const good = await refresh(seed, esbjergHtml);
+  const section = good.facilities[0].sections[0];
+  assert.deepEqual(section.hours.map(hour => hour.kind), ["swim"]);
+  const plan = (date, minute, duration = 1) => plannedSwimWindows(section, section.hours[0], now, { date, minute, duration });
+  for (const date of ["2026-12-24", "2026-12-31"]) {
+    assert.equal(plan(date, 750, 10).length, 1);
+    assert.equal(plan(date, 750, 10)[0].lastEntry, undefined);
+    assert.equal(plan(date, 760).length, 0);
+    assert.equal(plan(date, 765).length, 0);
+  }
+  assert.equal(plan("2026-12-14", 1240).length, 0);
+  assert.equal(plan("2026-12-26", 1060).length, 0);
+  assert.equal(plan("2027-01-01", 650).length, 0);
+  assert.equal(plan("2027-01-01", 660).length, 1);
+  const later = new Date("2026-12-11T11:00:00Z");
+  for (const [label, input] of [["water-out", esbjergHtml.replace("20 minutter", "15 minutter")],
+    ["revision", esbjergHtml.replace("2026-10-21", "2025-10-21")],
+    ["holiday clock", esbjergHtml.replace("'-12-31'] = '06:00-13:00'", "'-12-31'] = '06:00-14:00'")], ["HTTP 503", new Error("HTTP 503")]]) {
+    assert.deepEqual((await refresh(good, input, later)).facilities[0], good.facilities[0], label);
+  }
 });
 
 test("Hjørring parser publishes the full week from the table, Thursday evening restricted 16+", () => {

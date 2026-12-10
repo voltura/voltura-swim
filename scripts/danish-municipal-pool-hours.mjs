@@ -236,10 +236,18 @@ export function parseSonderborgPool(html, source, id) {
 // "Åbningstider jul"; the first three match the regular week + the
 // weekend/holiday rule and are verified verbatim, the Jul list
 // becomes dated exceptions where it differs from the regular week.
-const esbjergWeek = [
+const esbjergHallWeek = [
   [{ start: 360, end: 1260 }], [{ start: 360, end: 1260 }], [{ start: 360, end: 1260 }], [{ start: 360, end: 1260 }],
   [{ start: 360, end: 1080 }], [{ start: 540, end: 1080 }], [{ start: 540, end: 1080 }],
 ];
+const esbjergWaterOut = ({ start, end }) => ({ start, end: end - 20 });
+const esbjergWeek = esbjergHallWeek.map(slots => slots.map(esbjergWaterOut));
+const esbjergWaterOutText = "Man bliver kaldt op af bassinerne 20 minutter før lukketid.";
+const esbjergHolidayClock = {
+  "01-01": "11:00-18:00", "12-24": "06:00-13:00", "12-25": "09:00-18:00",
+  "12-26": "09:00-18:00", "12-31": "06:00-13:00",
+};
+
 const esbjergRegularItems = [
   ["Mandag - torsdag", "kl. 06.00 - 21.00"],
   ["Fredag", "kl. 06.00 - 18.00"],
@@ -306,6 +314,21 @@ export function parseEsbjergPool(html, source, id) {
   for (const [heading, expected] of Object.entries(esbjergHolidayItems)) {
     expectEsbjergItems(sections, heading, expected);
   }
+  const texts = $("body p").toArray().map(node => normalized($(node).text()));
+  if (texts.filter(text => text === esbjergWaterOutText).length !== 2) {
+    throw new Error("Esbjerg pool water-out rule needs review");
+  }
+  // The visible list omits the year. Review the current page revision and
+  // independently match its operator-owned current-year opening-hours clock.
+  const revision = $("meta[property='article:modified_time']").map((_, node) => $(node).attr("content")).get();
+  const dynamicRows = $("script:not([src])").toArray().flatMap(node =>
+    [...$(node).text().matchAll(/holidays\[today\.year \+ '-(\d{2}-\d{2})'\] = '(\d{2}:\d{2}-\d{2}:\d{2})';/gu)]);
+  if (revision.length !== 1 || revision[0] !== "2026-10-21T07:22:37+00:00" ||
+      dynamicRows.length !== Object.keys(esbjergHolidayClock).length ||
+      Object.entries(esbjergHolidayClock).some(([date, hours]) =>
+        dynamicRows.filter(([, actualDate, actualHours]) => actualDate === date && actualHours === hours).length !== 1)) {
+    throw new Error("Esbjerg Christmas/New Year edition needs review");
+  }
   // The Jul list is dated: emit an exception for every day whose hours
   // differ from the regular week for that weekday.
   const exceptions = [];
@@ -313,7 +336,7 @@ export function parseEsbjergPool(html, source, id) {
     const [day, month] = date.split(".");
     const iso = (month === "01" ? "2027-01-" : "2026-12-") + day;
     const weekday = (new Date(iso + "T00:00:00Z").getUTCDay() + 6) % 7;
-    const slots = [interval(price.replace(/^kl\.\s*/u, ""))];
+    const slots = [esbjergWaterOut(interval(price.replace(/^kl\.\s*/u, "")))];
     if (JSON.stringify(slots) !== JSON.stringify(esbjergWeek[weekday])) {
       exceptions.push({ from: iso, to: iso, kind: "swim", intervals: slots });
     }

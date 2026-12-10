@@ -4,7 +4,8 @@ import { readFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
 import { availability, hoursFor, plannedSwimWindows } from "../src/availability.ts";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
-import { buildReviewedSkagenWeek, frederikshavnHoursUrl, helsingoerStatusUrl, parseFrederikshavnPool, parseHelsingoerStatus,
+import { buildReviewedSkagenWeek, fetchFrederikshavnChristmas, frederikshavnChristmasExceptions, frederikshavnChristmasPosterUrl,
+  frederikshavnHoursUrl, parseFrederikshavnPublishedHours, helsingoerStatusUrl, parseFrederikshavnPool, parseHelsingoerStatus,
   parseSkagenPool, skagenHoursUrl, skagenPosterUrl } from "../scripts/danish-north-coast-hours.mjs";
 
 registerHooks({
@@ -50,18 +51,19 @@ test("Skagen does not refresh its timestamp for changed bytes at the same poster
 test("Nordic refresh preserves a last-good timetable and distinguishes the confirmed closure",async()=>{
   const catalogue=JSON.parse(await readFile(new URL("../public/pilots/dk/catalog.v1.json",import.meta.url),"utf8"));
   catalogue.facilities=catalogue.facilities.filter(f=>["dk-frederikshavn-svoemmehal","dk-helsingoer-svoemmearena"].includes(f.id));
-  const result=await refreshNordicCatalogue(catalogue,{now,report:()=>{},fetchImpl:u=>new Response(u===frederikshavnHoursUrl?frederik:helsing)});
+  const refreshNow = new Date("2026-11-19T12:00:00Z");
+  const result=await refreshNordicCatalogue(catalogue,{now:refreshNow,report:()=>{},fetchImpl:u=>new Response(u===frederikshavnHoursUrl?frederik:helsing)});
   const [f,h]=["dk-frederikshavn-svoemmehal","dk-helsingoer-svoemmearena"].map(id=>result.facilities.find(f=>f.id===id));
-  const clock={date:"2026-12-10",minute:780};
-  assert.equal(availability(f,now,true,f.sections,clock).kind,"open");
-  const plan={date:"2026-12-10",minute:960,duration:30};
-  assert.equal(findFacilities([f],{...initialFilters(),plan},"name",undefined,now,true).length,1);
-  assert.equal(findFacilities([f],{...initialFilters(),length:25,plan},"name",undefined,now,true).length,0);
-  assert.equal(findFacilities([f],{...initialFilters(),length:16.67,plan},"name",undefined,now,true).length,0);
-  assert.equal(findFacilities([f],{...initialFilters(),length:25},"name",undefined,now,true).length,1);
-  assert.equal(availability(h,now,true,h.sections,clock).kind,"closed");
-  assert.equal(availability(h,new Date("2026-12-10T17:00:00Z"),true,h.sections,clock).kind,"unconfirmed");
-  const failed=await refreshNordicCatalogue(result,{now:new Date("2026-12-10T12:30:00Z"),report:()=>{},fetchImpl:()=>new Response("changed")});
+  const clock={date:"2026-11-19",minute:780};
+  assert.equal(availability(f,refreshNow,true,f.sections,clock).kind,"open");
+  const plan={date:"2026-11-19",minute:960,duration:30};
+  assert.equal(findFacilities([f],{...initialFilters(),plan},"name",undefined,refreshNow,true).length,1);
+  assert.equal(findFacilities([f],{...initialFilters(),length:25,plan},"name",undefined,refreshNow,true).length,0);
+  assert.equal(findFacilities([f],{...initialFilters(),length:16.67,plan},"name",undefined,refreshNow,true).length,0);
+  assert.equal(findFacilities([f],{...initialFilters(),length:25},"name",undefined,refreshNow,true).length,1);
+  assert.equal(availability(h,refreshNow,true,h.sections,clock).kind,"closed");
+  assert.equal(availability(h,new Date("2026-11-19T17:00:00Z"),true,h.sections,clock).kind,"unconfirmed");
+  const failed=await refreshNordicCatalogue(result,{now:new Date("2026-11-19T12:30:00Z"),report:()=>{},fetchImpl:()=>new Response("changed")});
   assert.deepEqual(failed.facilities,result.facilities);
 });
 
@@ -136,4 +138,80 @@ test("Skagen refresh keeps confirmed data and original check time if current pos
   });
   assert.equal(reports.filter(report => /poster changed or is missing/u.test(report)).length, 1);
   assert.deepEqual(refreshed, seed);
+});
+
+const frederikId = "dk-frederikshavn-svoemmehal";
+const christmasSource = { url: frederikshavnHoursUrl, checkedAt: at };
+const frederikPopup = '<div class="hustle-popup"><div class="hustle-image"><img data-lazy-src="' +
+  frederikshavnChristmasPosterUrl + '"></div></div>';
+
+test("Frederikshavn keeps holiday dates, staffed ticket cutoff and guaranteed leisure scope distinct", async () => {
+  const snapshot = JSON.parse(await readFile(new URL("../public/pilots/dk/catalog.v1.json", import.meta.url), "utf8"));
+  const venue = snapshot.facilities.find(f => f.id === frederikId);
+  const section = venue.sections[0];
+  Object.assign(section, parseFrederikshavnPool(frederik, christmasSource), { exceptions: frederikshavnChristmasExceptions() });
+  section.sources.hours = christmasSource;
+  const [leisure, children, entry] = section.hours;
+  assert.equal(section.exceptions.length, 28);
+  assert.deepEqual(section.hours.filter(g => g.kind === "swim").map(g => g.poolName),
+    ["Morskabsbassin", "Børnebassin", "Morskabsbassin", "Børnebassin"]);
+  for (const date of ["2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25",
+    "2026-12-26", "2026-12-31", "2027-01-01"]) {
+    assert.deepEqual(hoursFor(section, leisure, date), [], date);
+    assert.deepEqual(hoursFor(section, children, date), [], date);
+    assert.deepEqual(hoursFor(section, entry, date), [], date);
+  }
+  for (const date of ["2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30"]) {
+    assert.deepEqual(hoursFor(section, leisure, date), [{ start: 540, end: 1020 }]);
+    assert.deepEqual(hoursFor(section, children, date), [{ start: 540, end: 1020 }]);
+    assert.deepEqual(hoursFor(section, entry, date), [{ start: 540, end: 960 }]);
+    assert.equal(hoursFor(section, section.hours[5], date), null, "holiday must not activate summer admission");
+    assert.deepEqual(plannedSwimWindows(section, leisure, now, { date, minute: 950, duration: 30 }),
+      [{ start: 540, end: 1020, swimFrom: 950, lastEntry: 960 }]);
+    assert.deepEqual(plannedSwimWindows(section, leisure, now, { date, minute: 960, duration: 30 }), []);
+    const plan = { date, minute: 600, duration: 30 };
+    assert.equal(findFacilities([venue], { ...initialFilters(), plan }, "name", undefined, now, true).length, 1);
+    assert.equal(findFacilities([venue], { ...initialFilters(), length: 25, plan }, "name", undefined, now, true).length, 0);
+  }
+  assert.deepEqual(hoursFor(section, leisure, "2026-12-18"), [{ start: 360, end: 1260 }]);
+  assert.deepEqual(hoursFor(section, leisure, "2027-01-02"), [{ start: 480, end: 1020 }]);
+});
+
+test("Frederikshavn requires the reviewed mounted notice during its edition and skips expired images", async () => {
+  const expired = { ...christmasSource, checkedAt: "2027-01-01T23:00:00Z" };
+  assert.equal(await fetchFrederikshavnChristmas({ source: expired, html: frederik,
+    fetchImpl: async () => assert.fail("Fetched an expired poster") }), undefined);
+  assert.equal(parseFrederikshavnPublishedHours(frederik, expired, frederikId).hours.length, 6);
+  assert.throws(() => parseFrederikshavnPublishedHours(frederik, christmasSource, frederikId), /poster link changed/u);
+  assert.throws(() => parseFrederikshavnPublishedHours(frederik + frederikPopup, christmasSource,
+    frederikId, Buffer.from("modified")), /poster changed/u);
+  const editionFinalMinute = { ...christmasSource, checkedAt: "2027-01-01T22:59:00Z" };
+  await assert.rejects(() => fetchFrederikshavnChristmas({ source: editionFinalMinute, html: frederik,
+    fetchImpl: async () => assert.fail("Missing link must fail before fetch") }), /poster link changed/u);
+});
+
+test("Frederikshavn production refresh retains the last complete release when holiday or rule evidence fails", async () => {
+  const snapshot = JSON.parse(await readFile(new URL("../public/pilots/dk/catalog.v1.json", import.meta.url), "utf8"));
+  snapshot.facilities = snapshot.facilities.filter(f => f.id === frederikId);
+  const section = snapshot.facilities[0].sections[0];
+  Object.assign(section, parseFrederikshavnPool(frederik, christmasSource), { exceptions: frederikshavnChristmasExceptions() });
+  Object.assign(section.sources, { hours: christmasSource,
+    hoursSupplement: { ...christmasSource, url: frederikshavnChristmasPosterUrl } });
+  for (const issue of ["gone", "missing", "bytes", "cutoff"]) {
+    const reports = [];
+    const updated = await refreshNordicCatalogue(snapshot, { now: new Date("2026-12-10T12:30:00Z"),
+      report: line => reports.push(line),
+      fetchImpl: async url => {
+        if (url === frederikshavnHoursUrl) return new Response(
+          (issue === "cutoff" ? frederik.replace("1 time før", "2 timer før") : frederik) +
+          (issue === "gone" ? "" : frederikPopup), { headers: { "content-type": "text/html" } });
+        assert.equal(url, frederikshavnChristmasPosterUrl);
+        return new Response("changed", { status: issue === "missing" ? 404 : 200, headers: { "content-type": "image/png" } });
+      },
+    });
+    const expected = { gone: /poster link changed/u, missing: /poster unavailable/u, bytes: /poster changed/u, cutoff: /last admission rule changed/u };
+    assert.equal(reports.length, 1, issue);
+    assert.match(reports[0], expected[issue]);
+    assert.deepEqual(updated, snapshot, issue);
+  }
 });
