@@ -9679,7 +9679,7 @@
           ],
           "hours": [
             {
-              "label": "Aukiolo ja sisäänpääsy",
+              "label": "Kassan aukiolo",
               "kind": "entry",
               "week": [
                 [
@@ -9729,11 +9729,70 @@
                   }
                 ]
               ],
-              "validFrom": "2026-12-07",
-              "validTo": "2026-12-31",
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-07",
               "source": {
                 "url": "https://palvelukartta.hel.fi/fi/unit/40838",
-                "checkedAt": "2026-12-07T17:43:22.149Z"
+                "checkedAt": "2026-12-10T21:15:37.801Z"
+              },
+              "notes": []
+            },
+            {
+              "label": "Yleisöuinti",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 375,
+                    "end": 420
+                  }
+                ],
+                [
+                  {
+                    "start": 375,
+                    "end": 420
+                  }
+                ],
+                [
+                  {
+                    "start": 840,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 375,
+                    "end": 420
+                  },
+                  {
+                    "start": 840,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 840,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1065
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1065
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-07",
+              "source": {
+                "url": "https://palvelukartta.hel.fi/fi/unit/40838",
+                "checkedAt": "2026-12-10T21:15:37.801Z"
               },
               "notes": []
             }
@@ -9741,70 +9800,156 @@
           "holidays": [],
           "exceptions": [
             {
+              "kind": "entry",
               "from": "2026-12-23",
               "to": "2026-12-23",
-              "kind": "entry",
               "intervals": []
             },
             {
+              "kind": "entry",
               "from": "2026-12-24",
               "to": "2026-12-24",
-              "kind": "entry",
               "intervals": []
             },
             {
+              "kind": "entry",
               "from": "2026-12-25",
               "to": "2026-12-25",
-              "kind": "entry",
               "intervals": []
             },
             {
+              "kind": "entry",
               "from": "2026-12-26",
               "to": "2026-12-26",
-              "kind": "entry",
               "intervals": []
             },
             {
+              "kind": "entry",
               "from": "2026-12-31",
               "to": "2026-12-31",
-              "kind": "entry",
               "intervals": []
+            },
+            {
+              "kind": "entry",
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "intervals": []
+            },
+            {
+              "kind": "entry",
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "intervals": [
+                {
+                  "start": 840,
+                  "end": 1170
+                }
+              ]
+            },
+            {
+              "kind": "swim",
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "intervals": []
+            },
+            {
+              "kind": "swim",
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "intervals": []
+            },
+            {
+              "kind": "swim",
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "intervals": []
+            },
+            {
+              "kind": "swim",
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "intervals": []
+            },
+            {
+              "kind": "swim",
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "intervals": []
+            },
+            {
+              "kind": "swim",
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "intervals": []
+            },
+            {
+              "kind": "swim",
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "intervals": [
+                {
+                  "start": 840,
+                  "end": 1200
+                }
+              ]
             }
           ],
           "notices": [],
           "pools": [
             {
-              "name": "Pääallas",
+              "name": "Iso allas",
               "length": 25,
               "kind": "lap",
-              "temperature": 28,
+              "temperature": [
+                28,
+                28
+              ],
               "temperatureSource": {
-                "url": "https://api.lipas.fi/v1/sports-places/505827",
-                "checkedAt": "2026-12-07T17:43:22.149Z"
+                "url": "https://palvelukartta.hel.fi/fi/unit/40838",
+                "checkedAt": "2026-12-10T21:15:37.801Z"
               }
             },
             {
-              "name": "Allas 2",
-              "length": 15,
-              "temperature": 30,
+              "name": "Opetusallas",
+              "length": 14.5,
+              "temperature": [
+                30,
+                30
+              ],
               "temperatureSource": {
-                "url": "https://api.lipas.fi/v1/sports-places/505827",
-                "checkedAt": "2026-12-07T17:43:22.149Z"
-              }
+                "url": "https://palvelukartta.hel.fi/fi/unit/40838",
+                "checkedAt": "2026-12-10T21:15:37.801Z"
+              },
+              "kind": "teaching"
             }
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://palvelukartta.hel.fi/fi/unit/40838",
+                "checkedAt": "2026-12-10T21:15:37.801Z"
+              }
             },
             "hotTub": {
               "available": null
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://liikunta.hel.fi/fi/pages/liikuntapaikat/uimahallit",
+                "checkedAt": "2026-12-10T21:15:37.801Z"
+              }
             },
             "classes": {
               "available": null
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://palvelukartta.hel.fi/fi/unit/40838",
+                "checkedAt": "2026-12-10T21:15:37.801Z"
+              }
             }
           },
           "schedules": [],
@@ -9812,16 +9957,27 @@
           "sources": {
             "hours": {
               "url": "https://palvelukartta.hel.fi/fi/unit/40838",
-              "checkedAt": "2026-12-07T17:43:22.149Z"
+              "checkedAt": "2026-12-10T21:15:37.801Z"
             },
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505827",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "poolMeasurements": {
+              "url": "https://palvelukartta.hel.fi/fi/unit/40838",
+              "checkedAt": "2026-12-10T21:15:37.801Z"
+            },
+            "visit": {
+              "url": "https://palvelukartta.hel.fi/fi/unit/40838",
+              "checkedAt": "2026-12-10T21:15:37.801Z"
             }
           },
           "visit": {
             "notes": [
-              "Naisten vuorot maanantaina klo 14–17.30 ja tiistaina klo 14–18. Tiistain klo 18–20 naisten vuoro on varattava erikseen."
+              "Kaikki maanantain ja tiistain naisten uintivuorot on varattava etukäteen. Varaus ei koske yleisövuoroja.",
+              "Viikonloppuna kassa sulkeutuu klo 17.30 ja uimaseurojen varaus alkaa klo 17.45.",
+              "Isoon altaaseen pääsee loivia portaita pitkin. Pienempään altaaseen on myös luiska. Katso pesu- ja pukutilojen yksityiskohdat palvelukartalta.",
+              "Kuntosalikäynti sisältyy uimahallin pääsymaksuun."
             ],
             "links": [
               {
@@ -9835,6 +9991,14 @@
               {
                 "title": "CC BY 4.0",
                 "url": "https://creativecommons.org/licenses/by/4.0/"
+              },
+              {
+                "title": "Esteettömyystiedot ja altaiden kulkureitit",
+                "url": "https://palvelukartta.hel.fi/fi/unit/40838?t=accessibilityDetails"
+              },
+              {
+                "title": "Kaupungin uimahallit ja naisten vuorojen varaaminen",
+                "url": "https://liikunta.hel.fi/fi/pages/liikuntapaikat/uimahallit"
               }
             ]
           },
@@ -9851,7 +10015,8 @@
               "caption": "Simbassäng",
               "cover": true
             }
-          ]
+          ],
+          "poolCount": 2
         }
       ]
     },
