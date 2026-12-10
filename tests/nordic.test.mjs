@@ -577,11 +577,11 @@ const norwegianPages = {
 };
 const norwegianNow = new Date("2026-12-08T17:00:00Z");
 
-test("Norwegian wiring registry covers exactly the 32 wired venues, five of them browser-only", async () => {
+test("Norwegian wiring registry covers exactly the 34 wired venues, five of them browser-only", async () => {
   const snapshot = await pilot("no");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  assert.equal(norwegianPools.length, 32);
-  assert.equal(new Set(norwegianPools.map(entry => entry.id)).size, 32);
+  assert.equal(norwegianPools.length, 34);
+  assert.equal(new Set(norwegianPools.map(entry => entry.id)).size, 34);
   for (const entry of norwegianPools) {
     assert.ok(ids.has(entry.id), entry.id);
     assert.equal(typeof entry.url, "function");
