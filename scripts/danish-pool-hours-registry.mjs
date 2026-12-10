@@ -96,7 +96,10 @@ import { fetchRoskildeDecember, parseRoskildePublicHours, roskildeId, roskildeUr
 
 import { taarnbyPools } from "./taarnby-pool-hours.mjs";
 
+import { jammerbugtPools } from "./jammerbugt-pool-hours.mjs";
+
 export const danishPools = [
+  ...jammerbugtPools,
   ...taarnbyPools,
   { id: roskildeId, url: roskildeUrl, parse: parseRoskildePublicHours, extra: fetchRoskildeDecember },
   slotsoebadetPool,
