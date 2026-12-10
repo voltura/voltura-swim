@@ -17194,8 +17194,11 @@
           ],
           "hours": [
             {
-              "label": "Yleisöuinti",
+              "label": "Yleisuinti",
               "kind": "swim",
+              "facilityOnly": true,
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-17",
               "week": [
                 [
                   {
@@ -17212,10 +17215,6 @@
                 [
                   {
                     "start": 375,
-                    "end": 525
-                  },
-                  {
-                    "start": 825,
                     "end": 1230
                   }
                 ],
@@ -17244,17 +17243,70 @@
                   }
                 ]
               ],
-              "validFrom": "2026-12-07",
-              "validTo": "2026-12-23",
-              "notes": [],
               "source": {
                 "url": "https://www.urheiluhallit.fi/aukioloajat/kontula/",
-                "checkedAt": "2026-12-07T18:34:10.479Z"
-              }
+                "checkedAt": "2026-12-10T22:58:12.018Z"
+              },
+              "notes": [
+                "Uintiaika päättyy 30 minuuttia ennen hallin sulkemista. Viimeistä sisäänpääsyaikaa ei ole vahvistettu.",
+                "Keskiviikon koululaisuintien aikana yleisö voi käyttää vain osaa altaista."
+              ]
             }
           ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 375,
+                  "end": 990
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1230
+                }
+              ]
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -17309,7 +17361,7 @@
           "sources": {
             "hours": {
               "url": "https://www.urheiluhallit.fi/aukioloajat/kontula/",
-              "checkedAt": "2026-12-07T18:34:10.479Z"
+              "checkedAt": "2026-12-10T22:58:12.018Z"
             },
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505856",
@@ -27123,8 +27175,11 @@
           ],
           "hours": [
             {
-              "label": "Yleisöuinti",
+              "label": "Yleisuinti",
               "kind": "swim",
+              "facilityOnly": true,
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-17",
               "week": [
                 [
                   {
@@ -27169,17 +27224,69 @@
                   }
                 ]
               ],
-              "validFrom": "2026-12-07",
-              "validTo": "2026-12-23",
-              "notes": [],
               "source": {
                 "url": "https://www.urheiluhallit.fi/aukioloajat/makelanrinne/",
-                "checkedAt": "2026-12-07T18:34:10.479Z"
-              }
+                "checkedAt": "2026-12-10T22:58:12.018Z"
+              },
+              "notes": [
+                "Uintiaika päättyy 30 minuuttia ennen hallin sulkemista. Viimeistä sisäänpääsyaikaa ei ole vahvistettu."
+              ]
             }
           ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 375,
+                  "end": 990
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 1230
+                }
+              ]
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -27332,7 +27439,7 @@
           "sources": {
             "hours": {
               "url": "https://www.urheiluhallit.fi/aukioloajat/makelanrinne/",
-              "checkedAt": "2026-12-07T18:34:10.479Z"
+              "checkedAt": "2026-12-10T22:58:12.018Z"
             },
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505911",
@@ -27459,8 +27566,11 @@
           ],
           "hours": [
             {
-              "label": "Yleisöuinti",
+              "label": "Yleisuinti",
               "kind": "swim",
+              "facilityOnly": true,
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-17",
               "week": [
                 [
                   {
@@ -27505,17 +27615,69 @@
                   }
                 ]
               ],
-              "validFrom": "2026-12-07",
-              "validTo": "2026-12-23",
-              "notes": [],
               "source": {
                 "url": "https://www.urheiluhallit.fi/aukioloajat/malmi/",
-                "checkedAt": "2026-12-07T18:34:10.479Z"
-              }
+                "checkedAt": "2026-12-10T22:58:12.018Z"
+              },
+              "notes": [
+                "Uintiaika päättyy 30 minuuttia ennen hallin sulkemista. Viimeistä sisäänpääsyaikaa ei ole vahvistettu."
+              ]
             }
           ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 375,
+                  "end": 990
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1230
+                }
+              ]
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -27588,7 +27750,7 @@
           "sources": {
             "hours": {
               "url": "https://www.urheiluhallit.fi/aukioloajat/malmi/",
-              "checkedAt": "2026-12-07T18:34:10.479Z"
+              "checkedAt": "2026-12-10T22:58:12.018Z"
             },
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/513918",
@@ -45430,8 +45592,11 @@
           ],
           "hours": [
             {
-              "label": "Yleisöuinti",
+              "label": "Yleisuinti",
               "kind": "swim",
+              "facilityOnly": true,
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-17",
               "week": [
                 [
                   {
@@ -45476,17 +45641,69 @@
                   }
                 ]
               ],
-              "validFrom": "2026-12-07",
-              "validTo": "2026-12-23",
-              "notes": [],
               "source": {
                 "url": "https://www.urheiluhallit.fi/aukioloajat/toolo/",
-                "checkedAt": "2026-12-07T18:34:10.479Z"
-              }
+                "checkedAt": "2026-12-10T22:58:12.018Z"
+              },
+              "notes": [
+                "Uintiaika päättyy 30 minuuttia ennen hallin sulkemista. Viimeistä sisäänpääsyaikaa ei ole vahvistettu."
+              ]
             }
           ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 375,
+                  "end": 990
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 1230
+                }
+              ]
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -45554,7 +45771,7 @@
           "sources": {
             "hours": {
               "url": "https://www.urheiluhallit.fi/aukioloajat/toolo/",
-              "checkedAt": "2026-12-07T18:34:10.479Z"
+              "checkedAt": "2026-12-10T22:58:12.018Z"
             },
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505987",
@@ -47255,8 +47472,11 @@
           ],
           "hours": [
             {
-              "label": "Yleisöuinti",
+              "label": "Yleisuinti",
               "kind": "swim",
+              "facilityOnly": true,
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-17",
               "week": [
                 [
                   {
@@ -47313,17 +47533,74 @@
                   }
                 ]
               ],
-              "validFrom": "2026-12-07",
-              "validTo": "2026-12-23",
-              "notes": [],
               "source": {
                 "url": "https://www.urheiluhallit.fi/aukioloajat/kallio/",
-                "checkedAt": "2026-12-07T18:34:10.479Z"
-              }
+                "checkedAt": "2026-12-10T22:58:12.018Z"
+              },
+              "notes": [
+                "Uintiaika päättyy 30 minuuttia ennen hallin sulkemista. Viimeistä sisäänpääsyaikaa ei ole vahvistettu.",
+                "Koululaisuinnit rajoittavat tavallisesti yleisuintia keskiviikosta perjantaihin. Joululomalla 21.12.2026–6.1.2027 ei ole koululaisuinteja. Tämä ei vahvista yleisuintia tavallisten uintijaksojen välissä, esimerkiksi 23. ja 30.12."
+              ]
             }
           ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 375,
+                  "end": 510
+                },
+                {
+                  "start": 840,
+                  "end": 990
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 1230
+                }
+              ]
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -47378,7 +47655,7 @@
           "sources": {
             "hours": {
               "url": "https://www.urheiluhallit.fi/aukioloajat/kallio/",
-              "checkedAt": "2026-12-07T18:34:10.479Z"
+              "checkedAt": "2026-12-10T22:58:12.018Z"
             },
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505803",
