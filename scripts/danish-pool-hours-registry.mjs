@@ -79,7 +79,10 @@ import {
 
 import { aabenraaPools } from "./aabenraa-pool-hours.mjs";
 
+import { copenhagenOutdoorPools } from "./copenhagen-outdoor-season.mjs";
+
 export const danishPools = [
+  ...copenhagenOutdoorPools,
   ...aabenraaPools,
   { id: "dk-frederikshavn-svoemmehal", url: frederikshavnHoursUrl, parse: parseFrederikshavnPool },
   { id: "dk-skagen-kultur-og-fritidscenter", url: skagenHoursUrl, parse: parseSkagenPool, extra: fetchSkagenPoster },
