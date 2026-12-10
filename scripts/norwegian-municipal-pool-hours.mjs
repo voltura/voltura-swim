@@ -76,6 +76,7 @@ import { aquaramaPool } from "./norwegian-aquarama-pool-hours.mjs";
 import { load } from "cheerio";
 import { larvikPools } from "./norwegian-larvik-pool-hours.mjs";
 import { solaPools } from "./norwegian-sola-pool-hours.mjs";
+import { sandnesPools } from "./norwegian-sandnes-pool-hours.mjs";
 
 const noWeekdays = ["mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag", "søndag"];
 // Nynorsk spellings the Høyangerbadet sub-page uses alongside Bokmål
@@ -2413,4 +2414,5 @@ export const norwegianPools = [
   { id: "no-holmen-svommehall", url: holmenPoolUrl, parse: parseHolmenPool },
   ...larvikPools,
   ...solaPools,
+  ...sandnesPools,
 ];

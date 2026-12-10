@@ -305,7 +305,10 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
             if (section.hours.length === 1) section.sources = { ...section.sources, hours: source };
           }
         } else {
-          Object.assign(section, { hours: parsed.hours, ...(!norwegian.ordinaryOnly && { exceptions: parsed.exceptions ?? [] }),
+          // Ordinary-only sources may supply precautionary defaults if no
+          // separate edition is present. Never replace existing exceptions.
+          const exceptions = norwegian.ordinaryOnly && section.exceptions.length ? section.exceptions : parsed.exceptions ?? [];
+          Object.assign(section, { hours: parsed.hours, exceptions,
             sources: { ...section.sources, hours: source } });
           const correction = parsed.visitNoteReplacement;
           if (correction && section.visit?.notes?.includes(correction.before)) {
