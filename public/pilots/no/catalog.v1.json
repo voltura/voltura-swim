@@ -495,14 +495,24 @@
             "directory": {
               "url": "https://svom.no/svommehall/aquarama",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "visit": {
+              "url": "https://aquarama.no/badeland/idrettsbasseng/svomming",
+              "checkedAt": "2026-12-10T22:41:00.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Idrettsbassenget deles inn for publikum, skolesvømming, kurs og idrett. Sjekk operatørens baneplan; 50 m svømming er ikke alltid tilgjengelig."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
                 "url": "https://aquarama.no/badeland"
+              },
+              {
+                "title": "Idrettsbasseng og baneinndeling",
+                "url": "https://aquarama.no/badeland/idrettsbasseng/svomming"
               }
             ]
           },
