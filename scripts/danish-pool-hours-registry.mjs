@@ -77,7 +77,10 @@ import {
   parseHelsingoerStatus, parseSkagenPool, skagenHoursUrl,
 } from "./danish-north-coast-hours.mjs";
 
+import { aabenraaPools } from "./aabenraa-pool-hours.mjs";
+
 export const danishPools = [
+  ...aabenraaPools,
   { id: "dk-frederikshavn-svoemmehal", url: frederikshavnHoursUrl, parse: parseFrederikshavnPool },
   { id: "dk-skagen-kultur-og-fritidscenter", url: skagenHoursUrl, parse: parseSkagenPool, extra: fetchSkagenPoster },
   { id: "dk-helsingoer-svoemmearena", url: helsingoerStatusUrl, parse: parseHelsingoerStatus },

@@ -2,6 +2,10 @@
 
 Run `node scripts/audit-nordic-hours.mjs --live` to inspect the published catalogue for Denmark, Finland, Iceland, Norway and Åland. Omit `--live` to inspect this checkout's reviewed seeds. `noPublicProgramme` is a discovery queue, not proof a facility is closed. Review seasonal sites, saunas, hotels, bookings and member-only activities separately. `stalePublicThisWeek` identifies schedules to repair without replacing their last-good data.
 
+## Goal and integration
+
+Bring Denmark, Finland, Åland, Iceland and Norway up to Sweden's standard for the free Voltura Swim directory: pools, spas, day spas and saunas. Keep audited work in this branch in reviewable commits and leave main and the live catalogue untouched until the later merge. A listing is accounted for when the source supports its public, seasonal, restricted or closed status, or when the checked sources and the remaining uncertainty are recorded. Do not aim for a low unconfirmed count at the expense of accuracy.
+
 ## Source review
 
 - Use Sweden's model: keep the evidence URL and check time on the specific programme, measurement or amenity. Check official parent pages, activity pages, dated calendars, booking pages and operator notices when a directory record is thin. Do not copy one branch's facts to another without an explicit operator statement.
@@ -11,4 +15,12 @@ Run `node scripts/audit-nordic-hours.mjs --live` to inspect the published catalo
 
 ## Next source batches
 
-Use the report's source groups as leads, then regroup by the actual operator rather than treating a directory host as the schedule source. Denmark: Odsherred public-swim tables and Aabenraa facility pages; Finland: LIPAS operator follow-ups and Helsinki Service Map; Iceland: remote municipal pools and spa chains; Norway: municipal follow-ups and mixed public/club slots; Åland: distinguish hotel and member access from ordinary public admission. Re-measure after each batch without inferring access or amenities for unresolved facilities.
+Use the report's source groups as leads, then regroup by the actual operator rather than treating a directory host as the schedule source. Denmark: Odsherred public-swim tables and further municipal batches; Finland: LIPAS operator follow-ups and Helsinki Service Map; Iceland: remote municipal pools and spa chains; Norway: municipal follow-ups and mixed public/club slots; Åland: distinguish hotel and member access from ordinary public admission. Re-measure after each batch without inferring access or amenities for unresolved facilities.
+
+
+## Reviewed batches
+
+| Batch | Newly covered on branch | What remains to review |
+| --- | --- | --- |
+| North coast, Denmark | Skagen and Frederikshavn public hours; Helsingør closure | Dated holiday sources; Helsingør reopening |
+| Aktiv Aabenraa, Denmark | Rødekro and Tinglev public and dated holiday hours; Bov closure | Check regular hours after January; verify Bov reopening separately; confirm last admission before modeling it |

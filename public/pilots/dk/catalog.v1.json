@@ -23002,6 +23002,10 @@
                 "url": "https://svomning.dk/haller/haller_info.php?id=183&tilf=111",
                 "checkedAt": "2026-12-07T16:03:28.976Z"
               }
+            },
+            {
+              "name": "Varmtvandsbassin",
+              "kind": "leisure"
             }
           ],
           "amenities": {
@@ -23015,7 +23019,18 @@
               "available": null
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://aktivaabenraa.dk/svoemmehaller/roedekro-svoemmehal/vandgymnastik-i-roedekro-svoemmehal",
+                "checkedAt": "2026-12-10T20:27:54.438Z"
+              }
+            },
+            "babysim": {
+              "available": true,
+              "source": {
+                "url": "https://aktivaabenraa.dk/svoemmehaller/roedekro-svoemmehal/babysvoemning-i-roedekro-svoemmehal",
+                "checkedAt": "2026-12-10T20:27:54.438Z"
+              }
             }
           },
           "schedules": [],
@@ -23034,8 +23049,12 @@
               "checkedAt": "2026-12-07T16:03:28.976Z"
             },
             "poolMeasurements": {
-              "url": "https://svomning.dk/haller/haller_info.php?id=183&tilf=111",
-              "checkedAt": "2026-12-07T16:03:28.976Z"
+              "url": "https://aktivaabenraa.dk/svoemmehaller/roedekro-svoemmehal",
+              "checkedAt": "2026-12-10T20:27:54.438Z"
+            },
+            "visit": {
+              "url": "https://aktivaabenraa.dk/svoemmehaller/roedekro-svoemmehal",
+              "checkedAt": "2026-12-10T20:27:54.438Z"
             }
           },
           "visit": {
@@ -23044,6 +23063,10 @@
               {
                 "title": "Se åbningstider og adgang",
                 "url": "https://aktivaabenraa.dk/svoemmehaller/priser-og-aabningstider"
+              },
+              {
+                "title": "Bookingkalender",
+                "url": "https://aktivaabenraa.dk/svoemmehaller/roedekro-svoemmehal/bookingkalender"
               }
             ]
           },
@@ -28681,7 +28704,11 @@
               "available": null
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://aktivaabenraa.dk/svoemmehaller/tinglev-svoemmehal/vandgymnastik-i-tinglev-svoemmehal",
+                "checkedAt": "2026-12-10T20:27:54.440Z"
+              }
             }
           },
           "schedules": [],
@@ -28702,6 +28729,10 @@
             "directory": {
               "url": "https://svomning.dk/haller/",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "visit": {
+              "url": "https://aktivaabenraa.dk/svoemmehaller/tinglev-svoemmehal",
+              "checkedAt": "2026-12-10T20:27:54.440Z"
             }
           },
           "visit": {
@@ -28710,6 +28741,10 @@
               {
                 "title": "Se åbningstider og adgang",
                 "url": "https://aktivaabenraa.dk/svoemmehaller/tinglev-svoemmehal/"
+              },
+              {
+                "title": "Bookingkalender",
+                "url": "https://aktivaabenraa.dk/svoemmehaller/tinglev-svoemmehal/bookingkalender"
               }
             ]
           },
