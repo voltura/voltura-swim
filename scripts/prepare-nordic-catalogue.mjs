@@ -200,6 +200,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const mariehamn = facility.id === "ax-mariebad" && section.website === mariebad;
     const finstrom = facility.id === "ax-alands-idrottscenter" && section.website === godby;
     const norwegian = snapshot.market === "no" ? norwegianPools.find(entry => entry.id === facility.id) : undefined;
+    if (norwegian?.through && new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo" }).format(now) > norwegian.through) continue;
     const officialClosure = snapshot.market === "is" && icelandOfficialClosures.find(entry => entry.id === facility.id);
     const iceland = snapshot.market === "is" ? icelandPools.find(entry => entry.id === facility.id) : undefined;
     const danish = snapshot.market === "dk" ? danishPools.find(entry => entry.id === facility.id) : undefined;
@@ -277,8 +278,12 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           }
         }, norwegianFailures, report);
         if (parsed === undefined) continue;
-        if (!parsed.hours.length && !parsed.exceptions?.length) throw new Error("No usable timetable or dated exceptions");
-        if (parsed.hours.length === 0) {
+        if (parsed.closure) {
+          section.closure = parsed.closure;
+          section.sources = { ...section.sources, status: source };
+        } else if (!parsed.hours.length && !parsed.exceptions?.length) {
+          throw new Error("No usable timetable or dated exceptions");
+        } else if (parsed.hours.length === 0) {
           const exceptions = parsed.exceptions ?? [];
           section.exceptions = exceptions;
           // The planner resolves dated exceptions against an hours group.

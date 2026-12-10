@@ -2356,7 +2356,22 @@ export function parseHolmenPool(html, source, id) {
 // until Lenovo confirms the render. Kippermoen, Risenga and Holmen
 // return exceptions only (hours: []) — the wiring keeps the venue's
 // ordinary hours and publishes only their dated exceptions.
+const algardClosureUrl = id => id === "no-algard-svommehall" ? "https://www.gjesdal.kommune.no/aktuelt/algard-svommehall-pusses-opp-slik-at-innbyggere-vil-far-mye-bedre-svommeopplevelser.534265.aspx" : undefined;
+const algardClosureThrough = "2026-12-31";
+
+function parseAlgardClosure(html, source) {
+  const $ = load(html);
+  const notices = $("main p").toArray().filter(node =>
+    $(node).text().trim().endsWith("ikke kan tilby videre svømmeaktivitet i Ålgård Svømmehall i 2026."));
+  if (notices.length !== 1) throw new Error("Missing verified 2026 Ålgård renovation notice");
+  return { closure: {
+    from: "2026-04-13", to: algardClosureThrough, url: source.url,
+    text: "Stengt for rehabilitering ut 2026. Offentlig bading er flyttet til Oltedal. Gjenåpningsdato er ikke fastsatt.",
+  } };
+}
+
 export const norwegianPools = [
+  { id: "no-algard-svommehall", url: algardClosureUrl, parse: parseAlgardClosure, through: algardClosureThrough },
   { id: "no-tromsobadet", url: tromsobadetPoolUrl, parse: parseTromsobadetPool },
   { id: "no-jessheimbadet", url: jessheimbadetPoolUrl, parse: parseJessheimbadetPool, browser: true },
   { id: "no-nes-svommehall", url: nesPoolUrl, parse: parseNesPool, browser: true },
