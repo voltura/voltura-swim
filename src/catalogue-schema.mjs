@@ -52,6 +52,8 @@ export function isCatalogue(data, minimumFacilities = 1) {
       && Object.values(section.sources).every(source)
       && list(section.hours, group => text(group?.label) && kind(group.kind) && source(group.source) && list(group.notes, text)
         && validDates({ from: group.validFrom, to: group.validTo })
+        && optional(group.facilityOnly, flag => flag === true && group.kind === "swim"
+          && group.poolKind === undefined && group.poolLength === undefined && group.poolName === undefined)
         && optional(group.entryBeforeSwim, flag => group.kind === "entry" && flag === true)
         && list(group.week, day => day === null || list(day, interval)) && group.week.length === 7)
       && list(section.holidays, holiday)

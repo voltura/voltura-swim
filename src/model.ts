@@ -16,6 +16,8 @@ export type Hours = {
   poolKind?: Pool["kind"];
   poolLength?: number;
   poolName?: string;
+  /** Published venue timetable, not evidence for any individual basin. */
+  facilityOnly?: true;
   entryBeforeSwim?: true;
   closedOnEvenWeekday?: number;
   week: (Interval[] | null)[];

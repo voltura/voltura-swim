@@ -117,6 +117,7 @@ export function hoursInPeriod(hours: Hours, date: string) {
 export function sameHoursProgramme(left: Hours, right: Hours) {
   return Boolean(left.validFrom && left.validTo && right.validFrom && right.validTo
     && left.label === right.label && left.kind === right.kind && left.source.url === right.source.url
+    && left.facilityOnly === right.facilityOnly
     && left.poolKind === right.poolKind && left.poolLength === right.poolLength && left.poolName === right.poolName);
 }
 
