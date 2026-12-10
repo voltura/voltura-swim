@@ -85,7 +85,19 @@ import { lalandiaPools } from "./lalandia-holiday-hours.mjs";
 
 import { aalborgPools } from "./aalborg-pool-hours.mjs";
 
+import { fetchNaestvedRules, naestvedId, naestvedUrl, parseNaestvedPool } from "./naestved-pool-hours.mjs";
+import { loekkenId, loekkenUrl, parseLoekkenPool } from "./loekken-pool-hours.mjs";
+import { egtvedId, egtvedUrl, fetchEgtvedPosters, parseEgtvedPool } from "./egtved-pool-hours.mjs";
+import { thyregodId, thyregodUrl, parseThyregodHours } from "./thyregod-pool-hours.mjs";
+
+import { slotsoebadetPool } from "./slotsoebadet-pool-hours.mjs";
+
 export const danishPools = [
+  slotsoebadetPool,
+  { id: naestvedId, url: naestvedUrl, parse: parseNaestvedPool, extra: fetchNaestvedRules },
+  { id: loekkenId, url: loekkenUrl, parse: parseLoekkenPool },
+  { id: thyregodId, url: thyregodUrl, parse: parseThyregodHours },
+  { id: egtvedId, url: egtvedUrl, parse: parseEgtvedPool, extra: fetchEgtvedPosters },
   ...aalborgPools,
   ...lalandiaPools,
   ...copenhagenOutdoorPools,

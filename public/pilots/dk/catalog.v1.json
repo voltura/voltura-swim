@@ -5197,9 +5197,171 @@
             9.2611736
           ],
           "website": "https://centerthyregod.dk/svommehal-badeland",
-          "hours": [],
+          "hours": [
+            {
+              "label": "Offentlig svømning",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 360,
+                    "end": 480
+                  },
+                  {
+                    "start": 1020,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 1170,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 480
+                  },
+                  {
+                    "start": 570,
+                    "end": 720
+                  },
+                  {
+                    "start": 960,
+                    "end": 1170
+                  }
+                ],
+                null,
+                [
+                  {
+                    "start": 360,
+                    "end": 480
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 820
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 820
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-10",
+              "source": {
+                "url": "https://centerthyregod.dk/svommehal-badeland",
+                "checkedAt": "2026-12-10T21:42:46.929Z"
+              },
+              "notes": [
+                "Den særskilte voksentid onsdag 15.00–16.00 er ikke medregnet i tiderne for alle."
+              ]
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-19",
+              "to": "2026-12-19",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-20",
+              "to": "2026-12-20",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-21",
+              "to": "2026-12-21",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-22",
+              "to": "2026-12-22",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-02",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-03",
+              "to": "2027-01-03",
+              "kind": "swim",
+              "unconfirmed": true
+            }
+          ],
           "notices": [],
           "pools": [],
           "amenities": {
@@ -5221,7 +5383,7 @@
           "sources": {
             "hours": {
               "url": "https://centerthyregod.dk/svommehal-badeland",
-              "checkedAt": ""
+              "checkedAt": "2026-12-10T21:42:46.929Z"
             },
             "facts": {
               "url": "https://centerthyregod.dk/svommehal-badeland",
@@ -5230,10 +5392,17 @@
             "directory": {
               "url": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "visit": {
+              "url": "https://centerthyregod.dk/svommehal-badeland",
+              "checkedAt": "2026-12-10T21:42:46.929Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Onsdag kl. 15.00–16.00 er kun for voksne. For alle andre starter den efterfølgende badetid kl. 16.00.",
+              "Centeret ændrer åbningstiderne i skoleferierne. Tjek med svømmehallen om julen."
+            ],
             "links": [
               {
                 "title": "Se åbningstider og adgang",
@@ -6245,9 +6414,166 @@
             9.318781
           ],
           "website": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/",
-          "hours": [],
+          "hours": [
+            {
+              "label": "Svømmehallens åbningstider",
+              "kind": "swim",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-10",
+              "notes": [
+                "Dagsbilletter sælges i caféen. Tjek caféens åbningstid."
+              ],
+              "source": {
+                "url": "https://egtvedimc.dk/onewebmedia/Sv%C3%B8mmetider%20vinter%202025%20%282%29.png",
+                "checkedAt": "2026-12-10T21:39:57.848Z"
+              }
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-21",
+              "to": "2026-12-21",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 600,
+                  "restricted": true
+                }
+              ],
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-22",
+              "to": "2026-12-22",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 600,
+                  "restricted": true
+                }
+              ],
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 900,
+                  "restricted": true
+                }
+              ],
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 900,
+                  "restricted": true
+                }
+              ],
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 900,
+                  "restricted": true
+                }
+              ],
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-02",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 900,
+                  "restricted": true
+                }
+              ],
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-03",
+              "to": "2027-01-03",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 900,
+                  "restricted": true
+                }
+              ],
+              "unconfirmed": true
+            }
+          ],
           "notices": [],
           "pools": [],
           "amenities": {
@@ -6268,20 +6594,37 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/",
-              "checkedAt": ""
+              "url": "https://egtvedimc.dk/faciliteter/svoemmehal",
+              "checkedAt": "2026-12-10T21:39:57.848Z"
             },
             "facts": {
               "url": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "visit": {
+              "url": "https://egtvedimc.dk/faciliteter/svoemmehal",
+              "checkedAt": "2026-12-10T21:39:57.848Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Dagsbilletter sælges kun i caféen. Der er ikke offentliggjort et tidspunkt for sidste indgang. Omklædningsrummet skal forlades senest 15 minutter efter badetidens afslutning.",
+              "Svømmehallens normale tider: man–fre 06.15–08.00; tirsdag også 15.00–16.30 og 20.00–21.30; torsdag også 19.30–21.00; fredag også 15.30–18.00; lør–søn 10.00–15.00.",
+              "Juleferien 2026–27: 21.–22.12 kl. 07.00–10.00 og 27.–29.12 samt 2.–3.1 kl. 10.00–15.00. Tjek billetsalg før afgang.",
+              "Caféens åbningstider afviger fra svømmehallens. Fredag er caféen normalt lukket undtagen ved arrangementer. Det er ikke bekræftet, hvornår dagsbilletter kan købes i juleferien."
+            ],
             "links": [
               {
                 "title": "Se åbningstider og adgang",
                 "url": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/"
+              },
+              {
+                "title": "Svømmehallens åbningstider, ferieplakat og cafébilletter",
+                "url": "https://egtvedimc.dk/faciliteter/svoemmehal"
+              },
+              {
+                "title": "Caféens egne åbningstider",
+                "url": "https://egtvedimc.dk/Cafe6040/"
               }
             ]
           },
@@ -19935,15 +20278,37 @@
               "lanesSource": {
                 "url": "https://svomning.dk/haller/haller_info.php?id=127&tilf=111",
                 "checkedAt": "2026-12-07T15:38:04.198Z"
+              },
+              "temperatureApproximate": 26.5,
+              "temperatureSource": {
+                "url": "https://lic.dk/svoemmehal",
+                "checkedAt": "2026-12-10T22:40:00.000Z"
+              }
+            },
+            {
+              "name": "Varmtvandsbassin",
+              "kind": "leisure",
+              "temperatureApproximate": 33,
+              "temperatureSource": {
+                "url": "https://lic.dk/svoemmehal",
+                "checkedAt": "2026-12-10T22:40:00.000Z"
               }
             }
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://lic.dk/svoemmehal",
+                "checkedAt": "2026-12-10T22:40:00.000Z"
+              }
             },
             "hotTub": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://lic.dk/svoemmehal",
+                "checkedAt": "2026-12-10T22:40:00.000Z"
+              }
             },
             "gym": {
               "available": null
@@ -19964,16 +20329,24 @@
               "checkedAt": "2026-12-07T15:38:04.198Z"
             },
             "poolMeasurements": {
-              "url": "https://svomning.dk/haller/haller_info.php?id=127&tilf=111",
-              "checkedAt": "2026-12-07T15:38:04.198Z"
+              "url": "https://lic.dk/svoemmehal",
+              "checkedAt": "2026-12-10T22:40:00.000Z"
             },
             "directory": {
               "url": "https://svomning.dk/haller/",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "visit": {
+              "url": "https://lic.dk/svoemmehal",
+              "checkedAt": "2026-12-10T22:40:00.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Morgensvømning mandag, onsdag og fredag kl. 06:30–08:00 er kun for medlemmer.",
+              "Det 25 m lange bassin har seks afmærkede baner og vipper på 1 og 3 m. Antal baner, som er tilgængelige for motionssvømning, er ikke oplyst.",
+              "Varmtvandsbassinet måler 8,5 × 14,5 m. Spa-badet er ca. 37 °C med plads til syv personer. Separate saunaer og en vandrutschebane."
+            ],
             "links": [
               {
                 "title": "Se åbningstider og adgang",
@@ -21432,19 +21805,89 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Aqua Arena",
+              "kind": "lap",
+              "length": 50,
+              "lanes": 8,
+              "lanesSource": {
+                "url": "https://www.naestvedsvoemmehal.dk/bassiner-og-faciliteter",
+                "checkedAt": "2026-12-10T22:43:00.000Z"
+              },
+              "temperature": [
+                26.5,
+                26.5
+              ],
+              "temperatureSource": {
+                "url": "https://www.naestvedsvoemmehal.dk/bassiner-og-faciliteter",
+                "checkedAt": "2026-12-10T22:43:00.000Z"
+              }
+            },
+            {
+              "name": "Springdybet",
+              "kind": "leisure",
+              "length": 25,
+              "lanes": 4,
+              "lanesSource": {
+                "url": "https://www.naestvedsvoemmehal.dk/bassiner-og-faciliteter",
+                "checkedAt": "2026-12-10T22:43:00.000Z"
+              },
+              "temperature": [
+                30,
+                30
+              ],
+              "temperatureSource": {
+                "url": "https://www.naestvedsvoemmehal.dk/bassiner-og-faciliteter",
+                "checkedAt": "2026-12-10T22:43:00.000Z"
+              }
+            },
+            {
+              "name": "Plaskelandet",
+              "kind": "leisure"
+            }
+          ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.naestvedsvoemmehal.dk/bassiner-og-faciliteter",
+                "checkedAt": "2026-12-10T22:43:00.000Z"
+              }
             },
             "hotTub": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.naestvedsvoemmehal.dk/bassiner-og-faciliteter",
+                "checkedAt": "2026-12-10T22:43:00.000Z"
+              }
             },
             "gym": {
               "available": null
             },
             "classes": {
               "available": null
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.naestvedsvoemmehal.dk/bassiner-og-faciliteter",
+                "checkedAt": "2026-12-10T22:43:00.000Z"
+              }
+            },
+            "divingTower": {
+              "available": true,
+              "source": {
+                "url": "https://www.naestvedsvoemmehal.dk/bassiner-og-faciliteter",
+                "checkedAt": "2026-12-10T22:43:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.naestvedsvoemmehal.dk/planlaeg-dit-besoeg",
+                "checkedAt": "2026-12-10T22:43:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -21455,16 +21898,36 @@
               "checkedAt": ""
             },
             "facts": {
+              "url": "https://www.naestvedsvoemmehal.dk/bassiner-og-faciliteter",
+              "checkedAt": "2026-12-10T22:43:00.000Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.naestvedsvoemmehal.dk/bassiner-og-faciliteter",
+              "checkedAt": "2026-12-10T22:43:00.000Z"
+            },
+            "visit": {
               "url": "https://www.naestvedsvoemmehal.dk/planlaeg-dit-besoeg",
-              "checkedAt": "2026-12-07T15:38:04.198Z"
+              "checkedAt": "2026-12-10T22:43:00.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Aqua Arena har otte fysiske baner. Offentlig banesvømning kan foregå på kortere baner, når bassinet er delt. Se den aktuelle baneoversigt for længde og tilgængelighed.",
+              "Der er rampe med gelænder til 25 m-bassinet og varmtvandsbassinet samt en PandaPool-lift til blandt andet 50 m-bassinet. Handicapomklædningen har brede døre, leje og loftlift.",
+              "Fælles finsk sauna, dampbad og infrarød sauna er adskilt fra saunagus, hvor aldersgrænsen er 16 år. Varmtvandsbassinet og aktiviteter har egen oversigt."
+            ],
             "links": [
               {
                 "title": "Se åbningstider og adgang",
                 "url": "https://www.naestvedsvoemmehal.dk/planlaeg-dit-besoeg"
+              },
+              {
+                "title": "Bassiner og officiel baneoversigt",
+                "url": "https://www.naestvedsvoemmehal.dk/bassiner-og-faciliteter"
+              },
+              {
+                "title": "Adgang, baderegler og saunagus",
+                "url": "https://www.naestvedsvoemmehal.dk/spoergsmaal-og-svar"
               }
             ]
           },
@@ -21476,7 +21939,8 @@
               "caption": "Simbassäng",
               "cover": true
             }
-          ]
+          ],
+          "poolCount": 7
         }
       ]
     },
@@ -25557,14 +26021,28 @@
             "directory": {
               "url": "https://svomning.dk/haller/",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "visit": {
+              "url": "https://akturum.dk/event/nytaarsgus/",
+              "checkedAt": "2026-12-10T22:40:00.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Jule- og nytårsgus er særskilte saunaarrangementer, ikke svømme- eller indgangstider. Nytårsgus 31. december 2026 kl. 10:00–10:45 kræver tilkøbsbillet ud over almindelig entré."
+            ],
             "links": [
               {
                 "title": "Se åbningstider og adgang",
                 "url": "https://akturum.dk/slotssobadet/"
+              },
+              {
+                "title": "Offentlige svømme- og juleåbningstider",
+                "url": "https://akturum.dk/slotssobadet/aabningstider/"
+              },
+              {
+                "title": "Særskilt nytårsgus 2026",
+                "url": "https://akturum.dk/event/nytaarsgus/"
               }
             ]
           },
@@ -32874,14 +33352,31 @@
             "directory": {
               "url": "https://svomning.dk/haller/",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "visit": {
+              "url": "https://www.waterwellness.dk/priser-og-abningstider/abningstider",
+              "checkedAt": "2026-12-10T22:43:00.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Konkurrencebassinet, almindelige tider i vandet: mandag–torsdag 06:00–20:30, fredag 06:00–18:30, lørdag–søndag 08:00–17:30. Svømmehallen sælger enkeltbillet til konkurrencebassinet. Broen kan dele bassinet, så 25 eller 50 m afhænger af opdelingen; banelængde og antal ledige baner er ikke bekræftet for et bestemt tidspunkt.",
+              "Badeland har en anden billet. Almindelige tider i vandet: mandag–torsdag 11:00–19:30, fredag 11:00–18:30, lørdag–søndag 08:00–17:30. Varmtvandsbassinet er udlejet på hverdage 08:00–16:00 uden for skoleferier og helligdage.",
+              "Operatøren kalder gæster op af bassinerne 30 minutter før afdelingen lukker. Det er ikke en oplyst sidste indgangstid. De almindelige tider er ikke en bekræftelse af åbning 24.–26. eller 31. december 2026 eller 1. januar 2027.",
+              "Wellness har sin egen adgang og er normalt for gæster fra 18 år. Familiewellness den første søndag i måneden 14:30–18:00 er et særskilt tilbud; de almindelige svømmetider gælder ikke wellness."
+            ],
             "links": [
               {
-                "title": "Se åbningstider og adgang",
-                "url": "https://www.waterwellness.dk/"
+                "title": "Offentlige tider efter afdeling",
+                "url": "https://www.waterwellness.dk/priser-og-abningstider/abningstider"
+              },
+              {
+                "title": "Konkurrencebassinet og svømmebillet",
+                "url": "https://www.waterwellness.dk/svommehal"
+              },
+              {
+                "title": "Særskilt adgang til wellness",
+                "url": "https://www.waterwellness.dk/wellness"
               }
             ]
           },
