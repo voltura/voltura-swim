@@ -72,6 +72,7 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
     }
     const includeHours = (section: Section, group: Hours) => {
       if (filters.plan?.programme && swimProgrammeKey(group) !== filters.plan.programme) return false;
+      if (group.facilityOnly && (filters.length || filters.temperature || filters.plan?.length || filters.plan?.temperature)) return false;
       if (!filters.length && !filters.temperature) return true;
       const pools = matchingPools(section);
       if (group.poolName) return pools.some(pool => pool.name === group.poolName);
@@ -93,7 +94,7 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
         if (hours.kind !== "swim" || !includeHours(section, hours)) return [];
         const pools = matchingPools(section).filter(pool => (!hours.poolName || pool.name === hours.poolName)
           && (!hours.poolLength || swimmingLength(pool) === hours.poolLength) && (!hours.poolKind || pool.kind === hours.poolKind));
-        const lengths = hours.poolLength ? [hours.poolLength] : filters.length ? [filters.length]
+        const lengths = hours.facilityOnly ? [] : hours.poolLength ? [hours.poolLength] : filters.length ? [filters.length]
           : [...new Set(pools.map(swimmingLength))];
         return plannedSwimWindows(section, hours, now, plan).filter(({ swimFrom }) => !duration || !lengths.length
           || lengths.some(length => !length || !hours.poolName && swimmingPoolCount(section, length) > 1 || !laneClosures.some(closure =>

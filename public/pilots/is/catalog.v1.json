@@ -16540,6 +16540,7 @@
           "hours": [
             {
               "kind": "swim",
+              "facilityOnly": true,
               "label": "Vetraropnun",
               "week": [
                 [
@@ -16650,6 +16651,7 @@
             },
             {
               "kind": "swim",
+              "facilityOnly": true,
               "label": "Sumaropnun",
               "week": [
                 [

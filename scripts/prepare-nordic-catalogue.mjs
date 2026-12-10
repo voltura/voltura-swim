@@ -342,7 +342,9 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         if (parsed.hours.length === 0) {
           section.exceptions = parsed.exceptions;
         } else {
-          Object.assign(section, { hours: parsed.hours, exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
+          Object.assign(section, { hours: parsed.hours, exceptions: parsed.exceptions ?? [], sources: {
+            ...section.sources, hours: source, ...(parsed.specialHours && { specialHours: parsed.specialHours }),
+          } });
         }
       } else if (danish) {
         // Wired Danish pools: resilient fetch (16 s timeout, retries
