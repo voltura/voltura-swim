@@ -35834,23 +35834,16 @@
           "notices": [],
           "pools": [
             {
-              "name": "Pääallas",
-              "length": 31,
-              "kind": "lap",
-              "temperature": 32,
-              "temperatureSource": {
-                "url": "https://api.lipas.fi/v1/sports-places/505944",
-                "checkedAt": "2026-12-07T17:43:22.149Z"
-              }
-            },
-            {
               "name": "Allas 2",
               "length": 25,
               "kind": "lap",
-              "temperature": 28,
+              "temperature": [
+                27,
+                27
+              ],
               "temperatureSource": {
-                "url": "https://api.lipas.fi/v1/sports-places/505944",
-                "checkedAt": "2026-12-07T17:43:22.149Z"
+                "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/uimahallin-altaat/",
+                "checkedAt": "2026-12-10T23:19:00.000Z"
               }
             },
             {
@@ -35883,16 +35876,42 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/uimahallin-muut-tilat/",
+                "checkedAt": "2026-12-10T23:19:00.000Z"
+              }
             },
             "hotTub": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/uimahallin-altaat/",
+                "checkedAt": "2026-12-10T23:19:00.000Z"
+              }
             },
             "gym": {
               "available": null
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/uimakoulut/",
+                "checkedAt": "2026-12-10T23:19:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/esteettomyys-uimahallissa/",
+                "checkedAt": "2026-12-10T23:19:00.000Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/",
+                "checkedAt": "2026-12-10T23:19:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -35905,11 +35924,20 @@
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505944",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "visit": {
+              "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/uimahallin-altaat/",
+              "checkedAt": "2026-12-10T23:19:00.000Z"
             }
           },
           "visit": {
             "notes": [
-              "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä."
+              "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä.",
+              "Kunto- ja kilpauintiallas on 25 m, siinä on kuusi fyysistä rataa ja veden lämpötila on kaupungin mukaan 27 °C. Ratavaraustilanne tarkistetaan erikseen.",
+              "Sisähallissa on lisäksi opetusallas (29 °C), hyppyallas (27 °C), virkistysallas (29 °C), tenava-allas (32 °C), kylmävesiallas (8–11 °C) ja poreallas (32 °C). Vesiliukumäki on 23 m pitkä. Opetus- ja hyppyallas eivät ole yleisön käytössä lasten uimakoulujen tai aikuisten ja senioreiden vesiliikuntaryhmien aikana.",
+              "25 m altaassa ja hyppyaltaassa on allasnostin. Virkistysaltaaseen pääsee pyörätuolilla. Esteettömiin naisten keltaiseen ja miesten siniseen pukuhuoneeseen pääsee hissillä.",
+              "Eri sukupuolta olevan avustajan kanssa varataan tilaussauna puhelimitse. Tässä tapauksessa varaus maksaa tavallisen sisäänpääsymaksun. Tämä ei ole yleinen uimahallin varausvaatimus.",
+              "Pesutiloissa on tavallinen sauna ja höyrysauna. Hallissa on lounaskahvila Toffes sekä erikseen ilmoittauduttavia uimakouluja."
             ],
             "links": [
               {
@@ -35927,6 +35955,22 @@
               {
                 "title": "Porvoon kaupungin poikkeavat aukioloajat",
                 "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/uimahallin-poikkeavat-aukioloajat/"
+              },
+              {
+                "title": "Kaupungin allaskuvaus ja ratavaraukset",
+                "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/uimahallin-altaat/"
+              },
+              {
+                "title": "Esteettömyys ja avustajan kanssa asiointi",
+                "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/esteettomyys-uimahallissa/"
+              },
+              {
+                "title": "Saunat ja hallin muut tilat",
+                "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/uimahallin-muut-tilat/"
+              },
+              {
+                "title": "Uimakoulut ja ilmoittautuminen",
+                "url": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/uimakoulut/"
               }
             ]
           },
