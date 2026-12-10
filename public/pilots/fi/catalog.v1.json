@@ -32005,8 +32005,15 @@
           ],
           "hours": [
             {
-              "label": "Sisäänpääsyajat",
+              "label": "Kassan aukiolo",
               "kind": "entry",
+              "source": {
+                "url": "https://palvelukartta.hel.fi/fi/unit/40774",
+                "checkedAt": "2026-12-10T21:12:58.747Z"
+              },
+              "validFrom": "2026-08-31",
+              "validTo": "2027-05-30",
+              "notes": [],
               "week": [
                 [
                   {
@@ -32050,23 +32057,88 @@
                     "end": 990
                   }
                 ]
-              ],
-              "validFrom": "2026-12-07",
-              "validTo": "2026-12-31",
+              ]
+            },
+            {
+              "label": "Yleisöuinti",
+              "kind": "swim",
               "source": {
                 "url": "https://palvelukartta.hel.fi/fi/unit/40774",
-                "checkedAt": "2026-12-07T17:43:22.149Z"
+                "checkedAt": "2026-12-10T21:12:58.747Z"
               },
-              "notes": []
+              "validFrom": "2026-08-31",
+              "validTo": "2027-05-30",
+              "notes": [],
+              "week": [
+                [
+                  {
+                    "start": 420,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 1080
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 1020
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 1020
+                  }
+                ]
+              ]
             }
           ],
           "holidays": [],
           "exceptions": [
             {
+              "from": "2026-12-06",
+              "to": "2026-12-06",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
               "from": "2026-12-12",
               "to": "2026-12-12",
               "kind": "entry",
               "intervals": []
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 900
+                }
+              ]
             },
             {
               "from": "2026-12-24",
@@ -32087,17 +32159,6 @@
               "intervals": []
             },
             {
-              "from": "2026-12-23",
-              "to": "2026-12-23",
-              "kind": "entry",
-              "intervals": [
-                {
-                  "start": 420,
-                  "end": 900
-                }
-              ]
-            },
-            {
               "from": "2026-12-31",
               "to": "2026-12-31",
               "kind": "entry",
@@ -32107,55 +32168,280 @@
                   "end": 900
                 }
               ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-05",
+              "to": "2027-01-05",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-03-26",
+              "to": "2027-03-26",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-03-27",
+              "to": "2027-03-27",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-03-28",
+              "to": "2027-03-28",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-03-29",
+              "to": "2027-03-29",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-04-30",
+              "to": "2027-04-30",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-05-01",
+              "to": "2027-05-01",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-05-06",
+              "to": "2027-05-06",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-05-16",
+              "to": "2027-05-16",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-06",
+              "to": "2026-12-06",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-12",
+              "to": "2026-12-12",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 930
+                }
+              ]
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 930
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-05",
+              "to": "2027-01-05",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-03-26",
+              "to": "2027-03-26",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-03-27",
+              "to": "2027-03-27",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-03-28",
+              "to": "2027-03-28",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-03-29",
+              "to": "2027-03-29",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-04-30",
+              "to": "2027-04-30",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-05-01",
+              "to": "2027-05-01",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-05-06",
+              "to": "2027-05-06",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-05-16",
+              "to": "2027-05-16",
+              "kind": "swim",
+              "unconfirmed": true
             }
           ],
           "notices": [],
           "pools": [
             {
-              "name": "Pääallas",
+              "name": "Iso allas",
               "length": 25,
               "kind": "lap",
-              "temperature": 27,
+              "temperature": [
+                26,
+                26
+              ],
               "temperatureSource": {
-                "url": "https://api.lipas.fi/v1/sports-places/505943",
-                "checkedAt": "2026-12-07T17:43:22.149Z"
+                "url": "https://palvelukartta.hel.fi/fi/unit/40774",
+                "checkedAt": "2026-12-10T21:12:58.747Z"
               }
             },
             {
-              "name": "Allas 2",
+              "name": "Opetusallas",
               "length": 16,
-              "temperature": 27,
+              "temperature": [
+                26,
+                26
+              ],
               "temperatureSource": {
-                "url": "https://api.lipas.fi/v1/sports-places/505943",
-                "checkedAt": "2026-12-07T17:43:22.149Z"
-              }
+                "url": "https://palvelukartta.hel.fi/fi/unit/40774",
+                "checkedAt": "2026-12-10T21:12:58.747Z"
+              },
+              "kind": "teaching"
             },
             {
-              "name": "Allas 3",
+              "name": "Lasten allas",
               "length": 9,
-              "temperature": 28,
+              "temperature": [
+                28,
+                28
+              ],
               "temperatureSource": {
-                "url": "https://api.lipas.fi/v1/sports-places/505943",
-                "checkedAt": "2026-12-07T17:43:22.149Z"
-              }
+                "url": "https://palvelukartta.hel.fi/fi/unit/40774",
+                "checkedAt": "2026-12-10T21:12:58.747Z"
+              },
+              "kind": "leisure"
             }
           ],
           "amenities": {
             "sauna": {
               "available": true,
+              "count": 5,
               "source": {
                 "url": "https://palvelukartta.hel.fi/fi/unit/40774",
-                "checkedAt": "2026-12-07T17:43:22.149Z"
+                "checkedAt": "2026-12-10T21:12:58.747Z"
               }
             },
             "hotTub": {
               "available": null
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://palvelukartta.hel.fi/fi/unit/40774",
+                "checkedAt": "2026-12-10T21:12:58.747Z"
+              }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://palvelukartta.hel.fi/fi/unit/40774",
+                "checkedAt": "2026-12-10T21:12:58.747Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://palvelukartta.hel.fi/fi/unit/40774",
+                "checkedAt": "2026-12-10T21:12:58.747Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://palvelukartta.hel.fi/fi/unit/40774",
+                "checkedAt": "2026-12-10T21:12:58.747Z"
+              }
+            },
+            "divingTower": {
+              "available": false,
+              "source": {
+                "url": "https://palvelukartta.hel.fi/fi/unit/40774",
+                "checkedAt": "2026-12-10T21:12:58.747Z"
+              }
             }
           },
           "schedules": [],
@@ -32163,15 +32449,28 @@
           "sources": {
             "hours": {
               "url": "https://palvelukartta.hel.fi/fi/unit/40774",
-              "checkedAt": "2026-12-07T17:43:22.149Z"
+              "checkedAt": "2026-12-10T21:12:58.747Z"
             },
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505943",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "poolMeasurements": {
+              "url": "https://palvelukartta.hel.fi/fi/unit/40774",
+              "checkedAt": "2026-12-10T21:12:58.747Z"
+            },
+            "visit": {
+              "url": "https://palvelukartta.hel.fi/fi/unit/40774",
+              "checkedAt": "2026-12-10T21:12:58.747Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Isoon altaaseen ja opetusaltaaseen pääsee allashissillä tai loivia portaita pitkin. Lastenaltaaseen ei ole esteetöntä pääsyä.",
+              "Esteettömän pesutilan ja saunan voi varata maksutta kassalta tai puhelimitse. Varausehto ei koske yleisöuintia.",
+              "Hyppytorni on käytössä vain seurojen varatuilla vuoroilla.",
+              "Kuntosalikäynti ja virtuaalinen Hydrohex-vesijumppa sisältyvät pääsymaksuun."
+            ],
             "links": [
               {
                 "title": "Aukiolo ja sisäänpääsy",
@@ -32184,6 +32483,10 @@
               {
                 "title": "CC BY 4.0",
                 "url": "https://creativecommons.org/licenses/by/4.0/"
+              },
+              {
+                "title": "Esteettömyystiedot ja allashissit",
+                "url": "https://palvelukartta.hel.fi/fi/unit/40774?t=accessibilityDetails"
               }
             ]
           },
@@ -32214,7 +32517,8 @@
               "caption": "Simbassäng",
               "cover": false
             }
-          ]
+          ],
+          "poolCount": 3
         }
       ]
     },
