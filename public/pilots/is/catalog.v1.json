@@ -5220,8 +5220,7 @@
               "Hægt er að kaupa aðgang að heilsulindinni og bóka tíma.",
               "Spa facilities available.",
               "No lap pool; hot tubs and cold tub.",
-              "Day entry includes gym, robe and towel; reservation needed.",
-              "Spa hours (official opening-hours page, checked 2026-12-08): Mon–Fri 07:00–19:00, Sat 09:00–18:00, Sun 10:00–17:00; gym hours differ (Mon–Thu 06:00–22:00, Fri 06:00–21:00, Sat 08:00–18:00, Sun 09:00–18:00). Hours left unchanged in this patch — see report."
+              "Day entry includes gym, robe and towel; reservation needed."
             ],
             "links": [
               {
@@ -8343,8 +8342,7 @@
               "Reykjavik Spa Askja is inside Hotel Reykjavik Askja, formerly Berjaya Reykjavik Natura Hotel.",
               "Heated indoor pool (floatation), sauna, relaxation room, hot saltwater tub, white-noise room; lounge with fireplace, drinks and light dishes after 14:00.",
               "Admission 6,900 ISK, hotel guests 3,800 ISK; last admission 30 minutes before closing.",
-              "Children of hotel guests (12 and under) welcome with adults weekdays 11:00–15:00, weekends 10:00–13:00 (spa booking page).",
-              "Holiday hours on the official page: 24 Dec 08:30–12:30, 26 Dec 10:00–16:30, 31 Dec 08:30–13:00, 25 Dec and 1 Jan closed. Hours left 'unchanged' in this patch — see report."
+              "Children of hotel guests (12 and under) welcome with adults weekdays 11:00–15:00, weekends 10:00–13:00 (spa booking page)."
             ],
             "links": [
               {
@@ -8460,8 +8458,7 @@
             "notes": [
               "Skráð aðstaða er heiti potturinn og vaðlaugin við þjónustumiðstöðina. Aðgengi að sjópotinum fer eftir sjávarföllum.",
               "Geothermal beach (Ylströndin), not a swimming pool; sea lagoon open in summer only.",
-              "Public day access: adults 1,500 kr, children 0–9 free with a guardian, 10–17 400 kr (official page, checked 2026-12-08).",
-              "Winter hours on the official page (checked 2026-12-08): Tue–Fri 11:00–19:00, Sat 11:00–16:00, Mon/Sun closed; summer daily 10:00–19:00. Hours left unchanged in this patch — see report."
+              "Public day access: adults 1,500 kr, children 0–9 free with a guardian, 10–17 400 kr (official page, checked 2026-12-08)."
             ],
             "links": [
               {
@@ -9144,7 +9141,7 @@
           "visit": {
             "notes": [
               "The pool and gym are closed for renovation. The sports hall is open.",
-              "Pre-closure facilities (not currently available): outdoor pool with slide, 2 hot tubs, cold tub, gym, sports hall."
+              "Pre-closure facilities (not currently available): outdoor pool with slide, 2 hot tubs, cold tub, and gym."
             ],
             "links": [
               {
@@ -11033,7 +11030,7 @@
             "notes": [
               "Spa facilities available.",
               "16.68 x 8.00 m pool, hot tub, spacious steam-bath room with rest benches (hvíldarbekkir). Described by the operator as a 'vellíðunarlaug' (wellness pool).",
-              "Steam bath only on the official page — dry sauna + infrared sauna are laug.is/sundlaugar.is-only (2023-24 renovation claims), unverified on skeidgnup.is. Sauna stays null.",
+              "The operator lists a steam bath. A dry sauna has not been confirmed.",
               "Gym in the basement, opened 17 Jun 2025, daily 06:00-22:00. Annual-pass holders only (access code); annual pass includes gym.",
               "Entry stops 30 min before close."
             ],
@@ -18713,7 +18710,7 @@
           "visit": {
             "notes": [
               "Hot tubs, steam bath, gym, sports hall. Group classes exist ('hópatímar í líkamsræktarsal eða sundlaug' — participants need centre access).",
-              "Steam bath only — dry sauna is sundlaugar.is-only, unverified. Sauna stays null.",
+              "The operator lists a steam bath. A dry sauna has not been confirmed.",
               "Entry stops 20 min before close. Holiday openings are announced on gogg.is."
             ],
             "links": [
@@ -25600,8 +25597,7 @@
               "Spa tiers Slaka / Njóta / Dekra; Vök Bistro on site with its own hours (summer daily 12:00-21:00, winter Fri-Sun 12:00-21:00; kitchen closes 21:00).",
               "Timed-entry tickets; book online in advance strongly advised — walk-ins are NOT accepted 1 Jun-31 Aug (operator FAQ). Last entry 45 min before closing; out of pools 15 min before closing.",
               "Under-16s must be accompanied by a guardian; 16+ may enter alone.",
-              "Accessibility: specialised pool-entry wheelchair can be borrowed; guests needing help in changing rooms get complimentary admission for a personal assistant if booked in advance by email.",
-              "Operator homepage currently carries a notice that email is unreachable due to a Microsoft outage — contact by phone or social media meanwhile; booking confirmations/gift cards cannot be sent by email."
+              "Accessibility: specialised pool-entry wheelchair can be borrowed; guests needing help in changing rooms get complimentary admission for a personal assistant if booked in advance by email."
             ],
             "links": [
               {
