@@ -4,6 +4,8 @@ import { fetchSourceResponse, readSourceResponse } from "./source-response.mjs";
 import { fetchNordicSource } from "./nordic-source-resilience.mjs";
 
 export const frederikshavnHoursUrl = "https://svommehal.frederikshavn.dk/aabningstider/";
+export const frederikshavnChristmasPosterUrl = "https://svommehal.frederikshavn.dk/wp-content/uploads/2026/12/Julelukket-1-1.png";
+const frederikshavnChristmasSha = "e147badb00f02b6c38ba281778caa874bc1963403ae575b5b04d0972c44126f8";
 export const skagenHoursUrl = "https://skfc.dk/svoemmehal-aabningstider/";
 export const skagenPosterUrl = "https://skfc.dk/wp-content/uploads/2026/05/Aabningstider2026_Alm_FB.jpg";
 export const helsingoerStatusUrl = "https://helsingor.halbooking.dk/newlook/default.asp?f=skiftprefix&pid=02";
@@ -55,6 +57,67 @@ export function parseFrederikshavnPool(html, source) {
       hours("entry", "Sidste indgang", entryWeek(week,60), ...dates[season], source)];
   });
   return { hours: schedules, exceptions: christmasUnknown(winterYear) };
+}
+
+const frederikshavnChristmasInEffect = checkedAt => {
+  const local = dayInDenmark(checkedAt);
+  return local >= "2026-12-01" && local <= "2027-01-01";
+};
+
+// The official opening-hours page includes this poster in its holiday popup.
+// The reviewed dates are scoped to this edition, not a generic yearly rule.
+export function frederikshavnChristmasExceptions() {
+  const dates = Array.from({ length: 14 }, (_, day) => new Date(Date.UTC(2026, 11, 19 + day)).toISOString().slice(0, 10));
+  return dates.flatMap(from => {
+    const open = from >= "2026-12-27" && from <= "2026-12-30";
+    return ["swim", "entry"].map(kind => ({
+      from, to: from, kind, ...(open ? { floor: 540, cap: kind === "swim" ? 1020 : 960 } : { intervals: [] }),
+    }));
+  });
+}
+function assertFrederikshavnChristmasLink(html) {
+  const $ = load(html);
+  const links = $(".hustle-popup .hustle-image > img").filter((_, node) =>
+    [$(node).attr("src"), $(node).attr("data-lazy-src")].includes(frederikshavnChristmasPosterUrl));
+  if (links.length !== 1) throw new Error("Frederikshavn holiday poster link changed; re-review");
+}
+
+export async function fetchFrederikshavnChristmas({ source, html, fetchImpl = globalThis.fetch }) {
+  if (!frederikshavnChristmasInEffect(source.checkedAt)) return undefined;
+  assertFrederikshavnChristmasLink(html);
+  const response = await fetchSourceResponse(frederikshavnChristmasPosterUrl, { signal: AbortSignal.timeout(12000) },
+    (destination, options) => fetchImpl(destination.href, options));
+  if (!response.ok || !/^image\/png\b/iu.test(response.headers.get("content-type") ?? "")) {
+    await response.body?.cancel();
+    throw new Error("Frederikshavn reviewed holiday poster unavailable");
+  }
+  return readSourceResponse(response, "bytes");
+}
+
+export function parseFrederikshavnPublishedHours(html, source, id, christmasPoster) {
+  if (id !== "dk-frederikshavn-svoemmehal" || source.url !== frederikshavnHoursUrl) {
+    throw new Error("Unexpected Frederikshavn venue or source");
+  }
+  const regular = parseFrederikshavnPool(html, source);
+  if (!frederikshavnChristmasInEffect(source.checkedAt)) return regular;
+  assertFrederikshavnChristmasLink(html);
+  if (!christmasPoster || createHash("sha256").update(christmasPoster).digest("hex") !== frederikshavnChristmasSha) {
+    throw new Error("Frederikshavn holiday poster changed; re-review");
+  }
+  // The same official page gives a one-hour ticket-sale cutoff without
+  // a holiday exception. Do not extend these slots to reserved lap lanes or sauna.
+  const exceptions = frederikshavnChristmasExceptions();
+  for (const date of exceptions.filter(e => e.floor !== undefined)) {
+    const weekday = (new Date(date.from).getUTCDay() + 6) % 7;
+    const winter = regular.hours.filter(group => group.kind === date.kind && group.validFrom <= date.from && date.from <= group.validTo);
+    if (!winter.length || winter.some(group => !group.week[weekday].some(span => span.start <= date.floor && span.end >= date.cap))) {
+      throw new Error("Frederikshavn regular timetable no longer supports reviewed holiday scope");
+    }
+  }
+  // Narrow the in-season schedule; exact positive exceptions would also
+  // activate out-of-season summer rows and duplicate the admission window.
+  return { ...regular, exceptions,
+    hoursSupplement: { ...source, url: frederikshavnChristmasPosterUrl } };
 }
 
 export async function fetchSkagenPoster({ fetchImpl = globalThis.fetch } = {}) {

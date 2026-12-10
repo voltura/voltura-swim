@@ -73,7 +73,7 @@ import { parseAlsikPool, parseDurupPool, parseErritsoePool, parseFredericiaPool,
 import { parseFladsaaPool } from "./danish-gapfill-round2-pool-hours.mjs";
 
 import {
-  fetchSkagenPoster, frederikshavnHoursUrl, helsingoerStatusUrl, parseFrederikshavnPool,
+  fetchFrederikshavnChristmas, fetchSkagenPoster, frederikshavnHoursUrl, helsingoerStatusUrl, parseFrederikshavnPublishedHours,
   parseHelsingoerStatus, parseSkagenPool, skagenHoursUrl,
 } from "./danish-north-coast-hours.mjs";
 
@@ -90,7 +90,7 @@ export const danishPools = [
   ...lalandiaPools,
   ...copenhagenOutdoorPools,
   ...aabenraaPools,
-  { id: "dk-frederikshavn-svoemmehal", url: frederikshavnHoursUrl, parse: parseFrederikshavnPool },
+  { id: "dk-frederikshavn-svoemmehal", url: frederikshavnHoursUrl, parse: parseFrederikshavnPublishedHours, extra: fetchFrederikshavnChristmas },
   { id: "dk-skagen-kultur-og-fritidscenter", url: skagenHoursUrl, parse: parseSkagenPool, extra: fetchSkagenPoster },
   { id: "dk-helsingoer-svoemmearena", url: helsingoerStatusUrl, parse: parseHelsingoerStatus },
   { id: "dk-humlehoej-svoemmehal", url: "https://sonderborg.dk/kultur/svoemmehal/", parse: parseSonderborgPool },
