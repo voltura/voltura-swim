@@ -1,20 +1,17 @@
 // Wired registry — scripts/prepare-nordic-catalogue.mjs refreshes exactly
 // these Icelandic venues. Built from the 29 `*VenuesForRefresh()`
 // descriptor functions (one per module); each descriptor returns
-// [{ slug, url, parse, extraUrl?, extra? }] where `parse` dispatches on the SLUG:
+// [{ slug, url, parse, extraUrl?, extra?, collect? }] where `parse` dispatches on the SLUG:
 // (html, source, slug, extra?) -> { hours, exceptions }.
 //
-// Slug -> catalogue id is NOT mechanical: only 15 of 61 slugs map as
+// Slug -> catalogue id is NOT mechanical: only 15 of 60 slugs map as
 // "is-"+slug. Every id below was verified by venue NAME against
 // public/pilots/is/catalog.v1.json (149 facilities). The registry entry
 // keeps both: `id` is the catalogue facility id, `slug` is what the
 // parser dispatches on, and `parse` is wrapped so the caller passes the
 // catalogue id (Norway's contract) while the slug is translated inside.
 //
-// NOT wired (4 slugs):
-// - laugarvatn, laugarvatn-gym (Laugarvatn PDF): the refresh extractor
-//   unpdf on Lenovo may lay out the two columns differently from
-//   pdftotext — validate before wiring.
+// NOT wired (2 slugs):
 // - sundlaugin-i-grimsey (Grímsey): winter hours need phone verification,
 //   461 3155.
 // - borgarnes-outdoor: same catalogue section as borgarnes-indoor
@@ -102,7 +99,6 @@ const slugToId = {
   "jadarsbakki": "is-jadarsbakkalaug",
   "kirkjubaejarklaustur": "is-sundlaugin-kirkjubaejarklaustri",
   "laugarvatn": "is-sundlaugin-laugarvatni",
-  "laugarvatn-gym": "is-sundlaugin-laugarvatni",
   "laugaskard": "is-sundlaugin-laugaskardi",
   "lagafellslaug": "is-lagafellslaug",
   "varmarlaug": "is-varmarlaug",
@@ -132,8 +128,6 @@ const slugToId = {
 };
 
 const excludedSlugs = new Set([
-  "laugarvatn",
-  "laugarvatn-gym",
   "sundlaugin-i-grimsey",
   "borgarnes-outdoor",
 ]);
@@ -170,8 +164,8 @@ const descriptors = [
   ...vogarVenuesForRefresh(),
 ];
 
-if (descriptors.length !== 61) {
-  throw new Error(`Iceland descriptors changed: expected 61, found ${descriptors.length}`);
+if (descriptors.length !== 60) {
+  throw new Error(`Iceland descriptors changed: expected 60, found ${descriptors.length}`);
 }
 if (new Set(descriptors.map(entry => entry.slug)).size !== descriptors.length) {
   throw new Error("Iceland descriptors contain duplicate slugs");
@@ -192,6 +186,7 @@ export const icelandPools = descriptors
       url: entry.url,
       ...(entry.extraUrl ? { extraUrl: entry.extraUrl } : {}),
       ...(entry.extra ? { extra: entry.extra } : {}),
+      ...(entry.collect ? { collect: (source, options) => entry.collect(source, entry.slug, options) } : {}),
       parse,
     };
   });
@@ -199,6 +194,6 @@ export const icelandPools = descriptors
 if (new Set(icelandPools.map(entry => entry.id)).size !== icelandPools.length) {
   throw new Error("Iceland registry contains duplicate catalogue ids");
 }
-if (icelandPools.length !== 57) {
-  throw new Error(`Iceland registry changed: expected 57 wired venues, found ${icelandPools.length}`);
+if (icelandPools.length !== 58) {
+  throw new Error(`Iceland registry changed: expected 58 wired venues, found ${icelandPools.length}`);
 }
