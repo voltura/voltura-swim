@@ -9106,6 +9106,13 @@
             {
               "label": "Yleisöuinti",
               "kind": "swim",
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-07",
+              "source": {
+                "url": "https://servicemap.hel.fi/en/unit/41835",
+                "checkedAt": "2026-12-10T20:59:31.962Z"
+              },
+              "notes": [],
               "week": [
                 [
                   {
@@ -9149,19 +9156,221 @@
                     "end": 1290
                   }
                 ]
-              ],
-              "validFrom": "2026-12-07",
-              "validTo": "2026-12-22",
-              "notes": [],
+              ]
+            },
+            {
+              "label": "Kassan aukiolo",
+              "kind": "entry",
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-07",
               "source": {
-                "url": "https://palvelukartta.hel.fi/fi/unit/41835",
-                "checkedAt": "2026-12-07T18:34:10.479Z"
-              }
+                "url": "https://servicemap.hel.fi/en/unit/41835",
+                "checkedAt": "2026-12-10T20:59:31.962Z"
+              },
+              "notes": [],
+              "week": [
+                [
+                  {
+                    "start": 375,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 375,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 375,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 375,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 1230
+                  }
+                ]
+              ]
+            },
+            {
+              "label": "Yleisöuinti 50 m",
+              "kind": "swim",
+              "poolLength": 50,
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-07",
+              "source": {
+                "url": "https://servicemap.hel.fi/en/unit/41835",
+                "checkedAt": "2026-12-10T20:59:31.962Z"
+              },
+              "notes": [],
+              "week": [
+                [
+                  {
+                    "start": 375,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 375,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 375,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 375,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 1080
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 1200
+                  }
+                ]
+              ]
             }
           ],
           "holidays": [],
-          "exceptions": [],
-          "notices": [],
+          "exceptions": [
+            {
+              "kind": "swim",
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "intervals": []
+            },
+            {
+              "kind": "swim",
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "intervals": []
+            },
+            {
+              "kind": "swim",
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "intervals": []
+            },
+            {
+              "kind": "swim",
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "intervals": []
+            },
+            {
+              "kind": "swim",
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "unconfirmed": true
+            },
+            {
+              "kind": "swim",
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "unconfirmed": true
+            },
+            {
+              "kind": "swim",
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "unconfirmed": true
+            },
+            {
+              "kind": "entry",
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "intervals": []
+            },
+            {
+              "kind": "entry",
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "intervals": []
+            },
+            {
+              "kind": "entry",
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "intervals": []
+            },
+            {
+              "kind": "entry",
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "intervals": []
+            },
+            {
+              "kind": "entry",
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "unconfirmed": true
+            },
+            {
+              "kind": "entry",
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "unconfirmed": true
+            },
+            {
+              "kind": "entry",
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "unconfirmed": true
+            }
+          ],
+          "notices": [
+            {
+              "text": "23.12.2026: Halli on avoinna klo 6.15–15.00. Viimeistä sisäänpääsyä ja uintiajan päättymistä ei ole vahvistettu.",
+              "url": "https://servicemap.hel.fi/en/unit/41835",
+              "from": "2026-12-10",
+              "to": "2026-12-23"
+            },
+            {
+              "text": "26.12.2026: Halli on avoinna. Tarkkoja uinti- tai sisäänpääsyaikoja ei ole vahvistettu.",
+              "url": "https://www.hel.fi/en/news/helsinki-in-winter-invites-you-to-enjoy-yourself-from-holiday-markets-to-new-years-celebrations",
+              "from": "2026-12-10",
+              "to": "2026-12-26"
+            }
+          ],
           "pools": [
             {
               "name": "Iso allas",
@@ -9233,7 +9442,8 @@
               "source": {
                 "url": "https://palvelukartta.hel.fi/fi/unit/41835",
                 "checkedAt": "2026-12-07T18:34:10.479Z"
-              }
+              },
+              "count": 7
             },
             "hotTub": {
               "available": true,
@@ -9243,10 +9453,19 @@
               }
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://liikunta.hel.fi/fi/paikat/tprek:41835",
+                "checkedAt": "2026-12-10T20:59:31.962Z"
+              },
+              "count": 2
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://liikunta.hel.fi/fi/paikat/tprek:41835",
+                "checkedAt": "2026-12-10T20:59:31.962Z"
+              }
             },
             "divingTower": {
               "available": true,
@@ -9274,8 +9493,8 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://palvelukartta.hel.fi/fi/unit/41835",
-              "checkedAt": "2026-12-07T18:34:10.479Z"
+              "url": "https://servicemap.hel.fi/en/unit/41835",
+              "checkedAt": "2026-12-10T20:59:31.962Z"
             },
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505825",
@@ -9288,7 +9507,10 @@
           },
           "visit": {
             "notes": [
-              "Kassan ja 50 metrin ratojen käyttöajat eroavat hallin yleisestä aukioloajasta. Katso ajantasaiset tiedot palvelukartalta."
+              "Kassan ja 50 metrin ratojen käyttöajat eroavat hallin yleisestä aukioloajasta. Katso ajantasaiset tiedot palvelukartalta.",
+              "Isossa altaassa on itsenäisesti käytettävä allasnostin. Opetusaltaaseen pääsee luiskaa pitkin. Erillinen esteetön pukuhuone on käytettävissä; tarkista wc-tilojen rajoitukset palvelukartalta.",
+              "Pääsymaksuun sisältyy kuntosalikäynti ja virtuaalinen Hydrohex-vesijumppa.",
+              "Hallissa on kaksi vesiliukumäkeä. Uimahallikäynnin enimmäiskesto on kaksi tuntia."
             ],
             "links": [
               {
@@ -9302,6 +9524,18 @@
               {
                 "title": "CC BY 4.0",
                 "url": "https://creativecommons.org/licenses/by/4.0/"
+              },
+              {
+                "title": "Esteettömyystiedot ja allasnostin",
+                "url": "https://servicemap.hel.fi/en/unit/41835?t=accessibilityDetails"
+              },
+              {
+                "title": "Kuntosali ja vesiliikunta",
+                "url": "https://liikunta.hel.fi/fi/paikat/tprek:41835"
+              },
+              {
+                "title": "Helsingin joulun aukiolotiedote",
+                "url": "https://www.hel.fi/en/news/helsinki-in-winter-invites-you-to-enjoy-yourself-from-holiday-markets-to-new-years-celebrations"
               }
             ]
           },
@@ -9332,7 +9566,8 @@
               "caption": "Sisäänkäynti / Entrance (2010)",
               "cover": false
             }
-          ]
+          ],
+          "poolCount": 5
         }
       ]
     },
