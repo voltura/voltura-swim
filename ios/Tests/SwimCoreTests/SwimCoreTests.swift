@@ -3,6 +3,17 @@ import XCTest
 @testable import SwimCore
 
 final class SwimCoreTests: XCTestCase {
+    func testPhotoLicenseIsOptionalInCataloguePayload() throws {
+        let legacy = #"{"url":"https://example.com/pool.jpg","source":"https://example.com/pool","caption":"Pool"}"#
+        let licensed = #"{"url":"https://example.com/archive.jpg","source":"https://example.com/record","caption":"Pool (2006)","publisher":"Photographer","cover":false,"license":{"name":"CC BY-SA 3.0","url":"https://creativecommons.org/licenses/by-sa/3.0/"}}"#
+        let decoder = JSONDecoder()
+        XCTAssertNil(try decoder.decode(Photo.self, from: Data(legacy.utf8)).license)
+        let photo = try decoder.decode(Photo.self, from: Data(licensed.utf8))
+        XCTAssertEqual(photo.license?.name, "CC BY-SA 3.0")
+        XCTAssertEqual(photo.license?.url, "https://creativecommons.org/licenses/by-sa/3.0/")
+        XCTAssertEqual(photo.cover, false)
+    }
+
     private let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         .deletingLastPathComponent().deletingLastPathComponent()
 

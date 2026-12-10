@@ -2038,6 +2038,7 @@ function showPhoto(venue: Facility, index: number) {
     </div>
     <p hidden></p>
     <div class="photo-links"><a class="photo-credit" target="_blank" rel="noopener"></a>
+    <a class="photo-license" target="_blank" rel="license noopener" hidden></a>
     <a class="photo-original" target="_blank" rel="noopener">${tHtml("original")}</a></div>
     ${items.length > 1 ? `<div class="photo-nav"><button class="button" data-action="photo-prev">${tHtml("previous")}</button>
        <span role="status"></span><button class="button" data-action="photo-next">${tHtml("next")}</button></div>` : ""}
@@ -2054,6 +2055,7 @@ function renderPhoto(index: number) {
   if (!item) return;
   const image = dialog.querySelector<HTMLImageElement>(".photo-stage img")!;
   const credit = dialog.querySelector<HTMLAnchorElement>(".photo-credit")!;
+  const license = dialog.querySelector<HTMLAnchorElement>(".photo-license")!;
   const original = dialog.querySelector<HTMLAnchorElement>(".photo-original")!;
   const count = dialog.querySelector<HTMLElement>(".photo-nav [role=status]");
   image.hidden = false;
@@ -2062,6 +2064,11 @@ function renderPhoto(index: number) {
   original.href = httpsUrl(item.url);
   credit.href = httpsUrl(item.source);
   credit.textContent = `${t("photoBy")} · ${item.publisher ?? activePhotoFacility.operator}`;
+  dialog.querySelector(".lightbox")?.classList.toggle("photo-licensed", Boolean(item.license));
+  license.hidden = !item.license;
+  license.textContent = item.license?.name ?? "";
+  if (item.license) license.href = httpsUrl(item.license.url);
+  else license.removeAttribute("href");
   if (count) count.textContent = `${activePhoto + 1} / ${items.length}`;
   updatePhotoCaption();
 }

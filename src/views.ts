@@ -462,7 +462,8 @@ function photosView(facility: Facility, ctx: ViewContext) {
       <img src="${href(photo.url)}" loading="lazy" decoding="async" alt="${e(copy.text)}" referrerpolicy="no-referrer">
       <span class="photo-error" hidden>${icon("photo")}${e(t("photoError"))}</span></button>
       <figcaption>${photo.caption ? sourceSpan(photo.caption, locale) : ""}
-        <a href="${href(photo.source)}" target="_blank" rel="noopener">${e(t("photoBy"))} · ${e(photo.publisher ?? facility.operator)}</a></figcaption></figure>`; }).join("")}
+        <a href="${href(photo.source)}" target="_blank" rel="noopener">${e(t("photoBy"))} · ${e(photo.publisher ?? facility.operator)}</a>
+        ${photo.license ? `<a href="${href(photo.license.url)}" target="_blank" rel="license noopener">${e(photo.license.name)}</a>` : ""}</figcaption></figure>`; }).join("")}
     </div></section>`;
 }
 

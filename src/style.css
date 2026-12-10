@@ -862,8 +862,11 @@ dialog::backdrop { background:#0a1e2bb0; }
 .photo-fullscreen .dialog-frame {
   height:100%; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
-.photo-fullscreen :is(.dialog-head, .photo-links, .lightbox p) { display:none; }
+.photo-fullscreen .dialog-head, .photo-fullscreen .lightbox:not(.photo-licensed) :is(.photo-links, p) { display:none; }
 .photo-fullscreen .lightbox { display:grid; height:100%; grid-template-rows:minmax(0,1fr) auto; }
+.photo-fullscreen .lightbox.photo-licensed { grid-template-rows:minmax(0,1fr) auto auto auto; }
+.photo-fullscreen .photo-licensed :is(p, .photo-links) { margin:0; padding:4px 10px; font-size:.8rem; }
+.photo-fullscreen .photo-licensed .photo-links { flex-wrap:wrap; justify-content:flex-start; gap:4px 12px; }
 .photo-fullscreen .photo-stage { display:grid; place-items:center; min-height:0; touch-action:pan-y pinch-zoom; }
 .photo-fullscreen .photo-stage img { height:100%; max-height:none; min-height:0; border-radius:0; background:transparent; }
 .photo-fullscreen .photo-nav { margin:0; padding:8px 10px 10px; }

@@ -227,12 +227,18 @@ public struct Contact: Codable, Sendable {
 }
 
 public struct Photo: Codable, Hashable, Sendable {
+    public struct License: Codable, Hashable, Sendable {
+        public let name: String
+        public let url: String
+    }
+
     public let url: String
     public let preview: String?
     public let source: String
     public let caption: String
     public let publisher: String?
     public let cover: Bool?
+    public let license: License?
 }
 
 public struct Visit: Codable, Sendable {

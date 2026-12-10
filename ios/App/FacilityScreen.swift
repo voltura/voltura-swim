@@ -199,6 +199,9 @@ struct FacilityScreen: View {
                                 if let url = operatorURL(photo.source) {
                                     Link(photo.publisher ?? t("photoBy"), destination: url).font(.caption2)
                                 }
+                                if let license = photo.license, let url = operatorURL(license.url) {
+                                    Link(license.name, destination: url).font(.caption2)
+                                }
                                 if let url = operatorURL(photo.url) { Link(t("original"), destination: url).font(.caption2) }
                             }
                             .frame(width: 248, alignment: .leading)
@@ -611,6 +614,9 @@ private struct PhotoViewer: View {
                         if !photo.caption.isEmpty { Text(state.source(photo.caption)).font(.subheadline) }
                         if let url = operatorURL(photo.source) {
                             Link(photo.publisher ?? t("photoBy"), destination: url).font(.footnote)
+                        }
+                        if let license = photo.license, let url = operatorURL(license.url) {
+                            Link(license.name, destination: url).font(.footnote)
                         }
                     }
                     .padding()

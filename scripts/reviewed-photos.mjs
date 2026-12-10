@@ -1,5 +1,9 @@
 import reviewedPhotos from "../data/reviewed-photos.json" with { type: "json" };
 
+// Gallery-only licensed images must not fill an empty card cover. Legacy
+// collections keep their current cover precedence and empty-section fallback.
+const coverEligible = photo => !photo.license || photo.cover !== false;
+
 export function applyReviewedPhotos(facilities, sources = reviewedPhotos) {
   let changed = 0;
   for (const facility of facilities) for (const section of facility.sections) {
@@ -8,12 +12,22 @@ export function applyReviewedPhotos(facilities, sources = reviewedPhotos) {
 
     const previousPhotos = section.photos ?? [];
     const previews = new Map(additions.filter(photo => photo.preview).map(photo => [photo.url, photo.preview]));
-    let previewChanged = false;
+    const licensed = new Map(additions.filter(photo => photo.license).map(photo => [photo.url, photo]));
+    let attributionChanged = false;
     const photos = previousPhotos.map(photo => {
       const preview = previews.get(photo.url);
-      if (photo.preview || !preview) return photo;
-      previewChanged = true;
-      return { ...photo, preview };
+      const review = licensed.get(photo.url);
+      const changes = {};
+      if (!photo.preview && preview) changes.preview = preview;
+      if (review && (photo.license?.name !== review.license.name || photo.license?.url !== review.license.url ||
+          photo.caption !== review.caption || photo.publisher !== review.publisher || photo.source !== review.source ||
+          review.cover === false && photo.cover !== false)) {
+        Object.assign(changes, { license: review.license, caption: review.caption, publisher: review.publisher, source: review.source,
+          ...(review.cover === false && { cover: false }) });
+      }
+      if (!Object.keys(changes).length) return photo;
+      attributionChanged = true;
+      return { ...photo, ...changes };
     });
     const preferredCover = additions.find(photo => photo.cover === true)?.url;
     const known = new Set(photos.flatMap(photo => [photo.url, photo.preview].filter(Boolean)));
@@ -22,7 +36,7 @@ export function applyReviewedPhotos(facilities, sources = reviewedPhotos) {
       if (known.has(photo.url) || (photo.preview && known.has(photo.preview))) continue;
       known.add(photo.url);
       if (photo.preview) known.add(photo.preview);
-      extra.push({ ...photo, cover: !preferredCover && !photos.length && !extra.length });
+      extra.push({ ...photo, cover: coverEligible(photo) && !preferredCover && !photos.some(coverEligible) && !extra.some(coverEligible) });
     }
     let updated = [...photos, ...extra];
     let coverChanged = false;
@@ -34,7 +48,7 @@ export function applyReviewedPhotos(facilities, sources = reviewedPhotos) {
         return { ...photo, cover };
       });
     }
-    if (!extra.length && !coverChanged && !previewChanged) continue;
+    if (!extra.length && !coverChanged && !attributionChanged) continue;
     section.photos = updated;
     changed += extra.length || 1;
   }
