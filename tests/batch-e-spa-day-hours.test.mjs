@@ -25,15 +25,17 @@ const parse = (id, opening, facts, today = "2026-12-10") =>
   parseRegistered(venue(id), opening, facts ?? opening, today, stamp).sections[0];
 const swim = section => section.hours.find(group => group.kind === "swim");
 
-test("Grand Hôtel Nordic Spa wires the spa visit hours, not the fitness hours", () => {
-  const opening = page("https://grandhotel.se/spa/kontakt-och-oppettider", "Kontakt och öppettider",
-    "Välkommen att besöka oss och upptäcka våra unika behandlingar varje dag i veckan. Åldersgräns är 16 år.\n" +
-    "Spabehandling\nMåndag-söndag: 09.00-21.00\n" +
-    "Fitness och allmänna utrymmen\nMåndag-fredag: 06.00-22.00\nLördag-söndag: 08.00-21.00");
+test("Grand Hôtel keeps booked Nordic day spa but never publishes treatment hours as swimming", () => {
+  const opening = page("https://grandhotel.se/spa-fitness/dagspa", "Dagspa",
+    "<h2>SPAENTRÉ: NORDISKA BADET DE LUXE</h2><p>Avsätt minst två timmar</p>" +
+    "<h2>Spabehandling</h2><p>Måndag-söndag: 09.00-21.00</p>");
   const section = parse("grand-hotel-nordic-spa", opening);
-  // Monday 2026-12-14 and Sunday 2026-12-20 both follow the 09.00–21.00 spa window.
-  assert.deepEqual(hoursFor(section, swim(section), "2026-12-14"), [{ start: 540, end: 1260 }]);
-  assert.deepEqual(hoursFor(section, swim(section), "2026-12-20"), [{ start: 540, end: 1260 }]);
+  assert.deepEqual(section.hours, []);
+  assert.equal(section.sources.hours.checkedAt, "");
+  assert.equal(section.reservationOnly, true);
+  assert.ok(section.booking.length > 0);
+  assert.throws(() => parse("grand-hotel-nordic-spa", opening.replace("SPAENTRÉ: NORDISKA BADET DE LUXE", "Spabehandling")),
+    /Unrecognized public admission page/u);
 });
 
 test("Upper House Spa wires the spa hours and keeps treatment and gym hours separate", () => {
@@ -91,17 +93,22 @@ test("Selma City Spa wires weekday rules and closes on Julafton", () => {
   assert.deepEqual(hoursFor(section, swim(section), "2026-12-24"), []);
 });
 
-test("Sankt Jörgen Park Spa & Pool Club wires the published spa hours", () => {
+test("Sankt Jörgen uses its pool club card and statutory holiday hours, not booking or gym", () => {
   const opening = page("https://www.sanktjorgenpark.se/om-oss/oppettider", "Öppettider",
-    "Spa & Pool Club\nMån-tors: 06.30 – 21.00\nFre: 06.30 – 23.00\nLör: 07.00 – 23.00\n" +
-    "Sön och röda dagar: 07.00 – 21.00\nSpa är stängt för kvartalsstäd följande datum:\n" +
-    "23 februari, 4 maj, 5 oktober och 7 december\n" +
-    "Sports & Health Club\nMån - Tor: 05.00 – 21.00");
+    "<div><h3>Bokning</h3><p>Mån-fre: 8.00-18.00</p></div>" +
+    "<div><h3>Spa &amp; Pool Club</h3><p>Mån-tors: 06.30 - 21.00<br>Fre: 06.30 - 23.00<br>Lör: 07.00 - 23.00<br>" +
+    "Sön och röda dagar: 07.00 - 21.00</p><p>Spa är stängt för kvartalsstäd följande datum: 23 februari, 4 maj, 5 oktober och 7 december</p></div>" +
+    "<div><h3>Sports &amp; Health Club</h3><p>Mån - Tor: 05.00 - 21.00<br>Jul & nyår<br>24 dec 06.00-14.00<br>1 jan 08.00-21.00</p></div>");
   const section = parse("sankt-jorgen-park-spa", opening);
+  assert.equal(section.reservationOnly, true);
   assert.deepEqual(hoursFor(section, swim(section), "2026-12-14"), [{ start: 390, end: 1260 }]);
   assert.deepEqual(hoursFor(section, swim(section), "2026-12-18"), [{ start: 390, end: 1380 }]);
   assert.deepEqual(hoursFor(section, swim(section), "2026-12-19"), [{ start: 420, end: 1380 }]);
-  assert.deepEqual(hoursFor(section, swim(section), "2026-12-20"), [{ start: 420, end: 1260 }]);
+  for (const date of ["2026-12-20", "2026-12-25", "2026-12-26", "2027-01-01"]) {
+    assert.deepEqual(hoursFor(section, swim(section), date), [{ start: 420, end: 1260 }]);
+  }
+  assert.equal(section.exceptions.some(x => ["2026-12-24", "2026-12-31", "2027-02-23"].includes(x.from)), false);
+  assert.throws(() => parse("sankt-jorgen-park-spa", opening.replace("Fre: 06.30 - 23.00<br>", "")), /unique Sankt Jörgen/u);
 });
 
 test("Skönhetsfabriken The Treat Spa wires the spa-page hours", () => {

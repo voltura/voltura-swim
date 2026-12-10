@@ -14337,7 +14337,46 @@ function parseElementsSundsvall($, venue, source, _today, faq) {
   return parseStrawberrySpaHours($, venue, source);
 }
 
-function parseVanaSpa($, venue, source, today) {
+function parseSanktJorgenPoolClub($, venue, source, today) {
+  const title = $("main h2,main h3,main h4").filter((_, node) => /^Spa & Pool Club$/iu.test(normal($(node).text())));
+  if (title.length !== 1) throw new Error("Missing unique Sankt Jörgen Spa & Pool Club card");
+  const rows = lines($, title.nextUntil("h1,h2,h3,h4", "p"));
+  const span = "(\\d{1,2}[.:]\\d{2}\\s*[-–]\\s*\\d{1,2}[.:]\\d{2})";
+  const named = [
+    ["Måndag-torsdag", "mån\\s*[-–]\\s*tors"],
+    ["Fredag", "fre"],
+    ["Lördag", "lör"],
+    ["Söndag", "sön och röda dagar"],
+  ];
+  const weeklyRows = named.map(([label, pattern]) => {
+    const matches = rows.map(row => row.match(new RegExp("^" + pattern + ":\\s*" + span + "$", "iu"))).filter(Boolean);
+    if (matches.length !== 1) throw new Error("Missing unique Sankt Jörgen Pool Club hours for " + label);
+    return label + " " + matches[0][1];
+  });
+  const group = completeSpaWeek(venue, source, weeklyRows);
+  const exceptions = [];
+  const year = Number(today.slice(0, 4));
+  for (const edition of [year, year + 1]) {
+    const calendar = holidayDates(edition);
+    // These are dates of a recurring, explicitly published red-day rule,
+    // not the neighbouring gym's one-off Christmas timetable.
+    for (const name of publicHolidays) {
+      const date = calendar[name];
+      if (date >= today) addOverride(exceptions, group, date, group.week[6]);
+    }
+  }
+  return { hours: [group], exceptions };
+}
+
+function parseVanaSpa($, venue, source, today, _supportingPage, previousSection) {
+  if (venue.id === "vana-spa-vasastan") {
+    const titles = $("main p strong,main p b").filter((_, node) => /^Öppettider Spa$/iu.test(normal($(node).text())));
+    if (titles.length !== 1) throw new Error("Missing Vana Spa opening hours scoped uniquely to Vasastan");
+    const text = lines($, titles.closest("p")).join(" ").split(/Öppettider Gym/iu)[0].replace(/[,\s]+$/u, "");
+    const clocks = text.match(/^Öppettider Spa[,]?\s*Måndag\s*[-–]\s*fredag\s*:?\s*(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})\s*,?\s*Lördag\s*[-–]\s*söndag\s*:?\s*(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})$/iu);
+    if (!clocks) throw new Error("Unrecognized Vana Spa Vasastan spa opening hours");
+    return { hours: [completeSpaWeek(venue, source, ["Måndag-fredag " + clocks[1], "Lördag-söndag " + clocks[2]])] };
+  }
   const scope = $("main").length ? $("main") : $("body");
   const title = heading($, "^Öppettider$");
   let block;
@@ -14382,7 +14421,16 @@ function parseVanaSpa($, venue, source, today) {
   const exceptions = [];
   for (const rule of venue.vanaSpaExceptions ?? []) {
     if (rule.to < today) continue;
-    const match = text.match(new RegExp(rule.pattern, "imu"));
+    const published = rule.unconfirmedIfMissing ? text.split(/Avvikande öppettider/iu)[1] ?? "" : text;
+    const match = published.match(new RegExp(rule.pattern, "imu"));
+    if (!match && rule.unconfirmedIfMissing) {
+      const prior = previousSection?.sources?.hours?.url === source.url &&
+        previousSection.exceptions.some(item => item.from === rule.from && item.to === rule.to &&
+          item.kind === group.kind && item.label === group.label && Array.isArray(item.intervals));
+      if (prior) throw new Error("Missing previously confirmed Vana Spa exception for " + venue.name + " on " + rule.from);
+      exceptions.push({ from: rule.from, to: rule.to, label: group.label, kind: group.kind, unconfirmed: true });
+      continue;
+    }
     if (!match) throw new Error("Missing reviewed Vana Spa exception for " + venue.name + " on " + rule.from);
     const intervals = match[1] ? clockRanges(match[1]) : [];
     if (intervals === null) throw new Error("Invalid reviewed Vana Spa exception for " + venue.name + " on " + rule.from);
@@ -17662,6 +17710,7 @@ const parsers = {
   ronnebyGardenSpa: parseRonnebyGardenSpa,
   datedVisbySummerPools: parseVisbySummerPools,
   spaDayHours: parseSpaDayHours,
+  sanktJorgenPoolClub: parseSanktJorgenPoolClub,
   strawberrySpaHours: parseStrawberrySpaHours,
   factsOnly: parseSeason,
 };

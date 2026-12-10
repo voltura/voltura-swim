@@ -55,6 +55,13 @@ test("Batch D: Vana Spa Vasastan reads inline spa hours and ignores gym hours", 
   assert.deepEqual(hoursFor(section, group, "2026-12-14"), [{ start: 450, end: 1290 }]);
   assert.deepEqual(hoursFor(section, group, "2026-12-19"), [{ start: 480, end: 1200 }]);
   assert.deepEqual(hoursFor(section, group, "2026-12-20"), [{ start: 480, end: 1200 }]);
+  const operatorBody = vanaPage(venue, "Vana Spa i Vasastan",
+    "<p>pool, hydromassagebad</p><p><strong>Öppettider Spa<br></strong>Måndag-fredag 07.30-21.30<br>Lördag-söndag 08.00-20.00</p>" +
+    "<p><strong>Öppettider Gym<br></strong>Måndag-fredag 06.30-21.30<br>Lördag-söndag 08.00-20.00</p>");
+  const actualShape = parseRegistered(venue, operatorBody, undefined, batchDToday, batchDCheckedAt).sections[0];
+  assert.deepEqual(actualShape.hours[0].week, group.week);
+  assert.throws(() => parseRegistered(venue, operatorBody.replace("<br>Lördag-söndag 08.00-20.00</p>", "</p>"),
+    undefined, batchDToday, batchDCheckedAt), /Unrecognized Vana Spa Vasastan/u);
 });
 
 test("Batch D: Vana Spa Saltsjöqvarn reads heading hours and ignores barntider", async () => {
@@ -112,6 +119,15 @@ test("Batch D: Vana Spa Eskilstuna reads the comma-separated line and holiday ex
   assert.deepEqual(hoursFor(section, group, "2026-12-24"), [{ start: 540, end: 840 }]);
   assert.deepEqual(hoursFor(section, group, "2026-12-25"), [{ start: 690, end: 1290 }]);
   assert.deepEqual(hoursFor(section, group, "2027-01-01"), []);
+  assert.equal(hoursFor(section, group, "2026-12-31"), null);
+  assert.equal(hoursFor(section, group, "2027-01-31"), null);
+  const end = "<br>31/1: 09.00-21.30";
+  const updated = html.replace("1/1: Stängt</p>", "1/1: Stängt" + end + "</p>");
+  const prior = parseRegistered(venue, updated, undefined, batchDToday, batchDCheckedAt).sections[0];
+  assert.equal(hoursFor(prior, prior.hours[0], "2026-12-31"), null);
+  assert.deepEqual(hoursFor(prior, prior.hours[0], "2027-01-31"), [{ start: 540, end: 1290 }]);
+  assert.throws(() => parseRegistered(venue, updated.replace(end, ""), undefined, batchDToday, batchDCheckedAt,
+    undefined, prior), /Missing previously confirmed Vana Spa exception/u);
 });
 
 test("Batch D: Vana Spa Kiruna reads split weekday and weekend hours", async () => {

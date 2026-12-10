@@ -41960,7 +41960,7 @@
     "name": "Sankt Jörgen Park Spa & Pool Club",
     "operator": "Sankt Jörgen Park",
     "municipalityCode": "1480",
-    "format": "spaDayHours",
+    "format": "sanktJorgenPoolClub",
     "url": "https://www.sanktjorgenpark.se/paket/day-bliss",
     "factsUrl": "https://www.sanktjorgenpark.se/spa/pool-club",
     "requiredText": "Pool Club med ute- & innepooler och relaxytor",
@@ -42034,33 +42034,7 @@
         "kind": "swim",
         "label": "Spa"
       }
-    ],
-    "spaDayHours": {
-      "selector": "main",
-      "match": "Spa & Pool Club",
-      "week": [
-        {
-          "from": 0,
-          "to": 3,
-          "pattern": "m.n-tors:\\s*(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})"
-        },
-        {
-          "from": 4,
-          "to": 4,
-          "pattern": "fre:\\s*(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})"
-        },
-        {
-          "from": 5,
-          "to": 5,
-          "pattern": "l.r:\\s*(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})"
-        },
-        {
-          "from": 6,
-          "to": 6,
-          "pattern": "s.n och r.da dagar:\\s*(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})"
-        }
-      ]
-    }
+    ]
   },
   {
     "id": "kosta-boda-art-hotel-spa",
@@ -43035,6 +43009,18 @@
         "from": "2027-01-01",
         "pattern": "1/1:\\s*Stängt",
         "to": "2027-01-01"
+      },
+      {
+        "from": "2026-12-31",
+        "to": "2026-12-31",
+        "pattern": "^31/12:\\s*(\\d{1,2}[.:]\\d{2}\\s*[-–]\\s*\\d{1,2}[.:]\\d{2})$",
+        "unconfirmedIfMissing": true
+      },
+      {
+        "from": "2027-01-31",
+        "to": "2027-01-31",
+        "pattern": "^31/1:\\s*(\\d{1,2}[.:]\\d{2}\\s*[-–]\\s*\\d{1,2}[.:]\\d{2})$",
+        "unconfirmedIfMissing": true
       }
     ]
   },
@@ -43879,7 +43865,7 @@
     "name": "Grand Hôtel Nordic Spa & Fitness",
     "operator": "Grand Hôtel Stockholm",
     "municipalityCode": "0180",
-    "format": "spaDayHours",
+    "format": "factsOnly",
     "url": "https://grandhotel.se/spa-fitness/dagspa",
     "requiredText": "SPAENTRÉ: NORDISKA BADET DE LUXE",
     "factsUrl": "https://grandhotel.se/spa/besok-nordic-spa-fitness",
@@ -43921,7 +43907,7 @@
     "visit": {
       "notes": [
         "Dagspa kan bokas utan övernattning. Åldersgränsen är 16 år.",
-        "Spaets publicerade tider är måndag–söndag 09.00–21.00 för spabehandling; fitness och allmänna utrymmen har egna tider."
+        "Dagspapaketets tider och tillgänglighet bekräftas vid bokning. Behandlingarnas tider är inte badtider."
       ],
       "links": [
         {
@@ -43949,25 +43935,7 @@
           }
         ]
       }
-    ],
-    "hoursUrl": "https://grandhotel.se/spa/kontakt-och-oppettider",
-    "groups": [
-      {
-        "kind": "swim",
-        "label": "Spa"
-      }
-    ],
-    "spaDayHours": {
-      "selector": "main",
-      "match": "Spabehandling",
-      "week": [
-        {
-          "from": 0,
-          "to": 6,
-          "pattern": "m.ndag-s.ndag:\\s*(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})"
-        }
-      ]
-    }
+    ]
   },
   {
     "id": "elements-spa-stockholm",
