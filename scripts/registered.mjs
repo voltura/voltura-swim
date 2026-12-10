@@ -2265,7 +2265,7 @@ function parseVastervikSwim($, _venue, source, today) {
   const rows = lines($, main.find("p,li"));
   // The deviations heading is an h2, so it is not among the p/li rows —
   // collect the deviation paragraphs after it instead of slicing rows.
-  const holidayRows = lines($, heading($, "^Avvikande öppettider").nextAll("p,li"));
+  const holidayRows = lines($, heading($, "^Avvikande öppettider").nextUntil("h1,h2,h3", "p,li,ul"));
   const lead = Number(rows.find(row => /^Kassan stänger/iu.test(row))?.match(/(\d+)\s*timm/iu)?.[1]) * 60;
   if (!Number.isFinite(lead)) throw new Error("Missing Västervik schedule edition or last admission");
   // Bind unlabelled Christmas dates to the published autumn edition, never
@@ -2280,9 +2280,11 @@ function parseVastervikSwim($, _venue, source, today) {
   const bounds = season?.slice(1) ?? (review === "2026-11-18" ? ["17 augusti", "11 juni"] : []);
   const explicitYear = bounds[0]?.match(/20\d{2}$/u)?.[0];
   const seasonYear = explicitYear ? Number(explicitYear) : year;
+  if (year && seasonYear !== year) throw new Error("Conflicting Västervik publication and swimming season");
   const validFrom = seasonYear && dateOf(bounds[0] ?? "", today, seasonYear);
   const validTo = validFrom && dateOf(bounds[1], today, seasonYear + 1);
-  if (!validFrom || !validTo || validFrom >= validTo || (holidayRows.length && !year)) {
+  if (!validFrom || !validTo || validFrom >= validTo || Number(validTo.slice(0, 4)) !== seasonYear + 1 ||
+      (holidayRows.length && !year)) {
     throw new Error("Missing unambiguous Västervik publication and swimming season");
   }
   const swimWeek = emptyWeek();
@@ -2312,17 +2314,35 @@ function parseVastervikSwim($, _venue, source, today) {
   const entry = makeGroup({ label: "Insläpp", kind: "entry" }, entryWeek, source);
   for (const group of [swim, entry]) Object.assign(group, { validFrom, validTo });
   const exceptions = [];
-  for (const row of holidayRows) {
-    for (const match of row.matchAll(/(\d{1,2})\s+(\p{L}+)\s+(stängt|(?:\d{1,2}\.\d{2}\s*[-–]\s*\d{1,2}\.\d{2})(?:\s*,\s*\d{1,2}\.\d{2}\s*[-–]\s*\d{1,2}\.\d{2})*)/giu)) {
-      const [, day, month, value] = match;
-      if (!/^(?:december|januari)$/iu.test(month)) continue;
-      const date = dateOf(day + " " + month, today, year + Number(/^januari/iu.test(month)));
-      if (!date || date < validFrom || date > validTo) continue;
-      const intervals = /stängt/iu.test(value) ? [] : clockRanges(value);
-      if (intervals === null) continue;
+  const holidayDatesSeen = new Set();
+  for (const raw of holidayRows) {
+    // The municipal edition also uses slash dates, including a split
+    // "2 3/12" in some layouts. Split on the dates, not on comma-delimited
+    // clock windows, and validate every recognized dated row completely.
+    const row = raw.replace(/(?<![\d.:/])(\d)\s+(\d)(?=\s*\/\s*(?:12|1)\b)/gu, "$1$2");
+    const dates = [...row.matchAll(/(?<![\d.:/])(\d{1,2})(?:\s*\/\s*(\d{1,2})\b|\s+(december|januari)\b)/giu)];
+    for (const [index, match] of dates.entries()) {
+      const [, day, numericMonth, wordMonth] = match;
+      const month = numericMonth ? Number(numericMonth) : /^januari$/iu.test(wordMonth) ? 1 : 12;
+      const value = row.slice(match.index + match[0].length, dates[index + 1]?.index ?? row.length)
+        .replace(/^\s*[:–-]?\s*|[,;\s]+$/gu, "").trim();
+      const date = (month === 12 || month === 1) && dateOf(day + "/" + month, today, year + Number(month === 1));
+      const validClockRow = /^(?:\d{1,2}[.:]\d{2}\s*[–-]\s*\d{1,2}[.:]\d{2})(?:\s*,\s*\d{1,2}[.:]\d{2}\s*[–-]\s*\d{1,2}[.:]\d{2})*$/u.test(value);
+      if (!date || date < validFrom || date > validTo || holidayDatesSeen.has(date) ||
+          (!/^stängt\.?$/iu.test(value) && !validClockRow)) {
+        throw new Error("Unconfirmed Västervik holiday row: " + raw);
+      }
+      const intervals = clockRanges(value);
+      holidayDatesSeen.add(date);
       addOverride(exceptions, swim, date, intervals);
       addOverride(exceptions, entry, date, lastEntry(intervals));
     }
+  }
+  // Missing high-impact dates must not appear open on ordinary hours. Use
+  // only the bounded source edition, never synthesize future holiday dates.
+  for (const date of [seasonYear + "-12-23", seasonYear + "-12-24", (seasonYear + 1) + "-01-01"]) {
+    if (date < validFrom || date > validTo || holidayDatesSeen.has(date)) continue;
+    for (const group of [swim, entry]) exceptions.push({ from: date, to: date, label: group.label, kind: group.kind, unconfirmed: true });
   }
   return { hours: [swim, entry], exceptions };
 }

@@ -500,6 +500,24 @@ test("Västervik reads the flat weekday rows and the comma-separated deviations"
     <p>24 december Stängt, 25 december 9.00-14.30, 26 december 9.00-14.30, 30 december 6.00-17.30, 31 december 9.00-12.30, 1 januari Stängt, 5 januari 6.00-17.30, 6 januari 9.00-14.30</p><p>Sidan senast granskad den 18 november 2026</p></main>`;
   const section = parse("vasterviks-simhall", html);
   assert.equal(opens(section), "opens");
+  const slash = html.replace(/(\d{1,2}) december/gu, "$1/12").replace(/(\d{1,2}) januari/gu, "$1/1")
+    .replace("23/12", "2 3/12").replace("1/1 Stängt", "1 / 1 Stängt");
+  const slashSection = parse("vasterviks-simhall", slash);
+  assert.deepEqual(slashSection.exceptions, section.exceptions);
+  // Same operator's indexed format with its separately published clocks.
+  const variant = parse("vasterviks-simhall", slash.replace("6.00-10.30, 14.00-17.30", "6.00-18.00"));
+  assert.deepEqual(hoursFor(variant, variant.hours[0], "2026-12-23"), [{ start: 360, end: 1080 }]);
+  assert.deepEqual(publicHoursFor(variant, variant.hours[0], "2026-12-23"), [{ start: 360, end: 1020 }]);
+  for (const date of ["2026-12-24", "2027-01-01"]) assert.deepEqual(hoursFor(variant, variant.hours[0], date), []);
+  const missing = parse("vasterviks-simhall", html.replace("23 december 6.00-10.30, 14.00-17.30", "")
+    .replace("24 december Stängt, ", "").replace("1 januari Stängt, ", ""));
+  for (const date of ["2026-12-23", "2026-12-24", "2027-01-01"]) {
+    assert.equal(hoursFor(missing, missing.hours[0], date), null);
+    assert.equal(hoursFor(missing, missing.hours[1], date), null);
+  }
+  assert.throws(() => parse("vasterviks-simhall", slash.replace("24/12 Stängt", "24/12 Öppettider uppdateras")), /Unconfirmed Västervik holiday row/u);
+  assert.throws(() => parse("vasterviks-simhall", html.replace("17 augusti till", "17 augusti 2027 till")), /Conflicting Västervik/u);
+  assert.throws(() => parse("vasterviks-simhall", html.replace("11 juni</h2>", "11 juni 2028</h2>")), /unambiguous/u);
   const january = parseRegistered(venue("vasterviks-simhall"), html, undefined, "2027-01-02", "2027-01-02T05:10:00Z").sections[0];
   assert.deepEqual(january.exceptions, section.exceptions);
   assert.deepEqual([january.hours[0].validFrom, january.hours[0].validTo], ["2026-08-17", "2027-06-11"]);
