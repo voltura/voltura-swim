@@ -5957,33 +5957,6 @@ test("Bålsta starts all public pool hours at the published reopening time after
   ]);
 });
 
-test("Actic Grosvad's current closure notice takes precedence over its ordinary timetable", async () => {
-  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
-  const venue = venues.find(item => item.id === "arena-grosvad");
-  const dates = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
-  const hours = `<main><h2>Actic Grosvad</h2>${["Bad", "Äventyrsbad"].map(label =>
-    `<ul class="list-opening-hours"><li><span>${label}</span></li>
-      ${dates.map(day => `<li>${day} 08:00–16:00</li>`).join("")}</ul>`).join("")}</main>`;
-  const closure = "<main><h2>Actic Grosvad håller stängt tills vidare</h2><p>Vi håller både gym och bad stängt tills vidare.</p></main>";
-  const checkDate = "2026-12-06";
-  const firstCheck = checkDate + "T09:00:00Z";
-  const retry = checkDate + "T09:30:00Z";
-  const parse = (facts, checkedAt, prior) => parseRegistered(venue, hours, facts, checkDate, checkedAt,
-    undefined, prior).sections[0];
-  const closed = parse(closure, firstCheck);
-  assert.equal(closed.closure.url, venue.factsUrl);
-  assert.equal(closed.closure.text, "Badet och gymmet är stängda tills vidare.");
-  assert.ok(closed.closure.unavailableAmenities.includes("gym"));
-  assert.deepEqual(closed.hours, []);
-  const unavailable = parse(undefined, retry, closed);
-  assert.deepEqual(unavailable.closure, closed.closure);
-  assert.equal(unavailable.sources.hours.checkedAt, firstCheck);
-  const open = parse("<main><h1>Actic Grosvad</h1></main>", retry, closed);
-  assert.equal(open.closure, undefined);
-  assert.equal(open.sources.hours.url, venue.hoursUrl);
-  assert.deepEqual(hoursFor(open, open.hours[0], checkDate), [{ start: 480, end: 960 }]);
-});
-
 test("Myresjö can verify its published holiday closures when the Vetlanda calendar widget is absent", () => {
   const url = "https://example.com/oppettider";
   const venue = { id: "myresjo-simhall", name: "Myresjö simhall", municipalityCode: "0685", url,

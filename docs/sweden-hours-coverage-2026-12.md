@@ -68,8 +68,9 @@ schema change.
   2 unknown (Norr/Söder Mälarstrand jetties — unstaffed, correctly
   factsOnly).
 - **F1 — long tail, first half (50):** 21 gained (12 via `spaDayHours`,
-  8 via new dedicated parsers, Arena Grosvad via the shared
-  `clockRanges` fix; Himmelsby held and Camp Ripan unwired — see
+  8 via new dedicated parsers, and initially Arena Grosvad via the shared
+  clock-range fix; the municipal safety closure now overrides those
+  ordinary times. Himmelsby held and Camp Ripan unwired - see
   below). 6 verified already correct, 18 booking-only,
   3 missing (Toftagården, Strannegården, Färjestaden Hotel Skansen).
 - **F2 — long tail, second half (50):** 27 gained (mostly

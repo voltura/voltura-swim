@@ -24,7 +24,7 @@ const operator = (id, name, url, format, groups, extra = {}) => ({
 });
 
 test("Actic timetables read a closed day when the day and Stängt share no whitespace", () => {
-  const venue = operator("arena-grosvad", "Arena Grosvad", "https://www.actic.se/hitta-gym/finspang/grosvad/bad/",
+  const venue = operator("actic-compact-closed-fixture", "Arena Grosvad", "https://www.actic.se/hitta-gym/finspang/grosvad/bad/",
     "acticCarousel", [
       { heading: "Bad", label: "Bad", kind: "swim", poolKind: "lap", poolLength: 25 },
       { heading: "Äventyrsbad", label: "Äventyrsbad", kind: "swim", poolKind: "leisure" },

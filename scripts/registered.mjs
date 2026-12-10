@@ -29,6 +29,7 @@ import { parseTylosandSpa } from "./tylosand-spa.mjs";
 import { parseFrostSpa } from "./frost-spa.mjs";
 import { parseSkreaPool } from "./skrea-pool.mjs";
 import { parseWineryHotelGuestPool } from "./winery-hotel-guest-pool.mjs";
+import { grosvadClosureFrom, grosvadId, parseGrosvadMunicipalClosure } from "./grosvad-municipal-closure.mjs";
 import { bookingPoolDetails } from "./ornskoldsvik-pools.mjs";
 
 const municipalityNames = new Map(geography.municipalities);
@@ -17804,7 +17805,9 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     source.referenceDate = reference.date;
   }
   let factsClosure;
-  if (venue.factsClosedHeading) {
+  if (venue.id === grosvadId && today >= grosvadClosureFrom) {
+    factsClosure = parseGrosvadMunicipalClosure(supportingPage, venue, checkedAt);
+  } else if (venue.factsClosedHeading) {
     if (parsedFactsPage && heading(parsedFactsPage, "^" + RegExp.escape(venue.factsClosedHeading) + "$").length) {
       factsClosure = { closure: { text: venue.closureText, url: factsUrl }, hoursSource: { url: factsUrl, checkedAt } };
     } else if (!parsedFactsPage && previousSection?.closure?.url === factsUrl && previousSection.sources.hours.url === factsUrl) {
@@ -18243,7 +18246,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           ? fetchOfficial(hours, "bytes").then(async bytes => {
             const { text } = await extractText(bytes, { mergePages: true });
             return "<main>" + text.replaceAll("&", "&amp;").replaceAll("<", "&lt;") + "</main>";
-          }) : venue.hoursOptional ? trySource(hours, () => fetchOfficial(hours)) : fetchOfficial(hours);
+          }) : venue.hoursOptional || (venue.id === grosvadId && today >= grosvadClosureFrom) ? trySource(hours, () => fetchOfficial(hours)) : fetchOfficial(hours);
         const gymUrl = venue.medleyGymUrl && new URL("oppettider/", venue.medleyGymUrl).href;
         const [openingHtml, factsHtml, hoursCalendar, special, gym] = await Promise.all([opening,
           facts === hours && !serviceGuide ? limepark ? opening.then(pages => pages[0]) : opening : trySource(facts, () => fetchOfficial(facts)),
@@ -18521,7 +18524,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             apply(facility.sections[0], prior, config, html, { url, checkedAt: stamp });
           }
         }
-        if (venue.acticLaneCalendar) {
+        if (venue.acticLaneCalendar && (venue.id !== grosvadId || !section.closure)) {
           await collectActicLaneCalendar(facility.sections[0], prior, venue.acticLaneCalendar, today, stamp, fetchOfficial, trySource);
         }
         if (venue.format === "valhallaHours" && venue.schedule) {
@@ -18567,6 +18570,18 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const section = { ...fallback.sections[0] };
         await refreshRegisteredContact(venue, section, previousSection, fetchOfficial, trySource);
         fallback = { ...fallback, sections: [section] };
+      }
+      // Only a reviewed municipal status can supersede Grosvad’s current
+      // safety closure. If the status source fails and the fallback is an
+      // old positive timetable, show unknown rather than implying reopening.
+      if (!verified && venue.id === grosvadId && today >= grosvadClosureFrom && fallback) {
+        const previous = fallback.sections[0];
+        const closure = previous.closure;
+        const retainedSafetyClosure = closure && [venue.hoursCalendarUrl, venue.factsUrl].includes(closure.url) &&
+          (!closure.from || closure.from <= today) && (!closure.to || today <= closure.to);
+        if (!retainedSafetyClosure) fallback = { ...fallback, sections: [{ ...previous, hours: [], exceptions: [], holidays: [],
+          sources: { ...previous.sources, hours: { ...previous.sources.hours, checkedAt: "" } },
+        }] };
       }
       let facility = verified ?? fallback;
       if (facility && venue.spaAmenityPages?.length) {
