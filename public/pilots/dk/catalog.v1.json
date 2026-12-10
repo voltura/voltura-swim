@@ -19935,15 +19935,37 @@
               "lanesSource": {
                 "url": "https://svomning.dk/haller/haller_info.php?id=127&tilf=111",
                 "checkedAt": "2026-12-07T15:38:04.198Z"
+              },
+              "temperatureApproximate": 26.5,
+              "temperatureSource": {
+                "url": "https://lic.dk/svoemmehal",
+                "checkedAt": "2026-12-10T22:40:00.000Z"
+              }
+            },
+            {
+              "name": "Varmtvandsbassin",
+              "kind": "leisure",
+              "temperatureApproximate": 33,
+              "temperatureSource": {
+                "url": "https://lic.dk/svoemmehal",
+                "checkedAt": "2026-12-10T22:40:00.000Z"
               }
             }
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://lic.dk/svoemmehal",
+                "checkedAt": "2026-12-10T22:40:00.000Z"
+              }
             },
             "hotTub": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://lic.dk/svoemmehal",
+                "checkedAt": "2026-12-10T22:40:00.000Z"
+              }
             },
             "gym": {
               "available": null
@@ -19970,10 +19992,18 @@
             "directory": {
               "url": "https://svomning.dk/haller/",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "visit": {
+              "url": "https://lic.dk/svoemmehal",
+              "checkedAt": "2026-12-10T22:40:00.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Morgensvømning mandag, onsdag og fredag kl. 06:30–08:00 er kun for medlemmer.",
+              "Det 25 m lange bassin har seks afmærkede baner og vipper på 1 og 3 m. Antal baner, som er tilgængelige for motionssvømning, er ikke oplyst.",
+              "Varmtvandsbassinet måler 8,5 × 14,5 m. Spa-badet er ca. 37 °C med plads til syv personer. Separate saunaer og en vandrutschebane."
+            ],
             "links": [
               {
                 "title": "Se åbningstider og adgang",
