@@ -33,6 +33,8 @@ const copenhagenPools = new Set([
   "dk-sundby-bad", "dk-valby", "dk-vesterbro", "dk-oebro-hallen", "dk-tingbjerg",
 ]);
 
+const norwegianHolidayProgramme = "Avvikende åpningstider";
+
 const newerSource = (review, active) => {
   const reviewedAt = Date.parse(review?.checkedAt ?? "");
   const activeAt = Date.parse(active?.checkedAt ?? "");
@@ -88,7 +90,7 @@ function applyReviewedSections(candidate, seed) {
 
 export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, now = new Date(), report = console.warn,
   reviewedSeed, fetchImpl = globalThis.fetch,
-  norwegianBrowser = norwegianBrowserSource } = {}) {
+  norwegianBrowser = norwegianBrowserSource, canStartSource = () => true } = {}) {
   validateMarketCatalogue(snapshot.market, snapshot);
   const candidate = structuredClone(snapshot);
   const checkedAt = now.toISOString();
@@ -150,6 +152,10 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const url = norwegian ? norwegian.url(facility.id) : iceland ? iceland.url : danish ? danish.url : finnish ? finnish.url : kai ? kaiHoursUrl : shared || finnishCity || oulu || kopavogur || hafnarfjordur || aarhus || stavanger || section.website;
     const supplementaryUrl = kai ? kaiStatusUrl : oulu ? ouluDirectoryUrl(facility.id) : mariehamn ? mariebadExceptions : finstrom ? godbyExceptions : undefined;
     const source = { url, checkedAt };
+    if (!canStartSource()) {
+      report(`Nordic ${snapshot.market}: source refresh budget reached; preserving unprocessed venues`);
+      break;
+    }
     let norwegianRefreshFailed = false;
     let icelandRefreshFailed = false;
     let danishRefreshFailed = false;
@@ -209,7 +215,19 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         if (parsed === undefined) {
           norwegianRefreshFailed = true;
         } else if (parsed.hours.length === 0) {
-          Object.assign(section, { exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
+          const exceptions = parsed.exceptions ?? [];
+          section.exceptions = exceptions;
+          // The planner resolves dated exceptions against an hours group.
+          // These operators supplied no ordinary timetable, so leave all
+          // ordinary days unknown, not closed or open. Do not refresh the
+          // provenance of any separately verified ordinary timetable.
+          if (!section.hours.some(group => group.kind === "swim" &&
+            group.label !== norwegianHolidayProgramme) && exceptions.length) {
+            section.hours = [...section.hours.filter(group => group.label !== norwegianHolidayProgramme), {
+              label: norwegianHolidayProgramme, kind: "swim", week: Array(7).fill(null), notes: [], source,
+            }];
+            if (section.hours.length === 1) section.sources = { ...section.sources, hours: source };
+          }
         } else {
           Object.assign(section, { hours: parsed.hours, exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source } });
         }
@@ -218,7 +236,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         // honouring Retry-After) with per-venue isolation. A failed fetch
         // or a throwing parser logs, counts as failed, and keeps the prior
         // section verbatim — it never stops the batch or wipes last-good
-        // hours. Entries with extraUrl (Garðabær hub, Laugaskarð xlsx)
+        // hours. Entries with extraUrl (the Garðabær hub notice)
         // fetch it inside the SAME per-venue try/catch and pass it as the
         // 4th parse argument; either fetch failing fails the venue.
         // Exceptions-only results (hours []) keep the venue's ordinary
@@ -325,7 +343,13 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const snapshot = JSON.parse(await readFile(input, "utf8"));
   validateMarketCatalogue(snapshot.market, snapshot);
   const reviewedSeed = JSON.parse(await readFile(new URL(`../public/pilots/${snapshot.market}/catalog.v1.json`, import.meta.url), "utf8"));
-  const candidate = await refreshNordicCatalogue(snapshot, { reviewedSeed });
+  // The installed Nordic publisher is a 20-minute systemd service. Keep
+  // enough headroom for the last in-flight source and publication when a
+  // market has many slow or unavailable sources. This is not a coverage gate.
+  const sourceDeadline = performance.now() + 12 * 60 * 1000;
+  const candidate = await refreshNordicCatalogue(snapshot, {
+    reviewedSeed, canStartSource: () => performance.now() < sourceDeadline,
+  });
   const index = { version: 1, generatedAt: candidate.generatedAt, ids: candidate.facilities.map(({ id }) => id).sort() };
   const directory = resolve(output);
   await mkdir(directory);

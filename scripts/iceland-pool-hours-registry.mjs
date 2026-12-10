@@ -25,10 +25,8 @@
 //   tests/borgarbyggd-pool-hours.test.mjs), so the indoor entry covers
 //   both Borgarnes pools. Do not wire the same section twice.
 //
-// extraUrl: 3 wired entries carry one (gardabaer asgardslaug +
-// alftaneslaug share the hub page; laugaskard has the xlsx corroborating
-// the PDF's truncated weekend close). The refresh fetches it inside the
-// same per-venue try/catch and passes it as the 4th parse argument.
+// The two Garðabær venues share a holiday notice as extraUrl. The
+// collector fetches both pages before it replaces last-good hours.
 //
 // Overlap: the 3 Hafnarfjörður venues (asvallalaug, sudurbaejarlaug,
 // sundholl) are also served by the pre-existing hafnarfjordur handler in
@@ -37,12 +35,7 @@
 // so they refresh exactly as before. They are still listed here so the
 // registry is the complete record of validated venues; the 3
 // Hafnarfjörður entries refresh via the pre-existing handler, not here.
-//
-// Laugaskarð caveat: its main source is a PDF. fetchNordicSource returns
-// the raw response text, so until a PDF->text extraction step is added
-// to the refresh path the parser will fail closed on the live PDF and
-// the venue will keep its last-good hours. The xlsx extraUrl alone
-// cannot save it — both fetches must succeed inside one try/catch.
+
 import { akureyriVenuesForRefresh } from "./akureyri-pool-hours.mjs";
 import { arborgVenuesForRefresh } from "./arborg-pool-hours.mjs";
 import { blonduosVenuesForRefresh } from "./blonduos-pool-hours.mjs";
