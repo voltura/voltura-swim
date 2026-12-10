@@ -9357,20 +9357,7 @@
               "unconfirmed": true
             }
           ],
-          "notices": [
-            {
-              "text": "23.12.2026: Halli on avoinna klo 6.15–15.00. Viimeistä sisäänpääsyä ja uintiajan päättymistä ei ole vahvistettu.",
-              "url": "https://servicemap.hel.fi/en/unit/41835",
-              "from": "2026-12-10",
-              "to": "2026-12-23"
-            },
-            {
-              "text": "26.12.2026: Halli on avoinna. Tarkkoja uinti- tai sisäänpääsyaikoja ei ole vahvistettu.",
-              "url": "https://www.hel.fi/en/news/helsinki-in-winter-invites-you-to-enjoy-yourself-from-holiday-markets-to-new-years-celebrations",
-              "from": "2026-12-10",
-              "to": "2026-12-26"
-            }
-          ],
+          "notices": [],
           "pools": [
             {
               "name": "Iso allas",
@@ -9440,8 +9427,8 @@
             "sauna": {
               "available": true,
               "source": {
-                "url": "https://palvelukartta.hel.fi/fi/unit/41835",
-                "checkedAt": "2026-12-07T18:34:10.479Z"
+                "url": "https://liikunta.hel.fi/fi/paikat/tprek:41835",
+                "checkedAt": "2026-12-10T20:59:31.962Z"
               },
               "count": 7
             },
@@ -9501,8 +9488,12 @@
               "checkedAt": "2026-12-07T17:43:22.149Z"
             },
             "poolMeasurements": {
-              "url": "https://palvelukartta.hel.fi/fi/unit/41835",
-              "checkedAt": "2026-12-07T18:34:10.479Z"
+              "url": "https://servicemap.hel.fi/en/unit/41835",
+              "checkedAt": "2026-12-10T20:59:31.962Z"
+            },
+            "visit": {
+              "url": "https://servicemap.hel.fi/en/unit/41835",
+              "checkedAt": "2026-12-10T20:59:31.962Z"
             }
           },
           "visit": {
@@ -9510,7 +9501,9 @@
               "Kassan ja 50 metrin ratojen käyttöajat eroavat hallin yleisestä aukioloajasta. Katso ajantasaiset tiedot palvelukartalta.",
               "Isossa altaassa on itsenäisesti käytettävä allasnostin. Opetusaltaaseen pääsee luiskaa pitkin. Erillinen esteetön pukuhuone on käytettävissä; tarkista wc-tilojen rajoitukset palvelukartalta.",
               "Pääsymaksuun sisältyy kuntosalikäynti ja virtuaalinen Hydrohex-vesijumppa.",
-              "Hallissa on kaksi vesiliukumäkeä. Uimahallikäynnin enimmäiskesto on kaksi tuntia."
+              "Hallissa on kaksi vesiliukumäkeä. Uimahallikäynnin enimmäiskesto on kaksi tuntia.",
+              "23.12.2026: Halli on avoinna klo 6.15–15.00. Viimeistä sisäänpääsyä ja uintiajan päättymistä ei ole vahvistettu.",
+              "26.12.2026: Halli on avoinna. Tarkkoja uinti- tai sisäänpääsyaikoja ei ole vahvistettu."
             ],
             "links": [
               {

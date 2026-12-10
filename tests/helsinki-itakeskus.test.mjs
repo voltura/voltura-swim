@@ -67,3 +67,29 @@ test("Itäkeskus keeps last-good data and timestamps when the source changes or 
     assert.deepEqual(result.facilities[0].sections[0], section);
   }
 });
+
+test("Itäkeskus reviewed facts reach an existing live section even when refresh is unavailable", async () => {
+  const reviewedSeed = await getFixture();
+  const prior = structuredClone(reviewedSeed);
+  const old = prior.facilities[0].sections[0];
+  const oldSource = source => ({ ...source, checkedAt: "2026-12-07T18:34:10.479Z" });
+  delete old.poolCount;
+  old.amenities.sauna = { available: true, source: oldSource(old.amenities.sauna.source) };
+  old.amenities.gym = { available: null };
+  old.amenities.classes = { available: null };
+  old.sources.poolMeasurements = oldSource(old.sources.poolMeasurements);
+  delete old.sources.visit;
+  // Metadata has its own check dates and must merge even if the existing
+  // live hours timestamp is already newer than the seed.
+  old.sources.hours.checkedAt = "2026-12-10T21:00:00.000Z";
+  old.visit = { notes: ["Preserve a previous visit note."], links: [] };
+  const result = await refreshNordicCatalogue(prior, { reviewedSeed, canStartSource: () => false, report: () => {} });
+  const section = result.facilities[0].sections[0];
+  assert.equal(section.poolCount, 5);
+  assert.equal(section.amenities.sauna.count, 7);
+  assert.equal(section.amenities.gym.count, 2);
+  assert.equal(section.amenities.classes.available, true);
+  assert.ok(section.visit.notes.some(note => note.includes("26.12.2026")));
+  assert.ok(section.visit.notes.includes("Preserve a previous visit note."));
+  assert.equal(section.sources.hours.checkedAt, old.sources.hours.checkedAt);
+});
