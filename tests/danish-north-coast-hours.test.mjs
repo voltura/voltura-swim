@@ -1,10 +1,19 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFile } from "node:fs/promises";
+import { registerHooks } from "node:module";
 import { availability } from "../src/availability.ts";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { frederikshavnHoursUrl, helsingoerStatusUrl, parseFrederikshavnPool, parseHelsingoerStatus,
   parseSkagenPool, skagenHoursUrl, skagenPosterUrl } from "../scripts/danish-north-coast-hours.mjs";
+
+registerHooks({
+  resolve(specifier, context, next) {
+    if (context.parentURL?.includes("/src/") && /^\.\/[a-z0-9-]+$/u.test(specifier)) return next(specifier + ".ts", context);
+    return next(specifier, context);
+  },
+});
+const { findFacilities, initialFilters } = await import("../src/directory.ts");
 
 const now = new Date("2026-12-10T12:00:00Z");
 const at = now.toISOString();
@@ -18,7 +27,9 @@ const helsing = "<h1>Helsingør Svømmearena</h1><h1>Helsingør Svømmearena</h1
 
 test("Frederikshavn publishes separate seasons and last admission, not inferred Christmas hours",()=>{
   const parsed = parseFrederikshavnPool(frederik,{url:frederikshavnHoursUrl,checkedAt:at});
-  const [winter,entry,summer] = parsed.hours;
+  const [winter,children,entry,summer] = parsed.hours;
+  assert.equal(winter.poolName,"Morskabsbassin");
+  assert.equal(children.poolName,"Børnebassin");
   assert.equal(winter.validTo,"2027-05-31");
   assert.deepEqual(winter.week[0],[{start:360,end:1260}]);
   assert.deepEqual(entry.week[0],[{start:360,end:1200}]);
@@ -43,6 +54,11 @@ test("Nordic refresh preserves a last-good timetable and distinguishes the confi
   const [f,h]=["dk-frederikshavn-svoemmehal","dk-helsingoer-svoemmearena"].map(id=>result.facilities.find(f=>f.id===id));
   const clock={date:"2026-12-10",minute:780};
   assert.equal(availability(f,now,true,f.sections,clock).kind,"open");
+  const plan={date:"2026-12-10",minute:960,duration:30};
+  assert.equal(findFacilities([f],{...initialFilters(),plan},"name",undefined,now,true).length,1);
+  assert.equal(findFacilities([f],{...initialFilters(),length:25,plan},"name",undefined,now,true).length,0);
+  assert.equal(findFacilities([f],{...initialFilters(),length:16.67,plan},"name",undefined,now,true).length,0);
+  assert.equal(findFacilities([f],{...initialFilters(),length:25},"name",undefined,now,true).length,1);
   assert.equal(availability(h,now,true,h.sections,clock).kind,"closed");
   assert.equal(availability(h,new Date("2026-12-10T17:00:00Z"),true,h.sections,clock).kind,"unconfirmed");
   const failed=await refreshNordicCatalogue(result,{now:new Date("2026-12-10T12:30:00Z"),report:()=>{},fetchImpl:()=>new Response("changed")});

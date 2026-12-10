@@ -32,7 +32,7 @@ for (const market of codes) {
     const date = new Intl.DateTimeFormat("en-CA",{timeZone:zone}).format(now);
     const parts = new Intl.DateTimeFormat("en-GB",{timeZone:zone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(now);
     const minute = Number(parts.find(p=>p.type==="hour").value)*60 + Number(parts.find(p=>p.type==="minute").value);
-    const counts = { total:0, verifiedPublicThisWeek:0, stalePublicThisWeek:0, noPublicProgramme:0, datedOnlyOrOutOfPeriod:0, closureNow:0, appUnconfirmed:0 };
+    const counts = { total:0, freshRegularProgramme:0, staleRegularProgramme:0, noPublicProgramme:0, datedOnlyOrOutOfPeriod:0, closureNow:0, appUnconfirmed:0 };
     const metadata = { spa:0, poolLength:0, statedPoolCount:0, identifiedBasins:0, temperature:0, reservationOnly:0,
       bookingLink:0, memberSwimming:0, indoor:0, outdoor:0, mixed:0, facilitiesWithPhoto:0, facilitiesWithMultiplePhotos:0 };
     const amenityEvidence = Object.fromEntries(amenityKeys.map(key=>[key,{ yes:0, no:0, unknown:0 }]));
@@ -68,8 +68,8 @@ for (const market of codes) {
         (!s.closure.from || s.closure.from <= date) && (!s.closure.to || s.closure.to >= date) &&
         ["hours","status","directory","details"].some(k=>s.sources[k]?.url===s.closure.url && fresh(s.sources[k],now)));
       if (closure) counts.closureNow++;
-      else if (inPeriod.some(({section,g})=>fresh(section.sources.hours,now) && fresh(g.source,now))) counts.verifiedPublicThisWeek++;
-      else if (inPeriod.length) counts.stalePublicThisWeek++;
+      else if (inPeriod.some(({section,g})=>fresh(section.sources.hours,now) && fresh(g.source,now))) counts.freshRegularProgramme++;
+      else if (inPeriod.length) counts.staleRegularProgramme++;
       else {
         const dated = venue.sections.some(s=>s.exceptions.some(e=>(!e.kind||e.kind==="swim") && e.to>=date)
           || s.hours.some(g=>g.kind==="swim" && publicHoursFor(s,g,date)!==null));

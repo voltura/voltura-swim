@@ -8639,7 +8639,7 @@
                 28
               ],
               "temperatureSource": {
-                "url": "https://svommehal.frederikshavn.dk/svoemmehal/de-4-bassiner/",
+                "url": "https://svommehal.frederikshavn.dk/svoemmehal/",
                 "checkedAt": "2026-12-10T20:17:04.652Z"
               }
             },
@@ -8652,7 +8652,7 @@
                 33
               ],
               "temperatureSource": {
-                "url": "https://svommehal.frederikshavn.dk/svoemmehal/de-4-bassiner/",
+                "url": "https://svommehal.frederikshavn.dk/svoemmehal/",
                 "checkedAt": "2026-12-10T20:17:04.652Z"
               }
             },
@@ -8664,7 +8664,7 @@
                 30
               ],
               "temperatureSource": {
-                "url": "https://svommehal.frederikshavn.dk/svoemmehal/de-4-bassiner/",
+                "url": "https://svommehal.frederikshavn.dk/svoemmehal/",
                 "checkedAt": "2026-12-10T20:17:04.652Z"
               }
             },
@@ -8676,7 +8676,7 @@
                 30
               ],
               "temperatureSource": {
-                "url": "https://svommehal.frederikshavn.dk/svoemmehal/de-4-bassiner/",
+                "url": "https://svommehal.frederikshavn.dk/svoemmehal/",
                 "checkedAt": "2026-12-10T20:17:04.652Z"
               }
             }
@@ -8702,7 +8702,7 @@
             "classes": {
               "available": true,
               "source": {
-                "url": "https://svommehal.frederikshavn.dk/svoemmehal/faciliteter/",
+                "url": "https://svommehal.frederikshavn.dk/aktiviteter/",
                 "checkedAt": "2026-12-10T20:17:04.652Z"
               }
             },
@@ -8723,21 +8723,21 @@
             "divingTower": {
               "available": true,
               "source": {
-                "url": "https://svommehal.frederikshavn.dk/svoemmehal/faciliteter/",
+                "url": "https://svommehal.frederikshavn.dk/svoemmehal/",
                 "checkedAt": "2026-12-10T20:17:04.652Z"
               }
             },
             "babysim": {
               "available": true,
               "source": {
-                "url": "https://svommehal.frederikshavn.dk/svoemmehal/faciliteter/",
+                "url": "https://svommehal.frederikshavn.dk/babysvoemning-og-plask-og-leg/",
                 "checkedAt": "2026-12-10T20:17:04.652Z"
               }
             },
             "relaxArea": {
               "available": true,
               "source": {
-                "url": "https://svommehal.frederikshavn.dk/svoemmehal/faciliteter/",
+                "url": "https://svommehal.frederikshavn.dk/relax/",
                 "checkedAt": "2026-12-10T20:17:04.652Z"
               }
             }
@@ -8754,7 +8754,7 @@
               "checkedAt": "2026-12-07T15:38:04.198Z"
             },
             "poolMeasurements": {
-              "url": "https://svommehal.frederikshavn.dk/svoemmehal/de-4-bassiner/",
+              "url": "https://svommehal.frederikshavn.dk/svoemmehal/",
               "checkedAt": "2026-12-10T20:17:04.652Z"
             },
             "directory": {
@@ -8762,7 +8762,7 @@
               "checkedAt": "2026-12-07T15:38:04.198Z"
             },
             "visit": {
-              "url": "https://svommehal.frederikshavn.dk/svoemmehal/de-4-bassiner/",
+              "url": "https://svommehal.frederikshavn.dk/svoemmehal/",
               "checkedAt": "2026-12-10T20:17:04.652Z"
             }
           },

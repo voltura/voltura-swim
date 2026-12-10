@@ -46,7 +46,12 @@ export function parseFrederikshavnPool(html, source) {
       if (m1 > 59 || m2 > 59 || end > 1440 || end-start <= 60) throw new Error("Invalid Frederikshavn public interval");
       return [{start,end}];
     });
-    return [hours("swim", "Offentlig svømning", week, ...dates[season], source),
+    // The operator guarantees these two basins even when club bookings block the other pools.
+    const guaranteed = ["Morskabsbassin", "Børnebassin"].map(poolName => ({
+      ...hours("swim", poolName, week, ...dates[season], source), poolName, poolKind: "leisure",
+      notes: ["Se bassinreservationer for adgang til 25 m-bassinet og øvebassinet."],
+    }));
+    return [...guaranteed,
       hours("entry", "Sidste indgang", entryWeek(week,60), ...dates[season], source)];
   });
   return { hours: schedules, exceptions: christmasUnknown(winterYear) };

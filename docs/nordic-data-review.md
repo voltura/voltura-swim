@@ -1,6 +1,6 @@
 # Nordic visitor data: coverage and review
 
-Run `node scripts/audit-nordic-hours.mjs --live` to inspect the published catalogue for Denmark, Finland, Iceland, Norway and Åland. Omit `--live` to inspect this checkout's reviewed seeds. `noPublicProgramme` is a discovery queue, not proof a facility is closed. Review seasonal sites, saunas, hotels, bookings and member-only activities separately. `stalePublicThisWeek` identifies schedules to repair without replacing their last-good data.
+Run `node scripts/audit-nordic-hours.mjs --live` to inspect the published catalogue for Denmark, Finland, Iceland, Norway and Åland. Omit `--live` to inspect this checkout's reviewed seeds. `noPublicProgramme` is a discovery queue, not proof a facility is closed. Review seasonal sites, saunas, hotels, bookings and member-only activities separately. `staleRegularProgramme` identifies schedules to repair without replacing their last-good data.
 
 ## Goal and integration
 
@@ -26,6 +26,6 @@ Use the report's source groups as leads, then regroup by the actual operator rat
 
 | Batch | Newly covered on branch | What remains to review |
 | --- | --- | --- |
-| North coast, Denmark | Skagen and Frederikshavn public hours; Helsingør closure | Dated holiday sources; Helsingør reopening |
+| North coast, Denmark | Skagen public hours, Frederikshavn confirmed leisure and children’s basin hours, and Helsingør closure | Dated holiday sources; Helsingør reopening |
 | Aktiv Aabenraa, Denmark | Rødekro and Tinglev public and dated holiday hours; Bov closure | Check regular hours after January; verify Bov reopening separately; confirm last admission before modeling it |
 | First gallery additions, Finland and Iceland | Itäkeskus entrance and Stykkishólmur water slide, with source and credit | Look for recent, distinct views including pool access and sauna |
