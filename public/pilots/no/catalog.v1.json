@@ -92,12 +92,126 @@
               "notes": [],
               "source": {
                 "url": "https://adoarena.no/apningstider/",
-                "checkedAt": "2026-12-07T18:34:10.479Z"
+                "checkedAt": "2026-12-10T19:56:54.123Z"
               }
+            },
+            {
+              "notes": [],
+              "source": {
+                "url": "https://adoarena.no/apningstider/",
+                "checkedAt": "2026-12-10T19:56:54.123Z"
+              },
+              "label": "Publikumsbading",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 375,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 375,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 375,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 375,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1080
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1080
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-07",
+              "validTo": "2026-12-20"
             }
           ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-10",
+              "to": "2026-12-13",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-10",
+              "to": "2026-12-13",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 1080
+                }
+              ],
+              "kind": "entry"
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 1080
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "intervals": [],
+              "kind": "swim"
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -214,7 +328,7 @@
           "sources": {
             "hours": {
               "url": "https://adoarena.no/apningstider/",
-              "checkedAt": "2026-12-07T18:34:10.479Z"
+              "checkedAt": "2026-12-10T19:56:54.123Z"
             },
             "facts": {
               "url": "https://adoarena.no/",
@@ -11740,9 +11854,99 @@
             59.760548,
             10.842152
           ],
-          "hours": [],
+          "hours": [
+            {
+              "notes": [],
+              "source": {
+                "url": "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/langhus-bad/",
+                "checkedAt": "2026-12-10T19:56:54.123Z"
+              },
+              "label": "Publikumsbading",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 1140,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 960,
+                    "end": 1045
+                  },
+                  {
+                    "start": 1045,
+                    "end": 1080,
+                    "note": "Kun bane 5 til 8"
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 480
+                  }
+                ],
+                [
+                  {
+                    "start": 960,
+                    "end": 1080
+                  }
+                ],
+                [
+                  {
+                    "start": 1110,
+                    "end": 1290
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 840
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 840
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-07",
+              "validTo": "2027-01-03"
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-21",
+              "to": "2027-01-01",
+              "intervals": [],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-02",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 840
+                }
+              ],
+              "kind": "swim"
+            },
+            {
+              "from": "2027-01-03",
+              "to": "2027-01-03",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 840
+                }
+              ],
+              "kind": "swim"
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -11775,7 +11979,7 @@
           "sources": {
             "hours": {
               "url": "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/langhus-bad/",
-              "checkedAt": ""
+              "checkedAt": "2026-12-10T19:56:54.123Z"
             },
             "facts": {
               "url": "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/langhus-bad/",
