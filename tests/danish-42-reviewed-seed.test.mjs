@@ -1,11 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { gunzipSync } from "node:zlib";
 import { readFile } from "node:fs/promises";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { exactReviewedDanish42Destination } from "../scripts/danish-42-identity.mjs";
 import { hoursFor } from "../src/availability.ts";
 
 const old="2026-12-10T12:00:00Z", proof="2026-12-11T12:00:00Z", now=new Date("2026-12-11T12:30:00Z");
+// Official Helle source captured 11 Dec 2026. Runtime-irrelevant scripts/comments were removed; the edition fingerprint is unchanged.
+const reviewedHelle = gunzipSync(await readFile(new URL("./fixtures/dk-helle-audit-edition.html.gz", import.meta.url))).toString("utf8");
+
 const base=JSON.parse(await readFile(new URL("../public/pilots/dk/catalog.v1.json",import.meta.url),"utf8"));
 const photo={url:"https://hellehallen.dk/wp-content/uploads/2024/12/helle-svoemmehal-svoemning-2.png",
   source:"https://hellehallen.dk/svoemmehal/",publisher:"Original independent cover",caption:"Independently checked cover",cover:true};
@@ -179,11 +183,7 @@ test("renaming a verified closed programme cannot publish open hours or advance 
 test("renaming a verified closed programme cannot publish open hours or advance live proof",async()=>{
   const {snapshot,s}=setup();
   const day="2026-12-24", original="Original public programme";
-  const sourceHtml='<h1>Helle Hallen</h1><p>Vrenderupvej 40C, 6818 Årre</p>'+
-    '<p>24., 26. og 31. dec.: Lukket. 27. 28. 29. &amp; 30. dec.: Åbent alle dage fra 14.00-16.00 '+
-    'tirsdag kl. 19:00 - 21:00 torsdag kl. 19:00 - 21:00 lørdag kl. 10:00 - 12:00 '+
-    'søndag kl. 10:00 - 12:00 søndag kl. 14:00 - 16:00</p>';
-  const fetchImpl=async()=>new Response('<html><body>'+sourceHtml+'</body></html>',{headers:{"content-type":"text/html"}});
+  const fetchImpl=async()=>new Response(reviewedHelle,{headers:{"content-type":"text/html"}});
   const capture=[];
   const opts={now,fetchImpl,report:m=>capture.push(m)};
   const normal=(await refreshNordicCatalogue(snapshot,opts)).facilities[0].sections[0];
@@ -197,4 +197,17 @@ test("renaming a verified closed programme cannot publish open hours or advance 
   assert.deepEqual(out.sources.hours,s.sources.hours);
   assert.deepEqual(hoursFor(out,out.hours.find(h=>h.kind==="swim"),day),[]);
   assert.ok(capture.some(m=>/named verified closure/iu.test(m)),capture.join("\n"));
+});
+
+test("Danish 42 primary response with HTTP Refresh header keeps reviewed hours and original timestamp", async () => {
+  const {snapshot,s}=setup();
+  const fallback=await refreshNordicCatalogue(snapshot,{now,fetchImpl:async()=>new Response(reviewedHelle,{headers:{"content-type":"text/html"}}),report:()=>{}});
+  assert.equal(fallback.facilities[0].sections[0].sources.hours.checkedAt,now.toISOString());
+  const reports=[];
+  const held=await refreshNordicCatalogue(snapshot,{now,fetchImpl:async()=>new Response(reviewedHelle,{headers:{"content-type":"text/html",refresh:"0; url=/closed/"}}),report:m=>reports.push(m)});
+  const after=held.facilities[0].sections[0];
+  assert.deepEqual(after.hours,s.hours);
+  assert.deepEqual(after.exceptions,s.exceptions);
+  assert.deepEqual(after.sources.hours,s.sources.hours);
+  assert.ok(reports.some(m=>/requested a refresh/u.test(m)));
 });

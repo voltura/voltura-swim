@@ -1,5 +1,15 @@
 # Danish 42-venue full visitor-data audit (2026-12-11)
 
+## Reviewed integration — 11 December 2026
+
+This checkpoint supersedes the older draft summaries below. The 42 Danish records were reconciled on current main; the rest of the Nordic catalogue and the web UI are unchanged by this audit.
+
+- The collector applies 24 reviewed adapters. Required official pages, including the two supplementary holiday pages, must match the reviewed edition. A missing, changed, hidden or redirected source cannot advance the last-good proof.
+- Sourced arrival is separate from the published swim timetable. The 24 reviewed editions do not provide a verified general last-entry cutoff. Member, age, programme and basin restrictions remain scoped, and overlapping holiday rows do not turn a restricted programme into public swimming.
+- New proof cannot overwrite an effective named closure, independently verified visitor details, or the independent terms of another admission offer. Existing covers and galleries are preserved.
+- Corrected the ordinary tariff sources for Them and Brædstrup, confirmed Sydthy's Finnish sauna separately from its steam room, and carried the exact Bramming holiday dates. Where an operator's positive window has no confirmed public arrival gate, Planner makes no promise.
+- Replay against the public Danish catalogue and captured official evidence verified all 42 reviewed venue records, 24 fresh scoped adapter results, and 14 added images with all prior covers and images preserved. The observations are a local replay, not a production deployment.
+
 Baseline: public DK immutable 20261211T081725436Z; checked-in seed public/pilots/dk/catalog.v1.json at main fa95630. All 42 IDs reviewed against official operator/municipality sources 2026-12-11. Silence is not a negative: unknown fields stay unknown with sources checked and reason recorded per venue below. Steam is not sauna; a building lift is not water access; no inferred last admission or lane availability.
 
 ## Totals
