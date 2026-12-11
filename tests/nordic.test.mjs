@@ -1310,7 +1310,8 @@ test("Finnish wiring registry covers exactly the 70 validated venues", async () 
   assert.deepEqual(finnishPools.filter(entry => entry.extraUrl).map(entry => entry.id).sort(), [
     "fi-aanekosken-uimahalli-vesivelho", "fi-hameenlinnan-uimahalli", "fi-inkeroisten-uimahalli",
     "fi-kuusankosken-uimahalli", "fi-lammin-uimahalli", "fi-lappeenrannan-uimahalli",
-    "fi-lauritsalan-uimahalli", "fi-levi-hotel-spa",
+    "fi-lauritsalan-uimahalli",
+    "fi-leivonmaen-uimahalli", "fi-levi-hotel-spa",
     "fi-porvoon-uimahalli", "fi-seinajoen-uimahalli", "fi-suolahden-uimahalli", "fi-uimahalli-vesihiisi", "fi-valkealatalon-uimahalli",
   ]);
 });
