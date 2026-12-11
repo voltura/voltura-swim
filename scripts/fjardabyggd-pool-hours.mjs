@@ -99,6 +99,29 @@ function poolTimetable($, heading) {
   return { rows: tables[0], description: normalized(notice.text()) };
 }
 
+const festiveDate = /(?:jól|gamlárs|áramót|nýárs|desember|janúar|christmas|new year|\d{1,2}[./](?:12|0?1)(?:[.\s]|$)|20\d{2}-(?:12|01)-\d{2})/iu;
+const stodvarVenue = /\bstöðvarf(?:jörður|jarðar|irði)\b/iu;
+const venueOperation = /(?:opið|opin|opnun|opnar|opnum|lokun|lokað|lokuð|lokar|breyt)/iu;
+
+function hasStodvarHolidayNotice($) {
+  const page = $("main").clone();
+  if (page.length !== 1) return true;
+  page.find("script,style,template,[hidden],[aria-hidden=true]").remove();
+  // Ignore normal timetables, but not a separately posted venue alert.
+  page.find("section.accordion").filter((_, node) =>
+    $(node).find("label").toArray().some(label =>
+      Object.values(fjardabyggdPools).some(pool => normalized($(label).text()) === normalized(pool.heading)))).remove();
+  let heading = "";
+  for (const node of page.find("h1,h2,h3,h4,h5,h6,aside,[role=alert],p,li").toArray()) {
+    const text = normalized($(node).text());
+    if (!text) continue;
+    if (/^h[1-6]$/u.test(node.name)) heading = text;
+    if ((stodvarVenue.test(text) || stodvarVenue.test(heading))
+      && (festiveDate.test(text) || festiveDate.test(heading)) && venueOperation.test(text)) return true;
+  }
+  return false;
+}
+
 export function parseFjardabyggdPool(html, source, slug) {
   checkEdition(source);
   const pool = fjardabyggdPools[slug];
@@ -120,7 +143,7 @@ export function parseFjardabyggdPool(html, source, slug) {
   // overridden by the seasonal closure rule. Read only the venue accordion.
   const seasonalClosure = slug === "stodvarfjordur" && winter[0][0] === "Vetur 01.09.-14.05"
     && week.every(day => day.length === 0) && /\bOpin á sumrin\./iu.test(description)
-    && !/(?:jól|gamlárs|áramót|nýárs|desember|janúar|christmas|new year|\d{1,2}[./](?:12|0?1)(?:[.\s]|$))/iu.test(description);
+    && !festiveDate.test(description) && !hasStodvarHolidayNotice($);
   return {
     hours: [regularHours("Almennur opnunartími", "swim", week, EDITION_START, EDITION_END, source)],
     exceptions: seasonalClosure

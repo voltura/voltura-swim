@@ -92,9 +92,17 @@ test("Only Stöðvarfjörður’s explicit winter closure settles the six holida
     page.replace("Opin á sumrin.", "Sérstök opnun um jól."),
     page.replace("Opin á sumrin.", "Opin á sumrin. Opið 24. desember kl. 12–14."),
     page.replace("Opin á sumrin.", "Opin á veturna."),
+    page.replace("</main>", '<aside role="alert"><h3>Sundlaug Stöðvarfjarðar</h3><p>Opið 24. desember 10–12.</p></aside></main>'),
+    page.replace("</main>", "<h3>Jólin á Stöðvarfirði</h3><div><p>Sundlaugin opnar kl. 10.</p></div></main>"),
     page.replace(/(<label>Sundlaug Stöðvarfjarðar<\/label>[\s\S]*?<td>Vetur 01\.09\.-14\.05<\/td>)<td>Lokað<\/td>/u, "$1<td>10:00-19:00</td>"),
   ]) {
     const revised = parseFjardabyggdPool(revisedPage, source, "stodvarfjordur");
     assert.ok(revised.exceptions.every(x => x.unconfirmed));
+  }
+  const siblingNotice = page.replace("</main>", "<h3>Sundlaugin á Breiðdal</h3><p>Opið 24. desember 10–12.</p></main>");
+  const hidden = page.replace("</main>", '<aside hidden><h3>Sundlaug Stöðvarfjarðar</h3><p>Opið 24. desember 10–12.</p></aside></main>');
+  for (const updated of [siblingNotice, hidden]) {
+    const revised = parseFjardabyggdPool(updated, source, "stodvarfjordur");
+    assert.ok(revised.exceptions.every(x => Array.isArray(x.intervals) && x.intervals.length === 0));
   }
 });
