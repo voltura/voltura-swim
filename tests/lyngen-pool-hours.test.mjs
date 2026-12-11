@@ -36,7 +36,7 @@ test("Lyngen real shared transport, exact programme audiences, scoped alerts and
     const p=await fetch(base+"current.v1.json").then(r=>r.json());
     const live=await fetch(base+"releases/"+p.release+"/catalog.v1.json").then(r=>r.json());
     t.diagnostic(p.release);
-    live.facilities=live.facilities.filter(f=>ids.includes(f.id)||f.id==="no-eide-svommehall");
+    live.facilities=live.facilities.filter(f=>ids.includes(f.id)||f.id==="no-sola-strand-spa");
     const full=new Map(await Promise.all([lyngenHoursUrl,lyngenRulesUrl].map(async url=>{
       const r=await fetch(url);
       assert.equal(r.status,200);assert.equal(r.url,url);
@@ -106,6 +106,7 @@ test("Lyngen real shared transport, exact programme audiences, scoped alerts and
     assert.deepEqual(external.facilities,input.facilities);
     const expired=await run(input,new Date("2026-12-20T23:15:00Z"));
     assert.deepEqual(expired.facilities,input.facilities);
-    const untouched=c=>c.facilities.find(f=>f.id==="no-eide-svommehall");
+    const untouched=c=>c.facilities.find(f=>f.id==="no-sola-strand-spa");
+    assert.ok(untouched(live),"current immutable provides the unrelated control venue");
     assert.deepEqual(untouched(steady),untouched(live));
   });
