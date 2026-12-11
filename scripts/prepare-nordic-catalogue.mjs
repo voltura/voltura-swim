@@ -309,11 +309,18 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
       validReview(reviewed.sources?.visit, section.sources?.visit)) {
       const links = new Map((reviewed.visit.links ?? []).map(link => [link.url, link]));
       for (const link of section.visit?.links ?? []) if (!links.has(link.url)) links.set(link.url, link);
-      if (reykjafjardarlaug && reviewed.sources.visit.url === arnar && links.has(arnar)) links.delete(mixedDirectory);
+      if (reykjafjardarlaug && links.has(arnar) &&
+          (reviewed.sources.visit.url === arnar || reviewed.sources.visit.url === mixedDirectory)) links.delete(mixedDirectory);
       const grundarfjordurReviewed = grundarfjordur && reviewed.sources.visit.url === "https://www.grundarfjordur.is/is/thjonusta/ithrottir-og-tomstundir/ithrottamidstod"
         && links.has(reviewed.sources.visit.url);
       if (grundarfjordurReviewed) links.delete("https://www.grundarfjordur.is/is/frettir-og-tilkynningar/sundlaug-grundarfjardar-lokud-yfir-paskana");
       const reviewedNotes = reviewed.visit.notes ?? [];
+      if (candidate.market === "is" && facility.id === "is-sundlaugin-solgordum" && section.id === facility.id
+        && reviewed.sources.visit.url === "https://sotisummits.is/en/article/a-living-tradition-icelandic-pool-culture-at-soti-lodge/"
+        && section.location?.[0] === 66.0525629 && section.location?.[1] === -19.1223727
+        && reviewed.location?.[0] === 66.05217 && reviewed.location?.[1] === -19.11775) {
+        section.location = reviewed.location;
+      }
       if (karingsundSeasonReview && reviewedNotes.some(note => note.startsWith("Poolsäsong 2027 enligt Käringsund:")) &&
         section.closure?.url === karingsundSeasonUrl && section.closure.from === "2026-09-07" && section.closure.to === "2026-12-31" &&
         section.closure.text === "Utepoolerna är stängda för säsongen. Pooldatum för 2027 är ännu inte publicerade." &&

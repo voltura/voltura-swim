@@ -929,11 +929,11 @@ const icelandPages = {
 };
 const icelandNow = new Date("2026-12-08T17:00:00Z");
 
-test("Icelandic wiring registry covers exactly the 90 validated venues", async () => {
+test("Icelandic wiring registry covers exactly the 89 validated venues", async () => {
   const snapshot = await pilot("is");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  assert.equal(icelandPools.length, 90);
-  assert.equal(new Set(icelandPools.map(entry => entry.id)).size, 90);
+  assert.equal(icelandPools.length, 89);
+  assert.equal(new Set(icelandPools.map(entry => entry.id)).size, 89);
   for (const entry of icelandPools) {
     assert.ok(ids.has(entry.id), entry.id);
     assert.equal(typeof entry.url, "string");
@@ -949,12 +949,13 @@ test("Icelandic wiring registry covers exactly the 90 validated venues", async (
 });
 
 test("Icelandic wiring excludes the unwired slugs", () => {
-  for (const slug of ["laugarvatn-gym", "sundlaugin-i-grimsey"]) {
+  for (const slug of ["laugarvatn-gym", "sundlaugin-i-grimsey", "solgardar"]) {
     assert.ok(!icelandPools.some(entry => entry.slug === slug), slug);
   }
   for (const id of ["is-sundlaugin-i-grimsey"]) {
     assert.ok(!icelandPools.some(entry => entry.id === id), id);
   }
+  assert.equal(icelandPools.find(entry => entry.slug === "bardslaug").id, "is-sundlaugin-solgordum");
 });
 
 test("Icelandic wiring covers both Borgarnes pools with the indoor entry only", () => {
