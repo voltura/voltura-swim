@@ -35673,6 +35673,12 @@
   },
   {
     "id": "karlskrona-simhall",
+    "amenitiesPages": [{
+      "url": "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/priser/",
+      "selector": "main details:has(>summary:contains('Bad i simhallen')) h3:contains('Dusch/bastu')",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "^Dusch/bastu$" }
+    }],
     "poolTemperatures": {
       "url": "https://www.visitkarlskrona.se/sv/karlskrona-simhall",
       "selector": "main .cbis-product-page .col-12.mb-4",
@@ -39999,9 +40005,12 @@
   {
     "id": "bjornbadet",
     "amenitiesPages": [{
-      "url": "https://bjornrikeskiclub.se/pool-och-bastu/",
-      "keys": ["relaxArea"],
-      "evidence": { "relaxArea": "relaxavdelning där du kan sitta ner och beställa något att dricka" }
+      "url": "https://bjornrikeskiclub.se/bjornbadet",
+      "keys": ["relaxArea", "sauna"],
+      "evidence": {
+        "relaxArea": "480 m² pool, bastu och avkoppling med utsikt över fjällen",
+        "sauna": "både traditionell bastu och infraröd värme"
+      }
     }],
     "name": "Björnbadet",
     "municipalityCode": "2361",
@@ -40018,7 +40027,7 @@
       "sauna"
     ],
     "environment": "mixed",
-    "url": "https://bjornrikeskiclub.se/pool-och-bastu/",
+    "url": "https://bjornrikeskiclub.se/bjornbadet",
     "hoursUrl": "https://boka.se/bjornrikeskiclub/om",
     "pools": [
       {

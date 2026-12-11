@@ -7373,6 +7373,49 @@ function parseLammhultSummer($, venue, source, today) {
   return result;
 }
 
+function luleaBasinWindows(value, excludePlayFromLap = false) {
+  if (excludePlayFromLap) value = value.replace(/(\d)(?=(?:Endast )?(?:motionssim(?: och lek)?|lek)\*?:)/giu, "$1 ");
+  const windows = clockRanges(value) ?? (/^Ej motionssim$/iu.test(value) ? [] : null);
+  const modes = [...value.matchAll(/((?:Endast )?(?:motionssim(?: och lek)?|lek))\*?:\s*(.+?)(?=\s+(?:Endast )?(?:motionssim(?: och lek)?|lek)\*?:|$)/giu)];
+  const labels = new Map(modes.flatMap(([, mode, text]) => (clockRanges(text) ?? []).map(interval => [interval.start, mode])));
+  return windows?.map(interval => {
+    const note = labels.get(interval.start);
+    return note ? { ...interval, note, ...(excludePlayFromLap && /^Endast lek$/iu.test(note) && { restricted: true }) } : interval;
+  }) ?? null;
+}
+
+function pontusChristmasBasins($, tables, venue, today) {
+  const headings = $("main h2,main h3").toArray().map(node => normal($(node).text()))
+    .map(text => text.match(/^Öppettider jullov \((\d{1,2}\/\d{1,2})\s*[-–]\s*(\d{1,2}\/\d{1,2})\)$/iu)).filter(Boolean);
+  if (!headings.length) return undefined;
+  if (headings.length !== 1) throw new Error("Ambiguous Pontusbadet holiday edition");
+  const from = dateOf(headings[0][1], today), to = dateOf(headings[0][2], today);
+  if (!from || !to || to <= from || to > addDays(from, 31)) throw new Error("Invalid Pontusbadet holiday edition");
+  const dates = new Map();
+  const candidates = tables.toArray().map(node => tableRows($, $(node))).filter(([columns]) =>
+    columns?.[0] === "Datum" && venue.groups.every(spec => columns.filter(value => new RegExp(spec.heading, "iu").test(value)).length === 1));
+  if (candidates.length > 1) throw new Error("Ambiguous Pontusbadet holiday basin table");
+  if (candidates.length) {
+    const [columns, ...rows] = candidates[0];
+    for (const [label, ...cells] of rows) {
+      const range = label.match(/^(\d{1,2})(?:[-–](\d{1,2}))?\/(\d{1,2})$/u);
+      if (!range) continue;
+      const start = dateOf(range[1] + "/" + range[3], today);
+      const end = dateOf((range[2] ?? range[1]) + "/" + range[3], today);
+      if (!start || !end || start < from || end > to || start > end) continue;
+      const basins = Object.fromEntries(venue.groups.map(spec => {
+        const column = columns.findIndex(value => new RegExp(spec.heading, "iu").test(value));
+        return [spec.label, luleaBasinWindows(cells[column - 1] ?? "", spec.poolKind === "lap") ?? undefined];
+      }));
+      for (let date = start; date <= end; date = addDays(date, 1)) {
+        if (dates.has(date)) throw new Error("Duplicate Pontusbadet holiday basin date");
+        dates.set(date, basins);
+      }
+    }
+  }
+  return { from, to, dates };
+}
+
 function parseLuleaIndoor($, venue, source, today) {
   const tables = $("main table");
   const titled = (table, pattern) => {
@@ -7382,7 +7425,17 @@ function parseLuleaIndoor($, venue, source, today) {
       .map(node => normal($(node).text())).find(text => text.length > 0);
     return pattern.test(nearby ?? "");
   };
-  const regular = tables.filter((_, table) => titled(table, /^Öppettider (?:bassänger|på)/iu)).first();
+  const pontus = venue.id === "pontusbadet";
+  const poolTables = tables.filter((_, table) => titled(table, /^Öppettider (?:bassänger|på)/iu));
+  // Pontusbadet now publishes the dated Christmas basin table first under
+  // the same caption. Only its uniquely complete named weekday table recurs.
+  const regular = pontus ? poolTables.filter((_, table) => {
+    if ($(table).closest("[hidden],[aria-hidden='true'],[inert]").length) return false;
+    const [columns, ...rows] = tableRows($, $(table));
+    const days = rows.map(([day]) => day.toLowerCase());
+    return days.length === weekdays.length && weekdays.every(day => days.includes(day)) &&
+      venue.groups.every(spec => columns?.slice(1).filter(column => new RegExp(spec.heading, "iu").test(column)).length === 1);
+  }) : poolTables.first();
   const changes = tables.filter((_, table) => titled(table, /^Avvikande öppettider/iu)).first();
   const admissions = tables.filter((_, table) => titled(table, /^Öppettider café och kassa$/iu)).first();
   const exceptions = [];
@@ -7394,21 +7447,19 @@ function parseLuleaIndoor($, venue, source, today) {
       const index = weekdays.indexOf(weekday.toLowerCase());
       if (index < 0) continue;
       const value = cells[column - 1] ?? "";
-      const windows = clockRanges(value) ?? (/^Ej motionssim$/iu.test(value) ? [] : null);
-      const modes = [...value.matchAll(/((?:Endast )?(?:motionssim(?: och lek)?|lek))\*?:\s*(.+?)(?=\s+(?:Endast )?(?:motionssim(?: och lek)?|lek)\*?:|$)/giu)];
-      const labels = new Map(modes.flatMap(([, mode, text]) => (clockRanges(text) ?? []).map(interval => [interval.start, mode])));
-      week[index] = windows?.map(interval => labels.has(interval.start) ? { ...interval, note: labels.get(interval.start) } : interval) ?? null;
+      week[index] = luleaBasinWindows(value, pontus && label === "Stora bassängen");
     }
     return week;
   };
   const [columns, ...rows] = tableRows($, regular);
-  if (!columns || !changes.length) throw new Error("Missing Luleå pool or exception table");
+  if (!columns || !changes.length || (pontus && regular.length !== 1)) throw new Error("Missing unique Luleå pool or exception table");
   const hours = venue.groups.map(spec => makeGroup(spec, weekFor(rows,
     columns.findIndex(column => new RegExp(spec.heading, "iu").test(column)), spec.label), source));
   if (admissions.length) {
     const [, ...rows] = tableRows($, admissions);
     hours.push(makeGroup({ label: "Insläpp", kind: "entry" }, weekFor(rows, 1, "Insläpp"), source));
   }
+  const christmas = pontus ? pontusChristmasBasins($, poolTables.not(regular), venue, today) : undefined;
   let year;
   for (const [label, value, reason] of tableRows($, changes).slice(1)) {
     if (/^20\d{2}$/u.test(label)) {
@@ -7427,7 +7478,18 @@ function parseLuleaIndoor($, venue, source, today) {
     }
     const intervals = clockRanges(value ?? "");
     if (!intervals) throw new Error("Unrecognized Luleå exception: " + label + " " + value);
-    exceptions.push({ from, to: from, intervals });
+    if (christmas && from >= christmas.from && from <= christmas.to && intervals.length) {
+      // The general facility window can cap a basin, but cannot prove a
+      // basin's programme or ticket desk hours. The extra Café column is not Kassa.
+      for (const group of hours) {
+        const windows = group.kind === "swim" ? christmas.dates.get(from)?.[group.label] : undefined;
+        if (windows === undefined) exceptions.push({ from, to: from, label: group.label, kind: group.kind, unconfirmed: true });
+        else addOverride(exceptions, group, from, windows.flatMap(window => intervals.map(limit =>
+          ({ ...window, start: Math.max(window.start, limit.start), end: Math.min(window.end, limit.end) }))
+          .filter(window => window.start < window.end)));
+      }
+      if (!christmas.dates.has(from) && from >= today) notices.push({ from, to: from, text: label + ": Badets öppettider " + value + ". Kontrollera bassängschema och insläpp hos badet.", url: source.url });
+    } else exceptions.push({ from, to: from, intervals });
     if (from >= today && reason && /tävling|underhåll|träningsläger/iu.test(reason)) {
       notices.push({ from, to: from, text: reason, url: source.url });
     }
@@ -7451,6 +7513,15 @@ function parseLuleaIndoor($, venue, source, today) {
   for (const [index, line] of current.entries()) {
     if (/^(?:Dambastun|Bubbelpoolen).*(?:trasig|stängd)/iu.test(line)) {
       notices.push({ text: line, url: source.url, ongoing: true });
+    }
+    if (pontus) {
+      const early = line.match(/^(\p{L}+ \d{1,2} \p{L}+) stänger (?:Pontusbadet|badet) klockan (\d{1,2})[.:](\d{2}) i\s?stället för (?:klockan )?\d{1,2}[.:]\d{2}\b/iu);
+      const day = early && dateOf(early[1], today);
+      if (day && day >= today && day <= addDays(today, 35) &&
+        weekdays[weekday(day)] === early[1].split(" ")[0].toLowerCase()) {
+        applyClosed(day, { start: minutes(early[2], early[3]), end: 1440 });
+        notices.push({ from: day, to: day, text: line, url: source.url });
+      }
     }
     const closure = line.match(/Stängt mellan\s*(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/iu);
     const date = closure && dateOf(line, today);
