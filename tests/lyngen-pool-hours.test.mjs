@@ -42,15 +42,15 @@ test("Lyngen real shared transport, exact programme audiences, scoped alerts and
       assert.equal(r.status,200);assert.equal(r.url,url);
       return [url,await r.text()];
     })));
-    const run=async (input,when,mutate,capture=false)=>{
+    const run=async (input,when,mutate,capture=false,changedUrl=lyngenHoursUrl)=>{
       const requests=[];
       const output=await refreshNordicCatalogue(input,{now:when,report:()=>{},fetchImpl:async(url,options)=>{
         requests.push(String(url));
         if(capture)return fetch(url,options);
         const html=full.get(String(url));
         assert.ok(html);
-        const text=mutate&&url===lyngenHoursUrl?mutate(html):html;
-        if(mutate&&url===lyngenHoursUrl)assert.notEqual(text,html);
+        const text=mutate&&url===changedUrl?mutate(html):html;
+        if(mutate&&url===changedUrl)assert.notEqual(text,html);
         return Object.defineProperty(new Response(text,{headers:{"content-type":"text/html"}}),"url",{value:String(url)});
       }});
       if(when===firstAt||when===nextAt)assert.deepEqual(requests.sort(),[lyngenHoursUrl,lyngenRulesUrl].sort());
@@ -90,6 +90,20 @@ test("Lyngen real shared transport, exact programme audiences, scoped alerts and
     const shared=await run(input,nextAt,alert("Begge svømmehallene"));
     const hidden=await run(input,nextAt,html=>html.replace(/<main\b/iu,"<main hidden"));
     for(const output of [shared,hidden])for(const i of [0,1])assert.deepEqual(get(output,i),get(input,i));
+    const invalidAuthority=[
+      html=>html.replace(/<body\b/iu,"<body hidden"),
+      html=>html.replace(/<html\b/iu,"<html inert"),
+      html=>html.replace(/<\/head>/iu,'<meta http-equiv="refresh" content="0; URL=/tjenester/kultur-og-fritid/"></head>'),
+      html=>html.replace(/<\/head>/iu,'<style>main {display:none!important}</style></head>'),
+      html=>html.replace(/<\/head>/iu,'<link rel="stylesheet" href="/ny-beredskap.css"></head>'),
+    ];
+    for(const url of [lyngenHoursUrl,lyngenRulesUrl])for(const mutate of invalidAuthority){
+      const changed=await run(input,nextAt,mutate,false,url);
+      assert.deepEqual(changed.facilities,input.facilities);
+    }
+    const beforeMain=html=>html.replace(/<main\b/iu,'<aside role="alert"><h3>14. desember</h3><p>Begge svømmehallene er stengt.</p></aside><main');
+    const external=await run(input,nextAt,beforeMain);
+    assert.deepEqual(external.facilities,input.facilities);
     const expired=await run(input,new Date("2026-12-20T23:15:00Z"));
     assert.deepEqual(expired.facilities,input.facilities);
     const untouched=c=>c.facilities.find(f=>f.id==="no-eide-svommehall");
