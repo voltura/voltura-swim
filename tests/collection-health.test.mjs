@@ -110,3 +110,50 @@ test("a new unassigned swim programme remains visible in CI even with stale fixt
   assert.equal(report.queue[0].priority, 2);
   assert.equal(report.registry[0].evidence.hours.mode, "unclassified");
 });
+
+test("shared Danish programmes, closures and secondary sections have independent assignments", async () => {
+  const c = JSON.parse(await readFile("public/pilots/dk/catalog.v1.json"));
+  const { registry } = await collectionHealth(c, now);
+  const section = id => registry.find(row => row.section === id);
+  for (const id of ["dk-frederiksberg-svoemmehal-kurbad", "dk-flintholm-svoemmehal-kurbad",
+    "dk-kai-vandkulturhuset-papiroeen-varmtvand", "dk-oebro-hallen-kurbad"]) {
+    assert.equal(section(id).evidence.hours.mode, "scheduled", id);
+  }
+  assert.equal(section("dk-kai-vandkulturhuset-papiroeen-wellness").evidence.hours.mode, "unclassified");
+  assert.equal(section("dk-bramming-svoemmehal").evidence.hours.mode, "manual");
+});
+
+test("status-only Swedish formats stay distinct from public family swimming and prices", async () => {
+  const c = JSON.parse(await readFile("public/data/catalog.v1.json"));
+  const { registry } = await collectionHealth(c, now);
+  const section = id => registry.find(row => row.section === id);
+  assert.equal(section("trampoolin-kungsholmstorg").evidence.hours.adapter, "trampoolin");
+  assert.equal(section("nasakers-badhus").evidence.admission.adapter, "admission");
+  assert.ok(registry.some(row => row.sources.some(r => r.adapter === "seasonNotice") &&
+    row.evidence.status.mode === "scheduled" && row.evidence.hours.mode !== "scheduled"));
+});
+
+test("receipts describe committed database runs, recoveries and matched public paths without raw diagnostics", async t => {
+  const { receiptPrefix, parseReceipts, matchReceipts } = await import("../scripts/collection-receipts.mjs");
+  const path = join(await temporary(t), "history.sqlite");
+  const report = await collectionHealth(sample, now);
+  const url = "https://example.org/hours";
+  const checks = new Map([[url, { status: 503, ok: false, at: fixture.now }]]);
+  report.registry[0].sources.push({ field: "hours", adapter: "fixture", url });
+  const first = storeRun(path, report, ["private message"], checks);
+  const second = storeRun(path, report, [], checks);
+  assert.equal(first.failed, 1);
+  assert.equal(second.run, 2);
+  assert.equal(second.held[0][2], 2);
+  const line = receiptPrefix + JSON.stringify(second);
+  assert.ok(!line.includes(url) && !line.includes("private message"));
+  const rows = parseReceipts(["invalid", receiptPrefix + "{}", line, line].join("\n"));
+  assert.equal(rows.length, 1);
+  matchReceipts(report, rows);
+  assert.equal(report.summary.matchedRun, 2);
+  assert.equal(report.queue[0].download.streak, 2);
+  checks.set(url, { status: 200, ok: true, at: fixture.now });
+  const third = storeRun(path, report, [], checks);
+  assert.equal(third.recovered, 1);
+  assert.deepEqual(third.held, []);
+});

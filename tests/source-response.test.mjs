@@ -155,3 +155,21 @@ test("operator diagnostics stay on one bounded plain text line", () => {
   assert.equal(sourceDiagnostic("Heading\r\nBody\u2028Next"), "Heading  Body Next");
   assert.equal(sourceDiagnostic("x".repeat(900)).length, 400);
 });
+
+test("Sollefteå browser fallback is limited to the exact shared municipal GET and observed redirect loop", async () => {
+  const { sollefteaBrowserSource: fallback, matchesPoolPage } = await import("../scripts/solleftea-browser-source.mjs");
+  const url = "https://www.solleftea.se/uppleva--gora/fritid/bad";
+  const error = Error("Official source redirect loop at " + url);
+  const read = async () => "Bad";
+  assert.equal(await fallback(url,"text",undefined,error,read), "Bad");
+  assert.equal(fallback(url,"text","POST",error,read), undefined);
+  assert.equal(fallback(url,"json","GET",error,read), undefined);
+  assert.equal(fallback(url + "/other","text","GET",error,read), undefined);
+  assert.equal(fallback(url,"text","GET",Error("HTTP 403"),read), undefined);
+  assert.ok(matchesPoolPage(url));
+  const destination = url + "?TSPD_101_R0=" + "a".repeat(64);
+  assert.ok(matchesPoolPage(destination));
+  for (const other of [destination + "&other=x", url + "?other=x", url + "/", url.replace("https:", "http:")]) {
+    assert.equal(matchesPoolPage(other), false);
+  }
+});

@@ -87,3 +87,7 @@ export function applyTrampoolinSessions(facilities,previousFacilities,result,sta
   }
   return stats;
 }
+
+export function trampoolinSource(facility) {
+  return providers.find(provider => destination(facility, provider))?.url;
+}

@@ -1,0 +1,89 @@
+import { aarsId, isAarsSuccessor } from "./aars-successor.mjs";
+import { gladsaxeOutdoorId, gladsaxeOutdoorUrl } from "./gladsaxe-indoor-hours.mjs";
+import { godby, godbyExceptions } from "./godby-pool.mjs";
+import { mariebad, mariebadExceptions } from "./mariebad.mjs";
+import { kaiHoursUrl, kaiPoolId, kaiStatusUrl, oebroSpaId, oebroSpaUrl } from "./copenhagen-pool.mjs";
+import { frederiksbergHoursUrl, frederiksbergVenue } from "./frederiksberg-badene-hours.mjs";
+import { aarhusHoursUrl, bergenHoursUrl, isBergenPool, stavangerHoursUrl } from "./nordic-public-hours.mjs";
+import { finnishCityPoolUrl, hafnarfjordurPoolUrl, isReykjavikPool, kopavogurHoursUrl, ouluDirectoryUrl, ouluPoolUrl, reykjavikHoursUrl } from "./finnish-icelandic-pool-hours.mjs";
+import { drammenPools } from "./norwegian-drammen-hours.mjs";
+import { norwegianPools } from "./norwegian-municipal-pool-hours.mjs";
+import { isBakkenteigenIdentity } from "./norwegian-bakkenteigen-access.mjs";
+import { fauskebadetUrl, isFauskebadet } from "./norwegian-fauskebadet-facts.mjs";
+import { icelandOfficialClosures } from "./iceland-official-closure-status.mjs";
+import { icelandPools } from "./iceland-pool-hours-registry.mjs";
+import { danishPools } from "./danish-pool-hours-registry.mjs";
+import { finnishPools } from "./finnish-pool-hours-registry.mjs";
+import { savoyId, savoyPoolUrl, savoyStatusUrl } from "./aland-savoy-status.mjs";
+
+// KAI has pool-specific exceptions. Ørestad and the outdoor pools have separate formats.
+const copenhagenPools = new Set([
+  "dk-bellahoej-svoemmestadion", "dk-emdrup-bad", "dk-frankrigsgade", "dk-hilleroedgade",
+  "dk-sundby-bad", "dk-valby", "dk-vesterbro", "dk-oebro-hallen", "dk-tingbjerg",
+]);
+
+// This function resolves identities only. Both dry planning and real collection
+// use the same validated destination and the same precedence.
+export function nordicRoute(market, facility, now, frederiksbergInScope) {
+  const section = facility.sections[0];
+  const finnishCity = market === "fi" && finnishCityPoolUrl(facility.id);
+  const oulu = market === "fi" && ouluPoolUrl(facility.id);
+  const reykjavik = market === "is" && isReykjavikPool(facility.id);
+  const kopavogur = market === "is" && kopavogurHoursUrl(facility.id);
+  const hafnarfjordur = market === "is" && hafnarfjordurPoolUrl(facility.id);
+  const bergen = market === "no" && isBergenPool(facility.id) && section.website === bergenHoursUrl;
+  const stavanger = market === "no" && stavangerHoursUrl(facility.id);
+  const aarhus = market === "dk" && aarhusHoursUrl(facility.id);
+  const frederiksberg = frederiksbergInScope && frederiksbergVenue(facility);
+  const oslo = market === "no" && /^https:\/\/www\.oslo\.kommune\.no\/natur-kultur-og-fritid\/svommehaller-i-oslo\/[a-z0-9-]+\/$/u.test(section.website);
+  const kai = market === "dk" && facility.id === kaiPoolId;
+  const copenhagen = market === "dk" && copenhagenPools.has(facility.id)
+    && /^https:\/\/svoemkbh\.kk\.dk\/(?:swimming-facilities\/swimming-centres|svoemmeanlaeg\/svoemmehaller)\/[a-z-]+$/u.test(section.website);
+  const odense = market === "dk" && facility.municipalityCode === "461"
+    && /^https:\/\/odense-idraetspark\.dk\/aabningstider-og-info\/svoemmehallen-(?:bolbro|hoejme|klosterbakken|universitetet)$/u.test(section.website);
+  const savoy = market === "ax" && facility.id === savoyId && section.website === savoyPoolUrl;
+  const mariehamn = facility.id === "ax-mariebad" && section.website === mariebad;
+  const finstrom = facility.id === "ax-alands-idrottscenter" && section.website === godby;
+  const drammen = market === "no" && drammenPools.get(facility.id);
+  const norwegian = market === "no" ? norwegianPools.find(entry => entry.id === facility.id) : undefined;
+  if (norwegian?.id === "no-bakkenteigen-svommehall" && !isBakkenteigenIdentity(facility, section)) return;
+  if (norwegian?.through && new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo" }).format(now) > norwegian.through) return;
+  const officialClosure = market === "is" && icelandOfficialClosures.find(entry => entry.id === facility.id);
+  const iceland = market === "is" ? icelandPools.find(entry => entry.id === facility.id) : undefined;
+  if (iceland?.destination && !iceland.destination(facility,section)) return;
+  const danish = market === "dk" ? danishPools.find(entry => entry.id === facility.id) : undefined;
+  const finnish = market === "fi" ? finnishPools.find(entry => entry.id === facility.id) : undefined;
+  if (finnish?.matches && !finnish.matches(facility,section)) return;
+  if (finnish?.destination && !finnish.destination(facility, section) ||
+      danish && facility.id === aarsId && !isAarsSuccessor(facility)) return { filtersOnly: true };
+  const fauskebadet = isFauskebadet(market, facility, section);
+  const shared = reykjavik ? reykjavikHoursUrl : "";
+  if (!fauskebadet && !shared && !finnishCity && !oulu && !kopavogur && !hafnarfjordur && !bergen && !stavanger && !aarhus && !oslo && !kai && !copenhagen && !odense && !mariehamn && !finstrom && !savoy && !norwegian && !drammen && !officialClosure && !iceland && !danish && !finnish && !frederiksberg) return { filtersOnly: true };
+  const url = fauskebadet ? fauskebadetUrl : drammen ? drammen.url : officialClosure ? officialClosure.url : norwegian ? norwegian.url(facility.id) : iceland ? iceland.url : danish ? danish.url : finnish ? finnish.url : kai ? kaiHoursUrl : frederiksberg ? frederiksbergHoursUrl : shared || finnishCity || oulu || kopavogur || hafnarfjordur || aarhus || stavanger || section.website;
+  const supplementaryUrl = savoy ? savoyStatusUrl : kai ? kaiStatusUrl : oulu ? ouluDirectoryUrl(facility.id) : mariehamn ? mariebadExceptions : finstrom ? godbyExceptions : undefined;
+  const outdoorPool = market === "dk" && facility.id === "dk-gladsaxe-svoemmehal" && facility.municipalityCode === "159" &&
+    facility.sections.find(pool => pool.id === gladsaxeOutdoorId && pool.environment === "outdoor" && pool.website === gladsaxeOutdoorUrl);
+  const spa = (copenhagen || odense) && facility.sections.find(pool => pool.id === oebroSpaId && pool.website === oebroSpaUrl);
+  return { outdoorPool, spa, finnishCity, oulu, reykjavik, kopavogur, hafnarfjordur, bergen, stavanger, aarhus, frederiksberg, kai, copenhagen, odense, savoy, mariehamn, finstrom, drammen, norwegian, officialClosure, iceland, danish, finnish, fauskebadet, shared, url, supplementaryUrl };
+}
+
+export function planNordicSections(route, facility, plan) {
+  const { url, outdoorPool, spa } = route;
+  const section = facility.sections[0];
+  if (outdoorPool) plan(outdoorPool.id, "status", "gladsaxeOutdoor", gladsaxeOutdoorUrl);
+  if (spa) plan(spa.id, "hours", "oebroSpa", oebroSpaUrl);
+  if (route.fauskebadet) return plan(section.id, "facts", "fauskebadet", url);
+  if (route.officialClosure || route.savoy) return plan(section.id, "status", "closure", route.supplementaryUrl || url);
+  if (route.frederiksberg || route.kai) {
+    for (const pool of facility.sections) {
+      if (route.kai && pool.reservationOnly) {
+        if (pool.id === kaiPoolId + "-wellness") plan(pool.id, "booking", "kaiWellness", url);
+      } else plan(pool.id, "hours", route.kai ? "kai" : "frederiksberg", url);
+    }
+    return;
+  }
+  const adapter = ["oulu", "reykjavik", "finnishCity", "kopavogur", "hafnarfjordur", "bergen",
+    "stavanger", "aarhus", "drammen", "norwegian", "iceland", "danish", "finnish", "mariehamn",
+    "finstrom", "copenhagen", "odense"].find(key => route[key]) ?? "oslo";
+  plan(section.id, "hours", adapter, url);
+}

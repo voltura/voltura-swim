@@ -1,0 +1,81 @@
+import { createHash } from "node:crypto";
+import { markets } from "../src/markets.ts";
+
+export const receiptPrefix = "Swim collection receipt ";
+export function pathId(value) {
+  try {
+    const url = new URL(value);
+    return createHash("sha256").update(url.origin + url.pathname).digest("hex").slice(0, 20);
+  } catch { return undefined; }
+}
+
+// The journal carries only bounded counters and opaque public-path identifiers.
+// Full evidence, diagnostic text and transport details remain in private SQLite.
+export function readReceipt(db, run) {
+  const row = db.prepare("SELECT summary FROM runs WHERE id=?").get(run);
+  const s = JSON.parse(row.summary);
+  const counts = db.prepare("SELECT * FROM outcomes WHERE run=?").get(run);
+  const paths = db.prepare(`SELECT url, result, consecutive_failures AS streak FROM downloads
+    WHERE consecutive_failures > 0 AND last_run=? ORDER BY streak DESC, url LIMIT 60`).all(run);
+  const held = paths.map(p => [pathId(p.url), /^\d{3}$/u.test(p.result) ? Number(p.result) : 0, p.streak]);
+  return { version: 1, market: s.market, at: s.at, generatedAt: s.generatedAt, run,
+    facilities: s.facilities, unknown: s.statuses.unconfirmed ?? 0, gained: s.gained.length, lost: s.lost.length,
+    attempted: counts.attempted, failed: counts.failed, recovered: counts.recovered,
+    diagnostics: counts.diagnostics, verifiedHours: counts.hours, held };
+}
+
+export function parseReceipts(text) {
+  const results = new Map();
+  for (const line of text.split(/\r?\n/u)) {
+    if (!line.startsWith(receiptPrefix) || line.length > 7000) continue;
+    try {
+      const row = JSON.parse(line.slice(receiptPrefix.length));
+      const count = n => Number.isSafeInteger(n) && n >= 0;
+      if (row.version !== 1 || !Object.hasOwn(markets,row.market) ||
+          ![row.at,row.generatedAt].every(value => new Date(value).toISOString() === value) ||
+          ![row.run,row.facilities,row.unknown,row.gained,row.lost,row.attempted,row.failed,row.recovered,
+            row.diagnostics,row.verifiedHours].every(count) || row.unknown > row.facilities ||
+          !Array.isArray(row.held) || row.held.length > 60 || !row.held.every(v => Array.isArray(v) && v.length === 3 &&
+            /^[a-f0-9]{20}$/u.test(v[0]) && count(v[1]) && count(v[2]))) continue;
+      const { market, at, generatedAt, run, facilities, unknown, gained, lost, attempted, failed,
+        recovered, diagnostics, verifiedHours, held } = row;
+      results.set(market + at, { market, at, generatedAt, run, facilities, unknown, gained, lost,
+        attempted, failed, recovered, diagnostics, verifiedHours, held });
+    } catch { /* Ignore incomplete lines from interrupted services. */ }
+  }
+  return [...results.values()].sort((a,b) => b.at.localeCompare(a.at));
+}
+
+export function matchReceipts(report, receipts) {
+  const { summary, registry, queue } = report;
+  const history = receipts.filter(row => row.market === summary.market).slice(0,48);
+  const latest = history[0];
+  const matching = history.find(r => r.generatedAt === summary.generatedAt && r.facilities === summary.facilities);
+  summary.latestCandidate = latest?.at;
+  summary.matchedRun = matching?.run;
+  if (!latest) return [];
+  const failed = new Map(latest.held.map(([key,status,streak]) => [key, { status, streak }]));
+  const existing = new Map(queue.map(t => [t.section + "|" + t.field + "|" + pathId(t.url), t]));
+  for (const row of registry) {
+    for (const source of row.sources) {
+      const id = pathId(source.url);
+      const incident = failed.get(id);
+      if (!incident) continue;
+      source.lastDownloadFailure = incident;
+      const field = source.field === "venue" ? "hours" : source.field;
+      const key = row.section + "|" + field + "|" + id;
+      const task = existing.get(key);
+      if (task) {
+        task.download = incident;
+        task.priority = 1;
+      } else {
+        const repair = { priority: 1, market: row.market, facility: row.facility, name: row.name, section: row.section,
+          field, action: "check-download", adapter: source.adapter, url: source.url, download: incident };
+        queue.push(repair);
+        existing.set(key, repair);
+      }
+    }
+  }
+  queue.sort((a,b) => a.priority - b.priority || (b.download?.streak ?? 0) - (a.download?.streak ?? 0));
+  return history;
+}

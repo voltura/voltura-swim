@@ -1,3 +1,4 @@
+import { addDays } from "../src/availability.ts";
 import { normal } from "./stockholm.mjs";
 
 export const weekdays = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"];
@@ -78,4 +79,32 @@ export function weeklyCell(text) {
     const label = time ? text.slice(time.index + time[0].length, matches[index + 1]?.index) : "";
     return /meröppet|motionssim från \d+ år/iu.test(label) ? { ...window, restricted: true, note: normal(label) } : window;
   });
+}
+
+export const publicHolidays = ["nyårsdagen", "trettondagen", "långfredagen", "påskdagen", "annandag påsk", "första maj", "kristi himmelsfärd",
+  "nationaldagen", "midsommardagen", "alla helgons dag", "juldagen", "annandag jul"];
+
+export const emptyWeek = () => Array(7).fill(null);
+
+export function makeGroup({ label, kind, poolKind, poolLength, poolName }, week, source) {
+  return { label, kind, ...(poolKind ? { poolKind } : {}), ...(poolLength ? { poolLength } : {}),
+    ...(poolName ? { poolName } : {}), week, source, notes: [] };
+}
+
+export function poolHoursWithin(windows, opening) {
+  return windows.flatMap(window => opening.map(limit => ({
+    ...window, start: Math.max(window.start, limit.start), end: Math.min(window.end, limit.end),
+  }))).filter(window => window.start < window.end);
+}
+
+export const fullClock = text => text.replace(/(?<![\d.:])\b(\d{1,2})(?=\s*[–-]|$)/gu, "$1.00")
+  .replace(/([–-]\s*\d{1,2})(?![\d.:])/gu, "$1.00");
+
+export function isoWeekStart(year, week) {
+  const fourth = year + "-01-04";
+  return addDays(fourth, (week - 1) * 7 - (new Date(fourth).getUTCDay() + 6) % 7);
+}
+
+export function eslovClock(value) {
+  return value.replace(/(?<![\d.:])(\d{1,2})(?![\d.:])/gu, "$1.00");
 }

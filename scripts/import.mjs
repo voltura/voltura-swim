@@ -14,6 +14,7 @@ import { parseDivingPdf, parseLanePdf } from "./lanes.mjs";
 import { assertOpeningHoursCoverage, isCatalogSnapshot, openingHoursChecked } from "./catalog-snapshot.mjs";
 import { bookVisitHost, fetchSourceResponse, readSourceResponse, retryAfterMilliseconds,
   sourceDiagnostic, sourceDownloadGroup, SourceWriteRedirect } from "./source-response.mjs";
+import { sollefteaBrowserSource } from "./solleftea-browser-source.mjs";
 import { salaBrowserSource } from "./sala-browser-source.mjs";
 import { karlskronaBrowserSource } from "./karlskrona-browser-source.mjs";
 import { aminneBrowserSource } from "./aminne-browser-source.mjs";
@@ -188,6 +189,7 @@ async function downloadOfficial(url, format, init, bookVisit) {
   } catch (error) {
     if (error instanceof SourceWriteRedirect) throw error;
     const browserSource = salaBrowserSource(url, format, options.method, error)
+      ?? sollefteaBrowserSource(url, format, options.method, error)
       ?? karlskronaBrowserSource(url, format, options.method, error.status)
       ?? aminneBrowserSource(url, format, options.method, error);
     if (browserSource) return await browserSource;
