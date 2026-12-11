@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { fetchIcelandOfficialClosure, icelandOfficialClosures } from "../scripts/iceland-official-closure-status.mjs";
 
-const [beerSpa, reykholt] = icelandOfficialClosures;
+const [beerSpa, reykholt, hraunsnef] = icelandOfficialClosures;
 const checkedAt = "2026-12-10T22:00:00Z";
 const beerHtml = `<h1>Welcome to Bjórböðin</h1><div data-slice-type="body">
 <p>Bjórböðin Spa is currently undergoing some exciting changes and is temporarily closed.</p></div>`;
@@ -35,6 +35,19 @@ test("Reykholt's current municipal notice closes the pool and gym, not the sport
   assert.deepEqual(result.closure.unavailableAmenities, ["gym"]);
   assert.match(result.closure.text, /Íþróttahúsið er opið/u);
   assert.equal(result.closure.ongoing, true);
+});
+
+test("Hraunsnef uses the bathing card and keeps the same winter across New Year's Day", async () => {
+  const html = '<div><h2>🍽️ Veitingastaður</h2>Desember &amp; janúar Lokað</div>' +
+    '<div><h2>🛁 Náttúruböð</h2> <p>Desember &amp; janúar</p> <p>Lokað</p></div>';
+  const december = await fetchIcelandOfficialClosure(hraunsnef, checkedAt, responder(hraunsnef, html));
+  const january = await fetchIcelandOfficialClosure(hraunsnef, "2027-01-01T00:01:00Z", responder(hraunsnef, html));
+  assert.deepEqual(december.closure, january.closure);
+  assert.equal(december.closure.from, "2026-12-01");
+  assert.equal(december.closure.to, "2027-01-31");
+  const openBaths = html.replace("<p>Lokað</p>", "<p>Opið</p>");
+  await assert.rejects(() => fetchIcelandOfficialClosure(hraunsnef, checkedAt, responder(hraunsnef, openBaths)), /bathing closure row changed/u);
+  await assert.rejects(() => fetchIcelandOfficialClosure(hraunsnef, checkedAt, responder(hraunsnef, html + '<aside role="alert"><p>Náttúruböðin eru opin 27. desember 2026, kl. 12–17.</p></aside>')), /Competing visible/u);
 });
 
 test("wrong identity, HTTP failure, stale cache, and changed wording do not return a replacement", async () => {

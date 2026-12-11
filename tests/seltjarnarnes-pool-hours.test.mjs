@@ -41,6 +41,8 @@ test("Seltjarnarnes: parses the regular week and the Christmas table", () => {
   const parsed = parseSeltjarnarnesPool(page, source);
   assert.deepEqual(parsed.hours[0].week,
     [I(390, 1320), I(390, 1320), I(390, 1320), I(390, 1320), I(390, 1320), I(480, 1170), I(480, 1170)]);
+  assert.equal(parsed.hours[0].facilityOnly, true);
+  assert.deepEqual(parsed.hours[1].week, Array(7).fill(null));
   assert.deepEqual(parsed.exceptions, [
     { from: "2026-12-23", to: "2026-12-23", kind: "swim", unconfirmed: true },
     { from: "2026-12-24", to: "2026-12-24", kind: "swim", intervals: [{ start: 540, end: 750 }] },

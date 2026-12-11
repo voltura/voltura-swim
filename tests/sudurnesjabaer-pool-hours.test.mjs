@@ -86,6 +86,16 @@ test("Suðurnesjabær: throws on a changed winter opening time", () => {
 test("Suðurnesjabær: throws on a changed Jólin 2026 line", () => {
   const changed = gardurPage.replace("Opið í Garði 06:00 - 11:00 . Lokað í Sandgerði", "Opið í Garði 06:00 - 12:00 . Lokað í Sandgerði");
   assert.throws(() => parseSudurnesjabaerPool(changed, gardurSource, "gardur"), /Missing captured/);
+  assert.throws(() => parseSudurnesjabaerPool(gardurPage.replace("Jólin 2026", "Jólin 2025"), gardurSource, "gardur"), /Missing captured/);
+});
+
+test("Suðurnesjabær: Garður keeps its distinct late August schedule", () => {
+  const summer = { ...gardurSource, checkedAt: "2027-07-14T08:00:00Z" };
+  const { hours } = parseSudurnesjabaerPool(gardurPage, summer, "gardur");
+  assert.equal(hours[1].validTo, "2027-08-22");
+  assert.equal(hours[2].validFrom, "2027-08-23");
+  assert.deepEqual(hours[2].week[0], [{ start: 360, end: 480 }, { start: 870, end: 1260 }]);
+  assert.deepEqual(hours[2].week[5], I(600, 960));
 });
 
 test("Suðurnesjabær: throws on a changed gym cross-check", () => {

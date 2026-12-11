@@ -1,0 +1,90 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+import {
+  parseReykjavikAdmission, refreshReykjavikAdmission, reykjavikAdmissionUrl, reykjavikTariffNotice,
+} from "../scripts/reykjavik-admission.mjs";
+
+const stamp = "2026-12-11T14:37:00.000Z";
+const seed = JSON.parse(await readFile(new URL("../public/pilots/is/catalog.v1.json", import.meta.url), "utf8"));
+const select = data => data.facilities.find(facility => facility.id === "is-laugardalslaug");
+const withoutNetwork = async () => { throw new Error("Unverified destination must not request tariff pages"); };
+test("Reykjavík tariff collection does not cover other markets or a remapped venue", async () => {
+  const full = { ...seed, facilities: [structuredClone(select(seed))] };
+  assert.equal(await refreshReykjavikAdmission({ ...full, market:"fi" }, seed, stamp, withoutNetwork), false);
+  for (const change of [
+    f => { f.operator = "Other operator"; },
+    f => { f.sections[0].address = "Different address"; },
+    f => { f.sections[0].reservationOnly = true; },
+  ]) {
+    const moved = structuredClone(full);
+    change(moved.facilities[0]);
+    const incumbent = structuredClone(moved);
+    assert.equal(await refreshReykjavikAdmission(moved, seed, stamp, withoutNetwork), false);
+    assert.deepEqual(moved, incumbent);
+  }
+  assert.throws(() => parseReykjavikAdmission("", "", "2026-12-07T23:59:59Z"), /not yet effective/u);
+});
+test("Reykjavík live tariff preserves independent scopes and rejects conflicting or hidden evidence", {
+  skip: process.env.REYKJAVIK_ADMISSION_LIVE !== "1",
+}, async t => {
+  const root = "https://voltura.se/swim/data/is/";
+  const p = await (await fetch(root + "current.v1.json", {cache:"no-store"})).json();
+  assert.match(p.release, /^\d{8}T\d{9}Z$/u);
+  const immutable = await fetch(root + "releases/" + p.release + "/catalog.v1.json");
+  assert.equal(immutable.status, 200);
+  assert.match(immutable.headers.get("cache-control"), /immutable/u);
+  const live = await immutable.json();
+  t.diagnostic("Immutable IS " + p.release);
+  const pages = new Map(await Promise.all([reykjavikAdmissionUrl, reykjavikTariffNotice].map(async url => {
+    const r = await fetch(url, {headers:{accept:"text/html"}, redirect:"error"});
+    assert.equal(r.status, 200);
+    assert.equal(r.url, url);
+    assert.match(r.headers.get("content-type"), /^text\/html\b/iu);
+    return [url,await r.text()];
+  })));
+  const download = urls => async url => urls.get(url);
+  const verified = parseReykjavikAdmission(pages.get(reykjavikAdmissionUrl), pages.get(reykjavikTariffNotice), stamp);
+  assert.equal(verified.prices[0],"Fullorðnir 2.100 ISK");
+  const baseline = structuredClone(live);
+  const out = structuredClone(baseline);
+  assert.equal(await refreshReykjavikAdmission(out, seed, stamp, download(pages)),true);
+  const changes = out.facilities.filter((f,i) => JSON.stringify(f)!==JSON.stringify(baseline.facilities[i]));
+  assert.deepEqual(changes.map(f=>f.id).sort(),seed.facilities.filter(f=>f.sections.some(s=>
+    s.admission?.some(item=>item.scope===verified.scope && item.url===verified.url))).map(f=>f.id).sort());
+  for (const facility of changes) {
+    const {admission, ...rest} = facility.sections[0];
+    const {admission:_previous, ...original} = baseline.facilities.find(f=>f.id===facility.id).sections[0];
+    assert.deepEqual(rest,original);
+    assert.ok(admission.some(a=>a.scope===verified.scope && a.checkedAt===stamp));
+  }
+  const exact = ({...out,facilities:[structuredClone(select(out))]});
+  const section = select(exact).sections[0];
+  const annual = { ...verified, scope:"Adult annual swim", prices:["34.000 ISK"] };
+  const newer = { ...verified, checkedAt:"2026-12-11T14:38:00Z", prices:["2.200 ISK"] };
+  section.admission = [annual, newer];
+  assert.equal(await refreshReykjavikAdmission(exact, seed, stamp, download(pages)),false);
+  assert.deepEqual(section.admission,[annual,newer]);
+  const older = { ...verified, checkedAt:"2026-12-11T14:36:00Z", prices:["1.500 ISK"] };
+  section.admission = [annual,older];
+  assert.equal(await refreshReykjavikAdmission(exact, seed, stamp, download(pages)),true);
+  assert.deepEqual(section.admission,[annual,verified]);
+  const alert = '<aside role="alert">Tilkynning 11. desember 2026: Stakt sundgjald fullorðinna er 2.200 kr. frá og með deginum í dag.</aside>';
+  const poster = '<aside role="alert"><img src="/tariff-update.png" alt="Ný gjaldskrá frá 11. desember"></aside>';
+  const probes = [
+    [reykjavikAdmissionUrl,html=>html.replace(/<\/body>/iu,"</body>"+alert)],
+    [reykjavikTariffNotice,html=>html.replace(/<\/body>/iu,"</body>"+poster)],
+    [reykjavikAdmissionUrl,html=>html.replace(/<table\b/iu,"<table hidden")],
+    [reykjavikAdmissionUrl,html=>html.replace(/<body\b/iu,'<body style="display:none"')],
+    [reykjavikAdmissionUrl,html=>html.replace(/<\/head>/iu,'<link rel="stylesheet" href="/tariff-alt.css"></head>')],
+    [reykjavikTariffNotice,html=>html.replace(/<article\b/iu,"<article inert")],
+  ];
+  for (const [url, mutate] of probes) {
+    const changed = mutate(pages.get(url));
+    assert.notEqual(changed,pages.get(url));
+    const probe = new Map(pages).set(url,changed);
+    const previous = structuredClone(exact);
+    await assert.rejects(refreshReykjavikAdmission(exact,seed,"2026-12-11T14:39:00Z",download(probe)),/Changed Reykjavík tariff evidence/u);
+    assert.deepEqual(exact,previous);
+  }
+});

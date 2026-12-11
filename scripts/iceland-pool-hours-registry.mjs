@@ -39,7 +39,7 @@ import { borgVenuesForRefresh } from "./borg-pool-hours.mjs";
 import { borgarbyggdVenuesForRefresh } from "./borgarbyggd-pool-hours.mjs";
 import { fjallabyggdVenuesForRefresh } from "./fjallabyggd-pool-hours.mjs";
 import { fjardabyggdVenuesForRefresh } from "./fjardabyggd-pool-hours.mjs";
-import { gardabaerVenuesForRefresh } from "./gardabaer-pool-hours.mjs";
+import { gardabaerVenuesForRefresh, urridaholtsForRefresh } from "./gardabaer-pool-hours.mjs";
 import { grundarfjordurVenuesForRefresh } from "./grundarfjordur-pool-hours.mjs";
 import { grindavikVenuesForRefresh } from "./grindavik-pool-hours.mjs";
 import { hafnarfjordurVenuesForRefresh } from "./hafnarfjordur-pool-hours.mjs";
@@ -53,16 +53,29 @@ import { mosfellsbaerVenuesForRefresh } from "./mosfellsbaer-pool-hours.mjs";
 import { mulathingVenuesForRefresh } from "./mulathing-pool-hours.mjs";
 import { nordurthingVenuesForRefresh } from "./nordurthing-pool-hours.mjs";
 import { olfusVenuesForRefresh } from "./olfus-pool-hours.mjs";
+import { outdoorBathingVenuesForRefresh } from "./iceland-outdoor-bathing-hours.mjs";
+import { icelandSpaVenuesForRefresh } from "./iceland-spa-hours.mjs";
 import { rangarthingYtraVenuesForRefresh } from "./rangarthing-ytra-pool-hours.mjs";
 import { reykjanesbaerVenuesForRefresh } from "./reykjanesbaer-pool-hours.mjs";
 import { seltjarnarnesVenuesForRefresh } from "./seltjarnarnes-pool-hours.mjs";
 import { skagafjordurVenuesForRefresh } from "./skagafjordur-pool-hours.mjs";
 import { skeidgnupVenuesForRefresh } from "./skeidgnup-pool-hours.mjs";
+import { grettislaugForRefresh } from "./grettislaug-pool-hours.mjs";
 import { stykkisholmurVenuesForRefresh } from "./stykkisholmur-pool-hours.mjs";
 import { sudurnesjabaerVenuesForRefresh } from "./sudurnesjabaer-pool-hours.mjs";
 import { vestmannaeyjarVenuesForRefresh } from "./vestmannaeyjar-pool-hours.mjs";
 import { vesturbyggdVenuesForRefresh } from "./vesturbyggd-pool-hours.mjs";
 import { thingeyjarsveitVenuesForRefresh } from "./thingeyjarsveit-pool-hours.mjs";
+import { fludirPoolForRefresh } from "./fludir-pool-hours.mjs";
+import { southIcelandLagoonVenuesForRefresh } from "./south-iceland-lagoon-hours.mjs";
+import { selarlaugPoolForRefresh } from "./selarlaug-pool-hours.mjs";
+import { heidarborgAndHvammstangiForRefresh } from "./heidarborg-hvammstangi-hours.mjs";
+import { kraumaAndVokForRefresh } from "./krauma-vok-pool-hours.mjs";
+import { hofnForRefresh } from "./hofn-pool-hours.mjs";
+import { budardalurForRefresh } from "./budardalur-pool-hours.mjs";
+import { hoffellAndSolgardarForRefresh } from "./hoffell-solgardar-pool-hours.mjs";
+import { gudrunarlaugForRefresh } from "./gudrunarlaug-hours.mjs";
+import { northIcelandVenuesForRefresh } from "./north-iceland-pool-hours.mjs";
 import { vogarVenuesForRefresh } from "./vogar-pool-hours.mjs";
 
 // Slug -> catalogue facility id, verified by venue name against
@@ -91,6 +104,7 @@ const slugToId = {
   "breiddalur": "is-sundlaugin-breiddalsvik",
   "asgardslaug": "is-asgardslaug",
   "alftaneslaug": "is-alftaneslaug",
+  urridaholtslaug: "is-urridaholtslaug",
   "grundarfjordur": "is-sundlaug-grundarfjardar",
   "grindavik": "is-sundlaug-grindavikur",
   "asvallalaug": "is-asvallalaug",
@@ -113,6 +127,13 @@ const slugToId = {
   "husavik": "is-sundlaug-husavikur",
   "raufarhofn": "is-sundlaug-raufarhafnar",
   "thorlakshofn": "is-sundlaug-thorlakshafnar",
+  skogarbod: "is-skogarbod",
+  olafsvik: "is-sundlaug-olafsvikur",
+  dalvik: "is-sundlaug-dalvikur",
+  hvammsvik: "is-hvammsvik",
+  reykjabod: "is-reykjabod",
+  "kef-spa": "is-kef-spa",
+  lindin: "is-husafell",
   "hella": "is-sundlaugin-hellu",
   "laugaland": "is-sundlaugin-laugalandi",
   "vatnaverold": "is-vatnaverold-reykjanesbae",
@@ -122,9 +143,9 @@ const slugToId = {
   "saudarkrokur": "is-sundlaug-saudarkroks",
   "hofsos": "is-sundlaugin-hofsosi",
   "varmahlid": "is-sundlaugin-varmahlid",
-  "solgardar": "is-sundlaugin-solgordum",
   "neslaug": "is-neslaug",
   "skeidalaug": "is-skeidalaug",
+  "grettislaug": "is-grettislaug",
   "gardur": "is-sundlaugin-gardi",
   "sandgerdi": "is-sundlaug-sandgerdis",
   "stykkisholmur": "is-sundlaug-stykkisholms",
@@ -133,12 +154,32 @@ const slugToId = {
   "talknafjordur": "is-sundlaug-talknafjardar",
   "thingeyjarsveit-laugum": "is-sundlaugin-laugum",
   "thingeyjarsveit-storutjornum": "is-sundlaugin-storutjornum",
+  "thelamork": "is-thelamork",
+  "myvatn-nature-baths": "is-myvatn-nature-baths",
+  "laugaras-lagoon": "is-laugaras-lagoon",
+  hrunalaug: "is-hrunalaug",
+  selarlaug: "is-selarlaug",
+  geosea: "is-geosea",
+  fjorubodin: "is-fjorubodin",
+  heidarborg: "is-heidarborg",
+  hvammstangi: "is-sundlaugin-a-hvammstanga",
+  krauma: "is-krauma",
+  "vok-baths": "is-vok-baths",
+  "sundlaug-hafnar-i-hornafirdi": "is-sundlaug-hafnar-i-hornafirdi",
+  "sundlaug-budardals": "is-sundlaug-budardals",
+  hoffellsbod: "is-hoffellsbod",
+  bardslaug: "is-sundlaugin-solgordum",
+  gudrunarlaug: "is-gudrunarlaug",
+  "secret-lagoon": "is-secret-lagoon",
+  "laugarvatn-fontana": "is-laugarvatn-fontana",
+  "fludir": "is-sundlaugin-a-fludum",
   "vogar": "is-sundlaugin-i-vogum",
 };
 
 const excludedSlugs = new Set([
   "sundlaugin-i-grimsey",
   "borgarnes-outdoor",
+  "solgardar", // Barðslaug's contract-aware source supplies this venue.
 ]);
 
 const descriptors = [
@@ -151,6 +192,7 @@ const descriptors = [
   ...fjallabyggdVenuesForRefresh(),
   ...fjardabyggdVenuesForRefresh(),
   ...gardabaerVenuesForRefresh(),
+  urridaholtsForRefresh(),
   ...grundarfjordurVenuesForRefresh(),
   ...grindavikVenuesForRefresh(),
   ...hafnarfjordurVenuesForRefresh(),
@@ -164,21 +206,34 @@ const descriptors = [
   ...mulathingVenuesForRefresh(),
   ...nordurthingVenuesForRefresh(),
   ...olfusVenuesForRefresh(),
+  ...outdoorBathingVenuesForRefresh(),
+  ...icelandSpaVenuesForRefresh(),
   ...rangarthingYtraVenuesForRefresh(),
   ...reykjanesbaerVenuesForRefresh(),
   ...seltjarnarnesVenuesForRefresh(),
   ...skagafjordurVenuesForRefresh(),
   ...skeidgnupVenuesForRefresh(),
+  grettislaugForRefresh(),
   ...stykkisholmurVenuesForRefresh(),
   ...sudurnesjabaerVenuesForRefresh(),
   ...vestmannaeyjarVenuesForRefresh(),
   ...vesturbyggdVenuesForRefresh(),
   ...thingeyjarsveitVenuesForRefresh(),
   ...vogarVenuesForRefresh(),
+  ...northIcelandVenuesForRefresh(),
+  ...southIcelandLagoonVenuesForRefresh(),
+  fludirPoolForRefresh(),
+  selarlaugPoolForRefresh(),
+  ...heidarborgAndHvammstangiForRefresh(),
+  ...kraumaAndVokForRefresh(),
+  hofnForRefresh(),
+  budardalurForRefresh(),
+  ...hoffellAndSolgardarForRefresh(),
+  gudrunarlaugForRefresh(),
 ];
 
-if (descriptors.length !== 65) {
-  throw new Error(`Iceland descriptors changed: expected 65, found ${descriptors.length}`);
+if (descriptors.length !== 93) {
+  throw new Error(`Iceland descriptors changed: expected 93, found ${descriptors.length}`);
 }
 if (new Set(descriptors.map(entry => entry.slug)).size !== descriptors.length) {
   throw new Error("Iceland descriptors contain duplicate slugs");
@@ -198,6 +253,9 @@ export const icelandPools = descriptors
       slug: entry.slug,
       url: entry.url,
       ...(entry.extraUrl ? { extraUrl: entry.extraUrl } : {}),
+      ...(entry.destination || entry.matches ? { destination: entry.destination ?? entry.matches } : {}),
+      ...(entry.owns ? { owns: entry.owns } : {}),
+      ...(entry.retainPriorExceptions ? { retainPriorExceptions:entry.retainPriorExceptions } : {}),
       ...(entry.extra ? { extra: entry.extra } : {}),
       ...(entry.collect ? { collect: (source, options) => entry.collect(source, entry.slug, options) } : {}),
       parse,
@@ -207,6 +265,6 @@ export const icelandPools = descriptors
 if (new Set(icelandPools.map(entry => entry.id)).size !== icelandPools.length) {
   throw new Error("Iceland registry contains duplicate catalogue ids");
 }
-if (icelandPools.length !== 63) {
-  throw new Error(`Iceland registry changed: expected 63 wired venues, found ${icelandPools.length}`);
+if (icelandPools.length !== 90) {
+  throw new Error(`Iceland registry changed: expected 90 wired venues, found ${icelandPools.length}`);
 }

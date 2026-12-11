@@ -1417,6 +1417,18 @@
       "source": "https://reykjavik.is/arbaejarlaug",
       "publisher": "Reykjavíkurborg",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://www.reykjavik.is/sites/default/files/styles/landscape_540x400/public/2021-12/arbaejarlaug-02.jpg?h=a28f795e&itok=zuqGy_VU",
+      "caption": "Innilaugin undir glerhvelfingunni",
+      "source": "https://reykjavik.is/arbaejarlaug",
+      "publisher": "Reykjavíkurborg"
+    },
+    {
+      "url": "https://www.reykjavik.is/sites/default/files/styles/landscape_540x400/public/2021-12/arbaejarlaug-09.jpg?h=a28f795e&itok=-P8H4QHZ",
+      "caption": "Göngubrú og rennibraut",
+      "source": "https://reykjavik.is/arbaejarlaug",
+      "publisher": "Reykjavíkurborg"
     }
   ],
   "is-breidholtslaug": [
@@ -1425,6 +1437,12 @@
       "source": "https://reykjavik.is/breidholtslaug",
       "publisher": "Reykjavíkurborg",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://reykjavik.is/sites/default/files/styles/landscape_540x400/public/2021-12/Breidholtslaug-11.jpg?h=b4b2ecde&itok=-81qg93C",
+      "caption": "Sundlaugarlyfta við útilaug",
+      "source": "https://reykjavik.is/breidholtslaug",
+      "publisher": "Reykjavíkurborg"
     }
   ],
   "is-grafarvogslaug": [
@@ -1433,6 +1451,12 @@
       "source": "https://reykjavik.is/grafarvogslaug",
       "publisher": "Reykjavíkurborg",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://www.reykjavik.is/sites/default/files/styles/landscape_540x400/public/2021-12/grafarvogslaug-07_0.jpg?h=a28f795e&itok=IhjlzkqJ",
+      "caption": "Tröppur í innilaug",
+      "source": "https://reykjavik.is/grafarvogslaug",
+      "publisher": "Reykjavíkurborg"
     }
   ],
   "is-laugardalslaug": [
@@ -1441,6 +1465,12 @@
       "source": "https://reykjavik.is/laugardalslaug",
       "publisher": "Reykjavíkurborg",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://reykjavik.is/sites/default/files/styles/landscape_540x400/public/2023-01/Laugardalslaug_steinapottur.jpg?h=82f92a78&itok=vB8tspzo",
+      "caption": "Laugardalslaug að vetri",
+      "source": "https://reykjavik.is/laugardalslaug",
+      "publisher": "Reykjavíkurborg"
     }
   ],
   "is-lysuholslaug": [
@@ -1469,6 +1499,18 @@
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
       "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Grundarfj%C3%B6r%C3%B0ur_Swimming_Pool.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Grundarfj%C3%B6r%C3%B0ur_Swimming_Pool.jpg/960px-Grundarfj%C3%B6r%C3%B0ur_Swimming_Pool.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Grundarfj%C3%B6r%C3%B0ur_Swimming_Pool.jpg",
+      "publisher": "Chr Grundo",
+      "caption": "Flygvy över simbassängen, barnbassängen och de varma baden",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "is-seljavallalaug": [
@@ -1477,6 +1519,13 @@
       "source": "https://visitguide.is/place/seljavallalaug",
       "publisher": "visitguide.is",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://www.minjastofnun.is/static/extras/images/sm/1008a.jpg",
+      "source": "https://www.minjastofnun.is/is/byggingararfur/fridlyst-hus-og-mannvirki/seljavallalaug",
+      "publisher": "Minjastofnun Íslands",
+      "caption": "Seljavallalaug, búningshús og hlíðin ofan við laugina",
+      "cover": false
     }
   ],
   "is-dalslaug": [
@@ -1509,6 +1558,13 @@
       "source": "https://laugarfell.is/hot-springs/",
       "publisher": "laugarfell.is",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://laugarfell.is/wp-content/uploads/2024/11/Small-Hot-Spring-Laugarfell.jpeg",
+      "source": "https://laugarfell.is/hot-springs/",
+      "publisher": "Laugarfell",
+      "caption": "Minni laugin við Laugarfell",
+      "cover": false
     }
   ],
   "is-hraunsnef-natturubod": [
@@ -1541,6 +1597,27 @@
       "source": "https://hvammsvik.com/",
       "publisher": "hvammsvik.com",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://images.hvammsvik.com/2048/2026/06/new-drone-aerial-map.webp.webp",
+      "source": "https://hvammsvik.com/hot-springs/",
+      "publisher": "Hvammsvík",
+      "caption": "Loftmynd af laugum og leiðinni niður að strönd",
+      "cover": false
+    },
+    {
+      "url": "https://images.hvammsvik.com/1280/2024/06/Ocean-Plunge-Lower-Rock-Pool-1-1.jpg.webp",
+      "source": "https://hvammsvik.com/hot-springs/",
+      "publisher": "Hvammsvík",
+      "caption": "Lower Rock Pool og aðkoma frá ströndinni",
+      "cover": false
+    },
+    {
+      "url": "https://images.hvammsvik.com/1280/2026/08/DO01030417-3-2-scaled.jpg.webp",
+      "source": "https://hvammsvik.com/hot-springs/",
+      "publisher": "Hvammsvík",
+      "caption": "Þurrsána við sjóböðin",
+      "cover": false
     }
   ],
   "is-sundlaugin-hvolsvelli": [
@@ -1565,6 +1642,18 @@
       "source": "https://highlandbase.is/highland-baths",
       "publisher": "Highland Base",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://www.datocms-assets.com/213834/1789046929-hb_may2024_cr-39.jpg?auto=format&w=800",
+      "source": "https://highlandbase.is/highland-baths",
+      "publisher": "Highland Base",
+      "caption": "Sauna overlooking the highlands"
+    },
+    {
+      "url": "https://www.datocms-assets.com/213834/1789046974-hb_baths_summer_cr_0724-unl-9-copy.jpg?auto=format&w=800",
+      "source": "https://highlandbase.is/highland-baths",
+      "publisher": "Highland Base",
+      "caption": "Outdoor bathing pools and entry rails"
     }
   ],
   "is-husafell": [
@@ -1689,6 +1778,13 @@
       "source": "https://laugarspa.is/en/badstofa",
       "publisher": "Laugar Spa",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://laugarspa.is/spa/badstofa/hvildarherbergi-bekkir.webp",
+      "source": "https://laugarspa.is/en/badstofa",
+      "publisher": "Laugar Spa",
+      "caption": "Hvíldarherbergi Laugar Spa",
+      "cover": false
     }
   ],
   "is-sundlaugin-thorshofn": [
@@ -1705,6 +1801,13 @@
       "source": "https://www.centerhotels.com/en/hotel-midgardur-reykjavik-midgardur-spa",
       "publisher": "Center Hotels",
       "caption": "Bubbelbad"
+    },
+    {
+      "url": "https://1953339473.rsc.cdn77.org/storage/app/media/1.%20SEO%20myndir/1.%20Hotels/Mi%C3%B0gar%C3%B0ur/Other/midgardur-centerhotels-reykjavik-spa-interior_625x410.jpg",
+      "source": "https://www.centerhotels.com/is/hotel-midgardur-reykjavik-midgardur-spa",
+      "publisher": "Center Hotels",
+      "caption": "Heitur pottur innandyra",
+      "cover": false
     }
   ],
   "is-hilton-reykjavik-spa": [
@@ -1721,6 +1824,13 @@
       "source": "https://www.centerhotels.com/is/spa",
       "publisher": "Center Hotels",
       "caption": "Bubbelbad"
+    },
+    {
+      "url": "https://1953339473.rsc.cdn77.org/storage/app/media/1.%20SEO%20myndir/1.%20Hotels/Grandi/Other/grandi-centerhotels-reykjavik-spa-lounge_625x410.jpg",
+      "source": "https://www.centerhotels.com/is/hotel-grandi-reykjavik/grandi-spa",
+      "publisher": "Center Hotels",
+      "caption": "Hvíldarsvæði Granda spa",
+      "cover": false
     }
   ],
   "no-baerum-idrettspark-svommehall": [
@@ -3722,6 +3832,13 @@
       "source": "https://laug.is/laug/sundlaugin-hrisey",
       "publisher": "laug.is",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://akureyri.payload.is/api/media/file/sundlaugin-i-hrisey-2000x1500.jpg",
+      "source": "https://www.akureyri.is/ithrottir/sundlaugar/sundlaugin-i-hrisey",
+      "publisher": "Akureyrarbær",
+      "caption": "Útisundlaug og pottar í Hrísey",
+      "cover": false
     }
   ],
   "is-sundlaugin-kleppjarnsreykjum": [
@@ -4819,6 +4936,13 @@
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
       "cover": false
+    },
+    {
+      "url": "https://res.cloudinary.com/icelandtours/g_auto%2Cf_auto%2Cc_fill%2Cw_3840%2Cq_auto%3Abest/sky_lagoon_freysteinn_g_jonsson_2e2d378952.jpg",
+      "source": "https://www.icelandtours.is/attractions/sky-lagoon/",
+      "publisher": "Iceland Tours",
+      "caption": "Aðallón Sky Lagoon við ströndina",
+      "cover": false
     }
   ],
   "dk-borupgaard": [
@@ -5343,6 +5467,12 @@
       "source": "https://www.hvalfjardarsveit.is/is/thjonusta/ithrottir-og-tomstundamal/sundlaugin-ad-hlodum",
       "publisher": "hvalfjardarsveit.is",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://hladirsund.is/images/obstacle.jpg",
+      "source": "https://hladirsund.is/",
+      "publisher": "Sundlaugin að Hlöðum",
+      "caption": "Uppblásin þrautabraut á viðburðardögum"
     }
   ],
   "is-reykjavik-edition-spa": [
@@ -6557,6 +6687,20 @@
       "source": "https://www.krauma.is/en/Krauma-geothermal-baths",
       "publisher": "krauma.is",
       "caption": "Geotermisk bassäng"
+    },
+    {
+      "url": "https://irp.cdn-website.com/33e1f341/dms3rep/multi/opt/_DSC6513-f3d2a6a7-1920w.jpg",
+      "caption": "Hönnun náttúrulaugar",
+      "source": "https://www.krauma.is/en/Krauma-geothermal-baths",
+      "publisher": "Krauma",
+      "cover": false
+    },
+    {
+      "url": "https://irp.cdn-website.com/33e1f341/dms3rep/multi/opt/_DSC6570-1920w.jpg",
+      "caption": "Eimbað",
+      "source": "https://www.krauma.is/en/Krauma-relaxation-spa-saunas",
+      "publisher": "Krauma",
+      "cover": false
     }
   ],
   "is-skogarbod": [
@@ -6565,6 +6709,27 @@
       "source": "https://www.efla.is/frettir-og-blogg/skogarbodin-i-eyjafirdi-opnud",
       "publisher": "efla.is",
       "caption": "Geotermisk bassäng"
+    },
+    {
+      "url": "https://images.prismic.io/forestlagoon/Z9QerxsAHJWomir0_FL4.jpg",
+      "source": "https://www.forestlagoon.is/is",
+      "publisher": "Skógarböðin",
+      "caption": "Steintröppur og minni laug í skógarjaðrinum",
+      "cover": false
+    },
+    {
+      "url": "https://images.prismic.io/forestlagoon/Z9QewhsAHJWomir2_FL2.jpg",
+      "source": "https://www.forestlagoon.is/is",
+      "publisher": "Skógarböðin",
+      "caption": "Þurrsána með útsýni yfir Eyjafjörð",
+      "cover": false
+    },
+    {
+      "url": "https://images.prismic.io/forestlagoon/27c47e92-33de-428d-ac29-e78cde18f14a_image_2023-02-25_180152494.png",
+      "source": "https://www.forestlagoon.is/is",
+      "publisher": "Skógarböðin",
+      "caption": "Skógur Bistro og setusvæði við arininn",
+      "cover": false
     }
   ],
   "is-hrunalaug": [
@@ -6573,6 +6738,24 @@
       "source": "https://www.fludir.is/is/mannlif/afthreying/hrunalaug",
       "publisher": "Hrunalaug",
       "caption": "Geotermisk bassäng"
+    },
+    {
+      "url": "https://hrunalaug.is/img/Laug1.jpeg",
+      "source": "https://hrunalaug.is/",
+      "publisher": "Hrunalaug",
+      "caption": "Þvottapollur (Laundry pool)"
+    },
+    {
+      "url": "https://hrunalaug.is/img/Laug2.jpeg",
+      "source": "https://hrunalaug.is/",
+      "publisher": "Hrunalaug",
+      "caption": "Fjárpollur (Sheep pool)"
+    },
+    {
+      "url": "https://hrunalaug.is/img/Laug4.jpeg",
+      "source": "https://hrunalaug.is/",
+      "publisher": "Hrunalaug",
+      "caption": "Ferðamannapollur (Tourists pool)"
     }
   ],
   "is-geosea": [
@@ -6605,6 +6788,24 @@
       "source": "https://www.akureyri.is/ithrottir/sundlaugar/sundlaug-akureyrar",
       "publisher": "akureyri.is",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://www.vikubladid.is/static/news/lg/innilaug-1.jpg",
+      "source": "https://www.vikubladid.is/is/moya/news/innisundlaugin-tekin-i-notkun-eftir-endurbaetur",
+      "publisher": "Akureyrarbær / Vikublaðið",
+      "caption": "Endurnýjuð 12,5 m innilaug"
+    },
+    {
+      "url": "https://www.vikubladid.is/static/files/2innilaugin.jpg",
+      "source": "https://www.vikubladid.is/is/moya/news/innisundlaugin-tekin-i-notkun-eftir-endurbaetur",
+      "publisher": "Akureyrarbær / Vikublaðið",
+      "caption": "Rampur og handrið við endurnýjuðu innilaugina"
+    },
+    {
+      "url": "https://akureyri.payload.is/api/media/file/sundlaug-og-rennibraut-2000x1333.jpg",
+      "source": "https://www.akureyri.is/ithrottir/sundlaugar/sundlaug-akureyrar",
+      "publisher": "Akureyrarbær",
+      "caption": "Rennibrautir og útisundlaug"
     }
   ],
   "is-sundlaugin-a-hvammstanga": [
@@ -7756,6 +7957,13 @@
       "source": "https://www.ferdalag.is/is/thjonusta/alftaneslaug",
       "publisher": "ferdalag.is",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://www.gardabaer.is/media/file/sundlaug-droni-2000x1527.jpg",
+      "source": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/alftaneslaug",
+      "publisher": "Garðabær",
+      "caption": "Yfirlitsmynd af Álftaneslaug",
+      "cover": false
     }
   ],
   "is-sundlaug-eskifjardar": [
@@ -7942,6 +8150,13 @@
       "source": "https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar",
       "publisher": "Skagafjörður",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://sundlaugar.is/wp-content/uploads/2016/11/Sundlaugin-Sólgörðum-2017-Custom-1024x521.jpg",
+      "source": "https://sundlaugar.is/en/sundlaugasafn/solgardar-i-fljotum/",
+      "publisher": "Sundlaugar.is",
+      "caption": "Barðslaug á Sólgörðum í Fljótum",
+      "cover": false
     }
   ],
   "dk-haslev-svoemmehal": [
@@ -8951,6 +9166,12 @@
       "source": "https://guidetoiceland.is/travel-iceland/drive/pollurinn-hot-springs",
       "publisher": "guidetoiceland.is",
       "caption": "Geotermisk bassäng"
+    },
+    {
+      "url": "https://res.cloudinary.com/itb-database/image/upload/s--B7A7eh10--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/Places/fe0fc2a2f837ed27518ce3db07d354c1",
+      "source": "https://www.westfjords.is/en/place/pollurinn",
+      "publisher": "Visit Westfjords",
+      "caption": "Hot tubs next to the changing cabin"
     }
   ],
   "dk-aeroe-svoemmehal": [
@@ -9940,6 +10161,127 @@
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
       "cover": false
+    }
+  ],
+  "is-urridaholtslaug": [
+    {
+      "url": "https://www.gardabaer.is/media/file/ghr3193-2000x1333.jpg",
+      "source": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/urridaholtslaug",
+      "publisher": "Garðabær",
+      "caption": "Urriðaholtslaug",
+      "cover": true
+    }
+  ],
+  "is-sundlaug-budardals": [
+    {
+      "url": "https://dalir.is/wp-content/uploads/2026/05/DJI_20260501183848_0027_D-1024x768.jpg",
+      "source": "https://dalir.is/ithrottamidstodin-i-budardal/",
+      "publisher": "Dalabyggð",
+      "caption": "Yfirlit yfir sundlaugarsvæðið í Búðardal",
+      "cover": true
+    }
+  ],
+  "is-heiti-potturinn-a-hjalteyri": [
+    {
+      "url": "https://cdn.sanity.io/images/10kc1lru/production/a02f72bc09e12f493767adc52658d145530285a5-1600x1200.jpg",
+      "source": "https://yowjourney.com/places/hjalteyri-hot-tub",
+      "publisher": "Yow Journey",
+      "caption": "Heiti potturinn á Hjalteyri",
+      "cover": true
+    }
+  ],
+  "is-hoffellsbod": [
+    {
+      "url": "https://glacierworld.is/wp-content/uploads/2025/07/HT-1.jpg",
+      "source": "https://glacierworld.is/#baths",
+      "publisher": "Glacier World",
+      "caption": "Heitir pottar Hoffellsbaða",
+      "cover": true
+    },
+    {
+      "url": "https://glacierworld.is/wp-content/uploads/2014/11/Pottar2.jpg",
+      "source": "https://glacierworld.is/geothermal-hot-springs/",
+      "publisher": "Glacier World",
+      "caption": "Aðstaðan við heitu pottana í Hoffelli",
+      "cover": false
+    }
+  ],
+  "is-gudrunarlaug": [
+    {
+      "url": "https://res.cloudinary.com/itb-database/image/upload/s--hchOMIoT--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/Places/d3meqftqmx06fhzuxt67",
+      "source": "https://www.west.is/en/place/gudrunarlaug",
+      "publisher": "Visit West Iceland",
+      "caption": "Guðrúnarlaug við Laugar í Sælingsdal",
+      "cover": true
+    }
+  ],
+  "is-reykjadalslaug": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Bathing_in_hot_mountain_river_%C3%96lfusdalur_%2814602797348%29.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bathing_in_hot_mountain_river_%C3%96lfusdalur_(14602797348).jpg",
+      "publisher": "VillageHero",
+      "caption": "Baðsvæðið í Reykjadalsá (2014)",
+      "license": {
+        "name": "CC BY-SA 2.0",
+        "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+      },
+      "cover": true
+    }
+  ],
+  "is-landmannalaugar": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Landmannalaugar_pool.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Landmannalaugar_pool.jpg",
+      "publisher": "Pietro",
+      "caption": "Náttúrulaugin í Landmannalaugum (2011)",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": true
+    }
+  ],
+  "is-laugafell": [
+    {
+      "url": "https://res.cloudinary.com/itb-database/image/upload/s--g6DdZoWn--/c_fill,dpr_auto,f_auto,q_auto:eco,w_1280/v1/Places/e7b4c7184e67912dba8043c344d0b729",
+      "source": "https://www.northiceland.is/en/place/laugafell",
+      "publisher": "Visit North Iceland",
+      "caption": "Jarðhitalaugin við Laugafell",
+      "cover": true
+    }
+  ],
+  "is-hellulaug": [
+    {
+      "url": "https://res.cloudinary.com/itb-database/image/upload/s--61HHvRa_--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/Places/ea740a008a4af3ee530f94645c66e018",
+      "source": "https://www.westfjords.is/en/place/hellulaug",
+      "publisher": "Visit Westfjords",
+      "caption": "Náttúrulaugin Hellulaug og grjótbakkinn",
+      "cover": true
+    },
+    {
+      "url": "https://framerusercontent.com/images/N4RIP1kbYzjs8d9mQWK9K796kI.webp?width=1080&height=1350",
+      "source": "https://www.flokalundur.is/is/blog/hellulaug",
+      "publisher": "Hótel Flókalundur",
+      "caption": "Hellulaug í fjöruborðinu, séð ofan frá",
+      "cover": false
+    }
+  ],
+  "is-ithrottamidstod-reykjahlid": [
+    {
+      "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLdM6KKKHJVjBD8_-yTzJxrBAMenTsbUI9AvfOz-vqk4VQhPt22Y1WPhM1aVpHnoD49QS8W95p6PiqHEZHt5y0roYELqyqrrqiXNCHmb_r2NHqk0tPBeNfJwmt4vJ8SVFyRdShCMDdOWIlc=w800-h600-k-no",
+      "source": "https://localiceland.net/fyrirtaeki/ithrottamidstod-skutustadahrepps-myvatn",
+      "publisher": "Local Iceland",
+      "caption": "Tækjasalurinn í íþróttamiðstöðinni",
+      "cover": true
+    }
+  ],
+  "is-bakkaflot": [
+    {
+      "url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/22/a1/b3/a3/small-swimming-pool-and.jpg?h=-1&s=1&w=1200",
+      "source": "https://www.tripadvisor.com/Attraction_Review-g660250-d4352001-Reviews-Bakkaflot-Varmahlid_Northwest_Region.html",
+      "publisher": "Tripadvisor",
+      "caption": "Útisundlaugin og heitu pottarnir við aðalbygginguna",
+      "cover": true
     }
   ]
 }

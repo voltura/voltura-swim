@@ -39,7 +39,7 @@
 import { load } from "cheerio";
 import {
   assertCapturedLines, assertCapturedTableRows, buildWeek, checkEdition,
-  CHRISTMAS_DATES, EDITION_END, EDITION_START, pageLines, pageTables,
+  CHRISTMAS_DATES, dateIn, EDITION_END, EDITION_START, pageLines, pageTables,
   parseWeekdayLine, regularHours, unconfirmedExceptions,
 } from "./iceland-pool-hours-shared.mjs";
 
@@ -85,22 +85,35 @@ const NESLAUG_WEEKDAY_CLOSED = [
 ];
 
 const NESLAUG_SEASON_LABEL = "Vetraropnun 1. september 2026 til 31. maí 2027.";
+const NESLAUG_WINTER_START = "2026-09-01";
+const NESLAUG_WINTER_END = "2027-05-31";
+const TICKET_CUTOFF = "Hætt er að selja ofan í laugina hálftíma fyrir lokun.";
 
 function weekFromTableRows(rows) {
   return buildWeek(rows.map(([label, value]) => parseWeekdayLine(`${label} ${value}`)));
 }
 
 export function parseSkeidgnupPool(html, source, slug) {
-  checkEdition(source);
   if (!isSkeidgnupPool(slug)) throw new Error("Unknown Skeiða- og Gnúpverjahreppur pool: " + slug);
+  const isWinterSchedule = slug === "neslaug";
+  const validFrom = isWinterSchedule ? NESLAUG_WINTER_START : EDITION_START;
+  const validTo = isWinterSchedule ? NESLAUG_WINTER_END : EDITION_END;
+  if (isWinterSchedule) {
+    const today = dateIn(source);
+    if (today < validFrom || today > validTo) throw new Error("Neslaug winter timetable is outside its published dates");
+  } else {
+    checkEdition(source);
+  }
   const $ = load(html);
+  const lines = pageLines($);
   const tables = pageTables($);
   assertCapturedTableRows(tables, TABLE_ROWS[slug]);
+  assertCapturedLines(lines, [TICKET_CUTOFF]);
   let week;
   if (slug === "neslaug") {
     // Season label must be present (anchors the winter dates), then the
     // two weekend rows plus the documented weekday closure.
-    assertCapturedLines(pageLines($), [NESLAUG_SEASON_LABEL]);
+    assertCapturedLines(lines, [NESLAUG_SEASON_LABEL]);
     week = buildWeek([
       ...NESLAUG_WEEKDAY_CLOSED.map(line => parseWeekdayLine(line)),
       ...TABLE_ROWS.neslaug.map(([label, value]) => parseWeekdayLine(`${label} ${value}`)),
@@ -108,8 +121,12 @@ export function parseSkeidgnupPool(html, source, slug) {
   } else {
     week = weekFromTableRows(TABLE_ROWS[slug]);
   }
+  const ticketWeek = week.map(slots => slots.map(({ start, end }) => ({ start, end: end - 30 })));
   return {
-    hours: [regularHours("Vetraropnun", "swim", week, EDITION_START, EDITION_END, source)],
+    hours: [
+      regularHours(isWinterSchedule ? "Vetraropnun" : "Sundlaug", "swim", week, validFrom, validTo, source),
+      regularHours("Miðasala", "entry", ticketWeek, validFrom, validTo, source),
+    ],
     exceptions: unconfirmedExceptions(CHRISTMAS_DATES),
   };
 }
