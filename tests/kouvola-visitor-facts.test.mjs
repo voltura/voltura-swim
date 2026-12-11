@@ -62,3 +62,27 @@ test("newer reviewed visitor notes and negative amenity findings retain preceden
   assert.deepEqual(current.amenities.hotTub,s.amenities.hotTub);
   assert.deepEqual((await collect(result)).facilities,result.facilities);
 });
+
+test("same-ID replacements cannot inherit any Kouvola visitor-source data", async () => {
+  const replace = [
+    (f,s) => { f.operator = "New operator"; s.website = "https://example.test/inkeroisten"; },
+    (_f,s) => { s.address = "New location, 45700 Kuusankoski"; },
+    (_f,s) => { s.pools = [{ name:"Pääallas", length:50, kind:"lap" }]; },
+    (f,_s) => { f.municipality = "Another city"; },
+    (_f,s) => { s.name = "Replacement facility"; },
+  ];
+  for (const change of replace) {
+    const initial = prior();
+    for (const id of selected.slice(0,3)) {
+      const venue = initial.facilities.find(candidate => candidate.id === id);
+      change(venue,venue.sections[0]);
+    }
+    const result = await collect(initial);
+    assert.deepEqual(result.facilities,initial.facilities);
+  }
+  const initial = prior();
+  const inkeroisten = read(initial,selected[0]);
+  // The actual published hub URL and its exact facility URL refer to the same current hall.
+  inkeroisten.website = "https://www.kouvola.fi/vapaa-aika/liikunta/liikuntapaikat/sisaliikunta/kouvolan-uimahallit/inkeroisten-uimahalli/";
+  assert.equal(read(await collect(initial),selected[0]).amenities.hotTub.available,true);
+});

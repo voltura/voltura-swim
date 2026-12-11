@@ -27,6 +27,7 @@ import { icelandPools } from "./iceland-pool-hours-registry.mjs";
 import { danishPools } from "./danish-pool-hours-registry.mjs";
 import { finnishPools } from "./finnish-pool-hours-registry.mjs";
 import { applyPorvooLegacyPoolCorrection } from "./porvoo-pool-facts.mjs";
+import { isKouvolaVisitorDestination, isKouvolaVisitorReview } from "./kouvola-visitor-facts.mjs";
 import { applyOdensePoolAccessReview } from "./odense-pool-access-review.mjs";
 import { applyMuurameMeasuredReview, isMuurameDestination, isMuurameMeasuredReview } from "./muurame-pool-facts.mjs";
 import { retireLandalBookingPlaceholder } from "./landal-reception-pass.mjs";
@@ -85,6 +86,8 @@ function applyReviewedSections(candidate, seed, checkedAt) {
   let changed = false;
   for (const facility of candidate.facilities) for (const section of facility.sections) {
     const reviewed = sections.get(section.id);
+    if (isKouvolaVisitorReview(reviewed) && (!isKouvolaVisitorDestination(candidate.market, facility, section) ||
+      !(Date.parse(reviewed.sources.visit.checkedAt) <= Date.parse(checkedAt)))) continue;
     const muurameMeasured = isMuurameMeasuredReview(reviewed);
     if (muurameMeasured && (!isMuurameDestination(candidate.market, facility, section) ||
       !(Date.parse(reviewed.sources.poolMeasurements.checkedAt) <= Date.parse(checkedAt)))) continue;
