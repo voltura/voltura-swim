@@ -908,6 +908,18 @@
       "source": "https://www.taarnby.dk/kultur-og-fritid/vandet-i-byen/kastrup-sobad/",
       "publisher": "Tårnby Kommune",
       "caption": "Badbrygga"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Kastrup_S%C3%B8bad.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Kastrup_S%C3%B8bad.jpg/960px-Kastrup_S%C3%B8bad.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Kastrup_S%C3%B8bad.jpg",
+      "publisher": "Ambroxide 24",
+      "caption": "Gångbryggan ut mot Kastrup Søbad (2023-10-09)",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": false
     }
   ],
   "dk-frederiksberg-svoemmehal": [
@@ -3414,6 +3426,18 @@
       "source": "https://www.loylyhelsinki.fi/yleinensauna",
       "publisher": "Löyly",
       "caption": "Bastu"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/L%C3%B6yly_-saunan_terassi.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/L%C3%B6yly_-saunan_terassi.jpg/960px-L%C3%B6yly_-saunan_terassi.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:L%C3%B6yly_-saunan_terassi.jpg",
+      "publisher": "Lasse Keskinen",
+      "caption": "Bastuns terrass mot havet sedd uppifrån (2016-07-07)",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "fi-saunaravintola-kuuma-tampere": [
@@ -4385,6 +4409,18 @@
       "source": "https://www.cafekuusijarvi.fi/saunat",
       "publisher": "cafekuusijarvi.fi",
       "caption": "Exteriör"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Wood_stove_of_smoke_sauna_of_Kuusij%C3%A4rvi%2C_Kuninkaanm%C3%A4ki%2C_Vantaa%2C_Finland%2C_2023_April_-_2.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Wood_stove_of_smoke_sauna_of_Kuusij%C3%A4rvi%2C_Kuninkaanm%C3%A4ki%2C_Vantaa%2C_Finland%2C_2023_April_-_2.jpg/960px-Wood_stove_of_smoke_sauna_of_Kuusij%C3%A4rvi%2C_Kuninkaanm%C3%A4ki%2C_Vantaa%2C_Finland%2C_2023_April_-_2.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Wood_stove_of_smoke_sauna_of_Kuusij%C3%A4rvi%2C_Kuninkaanm%C3%A4ki%2C_Vantaa%2C_Finland%2C_2023_April_-_2.jpg",
+      "publisher": "Ximonic (Simo Räsänen)",
+      "caption": "Vedeldad ugn under uppvärmning i den lilla rökbastun (2023-04-05)",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "fi-sauna-vitoren-parainen": [
@@ -4717,6 +4753,18 @@
       "source": "https://www.skylagoon.com/",
       "publisher": "skylagoon.com",
       "caption": "Bastu"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Sky_Lagoon_Cold_Plunge.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Sky_Lagoon_Cold_Plunge.jpg/960px-Sky_Lagoon_Cold_Plunge.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sky_Lagoon_Cold_Plunge.jpg",
+      "publisher": "Laurenmcl",
+      "caption": "Kallbadet med lagunen i bakgrunden (2021-08-19)",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "dk-borupgaard": [

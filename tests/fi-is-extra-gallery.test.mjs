@@ -35,6 +35,10 @@ const subjects = {
   "no-pirbadet": "Pirbadet_i_Trondheim.JPG",
   "fi-porvoon-uimahalli": "Porvoo_swimhall.jpeg",
   "fi-fontanella-kylpyla": "Siilinjärven_uimala-kylpylä_(14678636480).jpg",
+  "fi-kuusijarven-saunat-vantaa": "Wood_stove_of_smoke_sauna_of_Kuusijärvi,_Kuninkaanmäki,_Vantaa,_Finland,_2023_April_-_2.jpg",
+  "is-sky-lagoon": "Sky_Lagoon_Cold_Plunge.jpg",
+  "dk-kastrup-sobad": "Kastrup_Søbad.jpg",
+  "fi-loyly-helsinki": "Löyly_-saunan_terassi.jpg",
 };
 const exactCredits = {
   "dk-slagelse-svoemmehal": ["XYZA-2400", "Skyltad entré till Slagelse Svømmehal (2025-05-09)", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
@@ -42,8 +46,12 @@ const exactCredits = {
   "no-pirbadet": ["Ezzex", "Pirbadet sett från gatan (2013-07)", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
   "fi-porvoon-uimahalli": ["Zuissii", "Simhallens glasade fasad vintertid (2018-01-02)", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
   "fi-fontanella-kylpyla": ["Anni Vartola", "Fontanella från parkeringen (2010-08-04)", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/"],
+  "fi-kuusijarven-saunat-vantaa": ["Ximonic (Simo Räsänen)", "Vedeldad ugn under uppvärmning i den lilla rökbastun (2023-04-05)", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
+  "is-sky-lagoon": ["Laurenmcl", "Kallbadet med lagunen i bakgrunden (2021-08-19)", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
+  "dk-kastrup-sobad": ["Ambroxide 24", "Gångbryggan ut mot Kastrup Søbad (2023-10-09)", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
+  "fi-loyly-helsinki": ["Lasse Keskinen", "Bastuns terrass mot havet sedd uppifrån (2016-07-07)", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
 };
-const markets = [["is", 2], ["fi", 6], ["dk", 2], ["no", 1]];
+const markets = [["is", 3], ["fi", 8], ["dk", 3], ["no", 1]];
 const context = { now: new Date("2026-12-11T08:00:00Z"), online: true, units: "metric", locale: "en", t: key => key };
 function verify(catalogue) {
   const fixtures = catalogue.facilities.filter(facility => Object.hasOwn(subjects, facility.id));
@@ -84,7 +92,7 @@ function verify(catalogue) {
   return { venues: fixtures.length, additions };
 }
 
-test("eleven reviewed Nordic images remain secondary and render exact linked credits", () => {
+test("fifteen reviewed Nordic images remain secondary and render exact linked credits", () => {
   let total = 0;
   for (const [market, count] of markets) {
     const snapshot = JSON.parse(readFileSync(new URL("../public/pilots/" + market + "/catalog.v1.json", import.meta.url), "utf8"));
@@ -94,7 +102,7 @@ test("eleven reviewed Nordic images remain secondary and render exact linked cre
   assert.equal(total, Object.keys(subjects).length);
 });
 
-test("production immutable Nordic snapshots retain covers when applying the eleven reviewed photos",
+test("production immutable Nordic snapshots retain covers when applying the fifteen reviewed photos",
   { skip: !process.env.FI_IS_GALLERY_OFFICIAL_REPLAY }, async () => {
     for (const [market, count] of markets) {
       const root = "https://voltura.se/swim/data/" + market;
