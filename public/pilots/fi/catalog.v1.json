@@ -16552,11 +16552,16 @@
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505851",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "visit": {
+              "url": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/kivimaan-uimahalli/",
+              "checkedAt": "2026-12-11T08:12:55.974Z"
             }
           },
           "visit": {
             "notes": [
-              "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä."
+              "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä.",
+              "Uimahallissa on kaksi esteetöntä pukuhuonetta. Kaupunki ilmoittaa pääaltaan lämpötilaksi 27 °C ja lastenaltaan lämpötilaksi 28 °C; LIPASin vanhemman allasluettelon arvot poikkeavat näistä. Esteetöntä altaaseen siirtymistä ei vahvistettu."
             ],
             "links": [
               {
@@ -16574,6 +16579,14 @@
               {
                 "url": "https://www.lahti.fi/app/uploads/2026/09/uimahallien-aukioloajat-syksy-2026-28.8.2026.pdf#page=1",
                 "title": "Kaupungin aukioloaikaesite"
+              },
+              {
+                "url": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/kivimaan-uimahalli/",
+                "title": "Kaupungin uimahallin tiedot ja esittelyvideot"
+              },
+              {
+                "url": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/kuntosalit/kivimaan-uimahallin-kuntosali/",
+                "title": "Kaupungin kuntosalin esittely"
               }
             ]
           },
@@ -21597,7 +21610,11 @@
               }
             },
             "hotTub": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/lahden-uimahalli/",
+                "checkedAt": "2026-12-11T08:12:55.974Z"
+              }
             },
             "gym": {
               "available": true,
@@ -21624,11 +21641,16 @@
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505877",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "visit": {
+              "url": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/lahden-uimahalli/",
+              "checkedAt": "2026-12-11T08:12:55.974Z"
             }
           },
           "visit": {
             "notes": [
-              "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä."
+              "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä.",
+              "Kaupungin mukaan Lahden uimahallissa on erillinen 32 °C:n poreallas. Pääaltaan hyppytasot ovat 1, 3 ja 5 metriä; tämä ei vahvista niiden yleisökäyttöaikoja."
             ],
             "links": [
               {
@@ -21646,6 +21668,14 @@
               {
                 "url": "https://www.lahti.fi/app/uploads/2026/09/uimahallien-aukioloajat-syksy-2026-28.8.2026.pdf#page=1",
                 "title": "Kaupungin aukioloaikaesite"
+              },
+              {
+                "url": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/lahden-uimahalli/",
+                "title": "Kaupungin uimahallin tiedot ja esittelyvideot"
+              },
+              {
+                "url": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/kuntosalit/lahden-uimahallin-kuntosali/",
+                "title": "Kaupungin kuntosalin esittely"
               }
             ]
           },
@@ -31255,7 +31285,11 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/nastolan-uimahalli/",
+                "checkedAt": "2026-12-11T08:12:55.974Z"
+              }
             },
             "hotTub": {
               "available": null
@@ -31285,11 +31319,16 @@
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505953",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "visit": {
+              "url": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/nastolan-uimahalli/",
+              "checkedAt": "2026-12-11T08:12:55.974Z"
             }
           },
           "visit": {
             "notes": [
-              "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä."
+              "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä.",
+              "Uimahallissa on naisten ja miesten saunat ja kaksi esteetöntä pukuhuonetta. Kaupunki ilmoittaa lastenaltaan lämpötilaksi 28 °C; LIPASin vanhempi allastieto poikkeaa tästä. Esteetöntä altaaseen siirtymistä ei vahvistettu."
             ],
             "links": [
               {
@@ -31307,6 +31346,14 @@
               {
                 "url": "https://www.lahti.fi/app/uploads/2026/09/uimahallien-aukioloajat-syksy-2026-28.8.2026.pdf#page=1",
                 "title": "Kaupungin aukioloaikaesite"
+              },
+              {
+                "url": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/nastolan-uimahalli/",
+                "title": "Kaupungin uimahallin tiedot ja esittelyvideot"
+              },
+              {
+                "url": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/kuntosalit/nastolan-uimahallin-kuntosali/",
+                "title": "Kaupungin kuntosalin esittely"
               }
             ]
           },
@@ -40257,7 +40304,11 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/saksalan-uimahalli/",
+                "checkedAt": "2026-12-11T08:12:55.974Z"
+              }
             },
             "hotTub": {
               "available": null
@@ -40287,11 +40338,16 @@
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505961",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "visit": {
+              "url": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/saksalan-uimahalli/",
+              "checkedAt": "2026-12-11T08:12:55.974Z"
             }
           },
           "visit": {
             "notes": [
-              "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä."
+              "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä.",
+              "Uimahallissa on naisten ja miesten saunat. Esteettömiä pysäköintipaikkoja on hallin takana (Pyökkipolku 2); ryhmäpukuhuoneen esteettömyyttä ei ole vahvistettu."
             ],
             "links": [
               {
@@ -40309,6 +40365,14 @@
               {
                 "url": "https://www.lahti.fi/app/uploads/2026/09/uimahallien-aukioloajat-syksy-2026-28.8.2026.pdf#page=1",
                 "title": "Kaupungin aukioloaikaesite"
+              },
+              {
+                "url": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/saksalan-uimahalli/",
+                "title": "Kaupungin uimahallin tiedot ja esittelyvideot"
+              },
+              {
+                "url": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/kuntosalit/saksalan-uimahallin-kuntosali/",
+                "title": "Kaupungin kuntosalin esittely"
               }
             ]
           },
