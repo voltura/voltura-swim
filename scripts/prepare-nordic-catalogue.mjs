@@ -1,3 +1,4 @@
+import { applyTrondelagFacts, applyTrondelagHours, trondelagParts, trondelagSources, trondelagVenue } from "./norwegian-trondelag-visit.mjs";
 import { applyDragFacts, checkDragFacts, dragUrl, isDragVenue } from "./norwegian-drag-facts.mjs";
 import { applyPolarHoliday, isPolarHolidayVenue, polarHolidayTo, polarUrl } from "./norwegian-polarbadet-holiday.mjs";
 import { randomUUID } from "node:crypto";
@@ -307,6 +308,36 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     // A bad parser result must not replace the last known good record.
     const facility = structuredClone(previous);
     const section = facility.sections[0];
+    const trondelag=trondelagVenue(snapshot.market,facility,section);
+    if(trondelag) {
+      if (!canStartSource()) {
+        onBudgetReached(facility.id);
+        report("Nordic no: source refresh budget reached; preserving unprocessed venues");
+        break;
+      }
+      const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(now);
+      const pages=new Map();
+      const page=key=>{
+        if(!pages.has(key))pages.set(key,fetchNordicSource(trondelagSources[key],{fetchImpl}));
+        return pages.get(key);
+      };
+      for(const [kind,apply] of [["hours",applyTrondelagHours],["visitor facts",applyTrondelagFacts]]) {
+        const keys=trondelagParts(trondelag,kind,today);
+        if(!keys.length) continue;
+        try {
+          const inputs=Object.fromEntries(await Promise.all(keys.map(async key=>[key,await page(key)])));
+          const next=structuredClone(candidate.facilities[index]);
+          if (apply(trondelag,inputs,next.sections[0],checkedAt)) {
+            validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[next]});
+            candidate.facilities[index]=next;
+            candidate.generatedAt=checkedAt;
+          }
+        } catch(error) {
+          report(facility.id+" "+kind+": "+sourceDiagnostic(error.message));
+        }
+      }
+      continue;
+    }
     if (isPolarHolidayVenue(snapshot.market, facility, section)) {
       if (new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(now)>polarHolidayTo) continue;
       if (!canStartSource()) {
@@ -370,6 +401,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const iceland = snapshot.market === "is" ? icelandPools.find(entry => entry.id === facility.id) : undefined;
     const danish = snapshot.market === "dk" ? danishPools.find(entry => entry.id === facility.id) : undefined;
     const finnish = snapshot.market === "fi" ? finnishPools.find(entry => entry.id === facility.id) : undefined;
+    if (finnish?.matches && !finnish.matches(facility,section)) continue;
     const fauskebadet = isFauskebadet(snapshot.market, facility, section);
     const shared = reykjavik ? reykjavikHoursUrl : "";
     if (!fauskebadet && !shared && !finnishCity && !oulu && !kopavogur && !hafnarfjordur && !bergen && !stavanger && !aarhus && !oslo && !kai && !copenhagen && !odense && !mariehamn && !finstrom && !savoy && !norwegian && !drammen && !officialClosure && !iceland && !danish && !finnish && !frederiksberg) continue;
@@ -581,6 +613,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           }
         }
       } else if (finnish) {
+        if (finnish.destination && !finnish.destination(facility,section)) continue;
         // Wired Finnish pools: resilient fetch (16 s timeout, retries
         // honouring Retry-After) with per-venue isolation. A failed fetch
         // or a throwing parser logs, counts as failed, and keeps the prior
@@ -595,17 +628,22 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         // branches above run first for their venues, so no venue is
         // refreshed twice.
         const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
-          const html = await fetchNordicSource(url, { fetchImpl });
+          const html = finnish.fetch ? await finnish.fetch({ fetchImpl }) : await fetchNordicSource(url, { fetchImpl });
           const extraHtml = finnish.extra ? await finnish.extra({ fetchImpl }) :
             finnish.extraUrl ? await fetchNordicSource(finnish.extraUrl, { fetchImpl }) : undefined;
-          return finnish.parse(html, source, facility.id, extraHtml);
+          const hoursResult = finnish.parse(html, source, facility.id, extraHtml);
+          if (finnish.ownsPrevious && !finnish.ownsPrevious(section, hoursResult, now)) throw new Error("Existing reviewed Finnish timetable differs; preserving previous proof");
+          const visitor = finnish.visitor?.(section, source);
+          return { ...hoursResult, visitor };
         }, finnishFailures, report);
         if (parsed === undefined) continue;
         if (!parsed.hours.length && !parsed.exceptions?.length) throw new Error("No usable timetable or dated exceptions");
+        if (finnish.canReplace && !finnish.canReplace(section,parsed,source)) continue;
         if (parsed.hours.length === 0) {
           section.exceptions = parsed.exceptions;
         } else {
-          Object.assign(section, { hours: parsed.hours, exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source,
+          Object.assign(section, { ...parsed.visitor?.fields, hours: parsed.hours, exceptions: parsed.exceptions ?? [],
+            sources: { ...section.sources, ...parsed.visitor?.sources, hours: source,
             ...(parsed.hoursSupplement && { hoursSupplement: parsed.hoursSupplement }) } });
           if (url === kinnulaR4PoolUrl(facility.id) && isSupersededKinnulaClosure(section.closure)) delete section.closure;
         }

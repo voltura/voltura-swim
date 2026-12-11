@@ -82,7 +82,6 @@ import {
   vaasaPoolUrl, parseVaasaPool,
   ylivieskaPoolUrl, parseYlivieskaPool,
   ylojarviPoolUrl, parseYlojarviPool,
-  valkeakoskiPoolUrl, parseValkeakoskiPool,
   kouvolaPoolUrl, kouvolaExceptionsUrl, parseKouvolaPool,
 } from "./finnish-pool-hours-uw.mjs";
 import {
@@ -136,6 +135,7 @@ import { porvooPool } from "./porvoo-pool-hours.mjs";
 
 import { urheiluhallitPools } from "./urheiluhallit-pool-hours.mjs";
 
+import { pirkanmaaPools, pirkanmaaValkeakoski } from "./pirkanmaa-pool-hours.mjs";
 import { mikkeliPools } from "./mikkeli-pool-hours.mjs";
 
 import { jyvaskylaKajaaniPools } from "./jyvaskyla-kajaani-pool-hours.mjs";
@@ -148,7 +148,10 @@ import { piispalaHolidayPool } from "./piispala-holiday-pool-hours.mjs";
 
 import { aarresaariHoursPool } from "./aarresaari-pool-hours.mjs";
 
+import { northernOstrobothniaPools } from "./northern-ostrobothnia-pool-hours.mjs";
+
 export const finnishPools = [
+  ...northernOstrobothniaPools,
   aarresaariHoursPool,
   ...southOstrobothniaPools,
   jamsaKoskikaraPool,
@@ -156,6 +159,7 @@ export const finnishPools = [
   piispalaHolidayPool,
   ...jyvaskylaKajaaniPools,
   ...mikkeliPools,
+  ...pirkanmaaPools,
   ...urheiluhallitPools,
   porvooPool,
   leviWaterWorld,
@@ -194,7 +198,7 @@ export const finnishPools = [
   single("fi-vaasan-uimahalli", vaasaPoolUrl("fi-vaasan-uimahalli"), parseVaasaPool),
   single("fi-ylivieskan-liikuntakeskuksen-uimahalli", ylivieskaPoolUrl("fi-ylivieskan-liikuntakeskuksen-uimahalli"), parseYlivieskaPool),
   single("fi-ylojarven-urheilutalon-uimahalli", ylojarviPoolUrl("fi-ylojarven-urheilutalon-uimahalli"), parseYlojarviPool),
-  single("fi-valkeakosken-uimahalli", valkeakoskiPoolUrl("fi-valkeakosken-uimahalli"), parseValkeakoskiPool),
+  pirkanmaaValkeakoski,
   kouvola("fi-inkeroisten-uimahalli"),
   kouvola("fi-kuusankosken-uimahalli"),
   kouvola("fi-valkealatalon-uimahalli"),
@@ -223,8 +227,8 @@ export const finnishPools = [
 if (new Set(finnishPools.map(entry => entry.id)).size !== finnishPools.length) {
   throw new Error("Finnish registry contains duplicate catalogue ids");
 }
-if (finnishPools.length !== 71) {
-  throw new Error(`Finnish registry changed: expected 71 wired venues, found ${finnishPools.length}`);
+if (finnishPools.length !== 76) {
+  throw new Error(`Finnish registry changed: expected 76 wired venues, found ${finnishPools.length}`);
 }
 for (const entry of finnishPools) {
   if (typeof entry.url !== "string" || !entry.url.startsWith("https://")) {
