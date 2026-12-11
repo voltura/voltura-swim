@@ -18,7 +18,7 @@
 // use integer hours like "Kl. 10 - 18", which interval() would reject
 // anyway — fail-closed by construction).
 //
-// Winter rows (edition window 2026-12-08 -> 2027-01-31):
+// Published winter rows:
 //   Sauðárkrókur (winter 24 Aug-30 May): Mon-Thu 06:50-20:30,
 //     Fri 06:50-20:00, Sat-Sun 10:00-16:00.
 //     Summer: Mon-Fri 06:50-21:00, Sat-Sun 10:00-18:00.
@@ -34,9 +34,8 @@
 //     Wed LOKAÐ, Thu LOKAÐ, Fri 19:30-22:00, Sat 13:00-17:00, Sun LOKAÐ.
 //     Summer: Mon LOKAÐ, Tue-Fri 15:00-21:00, Sat-Sun 12:00-17:00.
 //
-// Summer blocks are asserted present with parseable lines only (guard) —
-// summer is outside the edition window and may legitimately change
-// mid-winter; only winter times are published.
+// The three directly run municipal pools publish dated seasons on this
+// page. Sólgarðar's separate operator contract is handled by its own adapter.
 //
 // Christmas/New Year: UNPUBLISHED on this page for all four pools — all
 // six dates are emitted as { unconfirmed: true }.
@@ -50,20 +49,20 @@
 
 import { load } from "cheerio";
 import {
-  buildWeek, checkEdition, CHRISTMAS_DATES, EDITION_END, EDITION_START,
+  buildWeek, checkEdition, CHRISTMAS_DATES, dateIn, EDITION_END, EDITION_START, ICELAND_TZ,
   normalized, pageLines, parseWeekdayLine, regularHours,
   requireSeasonLabel, unconfirmedExceptions,
 } from "./iceland-pool-hours-shared.mjs";
 
-export const skagafjordurHoursUrl = "https://skagafjordur.is/moya/page/opnunartimar";
+export const skagafjordurHoursUrl = "https://www.skagafjordur.is/moya/page/opnunartimar";
 
 // Catalogue ids are NOT in this module: they live in
 // public/pilots/is/catalog.v1.json and must be mapped at wiring time.
 export const skagafjordurPools = {
-  saudarkrokur: { url: skagafjordurHoursUrl, heading: "Sundlaug Sauðárkróks" },
-  hofsos: { url: skagafjordurHoursUrl, heading: "Sundlaugin á Hofsósi" },
-  varmahlid: { url: skagafjordurHoursUrl, heading: "Sundlaugin í Varmahlíð" },
-  solgardar: { url: skagafjordurHoursUrl, heading: "Sundlaugin Sólgörðum í Fljótum" },
+  saudarkrokur: { url: skagafjordurHoursUrl, heading: "Sundlaug Sauðárkróks", winterLabel: "Vetraropnun 24. ágúst - 30. maí", facilityOnly: true },
+  hofsos: { url: skagafjordurHoursUrl, heading: "Sundlaugin á Hofsósi", winterLabel: "Vetraropnun 28. september - 30.maí" },
+  varmahlid: { url: skagafjordurHoursUrl, heading: "Sundlaugin í Varmahlíð", winterLabel: "Vetraropnun 24. ágúst - 30. maí" },
+  solgardar: { url: skagafjordurHoursUrl, heading: "Sundlaugin Sólgörðum í Fljótum", winterLabel: "Vetraropnun 24. ágúst - 31.maí" },
 };
 
 export const isSkagafjordurPool = slug => Object.hasOwn(skagafjordurPools, slug);
@@ -71,11 +70,9 @@ export const isSkagafjordurPool = slug => Object.hasOwn(skagafjordurPools, slug)
 const POOL_HEADINGS = Object.values(skagafjordurPools).map(pool => pool.heading);
 const SECTION_END = "Sorpmóttökustöðvar";
 
-const WINTER_LABELS = [
-  "Vetraropnun 24. ágúst - 30. maí",
-  "Vetraropnun 28. september - 30.maí",
-  "Vetraropnun 24. ágúst - 31.maí",
-];
+const winterEnd = "2027-05-30";
+const summerStart = "2027-06-01";
+const summerEnd = "2027-08-23";
 
 function readSeason(lines, seasonHeading) {
   const start = lines.findIndex(line => seasonHeading.test(line));
@@ -87,7 +84,6 @@ function readSeason(lines, seasonHeading) {
     if (!line.trim()) continue;
     groups.push(parseWeekdayLine(line));
   }
-  if (!groups.length) throw new Error("Empty Skagafjörður season: " + label);
   return { label, week: buildWeek(groups) };
 }
 
@@ -106,17 +102,24 @@ function poolLines(lines, heading) {
 }
 
 export function parseSkagafjordurPool(html, source, slug) {
-  checkEdition(source);
   const pool = skagafjordurPools[slug];
   if (!pool) throw new Error("Unknown Skagafjörður pool: " + slug);
+  const today = slug === "solgardar" ? checkEdition(source) : dateIn(source, ICELAND_TZ);
+  if (today < EDITION_START || today > summerEnd) {
+    throw new Error("Skagafjörður timetable needs review for the next season");
+  }
   const $ = load(html);
   const lines = poolLines(pageLines($), pool.heading);
   const winter = readSeason(lines, /^Vetraropnun/iu);
-  requireSeasonLabel(winter.label, WINTER_LABELS);
-  // Summer guard only (see header).
-  readSeason(lines, /^Sumaropnun/iu);
+  requireSeasonLabel(winter.label, [pool.winterLabel]);
+  const summer = readSeason(lines, /^Sumaropnun/iu);
+  requireSeasonLabel(summer.label, ["Sumaropnun 1. júní - 23. ágúst"]);
+  const hours = [regularHours("Vetraropnun", "swim", winter.week, EDITION_START, slug === "solgardar" ? EDITION_END : winterEnd, source)];
+  if (slug !== "solgardar") hours.push(regularHours("Sumaropnun", "swim", summer.week, summerStart, summerEnd, source));
+  // The municipality publishes facility hours while the new pool can be closed separately during works.
+  if (pool.facilityOnly) for (const group of hours) group.facilityOnly = true;
   return {
-    hours: [regularHours("Vetraropnun", "swim", winter.week, EDITION_START, EDITION_END, source)],
+    hours,
     exceptions: unconfirmedExceptions(CHRISTMAS_DATES),
   };
 }
