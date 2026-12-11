@@ -11533,6 +11533,127 @@
       ]
     },
     {
+      "id": "is-reykjadalslaug",
+      "name": "Reykjadalur – baðsvæðið í Reykjadalsá",
+      "municipality": "Sveitarfélagið Ölfus",
+      "municipalityCode": "8717",
+      "operator": "",
+      "directory": "https://www.olfus.is/is/mannlif/gestir-og-gangandi/ahugaverdir-stadir/reykjadalur",
+      "sections": [
+        {
+          "id": "is-reykjadalslaug",
+          "name": "Reykjadalur – baðsvæðið í Reykjadalsá",
+          "website": "https://www.olfus.is/is/mannlif/gestir-og-gangandi/ahugaverdir-stadir/reykjadalur",
+          "environment": "outdoor",
+          "address": "Klambragil, Reykjadalur, Ölfus",
+          "location": [
+            64.023051,
+            -21.212161
+          ],
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Baðsvæði við Klambragil",
+              "kind": "leisure"
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "hours": {
+              "url": "https://www.south.is/en/place/reykjadalur-valley",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://www.olfus.is/is/mannlif/gestir-og-gangandi/ahugaverdir-stadir/reykjadalur",
+              "checkedAt": "2026-12-11T11:13:40.157Z"
+            },
+            "poolMeasurements": {
+              "url": "https://reykjabod.is/is/journal/article1",
+              "checkedAt": "2026-12-11T11:13:40.157Z"
+            },
+            "visit": {
+              "url": "https://www.olfus.is/is/mannlif/gestir-og-gangandi/ahugaverdir-stadir/reykjadalur",
+              "checkedAt": "2026-12-11T11:13:40.157Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Náttúrulegt baðsvæði í ánni við Klambragil. Frá bílastæðinu við Hveragerði er um 3–3,5 km ganga hvora leið samkvæmt upplýsingum ferðaþjónustunnar.",
+              "Aðgangur að baðsvæðinu er ókeypis. Bílastæðið við upphaf gönguleiðar er gjaldskylt. Við baðsvæðið eru göngupallar og skýli til fataskipta.",
+              "Gönguleiðinni getur verið lokað þegar aðstæður krefjast þess. Fylgið merktum gönguleiðum og merkingum við baðsvæðið.",
+              "Reykjaböð lýsir hitastigi um 38–40 °C á meginbaðsvæðinu. Hitinn breytist eftir því hvar í ánni er baðað."
+            ],
+            "links": [
+              {
+                "title": "Reykjadalur hjá Ölfusi",
+                "url": "https://www.olfus.is/is/mannlif/gestir-og-gangandi/ahugaverdir-stadir/reykjadalur"
+              },
+              {
+                "title": "Gönguleið og lokanir",
+                "url": "https://www.south.is/en/place/reykjadalur-valley"
+              },
+              {
+                "title": "Baðsvæði og hitastig",
+                "url": "https://reykjabod.is/is/journal/article1"
+              },
+              {
+                "title": "Gjaldskrá bílastæðis",
+                "url": "https://parka.is/pay/reykjadalur/"
+              },
+              {
+                "title": "Ferðaaðstæður",
+                "url": "https://safetravel.is/"
+              }
+            ]
+          },
+          "photos": [
+            {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Bathing_in_hot_mountain_river_%C3%96lfusdalur_%2814602797348%29.jpg",
+              "source": "https://commons.wikimedia.org/wiki/File:Bathing_in_hot_mountain_river_%C3%96lfusdalur_(14602797348).jpg",
+              "publisher": "VillageHero",
+              "caption": "Baðsvæðið í Reykjadalsá (2014)",
+              "license": {
+                "name": "CC BY-SA 2.0",
+                "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+              },
+              "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://reykjabod.is/is/journal/article1",
+              "checkedAt": "2026-12-11T11:13:40.157Z",
+              "title": "Aðgangur að baðsvæði í Reykjadal",
+              "prices": [
+                "Ókeypis aðgangur að ánni"
+              ],
+              "terms": [
+                "Greitt er sérstaklega fyrir bílastæði við gönguleiðina."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "is-reykjafjardarlaug",
       "name": "Reykjafjarðarlaug",
       "municipality": "Vesturbyggð",
@@ -12572,6 +12693,166 @@
               "publisher": "Visit West Iceland",
               "caption": "Utomhuspool",
               "cover": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "is-gudrunarlaug",
+      "name": "Guðrúnarlaug",
+      "municipality": "Dalabyggð",
+      "municipalityCode": "3811",
+      "operator": "",
+      "directory": "https://www.west.is/en/place/gudrunarlaug",
+      "sections": [
+        {
+          "id": "is-gudrunarlaug",
+          "name": "Guðrúnarlaug",
+          "website": "https://www.west.is/en/place/gudrunarlaug",
+          "environment": "outdoor",
+          "address": "Laugar í Sælingsdal, 371 Búðardalur",
+          "location": [
+            65.247411,
+            -21.807181
+          ],
+          "hours": [
+            {
+              "label": "Opin allan sólarhringinn",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 0,
+                    "end": 1440
+                  }
+                ],
+                [
+                  {
+                    "start": 0,
+                    "end": 1440
+                  }
+                ],
+                [
+                  {
+                    "start": 0,
+                    "end": 1440
+                  }
+                ],
+                [
+                  {
+                    "start": 0,
+                    "end": 1440
+                  }
+                ],
+                [
+                  {
+                    "start": 0,
+                    "end": 1440
+                  }
+                ],
+                [
+                  {
+                    "start": 0,
+                    "end": 1440
+                  }
+                ],
+                [
+                  {
+                    "start": 0,
+                    "end": 1440
+                  }
+                ]
+              ],
+              "source": {
+                "url": "https://dalahotel.is/is/adstada-og-thjonusta/",
+                "checkedAt": "2026-12-11T11:13:40.157Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            }
+          ],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Guðrúnarlaug",
+              "kind": "leisure"
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "hours": {
+              "url": "https://dalahotel.is/is/adstada-og-thjonusta/",
+              "checkedAt": "2026-12-11T11:13:40.157Z"
+            },
+            "facts": {
+              "url": "https://www.west.is/en/place/gudrunarlaug",
+              "checkedAt": "2026-12-11T11:13:40.157Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.west.is/en/place/gudrunarlaug",
+              "checkedAt": "2026-12-11T11:13:40.157Z"
+            },
+            "visit": {
+              "url": "https://www.west.is/en/place/gudrunarlaug",
+              "checkedAt": "2026-12-11T11:13:40.157Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Lítil hlaðin jarðhitalaug við Laugar í Sælingsdal, aðskilin frá Sælingsdalslaug á hótelsvæðinu. Lítill búningsklefi er við laugina.",
+              "Aðgangur er ókeypis samkvæmt Visit West Iceland. Dalahótel segir að Guðrúnarlaug sé alltaf opin."
+            ],
+            "links": [
+              {
+                "title": "Laugin og staðsetning",
+                "url": "https://www.west.is/en/place/gudrunarlaug"
+              },
+              {
+                "title": "Opnun Guðrúnarlaugar",
+                "url": "https://dalahotel.is/is/adstada-og-thjonusta/"
+              },
+              {
+                "title": "Aðgangur og upplýsingar",
+                "url": "https://www.west.is/en/moya/news/the-full-guide-to-west-icelands-pools"
+              }
+            ]
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--hchOMIoT--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/Places/d3meqftqmx06fhzuxt67",
+              "source": "https://www.west.is/en/place/gudrunarlaug",
+              "publisher": "Visit West Iceland",
+              "caption": "Guðrúnarlaug við Laugar í Sælingsdal",
+              "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.west.is/en/moya/news/the-full-guide-to-west-icelands-pools",
+              "checkedAt": "2026-12-11T11:13:40.157Z",
+              "title": "Aðgangur að Guðrúnarlaug",
+              "prices": [
+                "Ókeypis aðgangur"
+              ],
+              "terms": []
             }
           ]
         }
@@ -24098,6 +24379,109 @@
       ]
     },
     {
+      "id": "is-landmannalaugar",
+      "name": "Náttúrulaugin í Landmannalaugum",
+      "municipality": "Rangárþing ytra",
+      "municipalityCode": "8614",
+      "operator": "",
+      "directory": "https://www.fi.is/en/mountain-huts/all-mountain-huts/landmannalaugar",
+      "sections": [
+        {
+          "id": "is-landmannalaugar",
+          "name": "Náttúrulaugin í Landmannalaugum",
+          "website": "https://www.fi.is/en/mountain-huts/all-mountain-huts/landmannalaugar",
+          "environment": "outdoor",
+          "address": "Landmannalaugar, Friðland að Fjallabaki",
+          "location": [
+            63.99155,
+            -19.06275
+          ],
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Náttúrulegur baðlækur",
+              "kind": "leisure"
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "hours": {
+              "url": "https://ust.is/english/visiting-iceland/protected-areas/south/fjallabak-nature-reserve/landmannalaugar/",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://www.fi.is/en/mountain-huts/all-mountain-huts/landmannalaugar",
+              "checkedAt": "2026-12-11T11:13:40.157Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.fi.is/en/mountain-huts/all-mountain-huts/landmannalaugar",
+              "checkedAt": "2026-12-11T11:13:40.157Z"
+            },
+            "visit": {
+              "url": "https://www.fi.is/en/mountain-huts/all-mountain-huts/landmannalaugar",
+              "checkedAt": "2026-12-11T11:13:40.157Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Náttúrulegur heitur lækur við Laugahraun. Ferðafélag Íslands vísar á trépall að baðsvæðinu og segir að sleppa þurfi sápu og glerílátum í læknum.",
+              "Salernis- og sturtuhús þjónar daggestum og skálagestum. Bílastæði og þjónustugjald fylgja reglum svæðisins. Sumarfyrirkomulag 2026 fyrir bílastæði var dagsett sérstaklega.",
+              "Aðkoma af hálendisvegum er háð færð. Upplýsingar Vegagerðarinnar sýna stöðu vega."
+            ],
+            "links": [
+              {
+                "title": "Baðlækur og þjónusta",
+                "url": "https://www.fi.is/en/mountain-huts/all-mountain-huts/landmannalaugar"
+              },
+              {
+                "title": "Friðland að Fjallabaki",
+                "url": "https://ust.is/english/visiting-iceland/protected-areas/south/fjallabak-nature-reserve/landmannalaugar/"
+              },
+              {
+                "title": "Bílastæði og þjónustugjald",
+                "url": "https://www.parka.is/parking/landmannalaugar/"
+              },
+              {
+                "title": "Færð á hálendisvegum",
+                "url": "https://umferdin.is/en"
+              }
+            ]
+          },
+          "photos": [
+            {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Landmannalaugar_pool.jpg",
+              "source": "https://commons.wikimedia.org/wiki/File:Landmannalaugar_pool.jpg",
+              "publisher": "Pietro",
+              "caption": "Náttúrulaugin í Landmannalaugum (2011)",
+              "license": {
+                "name": "CC BY-SA 3.0",
+                "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+              },
+              "cover": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "is-sundlaugin-hlodum",
       "name": "Sundlaugin Hlöðum",
       "municipality": "Hvalfjarðarsveit",
@@ -24842,6 +25226,119 @@
                 "Eldri borgarar 67+ 500 ISK"
               ],
               "terms": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "is-laugafell",
+      "name": "Laugin í Laugafelli",
+      "municipality": "Eyjafjarðarsveit",
+      "municipalityCode": "6513",
+      "operator": "Ferðafélag Akureyrar",
+      "directory": "https://www.ffa.is/skalar/allir-skalar/laugafell",
+      "sections": [
+        {
+          "id": "is-laugafell",
+          "name": "Laugin í Laugafelli",
+          "website": "https://www.ffa.is/skalar/allir-skalar/laugafell",
+          "environment": "outdoor",
+          "address": "Laugafell, Eyjafjarðarsveit",
+          "location": [
+            65.02765,
+            -18.33271
+          ],
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Jarðhitalaug",
+              "kind": "leisure"
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "hours": {
+              "url": "https://www.ffa.is/skalar/allir-skalar/laugafell",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://www.ffa.is/skalar/allir-skalar/laugafell",
+              "checkedAt": "2026-12-11T11:13:40.157Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.ffa.is/skalar/allir-skalar/laugafell",
+              "checkedAt": "2026-12-11T11:13:40.157Z"
+            },
+            "visit": {
+              "url": "https://www.ffa.is/skalar/allir-skalar/laugafell",
+              "checkedAt": "2026-12-11T11:13:40.157Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Jarðhitalaug við skála og tjaldsvæði Ferðafélags Akureyrar. Þjónustuhús með salerni er á staðnum. Skálaverðir eru frá lokum júní fram í september.",
+              "Gjaldskrá Ferðafélags Akureyrar fyrir 2025–2026 gefur upp 1.000 ISK fyrir sund. Þjónustugjald fyrir notkun skálaaðstöðu er sérstakt.",
+              "Aðkoma er háð færð á hálendisvegum. Opnunartími laugar og aðgangur þegar skáli er ómannaður eru óstaðfest."
+            ],
+            "links": [
+              {
+                "title": "Skáli og jarðhitalaug",
+                "url": "https://www.ffa.is/skalar/allir-skalar/laugafell"
+              },
+              {
+                "title": "Gjaldskrá Ferðafélags Akureyrar",
+                "url": "https://www.ffa.is/en-gb/gjaldskra"
+              },
+              {
+                "title": "Staðsetning og aðstaða",
+                "url": "https://www.northiceland.is/en/place/laugafell"
+              },
+              {
+                "title": "Færð á hálendisvegum",
+                "url": "https://umferdin.is/en"
+              }
+            ]
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--g6DdZoWn--/c_fill,dpr_auto,f_auto,q_auto:eco,w_1280/v1/Places/e7b4c7184e67912dba8043c344d0b729",
+              "source": "https://www.northiceland.is/en/place/laugafell",
+              "publisher": "Visit North Iceland",
+              "caption": "Jarðhitalaugin við Laugafell",
+              "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.ffa.is/en-gb/gjaldskra",
+              "checkedAt": "2026-12-11T11:13:40.157Z",
+              "title": "Gjaldskrá Ferðafélags Akureyrar 2025–2026",
+              "scope": "Sund í Laugafelli 2025–2026",
+              "prices": [
+                "Sund 1.000 ISK"
+              ],
+              "terms": [
+                "Skálaaðstaða ber sérstakt þjónustugjald. Núverandi gjaldskrá gildir til 31. desember 2026."
+              ]
             }
           ]
         }

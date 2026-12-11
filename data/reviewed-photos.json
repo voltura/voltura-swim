@@ -9975,5 +9975,49 @@
       "caption": "Barðslaug á Sólgörðum í Fljótum",
       "cover": true
     }
+  ],
+  "is-gudrunarlaug": [
+    {
+      "url": "https://res.cloudinary.com/itb-database/image/upload/s--hchOMIoT--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/Places/d3meqftqmx06fhzuxt67",
+      "source": "https://www.west.is/en/place/gudrunarlaug",
+      "publisher": "Visit West Iceland",
+      "caption": "Guðrúnarlaug við Laugar í Sælingsdal",
+      "cover": true
+    }
+  ],
+  "is-reykjadalslaug": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Bathing_in_hot_mountain_river_%C3%96lfusdalur_%2814602797348%29.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bathing_in_hot_mountain_river_%C3%96lfusdalur_(14602797348).jpg",
+      "publisher": "VillageHero",
+      "caption": "Baðsvæðið í Reykjadalsá (2014)",
+      "license": {
+        "name": "CC BY-SA 2.0",
+        "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+      },
+      "cover": true
+    }
+  ],
+  "is-landmannalaugar": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Landmannalaugar_pool.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Landmannalaugar_pool.jpg",
+      "publisher": "Pietro",
+      "caption": "Náttúrulaugin í Landmannalaugum (2011)",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": true
+    }
+  ],
+  "is-laugafell": [
+    {
+      "url": "https://res.cloudinary.com/itb-database/image/upload/s--g6DdZoWn--/c_fill,dpr_auto,f_auto,q_auto:eco,w_1280/v1/Places/e7b4c7184e67912dba8043c344d0b729",
+      "source": "https://www.northiceland.is/en/place/laugafell",
+      "publisher": "Visit North Iceland",
+      "caption": "Jarðhitalaugin við Laugafell",
+      "cover": true
+    }
   ]
 }
