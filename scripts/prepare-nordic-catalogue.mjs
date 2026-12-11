@@ -5,6 +5,9 @@ import { applyKarmoyBryneFacts, applyKarmoyBryneHours, fetchBryneSchoolDigest, k
 import { applyRandabergTysvaerFacts, applyRandabergTysvaerHours, randabergTysvaerParts, randabergTysvaerSources, randabergTysvaerVenue } from "./norwegian-randaberg-tysvaer.mjs";
 import { applyOvreEikerFacts, applyOvreEikerHours, fetchOvreEikerSchoolDigest, ovreEikerSources, ovreEikerThrough, ovreEikerVenue } from "./norwegian-ovre-eiker.mjs";
 import { collectTelemark, telemarkVenue } from "./norwegian-telemark-pool-hours.mjs";
+import { applyNaeroysund, naeroysundSources, naeroysundThrough, naeroysundVenue } from "./norwegian-naeroysund-pair.mjs";
+import { applyHustadvika, fetchHustadvikaExact, hustadvikaSources, hustadvikaVenue } from "./norwegian-hustadvika-pool-hours.mjs";
+import { applyLyngenEdition, collectLyngenEvidence, identifyLyngenVenue } from "./lyngen-pool-hours.mjs";
 import { applyTrondelagFacts, applyTrondelagHours, trondelagParts, trondelagSources, trondelagVenue } from "./norwegian-trondelag-visit.mjs";
 import { applyRyfylkeFacts, applyRyfylkeHours, fetchSaudaPoster, ryfylkeParts, ryfylkeSources, ryfylkeVenue } from "./norwegian-ryfylke-holiday.mjs";
 import { applyDragFacts, checkDragFacts, dragUrl, isDragVenue } from "./norwegian-drag-facts.mjs";
@@ -516,6 +519,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   const finnishFailures = new Map();
   let hammerfestIndex;
   let selPoolsPage;
+  let naeroysundOperations;
   let bergenPage;
   let frederiksbergPages;
   const frederiksbergInScope = snapshot.market === "dk" &&
@@ -528,6 +532,8 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   // Resume at the first unattempted source after a partial run. Rotate
   // traversal only, not the public catalogue or any last-good timestamps.
   const resumeIndex = candidate.facilities.findIndex(facility => facility.id === resumeAt);
+  let hustadvikaHub;
+  let lyngenEvidence;
   const firstIndex = Math.max(0, resumeIndex);
   for (let offset = 0; offset < candidate.facilities.length; offset++) {
     const index = (firstIndex + offset) % candidate.facilities.length;
@@ -536,6 +542,45 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     // A bad parser result must not replace the last known good record.
     const facility = structuredClone(previous);
     const section = facility.sections[0];
+    const hustadvika = hustadvikaVenue(snapshot.market, facility, section);
+    if (hustadvika) {
+      if (!canStartSource()) {
+        onBudgetReached(facility.id);
+        report("Nordic no: source refresh budget reached; preserving unprocessed venues");
+        break;
+      }
+      try {
+        hustadvikaHub ??= fetchHustadvikaExact(hustadvikaSources.hub, fetchImpl);
+        const [hub, html] = await Promise.all([
+          hustadvikaHub, fetchHustadvikaExact(hustadvikaSources[hustadvika], fetchImpl),
+        ]);
+        if (applyHustadvika(hustadvika, html, hub, section, checkedAt)) {
+          validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
+          candidate.facilities[index]=facility;
+          candidate.generatedAt=checkedAt;
+        }
+      } catch(error) {
+        report(facility.id+" municipal swimming: "+sourceDiagnostic(error.message));
+      }
+      continue;
+    }
+    const lyngen = identifyLyngenVenue(snapshot.market,facility,section,checkedAt);
+    if (lyngen !== undefined) {
+      if (!canStartSource()) {
+        onBudgetReached(facility.id);
+        report("Nordic no: source refresh budget reached; preserving unprocessed venues");
+        break;
+      }
+      try {
+        applyLyngenEdition(lyngen,await (lyngenEvidence ??= collectLyngenEvidence(fetchImpl)),section,checkedAt);
+        validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
+        candidate.facilities[index]=facility;
+        candidate.generatedAt=checkedAt;
+      } catch(error) {
+        report(facility.id+" municipal evidence: "+sourceDiagnostic(error.message));
+      }
+      continue;
+    }
     const telemark = telemarkVenue(snapshot.market,facility,section);
     if (telemark) {
       if (!canStartSource()) {
@@ -784,6 +829,41 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         }
       } catch(error) {
         report(facility.id+" municipal swim: "+sourceDiagnostic(error.message));
+      }
+      continue;
+    }
+    const naeroysund=naeroysundVenue(snapshot.market,facility,section);
+    if(naeroysund) {
+      if(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(now)>naeroysundThrough) continue;
+      if(!canStartSource()) {
+        onBudgetReached(facility.id);
+        report("Nordic no: source refresh budget reached; preserving unprocessed venues");
+        break;
+      }
+      try {
+        const page=key=>{
+          const expected=naeroysundSources[key];
+          return fetchNordicSource(expected,{fetchImpl:async(url,options)=>{
+            if(url!==expected) throw Error("Nærøysund canonical source redirected");
+            const response=await fetchImpl(url,options);
+            if(response.headers?.has("refresh")) {
+              await response.body?.cancel();
+              throw Error("Nærøysund HTTP refresh redirect");
+            }
+            return response;
+          }});
+        };
+        const venue=await page(naeroysund);
+        naeroysundOperations??=page("ops");
+        const ops=await naeroysundOperations;
+        const info=naeroysund==="k"?await page("info"):undefined;
+        if(applyNaeroysund(naeroysund,{venue,ops,info},section,checkedAt)) {
+          validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
+          candidate.facilities[index]=facility;
+          candidate.generatedAt=checkedAt;
+        }
+      } catch(error) {
+        report(facility.id+" Nærøysund swim: "+sourceDiagnostic(error.message));
       }
       continue;
     }

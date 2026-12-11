@@ -155,7 +155,10 @@ import { kurikkaPools } from "./kurikka-municipal-pool-hours.mjs";
 
 import { joensuuPools } from "./joensuu-pool-hours.mjs";
 
+import { jokihelmiPool } from "./padasjoki-jokihelmi-pool-hours.mjs";
+
 export const finnishPools = [
+  jokihelmiPool,
   ...joensuuPools,
   ...westernInteriorPools,
   ...kurikkaPools,
@@ -235,8 +238,8 @@ export const finnishPools = [
 if (new Set(finnishPools.map(entry => entry.id)).size !== finnishPools.length) {
   throw new Error("Finnish registry contains duplicate catalogue ids");
 }
-if (finnishPools.length !== 85) {
-  throw new Error(`Finnish registry changed: expected 85 wired venues, found ${finnishPools.length}`);
+if (finnishPools.length !== 86) {
+  throw new Error(`Finnish registry changed: expected 86 wired venues, found ${finnishPools.length}`);
 }
 for (const entry of finnishPools) {
   if (typeof entry.url !== "string" || !entry.url.startsWith("https://")) {
