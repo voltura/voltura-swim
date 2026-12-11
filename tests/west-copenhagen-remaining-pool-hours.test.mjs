@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { load } from "cheerio";
 import { fetchWestCopenhagenBrowser,westCopenhagenEvidence,westCopenhagenRemainingPools,westCopenhagenWeek } from "../scripts/west-copenhagen-remaining-pool-hours.mjs";
+import { adapterVenueIdentityMatches } from "../scripts/danish-42-identity.mjs";
 import { validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
 import { hoursFor,plannedSwimWindows } from "../src/availability.ts";
 const seed=JSON.parse(await readFile(new URL("../public/pilots/dk/catalog.v1.json",import.meta.url),"utf8"));
@@ -64,6 +65,10 @@ test("native exact municipal evidence against immutable DK and per-hall last-goo
       for(const row of raw)pages.set(...row);
       return raw;
     }});
+    assert.deepEqual(first.identity,{name:input.name,address:a.id.includes("floeng")?
+      "Fløng Byvej 24, 2640 Hedehusene":"Parkvej 78A, 2630 Taastrup"});
+    assert.equal(adapterVenueIdentityMatches(first.identity,input),true);
+    assert.equal(adapterVenueIdentityMatches(first.identity,get(live,westCopenhagenRemainingPools.find(other=>other!==a))),false);
     const revised=update(input,a,first,at),s=revised.sections[0];
     validateMarketCatalogue("dk",{...live,cardThumbnails:undefined,facilities:[revised]});
     const ordinary=s.hours[0],holiday=s.hours.at(-2),entry=s.hours.at(-1),isFlong=a.id.includes("floeng");
