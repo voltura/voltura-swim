@@ -17,20 +17,20 @@ Puolentoista (1,5h) tunnin päästä lipunmyynnin päättymisestä tulee olla ui
 <section class="related"><p>Vanha tiedote 24.12.: Uimahalli suljettu toistaiseksi.</p></section></main>`;
 const get=html=>p.parse(html,source,p.id);
 const span=(s,d,i=0)=>hoursFor(s,s.hours[i],d)?.map(({start,end})=>[start,end]);
-test("Koskikara preserves differences between ticket cutoff and water finish, not building exit",()=>{
+test("Koskikara preserves differences between water finish without treating ticket sales as last entry",()=>{
   const s=get(fixture);
   assert.equal(s.hours[0].facilityOnly,true);
   assert.equal(s.hours[0].poolLength,undefined);
   assert.equal(s.hours[0].poolName,undefined);
   assert.deepEqual(span(s,"2026-12-14"),[]);
   assert.deepEqual(span(s,"2026-12-15"),[[390,1230]]);
-  assert.deepEqual(span(s,"2026-12-15",1),[[390,1170]]);
+  assert.equal(span(s,"2026-12-15",1),undefined);
   assert.deepEqual(span(s,"2026-12-16"),[[810,1230]]);
   assert.deepEqual(span(s,"2026-12-19"),[[720,1050]]);
-  assert.deepEqual(span(s,"2026-12-19",1),[[720,990]]);
+  assert.equal(span(s,"2026-12-19",1),undefined);
+  assert.match(s.hours[0].notes.join(" "),/ti ja pe klo 6.30–19.30.*la ja su klo 12–16.30/);
   const plan=minute=>plannedSwimWindows(s,s.hours[0],now,{date:"2026-12-19",minute,duration:25});
-  assert.equal(plan(980)[0].end,1050);
-  assert.equal(plan(980)[0].lastEntry,990);
+  assert.deepEqual(plan(980),[]);
   assert.deepEqual(plan(990),[]);
 });
 test("Koskikara tracks dated Christmas and Epiphany ticket times without borrowing an old edition",()=>{
@@ -38,8 +38,10 @@ test("Koskikara tracks dated Christmas and Epiphany ticket times without borrowi
   for(const d of ["2026-12-24","2026-12-25","2027-01-01"])for(const i of [0,1]) assert.deepEqual(span(s,d,i),[]);
   for(const d of ["2026-12-26","2026-12-31","2027-01-06"]) {
     assert.deepEqual(span(s,d),[[720,1050]]);
-    assert.deepEqual(span(s,d,1),[[720,990]]);
+    assert.equal(span(s,d,1),undefined);
+    assert.deepEqual(plannedSwimWindows(s,s.hours[0],now,{date:d,minute:840,duration:25}),[]);
   }
+  assert.match(s.hours[0].notes.join(" "),/26.12., 31.12. ja 6.1. kassan lipunmyynti klo 12–16.30; uinti päättyy klo 17.30/);
   assert.equal(span(s,"2026-12-23"),undefined);
   assert.equal(span(s,"2027-01-07"),undefined);
   assert.throws(()=>p.parse(fixture,{...source,checkedAt:"2027-01-06T22:00:00Z"},p.id),/edition/);

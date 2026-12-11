@@ -71,18 +71,23 @@ export const jamsaKoskikaraPool = { id, url, parse(html,source,candidate) {
   if(timetable.length!==1 || JSON.stringify(content)!==JSON.stringify(expected.map(r=>["p",r])))fail("source text changed");
   if(competing($,venue.add($("main").children("[role=alert],aside")),timetable.get(0)))fail("operational notice changed");
 
-  const specs=[{kind:"swim",label:"Yleisuinti",extra:60},{kind:"entry",label:"Lipunmyynti",extra:0}];
+  const specs=[{kind:"swim",label:"Yleisuinti"},{kind:"entry",label:"Sisäänpääsy"}];
+  const cashier = [
+    "Kassan lipunmyynti: ti ja pe klo 6.30–19.30, ke ja to klo 13.30–19.30, la ja su klo 12–16.30. Maanantaisin suljettu.",
+    "26.12., 31.12. ja 6.1. kassan lipunmyynti klo 12–16.30; uinti päättyy klo 17.30.",
+    "Kassan sulkeutuminen ei vahvista kaikkia uimareita koskevaa viimeistä sisäänpääsyaikaa.",
+  ];
   const windows=(periods,extra)=>periods.map(([start,end])=>({start,end:end+extra}));
   return {
-    hours:specs.map(({kind,label,extra})=>({
+    hours:specs.map(({kind,label})=>({
       kind,label,source,validFrom,validTo,
-      week:ticketWeek.map(p=>windows(p,extra)),
+      week:kind==="swim" ? ticketWeek.map(p=>windows(p,60)) : ticketWeek.map(p=>p.length ? null : []),
       ...(kind==="swim" && {facilityOnly:true}),
-      notes:kind==="swim" ? ["Lipunmyynti päättyy tuntia ennen uintiajan päättymistä. Uimahallista on poistuttava 30 minuuttia uintiajan päättymisen jälkeen. Ajat eivät vahvista yksittäisen altaan tai radan saatavuutta."] : [],
+      notes:kind==="swim" ? ["Lipunmyynti päättyy tuntia ennen uintiajan päättymistä. Uimahallista on poistuttava 30 minuuttia uintiajan päättymisen jälkeen. Ajat eivät vahvista yksittäisen altaan tai radan saatavuutta.",...cashier] : ["Viimeistä sisäänpääsyaikaa ei ole vahvistettu."],
     })),
     exceptions:[
       ...closed.flatMap(d=>specs.map(({kind,label})=>({kind,label,from:d,to:d,intervals:[]}))),
-      ...special.flatMap(d=>specs.map(({kind,label,extra})=>({kind,label,from:d,to:d,intervals:windows([[720,990]],extra)}))),
+      ...special.map(d=>({kind:"swim",label:"Yleisuinti",from:d,to:d,intervals:windows([[720,990]],60)})),
       ...uncertain.map(d=>({from:d,to:d,unconfirmed:true})),
     ],
   };
