@@ -44,7 +44,7 @@ import { facilityThumbnails, gallery, type Photo } from "./photos";
 const travelModes = [["", "routeDefault", "directions"], ["driving", "driving", "car"], ["transit", "transit", "train"],
   ["walking", "walking", "walking"], ["cycling", "cycling", "bicycle"]] as const;
 type TravelMode = (typeof travelModes)[number][0];
-type Settings = { language: LanguagePreference; mode: "system" | "light" | "dark"; theme: Theme; compact: boolean;
+type Settings = { language: LanguagePreference; mode: "system" | "light" | "dark"; theme: Theme; uiWeight: "default" | "light"; compact: boolean;
   units: DistanceUnits; pointerLight: boolean; travelMode: TravelMode };
 type InstallEvent = Event & { prompt(): Promise<void> };
 type DetailHistory = { returnGuide?: string; detailLanguage?: Language; detailTab?: DetailTab };
@@ -62,7 +62,7 @@ function savedDetailTab(): DetailTab {
   return isDetailTab(tab) ? tab : "hours";
 }
 const fallbackSettings: Settings = {
-  language: "auto", mode: "system", theme: defaultTheme, compact: false, units: "metric", pointerLight: true, travelMode: "",
+  language: "auto", mode: "system", theme: defaultTheme, uiWeight: "default", compact: false, units: "metric", pointerLight: true, travelMode: "",
 };
 const languageChoices: LanguagePreference[] = ["auto", ...Object.keys(languages) as Language[]];
 const favoritesKey = "voltura-swim-favorites";
@@ -357,6 +357,7 @@ function restoreSettings(): Settings {
       language: stored.language && (stored.language === "auto" || Object.hasOwn(languages, stored.language)) ? stored.language : "auto",
       mode: stored.mode === "dark" || stored.mode === "light" ? stored.mode : fallbackSettings.mode,
       theme: isTheme(stored.theme) ? stored.theme : fallbackSettings.theme,
+      uiWeight: stored.uiWeight === "light" ? "light" : fallbackSettings.uiWeight,
       compact: stored.compact === true,
       units: stored.units === "imperial" ? "imperial" : "metric",
       pointerLight: typeof stored.pointerLight === "boolean" ? stored.pointerLight : fallbackSettings.pointerLight,
@@ -403,6 +404,7 @@ function applySettings(language = locale) {
   setPointerLightEnabled(settings.pointerLight);
   const colorScheme = settings.mode === "system" ? (dark.matches ? "dark" : "light") : settings.mode;
   applyPalette(documentRoot, settings.theme, colorScheme);
+  documentRoot.dataset.uiWeight = settings.uiWeight;
   document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", colorScheme);
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", getComputedStyle(documentRoot).getPropertyValue("--background").trim());
   const { dir, manifest } = appearanceAssets();
@@ -1924,6 +1926,9 @@ function showSettings(showInstall = false) {
   const themeOptions = themeIds.map(theme =>
     `<option value="${theme}"${theme === settings.theme ? " selected" : ""}><span class="theme-swatch" aria-hidden="true" data-theme="${theme}" style="${themeSwatchStyle(theme)}"></span><span>${tHtml(theme)}</span></option>`
   ).join("");
+  const weights = [["default", "uiWeightDefault"], ["light", "uiWeightLight"]] as const;
+  const weightOptions = weights.map(([weight, label]) =>
+    `<option value="${weight}"${weight === settings.uiWeight ? " selected" : ""}>${tHtml(label)}</option>`).join("");
   const units = [["metric", "metric"], ["imperial", "footprint"]] as const;
   const unitOptions = units.map(([unit, glyph]) =>
     `<option value="${unit}"${unit === settings.units ? " selected" : ""}>${icon(glyph)}<span>${tHtml(unit)}</span></option>`).join("");
@@ -1940,6 +1945,7 @@ function showSettings(showInstall = false) {
     <div class="preference-group">
       <label><span>${tHtml("appearance")}</span><select class="select-preview" name="preference-mode"><button><selectedcontent></selectedcontent></button>${modeOptions}</select></label>
       <label><span>${tHtml("theme")}</span><select class="select-preview" name="preference-theme"><button><selectedcontent></selectedcontent></button>${themeOptions}</select></label>
+      <label><span>${tHtml("uiWeight")}</span><select name="preference-ui-weight">${weightOptions}</select></label>
       <label><span>${tHtml("language")}</span><select class="language-select" name="preference-language"><button><selectedcontent></selectedcontent></button>${languageOptions}</select></label>
       <label><span>${tHtml("distanceUnits")}</span><select class="select-preview" name="preference-units"><button><selectedcontent></selectedcontent></button>${unitOptions}</select></label>
       <label><span>${tHtml("travelMode")}</span><select class="select-preview" name="preference-travel-mode"><button><selectedcontent></selectedcontent></button>${travelModeOptions(settings.travelMode)}</select></label>
@@ -2852,6 +2858,7 @@ document.addEventListener("change", event => {
   } else if (control.name.startsWith("preference-")) {
     if (control.name === "preference-mode") settings.mode = control.value as Settings["mode"];
     if (control.name === "preference-theme" && isTheme(control.value)) settings.theme = control.value;
+    if (control.name === "preference-ui-weight") settings.uiWeight = control.value === "light" ? "light" : fallbackSettings.uiWeight;
     if (control.name === "preference-units") settings.units = control.value === "imperial" ? "imperial" : "metric";
     if (control.name === "preference-travel-mode") settings.travelMode = parseTravelMode(control.value);
     if (control.name === "preference-pointer-light" && control instanceof HTMLInputElement) settings.pointerLight = control.checked;
