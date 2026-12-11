@@ -74,7 +74,11 @@ function inspect(html, title, edition) {
   return { $, article, content, lines };
 }
 
-const operation = /(?:stengt|stenger|lukket|lukker|holder\s+åpent|(?:^|[^\p{L}])åpner|åpent\s+(?:fra|til|kl)|åpningstid|siste\s+(?:innslipp|inngang|billett)|billettsalget|avlys|utgår|kun\s+(?:for|utleie)|ikke\s+(?:offentlig|åpent|tilgjengelig)|innstilt|\d{1,2}[.:]\d{2}\s*[-–—]\s*\d{1,2}[.:]\d{2})/iu;
+const operation = /(?:stengt|stenger|lukket|lukker|holder\s+åpent|(?:^|[^\p{L}])åpner|åpent\s+(?:fra|til|kl)|åpningstid|siste\s+(?:innslipp|inngang|billett)|billettsalget|avlys|utgår|kun\s+(?:for|utleie)|ikke\s+(?:åpent|tilgjengelig)|(?:ingen|ikke|uten)\s+(?:publikumsbad(?:ing)?|folkebad|offentlig\s+(?:svømming|bading))|innstilt|\b(?:[01]?\d|2[0-4])(?:[.:][0-5]\d)?\s*[-–—]\s*(?:[01]?\d|2[0-4])(?:[.:][0-5]\d)?\b)/iu;
+
+// A municipal youth-centre event is not a pool notice, even at the same site.
+const youthOnly = text => /\bstridsklev\s+fritidssenter\b/iu.test(text) &&
+  !/kj[øo]lnesbadet|porsgrunnshallen|stridsklevhallen|svømmehall|badet|bading|basseng/iu.test(text);
 
 function verifyCommonNotices(page, venue, ignoredBlocks) {
   const { $, article, content, lines } = page;
@@ -97,7 +101,7 @@ function verifyCommonNotices(page, venue, ignoredBlocks) {
     const prev = element.prev().first();
     const context = prev.is(heading) && !skip(prev.get(0)) && !element.find(noticeBlocks).length ? lines(prev) : "";
     const claim = context + " " + direct + " " + nearby;
-    if (operation.test(claim) && (!sibling.name.test(claim) || venue.name.test(claim))) fail("visible operational notice");
+    if (!youthOnly(claim) && operation.test(claim) && (!sibling.name.test(claim) || venue.name.test(claim))) fail("visible operational notice");
   }
   // Also examine unwrapped text between the named venue blocks. No new
   // headings are boundaries: only the two reviewed venue titles and Priser are.
@@ -130,7 +134,7 @@ function verifyHall(html, venue) {
     const current = lines(other[i]);
     if (!current || otherText.includes(current)) continue;
     const context = [current, lines(other[i - 1]), lines(other[i + 1])].join(" ");
-    if (venue.name.test(context) && operation.test(current)) fail("cross-venue operational notice");
+    if (!youthOnly(context) && venue.name.test(context) && operation.test(current)) fail("cross-venue operational notice");
   }
 
   const shared = children.slice(prices + 1);
@@ -163,7 +167,8 @@ function verifyDecember(html) {
     const date23 = /\b23\s*\.\s*(?:desember|des\b|12\b)/iu;
     const prev = element.prev().first();
     const context = prev.is(heading) ? lines(prev) : "";
-    return operation.test(text) && date23.test(text + " " + context);
+    const claim = context + " " + text;
+    return !youthOnly(claim) && operation.test(text) && date23.test(claim);
   });
   if (opening.length !== 1 || mentions.length !== 1 || mentions[0] !== opening[0]) fail("23 December notice");
   const next = $(opening[0]).next().first();

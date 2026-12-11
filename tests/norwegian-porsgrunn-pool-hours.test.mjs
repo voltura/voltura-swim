@@ -52,6 +52,16 @@ test("visible adjacent conflicts fail closed, but a separately scoped sibling re
   const alert = hall.replace("</main>", "<aside><h3>Kjølnesbadet, 23. desember</h3><p>Badet holder stengt.</p></aside></main>");
   assert.throws(() => parse(kjolnes, alert), /visible operational notice/u);
   assert.doesNotThrow(() => parse(stridsklev, alert));
+
+  for (const notice of ["Ingen publikumsbading.", "Badet er åpent 12–16.", "12–16"]) {
+    const changed = hall.replace("</main>",
+      "<aside><h3>Kjølnesbadet, 23. desember</h3><p>" + notice + "</p></aside></main>");
+    assert.throws(() => parse(kjolnes, changed), /visible operational notice/u);
+    assert.doesNotThrow(() => parse(stridsklev, changed));
+  }
+  const youth = "<aside><h3>Stridsklev fritidssenter, 23. desember</h3><p>Åpent 12–16.</p></aside>";
+  for (const pool of porsgrunnPools) assert.doesNotThrow(() => parse(pool, hall.replace("</main>", youth + "</main>")));
+  assert.doesNotThrow(() => parse(kjolnes, hall, calendar.replace("</main>", youth + "</main>")));
   const both = hall.replace("</body>", "<aside role=alert><h3>Juleferien</h3><p>Svømmehallene holder stengt til 4. januar.</p></aside></body>");
   for (const pool of porsgrunnPools) assert.throws(() => parse(pool, both), /visible operational notice/u);
   assert.throws(() => parse(kjolnes, hall, calendar.replace("06.15-16.00","06.15-13.00")), /23 December/u);
