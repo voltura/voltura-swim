@@ -3,6 +3,7 @@ import { swimmingLength, type Facility, type Interval, type Section } from "./mo
 
 export type StatusTimetable = {
   scope: string;
+  needsScope: boolean;
   windows: Interval[];
   access: "booking" | "unconfirmed";
   checkedAt: string;
@@ -64,7 +65,7 @@ export function statusTimetables(facility: Facility, sections: Section[], now: D
       if (!windows.length) return [];
       const scope = [...new Set([facility.sections.length > 1 ? section.name : "", group.label, basins[0]?.name].filter(Boolean))].join(" / ");
       // Basin-scoped programmes are not offers of generic spa admission.
-      return [{ scope, windows, access: section.reservationOnly && !basinScoped ? "booking" as const : "unconfirmed" as const,
+      return [{ scope, needsScope: basinScoped || Boolean(group.facilityOnly) || facility.sections.length > 1, windows, access: section.reservationOnly && !basinScoped ? "booking" as const : "unconfirmed" as const,
         checkedAt, stale }];
     });
 }
