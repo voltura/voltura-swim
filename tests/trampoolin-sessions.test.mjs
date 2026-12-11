@@ -46,7 +46,6 @@ test("excludes sold-out, wait-list, memberships, course-age limits, missing slot
     {group_current_cust_only:true},{prerequisites:[4]},{course_age_min:{years:3}}, {group_is_product:true},
     {course_end:"2026-12-20T23:00:00.000Z"},
     {first_timeslot_start:null,first_timeslot_end:null,first_week_timeslots:null},
-    {web_info:"Öppen simtid; boka plats för samma tid varje vecka i 8 veckor."},
     {course:"Familjesim Öppen simning 0-2 år 30 minuter"},
     {group_no:300,group:"Vattengymnastik Skåne"},
   ]) assert.equal(ids(get(edit(x=>Object.assign(row(x),values))),120).includes(90117),false,JSON.stringify(values));
@@ -63,6 +62,10 @@ test("invalid identity, partial snapshots or ambiguous rows fail without returni
     [x=>delete row(x).first_timeslot_start,/lacks required fields/],
     [x=>row(x).facility_city="Malmö",/activity venue identity changed/],
     [x=>row(x).group="Hyr hela poolen",/group identity changed/],
+    [x=>row(x).web_info="Öppen simtid; boka plats för samma tid varje vecka i 8 veckor.",/disclosure changed/],
+    [x=>x.schedule[0]=x.schedule[0].filter(r=>r.facility!=="Kungsholmstorg"||r.course!=="Familjesim Öppen simning 1 timme"),/family activities missing/],
+    [x=>x.schedule[0]=x.schedule[0].map(r=>r.facility==="Friskis & Svettis Malmö"&&r.course==="Familjesim Öppen simning 1 timme"
+      ? {...r,first_timeslot_start:null,first_timeslot_end:null,first_week_timeslots:null}:r),/family activities missing/],
     [x=>row(x).first_timeslot_end="2026-12-13T18:00:00.000Z",/conflicting family time slot/],
     [x=>row(x).regs="",/invalid family capacity fields/],
     [x=>x.schedule[0].push(structuredClone(row(x))),/duplicate family activity identifier/],
@@ -70,6 +73,20 @@ test("invalid identity, partial snapshots or ambiguous rows fail without returni
   for(const value of get(edit(x=>{for(const r of x.schedule[0]) if(r.course==="Familjesim Öppen simning 1 timme") r.wait_only=true;})).values()) {
     assert.deepEqual(value.sessions,[]);
   }
+});
+
+function restrictionsFromReviewer(input) {
+  const closedParty="OBS: Detta pass är endast för slutna sällskap och är inte öppet för allmänheten.";
+  return [
+    [x=>{const r=row(x,90897);r.web_info=closedParty+" "+r.web_info;},/disclosure changed/],
+    [x=>{const r=row(x,90897);r.web_info+=" "+closedParty;},/disclosure changed/],
+    [x=>Object.assign(row(x,90897),{age_min:{years:3},age_max:{years:8}}),/category ages changed/],
+  ].map(([change,reason])=>[edit(change,input),reason]);
+}
+test("native family disclosure and group defaults must remain exact; prices are neither fixed nor published",()=>{
+  for(const [input,reason] of restrictionsFromReviewer(fixture)) assert.throws(()=>get(input),reason);
+  const changed=edit(x=>{const r=row(x,90897);r.web_info=r.web_info.replace("175 kr","185,50 kr");});
+  assert.deepEqual(get(changed),get());
 });
 
 test("collector makes one public identity and one exact UI-equivalent read; upstream failure is not empty success",async()=>{
@@ -89,14 +106,23 @@ test("collector makes one public identity and one exact UI-equivalent read; upst
 test("opt-in exact public anonymous native schedule and facility identity",{
   skip:!process.env.TRAMPOOLIN_LIVE_REPLAY,
 },async t=>{
+  const native={};
   const result=await collectTrampoolinSessions(async (url,format,options)=>{
     assert.equal(format,"json");
     const r=await fetch(url,{...options,redirect:"manual"});
     assert.equal(r.status,options?201:200);
     assert.equal(r.url,url);
     assert.match(r.headers.get("content-type"),/^application\/json/u);
-    return r.json();
+    const body=await r.json();
+    native[options?"schedule":"facilities"]=body;
+    return body;
   },at);
+  for(const [input,reason] of restrictionsFromReviewer(native)) assert.throws(()=>get(input),reason);
+  assert.throws(()=>get(edit(x=>{
+    x.schedule[0]=x.schedule[0].filter(r=>r.facility!=="Friskis & Svettis Malmö"||r.course!=="Familjesim Öppen simning 1 timme");
+  },native)),/family activities missing/);
+  const soldOut=edit(x=>{for(const r of x.schedule[0]) if(r.course==="Familjesim Öppen simning 1 timme") r.regs=String(r.max_participants);},native);
+  assert.deepEqual([...get(soldOut)].map(([id,e])=>[id,e.sessions.length]),[[49,0],[120,0]]);
   for(const [id,entry] of result) t.diagnostic(id+": "+entry.sessions.length+" vetted upcoming sessions at the historical replay stamp");
   if(process.env.TRAMPOOLIN_VERIFY_COUNTS==="1") assert.deepEqual([...result].map(([id,x])=>[id,x.sessions.length]),[[49,8],[120,33]]);
 });
