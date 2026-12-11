@@ -1,9 +1,15 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { registerHooks } from "node:module";
 import test from "node:test";
-import { hoursFor } from "../src/availability.ts";
+import { availability, hoursFor, plannedSwimWindows } from "../src/availability.ts";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { mikkeliPools } from "../scripts/mikkeli-pool-hours.mjs";
+
+registerHooks({ resolve(specifier, context, next) {
+  return next(context.parentURL?.includes("/src/") && /^\.\/[a-z-]+$/u.test(specifier) ? specifier + ".ts" : specifier, context);
+} });
+const { findFacilities, initialFilters } = await import("../src/directory.ts");
 
 const now = new Date("2026-12-10T21:00:00Z");
 const seed = JSON.parse(readFileSync(new URL("../public/pilots/fi/catalog.v1.json", import.meta.url)));
@@ -26,15 +32,16 @@ const section = index => {
 
 test("Mikkeli publishes only supported facility swimming and exact 2026–27 dates", () => {
   const [rant, nais] = [section(0), section(1)];
-  assert.deepEqual(hoursFor(rant, rant.hours[0], "2026-12-15"), [{start:795,end:1200}]);
-  assert.deepEqual(hoursFor(rant, rant.hours[0], "2026-12-29"), [{start:660,end:1200}]);
+  const spans = (value, date) => hoursFor(value, value.hours[0], date)?.map(({start, end}) => [start, end]);
+  assert.deepEqual(spans(rant, "2026-12-15"), [[795,1170],[1170,1200]]);
+  assert.deepEqual(spans(rant, "2026-12-29"), [[660,1170],[1170,1200]]);
   assert.deepEqual(hoursFor(rant, rant.hours[0], "2026-12-14"), []);
   assert.equal(hoursFor(rant, rant.hours[0], "2027-01-01"), null);
-  assert.deepEqual(hoursFor(nais, nais.hours[0], "2026-12-19"), [{start:780,end:1050}]);
-  assert.deepEqual(hoursFor(nais, nais.hours[0], "2026-12-31"), [{start:720,end:990}]);
+  assert.deepEqual(spans(nais, "2026-12-19"), [[780,1020],[1020,1050]]);
+  assert.deepEqual(spans(nais, "2026-12-31"), [[720,960],[960,990]]);
   assert.deepEqual(hoursFor(nais, nais.hours[0], "2027-01-01"), []);
   assert.equal(hoursFor(nais, nais.hours[0], "2027-01-07"), null);
-  assert.equal(hoursFor(nais, nais.hours[1], "2026-12-31"), null);
+  assert.ok([rant, nais].every(data => !data.hours.some(group => group.kind === "entry")));
   assert.ok([rant, nais].every(data => data.hours[0].facilityOnly));
 });
 
@@ -58,5 +65,31 @@ test("Mikkeli rejects a changed PDF or conflicting HTML and retains unchanged la
       },
     });
     for (const prior of seed.facilities) assert.deepEqual(result.facilities.find(f => f.id === prior.id).sections[0], prior.sections[0]);
+  }
+});
+
+test("Mikkeli directory uses walk-up sales cutoff without implying a physical admission gate", () => {
+  for (const [index, day, cutoff, holiday, holidayCutoff] of [
+    [0, "2026-12-15", 1170, "2026-12-26", 1020], [1, "2026-12-19", 1020, "2026-12-31", 960],
+  ]) {
+    const pool = mikkeliPools[index], parsed = section(index);
+    const venue = structuredClone(seed.facilities.find(candidate => candidate.id === pool.id));
+    const visit = venue.sections[0];
+    Object.assign(visit, { ...parsed, sources: { ...visit.sources, hours: source(pool) } });
+    const check = (date, minute, duration, length) => findFacilities([venue], {
+      ...initialFilters(), length, plan: { date, minute, duration, length },
+    }, "nearest-open", { lat: 61.68, lon: 27.27 }, now, true).length;
+    assert.equal(check(day, cutoff - 10, 30), 1);
+    assert.equal(check(day, cutoff, 30), 0);
+    assert.equal(check(day, cutoff - 10, 30, 25), 0);
+    assert.equal(check(holiday, holidayCutoff - 30, 30), 1);
+    assert.equal(check(holiday, holidayCutoff, 30), 0);
+    // Existing dated planner behavior is conservative for an already admitted swim.
+    assert.equal(check(holiday, holidayCutoff - 10, 30), 0);
+    assert.equal(availability(venue, now, true, [visit], {date: day, minute: cutoff - 10}).kind, "open");
+    assert.notEqual(availability(venue, now, true, [visit], {date: day, minute: cutoff}).kind, "open");
+    const windows = plannedSwimWindows(visit, visit.hours[0], now, { date: day, minute: cutoff - 10, duration: 30 });
+    assert.equal(windows[0].end, cutoff + 30);
+    assert.equal(windows[0].lastEntry, undefined);
   }
 });

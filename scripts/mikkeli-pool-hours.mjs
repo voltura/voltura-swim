@@ -60,17 +60,22 @@ export const mikkeliPools = rows.map(row => {
     if (main.length !== 1 || norm(main.find("h1").text()) !== row.name ||
       !main.find("a[href]").toArray().some(a => $(a).attr("href") === pdfUrl) ||
       !row.signals.every(signal => content.includes(signal))) throw new Error("Mikkeli venue listing changed");
-    const swim = value => !value?.length ? value : [{ start: value[0], end: value[1] - 30 }];
+    const swim = (value, ordinary = false) => !value?.length ? value : [
+      { start: value[0], end: value[1] - 60 },
+      { start: value[1] - 60, end: value[1] - 30, restricted: true,
+        ...(ordinary && { ticketSalesClosed: true }),
+        note: "Lipunmyynti on päättynyt. Altaat ovat vielä auki." },
+    ];
     const exceptions = Object.entries(row.dates).map(([m, value]) => {
       const day = (m.startsWith("01") ? "2027-" : "2026-") + m;
       return value === null ? { from: day, to: day, unconfirmed: true } :
         { from: day, to: day, kind: "swim", intervals: swim(value) };
     });
     const window = { validFrom: from, validTo: to, source, notes: [row.note] };
+    // Dated overrides cannot use the ordinary ticket-sale planner tail marker.
+    // They still distinguish the known walk-up window from physical water time.
     return { hours: [
-      { ...window, label: "Yleisöuinti", kind: "swim", facilityOnly: true, week: row.week.map(swim) },
-      // Cashier cutoff is not proof of the last possible physical entry on a pass.
-      { ...window, label: "Viimeistä sisäänpääsyaikaa ei ole vahvistettu", kind: "entry", week: Array(7).fill(null) },
+      { ...window, label: "Yleisöuinti", kind: "swim", facilityOnly: true, week: row.week.map(day => swim(day, true)) },
     ], exceptions, hoursSupplement: { ...source, url: pdfUrl } };
   } };
 });
