@@ -1227,7 +1227,8 @@
               "Terapibassängen kan förbokas av privatpersoner. Simkurser, baby- och familjesim ordnas separat.",
               "Receptionen är öppen vardagar 10–14. Bassängbesök gäller bokad tid.",
               "Bassängavdelningen har två bastur. Café Vreten tar emot allmänheten på vardagar. Caféets och receptionens tider gäller inte bassängen.",
-              "Terapibassängen är 13,5 × 6 m. Hyr hela bassängen för bokad tid eller anmäl dig till en separat simkurs. Det är inte drop-in-bad."
+              "Terapibassängen är 13,5 × 6 m. Hyr hela bassängen för bokad tid eller anmäl dig till en separat simkurs. Det är inte drop-in-bad.",
+              "Kalassim för barn är ett separat bokningspaket: en timme i bassängen och en timme i kalaslokalerna. Det är inte en vanlig bassängbokning."
             ],
             "links": [
               {
@@ -1237,6 +1238,14 @@
               {
                 "title": "Exempel på simkurs",
                 "url": "https://www.folkhalsan.fi/kurser/intensivsimkurs-jul-nyborjare-"
+              },
+              {
+                "title": "Folkhälsans webbokning i Mariehamn",
+                "url": "https://folkhalsan.timeworks.fi/shop/sv/products/1"
+              },
+              {
+                "title": "Kalassim och gruppbokning för barn",
+                "url": "https://www.folkhalsan.fi/boka/fodelsedagskalas-och-fest-for-barn"
               }
             ]
           },
@@ -1254,8 +1263,8 @@
               "checkedAt": "2026-12-07T14:42:13.411Z"
             },
             "visit": {
-              "url": "https://www.folkhalsan.fi/boka/konferens-och-moten/konferens-och-moten-i-allaktivitetshuset-i-mariehamn",
-              "checkedAt": "2026-12-10T23:10:00.000Z"
+              "url": "https://www.folkhalsan.fi/boka/traningsfaciliteter",
+              "checkedAt": "2026-12-11T03:09:00.000Z"
             }
           },
           "reservationOnly": true,
@@ -1392,7 +1401,8 @@
               "Poolhuset är reserverat för hotellgäster under högsäsong. Poolhuset är normalt vinterstängt från jul till påsk.",
               "Nyårspaketet 2026 inkluderar pool och bastu för paketgäster med övernattning.",
               "Den vedeldade badtunnan bokas separat tillsammans med rökbastun.",
-              "Gästhamnens sida anger att poolhuset med inomhuspool och bastu ingår för övernattande båtgäster när poolhuset är öppet. Hotellets besöksinformation anger samtidigt att poolhuset under högsäsong är reserverat för hotellgäster. Bekräfta därför tillgången med Havsvidden innan du bokar gästhamnen under högsäsong."
+              "Gästhamnens sida anger att poolhuset med inomhuspool och bastu ingår för övernattande båtgäster när poolhuset är öppet. Hotellets besöksinformation anger samtidigt att poolhuset under högsäsong är reserverat för hotellgäster. Bekräfta därför tillgången med Havsvidden innan du bokar gästhamnen under högsäsong.",
+              "Havsvidden anger att poolhuset ingår i boendebokningar när hotellet är öppet. Kontrollera att poolhuset är öppet för din vistelse; en självhushållsbokning när hotellet är stängt ger inte i sig tillgång."
             ],
             "links": [
               {
@@ -1410,6 +1420,10 @@
               {
                 "title": "Gästhamnens övernattningsgäster",
                 "url": "https://www.havsvidden.com/sv/gasthamn"
+              },
+              {
+                "title": "Poolhusets tillgång vid boendebokning",
+                "url": "https://www.havsvidden.com/sv/boka-boende"
               }
             ]
           },
@@ -1427,8 +1441,8 @@
               "checkedAt": "2026-12-07T14:42:13.411Z"
             },
             "visit": {
-              "url": "https://www.havsvidden.com/sv/gasthamn",
-              "checkedAt": "2026-12-10T23:10:00.000Z"
+              "url": "https://www.havsvidden.com/sv/boka-boende",
+              "checkedAt": "2026-12-11T03:09:00.000Z"
             }
           },
           "reservationOnly": true,
