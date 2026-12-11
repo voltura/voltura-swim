@@ -30,9 +30,10 @@
 //     edition window; the parser asserts both rows exist with parseable
 //     cells and does NOT decide September. Do not encode either as certain.
 //
-// Christmas/New Year: UNPUBLISHED on this page for all five pools — all six
-// dates are emitted as { unconfirmed: true }. Do not carry any other
-// year's dates forward.
+// Christmas/New Year: keep unpublished holiday hours unknown except at
+// Stöðvarfjörður, where the operator explicitly states summer-only operation
+// and an all-closed winter season. Breiðdal has opened on isolated winter
+// dates in a prior edition, so its unknown holiday dates remain unknown.
 //
 // The page also carries gym price tables ("Líkamsræktarstöðvar") — the
 // parser scopes to each pool's <label> section only and never reads them.
@@ -93,7 +94,9 @@ function poolTimetable($, heading) {
   if (!section.length) throw new Error("Missing Fjarðabyggð pool section: " + heading);
   const tables = readTables($, [section[0]]);
   if (tables.length !== 1) throw new Error("Expected exactly one Fjarðabyggð timetable for " + heading);
-  return tables[0];
+  const notice = section.clone();
+  notice.find("table").remove();
+  return { rows: tables[0], description: normalized(notice.text()) };
 }
 
 export function parseFjardabyggdPool(html, source, slug) {
@@ -101,7 +104,7 @@ export function parseFjardabyggdPool(html, source, slug) {
   const pool = fjardabyggdPools[slug];
   if (!pool) throw new Error("Unknown Fjarðabyggð pool: " + slug);
   const $ = load(html);
-  const rows = poolTimetable($, pool.heading);
+  const { rows, description } = poolTimetable($, pool.heading);
   const winter = rows.filter(row => (row[0] ?? "").startsWith("Vetur "));
   const summer = rows.filter(row => (row[0] ?? "").startsWith("Sumar "));
   if (winter.length !== 1 || summer.length !== 1) {
@@ -113,10 +116,16 @@ export function parseFjardabyggdPool(html, source, slug) {
   // summer row means the page changed shape) but do not publish its times.
   parseSeasonRow(summer[0]);
   const week = parseSeasonRow(winter[0]);
+  // A new winter opening or a venue-specific holiday notice must not be
+  // overridden by the seasonal closure rule. Read only the venue accordion.
+  const seasonalClosure = slug === "stodvarfjordur" && winter[0][0] === "Vetur 01.09.-14.05"
+    && week.every(day => day.length === 0) && /\bOpin á sumrin\./iu.test(description)
+    && !/(?:jól|gamlárs|áramót|nýárs|desember|janúar|christmas|new year|\d{1,2}[./](?:12|0?1)(?:[.\s]|$))/iu.test(description);
   return {
     hours: [regularHours("Almennur opnunartími", "swim", week, EDITION_START, EDITION_END, source)],
-    // Christmas hours are unpublished on this page for all five pools.
-    exceptions: unconfirmedExceptions(CHRISTMAS_DATES),
+    exceptions: seasonalClosure
+      ? CHRISTMAS_DATES.map(day => ({ from: day, to: day, kind: "swim", intervals: [] }))
+      : unconfirmedExceptions(CHRISTMAS_DATES),
   };
 }
 

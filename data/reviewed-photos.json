@@ -1424,6 +1424,18 @@
       "source": "https://www.grundarfjordur.is/is/eng/sports-leisure-activities/grundarfjordur-sports-center",
       "publisher": "grundarfjordur.is",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Swimming_Pool_Grundarfjordur_Kirkjufell.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Swimming_Pool_Grundarfjordur_Kirkjufell.jpg/960px-Swimming_Pool_Grundarfjordur_Kirkjufell.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Swimming_Pool_Grundarfjordur_Kirkjufell.jpg",
+      "publisher": "Chr Grundo",
+      "caption": "Grundarfjörður, utomhuspool och varma bad",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "is-seljavallalaug": [
@@ -7236,6 +7248,18 @@
       "source": "https://www.skagafjordur.is/is/frettir/sundlaugin-a-hofsosi",
       "publisher": "skagafjordur.is",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Hofsos%2C_swimming_pool.JPG",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Hofsos%2C_swimming_pool.JPG/960px-Hofsos%2C_swimming_pool.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Hofsos%2C_swimming_pool.JPG",
+      "publisher": "Danapit",
+      "caption": "Hofsós, poolkant och utsikt över fjorden (2013-04-19)",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
     }
   ],
   "is-sundlaugin-storutjornum": [
