@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
+import { applyReviewedPhotos } from "../scripts/reviewed-photos.mjs";
 
 const ids = ["is-nautholsvik", "is-sundlaug-stykkisholms", "is-sundlaug-vestmannaeyja"];
 const checked = new Date("2026-12-10T23:10:00Z");
@@ -21,6 +22,7 @@ async function readCohort() {
 test("Iceland visitor metadata is scoped and leaves last-known programmes and venue identity unchanged", async () => {
   const seed = await readCohort();
   const prior = structuredClone(seed);
+  applyReviewedPhotos(prior.facilities); // A published prior already contains its reviewed gallery layer.
   const old = { url: "https://reykjavik.is/ylstrondin", checkedAt: "2026-12-08T00:00:00Z" };
   for (const id of ids) {
     const section = get(prior, id);
