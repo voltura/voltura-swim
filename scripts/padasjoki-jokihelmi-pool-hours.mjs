@@ -19,7 +19,7 @@ const norms=text=>text.replace(/\s+/gu," ").trim();
 const sha=data=>createHash("sha256").update(JSON.stringify(data)).digest("hex");
 const fail=scope=>{throw new Error("Jokihelmi: "+scope+" muuttunut; tarkista lähde uudelleen");};
 const cssRevision="7814bbf366ee8793a111355d28861025123450d0d0d30d1c705ec8112e0bd83e";
-const reviewedProjection="8c5c3e464ecc7295cd6c0ada6b6911b837e3dd73df11180bcfcfdeffd072ac93";
+const reviewedProjection="0f140f442e550edcfa7e9350b98d229e8143ea09227d66d1df64c8e7eb5ef328";
 const closedUi = tag=>tag.is("script,style,noscript,template,iframe,[hidden],[inert],[aria-hidden=true i],.hidden,.d-none")||
   /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!important)?\s*(?:;|$)/iu.test(tag.attr("style")??"");
 export function jokihelmiProjection(html) {
@@ -43,7 +43,14 @@ export function jokihelmiProjection(html) {
     const tag=$(node);
     if(closedUi(tag))return;
     if(tag.is("a[href]"))output.push(["link",new URL(tag.attr("href"),jokihelmiUrl).href]);
-    if(tag.is("img[src]"))output.push(["image",tag.attr("src"),tag.attr("srcset")??"",tag.attr("alt")??""]);
+    // Posters can carry operational text in a graphic (including a CSS
+    // background) with no text node. Bind visible presentation metadata;
+    // it is source evidence only, not a request to render/fetch the media.
+    const presentation=["aria-label","aria-description","style","data-src","data-srcset","data-background","data-background-image"]
+      .filter(key=>tag.attr(key)!==undefined).map(key=>[key,norms(tag.attr(key))]);
+    if(presentation.length)output.push(["presentation",node.name,presentation]);
+    if(tag.is("img,source,video,audio,object,embed"))output.push(["media",node.name,
+      ...["src","srcset","alt","title","poster","data"].map(key=>tag.attr(key)??"")]);
     for(const child of node.children??[])read(child,output);
   }
   read(main.get(0));
@@ -56,7 +63,7 @@ export function jokihelmiProjection(html) {
   }
   // An authored alert inside the responsive navigation/footer is relevant
   // even when normal navigation and shared site chrome remain unbound.
-  for(const node of $("body [role=alert],body [role=status]").toArray()) {
+  for(const node of $("body [role=alert i],body [role=status i],body [aria-live=polite i],body [aria-live=assertive i]").toArray()) {
     if($(node).parents().toArray().some(n=>closedUi($(n))&&!$(n).is("nav[aria-hidden=true i]")))continue;
     const alert=[];
     read(node,alert);
@@ -83,17 +90,20 @@ const ranges=[
   ["2026-12-31","2027-01-01",[]],["2027-01-02","2027-01-05",null],
   ["2027-01-06","2027-01-06",[w(840,1050)]],
 ];
+const cutoffNote="Allastilat sulkeutuvat 30 minuuttia ennen hallin sulkemista. Perjantait ovat tilausuintia varten. Yleistä viimeistä sisäänpääsyaikaa ei ole ilmoitettu.";
 function schedule(source) {
   const boundaries={validFrom:from,validTo:through,source};
-  const swim={kind:"swim",label:"Yleisuinti",facilityOnly:true,week,...boundaries,
-    notes:["Allastilat sulkeutuvat 30 minuuttia ennen hallin sulkemista. Perjantait ovat tilausuintia varten. Yleistä viimeistä sisäänpääsyaikaa ei ole ilmoitettu."]};
-  const entry={kind:"entry",label:"Sisäänpääsy",week:week.map(row=>row.length?null:[]),...boundaries,notes:[]};
+  // Conditions for entry and private hires are detail metadata; attaching
+  // them to the ordinary swimming group suppresses the compact timetable.
+  const swim={kind:"swim",label:"Yleisuinti",facilityOnly:true,week,...boundaries,notes:[]};
+  const entry={kind:"entry",label:"Sisäänpääsy",week:week.map(row=>row.length?null:[]),...boundaries,notes:[cutoffNote]};
   const exceptions=ranges.flatMap(([from,to,row])=>[swim,entry].map(({kind,label})=>({
     kind,label,from,to,...(row===null||kind==="entry"&&row.length?{unconfirmed:true}:{intervals:row}),
   })));
   return {hours:[swim,entry],exceptions};
 }
 const general=[
+  cutoffNote,
   "Sunnuntaisin järjestetään ohjattua vauva- ja perheuintia, johon ilmoittaudutaan ennakkoon. Tämä ei ole tavallinen yleisövuoro.",
   "Perjantait ovat yksityisiä tilausuinteja. Kuntosalin henkilökohtainen kulkukoodi ei anna pääsyä uimahalliin sen aukioloaikojen ulkopuolella.",
 ];
@@ -157,7 +167,9 @@ export const jokihelmiPool={
     if(!section.hours.length&&!section.exceptions.length&&source.url===lipas&&!source.checkedAt)return true;
     if(source.url!==jokihelmiUrl||!Number.isFinite(Date.parse(source.checkedAt))||Date.parse(source.checkedAt)>now.getTime())return false;
     const own=schedule(source);
-    return same(section.hours,own.hours)&&same(section.exceptions,own.exceptions)&&parsed.hours.every(x=>x.source.url===jokihelmiUrl);
+    const previousOwn=own.hours.map(h=>({...h,notes:h.kind==="swim"?[cutoffNote]:[]}));
+    return (same(section.hours,own.hours)||same(section.hours,previousOwn))&&
+      same(section.exceptions,own.exceptions)&&parsed.hours.every(x=>x.source.url===jokihelmiUrl);
   },
   visitor:visit,
 };
