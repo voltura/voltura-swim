@@ -121,9 +121,7 @@ export function parseSkagafjordurPool(html, source, slug) {
   // The municipal timetable is for the hall, not independently timed last
   // entry or a guaranteed basin. Keep the public schedule without making a
   // timed Planner arrival promise. Sólgarðar has its own contract adapter.
-  if (slug !== "solgardar") for (const timetable of [...hours]) {
-    hours.push(regularHours("Aðgangur óstaðfestur", "entry", Array(7).fill(null), timetable.validFrom,timetable.validTo,source));
-  }
+  if (slug !== "solgardar") hours.push(...hours.map(timetable => regularHours("Aðgangur óstaðfestur", "entry", Array(7).fill(null), timetable.validFrom, timetable.validTo, source)));
   return {
     hours,
     exceptions: unconfirmedExceptions(CHRISTMAS_DATES),
