@@ -4,7 +4,8 @@ const pageUrl = "https://www.solleftea.se/uppleva--gora/fritid/bad";
 const canonical = "https://www.solleftea.se/Uppleva--gora/fritid/bad";
 const aquaticHours = "https://www.solleftea.se/solleftea-aquarena/oppettider";
 const aquaticFacts = "https://www.solleftea.se/solleftea-aquarena/bad";
-const allowed = new Set([pageUrl, aquaticHours, aquaticFacts]);
+const aquaticPrices = "https://www.solleftea.se/solleftea-aquarena/priser";
+const allowed = new Set([pageUrl, aquaticHours, aquaticFacts, aquaticPrices]);
 
 // The importer strips fragments and shares the result of each GET.
 export function sollefteaBrowserSource(url, format, method, error, read = readPoolPage) {
@@ -40,7 +41,7 @@ async function readPoolPage(target) {
       headings: [...document.querySelectorAll("main h1")].map(node => node.textContent.trim()),
       refresh: Boolean(document.querySelector('meta[http-equiv="refresh" i]')),
     }));
-    const title = target === aquaticHours ? "Öppettider" : "Bad";
+    const title = target === aquaticHours ? "Öppettider" : target === aquaticPrices ? "Priser" : "Bad";
     if (identity.refresh || identity.links.length !== 1 || identity.links[0] !== (target === pageUrl ? canonical : target) ||
         (target === pageUrl ? identity.headings.length !== 1 || identity.headings[0] !== title :
           await page.title() !== title + " - Sollefteå kommun")) throw Error("Unexpected municipal identity");
