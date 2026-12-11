@@ -1073,10 +1073,10 @@ const danishPages = {
 };
 const danishNow = new Date("2026-12-08T17:00:00Z");
 
-test("Danish wiring registry covers the 106 reviewed venue adapters", async () => {
+test("Danish wiring registry covers the 110 reviewed venue adapters", async () => {
   const snapshot = await pilot("dk");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  assert.equal(danishPools.length, 106);
+  assert.equal(danishPools.length, 110);
   assert.equal(new Set(danishPools.map(entry => entry.id)).size, danishPools.length);
   for (const entry of danishPools) {
     assert.ok(ids.has(entry.id), entry.id);
@@ -1307,10 +1307,10 @@ const finnishPages = {
 };
 const finnishNow = new Date("2026-12-08T17:00:00Z");
 
-test("Finnish wiring registry covers exactly the 81 validated venues", async () => {
+test("Finnish wiring registry covers exactly the 85 validated venues", async () => {
   const snapshot = await pilot("fi");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  assert.equal(finnishPools.length, 81);
+  assert.equal(finnishPools.length, 85);
   assert.equal(finnishPools.filter(entry => entry.id === "fi-saarijarven-uimahalli" && typeof entry.extra === "function").length, 1);
   assert.equal(new Set(finnishPools.map(entry => entry.id)).size, finnishPools.length);
   for (const entry of finnishPools) {
