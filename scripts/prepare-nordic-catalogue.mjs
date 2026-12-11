@@ -80,6 +80,10 @@ function applyReviewedSections(candidate, seed, checkedAt) {
   let changed = false;
   for (const facility of candidate.facilities) for (const section of facility.sections) {
     const reviewed = sections.get(section.id);
+    // The old directory paired the Arnarfjörður pool with a Hornstrandir lodging phone.
+    const reykjafjardarlaug = candidate.market === "is" && facility.id === "is-reykjafjardarlaug" && section.id === facility.id;
+    const arnar = "https://www.westfjords.is/en/place/reykjafjordur-in-arnarfjordur";
+    const mixedDirectory = "https://laug.is/laug/reykjafjardarlaug";
     const reviewedContact = reviewed?.sources?.contact;
     if (candidate.market === "is" && Date.parse(reviewedContact?.checkedAt) <= Date.parse(checkedAt) &&
         newerSource(reviewedContact, section.sources?.contact)) {
@@ -90,6 +94,13 @@ function applyReviewedSections(candidate, seed, checkedAt) {
           fields[key] = reviewed.contact[key];
           fields[sourceKey] = reviewed.contact[sourceKey];
         }
+      }
+      if (reykjafjardarlaug && reviewedContact.url === arnar && !reviewed.contact?.phone
+        && section.contact?.phone === "8921545" && section.contact.phoneSource === mixedDirectory) {
+        const { phone: _phone, phoneSource: _phoneSource, ...contact } = section.contact;
+        section.contact = contact.email || contact.facebook ? contact : undefined;
+        section.sources = { ...section.sources, contact: reviewedContact };
+        changed = true;
       }
       if (Object.keys(fields).length) {
         section.contact = { ...section.contact, ...fields };
@@ -117,6 +128,7 @@ function applyReviewedSections(candidate, seed, checkedAt) {
     if (reviewed?.visit && validReview(reviewed.sources?.visit, section.sources?.visit)) {
       const links = new Map((reviewed.visit.links ?? []).map(link => [link.url, link]));
       for (const link of section.visit?.links ?? []) if (!links.has(link.url)) links.set(link.url, link);
+      if (reykjafjardarlaug && reviewed.sources.visit.url === arnar && links.has(arnar)) links.delete(mixedDirectory);
       const reviewedNotes = reviewed.visit.notes ?? [];
       const replacesNautholsvikPrice = candidate.market === "is" && section.id === "is-nautholsvik" &&
         reviewed.sources.visit.url === "https://reykjavik.is/en/geothermal-beach/fees" &&
