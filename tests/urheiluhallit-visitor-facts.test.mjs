@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { applyReviewedPhotos } from "../scripts/reviewed-photos.mjs";
 import { readFile } from "node:fs/promises";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 
@@ -21,6 +22,7 @@ test("Urheiluhallit visitor facts carry forward without changing publisher sched
   const reviewed = { ...catalogue, facilities: catalogue.facilities.filter(({ id }) => Object.hasOwn(counts, id)) };
   assert.equal(reviewed.facilities.length, 5);
   const prior = structuredClone(reviewed);
+  applyReviewedPhotos(prior.facilities); // Published snapshots already have reviewed gallery additions.
   for (const { sections: [s] } of prior.facilities) {
     delete s.poolCount;
     delete s.sources.poolMeasurements;
