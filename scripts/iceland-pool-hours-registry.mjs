@@ -1,10 +1,10 @@
 // Wired registry — scripts/prepare-nordic-catalogue.mjs refreshes exactly
-// these Icelandic venues. Built from the 31 `*VenuesForRefresh()`
+// these Icelandic venues. Built from the venue-level `*VenuesForRefresh()`
 // descriptor functions (one per module); each descriptor returns
 // [{ slug, url, parse, extraUrl?, extra?, collect? }] where `parse` dispatches on the SLUG:
 // (html, source, slug, extra?) -> { hours, exceptions }.
 //
-// Slug -> catalogue id is NOT mechanical: only 15 of 62 slugs map as
+// Slug -> catalogue id is NOT mechanical: only 15 of 63 slugs map as
 // "is-"+slug. Every id below was verified by venue NAME against
 // public/pilots/is/catalog.v1.json (149 facilities). The registry entry
 // keeps both: `id` is the catalogue facility id, `slug` is what the
@@ -40,6 +40,7 @@ import { borgarbyggdVenuesForRefresh } from "./borgarbyggd-pool-hours.mjs";
 import { fjallabyggdVenuesForRefresh } from "./fjallabyggd-pool-hours.mjs";
 import { fjardabyggdVenuesForRefresh } from "./fjardabyggd-pool-hours.mjs";
 import { gardabaerVenuesForRefresh } from "./gardabaer-pool-hours.mjs";
+import { grundarfjordurVenuesForRefresh } from "./grundarfjordur-pool-hours.mjs";
 import { grindavikVenuesForRefresh } from "./grindavik-pool-hours.mjs";
 import { hafnarfjordurVenuesForRefresh } from "./hafnarfjordur-pool-hours.mjs";
 import { hvolsvollurVenuesForRefresh } from "./hvolsvollur-pool-hours.mjs";
@@ -90,6 +91,7 @@ const slugToId = {
   "breiddalur": "is-sundlaugin-breiddalsvik",
   "asgardslaug": "is-asgardslaug",
   "alftaneslaug": "is-alftaneslaug",
+  "grundarfjordur": "is-sundlaug-grundarfjardar",
   "grindavik": "is-sundlaug-grindavikur",
   "asvallalaug": "is-asvallalaug",
   "sudurbaejarlaug": "is-sudurbaejarlaug",
@@ -149,6 +151,7 @@ const descriptors = [
   ...fjallabyggdVenuesForRefresh(),
   ...fjardabyggdVenuesForRefresh(),
   ...gardabaerVenuesForRefresh(),
+  ...grundarfjordurVenuesForRefresh(),
   ...grindavikVenuesForRefresh(),
   ...hafnarfjordurVenuesForRefresh(),
   ...hvolsvollurVenuesForRefresh(),
@@ -174,8 +177,8 @@ const descriptors = [
   ...vogarVenuesForRefresh(),
 ];
 
-if (descriptors.length !== 64) {
-  throw new Error(`Iceland descriptors changed: expected 64, found ${descriptors.length}`);
+if (descriptors.length !== 65) {
+  throw new Error(`Iceland descriptors changed: expected 65, found ${descriptors.length}`);
 }
 if (new Set(descriptors.map(entry => entry.slug)).size !== descriptors.length) {
   throw new Error("Iceland descriptors contain duplicate slugs");
@@ -204,6 +207,6 @@ export const icelandPools = descriptors
 if (new Set(icelandPools.map(entry => entry.id)).size !== icelandPools.length) {
   throw new Error("Iceland registry contains duplicate catalogue ids");
 }
-if (icelandPools.length !== 62) {
-  throw new Error(`Iceland registry changed: expected 62 wired venues, found ${icelandPools.length}`);
+if (icelandPools.length !== 63) {
+  throw new Error(`Iceland registry changed: expected 63 wired venues, found ${icelandPools.length}`);
 }
