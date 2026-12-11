@@ -142,7 +142,6 @@ const slugToId = {
   "saudarkrokur": "is-sundlaug-saudarkroks",
   "hofsos": "is-sundlaugin-hofsosi",
   "varmahlid": "is-sundlaugin-varmahlid",
-  "solgardar": "is-sundlaugin-solgordum",
   "neslaug": "is-neslaug",
   "skeidalaug": "is-skeidalaug",
   "gardur": "is-sundlaugin-gardi",
@@ -167,7 +166,7 @@ const slugToId = {
   "sundlaug-hafnar-i-hornafirdi": "is-sundlaug-hafnar-i-hornafirdi",
   "sundlaug-budardals": "is-sundlaug-budardals",
   hoffellsbod: "is-hoffellsbod",
-  bardslaug: "is-bardslaug",
+  bardslaug: "is-sundlaugin-solgordum",
   gudrunarlaug: "is-gudrunarlaug",
   "secret-lagoon": "is-secret-lagoon",
   "laugarvatn-fontana": "is-laugarvatn-fontana",
@@ -178,6 +177,7 @@ const slugToId = {
 const excludedSlugs = new Set([
   "sundlaugin-i-grimsey",
   "borgarnes-outdoor",
+  "solgardar", // Barðslaug's contract-aware source supplies this venue.
 ]);
 
 const descriptors = [
@@ -259,6 +259,6 @@ export const icelandPools = descriptors
 if (new Set(icelandPools.map(entry => entry.id)).size !== icelandPools.length) {
   throw new Error("Iceland registry contains duplicate catalogue ids");
 }
-if (icelandPools.length !== 90) {
-  throw new Error(`Iceland registry changed: expected 90 wired venues, found ${icelandPools.length}`);
+if (icelandPools.length !== 89) {
+  throw new Error(`Iceland registry changed: expected 89 wired venues, found ${icelandPools.length}`);
 }
