@@ -43,22 +43,27 @@ const dated=[
 const poolSignal=/uimahall\p{L}*|yleisuint\p{L}*|(?:pool|swimming)\b/iu;
 const alertSignal=/sulje|kiinni|\bauki\b|avoinna|avautu|klo\s*\d|peruttu|keskeytetty|closed|reopen/iu;
 const calendar=/\b[1-3]?\d\.\s*(?:12\.|1\.|joulukuuta\b|tammikuuta\b)|jouluaatto|tapaninpäivä|uudenvuoden|loppiainen/iu;
-const urgent=/suljettu toistaiseksi|ei\s+yleisuintia|poikkeuksellisesti suljettu|yleisuint\p{L}*\s+(?:peruttu|keskeytetty)/iu;
+const urgent=/^(?:Piispalan )?(?:uimahalli|yleisuinti)\s+(?:on\s+)?(?:suljettu|kiinni)|suljettu toistaiseksi|ei\s+yleisuintia|poikkeuksellisesti suljettu|yleisuint\p{L}*\s+(?:peruttu|keskeytetty)/iu;
 const other=/^(?:Kuntosali|Jäähalli|Keilahalli|Kahvio|Vastaanotto|Ravintola|Hyppyallas|Puhelinpalvelu)\b/iu;
 const block="h2,h3,h4,h5,h6,p,li,div,section,aside,[role=alert]";
 const ancillary="nav,[role=navigation],.sidebar,section.related,section.related-posts";
 function competing($,main,approved){
-  let datedHead=false;
+  let datedHead=false, swimmingHead=false, headingParent;
   for(const node of main.find(block).toArray()){
     const n=$(node);
     if(approved.includes(node) || n.parents().toArray().some(x=>approved.includes(x)) || n.closest(ancillary).length) continue;
     const direct=n.clone();
     direct.find(block).remove();
     const text=lines($,direct).join(" ");
-    if(/^h[2-6]$/u.test(node.name))datedHead=calendar.test(text);
+    if(/^h[2-6]$/u.test(node.name)){
+      datedHead=calendar.test(text);
+      swimmingHead=poolSignal.test(text);
+      headingParent=n.parent().get(0);
+    }
+    const sameHeadingComponent=headingParent && n.parents().toArray().includes(headingParent);
     // Venue cancellations and dated changes only. Do not copy times from other campus services.
     if(text && !(other.test(text)&&!poolSignal.test(text)) &&
-      (urgent.test(text) || (poolSignal.test(text)&&alertSignal.test(text)&&(datedHead||calendar.test(text)))))return true;
+      (urgent.test(text) || ((poolSignal.test(text)||(swimmingHead&&sameHeadingComponent))&&alertSignal.test(text)&&((datedHead&&sameHeadingComponent)||calendar.test(text)))))return true;
   }
   return false;
 }
@@ -73,8 +78,9 @@ async function corroboration({fetchImpl}) {
     catch{return false;}
   });
   check(link.length===1 && /KANNONKOSKINEN 6\/2026/u.test($("title").text()),"official issue attachment");
-  const publication=await fetchSourceResponse(pdf,{headers:{...headers,"If-None-Match":etag},signal:AbortSignal.timeout(12000)},fetchImpl);
-  const agrees=publication.status===304 && publication.headers.get("etag")===etag;
+  // The ETag certifies this path only. Even same-host redirects are not part of this review.
+  const publication=await fetchImpl(new URL(pdf),{redirect:"manual",headers:{...headers,"If-None-Match":etag},signal:AbortSignal.timeout(12000)});
+  const agrees=publication.status===304 && publication.headers.get("etag")===etag && (!publication.url || publication.url===pdf);
   await publication.body?.cancel();
   check(agrees,"reviewed PDF validator");
   return etag;

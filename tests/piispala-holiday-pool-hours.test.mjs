@@ -37,12 +37,27 @@ test("Piispala requires a current official issue attachment and the exact strong
   const req=(h=issue,status=304,tag=etag)=>async(url,options)=>{
     if(!String(url).endsWith(".pdf"))return new Response(h);
     assert.equal(options.headers["If-None-Match"],etag);
+    assert.equal(options.redirect,"manual");
     return new Response(null,{status,headers:tag?{etag:tag}:{}});
   };
   assert.equal(await p.extra({fetchImpl:req()}),etag);
   await assert.rejects(p.extra({fetchImpl:req(issue.replace(pdf,"/other.pdf"))}),/issue attachment/);
   await assert.rejects(p.extra({fetchImpl:req(issue,304,'W/'+etag)}),/validator/);
   await assert.rejects(p.extra({fetchImpl:req(issue,200)}),/validator/);
+  let redirects=0;
+  await assert.rejects(p.extra({fetchImpl:async(url,options)=>{
+    if(!String(url).endsWith(".pdf"))return new Response(issue);
+    assert.equal(options.redirect,"manual");
+    assert.ok(++redirects===1);
+    return new Response(null,{status:302,headers:{location:"/other.pdf",etag}});
+  }}),/validator/);
+  assert.equal(redirects,1);
+  await assert.rejects(p.extra({fetchImpl:async url=>{
+    if(!String(url).endsWith(".pdf"))return new Response(issue);
+    const substituted=new Response(null,{status:304,headers:{etag}});
+    Object.defineProperty(substituted,"url",{value:"https://kannonkoski.fi/other.pdf"});
+    return substituted;
+  }}),/validator/);
   assert.throws(()=>p.parse(fixture,source,p.id,'W/'+etag),/edition/);
   assert.throws(()=>p.parse(fixture,{...source,checkedAt:"2027-01-15T22:00:00Z"},p.id,etag),/edition/);
 });
@@ -50,6 +65,8 @@ test("Piispala rejects changed dates, competing banners and copied hidden schedu
   assert.throws(()=>get(fixture.replace("ti 22.12. klo 16.30","ti 22.12. klo 17.30")),/operator schedule/);
   assert.throws(()=>get(fixture.replace("<p>Uimahallin aukioloajat","<p hidden>Uimahallin aukioloajat")),/operator schedule/);
   for(const x of ['<div role="alert">Uimahalli suljettu toistaiseksi.</div>',
+    '<aside><p>Uimahalli on suljettu teknisen vian vuoksi.</p></aside>',
+    '<aside><h3>Uimahalli 24. joulukuuta</h3><p>Avoinna klo 12–16.</p></aside>',
     '<div class="notice-banner"><h3>24. joulukuuta</h3><p>Uimahalli on avoinna klo 12–16.</p></div>',
     '<section><h2>27.12.</h2><p>Ei yleisuintia.</p></section>',
   ])assert.throws(()=>get(fixture.replace("</main>",x+"</main>")),/operational notice/);
