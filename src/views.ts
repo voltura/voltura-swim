@@ -395,11 +395,16 @@ function sectionHours(section: Section, facility: Facility, ctx: ViewContext, sh
     ${entryHours.length ? `<details class="entry"><summary>${e(t("publicHours"))}</summary>${entryHours.map(group => weekly(section, [group], ctx)).join("")}</details>` : ""}
     ${swimProgrammes.map(programme => weekly(section, programme, ctx)).join("")}
     ${holidayRows(section, ctx)}${overrides.length ? `<details class="holiday"><summary>${e(t("holiday"))}</summary><dl class="hours-grid">${overrides.map(day => {
-      const windows = swimProgrammes.map(programme => publicHoursFor(section, programmeHours(programme, day), day));
+      const groups = swimProgrammes.map(programme => programmeHours(programme, day));
+      const windows = groups.map(group => publicHoursFor(section, group, day));
       const entries = windows.flatMap(window => window ?? []).filter(interval => !interval.restricted);
-      const unique = [...new Map(entries.map(entry => [`${entry.start}:${entry.end}`, entry])).values()];
+      const waterOnly = !entries.length && windows.some(window => window === null) && fresh(section.sources.hours, now)
+        ? groups.flatMap((group, index) => windows[index] === null && fresh(group.source, now)
+          ? (hoursFor(section, group, day) ?? []).filter(slot => !slot.restricted) : [])
+        : [];
+      const unique = [...new Map([...entries, ...waterOnly].map(entry => [`${entry.start}:${entry.end}`, entry])).values()];
       const published = unique.length || windows.every(window => window !== null) ? unique : null;
-      return `<div><dt>${e(formattedDate(day, ctx.locale))}</dt><dd>${intervals(published, t)}</dd></div>`;
+      return `<div><dt>${e(formattedDate(day, ctx.locale))}</dt><dd>${waterOnly.length ? `<small>${e(t("swimming"))}</small>` : ""}${intervals(published, t)}</dd></div>`;
     }).join("")}</dl></details>` : ""}${scheduleRows(section, ctx)}
   </section>`;
 }

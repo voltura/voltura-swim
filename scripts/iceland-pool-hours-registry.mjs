@@ -63,6 +63,7 @@ import { sudurnesjabaerVenuesForRefresh } from "./sudurnesjabaer-pool-hours.mjs"
 import { vestmannaeyjarVenuesForRefresh } from "./vestmannaeyjar-pool-hours.mjs";
 import { vesturbyggdVenuesForRefresh } from "./vesturbyggd-pool-hours.mjs";
 import { thingeyjarsveitVenuesForRefresh } from "./thingeyjarsveit-pool-hours.mjs";
+import { southIcelandLagoonVenuesForRefresh } from "./south-iceland-lagoon-hours.mjs";
 import { northIcelandVenuesForRefresh } from "./north-iceland-pool-hours.mjs";
 import { vogarVenuesForRefresh } from "./vogar-pool-hours.mjs";
 
@@ -136,6 +137,9 @@ const slugToId = {
   "thingeyjarsveit-storutjornum": "is-sundlaugin-storutjornum",
   "thelamork": "is-thelamork",
   "myvatn-nature-baths": "is-myvatn-nature-baths",
+  "laugaras-lagoon": "is-laugaras-lagoon",
+  "secret-lagoon": "is-secret-lagoon",
+  "laugarvatn-fontana": "is-laugarvatn-fontana",
   "vogar": "is-sundlaugin-i-vogum",
 };
 
@@ -179,10 +183,11 @@ const descriptors = [
   ...thingeyjarsveitVenuesForRefresh(),
   ...vogarVenuesForRefresh(),
   ...northIcelandVenuesForRefresh(),
+  ...southIcelandLagoonVenuesForRefresh(),
 ];
 
-if (descriptors.length !== 67) {
-  throw new Error(`Iceland descriptors changed: expected 67, found ${descriptors.length}`);
+if (descriptors.length !== 70) {
+  throw new Error(`Iceland descriptors changed: expected 70, found ${descriptors.length}`);
 }
 if (new Set(descriptors.map(entry => entry.slug)).size !== descriptors.length) {
   throw new Error("Iceland descriptors contain duplicate slugs");
@@ -211,6 +216,6 @@ export const icelandPools = descriptors
 if (new Set(icelandPools.map(entry => entry.id)).size !== icelandPools.length) {
   throw new Error("Iceland registry contains duplicate catalogue ids");
 }
-if (icelandPools.length !== 65) {
-  throw new Error(`Iceland registry changed: expected 65 wired venues, found ${icelandPools.length}`);
+if (icelandPools.length !== 68) {
+  throw new Error(`Iceland registry changed: expected 68 wired venues, found ${icelandPools.length}`);
 }

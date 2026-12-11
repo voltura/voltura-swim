@@ -7207,9 +7207,109 @@
           ],
           "spaName": "Laugarás Lagoon",
           "spaSource": "https://www.laugaraslagoon.is/",
-          "hours": [],
+          "hours": [
+            {
+              "label": "Opnunartími lóns",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.laugaraslagoon.is/is/opnunartimar",
+                "checkedAt": "2026-12-11T09:33:04.737Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            },
+            {
+              "label": "Aðgangur háður framboði",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.laugaraslagoon.is/is/opnunartimar",
+                "checkedAt": "2026-12-11T09:33:04.737Z"
+              },
+              "notes": []
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 840
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 960
+                }
+              ]
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -7255,10 +7355,10 @@
               }
             },
             "accessible": {
-              "available": null,
+              "available": true,
               "source": {
-                "url": "https://www.laugaraslagoon.is/faq",
-                "checkedAt": "2026-12-10T22:30:00.000Z"
+                "url": "https://www.laugaraslagoon.is/is/algengar-spurningar",
+                "checkedAt": "2026-12-11T09:33:04.737Z"
               }
             },
             "cafe": {
@@ -7273,16 +7373,16 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://www.laugaraslagoon.is/",
-              "checkedAt": ""
+              "url": "https://www.laugaraslagoon.is/is/opnunartimar",
+              "checkedAt": "2026-12-11T09:33:04.737Z"
             },
             "facts": {
               "url": "https://www.laugaraslagoon.is/faq",
               "checkedAt": "2026-12-10T22:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.laugaraslagoon.is/faq",
-              "checkedAt": "2026-12-10T22:30:00.000Z"
+              "url": "https://www.laugaraslagoon.is/is/algengar-spurningar",
+              "checkedAt": "2026-12-11T09:33:04.737Z"
             },
             "poolMeasurements": {
               "url": "https://www.laugaraslagoon.is/faq",
@@ -7295,12 +7395,24 @@
               "Two-level outdoor lagoon 38-40 °C, waterfall, forest pool, infinity edge, cold pool. Dry sauna + steam bath at the edge of the woods; quiet cave with seating; 2 swim-up bars.",
               "Ylja restaurant on site (winter: Mon-Wed 11:30-17:00 soup buffet only, Thu-Sun 11:30-21:30).",
               "Advance booking strongly recommended; timed entry slots every 30 min. Age 5+, under-5s not permitted. 30 min after close to shower/change.",
-              "Christmas opening per operator: every day 10:00-20:30 (so 25/26 Dec and 1 Jan open), 24 Dec 10:00-14:00 (last entry 12:00), 31 Dec 10:00-16:00 (last entry 14:00). Ylja closed 24 Dec; 25 Dec-3 Jan daily 11:30-22:00."
+              "Christmas opening per operator: every day 10:00-20:30 (so 25/26 Dec and 1 Jan open), 24 Dec 10:00-14:00 (last entry 12:00), 31 Dec 10:00-16:00 (last entry 14:00). Ylja closed 24 Dec; 25 Dec-3 Jan daily 11:30-22:00.",
+              "Hjólastólalyfta og sérklefi eru á staðnum. Hafið samband fyrirfram til að fá upplýsingar um hvaða hluta lónsins lyftan þjónar og um aðstoð.",
+              "Börn 5–15 ára þurfa fylgd fullorðins í baðlónið. Aldurstakmark lónsins er 5 ár.",
+              "Almennur Birki-aðgangur kostar 6.900–9.900 ISK eftir tíma og framboði og innifelur útisvæðið, búningsklefa og skáp. Handklæðaleiga kostar 1.200 ISK.",
+              "Síðasti bókanlegi komutími samkvæmt vetrartöflu er kl. 19:00, kl. 12:00 þann 24. desember 2026 og kl. 14:00 þann 31. desember 2026. Lausir tímar sjást hjá rekstraraðila."
             ],
             "links": [
               {
                 "title": "Opnun og aðgangur",
                 "url": "https://www.laugaraslagoon.is/"
+              },
+              {
+                "title": "Opnunartími lóns og Ylju",
+                "url": "https://www.laugaraslagoon.is/is/opnunartimar"
+              },
+              {
+                "title": "Aðgengi og verðbil",
+                "url": "https://www.laugaraslagoon.is/is/algengar-spurningar"
               }
             ]
           },
@@ -7810,63 +7922,107 @@
           "spaSource": "https://fontana.is/",
           "hours": [
             {
-              "label": "Almennur opnunartími",
-              "kind": "entry",
+              "label": "Opnunartími lóns",
+              "kind": "swim",
               "week": [
                 [
                   {
                     "start": 660,
-                    "end": 1260
+                    "end": 1230
                   }
                 ],
                 [
                   {
                     "start": 660,
-                    "end": 1260
+                    "end": 1230
                   }
                 ],
                 [
                   {
                     "start": 660,
-                    "end": 1260
+                    "end": 1230
                   }
                 ],
                 [
                   {
                     "start": 660,
-                    "end": 1260
+                    "end": 1230
                   }
                 ],
                 [
                   {
                     "start": 660,
-                    "end": 1260
+                    "end": 1230
                   }
                 ],
                 [
                   {
                     "start": 660,
-                    "end": 1260
+                    "end": 1230
                   }
                 ],
                 [
                   {
                     "start": 660,
-                    "end": 1260
+                    "end": 1230
                   }
                 ]
               ],
-              "validFrom": "2026-12-07",
-              "validTo": "2026-12-22",
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
               "source": {
-                "url": "https://fontana.is/",
-                "checkedAt": "2026-12-07T16:58:48.450Z"
+                "url": "https://fontana.is/hours-and-prices",
+                "checkedAt": "2026-12-11T09:33:04.737Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            },
+            {
+              "label": "Aðgangur háður framboði",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://fontana.is/hours-and-prices",
+                "checkedAt": "2026-12-11T09:33:04.737Z"
               },
               "notes": []
             }
           ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 930
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1050
+                }
+              ]
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -7922,8 +8078,8 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://fontana.is/",
-              "checkedAt": "2026-12-07T16:58:48.450Z"
+              "url": "https://fontana.is/hours-and-prices",
+              "checkedAt": "2026-12-11T09:33:04.737Z"
             },
             "facts": {
               "url": "https://fontana.is/hours-and-prices",
@@ -7931,7 +8087,7 @@
             },
             "visit": {
               "url": "https://fontana.is/hours-and-prices",
-              "checkedAt": "2026-12-10T22:30:00.000Z"
+              "checkedAt": "2026-12-11T09:33:04.737Z"
             },
             "poolMeasurements": {
               "url": "https://fontana.is/fontana-reconstruction",
@@ -7944,7 +8100,9 @@
               "Reopened 1 Aug 2026 after extensive renovation: new Finnish sauna with panorama window over the lake, geyser steam bath (dome over the geyser, 40-50 °C), baths extending into Laugarvatn lake, swim-up bar with drinks and snacks.",
               "Booking recommended; walk-ins subject to availability. Minimum age 2. Exit the water 30 min before close.",
               "Geothermal bakery tours are separate (sales@fontana.is for groups).",
-              "Operator 'Book now' page still says 'will reopen on 1 June' — stale text, do not cite."
+              "Operator 'Book now' page still says 'will reopen on 1 June' — stale text, do not cite.",
+              "Fullorðinsgjald í jarðböðin (16 ára og eldri) er 7.490 ISK samkvæmt verðlista. Aldurstakmark er 2 ár. Aðgangur að brauðferðinni er seldur sérstaklega.",
+              "Á aðfangadag 2026 lokar húsið kl. 16:00 og gestir fara úr vatninu kl. 15:30. Á gamlársdag lokar húsið kl. 18:00 og gestir fara úr vatninu kl. 17:30."
             ],
             "links": [
               {
@@ -7954,6 +8112,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/laugarvatn-fontana"
+              },
+              {
+                "title": "Opnunartímar og verð",
+                "url": "https://fontana.is/hours-and-prices"
               }
             ]
           },
@@ -9596,8 +9758,8 @@
               "checkedAt": "2026-12-10T22:30:00.000Z"
             },
             "visit": {
-              "url": "https://reykjabod.is/about",
-              "checkedAt": "2026-12-10T22:30:00.000Z"
+              "url": "https://reykjabod.is/bathhouse",
+              "checkedAt": "2026-12-11T09:33:04.737Z"
             },
             "poolMeasurements": {
               "url": "https://reykjabod.is/about",
@@ -9612,7 +9774,9 @@
               "Bathhouse (Signature pass, 18+ only): snow room, steam bath, herbal pool, experience showers, dry sauna, relaxation areas, massages/treatments.",
               "Réttir restaurant on site; kitchen 11:30-20:30.",
               "Lagoon 10+, bathhouse 18+. Timed entry, pre-booking highly recommended. Exit the water 30 minutes before closing.",
-              "Opened 2026 (operator travel-agents page: August 2026)."
+              "Opened 2026 (operator travel-agents page: August 2026).",
+              "Guests under 18 must enter with a parent or legal guardian. One adult may accompany up to two children. Minimum age is 10 for the hot springs and 18 for the signature bathhouse.",
+              "For the 2026 holiday edition, the operator lists 10:00–16:00 on Christmas Eve and 10:00–18:00 on New Year’s Eve. Water-out is 30 minutes before those closing times."
             ],
             "links": [
               {
@@ -9622,6 +9786,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://reykjabod.is/faq"
+              },
+              {
+                "title": "Bathhouse, opening and family rules",
+                "url": "https://reykjabod.is/bathhouse"
               }
             ]
           },
@@ -10527,8 +10695,8 @@
           "spaSource": "https://secretlagoon.is/",
           "hours": [
             {
-              "label": "Almennur opnunartími",
-              "kind": "entry",
+              "label": "Opnunartími lóns",
+              "kind": "swim",
               "week": [
                 [
                   {
@@ -10573,17 +10741,61 @@
                   }
                 ]
               ],
-              "validFrom": "2026-12-07",
-              "validTo": "2026-12-22",
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
               "source": {
                 "url": "https://secretlagoon.is/",
-                "checkedAt": "2026-12-07T16:58:48.450Z"
+                "checkedAt": "2026-12-11T09:33:04.737Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            },
+            {
+              "label": "Aðgangur háður framboði",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://secretlagoon.is/",
+                "checkedAt": "2026-12-11T09:33:04.737Z"
               },
               "notes": []
             }
           ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 1080
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 1080
+                }
+              ]
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -10648,7 +10860,7 @@
           "sources": {
             "hours": {
               "url": "https://secretlagoon.is/",
-              "checkedAt": "2026-12-07T16:58:48.450Z"
+              "checkedAt": "2026-12-11T09:33:04.737Z"
             },
             "facts": {
               "url": "https://secretlagoon.is/",
@@ -10659,8 +10871,8 @@
               "checkedAt": "2026-12-10T22:30:00.000Z"
             },
             "visit": {
-              "url": "https://secretlagoon.is/",
-              "checkedAt": "2026-12-10T22:30:00.000Z"
+              "url": "https://secretlagoon.is/contact-us/",
+              "checkedAt": "2026-12-11T09:33:04.737Z"
             }
           },
           "visit": {
@@ -10668,7 +10880,9 @@
               "Oldest pool in Iceland (1891). Main pool 38-40 °C, plus a warm paddling pool and a cold pool. No sauna evidenced on the operator pages.",
               "Bistro offers snacks and drinks; no warm meals.",
               "Pre-booking highly recommended; no spot guaranteed without booking. Timed date+time tickets. No fixed stay limit for individuals.",
-              "Winter 1 Oct-31 May daily 10:00-19:00; summer 1 Jun-30 Sep daily 10:00-20:00; 24 and 31 Dec 10:00-18:00."
+              "Winter 1 Oct-31 May daily 10:00-19:00; summer 1 Jun-30 Sep daily 10:00-20:00; 24 and 31 Dec 10:00-18:00.",
+              "Fullorðinsgjald frá 15 ára aldri er 4.500 ISK samkvæmt verðlista á forsíðu. Aðgangur innifelur sturtu, skáp og bað í lóninu. Handklæði, sundföt og veitingar eru greidd sérstaklega.",
+              "Samkvæmt öryggisreglum þurfa gestir 16 ára og yngri fylgd fullorðins. Einn fullorðinn má fylgja allt að þremur börnum."
             ],
             "links": [
               {
@@ -10678,6 +10892,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/secret-lagoon"
+              },
+              {
+                "title": "Reglur og innifalið",
+                "url": "https://secretlagoon.is/contact-us/"
               }
             ]
           },
@@ -11503,7 +11721,7 @@
             },
             "visit": {
               "url": "https://www.forestlagoon.is/",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "checkedAt": "2026-12-11T09:33:04.737Z"
             }
           },
           "visit": {
@@ -11513,7 +11731,9 @@
               "Finnsk þurr sauna ~80°C, ~20% raki, sundföt skylda, útsýni yfir Eyjafjörð.",
               "Skógur Bistro með léttum réttum, arni og verönd.",
               "Tímabókaðir miðar á netinu; göngugestir eftir framboði; börn síðasta innritun 18:30.",
-              "Opið daglega 10:00-24:00, úr vatni 23:30; handklæðaleiga 1.400 kr."
+              "Opið daglega 10:00-24:00, úr vatni 23:30; handklæðaleiga 1.400 kr.",
+              "Warm single admission is 7,490 ISK. Towel rental is 1,400 ISK. Calm and Delight are separate packages.",
+              "Visit Akureyri lists reduced opening on 24 December and different hours on 31 December and 1 January. Check the operator’s booking calendar for the intended date."
             ],
             "links": [
               {
@@ -11523,6 +11743,14 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/skogarbod"
+              },
+              {
+                "title": "Shuttle timetable and holiday exceptions",
+                "url": "https://www.forestlagoon.is/forestlagoon-bus"
+              },
+              {
+                "title": "Regional holiday hours guide",
+                "url": "https://www.visitakureyri.is/static/files/2012-VISIT/pdf/activities-and-opening-hours-christmas-new-year-2026-upda.pdf#page=2"
               }
             ]
           },
@@ -11606,10 +11834,10 @@
               }
             },
             "accessible": {
-              "available": null,
+              "available": true,
               "source": {
-                "url": "https://www.skylagoon.com/visit/opening-hours/",
-                "checkedAt": "2026-12-10T21:30:00.000Z"
+                "url": "https://www.skylagoon.com/accessibility/",
+                "checkedAt": "2026-12-11T09:33:04.737Z"
               }
             },
             "cafe": {
@@ -11632,8 +11860,8 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.skylagoon.com/visit/opening-hours/",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.skylagoon.com/accessibility/",
+              "checkedAt": "2026-12-11T09:33:04.737Z"
             },
             "poolMeasurements": {
               "url": "https://www.skylagoon.com/experience/skjol-ritual/",
@@ -11645,7 +11873,11 @@
               "Spa facilities available.",
               "Skjól 7-step ritual included with every pass: lagoon, cold plunge, sauna (classic and phone-free, 80-90 °C), cold mist, body scrub, steam, crowberry elixir. Ritual and Gelmir Bar close 1 hour before the lagoon; Keimur Café closes 30 min earlier; Smakk Bar opens 12:00.",
               "Guests leave the lagoon 30 min before closing. Timed booking strongly recommended; walk-ins only if space. Ages 12+ only.",
-              "Gelmir Bar (lagoon bar), Keimur Café and Smakk Bar on site."
+              "Gelmir Bar (lagoon bar), Keimur Café and Smakk Bar on site.",
+              "Lifts serve the main lagoon, the cold plunge and the turfhouse. An accessible private changing suite and an on-site wheelchair are available.",
+              "Saman starts at 14,990 ISK and includes the lagoon, cold plunge, Skjól ritual and a towel. Sér adds private changing and shower facilities.",
+              "Guests aged 12–14 need a guardian aged 18 or older. Bring proof of the young visitor's age.",
+              "Published hours for 24, 25, 26 and 31 December 2026 and 1 January 2027: 09:00–18:00, 09:00–20:00, 11:00–22:00, 09:00–20:00 and 09:00–22:00 respectively. Leave the water 30 minutes before each closing time."
             ],
             "links": [
               {
@@ -11655,6 +11887,22 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/sky-lagoon"
+              },
+              {
+                "title": "Wheelchair access and Accessibility Suite",
+                "url": "https://www.skylagoon.com/accessibility/"
+              },
+              {
+                "title": "Operator accessibility guide with photos",
+                "url": "https://www.skylagoon.com/getmedia/c3d03421-f9cc-4a2c-969f-0a1a4432e33c/Sky-Lagoon-Accessibility.pdf"
+              },
+              {
+                "title": "Published holiday hours",
+                "url": "https://www.skylagoon.com/visit/opening-hours/"
+              },
+              {
+                "title": "Saman and Sér pricing",
+                "url": "https://www.skylagoon.com/is/leidir-til-ad-njota/"
               }
             ]
           },
