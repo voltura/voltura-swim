@@ -5,6 +5,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { isCatalogue } from "../src/catalogue-schema.mjs";
 import test from "node:test";
+import { load } from "cheerio";
 
 if (process.env.SWIM_CARD_TEST_MARKET) globalThis.location = { pathname: "/"+process.env.SWIM_CARD_TEST_MARKET+"/" };
 
@@ -94,7 +95,11 @@ function assertPublishedSpa(f, now = spaTime) {
       assert.ok(!card.includes("status-clock"));
     }
     const details = facilityDetail(f, [f], "hours", ctx, undefined, false, plan, undefined, "/");
-    assert.ok(details.includes(label));
+    const $ = load(details);
+    assert.equal($(".detail-action .badge").text(), label);
+    assert.equal($("section.panel > .panel-title .badge").length, 0);
+    assert.equal($("section.panel .hours-group .hours-grid .interval").length, 7);
+    for (const link of section.booking) assert.ok($("section.panel .links a").toArray().some(a => $(a).attr("href") === link.url));
     assert.ok(!details.includes("status-clock"));
     assert.ok(!details.includes(ctx.t("plannedEntry")));
   }
@@ -148,6 +153,35 @@ test("directory card uses the market calendar date without changing access wordi
     area.hours.push({ ...area.hours[0], label:"Quiet swim", week:weekOf([{start:660,end:720}]) });
     assert.match(display(two,now).html, /See programme details/u);
   }
+});
+
+test("details retain distinct Indoor/Outdoor statuses, booking links and weekly schedules", () => {
+  const venue = publishedSpaVenue(), [indoor] = venue.sections;
+  indoor.sources.hours = { ...indoor.sources.hours, referenceDate: "2026-12-10" };
+  const ctx = viewContext("en", spaTime);
+  const render = (tab = "hours", id) => load(facilityDetail(venue, [venue], tab, ctx, id, false, undefined, undefined, "/"));
+  let $ = render();
+  assert.equal($(".detail-action .badge").text(), "Spa 06:30–22:00 · Booking required");
+  assert.equal($("section.panel > .panel-title .badge").length, 0);
+  assert.match($("section.panel .hours-source").text(), /Checked Dec 10, 2026/u);
+  assert.equal($("section.panel .hours-group .hours-grid .interval").length, 7);
+  assert.equal($("section.panel .links a").attr("href"), indoor.booking[0].url);
+  const regular = gatedVenue({
+    swimGroups: [swimGroup("Public Swim", [{ start: 540, end: 780 }])],
+    entry: entryGroup([{ start: 540, end: 750 }]),
+  });
+  const outdoor = { ...regular.sections[0], id: "outdoor", name: "Outdoor", environment: "outdoor" };
+  venue.sections.push(outdoor);
+  for (const id of [undefined, indoor.id, outdoor.id]) {
+    $ = render("hours", id);
+    const panels = Object.fromEntries($("section.panel > .panel-title").toArray()
+      .map(node => [$(node).find("h2").text(), $(node).find(".badge").text()]));
+    assert.match(panels.Indoor, /06:30–22:00 · Booking required/u);
+    assert.ok(panels.Outdoor);
+    assert.notEqual(panels.Outdoor, panels.Indoor);
+  }
+  $ = render("pools");
+  assert.equal($("section.panel > .panel-title .badge").length, 1);
 });
 
 test("fresh general spa hours are visible in Swedish and English without announcing timed access", () => {
