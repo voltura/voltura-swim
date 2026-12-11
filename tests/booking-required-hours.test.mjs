@@ -2,8 +2,11 @@ import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
 import { readFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { isCatalogue } from "../src/catalogue-schema.mjs";
 import test from "node:test";
+
+if (process.env.SWIM_CARD_TEST_MARKET) globalThis.location = { pathname: "/"+process.env.SWIM_CARD_TEST_MARKET+"/" };
 
 registerHooks({
   resolve(specifier, context, next) {
@@ -79,14 +82,14 @@ function assertPublishedSpa(f, now = spaTime) {
   assert.deepEqual(result.status, status);
   assert.deepEqual(directory({ open: true }), []);
   assert.deepEqual(directory({ plan }), []);
-  for (const [locale, label, cardLabel] of [["sv", "Spa 06:30–22:00 · Bokning krävs", "06:30–22:00 · Kontrollerad 11 dec."],
-    ["en", "Spa 06:30–22:00 · Booking required", "06:30–22:00 · Checked Dec 11"]]) {
+  for (const [locale, label, cardLabel] of [["sv", "Spa 06:30–22:00 · Bokning krävs", "06:30–22:00"],
+    ["en", "Spa 06:30–22:00 · Booking required", "06:30–22:00"]]) {
     const ctx = viewContext(locale, now);
     assert.deepEqual(mapAvailabilitySummary(result, section, ctx), { kind:"unconfirmed",label,hours:"" });
     for (const compact of [false, true]) {
       const card = facilityCard(result, ctx, new Map(), new Set(),
         { compact, expanded: false, favorite: false, reorderable: false, index: 0, failedThumbnails: new Map() });
-      assert.ok(card.includes(cardLabel), locale);
+      assert.match(card, new RegExp(cardLabel + "</span>", "u"), locale);
       assert.doesNotMatch(card, /(?:Published hours|Publicerade öppettider|Check booking|Se bokning)/u);
       assert.ok(!card.includes("status-clock"));
     }
@@ -96,6 +99,56 @@ function assertPublishedSpa(f, now = spaTime) {
     assert.ok(!details.includes(ctx.t("plannedEntry")));
   }
 }
+
+test("directory card uses the market calendar date without changing access wording", () => {
+  const market = process.env.SWIM_CARD_TEST_MARKET;
+  if (!market) {
+    for (const route of ["fi", "is"]) {
+      const env = { ...process.env, SWIM_CARD_TEST_MARKET: route };
+      delete env.NODE_TEST_CONTEXT;
+      const child = execFileSync(process.execPath, ["--test", "--test-name-pattern", "directory card uses the market calendar date",
+        fileURLToPath(import.meta.url)], { env, encoding: "utf8" });
+      assert.match(child, /tests 1\b/u, route);
+    }
+  }
+  // 22:30 UTC is already midnight+ in Finland and is still Dec 10 in Iceland.
+  // Stockholm's midnight is 23:00 UTC. The check is recent in all three zones.
+  const now = new Date(market ? "2026-12-10T22:30:00Z" : "2026-12-10T23:15:00Z");
+  const checkedAt = new Date(market ? "2026-12-10T21:59:00Z" : "2026-12-10T22:59:00Z");
+  const cardOptions = { compact: true, expanded: false, favorite: false, reorderable: false, index: 0, failedThumbnails: new Map() };
+  const display = (facility, at, locale = "en") => {
+    const ctx = viewContext(locale, at);
+    const [result] = findFacilities([facility], initialFilters(), "name", undefined, at, true);
+    return { html: facilityCard(result, ctx, new Map(), new Set(), cardOptions), result, ctx };
+  };
+  const setStamp = (facility, at) => {
+    const [area] = facility.sections, source = stamp(at);
+    area.sources.hours = source;
+    for (const group of area.hours) group.source = source;
+    return facility;
+  };
+  const get = at => setStamp(publishedSpaVenue(), at);
+  const recent = display(get(checkedAt), now);
+  const localPrevious = market !== "is";
+  assert.match(recent.html, localPrevious ? /06:30–22:00 · Checked Dec 10<\/span>/u : /06:30–22:00<\/span>/u);
+  const same = display(get(now), now);
+  assert.match(same.html, /06:30–22:00<\/span>/u);
+  assert.doesNotMatch(same.html, /status-clock|Opens in/u);
+  assert.equal(mapAvailabilitySummary(same.result, same.result.facility.sections[0], same.ctx).label,
+    "Spa 06:30–22:00 · Booking required");
+  const older = display(get(new Date("2026-12-08T11:00:00Z")), now);
+  assert.match(older.html, /06:30–22:00 · Checked Dec 8<\/span>/u);
+  if (!market) {
+    assert.match(display(get(checkedAt), now, "sv").html, /06:30–22:00 · Kontrollerad 10 dec\.<\/span>/u);
+    const verifiedBooking = display(bookingVenue(now), now);
+    assert.equal(verifiedBooking.result.status.kind, "booking");
+    assert.match(verifiedBooking.html, /Booking required/u);
+    assert.doesNotMatch(verifiedBooking.html, /status-clock|· Checked/u);
+    const two = get(now), [area] = two.sections;
+    area.hours.push({ ...area.hours[0], label:"Quiet swim", week:weekOf([{start:660,end:720}]) });
+    assert.match(display(two,now).html, /See programme details/u);
+  }
+});
 
 test("fresh general spa hours are visible in Swedish and English without announcing timed access", () => {
   assertPublishedSpa(publishedSpaVenue());
@@ -345,7 +398,7 @@ test("previously checked hours keep their dates without claiming current opening
   const [result] = findFacilities([f], initialFilters(), "name", undefined, fixNow, true);
   const card = facilityCard(result, ctx, new Map(), new Set(),
     { compact: false, expanded: false, favorite: false, reorderable: false, index: 0, failedThumbnails: new Map() });
-  assert.match(card, /07:00–11:00 · Checked Dec 11/u);
+  assert.match(card, /07:00–11:00<\/span>/u);
   assert.doesNotMatch(card, /Saved hours|Hours may change|Pool 07:00|Open until/u);
   assert.equal(initial.hours,"");
   s.hours[0].source=stamp(fixFresh);
@@ -387,13 +440,17 @@ test("case 1 (round 2): an unverified arrival gate renders different wording fro
   const [result] = findFacilities([venue], initialFilters(), "name", undefined, fixNow, true);
   const card = facilityCard(result, viewContext("en", fixNow), new Map(), new Set(),
     { compact: true, expanded: false, favorite: false, reorderable: false, index: 0, failedThumbnails: new Map() });
-  assert.ok(card.includes("10:00–18:00 · Checked Dec 11"));
+  assert.match(card, /10:00–18:00<\/span>/u);
   assert.ok(!card.includes("Opens in"));
   assert.ok(!card.includes("Opens at 10:00"));
   // Control: the same venue with a verified gate renders the ordinary opening.
   const verified = gatedVenue({ swimGroups: [swimGroup("Pool", [{ start: 600, end: 1080 }])],
     entry: entryGroup([{ start: 600, end: 1080 }]) });
   assert.equal(statusText(availability(verified, fixNow, true), viewContext("en", fixNow)), "Opens at 10:00");
+  const [verifiedResult] = findFacilities([verified], initialFilters(), "name", undefined, fixNow, true);
+  const countdown = facilityCard(verifiedResult, viewContext("en", fixNow), new Map(), new Set(),
+    { compact: true, expanded: false, favorite: false, reorderable: false, index: 0, failedThumbnails: new Map() });
+  assert.match(countdown, /title="Opens at 10:00".*Opens in 1 hr/u);
 });
 
 test("case 2 (round 2): the open branch keeps the full water timetable with its separate gate", () => {
