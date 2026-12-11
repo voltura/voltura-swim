@@ -21674,6 +21674,22 @@
               "caption": "Utomhuspool",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.sudurnesjabaer.is/is/stjornsysla/fjarmal/gjaldskra",
+              "title": "Gjaldskrá sundlauga Suðurnesjabæjar",
+              "checkedAt": "2026-12-11T13:39:43.701Z",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.250 ISK",
+                "0–18 ára frítt",
+                "Ellilífeyrisþegar og öryrkjar frítt"
+              ],
+              "terms": [
+                "Kortagjald á aðeins við útgefin aðgangskort. Valfrjáls handklæða- eða sundfataleiga 750 ISK hvort."
+              ]
+            }
           ]
         }
       ]
@@ -21782,6 +21798,22 @@
               "publisher": "Visit North Iceland",
               "caption": "Bubbelbad",
               "cover": false
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.skagafjordur.is/is/stjornsysla/gjaldskrar",
+              "title": "Gjaldskrá sundlauga Skagafjarðar 2026",
+              "checkedAt": "2026-12-11T13:39:43.701Z",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.400 ISK",
+                "Barnagjald 425 ISK",
+                "Eldri borgarar og öryrkjar 425 ISK"
+              ],
+              "terms": [
+                "Fyrir börn búsett utan Skagafjarðar miðar gjaldskrá greiðslur við 1. júní árið sem þau verða 6 ára. Handhafar þjónustukorta Skagafjarðar fá frían aðgang."
+              ]
             }
           ]
         }
@@ -22634,6 +22666,22 @@
               "caption": "Vatnsrennibraut / Water slide (2008)",
               "cover": false
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.stykkisholmur.is/static/files/gjaldskrar/2026/gjaldskra-ithrottahuss-og-sundlaugar.pdf",
+              "title": "Samþykkt gjaldskrá sundlaugar Stykkishólms 2026",
+              "checkedAt": "2026-12-11T13:39:43.701Z",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.750 ISK",
+                "Börn 550 ISK",
+                "Eldri borgarar og öryrkjar 900 ISK"
+              ],
+              "terms": [
+                "Valfrjáls handklæða- eða sundfataleiga 1.000 ISK hvort."
+              ]
+            }
           ]
         }
       ]
@@ -23153,6 +23201,22 @@
               "caption": "Exteriör",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.olfus.is/static/files/Stjornsysla/Gjaldskrar/2026/sundlaug-og-ithrottahus.pdf",
+              "title": "Gjaldskrá Sundlaugar Þorlákshafnar 2026",
+              "checkedAt": "2026-12-11T13:39:43.701Z",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.345 ISK",
+                "10–18 ára 400 ISK",
+                "Eldri borgarar og öryrkjar frítt"
+              ],
+              "terms": [
+                "Börn að 18 ára aldri með lögheimili í Ölfusi fá frítt. Stakur miði í rækt og sund saman kostar 3.110 ISK."
+              ]
+            }
           ]
         }
       ]
@@ -23296,6 +23360,21 @@
               "publisher": "laug.is",
               "caption": "Utomhuspool",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.vestmannaeyjar.is/stjornsysla/fjarmal/gjaldskrar",
+              "title": "Gjaldskrá Sundlaugar Vestmannaeyja",
+              "checkedAt": "2026-12-11T13:39:43.701Z",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.200 ISK",
+                "10–17 ára 300 ISK"
+              ],
+              "terms": [
+                "Barnagjald frá 1. júní árið sem barnið verður 10 ára. Fullorðinsgjald miðast við almanaksárið sem gestur verður 18 ára."
+              ]
             }
           ]
         }
@@ -26046,6 +26125,22 @@
               "caption": "Utomhuspool",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.sudurnesjabaer.is/is/stjornsysla/fjarmal/gjaldskra",
+              "title": "Gjaldskrá sundlauga Suðurnesjabæjar",
+              "checkedAt": "2026-12-11T13:39:43.701Z",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.250 ISK",
+                "0–18 ára frítt",
+                "Ellilífeyrisþegar og öryrkjar frítt"
+              ],
+              "terms": [
+                "Kortagjald á aðeins við útgefin aðgangskort. Valfrjáls handklæða- eða sundfataleiga 750 ISK hvort."
+              ]
+            }
           ]
         }
       ]
@@ -26914,6 +27009,22 @@
               "caption": "Utomhuspool",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.skagafjordur.is/is/stjornsysla/gjaldskrar",
+              "title": "Gjaldskrá sundlauga Skagafjarðar 2026",
+              "checkedAt": "2026-12-11T13:39:43.701Z",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.400 ISK",
+                "Barnagjald 425 ISK",
+                "Eldri borgarar og öryrkjar 425 ISK"
+              ],
+              "terms": [
+                "Fyrir börn búsett utan Skagafjarðar miðar gjaldskrá greiðslur við 1. júní árið sem þau verða 6 ára. Handhafar þjónustukorta Skagafjarðar fá frían aðgang."
+              ]
+            }
           ]
         }
       ]
@@ -27164,6 +27275,21 @@
               "publisher": "strandabyggd.is",
               "caption": "Utomhuspool",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.strandabyggd.is/gjaldskrar",
+              "title": "Gjaldskrá sundlaugar Strandabyggðar",
+              "checkedAt": "2026-12-11T13:39:43.701Z",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.325 ISK",
+                "Börn 495 ISK"
+              ],
+              "terms": [
+                "Stakur miði í þrek og sund saman kostar 2.070 ISK fyrir fullorðna."
+              ]
             }
           ]
         }
@@ -27936,6 +28062,23 @@
               "publisher": "hvolsvollur.is",
               "caption": "Utomhuspool",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.hvolsvollur.is/is/moya/page/gjaldskrar-1",
+              "title": "Gjaldskrá Íþróttamiðstöðvarinnar á Hvolsvelli",
+              "checkedAt": "2026-12-11T13:39:43.701Z",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.500 ISK",
+                "Barnagjald 600 ISK",
+                "Yngri en 12 ára frítt",
+                "Eldri borgarar og öryrkjar 600 ISK"
+              ],
+              "terms": [
+                "Aldursflokkar fullorðinna og barna skarast við 16 ára aldur í birtu gjaldskránni."
+              ]
             }
           ]
         }
@@ -29617,6 +29760,23 @@
               "caption": "Exteriör",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.skagastrond.is/static/files/gjaldskrar/ithrottahus.pdf",
+              "title": "Gjaldskrá sundlaugar Skagastrandar 2026",
+              "checkedAt": "2026-12-11T13:39:43.701Z",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 900 ISK",
+                "Yngri en 16 ára frítt",
+                "67 ára og eldri frítt",
+                "75% öryrkjar frítt"
+              ],
+              "terms": [
+                "Gjaldfrjálst fyrir börn að 18 ára aldri með lögheimili í sveitarfélaginu."
+              ]
+            }
           ]
         }
       ]
@@ -31152,6 +31312,22 @@
               "caption": "Simbassäng",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.langanesbyggd.is/static/files/Gjaldskrar/2026/gjaldskra-vers-2026.pdf",
+              "title": "Gjaldskrá sundlaugar í Veri 2026",
+              "checkedAt": "2026-12-11T13:39:43.701Z",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.200 ISK",
+                "Barnagjald 450 ISK",
+                "5 ára og yngri frítt"
+              ],
+              "terms": [
+                "Gjaldskrá setur 18 ára gesti í báða aldursflokka. Stakur tími í líkamsrækt með sundi og gufu kostar 2.700 ISK."
+              ]
+            }
           ]
         }
       ]
@@ -31264,6 +31440,22 @@
               "publisher": "Skagafjörður",
               "caption": "Vattenrutschbana",
               "cover": false
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.skagafjordur.is/is/stjornsysla/gjaldskrar",
+              "title": "Gjaldskrá sundlauga Skagafjarðar 2026",
+              "checkedAt": "2026-12-11T13:39:43.701Z",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.400 ISK",
+                "Barnagjald 425 ISK",
+                "Eldri borgarar og öryrkjar 425 ISK"
+              ],
+              "terms": [
+                "Fyrir börn búsett utan Skagafjarðar miðar gjaldskrá greiðslur við 1. júní árið sem þau verða 6 ára. Handhafar þjónustukorta Skagafjarðar fá frían aðgang."
+              ]
             }
           ]
         }
