@@ -1294,10 +1294,10 @@ const finnishPages = {
 };
 const finnishNow = new Date("2026-12-08T17:00:00Z");
 
-test("Finnish wiring registry covers exactly the 67 validated venues", async () => {
+test("Finnish wiring registry covers exactly the 70 validated venues", async () => {
   const snapshot = await pilot("fi");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  assert.equal(finnishPools.length, 68);
+  assert.equal(finnishPools.length, 70);
   assert.equal(new Set(finnishPools.map(entry => entry.id)).size, finnishPools.length);
   for (const entry of finnishPools) {
     assert.ok(ids.has(entry.id), entry.id);
@@ -1310,7 +1310,8 @@ test("Finnish wiring registry covers exactly the 67 validated venues", async () 
   assert.deepEqual(finnishPools.filter(entry => entry.extraUrl).map(entry => entry.id).sort(), [
     "fi-aanekosken-uimahalli-vesivelho", "fi-hameenlinnan-uimahalli", "fi-inkeroisten-uimahalli",
     "fi-kuusankosken-uimahalli", "fi-lammin-uimahalli", "fi-lappeenrannan-uimahalli",
-    "fi-lauritsalan-uimahalli", "fi-levi-hotel-spa",
+    "fi-lauritsalan-uimahalli",
+    "fi-leivonmaen-uimahalli", "fi-levi-hotel-spa",
     "fi-porvoon-uimahalli", "fi-seinajoen-uimahalli", "fi-suolahden-uimahalli", "fi-uimahalli-vesihiisi", "fi-valkealatalon-uimahalli",
   ]);
 });
