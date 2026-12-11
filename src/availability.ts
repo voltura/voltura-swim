@@ -117,7 +117,7 @@ export function hoursInPeriod(hours: Hours, date: string) {
 export function sameHoursProgramme(left: Hours, right: Hours) {
   return Boolean(left.validFrom && left.validTo && right.validFrom && right.validTo
     && left.label === right.label && left.kind === right.kind && left.source.url === right.source.url
-    && left.facilityOnly === right.facilityOnly
+    && left.facilityOnly === right.facilityOnly && left.bookingSlots === right.bookingSlots
     && left.poolKind === right.poolKind && left.poolLength === right.poolLength && left.poolName === right.poolName);
 }
 
@@ -277,6 +277,8 @@ type Availability = {
   start?: number;
   date?: string;
   today: Interval[];
+  bookingSlots?: Interval[];
+  bookingWindows?: Interval[];
 };
 
 function merge(intervals: PublicWindow[]) {
@@ -339,8 +341,18 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
   // the window, never as the session end. Only generally bookable
   // intervals count: eligibility-restricted sessions (rehab, members-only)
   // are never the next bookable window for the general public.
+  type TimedBooking = PublicWindow & { separate?: true };
+  const combineBookings = (windows: TimedBooking[]): TimedBooking[] => {
+    const separate = windows.filter(window => window.separate);
+    const combined: TimedBooking[] = [...merge(windows.filter(window => !window.separate)),
+      ...new Map(separate.map(window => [`${window.start}:${window.end}`, window])).values()];
+    combined.sort((a, b) => a.start - b.start || a.end - b.end);
+    // Exact rows win over a duplicate generic row without hiding any
+    // other verified booking window on the same day.
+    return [...new Map(combined.map(window => [`${window.start}:${window.end}`, window])).values()];
+  };
   const bookable = (day: string, included: Section[], checkedAt?: Date, independentlyDated = false) =>
-    merge(included.flatMap(section => !section.reservationOnly ? [] : section.hours
+    combineBookings(included.flatMap(section => !section.reservationOnly ? [] : section.hours
     .filter(group => group.kind === "swim" && includeHours(section, group) && fresh(group.source, checkedAt ?? now)
       && (!independentlyDated || group.validFrom !== undefined && group.validFrom > date && hoursInPeriod(group, day)))
     .flatMap(group => timetableHoursFor(section, group, day).filter(generallyBookable)
@@ -348,7 +360,8 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
         const gateEnd = Math.min(...section.hours.filter(entry => entry.kind === "entry")
           .flatMap(entry => hoursFor(section, entry, day) ?? [])
           .filter(gate => gate.start < interval.end && gate.end > interval.start).map(gate => gate.end));
-        return gateEnd !== Infinity && gateEnd < interval.end ? { ...interval, gateEnd } : interval;
+        return { ...interval, ...(group.bookingSlots && { separate: true as const }),
+          ...(gateEnd !== Infinity && gateEnd < interval.end && { gateEnd }) };
       }))));
   const entryUnknown = (section: Section, day: string, checkedAt?: Date) => section.hours
     .some(group => {
@@ -388,10 +401,17 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
   // bookable windows for booking-only sections), not the walk-in
   // intersection: a reception cutoff or an unknown gate must not erase it.
   // It is display evidence and, as before, is not freshness-filtered.
-  const today = merge(sections.flatMap(section => section.hours
+  const today = combineBookings(sections.flatMap(section => section.hours
     .filter(group => group.kind === "swim" && includeHours(section, group))
     .flatMap(group => (hoursFor(section, group, date) ?? [])
-      .filter(interval => section.reservationOnly ? generallyBookable(interval) : !interval.restricted))));
+      .filter(interval => section.reservationOnly ? generallyBookable(interval) : !interval.restricted)
+      .map(interval => group.bookingSlots ? { ...interval, separate: true as const } : interval))));
+  const bookingStatus = (day: string, window: TimedBooking, windows: TimedBooking[]): Availability => {
+    const status: Availability = { kind: "booking", start: window.start, end: window.end, date: day, today: intervals(today) };
+    if (windows.some(value => value.separate)) status.bookingSlots = intervals(windows);
+    else if (windows.length > 1) status.bookingWindows = intervals(windows);
+    return status;
+  };
   if (!online || !sections.length) return { kind: "unconfirmed", today: intervals(today) };
   const verified = at(date, eligible, now);
   const current = verified.find(interval => minute >= interval.start && minute < interval.end);
@@ -442,8 +462,8 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
       const day = addDays(date, offset);
       const next = dated(day, eligible, now)[0];
       if (next) return { kind: "opens", start: next.start, date: day, today: intervals(today) };
-      const booked = bookable(day, eligible, now, true)[0];
-      if (booked) return { kind: "booking", start: booked.start, end: booked.end, date: day, today: intervals(today) };
+      const windows = bookable(day, eligible, now, true);
+      if (windows.length) return bookingStatus(day, windows[0], windows);
     }
     return { kind: "unconfirmed", today: intervals(today) };
   }
@@ -468,8 +488,9 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
   // Web-only kind: the native iOS availability never returns "booking".
   for (let offset = 0; offset <= 7; offset++) {
     const day = addDays(date, offset);
-    const window = bookable(day, eligible, now).find(interval => offset > 0 || interval.end > minute);
-    if (window) return { kind: "booking", start: window.start, end: window.end, date: day, today: intervals(today) };
+    const windows = bookable(day, eligible, now);
+    const window = windows.find(interval => offset > 0 || interval.end > minute);
+    if (window) return bookingStatus(day, window, windows);
   }
   // A legacy booking-only timetable without positive public access proof
   // is unknown, not a confirmed closure. It must not hide another programme's
