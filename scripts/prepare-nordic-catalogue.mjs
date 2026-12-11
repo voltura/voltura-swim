@@ -188,6 +188,16 @@ function addReviewedVenues(candidate, seed) {
   return true;
 }
 
+// A missing basin inventory may be filled from the reviewed record only when
+// the rest of the exact destination still matches. Never replace a different
+// non-empty basin inventory or apply another venue's reviewed overlay.
+function matchesReviewedIcelandDestination(adapter, facility, section, reviewedFacility, reviewed) {
+  if (!adapter?.destination) return true;
+  if (adapter.destination(facility,section)) return !reviewed || adapter.destination(reviewedFacility,reviewed);
+  return Boolean(!section.pools?.length && reviewed?.pools?.length &&
+    adapter.destination(reviewedFacility,reviewed) && adapter.destination(facility,{...section,pools:reviewed.pools}));
+}
+
 function applyReviewedSections(candidate, seed, checkedAt, report = console.warn) {
   const validReview = (source, previous) => newerSource(source, previous) &&
     (candidate.market !== "is" || Date.parse(source.checkedAt) <= Date.parse(checkedAt));
@@ -208,11 +218,9 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
     }
     const icelandAdapter = candidate.market === "is" && reviewed
       ? icelandPools.find(entry=>entry.id===facility.id) : undefined;
-    const icelandDestination = icelandAdapter?.destination;
-    const isIcelandHoursDestination = !icelandDestination || (icelandDestination(facility,section) &&
-      icelandDestination(reviewedEntry.facility,reviewed));
-    if (!isIcelandHoursDestination) {
-      report(facility.id + ": reviewed Icelandic source no longer matches destination; retaining last-good hours");
+    if (!matchesReviewedIcelandDestination(icelandAdapter,facility,section,reviewedEntry?.facility,reviewed)) {
+      report(facility.id + ": reviewed Icelandic source no longer matches destination; retaining last-good");
+      continue;
     }
     if (isKouvolaVisitorReview(reviewed) && (!isKouvolaVisitorDestination(candidate.market, facility, section) ||
       !(Date.parse(reviewed.sources.visit.checkedAt) <= Date.parse(checkedAt)))) continue;
@@ -261,7 +269,7 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
     }
     const grundarfjordur = candidate.market === "is" && facility.id === "is-sundlaug-grundarfjardar" && section.id === facility.id;
     const keepReviewedClosures = candidate.market === "is" || isDanish42(candidate.market, facility, section);
-    if (!grundarfjordur && isIcelandHoursDestination && reviewed?.hours?.length && validReview(reviewed.sources?.hours, section.sources?.hours)) {
+    if (!grundarfjordur && reviewed?.hours?.length && validReview(reviewed.sources?.hours, section.sources?.hours)) {
       if (keepReviewedClosures && !retainsNamedVerifiedClosures(section, reviewed.hours)) {
         report(facility.id + ": named verified closure would lose its programme; keeping last-good hours");
       } else if (candidate.market === "is" && facility.id === "is-bylta" && section.id === facility.id) {
@@ -1119,9 +1127,17 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   if (applyGladsaxeVisitorFacts(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (applyFunenVisitorFacts(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (applyMariagerfjordVisitorFacts(candidate, checkedAt)) candidate.generatedAt = checkedAt;
-  const photoSeed = candidate.market === "dk" && reviewedSeed
+  const photoSeed = (candidate.market === "dk" || candidate.market === "is") && reviewedSeed
     ? new Map(reviewedSeed.facilities.map(facility => [facility.id, facility])) : undefined;
   if (applyReviewedPhotos(candidate.facilities, undefined, (facility,section) => {
+    if (candidate.market === "is") {
+      const adapter = icelandPools.find(entry=>entry.id===facility.id);
+      if (adapter?.destination) {
+        const reviewed = photoSeed?.get(facility.id);
+        return matchesReviewedIcelandDestination(adapter,facility,section,reviewed,
+          reviewed?.sections.find(s=>s.id===section.id)) ? "append-only" : "skip";
+      }
+    }
     if (!isDanish42(candidate.market,facility,section)) return "normal";
     const reviewed = photoSeed?.get(facility.id);
     return exactReviewedDanish42Destination(reviewed,reviewed?.sections.find(s => s.id === section.id),facility,section)

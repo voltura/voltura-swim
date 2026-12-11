@@ -22719,6 +22719,46 @@
               },
               "notes": [],
               "facilityOnly": true
+            },
+            {
+              "label": "Aðgangur óstaðfestur",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-08",
+              "validTo": "2027-05-30",
+              "source": {
+                "url": "https://www.skagafjordur.is/moya/page/opnunartimar",
+                "checkedAt": "2026-12-11T14:36:35.769Z"
+              },
+              "notes": []
+            },
+            {
+              "label": "Aðgangur óstaðfestur",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2027-06-01",
+              "validTo": "2027-08-23",
+              "source": {
+                "url": "https://www.skagafjordur.is/moya/page/opnunartimar",
+                "checkedAt": "2026-12-11T14:36:35.769Z"
+              },
+              "notes": []
             }
           ],
           "holidays": [],
@@ -28527,6 +28567,46 @@
                 "checkedAt": "2026-12-11T13:50:14.239Z"
               },
               "notes": []
+            },
+            {
+              "label": "Aðgangur óstaðfestur",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-08",
+              "validTo": "2027-05-30",
+              "source": {
+                "url": "https://www.skagafjordur.is/moya/page/opnunartimar",
+                "checkedAt": "2026-12-11T14:36:35.769Z"
+              },
+              "notes": []
+            },
+            {
+              "label": "Aðgangur óstaðfestur",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2027-06-01",
+              "validTo": "2027-08-23",
+              "source": {
+                "url": "https://www.skagafjordur.is/moya/page/opnunartimar",
+                "checkedAt": "2026-12-11T14:36:35.769Z"
+              },
+              "notes": []
             }
           ],
           "holidays": [],
@@ -33450,6 +33530,46 @@
               "source": {
                 "url": "https://www.skagafjordur.is/moya/page/opnunartimar",
                 "checkedAt": "2026-12-11T13:50:14.239Z"
+              },
+              "notes": []
+            },
+            {
+              "label": "Aðgangur óstaðfestur",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-08",
+              "validTo": "2027-05-30",
+              "source": {
+                "url": "https://www.skagafjordur.is/moya/page/opnunartimar",
+                "checkedAt": "2026-12-11T14:36:35.769Z"
+              },
+              "notes": []
+            },
+            {
+              "label": "Aðgangur óstaðfestur",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2027-06-01",
+              "validTo": "2027-08-23",
+              "source": {
+                "url": "https://www.skagafjordur.is/moya/page/opnunartimar",
+                "checkedAt": "2026-12-11T14:36:35.769Z"
               },
               "notes": []
             }
