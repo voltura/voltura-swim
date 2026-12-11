@@ -872,7 +872,16 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         const danish42 = danish42WiredIds.has(facility.id);
         const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
           if (danish.collect) return danish.collect({ fetchImpl, source, section, facility });
-          const html = await (danish.shareEvidence ? danishSharedPage(url) : fetchNordicSource(url, { fetchImpl }));
+          const request = danish42 ? async (destination, options) => {
+            const response = await fetchImpl(destination, options);
+            if (response.headers.get("refresh") !== null) {
+              await response.body?.cancel();
+              throw new Error("Official pool page requested a refresh; retain last-good");
+            }
+            return response;
+          } : fetchImpl;
+          const html = await (danish.shareEvidence && !danish42 ? danishSharedPage(url)
+            : fetchNordicSource(url, { fetchImpl: request }));
           if (danish42) assertPageVenueIdentity(html, facility, url);
           const extra = danish.extra ? await danish.extra({ fetchImpl, source, html, section, facility, sharedPage: danishSharedPage }) : undefined;
           return danish.parse(html, source, facility.id, extra);
