@@ -11630,7 +11630,18 @@
         "pattern": "^Har du registrerat dig före införandet av vårt nya bokningssystem under hösten 2026 behöver du registrera dig på nytt\\.$",
         "text": "Registrera dig på nytt om ditt medlemskap registrerades före bytet av bokningssystem hösten 2026."
       }]
-    }],
+    }, {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Rosengardsbadet/Rosengardsbadet-inomhus.html",
+      "title": "Rosengårdsbadet inomhus",
+      "selector": "main p",
+      "requiredText": "^Rosengårdsbadets inomhusdel består av en 25-metersbassäng med 6 banor\\.",
+      "rules": [
+        {
+          "pattern": "^Rosengårds inomhusbad är öppet för föreningsverksamhet och simskola\\.",
+          "text": "Inomhusbassängen på 25 m används för föreningsverksamhet och simskola. Det allmänna badet är utomhus."
+        }
+      ]
+    } ],
     "reviewedLapPoolLaneCounts": {
       "50 m": {
         "lanes": 10,
@@ -15912,6 +15923,19 @@
   },
   {
     "id": "vanningen",
+    "visitPages": [
+      {
+        "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen/bassanger-bubbelpool-och-bastu",
+        "title": "Vellinge kommun: Minivattenlandet",
+        "selector": "main p",
+        "rules": [
+          {
+            "pattern": "^Minivattenlandet är stängt tills\\s*vidare\\.$",
+            "text": "Minivattenlandet är stängt tills vidare. Se de separata tiderna för 25-metersbassängen och undervisningsbassängen."
+          }
+        ]
+      }
+    ],
     "poolTemperatures": {
       "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen/bassanger-bubbelpool-och-bastu",
       "prefixes": {
@@ -19610,6 +19634,32 @@
   },
   {
     "id": "hoganas-sportcenter",
+    "visitPages": [
+      {
+        "url": "https://www.hoganas.se/besok--upplev/hoganas-sportcenter/vanliga-fragor-och-allman-information.html",
+        "title": "Höganäs kommun: bassänger",
+        "selector": "main ul:has(> li:contains('hopptornsbassängen')):has(> li:contains('gamlabassängen')):has(> li:contains('Barnbassängen')):has(> li:contains('Multibassängen')) > li",
+        "rules": [
+          {
+            "pattern": "^Barnbassängen, 12,5 meter lång",
+            "text": "Kommunens bassängöversikt beskriver bland annat Hopptornsbassängen, Gamlabassängen, Barnbassängen och Multibassängen. Se det tillfälliga schemat för vilka som är i drift."
+          }
+        ]
+      },
+      {
+        "url": "https://www.hoganas.se/besok--upplev/hoganas-sportcenter/renovering-av-simhallen.html",
+        "title": "Renovering av simhallen",
+        "selector": "main p, main li",
+        "validTo": "2027-06-30",
+        "requiredText": "^Under byggtiden är delar av anläggningen avstängda, men övriga delar av sportcentret håller öppet\\.$",
+        "rules": [
+          {
+            "pattern": "^Juni 2027 \\(planerat\\): Simhall och omklädningsrum öppnar igen\\.$",
+            "text": "Kommunen planerar att öppna den renoverade delen av simhallen i juni 2027. Datumet är inte bekräftat."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.hoganas.se/besok--upplev/hoganas-sportcenter/renovering-av-simhallen.html",
