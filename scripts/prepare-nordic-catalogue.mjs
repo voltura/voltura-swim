@@ -36,7 +36,7 @@ import { isBrowserFallbackError, norwegianBrowserSource } from "./norwegian-brow
 import { fetchIcelandOfficialClosure, icelandOfficialClosures } from "./iceland-official-closure-status.mjs";
 import { fetchLaugardalslaugAmenityNotice, laugardalslaugId, replaceLaugardalslaugAmenityNotice } from "./reykjavik-amenity-notice.mjs";
 import { icelandPools } from "./iceland-pool-hours-registry.mjs";
-import { danish42WiredIds, danishPools } from "./danish-pool-hours-registry.mjs";
+import { danishPools } from "./danish-pool-hours-registry.mjs";
 import { adapterVenueIdentityMatches, assertPageVenueIdentity, danish42CohortIds,
   exactReviewedDanish42Destination } from "./danish-42-identity.mjs";
 import { finnishPools } from "./finnish-pool-hours-registry.mjs";
@@ -885,7 +885,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         // adapters fetch pages the collector never sees, so for the
         // cohort they must return identity evidence instead (see
         // scripts/danish-42-identity.mjs for the contract).
-        const danish42 = danish42WiredIds.has(facility.id);
+        const danish42 = isDanish42(candidate.market, facility, section);
         const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
           if (danish.collect) return danish.collect({ fetchImpl, source, section, facility });
           const request = danish42 ? async (destination, options) => {
