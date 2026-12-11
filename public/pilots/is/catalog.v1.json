@@ -4864,7 +4864,7 @@
             },
             "visit": {
               "url": "https://www.hiltonreykjavikspa.is/en/spa",
-              "checkedAt": "2026-12-08T00:00:00.000Z"
+              "checkedAt": "2026-12-11T09:47:38.023Z"
             }
           },
           "visit": {
@@ -4874,7 +4874,8 @@
               "Spa facilities available.",
               "No lap pool; relaxation pool, 2 indoor hot tubs, outdoor terrace hot tub and cold tub.",
               "Day pass yes, 6,900 ISK; hotel guests 4,590 ISK, included in Executive rooms/suites, free for Hilton Gold/Diamond. Age 16+.",
-              "Last entry 30 minutes before closing."
+              "Last entry 30 minutes before closing.",
+              "Published spa hours are 06:00–20:00 weekdays, 09:00–18:00 Saturday and 09:00–17:00 Sunday. The separate 24-hour hotel gym access does not apply to the spa."
             ],
             "links": [
               {
@@ -5360,8 +5361,8 @@
               "checkedAt": "2026-12-08T00:00:00.000Z"
             },
             "visit": {
-              "url": "https://www.hreyfing.is/gjafakort/spa-adgangur/",
-              "checkedAt": "2026-12-08T00:00:00.000Z"
+              "url": "https://www.hreyfing.is/hreyfing-spa/medferdir/spa-adgangur-og-hopar/",
+              "checkedAt": "2026-12-11T09:47:38.023Z"
             }
           },
           "visit": {
@@ -5369,7 +5370,9 @@
               "Hægt er að kaupa aðgang að heilsulindinni og bóka tíma.",
               "Spa facilities available.",
               "No lap pool; hot tubs and cold tub.",
-              "Day entry includes gym, robe and towel; reservation needed."
+              "Day entry includes gym, robe and towel; reservation needed.",
+              "Venjulegur spa-aðgangur kostar 6.900 ISK. Líkamsrækt, heitir pottar, saunur, gufubað, kaldur pottur, sloppur og handklæði fylgja.",
+              "Hreyfing Spa er lokað 24., 25. og 31. desember 2026 og 1. janúar 2027. Opnun líkamsræktar er birt sérstaklega."
             ],
             "links": [
               {
@@ -5379,6 +5382,14 @@
               {
                 "title": "Opnunartími",
                 "url": "https://www.hreyfing.is/hreyfing-spa/opnunartimi-spa/"
+              },
+              {
+                "title": "Stakur aðgangur og pakkar",
+                "url": "https://www.hreyfing.is/hreyfing-spa/medferdir/spa-adgangur-og-hopar/"
+              },
+              {
+                "title": "Jól 2026 – opnun heilsulindar og líkamsræktar",
+                "url": "https://www.hreyfing.is/um-hreyfingu/jol-2026-opnunartimi/"
               }
             ]
           },
@@ -8806,8 +8817,8 @@
               "checkedAt": "2026-12-10T21:27:00.000Z"
             },
             "visit": {
-              "url": "https://www.islandshotel.is/hotels-in-iceland/hotel-reykjavik-askja/reykjavik-spa-askja/",
-              "checkedAt": "2026-12-10T21:27:00.000Z"
+              "url": "https://www.islandshotel.is/is/hotelin/hotel-reykjavik-askja/reykjavik-spa-askja/",
+              "checkedAt": "2026-12-11T09:47:38.023Z"
             },
             "poolMeasurements": {
               "url": "https://book.sinna.is/reykjavikspaaskja/service",
@@ -8820,8 +8831,9 @@
               "Spa facilities available.",
               "Reykjavik Spa Askja is inside Hotel Reykjavik Askja, formerly Berjaya Reykjavik Natura Hotel.",
               "Heated indoor pool (floatation), sauna, relaxation room, hot saltwater tub, white-noise room; lounge with fireplace, drinks and light dishes after 14:00.",
-              "Admission 6,900 ISK, hotel guests 3,800 ISK; last admission 30 minutes before closing.",
-              "Children of hotel guests (12 and under) welcome with adults weekdays 11:00–15:00, weekends 10:00–13:00 (spa booking page)."
+              "Children of hotel guests (12 and under) welcome with adults weekdays 11:00–15:00, weekends 10:00–13:00 (spa booking page).",
+              "Íslandshótel and the booking service list different adult prices. The hotel displays 5,900 ISK for one entry, while the booking service lists 6,900 ISK for an 80-minute visit. The hotel lists 3,800 ISK for hotel guests.",
+              "Both sources list 11:00–19:00 Monday to Wednesday and Friday, and 11:00–20:00 Thursday. Weekend closing times differ between the hotel and booking pages. The hotel states last admission is 30 minutes before closing."
             ],
             "links": [
               {
@@ -8831,6 +8843,14 @@
               {
                 "title": "Verðskrá",
                 "url": "https://www.icelandhotelcollectionbyberjaya.com/static/files/hotel/natura/verdskra-spa.pdf#page=1"
+              },
+              {
+                "title": "Reykjavík Spa Askja – current hotel operator",
+                "url": "https://www.islandshotel.is/is/hotelin/hotel-reykjavik-askja/reykjavik-spa-askja/"
+              },
+              {
+                "title": "Reykjavík Spa Askja – day access booking",
+                "url": "https://www.sinna.is/reykjavikspaaskja"
               }
             ]
           },
@@ -8930,7 +8950,7 @@
             },
             "visit": {
               "url": "https://reykjavik.is/en/geothermal-beach/fees",
-              "checkedAt": "2026-12-10T23:09:00.000Z"
+              "checkedAt": "2026-12-11T09:47:38.023Z"
             }
           },
           "visit": {
@@ -8940,7 +8960,8 @@
               "Adult single admission to the managed bathing facilities is 2,100 ISK from 8 December 2026. See the city fee schedule for children, resident passes and exemptions.",
               "Four marked accessible parking spaces and a wheelchair-accessible route to the service building. Both changing rooms have accessible toilets and showers; a private changing room is also available.",
               "The steam room is not wheelchair accessible and staff have no specialized hot-tub transfer equipment. The hot tub by the building is 37–39°C; the shoreline hot tub is listed at 30–36°C in summer only.",
-              "The city offers group booking for schools and youth programmes. It requires one staff member per eight children ages 6–10 and says groups over ten cannot store clothing in the changing rooms."
+              "The city offers group booking for schools and youth programmes. It requires one staff member per eight children ages 6–10 and says groups over ten cannot store clothing in the changing rooms.",
+              "The managed bathing facilities are closed 24 and 25 December 2026. They are open 11:00–15:00 on 26 December and 1 January 2027, and 11:00–13:00 on 31 December. See the separate sea-swimming guidance before using the shoreline."
             ],
             "links": [
               {
@@ -8962,6 +8983,10 @@
               {
                 "title": "Reykjavík: group bookings at the geothermal beach",
                 "url": "https://reykjavik.is/en/geothermal-beach/bookings"
+              },
+              {
+                "title": "Holiday hours for the managed bathing facilities",
+                "url": "https://reykjavik.is/en/geothermal-beach/opening-hours"
               }
             ]
           },
@@ -9265,8 +9290,8 @@
               "checkedAt": "2026-12-08T00:00:00.000Z"
             },
             "visit": {
-              "url": "https://www.icelandhotelcollectionbyberjaya.com/en/hotels/reykjavik/iceland-parliament-hotel/parliament-spa",
-              "checkedAt": "2026-12-08T00:00:00.000Z"
+              "url": "https://www.icelandhotelcollectionbyberjaya.com/is/hotel/reykjavik/iceland-parliament-hotel-1/parliament-spa",
+              "checkedAt": "2026-12-11T09:47:38.023Z"
             }
           },
           "visit": {
@@ -9275,12 +9300,17 @@
               "Spa facilities available.",
               "No lap pool confirmed on the operator page; geothermal tub, cold mist.",
               "Day visitors yes, 9,500 ISK incl. robe/towel; hotel guests 5,500 ISK; Hilton Gold/Diamond free. Age 16+; treatments book ahead.",
-              "Snack/drink menu 12:00–19:00; private cabanas and quiet room."
+              "Snack/drink menu 12:00–19:00; private cabanas and quiet room.",
+              "Heilsulindin er opin 09:00–19:30 samkvæmt birtum opnunartíma. Aðgangur er innifalinn í nuddi og lúxusandlitsmeðferðum."
             ],
             "links": [
               {
                 "title": "Aðgangur",
                 "url": "https://www.icelandhotelcollectionbyberjaya.com/en/hotels/reykjavik/iceland-parliament-hotel/parliament-spa"
+              },
+              {
+                "title": "Parliament Spa – íslensk verðskrá, aldursreglur og bókun",
+                "url": "https://www.icelandhotelcollectionbyberjaya.com/is/hotel/reykjavik/iceland-parliament-hotel-1/parliament-spa"
               }
             ]
           },
@@ -10114,7 +10144,7 @@
             },
             "visit": {
               "url": "https://www.marriott.com/en-gb/hotels/hotel-information/fitness-spa-services/rekeb-the-reykjavik-edition/",
-              "checkedAt": "2026-12-08T00:00:00.000Z"
+              "checkedAt": "2026-12-11T09:47:38.023Z"
             }
           },
           "visit": {
@@ -10122,7 +10152,7 @@
               "Dagsaðgangur er í boði fyrir 18 ára og eldri.",
               "Spa facilities available.",
               "No lap pool; hot tub, hammam, steam.",
-              "Day visitors yes: non-residents 10,000 ISK/day, residents 4,350 ISK, free with a 30+ min treatment. Age 18+."
+              "Spa access is 4,350 ISK for hotel guests and 10,000 ISK for non-hotel guests. The spa is for guests aged 18 and over."
             ],
             "links": [
               {
@@ -12418,7 +12448,7 @@
             },
             "visit": {
               "url": "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar",
-              "checkedAt": "2026-12-10T21:30:00Z"
+              "checkedAt": "2026-12-11T09:49:36.587Z"
             }
           },
           "visit": {
@@ -12436,7 +12466,8 @@
               "Outdoor pool with hot tubs, steam bath (gufubað), sunbathing area and two long slides.",
               "Steam room on site.",
               "Gym on the lower floor, same hours as the pool; cards usable outside normal hours.",
-              "Cards valid in all Fjarðabyggð pools; under-16s swim free; 50% discount for seniors/disabled with TR card."
+              "Cards valid in all Fjarðabyggð pools; under-16s swim free; 50% discount for seniors/disabled with TR card.",
+              "Stakt sund samkvæmt gjaldskrá frá 1. maí 2026 kostar 1.145 ISK fyrir fullorðna frá 18 ára aldri og 325 ISK fyrir 16–17 ára. Börn yngri en 16 ára fá frítt í sund."
             ]
           },
           "contact": {
@@ -14807,7 +14838,7 @@
             },
             "visit": {
               "url": "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar",
-              "checkedAt": "2026-12-10T21:30:00Z"
+              "checkedAt": "2026-12-11T09:49:36.587Z"
             }
           },
           "visit": {
@@ -14825,7 +14856,8 @@
               "Outdoor pool with hot tubs and steam bath (gufubað); children's wading pool and three slides.",
               "Steam room on site.",
               "Gym covered by the shared Fjarðabyggð gym tariff (Eskifjörður / Norðfjörður / Breiðdalur, one card for all three).",
-              "Cards valid in all Fjarðabyggð pools; under-16s swim free; 50% discount for seniors/disabled with TR card."
+              "Cards valid in all Fjarðabyggð pools; under-16s swim free; 50% discount for seniors/disabled with TR card.",
+              "Stakt sund samkvæmt gjaldskrá frá 1. maí 2026 kostar 1.145 ISK fyrir fullorðna frá 18 ára aldri og 325 ISK fyrir 16–17 ára. Börn yngri en 16 ára fá frítt í sund."
             ]
           },
           "contact": {
@@ -17159,7 +17191,7 @@
             },
             "visit": {
               "url": "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar",
-              "checkedAt": "2026-12-10T21:30:00Z"
+              "checkedAt": "2026-12-11T09:49:36.587Z"
             }
           },
           "visit": {
@@ -17175,7 +17207,8 @@
             ],
             "notes": [
               "Small outdoor pool with hot tub; summer-only — closed in winter 1 Sep-14 May.",
-              "Cards valid in all Fjarðabyggð pools; under-16s swim free; 50% discount for seniors/disabled with TR card."
+              "Cards valid in all Fjarðabyggð pools; under-16s swim free; 50% discount for seniors/disabled with TR card.",
+              "Stakt sund samkvæmt gjaldskrá frá 1. maí 2026 kostar 1.145 ISK fyrir fullorðna frá 18 ára aldri og 325 ISK fyrir 16–17 ára. Börn yngri en 16 ára fá frítt í sund."
             ]
           },
           "contact": {
@@ -20005,7 +20038,7 @@
             },
             "visit": {
               "url": "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar",
-              "checkedAt": "2026-12-10T21:30:00Z"
+              "checkedAt": "2026-12-11T09:49:36.587Z"
             }
           },
           "visit": {
@@ -20024,7 +20057,8 @@
               "Small outdoor pool with hot tub; summer-only.",
               "September overlap on the official page is unresolved: the winter row says closed 1 Sep-14 May while the summer row says open 1 Jun-15 Sep — confirm with the pool before visiting 1-15 Sep.",
               "Gym covered by the shared Fjarðabyggð gym tariff (Eskifjörður / Norðfjörður / Breiðdalur, one card for all three).",
-              "Cards valid in all Fjarðabyggð pools; under-16s swim free; 50% discount for seniors/disabled with TR card."
+              "Cards valid in all Fjarðabyggð pools; under-16s swim free; 50% discount for seniors/disabled with TR card.",
+              "Stakt sund samkvæmt gjaldskrá frá 1. maí 2026 kostar 1.145 ISK fyrir fullorðna frá 18 ára aldri og 325 ISK fyrir 16–17 ára. Börn yngri en 16 ára fá frítt í sund."
             ]
           },
           "contact": {
@@ -20379,7 +20413,7 @@
             },
             "visit": {
               "url": "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar",
-              "checkedAt": "2026-12-10T21:30:00Z"
+              "checkedAt": "2026-12-11T09:49:36.587Z"
             }
           },
           "visit": {
@@ -20395,7 +20429,8 @@
             ],
             "notes": [
               "Indoor pool with outdoor hot tub; winter-only — closed in summer 15 May-31 Aug.",
-              "Cards valid in all Fjarðabyggð pools; under-16s swim free; 50% discount for seniors/disabled with TR card."
+              "Cards valid in all Fjarðabyggð pools; under-16s swim free; 50% discount for seniors/disabled with TR card.",
+              "Stakt sund samkvæmt gjaldskrá frá 1. maí 2026 kostar 1.145 ISK fyrir fullorðna frá 18 ára aldri og 325 ISK fyrir 16–17 ára. Börn yngri en 16 ára fá frítt í sund."
             ]
           },
           "contact": {

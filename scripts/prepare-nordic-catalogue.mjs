@@ -180,12 +180,20 @@ function applyReviewedSections(candidate, seed, checkedAt) {
       const thingholtPriceReviewed = candidate.market === "is" && facility.id === "is-thingholt-spa" && section.id === facility.id
         && reviewed.sources.visit.url === "https://www.centerhotels.com/is/hotel-thingholt-reykjavik-thingholt-spa"
         && reviewedNotes.some(note => note.startsWith("Stakur aðgangur kostar 4.500 kr. samkvæmt síðu Þingholts spa."));
+      const editionPriceReviewed = candidate.market === "is" && facility.id === "is-reykjavik-edition-spa" && section.id === facility.id
+        && reviewed.sources.visit.url === "https://www.marriott.com/en-gb/hotels/hotel-information/fitness-spa-services/rekeb-the-reykjavik-edition/"
+        && reviewedNotes.includes("Spa access is 4,350 ISK for hotel guests and 10,000 ISK for non-hotel guests. The spa is for guests aged 18 and over.");
+      const askjaPriceReviewed = candidate.market === "is" && facility.id === "is-natura-spa" && section.id === facility.id
+        && reviewed.sources.visit.url === "https://www.islandshotel.is/is/hotelin/hotel-reykjavik-askja/reykjavik-spa-askja/"
+        && reviewedNotes.some(note => note.startsWith("Íslandshótel and the booking service list different adult prices."));
       const priorNotes = (section.visit?.notes ?? []).filter(note =>
         !(grundarfjordurReviewed && note === "Winter hours per the official table: Mon–Fri 07:00–08:00 & 15:00–21:00, Sat 13:00–17:00, Sun closed — resolves the earlier ambiguous table layout.") &&
         !(byltaGymPassReviewed && note === "Kort gilda einnig í Bröttuhlíð á Patreksfirði.") &&
         !(replacesNautholsvikPrice && note.startsWith("Public day access: adults 1,500 kr, children ")) &&
         !(midgardurAgeReviewed && (note === "Bóka þarf aðgang að minnsta kosti sólarhring fyrir heimsókn. Sérstakur fjölskyldutími er í boði." ||
           note === "Family hours 06:00–11:00 ages 6–12 with an adult, from 11:30 ages 14+ with an adult — the overview page says 'adults', flagging an inconsistency.")) &&
+        !(editionPriceReviewed && note === "Day visitors yes: non-residents 10,000 ISK/day, residents 4,350 ISK, free with a 30+ min treatment. Age 18+.") &&
+        !(askjaPriceReviewed && note === "Admission 6,900 ISK, hotel guests 3,800 ISK; last admission 30 minutes before closing.") &&
         !(thingholtPriceReviewed &&
           note === "Day visitors yes, 4,500 kr (groups of 6+ 4,700 kr incl. sparkling/beer). Age 18+; 12+ 08:00–11:00 with an adult."));
       section.visit = {

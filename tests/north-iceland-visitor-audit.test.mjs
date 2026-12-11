@@ -85,3 +85,26 @@ test("Reykjavík fee refresh updates only a matching municipal pool from two agr
   assert.equal(output.facilities[0].sections[0].admission[0].prices[0], "Fullorðnir 2.100 ISK");
   assert.deepEqual(output.facilities[1], snapshot.facilities[1]);
 });
+
+test("hotel spa price corrections retire only the superseded claim", async () => {
+  const cases = [
+    ["is-reykjavik-edition-spa", "Day visitors yes: non-residents 10,000 ISK/day, residents 4,350 ISK, free with a 30+ min treatment. Age 18+.",
+      "Spa access is 4,350 ISK for hotel guests"],
+    ["is-natura-spa", "Admission 6,900 ISK, hotel guests 3,800 ISK; last admission 30 minutes before closing.",
+      "Íslandshótel and the booking service list different adult prices."],
+  ];
+  const reviewedSeed = { ...seed, facilities: seed.facilities.filter(facility => cases.some(([id]) => id === facility.id)) };
+  const snapshot = structuredClone(reviewedSeed);
+  for (const [id, obsolete] of cases) {
+    const [section] = snapshot.facilities.find(facility => facility.id === id).sections;
+    section.sources.visit.checkedAt = "2026-12-10T00:00:00Z";
+    section.visit.notes = [obsolete, "Other source-backed spa detail"];
+  }
+  const output = await refreshNordicCatalogue(snapshot, { now: new Date("2026-12-11T11:00:00Z"), reviewedSeed, report: () => {} });
+  for (const [id, obsolete, corrected] of cases) {
+    const [section] = output.facilities.find(facility => facility.id === id).sections;
+    assert.ok(section.visit.notes.some(note => note.startsWith(corrected)));
+    assert.ok(section.visit.notes.includes("Other source-backed spa detail"));
+    assert.ok(!section.visit.notes.includes(obsolete));
+  }
+});
