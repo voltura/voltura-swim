@@ -929,11 +929,11 @@ const icelandPages = {
 };
 const icelandNow = new Date("2026-12-08T17:00:00Z");
 
-test("Icelandic wiring registry covers exactly the 73 validated venues", async () => {
+test("Icelandic wiring registry covers exactly the 75 validated venues", async () => {
   const snapshot = await pilot("is");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  assert.equal(icelandPools.length, 73);
-  assert.equal(new Set(icelandPools.map(entry => entry.id)).size, 73);
+  assert.equal(icelandPools.length, 75);
+  assert.equal(new Set(icelandPools.map(entry => entry.id)).size, 75);
   for (const entry of icelandPools) {
     assert.ok(ids.has(entry.id), entry.id);
     assert.equal(typeof entry.url, "string");

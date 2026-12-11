@@ -1396,6 +1396,18 @@
       "source": "https://reykjavik.is/arbaejarlaug",
       "publisher": "Reykjavíkurborg",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://www.reykjavik.is/sites/default/files/styles/landscape_540x400/public/2021-12/arbaejarlaug-02.jpg?h=a28f795e&itok=zuqGy_VU",
+      "caption": "Innilaugin undir glerhvelfingunni",
+      "source": "https://reykjavik.is/arbaejarlaug",
+      "publisher": "Reykjavíkurborg"
+    },
+    {
+      "url": "https://www.reykjavik.is/sites/default/files/styles/landscape_540x400/public/2021-12/arbaejarlaug-09.jpg?h=a28f795e&itok=-P8H4QHZ",
+      "caption": "Göngubrú og rennibraut",
+      "source": "https://reykjavik.is/arbaejarlaug",
+      "publisher": "Reykjavíkurborg"
     }
   ],
   "is-breidholtslaug": [
@@ -1404,6 +1416,12 @@
       "source": "https://reykjavik.is/breidholtslaug",
       "publisher": "Reykjavíkurborg",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://reykjavik.is/sites/default/files/styles/landscape_540x400/public/2021-12/Breidholtslaug-11.jpg?h=b4b2ecde&itok=-81qg93C",
+      "caption": "Sundlaugarlyfta við útilaug",
+      "source": "https://reykjavik.is/breidholtslaug",
+      "publisher": "Reykjavíkurborg"
     }
   ],
   "is-grafarvogslaug": [
@@ -1412,6 +1430,12 @@
       "source": "https://reykjavik.is/grafarvogslaug",
       "publisher": "Reykjavíkurborg",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://www.reykjavik.is/sites/default/files/styles/landscape_540x400/public/2021-12/grafarvogslaug-07_0.jpg?h=a28f795e&itok=IhjlzkqJ",
+      "caption": "Tröppur í innilaug",
+      "source": "https://reykjavik.is/grafarvogslaug",
+      "publisher": "Reykjavíkurborg"
     }
   ],
   "is-laugardalslaug": [
@@ -1420,6 +1444,12 @@
       "source": "https://reykjavik.is/laugardalslaug",
       "publisher": "Reykjavíkurborg",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://reykjavik.is/sites/default/files/styles/landscape_540x400/public/2023-01/Laugardalslaug_steinapottur.jpg?h=82f92a78&itok=vB8tspzo",
+      "caption": "Laugardalslaug að vetri",
+      "source": "https://reykjavik.is/laugardalslaug",
+      "publisher": "Reykjavíkurborg"
     }
   ],
   "is-lysuholslaug": [
@@ -1448,7 +1478,7 @@
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
       "cover": false
-    },
+    },
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Grundarfj%C3%B6r%C3%B0ur_Swimming_Pool.jpg",
       "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Grundarfj%C3%B6r%C3%B0ur_Swimming_Pool.jpg/960px-Grundarfj%C3%B6r%C3%B0ur_Swimming_Pool.jpg",
@@ -5325,6 +5355,12 @@
       "source": "https://www.hvalfjardarsveit.is/is/thjonusta/ithrottir-og-tomstundamal/sundlaugin-ad-hlodum",
       "publisher": "hvalfjardarsveit.is",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://hladirsund.is/images/obstacle.jpg",
+      "source": "https://hladirsund.is/",
+      "publisher": "Sundlaugin að Hlöðum",
+      "caption": "Uppblásin þrautabraut á viðburðardögum"
     }
   ],
   "is-reykjavik-edition-spa": [
@@ -9845,8 +9881,7 @@
       "caption": "Babysim hos Trampoolin",
       "cover": true
     }
-  ]
-,
+  ],
   "dk-badeanstalten-spanien": [
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Omkl%C3%A6dning_(Badeanstalten_Spanien)_03.jpg",

@@ -290,7 +290,8 @@
                 "url": "https://reykjavik.is/sundlaugar/afgreidslutimi",
                 "checkedAt": "2026-12-07T19:03:18.556Z"
               },
-              "notes": []
+              "notes": [],
+              "facilityOnly": true
             }
           ],
           "holidays": [],
@@ -367,11 +368,28 @@
               "lanesSource": {
                 "url": "https://armenningar.is/sund/aefingatafla/",
                 "checkedAt": "2026-12-07T22:48:28.115Z"
+              },
+              "temperature": [
+                29,
+                29
+              ],
+              "temperatureSource": {
+                "url": "https://www.reykjavik.is/arbaejarlaug/um-arbaejarlaug",
+                "checkedAt": "2026-12-11T10:33:59.065Z"
               }
             },
             {
               "name": "Innilaug",
-              "kind": "leisure"
+              "kind": "leisure",
+              "length": 10,
+              "temperature": [
+                33,
+                33
+              ],
+              "temperatureSource": {
+                "url": "https://www.reykjavik.is/arbaejarlaug/um-arbaejarlaug",
+                "checkedAt": "2026-12-11T10:33:59.065Z"
+              }
             },
             {
               "name": "Barnalaug",
@@ -379,7 +397,16 @@
             },
             {
               "name": "Vaðlaug",
-              "kind": "leisure"
+              "kind": "leisure",
+              "length": 11,
+              "temperature": [
+                32,
+                32
+              ],
+              "temperatureSource": {
+                "url": "https://www.reykjavik.is/arbaejarlaug/um-arbaejarlaug",
+                "checkedAt": "2026-12-11T10:33:59.065Z"
+              }
             }
           ],
           "amenities": {
@@ -439,11 +466,11 @@
             },
             "visit": {
               "url": "https://reykjavik.is/adgengi-i-sundlaugum",
-              "checkedAt": "2026-12-10T23:12:00.000Z"
+              "checkedAt": "2026-12-11T10:29:50.997Z"
             },
             "poolMeasurements": {
-              "url": "https://reykjavik.is/arbaejarlaug",
-              "checkedAt": "2026-12-10T21:26:00.000Z"
+              "url": "https://www.reykjavik.is/arbaejarlaug/um-arbaejarlaug",
+              "checkedAt": "2026-12-11T10:33:59.065Z"
             }
           },
           "visit": {
@@ -452,7 +479,9 @@
               "Eimbað (steam) and infrared sauna on site; hot tubs include a massage tub and a cold tub.",
               "Þrepalaus aðkoma og sjálfvirkur hurðaopnari. Sérklefi með baðbekk er við innilaugina; sturtustólar eru í öllum klefum.",
               "Lyfta er við innilaugina og þaðan er aðgengi að útilauginni. Færanleg lyfta er fyrir heitu pottana.",
-              "Djúpið: 25 m og 29 °C. Innilaugin Áslaug: 10 m og 33 °C. Vaðlaugin Skeifan: 32 °C. Þetta eru upplýsingar um aðstöðu, ekki staðfestir sundtímar."
+              "Djúpið: 25 m og 29 °C. Innilaugin Áslaug: 10 m og 33 °C. Vaðlaugin Skeifan: 32 °C. Þetta eru upplýsingar um aðstöðu, ekki staðfestir sundtímar.",
+              "Þröskuldalaus aðkoma og rafknúin hurð við aðalinngang. Sérklefi við innilaug, með baðbekk. Útieimbaðið og innrauða sánan í búningsklefum eru aðgengileg.",
+              "Djúpið er 1,10–1,80 m djúpt og Áslaug 0,70–0,90 m. Innrauðu sánurnar í búningsklefum loka kl. 21:00."
             ],
             "links": [
               {
@@ -492,6 +521,20 @@
               "publisher": "Reykjavíkurborg",
               "caption": "Utomhuspool",
               "cover": true
+            },
+            {
+              "url": "https://www.reykjavik.is/sites/default/files/styles/landscape_540x400/public/2021-12/arbaejarlaug-02.jpg?h=a28f795e&itok=zuqGy_VU",
+              "caption": "Innilaugin undir glerhvelfingunni",
+              "source": "https://reykjavik.is/arbaejarlaug",
+              "publisher": "Reykjavíkurborg",
+              "cover": false
+            },
+            {
+              "url": "https://www.reykjavik.is/sites/default/files/styles/landscape_540x400/public/2021-12/arbaejarlaug-09.jpg?h=a28f795e&itok=-P8H4QHZ",
+              "caption": "Göngubrú og rennibraut",
+              "source": "https://reykjavik.is/arbaejarlaug",
+              "publisher": "Reykjavíkurborg",
+              "cover": false
             }
           ],
           "admission": [
@@ -1921,7 +1964,8 @@
                 "url": "https://reykjavik.is/sundlaugar/afgreidslutimi",
                 "checkedAt": "2026-12-07T19:03:18.556Z"
               },
-              "notes": []
+              "notes": [],
+              "facilityOnly": true
             }
           ],
           "holidays": [],
@@ -1998,20 +2042,54 @@
               "lanesSource": {
                 "url": "https://laug.is/laug/breidholtslaug",
                 "checkedAt": "2026-12-07T22:48:28.115Z"
+              },
+              "temperature": [
+                29,
+                29
+              ],
+              "temperatureSource": {
+                "url": "https://reykjavik.is/breidholtsaug/um-breidholtslaug",
+                "checkedAt": "2026-12-11T10:33:59.065Z"
               }
             },
             {
               "name": "Innilaug",
               "kind": "leisure",
-              "length": 12.5
+              "length": 12.5,
+              "temperature": [
+                32,
+                32
+              ],
+              "temperatureSource": {
+                "url": "https://reykjavik.is/breidholtsaug/um-breidholtslaug",
+                "checkedAt": "2026-12-11T10:33:59.065Z"
+              }
             },
             {
               "name": "Barnalaug",
-              "kind": "leisure"
+              "kind": "leisure",
+              "length": 12.5,
+              "temperature": [
+                32,
+                32
+              ],
+              "temperatureSource": {
+                "url": "https://reykjavik.is/breidholtsaug/um-breidholtslaug",
+                "checkedAt": "2026-12-11T10:33:59.065Z"
+              }
             },
             {
               "name": "Vaðlaug",
-              "kind": "leisure"
+              "kind": "leisure",
+              "length": 3,
+              "temperature": [
+                35,
+                37
+              ],
+              "temperatureSource": {
+                "url": "https://reykjavik.is/breidholtsaug/um-breidholtslaug",
+                "checkedAt": "2026-12-11T10:33:59.065Z"
+              }
             }
           ],
           "amenities": {
@@ -2070,18 +2148,20 @@
               "checkedAt": "2026-12-10T21:26:00.000Z"
             },
             "visit": {
-              "url": "https://reykjavik.is/breidholtslaug",
-              "checkedAt": "2026-12-10T21:26:00.000Z"
+              "url": "https://reykjavik.is/adgengi-i-sundlaugum",
+              "checkedAt": "2026-12-11T10:29:50.997Z"
             },
             "poolMeasurements": {
-              "url": "https://reykjavik.is/breidholtslaug",
-              "checkedAt": "2026-12-10T21:26:00.000Z"
+              "url": "https://reykjavik.is/breidholtsaug/um-breidholtslaug",
+              "checkedAt": "2026-12-11T10:33:59.065Z"
             }
           },
           "visit": {
             "notes": [
               "Skólasund og æfingar frá lok ágúst fram í júní — hluti lauga upptekinn.",
-              "Eimbað (steam) on site; hot tubs include a massage tub and a cold tub; two water slides."
+              "Eimbað (steam) on site; hot tubs include a massage tub and a cold tub; two water slides.",
+              "Sérklefi er við afgreiðslu og leiðin að sundlaugum, pottum og eimbaði er hindrunarlaus. Færanleg lyfta nýtist í útilaug. Handrið eru með tröppum í heitu pottana.",
+              "Aðallaugin er 0,90–1,80 m djúp. Barna- og innilaugar eru 0,70–0,90 m djúpar og vaðlaugin 0,30–0,40 m. Þurrar sánur og sameiginlegt eimbað eru aðskilin."
             ],
             "links": [
               {
@@ -2099,6 +2179,14 @@
               {
                 "url": "https://reykjavik.is/en/news/2026/holiday-hours-swimming-pools-museums-libraries-geothermal-beach-and-family-park-and-zoo",
                 "title": "Jóla- og áramótaopnun"
+              },
+              {
+                "title": "Aðgengi í sundlaugum Reykjavíkur",
+                "url": "https://reykjavik.is/adgengi-i-sundlaugum"
+              },
+              {
+                "title": "Mál, dýpi og hitastig lauga",
+                "url": "https://reykjavik.is/breidholtsaug/um-breidholtslaug"
               }
             ]
           },
@@ -2113,6 +2201,13 @@
               "publisher": "Reykjavíkurborg",
               "caption": "Utomhuspool",
               "cover": true
+            },
+            {
+              "url": "https://reykjavik.is/sites/default/files/styles/landscape_540x400/public/2021-12/Breidholtslaug-11.jpg?h=b4b2ecde&itok=-81qg93C",
+              "caption": "Sundlaugarlyfta við útilaug",
+              "source": "https://reykjavik.is/breidholtslaug",
+              "publisher": "Reykjavíkurborg",
+              "cover": false
             }
           ],
           "admission": [
@@ -2366,7 +2461,8 @@
                 "url": "https://reykjavik.is/sundlaugar/afgreidslutimi",
                 "checkedAt": "2026-12-07T19:03:18.556Z"
               },
-              "notes": []
+              "notes": [],
+              "facilityOnly": true
             }
           ],
           "holidays": [],
@@ -2441,14 +2537,30 @@
               "length": 25,
               "lanes": 6,
               "lanesSource": {
-                "url": "https://reykjavik.is/dalslaug",
-                "checkedAt": "2026-12-07T22:48:28.115Z"
+                "url": "https://www.reykjavik.is/dalslaug/um-dalslaug",
+                "checkedAt": "2026-12-11T10:33:59.065Z"
+              },
+              "temperature": [
+                29,
+                29
+              ],
+              "temperatureSource": {
+                "url": "https://www.reykjavik.is/dalslaug/um-dalslaug",
+                "checkedAt": "2026-12-11T10:33:59.065Z"
               }
             },
             {
               "name": "Innilaug",
               "kind": "leisure",
-              "length": 12.5
+              "length": 12.5,
+              "temperature": [
+                32,
+                32
+              ],
+              "temperatureSource": {
+                "url": "https://www.reykjavik.is/dalslaug/um-dalslaug",
+                "checkedAt": "2026-12-11T10:33:59.065Z"
+              }
             },
             {
               "name": "Barnalaug",
@@ -2456,7 +2568,15 @@
             },
             {
               "name": "Vaðlaug",
-              "kind": "leisure"
+              "kind": "leisure",
+              "temperature": [
+                37,
+                37
+              ],
+              "temperatureSource": {
+                "url": "https://www.reykjavik.is/dalslaug/um-dalslaug",
+                "checkedAt": "2026-12-11T10:33:59.065Z"
+              }
             }
           ],
           "amenities": {
@@ -2515,19 +2635,21 @@
               "checkedAt": "2026-12-10T21:26:00.000Z"
             },
             "visit": {
-              "url": "https://reykjavik.is/dalslaug",
-              "checkedAt": "2026-12-10T21:26:00.000Z"
+              "url": "https://reykjavik.is/adgengi-i-sundlaugum",
+              "checkedAt": "2026-12-11T10:29:50.997Z"
             },
             "poolMeasurements": {
-              "url": "https://reykjavik.is/dalslaug/um-dalslaug",
-              "checkedAt": "2026-12-08T00:00:00.000Z"
+              "url": "https://www.reykjavik.is/dalslaug/um-dalslaug",
+              "checkedAt": "2026-12-11T10:33:59.065Z"
             }
           },
           "visit": {
             "notes": [
               "Skólasund og æfingar frá lok ágúst fram í júní — hluti lauga upptekinn.",
               "Steam room on site.",
-              "Hot tubs include a massage tub and a cold tub."
+              "Hot tubs include a massage tub and a cold tub.",
+              "Færanleg lyfta nýtist í innilaug, útilaug og potta. Sérklefi er við almenna búningsklefa og leið að laugum og pottum er hindrunarlaus. Hurðin í eimbaðið er þung.",
+              "Aðallaugin er 0,90–1,80 m djúp. Innilaugin er 0,70–0,90 m djúp og nýtist til kennslu og æfinga. Kaldur pottur úti er 8–10 °C."
             ],
             "links": [
               {
@@ -2545,6 +2667,14 @@
               {
                 "url": "https://reykjavik.is/en/news/2026/holiday-hours-swimming-pools-museums-libraries-geothermal-beach-and-family-park-and-zoo",
                 "title": "Jóla- og áramótaopnun"
+              },
+              {
+                "title": "Aðgengi í sundlaugum Reykjavíkur",
+                "url": "https://reykjavik.is/adgengi-i-sundlaugum"
+              },
+              {
+                "title": "Mál, dýpi og hitastig lauga",
+                "url": "https://www.reykjavik.is/dalslaug/um-dalslaug"
               }
             ]
           },
@@ -2627,16 +2757,25 @@
             "facts": {
               "url": "https://laug.is/laug/djupidalur",
               "checkedAt": "2026-12-07T16:58:48.450Z"
+            },
+            "visit": {
+              "url": "https://www.westfjords.is/is/thjonusta/ferdathjonustan-i-djupadal",
+              "checkedAt": "2026-12-11T10:33:25.072Z"
             }
           },
           "visit": {
             "notes": [
-              "Athugaðu opnun og aðgang fyrir dagsgesti hjá rekstraraðila."
+              "Athugaðu opnun og aðgang fyrir dagsgesti hjá rekstraraðila.",
+              "Aðgangur að litlu innilauginni og heita pottinum fylgir innigistingu samkvæmt Markaðsstofu Vestfjarða. Almennir dagsmiðar og opnunartími koma ekki fram."
             ],
             "links": [
               {
                 "title": "Opnun og aðgangur",
                 "url": "https://laug.is/laug/djupidalur"
+              },
+              {
+                "title": "Heimild og upplýsingar",
+                "url": "https://www.westfjords.is/is/thjonusta/ferdathjonustan-i-djupadal"
               }
             ]
           },
@@ -3510,7 +3649,8 @@
                 "url": "https://reykjavik.is/sundlaugar/afgreidslutimi",
                 "checkedAt": "2026-12-07T19:03:18.556Z"
               },
-              "notes": []
+              "notes": [],
+              "facilityOnly": true
             }
           ],
           "holidays": [],
@@ -3585,22 +3725,61 @@
               "length": 25,
               "lanes": 5,
               "lanesSource": {
-                "url": "https://laug.is/laug/grafarvogslaug",
-                "checkedAt": "2026-12-07T22:48:28.115Z"
+                "url": "https://reykjavik.is/grafarvogslaug/um-grafarvogslaug",
+                "checkedAt": "2026-12-11T10:33:59.065Z"
+              },
+              "temperature": [
+                29,
+                29
+              ],
+              "temperatureSource": {
+                "url": "https://reykjavik.is/grafarvogslaug/um-grafarvogslaug",
+                "checkedAt": "2026-12-11T10:33:59.065Z"
               }
             },
             {
               "name": "Innilaug",
               "kind": "leisure",
-              "length": 12.5
+              "length": 12.5,
+              "lanes": 3,
+              "temperature": [
+                32,
+                33
+              ],
+              "temperatureSource": {
+                "url": "https://reykjavik.is/grafarvogslaug/um-grafarvogslaug",
+                "checkedAt": "2026-12-11T10:33:59.065Z"
+              },
+              "lanesSource": {
+                "url": "https://reykjavik.is/grafarvogslaug/um-grafarvogslaug",
+                "checkedAt": "2026-12-11T10:33:59.065Z"
+              }
             },
             {
               "name": "Barnalaug",
-              "kind": "leisure"
+              "kind": "leisure",
+              "length": 12.5,
+              "temperature": [
+                32,
+                32
+              ],
+              "temperatureSource": {
+                "url": "https://reykjavik.is/grafarvogslaug/um-grafarvogslaug",
+                "checkedAt": "2026-12-11T10:33:59.065Z"
+              }
             },
             {
               "name": "Vaðlaug",
-              "kind": "leisure"
+              "kind": "leisure",
+              "length": 10,
+              "temperature": [
+                37,
+                37
+              ],
+              "temperatureSource": {
+                "url": "https://reykjavik.is/grafarvogslaug/um-grafarvogslaug",
+                "checkedAt": "2026-12-11T10:33:59.065Z"
+              }
             }
           ],
           "amenities": {
@@ -3659,19 +3838,21 @@
               "checkedAt": "2026-12-10T21:26:00.000Z"
             },
             "visit": {
-              "url": "https://reykjavik.is/grafarvogslaug",
-              "checkedAt": "2026-12-10T21:26:00.000Z"
+              "url": "https://reykjavik.is/adgengi-i-sundlaugum",
+              "checkedAt": "2026-12-11T10:29:50.997Z"
             },
             "poolMeasurements": {
-              "url": "https://reykjavik.is/grafarvogslaug",
-              "checkedAt": "2026-12-10T21:26:00.000Z"
+              "url": "https://reykjavik.is/grafarvogslaug/um-grafarvogslaug",
+              "checkedAt": "2026-12-11T10:33:59.065Z"
             }
           },
           "visit": {
             "notes": [
               "Skólasund og æfingar frá lok ágúst fram í júní — hluti lauga upptekinn.",
               "Sauna and infrared sauna on site, plus eimbað (steam); hot tubs include a massage tub and a cold tub.",
-              "Private changing room (sérklefi) closed Mon 08:30–10:00, Tue 08:20–10:50 and 13:10–13:50, Thu 08:40–13:50."
+              "Private changing room (sérklefi) closed Mon 08:30–10:00, Tue 08:20–10:50 and 13:10–13:50, Thu 08:40–13:50.",
+              "Lyfta er í innilaug. Færanleg lyfta nýtist í útilaug og rampur er við hlið hennar. Sérklefinn við innilaug er lokaður á tilteknum tímum á mánudögum, þriðjudögum og fimmtudögum. Sjá tímatöflu borgarinnar.",
+              "Dýpi aðallaugar er 1,10–1,80 m, innilaugar 0,70–0,90 m, leiklaugar 0,90–1,00 m og vaðlaugar 0,30 m. Þrjár brautir eru í innilaug samkvæmt tæknilýsingu borgarinnar."
             ],
             "links": [
               {
@@ -3689,6 +3870,14 @@
               {
                 "url": "https://reykjavik.is/en/news/2026/holiday-hours-swimming-pools-museums-libraries-geothermal-beach-and-family-park-and-zoo",
                 "title": "Jóla- og áramótaopnun"
+              },
+              {
+                "title": "Aðgengi í sundlaugum Reykjavíkur",
+                "url": "https://reykjavik.is/adgengi-i-sundlaugum"
+              },
+              {
+                "title": "Mál, dýpi og hitastig lauga",
+                "url": "https://reykjavik.is/grafarvogslaug/um-grafarvogslaug"
               }
             ]
           },
@@ -3703,6 +3892,13 @@
               "publisher": "Reykjavíkurborg",
               "caption": "Utomhuspool",
               "cover": true
+            },
+            {
+              "url": "https://www.reykjavik.is/sites/default/files/styles/landscape_540x400/public/2021-12/grafarvogslaug-07_0.jpg?h=a28f795e&itok=IhjlzkqJ",
+              "caption": "Tröppur í innilaug",
+              "source": "https://reykjavik.is/grafarvogslaug",
+              "publisher": "Reykjavíkurborg",
+              "cover": false
             }
           ],
           "admission": [
@@ -4487,9 +4683,107 @@
             64.4180092,
             -21.8520536
           ],
-          "hours": [],
+          "hours": [
+            {
+              "label": "Vetraropnun",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 960,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 840,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 960,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 840,
+                    "end": 1260
+                  }
+                ],
+                null,
+                [
+                  {
+                    "start": 600,
+                    "end": 900
+                  }
+                ],
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.hvalfjardarsveit.is/is/thjonusta/ithrottir-og-tomstundamal/sundlaugin-heidarborg",
+                "checkedAt": "2026-12-11T10:35:18.096Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            },
+            {
+              "label": "Síðasti aðgangur óstaðfestur",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.hvalfjardarsveit.is/is/thjonusta/ithrottir-og-tomstundamal/sundlaugin-heidarborg",
+                "checkedAt": "2026-12-11T10:35:18.096Z"
+              },
+              "notes": []
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "unconfirmed": true
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -4523,8 +4817,8 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://laug.is/laug/heidarborg",
-              "checkedAt": ""
+              "url": "https://www.hvalfjardarsveit.is/is/thjonusta/ithrottir-og-tomstundamal/sundlaugin-heidarborg",
+              "checkedAt": "2026-12-11T10:35:18.096Z"
             },
             "facts": {
               "url": "https://www.hvalfjardarsveit.is/is/thjonusta/ithrottir-og-tomstundamal/sundlaugin-heidarborg",
@@ -4535,20 +4829,33 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.hvalfjardarsveit.is/is/thjonusta/ithrottir-og-tomstundamal/sundlaugin-heidarborg",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.hvalfjardarsveit.is/is/stjornsysla/fundargerdir-og-skyrslur/allar-fundargerdir/velferdar-og-fraedslunefnd/1611",
+              "checkedAt": "2026-12-11T10:33:25.072Z"
             }
           },
           "visit": {
             "notes": [
               "Winter only for the public; indoor pool, gym (líkamsræktarsalur) and sports hall.",
               "Hot tub and gym were closed for works from 11 May 2026 (pool stayed open); current hot-tub status not confirmed on the main page — check before visiting.",
-              "Sports hall available for hire (e.g. children's birthdays)."
+              "Sports hall available for hire (e.g. children's birthdays).",
+              "Sveitarstjórn samþykkti gjaldfrjálsan aðgang til áramóta. Gjaldskrá sem sýnir 900 kr. stakan fullorðinsmiða á að taka gildi 2. janúar 2027. Í september var tilkynnt að boðaðri vígsluhátíð hefði verið frestað."
             ],
             "links": [
               {
                 "title": "Opnun og aðgangur",
                 "url": "https://laug.is/laug/heidarborg"
+              },
+              {
+                "title": "Heimild og upplýsingar",
+                "url": "https://www.hvalfjardarsveit.is/is/stjornsysla/fundargerdir-og-skyrslur/allar-fundargerdir/velferdar-og-fraedslunefnd/1611"
+              },
+              {
+                "title": "Gjaldskrá Heiðarborgar",
+                "url": "https://www.hvalfjardarsveit.is/static/files/Gjaldskrar/verdskra-heidarborg.pdf"
+              },
+              {
+                "title": "Opnunartími sundlaugar",
+                "url": "https://www.hvalfjardarsveit.is/is/thjonusta/ithrottir-og-tomstundamal/sundlaugin-heidarborg"
               }
             ]
           },
@@ -6740,7 +7047,8 @@
                 "url": "https://reykjavik.is/sundlaugar/afgreidslutimi",
                 "checkedAt": "2026-12-07T19:03:18.556Z"
               },
-              "notes": []
+              "notes": [],
+              "facilityOnly": true
             }
           ],
           "holidays": [],
@@ -6878,15 +7186,16 @@
               "checkedAt": "2026-12-10T21:26:00.000Z"
             },
             "visit": {
-              "url": "https://reykjavik.is/klebergslaug",
-              "checkedAt": "2026-12-10T21:26:00.000Z"
+              "url": "https://reykjavik.is/adgengi-i-sundlaugum",
+              "checkedAt": "2026-12-11T10:29:50.997Z"
             }
           },
           "visit": {
             "notes": [
               "Skólasund og æfingar frá lok ágúst fram í júní — hluti lauga upptekinn.",
               "Gym confirmed by a líkamsrækt (fitness) price list on the official pool page.",
-              "Private changing room under construction (city accessibility page, checked 2026-12-08)."
+              "Private changing room under construction (city accessibility page, checked 2026-12-08).",
+              "Hindrunarlaus leið er að búningsklefum og laugarsvæði. Borgin skráir enga lyftu, tröppur í sánaklefa og að gerð sérklefa sé í gangi."
             ],
             "links": [
               {
@@ -6904,6 +7213,10 @@
               {
                 "url": "https://reykjavik.is/en/news/2026/holiday-hours-swimming-pools-museums-libraries-geothermal-beach-and-family-park-and-zoo",
                 "title": "Jóla- og áramótaopnun"
+              },
+              {
+                "title": "Aðgengi í sundlaugum Reykjavíkur",
+                "url": "https://reykjavik.is/adgengi-i-sundlaugum"
               }
             ]
           },
@@ -7951,7 +8264,8 @@
                 "url": "https://reykjavik.is/sundlaugar/afgreidslutimi",
                 "checkedAt": "2026-12-07T19:03:18.556Z"
               },
-              "notes": []
+              "notes": [],
+              "facilityOnly": true
             }
           ],
           "holidays": [],
@@ -8142,14 +8456,15 @@
             },
             "visit": {
               "url": "https://reykjavik.is/adgengi-i-sundlaugum",
-              "checkedAt": "2026-12-10T23:12:00.000Z"
+              "checkedAt": "2026-12-11T10:29:50.997Z"
             }
           },
           "visit": {
             "notes": [
               "Skólasund og æfingar frá lok ágúst fram í júní — hluti lauga upptekinn.",
               "Eimbað (steam) on site; hot tubs include a massage tub, a cold tub and a sea tub (sjópottur).",
-              "Aðgengisyfirlit borgarinnar tilgreinir færanlega lyftu við útilaugina og lyftu við sjópottinn; aðrir pottar henta ekki öllum. Athugaðu núverandi aðgengi og framboð sérklefa í afgreiðslu fyrir heimsókn."
+              "Aðgengisyfirlit borgarinnar tilgreinir færanlega lyftu við útilaugina og lyftu við sjópottinn; aðrir pottar henta ekki öllum. Athugaðu núverandi aðgengi og framboð sérklefa í afgreiðslu fyrir heimsókn.",
+              "Borgin skráir tvo sérklefa við almenna klefa og tvo við gamla innganginn. Aðgengileg leið liggur að laugarsvæðum, pottum og eimbaði."
             ],
             "links": [
               {
@@ -8189,6 +8504,13 @@
               "publisher": "Reykjavíkurborg",
               "caption": "Utomhuspool",
               "cover": true
+            },
+            {
+              "url": "https://reykjavik.is/sites/default/files/styles/landscape_540x400/public/2023-01/Laugardalslaug_steinapottur.jpg?h=82f92a78&itok=vB8tspzo",
+              "caption": "Laugardalslaug að vetri",
+              "source": "https://reykjavik.is/laugardalslaug",
+              "publisher": "Reykjavíkurborg",
+              "cover": false
             }
           ],
           "admission": [
@@ -10983,7 +11305,8 @@
                 "url": "https://www.kopavogur.is/lif-i-baenum/hreyfing-og-utivist/sundlaugar/salalaug",
                 "checkedAt": "2026-12-07T19:03:18.556Z"
               },
-              "notes": []
+              "notes": [],
+              "facilityOnly": true
             }
           ],
           "holidays": [],
@@ -11060,7 +11383,15 @@
             {
               "name": "16,67 m innilaug",
               "kind": "leisure",
-              "length": 16.67
+              "length": 16.67,
+              "temperature": [
+                33,
+                34
+              ],
+              "temperatureSource": {
+                "url": "https://www.kopavogur.is/lif-i-baenum/hreyfing-og-utivist/sundlaugar/salalaug",
+                "checkedAt": "2026-12-11T10:33:25.072Z"
+              }
             },
             {
               "name": "Iðulaug",
@@ -11069,10 +11400,10 @@
           ],
           "amenities": {
             "sauna": {
-              "available": false,
+              "available": true,
               "source": {
-                "url": "https://www.kopavogur.is/lif-i-baenum/hreyfing-og-utivist/sundlaugar/salalaug",
-                "checkedAt": "2026-12-10T21:30:00.000Z"
+                "url": "https://www.kopavogur.is/lif-i-baenum/frettir-og-tilkynningar/saunaklefi-og-innraudur-klefi-opna-i-salalaug",
+                "checkedAt": "2026-12-11T10:33:25.072Z"
               }
             },
             "hotTub": {
@@ -11123,12 +11454,12 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.kopavogur.is/lif-i-baenum/hreyfing-og-utivist/sundlaugar/salalaug",
-              "checkedAt": "2026-12-11T10:24:03.503Z"
+              "url": "https://www.kopavogur.is/lif-i-baenum/frettir-og-tilkynningar/saunaklefi-og-innraudur-klefi-opna-i-salalaug",
+              "checkedAt": "2026-12-11T10:33:25.072Z"
             },
             "poolMeasurements": {
               "url": "https://www.kopavogur.is/lif-i-baenum/hreyfing-og-utivist/sundlaugar/salalaug",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "checkedAt": "2026-12-11T10:33:25.072Z"
             }
           },
           "visit": {
@@ -11136,7 +11467,9 @@
               "25 m útilaug með 6 keppnisbrautum; innilaug 16,67 x 10 m, 33-34 °C, fyrir yngri sundgesti; Iðulaug með vatns- og loftnuddi.",
               "Tveir heitir pottar (38 °C og 42 °C), rennibraut, vatnsorgel. Engin sána og ekkert gufubað/eimbað er nefnt á opinberu síðunni.",
               "Börn yngri en 18 ára, öryrkjar og 67 ára og eldri fá frítt í sund.",
-              "Stakur miði kostar 1.330 kr. Börn yngri en 18 ára, öryrkjar og gestir 67 ára og eldri fá frítt í sund. Rafrænt árskort gildir í báðum sundlaugum Kópavogs."
+              "Stakur miði kostar 1.330 kr. Börn yngri en 18 ára, öryrkjar og gestir 67 ára og eldri fá frítt í sund. Rafrænt árskort gildir í báðum sundlaugum Kópavogs.",
+              "Af sex keppnisbrautum í 25 m útilauginni eru tvær ætlaðar til leikja og almenns sunds á almenningstímum. Innilaugin er 16,67 × 10 m, 0,75–0,90 m djúp og 33–34 °C.",
+              "Hefðbundinn saunaklefi og innrauður klefi opnuðu 25. júlí 2026. Báðir fylgja opnunartíma sundlaugarinnar."
             ],
             "links": [
               {
@@ -11146,6 +11479,10 @@
               {
                 "url": "https://www.kopavogur.is/lif-i-baenum/hreyfing-og-utivist/sundlaugar/salalaug",
                 "title": "Vetrar- og hátíðaropnun"
+              },
+              {
+                "title": "Heimild og upplýsingar",
+                "url": "https://www.kopavogur.is/lif-i-baenum/frettir-og-tilkynningar/saunaklefi-og-innraudur-klefi-opna-i-salalaug"
               }
             ]
           },
@@ -12019,17 +12356,41 @@
               "length": 25,
               "lanes": 4,
               "lanesSource": {
-                "url": "https://laug.is/laug/seltjarnarneslaug",
-                "checkedAt": "2026-12-07T22:48:28.115Z"
+                "url": "https://www.seltjarnarnes.is/is/mannlif-nattura/hreyfing-og-utivist/sundlaugin",
+                "checkedAt": "2026-12-11T10:33:59.065Z"
+              },
+              "temperature": [
+                29,
+                29
+              ],
+              "temperatureSource": {
+                "url": "https://www.seltjarnarnes.is/is/mannlif-nattura/hreyfing-og-utivist/sundlaugin",
+                "checkedAt": "2026-12-11T10:33:59.065Z"
               }
             },
             {
               "name": "Barnalaug",
-              "kind": "leisure"
+              "kind": "leisure",
+              "temperature": [
+                35,
+                35
+              ],
+              "temperatureSource": {
+                "url": "https://www.seltjarnarnes.is/is/mannlif-nattura/hreyfing-og-utivist/sundlaugin",
+                "checkedAt": "2026-12-11T10:33:59.065Z"
+              }
             },
             {
               "name": "Barnavaðlaug",
-              "kind": "leisure"
+              "kind": "leisure",
+              "temperature": [
+                36,
+                38
+              ],
+              "temperatureSource": {
+                "url": "https://www.seltjarnarnes.is/is/mannlif-nattura/hreyfing-og-utivist/sundlaugin",
+                "checkedAt": "2026-12-11T10:33:59.065Z"
+              }
             }
           ],
           "amenities": {
@@ -12092,8 +12453,8 @@
               "checkedAt": "2026-12-11T10:24:03.503Z"
             },
             "poolMeasurements": {
-              "url": "https://www.seltjarnarnes.is/is/ibuar/ithrottir-og-tomstundir/sundlaug",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.seltjarnarnes.is/is/mannlif-nattura/hreyfing-og-utivist/sundlaugin",
+              "checkedAt": "2026-12-11T10:33:59.065Z"
             }
           },
           "visit": {
@@ -12101,7 +12462,8 @@
               "25 m sundlaug með 4 brautum (29 °C); barnalaug 48 m², 90 cm djúp (35 °C); barnavaðlaug 40 cm djúp (36-38 °C). Steinefnaríkt vatn beint úr borholu, gott fyrir viðkvæma húð og exem.",
               "4 heitir pottar (einn nuddpottur, 38-44 °C), 2 kaldir pottar (4-8 °C), eimbað (40-50 °C), rennibraut, leiktæki fyrir börn. Sána var byggð við endurgerð laugarinnar (opinber frétt).",
               "Sérklefi fyrir fatlaða og eldri borgara — aðstoðarmaður óháð kyni getur fylgt. World Class líkamsrækt er aðliggjandi sér rekstraraðili, ekki hluti sundlaugarinnar.",
-              "Árleg vorlokun er fimm virka daga í maí og nákvæmir dagar eru auglýstir sérstaklega. Sveitarfélagið birtir aðskilda skólasundstíma fyrir stóru og litlu laugina og sundleikfimi fjórum sinnum í viku. Opnun laugarinnar segir ekki hvaða brautir eru lausar."
+              "Árleg vorlokun er fimm virka daga í maí og nákvæmir dagar eru auglýstir sérstaklega. Sveitarfélagið birtir aðskilda skólasundstíma fyrir stóru og litlu laugina og sundleikfimi fjórum sinnum í viku. Opnun laugarinnar segir ekki hvaða brautir eru lausar.",
+              "Barnalaugin er 0,90 m djúp og barnavaðlaugin 0,40 m. Tveir kaldir pottar eru 4–8 °C og nuddpottur er meðal fjögurra heitra potta."
             ],
             "links": [
               {
@@ -13875,7 +14237,8 @@
                 "url": "https://reykjavik.is/sundlaugar/afgreidslutimi",
                 "checkedAt": "2026-12-07T19:03:18.556Z"
               },
-              "notes": []
+              "notes": [],
+              "facilityOnly": true
             }
           ],
           "holidays": [],
@@ -14083,7 +14446,7 @@
             },
             "visit": {
               "url": "https://reykjavik.is/adgengi-i-sundlaugum",
-              "checkedAt": "2026-12-10T23:12:00.000Z"
+              "checkedAt": "2026-12-11T10:29:50.997Z"
             }
           },
           "contact": {
@@ -14099,7 +14462,8 @@
               "Virtual water aerobics (sýndarvatnsleikfimi) with a schedule linked from the official page.",
               "Women's changing room reopened 13 Nov 2026 and guest cap lifted — back to regular hours; men's changing room still the old downstairs one, reopening targeted early 2027 (city news, checked 2026-12-08).",
               "Tveir sérklefar eru við kvennaklefann. Lyftur eru í afgreiðslu og milli inni- og útisvæðis.",
-              "Lyfta er við útilaugina og færanleg lyfta við nuddpottinn úti. Að gömlu heitu pottunum liggja aðeins tröppur. Eimbaðið á nýja svæðinu er aðgengilegt; sánaklefinn er þröngur."
+              "Lyfta er við útilaugina og færanleg lyfta við nuddpottinn úti. Að gömlu heitu pottunum liggja aðeins tröppur. Eimbaðið á nýja svæðinu er aðgengilegt; sánaklefinn er þröngur.",
+              "Rafknúin opnun við aðaldyr og tvö merkt bílastæði fyrir framan innganginn. Borgin staðfestir hindrunarlausa leið að búningsklefum á útilaugarsvæðinu."
             ],
             "links": [
               {
@@ -16387,7 +16751,8 @@
                 "url": "https://www.kopavogur.is/lif-i-baenum/hreyfing-og-utivist/sundlaugar/kopavogslaug",
                 "checkedAt": "2026-12-07T19:03:18.556Z"
               },
-              "notes": []
+              "notes": [],
+              "facilityOnly": true
             }
           ],
           "holidays": [],
@@ -19676,8 +20041,8 @@
           ],
           "hours": [
             {
-              "kind": "swim",
               "label": "Vetraropnun",
+              "kind": "swim",
               "week": [
                 [
                   {
@@ -19722,17 +20087,17 @@
                   }
                 ]
               ],
-              "notes": [],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-05-31",
               "source": {
                 "url": "https://www.hunathing.is/is/thjonusta/ithrottir-tomstundir/ithrottahus-raektin",
-                "checkedAt": "2026-12-07T23:45:16.183Z"
+                "checkedAt": "2026-12-11T10:35:18.096Z"
               },
-              "validFrom": "2026-09-01",
-              "validTo": "2027-05-31"
+              "notes": []
             },
             {
+              "label": "Miðasala · vetraropnun",
               "kind": "entry",
-              "label": "Miðasala",
               "week": [
                 [
                   {
@@ -19777,17 +20142,17 @@
                   }
                 ]
               ],
-              "notes": [],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-05-31",
               "source": {
                 "url": "https://www.hunathing.is/is/thjonusta/ithrottir-tomstundir/ithrottahus-raektin",
-                "checkedAt": "2026-12-07T23:45:16.183Z"
+                "checkedAt": "2026-12-11T10:35:18.096Z"
               },
-              "validFrom": "2026-09-01",
-              "validTo": "2027-05-31"
+              "notes": []
             },
             {
-              "kind": "swim",
               "label": "Sumaropnun",
+              "kind": "swim",
               "week": [
                 [
                   {
@@ -19832,17 +20197,17 @@
                   }
                 ]
               ],
-              "notes": [],
+              "validFrom": "2027-06-01",
+              "validTo": "2027-08-31",
               "source": {
                 "url": "https://www.hunathing.is/is/thjonusta/ithrottir-tomstundir/ithrottahus-raektin",
-                "checkedAt": "2026-12-07T23:45:16.183Z"
+                "checkedAt": "2026-12-11T10:35:18.096Z"
               },
-              "validFrom": "2027-06-01",
-              "validTo": "2027-08-31"
+              "notes": []
             },
             {
+              "label": "Miðasala · sumaropnun",
               "kind": "entry",
-              "label": "Miðasala",
               "week": [
                 [
                   {
@@ -19887,17 +20252,22 @@
                   }
                 ]
               ],
-              "notes": [],
+              "validFrom": "2027-06-01",
+              "validTo": "2027-08-31",
               "source": {
                 "url": "https://www.hunathing.is/is/thjonusta/ithrottir-tomstundir/ithrottahus-raektin",
-                "checkedAt": "2026-12-07T23:45:16.183Z"
+                "checkedAt": "2026-12-11T10:35:18.096Z"
               },
-              "validFrom": "2027-06-01",
-              "validTo": "2027-08-31"
+              "notes": []
             }
           ],
           "holidays": [],
           "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "unconfirmed": true
+            },
             {
               "from": "2026-12-24",
               "to": "2026-12-24",
@@ -19983,7 +20353,7 @@
           "sources": {
             "hours": {
               "url": "https://www.hunathing.is/is/thjonusta/ithrottir-tomstundir/ithrottahus-raektin",
-              "checkedAt": "2026-12-07T23:45:16.183Z"
+              "checkedAt": "2026-12-11T10:35:18.096Z"
             },
             "facts": {
               "url": "https://www.hunathing.is/is/thjonusta/ithrottir-tomstundir/ithrottahus-raektin",
@@ -19994,8 +20364,8 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.hunathing.is/is/thjonusta/ithrottir-tomstundir/ithrottahus-raektin",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.hunathing.is/static/files/Gjaldskrar/2026/gjaldskra-ithrottamidstod-2026.pdf",
+              "checkedAt": "2026-12-11T10:33:25.072Z"
             }
           },
           "visit": {
@@ -20003,7 +20373,8 @@
               "25×11 m outdoor pool, 4 lanes; hot tub with massage, slide, children's wading pool, wading pool, cold tub, steam bath.",
               "Gym with view over Miðfjörður; smaller hall for group sessions.",
               "Accessibility improved with a lift and a new toilet for disabled guests.",
-              "No entry 30 min before closing; guests must leave 15 min after closing."
+              "No entry 30 min before closing; guests must leave 15 min after closing.",
+              "Samþykkt gjaldskrá 2026 gefur 1.200 kr. fyrir stakan fullorðinsmiða í sund og 340 kr. fyrir börn á grunnskólaaldri. Gjald í líkamsrækt er sérstakur liður."
             ],
             "links": [
               {
@@ -20013,6 +20384,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/sundlaugin-a-hvammstanga"
+              },
+              {
+                "title": "Heimild og upplýsingar",
+                "url": "https://www.hunathing.is/static/files/Gjaldskrar/2026/gjaldskra-ithrottamidstod-2026.pdf"
               }
             ]
           },
@@ -21846,7 +22221,33 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Sundlaug",
+              "kind": "lap",
+              "length": 16.67,
+              "temperature": [
+                31,
+                32
+              ],
+              "temperatureSource": {
+                "url": "https://hladirsund.is/",
+                "checkedAt": "2026-12-11T10:33:59.065Z"
+              }
+            },
+            {
+              "name": "Vaðlaug",
+              "kind": "leisure",
+              "temperature": [
+                30,
+                31
+              ],
+              "temperatureSource": {
+                "url": "https://hladirsund.is/",
+                "checkedAt": "2026-12-11T10:33:59.065Z"
+              }
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": null,
@@ -21883,12 +22284,17 @@
             "visit": {
               "url": "https://hladirsund.is/",
               "checkedAt": "2026-12-11T10:26:07.140Z"
+            },
+            "poolMeasurements": {
+              "url": "https://hladirsund.is/",
+              "checkedAt": "2026-12-11T10:33:59.065Z"
             }
           },
           "visit": {
             "notes": [
               "Summer only.",
-              "Rekstraraðili skráir 16,67 m sundlaug við 31–32 °C, vaðlaug við 30–31 °C, þrjá heita potta, kalda laug við 6–9 °C og þurra saunu. Útgefin sumaráætlun og 1.200 kr. fullorðinsmiði eiga við 2026."
+              "Rekstraraðili skráir 16,67 m sundlaug við 31–32 °C, vaðlaug við 30–31 °C, þrjá heita potta, kalda laug við 6–9 °C og þurra saunu. Útgefin sumaráætlun og 1.200 kr. fullorðinsmiði eiga við 2026.",
+              "Þriðji heiti potturinn er opnaður við mikla aðsókn. Á þurrsaunubekk skal sitja á handklæði."
             ],
             "links": [
               {
@@ -21916,6 +22322,13 @@
               "publisher": "hvalfjardarsveit.is",
               "caption": "Utomhuspool",
               "cover": true
+            },
+            {
+              "url": "https://hladirsund.is/images/obstacle.jpg",
+              "source": "https://hladirsund.is/",
+              "publisher": "Sundlaugin að Hlöðum",
+              "caption": "Uppblásin þrautabraut á viðburðardögum",
+              "cover": false
             }
           ]
         }
@@ -25504,7 +25917,15 @@
             {
               "name": "16,6 m innilaug",
               "kind": "lap",
-              "length": 16.6
+              "length": 16.6,
+              "temperature": [
+                30,
+                30
+              ],
+              "temperatureSource": {
+                "url": "https://www.langanesbyggd.is/is/thjonusta/ithrottir-og-tomstundir/ithrottamannvirki",
+                "checkedAt": "2026-12-11T10:33:25.072Z"
+              }
             }
           ],
           "amenities": {
@@ -25563,8 +25984,8 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.langanesbyggd.is/static/files/Gjaldskrar/2026/gjaldskra-vers-2026.pdf",
-              "checkedAt": "2026-12-11T10:24:03.503Z"
+              "url": "https://www.langanesbyggd.is/is/thjonusta/ithrottir-og-tomstundir/ithrottamannvirki",
+              "checkedAt": "2026-12-11T10:33:25.072Z"
             },
             "poolMeasurements": {
               "url": "https://www.langanesbyggd.is/is/thjonusta/ithrottir-og-tomstundir/ithrottamannvirki",
@@ -25576,7 +25997,8 @@
               "Innilaug 16,6 m, ~30°C; tveir heitir pottar, gufubað og infrarauður saunaklefi á neðstu hæð.",
               "33 x 22 m íþróttasalur og vel búinn þreksalur í sömu miðstöð; þreksalur opinn þegar formleg starfsemi er í húsinu.",
               "Forstöðumaður Sigurbjörn Veigar Friðgeirsson.",
-              "Stakur miði fyrir 18 ára og eldri kostar 1.200 kr. samkvæmt gjaldskrá Vers 2026."
+              "Stakur miði fyrir 18 ára og eldri kostar 1.200 kr. samkvæmt gjaldskrá Vers 2026.",
+              "Vetraropnun laugarinnar er skráð 15:00–19:30 á virkum dögum og 11:00–16:00 á laugardögum. Þreksalurinn opnar fyrr á virkum dögum. Innilaugin er um 30 °C. Gufubað og innrauður klefi eru aðskilin."
             ],
             "links": [
               {
@@ -27028,7 +27450,8 @@
                 "url": "https://reykjavik.is/sundlaugar/afgreidslutimi",
                 "checkedAt": "2026-12-07T19:03:18.556Z"
               },
-              "notes": []
+              "notes": [],
+              "facilityOnly": true
             }
           ],
           "holidays": [],
@@ -27172,8 +27595,8 @@
               "checkedAt": "2026-12-10T21:26:00.000Z"
             },
             "visit": {
-              "url": "https://reykjavik.is/vesturbaejarlaug",
-              "checkedAt": "2026-12-10T21:26:00.000Z"
+              "url": "https://reykjavik.is/adgengi-i-sundlaugum",
+              "checkedAt": "2026-12-11T10:29:50.997Z"
             },
             "poolMeasurements": {
               "url": "https://reykjavik.is/vesturbaejarlaug",
@@ -27185,7 +27608,8 @@
               "Skólasund og æfingar frá lok ágúst fram í júní — hluti lauga upptekinn.",
               "Two saunas plus one large infrared sauna, added 2025; eimbað (steam) on site.",
               "Sánur og innrauð sána opna klukkan 10:00 á laugardögum og sunnudögum (saunas open from 10:00 Sat–Sun).",
-              "Eimbaðið er alltaf lokað á föstudögum milli kl 13–15 vegna djúpþrifa (steam closed Fridays 13:00–15:00 for deep cleaning)."
+              "Eimbaðið er alltaf lokað á föstudögum milli kl 13–15 vegna djúpþrifa (steam closed Fridays 13:00–15:00 for deep cleaning).",
+              "Lyfta á milli barna- og aðallaugar þjónar báðum laugum. Sérklefanum og laugarsvæðinu má ná án þrepa. Þrep eru að almennum búningsklefum og hurðin í eimbaðið er þung."
             ],
             "links": [
               {
@@ -27203,6 +27627,10 @@
               {
                 "url": "https://reykjavik.is/en/news/2026/holiday-hours-swimming-pools-museums-libraries-geothermal-beach-and-family-park-and-zoo",
                 "title": "Jóla- og áramótaopnun"
+              },
+              {
+                "title": "Aðgengi í sundlaugum Reykjavíkur",
+                "url": "https://reykjavik.is/adgengi-i-sundlaugum"
               }
             ]
           },
