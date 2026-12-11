@@ -629,7 +629,7 @@ const norwegianPages = {
 };
 const norwegianNow = new Date("2026-12-08T17:00:00Z");
 
-test("Norwegian wiring registry covers reviewed venues, five of them browser-only", async () => {
+test("Norwegian wiring registry covers reviewed venues with scoped browser fallbacks", async () => {
   const snapshot = await pilot("no");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
   assert.ok(norwegianPools.length >= 59, "Norwegian registry lost reviewed coverage");
@@ -641,9 +641,10 @@ test("Norwegian wiring registry covers reviewed venues, five of them browser-onl
     assert.match(entry.url(entry.id), /^https:\/\//u);
     assert.equal(entry.url("no-not-a-pool"), undefined);
   }
-  // The five JavaScript-only venues are wired with the Playwright
+  // The JavaScript-only venues are wired with the Playwright
   // browser source; the others in this registry refresh by plain fetch only.
-  for (const id of ["no-jessheimbadet", "no-nes-svommehall", "no-orklandbadet", "no-ringeriksbadet", "no-hoyangerbadet"]) {
+  const browserIds = ["no-jessheimbadet", "no-nes-svommehall", "no-orklandbadet", "no-ringeriksbadet", "no-hoyangerbadet","no-rjukanbadet"];
+  for (const id of browserIds) {
     const entry = norwegianPools.find(item => item.id === id);
     assert.ok(entry, id);
     assert.equal(entry.browser, true);
@@ -652,8 +653,8 @@ test("Norwegian wiring registry covers reviewed venues, five of them browser-onl
   for (const entry of norwegianPools.filter(item => !item.browser)) {
     assert.equal(entry.browser, undefined);
   }
-  assert.equal(norwegianPools.filter(entry => entry.browser).length, 5);
-  assert.equal(norwegianBrowserUrls.length, 5);
+  assert.equal(norwegianPools.filter(entry => entry.browser).length, browserIds.length);
+  assert.equal(norwegianBrowserUrls.length, browserIds.length);
 });
 
 test("Norwegian municipal and Drammen registries wire each venue only once", async () => {
@@ -784,17 +785,17 @@ const norwegianJessheimRendered = `<table><tr><th>Standard åpningstider</th><th
 <tr><td>Romjul Fra: 27. desember 2026 Til: 31. desember 2026</td><td>09:00 - 17:00</td></tr>
 <tr><td>Nyttår 1. januar 2027</td><td>STENGT</td></tr></table>`;
 
-test("Norwegian browser source renders only the five verified pages", async () => {
+test("Norwegian browser source renders only the six verified pages", async () => {
   let reads = 0;
   const read = async url => { reads += 1; return `rendered ${url}`; };
   for (const url of norwegianBrowserUrls) {
     assert.equal(await norwegianBrowserSource(url, "text", "GET", read), `rendered ${url}`);
   }
-  assert.equal(reads, 5);
+  assert.equal(reads, 6);
   assert.equal(await norwegianBrowserSource("https://www.jessheimbadet.no/", "text", "GET", read), undefined);
   assert.equal(await norwegianBrowserSource(norwegianBrowserUrls[0], "json", "GET", read), undefined);
   assert.equal(await norwegianBrowserSource(norwegianBrowserUrls[0], "text", "POST", read), undefined);
-  assert.equal(reads, 5);
+  assert.equal(reads, 6);
 });
 
 test("Norwegian browser fallback refuses edition expiry and allows other failures", () => {
@@ -1125,7 +1126,7 @@ const danishNow = new Date("2026-12-08T17:00:00Z");
 test("Danish wiring registry covers the reviewed venue adapters", async () => {
   const snapshot = await pilot("dk");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  assert.ok(danishPools.length >= 161, "Danish registry lost reviewed coverage");
+  assert.ok(danishPools.length >= 167, "Danish registry lost reviewed coverage");
   assert.equal(new Set(danishPools.map(entry => entry.id)).size, danishPools.length);
   for (const entry of danishPools) {
     assert.ok(ids.has(entry.id), entry.id);
@@ -1395,21 +1396,21 @@ test("Finnish wiring registry covers the validated venues", async () => {
   // These venues use a direct supplemental page URL.
   assert.deepEqual(finnishPools.filter(entry => entry.extraUrl).map(entry => entry.id).sort(), [
     "fi-aanekosken-uimahalli-vesivelho", "fi-alavuden-uimahalli", "fi-hameenlinnan-uimahalli", "fi-inkeroisten-uimahalli",
-    "fi-kuusankosken-uimahalli", "fi-lammin-uimahalli", "fi-lappeenrannan-uimahalli",
+    "fi-kankaanpaan-uimahalli", "fi-kuusankosken-uimahalli", "fi-lammin-uimahalli", "fi-lappeenrannan-uimahalli",
     "fi-lauritsalan-uimahalli",
     "fi-leivonmaen-uimahalli", "fi-levi-hotel-spa", "fi-nokian-uimahalli",
-    "fi-porvoon-uimahalli", "fi-seinajoen-uimahalli", "fi-suolahden-uimahalli", "fi-uimahalli-vesihiisi", "fi-valkealatalon-uimahalli",
+    "fi-porvoon-uimahalli", "fi-seinajoen-uimahalli", "fi-suolahden-uimahalli", "fi-uimahalli-vesihiisi", "fi-valkealatalon-uimahalli", "fi-xo-center-spa",
   ]);
 });
 
 test("Finnish wiring excludes the unvalidated, JS-only and record-shaped venues", async () => {
   // Katariina + Karhula: kotka.fi unvalidated from this VM. Kitee: JS
-  // shell, needs a content-checked browser source. Kuhmo + Ikaalinen return dated
+  // shell, needs a content-checked browser source. Kuhmo returns dated
   // records over plain text, not { hours, exceptions } over HTML.
   const snapshot = await pilot("fi");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
   for (const id of ["fi-kotkan-uimala-katariina", "fi-karhulan-uimahalli", "fi-kiteen-uimahalli-vespeli",
-    "fi-kuhmon-uimahalli", "fi-ikaalisten-kylpyla"]) {
+    "fi-kuhmon-uimahalli"]) {
     assert.ok(!finnishPools.some(entry => entry.id === id), id);
     assert.ok(ids.has(id), `${id} exists in the catalogue but stays unwired`);
   }

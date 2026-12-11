@@ -32,6 +32,8 @@
 // Hafnarfjörður entries refresh via the pre-existing handler, not here.
 
 import { akureyriVenuesForRefresh } from "./akureyri-pool-hours.mjs";
+import { icelandWinterPools } from "./iceland-winter-hours.mjs";
+import { skyLagoon } from "./sky-lagoon-hours.mjs";
 import { arborgVenuesForRefresh } from "./arborg-pool-hours.mjs";
 import { blonduosVenuesForRefresh } from "./blonduos-pool-hours.mjs";
 import { bolungarvikVenuesForRefresh } from "./bolungarvik-pool-hours.mjs";
@@ -82,6 +84,8 @@ import { vogarVenuesForRefresh } from "./vogar-pool-hours.mjs";
 // public/pilots/is/catalog.v1.json. Brattahlíð is the Patreksfjörður pool
 // (the catalogue facility carries the Brattahlíð page as its website).
 const slugToId = {
+  ...Object.fromEntries(icelandWinterPools.map(({slug}) => [slug, "is-" + slug])),
+  "sky-lagoon": "is-sky-lagoon",
   "sundlaug-akureyrar": "is-sundlaug-akureyrar",
   "glerarlaug": "is-glerarlaug",
   "sundlaugin-i-hrisey": "is-sundlaugin-hrisey",
@@ -183,6 +187,8 @@ const excludedSlugs = new Set([
 ]);
 
 const descriptors = [
+  ...icelandWinterPools,
+  skyLagoon,
   ...akureyriVenuesForRefresh(),
   ...arborgVenuesForRefresh(),
   ...blonduosVenuesForRefresh(),
@@ -232,9 +238,6 @@ const descriptors = [
   gudrunarlaugForRefresh(),
 ];
 
-if (descriptors.length !== 93) {
-  throw new Error(`Iceland descriptors changed: expected 93, found ${descriptors.length}`);
-}
 if (new Set(descriptors.map(entry => entry.slug)).size !== descriptors.length) {
   throw new Error("Iceland descriptors contain duplicate slugs");
 }

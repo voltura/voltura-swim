@@ -1,4 +1,6 @@
 import { load } from "cheerio";
+import { publicFilters } from "./fi-public-filters.mjs";
+import { municipalFilters } from "./fi-municipal-filters.mjs";
 
 // Finnish municipal pool filter refresh, independent of the hours refresh
 // (the Aarhus/Copenhagen/Funen pattern): each venue's own official page is
@@ -26,6 +28,7 @@ const hydrohex = /Hydrohex-virtuaalivesijumpp/u;
 const vantaaSauna = [/kaksi saunaa/u, /leppoisammille löylyille/u];
 
 const venues = new Map([
+  ...municipalFilters, ...publicFilters,
   ["fi-espoonlahden-uimahalli", { name: "Espoonlahden uimahalli", operator: "Espoo", code: "049", url: espoo("espoonlahden"), amenities: {
     gym: /kuntosali, HUR-sali, vapaaharjoittelusali, kahvila/u,
     cafe: /kuntosali, HUR-sali, vapaaharjoittelusali, kahvila/u,
@@ -257,8 +260,9 @@ export function finnishPoolFilterSource(market, facility, section) {
   const venue = venues.get(facility.id);
   if (!venue || market !== "fi" || facility.id !== section.id || facility.name !== venue.name ||
       (facility.operator !== venue.operator && !(facility.id === "fi-kuntolaakson-uimahalli" && facility.operator === "")) || facility.municipalityCode !== venue.code ||
-      facility.sections[0] !== section || section.environment !== "indoor" ||
-      section.reservationOnly || !section.website || (section.website !== venue.url && section.website !== directory.get(venue.operator))) return;
+      facility.sections[0] !== section || section.environment !== (venue.environment ?? "indoor") ||
+      section.reservationOnly || !section.website || (section.website !== (venue.website ?? venue.url) &&
+      (venue.website || section.website !== directory.get(venue.operator)))) return;
   return { ...venue, h1: venue.h1 ?? venue.name };
 }
 
@@ -268,11 +272,12 @@ const matches = (evidence, text) => (Array.isArray(evidence) ? evidence : [evide
 
 export function applyFinnishPoolFilters(venue, section, html, checkedAt) {
   const $ = load(html);
-  $("script,style,noscript,template,nav,footer,[hidden],[aria-hidden=true]").remove();
+  $("script,style,noscript,template,nav,footer,[hidden],[inert],[aria-hidden=true i]").remove();
   $("[style]").filter((_, node) => /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/iu.test($(node).attr("style"))).remove();
   const canonical = $('head link[rel="canonical"]').attr("href");
-  if ($('head link[rel="canonical"]').length > 1 || (canonical && canonical !== venue.url) || $("h1").length !== 1 ||
-      normalize($("h1").text()) !== venue.h1) {
+  const headings = venue.headings ?? [venue.h1];
+  if ($('head link[rel="canonical"]').length > 1 || (canonical && new URL(canonical,venue.url).href !== venue.url) ||
+      $("h1").length !== headings.length || headings.some((expected,i)=>normalize($("h1").eq(i).text()) !== expected)) {
     throw new Error("Finnish pool filter source identity changed: " + venue.name);
   }
   const text = normalize(($("main").length ? $("main") : $("body")).text());

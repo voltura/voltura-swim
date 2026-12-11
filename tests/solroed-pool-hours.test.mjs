@@ -7,9 +7,9 @@ import {refreshNordicCatalogue} from "../scripts/prepare-nordic-catalogue.mjs";
 import {availability,hoursFor,plannedSwimWindows} from "../src/availability.ts";
 import {statusTimetables} from "../src/status-timetable.ts";
 
-test("only Solrød is assigned from this source cohort",()=>{
+test("Solrød and Ærø each have a single independent collector",()=>{
   assert.equal(danishPools.filter(row=>row.id===solroedPool.id).length,1);
-  assert.equal(danishPools.some(row=>row.id==="dk-aeroe-svoemmehal"),false);
+  assert.equal(danishPools.filter(row=>row.id==="dk-aeroe-svoemmehal").length,1);
 });
 test("Solrød exact official charts and visible editions refresh the real immutable DK catalogue",
   {skip:process.env.DK_SOLROED_LIVE!=="1"},async t=>{

@@ -1,4 +1,6 @@
 import { validateMarketCatalogue } from "./market-catalogue.mjs";
+import { spaFilterSources, applySpaFilters } from "./fi-spa-filters.mjs";
+import { amenityPages, applyAmenityPage } from "./nordic-amenity-pages.mjs";
 import { applyFunenVisitorFilters, funenVisitorFilterSource } from "./funen-visitor-facts.mjs";
 import { applyCopenhagenPoolFilters, copenhagenPoolFilterSource } from "./copenhagen-pool-filters.mjs";
 import { aarhusPoolFilterSource, applyAarhusPoolFilters } from "./aarhus-pool-filters.mjs";
@@ -9,7 +11,7 @@ import { fetchNordicSource, tryNordicSource } from "./nordic-source-resilience.m
 
 // Filter pages have independent evidence and may succeed even when a timetable fails.
 export async function refreshNordicFilters({ candidate, facility, index, checkedAt, plan, canStartSource,
-  sharedDownload, ordinaryDownload, requiredPage, fetchImpl, finnishFailures, danishFailures, report, onDanishFilterSource }) {
+  sharedDownload, ordinaryDownload, requiredPage, fetchImpl, finnishFailures, danishFailures, norwegianFailures, icelandFailures, report, onDanishFilterSource }) {
   const { market } = candidate;
   const section = facility.sections[0];
   const copenhagenFilters = copenhagenPoolFilterSource(market, facility, section);
@@ -21,20 +23,29 @@ export async function refreshNordicFilters({ candidate, facility, index, checked
     funenVisitorFilterSource(market, facility, section);
   const filterSources = filterUrl ? [{ url: filterUrl }] : [];
   if (municipalFilters?.access) filterSources.push({ url: municipalFilters.access.url, access: municipalFilters.access });
-  for (const { url: factsUrl, access } of filterSources) {
+  for (const page of amenityPages(market,facility)) {
+    filterSources.push({url:page.url, page, apply:applyAmenityPage, adapter:"amenityPage"});
+  }
+  for (const page of spaFilterSources(market, facility)) {
+    filterSources.push({url:page.url, page, apply:applySpaFilters, adapter:"finnishSpaFilters"});
+  }
+  const failures = {no:norwegianFailures,is:icelandFailures,fi:finnishFailures,dk:danishFailures}[market];
+  for (const { url: factsUrl, access, page, apply, adapter } of filterSources) {
     if (plan) {
       const descriptor = finnishFilters || aarhusFilters;
-      const keys = access ? ["accessible"] : descriptor && Object.keys({ ...descriptor.amenities, ...descriptor.absent });
-      plan(section.id, "filters", finnishFilters ? "finnishPoolFilters" : "danishFilters", factsUrl, keys);
+      const keys = access ? ["accessible"] : page?.keys ?? municipalFilters?.keys ??
+        (descriptor && Object.keys({ ...descriptor.amenities, ...descriptor.absent }));
+      plan(page?.sectionId ?? section.id, "filters", adapter ?? (finnishFilters ? "finnishPoolFilters" : "danishFilters"), factsUrl, keys);
       continue;
     }
     if (!canStartSource()) return false;
     const verified = await tryNordicSource(`${facility.name} · filters · ${factsUrl}`, async () => {
       const draft = structuredClone(facility);
-      const html = await sharedDownload(factsUrl, (municipalFilters || spaFilters) && ordinaryDownload
+      const html = await sharedDownload(factsUrl, (page || municipalFilters || spaFilters) && ordinaryDownload
         ? url => fetchNordicSource(url, { fetchImpl, retries: 0 })
         : requiredPage);
-      if (access) applyMunicipalPoolAccess(access, draft.sections[0], html, checkedAt);
+      if (page) apply(page, draft.sections.find(s => s.id === page.sectionId), html, checkedAt);
+      else if (access) applyMunicipalPoolAccess(access, draft.sections[0], html, checkedAt);
       else if (copenhagenFilters) applyCopenhagenPoolFilters(copenhagenFilters, draft.sections[0], html, checkedAt);
       else if (aarhusFilters) applyAarhusPoolFilters(aarhusFilters, draft.sections[0], html, checkedAt);
       else if (finnishFilters) applyFinnishPoolFilters(finnishFilters, draft.sections[0], html, checkedAt);
@@ -43,10 +54,10 @@ export async function refreshNordicFilters({ candidate, facility, index, checked
       else applyFunenVisitorFilters(draft, draft.sections[0], html, { url: factsUrl, checkedAt });
       validateMarketCatalogue(market, { ...candidate, cardThumbnails: undefined, facilities: [draft] });
       return draft;
-    }, finnishFilters ? finnishFailures : danishFailures, report);
-    if (!finnishFilters) onDanishFilterSource(section.id, { url: factsUrl, parsed: Boolean(verified) });
+    }, failures, report);
+    if (market === "dk") onDanishFilterSource(section.id, { url: factsUrl, parsed: Boolean(verified) });
     if (verified) {
-      Object.assign(section, structuredClone(verified.sections[0]));
+      verified.sections.forEach((updated,i) => Object.assign(facility.sections[i], structuredClone(updated)));
       if (verified.babysim) facility.babysim = verified.babysim;
       candidate.facilities[index] = verified;
       candidate.generatedAt = checkedAt;

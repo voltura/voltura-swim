@@ -2,6 +2,12 @@
 
 The publisher continues on the existing systemd timers. Dot (Isaac) and Muse (Musse) are independent research workers. This tooling does not enable, disable or reschedule either worker or any publisher job.
 
+## Reading coverage
+
+Status counts facilities. Filter coverage counts individual answers across sections. A confirmed no counts as known. Unknown can mean the venue never publishes that detail. Select a filter in the market review queue to see its gaps independently of hours. The summary JSON includes yes, no and unknown per filter. When using a previous snapshot, gained and lost count moves between unknown and a known answer, while changed counts reversals. These comparisons use matching section IDs.
+
+Unassigned counts stored swim programmes without a collector or documented review. Manual reviews have a dated reason and remain visible after their deadline. Sections without any programme are a separate gap.
+
 ## Windows dashboard
 
 Start `node scripts/collection-dashboard.mjs` from the repository root with Node 26 and open [the local report](http://127.0.0.1:5187/). Only the computer running the server can connect directly. Keep the report out of public hosting and tunnels. Any local process with access to this port can read it. The server never starts jobs or writes to the publisher.

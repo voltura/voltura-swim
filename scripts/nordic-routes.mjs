@@ -94,8 +94,8 @@ export function planNordicSections(route, facility, plan) {
     "stavanger", "aarhus", "drammen", "norwegian", "iceland", "danish", "finnish", "mariehamn",
     "finstrom", "copenhagen", "odense"].find(key => route[key]) ?? "oslo";
   plan(section.id, "hours", adapter, url, undefined, route[adapter]?.through);
-  for (const id of route.danish?.additionalHours ?? []) {
-    if (facility.sections.some(s => s.id === id)) plan(id, "hours", adapter, url);
+  for (const id of route[adapter]?.additionalHours ?? []) {
+    if (facility.sections.some(s => s.id === id)) plan(id, "hours", adapter, url, undefined, route[adapter].through);
   }
   for (const id of route.danish?.statusSections ?? []) {
     if (facility.sections.some(s => s.id === id)) plan(id, "status", adapter, route.danish.statusUrl);

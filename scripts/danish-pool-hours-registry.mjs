@@ -8,6 +8,7 @@ import { hjortespringbadetPool } from "./hjortespringbadet-hours.mjs";
 import { horsensId, horsensUrl, parseHorsensPool } from "./horsens-pool-hours.mjs";
 import { faaborgPool } from "./faaborg-pool-hours.mjs";
 import { danishLocalSwimPools } from "./danish-local-swim-hours.mjs";
+import { winterPublicPools } from "./danish-winter-public-hours.mjs";
 import { danishOutdoorSeasonStatus } from "./danish-outdoor-season-status.mjs";
 import { lyngbyPool } from "./danish-gapfill-round5-pool-hours.mjs";
 // Wired registry — scripts/prepare-nordic-catalogue.mjs refreshes exactly
@@ -145,6 +146,7 @@ import { easternSchoolPools } from './eastern-school-pool-hours.mjs';
 export const danishPools = [
   ...danishOutdoorSeasonStatus,
   ...danishLocalSwimPools,
+    ...winterPublicPools,
   faaborgPool,
   hjortespringbadetPool,
   { id: horsensId, url: horsensUrl, parse: parseHorsensPool },

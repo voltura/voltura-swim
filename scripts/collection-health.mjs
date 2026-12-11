@@ -116,7 +116,8 @@ export async function collectionHealth(catalogue, now = new Date(), previous, re
   const routes = await collectionRoutes(catalogue, now, refresh);
   const prior = new Map(previous?.facilities.map(f => [f.id, f]));
   const summary = { market, at: now.toISOString(), generatedAt: catalogue.generatedAt, facilities: catalogue.facilities.length,
-    sections: 0, upcoming: [], hoursWithoutRoute: [], newHoursWithoutRoute: [], maintenance: {}, statuses: {}, knownFields: {}, reasons: {}, gained: [], lost: [], added: [], removed: [] };
+    filters: Object.fromEntries(amenityKeys.map(key => [key, { yes:0, no:0, unknown:0, gained:0, lost:0, changed:0 }])),
+    manualHours: [], sections: 0, upcoming: [], hoursWithoutRoute: [], newHoursWithoutRoute: [], maintenance: {}, statuses: {}, knownFields: {}, reasons: {}, gained: [], lost: [], added: [], removed: [] };
   const registry = [], queue = [], groups = new Map();
   for (const f of catalogue.facilities) {
     const current = status(f, f.sections, now, clock);
@@ -150,12 +151,24 @@ export async function collectionHealth(catalogue, now = new Date(), previous, re
         } else value.mode = field === "hours" && route ? "venue-handler" : "unclassified";
         if (value.known) increment(summary.knownFields, field);
       }
+      const previousSection = old?.sections.find(item => item.id === s.id);
+      for (const key of amenityKeys) {
+        const counts = summary.filters[key];
+        const answer = evidence[key].available;
+        counts[answer === null ? "unknown" : answer ? "yes" : "no"]++;
+        if (!previousSection) continue;
+        const before = previousSection.amenities[key]?.available ?? null;
+        if (before !== answer) counts[before === null ? "gained" : answer === null ? "lost" : "changed"]++;
+      }
+      if (!route && evidence.hours.known && evidence.hours.reason) {
+        const {mode, reviewBy, reason} = evidence.hours;
+        summary.manualHours.push({section:s.id, mode, reviewBy, overdue:reviewBy < clock.date, reason});
+      }
       increment(summary.maintenance, evidence.hours.mode);
       const review = reviewWindow(s.hours, evidence.hours, clock.date);
       if (review) summary.upcoming.push({...review, name:f.name, section:s.id});
       if (evidence.hours.known && !route && evidence.hours.mode === "unclassified") {
         summary.hoursWithoutRoute.push(s.id);
-        const previousSection = old?.sections.find(item => item.id === s.id);
         if (previous && !previousSection?.hours.some(g => g.kind === "swim")) summary.newHoursWithoutRoute.push(s.id);
       }
       const row = { market, facility: f.id, name: f.name, section: s.id, status: result, reason,
@@ -167,17 +180,20 @@ export async function collectionHealth(catalogue, now = new Date(), previous, re
         const group = url || s.website || s.sources.hours.url || "";
         if (field === "hours") groups.set(group, (groups.get(group) ?? 0) + 1);
         queue.push({ priority, market, facility: f.id, name: f.name, section: s.id, field, action,
-          url: group, checkedAt: evidence[field]?.checkedAt, mode: evidence[field]?.mode, reviewBy: evidence[field]?.reviewBy,
+          url: group, checkedAt: evidence[field]?.checkedAt, mode: evidence[field]?.mode, reviewReason: evidence[field]?.reason, reviewBy: evidence[field]?.reviewBy,
           adapter: evidence[field]?.adapter ?? (field === "hours" ? route?.adapter : undefined), reservationOnly: row.reservationOnly });
       };
       if (reason || (!route && evidence.hours.known)) {
         const action = evidence.hours.mode === "manual" ? "manual-review" : reason ?? "review-refresh-route";
-        const priority = reason === "stale-evidence" ? (route ? 1 : 2) :
+        const priority = evidence.hours.reviewBy < clock.date ? 1 : reason === "stale-evidence" ? (route ? 1 : 2) :
           !route && evidence.hours.known ? 2 : row.reservationOnly || row.outdoor ? 4 : 3;
         add(priority, "hours", action, route?.url ?? s.sources.hours.url);
       }
       for (const key of ["admission", "dimensions", "temperature", "visitor", ...amenityKeys]) {
-        if (!evidence[key].known) add(5, key, "research", sources.find(r => r.field === key || r.keys?.includes(key))?.url ?? s.website);
+        if (!evidence[key].known) {
+          const source = sources.find(r => r.field === key || r.keys?.includes(key));
+          add(source && amenityKeys.includes(key) ? 2 : 5, key, "research", source?.url ?? s.website);
+        }
       }
     }
   }
