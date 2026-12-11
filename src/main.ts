@@ -3,6 +3,7 @@ import { activeMarket, availableMarkets, isMarket, isMarketChooser, localizedMar
 import { locateMarket, marketChooserView, updateMarketLocationStatus, type MarketLocationStatus } from "./market-chooser";
 import { catalogueIntro } from "./market-translations";
 import { addDays, localClock, planDateCount, swimDurations, time } from "./availability";
+import { detailedTimetable } from "./status-timetable";
 import { applyPalette, defaultTheme, isTheme, themeIds, themeSwatchStyle, type Theme } from "./appearance";
 import appleMapsIcon from "./assets/apple-maps.svg";
 import googleMapsIcon from "./assets/google-maps.svg";
@@ -37,7 +38,7 @@ import { refreshSourceText, toggleSourceOriginal } from "./source-text";
 import { replayTourLabel, welcomeSeenKey } from "./tour-menu";
 import { installTooltips } from "./tooltips";
 import { watchForAppUpdates } from "./updates";
-import { backToTopButton, coverageLocationButton, facilityCard, facilityCardRoute, facilityDetail, formattedDate, laneRows, statusText, type DetailTab, type ViewContext } from "./views";
+import { backToTopButton, coverageLocationButton, facilityCard, facilityCardRoute, facilityDetail, formattedDate, laneRows, mapAvailabilitySummary, type DetailTab, type ViewContext } from "./views";
 import { facilityThumbnails, gallery, type Photo } from "./photos";
 
 const travelModes = [["", "routeDefault", "directions"], ["driving", "driving", "car"], ["transit", "transit", "train"],
@@ -1270,7 +1271,7 @@ function renderBackgroundResults() {
   } else renderResults();
 }
 
-function emptySearch(recovery: ReturnType<typeof directoryRecovery>, showUnconfirmed: boolean) {
+function emptySearch(recovery: ReturnType<typeof directoryRecovery>, showUnconfirmed: boolean, now: Date, online: boolean, date?: string) {
   const heading = recovery.kind === "coverage" ? "noPoolListing" : "noResults";
   let actions: string;
   switch (recovery.kind) {
@@ -1296,7 +1297,8 @@ function emptySearch(recovery: ReturnType<typeof directoryRecovery>, showUnconfi
       const pools = recovery.pools.flatMap(({ facility, sections }) => sections.map(section => {
         const label = facility.sections.length > 1 ? `${facility.name} · ${section.name}` : facility.name;
         const source = href(section.sources.hours.url);
-        return `<li><div><strong>${e(label)}</strong><span class="badge unconfirmed">${icon("info", 15)}${tHtml("unconfirmed")}</span></div>
+        const message = detailedTimetable(facility, [section], now, online, date) ? "timetableNoMatch" : "unconfirmed";
+        return `<li><div><strong>${e(label)}</strong><span class="badge unconfirmed">${icon("info", 15)}${tHtml(message)}</span></div>
           ${source === "#" ? "" : `<a href="${source}" data-recovery-focus="${e(facility.id + "/" + section.id)}"
             aria-label="${e(t("officialHours") + " · " + label)}">${tHtml("officialHours")}</a>`}</li>`;
       })).join("");
@@ -1487,7 +1489,7 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
       ${backToTopButton(t("backToTop"), guide ? "conditional" : "inline")}</div>` : "";
     const emptyMarkup = !emptyResult ? "" : !guide || scope.municipality && !guideOperator
       ? emptySearch(directoryRecovery(facilities, activeFilters, point, now, online),
-        !filtersChanged && Boolean(target.querySelector(".recovery-hours[open]")))
+        !filtersChanged && Boolean(target.querySelector(".recovery-hours[open]")), now, online, activeFilters.plan?.date)
       : `<div class="empty"><h2 class="empty-message">${icon("search", 22)}${tHtml("noResults")}</h2>
         ${guideOperator ? `<button class="button" data-action="clear">${tHtml("clear")}</button>` : ""}</div>`;
     const matchingCards = listResults.length
@@ -1676,14 +1678,8 @@ function fitFeatures(rows: HTMLElement[]) {
 
 function updateMap(active: SwimMap, results: ReturnType<typeof findFacilities>, framingSections?: ReadonlySet<string>) {
   const current = ctx();
-  active.update(results, locationFix?.point, t("yourLocation"), (result, section) => facilityCardRoute(result, section).link, t("directions"), (result, section) => {
-    const status = result.sectionStatuses.get(section.id) ?? result.status;
-    const match = result.planMatches.get(section.id);
-    return { kind: status.kind, label: statusText(status, current, { planned: Boolean(result.planned), upcoming: result.facility.upcoming,
-      reservationOnly: section.reservationOnly }),
-      hours: match ? time(match.start) + "–" + time(match.end)
-        : status.today.map(window => time(window.start) + "–" + time(window.end)).join(" · ") };
-  }, locationPending, framingSections);
+  active.update(results, locationFix?.point, t("yourLocation"), (result, section) => facilityCardRoute(result, section).link, t("directions"),
+    (result, section) => mapAvailabilitySummary(result, section, current), locationPending, framingSections);
 }
 
 function toast(key: Message) {

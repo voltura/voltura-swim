@@ -212,10 +212,12 @@ test("the Swedish phone empty search exposes official hours and preselects a kno
   await page.locator('[data-action="open-filter"]').tap();
   const official = page.getByRole("link", { name: /Officiella öppettider.*Eriksdalsbadet/u });
   assert.equal(await official.isVisible(), false);
-  await page.getByText("Visa bad med obekräftade öppettider").tap();
+  await page.getByText("Kontrollera öppettider hos baden").tap();
   await official.waitFor();
   assert.equal(await official.getAttribute("href"), section.sources.hours.url);
-  assert.equal(await page.locator(".recovery-pools .badge.unconfirmed").count(), 1);
+  const recoveryBadge = page.locator(".recovery-pools .badge.unconfirmed");
+  assert.equal(await recoveryBadge.count(), 1);
+  assert.equal((await recoveryBadge.textContent()).trim(), "Inga öppettider för det här urvalet");
   assert.equal(await page.locator('[data-action="open-filter"]').getAttribute("aria-pressed"), "true");
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
 
@@ -227,6 +229,20 @@ test("the Swedish phone empty search exposes official hours and preselects a kno
   assert.equal(await page.locator('#pool-report [name="municipality"]').inputValue(), "Danderyd");
   await page.locator('dialog [data-action="close"]').tap();
   assert.equal(await report.evaluate(button => button === document.activeElement), true);
+});
+
+test("empty-search recovery with no timetable says there are no current hours", async t => {
+  const page = await openPage(t, { ...devices["iPhone 13"], viewport: { width: 320, height: 700 } });
+  await page.clock.setFixedTime(new Date("2026-12-07T08:00:00Z"));
+  await serveSearchFixture(page, section => { section.hours = []; section.exceptions = []; section.holidays = []; });
+  await page.goto(origin + "/sv/", { waitUntil: "domcontentloaded" });
+  await page.locator("#filtered-cards .card").first().waitFor();
+  await page.locator("#query").fill(poolName);
+  await page.locator('[data-action="open-filter"]').tap();
+  await page.getByText("Kontrollera öppettider hos baden").tap();
+  const badge = page.locator(".recovery-pools .badge.unconfirmed");
+  await badge.waitFor();
+  assert.equal((await badge.textContent()).trim(), "Inga aktuella öppettider finns");
 });
 
 test("the mobile planner carries a localized swim duration and the exact programme through a shared link", async t => {
@@ -1008,7 +1024,7 @@ test("the installed service worker can reload the directory and its catalogue of
   await page.context().route(`${dataHost}data/**`, route => route.abort("internetdisconnected"));
   await page.context().setOffline(true);
   await page.reload({ waitUntil: "domcontentloaded" });
-  await page.getByText("Offline. Live availability is unconfirmed.", { exact: true }).waitFor();
+  await page.getByText("Offline. Live availability is not available.", { exact: true }).waitFor();
   await page.getByRole("searchbox").fill(poolName);
   await page.locator("#filtered-cards").getByRole("link", { name: poolName, exact: true }).waitFor();
 });

@@ -1,0 +1,151 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { registerHooks } from "node:module";
+import test from "node:test";
+import { hoursFor } from "../src/availability.ts";
+import { pirkanmaaPools, pirkanmaaValkeakoski as valke } from "../scripts/pirkanmaa-pool-hours.mjs";
+import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
+
+registerHooks({resolve(specifier,context,next) {
+  return next(context.parentURL?.includes("/src/") && /^\.\/[a-z-]+$/u.test(specifier) ? specifier+".ts" : specifier,context);
+}});
+const { findFacilities, initialFilters } = await import("../src/directory.ts");
+const [nokia,ori] = pirkanmaaPools;
+const now = new Date("2026-12-11T10:00:00Z");
+const base = JSON.parse(await readFile(new URL("../public/pilots/fi/catalog.v1.json",import.meta.url),"utf8"));
+delete base.cardThumbnails;
+base.facilities=base.facilities.filter(f=>[nokia.id,ori.id,"fi-valkeakosken-uimahalli"].includes(f.id));
+const markup = await Promise.all(["nokia","nokia-holiday","orivesi","valkeakoski"].map(p=>readFile(new URL("./fixtures/pirkanmaa-"+p+".html",import.meta.url),"utf8")));
+const responses=new Map([[nokia.url,markup[0]],[nokia.extraUrl,markup[1]],[ori.url,markup[2]],[valke.url,markup[3]]]);
+const collect=(snapshot,stamp,changes=new Map())=>refreshNordicCatalogue(snapshot,{now:stamp,report(){},
+  fetchImpl:async (url,init)=>{
+    if(url===valke.url) {assert.equal(new Headers(init.headers).get("accept-language"),"fi-FI,fi;q=0.9");}
+    return new Response(changes.get(url)??responses.get(url)??"",{status:responses.has(url)?200:404,headers:{"content-type":"text/html"}});
+  }});
+const find=(c,id)=>c.facilities.find(f=>f.id===id);
+const plan=(facility,date,minute,length=0,duration=30,at=now)=>findFacilities([facility],{...initialFilters(),length,plan:{date,minute,duration,length}},
+  "nearest-open",{lat:61.48,lon:23.5},at,true).map(f=>f.facility.id);
+
+test("Pirkanmaa visits preserve cashier cutoff, water and admission scope on exact edition dates",async()=>{
+  const replay=await collect(base,now), n=find(replay,nokia.id), o=find(replay,ori.id);
+  const [sn, en]=n.sections[0].hours, [so,eo]=o.sections[0].hours;
+  assert.equal(sn.facilityOnly,true);assert.equal(so.facilityOnly,true);
+  assert.deepEqual(hoursFor(n.sections[0],sn,"2026-12-23"),[{start:420,end:930}]);
+  assert.deepEqual(hoursFor(n.sections[0],en,"2026-12-23"),[{start:420,end:885}]);
+  assert.deepEqual(hoursFor(n.sections[0],sn,"2026-12-24"),[]);
+  assert.deepEqual(hoursFor(n.sections[0],sn,"2027-01-06"),[{start:720,end:1170}]);
+  assert.equal(hoursFor(o.sections[0],so,"2026-12-23"),null);
+  assert.equal(hoursFor(o.sections[0],eo,"2027-01-06"),null);
+  assert.deepEqual(hoursFor(o.sections[0],so,"2026-12-24"),[]);
+  assert.deepEqual(plan(n,"2026-12-23",410),[]);
+  assert.deepEqual(plan(n,"2026-12-23",880),[nokia.id]);
+  assert.deepEqual(plan(n,"2026-12-23",885),[]);
+  assert.deepEqual(plan(n,"2026-12-23",880,25),[]);
+  assert.deepEqual(plan(n,"2026-12-22",410),[]);
+  assert.deepEqual(plan(o,"2026-12-22",1135),[ori.id]);
+  assert.deepEqual(plan(o,"2026-12-22",1140),[]);
+  assert.deepEqual(plan(o,"2026-12-23",700),[]);
+  const v=find(replay,valke.id), [sv,ev]=v.sections[0].hours;
+  assert.equal(sv.facilityOnly,true);
+  assert.deepEqual(hoursFor(v.sections[0],sv,"2026-12-23"),[{start:480,end:1065}]);
+  assert.deepEqual(hoursFor(v.sections[0],ev,"2026-12-31"),[{start:360,end:1020}]);
+  assert.deepEqual(hoursFor(v.sections[0],sv,"2027-01-06"),[]);
+  assert.deepEqual(plan(v,"2026-12-23",1015),[valke.id]);
+  assert.deepEqual(plan(v,"2026-12-23",1020),[]);
+  assert.deepEqual(plan(v,"2026-12-23",1015,25),[]);
+});
+
+test("Changed/missing official pages do not advance last-good proof",async()=>{
+  const first=await collect(base,now), later=new Date(now.getTime()+60000);
+  const extraConflict=markup[1].replace("</main>","<p>23.12. kassa suljetaan aiemmin klo 14.</p></main>");
+  const primaryConflict=markup[0].replace("</main>","<p>Kassa suljetaan arkena nykyään 90 minuuttia ennen hallin sulkemista.</p></main>");
+  for(const [url,html] of [[nokia.extraUrl,"<main></main>"],[nokia.extraUrl,extraConflict],[nokia.url,primaryConflict]]) {
+    const next=await collect(first,later,new Map([[url,html]]));
+    assert.deepEqual(find(next,nokia.id),find(first,nokia.id));
+    assert.equal(find(next,ori.id).sections[0].sources.hours.checkedAt,later.toISOString());
+  }
+  const changed=markup[2].replace("24.12-26.12.2026 suljettu","24.12-26.12.2026 suljettu</li><li>23.12.2026 suljettu");
+  const next=await collect(first,later,new Map([[ori.url,changed]]));
+  assert.deepEqual(find(next,ori.id),find(first,ori.id));
+  const valkeChange=markup[3].replace("</main>","<p>23.12. kassa suljetaan aiemmin klo 16.</p></main>");
+  assert.deepEqual(find(await collect(first,later,new Map([[valke.url,valkeChange]])),valke.id),find(first,valke.id));
+  const expired=await collect(first,new Date("2027-01-07T06:00:00Z"));
+  assert.deepEqual(expired.facilities,first.facilities);
+});
+
+test("Visible nested dated notices invalidate only their own venue and protect Nokia Planner admission",async()=>{
+  const first=await collect(base,now), later=new Date(now.getTime()+60000);
+  const mutations=[
+    "<aside><h3>23.12.</h3><div>Uimahalli on kokonaan suljettu.</div></aside>",
+    "<p>23.12. suljettu.</p>",
+    '<aside role="alert"><h3>22. joulukuuta</h3><div>Uimahalli on poikkeuksellisesti kiinni koko päivän.</div></aside>',
+    "<aside><h3>23.12.</h3><div>Lippukassa suljetaan klo 14.</div></aside>",
+    "<section><div><h3>23.12.</h3></div><div><p>Ei yleisöuintia.</p></div></section>",
+    "<aside role=\"alert\"><h3>23.12.</h3><div>Uimahalli 12–16.</div></aside>",
+  ];
+  for(const [target,url,raw,sibling] of [
+    [nokia,nokia.url,markup[0],ori], [nokia,nokia.extraUrl,markup[1],valke],
+    [ori,ori.url,markup[2],valke], [valke,valke.url,markup[3],nokia],
+  ]){
+    for(const notice of mutations){
+      for(const anchor of ["</main>", "after"]){
+        const edited=anchor==="after"?raw.replace("</main>","</main>"+notice):raw.replace("</main>",notice+"</main>");
+        assert.notEqual(edited,raw);
+        const run=await collect(first,later,new Map([[url,edited]]));
+        const expected=find(first,target.id), actual=find(run,target.id);
+        assert.deepEqual(actual,expected,target.id+" "+anchor+" "+notice);
+        assert.equal(find(run,sibling.id).sections[0].sources.hours.checkedAt,later.toISOString());
+        if(target===nokia){
+          assert.equal(actual.sections[0].sources.hours.checkedAt,now.toISOString());
+          assert.deepEqual(actual.sections[0].photos,expected.sections[0].photos);
+          assert.deepEqual(plan(actual,"2026-12-23",880),[nokia.id]);
+          assert.deepEqual(plan(actual,"2026-12-23",885),[]);
+          // One minute of false re-stamping would still admit this arrival.
+          const expiryProbe=new Date("2026-12-11T13:00:30Z");
+          assert.deepEqual(plan(actual,"2026-12-23",880,0,30,expiryProbe),[]);
+        }
+      }
+    }
+    const safe="<aside><h3>Kahvio 23.12.</h3><div>Suljettu koko päivän.</div></aside>"+
+      "<aside aria-hidden=\"true\"><h3>23.12.</h3><div>Lippukassa suljetaan klo 14.</div></aside>";
+    const edited=raw.replace("</main>",safe+"</main>");
+    const run=await collect(first,later,new Map([[url,edited]]));
+    assert.equal(find(run,target.id).sections[0].sources.hours.checkedAt,later.toISOString());
+  }
+});
+
+test("Only exact Pirkanmaa destinations and the owned programme may be replaced",async()=>{
+  const first=await collect(base,now), later=new Date(now.getTime()+60000);
+  const reopened=await collect(first,later);
+  const date="2026-12-22";
+  for(const [target,sibling] of [[nokia,ori],[ori,valke],[valke,nokia]]){
+    assert.equal(find(reopened,target.id).sections[0].sources.hours.checkedAt,later.toISOString());
+    assert.deepEqual(plan(find(reopened,target.id),date,900,0,30,later),[target.id]);
+
+    const independentlyClosed=structuredClone(first), closed=find(independentlyClosed,target.id), s=closed.sections[0];
+    const newer=new Date(now.getTime()+45000).toISOString();
+    s.sources.hours.checkedAt=newer;
+    if(s.sources.hoursSupplement)s.sources.hoursSupplement.checkedAt=newer;
+    for(const group of s.hours){
+      group.source.checkedAt=newer;
+      s.exceptions.push({from:date,to:date,kind:group.kind,label:group.label,intervals:[]});
+    }
+    const guarded=await collect(independentlyClosed,later);
+    assert.deepEqual(find(guarded,target.id),closed);
+    assert.deepEqual(plan(find(guarded,target.id),date,900,0,30,later),[]);
+    assert.equal(find(guarded,sibling.id).sections[0].sources.hours.checkedAt,later.toISOString());
+
+    for(const remap of [
+      (f,_s)=>{f.operator="Replacement company";},
+      (_f,z)=>{z.location=[59,12];},
+      (_f,z)=>{z.pools=[{name:"Pääallas",kind:"lap",length:12}];},
+    ]){
+      const changed=structuredClone(base), reused=find(changed,target.id);
+      remap(reused,reused.sections[0]);
+      const refused=await collect(changed,later);
+      assert.deepEqual(find(refused,target.id),reused);
+      assert.deepEqual(plan(find(refused,target.id),date,900,0,30,later),[]);
+      assert.equal(find(refused,sibling.id).sections[0].sources.hours.checkedAt,later.toISOString());
+    }
+  }
+});

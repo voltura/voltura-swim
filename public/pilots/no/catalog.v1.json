@@ -11174,14 +11174,30 @@
             "directory": {
               "url": "https://svom.no/svommehall/krakstad-svommehall",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "visit": {
+              "url": "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/Krakstad-bad/",
+              "checkedAt": "2026-12-11T10:11:00.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Kommunens anleggsplan oppgir et innendørs skolebasseng på 12,5 × 8,5 m. Folkebadet arrangeres av Kråkstad IL og er ikke det samme som svømmekurs.",
+              "For folkebadet høsten 2026 og våren 2027 oppgir arrangøren at alle skal opp av vannet ca. 12.45. Det er ikke oppgitt noen egen frist for siste innslipp.",
+              "Arrangøren tar bare Vipps. Se den daterte sesongsiden for pris og vilkår; den udaterte folkebadsiden oppgir andre priser. For barn som kommer alene, se både kommunens alders- og svømmedyktighetsregel og arrangørens regel om klassetrinn og forhåndsbetaling."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
                 "url": "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/Krakstad-bad/"
+              },
+              {
+                "title": "Kråkstad IL: folkebad høst 2026 og vår 2027",
+                "url": "https://www.krakstad-il.no/next/blog/post/286386/folkebadet-hoest-2026---vaar-2027?ispage=true"
+              },
+              {
+                "title": "Kommunens anleggsplan: bassengmål ved Kråkstad skole",
+                "url": "https://www.nordrefollo.kommune.no/globalassets/nordre-follo/tjenester/kultur-idrett-og-fritid/idrett-og-friluftsliv/temaplan-fysisk-aktivitet-idrett-og-friluftsliv-2020---2030-1.pdf#page=85"
               }
             ]
           },
@@ -12330,7 +12346,11 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/langhus-bad/",
+                "checkedAt": "2026-12-11T10:11:00.000Z"
+              }
             },
             "hotTub": {
               "available": null
@@ -12356,14 +12376,36 @@
             "directory": {
               "url": "https://svom.no/svommehall/langhusbadet",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "visit": {
+              "url": "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/langhus-bad/",
+              "checkedAt": "2026-12-11T10:11:00.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Konkurransebassenget er 25 × 21 m og holder ifølge kommunen 28 °C. Bunnen i bane 1–3 kan justeres fra 0 til 2 m (vanligvis 1,20 eller 1,50 m); bane 4–8 er 2 m dype. Dette er fysiske mål, ikke en garanti om ledig bane.",
+              "Fellesbadstue ved bassenget, kiosk ved hovedinngangen og egen familiegarderobe.",
+              "HC-parkering ved badet for besøkende med HC-bevis. Kjør inn bakveien mot Stil Arena; ring badet for å få åpnet bommen i publikumstiden. Kommunen oppgir ikke bassengheis på denne siden.",
+              "Badehette er påbudt og kan kjøpes på badet. Barn må ha fylt 10 år og være svømmedyktige for å bade alene.",
+              "Kommunens publiserte enkeltpriser: 130 kr for voksen og 65 kr for barn, honnør, student eller vernepliktig. Gratis ledsager med gyldig ledsagerbevis."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
                 "url": "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/langhus-bad/"
+              },
+              {
+                "title": "Kommunens bildebank: garderoben",
+                "url": "https://nordrefollokommune.imageshop.no/370002/Search?q=SKI-03776"
+              },
+              {
+                "title": "Kommunens bildebank: dusjene",
+                "url": "https://nordrefollokommune.imageshop.no/370002/Search?q=SKI-03775"
+              },
+              {
+                "title": "Kommunens bildebank: bassengets skillevegg",
+                "url": "https://nordrefollokommune.imageshop.no/370002/Search?q=SKI-03773"
               }
             ]
           },
@@ -18323,13 +18365,21 @@
           "pools": [],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/Sofiemyr-svommehall/",
+                "checkedAt": "2026-12-11T10:11:00.000Z"
+              }
             },
             "hotTub": {
               "available": null
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/Sofiemyr-svommehall/",
+                "checkedAt": "2026-12-11T10:11:00.000Z"
+              }
             },
             "classes": {
               "available": null
@@ -18349,10 +18399,20 @@
             "directory": {
               "url": "https://svom.no/svommehall/sofiemyrhallen",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "visit": {
+              "url": "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/Sofiemyr-svommehall/",
+              "checkedAt": "2026-12-11T10:11:00.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Det store bassenget er 25 × 12,5 m og 0,90–3,20 m dypt. Det lille opplæringsbassenget er 0,75 m dypt; kommunen oppgir minst 32 °C der. Kommunens side oppgir ulike temperaturer for det store bassenget.",
+              "Badstuen følger publikumsbadets åpningstid. Det er egne garderober for personer med funksjonsnedsettelser. Bassengheis er ikke bekreftet.",
+              "Trimrommet har 18-årsgrense, og to personer må være til stede under trening.",
+              "Badehette er påbudt. Små barn må bruke badetruse eller badebleie, som kan kjøpes i hallen. Barn som ikke er svømmedyktige, må ha foreldre med i vannet.",
+              "Badetiden er én time inkludert av- og påkledning. Vipps kan brukes. Kommunens publiserte enkeltpriser: 130 kr for voksen og 65 kr for barn, honnør, student eller vernepliktig. Gratis ledsager med gyldig ledsagerbevis."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",

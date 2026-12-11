@@ -1,3 +1,5 @@
+import { greveHilleroedPools } from "./greve-hilleroed-pool-hours.mjs";
+import { easternMunicipalPools } from "./danish-eastern-municipal-hours.mjs";
 import { bornholmPools } from "./bornholm-pool-hours.mjs";
 import { holbaekGriffenPools } from "./holbaek-griffen-hours.mjs";
 // Wired registry — scripts/prepare-nordic-catalogue.mjs refreshes exactly
@@ -111,7 +113,6 @@ import { frederikssundPools } from "./frederikssund-pool-hours.mjs";
 
 import { kildeskovHolidayPool } from "./kildeskovshallen-holiday-hours.mjs";
 import { oelstykkePool } from "./oelstykke-pool-hours.mjs";
-import { danish42Pools } from "./danish-42-pool-hours.mjs";
 
 import { vadumPool } from "./vadum-pool-hours.mjs";
 import { boerkopPool } from "./boerkop-pool-hours.mjs";
@@ -123,12 +124,15 @@ import { funenPoolHours } from "./funen-pool-hours.mjs";
 import { northJutlandPools } from "./north-jutland-swim-hours.mjs";
 import { mariagerfjordPools } from "./mariagerfjord-pool-hours.mjs";
 
-// The 24 wired Danish-42 cohort venues. prepare-nordic-catalogue.mjs
-// applies the venue identity gate (scripts/danish-42-identity.mjs) to
-// exactly these live refreshes; other Danish adapters are unchanged.
+import { danish42Pools } from "./danish-42-pool-hours.mjs";
+
 export const danish42WiredIds = new Set(danish42Pools.map(entry => entry.id));
 
 export const danishPools = [
+  ...danish42Pools,
+  ...holbaekGriffenPools,
+  ...greveHilleroedPools,
+  ...easternMunicipalPools,
   ...northJutlandPools,
   ...bornholmPools,
   ...mariagerfjordPools,
@@ -138,8 +142,6 @@ export const danishPools = [
   ...gladsaxeIndoorPools,
   glostrupPool,
   vadumPool,
-  ...holbaekGriffenPools,
-  ...danish42Pools,
   kildeskovHolidayPool,
   oelstykkePool,
   ...frederikssundPools,
