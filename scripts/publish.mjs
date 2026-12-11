@@ -54,7 +54,7 @@ const { revision, locations } = await publishSearchPages({ dist, template, base,
   international: marketIds.length > 0,
   createRevision: root => source.update(root).digest("hex").slice(0, 12),
 });
-await publishMarketPages({ dist, template, base, site, revision, catalogues: marketCatalogues, locations, production: site === canonical });
+await publishMarketPages({ dist, template, base, site, revision, catalogue, catalogues: marketCatalogues, locations, production: site === canonical });
 const fallback = template.replace("</head>", '<meta name="robots" content="noindex">\n  </head>');
 await writeFile(new URL("404.html", dist), withAppRevision(fallback, revision));
 const creditsPage = fallback.replace("<title>Voltura Swim</title>", "<title>Image credits · Voltura Swim</title>")

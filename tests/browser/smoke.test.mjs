@@ -100,6 +100,36 @@ async function serveSearchFixture(page, updateSection) {
   return section;
 }
 
+test("the country selector uses its snapshot count until a valid live index is available", async t => {
+  const { facilities } = JSON.parse(await readFile(catalogueFile, "utf8"));
+  const snapshotCount = new Set(facilities.map(({ id }) => id)).size;
+  const indexUrl = `${dataHost}data/releases/${catalogue.release}/facility-ids.v1.json`;
+  const page = await openPage(t, { ...devices["iPhone 13"] });
+  const url = origin + "/?choose=1";
+  const link = page.locator('.market-chooser .coverage-list a[data-market="se"]');
+  const label = link.locator(".coverage-count");
+  await page.route(indexUrl, route => reply(route, { version: 1, generatedAt: "stale", ids: [] }));
+  const invalidIndex = page.waitForResponse(indexUrl);
+  await page.goto(url);
+  await invalidIndex;
+  assert.equal(await label.textContent(), `${snapshotCount} listed pools`);
+
+  const { promise: waitingForFocus, resolve: continueRequest } = Promise.withResolvers();
+  await page.unroute(indexUrl);
+  await page.route(indexUrl, async route => {
+    await waitingForFocus;
+    await reply(route, { version: 1, generatedAt: catalogue.generatedAt, ids: [poolId] });
+  });
+  try {
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await link.focus();
+  } finally {
+    continueRequest();
+  }
+  await link.getByText("1 listed pool", { exact: true }).waitFor();
+  assert.equal(await link.evaluate(element => element === document.activeElement), true);
+});
+
 test("published Swedish facility details survive an unavailable catalogue and recover on retry", async t => {
   const page = await openPage(t);
   const pointer = dataHost + "data/current.v1.json";
