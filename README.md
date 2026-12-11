@@ -1,18 +1,29 @@
 # Voltura Swim
 
-Find swimming pools and public entry hours in Sweden. Voltura Swim is a free, installable web app. The catalogue covers all 21 counties and takes opening hours from official sources.
+Find swimming pools, day spas and saunas across Sweden, Norway, Denmark, Iceland and Finland, with a separate catalogue for the Åland Islands. Voltura Swim is a free, installable web app that uses official sources to show when you can get in and how long you can swim.
 
-**[Open Voltura Swim](https://swim.voltura.se/)**
+**[Open Voltura Swim](https://swim.voltura.se/)** or go straight to a catalogue or day spa guide.
 
-## Find your swim
+| Country or region | Swimming pools | Day spas |
+| --- | --- | --- |
+| Sweden | [Pools in Sweden](https://swim.voltura.se/se/) | [Day spas in Sweden](https://swim.voltura.se/spas/) |
+| Norway | [Pools in Norway](https://swim.voltura.se/no/) | [Day spas in Norway](https://swim.voltura.se/no/spas/) |
+| Denmark | [Pools in Denmark](https://swim.voltura.se/dk/) | [Day spas in Denmark](https://swim.voltura.se/dk/spas/) |
+| Iceland | [Pools in Iceland](https://swim.voltura.se/is/) | [Day spas in Iceland](https://swim.voltura.se/is/spas/) |
+| Finland | [Pools in Finland](https://swim.voltura.se/fi/) | [Day spas in Finland](https://swim.voltura.se/fi/spas/) |
+| Åland Islands | [Pools in Åland](https://swim.voltura.se/ax/) | [Day spas in Åland](https://swim.voltura.se/ax/spas/) |
 
-- **Swim today.** Browse the list or map, check public entry hours, or turn on **Open now**. Use **Compact list** to scan more pools at once.
-- **Plan ahead.** Choose a date and arrival time in **Plan a swim**. Filter by operator, indoor or outdoor pools, length, water temperature, or amenities such as a sauna.
-- **Find pools in an area.** Choose a county and municipality under **Filters**, or select **Near me** for a straight-line radius. Choose **Nearest** to sort by distance. Directions open in Apple Maps or Google Maps.
-- **Check before you leave.** Facility pages show hours, disruptions, photos, and official links. See today’s published group classes without signing in, book on the operator’s site, and check published lane schedules at Eriksdalsbadet.
-- **Rate a swim.** Give a facility one to five stars from its page. **Popularity** sorts by average rating, with more votes first when averages tie.
+## Plan a swim or a spa day
 
-Install Voltura Swim to browse the last saved catalogue offline. Settings include 16 languages, 13 themes, light and dark modes, and metric or imperial units.
+- **Find a day spa.** Browse spas that welcome day guests, narrow the list by region and follow the operator’s link for booking details.
+- **Find a pool with a sauna.** Under **Filters**, choose a sauna, hot tub, relaxation area or spa. You can also filter by pool length, water temperature, indoor or outdoor setting, operator and accessibility adaptations.
+- **Explore nearby.** Browse the list or map, choose a region and municipality, or use **Near me** to search within a straight-line radius. Sort by **Nearest** and open directions in Apple Maps or Google Maps.
+- **Check when you can get in.** Use **Open now** or choose a date and arrival time in **Plan a swim**. Check last entry, swimming times, holiday hours and disruptions where published. You can hide booking-only options.
+- **Look inside.** Open a facility page for pool details, photos and official sources. Where available, check lane schedules and today’s group classes, then book on the operator’s site.
+- **Save and rate places.** Tap the heart to pin favorites to the top of the list and drag to reorder them. Rate a visit from one to five stars or sort by **Popularity** to see the highest-rated places first.
+- **Help improve the catalogue.** Suggest a correction on a facility page or report a missing pool from the directory.
+
+Settings include 16 languages, 14 themes, light and dark modes, metric or imperial units, and a guided tour. You can browse the last saved catalogue offline. Live availability requires a connection.
 
 ## Run locally
 
@@ -29,7 +40,7 @@ On an existing publisher installation, pass `--use-installed-system-deps` to `pr
 
 See [Lenovo collector releases](deploy/collector-release/README.md) for the one-time setup, password-free routine releases and rollback.
 
-Run `npm run lint` for JavaScript and TypeScript checks and `npm test` for the Node test suite. To fetch current hours, photos and class timetables, install Chromium and run the importer.
+Run `npm run lint` for JavaScript and TypeScript checks and `npm test` for the Node test suite. To refresh the checked-in Swedish catalogue with current hours, photos and class timetables, install Chromium and run the importer.
 
 ```sh
 npx playwright install chromium
@@ -40,9 +51,9 @@ Run `npm run build` to generate the site and shareable facility pages in `dist/`
 
 ## Data and deployment
 
-The [source guide](docs/sweden-rollout.md) explains how to verify public access, add a timetable and record municipality coverage. The national geography registry uses SCB codes and the municipality website index comes from SKR. [SCB county and municipality codes](https://www.scb.se/hitta-statistik/regional-statistik-och-kartor/regionala-indelningar/lan-och-kommuner/lan-och-kommuner-i-kodnummerordning/) · [SKR municipality directory](https://skr.se/kommunerochregioner/kommunerlista.8288.html)
+The [Nordic data review guide](docs/nordic-data-review.md) covers catalogue checks across the region. The [Swedish source guide](docs/sweden-rollout.md) explains how to verify public access, add a timetable and record municipality coverage. Sweden’s geography registry uses SCB codes and the municipality website index comes from SKR. [SCB county and municipality codes](https://www.scb.se/hitta-statistik/regional-statistik-och-kartor/regionala-indelningar/lan-och-kommuner/lan-och-kommuner-i-kodnummerordning/) · [SKR municipality directory](https://skr.se/kommunerochregioner/kommunerlista.8288.html)
 
-The catalogue imports official hours, notices and schedules. Each facility page links to its sources and shows the latest successful checks. Opening status becomes unconfirmed three hours after the last successful check of a required source. **Open now** excludes unconfirmed results. [Swimming halls from Stockholms stad](https://motionera.stockholm/trana-gymma-simma/simhallarna/) · [Outdoor pools from Stockholms stad](https://motionera.stockholm/hitta-utomhusbassang/) · [Medley facilities](https://www.medley.se/vara-anlaggningar/)
+The catalogue imports official hours, notices and schedules. Each facility page links to its sources and shows the latest successful checks. Opening status becomes unconfirmed three hours after the last successful check of a required source. **Open now** excludes unconfirmed results.
 
 The [hosting and data flow guide](docs/architecture.md) covers public DNS, GitHub Pages, the Ubuntu publisher, one.com, translations, public URLs and offline operation.
 
@@ -53,7 +64,7 @@ Rehearse publishing and rollback in staging before a cutover. Seed and verify pu
 <details>
 <summary>Source translations and offline data</summary>
 
-Opening hours, dates and lane counts come from the structured catalogue. Descriptions and labels can use machine translation. Access rules use reviewed translations where available and stay in Swedish when review is pending. **Official sources** lets you view the original wording.
+Opening hours, dates and lane counts come from the structured catalogue. Descriptions and labels can use machine translation. Access rules use reviewed translations where available and retain the original wording when review is pending. **Official sources** lets you view the original wording.
 
 To generate source translations locally, use Python 3.14, install the dependencies, and run `python scripts/translate-source.py` after importing. It writes versioned files to `public/data/source-text/`. The installed app can cache viewed languages, app files and the last catalogue for offline browsing. [Dependencies](scripts/translation-requirements.txt) · [SMaLL-100](https://huggingface.co/alirezamsh/small100) · [OPUS-MT English–Icelandic](https://huggingface.co/Helsinki-NLP/opus-mt-en-is)
 
