@@ -35,6 +35,15 @@ const other = [
 ];
 const blocks = "h1,h2,h3,h4,h5,h6,summary,p,li,aside,div,section,td,[role=alert]";
 const operation = /(?:stengt|stenger|lukket|lukker|(?:^|[^\p{L}])åpner|åpen(?:t)?\s+(?:fra|til|kl\b|\d)|åpningstid|siste\s+(?:innslipp|inngang|billett)|billettsalget|inngang\s+avsluttes|avlys|utgår|kun\s+(?:for|utleie)|ikke\s+(?:åpent|tilgjengelig)|(?:ingen|ikke|uten)\s+(?:publikumsbad(?:ing)?|folkebad|offentlig\s+(?:svømming|bading))|innstilt|\b(?:[01]?\d|2[0-4])(?:[.:][0-5]\d)?\s*[-–—]\s*(?:[01]?\d|2[0-4])(?:[.:][0-5]\d)?\b)/iu;
+const headingBlock = "h1,h2,h3,h4,h5,h6,summary";
+const noticeContainer = "aside,[role=alert],.alert,.notice,.message-block";
+const dateContext = /\b\d{1,2}\s*\.\s*(?:des(?:ember)?\b|jan(?:uar)?\b|12\b)|\b2026-12-\d{2}\b|\bjul(?:aften|edag)\b|\bi (?:dag|morgen)\b/iu;
+const poolContext = /\b(?:badet|badeanlegget?|bad(?:egjester|ing)?|publikumsbad(?:ing)?|basseng\p{L}*|svømmehall\p{L}*|folkebad|svømming)\b/iu;
+const otherActivity = /\b(?:treningssenter\p{L}*|treningsrom\p{L}*|trening\s*(?:&|og)\s*klatring|klatring\p{L}*|kafeteria\p{L}*|kafé\p{L}*)\b/iu;
+const clock = "(?:[01]?\\d|2[0-4])(?:[.:][0-5]\\d)?";
+const alternate = new RegExp(
+  "\\b(?:ingen|ikke|uten)\\s+(?:bading|svømming)\\b|\\bopp\\s+av\\s+(?:vannet|bassenget|bassengene)\\s+(?:kl(?:okken)?\\.?\\s*)?"+clock+
+  "|(?:^|[^\\p{L}])åpen(?:t)?\\s+mellom\\s+"+clock+"\\s+og\\s+"+clock+"\\b|\\b"+clock+"\\s+til\\s+"+clock+"\\b", "iu");
 const tidy = text => text.replace(/\s+/gu, " ").trim();
 const same = (left,right) => JSON.stringify(left) === JSON.stringify(right);
 const fail = part => { throw new Error("Røykenbadet " + part + " changed; re-review"); };
@@ -56,8 +65,9 @@ function parse(html, source, candidate) {
   if (root.length !== 1 || canonical.length !== 1 || canonical.attr("href") !== url ||
       title.length !== 1 || text(title) !== "åpningtider Røykenbadet") fail("operator page identity");
 
-  const headings = root.find("h3").toArray();
-  if (!same(headings.map(text),[standard,special,...other.map(([heading])=>heading)])) fail("timetable headings");
+  const reviewedHeadings = [standard,special,...other.map(([heading])=>heading)];
+  const headings = root.find("h3").toArray().filter(node=>reviewedHeadings.includes(text(node)));
+  if (!same(headings.map(text),reviewedHeadings)) fail("timetable headings");
   const known = new Set([title.get(0),...headings]);
   const tables = new Set();
   function verifyTable(tablesInScope, expected) {
@@ -90,11 +100,20 @@ function parse(html, source, candidate) {
 
   const direct = node => tidy($(node).contents().filter((_, x) => x.type === "text" ||
     (x.type === "tag" && !$(x).is(blocks) && !$(x).find(blocks).length)).text());
-  const area = root.add($("body aside,body [role=alert]"));
+  const area = root.add($(noticeContainer));
   for (const node of area.add(area.find(blocks)).toArray()) {
     if (known.has(node) || $(node).closest("table,nav,.unifiednav__container").length) continue;
+    const element = $(node);
     const value = direct(node);
-    if (operation.test(value) && !(value === "Åpningstider" && $(node).children("a[href='/apningstider']").length)) {
+    if (!value || (value === "Åpningstider" && element.children("a[href='/apningstider']").length)) continue;
+    // An alternative often sits as a short paragraph in a date-titled aside.
+    // Check nearby headings through wrapper elements, not the site-wide title.
+    const previous = [element,...element.parents("div,section,aside,[role=alert]").toArray()]
+      .map(parent=>$(parent).prev().first()).find(prev=>prev.is(headingBlock) && !known.has(prev.get(0)));
+    const context = (previous ? direct(previous) + " " : "") + value;
+    if (otherActivity.test(context) && !poolContext.test(context)) continue;
+    const applicable = poolContext.test(context) || dateContext.test(context) || element.closest(noticeContainer).length;
+    if (operation.test(value) || (applicable && alternate.test(value))) {
       fail("visible operational notice");
     }
   }
