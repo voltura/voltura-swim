@@ -109,15 +109,24 @@ function applyReviewedSections(candidate, seed, checkedAt) {
       }
     }
     if (reviewed?.hours?.length && validReview(reviewed.sources?.hours, section.sources?.hours)) {
-      Object.assign(section, {
-        website: reviewed.website,
-        hours: reviewed.hours,
-        holidays: reviewed.holidays,
-        exceptions: reviewed.exceptions,
-        visit: reviewed.visit ?? section.visit,
-        sources: { ...section.sources, hours: reviewed.sources.hours },
-      });
-      changed = true;
+      if (candidate.market === "is" && facility.id === "is-bylta" && section.id === facility.id) {
+        // A facilities opening table supplies entry hours, not swimming, holidays or visitor facts.
+        if (reviewed.hours.every(group => group.kind === "entry") && section.hours.every(group => group.kind === "entry")) {
+          section.hours = reviewed.hours;
+          section.sources = { ...section.sources, hours: reviewed.sources.hours };
+          changed = true;
+        }
+      } else {
+        Object.assign(section, {
+          website: reviewed.website,
+          hours: reviewed.hours,
+          holidays: reviewed.holidays,
+          exceptions: reviewed.exceptions,
+          visit: reviewed.visit ?? section.visit,
+          sources: { ...section.sources, hours: reviewed.sources.hours },
+        });
+        changed = true;
+      }
     }
     if (reviewed && validReview(reviewed.sources?.poolMeasurements, section.sources?.poolMeasurements)) {
       section.pools = reviewed.pools;
