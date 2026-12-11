@@ -132,7 +132,12 @@ import { westAndTilstRemainingPools } from "./danish-west-tilst-remaining-hours.
 
 export const danish42WiredIds = new Set(danish42Pools.map(entry => entry.id));
 
+import { alhedeHedenstedPools } from './danish-alhede-hedensted-hours.mjs';
+import { easternSchoolPools } from './eastern-school-pool-hours.mjs';
+
 export const danishPools = [
+  ...alhedeHedenstedPools,
+  ...easternSchoolPools,
   ...danish42Pools,
   ...nebelVorbassePools,
   ...westCopenhagenRemainingPools,
