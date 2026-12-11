@@ -30,7 +30,20 @@ const subjects = {
   "fi-tampereen-maauimala": "Kalevan_maauimala_3.jpg",
   "fi-tesoman-uimahalli": "Tesoman_uimahalli_01.jpg",
   "fi-martinlaakson-uimahalli": "Martinlaakson_uimahalli_ja_kuntosali.jpg",
+  "dk-slagelse-svoemmehal": "Slagelse_Svømmehal._2025._Slagelse_Kommune._Danmark._Foto_Hans_Christian_Hansen.jpg",
+  "dk-badeanstalten-spanien": "Omklædning_(Badeanstalten_Spanien)_03.jpg",
+  "no-pirbadet": "Pirbadet_i_Trondheim.JPG",
+  "fi-porvoon-uimahalli": "Porvoo_swimhall.jpeg",
+  "fi-fontanella-kylpyla": "Siilinjärven_uimala-kylpylä_(14678636480).jpg",
 };
+const exactCredits = {
+  "dk-slagelse-svoemmehal": ["XYZA-2400", "Skyltad entré till Slagelse Svømmehal (2025-05-09)", "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
+  "dk-badeanstalten-spanien": ["RhinoMind", "Herrarnas omklädningsgång mot simhallen (2018-03-19)", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
+  "no-pirbadet": ["Ezzex", "Pirbadet sett från gatan (2013-07)", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
+  "fi-porvoon-uimahalli": ["Zuissii", "Simhallens glasade fasad vintertid (2018-01-02)", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
+  "fi-fontanella-kylpyla": ["Anni Vartola", "Fontanella från parkeringen (2010-08-04)", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/"],
+};
+const markets = [["is", 2], ["fi", 6], ["dk", 2], ["no", 1]];
 const context = { now: new Date("2026-12-11T08:00:00Z"), online: true, units: "metric", locale: "en", t: key => key };
 function verify(catalogue) {
   const fixtures = catalogue.facilities.filter(facility => Object.hasOwn(subjects, facility.id));
@@ -42,7 +55,10 @@ function verify(catalogue) {
     const target = reviewed[section.id].find(photo => photo.source.endsWith("/File:" + encodeURIComponent(subjects[section.id])));
     assert.ok(target, section.id);
     assert.equal(target.cover, false);
-    assert.match(target.caption, /\(\d{4}-\d\d-\d\d\)$/u);
+    if (exactCredits[section.id]) {
+      const { publisher, caption, license } = target;
+      assert.deepEqual([publisher, caption, license.name, license.url], exactCredits[section.id], section.id);
+    } else assert.match(target.caption, /\(\d{4}-\d\d-\d\d\)$/u);
     assert.ok(old.photos.some(photo => photo.cover), section.id);
     const expectedAdditions = Number(!old.photos.some(photo => photo.url === target.url));
     assert.equal(applyReviewedPhotos([facility]), expectedAdditions);
@@ -55,7 +71,10 @@ function verify(catalogue) {
       $(node).find("a").toArray().some(a => $(a).attr("href") === target.source));
     assert.equal(figure.length, 1, section.id);
     assert.ok(figure.find("figcaption").text().includes(target.caption));
-    assert.ok(figure.find("figcaption").text().includes(target.publisher));
+    assert.equal(figure.find("img").attr("src"), target.url);
+    const credit = figure.find("figcaption a").filter((_, node) => $(node).attr("href") === target.source);
+    assert.equal(credit.length, 1, section.id);
+    assert.ok(credit.text().includes(target.publisher));
     assert.equal(figure.find("a[rel~=license]").attr("href"), target.license.url);
     assert.equal(figure.find("a[rel~=license]").text(), target.license.name);
     assert.deepEqual(facility.sections.map(({ photos: _photos, ...rest }) => rest),
@@ -65,9 +84,9 @@ function verify(catalogue) {
   return { venues: fixtures.length, additions };
 }
 
-test("six reviewed Icelandic and Finnish images remain secondary and render exact linked credits", () => {
+test("eleven reviewed Nordic images remain secondary and render exact linked credits", () => {
   let total = 0;
-  for (const [market, count] of [["is", 2], ["fi", 4]]) {
+  for (const [market, count] of markets) {
     const snapshot = JSON.parse(readFileSync(new URL("../public/pilots/" + market + "/catalog.v1.json", import.meta.url), "utf8"));
     assert.deepEqual(verify(snapshot), { venues: count, additions: count });
     total += count;
@@ -75,9 +94,9 @@ test("six reviewed Icelandic and Finnish images remain secondary and render exac
   assert.equal(total, Object.keys(subjects).length);
 });
 
-test("production immutable Nordic snapshots retain covers when applying the six reviewed photos",
+test("production immutable Nordic snapshots retain covers when applying the eleven reviewed photos",
   { skip: !process.env.FI_IS_GALLERY_OFFICIAL_REPLAY }, async () => {
-    for (const [market, count] of [["is", 2], ["fi", 4]]) {
+    for (const [market, count] of markets) {
       const root = "https://voltura.se/swim/data/" + market;
       const request = async path => {
         const response = await fetch(root + path, { signal: AbortSignal.timeout(14000) });

@@ -1888,6 +1888,18 @@
       "source": "https://www.pirbadet.no/",
       "publisher": "Sven-Erik Knoff / Pirbadet",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Pirbadet_i_Trondheim.JPG",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Pirbadet_i_Trondheim.JPG/960px-Pirbadet_i_Trondheim.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Pirbadet_i_Trondheim.JPG",
+      "publisher": "Ezzex",
+      "caption": "Pirbadet sett från gatan (2013-07)",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "no-sarpsborg-svommehall": [
@@ -2859,6 +2871,18 @@
       "source": "https://fontanella.fi/",
       "publisher": "Siilinjärvi",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Siilinj%C3%A4rven_uimala-kylpyl%C3%A4_(14678636480).jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Siilinj%C3%A4rven_uimala-kylpyl%C3%A4_(14678636480).jpg/960px-Siilinj%C3%A4rven_uimala-kylpyl%C3%A4_(14678636480).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Siilinj%C3%A4rven_uimala-kylpyl%C3%A4_(14678636480).jpg",
+      "publisher": "Anni Vartola",
+      "caption": "Fontanella från parkeringen (2010-08-04)",
+      "license": {
+        "name": "CC BY-SA 2.0",
+        "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+      },
+      "cover": false
     }
   ],
   "fi-huittisten-uimahalli": [
@@ -5609,6 +5633,18 @@
       "source": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/",
       "publisher": "Porvoo",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Porvoo_swimhall.jpeg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Porvoo_swimhall.jpeg/960px-Porvoo_swimhall.jpeg",
+      "source": "https://commons.wikimedia.org/wiki/File:Porvoo_swimhall.jpeg",
+      "publisher": "Zuissii",
+      "caption": "Simhallens glasade fasad vintertid (2018-01-02)",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "fi-raision-uintikeskus-ulpukka": [
@@ -8931,6 +8967,18 @@
       "source": "https://www.green-key.dk/map-details/slagelse-svmmehal?h=2095364060",
       "publisher": "green-key.dk",
       "caption": "Lekbassäng"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Slagelse_Sv%C3%B8mmehal._2025._Slagelse_Kommune._Danmark._Foto_Hans_Christian_Hansen.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Slagelse_Sv%C3%B8mmehal._2025._Slagelse_Kommune._Danmark._Foto_Hans_Christian_Hansen.jpg/960px-Slagelse_Sv%C3%B8mmehal._2025._Slagelse_Kommune._Danmark._Foto_Hans_Christian_Hansen.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Slagelse_Sv%C3%B8mmehal._2025._Slagelse_Kommune._Danmark._Foto_Hans_Christian_Hansen.jpg",
+      "publisher": "XYZA-2400",
+      "caption": "Skyltad entré till Slagelse Svømmehal (2025-05-09)",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": false
     }
   ],
   "dk-snedsted-hallen": [
@@ -9664,6 +9712,21 @@
       "publisher": "Trampoolin",
       "caption": "Babysim hos Trampoolin",
       "cover": true
+    }
+  ]
+,
+  "dk-badeanstalten-spanien": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Omkl%C3%A6dning_(Badeanstalten_Spanien)_03.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Omkl%C3%A6dning_(Badeanstalten_Spanien)_03.jpg/960px-Omkl%C3%A6dning_(Badeanstalten_Spanien)_03.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Omkl%C3%A6dning_(Badeanstalten_Spanien)_03.jpg",
+      "publisher": "RhinoMind",
+      "caption": "Herrarnas omklädningsgång mot simhallen (2018-03-19)",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ]
 }
