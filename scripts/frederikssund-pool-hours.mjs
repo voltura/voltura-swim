@@ -48,6 +48,12 @@ export function frederikssundEdition(html,index,holiday=false) {
   const {$,main,content,children,text}=scopes(html,holiday?holidayTitle:ordinaryTitle);
   const scopedCommon=node=> !$(node).is("aside,article,section,div,[role=alert]") || !siblingOnly(text(node),index);
   const external=main.children().toArray().filter(node=>node!==content.get(0)&&scopedCommon(node));
+  // The municipal layout can render an operational alert alongside main.
+  // Limit this to direct, explicit notice siblings in main's own container;
+  // navigation, headers, and broad body-level content are not this schedule.
+  const adjacent=main.siblings("aside,[role=alert],.notice-banner,.alert-banner").not("nav,[role=navigation]")
+    .toArray().filter(node=>text(node)&&scopedCommon(node));
+  external.push(...adjacent);
   if(!holiday) {
     const labels=[...names.map(n=>n+" (fra 10. august 2026)"),"Ferier og helligdage"];
     const [first,second,tail]=labels.map(label=>{

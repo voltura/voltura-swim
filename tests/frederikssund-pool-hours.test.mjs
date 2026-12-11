@@ -88,6 +88,23 @@ test("actual Frederikssund immutable replay retains last-good per hall and verif
           assert.equal(owner(rerun,sibling).sources.hours.checkedAt,later.toISOString());
         }
       }
+      for(const [where,html] of [[0,main],[1,holiday]]) {
+        const insert=notice=>html.replace(/<main(?:\s[^>]*)?>/u,m=>notice+m);
+        const common='<aside role="alert"><h3>28. december</h3><p>Lukket hele dagen.</p></aside>';
+        const changed=insert(common);
+        assert.notEqual(changed,html);
+        const rerun=await replay(first,later,where===0?changed:main,where===1?changed:holiday);
+        for(const p of pools) assert.deepEqual(owner(rerun,p),owner(first,p));
+        for(const [target,sibling,city] of [[f,s,"Frederikssund svømmehal"],[s,f,"Slangerup Svømmehal"]]){
+          const scoped=insert(common.replace("28. december",city+" 28. december"));
+          const candidate=await replay(first,later,where===0?scoped:main,where===1?scoped:holiday);
+          assert.deepEqual(owner(candidate,target),owner(first,target));
+          assert.equal(owner(candidate,sibling).sources.hours.checkedAt,later.toISOString());
+        }
+        const unrelated=insert('<nav class="content-service"><p>Lukket hele dagen.</p></nav>');
+        const control=await replay(first,later,where===0?unrelated:main,where===1?unrelated:holiday);
+        for(const p of pools) assert.equal(owner(control,p).sources.hours.checkedAt,later.toISOString());
+      }
       for(const [before,after,target,sibling] of [
         ["06:00-15:00","06:00-14:00",f,s],["07:30-12:30","07:30-11:30",s,f],
       ]){
