@@ -19903,7 +19903,7 @@
           "booking": [
             {
               "title": "Book billetter",
-              "url": "https://lsticket.lalandia.dk/pages/priser-og-information"
+              "url": "https://lsticket.lalandia.dk/products/ls-aq-billet"
             }
           ],
           "sources": {
@@ -19918,6 +19918,10 @@
             "visit": {
               "url": "https://www.lalandia.dk/da-dk/sondervig/ga-pa-opdagelse/aquadome",
               "checkedAt": "2026-12-10T21:36:13.191Z"
+            },
+            "booking": {
+              "url": "https://lsticket.lalandia.dk/products/ls-aq-billet",
+              "checkedAt": "2026-12-11T05:06:30.000Z"
             }
           },
           "visit": {
@@ -19935,6 +19939,10 @@
               {
                 "title": "Aquadome, dagsbilletter og adgang",
                 "url": "https://www.lalandia.dk/da-dk/sondervig/ga-pa-opdagelse/aquadome"
+              },
+              {
+                "title": "Priser og information om Aquadome",
+                "url": "https://lsticket.lalandia.dk/pages/priser-og-information"
               }
             ]
           },
