@@ -25,9 +25,9 @@ function status(f, sections, now, clock) {
 
 export async function collectionRoutes(catalogue, now, refresh) {
   const routes = new Map();
-  function plan(id, field, adapter, url, keys) {
+  function plan(id, field, adapter, url, keys, through) {
     if (!routes.has(id)) routes.set(id, []);
-    routes.get(id).push({ field, adapter, url, keys });
+    routes.get(id).push({ field, adapter, url, keys, ...(through && {through}) });
   }
   if (!catalogue.market || catalogue.market === "se") {
     const today = marketClock("se",now).date;
@@ -98,13 +98,25 @@ function fields(s) {
   return values;
 }
 
+// A later published programme can already cover the end of the current
+// one. Only flag the last dated programme, or an earlier adapter limit.
+export function reviewWindow(groups, evidence, today) {
+  const swim = groups.filter(group => group.kind === "swim");
+  const last = swim.length && swim.every(group => group.validTo)
+    ? swim.map(group => group.validTo).sort().at(-1) : undefined;
+  const dates = [evidence.reviewBy, last].filter(date => date && date >= today).sort();
+  const date = dates[0];
+  if (!date || Date.parse(date) - Date.parse(today) > 30 * 86400000) return;
+  return {date, reason:date === evidence.reviewBy ? "Source review" : "Last programme ends"};
+}
+
 export async function collectionHealth(catalogue, now = new Date(), previous, refresh) {
   const market = catalogue.market ?? "se";
   const clock = marketClock(market, now);
   const routes = await collectionRoutes(catalogue, now, refresh);
   const prior = new Map(previous?.facilities.map(f => [f.id, f]));
   const summary = { market, at: now.toISOString(), generatedAt: catalogue.generatedAt, facilities: catalogue.facilities.length,
-    sections: 0, hoursWithoutRoute: [], newHoursWithoutRoute: [], maintenance: {}, statuses: {}, knownFields: {}, reasons: {}, gained: [], lost: [], added: [], removed: [] };
+    sections: 0, upcoming: [], hoursWithoutRoute: [], newHoursWithoutRoute: [], maintenance: {}, statuses: {}, knownFields: {}, reasons: {}, gained: [], lost: [], added: [], removed: [] };
   const registry = [], queue = [], groups = new Map();
   for (const f of catalogue.facilities) {
     const current = status(f, f.sections, now, clock);
@@ -130,6 +142,7 @@ export async function collectionHealth(catalogue, now = new Date(), previous, re
         if (handler) {
           value.mode = "scheduled";
           value.adapter = handler.adapter;
+          if (handler.through) value.reviewBy = handler.through;
         } else if (manual) {
           value.mode = manual.mode;
           value.reviewBy = manual.reviewBy;
@@ -138,6 +151,8 @@ export async function collectionHealth(catalogue, now = new Date(), previous, re
         if (value.known) increment(summary.knownFields, field);
       }
       increment(summary.maintenance, evidence.hours.mode);
+      const review = reviewWindow(s.hours, evidence.hours, clock.date);
+      if (review) summary.upcoming.push({...review, name:f.name, section:s.id});
       if (evidence.hours.known && !route && evidence.hours.mode === "unclassified") {
         summary.hoursWithoutRoute.push(s.id);
         const previousSection = old?.sections.find(item => item.id === s.id);
@@ -167,6 +182,7 @@ export async function collectionHealth(catalogue, now = new Date(), previous, re
     }
   }
   summary.removed = [...prior.keys()];
+  summary.upcoming.sort((a,b) => a.date.localeCompare(b.date));
   queue.sort((a,b) => a.priority - b.priority || (groups.get(b.url) ?? 0) - (groups.get(a.url) ?? 0) ||
     a.url.localeCompare(b.url) || a.section.localeCompare(b.section));
   return { summary, registry, queue };

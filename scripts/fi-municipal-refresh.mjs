@@ -16,7 +16,7 @@ function beforeClose(range, offset) {
 
 function timetable({ id, url, title, pattern, holidays, read, until }) {
   return {
-    id, url,
+    id, url, through: until,
     matches: (facility, section) => facility.sections.length === 1 && section.id === id && section.sources.hours.url === url,
     parse(html, source, facilityId) {
       assertEdition(source, until);
