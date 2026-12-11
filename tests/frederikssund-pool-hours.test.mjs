@@ -48,8 +48,8 @@ test("actual Frederikssund immutable replay retains last-good per hall and verif
         return new Response(url===f.url?a:b,{headers:{"content-type":"text/html; charset=utf-8"}});
       },download:async()=>{throw Error("outside verified pair");}});
     };
-    danishPools.push(...pools);
-    try {
+    for(const pool of pools)assert.deepEqual(danishPools.filter(row=>row.id===pool.id),[pool]);
+    {
       const first=await replay(snapshot,at);
       for(const p of pools){
         assert.equal(owner(snapshot,p).hours.length,0);
@@ -114,5 +114,5 @@ test("actual Frederikssund immutable replay retains last-good per hall and verif
         assert.deepEqual(owner(rerun,target),owner(first,target));
         assert.equal(owner(rerun,sibling).sources.hours.checkedAt,later.toISOString());
       }
-    } finally { danishPools.splice(-pools.length); }
+    }
   });
