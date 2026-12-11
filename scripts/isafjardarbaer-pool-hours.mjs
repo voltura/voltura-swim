@@ -44,8 +44,8 @@
 // and the "Breytingar á opnunartíma ..." Facebook line after each
 // Christmas block. The Christmas reader stops at the first non-row line
 // after rows have started, so those are never parsed as hours.
-// The Friday-extension-from-January mentioned in research is NOT on the
-// page — not emitted.
+// The October notice changes Friday hours at three pools from January
+// 2027. The hub still lists the earlier times for those Fridays.
 //
 // Weekday check: Iceland is UTC+0 year-round (no DST), so UTC noon on the
 // date is the same civil date in Atlantic/Reykjavik.
@@ -58,7 +58,7 @@
 
 import { load } from "cheerio";
 import {
-  checkEdition, EDITION_END, EDITION_START, elementLines,
+  checkEdition, elementLines,
   normalized, parseDayValuePairs, regularHours, splitIntervals,
 } from "./iceland-pool-hours-shared.mjs";
 
@@ -223,8 +223,20 @@ export function parseIsafjardarbaerPool(html, source, slug) {
   // Summer is outside the edition window: assert it parses (a garbled
   // summer block means the page changed shape) but do not publish it.
   parseSummer(summerBlock);
+  const winterStart = winterFrom === "1. september" ? "2026-09-01" : "2026-08-23";
+  const fridayChanges = slug !== "sundholl-isafjardar";
+  const hours = [
+    regularHours("Vetraropnun", "swim", week, winterStart, fridayChanges ? "2026-12-31" : "2027-05-31", source),
+  ];
+  if (fridayChanges) {
+    // The council confirms four more hours starting 1 January, without
+    // exact times. Retain the other weekdays and leave Friday unknown.
+    const updatedWeek = [...week];
+    updatedWeek[4] = null;
+    hours.push(regularHours("Vetraropnun", "swim", updatedWeek, "2027-01-01", "2027-05-31", source));
+  }
   return {
-    hours: [regularHours("Vetraropnun", "swim", week, EDITION_START, EDITION_END, source)],
+    hours,
     exceptions: parseChristmas(christmasBlock),
   };
 }

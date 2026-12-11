@@ -6788,6 +6788,24 @@
       "source": "https://www.akureyri.is/ithrottir/sundlaugar/sundlaug-akureyrar",
       "publisher": "akureyri.is",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://www.vikubladid.is/static/news/lg/innilaug-1.jpg",
+      "source": "https://www.vikubladid.is/is/moya/news/innisundlaugin-tekin-i-notkun-eftir-endurbaetur",
+      "publisher": "Akureyrarbær / Vikublaðið",
+      "caption": "Endurnýjuð 12,5 m innilaug"
+    },
+    {
+      "url": "https://www.vikubladid.is/static/files/2innilaugin.jpg",
+      "source": "https://www.vikubladid.is/is/moya/news/innisundlaugin-tekin-i-notkun-eftir-endurbaetur",
+      "publisher": "Akureyrarbær / Vikublaðið",
+      "caption": "Rampur og handrið við endurnýjuðu innilaugina"
+    },
+    {
+      "url": "https://akureyri.payload.is/api/media/file/sundlaug-og-rennibraut-2000x1333.jpg",
+      "source": "https://www.akureyri.is/ithrottir/sundlaugar/sundlaug-akureyrar",
+      "publisher": "Akureyrarbær",
+      "caption": "Rennibrautir og útisundlaug"
     }
   ],
   "is-sundlaugin-a-hvammstanga": [
