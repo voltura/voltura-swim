@@ -33,6 +33,7 @@ import { finnishCityPoolUrl, hafnarfjordurPoolUrl, isReykjavikPool, kopavogurHou
 import { fetchSourceResponse, readSourceResponse, sourceDiagnostic } from "./source-response.mjs";
 import { applyReviewedPhotos } from "./reviewed-photos.mjs";
 import { applyGladsaxeVisitorFacts } from "./gladsaxe-visitor-facts.mjs";
+import { collectGladsaxeOutdoorEvidence, gladsaxeOutdoorId, gladsaxeOutdoorUrl } from "./gladsaxe-indoor-hours.mjs";
 import { applyFunenVisitorFacts } from "./funen-visitor-facts.mjs";
 import { applyMariagerfjordVisitorFacts } from "./mariagerfjord-visitor-facts.mjs";
 import { drammenPools, fetchDrammenProgramme } from "./norwegian-drammen-hours.mjs";
@@ -951,6 +952,23 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       break;
     }
     if (snapshot.market === "dk") onDanishTimetableSource(facility.id, url);
+    if (snapshot.market === "dk" && facility.id === "dk-gladsaxe-svoemmehal" && facility.municipalityCode === "159") {
+      const outdoorPool = facility.sections.find(pool => pool.id === gladsaxeOutdoorId &&
+        pool.environment === "outdoor" && pool.website === gladsaxeOutdoorUrl);
+      if (outdoorPool) {
+        onDanishTimetableSource(outdoorPool.id, gladsaxeOutdoorUrl);
+        const verified = await tryNordicSource(`${outdoorPool.name} · ${gladsaxeOutdoorUrl}`, () =>
+          collectGladsaxeOutdoorEvidence(checkedAt, fetchImpl), danishFailures, report);
+        if (verified) {
+          outdoorPool.sources.status = verified.status;
+          outdoorPool.notices = [...outdoorPool.notices.filter(notice => notice.url !== verified.notice.url ||
+            notice.text !== verified.notice.text), verified.notice];
+          validateMarketCatalogue(snapshot.market, { ...candidate, cardThumbnails: undefined, facilities: [facility] });
+          candidate.facilities[index] = structuredClone(facility);
+          candidate.generatedAt = checkedAt;
+        }
+      }
+    }
     if (reykjavik && facility.id === laugardalslaugId) {
       try {
         const notice = await fetchLaugardalslaugAmenityNotice(checkedAt, fetchImpl);

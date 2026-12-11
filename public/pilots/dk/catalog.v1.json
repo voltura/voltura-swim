@@ -6634,68 +6634,68 @@
                 [
                   {
                     "start": 360,
-                    "end": 480
+                    "end": 465
                   }
                 ],
                 [
                   {
                     "start": 360,
-                    "end": 480
+                    "end": 465
                   },
                   {
                     "start": 570,
-                    "end": 720,
+                    "end": 705,
                     "note": "Varmtvandsbassinet optaget 09.00-11.00"
                   }
                 ],
                 [
                   {
                     "start": 540,
-                    "end": 600
+                    "end": 585
                   },
                   {
                     "start": 660,
-                    "end": 720
+                    "end": 705
                   },
                   {
                     "start": 960,
-                    "end": 1260
+                    "end": 1245
                   }
                 ],
                 [
                   {
                     "start": 360,
-                    "end": 480
+                    "end": 465
                   },
                   {
                     "start": 540,
-                    "end": 600
+                    "end": 585
                   }
                 ],
                 [
                   {
                     "start": 360,
-                    "end": 480
+                    "end": 465
                   },
                   {
                     "start": 1080,
-                    "end": 1200
+                    "end": 1185
                   }
                 ],
                 [
                   {
                     "start": 420,
-                    "end": 540
+                    "end": 525
                   },
                   {
                     "start": 720,
-                    "end": 960
+                    "end": 945
                   }
                 ],
                 [
                   {
                     "start": 600,
-                    "end": 960
+                    "end": 945
                   }
                 ]
               ],
@@ -6704,7 +6704,7 @@
               "notes": [],
               "source": {
                 "url": "https://bjerringbroip.dk/aabningstider/",
-                "checkedAt": "2026-12-11T12:00:00.000Z"
+                "checkedAt": "2026-12-11T17:46:41.078Z"
               }
             },
             {
@@ -6714,7 +6714,7 @@
                 [
                   {
                     "start": 1080,
-                    "end": 1260,
+                    "end": 1245,
                     "restricted": true,
                     "note": "stillesvømning (+15 år)"
                   }
@@ -6731,7 +6731,7 @@
               "notes": [],
               "source": {
                 "url": "https://bjerringbroip.dk/aabningstider/",
-                "checkedAt": "2026-12-11T12:00:00.000Z"
+                "checkedAt": "2026-12-11T17:46:41.078Z"
               }
             },
             {
@@ -6749,7 +6749,7 @@
               "notes": [],
               "source": {
                 "url": "https://bjerringbroip.dk/aabningstider/",
-                "checkedAt": "2026-12-11T12:00:00.000Z"
+                "checkedAt": "2026-12-11T17:46:41.078Z"
               },
               "validFrom": "2026-12-11",
               "validTo": "2027-02-28"
@@ -6758,34 +6758,143 @@
           "holidays": [],
           "exceptions": [
             {
+              "from": "2026-12-22",
+              "to": "2026-12-22",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 705
+                }
+              ]
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 960,
+                  "end": 1245
+                }
+              ]
+            },
+            {
               "from": "2026-12-24",
               "to": "2026-12-24",
               "kind": "swim",
-              "unconfirmed": true
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 765
+                }
+              ]
             },
             {
               "from": "2026-12-25",
               "to": "2026-12-25",
               "kind": "swim",
-              "unconfirmed": true
+              "intervals": []
             },
             {
               "from": "2026-12-26",
               "to": "2026-12-26",
               "kind": "swim",
-              "unconfirmed": true
+              "intervals": []
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 945
+                }
+              ]
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 1185
+                }
+              ]
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 1185
+                }
+              ]
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 1185
+                }
+              ]
             },
             {
               "from": "2026-12-31",
               "to": "2026-12-31",
               "kind": "swim",
-              "unconfirmed": true
+              "intervals": []
             },
             {
               "from": "2027-01-01",
               "to": "2027-01-01",
               "kind": "swim",
-              "unconfirmed": true
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 885
+                }
+              ]
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-02",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 525
+                },
+                {
+                  "start": 720,
+                  "end": 945
+                }
+              ]
+            },
+            {
+              "from": "2027-01-03",
+              "to": "2027-01-03",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 945
+                }
+              ]
+            },
+            {
+              "from": "2026-12-22",
+              "to": "2027-01-03",
+              "kind": "swim",
+              "label": "Stillesvømning (+15 år)",
+              "intervals": []
             }
           ],
           "notices": [],
@@ -6874,7 +6983,7 @@
           "sources": {
             "hours": {
               "url": "https://bjerringbroip.dk/aabningstider/",
-              "checkedAt": "2026-12-11T12:00:00.000Z"
+              "checkedAt": "2026-12-11T17:46:41.078Z"
             },
             "facts": {
               "url": "https://bjerringbroip.dk/aabningstider/",
@@ -16527,7 +16636,14 @@
           "hours": [],
           "holidays": [],
           "exceptions": [],
-          "notices": [],
+          "notices": [
+            {
+              "text": "Vinterbadning med sæsonabonnement.",
+              "url": "https://idraet.gladsaxe.dk/aktiviteter/friluftsbadet",
+              "from": "2026-10-01",
+              "to": "2027-04-01"
+            }
+          ],
           "pools": [
             {
               "name": "Udendørsbassin"
@@ -16566,6 +16682,10 @@
             "facts": {
               "url": "https://idraet.gladsaxe.dk/aktiviteter/friluftsbadet",
               "checkedAt": "2026-12-07T23:35:32.335Z"
+            },
+            "status": {
+              "url": "https://idraet.gladsaxe.dk/aktiviteter/friluftsbadet",
+              "checkedAt": "2026-12-11T17:50:11.863Z"
             }
           },
           "visit": {
@@ -46262,7 +46382,7 @@
               "notes": [],
               "source": {
                 "url": "https://www.sydthy-svbad.dk/abningstider",
-                "checkedAt": "2026-12-11T12:00:00.000Z"
+                "checkedAt": "2026-12-11T17:46:41.078Z"
               }
             },
             {
@@ -46322,7 +46442,7 @@
               "notes": [],
               "source": {
                 "url": "https://www.sydthy-svbad.dk/abningstider",
-                "checkedAt": "2026-12-11T12:00:00.000Z"
+                "checkedAt": "2026-12-11T17:46:41.078Z"
               }
             },
             {
@@ -46347,7 +46467,7 @@
               "notes": [],
               "source": {
                 "url": "https://www.sydthy-svbad.dk/abningstider",
-                "checkedAt": "2026-12-11T12:00:00.000Z"
+                "checkedAt": "2026-12-11T17:46:41.078Z"
               }
             },
             {
@@ -46410,7 +46530,7 @@
               "notes": [],
               "source": {
                 "url": "https://www.sydthy-svbad.dk/abningstider",
-                "checkedAt": "2026-12-11T12:00:00.000Z"
+                "checkedAt": "2026-12-11T17:46:41.078Z"
               }
             },
             {
@@ -46460,7 +46580,7 @@
               "notes": [],
               "source": {
                 "url": "https://www.sydthy-svbad.dk/abningstider",
-                "checkedAt": "2026-12-11T12:00:00.000Z"
+                "checkedAt": "2026-12-11T17:46:41.078Z"
               }
             },
             {
@@ -46479,7 +46599,7 @@
               "facilityOnly": true,
               "source": {
                 "url": "https://www.sydthy-svbad.dk/abningstider",
-                "checkedAt": "2026-12-11T12:00:00.000Z"
+                "checkedAt": "2026-12-11T17:46:41.078Z"
               },
               "validFrom": "2026-12-18",
               "validTo": "2027-02-21"
@@ -46499,7 +46619,7 @@
               "notes": [],
               "source": {
                 "url": "https://www.sydthy-svbad.dk/abningstider",
-                "checkedAt": "2026-12-11T12:00:00.000Z"
+                "checkedAt": "2026-12-11T17:46:41.078Z"
               },
               "validFrom": "2026-12-11",
               "validTo": "2027-02-28"
@@ -46520,12 +46640,6 @@
               "label": "Offentlig svømning i ferieprogrammet"
             },
             {
-              "from": "2026-12-24",
-              "to": "2026-12-26",
-              "kind": "swim",
-              "intervals": []
-            },
-            {
               "from": "2026-12-27",
               "to": "2026-12-30",
               "kind": "swim",
@@ -46536,12 +46650,6 @@
                 }
               ],
               "label": "Offentlig svømning i ferieprogrammet"
-            },
-            {
-              "from": "2026-12-31",
-              "to": "2027-01-01",
-              "kind": "swim",
-              "intervals": []
             },
             {
               "from": "2027-01-02",
@@ -46744,6 +46852,18 @@
               "label": "Grotten og strandbassin",
               "kind": "swim",
               "unconfirmed": true
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": []
             }
           ],
           "notices": [],
@@ -46852,7 +46972,7 @@
           "sources": {
             "hours": {
               "url": "https://www.sydthy-svbad.dk/abningstider",
-              "checkedAt": "2026-12-11T12:00:00.000Z"
+              "checkedAt": "2026-12-11T17:46:41.078Z"
             },
             "facts": {
               "url": "https://www.sydthy-svbad.dk/abningstider",
