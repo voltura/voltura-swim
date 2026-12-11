@@ -5037,7 +5037,15 @@
           "pools": [
             {
               "name": "Setlaug",
-              "kind": "leisure"
+              "kind": "leisure",
+              "temperature": [
+                39,
+                39
+              ],
+              "temperatureSource": {
+                "url": "https://laug.is/laug/gudlaug",
+                "checkedAt": "2026-12-11T11:39:46.037Z"
+              }
             },
             {
               "name": "Vaðlaug",
@@ -5074,19 +5082,20 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "poolMeasurements": {
-              "url": "https://akranes.is/thjonusta/fristund/sundlaugar",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://laug.is/laug/gudlaug",
+              "checkedAt": "2026-12-11T11:39:46.037Z"
             },
             "visit": {
-              "url": "https://www.akranes.is/is/gjaldskra-sundlauga/gjaldskra-gudlaugar",
-              "checkedAt": "2026-12-11T10:24:03.503Z"
+              "url": "https://laug.is/laug/gudlaug",
+              "checkedAt": "2026-12-11T11:39:46.037Z"
             }
           },
           "visit": {
             "notes": [
               "Natural sea pool at Langasandur on three levels: viewpoint deck, hot set pool with showers, shallow wading pool; stairs connect the levels to the beach.",
               "Defined as a natural/leisure pool, open year-round; no opening hours published on the official page.",
-              "Stakur miði fyrir 18 ára og eldri kostar 2.800 kr. Börn 0–9 ára fá frítt, og 10–17 ára greiða 1.400 kr. nema í fylgd fullorðins. Handhafar árskorts í Jaðarsbakkalaug fá frítt."
+              "Stakur miði fyrir 18 ára og eldri kostar 2.800 kr. Börn 0–9 ára fá frítt, og 10–17 ára greiða 1.400 kr. nema í fylgd fullorðins. Handhafar árskorts í Jaðarsbakkalaug fá frítt.",
+              "Setlaugin á miðhæð er 39 °C samkvæmt lýsingu Laug.is. Hitastig neðri vaðlaugar er ekki gefið þar upp."
             ],
             "links": [
               {
@@ -5201,8 +5210,8 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://laugarholl.is/is/sundlaug",
-              "checkedAt": "2026-12-11T10:09:51.767Z"
+              "url": "https://www.laugarholl.is/natural-pools",
+              "checkedAt": "2026-12-11T11:39:46.037Z"
             },
             "poolMeasurements": {
               "url": "https://laugarholl.is/is/sundlaug",
@@ -5214,7 +5223,8 @@
               "25 metra náttúrulaug, 30-34°C, með stöðugu rennsli hveravatns; náttúrulegur 40°C hver og svalari vaðlaug við hliðina.",
               "Engin sundlaugarvörður; börn fara í laugina á ábyrgð forráðamanna.",
               "Upprunalega Gvendarlaug frá 12. öld er friðuð og ekki til baða.",
-              "Icelandic and English operator pages give different admission prices (600 ISK and 1,000 ISK respectively for a visitor age 13+). They both list 08:00–22:00 in general, but the English timetable delays swimming-pool access until 19:00 on Tuesdays for cleaning. The nearby natural hot spring is still available during cleaning."
+              "Icelandic and English operator pages give different admission prices (600 ISK and 1,000 ISK respectively for a visitor age 13+). They both list 08:00–22:00 in general, but the English timetable delays swimming-pool access until 19:00 on Tuesdays for cleaning. The nearby natural hot spring is still available during cleaning.",
+              "Laugarhóll gefur upp um 30–34 °C í 25 m lauginni, sem getur kólnað í vindi. Forna friðlýsta laugin ofar er önnur laug og þar er ekki leyfilegt að baða sig."
             ],
             "links": [
               {
@@ -5228,6 +5238,10 @@
               {
                 "title": "Opnunartímar og aðgangseyrir",
                 "url": "https://www.laugarholl.is/swimming-pool"
+              },
+              {
+                "title": "Málsetningar og hitastig lauga",
+                "url": "https://www.laugarholl.is/natural-pools"
               }
             ]
           },
@@ -18239,11 +18253,27 @@
             {
               "name": "25 m laug",
               "kind": "lap",
-              "length": 25
+              "length": 25,
+              "temperature": [
+                29,
+                29
+              ],
+              "temperatureSource": {
+                "url": "https://sundlaugar.is/en/sundlaugasafn/sundlaug-hafnar/",
+                "checkedAt": "2026-12-11T11:39:46.037Z"
+              }
             },
             {
               "name": "Vaðlaug",
-              "kind": "leisure"
+              "kind": "leisure",
+              "temperature": [
+                36,
+                36
+              ],
+              "temperatureSource": {
+                "url": "https://sundlaugar.is/en/sundlaugasafn/sundlaug-hafnar/",
+                "checkedAt": "2026-12-11T11:39:46.037Z"
+              }
             }
           ],
           "amenities": {
@@ -18302,12 +18332,12 @@
               "checkedAt": "2026-12-10T22:30:00.000Z"
             },
             "visit": {
-              "url": "https://sjalfsbjorg.is/thekkingarmidstod/tomstundir/ithrottir/sundlaugar/",
-              "checkedAt": "2026-12-11T11:21:13.447Z"
+              "url": "https://sundlaugar.is/en/sundlaugasafn/sundlaug-hafnar/",
+              "checkedAt": "2026-12-11T11:39:46.037Z"
             },
             "poolMeasurements": {
-              "url": "https://www.hornafjordur.is/thjonusta/ithrottir-og-fristundir/ithrottamannvirki/sundlaug-hafnar",
-              "checkedAt": "2026-12-10T22:30:00.000Z"
+              "url": "https://sundlaugar.is/en/sundlaugasafn/sundlaug-hafnar/",
+              "checkedAt": "2026-12-11T11:39:46.037Z"
             }
           },
           "visit": {
@@ -18316,7 +18346,8 @@
               "Steam room on site.",
               "Í gjaldskrá 2026 kostar eitt sund 1.450 kr. fyrir fullorðna. Gestir 67 ára og eldri greiða 620 kr. og frítt er fyrir börn að 18 ára aldri og öryrkja.",
               "Sveitarfélagið tilgreinir almennan opnunartíma allt árið og sérstaka gjaldskrá fyrir 2027. Ferðadagar yfir jól og áramót geta fylgt sérstöku skipulagi.",
-              "Sjálfsbjörg staðsetur lyftu og skábraut við aðalsundlaugina. Sérklefar og sturtustólar eru skráðir og leið úr klefum að laug sögð þröskuldalaus. Í pottana er farið um tröppur með handriði."
+              "Sjálfsbjörg staðsetur lyftu og skábraut við aðalsundlaugina. Sérklefar og sturtustólar eru skráðir og leið úr klefum að laug sögð þröskuldalaus. Í pottana er farið um tröppur með handriði.",
+              "Samkvæmt Sundlaugar.is er 25 m aðallaugin 29 °C og barnalaugin 36 °C. Nuddpotturinn er 39 °C, annar heitur pottur 41 °C og kaldi potturinn 4–7 °C."
             ],
             "links": [
               {
@@ -18338,6 +18369,10 @@
               {
                 "title": "Aðgengi að sundlaugum – Sjálfsbjörg",
                 "url": "https://sjalfsbjorg.is/thekkingarmidstod/tomstundir/ithrottir/sundlaugar/"
+              },
+              {
+                "title": "Málsetningar og hitastig lauga",
+                "url": "https://sundlaugar.is/en/sundlaugasafn/sundlaug-hafnar/"
               }
             ]
           },
@@ -24550,7 +24585,12 @@
             {
               "name": "Útilaug",
               "kind": "lap",
-              "length": 16.67
+              "length": 16.67,
+              "temperatureApproximate": 29,
+              "temperatureSource": {
+                "url": "https://laug.is/laug/sundlaugin-grenivik",
+                "checkedAt": "2026-12-11T11:39:46.037Z"
+              }
             },
             {
               "name": "Heitur pottur",
@@ -24628,12 +24668,12 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "poolMeasurements": {
-              "url": "https://www.grenivik.is/is/thjonusta/ithrottir-tomstundir/sundlaug",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://laug.is/laug/sundlaugin-grenivik",
+              "checkedAt": "2026-12-11T11:39:46.037Z"
             },
             "visit": {
-              "url": "https://www.grenivik.is/is/stjornsysla/gjaldskrar/gjaldskra-sundlaugar-grytubakkahrepps",
-              "checkedAt": "2026-12-11T10:24:03.503Z"
+              "url": "https://laug.is/laug/sundlaugin-grenivik",
+              "checkedAt": "2026-12-11T11:39:46.037Z"
             }
           },
           "visit": {
@@ -24642,7 +24682,8 @@
               "Ný íþróttamiðstöð (2005) með afgreiðslu, sturtum/búningsklefum, sánu og líkamsrækt; rækt opin virka daga 06:00-18:00, lykilkort aðra tíma.",
               "Aðgengi bætt verulega sumarið 2022: rafmagnsopnun á hurðir, bætt sturtuaðstaða, færanleg lyfta við laugina.",
               "Tjaldsvæði við hliðina.",
-              "Stakt sund fyrir 16 ára og eldri kostar 1.250 kr. samkvæmt gjaldskrá frá 1. janúar 2026. Hreyfihamlaðir hafa aðgang að færanlegri lyftu við laug, rafknúnum hurðum og endurbættri sturtuaðstöðu."
+              "Stakt sund fyrir 16 ára og eldri kostar 1.250 kr. samkvæmt gjaldskrá frá 1. janúar 2026. Hreyfihamlaðir hafa aðgang að færanlegri lyftu við laug, rafknúnum hurðum og endurbættri sturtuaðstöðu.",
+              "Laug.is tilgreinir um 29 °C í 16,67 m aðallauginni."
             ],
             "links": [
               {
@@ -24674,6 +24715,22 @@
               "publisher": "grenivik.is",
               "caption": "Utomhuspool",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.grenivik.is/is/stjornsysla/gjaldskrar/gjaldskra-sundlaugar-grytubakkahrepps",
+              "checkedAt": "2026-12-11T11:39:46.037Z",
+              "title": "Gjaldskrá sundlaugar 2026",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 16 ára og eldri 1.250 ISK",
+                "Börn 400 ISK",
+                "Ellilífeyrisþegar og öryrkjar 625 ISK"
+              ],
+              "terms": [
+                "Frítt fyrir börn undir skólaaldri. Líkamsrækt hefur sérgjald."
+              ]
             }
           ]
         }
@@ -25192,7 +25249,21 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Útilaug",
+              "kind": "lap",
+              "length": 25,
+              "temperature": [
+                30,
+                31
+              ],
+              "temperatureSource": {
+                "url": "https://sundlaugar.is/sundlaugasafn/hofsos/",
+                "checkedAt": "2026-12-11T11:39:46.037Z"
+              }
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": null
@@ -25223,14 +25294,19 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.skagafjordur.is/static/files/Gjaldskra/2026/gjaldskra-ithrottamannvirkja-1.-jan-2026_endanlegt.pdf",
-              "checkedAt": "2026-12-11T09:59:42.359Z"
+              "url": "https://sundlaugar.is/sundlaugasafn/hofsos/",
+              "checkedAt": "2026-12-11T11:39:46.037Z"
+            },
+            "poolMeasurements": {
+              "url": "https://sundlaugar.is/sundlaugasafn/hofsos/",
+              "checkedAt": "2026-12-11T11:39:46.037Z"
             }
           },
           "visit": {
             "notes": [
               "Winter opening from 28 Sep: Mon–Fri 07:00–13:00 & 17:00–20:00, Sat–Sun 11:00–16:00.",
-              "Stakt sund fyrir fullorðna kostar 1.400 kr. samkvæmt gjaldskrá Skagafjarðar frá 1. janúar 2026."
+              "Stakt sund fyrir fullorðna kostar 1.400 kr. samkvæmt gjaldskrá Skagafjarðar frá 1. janúar 2026.",
+              "Aðalútisundlaugin er 25 × 10,5 m, 0,8–1,8 m djúp og 30–31 °C. Heiti potturinn er um 38–39 °C samkvæmt Sundlaugar.is."
             ],
             "links": [
               {
@@ -25244,6 +25320,10 @@
               {
                 "title": "Gjaldskrá sundlauga Skagafjarðar",
                 "url": "https://www.skagafjordur.is/static/files/Gjaldskra/2026/gjaldskra-ithrottamannvirkja-1.-jan-2026_endanlegt.pdf"
+              },
+              {
+                "title": "Málsetningar og hitastig lauga",
+                "url": "https://sundlaugar.is/sundlaugasafn/hofsos/"
               }
             ]
           },
