@@ -2070,6 +2070,313 @@
           ]
         }
       ]
+    },
+    {
+      "id": "ax-eckero-camping-stugor",
+      "name": "Eckerö Camping & Stugor – bastu och badtunnor",
+      "municipality": "Eckerö",
+      "municipalityCode": "043",
+      "operator": "Eckerö Camping & Stugor",
+      "aliases": [
+        "Eckero Camping",
+        "Skag Camping",
+        "Skag badtunna",
+        "Eckerö Camping spa"
+      ],
+      "directory": "https://www.eckerocamping.ax/aktiviteter-aventyrsgolf-discgolf/",
+      "sections": [
+        {
+          "id": "ax-eckero-camping-stugor",
+          "name": "Eckerö Camping & Stugor – bastu och badtunnor",
+          "environment": "mixed",
+          "website": "https://www.eckerocamping.ax/aktiviteter-aventyrsgolf-discgolf/",
+          "spaName": "Eckerö Camping & Stugor – bastu och badtunnor",
+          "spaSource": "https://www.eckerocamping.ax/aktiviteter-aventyrsgolf-discgolf/",
+          "reservationOnly": true,
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "schedules": [],
+          "sources": {
+            "hours": {
+              "url": "https://online.bookvisit.com/extras?channelid=1a35337e-9fc3-4dde-be5f-ef7e6516f210&langid=1",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://www.eckerocamping.ax/aktiviteter-aventyrsgolf-discgolf/",
+              "checkedAt": "2026-12-11T09:26:50.784Z"
+            },
+            "booking": {
+              "url": "https://online.bookvisit.com/extras?channelid=1a35337e-9fc3-4dde-be5f-ef7e6516f210&langid=1",
+              "checkedAt": "2026-12-11T09:26:50.784Z"
+            },
+            "contact": {
+              "url": "https://www.eckerocamping.ax/kontakta-oss/",
+              "checkedAt": "2026-12-11T09:26:50.784Z"
+            },
+            "details": {
+              "url": "https://www.pincamp.com/campings/eckero-camping-stugor",
+              "checkedAt": "2026-12-11T09:26:50.784Z"
+            }
+          },
+          "address": "Skaguddsvägen 24, 22270 Eckerö",
+          "district": "Skag",
+          "location": [
+            60.28538,
+            19.59943
+          ],
+          "contact": {
+            "phone": "+3584573453329",
+            "email": "info@eckerocamping.ax",
+            "source": "https://www.eckerocamping.ax/kontakta-oss/"
+          },
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.eckerocamping.ax/aktiviteter-aventyrsgolf-discgolf/",
+                "checkedAt": "2026-12-11T09:26:50.784Z"
+              }
+            },
+            "hotTub": {
+              "available": true,
+              "source": {
+                "url": "https://www.eckerocamping.ax/aktiviteter-aventyrsgolf-discgolf/",
+                "checkedAt": "2026-12-11T09:26:50.784Z"
+              }
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.eckerocamping.ax/restaurang/",
+                "checkedAt": "2026-12-11T09:26:50.784Z"
+              }
+            },
+            "accessible": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": null
+            }
+          },
+          "booking": [
+            {
+              "title": "Boka badtunna eller bastu",
+              "url": "https://online.bookvisit.com/extras?channelid=1a35337e-9fc3-4dde-be5f-ef7e6516f210&langid=1"
+            }
+          ],
+          "visit": {
+            "notes": [
+              "Här finns två badtunnor utomhus, en vid campingen och en i stugbyn. Båda kan bokas som fristående aktiviteter.",
+              "Badtunnorna och elbasturna bokas separat. Välj ett tillgängligt tvåtimmarspass i bokningen.",
+              "Skag Restaurang finns på området. Kontrollera restaurangens öppettider inför besöket."
+            ],
+            "links": [
+              {
+                "title": "Boka badtunna eller bastu",
+                "url": "https://online.bookvisit.com/extras?channelid=1a35337e-9fc3-4dde-be5f-ef7e6516f210&langid=1"
+              },
+              {
+                "title": "Badtunnor, bastur och bokningstider",
+                "url": "https://www.eckerocamping.ax/aktiviteter-aventyrsgolf-discgolf/"
+              },
+              {
+                "title": "Skag Restaurang",
+                "url": "https://www.eckerocamping.ax/restaurang/"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://www.eckerocamping.ax/aktiviteter-aventyrsgolf-discgolf/",
+              "checkedAt": "2026-12-11T09:26:50.784Z",
+              "title": "Badtunna och bastu",
+              "scope": "Fristående tvåtimmarspass",
+              "prices": [
+                "Badtunna: 45 € för två timmar.",
+                "Elbastu: 30 € för två timmar."
+              ],
+              "terms": [
+                "Badtunnan måste bokas minst fyra timmar i förväg.",
+                "Bastun måste bokas minst två timmar i förväg."
+              ]
+            }
+          ],
+          "photos": [
+            {
+              "url": "https://www.eckerocamping.ax/wp-content/uploads/2025/06/BADTUNNA-1024x703.jpg",
+              "preview": "https://www.eckerocamping.ax/wp-content/uploads/2025/06/BADTUNNA-206x206.jpg",
+              "source": "https://www.eckerocamping.ax/aktiviteter-aventyrsgolf-discgolf/",
+              "caption": "Badtunnan vid stugbyn i Skag",
+              "publisher": "Eckerö Camping & Stugor",
+              "cover": true
+            },
+            {
+              "url": "https://www.eckerocamping.ax/wp-content/uploads/2025/06/Badtunna-camping-1024x788.jpeg",
+              "preview": "https://www.eckerocamping.ax/wp-content/uploads/2025/06/Badtunna-camping-231x231.jpeg",
+              "source": "https://www.eckerocamping.ax/aktiviteter-aventyrsgolf-discgolf/",
+              "caption": "Badtunnan vid campingen i Skag",
+              "publisher": "Eckerö Camping & Stugor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ax-grelsby-strand",
+      "name": "Grelsby Strand – bastu och vildmarksbad",
+      "municipality": "Finström",
+      "municipalityCode": "060",
+      "operator": "Grelsby Strand",
+      "hotel": "Hotell Grelsby Strand",
+      "aliases": [
+        "Grelsby Strand spa",
+        "Grelsby badtunna",
+        "Grelsby flytbastu"
+      ],
+      "directory": "https://grelsby.ax/",
+      "sections": [
+        {
+          "id": "ax-grelsby-strand",
+          "name": "Grelsby Strand – bastu och vildmarksbad",
+          "environment": "mixed",
+          "website": "https://grelsby.ax/",
+          "spaName": "Grelsby Strand – bastu och vildmarksbad",
+          "spaSource": "https://grelsby.ax/",
+          "reservationOnly": true,
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "schedules": [],
+          "sources": {
+            "hours": {
+              "url": "https://grelsby.ax/",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://grelsby.ax/",
+              "checkedAt": "2026-12-11T09:26:50.784Z"
+            },
+            "booking": {
+              "url": "https://www.aland.com/artikel/doften-av-surdegsbrod-bakat-i-stenugn",
+              "checkedAt": "2026-12-11T09:26:50.784Z"
+            },
+            "visit": {
+              "url": "https://www.vikingline.fi/sv-fi/destinationer/aland/hotell/grelsby-strand-hotell/",
+              "checkedAt": "2026-12-11T09:26:50.784Z"
+            },
+            "contact": {
+              "url": "https://grelsby.ax/",
+              "checkedAt": "2026-12-11T09:26:50.784Z"
+            }
+          },
+          "address": "Stornäsvägen 40, 22410 Finström",
+          "district": "Grelsby",
+          "location": [
+            60.235505,
+            19.970815
+          ],
+          "contact": {
+            "phone": "+3584570049722",
+            "email": "info@grelsby.ax",
+            "source": "https://grelsby.ax/"
+          },
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://grelsby.ax/",
+                "checkedAt": "2026-12-11T09:26:50.784Z"
+              }
+            },
+            "hotTub": {
+              "available": true,
+              "source": {
+                "url": "https://www.aland.com/artikel/doften-av-surdegsbrod-bakat-i-stenugn",
+                "checkedAt": "2026-12-11T09:26:50.784Z"
+              }
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://grelsby.ax/",
+                "checkedAt": "2026-12-11T09:26:50.784Z"
+              }
+            },
+            "accessible": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": null
+            }
+          },
+          "booking": [
+            {
+              "title": "Kontakta Grelsby Strand för bokning",
+              "url": "https://grelsby.ax/"
+            }
+          ],
+          "visit": {
+            "notes": [
+              "Vid stranden finns ett vildmarksbad utomhus och en flytande bastu. Även besökare som inte bor på hotellet kan boka.",
+              "Kontakta Grelsby Strand via telefon eller e-post för att boka. Fråga om pris, lediga tider och hur många som kan bada.",
+              "Vinterbad i sjön erbjuds säsongsvis. Johannas Hembakta har bageri och café vid hotellet."
+            ],
+            "links": [
+              {
+                "title": "Kontakta Grelsby Strand för bokning",
+                "url": "https://grelsby.ax/"
+              },
+              {
+                "title": "Vildmarksbad och bastu för besökare",
+                "url": "https://www.aland.com/artikel/doften-av-surdegsbrod-bakat-i-stenugn"
+              },
+              {
+                "title": "Information om privat bokning",
+                "url": "https://www.vikingline.fi/sv-fi/destinationer/aland/hotell/grelsby-strand-hotell/"
+              }
+            ]
+          },
+          "photos": [
+            {
+              "url": "https://grelsby.ax/img/b_b0i0758-74ddee.webp",
+              "preview": "https://grelsby.ax/img/b_b0i0758-74ddee.webp",
+              "source": "https://grelsby.ax/",
+              "caption": "Flytbastun och badtunnan vid Grelsby Strand",
+              "publisher": "Grelsby Strand",
+              "cover": true
+            }
+          ]
+        }
+      ]
     }
   ],
   "coverage": [
@@ -2090,9 +2397,11 @@
         "https://book.karingsund.ax/se/extras/8983f487-399b-4535-ba51-bac95c97668e",
         "https://www.karingsund.ax/oppettider",
         "https://www.eckerohotell.ax/node/395",
-        "https://api.lipas.fi/v1/sports-places?fields=name&pageSize=100&cityCodes=35&cityCodes=43&cityCodes=60&cityCodes=62&cityCodes=65&cityCodes=76&cityCodes=170&cityCodes=295&cityCodes=318&cityCodes=417&cityCodes=438&cityCodes=478&cityCodes=736&cityCodes=766&cityCodes=771&cityCodes=941&typeCodes=3110&typeCodes=3120&typeCodes=3130&typeCodes=3210"
+        "https://api.lipas.fi/v1/sports-places?fields=name&pageSize=100&cityCodes=35&cityCodes=43&cityCodes=60&cityCodes=62&cityCodes=65&cityCodes=76&cityCodes=170&cityCodes=295&cityCodes=318&cityCodes=417&cityCodes=438&cityCodes=478&cityCodes=736&cityCodes=766&cityCodes=771&cityCodes=941&typeCodes=3110&typeCodes=3120&typeCodes=3130&typeCodes=3210",
+        "https://www.eckerocamping.ax/aktiviteter-aventyrsgolf-discgolf/",
+        "https://online.bookvisit.com/extras?channelid=1a35337e-9fc3-4dde-be5f-ef7e6516f210&langid=1"
       ],
-      "reviewedAt": "2026-12-07"
+      "reviewedAt": "2026-12-11"
     },
     {
       "municipalityCode": "060",
@@ -2100,9 +2409,12 @@
       "sources": [
         "https://www.finstrom.ax/kultur-fritid/fritid/alands-idrottscenter",
         "https://www.idrottscenter.com/simhall/",
-        "https://api.lipas.fi/v1/sports-places?fields=name&pageSize=100&cityCodes=35&cityCodes=43&cityCodes=60&cityCodes=62&cityCodes=65&cityCodes=76&cityCodes=170&cityCodes=295&cityCodes=318&cityCodes=417&cityCodes=438&cityCodes=478&cityCodes=736&cityCodes=766&cityCodes=771&cityCodes=941&typeCodes=3110&typeCodes=3120&typeCodes=3130&typeCodes=3210"
+        "https://api.lipas.fi/v1/sports-places?fields=name&pageSize=100&cityCodes=35&cityCodes=43&cityCodes=60&cityCodes=62&cityCodes=65&cityCodes=76&cityCodes=170&cityCodes=295&cityCodes=318&cityCodes=417&cityCodes=438&cityCodes=478&cityCodes=736&cityCodes=766&cityCodes=771&cityCodes=941&typeCodes=3110&typeCodes=3120&typeCodes=3130&typeCodes=3210",
+        "https://grelsby.ax/",
+        "https://www.aland.com/artikel/doften-av-surdegsbrod-bakat-i-stenugn",
+        "https://www.vikingline.fi/sv-fi/destinationer/aland/hotell/grelsby-strand-hotell/"
       ],
-      "reviewedAt": "2026-12-07"
+      "reviewedAt": "2026-12-11"
     },
     {
       "municipalityCode": "062",

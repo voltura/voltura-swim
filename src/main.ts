@@ -37,7 +37,7 @@ import { refreshSourceText, toggleSourceOriginal } from "./source-text";
 import { replayTourLabel, welcomeSeenKey } from "./tour-menu";
 import { installTooltips } from "./tooltips";
 import { watchForAppUpdates } from "./updates";
-import { backToTopButton, coverageLocationButton, facilityCard, facilityCardRoute, facilityDetail, formattedDate, laneRows, statusText, type DetailTab, type ViewContext } from "./views";
+import { backToTopButton, coverageLocationButton, facilityCard, facilityCardRoute, facilityDetail, formattedDate, laneRows, mapAvailabilitySummary, type DetailTab, type ViewContext } from "./views";
 import { facilityThumbnails, gallery, type Photo } from "./photos";
 
 const travelModes = [["", "routeDefault", "directions"], ["driving", "driving", "car"], ["transit", "transit", "train"],
@@ -1676,14 +1676,8 @@ function fitFeatures(rows: HTMLElement[]) {
 
 function updateMap(active: SwimMap, results: ReturnType<typeof findFacilities>, framingSections?: ReadonlySet<string>) {
   const current = ctx();
-  active.update(results, locationFix?.point, t("yourLocation"), (result, section) => facilityCardRoute(result, section).link, t("directions"), (result, section) => {
-    const status = result.sectionStatuses.get(section.id) ?? result.status;
-    const match = result.planMatches.get(section.id);
-    return { kind: status.kind, label: statusText(status, current, { planned: Boolean(result.planned), upcoming: result.facility.upcoming,
-      reservationOnly: section.reservationOnly }),
-      hours: match ? time(match.start) + "–" + time(match.end)
-        : status.today.map(window => time(window.start) + "–" + time(window.end)).join(" · ") };
-  }, locationPending, framingSections);
+  active.update(results, locationFix?.point, t("yourLocation"), (result, section) => facilityCardRoute(result, section).link, t("directions"),
+    (result, section) => mapAvailabilitySummary(result, section, current), locationPending, framingSections);
 }
 
 function toast(key: Message) {

@@ -108,9 +108,11 @@ test("market guides have unique canonicals and only published pages have hreflan
     assert(!preview.includes('rel="alternate"'));
     const alandSpas = await read("ax/spas/");
     assert(alandSpas.includes("Day spas in the Åland Islands"));
-    assert(alandSpas.includes("3 spas"));
+    assert(alandSpas.includes("5 spas"));
     assert(alandSpas.includes("Havsviddens poolhus"));
     assert(alandSpas.includes("/ax/bad/brudhall/"));
+    assert(alandSpas.includes("/ax/bad/eckero-camping-stugor/"));
+    assert(alandSpas.includes("/ax/bad/grelsby-strand/"));
     assert((await read("ax/municipalities/318/")).includes("Brudhäll"));
     assert(!alandSpas.includes("/ax/spas/regions/"));
     assert(locations.includes(site + "/ax/spas/"));
@@ -467,7 +469,10 @@ test("the Åland audit covers each municipality and preserves access scope", asy
   assert.equal(snapshot.coverage.find(({ municipalityCode }) => municipalityCode === "318").status, "coverage verified");
   assert.equal(snapshot.coverage.find(({ municipalityCode }) => municipalityCode === "478").status, "coverage verified");
   validateMarketCatalogue("ax", snapshot, true);
-  for (const id of ["folkhalsans-allaktivitetshus", "havsvidden-poolhus", "hotell-adlon", "hotell-savoy", "karingsund-resort", "brudhall"]) {
+  for (const id of [
+    "folkhalsans-allaktivitetshus", "havsvidden-poolhus", "hotell-adlon", "hotell-savoy",
+    "karingsund-resort", "brudhall", "eckero-camping-stugor", "grelsby-strand",
+  ]) {
     const section = snapshot.facilities.find(facility => facility.id === "ax-" + id).sections[0];
     assert.equal(section.reservationOnly, true);
     if (id === "havsvidden-poolhus") {
@@ -504,13 +509,8 @@ test("Godby's lap-swim hours use holiday exceptions and decline an unverified su
 // Fixtures below are the real raw-HTML shapes from
 // tests/norwegian-municipal-pool-hours.test.mjs (validated against live
 // pages 2026-12-08/09), trimmed to the blocks the parsers read.
-const norwegianTromsoHtml = `<main><h2>Ordinære åpningstider</h2>
-<table><thead><tr><th>Dag</th><th>Tromsøbadet</th><th>Puls treningssenter</th></tr></thead><tbody>
-<tr><td>Mandag–torsdag</td><td>06:15–21:00</td><td>06:15–22:00</td></tr>
-<tr><td>Fredag</td><td>06:15–21:00</td><td>06:15–21:00</td></tr>
-<tr><td>Lørdag</td><td>09:00–18:00</td><td>09:00–20:00</td></tr>
-<tr><td>Søndag</td><td>09:00–18:00</td><td>09:00–21:00</td></tr>
-</tbody></table></main>`;
+const norwegianTromsoHtml = await readFile(new URL("./fixtures/tromso-christmas-ordinary.html", import.meta.url), "utf8");
+const norwegianTromsoHolidayHtml = await readFile(new URL("./fixtures/tromso-christmas-christmas.html", import.meta.url), "utf8");
 const norwegianMoldeHtml = `<main><h1>Åpningstider Moldebadet</h1>
 <section><h3><strong>Ordinære åpningstider:</strong></h3>
 <p><strong>Mandag:</strong> kl. 14.00–20.00<br><strong>Tirsdag–fredag:</strong> kl. 11.00–20.00<br><strong>Lørdag–søndag:</strong> kl. 11.00–17.00</p></section>
@@ -574,6 +574,7 @@ const norwegianFetch = pages => async url => {
 };
 const norwegianPages = {
   "https://www.tromsobadet.no/apningstider": norwegianTromsoHtml,
+  "https://www.tromsobadet.no/hva-skjer/hoytid": norwegianTromsoHolidayHtml,
   "https://www.moldebadet.no/apningstider/": norwegianMoldeHtml,
   "https://www.vefsn.kommune.no/nyhetsarkiv/nyheter-forside/2026-12-01-vare-apningstider-i-julen": norwegianKippermoenHtml,
   "https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/holmen-svommehall/avvikende-apningstider-askerbadene/": norwegianAskerHtml,
@@ -1072,16 +1073,16 @@ const danishPages = {
 };
 const danishNow = new Date("2026-12-08T17:00:00Z");
 
-test("Danish wiring registry covers the 53 reviewed venue adapters", async () => {
+test("Danish wiring registry covers the 61 reviewed venue adapters", async () => {
   const snapshot = await pilot("dk");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  assert.equal(danishPools.length, 53);
+  assert.equal(danishPools.length, 61);
   assert.equal(new Set(danishPools.map(entry => entry.id)).size, danishPools.length);
   for (const entry of danishPools) {
     assert.ok(ids.has(entry.id), entry.id);
     assert.equal(typeof entry.url, "string");
     assert.match(entry.url, /^https:\/\//u);
-    assert.equal(typeof entry.parse, "function");
+    assert.equal(typeof (entry.collect ?? entry.parse), "function");
   }
 });
 

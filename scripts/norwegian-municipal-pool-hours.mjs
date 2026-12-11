@@ -1,3 +1,4 @@
+import { tromsoChristmasProgramme, tromsoHolidayUrl } from "./norwegian-tromso-christmas.mjs";
 import { nordnesPool } from "./norwegian-nordnes-hours.mjs";
 import { baerumHolidayPools } from "./norwegian-baerum-holiday-closures.mjs";
 import { husebyPool } from "./norwegian-husebybadet-hours.mjs";
@@ -329,25 +330,8 @@ function tableByHeader(html, header, scope = "main") {
 // Mon–Fri 06:15–21:00, Sat–Sun 09:00–18:00. Last entry 1 h before closing.
 // Normally closed 17 May, 24, 25 Dec (17 May is outside this edition window).
 export const tromsobadetPoolUrl = id => id === "no-tromsobadet" ? "https://www.tromsobadet.no/apningstider" : undefined;
-// Raw-HTML validation 2026-12-09: the hours are a TABLE under "Ordinære
-// åpningstider" (Dag | Tromsøbadet | Puls treningssenter), not paragraphs —
-// the paragraph parser threw on the live page. The pool column is published;
-// the Puls gym column is a cross-check only. NOTE: the page's own JSON-LD
-// special hours say 21–23 Dec 10:00–20:00, 26–30 Dec 10:00–20:00, 31 Dec
-// 09:00–15:00, 1 Jan 09:00–18:00, 2–3 Jan 10:00–20:00 — the exceptions below
-// still close only 24–25 Dec (the round-1 reading). Do NOT extend the
-// exceptions from the JSON-LD without a review decision; the table parser
-// publishes ordinary hours for the other Christmas days until then.
-// DECISION (raw-HTML validation 2026-12-09, recorded in norway.md):
-// exceptions stay 24–25 Dec only. The visible page text supports them —
-// "Tromsøbadet er normalt stengt 17. mai, 24. desember og 25. desember" —
-// and the project rule (Pirbadet) is visible text wins over structured
-// data, which is never consulted on its own. The JSON-LD special hours
-// (21–23 Dec 10:00–20:00, 26–30 Dec 10:00–20:00, 31 Dec 09:00–15:00,
-// 1 Jan 09:00–18:00, 2–3 Jan 10:00–20:00) are dated for this Christmas,
-// so they may be current — if they are, ordinary hours published for
-// those days are wrong. Joakim to decide, with a visible-source
-// cross-check; do not seed either side from the JSON-LD alone.
+// The legacy parser reviews the ordinary table and its gym cross-check. The
+// live registration requires the separate, visible dated Christmas edition.
 const tromsobadetReviewedWeek = [
   [{ start: 375, end: 1260 }],
   [{ start: 375, end: 1260 }],
@@ -2391,7 +2375,8 @@ export const norwegianPools = [
   ...porsgrunnPools,
   roykenbadetPool,
   ...baerumHolidayPools,
-  { id: "no-tromsobadet", url: tromsobadetPoolUrl, parse: parseTromsobadetPool },
+  { id: "no-tromsobadet", url: tromsobadetPoolUrl, extraUrl: tromsoHolidayUrl,
+    parse: (html, source, id, christmas) => ({...parseTromsobadetPool(html, source, id), ...tromsoChristmasProgramme(html, christmas, source)}) },
   { id: "no-jessheimbadet", url: jessheimbadetPoolUrl, parse: parseJessheimbadetPool, browser: true },
   { id: "no-nes-svommehall", url: nesPoolUrl, parse: parseNesPool, browser: true },
   { id: "no-orklandbadet", url: orklandbadetPoolUrl, parse: parseOrklandbadetPool, browser: true },

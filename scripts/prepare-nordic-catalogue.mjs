@@ -1,3 +1,5 @@
+import { applyDragFacts, checkDragFacts, dragUrl, isDragVenue } from "./norwegian-drag-facts.mjs";
+import { applyPolarHoliday, isPolarHolidayVenue, polarHolidayTo, polarUrl } from "./norwegian-polarbadet-holiday.mjs";
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -20,6 +22,7 @@ import { applyReviewedPhotos } from "./reviewed-photos.mjs";
 import { drammenPools, fetchDrammenProgramme } from "./norwegian-drammen-hours.mjs";
 import { norwegianPools } from "./norwegian-municipal-pool-hours.mjs";
 import { applyBakkenteigenVisitorFacts, isBakkenteigenIdentity } from "./norwegian-bakkenteigen-access.mjs";
+import { applyFauskebadetFacts, fauskebadetUrl, isFauskebadet, parseFauskebadetFacts } from "./norwegian-fauskebadet-facts.mjs";
 import { isBrowserFallbackError, norwegianBrowserSource } from "./norwegian-browser-source.mjs";
 import { fetchIcelandOfficialClosure, icelandOfficialClosures } from "./iceland-official-closure-status.mjs";
 import { fetchLaugardalslaugAmenityNotice, laugardalslaugId, replaceLaugardalslaugAmenityNotice } from "./reykjavik-amenity-notice.mjs";
@@ -27,6 +30,7 @@ import { icelandPools } from "./iceland-pool-hours-registry.mjs";
 import { refreshReykjavikAdmission, reykjavikAdmissionUrl } from "./reykjavik-admission.mjs";
 import { danishPools } from "./danish-pool-hours-registry.mjs";
 import { finnishPools } from "./finnish-pool-hours-registry.mjs";
+import { isHelsinkiOutdoorDestination, isHelsinkiOutdoorReview } from "./helsinki-outdoor-visitor-facts.mjs";
 import { isLahtiVisitorDestination, isLahtiVisitorReview } from "./lahti-visitor-facts.mjs";
 import { isVantaaVisitorDestination, isVantaaVisitorReview } from "./vantaa-visitor-facts.mjs";
 import { applyPorvooLegacyPoolCorrection } from "./porvoo-pool-facts.mjs";
@@ -97,6 +101,9 @@ function applyReviewedSections(candidate, seed, checkedAt) {
     const vantaaDestination = isVantaaVisitorDestination(candidate.market, facility, section);
     const allowVantaaReview = source => !isVantaaVisitorReview(section, source) ||
       (vantaaDestination && Date.parse(source.checkedAt) <= Date.parse(checkedAt));
+    const helsinkiOutdoorDestination = isHelsinkiOutdoorDestination(candidate.market, facility, section);
+    const allowHelsinkiOutdoorReview = source => !isHelsinkiOutdoorReview(section, source) ||
+      (helsinkiOutdoorDestination && Date.parse(source.checkedAt) <= Date.parse(checkedAt));
     const muurameMeasured = isMuurameMeasuredReview(reviewed);
     if (muurameMeasured && (!isMuurameDestination(candidate.market, facility, section) ||
       !(Date.parse(reviewed.sources.poolMeasurements.checkedAt) <= Date.parse(checkedAt)))) continue;
@@ -159,7 +166,8 @@ function applyReviewedSections(candidate, seed, checkedAt) {
         changed = true;
       }
     }
-    if (reviewed?.visit && allowLahtiReview(reviewed.sources?.visit) && allowVantaaReview(reviewed.sources?.visit) && validReview(reviewed.sources?.visit, section.sources?.visit)) {
+    if (reviewed?.visit && allowLahtiReview(reviewed.sources?.visit) && allowVantaaReview(reviewed.sources?.visit) &&
+      allowHelsinkiOutdoorReview(reviewed.sources?.visit) && validReview(reviewed.sources?.visit, section.sources?.visit)) {
       const links = new Map((reviewed.visit.links ?? []).map(link => [link.url, link]));
       for (const link of section.visit?.links ?? []) if (!links.has(link.url)) links.set(link.url, link);
       if (reykjafjardarlaug && reviewed.sources.visit.url === arnar && links.has(arnar)) links.delete(mixedDirectory);
@@ -240,7 +248,8 @@ function applyReviewedSections(candidate, seed, checkedAt) {
     if (retireLandalBookingPlaceholder(candidate.market, facility, section, reviewed, checkedAt)) changed = true;
     if (correctSondervigBookingLink(candidate.market, facility, section, reviewed, checkedAt)) changed = true;
     for (const [key, amenity] of Object.entries(reviewed?.amenities ?? {})) {
-      if (!allowLahtiReview(amenity.source) || !allowVantaaReview(amenity.source) || !validReview(amenity.source, section.amenities?.[key]?.source)) continue;
+      if (!allowLahtiReview(amenity.source) || !allowVantaaReview(amenity.source) ||
+        !allowHelsinkiOutdoorReview(amenity.source) || !validReview(amenity.source, section.amenities?.[key]?.source)) continue;
       section.amenities = { ...section.amenities, [key]: amenity };
       changed = true;
     }
@@ -312,6 +321,43 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     // A bad parser result must not replace the last known good record.
     const facility = structuredClone(previous);
     const section = facility.sections[0];
+    if (isPolarHolidayVenue(snapshot.market, facility, section)) {
+      if (new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(now)>polarHolidayTo) continue;
+      if (!canStartSource()) {
+        onBudgetReached(facility.id);
+        report("Nordic no: source refresh budget reached; preserving unprocessed venues");
+        break;
+      }
+      try {
+        const html=await fetchNordicSource(polarUrl,{fetchImpl});
+        if (applyPolarHoliday(html,section,{url:polarUrl,checkedAt})) {
+          validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
+          candidate.facilities[index]=facility;
+          candidate.generatedAt=checkedAt;
+        }
+      } catch(error) {
+        report("Polarbadet holiday programme: " + sourceDiagnostic(error.message));
+      }
+      continue;
+    }
+    if (isDragVenue(snapshot.market, facility, section)) {
+      if (!canStartSource()) {
+        onBudgetReached(facility.id);
+        report("Nordic no: source refresh budget reached; preserving unprocessed venues");
+        break;
+      }
+      try {
+        checkDragFacts(await fetchNordicSource(dragUrl, { fetchImpl }));
+        if (applyDragFacts(section, {url:dragUrl, checkedAt})) {
+          validateMarketCatalogue(snapshot.market, { ...candidate, cardThumbnails: undefined, facilities: [facility] });
+          candidate.facilities[index] = facility;
+          candidate.generatedAt = checkedAt;
+        }
+      } catch (error) {
+        report("Drag visitor facts: " + sourceDiagnostic(error.message));
+      }
+      continue;
+    }
     const finnishCity = snapshot.market === "fi" && finnishCityPoolUrl(facility.id);
     const oulu = snapshot.market === "fi" && ouluPoolUrl(facility.id);
     const reykjavik = snapshot.market === "is" && isReykjavikPool(facility.id);
@@ -338,9 +384,10 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const iceland = snapshot.market === "is" ? icelandPools.find(entry => entry.id === facility.id) : undefined;
     const danish = snapshot.market === "dk" ? danishPools.find(entry => entry.id === facility.id) : undefined;
     const finnish = snapshot.market === "fi" ? finnishPools.find(entry => entry.id === facility.id) : undefined;
+    const fauskebadet = isFauskebadet(snapshot.market, facility, section);
     const shared = reykjavik ? reykjavikHoursUrl : "";
-    if (!shared && !finnishCity && !oulu && !kopavogur && !hafnarfjordur && !bergen && !stavanger && !aarhus && !oslo && !kai && !copenhagen && !odense && !mariehamn && !finstrom && !savoy && !norwegian && !drammen && !officialClosure && !iceland && !danish && !finnish && !frederiksberg) continue;
-    const url = drammen ? drammen.url : officialClosure ? officialClosure.url : norwegian ? norwegian.url(facility.id) : iceland ? iceland.url : danish ? danish.url : finnish ? finnish.url : kai ? kaiHoursUrl : frederiksberg ? frederiksbergHoursUrl : shared || finnishCity || oulu || kopavogur || hafnarfjordur || aarhus || stavanger || section.website;
+    if (!fauskebadet && !shared && !finnishCity && !oulu && !kopavogur && !hafnarfjordur && !bergen && !stavanger && !aarhus && !oslo && !kai && !copenhagen && !odense && !mariehamn && !finstrom && !savoy && !norwegian && !drammen && !officialClosure && !iceland && !danish && !finnish && !frederiksberg) continue;
+    const url = fauskebadet ? fauskebadetUrl : drammen ? drammen.url : officialClosure ? officialClosure.url : norwegian ? norwegian.url(facility.id) : iceland ? iceland.url : danish ? danish.url : finnish ? finnish.url : kai ? kaiHoursUrl : frederiksberg ? frederiksbergHoursUrl : shared || finnishCity || oulu || kopavogur || hafnarfjordur || aarhus || stavanger || section.website;
     const supplementaryUrl = savoy ? savoyStatusUrl : kai ? kaiStatusUrl : oulu ? ouluDirectoryUrl(facility.id) : mariehamn ? mariebadExceptions : finstrom ? godbyExceptions : undefined;
     const source = { url, checkedAt };
     if (!canStartSource()) {
@@ -363,7 +410,10 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       }
     }
     try {
-      if (frederiksberg) {
+      if (fauskebadet) {
+        const facts = parseFauskebadetFacts(await fetchNordicSource(url, { fetchImpl }));
+        if (!applyFauskebadetFacts(section, source, facts)) continue;
+      } else if (frederiksberg) {
         const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
           // Both audited section pairs share one official edition, fetched once per run.
           const [normal, holiday] = await (frederiksbergPages ??= Promise.all(
@@ -526,6 +576,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         // The pre-existing Aarhus / Copenhagen / Odense branches above
         // run first for their venues, so no venue is refreshed twice.
         const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
+          if (danish.collect) return danish.collect({ fetchImpl, source, section, facility });
           const html = await (danish.shareEvidence ? danishSharedPage(url) : fetchNordicSource(url, { fetchImpl }));
           const extra = danish.extra ? await danish.extra({ fetchImpl, source, html, section, facility, sharedPage: danishSharedPage }) : undefined;
           return danish.parse(html, source, facility.id, extra);
