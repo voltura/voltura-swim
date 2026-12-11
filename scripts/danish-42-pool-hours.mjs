@@ -35,6 +35,11 @@
 // hours unverified and not seeded), Snedsted (collector fetch fails; seed
 // verified live, no refresh), Aqua Forum / Bramming / Egelund / Hinnerup /
 // Them (seed-only, no plain-text timetable suitable for anchored phrases).
+// Ikast and Grindsted publish their dated holiday programme on a second
+// official page (extraUrl): the collector fetches it through the registry
+// extra hook and the parser verifies exception times and closure notices
+// against both pages, failing closed when the extra page is missing.
+import { fetchSourceResponse, readSourceResponse } from "./source-response.mjs";
 const editionStart = "2026-12-11";
 const editionUntil = "2027-02-28";
 const tidy = text => text.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/giu, " ")
@@ -329,6 +334,8 @@ function datesIn(text) {
   const sharedRangeRe = new RegExp(
     `(?<!\\d)(\\d{1,2})\\.?\\s*(?:til(?: og med)?|-)\\s*(?:den\\s+)?(\\d{1,2})\\.?\\s*(${monthPattern})\\b`, "giu");
   for (const match of text.matchAll(sharedRangeRe)) {
+    // The tail of a discrete list ("24-26-31 december") is not a range.
+    if (/[-,\d]/u.test(text[match.index - 1] ?? "")) continue;
     add(+match[1], monthNumbers.get(match[3]), match.index, match.index + match[0].length);
     add(+match[2], monthNumbers.get(match[3]), match.index, match.index + match[0].length);
   }
@@ -351,11 +358,12 @@ function dateCandidates(date) {
   return [2026, 2027].map(year => isoDate(year, date.month, date.day))
     .filter(candidate => candidate >= "2026-11-01" && candidate <= editionUntil);
 }
-function verifyExceptionHours(entry, text) {
-  const occurrences = rangesIn(text);
+function verifyExceptionHours(entry, texts) {
+  const pages = (Array.isArray(texts) ? texts : [texts])
+    .map(text => ({ text, occurrences: rangesIn(text) }));
   for (const exception of entry.exceptions ?? []) {
     for (const interval of exception.intervals ?? []) {
-      const verified = occurrences
+      const verified = pages.some(({ text, occurrences }) => occurrences
         .filter(range => range.start === interval.start &&
           (range.end === interval.end ||
             // A holiday programme may state the start as a range and the
@@ -378,7 +386,7 @@ function verifyExceptionHours(entry, text) {
           const spanned = holidayContext && candidates.length > 1 &&
             candidates[0] <= exception.from && candidates.at(-1) >= exception.to;
           return dated || spanned || (holidayContext && candidates.length === 0);
-        });
+        }));
       if (!verified) {
         throw new Error(`${entry.id}: published exception ${exception.from} ` +
           `${clock(interval.start)}-${clock(interval.end)} not verified on source page; re-review`);
@@ -410,7 +418,11 @@ function closureDates(text, match) {
   if (/^\s*(?:den|d\.|fra|i perioden|\d)/u.test(afterText)) {
     const after = dates.filter(date => date.index >= match.index + match[0].length &&
       date.index - (match.index + match[0].length) <= 30).sort((a, b) => a.index - b.index);
-    if (after.length) {
+    // "25. og 26. december lukket 27. december åbningstid: ..." - the date
+    // after the notice starts the next programme row, it is not a closure
+    // date; the notice's own dates precede it.
+    if (after.length && !/^\s*(?:åbningstid|åbent)\b/u
+      .test(text.slice(after[0].end, after[0].end + 30))) {
       cluster.push(after[0]);
       for (const date of after.slice(1)) {
         const gap = text.slice(cluster.at(-1).end, date.index);
@@ -445,7 +457,8 @@ function closureDates(text, match) {
     const previous = ordered[index - 1];
     const current = ordered[index];
     const joined = previous.index === current.index
-      ? /-|til/u.test(text.slice(previous.index, previous.end))
+      ? /-|til/u.test(text.slice(previous.index, previous.end)) &&
+        (text.slice(previous.index, previous.end).match(/\d{1,2}/gu) ?? []).length <= 2
       : /-|til/u.test(text.slice(previous.end, current.index));
     if (!joined) continue;
     for (const from of dateCandidates(previous)) {
@@ -503,8 +516,12 @@ function verifyNoConflictingClosure(entry, sections, today) {
       if (/(?:mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)\s*:?\s*$/u.test(before.slice(-30))) continue;
       // Week-scoped and school-holiday-policy closures are scoped by
       // their own wording, not by neighbouring programme dates.
+      // A week label after the notice scopes it only when the notice
+      // carries no dates of its own; otherwise it belongs to the next
+      // notice in the list ("25/12-26/12 2026 lukket uge 53 1/1 ...").
       const week = before.match(/uge\s*(\d{1,2})\b[^\d]{0,40}$/u) ??
-        after.match(/^\s*(?:i\s+)?uge\s*(\d{1,2})\b/u);
+        (datesIn(before.slice(-60)).length ? null
+          : after.match(/^\s*(?:i\s+)?uge\s*(\d{1,2})\b/u));
       if (week) {
         if (weekOutsideEdition(+week[1], today)) continue;
         throw new Error(`${entry.id}: source page closure notice conflicts with timetable; re-review`);
@@ -513,6 +530,7 @@ function verifyNoConflictingClosure(entry, sections, today) {
       // closed exceptions that already carry those holidays.
       if (/lukket i (?:alle )?skoleferier/u.test(window) &&
           closedOrUnconfirmed.some(exception => exception.to >= today)) continue;
+      if (/^\s*:/u.test(after) && datesIn(after.slice(0, 200)).length) continue;
       const dates = closureDates(text, match);
       if (dates === null) continue; // Dated outside the edition window.
       const relevant = dates.filter(date => date >= today);
@@ -544,7 +562,7 @@ function verifyNoConflictingClosure(entry, sections, today) {
   }
 }
 function makeParser(entry) {
-  return (html, source) => {
+  return (html, source, id, extraHtml) => {
     const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen" }).format(new Date(source.checkedAt));
     if (today < editionStart || today > editionUntil) throw new Error(`${entry.id}: Danish 42 timetable needs review for the next edition`);
     const text = tidy(String(html ?? ""));
@@ -555,9 +573,35 @@ function makeParser(entry) {
     }
     const sections = programmeSections(html);
     verifyWeeklyHours(entry, sections);
-    verifyExceptionHours(entry, text);
+    const texts = [text];
+    if (entry.extraUrl) {
+      // The dated holiday programme lives on a second official page;
+      // without it the exceptions cannot be re-verified, so fail closed.
+      if (typeof extraHtml !== "string" || !extraHtml) {
+        throw new Error(`${entry.id}: holiday programme page ${entry.extraUrl} unavailable; re-review`);
+      }
+      const extraText = tidy(extraHtml);
+      if (!extraText.includes(identity) && !extraText.replace(/ /gu, "").includes(identity)) {
+        throw new Error(`${entry.id}: venue identity not found on holiday programme page; re-review`);
+      }
+      texts.push(extraText);
+      verifyNoConflictingClosure(entry, programmeSections(extraHtml), today);
+    }
+    verifyExceptionHours(entry, texts);
     verifyNoConflictingClosure(entry, sections, today);
     return { hours: entry.hours.map(group => ({ ...group, source })), exceptions: entry.exceptions };
+  };
+}
+function fetchExtraPage(entry) {
+  return async ({ fetchImpl = globalThis.fetch } = {}) => {
+    const response = await fetchSourceResponse(entry.extraUrl,
+      { signal: AbortSignal.timeout(12000), headers: { accept: "text/html" } },
+      (destination, options) => fetchImpl(destination.href, options));
+    if (!response.ok) {
+      await response.body?.cancel();
+      throw new Error(`${entry.id}: holiday programme page unavailable (HTTP ${response.status})`);
+    }
+    return readSourceResponse(response, "text");
   };
 }
 const entries = [
@@ -1276,7 +1320,41 @@ const entries = [
   "exceptions": [
    {
     "from": "2026-12-21",
-    "to": "2027-01-10",
+    "to": "2026-12-23",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 480,
+      "end": 1080
+     }
+    ]
+   },
+   {
+    "from": "2026-12-24",
+    "to": "2026-12-26",
+    "kind": "swim",
+    "intervals": []
+   },
+   {
+    "from": "2026-12-27",
+    "to": "2026-12-30",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 480,
+      "end": 1080
+     }
+    ]
+   },
+   {
+    "from": "2026-12-31",
+    "to": "2027-01-01",
+    "kind": "swim",
+    "intervals": []
+   },
+   {
+    "from": "2027-01-02",
+    "to": "2027-01-03",
     "kind": "swim",
     "intervals": [
      {
@@ -1487,6 +1565,7 @@ const entries = [
  {
   "id": "dk-ikast-svoemmecenter",
   "url": "https://svommecenter.dk/aabningstider-priser/",
+  "extraUrl": "https://svommecenter.dk/",
   "name": "Ikast Svømmecenter",
   "phrases": [
    "onsdag 6:00 - 7:45",
@@ -1597,6 +1676,10 @@ const entries = [
     "kind": "swim",
     "intervals": [
      {
+      "start": 360,
+      "end": 465
+     },
+     {
       "start": 600,
       "end": 1140
      }
@@ -1615,12 +1698,12 @@ const entries = [
    },
    {
     "from": "2026-12-25",
-    "to": "2026-12-25",
+    "to": "2026-12-26",
     "kind": "swim",
     "intervals": []
    },
    {
-    "from": "2026-12-26",
+    "from": "2026-12-27",
     "to": "2026-12-27",
     "kind": "swim",
     "intervals": [
@@ -1666,6 +1749,21 @@ const entries = [
      {
       "start": 600,
       "end": 1020
+     }
+    ]
+   },
+   {
+    "from": "2027-01-04",
+    "to": "2027-01-04",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 360,
+      "end": 465
+     },
+     {
+      "start": 600,
+      "end": 1140
      }
     ]
    }
@@ -3510,6 +3608,7 @@ const entries = [
  {
   "id": "dk-grindsted-svoemmehal",
   "url": "https://www.magion.dk/svoemmehallen/%C3%A5bningstider-i-magion-svoemmehal/%C3%A5bningstider-svoemmehal/",
+  "extraUrl": "https://www.magion.dk/svoemmehallen/%C3%A5bningstider-i-magion-svoemmehal/",
   "name": "Grindsted Svømmehal",
   "phrases": [
    "mandag 05.45-08.00",
@@ -4702,4 +4801,7 @@ const entries = [
   ]
  }
 ];
-export const danish42Pools = entries.map(entry => ({ id: entry.id, url: entry.url, parse: makeParser(entry) }));
+export const danish42Pools = entries.map(entry => ({
+  id: entry.id, url: entry.url, parse: makeParser(entry),
+  ...(entry.extraUrl ? { extra: fetchExtraPage(entry) } : {}),
+}));

@@ -24,8 +24,16 @@ Baseline: public DK immutable 20261211T081725436Z; checked-in seed public/pilots
 ## Adapter verification tuning (second revision, 2026-12-11)
 
 - Live replay of the 24 wired adapters initially refreshed 5/24; the 19 holds were traced to the official pages. 16 were false positives, now fixed in the verification mechanism (`scripts/danish-42-pool-hours.mjs`, no seed hours changed, no per-venue anchors): programme-section scoping (headings, "åbningstider for/i ..." labels, footer chrome) so facility/reception/fitness/café/bowling hours are not read as swim times; multi-programme table rows (sauna & spa column) and holiday-programme sections (skoleferier, jul lists) scoped out of the weekly conflict check; slash-list phantom ranges ("12.00-16.00" re-read as 00:00-16:00), age ranges ("børn 2 - 17 år") and an operator typo range ("06-00-08.00") no longer parse as times; closure dates are the notice's own date cluster (neighbouring open programme dates no longer leak in), with shared-month lists/ranges, numeric dates, hyphen-span expansion, programme-row ("mandag: lukket"), part-scoped (incl. English/German part names, sports-hall floor renovation), past/out-of-edition week, school-holiday-policy and stale-news closures explained, and other programmes' closure sections skipped. A genuinely changed swim time, an unexplained dated closure span, and an in-edition week closure still fail closed (tests in `tests/danish-42-adapter-verification.test.mjs`, incl. the Helle Sunday repro).
-- Live replay after tuning: 21/24 refreshed. Three venues remain held closed for genuine seed-vs-page conflicts needing coordinator re-review (seed not changed here): Ikast - page closed list "25/12-26/12 2026 lukket" vs seed exception 26-27 Dec open 10:00-17:00; Holstebro - page "har lukket d. 24-25-26 og 31 december, samt 1 januar" vs seed exception 21 Dec-10 Jan open 08:00-18:00 every day; Grindsted - weekly timetable verifies, but the seeded Christmas exceptions (21 Dec-3 Jan) do not occur on the adapter page at all, so they cannot be re-verified from that source.
-- Bjerringbro note for re-review: the page now publishes a Christmas programme (24.12 swim 09.00-13.00, sauna & spa lukket; 25.12/26.12 lukket; 31.12 lukket; 01.01 11.00-15.00) while the seed still carries those dates as unconfirmed-closed; the adapter refreshes and keeps the unconfirmed exceptions, so the verified Christmas hours are not yet published.
+- Live replay after tuning: 21/24 refreshed. Three venues remained held for genuine seed-vs-page conflicts; resolved in the reseed round below.
+- Bjerringbro correction: an earlier note claimed the operator page publishes a Christmas programme (24.12 swim 09.00-13.00 etc.). Re-checked 2026-12-11 across bjerringbroip.dk (åbningstider, family page, sauna/spa page, homepage, events, English version, site search, official Facebook/Instagram, halbooking): no Christmas programme exists in any official text fetched. The claim is withdrawn; 24/25/26/31 Dec and 1 Jan stay unconfirmed, never asserted open or closed.
+
+## Reseed round (Christmas holds resolved, 2026-12-11)
+
+- Ikast: homepage dated post "Jul og nytår i Ikast Svømmecenter" (3 Dec 2026, https://svommecenter.dk/) gives the per-date programme 21 Dec 2026 - 4 Jan 2027: 21-23 Dec 06.00-07.45 + 10.00-19.00; 24 Dec 10.00-13.00; 25-26 Dec lukket; 27 Dec 10.00-17.00; 28-30 Dec 10.00-19.00 (no morning session); 31 Dec 10.00-13.00; 1 Jan lukket; 2-3 Jan 10.00-17.00; 4 Jan 06.00-07.45 + 10.00-19.00. Seed corrected (Boxing Day was wrongly open; mornings 21-23 Dec and 4 Jan added). Adapter page week-52/53 tables corroborate but list Saturday 10:00-17:00 in week 52 despite the 26 Dec closure, so the homepage post is wired as the adapter's extra verification page (extraUrl, fail-closed when unavailable).
+- Holstebro: operator page "Skolernes juleferie uge 52 og 1. Mandag-fredag kl. 08.00-18.00 / Lørdag-søndag kl. 08.00-18.00" plus "har lukket d. 24-25-26 og 31 december, samt 1 januar". 2026 has an ISO week 53, so the week label cannot be computed literally: Holstebro Kommune school holiday is 19 Dec 2026 - 4 Jan 2027 and the operator booking calendar runs the daytime holiday pattern 21-30 Dec and 2-3 Jan, normal pattern from 4 Jan. Seed exception is now 21 Dec 2026 - 3 Jan 2027 08:00-18:00 with 24-26, 31 Dec and 1 Jan closed inside it; 4-10 Jan exception removed (normal hours). Wed 23 Dec evening gus in the booking calendar suggests a possible sauna-only evening; swim hours published as 08:00-18:00 per the operator holiday text, evening flagged unverified.
+- Grindsted: seeded Christmas exceptions verified exact against the MAGION parent page https://www.magion.dk/svoemmehallen/åbningstider-i-magion-svoemmehal/ ("Åbningstider i juleferien" table, Morgensvøm + 25 m bassin columns; all 14 dates match, incl. 24-26 Dec and 1 Jan lukket). Seed unchanged; parent page wired as the adapter's extra verification page (child page carries the weekly timetable, parent carries holiday hours - the operator states holiday hours are published there).
+- Bjerringbro: no official Christmas programme found (see correction above); unconfirmed exceptions kept, adapter refreshes the normal week and preserves them.
+- Closure-notice parsing fixes from the live pages: discrete shared-month lists ("24-26-31 december") no longer expand into spans (incl. the list-tail shared-range match), a closure heading introducing a dated list is not itself an undated closure, the date starting the next programme row after a closure ("lukket 27. december åbningstid: ...") is not a closure date, and a week label after a dated notice belongs to the next notice. Genuine spans/weeks still fail closed (tests).
 
 ## Venue-field matrix
 
@@ -221,7 +229,7 @@ Baseline: public DK immutable 20261211T081725436Z; checked-in seed public/pilots
 - Status: open-public — Official offentlig svømning hours/prices/facilities
 - Hours source: https://holstebrosvoemmecenter.dk/priser-og-aabningstider (checked 2026-12-11; parseable: yes)
 - Access: walk-up; last admission: None; water-out: 30-15 min før lukketid hverdage; kl. 17.15 weekend
-- Dated rules: Uge 7 og 42, påske uge 14, sommer uge 27-32, jul uge 52 og 1: man-fre 08-18, lør-søn 08-18; Kristi Himmelfart tor-fre 08-18; 2. påskedag 08-18
+- Dated rules: holiday weeks 08-18 daily; Christmas 2026 seeded 21 Dec-3 Jan 08-18 with 24-26, 31 Dec + 1 Jan closed (operator closure sentence; kommune school holiday 19 Dec-4 Jan, booking calendar holiday pattern to 3 Jan, normal from 4 Jan); Kristi Himmelfart tor-fre 08-18; 2. påskedag 08-18
 - Pools: 50 m bassin; 25 m bassin (multibassin); Soppebassin; Børnebassin; Varmtvandsbassin; Lounge pool
 - Price: {'adultSingleDKK': 50, 'scope': 'Voksen, reception; 0-3 25, under18 40, senior67+/førtid 40; armbånd 50 first time only for turkort/abonnement'}
 - Accessibility: {'approach': 'handicap parking Enghaven, sensor automatic entrance, spacious reception', 'lift/ramp': 'rampe into varmtvandsbassin; all basins wide large stairs; no lift stated', 'changing/shower/WC': '3 handicap changing rooms, wide doors, direct exit to multihal+50m', 'assistance': 'staff help at pool entrance (non-automatic)'}
@@ -277,7 +285,7 @@ Baseline: public DK immutable 20261211T081725436Z; checked-in seed public/pilots
 - Status: open-public — Official åbningstider/priser this/next week + holiday/closed lists
 - Hours source: https://svommecenter.dk/aabningstider-priser/ (checked 2026-12-11; parseable: yes)
 - Access: walk-up (tickets online also); last admission: None; water-out: None
-- Dated rules: Uge 52 JULEFERIE 2026: man-ons 10-19, tor 10-13, lør-søn 10-17 (fre omitted in index); Uge 53 JULEFERIE 2026: same pattern indexed; Lukket: uge 49 man-lør LUKKET, søn 10-17; 25/12-26/12 2026 LUKKET; 1/1 2027 LUKKET
+- Dated rules: homepage dated Christmas programme 21 Dec 2026-4 Jan 2027 seeded per date (21-23 Dec 06-07:45+10-19; 24 Dec 10-13; 25-26 Dec lukket; 27 Dec 10-17; 28-30 Dec 10-19; 31 Dec 10-13; 1 Jan lukket; 2-3 Jan 10-17; 4 Jan 06-07:45+10-19); adapter page Uge 52/53 tables + closure list corroborate (week-52 Saturday row conflicts with 26 Dec closure - homepage governs)
 - Pools: Sportsbassin; Træningsbassin; Vandland; Baby/varmtvandsbassin; Spabad
 - Price: {'adultSingleDKK': 65, 'scope': 'Voksen 16+ enkelt almindelig; morgen 52; børn3-15/pensionist 40 lead, under3 20 lead'}
 - Accessibility: {'approach': '4 handicap p-pladser front, no thresholds/stairs forhal/hall, ramper from changing rooms; stairs up to spabad', 'lift/ramp': 'lift with låne badestol, mostly vandland, can mount at sportsbassin', 'changing/shower/WC': 'handicap toilet forhal+alarm, both changing rooms, handicap changing with lockers/baderum', 'assistance': 'låne badestol available'}
@@ -361,7 +369,7 @@ Baseline: public DK immutable 20261211T081725436Z; checked-in seed public/pilots
 - Status: open-public — Official åbningstider svømmehal/sauna&spa + walk-up tickets in café (morning: lifeguard).
 - Hours source: https://bjerringbroip.dk/aabningstider/ (checked 2026-12-11; parseable: yes)
 - Access: walk-up; last admission: None; water-out: None
-- Dated rules: 
+- Dated rules: none published - Christmas programme searched across bjerringbroip.dk + official social/booking 2026-12-11, not found; 24/25/26/31 Dec + 1 Jan seeded unconfirmed
 - Pools: 25 meter svømmebassin; Varmtvandsbassin; Børnebassin
 - Price: {'adultSingleEntryDKK': 50, 'child': '40 kr børne-/pensionist (børn t.o.m. 14 år)', 'note': 'Swim+sauna&spa adult 125 kr, child/pensionist 115 kr; children under 16 sauna&spa only with adult; under 10 swim only with adult'}
 - Accessibility: {'approach': 'handicapvenlige forhold (official)', 'lift/ramp': 'lift in varmtvandsbassinet; 25 m basin lift unknown', 'changing/WC': 'gender-separated handicap changing rooms with direct pool access, pusleborde/kravlegårde; companion rules from 1/9-2025 (disabled 40 kr swim, companion free)'}
@@ -583,9 +591,9 @@ Baseline: public DK immutable 20261211T081725436Z; checked-in seed public/pilots
 ### dk-grindsted-svoemmehal — Grindsted Svømmehal (MAGION)
 
 - Status: open-public — Official offentlig svømning timetable, tickets at lifeguard.
-- Hours source: https://www.magion.dk/svoemmehallen/%C3%A5bningstider-i-magion-svoemmehal/%C3%A5bningstider-svoemmehal/ (checked 2026-12-11; parseable: yes)
+- Hours source: https://www.magion.dk/svoemmehallen/%C3%A5bningstider-i-magion-svoemmehal/%C3%A5bningstider-svoemmehal/ (checked 2026-12-11; parseable: yes); Christmas programme on parent page https://www.magion.dk/svoemmehallen/åbningstider-i-magion-svoemmehal/ (adapter extra verification page)
 - Access: walk-up; last admission: None; water-out: 20 min før lukketid (explicit)
-- Dated rules: 
+- Dated rules: Juleferie table verified exact vs seed (21 Dec-3 Jan; 24-26 Dec + 1 Jan lukket; varmtvand differs 22 Dec, seed follows 25 m column)
 - Pools: 25m bassin 25x12.5; Legebassin 12x6; Opvarmet børnebassin/soppeområde; Varmtvandsbassin
 - Price: {'adultSingleEntryDKK': 60, 'note': 'Voksen fra 16år 60kr; barn 2-15 30kr; baby 0-1 gratis; tickets at lifeguard'}
 - Accessibility: {'approach': 'unknown', 'lift/ramp': 'siddende lift to varmtvandsbassin per 2019 Polio list (dated)', 'changing/WC': 'unknown'}

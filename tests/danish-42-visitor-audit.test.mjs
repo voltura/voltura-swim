@@ -168,3 +168,48 @@ test("danish 42 revision: Aqua Forum blank 50m column and ticket-sales end are n
   assert.equal(plan("2026-12-14", 1230).length, 0); // 20:30 arrival, ticket sales ended 20:20
   assert.equal(plan("2026-12-24", 600).length, 0); // Christmas closed
 });
+
+test("danish 42 reseed: Ikast and Holstebro Christmas programmes match the operators", async () => {
+  const snapshot = await seed();
+  const exceptionsOf = id => snapshot.facilities.find(f => f.id === id).sections[0].exceptions;
+  // Ikast homepage dated programme (21 Dec 2026 - 4 Jan 2027): Boxing Day
+  // closed, morning swim 21-23 Dec and 4 Jan, none 28-30 Dec.
+  const ikast = exceptionsOf("dk-ikast-svoemmecenter");
+  const ikastDay = date => ikast.find(e => e.from <= date && e.to >= date);
+  assert.deepEqual(ikastDay("2026-12-26").intervals, []);
+  assert.deepEqual(ikastDay("2026-12-27").intervals, [{ start: 600, end: 1020 }]);
+  assert.deepEqual(ikastDay("2026-12-22").intervals,
+    [{ start: 360, end: 465 }, { start: 600, end: 1140 }]);
+  assert.deepEqual(ikastDay("2026-12-29").intervals, [{ start: 600, end: 1140 }]);
+  assert.deepEqual(ikastDay("2027-01-04").intervals,
+    [{ start: 360, end: 465 }, { start: 600, end: 1140 }]);
+  // Holstebro holiday hours 21 Dec - 3 Jan with the operator's closed
+  // dates inside; normal hours resume 4 Jan (no exception).
+  const holstebro = exceptionsOf("dk-holstebro-svoemmecenter");
+  const holstebroDay = date => holstebro.find(e => e.from <= date && e.to >= date);
+  for (const date of ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01"]) {
+    assert.deepEqual(holstebroDay(date).intervals, [], date);
+  }
+  for (const date of ["2026-12-23", "2026-12-27", "2026-12-30", "2027-01-03"]) {
+    assert.deepEqual(holstebroDay(date).intervals, [{ start: 480, end: 1080 }], date);
+  }
+  assert.equal(holstebroDay("2027-01-04"), undefined);
+  // Bjerringbro Christmas programme could not be verified on any official
+  // page; the dates stay unconfirmed, never asserted open or closed.
+  for (const exception of exceptionsOf("dk-bjerringbro-svoemmehal")) {
+    assert.equal(exception.unconfirmed, true, exception.from);
+  }
+});
+
+test("danish 42 reseed: holiday programme pages are fetched fail-closed", async () => {
+  // Ikast (homepage dated post) and Grindsted (MAGION parent page) publish
+  // their Christmas programme on a second official page; the registry
+  // extra hook fetches it and any failure keeps last-good.
+  for (const id of ["dk-ikast-svoemmecenter", "dk-grindsted-svoemmehal"]) {
+    const entry = danish42Pools.find(pool => pool.id === id);
+    assert.equal(typeof entry.extra, "function", id);
+    await assert.rejects(
+      entry.extra({ fetchImpl: async () => new Response("no", { status: 403 }) }),
+      /holiday programme page unavailable/u, id);
+  }
+});

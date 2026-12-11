@@ -1,4 +1,5 @@
 import { bornholmPools } from "./bornholm-pool-hours.mjs";
+import { holbaekGriffenPools } from "./holbaek-griffen-hours.mjs";
 // Wired registry — scripts/prepare-nordic-catalogue.mjs refreshes exactly
 // these Danish venues. One entry per venue: { id, url, parse, extra? } where `id`
 // is the catalogue facility id in public/pilots/dk/catalog.v1.json, `url`
@@ -137,6 +138,7 @@ export const danishPools = [
   ...gladsaxeIndoorPools,
   glostrupPool,
   vadumPool,
+  ...holbaekGriffenPools,
   ...danish42Pools,
   kildeskovHolidayPool,
   oelstykkePool,

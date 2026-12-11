@@ -161,6 +161,20 @@ test("danish 42 verification: explained closure notices do not block refresh", (
     "<p>Nyheder: svømmehallen lukket lørdag d. 27. august 2022 grundet personalearrangement.</p>",
     // Another programme's dated closure.
     "<h2>Café</h2><p>Lukket den 15. januar.</p>",
+    // Closure heading introducing a dated list (Ikast adapter page); the
+    // listed notices are checked individually, the heading is not itself
+    // an undated closure.
+    "<p>Kommende dage hvor svømmehallen har lukket: 24., 26. og 31. dec. lukket</p>",
+    // Discrete shared-month list after the notice (Holstebro): hyphens in
+    // "24-26-31" list separate days, they do not span the open days
+    // between 26 and 31 December.
+    "<p>Svømmehallen har lukket d. 24-26-31 december.</p>",
+    // The date after a closure starts the next programme row (Ikast
+    // homepage Christmas programme), it is not a closure date.
+    "<p>25. og 26. december lukket 27. december åbningstid: kl. 14.00-16.00</p>",
+    // A week label after a dated notice belongs to the next notice in
+    // the list, not to this one.
+    "<p>24/12-26/12 2026 lukket uge 53 31/12 lukket</p>",
   ];
   for (const extra of explained) {
     assert.equal(helle.parse(hellePage({ extra }), source, helle.id).hours.length, 2, extra);
