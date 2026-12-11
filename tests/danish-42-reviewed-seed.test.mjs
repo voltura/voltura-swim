@@ -115,3 +115,43 @@ test("new reviewed hours cannot overwrite independently scoped visit from a newe
   assert.deepEqual(out.sources.visit,independent);
   assert.deepEqual(out.visit,s.visit);
 });
+
+test("only five documented incumbent address pairs can pass; exact pin, site and direction stay bound",async()=>{
+  const incumbent={
+    "dk-snejbjerg-svoemmehal":"Skolesvinget 1, 7400 Herning",
+    "dk-lystrup-svoemmehal":"Lystrup Centervej 256, 8520 Lystrup",
+    "dk-braedstrup-svoemmehal":"Rådhusgade 1, 8740 Brædstrup",
+    "dk-grindsted-svoemmehal":"Tinghusgade 11A, 7200 Grindsted",
+    "dk-skaerbaekcentret-svoemmehal":"Storegade 46, 6780 Skærbæk",
+  };
+  for (const [id,address] of Object.entries(incumbent)) {
+    const reviewed=structuredClone(base.facilities.find(f=>f.id===id)), rs=reviewed.sections[0];
+    const current=structuredClone(reviewed), cs=current.sections[0];
+    cs.address=address;
+    assert.equal(exactReviewedDanish42Destination(reviewed,rs,current,cs),true,id);
+    assert.equal(exactReviewedDanish42Destination(current,cs,reviewed,rs),false,id+" reverse");
+    for (const kind of ["wrong-point","wrong-site","another-seed-number","old-nickname","operator"]){
+      const f=structuredClone(current), r=structuredClone(reviewed);
+      const c=f.sections[0], s=r.sections[0];
+      if(kind==="wrong-point"){c.location=[55.5,12];s.location=[55.5,12];}
+      if(kind==="wrong-site"){c.website="https://example.com/swim";s.website=c.website;}
+      if(kind==="another-seed-number")s.address=s.address.replace(/\d+/u,"99");
+      if(kind==="old-nickname")f.name+=" Old";
+      if(kind==="operator")f.operator="Replacement";
+      assert.equal(exactReviewedDanish42Destination(r,s,f,c),false,id+" "+kind);
+    }
+    const before={...base,cardThumbnails:undefined,facilities:[current]};
+    const seed={...before,facilities:[reviewed]};
+    cs.sources.hours={...cs.sources.hours,checkedAt:old};
+    rs.sources.hours={...rs.sources.hours,checkedAt:proof};
+    const out=(await run(before,seed)).facilities[0].sections[0];
+    assert.equal(out.sources.hours.checkedAt,proof,id);
+    assert.equal(out.address,address,id);
+    assert.deepEqual(out.location,cs.location,id);
+  }
+  const them=structuredClone(base.facilities.find(f=>f.id==="dk-them-svoemmehal")), ts=them.sections[0];
+  const legacy=structuredClone(them), ls=legacy.sections[0];
+  ls.address="Frisholmvej 13B, 8653 Them";
+  ts.address="Frisholmvej 13, 8653 Them";
+  assert.equal(exactReviewedDanish42Destination(them,ts,legacy,ls),false);
+});

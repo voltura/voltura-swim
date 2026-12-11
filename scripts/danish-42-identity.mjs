@@ -162,6 +162,32 @@ export function reviewedVenueIdentityMatches(reviewedFacility, reviewedSection, 
   return nameMatches || addressMatches;
 }
 
+// These five one-way address witnesses bind exact published strings to an
+// unchanged, known site and incumbent point. They are NOT general postal
+// aliases and must not mutate the active address or the navigation pin.
+// Source pairs: docs/danish-42-address-evidence.md.
+const danish42AddressWitnesses = {
+  "dk-snejbjerg-svoemmehal": ["Skolesvinget 1, 7400 Herning", "Skolesvinget 3, Snejbjerg, 7400 Herning",
+    "https://www.snejbjergsvoemmehal.dk/", [56.1308595,8.8923255]],
+  "dk-lystrup-svoemmehal": ["Lystrup Centervej 256, 8520 Lystrup", "Lystrup Centervej 47b, 8520 Lystrup",
+    "https://www.lystrupsvoemning.dk/offentlig-svoemning/", [56.2373759,10.2311683]],
+  "dk-braedstrup-svoemmehal": ["Rådhusgade 1, 8740 Brædstrup", "Rådhusgade 1-3, 8740 Brædstrup",
+    "https://sportshallerne.dk/", [55.9746087,9.6085846]],
+  "dk-grindsted-svoemmehal": ["Tinghusgade 11A, 7200 Grindsted", "Tinghusgade 15, 7200 Grindsted",
+    "https://www.magion.dk/svoemmehallen/", [55.7513724,8.9218318]],
+  "dk-skaerbaekcentret-svoemmehal": ["Storegade 46, 6780 Skærbæk", "Storegade 46-48, 6780 Skærbæk",
+    "https://skaerbaekcentret.dk/aktivitetscenter/aktivitetscenter/aabningstider-i-svoemmehallen", [55.1586465,8.7598399]],
+};
+function knownIncumbentAddress(section,reviewed) {
+  const match=danish42AddressWitnesses[section.id];
+  if (!match) return false;
+  const [incumbent, proposed, website, point]=match;
+  const atPinnedPoint = p => Array.isArray(p) && p.length === point.length && point.every((x,i) => x === p[i]);
+  return section.address === incumbent && reviewed.address === proposed &&
+    section.website === website && reviewed.website === website &&
+    atPinnedPoint(section.location) && atPinnedPoint(reviewed.location);
+}
+
 // Reviewed-seed writes include permanent measurements, admission and photos.
 // A weaker text match remains useful for parsing an official page, but cannot
 // authorize any of these writes to a catalogue destination on its own.
@@ -171,7 +197,7 @@ export function exactReviewedDanish42Destination(reviewedFacility, reviewedSecti
       section.id !== facility.id || reviewedSection.id !== section.id ||
       facility.sections.length !== 1 || reviewedFacility.sections.length !== 1) return false;
   const sameNamed = (a,b) => Boolean(a && b && variants(a).some(value => variants(b).includes(value)));
-  const sameAddress = sameNamed(reviewedSection.address,section.address);
+  const sameAddress = sameNamed(reviewedSection.address,section.address) || knownIncumbentAddress(section,reviewedSection);
   const a = reviewedSection.location, b = section.location;
   const sameLocation = a == null && b == null || Array.isArray(a) && Array.isArray(b) &&
     a.length === 2 && b.length === 2 && a.every(Number.isFinite) && b.every(Number.isFinite) &&
