@@ -7772,6 +7772,13 @@
       "source": "https://www.ferdalag.is/is/thjonusta/alftaneslaug",
       "publisher": "ferdalag.is",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://www.gardabaer.is/media/file/sundlaug-droni-2000x1527.jpg",
+      "source": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/alftaneslaug",
+      "publisher": "Garðabær",
+      "caption": "Yfirlitsmynd af Álftaneslaug",
+      "cover": false
     }
   ],
   "is-sundlaug-eskifjardar": [
@@ -9908,6 +9915,15 @@
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
       "cover": false
+    }
+  ],
+  "is-urridaholtslaug": [
+    {
+      "url": "https://www.gardabaer.is/media/file/ghr3193-2000x1333.jpg",
+      "source": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/urridaholtslaug",
+      "publisher": "Garðabær",
+      "caption": "Urriðaholtslaug",
+      "cover": true
     }
   ]
 }

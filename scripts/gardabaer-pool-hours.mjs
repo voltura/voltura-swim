@@ -2,8 +2,8 @@
 // Pool pages:
 //   https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/asgardslaug
 //   https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/alftaneslaug
-// Hub Christmas notice (second fetch, required):
-//   https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae
+// Dated Christmas notice (second fetch, required):
+//   https://www.gardabaer.is/frettir/opnunartimi-sundlauga-yfir-jol-og-aramot
 // Captured 2026-12-08 (search snippets from the official pages + fresh hub
 // crawl). parseGardabaerPool(html, source, slug, hubHtml) — hubHtml is
 // REQUIRED; without it the Christmas reconciliation below cannot run.
@@ -29,14 +29,12 @@
 //     holiday, value a valid interval or Lokað.)
 //   Álftanes: same, except Aðfangadagur / Gamlársdagur 09:00–11:30.
 //
-// CHRISTMAS CONFLICT (do not publish through it): the hub notice
-// "Opnunartími yfir jól og áramót" says for BOTH pools
+// The notice issued on 9 December 2026 explicitly says for BOTH pools
 // 24 Dec 06:30–11:30 and 31 Dec 06:30–11:30, while the per-pool tables say
 // Ásgarð 08:00–11:30 / Álftanes 09:00–11:30. The hub notice and the tables
-// AGREE on 23 Dec 06:30–22:00, 25/26 Dec Lokað, 27–30 Dec regular hours
-// ("Venjuleg opnun") and 1 Jan Lokað. The parser emits the agreed dates
-// and emits 24 + 31 Dec as { unconfirmed: true }. A disagreement on any
-// other date, or a Lokað-vs-hours disagreement, throws.
+// agree on 23 Dec 06:30–22:00, 25/26 Dec Lokað, 27–30 Dec regular hours
+// ("Venjuleg opnun") and 1 Jan Lokað. Use the dated notice for the known
+// differences on 24 and 31 Dec. Other disagreements still throw.
 //
 // Entry rule: no entry/exit rule is published on the pool pages (a 2023
 // news post mentions 30 min before close — not current-page verified),
@@ -55,12 +53,14 @@
 
 import { load } from "cheerio";
 import {
-  checkEdition, EDITION_END, EDITION_START, elementLines, findHeadings,
+  assertCapturedLines, checkEdition, EDITION_END, EDITION_START, elementLines, findHeadings,
   holidayName, icelandInterval, normalized, pageLines,
   parseDayValuePairs, readTables, regularHours, sectionElements,
 } from "./iceland-pool-hours-shared.mjs";
 
 export const gardabaerHubUrl = "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae";
+export const urridaholtsUrl = gardabaerHubUrl + "/urridaholtslaug";
+export const gardabaerChristmasUrl = "https://www.gardabaer.is/frettir/opnunartimi-sundlauga-yfir-jol-og-aramot";
 
 // Catalogue ids are NOT in this module: they live in
 // public/pilots/is/catalog.v1.json and must be mapped at wiring time.
@@ -132,13 +132,11 @@ const HUB_DATE_BY_LINE = new Map([
 function parseHubNotice(hubHtml) {
   if (!hubHtml) throw new Error("Missing Garðabær hub Christmas notice (second fetch required)");
   const $ = load(hubHtml);
-  const headings = findHeadings($, "Opnunartími yfir jól og áramót");
-  if (headings.length !== 1) throw new Error("Missing Garðabær hub Christmas heading");
-  // The dated lines are NOT siblings of the h2 on the live page (the
-  // site builder puts the heading in a header div and the lines in a
-  // separate content div inside the same section), so read the whole
-  // page's lines and parse the contiguous dated block that starts at
-  // the intro line.
+  const headings = findHeadings($, "Opnunartími sundlauga yfir jól og áramót");
+  if (headings.length !== 1 ||
+      !$("meta[property='article:published_time']").attr("content")?.startsWith("2026-12-09T")) {
+    throw new Error("Missing dated Garðabær Christmas announcement");
+  }
   const lines = pageLines($);
   const found = new Map();
   let started = false;
@@ -242,9 +240,7 @@ export function parseGardabaerPool(html, source, slug, hubHtml) {
     if (!tableChristmas.has(name)) throw new Error("Missing Garðabær holiday row: " + name);
   }
 
-  // Reconcile table vs hub notice per date. Agree -> emit. Start-time-only
-  // disagreement (same end, both intervals) -> unconfirmed. Anything else
-  // (Lokað vs hours, different end) -> throw.
+  // The dated announcement takes precedence for the two reviewed eve starts.
   const exceptions = [];
   for (const [name, day] of [...CHRISTMAS_DATES_BY_NAME].sort((a, b) => a[1] < b[1] ? -1 : 1)) {
     const tableValue = normalized(tableChristmas.get(name));
@@ -256,27 +252,56 @@ export function parseGardabaerPool(html, source, slug, hubHtml) {
       exceptions.push({ from: day, to: day, kind: "swim", intervals: tableSlots });
       continue;
     }
-    if (hubSlots !== null && tableSlots.length === 1 && hubSlots.length === 1 &&
+    if ((day === "2026-12-24" || day === "2026-12-31") &&
+        hubSlots !== null && tableSlots.length === 1 && hubSlots.length === 1 &&
         tableSlots[0].end === hubSlots[0].end && tableSlots[0].start !== hubSlots[0].start) {
       // KNOWN CONFLICT, 24 + 31 Dec only: hub 06:30 vs table 08:00/09:00 start.
-      exceptions.push({ from: day, to: day, kind: "swim", unconfirmed: true });
+      exceptions.push({ from: day, to: day, kind: "swim", intervals: hubSlots });
       continue;
     }
     throw new Error(`Garðabær Christmas disagreement on ${day}: table ${tableValue} vs hub ${hubValue}`);
   }
 
   return {
-    hours: [regularHours("Opnunartími", "swim", week, EDITION_START, EDITION_END, source)],
+    hours: [{ ...regularHours("Opnunartími", "swim", week, EDITION_START, EDITION_END, source), facilityOnly: true }],
     exceptions,
   };
 }
 
 // Descriptors for refreshNordicVenues() (see nordic-source-resilience.mjs).
-// Each pool needs its own page PLUS the shared hub Christmas notice
+// Each pool needs its own page and the dated Christmas announcement
 // (extraUrl); the runner downloads both inside one per-venue try/catch.
 export function gardabaerVenuesForRefresh() {
   return Object.entries(gardabaerPools).map(([slug, { url }]) => ({
-    slug, url, extraUrl: gardabaerHubUrl,
+    slug, url, extraUrl: gardabaerChristmasUrl,
     parse: (html, source, id, extraHtml) => parseGardabaerPool(html, source, id, extraHtml),
   }));
+}
+
+export function parseUrridaholtsHours(html, source, notice) {
+  const today = checkEdition(source);
+  const ordinary = "Virka daga: 06:30 til 8:00 og 18:00 til 22:00 Laugardaga og sunnudaga: 9:00 til 18:00";
+  const scopedLines = [
+    "Vegna framkvæmda innan íþróttamiðstöðvar Urriðaholts verður sundlaugin lokuð frá 16. desember 2026 til og með 3. janúar 2027.",
+    "Urriðaholtslaug verður opnuð aftur samkvæmt hefðbundnum opnunartíma frá og með 4. janúar 2027.",
+    "Opnunartími Urriðaholtslaugar fyrir almenning er sem hér segir:", ordinary,
+  ];
+  for (const page of [html, notice]) {
+    assertCapturedLines(pageLines(load(page)).map(line => line.replace(/ \.$/u, ".")), scopedLines);
+  }
+  const weekdays = [{ start: 390, end: 480 }, { start: 1080, end: 1320 }];
+  const weekends = [{ start: 540, end: 1080 }];
+  const week = [weekdays, weekdays, weekdays, weekdays, weekdays, weekends, weekends];
+  return {
+    hours: [
+      { ...regularHours("Almennur opnunartími", "swim", week, today, EDITION_END, source), facilityOnly: true },
+      regularHours("Síðasti aðgangur óstaðfestur", "entry", Array(7).fill(null), today, EDITION_END, source),
+    ],
+    exceptions: [{ from: "2026-12-16", to: "2027-01-03", kind: "swim", intervals: [] }],
+  };
+}
+
+export function urridaholtsForRefresh() {
+  return { slug: "urridaholtslaug", url: urridaholtsUrl, extraUrl: gardabaerChristmasUrl,
+    parse: (html, source, _slug, notice) => parseUrridaholtsHours(html, source, notice) };
 }

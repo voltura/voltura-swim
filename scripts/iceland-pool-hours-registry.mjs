@@ -39,7 +39,7 @@ import { borgVenuesForRefresh } from "./borg-pool-hours.mjs";
 import { borgarbyggdVenuesForRefresh } from "./borgarbyggd-pool-hours.mjs";
 import { fjallabyggdVenuesForRefresh } from "./fjallabyggd-pool-hours.mjs";
 import { fjardabyggdVenuesForRefresh } from "./fjardabyggd-pool-hours.mjs";
-import { gardabaerVenuesForRefresh } from "./gardabaer-pool-hours.mjs";
+import { gardabaerVenuesForRefresh, urridaholtsForRefresh } from "./gardabaer-pool-hours.mjs";
 import { grundarfjordurVenuesForRefresh } from "./grundarfjordur-pool-hours.mjs";
 import { grindavikVenuesForRefresh } from "./grindavik-pool-hours.mjs";
 import { hafnarfjordurVenuesForRefresh } from "./hafnarfjordur-pool-hours.mjs";
@@ -97,6 +97,7 @@ const slugToId = {
   "breiddalur": "is-sundlaugin-breiddalsvik",
   "asgardslaug": "is-asgardslaug",
   "alftaneslaug": "is-alftaneslaug",
+  urridaholtslaug: "is-urridaholtslaug",
   "grundarfjordur": "is-sundlaug-grundarfjardar",
   "grindavik": "is-sundlaug-grindavikur",
   "asvallalaug": "is-asvallalaug",
@@ -171,6 +172,7 @@ const descriptors = [
   ...fjallabyggdVenuesForRefresh(),
   ...fjardabyggdVenuesForRefresh(),
   ...gardabaerVenuesForRefresh(),
+  urridaholtsForRefresh(),
   ...grundarfjordurVenuesForRefresh(),
   ...grindavikVenuesForRefresh(),
   ...hafnarfjordurVenuesForRefresh(),
@@ -203,8 +205,8 @@ const descriptors = [
   ...kraumaAndVokForRefresh(),
 ];
 
-if (descriptors.length !== 79) {
-  throw new Error(`Iceland descriptors changed: expected 79, found ${descriptors.length}`);
+if (descriptors.length !== 80) {
+  throw new Error(`Iceland descriptors changed: expected 80, found ${descriptors.length}`);
 }
 if (new Set(descriptors.map(entry => entry.slug)).size !== descriptors.length) {
   throw new Error("Iceland descriptors contain duplicate slugs");
@@ -233,6 +235,6 @@ export const icelandPools = descriptors
 if (new Set(icelandPools.map(entry => entry.id)).size !== icelandPools.length) {
   throw new Error("Iceland registry contains duplicate catalogue ids");
 }
-if (icelandPools.length !== 77) {
-  throw new Error(`Iceland registry changed: expected 77 wired venues, found ${icelandPools.length}`);
+if (icelandPools.length !== 78) {
+  throw new Error(`Iceland registry changed: expected 78 wired venues, found ${icelandPools.length}`);
 }

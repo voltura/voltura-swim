@@ -41,7 +41,7 @@
           ],
           "hours": [
             {
-              "label": "Almennur opnunartími",
+              "label": "Opnunartími",
               "kind": "swim",
               "week": [
                 [
@@ -87,17 +87,70 @@
                   }
                 ]
               ],
-              "validFrom": "2026-12-07",
-              "validTo": "2026-12-22",
+              "validFrom": "2026-12-08",
+              "validTo": "2027-01-31",
               "source": {
                 "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/alftaneslaug",
-                "checkedAt": "2026-12-07T16:58:48.450Z"
+                "checkedAt": "2026-12-11T10:51:50.943Z"
               },
-              "notes": []
+              "notes": [],
+              "facilityOnly": true
             }
           ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 390,
+                  "end": 1320
+                }
+              ]
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 390,
+                  "end": 690
+                }
+              ]
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 390,
+                  "end": 690
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": []
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -167,7 +220,7 @@
           "sources": {
             "hours": {
               "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/alftaneslaug",
-              "checkedAt": "2026-12-07T16:58:48.450Z"
+              "checkedAt": "2026-12-11T10:51:50.943Z"
             },
             "facts": {
               "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/alftaneslaug",
@@ -175,7 +228,7 @@
             },
             "visit": {
               "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/alftaneslaug",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "checkedAt": "2026-12-11T10:50:00.993Z"
             },
             "poolMeasurements": {
               "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/alftaneslaug",
@@ -187,7 +240,9 @@
               "Eina öldulaug landsins; vatnsrennibraut 10 m há og 80 m löng; innilaug 12 x 8 m með aðstöðu fyrir foreldra með ung börn.",
               "2 heitir pottar (39 °C og 42 °C), kalt ker (4-5 °C), gufubað og sána.",
               "Mjög góð aðstaða fyrir fatlað fólk: sérstakir búningsklefar, baðhjólastólar í báðum klefum, sundlaugalyfta við útilaugina.",
-              "GYM heilsa líkamsrækt tengd lauginni (sér rekstraraðili). Garðakortið er aðgangskort í sundlaugar Garðabæjar; börn 0-17 ára, 67 ára og eldri og öryrkjar fá gjaldfrían aðgang."
+              "GYM heilsa líkamsrækt tengd lauginni (sér rekstraraðili). Garðakortið er aðgangskort í sundlaugar Garðabæjar; börn 0-17 ára, 67 ára og eldri og öryrkjar fá gjaldfrían aðgang.",
+              "Stakur aðgangur kostar 1.350 ISK samkvæmt Garðabæ. Nýtt stafrænt Garðakort verður tekið í notkun 15. desember. Plastkort eru áfram í boði í afgreiðslu.",
+              "Samkvæmt tilkynningu Garðabæjar 9. desember opnar laugin kl. 06:30 aðfangadag og gamlársdag og lokar kl. 11:30."
             ],
             "links": [
               {
@@ -197,6 +252,14 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/alftaneslaug"
+              },
+              {
+                "title": "Garðakortið",
+                "url": "https://www.gardabaer.is/frettir/nytt-gardakort-i-simann-fra-15-desember"
+              },
+              {
+                "title": "Jóla- og áramótaopnun 2026",
+                "url": "https://www.gardabaer.is/frettir/opnunartimi-sundlauga-yfir-jol-og-aramot"
               }
             ]
           },
@@ -213,6 +276,28 @@
               "publisher": "ferdalag.is",
               "caption": "Utomhuspool",
               "cover": true
+            },
+            {
+              "url": "https://www.gardabaer.is/media/file/sundlaug-droni-2000x1527.jpg",
+              "source": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/alftaneslaug",
+              "publisher": "Garðabær",
+              "caption": "Yfirlitsmynd af Álftaneslaug",
+              "cover": false
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/alftaneslaug",
+              "checkedAt": "2026-12-11T10:50:00.993Z",
+              "title": "Gjaldskrá sundlauga Garðabæjar",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.350 ISK",
+                "Áfyllingarkort úr plasti 1.250 ISK"
+              ],
+              "terms": [
+                "Frítt fyrir börn 0–17 ára, 67 ára og eldri og öryrkja gegn Garðakorti þar sem við á. Stafrænt Garðakort er í boði."
+              ]
             }
           ]
         }
@@ -576,7 +661,7 @@
           ],
           "hours": [
             {
-              "label": "Almennur opnunartími",
+              "label": "Opnunartími",
               "kind": "swim",
               "week": [
                 [
@@ -622,17 +707,70 @@
                   }
                 ]
               ],
-              "validFrom": "2026-12-07",
-              "validTo": "2026-12-22",
+              "validFrom": "2026-12-08",
+              "validTo": "2027-01-31",
               "source": {
                 "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/asgardslaug",
-                "checkedAt": "2026-12-07T16:58:48.450Z"
+                "checkedAt": "2026-12-11T10:51:50.943Z"
               },
-              "notes": []
+              "notes": [],
+              "facilityOnly": true
             }
           ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 390,
+                  "end": 1320
+                }
+              ]
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 390,
+                  "end": 690
+                }
+              ]
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 390,
+                  "end": 690
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": []
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -643,15 +781,39 @@
               "lanesSource": {
                 "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/asgardslaug",
                 "checkedAt": "2026-12-07T22:48:28.115Z"
+              },
+              "temperature": [
+                29,
+                29
+              ],
+              "temperatureSource": {
+                "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/asgardslaug",
+                "checkedAt": "2026-12-11T10:50:00.993Z"
               }
             },
             {
               "name": "Barnalaug",
-              "kind": "leisure"
+              "kind": "leisure",
+              "temperature": [
+                32,
+                32
+              ],
+              "temperatureSource": {
+                "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/asgardslaug",
+                "checkedAt": "2026-12-11T10:50:00.993Z"
+              }
             },
             {
               "name": "Vaðlaug",
-              "kind": "leisure"
+              "kind": "leisure",
+              "temperature": [
+                35,
+                35
+              ],
+              "temperatureSource": {
+                "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/asgardslaug",
+                "checkedAt": "2026-12-11T10:50:00.993Z"
+              }
             }
           ],
           "amenities": {
@@ -703,7 +865,7 @@
           "sources": {
             "hours": {
               "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/asgardslaug",
-              "checkedAt": "2026-12-07T16:58:48.450Z"
+              "checkedAt": "2026-12-11T10:51:50.943Z"
             },
             "facts": {
               "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/asgardslaug",
@@ -711,11 +873,11 @@
             },
             "visit": {
               "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/asgardslaug",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "checkedAt": "2026-12-11T10:50:00.993Z"
             },
             "poolMeasurements": {
               "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/asgardslaug",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "checkedAt": "2026-12-11T10:50:00.993Z"
             }
           },
           "visit": {
@@ -723,7 +885,9 @@
               "25 m sundlaug með 5 brautum (29 °C); barnalaug 65 cm djúp með 2 bunustútum (32 °C); vaðlaug og rennibraut fyrir yngri börn (35 °C).",
               "2 heitir pottar með nuddi (39 °C og 42 °C), kaldur pottur (6-8 °C), gufubað (47 °C) — en engin þurr sána.",
               "Fyrsta flokks aðstaða fyrir fatlað fólk í búningsklefum; hjólastólalyfta sem flytur fólk ofan í laugina.",
-              "Garðakortið er aðgangskort; börn 0-17 ára, 67 ára og eldri og öryrkjar fá gjaldfrían aðgang."
+              "Garðakortið er aðgangskort; börn 0-17 ára, 67 ára og eldri og öryrkjar fá gjaldfrían aðgang.",
+              "Stakur aðgangur kostar 1.350 ISK samkvæmt Garðabæ. Nýtt stafrænt Garðakort verður tekið í notkun 15. desember. Plastkort eru áfram í boði í afgreiðslu.",
+              "Samkvæmt tilkynningu Garðabæjar 9. desember opnar laugin kl. 06:30 aðfangadag og gamlársdag og lokar kl. 11:30."
             ],
             "links": [
               {
@@ -733,6 +897,14 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/asgardslaug"
+              },
+              {
+                "title": "Garðakortið",
+                "url": "https://www.gardabaer.is/frettir/nytt-gardakort-i-simann-fra-15-desember"
+              },
+              {
+                "title": "Jóla- og áramótaopnun 2026",
+                "url": "https://www.gardabaer.is/frettir/opnunartimi-sundlauga-yfir-jol-og-aramot"
               }
             ]
           },
@@ -747,6 +919,262 @@
               "publisher": "gardabaer.is",
               "caption": "Lekbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/asgardslaug",
+              "checkedAt": "2026-12-11T10:50:00.993Z",
+              "title": "Gjaldskrá sundlauga Garðabæjar",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.350 ISK",
+                "Áfyllingarkort úr plasti 1.250 ISK"
+              ],
+              "terms": [
+                "Frítt fyrir börn 0–17 ára, 67 ára og eldri og öryrkja gegn Garðakorti þar sem við á. Stafrænt Garðakort er í boði."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "is-urridaholtslaug",
+      "name": "Urriðaholtslaug",
+      "municipality": "Garðabær",
+      "municipalityCode": "1300",
+      "operator": "Garðabær",
+      "directory": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/urridaholtslaug",
+      "sections": [
+        {
+          "id": "is-urridaholtslaug",
+          "name": "Urriðaholtslaug",
+          "website": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/urridaholtslaug",
+          "environment": "indoor",
+          "address": "Vinastræti 1–3, 210 Garðabær",
+          "location": [
+            64.06938,
+            -21.90149
+          ],
+          "hours": [
+            {
+              "label": "Almennur opnunartími",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 390,
+                    "end": 480
+                  },
+                  {
+                    "start": 1080,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 480
+                  },
+                  {
+                    "start": 1080,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 480
+                  },
+                  {
+                    "start": 1080,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 480
+                  },
+                  {
+                    "start": 1080,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 480
+                  },
+                  {
+                    "start": 1080,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 1080
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 1080
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/urridaholtslaug",
+                "checkedAt": "2026-12-11T10:50:00.993Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            },
+            {
+              "label": "Síðasti aðgangur óstaðfestur",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/urridaholtslaug",
+                "checkedAt": "2026-12-11T10:50:00.993Z"
+              },
+              "notes": []
+            }
+          ],
+          "exceptions": [
+            {
+              "from": "2026-12-16",
+              "to": "2027-01-03",
+              "kind": "swim",
+              "intervals": []
+            }
+          ],
+          "holidays": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Innilaug"
+            },
+            {
+              "name": "Vaðlaug",
+              "kind": "leisure"
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/urridaholtslaug",
+                "checkedAt": "2026-12-11T10:50:00.993Z"
+              }
+            },
+            "hotTub": {
+              "available": true,
+              "source": {
+                "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/urridaholtslaug",
+                "checkedAt": "2026-12-11T10:50:00.993Z"
+              }
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "hours": {
+              "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/urridaholtslaug",
+              "checkedAt": "2026-12-11T10:50:00.993Z"
+            },
+            "facts": {
+              "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/urridaholtslaug",
+              "checkedAt": "2026-12-11T10:50:00.993Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/urridaholtslaug",
+              "checkedAt": "2026-12-11T10:50:00.993Z"
+            },
+            "visit": {
+              "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/urridaholtslaug",
+              "checkedAt": "2026-12-11T10:50:00.993Z"
+            },
+            "contact": {
+              "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/urridaholtslaug",
+              "checkedAt": "2026-12-11T10:50:00.993Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Innilaug, vaðlaug, heitur pottur og innrauð sána. Gengið er inn frá Vinastræti um sömu rennihurð og inn í félagsmiðstöðina.",
+              "Opnunartíminn er fyrir almenning. Stakur miði er í boði. Garðabær innleiðir nýtt stafrænt Garðakort 15. desember; plastkort fást áfram í afgreiðslu.",
+              "Lokað vegna framkvæmda frá 16. desember til og með 3. janúar. Venjuleg opnun hefst aftur 4. janúar samkvæmt Garðabæ."
+            ],
+            "links": [
+              {
+                "title": "Opnun, aðstaða og gjaldskrá",
+                "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/urridaholtslaug"
+              },
+              {
+                "title": "Jóla- og áramótalokun",
+                "url": "https://www.gardabaer.is/frettir/opnunartimi-sundlauga-yfir-jol-og-aramot"
+              },
+              {
+                "title": "Opnun íþróttamiðstöðvar",
+                "url": "https://www.gardabaer.is/frettir/ithrottamidstod-urridaholts-tekin-formlega-i-notkun"
+              },
+              {
+                "title": "Garðakortið",
+                "url": "https://www.gardabaer.is/frettir/nytt-gardakort-i-simann-fra-15-desember"
+              },
+              {
+                "title": "Staðsetning",
+                "url": "https://www.openstreetmap.org/node/14270155491"
+              }
+            ]
+          },
+          "contact": {
+            "phone": "5502310",
+            "phoneSource": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/urridaholtslaug"
+          },
+          "photos": [
+            {
+              "url": "https://www.gardabaer.is/media/file/ghr3193-2000x1333.jpg",
+              "source": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/urridaholtslaug",
+              "publisher": "Garðabær",
+              "caption": "Urriðaholtslaug",
+              "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/urridaholtslaug",
+              "checkedAt": "2026-12-11T10:50:00.993Z",
+              "title": "Gjaldskrá sundlauga Garðabæjar",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.350 ISK",
+                "Áfyllingarkort úr plasti 1.250 ISK"
+              ],
+              "terms": [
+                "Frítt fyrir börn 0–17 ára, 67 ára og eldri og öryrkja gegn Garðakorti þar sem við á. Stafrænt Garðakort er í boði."
+              ]
             }
           ]
         }
@@ -10992,11 +11420,11 @@
             },
             "visit": {
               "url": "https://rnes.is/wellness/",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "checkedAt": "2026-12-11T10:50:00.993Z"
             },
             "poolMeasurements": {
               "url": "https://rnes.is/wellness/",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "checkedAt": "2026-12-11T10:50:00.993Z"
             }
           },
           "visit": {
@@ -11004,12 +11432,17 @@
               "Athugaðu opnun hjá rekstraraðila fyrir heimsókn.",
               "50 x 12,5 m útilaug, hituð með sjálfrennandi hveravatni allt árið; sólpallur og bekkir ofan í vatninu.",
               "Gamla græna gufubaðið við laugina — ensk síða rekstraraðila kallar það sauna.",
-              "Laugin er stundum svo heit að hún líkist heitum potti."
+              "Laugin er stundum svo heit að hún líkist heitum potti.",
+              "Hótelið staðfestir 50 × 12,5 m útilaug, bekki í vatninu og búningsklefa með sturtum við laugina. Heitt vatn er í lauginni allt árið. Vetraropnun, aðgangur daggesta og gjald eru óstaðfest."
             ],
             "links": [
               {
                 "title": "Opnun og aðgangur",
                 "url": "https://laug.is/laug/reykjanes-isafjardardjupi"
+              },
+              {
+                "title": "Sundlaugin, gufubað og búningsklefar",
+                "url": "https://rnes.is/wellness/"
               }
             ]
           },
@@ -18975,12 +19408,12 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.svalbardsstrond.is/is/thjonusta/ithrottir-tomstundir/sundlaug",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.svalbardsstrond.is/is/mannlifid/frettir/opnunartimi-sundlaugar-i-september",
+              "checkedAt": "2026-12-11T10:50:00.993Z"
             },
             "poolMeasurements": {
               "url": "https://www.svalbardsstrond.is/is/thjonusta/ithrottir-tomstundir/sundlaug",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "checkedAt": "2026-12-11T10:50:00.993Z"
             }
           },
           "visit": {
@@ -18988,7 +19421,8 @@
               "Sundlaugarkerið 6 m x 12,5 m, dýpi 0,8-1,2 m; einn heitur pottur (nýr 2026).",
               "Sumaropnun eingöngu; opnuð aftur 1. júlí 2026 eftir endurbætur (nýr pottur, nýtt dekk, nýr skjólveggur).",
               "Septemberhelgar laugardaga og sunnudaga 12:00-16:00; síðustu opnunardagar ársins 26.-27. september 2026.",
-              "Engin gjaldtaka; börn yngri en 10 ára þurfa fylgd synds einstaklings 15 ára eða eldri (hámark 2 börn á hvern fullorðinn nema foreldri/forráðamaður)."
+              "Engin gjaldtaka; börn yngri en 10 ára þurfa fylgd synds einstaklings 15 ára eða eldri (hámark 2 börn á hvern fullorðinn nema foreldri/forráðamaður).",
+              "Sveitarfélagið birti sumaráætlun frá 1. júlí 2026 og sérstaka helgaropnun í september. Dagsetningar fyrir sumarið 2027 eru óbirtar í þessum tilkynningum."
             ],
             "links": [
               {
@@ -18998,6 +19432,14 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/sundlaug-svalbardsstrandar"
+              },
+              {
+                "title": "Sumaropnun 2026",
+                "url": "https://www.svalbardsstrond.is/is/mannlifid/frettir/sundlaug-svalbardsstrandarhrepps-opnar-a-morgun-1-juli"
+              },
+              {
+                "title": "Septemberopnun 2026",
+                "url": "https://www.svalbardsstrond.is/is/mannlifid/frettir/opnunartimi-sundlaugar-i-september"
               }
             ]
           },
