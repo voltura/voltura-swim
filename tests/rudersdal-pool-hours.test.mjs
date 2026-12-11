@@ -14,6 +14,8 @@ const fixtures = new Map(await Promise.all(rudersdalPools.map(async e => [e.id,
 const fixture = e => fixtures.get(e.id);
 const closure = html => html.replace("</main>",
   "<article><p>Midlertidigt lukket: bassinet er lukket fredag 11. december.</p></article></main>");
+const datedNotice = (html, message) => html.replace("</main>",
+  `<article><h3>Fredag 11. december</h3><p>${message}</p></article></main>`);
 const parse = e => ({ ...e.parse(fixture(e), getSource(e), e.id), holidays: [] });
 const range = (start, end) => [{ start, end }];
 
@@ -72,6 +74,8 @@ test("Rudersdal fails closed when displayed evidence changes, duplicates, disapp
     f.replace("<article> <h2>Åbningstider</h2>", "<article><p>Ændret svømmetid.</p></article><article> <h2>Åbningstider</h2>"),
     f.replace("</main>", "<article><h2>Nye åbningstider</h2><p>09.00–10.00.</p></article></main>"),
     closure(f),
+    datedNotice(f, "Ingen offentlig svømning."),
+    datedNotice(f, "Billetsalget lukker tidligere end normalt."),
     f.replace("</main>", "<aside><div>Fredag <strong>ændres åbningstiden</strong> til kl. 12.30.</div></aside></main>"),
     f.replace("</main>", "<article><h2>Stævner i svømmehallen</h2><p>Her kan du se, hvor der er planlagt stævner i svømmehallerne, som gør at svømmehallen er lukket. Lukket 11/12.</p></article></main>"),
   ]) assert.throws(() => rund.parse(changed, source, rund.id), /changed/);
@@ -90,7 +94,7 @@ test("Rudersdal Nordic refresh keeps last-good evidence for the failed venue and
     fetchImpl: async requested => {
       const e = rudersdalPools.find(row => row.url === requested);
       assert.ok(e);
-      const body = breakBirk && e === birk ? closure(fixture(e)) : fixture(e);
+      const body = breakBirk && e === birk ? datedNotice(fixture(e), breakBirk) : fixture(e);
       return new Response(body, { headers: { "content-type": "text/html" } });
     },
   });
@@ -102,7 +106,9 @@ test("Rudersdal Nordic refresh keeps last-good evidence for the failed venue and
     assert.deepEqual(section.pools, byId(old, e.id).pools);
   }
   const later = new Date("2026-12-11T02:42:00Z");
-  const result = await refresh(good, later, true);
-  assert.deepEqual(byId(result, birk.id), byId(good, birk.id));
-  assert.equal(byId(result, rund.id).sources.hours.checkedAt, later.toISOString());
+  for (const notice of ["Ingen offentlig svømning.", "Billetsalget lukker tidligere end normalt."]) {
+    const result = await refresh(good, later, notice);
+    assert.deepEqual(byId(result, birk.id), byId(good, birk.id));
+    assert.equal(byId(result, rund.id).sources.hours.checkedAt, later.toISOString());
+  }
 });

@@ -52,7 +52,8 @@ const policy = minutes => `Vi gør opmærksom på at indgangen lukker en time f�
 
 const noticeNodes = "article, aside, section, div, p, li, dd, dt, td, caption, h1, h2, h3, h4, h5, h6";
 const timed = /\b(?:mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag|uge\s+\d+|kl\.\s*\d|\d{1,2}[./-]\d{1,2}|\d{1,2}\.\s*(?:december|januar)|i dag|i morgen)\b/iu;
-const operation = /lukket|lukker|lukning|åbner|åbent|åbningstid|svømmetid|billetsalg|billetsalget|aflys|genåbn|ændr/iu;
+const noPublicSwim = /(?:ingen|ikke)\s+offentlig\s+(?:svømning|badning|adgang)/iu;
+const operation = /lukket|lukker|lukning|åbner|åbent|åbningstid|svømmetid|billetsalg|aflys|genåbn|ændr/iu;
 const urgent = /midlertidig\w*\s+(?:lukket|lukning)|(?:hallen|svømmehallen|bassinet|bassinerne)\s+(?:(?:er|holder|forbliver)\s+)?(?:ferie)?lukket|(?:i dag|pt\.)\s+lukket|ændrede?\s+(?:åbnings|svømme)tider|(?:svømning|offentlig badning)\s+(?:er\s+)?aflyst/iu;
 const oldPoolDetails = [
   "Sommerens reparationsarbejde med udskiftning af knækkede fliser i det gamle bassin i Birkerød Svømmehal har afdækket en tværgående revne i betonen i bassinets bund. Revnen er markant og eksterne eksperter er i gang med at klarlægge de underliggende betonskader, inden bassinet kan åbne igen. Resultaterne af undersøgelserne foreligger i løbet af efteråret, hvorefter der kan tages beslutning om det videre forløb.",
@@ -67,7 +68,14 @@ function verifyNoCompetingNotice($, main, xmas, regular, repair, config) {
     // This also catches a notice in a bare div, table cell, or alert article.
     const text = tidy(element.contents().filter((_, child) => child.type === "text" ||
       (child.type === "tag" && !$(child).is(noticeNodes) && !$(child).find(noticeNodes).length)).text());
-    if (!text || !(urgent.test(text) || (timed.test(text) && operation.test(text)))) continue;
+    // A standalone date heading often scopes the immediately following
+    // paragraph. Only transfer context between adjacent siblings in the
+    // same notice container, never across articles or through the page.
+    const heading = element.is("p") && element.closest("article, aside, section").length &&
+      element.prev("h2, h3, h4, h5, h6");
+    const precedingDate = heading && timed.test(tidy(heading.text()));
+    if (!text || !(urgent.test(text) || noPublicSwim.test(text) ||
+      ((timed.test(text) || precedingDate) && operation.test(text)))) continue;
     if (text === "Her kan du se, hvor der er planlagt stævner i svømmehallerne, som gør at svømmehallen er lukket." &&
         element.parents("article").toArray().some(article => $(article).find("h3").filter((_, h) =>
           tidy($(h).text()) === "Stævner i svømmehallen").length === 1)) continue;
