@@ -1,3 +1,5 @@
+import { load } from "cheerio";
+
 const directory = "https://svomning.dk/haller/";
 const checkedAt = "2026-12-11T09:26:00.000Z";
 const haarby = "https://haarby-hallerne.dk/";
@@ -55,6 +57,63 @@ function destination(facility, section, v) {
     pool.length === 25 && pool.kind === "lap" && !pool.restricted && pool.swimLength === undefined && pool.lanes === 6 &&
     (pool.quantity === undefined || pool.quantity === 1) &&
     pool.lanesSource?.url === directory + "haller_info.php?id=" + v.poolRef + "&tilf=111";
+}
+
+export function funenVisitorFilterSource(market, facility, section) {
+  const venue = venues.get(facility.id);
+  if (market === "dk" && venue && destination(facility, section, venue)) return venue.poolPage;
+}
+
+export function applyFunenVisitorFilters(facility, section, html, source) {
+  const venue = venues.get(facility.id);
+  if (!venue || venue.poolPage !== source.url || !destination(facility, section, venue)) {
+    throw new Error("Funen filter catalogue identity changed");
+  }
+  const $ = load(html);
+  const haarbyPool = venue.poolPage === haarby + "svoemmehal.aspx";
+  const heading = haarbyPool ? "En svømmehal for alle" : "Svømmehal";
+  const normalize = text => text.replace(/[\s\u200b]+/gu, " ").trim();
+  if ($('head link[rel="canonical"]').attr("href") !== source.url || normalize($("h1").text()) !== heading) {
+    throw new Error("Funen filter source page identity changed");
+  }
+  const text = $("p, td").toArray().map(node => normalize($(node).text())).join(" ");
+  const temperature = haarbyPool
+    ? /25 m med 6 baner, dybde 120 til 180 cm\. temperatur (\d{2}(?:,\d)?) C°/iu.exec(text)
+    : /Munkebo idrætscenters svømmehal tilbyder et stort bassin på (\d{2}(?:,\d)?) °C og et mindre børnebassin/iu.exec(text);
+  if (!temperature || !haarbyPool && !/Det store bassin måler 25 x 12,5 meter/iu.test(text)) {
+    throw new Error("Funen 25 m basin measurements changed");
+  }
+  const value = Number(temperature[1].replace(",", "."));
+  if (value < 18 || value > 35) throw new Error("Funen 25 m basin temperature outside expected range");
+  const canUpdate = (previous, expected) => !previous || expected.includes(previous.url) &&
+    Date.parse(previous.checkedAt) <= Date.parse(source.checkedAt);
+  const pool = section.pools[0];
+  if (canUpdate(section.sources.poolMeasurements, [source.url, directory + "haller_info.php?id=" + venue.poolRef + "&tilf=111"])) {
+    section.sources.poolMeasurements = source;
+  }
+  if (!pool.temperatureMinimumSource && pool.temperatureApproximate === undefined && canUpdate(pool.temperatureSource, [source.url])) {
+    pool.temperature = [value, value];
+    pool.temperatureSource = source;
+  }
+  const amenities = haarbyPool ? {
+    sauna: /nyde saunaens varme/iu,
+    cafe: /Billet til svømmehallen købes i caféen/iu,
+    gym: /Medlemskab i svømmehal kan kombineres med fitness medlemskab/iu,
+  } : {
+    sauna: /samt sauna i både kvinde- og herre omklædning/iu,
+    classes: /Hos Kerteminde Sport og Fritid tilbyder vi aquafitness hver/iu,
+  };
+  for (const [key, pattern] of Object.entries(amenities)) {
+    const previous = section.amenities[key];
+    if (previous?.available === false || !pattern.test(text) ||
+        !canUpdate(previous?.source, [source.url, venue.amenities[key]])) continue;
+    section.amenities[key] = { ...previous, available: true, source };
+  }
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen" }).format(new Date(source.checkedAt));
+  if (haarbyPool && today <= "2026-12-20" && /Gældende åbningstider - fra mandag d\. 10\/8 til søndag d\. 20\/12-2026/iu.test(text) &&
+      /09\.30 - 11\.30 \*\* Baby svømning/iu.test(text) && canUpdate(facility.babysim, [source.url])) {
+    facility.babysim = { ...source, validTo: "2026-12-20" };
+  }
 }
 
 export function applyFunenVisitorFacts(catalogue, now) {

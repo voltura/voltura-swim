@@ -42,6 +42,9 @@ export function auditDanishFilters(catalogue, now, refreshCheckedAt) {
       const effective = sectionAmenity(section, key, date);
       filters[key] = field(configured?.available ?? effective.available, configured?.source);
     }
+    if (facility.sections.length === 1 && facility.babysim && (!facility.babysim.validTo || date <= facility.babysim.validTo)) {
+      filters.babysim.push({ value: true, source: facility.babysim });
+    }
     for (const [key, entries] of Object.entries(filters)) {
       const count = totals[key] ??= { recorded: 0, missing: 0, withCheckedSource: 0, withRecentSource: 0,
         ...(refreshCheckedAt && { refreshed: 0 }) };
