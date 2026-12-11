@@ -51,18 +51,20 @@ const range = (start, end) => [{ start, end }];
 const attack = (body, notice) => body.replace(/(<div (?:id="main"|class="container minFullHeight")>)/u, "$1" + notice);
 const split = "<article><h3>Fredag 11. december</h3><p>Billetsalget lukker tidligere.</p></article>";
 const closed = "<article><p>Midlertidigt lukket: bassinet er lukket fredag 11. december.</p></article>";
+const contradiction = text => `<article><h3>24. december</h3><p>${text}</p></article>`;
 
 test("Køge validates rolling dated pool rows and exact holiday corroboration without importing the gym", () => {
   const data = { ...koege.parse(calendarPage, before(koege), koege.id, holidayPage), holidays: [] };
   const [swim, entry] = data.hours;
   assert.equal(swim.facilityOnly, true);
   assert.equal(swim.poolLength, undefined);
-  assert.equal(entry.label, "Billetsalg");
-  assert.match(entry.notes[0], /ikke seneste adgang med en forudkøbt billet/u);
+  assert.equal(entry.label, "Indgang");
+  assert.match(swim.notes[1], /Billetsalg: 45 minutter.*Seneste adgang med en forudkøbt billet er ikke bekræftet/u);
   assert.deepEqual(hoursFor(data, swim, "2026-12-14"), range(360, 1110));
-  assert.deepEqual(hoursFor(data, entry, "2026-12-14"), range(360, 1065));
+  assert.equal(hoursFor(data, entry, "2026-12-14"), null);
   assert.deepEqual(hoursFor(data, swim, "2026-12-26"), range(540, 960));
-  assert.deepEqual(hoursFor(data, entry, "2026-12-26"), range(540, 915));
+  assert.equal(hoursFor(data, entry, "2026-12-26"), null);
+  assert.deepEqual(plannedSwimWindows(data, swim, at, { date: "2026-12-26", minute: 600, duration: 30 }), []);
   assert.deepEqual(plannedSwimWindows(data, swim, at, { date: "2026-12-26", minute: 915, duration: 30 }), []);
   for (const date of ["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"]) {
     assert.deepEqual(hoursFor(data, swim, date), []);
@@ -87,7 +89,8 @@ test("Herfølge validates public hours, exit and holiday, without a ticket cutof
 
 test("Køge and Herfølge decline competing notices and changed primary or supplementary evidence", () => {
   for (const [e, primary, extra] of [[koege, calendarPage, holidayPage], [herfoelge, herfoelgePage, clubPage]]) {
-    for (const notice of [split, closed]) {
+    for (const notice of [split, closed, ...["Svømmehallen er åben 12 til 16.", "Svømmehallen holder åbent 12 til 16.",
+      "Bassinerne er åbne 12 til 16.", "Hallen åbner 12."].map(contradiction)]) {
       assert.throws(() => e.parse(attack(primary, notice), before(e), e.id, extra), /competing/);
       assert.throws(() => e.parse(primary, before(e), e.id, attack(extra, notice)), /competing/);
     }
@@ -106,7 +109,8 @@ test("Køge and Herfølge keep last-good source evidence on competing primary or
   const run = (data, now, changed) => refreshNordicCatalogue(data, { now, report() {},
     fetchImpl: async (u) => {
       assert.ok(documents.has(u), u);
-      return new Response(u === changed ? attack(documents.get(u), split) : documents.get(u), { headers: { "content-type": "text/html" } });
+      return new Response(u === changed ? attack(documents.get(u), contradiction("Svømmehallen er åben 12 til 16.")) : documents.get(u),
+        { headers: { "content-type": "text/html" } });
     },
   });
   const result = await run(old, at);

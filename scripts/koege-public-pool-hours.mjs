@@ -47,7 +47,7 @@ function verifyPolicy($, container) {
 }
 
 const timed = /\b(?:mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag|uge\s+\d+|kl\.\s*\d|\d{1,2}[./-]\d{1,2}|\d{1,2}\.\s*(?:december|januar)|i dag|i morgen)\b/iu;
-const operative = /lukket|lukker|lukning|åbner|åbent|åbningstid|svømmetid|billetsalg|aflys|genåbn|ændr/iu;
+const operative = /lukket|lukker|lukning|åben|åbent|åbne|åbner|åbningstid|svømmetid|billetsalg|aflys|genåbn|ændr/iu;
 const urgent = /midlertidig\w*\s+(?:lukket|lukning)|(?:hallen|svømmeland|svømmehallen|bassinet|bassinerne)\s+(?:(?:er|holder|forbliver)\s+)?(?:ferie)?lukket|ændrede?\s+(?:åbnings|svømme)tider|(?:svømning|offentlig badning)\s+(?:er\s+)?aflyst|(?:ingen|ikke)\s+offentlig\s+(?:svømning|badning|adgang)/iu;
 const nodes = "article, aside, section, div, p, li, dd, dt, td, caption, h1, h2, h3, h4, h5, h6";
 function noNotice($, container, scoped, allow = []) {
@@ -70,14 +70,13 @@ function timeSlot(value) {
   if (!found) fail("published time");
   const [sh, sm, eh, em] = found.slice(1).map(Number);
   const start = sh * 60 + sm, end = eh * 60 + em;
-  if (sh > 23 || eh > 23 || sm > 59 || em > 59 || start >= end - 45) fail("published interval");
+  if (sh > 23 || eh > 23 || sm > 59 || em > 59 || start >= end) fail("published interval");
   return [{ start, end }];
 }
 const named = (source, kind, label, from, until, week, notes) => ({
   source, kind, label, validFrom: from, validTo: until, week, notes, ...(kind === "swim" && { facilityOnly: true }),
 });
 const exception = (group, date, intervals) => ({ kind: group.kind, label: group.label, from: date, to: date, intervals });
-const tickets = intervals => intervals.map(({ start, end }) => ({ start, end: end - 45 }));
 const holidayDates = dates("2026-12-19", "2027-01-03");
 
 function koegeHoliday(html) {
@@ -134,12 +133,17 @@ export function parseKoege(html, source, id, christmas) {
   for (const [date, slot] of holiday) if (rows.has(date) && !equal(rows.get(date), slot)) fail("calendar/holiday disagreement " + date);
   const first = rows.keys().next().value;
   const swim = named(source, "swim", "Offentlig svømning", first, previous, ordinaryWeek,
-    ["Svømmehallens åbningstid. Se bassinplanen hos svømmehallen for særskilt brug af baner og bassiner."]);
-  const entry = named(source, "entry", "Billetsalg", first, previous, ordinaryWeek.map(tickets),
-    ["Billetsalget slutter 45 minutter før opkald fra bassinerne. Reglen bekræfter ikke seneste adgang med en forudkøbt billet."]);
+    ["Svømmehallens åbningstid. Se bassinplanen hos svømmehallen for særskilt brug af baner og bassiner.",
+      "Billetsalg: 45 minutter før opkald fra bassinerne. Seneste adgang med en forudkøbt billet er ikke bekræftet."]);
+  // The ticket-office cutoff is not a universal door cutoff. Keep this
+  // group's arrival windows explicitly unknown so timed planning does not
+  // treat a published water-end as an independently verified last entry.
+  const entry = named(source, "entry", "Indgang", first, previous, Array(7).fill(null), []);
   // All days here were printed in the rolling calendar. Never extrapolate the
   // regular baseline past its last dated week.
-  return { hours: [swim, entry], exceptions: [...rows].flatMap(([date, slot]) => [exception(swim, date, slot), exception(entry, date, tickets(slot))]),
+  return { hours: [swim, entry], exceptions: [...rows].flatMap(([date, slot]) => [
+    exception(swim, date, slot), ...(slot.length ? [] : [exception(entry, date, [])]),
+  ]),
     hoursSupplement: { url: koeg.extra, checkedAt: source.checkedAt } };
 }
 
