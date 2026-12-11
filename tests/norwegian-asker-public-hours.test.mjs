@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { norwegianPools } from "../scripts/norwegian-municipal-pool-hours.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
+import { applyReviewedPhotos } from "../scripts/reviewed-photos.mjs";
 import { hoursFor, plannedSwimWindows } from "../src/availability.ts";
 
 const [ris, hol] = ["no-risenga-svommehall","no-holmen-svommehall"].map(id => norwegianPools.find(x => x.id === id));
@@ -65,9 +66,11 @@ test("standard NO collector retains entire last-good Asker hall on either source
       return new Response(text,{status:requested===ris.extraUrl?regularStatus:200,headers:{"content-type":"text/html"}});
     },
   });
+  const published = structuredClone(snapshot);
+  applyReviewedPhotos(published.facilities);
   const healthy = await run(snapshot,at,risenga);
   for (const p of [ris,hol]) {
-    const before = section(snapshot,p), after = section(healthy,p);
+    const before = section(published,p), after = section(healthy,p);
     assert.equal(after.sources.hours.url,url);
     assert.equal(after.sources.hours.checkedAt,at.toISOString());
     for (const key of ["pools","booking","photos","admission","visit","amenities","closure","holidays"]) assert.deepEqual(after[key],before[key]);

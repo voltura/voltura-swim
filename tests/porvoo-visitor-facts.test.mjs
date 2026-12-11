@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
+import { applyReviewedPhotos } from "../scripts/reviewed-photos.mjs";
 
 registerHooks({ resolve(s, c, next) {
   return next(c.parentURL?.includes("/src/") && /^\.\/[a-z0-9-]+$/u.test(s) ? s + ".ts" : s, c);
@@ -42,6 +43,8 @@ test("Porvoo removes only the unsupported 31m LIPAS lap row without changing its
   delete old.sources.visit;
   assert.equal(find(prior, 31), 1);
   assert.equal(find(prior, 25), 1);
+  const published = structuredClone(prior);
+  applyReviewedPhotos(published.facilities);
   const updated = await collect(prior, reviewed);
   assert.equal(find(updated, 31), 0);
   assert.equal(find(updated, 25), 1);
@@ -52,7 +55,7 @@ test("Porvoo removes only the unsupported 31m LIPAS lap row without changing its
   assert.deepEqual(get(updated).pools, old.pools.slice(1));
   assert.deepEqual(get(updated).sources.poolMeasurements, old.sources.poolMeasurements);
   for (const key of ["hours", "exceptions", "holidays", "schedules", "booking", "photos", "reservationOnly"]) {
-    assert.deepEqual(get(updated)[key], old[key], key);
+    assert.deepEqual(get(updated)[key], get(published)[key], key);
   }
   assert.ok(get(updated).visit.notes.some(note => /25 m altaassa ja hyppyaltaassa on allasnostin/u.test(note)));
   assert.equal(get(updated).amenities.hotTub.available, true);

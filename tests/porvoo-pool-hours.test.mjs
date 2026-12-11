@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { availability, hoursFor, plannedSwimWindows } from "../src/availability.ts";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
+import { applyReviewedPhotos } from "../scripts/reviewed-photos.mjs";
 import { porvooPool } from "../scripts/porvoo-pool-hours.mjs";
 
 const official = '<main><h1>Uimahalli</h1><h2>Joulu- ja tammikuun poikkeavat aukioloajat</h2><div><ul>' +
@@ -44,6 +45,8 @@ test("Porvoo exposes exact pool time and cashier guidance without confirming a u
 
 test("Porvoo preserves last good hours on changed proof, missing secondary page, and edition expiry", async () => {
   const prior = await collect(await getSeed());
+  const published = structuredClone(prior);
+  applyReviewedPhotos(published.facilities);
   const later = new Date("2026-12-11T12:00:00Z");
   for (const [at, page, extra, status] of [
     [later, official.replace("20 minuuttia", "15 minuuttia"), dated, 200],
@@ -51,5 +54,5 @@ test("Porvoo preserves last good hours on changed proof, missing secondary page,
     [later, official, dated.replace("<h2>2027</h2>", "<h2>2028</h2>"), 200],
     [later, official, dated, 404],
     [new Date("2027-01-31T22:00:00Z"), official, dated, 200],
-  ]) assert.deepEqual((await collect(prior, at, page, extra, status)).facilities[0], prior.facilities[0]);
+  ]) assert.deepEqual((await collect(prior, at, page, extra, status)).facilities[0], published.facilities[0]);
 });
