@@ -1,3 +1,4 @@
+import { applyPolarHoliday, isPolarHolidayVenue, polarHolidayTo, polarUrl } from "./norwegian-polarbadet-holiday.mjs";
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -288,6 +289,25 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     // A bad parser result must not replace the last known good record.
     const facility = structuredClone(previous);
     const section = facility.sections[0];
+    if (isPolarHolidayVenue(snapshot.market, facility, section)) {
+      if (new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(now)>polarHolidayTo) continue;
+      if (!canStartSource()) {
+        onBudgetReached(facility.id);
+        report("Nordic no: source refresh budget reached; preserving unprocessed venues");
+        break;
+      }
+      try {
+        const html=await fetchNordicSource(polarUrl,{fetchImpl});
+        if (applyPolarHoliday(html,section,{url:polarUrl,checkedAt})) {
+          validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
+          candidate.facilities[index]=facility;
+          candidate.generatedAt=checkedAt;
+        }
+      } catch(error) {
+        report("Polarbadet holiday programme: " + sourceDiagnostic(error.message));
+      }
+      continue;
+    }
     const finnishCity = snapshot.market === "fi" && finnishCityPoolUrl(facility.id);
     const oulu = snapshot.market === "fi" && ouluPoolUrl(facility.id);
     const reykjavik = snapshot.market === "is" && isReykjavikPool(facility.id);
