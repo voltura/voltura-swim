@@ -22,6 +22,8 @@ export type Hours = {
   poolName?: string;
   /** Published venue timetable, not evidence for any individual basin. */
   facilityOnly?: true;
+  /** Separate fixed bookings, not one continuous admission window. */
+  bookingSlots?: true;
   entryBeforeSwim?: true;
   closedOnEvenWeekday?: number;
   week: (Interval[] | null)[];

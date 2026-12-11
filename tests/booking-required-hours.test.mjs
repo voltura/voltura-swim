@@ -147,8 +147,17 @@ test("directory card uses the market calendar date without changing access wordi
     assert.match(display(get(checkedAt), now, "sv").html, /06:30–22:00 · Kontrollerad 10 dec\.<\/span>/u);
     const verifiedBooking = display(bookingVenue(now), now);
     assert.equal(verifiedBooking.result.status.kind, "booking");
-    assert.match(verifiedBooking.html, /Booking required/u);
+    assert.match(verifiedBooking.html, /10:00–18:00<\/span>/u);
+    assert.doesNotMatch(verifiedBooking.html, /Booking required/u);
     assert.doesNotMatch(verifiedBooking.html, /status-clock|· Checked/u);
+    const multi = bookingVenue(now);
+    multi.sections[0].hours[0].week = weekOf([
+      { start: 600, end: 660, restricted: true, publicBookable: true },
+      { start: 720, end: 780, restricted: true, publicBookable: true },
+    ]);
+    const multiCard = display(multi, now).html;
+    assert.match(multiCard, /10:00–11:00, 12:00–13:00<\/span>/u);
+    assert.doesNotMatch(multiCard, /Booking required/u);
     const two = get(now), [area] = two.sections;
     area.hours.push({ ...area.hours[0], label:"Quiet swim", week:weekOf([{start:660,end:720}]) });
     assert.match(display(two,now).html, /See programme details/u);
@@ -198,9 +207,12 @@ test("details retain definite last-entry and bookable statuses in the only secti
     const $ = load(facilityDetail(venue, [venue], "hours", ctx, undefined, false, undefined, undefined, "/"));
     const summary = $(".detail-action .badge");
     const panel = $("section.panel > .panel-title .badge");
-    assert.equal(panel.length, 1);
-    assert.equal(panel.text(), summary.text());
-    assert.match(panel.text(), expected);
+    assert.match(summary.text(), expected);
+    if (kind === "booking") assert.equal(panel.length, 0);
+    else {
+      assert.equal(panel.length, 1);
+      assert.equal(panel.text(), summary.text());
+    }
   }
   const uncertain = publishedSpaVenue();
   uncertain.sections[0].hours = [];
