@@ -78,7 +78,7 @@ function intervals(entries: Interval[] | null, t: Translate, noteLocale?: Langua
     ${noteLocale && (entry.restricted || entry.note) ? `<small>${entry.note ? sourceSpan(entry.note, noteLocale, true) : e(t("limited"))}</small>` : ""}</span>`).join("");
 }
 
-type StatusLabelOptions = { planned?: boolean; upcoming?: boolean; timetables?: StatusTimetable[]; detailed?: ReturnType<typeof detailedTimetable>; filtered?: boolean };
+type StatusLabelOptions = { planned?: boolean; upcoming?: boolean; timetables?: StatusTimetable[]; detailed?: ReturnType<typeof detailedTimetable>; filtered?: boolean; card?: boolean };
 
 function needsTimetable(status: DirectoryResult["status"]) {
   return status.kind === "unconfirmed" || (status.kind === "opens" && status.entryUnknown);
@@ -91,25 +91,29 @@ function timetableOptions(facility: Facility, sections: Section[], status: Direc
   return timetables.length ? { timetables } : { detailed: detailedTimetable(facility, sections, ctx.now, ctx.online) };
 }
 
+function checkedDate(checkedAt: string, { t, locale, now }: ViewContext) {
+  const sameYear = localClock(new Date(checkedAt)).date.slice(0, 4) === localClock(now).date.slice(0, 4);
+  return t("checked", { date: formattedDate(checkedAt, locale, sameYear ? { month: "short", day: "numeric" } : undefined) });
+}
+
 export function statusText(status: DirectoryResult["status"], ctx: ViewContext,
-  { planned = false, upcoming = false, timetables, detailed, filtered }: StatusLabelOptions = {}) {
+  { planned = false, upcoming = false, timetables, detailed, filtered, card = false }: StatusLabelOptions = {}) {
   const { t, locale, now } = ctx;
   if (upcoming) return t("comingSoon");
   if (!planned && needsTimetable(status) && timetables?.length) {
-    return timetables.map(({ scope, windows, access, checkedAt, stale }) => {
+    if (card && timetables.length > 1) return t("timetableDetails");
+    return timetables.map(({ scope, needsScope, windows, access, checkedAt, stale }) => {
       const hours = windows.map(window => `${time(window.start)}–${time(window.end)}`).join(", ");
-      const scopedHours = scope ? `${scope} ${hours}` : hours;
-      const warning = stale ? t("checked", { date: formattedDate(checkedAt, locale, { dateStyle: "medium", timeStyle: "short" }) }) + " · " + t("hoursMayChange")
-        : t(access === "booking" ? "timetableCheckBooking" : "timetableEntryUnknown");
-      return `${t(stale ? "savedTimetable" : "publishedTimetable", { hours: scopedHours })} · ${warning}`;
+      const label = scope && (!card || needsScope) ? `${scope} ${hours}` : hours;
+      const note = card || stale ? checkedDate(checkedAt, ctx)
+        : t(access === "booking" ? "bookingRequired" : "timetableEntryUnknown");
+      return `${label} · ${note}`;
     }).join(" / ");
   }
   if (filtered && status.kind === "unconfirmed" && detailed) return t("timetableNoMatch");
   if (!planned && needsTimetable(status) && detailed) {
-    const age = detailed.stale
-      ? [t("checked", { date: formattedDate(detailed.checkedAt, locale, { dateStyle: "medium", timeStyle: "short" }) }), t("hoursMayChange")]
-      : [];
-    return [t("timetableDetails"), ...age].join(" · ");
+    const label = t("timetableDetails");
+    return detailed.stale ? `${label} · ${checkedDate(detailed.checkedAt, ctx)}` : label;
   }
   if (status.kind === "booking") {
     const label = t("bookingRequired");
@@ -137,10 +141,10 @@ export function statusText(status: DirectoryResult["status"], ctx: ViewContext,
 }
 
 function statusBadge(status: DirectoryResult["status"], ctx: ViewContext,
-  { planned = false, upcoming = false, summarizeWindow = false, timetables, detailed, filtered }: StatusLabelOptions & { summarizeWindow?: boolean } = {}) {
+  { planned = false, upcoming = false, summarizeWindow = false, timetables, detailed, filtered, card }: StatusLabelOptions & { summarizeWindow?: boolean } = {}) {
   const kind = upcoming ? "opens" : status.kind;
   const mark = { open: "check", opens: "clock", closed: "minus", unconfirmed: "info", booking: "calendar" } as const;
-  const exact = statusText(status, ctx, { planned, upcoming, timetables, detailed, filtered });
+  const exact = statusText(status, ctx, { planned, upcoming, timetables, detailed, filtered, card });
   const glyph = status.entryUnknown && kind === "opens" ? "info" : mark[kind];
   // An unverified arrival gate gets no opening countdown: "Opens in …"
   // would promise entry at a time entry is not verified for.
@@ -223,7 +227,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
   const match = result.planMatches.get(found.id);
   const cardStatus = match && !facility.upcoming ? undefined : statusBadge(entry, ctx, {
     planned: Boolean(planned), upcoming: facility.upcoming,
-    summarizeWindow: !compact,
+    summarizeWindow: !compact, card: true,
     ...timetableOptions(facility, nearest ? [nearest] : sections, entry, ctx, result.showStatusTimetables === false),
   });
   const plannedWindow = match ? `<div class="today-line">${sourceSpan(match.hours.label, locale)}
@@ -418,7 +422,7 @@ function sectionHours(section: Section, facility: Facility, ctx: ViewContext, sh
   const sourceUrl = href(url);
   const checked = referenceDate ? e(t("checked", { date: formattedDate(referenceDate, locale) })) : "";
   const officialHours = sourceUrl === "#" ? "" : `<a href="${sourceUrl}" target="_blank" rel="noopener">${e(t("officialHours"))}</a>`;
-  const sourceDetails = showHoursNote || checked ? [checked, officialHours, showHoursNote ? e(t("hoursMayChange")) : ""].filter(Boolean).join(" · ") : "";
+  const sourceDetails = showHoursNote || checked ? [checked, officialHours].filter(Boolean).join(" · ") : "";
   const overrides = [...new Set(section.exceptions.filter(item => item.to >= date).flatMap(item => [item.from, item.to]))].sort().slice(0, 7);
   return `<section class="panel"><div class="panel-title">${sectionHeading(section, facility, ctx)}
     <div class="status-stack">${statusBadge(status, ctx, timetableOptions(facility, [section], status, ctx)).markup}
