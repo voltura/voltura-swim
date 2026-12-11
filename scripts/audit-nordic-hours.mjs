@@ -12,9 +12,10 @@ const marketArgument = argumentsList.find(arg => arg.startsWith("--market="));
 const codes = marketArgument ? [marketArgument.slice("--market=".length)] : nordicMarkets;
 const live = process.argv.includes("--live");
 const checkDanishSources = argumentsList.includes("--check-danish-sources");
-if (argumentsList.some(arg => arg !== "--live" && arg !== "--check-danish-sources" && arg !== marketArgument) ||
-    codes.some(market => !nordicMarkets.includes(market)) || checkDanishSources && codes.join() !== "dk") {
-  throw new Error("Usage: node scripts/audit-nordic-hours.mjs [--live] [--market=dk [--check-danish-sources]]");
+const checkDanishFilters = argumentsList.includes("--check-danish-filters");
+if (argumentsList.some(arg => !["--live", "--check-danish-sources", "--check-danish-filters", marketArgument].includes(arg)) ||
+    codes.some(market => !nordicMarkets.includes(market)) || (checkDanishSources || checkDanishFilters) && codes.join() !== "dk") {
+  throw new Error("Usage: node scripts/audit-nordic-hours.mjs [--live] [--market=dk [--check-danish-sources] [--check-danish-filters]]");
 }
 const now = new Date();
 const readJson = async url => {
@@ -56,7 +57,14 @@ for (const market of codes) {
           bookingOnly: Boolean(section.reservationOnly), environment: section.environment,
           ...(section.closure && { closure: section.closure }) };
       }));
-      console.log(JSON.stringify({ market, release, checkedAt, ...counts, sections, diagnostics }, null, 2));
+      const filterAudit = checkDanishFilters ?
+        (await import("./danish-filter-audit.mjs")).auditDanishFilters(refreshed, now, checkedAt) : undefined;
+      console.log(JSON.stringify({ market, release, checkedAt, ...counts, sections, diagnostics, filterAudit }, null, 2));
+      continue;
+    }
+    if (checkDanishFilters) {
+      const { auditDanishFilters } = await import("./danish-filter-audit.mjs");
+      console.log(JSON.stringify({ market, release, checkedAt: now.toISOString(), ...auditDanishFilters(catalogue, now) }, null, 2));
       continue;
     }
     const zone = markets[market].zone;

@@ -39,7 +39,12 @@ function operationalStatus(json) {
       !Array.isArray(status.facilities) || !Array.isArray(status.incidents)) {
     throw new Error("Incomplete Hjortespringbadet operating status at " + statusApi);
   }
-  return status.isManuallyClosed;
+  const saunas = ["Sauna (Dameomklædning)", "Sauna (Herreomklædning)"];
+  return {
+    closed: status.isManuallyClosed,
+    saunaListed: saunas.every(title => status.facilities.some(facility =>
+      facility?.title === title && facility.type === "secondary" && facility.post_status === "publish")),
+  };
 }
 
 function makeIntervals(intervals, closingOffset) {
@@ -91,7 +96,7 @@ export const hjortespringbadetPool = {
     // The operator's linked status page both serves the same seven-day
     // timetable and confirms whether the whole hall is currently closed.
     const today = localDate.format(new Date(source.checkedAt));
-    const closed = operationalStatus(status);
+    const { closed, saunaListed } = operationalStatus(status);
     return {
       hours: [
         { kind: "swim", label: "Svømning", source, notes: [], week: week.map(day => makeIntervals(day, 30)) },
@@ -103,12 +108,14 @@ export const hjortespringbadetPool = {
       ],
       ...(closed && { closure: { text: closureText, url: statusPage, from: today, ongoing: true } }),
       closed,
+      saunaListed,
       status: { url: statusApi, checkedAt: source.checkedAt },
     };
   },
-  applyDetails(_facility, section, { closed, status }) {
+  applyDetails(_facility, section, { closed, saunaListed, status }) {
     if (!closed && section.closure?.url === statusPage && section.closure.text === closureText) delete section.closure;
     section.sources.status = status;
     section.statusRequired = true;
+    if (saunaListed) section.amenities.sauna = { available: true, source: status };
   },
 };
