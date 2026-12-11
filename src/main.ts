@@ -1,6 +1,6 @@
 import "./style.css";
 import { activeMarket, availableMarkets, isMarket, isMarketChooser, localizedMarketName, publishedMarkets, marketChooser, marketFlag, marketHome, marketInfo, marketLanguage, marketRoute, markets, preferredMarket, saveMarketPreference } from "./markets";
-import { locateMarket, marketChooserView, updateMarketLocationStatus, type MarketLocationStatus } from "./market-chooser";
+import { locateMarket, marketChooserView, updateMarketCounts, updateMarketLocationStatus, type MarketLocationStatus } from "./market-chooser";
 import { catalogueIntro } from "./market-translations";
 import { addDays, localClock, planDateCount, swimDurations, time } from "./availability";
 import { detailedTimetable } from "./status-timetable";
@@ -729,6 +729,7 @@ function render({ restoreSearchFocus = true } = {}) {
   if (isMarketChooser()) {
     document.title = `${t("chooseMarket")} · Voltura Swim`;
     root.innerHTML = shell(marketChooserView(locale));
+    updateMarketCounts(root, locale);
     updateMarketLocationStatus(root, locale, marketLocationStatus);
     scheduleScrollUpdate();
     return;

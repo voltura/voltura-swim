@@ -1,4 +1,4 @@
-import { activeMarket, publishedMarkets } from "./markets.ts";
+import { activeMarket, publishedMarkets, type Market } from "./markets.ts";
 import { isCatalogue } from "./catalogue-schema.mjs";
 import { base } from "./html";
 import { cachedRelease, saveRelease } from "./release-cache";
@@ -7,12 +7,13 @@ import { backfillReviewedSpas } from "./model";
 
 const pilot = activeMarket !== "se" && !publishedMarkets.includes(activeMarket);
 const local = import.meta.env.DEV || pilot;
+const hostedRoot = (market: Market) => "https://voltura.se/swim/data/" + (market === "se" ? "" : market + "/");
 const root = activeMarket !== "se" && local ? base + "pilots/" + activeMarket + "/" : import.meta.env.DEV ? base + "data/" :
-  "https://voltura.se/swim/data/" + (activeMarket === "se" ? "" : activeMarket + "/");
-const current = root + "current.v1.json";
+  hostedRoot(activeMarket);
 const cacheName = "voltura-swim-live-v1:" + base + (activeMarket === "se" ? "" : activeMarket + "/");
 type Pointer = { version: 1; release: string; publishedAt: string; generatedAt: string };
-const releaseUrl = (id: string) => import.meta.env.DEV ? root : root + "releases/" + id + "/";
+const releaseDirectory = (root: string, id: string) => root + "releases/" + id + "/";
+const releaseUrl = (id: string) => import.meta.env.DEV ? root : releaseDirectory(root, id);
 const get = (url: string) => fetch(url, { cache: "no-cache", signal: AbortSignal.timeout(12000) });
 async function cache() {
   try { return await caches.open(cacheName); } catch { return undefined; }
@@ -22,10 +23,22 @@ function pointer(value: Pointer): Pointer {
     || !Number.isFinite(Date.parse(value.generatedAt)) || !Number.isFinite(Date.parse(value.publishedAt))) throw new Error("Invalid release pointer");
   return value;
 }
-async function active() {
-  const response = await get(current);
+async function active(directory = root) {
+  const response = await get(directory + "current.v1.json");
   if (!response.ok) throw new Error("Unavailable release pointer");
   return pointer(await response.json());
+}
+
+export async function liveListedPoolCount(market: Market) {
+  const directory = hostedRoot(market);
+  const release = await active(directory);
+  const response = await get(releaseDirectory(directory, release.release) + "facility-ids.v1.json");
+  if (!response.ok) return;
+  const index = await response.json();
+  if (index?.version !== 1 || index.generatedAt !== release.generatedAt || !Array.isArray(index.ids) ||
+    !index.ids.every((id: unknown) => typeof id === "string" && /^[a-z0-9][a-z0-9-]{0,99}$/u.test(id) &&
+      (market === "se" || id.startsWith(market + "-")))) return;
+  return new Set(index.ids).size;
 }
 async function parseCatalogue(response: Response, p?: Pointer) {
   if (!response.ok) throw new Error("Unavailable catalogue");
