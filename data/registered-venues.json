@@ -858,6 +858,47 @@
   },
   {
     "id": "karlsrobadet",
+    "visitPages": [
+      {
+        "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/vi-bygger-om-sa-paverkas-ditt-besok/",
+        "title": "Kommunens information om ombyggnaden",
+        "validTo": "2027-01-17",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Det könsneutrala omklädningsrummet och tillhörande lyft kan inte användas\\.$",
+            "text": "Kommunens bygginformation anger att det könsneutrala omklädningsrummet och dess lyft inte kan användas under arbetet. Fråga receptionen om andra alternativ."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^En mindre, tillfällig bastu finns att använda\\.$",
+            "text": "Under ombyggnaden finns en mindre, gemensam provisorisk bastu."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Tillgången till varmvattenbassängen är begränsad\\.$",
+            "text": "Under ombyggnaden är tillgången till varmvattenbassängen begränsad. Kontrollera aktuella tider och bokning hos receptionen."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Målet är att de nya omklädningsrummen och den utökade relaxavdelningen ska kunna invigas efter totalrenoveringen i mitten av april 2027",
+            "text": "Kommunen siktar på invigning av omklädningsrum och relaxavdelning i mitten av april 2027. Datumet kan ändras."
+          }
+        ]
+      },
+      {
+        "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/aventyrsbadet/",
+        "title": "Kommunens status för Vildforsen",
+        "validTo": "2027-01-17",
+        "rules": [
+          {
+            "selector": "main .c-notice__message",
+            "pattern": "^Vildforsen är avstängt tills vidare på grund av tekniska problem\\.$",
+            "text": "Enligt kommunens statusmeddelande är Vildforsen avstängd tills vidare. Kontrollera aktuell status hos badet."
+          }
+        ]
+      }
+    ],
     "contactUrl": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/kompiskortet/",
     "contactSelector": ".c-accordion__item__content:has(p:contains('Receptionen på Karlsrobadet'))",
     "amenitiesPage": { "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/sakerhet-och-trivselregler/", "keys": ["accessible"] },
@@ -16738,6 +16779,19 @@
   },
   {
     "id": "hammenhogsbadet",
+    "visitPages": [
+      {
+        "url": "https://www.simrishamn.se/nyheter/nyhetsarkiv/2026-07-01-hammenhogsbadet-haller-stangt-sommaren-2026",
+        "title": "Kommunens besked om stängningen sommaren 2026",
+        "rules": [
+          {
+            "selector": "main h1",
+            "pattern": "^Hammenhögsbadet håller stängt sommaren 2026$",
+            "text": "Hammenhögsbadet öppnade inte under sommaren 2026 på grund av bassängskador och vattenbrist. Det beskedet gäller bara sommaren 2026."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad#svid12_3712e684197a1f99fdd14859",
       "selector": "#svid12_3712e684197a1f99fdd14859 li:contains('Kiosk med lättare försäljning')",
@@ -16756,7 +16810,7 @@
     "district": "Hammenhög",
     "location": [55.500569, 14.157481],
     "requiredText": "Hammenhögsbadet",
-    "closedPattern": "som för närvarande har stängt för säsongen",
+    "outdoorSummerOnly": "som för närvarande har stängt för säsongen",
     "pools": [
       {
         "name": "25-metersbassäng",
@@ -17236,6 +17290,19 @@
   },
   {
     "id": "frenningebadet",
+    "visitPages": [
+      {
+        "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/friluftsbad/renovering-av-friluftsbad-.html",
+        "title": "Kommunens plan för renoveringen",
+        "rules": [
+          {
+            "heading": "Friluftsbaden i Frenninge och Lövestad",
+            "pattern": "(?:^|\\s)Tidsplanen är att båda baden ska renoveras och vara klara att öppna inför säsongen 2028\\.$",
+            "text": "Kommunens mål är att badet ska vara renoverat inför säsongen 2028. Kontrollera aktuella säsongsbesked hos kommunen."
+          }
+        ]
+      }
+    ],
     "name": "Frenningebadet",
     "municipalityCode": "1265",
     "operator": "Sjöbo kommun",
@@ -17283,6 +17350,19 @@
   },
   {
     "id": "ostra-farsbadet",
+    "visitPages": [
+      {
+        "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/friluftsbad/renovering-av-friluftsbad-.html",
+        "title": "Kommunens plan för renoveringen",
+        "rules": [
+          {
+            "heading": "Friluftsbaden i Frenninge och Lövestad",
+            "pattern": "(?:^|\\s)Tidsplanen är att båda baden ska renoveras och vara klara att öppna inför säsongen 2028\\.$",
+            "text": "Kommunens mål är att badet ska vara renoverat inför säsongen 2028. Kontrollera aktuella säsongsbesked hos kommunen."
+          }
+        ]
+      }
+    ],
     "name": "Östra Färsbadet",
     "municipalityCode": "1265",
     "operator": "Sjöbo kommun",
