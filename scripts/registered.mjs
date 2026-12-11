@@ -341,26 +341,42 @@ function parseNossebroHours($, venue, source, today) {
   return { hours, exceptions };
 }
 
-function explicitPublicBookingInSection($, parent, timetable, evidence) {
-  const elements = $("main h2,main h3,main p").filter((_, node) =>
-    !$(node).closest("[hidden],[aria-hidden=true i],script,template,noscript,[style*='display:none' i],[style*='display: none' i]").length).toArray();
+const bookingHidden = "[hidden],[aria-hidden=true i],script,template,noscript,[style*='display:none' i],[style*='display: none' i]";
+// Only this reviewed public policy section can issue the marker. Times and
+// dated closures may change; a new visible policy (including a qualifier in
+// a time cell) withholds proof until reviewed instead of trusting an old line.
+function explicitPublicBookingInSection($, parent, timetable, evidence, reviewedLines) {
+  const elements = $("main h2,main h3,main h4,main p,main li,main td,main caption,main aside,main [role=alert]").filter((_, node) =>
+    !$(node).closest(bookingHidden).length).toArray();
   const matches = elements.map((node, at) => node.name === "h2" && normal($(node).text()) === parent ? at : -1).filter(at => at >= 0);
   if (matches.length !== 1) return false;
   const from = matches[0];
   const next = elements.findIndex((node, at) => at > from && node.name === "h2");
   const content = elements.slice(from + 1, next < 0 ? undefined : next);
   const titles = $("main h1,main h2,main h3,main h4").filter((_, node) => normal($(node).text()) === timetable).toArray();
-  return titles.length === 1 && titles[0].name === "h3" && content.includes(titles[0])
-    && content.some(node => node.name === "p" && normal($(node).text()) === evidence);
+  if (titles.length !== 1 || titles[0].name !== "h3" || !content.includes(titles[0])
+    || !content.some(node => node.name === "p" && normal($(node).text()) === evidence)) return false;
+  if (elements.some(node => !content.includes(node) && $(node).is("[role=alert]") && normal($(node).text()))) return false;
+  const known = new Set([timetable, evidence, ...reviewedLines]);
+  // Accept only whole schedule lines. Parsing out just the times would hide
+  // a trailing limitation, such as a restriction after the last clock range.
+  const ranges = /^(?:(?:måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag)\s+)?(?:\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})(?:\s*[,]?\s*\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})*\s*[,]?$/iu;
+  const closed = /^\d{1,2}(?:\s+\p{L}+)?\s*[-–]\s*\d{1,2}\s+\p{L}+\s*:\s*Bassängen är stängd\.?$/iu;
+  return content.flatMap(node => lines($, $(node)).map(normal)).every(line =>
+    !line || known.has(line) || weekdays.includes(line.toLowerCase()) || ranges.test(line) || closed.test(line));
 }
 
 function parseBackeforsPublicBooking($, _venue, source, today) {
   const title = heading($, "^bokningsbara tider$");
   const table = title.parent().find("table").first();
   const publicProof = explicitPublicBookingInSection($, "Boka som privatperson (ej förening)", "Bokningsbara tider",
-    "Privatpersoner kan boka badtid under vissa bemannade tider. Då badar du tillsammans med andra.");
+    "Privatpersoner kan boka badtid under vissa bemannade tider. Då badar du tillsammans med andra.", [
+      "En badvärd finns på plats.", "Du måste boka din plats i förväg. Vi har ingen drop-in.",
+      "Barn ska bada tillsammans med och under uppsikt av en vuxen.", "Du kan endast boka en timmes badtid/tillfälle.",
+      "Veckodag", "Badtid", "Avvikande öppetider:", "Avvikande öppettider:",
+    ]);
   const week = emptyWeek();
-  for (const row of table.find("tr").toArray()) {
+  for (const row of table.find("tr").filter((_, node) => !$(node).closest(bookingHidden).length).toArray()) {
     const cells = $(row).children("th,td");
     const day = weekdays.indexOf(normal(cells.first().text()).toLowerCase());
     if (day < 0) continue;
@@ -1794,7 +1810,12 @@ function parseAbybadetMolndal($, _venue, source) {
 
 function parseStreteredsbadet($, _venue, source) {
   const publicProof = explicitPublicBookingInSection($, "Allmänhetens bad", "Tider för allmänhetens bad",
-    "Vill du boka dig på allmänhetens bad eller våra rehabtider, mejla: streteredsbadet@molndal.se");
+    "Vill du boka dig på allmänhetens bad eller våra rehabtider, mejla: streteredsbadet@molndal.se", [
+      "Streteredsbadet har öppet för allmänheten vissa tider.", "För avvikande öppettider under helger se Streteredsbadet på Facebook.",
+      "Första gången du bokar dig på allmänhetens bad behöver du i mejlet ange:", "tid för bokning",
+      "för- och efternamn på samtliga personer som ska bokas", "telefonnummer",
+      "6 första siffrorna i personnummer på de som ska bokas.", "Detta för att vi ska kunna registrera er som kunder.",
+    ]);
   const groups = [
     ["^Tider för allmänhetens bad$", "Allmänhetens bad", "Förbokning krävs", publicProof],
     ["^Tider för rehabbad$", "Rehabbad", "Rehabbad — behov av rehabilitering eller anpassat bad"],
