@@ -19968,28 +19968,43 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Varmtvandsbassin",
+              "kind": "leisure"
+            },
+            {
+              "name": "Børnebassin",
+              "kind": "leisure"
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": null
             },
             "hotTub": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.landal.dk/park/ronbjerg",
+                "checkedAt": "2026-12-11T04:04:00.000Z"
+              }
             },
             "gym": {
               "available": null
             },
             "classes": {
               "available": null
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.landal.dk/park/ronbjerg/pa-og-omkring-ferieparken",
+                "checkedAt": "2026-12-11T04:04:00.000Z"
+              }
             }
           },
           "schedules": [],
-          "booking": [
-            {
-              "title": "Book billetter",
-              "url": "https://www.landal.dk/park/ronbjerg/dagsgaester"
-            }
-          ],
+          "booking": [],
           "sources": {
             "hours": {
               "url": "https://www.landal.dk/park/ronbjerg/dagsgaester",
@@ -19998,16 +20013,44 @@
             "facts": {
               "url": "https://www.landal.dk/park/ronbjerg/dagsgaester",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "visit": {
+              "url": "https://www.landal.dk/park/ronbjerg/dagsgaester",
+              "checkedAt": "2026-12-11T04:04:00.000Z"
+            },
+            "booking": {
+              "url": "https://www.landal.dk/park/ronbjerg/dagsgaester",
+              "checkedAt": "2026-12-11T04:04:00.000Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.landal.dk/park/ronbjerg/dagsgaester/boernefoedselsdag",
+              "checkedAt": "2026-12-11T04:04:00.000Z"
             }
           },
           "visit": {
             "notes": [
-              "Dagsbesøg er muligt. Tjek ledige billetter og adgang før afgang."
+              "Dagsbilletter sælges i receptionen. Tjek Landal-appen for dagsgæsters badetider og adgang; ved høj belægning kan badelandet være lukket for dagsgæster.",
+              "Dagsbillet til badelandet: 75 DKK mandag til torsdag uden helligdage eller skoleferier; 110 DKK fredag, i weekender, på helligdage og i skoleferier. Depositum: 40 DKK pr. armbånd. Børn til og med 2 år har gratis adgang.",
+              "Badelandet har vandrutsjebane, varmtvandsbassin, børnebassin og spabad.",
+              "Parken har også et særskilt udendørs område med vildmarksbad, koldt kar og sauna. Adgang med dagsbillet til badelandet er ikke bekræftet.",
+              "Børn, der ikke er helt renlige, skal bruge både badeble og tætsiddende, godkendte blebadebukser."
             ],
             "links": [
               {
-                "title": "Se åbningstider og adgang",
+                "title": "Dagsbilletter, reception og adgang",
                 "url": "https://www.landal.dk/park/ronbjerg/dagsgaester"
+              },
+              {
+                "title": "Badelandets faciliteter",
+                "url": "https://www.landal.dk/park/ronbjerg/pa-og-omkring-ferieparken"
+              },
+              {
+                "title": "Bassiner og vandrutsjebane",
+                "url": "https://www.landal.dk/park/ronbjerg/dagsgaester/boernefoedselsdag"
+              },
+              {
+                "title": "Landals billeder fra badelandet",
+                "url": "https://news.landal.com/landal-ronbjerg-lancerer-vr-dykning-under-overfladen"
               }
             ]
           },
@@ -20041,28 +20084,44 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Bølgebassin",
+              "kind": "leisure"
+            },
+            {
+              "name": "Børnebassin",
+              "kind": "leisure"
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": null
             },
             "hotTub": {
-              "available": null
+              "available": true,
+              "count": 3,
+              "source": {
+                "url": "https://www.landal.dk/park/seawest/pa-og-omkring-ferieparken",
+                "checkedAt": "2026-12-11T04:04:00.000Z"
+              }
             },
             "gym": {
               "available": null
             },
             "classes": {
               "available": null
+            },
+            "relaxArea": {
+              "available": true,
+              "source": {
+                "url": "https://www.landal.dk/park/seawest/pa-og-omkring-ferieparken",
+                "checkedAt": "2026-12-11T04:04:00.000Z"
+              }
             }
           },
           "schedules": [],
-          "booking": [
-            {
-              "title": "Book billetter",
-              "url": "https://www.landal.dk/park/seawest/dagsgaester"
-            }
-          ],
+          "booking": [],
           "sources": {
             "hours": {
               "url": "https://www.landal.dk/park/seawest/dagsgaester",
@@ -20071,16 +20130,44 @@
             "facts": {
               "url": "https://www.landal.dk/park/seawest/dagsgaester",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "visit": {
+              "url": "https://www.landal.dk/park/seawest/dagsgaester",
+              "checkedAt": "2026-12-11T04:04:00.000Z"
+            },
+            "booking": {
+              "url": "https://www.landal.dk/park/seawest/dagsgaester",
+              "checkedAt": "2026-12-11T04:04:00.000Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.landal.dk/park/seawest/pa-og-omkring-ferieparken",
+              "checkedAt": "2026-12-11T04:04:00.000Z"
             }
           },
           "visit": {
             "notes": [
-              "Dagsbesøg er muligt. Tjek ledige billetter og adgang før afgang."
+              "Dagsbilletter sælges i receptionen. Tjek Landal-appen for dagsgæsters badetider og adgang; ved høj belægning kan badelandet være lukket for dagsgæster.",
+              "Dagsbillet til badelandet: 130 DKK pr. person. Børn på 0–2 år har gratis adgang sammen med en betalende voksen. Landal angiver 40 DKK i depositum; spørg receptionen, om det beregnes pr. gæst eller pr. armbånd.",
+              "Landal angiver begrænsninger for dagsgæster i højsæson, på helligdage og i skoleferier. Oplysningerne om søndage er modstridende; tjek Landal-appen.",
+              "Badelandet har bølgebassin, børnebassin med rutsjebaner, to store vandrutsjebaner, tre spabade, modstrømskanal og afslapningsområde.",
+              "Landals danske regler kræver badeble og tætsiddende neopren-blebadebukser til og med 4 år og for børn, der ikke er helt renlige. Spørg receptionen for børn på 5 år, da den engelske formulering er uklar."
             ],
             "links": [
               {
-                "title": "Se åbningstider og adgang",
+                "title": "Dagsbilletter, reception og adgang",
                 "url": "https://www.landal.dk/park/seawest/dagsgaester"
+              },
+              {
+                "title": "Badelandets faciliteter",
+                "url": "https://www.landal.dk/park/seawest/pa-og-omkring-ferieparken"
+              },
+              {
+                "title": "Praktiske oplysninger og regler om badetøj",
+                "url": "https://www.landal.dk/park/seawest/praktiske-informationer"
+              },
+              {
+                "title": "Landals billeder fra badelandet",
+                "url": "https://news.landal.com/landal-seawest-lancerer-vr-dykning-under-overfladenress-release-title-clear-and-compelling-af2llk"
               }
             ]
           },
@@ -20113,13 +20200,27 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Svømmebassin",
+              "length": 25,
+              "kind": "leisure"
+            },
+            {
+              "name": "Soppebassin",
+              "kind": "leisure"
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": null
             },
             "hotTub": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.landal.dk/park/sohojlandet/pa-og-omkring-ferieparken",
+                "checkedAt": "2026-12-11T04:04:00.000Z"
+              }
             },
             "gym": {
               "available": null
@@ -20129,12 +20230,7 @@
             }
           },
           "schedules": [],
-          "booking": [
-            {
-              "title": "Book billetter",
-              "url": "https://www.landal.dk/park/sohojlandet/dagsgaester"
-            }
-          ],
+          "booking": [],
           "sources": {
             "hours": {
               "url": "https://www.landal.dk/park/sohojlandet/dagsgaester",
@@ -20143,16 +20239,39 @@
             "facts": {
               "url": "https://www.landal.dk/park/sohojlandet/dagsgaester",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "visit": {
+              "url": "https://www.landal.dk/park/sohojlandet/dagsgaester",
+              "checkedAt": "2026-12-11T04:04:00.000Z"
+            },
+            "booking": {
+              "url": "https://www.landal.dk/park/sohojlandet/dagsgaester",
+              "checkedAt": "2026-12-11T04:04:00.000Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.landal.dk/park/sohojlandet/pa-og-omkring-ferieparken",
+              "checkedAt": "2026-12-11T04:04:00.000Z"
             }
           },
           "visit": {
             "notes": [
-              "Dagsbesøg er muligt. Tjek ledige billetter og adgang før afgang."
+              "Dagsbilletter sælges i receptionen. Tjek Landal-appen for dagsgæsters badetider og adgang; ved høj belægning kan badelandet være lukket for dagsgæster.",
+              "Dagsbillet til badelandet: 75 DKK pr. person. Børn til og med 2 år har gratis adgang.",
+              "Badelandet har et 25 m bassin (1,9 m dybt), en 56 m vandrutsjebane, et soppebassin og et boblebad.",
+              "Børn, der ikke er helt renlige, skal bruge både badeble og tætsiddende, godkendte blebadebukser."
             ],
             "links": [
               {
-                "title": "Se åbningstider og adgang",
+                "title": "Dagsbilletter, reception og adgang",
                 "url": "https://www.landal.dk/park/sohojlandet/dagsgaester"
+              },
+              {
+                "title": "Badelandets faciliteter",
+                "url": "https://www.landal.dk/park/sohojlandet/pa-og-omkring-ferieparken"
+              },
+              {
+                "title": "Landals billeder fra badelandet",
+                "url": "https://news.landal.com/landal-sohojlandet-lancerer-vr-dykning-under-overfladen"
               }
             ]
           },
