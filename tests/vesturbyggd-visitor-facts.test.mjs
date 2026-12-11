@@ -16,7 +16,7 @@ const baseline = () => {
   old.hours = [];
   old.sources.hours.checkedAt = "";
   delete old.sources.visit;
-  old.visit.notes.unshift("Keep existing note");
+  old.visit.notes.unshift("Keep existing note", "Kort gilda einnig í Bröttuhlíð á Patreksfirði.");
   return snapshot;
 };
 
@@ -36,6 +36,8 @@ test("Bylta publishes facility-entry hours only and Laugarneslaug remains season
   ]);
   assert.match(updated.hours[0].notes.join(" "), /engin sundlaug/u);
   assert.ok(updated.visit.notes.includes("Keep existing note"));
+  assert.ok(!updated.visit.notes.includes("Kort gilda einnig í Bröttuhlíð á Patreksfirði."));
+  assert.ok(updated.visit.notes.includes("Kort í þreksal gilda einnig í Bröttuhlíð á Patreksfirði samkvæmt sveitarfélaginu. Það staðfestir ekki að aðgangur í pott og gufu gildi á báðum stöðum."));
   assert.ok(updated.visit.links.some(l => l.url.endsWith("/bylta/verdskra/")));
   const Filters = { ...initialFilters(), plan: { date: "2026-12-11", minute: 720, duration: 30 } };
   assert.deepEqual(findFacilities([facility, select(candidate, birkimelId)], Filters, "name", undefined, now, true), []);

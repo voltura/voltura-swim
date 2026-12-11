@@ -139,6 +139,9 @@ function applyReviewedSections(candidate, seed, checkedAt) {
       for (const link of section.visit?.links ?? []) if (!links.has(link.url)) links.set(link.url, link);
       if (reykjafjardarlaug && reviewed.sources.visit.url === arnar && links.has(arnar)) links.delete(mixedDirectory);
       const reviewedNotes = reviewed.visit.notes ?? [];
+      const byltaGymPassReviewed = candidate.market === "is" && facility.id === "is-bylta" && section.id === facility.id
+        && reviewed.sources.visit.url === "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/"
+        && reviewedNotes.includes("Kort í þreksal gilda einnig í Bröttuhlíð á Patreksfirði samkvæmt sveitarfélaginu. Það staðfestir ekki að aðgangur í pott og gufu gildi á báðum stöðum.");
       const replacesNautholsvikPrice = candidate.market === "is" && section.id === "is-nautholsvik" &&
         reviewed.sources.visit.url === "https://reykjavik.is/en/geothermal-beach/fees" &&
         reviewedNotes.some(note => note.startsWith("Adult single admission to the managed bathing facilities is 2,100 ISK"));
@@ -150,6 +153,7 @@ function applyReviewedSections(candidate, seed, checkedAt) {
         && reviewed.sources.visit.url === "https://www.centerhotels.com/is/hotel-thingholt-reykjavik-thingholt-spa"
         && reviewedNotes.some(note => note.startsWith("Stakur aðgangur kostar 4.500 kr. samkvæmt síðu Þingholts spa."));
       const priorNotes = (section.visit?.notes ?? []).filter(note =>
+        !(byltaGymPassReviewed && note === "Kort gilda einnig í Bröttuhlíð á Patreksfirði.") &&
         !(replacesNautholsvikPrice && note.startsWith("Public day access: adults 1,500 kr, children ")) &&
         !(midgardurAgeReviewed && (note === "Bóka þarf aðgang að minnsta kosti sólarhring fyrir heimsókn. Sérstakur fjölskyldutími er í boði." ||
           note === "Family hours 06:00–11:00 ages 6–12 with an adult, from 11:30 ages 14+ with an adult — the overview page says 'adults', flagging an inconsistency.")) &&
