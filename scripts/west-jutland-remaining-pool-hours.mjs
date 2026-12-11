@@ -242,9 +242,11 @@ function validateDestination(id,facility,section) {
   const [name,municipality,code,address,location,website,basins]=destinations[id];
   if (facility?.id!==id || facility.name!==name || facility.operator!=="" ||
       facility.municipality!==municipality || facility.municipalityCode!==code ||
-      facility.sections?.length!==1 || facility.sections[0]!==section ||
+      facility.sections?.length!==1 || facility.sections[0]!==section || facility.upcoming || facility.hotel ||
       section?.id!==id || section.name!==name || section.address!==address ||
-      section.website!==website || section.environment!=="indoor" ||
+      section.website!==website || section.environment!=="indoor" || section.reservationOnly || section.memberSwimming ||
+      section.statusRequired || section.outdoorStatusRequired ||
+      section.pools?.some(pool=>pool.restricted || pool.swimLength!==undefined || (pool.quantity??1)!==1) ||
       !isDeepStrictEqual(section.location,location) || !isDeepStrictEqual(structure(section.pools),basins)) {
     throw new Error(id+": catalogue destination identity changed; retaining last-good");
   }
@@ -265,12 +267,13 @@ function sameUnordered(a,b) {
 }
 const guardedAdapter = (id,url,project,assets,detailsUrl) => ({
   id,url,
-  async extra({fetchImpl=globalThis.fetch,html,facility,section}) {
+  async extra({fetchImpl=globalThis.fetch,html,facility,section,source}) {
     validateDestination(id,facility,section);
     const prior=section.sources?.hours;
     const initial=!section.hours?.length && !section.exceptions?.length &&
       prior?.checkedAt==="" && prior.url===destinations[id][5];
-    if (!initial && (prior?.url!==url || !Number.isFinite(Date.parse(prior.checkedAt)) || !section.hours?.length)) {
+    if (!initial && (prior?.url!==url || !Number.isFinite(Date.parse(prior.checkedAt)) || (source && Date.parse(prior.checkedAt)>Date.parse(source.checkedAt)) ||
+        !section.hours?.length)) {
       throw new Error(id+": independent previous hours or exceptions; retaining last-good");
     }
     const proof=assets ? await checkAssets(url,assets,fetchImpl,html,detailsUrl) : undefined;

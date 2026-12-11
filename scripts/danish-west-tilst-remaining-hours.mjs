@@ -114,6 +114,8 @@ function guardDestination(key,{facility,section,source}) {
   const selected=sites[key];
   if(facility?.id!==supported[key]||section?.id!==supported[key]||facility.sections?.length!==1||
     facility.name!==selected.name||section.name!==selected.name||facility.operator!==selected.operator||
+    facility.upcoming||facility.hotel||section.environment!=="indoor"||section.reservationOnly||section.memberSwimming||
+    section.statusRequired||section.outdoorStatusRequired||
     facility.municipality!==selected.municipality||section.address!==selected.address||section.website!==selected.website||
     section.location?.length!==2||section.location.some((value,i)=>value!==selected.point[i])||
     !same(section.pools,knownPools[key])) throw reason("catalogue venue or basin identity changed");

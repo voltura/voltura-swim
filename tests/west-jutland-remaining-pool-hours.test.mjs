@@ -56,7 +56,8 @@ test("West Jutland real charts/current calendar: known water windows, unknown ga
     const original=immutable.facilities.find(facility=>facility.id===pool.id);
     assert.ok(original,pool.id);
     assert.doesNotThrow(()=>assertPageVenueIdentity(html,original,pool.url));
-    const collect = (facility=original,fetchImpl) => pool.extra({html,facility,section:facility.sections[0],fetchImpl});
+    const collect = (facility=original,fetchImpl,stampSource=source(pool)) =>
+      pool.extra({html,facility,section:facility.sections[0],fetchImpl,source:stampSource});
     const witness=await collect();
     const out=pool.parse(html,source(pool),pool.id,witness);
     const nextSource=source(pool,"2026-12-11T14:00:00.000Z");
@@ -73,11 +74,19 @@ test("West Jutland real charts/current calendar: known water windows, unknown ga
       facility=>{facility.sections[0].location[0]+=0.1;},
       facility=>{facility.sections[0].website="https://example.test/";},
       facility=>{facility.sections[0].pools[0].length=50;},
+      facility=>{facility.sections[0].pools[0].swimLength=12;},
+      facility=>{facility.sections[0].pools[0].restricted=true;},
+      facility=>{facility.sections[0].reservationOnly=true;},
+      facility=>{facility.sections[0].memberSwimming=true;},
+      facility=>{facility.sections[0].statusRequired=true;},
+      facility=>{facility.hotel=true;},
     ]) {
       const wrong=structuredClone(original);
       mutate(wrong);
       await assert.rejects(collect(wrong,()=>{throw new Error("unexpected request");}),/destination identity changed/u);
     }
+    await assert.rejects(collect(prior,()=>{throw new Error("unexpected request");},source(pool,"2026-12-11T12:00:00.000Z")),
+      /independent previous hours/u);
     const remap=structuredClone(original);
     remap.sections[0].address="Another Road 15, 1234 Denmark";
     remap.sections[0].hours=out.hours;
