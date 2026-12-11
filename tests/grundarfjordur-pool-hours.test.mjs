@@ -56,6 +56,8 @@ test("live path retains existing holiday decisions and last-good on scope confli
   for (const fetchImpl of [fetchPages(null), fetchPages(english.replace("15:00 - 21:00", "16:00 - 21:00")),
     fetchPages(english, withNotice(native, "<h3>16. desember</h3><p>Sundlaugin er lokuð allan daginn.</p>")),
     fetchPages(withNotice(english, "<p>On December 16 the swimming pool will be closed all day.</p>")),
+    fetchPages(english, withNotice(native, "<h3>28. desember</h3><p>Lokað allan daginn.</p>")),
+    fetchPages(withNotice(english, "<h3>December 28</h3><p>Closed all day.</p>")),
     async url=>url===nativeUrl?new Response("Missing",{status:404}):new Response(english)]) {
     const failed = select(await refresh(fetchImpl));
     assert.deepEqual(failed.hours,old.hours);
@@ -67,7 +69,8 @@ test("live path retains existing holiday decisions and last-good on scope confli
 test("Grundarfjörður ignores unrelated or hidden locally injected closures", () => {
   const unrelated = withNotice(native, "<h3>16. desember</h3><p>Íþróttahúsið er lokað allan daginn.</p>");
   const related = withNotice(english, '<div class="related-content"><p>The other swimming pool is closed on December 16.</p></div>');
-  const hidden = withNotice(related, '<div hidden><p>The swimming pool is closed on December 16.</p></div>');
+  const sportsHall = withNotice(related, "<h3>Sports hall: December 28</h3><p>Closed all day.</p>");
+  const hidden = withNotice(sportsHall, '<div hidden><p>The swimming pool is closed on December 16.</p></div>');
   assert.doesNotThrow(() => parseGrundarfjordur(unrelated,source,"grundarfjordur",hidden));
   const splitHeading = withNotice(english, "<h3>Swimming pool: 16 December</h3><p>Closed all day.</p>");
   assert.throws(() => parseGrundarfjordur(native,source,"grundarfjordur",splitHeading), /dated pool closure/);

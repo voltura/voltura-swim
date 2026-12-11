@@ -6,24 +6,37 @@ export const grundarfjordurEnglishUrl = "https://www.grundarfjordur.is/is/eng/sp
 const slug = "grundarfjordur";
 
 // Only scan visible pool-page content, not regular table cells or unrelated linked cards.
-function assertNoPoolNotice($, lang) {
+function assertNoPoolNotice($, lang, labels) {
   const box = $(".entryContent").first().clone();
-  box.find("table, script, style, noscript, template, [hidden], [aria-hidden='true'], nav, [role='navigation'], [role='complementary'], .related, .relatedContent, .related-content, .related-links").remove();
+  box.find("script, style, noscript, template, [hidden], [aria-hidden='true'], nav, [role='navigation'], [role='complementary'], .related, .relatedContent, .related-content, .related-links").remove();
   box.find("[style]").filter((_i, node) => /(?:display\s*:\s*none|visibility\s*:\s*hidden)/iu.test($(node).attr("style"))).remove();
   const pool = lang === "is" ? /\b(?:sundlaug\p{L}*|almenningssund|sundtímar?)\b/iu :
     /\b(?:swimming pool|public swimming|pool access|pool is|pool will|pool closed)\b/iu;
   const change = lang === "is" ? /(?:lok(?:uð|að|un)|opnar síðar|lokar fyrr|breytt\p{L}* opnun|fellur niður|ekkert almenningssund)/iu :
     /\b(?:closed|closure|cancell?ed|closes? early|opens? late|no public swimming|modified opening|changed opening)\b/iu;
   const dated = /(?:\b20\d{2}-\d{2}-\d{2}\b|\b\d{1,2}\.\s*(?:desember|janúar|febrúar)\b|\b(?:december|january|february)\s+\d{1,2}\b|\b\d{1,2}\s+(?:december|january|february)\b)/iu;
+  const dateOnly = new RegExp("^" + dated.source + "(?:\\s*,?\\s+20\\d{2})?[.:]?$", "iu");
+  const isSwimTable = node => {
+    if (!node.is("table")) return false;
+    const columns = node.find("tr").first().children("th,td").toArray().map(cell => normalized($(cell).text()));
+    return columns.length === 3 && columns[0] === "" && columns[1] === labels[0] && columns[2] === labels[1];
+  };
   const exactChange = value => value.split(/[.!?;]\s+/u).some(clause => pool.test(clause) && change.test(clause));
   const blocks = box.find("h2, h3, h4, h5, p, li, [role='alert'], .notice, .alert, .announcement");
   for (const node of blocks.toArray()) {
-    const current = normalized($(node).text());
+    const block = $(node);
+    if (block.closest("table").length) continue;
+    const current = normalized(block.text());
     if (!current || current.length > 420) continue;
     if (exactChange(current)) throw new Error("Grundarfjörður pool closure or schedule notice needs review");
     if (!change.test(current) || !/^(?:lokað|lokuð|closed|closure|opnar síðar|lokar fyrr)/iu.test(current)) continue;
-    const previous = normalized($(node).prev().text());
-    if (previous.length <= 180 && dated.test(previous) && pool.test(previous)) {
+    const previous = block.prev();
+    const heading = normalized(previous.text());
+    // An immediately adjacent season table provides pool scope for a date-only heading,
+    // but does not turn a named sports-hall notice into a swimming-pool closure.
+    const terseNearSwimTable = previous.is("h2, h3, h4, h5") && dateOnly.test(heading) &&
+      (isSwimTable(block.next()) || isSwimTable(previous.prev()));
+    if ((heading.length <= 180 && dated.test(heading) && pool.test(heading)) || terseNearSwimTable) {
       throw new Error("Grundarfjörður dated pool closure or schedule notice needs review");
     }
   }
@@ -37,7 +50,7 @@ function scopedTable(html, lang) {
   const labels = lang === "is" ? ["Sumaropnun", "Vetraropnun", "Mánudaga til föstudaga:", "Laugardaga:", "Sunnudaga:"] :
     ["Summer opening", "Winter opening", "Monday to Friday", "Saturday", "Sunday"];
   if (heads.length !== 1 || heads[0] !== title) throw new Error("Grundarfjörður source does not identify the pool");
-  assertNoPoolNotice($, lang);
+  assertNoPoolNotice($, lang, labels);
   const narrative = normalized($(".entryContent").first().text());
   if (lang === "is") {
     if (/sundlaugin og vaðlaugin eru aðeins opnar yfir sumartímann/iu.test(narrative)) {
