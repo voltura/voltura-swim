@@ -134,6 +134,20 @@ function preserveVerifiedClosures(existing, incoming = [], groups = []) {
     .flatMap(aroundClosures);
   return [...preserveProtectedExceptions(priorUnknown,incoming.flatMap(aroundClosures)),...closures];
 }
+// A named old closure only governs the same programme after a refresh.
+// Do not publish a renamed or removed scope without an explicit reviewed
+// mapping; a renamed row otherwise makes a verified closure invisible.
+function retainsNamedDanishClosures(section, groups) {
+  return section.exceptions.filter(closure => closure.label && closure.intervals?.length === 0 && !closure.unconfirmed)
+    .every(closure => {
+      const intersects = group => (!group.validFrom || group.validFrom <= closure.to) &&
+        (!group.validTo || group.validTo >= closure.from);
+      const oldKinds = closure.kind ? [closure.kind] : [...new Set(section.hours.filter(group =>
+        group.label === closure.label && intersects(group)).map(group => group.kind))];
+      const sameName = groups.filter(group => group.label === closure.label && intersects(group));
+      return sameName.length > 0 && oldKinds.every(kind => sameName.some(group => group.kind === kind));
+    });
+}
 const offerKey = entry => JSON.stringify([entry.url,entry.title,entry.scope]);
 function applyReviewedDanishAdmission(section, reviewed, checkedAt) {
   const previous = section.admission ?? [];
@@ -237,7 +251,9 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
     }
     const grundarfjordur = candidate.market === "is" && facility.id === "is-sundlaug-grundarfjardar" && section.id === facility.id;
     if (!grundarfjordur && reviewed?.hours?.length && validReview(reviewed.sources?.hours, section.sources?.hours)) {
-      if (candidate.market === "is" && facility.id === "is-bylta" && section.id === facility.id) {
+      if (isDanish42(candidate.market, facility, section) && !retainsNamedDanishClosures(section, reviewed.hours)) {
+        report(facility.id + ": named verified closure would lose its programme; keeping last-good hours");
+      } else if (candidate.market === "is" && facility.id === "is-bylta" && section.id === facility.id) {
         // A facilities opening table supplies entry hours, not swimming, holidays or visitor facts.
         if (reviewed.hours.every(group => group.kind === "entry") && section.hours.every(group => group.kind === "entry")) {
           section.hours = reviewed.hours;
@@ -893,6 +909,9 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
             "refusing to apply hours/facts/prices, keeping last-good");
         }
         if (!parsed.hours.length && !parsed.exceptions?.length) throw new Error("No usable timetable or dated exceptions");
+        if (danish42 && parsed.hours.length && !retainsNamedDanishClosures(section, parsed.hours)) {
+          throw new Error("Named verified closure would lose its programme; keeping last-good hours");
+        }
         // A verified closure already on the section is never replaced
         // by a refresh for the cohort.
         if (parsed.closure && !(danish42 && section.closure)) section.closure = parsed.closure;
