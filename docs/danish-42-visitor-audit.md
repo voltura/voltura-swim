@@ -5,11 +5,21 @@ Baseline: public DK immutable 20261211T081725436Z; checked-in seed public/pilots
 ## Totals
 
 - Reviewed: 42/42
-- Verified current schedules seeded: 32/42 (26 also wired for fail-closed source refresh in scripts/danish-42-pool-hours.mjs; 6 seeded from index-verified official text, not wired)
-- Verified visitor field values added: 235 amenity values, 143 pools across 42 venues, 34 adult single-entry prices
-- Galleries expanded: 6 venues, 17 new distinct photos (hotlinked, provenance in seed; reuse evidence recorded per photo in research batches, no prohibition found for added photos)
+- Verified current schedules seeded: 30/42 after revision (24 wired for fail-closed anchored-phrase refresh in scripts/danish-42-pool-hours.mjs, all 24 verified live 2026-12-11; 6 seed-only: Aqua Forum, Bramming, Egelund, Hinnerup, Them, Snedsted; Taastrup + Floeng held out - official site HTTP 403, hours unverified and not seeded)
+- Verified visitor field values added: 235 amenity values, 143 pools across 42 venues, 31 adult single-entry prices with asserted amounts (Taastrup/Floeng held out with hours; Braedstrup adult price unverified label-stripped, held out)
+- Galleries expanded: 6 venues, 14 new distinct photos kept after revision (Arrild duplicate removed; shared Helle/Arrild stilleaften promo images held out - neither venue established; hotlinked, provenance in seed + data/reviewed-photos.json publish path)
 - Explicit scoped closures/restrictions: 2 club-only venues (Agerskov, Kjellerup) with no public walk-up timetable; restricted sessions kept restricted in timetables
-- Unresolved schedules: 10 (Vildbjerg image/PDF timetable, Brande timetable not in official text, Lemvig JS frame, Vorbasse empty official page + conflicting leads, Ribe image-only posters, Sportspark stale 2025 schedule + JS widget, Noerre Nebel partial week, Tilst conflicting official pages, Agerskov/Kjellerup club-only)
+- Unresolved schedules: 12 (Taastrup + Floeng held out HTTP 403, plus Vildbjerg image/PDF timetable, Brande timetable not in official text, Lemvig JS frame, Vorbasse empty official page + conflicting leads, Ribe image-only posters, Sportspark stale 2025 schedule + JS widget, Noerre Nebel partial week, Tilst conflicting official pages, Agerskov/Kjellerup club-only)
+
+## Revision (Isaac review of feec854, 2026-12-11)
+
+- Rebased onto main 12f81ae; registry 61 + 24 = 85 Danish adapters; Aaland/Brudhaell assertions preserved.
+- Seed + adapters: dated Christmas/holiday exceptions structured per venue (closed intervals [] or unconfirmed where operator silent - unknown stays unknown, e.g. Sportium 25 Dec unconfirmed, not asserted open or closed); audience splits corrected (Ikast/Struer 16+, Bjerringbro +15, Skals senior 60+, Oelgod adults-only tail, Sportium wellness-only rows removed from swim hours and stillesvoemning un-restricted, Arrild/Skaerbaek/Braedstrup stilleaften audience labels, Roedding Tue alle er velkomne).
+- Adapters now require weekday/programme-anchored phrases from the live official page; bare range-presence throws. Adapter returns reviewed exceptions; collector preserves protected (closed/unconfirmed) existing exceptions against seed merge and adapter success - a closure notice can never be erased into an open Planner result. Failed verification keeps last-good hours + original timestamp.
+- Aqua Forum: general group facilityOnly, 50m group poolLength 50 with Tue/Wed/Fri blank = null (unknown), velvaere poolName, ticket-sales tail (sales end 40 min before close, water-out 20 min), Christmas exceptions per programme.
+- Facts: Billund/Grindsted/Skaerbaek/SportsCenter Danmark springboards (vipper), not diving towers. SportsCenter Danmark prices 70 weekday / 90 weekend (14+, svoemmehal+spa), DKK 40 refundable wristband deposit in terms separate from admission, holiday rate unknown. Billund price scope labelled swim/wellness/combined.
+- Publish path proven by collector replay: admission carried when strictly newer + not future-dated (prepare-nordic-catalogue applyReviewedSections); gallery photos moved to data/reviewed-photos.json (applyReviewedPhotos). Address corrections are seed-only until reseed (no address carry in collector merge) - evidence-only in that sense. Contact likewise seed-only.
+- Held out / evidence-only: Taastrup + Floeng hours/prices (403), Snedsted adapter (collector fetch fails, seed verified live), Braedstrup adult price amount, stilleaften promo photos, Skaerbaek hours after 2027-01-03, Roedding/Lystrup/Bjerringbro/Vinderup Christmas (unconfirmed), Them kuraften overlap + price source, Egelund child-free age conflict.
 
 ## Venue-field matrix
 

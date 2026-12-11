@@ -109,11 +109,21 @@ import { frederikssundPools } from "./frederikssund-pool-hours.mjs";
 
 import { kildeskovHolidayPool } from "./kildeskovshallen-holiday-hours.mjs";
 import { oelstykkePool } from "./oelstykke-pool-hours.mjs";
-
-import { vadumPool } from "./vadum-pool-hours.mjs";
 import { danish42Pools } from "./danish-42-pool-hours.mjs";
 
+import { vadumPool } from "./vadum-pool-hours.mjs";
+import { boerkopPool } from "./boerkop-pool-hours.mjs";
+import { gladsaxeIndoorPools } from "./gladsaxe-indoor-hours.mjs";
+import { glostrupPool } from "./glostrup-pool-hours.mjs";
+import { odsherredPools } from "./odsherred-pool-hours.mjs";
+import { funenPoolHours } from "./funen-pool-hours.mjs";
+
 export const danishPools = [
+  ...odsherredPools,
+  ...funenPoolHours,
+  boerkopPool,
+  ...gladsaxeIndoorPools,
+  glostrupPool,
   vadumPool,
   ...danish42Pools,
   kildeskovHolidayPool,

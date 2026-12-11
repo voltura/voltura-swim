@@ -4,8 +4,13 @@ import { readFile } from "node:fs/promises";
 import { danish42Pools } from "../scripts/danish-42-pool-hours.mjs";
 import { danishPools } from "../scripts/danish-pool-hours-registry.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
+import { registerHooks } from "node:module";
+registerHooks({ resolve(specifier, context, next) {
+  return next(context.parentURL?.includes("/src/") && /^[.]\/[a-z-]+$/u.test(specifier) ? specifier + ".ts" : specifier, context);
+} });
+const { findFacilities, initialFilters } = await import("../src/directory.ts");
 
-const checkedAt = "2026-12-11T10:00:00.000Z";
+const checkedAt = "2026-12-11T13:00:00.000Z";
 const source = url => ({ url, checkedAt });
 const clock = m => `${String(Math.floor(m / 60)).padStart(2, "0")}.${String(m % 60).padStart(2, "0")}`;
 async function seed() {
@@ -25,8 +30,8 @@ const cohort = [
   "dk-arrild-svoemmehal", "dk-skaerbaekcentret-svoemmehal", "dk-toender-svoemmehal",
 ];
 
-test("danish 42: 26 venues wired for fail-closed refresh, none duplicated in registry", () => {
-  assert.equal(danish42Pools.length, 26);
+test("danish 42: 24 venues wired for fail-closed refresh, none duplicated in registry", () => {
+  assert.equal(danish42Pools.length, 24);
   for (const entry of danish42Pools) {
     assert.ok(cohort.includes(entry.id), entry.id);
     assert.equal(danishPools.filter(p => p.id === entry.id).length, 1, entry.id);
@@ -35,12 +40,14 @@ test("danish 42: 26 venues wired for fail-closed refresh, none duplicated in reg
   for (const id of ["dk-agerskov-ungdomsskoles-svoemmehal", "dk-kjellerup-svoemmehal",
     "dk-ribe-fritidscenter", "dk-sportspark-blaavandshuk", "dk-tilst-skole-svoemmehal",
     "dk-vildbjerg-sports-og-kulturcenter", "dk-brande-svoemmecenter",
-    "dk-lemvig-idraets-kulturcenter", "dk-vorbasse-svoemmehal", "dk-noerre-nebel-svoemmehal"]) {
+    "dk-lemvig-idraets-kulturcenter", "dk-vorbasse-svoemmehal", "dk-noerre-nebel-svoemmehal",
+    // Held out in revision: unverified (403) or collector fetch fails.
+    "dk-taastrup-svoemmehal", "dk-floeng-svoemmehal", "dk-snedsted-hallen"]) {
     assert.ok(!danish42Pools.some(p => p.id === id), id);
   }
 });
 
-test("danish 42: parser returns reviewed hours only while every range stays on the page", async () => {
+test("danish 42: range-presence alone no longer proves hours (anchored phrases required)", async () => {
   const snapshot = await seed();
   for (const entry of danish42Pools) {
     const section = snapshot.facilities.find(f => f.id === entry.id).sections[0];
@@ -50,13 +57,9 @@ test("danish 42: parser returns reviewed hours only while every range stays on t
     }
     const name = snapshot.facilities.find(f => f.id === entry.id).name;
     const page = `<html><body><h1>${name}</h1><p>${[...ranges].join(" ")}</p></body></html>`;
-    const parsed = entry.parse(page, source(entry.url), entry.id);
-    assert.ok(parsed.hours.length >= 1, entry.id);
-    assert.equal(parsed.hours[0].source.checkedAt, checkedAt);
-    // A changed page (one range gone) must throw, never publish stale hours.
-    const broken = page.replace([...ranges][0], "00.00-00.01");
-    assert.throws(() => entry.parse(broken, source(entry.url), entry.id), /re-review/u, entry.id);
-    // Edition expiry also fails closed.
+    // Bare ranges without weekday/programme anchoring must throw: a
+    // day-swapped or closure-notice page cannot re-stamp reviewed hours.
+    assert.throws(() => entry.parse(page, source(entry.url), entry.id), /re-review/u, entry.id);
     assert.throws(() => entry.parse(page, { url: entry.url, checkedAt: "2027-03-01T10:00:00.000Z" }, entry.id),
       /next edition/u, entry.id);
   }
@@ -70,13 +73,13 @@ test("danish 42: seed carries verified schedules, pools, amenities and prices fo
     if (section.hours.length) schedules++;
     pools += section.pools.length;
     amenityValues += Object.values(section.amenities).filter(a => a.available !== null).length;
-    if (section.admission?.length) prices++;
+    if (section.admission?.[0]?.prices?.length) prices++;
     assert.ok(section.sources.facts.checkedAt >= "2026-12-11", id);
   }
-  assert.equal(schedules, 32);
+  assert.equal(schedules, 30); // Taastrup + Floeng held out (403, unverified)
   assert.ok(pools >= 140, pools);
   assert.ok(amenityValues >= 230, amenityValues);
-  assert.equal(prices, 34);
+  assert.equal(prices, 31); // Taastrup/Floeng held out, Braedstrup price unverified
 });
 
 test("danish 42: failed source keeps last-good hours and timestamps", async () => {
@@ -91,4 +94,77 @@ test("danish 42: failed source keeps last-good hours and timestamps", async () =
   const after = result.facilities[0].sections[0];
   assert.deepEqual(after.hours, before.hours);
   assert.equal(after.sources.hours.checkedAt, before.sources.hours.checkedAt);
+});
+
+test("danish 42 revision: Taastrup Dec 24 and Sportium Dec 25 never read open", async () => {
+  const snapshot = await seed();
+  const taastrup = snapshot.facilities.find(f => f.id === "dk-taastrup-svoemmehal").sections[0];
+  assert.deepEqual(taastrup.hours, []); // held out, not seeded open
+  const sportium = snapshot.facilities.find(f => f.id === "dk-sportium-svoemmehal").sections[0];
+  const dec25 = sportium.exceptions.find(e => e.from <= "2026-12-25" && e.to >= "2026-12-25");
+  assert.ok(dec25?.unconfirmed, "Sportium 25 Dec unconfirmed, never asserted open");
+  const helle = snapshot.facilities.find(f => f.id === "dk-helle-hallen").sections[0];
+  assert.ok(helle.exceptions.some(e => e.from === "2026-12-24" && e.intervals?.length === 0));
+});
+
+test("danish 42 revision: admission and photos publish through collector merge", async () => {
+  const snapshot = await seed();
+  const reviewedSeed = structuredClone(snapshot);
+  // Simulate published snapshot before this PR: no admission, one photo.
+  for (const facility of snapshot.facilities) {
+    const section = facility.sections[0];
+    if (cohort.includes(facility.id)) { delete section.admission; section.photos = section.photos?.slice(0, 1); }
+  }
+  const offline = async () => { throw new Error("offline"); };
+  const result = await refreshNordicCatalogue(snapshot, {
+    now: new Date(checkedAt), reviewedSeed, fetchImpl: offline, report: () => {},
+  });
+  let publishedPrices = 0;
+  for (const id of cohort) {
+    const section = result.facilities.find(f => f.id === id).sections[0];
+    if (section.admission?.[0]?.prices?.length) publishedPrices++;
+  }
+  assert.equal(publishedPrices, 31);
+  for (const id of ["dk-arrild-svoemmehal", "dk-helle-hallen", "dk-sydthy-svoemmebad", "dk-toender-svoemmehal"]) {
+    const section = result.facilities.find(f => f.id === id).sections[0];
+    const urls = section.photos.map(p => p.url);
+    assert.equal(new Set(urls).size, urls.length, id);
+    assert.ok(urls.length >= 3, id);
+    assert.ok(!urls.some(u => u.includes("stilleaften")), id);
+  }
+  const arrild = result.facilities.find(f => f.id === "dk-arrild-svoemmehal").sections[0];
+  assert.ok(!arrild.photos.some(p => p.url.endsWith("Arrild_svoemmehal_7.webp")));
+});
+
+test("danish 42 revision: adapter success never erases a dated closure", async () => {
+  const snapshot = await seed();
+  const entry = danish42Pools.find(p => p.id === "dk-helle-hallen");
+  const facilities = structuredClone(snapshot.facilities.filter(f => f.id === entry.id));
+  facilities[0].sections[0].exceptions = [
+    { from: "2026-12-24", to: "2026-12-26", kind: "swim", intervals: [] },
+    { from: "2027-01-05", to: "2027-01-05", kind: "swim", unconfirmed: true },
+  ];
+  facilities[0].sections[0].sources.hours.checkedAt = "2026-12-01T00:00:00.000Z";
+  const offline = async () => { throw new Error("offline"); };
+  const result = await refreshNordicCatalogue({ ...snapshot, facilities }, {
+    now: new Date(checkedAt), reviewedSeed: snapshot, fetchImpl: offline, report: () => {},
+  });
+  const after = result.facilities[0].sections[0];
+  assert.ok(after.exceptions.some(e => e.from === "2026-12-24" && e.intervals?.length === 0));
+  assert.ok(after.exceptions.some(e => e.from === "2027-01-05" && e.unconfirmed));
+});
+
+test("danish 42 revision: Aqua Forum blank 50m column and ticket-sales end are not Planner matches", async () => {
+  const snapshot = await seed();
+  const facility = structuredClone(snapshot.facilities.find(f => f.id === "dk-aqua-forum"));
+  const now = new Date("2026-12-14T09:00:00.000Z"); // Monday
+  for (const group of facility.sections[0].hours) group.source.checkedAt = now.toISOString();
+  facility.sections[0].sources.hours.checkedAt = now.toISOString();
+  const plan = (date, minute, length) => findFacilities([facility],
+    { ...initialFilters(), ...(length ? { length } : {}), plan: { date, minute, duration: 30, ...(length ? { length } : {}) } },
+    "name", undefined, now, true);
+  assert.equal(plan("2026-12-15", 900, 50).length, 0); // Tuesday: 50m column blank = unknown
+  assert.equal(plan("2026-12-14", 900, 50).length, 1); // Monday 15:00: 50m open
+  assert.equal(plan("2026-12-14", 1230).length, 0); // 20:30 arrival, ticket sales ended 20:20
+  assert.equal(plan("2026-12-24", 600).length, 0); // Christmas closed
 });

@@ -1,248 +1,49 @@
-// Danish 42-venue audit (2026-12-11): fail-closed refresh adapters for the
-// venues whose official timetable page publishes the reviewed hours as
-// plain text. Each parser re-verifies that every reviewed time range is
-// still present on the official page (either HH.MM or HH:MM) and that the
-// venue is named; any change throws and the collector keeps last-good
-// hours. Edition window 2026-12-11 to 2027-02-28: re-review before expiry.
-// Venues without a plain-text public timetable (image/PDF/JS/club-only/
-// stale/conflicting) are deliberately NOT wired; see
-// docs/danish-42-visitor-audit.md for the per-venue reason.
+// Danish 42-venue audit (2026-12-11, revision): fail-closed refresh adapters.
+// Each parser re-verifies the ACTUAL venue page: identity plus weekday /
+// programme-anchored timetable phrases exactly as published on the official
+// page (extracted from live HTML 2026-12-11). Any phrase missing (row moved,
+// weekday swapped, audience/closure wording changed) throws and the
+// collector keeps last-good hours with their original timestamp - a
+// re-stamp is never proof by itself. Dated exceptions reviewed from the
+// operator (Christmas closures, holiday programmes, unconfirmed dates) are
+// returned with the hours; prepare-nordic-catalogue additionally preserves
+// protected existing exceptions, so an adapter success can never erase a
+// dated closure. Edition window 2026-12-11 to 2027-02-28: re-review before
+// expiry. Held out (no adapter): Taastrup + Floeng (official site HTTP 403,
+// hours unverified and not seeded), Snedsted (collector fetch fails; seed
+// verified live, no refresh), Aqua Forum / Bramming / Egelund / Hinnerup /
+// Them (seed-only, no plain-text timetable suitable for anchored phrases).
 const editionStart = "2026-12-11";
 const editionUntil = "2027-02-28";
 const tidy = text => text.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/giu, " ")
-  .replace(/<[^>]+>/gu, " ").replace(/&nbsp;|&#160;/giu, " ").replace(/\s+/gu, " ").trim().toLowerCase();
-const clock = minutes => [String(Math.floor(minutes / 60)).padStart(2, "0"), String(minutes % 60).padStart(2, "0")];
-function rangePresent(text, [start, end]) {
-  const [sh, sm] = clock(start); const [eh, em] = clock(end);
-  const sep = "[.:]";
-  const re = new RegExp(`(?<!\\d)0?${+sh}${sep}${sm}\\s*[-–—]\\s*0?${+eh}${sep}${em}(?!\\d)`, "u");
-  return re.test(text);
-}
+  .replace(/<[^>]+>/gu, " ")
+  .replace(/&#x([0-9a-f]+);/giu, (_, code) => String.fromCodePoint(parseInt(code, 16)))
+  .replace(/&#(\d+);/gu, (_, code) => String.fromCodePoint(+code))
+  .replace(/&amp;/giu, "&").replace(/&nbsp;/giu, " ")
+  .replace(/&aring;/giu, "å").replace(/&oslash;/giu, "ø").replace(/&aelig;/giu, "æ")
+  .replace(/[–—]/gu, "-").replace(/\s+/gu, " ").trim().toLowerCase();
 function makeParser(entry) {
   return (html, source) => {
     const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen" }).format(new Date(source.checkedAt));
     if (today < editionStart || today > editionUntil) throw new Error(`${entry.id}: Danish 42 timetable needs review for the next edition`);
     const text = tidy(String(html ?? ""));
-    if (!text.includes(entry.name.toLowerCase().split(" ")[0])) throw new Error(`${entry.id}: venue identity not found on source page; re-review`);
-    for (const range of entry.ranges) {
-      if (!rangePresent(text, range)) throw new Error(`${entry.id}: reviewed time range ${range[0]}-${range[1]} no longer on source page; re-review`);
+    const identity = entry.name.toLowerCase().split(" ")[0];
+    if (!text.includes(identity) && !text.replace(/ /gu, "").includes(identity)) throw new Error(`${entry.id}: venue identity not found on source page; re-review`);
+    for (const phrase of entry.phrases) {
+      if (!text.includes(phrase)) throw new Error(`${entry.id}: reviewed timetable phrase "${phrase}" no longer on source page; re-review`);
     }
-    return { hours: entry.hours.map(group => ({ ...group, source })), exceptions: [] };
+    return { hours: entry.hours.map(group => ({ ...group, source })), exceptions: entry.exceptions };
   };
 }
 const entries = [
  {
-  "id": "dk-taastrup-svoemmehal",
-  "url": "https://taastrupsv.dk/aabningstider-og-priser/hallens-aabningstider",
-  "name": "Taastrup Svømmehal",
-  "ranges": [
-   [
-    360,
-    480
-   ],
-   [
-    360,
-    600
-   ],
-   [
-    360,
-    1080
-   ],
-   [
-    360,
-    1140
-   ],
-   [
-    360,
-    1230
-   ],
-   [
-    480,
-    930
-   ],
-   [
-    660,
-    900
-   ],
-   [
-    720,
-    1140
-   ],
-   [
-    780,
-    900
-   ],
-   [
-    900,
-    1080
-   ],
-   [
-    930,
-    1110
-   ]
-  ],
-  "hours": [
-   {
-    "label": "Hal1",
-    "kind": "swim",
-    "week": [
-     [
-      {
-       "start": 360,
-       "end": 1140
-      }
-     ],
-     [
-      {
-       "start": 360,
-       "end": 480
-      },
-      {
-       "start": 720,
-       "end": 1140
-      }
-     ],
-     [],
-     [
-      {
-       "start": 360,
-       "end": 600
-      },
-      {
-       "start": 930,
-       "end": 1110
-      }
-     ],
-     [
-      {
-       "start": 360,
-       "end": 1080
-      }
-     ],
-     [
-      {
-       "start": 480,
-       "end": 930
-      }
-     ],
-     [
-      {
-       "start": 480,
-       "end": 930
-      }
-     ]
-    ],
-    "validFrom": "2026-12-11",
-    "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://taastrupsv.dk/aabningstider-og-priser/hallens-aabningstider",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
-   },
-   {
-    "label": "Hal2 50m",
-    "kind": "swim",
-    "week": [
-     [
-      {
-       "start": 360,
-       "end": 1230
-      }
-     ],
-     [
-      {
-       "start": 360,
-       "end": 600
-      }
-     ],
-     [
-      {
-       "start": 360,
-       "end": 1230
-      }
-     ],
-     [
-      {
-       "start": 360,
-       "end": 480
-      }
-     ],
-     [
-      {
-       "start": 360,
-       "end": 480
-      },
-      {
-       "start": 900,
-       "end": 1080
-      }
-     ],
-     [
-      {
-       "start": 780,
-       "end": 900
-      }
-     ],
-     [
-      {
-       "start": 660,
-       "end": 900
-      }
-     ]
-    ],
-    "validFrom": "2026-12-11",
-    "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://taastrupsv.dk/aabningstider-og-priser/hallens-aabningstider",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
-   },
-   {
-    "label": "Hal1; stilleaften",
-    "kind": "swim",
-    "week": [
-     [],
-     [],
-     [
-      {
-       "start": 360,
-       "end": 1230
-      }
-     ],
-     [],
-     [],
-     [],
-     []
-    ],
-    "validFrom": "2026-12-11",
-    "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://taastrupsv.dk/aabningstider-og-priser/hallens-aabningstider",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
-   }
-  ]
- },
- {
   "id": "dk-helle-hallen",
   "url": "https://hellehallen.dk/svoemmehal/",
   "name": "Helle Hallen",
-  "ranges": [
-   [
-    600,
-    720
-   ],
-   [
-    840,
-    960
-   ],
-   [
-    1140,
-    1260
-   ]
+  "phrases": [
+   "lørdag kl. 10:00 - 12:00",
+   "søndag kl. 14:00 - 16:00",
+   "tirsdag kl. 19:00 - 21:00"
   ],
   "hours": [
    {
@@ -278,11 +79,7 @@ const entries = [
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://hellehallen.dk/svoemmehal/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
    },
    {
     "label": "Stilleaften 1/9-31/3, over 14 år",
@@ -304,11 +101,44 @@ const entries = [
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://hellehallen.dk/svoemmehal/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
+   }
+  ],
+  "exceptions": [
+   {
+    "from": "2026-12-24",
+    "to": "2026-12-24",
+    "kind": "swim",
+    "intervals": []
+   },
+   {
+    "from": "2026-12-25",
+    "to": "2026-12-25",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2026-12-26",
+    "to": "2026-12-26",
+    "kind": "swim",
+    "intervals": []
+   },
+   {
+    "from": "2026-12-27",
+    "to": "2026-12-30",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 840,
+      "end": 960
+     }
+    ]
+   },
+   {
+    "from": "2026-12-31",
+    "to": "2026-12-31",
+    "kind": "swim",
+    "intervals": []
    }
   ]
  },
@@ -316,23 +146,12 @@ const entries = [
   "id": "dk-oelgod-svoemmehal",
   "url": "https://www.oelgod-hallerne.dk/svm/bningstider1",
   "name": "Ølgod Svømmehal",
-  "ranges": [
-   [
-    360,
-    480
-   ],
-   [
-    420,
-    540
-   ],
-   [
-    810,
-    960
-   ],
-   [
-    1080,
-    1230
-   ]
+  "phrases": [
+   "fredag: 06:00 - 8:00",
+   "lørdag 07:00 - 9:00",
+   "søndag 13:30 - 16:00",
+   "torsdag 18:00 - 20:30 (19:40 - 20:30",
+   "tirsdag og torsdag 18:00 - 20:30 (19:40 - 20:30 kun for voksne"
   ],
   "hours": [
    {
@@ -345,10 +164,30 @@ const entries = [
        "end": 480
       }
      ],
-     [],
-     [],
-     [],
-     [],
+     [
+      {
+       "start": 360,
+       "end": 480
+      }
+     ],
+     [
+      {
+       "start": 360,
+       "end": 480
+      }
+     ],
+     [
+      {
+       "start": 360,
+       "end": 480
+      }
+     ],
+     [
+      {
+       "start": 360,
+       "end": 480
+      }
+     ],
      [
       {
        "start": 420,
@@ -359,30 +198,36 @@ const entries = [
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://www.oelgod-hallerne.dk/svm/bningstider1",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
    },
    {
-    "label": "19:40-20:30 kun voksne",
+    "label": "Offentlig svømning (19:40-20:30 kun voksne)",
     "kind": "swim",
     "week": [
      [],
      [
       {
        "start": 1080,
+       "end": 1180
+      },
+      {
+       "start": 1180,
        "end": 1230,
-       "restricted": true
+       "restricted": true,
+       "note": "kun voksne"
       }
      ],
      [],
      [
       {
        "start": 1080,
+       "end": 1180
+      },
+      {
+       "start": 1180,
        "end": 1230,
-       "restricted": true
+       "restricted": true,
+       "note": "kun voksne"
       }
      ],
      [],
@@ -391,11 +236,7 @@ const entries = [
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://www.oelgod-hallerne.dk/svm/bningstider1",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
    },
    {
     "label": "Offentlig svømning",
@@ -412,15 +253,48 @@ const entries = [
        "end": 960
       }
      ],
-     []
+     [
+      {
+       "start": 810,
+       "end": 960
+      }
+     ]
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://www.oelgod-hallerne.dk/svm/bningstider1",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
+   }
+  ],
+  "exceptions": [
+   {
+    "from": "2026-12-24",
+    "to": "2026-12-24",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2026-12-25",
+    "to": "2026-12-25",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2026-12-26",
+    "to": "2026-12-26",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2026-12-31",
+    "to": "2026-12-31",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2027-01-01",
+    "to": "2027-01-01",
+    "kind": "swim",
+    "unconfirmed": true
    }
   ]
  },
@@ -428,39 +302,14 @@ const entries = [
   "id": "dk-sportium-svoemmehal",
   "url": "https://sportium.dk/aabningstider/",
   "name": "Sportium Svømmehal",
-  "ranges": [
-   [
-    330,
-    480
-   ],
-   [
-    360,
-    480
-   ],
-   [
-    420,
-    540
-   ],
-   [
-    600,
-    960
-   ],
-   [
-    960,
-    1260
-   ],
-   [
-    1020,
-    1140
-   ],
-   [
-    1020,
-    1200
-   ],
-   [
-    1140,
-    1260
-   ]
+  "phrases": [
+   "mandag / montag / monday 05.30-08.00",
+   "tirsdag / dienstag / tuesday 06.00-08.00",
+   "lørdag / samstag / saturday 07.00-09.00",
+   "søndag / sonntag / sunday 10.00-16.00",
+   "tirsdag i uge 51 kl. 16.00-21.00",
+   "ed. no waves in the wave pool 17.00-19.00",
+   "svømmehal & wellness 19.00-21.00"
   ],
   "hours": [
    {
@@ -470,8 +319,7 @@ const entries = [
      [
       {
        "start": 330,
-       "end": 480,
-       "restricted": true
+       "end": 480
       }
      ],
      [],
@@ -483,37 +331,7 @@ const entries = [
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://sportium.dk/aabningstider/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
-   },
-   {
-    "label": "Wellness 18+ only, pools NOT open",
-    "kind": "swim",
-    "week": [
-     [
-      {
-       "start": 1020,
-       "end": 1200,
-       "restricted": true
-      }
-     ],
-     [],
-     [],
-     [],
-     [],
-     [],
-     []
-    ],
-    "validFrom": "2026-12-11",
-    "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://sportium.dk/aabningstider/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
    },
    {
     "label": "Stillesvømning",
@@ -523,47 +341,38 @@ const entries = [
      [
       {
        "start": 360,
-       "end": 480,
-       "restricted": true
+       "end": 480
       }
      ],
      [
       {
        "start": 330,
-       "end": 480,
-       "restricted": true
+       "end": 480
       }
      ],
      [
       {
        "start": 360,
-       "end": 480,
-       "restricted": true
+       "end": 480
       }
      ],
      [
       {
        "start": 330,
-       "end": 480,
-       "restricted": true
+       "end": 480
       }
      ],
      [],
      [
       {
        "start": 1140,
-       "end": 1260,
-       "restricted": true
+       "end": 1260
       }
      ]
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://sportium.dk/aabningstider/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
    },
    {
     "label": "Svømmehal & Wellness; 19-20 Emcare in large pool",
@@ -584,37 +393,7 @@ const entries = [
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://sportium.dk/aabningstider/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
-   },
-   {
-    "label": "Wellness 18+ only",
-    "kind": "swim",
-    "week": [
-     [],
-     [],
-     [
-      {
-       "start": 1020,
-       "end": 1200,
-       "restricted": true
-      }
-     ],
-     [],
-     [],
-     [],
-     []
-    ],
-    "validFrom": "2026-12-11",
-    "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://sportium.dk/aabningstider/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
    },
    {
     "label": "Offentlig svømning",
@@ -650,11 +429,7 @@ const entries = [
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://sportium.dk/aabningstider/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
    },
    {
     "label": "Stillesvømning; babysvømning 08:30-10 wave pool closed",
@@ -668,19 +443,53 @@ const entries = [
      [
       {
        "start": 420,
-       "end": 540,
-       "restricted": true
+       "end": 540
       }
      ],
      []
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://sportium.dk/aabningstider/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
+   }
+  ],
+  "exceptions": [
+   {
+    "from": "2026-12-15",
+    "to": "2026-12-15",
+    "label": "Svømmehal & Wellness; 19-20 Emcare in large pool",
+    "kind": "swim",
+    "intervals": []
+   },
+   {
+    "from": "2026-12-24",
+    "to": "2026-12-24",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2026-12-25",
+    "to": "2026-12-25",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2026-12-26",
+    "to": "2026-12-26",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2026-12-31",
+    "to": "2026-12-31",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2027-01-01",
+    "to": "2027-01-01",
+    "kind": "swim",
+    "unconfirmed": true
    }
   ]
  },
@@ -688,19 +497,10 @@ const entries = [
   "id": "dk-herning-svoemmehal",
   "url": "https://herningbad.dk/aabningstider-i-svoemmehallen",
   "name": "Herning Svømmehal",
-  "ranges": [
-   [
-    360,
-    1140
-   ],
-   [
-    360,
-    1260
-   ],
-   [
-    480,
-    960
-   ]
+  "phrases": [
+   "fredag kl. 06.00 - 19.00",
+   "torsdag kl. 06.00 - 21.00",
+   "helligdage kl. 08.00 - 16.00"
   ],
   "hours": [
    {
@@ -754,11 +554,48 @@ const entries = [
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://herningbad.dk/aabningstider-i-svoemmehallen",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
+   }
+  ],
+  "exceptions": [
+   {
+    "from": "2026-12-24",
+    "to": "2026-12-24",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 480,
+      "end": 720
+     }
+    ]
+   },
+   {
+    "from": "2026-12-25",
+    "to": "2026-12-26",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 480,
+      "end": 960
+     }
+    ]
+   },
+   {
+    "from": "2026-12-31",
+    "to": "2026-12-31",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 480,
+      "end": 720
+     }
+    ]
+   },
+   {
+    "from": "2027-01-01",
+    "to": "2027-01-01",
+    "kind": "swim",
+    "intervals": []
    }
   ]
  },
@@ -766,23 +603,11 @@ const entries = [
   "id": "dk-snejbjerg-svoemmehal",
   "url": "https://www.snejbjergsvoemmehal.dk/aabningstider/",
   "name": "Snejbjerg Svømmehal",
-  "ranges": [
-   [
-    480,
-    720
-   ],
-   [
-    540,
-    660
-   ],
-   [
-    1110,
-    1230
-   ],
-   [
-    1200,
-    1320
-   ]
+  "phrases": [
+   "søndag: 08:00 - 12:00",
+   "lørdag: 09:00 - 11:00",
+   "tirsdag: 18:30 - 20:30",
+   "onsdag: 20:00 - 22:00"
   ],
   "hours": [
    {
@@ -819,39 +644,34 @@ const entries = [
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://www.snejbjergsvoemmehal.dk/aabningstider/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
+   }
+  ],
+  "exceptions": [
+   {
+    "from": "2026-12-19",
+    "to": "2027-01-04",
+    "kind": "swim",
+    "intervals": []
+   },
+   {
+    "from": "2027-02-13",
+    "to": "2027-02-21",
+    "kind": "swim",
+    "intervals": []
    }
   ]
  },
  {
   "id": "dk-holstebro-svoemmecenter",
-  "url": "https://holstebrosvoemmecenter.dk/priser-og-aabningstider",
+  "url": "https://holstebrosvoemmecenter.dk/aabningstider-og-priser",
   "name": "Holstebro Svømmecenter",
-  "ranges": [
-   [
-    360,
-    570
-   ],
-   [
-    360,
-    660
-   ],
-   [
-    480,
-    1080
-   ],
-   [
-    720,
-    1200
-   ],
-   [
-    720,
-    1260
-   ]
+  "phrases": [
+   "mandag: kl. 6.00-9.30",
+   "torsdag: kl. 6.00-11.00",
+   "fredag kl. 08.00-18.00",
+   "mandag: kl. 6.00-9.30 og kl.12.00-20.00",
+   "tirsdag: kl.6.00-9.30 og kl.12.00-21.00"
   ],
   "hours": [
    {
@@ -923,39 +743,44 @@ const entries = [
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://holstebrosvoemmecenter.dk/priser-og-aabningstider",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
+   }
+  ],
+  "exceptions": [
+   {
+    "from": "2026-12-21",
+    "to": "2027-01-10",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 480,
+      "end": 1080
+     }
+    ]
+   },
+   {
+    "from": "2027-02-15",
+    "to": "2027-02-21",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 480,
+      "end": 1080
+     }
+    ]
    }
   ]
  },
  {
   "id": "dk-ulfborg-svoemmehal",
-  "url": "https://sportogfritidholstebro.dk/vestjydskfritidscenter/om-os/%C3%A5bningstider-i-svoemmehallen/",
+  "url": "https://sportogfritidholstebro.dk/svoemmehallen/%C3%A5bningstider/",
   "name": "Ulfborg Svømmehal",
-  "ranges": [
-   [
-    360,
-    480
-   ],
-   [
-    360,
-    540
-   ],
-   [
-    540,
-    660
-   ],
-   [
-    600,
-    780
-   ],
-   [
-    1080,
-    1260
-   ]
+  "phrases": [
+   "mandag: 6.00-8.00",
+   "torsdag: 6.00-09.00",
+   "tirsdag: 9.00-11.00",
+   "søndag: 10.00-13.00",
+   "onsdag: 18.00-21.00"
   ],
   "hours": [
    {
@@ -997,11 +822,39 @@ const entries = [
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://sportogfritidholstebro.dk/vestjydskfritidscenter/om-os/%C3%A5bningstider-i-svoemmehallen/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
+   }
+  ],
+  "exceptions": [
+   {
+    "from": "2026-12-24",
+    "to": "2026-12-24",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2026-12-25",
+    "to": "2026-12-25",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2026-12-26",
+    "to": "2026-12-26",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2026-12-31",
+    "to": "2026-12-31",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2027-01-01",
+    "to": "2027-01-01",
+    "kind": "swim",
+    "unconfirmed": true
    }
   ]
  },
@@ -1009,35 +862,14 @@ const entries = [
   "id": "dk-vinderup-svoemmehal",
   "url": "https://www.vinderup-hallerne.dk/svoemmehallen/",
   "name": "Vinderup Svømmehal",
-  "ranges": [
-   [
-    390,
-    480
-   ],
-   [
-    480,
-    570
-   ],
-   [
-    600,
-    840
-   ],
-   [
-    630,
-    780
-   ],
-   [
-    900,
-    1080
-   ],
-   [
-    1020,
-    1200
-   ],
-   [
-    1080,
-    1200
-   ]
+  "phrases": [
+   "torsdag: 06.30 - 08.00",
+   "tirsdag: 08.00 - 09.30",
+   "søndag: 10.00 - 14.00",
+   "lørdag: 10.30 - 13.00",
+   "fredag: 15.00 - 18.00",
+   "mandag: 17.00 - 20.00",
+   "onsdag: 18.00 - 20.00"
   ],
   "hours": [
    {
@@ -1089,11 +921,39 @@ const entries = [
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://www.vinderup-hallerne.dk/svoemmehallen/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
+   }
+  ],
+  "exceptions": [
+   {
+    "from": "2026-12-24",
+    "to": "2026-12-24",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2026-12-25",
+    "to": "2026-12-25",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2026-12-26",
+    "to": "2026-12-26",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2026-12-31",
+    "to": "2026-12-31",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2027-01-01",
+    "to": "2027-01-01",
+    "kind": "swim",
+    "unconfirmed": true
    }
   ]
  },
@@ -1101,27 +961,12 @@ const entries = [
   "id": "dk-ikast-svoemmecenter",
   "url": "https://svommecenter.dk/aabningstider-priser/",
   "name": "Ikast Svømmecenter",
-  "ranges": [
-   [
-    360,
-    465
-   ],
-   [
-    600,
-    1020
-   ],
-   [
-    600,
-    1110
-   ],
-   [
-    600,
-    1245
-   ],
-   [
-    1140,
-    1290
-   ]
+  "phrases": [
+   "onsdag 6:00 - 7:45",
+   "fredag 6:00 - 7:45 10:00 - 17:00",
+   "torsdag 6:00 - 7:45 10:00 - 18:30",
+   "onsdag 6:00 - 7:45 10:00 - 20:45",
+   "torsdag 6:00 - 7:45 10:00 - 18:30 19:00 - 21:30"
   ],
   "hours": [
    {
@@ -1193,14 +1038,10 @@ const entries = [
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://svommecenter.dk/aabningstider-priser/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
    },
    {
-    "label": "Stilleaften",
+    "label": "Stilleaften (16 år +, ikke i skolernes ferier)",
     "kind": "swim",
     "week": [
      [],
@@ -1219,11 +1060,87 @@ const entries = [
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://svommecenter.dk/aabningstider-priser/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
+   }
+  ],
+  "exceptions": [
+   {
+    "from": "2026-12-21",
+    "to": "2026-12-23",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 1140
+     }
+    ]
+   },
+   {
+    "from": "2026-12-24",
+    "to": "2026-12-24",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 780
+     }
+    ]
+   },
+   {
+    "from": "2026-12-25",
+    "to": "2026-12-25",
+    "kind": "swim",
+    "intervals": []
+   },
+   {
+    "from": "2026-12-26",
+    "to": "2026-12-27",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 1020
+     }
+    ]
+   },
+   {
+    "from": "2026-12-28",
+    "to": "2026-12-30",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 1140
+     }
+    ]
+   },
+   {
+    "from": "2026-12-31",
+    "to": "2026-12-31",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 780
+     }
+    ]
+   },
+   {
+    "from": "2027-01-01",
+    "to": "2027-01-01",
+    "kind": "swim",
+    "intervals": []
+   },
+   {
+    "from": "2027-01-02",
+    "to": "2027-01-03",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 1020
+     }
+    ]
    }
   ]
  },
@@ -1231,35 +1148,14 @@ const entries = [
   "id": "dk-struer-svoemmehal",
   "url": "https://struerenergipark.dk/svoemmehal/",
   "name": "Struer Svømmehal",
-  "ranges": [
-   [
-    360,
-    480
-   ],
-   [
-    420,
-    540
-   ],
-   [
-    840,
-    960
-   ],
-   [
-    900,
-    1020
-   ],
-   [
-    1080,
-    1200
-   ],
-   [
-    1110,
-    1200
-   ],
-   [
-    1200,
-    1320
-   ]
+  "phrases": [
+   "tirsdag den 29. dec. 06.00-08.00",
+   "torsdag den 24. dec. 07.00-09.00",
+   "søndag den 27. dec. 14.00-16.00",
+   "torsdage kl. 15.00-17.00",
+   "mandag den 28. dec. 18.00-20.00",
+   "torsdage 18.30-20.00",
+   "tirsdag den 29. dec. 06.00-08.00 & 20.00-22.00"
   ],
   "hours": [
    {
@@ -1291,11 +1187,7 @@ const entries = [
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://struerenergipark.dk/svoemmehal/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
    },
    {
     "label": "Eftermiddagssvømning",
@@ -1331,11 +1223,7 @@ const entries = [
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://struerenergipark.dk/svoemmehal/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
    },
    {
     "label": "Aftensvømning",
@@ -1347,13 +1235,7 @@ const entries = [
        "end": 1200
       }
      ],
-     [
-      {
-       "start": 1200,
-       "end": 1320,
-       "restricted": true
-      }
-     ],
+     [],
      [],
      [
       {
@@ -1367,77 +1249,91 @@ const entries = [
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://struerenergipark.dk/svoemmehal/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
-   }
-  ]
- },
- {
-  "id": "dk-snedsted-hallen",
-  "url": "https://www.snedstedhallen.dk/SV%c3%98MMEHAL",
-  "name": "Snedsted Hallen",
-  "ranges": [
-   [
-    540,
-    660
-   ],
-   [
-    840,
-    1020
-   ],
-   [
-    1140,
-    1260
-   ]
-  ],
-  "hours": [
+    "notes": []
+   },
    {
-    "label": "Offentlig svømning",
+    "label": "Aftensvømning (min. 16 år)",
     "kind": "swim",
     "week": [
-     [
-      {
-       "start": 1140,
-       "end": 1260
-      }
-     ],
      [],
      [
       {
-       "start": 540,
-       "end": 660,
-       "note": "ingen varmtvandsbassin"
-      },
-      {
-       "start": 1140,
-       "end": 1260
+       "start": 1200,
+       "end": 1320,
+       "restricted": true
       }
      ],
      [],
      [],
-     [
-      {
-       "start": 840,
-       "end": 1020
-      }
-     ],
-     [
-      {
-       "start": 840,
-       "end": 1020
-      }
-     ]
+     [],
+     [],
+     []
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://www.snedstedhallen.dk/SV%c3%98MMEHAL",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
+   }
+  ],
+  "exceptions": [
+   {
+    "from": "2026-12-24",
+    "to": "2026-12-24",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 420,
+      "end": 540
+     }
+    ]
+   },
+   {
+    "from": "2026-12-25",
+    "to": "2026-12-26",
+    "kind": "swim",
+    "intervals": []
+   },
+   {
+    "from": "2026-12-27",
+    "to": "2026-12-27",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 840,
+      "end": 960
+     }
+    ]
+   },
+   {
+    "from": "2026-12-28",
+    "to": "2026-12-28",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 1080,
+      "end": 1200
+     }
+    ]
+   },
+   {
+    "from": "2026-12-29",
+    "to": "2026-12-29",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 360,
+      "end": 480
+     },
+     {
+      "start": 1200,
+      "end": 1320
+     }
+    ]
+   },
+   {
+    "from": "2026-12-30",
+    "to": "2027-01-01",
+    "kind": "swim",
+    "intervals": []
    }
   ]
  },
@@ -1445,47 +1341,17 @@ const entries = [
   "id": "dk-sydthy-svoemmebad",
   "url": "https://www.sydthy-svbad.dk/abningstider",
   "name": "Sydthy Svømmebad",
-  "ranges": [
-   [
-    330,
-    480
-   ],
-   [
-    540,
-    1020
-   ],
-   [
-    540,
-    1200
-   ],
-   [
-    600,
-    1020
-   ],
-   [
-    780,
-    1200
-   ],
-   [
-    900,
-    1125
-   ],
-   [
-    900,
-    1200
-   ],
-   [
-    960,
-    1200
-   ],
-   [
-    1080,
-    1170
-   ],
-   [
-    1170,
-    1290
-   ]
+  "phrases": [
+   "mandag d. 22/3 kl. 05.30 - 08.00",
+   "onsdag: 09:00-17.00",
+   "onsdag: 09:00-20:00",
+   "åbningstider i vinterferien uge 7 fra den 13/2 til og med 21/2 åbent alle dage fra 10.00 - 17.00",
+   "onsdag: 13:00-20.00",
+   "torsdag: 05:30-08:00 & 15.00-18.45",
+   "tirsdag: 15:00-20:00",
+   "tirsdag: 16:00-20:00",
+   "onsdag: 09:00-17.00 & 18.00- 19:30",
+   "onsdag 19.30-21.30"
   ],
   "hours": [
    {
@@ -1512,17 +1378,18 @@ const entries = [
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://www.sydthy-svbad.dk/abningstider",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
    },
    {
     "label": "Det store bassin",
     "kind": "swim",
     "week": [
-     [],
+     [
+      {
+       "start": 330,
+       "end": 480
+      }
+     ],
      [
       {
        "start": 900,
@@ -1536,6 +1403,10 @@ const entries = [
       }
      ],
      [
+      {
+       "start": 330,
+       "end": 480
+      },
       {
        "start": 900,
        "end": 1200,
@@ -1563,11 +1434,7 @@ const entries = [
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://www.sydthy-svbad.dk/abningstider",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
    },
    {
     "label": "Stillesvømning",
@@ -1578,8 +1445,7 @@ const entries = [
      [
       {
        "start": 1170,
-       "end": 1290,
-       "restricted": true
+       "end": 1290
       }
      ],
      [],
@@ -1589,17 +1455,18 @@ const entries = [
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://www.sydthy-svbad.dk/abningstider",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
    },
    {
     "label": "Varmtvandsbassin",
     "kind": "swim",
     "week": [
-     [],
+     [
+      {
+       "start": 330,
+       "end": 480
+      }
+     ],
      [
       {
        "start": 960,
@@ -1617,6 +1484,10 @@ const entries = [
       }
      ],
      [
+      {
+       "start": 330,
+       "end": 480
+      },
       {
        "start": 900,
        "end": 1125
@@ -1643,11 +1514,7 @@ const entries = [
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://www.sydthy-svbad.dk/abningstider",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
    },
    {
     "label": "Grotten og strandbassin",
@@ -1693,11 +1560,89 @@ const entries = [
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://www.sydthy-svbad.dk/abningstider",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
+   }
+  ],
+  "exceptions": [
+   {
+    "from": "2026-12-18",
+    "to": "2026-12-23",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 1020
+     }
+    ]
+   },
+   {
+    "from": "2026-12-24",
+    "to": "2026-12-26",
+    "kind": "swim",
+    "intervals": []
+   },
+   {
+    "from": "2026-12-27",
+    "to": "2026-12-30",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 1020
+     }
+    ]
+   },
+   {
+    "from": "2026-12-31",
+    "to": "2027-01-01",
+    "kind": "swim",
+    "intervals": []
+   },
+   {
+    "from": "2027-01-02",
+    "to": "2027-01-03",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 1020
+     }
+    ]
+   },
+   {
+    "from": "2027-02-13",
+    "to": "2027-02-21",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 1020
+     }
+    ]
+   },
+   {
+    "from": "2027-02-17",
+    "to": "2027-02-17",
+    "label": "Stillesvømning",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 1170,
+      "end": 1290
+     }
+    ]
+   },
+   {
+    "from": "2027-02-18",
+    "to": "2027-02-18",
+    "label": "Morgensvømning (store bassin og varmvandsbassinet)",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 330,
+      "end": 480
+     }
+    ]
    }
   ]
  },
@@ -1705,31 +1650,13 @@ const entries = [
   "id": "dk-thyhallens-svoemmecenter",
   "url": "https://www.thyhallen.dk/aabningstider",
   "name": "Thyhallens Svømmecenter",
-  "ranges": [
-   [
-    390,
-    450
-   ],
-   [
-    390,
-    720
-   ],
-   [
-    390,
-    810
-   ],
-   [
-    540,
-    960
-   ],
-   [
-    900,
-    1230
-   ],
-   [
-    1110,
-    1260
-   ]
+  "phrases": [
+   "mandag: kl. 06.30 - 13.30 kl. 18.30 - 21.00 ingen banesvømning kl. 06.30 - 07.30",
+   "onsdag: kl. 06.30 - 12.00",
+   "mandag: kl. 06.30 - 13.30",
+   "åbningstider i julen fra d. 19. december - 3. januar: åbent alle dage fra kl. 09.00-16.00",
+   "onsdag: kl. 06.30 - 12.00 kl. 15.00 - 20.30",
+   "mandag: kl. 06.30 - 13.30 kl. 18.30 - 21.00"
   ],
   "hours": [
    {
@@ -1808,11 +1735,98 @@ const entries = [
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://www.thyhallen.dk/aabningstider",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
+   }
+  ],
+  "exceptions": [
+   {
+    "from": "2026-12-19",
+    "to": "2026-12-21",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 540,
+      "end": 960
+     }
+    ]
+   },
+   {
+    "from": "2026-12-22",
+    "to": "2026-12-22",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 540,
+      "end": 1080
+     }
+    ]
+   },
+   {
+    "from": "2026-12-23",
+    "to": "2026-12-23",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 540,
+      "end": 960
+     }
+    ]
+   },
+   {
+    "from": "2026-12-24",
+    "to": "2026-12-26",
+    "kind": "swim",
+    "intervals": []
+   },
+   {
+    "from": "2026-12-27",
+    "to": "2026-12-28",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 540,
+      "end": 960
+     }
+    ]
+   },
+   {
+    "from": "2026-12-29",
+    "to": "2026-12-29",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 540,
+      "end": 1080
+     }
+    ]
+   },
+   {
+    "from": "2026-12-30",
+    "to": "2026-12-30",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 540,
+      "end": 960
+     }
+    ]
+   },
+   {
+    "from": "2026-12-31",
+    "to": "2027-01-01",
+    "kind": "swim",
+    "intervals": []
+   },
+   {
+    "from": "2027-01-02",
+    "to": "2027-01-03",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 540,
+      "end": 960
+     }
+    ]
    }
   ]
  },
@@ -1820,47 +1834,17 @@ const entries = [
   "id": "dk-bjerringbro-svoemmehal",
   "url": "https://bjerringbroip.dk/aabningstider/",
   "name": "Bjerringbro Svømmehal",
-  "ranges": [
-   [
-    360,
-    480
-   ],
-   [
-    420,
-    540
-   ],
-   [
-    540,
-    600
-   ],
-   [
-    570,
-    720
-   ],
-   [
-    600,
-    960
-   ],
-   [
-    660,
-    720
-   ],
-   [
-    720,
-    960
-   ],
-   [
-    960,
-    1260
-   ],
-   [
-    1080,
-    1200
-   ],
-   [
-    1080,
-    1260
-   ]
+  "phrases": [
+   "mandag 06.00 - 08.00",
+   "lørdag 07.00 - 09.00",
+   "onsdag 09.00 - 10.00",
+   "tirsdag 06.00 - 08.00 09.30 - 12.00",
+   "søndag 10.00 - 16.00",
+   "onsdag 09.00 - 10.00 11.00 - 12.00",
+   "lørdag 07.00 - 09.00 12.00 - 16.00",
+   "onsdag 09.00 - 10.00 11.00 - 12.00 16.00 - 21.00",
+   "fredag 06.00 - 08.00 18.00 - 20.00",
+   "mandag 06.00 - 08.00 18.00 - 21.00"
   ],
   "hours": [
    {
@@ -1870,20 +1854,13 @@ const entries = [
      [
       {
        "start": 360,
-       "end": 480,
-       "note": "kl. 18-21 stillesvømning (+15 år) — from 19/10-26 per index"
-      },
-      {
-       "start": 1080,
-       "end": 1260,
-       "note": "kl. 18-21 stillesvømning (+15 år) — from 19/10-26 per index"
+       "end": 480
       }
      ],
      [
       {
        "start": 360,
-       "end": 480,
-       "note": "Varmtvandsbassinet optaget 09.00-11.00"
+       "end": 480
       },
       {
        "start": 570,
@@ -1944,11 +1921,62 @@ const entries = [
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://bjerringbroip.dk/aabningstider/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
+   },
+   {
+    "label": "Stillesvømning (+15 år)",
+    "kind": "swim",
+    "week": [
+     [
+      {
+       "start": 1080,
+       "end": 1260,
+       "restricted": true,
+       "note": "stillesvømning (+15 år)"
+      }
+     ],
+     [],
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "validFrom": "2026-12-11",
+    "validTo": "2027-02-28",
+    "notes": []
+   }
+  ],
+  "exceptions": [
+   {
+    "from": "2026-12-24",
+    "to": "2026-12-24",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2026-12-25",
+    "to": "2026-12-25",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2026-12-26",
+    "to": "2026-12-26",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2026-12-31",
+    "to": "2026-12-31",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2027-01-01",
+    "to": "2027-01-01",
+    "kind": "swim",
+    "unconfirmed": true
    }
   ]
  },
@@ -1956,31 +1984,13 @@ const entries = [
   "id": "dk-skals-idraetscenter",
   "url": "https://www.skalsidraetscenter.dk/svommehal/abningstider",
   "name": "Skals Idrætscenter",
-  "ranges": [
-   [
-    540,
-    660
-   ],
-   [
-    840,
-    900
-   ],
-   [
-    840,
-    960
-   ],
-   [
-    900,
-    1020
-   ],
-   [
-    1200,
-    1320
-   ],
-   [
-    1260,
-    1350
-   ]
+  "phrases": [
+   "søndag 09.00 - 11.00",
+   "fredag 14.00 - 15.00",
+   "lørdag 14.00 - 16.00",
+   "onsdag 15.00 - 17.00",
+   "mandag 20.00 - 22.00",
+   "onsdag 15.00 - 17.00 21.00 - 22.30"
   ],
   "hours": [
    {
@@ -2007,11 +2017,6 @@ const entries = [
      [],
      [
       {
-       "start": 840,
-       "end": 900,
-       "restricted": true
-      },
-      {
        "start": 900,
        "end": 1020
       }
@@ -2031,11 +2036,1935 @@ const entries = [
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://www.skalsidraetscenter.dk/svommehal/abningstider",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
+   },
+   {
+    "label": "Kun seniorer 60+",
+    "kind": "swim",
+    "week": [
+     [],
+     [],
+     [],
+     [],
+     [
+      {
+       "start": 840,
+       "end": 900,
+       "restricted": true
+      }
+     ],
+     [],
+     []
+    ],
+    "validFrom": "2026-12-11",
+    "validTo": "2027-02-28",
+    "notes": []
+   }
+  ],
+  "exceptions": [
+   {
+    "from": "2026-12-24",
+    "to": "2026-12-26",
+    "kind": "swim",
+    "intervals": []
+   },
+   {
+    "from": "2026-12-31",
+    "to": "2027-01-01",
+    "kind": "swim",
+    "intervals": []
+   }
+  ]
+ },
+ {
+  "id": "dk-lystrup-svoemmehal",
+  "url": "https://www.lystrupsvoemning.dk/offentlig-svoemning/",
+  "name": "Lystrup Svømmehal",
+  "phrases": [
+   "onsdag kl. 06:00 - 08:00",
+   "lørdag kl. 08:00 - 10:30",
+   "søndag kl. 09:00 - 10:00",
+   "lørdag kl. 12:00 - 18:00",
+   "mandag kl. 12.30-15.00",
+   "torsdag kl. 19.30 - 21:30",
+   "tirsdag kl. 19:45 - 20:45",
+   "mandag kl. 20:00 - 21:30"
+  ],
+  "hours": [
+   {
+    "label": "Offentlig svømning",
+    "kind": "swim",
+    "week": [
+     [
+      {
+       "start": 750,
+       "end": 900,
+       "note": "kun varmtvandsbassin"
+      }
+     ],
+     [],
+     [
+      {
+       "start": 750,
+       "end": 900,
+       "note": "kun varmtvandsbassin"
+      }
+     ],
+     [],
+     [
+      {
+       "start": 750,
+       "end": 900,
+       "note": "kun varmtvandsbassin"
+      }
+     ],
+     [
+      {
+       "start": 720,
+       "end": 1080,
+       "note": "begge bassiner – 25m-bassin lukket 15:00-17:00"
+      }
+     ],
+     [
+      {
+       "start": 720,
+       "end": 1080,
+       "note": "begge bassiner"
+      }
+     ]
+    ],
+    "validFrom": "2026-12-11",
+    "validTo": "2027-02-28",
+    "notes": []
+   },
+   {
+    "label": "VoksenMotion",
+    "kind": "swim",
+    "week": [
+     [
+      {
+       "start": 1200,
+       "end": 1290,
+       "restricted": true
+      }
+     ],
+     [
+      {
+       "start": 1185,
+       "end": 1245,
+       "restricted": true,
+       "note": "halvdelen AquaFitness"
+      }
+     ],
+     [
+      {
+       "start": 360,
+       "end": 480,
+       "restricted": true
+      },
+      {
+       "start": 1170,
+       "end": 1290,
+       "note": "varmtvandsbassin åbner først 20.30",
+       "restricted": true
+      }
+     ],
+     [
+      {
+       "start": 360,
+       "end": 480
+      },
+      {
+       "start": 1170,
+       "end": 1290,
+       "restricted": true,
+       "note": "kun 25m-bassin, ingen sauna"
+      }
+     ],
+     [],
+     [
+      {
+       "start": 480,
+       "end": 630,
+       "restricted": true
+      }
+     ],
+     [
+      {
+       "start": 540,
+       "end": 600,
+       "restricted": true
+      }
+     ]
+    ],
+    "validFrom": "2026-12-11",
+    "validTo": "2027-02-28",
+    "notes": []
+   }
+  ],
+  "exceptions": [
+   {
+    "from": "2026-12-24",
+    "to": "2026-12-24",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2026-12-25",
+    "to": "2026-12-25",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2026-12-26",
+    "to": "2026-12-26",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2026-12-31",
+    "to": "2026-12-31",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2027-01-01",
+    "to": "2027-01-01",
+    "kind": "swim",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": "dk-braedstrup-svoemmehal",
+  "url": "https://sportshallerne.dk/aabningstider-og-priser/",
+  "name": "Brædstrup Svømmehal",
+  "phrases": [
+   "mandag morgensvøm 06.00 - 07.45",
+   "søndag 10.00 - 15.30",
+   "mandag 10.30 - 12.30",
+   "lørdag 10.30 - 14.15",
+   "fredag 11.15 - 12.45",
+   "tirsdag 15.00 - 17.15",
+   "tirsdag 15.00 - 17.15 / / 18.30 - 21.00",
+   "stilleaften 16+ 19.00 - 21.00"
+  ],
+  "hours": [
+   {
+    "label": "Morgensvøm",
+    "kind": "swim",
+    "week": [
+     [
+      {
+       "start": 360,
+       "end": 465,
+       "note": "alle 3 bassiner"
+      }
+     ],
+     [],
+     [],
+     [
+      {
+       "start": 360,
+       "end": 465
+      }
+     ],
+     [],
+     [],
+     []
+    ],
+    "validFrom": "2026-12-11",
+    "validTo": "2027-02-28",
+    "notes": []
+   },
+   {
+    "label": "Offentlig svømning",
+    "kind": "swim",
+    "week": [
+     [],
+     [
+      {
+       "start": 900,
+       "end": 1035
+      },
+      {
+       "start": 1110,
+       "end": 1260
+      }
+     ],
+     [],
+     [],
+     [
+      {
+       "start": 675,
+       "end": 765,
+       "note": "fredag aften ung aften uge 45-11"
+      },
+      {
+       "start": 1110,
+       "end": 1260,
+       "note": "fredag aften ung aften uge 45-11"
+      }
+     ],
+     [
+      {
+       "start": 630,
+       "end": 855
+      }
+     ],
+     [
+      {
+       "start": 600,
+       "end": 930
+      }
+     ]
+    ],
+    "validFrom": "2026-12-11",
+    "validTo": "2027-02-28",
+    "notes": []
+   },
+   {
+    "label": "Stilleaften 16+",
+    "kind": "swim",
+    "week": [
+     [],
+     [],
+     [],
+     [
+      {
+       "start": 1140,
+       "end": 1260,
+       "restricted": true
+      }
+     ],
+     [],
+     [],
+     []
+    ],
+    "validFrom": "2026-12-11",
+    "validTo": "2027-02-28",
+    "notes": []
+   },
+   {
+    "label": "Ekstra åbent varmtvandsbassin (kun voksne og voksne med små børn)",
+    "kind": "swim",
+    "week": [
+     [
+      {
+       "start": 630,
+       "end": 750,
+       "restricted": true
+      }
+     ],
+     [
+      {
+       "start": 630,
+       "end": 750,
+       "restricted": true
+      }
+     ],
+     [
+      {
+       "start": 630,
+       "end": 750,
+       "restricted": true
+      }
+     ],
+     [
+      {
+       "start": 630,
+       "end": 750,
+       "restricted": true
+      }
+     ],
+     [],
+     [],
+     []
+    ],
+    "validFrom": "2026-12-11",
+    "validTo": "2027-02-28",
+    "notes": []
+   }
+  ],
+  "exceptions": [
+   {
+    "from": "2026-12-18",
+    "to": "2026-12-18",
+    "label": "Juleferie 18/12-4/1, alle 3 bassiner; aften lukket",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 675,
+      "end": 765
+     }
+    ]
+   },
+   {
+    "from": "2026-12-19",
+    "to": "2026-12-22",
+    "label": "Juleferie, alle 3 bassiner",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 630,
+      "end": 855
+     }
+    ]
+   },
+   {
+    "from": "2026-12-23",
+    "to": "2026-12-26",
+    "label": "Lukket",
+    "kind": "swim",
+    "intervals": []
+   },
+   {
+    "from": "2026-12-27",
+    "to": "2026-12-30",
+    "label": "Juleferie, alle 3 bassiner",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 630,
+      "end": 855
+     }
+    ]
+   },
+   {
+    "from": "2026-12-31",
+    "to": "2027-01-01",
+    "label": "Lukket",
+    "kind": "swim",
+    "intervals": []
+   },
+   {
+    "from": "2027-01-02",
+    "to": "2027-01-04",
+    "label": "Juleferie, alle 3 bassiner",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 630,
+      "end": 855
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dk-roedding-centret",
+  "url": "https://rcentret.dk/om-os/aabningstider/",
+  "name": "Rødding Centret",
+  "phrases": [
+   "morgensvømning 08:00-12.00 - alle er velkomne 06.00-08.00",
+   "morgensvømning 08:00-10.00",
+   "morgensvømning 08:00-12.00",
+   "søndag 10:00-17:00",
+   "lørdag 13:00-17:00",
+   "morgensvømning 15.00-18.00",
+   "tirsdag 20:00-22:00 - alle er velkomne 20.00-22:00"
+  ],
+  "hours": [
+   {
+    "label": "Offentlig svømning",
+    "kind": "swim",
+    "week": [
+     [
+      {
+       "start": 360,
+       "end": 480,
+       "note": "06-08 morgensvømning; helsebad only 06-08+09-10"
+      },
+      {
+       "start": 480,
+       "end": 720,
+       "note": "06-08 morgensvømning; helsebad only 06-08+09-10"
+      }
+     ],
+     [],
+     [
+      {
+       "start": 360,
+       "end": 480
+      },
+      {
+       "start": 900,
+       "end": 1080
+      }
+     ],
+     [],
+     [
+      {
+       "start": 360,
+       "end": 480,
+       "note": "helsebad 06-08+15-18 only"
+      },
+      {
+       "start": 480,
+       "end": 600,
+       "note": "helsebad 06-08+15-18 only"
+      },
+      {
+       "start": 900,
+       "end": 1080,
+       "note": "helsebad 06-08+15-18 only"
+      }
+     ],
+     [
+      {
+       "start": 780,
+       "end": 1020
+      }
+     ],
+     [
+      {
+       "start": 600,
+       "end": 1020
+      }
+     ]
+    ],
+    "validFrom": "2026-12-11",
+    "validTo": "2027-02-28",
+    "notes": []
+   },
+   {
+    "label": "Offentlig svømning (alle er velkomne)",
+    "kind": "swim",
+    "week": [
+     [],
+     [
+      {
+       "start": 1200,
+       "end": 1320
+      }
+     ],
+     [],
+     [],
+     [],
+     [],
+     []
+    ],
+    "validFrom": "2026-12-11",
+    "validTo": "2027-02-28",
+    "notes": []
+   }
+  ],
+  "exceptions": [
+   {
+    "from": "2026-12-24",
+    "to": "2026-12-24",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2026-12-25",
+    "to": "2026-12-25",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2026-12-26",
+    "to": "2026-12-26",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2026-12-31",
+    "to": "2026-12-31",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2027-01-01",
+    "to": "2027-01-01",
+    "kind": "swim",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": "dk-sportscenter-danmark",
+  "url": "https://sportscenterdk.com/information/aabningstider/",
+  "name": "Sportscenter Danmark",
+  "phrases": [
+   "fredag den 16. okt. 05.30-20.00",
+   "mandag den 12. okt. 05.30-22.00",
+   "lørdag den 10. okt. 07.00-20.00"
+  ],
+  "hours": [
+   {
+    "label": "Offentlig svømning",
+    "kind": "swim",
+    "week": [
+     [
+      {
+       "start": 330,
+       "end": 1320,
+       "note": "spaområde 18+ 20.00-22.00; before 08.00 contact lifeguard"
+      }
+     ],
+     [
+      {
+       "start": 330,
+       "end": 1320,
+       "note": "spaområde 18+ 20.00-22.00; before 08.00 contact lifeguard"
+      }
+     ],
+     [
+      {
+       "start": 330,
+       "end": 1320,
+       "note": "spaområde 18+ 20.00-22.00; before 08.00 contact lifeguard"
+      }
+     ],
+     [
+      {
+       "start": 330,
+       "end": 1320,
+       "note": "spaområde 18+ 20.00-22.00; before 08.00 contact lifeguard"
+      }
+     ],
+     [
+      {
+       "start": 330,
+       "end": 1200
+      }
+     ],
+     [
+      {
+       "start": 420,
+       "end": 1200
+      }
+     ],
+     [
+      {
+       "start": 420,
+       "end": 1200
+      }
+     ]
+    ],
+    "validFrom": "2026-12-11",
+    "validTo": "2027-02-28",
+    "notes": []
+   }
+  ],
+  "exceptions": [
+   {
+    "from": "2026-12-19",
+    "to": "2026-12-19",
+    "label": "Juleåbningstider 19/12-3/1",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 420,
+      "end": 1200
+     }
+    ]
+   },
+   {
+    "from": "2026-12-20",
+    "to": "2026-12-20",
+    "label": "Juleåbningstider 19/12-3/1",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 420,
+      "end": 1200
+     }
+    ]
+   },
+   {
+    "from": "2026-12-21",
+    "to": "2026-12-21",
+    "label": "Juleåbningstider 19/12-3/1",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 330,
+      "end": 1320
+     }
+    ]
+   },
+   {
+    "from": "2026-12-22",
+    "to": "2026-12-22",
+    "label": "Juleåbningstider 19/12-3/1",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 330,
+      "end": 1320
+     }
+    ]
+   },
+   {
+    "from": "2026-12-23",
+    "to": "2026-12-23",
+    "label": "Juleåbningstider 19/12-3/1",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 330,
+      "end": 1200
+     }
+    ]
+   },
+   {
+    "from": "2026-12-24",
+    "to": "2026-12-24",
+    "label": "Juleåbningstider 19/12-3/1",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 480,
+      "end": 930
+     }
+    ]
+   },
+   {
+    "from": "2026-12-25",
+    "to": "2026-12-25",
+    "label": "Juleåbningstider 19/12-3/1",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 480,
+      "end": 1200
+     }
+    ]
+   },
+   {
+    "from": "2026-12-26",
+    "to": "2026-12-26",
+    "label": "Juleåbningstider 19/12-3/1",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 420,
+      "end": 1200
+     }
+    ]
+   },
+   {
+    "from": "2026-12-27",
+    "to": "2026-12-27",
+    "label": "Juleåbningstider 19/12-3/1",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 420,
+      "end": 1200
+     }
+    ]
+   },
+   {
+    "from": "2026-12-28",
+    "to": "2026-12-28",
+    "label": "Juleåbningstider 19/12-3/1",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 330,
+      "end": 1320
+     }
+    ]
+   },
+   {
+    "from": "2026-12-29",
+    "to": "2026-12-29",
+    "label": "Juleåbningstider 19/12-3/1",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 330,
+      "end": 1320
+     }
+    ]
+   },
+   {
+    "from": "2026-12-30",
+    "to": "2026-12-30",
+    "label": "Juleåbningstider 19/12-3/1",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 330,
+      "end": 1320
+     }
+    ]
+   },
+   {
+    "from": "2026-12-31",
+    "to": "2026-12-31",
+    "label": "Juleåbningstider 19/12-3/1",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 480,
+      "end": 930
+     }
+    ]
+   },
+   {
+    "from": "2027-01-01",
+    "to": "2027-01-01",
+    "label": "Juleåbningstider 19/12-3/1",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 480,
+      "end": 1200
+     }
+    ]
+   },
+   {
+    "from": "2027-01-02",
+    "to": "2027-01-02",
+    "label": "Juleåbningstider 19/12-3/1",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 420,
+      "end": 1200
+     }
+    ]
+   },
+   {
+    "from": "2027-01-03",
+    "to": "2027-01-03",
+    "label": "Juleåbningstider 19/12-3/1",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 420,
+      "end": 1200
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dk-billund-bad",
+  "url": "https://billund-bad.dk/aabningstider/",
+  "name": "Billund Bad",
+  "phrases": [
+   "mandag 06.00 - 07.45",
+   "lørdag 07.00 - 09.00",
+   "lørdag 10.00 - 15.00",
+   "tirsdag 10.30 - 11.45",
+   "torsdag 10.30 - 11.45 14.00 - 16.30",
+   "tirsdag 10.30 - 11.45 14.00 - 17.30",
+   "fredag 18.00 - 21.00"
+  ],
+  "hours": [
+   {
+    "label": "Morgensvømning",
+    "kind": "swim",
+    "week": [
+     [
+      {
+       "start": 360,
+       "end": 465
+      }
+     ],
+     [
+      {
+       "start": 360,
+       "end": 465
+      }
+     ],
+     [
+      {
+       "start": 360,
+       "end": 465
+      }
+     ],
+     [
+      {
+       "start": 360,
+       "end": 465
+      }
+     ],
+     [
+      {
+       "start": 360,
+       "end": 465
+      }
+     ],
+     [
+      {
+       "start": 420,
+       "end": 540
+      }
+     ],
+     []
+    ],
+    "validFrom": "2026-12-11",
+    "validTo": "2027-02-28",
+    "notes": []
+   },
+   {
+    "label": "Svømmehal/Wellness",
+    "kind": "swim",
+    "week": [
+     [],
+     [
+      {
+       "start": 630,
+       "end": 705
+      },
+      {
+       "start": 840,
+       "end": 1050
+      }
+     ],
+     [],
+     [
+      {
+       "start": 630,
+       "end": 705
+      },
+      {
+       "start": 840,
+       "end": 990
+      }
+     ],
+     [
+      {
+       "start": 1080,
+       "end": 1260
+      }
+     ],
+     [
+      {
+       "start": 600,
+       "end": 900
+      }
+     ],
+     [
+      {
+       "start": 600,
+       "end": 900
+      }
+     ]
+    ],
+    "validFrom": "2026-12-11",
+    "validTo": "2027-02-28",
+    "notes": []
+   }
+  ],
+  "exceptions": [
+   {
+    "from": "2026-12-24",
+    "to": "2026-12-24",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2026-12-25",
+    "to": "2026-12-25",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2026-12-31",
+    "to": "2026-12-31",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2027-01-01",
+    "to": "2027-01-01",
+    "kind": "swim",
+    "unconfirmed": true
+   }
+  ]
+ },
+ {
+  "id": "dk-grindsted-svoemmehal",
+  "url": "https://www.magion.dk/svoemmehallen/%C3%A5bningstider-i-magion-svoemmehal/%C3%A5bningstider-svoemmehal/",
+  "name": "Grindsted Svømmehal",
+  "phrases": [
+   "mandag 05.45-08.00",
+   "lørdag 07.00-08.30",
+   "søndag 09.00-15.00",
+   "onsdag 05.45-08.00 / 11.00-12.00",
+   "lørdag 07.00-08.30 / 12.00-16.00",
+   "tirsdag 05.45-08.00 / 13.15-18.30",
+   "mandag 05.45-08.00 / 14.00-16.00",
+   "fredag 05.45-08.00 / 17.00-21.00"
+  ],
+  "hours": [
+   {
+    "label": "Offentlig svømning",
+    "kind": "swim",
+    "week": [
+     [
+      {
+       "start": 345,
+       "end": 480
+      },
+      {
+       "start": 840,
+       "end": 960,
+       "note": "14-16 forbeholdt handicappede - men alle er velkomne"
+      }
+     ],
+     [
+      {
+       "start": 345,
+       "end": 480
+      },
+      {
+       "start": 795,
+       "end": 1110
+      }
+     ],
+     [
+      {
+       "start": 345,
+       "end": 480
+      },
+      {
+       "start": 660,
+       "end": 720
+      },
+      {
+       "start": 840,
+       "end": 960
+      }
+     ],
+     [
+      {
+       "start": 345,
+       "end": 480
+      },
+      {
+       "start": 840,
+       "end": 960
+      }
+     ],
+     [
+      {
+       "start": 345,
+       "end": 480
+      },
+      {
+       "start": 1020,
+       "end": 1260
+      }
+     ],
+     [
+      {
+       "start": 420,
+       "end": 510
+      },
+      {
+       "start": 720,
+       "end": 960
+      }
+     ],
+     [
+      {
+       "start": 540,
+       "end": 900
+      }
+     ]
+    ],
+    "validFrom": "2026-12-11",
+    "validTo": "2027-02-28",
+    "notes": []
+   }
+  ],
+  "exceptions": [
+   {
+    "from": "2026-12-21",
+    "to": "2026-12-21",
+    "label": "Juleferie",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 345,
+      "end": 480
+     },
+     {
+      "start": 600,
+      "end": 900
+     }
+    ]
+   },
+   {
+    "from": "2026-12-22",
+    "to": "2026-12-22",
+    "label": "Juleferie; varmtvand kun 10:00-15:00",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 345,
+      "end": 480
+     },
+     {
+      "start": 600,
+      "end": 1110
+     }
+    ]
+   },
+   {
+    "from": "2026-12-23",
+    "to": "2026-12-23",
+    "label": "Juleferie",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 345,
+      "end": 480
+     },
+     {
+      "start": 600,
+      "end": 900
+     }
+    ]
+   },
+   {
+    "from": "2026-12-24",
+    "to": "2026-12-26",
+    "label": "Lukket",
+    "kind": "swim",
+    "intervals": []
+   },
+   {
+    "from": "2026-12-27",
+    "to": "2026-12-27",
+    "label": "Juleferie",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 900
+     }
+    ]
+   },
+   {
+    "from": "2026-12-28",
+    "to": "2026-12-30",
+    "label": "Juleferie",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 345,
+      "end": 480
+     },
+     {
+      "start": 600,
+      "end": 900
+     }
+    ]
+   },
+   {
+    "from": "2026-12-31",
+    "to": "2026-12-31",
+    "label": "Juleferie; ingen morgensvømning",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 420,
+      "end": 720
+     }
+    ]
+   },
+   {
+    "from": "2027-01-01",
+    "to": "2027-01-01",
+    "label": "Lukket",
+    "kind": "swim",
+    "intervals": []
+   },
+   {
+    "from": "2027-01-02",
+    "to": "2027-01-02",
+    "label": "Juleferie",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 420,
+      "end": 510
+     },
+     {
+      "start": 600,
+      "end": 900
+     }
+    ]
+   },
+   {
+    "from": "2027-01-03",
+    "to": "2027-01-03",
+    "label": "Juleferie",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 900
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dk-arrild-svoemmehal",
+  "url": "https://arrild-svoemmehal.dk/information/aabningstider/",
+  "name": "Arrild Svømmehal",
+  "phrases": [
+   "tirsdag: kl. 10 - 12",
+   "søndag: kl. 10 - 16",
+   "lørdag d. 2/1: kl. 13.00-17.00",
+   "onsdag: kl. 15 - 18",
+   "fredag: kl. 15 - 19",
+   "tirsdag: kl. 10 - 12 & 15 - 20",
+   "stilleaften +18 år: kl. 18.30 - 20.30",
+   "onsdag: kl. 15 - 18.30 & stilleaften +18 år: kl. 18.30 - 20.30"
+  ],
+  "hours": [
+   {
+    "label": "Offentlig svømning",
+    "kind": "swim",
+    "week": [
+     [],
+     [
+      {
+       "start": 600,
+       "end": 720
+      },
+      {
+       "start": 900,
+       "end": 1200
+      }
+     ],
+     [
+      {
+       "start": 900,
+       "end": 1110
+      }
+     ],
+     [
+      {
+       "start": 600,
+       "end": 720
+      },
+      {
+       "start": 900,
+       "end": 1080
+      }
+     ],
+     [
+      {
+       "start": 900,
+       "end": 1140
+      }
+     ],
+     [
+      {
+       "start": 780,
+       "end": 1020
+      }
+     ],
+     [
+      {
+       "start": 600,
+       "end": 960
+      }
+     ]
+    ],
+    "validFrom": "2026-12-11",
+    "validTo": "2027-02-28",
+    "notes": []
+   },
+   {
+    "label": "Stilleaften 18+",
+    "kind": "swim",
+    "week": [
+     [],
+     [],
+     [
+      {
+       "start": 1110,
+       "end": 1230,
+       "restricted": true
+      }
+     ],
+     [],
+     [],
+     [],
+     []
+    ],
+    "validFrom": "2026-12-11",
+    "validTo": "2027-02-28",
+    "notes": []
+   }
+  ],
+  "exceptions": [
+   {
+    "from": "2026-12-21",
+    "to": "2026-12-21",
+    "label": "Juleferien 21/12-3/1 - Lukket",
+    "kind": "swim",
+    "intervals": []
+   },
+   {
+    "from": "2026-12-22",
+    "to": "2026-12-22",
+    "label": "Juleferien 21/12-3/1",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 720
+     },
+     {
+      "start": 900,
+      "end": 1200
+     }
+    ]
+   },
+   {
+    "from": "2026-12-23",
+    "to": "2026-12-23",
+    "label": "Juleferien 21/12-3/1",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 900,
+      "end": 1080
+     }
+    ]
+   },
+   {
+    "from": "2026-12-24",
+    "to": "2026-12-24",
+    "label": "Juleferien 21/12-3/1 - Lukket",
+    "kind": "swim",
+    "intervals": []
+   },
+   {
+    "from": "2026-12-25",
+    "to": "2026-12-25",
+    "label": "Juleferien 21/12-3/1",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 960
+     }
+    ]
+   },
+   {
+    "from": "2026-12-26",
+    "to": "2026-12-26",
+    "label": "Juleferien 21/12-3/1",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 960
+     }
+    ]
+   },
+   {
+    "from": "2026-12-27",
+    "to": "2026-12-27",
+    "label": "Juleferien 21/12-3/1",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 960
+     }
+    ]
+   },
+   {
+    "from": "2026-12-28",
+    "to": "2026-12-28",
+    "label": "Juleferien 21/12-3/1",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 960
+     }
+    ]
+   },
+   {
+    "from": "2026-12-29",
+    "to": "2026-12-29",
+    "label": "Juleferien 21/12-3/1",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 960
+     }
+    ]
+   },
+   {
+    "from": "2026-12-30",
+    "to": "2026-12-30",
+    "label": "Juleferien 21/12-3/1",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 960
+     }
+    ]
+   },
+   {
+    "from": "2026-12-31",
+    "to": "2026-12-31",
+    "label": "Juleferien 21/12-3/1 - Lukket",
+    "kind": "swim",
+    "intervals": []
+   },
+   {
+    "from": "2027-01-01",
+    "to": "2027-01-01",
+    "label": "Juleferien 21/12-3/1 - Lukket",
+    "kind": "swim",
+    "intervals": []
+   },
+   {
+    "from": "2027-01-02",
+    "to": "2027-01-02",
+    "label": "Juleferien 21/12-3/1",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 780,
+      "end": 1020
+     }
+    ]
+   },
+   {
+    "from": "2027-01-03",
+    "to": "2027-01-03",
+    "label": "Juleferien 21/12-3/1",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 960
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dk-skaerbaekcentret-svoemmehal",
+  "url": "https://skaerbaekcentret.dk/aktivitetscenter/aktivitetscenter/aabningstider-i-svoemmehallen",
+  "name": "Skærbækcentret Svømmehal",
+  "phrases": [
+   "tirsdag/dienstag/tuesday 06-08",
+   "tirsdag/dienstag/tuesday 06-08 10-12",
+   "lørdag/samstag/saturday 10-17",
+   "tirsdag/dienstag/tuesday 06-08 10-12 14-16",
+   "onsdag/mittwoch/wedensday 10-12 14-16 18-21",
+   "tirsdag/dienstag/tuesday 06-08 10-12 14-16 19-21",
+   "mandag/montag/monday 14.30-16 19.30-21"
+  ],
+  "hours": [
+   {
+    "label": "Offentlig svømning",
+    "kind": "swim",
+    "week": [
+     [
+      {
+       "start": 870,
+       "end": 960,
+       "note": "valid 19.10.2026-20.12.2026, special weeks/holidays excepted"
+      },
+      {
+       "start": 1170,
+       "end": 1260,
+       "note": "valid 19.10.2026-20.12.2026, special weeks/holidays excepted"
+      }
+     ],
+     [
+      {
+       "start": 360,
+       "end": 480,
+       "note": "valid 19.10.2026-20.12.2026"
+      },
+      {
+       "start": 600,
+       "end": 720,
+       "note": "valid 19.10.2026-20.12.2026"
+      },
+      {
+       "start": 840,
+       "end": 960,
+       "note": "valid 19.10.2026-20.12.2026"
+      },
+      {
+       "start": 1140,
+       "end": 1260,
+       "note": "valid 19.10.2026-20.12.2026"
+      }
+     ],
+     [
+      {
+       "start": 600,
+       "end": 720,
+       "note": "valid 19.10.2026-20.12.2026"
+      },
+      {
+       "start": 840,
+       "end": 960,
+       "note": "valid 19.10.2026-20.12.2026"
+      }
+     ],
+     [
+      {
+       "start": 360,
+       "end": 480,
+       "note": "valid 19.10.2026-20.12.2026"
+      },
+      {
+       "start": 870,
+       "end": 960,
+       "note": "valid 19.10.2026-20.12.2026"
+      }
+     ],
+     [
+      {
+       "start": 600,
+       "end": 720,
+       "note": "valid 19.10.2026-20.12.2026"
+      },
+      {
+       "start": 840,
+       "end": 960,
+       "note": "valid 19.10.2026-20.12.2026"
+      },
+      {
+       "start": 1140,
+       "end": 1260,
+       "note": "valid 19.10.2026-20.12.2026"
+      }
+     ],
+     [
+      {
+       "start": 600,
+       "end": 1020,
+       "note": "valid 19.10.2026-20.12.2026"
+      },
+      {
+       "start": 1140,
+       "end": 1260,
+       "note": "valid 19.10.2026-20.12.2026"
+      }
+     ],
+     [
+      {
+       "start": 600,
+       "end": 1020,
+       "note": "valid 19.10.2026-20.12.2026"
+      }
+     ]
+    ],
+    "validFrom": "2026-10-19",
+    "validTo": "2026-12-20",
+    "notes": []
+   },
+   {
+    "label": "Stilleaften - kun for voksne",
+    "kind": "swim",
+    "week": [
+     [],
+     [],
+     [
+      {
+       "start": 1080,
+       "end": 1260,
+       "restricted": true,
+       "note": "valid 19.10.2026-20.12.2026"
+      }
+     ],
+     [],
+     [],
+     [],
+     []
+    ],
+    "validFrom": "2026-10-19",
+    "validTo": "2026-12-20",
+    "notes": []
+   }
+  ],
+  "exceptions": [
+   {
+    "from": "2026-12-21",
+    "to": "2026-12-21",
+    "label": "Jul 21/12-31/12",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 1020
+     },
+     {
+      "start": 1140,
+      "end": 1260
+     }
+    ]
+   },
+   {
+    "from": "2026-12-22",
+    "to": "2026-12-22",
+    "label": "Jul 21/12-31/12",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 360,
+      "end": 480
+     },
+     {
+      "start": 600,
+      "end": 1020
+     },
+     {
+      "start": 1140,
+      "end": 1260
+     }
+    ]
+   },
+   {
+    "from": "2026-12-23",
+    "to": "2026-12-23",
+    "label": "Jul 21/12-31/12",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 1020
+     },
+     {
+      "start": 1140,
+      "end": 1260
+     }
+    ]
+   },
+   {
+    "from": "2026-12-24",
+    "to": "2026-12-24",
+    "label": "Jul 21/12-31/12",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 540,
+      "end": 780
+     }
+    ]
+   },
+   {
+    "from": "2026-12-25",
+    "to": "2026-12-25",
+    "label": "Jul 21/12-31/12",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 780,
+      "end": 1020
+     },
+     {
+      "start": 1140,
+      "end": 1260
+     }
+    ]
+   },
+   {
+    "from": "2026-12-26",
+    "to": "2026-12-26",
+    "label": "Jul 21/12-31/12",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 1020
+     },
+     {
+      "start": 1140,
+      "end": 1260
+     }
+    ]
+   },
+   {
+    "from": "2026-12-27",
+    "to": "2026-12-27",
+    "label": "Jul 21/12-31/12",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 1020
+     }
+    ]
+   },
+   {
+    "from": "2026-12-28",
+    "to": "2026-12-28",
+    "label": "Jul 21/12-31/12",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 1020
+     },
+     {
+      "start": 1140,
+      "end": 1260
+     }
+    ]
+   },
+   {
+    "from": "2026-12-29",
+    "to": "2026-12-29",
+    "label": "Jul 21/12-31/12",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 360,
+      "end": 480
+     },
+     {
+      "start": 600,
+      "end": 1020
+     },
+     {
+      "start": 1140,
+      "end": 1260
+     }
+    ]
+   },
+   {
+    "from": "2026-12-30",
+    "to": "2026-12-30",
+    "label": "Jul 21/12-31/12",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 1020
+     },
+     {
+      "start": 1140,
+      "end": 1260
+     }
+    ]
+   },
+   {
+    "from": "2026-12-31",
+    "to": "2026-12-31",
+    "label": "Jul 21/12-31/12",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 540,
+      "end": 780
+     }
+    ]
+   },
+   {
+    "from": "2027-01-01",
+    "to": "2027-01-01",
+    "label": "Januar 2027",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 780,
+      "end": 1020
+     },
+     {
+      "start": 1140,
+      "end": 1260
+     }
+    ]
+   },
+   {
+    "from": "2027-01-02",
+    "to": "2027-01-02",
+    "label": "Januar 2027",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 1020
+     },
+     {
+      "start": 1140,
+      "end": 1260
+     }
+    ]
+   },
+   {
+    "from": "2027-01-03",
+    "to": "2027-01-03",
+    "label": "Januar 2027",
+    "kind": "swim",
+    "intervals": [
+     {
+      "start": 600,
+      "end": 1020
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dk-toender-svoemmehal",
+  "url": "https://tonderhallerne.dk/svoemmehal-og-spabad/praktisk-information/",
+  "name": "Tønder Svømmehal",
+  "phrases": [
+   "mandag morgen: 06:00 - 08:00",
+   "helligdage: 10.30-16.00",
+   "mandag morgen: 06:00 - 08:00 eftermiddag: 14:00 - 16:00",
+   "onsdag morgen: 06:00 - 08:00 eftermiddag/aften 14:00-20:00",
+   "mandag morgen: 06:00 - 08:00 eftermiddag: 14:00 - 16:00 aften: 18:00 - 20:00",
+   "torsdag morgen: 06:00 - 08:00 eftermiddag: 14:00 - 16:00 aften: 18:00 - 21:00 (fra kl. 20:00 - 21:00",
+   "tirsdag morgen: 06:00 - 08:00 eftermiddag: 14:00 - 16:00 aften: 20:00 - 22:00 ( fra kl. 21:00 - 22:00"
+  ],
+  "hours": [
+   {
+    "label": "Offentlig svømning",
+    "kind": "swim",
+    "week": [
+     [
+      {
+       "start": 360,
+       "end": 480
+      },
+      {
+       "start": 840,
+       "end": 960
+      },
+      {
+       "start": 1080,
+       "end": 1200
+      }
+     ],
+     [
+      {
+       "start": 360,
+       "end": 480
+      },
+      {
+       "start": 840,
+       "end": 960
+      },
+      {
+       "start": 1200,
+       "end": 1260
+      }
+     ],
+     [
+      {
+       "start": 360,
+       "end": 480,
+       "note": "Uge 9-12 ingen åbningstid fra kl. 16-18 (weeks 9-12: no opening 16:00-18:00 within this interval)"
+      },
+      {
+       "start": 840,
+       "end": 1200,
+       "note": "Uge 9-12 ingen åbningstid fra kl. 16-18 (weeks 9-12: no opening 16:00-18:00 within this interval)"
+      }
+     ],
+     [
+      {
+       "start": 360,
+       "end": 480
+      },
+      {
+       "start": 840,
+       "end": 960
+      },
+      {
+       "start": 1080,
+       "end": 1200
+      }
+     ],
+     [
+      {
+       "start": 360,
+       "end": 480,
+       "note": "only morning published ordinary Friday"
+      }
+     ],
+     [
+      {
+       "start": 630,
+       "end": 960
+      }
+     ],
+     [
+      {
+       "start": 630,
+       "end": 960
+      }
+     ]
+    ],
+    "validFrom": "2026-12-11",
+    "validTo": "2027-02-28",
+    "notes": []
+   },
+   {
+    "label": "Aften (kun voksne over 16 år)",
+    "kind": "swim",
+    "week": [
+     [],
+     [
+      {
+       "start": 1260,
+       "end": 1320,
+       "restricted": true
+      }
+     ],
+     [],
+     [
+      {
+       "start": 1200,
+       "end": 1260,
+       "restricted": true
+      }
+     ],
+     [],
+     [],
+     []
+    ],
+    "validFrom": "2026-12-11",
+    "validTo": "2027-02-28",
+    "notes": []
+   }
+  ],
+  "exceptions": [
+   {
+    "from": "2026-12-24",
+    "to": "2026-12-24",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2026-12-25",
+    "to": "2026-12-25",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2026-12-31",
+    "to": "2026-12-31",
+    "kind": "swim",
+    "unconfirmed": true
+   },
+   {
+    "from": "2027-01-01",
+    "to": "2027-01-01",
+    "kind": "swim",
+    "unconfirmed": true
    }
   ]
  },
@@ -2043,47 +3972,17 @@ const entries = [
   "id": "dk-hammel-svoemmehal",
   "url": "https://hichammel.dk/svoemmehal/",
   "name": "Hammel Svømmehal",
-  "ranges": [
-   [
-    360,
-    480
-   ],
-   [
-    540,
-    600
-   ],
-   [
-    600,
-    960
-   ],
-   [
-    660,
-    720
-   ],
-   [
-    840,
-    900
-   ],
-   [
-    870,
-    930
-   ],
-   [
-    870,
-    960
-   ],
-   [
-    1080,
-    1200
-   ],
-   [
-    1200,
-    1290
-   ],
-   [
-    1230,
-    1320
-   ]
+  "phrases": [
+   "mandag 21/12-26: 06:00 - 08:00",
+   "onsdag: 06:00 - 08:00 09:00 - 10:00",
+   "lørdag: 10:00 - 16:00",
+   "mandag: 06:00 - 08:00 11:00 - 12:00",
+   "fredag: 06:00 - 08:00 11:00 - 12:00 14:00 - 15:00",
+   "tirsdag: 11:00 - 12:00 14:30 - 15:30",
+   "stillesvømning 11:00 - 12:00 14:30 - 16:00",
+   "åbningstider d. 26/02-2027 kl. 18.00 - 20.00",
+   "stillesvømning 11:00 - 12:00 14:30 - 16:00 20:00 - 21:30",
+   "stillesvømning 20:30 - 22:00"
   ],
   "hours": [
    {
@@ -2186,1303 +4085,92 @@ const entries = [
     ],
     "validFrom": "2026-12-11",
     "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://hichammel.dk/svoemmehal/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "notes": []
    }
-  ]
- },
- {
-  "id": "dk-lystrup-svoemmehal",
-  "url": "https://www.lystrupsvoemning.dk/offentlig-svoemning/",
-  "name": "Lystrup Svømmehal",
-  "ranges": [
-   [
-    360,
-    480
-   ],
-   [
-    480,
-    630
-   ],
-   [
-    540,
-    600
-   ],
-   [
-    720,
-    900
-   ],
-   [
-    720,
-    1080
-   ],
-   [
-    750,
-    900
-   ],
-   [
-    1020,
-    1080
-   ],
-   [
-    1170,
-    1290
-   ],
-   [
-    1185,
-    1245
-   ],
-   [
-    1200,
-    1290
-   ]
   ],
-  "hours": [
+  "exceptions": [
    {
-    "label": "Offentlig svømning",
+    "from": "2026-12-21",
+    "to": "2026-12-21",
     "kind": "swim",
-    "week": [
-     [
-      {
-       "start": 750,
-       "end": 900,
-       "restricted": true
-      }
-     ],
-     [],
-     [
-      {
-       "start": 750,
-       "end": 900,
-       "restricted": true
-      }
-     ],
-     [],
-     [
-      {
-       "start": 750,
-       "end": 900,
-       "restricted": true
-      }
-     ],
-     [
-      {
-       "start": 720,
-       "end": 900,
-       "note": "begge bassiner, 25m lukket 15:00-17:00 (warm pool presumably open through; split conservatively)"
-      },
-      {
-       "start": 1020,
-       "end": 1080,
-       "note": "begge bassiner, 25m lukket 15:00-17:00 (warm pool presumably open through; split conservatively)"
-      }
-     ],
-     [
-      {
-       "start": 720,
-       "end": 1080,
-       "note": "begge bassiner"
-      }
-     ]
-    ],
-    "validFrom": "2026-12-11",
-    "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://www.lystrupsvoemning.dk/offentlig-svoemning/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "intervals": [
+     {
+      "start": 360,
+      "end": 480
+     },
+     {
+      "start": 660,
+      "end": 900
+     }
+    ]
    },
    {
-    "label": "VoksenMotion",
+    "from": "2026-12-22",
+    "to": "2026-12-22",
     "kind": "swim",
-    "week": [
-     [
-      {
-       "start": 1200,
-       "end": 1290,
-       "restricted": true
-      }
-     ],
-     [
-      {
-       "start": 1185,
-       "end": 1245,
-       "restricted": true
-      }
-     ],
-     [
-      {
-       "start": 360,
-       "end": 480,
-       "note": "begge bassiner"
-      },
-      {
-       "start": 1170,
-       "end": 1290,
-       "note": "varmtvandsbassin åbner først 20.30"
-      }
-     ],
-     [
-      {
-       "start": 360,
-       "end": 480,
-       "note": "begge bassiner"
-      },
-      {
-       "start": 1170,
-       "end": 1290,
-       "restricted": true
-      }
-     ],
-     [],
-     [
-      {
-       "start": 480,
-       "end": 630,
-       "restricted": true
-      }
-     ],
-     [
-      {
-       "start": 540,
-       "end": 600,
-       "restricted": true
-      }
-     ]
-    ],
-    "validFrom": "2026-12-11",
-    "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://www.lystrupsvoemning.dk/offentlig-svoemning/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
-   }
-  ]
- },
- {
-  "id": "dk-braedstrup-svoemmehal",
-  "url": "https://sportshallerne.dk/aabningstider-og-priser/",
-  "name": "Brædstrup Svømmehal",
-  "ranges": [
-   [
-    360,
-    465
-   ],
-   [
-    600,
-    930
-   ],
-   [
-    630,
-    750
-   ],
-   [
-    630,
-    855
-   ],
-   [
-    675,
-    765
-   ],
-   [
-    900,
-    1035
-   ],
-   [
-    1110,
-    1260
-   ],
-   [
-    1140,
-    1260
-   ]
-  ],
-  "hours": [
-   {
-    "label": "Morgensvøm",
-    "kind": "swim",
-    "week": [
-     [
-      {
-       "start": 360,
-       "end": 465,
-       "note": "alle 3 bassiner"
-      }
-     ],
-     [],
-     [],
-     [
-      {
-       "start": 360,
-       "end": 465
-      }
-     ],
-     [],
-     [],
-     []
-    ],
-    "validFrom": "2026-12-11",
-    "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://sportshallerne.dk/aabningstider-og-priser/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "intervals": [
+     {
+      "start": 660,
+      "end": 900
+     },
+     {
+      "start": 1080,
+      "end": 1200
+     }
+    ]
    },
    {
-    "label": "Offentlig svømning",
+    "from": "2026-12-23",
+    "to": "2026-12-27",
     "kind": "swim",
-    "week": [
-     [],
-     [
-      {
-       "start": 900,
-       "end": 1035
-      },
-      {
-       "start": 1110,
-       "end": 1260
-      }
-     ],
-     [],
-     [],
-     [
-      {
-       "start": 675,
-       "end": 765,
-       "note": "fredag aften ung aften uge 45-11"
-      },
-      {
-       "start": 1110,
-       "end": 1260,
-       "note": "fredag aften ung aften uge 45-11"
-      }
-     ],
-     [
-      {
-       "start": 630,
-       "end": 855
-      }
-     ],
-     [
-      {
-       "start": 600,
-       "end": 930
-      }
-     ]
-    ],
-    "validFrom": "2026-12-11",
-    "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://sportshallerne.dk/aabningstider-og-priser/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "intervals": []
    },
    {
-    "label": "Stilleaften",
+    "from": "2026-12-28",
+    "to": "2026-12-28",
     "kind": "swim",
-    "week": [
-     [],
-     [],
-     [],
-     [
-      {
-       "start": 1140,
-       "end": 1260,
-       "restricted": true
-      }
-     ],
-     [],
-     [],
-     []
-    ],
-    "validFrom": "2026-12-11",
-    "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://sportshallerne.dk/aabningstider-og-priser/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "intervals": [
+     {
+      "start": 360,
+      "end": 480
+     },
+     {
+      "start": 600,
+      "end": 900
+     }
+    ]
    },
    {
-    "label": "Ekstra åbent varmtvandsbassin",
+    "from": "2026-12-29",
+    "to": "2026-12-29",
     "kind": "swim",
-    "week": [
-     [
-      {
-       "start": 630,
-       "end": 750,
-       "restricted": true
-      }
-     ],
-     [
-      {
-       "start": 630,
-       "end": 750,
-       "restricted": true
-      }
-     ],
-     [
-      {
-       "start": 630,
-       "end": 750,
-       "restricted": true
-      }
-     ],
-     [
-      {
-       "start": 630,
-       "end": 750,
-       "restricted": true
-      }
-     ],
-     [],
-     [],
-     []
-    ],
-    "validFrom": "2026-12-11",
-    "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://sportshallerne.dk/aabningstider-og-priser/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
-   }
-  ]
- },
- {
-  "id": "dk-roedding-centret",
-  "url": "https://rcentret.dk/om-os/aabningstider/",
-  "name": "Rødding Centret",
-  "ranges": [
-   [
-    360,
-    480
-   ],
-   [
-    480,
-    600
-   ],
-   [
-    480,
-    720
-   ],
-   [
-    600,
-    1020
-   ],
-   [
-    780,
-    1020
-   ],
-   [
-    900,
-    1080
-   ],
-   [
-    1200,
-    1320
-   ]
-  ],
-  "hours": [
-   {
-    "label": "Offentlig svømning",
-    "kind": "swim",
-    "week": [
-     [
-      {
-       "start": 360,
-       "end": 480,
-       "note": "06-08 morgensvømning; helsebad only 06-08+09-10"
-      },
-      {
-       "start": 480,
-       "end": 720,
-       "note": "06-08 morgensvømning; helsebad only 06-08+09-10"
-      }
-     ],
-     [],
-     [
-      {
-       "start": 360,
-       "end": 480
-      },
-      {
-       "start": 900,
-       "end": 1080
-      }
-     ],
-     [],
-     [
-      {
-       "start": 360,
-       "end": 480,
-       "note": "helsebad 06-08+15-18 only"
-      },
-      {
-       "start": 480,
-       "end": 600,
-       "note": "helsebad 06-08+15-18 only"
-      },
-      {
-       "start": 900,
-       "end": 1080,
-       "note": "helsebad 06-08+15-18 only"
-      }
-     ],
-     [
-      {
-       "start": 780,
-       "end": 1020
-      }
-     ],
-     [
-      {
-       "start": 600,
-       "end": 1020
-      }
-     ]
-    ],
-    "validFrom": "2026-12-11",
-    "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://rcentret.dk/om-os/aabningstider/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "intervals": [
+     {
+      "start": 600,
+      "end": 900
+     }
+    ]
    },
    {
-    "label": "Stilleaften",
+    "from": "2026-12-30",
+    "to": "2026-12-30",
     "kind": "swim",
-    "week": [
-     [],
-     [
-      {
-       "start": 1200,
-       "end": 1320,
-       "note": "vipper/rutsjebane/klatrevæg closed Tue evening"
-      }
-     ],
-     [],
-     [],
-     [],
-     [],
-     []
-    ],
-    "validFrom": "2026-12-11",
-    "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://rcentret.dk/om-os/aabningstider/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
-   }
-  ]
- },
- {
-  "id": "dk-sportscenter-danmark",
-  "url": "https://sportscenterdk.com/information/aabningstider/",
-  "name": "Sportscenter Danmark",
-  "ranges": [
-   [
-    330,
-    1200
-   ],
-   [
-    330,
-    1320
-   ],
-   [
-    420,
-    1200
-   ]
-  ],
-  "hours": [
-   {
-    "label": "Offentlig svømning",
-    "kind": "swim",
-    "week": [
-     [
-      {
-       "start": 330,
-       "end": 1320,
-       "note": "spaområde 18+ 20.00-22.00; before 08.00 contact lifeguard"
-      }
-     ],
-     [
-      {
-       "start": 330,
-       "end": 1320,
-       "note": "spaområde 18+ 20.00-22.00; before 08.00 contact lifeguard"
-      }
-     ],
-     [
-      {
-       "start": 330,
-       "end": 1320,
-       "note": "spaområde 18+ 20.00-22.00; before 08.00 contact lifeguard"
-      }
-     ],
-     [
-      {
-       "start": 330,
-       "end": 1320,
-       "note": "spaområde 18+ 20.00-22.00; before 08.00 contact lifeguard"
-      }
-     ],
-     [
-      {
-       "start": 330,
-       "end": 1200
-      }
-     ],
-     [
-      {
-       "start": 420,
-       "end": 1200
-      }
-     ],
-     [
-      {
-       "start": 420,
-       "end": 1200
-      }
-     ]
-    ],
-    "validFrom": "2026-12-11",
-    "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://sportscenterdk.com/information/aabningstider/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
-   }
-  ]
- },
- {
-  "id": "dk-billund-bad",
-  "url": "https://billund-bad.dk/aabningstider/",
-  "name": "Billund Bad",
-  "ranges": [
-   [
-    360,
-    465
-   ],
-   [
-    420,
-    540
-   ],
-   [
-    600,
-    900
-   ],
-   [
-    630,
-    705
-   ],
-   [
-    840,
-    990
-   ],
-   [
-    840,
-    1050
-   ],
-   [
-    1080,
-    1260
-   ]
-  ],
-  "hours": [
-   {
-    "label": "Morgensvømning",
-    "kind": "swim",
-    "week": [
-     [
-      {
-       "start": 360,
-       "end": 465
-      }
-     ],
-     [
-      {
-       "start": 360,
-       "end": 465
-      }
-     ],
-     [
-      {
-       "start": 360,
-       "end": 465
-      }
-     ],
-     [
-      {
-       "start": 360,
-       "end": 465
-      }
-     ],
-     [
-      {
-       "start": 360,
-       "end": 465
-      }
-     ],
-     [
-      {
-       "start": 420,
-       "end": 540
-      }
-     ],
-     []
-    ],
-    "validFrom": "2026-12-11",
-    "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://billund-bad.dk/aabningstider/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "intervals": [
+     {
+      "start": 360,
+      "end": 480
+     },
+     {
+      "start": 600,
+      "end": 900
+     }
+    ]
    },
    {
-    "label": "Svømmehal/Wellness",
+    "from": "2026-12-31",
+    "to": "2027-01-01",
     "kind": "swim",
-    "week": [
-     [],
-     [
-      {
-       "start": 630,
-       "end": 705
-      },
-      {
-       "start": 840,
-       "end": 1050
-      }
-     ],
-     [],
-     [
-      {
-       "start": 630,
-       "end": 705
-      },
-      {
-       "start": 840,
-       "end": 990
-      }
-     ],
-     [
-      {
-       "start": 1080,
-       "end": 1260
-      }
-     ],
-     [
-      {
-       "start": 600,
-       "end": 900
-      }
-     ],
-     [
-      {
-       "start": 600,
-       "end": 900
-      }
-     ]
-    ],
-    "validFrom": "2026-12-11",
-    "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://billund-bad.dk/aabningstider/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
-   }
-  ]
- },
- {
-  "id": "dk-grindsted-svoemmehal",
-  "url": "https://www.magion.dk/svoemmehallen/%C3%A5bningstider-i-magion-svoemmehal/%C3%A5bningstider-svoemmehal/",
-  "name": "Grindsted Svømmehal (MAGION)",
-  "ranges": [
-   [
-    345,
-    480
-   ],
-   [
-    420,
-    510
-   ],
-   [
-    540,
-    900
-   ],
-   [
-    660,
-    720
-   ],
-   [
-    720,
-    960
-   ],
-   [
-    795,
-    1110
-   ],
-   [
-    840,
-    960
-   ],
-   [
-    1020,
-    1260
-   ]
-  ],
-  "hours": [
-   {
-    "label": "Offentlig svømning",
-    "kind": "swim",
-    "week": [
-     [
-      {
-       "start": 345,
-       "end": 480,
-       "note": "14-16 forbeholdt handicappede - men alle er velkomne"
-      },
-      {
-       "start": 840,
-       "end": 960,
-       "note": "14-16 forbeholdt handicappede - men alle er velkomne"
-      }
-     ],
-     [
-      {
-       "start": 345,
-       "end": 480
-      },
-      {
-       "start": 795,
-       "end": 1110
-      }
-     ],
-     [
-      {
-       "start": 345,
-       "end": 480
-      },
-      {
-       "start": 660,
-       "end": 720
-      },
-      {
-       "start": 840,
-       "end": 960
-      }
-     ],
-     [
-      {
-       "start": 345,
-       "end": 480
-      },
-      {
-       "start": 840,
-       "end": 960
-      }
-     ],
-     [
-      {
-       "start": 345,
-       "end": 480
-      },
-      {
-       "start": 1020,
-       "end": 1260
-      }
-     ],
-     [
-      {
-       "start": 420,
-       "end": 510
-      },
-      {
-       "start": 720,
-       "end": 960
-      }
-     ],
-     [
-      {
-       "start": 540,
-       "end": 900
-      }
-     ]
-    ],
-    "validFrom": "2026-12-11",
-    "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://www.magion.dk/svoemmehallen/%C3%A5bningstider-i-magion-svoemmehal/%C3%A5bningstider-svoemmehal/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
-   }
-  ]
- },
- {
-  "id": "dk-arrild-svoemmehal",
-  "url": "https://arrild-svoemmehal.dk/information/aabningstider/",
-  "name": "Arrild Svømmehal",
-  "ranges": [
-   [
-    600,
-    720
-   ],
-   [
-    600,
-    960
-   ],
-   [
-    780,
-    1020
-   ],
-   [
-    900,
-    1080
-   ],
-   [
-    900,
-    1110
-   ],
-   [
-    900,
-    1140
-   ],
-   [
-    900,
-    1200
-   ],
-   [
-    1110,
-    1230
-   ]
-  ],
-  "hours": [
-   {
-    "label": "Offentlig svømning",
-    "kind": "swim",
-    "week": [
-     [],
-     [
-      {
-       "start": 600,
-       "end": 720
-      },
-      {
-       "start": 900,
-       "end": 1200
-      }
-     ],
-     [
-      {
-       "start": 900,
-       "end": 1110
-      }
-     ],
-     [
-      {
-       "start": 600,
-       "end": 720
-      },
-      {
-       "start": 900,
-       "end": 1080
-      }
-     ],
-     [
-      {
-       "start": 900,
-       "end": 1140
-      }
-     ],
-     [
-      {
-       "start": 780,
-       "end": 1020
-      }
-     ],
-     [
-      {
-       "start": 600,
-       "end": 960
-      }
-     ]
-    ],
-    "validFrom": "2026-12-11",
-    "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://arrild-svoemmehal.dk/information/aabningstider/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
-   },
-   {
-    "label": "Stilleaften",
-    "kind": "swim",
-    "week": [
-     [],
-     [],
-     [
-      {
-       "start": 1110,
-       "end": 1230,
-       "restricted": true
-      }
-     ],
-     [],
-     [],
-     [],
-     []
-    ],
-    "validFrom": "2026-12-11",
-    "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://arrild-svoemmehal.dk/information/aabningstider/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
-   }
-  ]
- },
- {
-  "id": "dk-skaerbaekcentret-svoemmehal",
-  "url": "https://skaerbaekcentret.dk/aktivitetscenter/aktivitetscenter/aabningstider-i-svoemmehallen",
-  "name": "Skærbækcentret Svømmehal",
-  "ranges": [
-   [
-    360,
-    480
-   ],
-   [
-    600,
-    720
-   ],
-   [
-    600,
-    1020
-   ],
-   [
-    840,
-    960
-   ],
-   [
-    870,
-    960
-   ],
-   [
-    1080,
-    1260
-   ],
-   [
-    1140,
-    1260
-   ],
-   [
-    1170,
-    1260
-   ]
-  ],
-  "hours": [
-   {
-    "label": "Offentlig svømning",
-    "kind": "swim",
-    "week": [
-     [
-      {
-       "start": 870,
-       "end": 960,
-       "note": "valid 19.10.2026-20.12.2026, special weeks/holidays excepted"
-      },
-      {
-       "start": 1170,
-       "end": 1260,
-       "note": "valid 19.10.2026-20.12.2026, special weeks/holidays excepted"
-      }
-     ],
-     [
-      {
-       "start": 360,
-       "end": 480,
-       "note": "valid 19.10.2026-20.12.2026"
-      },
-      {
-       "start": 600,
-       "end": 720,
-       "note": "valid 19.10.2026-20.12.2026"
-      },
-      {
-       "start": 840,
-       "end": 960,
-       "note": "valid 19.10.2026-20.12.2026"
-      },
-      {
-       "start": 1140,
-       "end": 1260,
-       "note": "valid 19.10.2026-20.12.2026"
-      }
-     ],
-     [
-      {
-       "start": 600,
-       "end": 720,
-       "note": "valid 19.10.2026-20.12.2026"
-      },
-      {
-       "start": 840,
-       "end": 960,
-       "note": "valid 19.10.2026-20.12.2026"
-      }
-     ],
-     [
-      {
-       "start": 360,
-       "end": 480,
-       "note": "valid 19.10.2026-20.12.2026"
-      },
-      {
-       "start": 870,
-       "end": 960,
-       "note": "valid 19.10.2026-20.12.2026"
-      }
-     ],
-     [
-      {
-       "start": 600,
-       "end": 720,
-       "note": "valid 19.10.2026-20.12.2026"
-      },
-      {
-       "start": 840,
-       "end": 960,
-       "note": "valid 19.10.2026-20.12.2026"
-      },
-      {
-       "start": 1140,
-       "end": 1260,
-       "note": "valid 19.10.2026-20.12.2026"
-      }
-     ],
-     [
-      {
-       "start": 600,
-       "end": 1020,
-       "note": "valid 19.10.2026-20.12.2026"
-      },
-      {
-       "start": 1140,
-       "end": 1260,
-       "note": "valid 19.10.2026-20.12.2026"
-      }
-     ],
-     [
-      {
-       "start": 600,
-       "end": 1020,
-       "note": "valid 19.10.2026-20.12.2026"
-      }
-     ]
-    ],
-    "validFrom": "2026-12-11",
-    "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://skaerbaekcentret.dk/aktivitetscenter/aktivitetscenter/aabningstider-i-svoemmehallen",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
-   },
-   {
-    "label": "Stilleaften",
-    "kind": "swim",
-    "week": [
-     [],
-     [],
-     [
-      {
-       "start": 1080,
-       "end": 1260,
-       "restricted": true,
-       "note": "valid 19.10.2026-20.12.2026"
-      }
-     ],
-     [],
-     [],
-     [],
-     []
-    ],
-    "validFrom": "2026-12-11",
-    "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://skaerbaekcentret.dk/aktivitetscenter/aktivitetscenter/aabningstider-i-svoemmehallen",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
-   }
-  ]
- },
- {
-  "id": "dk-toender-svoemmehal",
-  "url": "https://tonderhallerne.dk/svoemmehal-og-spabad/praktisk-information/",
-  "name": "Tønder Svømmehal",
-  "ranges": [
-   [
-    360,
-    480
-   ],
-   [
-    630,
-    960
-   ],
-   [
-    840,
-    960
-   ],
-   [
-    840,
-    1200
-   ],
-   [
-    1080,
-    1200
-   ],
-   [
-    1200,
-    1260
-   ],
-   [
-    1260,
-    1320
-   ]
-  ],
-  "hours": [
-   {
-    "label": "Offentlig svømning",
-    "kind": "swim",
-    "week": [
-     [
-      {
-       "start": 360,
-       "end": 480
-      },
-      {
-       "start": 840,
-       "end": 960
-      },
-      {
-       "start": 1080,
-       "end": 1200
-      }
-     ],
-     [
-      {
-       "start": 360,
-       "end": 480
-      },
-      {
-       "start": 840,
-       "end": 960
-      },
-      {
-       "start": 1200,
-       "end": 1260
-      }
-     ],
-     [
-      {
-       "start": 360,
-       "end": 480,
-       "note": "Uge 9-12 ingen åbningstid fra kl. 16-18 (weeks 9-12: no opening 16:00-18:00 within this interval)"
-      },
-      {
-       "start": 840,
-       "end": 1200,
-       "note": "Uge 9-12 ingen åbningstid fra kl. 16-18 (weeks 9-12: no opening 16:00-18:00 within this interval)"
-      }
-     ],
-     [
-      {
-       "start": 360,
-       "end": 480
-      },
-      {
-       "start": 840,
-       "end": 960
-      },
-      {
-       "start": 1080,
-       "end": 1200
-      }
-     ],
-     [
-      {
-       "start": 360,
-       "end": 480,
-       "note": "only morning published ordinary Friday"
-      }
-     ],
-     [
-      {
-       "start": 630,
-       "end": 960
-      }
-     ],
-     [
-      {
-       "start": 630,
-       "end": 960
-      }
-     ]
-    ],
-    "validFrom": "2026-12-11",
-    "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://tonderhallerne.dk/svoemmehal-og-spabad/praktisk-information/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
-   },
-   {
-    "label": "Aften",
-    "kind": "swim",
-    "week": [
-     [],
-     [
-      {
-       "start": 1260,
-       "end": 1320,
-       "restricted": true
-      }
-     ],
-     [],
-     [
-      {
-       "start": 1200,
-       "end": 1260,
-       "restricted": true
-      }
-     ],
-     [],
-     [],
-     []
-    ],
-    "validFrom": "2026-12-11",
-    "validTo": "2027-02-28",
-    "notes": [],
-    "source": {
-     "url": "https://tonderhallerne.dk/svoemmehal-og-spabad/praktisk-information/",
-     "checkedAt": "2026-12-11T09:00:00.000Z"
-    }
+    "intervals": []
    }
   ]
  }
