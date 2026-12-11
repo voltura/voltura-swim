@@ -5,7 +5,7 @@ import { amenityKeys, sectionAmenity, swimmingLength } from "../src/model.ts";
 const regions = new Map(geographyForMarket("dk").municipalities.map(([code, , region]) => [code, region]));
 const localDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen" });
 
-export function auditDanishFilters(catalogue, now, refreshCheckedAt) {
+export function auditDanishFilters(catalogue, now, refreshCheckedAt, filterSources) {
   const date = localDate.format(now);
   const totals = {};
   const sections = catalogue.facilities.flatMap(facility => facility.sections.map(section => {
@@ -22,10 +22,10 @@ export function auditDanishFilters(catalogue, now, refreshCheckedAt) {
       opening: values(section.hours.filter(group => group.kind === "swim" &&
         group.week.some(day => day?.some(interval => !interval.restricted))), group => group.label, group => group.source),
       closure: field(section.closure?.text, Object.values(sources).find(source => source?.url === section.closure?.url && source?.checkedAt)),
-      spa: field(section.spaSource, section.spaSource ? { url: section.spaSource } : undefined),
+      spa: field(section.spaSource, sources.spa ?? (section.spaSource ? { url: section.spaSource } : undefined)),
       environment: field(section.environment),
       booking: field(section.reservationOnly, sources.booking),
-      memberSwimming: field(section.memberSwimming),
+      memberSwimming: field(section.memberSwimming, sources.membership),
       length: values(pools, swimmingLength, () => sources.poolMeasurements),
       temperature: values(pools, pool => (Array.isArray(pool.temperature) ? pool.temperature[0] : pool.temperature) ??
         pool.temperatureMinimum, pool => pool.temperatureSource ?? pool.temperatureMinimumSource),
@@ -55,6 +55,7 @@ export function auditDanishFilters(catalogue, now, refreshCheckedAt) {
     }
     return {
       facility: facility.name, id: section.id, website: section.website, filters,
+      ...(filterSources && { dedicatedFilterSources: filterSources.get(section.id) ?? [] }),
       amenityOutages: amenityKeys.filter(key => section.amenities[key]?.available === true &&
         sectionAmenity(section, key, date).available === false),
     };

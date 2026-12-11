@@ -78,6 +78,24 @@ const darkModeLabels: Record<Exclude<Language, "en">, string> = {
   pl: "Tryb ciemny", fi: "Tumma tila", "pt-BR": "Modo escuro", "pt-PT": "Modo escuro", "zh-TW": "深色模式",
 };
 
+const uiWeightLabels: Record<Exclude<Language, "en">, readonly [label: string, standard: string, light: string]> = {
+  sv: ["Gränssnittets stil", "Standard", "Lätt"],
+  da: ["Brugerfladens stil", "Standard", "Let"],
+  de: ["Oberflächenstil", "Standard", "Leicht"],
+  es: ["Estilo de interfaz", "Predeterminado", "Ligero"],
+  fr: ["Style de l’interface", "Par défaut", "Léger"],
+  is: ["Stíll viðmóts", "Sjálfgefið", "Létt"],
+  it: ["Stile dell’interfaccia", "Predefinito", "Leggero"],
+  ja: ["画面のスタイル", "標準", "軽め"],
+  nl: ["Interfacestijl", "Standaard", "Licht"],
+  nb: ["Grensesnittstil", "Standard", "Lett"],
+  pl: ["Styl interfejsu", "Domyślny", "Lekki"],
+  fi: ["Käyttöliittymän tyyli", "Oletus", "Kevyt"],
+  "pt-BR": ["Estilo da interface", "Padrão", "Leve"],
+  "pt-PT": ["Estilo da interface", "Predefinido", "Leve"],
+  "zh-TW": ["介面樣式", "預設", "輕量"],
+};
+
 export const preferenceTranslations = Object.fromEntries(Object.entries(copy).map(([key, instructions]) => {
   const locale = key as Exclude<Language, "en">;
   const values = instructions.split("|");
@@ -85,7 +103,8 @@ export const preferenceTranslations = Object.fromEntries(Object.entries(copy).ma
   const [sourceOriginal, sourceTranslation] = sourceControls[locale];
   const [hour, minute] = clockLabels[locale];
   const [quarterHours, otherMinutes] = minuteLabels[locale];
+  const [uiWeight, uiWeightDefault, uiWeightLight] = uiWeightLabels[locale];
   return [locale, { ...Object.fromEntries(keys.map((key, index) => [key, values[index]])),
     sourceOriginal, sourceTranslation, otherNotices: otherNotices[locale], hour, minute, quarterHours, otherMinutes,
-    pointerLight: pointerLightLabels[locale], darkMode: darkModeLabels[locale] }];
+    pointerLight: pointerLightLabels[locale], darkMode: darkModeLabels[locale], uiWeight, uiWeightDefault, uiWeightLight }];
 })) as Record<Exclude<Language, "en">, Partial<Record<Message, string>>>;

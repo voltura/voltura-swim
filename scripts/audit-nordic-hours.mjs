@@ -41,9 +41,14 @@ for (const market of codes) {
       const { refreshNordicCatalogue } = await import("./prepare-nordic-catalogue.mjs");
       const checkedAt = now.toISOString();
       const sources = new Map(), diagnostics = [];
+      const filterSources = new Map();
       const refreshed = await refreshNordicCatalogue(catalogue, {
         now, report: line => diagnostics.push(line),
         onDanishTimetableSource: (id, url) => sources.set(id, url),
+        onDanishFilterSource: (id, attempt) => {
+          if (!filterSources.has(id)) filterSources.set(id, []);
+          filterSources.get(id).push(attempt);
+        },
       });
       const counts = { refreshed: 0, sourceWithoutFreshSectionEvidence: 0, noRefreshSource: 0 };
       const sections = refreshed.facilities.flatMap(facility => facility.sections.map(section => {
@@ -58,7 +63,7 @@ for (const market of codes) {
           ...(section.closure && { closure: section.closure }) };
       }));
       const filterAudit = checkDanishFilters ?
-        (await import("./danish-filter-audit.mjs")).auditDanishFilters(refreshed, now, checkedAt) : undefined;
+        (await import("./danish-filter-audit.mjs")).auditDanishFilters(refreshed, now, checkedAt, filterSources) : undefined;
       console.log(JSON.stringify({ market, release, checkedAt, ...counts, sections, diagnostics, filterAudit }, null, 2));
       continue;
     }
