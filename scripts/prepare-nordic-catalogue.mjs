@@ -195,6 +195,9 @@ function applyReviewedSections(candidate, seed, checkedAt) {
       const highlandSeasonReviewed = candidate.market === "is" && section.id === "is-highland-baths"
         && reviewed.sources.visit.url === "https://highlandbase.is/highland-baths"
         && reviewedNotes.some(note => note.startsWith("The baths page advertises public day entry 1 June to 31 October"));
+      const seltjarnarnesMaintenanceReviewed = candidate.market === "is" && section.id === "is-seltjarnarneslaug"
+        && reviewed.sources.visit.url === "https://www.seltjarnarnes.is/is/mannlif-nattura/hreyfing-og-utivist/sundlaugin"
+        && reviewedNotes.some(note => note.includes("fimm virka daga í maí"));
       const priorNotes = (section.visit?.notes ?? []).filter(note =>
         !(grundarfjordurReviewed && note === "Winter hours per the official table: Mon–Fri 07:00–08:00 & 15:00–21:00, Sat 13:00–17:00, Sun closed — resolves the earlier ambiguous table layout.") &&
         !(byltaGymPassReviewed && note === "Kort gilda einnig í Bröttuhlíð á Patreksfirði.") &&
@@ -206,6 +209,7 @@ function applyReviewedSections(candidate, seed, checkedAt) {
         !(gvendarlaugTuesdayReviewed && note === "Þrif á þriðjudögum — laugin opnar aftur 18-22.") &&
         !(geoSeaHoursReviewed && note === "Vetraropnun á forsíðu: mán-fim 16:00-22:00, fös-sun 12:00-22:00.") &&
         !(highlandSeasonReviewed && note === "Almennur aðgangur frá 15. júní til 30. september. Athugaðu færð og lausa tíma.") &&
+        !(seltjarnarnesMaintenanceReviewed && note === "Sundleikfimi 4x í viku. Árleg 5 vikna vorlokun í maí.") &&
         !(thingholtPriceReviewed &&
           note === "Day visitors yes, 4,500 kr (groups of 6+ 4,700 kr incl. sparkling/beer). Age 18+; 12+ 08:00–11:00 with an adult."));
       section.visit = {

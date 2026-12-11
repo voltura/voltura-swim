@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { availability, hoursFor, plannedSwimWindows, timetableHoursFor } from "../src/availability.ts";
-import { earthLagoonUrl, geoSeaHoursUrl, parseEarthLagoonHours, parseGeoSeaHours, parseThelamorkPool,
+import { earthLagoonUrl, fjorubodinHoursUrl, geoSeaHoursUrl, parseEarthLagoonHours, parseFjorubodinHours, parseGeoSeaHours, parseThelamorkPool,
   thelamorkUrl } from "../scripts/north-iceland-pool-hours.mjs";
 import { reykjavikAdmissionUrl, reykjavikTariffNotice } from "../scripts/reykjavik-admission.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
@@ -47,6 +47,18 @@ test("GeoSea shows only the reconciled winter water hours and leaves entry unkno
   assert.equal(hoursFor(section, swim, "2026-12-24"), null);
   assert.deepEqual(plannedSwimWindows(section, swim, now, { date: "2026-12-14", minute: 1020 }), []);
   assert.throws(() => parseGeoSeaHours(icelandic, english.replace("21:45", "21:30"), source), /Missing captured/u);
+});
+
+test("Fjöruböðin displays the ordinary programme without a timed public Planner promise", () => {
+  const html = lines(["Open daily from 9:00 - 20:00",
+    "The beach baths are open during regular hours, and if you wish to visit outside of those times, a pre-booking is required along with key access arranged in advance."]);
+  const terms = lines(["Visitors are expected to pay for the visit in advance on the website fjorubodin.is. The payment is valid for one day and for the whole day."]);
+  const source = { url: fjorubodinHoursUrl, checkedAt };
+  const section = { ...parseFjorubodinHours(html, terms, source), holidays: [] };
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-12"), [{ start: 540, end: 1200 }]);
+  assert.deepEqual(plannedSwimWindows(section, section.hours[0], now, { date: "2026-12-12", minute: 660 }), []);
+  assert.equal(hoursFor(section, section.hours[0], "2026-12-25"), null);
+  assert.throws(() => parseFjorubodinHours(html, "", source), /advance-payment section changed/u);
 });
 
 test("Earth Lagoon keeps the water timetable visible without a walk-in Planner match", () => {

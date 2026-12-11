@@ -11,6 +11,8 @@ export const earthLagoonUrl = "https://www.earthlagoon.is/is";
 export const earthLagoonFaqUrl = "https://www.earthlagoon.is/faq?lang=en";
 export const geoSeaHoursUrl = "https://www.geosea.is/about-us/geosea";
 export const geoSeaEnglishHoursUrl = "https://www.geosea.is/en/about-us/geosea";
+export const fjorubodinHoursUrl = "https://www.fjorubodin.is/";
+export const fjorubodinTermsUrl = "https://www.fjorubodin.is/terms-condition";
 const holidayEnd = "2027-01-02";
 
 const holidayHeader = "21 Dec 22 Dec 23 Dec 24 Dec 25 Dec 26 Dec 27 Dec 28 Dec 29 Dec 30 Dec 31 Dec 1 Jan 2 Jan";
@@ -136,6 +138,25 @@ export function parseGeoSeaHours(icelandic, english, source) {
   };
 }
 
+export function parseFjorubodinHours(html, terms, source) {
+  const today = checkEdition(source);
+  assertCapturedLines(pageLines(load(html)), [
+    "Open daily from 9:00 - 20:00",
+    "The beach baths are open during regular hours, and if you wish to visit outside of those times, a pre-booking is required along with key access arranged in advance.",
+  ]);
+  if (!pageLines(load(terms)).some(line => line.startsWith("Visitors are expected to pay for the visit in advance on the website fjorubodin.is. The payment is valid for one day and for the whole day"))) {
+    throw new Error("Fjöruböðin advance-payment section changed: " + fjorubodinTermsUrl);
+  }
+  const week = Array.from({ length: 7 }, () => [interval("09:00-20:00")]);
+  return {
+    hours: [
+      { ...regularHours("Opnunartími Fjörubaðanna", "swim", week, today, EDITION_END, source), facilityOnly: true },
+      regularHours("Aðgangur með fyrirframgreiðslu", "entry", Array(7).fill(null), today, EDITION_END, source),
+    ],
+    exceptions: CHRISTMAS_DATES.filter(date => date >= today).map(date => ({ from: date, to: date, unconfirmed: true })),
+  };
+}
+
 export const northIcelandVenuesForRefresh = () => [
   {
     slug: "thelamork", url: thelamorkUrl,
@@ -164,6 +185,15 @@ export const northIcelandVenuesForRefresh = () => [
       const [icelandic, english] = await Promise.all([geoSeaHoursUrl, geoSeaEnglishHoursUrl]
         .map(url => fetchNordicSource(url, { fetchImpl })));
       return parseGeoSeaHours(icelandic, english, source);
+    },
+  },
+  {
+    slug: "fjorubodin", url: fjorubodinHoursUrl,
+    async collect(source, _slug, { fetchImpl }) {
+      checkEdition(source);
+      const [html, terms] = await Promise.all([fjorubodinHoursUrl, fjorubodinTermsUrl]
+        .map(url => fetchNordicSource(url, { fetchImpl })));
+      return parseFjorubodinHours(html, terms, source);
     },
   },
 ];

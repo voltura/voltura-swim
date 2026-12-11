@@ -1,10 +1,12 @@
 import { load } from "cheerio";
 import { readSourceResponse } from "./source-response.mjs";
+import { dateIn, ICELAND_TZ } from "./iceland-pool-hours-shared.mjs";
 
 const beerSpa = Object.freeze({ id: "is-bjorbodin", url: "https://www.bjorbodin.is/" });
 const reykholt = Object.freeze({ id: "is-reykholtslaug", url: "https://www.blaskogabyggd.is/is/thjonusta/ithrottir-og-utivist/ithrottamidstodvar-og-sundlaugar-1" });
+const hraunsnef = Object.freeze({ id: "is-hraunsnef-natturubod", url: "https://www.hraunsnef.is/opening-hours" });
 
-export const icelandOfficialClosures = Object.freeze([beerSpa, reykholt]);
+export const icelandOfficialClosures = Object.freeze([beerSpa, reykholt, hraunsnef]);
 
 const normalize = text => text.replace(/\s+/gu, " ").trim();
 const exact = ($, selector, text) => $(selector).filter((_, node) => normalize($(node).text()) === text).length === 1;
@@ -34,7 +36,7 @@ export async function fetchIcelandOfficialClosure(descriptor, checkedAt, fetchIm
       throw new Error("Bjórböðin closure announcement changed");
     }
     closure.text = "Bjórböðin eru lokuð tímabundið. Enginn enduropnunardagur hefur verið tilkynntur.";
-  } else {
+  } else if (official === reykholt) {
     if (!exact($, "h1", "Íþróttamiðstöðvar og sundlaugar") ||
         !exact($, ".entryContent > p", "Í íþróttamiðstöðinni í Reykholti má finna útisundlaug með rennibraut og heitum pottum, kalt ker, líkamsræktaraðstöðu og íþróttasal.") ||
         !exact($, ".entryContent > p", "Athugið að vegna framkvæmda við endurnýjun sundlaugarsvæðisins í Reykholti er sundlaugin og líkamsræktin lokuð. Íþróttahús er opið.")) {
@@ -42,6 +44,18 @@ export async function fetchIcelandOfficialClosure(descriptor, checkedAt, fetchIm
     }
     closure.text = "Sundlaugin og líkamsræktin í Reykholti eru lokaðar vegna framkvæmda. Íþróttahúsið er opið.";
     closure.unavailableAmenities = ["gym"];
+  } else {
+    const baths = $("h2").filter((_, node) => normalize($(node).text()) === "🛁 Náttúruböð");
+    if (baths.length !== 1 || !normalize(baths.parent().text()).endsWith("Desember & janúar Lokað")) {
+      throw new Error("Hraunsnef bathing closure row changed");
+    }
+    delete closure.ongoing;
+    closure.text = "Lokað í desember og janúar.";
+    const today = dateIn({ checkedAt }, ICELAND_TZ);
+    const year = Number(today.slice(0, 4));
+    const winterStartYear = today.slice(5, 7) === "01" ? year - 1 : year;
+    closure.from = `${winterStartYear}-12-01`;
+    closure.to = `${winterStartYear + 1}-01-31`;
   }
   // Cached evidence must not gain a new freshness window on each fetch.
   const evidenceAt = age ? new Date(Date.parse(checkedAt) - age * 1000).toISOString() : checkedAt;

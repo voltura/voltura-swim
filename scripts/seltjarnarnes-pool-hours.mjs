@@ -147,7 +147,10 @@ export function parseSeltjarnarnesPool(html, source, slug = "seltjarnarneslaug")
     });
   }
   return {
-    hours: [regularHours("Opnunartími", "swim", week, EDITION_START, EDITION_END, source)],
+    hours: [
+      { ...regularHours("Opnunartími", "swim", week, EDITION_START, EDITION_END, source), facilityOnly: true },
+      regularHours("Aðgangur að einstökum laugum óstaðfestur", "entry", Array(7).fill(null), EDITION_START, EDITION_END, source),
+    ],
     exceptions,
   };
 }

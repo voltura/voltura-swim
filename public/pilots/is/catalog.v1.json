@@ -2672,9 +2672,117 @@
           "address": "Hauganes, 621 Dalvík",
           "spaName": "Fjöruböðin á Hauganesi",
           "spaSource": "https://www.fjorubodin.is/hauganes-beach",
-          "hours": [],
+          "hours": [
+            {
+              "label": "Opnunartími Fjörubaðanna",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 540,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 1200
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.fjorubodin.is/",
+                "checkedAt": "2026-12-11T10:21:58.350Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            },
+            {
+              "label": "Aðgangur með fyrirframgreiðslu",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.fjorubodin.is/",
+                "checkedAt": "2026-12-11T10:21:58.350Z"
+              },
+              "notes": []
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "unconfirmed": true
+            }
+          ],
           "notices": [],
           "pools": [],
           "amenities": {
@@ -2725,8 +2833,8 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://www.fjorubodin.is/hauganes-beach",
-              "checkedAt": ""
+              "url": "https://www.fjorubodin.is/",
+              "checkedAt": "2026-12-11T10:21:58.350Z"
             },
             "facts": {
               "url": "https://www.fjorubodin.is/hauganes-beach",
@@ -2737,8 +2845,8 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.fjorubodin.is/hauganes-beach",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.fjorubodin.is/",
+              "checkedAt": "2026-12-11T10:21:58.350Z"
             }
           },
           "visit": {
@@ -2748,12 +2856,21 @@
               "Nýtt kaffihús við ströndina með útsýni.",
               "Opið allt árið, daglega 09:00-20:00; pottar kólna sjálfkrafa eftir 20:00; notkun utan opnunartíma aðeins með fyrirvara og ábyrgðarmanni.",
               "Ómannað svæði, vaktað með myndavélum; gestir baða sig á eigin ábyrgð.",
-              "Dagsmiði: fullorðnir 13+ 2.800 kr, börn 6-12 ára 1.000 kr, 0-5 ára frítt."
+              "Dagsmiði: fullorðnir 13+ 2.800 kr, börn 6-12 ára 1.000 kr, 0-5 ára frítt.",
+              "Almennur dagspassi er greiddur fyrirfram. Aðgangur utan almenns opnunartíma krefst sérstakrar bókunar og lyklasamkomulags."
             ],
             "links": [
               {
                 "title": "Opnun og aðgangur",
                 "url": "https://www.fjorubodin.is/hauganes-beach"
+              },
+              {
+                "title": "Opnunartími Fjörubaðanna",
+                "url": "https://www.fjorubodin.is/"
+              },
+              {
+                "title": "Skilmálar dagspassa",
+                "url": "https://www.fjorubodin.is/terms-condition"
               }
             ]
           },
@@ -4056,14 +4173,15 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://akranes.is/thjonusta/fristund/sundlaugar",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.akranes.is/is/gjaldskra-sundlauga/gjaldskra-gudlaugar",
+              "checkedAt": "2026-12-11T10:24:03.503Z"
             }
           },
           "visit": {
             "notes": [
               "Natural sea pool at Langasandur on three levels: viewpoint deck, hot set pool with showers, shallow wading pool; stairs connect the levels to the beach.",
-              "Defined as a natural/leisure pool, open year-round; no opening hours published on the official page."
+              "Defined as a natural/leisure pool, open year-round; no opening hours published on the official page.",
+              "Stakur miði fyrir 18 ára og eldri kostar 2.800 kr. Börn 0–9 ára fá frítt, og 10–17 ára greiða 1.400 kr. nema í fylgd fullorðins. Handhafar árskorts í Jaðarsbakkalaug fá frítt."
             ],
             "links": [
               {
@@ -4073,6 +4191,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/gudlaug"
+              },
+              {
+                "title": "Gjaldskrá og upplýsingar",
+                "url": "https://www.akranes.is/is/gjaldskra-sundlauga/gjaldskra-gudlaugar"
               }
             ]
           },
@@ -4309,7 +4431,7 @@
             },
             "visit": {
               "url": "https://www.heidarbaer.is/sundlaug",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "checkedAt": "2026-12-11T10:24:03.503Z"
             }
           },
           "visit": {
@@ -4317,7 +4439,8 @@
               "Sumaropnun. Athugaðu opnun hjá Heiðarbæ fyrir heimsókn.",
               "Lítil og hugguleg útilaug með einum heitum potti; sólbekkir, sunddót og leikföng.",
               "Sumaropnun eingöngu 15. júní - 31. ágúst, daglega 10:00-22:00; veitingasala 18:00-20:30 á tímabilinu.",
-              "Tjaldsvæði á staðnum; stakir opnunardagar yfir veturinn auglýstir á Facebook — hringja áður en lagt er af stað utan tímabils."
+              "Tjaldsvæði á staðnum; stakir opnunardagar yfir veturinn auglýstir á Facebook — hringja áður en lagt er af stað utan tímabils.",
+              "Stakur fullorðinsmiði kostar 1.200 kr. og handklæðaleiga 500 kr. Síðan gefur opnun 10:00–22:00 án ártals. Opnun tjaldsvæðisins er skráð sérstaklega."
             ],
             "links": [
               {
@@ -4627,8 +4750,8 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://heydalur.is/is/activities",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://heydalur.is/en/activities",
+              "checkedAt": "2026-12-11T10:26:07.140Z"
             }
           },
           "visit": {
@@ -4636,7 +4759,8 @@
               "Dagsgestir greiða stakan aðgang að sundlaug og heitum pottum.",
               "Sundlaug og heitur pottur í gróðurhúsi (gamla fjárhúsinu); tveir útipottar úr fjörugrjóti og skeljasandi; náttúrulaug á Galtarhrygg í göngufæri.",
               "Öll dvöl og notkun á eigin ábyrgð; börn aðeins í fylgd fullorðinna.",
-              "Aðgangur innifalinn fyrir hótel- og tjaldgesti; dagsgestir greiða."
+              "Aðgangur innifalinn fyrir hótel- og tjaldgesti; dagsgestir greiða.",
+              "Rekstraraðili gefur 23–28 °C í innilauginni í gróðurhúsinu og um 40 °C í heita pottinum við hana. Sólarhringsaðgangur er auglýstur fyrir gesti gististaðarins. Sérstakir tímar dagsgesta eru ekki tilgreindir."
             ],
             "links": [
               {
@@ -4646,6 +4770,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/heydalur"
+              },
+              {
+                "title": "Laugar og aðgangur gesta",
+                "url": "https://heydalur.is/en/activities"
               }
             ]
           },
@@ -5136,7 +5264,7 @@
             },
             "visit": {
               "url": "https://hraunborgircamping.is/sundlaug/",
-              "checkedAt": "2026-12-10T22:30:00.000Z"
+              "checkedAt": "2026-12-11T10:26:07.140Z"
             }
           },
           "visit": {
@@ -5144,7 +5272,8 @@
               "Dagsmiði gildir á valinni dagsetningu.",
               "Countryside pool, hot tubs and sauna; sun loungers; ice-cold drinks served directly to the hot tubs.",
               "Day ticket online, no time limit, no guest cap in the booking system: adults 1,800 kr, children 7-14 900 kr, 6 and under free.",
-              "Pool area can be hired privately for events, with catering."
+              "Pool area can be hired privately for events, with catering.",
+              "Rekstraraðili birtir opnun 11:00–21:00 á virkum dögum og 09:00–23:00 um helgar án dagsetts vetrartímabils. Hægt er að kaupa dagsmiða fyrir valinn dag eða bóka einkaleigu sérstaklega."
             ],
             "links": [
               {
@@ -5194,8 +5323,8 @@
           "holidays": [],
           "notices": [],
           "closure": {
-            "text": "Lokað í desember og janúar.",
             "url": "https://www.hraunsnef.is/opening-hours",
+            "text": "Lokað í desember og janúar.",
             "from": "2026-12-01",
             "to": "2027-01-31"
           },
@@ -5251,7 +5380,11 @@
             },
             "visit": {
               "url": "https://www.hraunsnef.is/nature-baths",
-              "checkedAt": "2026-12-08T00:00:00.000Z"
+              "checkedAt": "2026-12-11T10:21:58.350Z"
+            },
+            "status": {
+              "url": "https://www.hraunsnef.is/opening-hours",
+              "checkedAt": "2026-12-11T10:21:58.350Z"
             }
           },
           "visit": {
@@ -5259,12 +5392,17 @@
               "Stakur aðgangur er í boði. Afgreiðslutími er árstíðabundinn.",
               "Nature baths: hot pool, cold tub, shallow wading pool and sauna; restaurant on site.",
               "Seasonal: Apr–Sep daily 12:00–21:00; Mar & Oct 17:00–21:00; Feb & Nov Fri & Sat 17:00–21:00; closed Dec & Jan — closed now (Dec 2026); weather-dependent.",
-              "Day visitors welcome, no prebooking."
+              "Day visitors welcome, no prebooking.",
+              "Stakur aðgangur kostar 4.900 kr. fyrir fullorðna, 3.500 kr. fyrir 3–12 ára og er ókeypis fyrir 0–2 ára. Hótelgestir fá 20% afslátt."
             ],
             "links": [
               {
                 "title": "Opnunartími",
                 "url": "https://www.hraunsnef.is/opening-hours"
+              },
+              {
+                "title": "Verðskrá náttúrubaðanna",
+                "url": "https://www.hraunsnef.is/nature-baths"
               }
             ]
           },
@@ -5337,11 +5475,16 @@
             "facts": {
               "url": "https://laug.is/laug/hreppslaug",
               "checkedAt": "2026-12-07T16:58:48.450Z"
+            },
+            "visit": {
+              "url": "https://www.west.is/en/experiences/activities/swimming-pools/hreppslaug-swimming-pool",
+              "checkedAt": "2026-12-11T10:26:07.140Z"
             }
           },
           "visit": {
             "notes": [
-              "Sumarlaug. Athugaðu opnun fyrir heimsókn."
+              "Sumarlaug. Athugaðu opnun fyrir heimsókn.",
+              "Upplifðu Vesturland segir að sumaropnun sé án bókunar og laugin lokuð yfir veturinn. Tveir heitir pottar, sána, útisturta og kaldur pottur eru á staðnum. Starfstími næsta sumars hefur ekki verið dagsettur."
             ],
             "links": [
               {
@@ -5351,6 +5494,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/hreppslaug"
+              },
+              {
+                "title": "Sumaropnun og aðstaða",
+                "url": "https://www.west.is/en/experiences/activities/swimming-pools/hreppslaug-swimming-pool"
               }
             ]
           },
@@ -6488,7 +6635,7 @@
             },
             "visit": {
               "url": "https://en.kef.is/kefspa",
-              "checkedAt": "2026-12-10T21:26:00.000Z"
+              "checkedAt": "2026-12-11T10:26:07.140Z"
             }
           },
           "visit": {
@@ -6499,7 +6646,8 @@
               "Open to everyone; day access bookable (SPA 8,800 ISK, Fitness 6,800 ISK). Private club membership is optional, not required.",
               "Sauna bookable for groups of up to 20 people.",
               "Versace Bar and Bröns restaurant on site (Bröns open Sat–Sun 11:30–15:00); massage suite with treatments at extra cost.",
-              "Snow room and infrared cabins confirmed on the operator's own story page; hot tubs likewise."
+              "Snow room and infrared cabins confirmed on the operator's own story page; hot tubs likewise.",
+              "Fullur dagsaðgangur á 8.800 kr. innifelur heilsulind, líkamsrækt, slopp, handklæði og inniskó. Ódýrari aðgangur á 6.800 kr. er fyrir líkamsrækt. Gestir geta keypt stakan aðgang án klúbbaðildar."
             ],
             "links": [
               {
@@ -10976,7 +11124,7 @@
             },
             "visit": {
               "url": "https://www.kopavogur.is/lif-i-baenum/hreyfing-og-utivist/sundlaugar/salalaug",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "checkedAt": "2026-12-11T10:24:03.503Z"
             },
             "poolMeasurements": {
               "url": "https://www.kopavogur.is/lif-i-baenum/hreyfing-og-utivist/sundlaugar/salalaug",
@@ -10987,7 +11135,8 @@
             "notes": [
               "25 m útilaug með 6 keppnisbrautum; innilaug 16,67 x 10 m, 33-34 °C, fyrir yngri sundgesti; Iðulaug með vatns- og loftnuddi.",
               "Tveir heitir pottar (38 °C og 42 °C), rennibraut, vatnsorgel. Engin sána og ekkert gufubað/eimbað er nefnt á opinberu síðunni.",
-              "Börn yngri en 18 ára, öryrkjar og 67 ára og eldri fá frítt í sund."
+              "Börn yngri en 18 ára, öryrkjar og 67 ára og eldri fá frítt í sund.",
+              "Stakur miði kostar 1.330 kr. Börn yngri en 18 ára, öryrkjar og gestir 67 ára og eldri fá frítt í sund. Rafrænt árskort gildir í báðum sundlaugum Kópavogs."
             ],
             "links": [
               {
@@ -11735,9 +11884,133 @@
             64.15044,
             -21.9919346
           ],
-          "hours": [],
+          "hours": [
+            {
+              "label": "Opnunartími",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 390,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 1170
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 1170
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-08",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://seltjarnarnes.is/is/ibuar/ithrottir-og-tomstundir/sundlaug",
+                "checkedAt": "2026-12-11T10:24:03.503Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            },
+            {
+              "label": "Aðgangur að einstökum laugum óstaðfestur",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-08",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://seltjarnarnes.is/is/ibuar/ithrottir-og-tomstundir/sundlaug",
+                "checkedAt": "2026-12-11T10:24:03.503Z"
+              },
+              "notes": []
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 750
+                }
+              ]
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 750
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": []
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -11807,16 +12080,16 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://laug.is/laug/seltjarnarneslaug",
-              "checkedAt": ""
+              "url": "https://seltjarnarnes.is/is/ibuar/ithrottir-og-tomstundir/sundlaug",
+              "checkedAt": "2026-12-11T10:24:03.503Z"
             },
             "facts": {
               "url": "https://www.seltjarnarnes.is/is/ibuar/ithrottir-og-tomstundir/sundlaug",
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.seltjarnarnes.is/is/ibuar/ithrottir-og-tomstundir/sundlaug",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.seltjarnarnes.is/is/mannlif-nattura/hreyfing-og-utivist/sundlaugin",
+              "checkedAt": "2026-12-11T10:24:03.503Z"
             },
             "poolMeasurements": {
               "url": "https://www.seltjarnarnes.is/is/ibuar/ithrottir-og-tomstundir/sundlaug",
@@ -11828,12 +12101,16 @@
               "25 m sundlaug með 4 brautum (29 °C); barnalaug 48 m², 90 cm djúp (35 °C); barnavaðlaug 40 cm djúp (36-38 °C). Steinefnaríkt vatn beint úr borholu, gott fyrir viðkvæma húð og exem.",
               "4 heitir pottar (einn nuddpottur, 38-44 °C), 2 kaldir pottar (4-8 °C), eimbað (40-50 °C), rennibraut, leiktæki fyrir börn. Sána var byggð við endurgerð laugarinnar (opinber frétt).",
               "Sérklefi fyrir fatlaða og eldri borgara — aðstoðarmaður óháð kyni getur fylgt. World Class líkamsrækt er aðliggjandi sér rekstraraðili, ekki hluti sundlaugarinnar.",
-              "Sundleikfimi 4x í viku. Árleg 5 vikna vorlokun í maí."
+              "Árleg vorlokun er fimm virka daga í maí og nákvæmir dagar eru auglýstir sérstaklega. Sveitarfélagið birtir aðskilda skólasundstíma fyrir stóru og litlu laugina og sundleikfimi fjórum sinnum í viku. Opnun laugarinnar segir ekki hvaða brautir eru lausar."
             ],
             "links": [
               {
                 "title": "Opnun og aðgangur",
                 "url": "https://laug.is/laug/seltjarnarneslaug"
+              },
+              {
+                "title": "Skólasund, sundleikfimi og upplýsingar um laugina",
+                "url": "https://www.seltjarnarnes.is/is/mannlif-nattura/hreyfing-og-utivist/sundlaugin"
               }
             ]
           },
@@ -15802,8 +16079,8 @@
               "checkedAt": "2026-12-10T22:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.hornafjordur.is/thjonusta/ithrottir-og-fristundir/ithrottamannvirki/sundlaug-hafnar",
-              "checkedAt": "2026-12-10T22:30:00.000Z"
+              "url": "https://www.hornafjordur.is/media/auglysingar/Gjaldskra-sundlaugar-2026.pdf",
+              "checkedAt": "2026-12-11T10:24:03.503Z"
             },
             "poolMeasurements": {
               "url": "https://www.hornafjordur.is/thjonusta/ithrottir-og-fristundir/ithrottamannvirki/sundlaug-hafnar",
@@ -15813,7 +16090,8 @@
           "visit": {
             "notes": [
               "25 x 8.5 m outdoor pool (opened Apr 2009), wading pool, 2 hot tubs (1 massage tub), steam bath, 3 slides.",
-              "Steam room on site."
+              "Steam room on site.",
+              "Í gjaldskrá 2026 kostar eitt sund 1.450 kr. fyrir fullorðna. Gestir 67 ára og eldri greiða 620 kr. og frítt er fyrir börn að 18 ára aldri og öryrkja."
             ],
             "links": [
               {
@@ -15823,6 +16101,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/sundlaug-hafnar-i-hornafirdi"
+              },
+              {
+                "title": "Gjaldskrá og upplýsingar",
+                "url": "https://www.hornafjordur.is/media/auglysingar/Gjaldskra-sundlaugar-2026.pdf"
               }
             ]
           },
@@ -16247,7 +16529,7 @@
             },
             "visit": {
               "url": "https://www.kopavogur.is/lif-i-baenum/hreyfing-og-utivist/sundlaugar/kopavogslaug",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "checkedAt": "2026-12-11T10:24:03.503Z"
             },
             "poolMeasurements": {
               "url": "https://www.kopavogur.is/lif-i-baenum/hreyfing-og-utivist/sundlaugar/kopavogslaug",
@@ -16259,7 +16541,8 @@
               "Þrjár laugar: 50 m útilaug, 25 m innilaug, 10 m innilaug; þrjár rennibrautir úti (ein minni fyrir yngstu börnin).",
               "Sjö heitir pottar þar á meðal nuddpottur og buslupottur fyrir börn, kaldur pottur, gufubað og eimbað — en engin þurr sána.",
               "Heilsuræktarstöð í sömu byggingu. Börn yngri en 18 ára, öryrkjar og 67 ára og eldri fá frítt í sund.",
-              "Jóladagur (25. des.) vantar í opinberu jólatöfluna — hvorki opið né lokað er gefið upp."
+              "Jóladagur (25. des.) vantar í opinberu jólatöfluna — hvorki opið né lokað er gefið upp.",
+              "Stakur miði kostar 1.330 kr. Börn yngri en 18 ára, öryrkjar og gestir 67 ára og eldri fá frítt í sund. Rafrænt árskort gildir í báðum sundlaugum Kópavogs."
             ],
             "links": [
               {
@@ -19335,8 +19618,8 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://hunavellir.is/campsite/",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://hunavellir.is/tjaldsvaedid-hunavollum/",
+              "checkedAt": "2026-12-11T10:24:03.503Z"
             },
             "poolMeasurements": {
               "url": "https://hunavellir.is/campsite/",
@@ -19347,12 +19630,17 @@
             "notes": [
               "Sundlaug og heitur pottur á tjaldsvæðinu. Sjá árstíðabundna opnun og sundgjald á vef rekstraraðila.",
               "17 m outdoor geothermal pool + hot tub, south-facing; campsite May–Oct.",
-              "Pool and hot tub open 09:00–21:00 with day pricing (adults 1,500 ISK) — day visitors can pay for pool access (resolves earlier uncertainty)."
+              "Pool and hot tub open 09:00–21:00 with day pricing (adults 1,500 ISK) — day visitors can pay for pool access (resolves earlier uncertainty).",
+              "Í verðskrá 2026 stendur að sund og heitir pottar séu opin 09:00–21:00 á starfstíma tjaldsvæðisins. Stakur miði fyrir 18–66 ára kostar 1.500 kr. og aðgangur að þreksal er innifalinn."
             ],
             "links": [
               {
                 "title": "Aðgangur og upplýsingar",
                 "url": "https://hunavellir.is/campsite/"
+              },
+              {
+                "title": "Gjaldskrá og upplýsingar",
+                "url": "https://hunavellir.is/tjaldsvaedid-hunavollum/"
               }
             ]
           },
@@ -21326,7 +21614,7 @@
               "available": true,
               "source": {
                 "url": "https://www.grenivik.is/is/thjonusta/ithrottir-tomstundir/sundlaug",
-                "checkedAt": "2026-12-10T21:30:00.000Z"
+                "checkedAt": "2026-12-11T10:24:03.503Z"
               }
             },
             "cafe": {
@@ -21353,8 +21641,8 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.grenivik.is/is/thjonusta/ithrottir-tomstundir/sundlaug",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.grenivik.is/is/stjornsysla/gjaldskrar/gjaldskra-sundlaugar-grytubakkahrepps",
+              "checkedAt": "2026-12-11T10:24:03.503Z"
             }
           },
           "visit": {
@@ -21362,7 +21650,8 @@
               "Útilaug 8 x 16,67 m (byggð 1990); ný pottastæða frá desember 2020: stór heitur pottur 39°C, vaðlaug 37°C (30 cm djúp), kaldur pottur.",
               "Ný íþróttamiðstöð (2005) með afgreiðslu, sturtum/búningsklefum, sánu og líkamsrækt; rækt opin virka daga 06:00-18:00, lykilkort aðra tíma.",
               "Aðgengi bætt verulega sumarið 2022: rafmagnsopnun á hurðir, bætt sturtuaðstaða, færanleg lyfta við laugina.",
-              "Tjaldsvæði við hliðina."
+              "Tjaldsvæði við hliðina.",
+              "Stakt sund fyrir 16 ára og eldri kostar 1.250 kr. samkvæmt gjaldskrá frá 1. janúar 2026. Hreyfihamlaðir hafa aðgang að færanlegri lyftu við laug, rafknúnum hurðum og endurbættri sturtuaðstöðu."
             ],
             "links": [
               {
@@ -21376,6 +21665,10 @@
               {
                 "title": "Opnunartími",
                 "url": "https://www.grenivik.is/is/moya/news/sundlaug-opnunartimi"
+              },
+              {
+                "title": "Gjaldskrá og upplýsingar",
+                "url": "https://www.grenivik.is/is/stjornsysla/gjaldskrar/gjaldskra-sundlaugar-grytubakkahrepps"
               }
             ]
           },
@@ -21588,13 +21881,14 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.hvalfjardarsveit.is/is/thjonusta/ithrottir-og-tomstundamal/sundlaugin-ad-hlodum",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://hladirsund.is/",
+              "checkedAt": "2026-12-11T10:26:07.140Z"
             }
           },
           "visit": {
             "notes": [
-              "Summer only."
+              "Summer only.",
+              "Rekstraraðili skráir 16,67 m sundlaug við 31–32 °C, vaðlaug við 30–31 °C, þrjá heita potta, kalda laug við 6–9 °C og þurra saunu. Útgefin sumaráætlun og 1.200 kr. fullorðinsmiði eiga við 2026."
             ],
             "links": [
               {
@@ -21604,6 +21898,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/sundlaugin-hlodum"
+              },
+              {
+                "title": "Aðstaða og gjaldskrá sumarsins",
+                "url": "https://hladirsund.is/"
               }
             ]
           },
@@ -24063,15 +24361,16 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.skagastrond.is/is/thjonusta/sundlaug",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.skagastrond.is/static/files/gjaldskrar/ithrottahus.pdf",
+              "checkedAt": "2026-12-11T10:26:07.140Z"
             }
           },
           "visit": {
             "notes": [
               "Small, cosy outdoor pool (12×6 m), recently much renovated; heated with district heating.",
               "Famous tradition: hot-tub guests are brought coffee.",
-              "Gym cards are also valid for swimming."
+              "Gym cards are also valid for swimming.",
+              "Stakt sund fyrir fullorðna kostar 900 kr. samkvæmt gjaldskrá 2026. Börn yngri en 16 ára, börn undir 18 ára með lögheimili í sveitarfélaginu, gestir 67 ára og eldri og fólk með skráða 75% örorku fá gjaldfrjálst sund."
             ],
             "links": [
               {
@@ -24085,6 +24384,10 @@
               {
                 "title": "Opnunartími",
                 "url": "https://www.skagastrond.is/is/moya/news/vetraropnun-i-ithrottahusi-og-sundlaug"
+              },
+              {
+                "title": "Gjaldskrá og upplýsingar",
+                "url": "https://www.skagastrond.is/static/files/gjaldskrar/ithrottahus.pdf"
               }
             ]
           },
@@ -25260,8 +25563,8 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.langanesbyggd.is/is/thjonusta/ithrottir-og-tomstundir/ithrottamannvirki",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.langanesbyggd.is/static/files/Gjaldskrar/2026/gjaldskra-vers-2026.pdf",
+              "checkedAt": "2026-12-11T10:24:03.503Z"
             },
             "poolMeasurements": {
               "url": "https://www.langanesbyggd.is/is/thjonusta/ithrottir-og-tomstundir/ithrottamannvirki",
@@ -25272,7 +25575,8 @@
             "notes": [
               "Innilaug 16,6 m, ~30°C; tveir heitir pottar, gufubað og infrarauður saunaklefi á neðstu hæð.",
               "33 x 22 m íþróttasalur og vel búinn þreksalur í sömu miðstöð; þreksalur opinn þegar formleg starfsemi er í húsinu.",
-              "Forstöðumaður Sigurbjörn Veigar Friðgeirsson."
+              "Forstöðumaður Sigurbjörn Veigar Friðgeirsson.",
+              "Stakur miði fyrir 18 ára og eldri kostar 1.200 kr. samkvæmt gjaldskrá Vers 2026."
             ],
             "links": [
               {
@@ -25282,6 +25586,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/sundlaugin-thorshofn"
+              },
+              {
+                "title": "Gjaldskrá og upplýsingar",
+                "url": "https://www.langanesbyggd.is/static/files/Gjaldskrar/2026/gjaldskra-vers-2026.pdf"
               }
             ]
           },
