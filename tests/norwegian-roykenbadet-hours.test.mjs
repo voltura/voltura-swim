@@ -56,10 +56,13 @@ test("Røykenbadet rejects changed rules, public-column/accordion drift and comp
     assert.throws(()=>read(changed),/visible operational notice/u);
   }
   const gym = "<aside><h3>Treningssenter, 16. desember</h3><div><p>Stengt om morgenen. Åpent mellom 12 og 16.</p></div></aside>";
-  const withGym = fixture.replace("</div>\n</body>",gym+"</div>\n</body>");
-  assert.notEqual(withGym,fixture);
-  assert.deepEqual(read(withGym),read());
-  assert.throws(()=>read(withGym.replace("Treningssenter,","Treningssenter og bad,")),/visible operational notice/u);
+  const lf = fixture.replace(/\r\n/gu,"\n");
+  for (const original of [lf,lf.replace(/\n/gu,"\r\n")]) {
+    const withGym = original.replace(/<\/div>\r?\n<\/body>/u,closing=>gym+closing);
+    assert.notEqual(withGym,original);
+    assert.deepEqual(read(withGym),read());
+    assert.throws(()=>read(withGym.replace("Treningssenter,","Treningssenter og bad,")),/visible operational notice/u);
+  }
   const mixedFacility = fixture.replace("</body>",`<aside role="alert"><h4>Badeanlegg og klatring 16. desember</h4><div><p>12 til 16</p></div></aside></body>`);
   assert.throws(()=>read(mixedFacility),/visible operational notice/u);
   assert.deepEqual(read(fixture.replace("07:00 - 19:30","08:00 - 18:30")),read());
