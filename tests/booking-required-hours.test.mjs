@@ -184,6 +184,30 @@ test("details retain distinct Indoor/Outdoor statuses, booking links and weekly 
   assert.equal($("section.panel > .panel-title .badge").length, 1);
 });
 
+test("details retain definite last-entry and bookable statuses in the only section", () => {
+  const ordinary = gatedVenue({
+    swimGroups: [swimGroup("Public Swim", [{ start: 420, end: 660 }])],
+    entry: entryGroup([{ start: 420, end: 630 }]),
+  });
+  const booked = bookingVenue(fixFresh);
+  const ctx = viewContext("en", fixNow);
+  for (const [venue, kind, expected] of [[ordinary, "open", /Last entry/i], [booked, "booking", /Booking required/u]]) {
+    const status = availability(venue, fixNow, true);
+    assert.equal(status.kind, kind);
+    if (kind === "open") assert.equal(status.lastEntry, true);
+    const $ = load(facilityDetail(venue, [venue], "hours", ctx, undefined, false, undefined, undefined, "/"));
+    const summary = $(".detail-action .badge");
+    const panel = $("section.panel > .panel-title .badge");
+    assert.equal(panel.length, 1);
+    assert.equal(panel.text(), summary.text());
+    assert.match(panel.text(), expected);
+  }
+  const uncertain = publishedSpaVenue();
+  uncertain.sections[0].hours = [];
+  const $ = load(facilityDetail(uncertain, [uncertain], "hours", ctx, undefined, false, undefined, undefined, "/"));
+  assert.equal($("section.panel > .panel-title .badge").text(), ctx.t("unconfirmed"));
+});
+
 test("fresh general spa hours are visible in Swedish and English without announcing timed access", () => {
   assertPublishedSpa(publishedSpaVenue());
 });
