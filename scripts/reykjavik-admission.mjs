@@ -20,7 +20,7 @@ const notices = {
   decision: {
     canonical: reykjavikTariffNotice.replace("://www.", "://"),
     heading: "Breytt gjaldskrá sundlauga, Ylstrandar og Menningarkorts fyrir eldri borgara",
-    edition: "9cfd76e1c3e91282c1c438c47e449c7ce19e1bcef85f3bba15364a99f6680625",
+    edition: "b37e75174d1d0d57fdd8f5851d5a173c555939925bce23bc1c72e8f1b98e886d",
     styles: "8c03dfd3ffb23641524b97422cdd6934265d400f2da4133bcfb3cb55c35cab21",
     body: "node-breytt-gjaldskra-sundlauga-ylstrandar-og-menningarkorts-fyrir-eldri-borgara node-news",
   },

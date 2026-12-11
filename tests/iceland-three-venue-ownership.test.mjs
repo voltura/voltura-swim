@@ -8,7 +8,7 @@ import { plannedSwimWindows } from "../src/availability.ts";
 
 const adapters = [budardalurForRefresh(),gudrunarlaugForRefresh(),hoffellAndSolgardarForRefresh()[0]];
 const catalogue = JSON.parse(await readFile(new URL("../public/pilots/is/catalog.v1.json",import.meta.url),"utf8"));
-const s1 = "2026-12-11T14:00:00.000Z", s2 = "2026-12-11T14:30:00.000Z";
+const s1 = "2026-12-11T15:00:00.000Z", s2 = "2026-12-11T15:30:00.000Z";
 const get = a => structuredClone(catalogue.facilities.find(f=>f.id==="is-"+a.slug));
 const proof = (a,checkedAt=s1)=>({url:a.url,checkedAt});
 
