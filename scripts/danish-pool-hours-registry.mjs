@@ -100,8 +100,10 @@ import { jammerbugtPools } from "./jammerbugt-pool-hours.mjs";
 import { eastAllerodPools } from "./east-allerod-pool-hours.mjs";
 
 import { rudersdalPools } from "./rudersdal-pool-hours.mjs";
+import { koegePools } from "./koege-public-pool-hours.mjs";
 
 export const danishPools = [
+  ...koegePools,
   ...rudersdalPools,
   ...jammerbugtPools,
   ...eastAllerodPools,
