@@ -1,3 +1,4 @@
+import { collectLillestrom, lillestromInEdition, lillestromVenue } from "./norwegian-lillestrom-folkebad.mjs";
 import { applySelPools, selPoolsThrough, selPoolsUrl, selPoolsVenue } from "./norwegian-sel-pool-hours.mjs";
 import { applyHammerfest, fetchHammerfestPage, hammerfestInEdition, hammerfestVenue } from "./norwegian-hammerfest-pair.mjs";
 import { applyKarmoyBryneFacts, applyKarmoyBryneHours, fetchBryneSchoolDigest, karmoyBryneSources, karmoyBryneThrough, karmoyBryneVenue } from "./norwegian-karmoy-bryne.mjs";
@@ -743,6 +744,25 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         } catch(error) {
           report(facility.id+" "+kind+": "+sourceDiagnostic(error.message));
         }
+      }
+      continue;
+    }
+    const lillestrom=lillestromVenue(snapshot.market,facility,section);
+    if(lillestrom) {
+      if(!lillestromInEdition(lillestrom,checkedAt)) continue;
+      if(!canStartSource()) {
+        onBudgetReached(facility.id);
+        report("Nordic no: source refresh budget reached; preserving unprocessed venues");
+        break;
+      }
+      try {
+        if(await collectLillestrom(lillestrom,section,checkedAt,fetchImpl)) {
+          validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
+          candidate.facilities[index]=facility;
+          candidate.generatedAt=checkedAt;
+        }
+      } catch(error) {
+        report(facility.id+" Lillestrøm folkebad: "+sourceDiagnostic(error.message));
       }
       continue;
     }
