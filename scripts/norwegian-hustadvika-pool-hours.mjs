@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual as same } from "node:util";
 import { load } from "cheerio";
+import { fetchSourceResponse, readSourceResponse } from "./source-response.mjs";
 
 const base="https://hustadvika.kommune.no";
 const hub=base+"/tjenester/helse-og-omsorg/friskliv-og-aktivitet/basseng/";
@@ -20,17 +21,45 @@ function invisible(tag) {
   return tag.is("script,style,noscript,template,iframe,[hidden],[inert],[aria-hidden=true i],.hidden") ||
     /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!important)?\s*(?:;|$)/iu.test(tag.attr("style")??"");
 }
+// Same reviewed inline CSS and exact stylesheet/preload references on all
+// three authority pages. Unreviewed styling can hide retained old text.
+const trustedStyles="edcf5980d4e07d306c37f76f8b8d7d0504cb59d41254f92c117ca900f71d6606";
+function headProof($,url,edition) {
+  const canon=$('link[rel~=canonical i]'), baseTag=$("base");
+  if ($("head > title").length!==1||normalize($("head > title").text())!==edition[0]+" - Hustadvika kommune"||
+      $('meta[http-equiv="refresh" i]').length||canon.length>1||
+      canon.length===1&&(!canon.attr("href")?.trim()||new URL(canon.attr("href"),url).href!==url)||
+      baseTag.length!==1||baseTag.attr("href")!=="/"||baseTag.attr("target")) fail("head identity or redirect");
+  const stylesheet=$("link").filter((_,e)=>/(?:^|\s)stylesheet(?:\s|$)/iu.test(e.attribs.rel??"")||e.attribs.as?.toLowerCase()==="style");
+  const css={links:stylesheet.toArray().map(e=>Object.entries(e.attribs).sort()),
+    styles:$("style").toArray().map(e=>[Object.entries(e.attribs).sort(),normalize($(e).text())])};
+  if(createHash("sha256").update(JSON.stringify(css)).digest("hex")!==trustedStyles) fail("unreviewed style evidence");
+}
+export async function fetchHustadvikaExact(url,fetchImpl) {
+  const response=await fetchSourceResponse(url,{headers:{accept:"text/html"},signal:AbortSignal.timeout(12000)},(requested,options)=>{
+    if(requested.href!==url)fail("transport redirect");
+    return fetchImpl(requested.href,options);
+  });
+  if(response.url!==url||response.status!==200||response.redirected||!/^text\/html\b/iu.test(response.headers.get("content-type")??"")){
+    await response.body?.cancel();
+    fail("authority response");
+  }
+  return readSourceResponse(response,"text");
+}
 export function hustadvikaProof(key,html) {
   const url=hustadvikaSources[key], edition=witness[key];
   if (!edition) fail("authority");
   const $=load(html??""), form=$("body > form#aspnetForm"), main=form.children("main.main");
+  headProof($,url,edition);
   const header=form.children("header.header"), footer=form.children("footer.footer");
   const headerChrome=header.children(".header-inner"), footerChrome=footer.children(".footer-inner");
   const footerTop=footer.children(".back-to-top-button-wrapper");
   if (form.length!==1||main.length!==1||$("main").length!==1||header.length!==1||footer.length!==1||
     headerChrome.length!==1||footerChrome.length!==1||footerTop.length!==1||
     form.attr("action")!==new URL(url).pathname||main.find("h1").length!==1||normalize(main.find("h1").text())!==edition[0]||
-    main.parents().add(main).toArray().some(node=>invisible($(node)))) fail("editorial identity and placement");
+    main.parents().add(main).toArray().some(node=>invisible($(node))||$(node).attr("style")!==undefined)||
+    $("html").attr("class")||$("body").attr("class")||main.attr("class")!=="main"||
+    form.attr("class")!=="no-script page-form "+(key==="hub"?"transportpage":"subpage")) fail("editorial identity and placement");
   const bits=[];
   function read(node, output=bits) {
     if (node.type==="text") {const text=normalize(node.data);if(text)output.push(text);return;}
@@ -56,12 +85,20 @@ export function hustadvikaProof(key,html) {
     for(const n of part.contents().toArray()) {
       if(!chrome.some(block=>n===block.get(0)))read(n);
     }
-    for(const explicit of part.find("[role=alert],[role=status]").toArray()) {
-      if($(explicit).parents().toArray().some(node=>invisible($(node))))continue;
-      const alert=[];
-      read(explicit,alert);
-      if(alert.length)bits.push(["notice",alert]);
-    }
+  }
+  // Body-wide explicit authored alerts may be inside otherwise excluded
+  // navigation/chrome. Do not bind ordinary menu prose or hidden alerts.
+  for(const explicit of $("body [role=alert],body [role=status]").toArray()) {
+    if($(explicit).parents().toArray().some(node=>{
+      const tag=$(node);
+      // The exact desktop/mobile toggle marks this navigation aria-hidden
+      // in the raw response. Operator alerts there must still be considered.
+      if(tag.is("nav#mainMenuContainer[aria-hidden=true i]")) return invisible(tag.clone().removeAttr("aria-hidden"));
+      return invisible(tag);
+    }))continue;
+    const alert=[];
+    read(explicit,alert);
+    if(alert.length)bits.push(["notice",alert]);
   }
   return createHash("sha256").update(JSON.stringify(bits)).digest("hex");
 }
