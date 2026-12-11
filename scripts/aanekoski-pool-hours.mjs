@@ -85,6 +85,27 @@ export const aanekoskiPools = rows.map((row,index) => ({
     const holiday = holidayRegion.filter("li,p,h3,h4").add(holidayRegion.find("li,p,h3,h4")).toArray()
       .map(e=>clean($(e).text())).filter(t=>holidayLike.test(t));
     assert(equal(holiday,[row.holiday]), "holiday overrides");
+    // Use the venue’s primary content component, not sidebars or unrelated related venues.
+    const component = $("main h2").filter((_i,e) => clean($(e).text()) === row.heading).parent();
+    const blocks = component.children().toArray();
+    const relevantDate = /(?<![\d.])(?:1[1-9]|2[0-9]|3[01])\.12\.(?:2026)?(?!\d)|(?<![\d.])[1-6]\.1\.(?:2027)?(?!\d)/u;
+    const operational = /suljettu|kiinni|\bauki\b|aukiolo|avautu|sulkeutu|lipunmyynt|lippukass|kertalip|kassapalvel|sisäänpääsy|allastilasta|uintiaika/i;
+    const approvedProgramme = /^(?:Syyskauden 2026 viimeinen ohjattu vesijumppa|Vesijumpat käynnissä|Kuutamouinnit jatkuvat|Vastasauna kuukauden|Turvesaunat keväällä|Kevään 2027 turvesaunat|Työttömille työnhakijoille ilmaisuinnit|Syksyn vauvauintikausi|Ensimmäiset vauvauintituokiot|Keväällä aloitus)/u;
+    let datedHeading = false;
+    for (const block of blocks) {
+      if (!/^(?:h[2-6]|p|ul|ol|div|aside)$/u.test(block.name)) continue;
+      const node = $(block);
+      const leaves = node.find("h2,h3,h4,h5,h6,p,li").toArray()
+        .filter(el => !$(el).find("h2,h3,h4,h5,h6,p,li").length);
+      for (const element of leaves.length ? leaves : [block]) {
+        const text = clean($(element).text());
+        if (/^h[2-6]$/u.test(element.name)) datedHeading = relevantDate.test(text);
+        if (text !== row.holiday && !approvedProgramme.test(text) &&
+          (datedHeading || relevantDate.test(text)) && operational.test(text)) {
+          assert(false,"competing primary-component dated notice");
+        }
+      }
+    }
     const t = doc(tariffHtml,"Uimahallien hinnasto ja säännöt");
     const tc = region(t,"Uimakassojen aukioloajat");
     assert(equal(table(t,tc), [["PÄIVÄ","UIMAHALLI VESIVELHO","SUOLAHDEN UIMAHALLI"],...days.map((d,i)=>[d,rows[0].cash[i],rows[1].cash[i]])]), "shared cashier corroboration");

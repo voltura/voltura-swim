@@ -85,3 +85,27 @@ test("Äänekoski refresh uses exact registry entries and protects last-good wat
     url===pools[0].url ? new Response("no",{status:502}) : url===pools[1].url ? new Response(page(1).replace(holiday(1),"changed")) : options.fetchImpl(url)});
   for(const f of after.facilities) assert.deepEqual(f.sections[0],verified.facilities.find(x=>x.id===f.id).sections[0]);
 });
+test("Äänekoski refuses visible out-of-section holiday openings, including a date heading with adjacent hours", () => {
+  const contradictory = "Uimahalli on auki klo 12-16. Kertalippuja myydään klo 12-15.";
+  for (const i of [0,1]) {
+    const near = (html) => page(i).replace("<h2>Esteettömyys</h2>","<h2>Esteettömyys</h2>"+html);
+    assert.throws(()=>parse(i,near("<p>Huom! 24.12. "+contradictory+"</p>")),/competing/);
+    assert.throws(()=>parse(i,near("<h2>24.12.</h2><p>"+contradictory+"</p>")),/competing/);
+    assert.throws(()=>parse(i,near("<div><h3>24.12.</h3><p>"+contradictory+"</p></div>")),/competing/);
+    assert.doesNotThrow(()=>parse(i,near("<p hidden>Huom! 24.12. "+contradictory+"</p>")));
+    assert.doesNotThrow(()=>parse(i,page(i).replace("</main>","<aside><h2>24.12.</h2><p>"+contradictory+"</p></aside></main>")));
+  }
+});
+test("Äänekoski retains an original closure stamp when only one hall publishes a conflicting new notice",async()=>{
+  const seed = JSON.parse(readFileSync(new URL("../public/pilots/fi/catalog.v1.json",import.meta.url)));
+  seed.facilities = seed.facilities.filter(f=>pools.some(p=>p.id===f.id));
+  const html=url=>url===pools[0].extraUrl ? tariff : page(pools.findIndex(p=>p.url===url));
+  const opts={now,report(){},fetchImpl:async url=>new Response(html(url))};
+  const verified=await refreshNordicCatalogue(seed,opts);
+  const updated=await refreshNordicCatalogue(verified,{...opts,now:new Date("2026-12-12T03:05:00Z"),
+    fetchImpl:async u=>new Response(u===pools[0].url ? html(u).replace("</article>",
+      "<h2>24.12.</h2><p>Uimahalli on auki klo 12-16. Kertalippuja myydään klo 12-15.</p></article>") : html(u))});
+  const get=(c,i)=>c.facilities.find(f=>f.id===pools[i].id).sections[0];
+  assert.deepEqual(get(verified,0),get(updated,0));
+  assert.equal(get(updated,1).sources.hours.checkedAt,"2026-12-12T03:05:00.000Z");
+});
