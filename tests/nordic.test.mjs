@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import test from "node:test";
+import { load } from "cheerio";
 import { kaiHoursUrl, kaiPoolId, kaiStatusUrl, parseCopenhagenPool } from "../scripts/copenhagen-pool.mjs";
 import { parseGodby } from "../scripts/godby-pool.mjs";
 import { availability, hoursFor } from "../src/availability.ts";
@@ -88,8 +89,9 @@ test("market guides have unique canonicals and only published pages have hreflan
   const template = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const ax = await pilot("ax");
   const is = await pilot("is");
+  const catalogue = JSON.parse(await readFile(new URL("../public/data/catalog.v1.json", import.meta.url), "utf8"));
   try {
-    await publishMarketPages({ dist, template, base: "/", site, revision: "test", locations, production: true,
+    await publishMarketPages({ dist, template, base: "/", site, revision: "test", catalogue, locations, production: true,
       catalogues: [{ market: "ax", snapshot: ax, pilot: false }, { market: "is", snapshot: is, pilot: true }] });
     const read = path => readFile(new URL(path + "index.html", dist), "utf8");
     const en = "ax/municipalities/478/";
@@ -119,7 +121,12 @@ test("market guides have unique canonicals and only published pages have hreflan
     assert((await read("is/spas/regions/")).includes('name="robots" content="noindex"'));
     assert(locations.every(url => !url.startsWith(site + "/is/")));
     assert.equal(new Set(locations).size, locations.length);
-    assert((await read("")).includes('name="google-site-verification"'));
+    const home = load(await read(""));
+    assert.equal(home('meta[name="google-site-verification"]').length, 1);
+    const listedCount = snapshot => new Set(snapshot.facilities.map(({ id }) => id)).size;
+    assert.equal(home('a[href="/se/"] .coverage-count').text(), `${listedCount(catalogue)} listed pools`);
+    assert.equal(home('a[href="/ax/"] .coverage-count').text(), `${listedCount(ax)} listed pools`);
+    assert.equal(home('a[href="/is/"]').length, 0);
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
