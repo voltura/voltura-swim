@@ -504,13 +504,8 @@ test("Godby's lap-swim hours use holiday exceptions and decline an unverified su
 // Fixtures below are the real raw-HTML shapes from
 // tests/norwegian-municipal-pool-hours.test.mjs (validated against live
 // pages 2026-12-08/09), trimmed to the blocks the parsers read.
-const norwegianTromsoHtml = `<main><h2>Ordinære åpningstider</h2>
-<table><thead><tr><th>Dag</th><th>Tromsøbadet</th><th>Puls treningssenter</th></tr></thead><tbody>
-<tr><td>Mandag–torsdag</td><td>06:15–21:00</td><td>06:15–22:00</td></tr>
-<tr><td>Fredag</td><td>06:15–21:00</td><td>06:15–21:00</td></tr>
-<tr><td>Lørdag</td><td>09:00–18:00</td><td>09:00–20:00</td></tr>
-<tr><td>Søndag</td><td>09:00–18:00</td><td>09:00–21:00</td></tr>
-</tbody></table></main>`;
+const norwegianTromsoHtml = await readFile(new URL("./fixtures/tromso-christmas-ordinary.html", import.meta.url), "utf8");
+const norwegianTromsoHolidayHtml = await readFile(new URL("./fixtures/tromso-christmas-christmas.html", import.meta.url), "utf8");
 const norwegianMoldeHtml = `<main><h1>Åpningstider Moldebadet</h1>
 <section><h3><strong>Ordinære åpningstider:</strong></h3>
 <p><strong>Mandag:</strong> kl. 14.00–20.00<br><strong>Tirsdag–fredag:</strong> kl. 11.00–20.00<br><strong>Lørdag–søndag:</strong> kl. 11.00–17.00</p></section>
@@ -574,6 +569,7 @@ const norwegianFetch = pages => async url => {
 };
 const norwegianPages = {
   "https://www.tromsobadet.no/apningstider": norwegianTromsoHtml,
+  "https://www.tromsobadet.no/hva-skjer/hoytid": norwegianTromsoHolidayHtml,
   "https://www.moldebadet.no/apningstider/": norwegianMoldeHtml,
   "https://www.vefsn.kommune.no/nyhetsarkiv/nyheter-forside/2026-12-01-vare-apningstider-i-julen": norwegianKippermoenHtml,
   "https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/holmen-svommehall/avvikende-apningstider-askerbadene/": norwegianAskerHtml,
