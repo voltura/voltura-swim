@@ -371,6 +371,12 @@ export function medleyHours($, venue, today, checkedAt) {
   const source = { url: venue.url + "oppettider/", checkedAt };
   const currentMonday = addDays(today, -weekday(today));
   const amenityHours = new Set();
+  const fjarasEarlyCardholders = venue.id === "fjaras-simhall" &&
+    normal($("main h1").text()) === "Öppettider på Fjärås Simhall" &&
+    $("main p").toArray().some(node =>
+      !$(node).closest("[hidden],[aria-hidden='true'],[inert]").length &&
+      /På tisdagar och torsdagar kl[.]? 07[.:]00[-–]08[.:]00 har vi enbart öppet för kortinnehavare, kassan är då stängd[.]/iu
+        .test(normal($(node).text())));
   const info = new Map($("main h4").toArray().flatMap(header => {
     const nodes = $(header).nextUntil("h4,h3", "p,ul");
     const lines = [...nodes.filter("p").toArray(), ...nodes.find("li").toArray()].map(node => normal($(node).text()));
@@ -386,13 +392,16 @@ export function medleyHours($, venue, today, checkedAt) {
       : /^hopptorn$/iu.test(label) ? "divingTower" : undefined;
     if ((!kind && !amenity) || cells.length !== 8) return [];
     const restricted = /kvinnosim|bokad aktivitet|endast motionssim från/iu.test(label) || bookedActivityHours.test(label);
-    const week = cells.slice(1).map(cell => {
+    const week = cells.slice(1).map((cell, dayIndex) => {
       const el = $(cell);
       const clocks = el.find("time[datetime]").toArray();
       if (!clocks.length) return el.find(".closed").length || /stängt/iu.test(el.text()) ? [] : null;
       return timePairs(clocks.map(node => $(node).attr("datetime")))?.map((interval, index) => {
         const note = kind === "swim" && (venue.id === "lidingo-simhall" || venue.id === "taby-simhall")
-          ? normal($(clocks[index * 2 + 1]).next("small.oh-info").text()) : "";
+          ? normal($(clocks[index * 2 + 1]).next("small.oh-info").text())
+          : fjarasEarlyCardholders && kind === "swim" && restricted && /^Endast motionssim från 12 år$/iu.test(label) &&
+            (dayIndex === 1 || dayIndex === 3) && interval.start === 420 && interval.end === 480
+            ? "Endast kortinnehavare, kassan är stängd." : "";
         return { ...interval, ...(restricted && { restricted: true }), ...(note && { note }) };
       }) ?? null;
     });
