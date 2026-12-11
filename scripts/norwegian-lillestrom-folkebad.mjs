@@ -112,7 +112,7 @@ export function lillestromProgramme(key,checkedAt) {
 const notes={
   d:[
     "25 m basseng (dybde 0,9–2,0 m, 29–30 °C ifølge Fet Svømmeklubb), separate dame- og herregarderober og felles badstue. Flyte- og badeleker kan brukes gratis.",
-    "Badehette er påbudt. Barn under 10 år eller som ikke kan svømme skal ha en svømmedyktig voksen i vannet.",
+    "Badehette er påbudt. Barn under 10 år eller som ikke kan svømme skal ha med en voksen/svømmedyktig person i vannet.",
     "Familiebad søndag: Inngang fram til ytterdøra stenger kl. 16.00; basseng og badstue stenger kl. 16.30, hallen kl. 16.45. Normalt inntil 60 minutter, avhengig av tid og badevaktens vurdering.",
     "Voksen 30 kr, barn/honnør 20 kr og familie på inntil fem 70 kr ifølge operatøren. Foresatte som bare passer på fra kanten, betaler ikke.",
   ],
