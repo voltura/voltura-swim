@@ -29,6 +29,8 @@ test("Vantaa notes separate basin access, sauna type and guidance from schedule 
   const old = before(), fresh = await collect(old);
   const [h,k] = ids.map(id => byId(fresh,id).sections[0]);
   assert.match(h.visit.notes.join(" "),/130 kg:n allasnosturilla.*Henkilökunta auttaa.*Terapia-altaassa on luiska; lastenaltaaseen ei/u);
+  assert.match(h.visit.notes.join(" "),/erillinen esteetön pukutila\. Yhteisissä pesutiloissa on kaksi esteetöntä suihkupaikkaa/u);
+  assert.doesNotMatch(h.visit.notes.join(" "),/erillinen esteetön pukutila ja pesutila/u);
   assert.match(h.visit.notes.join(" "),/kaksi tavallista saunaa.*11.12.2026.*naisten höyrysauna on poissa käytöstä/u);
   assert.match(k.visit.notes.join(" "),/25 metrin uimataitoa.*Pääaltaaseen ei ole esteetöntä pääsyä/u);
   assert.match(k.visit.notes.join(" "),/suljetaan 31.3.2027/u);
