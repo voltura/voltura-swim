@@ -45,6 +45,7 @@ import { icelandPools } from "./iceland-pool-hours-registry.mjs";
 import { assertVisibleIcelandHoursDocument } from "./iceland-operating-notices.mjs";
 import { refreshReykjavikAdmission, reykjavikAdmissionUrl } from "./reykjavik-admission.mjs";
 import { danishPools } from "./danish-pool-hours-registry.mjs";
+import { applyCopenhagenLiftFacts } from "./copenhagen-lift-access.mjs";
 import { aarsId, isAarsSuccessor, migrateAarsSuccessor } from "./aars-successor.mjs";
 import { adapterVenueIdentityMatches, assertPageVenueIdentity, danish42CohortIds,
   exactReviewedDanish42Destination } from "./danish-42-identity.mjs";
@@ -1278,6 +1279,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   // improves the catalogue — blocking the whole publish would protect
   // nothing. (The 75% guard was deleted 2026-12-09; no percentage
   // check anywhere in this branch may stop data reaching the site.)
+  if (applyCopenhagenLiftFacts(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (applyGladsaxeVisitorFacts(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (applyFunenVisitorFacts(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (applyMariagerfjordVisitorFacts(candidate, checkedAt)) candidate.generatedAt = checkedAt;
