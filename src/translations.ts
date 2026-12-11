@@ -111,23 +111,6 @@ const bookingRequiredCopy: Record<Exclude<Language, "en">, string> = {
   "pt-PT": "Reserva obrigatória",
   "zh-TW": "須預約",
 };
-const timetableCopy: Record<Exclude<Language, "en">, [string, string, string]> = {
-  sv: ["Publicerade öppettider: {hours}", "Sparade öppettider: {hours}", "Se bokning"],
-  da: ["Offentliggjorte åbningstider: {hours}", "Gemte åbningstider: {hours}", "Se booking"],
-  nb: ["Publiserte åpningstider: {hours}", "Lagrede åpningstider: {hours}", "Se bestilling"],
-  fi: ["Julkaistut aukioloajat: {hours}", "Tallennetut aukioloajat: {hours}", "Tarkista varaus"],
-  is: ["Birtur opnunartími: {hours}", "Vistaður opnunartími: {hours}", "Sjá bókun"],
-  de: ["Veröffentlichte Öffnungszeiten: {hours}", "Gespeicherte Öffnungszeiten: {hours}", "Buchung prüfen"],
-  es: ["Horario publicado: {hours}", "Horario guardado: {hours}", "Consultar reserva"],
-  fr: ["Horaires publiés : {hours}", "Horaires enregistrés : {hours}", "Consulter la réservation"],
-  it: ["Orari pubblicati: {hours}", "Orari salvati: {hours}", "Controlla la prenotazione"],
-  ja: ["公開営業時間：{hours}", "保存済みの営業時間：{hours}", "予約を確認"],
-  nl: ["Gepubliceerde openingstijden: {hours}", "Opgeslagen openingstijden: {hours}", "Bekijk reservering"],
-  pl: ["Opublikowane godziny otwarcia: {hours}", "Zapisane godziny otwarcia: {hours}", "Sprawdź rezerwację"],
-  "pt-BR": ["Horários publicados: {hours}", "Horários salvos: {hours}", "Consulte a reserva"],
-  "pt-PT": ["Horários publicados: {hours}", "Horários guardados: {hours}", "Consulte a reserva"],
-  "zh-TW": ["已公布的營業時間：{hours}", "已儲存的營業時間：{hours}", "查看預約"],
-};
 const currentHoursCopy: Record<Exclude<Language, "en">, [string, string, string, string, string]> = {
   "sv": ["Inga aktuella öppettider finns","Information om inpassering saknas","Se programdetaljer","Offline. Aktuell tillgänglighet visas inte.", "Inga öppettider för det här urvalet"],
   "da": ["Ingen aktuelle åbningstider tilgængelige","Ingen oplysninger om adgang","Se programdetaljer","Offline. Aktuel tilgængelighed kan ikke vises.", "Ingen åbningstider for dette valg"],
@@ -294,14 +277,11 @@ export const geographyTranslations = Object.fromEntries(Object.entries({
   ratingsLoading: coverageSortCopy[locale as Exclude<Language, "en">][1],
   filterByOperator: operatorFilterCopy[locale as Exclude<Language, "en">],
   bookingRequired: bookingRequiredCopy[locale as Exclude<Language, "en">],
-  publishedTimetable: timetableCopy[locale as Exclude<Language, "en">][0],
-  savedTimetable: timetableCopy[locale as Exclude<Language, "en">][1],
   unconfirmed: currentHoursCopy[locale as Exclude<Language, "en">][0],
   timetableEntryUnknown: currentHoursCopy[locale as Exclude<Language, "en">][1],
   timetableDetails: currentHoursCopy[locale as Exclude<Language, "en">][2],
   offline: currentHoursCopy[locale as Exclude<Language, "en">][3],
   timetableNoMatch: currentHoursCopy[locale as Exclude<Language, "en">][4],
-  timetableCheckBooking: timetableCopy[locale as Exclude<Language, "en">][2],
   swimEntryUnknown: swimEntryUnknownCopy[locale as Exclude<Language, "en">],
   swimBooking: swimBookingCopy[locale as Exclude<Language, "en">][0],
   hideBookingOnly: swimBookingCopy[locale as Exclude<Language, "en">][1],
@@ -509,23 +489,23 @@ export const translations = Object.fromEntries(Object.entries(catalogs).map(([lo
   return [locale, Object.fromEntries(keys.map((key, index) => [key, rows[index]]))];
 })) as Record<Exclude<Language, "en">, Record<Message, string>>;
 
-const plannerKeys = ["plan", "arrival", "plannedEntry", "plannedHours", "hoursMayChange", "comingSoon", "operator", "allOperators"] as const;
+const plannerKeys = ["plan", "arrival", "plannedEntry", "plannedHours", "comingSoon", "operator", "allOperators"] as const;
 const planner: Record<Exclude<Language, "en">, string> = {
-  sv: "Planera ett bad|Ankomsttid|Planerad inpassering|Inpassering {day}|Öppettider kan ändras.|Öppnar snart|Drivs av|Alla aktörer",
-  da: "Planlæg en svømmetur|Ankomsttid|Planlagt adgang|Adgang {day}|Åbningstider kan ændre sig.|Åbner snart|Operatør|Alle operatører",
-  de: "Schwimmen planen|Ankunftszeit|Geplanter Einlass|Einlasszeiten {day}|Öffnungszeiten können sich ändern.|Eröffnet bald|Betreiber|Alle Betreiber",
-  es: "Planear un baño|Hora de llegada|Entrada prevista|Horario de entrada {day}|Los horarios pueden cambiar.|Próxima apertura|Operador|Todos los operadores",
-  fr: "Préparer une baignade|Heure d’arrivée|Entrée prévue|Admission {day}|Les horaires peuvent changer.|Ouverture prochaine|Exploitant|Tous les exploitants",
-  is: "Skipuleggja sundferð|Komutími|Áætlaður aðgangur|Aðgangur {day}|Opnunartími getur breyst.|Opnar brátt|Rekstraraðili|Allir rekstraraðilar",
-  it: "Pianifica una nuotata|Ora di arrivo|Ingresso previsto|Orari di ingresso {day}|Gli orari possono cambiare.|Prossima apertura|Gestore|Tutti i gestori",
-  ja: "泳ぎに行く予定を立てる|到着時刻|入場予定|{day} の入場時間|営業時間は変更されることがあります。|近日オープン|運営者|すべての運営者",
-  nl: "Plan een zwembezoek|Aankomsttijd|Geplande toegang|Toegang {day}|Openingstijden kunnen wijzigen.|Binnenkort open|Exploitant|Alle exploitanten",
-  nb: "Planlegg svømming|Ankomsttid|Planlagt adgang|Adgang {day}|Åpningstidene kan endres.|Åpner snart|Operatør|Alle operatører",
-  pl: "Zaplanuj pływanie|Godzina przyjścia|Zaplanowany wstęp|Wstęp {day}|Godziny otwarcia mogą się zmienić.|Wkrótce otwarcie|Operator|Wszyscy operatorzy",
-  fi: "Suunnittele uinti|Saapumisaika|Suunniteltu sisäänpääsy|Sisäänpääsy {day}|Aukioloajat voivat muuttua.|Avautuu pian|Ylläpitäjä|Kaikki ylläpitäjät",
-  "pt-BR": "Planejar um mergulho|Hora de chegada|Entrada prevista|Horário de entrada {day}|Os horários podem mudar.|Abre em breve|Operador|Todos os operadores",
-  "pt-PT": "Planear um mergulho|Hora de chegada|Entrada prevista|Horário de entrada {day}|Os horários podem mudar.|Abre em breve|Operador|Todos os operadores",
-  "zh-TW": "規劃游泳行程|抵達時間|預計入場|{day} 入場時間|開放時間可能變動。|即將開幕|營運單位|所有營運單位",
+  sv: "Planera ett bad|Ankomsttid|Planerad inpassering|Inpassering {day}|Öppnar snart|Drivs av|Alla aktörer",
+  da: "Planlæg en svømmetur|Ankomsttid|Planlagt adgang|Adgang {day}|Åbner snart|Operatør|Alle operatører",
+  de: "Schwimmen planen|Ankunftszeit|Geplanter Einlass|Einlasszeiten {day}|Eröffnet bald|Betreiber|Alle Betreiber",
+  es: "Planear un baño|Hora de llegada|Entrada prevista|Horario de entrada {day}|Próxima apertura|Operador|Todos los operadores",
+  fr: "Préparer une baignade|Heure d’arrivée|Entrée prévue|Admission {day}|Ouverture prochaine|Exploitant|Tous les exploitants",
+  is: "Skipuleggja sundferð|Komutími|Áætlaður aðgangur|Aðgangur {day}|Opnar brátt|Rekstraraðili|Allir rekstraraðilar",
+  it: "Pianifica una nuotata|Ora di arrivo|Ingresso previsto|Orari di ingresso {day}|Prossima apertura|Gestore|Tutti i gestori",
+  ja: "泳ぎに行く予定を立てる|到着時刻|入場予定|{day} の入場時間|近日オープン|運営者|すべての運営者",
+  nl: "Plan een zwembezoek|Aankomsttijd|Geplande toegang|Toegang {day}|Binnenkort open|Exploitant|Alle exploitanten",
+  nb: "Planlegg svømming|Ankomsttid|Planlagt adgang|Adgang {day}|Åpner snart|Operatør|Alle operatører",
+  pl: "Zaplanuj pływanie|Godzina przyjścia|Zaplanowany wstęp|Wstęp {day}|Wkrótce otwarcie|Operator|Wszyscy operatorzy",
+  fi: "Suunnittele uinti|Saapumisaika|Suunniteltu sisäänpääsy|Sisäänpääsy {day}|Avautuu pian|Ylläpitäjä|Kaikki ylläpitäjät",
+  "pt-BR": "Planejar um mergulho|Hora de chegada|Entrada prevista|Horário de entrada {day}|Abre em breve|Operador|Todos os operadores",
+  "pt-PT": "Planear um mergulho|Hora de chegada|Entrada prevista|Horário de entrada {day}|Abre em breve|Operador|Todos os operadores",
+  "zh-TW": "規劃游泳行程|抵達時間|預計入場|{day} 入場時間|即將開幕|營運單位|所有營運單位",
 };
 const directoryPickerCopy: Record<Exclude<Language, "en">, [string, string, string, string]> = {
   sv: ["Sök aktörer", "Sök län", "Sök kommuner", "Inga träffar."],
