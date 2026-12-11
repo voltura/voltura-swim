@@ -229,8 +229,10 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
   const hoursLabel = planned ? t("plannedHours", { day: formattedDate(planned.date, locale, { day: "numeric", month: "short" }) }) : t("todayHours");
   const photo = thumbnails.get(found.id) ?? sections.map(section => thumbnails.get(section.id)).find(Boolean);
   const hosted = photo && cardThumbnails?.[photo.url];
-  const thumb = hosted && (failedThumbnails.get(hosted) ?? 0) <= now.getTime()
-    ? `<img ${index < 3 ? "src" : "data-src"}="${href(hosted)}-400.webp" alt="" decoding="async" referrerpolicy="no-referrer" data-thumbnail="${href(hosted)}">`
+  const thumbnailUrl = hosted ? hosted + "-400.webp" : import.meta.env?.DEV ? photo?.preview : undefined;
+  const thumbnailKey = hosted ?? thumbnailUrl;
+  const thumb = thumbnailUrl && thumbnailKey && (failedThumbnails.get(thumbnailKey) ?? 0) <= now.getTime()
+    ? `<img ${index < 3 ? "src" : "data-src"}="${href(thumbnailUrl)}" alt="" decoding="async" referrerpolicy="no-referrer" data-thumbnail="${href(thumbnailKey)}">`
     : "";
   const cutoff = entry.end;
   const remainingHours = cardStatus?.summarized && cutoff !== undefined ? entry.today.filter(interval => interval.start >= cutoff) : entry.today;

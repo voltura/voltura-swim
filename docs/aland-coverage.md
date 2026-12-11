@@ -2,6 +2,8 @@
 
 Reviewed 8 December 2026. Seven venues have a verified route for visitors to swim. All 16 municipality reviews are complete. Four have verified listings and twelve have no eligible venue found. This review covers publicly documented swimming access, including day bookings and seasonal offers.
 
+On 11 December, Kökar gained its first listing, bringing the catalogue to eight venues in five municipalities. Brudhäll offers a private sauna and outdoor jacuzzi by advance booking throughout the year. Day visitors can book directly, and the jacuzzi has a separate rate for 1–4 people. [Brudhäll booking](https://www.brudhall.com/boka-nu/) · [Municipality follow-up](aland-venue-discovery-2026-12-11.md)
+
 The [Finnish LIPAS sports register search](https://api.lipas.fi/v1/sports-places?fields=name&pageSize=100&cityCodes=35&cityCodes=43&cityCodes=60&cityCodes=62&cityCodes=65&cityCodes=76&cityCodes=170&cityCodes=295&cityCodes=318&cityCodes=417&cityCodes=438&cityCodes=478&cityCodes=736&cityCodes=766&cityCodes=771&cityCodes=941&typeCodes=3110&typeCodes=3120&typeCodes=3130&typeCodes=3210) returned Godby simhall and Mariebad for swim halls, pool rooms, spas, and outdoor pools across the 16 municipalities. The [regional swimming guide](https://visitaland.com/upplev/barn/bada-pa-aland/) likewise identifies those two public swim halls. Municipal recreation pages, hotel offers, venue booking pages, and the [regional spa guide](https://visitaland.com/upplev/koppla-av/bada-och-ma-bra/) supplement the register for privately operated pools.
 
 ## Listings and access
@@ -15,6 +17,7 @@ The [Finnish LIPAS sports register search](https://api.lipas.fi/v1/sports-places
 | Hotell Adlon | Mariehamn | Separate sauna-and-pool booking for one or two people. [Booking and rates](https://www.alandhotels.fi/sv/hotell-adlon/bastu-pool) |
 | Hotell Savoy | Mariehamn | Separate per-person pool-and-sauna booking when the hotel is staffed. The current unstaffed period is recorded. [Booking and rates](https://www.alandhotels.fi/sv/hotell-savoy/bastu-pool) · [Staffing dates](https://www.alandhotels.fi/sv/hotell-savoy) |
 | Käringsund Resort | Eckerö | The operator's standalone day package grants access to both built outdoor pools during their season. The 2026 season has ended and 2027 pool dates await confirmation. [Day package](https://book.karingsund.ax/se/extras/8983f487-399b-4535-ba51-bac95c97668e) · [Pool season](https://www.karingsund.ax/oppettider) |
+| Brudhäll | Kökar | Private sauna and outdoor jacuzzi for day visitors by advance booking. The operator also offers a seasonal private harbour sauna. [Booking and rates](https://www.brudhall.com/boka-nu/) |
 
 ## Exclusions and follow-up
 

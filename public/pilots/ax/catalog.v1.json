@@ -1891,6 +1891,185 @@
           ]
         }
       ]
+    },
+    {
+      "id": "ax-brudhall",
+      "name": "Brudhäll – bastu och jacuzzi",
+      "municipality": "Kökar",
+      "municipalityCode": "318",
+      "operator": "Hotell & Gästhamn Brudhäll",
+      "hotel": "Hotell Brudhäll",
+      "aliases": [
+        "Brudhall",
+        "Karlby gästhamn",
+        "Brudhäll bastu",
+        "Brudhäll spa",
+        "Brudhäll utomhusjacuzzi"
+      ],
+      "directory": "https://www.brudhall.com/boka-nu/",
+      "sections": [
+        {
+          "id": "ax-brudhall",
+          "name": "Brudhäll – bastu och jacuzzi",
+          "environment": "mixed",
+          "address": "Karlby, 22730 Kökar",
+          "district": "Karlby",
+          "location": [
+            59.9211,
+            20.9119
+          ],
+          "website": "https://www.brudhall.com/aktiviteter-pa-kokar/",
+          "spaName": "Brudhäll – bastu och jacuzzi",
+          "spaSource": "https://www.brudhall.com/boka-nu/",
+          "reservationOnly": true,
+          "contact": {
+            "phone": "+3581855955",
+            "email": "info@brudhall.com",
+            "source": "https://www.brudhall.com/boka-nu/",
+            "phoneSource": "https://www.brudhall.com/boka-nu/",
+            "emailSource": "https://www.brudhall.com/boka-nu/"
+          },
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.brudhall.com/aktiviteter-pa-kokar/",
+                "checkedAt": "2026-12-11T09:07:06.189Z"
+              }
+            },
+            "hotTub": {
+              "available": true,
+              "source": {
+                "url": "https://www.brudhall.com/fi/aktiviteter-pa-kokar/",
+                "checkedAt": "2026-12-11T09:07:06.189Z"
+              }
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.brudhall.com/restaurang-brudhall-kokar/",
+                "checkedAt": "2026-12-11T09:07:06.189Z"
+              }
+            },
+            "accessible": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Boka bastu och jacuzzi",
+              "url": "https://www.brudhall.com/boka-nu/"
+            }
+          ],
+          "visit": {
+            "notes": [
+              "Tvåvåningsbastun och utomhusjacuzzin kan förbokas året runt via telefon eller e-post, även utan övernattning.",
+              "Jacuzzin rymmer 1–4 personer och bokas separat. Tvåvåningsbastun rymmer upp till 10 personer.",
+              "Den privata hamnbastun kan bokas maj–september. Från bryggan går det att ta ett dopp i havet.",
+              "Restaurang finns vid gästhamnen. Kontrollera restaurangens öppettider inför besöket.",
+              "Fråga vid bokning om badtemperatur, åldersgräns och tillgänglighet till bastun och jacuzzin."
+            ],
+            "links": [
+              {
+                "title": "Boka bastu och jacuzzi",
+                "url": "https://www.brudhall.com/boka-nu/"
+              },
+              {
+                "title": "Gästhamn och bad vid bryggan",
+                "url": "https://www.brudhall.com/gasthamn-pa-kokar/"
+              },
+              {
+                "title": "Restaurang och öppettider",
+                "url": "https://www.brudhall.com/restaurang-brudhall-kokar/"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://www.brudhall.com/boka-nu/",
+              "checkedAt": "2026-12-11T09:07:06.189Z",
+              "title": "Tvåvåningsbastu och utomhusjacuzzi",
+              "scope": "Privat bokning året runt",
+              "prices": [
+                "Jacuzzi: 50 € för 1–4 personer.",
+                "Bastu: 65 € för 1–2 personer, därefter 15 € per extra person."
+              ],
+              "terms": [
+                "Kontakta Brudhäll för att boka. Jacuzzin bokas separat."
+              ]
+            },
+            {
+              "url": "https://www.brudhall.com/boka-nu/",
+              "checkedAt": "2026-12-11T09:07:06.189Z",
+              "title": "Privat hamnbastu",
+              "scope": "Maj–september",
+              "prices": [
+                "28 € per timme."
+              ],
+              "terms": [
+                "Förbokning för sällskap upp till 10 personer."
+              ]
+            }
+          ],
+          "sources": {
+            "hours": {
+              "url": "https://www.brudhall.com/boka-nu/",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://www.brudhall.com/aktiviteter-pa-kokar/",
+              "checkedAt": "2026-12-11T09:07:06.189Z"
+            },
+            "visit": {
+              "url": "https://www.brudhall.com/gasthamn-pa-kokar/",
+              "checkedAt": "2026-12-11T09:07:06.189Z"
+            },
+            "booking": {
+              "url": "https://www.brudhall.com/boka-nu/",
+              "checkedAt": "2026-12-11T09:07:06.189Z"
+            },
+            "contact": {
+              "url": "https://www.brudhall.com/boka-nu/",
+              "checkedAt": "2026-12-11T09:07:06.189Z"
+            },
+            "details": {
+              "url": "https://www.apelago.fi/venues/hotel-brudhall/",
+              "checkedAt": "2026-12-11T09:07:06.189Z"
+            }
+          },
+          "photos": [
+            {
+              "url": "https://www.brudhall.com/wp-content/uploads/2024/05/bhb-1-13-2-scaled-new.jpg",
+              "preview": "https://www.brudhall.com/wp-content/uploads/2024/05/bhb-1-13-2-scaled-new-300x200.jpg",
+              "source": "https://www.brudhall.com/",
+              "publisher": "Hotell & Gästhamn Brudhäll",
+              "caption": "Tvåvåningsbastun vid Brudhäll i Karlby",
+              "cover": true
+            }
+          ]
+        }
+      ]
     }
   ],
   "coverage": [
@@ -1976,12 +2155,15 @@
     },
     {
       "municipalityCode": "318",
-      "status": "reviewed with no eligible pool",
+      "status": "coverage verified",
       "sources": [
         "https://www.kokar.ax/kost-logi",
-        "https://api.lipas.fi/v1/sports-places?fields=name&pageSize=100&cityCodes=35&cityCodes=43&cityCodes=60&cityCodes=62&cityCodes=65&cityCodes=76&cityCodes=170&cityCodes=295&cityCodes=318&cityCodes=417&cityCodes=438&cityCodes=478&cityCodes=736&cityCodes=766&cityCodes=771&cityCodes=941&typeCodes=3110&typeCodes=3120&typeCodes=3130&typeCodes=3210"
+        "https://api.lipas.fi/v1/sports-places?fields=name&pageSize=100&cityCodes=35&cityCodes=43&cityCodes=60&cityCodes=62&cityCodes=65&cityCodes=76&cityCodes=170&cityCodes=295&cityCodes=318&cityCodes=417&cityCodes=438&cityCodes=478&cityCodes=736&cityCodes=766&cityCodes=771&cityCodes=941&typeCodes=3110&typeCodes=3120&typeCodes=3130&typeCodes=3210",
+        "https://www.brudhall.com/boka-nu/",
+        "https://www.brudhall.com/aktiviteter-pa-kokar/",
+        "https://www.brudhall.com/gasthamn-pa-kokar/"
       ],
-      "reviewedAt": "2026-12-07"
+      "reviewedAt": "2026-12-11"
     },
     {
       "municipalityCode": "417",
