@@ -897,6 +897,17 @@
             "text": "Enligt kommunens statusmeddelande är Vildforsen avstängd tills vidare. Kontrollera aktuell status hos badet."
           }
         ]
+      },
+      {
+        "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/oppettider/",
+        "title": "Karlsrobadets öppettider och aktiviteter",
+        "rules": [
+          {
+            "selector": "main .c-card__paint-container:has(> .c-card__header h2:contains('Ordinarie öppettider Karlsrobadet')) details.c-accordion__item:has(> summary:contains('Simhallen & Undervisningsbassängen')) p",
+            "pattern": "^Tisdagar kl\\.? 19[.:]30\\s*[-–]\\s*21(?:[.:]00)? har vi candle night i vår 25-metersbassäng och har åldersgräns på 19 år\\.$",
+            "text": "Ordinarie tisdagar 19:30–21:00: Candle night i 25-metersbassängen, 19-årsgräns. Kontrollera lovets särskilda schema."
+          }
+        ]
       }
     ],
     "contactUrl": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/kompiskortet/",
