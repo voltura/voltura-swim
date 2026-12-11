@@ -309,8 +309,7 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
       validReview(reviewed.sources?.visit, section.sources?.visit)) {
       const links = new Map((reviewed.visit.links ?? []).map(link => [link.url, link]));
       for (const link of section.visit?.links ?? []) if (!links.has(link.url)) links.set(link.url, link);
-      if (reykjafjardarlaug && links.has(arnar) &&
-          (reviewed.sources.visit.url === arnar || reviewed.sources.visit.url === mixedDirectory)) links.delete(mixedDirectory);
+      if (reykjafjardarlaug && reviewed.sources.visit.url === arnar && links.has(arnar)) links.delete(mixedDirectory);
       const grundarfjordurReviewed = grundarfjordur && reviewed.sources.visit.url === "https://www.grundarfjordur.is/is/thjonusta/ithrottir-og-tomstundir/ithrottamidstod"
         && links.has(reviewed.sources.visit.url);
       if (grundarfjordurReviewed) links.delete("https://www.grundarfjordur.is/is/frettir-og-tilkynningar/sundlaug-grundarfjardar-lokud-yfir-paskana");
@@ -373,8 +372,6 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
       const reykjastrondSeasonReviewed = candidate.market === "is" && section.id === "is-grettislaug-reykjastrond"
         && reviewed.sources.visit.url === "https://www.visitakureyri.is/en/see-and-do/you-can-do-anything/1-32"
         && reviewedNotes.some(note => note.startsWith("Visit Akureyri birtir 08:00–22:00"));
-      const reykjafjardarlaugBathsReviewed = reykjafjardarlaug && reviewed.sources.visit.url === mixedDirectory
-        && reviewedNotes.includes("Leiðin að lauginni liggur um veg 63. Athugaðu færð fyrir ferðina.");
       if (kleppjarnsreykjumOpeningReviewed) {
         const hours = section.hours.filter(group => !(
           group.kind === "swim" && group.label === "Lokað yfir veturinn"
@@ -407,7 +404,6 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
         !(kleppjarnsreykjumOpeningReviewed && note === "Summer only: 7 Jun–14 Aug, daily 09:00–18:00; closed the rest of the year.") &&
         !(reykjastrondSeasonReviewed && (note.startsWith("No operator website found — Facebook 'Reykir Grettislaug' only;") ||
           note === "Do NOT confuse with Grettislaug á Reykhólum (reykholar.is) — a different venue, not in this batch.")) &&
-        !(reykjafjardarlaugBathsReviewed && note === "Sveitarfélagið segir að aðgengi sé allan sólarhringinn þegar vegir eru opnir. Athugaðu færð á vegi 63 fyrir ferðina.") &&
         !(thingholtPriceReviewed &&
           note === "Day visitors yes, 4,500 kr (groups of 6+ 4,700 kr incl. sparkling/beer). Age 18+; 12+ 08:00–11:00 with an adult."));
       section.visit = {
