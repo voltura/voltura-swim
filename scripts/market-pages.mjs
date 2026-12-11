@@ -1,4 +1,5 @@
 import { mkdir, writeFile } from "node:fs/promises";
+import { listedPoolCountLabel } from "../src/coverage-list.ts";
 import { municipalityGuideTitle, spaCountLabel, spaGuideText } from "../src/guide-copy.ts";
 import { geographyForMarket } from "../src/market-geography.ts";
 import { escape as e, href } from "../src/html.ts";
@@ -10,7 +11,7 @@ import { featuredNordicCities } from "../src/nordic-cities.ts";
 import { spaFacilities, spaPagePath, spaRegionIndexPath } from "../src/spa-guides.ts";
 import { withAppRevision } from "./search-pages.mjs";
 
-export async function publishMarketPages({ dist, template, base, site, revision, catalogues, locations, production }) {
+export async function publishMarketPages({ dist, template, base, site, revision, catalogue, catalogues, locations, production }) {
   const link = (path, name) => `<a href="${e(base + path)}">${e(name)}</a>`;
   const list = entries => `<ul>${entries.map(entry => `<li>${entry}</li>`).join("")}</ul>`;
   const publish = async ({ path, locale = "en", title, description = title, body, alternates, canonicalPath = path, index = true }) => {
@@ -40,10 +41,12 @@ export async function publishMarketPages({ dist, template, base, site, revision,
   }
   await publish({ path: "se/sv/", locale: "sv", title: "Simhallar och bassängbad i Sverige", body: list([link("sv/", "Sverige")]),
     canonicalPath: "sv/", index: false });
-  const chooser = ["se", ...published.map(({ market }) => market)].map(market =>
-    `<li><a href="${e(base + market + "/")}"><span class="coverage-place market-place">${marketFlag(market, base)}
-    <span>${e(markets[market].name)}</span></span></a></li>`).join("");
   if (published.length) {
+    const chooser = [{ market: "se", snapshot: catalogue }, ...published].map(({ market, snapshot }) => {
+      const count = new Set(snapshot.facilities.map(({ id }) => id)).size;
+      return `<li><a href="${e(base + market + "/")}"><span class="coverage-place market-place">${marketFlag(market, base)}
+        <span>${e(markets[market].name)}</span></span><span class="coverage-count">${e(listedPoolCountLabel("en", count))}</span></a></li>`;
+    }).join("");
     await publish({ path: "", title: "Choose a country or region", body: `<ul class="coverage-list" role="list">${chooser}</ul>` });
   }
   for (const { market, snapshot, pilot } of catalogues) {

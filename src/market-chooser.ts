@@ -1,10 +1,15 @@
+import { listedPoolCountLabel } from "./coverage-list.ts";
 import { escape as e } from "./html.ts";
 import { icon } from "./icons.ts";
 import { translate, type Language } from "./i18n.ts";
 import { acquireLocation, refineLocation, type LocationFix } from "./location.ts";
 import { updateLocationStatus } from "./location-status.ts";
+import { liveListedPoolCount } from "./live-catalogue";
 import { marketMap } from "./market-map";
-import { availableMarkets, localizedMarketName, marketChooser, marketFlag, marketHome, markets, type Market } from "./markets.ts";
+import { availableMarkets, isMarket, localizedMarketName, marketChooser, marketFlag, marketHome, markets, publishedMarkets, type Market } from "./markets.ts";
+
+declare const __SWIM_MARKET_COUNTS__: Readonly<Record<Market, number>>;
+const liveCounts = new Map<Market, Promise<number | undefined>>();
 
 export type MarketLocationStatus = "idle" | "locating" | "unavailable" | "failed";
 
@@ -25,9 +30,30 @@ export function marketChooserView(locale: Language) {
       const { native, language } = markets[market];
       const name = localizedMarketName(market, locale);
       const localName = name === native ? "" : ` · <span lang="${language}">${e(native)}</span>`;
-      return `<li><a href="${marketHome(market)}" data-market="${market}"><span class="coverage-place market-place">${marketFlag(market)}<span>${e(name)}${localName}</span></span></a></li>`;
+      const count = listedPoolCountLabel(locale, __SWIM_MARKET_COUNTS__[market]);
+      return `<li><a href="${marketHome(market)}" data-market="${market}">
+        <span class="coverage-place market-place">${marketFlag(market)}<span>${e(name)}${localName}</span></span>
+        <span class="coverage-count">${e(count)}</span>
+      </a></li>`;
     }).join("")}</ul>`}
   </div>`;
+}
+
+export function updateMarketCounts(root: HTMLElement, locale: Language) {
+  if (import.meta.env.DEV) return;
+  for (const link of root.querySelectorAll<HTMLAnchorElement>(".market-chooser .coverage-list a[data-market]")) {
+    const market = link.dataset.market ?? "";
+    if (!isMarket(market) || market !== "se" && !publishedMarkets.includes(market)) continue;
+    let request = liveCounts.get(market);
+    if (!request) {
+      request = liveListedPoolCount(market).catch(() => undefined);
+      liveCounts.set(market, request);
+    }
+    const label = link.querySelector(".coverage-count");
+    void request.then(count => {
+      if (count !== undefined && label?.isConnected) label.textContent = listedPoolCountLabel(locale, count);
+    });
+  }
 }
 
 export function updateMarketLocationStatus(root: HTMLElement, locale: Language, state: MarketLocationStatus) {
