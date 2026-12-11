@@ -50,6 +50,9 @@ import { danishPools } from "./danish-pool-hours-registry.mjs";
 import { applyCopenhagenLiftFacts } from "./copenhagen-lift-access.mjs";
 import { applyCopenhagenPoolFilters, copenhagenPoolFilterSource } from "./copenhagen-pool-filters.mjs";
 import { aarhusPoolFilterSource, applyAarhusPoolFilters } from "./aarhus-pool-filters.mjs";
+import { applyFinnishPoolFilters, finnishPoolFilterSource } from "./finnish-pool-filters.mjs";
+import { applyMunicipalPoolAccess, applyMunicipalPoolFilters, municipalPoolFilterSource } from "./danish-municipal-pool-filters.mjs";
+import { applyDanishSpaFilters, danishSpaFilterSource } from "./danish-spa-filters.mjs";
 import { aarsId, isAarsSuccessor, migrateAarsSuccessor } from "./aars-successor.mjs";
 import { adapterVenueIdentityMatches, assertPageVenueIdentity, danish42CohortIds,
   exactReviewedDanish42Destination } from "./danish-42-identity.mjs";
@@ -484,7 +487,7 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
 export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, now = new Date(), report = console.warn,
   reviewedSeed, fetchImpl = globalThis.fetch,
   norwegianBrowser = norwegianBrowserSource, canStartSource = () => true,
-  resumeAt, onBudgetReached = () => {}, onDanishTimetableSource = () => {} } = {}) {
+  resumeAt, onBudgetReached = () => {}, onDanishTimetableSource = () => {}, onDanishFilterSource = () => {} } = {}) {
   validateMarketCatalogue(snapshot.market, snapshot);
   const candidate = structuredClone(snapshot);
   const checkedAt = now.toISOString();
@@ -535,8 +538,8 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   const frederiksbergInScope = snapshot.market === "dk" &&
     new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen" }).format(now) <= frederiksbergThrough;
   const sharedPages = new Map();
-  const sharedDownload = url => {
-    if (!sharedPages.has(url)) sharedPages.set(url, requiredPage(url));
+  const sharedDownload = (url, load = requiredPage) => {
+    if (!sharedPages.has(url)) sharedPages.set(url, load(url));
     return sharedPages.get(url);
   };
   // Resume at the first unattempted source after a partial run. Rotate
@@ -945,17 +948,31 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const fauskebadet = isFauskebadet(snapshot.market, facility, section);
     const copenhagenFilters = copenhagenPoolFilterSource(snapshot.market, facility, section);
     const aarhusFilters = aarhusPoolFilterSource(snapshot.market, facility, section);
-    const filterUrl = copenhagenFilters?.url ?? aarhusFilters?.url ?? funenVisitorFilterSource(snapshot.market, facility, section);
-    if (filterUrl && canStartSource()) {
-      const verified = await tryNordicSource(`${facility.name} · filters · ${filterUrl}`, async () => {
+    const finnishFilters = finnishPoolFilterSource(snapshot.market, facility, section);
+    const municipalFilters = municipalPoolFilterSource(snapshot.market, facility, section);
+    const spaFilters = danishSpaFilterSource(snapshot.market, facility, section);
+    const filterUrl = copenhagenFilters?.url ?? aarhusFilters?.url ?? finnishFilters?.url ?? municipalFilters?.url ?? spaFilters?.url ??
+      funenVisitorFilterSource(snapshot.market, facility, section);
+    const filterSources = filterUrl ? [{ url: filterUrl }] : [];
+    if (municipalFilters?.access) filterSources.push({ url: municipalFilters.access.url, access: municipalFilters.access });
+    for (const { url: factsUrl, access } of filterSources) {
+      if (!canStartSource()) break;
+      const verified = await tryNordicSource(`${facility.name} · filters · ${factsUrl}`, async () => {
         const draft = structuredClone(facility);
-        const html = await sharedDownload(filterUrl);
-        if (copenhagenFilters) applyCopenhagenPoolFilters(copenhagenFilters, draft.sections[0], html, checkedAt);
+        const html = await sharedDownload(factsUrl, (municipalFilters || spaFilters) && download === sourceHtml
+          ? url => fetchNordicSource(url, { fetchImpl, retries: 0 })
+          : requiredPage);
+        if (access) applyMunicipalPoolAccess(access, draft.sections[0], html, checkedAt);
+        else if (copenhagenFilters) applyCopenhagenPoolFilters(copenhagenFilters, draft.sections[0], html, checkedAt);
         else if (aarhusFilters) applyAarhusPoolFilters(aarhusFilters, draft.sections[0], html, checkedAt);
-        else applyFunenVisitorFilters(draft, draft.sections[0], html, { url: filterUrl, checkedAt });
+        else if (finnishFilters) applyFinnishPoolFilters(finnishFilters, draft.sections[0], html, checkedAt);
+        else if (municipalFilters) applyMunicipalPoolFilters(municipalFilters, draft.sections[0], html, checkedAt);
+        else if (spaFilters) applyDanishSpaFilters(spaFilters, draft.sections[0], html, checkedAt);
+        else applyFunenVisitorFilters(draft, draft.sections[0], html, { url: factsUrl, checkedAt });
         validateMarketCatalogue(snapshot.market, { ...candidate, cardThumbnails: undefined, facilities: [draft] });
         return draft;
-      }, danishFailures, report);
+      }, finnishFilters ? finnishFailures : danishFailures, report);
+      if (!finnishFilters) onDanishFilterSource(section.id, { url: factsUrl, parsed: Boolean(verified) });
       if (verified) {
         Object.assign(section, structuredClone(verified.sections[0]));
         if (verified.babysim) facility.babysim = verified.babysim;
@@ -1304,7 +1321,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         const { sources, ...schedule } = parseGodby(regular, holidays, checkedAt);
         Object.assign(section, schedule, { sources: { ...section.sources, ...sources } });
       } else if (copenhagen || odense) {
-        const html = await (copenhagen ? sharedDownload(url) : requiredPage(url));
+        const html = await sharedDownload(url);
         const hours = (copenhagen ? parseCopenhagenPool : parseOdensePool)(html, source);
         Object.assign(section, { hours, sources: { ...section.sources, hours: source } });
         const spa = facility.sections.find(pool => pool.id === oebroSpaId && pool.website === oebroSpaUrl);
