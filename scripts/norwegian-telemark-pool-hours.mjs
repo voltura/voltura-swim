@@ -82,12 +82,21 @@ export function telemarkVisibleEvidence(html,key) {
   $("br").replaceWith(" ");
   outsideNotices($,scope,key);
   const pictures = scope.find("img,picture source,iframe,embed,object,video").toArray().map(e =>
-    [e.name,...["src","srcset","data-src","data-srcset","poster","data","alt"].map(k => clean(e.attribs[k]??""))]);
+    [e.name,...["src","srcset","data-src","data-srcset","poster","data","alt"].map(k => {
+      const value = clean(e.attribs[k] ?? "");
+      if (e.name !== "iframe" || k !== "src" ||
+          !value.startsWith("https://www.google.com/maps/embed/v1/place?")) return value;
+      // A third-party map credential is not operational evidence. Keep
+      // the map destination and every other attribute in the edition check.
+      const map = new URL(value);
+      map.searchParams.delete("key");
+      return map.href;
+    })]);
   const booking = key === "op" ? one(scope.find("a[href]").filter((_,e) => clean($(e).text()) === "Se ledig tid Gulsethallen basseng"),"exact Gulset pool operator link").attr("href") : "";
   if (key === "op" && booking !== "https://skienfritidspark.brp.exigo.no/gulsethallen-basseng") fail("operator links to another facility");
   return JSON.stringify([clean(scope.text()),pictures,booking]);
 }
-const reviewed = {k:"e58e3fafae7445d399b9efc80c413877f0932cd5ff0a3969fb6bc7e78b484695",g:"7d2d0b23faf34fe9aed5719997e1e86b4329f6393c7cc1d12c2b2807d8bd932d",op:"51f8ff2d60b948c339f7a84e90ded171007cf8dfac5e07348c72073f54d3df3e"};
+const reviewed = {k:"e58e3fafae7445d399b9efc80c413877f0932cd5ff0a3969fb6bc7e78b484695",g:"d2a466fcdeecf39f43c54cd03e9f81e46393da542186fedd77d35a6364982120",op:"51f8ff2d60b948c339f7a84e90ded171007cf8dfac5e07348c72073f54d3df3e"};
 function verify(html,key) {
   if (typeof html !== "string" || hash(telemarkVisibleEvidence(html,key)) !== reviewed[key]) fail("official venue edition changed: " + key);
 }
