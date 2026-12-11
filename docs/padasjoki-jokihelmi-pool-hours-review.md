@@ -24,5 +24,7 @@ page. Local time is Europe/Helsinki. Only this existing facility is affected.
 The collector binds the exact redirect-free page, its trusted stylesheet
 references/inline styles, named canonical and body structure, visible venue
 text and adjacent notices, including authored alerts in otherwise unchanged
-navigation. Independent closure, destination, visitor and admission proofs
+navigation. The official click-open tariff and hours panels require the
+browser-tested same-site script, bound by exact mount, setup and bundle hash.
+The collector checks the bytes without executing them. Independent closure, destination, visitor and admission proofs
 remain intact. Set JOKIHELMI_LIVE=1 for the live immutable replay.

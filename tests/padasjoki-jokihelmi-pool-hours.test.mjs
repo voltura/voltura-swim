@@ -3,7 +3,7 @@ import { registerHooks } from "node:module";
 import assert from "node:assert/strict";
 import { load } from "cheerio";
 import { createHash } from "node:crypto";
-import { jokihelmiPool, jokihelmiId, jokihelmiUrl } from "../scripts/padasjoki-jokihelmi-pool-hours.mjs";
+import { jokihelmiAccordionUrl, jokihelmiPool, jokihelmiId, jokihelmiUrl } from "../scripts/padasjoki-jokihelmi-pool-hours.mjs";
 import { finnishPools } from "../scripts/finnish-pool-hours-registry.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { hoursFor, plannedSwimWindows } from "../src/availability.ts";
@@ -29,11 +29,24 @@ test("Jokihelmi exact live holiday, source/identity/facts and linked municipal p
   assert.match(immutable.headers.get("cache-control"),/immutable/u);
   const actual=await immutable.json();
   const html=await jokihelmiPool.fetch({fetchImpl:fetch});
+  const nativeAccordion=await fetch(jokihelmiAccordionUrl,{redirect:"error",signal:AbortSignal.timeout(12000)});
+  assert.equal(nativeAccordion.status,200);
+  const bytes=new Uint8Array(await nativeAccordion.arrayBuffer());
   t.diagnostic("Immutable FI "+p.release+" and exact municipal HTML");
-  const collector=(d,now,body)=>refreshNordicCatalogue(d,{now,report(){},fetchImpl:async url=>{
+  const collector=(d,now,body,dependency="approved")=>refreshNordicCatalogue(d,{now,report(){},fetchImpl:async url=>{
+    if(url===jokihelmiAccordionUrl){
+      if(dependency==="missing")return new Response("",{status:404});
+      if(dependency==="redirect")return new Response(null,{status:302,headers:{location:jokihelmiAccordionUrl+"&alternate=1"}});
+      const headers=new Headers({"content-type":"application/javascript"});
+      if(dependency==="refresh")headers.set("refresh","0; url=/other.js");
+      return Object.defineProperty(new Response(dependency==="modified"?"void 0;":bytes,{headers}),"url",{value:url});
+    }
     if(url!==jokihelmiUrl||body===undefined)return new Response("",{status:404});
     if(typeof body==="object")return new Response("",{status:302,headers:{location:body.location}});
-    return Object.defineProperty(new Response(body,{headers:{"content-type":"text/html"}}),"url",{value:url});
+    const headers=new Headers({"content-type":"text/html"});
+    if(dependency==="page-policy")headers.set("content-security-policy","script-src 'none'");
+    if(dependency==="page-refresh")headers.set("refresh","0; url=/other-pool");
+    return Object.defineProperty(new Response(body,{headers}),"url",{value:url});
   }});
   const noSource=await collector(actual,at);
   const first=await collector(actual,at,html);
@@ -100,6 +113,10 @@ test("Jokihelmi exact live holiday, source/identity/facts and linked municipal p
     return html.slice(0,panel.startOffset)+changed+html.slice(panel.endOffset);
   };
   const cases=[
+    html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/giu,""),
+    html.replace('id="scripts-js"','id="scripts-js" type="application/json"'),
+    html.replace("</body>",'<script src="'+jokihelmiAccordionUrl+'"></script></body>'),
+    html.replace("</head>",'<meta http-equiv="Content-Security-Policy" content="script-src none"></head>'),
     changePanel("aukioloajat",old=>old.replace("20:00","21:00")),
     changePanel("aikuiset",old=>old.replace("5,00","6,00")),
     changePanel("aukioloajat",old=>old.replace("hidden",'hidden style="display:none!important"')),
@@ -115,6 +132,9 @@ test("Jokihelmi exact live holiday, source/identity/facts and linked municipal p
   ];
   for (const [i,caseBody] of cases.entries())
     assert.deepEqual(s(await collector(single(first),next,caseBody)),s(first),"mutation "+i);
+  for(const dependency of ["missing","redirect","refresh","modified","page-policy","page-refresh"]){
+    assert.deepEqual(s(await collector(single(first),next,html,dependency)),s(first),dependency);
+  }
   const hidden=html.slice(0,footer)+"<div hidden>"+alert+"</div>"+html.slice(footer);
   assert.equal(s(await collector(single(first),next,hidden)).sources.hours.checkedAt,next.toISOString());
   const independent=single(structuredClone(first)), changed=s(independent);

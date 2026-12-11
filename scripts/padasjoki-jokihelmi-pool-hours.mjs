@@ -5,6 +5,9 @@ import { fetchSourceResponse, readSourceResponse } from "./source-response.mjs";
 import { swimmingLength } from "../src/model.ts";
 
 export const jokihelmiUrl="https://www.padasjoki.fi/hyvinvointi-ja-kulttuuri/vapaa-aika-ja-liikunta/uimahalli-jokihelmi";
+export const jokihelmiAccordionUrl="https://www.padasjoki.fi/content/cache/autoptimize/js/autoptimize_single_799386ac3437686f4630cb398d3cfbe7.js?ver=1766060325";
+const accordionDigest="e01371a5acc328c2bd8e496f08352cb2b7491ed2b8b1d4ccf0129a46f9069a31";
+const accordionSetupDigest="705f859fc8745b7184366885373ba067b4a07b8b1652307117855abca787435e";
 export const jokihelmiId="fi-padasjoen-uimahalli-jokihelmi";
 const lipas="https://api.lipas.fi/v1/sports-places/505931";
 const point=[61.3511436961415,25.281539141917];
@@ -16,7 +19,8 @@ const gallery=[
   ["Kunnan kuva: uimahallin allasnäkymä","https://www.padasjoki.fi/media/20220302_105516-scaled.jpg"],
 ];
 const norms=text=>text.replace(/\s+/gu," ").trim();
-const sha=data=>createHash("sha256").update(JSON.stringify(data)).digest("hex");
+const shaBytes=data=>createHash("sha256").update(data).digest("hex");
+const sha=data=>shaBytes(JSON.stringify(data));
 const fail=scope=>{throw new Error("Jokihelmi: "+scope+" muuttunut; tarkista lähde uudelleen");};
 const cssRevision="7814bbf366ee8793a111355d28861025123450d0d0d30d1c705ec8112e0bd83e";
 const reviewedProjection="9cc4be04a7fe3b16bfbf7ac2fef1c943df49e49b3b03dd42ab887cfc12c3e02b";
@@ -30,9 +34,18 @@ export function jokihelmiProjection(html) {
   if(root.length!==1||main.length!==1||$("main").length!==1||article.length!==1||header.length!==1||footer.length!==1||
     canonical.length!==1||canonical.attr("href")!==jokihelmiUrl||og.length!==1||og.attr("content")!==jokihelmiUrl||
     $("head > title").length!==1||norms($("head > title").text())!=="Uimahalli Jokihelmi - Padasjoki"||
-    $("base,meta[http-equiv=refresh i]").length||$("html").attr("class")||$("body").attr("class")!==bodyClass||
+    $("base,meta[http-equiv=refresh i],meta[http-equiv=content-security-policy i]").length||$("html").attr("class")||$("body").attr("class")!==bodyClass||
     article.parents().add(article).toArray().some(x=>closedUi($(x))||$(x).attr("style")!==undefined)||
     main.find("h1").length!==1||norms(main.find("h1").text())!=="Uimahalli Jokihelmi")fail("sivun tunniste");
+  // Bind the sole browser-tested expansion handler and its initialization
+  // context. Never execute municipal code in the collector.
+  const runtime=$("#scripts-js"), setup=$("#scripts-js-extra");
+  if(runtime.length!==1||setup.length!==1||runtime.parent().get(0)!==$("body").get(0)||
+    !runtime.is("script")||!setup.is("script")||setup.next().get(0)!==runtime.get(0)||
+    runtime.attr("src")!==jokihelmiAccordionUrl||Object.keys(runtime.attr()).length!==2||
+    $('script[src="'+jokihelmiAccordionUrl+'"]').length!==1||
+    Object.keys(setup.attr()).length!==1||shaBytes(setup.text())!==accordionSetupDigest)
+    fail("paneelien toiminnallisuus");
   const styles=$("link").filter((_,e)=>/(?:^|\s)stylesheet(?:\s|$)/iu.test(e.attribs.rel??"")||e.attribs.as?.toLowerCase()==="style");
   const css={links:styles.toArray().map(e=>Object.entries(e.attribs).sort()),
     styles:$("style").toArray().map(e=>[Object.entries(e.attribs).sort(),norms($(e).text())])};
@@ -90,17 +103,25 @@ export function jokihelmiProjection(html) {
   }
   return sha(bits);
 }
-async function exactPage({fetchImpl}) {
-  const response=await fetchSourceResponse(jokihelmiUrl,{headers:{accept:"text/html"},signal:AbortSignal.timeout(12000)},(u,o)=>{
-    if(u.href!==jokihelmiUrl)fail("uudelleenohjaus");
+async function exactResponse(url,accept,fetchImpl) {
+  const response=await fetchSourceResponse(url,{headers:{accept},signal:AbortSignal.timeout(12000)},(u,o)=>{
+    if(u.href!==url)fail("uudelleenohjaus");
     return fetchImpl(u.href,o);
   });
-  if(response.url!==jokihelmiUrl||response.redirected||response.status!==200||
-    !/^text\/html\b/iu.test(response.headers.get("content-type")??"")){
+  if(response.url!==url||response.redirected||response.status!==200||response.headers.has("refresh")||
+    response.headers.has("content-security-policy")||
+    response.headers.get("content-type")?.split(";")[0].trim().toLowerCase()!==accept){
     await response.body?.cancel();
     fail("virallinen sivu");
   }
-  return readSourceResponse(response,"text");
+  return readSourceResponse(response,accept==="text/html"?"text":"bytes");
+}
+async function exactPage({fetchImpl}) {
+  const html=await exactResponse(jokihelmiUrl,"text/html",fetchImpl);
+  if(jokihelmiProjection(html)!==reviewedProjection)fail("kunnan ilmoitus");
+  const accordion=await exactResponse(jokihelmiAccordionUrl,"application/javascript",fetchImpl);
+  if(shaBytes(accordion)!==accordionDigest)fail("paneelien toiminnallisuus");
+  return html;
 }
 const w=(start,end)=>({start,end});
 const week=[[w(840,1170)],[w(390,570),w(840,1170)],[w(840,1170)],[w(390,570),w(840,1170)],[],[w(840,1050)],[w(840,1050)]];
