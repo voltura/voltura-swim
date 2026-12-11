@@ -54,13 +54,15 @@ const raaheHtml = `<main>
 <ul><li>ma klo 6.15-21.00</li><li>ti klo 7.45-21.00</li><li>ke klo 6.15-21.00</li><li>to klo 7.45-20.00</li><li>pe klo 7.45-20.00</li><li>la klo 10.00-18.00</li><li>su klo 10.00-16.00</li></ul></main>`;
 
 const kunnonpaikkaHtml = `<main>
-<p>Joulun aukioloajat 23.–26.12.2026</p>
+<p>Joulun ja vuodenvaihteen aukioloajat 21.12.2026–10.1.2027</p>
+<p>Hotellin vastaanotto palvelee ympäri vuorokauden ja kuntosalit ovat avoinna joka päivä 5:00–24:00. Muina aikoina voimassa ovat alla olevat normaalit aukioloajat.</p>
+<h3>Kylpylä</h3>
+<p>21.–23.12. 7:00–20:30</p><p>24.12. 8:00–17:30</p><p>25.–27.12. 8:00–19:30</p><p>28.–30.12. 7:00–20:30</p><p>31.12.–1.1. 8:00–19:30</p><p>2.1. 8:00–20:30</p><p>3.1. 8:00–19:30</p><p>4.–5.1. 7:00–20:30</p><p>6.1. 8:00–19:30</p><p>7.–8.1. 7:00–20:30</p><p>9.1. 8:00–21:30</p><p>10.1. 8:00–20:30</p>
 <table>
 <tr><td>ma–to</td><td>7:00–20:30</td></tr>
 <tr><td>pe</td><td>7:00–21:30</td></tr>
 <tr><td>la</td><td>8:00–20:30</td></tr>
 <tr><td>su</td><td>8:00–19:30</td></tr></table>
-<p>Ke 23.12. klo 7:00–20:30</p><p>To 24.12. klo 8:00–17:30</p><p>Pe 25.12. klo 8:00–19:30</p><p>La 26.12. klo 8:00–19:30</p>
 <table class="footer-table">
 <tr><td>ma–to</td><td>7:00–20:30</td></tr>
 <tr><td>pe</td><td>7:00–21:30</td></tr>
@@ -227,7 +229,7 @@ test("Raahe uses the venue page's 5.1 hours, not the central page's", () => {
   assert.equal(exceptions.some(item => item.from === "2026-12-06"), false);
 });
 
-test("Kunnonpaikka publishes explicit 23–26.12 hours and leaves 1.1/6.1 unconfirmed (no holiday rule on the page)", () => {
+test("Kunnonpaikka publishes the full 21.12–10.1 Christmas programme, 31.12/1.1/6.1 explicit", () => {
   const { hours: [swim], exceptions } = parseKunnonpaikkaPool(kunnonpaikkaHtml, source, "fi-kylpylahotelli-kunnonpaikka");
   assert.deepEqual(swim.week[0], [{ start: 420, end: 1230 }]);
   assert.deepEqual(swim.week[4], [{ start: 420, end: 1290 }]);
@@ -237,9 +239,14 @@ test("Kunnonpaikka publishes explicit 23–26.12 hours and leaves 1.1/6.1 unconf
   assert.deepEqual(findException(exceptions, "2026-12-24", "swim").intervals, [{ start: 480, end: 1050 }]);
   assert.deepEqual(findException(exceptions, "2026-12-25", "swim").intervals, [{ start: 480, end: 1170 }]);
   assert.deepEqual(findException(exceptions, "2026-12-26", "swim").intervals, [{ start: 480, end: 1170 }]);
-  assert.equal(findException(exceptions, "2027-01-01", "swim").unconfirmed, true);
-  assert.equal(findException(exceptions, "2027-01-06", "swim").unconfirmed, true);
-  assert.equal(findException(exceptions, "2026-12-31", "swim").unconfirmed, true);
+  assert.deepEqual(findException(exceptions, "2026-12-31", "swim").intervals, [{ start: 480, end: 1170 }]);
+  assert.deepEqual(findException(exceptions, "2027-01-01", "swim").intervals, [{ start: 480, end: 1170 }]);
+  assert.deepEqual(findException(exceptions, "2027-01-06", "swim").intervals, [{ start: 480, end: 1170 }]);
+  assert.deepEqual(findException(exceptions, "2027-01-09", "swim").intervals, [{ start: 480, end: 1290 }]);
+  assert.deepEqual(findException(exceptions, "2027-01-10", "swim").intervals, [{ start: 480, end: 1230 }]);
+  // Any edit to the anchored Kylpylä range list fails closed.
+  assert.throws(() => parseKunnonpaikkaPool(
+    kunnonpaikkaHtml.replace("9.1. 8:00–21:30", "9.1. 8:00–20:30"), source, "fi-kylpylahotelli-kunnonpaikka"));
 });
 
 test("VesiVelho round 3 adds the dated Christmas schedule and leaves entry unconfirmed", () => {
