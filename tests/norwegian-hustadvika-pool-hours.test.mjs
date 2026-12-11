@@ -34,8 +34,10 @@ test("Hustadvika current immutable and three exact official editions with indepe
   const collect=(snapshot,now,rows=pages)=>refreshNordicCatalogue(snapshot,{now,report(){},fetchImpl:async url=>{
     calls.push(url);
     const html=rows.get(url);
-    if (typeof html==="object") return new Response(null,{status:302,headers:{location:html.redirect}});
-    return Object.defineProperty(new Response(html??"",{status:html===undefined?404:200,headers:{"content-type":"text/html"}}),"url",{value:url});
+    if (html?.redirect) return new Response(null,{status:302,headers:{location:html.redirect}});
+    const headers=new Headers({"content-type":"text/html"});
+    if(html?.refresh) headers.set("refresh","0; url=/nye-apningstider");
+    return Object.defineProperty(new Response(html?.body??html??"",{status:html===undefined?404:200,headers}),"url",{value:url});
   }});
   const first=await collect(actual,at);
   const e=section(first,"e"),i=section(first,"i");
@@ -91,7 +93,7 @@ test("Hustadvika current immutable and three exact official editions with indepe
       html.replace("</head>",'<link rel="canonical" href="/different-venue/"></head>'),
       html.replace(/<body\b/u,"<body hidden"),
       html.replace(/<html\b/u,"<html inert"),
-      {redirect:src[key]+"?alternate=1"},
+      {redirect:src[key]+"?alternate=1"},{body:html,refresh:true},
       html.slice(0,href.startOffset)+'href="/different-venue/"'+html.slice(href.endOffset),
     ];
     for(const [index,changed] of cases.entries()) {
@@ -118,6 +120,8 @@ test("Hustadvika current immutable and three exact official editions with indepe
     moved.location=[63,8];
     assert.deepEqual(section(await collect(relocated,next),key),moved);
   }
-  const deadHub=await collect(first,next,new Map(pages).set(src.hub,""));
-  for (const key of ["e","i"])assert.deepEqual(section(deadHub,key),section(first,key));
+  for(const hub of ["",{body:pages.get(src.hub),refresh:true}]){
+    const deadHub=await collect(first,next,new Map(pages).set(src.hub,hub));
+    for (const key of ["e","i"])assert.deepEqual(section(deadHub,key),section(first,key));
+  }
 });

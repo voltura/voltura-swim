@@ -40,7 +40,7 @@ export async function fetchHustadvikaExact(url,fetchImpl) {
     if(requested.href!==url)fail("transport redirect");
     return fetchImpl(requested.href,options);
   });
-  if(response.url!==url||response.status!==200||response.redirected||!/^text\/html\b/iu.test(response.headers.get("content-type")??"")){
+  if(response.url!==url||response.status!==200||response.redirected||response.headers.has("refresh")||!/^text\/html\b/iu.test(response.headers.get("content-type")??"")){
     await response.body?.cancel();
     fail("authority response");
   }
