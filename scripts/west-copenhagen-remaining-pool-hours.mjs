@@ -6,10 +6,10 @@ import { readSourceResponse } from "./source-response.mjs";
 const suffix=["aabningstider-og-priser/hallens-aabningstider","aabningstider-og-priser/ferie-og-lukkedage","aabningstider-og-priser/ferieaabningstider"];
 const authority=(host,quiet=false)=>[...suffix,...(quiet?["aktiviteter/stilleaften"]:[])].map(page=>"https://"+host+"/"+page);
 const specs=[
-  {id:"dk-floeng-svoemmehal",name:"Fløng Svømmehal",urls:authority("floengsv.dk"),address:"Fløng Byvej 24, 2640 Hedehusene",
+  {id:"dk-floeng-svoemmehal",name:"Fløng Svømmehal",urls:authority("floengsv.dk"),address:"Fløng Byvej 24, 2640 Hedehusene",printedAddress:"Fløng Byvej 24, 2640 Hedehusene",
     point:[55.6621916,12.1775293],pools:[["25 m","25 m bassin","lap",25],["Baby- og terapibassin","Baby- og terapibassin","leisure"]],
     closures:[["2026-12-23","2026-12-26"],["2026-12-31","2027-01-01"]],dates:[21,22,27,28,29,30]},
-  {id:"dk-taastrup-svoemmehal",name:"Taastrup Svømmehal",urls:authority("taastrupsv.dk",true),address:"Parkvej 78, 2630 Taastrup",
+  {id:"dk-taastrup-svoemmehal",name:"Taastrup Svømmehal",urls:authority("taastrupsv.dk",true),address:"Parkvej 78, 2630 Taastrup",printedAddress:"Parkvej 78A, 2630 Taastrup",
     point:[55.6510668,12.3165751],pools:[["25 m","25 m bassin hal1","lap",25],["50 m","50 m bassin hal2","lap",50],
       ["Børnebassin","Børnebassin hal1","leisure"],["Baby- og terapibassin","Baby- og terapibassin hal1","leisure"]],
     closures:[["2026-12-24","2026-12-26"],["2027-01-01","2027-01-01"]],dates:[21,22,23,27,28,29,30,31]},
@@ -178,6 +178,11 @@ export const westCopenhagenRemainingPools=specs.map((v,i)=>({id:v.id,url:v.urls[
       if(!equal(previous.hours,section.hours)||!equal(previous.exceptions,section.exceptions)||
         !equal(previous.hoursSupplement,section.sources.hoursSupplement))fail("independent catalogue edition exists");
     }
-    return schedule(v,documents,source);
+    const { $ }=documents[0];
+    const expectedAddressLine=v.name+" "+v.printedAddress.replace(", "," ");
+    const venueContact=$("body p").filter((_,e)=>norm($(e).text())===expectedAddressLine &&
+      !$(e).parents().add(e).toArray().some(node=>hidden($(node))));
+    if(venueContact.length!==1)fail("official venue name or address changed");
+    return {...schedule(v,documents,source),identity:{name:v.name,address:v.printedAddress}};
   },
 }));
