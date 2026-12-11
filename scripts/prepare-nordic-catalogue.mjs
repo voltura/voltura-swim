@@ -38,7 +38,7 @@ import { fetchLaugardalslaugAmenityNotice, laugardalslaugId, replaceLaugardalsla
 import { icelandPools } from "./iceland-pool-hours-registry.mjs";
 import { danish42WiredIds, danishPools } from "./danish-pool-hours-registry.mjs";
 import { adapterVenueIdentityMatches, assertPageVenueIdentity, danish42CohortIds,
-  reviewedVenueIdentityMatches } from "./danish-42-identity.mjs";
+  exactReviewedDanish42Destination } from "./danish-42-identity.mjs";
 import { finnishPools } from "./finnish-pool-hours-registry.mjs";
 import { allowNordreFolloVisitorReview } from "./nordrefollo-visitor-facts.mjs";
 import { isHelsinkiOutdoorDestination, isHelsinkiOutdoorReview } from "./helsinki-outdoor-visitor-facts.mjs";
@@ -91,23 +91,52 @@ const preserveProtectedExceptions = (existing, incoming = []) => {
     (entry.unconfirmed || entry.intervals?.length === 0) && !keys.has(exceptionKey(entry)))];
 };
 
-// Danish 42 cohort: an independently verified closure (a dated
-// exception asserting no intervals) is never overwritten by refreshed
-// hours, facts or prices — not even by an incoming exception for the
-// same dates asserting open intervals. The closure is kept and the
-// conflicting incoming entry is dropped; lifting a closure is a
-// reviewed reseed decision, not a refresh side effect. Unconfirmed
-// dates keep the preserveProtectedExceptions behaviour above.
-const isDanish42 = (market, facility) => market === "dk" && danish42CohortIds.has(facility.id);
-const preserveVerifiedClosures = (existing, incoming = []) => {
-  const closures = (existing ?? []).filter(entry => entry.intervals?.length === 0);
+// Danish 42 scope includes orphaned/transplanted section IDs so a wrong
+// parent cannot inherit an approved seed record or gallery by section id.
+const isDanish42 = (market, facility, section) => market === "dk" &&
+  (danish42CohortIds.has(facility.id) || danish42CohortIds.has(section?.id));
+
+const overlapScope = (entry, closure) =>
+  (!entry.kind || !closure.kind || entry.kind === closure.kind) &&
+  (!entry.label || !closure.label || entry.label === closure.label);
+const shiftDate = (date, offset) => new Date(Date.parse(date + "T00:00:00Z") + offset * 86400000).toISOString().slice(0,10);
+function preserveVerifiedClosures(existing, incoming = []) {
+  const closures = (existing ?? []).filter(entry => entry.intervals?.length === 0 && !entry.unconfirmed);
   if (!closures.length) return preserveProtectedExceptions(existing, incoming);
-  const opensClosedDate = entry => entry.intervals?.length > 0 && closures.some(closure =>
-    (!entry.kind || !closure.kind || entry.kind === closure.kind) &&
-    (!entry.label || !closure.label || entry.label === closure.label) &&
-    entry.from <= closure.to && closure.from <= entry.to);
-  return preserveProtectedExceptions(existing, incoming.filter(entry => !opensClosedDate(entry)));
-};
+  const aroundClosures = entry => closures.reduce((pieces, closure) => pieces.flatMap(piece => {
+    if (!overlapScope(piece,closure) || piece.from > closure.to || closure.from > piece.to) return [piece];
+    return [
+      ...(piece.from < closure.from ? [{...piece,to:shiftDate(closure.from,-1)}] : []),
+      ...(piece.to > closure.to ? [{...piece,from:shiftDate(closure.to,1)}] : []),
+    ];
+  }),[entry]);
+  // An unconfirmed entry takes precedence over a definite closure in the
+  // availability model. Carve out all competing entries before appending
+  // the exact original closure, retaining non-overlapping days and scope.
+  const priorUnknown = (existing ?? []).filter(entry => entry.unconfirmed)
+    .flatMap(aroundClosures);
+  return [...preserveProtectedExceptions(priorUnknown,incoming.flatMap(aroundClosures)),...closures];
+}
+const offerKey = entry => JSON.stringify([entry.url,entry.title,entry.scope]);
+function applyReviewedDanishAdmission(section, reviewed, checkedAt) {
+  const previous = section.admission ?? [];
+  const offers = [...previous];
+  let changed = false;
+  for (const entry of reviewed ?? []) {
+    const stamp = Date.parse(entry.checkedAt);
+    if (!entry.prices?.length || !Number.isFinite(stamp) || stamp > Date.parse(checkedAt)) continue;
+    const matches = offers.flatMap((old,i) => offerKey(old) === offerKey(entry) ? [i] : []);
+    if (!matches.length) {
+      offers.push(entry);
+      changed = true;
+    } else if (matches.length === 1 && newerSource(entry,offers[matches[0]])) {
+      offers[matches[0]] = entry;
+      changed = true;
+    }
+  }
+  if (changed) section.admission = offers;
+  return changed;
+}
 
 function addReviewedVenues(candidate, seed) {
   const active = new Map(candidate.facilities.map(facility => [facility.id, facility]));
@@ -138,8 +167,8 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
     // only when the seed entry is provably this venue (name or address
     // match, no municipality conflict), not merely filed under its id.
     // A mismatch applies nothing for the section; last-good stays.
-    if (reviewed && isDanish42(candidate.market, facility) &&
-      !reviewedVenueIdentityMatches(reviewedEntry.facility, reviewed, facility, section)) {
+    if (reviewed && isDanish42(candidate.market, facility, section) &&
+      !exactReviewedDanish42Destination(reviewedEntry.facility, reviewed, facility, section)) {
       report(`${facility.id}: reviewed seed identity does not match catalogue venue; ` +
         "refusing to apply hours/facts/prices, keeping last-good");
       continue;
@@ -203,7 +232,7 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
           website: reviewed.website,
           hours: reviewed.hours,
           holidays: reviewed.holidays,
-          exceptions: isDanish42(candidate.market, facility)
+          exceptions: isDanish42(candidate.market, facility, section)
             ? preserveVerifiedClosures(section.exceptions, reviewed.exceptions) : reviewed.exceptions,
           visit: reviewed.visit ?? section.visit,
           sources: { ...section.sources, hours: reviewed.sources.hours },
@@ -274,19 +303,8 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
       section.sources = { ...section.sources, visit: reviewed.sources.visit };
       changed = true;
     }
-    // Reviewed admission (prices) is self-stamped per entry; carry the whole
-    // array only when its newest entry is strictly newer than the published
-    // one and not future-dated. Equal stamps never overwrite.
-    const admissionStamp = entries => entries?.length
-      ? Math.max(...entries.map(entry => Date.parse(entry.checkedAt))) : NaN;
-    const reviewedAdmissionAt = admissionStamp(reviewed?.admission);
-    const activeAdmissionAt = admissionStamp(section.admission);
-    if (isDanish42(candidate.market, facility) && reviewed?.admission?.length && Number.isFinite(reviewedAdmissionAt)
-      && reviewedAdmissionAt <= Date.parse(checkedAt)
-      && (!Number.isFinite(activeAdmissionAt) || activeAdmissionAt < reviewedAdmissionAt)) {
-      section.admission = reviewed.admission;
-      changed = true;
-    }
+    if (isDanish42(candidate.market, facility, section) &&
+      applyReviewedDanishAdmission(section, reviewed?.admission, checkedAt)) changed = true;
     // The operator's advance-booking requirement applies only to Grandi Spa, not all Center Hotels.
     // Carry it into the active catalogue without replacing timetables, notices or newer booking evidence.
     const grandiPolicy = "https://www.centerhotels.com/is/hotel-grandi-reykjavik/grandi-spa";
@@ -941,7 +959,14 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   if (applyGladsaxeVisitorFacts(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (applyFunenVisitorFacts(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (applyMariagerfjordVisitorFacts(candidate, checkedAt)) candidate.generatedAt = checkedAt;
-  if (applyReviewedPhotos(candidate.facilities)) candidate.generatedAt = checkedAt;
+  const photoSeed = candidate.market === "dk" && reviewedSeed
+    ? new Map(reviewedSeed.facilities.map(facility => [facility.id, facility])) : undefined;
+  if (applyReviewedPhotos(candidate.facilities, undefined, (facility,section) => {
+    if (!isDanish42(candidate.market,facility,section)) return "normal";
+    const reviewed = photoSeed?.get(facility.id);
+    return exactReviewedDanish42Destination(reviewed,reviewed?.sections.find(s => s.id === section.id),facility,section)
+      ? "append-only" : "skip";
+  })) candidate.generatedAt = checkedAt;
   validateMarketCatalogue(candidate.market, candidate);
   return candidate;
 }

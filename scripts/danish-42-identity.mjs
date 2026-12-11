@@ -162,6 +162,31 @@ export function reviewedVenueIdentityMatches(reviewedFacility, reviewedSection, 
   return nameMatches || addressMatches;
 }
 
+// Reviewed-seed writes include permanent measurements, admission and photos.
+// A weaker text match remains useful for parsing an official page, but cannot
+// authorize any of these writes to a catalogue destination on its own.
+export function exactReviewedDanish42Destination(reviewedFacility, reviewedSection, facility, section) {
+  if (!reviewedFacility || !reviewedSection || !facility || !section ||
+      !danish42CohortIds.has(facility.id) || reviewedFacility.id !== facility.id ||
+      section.id !== facility.id || reviewedSection.id !== section.id ||
+      facility.sections.length !== 1 || reviewedFacility.sections.length !== 1) return false;
+  const sameNamed = (a,b) => Boolean(a && b && variants(a).some(value => variants(b).includes(value)));
+  const sameAddress = sameNamed(reviewedSection.address,section.address);
+  const a = reviewedSection.location, b = section.location;
+  const sameLocation = a == null && b == null || Array.isArray(a) && Array.isArray(b) &&
+    a.length === 2 && b.length === 2 && a.every(Number.isFinite) && b.every(Number.isFinite) &&
+    a.every((value,i) => Math.abs(value-b[i]) <= 0.00025);
+  return Boolean(facility.municipalityCode && reviewedFacility.municipalityCode === facility.municipalityCode &&
+    sameNamed(reviewedFacility.name,facility.name) && sameNamed(reviewedSection.name,section.name) &&
+    sameNamed(reviewedFacility.municipality,facility.municipality) && sameAddress && sameLocation &&
+    (reviewedFacility.operator ?? "") === (facility.operator ?? "") &&
+    reviewedFacility.directory === facility.directory && !!section.website && reviewedSection.website === section.website &&
+    reviewedSection.environment === section.environment &&
+    ["memberSwimming","reservationOnly","statusRequired","outdoorStatusRequired"].every(key =>
+      Boolean(reviewedSection[key]) === Boolean(section[key])) &&
+    ["upcoming","hotel"].every(key => Boolean(reviewedFacility[key]) === Boolean(facility[key])));
+}
+
 // Optional adapter-returned identity (see contract above).
 export function adapterVenueIdentityMatches(identity, facility) {
   if (!identity || typeof identity !== "object") return false;

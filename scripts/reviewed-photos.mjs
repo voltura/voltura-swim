@@ -30,13 +30,28 @@ function correctRaumaSaunaPhoto(facility, section, photos, additions) {
   });
 }
 
-export function applyReviewedPhotos(facilities, sources = reviewedPhotos) {
+export function applyReviewedPhotos(facilities, sources = reviewedPhotos, destinationPolicy = () => "normal") {
   let changed = 0;
   for (const facility of facilities) for (const section of facility.sections) {
     const additions = sources[section.id];
     if (!Array.isArray(additions) || !additions.length) continue;
 
+    const policy = destinationPolicy(facility,section);
+    if (policy === "skip") continue;
     const baseline = section.photos ?? [];
+    if (policy === "append-only") {
+      const known = new Set(baseline.flatMap(photo => [photo.url,photo.preview].filter(Boolean)));
+      const newPhotos = [];
+      for (const photo of additions) {
+        if (known.has(photo.url) || (photo.preview && known.has(photo.preview))) continue;
+        known.add(photo.url);
+        if (photo.preview) known.add(photo.preview);
+        newPhotos.push({...photo,cover:baseline.length===0 && coverEligible(photo) && !newPhotos.some(existing => existing.cover)});
+      }
+      if (newPhotos.length) section.photos = [...baseline,...newPhotos];
+      changed += newPhotos.length;
+      continue;
+    }
     const previousPhotos = correctRaumaSaunaPhoto(facility, section, baseline, additions);
     const previews = new Map(additions.filter(photo => photo.preview).map(photo => [photo.url, photo.preview]));
     const licensed = new Map(additions.filter(photo => photo.license).map(photo => [photo.url, photo]));
