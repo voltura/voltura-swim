@@ -352,6 +352,29 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
       const bjarnalaugConflictReviewed = candidate.market === "is" && section.id === "is-bjarnalaug"
         && reviewed.sources.visit.url === "https://www.akranes.is/is/english/sports-and-leisure-activities/swimming-pools"
         && reviewedNotes.some(note => note.includes("ósamræmda vetraropnun"));
+      const jadarsbakkalaugTariffReviewed = candidate.market === "is" && section.id === "is-jadarsbakkalaug"
+        && reviewed.admission?.some(item =>
+          item.url === "https://www.akranes.is/is/gjaldskra-sundlauga/gjaldskra-ithrottamannvirkja"
+          && item.prices.includes("Öryrkjar frítt með örorkuskírteini")
+          && Date.parse(item.checkedAt) <= Date.parse(checkedAt));
+      const kleppjarnsreykjumOpeningReviewed = candidate.market === "is" && section.id === "is-sundlaugin-kleppjarnsreykjum"
+        && reviewed.sources.visit.url === "https://borgarbyggd.is/fundargerdir/20079"
+        && reviewedNotes.some(note => note.includes("Sveitarstjórn samþykkti tillögu um opnun 12. nóvember 2026"));
+      if (kleppjarnsreykjumOpeningReviewed) {
+        const hours = section.hours.filter(group => !(
+          group.kind === "swim" && group.label === "Lokað yfir veturinn"
+          && group.validFrom === "2026-12-08" && group.validTo === "2027-01-31"
+          && group.source?.url === "https://borgarbyggd.is/sidur/is/thjonusta/ithrottir-og-tomstundarstarf/sundlaugar"
+          && group.notes?.includes("Summer-only pool, daily 09:00-18:00, 7 Jun-14 Aug (municipal news says to 18 Aug).")
+          && group.week.every(day => Array.isArray(day) && day.length === 0)
+        ));
+        if (hours.length !== section.hours.length) {
+          section.hours = hours;
+          if (!hours.length && section.sources.hours.url === "https://borgarbyggd.is/sidur/is/thjonusta/ithrottir-og-tomstundarstarf/sundlaugar") {
+            section.sources.hours = { ...section.sources.hours, checkedAt: "" };
+          }
+        }
+      }
       const priorNotes = (section.visit?.notes ?? []).filter(note =>
         !(grundarfjordurReviewed && note === "Winter hours per the official table: Mon–Fri 07:00–08:00 & 15:00–21:00, Sat 13:00–17:00, Sun closed — resolves the earlier ambiguous table layout.") &&
         !(byltaGymPassReviewed && note === "Kort gilda einnig í Bröttuhlíð á Patreksfirði.") &&
@@ -365,6 +388,8 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
         !(highlandSeasonReviewed && note === "Almennur aðgangur frá 15. júní til 30. september. Athugaðu færð og lausa tíma.") &&
         !(seltjarnarnesMaintenanceReviewed && note === "Sundleikfimi 4x í viku. Árleg 5 vikna vorlokun í maí.") &&
         !(bjarnalaugConflictReviewed && note === "12.5 m indoor pool with outdoor hot tub; winter only for the public (Sep–end Apr), Sat–Sun 10:00–15:00; water 33–34°C.") &&
+        !(jadarsbakkalaugTariffReviewed && note === "Children free until 1 June of the year they turn 16; disabled and seniors 50% off.") &&
+        !(kleppjarnsreykjumOpeningReviewed && note === "Summer only: 7 Jun–14 Aug, daily 09:00–18:00; closed the rest of the year.") &&
         !(thingholtPriceReviewed &&
           note === "Day visitors yes, 4,500 kr (groups of 6+ 4,700 kr incl. sparkling/beer). Age 18+; 12+ 08:00–11:00 with an adult."));
       section.visit = {

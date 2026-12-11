@@ -7970,8 +7970,8 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://akranes.is/thjonusta/fristund/sundlaugar",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://sundlaugar.is/sundlaugasafn/jadarsbakkalaug-2/",
+              "checkedAt": "2026-12-11T13:03:00.000Z"
             },
             "poolMeasurements": {
               "url": "https://akranes.is/thjonusta/fristund/sundlaugar",
@@ -7982,7 +7982,7 @@
             "notes": [
               "25 m outdoor pool with hot tubs, steam bath (gufa) and water slide.",
               "Swim school (sundskóli) and baby swim (ungbarnsund) take place here; also used by Sundfélag Akraness.",
-              "Children free until 1 June of the year they turn 16; disabled and seniors 50% off."
+              "Tveir sérklefar henta gestum í hjólastól samkvæmt Sundlaugar.is. Við skólasund geta brautir eða aðallaug lokast tímabundið. Heitir pottar og rennibrautarlaug standa þá sundgestum til boða."
             ],
             "links": [
               {
@@ -7992,9 +7992,30 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/jadarsbakkalaug"
+              },
+              {
+                "title": "Sérklefar og skólasund",
+                "url": "https://sundlaugar.is/sundlaugasafn/jadarsbakkalaug-2/"
               }
             ]
           },
+          "admission": [
+            {
+              "url": "https://www.akranes.is/is/gjaldskra-sundlauga/gjaldskra-ithrottamannvirkja",
+              "checkedAt": "2026-12-11T13:03:00.000Z",
+              "title": "Gjaldskrá sundlauga Akraness 2026",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.190 ISK",
+                "Ungmenni 595 ISK samkvæmt aldursreglu",
+                "0–15 ára frítt",
+                "Öryrkjar frítt með örorkuskírteini"
+              ],
+              "terms": [
+                "Bæjarsíða miðar frían aðgang barna við 1. júní árið sem þau verða 16 ára. Gjaldskrá miðar ungmennaafslátt við 1. júní árið sem þau verða 18 ára."
+              ]
+            }
+          ],
           "contact": {
             "phone": "4331100",
             "phoneSource": "https://laug.is/laug/jadarsbakkalaug"
@@ -28692,21 +28713,41 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.borgarbyggd.is/sidur/is/thjonusta/ithrottir-og-tomstundarstarf/sundlaugar",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://borgarbyggd.is/fundargerdir/20079",
+              "checkedAt": "2026-12-11T13:03:00.000Z"
             }
           },
           "visit": {
             "notes": [
-              "Summer only: 7 Jun–14 Aug, daily 09:00–18:00; closed the rest of the year."
+              "Borgarbyggð birtir 09:00–18:00 alla daga yfir sumaropnun. Sveitarstjórn samþykkti tillögu um opnun 12. nóvember 2026. Byrjunardagur og vetrartímar koma ekki fram."
             ],
             "links": [
               {
                 "title": "Opnun og aðgangur",
                 "url": "https://laug.is/laug/sundlaugin-kleppjarnsreykjum"
+              },
+              {
+                "title": "Samþykkt sveitarstjórnar um opnun",
+                "url": "https://borgarbyggd.is/fundargerdir/20079"
               }
             ]
           },
+          "admission": [
+            {
+              "url": "https://sundlaugar.is/sundlaugasafn/ithrottamidstodin-kleppjarnsreykjum/",
+              "checkedAt": "2026-12-11T13:03:00.000Z",
+              "title": "Gjaldskrá 2026 samkvæmt Sundlaugar.is",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.600 ISK",
+                "11–15 ára 400 ISK",
+                "Eldri borgarar og öryrkjar 1.600 ISK"
+              ],
+              "terms": [
+                "Börn greiða frá 10. júní árið sem þau verða 11 ára samkvæmt Sundlaugar.is."
+              ]
+            }
+          ],
           "contact": {
             "phone": "435 1140",
             "phoneSource": "https://laug.is/laug/sundlaugin-kleppjarnsreykjum"
