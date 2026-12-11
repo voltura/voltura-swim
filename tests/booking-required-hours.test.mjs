@@ -193,7 +193,7 @@ test("details retain distinct Indoor/Outdoor statuses, booking links and weekly 
   assert.equal($("section.panel > .panel-title .badge").length, 1);
 });
 
-test("details retain definite last-entry and bookable statuses in the only section", () => {
+test("details show matching last-entry, bookable and unconfirmed statuses once", () => {
   const ordinary = gatedVenue({
     swimGroups: [swimGroup("Public Swim", [{ start: 420, end: 660 }])],
     entry: entryGroup([{ start: 420, end: 630 }]),
@@ -204,20 +204,17 @@ test("details retain definite last-entry and bookable statuses in the only secti
     const status = availability(venue, fixNow, true);
     assert.equal(status.kind, kind);
     if (kind === "open") assert.equal(status.lastEntry, true);
-    const $ = load(facilityDetail(venue, [venue], "hours", ctx, undefined, false, undefined, undefined, "/"));
-    const summary = $(".detail-action .badge");
-    const panel = $("section.panel > .panel-title .badge");
-    assert.match(summary.text(), expected);
-    if (kind === "booking") assert.equal(panel.length, 0);
-    else {
-      assert.equal(panel.length, 1);
-      assert.equal(panel.text(), summary.text());
+    for (const tab of ["hours", "pools"]) {
+      const $ = load(facilityDetail(venue, [venue], tab, ctx, undefined, false, undefined, undefined, "/"));
+      assert.match($(".detail-action .badge").text(), expected);
+      assert.equal($("section.panel > .panel-title .badge").length, 0);
     }
   }
   const uncertain = publishedSpaVenue();
   uncertain.sections[0].hours = [];
   const $ = load(facilityDetail(uncertain, [uncertain], "hours", ctx, undefined, false, undefined, undefined, "/"));
-  assert.equal($("section.panel > .panel-title .badge").text(), ctx.t("unconfirmed"));
+  assert.equal($(".detail-action .badge").text(), ctx.t("unconfirmed"));
+  assert.equal($("section.panel > .panel-title .badge").length, 0);
 });
 
 test("fresh general spa hours are visible in Swedish and English without announcing timed access", () => {

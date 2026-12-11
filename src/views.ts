@@ -457,10 +457,11 @@ function sectionHours(section: Section, facility: Facility, ctx: ViewContext, sh
   </section>`;
 }
 
-function poolDetails(section: Section, facility: Facility, ctx: ViewContext) {
+function poolDetails(section: Section, facility: Facility, ctx: ViewContext, summaryStatus?: string) {
   const { t, locale, now, online, units } = ctx;
   const status = availability(facility, now, online, [section]);
-  const badge = status.kind === "unconfirmed" ? "" : `<div class="status-stack">${statusBadge(status, ctx).markup}</div>`;
+  const sectionStatus = status.kind === "unconfirmed" ? "" : statusBadge(status, ctx).markup;
+  const badge = sectionStatus && sectionStatus !== summaryStatus ? `<div class="status-stack">${sectionStatus}</div>` : "";
   const count = section.poolCount === undefined ? "" : `<span class="feature length">${e(t("poolCount", { count: section.poolCount }))}</span>`;
   const format = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
   return `<section class="panel"><div class="panel-title">${sectionHeading(section, facility, ctx)}
@@ -682,9 +683,7 @@ export function facilityDetail(facility: Facility, catalog: Facility[], requeste
   const summaryTimetable = timetableOptions(facility, area ? [area] : facility.sections, status, ctx);
   const summaryStatus = statusBadge(status, ctx, { upcoming: facility.upcoming, ...summaryTimetable }).markup;
   // Only a single section necessarily has the same scope as the venue summary.
-  const comparableSummary = facility.sections.length === 1 && (status.kind === "booking" ||
-    needsTimetable(status) && summaryTimetable.timetables?.length)
-    ? summaryStatus : undefined;
+  const comparableSummary = facility.sections.length === 1 ? summaryStatus : undefined;
   return `<div class="detail">
     <div class="detail-tools"><a href="${e(back)}" data-nav="home" class="back">${icon("back", 18)}${e(t("back"))}</a>
       <button class="button subtle" data-action="share">${icon("share", 17)}${e(t("share"))}</button></div>
@@ -707,7 +706,7 @@ export function facilityDetail(facility: Facility, catalog: Facility[], requeste
       ${facility.operator === stockholmOperator && (area ? area.environment === "indoor" : shown.some(section => section.environment === "indoor"))
         ? `<aside class="panel crowd"><h2>${e(t("peak"))}</h2><p>${e(t("peakText", { operator: stockholmOperator }))}</p>
         <a href="https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/idrottsnamnden/mote-2024-06-18/agenda/godkand-r-1-svar-pa-skrivelse-om-belaggningen-pa-stadens-simhallarpdf-16711?downloadMode=open#page=3" target="_blank" rel="noopener">${e(t("sourceNotice", { operator: stockholmOperator }))}</a></aside>` : ""}`
-      : tab === "pools" ? shown.map(section => poolDetails(section, facility, ctx)).join("") + amenitiesDetails(facility, ctx) + gymDetails(facility, ctx)
+      : tab === "pools" ? shown.map(section => poolDetails(section, facility, ctx, comparableSummary)).join("") + amenitiesDetails(facility, ctx) + gymDetails(facility, ctx)
       : tab === "classes" ? classesDetails(facility, booking, ctx)
       : tab === "map" ? '<div id="detail-map"></div>' : photosView(facility, ctx)}
     ${visitInformation(shown, ctx)}${contactInformation(shown, t)}${sources(facility, ctx)}
