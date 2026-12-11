@@ -2239,8 +2239,8 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
-              "checkedAt": "2026-12-11T03:04:00.000Z"
+              "url": "https://www.vesturbyggd.is/stjornsysla/gjaldskrar-og-talnaefni/gjaldskrar/ithrottamidstodvar/",
+              "checkedAt": "2026-12-11T10:09:51.767Z"
             }
           },
           "visit": {
@@ -2248,7 +2248,8 @@
               "Stakur aðgangur er seldur í heitan pott og gufubað.",
               "Engin sundlaug — íþróttamiðstöð með heitum potti og gufubaði (ekki þurr sána).",
               "Íþróttasalur og þreksalur á staðnum.",
-              "Kort í þreksal gilda einnig í Bröttuhlíð á Patreksfirði samkvæmt sveitarfélaginu. Það staðfestir ekki að aðgangur í pott og gufu gildi á báðum stöðum."
+              "Kort í þreksal gilda einnig í Bröttuhlíð á Patreksfirði samkvæmt sveitarfélaginu. Það staðfestir ekki að aðgangur í pott og gufu gildi á báðum stöðum.",
+              "Samþykkt gjaldskrá Vesturbyggðar 2026 gefur 908 kr. fyrir stakan tíma í potti og gufu."
             ],
             "links": [
               {
@@ -2262,6 +2263,10 @@
               {
                 "title": "Verðskrá íþróttamiðstöðvarinnar",
                 "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/verdskra/"
+              },
+              {
+                "title": "Samþykkt gjaldskrá Vesturbyggðar 2026",
+                "url": "https://www.vesturbyggd.is/stjornsysla/gjaldskrar-og-talnaefni/gjaldskrar/ithrottamidstodvar/"
               }
             ]
           },
@@ -4046,7 +4051,7 @@
             },
             "visit": {
               "url": "https://laugarholl.is/is/sundlaug",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "checkedAt": "2026-12-11T10:09:51.767Z"
             },
             "poolMeasurements": {
               "url": "https://laugarholl.is/is/sundlaug",
@@ -4057,8 +4062,8 @@
             "notes": [
               "25 metra náttúrulaug, 30-34°C, með stöðugu rennsli hveravatns; náttúrulegur 40°C hver og svalari vaðlaug við hliðina.",
               "Engin sundlaugarvörður; börn fara í laugina á ábyrgð forráðamanna.",
-              "Þrif á þriðjudögum — laugin opnar aftur 18-22.",
-              "Upprunalega Gvendarlaug frá 12. öld er friðuð og ekki til baða."
+              "Upprunalega Gvendarlaug frá 12. öld er friðuð og ekki til baða.",
+              "Icelandic and English operator pages give different admission prices (600 ISK and 1,000 ISK respectively for a visitor age 13+). They both list 08:00–22:00 in general, but the English timetable delays swimming-pool access until 19:00 on Tuesdays for cleaning. The nearby natural hot spring is still available during cleaning."
             ],
             "links": [
               {
@@ -6830,13 +6835,14 @@
             },
             "visit": {
               "url": "https://krossneslaug.is/",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "checkedAt": "2026-12-11T10:09:51.767Z"
             }
           },
           "visit": {
             "notes": [
               "12,5 metra sundlaug við sjóinn, heitur pottur, sturtur og klefar; vörður á svæðinu.",
-              "Fullorðnir 1.000 kr, frítt fyrir börn."
+              "Fullorðnir 1.000 kr, frítt fyrir börn.",
+              "Rekstraraðili birtir opnun 07:00–23:00. Dagsetningar vetraropnunar og síðasti aðgangur koma ekki fram."
             ],
             "links": [
               {
@@ -11108,8 +11114,8 @@
           ],
           "hours": [
             {
+              "label": "Vetraropnun",
               "kind": "swim",
-              "label": "Sundlaug",
               "week": [
                 [
                   {
@@ -11154,17 +11160,18 @@
                   }
                 ]
               ],
-              "notes": [],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-05-31",
               "source": {
-                "url": "https://www.east.is/is/thjonusta/sundlaugin-selardalur",
-                "checkedAt": "2026-12-08T00:16:40.647Z"
+                "url": "https://www.vopnafjardarhreppur.is/thjonusta/ithrottir-og-tomstundir/sundlaug/opnunartimar",
+                "checkedAt": "2026-12-11T10:09:51.767Z"
               },
-              "validFrom": "2026-09-01",
-              "validTo": "2027-05-31"
+              "notes": [],
+              "facilityOnly": true
             },
             {
+              "label": "Sumaropnun",
               "kind": "swim",
-              "label": "Sundlaug",
               "week": [
                 [
                   {
@@ -11209,100 +11216,101 @@
                   }
                 ]
               ],
-              "notes": [],
-              "source": {
-                "url": "https://www.east.is/is/thjonusta/sundlaugin-selardalur",
-                "checkedAt": "2026-12-08T00:16:40.647Z"
-              },
               "validFrom": "2027-06-01",
-              "validTo": "2027-08-31"
+              "validTo": "2027-08-31",
+              "source": {
+                "url": "https://www.vopnafjardarhreppur.is/thjonusta/ithrottir-og-tomstundir/sundlaug/opnunartimar",
+                "checkedAt": "2026-12-11T10:09:51.767Z"
+              },
+              "notes": [],
+              "facilityOnly": true
             },
             {
-              "kind": "swim",
-              "label": "Sundlaug",
+              "label": "Síðasti aðgangur 20 mínútum fyrir lokun",
+              "kind": "entry",
               "week": [
                 [
                   {
                     "start": 840,
-                    "end": 1140
+                    "end": 1120
                   }
                 ],
                 [
                   {
                     "start": 840,
-                    "end": 1140
+                    "end": 1120
                   }
                 ],
                 [
                   {
                     "start": 840,
-                    "end": 1140
+                    "end": 1120
                   }
                 ],
                 [
                   {
                     "start": 840,
-                    "end": 1140
+                    "end": 1120
                   }
                 ],
                 [
                   {
                     "start": 840,
-                    "end": 1140
+                    "end": 1120
                   }
                 ],
                 [
                   {
                     "start": 720,
-                    "end": 1080
+                    "end": 1060
                   }
                 ],
                 [
                   {
                     "start": 720,
-                    "end": 1080
+                    "end": 1060
                   }
                 ]
               ],
-              "notes": [],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
               "source": {
-                "url": "https://www.east.is/is/thjonusta/sundlaugin-selardalur",
-                "checkedAt": "2026-12-08T00:16:40.647Z"
+                "url": "https://www.vopnafjardarhreppur.is/thjonusta/ithrottir-og-tomstundir/sundlaug/opnunartimar",
+                "checkedAt": "2026-12-11T10:09:51.767Z"
               },
-              "validFrom": "2027-09-01",
-              "validTo": "2028-05-31"
+              "notes": []
             }
           ],
           "holidays": [],
           "exceptions": [
             {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "unconfirmed": true
+            },
+            {
               "from": "2026-12-24",
               "to": "2026-12-24",
-              "kind": "swim",
               "unconfirmed": true
             },
             {
               "from": "2026-12-25",
               "to": "2026-12-25",
-              "kind": "swim",
               "unconfirmed": true
             },
             {
               "from": "2026-12-26",
               "to": "2026-12-26",
-              "kind": "swim",
               "unconfirmed": true
             },
             {
               "from": "2026-12-31",
               "to": "2026-12-31",
-              "kind": "swim",
               "unconfirmed": true
             },
             {
               "from": "2027-01-01",
               "to": "2027-01-01",
-              "kind": "swim",
               "unconfirmed": true
             }
           ],
@@ -11349,16 +11357,16 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://www.east.is/is/thjonusta/sundlaugin-selardalur",
-              "checkedAt": "2026-12-08T00:16:40.647Z"
+              "url": "https://www.vopnafjardarhreppur.is/thjonusta/ithrottir-og-tomstundir/sundlaug/opnunartimar",
+              "checkedAt": "2026-12-11T10:09:51.767Z"
             },
             "facts": {
               "url": "https://www.vopnafjardarhreppur.is/thjonusta/ithrottir-og-tomstundir/sundlaug",
               "checkedAt": "2026-12-10T21:30:00Z"
             },
             "visit": {
-              "url": "https://www.vopnafjardarhreppur.is/thjonusta/ithrottir-og-tomstundir/sundlaug",
-              "checkedAt": "2026-12-10T21:30:00Z"
+              "url": "https://www.vopnafjardarhreppur.is/thjonusta/ithrottir-og-tomstundir/sundlaug/verdskra",
+              "checkedAt": "2026-12-11T10:09:51.767Z"
             }
           },
           "visit": {
@@ -11366,7 +11374,9 @@
               "Outdoor pool on the bank of the Selá river in a shallow gorge, 3.5 km from road 85, 12 km from Vopnafjörður village; large hot tub, children's pool, large sun deck and picnic facilities.",
               "Good access for people with reduced mobility (official page: 'Aðgengi fyrir hreyfihamlaða er gott við Selárlaug').",
               "Swim teaching (sundkennsla) takes place in the pool in autumn and spring.",
-              "Weather closures occur — phone before driving out in winter."
+              "Weather closures occur — phone before driving out in winter.",
+              "Stakt sund fyrir fullorðna kostar 1.100 kr. samkvæmt gjaldskrá 2026. Sextán ára gestir falla í tvo flokka í töflunni. Handklæðaleiga kostar 600 kr.",
+              "Síðasti aðgangur er 20 mínútum fyrir auglýsta lokun. Gestir eiga að vera komnir í klefa við auglýsta lokun og út úr húsi 15 mínútum síðar."
             ],
             "links": [
               {
@@ -11380,6 +11390,18 @@
               {
                 "title": "Vetrar- og sumaropnun",
                 "url": "https://www.east.is/is/thjonusta/sundlaugin-selardalur"
+              },
+              {
+                "title": "Gjaldskrá sundlaugar 2026",
+                "url": "https://www.vopnafjardarhreppur.is/thjonusta/ithrottir-og-tomstundir/sundlaug/verdskra"
+              },
+              {
+                "title": "Opnunartími sveitarfélagsins",
+                "url": "https://www.vopnafjardarhreppur.is/thjonusta/ithrottir-og-tomstundir/sundlaug/opnunartimar"
+              },
+              {
+                "title": "Aðgangur og lokun laugar",
+                "url": "https://www.vopnafjardarhreppur.is/media/sundlaugargestir-athugid.pdf"
               }
             ]
           },
@@ -13301,8 +13323,8 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.isafjardarbaer.is/is/stjornsysla/fjarmal/allar-gjaldskrar",
+              "checkedAt": "2026-12-11T10:09:51.767Z"
             }
           },
           "visit": {
@@ -13310,7 +13332,8 @@
               "Sánan er við einn klefa. Sjá skiptingu kvenna- og karladaga á vef sveitarfélagsins.",
               "Engir einkaklefar eru í sundlauginni.",
               "Einn heitur pottur og kalt kar; lítill íþróttasalur í sama húsi.",
-              "Jólaopnun 2026: 21.-23. des 7-21, 24. des 9-12 (frítt), 25.-26. des lokað, 27. des 10-17, 28.-30. des 7-21, 31. des 9-12, 1. jan lokað."
+              "Jólaopnun 2026: 21.-23. des 7-21, 24. des 9-12 (frítt), 25.-26. des lokað, 27. des 10-17, 28.-30. des 7-21, 31. des 9-12, 1. jan lokað.",
+              "Stakur sundmiði kostar 1.420 kr. samkvæmt gjaldskrá frá 1. ágúst 2026. Sund er gjaldfrjálst fyrir yngri en 18 ára og fylgdarfólk fólks með fötlun."
             ],
             "links": [
               {
@@ -13320,6 +13343,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/sundholl-isafjardar"
+              },
+              {
+                "title": "Gjaldskrá sundlauga Ísafjarðarbæjar",
+                "url": "https://www.isafjardarbaer.is/is/stjornsysla/fjarmal/allar-gjaldskrar"
               }
             ]
           },
@@ -16642,8 +16669,8 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/brattahlid/",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.vesturbyggd.is/stjornsysla/gjaldskrar-og-talnaefni/gjaldskrar/ithrottamidstodvar/",
+              "checkedAt": "2026-12-11T10:09:51.767Z"
             }
           },
           "visit": {
@@ -16651,7 +16678,8 @@
               "Útilaug með heitum pottum og útsýni yfir Patreksfjörð; gufubað (ekki þurr sána).",
               "Þreksalur (140 m² Technogym per earlier research) og íþróttahús.",
               "Ókeypis í sund fyrir börn yngri en 18 ára.",
-              "Kort gilda einnig í Byltu á Bíldudal og íþróttamiðstöðinni Tálknafirði."
+              "Kort gilda einnig í Byltu á Bíldudal og íþróttamiðstöðinni Tálknafirði.",
+              "Samþykkt gjaldskrá Vesturbyggðar 2026 gefur 1.378 kr. fyrir stakan sundmiða. Börn yngri en 18 ára greiða ekki í sund."
             ],
             "links": [
               {
@@ -16661,6 +16689,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/sundlaug-patreksfjardar"
+              },
+              {
+                "title": "Gjaldskrá Vesturbyggðar 2026",
+                "url": "https://www.vesturbyggd.is/stjornsysla/gjaldskrar-og-talnaefni/gjaldskrar/ithrottamidstodvar/"
               }
             ]
           },
@@ -18057,8 +18089,8 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/ithrottamidstodin-a-talkanfirdi/",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.vesturbyggd.is/stjornsysla/gjaldskrar-og-talnaefni/gjaldskrar/ithrottamidstodvar/",
+              "checkedAt": "2026-12-11T10:09:51.767Z"
             },
             "poolMeasurements": {
               "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/ithrottamidstodin-a-talkanfirdi/",
@@ -18068,12 +18100,17 @@
           "visit": {
             "notes": [
               "25 metra útilaug, pottar, vaðlaug og rennibraut; íþróttasalur og lyftingasalur.",
-              "Sála 30 mínútum fyrir lokun; gestir beðnir að fara upp úr lauginni 15 mínútum fyrir lokun."
+              "Sála 30 mínútum fyrir lokun; gestir beðnir að fara upp úr lauginni 15 mínútum fyrir lokun.",
+              "Samþykkt gjaldskrá Vesturbyggðar 2026 gefur 1.378 kr. fyrir stakan sundmiða. Börn yngri en 18 ára greiða ekki í sund."
             ],
             "links": [
               {
                 "title": "Opnun og aðgangur",
                 "url": "https://laug.is/laug/sundlaug-talknafjardar"
+              },
+              {
+                "title": "Gjaldskrá Vesturbyggðar 2026",
+                "url": "https://www.vesturbyggd.is/stjornsysla/gjaldskrar-og-talnaefni/gjaldskrar/ithrottamidstodvar/"
               }
             ]
           },
@@ -18499,14 +18536,15 @@
             },
             "visit": {
               "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/sundlaugin-a-birkimel/",
-              "checkedAt": "2026-12-11T03:04:00.000Z"
+              "checkedAt": "2026-12-11T10:09:51.767Z"
             }
           },
           "visit": {
             "notes": [
               "Lítil sundlaug í Laugarnesi við Birkimel; minni náttúrulaug úr steini neðan við í fjörunni.",
               "Opin daglega yfir sumartímann; rekin af Ungmennafélagi Barðastrandar (UMFB).",
-              "Sveitarfélagið nefnir laugina Laugarneslaug og gefur upp kl. 09:00–21:00 daglega yfir sumartímann. Nákvæmar dagsetningar sumartímans hafa ekki verið staðfestar."
+              "Sveitarfélagið nefnir laugina Laugarneslaug og gefur upp kl. 09:00–21:00 daglega yfir sumartímann. Nákvæmar dagsetningar sumartímans hafa ekki verið staðfestar.",
+              "Stakur miði kostar 1.700 kr. samkvæmt sveitarfélaginu. Markaðsstofa Vestfjarða skráir tímabilið 1. júní til 15. ágúst án ártals."
             ],
             "links": [
               {
@@ -18516,6 +18554,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/sundlaugin-a-birkimel"
+              },
+              {
+                "title": "Tímabil hjá Markaðsstofu Vestfjarða",
+                "url": "https://www.westfjords.is/is/upplifun/afthreying/sundlaugar/sundlaugin-birkimel"
               }
             ]
           },
@@ -20801,8 +20843,8 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.isafjardarbaer.is/is/stjornsysla/fjarmal/allar-gjaldskrar",
+              "checkedAt": "2026-12-11T10:09:51.767Z"
             }
           },
           "visit": {
@@ -20810,7 +20852,8 @@
               "Sveitarfélagið hefur samþykkt lengri föstudagsopnun frá 1. janúar 2027. Athugið staðfestan föstudagstíma hjá lauginni.",
               "Sundlaug (16 m), nuddpottur, útisána og heitar vaðlaugar utanhúss. Sambyggt íþróttahús og þreksalur.",
               "Engir einkaklefar eru í sundlauginni.",
-              "Jólaopnun 2026: 22.-23. des 13-20, 24. des 9-12 (frítt), 25.-26. des lokað, 27. des 11-17, 29.-30. des 13-20, 31. des 9-12, 1. jan lokað."
+              "Jólaopnun 2026: 22.-23. des 13-20, 24. des 9-12 (frítt), 25.-26. des lokað, 27. des 11-17, 29.-30. des 13-20, 31. des 9-12, 1. jan lokað.",
+              "Stakur sundmiði kostar 1.420 kr. samkvæmt gjaldskrá frá 1. ágúst 2026. Sund er gjaldfrjálst fyrir yngri en 18 ára og fylgdarfólk fólks með fötlun."
             ],
             "links": [
               {
@@ -20824,6 +20867,10 @@
               {
                 "title": "Breyting á föstudagsopnun",
                 "url": "https://www.isafjardarbaer.is/is/stjornsysla/frettir-og-utgafa/frettasafn/lengri-opnunartimi-sundlauga-a-sudureyri-flateyri-og-thingeyri"
+              },
+              {
+                "title": "Gjaldskrá sundlauga Ísafjarðarbæjar",
+                "url": "https://www.isafjardarbaer.is/is/stjornsysla/fjarmal/allar-gjaldskrar"
               }
             ]
           },
@@ -24445,8 +24492,8 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.isafjardarbaer.is/is/stjornsysla/fjarmal/allar-gjaldskrar",
+              "checkedAt": "2026-12-11T10:09:51.767Z"
             }
           },
           "visit": {
@@ -24454,7 +24501,8 @@
               "Sveitarfélagið hefur samþykkt lengri föstudagsopnun frá 1. janúar 2027. Athugið staðfestan föstudagstíma hjá lauginni.",
               "Eina útilaug sveitarfélagsins; sundlaug (17 m), tveir pottar, vaðlaug, útisána, líkamsrækt og sambyggt íþróttahús.",
               "Engir einkaklefar eru í sundlauginni.",
-              "Jólaopnun 2026: 21. des 17-20, 22.-23. des 13-20, 24. des 9-12 (frítt), 25.-26. des lokað, 27. des 11-17, 28. des 17-20, 29.-30. des 13-20, 31. des 9-12, 1. jan lokað."
+              "Jólaopnun 2026: 21. des 17-20, 22.-23. des 13-20, 24. des 9-12 (frítt), 25.-26. des lokað, 27. des 11-17, 28. des 17-20, 29.-30. des 13-20, 31. des 9-12, 1. jan lokað.",
+              "Stakur sundmiði kostar 1.420 kr. samkvæmt gjaldskrá frá 1. ágúst 2026. Sund er gjaldfrjálst fyrir yngri en 18 ára og fylgdarfólk fólks með fötlun."
             ],
             "links": [
               {
@@ -24468,6 +24516,10 @@
               {
                 "title": "Breyting á föstudagsopnun",
                 "url": "https://www.isafjardarbaer.is/is/stjornsysla/frettir-og-utgafa/frettasafn/lengri-opnunartimi-sundlauga-a-sudureyri-flateyri-og-thingeyri"
+              },
+              {
+                "title": "Gjaldskrá sundlauga Ísafjarðarbæjar",
+                "url": "https://www.isafjardarbaer.is/is/stjornsysla/fjarmal/allar-gjaldskrar"
               }
             ]
           },
@@ -24726,15 +24778,16 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.isafjardarbaer.is/is/stjornsysla/fjarmal/allar-gjaldskrar",
+              "checkedAt": "2026-12-11T10:09:51.767Z"
             }
           },
           "visit": {
             "notes": [
               "Sveitarfélagið hefur samþykkt lengri föstudagsopnun frá 1. janúar 2027. Athugið staðfestan föstudagstíma hjá lauginni.",
               "Laugin er 16,67 m; inni- og útipottur, íþróttasalur, gufubað (ekki þurr sána) og líkamsrækt.",
-              "Jólaopnun 2026: 20. des 10-16, 21.-23. des 8-11 og 17-21, 24. des 8-12 (frítt), 25.-26. des lokað, 27. des 10-16, 28.-30. des 8-11 og 17-21, 31. des 8-12, 1. jan lokað, 2. jan 10-16."
+              "Jólaopnun 2026: 20. des 10-16, 21.-23. des 8-11 og 17-21, 24. des 8-12 (frítt), 25.-26. des lokað, 27. des 10-16, 28.-30. des 8-11 og 17-21, 31. des 8-12, 1. jan lokað, 2. jan 10-16.",
+              "Stakur sundmiði kostar 1.420 kr. samkvæmt gjaldskrá frá 1. ágúst 2026. Sund er gjaldfrjálst fyrir yngri en 18 ára og fylgdarfólk fólks með fötlun."
             ],
             "links": [
               {
@@ -24748,6 +24801,10 @@
               {
                 "title": "Breyting á föstudagsopnun",
                 "url": "https://www.isafjardarbaer.is/is/stjornsysla/frettir-og-utgafa/frettasafn/lengri-opnunartimi-sundlauga-a-sudureyri-flateyri-og-thingeyri"
+              },
+              {
+                "title": "Gjaldskrá sundlauga Ísafjarðarbæjar",
+                "url": "https://www.isafjardarbaer.is/is/stjornsysla/fjarmal/allar-gjaldskrar"
               }
             ]
           },
@@ -26954,8 +27011,8 @@
               "checkedAt": ""
             },
             "visit": {
-              "url": "https://vopnafjardarhreppur.is/thjonusta/ithrottir-og-tomstundir/ithrottahus",
-              "checkedAt": "2026-12-08T00:16:40Z"
+              "url": "https://www.vopnafjardarhreppur.is/thjonusta/ithrottir-og-tomstundir/ithrottahus/verdskra",
+              "checkedAt": "2026-12-11T10:09:51.767Z"
             }
           },
           "visit": {
@@ -26967,6 +27024,10 @@
               {
                 "title": "Verðskrá fyrir stakan tíma",
                 "url": "https://vopnafjardarhreppur.is/thjonusta/ithrottir-og-tomstundir/ithrottahus/verdskra"
+              },
+              {
+                "title": "Gjaldskrá saunu í íþróttahúsinu",
+                "url": "https://www.vopnafjardarhreppur.is/thjonusta/ithrottir-og-tomstundir/ithrottahus/verdskra"
               }
             ],
             "notes": [
@@ -26974,7 +27035,8 @@
               "Sauna cabin in the sports hall; sauna is sold separately (single session priced on the official price list) — pay per sauna session.",
               "Sports hall 27 x 16 m; gym with about 20 machines, mostly on the upper floor.",
               "No pool at this venue — the pool is Selárlaug, a separate venue.",
-              "No sauna-specific opening hours are published — contact the venue for sauna hours."
+              "No sauna-specific opening hours are published — contact the venue for sauna hours.",
+              "Stakur tími í saunu kostar 850 kr. á mann. Stakur tími í þreksal er sér gjaldskrárliður. Opnunartími íþróttahússins segir ekki hvenær saunan er opin."
             ]
           }
         }
