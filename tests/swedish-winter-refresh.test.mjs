@@ -66,3 +66,49 @@ test("Gävle checks each printed weekday on the yearless holiday list across New
   assert.deepEqual(pool.exceptions.slice(0,2).map(row=>row.from),["2026-12-24","2027-01-01"]);
   assert.throws(() => parse("fjarran-hojderbadet",page.replace("Fredag 1","Lördag 1")),/Ambiguous/);
 });
+
+const days = ["Måndag","Tisdag","Onsdag","Torsdag","Fredag","Lördag","Söndag"];
+const table = rows => "<table>" + rows.map(([label,value]) =>
+  "<tr><td>" + label + "</td><td>" + value + "</td></tr>").join("") + "</table>";
+
+test("Pilängsbadet keeps separate weekly and dated columns for each pool", () => {
+  const panel = (name, rows) => '<div class="Preview_column__x"><div><h2>' + name + "</h2></div><div>" + table(rows) + "</div></div>";
+  const week = days.map(day => [day, "11.00-18.00"]);
+  const page = "<main>" + panel("Stora bassängen &amp; bastu", [["Ons 23/12","6.30-14.45"]]) +
+    panel("Lilla bassängen", [["Ons 23/12","8.30-14.45"]]) + panel("Stora bassängen", week) +
+    panel("Lilla bassängen",week) + panel("Reception",week) + "</main>";
+  const pool = parse("pilangsbadet",page);
+  assert.deepEqual(pool.hours.map(group=>hoursFor(pool, group,"2026-12-23")),[
+    [{start:390,end:885}],[{start:510,end:885}],null,
+  ]);
+  assert.equal(pool.hours[1].week[0][0].start,660);
+  assert.throws(() => parse("pilangsbadet",page.replace("Ons 23/12","Fre 23/12")),/holiday date/);
+});
+
+test("Högevall follows a nested layout to the adjacent adventure pass table only", () => {
+  const page = '<main><h3>Receptionens öppettider</h3><p>Måndag till fredag: 7–20</p><p>Lördag till söndag: 8–18</p>' +
+    "<h3>Motionssimmets öppettider</h3>" + table([["Dag","Tid"], ...days.map(day=>[day,"10–15"])]) +
+    "<h4>Vardagar</h4>" + table([["Dag","Tid"], ...days.slice(0,5).map(day=>[day,"11–19"])]) +
+    '<div class="sv-layout"><div class="sv-text-portlet"><h4>Helger, helgdagar och lov</h4></div></div>' +
+    '<div class="sv-layout">' + table([["Pass 1","9–12"],["Pass 2","12.30-15.30"],["Pass 3","16–19"]]) + "</div></main>";
+  assert.equal(parse("hogevall",page).hours[1].week[5].length,3);
+  assert.throws(()=>parse("hogevall",page.replace("Pass 2","Hopptorn")),/adventure pool/);
+});
+
+test("Vetlanda collapsible holiday programme spans New Year without asserting rehab access", () => {
+  const list = rows => "<ul>" + rows.map(row=>"<li>"+row+"</li>").join("") + "</ul>";
+  const holidayWeek = (week, names) => "<p>Vecka " + week + "</p>" + list(names.map(name =>
+    name + (days.includes(name) ? ": Motionssim 10–14" : ": Stängt")));
+  const page = '<main><div class="sv-collapsible-content"><h3>Bad Vetlanda</h3><h4>Ordinarie öppettider</h4>' +
+    list(days.map(day=>day+": Allmänbad 7–16")) + "<h4>Rehabbassängen</h4><p>Morgonbad varje måndag klockan 6.15–8.</p>" +
+    list(["Lördag 10–14 – Allmänbad"]) +
+    "<h4>Jultider</h4><p>Veckorna 52, 53 och 1 är det jullov i Vetlanda kommun. Dessa öppettider gäller för stora bassängen i Vetlanda.</p>" +
+    holidayWeek(52,[...days.slice(0,3),"Julafton","Juldagen","Annandagen"]) +
+    holidayWeek(53,[...days.slice(0,3),"Nyårsafton","Nyårsdagen","Lördag"]) +
+    holidayWeek(1,["Måndag","Trettondagsafton","Trettondagen",...days.slice(3,6)]) + "</div></main>";
+  const pool = parse("vetlanda-badhus",page);
+  assert.deepEqual(hoursFor(pool,pool.hours[0],"2027-01-01"),[]);
+  assert.deepEqual(hoursFor(pool,pool.hours[0],"2027-01-04"),[{start:600,end:840}]);
+  assert.equal(hoursFor(pool,pool.hours[1],"2027-01-04"),null);
+  assert.throws(()=>parse("vetlanda-badhus",page.replace("Nyårsdagen","Julafton")),/Christmas dates/);
+});

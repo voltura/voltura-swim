@@ -5475,7 +5475,12 @@ function parseHogevall($, _venue, source, today) {
     if (direct.length) return direct;
     // Old Sitevision layout: the heading sits in its own portlet/layout block
     // and the table in a following one.
-    return headingNode.closest(".sv-text-portlet, .sv-layout").nextAll().find("table").first();
+    const sibling = headingNode.closest(".sv-text-portlet, .sv-layout").nextAll().find("table").first();
+    if (sibling.length) return sibling;
+    // A heading can be the last item in a nested layout. Do not follow
+    // the next layout into an unrelated timetable (e.g. the diving tower).
+    const adjacent = headingNode.closest(".sv-layout").next(".sv-layout").find("table").first();
+    return tableRows($, adjacent).map(([label]) => label).join("|") === "Pass 1|Pass 2|Pass 3" ? adjacent : $();
   };
   const motionTitle = heading($, "^Motionssimmets öppettider$");
   const motionTable = motionTitle.nextUntil("h2,h3,h4", "table").first();
@@ -8108,7 +8113,10 @@ function parseVetlandaHours($, venue, source, today) {
     : [];
   const holidays = closedHolidays.every(name => Object.hasOwn(knownDates, name))
     ? closedHolidays.map(name => ({ name, kind: "closed" })) : [];
-  if (!Array.isArray(calendar) && !holidays.length && !flat.length) throw new Error("Missing Vetlanda holiday schedule");
+  const winter = venue.id === "vetlanda-badhus" && !Array.isArray(calendar) && !holidays.length &&
+    /^Veckorna 52, 53 och 1 är det jullov i Vetlanda kommun\. Dessa öppettider gäller för stora bassängen i Vetlanda\.$/iu
+      .test(normal(headingIn(/^Jultider$/iu).next("p").text()));
+  if (!Array.isArray(calendar) && !holidays.length && !flat.length && !winter) throw new Error("Missing Vetlanda holiday schedule");
   const exceptions = [];
   const override = (date, windows) => {
     addOverride(exceptions, hours[0], date, windows);
@@ -8137,17 +8145,30 @@ function parseVetlandaHours($, venue, source, today) {
     return Object.hasOwn(knownDates, name) ? knownDates[name]
       : Object.hasOwn(holidayDates(year + 1), name) ? holidayDates(year + 1)[name] : undefined;
   };
+  const winterWeeks = [];
   const datedOverrides = (rows, weekStart) => {
-    for (const row of rows) {
+    if (winter && weekStart) {
+      if (rows.length !== 6) throw new Error("Incomplete Vetlanda Christmas week");
+      winterWeeks.push(weekStart);
+    }
+    for (const [index, row] of rows.entries()) {
       const label = row.match(weekdayStart)?.[0];
       const day = weekdays.indexOf(label?.toLowerCase());
-      const named = !label && namedDay(row.split(/:/u)[0]);
+      const name = row.split(/:/u)[0].toLowerCase().replace(/^annandagen$/u, "annandag jul");
+      const expected = winter && weekStart && addDays(weekStart, index);
+      const named = !label && (expected ? holidayDates(Number(expected.slice(0, 4)))[name] : namedDay(name));
       const dated = row.match(/^(\d{1,2})\s+(\p{L}+)/u);
       const date = day >= 0 && weekStart ? addDays(weekStart, day)
         : named ?? (dated ? dateOf(dated[0], today, year + Number(/^januari/iu.test(dated[2]) ? 1 : 0)) : undefined);
+      if (winter && expected && date !== expected) throw new Error("Changed Vetlanda Christmas dates");
       if (!date || date < first || date > last) continue;
       const windows = intervals(row.slice((label ?? row.split(/:/u)[0]).length).replace(/^:\s*/u, ""));
-      if (windows.length || /stängt/iu.test(row)) override(date, windows);
+      if (winter && expected) {
+        if (!windows.length && !/stängt/iu.test(row)) throw new Error("Changed Vetlanda Christmas hours");
+        addOverride(exceptions, hours[0], date, windows);
+        // The holiday notice explicitly covers only the large pool.
+        if (hours[1]) exceptions.push({ from:date, to:date, label:hours[1].label, kind:"swim", unconfirmed:true });
+      } else if (windows.length || /stängt/iu.test(row)) override(date, windows);
     }
   };
   for (const title of h4s.filter((_, node) => /^Jultider$/iu.test(normal($(node).text()))).toArray()) {
@@ -8164,6 +8185,8 @@ function parseVetlandaHours($, venue, source, today) {
       if (node.name === "ul" && weekStart) datedOverrides(lines($, $(node)), weekStart);
     }
   }
+  if (winter && (winterWeeks.length !== 3 || winterWeeks[1] !== addDays(winterWeeks[0], 7) ||
+      winterWeeks[2] !== addDays(winterWeeks[0], 14))) throw new Error("Incomplete Vetlanda Christmas timetable");
   for (const title of h4s.filter((_, node) => /^Särskilda öppettider över jul och nyår$/iu.test(normal($(node).text()))).toArray()) {
     datedOverrides(lines($, $(title).nextUntil("h4", "ul")), undefined);
   }
@@ -11014,22 +11037,31 @@ function parseParydSummer($, _venue, source, today) {
 }
 
 function parsePilangenHours($, _venue, source, today) {
-  const panelFor = title => heading($, "^" + title + "$").closest("[class*='Preview_column__']");
+  // Holiday and ordinary columns can repeat the very same heading.
+  // Scope each table to its own heading, even in a separate wrapper.
+  const column = "[class*='Preview_column__']";
+  const tablesFor = title => $(column + " table").toArray().filter(table => {
+    const direct = $(table).prevAll("h1,h2,h3,h4").first();
+    const titles = direct.length ? direct : $(table).closest(column).find("h2");
+    return titles.length === 1 && new RegExp("^" + title + "(?:\\s*&\\s*bastu)?$", "iu").test(normal(titles.text()));
+  });
+  const weekdayTable = title => {
+    const matches = tablesFor(title).filter(table => tableRows($, table).some(([label]) => weekdays.includes(label?.toLowerCase())));
+    if (matches.length !== 1) throw new Error("Incomplete Pilängsbadet timetable: " + title);
+    return matches[0];
+  };
   const specifications = [
     { title: "Stora bassängen", label: "Stora bassängen", kind: "swim", poolKind: "lap", poolLength: 25 },
     { title: "Lilla bassängen", label: "Lilla bassängen", kind: "swim", poolKind: "leisure" },
     { title: "Reception", label: "Insläpp", kind: "entry" },
   ];
-  const notes = new Map(lines($, panelFor("Stora bassängen").find("p")).flatMap(row => {
+  const notes = new Map(lines($, $(weekdayTable("Stora bassängen")).closest(column).find("p")).flatMap(row => {
     const match = row.match(/^(\*+)\s*(.+)$/u);
     return match ? [[match[1], match[2]]] : [];
   }));
-  const weekdayTable = panel => panel.find("table").toArray()
-    .find(table => tableRows($, table).some(([label]) => weekdays.indexOf((label ?? "").toLowerCase()) >= 0));
   const schedule = specifications.map(spec => {
     const week = emptyWeek();
-    const table = weekdayTable(panelFor(spec.title));
-    if (!table) throw new Error("Incomplete Pilängsbadet timetable: " + spec.title);
+    const table = weekdayTable(spec.title);
     for (const [label, ...cells] of tableRows($, table)) {
       const day = weekdays.indexOf(label.toLowerCase());
       if (day < 0) continue;
@@ -11060,21 +11092,25 @@ function parsePilangenHours($, _venue, source, today) {
   const exceptions = [];
   const datedRows = table => tableRows($, table).map(([label, value]) => {
     const date = /^(\p{L}{3,4})\s+(\d{1,2})\/(\d{1,2})$/u.test(label ?? "") && dateOf(label.replace(/^\p{L}{3,4}\s+/u, ""), today);
-    return date ? [date, value ?? ""] : null;
-  }).filter(Boolean);
+    if (!date || !weekdays[weekday(date)].startsWith(label.split(" ")[0].toLowerCase())) {
+      throw new Error("Unrecognized Pilängsbadet holiday date");
+    }
+    return [date, value ?? ""];
+  });
+  const holidayDates = new Set();
   for (const spec of specifications.slice(0, 2)) {
-    const panel = panelFor(spec.title);
-    for (const table of panel.find("table").toArray()) {
-      if (table === weekdayTable(panel)) continue;
-      const headingText = normal($(table).prevAll("h1,h2,h3,h4").first().text());
-      if (!new RegExp("^" + spec.title + "(?:\\s*&\\s*bastu)?$", "iu").test(headingText)) continue;
+    for (const table of tablesFor(spec.title)) {
+      if (table === weekdayTable(spec.title)) continue;
       for (const [date, value] of datedRows(table)) {
+        holidayDates.add(date);
         const intervals = /^\s*stängt\s*$/iu.test(value) ? [] : clockRanges(value);
         if (intervals === null) throw new Error("Unrecognized Pilängsbadet holiday hours: " + value);
         addOverride(exceptions, schedule[specifications.indexOf(spec)], date, intervals);
       }
     }
   }
+  // The gym's unlabeled holiday column cannot establish reception times.
+  for (const date of holidayDates) exceptions.push({ from:date, to:date, kind:"entry", label:schedule[2].label, unconfirmed:true });
   return { hours: schedule, exceptions };
 }
 
