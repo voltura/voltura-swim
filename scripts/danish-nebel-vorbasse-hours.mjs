@@ -1,13 +1,24 @@
 import { createHash } from "node:crypto";
 import { load } from "cheerio";
+import { isDeepStrictEqual as same } from "node:util";
 import { readSourceResponse } from "./source-response.mjs";
 
 const records = {
   nebel: {
+    pools: [
+      {name:"25m bassin",kind:"lap",length:25,lanes:5,temperature:[28,28]},
+      {name:"Varmtvandsbassin",kind:"leisure",temperature:[34,34]},
+      {name:"Soppebassin",kind:"leisure"},
+    ],
     id: "dk-noerre-nebel-svoemmehal", name: "Nørre Nebel Svømmehal", address: "Klintingvej 21, 6830 Nørre Nebel",
     municipalityCode: "573", operator: "", location: [55.7759828, 8.2888947], website: "https://www.formogfritid.dk/",
   },
   vorbasse: {
+    pools: [
+      {name:"Svømmebassin 25x12",kind:"lap",length:25,lanes:6,temperature:[28,28]},
+      {name:"Børnebassin 9x7",temperature:[31.9,31.9]},
+      {name:"Soppebassin 2x7",temperature:[31.9,31.9]},
+    ],
     id: "dk-vorbasse-svoemmehal", name: "Vorbasse Svømmehal", address: "Drivvejen 1, 6623 Vorbasse",
     municipalityCode: "530", operator: "Vorbasse Fritidscenter", location: [55.6274084, 9.0824318],
     website: "https://vorbasse.dk/sport-fritid/fritidscenter/svoemmehal.html",
@@ -59,8 +70,22 @@ const target = ({facility,section}, record) => {
   if (facility?.id !== record.id || facility.name !== record.name || facility.municipalityCode !== record.municipalityCode ||
       facility.operator !== record.operator || section?.id !== record.id || section.name !== record.name ||
       section.address !== record.address || section.website !== record.website ||
-      section.location?.length !== 2 || !record.location.every((n,i) => section.location[i] === n)) fail("Venue no longer matches exact destination");
+      section.location?.length !== 2 || !record.location.every((n,i) => section.location[i] === n) || !same(section.pools,record.pools)) fail("Venue no longer matches exact destination");
 };
+function owned(section,record,source,parsed) {
+  const prior = section.sources?.hours;
+  const priorTime = Date.parse(prior?.checkedAt);
+  const proof = section.sources?.hoursSupplement;
+  if (!same(section.holidays,[]) || section.closure || section.sources?.specialHours)
+    fail("Independent closure or holiday evidence");
+  if (same(prior,{url:record.website,checkedAt:""}) && proof === undefined &&
+      same(section.hours,[]) && same(section.exceptions,[])) return;
+  if (prior?.url !== source.url || !Number.isFinite(priorTime) || priorTime > Date.parse(source.checkedAt) ||
+      !same(proof,{url:parsed.hoursSupplement.url,checkedAt:prior.checkedAt}) ||
+      !same(section.hours,parsed.hours.map(h=>({...h,source:prior}))) ||
+      !same(section.exceptions,parsed.exceptions))
+    fail("Existing timetable or verification is not owned by this adapter");
+}
 const hidden = "[hidden],[inert],[aria-hidden=true],template,script,noscript,.hidden-xs.hidden-sm.hidden-md.hidden-lg";
 const explicitlyHidden = node => /(?:display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse))/iu.test(node.attr("style") ?? "");
 const isVisible = ($,node) => !node.closest(hidden).length &&
@@ -153,7 +178,9 @@ const nebel = {
   id:records.nebel.id, url:nebelUrl,
   async extra(ctx) {
     target(ctx,records.nebel);
-    return exact(holidayUrl,"text/html",ctx.fetchImpl,"text");
+    const holiday = await exact(holidayUrl,"text/html",ctx.fetchImpl,"text");
+    owned(ctx.section,records.nebel,ctx.source,nebel.parse(ctx.html,ctx.source,nebel.id,holiday));
+    return holiday;
   },
   parse(html,source,id,holiday) {
     if (id !== records.nebel.id) fail("Wrong Nebel facility id");
@@ -166,7 +193,9 @@ const vorbasse = {
   async extra(ctx) {
     target(ctx,records.vorbasse);
     vorbasseLinks(ctx.html);
-    return Promise.all(posters.map(async ({path,type}) => digest(await exact(origin+path,type,ctx.fetchImpl,"bytes"))));
+    const hashes = await Promise.all(posters.map(async ({path,type}) => digest(await exact(origin+path,type,ctx.fetchImpl,"bytes"))));
+    owned(ctx.section,records.vorbasse,ctx.source,vorbasse.parse(ctx.html,ctx.source,vorbasse.id,hashes));
+    return hashes;
   },
   parse(html,source,id,hashes) {
     if (id !== records.vorbasse.id) fail("Wrong Vorbasse facility id");

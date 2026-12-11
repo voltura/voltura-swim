@@ -105,6 +105,20 @@ test("actual immutable DK + both raw official producers; first, steady, affected
   const remap=structuredClone(steady);
   for (const a of nebelVorbassePools) s(remap,a.id).location=[51,12];
   const remapped=await run(remap,t3);
+  const independent = [
+    section => { section.pools[0].length=12; },
+    section => { section.exceptions.push({from:"2027-01-11",to:"2027-01-11",intervals:[]}); },
+    section => { section.hours[0].week[1]=[{start:600,end:660}]; },
+    section => { section.sources.hoursSupplement.url="https://example.org/independent"; },
+    section => { section.sources.hours.checkedAt="2026-12-11T14:15:00.000Z"; },
+    section => { section.sources.hours.url="https://example.org/independent"; },
+  ];
+  for (const change of independent) {
+    const current=structuredClone(steady);
+    for (const a of nebelVorbassePools) change(s(current,a.id));
+    const retained=await run(current,t3);
+    for (const a of nebelVorbassePools) assert.deepEqual(s(retained,a.id),s(current,a.id));
+  }
   for (const a of nebelVorbassePools) {
     assert.deepEqual(s(failure,a.id),s(steady,a.id));
     assert.deepEqual(s(remapped,a.id),s(remap,a.id));
