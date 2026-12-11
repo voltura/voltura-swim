@@ -343,3 +343,33 @@ test("Medley uses Näckenbadet's municipal sauna evidence and keeps its check ti
   assert.deepEqual(sauna(await refresh("outage", previous)), sauna(confirmed));
   assert.deepEqual(sauna(await refresh("removed", previous)), { available: null });
 });
+
+test("Täby applies only the changing-room evidence scoped to FLEX, and retains it through an outage", async () => {
+  const homepage = "https://www.medley.se/taby-simhall/";
+  const access = homepage + "tillganglighetsinformation/";
+  const flex = "FLEX-omklädningsrummen utrustade med hytter där en har lyftanordning. Duschbrits finns i FLEX.";
+  const directory = '<div class="region"><h4>Stor-Stockholm</h4>'
+    + ["taby-simhall", ...Array.from({ length: 11 }, (_, i) => "fixture-" + i)]
+      .map(id => '<a href="/' + id + '/">' + id + "</a>").join("") + "</div>";
+  const guide = (heading, text) => '<link rel="canonical" href="' + access + '"><main><h1>Tillgänglighetsinformation Täby simhall</h1>'
+    + "<h4>" + heading + "</h4><p>" + text + "</p><h4>Plan 2 - Bassäng</h4>"
+    + "<p>Multibassäng 1 och 2 samt stora bassäng är tillgänglighetsanpassade med trappa och hiss ner i bassäng.</p></main>";
+  const refresh = async (html, before) => (await importMedley(async url => {
+    if (url.endsWith("/vara-anlaggningar/")) return directory;
+    if (url.endsWith("/sitemap-0.xml")) return "<urlset><url><loc>" + access + "</loc></url></urlset>";
+    if (url === homepage) return site([], homepage);
+    if (url === homepage + "oppettider/") return week;
+    if (url === access && html) return html;
+    throw new Error("Missing");
+  }, async (_label, read) => { try { return await read(); } catch { return undefined; } },
+  before ? { facilities: [before] } : undefined, before ? date + "T13:00Z" : checkedAt, date)).venues[0];
+  const confirmed = await refresh(guide("Plan 2 - Korridor & omklädningsrum", flex));
+  const section = confirmed.sections[0];
+  assert.match(section.visit.notes.join(" "), /hiss ner i vattnet.*hytt med lyftanordning och en duschbrits/u);
+  const outage = (await refresh(undefined, confirmed)).sections[0];
+  assert.deepEqual(outage.amenities.accessible, section.amenities.accessible);
+  assert.deepEqual(outage.visit.notes, section.visit.notes);
+  const outOfScope = (await refresh(guide("Plan 1 - Gym", flex), confirmed)).sections[0];
+  assert.match(outOfScope.visit.notes.join(" "), /hiss ner i vattnet/u);
+  assert.doesNotMatch(outOfScope.visit.notes.join(" "), /duschbrits/u);
+});
