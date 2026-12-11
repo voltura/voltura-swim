@@ -84,32 +84,25 @@ test("Rudersdal Nordic refresh keeps last-good evidence for the failed venue and
   const seed = JSON.parse(await readFile(new URL("../public/pilots/dk/catalog.v1.json", import.meta.url), "utf8"));
   const old = { ...seed, facilities: seed.facilities.filter(a => fixtures.has(a.id)), cardThumbnails: undefined };
   assert.equal(old.facilities.length, 2);
-  // Register in this isolated test process only; production wiring is reviewed separately.
-  const appended = rudersdalPools.filter(e => !danishPools.some(row => row.id === e.id));
-  const index = danishPools.length;
-  danishPools.push(...appended);
-  try {
-    const byId = (data, id) => data.facilities.find(a => a.id === id).sections[0];
-    const refresh = (data, now, breakBirk) => refreshNordicCatalogue(data, { now, report() {},
-      fetchImpl: async requested => {
-        const e = rudersdalPools.find(row => row.url === requested);
-        assert.ok(e);
-        const body = breakBirk && e === birk ? closure(fixture(e)) : fixture(e);
-        return new Response(body, { headers: { "content-type": "text/html" } });
-      },
-    });
-    const good = await refresh(old, at, false);
-    for (const e of rudersdalPools) {
-      const section = byId(good, e.id);
-      assert.equal(section.sources.hours.checkedAt, at.toISOString());
-      assert.equal(section.hours.length, 2);
-      assert.deepEqual(section.pools, byId(old, e.id).pools);
-    }
-    const later = new Date("2026-12-11T02:42:00Z");
-    const result = await refresh(good, later, true);
-    assert.deepEqual(byId(result, birk.id), byId(good, birk.id));
-    assert.equal(byId(result, rund.id).sources.hours.checkedAt, later.toISOString());
-  } finally {
-    danishPools.splice(index, appended.length);
+  assert.deepEqual(danishPools.filter(row => fixtures.has(row.id)), rudersdalPools);
+  const byId = (data, id) => data.facilities.find(a => a.id === id).sections[0];
+  const refresh = (data, now, breakBirk) => refreshNordicCatalogue(data, { now, report() {},
+    fetchImpl: async requested => {
+      const e = rudersdalPools.find(row => row.url === requested);
+      assert.ok(e);
+      const body = breakBirk && e === birk ? closure(fixture(e)) : fixture(e);
+      return new Response(body, { headers: { "content-type": "text/html" } });
+    },
+  });
+  const good = await refresh(old, at, false);
+  for (const e of rudersdalPools) {
+    const section = byId(good, e.id);
+    assert.equal(section.sources.hours.checkedAt, at.toISOString());
+    assert.equal(section.hours.length, 2);
+    assert.deepEqual(section.pools, byId(old, e.id).pools);
   }
+  const later = new Date("2026-12-11T02:42:00Z");
+  const result = await refresh(good, later, true);
+  assert.deepEqual(byId(result, birk.id), byId(good, birk.id));
+  assert.equal(byId(result, rund.id).sources.hours.checkedAt, later.toISOString());
 });
