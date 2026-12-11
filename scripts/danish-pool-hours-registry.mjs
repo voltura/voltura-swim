@@ -1,3 +1,4 @@
+import { solroedPool } from "./solroed-pool-hours.mjs";
 import { greveHilleroedPools } from "./greve-hilleroed-pool-hours.mjs";
 import { easternMunicipalPools } from "./danish-eastern-municipal-hours.mjs";
 import { bornholmPools } from "./bornholm-pool-hours.mjs";
@@ -136,6 +137,7 @@ import { alhedeHedenstedPools } from './danish-alhede-hedensted-hours.mjs';
 import { easternSchoolPools } from './eastern-school-pool-hours.mjs';
 
 export const danishPools = [
+  solroedPool,
   ...alhedeHedenstedPools,
   ...easternSchoolPools,
   ...danish42Pools,
