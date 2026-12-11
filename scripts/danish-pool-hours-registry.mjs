@@ -104,7 +104,10 @@ import { koegePools } from "./koege-public-pool-hours.mjs";
 
 import { furesoePools } from "./furesoe-pool-hours.mjs";
 
+import { frederikssundPools } from "./frederikssund-pool-hours.mjs";
+
 export const danishPools = [
+  ...frederikssundPools,
   ...furesoePools,
   ...koegePools,
   ...rudersdalPools,
