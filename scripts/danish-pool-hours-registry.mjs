@@ -111,8 +111,14 @@ import { kildeskovHolidayPool } from "./kildeskovshallen-holiday-hours.mjs";
 import { oelstykkePool } from "./oelstykke-pool-hours.mjs";
 
 import { vadumPool } from "./vadum-pool-hours.mjs";
+import { boerkopPool } from "./boerkop-pool-hours.mjs";
+import { gladsaxeIndoorPools } from "./gladsaxe-indoor-hours.mjs";
+import { glostrupPool } from "./glostrup-pool-hours.mjs";
 
 export const danishPools = [
+  boerkopPool,
+  ...gladsaxeIndoorPools,
+  glostrupPool,
   vadumPool,
   kildeskovHolidayPool,
   oelstykkePool,
