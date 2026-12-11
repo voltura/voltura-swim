@@ -10283,5 +10283,37 @@
       "caption": "Útisundlaugin og heitu pottarnir við aðalbygginguna",
       "cover": true
     }
+  ],
+  "dk-kai-vandkulturhuset-papiroeen-wellness": [
+    {
+      "url": "https://kai.kk.dk/sites/default/files/styles/hero_desktop_fallback/public/2026-11/ny%2019%20wellness.png?h=43a152fc&itok=zhoF2Obb",
+      "source": "https://kai.kk.dk/water/kai-wellness",
+      "publisher": "Københavns Kommune",
+      "caption": "KAI Wellness"
+    }
+  ],
+  "dk-kjellerup-svoemmehal": [
+    {
+      "url": "https://files.guidedanmark.org/files/454/21552_3_700_4137.jpg.jpg",
+      "source": "https://www.visitaarhus.dk/aarhusregionen/planlaeg-ferien/kjellerup-svoemmehal-gdk604699",
+      "publisher": "VisitAarhus",
+      "caption": "Kjellerup Svømmehal"
+    }
+  ],
+  "dk-oebro-hallen-kurbad": [
+    {
+      "url": "https://files.guidedanmark.org/files/382/212666_Spabassin_lys_version.jpg?width=1280&format=webp",
+      "source": "https://www.visitcopenhagen.com/copenhagen/planning/obro-hallen-and-obro-kurbad-gdk482351",
+      "publisher": "VisitCopenhagen",
+      "caption": "Spabassinet i Øbro-Hallens Kurbad"
+    }
+  ],
+  "dk-vestbad-wellness": [
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/68495c58c5d15f5e4b8de1e5/9a8016bb-15e9-4ee1-8458-78d0d3e8e7ff/vestbad01-a.jpg",
+      "source": "https://www.nsark.dk/projekter/vestbad",
+      "publisher": "Nøhr & Sigsgaard Arkitektfirma",
+      "caption": "Vestbads wellnessafdeling"
+    }
   ]
 }

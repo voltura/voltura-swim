@@ -45,6 +45,7 @@ import { icelandPools } from "./iceland-pool-hours-registry.mjs";
 import { assertVisibleIcelandHoursDocument } from "./iceland-operating-notices.mjs";
 import { refreshReykjavikAdmission, reykjavikAdmissionUrl } from "./reykjavik-admission.mjs";
 import { danishPools } from "./danish-pool-hours-registry.mjs";
+import { aarsId, isAarsSuccessor, migrateAarsSuccessor } from "./aars-successor.mjs";
 import { adapterVenueIdentityMatches, assertPageVenueIdentity, danish42CohortIds,
   exactReviewedDanish42Destination } from "./danish-42-identity.mjs";
 import { finnishPools } from "./finnish-pool-hours-registry.mjs";
@@ -207,9 +208,12 @@ function matchesReviewedIcelandDestination(adapter, facility, section, reviewedF
 function applyReviewedSections(candidate, seed, checkedAt, report = console.warn) {
   const validReview = (source, previous) => newerSource(source, previous) &&
     (candidate.market !== "is" || Date.parse(source.checkedAt) <= Date.parse(checkedAt));
-  const sections = new Map(seed.facilities.flatMap(facility => facility.sections.map(section => [section.id, { facility, section }])));
+  const sections = new Map(seed.facilities.filter(facility =>
+    candidate.market !== "dk" || facility.id !== aarsId || isAarsSuccessor(facility))
+    .flatMap(facility => facility.sections.map(section => [section.id, { facility, section }])));
   let changed = false;
   for (const facility of candidate.facilities) for (const section of facility.sections) {
+    if (candidate.market === "dk" && facility.id === aarsId && !isAarsSuccessor(facility)) continue;
     const reviewedEntry = sections.get(section.id);
     const reviewed = reviewedEntry?.section;
     // Danish 42 identity gate: reviewed hours, facts and prices apply
@@ -486,8 +490,9 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   };
   if (reviewedSeed) {
     validateMarketCatalogue(snapshot.market, reviewedSeed);
+    const migrated = migrateAarsSuccessor(candidate, reviewedSeed);
     const added = addReviewedVenues(candidate, reviewedSeed);
-    if (applyReviewedSections(candidate, reviewedSeed, checkedAt, report) || added) candidate.generatedAt = checkedAt;
+    if (applyReviewedSections(candidate, reviewedSeed, checkedAt, report) || added || migrated) candidate.generatedAt = checkedAt;
   }
   let ovreEikerSharedPage;
   // Norwegian wired venues (norwegianPools): per-venue failure records
@@ -1132,6 +1137,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           } });
         }
       } else if (danish) {
+        if (facility.id === aarsId && !isAarsSuccessor(facility)) continue;
         // Wired Danish pools: resilient fetch (16 s timeout, retries
         // honouring Retry-After) with per-venue isolation. A failed fetch
         // or a throwing parser logs, counts as failed, and keeps the prior
