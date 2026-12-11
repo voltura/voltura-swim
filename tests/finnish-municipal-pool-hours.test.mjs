@@ -215,3 +215,14 @@ test("Jyväskylä parser closes Wellamo on 6.1", () => {
   assert.deepEqual(findException(exceptions, "2027-01-06", "swim").intervals, []);
   assert.deepEqual(findException(exceptions, "2027-01-06", "entry").intervals, []);
 });
+
+test("Hervanta accepts the revised headings but stops at the last published regular week", () => {
+  const page = hervantaHtml.replace("Aukiolot:", "Aukioloajat 7.12. - 13.12.2026:")
+    .replace("Aukiolot 14.", "Aukioloajat 14.");
+  const parse = (input, checkedAt) => parseTamperePool(input, { ...source, checkedAt }, "fi-hervannan-uimahalli");
+  const checkedAt = "2026-12-31T21:59:00Z";
+  assert.ok(parse(page, checkedAt).hours.every(group => group.validTo === "2026-12-31"));
+  assert.throws(() => parse(page, "2026-12-31T22:00:00Z"), /next edition/u);
+  assert.throws(() => parse(page.replace("13.12.","15.12."), checkedAt), /override/u);
+  assert.throws(() => parse(page.replace("Tiistai: 6.00", "Tiistai: 7.00"), checkedAt), /override/u);
+});

@@ -1,9 +1,9 @@
 // Akureyri — 4 pools on akureyri.is, one URL pattern
 // /ithrottir/sundlaugar/<slug>.
-//   Sundlaug Akureyrar: https://akureyri.is/ithrottir/sundlaugar/sundlaug-akureyrar
-//   Glerárlaug:          https://akureyri.is/ithrottir/sundlaugar/glerarlaug
-//   Hrísey:              https://akureyri.is/ithrottir/sundlaugar/sundlaugin-i-hrisey
-//   Grímsey:             https://akureyri.is/ithrottir/sundlaugar/sundlaugin-i-grimsey
+//   Sundlaug Akureyrar: https://www.akureyri.is/ithrottir/sundlaugar/sundlaug-akureyrar
+//   Glerárlaug:          https://www.akureyri.is/ithrottir/sundlaugar/glerarlaug
+//   Hrísey:              https://www.akureyri.is/ithrottir/sundlaugar/sundlaugin-i-hrisey
+//   Grímsey:             https://www.akureyri.is/ithrottir/sundlaugar/sundlaugin-i-grimsey
 //
 // Page shape (raw HTML fetched 2026-12-09, curl — the rendered-text
 // captures from round 2 were WRONG about the table layout):
@@ -76,10 +76,10 @@ import {
 } from "./iceland-pool-hours-shared.mjs";
 
 export const akureyriPools = {
-  "sundlaug-akureyrar": { url: "https://akureyri.is/ithrottir/sundlaugar/sundlaug-akureyrar" },
-  glerarlaug: { url: "https://akureyri.is/ithrottir/sundlaugar/glerarlaug" },
-  "sundlaugin-i-hrisey": { url: "https://akureyri.is/ithrottir/sundlaugar/sundlaugin-i-hrisey" },
-  "sundlaugin-i-grimsey": { url: "https://akureyri.is/ithrottir/sundlaugar/sundlaugin-i-grimsey" },
+  "sundlaug-akureyrar": { url: "https://www.akureyri.is/ithrottir/sundlaugar/sundlaug-akureyrar" },
+  glerarlaug: { url: "https://www.akureyri.is/ithrottir/sundlaugar/glerarlaug" },
+  "sundlaugin-i-hrisey": { url: "https://www.akureyri.is/ithrottir/sundlaugar/sundlaugin-i-hrisey" },
+  "sundlaugin-i-grimsey": { url: "https://www.akureyri.is/ithrottir/sundlaugar/sundlaugin-i-grimsey" },
 };
 
 export const isAkureyriPool = slug => Object.hasOwn(akureyriPools, slug);

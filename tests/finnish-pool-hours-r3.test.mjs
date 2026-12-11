@@ -284,3 +284,11 @@ test("Suolahti round 3 adds the dated schedule, including the 30.12 evening exte
   assert.deepEqual(findException(exceptions, "2027-01-05", "swim").intervals, [{ start: 840, end: 1170 }]);
   assert.deepEqual(findException(exceptions, "2027-01-06", "swim").intervals, []);
 });
+
+test("Raahe permits explicit 2026 and 2027 years but rejects a mismatched or additional winter notice", () => {
+  const page = raaheHtml.replace(" kaudella 2026", "").replaceAll(".12. ", ".12.2026 ").replaceAll(".1. ", ".1.2027 ");
+  const parse = input => parseRaahePool(input, source, "fi-kuntokeidas-vesipekka");
+  assert.deepEqual(parse(page), parse(raaheHtml));
+  assert.throws(() => parse(page.replace("5.1.2027", "5.1.2026")), /winter timetable/u);
+  assert.throws(() => parse(page.replace("</main>","<p>7.1.2027 SULJETTU</p></main>")), /winter timetable/u);
+});

@@ -11,8 +11,9 @@ const cards = results.map(({summary:s}) => {
   return `<a href="#${s.market}"><strong>${html(markets[s.market].name)}</strong><br>${known} / ${s.facilities}
     <progress max="${s.facilities}" value="${known}"></progress>${s.hoursWithoutRoute.length} unassigned</a>`;
 }).join("");
-const blocks = results.map(({summary:s,queue:tasks,repeated,runs,downloads,receipts,discovery}) => {
+const blocks = results.map(({summary:s,queue:tasks,repeated,runs,downloads,receipts,discovery,registry=[]}) => {
   const unknown = s.statuses.unconfirmed ?? 0;
+  const unassigned = new Set(s.hoursWithoutRoute);
   const latest = receipts?.[0];
   return `<section id="${s.market}"><a class="top" href="#">Overview ↑</a><h2>${markets[s.market].name} · ${s.facilities - unknown} of ${s.facilities} with a status</h2>
   <p>${s.release ? "Release " + html(s.release) + " · Published " + html(s.publishedAt) : "Catalogue " + html(s.generatedAt)}</p>
@@ -25,6 +26,11 @@ const blocks = results.map(({summary:s,queue:tasks,repeated,runs,downloads,recei
   </div>
   <details><summary>Unconfirmed sections by reason</summary>${table(Object.entries(s.reasons).map(([reason,sections])=>({reason,sections})))}</details>
   <details><summary>Hours maintenance by section</summary>${table([s.maintenance])}</details>
+  ${unassigned.size ? `<details class="unassigned"><summary>Unassigned hours · ${unassigned.size} sections</summary>
+    <p>These sections have swim hours but no identified collector or documented review plan. Check shared operator pages before adding a new collector.</p>
+    ${table(registry.filter(row=>unassigned.has(row.section)).map(row=>({
+      facility:row.name,section:row.section,status:row.status,checked:row.evidence.hours.checkedAt?.slice(0,10) ?? "Unknown"
+    })))}</details>` : ""}
   ${s.upcoming?.length ? `<details><summary>Next 30 days · ${s.upcoming.length} sections to check</summary>
     <p>These are review dates and programme end dates. A rolling schedule may renew automatically.</p>${table(s.upcoming)}</details>` : ""}
   ${discovery ? `<details class="discovery"><summary>Find other sources · ${discovery.length} sections</summary>
@@ -53,7 +59,7 @@ ${server ? '<button id="refresh">Refresh report</button><span role="status"></sp
 <p><b>${total-gaps} of ${total}</b> facilities have a status · ${gaps} unconfirmed. Status includes closures and booking.</p>
 <style>.discovery select{max-width:95%}.discovery a{overflow-wrap:anywhere}</style>
 <nav>${cards}</nav><p>Agent data · <a href="summary.json">Summary</a> · <a href="queue.json">Queue</a> · <a href="registry.json">Registry</a>${db ? "" : ' · <a href="discovery.json">Discovery</a>'}${server||db ? ' · <a href="history.json">History</a>' : ""}</p>
-<p>Unassigned counts refer to sections with swim hours and no identified refresh route. Verify official evidence before editing.</p>
+<p>Unassigned means the section has swim hours but no identified collector or documented review plan. Open Unassigned hours in a market to see the list.</p>
 ${blocks}<script>(${renderQueues.toString()})();</script></html>`;
 }
 

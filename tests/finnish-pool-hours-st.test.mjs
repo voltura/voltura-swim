@@ -239,3 +239,20 @@ test("Tornio parser fails closed on a new dated notice", () => {
   const changed = tornioHtml.replace("Ke 9.12.klo 10-21", "Ke 9.12.klo 10-21</p><p><strong>To 10.12. klo 10-21</strong>");
   assert.throws(() => parseTornioPool(changed, source, "fi-tornion-uimahalli-kylpyla"), /dated notice needs review/u);
 });
+
+test("Tornio Christmas week requires the whole notice and applies the two exit cutoffs", () => {
+  const notice = ["MA 21.12. klo 10-21","TI 22.12. klo 7-21","KE 23.12 klo 7-15",
+    "TO 24.12. SULJETTU","PE 25.12. SULJETTU","LA 26.12. SULJETTU","SU 27.12. SULJETTU",
+    "TO 31.12. KLO 7-15","1.1.2027 SULJETTU","*Muina aikoina normaalit aukioloajat"];
+  const page = tornioHtml.replace("Ke 9.12.klo 10-21", notice.join("<br>"));
+  const parse = input => parseTornioPool(input, source, "fi-tornion-uimahalli-kylpyla").exceptions;
+  const exceptions = parse(page);
+  assert.deepEqual(findException(exceptions,"2026-12-23","swim").intervals,[{start:420,end:870}]);
+  assert.deepEqual(findException(exceptions,"2026-12-31","entry").intervals,[{start:420,end:840}]);
+  assert.deepEqual(findException(exceptions,"2026-12-27","swim").intervals,[]);
+  assert.deepEqual(findException(exceptions,"2027-01-01","entry").intervals,[]);
+  assert.throws(() => parse(page.replace("SU 27.12. SULJETTU","")), /incomplete/u);
+  assert.throws(() => parse(page.replace("1.1.2027 SULJETTU","1.1.2027 10-17")), /dated notice/u);
+  assert.throws(() => parse(page.replace("</main>","<p>KE 6.1. SULJETTU</p></main>")), /dated notice/u);
+  assert.throws(() => parse(page.replace("</main>","<p>Torstai 17.12. suljettu</p></main>")), /dated notice/u);
+});

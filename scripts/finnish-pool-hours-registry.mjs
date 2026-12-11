@@ -31,7 +31,7 @@
 // id to the short id inside `parse` (the Iceland slug-translation
 // pattern); the entry id stays the catalogue id.
 //
-// NOT wired (7):
+// NOT wired (6):
 // - fi-kotkan-uimala-katariina (Katariina) and fi-karhulan-uimahalli
 //   (Karhula): UNVALIDATED — kotka.fi drops connections from this VM, no
 //   saved raw HTML; Karhula's hyvinvointia mirror alone is not enough
@@ -41,13 +41,6 @@
 //   200 with no hours in the HTML, so wiring must trigger on a content
 //   check, not only on a fetch error. A browser source module exists
 //   (scripts/finnish-kitee-browser-source.mjs) but is unwired and unrun.
-// - fi-luumaen-palvelukeskuksen-allasosasto (Luumäki allasosasto): left
-//   unwired per the wiring brief (no LIPAS match / no catalogue id to
-//   invent). NOTE: public/pilots/fi/catalog.v1.json does in fact contain
-//   an entry with that id and the matching luumaki.fi website — the
-//   brief's premise looks outdated, but the venue stays unwired until
-//   the parent confirms the id is the right one; do not wire it on the
-//   strength of this note alone.
 // - fi-kuhmon-uimahalli (Kuhmo) and fi-ikaalisten-kylpyla (Ikaalinen):
 //   their round-5 parsers return dated-record arrays over plain-text
 //   input, not { hours, exceptions } over HTML, and there is no
@@ -157,9 +150,11 @@ import { joensuuPools } from "./joensuu-pool-hours.mjs";
 
 import { jokihelmiPool } from "./padasjoki-jokihelmi-pool-hours.mjs";
 import { municipalRefreshPools } from "./fi-municipal-refresh.mjs";
+import { municipalWinterPools } from "./fi-municipal-winter.mjs";
 
 export const finnishPools = [
   ...municipalRefreshPools,
+  ...municipalWinterPools,
   jokihelmiPool,
   ...joensuuPools,
   ...westernInteriorPools,
@@ -239,9 +234,6 @@ export const finnishPools = [
 
 if (new Set(finnishPools.map(entry => entry.id)).size !== finnishPools.length) {
   throw new Error("Finnish registry contains duplicate catalogue ids");
-}
-if (finnishPools.length !== 88) {
-  throw new Error(`Finnish registry changed: expected 88 wired venues, found ${finnishPools.length}`);
 }
 for (const entry of finnishPools) {
   if (typeof entry.url !== "string" || !entry.url.startsWith("https://")) {

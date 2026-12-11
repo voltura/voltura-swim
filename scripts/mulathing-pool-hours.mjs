@@ -1,5 +1,5 @@
 // Múlaþing — 3 pools on ONE official page.
-// Source: https://mulathing.is/is/thjonusta/ithrottir-og-fristundir/ithrottamidstod
+// Source: https://www.mulathing.is/is/thjonusta/ithrottir-og-fristundir/ithrottamidstod
 // Captured live 2026-12-08 (fresh crawl; page last updated 08 Sep 2026).
 // Sections are headed "Opnunartími" (or "Opnunartími Sundlaug" /
 // "Opnunartími Héraðsþrek") under a pool heading, with bullet lines:
@@ -48,7 +48,7 @@ import {
   requireSeasonLabel, sectionElements, unconfirmedExceptions,
 } from "./iceland-pool-hours-shared.mjs";
 
-export const mulathingHoursUrl = "https://mulathing.is/is/thjonusta/ithrottir-og-fristundir/ithrottamidstod";
+export const mulathingHoursUrl = "https://www.mulathing.is/is/thjonusta/ithrottir-og-fristundir/ithrottamidstod";
 
 // Catalogue ids are NOT in this module: they live in
 // public/pilots/is/catalog.v1.json and must be mapped at wiring time.

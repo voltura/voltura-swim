@@ -415,8 +415,8 @@ export function parseWintteriPool(html, source, id) {
 // against live raw HTML 2026-12-09: the week uses long day names
 // ("Maanantai klo 15.00-19.00"), Sunday has no line (closed), the exit rule
 // reads "Uintiaika päättyy 30 min ennen uimahallin sulkemisaikaa."
-// The page's "pe 1.1.2026" is a typo: Friday matches 1.1.2027, which is
-// what is encoded.
+// The page's "pe 1.1.2026" has conflicting weekday and year. Keep New
+// Year's Day unconfirmed until the municipality explicitly publishes 2027.
 export function savitaipalePoolUrl(id) {
   return id === "fi-savitaipaleen-uimahalli"
     ? "https://savitaipale.fi/uimahalli"
@@ -443,8 +443,15 @@ export function parseSavitaipalePool(html, source, id) {
   if (!weekIsFull(week)) throw new Error("Incomplete Savitaipale weekday timetable");
   const swimWeek = week.map(slots => applyOffset(slots, -30));
   requireText(lines, "to-pe 24.-25.12.2026 suljettu, joulu", "Savitaipale 24-25.12");
-  requireText(lines, "la 26.12.2026 tapaninpäivä, avoinna klo 12-16", "Savitaipale 26.12");
-  requireText(lines, "pe 1.1.2026 suljettu, uudenvuodenpäivä", "Savitaipale 1.1");
+  const boxingDay = lines.filter(line => /^la 26\.12\.2026 /iu.test(line));
+  if (boxingDay.length !== 1 || !/^la 26\.12\.2026 (?:tapaninpäivä|tapaninpäivän maksuton uinti), avoinna klo 12-16$/iu.test(boxingDay[0]))
+    throw new Error("Finnish timetable changed: Savitaipale 26.12");
+  if (boxingDay[0].includes("maksuton")) {
+    requireText(lines, "La 26.12. kunta tarjoaa maksuttoman yleisöuinnin klo 12-16.", "Savitaipale Christmas notice");
+  }
+  const newYear = lines.filter(line => /^pe 1\.1\.20/iu.test(line));
+  if (newYear.length !== 1 || !/^pe 1\.1\.202[67] suljettu, uudenvuodenpäivä$/iu.test(newYear[0]))
+    throw new Error("Finnish timetable changed: Savitaipale 1.1");
   requireText(lines, "ke 6.1.2027 suljettu, loppiainen", "Savitaipale 6.1");
   requireText(lines, "pe 26.3.2027 suljettu, pitkäperjantai", "Savitaipale 26.3");
   requireText(lines, "ma 29.3.2027 suljettu, 2.pääsiäispäivä", "Savitaipale 29.3");
@@ -459,7 +466,7 @@ export function parseSavitaipalePool(html, source, id) {
   dated.set("2026-12-24", []);
   dated.set("2026-12-25", []);
   dated.set("2026-12-26", applyOffset([parseInterval("12-16")], -30));
-  dated.set("2027-01-01", []);
+  if (newYear[0].includes("2027")) dated.set("2027-01-01", []);
   dated.set("2027-01-06", []);
   dated.set("2027-03-26", []);
   dated.set("2027-03-29", []);

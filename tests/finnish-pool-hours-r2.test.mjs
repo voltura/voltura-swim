@@ -256,7 +256,7 @@ test("Savitaipale handles Sunday closed, the 26.12 free swim and the 1.1 typo", 
   assert.deepEqual(swim.week[6], []);
   assert.deepEqual(findException(exceptions, "2026-12-24", "swim").intervals, []);
   assert.deepEqual(findException(exceptions, "2026-12-26", "swim").intervals, [{ start: 720, end: 930 }]);
-  assert.deepEqual(findException(exceptions, "2027-01-01", "swim").intervals, []);
+  assert.equal(findException(exceptions, "2027-01-01", "swim").unconfirmed, true);
   assert.deepEqual(findException(exceptions, "2027-01-06", "swim").intervals, []);
   assert.equal(findException(exceptions, "2026-12-23", "swim").unconfirmed, true);
   assert.equal(findException(exceptions, "2026-12-31", "swim").unconfirmed, true);
@@ -320,4 +320,13 @@ test("Teuva image transcription is kept and records the 21.12–4.1 closure", ()
   }
   assert.match(text, /5\.1\.2027: Suljetaan klo 18/);
   assert.match(text, /6\.1\.2027: Suljettu \(Loppiainen/);
+});
+
+test("Savitaipale corroborates the free swim and only closes New Year with explicit 2027 evidence", () => {
+  const page = savitaipaleHtml.replace("tapaninpäivä,", "tapaninpäivän maksuton uinti,")
+    .replace("</main>", "<p>La 26.12. kunta tarjoaa maksuttoman yleisöuinnin klo 12-16.</p></main>");
+  const parse = input => parseSavitaipalePool(input,source,"fi-savitaipaleen-uimahalli").exceptions;
+  assert.equal(findException(parse(page), "2027-01-01", "swim").unconfirmed, true);
+  assert.deepEqual(findException(parse(page.replace("1.1.2026", "1.1.2027")), "2027-01-01", "swim").intervals, []);
+  assert.throws(() => parse(page.replace("yleisöuinnin klo 12-16", "yleisöuinnin klo 12-18")), /Christmas/u);
 });

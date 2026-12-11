@@ -54,6 +54,8 @@ See [the two agent prompts](collection-agents.md) for the next authorized resear
 
 ## Get the current work queue
 
+For a batch of repairs, start with `node scripts/audit-collection.mjs --live --capture`. It saves a complete set of validated catalogues and release identifiers in a new private reports/collection-snapshots directory. Copy the printed --previous argument into the next live audit after publication to compare both versions at the same clock. A market-specific capture only supports that market. Check section changes separately when a facility has several pools. The Unassigned hours panel lists the sections behind each count, including those with a currently known status.
+
 Use Node 26 from the repository root. Read published releases with the first command. The second command examines the repository seeds offline and is useful when checking a branch.
 
 ```sh

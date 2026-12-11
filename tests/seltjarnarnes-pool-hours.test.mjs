@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { parseSeltjarnarnesPool, seltjarnarnesVenuesForRefresh } from "../scripts/seltjarnarnes-pool-hours.mjs";
+import { assertVisibleIcelandHoursDocument } from "../scripts/iceland-operating-notices.mjs";
 
-const source = { url: "https://seltjarnarnes.is/is/ibuar/ithrottir-og-tomstundir/sundlaug", checkedAt: "2026-12-08T10:00:00Z" };
+const source = { url: "https://www.seltjarnarnes.is/is/ibuar/ithrottir-og-tomstundir/sundlaug", checkedAt: "2026-12-08T10:00:00Z" };
 
 // Raw-HTML page shape, fetched 2026-12-09 (curl): the regular hours
 // live in a sidebar box (div.box > .boxTitle h2 + .boxText), the
@@ -36,6 +37,22 @@ const page = `<main>
 </aside>`;
 
 const I = (start, end) => [{ start, end }];
+
+test("Seltjarnarnes menu and published sidebar timetable pass without silencing competing notices", () => {
+  const [route] = seltjarnarnesVenuesForRefresh();
+  assert.equal(route.url, source.url);
+  const full = `<meta property="og:url" content="${route.url}">` + page
+    .replace("<aside>", `<aside><div class="box_sitemap"><ul class="menu"><li>Sundlaug</li>
+      <li><a href="/is/ibuar/ithrottir-og-tomstundir/opin-leiksvaedi"><span>Opin leiksvæði</span></a></li></ul></div>`)
+    .replace('class="box box_tiny"', 'id="box_tiny_125" class="box box_tiny"');
+  assert.deepEqual(parseSeltjarnarnesPool(assertVisibleIcelandHoursDocument(full), source), parseSeltjarnarnesPool(page, source));
+  for (const changed of [
+    full.replace("Opin leiksvæði", "Opin leiksvæði en sundlaug lokuð"),
+    full.replace("hliðar.", "hliðar. Sundlaug lokuð."),
+    full.replace("</aside>", "<p>Sundlaug lokuð</p></aside>"),
+    full.replace("<aside>", '<aside class="notice">'),
+  ]) assert.throws(() => assertVisibleIcelandHoursDocument(changed), /Competing visible/);
+});
 
 test("Seltjarnarnes: parses the regular week and the Christmas table", () => {
   const parsed = parseSeltjarnarnesPool(page, source);

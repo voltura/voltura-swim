@@ -265,6 +265,3 @@ export const icelandPools = descriptors
 if (new Set(icelandPools.map(entry => entry.id)).size !== icelandPools.length) {
   throw new Error("Iceland registry contains duplicate catalogue ids");
 }
-if (icelandPools.length !== 90) {
-  throw new Error(`Iceland registry changed: expected 90 wired venues, found ${icelandPools.length}`);
-}

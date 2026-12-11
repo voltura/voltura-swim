@@ -146,6 +146,11 @@ export function parseVaasaPool(html, source, id) {
   const earlyPattern = /^uimahalli suljetaan klo (\d{1,2})\.? \(altaat, kuntosali klo (\d{1,2}[.:]\d{2}) ja kassa (?:klo )?(\d{1,2}[.:]\d{2})\)\.?$/u;
   for (const block of blocks) {
     const inWindow = block.to >= editionStart && block.from <= editionUntil;
+    // Vaasa lists the candlelight swim within the Wednesday programme
+    // ahead of the actual hall, pool and ticket-office closing times.
+    if (block.from === "2026-12-23" && block.to === block.from &&
+        block.body[0] === "Kynttiläuinti klo 06.30-8." && hallWeek[2][0].start === 390 &&
+        earlyPattern.test(block.body[1]?.toLowerCase() ?? "")) block.body.shift();
     const first = block.body[0];
     if (first === undefined) throw new Error(`Vaasa exception without body: ${block.from}`);
     const closed = closedPattern.test(first.toLowerCase());

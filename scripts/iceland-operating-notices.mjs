@@ -11,8 +11,29 @@ export function isVisibleIcelandEvidence($, node) {
 
 const operation = /(?:sundlaug|sundmiðstöð|náttúruböð|baðlaug|böðin|sund|swim|pool|baths?)/iu;
 const change = /(?:loka(?:ð|ðar|dur|st|r)|lokuð|lokun|opna?|opin|opið|breyting|breytt|viðhald|closed?|reopen|opening|maintenance|cancel)/iu;
-const notice = 'aside,[role="alert" i],[aria-live]:not([aria-live="off" i]),.alert,.notice,.notification';
+const alertSelector = '[role="alert" i],[aria-live]:not([aria-live="off" i]),.alert,.notice,.notification';
+const notice = "aside," + alertSelector;
 const media = 'img,picture,svg,video,object,embed,[role="img" i]';
+
+// Two ordinary municipality menus pair a pool link with an "open parks"
+// label. Ignore only reviewed labels in the notice check. The original
+// document still reaches the pool-specific timetable and holiday parsers.
+function omitSidebarLabels($, copy) {
+  const url = $('meta[property="og:url"]').attr("content");
+  function omit(selector, label) {
+    copy.find(selector).filter((_, node) => $(node).text().replace(/\s+/gu, " ").trim() === label).remove();
+  }
+  if (url === "https://www.mulathing.is/is/thjonusta/ithrottir-og-fristundir/ithrottamidstod") {
+    omit('div.box_sitemap ul.menu a[href="/is/thjonusta/umhverfi/opin-svaedi-og-gardar"] > span', "Opin svæði og garðar");
+  }
+  if (url === "https://www.seltjarnarnes.is/is/ibuar/ithrottir-og-tomstundir/sundlaug") {
+    omit('div.box_sitemap ul.menu a[href="/is/ibuar/ithrottir-og-tomstundir/opin-leiksvaedi"] > span', "Opin leiksvæði");
+    // The regular timetable and a cross-reference to the holiday table
+    // are in this same sidebar. Keep any additional announcement visible.
+    omit("#box_tiny_125 > .boxTitle > h2", "Opnunartími");
+    omit("#box_tiny_125 > .boxText > p", "Opnun/Lokun á almennum frídögum má skoða í töflunni hér til hliðar.");
+  }
+}
 const datedHeading = /(?:\b\d{1,2}\s*\.?(?:\s+|[./-])(?:janúar|febrúar|mars|apríl|maí|júní|júlí|ágúst|september|október|nóvember|desember|january|february|march|april|may|june|july|august|october|november|december|\d{1,2})\b)/iu;
 const operativeProse = /(?:\b(?:er|eru|verður|verða|is|are|will be|has been)\s+(?:lokað(?:ar|ur|ir)?|lokuð(?:ust)?|closed|reopened)|(?:lokuð|lokað|closed)\s+(?:vegna|due to|for maintenance))/iu;
 export function assertVisibleIcelandHoursDocument(input) {
@@ -31,6 +52,7 @@ export function assertVisibleIcelandHoursDocument(input) {
     // Hrunamannahreppur puts its ordinary sitemap in a sidebar box,
     // alongside the article. Its menu links are not operating notices.
     if (block.is("aside#sidebar") && !block.is('[role="alert" i],[aria-live]')) copy.children(".box_sitemap").remove();
+    if (block.is("aside") && !block.is(alertSelector)) omitSidebarLabels($, copy);
     const images = block.find(media).toArray().filter(node => isVisibleIcelandEvidence($, node));
     const text = [copy.text(), block.attr("aria-label"), ...images.flatMap(node =>
       [$(node).attr("alt"), $(node).attr("aria-label"), $(node).attr("title")])].filter(Boolean).join(" ");

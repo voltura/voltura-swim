@@ -25,12 +25,18 @@ jobs:
       - name: Compare catalogue availability and collector assignments
         continue-on-error: true
         run: |
-          mkdir -p reports/base
+          mkdir -p reports/base reports/base-code
           git show HEAD^1:public/data/catalog.v1.json > reports/base/se.json
           for market in ax dk fi is no; do
             git show "HEAD^1:public/pilots/$market/catalog.v1.json" > "reports/base/$market.json"
           done
-          node scripts/audit-collection.mjs --previous=reports/base
+          # Plan with each revision's own dispatcher at one clock so deleting
+          # a route is visible even if the seed timetable did not change.
+          at=$(date -u +%FT%TZ)
+          git archive HEAD^1 scripts src data package.json public/data/catalog.v1.json 'public/pilots/*/catalog.v1.json' | tar -x -C reports/base-code
+          (cd reports/base-code && node scripts/audit-collection.mjs --at="$at")
+          cp reports/base-code/reports/collection-seed/summary.json reports/base/summary.json
+          node scripts/audit-collection.mjs --previous=reports/base --at="$at"
       - name: Check PHP endpoints
         run: |
           php tests/swim-report.test.php
