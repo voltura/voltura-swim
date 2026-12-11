@@ -22,18 +22,20 @@ const shared = [
   "Ke 6.1.2027 loppiainen AaltoAlvari klo 10–18.30 ja Wellamo suljettu. Kassapalvelut suljetaan klo 17.00.",
 ];
 const fixture = i => `<h1>${titles[i]}</h1><main>${(i === 2 ? [
-  "Kaukaveden aukioloajat", "Syksyn aukioloajat 10.8.2026 eteenpäin", "Maanantai, keskiviikko 6.00-20.30",
+  "@Kaukaveden aukioloajat",
+  "Syksyn aukioloajat 10.8.2026 eteenpäin", "Maanantai, keskiviikko 6.00-20.30",
   "Tiistai, torstai, perjantai 8.00-20.30", "Lauantai, sunnuntai 10.00-19.00",
   "Uinti- ja kuntosaliaika päättyy 30 minuuttia ennen sulkemisaikaa. Info/lipunmyynti sulkeutuu 60 minuuttia ennen sulkemisaikaa.",
-  "Keskiviikko 23.12. klo 6-16", "Torstai 24.12. SULJETTU", "Perjantai 25.12. SULJETTU",
+  "@Poikkeavat aukioloajat", "Keskiviikko 23.12. klo 6-16", "Torstai 24.12. SULJETTU", "Perjantai 25.12. SULJETTU",
   "Lauantai 26.12. ja sunnuntai 27.12. klo 10-19", "Torstai 31.12. klo 8-16", "Perjantai 1.1. klo 10-18", "Keskiviikko 6.1. klo 6-20.30",
-] : [cases[i].monday, "tiistai klo 6–21", i === 0 ? "keskiviikko klo 6-21, kuntosali aukeaa keskiviikkoisin klo 9" : "keskiviikko klo 6-21",
+] : [...(i === 0 ? ["@50 metrin allas puolitettuna ti 20.10. - pe 18.12.2026."] : []), "@Aukioloajat", cases[i].monday, "tiistai klo 6–21", i === 0 ? "keskiviikko klo 6-21, kuntosali aukeaa keskiviikkoisin klo 9" : "keskiviikko klo 6-21",
   "torstai klo 6-21", "perjantai klo 6–21", `lauantai klo 10-${i === 0 ? "18.30" : "18"}`, `sunnuntai klo 10-${i === 0 ? "18.30" : "18"}`,
-  i === 0 ? "Sisäänpääsy loppuu ja kassapalvelut suljetaan 1 tunti 30 minuuttia ennen sulkemisaikaa. Allastiloista on poistuttava 30 minuuttia ennen sulkemisaikaa."
-    : "Sisäänpääsy loppuu ja kassa- ja kahviopalvelut suljetaan 1 tunti 30 minuuttia ennen sulkemista, allastiloista on poistuttava 30 minuuttia ennen sulkemisaikaa.",
+  i === 0 ? "Sisäänpääsy loppuu ja kassapalvelut suljetaan 1 tunti 30 minuuttia ennen sulkemisaikaa. Allastiloista on poistuttava 30 minuuttia ennen sulkemisaikaa ja pesuhuoneista on poistuttava 15 minuuttia ennen sulkeutumista. Uinti- ja kuntosaliaika pukeutumisineen kolme tuntia."
+    : "Sisäänpääsy loppuu ja kassa- ja kahviopalvelut suljetaan 1 tunti 30 minuuttia ennen sulkemista, allastiloista on poistuttava 30 minuuttia ennen sulkemisaikaa ja pesuhuoneista on poistuttava 15 min ennen sulkeutumista.",
+  "@Ajankohtaista:",
   `Pe 18.12. uimahallit ${i === 0 ? "AaltoAlvari ja Wellamo" : "Wellamo ja AaltoAlvari"} suljettu, henkilökunnan koulutuspäivä.`,
-  ...(i === 0 ? ["50 metrin allas puolitettuna ti 20.10. - pe 18.12.2026."] : []), ...shared,
-]).map(line => `<p>${line}</p>`).join("")}</main>`;
+  ...shared,
+]).map(line => line.startsWith("@") ? `<h2>${line.slice(1)}</h2>` : `<p>${line}</p>`).join("")}</main>`;
 const section = (i, html = fixture(i), date = now) => pools[i].parse(html, { url: pools[i].url, checkedAt: date.toISOString() }, pools[i].id);
 const spans = (s, day, i = 0) => hoursFor(s, s.hours[i], day)?.map(({start,end}) => [start,end]);
 
@@ -114,4 +116,17 @@ test("holiday directory admits before cutoff, rejects at cutoff and never promis
     assert.equal(find(cutoff), 0);
     assert.equal(find(cutoff - 10, 50), 0);
   }
+});
+
+test("an adjacent revised date or extra weekday cannot re-certify the retained old row", () => {
+  const from = `<p>${shared[0]}</p>`;
+  const later = `<p>Päivitys 22.12.: Ke 23.12. joulun aatonaatto 6.00–14.30 AaltoAlvari ja Wellamo. Kassapalvelut suljetaan klo 12.30.</p>`;
+  for (const i of [0,1]) {
+    assert.throws(() => section(i, fixture(i).replace(from, from + later)), /schedule changed/);
+    assert.throws(() => section(i, fixture(i).replace(from, from + `<p>Ke 23.12. uimahalli klo 8–14.30.</p>`)), /schedule changed/);
+    assert.throws(() => section(i, fixture(i).replace(`<p>${cases[i].monday}</p>`, `<p>${cases[i].monday}</p><p>Maanantai klo 12–20</p>`)), /schedule changed/);
+    assert.deepEqual(spans(section(i, fixture(i).replace(from, from + `<p>Ke 23.12. vesijumpat pidetään klo 10.</p>`)), "2026-12-23"), [[360,840]]);
+  }
+  assert.throws(() => section(2, fixture(2).replace("<p>Keskiviikko 23.12. klo 6-16</p>",
+    "<p>Keskiviikko 23.12. klo 6-16</p><p>Päivitys: Keskiviikko 23.12. klo 8-15</p>")), /schedule changed/);
 });

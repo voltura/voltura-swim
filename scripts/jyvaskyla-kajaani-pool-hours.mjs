@@ -18,14 +18,14 @@ const epiphany = "Ke 6.1.2027 loppiainen AaltoAlvari klo 10-18.30 ja Wellamo sul
 const cities = [
   { id: "fi-vesiliikuntakeskus-aaltoalvari", url: jyvaskyla + "aaltoalvari", identity: "Vesiliikuntakeskus AaltoAlvari", gate: 90,
     regular: ["maanantai klo 6-21", "tiistai klo 6-21", "keskiviikko klo 6-21, kuntosali aukeaa keskiviikkoisin klo 9", "torstai klo 6-21", "perjantai klo 6-21", "lauantai klo 10-18.30", "sunnuntai klo 10-18.30"],
-    rules: ["Sisäänpääsy loppuu ja kassapalvelut suljetaan 1 tunti 30 minuuttia ennen sulkemisaikaa. Allastiloista on poistuttava 30 minuuttia ennen sulkemisaikaa"],
+    rules: ["Sisäänpääsy loppuu ja kassapalvelut suljetaan 1 tunti 30 minuuttia ennen sulkemisaikaa. Allastiloista on poistuttava 30 minuuttia ennen sulkemisaikaa ja pesuhuoneista on poistuttava 15 minuuttia ennen sulkeutumista. Uinti- ja kuntosaliaika pukeutumisineen kolme tuntia."],
     dates: [...shared, ["2026-12-18", [], "Pe 18.12. uimahallit AaltoAlvari ja Wellamo suljettu, henkilökunnan koulutuspäivä."], ["2027-01-06", [600,1110], epiphany]],
     temporary: "50 metrin allas puolitettuna ti 20.10. - pe 18.12.2026.",
     notes: ["Yleisuintiajat koskevat uimahallia, eivät yksittäisen altaan tai radan saatavuutta."],
   },
   { id: "fi-vaajakosken-uimahalli-wellamo", url: jyvaskyla + "wellamo", identity: "Uimahalli Wellamo", gate: 90,
     regular: ["maanantai klo 10-21", "tiistai klo 6-21", "keskiviikko klo 6-21", "torstai klo 6-21", "perjantai klo 6-21", "lauantai klo 10-18", "sunnuntai klo 10-18"],
-    rules: ["Sisäänpääsy loppuu ja kassa- ja kahviopalvelut suljetaan 1 tunti 30 minuuttia ennen sulkemista, allastiloista on poistuttava 30 minuuttia ennen sulkemisaikaa"],
+    rules: ["Sisäänpääsy loppuu ja kassa- ja kahviopalvelut suljetaan 1 tunti 30 minuuttia ennen sulkemista, allastiloista on poistuttava 30 minuuttia ennen sulkemisaikaa ja pesuhuoneista on poistuttava 15 min ennen sulkeutumista."],
     dates: [...shared, ["2026-12-18", [], "Pe 18.12. uimahallit Wellamo ja AaltoAlvari suljettu, henkilökunnan koulutuspäivä."], ["2027-01-06", [], epiphany]],
     notes: ["Yleisuintiajat koskevat uimahallia, eivät yksittäisen altaan tai radan saatavuutta."],
   },
@@ -55,13 +55,41 @@ export const jyvaskylaKajaaniPools = cities.map(row => ({ id: row.id, url: row.u
   const $ = load(html);
   $("main [hidden], main [aria-hidden=true], main template, main [style*='display:none'], main [style*='display: none']").remove();
   const main = $("main");
-  const parts = main.find("h2,h3,p,li").toArray().map(el => normalize($(el).text()));
-  const matching = signal => parts.some(part => part.includes(normalize(signal)));
+  const blocks = main.find("h2,h3,h4,p,li").toArray()
+    .filter(el => !$(el).find("h2,h3,h4,p,li").length)
+    .map(el => ({ head: /^h[234]$/u.test(el.name), text: normalize($(el).text()) }));
   const title = normalize($("h1").first().text());
-  if (main.length !== 1 || !(title === normalize(row.identity) || parts.includes(normalize(row.identity))) ||
-    ![...row.regular, ...row.rules, ...(row.guards ?? []), ...row.dates.map(([, , proof]) => proof)].every(matching)) {
+  const kajaani = row.id === "fi-vesiliikuntakeskus-kaukavesi";
+  const region = heading => {
+    const matches = blocks.flatMap((part, i) => part.head && part.text.replace(/:$/u, "") === normalize(heading) ? [i] : []);
+    if (matches.length !== 1) throw new Error("Reviewed Finnish city schedule changed: missing or duplicate section");
+    const start = matches[0];
+    const end = blocks.findIndex((part,i) => i > start && part.head);
+    return blocks.slice(start + 1, end === -1 ? undefined : end).map(part => part.text);
+  };
+  const regular = region(kajaani ? "Kaukaveden aukioloajat" : "Aukioloajat");
+  const holiday = region(kajaani ? "Poikkeavat aukioloajat" : "Ajankohtaista");
+  const regularRows = regular.filter(part => /^(?:maanantai|tiistai|keskiviikko|torstai|perjantai|lauantai|sunnuntai)\b/u.test(part));
+  const reviewedRows = row.regular.map(normalize);
+  const dates = new Set(row.dates.map(([, , proof]) => normalize(proof)));
+  const rule = /\b(?:sisäänpääsy lopp|lipunmyynti sul|kassapalvelut sul|kassa- ja kahviopalvelut sul|allastiloista on poistuttava|uinti- ja kuntosaliaika päättyy)/u;
+  const holidaySignal = /(?:suljettu|kiinni|kassa|lipunmyynt|sisäänpääsy|aukiolo|yleisuinti)/u;
+  const anyDate = /(?<!\d)([0-3]?\d)\.([01]?\d)\.(?!\d{1,2}(?:\D|$))/gu;
+  const hasDate = text => [...text.matchAll(anyDate)].some(match => Number(match[1]) >= 1 && Number(match[1]) <= 31 && Number(match[2]) >= 1 && Number(match[2]) <= 12);
+  const knownOldKajaani = new Set(["lauantai 5.12. suljettu (uintikisat)", "sunnuntai 6.12. suljettu"]);
+  const scopedEvent = /(?:vesijump|vesipallon|wibit)/u;
+  const ambiguousHoliday = holiday.some(part => !dates.has(part) && !(kajaani && knownOldKajaani.has(part))
+    && (rule.test(part) || /(?:kassa|lipunmyynti|sisäänpääsy)/u.test(part) || (hasDate(part) && (kajaani || holidaySignal.test(part) || !scopedEvent.test(part)))));
+  // Don't re-stamp old rows when the operator adds competing dates or cutoffs.
+  if (main.length !== 1 || !(title === normalize(row.identity) || (kajaani && title === "aukioloajat")) ||
+    regularRows.length !== reviewedRows.length || regularRows.some((part,i) => part !== reviewedRows[i]) ||
+    !(row.guards ?? []).every(guard => regular.includes(normalize(guard))) ||
+    regular.filter(part => rule.test(part)).length !== row.rules.length ||
+    !row.rules.every(proof => regular.includes(normalize(proof))) ||
+    ![...dates].every(proof => holiday.filter(part => part === proof).length === 1) || ambiguousHoliday) {
     throw new Error("Reviewed Finnish city schedule changed");
   }
+  const matching = signal => blocks.some(part => part.text === normalize(signal));
   const parsed = row.regular.map(line => normalize(line).match(/(\d{1,2}(?:\.\d{2})?)-(\d{1,2}(?:\.\d{2})?)/u).slice(1).map(parseTime));
   const groups = [{ kind: "swim", label: "Yleisuinti", offset: 30 },
     { kind: "entry", label: "Sisäänpääsy", offset: row.gate }];
