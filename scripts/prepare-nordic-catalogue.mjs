@@ -108,7 +108,8 @@ function applyReviewedSections(candidate, seed, checkedAt) {
         changed = true;
       }
     }
-    if (reviewed?.hours?.length && validReview(reviewed.sources?.hours, section.sources?.hours)) {
+    const grundarfjordur = candidate.market === "is" && facility.id === "is-sundlaug-grundarfjardar" && section.id === facility.id;
+    if (!grundarfjordur && reviewed?.hours?.length && validReview(reviewed.sources?.hours, section.sources?.hours)) {
       if (candidate.market === "is" && facility.id === "is-bylta" && section.id === facility.id) {
         // A facilities opening table supplies entry hours, not swimming, holidays or visitor facts.
         if (reviewed.hours.every(group => group.kind === "entry") && section.hours.every(group => group.kind === "entry")) {
@@ -138,6 +139,9 @@ function applyReviewedSections(candidate, seed, checkedAt) {
       const links = new Map((reviewed.visit.links ?? []).map(link => [link.url, link]));
       for (const link of section.visit?.links ?? []) if (!links.has(link.url)) links.set(link.url, link);
       if (reykjafjardarlaug && reviewed.sources.visit.url === arnar && links.has(arnar)) links.delete(mixedDirectory);
+      const grundarfjordurReviewed = grundarfjordur && reviewed.sources.visit.url === "https://www.grundarfjordur.is/is/thjonusta/ithrottir-og-tomstundir/ithrottamidstod"
+        && links.has(reviewed.sources.visit.url);
+      if (grundarfjordurReviewed) links.delete("https://www.grundarfjordur.is/is/frettir-og-tilkynningar/sundlaug-grundarfjardar-lokud-yfir-paskana");
       const reviewedNotes = reviewed.visit.notes ?? [];
       const byltaGymPassReviewed = candidate.market === "is" && facility.id === "is-bylta" && section.id === facility.id
         && reviewed.sources.visit.url === "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/"
@@ -153,6 +157,7 @@ function applyReviewedSections(candidate, seed, checkedAt) {
         && reviewed.sources.visit.url === "https://www.centerhotels.com/is/hotel-thingholt-reykjavik-thingholt-spa"
         && reviewedNotes.some(note => note.startsWith("Stakur aðgangur kostar 4.500 kr. samkvæmt síðu Þingholts spa."));
       const priorNotes = (section.visit?.notes ?? []).filter(note =>
+        !(grundarfjordurReviewed && note === "Winter hours per the official table: Mon–Fri 07:00–08:00 & 15:00–21:00, Sat 13:00–17:00, Sun closed — resolves the earlier ambiguous table layout.") &&
         !(byltaGymPassReviewed && note === "Kort gilda einnig í Bröttuhlíð á Patreksfirði.") &&
         !(replacesNautholsvikPrice && note.startsWith("Public day access: adults 1,500 kr, children ")) &&
         !(midgardurAgeReviewed && (note === "Bóka þarf aðgang að minnsta kosti sólarhring fyrir heimsókn. Sérstakur fjölskyldutími er í boði." ||
@@ -450,7 +455,8 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         if (parsed.hours.length === 0) {
           section.exceptions = parsed.exceptions;
         } else {
-          Object.assign(section, { hours: parsed.hours, exceptions: parsed.exceptions ?? [], sources: {
+          Object.assign(section, { hours: parsed.hours,
+            exceptions: parsed.preserveExistingExceptions ? section.exceptions : parsed.exceptions ?? [], sources: {
             ...section.sources, hours: source, ...(parsed.specialHours && { specialHours: parsed.specialHours }),
           } });
         }

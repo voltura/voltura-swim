@@ -925,11 +925,11 @@ const icelandPages = {
 };
 const icelandNow = new Date("2026-12-08T17:00:00Z");
 
-test("Icelandic wiring registry covers exactly the 62 validated venues", async () => {
+test("Icelandic wiring registry covers exactly the 63 validated venues", async () => {
   const snapshot = await pilot("is");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  assert.equal(icelandPools.length, 62);
-  assert.equal(new Set(icelandPools.map(entry => entry.id)).size, 62);
+  assert.equal(icelandPools.length, 63);
+  assert.equal(new Set(icelandPools.map(entry => entry.id)).size, 63);
   for (const entry of icelandPools) {
     assert.ok(ids.has(entry.id), entry.id);
     assert.equal(typeof entry.url, "string");
@@ -937,10 +937,10 @@ test("Icelandic wiring registry covers exactly the 62 validated venues", async (
     assert.equal(typeof entry.parse, "function");
     assert.equal(typeof entry.slug, "string");
   }
-  // Only the Garðabær pools fetch the extra holiday page.
+  // Gardabær fetches a holiday page; Grundarfjörður cross-checks its English edition.
   assert.deepEqual(
     icelandPools.filter(entry => entry.extraUrl).map(entry => entry.slug).sort(),
-    ["alftaneslaug", "asgardslaug"],
+    ["alftaneslaug", "asgardslaug", "grundarfjordur"],
   );
 });
 

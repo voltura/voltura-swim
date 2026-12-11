@@ -14579,52 +14579,70 @@
             {
               "label": "Sundlaug og heitir pottar",
               "kind": "swim",
-              "validFrom": "2026-10-01",
-              "validTo": "2027-04-30",
               "week": [
                 [
                   {
-                    "start": 480,
+                    "start": 420,
+                    "end": 480
+                  },
+                  {
+                    "start": 900,
                     "end": 1260
                   }
                 ],
                 [
                   {
-                    "start": 480,
+                    "start": 420,
+                    "end": 480
+                  },
+                  {
+                    "start": 900,
                     "end": 1260
                   }
                 ],
                 [
                   {
-                    "start": 480,
+                    "start": 420,
+                    "end": 480
+                  },
+                  {
+                    "start": 900,
                     "end": 1260
                   }
                 ],
                 [
                   {
-                    "start": 480,
+                    "start": 420,
+                    "end": 480
+                  },
+                  {
+                    "start": 900,
                     "end": 1260
                   }
                 ],
                 [
                   {
-                    "start": 480,
+                    "start": 420,
+                    "end": 480
+                  },
+                  {
+                    "start": 900,
                     "end": 1260
                   }
                 ],
-                [
-                  {
-                    "start": 780,
-                    "end": 1020
-                  }
-                ],
+                null,
                 []
               ],
-              "notes": [],
+              "validFrom": "2026-12-08",
+              "validTo": "2027-01-31",
               "source": {
-                "url": "https://www.grundarfjordur.is/is/eng/sports-leisure-activities/grundarfjordur-sports-center",
-                "checkedAt": "2026-12-07T23:26:44.180Z"
-              }
+                "url": "https://www.grundarfjordur.is/is/thjonusta/ithrottir-og-tomstundir/ithrottamidstod",
+                "checkedAt": "2026-12-11T04:05:00.000Z"
+              },
+              "notes": [
+                "Vetrartími á laugardögum er óstaðfestur. Opnunartímar á frídögum geta verið aðrir."
+              ],
+              "facilityOnly": true
             }
           ],
           "holidays": [],
@@ -14674,10 +14692,10 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null,
+              "available": true,
               "source": {
-                "url": "https://www.grundarfjordur.is/is/eng/sports-leisure-activities/grundarfjordur-sports-center",
-                "checkedAt": "2026-12-10T21:30:00.000Z"
+                "url": "https://www.grundarfjordur.is/is/thjonusta/ithrottir-og-tomstundir/ithrottamidstod",
+                "checkedAt": "2026-12-11T04:05:00.000Z"
               }
             },
             "hotTub": {
@@ -14698,16 +14716,16 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://www.grundarfjordur.is/is/eng/sports-leisure-activities/grundarfjordur-sports-center",
-              "checkedAt": "2026-12-07T23:26:44.180Z"
+              "url": "https://www.grundarfjordur.is/is/thjonusta/ithrottir-og-tomstundir/ithrottamidstod",
+              "checkedAt": "2026-12-11T04:05:00.000Z"
             },
             "facts": {
               "url": "https://www.grundarfjordur.is/is/eng/sports-leisure-activities/grundarfjordur-sports-center",
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.grundarfjordur.is/is/eng/sports-leisure-activities/grundarfjordur-sports-center",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.grundarfjordur.is/is/thjonusta/ithrottir-og-tomstundir/ithrottamidstod",
+              "checkedAt": "2026-12-11T04:05:00.000Z"
             },
             "poolMeasurements": {
               "url": "https://www.grundarfjordur.is/is/eng/sports-leisure-activities/grundarfjordur-sports-center",
@@ -14719,7 +14737,7 @@
               "Sundlaugin og heitu pottarnir eru opin allt árið. Athugaðu tilkynningar sundlaugarinnar um opnun á frídögum.",
               "16.67 m pool, wading pool for children and two hot tubs; pool and hot tubs open all year.",
               "Check the pool's Facebook page for holiday hours.",
-              "Winter hours per the official table: Mon–Fri 07:00–08:00 & 15:00–21:00, Sat 13:00–17:00, Sun closed — resolves the earlier ambiguous table layout."
+              "Íslenska og enska síða sveitarfélagsins gefa upp ólíkan opnunartíma á laugardögum á veturna. Staðfestu laugardagstíma hjá sundlauginni."
             ],
             "links": [
               {
@@ -14727,8 +14745,8 @@
                 "url": "https://www.grundarfjordur.is/is/eng/sports-leisure-activities/grundarfjordur-sports-center"
               },
               {
-                "title": "Vetraropnun laugarinnar",
-                "url": "https://www.grundarfjordur.is/is/frettir-og-tilkynningar/sundlaug-grundarfjardar-lokud-yfir-paskana"
+                "title": "Opnunartími og aðstaða hjá Grundarfjarðarbæ",
+                "url": "https://www.grundarfjordur.is/is/thjonusta/ithrottir-og-tomstundir/ithrottamidstod"
               }
             ]
           },
