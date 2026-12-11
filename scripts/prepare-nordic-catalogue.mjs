@@ -502,6 +502,10 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         } else {
           Object.assign(section, { hours: parsed.hours, exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source,
             ...(parsed.hoursSupplement && { hoursSupplement: parsed.hoursSupplement }) } });
+          if (parsed.laneSchedule) {
+            const lanes = parsed.laneSchedule;
+            section.schedules = [...section.schedules.filter(item => item.title !== lanes.title || item.url !== lanes.url), lanes];
+          }
         }
       } else if (finnish) {
         // Wired Finnish pools: resilient fetch (16 s timeout, retries
