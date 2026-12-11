@@ -28,7 +28,7 @@ registerHooks({
 
 const { availability, hoursFor, plannedSwimWindows, publicHoursFor, timetableHoursFor } = await import("../src/availability.ts");
 const { findFacilities, initialFilters } = await import("../src/directory.ts");
-const { translate } = await import("../src/i18n.ts");
+const { languages, translate } = await import("../src/i18n.ts");
 const { statusText, facilityCard, facilityDetail, mapAvailabilitySummary } = await import("../src/views.ts");
 const { statusTimetables } = await import("../src/status-timetable.ts");
 
@@ -70,18 +70,18 @@ function publishedSpaVenue() {
   return f;
 }
 
-function assertPublishedSpa(f) {
-  const [section] = f.sections, status = availability(f, spaTime, true);
+function assertPublishedSpa(f, now = spaTime) {
+  const [section] = f.sections, status = availability(f, now, true);
   assert.deepEqual(status, { kind: "unconfirmed", today: [] });
   const plan = { date: "2026-12-11", minute: 645, duration: 30 };
-  const directory = filters => findFacilities([f], { ...initialFilters(), ...filters }, "name", undefined, spaTime, true);
+  const directory = filters => findFacilities([f], { ...initialFilters(), ...filters }, "name", undefined, now, true);
   const [result] = directory({});
   assert.deepEqual(result.status, status);
   assert.deepEqual(directory({ open: true }), []);
   assert.deepEqual(directory({ plan }), []);
   for (const [locale, label] of [["sv", "Publicerade öppettider: Spa 06:30–22:00 · Se bokning"],
     ["en", "Published hours: Spa 06:30–22:00 · Check booking"]]) {
-    const ctx = viewContext(locale, spaTime);
+    const ctx = viewContext(locale, now);
     assert.deepEqual(mapAvailabilitySummary(result, section, ctx), { kind:"unconfirmed",label,hours:"" });
     for (const compact of [false, true]) {
       const card = facilityCard(result, ctx, new Map(), new Set(),
@@ -100,16 +100,16 @@ test("fresh general spa hours are visible in Swedish and English without announc
   assertPublishedSpa(publishedSpaVenue());
 });
 
-function assertBasinScope(venue) {
-  const ctx = viewContext("sv",spaTime);
-  const summary = (f,s) => mapAvailabilitySummary(findFacilities([f],initialFilters(),"name",undefined,spaTime,true)[0],s,ctx);
+function assertBasinScope(venue, now = spaTime) {
+  const ctx = viewContext("sv",now);
+  const summary = (f,s) => mapAvailabilitySummary(findFacilities([f],initialFilters(),"name",undefined,now,true)[0],s,ctx);
   const original = structuredClone(venue), [section] = original.sections;
   const [basin] = section.pools;
   section.hours[0].poolName = basin.name;
   section.hours[0].label = "Familjesim";
   const label = summary(original,section).label;
   assert.ok(label.includes(`Familjesim / ${basin.name} 06:30–22:00`));
-  assert.match(label,/Inpassering obekräftad/u);
+  assert.match(label,/Information om inpassering saknas/u);
   assert.doesNotMatch(label,/Se bokning/u);
   for (const [name,mutate] of [
     ["restricted basin",s=>{s.pools[0].restricted=true;}],
@@ -122,7 +122,7 @@ function assertBasinScope(venue) {
   ]){
     const f=structuredClone(original), [s]=f.sections;
     mutate(s);
-    assert.deepEqual(summary(f,s),{kind:"unconfirmed",label:"Öppettider obekräftade",hours:""},name);
+    assert.deepEqual(summary(f,s),{kind:"unconfirmed",label:"Se programdetaljer",hours:""},name);
   }
 }
 
@@ -135,15 +135,18 @@ test("captured Swedish live release: Vana Saltsjöqvarn remains Planner-ineligib
     const live = JSON.parse(await readFile(process.env.SWIM_SPA_LIVE_FIXTURE, "utf8"));
     assert.equal(live.facilities.length,806);
     const vana = live.facilities.find(f=>f.id==="vana-spa-saltsjoqvarn");
-    assertPublishedSpa(vana);
-    assertBasinScope(vana);
+    const [area] = vana.sections;
+    const verifiedAt = Math.max(Date.parse(area.sources.hours.checkedAt), ...area.hours.map(group => Date.parse(group.source.checkedAt)));
+    const now = new Date(verifiedAt + 7 * 60_000);
+    assertPublishedSpa(vana, now);
+    assertBasinScope(vana, now);
     for (const note of ["Endast hotellgäster", "Kan ej bokas av allmänheten", "Stängt för allmänheten",
       "Guests staying at the hotel only", "Endast för kvinnor"]) {
       const f=structuredClone(vana), [s]=f.sections;
       s.hours[0].notes=[note];
-      const ctx=viewContext("sv",spaTime);
-      const [result]=findFacilities([f],initialFilters(),"name",undefined,spaTime,true);
-      assert.deepEqual(mapAvailabilitySummary(result,s,ctx),{kind:"unconfirmed",label:"Öppettider obekräftade",hours:""},note);
+      const ctx=viewContext("sv",now);
+      const [result]=findFacilities([f],initialFilters(),"name",undefined,now,true);
+      assert.deepEqual(mapAvailabilitySummary(result,s,ctx),{kind:"unconfirmed",label:"Se programdetaljer",hours:""},note);
       const card=facilityCard(result,ctx,new Map(),new Set(),
         {compact:false,expanded:false,favorite:false,reorderable:false,index:0,failedThumbnails:new Map()});
       assert.doesNotMatch(card,/Se bokning|06:30–22:00/u,note);
@@ -318,7 +321,7 @@ test("in-window unknown gate keeps multiple named dates and windows distinct, no
   const [result]=directory({});
   assert.notEqual(result.status.kind,"open");
   const marker=mapAvailabilitySummary(result,s,viewContext("da",fixNow));
-  assert.match(marker.label,/Offentliggjorte åbningstider: 25 m 07:00–11:00, 12:00–14:00 · Adgang ikke bekræftet/u);
+  assert.match(marker.label,/Offentliggjorte åbningstider: 25 m 07:00–11:00, 12:00–14:00 · Ingen oplysninger om adgang/u);
   assert.match(marker.label,/Children's pool 10:00–13:00/u);
   assert.doesNotMatch(marker.label,/Gym|Rehab/u);
   assert.equal(marker.hours,"");
@@ -371,14 +374,14 @@ test("case 1 (round 2): an unverified arrival gate renders different wording fro
   assert.equal(status.entryUnknown, true);
   // The label itself, in both languages — the swim time is known, entry
   // at that time is not, so the wording must not promise entry.
-  assert.equal(statusText(status, viewContext("en", fixNow)), "Swimming from 10:00 — entry unconfirmed");
-  assert.equal(statusText(status, viewContext("sv", fixNow)), "Bad från kl. 10:00 — inpassering obekräftad");
+  assert.equal(statusText(status, viewContext("en", fixNow)), "Swimming from 10:00 — entry information not available");
+  assert.equal(statusText(status, viewContext("sv", fixNow)), "Bad från kl. 10:00 — information om inpassering saknas");
   // The rendered card badge carries that wording, not the ordinary
   // opening countdown ("Opens in …") that would promise entry.
   const [result] = findFacilities([venue], initialFilters(), "name", undefined, fixNow, true);
   const card = facilityCard(result, viewContext("en", fixNow), new Map(), new Set(),
     { compact: true, expanded: false, favorite: false, reorderable: false, index: 0, failedThumbnails: new Map() });
-  assert.ok(card.includes("Published hours: Pool 10:00–18:00 · Entry unconfirmed"));
+  assert.ok(card.includes("Published hours: Pool 10:00–18:00 · Entry information not available"));
   assert.ok(!card.includes("Opens in"));
   assert.ok(!card.includes("Opens at 10:00"));
   // Control: the same venue with a verified gate renders the ordinary opening.
@@ -723,4 +726,65 @@ test("case 4b: an unconfirmed today must not mask a confirmed future dated openi
     exceptions: [{ from: fixDate, to: fixDate, kind: "swim", label: "Pool", unconfirmed: true }],
   });
   assert.equal(availability(spanningVenue, fixNow, true).kind, "unconfirmed");
+});
+
+test("availability wording separates no applicable data, known limited programmes, and saved data in all languages", () => {
+  const unknown = publishedSpaVenue();
+  unknown.sections[0].hours = [];
+  const outOfDate = publishedSpaVenue();
+  outOfDate.sections[0].hours[0].validTo = "2026-12-10";
+  const unresolvedDate = publishedSpaVenue();
+  unresolvedDate.sections[0].exceptions = [{ kind: "swim", from: "2026-12-11", to: "2026-12-11", unconfirmed: true }];
+  const limited = publishedSpaVenue();
+  limited.sections[0].hours[0].notes = ["Hotel guests only"];
+  const saved = structuredClone(limited);
+  const old = "2026-12-11T05:10:00.000Z";
+  saved.sections[0].hours[0].source.checkedAt = old;
+  saved.sections[0].sources.hours.checkedAt = old;
+  for (const locale of Object.keys(languages)) {
+    const ctx = viewContext(locale, spaTime);
+    const summary = venue => {
+      const [result] = findFacilities([venue], initialFilters(), "name", undefined, spaTime, true);
+      return mapAvailabilitySummary(result, venue.sections[0], ctx);
+    };
+    for (const f of [unknown, outOfDate, unresolvedDate]) {
+      assert.deepEqual(summary(f), { kind: "unconfirmed", label: ctx.t("unconfirmed"), hours: "" }, locale);
+    }
+    const l = summary(limited), a = summary(saved);
+    assert.deepEqual(l, { kind: "unconfirmed", label: ctx.t("timetableDetails"), hours: "" }, locale);
+    assert.ok(a.label.includes(ctx.t("timetableDetails")), locale);
+    assert.ok(a.label.includes(ctx.t("hoursMayChange")), locale);
+    assert.doesNotMatch(a.label, /06:30|22:00/u, locale);
+    assert.notEqual(ctx.t("unconfirmed"), ctx.t("timetableEntryUnknown"), locale);
+    assert.notEqual(ctx.t("timetableDetails"), ctx.t("timetableEntryUnknown"), locale);
+    assert.notEqual(ctx.t("timetableNoMatch"), ctx.t("unconfirmed"), locale);
+    assert.doesNotMatch(ctx.t("unconfirmed"), /unconfirmed|obekräftad/iu, locale);
+    if (locale !== "en") for (const key of ["unconfirmed","timetableEntryUnknown","timetableDetails","timetableNoMatch"]) {
+      assert.notEqual(ctx.t(key), translate("en", key), locale + ":" + key);
+    }
+  }
+  const en = viewContext("en", spaTime);
+  const mixed = structuredClone(limited);
+  mixed.sections[0].hours.push({ ...saved.sections[0].hours[0], label: "Rehab", notes: ["Rehab only"] });
+  const [mixedResult] = findFacilities([mixed], initialFilters(), "name", undefined, spaTime, true);
+  assert.equal(mapAvailabilitySummary(mixedResult, mixed.sections[0], en).label, "See programme details");
+  const filteredFixture = publishedSpaVenue();
+  filteredFixture.sections[0].pools = [{ name: "Lap pool", kind: "lap", length: 25, temperature: [28, 28] }];
+  for (const filter of [{ length: 25 }, { temperature: 28 }]) {
+    const [filtered] = findFacilities([filteredFixture], { ...initialFilters(), ...filter }, "name", undefined, spaTime, true);
+    assert.ok(filtered);
+    assert.deepEqual(mapAvailabilitySummary(filtered, filteredFixture.sections[0], en), {
+      kind: "unconfirmed", label: "No matching hours available", hours: "",
+    });
+  }
+  assert.equal(en.t("unconfirmed"), "No current hours available");
+  assert.equal(en.t("timetableEntryUnknown"), "Entry information not available");
+  const plan = { date: "2026-12-11", minute: 645, duration: 30 };
+  const without = facilityDetail(unknown, [unknown], "hours", en, undefined, false, plan, undefined, "/");
+  const withProgramme = facilityDetail(limited, [limited], "hours", en, undefined, false, plan, undefined, "/");
+  assert.match(without, /planned-summary[\s\S]*No current hours available/u);
+  assert.match(withProgramme, /planned-summary[\s\S]*See programme details/u);
+  assert.match(withProgramme, /Hotel guests only/u);
+  const scopedPlan = facilityDetail(limited, [limited], "hours", en, undefined, false, { ...plan, length: 50 }, undefined, "/");
+  assert.match(scopedPlan, /planned-summary[\s\S]*No matching hours available/u);
 });

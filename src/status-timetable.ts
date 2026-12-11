@@ -11,9 +11,8 @@ export type StatusTimetable = {
 
 // Today's published programme is display evidence, not an arrival or booking
 // window. Keep this out of availability, sorting, filters and swim planning.
-export function statusTimetables(facility: Facility, sections: Section[], now: Date, online: boolean): StatusTimetable[] {
+function programmeEvidence(facility: Facility, sections: Section[], now: Date, online: boolean, date: string) {
   if (facility.upcoming) return [];
-  const { date } = localClock(now);
   return sections.flatMap(section => {
     if (section.memberSwimming || section.closure && noticeApplies(section.closure, date)) return [];
     const active = section.hours.filter(group => group.kind === "swim" && hoursInPeriod(group, date));
@@ -28,6 +27,28 @@ export function statusTimetables(facility: Facility, sections: Section[], now: D
         ...(section.outdoorStatusRequired && !section.statusRequired ? [section.sources.directory] : [])];
       const dated = sources.map(source => Date.parse(source?.checkedAt ?? ""));
       if (dated.some(stamp => !Number.isFinite(stamp) || stamp > now.getTime())) return [];
+      const windows = hoursFor(section, group, date) ?? [];
+      if (!windows.length) return [];
+      return [{ section, group, windows, checkedAt: new Date(Math.min(...dated)).toISOString(),
+        stale: !online || sources.some(source => !fresh(source, now)) }];
+    });
+  });
+}
+
+// Limited programmes remain readable in their detailed views, never in the
+// walk-in or booking summary. This answers only whether today's data exists.
+export function detailedTimetable(facility: Facility, sections: Section[], now: Date, online: boolean,
+  date = localClock(now).date) {
+  const programmes = programmeEvidence(facility, sections, now, online, date);
+  const current = programmes.filter(programme => !programme.stale);
+  const evidence = current.length ? current : programmes;
+  return evidence.sort((a, b) => a.checkedAt.localeCompare(b.checkedAt))[0];
+}
+
+export function statusTimetables(facility: Facility, sections: Section[], now: Date, online: boolean,
+  date = localClock(now).date): StatusTimetable[] {
+  return programmeEvidence(facility, sections, now, online, date)
+    .flatMap(({ section, group, windows: published, checkedAt, stale }) => {
       // Do not turn a school, rehabilitation, club, or members' programme into
       // generic public swim. Structured restrictions and source wording both
       // matter: unreviewed qualifications stay in the detailed weekly view.
@@ -38,13 +59,12 @@ export function statusTimetables(facility: Facility, sections: Section[], now: D
         && (!group.poolLength || swimmingLength(pool) === group.poolLength)
         && (!group.poolKind || pool.kind === group.poolKind)) : [];
       if (basinScoped && (group.facilityOnly || basins.length !== 1 || basins[0].restricted || (basins[0].quantity ?? 1) !== 1)) return [];
-      const windows = (hoursFor(section, group, date) ?? []).filter(interval => !interval.restricted
+      const windows = published.filter(interval => !interval.restricted
         && !interval.ticketSalesClosed && !interval.publicBookable && !interval.note);
       if (!windows.length) return [];
       const scope = [...new Set([facility.sections.length > 1 ? section.name : "", group.label, basins[0]?.name].filter(Boolean))].join(" / ");
       // Basin-scoped programmes are not offers of generic spa admission.
       return [{ scope, windows, access: section.reservationOnly && !basinScoped ? "booking" as const : "unconfirmed" as const,
-        checkedAt: new Date(Math.min(...dated)).toISOString(), stale: !online || sources.some(source => !fresh(source, now)) }];
+        checkedAt, stale }];
     });
-  });
 }
