@@ -46,9 +46,8 @@ test("reviewed Furesø actual sources + immutable DK replay, no admission claim 
         return new Response(mutations.get(url)??sourceHtml.get(url),{headers:{"content-type":"text/html; charset=utf-8"}});
       },download:async()=>{throw Error("source outside Furesø replay");},
     });
-    // Wiring is held for an independent integration. Simulate it only within this test.
-    danishPools.push(...furesoePools);
-    try {
+    for(const pool of furesoePools)assert.deepEqual(danishPools.filter(row=>row.id===pool.id),[pool]);
+    {
       const first=await replay(snapshot,now);
       for(const p of furesoePools) {
         const before=get(snapshot,p),after=get(first,p);
@@ -85,5 +84,5 @@ test("reviewed Furesø actual sources + immutable DK replay, no admission claim 
         assert.equal(get(draft,sibling).sources.hours.checkedAt,later.toISOString());
         assert.throws(()=>p.parse(a,{url:p.url,checkedAt:"2027-01-10T23:00:00Z"},p.id),/review window/);
       }
-    } finally { danishPools.splice(-furesoePools.length); }
+    }
   });
