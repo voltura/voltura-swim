@@ -20,6 +20,13 @@ const proof={
   hc:["Åbningstider - Hedensted Centret",src.hc,"89783ac39b462f86d7f4e948799b0da33780db51c25d7c69173f74c232d0d811"],
   hp:["image/png","a449ab11c2c72192d13ad8ed01ecbc9521ea2e94f73f3764c59eebd3100a9b8b"],
 };
+// Second reviewed Hedensted HTML edition (2026-12-11). Both pages still
+// agree on public swim and the water-out rule; the exact corrected poster
+// is mounted and verified separately. Keep the prior edition for caches.
+const hedenstedEdition={
+  hh:"0272d5d7ca661b05e48cc17505ab6c44e29ae86f182ef36080561d5280cfdb55",
+  hc:"9f698370af7120493adf747e27cd272f5748b4fc8b3fc6af6d1074a2e7e96771",
+};
 const directory="https://svomning.dk/haller/";
 const a={id:"dk-alhede-hallernes-svoemmehal",name:"Alhede-Hallernes Svømmehal",municipality:"Viborg",code:"791",
   website:alhede+"svoemmehal/",address:"Trehusevej 7, 7470 Karup J",location:[56.3457651,9.2556059],federation:217,keys:["ah","ac","ap"],
@@ -66,7 +73,7 @@ async function verify(key,fetchImpl) {
   }
   const html=await fetchExact(key,"text/html",fetchImpl);
   const x=bornholmEdition(html);
-  if(x.title!==p[0]||x.canonical!==p[1]||x.digest!==p[2]||x.malformed) fail("official visible edition or notice changed: "+key);
+  if(x.title!==p[0]||x.canonical!==p[1]||(x.digest!==p[2]&&x.digest!==hedenstedEdition[key])||x.malformed) fail("official visible edition or notice changed: "+key);
   const $=load(html);
   if(key==="ah"&&!$("a[href]").toArray().some(n=>$(n).text().trim()==="Se julens åbningstider"&&
       $(n).attr("href")?.replace(/^http:/u,"https:")===src.ap))fail("Alhede poster not linked");
