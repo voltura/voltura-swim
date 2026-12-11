@@ -117,7 +117,17 @@ export function statusText(status: DirectoryResult["status"], ctx: ViewContext,
     return detailed.stale ? `${label} · ${checkedDate(detailed.checkedAt, ctx)}` : label;
   }
   if (status.kind === "booking") {
+    const today = localClock(now).date;
+    const future = status.date && status.date !== today ? status.date : undefined;
+    const selected = status.start !== undefined && status.end !== undefined
+      ? [{ start: status.start, end: status.end }] : [];
+    const windows = status.bookingSlots ?? status.bookingWindows ?? selected;
+    const hours = windows.map(({ start, end }) => `${time(start)}–${time(end)}`).join(", ");
+    const day = future ? formattedDate(future, locale, { weekday: "short", day: "numeric", month: "short" }) : "";
+    const timetable = [day, hours].filter(Boolean).join(" ");
+    if (card) return timetable || t("unconfirmed");
     const label = t("bookingRequired");
+    if (status.bookingSlots) return `${timetable} · ${label}`;
     if (status.date && status.date !== localClock(now).date && status.start !== undefined && status.end !== undefined) {
       return `${label} · ${formattedDate(status.date, locale, { weekday: "short", day: "numeric", month: "short" })} ${time(status.start)}–${time(status.end)}`;
     }
@@ -276,7 +286,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     ? `<img ${index < 3 ? "src" : "data-src"}="${href(thumbnailUrl)}" alt="" decoding="async" referrerpolicy="no-referrer" data-thumbnail="${href(thumbnailKey)}">`
     : "";
   const cutoff = entry.end;
-  const remainingHours = needsTimetable(entry) ? []
+  const remainingHours = needsTimetable(entry) || entry.kind === "booking" ? []
     : cardStatus?.summarized && cutoff !== undefined ? entry.today.filter(interval => interval.start >= cutoff) : entry.today;
   return `<article class="card" data-facility="${e(facility.id)}">
     <div class="card-overview">
@@ -672,7 +682,8 @@ export function facilityDetail(facility: Facility, catalog: Facility[], requeste
   const summaryTimetable = timetableOptions(facility, area ? [area] : facility.sections, status, ctx);
   const summaryStatus = statusBadge(status, ctx, { upcoming: facility.upcoming, ...summaryTimetable }).markup;
   // Only a single section necessarily has the same scope as the venue summary.
-  const comparableSummary = facility.sections.length === 1 && needsTimetable(status) && summaryTimetable.timetables?.length
+  const comparableSummary = facility.sections.length === 1 && (status.kind === "booking" ||
+    needsTimetable(status) && summaryTimetable.timetables?.length)
     ? summaryStatus : undefined;
   return `<div class="detail">
     <div class="detail-tools"><a href="${e(back)}" data-nav="home" class="back">${icon("back", 18)}${e(t("back"))}</a>

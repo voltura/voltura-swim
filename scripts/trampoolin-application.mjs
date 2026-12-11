@@ -26,7 +26,7 @@ const isWindow=i=>i?.restricted===true&&i.publicBookable===true&&Number.isIntege
 function owned(s,v) {
   const src=s?.sources.hours;
   if(src?.url!==v.url||!isStamp(src.checkedAt)||!s.hours.every(h=>h.kind==="swim"&&h.label===sessionLabel&&
-    h.facilityOnly===true&&!h.poolLength&&!h.poolName&&!h.poolKind&&same(h.source,src)&&h.notes.length===0&&
+    h.facilityOnly===true&&h.bookingSlots===true&&!h.poolLength&&!h.poolName&&!h.poolKind&&same(h.source,src)&&h.notes.length===0&&
     isDate(h.validFrom)&&h.validFrom===h.validTo&&h.week.length===7&&
     h.week.every((slots,i)=>i===mondayIndex(h.validFrom)?Array.isArray(slots)&&slots.length>0&&slots.every(isWindow):slots===null)))return;
   return {hours:s.hours,source:src};
@@ -51,7 +51,7 @@ function fromProvider(value,v,stamp,today) {
     // gap stays unknown and cannot collapse separate booking times.
     const week=Array(7).fill(null);
     week[mondayIndex(date)]=[...windows.values()].sort((a,b)=>a.start-b.start||a.end-b.end);
-    return {kind:"swim",label:sessionLabel,facilityOnly:true,validFrom:date,validTo:date,week,notes:[],source};
+    return {kind:"swim",label:sessionLabel,facilityOnly:true,bookingSlots:true,validFrom:date,validTo:date,week,notes:[],source};
   });
   return {hours,source};
 }

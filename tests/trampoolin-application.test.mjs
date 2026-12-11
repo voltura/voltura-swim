@@ -69,8 +69,8 @@ test("actual booking availability crosses exact gaps without walk-in or duplicat
   const program=section.hours[0], intervals=hoursFor(section,program,"2026-12-13");
   assert.deepEqual(intervals,[{start:540,end:600,restricted:true,publicBookable:true},{start:660,end:720,restricted:true,publicBookable:true}]);
   assert.equal(hoursFor(section,program,"2026-12-14"),null);
-  assert.deepEqual(available("2026-12-13",610),{kind:"booking",start:660,end:720,date:"2026-12-13",today:[{start:540,end:600},{start:660,end:720}]});
-  assert.deepEqual(available("2026-12-14",610),{kind:"booking",start:735,end:795,date:"2026-12-16",today:[]});
+  assert.deepEqual(available("2026-12-13",610),{kind:"booking",start:660,end:720,date:"2026-12-13",today:[{start:540,end:600},{start:660,end:720}],bookingSlots:[{start:540,end:600},{start:660,end:720}]});
+  assert.deepEqual(available("2026-12-14",610),{kind:"booking",start:735,end:795,date:"2026-12-16",today:[],bookingSlots:[{start:735,end:795}]});
   assert.deepEqual(plan(target,section,now,"2026-12-13",550),[]);
   assert.equal(available("2026-12-25",610).kind,"unconfirmed");
   const ctx={t:(key,values)=>translate("sv",key,values),locale:"sv",now,online:true,units:"metric"};
@@ -80,7 +80,9 @@ test("actual booking availability crosses exact gaps without walk-in or duplicat
   const [result]=findFacilities([target],initialFilters(),"name",undefined,now,true);
   assert.equal(result.status.kind,"booking");
   const card=facilityCard(result,ctx,new Map(),new Set(),{compact:true,expanded:false,favorite:false,reorderable:false,index:0,failedThumbnails:new Map()});
-  assert.match(card,/Bokning krävs.+09:00–10:00/u);
+  assert.match(card,/09:00–10:00, 11:00–12:00/u);
+  assert.doesNotMatch(card,/Bokning krävs/u);
+  assert.match(detail,/09:00–10:00, 11:00–12:00 · Bokning krävs/u);
   assert.doesNotMatch(card,/Öppet nu/u);
 });
 
@@ -112,4 +114,36 @@ test("valid half-hour replacement, malformed/failed exact last-good, authoritati
   const expect=structuredClone(section);
   applyTrampoolinSessions(independent,previous,changed,laterStamp);
   assert.deepEqual(section,expect);
+});
+
+test("adjacent live slots render separately on both cards today and on the next bookable date",()=>{
+  for (const [runNow, future] of [["2026-12-11T12:05:00Z", true], ["2026-12-15T13:15:00Z", false]]) {
+    const now=new Date(runNow), data=base(), day="2026-12-15";
+    applyTrampoolinSessions(data,[],new Map([entry(120,[slot(556,day,900),slot(555,day,840),slot(557,day,900)])]),now.toISOString());
+    const target=f(data);
+    const [result]=findFacilities([target],initialFilters(),"name",undefined,now,true);
+    assert.equal(result.status.kind,"booking");
+    assert.equal(result.status.end,900);
+    assert.deepEqual(result.status.bookingSlots,[{start:840,end:900},{start:900,end:960}]);
+    const ctx={t:(key,values)=>translate("en",key,values),locale:"en",now,online:true,units:"metric"};
+    for (const compact of [false,true]) {
+      const card=facilityCard(result,ctx,new Map(),new Set(),{compact,expanded:false,favorite:false,reorderable:false,index:0,failedThumbnails:new Map()});
+      assert.equal((card.match(/14:00–15:00, 15:00–16:00/gu)??[]).length,1);
+      assert.equal(card.includes("Tue, Dec 15"),future);
+      assert.doesNotMatch(card,/Booking required|14:00–16:00|Open now/u);
+    }
+    const detail=facilityDetail(target,data,"hours",ctx,undefined,false,undefined,undefined,"/");
+    assert.equal((detail.match(/14:00–15:00, 15:00–16:00 · Booking required/gu)??[]).length,1);
+  }
+});
+
+test("an ordinary verified booking on the same day is not hidden by discrete slots",()=>{
+  const data=base(), now=new Date("2026-12-15T12:15:00Z"), date="2026-12-15";
+  applyTrampoolinSessions(data,[],new Map([entry(120,[slot(555,date,840),slot(556,date,900)])]),now.toISOString());
+  const section=s(data), [timed]=section.hours;
+  section.hours.push({...timed, bookingSlots:undefined,label:"Independent public booking",
+    week:[null,[{start:1020,end:1080,restricted:true,publicBookable:true}],null,null,null,null,null]});
+  const target=f(data);
+  const [result]=findFacilities([target],initialFilters(),"name",undefined,now,true);
+  assert.deepEqual(result.status.bookingSlots,[{start:840,end:900},{start:900,end:960},{start:1020,end:1080}]);
 });
