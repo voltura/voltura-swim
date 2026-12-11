@@ -121,14 +121,41 @@ function applyReviewedSections(candidate, seed, checkedAt) {
       const replacesNautholsvikPrice = candidate.market === "is" && section.id === "is-nautholsvik" &&
         reviewed.sources.visit.url === "https://reykjavik.is/en/geothermal-beach/fees" &&
         reviewedNotes.some(note => note.startsWith("Adult single admission to the managed bathing facilities is 2,100 ISK"));
-      const priorNotes = (section.visit?.notes ?? []).filter(note => !replacesNautholsvikPrice ||
-        !note.startsWith("Public day access: adults 1,500 kr, children "));
+      // Only retire exact previously published Center Hotels claims once newer scoped evidence replaces them.
+      const midgardurAgeReviewed = candidate.market === "is" && facility.id === "is-midgardur-spa" && section.id === facility.id
+        && reviewed.sources.visit.url === "https://www.centerhotels.com/is/hotel-midgardur-reykjavik-midgardur-spa"
+        && reviewedNotes.some(note => note.startsWith("Enska síða hótelsins lýsir sérstökum fjölskyldutímum"));
+      const thingholtPriceReviewed = candidate.market === "is" && facility.id === "is-thingholt-spa" && section.id === facility.id
+        && reviewed.sources.visit.url === "https://www.centerhotels.com/is/hotel-thingholt-reykjavik-thingholt-spa"
+        && reviewedNotes.some(note => note.startsWith("Stakur aðgangur kostar 4.500 kr. samkvæmt síðu Þingholts spa."));
+      const priorNotes = (section.visit?.notes ?? []).filter(note =>
+        !(replacesNautholsvikPrice && note.startsWith("Public day access: adults 1,500 kr, children ")) &&
+        !(midgardurAgeReviewed && (note === "Bóka þarf aðgang að minnsta kosti sólarhring fyrir heimsókn. Sérstakur fjölskyldutími er í boði." ||
+          note === "Family hours 06:00–11:00 ages 6–12 with an adult, from 11:30 ages 14+ with an adult — the overview page says 'adults', flagging an inconsistency.")) &&
+        !(thingholtPriceReviewed &&
+          note === "Day visitors yes, 4,500 kr (groups of 6+ 4,700 kr incl. sparkling/beer). Age 18+; 12+ 08:00–11:00 with an adult."));
       section.visit = {
         notes: [...new Set([...priorNotes, ...reviewedNotes])],
         links: [...links.values()],
       };
       section.sources = { ...section.sources, visit: reviewed.sources.visit };
       changed = true;
+    }
+    // The operator's advance-booking requirement applies only to Grandi Spa, not all Center Hotels.
+    // Carry it into the active catalogue without replacing timetables, notices or newer booking evidence.
+    const grandiPolicy = "https://www.centerhotels.com/is/hotel-grandi-reykjavik/grandi-spa";
+    const grandiBooking = "https://www.sinna.is/en/grandispa";
+    if (candidate.market === "is" && facility.id === "is-grandi-spa" && section.id === facility.id
+      && facility.operator === "Center Hotels"
+      && reviewed?.reservationOnly === true && reviewed.sources?.booking?.url === grandiPolicy
+      && validReview(reviewed.sources.booking, section.sources?.booking)) {
+      const link = reviewed.booking?.find(item => item.url === grandiBooking);
+      if (link) {
+        section.reservationOnly = true;
+        section.booking = [link, ...(section.booking ?? []).filter(item => item.url !== link.url)];
+        section.sources = { ...section.sources, booking: reviewed.sources.booking };
+        changed = true;
+      }
     }
     if (applyPorvooLegacyPoolCorrection(candidate.market, facility, section, reviewed, checkedAt)) changed = true;
     for (const [key, amenity] of Object.entries(reviewed?.amenities ?? {})) {

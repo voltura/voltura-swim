@@ -3486,7 +3486,12 @@
             }
           },
           "schedules": [],
-          "booking": [],
+          "booking": [
+            {
+              "title": "Bóka stakan aðgang að Granda spa",
+              "url": "https://www.sinna.is/en/grandispa"
+            }
+          ],
           "sources": {
             "hours": {
               "url": "https://www.centerhotels.com/is/spa",
@@ -3497,8 +3502,12 @@
               "checkedAt": "2026-12-08T00:00:00.000Z"
             },
             "visit": {
-              "url": "https://www.centerhotels.com/en/hotel-grandi-reykjavik/grandi-spa",
-              "checkedAt": "2026-12-08T00:00:00.000Z"
+              "url": "https://www.centerhotels.com/is/hotel-grandi-reykjavik/grandi-spa",
+              "checkedAt": "2026-12-11T02:10:00.000Z"
+            },
+            "booking": {
+              "url": "https://www.centerhotels.com/is/hotel-grandi-reykjavik/grandi-spa",
+              "checkedAt": "2026-12-11T02:10:00.000Z"
             }
           },
           "visit": {
@@ -3507,12 +3516,21 @@
               "Spa facilities available.",
               "No lap pool; 2 hot tubs 38 °C and 40 °C, steam, sauna.",
               "Day visitors yes, 5,900 kr; must book at least 24 h ahead. Under-12s not permitted; 12+ with an adult. Reduced rate for Center Hotels guests.",
-              "Gym (cardio + weights) included in spa admission."
+              "Gym (cardio + weights) included in spa admission.",
+              "Opnunartími heilsulindarinnar er 07:00–22:00. Bóka þarf aðgang með minnst 24 klst. fyrirvara; staðfestu lausan tíma við bókun."
             ],
             "links": [
               {
                 "title": "Aðgangur",
                 "url": "https://www.centerhotels.com/is/spa"
+              },
+              {
+                "title": "Bóka stakan aðgang að Granda spa",
+                "url": "https://www.sinna.is/en/grandispa"
+              },
+              {
+                "title": "360° sýndarferð um Granda spa",
+                "url": "https://my.matterport.com/show/?m=9QFA8H7gcND"
               }
             ]
           },
@@ -3524,7 +3542,8 @@
               "caption": "Bubbelbad",
               "cover": true
             }
-          ]
+          ],
+          "reservationOnly": true
         }
       ]
     },
@@ -8062,22 +8081,30 @@
               "checkedAt": "2026-12-08T00:00:00.000Z"
             },
             "visit": {
-              "url": "https://www.centerhotels.com/en/hotel-midgardur-reykjavik-midgardur-spa",
-              "checkedAt": "2026-12-08T00:00:00.000Z"
+              "url": "https://www.centerhotels.com/is/hotel-midgardur-reykjavik-midgardur-spa",
+              "checkedAt": "2026-12-11T02:10:00.000Z"
             }
           },
           "visit": {
             "notes": [
-              "Bóka þarf aðgang að minnsta kosti sólarhring fyrir heimsókn. Sérstakur fjölskyldutími er í boði.",
+              "Bóka þarf aðgang að minnsta kosti sólarhring fyrir heimsókn.",
               "Spa facilities available.",
               "No lap pool; indoor and outdoor (open-air) hot tubs, cold shower.",
               "Day visitors yes, 4,700 kr (groups of 5+ 4,000 kr); book at least 24 h ahead.",
-              "Family hours 06:00–11:00 ages 6–12 with an adult, from 11:30 ages 14+ with an adult — the overview page says 'adults', flagging an inconsistency."
+              "Enska síða hótelsins lýsir sérstökum fjölskyldutímum en íslenska síða hótelsins og bókunarsíðan segja að heilsulindin sé ætluð fullorðnum. Staðfestu aldursskilyrði og lausan tíma við bókun."
             ],
             "links": [
               {
                 "title": "Aðgangur",
                 "url": "https://www.centerhotels.com/en/hotel-midgardur-reykjavik-midgardur-spa"
+              },
+              {
+                "title": "Bókunarsíða Miðgarðs spa",
+                "url": "https://www.sinna.is/en/midgardurspa"
+              },
+              {
+                "title": "360° sýndarferð um Miðgarð spa",
+                "url": "https://my.matterport.com/show/?m=sqcv2Za27xw"
               }
             ]
           },
@@ -24763,7 +24790,7 @@
             },
             "visit": {
               "url": "https://www.centerhotels.com/is/hotel-thingholt-reykjavik-thingholt-spa",
-              "checkedAt": "2026-12-08T00:00:00.000Z"
+              "checkedAt": "2026-12-11T02:10:00.000Z"
             }
           },
           "visit": {
@@ -24771,12 +24798,17 @@
               "Hægt er að bóka stakan aðgang. Lágmarksaldur er 18 ár, nema kl. 08–11 þegar börn frá 12 ára aldri mega koma með fullorðnum.",
               "Spa facilities available.",
               "No lap pool; large hot tub, steam.",
-              "Day visitors yes, 4,500 kr (groups of 6+ 4,700 kr incl. sparkling/beer). Age 18+; 12+ 08:00–11:00 with an adult."
+              "Stakur aðgangur kostar 4.500 kr. samkvæmt síðu Þingholts spa. Fáðu staðfest verð fyrir hópa með fyrirspurn.",
+              "Yfirlit Center Hotels gefur upp opnunartíma heilsulindarinnar 07:00–22:00. Sendu fyrirspurn til að staðfesta lausan tíma."
             ],
             "links": [
               {
                 "title": "Aðgangur",
                 "url": "https://www.centerhotels.com/is/hotel-thingholt-reykjavik-thingholt-spa"
+              },
+              {
+                "title": "Fyrirspurn um aðgang að Þingholti spa",
+                "url": "https://www.centerhotels.com/is/hafdu-samband#thingholt-spa"
               }
             ]
           },
