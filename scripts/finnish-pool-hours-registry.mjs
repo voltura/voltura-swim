@@ -87,7 +87,6 @@ import {
 } from "./finnish-pool-hours-uw.mjs";
 import {
   pikkuSaimaaPoolUrl, parsePikkuSaimaaPool,
-  seinajokiPoolUrl, parseSeinajokiPool,
   someroPoolUrl, parseSomeroPool,
   wintteriPoolUrl, parseWintteriPool,
   savitaipalePoolUrl, parseSavitaipalePool,
@@ -142,7 +141,10 @@ import { mikkeliPools } from "./mikkeli-pool-hours.mjs";
 import { jyvaskylaKajaaniPools } from "./jyvaskyla-kajaani-pool-hours.mjs";
 import { aanekoskiPools } from "./aanekoski-pool-hours.mjs";
 
+import { southOstrobothniaPools } from "./south-ostrobothnia-pool-hours.mjs";
+
 export const finnishPools = [
+  ...southOstrobothniaPools,
   ...jyvaskylaKajaaniPools,
   ...mikkeliPools,
   ...urheiluhallitPools,
@@ -190,7 +192,6 @@ export const finnishPools = [
   // Round 2 (finnish-pool-hours-r2.mjs): PikkuSaimaa, Seinäjoki, Somero,
   // Wintteri, Savitaipale, Ilomantsi — 6.
   single("fi-uimahalli-pikkusaimaa", pikkuSaimaaPoolUrl("fi-uimahalli-pikkusaimaa"), parsePikkuSaimaaPool),
-  single("fi-seinajoen-uimahalli", seinajokiPoolUrl("fi-seinajoen-uimahalli"), parseSeinajokiPool),
   single("fi-someron-uimahalli-loiske", someroPoolUrl("fi-someron-uimahalli-loiske"), parseSomeroPool),
   single("fi-wintterin-uimahalli", wintteriPoolUrl("fi-wintterin-uimahalli"), parseWintteriPool),
   single("fi-savitaipaleen-uimahalli", savitaipalePoolUrl("fi-savitaipaleen-uimahalli"), parseSavitaipalePool),
@@ -213,8 +214,8 @@ export const finnishPools = [
 if (new Set(finnishPools.map(entry => entry.id)).size !== finnishPools.length) {
   throw new Error("Finnish registry contains duplicate catalogue ids");
 }
-if (finnishPools.length !== 66) {
-  throw new Error(`Finnish registry changed: expected 66 wired venues, found ${finnishPools.length}`);
+if (finnishPools.length !== 67) {
+  throw new Error(`Finnish registry changed: expected 67 wired venues, found ${finnishPools.length}`);
 }
 for (const entry of finnishPools) {
   if (typeof entry.url !== "string" || !entry.url.startsWith("https://")) {
