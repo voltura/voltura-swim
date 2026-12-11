@@ -522,10 +522,11 @@ function halmstadRenovationTimetable(project, prior, today, checkedAt) {
   const old = prior?.sources?.hours;
   const oldMatches = prior?.closure?.url === halmstadRenovationUrl && prior.closure.from === halmstadClosureFrom &&
     prior.closure.to === halmstadClosureTo && old?.url === halmstadRenovationUrl;
+  const knownClosure = active && (confirmed || (oldMatches && old.checkedAt));
   return {
     hours: [], exceptions: [], holidays: [],
-    closure: active ? { from: halmstadClosureFrom, to: halmstadClosureTo, text: "Stängt för allmän simning under renoveringen. Begränsade bokningsbara vattenpass är separata.", url: halmstadRenovationUrl } : undefined,
-    notices: active || today === "2026-12-19" ? [{ from: "2026-12-10", to: "2026-12-19",
+    closure: knownClosure ? { from: halmstadClosureFrom, to: halmstadClosureTo, text: "Stängt för allmän simning under renoveringen. Begränsade bokningsbara vattenpass är separata.", url: halmstadRenovationUrl } : undefined,
+    notices: knownClosure || today === "2026-12-19" ? [{ from: "2026-12-10", to: "2026-12-19",
       text: "Actic annonserar nyinvigning den 19 december. Allmänna simtider efter renoveringen är inte bekräftade.", url: halmstadRenovationUrl }] : [],
     // Generic recurring hours may be pre-renovation. Leave public swimming
     // unknown after the announced relaunch until an actual timetable is verified.

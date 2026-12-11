@@ -46,6 +46,8 @@ test("Halmstad exact renovation source blocks public swim without advertising aq
   }
   const cold = await collect(prior, undefined, date, later, null);
   assert.deepEqual(cold.sections[0].hours, []);
+  assert.equal(cold.sections[0].closure, undefined);
+  assert.equal(availability(cold, new Date(later), true, cold.sections, { date, minute: 600 }).kind, "unconfirmed");
   assert.equal(cold.sections[0].sources.hours.checkedAt, "");
 });
 
