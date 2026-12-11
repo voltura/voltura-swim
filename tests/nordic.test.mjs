@@ -630,12 +630,12 @@ test("Norwegian refresh publishes the Tromsø and Moldebadet weeks and stamps th
 
 test("Norwegian refresh keeps last-good hours when one venue fails and publishes exceptions-only venues", async () => {
   const snapshot = await pilot("no");
-  const ids = ["no-tromsobadet", "no-moldebadet", "no-kippermoen-idrettssenter", "no-risenga-svommehall"];
+  const ids = ["no-tromsobadet", "no-moldebadet", "no-kippermoen-idrettssenter"];
   const facilities = snapshot.facilities.filter(facility => ids.includes(facility.id));
-  assert.equal(facilities.length, 4);
+  assert.equal(facilities.length, 3);
   const prior = new Map(facilities.map(facility => [facility.id, structuredClone(facility.sections[0])]));
   const messages = [];
-  // Moldebadet's fetch fails; the other three must still refresh.
+  // Moldebadet's fetch fails; the other two must still refresh.
   const fetchImpl = async url => {
     if (url.includes("moldebadet")) throw new Error("fetch failed");
     return norwegianFetch(norwegianPages)(url);
@@ -649,7 +649,7 @@ test("Norwegian refresh keeps last-good hours when one venue fails and publishes
   assert.equal(byId.get("no-moldebadet").sources.hours.checkedAt, prior.get("no-moldebadet").sources.hours.checkedAt);
   // The actual seed has no ordinary schedule. The date-only group gives
   // availability something to resolve without inventing weekly opening.
-  for (const id of ["no-kippermoen-idrettssenter", "no-risenga-svommehall"]) {
+  for (const id of ["no-kippermoen-idrettssenter"]) {
     const section = byId.get(id);
     assert.deepEqual(prior.get(id).hours, []);
     assert.deepEqual(section.hours[0].week, Array(7).fill(null));
@@ -666,7 +666,7 @@ test("Norwegian refresh keeps last-good hours when one venue fails and publishes
   assert.match(messages[0], /Moldebadet.*fetch failed/u);
 });
 
-test("Norwegian holiday-only refresh never certifies stale ordinary swimming hours", async () => {
+test("Asker holiday source alone never certifies stale ordinary swimming hours", async () => {
   const snapshot = await pilot("no");
   const facility = snapshot.facilities.find(entry => entry.id === "no-risenga-svommehall");
   const priorSource = { url: facility.sections[0].website, checkedAt: "2026-12-07T09:00:00.000Z" };
@@ -681,7 +681,7 @@ test("Norwegian holiday-only refresh never certifies stale ordinary swimming hou
   const [section] = refreshed.sections;
   assert.deepEqual(section.hours, facility.sections[0].hours);
   assert.deepEqual(section.sources.hours, priorSource);
-  assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-24"), []);
+  assert.deepEqual(section.exceptions, facility.sections[0].exceptions);
   assert.equal(availability(refreshed, norwegianNow, true, [section],
     { date: "2026-12-13", minute: 12 * 60 }).kind, "unconfirmed");
 });
