@@ -125,7 +125,12 @@ test("opt-in exact public immutable plus shared native Sel page and independent 
   skip:!process.env.SEL_POOLS_LIVE_REPLAY,
 },async()=>{
   const root="https://voltura.se/swim/data/no/";
-  const release=process.env.SEL_POOLS_REPLAY_RELEASE??"20261211T114837901Z";
+  let release=process.env.SEL_POOLS_REPLAY_RELEASE;
+  if (!release) {
+    const current=await fetch(root+"current.v1.json",{cache:"no-store"});
+    assert.equal(current.status,200);
+    ({release}=await current.json());
+  }
   assert.match(release,/^\d{8}T\d{9}Z$/u);
   const official=await fetch(selPoolsUrl);
   const immutable=await fetch(root+"releases/"+release+"/catalog.v1.json");
