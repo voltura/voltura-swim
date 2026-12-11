@@ -948,16 +948,16 @@
               "length": 25,
               "lanes": 6,
               "temperature": [
-                28.0,
-                28.0
+                28,
+                28
               ]
             },
             {
               "name": "Udspringsbassin",
               "kind": "diving",
               "temperature": [
-                28.0,
-                28.0
+                28,
+                28
               ]
             }
           ],
@@ -10583,8 +10583,8 @@
               "kind": "lap",
               "length": 25,
               "temperature": [
-                27.0,
-                28.0
+                27,
+                28
               ]
             },
             {
@@ -16133,8 +16133,8 @@
               "length": 25,
               "lanes": 6,
               "temperature": [
-                27.0,
-                28.0
+                27,
+                28
               ]
             },
             {
@@ -28435,8 +28435,8 @@
               "name": "Børne-/opvarmet bassin",
               "kind": "leisure",
               "temperature": [
-                33.0,
-                33.0
+                33,
+                33
               ]
             }
           ],
@@ -34008,8 +34008,8 @@
               "kind": "leisure",
               "length": 12.5,
               "temperature": [
-                22.0,
-                22.0
+                22,
+                22
               ]
             }
           ],
@@ -35270,8 +35270,8 @@
               "name": "Det lille bassin",
               "length": 12.5,
               "temperature": [
-                34.0,
-                34.0
+                34,
+                34
               ]
             }
           ],
@@ -37234,8 +37234,8 @@
               "kind": "lap",
               "length": 25,
               "temperature": [
-                27.0,
-                28.0
+                27,
+                28
               ]
             },
             {
@@ -37244,8 +37244,8 @@
               "length": 50,
               "lanes": 10,
               "temperature": [
-                26.0,
-                27.0
+                26,
+                27
               ]
             },
             {

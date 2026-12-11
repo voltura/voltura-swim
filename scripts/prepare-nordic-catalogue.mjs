@@ -1,5 +1,7 @@
 import { applyKarmoyBryneFacts, applyKarmoyBryneHours, fetchBryneSchoolDigest, karmoyBryneSources, karmoyBryneThrough, karmoyBryneVenue } from "./norwegian-karmoy-bryne.mjs";
 import { applyRandabergTysvaerFacts, applyRandabergTysvaerHours, randabergTysvaerParts, randabergTysvaerSources, randabergTysvaerVenue } from "./norwegian-randaberg-tysvaer.mjs";
+import { applyOvreEikerFacts, applyOvreEikerHours, fetchOvreEikerSchoolDigest, ovreEikerSources, ovreEikerThrough, ovreEikerVenue } from "./norwegian-ovre-eiker.mjs";
+import { collectTelemark, telemarkVenue } from "./norwegian-telemark-pool-hours.mjs";
 import { applyTrondelagFacts, applyTrondelagHours, trondelagParts, trondelagSources, trondelagVenue } from "./norwegian-trondelag-visit.mjs";
 import { applyRyfylkeFacts, applyRyfylkeHours, fetchSaudaPoster, ryfylkeParts, ryfylkeSources, ryfylkeVenue } from "./norwegian-ryfylke-holiday.mjs";
 import { applyDragFacts, checkDragFacts, dragUrl, isDragVenue } from "./norwegian-drag-facts.mjs";
@@ -127,8 +129,7 @@ function addReviewedVenues(candidate, seed) {
 function applyReviewedSections(candidate, seed, checkedAt, report = console.warn) {
   const validReview = (source, previous) => newerSource(source, previous) &&
     (candidate.market !== "is" || Date.parse(source.checkedAt) <= Date.parse(checkedAt));
-  const sections = new Map(seed.facilities.flatMap(facility =>
-    facility.sections.map(section => [section.id, { facility, section }])));
+  const sections = new Map(seed.facilities.flatMap(facility => facility.sections.map(section => [section.id, { facility, section }])));
   let changed = false;
   for (const facility of candidate.facilities) for (const section of facility.sections) {
     const reviewedEntry = sections.get(section.id);
@@ -203,8 +204,7 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
           hours: reviewed.hours,
           holidays: reviewed.holidays,
           exceptions: isDanish42(candidate.market, facility)
-            ? preserveVerifiedClosures(section.exceptions, reviewed.exceptions)
-            : preserveProtectedExceptions(section.exceptions, reviewed.exceptions),
+            ? preserveVerifiedClosures(section.exceptions, reviewed.exceptions) : reviewed.exceptions,
           visit: reviewed.visit ?? section.visit,
           sources: { ...section.sources, hours: reviewed.sources.hours },
         });
@@ -281,7 +281,7 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
       ? Math.max(...entries.map(entry => Date.parse(entry.checkedAt))) : NaN;
     const reviewedAdmissionAt = admissionStamp(reviewed?.admission);
     const activeAdmissionAt = admissionStamp(section.admission);
-    if (reviewed?.admission?.length && Number.isFinite(reviewedAdmissionAt)
+    if (isDanish42(candidate.market, facility) && reviewed?.admission?.length && Number.isFinite(reviewedAdmissionAt)
       && reviewedAdmissionAt <= Date.parse(checkedAt)
       && (!Number.isFinite(activeAdmissionAt) || activeAdmissionAt < reviewedAdmissionAt)) {
       section.admission = reviewed.admission;
@@ -336,6 +336,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const added = addReviewedVenues(candidate, reviewedSeed);
     if (applyReviewedSections(candidate, reviewedSeed, checkedAt, report) || added) candidate.generatedAt = checkedAt;
   }
+  let ovreEikerSharedPage;
   // Norwegian wired venues (norwegianPools): per-venue failure records
   // for tryNordicSource. There is NO coverage threshold in the live
   // refresh: a run publishes whatever refreshed, and a failed venue
@@ -383,6 +384,24 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     // A bad parser result must not replace the last known good record.
     const facility = structuredClone(previous);
     const section = facility.sections[0];
+    const telemark = telemarkVenue(snapshot.market,facility,section);
+    if (telemark) {
+      if (!canStartSource()) {
+        onBudgetReached(facility.id);
+        report("Nordic no: source refresh budget reached; preserving unprocessed venues");
+        break;
+      }
+      try {
+        if (await collectTelemark(telemark,section,checkedAt,fetchImpl)) {
+          validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
+          candidate.facilities[index]=facility;
+          candidate.generatedAt=checkedAt;
+        }
+      } catch(error) {
+        report(facility.id+" municipal swim: "+sourceDiagnostic(error.message));
+      }
+      continue;
+    }
     const trondelag=trondelagVenue(snapshot.market,facility,section);
     if(trondelag) {
       if (!canStartSource()) {
@@ -504,6 +523,45 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           const inputs=Object.fromEntries(await Promise.all(parts.map(async key=>[key,await page(key)])));
           const next=structuredClone(candidate.facilities[index]);
           if(apply(randabergTysvaer,inputs,next.sections[0],checkedAt)) {
+            validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[next]});
+            candidate.facilities[index]=next;
+            candidate.generatedAt=checkedAt;
+          }
+        } catch(error) {
+          report(facility.id+" "+kind+": "+sourceDiagnostic(error.message));
+        }
+      }
+      continue;
+    }
+    const ovreEiker=ovreEikerVenue(snapshot.market,facility,section);
+    if(ovreEiker) {
+      if(!canStartSource()) {
+        onBudgetReached(facility.id);
+        report("Nordic no: source refresh budget reached; preserving unprocessed venues");
+        break;
+      }
+      const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(now);
+      let html;
+      try {
+        ovreEikerSharedPage??=fetchNordicSource(ovreEikerSources.venue,{fetchImpl});
+        html=await ovreEikerSharedPage;
+      } catch(error) {
+        report(facility.id+" municipal source: "+sourceDiagnostic(error.message));
+        continue;
+      }
+      for(const kind of ["hours","visitor facts"]) {
+        if(kind==="hours"&&today>ovreEikerThrough) continue;
+        try {
+          const next=structuredClone(candidate.facilities[index]);
+          let changed;
+          if(kind==="hours") {
+            const [schoolIndex,digest]=await Promise.all([
+              fetchNordicSource(ovreEikerSources[ovreEiker+"s"],{fetchImpl}),
+              fetchOvreEikerSchoolDigest(ovreEiker,fetchImpl),
+            ]);
+            changed=applyOvreEikerHours(ovreEiker,html,{index:schoolIndex,digest},next.sections[0],checkedAt);
+          } else changed=applyOvreEikerFacts(ovreEiker,html,next.sections[0],checkedAt);
+          if(changed) {
             validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[next]});
             candidate.facilities[index]=next;
             candidate.generatedAt=checkedAt;
@@ -797,12 +855,12 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         if (parsed.hours.length === 0) {
           section.exceptions = danish42
             ? preserveVerifiedClosures(section.exceptions, parsed.exceptions)
-            : preserveProtectedExceptions(section.exceptions, parsed.exceptions);
+            : parsed.exceptions;
         } else {
           Object.assign(section, { hours: parsed.hours,
             exceptions: parsed.preserveExistingExceptions ? section.exceptions
               : danish42 ? preserveVerifiedClosures(section.exceptions, parsed.exceptions)
-              : preserveProtectedExceptions(section.exceptions, parsed.exceptions),
+              : parsed.exceptions ?? [],
             sources: { ...section.sources, hours: source,
             ...(parsed.hoursSupplement && { hoursSupplement: parsed.hoursSupplement }) } });
           if (parsed.laneSchedule) {
@@ -838,11 +896,9 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         if (!parsed.hours.length && !parsed.exceptions?.length) throw new Error("No usable timetable or dated exceptions");
         if (finnish.canReplace && !finnish.canReplace(section,parsed,source)) continue;
         if (parsed.hours.length === 0) {
-          section.exceptions = preserveProtectedExceptions(section.exceptions, parsed.exceptions);
+          section.exceptions = parsed.exceptions;
         } else {
-          Object.assign(section, { ...parsed.visitor?.fields, hours: parsed.hours,
-            exceptions: parsed.preserveExistingExceptions ? section.exceptions
-              : preserveProtectedExceptions(section.exceptions, parsed.exceptions),
+          Object.assign(section, { ...parsed.visitor?.fields, hours: parsed.hours, exceptions: parsed.exceptions ?? [],
             sources: { ...section.sources, ...parsed.visitor?.sources, hours: source,
             ...(parsed.hoursSupplement && { hoursSupplement: parsed.hoursSupplement }) } });
           if (url === kinnulaR4PoolUrl(facility.id) && isSupersededKinnulaClosure(section.closure)) delete section.closure;
