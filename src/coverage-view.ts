@@ -3,7 +3,7 @@ import { localClock } from "./availability";
 import { countyForMunicipality, counties, countyName, municipalities, municipalityForPath, municipalityPagePath } from "./geography";
 import { municipalityGuideTitle, onlyListedAreasLabel, spaCountLabel, spaGuideText } from "./guide-copy";
 import { countyMap } from "./county-map";
-import { coverageRow } from "./coverage-list";
+import { coverageRow, listedPoolCountLabel } from "./coverage-list";
 import { areaAverage, sortCoverageAreas, summarizeCoverage, type CoverageSort } from "./coverage-sort";
 import { icon } from "./icons";
 import { base, browseAreaParam, countyPagePath, escape as e, filteredResultsHash, ordinalOptions, pagePath, poolMapPath, routedPath } from "./html";
@@ -185,7 +185,7 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
   const facilities = spaDirectory ? spaFacilities(catalog.facilities) : catalog.facilities;
   const { totals, listedCount } = summarizeCoverage(facilities, state.ratings, point, spaDirectory);
   const countLabel = (count: number) => spaDirectory ? spaCountLabel(locale, count)
-    : t(count === 1 ? "oneListedPool" : "listedPoolsCount", { count });
+    : listedPoolCountLabel(locale, count);
   const filterAreas = (items: typeof counties) => onlyListed ? items.filter(({ code }) => totals.has(code)) : items;
   const listingToggle = (items: typeof counties) => items.some(({ code }) => !totals.has(code))
     ? `<button type="button" class="button coverage-listed-toggle" data-action="coverage-listed" aria-pressed="${onlyListed}">${e(onlyListedAreasLabel[locale])}</button>`
