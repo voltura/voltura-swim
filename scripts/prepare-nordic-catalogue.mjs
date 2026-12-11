@@ -29,6 +29,7 @@ import { fetchLaugardalslaugAmenityNotice, laugardalslaugId, replaceLaugardalsla
 import { icelandPools } from "./iceland-pool-hours-registry.mjs";
 import { danishPools } from "./danish-pool-hours-registry.mjs";
 import { finnishPools } from "./finnish-pool-hours-registry.mjs";
+import { isHelsinkiOutdoorDestination, isHelsinkiOutdoorReview } from "./helsinki-outdoor-visitor-facts.mjs";
 import { isLahtiVisitorDestination, isLahtiVisitorReview } from "./lahti-visitor-facts.mjs";
 import { isVantaaVisitorDestination, isVantaaVisitorReview } from "./vantaa-visitor-facts.mjs";
 import { applyPorvooLegacyPoolCorrection } from "./porvoo-pool-facts.mjs";
@@ -99,6 +100,9 @@ function applyReviewedSections(candidate, seed, checkedAt) {
     const vantaaDestination = isVantaaVisitorDestination(candidate.market, facility, section);
     const allowVantaaReview = source => !isVantaaVisitorReview(section, source) ||
       (vantaaDestination && Date.parse(source.checkedAt) <= Date.parse(checkedAt));
+    const helsinkiOutdoorDestination = isHelsinkiOutdoorDestination(candidate.market, facility, section);
+    const allowHelsinkiOutdoorReview = source => !isHelsinkiOutdoorReview(section, source) ||
+      (helsinkiOutdoorDestination && Date.parse(source.checkedAt) <= Date.parse(checkedAt));
     const muurameMeasured = isMuurameMeasuredReview(reviewed);
     if (muurameMeasured && (!isMuurameDestination(candidate.market, facility, section) ||
       !(Date.parse(reviewed.sources.poolMeasurements.checkedAt) <= Date.parse(checkedAt)))) continue;
@@ -161,7 +165,8 @@ function applyReviewedSections(candidate, seed, checkedAt) {
         changed = true;
       }
     }
-    if (reviewed?.visit && allowLahtiReview(reviewed.sources?.visit) && allowVantaaReview(reviewed.sources?.visit) && validReview(reviewed.sources?.visit, section.sources?.visit)) {
+    if (reviewed?.visit && allowLahtiReview(reviewed.sources?.visit) && allowVantaaReview(reviewed.sources?.visit) &&
+      allowHelsinkiOutdoorReview(reviewed.sources?.visit) && validReview(reviewed.sources?.visit, section.sources?.visit)) {
       const links = new Map((reviewed.visit.links ?? []).map(link => [link.url, link]));
       for (const link of section.visit?.links ?? []) if (!links.has(link.url)) links.set(link.url, link);
       if (reykjafjardarlaug && reviewed.sources.visit.url === arnar && links.has(arnar)) links.delete(mixedDirectory);
@@ -218,7 +223,8 @@ function applyReviewedSections(candidate, seed, checkedAt) {
     if (retireLandalBookingPlaceholder(candidate.market, facility, section, reviewed, checkedAt)) changed = true;
     if (correctSondervigBookingLink(candidate.market, facility, section, reviewed, checkedAt)) changed = true;
     for (const [key, amenity] of Object.entries(reviewed?.amenities ?? {})) {
-      if (!allowLahtiReview(amenity.source) || !allowVantaaReview(amenity.source) || !validReview(amenity.source, section.amenities?.[key]?.source)) continue;
+      if (!allowLahtiReview(amenity.source) || !allowVantaaReview(amenity.source) ||
+        !allowHelsinkiOutdoorReview(amenity.source) || !validReview(amenity.source, section.amenities?.[key]?.source)) continue;
       section.amenities = { ...section.amenities, [key]: amenity };
       changed = true;
     }
