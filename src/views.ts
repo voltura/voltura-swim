@@ -105,6 +105,7 @@ export function statusText(status: DirectoryResult["status"], ctx: ViewContext,
     return timetables.map(({ scope, needsScope, windows, access, checkedAt, stale }) => {
       const hours = windows.map(window => `${time(window.start)}–${time(window.end)}`).join(", ");
       const label = scope && (!card || needsScope) ? `${scope} ${hours}` : hours;
+      if (card && localClock(new Date(checkedAt)).date === localClock(now).date) return label;
       const note = card || stale ? checkedDate(checkedAt, ctx)
         : t(access === "booking" ? "bookingRequired" : "timetableEntryUnknown");
       return `${label} · ${note}`;
@@ -399,7 +400,7 @@ function sectionHeading(section: Section, facility: Facility, { t, locale }: Vie
   return `<h2>${icon(section.environment)}${name}</h2>`;
 }
 
-function sectionHours(section: Section, facility: Facility, ctx: ViewContext, showHoursNote: boolean) {
+function sectionHours(section: Section, facility: Facility, ctx: ViewContext, showHoursNote: boolean, summaryStatus?: string) {
   const { t, locale, now, online } = ctx;
   const status = availability(facility, now, online, [section]);
   const reservationOnly = section.reservationOnly && (status.kind === "unconfirmed" || status.kind === "booking");
@@ -424,9 +425,11 @@ function sectionHours(section: Section, facility: Facility, ctx: ViewContext, sh
   const officialHours = sourceUrl === "#" ? "" : `<a href="${sourceUrl}" target="_blank" rel="noopener">${e(t("officialHours"))}</a>`;
   const sourceDetails = showHoursNote || checked ? [checked, officialHours].filter(Boolean).join(" · ") : "";
   const overrides = [...new Set(section.exceptions.filter(item => item.to >= date).flatMap(item => [item.from, item.to]))].sort().slice(0, 7);
+  const badge = statusBadge(status, ctx, timetableOptions(facility, [section], status, ctx)).markup;
+  const sectionStatus = (badge === summaryStatus ? "" : badge) +
+    (section.memberSwimming ? `<span class="feature member-access">${e(t("memberSwimming"))}</span>` : "");
   return `<section class="panel"><div class="panel-title">${sectionHeading(section, facility, ctx)}
-    <div class="status-stack">${statusBadge(status, ctx, timetableOptions(facility, [section], status, ctx)).markup}
-      ${section.memberSwimming ? `<span class="feature member-access">${e(t("memberSwimming"))}</span>` : ""}</div></div>
+    ${sectionStatus ? `<div class="status-stack">${sectionStatus}</div>` : ""}</div>
     ${section.address ? `<p class="muted">${e(section.address)}</p>` : ""}
     ${reservationOnly ? (booking?.length ? `<ul class="links">${booking.map(link =>
       `<li><a href="${href(link.url)}" target="_blank" rel="noopener">${sourceSpan(link.title, locale)}</a></li>`).join("")}</ul>` : "")
@@ -666,6 +669,11 @@ export function facilityDetail(facility: Facility, catalog: Facility[], requeste
   const website = main.website ?? main.sources.hours.url;
   const spaLinks = new Map((area ? [area] : facility.sections).flatMap(section =>
     section.spaSource && section.spaSource !== website ? [[section.spaSource, section.spaName ?? t("spa")]] : []));
+  const summaryTimetable = timetableOptions(facility, area ? [area] : facility.sections, status, ctx);
+  const summaryStatus = statusBadge(status, ctx, { upcoming: facility.upcoming, ...summaryTimetable }).markup;
+  // Only a single section necessarily has the same scope as the venue summary.
+  const comparableSummary = facility.sections.length === 1 && needsTimetable(status) && summaryTimetable.timetables?.length
+    ? summaryStatus : undefined;
   return `<div class="detail">
     <div class="detail-tools"><a href="${e(back)}" data-nav="home" class="back">${icon("back", 18)}${e(t("back"))}</a>
       <button class="button subtle" data-action="share">${icon("share", 17)}${e(t("share"))}</button></div>
@@ -674,8 +682,7 @@ export function facilityDetail(facility: Facility, catalog: Facility[], requeste
       <p class="detail-operator">${icon("district", 17)} <span>${e([...new Set([main.district, facility.municipality].filter(Boolean))].join(" · "))}</span>${facilityOperatorLogo(facility)}</p>
       ${rating ? poolRating(rating, ctx) : ""}
     </div>
-    <div class="detail-action"><div class="status-stack">${statusBadge(status, ctx, { upcoming: facility.upcoming,
-      ...timetableOptions(facility, area ? [area] : facility.sections, status, ctx) }).markup}</div>
+    <div class="detail-action"><div class="status-stack">${summaryStatus}</div>
       <div class="detail-links"><a class="button subtle" href="${href(website)}" target="_blank" rel="noopener">${icon("external", 16)}${e(t("website"))}</a>
         ${directionsButton(facility, t, area?.id)}
         ${[...spaLinks].map(([url, name]) => `<a class="button subtle spa-link" href="${href(url)}" target="_blank" rel="noopener">${icon("relaxArea", 16)}${e(name)}</a>`).join("")}</div></div>
@@ -684,7 +691,8 @@ export function facilityDetail(facility: Facility, catalog: Facility[], requeste
     ${planned ? plannedSummary(facility, areaId, planned, ctx) : ""}
     <nav class="tabs detail-tabs${tabs.length >= 4 ? " multi-row" : ""}" aria-label="${e(t("section"))}">${tabs.map(value =>
       `<button data-tab="${value}" aria-pressed="${tab === value}">${value === "photos" ? icon("photo", 17) : value === "map" ? icon("map", 17) : ""}${e(t(value))}</button>`).join("")}</nav>
-    ${tab === "hours" ? `${notices.active}${shown.map(section => sectionHours(section, facility, ctx, section === firstHoursSource)).join("")}${notices.other}
+    ${tab === "hours" ? `${notices.active}${shown.map(section => sectionHours(section, facility, ctx, section === firstHoursSource,
+      comparableSummary)).join("")}${notices.other}
       ${facility.operator === stockholmOperator && (area ? area.environment === "indoor" : shown.some(section => section.environment === "indoor"))
         ? `<aside class="panel crowd"><h2>${e(t("peak"))}</h2><p>${e(t("peakText", { operator: stockholmOperator }))}</p>
         <a href="https://meetingspublic.stockholm.se/welcome-sv/namnder-styrelser/idrottsnamnden/mote-2024-06-18/agenda/godkand-r-1-svar-pa-skrivelse-om-belaggningen-pa-stadens-simhallarpdf-16711?downloadMode=open#page=3" target="_blank" rel="noopener">${e(t("sourceNotice", { operator: stockholmOperator }))}</a></aside>` : ""}`
