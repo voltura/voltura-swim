@@ -42,7 +42,7 @@ test("Østfoldbadet adds scoped visitor facts and official page links without ch
   assert.equal(proof.checkedAt, reviewedAt);
   assert.equal(visit.notes.length, 5);
   assert.ok(visit.notes.includes("Behold tidligere veiledning."));
-  assert.match(visit.notes[1], /to bassenger på 25 × 12,5 m.*seks fysiske baner.*ikke et oppdatert baneskjema/u);
+  assert.match(visit.notes[1], /to bassenger på 25 × 12,5 m.*seks fysiske baner.*forbeholdt kunder som vil trene på egenhånd.*ikke et oppdatert baneskjema/u);
   assert.match(visit.notes[2], /medlemmer.*ikke ordinære publikumstider/u);
   assert.match(visit.notes[3], /34 °C.*stolheis.*stolheis gjelder terapibassenget/u);
   assert.match(visit.notes[4], /ledsager kan bistå.*stellebenk.*avtales i resepsjonen/u);
