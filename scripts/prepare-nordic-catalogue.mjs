@@ -1,3 +1,4 @@
+import { applyNaeroysund, naeroysundSources, naeroysundThrough, naeroysundVenue } from "./norwegian-naeroysund-pair.mjs";
 import { applyHustadvika, fetchHustadvikaExact, hustadvikaSources, hustadvikaVenue } from "./norwegian-hustadvika-pool-hours.mjs";
 import { applyLyngenEdition, collectLyngenEvidence, identifyLyngenVenue } from "./lyngen-pool-hours.mjs";
 import { applySelPools, selPoolsThrough, selPoolsUrl, selPoolsVenue } from "./norwegian-sel-pool-hours.mjs";
@@ -517,6 +518,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   const finnishFailures = new Map();
   let hammerfestIndex;
   let selPoolsPage;
+  let naeroysundOperations;
   let bergenPage;
   let frederiksbergPages;
   const frederiksbergInScope = snapshot.market === "dk" &&
@@ -807,6 +809,41 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         }
       } catch(error) {
         report(facility.id+" municipal swim: "+sourceDiagnostic(error.message));
+      }
+      continue;
+    }
+    const naeroysund=naeroysundVenue(snapshot.market,facility,section);
+    if(naeroysund) {
+      if(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(now)>naeroysundThrough) continue;
+      if(!canStartSource()) {
+        onBudgetReached(facility.id);
+        report("Nordic no: source refresh budget reached; preserving unprocessed venues");
+        break;
+      }
+      try {
+        const page=key=>{
+          const expected=naeroysundSources[key];
+          return fetchNordicSource(expected,{fetchImpl:async(url,options)=>{
+            if(url!==expected) throw Error("Nærøysund canonical source redirected");
+            const response=await fetchImpl(url,options);
+            if(response.headers?.has("refresh")) {
+              await response.body?.cancel();
+              throw Error("Nærøysund HTTP refresh redirect");
+            }
+            return response;
+          }});
+        };
+        const venue=await page(naeroysund);
+        naeroysundOperations??=page("ops");
+        const ops=await naeroysundOperations;
+        const info=naeroysund==="k"?await page("info"):undefined;
+        if(applyNaeroysund(naeroysund,{venue,ops,info},section,checkedAt)) {
+          validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
+          candidate.facilities[index]=facility;
+          candidate.generatedAt=checkedAt;
+        }
+      } catch(error) {
+        report(facility.id+" Nærøysund swim: "+sourceDiagnostic(error.message));
       }
       continue;
     }
