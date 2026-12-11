@@ -1,3 +1,6 @@
+import admissions from "../data/admission-sources.json" with { type: "json" };
+import accessibility from "../data/accessibility-sources.json" with { type: "json" };
+import { trampoolinSource } from "./trampoolin-application.mjs";
 import { availability, fresh, hoursInPeriod, noticeApplies } from "../src/availability.ts";
 import { markets } from "../src/markets.ts";
 import { amenityKeys } from "../src/model.ts";
@@ -27,9 +30,16 @@ export async function collectionRoutes(catalogue, now, refresh) {
   }
   if (!catalogue.market || catalogue.market === "se") {
     for (const f of catalogue.facilities) for (const s of f.sections) {
+      for (const offer of admissions[s.id] ?? []) plan(s.id, "admission", "admission", offer.advertisedAt ?? offer.url);
+      if (accessibility[s.id]) plan(s.id, "accessible", "reviewedAccessibility", accessibility[s.id].url);
       const v = registered.get(s.id);
       if (v) {
-        plan(s.id, "venue", v.format ?? "registered", new URL(v.hoursUrl ?? v.url, v.url).href);
+        const url = new URL(v.hoursUrl ?? v.url, v.url).href;
+        const family = trampoolinSource(f);
+        if (family) plan(s.id, "hours", "trampoolin", family);
+        const kind = v.format === "factsOnly" ? "facts" : ["seasonNotice", "summer"].includes(v.format) ? "status" : "venue";
+        plan(s.id, kind, v.format ?? "registered", url);
+        if (v.exceptionsUrl) plan(s.id, "exceptions", v.format, v.exceptionsUrl);
         for (const page of [...v.amenitiesPages ?? [], ...v.amenitiesPage ? [v.amenitiesPage] : []]) {
           plan(s.id, "filters", "registered", page.url, page.keys);
         }
@@ -142,7 +152,7 @@ export async function collectionHealth(catalogue, now = new Date(), previous, re
         add(priority, "hours", action, route?.url ?? s.sources.hours.url);
       }
       for (const key of ["admission", "dimensions", "temperature", "visitor", ...amenityKeys]) {
-        if (!evidence[key].known) add(5, key, "research", sources.find(r => r.keys?.includes(key))?.url ?? s.website);
+        if (!evidence[key].known) add(5, key, "research", sources.find(r => r.field === key || r.keys?.includes(key))?.url ?? s.website);
       }
     }
   }
