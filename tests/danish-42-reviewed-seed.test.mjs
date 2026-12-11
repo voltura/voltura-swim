@@ -142,6 +142,7 @@ test("only five documented incumbent address pairs can pass; exact pin, site and
     }
     const before={...base,cardThumbnails:undefined,facilities:[current]};
     const seed={...before,facilities:[reviewed]};
+    cs.exceptions=[];
     cs.sources.hours={...cs.sources.hours,checkedAt:old};
     rs.sources.hours={...rs.sources.hours,checkedAt:proof};
     const out=(await run(before,seed)).facilities[0].sections[0];
@@ -154,4 +155,46 @@ test("only five documented incumbent address pairs can pass; exact pin, site and
   ls.address="Frisholmvej 13B, 8653 Them";
   ts.address="Frisholmvej 13, 8653 Them";
   assert.equal(exactReviewedDanish42Destination(them,ts,legacy,ls),false);
+});
+
+test("renaming a verified closed programme cannot publish open hours or advance proof through a seed",async()=>{
+  const {snapshot,reviewedSeed,s,r}=setup();
+  const day="2026-12-24", original="Original public programme";
+  s.hours.find(h=>h.kind==="swim").label=original;
+  const closure={from:day,to:day,kind:"swim",label:original,intervals:[]};
+  s.exceptions=[closure];
+  r.hours.find(h=>h.kind==="swim").label="Renamed public programme";
+  r.exceptions=[];
+  r.sources.visit={url:"https://hellehallen.dk/svoemmehal/",checkedAt:proof};
+  s.sources.visit={...r.sources.visit,checkedAt:old};
+  r.visit={notes:["Independently reviewed new visit fact."],links:[]};
+  const out=(await run(snapshot,reviewedSeed)).facilities[0].sections[0];
+  assert.deepEqual(out.hours,s.hours);
+  assert.deepEqual(out.exceptions,[closure]);
+  assert.deepEqual(out.sources.hours,s.sources.hours);
+  assert.deepEqual(hoursFor(out,out.hours.find(h=>h.kind==="swim"),day),[]);
+  assert.ok(out.visit.notes.includes("Independently reviewed new visit fact."));
+});
+
+test("renaming a verified closed programme cannot publish open hours or advance live proof",async()=>{
+  const {snapshot,s}=setup();
+  const day="2026-12-24", original="Original public programme";
+  const sourceHtml='<h1>Helle Hallen</h1><p>Vrenderupvej 40C, 6818 Årre</p>'+
+    '<p>24., 26. og 31. dec.: Lukket. 27. 28. 29. &amp; 30. dec.: Åbent alle dage fra 14.00-16.00 '+
+    'tirsdag kl. 19:00 - 21:00 torsdag kl. 19:00 - 21:00 lørdag kl. 10:00 - 12:00 '+
+    'søndag kl. 10:00 - 12:00 søndag kl. 14:00 - 16:00</p>';
+  const fetchImpl=async()=>new Response('<html><body>'+sourceHtml+'</body></html>',{headers:{"content-type":"text/html"}});
+  const capture=[];
+  const opts={now,fetchImpl,report:m=>capture.push(m)};
+  const normal=(await refreshNordicCatalogue(snapshot,opts)).facilities[0].sections[0];
+  assert.equal(normal.sources.hours.checkedAt,now.toISOString(),capture.join("\n"));
+  s.hours.find(h=>h.kind==="swim").label=original;
+  const closure={from:day,to:day,kind:"swim",label:original,intervals:[]};
+  s.exceptions=[closure];
+  const out=(await refreshNordicCatalogue(snapshot,opts)).facilities[0].sections[0];
+  assert.deepEqual(out.hours,s.hours);
+  assert.deepEqual(out.exceptions,[closure]);
+  assert.deepEqual(out.sources.hours,s.sources.hours);
+  assert.deepEqual(hoursFor(out,out.hours.find(h=>h.kind==="swim"),day),[]);
+  assert.ok(capture.some(m=>/named verified closure/iu.test(m)),capture.join("\n"));
 });
