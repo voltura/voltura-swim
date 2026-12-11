@@ -2664,6 +2664,8 @@ test("reservation-only hours count as confirmed bookable hours, never as public 
   const venue = openTestVenue(now);
   const [section] = venue.sections;
   section.reservationOnly = true;
+  const swim = section.hours.find(group => group.kind === "swim");
+  swim.week = swim.week.map(day => day?.map(interval => ({ ...interval, restricted: true, publicBookable: true })) ?? null);
   // Verified hours count toward confirmed coverage (kind "booking"), but the
   // venue is never "open": walk-in access is not promised. The booking
   // window is the swim programme (06:00–17:00), not the reception cutoff

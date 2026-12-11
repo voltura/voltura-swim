@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
+import { isCatalogue } from "../src/catalogue-schema.mjs";
 import test from "node:test";
 
 registerHooks({
@@ -35,11 +36,10 @@ const stamp = date => ({ url: "https://example.com/spa/", checkedAt: date.toISOS
 // 2026-12-11 is a Friday, 09:00 local is 08:00Z.
 function bookingVenue(date, { restricted = false } = {}) {
   const source = stamp(date);
-  // A restricted bookable session must carry an explicit public-booking
-  // indication, not just the booking keyword: "Förbokning krävs" alone
-  // does not certify that the public can book (round-2 case 3).
-  const week = Array.from({ length: 7 }, () => [{ start: 600, end: 1080,
-    ...(restricted ? { restricted: true, note: "Förbokning krävs för allmänheten" } : {}) }]);
+  const week = Array.from({ length: 7 }, () => [{
+    start: 600, end: 1080, restricted: true, publicBookable: true,
+    ...(restricted ? { note: "Förbokning krävs för allmänheten" } : {}),
+  }]);
   return {
     id: "booking-spa", name: "Booking Spa", municipality: "Stockholm", operator: "Spa AB",
     sections: [{
@@ -121,6 +121,7 @@ test("booking-required venues sort after walk-in openings and before unconfirmed
   const fresh = new Date(now.getTime() - 60 * 60 * 1000);
   const dropIn = bookingVenue(fresh);
   delete dropIn.sections[0].reservationOnly;
+  dropIn.sections[0].hours[0].week = weekOf([{ start: 600, end: 1080 }]);
   dropIn.id = "drop-in-spa";
   dropIn.sections[0].id = "drop-in-spa";
   const booking = bookingVenue(fresh);
@@ -137,6 +138,7 @@ test("a mixed facility stays walk-in open from its drop-in section while the boo
   const fresh = new Date(now.getTime() - 60 * 60 * 1000);
   const dropIn = bookingVenue(fresh);
   delete dropIn.sections[0].reservationOnly;
+  dropIn.sections[0].hours[0].week = weekOf([{ start: 600, end: 1080 }]);
   dropIn.sections[0].id = "drop-in";
   const [bookingSection] = bookingVenue(fresh).sections;
   bookingSection.id = "booking-only";
@@ -159,6 +161,7 @@ const swimGroup = (label, intervals, sourceDate = fixFresh) =>
   ({ label, kind: "swim", notes: [], week: weekOf(intervals), source: stamp(sourceDate) });
 const entryGroup = (intervals, sourceDate = fixFresh) =>
   ({ label: "Reception", kind: "entry", notes: [], week: weekOf(intervals), source: stamp(sourceDate) });
+const publicBooking = (start = 600, end = 1080) => ({ start, end, restricted: true, publicBookable: true });
 const unknownEntryGroup = () =>
   ({ label: "Reception", kind: "entry", notes: [], week: Array.from({ length: 7 }, () => null), source: stamp(fixFresh) });
 function gatedVenue({ swimGroups, entry, reservationOnly = false, exceptions = [] }) {
@@ -247,7 +250,7 @@ test("case 1a: an unknown arrival gate does not erase fresh timetable evidence",
 });
 
 test("case 1a-booking: a booking-only venue with an unknown arrival gate still reads as booking", () => {
-  const venue = gatedVenue({ swimGroups: [swimGroup("Pool", [{ start: 600, end: 1080 }])],
+  const venue = gatedVenue({ swimGroups: [swimGroup("Pool", [publicBooking()])],
     entry: unknownEntryGroup(), reservationOnly: true });
   assert.deepEqual(availability(venue, fixNow, true),
     { kind: "booking", start: 600, end: 1080, date: fixDate, today: [{ start: 600, end: 1080 }] });
@@ -269,7 +272,7 @@ test("case 1b: a reception cutoff is an entry fact, not a timetable fact", () =>
 });
 
 test("case 1b-booking: a booking window is the swim programme, not the reception cutoff", () => {
-  const venue = gatedVenue({ swimGroups: [swimGroup("Pool", [{ start: 600, end: 1080 }])],
+  const venue = gatedVenue({ swimGroups: [swimGroup("Pool", [publicBooking()])],
     entry: entryGroup([{ start: 600, end: 960 }]), reservationOnly: true });
   assert.deepEqual(availability(venue, fixNow, true),
     { kind: "booking", start: 600, end: 1080, date: fixDate, today: [{ start: 600, end: 1080 }] });
@@ -320,7 +323,7 @@ test("case 3b: an unresolved sibling must not erase a verified programme's next 
 test("case 3b-booking: an unresolved sibling must not erase a verified booking window", () => {
   const unresolved = { label: "Teaching", kind: "swim", notes: [],
     week: Array.from({ length: 7 }, () => null), source: stamp(fixFresh) };
-  const venue = gatedVenue({ swimGroups: [swimGroup("Lap", [{ start: 600, end: 1080 }]), unresolved],
+  const venue = gatedVenue({ swimGroups: [swimGroup("Lap", [publicBooking()]), unresolved],
     reservationOnly: true });
   assert.deepEqual(availability(venue, fixNow, true),
     { kind: "booking", start: 600, end: 1080, date: fixDate, today: [{ start: 600, end: 1080 }] });
@@ -339,7 +342,7 @@ function streteredsbadet({ groups = ["public", "rehab"], rehabNote = "Rehabbad �
   const hours = [];
   if (groups.includes("public")) {
     const week = emptyWeek();
-    week[6] = [{ start: 840, end: 1020, restricted: true, note: "Förbokning krävs" }];
+    week[6] = [{ ...publicBooking(840, 1020), note: "Förbokning krävs" }];
     hours.push({ label: "Allmänhetens bad", kind: "swim", notes: [], week, source });
   }
   if (groups.includes("rehab")) {
@@ -378,14 +381,14 @@ test("case 2: a rehab-only venue must not read as generally bookable", () => {
     rehabNote: "Förbokning och behov av rehabilitering eller anpassat bad" });
   const status = availability(venue, fixNow, true);
   assert.notEqual(status.kind, "booking");
-  assert.equal(status.kind, "closed");
+  assert.equal(status.kind, "unconfirmed");
 });
 
 test("case 2: a members-only venue must not read as generally bookable", () => {
   const venue = streteredsbadet({ groups: ["rehab"], rehabNote: "Medlemstid" });
   const status = availability(venue, fixNow, true);
   assert.notEqual(status.kind, "booking");
-  assert.equal(status.kind, "closed");
+  assert.equal(status.kind, "unconfirmed");
   assert.notEqual(statusText(status, viewContext("en", fixNow), { reservationOnly: true }), "Booking required");
 });
 
@@ -396,9 +399,11 @@ test("case 2: a members-only venue must not read as generally bookable", () => {
 // timetable: hoursFor/timetableHoursFor still carry the interval with its
 // note, so the weekly timetable (which renders from hoursFor) keeps
 // showing the restriction; only the bookable status is withheld.
-for (const note of ["Endast för skolklasser; bokning krävs", "Bokning endast för föreningar", "Kan ej bokas av allmänheten"]) {
+for (const note of ["Endast för skolklasser; bokning krävs", "Bokning endast för föreningar", "Kan ej bokas av allmänheten",
+  "Allmänheten får inte boka denna tid.", "Kan inte förbokas av allmänheten.",
+  "Privat bokning. Stängt för allmänheten.", "Bokas endast av föreningar"]) {
   test(`round-2 case 3: "${note}" is not generally bookable`, () => {
-    const venue = gatedVenue({ swimGroups: [swimGroup("Pool", [{ start: 600, end: 1080, restricted: true, note }])],
+    const venue = gatedVenue({ swimGroups: [swimGroup("Allmänhetens bad", [{ start: 600, end: 1080, restricted: true, note }])],
       reservationOnly: true });
     const [section] = venue.sections;
     const [swim] = section.hours;
@@ -408,28 +413,57 @@ for (const note of ["Endast för skolklasser; bokning krävs", "Bokning endast f
     // …but it is not a bookable window for the general public.
     const status = availability(venue, fixNow, true);
     assert.notEqual(status.kind, "booking");
-    assert.equal(status.kind, "closed");
+    assert.equal(status.kind, "unconfirmed");
     assert.deepEqual(status.today, []);
     assert.notEqual(statusText(status, viewContext("en", fixNow), { reservationOnly: true }), "Booking required");
   });
 }
 
-test("round-2 case 3: positive public booking evidence still reads as booking", () => {
-  // Explicit public wording in the note.
-  const byNote = gatedVenue({ swimGroups: [swimGroup("Pool",
-    [{ start: 600, end: 1080, restricted: true, note: "Förbokning krävs för allmänheten" }])], reservationOnly: true });
-  assert.deepEqual(availability(byNote, fixNow, true),
-    { kind: "booking", start: 600, end: 1080, date: fixDate, today: [{ start: 600, end: 1080 }] });
-  // Programme published as bookable, as in the checked-in Smögen and
-  // Bäckefors "Bokningsbart bad" programmes with a plain "Förbokning krävs".
-  const byLabel = gatedVenue({ swimGroups: [swimGroup("Bokningsbart bad",
-    [{ start: 600, end: 1080, restricted: true, note: "Förbokning krävs" }])], reservationOnly: true });
-  assert.deepEqual(availability(byLabel, fixNow, true),
-    { kind: "booking", start: 600, end: 1080, date: fixDate, today: [{ start: 600, end: 1080 }] });
-  // A bare booking keyword with no public evidence does not.
-  const keywordOnly = gatedVenue({ swimGroups: [swimGroup("Pool",
-    [{ start: 600, end: 1080, restricted: true, note: "Förbokning krävs" }])], reservationOnly: true });
-  assert.equal(availability(keywordOnly, fixNow, true).kind, "closed");
+test("source proof, not prose, label, link or an old unrestricted window, decides public booking", () => {
+  const cases = [
+    { ...publicBooking(), note: "Förbokning krävs för allmänheten" },
+    { start: 600, end: 1080, restricted: true, note: "Förbokning krävs för allmänheten" },
+    { start: 600, end: 1080 },
+  ];
+  for (const [i, interval] of cases.entries()) {
+    const venue = gatedVenue({ swimGroups: [swimGroup("Bokningsbart bad", [interval])], reservationOnly: true });
+    venue.sections[0].booking = [{ title: "Boka dagspa", url: "https://example.com/book" }];
+    assert.equal(availability(venue, fixNow, true).kind, i === 0 ? "booking" : "unconfirmed");
+  }
+});
+
+test("catalogue accepts positive booking proof only on restrictive swim windows", () => {
+  const venue = gatedVenue({ swimGroups: [swimGroup("Public booking", [publicBooking()])], reservationOnly: true });
+  venue.sections[0].amenities = Object.fromEntries(["sauna", "hotTub", "gym", "classes"].map(key => [key, { available: null }]));
+  const catalogue = { version: 1, directories: [], generatedAt: fixNow.toISOString(), facilities: [venue] };
+  assert.equal(isCatalogue(catalogue), true);
+  const witness = structuredClone(catalogue);
+  witness.facilities[0].sections[0].hours[0].kind = "entry";
+  assert.equal(isCatalogue(witness), false);
+  const invalidWindow = structuredClone(catalogue);
+  invalidWindow.facilities[0].sections[0].hours[0].week[0][0].restricted = false;
+  assert.equal(isCatalogue(invalidWindow), false);
+  const override = { from: fixDate, to: fixDate, kind: "swim", intervals: [publicBooking()] };
+  venue.sections[0].exceptions = [override];
+  assert.equal(isCatalogue(catalogue), true);
+  override.kind = "gym";
+  assert.equal(isCatalogue(catalogue), false);
+});
+
+test("unknown today can surface a separately dated verified public booking on its own date", () => {
+  const future = { ...swimGroup("Upcoming verified public booking", [publicBooking()]),
+    validFrom: "2026-12-12", validTo: "2026-12-19" };
+  const stale = swimGroup("Earlier uncertain booking", [publicBooking()], fixStale);
+  const venue = gatedVenue({ swimGroups: [stale, future], reservationOnly: true });
+  const result = availability(venue, fixNow, true);
+  assert.equal(result.kind, "booking");
+  assert.equal(result.date, "2026-12-12");
+  assert.equal(result.start, 600);
+  assert.match(statusText(result, viewContext("en", fixNow)), /Booking required.+10:00–18:00/u);
+  assert.deepEqual(findFacilities([venue], { ...initialFilters(), plan: { date: "2026-12-12", minute: 660 } },
+    "name", undefined, fixNow, true), []);
+  const unmarked = { ...future, week: weekOf([{ start: 600, end: 1080, restricted: true, note: "Public bookings" }]) };
+  assert.equal(availability(gatedVenue({ swimGroups: [stale, unmarked], reservationOnly: true }), fixNow, true).kind, "unconfirmed");
 });
 
 // --- PR #87 fix round 2: Isaac case 4 ---

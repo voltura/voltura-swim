@@ -80,11 +80,16 @@ function intervals(entries: Interval[] | null, t: Translate, noteLocale?: Langua
 type StatusLabelOptions = { planned?: boolean; upcoming?: boolean; reservationOnly?: boolean };
 
 export function statusText(status: DirectoryResult["status"], ctx: ViewContext,
-  { planned = false, upcoming = false, reservationOnly = false }: StatusLabelOptions = {}) {
+  { planned = false, upcoming = false }: StatusLabelOptions = {}) {
   const { t, locale, now } = ctx;
   if (upcoming) return t("comingSoon");
-  if (status.kind === "booking") return t("bookingRequired");
-  if (reservationOnly && status.kind === "unconfirmed") return t("bookingRequired");
+  if (status.kind === "booking") {
+    const label = t("bookingRequired");
+    if (status.date && status.date !== localClock(now).date && status.start !== undefined && status.end !== undefined) {
+      return `${label} · ${formattedDate(status.date, locale, { weekday: "short", day: "numeric", month: "short" })} ${time(status.start)}–${time(status.end)}`;
+    }
+    return label;
+  }
   if (status.kind === "open") {
     if (planned) return t("plannedEntry");
     return status.end === undefined ? t("openNow") : t(status.lastEntry ? "lastEntryAt" : "openUntil", { time: time(status.end) });
@@ -579,8 +584,7 @@ function plannedSummary(facility: Facility, areaId: string | undefined, plan: Sh
   const unavailable = !match && findFacilities([facility], filters, "name", undefined, now, online, undefined,
     { includeSection, includeOutsideHours: true })[0];
   const status = match ? "plannedEntry" : unavailable && unavailable.status.kind !== "unconfirmed" && unavailable.status.kind !== "booking" ? "swimPlanUnavailable"
-    : facility.sections.filter(includeSection).every(section => section.reservationOnly) && facility.sections.some(includeSection)
-      ? "bookingRequired" : "unconfirmed";
+    : unavailable && unavailable.status.kind === "booking" ? "bookingRequired" : "unconfirmed";
   const badge = match ? "open" : status === "swimPlanUnavailable" ? "closed" : "unconfirmed";
   return `<section class="planned-summary" aria-labelledby="swim-plan-heading">
     <div class="planned-heading"><h2 id="swim-plan-heading">${icon("calendar", 19)}${e(t("swimPlan"))}</h2>

@@ -167,48 +167,10 @@ export function timetableHoursFor(section: Section, hours: Hours, date: string):
   return hoursFor(section, hours, date) ?? [];
 }
 
-// A restricted interval is generally bookable only with positive public
-// booking evidence — never from a booking keyword alone. A note that says
-// booking is required does not say the public can book: "Endast för
-// skolklasser; bokning krävs", "Bokning endast för föreningar" and "Kan ej
-// bokas av allmänheten" all mention booking and none is bookable by the
-// general public. Scoped or exclusionary wording therefore always fails,
-// as do eligibility-restricted notes (rehab, members-only, ...). Positive
-// evidence is an explicit public-booking indication in the note, the
-// programme label ("Allmänhetens bad", "Bokningsbart bad") or its notes,
-// or a section booking link naming a public day product ("Boka dagspa",
-// "Boka dagpass"). The model has no dedicated public-booking field, so
-// these are the only positive signals it carries; a booking link for
-// whole-pool hire ("Hyr hela bassängen", "Boka lokal") or a course
-// ("Boka simskola") is not one. An unrestricted interval records no
-// restriction and still counts; a restricted interval with no note records
-// no bookability and does not count.
-export function generallyBookable(interval: Interval, evidence?: {
-  programme?: string;
-  programmeNotes?: readonly string[];
-  bookingTitles?: readonly string[];
-}): boolean {
-  if (!interval.restricted) return true;
-  const note = interval.note ?? "";
-  const scopedText = [note, evidence?.programme ?? "", ...(evidence?.programmeNotes ?? [])].join(" ");
-  if (/rehab|anpass|funktions|medicinsk|smärta|medlem|pensionär|senior/iu.test(scopedText)) return false;
-  // Scoped to a group, or explicitly not bookable by the public.
-  if (/\b(endast|enbart)\s+för\b/iu.test(scopedText)
-    || /\bkan\s+(ej|inte)\s+bokas\b/iu.test(scopedText)
-    || /\b(ej|inte)\s+för\s+allmänheten\b/iu.test(scopedText)
-    || /\bingen\s+allmänhet\b/iu.test(scopedText)
-    || /\bför\s+(skol\w*|förening\w*|företag\w*|medlem\w*|grupper?)\b/iu.test(scopedText)) return false;
-  // Booking must actually be mentioned: a note saying nothing about
-  // booking is not booking evidence of any kind.
-  if (!/bok/iu.test(note)) return false;
-  // Positive public booking evidence: the public is named, the programme
-  // is published as bookable, a public day product is named, or a section
-  // booking link names one.
-  const publicText = [note, evidence?.programme ?? "", ...(evidence?.programmeNotes ?? [])].join(" ");
-  const dayProduct = /dag(?:spa|pass|gäst|besök|entré)|spaentr[eé]|öppet bad/iu;
-  return /allmänhet|öppet för alla|bokningsbar/iu.test(publicText)
-    || dayProduct.test(publicText)
-    || (evidence?.bookingTitles ?? []).some(title => dayProduct.test(title));
+// Only source-verified individual public access qualifies. A booking link,
+// non-restricted legacy interval or translated booking wording alone does not.
+export function generallyBookable(interval: Interval): boolean {
+  return interval.restricted === true && interval.publicBookable === true && !interval.ticketSalesClosed;
 }
 
 function publicWindowsFor(section: Section, hours: Hours, date: string, now?: Date,
@@ -377,10 +339,11 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
   // the window, never as the session end. Only generally bookable
   // intervals count: eligibility-restricted sessions (rehab, members-only)
   // are never the next bookable window for the general public.
-  const bookable = (day: string, included: Section[], checkedAt?: Date) => merge(included.flatMap(section => !section.reservationOnly ? [] : section.hours
-    .filter(group => group.kind === "swim" && includeHours(section, group) && fresh(group.source, checkedAt ?? now))
-    .flatMap(group => timetableHoursFor(section, group, day).filter(interval => generallyBookable(interval,
-      { programme: group.label, programmeNotes: group.notes, bookingTitles: (section.booking ?? []).map(link => link.title) }))
+  const bookable = (day: string, included: Section[], checkedAt?: Date, independentlyDated = false) =>
+    merge(included.flatMap(section => !section.reservationOnly ? [] : section.hours
+    .filter(group => group.kind === "swim" && includeHours(section, group) && fresh(group.source, checkedAt ?? now)
+      && (!independentlyDated || group.validFrom !== undefined && group.validFrom > date && hoursInPeriod(group, day)))
+    .flatMap(group => timetableHoursFor(section, group, day).filter(generallyBookable)
       .map(interval => {
         const gateEnd = Math.min(...section.hours.filter(entry => entry.kind === "entry")
           .flatMap(entry => hoursFor(section, entry, day) ?? [])
@@ -428,8 +391,7 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
   const today = merge(sections.flatMap(section => section.hours
     .filter(group => group.kind === "swim" && includeHours(section, group))
     .flatMap(group => (hoursFor(section, group, date) ?? [])
-      .filter(interval => section.reservationOnly ? generallyBookable(interval,
-        { programme: group.label, programmeNotes: group.notes, bookingTitles: (section.booking ?? []).map(link => link.title) }) : !interval.restricted))));
+      .filter(interval => section.reservationOnly ? generallyBookable(interval) : !interval.restricted))));
   if (!online || !sections.length) return { kind: "unconfirmed", today: intervals(today) };
   const verified = at(date, eligible, now);
   const current = verified.find(interval => minute >= interval.start && minute < interval.end);
@@ -447,8 +409,11 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
   // dated holiday/admission uncertainty (Gigantium's unknown gate,
   // Lauritsala's unknown cashier hours, Thyregod's school-holiday
   // uncertainty) stays "unconfirmed" even though a later date is verified.
+  // An unknown admission label is for actual today's swim programme, not
+  // a positive result for a future Planner date.
+  const isActualToday = date === localClock(now).date;
   const aheadToday = verified.some(interval => interval.start > minute)
-    || timetable(date, eligible, now).some(interval => interval.start > minute && interval.entryUnknown)
+    || isActualToday && timetable(date, eligible, now).some(interval => interval.start > minute && interval.entryUnknown)
     || bookable(date, eligible, now).some(interval => interval.end > minute);
   if (!aheadToday && (eligible.length < sections.length && sections.some(section => !eligible.includes(section) && !closureVerified(section)) ||
     eligible.some(section => {
@@ -477,6 +442,8 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
       const day = addDays(date, offset);
       const next = dated(day, eligible, now)[0];
       if (next) return { kind: "opens", start: next.start, date: day, today: intervals(today) };
+      const booked = bookable(day, eligible, now, true)[0];
+      if (booked) return { kind: "booking", start: booked.start, end: booked.end, date: day, today: intervals(today) };
     }
     return { kind: "unconfirmed", today: intervals(today) };
   }
@@ -489,7 +456,7 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
     // is unknown (case 1a), but a known-closed today must not be papered
     // over with a later date's window (Porvoo's Christmas Eve stays
     // "closed" even though 26 December has verified swim hours).
-    if (offset === 0) {
+    if (offset === 0 && isActualToday) {
       const unknown = timetable(day, eligible, now)
         .find(interval => interval.start > minute && interval.entryUnknown);
       if (unknown) return { kind: "opens", start: unknown.start, date: day, entryUnknown: true, today: intervals(today) };
@@ -504,7 +471,13 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
     const window = bookable(day, eligible, now).find(interval => offset > 0 || interval.end > minute);
     if (window) return { kind: "booking", start: window.start, end: window.end, date: day, today: intervals(today) };
   }
-  return { kind: "closed", today: intervals(today) };
+  // A legacy booking-only timetable without positive public access proof
+  // is unknown, not a confirmed closure. It must not hide another programme's
+  // known public booking window, searched above.
+  const unprovedBooking = eligible.some(section => section.reservationOnly && section.hours.some(group =>
+    group.kind === "swim" && includeHours(section, group) && fresh(group.source, now)
+    && (hoursFor(section, group, date) ?? []).some(interval => !generallyBookable(interval))));
+  return { kind: unprovedBooking ? "unconfirmed" : "closed", today: intervals(today) };
 }
 
 export function time(minute: number) {

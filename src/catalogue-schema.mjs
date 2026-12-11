@@ -22,7 +22,10 @@ export function isCatalogue(data, minimumFacilities = 1) {
   const bounds = value => Number.isInteger(value?.start) && Number.isInteger(value.end)
     && value.start >= 0 && value.start < value.end && value.end <= 1440;
   const interval = value => bounds(value) && optional(value.note, text) && optional(value.restricted, flag => typeof flag === "boolean");
+  const publicBookingProof = (value, isSwim) => optional(value.publicBookable, flag =>
+    flag === true && isSwim && value.restricted === true && value.ticketSalesClosed === undefined);
   const ordinaryIntervals = (entries, isSwim) => list(entries, interval) && entries.every((item, index) => {
+    if (!publicBookingProof(item, isSwim)) return false;
     if (item.ticketSalesClosed === undefined) return true;
     const before = entries[index - 1];
     return isSwim && item.ticketSalesClosed === true && item.restricted === true && item.end < 1440
@@ -67,7 +70,8 @@ export function isCatalogue(data, minimumFacilities = 1) {
       && list(section.exceptions, value => date(value?.from) && date(value.to) && validDates(value)
         && optional(value.label, text) && optional(value.kind, kind) && optional(value.floor, minute) && optional(value.cap, minute)
         && optional(value.unconfirmed, flag => flag === true)
-        && optional(value.intervals, entries => list(entries, entry => interval(entry) && entry.ticketSalesClosed === undefined)))
+        && optional(value.intervals, entries => list(entries, entry => interval(entry) && entry.ticketSalesClosed === undefined
+          && publicBookingProof(entry, value.kind === "swim"))))
       && optional(section.closure, notice) && list(section.notices, notice)
       && list(section.pools, pool => text(pool?.name) && optional(pool.temperature, temperature)
         && optional(pool.swimLength, value => Number.isFinite(value) && value > 0)

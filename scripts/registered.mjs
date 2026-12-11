@@ -341,16 +341,31 @@ function parseNossebroHours($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function explicitPublicBookingInSection($, parent, timetable, evidence) {
+  const elements = $("main h2,main h3,main p").filter((_, node) =>
+    !$(node).closest("[hidden],[aria-hidden=true i],script,template,noscript,[style*='display:none' i],[style*='display: none' i]").length).toArray();
+  const matches = elements.map((node, at) => node.name === "h2" && normal($(node).text()) === parent ? at : -1).filter(at => at >= 0);
+  if (matches.length !== 1) return false;
+  const from = matches[0];
+  const next = elements.findIndex((node, at) => at > from && node.name === "h2");
+  const content = elements.slice(from + 1, next < 0 ? undefined : next);
+  const titles = $("main h1,main h2,main h3,main h4").filter((_, node) => normal($(node).text()) === timetable).toArray();
+  return titles.length === 1 && titles[0].name === "h3" && content.includes(titles[0])
+    && content.some(node => node.name === "p" && normal($(node).text()) === evidence);
+}
+
 function parseBackeforsPublicBooking($, _venue, source, today) {
   const title = heading($, "^bokningsbara tider$");
   const table = title.parent().find("table").first();
+  const publicProof = explicitPublicBookingInSection($, "Boka som privatperson (ej förening)", "Bokningsbara tider",
+    "Privatpersoner kan boka badtid under vissa bemannade tider. Då badar du tillsammans med andra.");
   const week = emptyWeek();
   for (const row of table.find("tr").toArray()) {
     const cells = $(row).children("th,td");
     const day = weekdays.indexOf(normal(cells.first().text()).toLowerCase());
     if (day < 0) continue;
     const intervals = lines($, cells.eq(1)).flatMap(line => clockRanges(line) ?? []);
-    week[day] = intervals.map(interval => ({ ...interval, restricted: true, note: "Förbokning krävs" }));
+    week[day] = intervals.map(interval => ({ ...interval, restricted: true, ...(publicProof && { publicBookable: true }), note: "Förbokning krävs" }));
   }
   if (week.some(day => day === null) || !week.some(day => day.length)) {
     throw new Error("Missing Bäckefors public booking schedule");
@@ -1778,12 +1793,14 @@ function parseAbybadetMolndal($, _venue, source) {
 }
 
 function parseStreteredsbadet($, _venue, source) {
+  const publicProof = explicitPublicBookingInSection($, "Allmänhetens bad", "Tider för allmänhetens bad",
+    "Vill du boka dig på allmänhetens bad eller våra rehabtider, mejla: streteredsbadet@molndal.se");
   const groups = [
-    ["^Tider för allmänhetens bad$", "Allmänhetens bad", "Förbokning krävs"],
+    ["^Tider för allmänhetens bad$", "Allmänhetens bad", "Förbokning krävs", publicProof],
     ["^Tider för rehabbad$", "Rehabbad", "Rehabbad — behov av rehabilitering eller anpassat bad"],
   ];
-  return { hours: groups.map(([pattern, label, note]) => {
-    const week = molndalWeek($, pattern, row => clockRanges(row)?.map(interval => ({ ...interval, restricted: true, note })) ?? null);
+  return { hours: groups.map(([pattern, label, note, bookable]) => {
+    const week = molndalWeek($, pattern, row => clockRanges(row)?.map(interval => ({ ...interval, restricted: true, ...(bookable && { publicBookable: true }), note })) ?? null);
     if (!week.some(day => day?.length)) throw new Error("Missing Streteredsbadet opening hours: " + label);
     return makeGroup({ label, kind: "swim", poolKind: "teaching" }, week.map(day => day ?? []), source);
   }) };
