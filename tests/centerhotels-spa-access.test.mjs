@@ -55,3 +55,29 @@ test("Grandi's seed correction does not replace newer or apply future booking ev
   assert.deepEqual(future.booking, old.booking);
   assert.equal(future.reservationOnly, false);
 });
+
+test("Center Hotels replaces only exact superseded family and group claims, preserving newer reviews", async () => {
+  const snapshot = structuredClone(reviewedSeed);
+  const mid = select(snapshot, "is-midgardur-spa").sections[0];
+  const thing = select(snapshot, "is-thingholt-spa").sections[0];
+  const family = "Bóka þarf aðgang að minnsta kosti sólarhring fyrir heimsókn. Sérstakur fjölskyldutími er í boði.";
+  const familyEnglish = "Family hours 06:00–11:00 ages 6–12 with an adult, from 11:30 ages 14+ with an adult — the overview page says 'adults', flagging an inconsistency.";
+  const group = "Day visitors yes, 4,500 kr (groups of 6+ 4,700 kr incl. sparkling/beer). Age 18+; 12+ 08:00–11:00 with an adult.";
+  for (const [s, notes] of [[mid, [family, familyEnglish]], [thing, [group]]]) {
+    s.sources.visit.checkedAt = "2026-12-08T00:00:00.000Z";
+    s.visit.notes.push(...notes, "An independent retained note.");
+  }
+  const candidate = await refresh(snapshot);
+  const reviewedMid = select(candidate, "is-midgardur-spa").sections[0];
+  const reviewedThing = select(candidate, "is-thingholt-spa").sections[0];
+  assert.ok(!reviewedMid.visit.notes.includes(family) && !reviewedMid.visit.notes.includes(familyEnglish));
+  assert.match(reviewedMid.visit.notes.join(" "), /Enska síða.*íslenska síða.*ætluð fullorðnum/u);
+  assert.ok(!reviewedThing.visit.notes.includes(group));
+  assert.match(reviewedThing.visit.notes.join(" "), /4.500 kr.*staðfest verð fyrir hópa/u);
+  for (const s of [reviewedMid, reviewedThing]) assert.ok(s.visit.notes.includes("An independent retained note."));
+  for (const s of [mid, thing]) s.sources.visit.checkedAt = "2026-12-11T02:11:00.000Z";
+  const newer = await refresh(snapshot);
+  for (const id of ["is-midgardur-spa", "is-thingholt-spa"]) {
+    assert.deepEqual(select(newer, id).sections[0].visit, select(snapshot, id).sections[0].visit);
+  }
+});

@@ -121,8 +121,19 @@ function applyReviewedSections(candidate, seed, checkedAt) {
       const replacesNautholsvikPrice = candidate.market === "is" && section.id === "is-nautholsvik" &&
         reviewed.sources.visit.url === "https://reykjavik.is/en/geothermal-beach/fees" &&
         reviewedNotes.some(note => note.startsWith("Adult single admission to the managed bathing facilities is 2,100 ISK"));
-      const priorNotes = (section.visit?.notes ?? []).filter(note => !replacesNautholsvikPrice ||
-        !note.startsWith("Public day access: adults 1,500 kr, children "));
+      // Only retire exact previously published Center Hotels claims once newer scoped evidence replaces them.
+      const midgardurAgeReviewed = candidate.market === "is" && facility.id === "is-midgardur-spa" && section.id === facility.id
+        && reviewed.sources.visit.url === "https://www.centerhotels.com/is/hotel-midgardur-reykjavik-midgardur-spa"
+        && reviewedNotes.some(note => note.startsWith("Enska síða hótelsins lýsir sérstökum fjölskyldutímum"));
+      const thingholtPriceReviewed = candidate.market === "is" && facility.id === "is-thingholt-spa" && section.id === facility.id
+        && reviewed.sources.visit.url === "https://www.centerhotels.com/is/hotel-thingholt-reykjavik-thingholt-spa"
+        && reviewedNotes.some(note => note.startsWith("Stakur aðgangur kostar 4.500 kr. samkvæmt síðu Þingholts spa."));
+      const priorNotes = (section.visit?.notes ?? []).filter(note =>
+        !(replacesNautholsvikPrice && note.startsWith("Public day access: adults 1,500 kr, children ")) &&
+        !(midgardurAgeReviewed && (note === "Bóka þarf aðgang að minnsta kosti sólarhring fyrir heimsókn. Sérstakur fjölskyldutími er í boði." ||
+          note === "Family hours 06:00–11:00 ages 6–12 with an adult, from 11:30 ages 14+ with an adult — the overview page says 'adults', flagging an inconsistency.")) &&
+        !(thingholtPriceReviewed &&
+          note === "Day visitors yes, 4,500 kr (groups of 6+ 4,700 kr incl. sparkling/beer). Age 18+; 12+ 08:00–11:00 with an adult."));
       section.visit = {
         notes: [...new Set([...priorNotes, ...reviewedNotes])],
         links: [...links.values()],
