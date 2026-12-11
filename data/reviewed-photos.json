@@ -1562,6 +1562,27 @@
       "source": "https://hvammsvik.com/",
       "publisher": "hvammsvik.com",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://images.hvammsvik.com/2048/2026/06/new-drone-aerial-map.webp.webp",
+      "source": "https://hvammsvik.com/hot-springs/",
+      "publisher": "Hvammsvík",
+      "caption": "Loftmynd af laugum og leiðinni niður að strönd",
+      "cover": false
+    },
+    {
+      "url": "https://images.hvammsvik.com/1280/2024/06/Ocean-Plunge-Lower-Rock-Pool-1-1.jpg.webp",
+      "source": "https://hvammsvik.com/hot-springs/",
+      "publisher": "Hvammsvík",
+      "caption": "Lower Rock Pool og aðkoma frá ströndinni",
+      "cover": false
+    },
+    {
+      "url": "https://images.hvammsvik.com/1280/2026/08/DO01030417-3-2-scaled.jpg.webp",
+      "source": "https://hvammsvik.com/hot-springs/",
+      "publisher": "Hvammsvík",
+      "caption": "Þurrsána við sjóböðin",
+      "cover": false
     }
   ],
   "is-sundlaugin-hvolsvelli": [

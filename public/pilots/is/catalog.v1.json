@@ -7047,9 +7047,103 @@
             64.6992395,
             -20.8709453
           ],
-          "hours": [],
+          "hours": [
+            {
+              "label": "Opnunartími sundlaugar",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 600,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1200
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.husafell.is/afthreying/lindin",
+                "checkedAt": "2026-12-11T12:10:22.568Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "unconfirmed": true
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -7087,8 +7181,8 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://www.husafell.com/activities/thermal-baths",
-              "checkedAt": ""
+              "url": "https://www.husafell.is/afthreying/lindin",
+              "checkedAt": "2026-12-11T12:10:22.568Z"
             },
             "facts": {
               "url": "https://www.husafell.is/afthreying/lindin",
@@ -7096,7 +7190,7 @@
             },
             "visit": {
               "url": "https://www.husafell.is/afthreying/lindin",
-              "checkedAt": "2026-12-11T10:16:00.000Z"
+              "checkedAt": "2026-12-11T12:10:22.568Z"
             },
             "poolMeasurements": {
               "url": "https://www.husafell.is/afthreying/lindin",
@@ -7110,7 +7204,8 @@
               "Guests bathe at their own risk; pools very slippery, use handrails; no diving.",
               "Sauna vs steam: Icelandic page lists gufubað (steam); English operator page implies a sauna ('ice cold bath for sauna users') — both recorded.",
               "Stakur miði fyrir fullorðna kostar 1.900 kr. samkvæmt báðum tungumálaútgáfum. Íslenska síðan nefnir 750 kr. fyrir 10–16 ára og frítt fyrir yngri börn; enska síðan hefur misvísandi aldurstakmörk.",
-              "Báðar síður gefa 10:00–20:00 frá 1. október án ártals. Það vantar dagsetta jólatilkynningu."
+              "Báðar síður gefa 10:00–20:00 frá 1. október án ártals. Það vantar dagsetta jólatilkynningu.",
+              "Stakur miði er seldur í afgreiðslu. Tímar 10:00–20:00 eftir 1. október koma fram á báðum tungumálum. Stakur síðasti aðgangur, vatnslokun og jóladagar eru ekki tilgreindir."
             ],
             "links": [
               {
@@ -7139,6 +7234,20 @@
               "caption": "Utomhuspool",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.husafell.is/afthreying/lindin",
+              "checkedAt": "2026-12-11T12:10:22.568Z",
+              "title": "Verð í Lindinni",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.900 ISK"
+              ],
+              "terms": [
+                "Íslenska síðan nefnir 750 ISK fyrir 10–16 ára og frítt fyrir börn undir 10 ára. Enska síðan gefur misvísandi aldurstakmörk."
+              ]
+            }
           ]
         }
       ]
@@ -7163,18 +7272,196 @@
           ],
           "spaName": "Sjóböðin í Hvammsvík",
           "spaSource": "https://hvammsvik.com/",
-          "hours": [],
+          "hours": [
+            {
+              "label": "Opnunartími sjóbaða",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 630,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 630,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 630,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 630,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 630,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 630,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 630,
+                    "end": 1230
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://hvammsvik.com/opening-hours/",
+                "checkedAt": "2026-12-11T12:10:22.568Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            },
+            {
+              "label": "Aðgangur háður framboði",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://hvammsvik.com/opening-hours/",
+                "checkedAt": "2026-12-11T12:10:22.568Z"
+              },
+              "notes": []
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "unconfirmed": true
+            }
+          ],
           "notices": [],
           "pools": [
             {
-              "name": "Eight natural hot springs",
+              "name": "Lounge Pool",
+              "kind": "leisure",
+              "temperature": [
+                38,
+                38
+              ],
+              "temperatureSource": {
+                "url": "https://hvammsvik.com/about-us/faq/",
+                "checkedAt": "2026-12-11T12:10:22.568Z"
+              }
+            },
+            {
+              "name": "Upper Rock Pool",
+              "kind": "leisure",
+              "temperature": [
+                37,
+                37
+              ],
+              "temperatureSource": {
+                "url": "https://hvammsvik.com/about-us/faq/",
+                "checkedAt": "2026-12-11T12:10:22.568Z"
+              }
+            },
+            {
+              "name": "Lower Rock Pool",
               "kind": "leisure"
             },
             {
-              "name": "Ocean plunge pool (cold)",
+              "name": "Ocean Plunge Pool",
               "kind": "leisure"
+            },
+            {
+              "name": "Tidal Pool",
+              "kind": "leisure"
+            },
+            {
+              "name": "Old Hot Spring",
+              "kind": "leisure",
+              "temperature": [
+                40,
+                40
+              ],
+              "temperatureSource": {
+                "url": "https://hvammsvik.com/about-us/faq/",
+                "checkedAt": "2026-12-11T12:10:22.568Z"
+              }
+            },
+            {
+              "name": "Upper Beach Pool",
+              "kind": "leisure",
+              "temperature": [
+                38,
+                38
+              ],
+              "temperatureSource": {
+                "url": "https://hvammsvik.com/about-us/faq/",
+                "checkedAt": "2026-12-11T12:10:22.568Z"
+              }
+            },
+            {
+              "name": "Lower Beach Pool",
+              "kind": "leisure",
+              "temperature": [
+                36,
+                36
+              ],
+              "temperatureSource": {
+                "url": "https://hvammsvik.com/about-us/faq/",
+                "checkedAt": "2026-12-11T12:10:22.568Z"
+              }
             }
           ],
           "amenities": {
@@ -7214,20 +7501,20 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://hvammsvik.com/",
-              "checkedAt": ""
+              "url": "https://hvammsvik.com/opening-hours/",
+              "checkedAt": "2026-12-11T12:10:22.568Z"
             },
             "facts": {
               "url": "https://hvammsvik.com/hot-springs/",
               "checkedAt": "2026-12-10T21:26:00.000Z"
             },
             "visit": {
-              "url": "https://hvammsvik.com/hot-springs/",
-              "checkedAt": "2026-12-10T21:26:00.000Z"
+              "url": "https://hvammsvik.com/about-us/faq/",
+              "checkedAt": "2026-12-11T12:10:22.568Z"
             },
             "poolMeasurements": {
-              "url": "https://hvammsvik.com/hot-springs/",
-              "checkedAt": "2026-12-10T21:26:00.000Z"
+              "url": "https://hvammsvik.com/about-us/faq/",
+              "checkedAt": "2026-12-11T12:10:22.568Z"
             }
           },
           "visit": {
@@ -7238,7 +7525,10 @@
               "Ages 10+ only; under-18s must be accompanied by an adult 18+.",
               "Winter hours daily 10:30–20:30, last entry 19:00; Stormur Bistro 11:30–19:30. Summer 10:00–22:00, last entry 20:30; bistro 12:00–20:30.",
               "Wim Hof Method intro sessions, paddle boarding and instructed ocean swimming included in admission.",
-              "No dated Christmas hours published — restrictions appear only as booking-engine availability (operator FAQ)."
+              "No dated Christmas hours published — restrictions appear only as booking-engine availability (operator FAQ).",
+              "Sjór og sjávarföll ráða hitastigi í Ocean Plunge Pool, Lower Rock Pool og Tidal Pool. Lower Rock Pool nær allt að 37 °C og Tidal Pool allt að 35 °C samkvæmt rekstraraðila. Dýpsti punktur í sjóböðunum er rúmlega einn metri.",
+              "Rekstraraðili getur undirbúið aðgengi inn í byggingu fyrir hjólastóla. Aðkoma að laugunum sjálfum er erfið í hjólastól vegna landslags. Nákvæm færsla ofan í laugar er óstaðfest.",
+              "Almennur aðgangur í sjóböðin er bókaður sérstaklega frá gistingu. Sérlaug næturgesta við ströndina er önnur laug."
             ],
             "links": [
               {
@@ -7248,6 +7538,18 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/hvammsvik"
+              },
+              {
+                "title": "Hitastig einstakra lauga og almennur aðgangur",
+                "url": "https://hvammsvik.com/about-us/faq/"
+              },
+              {
+                "title": "Aðgengi að byggingu og gistiaðgangur",
+                "url": "https://hvammsvik.com/terms-conditions/"
+              },
+              {
+                "title": "Opnunartími og síðasti aðgangur",
+                "url": "https://hvammsvik.com/opening-hours/"
               }
             ]
           },
@@ -7262,6 +7564,42 @@
               "publisher": "hvammsvik.com",
               "caption": "Utomhuspool",
               "cover": true
+            },
+            {
+              "url": "https://images.hvammsvik.com/2048/2026/06/new-drone-aerial-map.webp.webp",
+              "source": "https://hvammsvik.com/hot-springs/",
+              "publisher": "Hvammsvík",
+              "caption": "Loftmynd af laugum og leiðinni niður að strönd",
+              "cover": false
+            },
+            {
+              "url": "https://images.hvammsvik.com/1280/2024/06/Ocean-Plunge-Lower-Rock-Pool-1-1.jpg.webp",
+              "source": "https://hvammsvik.com/hot-springs/",
+              "publisher": "Hvammsvík",
+              "caption": "Lower Rock Pool og aðkoma frá ströndinni",
+              "cover": false
+            },
+            {
+              "url": "https://images.hvammsvik.com/1280/2026/08/DO01030417-3-2-scaled.jpg.webp",
+              "source": "https://hvammsvik.com/hot-springs/",
+              "publisher": "Hvammsvík",
+              "caption": "Þurrsána við sjóböðin",
+              "cover": false
+            }
+          ],
+          "poolCount": 8,
+          "admission": [
+            {
+              "url": "https://hvammsvik.com/hot-springs/",
+              "checkedAt": "2026-12-11T12:10:22.568Z",
+              "title": "Aðgangur í sjóböðin",
+              "scope": "Natural – stakur almennur aðgangur",
+              "prices": [
+                "Natural 5.900–9.900 ISK"
+              ],
+              "terms": [
+                "Verð fer eftir komu. Aðgangur að átta sjóböðum og jarðhitasánu fylgir. Classic og Comfort eru aðrir pakkar."
+              ]
             }
           ]
         }
@@ -7624,9 +7962,123 @@
           "website": "https://en.kef.is/kefspa",
           "spaName": "KEF SPA & Fitness",
           "spaSource": "https://en.kef.is/kefspa",
-          "hours": [],
+          "hours": [
+            {
+              "label": "Opnunartími heilsulindar",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 360,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 1260
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.kef.is/kefspa",
+                "checkedAt": "2026-12-11T12:10:22.568Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            },
+            {
+              "label": "Aðgangur háður framboði",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.kef.is/kefspa",
+                "checkedAt": "2026-12-11T12:10:22.568Z"
+              },
+              "notes": []
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "unconfirmed": true
+            }
+          ],
           "notices": [],
           "pools": [],
           "amenities": {
@@ -7666,8 +8118,8 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://en.kef.is/kefspa",
-              "checkedAt": ""
+              "url": "https://www.kef.is/kefspa",
+              "checkedAt": "2026-12-11T12:10:22.568Z"
             },
             "facts": {
               "url": "https://en.kef.is/kefspa",
@@ -7678,8 +8130,8 @@
               "checkedAt": "2026-12-10T21:26:00.000Z"
             },
             "visit": {
-              "url": "https://en.kef.is/kefspa",
-              "checkedAt": "2026-12-11T10:26:07.140Z"
+              "url": "https://www.kef.is/kefspa",
+              "checkedAt": "2026-12-11T12:10:22.568Z"
             }
           },
           "visit": {
@@ -7691,12 +8143,17 @@
               "Sauna bookable for groups of up to 20 people.",
               "Versace Bar and Bröns restaurant on site (Bröns open Sat–Sun 11:30–15:00); massage suite with treatments at extra cost.",
               "Snow room and infrared cabins confirmed on the operator's own story page; hot tubs likewise.",
-              "Fullur dagsaðgangur á 8.800 kr. innifelur heilsulind, líkamsrækt, slopp, handklæði og inniskó. Ódýrari aðgangur á 6.800 kr. er fyrir líkamsrækt. Gestir geta keypt stakan aðgang án klúbbaðildar."
+              "Fullur dagsaðgangur á 8.800 kr. innifelur heilsulind, líkamsrækt, slopp, handklæði og inniskó. Ódýrari aðgangur á 6.800 kr. er fyrir líkamsrækt. Gestir geta keypt stakan aðgang án klúbbaðildar.",
+              "Íslensk síða staðfestir 06:00–21:00 virka daga og 08:00–21:00 báða helgardaga. Enska síðan nefnir aðeins laugardag. Hátíðardagar, lokun einstakra potta og síðasta innritun eru óstaðfest."
             ],
             "links": [
               {
                 "title": "Aðgangur",
                 "url": "https://en.kef.is/kefspa"
+              },
+              {
+                "title": "Íslenskur opnunartími",
+                "url": "https://www.kef.is/kefspa"
               }
             ]
           },
@@ -7707,6 +8164,20 @@
               "publisher": "Hotel Keflavík",
               "caption": "Spaavdelning",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://en.kef.is/kefspa",
+              "checkedAt": "2026-12-11T12:10:22.568Z",
+              "title": "Aðgangur í KEF SPA",
+              "scope": "Stakur dagsaðgangur í heilsulind og líkamsrækt",
+              "prices": [
+                "Heilsulind og líkamsrækt 8.800 ISK"
+              ],
+              "terms": [
+                "Innifalið eru sloppur, handklæði og inniskór. Líkamsrækt eingöngu er sérstakur 6.800 ISK miði."
+              ]
             }
           ]
         }
@@ -11561,14 +12032,122 @@
           ],
           "spaName": "Reykjaböð",
           "spaSource": "https://reykjabod.is/",
-          "hours": [],
+          "hours": [
+            {
+              "label": "Opnunartími jarðhitabaða",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1290
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1290
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1290
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://reykjabod.is/opening-hours",
+                "checkedAt": "2026-12-11T12:10:22.568Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            },
+            {
+              "label": "Aðgangur háður framboði",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://reykjabod.is/opening-hours",
+                "checkedAt": "2026-12-11T12:10:22.568Z"
+              },
+              "notes": []
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 930
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 1050
+                }
+              ]
+            }
+          ],
           "notices": [],
           "pools": [
             {
-              "name": "Baðlón (~900 m², ~38 °C)",
-              "kind": "leisure"
+              "name": "Baðlón (~900 m²)",
+              "kind": "leisure",
+              "temperature": [
+                37,
+                40
+              ],
+              "temperatureSource": {
+                "url": "https://reykjabod.is/faq",
+                "checkedAt": "2026-12-11T12:10:22.568Z"
+              }
             },
             {
               "name": "Kaldur pottur (~12 °C)",
@@ -11627,20 +12206,20 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://reykjabod.is/",
-              "checkedAt": ""
+              "url": "https://reykjabod.is/opening-hours",
+              "checkedAt": "2026-12-11T12:10:22.568Z"
             },
             "facts": {
               "url": "https://reykjabod.is/about",
               "checkedAt": "2026-12-10T22:30:00.000Z"
             },
             "visit": {
-              "url": "https://reykjabod.is/bathhouse",
-              "checkedAt": "2026-12-11T09:33:04.737Z"
+              "url": "https://reykjabod.is/faq",
+              "checkedAt": "2026-12-11T12:10:22.568Z"
             },
             "poolMeasurements": {
-              "url": "https://reykjabod.is/about",
-              "checkedAt": "2026-12-10T22:30:00.000Z"
+              "url": "https://reykjabod.is/faq",
+              "checkedAt": "2026-12-11T12:10:22.568Z"
             }
           },
           "visit": {
@@ -11653,7 +12232,9 @@
               "Lagoon 10+, bathhouse 18+. Timed entry, pre-booking highly recommended. Exit the water 30 minutes before closing.",
               "Opened 2026 (operator travel-agents page: August 2026).",
               "Guests under 18 must enter with a parent or legal guardian. One adult may accompany up to two children. Minimum age is 10 for the hot springs and 18 for the signature bathhouse.",
-              "For the 2026 holiday edition, the operator lists 10:00–16:00 on Christmas Eve and 10:00–18:00 on New Year’s Eve. Water-out is 30 minutes before those closing times."
+              "For the 2026 holiday edition, the operator lists 10:00–16:00 on Christmas Eve and 10:00–18:00 on New Year’s Eve. Water-out is 30 minutes before those closing times.",
+              "Baðlónið er 37–40 °C samkvæmt algengum spurningum. Hægt er að taka frá sérklefa með átta skápum fyrir fjölskyldur og gesti með fötlun. Ekki er tilgreind sérstök lyfta eða skábraut niður í laug.",
+              "Aðalopnunarsíða segir vetraropnun til 31. maí en Bathhouse-síðan til 30. apríl. Báðar birta sömu klukkutíma í vetur."
             ],
             "links": [
               {
@@ -11667,6 +12248,10 @@
               {
                 "title": "Bathhouse, opening and family rules",
                 "url": "https://reykjabod.is/bathhouse"
+              },
+              {
+                "title": "Almennur opnunartími",
+                "url": "https://reykjabod.is/opening-hours"
               }
             ]
           },
@@ -11689,6 +12274,20 @@
               "source": "https://www.icelandia.com/attractions/reykjabod-hot-springs",
               "publisher": "Icelandia",
               "caption": "Lagun med utsikt mot dalen"
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://reykjabod.is/",
+              "checkedAt": "2026-12-11T12:10:22.568Z",
+              "title": "Aðgangur í Reykjaböð",
+              "scope": "Stakur almennur Hot Springs Pass",
+              "prices": [
+                "Classic frá 8.900 ISK"
+              ],
+              "terms": [
+                "Signature með Bathhouse er sérpakki frá 16.900 ISK, bundinn við 18 ára og eldri."
+              ]
             }
           ]
         }
