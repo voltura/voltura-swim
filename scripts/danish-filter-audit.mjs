@@ -22,7 +22,7 @@ export function auditDanishFilters(catalogue, now, refreshCheckedAt, filterSourc
       opening: values(section.hours.filter(group => group.kind === "swim" &&
         group.week.some(day => day?.some(interval => !interval.restricted))), group => group.label, group => group.source),
       closure: field(section.closure?.text, Object.values(sources).find(source => source?.url === section.closure?.url && source?.checkedAt)),
-      spa: field(section.spaSource, section.spaSource ? { url: section.spaSource } : undefined),
+      spa: field(section.spaSource, sources.spa ?? (section.spaSource ? { url: section.spaSource } : undefined)),
       environment: field(section.environment),
       booking: field(section.reservationOnly, sources.booking),
       memberSwimming: field(section.memberSwimming, sources.membership),

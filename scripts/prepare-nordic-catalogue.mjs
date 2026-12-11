@@ -51,6 +51,7 @@ import { applyCopenhagenLiftFacts } from "./copenhagen-lift-access.mjs";
 import { applyCopenhagenPoolFilters, copenhagenPoolFilterSource } from "./copenhagen-pool-filters.mjs";
 import { aarhusPoolFilterSource, applyAarhusPoolFilters } from "./aarhus-pool-filters.mjs";
 import { applyMunicipalPoolAccess, applyMunicipalPoolFilters, municipalPoolFilterSource } from "./danish-municipal-pool-filters.mjs";
+import { applyDanishSpaFilters, danishSpaFilterSource } from "./danish-spa-filters.mjs";
 import { aarsId, isAarsSuccessor, migrateAarsSuccessor } from "./aars-successor.mjs";
 import { adapterVenueIdentityMatches, assertPageVenueIdentity, danish42CohortIds,
   exactReviewedDanish42Destination } from "./danish-42-identity.mjs";
@@ -947,20 +948,23 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const copenhagenFilters = copenhagenPoolFilterSource(snapshot.market, facility, section);
     const aarhusFilters = aarhusPoolFilterSource(snapshot.market, facility, section);
     const municipalFilters = municipalPoolFilterSource(snapshot.market, facility, section);
-    const filterUrl = copenhagenFilters?.url ?? aarhusFilters?.url ?? municipalFilters?.url ?? funenVisitorFilterSource(snapshot.market, facility, section);
+    const spaFilters = danishSpaFilterSource(snapshot.market, facility, section);
+    const filterUrl = copenhagenFilters?.url ?? aarhusFilters?.url ?? municipalFilters?.url ?? spaFilters?.url ??
+      funenVisitorFilterSource(snapshot.market, facility, section);
     const filterSources = filterUrl ? [{ url: filterUrl }] : [];
     if (municipalFilters?.access) filterSources.push({ url: municipalFilters.access.url, access: municipalFilters.access });
     for (const { url: factsUrl, access } of filterSources) {
       if (!canStartSource()) break;
       const verified = await tryNordicSource(`${facility.name} · filters · ${factsUrl}`, async () => {
         const draft = structuredClone(facility);
-        const html = await sharedDownload(factsUrl, municipalFilters && download === sourceHtml
+        const html = await sharedDownload(factsUrl, (municipalFilters || spaFilters) && download === sourceHtml
           ? url => fetchNordicSource(url, { fetchImpl, retries: 0 })
           : requiredPage);
         if (access) applyMunicipalPoolAccess(access, draft.sections[0], html, checkedAt);
         else if (copenhagenFilters) applyCopenhagenPoolFilters(copenhagenFilters, draft.sections[0], html, checkedAt);
         else if (aarhusFilters) applyAarhusPoolFilters(aarhusFilters, draft.sections[0], html, checkedAt);
         else if (municipalFilters) applyMunicipalPoolFilters(municipalFilters, draft.sections[0], html, checkedAt);
+        else if (spaFilters) applyDanishSpaFilters(spaFilters, draft.sections[0], html, checkedAt);
         else applyFunenVisitorFilters(draft, draft.sections[0], html, { url: factsUrl, checkedAt });
         validateMarketCatalogue(snapshot.market, { ...candidate, cardThumbnails: undefined, facilities: [draft] });
         return draft;
