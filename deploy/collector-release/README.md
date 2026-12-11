@@ -50,3 +50,17 @@ To retire the helper, an administrator can point `/opt/voltura-swim/current` bac
 ## Test locally
 
 On Linux with Node 26 on PATH, run `python3 -B -m unittest discover -s deploy/collector-release`. The tests use temporary directories, fixture GitHub responses, the repository's catalogue and the real Node syntax and schema checks.
+
+## Optional Swim operator access
+
+With the private SSH configuration described in docs/collection-review.md, use PowerShell 7.3 or later and run `./deploy/collector-release/SwimAccess.ps1 -CheckOnly` to test a disposable configuration on Ubuntu. Review the installer and Python helper. Running without switches installs a root-owned helper and a single sudo rule for the SSH login after an interactive sudo prompt. All processes using that login can exercise the grant. Use `-Remove` from the same revision to revoke it. Revocation checks the installed contents and leaves schedules and packages intact.
+
+On the server, supply one line of input. For example, `printf 'refresh fi\n' | sudo -n /usr/local/sbin/voltura-swim-control`. The available commands are
+
+- `refresh se` starts the existing publisher and waits for it. It can publish live data.
+- `pause se` disables the timer and `resume se` enables it. A persistent timer may catch up immediately. Active refresh jobs continue.
+- `schedule se 08,38` sets UTC minutes each hour. The normal timer jitter still applies. `reset se` removes only the helper's own override. Neither operation enables a paused timer.
+- Replace se with ax, dk, fi, is or no for the corresponding Nordic service.
+- `install sqlite`, `install pdf`, `install ocr` and `install venv` select fixed Ubuntu package groups. APT can install dependencies system-wide. No arbitrary package names, options or scripts are accepted.
+
+Check the affected service result, journal and published pointer after a refresh. Inspect timer changes with systemctl list-timers --all. The local dashboard has no access to these commands through HTTP.
