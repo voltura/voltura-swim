@@ -17,6 +17,10 @@ export function norrtaljePoolDetails(section, html, landingHtml) {
   const content = label => headings.filter((_, n) => normal($(n).text()) === label).first().nextUntil("h2");
   const pools = [], notes = [];
   if (section.id === "norrtalje-badhus") {
+    if ($("main p").toArray().some(node =>
+      /^På badet finns ett bokningsbart enskilt omklädningsrum med plats för cirka 3 personer[.] I omklädningsrummet finns tillgång till egen dusch och toalett[.]/iu.test(normal($(node).text())))) {
+      notes.push("Ett enskilt omklädningsrum för cirka tre personer med egen dusch och toalett kan bokas hos badhuset.");
+    }
     for (const node of headings.toArray()) {
       const name = normal($(node).text()), kind = headingKinds.get(name);
       if (!kind) continue;
