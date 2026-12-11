@@ -19,6 +19,7 @@ import { fetchSourceResponse, readSourceResponse, sourceDiagnostic } from "./sou
 import { applyReviewedPhotos } from "./reviewed-photos.mjs";
 import { drammenPools, fetchDrammenProgramme } from "./norwegian-drammen-hours.mjs";
 import { norwegianPools } from "./norwegian-municipal-pool-hours.mjs";
+import { applyBakkenteigenVisitorFacts, isBakkenteigenIdentity } from "./norwegian-bakkenteigen-access.mjs";
 import { isBrowserFallbackError, norwegianBrowserSource } from "./norwegian-browser-source.mjs";
 import { fetchIcelandOfficialClosure, icelandOfficialClosures } from "./iceland-official-closure-status.mjs";
 import { fetchLaugardalslaugAmenityNotice, laugardalslaugId, replaceLaugardalslaugAmenityNotice } from "./reykjavik-amenity-notice.mjs";
@@ -295,6 +296,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const finstrom = facility.id === "ax-alands-idrottscenter" && section.website === godby;
     const drammen = snapshot.market === "no" && drammenPools.get(facility.id);
     const norwegian = snapshot.market === "no" ? norwegianPools.find(entry => entry.id === facility.id) : undefined;
+    if (norwegian?.id === "no-bakkenteigen-svommehall" && !isBakkenteigenIdentity(facility, section)) continue;
     if (norwegian?.through && new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo" }).format(now) > norwegian.through) continue;
     const officialClosure = snapshot.market === "is" && icelandOfficialClosures.find(entry => entry.id === facility.id);
     const iceland = snapshot.market === "is" ? icelandPools.find(entry => entry.id === facility.id) : undefined;
@@ -435,6 +437,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           Object.assign(section, { hours: parsed.hours, exceptions,
             sources: { ...section.sources, hours: source,
               ...(parsed.hoursSupplement && { hoursSupplement: parsed.hoursSupplement }) } });
+          applyBakkenteigenVisitorFacts(snapshot.market, facility, section, source);
           const correction = parsed.visitNoteReplacement;
           if (correction && section.visit?.notes?.includes(correction.before)) {
             section.visit.notes = [...new Set(section.visit.notes.map(note => note === correction.before ? correction.after : note))];
