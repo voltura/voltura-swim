@@ -82,6 +82,10 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
     };
     const check = async (force = false): Promise<UpdateState> => {
       if (await trackInstallation()) return "ready";
+      if (force && reloadPending && registration.active?.state === "activated") {
+        onReady(registration.active);
+        return "ready";
+      }
       if (registration.active?.state === "activating") return "applying";
       if (!navigator.onLine) return "offline";
       if (pending) return pending;
@@ -107,9 +111,10 @@ export function watchForAppUpdates(path: string, onReady: (worker: ServiceWorker
     window.setInterval(foreground, 60_000);
     foreground();
     const apply = (offered: ServiceWorker, failed?: () => void) => {
-      const worker = registration.waiting ?? (registration.active === offered ? offered : null);
+      const { waiting, active } = registration;
+      const worker = waiting ?? (active === offered || reloadPending ? active : null);
       if (!worker) throw new Error("App update is no longer available");
-      requestActivation(worker, registration.active);
+      requestActivation(worker, active);
       reloadAfterActivation(worker, failed);
     };
     return { check, apply };
