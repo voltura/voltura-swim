@@ -1,3 +1,4 @@
+import { applyReviewedPhotos } from "../scripts/reviewed-photos.mjs";
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {registerHooks} from "node:module";
@@ -17,7 +18,9 @@ const general={kind:"swim",label:"Verified public",week:Array(7).fill([{start:36
 
 test("Danish metadata pilot layers evidence without overwriting existing hours or photos",async()=>{
   assert.equal(isCatalogue(snapshot),true);
-  const old=structuredClone(snapshot),prior=sections(old);
+  const old=structuredClone(snapshot);
+  applyReviewedPhotos(old.facilities); // Published snapshots already have reviewed gallery additions.
+  const prior=sections(old);
   for (const section of Object.values(prior)) {
     section.visit={notes:["Existing reviewed notes"],links:[]};
     delete section.sources.visit;
