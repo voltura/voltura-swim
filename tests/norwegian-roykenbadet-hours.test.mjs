@@ -60,6 +60,8 @@ test("Røykenbadet rejects changed rules, public-column/accordion drift and comp
   assert.notEqual(withGym,fixture);
   assert.deepEqual(read(withGym),read());
   assert.throws(()=>read(withGym.replace("Treningssenter,","Treningssenter og bad,")),/visible operational notice/u);
+  const mixedFacility = fixture.replace("</body>",`<aside role="alert"><h4>Badeanlegg og klatring 16. desember</h4><div><p>12 til 16</p></div></aside></body>`);
+  assert.throws(()=>read(mixedFacility),/visible operational notice/u);
   assert.deepEqual(read(fixture.replace("07:00 - 19:30","08:00 - 18:30")),read());
   assert.doesNotThrow(()=>read(fixture.replace("</body>","<aside hidden>Ingen publikumsbading.</aside></body>")));
 });

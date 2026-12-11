@@ -38,7 +38,7 @@ const operation = /(?:stengt|stenger|lukket|lukker|(?:^|[^\p{L}])åpner|åpen(?:
 const headingBlock = "h1,h2,h3,h4,h5,h6,summary";
 const noticeContainer = "aside,[role=alert],.alert,.notice,.message-block";
 const dateContext = /\b\d{1,2}\s*\.\s*(?:des(?:ember)?\b|jan(?:uar)?\b|12\b)|\b2026-12-\d{2}\b|\bjul(?:aften|edag)\b|\bi (?:dag|morgen)\b/iu;
-const poolContext = /\b(?:badet|badeanlegget?|bad(?:egjester|ing)?|publikumsbad(?:ing)?|basseng\p{L}*|svømmehall\p{L}*|folkebad|svømming)\b/iu;
+const poolContext = /\b(?:badet|badeanlegg(?:et)?|bad(?:egjester|ing)?|publikumsbad(?:ing)?|basseng\p{L}*|svømmehall\p{L}*|folkebad|svømming)\b/iu;
 const otherActivity = /\b(?:treningssenter\p{L}*|treningsrom\p{L}*|trening\s*(?:&|og)\s*klatring|klatring\p{L}*|kafeteria\p{L}*|kafé\p{L}*)\b/iu;
 const clock = "(?:[01]?\\d|2[0-4])(?:[.:][0-5]\\d)?";
 const alternate = new RegExp(
