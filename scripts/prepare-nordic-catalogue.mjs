@@ -1,3 +1,5 @@
+import { applyKarmoyBryneFacts, applyKarmoyBryneHours, fetchBryneSchoolDigest, karmoyBryneSources, karmoyBryneThrough, karmoyBryneVenue } from "./norwegian-karmoy-bryne.mjs";
+import { applyRandabergTysvaerFacts, applyRandabergTysvaerHours, randabergTysvaerParts, randabergTysvaerSources, randabergTysvaerVenue } from "./norwegian-randaberg-tysvaer.mjs";
 import { applyTrondelagFacts, applyTrondelagHours, trondelagParts, trondelagSources, trondelagVenue } from "./norwegian-trondelag-visit.mjs";
 import { applyRyfylkeFacts, applyRyfylkeHours, fetchSaudaPoster, ryfylkeParts, ryfylkeSources, ryfylkeVenue } from "./norwegian-ryfylke-holiday.mjs";
 import { applyDragFacts, checkDragFacts, dragUrl, isDragVenue } from "./norwegian-drag-facts.mjs";
@@ -374,6 +376,77 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           const inputs=Object.fromEntries(await Promise.all(keys.map(async key=>[key,await page(key)])));
           const next=structuredClone(candidate.facilities[index]);
           if (apply(ryfylke,inputs,next.sections[0],checkedAt)) {
+            validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[next]});
+            candidate.facilities[index]=next;
+            candidate.generatedAt=checkedAt;
+          }
+        } catch(error) {
+          report(facility.id+" "+kind+": "+sourceDiagnostic(error.message));
+        }
+      }
+      continue;
+    }
+    const karmoyBryne=karmoyBryneVenue(snapshot.market,facility,section);
+    if(karmoyBryne) {
+      if (!canStartSource()) {
+        onBudgetReached(facility.id);
+        report("Nordic no: source refresh budget reached; preserving unprocessed venues");
+        break;
+      }
+      const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(now);
+      let html;
+      try {
+        html=await fetchNordicSource(karmoyBryneSources[karmoyBryne],{fetchImpl});
+      } catch(error) {
+        report(facility.id+" municipal source: "+sourceDiagnostic(error.message));
+        continue;
+      }
+      for(const kind of ["hours","visitor facts"]) {
+        if(kind==="hours"&&today>karmoyBryneThrough(karmoyBryne)) continue;
+        try {
+          const next=structuredClone(candidate.facilities[index]);
+          let school;
+          if(kind==="hours"&&karmoyBryne==="b") {
+            const [index,digest]=await Promise.all([
+              fetchNordicSource(karmoyBryneSources.schoolIndex,{fetchImpl}),
+              fetchBryneSchoolDigest(fetchImpl),
+            ]);
+            school={index,digest};
+          }
+          const changed=kind==="hours"?
+            applyKarmoyBryneHours(karmoyBryne,html,school,next.sections[0],checkedAt):
+            applyKarmoyBryneFacts(karmoyBryne,html,next.sections[0],checkedAt);
+          if(changed) {
+            validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[next]});
+            candidate.facilities[index]=next;
+            candidate.generatedAt=checkedAt;
+          }
+        } catch(error) {
+          report(facility.id+" "+kind+": "+sourceDiagnostic(error.message));
+        }
+      }
+      continue;
+    }
+    const randabergTysvaer=randabergTysvaerVenue(snapshot.market,facility,section);
+    if(randabergTysvaer) {
+      if(!canStartSource()) {
+        onBudgetReached(facility.id);
+        report("Nordic no: source refresh budget reached; preserving unprocessed venues");
+        break;
+      }
+      const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(now);
+      const pages=new Map();
+      const page=key=>{
+        if(!pages.has(key))pages.set(key,fetchNordicSource(randabergTysvaerSources[key],{fetchImpl}));
+        return pages.get(key);
+      };
+      for(const [kind,apply] of [["hours",applyRandabergTysvaerHours],["facts",applyRandabergTysvaerFacts]]) {
+        const parts=randabergTysvaerParts(randabergTysvaer,kind,today);
+        if(!parts.length) continue;
+        try {
+          const inputs=Object.fromEntries(await Promise.all(parts.map(async key=>[key,await page(key)])));
+          const next=structuredClone(candidate.facilities[index]);
+          if(apply(randabergTysvaer,inputs,next.sections[0],checkedAt)) {
             validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[next]});
             candidate.facilities[index]=next;
             candidate.generatedAt=checkedAt;
