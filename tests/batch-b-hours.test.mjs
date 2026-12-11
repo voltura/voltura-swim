@@ -77,12 +77,14 @@ test("Pajala malformed publication retains the previous Swedish source stamp and
   const old = JSON.parse(await readFile(new URL("../public/data/catalog.v1.json", import.meta.url), "utf8"))
     .facilities.find(facility => facility.id === "pajala-badhus");
   old.sections[0].sources.hours.checkedAt = priorStamp;
-  const [retained] = await importRegistered(async url => {
+  const result = await importRegistered(async url => {
     if (url === venue("pajala-badhus").url) return '<main><p class="last-update-date">Senast uppdaterad 18 nov. 2026</p><table><tr><th>Öppettider</th><th>bad allmänhet</th></tr><tr><td>Måndag</td><td>Skolbad 10.00-13.00</td></tr></table></main>';
     throw new Error("Unrelated source");
   }, async (_, action, fallback) => {
     try { return await action(); } catch { return fallback; }
   }, { facilities: [old] }, "2026-12-11T01:00:00Z", "2026-12-11");
+  const retained = result.find(facility => facility.id === old.id);
+  assert.ok(retained);
   assert.deepEqual(retained.sections[0].hours, old.sections[0].hours);
   assert.deepEqual(retained.sections[0].exceptions, old.sections[0].exceptions);
   assert.equal(retained.sections[0].sources.hours.checkedAt, priorStamp);
