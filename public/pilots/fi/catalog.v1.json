@@ -4444,16 +4444,28 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/hakunilan-uimahalli",
+                "checkedAt": "2026-12-11T08:16:47.037Z"
+              }
             },
             "hotTub": {
               "available": null
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/hakunilan-uimahalli",
+                "checkedAt": "2026-12-11T08:16:47.037Z"
+              }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/hakunilan-uimahalli",
+                "checkedAt": "2026-12-11T08:16:47.037Z"
+              }
             }
           },
           "schedules": [],
@@ -4466,11 +4478,18 @@
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505797",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "visit": {
+              "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/hakunilan-uimahalli",
+              "checkedAt": "2026-12-11T08:16:47.037Z"
             }
           },
           "visit": {
             "notes": [
-              "Tarkista opetusaltaan remontin ja varattujen vuorojen tilanne ennen käyntiä."
+              "Tarkista opetusaltaan remontin ja varattujen vuorojen tilanne ennen käyntiä.",
+              "25 metrin pääaltaaseen pääsee loivia portaita tai enintään 130 kg:n allasnosturilla. Henkilökunta auttaa nosturin käytössä. Terapia-altaassa on luiska; lastenaltaaseen ei ole esteetöntä pääsyä. Hallissa on erillinen esteetön pukutila ja pesutila.",
+              "Naisten ja miesten pukutilojen yhteydessä on kummassakin kaksi tavallista saunaa, miedompi ja kuumempi. Terapia-altaan yhteydessä on erilliset höyrysaunat. Kaupungin 11.12.2026 tarkistetun ilmoituksen mukaan naisten höyrysauna on poissa käytöstä.",
+              "Hallissa on kuntosali ja ohjattua vesiliikuntaa. Terapia-altaassa on myös omatoimista virtuaalivesijumppaa; ohjatut ryhmät varaavat osan altaasta julkaistuina aikoina."
             ],
             "links": [
               {
@@ -4488,6 +4507,10 @@
               {
                 "url": "https://www.vantaa.fi/fi/ajankohtaista/uutinen/korjaustoita-hakunilan-uimahallissa-ja-vetokannaksen-talviuimapaikalla-korson-uimahalli-sulkeutuu-ensi-kevaana",
                 "title": "Opetusaltaan remontti"
+              },
+              {
+                "title": "Kaupungin esteettömyysvideo",
+                "url": "https://www.youtube.com/watch?v=Y9vTALg7C9s"
               }
             ]
           },
@@ -17747,7 +17770,11 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/korson-uimahalli",
+                "checkedAt": "2026-12-11T08:16:47.037Z"
+              }
             },
             "hotTub": {
               "available": null
@@ -17769,10 +17796,18 @@
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505857",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "visit": {
+              "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/korson-uimahalli",
+              "checkedAt": "2026-12-11T08:16:47.037Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Hallissa on yksi 25 metrin allas ja neljä rataa. Altaaseen edellytetään 25 metrin uimataitoa. Erillistä opetusallasta ei ole. Pääaltaaseen ei ole esteetöntä pääsyä eikä hallissa ole erillistä esteetöntä pukutilaa.",
+              "Sauna on pukutilan yhteydessä. Kaupungin esteettömyystietojen mukaan saunaan mahtuu yksi pyörätuoli.",
+              "Kaupungin tiedotteen mukaan Korson uimahalli suljetaan 31.3.2027."
+            ],
             "links": [
               {
                 "title": "Aukiolo ja sisäänpääsy",
@@ -17785,6 +17820,10 @@
               {
                 "title": "CC BY 4.0",
                 "url": "https://creativecommons.org/licenses/by/4.0/"
+              },
+              {
+                "title": "Kaupungin tiedote Korson uimahallin sulkemisesta",
+                "url": "https://www.vantaa.fi/fi/ajankohtaista/uutinen/korjaustoita-hakunilan-uimahallissa-ja-vetokannaksen-talviuimapaikalla-korson-uimahalli-sulkeutuu-ensi-kevaana"
               }
             ]
           },
