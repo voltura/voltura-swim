@@ -81,6 +81,7 @@ import { roykenbadetPool } from "./norwegian-roykenbadet-hours.mjs";
 //   parseKippermoenPool and README.md. Do not wire it as a week parser.
 // See README.md for the full per-venue validation status.
 import { load } from "cheerio";
+import { bakkenteigenPublicAdapter } from "./norwegian-bakkenteigen-access.mjs";
 import { askerPublicPool } from "./norwegian-asker-public-hours.mjs";
 import { larvikPools } from "./norwegian-larvik-pool-hours.mjs";
 import { solaPools } from "./norwegian-sola-pool-hours.mjs";
@@ -2397,7 +2398,7 @@ export const norwegianPools = [
   { id: "no-ringeriksbadet", url: ringeriksbadetPoolUrl, parse: parseRingeriksbadetPool, browser: true },
   { id: "no-hoyangerbadet", url: hoyangerbadetPoolUrl, parse: parseHoyangerbadetPool, browser: true },
   { id: "no-moldebadet", url: moldebadetPoolUrl, parse: parseMoldebadetPool },
-  { id: "no-bakkenteigen-svommehall", url: bakkenteigenPoolUrl, parse: parseBakkenteigenPool },
+  bakkenteigenPublicAdapter(parseBakkenteigenPool),
   { id: "no-langevag-rode-kors-basseng", url: langevagPoolUrl, parse: parseLangevagPool },
   { id: "no-leknes-svommehall", url: lofotenArenaPoolUrl, parse: parseLofotenArenaPool },
   { id: "no-osbadet", url: osbadetPoolUrl, parse: parseOsbadetPool },
