@@ -1,10 +1,13 @@
 import {createHash} from "node:crypto";
+import {isDeepStrictEqual as same} from "node:util";
 import {load} from "cheerio";
 import {fetchSourceResponse, readSourceResponse} from "./source-response.mjs";
 
 const urls={
   brande:"https://www.brande-hallerne.dk/aabningstider/",
   poster:"https://www.brande-hallerne.dk/wp-content/uploads/2019/02/SvoemAabenNy25-scaled.jpg",
+  brandeContact:"https://www.brande-hallerne.dk/kontakt/",
+  brandeSwim:"https://www.brande-hallerne.dk/idraetsfaciliteter/svoemmecenter/",
   sportspark:"https://sportspark.dk/svoemmehal-badeland/",
   theme:"https://sportspark.dk/wp-content/themes/sportspark-2026/assets/js/main.js",
   tilst:"https://tstsvomning.klub-modul.dk/cms/TeamEnrollmentAlt.aspx?TeamNameID=1420",
@@ -71,14 +74,35 @@ function inspect(html,key) {
   return proofRoot(html);
 }
 function schedule(source,groups,exceptions=[]) {
-  const base={source,validFrom:reviewedFrom,validTo:westTilstThrough,notes:[]};
-  const hours=groups.map(group=>({...base,kind:"swim",facilityOnly:true,...group}));
-  hours.push({...base,kind:"entry",label:"Sidste indgang ikke oplyst",week:Array(7).fill(null)});
+  const base={source,validFrom:reviewedFrom,validTo:westTilstThrough};
+  const hours=groups.map(group=>({...base,kind:"swim",facilityOnly:true,notes:[],...group}));
+  hours.push({...base,kind:"entry",label:"Sidste indgang ikke oplyst",week:Array(7).fill(null),notes:[]});
   return {hours,exceptions,preserveExistingExceptions:exceptions.length===0};
+}
+const knownPools={
+  brande:[{name:"25 m bassin",kind:"lap",length:25,lanes:6},{name:"Børnebassin/baby-plaskebassin",kind:"leisure",temperature:[32,32]},
+    {name:"Varmtvandsbassin",kind:"leisure",temperature:[34,34]}],
+  sportspark:[{name:"25m bassin",kind:"lap",length:25,lanes:5,temperature:[27,27]},{name:"Varmtvandsbassin",kind:"leisure",temperature:[32,32]},
+    {name:"Soppebassin",kind:"leisure",temperature:[32,32]}],
+  tilst:[{name:"25 meter bassin",kind:"lap",length:25,lanes:6}],
+};
+const sportsParkProgramme="Offentlig svømning i svømmehallen";
+const tilstEntryNote="Køb billet hos livredderen; 50 minutters svømning. Under 18 år kun med forælder.";
+function ownedSportsWeek(week) {
+  return Array.isArray(week)&&week.length===7&&week.every(day=>Array.isArray(day)&&day.length<=5&&day.every((iv,i)=>
+    iv&&Number.isInteger(iv.start)&&Number.isInteger(iv.end)&&iv.start>=0&&iv.end<1440&&iv.start<iv.end&&
+    (!i||iv.start>=day[i-1].end)&&Object.keys(iv).every(key=>["start","end","note"].includes(key))&&
+    (iv.note===undefined||iv.note==="Kun svømmehallen.")));
+}
+function ownedHours(key,prior,hours) {
+  if(key==="brande") return same(hours,brandeProjection(prior).hours);
+  if(key==="sportspark") return hours.length===2&&ownedSportsWeek(hours[0].week)&&
+    same(hours,schedule(prior,[{label:sportsParkProgramme,week:hours[0].week}]).hours);
+  return same(hours,tilstProjection(prior,[]).hours);
 }
 const sites={
   brande:{name:"Brande Svømmecenter",operator:"Brande Hallerne",municipality:"Ikast-Brande",point:[55.9417338,9.1240425],
-    address:"Ole Bendix Vej 1, 7330 Brande",website:"https://www.brande-hallerne.dk/idraetsfaciliteter/svoemmecenter/",supplement:urls.poster},
+    address:"Ole Bendix Vej 1, 7330 Brande",website:urls.brandeSwim,supplement:urls.poster},
   sportspark:{name:"Sportspark Blåvandshuk",operator:"",municipality:"Varde",point:[55.6269905,8.2747328],
     address:"Strandvejen 2, 6840 Oksbøl",website:urls.sportspark,supplement:urls.theme+"?ver="},
   tilst:{name:"Tilst Skole Svømmehal",operator:"TST Svømning",municipality:"Aarhus",point:[56.188295,10.110577],
@@ -91,13 +115,14 @@ function guardDestination(key,{facility,section,source}) {
   if(facility?.id!==supported[key]||section?.id!==supported[key]||facility.sections?.length!==1||
     facility.name!==selected.name||section.name!==selected.name||facility.operator!==selected.operator||
     facility.municipality!==selected.municipality||section.address!==selected.address||section.website!==selected.website||
-    section.location?.length!==2||section.location.some((value,i)=>value!==selected.point[i])) throw reason("catalogue venue identity changed");
+    section.location?.length!==2||section.location.some((value,i)=>value!==selected.point[i])||
+    !same(section.pools,knownPools[key])) throw reason("catalogue venue or basin identity changed");
   const prior=section.sources?.hours, supplemental=section.sources?.hoursSupplement;
-  if(!section.hours.length&&prior?.checkedAt===""&&prior.url===selected.website&&!supplemental) return;
+  if(!section.hours.length&&same(prior,{url:selected.website,checkedAt:""})&&!supplemental) return;
   if(prior?.url!==urls[key]||!Number.isFinite(Date.parse(prior.checkedAt))||Date.parse(prior.checkedAt)>=Date.parse(source?.checkedAt)||
-    supplemental?.checkedAt!==prior.checkedAt||(key==="sportspark"?!supplemental?.url?.startsWith(selected.supplement):supplemental?.url!==selected.supplement)||
-    !section.hours.length||section.hours.some(g=>g.source?.url!==prior.url||g.source?.checkedAt!==prior.checkedAt||
-      g.validFrom!==reviewedFrom||g.validTo!==westTilstThrough)) throw reason("independent incumbent hours retained");
+    !same(prior,{url:urls[key],checkedAt:prior.checkedAt})||!same(supplemental,{url:supplemental?.url,checkedAt:prior.checkedAt})||
+    (key==="sportspark"?!(supplemental?.url?.startsWith(selected.supplement)&&/^\d+$/u.test(supplemental.url.slice(selected.supplement.length))):
+      supplemental?.url!==selected.supplement)||!ownedHours(key,prior,section.hours)) throw reason("independent incumbent hours retained");
 }
 function scopedSource(key,source,id) {
   if(source?.url!==urls[key]||id!==supported[key]||!Number.isFinite(Date.parse(source.checkedAt))) throw reason("venue provenance changed");
@@ -134,6 +159,42 @@ function brande(html,source,id,extra) {
   if(!(extra instanceof Uint8Array)||digest(extra)!==reviewedPoster) throw reason("Brande poster bytes changed");
   return {...brandeProjection(source),hoursSupplement:{url:urls.poster,checkedAt:source.checkedAt}};
 }
+function visible($,n) {
+  const match=$(n);
+  return !match.closest("[hidden],[aria-hidden=true i],[inert],template,noscript").length &&
+    !match.add(match.parents()).toArray().some(node=>/(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/iu.test(node.attribs?.style??""));
+}
+function canonical(html,url) {
+  const $=proofRoot(html);
+  if(exactly($('head link[rel="canonical" i]'),"Brande canonical route").attr("href")!==url) throw reason("Brande canonical route changed");
+  return $;
+}
+export function brandeSupportingIdentity(contact,swim) {
+  const addressPage=canonical(contact,urls.brandeContact), swimPage=canonical(swim,urls.brandeSwim);
+  const a=addressPage, w=swimPage;
+  const heading=exactly(a("article.single-page-content h2").filter((_,n)=>visible(a,n)&&clean(a(n).text())==="Brande Hallerne"),"Brande contact name");
+  const addresses=a("article.single-page-content p").filter((_,n)=>{
+    const text=clean(a(n).clone().find("br").replaceWith(" ").end().text());
+    return visible(a,n)&&text==="Ole Bendix Vej 1 7330 Brande";
+  });
+  const addressNode=exactly(addresses,"Brande signed contact address").clone();
+  addressNode.find("br").replaceWith(", ");
+  exactly(w("div.page-heading h1").filter((_,n)=>visible(w,n)&&clean(w(n).text())==="Svømmehal"),"Brande pool headline");
+  const links=w("a[href]").filter((_,n)=>visible(w,n)&&clean(w(n).text())==="Åbningstider");
+  if(!links.length||links.toArray().some(node=>node.attribs.href!==urls.brande)) throw reason("Brande pool timetable is no longer linked");
+  return {name:clean(heading.text()),address:clean(addressNode.text())};
+}
+async function collectBrande(args) {
+  guardDestination("brande",args);
+  const {source,facility,fetchImpl=globalThis.fetch}=args;
+  const html=await extraRead(urls.brande,"text",fetchImpl);
+  inspect(html,"brande");
+  const poster=await extraRead(urls.poster,"bytes",fetchImpl);
+  const contact=await extraRead(urls.brandeContact,"text",fetchImpl);
+  const swim=await extraRead(urls.brandeSwim,"text",fetchImpl);
+  const identity=brandeSupportingIdentity(contact,swim);
+  return {...brande(html,source,facility.id,poster),identity};
+}
 function themeUrl($) {
   const nodes=$("head script[src],body script[src]").filter((_,n)=>n.attribs.src.startsWith(urls.theme+"?ver="));
   const canonical=exactly(nodes,"Sportspark theme witness").attr("src");
@@ -166,7 +227,7 @@ export function sportsparkWidgetProjection(data,source,day) {
   if(!override||typeof override!=="object"||Object.keys(override).length!==0) throw reason("dated widget notice needs review");
   const days=data.by_day.map(daily);
   if(!days.some(ivs=>ivs.length)) throw reason("empty widget");
-  return schedule(source,[{label:"Offentlig svømning i svømmehallen",week:days.slice(1).concat(days.slice(0,1))}]);
+  return schedule(source,[{label:sportsParkProgramme,week:days.slice(1).concat(days.slice(0,1))}]);
 }
 function sportspark(html,source,id,extra) {
   const day=scopedSource("sportspark",source,id);
@@ -215,14 +276,16 @@ function tilst(html,source,id,extra) {
   if(!$("script").toArray().map(n=>$(n).text()).some(text=>text.includes("/cms/include/api/json/closingdaysjson.aspx?year="))) {
     throw reason("Tilst dated closing witness detached");
   }
-  const exceptions=tilstClosureEvidence(extra?.closures);
+  return {...tilstProjection(source,tilstClosureEvidence(extra?.closures)),hoursSupplement:{url:urls.closure,checkedAt:source.checkedAt}};
+}
+function tilstProjection(source,exceptions) {
   const week=[null,null,[window("19:00","21:00")],null,null,null,null];
   const result=schedule(source,[{label:publicLabel,week}],exceptions);
-  result.hours.at(-1).notes.push("Køb billet hos livredderen; 50 minutters svømning. Under 18 år kun med forælder.");
-  return {...result,hoursSupplement:{url:urls.closure,checkedAt:source.checkedAt}};
+  result.hours.at(-1).notes.push(tilstEntryNote);
+  return result;
 }
 export const westAndTilstRemainingPools=[
-  {id:supported.brande,url:urls.brande,parse:brande,extraUrl:urls.poster,extra:args=>{
+  {id:supported.brande,url:urls.brande,parse:brande,collect:collectBrande,extraUrl:urls.poster,extra:args=>{
     guardDestination("brande",args);
     return extraRead(urls.poster,"bytes",args.fetchImpl??globalThis.fetch);
   }},

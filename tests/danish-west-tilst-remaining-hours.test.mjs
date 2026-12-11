@@ -1,13 +1,16 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  sportsparkWidgetProjection,tilstClosureEvidence,westAndTilstRemainingPools as pools,westTilstEvidence,westTilstSources as urls,
+  brandeSupportingIdentity,sportsparkWidgetProjection,tilstClosureEvidence,westAndTilstRemainingPools as pools,westTilstEvidence,westTilstSources as urls,
 } from "../scripts/danish-west-tilst-remaining-hours.mjs";
 import {hoursFor,plannedSwimWindows} from "../src/availability.ts";
+import {adapterVenueIdentityMatches} from "../scripts/danish-42-identity.mjs";
 import {readSourceResponse} from "../scripts/source-response.mjs";
 const checkedAt="2026-12-11T13:49:00.000Z";
 const now=new Date(checkedAt);
 const format=(start,end)=>({start,end});
+const dkSeed=JSON.parse(await (await import("node:fs/promises")).readFile(new URL("../public/pilots/dk/catalog.v1.json",import.meta.url),"utf8"));
+const destination=p=>{const facility=dkSeed.facilities.find(f=>f.id===p.id);return {facility,section:facility.sections[0]};};
 const find=fragment=>pools.find(p=>p.id.includes(fragment));
 const source=p=>({url:p.url,checkedAt});
 const fixture=()=>({source:"google",last_sync:"2026-10-26 02:30:55",overrides:[],by_day:[
@@ -71,15 +74,48 @@ test("official supplementary transport refuses replacement destinations and blan
 
 test("catalogue identity and incumbent provenance guard reject before supplemental transport",async()=>{
   const p=find("brande");
-  const data=JSON.parse(await (await import("node:fs/promises")).readFile(new URL("../public/pilots/dk/catalog.v1.json",import.meta.url),"utf8"));
-  const facility=data.facilities.find(f=>f.id===p.id), section=facility.sections[0];
+  const {facility,section}=destination(p);
   const fetchImpl=async()=>{throw Error("transport reached");};
   const args={facility,section,source:source(p),fetchImpl};
   await assert.rejects(async()=>p.extra(args),/transport reached/);
   const mismatch=structuredClone(section);mismatch.location=[55,9];
-  await assert.rejects(async()=>p.extra({...args,section:mismatch}),/venue identity changed/);
+  await assert.rejects(async()=>p.extra({...args,section:mismatch}),/venue or basin identity changed/);
   const foreign=structuredClone(section);foreign.sources.hours.url="https://example.test/other/";
   await assert.rejects(async()=>p.extra({...args,section:foreign}),/incumbent hours retained/);
+});
+
+test("Brande supporting authority binds same pool and address to exact current timetable",()=>{
+  const header=url=>'<html><head><link rel="canonical" href="'+url+'"></head><body>';
+  const contact=header(urls.brandeContact)+'<article class="single-page-content"><h2>Brande Hallerne</h2><p>Ole Bendix Vej 1<br>7330 Brande</p></article></body></html>';
+  const swim=header(urls.brandeSwim)+'<div class="page-heading"><h1>Svømmehal</h1></div><a href="'+urls.brande+'">Åbningstider</a></body></html>';
+  const {facility}=destination(find("brande"));
+  const proof=brandeSupportingIdentity(contact,swim);
+  assert.deepEqual(proof,{name:"Brande Hallerne",address:"Ole Bendix Vej 1, 7330 Brande"});
+  assert.equal(adapterVenueIdentityMatches(proof,facility),true);
+  assert.throws(()=>brandeSupportingIdentity(contact.replace("Bendix Vej 1","Bendix Vej 2"),swim),/address/);
+  assert.throws(()=>brandeSupportingIdentity(contact.replace("<article ",'<article hidden '),swim),/contact name/);
+  assert.throws(()=>brandeSupportingIdentity(contact,swim.replace(urls.brandeSwim,urls.brande)),/canonical route changed/);
+  assert.throws(()=>brandeSupportingIdentity(contact,swim.replace(urls.brande+'"',urls.brande+'wrong/"')),/timetable is no longer linked/);
+});
+
+test("rotating owned Sportspark programme renews, independent hours and exact basin remaps do not",async()=>{
+  for(const name of ["brande","sportspark"]){
+    const p=find(name),{facility,section}=destination(p);
+    const remap=structuredClone(section);
+    remap.pools=[{name:"Replacement aquatics",kind:"lap",length:12}];
+    const args={source:source(p),facility,section:remap,fetchImpl:async()=>{throw Error("transport reached");}};
+    await assert.rejects(async()=>p.extra(args),/venue or basin identity changed/);
+  }
+  const p=find("sportspark"),{facility,section}=destination(p),earlier={...source(p),checkedAt:"2026-12-11T13:42:00.000Z"};
+  const live=fixture();live.by_day[2][1].close="17:00";
+  const old=sportsparkWidgetProjection(live,earlier,"2026-12-11");
+  const owned={...section,hours:old.hours,sources:{...section.sources,hours:earlier,hoursSupplement:{url:urls.theme+"?ver=1",checkedAt:earlier.checkedAt}}};
+  const args={source:source(p),facility,section:owned,html:"<p>unavailable for demonstration</p>"};
+  await assert.rejects(p.extra(args),/reviewed visible edition changed/);
+  const gate=structuredClone(owned);gate.hours.at(-1).week[1]=[{start:360,end:480}];
+  await assert.rejects(p.extra({...args,section:gate}),/independent incumbent hours retained/);
+  const programme=structuredClone(owned);programme.hours[0].label="12 m";
+  await assert.rejects(p.extra({...args,section:programme}),/independent incumbent hours retained/);
 });
 
 test("opt-in exact native Brande and Sportspark, primary mutations; Tilst blank closure witness held",{
@@ -94,8 +130,14 @@ test("opt-in exact native Brande and Sportspark, primary mutations; Tilst blank 
       t.diagnostic("Tilst official calendar returned empty HTTP200, so no publication.");
       continue;
     }
-    const extra=await p.extra({html,fetchImpl});
+    const d=destination(p);
+    const extra=await p.extra({html,fetchImpl,...d,source:source(p)});
     const result=p.parse(html,source(p),p.id,extra),s=section(result);
+    if(p.collect) {
+      const completed=await p.collect({...d,fetchImpl,source:source(p)});
+      assert.equal(adapterVenueIdentityMatches(completed.identity,d.facility),true);
+      assert.deepEqual(completed.hours,result.hours);
+    }
     assert.deepEqual(s.exceptions,[]);
     assert.equal(s.preserveExistingExceptions,true);
     assert.equal(s.hours[0].validTo,"2026-12-20");
