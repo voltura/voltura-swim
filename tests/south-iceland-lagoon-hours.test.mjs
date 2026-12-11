@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { hoursFor, plannedSwimWindows } from "../src/availability.ts";
-import { fontanaHoursUrl, laugarasHoursUrl, secretHoursUrl,
-  parseFontanaLagoonHours, parseLaugarasLagoonHours, parseSecretLagoonHours } from "../scripts/south-iceland-lagoon-hours.mjs";
+import { fontanaHoursUrl, hrunalaugHoursUrl, laugarasHoursUrl, secretHoursUrl,
+  parseFontanaLagoonHours, parseHrunalaugHours, parseLaugarasLagoonHours, parseSecretLagoonHours } from "../scripts/south-iceland-lagoon-hours.mjs";
 
 const now = new Date("2026-12-11T09:35:00Z");
 const checkedAt = now.toISOString();
@@ -36,4 +36,16 @@ test("Secret Lagoon requires a scoped pool end and Fontana applies its water-out
   assert.deepEqual(parsed.hours[0].week[0], [{ start: 660, end: 1230 }]);
   assert.deepEqual(parsed.exceptions.map(entry => entry.intervals[0].end), [930, 1050]);
   assert.throws(() => parseFontanaLagoonHours(fontana.replace("30 minutes", "15 minutes"), source(fontanaHoursUrl)), /Missing captured/u);
+});
+
+test("Hrunalaug has a later start on 27 December and publishes no guaranteed timed entry", () => {
+  const html = lines(["Opening hours during Christmas", "December 24th & 31st: Open from 10:00 to 16:00",
+    "December 27th: Open from 11:30 to 20:00", "All other days: Open from 10:00 to 20:00",
+    "Winter season November 1st - March 14th", "10:00 - 20:00", "Access outside opening hours is not permitted"]);
+  const section = { ...parseHrunalaugHours(html, source(hrunalaugHoursUrl)), holidays: [] };
+  const date = "2026-12-27";
+  assert.deepEqual(hoursFor(section, section.hours[0], date), [{ start: 690, end: 1200 }]);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-24"), [{ start: 600, end: 960 }]);
+  assert.deepEqual(plannedSwimWindows(section, section.hours[0], now, { date, minute: 720, duration: 30 }), []);
+  assert.throws(() => parseHrunalaugHours(html.replace("11:30", "10:30"), source(hrunalaugHoursUrl)), /Missing captured/u);
 });

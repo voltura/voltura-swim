@@ -139,6 +139,7 @@ const slugToId = {
   "thelamork": "is-thelamork",
   "myvatn-nature-baths": "is-myvatn-nature-baths",
   "laugaras-lagoon": "is-laugaras-lagoon",
+  hrunalaug: "is-hrunalaug",
   "secret-lagoon": "is-secret-lagoon",
   "laugarvatn-fontana": "is-laugarvatn-fontana",
   "fludir": "is-sundlaugin-a-fludum",
@@ -189,8 +190,8 @@ const descriptors = [
   fludirPoolForRefresh(),
 ];
 
-if (descriptors.length !== 71) {
-  throw new Error(`Iceland descriptors changed: expected 71, found ${descriptors.length}`);
+if (descriptors.length !== 72) {
+  throw new Error(`Iceland descriptors changed: expected 72, found ${descriptors.length}`);
 }
 if (new Set(descriptors.map(entry => entry.slug)).size !== descriptors.length) {
   throw new Error("Iceland descriptors contain duplicate slugs");
@@ -219,6 +220,6 @@ export const icelandPools = descriptors
 if (new Set(icelandPools.map(entry => entry.id)).size !== icelandPools.length) {
   throw new Error("Iceland registry contains duplicate catalogue ids");
 }
-if (icelandPools.length !== 69) {
-  throw new Error(`Iceland registry changed: expected 69 wired venues, found ${icelandPools.length}`);
+if (icelandPools.length !== 70) {
+  throw new Error(`Iceland registry changed: expected 70 wired venues, found ${icelandPools.length}`);
 }

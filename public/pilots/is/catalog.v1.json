@@ -5440,9 +5440,120 @@
           ],
           "spaName": "Hrunalaug",
           "spaSource": "https://hrunalaug.is/",
-          "hours": [],
+          "hours": [
+            {
+              "label": "Opnunartími lóns",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 600,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1200
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://hrunalaug.is/",
+                "checkedAt": "2026-12-11T10:00:42.728Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            },
+            {
+              "label": "Aðgangur háður framboði",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://hrunalaug.is/",
+                "checkedAt": "2026-12-11T10:00:42.728Z"
+              },
+              "notes": []
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 960
+                }
+              ]
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 690,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 960
+                }
+              ]
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -5507,7 +5618,7 @@
           "sources": {
             "hours": {
               "url": "https://hrunalaug.is/",
-              "checkedAt": ""
+              "checkedAt": "2026-12-11T10:00:42.728Z"
             },
             "facts": {
               "url": "https://hrunalaug.is/faq.html",
@@ -5518,8 +5629,8 @@
               "checkedAt": "2026-12-10T22:30:00.000Z"
             },
             "visit": {
-              "url": "https://hrunalaug.is/faq.html",
-              "checkedAt": "2026-12-10T22:30:00.000Z"
+              "url": "https://hrunalaug.is/pricelist.html",
+              "checkedAt": "2026-12-11T09:59:42.359Z"
             }
           },
           "visit": {
@@ -5528,7 +5639,9 @@
               "3 built hot-spring pools, 37-38 °C. No sauna or hot tub as separate facilities — the pools are the hot spring.",
               "NOT timed booking: no booking system, first-come first-served, ~25-30 spots, 90-minute stay limit. Private sessions bookable by email; groups phone the same morning.",
               "New changing facility opened 2026 (lockers, toilets, 3 showers per changing room). Children under 11 with an adult.",
-              "Explicitly NOT wheelchair-accessible (operator page)."
+              "Explicitly NOT wheelchair-accessible (operator page).",
+              "Adult walk-in admission is 3,000 ISK before 14:00 and 3,500 ISK after 14:00. Ages 11–15 pay 2,000 or 2,500 ISK respectively. Children aged 10 and under enter free with an adult.",
+              "The operator asks visitors to wait when the baths are full. A visit lasts up to 90 minutes. Towels can be rented for 1,000 ISK."
             ],
             "links": [
               {
@@ -5538,6 +5651,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://hrunalaug.is/pricelist.html"
+              },
+              {
+                "title": "Bathing and supervision FAQ",
+                "url": "https://hrunalaug.is/faq.html"
               }
             ]
           },
@@ -5548,6 +5665,27 @@
               "publisher": "Hrunalaug",
               "caption": "Geotermisk bassäng",
               "cover": true
+            },
+            {
+              "url": "https://hrunalaug.is/img/Laug1.jpeg",
+              "source": "https://hrunalaug.is/",
+              "publisher": "Hrunalaug",
+              "caption": "Þvottapollur (Laundry pool)",
+              "cover": false
+            },
+            {
+              "url": "https://hrunalaug.is/img/Laug2.jpeg",
+              "source": "https://hrunalaug.is/",
+              "publisher": "Hrunalaug",
+              "caption": "Fjárpollur (Sheep pool)",
+              "cover": false
+            },
+            {
+              "url": "https://hrunalaug.is/img/Laug4.jpeg",
+              "source": "https://hrunalaug.is/",
+              "publisher": "Hrunalaug",
+              "caption": "Ferðamannapollur (Tourists pool)",
+              "cover": false
             }
           ]
         }
@@ -9547,19 +9685,24 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.drangsnes.is/pottarnir-a-drangsnesi",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://drangsnes.is/pottarnir-a-drangsnesi",
+              "checkedAt": "2026-12-11T09:59:42.359Z"
             }
           },
           "visit": {
             "notes": [
               "Heitir og kaldir pottar við sjóinn. Sturtuklefar eru hinum megin við götuna.",
-              "Þrír pottar við fjöruborðið (tveir heitir, einn kaldur); heitt vatn fannst 1997. Opið allan sólarhringinn, ókeypis."
+              "Þrír pottar við fjöruborðið (tveir heitir, einn kaldur); heitt vatn fannst 1997. Opið allan sólarhringinn, ókeypis.",
+              "Fara þarf í sturtu áður en pottarnir eru notaðir. Sturturnar eru hinum megin við götuna."
             ],
             "links": [
               {
                 "title": "Aðstaða og upplýsingar",
                 "url": "https://www.drangsnes.is/pottarnir-a-drangsnesi"
+              },
+              {
+                "title": "Pottarnir og sturtureglur",
+                "url": "https://drangsnes.is/pottarnir-a-drangsnesi"
               }
             ]
           },
@@ -13688,15 +13831,17 @@
               "checkedAt": "2026-12-10T21:18:00.000Z"
             },
             "visit": {
-              "url": "https://www.arborg.is/ibuar/fristund-og-sundlaugar/sundlaugar/sundholl-selfoss",
-              "checkedAt": "2026-12-10T21:18:00.000Z"
+              "url": "https://ibuagatt.arborg.is/meetingsearch/displaydocument.aspx?filename=Gjaldskr%C3%A1+Sundlauga+%C3%81rborgar+2026.pdf&itemid=rGLeXdAEaEqXR94Ey2h0BA&meetingid=ysLlCJKh_kmuixaQAkh7wg1",
+              "checkedAt": "2026-12-11T09:59:42.359Z"
             }
           },
           "visit": {
             "notes": [
               "Innilaugin er æfingalaug; gestir velkomnir þegar ekki eru æfingar.",
               "World Class líkamsrækt á efri hæð, sér rekstraraðili með sameiginlega afgreiðslu.",
-              "Sér búningsaðstaða fyrir fatlaða í inni- og útiklefum."
+              "Sér búningsaðstaða fyrir fatlaða í inni- og útiklefum.",
+              "Stakt sund fyrir 18–66 ára kostar 1.900 kr. samkvæmt gjaldskrá sem tók gildi 1. janúar 2026. Stakur miði fyrir 10–17 ára kostar 360 kr. og fyrir 67 ára og eldri 490 kr.",
+              "Miðasala hættir 15 mínútum fyrir auglýsta lokun. Frá 1. september til 1. maí er ófylgdum börnum 10–12 ára hleypt ofan í til kl. 19:15 og þau þurfa að fara upp úr kl. 19:30."
             ],
             "links": [
               {
@@ -13706,6 +13851,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/sundholl-selfoss"
+              },
+              {
+                "title": "Gjaldskrá sundlauga Árborgar 2026",
+                "url": "https://ibuagatt.arborg.is/meetingsearch/displaydocument.aspx?filename=Gjaldskr%C3%A1+Sundlauga+%C3%81rborgar+2026.pdf&itemid=rGLeXdAEaEqXR94Ey2h0BA&meetingid=ysLlCJKh_kmuixaQAkh7wg1"
               }
             ]
           },
@@ -16840,14 +16989,15 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.skagafjordur.is/static/files/Gjaldskra/2026/gjaldskra-ithrottamannvirkja-1.-jan-2026_endanlegt.pdf",
+              "checkedAt": "2026-12-11T09:59:42.359Z"
             }
           },
           "visit": {
             "notes": [
               "Hot tubs noted as among the best (skagafjordur.is).",
-              "Outdoor pool (2026-12-08 research: 25×8 m, 2 hot tubs 39/41°C, cold tub — not re-verified on the official pages fetched today)."
+              "Outdoor pool (2026-12-08 research: 25×8 m, 2 hot tubs 39/41°C, cold tub — not re-verified on the official pages fetched today).",
+              "Stakt sund fyrir fullorðna kostar 1.400 kr. samkvæmt gjaldskrá Skagafjarðar frá 1. janúar 2026."
             ],
             "links": [
               {
@@ -16857,6 +17007,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/sundlaug-saudarkroks"
+              },
+              {
+                "title": "Gjaldskrá sundlauga Skagafjarðar",
+                "url": "https://www.skagafjordur.is/static/files/Gjaldskra/2026/gjaldskra-ithrottamannvirkja-1.-jan-2026_endanlegt.pdf"
               }
             ]
           },
@@ -21311,13 +21465,14 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.skagafjordur.is/static/files/Gjaldskra/2026/gjaldskra-ithrottamannvirkja-1.-jan-2026_endanlegt.pdf",
+              "checkedAt": "2026-12-11T09:59:42.359Z"
             }
           },
           "visit": {
             "notes": [
-              "Winter opening from 28 Sep: Mon–Fri 07:00–13:00 & 17:00–20:00, Sat–Sun 11:00–16:00."
+              "Winter opening from 28 Sep: Mon–Fri 07:00–13:00 & 17:00–20:00, Sat–Sun 11:00–16:00.",
+              "Stakt sund fyrir fullorðna kostar 1.400 kr. samkvæmt gjaldskrá Skagafjarðar frá 1. janúar 2026."
             ],
             "links": [
               {
@@ -21327,6 +21482,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/sundlaugin-hofsosi"
+              },
+              {
+                "title": "Gjaldskrá sundlauga Skagafjarðar",
+                "url": "https://www.skagafjordur.is/static/files/Gjaldskra/2026/gjaldskra-ithrottamannvirkja-1.-jan-2026_endanlegt.pdf"
               }
             ]
           },
@@ -21556,15 +21715,17 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.strandabyggd.is/thjonusta/ithrottamidstodin-a-holmavik",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.strandabyggd.is/gjaldskrar",
+              "checkedAt": "2026-12-11T09:59:42.359Z"
             }
           },
           "visit": {
             "notes": [
               "Opnun útilaugar er háð veðri. Heiti potturinn og gufubaðið geta verið opin þótt útilaugin loki.",
               "Líkamsræktarstöðin Flosaból er í íþróttahúsinu.",
-              "Sundlaugin var tekin í notkun 17. júlí 2004; viðgerð lokið og laugin opin á ný 26. október 2026."
+              "Sundlaugin var tekin í notkun 17. júlí 2004; viðgerð lokið og laugin opin á ný 26. október 2026.",
+              "Stakur sundmiði kostar 1.325 kr. fyrir fullorðna og 495 kr. fyrir börn samkvæmt gjaldskrá sveitarfélagsins. Gjaldfrjáls sundaðgangur árið 2026 er í boði fyrir íbúa Strandabyggðar 17 ára og yngri og íbúa á elli- eða örorkulífeyri.",
+              "Börn yngri en 10 ára þurfa fylgd synds einstaklings að minnsta kosti 15 ára. Frá 1. júní mega þau sem verða 10 ára á almanaksárinu fara ein. Fylgdarmaður má hafa tvö yngri börn með sér nema hann sé foreldri eða forráðamaður."
             ],
             "links": [
               {
@@ -21574,6 +21735,10 @@
               {
                 "title": "Opnunartími og aðstaða",
                 "url": "https://www.strandabyggd.is/thjonusta/ithrottamidstodin-a-holmavik"
+              },
+              {
+                "title": "Gjaldskrá sundlaugar",
+                "url": "https://www.strandabyggd.is/gjaldskrar"
               }
             ]
           },
@@ -23783,14 +23948,15 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.skagafjordur.is/static/files/Gjaldskra/2026/gjaldskra-ithrottamannvirkja-1.-jan-2026_endanlegt.pdf",
+              "checkedAt": "2026-12-11T09:59:42.359Z"
             }
           },
           "visit": {
             "notes": [
               "Municipality leases out operation of the Sólgarðar pool (skagafjordur.is).",
-              "Winter hours: Mon closed, Tue 17:00–19:00, Wed/Thu closed, Fri 19:30–22:00, Sat 13:00–17:00, Sun closed."
+              "Winter hours: Mon closed, Tue 17:00–19:00, Wed/Thu closed, Fri 19:30–22:00, Sat 13:00–17:00, Sun closed.",
+              "Stakt sund fyrir fullorðna kostar 1.400 kr. samkvæmt gjaldskrá Skagafjarðar frá 1. janúar 2026."
             ],
             "links": [
               {
@@ -23800,6 +23966,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/sundlaugin-solgordum"
+              },
+              {
+                "title": "Gjaldskrá sundlauga Skagafjarðar",
+                "url": "https://www.skagafjordur.is/static/files/Gjaldskra/2026/gjaldskra-ithrottamannvirkja-1.-jan-2026_endanlegt.pdf"
               }
             ]
           },
@@ -23886,10 +24056,17 @@
             "poolMeasurements": {
               "url": "https://www.arborg.is/ibuar/fristund-og-sundlaugar/sundlaugar/sundlaug-stokkseyrar",
               "checkedAt": "2026-12-10T21:18:00.000Z"
+            },
+            "visit": {
+              "url": "https://ibuagatt.arborg.is/meetingsearch/displaydocument.aspx?filename=Gjaldskr%C3%A1+Sundlauga+%C3%81rborgar+2026.pdf&itemid=rGLeXdAEaEqXR94Ey2h0BA&meetingid=ysLlCJKh_kmuixaQAkh7wg1",
+              "checkedAt": "2026-12-11T09:59:42.359Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Stakt sund fyrir 18–66 ára kostar 1.900 kr. samkvæmt gjaldskrá sem tók gildi 1. janúar 2026. Stakur miði fyrir 10–17 ára kostar 360 kr. og fyrir 67 ára og eldri 490 kr.",
+              "Miðasala sundlauga Árborgar hættir 15 mínútum fyrir auglýsta lokun. Útilaugin er 18 m með rennibraut. Þar eru einnig vaðlaug og tveir heitir pottar."
+            ],
             "links": [
               {
                 "title": "Opnun og aðgangur",
@@ -23898,6 +24075,14 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/sundlaugin-stokkseyri"
+              },
+              {
+                "title": "Gjaldskrá sundlauga Árborgar 2026",
+                "url": "https://ibuagatt.arborg.is/meetingsearch/displaydocument.aspx?filename=Gjaldskr%C3%A1+Sundlauga+%C3%81rborgar+2026.pdf&itemid=rGLeXdAEaEqXR94Ey2h0BA&meetingid=ysLlCJKh_kmuixaQAkh7wg1"
+              },
+              {
+                "title": "Miðasala og aldursreglur Árborgar",
+                "url": "https://www.arborg.is/ibuar/fristund-og-sundlaugar/sundlaugar/sundholl-selfoss"
               }
             ]
           },
@@ -24956,13 +25141,14 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.skagafjordur.is/static/files/Gjaldskra/2026/gjaldskra-ithrottamannvirkja-1.-jan-2026_endanlegt.pdf",
+              "checkedAt": "2026-12-11T09:59:42.359Z"
             }
           },
           "visit": {
             "notes": [
-              "Pool and slides very child-friendly (skagafjordur.is)."
+              "Pool and slides very child-friendly (skagafjordur.is).",
+              "Stakt sund fyrir fullorðna kostar 1.400 kr. samkvæmt gjaldskrá Skagafjarðar frá 1. janúar 2026."
             ],
             "links": [
               {
@@ -24972,6 +25158,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/sundlaugin-varmahlid"
+              },
+              {
+                "title": "Gjaldskrá sundlauga Skagafjarðar",
+                "url": "https://www.skagafjordur.is/static/files/Gjaldskra/2026/gjaldskra-ithrottamannvirkja-1.-jan-2026_endanlegt.pdf"
               }
             ]
           },

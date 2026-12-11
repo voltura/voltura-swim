@@ -7,6 +7,7 @@ export const laugarasFaqUrl = "https://www.laugaraslagoon.is/is/algengar-spurnin
 export const secretHoursUrl = "https://secretlagoon.is/";
 export const secretFaqUrl = "https://secretlagoon.is/contact-us/";
 export const fontanaHoursUrl = "https://fontana.is/hours-and-prices";
+export const hrunalaugHoursUrl = "https://hrunalaug.is/";
 
 function lagoonHours(source, ordinary, dates) {
   const today = checkEdition(source);
@@ -52,6 +53,22 @@ export function parseFontanaLagoonHours(html, source) {
   return lagoonHours(source, "11:00–20:30", [["2026-12-24", "11:00–15:30"], ["2026-12-31", "11:00–17:30"]]);
 }
 
+export function parseHrunalaugHours(html, source) {
+  const lines = pageLines(load(html));
+  assertCapturedLines(lines, [
+    "Opening hours during Christmas",
+    "December 24th & 31st: Open from 10:00 to 16:00",
+    "December 27th: Open from 11:30 to 20:00",
+    "All other days: Open from 10:00 to 20:00",
+    "Winter season November 1st - March 14th",
+    "10:00 - 20:00",
+    "Access outside opening hours is not permitted",
+  ]);
+  return lagoonHours(source, "10:00–20:00", [
+    ["2026-12-24", "10:00–16:00"], ["2026-12-27", "11:30–20:00"], ["2026-12-31", "10:00–16:00"],
+  ]);
+}
+
 export function southIcelandLagoonVenuesForRefresh() {
   const descriptors = [
     { slug: "laugaras-lagoon", url: laugarasHoursUrl, extraUrl: laugarasFaqUrl, parseHours: parseLaugarasLagoonHours },
@@ -68,5 +85,8 @@ export function southIcelandLagoonVenuesForRefresh() {
   return [...splitSources, {
     slug: "laugarvatn-fontana", url: fontanaHoursUrl,
     parse: (html, source) => parseFontanaLagoonHours(html, source),
+  }, {
+    slug: "hrunalaug", url: hrunalaugHoursUrl,
+    parse: parseHrunalaugHours,
   }];
 }
