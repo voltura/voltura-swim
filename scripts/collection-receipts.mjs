@@ -46,6 +46,37 @@ export function parseReceipts(text) {
   return [...results.values()].sort((a,b) => b.at.localeCompare(a.at));
 }
 
+// Match only public paths belonging to a database run. Never forward the
+// journal message, invocation id, query string or arbitrary error text.
+export function journalReceipts(text) {
+  const entries = new Map(), issues = new Map();
+  for (const line of text.split(/\r?\n/u)) {
+    if (!line || line.length > 12000) continue;
+    try {
+      const {MESSAGE: message, _SYSTEMD_INVOCATION_ID: id} = JSON.parse(line);
+      if (!/^[a-f0-9]{32}$/u.test(id) || typeof message !== "string") continue;
+      if (message.startsWith(receiptPrefix)) {
+        const [receipt] = parseReceipts(message);
+        if (receipt) entries.set(id,receipt);
+        continue;
+      }
+      const match = message.startsWith("Source refresh: ") ?
+        [null, message.match(/https:\/\/\S+/u)?.[0]?.replace(/:$/u,""), message] :
+        / · (https:\/\/\S+) · (.+)/u.exec(message);
+      if (!match) continue;
+      const key = pathId(match[1]);
+      if (!key) continue;
+      const kind = /redirect|destination/iu.test(match[2]) ? "redirect" :
+        /fetch failed|timeout|timed out|HTTP [45]\d\d/iu.test(match[2]) ? "download" :
+        /exception|christmas|holiday|notice/iu.test(match[2]) ? "notice" : "source-review";
+      if (!issues.has(id)) issues.set(id,new Map());
+      issues.get(id).set(key,kind);
+    } catch { /* Skip malformed journal records. */ }
+  }
+  return [...entries].map(([id,row]) => ({...row, issues:[...issues.get(id) ?? []]}))
+    .sort((a,b) => b.at.localeCompare(a.at));
+}
+
 export function matchReceipts(report, receipts) {
   const { summary, registry, queue } = report;
   const history = receipts.filter(row => row.market === summary.market).slice(0,48);
@@ -55,22 +86,26 @@ export function matchReceipts(report, receipts) {
   summary.matchedRun = matching?.run;
   if (!latest) return [];
   const failed = new Map(latest.held.map(([key,status,streak]) => [key, { status, streak }]));
+  const issues = new Map(latest.issues);
   const existing = new Map(queue.map(t => [t.section + "|" + t.field + "|" + pathId(t.url), t]));
   for (const row of registry) {
     for (const source of row.sources) {
       const id = pathId(source.url);
       const incident = failed.get(id);
-      if (!incident) continue;
+      const diagnostic = issues.get(id);
+      if (!incident && !diagnostic) continue;
+      if (diagnostic) source.diagnostic = diagnostic;
       source.lastDownloadFailure = incident;
       const field = source.field === "venue" ? "hours" : source.field;
       const key = row.section + "|" + field + "|" + id;
       const task = existing.get(key);
       if (task) {
         task.download = incident;
+        task.diagnostic = diagnostic;
         task.priority = 1;
       } else {
         const repair = { priority: 1, market: row.market, facility: row.facility, name: row.name, section: row.section,
-          field, action: "check-download", adapter: source.adapter, url: source.url, download: incident };
+          field, action: incident ? "check-download" : "check-source", adapter: source.adapter, url: source.url, download: incident, diagnostic };
         queue.push(repair);
         existing.set(key, repair);
       }

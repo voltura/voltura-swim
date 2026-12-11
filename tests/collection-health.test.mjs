@@ -148,6 +148,12 @@ test("receipts describe committed database runs, recoveries and matched public p
   const line = receiptPrefix + JSON.stringify(second);
   assert.ok(!line.includes(url) && !line.includes("private message"));
   const rows = parseReceipts(["invalid", receiptPrefix + "{}", line, line].join("\n"));
+  const { journalReceipts, pathId } = await import("../scripts/collection-receipts.mjs");
+  const journal = (message, id="a") => JSON.stringify({_SYSTEMD_INVOCATION_ID:id.repeat(32),MESSAGE:message});
+  const diagnostics = journalReceipts([journal(line),journal("Venue · https://example.org/hours?private=yes · Christmas changed"),
+    journal("Source refresh: https://example.org/bad: redirect loop"),journal("Venue · https://example.org/other · timeout","b")].join("\n"));
+  assert.deepEqual(diagnostics[0].issues,[[pathId(url),"notice"],[pathId("https://example.org/bad"),"redirect"]]);
+  assert.ok(!JSON.stringify(diagnostics).includes("private"));
   assert.equal(rows.length, 1);
   matchReceipts(report, rows);
   assert.equal(report.summary.matchedRun, 2);

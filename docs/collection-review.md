@@ -2,6 +2,16 @@
 
 The publisher continues on the existing systemd timers. Dot (Isaac) and Muse (Musse) are independent research workers. This tooling does not enable, disable or reschedule either worker or any publisher job.
 
+## Windows dashboard
+
+Start `node scripts/collection-dashboard.mjs` from the repository root with Node 26 and open [the local report](http://127.0.0.1:5187/). Only the computer running the server can connect directly. Keep the report out of public hosting and tunnels. Any local process with access to this port can read it. The server never starts jobs or writes to the publisher.
+
+The button rechecks the published catalogues and reads recent receipts. Concurrent requests share a refresh. A 30-second cooldown limits downloads. Opening a report older than five minutes requests a fresh one. A failed release check retains the last complete report in memory and marks the response with X-Swim-Stale. Check the evaluation time. The server writes its own files in reports/collection-dashboard. Static audits have separate directories.
+
+The optional git-ignored reports/collection-ssh.json contains ssh (executable path), key (identity file path only) and destination (user and host). Configure the SSH known host separately. Without this file or a connection, the published data is still available. Journal reads are limited to recent Swim refresh messages. The server correlates diagnostics by service invocation and URL path, discards the raw messages, and exposes categories for review. Shared paths and different query strings may match several sections. The queue is a starting point for reproducing failures. Transport success does not prove a parser worked.
+
+The JSON endpoints are /summary.json, /registry.json, /queue.json and /history.json. History shows up to 48 SQLite receipts per market in the last day, bounded by 8,000 journal lines. A receipt follows a committed database write. A matching generation timestamp and facility count suggests the corresponding snapshot was published. Use the actual public release to verify fields. A newer candidate can still be awaiting upload. Counts of gains and losses on receipts compare two catalogues at the same instant. Static comparisons require --previous.
+
 ## Get the current work queue
 
 Use Node 26 from the repository root. Read published releases with the first command. The second command examines the repository seeds offline and is useful when checking a branch.

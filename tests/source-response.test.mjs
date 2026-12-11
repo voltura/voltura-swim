@@ -166,6 +166,14 @@ test("Sollefteå browser fallback is limited to the exact shared municipal GET a
   assert.equal(fallback(url,"json","GET",error,read), undefined);
   assert.equal(fallback(url + "/other","text","GET",error,read), undefined);
   assert.equal(fallback(url,"text","GET",Error("HTTP 403"),read), undefined);
+  for (const path of ["bad","oppettider"]) {
+    const target = "https://www.solleftea.se/solleftea-aquarena/" + path;
+    assert.equal(fallback(target,"text","GET",error,read), undefined);
+    assert.equal(await fallback(target,"text","GET",Error("Official source redirect loop at " + target),
+      async value => value),target);
+    assert.ok(!matchesPoolPage(url,target));
+    assert.ok(!matchesPoolPage(target,url));
+  }
   assert.ok(matchesPoolPage(url));
   const destination = url + "?TSPD_101_R0=" + "a".repeat(64);
   assert.ok(matchesPoolPage(destination));

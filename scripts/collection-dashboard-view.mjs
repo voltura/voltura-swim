@@ -1,0 +1,104 @@
+import { markets } from "../src/markets.ts";
+export function dashboard(results, {live, db, server}) {
+const html = value => String(value ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const table = rows => !rows.length ? "<p>No records</p>" :
+  "<table><thead><tr>" + Object.keys(rows[0]).map(k => "<th>" + html(k) + "</th>").join("") +
+  "</tr></thead><tbody>" + rows.map(row => "<tr>" + Object.values(row).map(v => "<td>" + html(v) + "</td>").join("") + "</tr>").join("") + "</tbody></table>";
+const total = results.reduce((n,r) => n+r.summary.facilities,0);
+const gaps = results.reduce((n,r) => n+(r.summary.statuses.unconfirmed??0),0);
+const cards = results.map(({summary:s}) => {
+  const known = s.facilities - (s.statuses.unconfirmed ?? 0);
+  return `<a href="#${s.market}"><strong>${html(markets[s.market].name)}</strong><br>${known} / ${s.facilities}
+    <progress max="${s.facilities}" value="${known}"></progress>${s.hoursWithoutRoute.length} unassigned</a>`;
+}).join("");
+const blocks = results.map(({summary:s,queue:tasks,repeated,runs,downloads,receipts}) => {
+  const unknown = s.statuses.unconfirmed ?? 0;
+  const latest = receipts?.[0];
+  return `<section id="${s.market}"><a class="top" href="#">Overview ↑</a><h2>${markets[s.market].name} · ${s.facilities - unknown} of ${s.facilities} with a status</h2>
+  <p>${s.release ? "Release " + html(s.release) + " · Published " + html(s.publishedAt) : "Catalogue " + html(s.generatedAt)}</p>
+  ${latest ? `<p>SQLite run ${latest.run} · ${html(latest.at)} · ${latest.attempted} downloads · ${latest.failed} failed · ${latest.recovered} recovered<br>
+    ${s.matchedRun ? "Public timestamp and size match run " + s.matchedRun : "No matching public snapshot in recent runs"}</p>
+    <details><summary>Recent collector runs</summary>${table(receipts.map(r=>({run:r.run,at:r.at,unknown:r.unknown,gained:r.gained,lost:r.lost,downloads:r.attempted,failed:r.failed,recovered:r.recovered,diagnostics:r.diagnostics})))}</details>` :
+    server ? "<p>No recent database receipt available</p>" : ""}
+  <div class="scroll">
+  ${table([s.statuses])}
+  </div>
+  <details><summary>Unconfirmed sections by reason</summary>${table(Object.entries(s.reasons).map(([reason,sections])=>({reason,sections})))}</details>
+  <details><summary>Hours maintenance by section</summary>${table([s.maintenance])}</details>
+  <details><summary>Fields with evidence across ${s.sections} sections</summary>${table(Object.entries(s.knownFields).map(([field,count])=>({field,count})))}</details>
+  ${runs ? "<details><summary>Recent candidates and diagnostics</summary>"+table(runs.map(r=>({at:r.at,unknown:r.statuses.unconfirmed??0,gained:r.gained.length,lost:r.lost.length})))+table(downloads.filter(d => d.consecutive_failures > 0))+table(repeated)+"</details>" : ""}
+  <details><summary>Review queue · ${tasks.length} tasks</summary>
+  <label>Search <input type="search" placeholder="Venue, field, source"></label>
+  <label>Priority <select><option value="">All</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+  <button type="button" class="back">Previous</button> <button type="button" class="next">Next</button>
+  <p aria-live="polite"></p>
+  <script type="application/json">${JSON.stringify(tasks).replaceAll("<", "\\u003c")}</script>
+  <table><thead><tr><th>Priority</th><th>Facility</th><th>Field</th><th>Action</th><th>Source</th></tr></thead><tbody></tbody></table>
+  </details></section>`;
+}).join("");
+return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swim collection review</title><style>body{font:16px/1.5 system-ui;color:#123249;background:#edf5f7;margin:auto;padding:3vw;max-width:1100px}section{background:white;border-radius:16px;padding:2vw;margin:20px auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:8px;overflow-wrap:anywhere;border-bottom:1px solid #dae5eb}th{background:#e2f4f1}summary{cursor:pointer;color:#065e64;font-weight:600;margin:16px 0}details{overflow:auto}input,select,button{font:inherit;padding:6px;border:1px solid #9db8c1;background:white;border-radius:6px;margin:4px}button:enabled{color:#05655d;cursor:pointer}a{color:#05655d}</style>
+<style>nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}nav a{background:#123249;color:white;border-radius:12px;padding:14px;text-decoration:none}nav a:hover,nav a:focus{background:#065e64}nav strong{font-size:19px}progress{display:block;width:100%;margin:10px auto;accent-color:#21daba}h1,h2{line-height:1.15;letter-spacing:-.03em}.top{float:right}p{overflow-wrap:anywhere}.scroll{overflow:auto}button#refresh{background:#075d60;color:white;padding:8px 18px}[role=alert]{color:#a32216}section{padding:clamp(14px,3vw,32px)}details table{min-width:570px}header{font-weight:bold;letter-spacing:.1em;color:#065e64}</style>
+<header>VOLTURA SWIM · PRIVATE</header>
+<h1>Catalogue coverage</h1><p>${db ? "Private candidate history" : live ? "Published releases" : "Repository snapshots"} · Evaluated ${html(results[0].summary.at)}</p>
+${server ? '<button id="refresh">Refresh report</button><span role="status"></span>' : ""}
+<p><b>${total-gaps} of ${total}</b> facilities have a status · ${gaps} unconfirmed. Status includes closures and booking.</p>
+<nav>${cards}</nav><p>Agent data · <a href="summary.json">Summary</a> · <a href="queue.json">Queue</a> · <a href="registry.json">Registry</a>${server||db ? ' · <a href="history.json">History</a>' : ""}</p>
+<p>Unassigned counts refer to sections with swim hours and no identified refresh route. Verify official evidence before editing.</p>
+${blocks}<script>(${renderQueues.toString()})();</script></html>`;
+}
+
+function renderQueues() {
+  const refresh = document.querySelector("#refresh");
+  if (refresh && location.protocol === "http:") refresh.onclick = async () => {
+    refresh.disabled = true;
+    const status = refresh.nextElementSibling;
+    status.textContent = " Checking published catalogues…";
+    try {
+      const response = await fetch("/refresh", {method:"POST", headers:{"X-Swim":"refresh"}});
+      if (!response.ok) throw Error();
+      location.reload();
+    } catch {
+      status.textContent = " Refresh failed. Previous report retained.";
+      refresh.disabled = false;
+    }
+  };
+  else refresh?.remove();
+  for (const data of document.querySelectorAll("script[type='application/json']")) {
+    const tasks = JSON.parse(data.textContent);
+    const scope = data.parentElement;
+    const search = scope.querySelector("input"), priority = scope.querySelector("select");
+    const back = scope.querySelector(".back"), next = scope.querySelector(".next");
+    const body = scope.querySelector("tbody");
+    let page = 0;
+    function render() {
+      const term = search.value.toLowerCase();
+      const rows = tasks.filter(t => (!priority.value || String(t.priority) === priority.value) &&
+        [t.name,t.section,t.field,t.action,t.url].join(" ").toLowerCase().includes(term));
+      const offset = page * 25;
+      back.disabled = page === 0;
+      next.disabled = offset + 25 >= rows.length;
+      scope.querySelector("p").textContent = rows.length ?
+        (offset+1) + "–" + Math.min(rows.length,offset+25) + " of " + rows.length : "No results";
+      body.replaceChildren();
+      for (const t of rows.slice(offset,offset+25)) {
+        const row = body.insertRow();
+        const detail = t.download ? " · " + (t.download.status || "network error") + " × " + t.download.streak : t.diagnostic ? " · " + t.diagnostic : "";
+        for (const value of [t.priority,t.name,t.field,t.action + detail]) row.insertCell().textContent = value;
+        const cell = row.insertCell();
+        if (t.url.startsWith("https://")) {
+          const a = document.createElement("a");
+          a.href = t.url;
+          a.textContent = t.url;
+          a.target = "_blank";
+          a.rel = "noreferrer";
+          cell.append(a);
+        } else cell.textContent = t.url;
+      }
+    }
+    search.oninput = priority.onchange = () => { page = 0; render(); };
+    back.onclick = () => { page--; render(); };
+    next.onclick = () => { page++; render(); };
+    render();
+  }
+}
