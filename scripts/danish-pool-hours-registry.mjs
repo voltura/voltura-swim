@@ -99,7 +99,10 @@ import { taarnbyPools } from "./taarnby-pool-hours.mjs";
 import { jammerbugtPools } from "./jammerbugt-pool-hours.mjs";
 import { eastAllerodPools } from "./east-allerod-pool-hours.mjs";
 
+import { rudersdalPools } from "./rudersdal-pool-hours.mjs";
+
 export const danishPools = [
+  ...rudersdalPools,
   ...jammerbugtPools,
   ...eastAllerodPools,
   ...taarnbyPools,
