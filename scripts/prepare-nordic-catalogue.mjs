@@ -1,3 +1,4 @@
+import { applyHustadvika, hustadvikaSources, hustadvikaVenue } from "./norwegian-hustadvika-pool-hours.mjs";
 import { applyLyngenEdition, collectLyngenEvidence, identifyLyngenVenue } from "./lyngen-pool-hours.mjs";
 import { applySelPools, selPoolsThrough, selPoolsUrl, selPoolsVenue } from "./norwegian-sel-pool-hours.mjs";
 import { applyHammerfest, fetchHammerfestPage, hammerfestInEdition, hammerfestVenue } from "./norwegian-hammerfest-pair.mjs";
@@ -528,6 +529,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   // Resume at the first unattempted source after a partial run. Rotate
   // traversal only, not the public catalogue or any last-good timestamps.
   const resumeIndex = candidate.facilities.findIndex(facility => facility.id === resumeAt);
+  let hustadvikaHub;
   let lyngenEvidence;
   const firstIndex = Math.max(0, resumeIndex);
   for (let offset = 0; offset < candidate.facilities.length; offset++) {
@@ -537,6 +539,28 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     // A bad parser result must not replace the last known good record.
     const facility = structuredClone(previous);
     const section = facility.sections[0];
+    const hustadvika = hustadvikaVenue(snapshot.market, facility, section);
+    if (hustadvika) {
+      if (!canStartSource()) {
+        onBudgetReached(facility.id);
+        report("Nordic no: source refresh budget reached; preserving unprocessed venues");
+        break;
+      }
+      try {
+        hustadvikaHub ??= fetchNordicSource(hustadvikaSources.hub, {fetchImpl});
+        const [hub, html] = await Promise.all([
+          hustadvikaHub, fetchNordicSource(hustadvikaSources[hustadvika], {fetchImpl}),
+        ]);
+        if (applyHustadvika(hustadvika, html, hub, section, checkedAt)) {
+          validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
+          candidate.facilities[index]=facility;
+          candidate.generatedAt=checkedAt;
+        }
+      } catch(error) {
+        report(facility.id+" municipal swimming: "+sourceDiagnostic(error.message));
+      }
+      continue;
+    }
     const lyngen = identifyLyngenVenue(snapshot.market,facility,section,checkedAt);
     if (lyngen !== undefined) {
       if (!canStartSource()) {
