@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { registerHooks } from "node:module";
 import { hoursFor, plannedSwimWindows } from "../src/availability.ts";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { jyvaskylaKajaaniPools as pools } from "../scripts/jyvaskyla-kajaani-pool-hours.mjs";
@@ -34,13 +35,14 @@ const fixture = i => `<h1>${titles[i]}</h1><main>${(i === 2 ? [
   ...(i === 0 ? ["50 metrin allas puolitettuna ti 20.10. - pe 18.12.2026."] : []), ...shared,
 ]).map(line => `<p>${line}</p>`).join("")}</main>`;
 const section = (i, html = fixture(i), date = now) => pools[i].parse(html, { url: pools[i].url, checkedAt: date.toISOString() }, pools[i].id);
-const spans = (s, day) => hoursFor(s, s.hours[0], day)?.map(({start,end}) => [start,end]);
+const spans = (s, day, i = 0) => hoursFor(s, s.hours[i], day)?.map(({start,end}) => [start,end]);
 
 test("Finnish city venues distinguish walk-up cutoff, water-out and facility-only scope", () => {
   for (const [i, example] of cases.entries()) {
     const s = section(i);
     const [start, cutoff, finish] = example.weekdays;
-    assert.deepEqual(spans(s, "2026-12-14"), [[start,cutoff],[cutoff,finish]]);
+    assert.deepEqual(spans(s, "2026-12-14"), [[start,finish]]);
+    assert.deepEqual(spans(s, "2026-12-14", 1), [[start,cutoff]]);
     assert.equal(s.hours[0].facilityOnly, true);
     const window = plannedSwimWindows(s, s.hours[0], now, {date: "2026-12-14", minute: cutoff - 10, duration: 30});
     assert.equal(window[0].end, finish);
@@ -53,14 +55,27 @@ test("Finnish city venues distinguish walk-up cutoff, water-out and facility-onl
 test("official holiday exceptions distinguish dates and no holiday-specific 50m is inferred", () => {
   const [a,w,k] = [0,1,2].map(i => section(i));
   for (const j of [a,w]) {
-    assert.deepEqual(spans(j, "2026-12-23"), [[360,780],[780,840]]);
+    assert.deepEqual(spans(j, "2026-12-23"), [[360,840]]);
     for (const d of ["2026-12-18", "2026-12-24", "2026-12-25", "2026-12-26", "2027-01-01"]) assert.deepEqual(spans(j,d), []);
   }
-  assert.deepEqual(spans(a,"2027-01-06"), [[600,1020],[1020,1080]]);
+  assert.deepEqual(spans(a,"2027-01-06"), [[600,1080]]);
   assert.deepEqual(spans(w,"2027-01-06"), []);
-  assert.deepEqual(spans(k,"2026-12-26"), [[600,1080],[1080,1110]]);
-  assert.deepEqual(spans(k,"2027-01-01"), [[600,1020],[1020,1050]]);
-  assert.ok([a,w,k].every(s => s.hours.every(h => h.poolLength === undefined)));
+  assert.deepEqual(spans(k,"2026-12-26"), [[600,1110]]);
+  assert.deepEqual(spans(k,"2027-01-01"), [[600,1050]]);
+
+  for (const [s, date, cutoff, finish] of [
+    [a, "2026-12-23", 780, 840], [w, "2026-12-23", 780, 840], [a, "2027-01-06", 1020, 1080],
+    [k, "2026-12-23", 900, 930], [k, "2026-12-31", 900, 930], [k, "2027-01-01", 1020, 1050],
+  ]) {
+    assert.equal(spans(s, date, 1)[0][1], cutoff);
+    assert.equal(spans(s, date)[0][1], finish);
+    const matching = plannedSwimWindows(s, s.hours[0], now, {date, minute: cutoff - 10, duration: 30});
+    assert.equal(matching[0].end, finish);
+    assert.equal(matching[0].lastEntry, cutoff);
+    assert.equal(plannedSwimWindows(s, s.hours[0], now, {date, minute: cutoff, duration: 30}).length, 0);
+  }
+  assert.deepEqual(spans(w,"2027-01-06",1), []);
+  assert.equal(spans(a,"2027-01-07",1), undefined);  assert.ok([a,w,k].every(s => s.hours.every(h => h.poolLength === undefined)));
 });
 
 test("changed holiday proof, hidden evidence or expired schedule must not stamp new hours", async () => {
@@ -79,4 +94,24 @@ test("changed holiday proof, hidden evidence or expired schedule must not stamp 
   }});
   for (const {id} of pools.slice(0,2)) assert.deepEqual(updated.facilities.find(f => f.id === id).sections[0], prior.facilities.find(f => f.id === id).sections[0]);
   assert.equal(updated.facilities.find(f => f.id === pools[2].id).sections[0].sources.hours.checkedAt, "2026-12-12T00:55:00.000Z");
+});
+
+registerHooks({ resolve(specifier, context, next) {
+  return next(context.parentURL?.includes("/src/") && /^\.\/[a-z-]+$/u.test(specifier) ? specifier + ".ts" : specifier, context);
+} });
+const { findFacilities, initialFilters } = await import("../src/directory.ts");
+test("holiday directory admits before cutoff, rejects at cutoff and never promises a 50 m lane", () => {
+  const seed = JSON.parse(readFileSync(new URL("../public/pilots/fi/catalog.v1.json", import.meta.url)));
+  for (const [i,date,cutoff] of [[0,"2026-12-23",780], [1,"2026-12-23",780], [0,"2027-01-06",1020], [2,"2026-12-31",900]]) {
+    const venue = structuredClone(seed.facilities.find(f => f.id === pools[i].id));
+    const checked = new Date(`${date}T06:00:00Z`);
+    const visit = venue.sections[0];
+    Object.assign(visit, section(i, fixture(i), checked));
+    visit.sources.hours = visit.hours[0].source;
+    const find = (minute, length) => findFacilities([venue], { ...initialFilters(), length,
+      plan: {date, minute, duration: 30, length} }, "nearest-open", {lat:62,lon:26}, checked, true).length;
+    assert.equal(find(cutoff - 10), 1, `${venue.id} ${date}`);
+    assert.equal(find(cutoff), 0);
+    assert.equal(find(cutoff - 10, 50), 0);
+  }
 });

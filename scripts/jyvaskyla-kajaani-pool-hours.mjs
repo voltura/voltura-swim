@@ -6,7 +6,6 @@ const datesFrom = "2026-12-11";
 const datesTo = "2027-01-06";
 const localDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Helsinki" });
 const normalize = value => value.replace(/[–—−]/gu, "-").replace(/\s+/gu, " ").trim().toLowerCase();
-const notice = "Lipunmyynti on päättynyt. Altaat ovat vielä auki.";
 const shared = [
   ["2026-12-23", [360, 870], "Ke 23.12. joulun aatonaatto 6.00-14.30 AaltoAlvari ja Wellamo. Kassapalvelut suljetaan klo 13.00."],
   ["2026-12-24", [], "To 24.12. jouluaatto, AaltoAlvari ja Wellamo suljettu."],
@@ -64,14 +63,16 @@ export const jyvaskylaKajaaniPools = cities.map(row => ({ id: row.id, url: row.u
     throw new Error("Reviewed Finnish city schedule changed");
   }
   const parsed = row.regular.map(line => normalize(line).match(/(\d{1,2}(?:\.\d{2})?)-(\d{1,2}(?:\.\d{2})?)/u).slice(1).map(parseTime));
-  const swim = (times, ordinary = false) => !times.length ? [] : [
-    { start: times[0], end: times[1] - row.gate },
-    { start: times[1] - row.gate, end: times[1] - 30, restricted: true,
-      ...(ordinary && { ticketSalesClosed: true }), note: notice },
-  ];
+  const groups = [{ kind: "swim", label: "Yleisuinti", offset: 30 },
+    { kind: "entry", label: "Sisäänpääsy", offset: row.gate }];
+  const slots = (times, offset) => times.length ? [{ start: times[0], end: times[1] - offset }] : [];
+  const week = (row.order ?? [0,1,2,3,4,5,6]).map(i => parsed[i]);
+  const notes = [...row.notes, ...(row.temporary && day <= "2026-12-18" && matching(row.temporary)
+    ? ["50 metrin allas on puolitettu 18.12.2026 asti."] : [])];
   return {
-    hours: [{ label: "Yleisuinti", kind: "swim", facilityOnly: true, source, notes: [...row.notes, ...(row.temporary && day <= "2026-12-18" && matching(row.temporary) ? ["50 metrin allas on puolitettu 18.12.2026 asti."] : [])], validFrom: datesFrom, validTo: datesTo,
-      week: (row.order ?? [0,1,2,3,4,5,6]).map(i => swim(parsed[i], true)) }],
-    exceptions: [...row.dates].sort(([a],[b]) => a.localeCompare(b)).map(([date, times]) => ({ from: date, to: date, kind: "swim", intervals: swim(times) })),
+    hours: groups.map(({ kind, label, offset }) => ({ label, kind, ...(kind === "swim" && { facilityOnly: true }),
+      source, notes: kind === "swim" ? notes : [], validFrom: datesFrom, validTo: datesTo, week: week.map(times => slots(times, offset)) })),
+    exceptions: [...row.dates].sort(([a],[b]) => a.localeCompare(b)).flatMap(([date, times]) => groups.map(({kind,label,offset}) =>
+      ({ from: date, to: date, kind, label, intervals: slots(times, offset) }))),
   };
 } }));
