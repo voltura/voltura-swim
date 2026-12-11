@@ -18881,11 +18881,27 @@
             {
               "name": "16,67 m laug",
               "kind": "lap",
-              "length": 16.67
+              "length": 16.67,
+              "temperature": [
+                29.5,
+                29.5
+              ],
+              "temperatureSource": {
+                "url": "https://sundlaugar.is/sundlaugasafn/sundlaug-husavikur/",
+                "checkedAt": "2026-12-11T11:33:38.825Z"
+              }
             },
             {
               "name": "Barnalaug",
-              "kind": "leisure"
+              "kind": "leisure",
+              "temperature": [
+                37,
+                37
+              ],
+              "temperatureSource": {
+                "url": "https://sundlaugar.is/sundlaugasafn/sundlaug-husavikur/",
+                "checkedAt": "2026-12-11T11:33:38.825Z"
+              }
             }
           ],
           "amenities": {
@@ -18944,12 +18960,12 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://sjalfsbjorg.is/thekkingarmidstod/tomstundir/ithrottir/sundlaugar/",
-              "checkedAt": "2026-12-11T11:21:13.447Z"
+              "url": "https://sundlaugar.is/sundlaugasafn/sundlaug-husavikur/",
+              "checkedAt": "2026-12-11T11:33:38.825Z"
             },
             "poolMeasurements": {
-              "url": "https://www.nordurthing.is/is/thjonusta/ithrottir-og-tomstundir/ithrottamannvirki/sundlaug-husavikur",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://sundlaugar.is/sundlaugasafn/sundlaug-husavikur/",
+              "checkedAt": "2026-12-11T11:33:38.825Z"
             }
           },
           "visit": {
@@ -18958,7 +18974,9 @@
               "Sundkennsla Borgarhólsskóla, sundnámskeið fyrir elstu börn leikskólans (lok maí) og sundnámskeið fyrir fullorðna.",
               "Deildarstjóri Harpa Steingrímsdóttir (464 6196).",
               "Lokað 1. maí, jóladag og nýársdag.",
-              "Aðgengislýsing Sjálfsbjargar skráir skábraut og sjálfvirkar útidyr, sturtustóla og salernisstoðir í almennum klefum. Járnstigi er ofan í sundlaugina."
+              "Aðgengislýsing Sjálfsbjargar skráir skábraut og sjálfvirkar útidyr, sturtustóla og salernisstoðir í almennum klefum. Járnstigi er ofan í sundlaugina.",
+              "Aðallaug 16,67 × 6,95 m, 0,9–2,5 m djúp og 29,5 °C. Barnalaug 37 °C, nuddpottur 38 °C og hinn potturinn 41 °C samkvæmt lýsingu Sundlaugar.is.",
+              "Sundlaugar.is segir að síðasti aðgangur sé 30 mínútum fyrir auglýsta lokun og að gestir yfirgefi húsið á lokunartíma."
             ],
             "links": [
               {
@@ -18972,6 +18990,10 @@
               {
                 "title": "Aðgengi að sundlaugum – Sjálfsbjörg",
                 "url": "https://sjalfsbjorg.is/thekkingarmidstod/tomstundir/ithrottir/sundlaugar/"
+              },
+              {
+                "title": "Málsetningar og aðgangsreglur",
+                "url": "https://sundlaugar.is/sundlaugasafn/sundlaug-husavikur/"
               }
             ]
           },
@@ -18988,6 +19010,22 @@
               "publisher": "visithusavik.is",
               "caption": "Utomhuspool",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.nordurthing.is/is/stjornsysla/skjol-og-utgefid-efni/gjaldskra",
+              "checkedAt": "2026-12-11T11:33:38.825Z",
+              "title": "Gjaldskrá sundlaugar",
+              "scope": "Stakur sundmiði, gjaldskrá 2026",
+              "prices": [
+                "Fullorðnir 1.300 ISK",
+                "Börn 6–17 ára 520 ISK",
+                "Eldri borgarar 67 ára og eldri 780 ISK"
+              ],
+              "terms": [
+                "Frítt samkvæmt gjaldskrá fyrir 75% öryrkja. Skírteini kann að vera krafist. Sundföt og handklæði bera sérgjald."
+              ]
             }
           ]
         }
@@ -20002,6 +20040,22 @@
               "publisher": "Visit North Iceland",
               "caption": "Simbassäng",
               "cover": false
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.nordurthing.is/is/stjornsysla/skjol-og-utgefid-efni/gjaldskra",
+              "checkedAt": "2026-12-11T11:33:38.825Z",
+              "title": "Gjaldskrá sundlaugar",
+              "scope": "Stakur sundmiði, gjaldskrá 2026",
+              "prices": [
+                "Fullorðnir 1.300 ISK",
+                "Börn 6–17 ára 520 ISK",
+                "Eldri borgarar 67 ára og eldri 780 ISK"
+              ],
+              "terms": [
+                "Frítt samkvæmt gjaldskrá fyrir 75% öryrkja. Skírteini kann að vera krafist. Sundföt og handklæði bera sérgjald."
+              ]
             }
           ]
         }
@@ -22989,11 +23043,27 @@
             {
               "name": "Sundlaug",
               "kind": "lap",
-              "length": 25
+              "length": 25,
+              "temperature": [
+                29,
+                29
+              ],
+              "temperatureSource": {
+                "url": "https://sundlaugar.is/sundlaugasafn/sundlaugin-blonduosi/",
+                "checkedAt": "2026-12-11T11:33:38.825Z"
+              }
             },
             {
               "name": "Vaðlaug",
-              "kind": "leisure"
+              "kind": "leisure",
+              "temperature": [
+                34,
+                34
+              ],
+              "temperatureSource": {
+                "url": "https://sundlaugar.is/sundlaugasafn/sundlaugin-blonduosi/",
+                "checkedAt": "2026-12-11T11:33:38.825Z"
+              }
             }
           ],
           "amenities": {
@@ -23034,12 +23104,12 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://sjalfsbjorg.is/thekkingarmidstod/tomstundir/ithrottir/sundlaugar/",
-              "checkedAt": "2026-12-11T11:21:13.447Z"
+              "url": "https://www.hunabyggd.is/static/files/sundlaug26_27.jpg",
+              "checkedAt": "2026-12-11T11:33:38.825Z"
             },
             "poolMeasurements": {
-              "url": "https://imb.is/ithrottamidstodin/",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://sundlaugar.is/sundlaugasafn/sundlaugin-blonduosi/",
+              "checkedAt": "2026-12-11T11:33:38.825Z"
             }
           },
           "visit": {
@@ -23048,7 +23118,9 @@
               "Gym (þreksalur) with Technogym equipment and a lifting area.",
               "No entry 30 min before closing; guests must leave 15 min after closing.",
               "One lane open to guests during school swimming, plus hot tub and steam.",
-              "Sjálfsbjörg lýsir þröskuldalausri leið að klefum, sturtustól og breiðum tröppum með handriði niður í sundlaugina."
+              "Sjálfsbjörg lýsir þröskuldalausri leið að klefum, sturtustól og breiðum tröppum með handriði niður í sundlaugina.",
+              "Aðallaug 25 × 8,5 m, 1,05–1,80 m djúp og 29 °C. Vaðlaug 8 × 5 m og 34 °C. Heitur pottur A er 38 °C samkvæmt lýsingu Sundlaugar.is.",
+              "Stundatafla 2026–2027 sýnir skólasund á virkum dögum, leikskólasund á föstudögum 12:30–14:00, æfingar og sundleikfimi eldri borgara. Í skólasundi er ein braut opin almennum gestum samkvæmt reglum Sundlaugar.is. Ekki er birtur fjöldi lausra brauta í öðrum tímum."
             ],
             "links": [
               {
@@ -23066,6 +23138,14 @@
               {
                 "title": "Aðgengi að sundlaugum – Sjálfsbjörg",
                 "url": "https://sjalfsbjorg.is/thekkingarmidstod/tomstundir/ithrottir/sundlaugar/"
+              },
+              {
+                "title": "Stundatafla sundlaugar 2026–2027",
+                "url": "https://www.hunabyggd.is/static/files/sundlaug26_27.jpg"
+              },
+              {
+                "title": "Málsetningar og reglur sundlaugar",
+                "url": "https://sundlaugar.is/sundlaugasafn/sundlaugin-blonduosi/"
               }
             ]
           },
@@ -23080,6 +23160,21 @@
               "publisher": "imb.is",
               "caption": "Utomhuspool",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://imb.is/verdskra/",
+              "checkedAt": "2026-12-11T11:33:38.825Z",
+              "title": "Gjaldskrá sundlaugar",
+              "scope": "Stakur sundmiði",
+              "prices": [
+                "Fullorðnir 18 ára og eldri 1.560 ISK",
+                "Eldri borgarar og öryrkjar 780 ISK"
+              ],
+              "terms": [
+                "Verð fyrir sund, ekki þrek eða brautarleigu."
+              ]
             }
           ]
         }
@@ -24602,9 +24697,106 @@
             63.8370233,
             -20.4007582
           ],
-          "hours": [],
+          "hours": [
+            {
+              "label": "Vetraropnun",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 390,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 960
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 960
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-08",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar",
+                "checkedAt": "2026-12-11T11:33:38.825Z"
+              },
+              "notes": []
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 390,
+                  "end": 660
+                }
+              ]
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 390,
+                  "end": 660
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": []
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -24670,15 +24862,15 @@
           "sources": {
             "hours": {
               "url": "https://www.ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar",
-              "checkedAt": ""
+              "checkedAt": "2026-12-11T11:33:38.825Z"
             },
             "facts": {
               "url": "https://ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar/sundlaugin-hellu-1",
               "checkedAt": "2026-12-10T22:30:00.000Z"
             },
             "visit": {
-              "url": "https://ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar/sundlaugin-hellu-1",
-              "checkedAt": "2026-12-10T22:30:00.000Z"
+              "url": "https://www.ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar/sundlaugin-hellu-1",
+              "checkedAt": "2026-12-11T11:33:38.825Z"
             },
             "poolMeasurements": {
               "url": "https://ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar/sundlaugin-hellu-1",
@@ -24687,7 +24879,7 @@
           },
           "visit": {
             "notes": [
-              "25 x 11 m pool, competition-legal. 5 hot tubs (1 massage, 2 hot, 2 wading pools); 3 slides (2 large, 1 small); steam bath; sunbathing area.",
+              "Keppnislaug 25 × 11 m, einn nuddpottur, tveir aðrir heitir pottar og tvær vaðlaugar. Þrjár rennibrautir, eimbað og sólbaðsaðstaða.",
               "Steam room on site.",
               "Pool is in one building with the sports hall. Closed 25/26 Dec and 1 Jan; red days 10:00-16:00."
             ],
@@ -24699,6 +24891,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/sundlaugin-hellu"
+              },
+              {
+                "title": "Lýsing Rangárþings ytra á laugum og pottum",
+                "url": "https://www.ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar/sundlaugin-hellu-1"
               }
             ]
           },
@@ -24715,6 +24911,22 @@
               "publisher": "ry.is",
               "caption": "Utomhuspool",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar",
+              "checkedAt": "2026-12-11T11:33:38.825Z",
+              "title": "Gjaldskrá sundlaugar",
+              "scope": "Stakur sundmiði",
+              "prices": [
+                "16 ára og eldri 1.500 ISK",
+                "10–15 ára 500 ISK",
+                "Eldri borgarar og öryrkjar 750 ISK"
+              ],
+              "terms": [
+                "Ókeypis árskort fyrir gjaldgenga íbúa Rangárþings ytra og Ásahrepps samkvæmt reglum sveitarfélagsins."
+              ]
             }
           ]
         }
@@ -26896,8 +27108,8 @@
               "checkedAt": "2026-12-10T22:30:00.000Z"
             },
             "visit": {
-              "url": "https://ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar/sundlaugin-laugalandi",
-              "checkedAt": "2026-12-10T22:30:00.000Z"
+              "url": "https://www.ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar/sundlaugin-laugalandi",
+              "checkedAt": "2026-12-11T11:33:38.825Z"
             },
             "poolMeasurements": {
               "url": "https://ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar/sundlaugin-laugalandi",
@@ -26907,7 +27119,8 @@
           "visit": {
             "notes": [
               "8×16 m pool, 2 hot tubs, slide.",
-              "Winter 2026-27: Tue + Thu 15:00-19:00 only. Summer 2026: Fri 14:00-21:00, Sat 10:00-19:00, Sun 10:00-15:00."
+              "Winter 2026-27: Tue + Thu 15:00-19:00 only. Summer 2026: Fri 14:00-21:00, Sat 10:00-19:00, Sun 10:00-15:00.",
+              "Aðallaug er 16 × 8 m. Sveitarfélagið lýsir tveimur heitum pottum og einni rennibraut."
             ],
             "links": [
               {
@@ -26917,6 +27130,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/sundlaugin-laugalandi"
+              },
+              {
+                "title": "Stærð sundlaugar og aðstaða",
+                "url": "https://www.ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar/sundlaugin-laugalandi"
               }
             ]
           },
@@ -26933,6 +27150,22 @@
               "publisher": "ferdalag.is",
               "caption": "Utomhuspool",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar",
+              "checkedAt": "2026-12-11T11:33:38.825Z",
+              "title": "Gjaldskrá sundlaugar",
+              "scope": "Stakur sundmiði",
+              "prices": [
+                "16 ára og eldri 1.500 ISK",
+                "10–15 ára 500 ISK",
+                "Eldri borgarar og öryrkjar 750 ISK"
+              ],
+              "terms": [
+                "Ókeypis árskort fyrir gjaldgenga íbúa Rangárþings ytra og Ásahrepps samkvæmt reglum sveitarfélagsins."
+              ]
             }
           ]
         }
