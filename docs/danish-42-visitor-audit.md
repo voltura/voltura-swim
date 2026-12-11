@@ -141,7 +141,7 @@ Baseline: public DK immutable 20261211T081725436Z; checked-in seed public/pilots
 - Status: open-public — Form & Fritid official pool page + halbooking Dec 2026 sessions + 2026 birthday PDF swim times.
 - Hours source: https://www.formogfritid.dk/svoemmehal (checked 2026-12-11; parseable: no - timetable not in static pool page text; PDF + halbooking JS; parser needs halbooking/menu page discovery)
 - Access: walk-up + online booking/tickets halbooking; last admission: None; water-out: None
-- Dated rules: 
+- Dated rules:
 - Pools: 25m bassin; Varmtvandsbassin; Soppebassin
 - Price: {'adultSingle': None, 'currency': 'DKK', 'scope': 'CONFLICT: official English page Adults DKK65 children0-12 40 locker20 saunagus20 vs halbooking Dec2026 morgensvømning DKK70; aggregator 70 from13 - do not publish until resolved'}
 - Accessibility: unknown
@@ -253,7 +253,7 @@ Baseline: public DK immutable 20261211T081725436Z; checked-in seed public/pilots
 - Status: open-public — Official Sport og Fritid Holstebro normal hours/prices
 - Hours source: https://sportogfritidholstebro.dk/vestjydskfritidscenter/om-os/%C3%A5bningstider-i-svoemmehallen/ (checked 2026-12-11; parseable: yes)
 - Access: walk-up; last admission: None; water-out: None
-- Dated rules: 
+- Dated rules:
 - Pools: Svømmebassin 25m; Varmtvandsbassin; Babybassin/soppebassin
 - Price: {'adultSingleDKK': 40, 'scope': 'Voksne enkelt; børn 0-18 25; 10kr coin locker refundable; tickets in kiosk'}
 - Accessibility: {'approach': 'handicapvenligt centre, elevator to 1st floor (building, not water)', 'lift/ramp': 'stolelift into varmtvandsbassin only stated', 'changing/shower/WC': 'wheelchairs in changing rooms, shower stools', 'assistance': None}
@@ -281,7 +281,7 @@ Baseline: public DK immutable 20261211T081725436Z; checked-in seed public/pilots
 - Status: open-public — Official prices/facilities/booking badebilletter; swim timetable not in indexed official text (building 06-22 ≠ swim hours)
 - Hours source: https://www.brande-hallerne.dk/idraetsfaciliteter/svoemmecenter/ (checked 2026-12-11; parseable: no/index-only: official swim timetable likely image/JS/booking; aggregator leads conflict (see conflicts))
 - Access: mixed: walk-up/online badebilletter booking page exists; last admission: None; water-out: None
-- Dated rules: 
+- Dated rules:
 - Pools: 25 m bassin; Børnebassin/baby-plaskebassin; Varmtvandsbassin
 - Price: {'adultSingleDKK': 55, 'scope': 'Voksen enkeltbillet; barn ≤16 35, pensionist 40'}
 - Accessibility: {'approach': None, 'lift/ramp': 'loftlift from both herre- and dameomklædning directly into varmtvandsbassin', 'changing/shower/WC': '2 changing rooms each gender; small mainly holdtræning varmtvand', 'assistance': None}
@@ -309,7 +309,7 @@ Baseline: public DK immutable 20261211T081725436Z; checked-in seed public/pilots
 - Status: open-public — Official site lists Svømmehal with 'Vandrutsjebanen er lukket på ubestemt tid' (slide closed indefinitely, hall not stated closed) and dated class programme in pool/warm-water pool (index). Public timetable not text-readable on official site.
 - Hours source: https://lemvig-idraets-og-kulturcenter.dk/newlook/default.asp (checked 2026-12-11; parseable: js-only)
 - Access: walk-up; last admission: None; water-out: None
-- Dated rules: 
+- Dated rules:
 - Pools: 25 m bassin; Varmtvandsbassin; Spa med massagedyser
 - Price: None
 - Accessibility: {'approach': 'unknown', 'lift/ramp': 'unknown — no water-access evidence', 'changing/WC': 'separate handicap changing room (VisitNordvestkysten)'}
@@ -414,7 +414,7 @@ Baseline: public DK immutable 20261211T081725436Z; checked-in seed public/pilots
 - Family: Børn under 11 år skal være ledsaget af en voksen; blebørn svømmeble + Happy Nappy; varmtvandsbassin 34° godt til babyer
 - Sources checked: https://hichammel.dk/svoemmehal/ (opened live 2026-12-11); https://hichammel.dk/faciliteter/ (index); https://hichammel.dk/ (index); https://hgfhammel.dk/svoemning/praktisk-information-til-medlemmer/ (index); https://favrskov.dk/borger/fritid-og-foreninger/fritidsaktiviteter/svoemmehaller (index lead)
 - Gaps: photos: no image URLs extracted (open stripped/429 on follow-ups); reuse not assessed; accessibility unknown; 25m temperature not stated; Stillesvømning eligibility (age/quiet rules) truncated in index; lanes=6 from operator faciliteter page (6 startbaner) - good
-- Conflicts: 
+- Conflicts:
 
 ### dk-hinnerupbadet — Hinnerupbadet
 
@@ -435,21 +435,21 @@ Baseline: public DK immutable 20261211T081725436Z; checked-in seed public/pilots
 - Status: open-public — BMI official Offentlig svømning Wed+Sat, tickets bought in hall cash/MobilePay.
 - Hours source: https://bmi-egelund.dk/svomning/abningstider/ (checked 2026-12-11; parseable: index-only: official page text via search index; browser.open hit 429/timeout, not live-verified)
 - Access: walk-up; last admission: None; water-out: None
-- Dated rules: 
+- Dated rules:
 - Pools: 25 m bassin
 - Price: {'adultSingleEntryDKK': 30, 'note': 'Voksen fra 15 år 30 kr.; barn 4-14 20; pensionist 60+ 20; familie 60; under 3 gratis'}
 - Accessibility: unknown
 - Family: Familiebillet 2 voksne+2 børn 60 kr.; børnehold fra 3 år
 - Sources checked: https://bmi-egelund.dk/svomning/abningstider/ (index); https://bmi.klub-modul.dk/offentlig (index); https://bmi-egelund.dk/svomning/tilmelding/ (index); https://bmi-egelund.dk/fitness/ (index); https://aarhus.dk/media/j5bek2ff/retningslinier-svoemmeundervisning-badning-vandaktiviteter.pdf (index, depth)
 - Gaps: photos none extracted; sauna/steam/hotTub/slides/spa/accessibility/temperature unknown (silence); dated closures not retrieved; lanes=6 svomning.dk directory only
-- Conflicts: 
+- Conflicts:
 
 ### dk-lystrup-svoemmehal — Lystrup Svømmehal
 
 - Status: open-public — Lystrup Svømning Momentet official offentlig svømning + VoksenMotion, single tickets at front desk; page updated 9. december 2026.
 - Hours source: https://www.lystrupsvoemning.dk/offentlig-svoemning/ (checked 2026-12-11; parseable: yes (opened live; juleferie timetable is image juleferie-bred.png, dated hours not transcribed))
 - Access: walk-up; last admission: None; water-out: None
-- Dated rules: 
+- Dated rules:
 - Pools: 25-meters bassin; Varmtvandsbassin; Sansemotorik-/legeområde bassin; Spabad
 - Price: {'adultSingleEntryDKK': 80, 'note': 'Voksne 16+ 80 kr.; børn 1-15 65; senior 60+ 75; familie 275'}
 - Accessibility: Handicapvenlige omklædningsrum (2023 katalog); ledsager med ledsagerpas gratis i omklædning/bassin; water lift/ramp not stated
@@ -491,7 +491,7 @@ Baseline: public DK immutable 20261211T081725436Z; checked-in seed public/pilots
 - Status: open-public — Them Hallerne official Offentlige åbningstider svømmehal+wellness; Fri kuraften 15+ ticket variants.
 - Hours source: https://themhallerne.dk/aabningstider/ (checked 2026-12-11; parseable: index-only: official page text via search index; browser.open hit 429/timeout, not live-verified (browser.open timeout on this URL, not retried))
 - Access: mixed; last admission: None; water-out: None
-- Dated rules: 
+- Dated rules:
 - Pools: 25 m svømme-/konkurrence bassin; Stort varmtvandsbassin; Børnebassin; Eventyrland 0-5 år; Spa bad 14 prs
 - Price: {'adultSingleEntryDKK': 65, 'note': 'voksen 65 kr. (efterårsferie uge 42 official event page; ordinary price page not retrieved - verify)'}
 - Accessibility: unknown
@@ -512,7 +512,7 @@ Baseline: public DK immutable 20261211T081725436Z; checked-in seed public/pilots
 - Family: Babybassin 34°, puslerum med babybadekar/pusleborde/mikroovn, morskabsbassin; under 8 med voksen
 - Sources checked: https://forumhorsens.dk/aqua-forum/aabningstider/ (index); https://forumhorsens.dk/aqua-forum/faciliteter/ (opened live); https://forumhorsens.dk/aqua-forum/billetpriser/ (index); https://forumhorsens.dk/aqua-forum/aktiviteter/babysvoemning/ (index); https://forumhorsens.dk/aqua-forum/aktiviteter/aqua-jogging/ (index)
 - Gaps: photos none extracted; cafe/gym unknown (silence); 50m/velvære blank weekdays interpreted closed - confirm; depths mostly unstated
-- Conflicts: 
+- Conflicts:
 
 ### dk-braedstrup-svoemmehal — Brædstrup Svømmehal
 
@@ -533,7 +533,7 @@ Baseline: public DK immutable 20261211T081725436Z; checked-in seed public/pilots
 - Status: open-public — Official svdk.dk timetable + single tickets; school-holiday variant published separately.
 - Hours source: https://svdk.dk/aabningstider-bramming/ (checked 2026-12-11; parseable: js-only: browser.open strips times, search index of official page carries full text (index-only verification))
 - Access: walk-up; last admission: Billetsalget slutter 40 minutter før lukketid; morgensvømning billetsalg slutter 07.30 (explicit, priser page); water-out: 20 min før lukketid (explicit)
-- Dated rules: 
+- Dated rules:
 - Pools: 25 meter konkurrencebassin; Børnebassin; Varmtvandsbassin
 - Price: {'adultSingleEntryDKK': 57, 'note': 'Voksen kr.57; morgensvømning voksen kr.55; barn 3-15 kr.38'}
 - Accessibility: unknown
@@ -561,7 +561,7 @@ Baseline: public DK immutable 20261211T081725436Z; checked-in seed public/pilots
 - Status: open-public — Official timetable 'Alle er velkomne', single tickets.
 - Hours source: https://rcentret.dk/om-os/aabningstider/ (checked 2026-12-11; parseable: yes)
 - Access: walk-up; last admission: None; water-out: 15 min før lukketid (explicit)
-- Dated rules: 
+- Dated rules:
 - Pools: 25 meter konkurrencebassin; Børnebassin; Helsebassin/varmtvandsbassin
 - Price: {'adultSingleEntryDKK': 60, 'note': 'Voksen 60kr; 2-12år 40kr; 0-1år 15kr; saunagus +60kr'}
 - Accessibility: {'approach': 'unknown', 'lift/ramp': 'unknown — no water-access evidence', 'changing/WC': 'handicapomklædning (dame) renovated Dec 2023; familieomklædning at end of helsebad'}
@@ -575,21 +575,21 @@ Baseline: public DK immutable 20261211T081725436Z; checked-in seed public/pilots
 - Status: open-public — Official day tickets reception, open all days; spa 18+ Mon-Thu 20-22.
 - Hours source: https://sportscenterdk.com/information/aabningstider/ (checked 2026-12-11; parseable: yes (dated holiday variants also published, e.g. efterårsferie 2026))
 - Access: walk-up; last admission: None; water-out: 30 min før lukketid (explicit)
-- Dated rules: 
+- Dated rules:
 - Pools: 25 meter bassin; Vippebassin; Børnebassin; Varmtvandsbassin inde; Saltkar; Varmtvandsbassin ude; Årstidernes bassin
 - Price: {'adultSingleEntryDKK': 70, 'note': '14+ hverdag 70kr / weekend 90kr; 0-13år 40/50kr'}
 - Accessibility: unknown
 - Family: Børnebassin 32° small slide/canoes/toys, climbing wall; spa 18+ Mon-Thu evenings.
 - Sources checked: https://sportscenterdk.com/omraader/svoemmehal/; https://sportscenterdk.com/information/aabningstider/; https://www.visitvejen.dk/visitvejen/planlaeg-din-tur/sportscenter-danmark-svoemmehal-gdk849248
 - Gaps: depths/lanes official; accessibility; official photo URLs in text fetch (tourism photos credited Sportscenter Danmark/LLBR, no direct URL extracted)
-- Conflicts: 
+- Conflicts:
 
 ### dk-billund-bad — Billund Bad
 
 - Status: open-public — Official public timetable + single tickets; shared with clubs/institutions so limited hours. Mon/Wed hall closed except morning swim.
 - Hours source: https://billund-bad.dk/aabningstider/ (checked 2026-12-11; parseable: yes)
 - Access: walk-up; last admission: None; water-out: closing time = whistled out, +15 min to finish (explicit; waterOut = stated close)
-- Dated rules: 
+- Dated rules:
 - Pools: Hovedbassin 25 meter; Børneområde/soppebassin; Spabad wellness
 - Price: {'adultSingleEntryDKK': 60, 'note': 'Voksen 60kr swim only; wellness 60kr; wellness+svømmehal 85kr; barn 0-14 30kr'}
 - Accessibility: {'approach': 'unknown', 'lift/ramp': 'planned/funded 2026 per Nordea-fonden, unverified installed', 'changing/WC': 'sliding doors shower rooms in same grant'}
@@ -617,7 +617,7 @@ Baseline: public DK immutable 20261211T081725436Z; checked-in seed public/pilots
 - Status: open-public — Public hours/prices via partner camping + tourism; official vorbasse.dk timetable page renders empty in text fetch — status open-public but hours unverified from operator.
 - Hours source: https://vorbasse.dk/sport-fritid/fritidscenter/svoemmehal/aabningstider.html (checked 2026-12-11; parseable: no: official page JS/empty in browser.open, index-only/partner hours conflict on weekend)
 - Access: walk-up; last admission: None; water-out: 15 min før lukning per partner site (not operator-verified)
-- Dated rules: 
+- Dated rules:
 - Pools: Svømmebassin 25x12; Børnebassin 9x7; Soppebassin 2x7
 - Price: None
 - Accessibility: unknown
@@ -631,7 +631,7 @@ Baseline: public DK immutable 20261211T081725436Z; checked-in seed public/pilots
 - Status: club-only — School page: hall open Mon-Thu 21:00-21:30 for pupils; AUF (Agerskov Ungdomsforening) runs enrolled swimming classes there. No walk-up public timetable or single-entry price found on school/AUF pages; Tønder Kommune's pool list (updated 2 Oct 2026) lists Arrild, Skærbæk and Tønder halls but not Agerskov. School search-index text says sauna is open 'til alt offentlig svømning', i.e. public sessions
 - Hours source: https://agerskovungdomsskole.dk/faciliteter/svoemmehal/ (checked 2026-12-11; parseable: no+no public timetable published; AUF enrolment/training times not in fetched text (JS/booking module), school page sections beyond intro only in search index (index-only))
 - Access: club; last admission: None; water-out: None
-- Dated rules: 
+- Dated rules:
 - Pools: 25 meter svømmebassin; Udspringsbassin
 - Price: None
 - Accessibility: {'approach': 'unknown', 'lift/ramp which basin': 'unknown — no pool lift/ramp stated', 'changing/WC': 'unknown'}
@@ -662,7 +662,7 @@ Baseline: public DK immutable 20261211T081725436Z; checked-in seed public/pilots
 - Dated rules: {'date': '2026-12-21', 'intervals': [[600, 1020], [1140, 1260]], 'kind': 'swim', 'label': 'Åbningstid', 'restricted': None, 'note': None}; {'date': '2026-12-22', 'intervals': [[360, 480], [600, 1020], [1140, 1260]], 'kind': 'swim', 'label': 'Åbningstid', 'restricted': None, 'note': None}; {'date': '2026-12-23', 'intervals': [[600, 1020], [1140, 1260]], 'kind': 'swim', 'label': 'Åbningstid', 'restricted': None, 'note': None}; {'date': '2026-12-24', 'intervals': [[540, 780]], 'kind': 'swim', 'label': 'Åbningstid', 'restricted': None, 'note': None}; {'date': '2026-12-25', 'intervals': [[780, 1020
 - Pools: 25 m bassin; Varmtvandsbassin(er); Børnebassin(er)
 - Price: {'adultSingleEntryDKK': 60, 'note': 'Voksne 16-64: DKK 60,- incl. sauna, spabad og dampbad; children 3-15: 30; baby 0-2: 10; 65+/students: 45'}
-- Accessibility: {'approach': 'Barrier documented Oct/Nov 2026: existing outdoor lift out of order, large staircase from handicap parking at entrances B/C, heavy doors with high thresholds at entrance C; municipal grant approved 5 Nov 2026 for new handicap lift + automatic level-free doors (news/municipal-case summary, not operator page) — completion unknown', 'lift/ramp which basin': 'unknown — no pool lift/ramp 
+- Accessibility: {'approach': 'Barrier documented Oct/Nov 2026: existing outdoor lift out of order, large staircase from handicap parking at entrances B/C, heavy doors with high thresholds at entrance C; municipal grant approved 5 Nov 2026 for new handicap lift + automatic level-free doors (news/municipal-case summary, not operator page) — completion unknown', 'lift/ramp which basin': 'unknown — no pool lift/ramp
 - Family: Children's basins, water cannons, massage jets, water toys, 53 m slide; pop-up baby swimming Fridays; family annual card 3300 DKK (2 adults + 4 children); holiday-house guests have free pool/fitness access in opening hours.
 - Sources checked: https://skaerbaekcentret.dk/aktivitetscenter/aktivitetscenter/aabningstider-i-svoemmehallen; https://skaerbaekcentret.dk/aktivitetscenter/aktivitetscenter/svoemmehal; https://skaerbaekcentret.dk/aktivitetscenter (search index); https://skaerbaekcentret.dk/kontakt-1/skaerbaekcentret/aabningstider-2 (search index); https://www.toender.dk/aktiv-og-oplev/fritid-og-idraet/hvad-kan-du-gaa-til/sport-og-foreningsliv/ (search index); godadgang.dk Skærbækcentret (search index, accessibility lead only)
 - Gaps: pool depths, lanes operator-confirmation, exact basin temperatures per basin; pool lift/ramp and accessible changing/WC; hours after 03.01.2027 (January table only lists 2-3 Jan in fetched text); last admission (only 15-min call-out stated); photos: none extracted from official pages; further browser.open hit 429 rate limit
@@ -681,4 +681,3 @@ Baseline: public DK immutable 20261211T081725436Z; checked-in seed public/pilots
 - Sources checked: https://tonderhallerne.dk/svoemmehal-og-spabad/praktisk-information/; https://tonderhallerne.dk/svoemmehal-og-spabad/; https://tonderhallerne.dk/svoemmehal-og-spabad/babysvoemning/; https://tonderhallerne.dk/center/aabningstider/ (search index, cross-check); https://tonderhallerne.dk/fitness-velvaere/ (search index); https://www.toender.dk/aktiv-og-oplev/fritid-og-idraet/hvad-kan-du-gaa-til/sport-og-foreningsliv/ (search index)
 - Gaps: main/children pool temperatures; last admission/water-out (not stated); which basin hall lift serves; Christmas/New Year 2026 dated hours (only Christmas 2025 post found; school-holiday weeks 51-1 pattern may apply but not dated-confirmed for 2026); current babysim schedule
 - Conflicts: Babysim page announces restart 'Fredag d. 16/1/2026' — stale relative to 2026-12-11, current schedule unverified; Contact mail printed truncated as 'mb@tonderhallerne' on pool page vs info@tonderhallerne.dk elsewhere
-
