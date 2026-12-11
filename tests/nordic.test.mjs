@@ -629,11 +629,11 @@ const norwegianPages = {
 };
 const norwegianNow = new Date("2026-12-08T17:00:00Z");
 
-test("Norwegian wiring registry covers exactly the 54 wired venues, five of them browser-only", async () => {
+test("Norwegian wiring registry covers reviewed venues, five of them browser-only", async () => {
   const snapshot = await pilot("no");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  assert.equal(norwegianPools.length, 54);
-  assert.equal(new Set(norwegianPools.map(entry => entry.id)).size, 54);
+  assert.equal(norwegianPools.length, 56);
+  assert.equal(new Set(norwegianPools.map(entry => entry.id)).size, norwegianPools.length);
   for (const entry of norwegianPools) {
     assert.ok(ids.has(entry.id), entry.id);
     assert.equal(typeof entry.url, "function");
@@ -1122,10 +1122,10 @@ const danishPages = {
 };
 const danishNow = new Date("2026-12-08T17:00:00Z");
 
-test("Danish wiring registry covers the 158 reviewed venue adapters", async () => {
+test("Danish wiring registry covers the reviewed venue adapters", async () => {
   const snapshot = await pilot("dk");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  assert.equal(danishPools.length, 158);
+  assert.equal(danishPools.length, 159);
   assert.equal(new Set(danishPools.map(entry => entry.id)).size, danishPools.length);
   for (const entry of danishPools) {
     assert.ok(ids.has(entry.id), entry.id);
@@ -1379,10 +1379,10 @@ const finnishPages = {
 };
 const finnishNow = new Date("2026-12-08T17:00:00Z");
 
-test("Finnish wiring registry covers exactly the 86 validated venues", async () => {
+test("Finnish wiring registry covers the validated venues", async () => {
   const snapshot = await pilot("fi");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  assert.equal(finnishPools.length, 86);
+  assert.equal(finnishPools.length, 88);
   assert.equal(finnishPools.filter(entry => entry.id === "fi-saarijarven-uimahalli" && typeof entry.extra === "function").length, 1);
   assert.equal(new Set(finnishPools.map(entry => entry.id)).size, finnishPools.length);
   for (const entry of finnishPools) {

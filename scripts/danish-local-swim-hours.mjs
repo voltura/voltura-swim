@@ -197,7 +197,91 @@ function parseNordvest(html, source) {
   return { hours, preserveExistingExceptions: true };
 }
 
+const vestbadUrl = "https://vestbad.halbooking.dk/newlook/proc_info.asp?side=14";
+const vestbadStatus = "https://vestbad.halbooking.dk/newlook/proc_info.asp?side=25";
+const outdoorId = "dk-vestbad-friluftsbad";
+
+function vestbadPage(html, heading) {
+  const $ = load(html);
+  $("script,style,noscript,template,[hidden],[aria-hidden=true i]").remove();
+  $("[style]").filter((_, node) => /(?:display\s*:\s*none|visibility\s*:\s*hidden)/iu.test($(node).attr("style"))).remove();
+  const page = $(".padding10 > h2").filter((_, n) => text($(n).text()) === heading).parent();
+  if (text($("title").text()) !== "Vestbad" || page.length !== 1 || $("meta[http-equiv=refresh i]").length) {
+    throw new Error("Unrecognized Vestbad page for " + heading);
+  }
+  return { $, page };
+}
+
+function parseVestbad(html, source, id, status) {
+  const { $, page } = vestbadPage(html, "Åbningstider");
+  const drift = vestbadPage(status, "Driftstatus på bassiner");
+  const states = drift.page.find("strong").toArray().map(n => text(drift.$(n).text()));
+  const copy = text(drift.page.text());
+  if (!states.includes("25-meter svømmebassin - ÅBENT") ||
+      !states.some(line => line.startsWith("Friluftsbad (se særskilte tidspunkter under åbningstider) - 25 meter-bassin ÅBENT -")) ||
+      /\b(?:lukket|lukker|aflyst|reparation|renovering)\b/iu.test(copy.replace("øvrige aktiviteter lukket grundet vandgennemstrømning og sikkerhed.", ""))) {
+    throw new Error("Vestbad operating status needs review at " + vestbadStatus);
+  }
+  const tables = page.find("table");
+  const [title, header, ...rows] = rowsOf($, tables.eq(0));
+  // The middle column is fitness. The warm-water class timetable is a separate table.
+  if (id !== "dk-vestbad" || source.url !== vestbadUrl || tables.length !== 3 ||
+      title?.join("") !== "Vestbads åbningstider" || header?.join("|") !== "|Svøm|Fitness|Friluftsbad 25 m. bassin fra uge 36" ||
+      rows.length !== 8 || rows[7].join("|") !== "Helligdage|Se nedenfor" ||
+      !page.find("li").toArray().some(n => text($(n).text()) === "Adgang til Svøm/Fitness lukker ½ time før lukketid") ||
+      /\b(?:lukket|aflyst|renovering)\b/iu.test(text(page.clone().find("table").remove().end().text()).replace("er bassinet lukket pga. undervisning", ""))) {
+    throw new Error("Vestbad timetable or entry policy changed");
+  }
+  const week = column => days.map((day,i) => {
+    const row = rows[i];
+    if (row.length !== 4 || row[0] !== day) throw new Error("Vestbad weekday columns changed");
+    return row[column] === "LUKKET" ? [] : [interval(row[column])];
+  });
+  const entry = windows => windows.map(({start,end}) => {
+    if (end - start <= 30) throw new Error("Vestbad entry window too short");
+    return {start, end:end - 30};
+  });
+  // March school holidays conflict with April Easter labels. Do not extrapolate.
+  const validFrom = "2026-12-01", validTo = "2027-03-19";
+  const today = localDate.format(new Date(source.checkedAt));
+  const holidays = rowsOf($, tables.eq(2));
+  const dates = ["19. Dec.", "23. Dec.", "24. Dec.", "25. Dec.", "26. Dec.", "27–30. Dec.", "31. Dec.",
+    "2027", "1. Jan.", "2. Jan.", "3. Jan.", "Uge 7:13. – 21. Feb.", "Uge 8:20. – 28. Feb."];
+  if (today < validFrom || today > validTo || holidays[0]?.[0] !== "Skoleferier/Helligdage - åbningstider" ||
+      holidays[1]?.join("|") !== "2026||Svøm|Fitness" || holidays[10]?.join("|") !== "2027||Svøm|Fitness" ||
+      holidays[2]?.[0] !== "10-18. Okt." || holidays[16]?.[0] !== "Uge 12: 20-29. Mar." ||
+      dates.some((date, i) => holidays[i+3]?.[0] !== date)) throw new Error("Vestbad holiday edition changed");
+  const exceptions = [], outdoorExceptions = [];
+  for (const [i, date] of dates.entries()) {
+    if (date === "2027") continue;
+    const value = holidays[i+3][2];
+    if (value === "Normal åbningstid") continue;
+    const day = /^(\d+)\. (Dec|Jan)\.$/u.exec(date);
+    if (!day) throw new Error("Vestbad holiday period needs review");
+    const from = (day[2] === "Dec" ? "2026-12-" : "2027-01-") + day[1].padStart(2,"0");
+    const intervals = value === "LUKKET" ? [] : [interval(value)];
+    exceptions.push({from, to:from, kind:"swim", intervals}, {from, to:from, kind:"entry", intervals:entry(intervals)});
+    // The holiday table has no outdoor column.
+    outdoorExceptions.push({from, to:from, kind:"swim", unconfirmed:true});
+  }
+  const group = (label, week) => ({kind:"swim", label, week, notes:[], source, validFrom, validTo});
+  const indoor = group("Svømmehal", week(1));
+  return { hours:[indoor, {...group("Sidste adgang", indoor.week.map(entry)), kind:"entry", entryBeforeSwim:true}],
+    exceptions, outdoor:{hours:[group("25 m udendørs bassin", week(3))], exceptions:outdoorExceptions} };
+}
+
 export const danishLocalSwimPools = [
+  { id: "dk-vestbad", url: vestbadUrl, parse: parseVestbad,
+    statusUrl: vestbadStatus, statusSections: ["dk-vestbad", outdoorId], additionalHours: [outdoorId],
+    extra: ({ sharedPage }) => sharedPage(vestbadStatus),
+    applyDetails(facility, section, parsed) {
+      const outdoor = facility.sections.find(item => item.id === outdoorId);
+      if (section.id !== "dk-vestbad" || !outdoor) throw new Error("Vestbad sections changed");
+      const hours = section.sources.hours;
+      const status = {url:vestbadStatus, checkedAt:hours.checkedAt};
+      section.sources.status = status;
+      Object.assign(outdoor, parsed.outdoor, {sources:{...outdoor.sources, hours, status}});
+    } },
   { id: "dk-egelund-svoemmehal", url: egelundUrl, parse: parseEgelund },
   { id: "dk-svoemmehallen-paa-centrumpladsen", url: centrumUrl, parse: parseCentrum },
   { id: "dk-vallensbaek-vand-og-idraetsby", url: vallensbaekUrl, parse: parseVallensbaek },
