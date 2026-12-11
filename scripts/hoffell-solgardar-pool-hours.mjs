@@ -81,6 +81,15 @@ export function hoffellAndSolgardarForRefresh() {
       matches:(facility,section)=>exactThreeIcelandDestinations(facility,section,hoffellDestination),
       owns:(section,source)=>ownsThreeIcelandHours(section,source,hoffellUrl,"2026-12-11T11:07:39.867Z",
         hoffellSchedule,old=>hoffellSchedule(old,true)),
+      // The exact initial audit projected December 2027 beyond the reviewed edition.
+      // Only retire that forecast if the original timetable still matches in full.
+      retainPriorExceptions:(section,source)=>{
+        if(section.sources.hours.checkedAt!=="2026-12-11T11:07:39.867Z" ||
+          !ownsThreeIcelandHours(section,source,hoffellUrl,"2026-12-11T11:07:39.867Z",
+            hoffellSchedule,old=>hoffellSchedule(old,true))) return section.exceptions;
+        return section.exceptions.filter(x=>!(x.from==="2027-12-01" && x.to==="2027-12-31" &&
+          x.kind==="swim" && !x.label && x.intervals?.length===0 && !x.unconfirmed));
+      },
     },
     { slug: "bardslaug", url: solgardarUrl, extraUrl: solgardarContractUrl,
       parse: (html, source, _slug, contract) => parseSolgardarHours(html, contract, source) },

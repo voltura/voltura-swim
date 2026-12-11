@@ -98,7 +98,7 @@ test("failed Iceland source refresh preserves the earlier hours and tariffs", as
   assert.deepEqual(output.facilities, snapshot.facilities);
 });
 
-test("Reykjavík fee refresh updates only a matching municipal pool from two agreeing sources", async () => {
+test("Reykjavík fee refresh rejects matching text without the two official page identities", async () => {
   const ids = ["is-dalslaug", "is-laugar-spa"];
   const snapshot = { ...seed, facilities: seed.facilities.filter(f => ids.includes(f.id)) };
   const fees = lines(["Gjaldskrá sundlauga", "Gjaldskrá var samþykkt í borgarstjórn 1. desember 2026 og tók gildi þann 8. desember 2026."]) + table([
@@ -108,9 +108,7 @@ test("Reykjavík fee refresh updates only a matching municipal pool from two agr
   const notice = lines(["Stakt gjald hækkar úr 1.500 kr. í 2.100 kr. Breytingarnar taka gildi 8. desember."]);
   const output = await refreshNordicCatalogue(snapshot, { now, reviewedSeed: snapshot, report: () => {},
     download: async url => url === reykjavikAdmissionUrl ? fees : url === reykjavikTariffNotice ? notice : "" });
-  assert.equal(output.facilities[0].sections[0].admission[0].checkedAt, checkedAt);
-  assert.equal(output.facilities[0].sections[0].admission[0].prices[0], "Fullorðnir 2.100 ISK");
-  assert.deepEqual(output.facilities[1], snapshot.facilities[1]);
+  assert.deepEqual(output.facilities, snapshot.facilities);
 });
 
 test("hotel spa price corrections retire only the superseded claim", async () => {

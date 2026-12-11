@@ -206,12 +206,13 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
         "refusing to apply hours/facts/prices, keeping last-good");
       continue;
     }
-    const icelandDestination = candidate.market === "is" && reviewed
-      ? icelandPools.find(entry=>entry.id===facility.id)?.destination : undefined;
-    if (icelandDestination && (!icelandDestination(facility,section) ||
-      !icelandDestination(reviewedEntry.facility,reviewed))) {
-      report(facility.id + ": reviewed Icelandic source no longer matches destination; retaining last-good");
-      continue;
+    const icelandAdapter = candidate.market === "is" && reviewed
+      ? icelandPools.find(entry=>entry.id===facility.id) : undefined;
+    const icelandDestination = icelandAdapter?.destination;
+    const isIcelandHoursDestination = !icelandDestination || (icelandDestination(facility,section) &&
+      icelandDestination(reviewedEntry.facility,reviewed));
+    if (!isIcelandHoursDestination) {
+      report(facility.id + ": reviewed Icelandic source no longer matches destination; retaining last-good hours");
     }
     if (isKouvolaVisitorReview(reviewed) && (!isKouvolaVisitorDestination(candidate.market, facility, section) ||
       !(Date.parse(reviewed.sources.visit.checkedAt) <= Date.parse(checkedAt)))) continue;
@@ -260,7 +261,7 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
     }
     const grundarfjordur = candidate.market === "is" && facility.id === "is-sundlaug-grundarfjardar" && section.id === facility.id;
     const keepReviewedClosures = candidate.market === "is" || isDanish42(candidate.market, facility, section);
-    if (!grundarfjordur && reviewed?.hours?.length && validReview(reviewed.sources?.hours, section.sources?.hours)) {
+    if (!grundarfjordur && isIcelandHoursDestination && reviewed?.hours?.length && validReview(reviewed.sources?.hours, section.sources?.hours)) {
       if (keepReviewedClosures && !retainsNamedVerifiedClosures(section, reviewed.hours)) {
         report(facility.id + ": named verified closure would lose its programme; keeping last-good hours");
       } else if (candidate.market === "is" && facility.id === "is-bylta" && section.id === facility.id) {
@@ -275,7 +276,8 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
           website: reviewed.website,
           hours: reviewed.hours,
           holidays: reviewed.holidays,
-          exceptions: keepReviewedClosures ? preserveVerifiedClosures(section.exceptions, reviewed.exceptions, reviewed.hours)
+          exceptions: keepReviewedClosures ? preserveVerifiedClosures(
+            icelandAdapter?.retainPriorExceptions?.(section,reviewed.sources.hours) ?? section.exceptions, reviewed.exceptions, reviewed.hours)
             : reviewed.exceptions,
           ...(!isDanish42(candidate.market, facility, section) && { visit: reviewed.visit ?? section.visit }),
           sources: { ...section.sources, hours: reviewed.sources.hours },
@@ -965,7 +967,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           throw new Error("Verified named closure would lose its programme; keeping last-good");
         }
         const exceptions = parsed.preserveExistingExceptions ? section.exceptions
-          : preserveVerifiedClosures(section.exceptions,parsed.exceptions,retainedGroups);
+          : preserveVerifiedClosures(iceland.retainPriorExceptions?.(section,source) ?? section.exceptions,parsed.exceptions,retainedGroups);
         if (parsed.hours.length === 0) {
           section.exceptions = exceptions;
         } else {
