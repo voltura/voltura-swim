@@ -21712,9 +21712,159 @@
             65.7464011,
             -19.646304
           ],
-          "hours": [],
+          "hours": [
+            {
+              "label": "Vetraropnun",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 410,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 410,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 410,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 410,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 410,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 960
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 960
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-08",
+              "validTo": "2027-05-30",
+              "source": {
+                "url": "https://www.skagafjordur.is/moya/page/opnunartimar",
+                "checkedAt": "2026-12-11T13:50:14.239Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            },
+            {
+              "label": "Sumaropnun",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 410,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 410,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 410,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 410,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 410,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1080
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1080
+                  }
+                ]
+              ],
+              "validFrom": "2027-06-01",
+              "validTo": "2027-08-23",
+              "source": {
+                "url": "https://www.skagafjordur.is/moya/page/opnunartimar",
+                "checkedAt": "2026-12-11T13:50:14.239Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "unconfirmed": true
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -21745,23 +21895,25 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar",
-              "checkedAt": ""
+              "url": "https://www.skagafjordur.is/moya/page/opnunartimar",
+              "checkedAt": "2026-12-11T13:50:14.239Z"
             },
             "facts": {
               "url": "https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar",
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.skagafjordur.is/static/files/Gjaldskra/2026/gjaldskra-ithrottamannvirkja-1.-jan-2026_endanlegt.pdf",
-              "checkedAt": "2026-12-11T09:59:42.359Z"
+              "url": "https://www.skagafjordur.is/is/frettir/rennibrautir-risa-vid-sundlaug-saudarkroks",
+              "checkedAt": "2026-12-11T13:50:14.239Z"
             }
           },
           "visit": {
             "notes": [
               "Hot tubs noted as among the best (skagafjordur.is).",
               "Outdoor pool (2026-12-08 research: 25×8 m, 2 hot tubs 39/41°C, cold tub — not re-verified on the official pages fetched today).",
-              "Stakt sund fyrir fullorðna kostar 1.400 kr. samkvæmt gjaldskrá Skagafjarðar frá 1. janúar 2026."
+              "Stakt sund fyrir fullorðna kostar 1.400 kr. samkvæmt gjaldskrá Skagafjarðar frá 1. janúar 2026.",
+              "Visit Skagafjörður lýsir 25 × 8 m sundlaug, 0,9–2,7 m djúpri, og tveimur heitum pottum með loftnuddi, 39 °C og 41 °C.",
+              "Sveitarfélagið birti tilkynningu um að nýja sundlaugarkarið gæti lokast tímabundið vegna rennibrautaframkvæmda. Opnunartíminn gildir fyrir sundlaugarsvæðið."
             ],
             "links": [
               {
@@ -21775,6 +21927,18 @@
               {
                 "title": "Gjaldskrá sundlauga Skagafjarðar",
                 "url": "https://www.skagafjordur.is/static/files/Gjaldskra/2026/gjaldskra-ithrottamannvirkja-1.-jan-2026_endanlegt.pdf"
+              },
+              {
+                "title": "Opnunartímar frá Skagafirði",
+                "url": "https://www.skagafjordur.is/moya/page/opnunartimar"
+              },
+              {
+                "title": "Framkvæmdir við nýja laugarkarið",
+                "url": "https://www.skagafjordur.is/is/frettir/rennibrautir-risa-vid-sundlaug-saudarkroks"
+              },
+              {
+                "title": "Laug og heitir pottar",
+                "url": "https://www.visitskagafjordur.is/af%C3%BEreying"
               }
             ]
           },
@@ -26913,9 +27077,177 @@
             65.8957838,
             -19.4108348
           ],
-          "hours": [],
+          "hours": [
+            {
+              "label": "Vetraropnun",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 420,
+                    "end": 780
+                  },
+                  {
+                    "start": 1020,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 780
+                  },
+                  {
+                    "start": 1020,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 780
+                  },
+                  {
+                    "start": 1020,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 780
+                  },
+                  {
+                    "start": 1020,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 780
+                  },
+                  {
+                    "start": 1020,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 960
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 960
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-08",
+              "validTo": "2027-05-30",
+              "source": {
+                "url": "https://www.skagafjordur.is/moya/page/opnunartimar",
+                "checkedAt": "2026-12-11T13:50:14.239Z"
+              },
+              "notes": []
+            },
+            {
+              "label": "Sumaropnun",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 420,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1200
+                  }
+                ]
+              ],
+              "validFrom": "2027-06-01",
+              "validTo": "2027-08-23",
+              "source": {
+                "url": "https://www.skagafjordur.is/moya/page/opnunartimar",
+                "checkedAt": "2026-12-11T13:50:14.239Z"
+              },
+              "notes": []
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "unconfirmed": true
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -26954,8 +27286,8 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar",
-              "checkedAt": ""
+              "url": "https://www.skagafjordur.is/moya/page/opnunartimar",
+              "checkedAt": "2026-12-11T13:50:14.239Z"
             },
             "facts": {
               "url": "https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar",
@@ -26992,6 +27324,10 @@
               {
                 "title": "Málsetningar og hitastig lauga",
                 "url": "https://sundlaugar.is/sundlaugasafn/hofsos/"
+              },
+              {
+                "title": "Opnunartímar frá Skagafirði",
+                "url": "https://www.skagafjordur.is/moya/page/opnunartimar"
               }
             ]
           },
@@ -31350,14 +31686,167 @@
             65.5536318,
             -19.4507955
           ],
-          "hours": [],
+          "hours": [
+            {
+              "label": "Vetraropnun",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 480,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 960
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 960
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-08",
+              "validTo": "2027-05-30",
+              "source": {
+                "url": "https://www.skagafjordur.is/moya/page/opnunartimar",
+                "checkedAt": "2026-12-11T13:50:14.239Z"
+              },
+              "notes": []
+            },
+            {
+              "label": "Sumaropnun",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 720,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1080
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1080
+                  }
+                ]
+              ],
+              "validFrom": "2027-06-01",
+              "validTo": "2027-08-23",
+              "source": {
+                "url": "https://www.skagafjordur.is/moya/page/opnunartimar",
+                "checkedAt": "2026-12-11T13:50:14.239Z"
+              },
+              "notes": []
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "unconfirmed": true
+            }
+          ],
           "notices": [],
           "pools": [
             {
-              "name": "12.5 m laug",
+              "name": "Aðalútisundlaug",
               "kind": "lap",
+              "length": 25
+            },
+            {
+              "name": "Barnalaug",
+              "kind": "leisure",
               "length": 12.5
             }
           ],
@@ -31383,23 +31872,28 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar",
-              "checkedAt": ""
+              "url": "https://www.skagafjordur.is/moya/page/opnunartimar",
+              "checkedAt": "2026-12-11T13:50:14.239Z"
             },
             "facts": {
               "url": "https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar",
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://sjalfsbjorg.is/thekkingarmidstod/tomstundir/ithrottir/sundlaugar/",
-              "checkedAt": "2026-12-11T11:21:13.447Z"
+              "url": "https://sundlaugar.is/sundlaugasafn/varmahlid/",
+              "checkedAt": "2026-12-11T13:50:14.239Z"
+            },
+            "poolMeasurements": {
+              "url": "https://sundlaugar.is/sundlaugasafn/varmahlid/",
+              "checkedAt": "2026-12-11T13:50:14.239Z"
             }
           },
           "visit": {
             "notes": [
               "Pool and slides very child-friendly (skagafjordur.is).",
               "Stakt sund fyrir fullorðna kostar 1.400 kr. samkvæmt gjaldskrá Skagafjarðar frá 1. janúar 2026.",
-              "Sjálfsbjörg skráir sturtustól í búningsklefa, skábraut út úr klefanum og bæði stiga og tröppur niður í sundlaugina."
+              "Sjálfsbjörg skráir sturtustól í búningsklefa, skábraut út úr klefanum og bæði stiga og tröppur niður í sundlaugina.",
+              "Aðalútisundlaugin er 25 × 12,5 m. Barnalaugin er 12,5 × 8 m, grynnri og heitari, með lítilli rennibraut."
             ],
             "links": [
               {
@@ -31417,6 +31911,14 @@
               {
                 "title": "Aðgengi að sundlaugum – Sjálfsbjörg",
                 "url": "https://sjalfsbjorg.is/thekkingarmidstod/tomstundir/ithrottir/sundlaugar/"
+              },
+              {
+                "title": "Opnunartímar frá Skagafirði",
+                "url": "https://www.skagafjordur.is/moya/page/opnunartimar"
+              },
+              {
+                "title": "Aðallaug og barnalaug í Varmahlíð",
+                "url": "https://sundlaugar.is/sundlaugasafn/varmahlid/"
               }
             ]
           },
@@ -33450,6 +33952,111 @@
               "Stakur tími í saunu kostar 850 kr. á mann. Stakur tími í þreksal er sér gjaldskrárliður. Opnunartími íþróttahússins segir ekki hvenær saunan er opin."
             ]
           }
+        }
+      ]
+    },
+    {
+      "id": "is-bakkaflot",
+      "name": "Sundlaugin á Bakkaflöt",
+      "municipality": "Skagafjörður",
+      "municipalityCode": "5716",
+      "operator": "Ferðaþjónustan Bakkaflöt",
+      "directory": "https://www.northiceland.is/en/experiences/bathing-wellness/swimming-pools/bakkaflot-travel-service",
+      "sections": [
+        {
+          "id": "is-bakkaflot",
+          "name": "Sundlaugin á Bakkaflöt",
+          "website": "https://bakkaflot.is/gisting/",
+          "environment": "outdoor",
+          "address": "Bakkaflöt, 560 Varmahlíð",
+          "location": [
+            65.46368611111112,
+            -19.345368055555554
+          ],
+          "hours": [],
+          "exceptions": [],
+          "holidays": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Lítil útisundlaug",
+              "kind": "leisure"
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": true,
+              "source": {
+                "url": "https://bakkaflot.is/gisting/",
+                "checkedAt": "2026-12-11T13:50:14.239Z"
+              }
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "hours": {
+              "url": "https://bakkaflot.is/gisting/",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://bakkaflot.is/gisting/",
+              "checkedAt": "2026-12-11T13:50:14.239Z"
+            },
+            "visit": {
+              "url": "https://bakkaflot.is/gisting/",
+              "checkedAt": "2026-12-11T13:50:14.239Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Lítil útilaug og tveir heitir pottar við aðalbygginguna. Afnot innifalin í gistingu inni hjá Bakkaflöt.",
+              "Í upplýsingum fyrir tjaldgesti er birtur tími 09:00–21:00 fyrir pottana og litlu sundlaugina. Tjaldstæðið er lokað 20. nóvember 2026 til 14. mars 2027 samkvæmt rekstraraðilanum.",
+              "Aðgangur almennra dagsgesta, sértækir opnunardagar baðaðstöðunnar og aðgengi niður í laugina hafa ekki verið staðfest."
+            ],
+            "links": [
+              {
+                "title": "Gisting, tjaldstæði og sundlaug",
+                "url": "https://bakkaflot.is/gisting/"
+              },
+              {
+                "title": "Staðsetning og baðaðstaða",
+                "url": "https://www.northiceland.is/en/experiences/bathing-wellness/swimming-pools/bakkaflot-travel-service"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://bakkaflot.is/gisting/",
+              "checkedAt": "2026-12-11T13:50:14.239Z",
+              "title": "Verð samkvæmt Bakkaflöt",
+              "scope": "Tjaldgestir – heitir pottar og sundlaug",
+              "prices": [
+                "800 ISK"
+              ],
+              "terms": [
+                "Afnot innifalin fyrir gesti sem gista inni."
+              ]
+            }
+          ],
+          "photos": [
+            {
+              "url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/22/a1/b3/a3/small-swimming-pool-and.jpg?h=-1&s=1&w=1200",
+              "source": "https://www.tripadvisor.com/Attraction_Review-g660250-d4352001-Reviews-Bakkaflot-Varmahlid_Northwest_Region.html",
+              "publisher": "Tripadvisor",
+              "caption": "Útisundlaugin og heitu pottarnir við aðalbygginguna",
+              "cover": true
+            }
+          ]
         }
       ]
     }

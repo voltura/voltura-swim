@@ -51,7 +51,7 @@ test("Iceland verified visitor facts reach a live snapshot without changing hour
       .flatMap(review => review?.checkedAt ? [Date.parse(review.checkedAt)] : [])));
   const now = new Date(Math.max(Date.parse("2026-12-11T00:00:00Z"), ...reviewTimes.filter(Number.isFinite)) + 1);
   const refreshed = await refreshNordicCatalogue(old, { reviewedSeed, now, canStartSource: () => false, report: () => {} });
-  assert.equal(refreshed.facilities.length, 158);
+  assert.equal(refreshed.facilities.length, 159);
   refreshed.facilities.forEach((facility, i) => {
     const prior = old.facilities[i];
     const reviewed = reviewedSeed.facilities[i];
@@ -134,7 +134,7 @@ test("Iceland keeps distinct dated admission prices from the same tariff URL", a
 
 test("Iceland catalogue facts are schema-valid and match the verified corrections", async () => {
   const data = await snapshot();
-  assert.equal(data.facilities.length, 158);
+  assert.equal(data.facilities.length, 159);
   const seen = new Set();
   for (const facility of data.facilities) {
     assert.ok(!seen.has(facility.id), `duplicate venue ${facility.id}`);
