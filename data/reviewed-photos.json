@@ -1342,7 +1342,8 @@
       "license": {
         "name": "CC BY-SA 4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"
-      }
+      },
+      "cover": false
     }
   ],
   "dk-marienlyst": [
@@ -2634,7 +2635,8 @@
       "license": {
         "name": "CC BY-SA 4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"
-      }
+      },
+      "cover": false
     }
   ],
   "fi-vuosaaren-uimahalli": [
@@ -4896,7 +4898,8 @@
       "license": {
         "name": "CC BY 4.0",
         "url": "https://creativecommons.org/licenses/by/4.0/"
-      }
+      },
+      "cover": false
     }
   ],
   "fi-utsjoen-uimahalli": [
