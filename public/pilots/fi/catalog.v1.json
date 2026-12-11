@@ -2521,24 +2521,28 @@
               "available": true,
               "source": {
                 "url": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/espoonlahden-uimahalli",
-                "checkedAt": "2026-12-07T19:25:53.371Z"
+                "checkedAt": "2026-12-11T18:23:00.000Z"
               }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/espoonlahden-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             },
             "accessible": {
               "available": true,
               "source": {
                 "url": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/espoonlahden-uimahalli",
-                "checkedAt": "2026-12-07T19:03:18.556Z"
+                "checkedAt": "2026-12-11T18:23:00.000Z"
               }
             },
             "cafe": {
               "available": true,
               "source": {
                 "url": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/espoonlahden-uimahalli",
-                "checkedAt": "2026-12-07T19:25:53.371Z"
+                "checkedAt": "2026-12-11T18:23:00.000Z"
               }
             }
           },
@@ -4447,24 +4451,42 @@
               "available": true,
               "source": {
                 "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/hakunilan-uimahalli",
-                "checkedAt": "2026-12-11T08:16:47.037Z"
+                "checkedAt": "2026-12-11T18:23:00.000Z"
               }
             },
             "hotTub": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/hakunilan-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             },
             "gym": {
               "available": true,
               "source": {
                 "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/hakunilan-uimahalli",
-                "checkedAt": "2026-12-11T08:16:47.037Z"
+                "checkedAt": "2026-12-11T18:23:00.000Z"
               }
             },
             "classes": {
               "available": true,
               "source": {
                 "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/hakunilan-uimahalli",
-                "checkedAt": "2026-12-11T08:16:47.037Z"
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
+            },
+            "babysim": {
+              "available": true,
+              "source": {
+                "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/hakunilan-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/hakunilan-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
               }
             }
           },
@@ -5792,15 +5814,15 @@
             "accessible": {
               "available": true,
               "source": {
-                "url": "https://www.ouka.fi/en/swimming-pools?accordion=accordion-10387",
-                "checkedAt": "2026-12-07T18:34:10.479Z"
+                "url": "https://www.ouka.fi/uimahallit/uimahalli-vesi-jatuli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
               }
             },
             "babysim": {
               "available": true,
               "source": {
                 "url": "https://www.ouka.fi/vauvauinti",
-                "checkedAt": "2026-12-07T18:34:10.479Z"
+                "checkedAt": "2026-12-11T18:23:00.000Z"
               }
             }
           },
@@ -6194,7 +6216,7 @@
         {
           "id": "fi-hervannan-uimahalli",
           "name": "Hervannan uimahalli",
-          "website": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala",
+          "website": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/hervannan-uimahalli",
           "environment": "indoor",
           "address": "Torisevanraitti 7, 33720 TAMPERE",
           "location": [
@@ -6540,10 +6562,25 @@
               "available": null
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/hervannan-uimahalli",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/hervannan-uimahalli",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": false,
+              "source": {
+                "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/hervannan-uimahalli",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -6594,6 +6631,20 @@
               "publisher": "Tampere",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/uimahallien-ja-maauimalan-hinnasto",
+              "checkedAt": "2026-12-11T19:30:00.000Z",
+              "title": "Kertakäynti",
+              "prices": [
+                "Aikuinen 7,50 € (ennakkoon)",
+                "Aikuinen 9,75 € (kassalla)"
+              ],
+              "terms": [
+                "Hinnasto voimassa 1.1.2026 alkaen."
+              ]
             }
           ]
         }
@@ -9083,7 +9134,11 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.turku.fi/impivaaran-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             },
             "hotTub": {
               "available": null
@@ -9097,6 +9152,13 @@
             },
             "classes": {
               "available": null
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.turku.fi/impivaaran-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -15120,29 +15182,45 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/keski-espoon-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             },
             "hotTub": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/keski-espoon-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/keski-espoon-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/keski-espoon-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             },
             "cafe": {
               "available": true,
               "source": {
                 "url": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/keski-espoon-uimahalli",
-                "checkedAt": "2026-12-07T19:03:18.556Z"
+                "checkedAt": "2026-12-11T18:23:00.000Z"
               }
             },
             "accessible": {
               "available": true,
               "source": {
                 "url": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/keski-espoon-uimahalli",
-                "checkedAt": "2026-12-07T19:03:18.556Z"
+                "checkedAt": "2026-12-11T18:23:00.000Z"
               }
             }
           },
@@ -16303,7 +16381,7 @@
         {
           "id": "fi-kivimaan-uimahalli",
           "name": "Kivimaan uimahalli",
-          "website": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/",
+          "website": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/kivimaan-uimahalli/",
           "environment": "indoor",
           "address": "Katajapolku 4, 15210 Lahti",
           "location": [
@@ -16563,6 +16641,13 @@
                 "url": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/",
                 "checkedAt": "2026-12-07T19:25:53.371Z"
               }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/kivimaan-uimahalli/",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -16624,6 +16709,19 @@
               "publisher": "Lahti",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/",
+              "checkedAt": "2026-12-11T19:30:00.000Z",
+              "title": "Kertakäynti",
+              "prices": [
+                "Aikuinen 6,80 €"
+              ],
+              "terms": [
+                "Kuntosali erillisellä maksulla."
+              ]
             }
           ]
         }
@@ -17525,7 +17623,18 @@
               "cover": false
             }
           ],
-          "poolCount": 4
+          "poolCount": 4,
+          "admission": [
+            {
+              "url": "https://www.urheiluhallit.fi/hallit/kontula/",
+              "checkedAt": "2026-12-11T19:30:00.000Z",
+              "title": "Kertakäynti",
+              "prices": [
+                "Aikuinen 6,00 €"
+              ],
+              "terms": []
+            }
+          ]
         }
       ]
     },
@@ -17773,17 +17882,32 @@
               "available": true,
               "source": {
                 "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/korson-uimahalli",
-                "checkedAt": "2026-12-11T08:16:47.037Z"
+                "checkedAt": "2026-12-11T18:23:00.000Z"
               }
             },
             "hotTub": {
               "available": null
             },
             "gym": {
-              "available": null
+              "available": false,
+              "source": {
+                "url": "https://www.vantaa.fi/fi/hinnasto-uimahallit-ja-uimahallien-kuntosalit",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/korson-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": false,
+              "source": {
+                "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/korson-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -19074,7 +19198,7 @@
       "name": "Kuntolaakson uimahalli",
       "municipality": "Kuopio",
       "municipalityCode": "297",
-      "operator": "",
+      "operator": "Kuopio",
       "directory": "https://api.lipas.fi/v1/sports-place-types/3110",
       "sections": [
         {
@@ -19423,6 +19547,20 @@
                 "url": "https://www.kuopio.fi/kohteet/kuntolaakson-uimahalli/",
                 "checkedAt": "2026-12-07T19:25:53.371Z"
               }
+            },
+            "babysim": {
+              "available": true,
+              "source": {
+                "url": "https://www.kuopio.fi/kohteet/kuntolaakson-uimahalli/",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.kuopio.fi/kohteet/kuntolaakson-uimahalli/",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -19471,6 +19609,19 @@
               "publisher": "kuopio.fi",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.kuopio.fi/kohteet/kuntolaakson-uimahalli/",
+              "checkedAt": "2026-12-11T19:30:00.000Z",
+              "title": "Kertakäynti",
+              "prices": [
+                "Aikuinen 7 €"
+              ],
+              "terms": [
+                "Hinnat voimassa 1.1.2026 alkaen."
+              ]
             }
           ]
         }
@@ -19790,7 +19941,25 @@
               "available": null
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.turku.fi/kupittaan-maauimala/kupittaan-maauimalan-altaat-tilat-ja-palvelut",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.turku.fi/kupittaan-maauimala/kupittaan-maauimalan-altaat-tilat-ja-palvelut",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.turku.fi/kupittaan-maauimala/kupittaan-maauimalan-altaat-tilat-ja-palvelut",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -21436,7 +21605,7 @@
         {
           "id": "fi-lahden-uimahalli",
           "name": "Lahden uimahalli",
-          "website": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/",
+          "website": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/lahden-uimahalli/",
           "environment": "indoor",
           "address": "Svinhufvudinkatu 8, 15110 LAHTI",
           "location": [
@@ -21712,6 +21881,20 @@
                 "url": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/",
                 "checkedAt": "2026-12-07T19:25:53.371Z"
               }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/lahden-uimahalli/",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
+            },
+            "divingTower": {
+              "available": true,
+              "source": {
+                "url": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/lahden-uimahalli/",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -21773,6 +21956,19 @@
               "publisher": "Lahti",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/",
+              "checkedAt": "2026-12-11T19:30:00.000Z",
+              "title": "Kertakäynti",
+              "prices": [
+                "Aikuinen 6,80 €"
+              ],
+              "terms": [
+                "Kuntosali erillisellä maksulla."
+              ]
             }
           ]
         }
@@ -24334,39 +24530,50 @@
             "sauna": {
               "available": true,
               "source": {
-                "url": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit",
-                "checkedAt": "2026-12-07T17:43:22.149Z"
+                "url": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/leppavaaran-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
               }
             },
             "hotTub": {
               "available": true,
               "source": {
                 "url": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/leppavaaran-uimahalli",
-                "checkedAt": "2026-12-07T19:25:53.371Z"
+                "checkedAt": "2026-12-11T18:23:00.000Z"
               }
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/leppavaaran-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             },
             "classes": {
               "available": true,
               "source": {
                 "url": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/leppavaaran-uimahalli",
-                "checkedAt": "2026-12-07T19:25:53.371Z"
+                "checkedAt": "2026-12-11T18:23:00.000Z"
               }
             },
             "divingTower": {
               "available": true,
               "source": {
                 "url": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/leppavaaran-uimahalli",
-                "checkedAt": "2026-12-07T19:25:53.371Z"
+                "checkedAt": "2026-12-11T18:23:00.000Z"
               }
             },
             "accessible": {
               "available": true,
               "source": {
                 "url": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/leppavaaran-uimahalli",
-                "checkedAt": "2026-12-07T19:25:53.371Z"
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/leppavaaran-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
               }
             }
           },
@@ -25207,7 +25414,11 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.ouka.fi/uimahallit/linnanmaan-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             },
             "hotTub": {
               "available": null
@@ -25215,22 +25426,29 @@
             "gym": {
               "available": true,
               "source": {
-                "url": "https://www.ouka.fi/en/swimming-pools",
-                "checkedAt": "2026-12-07T19:03:18.556Z"
+                "url": "https://www.ouka.fi/uimahallit/linnanmaan-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
               }
             },
             "classes": {
               "available": true,
               "source": {
-                "url": "https://www.ouka.fi/vesivoimistelut",
-                "checkedAt": "2026-12-07T19:03:18.556Z"
+                "url": "https://www.ouka.fi/uimahallit/linnanmaan-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
               }
             },
             "accessible": {
               "available": true,
               "source": {
-                "url": "https://www.ouka.fi/en/swimming-pools",
-                "checkedAt": "2026-12-07T19:03:18.556Z"
+                "url": "https://www.ouka.fi/uimahallit/linnanmaan-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
+            },
+            "babysim": {
+              "available": true,
+              "source": {
+                "url": "https://www.ouka.fi/uimahallit/linnanmaan-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
               }
             }
           },
@@ -25832,7 +26050,8 @@
           },
           "visit": {
             "notes": [
-              "Uimahalli suljetaan remonttiin viikolla 3 vuonna 2027. Kaupungin mukaan halli avautuu viimeistään 1.7.2027."
+              "Uimahalli suljetaan remonttiin viikolla 3 vuonna 2027. Kaupungin mukaan halli avautuu viimeistään 1.7.2027.",
+              "Uimahalli suljetaan remontin ajaksi viikolla 3/2027 ja avautuu viimeistään 1.7.2027."
             ],
             "links": [
               {
@@ -25866,6 +26085,19 @@
               "publisher": "Kuopio",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.kuopio.fi/kohteet/lippumaen-uimahalli/",
+              "checkedAt": "2026-12-11T19:30:00.000Z",
+              "title": "Kertakäynti",
+              "prices": [
+                "Aikuinen 7 €"
+              ],
+              "terms": [
+                "Hinnat voimassa 1.1.2026 alkaen."
+              ]
             }
           ]
         }
@@ -27773,7 +28005,18 @@
               "cover": false
             }
           ],
-          "poolCount": 6
+          "poolCount": 6,
+          "admission": [
+            {
+              "url": "https://www.urheiluhallit.fi/hallit/makelanrinne/",
+              "checkedAt": "2026-12-11T19:30:00.000Z",
+              "title": "Kertakäynti",
+              "prices": [
+                "Aikuinen 7,20 €"
+              ],
+              "terms": []
+            }
+          ]
         }
       ]
     },
@@ -28001,7 +28244,8 @@
               "25 m pääaltaan lisäksi hallissa on lastenallas ja kahluuallas (31 °C, syvyydet 40–75 cm ja 22 cm), erillinen opetusallas (31 °C), vesihieronta-/virkistysallas (31 °C) ja kylmävesiallas (6–8 °C).",
               "Allasalueella on allashissi ja loivat kaiteelliset portaat. Portaat eivät ole käytössä ohjattujen vesituntien aikana. Esteettömän pukuhuoneen avaimen saa asiakaspalvelusta.",
               "Hallissa on tavalliset saunat, höyrysaunat ja Kahvila Pelinainen.",
-              "Uinnin kertalipun voi ostaa asiakaspalvelusta ilman rekisteröitymistä. Verkkokaupasta ostamiseen tarvitaan asiakastili."
+              "Uinnin kertalipun voi ostaa asiakaspalvelusta ilman rekisteröitymistä. Verkkokaupasta ostamiseen tarvitaan asiakastili.",
+              "Laajennustyöt jatkuvat syksyyn 2027; palvelut toimivat pääosin normaalisti, ulkoalue on pois käytöstä."
             ],
             "links": [
               {
@@ -28067,7 +28311,18 @@
               "cover": false
             }
           ],
-          "poolCount": 6
+          "poolCount": 6,
+          "admission": [
+            {
+              "url": "https://www.urheiluhallit.fi/hallit/malmi/",
+              "checkedAt": "2026-12-11T19:30:00.000Z",
+              "title": "Kertakäynti",
+              "prices": [
+                "Aikuinen 6,00 €"
+              ],
+              "terms": []
+            }
+          ]
         }
       ]
     },
@@ -28549,16 +28804,35 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/martinlaakson-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             },
             "hotTub": {
               "available": null
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/martinlaakson-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/martinlaakson-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/martinlaakson-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -28903,16 +29177,31 @@
               "available": null
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/matinkylan-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/matinkylan-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             },
             "accessible": {
               "available": true,
               "source": {
                 "url": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/matinkylan-uimahalli",
-                "checkedAt": "2026-12-07T19:03:18.556Z"
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit/matinkylan-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
               }
             }
           },
@@ -29225,16 +29514,31 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/meri-porin-uimahalli/",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             },
             "hotTub": {
               "available": null
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/meri-porin-uimahalli/",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             },
             "classes": {
               "available": null
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/meri-porin-uimahalli/",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -29283,6 +29587,19 @@
               "publisher": "Pori",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/meri-porin-uimahalli/",
+              "checkedAt": "2026-12-11T19:30:00.000Z",
+              "title": "Kertakäynti",
+              "prices": [
+                "Aikuinen 5,70 €"
+              ],
+              "terms": [
+                "Sisältää kuntosalin käytön."
+              ]
             }
           ]
         }
@@ -30385,16 +30702,46 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/myyrmaen-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             },
             "hotTub": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/myyrmaen-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/myyrmaen-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/myyrmaen-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/myyrmaen-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/myyrmaen-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -31118,7 +31465,7 @@
         {
           "id": "fi-nastolan-uimahalli",
           "name": "Nastolan uimahalli",
-          "website": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/",
+          "website": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/nastolan-uimahalli/",
           "environment": "indoor",
           "address": "Urheilutie 4, 15550 Nastola",
           "location": [
@@ -31390,6 +31737,13 @@
                 "url": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/",
                 "checkedAt": "2026-12-07T19:25:53.371Z"
               }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/nastolan-uimahalli/",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -31447,6 +31801,19 @@
               "publisher": "Lahti",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/",
+              "checkedAt": "2026-12-11T19:30:00.000Z",
+              "title": "Kertakäynti",
+              "prices": [
+                "Aikuinen 6,80 €"
+              ],
+              "terms": [
+                "Kuntosali erillisellä maksulla."
+              ]
             }
           ]
         }
@@ -33834,7 +34201,7 @@
               "available": true,
               "source": {
                 "url": "https://www.turku.fi/petreliuksen-uimahalli/petreliuksen-uimahallin-altaat-tilat-ja-palvelut",
-                "checkedAt": "2026-12-11T09:27:26.723Z"
+                "checkedAt": "2026-12-11T18:23:00.000Z"
               }
             },
             "hotTub": {
@@ -33848,7 +34215,18 @@
               }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.turku.fi/petreliuksen-uimahalli/petreliuksen-uimahallin-altaat-tilat-ja-palvelut",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": false,
+              "source": {
+                "url": "https://www.turku.fi/petreliuksen-uimahalli/petreliuksen-uimahallin-altaat-tilat-ja-palvelut",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -35759,7 +36137,11 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/keskustan-uimahalli/",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             },
             "hotTub": {
               "available": true,
@@ -35769,10 +36151,39 @@
               }
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/keskustan-uimahalli/",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/keskustan-uimahalli/",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
+            },
+            "divingTower": {
+              "available": true,
+              "source": {
+                "url": "https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/keskustan-uimahalli/",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/keskustan-uimahalli/",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/keskustan-uimahalli/",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -35821,6 +36232,19 @@
               "publisher": "Pori",
               "caption": "Exteriör",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/keskustan-uimahalli/",
+              "checkedAt": "2026-12-11T19:30:00.000Z",
+              "title": "Kertakäynti",
+              "prices": [
+                "Aikuinen 7,50 €"
+              ],
+              "terms": [
+                "Sisältää kuntosalin käytön."
+              ]
             }
           ]
         }
@@ -36391,7 +36815,7 @@
         {
           "id": "fi-pyynikin-uimahalli",
           "name": "Pyynikin uimahalli",
-          "website": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala",
+          "website": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/pyynikin-uimahalli",
           "environment": "indoor",
           "address": "Kortelahdenkatu 26, 33230 TAMPERE",
           "location": [
@@ -36629,13 +37053,46 @@
               }
             },
             "hotTub": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/pyynikin-uimahalli",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/uimahallien-ja-maauimalan-hinnasto",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/pyynikin-uimahalli",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
+            },
+            "divingTower": {
+              "available": true,
+              "source": {
+                "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/pyynikin-uimahalli",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/pyynikin-uimahalli",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.tampere.fi/liikunta/liikuntaryhmat/uimakoulut-ja-uintiryhmat",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -36684,6 +37141,20 @@
               "caption": "Pyynikin uimahalli",
               "publisher": "kallerna · CC BY-SA 4.0",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/uimahallien-ja-maauimalan-hinnasto",
+              "checkedAt": "2026-12-11T19:30:00.000Z",
+              "title": "Kertakäynti",
+              "prices": [
+                "Aikuinen 7,50 € (ennakkoon)",
+                "Aikuinen 9,75 € (kassalla)"
+              ],
+              "terms": [
+                "Hinnasto voimassa 1.1.2026 alkaen."
+              ]
             }
           ]
         }
@@ -36979,7 +37450,11 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.ouka.fi/uimahallit/raatin-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             },
             "hotTub": {
               "available": null
@@ -36987,8 +37462,8 @@
             "gym": {
               "available": true,
               "source": {
-                "url": "https://www.ouka.fi/en/swimming-pools",
-                "checkedAt": "2026-12-07T19:03:18.556Z"
+                "url": "https://www.ouka.fi/uimahallit/raatin-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
               }
             },
             "classes": {
@@ -37001,23 +37476,19 @@
             "accessible": {
               "available": true,
               "source": {
-                "url": "https://www.ouka.fi/en/swimming-pools",
-                "checkedAt": "2026-12-07T19:03:18.556Z"
+                "url": "https://www.ouka.fi/uimahallit/raatin-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
               }
             },
             "cafe": {
               "available": true,
               "source": {
-                "url": "https://www.ouka.fi/en/swimming-pools",
-                "checkedAt": "2026-12-07T19:03:18.556Z"
+                "url": "https://www.ouka.fi/uimahallit/raatin-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
               }
             },
             "divingTower": {
-              "available": true,
-              "source": {
-                "url": "https://www.ouka.fi/en/swimming-pools",
-                "checkedAt": "2026-12-07T19:03:18.556Z"
-              }
+              "available": null
             }
           },
           "schedules": [],
@@ -40157,7 +40628,7 @@
         {
           "id": "fi-saksalan-uimahalli",
           "name": "Saksalan uimahalli",
-          "website": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/",
+          "website": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/saksalan-uimahalli/",
           "environment": "indoor",
           "address": "Pyökkipolku 2, 15520 LAHTI",
           "location": [
@@ -40491,6 +40962,19 @@
               "caption": "Simbassäng",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/",
+              "checkedAt": "2026-12-11T19:30:00.000Z",
+              "title": "Kertakäynti",
+              "prices": [
+                "Aikuinen 6,80 €"
+              ],
+              "terms": [
+                "Kuntosali erillisellä maksulla."
+              ]
+            }
           ]
         }
       ]
@@ -40659,7 +41143,11 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.turku.fi/samppalinnan-maauimala/samppalinnan-maauimalan-altaat-tilat-ja-palvelut",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             },
             "hotTub": {
               "available": null
@@ -40668,7 +41156,25 @@
               "available": null
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.turku.fi/liikunta/vesijumpat-uimahalleissa-ja-maauimaloissa",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
+            },
+            "divingTower": {
+              "available": true,
+              "source": {
+                "url": "https://www.turku.fi/samppalinnan-maauimala/samppalinnan-maauimalan-altaat-tilat-ja-palvelut",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.turku.fi/samppalinnan-maauimala/samppalinnan-maauimalan-altaat-tilat-ja-palvelut",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -42286,13 +42792,24 @@
               }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.urheiluhallit.fi/hallit/siltamaki/",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             },
             "babysim": {
               "available": true,
               "source": {
                 "url": "https://www.urheiluhallit.fi/aukioloajat/siltamaki/",
                 "checkedAt": "2026-12-07T18:34:10.479Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.urheiluhallit.fi/hallit/siltamaki/",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
               }
             }
           },
@@ -42343,6 +42860,17 @@
               "publisher": "Urheiluhallit",
               "caption": "Simbassäng",
               "cover": false
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.urheiluhallit.fi/hallit/siltamaki/",
+              "checkedAt": "2026-12-11T19:30:00.000Z",
+              "title": "Kertakäynti",
+              "prices": [
+                "Aikuinen 6,00 €"
+              ],
+              "terms": []
             }
           ]
         }
@@ -44183,6 +44711,27 @@
             },
             "classes": {
               "available": null
+            },
+            "divingTower": {
+              "available": true,
+              "source": {
+                "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tampereen-maauimala",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tampereen-maauimala",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/hyva-tietaa-uimahallien-ja-maauimalan-kaytosta",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -44228,6 +44777,20 @@
               "caption": "Utomhuspool",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/uimahallien-ja-maauimalan-hinnasto",
+              "checkedAt": "2026-12-11T19:30:00.000Z",
+              "title": "Kertakäynti",
+              "prices": [
+                "Aikuinen 6,00 € (ennakkoon)",
+                "Aikuinen 7,50 € (kassalla)"
+              ],
+              "terms": [
+                "Hinnasto voimassa 1.1.2026 alkaen."
+              ]
+            }
           ]
         }
       ]
@@ -44243,7 +44806,7 @@
         {
           "id": "fi-tampereen-uintikeskus",
           "name": "Tampereen uintikeskus",
-          "website": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala",
+          "website": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tampereen-uintikeskus",
           "environment": "indoor",
           "address": "Joukahaisenkatu 7A, 33540 TAMPERE",
           "location": [
@@ -44518,10 +45081,39 @@
               "available": null
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tampereen-uintikeskus",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tampereen-uintikeskus",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
+            },
+            "divingTower": {
+              "available": true,
+              "source": {
+                "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tampereen-uintikeskus",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tampereen-uintikeskus",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tampereen-uintikeskus",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -44570,6 +45162,20 @@
               "publisher": "Tampere",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/uimahallien-ja-maauimalan-hinnasto",
+              "checkedAt": "2026-12-11T19:30:00.000Z",
+              "title": "Kertakäynti",
+              "prices": [
+                "Aikuinen 7,50 € (ennakkoon)",
+                "Aikuinen 9,75 € (kassalla)"
+              ],
+              "terms": [
+                "Hinnasto voimassa 1.1.2026 alkaen."
+              ]
             }
           ]
         }
@@ -45146,7 +45752,7 @@
         {
           "id": "fi-tesoman-uimahalli",
           "name": "Tesoman uimahalli",
-          "website": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala",
+          "website": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tesoman-uimahalli",
           "environment": "indoor",
           "address": "Tuomarinkatu 7, 33310 TAMPERE",
           "location": [
@@ -45393,13 +45999,46 @@
               }
             },
             "hotTub": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tesoman-uimahalli",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tesoman-uimahalli",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tesoman-uimahalli",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
+            },
+            "divingTower": {
+              "available": true,
+              "source": {
+                "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tesoman-uimahalli",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tesoman-uimahalli",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/hyva-tietaa-uimahallien-ja-maauimalan-kaytosta",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -45448,6 +46087,20 @@
               "publisher": "Tampere",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/uimahallien-ja-maauimalan-hinnasto",
+              "checkedAt": "2026-12-11T19:30:00.000Z",
+              "title": "Kertakäynti",
+              "prices": [
+                "Aikuinen 7,50 € (ennakkoon)",
+                "Aikuinen 9,75 € (kassalla)"
+              ],
+              "terms": [
+                "Hinnasto voimassa 1.1.2026 alkaen."
+              ]
             }
           ]
         }
@@ -45914,16 +46567,42 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/tikkurilan-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             },
             "hotTub": {
               "available": null
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/tikkurilan-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/tikkurilan-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
+            },
+            "divingTower": {
+              "available": true,
+              "source": {
+                "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/tikkurilan-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/tikkurilan-uimahalli",
+                "checkedAt": "2026-12-11T18:23:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -46401,7 +47080,18 @@
               "cover": false
             }
           ],
-          "poolCount": 6
+          "poolCount": 6,
+          "admission": [
+            {
+              "url": "https://www.urheiluhallit.fi/hallit/toolo/",
+              "checkedAt": "2026-12-11T19:30:00.000Z",
+              "title": "Kertakäynti",
+              "prices": [
+                "Aikuinen 6,00 €"
+              ],
+              "terms": []
+            }
+          ]
         }
       ]
     },
@@ -48308,7 +48998,18 @@
               "cover": false
             }
           ],
-          "poolCount": 4
+          "poolCount": 4,
+          "admission": [
+            {
+              "url": "https://www.urheiluhallit.fi/hallit/kallio/",
+              "checkedAt": "2026-12-11T19:30:00.000Z",
+              "title": "Kertakäynti",
+              "prices": [
+                "Aikuinen 6,00 €"
+              ],
+              "terms": []
+            }
+          ]
         }
       ]
     },
@@ -48701,7 +49402,7 @@
         {
           "id": "fi-vaajakosken-uimahalli-wellamo",
           "name": "Vaajakosken uimahalli Wellamo",
-          "website": "https://www.jyvaskyla.fi/liikunta",
+          "website": "https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/wellamo",
           "environment": "indoor",
           "address": "Savonmäentie 7, 40800 Vaajakoski",
           "location": [
@@ -48744,7 +49445,11 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/wellamo",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             },
             "hotTub": {
               "available": null
@@ -48757,13 +49462,24 @@
               }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/wellamo/wellamon-altaat-ja-muut-tilat",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             },
             "cafe": {
               "available": true,
               "source": {
                 "url": "https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/wellamo/wellamon-altaat-ja-muut-tilat",
                 "checkedAt": "2026-12-11T01:07:08.557Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/wellamo/wellamon-altaat-ja-muut-tilat",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
               }
             }
           },
@@ -48826,6 +49542,17 @@
               "publisher": "Jyväskylä",
               "caption": "Exteriör",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.jyvaskyla.fi/liikunta/hinnasto-ja-yhteystiedot/hinnasto",
+              "checkedAt": "2026-12-11T19:30:00.000Z",
+              "title": "Kertakäynti",
+              "prices": [
+                "Aikuinen 7,00 €"
+              ],
+              "terms": []
             }
           ]
         }
@@ -49663,7 +50390,7 @@
         {
           "id": "fi-vesiliikuntakeskus-aaltoalvari",
           "name": "Vesiliikuntakeskus AaltoAlvari",
-          "website": "https://www.jyvaskyla.fi/liikunta",
+          "website": "https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/aaltoalvari",
           "environment": "indoor",
           "address": "Pitkäkatu 2, 40700 Jyväskylä",
           "location": [
@@ -49739,7 +50466,11 @@
               }
             },
             "hotTub": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/aaltoalvari/aaltoalvarin-altaat",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             },
             "gym": {
               "available": true,
@@ -49749,7 +50480,32 @@
               }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/aaltoalvari",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/aaltoalvari",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
+            },
+            "babysim": {
+              "available": true,
+              "source": {
+                "url": "https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/aaltoalvari/aaltoalvarin-altaat",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
+            },
+            "divingTower": {
+              "available": true,
+              "source": {
+                "url": "https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/aaltoalvari/aaltoalvarin-altaat",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -49811,6 +50567,17 @@
               "publisher": "Jyväskylä",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.jyvaskyla.fi/liikunta/hinnasto-ja-yhteystiedot/hinnasto",
+              "checkedAt": "2026-12-11T19:30:00.000Z",
+              "title": "Kertakäynti",
+              "prices": [
+                "Aikuinen 9,50 €"
+              ],
+              "terms": []
             }
           ]
         }
@@ -49906,7 +50673,32 @@
               }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://kajaani.fi/kulttuuri-ja-liikunta/vesiliikuntakeskus-kaukavesi/liikuntaryhmat/",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
+            },
+            "babysim": {
+              "available": true,
+              "source": {
+                "url": "https://kajaani.fi/kulttuuri-ja-liikunta/vesiliikuntakeskus-kaukavesi/muut-palvelut/",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://kajaani.fi/kulttuuri-ja-liikunta/vesiliikuntakeskus-kaukavesi/muut-palvelut/",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://kajaani.fi/kulttuuri-ja-liikunta/vesiliikuntakeskus-kaukavesi/allastilat/",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -49968,6 +50760,17 @@
               "publisher": "Kajaani",
               "caption": "Exteriör",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://kajaani.fi/kulttuuri-ja-liikunta/vesiliikuntakeskus-kaukavesi/hinnasto/",
+              "checkedAt": "2026-12-11T19:30:00.000Z",
+              "title": "Kertakäynti",
+              "prices": [
+                "Aikuinen 8,70 €"
+              ],
+              "terms": []
             }
           ]
         }
@@ -52379,7 +53182,11 @@
               }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.urheiluhallit.fi/hallit/vuosaari/",
+                "checkedAt": "2026-12-11T19:30:00.000Z"
+              }
             },
             "cafe": {
               "available": true,
@@ -52409,7 +53216,9 @@
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Allasalue 1 on suljettu peruskorjauksen vuoksi 06/2026–01/2027; allasalue 2 on käytössä, mutta hyppytornit eivät ole käytössä remontin aikana."
+            ],
             "links": [
               {
                 "title": "Aukiolo ja sisäänpääsy",
@@ -52471,6 +53280,17 @@
               "publisher": "Urheiluhallit",
               "caption": "Bastu för privat bokning",
               "cover": false
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.urheiluhallit.fi/hallit/vuosaari/",
+              "checkedAt": "2026-12-11T19:30:00.000Z",
+              "title": "Kertakäynti",
+              "prices": [
+                "Aikuinen 6,50 €"
+              ],
+              "terms": []
             }
           ]
         }
