@@ -9,7 +9,7 @@ export function pool(id, page, through, read, extraUrl) {
   function verify(ok, reason) {
     if (!ok) throw Error(id + " needs review: " + reason);
   }
-  function article(html, title, municipality, selector = "main article") {
+  function article(html, title, municipality, selector = "main article", suffix = " kommune") {
     const $ = load(html ?? "");
     $("script,style,template,noscript,nav,footer,[hidden],[inert]").remove();
     $("[style]").filter((_, node) => /(?:display\s*:\s*none|visibility\s*:\s*hidden)/iu.test($(node).attr("style"))).remove();
@@ -23,7 +23,7 @@ export function pool(id, page, through, read, extraUrl) {
     }
     $("[aria-hidden=true]").remove();
     const content = $(selector);
-    verify(content.length === 1 && clean($("title")) === title + " - " + municipality + " kommune" &&
+    verify(content.length === 1 && clean($("title")) === title + " - " + municipality + suffix &&
       clean(content.find("h1")) === title && !$("[role=alert],meta[http-equiv=refresh i]").length, "page identity or alert");
     return { $, content };
   }

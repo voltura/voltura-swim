@@ -65,4 +65,50 @@ const nesset = pool("no-nesset-folkebad",
     return { week, exceptions: [closure("2026-12-19","2027-01-04"), closure("2027-02-22","2027-02-26")] };
   }, "https://www.molde.kommune.no/skole-og-utdanning/skolerute/");
 
-export const moreSchoolPools = [stordal, tomrefjord, nesset];
+const regionalCalendar = "https://mrfylke.no/tenester/skole-og-opplaring/opplaring-i-skole/skoleruta/";
+const surnadal = pool("no-surnadal-svommehall",
+  "https://www.surnadal.kommune.no/tenester/kultur-idrett-og-fritid/idrettsaktivitetar-og-anlegg/idrettsanlegg/svommehall/",
+  "2027-03-31", (article, verify, html, extra) => {
+    const { $, content } = article(html, "Svømmehall - åpningstider", "Surnadal", "main article", " kommune - Startsida");
+    const table = content.find("table").filter((_, t) => clean($(t).find("caption")) === "Opningstider i svømmehallen");
+    const rows = table.find("tr").toArray().map(tr => $(tr).children().toArray().map(c => normalize($(c))).join("|"));
+    verify(table.length === 1 && rows.length === 9 &&
+      rows.slice(0,5).join(";") === "Vekedag|Reservert målgruppe|Tidspunkt;Tysdag|Barn med følgje|16.30-18.30;|Familiebading|18.30-20.00;|Vaksne|20.00-21.30;Onsdag (oppvarma basseng)|Babysvømming|16.00-17.15" &&
+      /^\|Reservert Surnadal helsesportlag,.*\|17\.30-19\.00$/u.test(rows[5]) &&
+      /^\|Reservert Surnadal og Rindal revmatikerforening,.*\|19\.30-21\.00$/u.test(rows[6]) &&
+      rows.slice(7).join(";") === "Torsdag|Familiebading|18.30-20.00;|Vaksne|20.00-21.30", "audiences");
+    table.remove();
+    const policy = "Svømmehallen er åpen frå og med 1.oktober til og med 31. mars. Svømmehallen er stengt i skulens juleferie, påskeferie, haustferie (veke 41) og vinterferie (veke 8).";
+    const copy = clean(content).replace(/16\.11\.2026: Svømmehallen er i normal drift igjen f\.o\.m\. 17\. nov Svømmehallen på Øye har vore midlertidig stengt nokre dagar på grunn av tette avløpsrøyr i garderobeanlegget\. Problemet er no løyst og frå og med 17\. november går aktivitetar som normalt\./u,"");
+    verify(copy.includes(policy) && !otherNotice(copy.replace(policy,"")), "season or closure");
+    const cal = article(extra, "Skolerute for Møre og Romsdal", "Møre og Romsdal", "main article", " fylkeskommune");
+    const edition = cal.content.find("table").filter((_, t) => clean(cal.$(t).find("caption")) === "Skolerute for skoleåret 2026 - 2027");
+    const dates = edition.find("tr").toArray().map(tr => clean(cal.$(tr).children().eq(1)));
+    verify(edition.length === 1 && dates.slice(5,9).join("|") === "Siste skoledag før jul: fredag 18. des. Juleferie: 21. des. - 4. jan.|Første skoledag etter jul: tysdag 5. januar|Vinterferie: 22. - 26. feb (veke 8)|Påskeferie: 22. - 29. mars. Første skoledag etter påske: tysdag 30. mars", "regional calendar");
+    const evening = () => [{start:1110,end:1200,note:"Familiebading"},{start:1200,end:1290,restricted:true,note:"Vaksne"}];
+    return { week: [[],[{start:990,end:1110,restricted:true,note:"Barn med følgje"},...evening()],
+      [{start:960,end:1035,restricted:true,note:"Babysvømming"}],evening(),[],[],[]],
+      exceptions:[closure("2026-12-21","2027-01-04"),closure("2027-02-22","2027-02-26"),closure("2027-03-22","2027-03-29")] };
+  }, regionalCalendar);
+
+// Neither municipality gives exact Christmas hours here. Stop before the school break.
+const sunndal = pool("no-sunndal-svommehall",
+  "https://www.sunndal.kommune.no/toppmeny/apningstider/sunndal-svommehall/",
+  "2026-12-18", (article, verify, html, extra) => {
+    const { $, content } = article(html,"Sunndal svømmehall","Sunndal");
+    const news = article(extra,"Aktuelt","Sunndal","main");
+    verify(news.content.find("article").length && !/svømme|badehall|juleopning|åpningstider/iu.test(clean(news.content)), "holiday announcement");
+    const rows = content.find("p");
+    const regular = rows.toArray().map(p=>normalize($(p))).slice(1).join("|");
+    const evening = "17.00-19.00: Fellesbad|19.00-20.00: Voksne (18 år)";
+    const closed = "NB! Stengt i uke 34, 39, 44, 49 og 1 (2027)";
+    verify(clean(content).includes("Åpningstider (høsten 2026)") &&
+      regular === `Mandag11.00-13.00: Fellesbad/babysvømming|Tirsdag|${evening}|Onsdag og torsdag07.00-09.00: Morgenbad|${evening}|Fredag|${evening}|${closed}|Lørdag og søndag:|10.00-15.00: Fellesbad|${closed}|Oversikt over åpningstider i ferier og høytider publiseres også under aktuelt.`, "autumn hours");
+    rows.slice(1).remove();
+    verify(!otherNotice(clean(content)), "additional notice");
+    const family = () => [{start:1020,end:1140},{start:1140,end:1200,restricted:true,note:"18+"}];
+    const morning = () => [{start:420,end:540},...family()];
+    return { week:[[{start:660,end:780}],family(),morning(),morning(),family(),[{start:600,end:900}],[{start:600,end:900}]],exceptions:[] };
+  }, "https://www.sunndal.kommune.no/aktuelt/");
+
+export const moreSchoolPools = [stordal, tomrefjord, nesset, surnadal, sunndal];
