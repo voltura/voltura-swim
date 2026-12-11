@@ -10336,6 +10336,16 @@
       "evidence": { "cafe": "^Välkommen till vårt café på Actic Grosvad i Finspång" }
     }],
     "name": "Arena Grosvad",
+    "visitPages": [{
+      "url": "https://finspang.se/kulturochfritid/idrott-motion-och-friluftsliv/arena-grosvad---en-multisportarena/arena-grosvad-stangd",
+      "title": "Finspångs kommun: aktuell information om stängningen",
+      "selector": "main p",
+      "validTo": "2027-03-31",
+      "rules": [{
+        "pattern": "^Utredningen pågår under december månad 2026 samt första kvartalet 2027\\. Under den perioden kommer lokalerna vara stängda\\.",
+        "text": "Kommunen håller simhallen och relaxen stängda minst till och med 31 mars 2027. Inget datum för återöppning är bekräftat."
+      }]
+    }],
     "municipalityCode": "0562",
     "operator": "Actic",
     "format": "acticCarousel",
@@ -11782,6 +11792,25 @@
     "operator": "Actic",
     "directory": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
     "id": "delphinenbadet",
+    "visitPages": [
+      {
+        "url": "https://www.afbostader.se/om-oss/nyhetsarkiv/2025/10/15/delphinenbadet-kvar-till-2027/",
+        "title": "AF Bostäder om Delphinenbadets bassängdel",
+        "selector": "main .two-columnpage-content p",
+        "requiredText": "^Delphinenbadet byggdes.*Badet, som ägs av AF Bostäder,",
+        "rules": [
+          {
+            "pattern": "^Delphinenbadet byggdes.*Badet, som ägs av AF Bostäder,.*en del av Actics träningsanläggning på Delphi\\.$",
+            "text": "Badet ägs av AF Bostäder och är en del av Actics träningsanläggning på Delphi."
+          },
+          {
+            "pattern": "^Efter nästan 60 år i drift har badet nått sin tekniska livslängd\\. Därför kommer bassängdelen av anläggningen att avvecklas\\.",
+            "nextLinePattern": "^Badet kommer som längst att vara öppet till och med den 31 december 2027\\.$",
+            "text": "AF Bostäder meddelade i oktober 2025 att bassängdelen ska avvecklas. Badet kan stänga tidigare, men ska enligt beskedet som längst vara öppet till och med 31 december 2027. Beskedet gäller bassängdelen, inte gymmet."
+          }
+        ]
+      }
+    ],
     "acticLaneCalendar": {
       "url": "https://www.actic.se/hitta-gym/gym-i-lund/lund-delphinenbadet/",
       "center": 24,
@@ -20928,6 +20957,20 @@
   },
   {
     "id": "vattenpalatset-lerum",
+    "visitPages": [
+      {
+        "url": "https://lerum.se/bygga-bo-och-miljo/samhallsutveckling/byggprojekt/pagaende-projekt/renovering-av-badet-i-vattenpalatset",
+        "title": "Projektinformation från Lerums kommun",
+        "selector": "main .pagecontent .sv-text-portlet-content p",
+        "validTo": "2027-08-31",
+        "rules": [
+          {
+            "pattern": "^Badet i Vattenpalatset renoveras\\. Renoveringen startade våren 2025 och beräknas pågå till sommaren 2027\\.$",
+            "text": "Lerums kommun bedömer att renoveringen av badet pågår till sommaren 2027. Något datum för återöppning är inte bekräftat."
+          }
+        ]
+      }
+    ],
     "closureUnavailableAmenities": ["sauna", "hotTub", "cafe"],
     "amenitiesPage": {
       "url": "https://lerum.se/bygga-bo-och-miljo/samhallsutveckling/byggprojekt/pagaende-projekt/renovering-av-badet-i-vattenpalatset",
@@ -34605,6 +34648,17 @@
       "rules": [{
         "pattern": "\\bdet planerade öppnandet i början av år 2028\\.",
         "text": "Kommunen planerar att öppna igen i början av 2028."
+      }]
+    }, {
+      "url": "https://tingsryd.se/nyheter/vattenpalatset-kaskad-stanger-den-30-juni/",
+      "title": "Kommunens information om renoveringen",
+      "selector": "main article.c-article div[dir='auto']",
+      "rules": [{
+        "pattern": "^Den 30 juni stängde Kaskad för renovering\\..*både bad och gym hålls stängt\\.",
+        "text": "Både bad och gym är stängda sedan 30 juni 2026."
+      }, {
+        "pattern": "^Det kommunala bolaget TUFAB äger fastigheten och är ansvarig för genomförandet av renoveringen\\.",
+        "text": "Tingsryds kommunala fastighetsbolag TUFAB äger fastigheten och ansvarar för renoveringen."
       }]
     }],
     "photoSources": [

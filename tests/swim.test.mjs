@@ -471,7 +471,10 @@ test("Småland venue sources scope Strandvägen contact and verify Kaskad's reop
   const booking = `<main><p>${nybro.requiredText}</p><div id="contact"><div class="contactContent"><h3>Sport och fritid</h3>
     <p>Telefon: 0481-453 21<br>E-post: <a href="mailto:fritid@nybro.se">fritid@nybro.se</a></p></div></div></main>
     <footer><a href="tel:048145000">0481-45 000</a></footer>`;
-  const renovation = "<main><h1>Vattenpalatset Kaskad har stängt för renovering</h1></main>";
+  const renovation = `<main><article class="c-article"><h1>Vattenpalatset Kaskad har stängt för renovering</h1>
+    <div><div dir="auto">Den 30 juni stängde Kaskad för renovering. Den beräknade renoveringstiden är 12 till 18 månader och innebär att både bad och gym hålls stängt.</div></div>
+    <div dir="auto">Det kommunala bolaget TUFAB äger fastigheten och är ansvarig för genomförandet av renoveringen.</div>
+  </article></main>`;
   const project = opening => `<main><div class="c-article"><p>Planering inför ${opening}.</p></div></main>`;
   const collect = (opening, prior) => importRegistered(async url => {
     if (url === nybro.contactUrl && prior) throw new Error("Contact request failed");
@@ -480,7 +483,7 @@ test("Småland venue sources scope Strandvägen contact and verify Kaskad's reop
     if (url === followup) return project(opening);
     throw new Error("Unexpected source " + url);
   }, async (label, run) => {
-    if (![nybro.name, kaskad.name, nybro.contactUrl, followup].includes(label)) return;
+    if (![nybro.name, kaskad.name, nybro.contactUrl, followup, kaskad.url].includes(label)) return;
     try { return await run(); }
     catch (error) {
       if (label !== nybro.contactUrl || !prior) throw error;
@@ -493,14 +496,19 @@ test("Småland venue sources scope Strandvägen contact and verify Kaskad's reop
   assert.equal(first[nybro.id].contact.email, "fritid@nybro.se");
   assert.equal(first[nybro.id].contact.source, nybro.contactUrl);
   assert.equal(first[nybro.id].reservationOnly, true);
-  assert.deepEqual(first[kaskad.id].visit.notes, ["Kommunen planerar att öppna igen i början av 2028."]);
+  const renovationNotes = [
+    "Både bad och gym är stängda sedan 30 juni 2026.",
+    "Tingsryds kommunala fastighetsbolag TUFAB äger fastigheten och ansvarar för renoveringen.",
+  ];
+  assert.deepEqual(first[kaskad.id].visit.notes, ["Kommunen planerar att öppna igen i början av 2028.", ...renovationNotes]);
+  assert.ok(first[kaskad.id].visit.links.some(link => link.url === kaskad.url));
   const legacy = original.find(facility => facility.id === nybro.id);
   const previous = { facilities: [{ ...legacy, sections: [{
     ...legacy.sections[0], contact: { phone: "0481-45 000", source: nybro.url },
   }] }] };
   const changed = sections(await collect("ett nytt beslut", previous));
   assert.equal(changed[nybro.id].contact, undefined);
-  assert.equal(changed[kaskad.id].visit?.notes.length ?? 0, 0);
+  assert.deepEqual(changed[kaskad.id].visit.notes, renovationNotes);
   assert.deepEqual(changed[kaskad.id].closure, {
     text: "Stängt för renovering", url: kaskad.url, unavailableAmenities: ["hotTub", "gym", "classes"],
   });
