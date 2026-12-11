@@ -23727,8 +23727,8 @@
             "sauna": {
               "available": true,
               "source": {
-                "url": "https://go.herlev.dk/hjortespringbadet/aabningstider-og-priser",
-                "checkedAt": "2026-12-07T23:31:42.982Z"
+                "url": "https://hjortespringbadet.statusside.dk/wp-json/statusmate/v1/status",
+                "checkedAt": "2026-12-11T17:55:12.966Z"
               }
             },
             "hotTub": {
@@ -23739,6 +23739,13 @@
             },
             "classes": {
               "available": null
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://go.herlev.dk/hjortespringbadet/faciliteter",
+                "checkedAt": "2026-12-11T17:55:13.651Z"
+              }
             }
           },
           "schedules": [],
