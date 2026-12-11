@@ -1029,7 +1029,13 @@ test("the installed service worker can reload the directory and its catalogue of
   await page.locator("#filtered-cards").getByRole("link", { name: poolName, exact: true }).waitFor();
 });
 
-test("accepting an update leaves the app usable while Chrome waits for the outgoing worker", { timeout: 15_000 }, async t => {
+test("accepting an update leaves the app usable while Chrome waits for the outgoing worker",
+  { timeout: 20_000 }, t => verifyAppUpdate(t, false));
+
+test("the update prompt survives a focus change and activation in another tab",
+  { timeout: 20_000 }, t => verifyAppUpdate(t, true));
+
+async function verifyAppUpdate(t, otherTab) {
   const [shell, worker] = await Promise.all([
     readFile(new URL("dist/index.html", root), "utf8"), readFile(new URL("dist/sw.js", root), "utf8"),
   ]);
@@ -1061,6 +1067,8 @@ test("accepting an update leaves the app usable while Chrome waits for the outgo
   const page = await openPage(t, { serviceWorkers: "allow", colorScheme: "light" });
   await openDirectory(page);
   await page.waitForFunction(() => navigator.serviceWorker.controller?.state === "activated");
+  const second = otherTab ? await page.context().newPage() : undefined;
+  if (second) await openDirectory(second);
   await page.getByRole("button", { name: "Dark mode", exact: true }).click();
   await page.evaluate(() => navigator.serviceWorker.controller.postMessage({ type: "SMOKE_HOLD" }));
   await held.promise;
@@ -1068,9 +1076,35 @@ test("accepting an update leaves the app usable while Chrome waits for the outgo
   await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
 
   const update = page.getByRole("dialog", { name: "An update is ready" });
+  await update.waitFor();
+  const revisionTag = page.locator('meta[name="voltura-swim-revision"]');
+  if (second) {
+    await page.evaluate(() => {
+      navigator.serviceWorker.addEventListener("controllerchange", () => { document.body.dataset.workerChanged = ""; }, { once: true });
+      window.dispatchEvent(new Event("blur"));
+    });
+    await second.evaluate(async () => (await navigator.serviceWorker.getRegistration()).waiting.postMessage({ type: "SKIP_WAITING" }));
+    releaseHold();
+    await page.waitForFunction(() => "workerChanged" in document.body.dataset && navigator.serviceWorker.controller?.state === "activated");
+    await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+    assert.equal(await revisionTag.getAttribute("content"), revision);
+    await update.waitFor();
+    await update.locator(".update-actions").getByRole("button", { name: "Later", exact: true }).click();
+    await update.waitFor({ state: "hidden" });
+    await page.getByRole("button", { name: "Settings", exact: true }).click();
+    await page.getByRole("button", { name: "Check for updates" }).click();
+    await update.getByRole("button", { name: "Update now" }).click();
+    await page.waitForFunction(expected => document.querySelector('meta[name="voltura-swim-revision"]')?.content === expected, nextRevision);
+    return;
+  }
+  await page.evaluate(() => {
+    window.dispatchEvent(new Event("blur"));
+    window.dispatchEvent(new Event("focus"));
+  });
+  await page.mouse.click(5, 5);
+  assert.equal(await update.isVisible(), true);
   await update.getByRole("button", { name: "Update now" }).click();
   await update.waitFor({ state: "hidden" });
-  const revisionTag = page.locator('meta[name="voltura-swim-revision"]');
   assert.equal(await revisionTag.getAttribute("content"), revision);
   await page.getByRole("searchbox").fill(poolName);
 
@@ -1079,4 +1113,4 @@ test("accepting an update leaves the app usable while Chrome waits for the outgo
   await page.locator("#filtered-cards").getByRole("link", { name: poolName, exact: true }).waitFor();
   assert.equal(await page.getByRole("searchbox").inputValue(), poolName);
   assert.equal(await page.getByRole("button", { name: "Dark mode", exact: true }).getAttribute("aria-pressed"), "true");
-});
+}
