@@ -9950,5 +9950,30 @@
       "caption": "Heiti potturinn á Hjalteyri",
       "cover": true
     }
+  ],
+  "is-hoffellsbod": [
+    {
+      "url": "https://glacierworld.is/wp-content/uploads/2025/07/HT-1.jpg",
+      "source": "https://glacierworld.is/#baths",
+      "publisher": "Glacier World",
+      "caption": "Heitir pottar Hoffellsbaða",
+      "cover": true
+    },
+    {
+      "url": "https://glacierworld.is/wp-content/uploads/2014/11/Pottar2.jpg",
+      "source": "https://glacierworld.is/geothermal-hot-springs/",
+      "publisher": "Glacier World",
+      "caption": "Aðstaðan við heitu pottana í Hoffelli",
+      "cover": false
+    }
+  ],
+  "is-bardslaug": [
+    {
+      "url": "https://sundlaugar.is/wp-content/uploads/2016/11/Sundlaugin-Sólgörðum-2017-Custom-1024x521.jpg",
+      "source": "https://sundlaugar.is/en/sundlaugasafn/solgardar-i-fljotum/",
+      "publisher": "Sundlaugar.is",
+      "caption": "Barðslaug á Sólgörðum í Fljótum",
+      "cover": true
+    }
   ]
 }

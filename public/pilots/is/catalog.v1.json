@@ -4787,6 +4787,224 @@
       ]
     },
     {
+      "id": "is-bardslaug",
+      "name": "Barðslaug á Sólgörðum",
+      "aliases": [
+        "Sólgarðar í Fljótum",
+        "Sundlaugin á Sólgörðum",
+        "Sóti Lodge sundlaug"
+      ],
+      "municipality": "Skagafjörður",
+      "municipalityCode": "5716",
+      "operator": "Sótahnjúkur ehf. / Sóti Lodge",
+      "directory": "https://sundlaugar.is/en/sundlaugasafn/solgardar-i-fljotum/",
+      "sections": [
+        {
+          "id": "is-bardslaug",
+          "name": "Barðslaug á Sólgörðum",
+          "website": "https://sotisummits.is/en/article/a-living-tradition-icelandic-pool-culture-at-soti-lodge/",
+          "environment": "outdoor",
+          "address": "Sólgarðar, 570 Fljót",
+          "location": [
+            66.0394,
+            -19.1193
+          ],
+          "hours": [
+            {
+              "label": "Vetraropnun",
+              "kind": "swim",
+              "week": [
+                null,
+                [
+                  {
+                    "start": 1020,
+                    "end": 1140
+                  }
+                ],
+                null,
+                null,
+                [
+                  {
+                    "start": 1170,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 780,
+                    "end": 1020
+                  }
+                ],
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2026-12-31",
+              "source": {
+                "url": "https://sundlaugar.is/en/sundlaugasafn/solgardar-i-fljotum/",
+                "checkedAt": "2026-12-11T11:07:39.867Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            },
+            {
+              "label": "Síðasti aðgangur óstaðfestur",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2026-12-31",
+              "source": {
+                "url": "https://sundlaugar.is/en/sundlaugasafn/solgardar-i-fljotum/",
+                "checkedAt": "2026-12-11T11:07:39.867Z"
+              },
+              "notes": []
+            }
+          ],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "unconfirmed": true
+            }
+          ],
+          "holidays": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Barðslaug",
+              "kind": "lap"
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://sotisummits.is/en/article/a-living-tradition-icelandic-pool-culture-at-soti-lodge/",
+                "checkedAt": "2026-12-11T11:07:39.867Z"
+              }
+            },
+            "hotTub": {
+              "available": true,
+              "source": {
+                "url": "https://sotisummits.is/en/article/a-living-tradition-icelandic-pool-culture-at-soti-lodge/",
+                "checkedAt": "2026-12-11T11:07:39.867Z"
+              }
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "hours": {
+              "url": "https://sundlaugar.is/en/sundlaugasafn/solgardar-i-fljotum/",
+              "checkedAt": "2026-12-11T11:07:39.867Z"
+            },
+            "facts": {
+              "url": "https://sotisummits.is/en/article/a-living-tradition-icelandic-pool-culture-at-soti-lodge/",
+              "checkedAt": "2026-12-11T11:07:39.867Z"
+            },
+            "visit": {
+              "url": "https://sotisummits.is/en/article/a-living-tradition-icelandic-pool-culture-at-soti-lodge/",
+              "checkedAt": "2026-12-11T11:07:39.867Z"
+            },
+            "contact": {
+              "url": "https://sundlaugar.is/en/sundlaugasafn/solgardar-i-fljotum/",
+              "checkedAt": "2026-12-11T11:07:39.867Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Útisundlaug við Sóta Lodge með heitum potti og sánu. Sundlaugaraðgangur er innifalinn í gistingu samkvæmt Sóta Lodge.",
+              "Útgefin vetraráætlun sýnir sund á þriðjudögum, föstudögum og laugardögum. Núverandi rekstrarsamningur gildir til 31. desember 2026. Sveitarfélagið hefur samþykkt að ganga til viðræðna við núverandi rekstraraðila um framhald."
+            ],
+            "links": [
+              {
+                "title": "Almennir opnunartímar og gjaldskrá",
+                "url": "https://sundlaugar.is/en/sundlaugasafn/solgardar-i-fljotum/"
+              },
+              {
+                "title": "Laugin við Sóta Lodge",
+                "url": "https://sotisummits.is/en/article/a-living-tradition-icelandic-pool-culture-at-soti-lodge/"
+              },
+              {
+                "title": "Aðgangur gesta Sóta Lodge",
+                "url": "https://sotisummits.is/en/terms-conditions/"
+              },
+              {
+                "title": "Rekstrarsamningur og framhald",
+                "url": "https://www.skagafjordur.is/is/fundargerdir/byggdarrad-skagafjardar/5868#2611132"
+              },
+              {
+                "title": "Staðsetning",
+                "url": "https://mapoficeland.is/swimming-pools/solgardar-i-fljotum/"
+              }
+            ]
+          },
+          "contact": {
+            "phone": "4671033",
+            "phoneSource": "https://sundlaugar.is/en/sundlaugasafn/solgardar-i-fljotum/"
+          },
+          "photos": [
+            {
+              "url": "https://sundlaugar.is/wp-content/uploads/2016/11/Sundlaugin-Sólgörðum-2017-Custom-1024x521.jpg",
+              "source": "https://sundlaugar.is/en/sundlaugasafn/solgardar-i-fljotum/",
+              "publisher": "Sundlaugar.is",
+              "caption": "Barðslaug á Sólgörðum í Fljótum",
+              "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://sundlaugar.is/en/sundlaugasafn/solgardar-i-fljotum/",
+              "checkedAt": "2026-12-11T11:07:39.867Z",
+              "title": "Gjaldskrá sundlauga Skagafjarðar 2026",
+              "scope": "Stakur aðgangur 2026",
+              "prices": [
+                "Fullorðnir 1.400 ISK",
+                "Barnagjald 425 ISK",
+                "Eldri borgarar og öryrkjar 425 ISK"
+              ],
+              "terms": [
+                "Frítt fyrir yngstu börnin samkvæmt aldursreglum gjaldskrár. Aðgangur innifalinn í gistingu á Sóta Lodge."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "is-gudlaug",
       "name": "Guðlaug",
       "municipality": "Akraneskaupstaður",
@@ -17743,6 +17961,418 @@
               ],
               "terms": [
                 "Frítt fyrir börn miðast við árið."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "is-hoffellsbod",
+      "name": "Hoffellsböð",
+      "aliases": [
+        "Hoffell Baths",
+        "Glacier World",
+        "Hoffell Hot Tubs"
+      ],
+      "municipality": "Sveitarfélagið Hornafjörður",
+      "municipalityCode": "8401",
+      "operator": "Glacier World",
+      "directory": "https://glacierworld.is/",
+      "sections": [
+        {
+          "id": "is-hoffellsbod",
+          "name": "Hoffellsböð",
+          "website": "https://glacierworld.is/#baths",
+          "spaName": "Hoffell Baths",
+          "spaSource": "https://glacierworld.is/#baths",
+          "environment": "outdoor",
+          "address": "Hoffelli II b, 781 Hornafjörður",
+          "location": [
+            64.392611,
+            -15.344132
+          ],
+          "hours": [
+            {
+              "label": "Opnunartími Hoffellsbaða",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 720,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1260
+                  }
+                ]
+              ],
+              "validFrom": "2027-02-01",
+              "validTo": "2027-04-30",
+              "source": {
+                "url": "https://glacierworld.is/geothermal-hot-springs/",
+                "checkedAt": "2026-12-11T11:07:39.867Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            },
+            {
+              "label": "Aðgangur háður framboði",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2027-02-01",
+              "validTo": "2027-04-30",
+              "source": {
+                "url": "https://glacierworld.is/geothermal-hot-springs/",
+                "checkedAt": "2026-12-11T11:07:39.867Z"
+              },
+              "notes": [
+                "Síðasti bókanlegi tími er kl. 19:00."
+              ]
+            },
+            {
+              "label": "Opnunartími Hoffellsbaða",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 600,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1260
+                  }
+                ]
+              ],
+              "validFrom": "2027-05-01",
+              "validTo": "2027-09-30",
+              "source": {
+                "url": "https://glacierworld.is/geothermal-hot-springs/",
+                "checkedAt": "2026-12-11T11:07:39.867Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            },
+            {
+              "label": "Aðgangur háður framboði",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2027-05-01",
+              "validTo": "2027-09-30",
+              "source": {
+                "url": "https://glacierworld.is/geothermal-hot-springs/",
+                "checkedAt": "2026-12-11T11:07:39.867Z"
+              },
+              "notes": [
+                "Síðasti bókanlegi tími er kl. 19:00."
+              ]
+            },
+            {
+              "label": "Opnunartími Hoffellsbaða",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 720,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1260
+                  }
+                ]
+              ],
+              "validFrom": "2027-10-01",
+              "validTo": "2027-11-30",
+              "source": {
+                "url": "https://glacierworld.is/geothermal-hot-springs/",
+                "checkedAt": "2026-12-11T11:07:39.867Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            },
+            {
+              "label": "Aðgangur háður framboði",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2027-10-01",
+              "validTo": "2027-11-30",
+              "source": {
+                "url": "https://glacierworld.is/geothermal-hot-springs/",
+                "checkedAt": "2026-12-11T11:07:39.867Z"
+              },
+              "notes": [
+                "Síðasti bókanlegi tími er kl. 19:00."
+              ]
+            }
+          ],
+          "exceptions": [
+            {
+              "from": "2026-12-01",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-31",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-12-01",
+              "to": "2027-12-31",
+              "kind": "swim",
+              "intervals": []
+            }
+          ],
+          "holidays": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Jarðhitapottar (4)",
+              "kind": "leisure"
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://glacierworld.is/#baths",
+                "checkedAt": "2026-12-11T11:07:39.867Z"
+              }
+            },
+            "hotTub": {
+              "available": true,
+              "source": {
+                "url": "https://glacierworld.is/#baths",
+                "checkedAt": "2026-12-11T11:07:39.867Z"
+              }
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://glacierworld.is/#baths",
+                "checkedAt": "2026-12-11T11:07:39.867Z"
+              }
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Bóka Hoffellsböð",
+              "url": "https://widgets.bokun.io/online-sales/cbb7d2f8-2366-464b-9905-c82c8800e513/experience-calendar/1043592"
+            }
+          ],
+          "sources": {
+            "hours": {
+              "url": "https://glacierworld.is/geothermal-hot-springs/",
+              "checkedAt": "2026-12-11T11:07:39.867Z"
+            },
+            "facts": {
+              "url": "https://glacierworld.is/#baths",
+              "checkedAt": "2026-12-11T11:07:39.867Z"
+            },
+            "visit": {
+              "url": "https://glacierworld.is/#baths",
+              "checkedAt": "2026-12-11T11:07:39.867Z"
+            },
+            "poolMeasurements": {
+              "url": "https://glacierworld.is/#baths",
+              "checkedAt": "2026-12-11T11:07:39.867Z"
+            },
+            "contact": {
+              "url": "https://glacierworld.is/#baths",
+              "checkedAt": "2026-12-11T11:07:39.867Z"
+            },
+            "booking": {
+              "url": "https://glacierworld.is/#baths",
+              "checkedAt": "2026-12-11T11:07:39.867Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Fjórir heitir jarðhitapottar utandyra, sána, bar og búningsaðstaða með sturtum. Aðgangur er innifalinn fyrir næturgesti Glacier World.",
+              "Böðin eru lokuð í desember og janúar. Síðasti bókanlegi tími er kl. 19:00 á opnunardögum."
+            ],
+            "links": [
+              {
+                "title": "Aðstaða og bókun Hoffellsbaða",
+                "url": "https://glacierworld.is/#baths"
+              },
+              {
+                "title": "Árstíðabundin opnun",
+                "url": "https://glacierworld.is/geothermal-hot-springs/"
+              },
+              {
+                "title": "Bókunardagatal",
+                "url": "https://widgets.bokun.io/online-sales/cbb7d2f8-2366-464b-9905-c82c8800e513/experience-calendar/1043592"
+              },
+              {
+                "title": "Leiðarlýsing að Hoffelli",
+                "url": "https://www.fartravel.is/iceland/attractions/hoffell-hot-tubs"
+              }
+            ]
+          },
+          "contact": {
+            "phone": "8945566",
+            "phoneSource": "https://glacierworld.is/#baths"
+          },
+          "photos": [
+            {
+              "url": "https://glacierworld.is/wp-content/uploads/2025/07/HT-1.jpg",
+              "source": "https://glacierworld.is/#baths",
+              "publisher": "Glacier World",
+              "caption": "Heitir pottar Hoffellsbaða",
+              "cover": true
+            },
+            {
+              "url": "https://glacierworld.is/wp-content/uploads/2014/11/Pottar2.jpg",
+              "source": "https://glacierworld.is/geothermal-hot-springs/",
+              "publisher": "Glacier World",
+              "caption": "Aðstaðan við heitu pottana í Hoffelli",
+              "cover": false
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://glacierworld.is/#baths",
+              "checkedAt": "2026-12-11T11:07:39.867Z",
+              "title": "Glacier World Hoffellsböð",
+              "scope": "Stakur aðgangur að böðunum",
+              "prices": [
+                "Dagsgestir 4.900 ISK á mann"
+              ],
+              "terms": [
+                "Frítt fyrir næturgesti Glacier World."
               ]
             }
           ]

@@ -929,11 +929,11 @@ const icelandPages = {
 };
 const icelandNow = new Date("2026-12-08T17:00:00Z");
 
-test("Icelandic wiring registry covers exactly the 80 validated venues", async () => {
+test("Icelandic wiring registry covers exactly the 82 validated venues", async () => {
   const snapshot = await pilot("is");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  assert.equal(icelandPools.length, 80);
-  assert.equal(new Set(icelandPools.map(entry => entry.id)).size, 80);
+  assert.equal(icelandPools.length, 82);
+  assert.equal(new Set(icelandPools.map(entry => entry.id)).size, 82);
   for (const entry of icelandPools) {
     assert.ok(ids.has(entry.id), entry.id);
     assert.equal(typeof entry.url, "string");
@@ -944,7 +944,7 @@ test("Icelandic wiring registry covers exactly the 80 validated venues", async (
   // Garðabær fetches a holiday page, Grundarfjörður checks English, and Vök verifies water-out.
   assert.deepEqual(
     icelandPools.filter(entry => entry.extraUrl).map(entry => entry.slug).sort(),
-    ["alftaneslaug", "asgardslaug", "grundarfjordur", "urridaholtslaug", "vok-baths"],
+    ["alftaneslaug", "asgardslaug", "bardslaug", "grundarfjordur", "urridaholtslaug", "vok-baths"],
   );
 });
 
