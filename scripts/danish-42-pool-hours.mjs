@@ -39,6 +39,8 @@
 // official page (extraUrl): the collector fetches it through the registry
 // extra hook and the parser verifies exception times and closure notices
 // against both pages, failing closed when the extra page is missing.
+import { createHash } from "node:crypto";
+import { load } from "cheerio";
 import { fetchSourceResponse, readSourceResponse } from "./source-response.mjs";
 const editionStart = "2026-12-11";
 const editionUntil = "2027-02-28";
@@ -561,10 +563,248 @@ function verifyNoConflictingClosure(entry, sections, today) {
     }
   }
 }
+// An edition is the reviewed rendered source, not a few words that may
+// survive when the operator adds a correction. Ignore script nonces,
+// analytics, comments and formatting whitespace; retain semantic element
+// boundaries, notice scoping, media, links, visibility and head identity.
+const editionEvidence = {
+  "dk-helle-hallen": ["5c3e7de538ca1e2d31bb56fed90636e3112f9cbfa62bbf0e7ab654107753a7d6"],
+  "dk-oelgod-svoemmehal": ["3db60dc198517e0b4c0245e2ee815a16ef55119a1e0d02ba8fefb0f72463d359"],
+  "dk-sportium-svoemmehal": ["6b8e94ddb8393c8012a0d03fae62ba21a16ce8a5601644cde629c77e08f2a448"],
+  "dk-herning-svoemmehal": ["ca5b8b578d3bbda59b543170085160d9b739ca7e4957f0f0d07fdfd7203c329a"],
+  "dk-snejbjerg-svoemmehal": ["3020a3810b122f7481b188576e6d442fb5105603416666d9a4cdb68bb911386f"],
+  "dk-holstebro-svoemmecenter": ["011069ec292c8f6d589b1832148b843c70c8f19298b18c1c66eccd4ed8154d86"],
+  "dk-ulfborg-svoemmehal": ["8524913ed94df06a95b93cf492c1bc2c1032e40d152def5cf012fce6a0fe96b3"],
+  "dk-vinderup-svoemmehal": ["7b5a23393c8228067eb56f610e028c3d0ce6e0da966c6a2cd53e548d00c07f79"],
+  "dk-ikast-svoemmecenter": ["36681df3d8fb4e66576324c21d36c1d1ca131182e2d9a4074e55fd80845f82a5","0c630c20f817a876994d2fd18e15d919ea3b4397d68de8b4989ee1d6509e291a"],
+  "dk-struer-svoemmehal": ["e55219853fb58c23dee5e10b9f73a3a0f3ba9c7f76f259daeaef2d76e71eccd4"],
+  "dk-sydthy-svoemmebad": ["4b47e356eea97a63f11b826988ada830d3d9692ca89018ddd181cc9267d4ede0"],
+  "dk-thyhallens-svoemmecenter": ["4d206679b54543db52b388c531ccc66186fcb6cdbef1d4b331cfa35a3df3bab4"],
+  "dk-bjerringbro-svoemmehal": ["c6b739fdb7378d42779b6e26fbc20352d5736f402d6b1473e43122700ebf1a23"],
+  "dk-skals-idraetscenter": ["f8842584dff71af3d8c6c6584e002c5a1de35f45160de30739b39655df635987"],
+  "dk-lystrup-svoemmehal": ["408f608d622752b49155ce380692a17aad9ba38c1c33801146788e637779485f"],
+  "dk-braedstrup-svoemmehal": ["988b72d22ac3c17ff6e458b8bdfe9330378f017d206623a2ce343cc24b6d89e4"],
+  "dk-roedding-centret": ["b52eb6149c1535cbc33dcedea8820578eed043f4ab74b771006118f25f2ce338"],
+  "dk-sportscenter-danmark": ["c6e323c903fc07b133461229c1599a6a8dcb0e4c74ea0190c086c35b2a063ef8"],
+  "dk-billund-bad": ["747e5426196fd94e9ed2f822e6e7dfc2a4d81f9187aba151703fcd3524ef9f68"],
+  "dk-grindsted-svoemmehal": ["496d5ad6a60355a4010c875fbf4ebd31835f821bac0185e4bca20c37af5c496b","6f52439a8ff7cebdf5ba85833e9500ad8536bbe78bdf1d2f1ea3ef3020f0312e"],
+  "dk-arrild-svoemmehal": ["8fe3a2d826c2545b397efdaa4fc202da7b92adaa5d3ef949230e1cce9428039b"],
+  "dk-skaerbaekcentret-svoemmehal": ["aadb886a0f5a17e0f1f387da6b475ba26e9e28631e421e31f3325f39475428a5"],
+  "dk-toender-svoemmehal": ["1179f06fc744a1c5230b88b3d07a03669c5c8a05d5996ca63a1592ae0b6dff75"],
+  "dk-hammel-svoemmehal": ["d6646252fff634a34705b9cfa0e0d29cbd699c2abd8db27595d5e67efd08d77d"],
+};
+const editionAttrs = ["id", "class", "role", "aria-label", "aria-live", "aria-hidden", "hidden",
+  "inert", "open", "style", "alt", "title", "src", "srcset", "data-src", "data-srcset", "poster", "background"];
+const semantic = "h1,h2,h3,h4,h5,h6,article,aside,main,footer,header,nav,table,tr,td,th,p,li,dt,dd,details,summary,img,picture,source,video,iframe,object,embed,[role],[aria-live],[hidden],[aria-hidden],[inert],[style],[background]";
+const normalizeEvidenceText = value => String(value ?? "").replace(/\s+/gu, " ").trim().normalize("NFC");
+const evidenceHash = val => createHash("sha256").update(JSON.stringify(val)).digest("hex");
+export function danish42Edition(html, address) {
+  const $ = load(String(html ?? ""));
+  const head = $("head").first();
+  const identity = [
+    normalizeEvidenceText(head.find("title").text()),
+    ...head.find('link[rel="canonical" i],base[href],meta[property="og:url" i]').toArray()
+      .map(node => [node.name, $(node).attr("href") ?? $(node).attr("content")]),
+  ];
+  const styles = $("style,link[rel~=stylesheet i]").toArray().map(node =>
+    [node.name, $(node).attr("href") ?? "", normalizeEvidenceText($(node).text().replace(/\*wp_block_styles_on_demand_placeholder:[a-f0-9]+\*\//giu, ""))]);
+  $("script,style").remove();
+  // WordPress optimization toggles transparent placeholders and image-only
+  // fallback duplicates; retain the rendered destination and its alt text.
+  if (new URL(address).hostname === "sportscenterdk.com") {
+    $("img[data-lazy-src]").each((_, node) => {
+      const img = $(node);
+      if (!/^data:image\/svg\+xml,%3Csvg%20xmlns=.+%3E%3C\/svg%3E$/u.test(img.attr("src") ?? "")) return;
+      img.attr("src", img.attr("data-lazy-src"));
+      if (img.attr("data-lazy-srcset")) img.attr("srcset", img.attr("data-lazy-srcset"));
+      img.removeAttr("data-lazy-src data-lazy-srcset");
+    });
+    $("noscript").filter((_, node) => /^\s*<img\s[^>]+>\s*$/iu.test($(node).text())).each((_, node) => {
+      const copy = load($(node).text(),{},false)("img").first();
+      const mounted = $(node).prev("img");
+      if (mounted.length && copy.attr("src") === mounted.attr("src") &&
+          copy.attr("srcset") === mounted.attr("srcset") && copy.attr("alt") === mounted.attr("alt")) $(node).remove();
+    });
+  }
+  const body = $("body");
+  const tags = body.find(semantic).toArray().map(node => [
+    node.name,
+    normalizeEvidenceText($(node).contents().toArray().filter(child => child.type === "text").map(child => child.data).join(" ")),
+    ...editionAttrs.map(attr => {
+      const val = $(node).attr(attr);
+      if (attr === "id" && node.name === "input" && /^[a-f0-9]{8}_ForgottenEmail$/u.test(val ?? "")) return "ForgottenEmail";
+      if (attr === "alt" && new URL(address).hostname === "www.thyhallen.dk" && node.name === "img" &&
+          $(node).closest("header").length &&
+          $(node).attr("src") === "https://cdn2.gopublic.dk/thistedkommune/Media/638411868016353864/05 Thy Hallen logo med payoff 2023 pink.png" &&
+          ["", "Thy Hallen. Sundhed - Fritid - Fællesskab"].includes(val)) return "Thy Hallen logo";
+      if (attr === "id" && new URL(address).hostname === "www.thyhallen.dk" &&
+          (node.name === "nav" || $(node).closest("nav").length)) {
+        return val?.replace(/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}(?=_menuItem\d+$|$)/iu, "generated-nav-id") ?? null;
+      }
+      return val ?? null;
+    }),
+  ]);
+  const links = body.find("a[href]").toArray().map(node => {
+    const value = $(node).attr("href");
+    try {
+      const url = new URL(value, address);
+      if (url.pathname === "/cdn-cgi/l/email-protection" && /^#[a-f0-9]+$/iu.test(url.hash)) url.hash = "";
+      return url.href;
+    } catch { return value; }
+  });
+  return { digest: evidenceHash([identity, styles, normalizeEvidenceText(body.text()), tags, links]), links };
+}
+function verifyEdition(entry, html, address, index) {
+  const edition = danish42Edition(html, address);
+  if (edition.digest !== editionEvidence[entry.id]?.[index]) {
+    throw new Error(`${entry.id}: reviewed source edition or visible notice changed; re-review`);
+  }
+  return edition;
+}
+
+
+const publicProgramme = "Offentlig svømning";
+const holidayProgramme = "Offentlig svømning i ferieprogrammet";
+const after = (date, days) => new Date(Date.parse(date) + days * 86_400_000).toISOString().slice(0, 10);
+const dated = (from, to, start, end, label = publicProgramme) =>
+  ({ from, to, label, kind: "swim", intervals: [{ start, end }] });
+const suppress = (from, to, label) => ({ from, to, label, kind: "swim", unconfirmed: true });
+const nullWeek = () => Array(7).fill(null);
+
+function projectEdition(entry, source) {
+  // Dated override labels are keys, not display prose. Keep generic closures
+  // whole-venue, and attach each positive row to exactly its source programme.
+  const groups = entry.hours.map(group => ({ ...group, source }));
+  const schedule = (entry.exceptions ?? []).map(row => ({ ...row }));
+  const positive = row => row.intervals?.length;
+  const replace = (label, transform = row => row) => {
+    for (let index = 0; index < schedule.length; index++) {
+      if (positive(schedule[index])) schedule[index] = transform({ ...schedule[index], label });
+      else delete schedule[index].label;
+    }
+  };
+  const omitOrdinary = (from, to, include) => {
+    for (const group of groups) {
+      if (group.label === holidayProgramme || !include(group)) continue;
+      const closures = schedule.filter(row => !row.label && row.intervals?.length === 0);
+      let begin;
+      for (let date = from; date <= after(to, 1); date = after(date, 1)) {
+        const keep = date <= to && !closures.some(row => date >= row.from && date <= row.to);
+        if (keep && !begin) begin = date;
+        if (!keep && begin) {
+          schedule.push(suppress(begin, after(date, -1), group.label));
+          begin = undefined;
+        }
+      }
+    }
+  };
+  const addHoliday = (from, to) => {
+    omitOrdinary(from, to, () => true);
+    groups.push({ kind: "swim", label: holidayProgramme, week: nullWeek(), facilityOnly: true, source, validFrom: from, validTo: to });
+  };
+  const shorten = (row, minutes) => ({ ...row, intervals: row.intervals.map(value => ({ ...value, end: value.end - minutes })) });
+
+  switch (entry.id) {
+    case "dk-helle-hallen":
+      replace(publicProgramme);
+      omitOrdinary("2026-12-27", "2026-12-30", group => group.label !== publicProgramme);
+      break;
+    case "dk-ikast-svoemmecenter":
+      replace(publicProgramme);
+      // The publisher's 21–23 Dec rows and 2–3 Jan rows share hours;
+      // 29–30 Dec hours are written separately. Saunagus is not a swim slot.
+      schedule.push(
+        ...[22, 23].map(day => ({ ...schedule.find(row => row.from === "2026-12-21"), from: "2026-12-" + day, to: "2026-12-" + day })),
+        dated("2026-12-29", "2026-12-30", 600, 1140), dated("2027-01-03", "2027-01-03", 600, 1020));
+      omitOrdinary("2026-12-21", "2027-01-04", group => group.label !== publicProgramme);
+      break;
+    case "dk-braedstrup-svoemmehal":
+      replace(publicProgramme);
+      // Municipal/operator chart says the holiday programme covers all
+      // three basins. It supersedes the usual restricted warm-pool/quiet slots.
+      schedule.push(dated("2026-12-20", "2026-12-22", 630, 855),
+        dated("2026-12-28", "2026-12-30", 630, 855), dated("2027-01-03", "2027-01-04", 630, 855));
+      omitOrdinary("2026-12-18", "2027-01-04", group => group.label !== publicProgramme);
+      break;
+    case "dk-arrild-svoemmehal":
+      replace(publicProgramme);
+      omitOrdinary("2026-12-21", "2027-01-03", group => group.label !== publicProgramme);
+      break;
+    case "dk-skaerbaekcentret-svoemmehal":
+      replace(publicProgramme);
+      // The Christmas table has no adults-only marker; the starred
+      // Wednesday quiet programme belongs to the separate ordinary edition.
+      omitOrdinary("2026-12-21", "2027-01-03", group => group.label !== publicProgramme);
+      break;
+    case "dk-sportscenter-danmark":
+      // Exact HTML and poster agree on hall hours; the operator explicitly
+      // calls swimmers out 30 minutes before venue closing.
+      replace(publicProgramme, row => shorten(row, 30));
+      groups[0] = { ...groups[0], week: groups[0].week.map(day => day?.map(value => ({...value,end:value.end - 30})) ?? null) };
+      break;
+    case "dk-grindsted-svoemmehal": {
+      replace(publicProgramme);
+      const row = schedule.find(item => item.from === "2026-12-28");
+      schedule.push({ ...row, from: "2026-12-29", to: "2026-12-30" });
+      break;
+    }
+    case "dk-struer-svoemmehal": {
+      replace(holidayProgramme, row => row.from === "2026-12-29"
+        ? { ...row, intervals: row.intervals.filter(value => value.start !== 1200) }
+        : row);
+      const restricted = entry.hours.find(group => group.week.some(day => day?.some(value => value.restricted)));
+      addHoliday("2026-12-24", "2027-01-01");
+      // The ordinary Tuesday 20–22 is explicitly 16+; the holiday table
+      // repeats the same slot without explaining any change to that limit.
+      // Keep that published window separate and conservatively restricted.
+      for (let index = schedule.length - 1; index >= 0; index--) {
+        if (schedule[index].label === restricted.label && schedule[index].unconfirmed) schedule.splice(index, 1);
+      }
+      omitOrdinary("2026-12-24", "2026-12-28", group => group.label === restricted.label);
+      schedule.push({ ...dated("2026-12-29", "2026-12-29", 1200, 1320, restricted.label),
+          intervals: [{ start: 1200, end: 1320, restricted: true }] });
+      break;
+    }
+    case "dk-sydthy-svoemmebad":
+      // General holiday admission to the hall is not proof of any particular
+      // basin/lane. The operator calls swimmers out 30 minutes before close.
+      for (const [index, to] of [["2026-12-18", "2026-12-23"], ["2026-12-27", "2026-12-30"], ["2027-01-02", "2027-01-03"], ["2027-02-13", "2027-02-21"]]) {
+        const row = schedule.find(item => item.from === index && !item.label && positive(item));
+        row.label = holidayProgramme;
+        row.to = to;
+        row.intervals = row.intervals.map(value => ({ ...value, end: 990 }));
+      }
+      addHoliday("2026-12-18", "2027-01-03");
+      groups.at(-1).validTo = "2027-02-21";
+      groups.at(-1).week = nullWeek();
+      // Winter holiday's separately published lane/stillesvømning sessions
+      // retain their names; do not silently infer individual basin schedules.
+      for (const group of groups.filter(group => group.label !== holidayProgramme)) {
+        const groupRows = schedule.filter(row => row.label === group.label && row.from >= "2027-02-13" && positive(row));
+        if (!groupRows.length) schedule.push(suppress("2027-02-13", "2027-02-21", group.label));
+        else {
+          schedule.push(suppress("2027-02-13", after(groupRows[0].from, -1), group.label));
+          schedule.push(suppress(after(groupRows[0].to, 1), "2027-02-21", group.label));
+        }
+      }
+      break;
+    default:
+      if (groups.length === 1) replace(groups[0].label);
+      break;
+  }
+  // Published swimming/facility times are not proven ticket-sale limits.
+  // An explicit unknown admission programme prevents a false Planner arrival.
+  groups.push({ kind: "entry", label: "Billetsalg – sidste adgang ikke oplyst", week: nullWeek(), source,
+    validFrom: editionStart, validTo: editionUntil });
+  return { hours: groups, exceptions: schedule };
+}
+
 function makeParser(entry) {
   return (html, source, id, extraHtml) => {
     const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen" }).format(new Date(source.checkedAt));
     if (today < editionStart || today > editionUntil) throw new Error(`${entry.id}: Danish 42 timetable needs review for the next edition`);
+    if (source.url !== entry.url || id !== entry.id) throw new Error(`${entry.id}: source identity changed; re-review`);
+    const primaryEdition = verifyEdition(entry, html, entry.url, 0);
     const text = tidy(String(html ?? ""));
     const identity = entry.name.toLowerCase().split(" ")[0];
     if (!text.includes(identity) && !text.replace(/ /gu, "").includes(identity)) throw new Error(`${entry.id}: venue identity not found on source page; re-review`);
@@ -580,6 +820,10 @@ function makeParser(entry) {
       if (typeof extraHtml !== "string" || !extraHtml) {
         throw new Error(`${entry.id}: holiday programme page ${entry.extraUrl} unavailable; re-review`);
       }
+      if (!primaryEdition.links.includes(new URL(entry.extraUrl).href)) {
+        throw new Error(`${entry.id}: official holiday programme no longer linked; re-review`);
+      }
+      verifyEdition(entry, extraHtml, entry.extraUrl, 1);
       const extraText = tidy(extraHtml);
       if (!extraText.includes(identity) && !extraText.replace(/ /gu, "").includes(identity)) {
         throw new Error(`${entry.id}: venue identity not found on holiday programme page; re-review`);
@@ -589,7 +833,7 @@ function makeParser(entry) {
     }
     verifyExceptionHours(entry, texts);
     verifyNoConflictingClosure(entry, sections, today);
-    return { hours: entry.hours.map(group => ({ ...group, source })), exceptions: entry.exceptions };
+    return projectEdition(entry, source);
   };
 }
 function fetchExtraPage(entry) {
@@ -4803,5 +5047,5 @@ const entries = [
 ];
 export const danish42Pools = entries.map(entry => ({
   id: entry.id, url: entry.url, parse: makeParser(entry),
-  ...(entry.extraUrl ? { extra: fetchExtraPage(entry) } : {}),
+  ...(entry.extraUrl ? { extraUrl: entry.extraUrl, extra: fetchExtraPage(entry) } : {}),
 }));
