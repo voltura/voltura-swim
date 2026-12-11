@@ -40,7 +40,7 @@ test("Fyrishov keeps the closure indefinite and reports the operator's reopening
   const outage = await refresh("2026-12-04", undefined, { facilities: [legacy] });
   assert.deepEqual(outage[0].sections[0].closure, closure);
   const expire = await refresh("2028-07-01", undefined, { facilities: first });
-  assert.deepEqual(expire[0].sections[0].closure, { text: venue.closureText, url: venue.hoursUrl });
+  assert.deepEqual(expire[0].sections[0].closure, { text: venue.closureText, url: venue.hoursUrl, unavailableAmenities: ["relaxArea"] });
 });
 
 test("Attarpsbadet imports the 50 m pool and the published outdoor water temperature", async () => {
