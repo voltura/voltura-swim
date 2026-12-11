@@ -4481,7 +4481,32 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Heitur pottur 38 °C",
+              "kind": "leisure",
+              "temperature": [
+                38,
+                38
+              ],
+              "temperatureSource": {
+                "url": "https://www.centerhotels.com/is/hotel-grandi-reykjavik/grandi-spa",
+                "checkedAt": "2026-12-11T12:57:48.394Z"
+              }
+            },
+            {
+              "name": "Heitur pottur 40 °C",
+              "kind": "leisure",
+              "temperature": [
+                40,
+                40
+              ],
+              "temperatureSource": {
+                "url": "https://www.centerhotels.com/is/hotel-grandi-reykjavik/grandi-spa",
+                "checkedAt": "2026-12-11T12:57:48.394Z"
+              }
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": true,
@@ -4556,6 +4581,10 @@
             "booking": {
               "url": "https://www.centerhotels.com/is/hotel-grandi-reykjavik/grandi-spa",
               "checkedAt": "2026-12-11T02:10:00.000Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.centerhotels.com/is/hotel-grandi-reykjavik/grandi-spa",
+              "checkedAt": "2026-12-11T12:57:48.394Z"
             }
           },
           "visit": {
@@ -4589,9 +4618,30 @@
               "publisher": "Center Hotels",
               "caption": "Bubbelbad",
               "cover": true
+            },
+            {
+              "url": "https://1953339473.rsc.cdn77.org/storage/app/media/1.%20SEO%20myndir/1.%20Hotels/Grandi/Other/grandi-centerhotels-reykjavik-spa-lounge_625x410.jpg",
+              "source": "https://www.centerhotels.com/is/hotel-grandi-reykjavik/grandi-spa",
+              "publisher": "Center Hotels",
+              "caption": "Hvíldarsvæði Granda spa",
+              "cover": false
             }
           ],
-          "reservationOnly": true
+          "reservationOnly": true,
+          "admission": [
+            {
+              "url": "https://www.centerhotels.com/is/hotel-grandi-reykjavik/grandi-spa",
+              "checkedAt": "2026-12-11T12:57:48.394Z",
+              "title": "Verð hjá Granda spa",
+              "scope": "Stök heimsókn",
+              "prices": [
+                "Aðgangur 5.900 ISK"
+              ],
+              "terms": [
+                "Aðgangur að tækjasal er innifalinn. Bóka þarf með að minnsta kosti 24 klst. fyrirvara."
+              ]
+            }
+          ]
         }
       ]
     },
@@ -7626,7 +7676,15 @@
           "pools": [
             {
               "name": "Heit baðlaug",
-              "kind": "leisure"
+              "kind": "leisure",
+              "temperature": [
+                38,
+                40
+              ],
+              "temperatureSource": {
+                "url": "https://hveravellir.is/hveravellir-geothermal-pool-in-icelandic-highlands/",
+                "checkedAt": "2026-12-11T12:57:48.394Z"
+              }
             }
           ],
           "amenities": {
@@ -7659,8 +7717,8 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "poolMeasurements": {
-              "url": "https://hveravellir.is/pricelist/",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://hveravellir.is/hveravellir-geothermal-pool-in-icelandic-highlands/",
+              "checkedAt": "2026-12-11T12:57:48.394Z"
             },
             "visit": {
               "url": "https://hveravellir.is/pricelist/",
@@ -7688,6 +7746,20 @@
               "publisher": "Hveravellir",
               "caption": "Geotermisk badbassäng vid fjällstugan",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://hveravellir.is/pricelist/",
+              "checkedAt": "2026-12-11T12:57:48.394Z",
+              "title": "Verðskrá Hveravalla 2026",
+              "scope": "Aðstöðugjald dagsgesta",
+              "prices": [
+                "500 ISK á mann"
+              ],
+              "terms": [
+                "Aðgangur að laug, sturtum og salernum er innifalinn."
+              ]
             }
           ]
         }
@@ -9237,8 +9309,28 @@
           "notices": [],
           "pools": [
             {
-              "name": "Cold plunge pool",
-              "kind": "leisure"
+              "name": "Kaldur sjávarpottur",
+              "kind": "leisure",
+              "temperature": [
+                10,
+                10
+              ],
+              "temperatureSource": {
+                "url": "https://laugarspa.is/en/badstofa",
+                "checkedAt": "2026-12-11T12:57:48.394Z"
+              }
+            },
+            {
+              "name": "Heitur pottur",
+              "kind": "leisure",
+              "temperature": [
+                38,
+                38
+              ],
+              "temperatureSource": {
+                "url": "https://laugarspa.is/en/badstofa",
+                "checkedAt": "2026-12-11T12:57:48.394Z"
+              }
             }
           ],
           "amenities": {
@@ -9310,7 +9402,7 @@
             },
             "poolMeasurements": {
               "url": "https://laugarspa.is/en/badstofa",
-              "checkedAt": "2026-12-10T21:27:00.000Z"
+              "checkedAt": "2026-12-11T12:57:48.394Z"
             },
             "visit": {
               "url": "https://laugarspa.is/en/badstofa",
@@ -9349,6 +9441,27 @@
               "publisher": "Laugar Spa",
               "caption": "Simbassäng",
               "cover": true
+            },
+            {
+              "url": "https://laugarspa.is/spa/badstofa/hvildarherbergi-bekkir.webp",
+              "source": "https://laugarspa.is/en/badstofa",
+              "publisher": "Laugar Spa",
+              "caption": "Hvíldarherbergi Laugar Spa",
+              "cover": false
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://laugarspa.is/en/badstofa",
+              "checkedAt": "2026-12-11T12:57:48.394Z",
+              "title": "Verð hjá Laugar Spa",
+              "scope": "Recovery – stök heimsókn",
+              "prices": [
+                "Aðgangur 12.900 ISK"
+              ],
+              "terms": [
+                "18 ára aldurstakmark. Bókað fyrirfram. Handklæði og sloppur fylgja."
+              ]
             }
           ]
         }
@@ -10071,6 +10184,29 @@
               "publisher": "laugarfell.is",
               "caption": "Utomhuspool",
               "cover": true
+            },
+            {
+              "url": "https://laugarfell.is/wp-content/uploads/2024/11/Small-Hot-Spring-Laugarfell.jpeg",
+              "source": "https://laugarfell.is/hot-springs/",
+              "publisher": "Laugarfell",
+              "caption": "Minni laugin við Laugarfell",
+              "cover": false
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://laugarfell.is/hot-springs/",
+              "checkedAt": "2026-12-11T12:57:48.394Z",
+              "title": "Verðskrá Laugarfells",
+              "scope": "Aðgangur dagsgesta að laugunum",
+              "prices": [
+                "13 ára og eldri 2.700 ISK",
+                "12 ára og yngri 1.900 ISK",
+                "Eldri borgarar 1.900 ISK"
+              ],
+              "terms": [
+                "Gistigestir fá aðgang innifalinn."
+              ]
             }
           ]
         }
@@ -24644,7 +24780,12 @@
           "pools": [
             {
               "name": "Sundlaug",
-              "kind": "lap"
+              "kind": "lap",
+              "length": 25
+            },
+            {
+              "name": "Vaðlaug",
+              "kind": "leisure"
             }
           ],
           "amenities": {
@@ -24703,19 +24844,20 @@
               "checkedAt": "2026-12-08T12:00:00.000Z"
             },
             "poolMeasurements": {
-              "url": "https://gogg.is/is/thjonusta/ithrottir-og-utivist/sundlaug",
-              "checkedAt": "2026-12-08T12:00:00.000Z"
+              "url": "https://sundlaugar.is/sundlaugasafn/borg-grimsnesi/",
+              "checkedAt": "2026-12-11T12:52:06.646Z"
             },
             "visit": {
-              "url": "https://gogg.is/is/thjonusta/ithrottir-og-utivist/sundlaug",
-              "checkedAt": "2026-12-08T12:00:00.000Z"
+              "url": "https://sundlaugar.is/sundlaugasafn/borg-grimsnesi/",
+              "checkedAt": "2026-12-11T12:52:06.646Z"
             }
           },
           "visit": {
             "notes": [
               "Hot tubs, steam bath, gym, sports hall. Group classes exist ('hópatímar í líkamsræktarsal eða sundlaug' — participants need centre access).",
               "The operator lists a steam bath. A dry sauna has not been confirmed.",
-              "Entry stops 20 min before close. Holiday openings are announced on gogg.is."
+              "Entry stops 20 min before close. Holiday openings are announced on gogg.is.",
+              "Sundlaugar.is og Laug.is lýsa 25 m útilaug, vaðlaug, rennibraut og tveimur heitum pottum, öðrum með nuddi."
             ],
             "links": [
               {
@@ -24725,6 +24867,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/sundlaugin-borg"
+              },
+              {
+                "title": "Laugar og pottar",
+                "url": "https://sundlaugar.is/sundlaugasafn/borg-grimsnesi/"
               }
             ]
           },
@@ -24739,6 +24885,24 @@
               "publisher": "gogg.is",
               "caption": "Utomhuspool",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.gogg.is/static/one/attachments/609.-fundur-mal-nr.-02-gjaldskra-ithrottamidstodvarinnar-borg-2026-04.02.2026.pdf",
+              "checkedAt": "2026-12-11T12:52:06.646Z",
+              "title": "Gjaldskrá Íþróttamiðstöðvarinnar Borg 2026",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.500 ISK",
+                "10–17 ára 500 ISK",
+                "0–9 ára frítt",
+                "67 ára og eldri 350 ISK",
+                "Öryrkjar frítt"
+              ],
+              "terms": [
+                "Gjaldskrá setur sund, ræktarsal og íþróttasal í sama flokk. Aldurstakmark í ræktarsal er 14 ár á almanaksárinu."
+              ]
             }
           ]
         }
@@ -24914,6 +25078,22 @@
               "publisher": "ferdalag.is",
               "caption": "Utomhuspool",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://sundlaugar.is/en/sundlaugasafn/ithrottamidstodin-borgarnesi-2-2/",
+              "checkedAt": "2026-12-11T12:52:06.646Z",
+              "title": "Gjaldskrá sundlaugar 2026 samkvæmt Sundlaugar.is",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.600 ISK",
+                "Eldri borgarar og öryrkjar 1.600 ISK",
+                "11–15 ára 400 ISK"
+              ],
+              "terms": [
+                "Börn greiða frá 1. júní árið sem þau verða 11 ára samkvæmt Sundlaugar.is."
+              ]
             }
           ]
         }
@@ -28131,6 +28311,22 @@
               "caption": "Utomhuspool",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.vogar.is/is/stjornsysla/gjaldskrar_og_talnaefni/gjaldskra-2026",
+              "checkedAt": "2026-12-11T12:52:06.646Z",
+              "title": "Gjaldskrá sundlaugar 2026",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "18–66 ára 1.000 ISK",
+                "0–17 ára frítt",
+                "67 ára og eldri frítt"
+              ],
+              "terms": [
+                "Valfrjáls leiga á handklæði eða sundfötum kostar 690 ISK hvort fyrir fullorðna og 430 ISK hvort fyrir börn."
+              ]
+            }
           ]
         }
       ]
@@ -28797,6 +28993,22 @@
               "caption": "Utomhuspool",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.blaskogabyggd.is/static/files/pdf/2025/12/gjaldskra-ithrottamidstodva-2026.pdf",
+              "checkedAt": "2026-12-11T12:52:06.646Z",
+              "title": "Gjaldskrá íþróttamannvirkja Bláskógabyggðar 2026",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.250 ISK",
+                "Börn 600 ISK",
+                "Eldri borgarar og öryrkjar fá frítt"
+              ],
+              "terms": [
+                "Frítt fyrir börn til 1. júní árið sem þau verða 10 ára. Gjaldskrá miðar barnagjald við 10–16 ára."
+              ]
+            }
           ]
         }
       ]
@@ -28988,6 +29200,23 @@
               "caption": "Utomhuspool",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.hveragerdi.is/is/stjornkerfi/fjarmal-og-gjaldskrar/gjaldskrar",
+              "checkedAt": "2026-12-11T12:52:06.646Z",
+              "title": "Gjaldskrá Sundlaugarinnar í Laugaskarði 2026",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.500 ISK",
+                "Börn 440 ISK",
+                "67 ára og eldri frítt",
+                "Öryrkjar frítt"
+              ],
+              "terms": [
+                "Frítt fyrir börn undir 18 ára búsett í Hveragerði og nemendur í Grunnskólanum í Hveragerði sem búa í Ölfusi."
+              ]
+            }
           ]
         }
       ]
@@ -29124,6 +29353,22 @@
               "publisher": "thingeyjarsveit.is",
               "caption": "Utomhuspool",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.thingeyjarsveit.is/static/files/gjaldskrar/2026/ithrottamidstodin-sundlaugin-laugum-gjaldskra-2026.pdf",
+              "checkedAt": "2026-12-11T12:52:06.646Z",
+              "title": "Gjaldskrá Sundlaugarinnar á Laugum 2026",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.200 ISK",
+                "6–18 ára 600 ISK",
+                "Yngri en 6 ára frítt"
+              ],
+              "terms": [
+                "Gjaldskrá tilgreinir frían aðgang fyrir öryrkja og íbúa sveitarfélagsins 67 ára og eldri."
+              ]
             }
           ]
         }
@@ -29703,7 +29948,6 @@
               "Takmarkaður almennur opnunartími á skólaárinu.",
               "Lítil sundlaug við Stórutjarnaskóla ásamt einum heitum potti.",
               "Mjög takmarkaður almennur opnunartími; lokað 17. júlí - 14. ágúst.",
-              "Aðgangseyrir 500 kr; frítt fyrir börn á grunnskólaaldri og yngri og fyrir 60 ára og eldri.",
               "Almenningsopnun er takmörkuð við tilgreinda tíma; ekki er hægt að gera ráð fyrir lengri opnun á mánudögum."
             ],
             "links": [
@@ -29731,6 +29975,127 @@
               "source": "https://www.thingeyjarsveit.is/is/thjonusta/stofnanir/sundlaugar-og-ithrottahus",
               "publisher": "thingeyjarsveit.is",
               "caption": "Utomhuspool",
+              "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.storutjarnaskoli.is/is/foreldrafelag/sundlaug",
+              "checkedAt": "2026-12-11T12:52:06.646Z",
+              "title": "Aðgangseyrir samkvæmt Stórutjarnaskóla",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Stakur miði 500 ISK",
+                "Börn á grunnskólaaldri og yngri fá frítt",
+                "60 ára og eldri fá frítt"
+              ],
+              "terms": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "is-ithrottamidstod-reykjahlid",
+      "name": "Íþróttamiðstöðin í Reykjahlíð",
+      "municipality": "Þingeyjarsveit",
+      "municipalityCode": "6613",
+      "operator": "Þingeyjarsveit",
+      "directory": "https://www.thingeyjarsveit.is/is/thjonusta/stofnanir/sundlaugar-og-ithrottahus",
+      "sections": [
+        {
+          "id": "is-ithrottamidstod-reykjahlid",
+          "name": "Íþróttamiðstöðin í Reykjahlíð",
+          "website": "https://www.thingeyjarsveit.is/is/thjonusta/stofnanir/sundlaugar-og-ithrottahus",
+          "environment": "indoor",
+          "address": "Reykjahlíð, 660 Mývatn",
+          "location": [
+            65.64321,
+            -16.89333
+          ],
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Heitur pottur",
+              "kind": "leisure"
+            },
+            {
+              "name": "Kaldur pottur",
+              "kind": "leisure"
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": true
+            },
+            "hotTub": {
+              "available": true
+            },
+            "gym": {
+              "available": true
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "hours": {
+              "url": "https://www.thingeyjarsveit.is/is/thjonusta/stofnanir/sundlaugar-og-ithrottahus",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://www.thingeyjarsveit.is/is/thjonusta/stofnanir/sundlaugar-og-ithrottahus",
+              "checkedAt": "2026-12-11T12:52:06.646Z"
+            },
+            "visit": {
+              "url": "https://www.thingeyjarsveit.is/is/thjonusta/stofnanir/sundlaugar-og-ithrottahus",
+              "checkedAt": "2026-12-11T12:52:06.646Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Lítil sána, heitur og kaldur pottur, tækjasalur og íþróttasalur.",
+              "Afgreiðsla mán–fim 10:00–20:30 og lau 10:00–15:30. Afgreiðslan er lokuð fös og sun. Opnunartími pottanna er ekki birtur.",
+              "Íþrótta- og tækjasalur eru innandyra. Sveitarfélagið tilgreinir ekki hvort pottarnir séu innan- eða utandyra."
+            ],
+            "links": [
+              {
+                "title": "Aðstaða og opnun afgreiðslu",
+                "url": "https://www.thingeyjarsveit.is/is/thjonusta/stofnanir/sundlaugar-og-ithrottahus"
+              },
+              {
+                "title": "Staðsetning",
+                "url": "https://mapcarta.com/W718397550"
+              }
+            ]
+          },
+          "admission": [
+            {
+              "url": "https://www.thingeyjarsveit.is/static/files/gjaldskrar/2026/ithrottamidstodin-reykjahlid-gjaldskra-2026.pdf",
+              "checkedAt": "2026-12-11T12:52:06.646Z",
+              "title": "Gjaldskrá Íþróttamiðstöðvarinnar í Reykjahlíð 2026",
+              "scope": "Stakur aðgangur að tækjasal",
+              "prices": [
+                "Fullorðnir 1.200 ISK",
+                "6–18 ára hálft gjald"
+              ],
+              "terms": [
+                "Gjaldskrá tilgreinir frían aðgang að potti og sal fyrir börn yngri en 6 ára. Verð á stökum aðgangi að pottunum kemur ekki fram.",
+                "14–18 ára í fylgd forráðamanns fá frítt í tækjasal."
+              ]
+            }
+          ],
+          "photos": [
+            {
+              "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLdM6KKKHJVjBD8_-yTzJxrBAMenTsbUI9AvfOz-vqk4VQhPt22Y1WPhM1aVpHnoD49QS8W95p6PiqHEZHt5y0roYELqyqrrqiXNCHmb_r2NHqk0tPBeNfJwmt4vJ8SVFyRdShCMDdOWIlc=w800-h600-k-no",
+              "source": "https://localiceland.net/fyrirtaeki/ithrottamidstod-skutustadahrepps-myvatn",
+              "publisher": "Local Iceland",
+              "caption": "Tækjasalurinn í íþróttamiðstöðinni",
               "cover": true
             }
           ]
@@ -31466,6 +31831,20 @@
               "publisher": "Center Hotels",
               "caption": "Bubbelbad",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.centerhotels.com/is/hotel-thingholt-reykjavik-thingholt-spa",
+              "checkedAt": "2026-12-11T12:57:48.394Z",
+              "title": "Verð hjá Þingholti spa",
+              "scope": "Stök heimsókn",
+              "prices": [
+                "Aðgangur 4.500 ISK"
+              ],
+              "terms": [
+                "18 ára aldurstakmark. Börn 12–17 ára í fylgd fullorðins geta komið 08:00–11:00."
+              ]
             }
           ]
         }

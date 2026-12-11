@@ -1530,6 +1530,13 @@
       "source": "https://laugarfell.is/hot-springs/",
       "publisher": "laugarfell.is",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://laugarfell.is/wp-content/uploads/2024/11/Small-Hot-Spring-Laugarfell.jpeg",
+      "source": "https://laugarfell.is/hot-springs/",
+      "publisher": "Laugarfell",
+      "caption": "Minni laugin við Laugarfell",
+      "cover": false
     }
   ],
   "is-hraunsnef-natturubod": [
@@ -1743,6 +1750,13 @@
       "source": "https://laugarspa.is/en/badstofa",
       "publisher": "Laugar Spa",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://laugarspa.is/spa/badstofa/hvildarherbergi-bekkir.webp",
+      "source": "https://laugarspa.is/en/badstofa",
+      "publisher": "Laugar Spa",
+      "caption": "Hvíldarherbergi Laugar Spa",
+      "cover": false
     }
   ],
   "is-sundlaugin-thorshofn": [
@@ -1782,6 +1796,13 @@
       "source": "https://www.centerhotels.com/is/spa",
       "publisher": "Center Hotels",
       "caption": "Bubbelbad"
+    },
+    {
+      "url": "https://1953339473.rsc.cdn77.org/storage/app/media/1.%20SEO%20myndir/1.%20Hotels/Grandi/Other/grandi-centerhotels-reykjavik-spa-lounge_625x410.jpg",
+      "source": "https://www.centerhotels.com/is/hotel-grandi-reykjavik/grandi-spa",
+      "publisher": "Center Hotels",
+      "caption": "Hvíldarsvæði Granda spa",
+      "cover": false
     }
   ],
   "no-baerum-idrettspark-svommehall": [
@@ -10122,6 +10143,15 @@
       "publisher": "Hótel Flókalundur",
       "caption": "Hellulaug í fjöruborðinu, séð ofan frá",
       "cover": false
+    }
+  ],
+  "is-ithrottamidstod-reykjahlid": [
+    {
+      "url": "https://lh3.googleusercontent.com/grass-cs/AABkmLdM6KKKHJVjBD8_-yTzJxrBAMenTsbUI9AvfOz-vqk4VQhPt22Y1WPhM1aVpHnoD49QS8W95p6PiqHEZHt5y0roYELqyqrrqiXNCHmb_r2NHqk0tPBeNfJwmt4vJ8SVFyRdShCMDdOWIlc=w800-h600-k-no",
+      "source": "https://localiceland.net/fyrirtaeki/ithrottamidstod-skutustadahrepps-myvatn",
+      "publisher": "Local Iceland",
+      "caption": "Tækjasalurinn í íþróttamiðstöðinni",
+      "cover": true
     }
   ]
 }
