@@ -2059,8 +2059,10 @@ test("Rimnersbadet applies Sälen's week 50 hours to that edition without changi
   const days = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
   const teaching = [
     "Stängt på grund av simskoleverksamhet (vecka 50 klockan 17:00-21:00).",
-    "klockan 9.00 - 12.50.(vecka 50 klockan 09:00-12:50 samt 17:00-21:00)",
+    "klockan 9.00 - 12.50.(vecka 50 klockan 09:00-12:50 samt 17:00-21:00)Varierande djup.",
     "klockan 9.00 - 12.00.</p><p>(vecka 50 klockan 09:00-12:00 samt 16:00-19:45).",
+    "klockan 9.00 - 11.00.(vecka 50, 51 klockan 09:00-11:00 samt 12:10-19:00).",
+    "klockan 6.15-8.50 och 14.10 - 18.00.(vecka 50,51 klockan 06:15-18:00 och 19:00-21:00).",
   ];
   const html = `<main><h2>Ordinarie öppettider</h2>${days.map((day, index) => `<div><h3>${day}</h3>
     <p>50-metersbassäng (Delfinen): klockan 8.00 - 21.00</p>
@@ -2074,7 +2076,17 @@ test("Rimnersbadet applies Sälen's week 50 hours to that edition without changi
   assert.deepEqual(publicHoursFor(section, swim, "2026-12-07"), [{ start: 1020, end: 1230 }]);
   assert.deepEqual(hoursFor(section, swim, "2026-12-08"), [{ start: 540, end: 770 }, { start: 1020, end: 1260 }]);
   assert.deepEqual(hoursFor(section, swim, "2026-12-09"), [{ start: 540, end: 720 }, { start: 960, end: 1185 }]);
+  for (const date of ["2026-12-10", "2026-12-17"]) {
+    assert.deepEqual(hoursFor(section, swim, date), [{ start: 540, end: 660 }, { start: 730, end: 1140 }]);
+  }
+  assert.deepEqual(hoursFor(section, swim, "2026-12-18"), [{ start: 375, end: 1080 }, { start: 1140, end: 1260 }]);
+  assert.deepEqual(hoursFor(section, swim, "2026-12-25"), [{ start: 375, end: 530 }, { start: 850, end: 1080 }]);
   assert.deepEqual(hoursFor(section, swim, "2026-12-24"), []);
+  for (const list of ["50, 99", "50–51"]) {
+    const changed = html.replace("50, 51", list);
+    assert.throws(() => parseRegistered(venue, changed, changed, "2026-12-04", "2026-12-04T14:00:00Z"),
+      /Invalid Rimnersbadet teaching-pool override/u);
+  }
 });
 
 test("non-municipal Malmö amenities require evidence from the named pool or operator", async () => {
@@ -5175,7 +5187,17 @@ test("Norrtälje municipal holiday hours preserve pool closing and last admissio
   for (const { id, opening, exceptions, morningEnd, unknownDate } of fixtures) {
     const venue = registry.find(item => item.id === id);
     const openingPage = "<main>" + opening + "</main>";
-    const facility = parseRegistered(venue, openingPage, undefined, "2026-12-03", "2026-12-03T19:00Z", exceptions);
+    const encoded = exceptions.replace("<h1>Avvikande öppettider</h1>",
+      '<h1 class="information-page-header">Alla planerade avvikande &#xF6;ppettider p&#xE5; ' + venue.name + "</h1>");
+    const facility = parseRegistered(venue, openingPage, undefined, "2026-12-03", "2026-12-03T19:00Z", encoded);
+    for (const bad of [exceptions, encoded.replace(venue.name, "Norrtälje badhus"),
+      encoded.replace("<ul>", "<ul hidden>"), encoded.replace(/<ul>[\s\S]*?<\/ul>/u, "<ul></ul>"),
+      encoded.replace(/<h1.*?<\/h1>/u, "<nav>$&</nav>"),
+      encoded.replace(/<h1.*?<\/h1>/u, "<div hidden>$&</div>"),
+      encoded.replace(/<h1.*?<\/h1>/u, '<div style="visibility: hidden">$&</div>')]) {
+      assert.throws(() => parseRegistered(venue, openingPage, undefined, "2026-12-03", "2026-12-03T19:00Z", bad),
+        /Unrecognized exception schedule/u);
+    }
     const [section] = facility.sections;
     const [swim, entry] = section.hours;
     assert.deepEqual(hoursFor(section, swim, "2026-12-23"), [{ start: 600, end: 1080 }]);
@@ -5188,7 +5210,7 @@ test("Norrtälje municipal holiday hours preserve pool closing and last admissio
       { date: "2026-12-23", minute: 1020 }).lastEntry, true);
     if (venue.holidayEvent) {
       const { date, url } = venue.holidayEvent;
-      const pages = new Map([[venue.hoursUrl, openingPage], [venue.exceptionsUrl, exceptions], [url,
+      const pages = new Map([[venue.hoursUrl, openingPage], [venue.exceptionsUrl, encoded], [url,
         '<main><h1>En jul för alla</h1><dl class="eventpage-dl">' +
         "<dt>Plats:</dt><dd>Rimbo, Rimbo badhus</dd><dt>Datum:</dt><dd>24 december</dd>" +
         '<dt>Tid:</dt><dd>11.00–14.00</dd><dt>Kostnad:</dt><dd>Kostnadsfri</dd></dl>' +
@@ -5206,7 +5228,7 @@ test("Norrtälje municipal holiday hours preserve pool closing and last admissio
     table("Öppettider för familjedelen", ["Familjedelen"], Array.from({ length: 7 }, () => ["10.00–20.00"])) +
     "<p>Reception, café och entrédörr stänger 30 minuter innan stora bassängen stänger.</p></main>";
   const [section] = parseRegistered(mainBath, opening, undefined, "2026-12-03", "2026-12-03T19:00Z",
-    "<main><h1>Avvikande öppettider</h1><ul><li>Torsdag 31 december: 10.00–17.00</li>" +
+    "<main><h1>Alla planerade avvikande &#xF6;ppettider p&#xE5; Norrt&#xE4;lje badhus</h1><ul><li>Torsdag 31 december: 10.00–17.00</li>" +
     "<li>Tisdag 5 januari, trettondagsafton: 06.30–18.00</li>" +
     "<li>Måndag 11 januari, familjedel, hopplagun, vattenrutschbana och varmpool i relaxavdelning stängda för tekniskt underhåll</li>" +
     "<li>Måndag 21 december, undervisningsbassäng stängd för tekniskt underhåll</li></ul></main>").sections;

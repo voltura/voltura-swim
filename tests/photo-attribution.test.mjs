@@ -73,3 +73,22 @@ test("Licensed gallery renders name, date, linked source and exact license witho
     assert.equal(isCatalogue(fixture([invalid])), false);
   }
 });
+
+test("Täby's two reviewed photos keep the existing gallery and cover", async () => {
+  const seed = JSON.parse(await readFile(new URL("../public/data/catalog.v1.json", import.meta.url), "utf8"));
+  const venue = seed.facilities.find(entry => entry.id === "medley-taby-simhall");
+  const [section] = venue.sections;
+  const before = structuredClone(section.photos);
+  const cover = facilityThumbnails([venue]).get(section.id);
+  assert.ok(before.length > 0);
+  assert.equal(applyReviewedPhotos([venue]), 2);
+  assert.equal(applyReviewedPhotos([venue]), 0);
+  assert.deepEqual(section.photos.slice(0, before.length), before);
+  assert.deepEqual(facilityThumbnails([venue]).get(section.id), cover);
+  for (const photo of section.photos.slice(before.length)) {
+    assert.equal(photo.publisher, "Anass Sedrati / Wikimedia Commons");
+    assert.equal(photo.license.url, "https://creativecommons.org/licenses/by-sa/4.0/");
+    assert.equal(photo.cover, false);
+  }
+  assert.equal(isCatalogue(seed), true);
+});

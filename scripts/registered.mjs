@@ -6129,17 +6129,19 @@ function parseRimnersbadet($, _venue, source, today) {
       }
       const continuation = rows[position + 1];
       const teaching = /^\(vecka\s+/iu.test(continuation ?? "") ? row + " " + continuation : row;
-      const specialWeek = teaching.match(/\s*\(vecka\s+(\d{1,2})\s+([^()]*)\)\.?$/iu);
+      const specialWeek = teaching.replace(/\s*Varierande djup\.$/iu, "").match(/\s*\(vecka\s+(\d{1,2}(?:\s*,\s*\d{1,2})*)\s+([^()]*)\)\.?$/iu);
+      const invalidOverride = () => new Error("Invalid Rimnersbadet teaching-pool override for " + normal($(header).text()));
+      if (!specialWeek && /\(vecka\b/iu.test(teaching)) throw invalidOverride();
       const ordinary = specialWeek ? teaching.slice(0, specialWeek.index) : teaching;
       poolWeeks[index][day] = /:\s*Stängt\b/iu.test(ordinary) ? [] : clockRanges(ordinary.replace(/\.$/u, ""));
       if (specialWeek) {
-        const week = Number(specialWeek[1]);
-        const monday = isoWeekStart(publishedYear, week);
-        const intervals = clockRanges(specialWeek[2]);
-        if (week < 1 || monday >= isoWeekStart(publishedYear + 1, 1) || intervals === null) {
-          throw new Error("Invalid Rimnersbadet teaching-pool override for " + normal($(header).text()));
+        const intervals = clockRanges(specialWeek[2].trim().replace(/\.$/u, ""));
+        if (intervals === null) throw invalidOverride();
+        for (const week of new Set(specialWeek[1].split(",").map(Number))) {
+          const monday = isoWeekStart(publishedYear, week);
+          if (week < 1 || monday >= isoWeekStart(publishedYear + 1, 1)) throw invalidOverride();
+          teachingOverrides.push({ date: addDays(monday, day), intervals });
         }
-        teachingOverrides.push({ date: addDays(monday, day), intervals });
       }
     });
     const admission = rows.find(row => /^Sista insläpp/iu.test(row))?.match(/(\d+) minuter innan/iu);
@@ -18121,7 +18123,26 @@ function registeredExceptions(venue, html, today, hours, admissionLead, checkedA
   if (venue.format === "borasWeek") return borasSpecialHours(venue, html, today, hours);
   if (venue.format === "himlabadet") return himlabadetCalendar(venue, html, today, hours);
   if (venue.format !== "weekSpans") {
-    if (!/avvikande\s+öppettider/iu.test(html)) throw new Error("Unrecognized exception schedule");
+    const norrtalje = venue.municipalityCode === "0188" &&
+      ["norrtalje-badhus", "hallstavik-badhus", "rimbo-badhus"].includes(venue.id);
+    let recognized;
+    if (norrtalje) {
+      // Entity-encoded headings are ordinary text after parsing. Require the exact venue,
+      // not a general navigation label or another municipal pool's timetable.
+      const $ = load(html);
+      $("nav,aside,footer,header,[role='navigation'],[inert]," + bookingHidden).remove();
+      $("[style]").filter((_, node) =>
+        /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/iu.test($(node).attr("style") ?? "")).remove();
+      const headings = $("main h1");
+      const title = normal(headings.text()).toLocaleLowerCase("sv");
+      recognized = headings.length === 1 && title === ("Alla planerade avvikande öppettider på " + venue.name).toLocaleLowerCase("sv")
+        && $("main li").toArray().some(node => {
+          const line = normal($(node).text());
+          return weekdayStart.test(line) && dateOf(line, today);
+        });
+      html = $.html();
+    } else recognized = /avvikande\s+öppettider/iu.test(html);
+    if (!recognized) throw new Error("Unrecognized exception schedule");
     return listedExceptions(html, venue.exceptionsUrl, today, hours, admissionLead);
   }
   const $ = load(html);
