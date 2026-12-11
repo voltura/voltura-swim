@@ -1423,7 +1423,7 @@
             },
             "visit": {
               "url": "https://hafnarfjordur.is/sundlaug/asvallalaug/",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "checkedAt": "2026-12-11T10:55:40.296Z"
             }
           },
           "visit": {
@@ -1432,7 +1432,8 @@
               "Þrír heitir pottar inni og tveir úti, gufubað — en engin þurr sána.",
               "Poolpod-lyfta (hönnuð fyrir Ólympíuleikana í London 2012) með hjólastól, armbandi og fjarstýringu; 4 sérmerkt stæði, þröskuldalaust, 2 sérklefar sem aðstoðarmaður af öðru kyni getur notað, sturtustólar, salerni með stoðum, færanleg lyfta við laugina. Öryrkjar fá frítt með örorkuskírteini.",
               "GYM heilsa og Reebok Fitness í byggingunni (sér rekstraraðilar). Námskeið: vatnspóló, blak, köfunarfélag, kajak, námskeið fyrir verðandi/nýbakaðar mæður, sundstíll, ungbarnasund, vatnsleikfimi.",
-              "Börn 0-17 ára og 67 ára og eldri fá frítt í sund."
+              "Börn 0-17 ára og 67 ára og eldri fá frítt í sund.",
+              "Barnalaugin er 90–110 cm djúp. Poolpod-lyftan er við aðallaugina. Sveitarfélagið lýsir tröppum og handriðum við allar laugar og alla potta."
             ],
             "links": [
               {
@@ -1460,6 +1461,21 @@
               "publisher": "hafnarfjordur.is",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://hafnarfjordur.is/sundlaug/asvallalaug/",
+              "checkedAt": "2026-12-11T10:55:40.296Z",
+              "title": "Gjaldskrá sundlauga Hafnarfjarðar",
+              "scope": "Stakt sund",
+              "prices": [
+                "Fullorðnir 18–66 ára 1.250 ISK",
+                "Börn 0–17 ára og 67 ára og eldri fá frítt"
+              ],
+              "terms": [
+                "Öryrkjar fá frítt gegn framvísun örorkuskírteinis."
+              ]
             }
           ]
         }
@@ -14350,6 +14366,19 @@
               "caption": "Utomhuspool",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://hafnarfjordur.is/sundlaug/sudurbaejarlaug/",
+              "checkedAt": "2026-12-11T10:55:40.296Z",
+              "title": "Gjaldskrá sundlauga Hafnarfjarðar",
+              "scope": "Stakt sund",
+              "prices": [
+                "Fullorðnir 18–66 ára 1.250 ISK",
+                "Börn 0–17 ára og 67 ára og eldri fá frítt"
+              ],
+              "terms": []
+            }
           ]
         }
       ]
@@ -14577,6 +14606,19 @@
               "publisher": "hafnarfjordur.is",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://hafnarfjordur.is/sundlaug/sundholl-hafnarfjardar/",
+              "checkedAt": "2026-12-11T10:55:40.296Z",
+              "title": "Gjaldskrá sundlauga Hafnarfjarðar",
+              "scope": "Stakt sund",
+              "prices": [
+                "Fullorðnir 18–66 ára 1.250 ISK",
+                "Börn 0–17 ára og 67 ára og eldri fá frítt"
+              ],
+              "terms": []
             }
           ]
         }
@@ -15296,8 +15338,8 @@
               "checkedAt": "2026-12-10T21:18:00.000Z"
             },
             "visit": {
-              "url": "https://ibuagatt.arborg.is/meetingsearch/displaydocument.aspx?filename=Gjaldskr%C3%A1+Sundlauga+%C3%81rborgar+2026.pdf&itemid=rGLeXdAEaEqXR94Ey2h0BA&meetingid=ysLlCJKh_kmuixaQAkh7wg1",
-              "checkedAt": "2026-12-11T09:59:42.359Z"
+              "url": "https://www.arborg.is/ibuar/fristund-og-sundlaugar/sundlaugar/sundholl-selfoss",
+              "checkedAt": "2026-12-11T10:55:40.296Z"
             }
           },
           "visit": {
@@ -15306,7 +15348,8 @@
               "World Class líkamsrækt á efri hæð, sér rekstraraðili með sameiginlega afgreiðslu.",
               "Sér búningsaðstaða fyrir fatlaða í inni- og útiklefum.",
               "Stakt sund fyrir 18–66 ára kostar 1.900 kr. samkvæmt gjaldskrá sem tók gildi 1. janúar 2026. Stakur miði fyrir 10–17 ára kostar 360 kr. og fyrir 67 ára og eldri 490 kr.",
-              "Miðasala hættir 15 mínútum fyrir auglýsta lokun. Frá 1. september til 1. maí er ófylgdum börnum 10–12 ára hleypt ofan í til kl. 19:15 og þau þurfa að fara upp úr kl. 19:30."
+              "Miðasala hættir 15 mínútum fyrir auglýsta lokun. Frá 1. september til 1. maí er ófylgdum börnum 10–12 ára hleypt ofan í til kl. 19:15 og þau þurfa að fara upp úr kl. 19:30.",
+              "Í stundaskrá 2026–2027 eru þrír aðskildir dálkar fyrir nýju innilaugina, gömlu innilaugina og útilaugina. Skráin sýnir skólasund og æfingar. Almennir gestir mega nota æfingalaugina þegar hún er laus."
             ],
             "links": [
               {
@@ -15320,6 +15363,10 @@
               {
                 "title": "Gjaldskrá sundlauga Árborgar 2026",
                 "url": "https://ibuagatt.arborg.is/meetingsearch/displaydocument.aspx?filename=Gjaldskr%C3%A1+Sundlauga+%C3%81rborgar+2026.pdf&itemid=rGLeXdAEaEqXR94Ey2h0BA&meetingid=ysLlCJKh_kmuixaQAkh7wg1"
+              },
+              {
+                "title": "Stundaskrá skólasunds og æfinga 2026–2027",
+                "url": "https://www.arborg.is/media/thjonusta/Stundaskra_Sundholl-Selfoss-2026-27-1-.pdf"
               }
             ]
           },
@@ -15334,6 +15381,23 @@
               "publisher": "arborg.is",
               "caption": "Exteriör",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.arborg.is/ibuar/fristund-og-sundlaugar/sundlaugar/sundholl-selfoss",
+              "checkedAt": "2026-12-11T10:55:40.296Z",
+              "title": "Gjaldskrá sundlauga Árborgar 2026",
+              "scope": "Stakt sund 2026",
+              "prices": [
+                "Fullorðnir 1.900 ISK",
+                "Börn 10–17 ára 360 ISK",
+                "67 ára og eldri 490 ISK",
+                "Börn yngri en 10 ára ókeypis"
+              ],
+              "terms": [
+                "Aldursmörk yngri barna miðast við 1. júní. Öryrkjar fá frítt gegn framvísun korts."
+              ]
             }
           ]
         }
@@ -16997,17 +17061,69 @@
                   }
                 ]
               ],
-              "validFrom": "2026-12-07",
-              "validTo": "2026-12-22",
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
               "source": {
                 "url": "https://www.hornafjordur.is/thjonusta/ithrottir-og-fristundir/ithrottamannvirki/sundlaug-hafnar",
-                "checkedAt": "2026-12-07T16:58:48.450Z"
+                "checkedAt": "2026-12-11T10:55:40.296Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            },
+            {
+              "label": "Síðasti aðgangur óstaðfestur",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.hornafjordur.is/thjonusta/ithrottir-og-fristundir/ithrottamannvirki/sundlaug-hafnar",
+                "checkedAt": "2026-12-11T10:55:40.296Z"
               },
               "notes": []
             }
           ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "unconfirmed": true
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -17069,15 +17185,15 @@
           "sources": {
             "hours": {
               "url": "https://www.hornafjordur.is/thjonusta/ithrottir-og-fristundir/ithrottamannvirki/sundlaug-hafnar",
-              "checkedAt": "2026-12-07T16:58:48.450Z"
+              "checkedAt": "2026-12-11T10:55:40.296Z"
             },
             "facts": {
               "url": "https://www.hornafjordur.is/thjonusta/ithrottir-og-fristundir/ithrottamannvirki/sundlaug-hafnar",
               "checkedAt": "2026-12-10T22:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.hornafjordur.is/media/auglysingar/Gjaldskra-sundlaugar-2026.pdf",
-              "checkedAt": "2026-12-11T10:24:03.503Z"
+              "url": "https://www.hornafjordur.is/stjornsysla/fjarmal/gjaldskrar",
+              "checkedAt": "2026-12-11T10:55:40.296Z"
             },
             "poolMeasurements": {
               "url": "https://www.hornafjordur.is/thjonusta/ithrottir-og-fristundir/ithrottamannvirki/sundlaug-hafnar",
@@ -17088,7 +17204,8 @@
             "notes": [
               "25 x 8.5 m outdoor pool (opened Apr 2009), wading pool, 2 hot tubs (1 massage tub), steam bath, 3 slides.",
               "Steam room on site.",
-              "Í gjaldskrá 2026 kostar eitt sund 1.450 kr. fyrir fullorðna. Gestir 67 ára og eldri greiða 620 kr. og frítt er fyrir börn að 18 ára aldri og öryrkja."
+              "Í gjaldskrá 2026 kostar eitt sund 1.450 kr. fyrir fullorðna. Gestir 67 ára og eldri greiða 620 kr. og frítt er fyrir börn að 18 ára aldri og öryrkja.",
+              "Sveitarfélagið tilgreinir almennan opnunartíma allt árið og sérstaka gjaldskrá fyrir 2027. Ferðadagar yfir jól og áramót geta fylgt sérstöku skipulagi."
             ],
             "links": [
               {
@@ -17102,6 +17219,10 @@
               {
                 "title": "Gjaldskrá og upplýsingar",
                 "url": "https://www.hornafjordur.is/media/auglysingar/Gjaldskra-sundlaugar-2026.pdf"
+              },
+              {
+                "title": "Gjaldskrá sundlaugar 2027",
+                "url": "https://www.hornafjordur.is/stjornsysla/fjarmal/gjaldskrar"
               }
             ]
           },
@@ -17118,6 +17239,34 @@
               "publisher": "hornafjordur.is",
               "caption": "Utomhuspool",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.hornafjordur.is/media/auglysingar/Gjaldskra-sundlaugar-2026.pdf",
+              "checkedAt": "2026-12-11T10:55:40.296Z",
+              "title": "Gjaldskrá sundlaugar 2026",
+              "scope": "Stakt sund 2026",
+              "prices": [
+                "Fullorðnir 1.450 ISK",
+                "67 ára og eldri 620 ISK",
+                "Börn að 18 ára og öryrkjar ókeypis"
+              ],
+              "terms": []
+            },
+            {
+              "url": "https://www.hornafjordur.is/stjornsysla/fjarmal/gjaldskrar",
+              "checkedAt": "2026-12-11T10:55:40.296Z",
+              "title": "Gjaldskrá sundlaugar 2027",
+              "scope": "Stakt sund 2027",
+              "prices": [
+                "Fullorðnir 1.485 ISK",
+                "67 ára og eldri 635 ISK",
+                "Börn að 18 ára og öryrkjar ókeypis"
+              ],
+              "terms": [
+                "Frítt fyrir börn miðast við árið."
+              ]
             }
           ]
         }
@@ -25693,6 +25842,23 @@
               "publisher": "arborg.is",
               "caption": "Exteriör",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.arborg.is/ibuar/fristund-og-sundlaugar/sundlaugar/sundholl-selfoss",
+              "checkedAt": "2026-12-11T10:55:40.296Z",
+              "title": "Gjaldskrá sundlauga Árborgar 2026",
+              "scope": "Stakt sund 2026",
+              "prices": [
+                "Fullorðnir 1.900 ISK",
+                "Börn 10–17 ára 360 ISK",
+                "67 ára og eldri 490 ISK",
+                "Börn yngri en 10 ára ókeypis"
+              ],
+              "terms": [
+                "Aldursmörk yngri barna miðast við 1. júní. Öryrkjar fá frítt gegn framvísun korts."
+              ]
             }
           ]
         }
