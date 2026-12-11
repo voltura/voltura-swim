@@ -1,4 +1,5 @@
 import test from "node:test";
+import { registerHooks } from "node:module";
 import assert from "node:assert/strict";
 import { load } from "cheerio";
 import { createHash } from "node:crypto";
@@ -6,6 +7,10 @@ import { jokihelmiPool, jokihelmiId, jokihelmiUrl } from "../scripts/padasjoki-j
 import { finnishPools } from "../scripts/finnish-pool-hours-registry.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { hoursFor, plannedSwimWindows } from "../src/availability.ts";
+registerHooks({resolve(specifier, context, next) {
+  return next(context.parentURL?.includes("/src/") && /^\.\/[a-z0-9-]+$/u.test(specifier) ? specifier+".ts" : specifier,context);
+}});
+const {statusTimetables}=await import("../src/status-timetable.ts");
 const at=new Date("2026-12-11T12:31:00Z");
 const next=new Date("2026-12-11T12:41:00Z");
 const s=c=>c.facilities.find(f=>f.id===jokihelmiId).sections[0];
@@ -52,6 +57,16 @@ test("Jokihelmi exact live holiday, source/identity/facts and linked municipal p
   assert.deepEqual(w(now,"2027-01-06"),spans([840,1050]));
   assert.equal(w(now,"2027-01-06","entry"),null);
   assert.equal(now.hours[0].facilityOnly,true);
+  assert.deepEqual(now.hours[0].notes,[]);
+  assert.match(now.hours[1].notes.join(" "),/Viimeistä sisäänpääsyaikaa|viimeistä sisäänpääsyaikaa/u);
+  const feature=steady.facilities.find(f=>f.id===jokihelmiId);
+  for (const [date,intervals] of [["2026-12-15",spans([390,570],[840,1170])],["2027-01-06",spans([840,1050])]]) {
+    assert.deepEqual(statusTimetables(feature,[now],next,true,date),
+      [{scope:"Yleisuinti",windows:intervals,access:"unconfirmed",checkedAt:next.toISOString(),stale:false}]);
+    assert.deepEqual(plannedSwimWindows(now,now.hours[0],next,{date,minute:850,duration:20}),[]);
+  }
+  for(const date of ["2026-12-18","2026-12-24","2026-12-27"])
+    assert.deepEqual(statusTimetables(feature,[now],next,true,date),[]);
   assert.equal(now.hours[0].poolLength,undefined);
   assert.deepEqual(plannedSwimWindows(now,now.hours[0],at,{date:"2027-01-06",minute:850,duration:20}),[]);
   assert.match(now.admission[0].prices[0],/5,00/u);
@@ -74,6 +89,7 @@ test("Jokihelmi exact live holiday, source/identity/facts and linked municipal p
   const $=load(html,{sourceCodeLocationInfo:true});
   const main=$("main").get(0).sourceCodeLocation.endTag.endOffset;
   const footer=$("footer#colophon").get(0).sourceCodeLocation.startTag.endOffset;
+  const article=$("main article").get(0).sourceCodeLocation.endTag.startOffset;
   const header=$("header .header-top").get(0).sourceCodeLocation.startTag.endOffset;
   const a=$("main article a").first().get(0).sourceCodeLocation.attrs.href;
   const alert='<aside role="alert"><h3>6. tammikuuta</h3><p>Suljettu koko päivän.</p></aside>';
@@ -82,6 +98,8 @@ test("Jokihelmi exact live holiday, source/identity/facts and linked municipal p
     html.replace("</head>","<style>main.site-main{display:none!important}</style></head>"),
     html.replace(/<body\b/u,"<body hidden"),html.replace(/<html\b/u,"<html inert"),
     html.slice(0,main)+alert+html.slice(main),html.slice(0,footer)+alert+html.slice(footer),html.slice(0,header)+alert+html.slice(header),
+    html.slice(0,header)+'<aside aria-live="polite"><h3>6. tammikuuta</h3><p>Uimahalli suljettu.</p></aside>'+html.slice(header),
+    html.slice(0,article)+'<figure aria-label="Uimahalli suljettu 6. tammikuuta" style="background-image:url(/media/jokihelmi-closure.png);width:400px;height:300px"></figure>'+html.slice(article),
     html.slice(0,a.startOffset)+'href="/new-swim-booking"'+html.slice(a.endOffset),
     {location:jokihelmiUrl+"?refresh=1"},
   ];
