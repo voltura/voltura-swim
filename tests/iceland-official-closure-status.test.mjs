@@ -47,6 +47,7 @@ test("Hraunsnef uses the bathing card and keeps the same winter across New Year'
   assert.equal(december.closure.to, "2027-01-31");
   const openBaths = html.replace("<p>Lokað</p>", "<p>Opið</p>");
   await assert.rejects(() => fetchIcelandOfficialClosure(hraunsnef, checkedAt, responder(hraunsnef, openBaths)), /bathing closure row changed/u);
+  await assert.rejects(() => fetchIcelandOfficialClosure(hraunsnef, checkedAt, responder(hraunsnef, html + '<aside role="alert"><p>Náttúruböðin eru opin 27. desember 2026, kl. 12–17.</p></aside>')), /Competing visible/u);
 });
 
 test("wrong identity, HTTP failure, stale cache, and changed wording do not return a replacement", async () => {

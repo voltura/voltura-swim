@@ -26,6 +26,9 @@ export function assertVisibleIcelandHoursDocument(input) {
     const block = $(element);
     const copy = block.clone();
     copy.find(hidden).remove();
+    // Hrunamannahreppur puts its ordinary sitemap in a sidebar box,
+    // alongside the article. Its menu links are not operating notices.
+    if (block.is("aside#sidebar") && !block.is('[role="alert" i],[aria-live]')) copy.children(".box_sitemap").remove();
     const images = block.find(media).toArray().filter(node => isVisibleIcelandEvidence($, node));
     const text = [copy.text(), block.attr("aria-label"), ...images.flatMap(node =>
       [$(node).attr("alt"), $(node).attr("aria-label"), $(node).attr("title")])].filter(Boolean).join(" ");

@@ -139,7 +139,7 @@ function preserveVerifiedClosures(existing, incoming = [], groups = []) {
 // A named old closure only governs the same programme after a refresh.
 // Do not publish a renamed or removed scope without an explicit reviewed
 // mapping; a renamed row otherwise makes a verified closure invisible.
-function retainsNamedDanishClosures(section, groups) {
+function retainsNamedVerifiedClosures(section, groups) {
   return section.exceptions.filter(closure => closure.label && closure.intervals?.length === 0 && !closure.unconfirmed)
     .every(closure => {
       const intersects = group => (!group.validFrom || group.validFrom <= closure.to) &&
@@ -206,6 +206,13 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
         "refusing to apply hours/facts/prices, keeping last-good");
       continue;
     }
+    const icelandDestination = candidate.market === "is" && reviewed
+      ? icelandPools.find(entry=>entry.id===facility.id)?.destination : undefined;
+    if (icelandDestination && (!icelandDestination(facility,section) ||
+      !icelandDestination(reviewedEntry.facility,reviewed))) {
+      report(facility.id + ": reviewed Icelandic source no longer matches destination; retaining last-good");
+      continue;
+    }
     if (isKouvolaVisitorReview(reviewed) && (!isKouvolaVisitorDestination(candidate.market, facility, section) ||
       !(Date.parse(reviewed.sources.visit.checkedAt) <= Date.parse(checkedAt)))) continue;
     const lahtiDestination = isLahtiVisitorDestination(candidate.market, facility, section);
@@ -252,8 +259,9 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
       }
     }
     const grundarfjordur = candidate.market === "is" && facility.id === "is-sundlaug-grundarfjardar" && section.id === facility.id;
+    const keepReviewedClosures = candidate.market === "is" || isDanish42(candidate.market, facility, section);
     if (!grundarfjordur && reviewed?.hours?.length && validReview(reviewed.sources?.hours, section.sources?.hours)) {
-      if (isDanish42(candidate.market, facility, section) && !retainsNamedDanishClosures(section, reviewed.hours)) {
+      if (keepReviewedClosures && !retainsNamedVerifiedClosures(section, reviewed.hours)) {
         report(facility.id + ": named verified closure would lose its programme; keeping last-good hours");
       } else if (candidate.market === "is" && facility.id === "is-bylta" && section.id === facility.id) {
         // A facilities opening table supplies entry hours, not swimming, holidays or visitor facts.
@@ -267,8 +275,8 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
           website: reviewed.website,
           hours: reviewed.hours,
           holidays: reviewed.holidays,
-          exceptions: isDanish42(candidate.market, facility, section)
-            ? preserveVerifiedClosures(section.exceptions, reviewed.exceptions, reviewed.hours) : reviewed.exceptions,
+          exceptions: keepReviewedClosures ? preserveVerifiedClosures(section.exceptions, reviewed.exceptions, reviewed.hours)
+            : reviewed.exceptions,
           ...(!isDanish42(candidate.market, facility, section) && { visit: reviewed.visit ?? section.visit }),
           sources: { ...section.sources, hours: reviewed.sources.hours },
         });
@@ -953,7 +961,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         if (Number.isFinite(incumbent) && Date.parse(source.checkedAt) < incumbent) continue;
         if (iceland.owns && !iceland.owns(section,source,parsed)) continue;
         const retainedGroups = parsed.hours.length ? parsed.hours : section.hours;
-        if (!retainsNamedDanishClosures(section,retainedGroups)) {
+        if (!retainsNamedVerifiedClosures(section,retainedGroups)) {
           throw new Error("Verified named closure would lose its programme; keeping last-good");
         }
         const exceptions = parsed.preserveExistingExceptions ? section.exceptions
@@ -1007,7 +1015,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
             "refusing to apply hours/facts/prices, keeping last-good");
         }
         if (!parsed.hours.length && !parsed.exceptions?.length) throw new Error("No usable timetable or dated exceptions");
-        if (danish42 && parsed.hours.length && !retainsNamedDanishClosures(section, parsed.hours)) {
+        if (danish42 && parsed.hours.length && !retainsNamedVerifiedClosures(section, parsed.hours)) {
           throw new Error("Named verified closure would lose its programme; keeping last-good hours");
         }
         // A verified closure already on the section is never replaced
