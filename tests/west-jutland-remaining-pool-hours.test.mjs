@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {hoursFor,plannedSwimWindows} from "../src/availability.ts";
 import {readSourceResponse} from "../scripts/source-response.mjs";
+import {assertPageVenueIdentity} from "../scripts/danish-42-identity.mjs";
 import {westJutlandEdition,westJutlandRemainingPools as pools} from "../scripts/west-jutland-remaining-pool-hours.mjs";
 
 const stamp="2026-12-11T13:55:00.000Z";
@@ -12,9 +13,9 @@ const fixture='<html><head><title>Lemvig Idræts- &amp; Kulturcenter</title><lin
 test("West Jutland: three exact authorities; obvious identity-only, expiry, and hidden editions never refresh",()=>{
   assert.deepEqual(pools.map(p=>p.id),["dk-vildbjerg-sports-og-kulturcenter","dk-ribe-fritidscenter","dk-lemvig-idraets-kulturcenter"]);
   for(const p of pools){
-    assert.throws(()=>p.parse(fixture,source(p),p.id),/source edition/u);
-    assert.throws(()=>p.parse(fixture,source(p,"2027-02-01T10:00:00Z"),p.id),/active edition/u);
-    assert.throws(()=>p.parse(fixture,source(p),"dk-wrong-venue"),/active edition/u);
+    assert.throws(()=>p.parse(fixture,source(p),p.id),/destination has not been verified/u);
+    assert.throws(()=>p.parse(fixture,source(p,"2027-02-01T10:00:00Z"),p.id),/destination has not been verified/u);
+    assert.throws(()=>p.parse(fixture,source(p),"dk-wrong-venue"),/destination has not been verified/u);
   }
   assert.equal(westJutlandEdition(fixture,lemvig.url).digest,
     westJutlandEdition(fixture.replace("14:32:19","07:02:52"),lemvig.url).digest);
@@ -44,25 +45,74 @@ const times=(...pairs)=>pairs.map(([start,end])=>({start,end}));
 test("West Jutland real charts/current calendar: known water windows, unknown gate, guards and scopes",{
   skip:process.env.DK_WEST_JUTLAND_LIVE!=="1",timeout:60000,
 },async t=>{
+  const catalogUrl="https://voltura.se/swim/data/dk/releases/20261211T134734727Z/catalog.v1.json";
+  const dc=await fetch(catalogUrl,{signal:AbortSignal.timeout(12000)});
+  assert.equal(dc.status,200);
+  const immutable=await dc.json();
   const result=[];
   for(const pool of pools){
     const html=await read(pool.url),another=await read(pool.url);
     assert.equal(westJutlandEdition(html,pool.url).digest,westJutlandEdition(another,pool.url).digest,pool.id);
-    const witness=await pool.extra?.({html});
+    const original=immutable.facilities.find(facility=>facility.id===pool.id);
+    assert.ok(original,pool.id);
+    assert.doesNotThrow(()=>assertPageVenueIdentity(html,original,pool.url));
+    const collect = (facility=original,fetchImpl) => pool.extra({html,facility,section:facility.sections[0],fetchImpl});
+    const witness=await collect();
     const out=pool.parse(html,source(pool),pool.id,witness);
+    const nextSource=source(pool,"2026-12-11T14:00:00.000Z");
+    const prior=structuredClone(original);
+    Object.assign(prior.sections[0],{hours:out.hours,exceptions:[...out.exceptions].reverse(),
+      sources:{...prior.sections[0].sources,hours:source(pool)}});
+    const repeated=pool.parse(html,nextSource,pool.id,await collect(prior));
+    assert.deepEqual(repeated.exceptions,out.exceptions,pool.id);
+    assert.ok(repeated.hours.every(group=>group.source.checkedAt===nextSource.checkedAt));
+    for (const mutate of [
+      facility=>{facility.name="Replacement Aquatics";},
+      facility=>{facility.operator="Replacement Aquatics";},
+      facility=>{facility.sections[0].address="Another Road 15, 1234 Denmark";},
+      facility=>{facility.sections[0].location[0]+=0.1;},
+      facility=>{facility.sections[0].website="https://example.test/";},
+      facility=>{facility.sections[0].pools[0].length=50;},
+    ]) {
+      const wrong=structuredClone(original);
+      mutate(wrong);
+      await assert.rejects(collect(wrong,()=>{throw new Error("unexpected request");}),/destination identity changed/u);
+    }
+    const remap=structuredClone(original);
+    remap.sections[0].address="Another Road 15, 1234 Denmark";
+    remap.sections[0].hours=out.hours;
+    remap.sections[0].sources.hours={url:"https://another.test/",checkedAt:stamp};
+    const remapBefore=structuredClone(remap);
+    await assert.rejects(collect(remap,()=>{throw new Error("unexpected request");}),/destination identity changed/u);
+    assert.deepEqual(remap,remapBefore);
+    const foreign=structuredClone(prior);
+    foreign.sections[0].sources.hours={url:"https://another.test/",checkedAt:stamp};
+    await assert.rejects(collect(foreign,()=>{throw new Error("unexpected request");}),/independent previous hours/u);
+    const changedSchedule=structuredClone(prior);
+    changedSchedule.sections[0].hours[0].notes.push("Preserve independent schedule note");
+    await assert.rejects(collect(changedSchedule),/independent previous hours/u);
+    const independentClosure=structuredClone(prior);
+    independentClosure.sections[0].exceptions.push({from:"2026-12-14",to:"2026-12-14",kind:"swim",intervals:[]});
+    const closureBefore=structuredClone(independentClosure);
+    await assert.rejects(collect(independentClosure),/independent previous hours or exceptions differ/u);
+    assert.deepEqual(independentClosure,closureBefore);
+    const independentBooking=structuredClone(prior);
+    independentBooking.sections[0].schedules.push({url:"https://another.test/",title:"Independent lane schedule"});
+    await assert.rejects(collect(independentBooking,()=>{throw new Error("unexpected request");}),/independently scoped schedule/u);
+    assert.throws(()=>pool.parse(html,source(pool,"2027-02-01T10:00:00Z"),pool.id,witness),/active edition/u);
     for(const notice of [
       "<article><h3>22. december</h3><div>Ingen offentlig svømning.<p>Kontakt centret.</p></div></article>",
       '<aside role="alert"><img src="/synthetic-notice.png" alt="Svømmehallen lukket"></aside>',
       '<meta http-equiv="Refresh" content="0;url=/closed/">',
     ])assert.throws(()=>pool.parse(add(html,notice),source(pool),pool.id,witness),/source edition/u,pool.id);
-    if(witness){
-      assert.throws(()=>pool.parse(html,source(pool),pool.id),/chart bytes changed/u);
-      assert.throws(()=>pool.parse(html,source(pool),pool.id,{...witness,hashes:witness.hashes.map(()=>"?")}),/chart bytes changed/u);
-      await assert.rejects(pool.extra({html,fetchImpl:async url=>{
+    if(witness.proof){
+      assert.throws(()=>pool.parse(html,source(pool),pool.id),/destination has not been verified/u);
+      assert.throws(()=>pool.parse(html,source(pool),pool.id,{...witness,proof:{...witness.proof,hashes:witness.proof.hashes.map(()=>"?")}}),/chart bytes changed/u);
+      await assert.rejects(collect(original,async url=>{
         const original=await fetch(url,{redirect:"manual"});
         await original.body?.cancel();
         return new Response(null,{status:302,headers:{Location:"/unapproved-redirect"}});
-      }}),/unapproved source redirect/u);
+      }),/unapproved source redirect/u);
       const changed=html.replace(/(<img\b[^>]*(?:svommehal-2026|aabningstider_jul2026)[^>]*)(>)/iu,'$1 style="display:none"$2');
       assert.notEqual(changed,html);
       assert.throws(()=>pool.parse(changed,source(pool),pool.id,witness),/source edition/u);

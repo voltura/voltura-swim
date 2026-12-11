@@ -1,5 +1,6 @@
 import {createHash} from "node:crypto";
 import {load} from "cheerio";
+import {isDeepStrictEqual} from "node:util";
 import {danish42Edition} from "./danish-42-pool-hours.mjs";
 import {fetchSourceResponse, readSourceResponse} from "./source-response.mjs";
 
@@ -185,7 +186,7 @@ const L = "dk-lemvig-idraets-kulturcenter";
 const lemGroup = "Offentlig svømning";
 const lemLast = "2027-01-03";
 function parseLemvig(html,source,id) {
-  const today=verifySource(html,source,id,L,lemvig,lemLast);
+  verifySource(html,source,id,L,lemvig,lemLast);
   const $=load(html);
   const rows=$(".grid.row .row.seven-cols > .col-sm-1 > div > .boxmain");
   if ($("title").text()!=="Lemvig Idræts- & Kulturcenter" || !text($("#headline2").text()).endsWith("> Åbningstider svømmehal") ||
@@ -200,7 +201,7 @@ function parseLemvig(html,source,id) {
     const date=y+"-"+({nov:"11",dec:"12",jan:"01"})[month]+"-"+d.padStart(2,"0");
     if(days.has(date))throw new Error("Lemvig: overlapping calendar day");
     days.add(date);
-    if(date<today||date>lemLast)continue;
+    if(date<editionStart||date>lemLast)continue;
     const intervals=[];
     const cards=box.find("> .collapse > .np > div");
     for(const card of cards.toArray()) {
@@ -218,13 +219,76 @@ function parseLemvig(html,source,id) {
   }
   // An empty dedicated date is no positive; it is not an authoritative
   // building closure. The calendar confirms individual public dates only.
-  const expected=(Date.parse(lemLast)-Date.parse(today))/86_400_000+1;
+  const expected=(Date.parse(lemLast)-Date.parse(editionStart))/86_400_000+1;
   if(exceptions.length!==expected)throw new Error("Lemvig: incomplete dated public calendar");
   return {hours:[group(lemGroup,nullWeek(),source,lemLast),gate(source,lemLast)],exceptions};
 }
 
+// Exact immutable public DK edition 20261211T134734727Z. These are
+// catalogue identities, not new visitor-address assertions (Ribe Swim has
+// its own entrance and Vildbjerg's operator also lists Sports Allé 6).
+const destinations = {
+  [V]: ["Vildbjerg Sports- og Kulturcenter","Herning","657","Stadionvej 3, 7480 Vildbjerg",[56.1954645,8.7690282],vildbjerg,
+    [["25 m bassin","lap",25,6],["Varmtvandsbassin","leisure",null,null],["Spabad","leisure",null,null]]],
+  [R]: ["Ribe Fritidscenter","Esbjerg","561","Sportsvej 8, 6760 Ribe",[55.3323429,8.7801615],"https://ribefritidscenter.dk/",
+    [["25 meters bassin","lap",25,6],["Børnebassin",null,null,null],["Babybassin/soppebassin",null,null,null],
+      ["Wellness varmtvandsbassin",null,null,null],["Spabad","leisure",null,null],["Årstidskar/koldtvandsbassin",null,null,null]]],
+  [L]: ["Lemvig Idræts & Kulturcenter","Lemvig","665","Christinelystvej 8, 7620 Lemvig",[56.5410161,8.2989337],
+    "https://lemvig-idraets-og-kulturcenter.dk/newlook/default.asp?f=skiftprefix",
+    [["25 m bassin","lap",25,6],["Varmtvandsbassin",null,null,null],["Spa med massagedyser","leisure",null,null]]],
+};
+const structure = pools => pools?.map(pool=>[pool.name,pool.kind??null,pool.length??null,pool.lanes??null]);
+function validateDestination(id,facility,section) {
+  const [name,municipality,code,address,location,website,basins]=destinations[id];
+  if (facility?.id!==id || facility.name!==name || facility.operator!=="" ||
+      facility.municipality!==municipality || facility.municipalityCode!==code ||
+      facility.sections?.length!==1 || facility.sections[0]!==section ||
+      section?.id!==id || section.name!==name || section.address!==address ||
+      section.website!==website || section.environment!=="indoor" ||
+      !isDeepStrictEqual(section.location,location) || !isDeepStrictEqual(structure(section.pools),basins)) {
+    throw new Error(id+": catalogue destination identity changed; retaining last-good");
+  }
+  if (section.closure || section.holidays?.length || section.notices?.length ||
+      section.schedules?.length || section.booking?.length || section.sources?.hoursSupplement) {
+    throw new Error(id+": independently scoped schedule or notice; retaining last-good");
+  }
+}
+function sameUnordered(a,b) {
+  if (a.length!==b.length) return false;
+  const unmatched=[...b];
+  for (const value of a) {
+    const index=unmatched.findIndex(other=>isDeepStrictEqual(value,other));
+    if (index<0) return false;
+    unmatched.splice(index,1);
+  }
+  return true;
+}
+const guardedAdapter = (id,url,project,assets,detailsUrl) => ({
+  id,url,
+  async extra({fetchImpl=globalThis.fetch,html,facility,section}) {
+    validateDestination(id,facility,section);
+    const prior=section.sources?.hours;
+    const initial=!section.hours?.length && !section.exceptions?.length &&
+      prior?.checkedAt==="" && prior.url===destinations[id][5];
+    if (!initial && (prior?.url!==url || !Number.isFinite(Date.parse(prior.checkedAt)) || !section.hours?.length)) {
+      throw new Error(id+": independent previous hours or exceptions; retaining last-good");
+    }
+    const proof=assets ? await checkAssets(url,assets,fetchImpl,html,detailsUrl) : undefined;
+    if (!initial) {
+      const owned=project(html,prior,id,proof);
+      if (!sameUnordered(section.hours,owned.hours) || !sameUnordered(section.exceptions,owned.exceptions)) {
+        throw new Error(id+": independent previous hours or exceptions differ; retaining last-good");
+      }
+    }
+    return {checkedDestination:id,proof};
+  },
+  parse(html,source,asked,checked) {
+    if (checked?.checkedDestination!==id) throw new Error(id+": destination has not been verified");
+    return project(html,source,asked,checked.proof);
+  },
+});
 export const westJutlandRemainingPools = [
-  {id:V,url:vildbjerg,parse:parseVildbjerg,extra:({fetchImpl=globalThis.fetch,html})=>checkAssets(vildbjerg,vildAssets,fetchImpl,html)},
-  {id:R,url:ribe,parse:parseRibe,extra:({fetchImpl=globalThis.fetch,html})=>checkAssets(ribe,ribeAssets,fetchImpl,html,ribeRules)},
-  {id:L,url:lemvig,parse:parseLemvig},
+  guardedAdapter(V,vildbjerg,parseVildbjerg,vildAssets),
+  guardedAdapter(R,ribe,parseRibe,ribeAssets,ribeRules),
+  guardedAdapter(L,lemvig,parseLemvig),
 ];
