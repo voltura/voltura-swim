@@ -1782,7 +1782,7 @@
           "closure": {
             "from": "2026-09-07",
             "to": "2026-12-31",
-            "text": "Utepoolerna är stängda för säsongen. Pooldatum för 2027 är ännu inte publicerade.",
+            "text": "Utepoolerna är stängda för säsongen 2026.",
             "url": "https://www.karingsund.ax/oppettider"
           },
           "notices": [],
@@ -1837,7 +1837,9 @@
               "Dagpaketet inkluderar poolerna när de är öppna, samt lunch och aktivitetsarmband.",
               "Poolerna är väderberoende. Barnpoolen kan ha kortare säsong än den stora poolen.",
               "Strandbastu och vedeldade badtunnor bokas separat.",
-              "Resorten anger två strandbastur för 8–10 personer vardera och tre vedeldade badtunnor. Privatpersoner och familjer kan boka; strandbastu på egen hand kostar 40 € per bastu och timme."
+              "Resorten anger två strandbastur för 8–10 personer vardera och tre vedeldade badtunnor. Privatpersoner och familjer kan boka; strandbastu på egen hand kostar 40 € per bastu och timme.",
+              "Poolsäsong 2027 enligt Käringsund: stora utomhuspoolen 25 juni–5 september, barnpoolen 25 juni–15 augusti. Poolerna är väderberoende. Inga dagliga pooltider anges.",
+              "Det förbokade dagpaketet ger poolåtkomst bara när respektive utomhuspool är öppen. Säsongsdatumen gäller inte strandbastu eller badtunnor."
             ],
             "links": [
               {
@@ -1868,8 +1870,8 @@
               "checkedAt": "2026-12-07T14:44:23.842Z"
             },
             "visit": {
-              "url": "https://www.karingsund.ax/aktiviteter/bastu-bad-chillax",
-              "checkedAt": "2026-12-10T23:57:17.176Z"
+              "url": "https://www.karingsund.ax/oppettider",
+              "checkedAt": "2026-12-11T10:22:00.000Z"
             }
           },
           "reservationOnly": true,
