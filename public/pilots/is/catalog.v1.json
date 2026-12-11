@@ -4663,9 +4663,187 @@
             65.4460026,
             -22.2005759
           ],
-          "hours": [],
+          "hours": [
+            {
+              "label": "Vetraropnun",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 1020,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 780,
+                    "end": 1020
+                  }
+                ],
+                []
+              ],
+              "validFrom": "2026-11-09",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.reykholar.is/is/stjornsysla/reykholahreppur/stofnanir/grettislaug",
+                "checkedAt": "2026-12-11T14:03:42.451Z"
+              },
+              "notes": []
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-11-09",
+              "to": "2026-11-09",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 900,
+                  "end": 1140
+                }
+              ],
+              "source": {
+                "url": "https://www.reykholar.is/is/frettir/breyttur-opnunartimi-i-grettislaug-til-reynslu-1-dag-i-viku",
+                "checkedAt": "2026-12-11T14:03:42.451Z"
+              }
+            },
+            {
+              "from": "2026-11-16",
+              "to": "2026-11-16",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 900,
+                  "end": 1140
+                }
+              ],
+              "source": {
+                "url": "https://www.reykholar.is/is/frettir/breyttur-opnunartimi-i-grettislaug-til-reynslu-1-dag-i-viku",
+                "checkedAt": "2026-12-11T14:03:42.451Z"
+              }
+            },
+            {
+              "from": "2026-11-23",
+              "to": "2026-11-23",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 900,
+                  "end": 1140
+                }
+              ],
+              "source": {
+                "url": "https://www.reykholar.is/is/frettir/breyttur-opnunartimi-i-grettislaug-til-reynslu-1-dag-i-viku",
+                "checkedAt": "2026-12-11T14:03:42.451Z"
+              }
+            },
+            {
+              "from": "2026-11-30",
+              "to": "2026-11-30",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 900,
+                  "end": 1140
+                }
+              ],
+              "source": {
+                "url": "https://www.reykholar.is/is/frettir/breyttur-opnunartimi-i-grettislaug-til-reynslu-1-dag-i-viku",
+                "checkedAt": "2026-12-11T14:03:42.451Z"
+              }
+            },
+            {
+              "from": "2026-12-07",
+              "to": "2026-12-07",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 900,
+                  "end": 1140
+                }
+              ],
+              "source": {
+                "url": "https://www.reykholar.is/is/frettir/breyttur-opnunartimi-i-grettislaug-til-reynslu-1-dag-i-viku",
+                "checkedAt": "2026-12-11T14:03:42.451Z"
+              }
+            },
+            {
+              "from": "2026-12-14",
+              "to": "2026-12-14",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 900,
+                  "end": 1140
+                }
+              ],
+              "source": {
+                "url": "https://www.reykholar.is/is/frettir/breyttur-opnunartimi-i-grettislaug-til-reynslu-1-dag-i-viku",
+                "checkedAt": "2026-12-11T14:03:42.451Z"
+              }
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "unconfirmed": true
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -4709,7 +4887,7 @@
           "sources": {
             "hours": {
               "url": "https://www.reykholar.is/is/stjornsysla/reykholahreppur/stofnanir/grettislaug",
-              "checkedAt": ""
+              "checkedAt": "2026-12-11T14:03:42.451Z"
             },
             "facts": {
               "url": "https://www.reykholar.is/is/stjornsysla/reykholahreppur/stofnanir/grettislaug",
@@ -4718,6 +4896,10 @@
             "visit": {
               "url": "https://www.reykholar.is/is/stjornsysla/reykholahreppur/stofnanir/grettislaug",
               "checkedAt": "2026-12-10T21:30:00.000Z"
+            },
+            "specialHours": {
+              "url": "https://www.reykholar.is/is/frettir/breyttur-opnunartimi-i-grettislaug-til-reynslu-1-dag-i-viku",
+              "checkedAt": "2026-12-11T14:03:42.451Z"
             }
           },
           "visit": {
@@ -4733,6 +4915,14 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/grettislaug"
+              },
+              {
+                "title": "Tilraunaopnun á mánudögum",
+                "url": "https://www.reykholar.is/is/frettir/breyttur-opnunartimi-i-grettislaug-til-reynslu-1-dag-i-viku"
+              },
+              {
+                "title": "Gjaldskrá 2026",
+                "url": "https://www.reykholar.is/static/files/Skrar/gjaldskrar/Gjaldskrar-2026/gjaldskra-grettislaug-2026final.pdf"
               }
             ]
           },
@@ -4747,6 +4937,24 @@
               "publisher": "westfjords.is",
               "caption": "Utomhuspool",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.reykholar.is/static/files/Skrar/gjaldskrar/Gjaldskrar-2026/gjaldskra-grettislaug-2026final.pdf",
+              "checkedAt": "2026-12-11T14:03:42.451Z",
+              "title": "Gjaldskrá Grettislaugar 2026",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "18–66 ára 1.200 ISK",
+                "6–17 ára 600 ISK",
+                "0–5 ára frítt",
+                "Elli- og örorkulífeyrisþegar 600 ISK"
+              ],
+              "terms": [
+                "Börn yngri en 10 ára þurfa fylgd fullorðins. Miðað er við lok vorannar árið sem barn verður 10 ára.",
+                "Handklæða- og sundfataleiga 1.200 ISK hvort."
+              ]
             }
           ]
         }
@@ -8723,7 +8931,8 @@
             "notes": [
               "12,5 metra sundlaug við sjóinn, heitur pottur, sturtur og klefar; vörður á svæðinu.",
               "Fullorðnir 1.000 kr, frítt fyrir börn.",
-              "Rekstraraðili birtir opnun 07:00–23:00. Dagsetningar vetraropnunar og síðasti aðgangur koma ekki fram."
+              "Rekstraraðili birtir opnun 07:00–23:00. Dagsetningar vetraropnunar og síðasti aðgangur koma ekki fram.",
+              "Göngustígur liggur frá bílastæðinu niður að búningsklefum. Vegurinn að lauginni er oft ófær á veturna samkvæmt Laug.is."
             ],
             "links": [
               {
@@ -8749,6 +8958,19 @@
               "publisher": "ferdalag.is",
               "caption": "Geotermisk bassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://krossneslaug.is/",
+              "checkedAt": "2026-12-11T14:06:37.922Z",
+              "title": "Verðskrá Krossneslaugar",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.000 ISK",
+                "Frítt fyrir börn"
+              ],
+              "terms": []
             }
           ]
         }
@@ -15043,6 +15265,22 @@
               "publisher": "laug.is",
               "caption": "Utomhuspool",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.seltjarnarnes.is/is/stjornsysla/fjarmal/gjaldskrar",
+              "checkedAt": "2026-12-11T14:08:09.061Z",
+              "title": "Gjaldskrá sundlaugar Seltjarnarness 2026",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.300 ISK",
+                "Yngri en 18 ára frítt",
+                "67 ára og eldri frítt"
+              ],
+              "terms": [
+                "Sundfata- eða handklæðaleiga kostar 2.500 ISK við afhendingu. 1.500 ISK endurgreiðast við skil."
+              ]
             }
           ]
         }
