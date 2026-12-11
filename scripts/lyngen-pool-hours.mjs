@@ -60,7 +60,7 @@ async function fetchExact(url,fetchImpl) {
     if(u.href!==url)fail("municipal source redirected");
     return fetchImpl(u.href,o);
   });
-  if(r.url!==url||r.status!==200||!/^text\/html\b/iu.test(r.headers.get("content-type")??"")){
+  if(r.url!==url||r.status!==200||r.headers.has("refresh")||!/^text\/html\b/iu.test(r.headers.get("content-type")??"")){
     await r.body?.cancel();
     fail("municipal source unavailable");
   }

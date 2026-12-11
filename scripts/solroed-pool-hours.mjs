@@ -33,7 +33,7 @@ async function fetchExact(address, mime, fetchImpl) {
     if (u.href !== address) fail("official evidence redirected");
     return fetchImpl(u.href, options);
   });
-  if (response.status !== 200 || response.url !== address || response.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== mime) {
+  if (response.status !== 200 || response.url !== address || response.headers.has("refresh") || response.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== mime) {
     await response.body?.cancel();
     fail("official evidence unavailable: " + address);
   }
@@ -89,7 +89,7 @@ async function checkChart([address,digest], fetchImpl) {
   if (address === ordinaryChart) {
     const mounted = await fetchImpl(ordinaryMounted,{headers:{accept:"*/*"},redirect:"manual",signal:AbortSignal.timeout(9000)});
     await mounted.body?.cancel();
-    if (mounted.status !== 302 || mounted.url !== ordinaryMounted || mounted.headers.get("location") !== ordinaryChart) {
+    if (mounted.status !== 302 || mounted.url !== ordinaryMounted || mounted.headers.has("refresh") || mounted.headers.get("location") !== ordinaryChart) {
       fail("mounted ordinary chart destination changed");
     }
   }

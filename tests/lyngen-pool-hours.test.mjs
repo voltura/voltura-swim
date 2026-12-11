@@ -42,7 +42,7 @@ test("Lyngen real shared transport, exact programme audiences, scoped alerts and
       assert.equal(r.status,200);assert.equal(r.url,url);
       return [url,await r.text()];
     })));
-    const run=async (input,when,mutate,capture=false,changedUrl=lyngenHoursUrl)=>{
+    const run=async (input,when,mutate,capture=false,changedUrl=lyngenHoursUrl,httpRefresh=false)=>{
       const requests=[];
       const output=await refreshNordicCatalogue(input,{now:when,report:()=>{},fetchImpl:async(url,options)=>{
         requests.push(String(url));
@@ -51,7 +51,9 @@ test("Lyngen real shared transport, exact programme audiences, scoped alerts and
         assert.ok(html);
         const text=mutate&&url===changedUrl?mutate(html):html;
         if(mutate&&url===changedUrl)assert.notEqual(text,html);
-        return Object.defineProperty(new Response(text,{headers:{"content-type":"text/html"}}),"url",{value:String(url)});
+        const headers=new Headers({"content-type":"text/html"});
+        if(httpRefresh&&url===changedUrl)headers.set("refresh","0; url=/nye-apningstider");
+        return Object.defineProperty(new Response(text,{headers}),"url",{value:String(url)});
       }});
       if(when===firstAt||when===nextAt)assert.deepEqual(requests.sort(),[lyngenHoursUrl,lyngenRulesUrl].sort());
       return output;
@@ -88,6 +90,10 @@ test("Lyngen real shared transport, exact programme audiences, scoped alerts and
     assert.deepEqual(get(localTable,0),get(input,0));
     assert.deepEqual(get(localTable,1),get(steady,1));
     const shared=await run(input,nextAt,alert("Begge svømmehallene"));
+    for(const url of [lyngenHoursUrl,lyngenRulesUrl]){
+      const forwarded=await run(input,nextAt,null,false,url,true);
+      assert.deepEqual(forwarded.facilities,input.facilities,url);
+    }
     const hidden=await run(input,nextAt,html=>html.replace(/<main\b/iu,"<main hidden"));
     for(const output of [shared,hidden])for(const i of [0,1])assert.deepEqual(get(output,i),get(input,i));
     const invalidAuthority=[

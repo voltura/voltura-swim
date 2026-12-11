@@ -38,7 +38,9 @@ test("Solrød exact official charts and visible editions refresh the real immuta
   const run=(snapshot,now,cells)=>refreshNordicCatalogue(snapshot,{now,report:m=>reports.push(m),download:async()=>undefined,fetchImpl:async url=>{
     const row=cells.get(url);
     if(!row)return new Response("",{status:404});
-    const result=new Response(row.payload,{status:row.status??200,headers:row.location?{location:row.location}:{"content-type":row.type}});
+    const headers=new Headers(row.location?{location:row.location}:{"content-type":row.type});
+    if(row.refresh)headers.set("refresh",row.refresh);
+    const result=new Response(row.payload,{status:row.status??200,headers});
     Object.defineProperty(result,"url",{value:url});
     return result;
   }});
@@ -107,6 +109,10 @@ test("Solrød exact official charts and visible editions refresh the real immuta
     for(const cells of [missing,new Map(rows).set(chart,{type:"image/webp",payload:new Uint8Array([0])})]){
       assert.deepEqual(get(await run(output,next,cells)),get(output));
     }
+  }
+  for(const url of [src.holiday,ordinaryMounted,src.holidayChart]){
+    const refresh=new Map(rows).set(url,{...rows.get(url),refresh:"0; url=/new-opening-hours"});
+    assert.deepEqual((await run(output,next,refresh)).facilities,output.facilities,url);
   }
   const redirect=new Map(rows).set(ordinaryMounted,{status:302,location:src.ordinaryChart+"&new=1"});
   assert.deepEqual(get(await run(output,next,redirect)),get(output));
