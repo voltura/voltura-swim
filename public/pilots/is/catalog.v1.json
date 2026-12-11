@@ -1063,7 +1063,15 @@
             {
               "name": "12,5 m innilaug",
               "kind": "lap",
-              "length": 12.5
+              "length": 12.5,
+              "temperature": [
+                33,
+                34
+              ],
+              "temperatureSource": {
+                "url": "https://www.akranes.is/is/english/sports-and-leisure-activities/swimming-pools",
+                "checkedAt": "2026-12-11T10:43:03.490Z"
+              }
             }
           ],
           "amenities": {
@@ -1104,17 +1112,17 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://akranes.is/thjonusta/fristund/sundlaugar",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.akranes.is/is/english/sports-and-leisure-activities/swimming-pools",
+              "checkedAt": "2026-12-11T10:43:03.490Z"
             },
             "poolMeasurements": {
-              "url": "https://akranes.is/thjonusta/fristund/sundlaugar",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.akranes.is/is/english/sports-and-leisure-activities/swimming-pools",
+              "checkedAt": "2026-12-11T10:43:03.490Z"
             }
           },
           "visit": {
             "notes": [
-              "12.5 m indoor pool with outdoor hot tub; winter only for the public (Sep–end Apr), Sat–Sun 10:00–15:00; water 33–34°C.",
+              "12,5 m innilaug, 33–34 °C og heitur pottur úti. Tvær síður Akraneskaupstaðar birta ósamræmda vetraropnun fyrir almenning.",
               "Teaching pool for Brekkubæjarskóli; baby swim (ungbarnsund) and swim school (sundskóli) take place here.",
               "Also available for private hire (groups 18+)."
             ],
@@ -1126,6 +1134,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/bjarnalaug"
+              },
+              {
+                "title": "Upplýsingar um Bjarnalaug (enska)",
+                "url": "https://www.akranes.is/is/english/sports-and-leisure-activities/swimming-pools"
               }
             ]
           },
@@ -1140,6 +1152,20 @@
               "publisher": "akranes.is",
               "caption": "Exteriör",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.akranes.is/is/gjaldskra-sundlauga/gjaldskra-ithrottamannvirkja",
+              "checkedAt": "2026-12-11T10:43:03.490Z",
+              "title": "Gjaldskrá íþróttamannvirkja",
+              "scope": "Stakt sund 2026",
+              "prices": [
+                "Fullorðnir 1.190 ISK",
+                "Börn 0–15 ára ókeypis",
+                "595 ISK með ungmennaafslætti til 1. júní árið sem viðkomandi verður 18 ára"
+              ],
+              "terms": []
             }
           ]
         }
@@ -7272,14 +7298,146 @@
           ],
           "spaName": "Krauma",
           "spaSource": "https://www.krauma.is/",
-          "hours": [],
+          "hours": [
+            {
+              "label": "Opnunartími náttúrulauga",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 720,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1200
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.krauma.is/opnunart%C3%ADmar",
+                "checkedAt": "2026-12-11T10:43:03.490Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            },
+            {
+              "label": "Síðasti aðgangur óstaðfestur",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.krauma.is/opnunart%C3%ADmar",
+                "checkedAt": "2026-12-11T10:43:03.490Z"
+              },
+              "notes": []
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 720,
+                  "end": 960
+                }
+              ]
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 720,
+                  "end": 960
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": []
+            }
+          ],
           "notices": [],
           "pools": [
             {
-              "name": "Náttúrulaugar — 6 natural pools (5 hot, 1 cold)",
-              "kind": "leisure"
+              "name": "Heitar náttúrulaugar (5)",
+              "kind": "leisure",
+              "temperature": [
+                37,
+                42
+              ],
+              "temperatureSource": {
+                "url": "https://www.krauma.is/en/Krauma-geothermal-baths",
+                "checkedAt": "2026-12-11T10:43:03.490Z"
+              }
+            },
+            {
+              "name": "Köld laug",
+              "kind": "leisure",
+              "temperature": [
+                5,
+                10
+              ],
+              "temperatureSource": {
+                "url": "https://www.krauma.is/en/Krauma-geothermal-baths",
+                "checkedAt": "2026-12-11T10:43:03.490Z"
+              }
             }
           ],
           "amenities": {
@@ -7318,20 +7476,20 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://www.krauma.is/",
-              "checkedAt": ""
+              "url": "https://www.krauma.is/opnunart%C3%ADmar",
+              "checkedAt": "2026-12-11T10:43:03.490Z"
             },
             "facts": {
               "url": "https://www.krauma.is/opnunartimar",
               "checkedAt": "2026-12-08T00:00:00.000Z"
             },
             "poolMeasurements": {
-              "url": "https://www.krauma.is/opnunartimar",
-              "checkedAt": "2026-12-08T00:00:00.000Z"
+              "url": "https://www.krauma.is/en/Krauma-geothermal-baths",
+              "checkedAt": "2026-12-11T10:43:03.490Z"
             },
             "visit": {
-              "url": "https://www.krauma.is/opnunartimar",
-              "checkedAt": "2026-12-08T00:00:00.000Z"
+              "url": "https://www.krauma.is/en/Krauma-geothermal-baths",
+              "checkedAt": "2026-12-11T10:43:03.490Z"
             }
           },
           "visit": {
@@ -7339,7 +7497,8 @@
               "Spa facilities available.",
               "Spa venue, not a swim pool — no lap pool; geothermal water only, no chemicals.",
               "Relaxation room with loungers and fireplace; restaurant on site.",
-              "Holidays published: Christmas Eve 12:00–16:00, Christmas Day CLOSED, New Year's Eve 12:00–16:00, New Year's Day CLOSED."
+              "Holidays published: Christmas Eve 12:00–16:00, Christmas Day CLOSED, New Year's Eve 12:00–16:00, New Year's Day CLOSED.",
+              "Krauma tilgreinir fimm heitar laugar (37–42 °C), eina kalda laug (5–10 °C), innrauðan klefa, eimbað og hvíldarrými. Staðurinn lýsir almennu aðgengi. Upplýsingar um lyftu, tröppur eða aðgengi niður í einstaka laug eru óstaðfestar."
             ],
             "links": [
               {
@@ -7349,6 +7508,18 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/krauma"
+              },
+              {
+                "title": "Náttúrulaugar",
+                "url": "https://www.krauma.is/en/Krauma-geothermal-baths"
+              },
+              {
+                "title": "Innrauður klefi og eimbað",
+                "url": "https://www.krauma.is/en/Krauma-relaxation-spa-saunas"
+              },
+              {
+                "title": "Opnunartími",
+                "url": "https://www.krauma.is/opnunart%C3%ADmar"
               }
             ]
           },
@@ -7363,6 +7534,35 @@
               "publisher": "krauma.is",
               "caption": "Geotermisk bassäng",
               "cover": true
+            },
+            {
+              "url": "https://irp.cdn-website.com/33e1f341/dms3rep/multi/opt/_DSC6513-f3d2a6a7-1920w.jpg",
+              "caption": "Hönnun náttúrulaugar",
+              "source": "https://www.krauma.is/en/Krauma-geothermal-baths",
+              "publisher": "Krauma",
+              "cover": false
+            },
+            {
+              "url": "https://irp.cdn-website.com/33e1f341/dms3rep/multi/opt/_DSC6570-1920w.jpg",
+              "caption": "Eimbað",
+              "source": "https://www.krauma.is/en/Krauma-relaxation-spa-saunas",
+              "publisher": "Krauma",
+              "cover": false
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.krauma.is/en",
+              "checkedAt": "2026-12-11T10:43:03.490Z",
+              "title": "Gjaldskrá Krauma",
+              "scope": "Stakur aðgangur að náttúrulaugum",
+              "prices": [
+                "Fullorðnir 17+ 7.900 ISK",
+                "Unglingar 13–16 ára 4.160 ISK",
+                "Börn 0–12 ára 500 ISK",
+                "Eldri 67+ og fatlaðir 5.790 ISK"
+              ],
+              "terms": []
             }
           ]
         }
@@ -22931,6 +23131,20 @@
               "caption": "Utomhuspool",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.esveit.is/eyjafjardarsveit/mannlif/ithrottir-og-utivist/sundlaug-eyjafjardarsveitar",
+              "checkedAt": "2026-12-11T10:43:03.490Z",
+              "title": "Gjaldskrá fyrir sund og líkamsrækt",
+              "scope": "Stakt sund 2026",
+              "prices": [
+                "Fullorðnir 1.100 ISK",
+                "Börn 6–17 ára 350 ISK",
+                "Eldri borgarar 67+ 500 ISK"
+              ],
+              "terms": []
+            }
           ]
         }
       ]
@@ -23413,6 +23627,19 @@
               "publisher": "akureyri.is",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.akureyri.is/ithrottir/sundlaugar/sundlaugin-i-grimsey",
+              "checkedAt": "2026-12-11T10:43:03.490Z",
+              "title": "Gjaldskrá Sundlaugar í Grímsey",
+              "scope": "Stakt sund 2026",
+              "prices": [
+                "Fullorðnir 18+ 1.400 ISK",
+                "Börn 6–17 ára 310 ISK"
+              ],
+              "terms": []
             }
           ]
         }
@@ -27707,9 +27934,109 @@
           ],
           "spaName": "Vök Baths",
           "spaSource": "https://www.vokbaths.is/",
-          "hours": [],
+          "hours": [
+            {
+              "label": "Vetraropnun baðlauga",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 720,
+                    "end": 1305
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1305
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1305
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1305
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1305
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1305
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1305
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.vokbaths.is/hours-prices",
+                "checkedAt": "2026-12-11T10:43:03.490Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            },
+            {
+              "label": "Aðgangur háður framboði",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.vokbaths.is/hours-prices",
+                "checkedAt": "2026-12-11T10:43:03.490Z"
+              },
+              "notes": [
+                "Síðasti bókanlegi tími er 45 mínútum fyrir auglýsta lokun (21:15 á venjulegum vetrardegi)."
+              ]
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "unconfirmed": true
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -27769,8 +28096,8 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://www.vokbaths.is/",
-              "checkedAt": ""
+              "url": "https://www.vokbaths.is/hours-prices",
+              "checkedAt": "2026-12-11T10:43:03.490Z"
             },
             "facts": {
               "url": "https://www.vokbaths.is/",
@@ -27781,8 +28108,8 @@
               "checkedAt": "2026-12-10T21:30:00Z"
             },
             "visit": {
-              "url": "https://www.vokbaths.is/",
-              "checkedAt": "2026-12-10T21:30:00Z"
+              "url": "https://www.vokbaths.is/faq",
+              "checkedAt": "2026-12-11T10:43:03.490Z"
             }
           },
           "visit": {
@@ -27792,7 +28119,9 @@
               "Spa tiers Slaka / Njóta / Dekra; Vök Bistro on site with its own hours (summer daily 12:00-21:00, winter Fri-Sun 12:00-21:00; kitchen closes 21:00).",
               "Timed-entry tickets; book online in advance strongly advised — walk-ins are NOT accepted 1 Jun-31 Aug (operator FAQ). Last entry 45 min before closing; out of pools 15 min before closing.",
               "Under-16s must be accompanied by a guardian; 16+ may enter alone.",
-              "Accessibility: specialised pool-entry wheelchair can be borrowed; guests needing help in changing rooms get complimentary admission for a personal assistant if booked in advance by email."
+              "Accessibility: specialised pool-entry wheelchair can be borrowed; guests needing help in changing rooms get complimentary admission for a personal assistant if booked in advance by email.",
+              "Vök gefur upp 37–41 °C fyrir heitu laugarnar í heild og 1,2 m sem mesta dýpi. Hitastig og dýpi hverrar laugar fyrir sig er óstaðfest.",
+              "Vök birtir tvær ólíkar opnunartöflur fyrir 24., 25. og 31. desember og 1. janúar. Skoðaðu framboð í opinberri bókun."
             ],
             "links": [
               {
@@ -27802,6 +28131,18 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/vok-baths"
+              },
+              {
+                "title": "Algengar spurningar",
+                "url": "https://www.vokbaths.is/faq"
+              },
+              {
+                "title": "Opinber bókun",
+                "url": "https://booking.vokbaths.is/"
+              },
+              {
+                "title": "Opnunartími",
+                "url": "https://www.vokbaths.is/hours-prices"
               }
             ]
           },

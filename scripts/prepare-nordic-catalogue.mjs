@@ -166,6 +166,15 @@ function applyReviewedSections(candidate, seed, checkedAt) {
         changed = true;
       }
     }
+    if (candidate.market === "is" && facility.id === section.id && reviewed?.admission?.length) {
+      const admission = new Map((section.admission ?? []).map(item => [item.url, item]));
+      for (const item of reviewed.admission) {
+        if (!validReview(item, admission.get(item.url))) continue;
+        admission.set(item.url, item);
+        section.admission = [...admission.values()];
+        changed = true;
+      }
+    }
     if (reviewed?.visit && allowLahtiReview(reviewed.sources?.visit) && allowVantaaReview(reviewed.sources?.visit) &&
       allowHelsinkiOutdoorReview(reviewed.sources?.visit) && validReview(reviewed.sources?.visit, section.sources?.visit)) {
       const links = new Map((reviewed.visit.links ?? []).map(link => [link.url, link]));
@@ -206,6 +215,9 @@ function applyReviewedSections(candidate, seed, checkedAt) {
       const seltjarnarnesMaintenanceReviewed = candidate.market === "is" && section.id === "is-seltjarnarneslaug"
         && reviewed.sources.visit.url === "https://www.seltjarnarnes.is/is/mannlif-nattura/hreyfing-og-utivist/sundlaugin"
         && reviewedNotes.some(note => note.includes("fimm virka daga í maí"));
+      const bjarnalaugConflictReviewed = candidate.market === "is" && section.id === "is-bjarnalaug"
+        && reviewed.sources.visit.url === "https://www.akranes.is/is/english/sports-and-leisure-activities/swimming-pools"
+        && reviewedNotes.some(note => note.includes("ósamræmda vetraropnun"));
       const priorNotes = (section.visit?.notes ?? []).filter(note =>
         !(grundarfjordurReviewed && note === "Winter hours per the official table: Mon–Fri 07:00–08:00 & 15:00–21:00, Sat 13:00–17:00, Sun closed — resolves the earlier ambiguous table layout.") &&
         !(byltaGymPassReviewed && note === "Kort gilda einnig í Bröttuhlíð á Patreksfirði.") &&
@@ -218,6 +230,7 @@ function applyReviewedSections(candidate, seed, checkedAt) {
         !(geoSeaHoursReviewed && note === "Vetraropnun á forsíðu: mán-fim 16:00-22:00, fös-sun 12:00-22:00.") &&
         !(highlandSeasonReviewed && note === "Almennur aðgangur frá 15. júní til 30. september. Athugaðu færð og lausa tíma.") &&
         !(seltjarnarnesMaintenanceReviewed && note === "Sundleikfimi 4x í viku. Árleg 5 vikna vorlokun í maí.") &&
+        !(bjarnalaugConflictReviewed && note === "12.5 m indoor pool with outdoor hot tub; winter only for the public (Sep–end Apr), Sat–Sun 10:00–15:00; water 33–34°C.") &&
         !(thingholtPriceReviewed &&
           note === "Day visitors yes, 4,500 kr (groups of 6+ 4,700 kr incl. sparkling/beer). Age 18+; 12+ 08:00–11:00 with an adult."));
       section.visit = {
