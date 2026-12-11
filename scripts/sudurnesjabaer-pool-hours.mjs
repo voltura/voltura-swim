@@ -43,8 +43,7 @@
 
 import { load } from "cheerio";
 import {
-  assertCapturedLines, buildWeek, checkEdition, EDITION_END,
-  EDITION_START, interval, normalized, pageLines,
+  assertCapturedLines, buildWeek, dateIn, interval, normalized, pageLines,
   regularHours, splitIntervals,
 } from "./iceland-pool-hours-shared.mjs";
 
@@ -68,7 +67,6 @@ const GARDUR_WINTER_LINE = "Vetraropnunartími er frá 1.sept - 31.maí: Garður
 const GARDUR_SUMMER_LINES = [
   "Sumaropnunartími er frá 1.júní – 22.ágúst Garður",
   "Mánudaga-föstudaga 06:00 - 21:00 Laugardaga og sunnudaga 10:00 - 16:00",
-  // 23–31 Aug variant (guard only — outside the edition window).
   "( 06:00 - 08:00 og 14:30 -21:00 23.ágúst - 31 ágúst )",
 ];
 
@@ -127,7 +125,7 @@ function parseSandgerdiWinterWeekday(line) {
 // Parse the asserted Jólin 2026 lines into per-pool decisions:
 //   date -> slots array, [] (closed), or "regular" (27–30 Dec).
 function parseJolin2026(lines) {
-  assertCapturedLines(lines, JOLIN_LINES);
+  assertCapturedLines(lines, ["Jólin 2026", ...JOLIN_LINES]);
   const both = (slots) => ({ gardur: slots, sandgerdi: slots });
   const decisions = {};
   let match = /^23\.des Þorláksmessa Opið (\d{1,2}:\d{2}) - (\d{1,2}:\d{2}) Garði\. Opið (\d{1,2}:\d{2}) - (\d{1,2}:\d{2}) í Sandgerði\.$/u
@@ -180,25 +178,39 @@ const WINTER = {
   },
 };
 
+function summerWeek(weekdays) {
+  return buildWeek([
+    { indexes: [0, 1, 2, 3, 4], slots: splitIntervals(weekdays) },
+    { indexes: [5, 6], slots: [interval("10:00–16:00")] },
+  ]);
+}
+
 export function parseSudurnesjabaerPool(html, source, slug) {
-  checkEdition(source);
   if (!isSudurnesjabaerPool(slug)) throw new Error("Unknown Suðurnesjabær pool: " + slug);
+  const today = dateIn(source);
+  if (today < "2026-09-01" || today > "2027-08-31") {
+    throw new Error("Suðurnesjabær timetable needs review for the next season");
+  }
   const config = WINTER[slug];
   const $ = load(html);
   const lines = pageLines($);
-  // Winter line (parsed + published) and summer lines (guard only —
-  // summer is outside the edition window).
-  assertCapturedLines(lines, [config.winterLine]);
-  assertCapturedLines(lines, config.summerLines);
+  assertCapturedLines(lines, [config.winterLine, ...config.summerLines]);
   const week = buildWeek(config.parse(config.winterLine));
-  const decisions = parseJolin2026(lines);
+  const isGardur = slug === "gardur";
+  const hours = [
+    regularHours("Vetraropnun", "swim", week, "2026-09-01", "2027-05-31", source),
+    regularHours("Sumaropnun", "swim", summerWeek(isGardur ? "06:00–21:00" : "06:30–21:00"),
+      "2027-06-01", isGardur ? "2027-08-22" : "2027-08-31", source),
+  ];
+  if (isGardur) {
+    hours.push(regularHours("Sumaropnun", "swim", summerWeek("06:00–08:00 og 14:30–21:00"),
+      "2027-08-23", "2027-08-31", source));
+  }
+  const decisions = today <= "2027-01-01" || lines.includes("Jólin 2026") ? parseJolin2026(lines) : {};
   const exceptions = Object.entries(decisions).map(([day, perPool]) => ({
     from: day, to: day, kind: "swim", intervals: perPool[slug],
   }));
-  return {
-    hours: [regularHours("Vetraropnun", "swim", week, EDITION_START, EDITION_END, source)],
-    exceptions,
-  };
+  return { hours, exceptions };
 }
 
 // Descriptors for refreshNordicVenues() (see nordic-source-resilience.mjs).
