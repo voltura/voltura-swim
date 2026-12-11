@@ -18535,16 +18535,227 @@
         {
           "id": "is-sundlaugin-a-fludum",
           "name": "Sundlaugin á Flúðum",
-          "website": "https://laug.is/laug/sundlaugin-a-fludum",
+          "website": "https://www.fludir.is/is/thjonusta/ithrottir-og-utivist/ithrottamannvirki/sundlaug",
           "environment": "outdoor",
           "address": "Flúðum, 846 Flúðum (dreifbýli)",
           "location": [
             64.1288661,
             -20.3245354
           ],
-          "hours": [],
+          "hours": [
+            {
+              "label": "Vetraropnun",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 960,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 960,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 960,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 540
+                  },
+                  {
+                    "start": 960,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 960,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 780,
+                    "end": 1080
+                  }
+                ],
+                [
+                  {
+                    "start": 780,
+                    "end": 1080
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-05-31",
+              "source": {
+                "url": "https://www.fludir.is/is/thjonusta/ithrottir-og-utivist/ithrottamannvirki/sundlaug",
+                "checkedAt": "2026-12-11T09:39:08.824Z"
+              },
+              "notes": []
+            },
+            {
+              "label": "Sumaropnun",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 600,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1080
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1080
+                  }
+                ]
+              ],
+              "validFrom": "2027-06-01",
+              "validTo": "2027-08-15",
+              "source": {
+                "url": "https://www.fludir.is/is/thjonusta/ithrottir-og-utivist/ithrottamannvirki/sundlaug",
+                "checkedAt": "2026-12-11T09:39:08.824Z"
+              },
+              "notes": []
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 720
+                }
+              ]
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 780,
+                  "end": 1080
+                }
+              ]
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 780,
+                  "end": 1080
+                }
+              ]
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 960,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 960,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 960,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 720
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": []
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -18601,8 +18812,8 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://laug.is/laug/sundlaugin-a-fludum",
-              "checkedAt": ""
+              "url": "https://www.fludir.is/is/thjonusta/ithrottir-og-utivist/ithrottamannvirki/sundlaug",
+              "checkedAt": "2026-12-11T09:39:08.824Z"
             },
             "facts": {
               "url": "https://www.fludir.is/is/thjonusta/ithrottir-og-utivist/ithrottamannvirki/sundlaug",
@@ -18610,23 +18821,37 @@
             },
             "visit": {
               "url": "https://www.fludir.is/is/thjonusta/ithrottir-og-utivist/ithrottamannvirki/sundlaug",
-              "checkedAt": "2026-12-10T22:30:00.000Z"
+              "checkedAt": "2026-12-11T09:39:08.824Z"
             },
             "poolMeasurements": {
               "url": "https://www.fludir.is/is/thjonusta/ithrottir-og-utivist/ithrottamannvirki/sundlaug",
               "checkedAt": "2026-12-10T22:30:00.000Z"
+            },
+            "specialHours": {
+              "url": "https://www.fludir.is/is/frettir/opnunartimi-sundlaugar-og-ithrottahuss-yfir-hatidarnar",
+              "checkedAt": "2026-12-11T09:39:08.824Z"
             }
           },
           "visit": {
             "notes": [
               "25 m outdoor pool, 2 hot tubs (1 massage), cold tub, natural steam bath, infrared cabin.",
               "Steam room on site.",
-              "Separate gym room (tækjasalur) on site. Free for resident children 6-16 (Hrunamannahreppur); under-10s, disabled and seniors free."
+              "Separate gym room (tækjasalur) on site. Free for resident children 6-16 (Hrunamannahreppur); under-10s, disabled and seniors free.",
+              "Stakt gjald í sund er 1.250 ISK fyrir fullorðna 18–66 ára samkvæmt gjaldskrá sveitarfélagsins.",
+              "Í lauginni eru tveir heitir pottar, kalt kar, náttúrulegt gufubað og innrauður klefi. Sveitarfélagið birtir ekki fasta tíma með lausum sundbrautum."
             ],
             "links": [
               {
                 "title": "Opnun og aðgangur",
                 "url": "https://laug.is/laug/sundlaugin-a-fludum"
+              },
+              {
+                "title": "Sveitarfélag – sundlaug, gjaldskrá og mynd",
+                "url": "https://www.fludir.is/is/thjonusta/ithrottir-og-utivist/ithrottamannvirki/sundlaug"
+              },
+              {
+                "title": "Opnunartími sundlaugar yfir hátíðarnar",
+                "url": "https://www.fludir.is/is/frettir/opnunartimi-sundlaugar-og-ithrottahuss-yfir-hatidarnar"
               }
             ]
           },
