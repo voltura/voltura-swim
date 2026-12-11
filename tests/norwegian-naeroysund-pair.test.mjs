@@ -166,9 +166,13 @@ test("opt-in exact public immutable plus all four native authorities, lossless s
     assert.equal(response.url,url,"canonical URL");
     return response;
   };
-  const release=process.env.NAEROYSUND_REPLAY_RELEASE??"20261211T121900142Z";
-  const base=await (await get("https://voltura.se/swim/data/no/releases/"+release+"/catalog.v1.json")).json();
-  assert.equal(base.facilities.length,216);
+  const root="https://voltura.se/swim/data/no/";
+  const release=process.env.NAEROYSUND_REPLAY_RELEASE??(await (await get(root+"current.v1.json")).json()).release;
+  assert.match(release,/^\d{8}T\d{9}Z$/u);
+  const immutable=await get(root+"releases/"+release+"/catalog.v1.json");
+  assert.match(immutable.headers.get("cache-control"),/immutable/u);
+  const base=await immutable.json();
+  for(const id of ids) assert.equal(base.facilities.filter(f=>f.id===id).length,1,id);
   const native={};
   for(const url of Object.values(src)) native[url]=await (await get(url)).text();
   const first=await replay(base,at,{},native);
