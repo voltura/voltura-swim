@@ -20,7 +20,8 @@ import { validateMarketCatalogue } from "./market-catalogue.mjs";
 import { godby, godbyExceptions, parseGodby } from "./godby-pool.mjs";
 import { mariebad, mariebadExceptions, parseMariebad } from "./mariebad.mjs";
 import { parseOsloPool } from "./oslo-pool.mjs";
-import { kaiHoursUrl, kaiPoolId, kaiStatusUrl, parseCopenhagenPool, parseKaiPool } from "./copenhagen-pool.mjs";
+import { kaiHoursUrl, kaiPoolId, kaiStatusUrl, kaiWellnessBookingVerified, oebroSpaId, oebroSpaUrl,
+  parseCopenhagenPool, parseKaiPool, parseOebroSpa } from "./copenhagen-pool.mjs";
 import { parseOdensePool } from "./odense-pool.mjs";
 import { frederiksbergHoursUrl, frederiksbergHolidayUrl, frederiksbergThrough, frederiksbergVenue,
   parseFrederiksbergBadene } from "./frederiksberg-badene-hours.mjs";
@@ -993,6 +994,8 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           Object.assign(pool, { hours, exceptions, notices, sources: { ...pool.sources, hours: source,
             hoursSupplement: { url: kaiStatusUrl, checkedAt } } });
         }
+        const wellness = facility.sections.find(pool => pool.id === kaiPoolId + "-wellness" && pool.reservationOnly);
+        if (wellness && kaiWellnessBookingVerified(regular)) wellness.sources.status = source;
       } else if (oulu) {
         const [html, directory] = await Promise.all([requiredPage(url), requiredPage(supplementaryUrl)]);
         const { hours, exceptions } = parseOuluPool(html, source, directory);
@@ -1263,6 +1266,14 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       } else if (copenhagen || odense) {
         const hours = (copenhagen ? parseCopenhagenPool : parseOdensePool)(await requiredPage(url), source);
         Object.assign(section, { hours, sources: { ...section.sources, hours: source } });
+        const spa = facility.sections.find(pool => pool.id === oebroSpaId && pool.website === oebroSpaUrl);
+        if (spa) {
+          const spaSource = { url: oebroSpaUrl, checkedAt };
+          onDanishTimetableSource(spa.id, oebroSpaUrl);
+          const parsed = await tryNordicSource(`${spa.name} · ${oebroSpaUrl}`, async () =>
+            parseOebroSpa(await fetchNordicSource(oebroSpaUrl, { fetchImpl }), spaSource), danishFailures, report);
+          if (parsed) Object.assign(spa, parsed, { sources: { ...spa.sources, hours: spaSource } });
+        }
       } else {
         const hours = parseOsloPool(await requiredPage(url), source);
         const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo" }).format(now);

@@ -55,6 +55,56 @@ export function parseCopenhagenPool(html, source) {
 export const kaiPoolId = "dk-kai-vandkulturhuset-papiroeen";
 export const kaiStatusUrl = "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai";
 export const kaiHoursUrl = "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da";
+export const oebroSpaId = "dk-oebro-hallen-kurbad";
+export const oebroSpaUrl = "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen/spa";
+
+export function parseOebroSpa(html, source) {
+  const $ = load(html);
+  const tables = $("main table");
+  const rows = tables.find("tr").toArray();
+  const copy = $("main").text().replace(/\s+/gu, " ");
+  const booking = $("main a[href]").filter((_, node) => $(node).text().trim() === "booking" &&
+    $(node).attr("href")?.startsWith("https://computicket.dk/"));
+  if ($('link[rel="canonical"]').attr("href") !== oebroSpaUrl ||
+      !copy.includes("Øbro-Hallens Kurbad") || !copy.includes("Book og betal for et aktuelt timeslot.") ||
+      booking.length !== 1 || tables.length !== 1 || rows.length !== 7 ||
+      localDate.format(new Date(source.checkedAt)) > "2027-01-31") {
+    throw new Error("Missing Øbro-Hallens Kurbad slot timetable or current edition");
+  }
+  const week = rows.map((row, day) => {
+    const cells = $(row).children("td, th");
+    if (cells.length !== 7 || cells.first().text().replace(/[\s-]+/gu, "") !== days[day]) {
+      throw new Error("Unexpected Øbro-Hallens Kurbad weekday");
+    }
+    return cells.slice(1).toArray().flatMap(cell => {
+      const time = $(cell).text().trim();
+      if (!time) return [];
+      const match = /^(\d{1,2}):([0-5]\d)\s*[-–]\s*(\d{1,2}):([0-5]\d)$/u.exec(time);
+      if (!match) throw new Error("Unexpected Øbro-Hallens Kurbad slot: " + time);
+      const [, sh, sm, eh, em] = match;
+      const start = asMinutes(sh, sm), end = asMinutes(eh, em);
+      if (end - start !== 120 || end > 1440) throw new Error("Invalid Øbro-Hallens Kurbad slot: " + time);
+      return [{ start, end, restricted: true, publicBookable: true }];
+    });
+  });
+  if (week.some(slots => !slots.length || slots.some((slot, index) => index > 0 && slots[index - 1].end > slot.start))) {
+    throw new Error("Incomplete or overlapping Øbro-Hallens Kurbad slots");
+  }
+  return {
+    reservationOnly: true,
+    booking: [{ title: "Booking", url: booking.attr("href") }],
+    hours: [{ kind: "swim", label: "Kurbad", facilityOnly: true,
+      validTo: "2027-01-31", week, source, notes: [] }],
+    // The usual slots provide no evidence for departures from the holiday schedule.
+    exceptions: [{ from: "2026-12-24", to: "2027-01-03", unconfirmed: true }],
+  };
+}
+
+export function kaiWellnessBookingVerified(html) {
+  const $ = load(html);
+  return $("main p a[href]").toArray().some(link => $(link).attr("href")?.startsWith("https://computicket.dk/") &&
+    $(link).text().includes("booke timeslot til KAI Wellness"));
+}
 
 export function parseKaiPool(hoursHtml, statusHtml, source, sections) {
   const $ = load(hoursHtml);

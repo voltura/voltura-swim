@@ -56,6 +56,31 @@ test("KAI refreshes both public swim sections and preserves booking-only wellnes
   assert.ok(!warmWithoutOnsen.hours.some(group => group.poolName === "Onsen-bad"));
 });
 
+test("Copenhagen refresh verifies the separate Øbro spa booking timetable", async () => {
+  const seed = await pilot("dk");
+  const venue = seed.facilities.find(item => item.id === "dk-oebro-hallen");
+  const [swim, spa] = venue.sections;
+  const now = new Date("2026-12-11T12:00:00Z");
+  const weekdayNames = ["Man-dag", "Tirs-dag", "Ons-dag", "Tors-dag", "Fre-dag", "Lør-dag", "Søn-dag"];
+  const spaUrl = spa.website;
+  const spaHtml = `<link rel="canonical" href="${spaUrl}"><main><h1>Øbro-Hallens Kurbad</h1>
+    <p>Book og betal for et aktuelt timeslot.</p><a href="https://computicket.dk/kbhswc/booking">booking</a>
+    <table>${weekdayNames.map(day => `<tr><th>${day}</th><td>12:00-14:00</td>
+      <td>14:20-16:20</td><td></td><td></td><td></td><td></td></tr>`).join("")}</table></main>`;
+  const download = async url => {
+    assert.equal(url, swim.website);
+    return "<main><table><tr><th>Dag</th><th>Åbningstider</th></tr><tr><td>Mandag - Søndag</td><td>06:00-20:30</td></tr></table></main>";
+  };
+  const snapshot = { ...seed, cardThumbnails: undefined, facilities: [venue] };
+  const { facilities: [refreshed] } = await refreshNordicCatalogue(snapshot, { now, download, report: assert.fail,
+    fetchImpl: async url => { assert.equal(url, spaUrl); return new Response(spaHtml); } });
+  const [publicSwim, kurbad] = refreshed.sections;
+  assert.equal(availability(refreshed, now, true, [publicSwim]).kind, "open");
+  assert.equal(availability(refreshed, now, true, [kurbad]).kind, "booking");
+  assert.equal(kurbad.sources.hours.url, spaUrl);
+  assert.equal(hoursFor(kurbad, kurbad.hours[0], "2026-12-25"), null);
+});
+
 test("Nordic refresh publishes newer reviewed hours without replacing a newer live timetable", async () => {
   const reviewedSeed = await pilot("dk");
   reviewedSeed.facilities = reviewedSeed.facilities.filter(facility =>

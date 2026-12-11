@@ -46,7 +46,7 @@ for (const market of codes) {
       });
       const counts = { refreshed: 0, sourceWithoutFreshSectionEvidence: 0, noRefreshSource: 0 };
       const sections = refreshed.facilities.flatMap(facility => facility.sections.map(section => {
-        const attemptedSource = sources.get(facility.id);
+        const attemptedSource = sources.get(section.id) ?? sources.get(facility.id);
         const result = section.sources.hours.checkedAt === checkedAt ||
           section.sources.status?.checkedAt === checkedAt ? "refreshed"
           : attemptedSource ? "sourceWithoutFreshSectionEvidence" : "noRefreshSource";

@@ -1,4 +1,4 @@
-import type { Language } from "./i18n";
+import { translate, type Language } from "./i18n.ts";
 
 type ListingCopy = {
   closure: string;
@@ -152,6 +152,8 @@ const seasonalClosure: Record<Language, string> = {
 
 export function danishListingCopy(text: string, locale: Language) {
   const entry = copy[locale];
+  if (text === "Kurbad") return translate(locale, "spa");
+  if (text === "Booking") return translate(locale, "booking");
   if (text === copy.da.closure) return entry.closure;
   if (text === seasonalClosure.da) return seasonalClosure[locale];
   const closed = /^(Hjortespringbadet|Onsen-badet) er midlertidigt lukket\.$/u.exec(text)?.[1];

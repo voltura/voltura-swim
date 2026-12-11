@@ -27434,7 +27434,7 @@
               "notes": [],
               "source": {
                 "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
-                "checkedAt": "2026-12-11T17:26:38.720Z"
+                "checkedAt": "2026-12-11T17:41:42.076Z"
               },
               "poolKind": "lap",
               "poolName": "Motionsbassin",
@@ -27490,7 +27490,7 @@
               "notes": [],
               "source": {
                 "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
-                "checkedAt": "2026-12-11T17:26:38.720Z"
+                "checkedAt": "2026-12-11T17:41:42.076Z"
               },
               "poolKind": "teaching",
               "poolName": "Læringsbassin",
@@ -27612,7 +27612,7 @@
           "sources": {
             "hours": {
               "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
-              "checkedAt": "2026-12-11T17:26:38.720Z"
+              "checkedAt": "2026-12-11T17:41:42.076Z"
             },
             "facts": {
               "url": "https://kai.kk.dk/vand/bassiner-i-stueetagen",
@@ -27624,7 +27624,7 @@
             },
             "hoursSupplement": {
               "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai",
-              "checkedAt": "2026-12-11T17:26:38.720Z"
+              "checkedAt": "2026-12-11T17:41:42.076Z"
             }
           },
           "visit": {
@@ -27742,7 +27742,7 @@
               "notes": [],
               "source": {
                 "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
-                "checkedAt": "2026-12-11T17:26:38.720Z"
+                "checkedAt": "2026-12-11T17:41:42.076Z"
               },
               "poolName": "Dalbassin"
             },
@@ -27796,7 +27796,7 @@
               "notes": [],
               "source": {
                 "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
-                "checkedAt": "2026-12-11T17:26:38.720Z"
+                "checkedAt": "2026-12-11T17:41:42.076Z"
               },
               "poolKind": "leisure",
               "poolName": "Kaskadebassin"
@@ -27926,7 +27926,7 @@
           "sources": {
             "hours": {
               "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
-              "checkedAt": "2026-12-11T17:26:38.720Z"
+              "checkedAt": "2026-12-11T17:41:42.076Z"
             },
             "facts": {
               "url": "https://kai.kk.dk/vand/opvarmede-udendoersbassiner",
@@ -27938,7 +27938,7 @@
             },
             "hoursSupplement": {
               "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai",
-              "checkedAt": "2026-12-11T17:26:38.720Z"
+              "checkedAt": "2026-12-11T17:41:42.076Z"
             }
           },
           "visit": {
@@ -28062,8 +28062,8 @@
               "checkedAt": "2026-12-07T15:38:53.639Z"
             },
             "status": {
-              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai-vandkulturhuset-papiroeen",
-              "checkedAt": "2026-12-07T23:05:32.493Z"
+              "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
+              "checkedAt": "2026-12-11T17:41:42.076Z"
             }
           },
           "visit": {
@@ -34645,7 +34645,7 @@
               "notes": [],
               "source": {
                 "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen",
-                "checkedAt": "2026-12-07T18:50:07.976Z"
+                "checkedAt": "2026-12-11T17:41:42.076Z"
               }
             }
           ],
@@ -34735,7 +34735,7 @@
           "sources": {
             "hours": {
               "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen",
-              "checkedAt": "2026-12-07T18:50:07.976Z"
+              "checkedAt": "2026-12-11T17:41:42.076Z"
             },
             "facts": {
               "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen",
@@ -34786,9 +34786,229 @@
             12.5765347
           ],
           "website": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen/spa",
-          "hours": [],
+          "hours": [
+            {
+              "kind": "swim",
+              "label": "Kurbad",
+              "facilityOnly": true,
+              "validTo": "2027-01-31",
+              "week": [
+                [
+                  {
+                    "start": 720,
+                    "end": 840,
+                    "restricted": true,
+                    "publicBookable": true
+                  },
+                  {
+                    "start": 860,
+                    "end": 980,
+                    "restricted": true,
+                    "publicBookable": true
+                  },
+                  {
+                    "start": 1000,
+                    "end": 1120,
+                    "restricted": true,
+                    "publicBookable": true
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1260,
+                    "restricted": true,
+                    "publicBookable": true
+                  }
+                ],
+                [
+                  {
+                    "start": 430,
+                    "end": 550,
+                    "restricted": true,
+                    "publicBookable": true
+                  },
+                  {
+                    "start": 585,
+                    "end": 705,
+                    "restricted": true,
+                    "publicBookable": true
+                  },
+                  {
+                    "start": 720,
+                    "end": 840,
+                    "restricted": true,
+                    "publicBookable": true
+                  },
+                  {
+                    "start": 860,
+                    "end": 980,
+                    "restricted": true,
+                    "publicBookable": true
+                  },
+                  {
+                    "start": 1000,
+                    "end": 1120,
+                    "restricted": true,
+                    "publicBookable": true
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1260,
+                    "restricted": true,
+                    "publicBookable": true
+                  }
+                ],
+                [
+                  {
+                    "start": 585,
+                    "end": 705,
+                    "restricted": true,
+                    "publicBookable": true
+                  },
+                  {
+                    "start": 720,
+                    "end": 840,
+                    "restricted": true,
+                    "publicBookable": true
+                  },
+                  {
+                    "start": 860,
+                    "end": 980,
+                    "restricted": true,
+                    "publicBookable": true
+                  },
+                  {
+                    "start": 1000,
+                    "end": 1120,
+                    "restricted": true,
+                    "publicBookable": true
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1260,
+                    "restricted": true,
+                    "publicBookable": true
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 840,
+                    "restricted": true,
+                    "publicBookable": true
+                  },
+                  {
+                    "start": 860,
+                    "end": 980,
+                    "restricted": true,
+                    "publicBookable": true
+                  },
+                  {
+                    "start": 1000,
+                    "end": 1120,
+                    "restricted": true,
+                    "publicBookable": true
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1260,
+                    "restricted": true,
+                    "publicBookable": true
+                  }
+                ],
+                [
+                  {
+                    "start": 430,
+                    "end": 550,
+                    "restricted": true,
+                    "publicBookable": true
+                  },
+                  {
+                    "start": 585,
+                    "end": 705,
+                    "restricted": true,
+                    "publicBookable": true
+                  },
+                  {
+                    "start": 720,
+                    "end": 840,
+                    "restricted": true,
+                    "publicBookable": true
+                  },
+                  {
+                    "start": 860,
+                    "end": 980,
+                    "restricted": true,
+                    "publicBookable": true
+                  },
+                  {
+                    "start": 1000,
+                    "end": 1120,
+                    "restricted": true,
+                    "publicBookable": true
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1260,
+                    "restricted": true,
+                    "publicBookable": true
+                  }
+                ],
+                [
+                  {
+                    "start": 550,
+                    "end": 670,
+                    "restricted": true,
+                    "publicBookable": true
+                  },
+                  {
+                    "start": 690,
+                    "end": 810,
+                    "restricted": true,
+                    "publicBookable": true
+                  },
+                  {
+                    "start": 825,
+                    "end": 945,
+                    "restricted": true,
+                    "publicBookable": true
+                  }
+                ],
+                [
+                  {
+                    "start": 550,
+                    "end": 670,
+                    "restricted": true,
+                    "publicBookable": true
+                  },
+                  {
+                    "start": 690,
+                    "end": 810,
+                    "restricted": true,
+                    "publicBookable": true
+                  },
+                  {
+                    "start": 825,
+                    "end": 945,
+                    "restricted": true,
+                    "publicBookable": true
+                  }
+                ]
+              ],
+              "source": {
+                "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen/spa",
+                "checkedAt": "2026-12-11T17:41:42.076Z"
+              },
+              "notes": []
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-24",
+              "to": "2027-01-03",
+              "unconfirmed": true
+            }
+          ],
           "notices": [],
           "pools": [],
           "amenities": {
@@ -34817,11 +35037,16 @@
             }
           },
           "schedules": [],
-          "booking": [],
+          "booking": [
+            {
+              "title": "Booking",
+              "url": "https://computicket.dk/kbhswc/booking"
+            }
+          ],
           "sources": {
             "hours": {
               "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen/spa",
-              "checkedAt": ""
+              "checkedAt": "2026-12-11T17:41:42.076Z"
             },
             "facts": {
               "url": "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/oebro-hallen/spa",
@@ -34849,7 +35074,8 @@
               "caption": "Spabassinet i Øbro-Hallens Kurbad",
               "cover": true
             }
-          ]
+          ],
+          "reservationOnly": true
         }
       ]
     },
