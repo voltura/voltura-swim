@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { thyregodHolidayOverlay } from "./thyregod-holiday-poster.mjs";
 
 export const thyregodId = "dk-center-thyregod";
 export const thyregodUrl = "https://centerthyregod.dk/svommehal-badeland";
@@ -10,13 +11,13 @@ const rows = [
 ];
 const from = "2026-12-10";
 const to = "2027-01-10";
-export function parseThyregodHours(html, source) {
+export function parseThyregodHours(html, source, id, posters) {
   const localDay = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen" }).format(new Date(source.checkedAt));
   const $ = load(html);
   const marker = $("h2,h3").filter((_, node) =>
     normalize($(node).text()) === "Åbningstider og priserOBS. vi ændre åbningstider i skolernes ferie.");
   const found = $("ul").filter((_, node) => $(node).children("li.el-item").find(".el-title").first().text().trim() === "Mandag");
-  if (marker.length !== 1 || found.length !== 1 || localDay < from || localDay > to) {
+  if (id !== thyregodId || source.url !== thyregodUrl || marker.length !== 1 || found.length !== 1 || localDay < from || localDay > to) {
     throw Error("Thyregod timetable or school holiday rule needs review");
   }
   found.find("br").replaceWith(" ");
@@ -31,6 +32,11 @@ export function parseThyregodHours(html, source) {
     const day = new Date(time).toISOString().slice(0,10);
     exceptions.push({ from: day, to: day, kind: "swim", unconfirmed: true });
   }
-  return { hours: [{ label: "Offentlig svømning", kind: "swim", week, validFrom: from, validTo: to, source,
-    notes: ["Den særskilte voksentid onsdag 15.00–16.00 er ikke medregnet i tiderne for alle."] }], exceptions };
+  const holiday = thyregodHolidayOverlay(exceptions, source, posters);
+  return {
+    hours: [{ label: "Offentlig svømning", kind: "swim", week, validFrom: from, validTo: to, source,
+      notes: ["Den særskilte voksentid onsdag 15.00–16.00 er ikke medregnet i tiderne for alle.", ...holiday.notes] }],
+    exceptions: holiday.exceptions,
+    hoursSupplement: holiday.hoursSupplement,
+  };
 }
