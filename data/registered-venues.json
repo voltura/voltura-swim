@@ -858,6 +858,58 @@
   },
   {
     "id": "karlsrobadet",
+    "visitPages": [
+      {
+        "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/vi-bygger-om-sa-paverkas-ditt-besok/",
+        "title": "Kommunens information om ombyggnaden",
+        "validTo": "2027-01-17",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Det könsneutrala omklädningsrummet och tillhörande lyft kan inte användas\\.$",
+            "text": "Kommunens bygginformation anger att det könsneutrala omklädningsrummet och dess lyft inte kan användas under arbetet. Fråga receptionen om andra alternativ."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^En mindre, tillfällig bastu finns att använda\\.$",
+            "text": "Under ombyggnaden finns en mindre, gemensam provisorisk bastu."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Tillgången till varmvattenbassängen är begränsad\\.$",
+            "text": "Under ombyggnaden är tillgången till varmvattenbassängen begränsad. Kontrollera aktuella tider och bokning hos receptionen."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Målet är att de nya omklädningsrummen och den utökade relaxavdelningen ska kunna invigas efter totalrenoveringen i mitten av april 2027",
+            "text": "Kommunen siktar på invigning av omklädningsrum och relaxavdelning i mitten av april 2027. Datumet kan ändras."
+          }
+        ]
+      },
+      {
+        "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/aventyrsbadet/",
+        "title": "Kommunens status för Vildforsen",
+        "validTo": "2027-01-17",
+        "rules": [
+          {
+            "selector": "main .c-notice__message",
+            "pattern": "^Vildforsen är avstängt tills vidare på grund av tekniska problem\\.$",
+            "text": "Enligt kommunens statusmeddelande är Vildforsen avstängd tills vidare. Kontrollera aktuell status hos badet."
+          }
+        ]
+      },
+      {
+        "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/oppettider/",
+        "title": "Karlsrobadets öppettider och aktiviteter",
+        "rules": [
+          {
+            "selector": "main .c-card__paint-container:has(> .c-card__header h2:contains('Ordinarie öppettider Karlsrobadet')) details.c-accordion__item:has(> summary:contains('Simhallen & Undervisningsbassängen')) p",
+            "pattern": "^Tisdagar kl\\.? 19[.:]30\\s*[-–]\\s*21(?:[.:]00)? har vi candle night i vår 25-metersbassäng och har åldersgräns på 19 år\\.$",
+            "text": "Ordinarie tisdagar 19:30–21:00: Candle night i 25-metersbassängen, 19-årsgräns. Kontrollera lovets särskilda schema."
+          }
+        ]
+      }
+    ],
     "contactUrl": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/kompiskortet/",
     "contactSelector": ".c-accordion__item__content:has(p:contains('Receptionen på Karlsrobadet'))",
     "amenitiesPage": { "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/sakerhet-och-trivselregler/", "keys": ["accessible"] },
@@ -11505,6 +11557,26 @@
     "operator": "Malmö stad",
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
     "id": "oxievangsbadet",
+    "visitPages": [
+      {
+        "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Besok-Oxievangsbadet/Badets-olika-delar.html",
+        "title": "Badets olika delar",
+        "selector": "main h1",
+        "requiredText": "^Badets olika delar$",
+        "rules": [
+          {
+            "heading": "Undervisningsbassängen",
+            "pattern": "^Undervisningsbassäng: 54 kvm, djup: 60[–-]90 cm, lufttemperatur: 34 grader, vattentemperatur: 32 grader\\.$",
+            "text": "Undervisningsbassängen är 54 m², 60–90 cm djup och håller 32 °C enligt Malmö stad."
+          },
+          {
+            "heading": "Plaskbassängen",
+            "pattern": "^Plaskbassängen: 6\\s*[x×]\\s*2,5 m, djup: 45 cm, lufttemperatur: 34 grader, vattentemperatur: 32 grader\\.$",
+            "text": "Plaskbassängen för de minsta är 6 × 2,5 m, 45 cm djup och håller 32 °C enligt Malmö stad."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Traning--motionssim/Vattentraning.html",
       "keys": ["classes"],
@@ -11610,7 +11682,18 @@
         "pattern": "^Har du registrerat dig före införandet av vårt nya bokningssystem under hösten 2026 behöver du registrera dig på nytt\\.$",
         "text": "Registrera dig på nytt om ditt medlemskap registrerades före bytet av bokningssystem hösten 2026."
       }]
-    }],
+    }, {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Utomhusbassanger/Rosengardsbadet/Rosengardsbadet-inomhus.html",
+      "title": "Rosengårdsbadet inomhus",
+      "selector": "main p",
+      "requiredText": "^Rosengårdsbadets inomhusdel består av en 25-metersbassäng med 6 banor\\.",
+      "rules": [
+        {
+          "pattern": "^Rosengårds inomhusbad är öppet för föreningsverksamhet och simskola\\.",
+          "text": "Inomhusbassängen på 25 m används för föreningsverksamhet och simskola. Det allmänna badet är utomhus."
+        }
+      ]
+    } ],
     "reviewedLapPoolLaneCounts": {
       "50 m": {
         "lanes": 10,
@@ -14959,6 +15042,33 @@
     "operator": "Malmö stad",
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
     "id": "simhallsbadet-malmo",
+    "visitPages": [
+      {
+        "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Simhallsbadet/Bassanger.html",
+        "title": "Bassänger och mått",
+        "selector": "main p",
+        "requiredText": "^På Simhallsbadet finns det en 50-metersbassäng, en undervisningsbassäng och en hoppbassäng\\.$",
+        "rules": [
+          {
+            "heading": "Undervisningsbassäng",
+            "lineCount": 3,
+            "pattern": "^Storlek: 12,45 x 10 meter\\. Djup: 0,9 meter\\. Vattentemperatur: 29[–-]30 grader\\.$",
+            "text": "Undervisningsbassängen är 12,45 × 10 m, 90 cm djup och håller 29–30 °C enligt Malmö stad. Allmänhetens tillgång till undervisningsbassängen är inte bekräftad."
+          },
+          {
+            "heading": "Hoppbassäng",
+            "lineCount": 3,
+            "pattern": "^Storlek: 11,8 x 13,5 meter\\. Djup: 4,3 meter\\. Vattentemperatur: 26,5[–-]27,5 grader\\.$",
+            "text": "Hoppbassängen är 11,8 × 13,5 m och 4,3 m djup."
+          },
+          {
+            "heading": "Hoppbassäng",
+            "pattern": "^Observera att hoppbassängen är stängd tills vidare på grund av renovering\\.$",
+            "text": "Malmö stad anger att hoppbassängen är stängd tills vidare för renovering."
+          }
+        ]
+      }
+    ],
     "reviewedLapPoolLaneCounts": {
       "Motionsbassäng": {
         "lanes": 8,
@@ -15865,6 +15975,19 @@
   },
   {
     "id": "vanningen",
+    "visitPages": [
+      {
+        "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen/bassanger-bubbelpool-och-bastu",
+        "title": "Vellinge kommun: Minivattenlandet",
+        "selector": "main p",
+        "rules": [
+          {
+            "pattern": "^Minivattenlandet är stängt tills\\s*vidare\\.$",
+            "text": "Minivattenlandet är stängt tills vidare. Se de separata tiderna för 25-metersbassängen och undervisningsbassängen."
+          }
+        ]
+      }
+    ],
     "poolTemperatures": {
       "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen/bassanger-bubbelpool-och-bastu",
       "prefixes": {
@@ -16667,6 +16790,19 @@
   },
   {
     "id": "hammenhogsbadet",
+    "visitPages": [
+      {
+        "url": "https://www.simrishamn.se/nyheter/nyhetsarkiv/2026-07-01-hammenhogsbadet-haller-stangt-sommaren-2026",
+        "title": "Kommunens besked om stängningen sommaren 2026",
+        "rules": [
+          {
+            "selector": "main h1",
+            "pattern": "^Hammenhögsbadet håller stängt sommaren 2026$",
+            "text": "Hammenhögsbadet öppnade inte under sommaren 2026 på grund av bassängskador och vattenbrist. Det beskedet gäller bara sommaren 2026."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad#svid12_3712e684197a1f99fdd14859",
       "selector": "#svid12_3712e684197a1f99fdd14859 li:contains('Kiosk med lättare försäljning')",
@@ -16685,7 +16821,7 @@
     "district": "Hammenhög",
     "location": [55.500569, 14.157481],
     "requiredText": "Hammenhögsbadet",
-    "closedPattern": "som för närvarande har stängt för säsongen",
+    "outdoorSummerOnly": "som för närvarande har stängt för säsongen",
     "pools": [
       {
         "name": "25-metersbassäng",
@@ -17165,6 +17301,19 @@
   },
   {
     "id": "frenningebadet",
+    "visitPages": [
+      {
+        "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/friluftsbad/renovering-av-friluftsbad-.html",
+        "title": "Kommunens plan för renoveringen",
+        "rules": [
+          {
+            "heading": "Friluftsbaden i Frenninge och Lövestad",
+            "pattern": "(?:^|\\s)Tidsplanen är att båda baden ska renoveras och vara klara att öppna inför säsongen 2028\\.$",
+            "text": "Kommunens mål är att badet ska vara renoverat inför säsongen 2028. Kontrollera aktuella säsongsbesked hos kommunen."
+          }
+        ]
+      }
+    ],
     "name": "Frenningebadet",
     "municipalityCode": "1265",
     "operator": "Sjöbo kommun",
@@ -17212,6 +17361,19 @@
   },
   {
     "id": "ostra-farsbadet",
+    "visitPages": [
+      {
+        "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/friluftsbad/renovering-av-friluftsbad-.html",
+        "title": "Kommunens plan för renoveringen",
+        "rules": [
+          {
+            "heading": "Friluftsbaden i Frenninge och Lövestad",
+            "pattern": "(?:^|\\s)Tidsplanen är att båda baden ska renoveras och vara klara att öppna inför säsongen 2028\\.$",
+            "text": "Kommunens mål är att badet ska vara renoverat inför säsongen 2028. Kontrollera aktuella säsongsbesked hos kommunen."
+          }
+        ]
+      }
+    ],
     "name": "Östra Färsbadet",
     "municipalityCode": "1265",
     "operator": "Sjöbo kommun",
@@ -19563,6 +19725,32 @@
   },
   {
     "id": "hoganas-sportcenter",
+    "visitPages": [
+      {
+        "url": "https://www.hoganas.se/besok--upplev/hoganas-sportcenter/vanliga-fragor-och-allman-information.html",
+        "title": "Höganäs kommun: bassänger",
+        "selector": "main ul:has(> li:contains('hopptornsbassängen')):has(> li:contains('gamlabassängen')):has(> li:contains('Barnbassängen')):has(> li:contains('Multibassängen')) > li",
+        "rules": [
+          {
+            "pattern": "^Barnbassängen, 12,5 meter lång",
+            "text": "Kommunens bassängöversikt beskriver bland annat Hopptornsbassängen, Gamlabassängen, Barnbassängen och Multibassängen. Se det tillfälliga schemat för vilka som är i drift."
+          }
+        ]
+      },
+      {
+        "url": "https://www.hoganas.se/besok--upplev/hoganas-sportcenter/renovering-av-simhallen.html",
+        "title": "Renovering av simhallen",
+        "selector": "main p, main li",
+        "validTo": "2027-06-30",
+        "requiredText": "^Under byggtiden är delar av anläggningen avstängda, men övriga delar av sportcentret håller öppet\\.$",
+        "rules": [
+          {
+            "pattern": "^Juni 2027 \\(planerat\\): Simhall och omklädningsrum öppnar igen\\.$",
+            "text": "Kommunen planerar att öppna den renoverade delen av simhallen i juni 2027. Datumet är inte bekräftat."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.hoganas.se/besok--upplev/hoganas-sportcenter/renovering-av-simhallen.html",

@@ -12854,13 +12854,9 @@ function sjoboOutdoorDates(line, today, year) {
   return match && [dateOf(match[1] + " " + (match[2] ?? match[4]), today, year), dateOf(match[3] + " " + match[4], today, year), match[0]];
 }
 
-function parseSjoboOutdoor($, venue, source, today, renovation) {
-  if (renovation) {
-    const section = heading(renovation, "^Friluftsbaden i Frenninge och Lövestad$");
-    const text = normal(section.nextUntil("h2", "p").text());
-    const reopening = text.match(/ska renoveras och vara klara att öppna inför säsongen (20\d{2})/iu)?.[1];
-    if (reopening) return { closure: { text: "Stängt för renovering. Planerad öppning säsongen " + reopening + ".", url: venue.factsUrl } };
-  }
+function parseSjoboOutdoor($, _venue, source, today) {
+  // A municipal reopening target is visitor context, not a closure
+  // schedule. The dedicated pool page alone determines seasonal dates.
   const title = heading($, "^Öppettider");
   const year = Number(normal(title.text()).match(/20\d{2}/u)?.[0] ?? sjoboPublicationYear($));
   const rows = lines($, title.nextUntil("h2", "p,ul"));
@@ -18258,6 +18254,29 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           if (sources.amenities?.url === url) delete sources.amenities;
         }
         fallback = { ...fallback, sections: [{ ...section, amenities, sources }] };
+      }
+      // Remove only the two obsolete, unbounded closure fingerprints. A
+      // source failure must still preserve verified dated closures.
+      const legacy = fallback?.sections[0]?.closure;
+      if (legacy && !legacy.from && !legacy.to && (
+        (["frenningebadet", "ostra-farsbadet"].includes(venue.id) && legacy.url === venue.factsUrl &&
+          /^Stängt för renovering\. Planerad öppning säsongen 20\d{2}\.$/u.test(legacy.text)) ||
+        (venue.id === "hammenhogsbadet" && legacy.url === venue.hoursUrl && legacy.text === "Stängt för säsongen")
+      )) {
+        const { closure: _closure, ...section } = fallback.sections[0];
+        fallback = { ...fallback, sections: [section] };
+      }
+      if (fallback && venue.id === "karlsrobadet") {
+        const section = fallback.sections[0];
+        const expired = venue.visitPages?.filter(page => page.validTo && page.validTo < today) ?? [];
+        if (section.visit && expired.length) {
+          const notes = new Set(expired.flatMap(page => page.rules.map(rule => rule.text)));
+          const links = new Set(expired.map(page => page.title));
+          fallback = { ...fallback, sections: [{ ...section, visit: {
+            notes: section.visit.notes.filter(note => !notes.has(note)),
+            links: section.visit.links.filter(link => !links.has(link.title)),
+          } }] };
+        }
       }
       const previousSection = fallback?.sections[0];
       const previousContactSource = previousSection?.contact?.source;
