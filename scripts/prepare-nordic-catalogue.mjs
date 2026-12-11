@@ -130,6 +130,22 @@ function applyReviewedSections(candidate, seed, checkedAt) {
       section.sources = { ...section.sources, visit: reviewed.sources.visit };
       changed = true;
     }
+    // The operator's advance-booking requirement applies only to Grandi Spa, not all Center Hotels.
+    // Carry it into the active catalogue without replacing timetables, notices or newer booking evidence.
+    const grandiPolicy = "https://www.centerhotels.com/is/hotel-grandi-reykjavik/grandi-spa";
+    const grandiBooking = "https://www.sinna.is/en/grandispa";
+    if (candidate.market === "is" && facility.id === "is-grandi-spa" && section.id === facility.id
+      && facility.operator === "Center Hotels"
+      && reviewed?.reservationOnly === true && reviewed.sources?.booking?.url === grandiPolicy
+      && validReview(reviewed.sources.booking, section.sources?.booking)) {
+      const link = reviewed.booking?.find(item => item.url === grandiBooking);
+      if (link) {
+        section.reservationOnly = true;
+        section.booking = [link, ...(section.booking ?? []).filter(item => item.url !== link.url)];
+        section.sources = { ...section.sources, booking: reviewed.sources.booking };
+        changed = true;
+      }
+    }
     if (applyPorvooLegacyPoolCorrection(candidate.market, facility, section, reviewed, checkedAt)) changed = true;
     for (const [key, amenity] of Object.entries(reviewed?.amenities ?? {})) {
       if (!validReview(amenity.source, section.amenities?.[key]?.source)) continue;
