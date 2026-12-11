@@ -105,6 +105,7 @@ export function statusText(status: DirectoryResult["status"], ctx: ViewContext,
     return timetables.map(({ scope, needsScope, windows, access, checkedAt, stale }) => {
       const hours = windows.map(window => `${time(window.start)}–${time(window.end)}`).join(", ");
       const label = scope && (!card || needsScope) ? `${scope} ${hours}` : hours;
+      if (card && localClock(new Date(checkedAt)).date === localClock(now).date) return label;
       const note = card || stale ? checkedDate(checkedAt, ctx)
         : t(access === "booking" ? "bookingRequired" : "timetableEntryUnknown");
       return `${label} · ${note}`;
