@@ -421,7 +421,8 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           const exceptions = norwegian.ordinaryOnly ? [...existing, ...defaults.filter(fallback =>
             fallback.from === fallback.to && fallback.unconfirmed && !existing.some(item => coverage(item, fallback)))] : defaults;
           Object.assign(section, { hours: parsed.hours, exceptions,
-            sources: { ...section.sources, hours: source } });
+            sources: { ...section.sources, hours: source,
+              ...(parsed.hoursSupplement && { hoursSupplement: parsed.hoursSupplement }) } });
           const correction = parsed.visitNoteReplacement;
           if (correction && section.visit?.notes?.includes(correction.before)) {
             section.visit.notes = [...new Set(section.visit.notes.map(note => note === correction.before ? correction.after : note))];
