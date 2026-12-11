@@ -16,7 +16,8 @@ const html = `<p>Vetraropnunartími:</p>
 
 test("Búðardalur verifies pool admission independently of closing and leaves undated holidays unknown", () => {
   const { hours, exceptions } = venue.parse(html, source);
-  assert.deepEqual(hours.map(group => group.week[5][0].end), [960, 930, 1080, 1050]);
+  assert.deepEqual(hours.filter(group => group.kind === "swim").map(group => group.week[5][0].end), [960, 1080]);
+  assert.ok(hours.filter(group => group.kind === "entry").every(group => group.week.every(day => day === null)));
   assert.equal(hours[2].validFrom, "2027-06-01");
   assert.ok(hours.filter(group => group.kind === "swim").every(group => group.facilityOnly));
   assert.ok(exceptions.length && exceptions.every(day => day.unconfirmed && !day.intervals));
