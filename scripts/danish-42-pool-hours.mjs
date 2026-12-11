@@ -601,6 +601,8 @@ const evidenceHash = val => createHash("sha256").update(JSON.stringify(val)).dig
 export function danish42Edition(html, address) {
   const $ = load(String(html ?? ""));
   const head = $("head").first();
+  const redirectsPage = $("meta[http-equiv]").toArray().some(node =>
+    ($(node).attr("http-equiv") ?? "").trim().toLowerCase() === "refresh");
   const identity = [
     normalizeEvidenceText(head.find("title").text()),
     ...head.find('link[rel="canonical" i],base[href],meta[property="og:url" i]').toArray()
@@ -652,11 +654,11 @@ export function danish42Edition(html, address) {
       return url.href;
     } catch { return value; }
   });
-  return { digest: evidenceHash([identity, styles, normalizeEvidenceText(body.text()), tags, links]), links };
+  return { digest: evidenceHash([identity, styles, normalizeEvidenceText(body.text()), tags, links]), links, redirectsPage };
 }
 function verifyEdition(entry, html, address, index) {
   const edition = danish42Edition(html, address);
-  if (edition.digest !== editionEvidence[entry.id]?.[index]) {
+  if (edition.redirectsPage || edition.digest !== editionEvidence[entry.id]?.[index]) {
     throw new Error(`${entry.id}: reviewed source edition or visible notice changed; re-review`);
   }
   return edition;
@@ -700,7 +702,7 @@ function projectEdition(entry, source) {
   };
   const addHoliday = (from, to) => {
     omitOrdinary(from, to, () => true);
-    groups.push({ kind: "swim", label: holidayProgramme, week: nullWeek(), facilityOnly: true, source, validFrom: from, validTo: to });
+    groups.push({ kind: "swim", label: holidayProgramme, week: nullWeek(), notes: [], facilityOnly: true, source, validFrom: from, validTo: to });
   };
   const shorten = (row, minutes) => ({ ...row, intervals: row.intervals.map(value => ({ ...value, end: value.end - minutes })) });
 
@@ -711,19 +713,12 @@ function projectEdition(entry, source) {
       break;
     case "dk-ikast-svoemmecenter":
       replace(publicProgramme);
-      // The publisher's 21–23 Dec rows and 2–3 Jan rows share hours;
-      // 29–30 Dec hours are written separately. Saunagus is not a swim slot.
-      schedule.push(
-        ...[22, 23].map(day => ({ ...schedule.find(row => row.from === "2026-12-21"), from: "2026-12-" + day, to: "2026-12-" + day })),
-        dated("2026-12-29", "2026-12-30", 600, 1140), dated("2027-01-03", "2027-01-03", 600, 1020));
       omitOrdinary("2026-12-21", "2027-01-04", group => group.label !== publicProgramme);
       break;
     case "dk-braedstrup-svoemmehal":
       replace(publicProgramme);
       // Municipal/operator chart says the holiday programme covers all
       // three basins. It supersedes the usual restricted warm-pool/quiet slots.
-      schedule.push(dated("2026-12-20", "2026-12-22", 630, 855),
-        dated("2026-12-28", "2026-12-30", 630, 855), dated("2027-01-03", "2027-01-04", 630, 855));
       omitOrdinary("2026-12-18", "2027-01-04", group => group.label !== publicProgramme);
       break;
     case "dk-arrild-svoemmehal":
@@ -742,12 +737,9 @@ function projectEdition(entry, source) {
       replace(publicProgramme, row => shorten(row, 30));
       groups[0] = { ...groups[0], week: groups[0].week.map(day => day?.map(value => ({...value,end:value.end - 30})) ?? null) };
       break;
-    case "dk-grindsted-svoemmehal": {
+    case "dk-grindsted-svoemmehal":
       replace(publicProgramme);
-      const row = schedule.find(item => item.from === "2026-12-28");
-      schedule.push({ ...row, from: "2026-12-29", to: "2026-12-30" });
       break;
-    }
     case "dk-struer-svoemmehal": {
       replace(holidayProgramme, row => row.from === "2026-12-29"
         ? { ...row, intervals: row.intervals.filter(value => value.start !== 1200) }
@@ -794,8 +786,17 @@ function projectEdition(entry, source) {
   }
   // Published swimming/facility times are not proven ticket-sale limits.
   // An explicit unknown admission programme prevents a false Planner arrival.
-  groups.push({ kind: "entry", label: "Billetsalg – sidste adgang ikke oplyst", week: nullWeek(), source,
+  groups.push({ kind: "entry", label: "Billetsalg – sidste adgang ikke oplyst", week: nullWeek(), notes: [], source,
     validFrom: editionStart, validTo: editionUntil });
+  // Catalogue consumers require at most one dated interval-bearing row
+  // per day and programme. The row itself can contain several swim windows.
+  for (const [index, row] of schedule.entries()) {
+    if (!positive(row)) continue;
+    if (schedule.slice(0, index).some(other => positive(other) && other.kind === row.kind &&
+        other.label === row.label && row.from <= other.to && other.from <= row.to)) {
+      throw new Error(`${entry.id}: overlapping dated swim rows; re-review`);
+    }
+  }
   return { hours: groups, exceptions: schedule };
 }
 
@@ -838,12 +839,20 @@ function makeParser(entry) {
 }
 function fetchExtraPage(entry) {
   return async ({ fetchImpl = globalThis.fetch } = {}) => {
-    const response = await fetchSourceResponse(entry.extraUrl,
+    const approved = new URL(entry.extraUrl).href;
+    const response = await fetchSourceResponse(approved,
       { signal: AbortSignal.timeout(12000), headers: { accept: "text/html" } },
-      (destination, options) => fetchImpl(destination.href, options));
+      (destination, options) => {
+        if (destination.href !== approved) throw new Error(entry.id + ": unapproved holiday programme destination; re-review");
+        return fetchImpl(destination.href, options);
+      });
+    if (response.headers.has("refresh") || response.url && response.url !== approved) {
+      await response.body?.cancel();
+      throw new Error(entry.id + ": holiday programme redirects; re-review");
+    }
     if (!response.ok) {
       await response.body?.cancel();
-      throw new Error(`${entry.id}: holiday programme page unavailable (HTTP ${response.status})`);
+      throw new Error(entry.id + ": holiday programme page unavailable (HTTP " + response.status + ")");
     }
     return readSourceResponse(response, "text");
   };
