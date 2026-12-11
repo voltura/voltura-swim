@@ -4,6 +4,8 @@ import { readFile } from "node:fs/promises";
 import { budardalurForRefresh } from "../scripts/budardalur-pool-hours.mjs";
 import { gudrunarlaugForRefresh } from "../scripts/gudrunarlaug-hours.mjs";
 import { hoffellAndSolgardarForRefresh } from "../scripts/hoffell-solgardar-pool-hours.mjs";
+import { icelandPools } from "../scripts/iceland-pool-hours-registry.mjs";
+import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { plannedSwimWindows } from "../src/availability.ts";
 
 const adapters = [budardalurForRefresh(),gudrunarlaugForRefresh(),hoffellAndSolgardarForRefresh()[0]];
@@ -67,4 +69,25 @@ test("native raw official HTML, conservative entry and edition scope, first/stea
       assert.deepEqual(plannedSwimWindows(first,h,new Date(source.checkedAt),{date:h.validFrom,minute:800,duration:20}),[]);
     assert.deepEqual(first.photos,s.photos);
   }
+});
+
+
+test("Iceland reviewed overlay does not graft notes, prices or photos onto remapped venues",async()=>{
+  const ids = new Set(icelandPools.filter(x=>x.destination).map(x=>x.id));
+  const reviewedSeed = {...catalogue, facilities:catalogue.facilities.filter(f=>ids.has(f.id))};
+  assert.ok(reviewedSeed.facilities.length>=5);
+  const old=structuredClone(reviewedSeed);
+  for(const f of old.facilities){
+    f.name="Replacement";
+    const [section]=f.sections;
+    section.name=f.name;
+    section.location=[64,-20];
+    section.website="https://replacement.example/";
+    section.visit={...section.visit, notes:[]};
+    delete section.sources.visit;
+    section.admission=[];
+    section.photos=[];
+  }
+  const result=await refreshNordicCatalogue(old,{reviewedSeed,now:new Date(s2),canStartSource:()=>false,report:()=>{}});
+  assert.deepEqual(result.facilities,old.facilities);
 });

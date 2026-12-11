@@ -91,3 +91,13 @@ test("Skagafjörður: published seasons remain separate and Sauðárkrókur is f
   const changedSummer = page.replace("Sumaropnun 1. júní - 23. ágúst", "Sumaropnun 1. júní - 30. ágúst");
   assert.throws(() => parseSkagafjordurPool(changedSummer, source, "saudarkrokur"), /Unexpected Icelandic season label/u);
 });
+
+test("municipal hall timetable does not verify exact-date Planner entry",()=>{
+  for (const slug of ["saudarkrokur","hofsos","varmahlid"]) {
+    const { hours }=parseSkagafjordurPool(page,source,slug);
+    const entries=hours.filter(x=>x.kind==="entry");
+    assert.equal(entries.length,2,slug);
+    assert.ok(entries.every(e=>e.week.every(window=>window===null)),slug);
+    assert.ok(hours.some(x=>x.kind==="swim"&&x.week.some(w=>w?.length)),slug);
+  }
+});

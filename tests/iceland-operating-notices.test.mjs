@@ -24,3 +24,14 @@ test("hidden pool schedule rows do not prove any timetable or holiday",()=>{
   assert.ok(!pageLines($).includes("Mánudaga 15–19"));
   assert.deepEqual(pageTables($),[[["25 December","Closed"]]]);
 });
+
+test("a plain dated operator article counts as a competing notice, not a timetable row",()=>{
+  const closure='<article><h3>15. desember</h3><div><p>Sundlaugin er lokuð vegna viðhalds.</p></div></article>';
+  assert.throws(()=>assertVisibleIcelandHoursDocument(normal+closure),/Competing visible/);
+  const shared='<article><h3>15. desember</h3><div>Sundlaug Sauðárkróks, sundlaugin í Varmahlíð og sundlaugin á Hofsósi eru lokaðar vegna viðhalds.<p>Nánari upplýsingar síðar.</p></div></article>';
+  assert.throws(()=>assertVisibleIcelandHoursDocument(normal+shared),/Competing visible/);
+  const hidden=normal+closure.replace("<article>","<article hidden>");
+  assert.equal(assertVisibleIcelandHoursDocument(hidden),hidden);
+  const table=normal+'<article><h3>15. desember</h3><table><tr><td>Sundlaugin</td><td>lokuð</td></tr></table></article>';
+  assert.equal(assertVisibleIcelandHoursDocument(table),table);
+});

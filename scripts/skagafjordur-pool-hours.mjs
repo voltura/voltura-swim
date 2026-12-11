@@ -118,6 +118,12 @@ export function parseSkagafjordurPool(html, source, slug) {
   if (slug !== "solgardar") hours.push(regularHours("Sumaropnun", "swim", summer.week, summerStart, summerEnd, source));
   // The municipality publishes facility hours while the new pool can be closed separately during works.
   if (pool.facilityOnly) for (const group of hours) group.facilityOnly = true;
+  // The municipal timetable is for the hall, not independently timed last
+  // entry or a guaranteed basin. Keep the public schedule without making a
+  // timed Planner arrival promise. Sólgarðar has its own contract adapter.
+  if (slug !== "solgardar") for (const timetable of [...hours]) {
+    hours.push(regularHours("Aðgangur óstaðfestur", "entry", Array(7).fill(null), timetable.validFrom,timetable.validTo,source));
+  }
   return {
     hours,
     exceptions: unconfirmedExceptions(CHRISTMAS_DATES),
