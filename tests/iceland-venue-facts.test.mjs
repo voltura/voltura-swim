@@ -44,7 +44,13 @@ test("Iceland verified visitor facts reach a live snapshot without changing hour
     }
   }
 
-  const refreshed = await refreshNordicCatalogue(old, { reviewedSeed, now: new Date("2026-12-11T00:00:00Z"), canStartSource: () => false, report: () => {} });
+  // Simulate publication after the seed review, without bypassing the actual
+  // wall-clock gate when a future-dated review arrives on a running publisher.
+  const reviewTimes = reviewedSeed.facilities.flatMap(facility => facility.sections.flatMap(section =>
+    [section.sources?.poolMeasurements, section.sources?.visit, ...amenityKeys.map(name => section.amenities[name]?.source)]
+      .flatMap(review => review?.checkedAt ? [Date.parse(review.checkedAt)] : [])));
+  const now = new Date(Math.max(Date.parse("2026-12-11T00:00:00Z"), ...reviewTimes.filter(Number.isFinite)) + 1);
+  const refreshed = await refreshNordicCatalogue(old, { reviewedSeed, now, canStartSource: () => false, report: () => {} });
   assert.equal(refreshed.facilities.length, 149);
   refreshed.facilities.forEach((facility, i) => {
     const prior = old.facilities[i];
@@ -81,6 +87,32 @@ test("Iceland verified visitor facts reach a live snapshot without changing hour
     }
     void priorSection;
   });
+});
+
+test("Þingeyjarsveit keeps existing visit notes through the reviewed publication boundary", async () => {
+  const reviewedSeed = await snapshot();
+  const ids = ["is-sundlaugin-laugum", "is-sundlaugin-storutjornum"];
+  reviewedSeed.facilities = ids.map(id => venue(id, reviewedSeed));
+  delete reviewedSeed.cardThumbnails;
+  const prior = structuredClone(reviewedSeed);
+  for (const facility of prior.facilities) {
+    const section = facility.sections[0];
+    section.visit.notes = ["Existing visit detail.", ...section.visit.notes.slice(0, -1)];
+    delete section.sources.visit;
+  }
+  const now = Math.max(...reviewedSeed.facilities.map(facility => Date.parse(facility.sections[0].sources.visit.checkedAt)));
+  const refresh = (data, instant) => refreshNordicCatalogue(data, { reviewedSeed,
+    now: new Date(instant), canStartSource: () => false, report: () => {} });
+  const early = await refresh(prior, now - 1);
+  const published = await refresh(early, now);
+  for (const id of ids) {
+    const before = venue(id, prior).sections[0], after = venue(id, published).sections[0];
+    const review = venue(id, reviewedSeed).sections[0];
+    assert.deepEqual(venue(id, early).sections[0].visit.notes, before.visit.notes);
+    assert.deepEqual(after.visit.notes, [...before.visit.notes, review.visit.notes.at(-1)]);
+    assert.deepEqual(after.sources.visit, review.sources.visit);
+  }
+  assert.deepEqual(await refresh(published, now), published);
 });
 
 test("Iceland catalogue facts are schema-valid and match the verified corrections", async () => {
