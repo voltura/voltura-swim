@@ -9436,24 +9436,35 @@
             "facts": {
               "url": "https://laug.is/laug/reykjafjardarlaug",
               "checkedAt": "2026-12-07T16:58:48.450Z"
+            },
+            "visit": {
+              "url": "https://www.westfjords.is/en/place/reykjafjordur-in-arnarfjordur",
+              "checkedAt": "2026-12-11T02:18:00.000Z"
+            },
+            "contact": {
+              "url": "https://www.westfjords.is/en/place/reykjafjordur-in-arnarfjordur",
+              "checkedAt": "2026-12-11T02:18:00.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Steinsteypta útilaugin er við veg 63 í Reykjarfirði við Arnarfjörð. Þar eru fataklefar og ofan við sundlaugina er sérstök lítil náttúrulaug.",
+              "Sveitarfélagið segir að aðgengi sé allan sólarhringinn þegar vegir eru opnir. Athugaðu færð á vegi 63 fyrir ferðina."
+            ],
             "links": [
               {
                 "title": "Opnun og aðgangur",
                 "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/sumarid-i-vesturbyggd/"
               },
               {
-                "title": "Upplýsingar um aðstöðuna",
-                "url": "https://laug.is/laug/reykjafjardarlaug"
+                "title": "Reykjarfjörður við Arnarfjörð: aðstaða og staðsetning",
+                "url": "https://www.westfjords.is/en/place/reykjafjordur-in-arnarfjordur"
+              },
+              {
+                "title": "Færð á vegi 63",
+                "url": "https://umferdin.is/"
               }
             ]
-          },
-          "contact": {
-            "phone": "8921545",
-            "phoneSource": "https://laug.is/laug/reykjafjardarlaug"
           },
           "photos": [
             {
