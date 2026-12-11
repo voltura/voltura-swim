@@ -17462,41 +17462,181 @@
                   }
                 ]
               ],
-              "notes": [],
+              "validFrom": "2026-08-23",
+              "validTo": "2027-05-31",
               "source": {
                 "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
-                "checkedAt": "2026-12-07T23:40:53.565Z"
+                "checkedAt": "2026-12-11T14:12:25.130Z"
               },
-              "validFrom": "2026-08-24",
-              "validTo": "2027-05-31"
+              "notes": []
             }
           ],
           "holidays": [],
           "exceptions": [
             {
+              "from": "2026-12-21",
+              "to": "2026-12-21",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1260
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
+              "from": "2026-12-22",
+              "to": "2026-12-22",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1260
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1260
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
               "from": "2026-12-24",
               "to": "2026-12-24",
-              "unconfirmed": true
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 720
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
             },
             {
               "from": "2026-12-25",
               "to": "2026-12-25",
-              "unconfirmed": true
+              "kind": "swim",
+              "intervals": [],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
             },
             {
               "from": "2026-12-26",
               "to": "2026-12-26",
-              "unconfirmed": true
+              "kind": "swim",
+              "intervals": [],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 1020
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1260
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1260
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1260
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
             },
             {
               "from": "2026-12-31",
               "to": "2026-12-31",
-              "unconfirmed": true
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 720
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
             },
             {
               "from": "2027-01-01",
               "to": "2027-01-01",
-              "unconfirmed": true
+              "kind": "swim",
+              "intervals": [],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
             }
           ],
           "notices": [],
@@ -17542,7 +17682,7 @@
           "sources": {
             "hours": {
               "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
-              "checkedAt": "2026-12-07T23:40:53.565Z"
+              "checkedAt": "2026-12-11T14:12:25.130Z"
             },
             "facts": {
               "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
@@ -17563,7 +17703,8 @@
               "Engir einkaklefar eru í sundlauginni.",
               "Einn heitur pottur og kalt kar; lítill íþróttasalur í sama húsi.",
               "Jólaopnun 2026: 21.-23. des 7-21, 24. des 9-12 (frítt), 25.-26. des lokað, 27. des 10-17, 28.-30. des 7-21, 31. des 9-12, 1. jan lokað.",
-              "Stakur sundmiði kostar 1.420 kr. samkvæmt gjaldskrá frá 1. ágúst 2026. Sund er gjaldfrjálst fyrir yngri en 18 ára og fylgdarfólk fólks með fötlun."
+              "Stakur sundmiði kostar 1.420 kr. samkvæmt gjaldskrá frá 1. ágúst 2026. Sund er gjaldfrjálst fyrir yngri en 18 ára og fylgdarfólk fólks með fötlun.",
+              "Frítt í sund á aðfangadag samkvæmt jólaopnun sveitarfélagsins."
             ],
             "links": [
               {
@@ -18484,7 +18625,8 @@
               "Innilaug endurnýjuð og opnuð aftur síðsumars 2026, með rampi og yfirfljótanlegum bökkum.",
               "Innilaug mikið bókuð fyrir kennslu og hópa á virkum dögum og lokar að jafnaði klukkustund fyrr en svæðið; opin almenningi um helgar.",
               "Tímar í innilaug: meðgöngusund, ungbarnasund, skólasund, sundleikfimi, vatnsleikfimi og endurhæfing.",
-              "Aðgengi: einstaklingsklefi á 2. hæð með lyftu, læstir skápar, hreyfanlegur bekkur, handsturta með stuðningshandfangi, stuðningshandföng við klósett, segllyfta og stólalyfta að innilaug, báðum útilaugum og stórum heitum potti (38°C)."
+              "Aðgengi: einstaklingsklefi á 2. hæð með lyftu, læstir skápar, hreyfanlegur bekkur, handsturta með stuðningshandfangi, stuðningshandföng við klósett, segllyfta og stólalyfta að innilaug, báðum útilaugum og stórum heitum potti (38°C).",
+              "Í endurnýjuðu innilauginni er andstreymisbúnaður. Utandyra eru tvær vaðlaugar, fjórir heitir pottar og kalt ker. Volgur innipottur er í yfirbyggðum sal."
             ],
             "links": [
               {
@@ -18502,6 +18644,10 @@
               {
                 "title": "Sameiginleg gjaldskrá sundlauga Akureyrarbæjar",
                 "url": "https://www.akureyri.is/ithrottir/sundlaugar/gjaldskra-sundlauga"
+              },
+              {
+                "title": "Innilaug og almenningssund",
+                "url": "https://www.akureyri.net/is/flokkur/frjalsithrottir/nyuppgerd-innilaug-er-thettbokud"
               }
             ]
           },
@@ -18518,6 +18664,24 @@
               "publisher": "akureyri.is",
               "caption": "Utomhuspool",
               "cover": true
+            },
+            {
+              "url": "https://www.vikubladid.is/static/news/lg/innilaug-1.jpg",
+              "source": "https://www.vikubladid.is/is/moya/news/innisundlaugin-tekin-i-notkun-eftir-endurbaetur",
+              "publisher": "Akureyrarbær / Vikublaðið",
+              "caption": "Endurnýjuð 12,5 m innilaug"
+            },
+            {
+              "url": "https://www.vikubladid.is/static/files/2innilaugin.jpg",
+              "source": "https://www.vikubladid.is/is/moya/news/innisundlaugin-tekin-i-notkun-eftir-endurbaetur",
+              "publisher": "Akureyrarbær / Vikublaðið",
+              "caption": "Rampur og handrið við endurnýjuðu innilaugina"
+            },
+            {
+              "url": "https://akureyri.payload.is/api/media/file/sundlaug-og-rennibraut-2000x1333.jpg",
+              "source": "https://www.akureyri.is/ithrottir/sundlaugar/sundlaug-akureyrar",
+              "publisher": "Akureyrarbær",
+              "caption": "Rennibrautir og útisundlaug"
             }
           ],
           "admission": [
@@ -26734,13 +26898,13 @@
                   }
                 ]
               ],
-              "notes": [],
+              "validFrom": "2026-08-23",
+              "validTo": "2026-12-31",
               "source": {
                 "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
-                "checkedAt": "2026-12-07T23:40:53.565Z"
+                "checkedAt": "2026-12-11T14:12:25.130Z"
               },
-              "validFrom": "2026-08-24",
-              "validTo": "2026-12-31"
+              "notes": []
             },
             {
               "label": "Vetraropnun",
@@ -26779,41 +26943,161 @@
                   }
                 ]
               ],
-              "notes": [],
+              "validFrom": "2027-01-01",
+              "validTo": "2027-05-31",
               "source": {
                 "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
-                "checkedAt": "2026-12-07T23:40:53.565Z"
+                "checkedAt": "2026-12-11T14:12:25.130Z"
               },
-              "validFrom": "2027-01-01",
-              "validTo": "2027-05-31"
+              "notes": []
             }
           ],
           "holidays": [],
           "exceptions": [
             {
+              "from": "2026-12-22",
+              "to": "2026-12-22",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 780,
+                  "end": 1200
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 780,
+                  "end": 1200
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
               "from": "2026-12-24",
               "to": "2026-12-24",
-              "unconfirmed": true
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 720
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
             },
             {
               "from": "2026-12-25",
               "to": "2026-12-25",
-              "unconfirmed": true
+              "kind": "swim",
+              "intervals": [],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
             },
             {
               "from": "2026-12-26",
               "to": "2026-12-26",
-              "unconfirmed": true
+              "kind": "swim",
+              "intervals": [],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1020
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "kind": "swim",
+              "intervals": [],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 780,
+                  "end": 1200
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 780,
+                  "end": 1200
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
             },
             {
               "from": "2026-12-31",
               "to": "2026-12-31",
-              "unconfirmed": true
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 720
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
             },
             {
               "from": "2027-01-01",
               "to": "2027-01-01",
-              "unconfirmed": true
+              "kind": "swim",
+              "intervals": [],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
             }
           ],
           "notices": [],
@@ -26863,7 +27147,7 @@
           "sources": {
             "hours": {
               "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
-              "checkedAt": "2026-12-07T23:40:53.565Z"
+              "checkedAt": "2026-12-11T14:12:25.130Z"
             },
             "facts": {
               "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
@@ -26884,7 +27168,8 @@
               "Sundlaug (16 m), nuddpottur, útisána og heitar vaðlaugar utanhúss. Sambyggt íþróttahús og þreksalur.",
               "Engir einkaklefar eru í sundlauginni.",
               "Jólaopnun 2026: 22.-23. des 13-20, 24. des 9-12 (frítt), 25.-26. des lokað, 27. des 11-17, 29.-30. des 13-20, 31. des 9-12, 1. jan lokað.",
-              "Stakur sundmiði kostar 1.420 kr. samkvæmt gjaldskrá frá 1. ágúst 2026. Sund er gjaldfrjálst fyrir yngri en 18 ára og fylgdarfólk fólks með fötlun."
+              "Stakur sundmiði kostar 1.420 kr. samkvæmt gjaldskrá frá 1. ágúst 2026. Sund er gjaldfrjálst fyrir yngri en 18 ára og fylgdarfólk fólks með fötlun.",
+              "Frítt í sund á aðfangadag samkvæmt jólaopnun sveitarfélagsins."
             ],
             "links": [
               {
@@ -31849,13 +32134,13 @@
                   }
                 ]
               ],
-              "notes": [],
+              "validFrom": "2026-08-23",
+              "validTo": "2026-12-31",
               "source": {
                 "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
-                "checkedAt": "2026-12-07T23:40:53.565Z"
+                "checkedAt": "2026-12-11T14:12:25.130Z"
               },
-              "validFrom": "2026-08-24",
-              "validTo": "2026-12-31"
+              "notes": []
             },
             {
               "label": "Vetraropnun",
@@ -31899,41 +32184,181 @@
                   }
                 ]
               ],
-              "notes": [],
+              "validFrom": "2027-01-01",
+              "validTo": "2027-05-31",
               "source": {
                 "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
-                "checkedAt": "2026-12-07T23:40:53.565Z"
+                "checkedAt": "2026-12-11T14:12:25.130Z"
               },
-              "validFrom": "2027-01-01",
-              "validTo": "2027-05-31"
+              "notes": []
             }
           ],
           "holidays": [],
           "exceptions": [
             {
+              "from": "2026-12-21",
+              "to": "2026-12-21",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 1020,
+                  "end": 1200
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
+              "from": "2026-12-22",
+              "to": "2026-12-22",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 780,
+                  "end": 1200
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 780,
+                  "end": 1200
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
               "from": "2026-12-24",
               "to": "2026-12-24",
-              "unconfirmed": true
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 720
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
             },
             {
               "from": "2026-12-25",
               "to": "2026-12-25",
-              "unconfirmed": true
+              "kind": "swim",
+              "intervals": [],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
             },
             {
               "from": "2026-12-26",
               "to": "2026-12-26",
-              "unconfirmed": true
+              "kind": "swim",
+              "intervals": [],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1020
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 1020,
+                  "end": 1200
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 780,
+                  "end": 1200
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 780,
+                  "end": 1200
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
             },
             {
               "from": "2026-12-31",
               "to": "2026-12-31",
-              "unconfirmed": true
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 720
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
             },
             {
               "from": "2027-01-01",
               "to": "2027-01-01",
-              "unconfirmed": true
+              "kind": "swim",
+              "intervals": [],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
             }
           ],
           "notices": [],
@@ -31983,7 +32408,7 @@
           "sources": {
             "hours": {
               "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
-              "checkedAt": "2026-12-07T23:40:53.565Z"
+              "checkedAt": "2026-12-11T14:12:25.130Z"
             },
             "facts": {
               "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
@@ -32004,7 +32429,8 @@
               "Eina útilaug sveitarfélagsins; sundlaug (17 m), tveir pottar, vaðlaug, útisána, líkamsrækt og sambyggt íþróttahús.",
               "Engir einkaklefar eru í sundlauginni.",
               "Jólaopnun 2026: 21. des 17-20, 22.-23. des 13-20, 24. des 9-12 (frítt), 25.-26. des lokað, 27. des 11-17, 28. des 17-20, 29.-30. des 13-20, 31. des 9-12, 1. jan lokað.",
-              "Stakur sundmiði kostar 1.420 kr. samkvæmt gjaldskrá frá 1. ágúst 2026. Sund er gjaldfrjálst fyrir yngri en 18 ára og fylgdarfólk fólks með fötlun."
+              "Stakur sundmiði kostar 1.420 kr. samkvæmt gjaldskrá frá 1. ágúst 2026. Sund er gjaldfrjálst fyrir yngri en 18 ára og fylgdarfólk fólks með fötlun.",
+              "Frítt í sund á aðfangadag samkvæmt jólaopnun sveitarfélagsins."
             ],
             "links": [
               {
@@ -32139,13 +32565,13 @@
                   }
                 ]
               ],
-              "notes": [],
+              "validFrom": "2026-09-01",
+              "validTo": "2026-12-31",
               "source": {
                 "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
-                "checkedAt": "2026-12-07T23:40:53.565Z"
+                "checkedAt": "2026-12-11T14:12:25.130Z"
               },
-              "validFrom": "2026-08-24",
-              "validTo": "2026-12-31"
+              "notes": []
             },
             {
               "label": "Vetraropnun",
@@ -32205,41 +32631,235 @@
                   }
                 ]
               ],
-              "notes": [],
+              "validFrom": "2027-01-01",
+              "validTo": "2027-05-31",
               "source": {
                 "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
-                "checkedAt": "2026-12-07T23:40:53.565Z"
+                "checkedAt": "2026-12-11T14:12:25.130Z"
               },
-              "validFrom": "2027-01-01",
-              "validTo": "2027-05-31"
+              "notes": []
             }
           ],
           "holidays": [],
           "exceptions": [
             {
+              "from": "2026-12-20",
+              "to": "2026-12-20",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 960
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
+              "from": "2026-12-21",
+              "to": "2026-12-21",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 660
+                },
+                {
+                  "start": 1020,
+                  "end": 1260
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
+              "from": "2026-12-22",
+              "to": "2026-12-22",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 660
+                },
+                {
+                  "start": 1020,
+                  "end": 1260
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 660
+                },
+                {
+                  "start": 1020,
+                  "end": 1260
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
               "from": "2026-12-24",
               "to": "2026-12-24",
-              "unconfirmed": true
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 720
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
             },
             {
               "from": "2026-12-25",
               "to": "2026-12-25",
-              "unconfirmed": true
+              "kind": "swim",
+              "intervals": [],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
             },
             {
               "from": "2026-12-26",
               "to": "2026-12-26",
-              "unconfirmed": true
+              "kind": "swim",
+              "intervals": [],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 960
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 660
+                },
+                {
+                  "start": 1020,
+                  "end": 1260
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 660
+                },
+                {
+                  "start": 1020,
+                  "end": 1260
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 660
+                },
+                {
+                  "start": 1020,
+                  "end": 1260
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
             },
             {
               "from": "2026-12-31",
               "to": "2026-12-31",
-              "unconfirmed": true
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 720
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
             },
             {
               "from": "2027-01-01",
               "to": "2027-01-01",
-              "unconfirmed": true
+              "kind": "swim",
+              "intervals": [],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-02",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 960
+                }
+              ],
+              "source": {
+                "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
+                "checkedAt": "2026-12-11T14:12:25.130Z"
+              }
             }
           ],
           "notices": [],
@@ -32285,7 +32905,7 @@
           "sources": {
             "hours": {
               "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
-              "checkedAt": "2026-12-07T23:40:53.565Z"
+              "checkedAt": "2026-12-11T14:12:25.130Z"
             },
             "facts": {
               "url": "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar",
@@ -32306,7 +32926,8 @@
               "Laugin er 16,67 m; inni- og útipottur, íþróttasalur, gufubað (ekki þurr sána) og líkamsrækt.",
               "Jólaopnun 2026: 20. des 10-16, 21.-23. des 8-11 og 17-21, 24. des 8-12 (frítt), 25.-26. des lokað, 27. des 10-16, 28.-30. des 8-11 og 17-21, 31. des 8-12, 1. jan lokað, 2. jan 10-16.",
               "Stakur sundmiði kostar 1.420 kr. samkvæmt gjaldskrá frá 1. ágúst 2026. Sund er gjaldfrjálst fyrir yngri en 18 ára og fylgdarfólk fólks með fötlun.",
-              "Sjálfsbjörg skráir sturtustóla, stiga með handriðum í sundlaug og tröppur með handriðum í potta. Laugin er sögð 0,9–1,6 m að dýpt."
+              "Sjálfsbjörg skráir sturtustóla, stiga með handriðum í sundlaug og tröppur með handriðum í potta. Laugin er sögð 0,9–1,6 m að dýpt.",
+              "Frítt í sund á aðfangadag samkvæmt jólaopnun sveitarfélagsins."
             ],
             "links": [
               {

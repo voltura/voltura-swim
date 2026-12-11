@@ -100,6 +100,20 @@ test("Ísafjörður Þingeyri: winter from 1 Sep, Christmas block to 2 Jan", () 
   assert.deepEqual(parsed.exceptions[13], { from: "2027-01-02", to: "2027-01-02", kind: "swim", intervals: [{ start: 600, end: 960 }] });
 });
 
+test("Ísafjörður: January Friday changes apply only to the three named pools", () => {
+  for (const slug of ["sundlaugin-a-flateyri", "sundlaugin-a-sudureyri", "sundlaugin-a-thingeyri"]) {
+    const { hours, exceptions } = parseIsafjardarbaerPool(page, source, slug);
+    assert.equal(hours[0].validTo, "2026-12-31");
+    assert.equal(hours[1].validFrom, "2027-01-01");
+    assert.equal(hours[1].week[4], null);
+    assert.deepEqual(hours[1].week[5], hours[0].week[5]);
+    assert.deepEqual(exceptions.find(item => item.from === "2027-01-01").intervals, []);
+  }
+  const { hours } = parseIsafjardarbaerPool(page, source, "sundholl-isafjardar");
+  assert.equal(hours.length, 1);
+  assert.equal(hours[0].validTo, "2027-05-31");
+});
+
 test("Ísafjörður: throws on a weekday/date mismatch and a missing Christmas row", () => {
   const wrongWeekday = page.replace("Þriðjudagur 22.des 13 - 20", "Miðvikudagur 22.des 13 - 20");
   assert.throws(() => parseIsafjardarbaerPool(wrongWeekday, source, "sundlaugin-a-flateyri"), /weekday mismatch/);
