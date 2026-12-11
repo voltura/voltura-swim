@@ -1738,6 +1738,13 @@
       "source": "https://www.centerhotels.com/en/hotel-midgardur-reykjavik-midgardur-spa",
       "publisher": "Center Hotels",
       "caption": "Bubbelbad"
+    },
+    {
+      "url": "https://1953339473.rsc.cdn77.org/storage/app/media/1.%20SEO%20myndir/1.%20Hotels/Mi%C3%B0gar%C3%B0ur/Other/midgardur-centerhotels-reykjavik-spa-interior_625x410.jpg",
+      "source": "https://www.centerhotels.com/is/hotel-midgardur-reykjavik-midgardur-spa",
+      "publisher": "Center Hotels",
+      "caption": "Heitur pottur innandyra",
+      "cover": false
     }
   ],
   "is-hilton-reykjavik-spa": [
@@ -9923,6 +9930,24 @@
       "source": "https://www.gardabaer.is/ithrottir-og-tomstundir/sundlaugar-i-gardabae/urridaholtslaug",
       "publisher": "Garðabær",
       "caption": "Urriðaholtslaug",
+      "cover": true
+    }
+  ],
+  "is-sundlaug-budardals": [
+    {
+      "url": "https://dalir.is/wp-content/uploads/2026/05/DJI_20260501183848_0027_D-1024x768.jpg",
+      "source": "https://dalir.is/ithrottamidstodin-i-budardal/",
+      "publisher": "Dalabyggð",
+      "caption": "Yfirlit yfir sundlaugarsvæðið í Búðardal",
+      "cover": true
+    }
+  ],
+  "is-heiti-potturinn-a-hjalteyri": [
+    {
+      "url": "https://cdn.sanity.io/images/10kc1lru/production/a02f72bc09e12f493767adc52658d145530285a5-1600x1200.jpg",
+      "source": "https://yowjourney.com/places/hjalteyri-hot-tub",
+      "publisher": "Yow Journey",
+      "caption": "Heiti potturinn á Hjalteyri",
       "cover": true
     }
   ]

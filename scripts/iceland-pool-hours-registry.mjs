@@ -69,6 +69,7 @@ import { selarlaugPoolForRefresh } from "./selarlaug-pool-hours.mjs";
 import { heidarborgAndHvammstangiForRefresh } from "./heidarborg-hvammstangi-hours.mjs";
 import { kraumaAndVokForRefresh } from "./krauma-vok-pool-hours.mjs";
 import { hofnForRefresh } from "./hofn-pool-hours.mjs";
+import { budardalurForRefresh } from "./budardalur-pool-hours.mjs";
 import { northIcelandVenuesForRefresh } from "./north-iceland-pool-hours.mjs";
 import { vogarVenuesForRefresh } from "./vogar-pool-hours.mjs";
 
@@ -153,6 +154,7 @@ const slugToId = {
   krauma: "is-krauma",
   "vok-baths": "is-vok-baths",
   "sundlaug-hafnar-i-hornafirdi": "is-sundlaug-hafnar-i-hornafirdi",
+  "sundlaug-budardals": "is-sundlaug-budardals",
   "secret-lagoon": "is-secret-lagoon",
   "laugarvatn-fontana": "is-laugarvatn-fontana",
   "fludir": "is-sundlaugin-a-fludum",
@@ -206,10 +208,11 @@ const descriptors = [
   ...heidarborgAndHvammstangiForRefresh(),
   ...kraumaAndVokForRefresh(),
   hofnForRefresh(),
+  budardalurForRefresh(),
 ];
 
-if (descriptors.length !== 81) {
-  throw new Error(`Iceland descriptors changed: expected 81, found ${descriptors.length}`);
+if (descriptors.length !== 82) {
+  throw new Error(`Iceland descriptors changed: expected 82, found ${descriptors.length}`);
 }
 if (new Set(descriptors.map(entry => entry.slug)).size !== descriptors.length) {
   throw new Error("Iceland descriptors contain duplicate slugs");
@@ -238,6 +241,6 @@ export const icelandPools = descriptors
 if (new Set(icelandPools.map(entry => entry.id)).size !== icelandPools.length) {
   throw new Error("Iceland registry contains duplicate catalogue ids");
 }
-if (icelandPools.length !== 79) {
-  throw new Error(`Iceland registry changed: expected 79 wired venues, found ${icelandPools.length}`);
+if (icelandPools.length !== 80) {
+  throw new Error(`Iceland registry changed: expected 80 wired venues, found ${icelandPools.length}`);
 }
