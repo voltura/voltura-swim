@@ -93,7 +93,6 @@ import {
 } from "./finnish-pool-hours-r2.mjs";
 import {
   raumaPoolUrl, parseRaumaPool,
-  virkkuPoolUrl, parseVirkkuPool,
   teuvaPoolUrl, parseTeuvaPool,
   raahePoolUrl, parseRaahePool,
   kunnonpaikkaPoolUrl, parseKunnonpaikkaPool,
@@ -151,7 +150,12 @@ import { aarresaariHoursPool } from "./aarresaari-pool-hours.mjs";
 import { northernOstrobothniaPools } from "./northern-ostrobothnia-pool-hours.mjs";
 import { southInlandPools } from "./alavus-ahtari-pool-hours.mjs";
 
+import { westernInteriorPools } from "./ulvila-virkku-pool-hours.mjs";
+import { kurikkaPools } from "./kurikka-municipal-pool-hours.mjs";
+
 export const finnishPools = [
+  ...westernInteriorPools,
+  ...kurikkaPools,
   ...northernOstrobothniaPools,
   ...southInlandPools,
   aarresaariHoursPool,
@@ -211,10 +215,9 @@ export const finnishPools = [
   single("fi-wintterin-uimahalli", wintteriPoolUrl("fi-wintterin-uimahalli"), parseWintteriPool),
   single("fi-savitaipaleen-uimahalli", savitaipalePoolUrl("fi-savitaipaleen-uimahalli"), parseSavitaipalePool),
   single("fi-ilomantsin-uimahalli", ilomantsiPoolUrl("fi-ilomantsin-uimahalli"), parseIlomantsiPool),
-  // Round 3 (finnish-pool-hours-r3.mjs): Rauma, Virkku, Teuva, Vesipekka,
+  // Round 3 (finnish-pool-hours-r3.mjs): Rauma, Teuva, Vesipekka,
   // Kunnonpaikka, VesiVelho, Suolahti — 7.
   single("fi-rauman-uimahalli", raumaPoolUrl("fi-rauman-uimahalli"), parseRaumaPool),
-  single("fi-virkistysuimala-virkku", virkkuPoolUrl("fi-virkistysuimala-virkku"), parseVirkkuPool),
   single("fi-teuvan-uimahalli", teuvaPoolUrl("fi-teuvan-uimahalli"), parseTeuvaPool),
   single("fi-kuntokeidas-vesipekka", raahePoolUrl("fi-kuntokeidas-vesipekka"), parseRaahePool),
   single("fi-kylpylahotelli-kunnonpaikka", kunnonpaikkaPoolUrl("fi-kylpylahotelli-kunnonpaikka"), parseKunnonpaikkaPool),
@@ -229,8 +232,8 @@ export const finnishPools = [
 if (new Set(finnishPools.map(entry => entry.id)).size !== finnishPools.length) {
   throw new Error("Finnish registry contains duplicate catalogue ids");
 }
-if (finnishPools.length !== 78) {
-  throw new Error(`Finnish registry changed: expected 78 wired venues, found ${finnishPools.length}`);
+if (finnishPools.length !== 81) {
+  throw new Error(`Finnish registry changed: expected 81 wired venues, found ${finnishPools.length}`);
 }
 for (const entry of finnishPools) {
   if (typeof entry.url !== "string" || !entry.url.startsWith("https://")) {
