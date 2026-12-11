@@ -156,6 +156,8 @@ test("Bäckefors keeps the published bookable week and Christmas closures", () =
   assert.equal(weekOf(withdrawn, "Bokningsbart bad")[0][0].publicBookable, undefined);
   const unscoped = parse(venue("backefors-varmvattenbassang"), page.replace("<h3>Bokningsbara tider</h3>", "<h2>Privat hyra</h2><h3>Bokningsbara tider</h3>"), "2026-12-10");
   assert.equal(weekOf(unscoped, "Bokningsbart bad")[0][0].publicBookable, undefined);
+  const hiddenTime = parse(venue("backefors-varmvattenbassang"), page.replace(times[0], times[0] + "<span hidden><br>21.00-22.00</span>"), "2026-12-10");
+  assert.deepEqual(weekOf(hiddenTime, "Bokningsbart bad"), weekOf(section, "Bokningsbart bad"));
   const cellCorrection = page.replace(times[0], times[0] + "<br>Endast föreningar, allmänheten får inte boka.");
   const contradicted = parse(venue("backefors-varmvattenbassang"), cellCorrection, "2026-12-10");
   assert.ok(weekOf(contradicted, "Bokningsbart bad").flat().every(interval => interval.publicBookable === undefined));
@@ -189,6 +191,8 @@ test("Streteredsbadet keeps public swim and rehab times on their own days", () =
     { start: 900, end: 960, restricted: true, publicBookable: true, note: "Förbokning krävs" },
     { start: 960, end: 1020, restricted: true, publicBookable: true, note: "Förbokning krävs" },
   ]);
+  const hiddenTime = parse(venue("streteredsbadet"), page.replace("18.00-19.00<br>Söndag 14.00", "18.00-19.00<span hidden>, 21.00-22.00</span><br>Söndag 14.00"), "2026-12-10");
+  assert.deepEqual(weekOf(hiddenTime, "Allmänhetens bad"), weekOf(section, "Allmänhetens bad"));
   const withdrawn = parse(venue("streteredsbadet"), page.replace("Vill du boka dig på allmänhetens bad eller våra rehabtider", "Allmänheten får inte boka denna tid"), "2026-12-10");
   assert.equal(weekOf(withdrawn, "Allmänhetens bad")[3][0].publicBookable, undefined);
   for (const [extra, expected] of [

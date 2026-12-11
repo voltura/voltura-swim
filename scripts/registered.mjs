@@ -389,7 +389,14 @@ function explicitPublicBookingInSection($, parent, timetable, evidence, reviewed
     !line || known.has(line) || weekdays.includes(line.toLowerCase()) || ranges.test(line) || closed.test(line));
 }
 
+function visibleBookingDocument($) {
+  const clean = load($.html());
+  clean(bookingHidden).remove();
+  return clean;
+}
+
 function parseBackeforsPublicBooking($, _venue, source, today) {
+  $ = visibleBookingDocument($);
   const title = heading($, "^bokningsbara tider$");
   const table = title.parent().find("table").first();
   const rows = table.find("tr").filter((_, node) => !$(node).closest(bookingHidden).length).toArray();
@@ -1841,6 +1848,7 @@ function parseAbybadetMolndal($, _venue, source) {
 }
 
 function parseStreteredsbadet($, _venue, source) {
+  $ = visibleBookingDocument($);
   const publicProof = explicitPublicBookingInSection($, "Allmänhetens bad", "Tider för allmänhetens bad",
     "Vill du boka dig på allmänhetens bad eller våra rehabtider, mejla: streteredsbadet@molndal.se", [
       "Streteredsbadet har öppet för allmänheten vissa tider.", "För avvikande öppettider under helger se Streteredsbadet på Facebook.",
