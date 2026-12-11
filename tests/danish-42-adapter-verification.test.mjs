@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {get} from "node:https";
 import {load} from "cheerio";
+import {hoursFor, plannedSwimWindows} from "../src/availability.ts";
 import {danish42Pools, danish42Edition} from "../scripts/danish-42-pool-hours.mjs";
 
 const checkedAt = "2026-12-11T13:00:00.000Z";
@@ -11,6 +12,11 @@ const changed = (pool, html, extra) => assert.throws(
   () => pool.parse(html, {url:pool.url, checkedAt}, pool.id, extra), /edition or visible notice changed|holiday programme.+unavailable/u);
 const closing = '<article><h3>15. december</h3><div>Ingen offentlig svømning.<p>Ta kontakt ved spørgsmål.</p></div></article>';
 const picture = '<aside role="alert"><img src="/blot-en-test.png" alt="Svømmehallen holder lukket 15. december"></aside>';
+const redirect = html => {
+  const close = new RegExp("</head>","iu");
+  assert.match(html,close);
+  return html.replace(close,'<meta HTTP-EQUIV="Refresh" content="0;url=/closed/"></head>');
+};
 const revised = '<article><h3>28. december</h3><div><p>Svømmehallen er åben kl. 12–16.</p></div></article>';
 const add = (html, content) => {
   const re = /<\/body>/iu;
@@ -39,7 +45,27 @@ test("edition evidence ignores only identified non-content volatility and binds 
   assert.notEqual(getDigest(raw.replace('<p>', '<p hidden>')),getDigest(raw));
   assert.notEqual(getDigest(raw.replace('<title>Helle Hallen</title>','<title>Replacement Aquatics</title>')),getDigest(raw));
   assert.notEqual(getDigest(raw.replace("</head>",'<link rel="canonical" href="https://example.test/"></head>')),getDigest(raw));
+  assert.equal(danish42Edition(redirect(raw),helle.url).redirectsPage,true);
   assert.notEqual(getDigest(raw.replace("/cdn-cgi/l/email-protection#abcd","/other#abcd")),getDigest(raw));
+});
+
+test("official supplementary transport refuses Refresh headers and any other final URL", async () => {
+  for (const pool of danish42Pools.filter(pool=>pool.extra)) {
+    const no = headers => pool.extra({ fetchImpl: async () => new Response("<html></html>", { headers }) });
+    await assert.rejects(no({ Refresh:"0;url=/closed/" }), /holiday programme redirects/u);
+    let requests = 0;
+    await assert.rejects(pool.extra({fetchImpl:async () => {
+      requests++;
+      return new Response(null,{status:302,headers:{Location:"/closed/"}});
+    }}), /unapproved holiday programme destination/u);
+    assert.equal(requests,1);
+    await assert.rejects(pool.extra({fetchImpl:async () => {
+      const replacement = new Response("<html></html>");
+      Object.defineProperty(replacement,"url",{value:new URL("/closed/",pool.extraUrl).href});
+      return replacement;
+    }}), /holiday programme redirects/u);
+    assert.equal(await no({ "content-type":"text/html" }),"<html></html>");
+  }
 });
 
 function nativeText(url, hops = 0) {
@@ -81,10 +107,13 @@ test("all exact Danish editions: two real HTTP reads, operational corrections an
     const out = pool.parse(html,source,pool.id,extra);
     const gate = out.hours.find(group => group.kind === "entry");
     assert.deepEqual(gate.week,Array(7).fill(null),pool.id);
+    for (const group of out.hours) assert.ok(Array.isArray(group.notes),pool.id+":"+group.label);
     assert.ok(out.hours.filter(group => group.kind !== "entry").every(group => group.source === source),pool.id);
     for (const notice of [closing,picture,revised]) changed(pool,add(html,notice),extra);
+    changed(pool,redirect(html),extra);
     if (extra) {
       for (const notice of [closing,picture,revised]) changed(pool,html,add(extra,notice));
+      changed(pool,html,redirect(extra));
       changed(pool,html,undefined);
       const $ = load(html);
       const link = $('a[href]').filter((_,node) => new URL($(node).attr("href"),pool.url).href===pool.extraUrl);
@@ -103,9 +132,28 @@ test("all exact Danish editions: two real HTTP reads, operational corrections an
   assert.ok(exceptions("helle-hallen").some(row=>row.from==="2026-12-24"&&!row.label&&row.intervals.length===0));
   assert.ok(exceptions("helle-hallen").some(row=>row.from==="2026-12-25"&&!row.label&&row.unconfirmed));
   assert.ok(exceptions("braedstrup-svoemmehal").some(row=>row.from==="2026-12-23"&&row.to==="2026-12-26"&&!row.label&&row.intervals.length===0));
-  assert.ok(exceptions("braedstrup-svoemmehal").some(row=>row.from==="2026-12-28"&&row.label===group&&row.intervals[0].end===855));
+
   assert.ok(exceptions("struer-svoemmehal").some(row=>row.from==="2026-12-29"&&row.intervals?.some(i=>i.start===1200&&i.restricted)));
   assert.ok(exceptions("sydthy-svoemmebad").some(row=>row.from==="2026-12-18"&&row.intervals?.some(i=>i.end===990)));
   assert.ok(exceptions("sportscenter-danmark").some(row=>row.from==="2026-12-24"&&row.label===group&&row.intervals[0].end===900));
-  assert.ok(exceptions("grindsted-svoemmehal").some(row=>row.from==="2026-12-29"&&row.label===group&&row.intervals[0].start===345));
+  for (const [id,label,days,intervals] of [
+    ["braedstrup-svoemmehal",group,["2026-12-20","2026-12-22","2026-12-28","2026-12-30","2027-01-03","2027-01-04"],[{start:630,end:855}]],
+    ["ikast-svoemmecenter",group,["2026-12-22","2026-12-23"],[{start:360,end:465},{start:600,end:1140}]],
+    ["ikast-svoemmecenter",group,["2026-12-29","2026-12-30"],[{start:600,end:1140}]],
+    ["ikast-svoemmecenter",group,["2027-01-03"],[{start:600,end:1020}]],
+    ["grindsted-svoemmehal",group,["2026-12-29","2026-12-30"],[{start:345,end:480},{start:600,end:900}]],
+    ["sydthy-svoemmebad","Offentlig svømning i ferieprogrammet",["2026-12-28"],[{start:600,end:990}]],
+    ["struer-svoemmehal","Offentlig svømning i ferieprogrammet",["2026-12-29"],[{start:360,end:480}]],
+  ]) {
+    const section = {...collected.get("dk-"+id),holidays:[]};
+    const swim = section.hours.find(row=>row.label===label);
+    for (const date of days) {
+      const matches = section.exceptions.filter(row=>row.kind==="swim"&&row.label===label&&
+        row.intervals?.length&&row.from<=date&&row.to>=date);
+      assert.equal(matches.length,1,id+":"+date);
+      assert.deepEqual(hoursFor(section,swim,date),intervals,id+":"+date);
+      assert.deepEqual(plannedSwimWindows(section,swim,new Date(checkedAt),
+        {date,minute:intervals[0].start+5,duration:30}),[],id+":"+date);
+    }
+  }
 });
