@@ -15900,7 +15900,13 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Svømmebasseng",
+              "kind": "lap",
+              "length": 25
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": null
@@ -15929,10 +15935,22 @@
             "directory": {
               "url": "https://svom.no/svommehall/remmen-svommehall",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.halden.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/idrettsanlegg/remmen-svommehall/",
+              "checkedAt": "2026-12-11T02:05:46.000Z"
+            },
+            "visit": {
+              "url": "https://www.halden.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/idrettsanlegg/remmen-svommehall/",
+              "checkedAt": "2026-12-11T02:05:46.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "25 m-bassenget holder ca. 28 °C. Bunnen går fra 0,90 m til ca. 1,60 m i den grunne delen; største dybde er 3,10 m.",
+              "Halden kommune beskriver svømmehallen som delvis tilrettelagt, men oppgir ikke hvilke tilpasninger som finnes.",
+              "Badetid er 60 minutter per besøkende. Billettluken gir ut en nøkkel til garderobeskapet. Svømmehallens telefon i åpningstiden er 488 99 059."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
@@ -17513,10 +17531,54 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Hovedbasseng",
+              "kind": "lap",
+              "length": 25,
+              "temperature": [
+                27,
+                27
+              ],
+              "temperatureSource": {
+                "url": "https://www.sarpsborg.com/kultur-og-fritid/sarpsborg-svommehall/",
+                "checkedAt": "2026-12-11T02:05:46.000Z"
+              }
+            },
+            {
+              "name": "Opplæringsbasseng",
+              "kind": "teaching",
+              "length": 9,
+              "temperature": [
+                27,
+                27
+              ],
+              "temperatureSource": {
+                "url": "https://www.sarpsborg.com/kultur-og-fritid/sarpsborg-svommehall/",
+                "checkedAt": "2026-12-11T02:05:46.000Z"
+              }
+            },
+            {
+              "name": "Plaskebasseng",
+              "kind": "leisure",
+              "length": 4,
+              "temperature": [
+                27,
+                27
+              ],
+              "temperatureSource": {
+                "url": "https://www.sarpsborg.com/kultur-og-fritid/sarpsborg-svommehall/",
+                "checkedAt": "2026-12-11T02:05:46.000Z"
+              }
+            }
+          ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.sarpsborg.com/kultur-og-fritid/sarpsborg-svommehall/",
+                "checkedAt": "2026-12-11T02:05:46.000Z"
+              }
             },
             "hotTub": {
               "available": null
@@ -17542,14 +17604,32 @@
             "directory": {
               "url": "https://svom.no/svommehall/sarpsborg-svommehall",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.sarpsborg.com/kultur-og-fritid/sarpsborg-svommehall/",
+              "checkedAt": "2026-12-11T02:05:46.000Z"
+            },
+            "visit": {
+              "url": "https://www.sarpsborg.com/kultur-og-fritid/sarpsborg-svommehall/",
+              "checkedAt": "2026-12-11T02:05:46.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Hovedbassenget er 12 × 25 m og opptil 3,5 m dypt. Kommunens anleggsoversikt oppgir 4 × 9 m for opplæringsbassenget (0,7 m dypt) og 3 × 4 m for plaskebassenget (0,3 m dypt). Kommunen oppgir 27 °C i alle tre bassengene.",
+              "Kommunen oppgir at svømmehallen har handicapheis fra 2022, men oppgir ikke hvilket basseng den betjener eller om hjelp må bestilles. Både dame- og herregarderoben har våt og tørr badstue.",
+              "Barn under 12 år må ha med en voksen på minst 18 år. Barn fra 12 år må kunne svømme for å komme uten en voksen. Badetid er 60 minutter per besøkende.",
+              "Priser i 2026: 110 kr for voksne, 50 kr for barn under 18 år, studenter, honnør og vernepliktige. Ledsagere med gyldig ledsagerbevis kommer inn gratis. Betal med kontanter, kort eller Vipps.",
+              "Svømmehallens telefon er 90 57 42 60."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
                 "url": "https://www.sarpsborg.com/kultur-og-fritid/sarpsborg-svommehall/"
+              },
+              {
+                "title": "Kommunal anleggsoversikt: mål på bassengene (side 14)",
+                "url": "https://www.sarpsborg.com/globalassets/dokumenter/politikk-og-planer/kunngjoringer/fysisk-aktivitet-2025-2036/vedlegg-til-kommunedelplan-for-fysisk-aktivitet-2025-2036.pdf#page=14"
               }
             ]
           },
@@ -17561,7 +17641,8 @@
               "caption": "Simbassäng",
               "cover": true
             }
-          ]
+          ],
+          "poolCount": 3
         }
       ]
     },
