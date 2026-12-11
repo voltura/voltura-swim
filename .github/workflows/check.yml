@@ -22,6 +22,15 @@ jobs:
       - run: npm audit --audit-level=low
       - run: npm run lint
       - run: npm test
+      - name: Compare catalogue availability and collector assignments
+        continue-on-error: true
+        run: |
+          mkdir -p reports/base
+          git show HEAD^1:public/data/catalog.v1.json > reports/base/se.json
+          for market in ax dk fi is no; do
+            git show "HEAD^1:public/pilots/$market/catalog.v1.json" > "reports/base/$market.json"
+          done
+          node scripts/audit-collection.mjs --previous=reports/base
       - name: Check PHP endpoints
         run: |
           php tests/swim-report.test.php

@@ -4,12 +4,13 @@ import { icon } from "./icons.ts";
 import { translate, type Language } from "./i18n.ts";
 import { acquireLocation, refineLocation, type LocationFix } from "./location.ts";
 import { updateLocationStatus } from "./location-status.ts";
+import { marketCountLoader } from "./market-count-loader.ts";
 import { liveListedPoolCount } from "./live-catalogue";
 import { marketMap } from "./market-map";
 import { availableMarkets, isMarket, localizedMarketName, marketChooser, marketFlag, marketHome, markets, publishedMarkets, type Market } from "./markets.ts";
 
 declare const __SWIM_MARKET_COUNTS__: Readonly<Record<Market, number>>;
-const liveCounts = new Map<Market, Promise<number | undefined>>();
+const liveCount = marketCountLoader(market => isMarket(market) ? liveListedPoolCount(market) : Promise.resolve(undefined));
 
 export type MarketLocationStatus = "idle" | "locating" | "unavailable" | "failed";
 
@@ -44,11 +45,7 @@ export function updateMarketCounts(root: HTMLElement, locale: Language) {
   for (const link of root.querySelectorAll<HTMLAnchorElement>(".market-chooser .coverage-list a[data-market]")) {
     const market = link.dataset.market ?? "";
     if (!isMarket(market) || market !== "se" && !publishedMarkets.includes(market)) continue;
-    let request = liveCounts.get(market);
-    if (!request) {
-      request = liveListedPoolCount(market).catch(() => undefined);
-      liveCounts.set(market, request);
-    }
+    const request = liveCount(market);
     const label = link.querySelector(".coverage-count");
     void request.then(count => {
       if (count !== undefined && label?.isConnected) label.textContent = listedPoolCountLabel(locale, count);

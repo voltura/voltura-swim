@@ -16,3 +16,7 @@ Install the project's Chromium headless shell once with `npx playwright install 
 The compiled app exercises directory and map navigation, header input and focus, ratings and report responses, and a cached reload offline. An update test holds the outgoing service worker to verify that the directory stays usable until the new worker activates. The browser uses the checked-in catalogue and simulated responses for ratings and reports. The PHP tests exercise the server handlers separately. Use an actual device for platform-specific behavior such as iPhone Safari installation, native permission prompts, and hardware gestures.
 
 The [pull request workflow](../.github/workflows/check.yml) runs the normal suites and build. It adds Chromium and collector release tests when the corresponding code, data, or tooling changes. `npm test` remains the Node suite. The [deployment guide](architecture.md) covers the Pages app and the independently published catalogue.
+
+## Collection monitoring
+
+Use the [collection review guide](collection-review.md) for the private dashboard, source assignments and worker handoff. Run `node --test tests/collection-health.test.mjs tests/nordic-refresh-budget.test.mjs` for the registry, history, cursor and market count checks.

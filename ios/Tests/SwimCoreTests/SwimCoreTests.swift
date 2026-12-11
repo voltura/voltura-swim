@@ -55,6 +55,18 @@ final class SwimCoreTests: XCTestCase {
         XCTAssertNil(FacilityRoute(url: invalid)?.plan)
     }
 
+    func testBookingOnlyDoesNotBecomeNativeWalkIn() throws {
+        struct Case: Decodable {
+            let now: String
+            let native: String
+            let section: PoolSection
+        }
+        let file = root.appendingPathComponent("tests/fixtures/booking-parity.json")
+        let fixture = try JSONDecoder().decode(Case.self, from: Data(contentsOf: file))
+        let clock = ScheduleClock(now: try XCTUnwrap(catalogueTimestamp(fixture.now)), online: true)
+        XCTAssertEqual(String(describing: clock.availability([fixture.section]).kind), fixture.native)
+    }
+
     func testDirectoryMatchesWebFixture() throws {
         let file = root.appendingPathComponent("ios/App/Generated/parity.json")
         guard FileManager.default.fileExists(atPath: file.path) else {

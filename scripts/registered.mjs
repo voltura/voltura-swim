@@ -1,3 +1,5 @@
+import { weekdays, weekdayStart, months, bookingHidden, minutes, clockRanges, dateOf, lines, heading, addOverride, combineSwimWindows, weeklyCell } from "./swedish-timetable.mjs";
+import { listedAdmission, municipalExceptions, rimboHolidayNotice, rimboRestrictedHolidayNotice } from "./municipal-exceptions.mjs";
 import { createHash } from "node:crypto";
 import { load } from "cheerio";
 import { collectGoteborgAccessibility, goteborgContact, goteborgPoolDetails } from "./goteborg-pools.mjs";
@@ -38,7 +40,7 @@ const lundKamratkortUrl = "https://lund.se/omsorg-och-stod/funktionsnedsattning/
 const lundKamratkortNote = "När badet är öppet går en stödperson in gratis med Kamratkortet. Du som har kortet betalar ordinarie inträde.";
 const umeaKompiskortUrl = "https://www.umea.se/omsorgochstod/funktionsnedsattning/fritidsaktiviteterochmotesplatser/kompiskortet.4.1c16b00a1742340e02e2446.html";
 const factPagePools = { parkbadetKronan: parkbadetKronanDetails, koppelhallan: koppelhallanDetails, ronneby: ronnebyPoolDetails, vallentuna: vallentunaPoolDetails, norrahammar: norrahammarPoolDetails, rosenlund: rosenlundPoolDetails, hakkas: hakkasPoolDetails, huddinge: huddingePoolDetails, lundOutdoor: lundOutdoorPoolDetails, halmstadOutdoor: halmstadOutdoorPoolDetails, malmoOutdoor: malmoOutdoorPoolDetails, sorredsbadet: sorredsbadetPoolDetails, skelleftea: skellefteaPoolDetails, ekero: ekeroPoolDetails, midgardsbadetOutdoor: midgardsbadetOutdoorDetails, hagabadet: hagabadetPoolDetails, pitea: piteaPoolDetails, sommarland: sommarlandPoolDetails, svedalaOutdoor: svedalaOutdoorPoolDetails, himlabadetOutdoor: himlabadetOutdoorDetails };
-const weekdays = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"];
+
 const factsDocument = venue => new URL(venue.factsUrl ?? venue.url, venue.url).href.split("#")[0];
 const sharedFactsDocuments = new Set([...Map.groupBy(venues, factsDocument)]
   .filter(([, entries]) => new Set(entries.map(entry => entry.facilityId ?? entry.id)).size > 1).map(([url]) => url));
@@ -47,57 +49,8 @@ const fyrishovRenovationUrl = "https://fyrishov.se/bad/";
 const previousFyrishovRenovationUrl = "https://fyrishov.se/om-oss/renovering-av-fyrishovs-bad/";
 const publicHolidays = ["nyårsdagen", "trettondagen", "långfredagen", "påskdagen", "annandag påsk", "första maj", "kristi himmelsfärd",
   "nationaldagen", "midsommardagen", "alla helgons dag", "juldagen", "annandag jul"];
-const weekdayStart = new RegExp("^(" + weekdays.join("|") + ")", "iu");
-const months = ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
+
 const emptyWeek = () => Array(7).fill(null);
-
-function minutes(h, m = "0") {
-  return Number(m) < 60 && Number(h) <= 24 ? Number(h) * 60 + Number(m) : NaN;
-}
-
-function clockRanges(text) {
-  const clean = text.replace(/\([^)]*\)/gu, "");
-  const ranges = clean.matchAll(/(?<!\d)(\d{1,2})(?:[.:](\d{2}))?\s*[-–—]\s*(\d{1,2})(?:[.:](\d{2}))?(?![\d.:])/gu);
-  const intervals = [];
-  for (const [, startHour, startMinute, endHour, endMinute] of ranges) {
-    if (!startMinute && !endMinute) continue;
-    const start = minutes(startHour, startMinute);
-    const end = minutes(endHour, endMinute);
-    if (!Number.isFinite(start) || end > 1440 || !(start < end)) throw new Error("Invalid published hours: " + text);
-    intervals.push({ start, end });
-  }
-  return intervals.length || /(?:stäng[dt]|closed|ej öppet)\b/iu.test(clean) ? intervals : null;
-}
-
-function dateOf(text, today, year) {
-  const number = text.match(/(?<!\d)(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?\b/u);
-  const name = text.match(/(?<!\d)(\d{1,2})\s+([\p{L}]+)\.?(?:\s+(20\d{2}))?/u);
-  const day = Number(number?.[1] ?? name?.[1]);
-  const month = number ? Number(number[2]) : months.indexOf(name?.[2].toLowerCase().slice(0, 3).replace("oct", "okt") ?? "") + 1;
-  if (!day || !month || month > 12) return;
-  const currentYear = Number(today.slice(0, 4));
-  const explicitYear = Number(number?.[3] ?? name?.[3] ?? year);
-  const candidates = (explicitYear ? [explicitYear] : [currentYear - 1, currentYear, currentYear + 1])
-    .map(candidate => [candidate, month, day].map(value => String(value).padStart(2, "0")).join("-"))
-    .filter(candidate => Number.isFinite(Date.parse(candidate)) && Number(new Date(candidate).toISOString().slice(8, 10)) === day)
-    .sort((a, b) => Math.abs(Date.parse(a) - Date.parse(today)) - Math.abs(Date.parse(b) - Date.parse(today)));
-  return candidates[0];
-}
-
-function lines($, node) {
-  return $(node).toArray().flatMap(element => {
-    const copy = $(element).clone();
-    copy.find("br").replaceWith("\n");
-    copy.find("p,li,h2,h3").each((_, child) => { $(child).prepend("\n"); $(child).append("\n"); });
-    return copy.text().split("\n").map(normal).filter(Boolean);
-  });
-}
-
-function heading($, pattern) {
-  const match = new RegExp(pattern, "iu");
-  const scope = $("main").length ? $("main") : $("body");
-  return scope.find("h1,h2,h3,h4").filter((_, node) => match.test(normal($(node).text()))).first();
-}
 
 function makeGroup({ label, kind, poolKind, poolLength, poolName }, week, source) {
   return { label, kind, ...(poolKind ? { poolKind } : {}), ...(poolLength ? { poolLength } : {}),
@@ -153,10 +106,6 @@ function parseErsbodabadet($, _venue, source, today) {
     notices.push({ from: date, to: date, text: row, url: source.url });
   }
   return { hours, exceptions, notices };
-}
-
-function addOverride(exceptions, group, date, intervals) {
-  if (date && intervals !== null) exceptions.push({ from: date, to: date, label: group.label, kind: group.kind, intervals });
 }
 
 function parseSkepplandaWeek($, _venue, source, today) {
@@ -341,7 +290,6 @@ function parseNossebroHours($, venue, source, today) {
   return { hours, exceptions };
 }
 
-const bookingHidden = "[hidden],[aria-hidden=true i],script,template,noscript,[style*='display:none' i],[style*='display: none' i]";
 // Only this reviewed public policy section can issue the marker. Times and
 // dated closures may change; a new visible policy (including a qualifier in
 // a time cell) withholds proof until reviewed instead of trusting an old line.
@@ -1146,17 +1094,6 @@ function sundsvallRows($, block) {
     else if (!item.parents("li").length) rows.at(-1)?.lines.push(...lines($, item));
   }
   return rows;
-}
-
-function combineSwimWindows(windows) {
-  const combined = [];
-  for (const window of [...windows].sort((a, b) => a.start - b.start)) {
-    const previous = combined.at(-1);
-    if (previous && previous.end >= window.start && previous.restricted === window.restricted) {
-      previous.end = Math.max(previous.end, window.end);
-    } else combined.push({ ...window });
-  }
-  return combined;
 }
 
 function parseTranemoSimhall($, _venue, source) {
@@ -7046,7 +6983,6 @@ function tableRows($, table) {
   return $(table).find("tr").toArray().map(row => $(row).children("th,td").toArray().map(cell => lines($, cell).join(" ")));
 }
 
-
 function kopingAdjustedHours(intervals, lead) {
   return intervals.map(interval => ({ ...interval, end: interval.end - lead }))
     .filter(interval => interval.end > interval.start);
@@ -8299,18 +8235,6 @@ function parseKneippbyn($, _venue, source, today) {
   return schedule;
 }
 
-function weeklyCell(text) {
-  if (!text || /^[-–—]$/u.test(text)) return [];
-  const windows = clockRanges(text);
-  if (!windows || !/meröppet|motionssim från \d+ år/iu.test(text)) return windows;
-  return windows.map((window, index) => {
-    const matches = [...text.matchAll(/\d{1,2}[.:]\d{2}\s*[-–—]\s*\d{1,2}[.:]\d{2}/gu)];
-    const time = matches[index];
-    const label = time ? text.slice(time.index + time[0].length, matches[index + 1]?.index) : "";
-    return /meröppet|motionssim från \d+ år/iu.test(label) ? { ...window, restricted: true, note: normal(label) } : window;
-  });
-}
-
 function parseMalaHours($, _venue, source) {
   const title = $("main p").filter((_, node) => /^ordinarie öppettider:?\s*$/iu.test(normal($(node).text()))).first();
   const scope = title.parent();
@@ -8878,150 +8802,6 @@ function parseNybrostrand($, _venue, source, today) {
   return publishedSummer([{ from, to, week }], year, today, source);
 }
 
-function listedAdmission(windows, lead, cutoff = 1440) {
-  const staffed = windows.filter(window => !listedMemberHours(window))
-    .map(({ start, end }) => ({ start, end }));
-  return combineSwimWindows(staffed).map(({ start, end }) => ({ start, end: Math.min(end - lead, cutoff) }))
-    .filter(({ start, end }) => start < end);
-}
-
-function listedMemberHours(window) {
-  return /meröppet/iu.test(window.note ?? "");
-}
-
-function listedExceptions(html, url, today, hours, admissionLead, cancelRimboHolidayMembers = false) {
-  const $ = load(html);
-  const notices = [];
-  const exceptions = [];
-  const swimming = hours.filter(group => group.kind === "swim");
-  const entry = hours.find(group => group.kind === "entry");
-  for (const node of $("main li").toArray()) {
-    const line = normal($(node).text());
-    if (!weekdayStart.test(line)) continue;
-    const date = dateOf(line, today);
-    const weekday = weekdays.indexOf(line.match(weekdayStart)?.[0].toLowerCase());
-    if (!date || (new Date(date).getUTCDay() + 6) % 7 !== weekday) continue;
-    if (date < today) continue;
-    const scoped = /undervisningsbassäng|familjedel|hopplagun|relax/iu.test(line);
-    if (scoped) {
-      notices.push({ text: line, url, from: date, to: date });
-      if (/\bfamiljedel(?:en)?\b.*\bstängda?\b/iu.test(line)) {
-        const family = swimming.find(group => group.label === "Familjedelen");
-        if (family) addOverride(exceptions, family, date, []);
-      }
-      continue;
-    }
-    const swimmable = line.slice(line.indexOf(":") + 1);
-    let intervals;
-    try { intervals = weeklyCell(swimmable); } catch { intervals = null; }
-    const close = line.match(/\b(?:badhuset|badet) stänger (?:klockan )?(\d{1,2})[.:](\d{2})/iu);
-    const gate = line.match(/\bkassan stänger (?:klockan )?(\d{1,2})[.:](\d{2})/iu);
-    const first = line.match(/\b(?:badhuset|badet) öppnar (?:redan )?(?:klockan )?(\d{1,2})[.:](\d{2})/iu);
-    const swimEnd = close ? minutes(close[1], close[2]) : 1440;
-    const entryEnd = gate ? minutes(gate[1], gate[2]) : 1440;
-    const hasExactHours = intervals?.length || intervals && /\bstängt\b/iu.test(swimmable);
-    const memberHoursCancelled = $(node).siblings("li").toArray().some(item => /^meröppet utgår/iu.test(normal($(item).text())));
-    if (!hasExactHours && !close && !gate && !first &&
-      /information kommer inom kort|^\s*\d[\d.:]*\s*[-–—]/iu.test(swimmable)) {
-      for (const group of hours) exceptions.push({ from: date, to: date, label: group.label, kind: group.kind, unconfirmed: true });
-    }
-    for (const [index, group] of swimming.entries()) {
-      let windows = hasExactHours ? intervals : group.week[weekday];
-      if (hasExactHours && group.label === "Familjedelen") {
-        // The facility-wide holiday window does not replace the family area's separate opening hours.
-        windows = intervals.flatMap(window => (group.week[weekday] ?? []).map(regular => ({
-          ...window, start: Math.max(window.start, regular.start), end: Math.min(window.end, regular.end),
-        })).filter(({ start, end }) => start < end));
-      }
-      if (first && !hasExactHours && windows?.length) {
-        const [regular, ...rest] = windows;
-        const start = minutes(first[1], first[2]);
-        if (start < regular.end) windows = [{ ...regular, start }, ...rest];
-      }
-      if (windows && (hasExactHours || close || first)) {
-        const scheduled = memberHoursCancelled ? windows.filter(window => !listedMemberHours(window)) : windows;
-        const limited = scheduled.map(interval => ({ ...interval, end: Math.min(interval.end, swimEnd) }))
-          .filter(({ start, end }) => start < end);
-        addOverride(exceptions, group, date, limited);
-        if (!index && entry) addOverride(exceptions, entry, date, listedAdmission(limited, admissionLead, entryEnd));
-      }
-    }
-    if (gate && !hasExactHours && !close && !first && entry) {
-      exceptions.push({ from: date, to: date, label: entry.label, kind: entry.kind, cap: entryEnd });
-    }
-    if (!intervals && !close && !gate && !first) notices.push({ text: line, url, from: date, to: date });
-  }
-  // Rimbo explicitly suspends its pass-holder swim throughout the listed
-  // Christmas period, including dates that do not have their own override.
-  if (cancelRimboHolidayMembers) {
-    const christmas = $("main h2").filter((_, node) => /^jul och nyår$/iu.test(normal($(node).text())));
-    const rows = christmas.length === 1 ? christmas.next("ul").children("li").toArray().map(node => normal($(node).text())) : [];
-    if (rows.some(row => /^meröppet utgår hela perioden[.]?$/iu.test(row))) {
-      const dates = rows.filter(row => weekdayStart.test(row)).map(row => {
-        const date = dateOf(row, today);
-        return date && weekdays[weekday(date)] === row.match(weekdayStart)[0].toLowerCase() ? date : undefined;
-      });
-      const from = dates[0], to = dates.at(-1);
-      if (!from || !to || from.slice(5, 7) !== "12" || to.slice(5, 7) !== "01" || Number(to.slice(0, 4)) !== Number(from.slice(0, 4)) + 1
-        || to > addDays(from, 31) || dates.some((date, index) => !date || index > 0 && date <= dates[index - 1])) {
-        throw new Error("Unrecognized Rimbo Christmas Meröppet period");
-      }
-      for (let date = today > from ? today : from; date <= to; date = addDays(date, 1)) {
-        for (const group of swimming) {
-          if (exceptions.some(item => item.from === date && item.label === group.label && item.kind === group.kind)) continue;
-          const regular = group.week[weekday(date)];
-          if (regular?.some(listedMemberHours)) addOverride(exceptions, group, date, regular.filter(window => !listedMemberHours(window)));
-        }
-      }
-    }
-  }
-  return { exceptions, notices };
-}
-
-function rimboHolidayNotice(html, { date, url }) {
-  const $ = load(html);
-  const details = $("main .eventpage-dl dt").toArray().map(label =>
-    [normal($(label).text()), normal($(label).next("dd").text())]);
-  const values = new Map(details);
-  const time = values.get("Tid:");
-  const announcedDate = values.get("Datum:");
-  if (!heading($, "^En jul för alla$").length || values.get("Plats:") !== "Rimbo, Rimbo badhus" ||
-    values.get("Kostnad:") !== "Kostnadsfri" || !time || !clockRanges(time)?.length ||
-    !announcedDate || dateOf(announcedDate, date) !== date ||
-    !lines($, $("main .eventpage-text p")).some(row => /bad, dusch och bastu finns/iu.test(row))) {
-    throw new Error("Missing Rimbo holiday event confirmation");
-  }
-  return { from: date, to: date, text: `En jul för alla ${time}. Fri entré med bad, dusch och bastu.`, url };
-}
-
-function rimboRestrictedHolidayNotice(html, { date, url }) {
-  const $ = load(html);
-  $("nav,aside,footer,header,[role='navigation'],[inert]," + bookingHidden).remove();
-  $("[style]").filter((_, node) =>
-    /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/iu.test($(node).attr("style") ?? "")).remove();
-  const title = $("main h1");
-  const sessions = $("main h3").filter((_, node) =>
-    /^Bad för barn med särskilda behov\b/iu.test(normal($(node).text())));
-  const label = normal(sessions.text());
-  const copy = sessions.nextUntil("h1,h2,h3,h4", "p").toArray().map(node => normal($(node).text()));
-  const time = copy.find(row => /^Klockan \d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2}$/iu.test(row))?.slice(8).trim();
-  const dateLabel = label.split(/\s+[-–]\s+/u)[1] ?? "";
-  if (title.length !== 1 || normal(title.text()) !== "Jullov på Rimbo badhus" || sessions.length !== 1) {
-    throw new Error("Missing Rimbo restricted holiday swim confirmation");
-  }
-  if ([label, ...copy].some(row =>
-    /^Bad för barn med särskilda behov\b.*\binställt\b|^(?:Badet|Badtiden|Badpasset|Aktiviteten) är inställ[dt]\b/iu.test(row))) return null;
-  const announced = dateOf(dateLabel, date);
-  if (!announced || !weekdayStart.test(dateLabel) || weekdays[weekday(announced)] !== dateLabel.match(weekdayStart)[0].toLowerCase() ||
-    !time || clockRanges(time)?.length !== 1 || !copy.some(row => /^Badhuset är reserverat\b/iu.test(row)) ||
-    !copy.some(row => /\bföranmälan krävs\b/iu.test(row))) {
-    throw new Error("Missing Rimbo restricted holiday swim confirmation");
-  }
-  // An explicit rescheduling supersedes this notice. Do not retain the old date.
-  if (announced !== date) return null;
-  return { from: date, to: date, text: `Bad för barn med särskilda behov ${time}. Föranmälan krävs.`, url };
-}
-
 function parseVellingeHours($, venue, source, today) {
   const tables = $("main table");
   const swimWeek = emptyWeek();
@@ -9451,7 +9231,6 @@ function parseHagfors($, _venue, source) {
   if (week.some(value => value === null)) throw new Error("Incomplete Hagfors opening hours");
   return { hours: [makeGroup({ label: "Simhall", kind: "swim" }, week, source)] };
 }
-
 
 function parseArbogaHours($, venue, source, today, factsPage) {
   const title = heading($, "^Öppettider inomhusbadet$");
@@ -9910,7 +9689,6 @@ function parseMotalaCalendar($, venue, source, today) {
   }
   return { hours: [...hours, entry], exceptions };
 }
-
 
 function parseVansbroSwim($, _venue, source, today) {
   const table = $("table").toArray().map(node => tableRows($, node))
@@ -12004,7 +11782,6 @@ function nordpoolenLapNotices(venue, html, today, hours) {
   }
   return { exceptions, notices };
 }
-
 
 function parseFirstCampMolle($, _venue, source, today) {
   const title = $("strong").filter((_, node) => /^Öppettider 20\d{2}$/iu.test(normal($(node).text()))
@@ -15468,7 +15245,6 @@ function parseKostaCamping($, _venue, source, today) {
   return publishedSummer([{ from, to, week: Array(7).fill(intervals) }], year, today, source);
 }
 
-
 function parseGylleneHornetHours($, _venue, source) {
   const section = heading($, "^Öppettider för pool och relax$");
   const daily = lines($, section.nextUntil("h2,h3", "p")).find(row => /^Alla dagar:/iu.test(row));
@@ -16105,7 +15881,6 @@ function parseNybroHours($, _venue, source, today) {
   return { hours, exceptions };
 }
 
-
 function parseLeksandSwim($, _venue, source, today) {
   const year = Number($("main time[datetime]").first().attr("datetime")?.slice(0, 4));
   const hours = [];
@@ -16640,7 +16415,6 @@ function parseVingakerSwim($, venue, source, today) {
   const week = parseWeek(rows.map(row => row.replace(/\s+klockan/iu, "")));
   return { hours: [makeGroup(venue.groups[0], week, source)] };
 }
-
 
 function parseFagerstaHours($, _venue, source) {
   const table = $("main table").filter((_, node) => $(node).find("tr").first().children().toArray()
@@ -18222,29 +17996,7 @@ function registeredExceptions(venue, html, today, hours, admissionLead, checkedA
   if (venue.format === "sorseleHours") return sorseleHolidayHours(html, today, hours);
   if (venue.format === "borasWeek") return borasSpecialHours(venue, html, today, hours);
   if (venue.format === "himlabadet") return himlabadetCalendar(venue, html, today, hours);
-  if (venue.format !== "weekSpans") {
-    const norrtalje = venue.municipalityCode === "0188" &&
-      ["norrtalje-badhus", "hallstavik-badhus", "rimbo-badhus"].includes(venue.id);
-    let recognized;
-    if (norrtalje) {
-      // Entity-encoded headings are ordinary text after parsing. Require the exact venue,
-      // not a general navigation label or another municipal pool's timetable.
-      const $ = load(html);
-      $("nav,aside,footer,header,[role='navigation'],[inert]," + bookingHidden).remove();
-      $("[style]").filter((_, node) =>
-        /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/iu.test($(node).attr("style") ?? "")).remove();
-      const headings = $("main h1");
-      const title = normal(headings.text()).toLocaleLowerCase("sv");
-      recognized = headings.length === 1 && title === ("Alla planerade avvikande öppettider på " + venue.name).toLocaleLowerCase("sv")
-        && $("main li").toArray().some(node => {
-          const line = normal($(node).text());
-          return weekdayStart.test(line) && dateOf(line, today);
-        });
-      html = $.html();
-    } else recognized = /avvikande\s+öppettider/iu.test(html);
-    if (!recognized) throw new Error("Unrecognized exception schedule");
-    return listedExceptions(html, venue.exceptionsUrl, today, hours, admissionLead, venue.id === "rimbo-badhus");
-  }
+  if (venue.format !== "weekSpans") return municipalExceptions(venue, html, today, hours, admissionLead);
   const $ = load(html);
   const published = $('meta[name="rek:moddate"]').attr("content")?.slice(0, 10);
   const separatePoolTables = venue.groups.some(spec => spec.tableCaption);

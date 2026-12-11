@@ -1,0 +1,11 @@
+[
+  {
+    "market": "dk",
+    "section": "dk-bramming-svoemmehal",
+    "field": "hours",
+    "mode": "manual",
+    "url": "https://svdk.dk/aabningstider-bramming/",
+    "reviewBy": "2027-02-28",
+    "reason": "Seed-only edition documented in scripts/danish-42-pool-hours.mjs. Review the timetable before its published period ends."
+  }
+]

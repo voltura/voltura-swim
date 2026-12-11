@@ -1,0 +1,46 @@
+# Collection review and worker handoff
+
+The publisher continues on the existing systemd timers. Dot (Isaac) and Muse (Musse) are independent research workers. This tooling does not enable, disable or reschedule either worker or any publisher job.
+
+## Get the current work queue
+
+Use Node 26 from the repository root. Read published releases with the first command. The second command examines the repository seeds offline and is useful when checking a branch.
+
+```sh
+node scripts/audit-collection.mjs --live
+node scripts/audit-collection.mjs --market=fi --at=2026-12-11T20:00:00Z
+```
+
+Open the reported index.html in a browser. Each market has a searchable queue, priority filter, source links and field counts. The same directory contains summary.json, registry.json and queue.json. Files stay under the ignored reports directory. Add --market=se or --market=fi to restrict a live audit. The release pointer and catalogue must agree. Live downloads are sequential and retry HTTP 429 and 503. If a download fails, the command exits before writing the dashboard. Check its evaluation time before using a previous report.
+
+For before and after comparisons pass --previous=directory with a file named se.json, fi.json or the corresponding code for every requested market. Use catalogues from the same source and evaluate both at one instant. The pull request check does this with the base commit and repository seeds. Most repository timestamps expire between commits. Use published releases to measure actual availability. A CI warning for a new unassigned programme is advisory and does not block a partial refresh.
+
+## How to read the results
+
+- The status totals count facilities. The queue, evidence fields and maintenance categories count sections. A known status can be a future opening, booking requirement, admission uncertainty or closure. None alone promises walk-in access.
+- Hours with a matching direct handler are scheduled. A venue-handler identifies a broader route, including Swedish registered formats and some Norwegian collectors. This does not guarantee every field is fetched. Unclassified means that the planner has no direct mapping. Check sibling sections, shared authorities, expiry and official evidence before adding a parser.
+- The planner follows the current Nordic dispatcher without network calls. Swedish registry entries identify the venue handler and configured amenity pages. A source URL can be shared by multiple sections. Reuse an existing collector when possible. A recorded true or false is known filter evidence. Unknown values stay unknown.
+- For manual or seasonal evidence, record the exact market, section, field, source URL, mode, reviewBy date and reason in data/collection-reviews.json. This annotates the work queue only. It never changes availability, timestamps or public facts. The first example is the previously documented Bramming seed edition.
+- A queue reason is the first applicable diagnostic. Verify each case. An outdoor pool outside its season, a booking-only spa and a public lap pool need different evidence. Do not treat every unknown as an error.
+- The browser and native app deliberately differ on public booking. Both tests read tests/fixtures/booking-parity.json. The native case must remain unconfirmed until the native product implements booking support.
+
+## Worker instructions for the next authorized run
+
+1. Isaac owns Sweden and Musse owns Finland. Start from the latest main and run the live audit for the assigned market. Check open work and the previous run before editing. Group related sections by source and choose one independently testable repair.
+2. Prioritize a broken existing route, then a stored timetable without a mapped route, then missing programmes or ambiguous admission. Review seasonal and reservation-only evidence separately. Research prices, dimensions, temperatures, visitor information and each filter using official sources. Check missing facilities against the municipality registry and the public-access rules in docs/sweden-rollout.md.
+3. Reproduce the failure on the real importer. Record the facility, exact URL, response or parser error, previous verification and affected sections. For unchanged pages that still fail, avoid repeating a failed approach. Keep the prior valid data and original verification times.
+4. Keep each source family in its own flat scripts/*.mjs module. The installed release helper supports that path. Reuse swedish-timetable.mjs and municipal-exceptions.mjs for the matching formats. Avoid simultaneous unrelated edits to shared registries. Verify venue identity, access, date ranges, special holidays, negative cases and a changed page. Filter changes need independent proof even when hours fail.
+5. Replay the prior catalogue with a fixed date and the candidate code. Compare the affected sections and verify sibling records. Run focused fixtures, lint and the relevant suites in docs/verification.md. Record programme changes, newly recurring routes, affected fields, holds and regressions separately. Never advance proof times to improve a metric.
+6. Follow the user's existing branch and publication instructions. For Musse's daily branch, reconcile all hourly work with main before the daily commit. Keep a repair open until the collector revision and a subsequent published release verify it. A Pages deployment alone cannot activate a collector.
+
+## Private history
+
+The normal publisher process records a candidate after successful import when STATE_DIRECTORY and SWIM_MARKET are set. Sweden uses collection.sqlite inside the private state directory. Nordic markets use the corresponding market subdirectory. Reading the history requires authorized access to that private state. Do not copy the database into a public upload directory.
+
+```sh
+node scripts/audit-collection.mjs --history=/path/to/private/collection.sqlite
+```
+
+The SQLite database retains the latest registry and queue, 30 days of candidate summaries, section status transitions and deduplicated diagnostics. The dashboard shows up to 48 recent candidates. The shared HTTP client records the last transport outcome per origin and path per run. It strips queries and fragments. Download streaks count consecutive observed runs for a path, including a reset on a successful response. Browser-only requests and clients outside the shared HTTP helper may have only parser diagnostics. No response bodies are stored. A successful request can still fail parsing. Candidate history is not proof of publication. A failed monitoring write logs a warning and leaves the validated candidate usable.
+
+The Nordic cursor remains private. The collector saves the proposed next position together with the original start, release ID and candidate digest. On the next run the publisher supplies the confirmed snapshot. A different release with matching content accepts the proposal. The same release retries the original start. A different digest restarts the scan safely. Thumbnail metadata is excluded because publication can add it after collection.

@@ -1,3 +1,4 @@
+import { monitorCandidate } from "./collection-history.mjs";
 import { collectLillestrom, lillestromInEdition, lillestromVenue } from "./norwegian-lillestrom-folkebad.mjs";
 import { applySelPools, selPoolsThrough, selPoolsUrl, selPoolsVenue } from "./norwegian-sel-pool-hours.mjs";
 import { applyHammerfest, fetchHammerfestPage, hammerfestInEdition, hammerfestVenue } from "./norwegian-hammerfest-pair.mjs";
@@ -12,8 +13,8 @@ import { applyTrondelagFacts, applyTrondelagHours, trondelagParts, trondelagSour
 import { applyRyfylkeFacts, applyRyfylkeHours, fetchSaudaPoster, ryfylkeParts, ryfylkeSources, ryfylkeVenue } from "./norwegian-ryfylke-holiday.mjs";
 import { applyDragFacts, checkDragFacts, dragUrl, isDragVenue } from "./norwegian-drag-facts.mjs";
 import { applyPolarHoliday, isPolarHolidayVenue, polarHolidayTo, polarUrl } from "./norwegian-polarbadet-holiday.mjs";
-import { randomUUID } from "node:crypto";
-import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { readCursor, releaseOf, proposeCursor } from "./refresh-cursor.mjs";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { validateMarketCatalogue } from "./market-catalogue.mjs";
@@ -487,7 +488,7 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
 export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, now = new Date(), report = console.warn,
   reviewedSeed, fetchImpl = globalThis.fetch,
   norwegianBrowser = norwegianBrowserSource, canStartSource = () => true,
-  resumeAt, onBudgetReached = () => {}, onDanishTimetableSource = () => {}, onDanishFilterSource = () => {} } = {}) {
+  plan, resumeAt, onBudgetReached = () => {}, onDanishTimetableSource = () => {}, onDanishFilterSource = () => {} } = {}) {
   validateMarketCatalogue(snapshot.market, snapshot);
   const candidate = structuredClone(snapshot);
   const checkedAt = now.toISOString();
@@ -557,6 +558,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const section = facility.sections[0];
     const hustadvika = hustadvikaVenue(snapshot.market, facility, section);
     if (hustadvika) {
+      if (plan) { plan(section.id, "venue", "hustadvika", section.sources.hours.url); continue; }
       if (!canStartSource()) {
         onBudgetReached(facility.id);
         report("Nordic no: source refresh budget reached; preserving unprocessed venues");
@@ -579,6 +581,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     }
     const lyngen = identifyLyngenVenue(snapshot.market,facility,section,checkedAt);
     if (lyngen !== undefined) {
+      if (plan) { plan(section.id, "venue", "lyngen", section.sources.hours.url); continue; }
       if (!canStartSource()) {
         onBudgetReached(facility.id);
         report("Nordic no: source refresh budget reached; preserving unprocessed venues");
@@ -596,6 +599,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     }
     const telemark = telemarkVenue(snapshot.market,facility,section);
     if (telemark) {
+      if (plan) { plan(section.id, "venue", "telemark", section.sources.hours.url); continue; }
       if (!canStartSource()) {
         onBudgetReached(facility.id);
         report("Nordic no: source refresh budget reached; preserving unprocessed venues");
@@ -615,6 +619,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const hammerfest=hammerfestVenue(snapshot.market,facility,section);
     if(hammerfest) {
       if(!hammerfestInEdition(checkedAt)) continue;
+      if (plan) { plan(section.id, "venue", "hammerfest", section.sources.hours.url); continue; }
       if(!canStartSource()) {
         onBudgetReached(facility.id);
         report("Nordic no: source refresh budget reached; preserving unprocessed venues");
@@ -637,6 +642,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     }
     const trondelag=trondelagVenue(snapshot.market,facility,section);
     if(trondelag) {
+      if (plan) { plan(section.id, "venue", "trondelag", section.sources.hours.url); continue; }
       if (!canStartSource()) {
         onBudgetReached(facility.id);
         report("Nordic no: source refresh budget reached; preserving unprocessed venues");
@@ -667,6 +673,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     }
     const ryfylke=ryfylkeVenue(snapshot.market,facility,section);
     if (ryfylke) {
+      if (plan) { plan(section.id, "venue", "ryfylke", section.sources.hours.url); continue; }
       if (!canStartSource()) {
         onBudgetReached(facility.id);
         report("Nordic no: source refresh budget reached; preserving unprocessed venues");
@@ -697,6 +704,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     }
     const karmoyBryne=karmoyBryneVenue(snapshot.market,facility,section);
     if(karmoyBryne) {
+      if (plan) { plan(section.id, "venue", "karmoyBryne", section.sources.hours.url); continue; }
       if (!canStartSource()) {
         onBudgetReached(facility.id);
         report("Nordic no: source refresh budget reached; preserving unprocessed venues");
@@ -738,6 +746,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     }
     const randabergTysvaer=randabergTysvaerVenue(snapshot.market,facility,section);
     if(randabergTysvaer) {
+      if (plan) { plan(section.id, "venue", "randabergTysvaer", section.sources.hours.url); continue; }
       if(!canStartSource()) {
         onBudgetReached(facility.id);
         report("Nordic no: source refresh budget reached; preserving unprocessed venues");
@@ -768,6 +777,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     }
     const ovreEiker=ovreEikerVenue(snapshot.market,facility,section);
     if(ovreEiker) {
+      if (plan) { plan(section.id, "venue", "ovreEiker", section.sources.hours.url); continue; }
       if(!canStartSource()) {
         onBudgetReached(facility.id);
         report("Nordic no: source refresh budget reached; preserving unprocessed venues");
@@ -808,6 +818,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const lillestrom=lillestromVenue(snapshot.market,facility,section);
     if(lillestrom) {
       if(!lillestromInEdition(lillestrom,checkedAt)) continue;
+      if (plan) { plan(section.id, "venue", "lillestrom", section.sources.hours.url); continue; }
       if(!canStartSource()) {
         onBudgetReached(facility.id);
         report("Nordic no: source refresh budget reached; preserving unprocessed venues");
@@ -827,6 +838,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const selPools=selPoolsVenue(snapshot.market,facility,section);
     if(selPools) {
       if(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(now)>selPoolsThrough) continue;
+      if (plan) { plan(section.id, "venue", "selPools", section.sources.hours.url); continue; }
       if(!canStartSource()) {
         onBudgetReached(facility.id);
         report("Nordic no: source refresh budget reached; preserving unprocessed venues");
@@ -848,6 +860,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const naeroysund=naeroysundVenue(snapshot.market,facility,section);
     if(naeroysund) {
       if(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(now)>naeroysundThrough) continue;
+      if (plan) { plan(section.id, "venue", "naeroysund", section.sources.hours.url); continue; }
       if(!canStartSource()) {
         onBudgetReached(facility.id);
         report("Nordic no: source refresh budget reached; preserving unprocessed venues");
@@ -882,6 +895,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     }
     if (isPolarHolidayVenue(snapshot.market, facility, section)) {
       if (new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(now)>polarHolidayTo) continue;
+      if (plan) { plan(section.id, "venue", "polar", section.sources.hours.url); continue; }
       if (!canStartSource()) {
         onBudgetReached(facility.id);
         report("Nordic no: source refresh budget reached; preserving unprocessed venues");
@@ -900,6 +914,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       continue;
     }
     if (isDragVenue(snapshot.market, facility, section)) {
+      if (plan) { plan(section.id, "facts", "drag", section.sources.facts.url); continue; }
       if (!canStartSource()) {
         onBudgetReached(facility.id);
         report("Nordic no: source refresh budget reached; preserving unprocessed venues");
@@ -956,6 +971,11 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const filterSources = filterUrl ? [{ url: filterUrl }] : [];
     if (municipalFilters?.access) filterSources.push({ url: municipalFilters.access.url, access: municipalFilters.access });
     for (const { url: factsUrl, access } of filterSources) {
+      if (plan) {
+        const keys = finnishFilters && Object.keys({ ...finnishFilters.amenities, ...finnishFilters.absent });
+        plan(section.id, "filters", finnishFilters ? "finnishPoolFilters" : "danishFilters", factsUrl, keys);
+        continue;
+      }
       if (!canStartSource()) break;
       const verified = await tryNordicSource(`${facility.name} · filters · ${factsUrl}`, async () => {
         const draft = structuredClone(facility);
@@ -985,6 +1005,10 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const url = fauskebadet ? fauskebadetUrl : drammen ? drammen.url : officialClosure ? officialClosure.url : norwegian ? norwegian.url(facility.id) : iceland ? iceland.url : danish ? danish.url : finnish ? finnish.url : kai ? kaiHoursUrl : frederiksberg ? frederiksbergHoursUrl : shared || finnishCity || oulu || kopavogur || hafnarfjordur || aarhus || stavanger || section.website;
     const supplementaryUrl = savoy ? savoyStatusUrl : kai ? kaiStatusUrl : oulu ? ouluDirectoryUrl(facility.id) : mariehamn ? mariebadExceptions : finstrom ? godbyExceptions : undefined;
     const source = { url, checkedAt };
+    if (plan) {
+      plan(section.id, "hours", officialClosure ? "closure" : snapshot.market + "-timetable", url);
+      continue;
+    }
     if (!canStartSource()) {
       onBudgetReached(facility.id);
       report(`Nordic ${snapshot.market}: source refresh budget reached; preserving unprocessed venues`);
@@ -1345,6 +1369,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       report(`${facility.name} · ${url}${supplementaryUrl ? " · " + supplementaryUrl : ""} · ${sourceDiagnostic(error.message)}`);
     }
   }
+  if (plan) return candidate;
   if (snapshot.market === "is" && canStartSource()) {
     try {
       if (await refreshReykjavikAdmission(candidate, reviewedSeed, checkedAt, requiredPage)) candidate.generatedAt = checkedAt;
@@ -1390,17 +1415,14 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   // The installed Nordic publisher is a 20-minute systemd service. Keep
   // enough headroom for the last in-flight source and publication when a
   // market has many slow or unavailable sources. This is not a coverage gate.
-  let resumeAt;
+  const baseRelease = releaseOf(input);
+  const resumeAt = cursorFile && await readCursor(cursorFile, snapshot, baseRelease);
   let next;
-  if (cursorFile) {
-    try {
-      resumeAt = (await readFile(cursorFile, "utf8")).trim();
-    } catch (error) {
-      if (error.code !== "ENOENT") console.warn(`Nordic refresh cursor unavailable: ${sourceDiagnostic(error.message)}`);
-    }
-  }
   const sourceDeadline = performance.now() + 12 * 60 * 1000;
+  const diagnostics = [];
+  const now = new Date();
   const candidate = await refreshNordicCatalogue(snapshot, {
+    now, report(message) { diagnostics.push(message); console.warn(message); },
     reviewedSeed, canStartSource: () => performance.now() < sourceDeadline,
     resumeAt, onBudgetReached: id => { next = id; },
   });
@@ -1411,18 +1433,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     writeFile(resolve(directory, "catalog.v1.json"), JSON.stringify(candidate) + "\n", { flag: "wx" }),
     writeFile(resolve(directory, "facility-ids.v1.json"), JSON.stringify(index) + "\n", { flag: "wx" }),
   ]);
-  if (cursorFile) {
-    const pending = `${cursorFile}.${randomUUID()}.tmp`;
-    try {
-      if (next) {
-        await writeFile(pending, next + "\n", { flag: "wx", mode: 0o600 });
-        await rename(pending, cursorFile);
-      } else {
-        await rm(cursorFile, { force: true });
-      }
-    } catch (error) {
-      console.warn(`Unable to save Nordic refresh cursor: ${sourceDiagnostic(error.message)}`);
-      await rm(pending, { force: true }).catch(() => {});
-    }
-  }
+  await monitorCandidate(candidate, snapshot, now, diagnostics, refreshNordicCatalogue);
+  if (cursorFile) await proposeCursor(cursorFile, candidate, baseRelease, resumeAt, next);
 }

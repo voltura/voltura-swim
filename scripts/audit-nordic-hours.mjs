@@ -103,7 +103,7 @@ for (const market of codes) {
         else if (evidence.every(a=>a?.source?.checkedAt && a.available===false)) amenityEvidence[key].no++;
         else amenityEvidence[key].unknown++;
       }
-      const status = availability(venue,now,true,venue.sections,{date,minute});
+      const status = availability(venue,now,true,venue.sections,{date,minute,localToday:date});
       if (status.kind === "unconfirmed") counts.appUnconfirmed++;
       const regular = venue.sections.flatMap(section => section.reservationOnly ? [] :
         section.hours.filter(g => g.kind === "swim" && g.week.some(d => d?.some(w=>!w.restricted))).map(g=>({section,g})));
