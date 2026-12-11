@@ -23,6 +23,8 @@ import coverage from "../data/coverage.json" with { type: "json" };
 import babysim from "../data/babysim.json" with { type: "json" };
 import { importRegistered } from "./registered.mjs";
 import { applyReviewedPhotos } from "./reviewed-photos.mjs";
+import { applyTrampoolinSessions } from "./trampoolin-application.mjs";
+import { collectTrampoolinSessions } from "./trampoolin-sessions.mjs";
 import { refreshBabysim } from "./babysim.mjs";
 import { normalizeHolidayRules } from "../src/availability.ts";
 import { applyReviewedSpas } from "../src/model.ts";
@@ -93,6 +95,7 @@ const registeredPrevious = preferPublished && previous !== local
   ? { facilities: [...local?.facilities ?? [], ...previous?.facilities ?? []] }
   : previous;
 const registeredImport = importRegistered(fetchOfficial, trySource, registeredPrevious, stamp, today, baseline);
+const trampoolinImport = trySource("Trampoolin public family swimming", () => collectTrampoolinSessions(fetchOfficial, stamp));
 const previousBabysim = new Map(previous?.facilities.map(facility => [facility.id, facility.babysim]));
 const babysimImport = Promise.all(Object.entries(babysim).map(async ([id, source]) => [
   id, await refreshBabysim(id, source, previousBabysim.get(id), fetchOfficial, trySource, stamp, today),
@@ -338,7 +341,7 @@ for (const facility of byFacility.values()) {
   }
 }
 
-const [medley, registered, verifiedBabysim] = await Promise.all([medleyImport, registeredImport, babysimImport]);
+const [medley, registered, verifiedBabysim, trampoolinSessions] = await Promise.all([medleyImport, registeredImport, babysimImport, trampoolinImport]);
 const municipalityCodes = new Map(geography.municipalities.map(([code, name]) => [name, code]));
 const babysimById = new Map(verifiedBabysim);
 const facilities = [...byFacility.values(), ...medley.venues, ...registered].sort((a, b) => a.name.localeCompare(b.name, "sv"));
@@ -366,6 +369,7 @@ const [cityClasses, medleyClasses] = await Promise.all([
   refreshReviewedAccessibility(facilities, accessibilitySources, previousSections, fetchOfficial, trySource, stamp),
 ]);
 applyClassTimetables(facilities, previous?.facilities ?? [], today, cityClasses, medleyClasses);
+applyTrampoolinSessions(facilities, previous?.facilities ?? [], trampoolinSessions, stamp);
 const directories = [[indoorDirectory, indoor], [outdoorDirectory, outdoor], [indoorStatus, statusIndoor], [outdoorStatus, status]].flatMap(([url, success]) =>
   success ? [{ url, checkedAt: stamp }] : previous?.directories.filter(source => source.url === url) ?? []);
 if (medley.source) directories.push(medley.source);
