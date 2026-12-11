@@ -25,6 +25,8 @@ const blocks = results.map(({summary:s,queue:tasks,repeated,runs,downloads,recei
   </div>
   <details><summary>Unconfirmed sections by reason</summary>${table(Object.entries(s.reasons).map(([reason,sections])=>({reason,sections})))}</details>
   <details><summary>Hours maintenance by section</summary>${table([s.maintenance])}</details>
+  ${s.upcoming?.length ? `<details><summary>Next 30 days · ${s.upcoming.length} sections to check</summary>
+    <p>These are review dates and programme end dates. A rolling schedule may renew automatically.</p>${table(s.upcoming)}</details>` : ""}
   ${discovery ? `<details class="discovery"><summary>Find other sources · ${discovery.length} sections</summary>
     <p>These are leads. Verify the venue and dates. Parent paths are untested. Check sibling pages, PDFs, notices and public posts for images.</p>
     <label>Venue or operator <input type="search" placeholder="Search all sections"></label>

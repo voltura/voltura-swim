@@ -14,6 +14,8 @@ The JSON endpoints are /summary.json, /registry.json, /queue.json and /history.j
 
 ## Maintaining a source
 
+The **Next 30 days** panel and the upcoming array in summary.json show the final published swim programme end date or an earlier recorded review date, in the market's calendar. Check the source before that date. Rolling timetables may extend on their own. An undated swim programme suppresses the end-date warning. A source may still have a review date. The list is advisory and does not change public availability.
+
 Find the venue in the review queue. Expand the extra links or open **Find other sources**. The labels show fields and collector names where known. Search for the section ID, collector name or exact source in the repository. Check the original response and any redirects before changing parsing code.
 
 | What changed | Start here | Keep the change small |

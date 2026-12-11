@@ -172,3 +172,13 @@ test("receipts describe committed database runs, recoveries and matched public p
   assert.equal(third.recovered, 1);
   assert.deepEqual(third.held, []);
 });
+
+test("maintenance window uses the final programme or an earlier source review", async () => {
+  const { reviewWindow } = await import("../scripts/collection-health.mjs");
+  const check = (dates,reviewBy) => reviewWindow(dates.map(validTo=>({kind:"swim",validTo})), {reviewBy}, "2026-12-11");
+  assert.equal(check(["2026-12-12","2027-01-11"]),undefined);
+  assert.equal(check(["2026-12-12",undefined]),undefined);
+  assert.equal(check(["2026-12-10"]),undefined);
+  assert.equal(check(["2027-01-10"]).date,"2027-01-10");
+  assert.deepEqual(check(["2027-05-01"],"2027-01-02"),{date:"2027-01-02",reason:"Source review"});
+});
