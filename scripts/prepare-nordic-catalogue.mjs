@@ -1,3 +1,5 @@
+import { applySelPools, selPoolsThrough, selPoolsUrl, selPoolsVenue } from "./norwegian-sel-pool-hours.mjs";
+import { applyHammerfest, fetchHammerfestPage, hammerfestInEdition, hammerfestVenue } from "./norwegian-hammerfest-pair.mjs";
 import { applyKarmoyBryneFacts, applyKarmoyBryneHours, fetchBryneSchoolDigest, karmoyBryneSources, karmoyBryneThrough, karmoyBryneVenue } from "./norwegian-karmoy-bryne.mjs";
 import { applyRandabergTysvaerFacts, applyRandabergTysvaerHours, randabergTysvaerParts, randabergTysvaerSources, randabergTysvaerVenue } from "./norwegian-randaberg-tysvaer.mjs";
 import { applyOvreEikerFacts, applyOvreEikerHours, fetchOvreEikerSchoolDigest, ovreEikerSources, ovreEikerThrough, ovreEikerVenue } from "./norwegian-ovre-eiker.mjs";
@@ -415,6 +417,8 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   // Finnish-city and Oulu branches run first for their venues and are
   // not in the registry, so no venue is refreshed twice.
   const finnishFailures = new Map();
+  let hammerfestIndex;
+  let selPoolsPage;
   let bergenPage;
   let frederiksbergPages;
   const frederiksbergInScope = snapshot.market === "dk" &&
@@ -450,6 +454,29 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         }
       } catch(error) {
         report(facility.id+" municipal swim: "+sourceDiagnostic(error.message));
+      }
+      continue;
+    }
+    const hammerfest=hammerfestVenue(snapshot.market,facility,section);
+    if(hammerfest) {
+      if(!hammerfestInEdition(checkedAt)) continue;
+      if(!canStartSource()) {
+        onBudgetReached(facility.id);
+        report("Nordic no: source refresh budget reached; preserving unprocessed venues");
+        break;
+      }
+      try {
+        const [indexPage,venuePage]=await Promise.all([
+          hammerfestIndex??=fetchHammerfestPage("index",fetchImpl),
+          fetchHammerfestPage(hammerfest,fetchImpl),
+        ]);
+        if(applyHammerfest(hammerfest,{index:indexPage,venue:venuePage},section,checkedAt)) {
+          validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
+          candidate.facilities[index]=facility;
+          candidate.generatedAt=checkedAt;
+        }
+      } catch(error) {
+        report(facility.id+" Hammerfest evidence: "+sourceDiagnostic(error.message));
       }
       continue;
     }
@@ -620,6 +647,27 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         } catch(error) {
           report(facility.id+" "+kind+": "+sourceDiagnostic(error.message));
         }
+      }
+      continue;
+    }
+    const selPools=selPoolsVenue(snapshot.market,facility,section);
+    if(selPools) {
+      if(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(now)>selPoolsThrough) continue;
+      if(!canStartSource()) {
+        onBudgetReached(facility.id);
+        report("Nordic no: source refresh budget reached; preserving unprocessed venues");
+        break;
+      }
+      try {
+        selPoolsPage??=fetchNordicSource(selPoolsUrl,{fetchImpl});
+        const html=await selPoolsPage;
+        if(applySelPools(selPools,html,section,checkedAt)) {
+          validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
+          candidate.facilities[index]=facility;
+          candidate.generatedAt=checkedAt;
+        }
+      } catch(error) {
+        report(facility.id+" municipal swim: "+sourceDiagnostic(error.message));
       }
       continue;
     }

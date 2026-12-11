@@ -1,0 +1,184 @@
+import { createHash } from "node:crypto";
+import { isDeepStrictEqual as same } from "node:util";
+import { load } from "cheerio";
+import { fetchNordicSource } from "./nordic-source-resilience.mjs";
+
+const operator = "https://www.urheiluhallit.fi/";
+const tariff = operator + "hinnasto/uinti/";
+const from = "2026-12-11";
+const clock = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Helsinki" });
+const normalize = value => value.replace(/\s+/gu, " ").trim();
+const fail = scope => { throw new Error("Urheiluhallit Siltamäki/Vuosaari: " + scope + " differs; re-review"); };
+const priceProof = [2893, "UIMAHALLI HINNASTO", "8b5ae6508efd5bffa49a819d3c42b99fd302a90f4b551143a66dc6c144245b6e"];
+
+export function urheiluhallitExtraProof(url, html, [node, title]) {
+  const $ = load(html ?? "");
+  $("br").replaceWith(" ");
+  const area = $(".elementor-" + node);
+  const hidden = element => element.is("[hidden],[inert],[aria-hidden=true i]") ||
+    /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!important)?\s*(?:;|$)/iu.test(element.attr("style") ?? "");
+  const canonical = $('link[rel="canonical"]');
+  if (area.length !== 1 || canonical.length !== 1 || canonical.attr("href") !== url ||
+      !area.parent().is("body") || area.parents().add(area).toArray().some(element => hidden($(element))) ||
+      area.find("h1").length !== 1 || normalize(area.find("h1").text()) !== title) fail("editorial identity");
+  function visit(item, chunks) {
+    if (item.type === "text") {
+      const t = normalize(item.data);
+      if (t) chunks.push(t);
+      return;
+    }
+    const el = $(item);
+    if (el.is("script,style,noscript,template,iframe") || hidden(el)) return;
+    for (const child of item.children ?? []) visit(child, chunks);
+  }
+  const boundary = ".elementor-location-header,.elementor-location-footer,header,footer";
+  const header = area.prevAll("header.elementor-location-header").first();
+  const footer = area.nextAll("footer.elementor-location-footer").first();
+  if (header.length !== 1 || footer.length !== 1) fail("editorial placement");
+  const chunks = [];
+  visit(area.get(0), chunks);
+  for (const adjacent of area.prevUntil(boundary).add(area.nextUntil(boundary)).toArray()) visit(adjacent, chunks);
+  // Bind visible notices anywhere outside the two exact, opaque footer
+  // chrome blocks. Terse text after a date heading need not name this hall.
+  const chrome = [".elementor-element-6a3b4eb", ".elementor-element-73f4dbd"].map(selector => footer.children(selector));
+  if (chrome.some(block => block.length !== 1) ||
+      !chrome[1].prevAll(".elementor-element-6a3b4eb").is(chrome[0])) fail("footer structure");
+  if (!hidden(footer)) for (const child of footer.contents().toArray()) {
+    if (!chrome.some(block => block.get(0) === child)) visit(child, chunks);
+  }
+  // Shared site navigation/footer need not have identical text. A visible
+  // operational notice there, however, can invalidate this edition too.
+  const operational = /(?:suljettu|suljetaan|pois käytöstä|kiinni|ei (?:ole )?avoinna|poikkeusaukiolo|poikkeava[t]? aukiolo|uintiaika päättyy)/iu;
+  const pool = /(?:uimahalli|allasalue|allashissi|siltamäki|vuosaari|uinti|\bhalli(?:t|n|ssa)?\b)/iu;
+  const candidates = "p,li,aside,[role=alert],[role=status],.notice,.alert";
+  for (const sitePart of header.add(footer).toArray()) {
+    const alerts = $(sitePart).find(candidates).toArray();
+    const direct = (sitePart.children ?? []).filter(node => node.type === "text").map(node => node.data).join(" ");
+    if (!hidden($(sitePart)) && operational.test(direct) && pool.test(direct)) fail("site-wide operational notice");
+    // Generic wrapper text can carry a terse notice with no alert semantics.
+    for (const el of $(sitePart).find("div,section").toArray()) {
+      if ($(el).children().length <= 3 && !$(el).find(candidates + ",nav,div,section").length) alerts.push(el);
+    }
+    for (const alert of alerts) {
+      if ($(alert).parents().toArray().some(element => hidden($(element)))) continue;
+      const notice = [];
+      visit(alert, notice);
+      const text = notice.join(" ");
+      if (operational.test(text) && pool.test(text)) fail("site-wide operational notice");
+    }
+  }
+  return createHash("sha256").update(JSON.stringify(chunks)).digest("hex");
+}
+function check(url, html, proof) {
+  if (urheiluhallitExtraProof(url, html, proof) !== proof[2]) fail(url);
+}
+
+const row = (...bounds) => bounds.map(([start,end]) => ({start,end}));
+const siltEarly = [row([780,1230]),row([390,510],[780,1230]),row([780,1230]),row([390,510],[750,1230]),
+  row([390,720],[810,1230]),row([720,1110]),row([780,1230])];
+// The Monday baby-swim block remains independently published. At its overlap
+// with the holiday general-hours line, only the unambiguous public pieces survive.
+const siltLate = [row([390,510],[780,1230]),siltEarly[1],row([390,1230]),row([390,660],[750,1230]),
+  siltEarly[4],siltEarly[5],siltEarly[6]];
+const vuoEarly = [...Array(5).fill(row([375,1230])),...Array(2).fill(row([600,1230]))];
+const vuoLate = [...vuoEarly.slice(0,5),...Array(2).fill(row([480,1230]))];
+const d = n => "2026-12-" + n;
+const j = n => "2027-01-" + n;
+const commonDates = [[d(24),[]],[d(25),[]],[j("01"),[]]];
+const offers = [
+  { id:"fi-siltamaen-uimahalli", slug:"siltamaki", name:"Siltamäen uimahalli",
+    address:"Jousimiehentie 3, 00740 Helsinki", location:[60.274672404622116,24.98955800354539], lipas:505965,
+    regularProof:[4506,"SILTAMÄEN AUKIOLOAJAT","3faec25ce4ba82b480f6c8e4c79a8e1e17b3a7694b3ae55fef7f92f611725529"],
+    hallProof:[4024,"URHEILUHALLIT SILTAMÄKI","c7ded0393ce13ba2fdfb0a12f7c24a22743c1d8cbf07442b611560d86b29df57"],
+    firstEnd:d(20), secondEnd:j(10), weeks:[siltEarly,siltLate], seedThrough:d(20),
+    dates:[...commonDates,[d(26),row([780,1230])],[d(31),row([390,990])],[j("06"),row([780,1230])],[j("07"),siltEarly[3]]],
+    notes:[
+      "Urheiluhallien 11.12.2026 tarkistetun tiedon mukaan allashissi on toistaiseksi pois käytöstä. Hallin yleinen allaskuvaus kertoo hissistä; varmista sen käyttötilanne ennen käyntiä.",
+      "Uimahallin allasalue, pukuhuoneet ja suihkut ovat katutasossa samassa kerroksessa. Kuntosaliin ei pääse esteettä: sinne ei ole hissiä.",
+      "Maanantain vauvauintien klo 8.30–13.00 aikana uimahalli on suljettu muilta asiakkailta. Yleisuintiin on merkitty vain ristiriidattomat ajat. Koululaisuinnit vaikuttavat jälleen 7.1. alkaen.",
+      "12.12.2026 kuutamouinti klo 18.30–20.00 on erillinen 18 vuotta täyttäneiden tapahtuma; isoon altaaseen vaaditaan 25 m uimataito. Ikäraja ei koske tavallista yleisuintia.",
+    ],
+    swimNote:"Uintiaika päättyy 30 minuuttia ennen hallin sulkemista. Yleistä viimeistä sisäänpääsyaikaa ei ole vahvistettu.",
+    adult:"6,00", reduced:"3,40" },
+  { id:"fi-vuosaaren-uimahalli", slug:"vuosaari", name:"Vuosaaren uimahalli",
+    address:"Vuosaarentie 5, 00980 Helsinki", location:[60.2088488869123,25.1410266042504], lipas:506029,
+    regularProof:[4531,"VUOSAAREN AUKIOLOAJAT","0e33eba1a3613f9fa598b613c9919ec0a8a4ab5cfc16c1f370ed6c670f884d69"],
+    hallProof:[4069,"URHEILUHALLIT VUOSAARI","b7815ccde0b6abeb893773839f6a0ec729fe6d71089f8a52e3af47c9af9b2a2c"],
+    firstEnd:j(24), secondEnd:"2027-02-19", weeks:[vuoEarly,vuoLate], seedThrough:d(23),
+    dates:[...commonDates,[d(26),row([480,1230])],[d(27),row([480,1230])],[d(31),row([375,990])],[j("06"),row([600,1230])]],
+    notes:[
+      "Allasalue 2 on avoinna 24.1.2027 asti; tavallinen viikonlopun yleisuinti alkaa klo 10, koska klo 8–10 on varattu uimakouluille ja uimaseuralle. Poikkeuksena 26.–27.12.2026 yleisöaika alkaa klo 8.",
+      "Urheiluhallien suunnitelman mukaan allasalue 1 avataan uudelleen 25.1.2027; hyppytorni ja virtuaalivesijumppa on ilmoitettu alkaviksi samana päivänä. Tämä ei takaa yksittäisen altaan tai radan vapautta.",
+      "Hallin allaskuvauksen mukaan allasalueilla on allashissit. Tarkista käyttötilanne ja avoinna oleva allasalue ennen käyntiä. Uimataidoton lapsi laskee vesiliukumäkeä vain vanhemman sylissä.",
+    ],
+    swimNote:"Uimahallikohtainen sivu ilmoittaa uintiajan päättyvän 30 min ennen sulkua, yleinen poikkeuspäiväohje 15 min ennen. Tähän on merkitty aikaisempi 30 min raja; viimeistä sisäänpääsyä ei ole vahvistettu.",
+    adult:"6,50", reduced:"3,70" },
+];
+function programme(spec, source) {
+  const secondStart = spec.slug === "siltamaki" ? d(21) : j(25);
+  const groups = spec.weeks.flatMap((week,i) => {
+    const base = { source, validFrom:i ? secondStart : from, validTo:i ? spec.secondEnd : spec.firstEnd };
+    return [
+      { ...base,label:"Yleisuinti",kind:"swim",facilityOnly:true,week,notes:[spec.swimNote] },
+      { ...base,label:"Sisäänpääsy",kind:"entry",week:Array(7).fill(null),notes:[] },
+    ];
+  });
+  const exceptions = spec.dates.flatMap(([day,intervals]) => [
+    { from:day,to:day,label:"Yleisuinti",kind:"swim",intervals },
+    { from:day,to:day,label:"Sisäänpääsy",kind:"entry",...(intervals.length ? {unconfirmed:true} : {intervals:[]}) },
+  ]);
+  return { hours:groups, exceptions };
+}
+function visitor(spec, section, source) {
+  const fields = {}, sources = {};
+  const old = section.sources.visit, seen = section.visit ?? {notes:[], links:[]};
+  if (!old || old.url === source.url && Date.parse(old.checkedAt) <= Date.parse(source.checkedAt)) {
+    const links = [[spec.hall,"Hallin altaat, kuvat ja esteettömyys"],[tariff,"Uinnin hinnasto"]].filter(([url]) => !seen.links.some(link => link.url === url));
+    fields.visit = {...seen, notes:[...new Set([...seen.notes,...spec.notes])], links:[...seen.links,...links.map(([url,title]) => ({url,title}))]};
+    sources.visit = source;
+  }
+  const admission = {url:tariff,checkedAt:source.checkedAt,title:"Uinnin kertaliput",scope:"Tavallinen yleisuinti",
+    prices:["Aikuinen: "+spec.adult+" €","Alennusryhmä: "+spec.reduced+" €"],
+    terms:["Alle 7-vuotiaat lapset pääsevät maksutta. Lapsen alennushinta koskee 7–16-vuotiaita."]};
+  const existing = section.admission ?? [];
+  if (!existing.length || existing.length === 1 && same({...existing[0],checkedAt:source.checkedAt},admission) &&
+      Date.parse(existing[0].checkedAt) <= Date.parse(source.checkedAt)) fields.admission = [admission];
+  return { fields, sources };
+}
+
+export const scopedUrheiluhallitPools = offers.map(spec => {
+  const url = operator + "aukioloajat/" + spec.slug + "/";
+  spec.hall = operator + "hallit/" + spec.slug + "/";
+  return {
+    id:spec.id,url,
+    matches(f,s) {
+      return f.id === spec.id && f.name === spec.name && f.operator === "Helsinki" && f.municipality === "Helsinki" &&
+        f.municipalityCode === "091" && !f.upcoming && f.sections.length === 1 && s.id === spec.id &&
+        s.name === spec.name && s.website === spec.hall && s.environment === "indoor" && s.address === spec.address &&
+        s.location?.length === 2 && s.location.every(Number.isFinite) &&
+        Math.abs(s.location[0] - spec.location[0]) <= 0.00025 && Math.abs(s.location[1] - spec.location[1]) <= 0.0005 &&
+        s.sources.facts?.url === "https://api.lipas.fi/v1/sports-places/" + spec.lipas && s.sources.hours?.url === url;
+    },
+    extra({fetchImpl}) { return Promise.all([spec.hall,tariff].map(page => fetchNordicSource(page,{fetchImpl}))); },
+    parse(html,source,id,extra) {
+      const at = new Date(source?.checkedAt ?? "");
+      const local = Number.isFinite(at.getTime()) ? clock.format(at) : "";
+      if (id !== spec.id || source?.url !== url || local < from || local > (spec.slug === "siltamaki" ? spec.secondEnd : spec.firstEnd)) fail("edition");
+      check(url,html,spec.regularProof);
+      check(spec.hall,extra?.[0],spec.hallProof);
+      check(tariff,extra?.[1],priceProof);
+      return programme(spec,source);
+    },
+    ownsPrevious(section,parsed,now) {
+      const proof = section.sources.hours, stamp = "2026-12-07T18:34:10.479Z";
+      if (section.holidays.length || section.sources.hoursSupplement || Date.parse(proof.checkedAt) > now.getTime()) return false;
+      const legacy = { label:"Yleisöuinti",kind:"swim",week:spec.weeks[0],validFrom:d("07"),validTo:spec.seedThrough,
+        notes:[],source:{url,checkedAt:stamp} };
+      if (proof.checkedAt === stamp && same(section.hours,[legacy]) && !section.exceptions.length) return true;
+      const comparison = rows => rows.map(h => ({...h,source:{...h.source,checkedAt:""}}));
+      return section.hours.every(h => h.source.checkedAt === proof.checkedAt) &&
+        same(comparison(section.hours),comparison(parsed.hours)) && same(section.exceptions,parsed.exceptions);
+    },
+    visitor(section,source) { return visitor(spec,section,source); },
+  };
+});
