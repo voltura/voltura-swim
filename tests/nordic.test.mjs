@@ -944,7 +944,7 @@ test("Icelandic wiring registry covers exactly the 83 validated venues", async (
   // Garðabær fetches a holiday page, Grundarfjörður checks English, and Vök verifies water-out.
   assert.deepEqual(
     icelandPools.filter(entry => entry.extraUrl).map(entry => entry.slug).sort(),
-    ["alftaneslaug", "asgardslaug", "bardslaug", "grundarfjordur", "urridaholtslaug", "vok-baths"],
+    ["alftaneslaug", "asgardslaug", "bardslaug", "grundarfjordur", "thorlakshofn", "urridaholtslaug", "vok-baths"],
   );
 });
 

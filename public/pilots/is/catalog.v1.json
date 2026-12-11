@@ -21358,7 +21358,7 @@
           ],
           "hours": [
             {
-              "label": "Almennur opnunartími",
+              "label": "Vetraropnun",
               "kind": "swim",
               "week": [
                 [
@@ -21404,17 +21404,69 @@
                   }
                 ]
               ],
-              "validFrom": "2026-12-07",
-              "validTo": "2026-12-22",
+              "validFrom": "2026-12-08",
+              "validTo": "2027-01-31",
               "source": {
-                "url": "https://www.olfus.is/is/mannlif/gestir-og-gangandi/sundlaug-thorlakshafnar",
-                "checkedAt": "2026-12-07T16:58:48.450Z"
+                "url": "https://sundlaugar.is/sundlaugasafn/thorlakshofn/",
+                "checkedAt": "2026-12-11T11:28:53.676Z"
               },
               "notes": []
             }
           ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 960
+                }
+              ]
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 720
+                }
+              ]
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 720
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": []
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -21479,8 +21531,8 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://www.olfus.is/is/mannlif/gestir-og-gangandi/sundlaug-thorlakshafnar",
-              "checkedAt": "2026-12-07T16:58:48.450Z"
+              "url": "https://sundlaugar.is/sundlaugasafn/thorlakshofn/",
+              "checkedAt": "2026-12-11T11:28:53.676Z"
             },
             "facts": {
               "url": "https://www.olfus.is/is/thjonustan/tomstundastarf/sundlaug-thorlakshafnar",
@@ -21493,6 +21545,10 @@
             "poolMeasurements": {
               "url": "https://www.olfus.is/is/thjonustan/tomstundastarf/sundlaug-thorlakshafnar",
               "checkedAt": "2026-12-10T22:30:00.000Z"
+            },
+            "specialHours": {
+              "url": "https://www.olfus.is/is/frettir/opnunartimi-ithrottamidstodvar-thorlakshafnar-um-jol-og-aramot",
+              "checkedAt": "2026-12-11T11:28:53.676Z"
             }
           },
           "visit": {
