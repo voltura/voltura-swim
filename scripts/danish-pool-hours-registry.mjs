@@ -124,7 +124,12 @@ import { funenPoolHours } from "./funen-pool-hours.mjs";
 import { northJutlandPools } from "./north-jutland-swim-hours.mjs";
 import { mariagerfjordPools } from "./mariagerfjord-pool-hours.mjs";
 
+import { danish42Pools } from "./danish-42-pool-hours.mjs";
+
+export const danish42WiredIds = new Set(danish42Pools.map(entry => entry.id));
+
 export const danishPools = [
+  ...danish42Pools,
   ...holbaekGriffenPools,
   ...greveHilleroedPools,
   ...easternMunicipalPools,
