@@ -8,6 +8,7 @@ import { ostfoldbadetPool } from "./norwegian-ostfoldbadet-hours.mjs";
 import { sarpsborgPool } from "./norwegian-sarpsborg-pool-hours.mjs";
 import { knapstadPool } from "./norwegian-knapstad-pool-hours.mjs";
 import { porsgrunnPools } from "./norwegian-porsgrunn-pool-hours.mjs";
+import { roykenbadetPool } from "./norwegian-roykenbadet-hours.mjs";
 // Norwegian municipal pool-hour adapters (round 5, 2026-12-08/09) — WIRED 2026-12-09 (see Status below).
 // Round 1–4 venues (see round-4 file header) plus round-5 changes:
 // - Risenga + Holmen (Asker) NEW, Christmas exceptions only (weeks 52–53,
@@ -2387,6 +2388,7 @@ export const norwegianPools = [
   knapstadPool,
   { id: "no-algard-svommehall", url: algardClosureUrl, parse: parseAlgardClosure, through: algardClosureThrough },
   ...porsgrunnPools,
+  roykenbadetPool,
   ...baerumHolidayPools,
   { id: "no-tromsobadet", url: tromsobadetPoolUrl, parse: parseTromsobadetPool },
   { id: "no-jessheimbadet", url: jessheimbadetPoolUrl, parse: parseJessheimbadetPool, browser: true },
