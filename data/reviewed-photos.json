@@ -7376,6 +7376,12 @@
       "source": "https://www.visitrauma.fi/en/destinations/rauma-city-lakeside-seaside-saunas/",
       "publisher": "visitrauma.fi",
       "caption": "Exteriör"
+    },
+    {
+      "url": "https://www.rauma.fi/wp-content/uploads/2024/06/noitajarven-ranta-3-928x575.jpg",
+      "source": "https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilat-ja-paikat/uimapaikat-ja-rantasaunat/",
+      "publisher": "Rauman kaupunki",
+      "caption": "Noitajärven laituri"
     }
   ],
   "fi-vaajakosken-uimahalli-wellamo": [
@@ -8619,6 +8625,12 @@
       "source": "https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilat-ja-paikat/uimapaikat-ja-rantasaunat/",
       "publisher": "rauma.fi",
       "caption": "Exteriör"
+    },
+    {
+      "url": "https://www.rauma.fi/wp-content/uploads/2024/06/tenhonperan-grillipaikka-928x575.jpg",
+      "source": "https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilat-ja-paikat/uimapaikat-ja-rantasaunat/",
+      "publisher": "Rauman kaupunki",
+      "caption": "Tenhonperän grillipaikka"
     }
   ],
   "fi-uimahalli-heikinhalli": [
@@ -9255,12 +9267,32 @@
       "caption": "Exteriör"
     }
   ],
+  "fi-lillonkarin-rantasauna-rauma": [
+    {
+      "url": "https://www.rauma.fi/wp-content/uploads/2024/05/lillonkarin-saunarakennus-928x575.jpg",
+      "source": "https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilat-ja-paikat/uimapaikat-ja-rantasaunat/",
+      "publisher": "Rauman kaupunki",
+      "caption": "Lillonkarin saunarakennus"
+    },
+    {
+      "url": "https://www.rauma.fi/wp-content/uploads/2024/06/lillonkari_piha-alue-774x575.jpg",
+      "source": "https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilat-ja-paikat/uimapaikat-ja-rantasaunat/",
+      "publisher": "Rauman kaupunki",
+      "caption": "Lillonkarin rantasaunan piha"
+    }
+  ],
   "fi-pitkajarven-rantasauna-rauma": [
     {
-      "url": "https://www.rauma.fi/wp-content/uploads/2024/06/mantereenpaan_sauna_rantaan.jpg",
+      "url": "https://www.rauma.fi/wp-content/uploads/2024/06/pitkajarvi-saunasivusta-928x575.jpg",
       "source": "https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilat-ja-paikat/uimapaikat-ja-rantasaunat/",
-      "publisher": "rauma.fi",
-      "caption": "Exteriör"
+      "publisher": "Rauman kaupunki",
+      "caption": "Pitkäjärven rantasauna sivulta"
+    },
+    {
+      "url": "https://www.rauma.fi/wp-content/uploads/2024/06/pitkajarvi-laituri-928x575.jpg",
+      "source": "https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilat-ja-paikat/uimapaikat-ja-rantasaunat/",
+      "publisher": "Rauman kaupunki",
+      "caption": "Pitkäjärven laituri"
     }
   ],
   "fi-kupittaan-uimala": [

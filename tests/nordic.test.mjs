@@ -1073,10 +1073,10 @@ const danishPages = {
 };
 const danishNow = new Date("2026-12-08T17:00:00Z");
 
-test("Danish wiring registry covers the 63 reviewed venue adapters", async () => {
+test("Danish wiring registry covers the 67 reviewed venue adapters", async () => {
   const snapshot = await pilot("dk");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  assert.equal(danishPools.length, 63);
+  assert.equal(danishPools.length, 67);
   assert.equal(new Set(danishPools.map(entry => entry.id)).size, danishPools.length);
   for (const entry of danishPools) {
     assert.ok(ids.has(entry.id), entry.id);
@@ -1298,10 +1298,10 @@ const finnishPages = {
 };
 const finnishNow = new Date("2026-12-08T17:00:00Z");
 
-test("Finnish wiring registry covers exactly the 76 validated venues", async () => {
+test("Finnish wiring registry covers exactly the 78 validated venues", async () => {
   const snapshot = await pilot("fi");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  assert.equal(finnishPools.length, 76);
+  assert.equal(finnishPools.length, 78);
   assert.equal(finnishPools.filter(entry => entry.id === "fi-saarijarven-uimahalli" && typeof entry.extra === "function").length, 1);
   assert.equal(new Set(finnishPools.map(entry => entry.id)).size, finnishPools.length);
   for (const entry of finnishPools) {
@@ -1313,7 +1313,7 @@ test("Finnish wiring registry covers exactly the 76 validated venues", async () 
   }
   // These venues use a direct supplemental page URL.
   assert.deepEqual(finnishPools.filter(entry => entry.extraUrl).map(entry => entry.id).sort(), [
-    "fi-aanekosken-uimahalli-vesivelho", "fi-hameenlinnan-uimahalli", "fi-inkeroisten-uimahalli",
+    "fi-aanekosken-uimahalli-vesivelho", "fi-alavuden-uimahalli", "fi-hameenlinnan-uimahalli", "fi-inkeroisten-uimahalli",
     "fi-kuusankosken-uimahalli", "fi-lammin-uimahalli", "fi-lappeenrannan-uimahalli",
     "fi-lauritsalan-uimahalli",
     "fi-leivonmaen-uimahalli", "fi-levi-hotel-spa", "fi-nokian-uimahalli",

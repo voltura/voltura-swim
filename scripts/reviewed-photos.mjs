@@ -4,13 +4,40 @@ import reviewedPhotos from "../data/reviewed-photos.json" with { type: "json" };
 // collections keep their current cover precedence and empty-section fallback.
 const coverEligible = photo => !photo.license || photo.cover !== false;
 
+// The operator's shared gallery places this exact old image under Mantereenpaa,
+// not Pitkajarvi. Keep this single correction pinned to both venues' identities
+// and to the exact old and correct image URLs; do not strip unrelated photos.
+const raumaSaunaSource = "https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilat-ja-paikat/uimapaikat-ja-rantasaunat/";
+const wrongPitkajarviUrl = "https://www.rauma.fi/wp-content/uploads/2024/06/mantereenpaan_sauna_rantaan.jpg";
+const correctPitkajarviUrl = "https://www.rauma.fi/wp-content/uploads/2024/06/pitkajarvi-saunasivusta-928x575.jpg";
+
+function correctRaumaSaunaPhoto(facility, section, photos, additions) {
+  const fix = additions.find(photo => photo.url === correctPitkajarviUrl && photo.source === raumaSaunaSource);
+  const wrong = photo => photo.url === wrongPitkajarviUrl && photo.source === raumaSaunaSource;
+  if (!fix || facility.municipalityCode !== "684" || facility.id !== "fi-pitkajarven-rantasauna-rauma" ||
+      section.id !== facility.id || !photos.some(wrong)) return photos;
+  const hasCorrect = photos.some(photo => photo.url === fix.url);
+  const hasGoodCover = photos.some(photo => !wrong(photo) && photo.cover);
+  const moveCover = !hasGoodCover && photos.some(photo => wrong(photo) && photo.cover);
+  if (hasCorrect) return photos.filter(photo => !wrong(photo)).map(photo =>
+    moveCover && photo.url === fix.url ? { ...photo, cover: true } : photo);
+  let replaced = false;
+  return photos.flatMap(photo => {
+    if (!wrong(photo)) return [photo];
+    if (replaced) return [];
+    replaced = true;
+    return [{ ...fix, cover: moveCover }];
+  });
+}
+
 export function applyReviewedPhotos(facilities, sources = reviewedPhotos) {
   let changed = 0;
   for (const facility of facilities) for (const section of facility.sections) {
     const additions = sources[section.id];
     if (!Array.isArray(additions) || !additions.length) continue;
 
-    const previousPhotos = section.photos ?? [];
+    const baseline = section.photos ?? [];
+    const previousPhotos = correctRaumaSaunaPhoto(facility, section, baseline, additions);
     const previews = new Map(additions.filter(photo => photo.preview).map(photo => [photo.url, photo.preview]));
     const licensed = new Map(additions.filter(photo => photo.license).map(photo => [photo.url, photo]));
     let attributionChanged = false;
@@ -48,7 +75,7 @@ export function applyReviewedPhotos(facilities, sources = reviewedPhotos) {
         return { ...photo, cover };
       });
     }
-    if (!extra.length && !coverChanged && !attributionChanged) continue;
+    if (previousPhotos === baseline && !extra.length && !coverChanged && !attributionChanged) continue;
     section.photos = updated;
     changed += extra.length || 1;
   }

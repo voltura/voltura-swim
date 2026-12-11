@@ -1,3 +1,4 @@
+import { bornholmPools } from "./bornholm-pool-hours.mjs";
 // Wired registry — scripts/prepare-nordic-catalogue.mjs refreshes exactly
 // these Danish venues. One entry per venue: { id, url, parse, extra? } where `id`
 // is the catalogue facility id in public/pilots/dk/catalog.v1.json, `url`
@@ -118,9 +119,12 @@ import { odsherredPools } from "./odsherred-pool-hours.mjs";
 import { funenPoolHours } from "./funen-pool-hours.mjs";
 
 import { northJutlandPools } from "./north-jutland-swim-hours.mjs";
+import { mariagerfjordPools } from "./mariagerfjord-pool-hours.mjs";
 
 export const danishPools = [
   ...northJutlandPools,
+  ...bornholmPools,
+  ...mariagerfjordPools,
   ...odsherredPools,
   ...funenPoolHours,
   boerkopPool,
