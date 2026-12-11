@@ -19,7 +19,7 @@ const norms=text=>text.replace(/\s+/gu," ").trim();
 const sha=data=>createHash("sha256").update(JSON.stringify(data)).digest("hex");
 const fail=scope=>{throw new Error("Jokihelmi: "+scope+" muuttunut; tarkista lähde uudelleen");};
 const cssRevision="7814bbf366ee8793a111355d28861025123450d0d0d30d1c705ec8112e0bd83e";
-const reviewedProjection="0f140f442e550edcfa7e9350b98d229e8143ea09227d66d1df64c8e7eb5ef328";
+const reviewedProjection="9cc4be04a7fe3b16bfbf7ac2fef1c943df49e49b3b03dd42ab887cfc12c3e02b";
 const closedUi = tag=>tag.is("script,style,noscript,template,iframe,[hidden],[inert],[aria-hidden=true i],.hidden,.d-none")||
   /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!important)?\s*(?:;|$)/iu.test(tag.attr("style")??"");
 export function jokihelmiProjection(html) {
@@ -37,11 +37,30 @@ export function jokihelmiProjection(html) {
   const css={links:styles.toArray().map(e=>Object.entries(e.attribs).sort()),
     styles:$("style").toArray().map(e=>[Object.entries(e.attribs).sort(),norms($(e).text())])};
   if(sha(css)!==cssRevision)fail("tyylitiedostot");
-  const bits=[];
+  // This operator publishes ordinary hours and tariffs in accessible,
+  // user-expandable panels. Only their exact collapsed state is exempt from
+  // the hidden check; any independently hidden schedule/content still fails.
+  const panelIds=["aukioloajat","aikuiset","lapset-4-17v-ja-padasjokelaiset-elakelaiset",
+    "kuntosali","ohjaus-ja-tilausuinnit"];
+  const panels=article.find(".accordion > .accordion-item > .accordion-panel").toArray();
+  if(panels.length!==panelIds.length||main.find(".accordion-panel,.accordion-trigger").length!==panelIds.length*2)
+    fail("aukiolo- ja hintapaneelit");
+  for(const [i,panel] of panels.entries()){
+    const id=panelIds[i], tag=$(panel), trigger=tag.parent().find("button.accordion-trigger");
+    if(tag.attr("id")!==id||tag.attr("class")!=="accordion-panel"||tag.attr("role")!=="region"||
+      tag.attr("aria-labelledby")!=="accordion-"+id||tag.attr("hidden")===undefined||
+      tag.is("[inert],[aria-hidden=true i],[style]")||tag.parents().toArray().some(e=>closedUi($(e)))||
+      trigger.length!==1||trigger.attr("id")!=="accordion-"+id||trigger.attr("aria-controls")!==id||
+      trigger.attr("aria-expanded")!=="false"||trigger.is("[disabled],[aria-disabled=true i]")||
+      trigger.parents().add(trigger).toArray().some(e=>closedUi($(e)))||
+      main.find('[id="'+id+'"],[id="accordion-'+id+'"]').length!==2)fail("aukiolo- ja hintapaneelit");
+  }
+  const expandedOnClick=new Set(panels), bits=[];
   function read(node, output=bits) {
     if(node.type==="text"){const t=norms(node.data);if(t)output.push(t);return;}
     const tag=$(node);
-    if(closedUi(tag))return;
+    if(expandedOnClick.has(node))output.push(["expandable",tag.attr("id")]);
+    else if(closedUi(tag))return;
     if(tag.is("a[href]"))output.push(["link",new URL(tag.attr("href"),jokihelmiUrl).href]);
     // Posters can carry operational text in a graphic (including a CSS
     // background) with no text node. Bind visible presentation metadata;
