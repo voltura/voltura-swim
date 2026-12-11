@@ -9054,8 +9054,8 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://mos.is/mannlif/ithrottir-og-utivist/sundlaugar/",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://mos.is/mannlif/um-mosfellsbae/frettir/pistill-baejarstjora-november-2026/",
+              "checkedAt": "2026-12-11T12:16:12.989Z"
             },
             "poolMeasurements": {
               "url": "https://mos.is/mannlif/ithrottir-og-utivist/sundlaugar/",
@@ -9068,7 +9068,8 @@
               "25 m keppnislaug, innisundlaug með stillanlegum botni, barnalaug og vaðlaug, þrjár vatnsrennibrautir.",
               "Tveir heitir pottar, nuddpottur og kaldur pottur; vatnsgufa, infrarauð gufa og hefðbundin gufa — en engin þurr sána.",
               "Innisundlaugin er notuð fyrir skólasund alla virka daga yfir veturinn (mán./fim./fös. til 18:00, þri./mið. til 20:00). Klórkerfið kemur í veg fyrir myndun algengra ofnæmisvalda.",
-              "Börn 0-17 ára, öryrkjar og ellilífeyrisþegar fá frítt í sund."
+              "Börn 0-17 ára, öryrkjar og ellilífeyrisþegar fá frítt í sund.",
+              "Í pistli bæjarstjóra 1. desember 2026 kemur fram að rennibrautirnar hafi verið opnaðar aftur eftir viðhald."
             ],
             "links": [
               {
@@ -9078,6 +9079,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/lagafellslaug"
+              },
+              {
+                "title": "Rennibrautir opnar á ný",
+                "url": "https://mos.is/mannlif/um-mosfellsbae/frettir/pistill-baejarstjora-november-2026/"
               }
             ]
           },
@@ -9092,6 +9097,22 @@
               "publisher": "mos.is",
               "caption": "Utomhuspool",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://mos.is/mannlif/ithrottir-og-utivist/sundlaugar/",
+              "checkedAt": "2026-12-11T12:16:12.989Z",
+              "title": "Gjaldskrá sundlauga Mosfellsbæjar 2026",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.300 ISK",
+                "Börn 0–17 ára ókeypis",
+                "Gestir 67 ára og eldri og öryrkjar ókeypis"
+              ],
+              "terms": [
+                "Viðeigandi skilríki/skírteini fyrir 67 ára og eldri og öryrkja. Leiga á handklæði eða sundfötum 1.100 ISK hvort."
+              ]
             }
           ]
         }
@@ -15839,7 +15860,7 @@
             },
             "visit": {
               "url": "https://www.reykjanesbaer.is/mannlif/sundlaugar/stapalaug",
-              "checkedAt": "2026-12-10T21:26:00.000Z"
+              "checkedAt": "2026-12-11T12:16:12.989Z"
             },
             "poolMeasurements": {
               "url": "https://www.reykjanesbaer.is/mannlif/sundlaugar/stapalaug",
@@ -15852,7 +15873,8 @@
               "Two outdoor hot tubs, one cold tub, two wading pools (one indoor, one outdoor).",
               "Steam room and infrared cabin on site.",
               "Public opening is outside school swimming.",
-              "No gym, cafe, classes or accessibility detail listed on the operator page."
+              "No gym, cafe, classes or accessibility detail listed on the operator page.",
+              "Sveitarfélagið skráir 25 m laug, inni- og útivaðlón, tvo útihitaða potta, einn kaldan pott og gufubað."
             ],
             "links": [
               {
@@ -15866,6 +15888,10 @@
               {
                 "url": "https://eldri.reykjanesbaer.is/is/thjonusta/ithrottir-tomstundir/ithrottamannvirki",
                 "title": "Opnun á almennum frídögum"
+              },
+              {
+                "title": "Aðstaða Stapalaugar",
+                "url": "https://www.reykjanesbaer.is/mannlif/sundlaugar/stapalaug"
               }
             ]
           },
@@ -15880,6 +15906,22 @@
               "publisher": "sundlaugar.is",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.reykjanesbaer.is/reykjanesbaer/fjarmal/gjaldskra-2026",
+              "checkedAt": "2026-12-11T12:16:12.989Z",
+              "title": "Gjaldskrá sundlauga Reykjanesbæjar 2026",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.300 ISK",
+                "Börn 10–18 ára 240 ISK",
+                "67 ára og eldri og öryrkjar 240 ISK"
+              ],
+              "terms": [
+                "Frítt undir 10 ára aldri samkvæmt gjaldskrá. Börn 10–18 ára búsett í Reykjanesbæ fá fría ársáfyllingu gegn útgefnu aðgangskorti. Kortagjald á aðeins við áfyllingar á fjölskipta- og árskortum."
+              ]
             }
           ]
         }
@@ -17652,6 +17694,21 @@
               "caption": "Simbassäng",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.mulathing.is/is/stjornsysla/fjarmal/gjaldskrar",
+              "checkedAt": "2026-12-11T12:16:12.989Z",
+              "title": "Gjaldskrá sundlauga Múlaþings 2026",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 18 ára og eldri 1.220 ISK",
+                "Börn utan Múlaþings 420 ISK"
+              ],
+              "terms": [
+                "50% afsláttur fyrir eldri borgara og öryrkja gegn viðeigandi skilríkjum. Sveitarfélagið tilgreinir frítt í sund fyrir börn 0–18 ára með lögheimili í Múlaþingi."
+              ]
+            }
           ]
         }
       ]
@@ -18507,6 +18564,21 @@
               "publisher": "mulathing.is",
               "caption": "Utomhuspool",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.mulathing.is/is/stjornsysla/fjarmal/gjaldskrar",
+              "checkedAt": "2026-12-11T12:16:12.989Z",
+              "title": "Gjaldskrá sundlauga Múlaþings 2026",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 18 ára og eldri 1.220 ISK",
+                "Börn utan Múlaþings 420 ISK"
+              ],
+              "terms": [
+                "50% afsláttur fyrir eldri borgara og öryrkja gegn viðeigandi skilríkjum. Sveitarfélagið tilgreinir frítt í sund fyrir börn 0–18 ára með lögheimili í Múlaþingi."
+              ]
             }
           ]
         }
@@ -20725,6 +20797,22 @@
               "caption": "Simbassäng",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.reykjanesbaer.is/reykjanesbaer/fjarmal/gjaldskra-2026",
+              "checkedAt": "2026-12-11T12:16:12.989Z",
+              "title": "Gjaldskrá sundlauga Reykjanesbæjar 2026",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.300 ISK",
+                "Börn 10–18 ára 240 ISK",
+                "67 ára og eldri og öryrkjar 240 ISK"
+              ],
+              "terms": [
+                "Frítt undir 10 ára aldri samkvæmt gjaldskrá. Börn 10–18 ára búsett í Reykjanesbæ fá fría ársáfyllingu gegn útgefnu aðgangskorti. Kortagjald á aðeins við áfyllingar á fjölskipta- og árskortum."
+              ]
+            }
           ]
         }
       ]
@@ -20822,8 +20910,8 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.fjallabyggd.is/is/thjonusta/ithrottir-og-tomstundastarf/ithrottamidstod-fjallabyggdar",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.fjallabyggd.is/is/mannlif/upplifdu-fjallabyggd-i-sumar/upplifun/afthreying-og-utivist/sundlaugar-fjallabyggdar",
+              "checkedAt": "2026-12-11T12:16:12.989Z"
             },
             "poolMeasurements": {
               "url": "https://www.fjallabyggd.is/is/thjonusta/ithrottir-og-tomstundastarf/ithrottamidstod-fjallabyggdar",
@@ -20834,7 +20922,8 @@
             "notes": [
               "Tveir heitir pottar 38°C (með nuddi) og 40°C; sauna og kalt kar; fosslaug, barnalaug og tvær rennibrautir (3,5 m snákur og 52,5 m svarthol).",
               "Sala ofan í laugarnar lýkur 15 mínútum fyrir lokun.",
-              "Líkamsræktarsalur (tækjasalur) í íþróttahúsi."
+              "Líkamsræktarsalur (tækjasalur) í íþróttahúsi.",
+              "Útilaugin er 25 × 8 m. Nuddpotturinn er 38 °C og hinn heiti potturinn 40 °C."
             ],
             "links": [
               {
@@ -20844,6 +20933,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/sundlaug-olafsfjardar"
+              },
+              {
+                "title": "Málsetningar og aðstaða Ólafsfjarðar",
+                "url": "https://www.fjallabyggd.is/is/mannlif/upplifdu-fjallabyggd-i-sumar/upplifun/afthreying-og-utivist/sundlaugar-fjallabyggdar"
               }
             ]
           },
@@ -20860,6 +20953,22 @@
               "publisher": "ferdalag.is",
               "caption": "Vattenrutschbana",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.fjallabyggd.is/static/research/files/1770904480-gjaldskra-ithrottamidstodvar-2026.pdf",
+              "checkedAt": "2026-12-11T12:16:12.989Z",
+              "title": "Gjaldskrá íþróttamiðstöðva Fjallabyggðar 2026",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.090 ISK",
+                "Börn 520 ISK",
+                "Gestir 67 ára og eldri og öryrkjar 520 ISK"
+              ],
+              "terms": [
+                "Aðgangur að tækjasal hefur sérgjald og innifelur sund."
+              ]
             }
           ]
         }
@@ -21691,7 +21800,7 @@
             },
             "visit": {
               "url": "https://www.fjallabyggd.is/is/thjonusta/ithrottir-og-tomstundastarf/ithrottamidstod-fjallabyggdar",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "checkedAt": "2026-12-11T12:16:12.989Z"
             },
             "poolMeasurements": {
               "url": "https://www.fjallabyggd.is/is/thjonusta/ithrottir-og-tomstundastarf/ithrottamidstod-fjallabyggdar",
@@ -21702,7 +21811,8 @@
             "notes": [
               "Innilaug 10 x 25 m; útisvæði með stórum potti með nuddi, köldu kari og sánu.",
               "Fjölnota íþróttasalur og tækjasalur.",
-              "Sala ofan í laugarnar lýkur 15 mínútum fyrir lokun."
+              "Sala ofan í laugarnar lýkur 15 mínútum fyrir lokun.",
+              "Innilaugin er 25 × 10 m. Á útisvæðinu er nuddpottur, kaldur pottur og sána samkvæmt sveitarfélaginu."
             ],
             "links": [
               {
@@ -21728,6 +21838,22 @@
               "publisher": "fjallabyggd.is",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.fjallabyggd.is/static/research/files/1770904480-gjaldskra-ithrottamidstodvar-2026.pdf",
+              "checkedAt": "2026-12-11T12:16:12.989Z",
+              "title": "Gjaldskrá íþróttamiðstöðva Fjallabyggðar 2026",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.090 ISK",
+                "Börn 520 ISK",
+                "Gestir 67 ára og eldri og öryrkjar 520 ISK"
+              ],
+              "terms": [
+                "Aðgangur að tækjasal hefur sérgjald og innifelur sund."
+              ]
             }
           ]
         }
@@ -25081,13 +25207,14 @@
               "checkedAt": "2026-12-10T21:30:00Z"
             },
             "visit": {
-              "url": "https://www.mulathing.is/is/thjonusta/ithrottir-og-fristundir/ithrottamidstod",
-              "checkedAt": "2026-12-10T21:30:00Z"
+              "url": "https://www.mulathing.is/is/stjornsysla/sveitarstjorn-rad-og-stjornir/fundargerdir/heimastjorn-djupavogs/4592",
+              "checkedAt": "2026-12-11T12:16:12.989Z"
             }
           },
           "visit": {
             "notes": [
-              "Sports centre with well-equipped sports hall, fitness room (þreksalur) and pool with hot tubs (plural)."
+              "Sports centre with well-equipped sports hall, fitness room (þreksalur) and pool with hot tubs (plural).",
+              "Heimastjórn 7. desember 2026 segir viðhaldi að mestu lokið og nýja sánu opna sama dag. Ekki kemur fram hvaða dag stóra sundlaugin opnaði aftur."
             ],
             "links": [
               {
@@ -25097,6 +25224,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/sundlaugin-djupavogi"
+              },
+              {
+                "title": "Fréttir af viðhaldi sundlaugar",
+                "url": "https://www.mulathing.is/is/stjornsysla/sveitarstjorn-rad-og-stjornir/fundargerdir/heimastjorn-djupavogs/4592"
               }
             ]
           },
@@ -25113,6 +25244,21 @@
               "publisher": "Andrés Skúlason",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.mulathing.is/is/stjornsysla/fjarmal/gjaldskrar",
+              "checkedAt": "2026-12-11T12:16:12.989Z",
+              "title": "Gjaldskrá sundlauga Múlaþings 2026",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 18 ára og eldri 1.220 ISK",
+                "Börn utan Múlaþings 420 ISK"
+              ],
+              "terms": [
+                "50% afsláttur fyrir eldri borgara og öryrkja gegn viðeigandi skilríkjum. Sveitarfélagið tilgreinir frítt í sund fyrir börn 0–18 ára með lögheimili í Múlaþingi."
+              ]
             }
           ]
         }
@@ -31577,6 +31723,22 @@
               "caption": "Vattenrutschbana",
               "cover": false
             }
+          ],
+          "admission": [
+            {
+              "url": "https://mos.is/mannlif/ithrottir-og-utivist/sundlaugar/",
+              "checkedAt": "2026-12-11T12:16:12.989Z",
+              "title": "Gjaldskrá sundlauga Mosfellsbæjar 2026",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.300 ISK",
+                "Börn 0–17 ára ókeypis",
+                "Gestir 67 ára og eldri og öryrkjar ókeypis"
+              ],
+              "terms": [
+                "Viðeigandi skilríki/skírteini fyrir 67 ára og eldri og öryrkja. Leiga á handklæði eða sundfötum 1.100 ISK hvort."
+              ]
+            }
           ]
         }
       ]
@@ -31818,6 +31980,22 @@
               "publisher": "Reykjanesbær",
               "caption": "Lekbassäng",
               "cover": false
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.reykjanesbaer.is/reykjanesbaer/fjarmal/gjaldskra-2026",
+              "checkedAt": "2026-12-11T12:16:12.989Z",
+              "title": "Gjaldskrá sundlauga Reykjanesbæjar 2026",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.300 ISK",
+                "Börn 10–18 ára 240 ISK",
+                "67 ára og eldri og öryrkjar 240 ISK"
+              ],
+              "terms": [
+                "Frítt undir 10 ára aldri samkvæmt gjaldskrá. Börn 10–18 ára búsett í Reykjanesbæ fá fría ársáfyllingu gegn útgefnu aðgangskorti. Kortagjald á aðeins við áfyllingar á fjölskipta- og árskortum."
+              ]
             }
           ]
         }
