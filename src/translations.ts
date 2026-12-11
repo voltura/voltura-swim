@@ -111,6 +111,23 @@ const bookingRequiredCopy: Record<Exclude<Language, "en">, string> = {
   "pt-PT": "Reserva obrigatória",
   "zh-TW": "須預約",
 };
+const swimEntryUnknownCopy: Record<Exclude<Language, "en">, string> = {
+  sv: "Bad från kl. {time} — inpassering obekräftad",
+  da: "Svømning fra kl. {time} — adgang ikke bekræftet",
+  de: "Schwimmen ab {time} Uhr — Einlass unbestätigt",
+  es: "Natación desde las {time} — entrada sin confirmar",
+  fr: "Baignade à partir de {time} — entrée non confirmée",
+  is: "Sund frá kl. {time} — aðgangur óstaðfestur",
+  it: "Nuoto dalle {time} — ingresso non confermato",
+  ja: "{time}から遊泳 — 入場は未確認",
+  nl: "Zwemmen vanaf {time} — toegang onbevestigd",
+  nb: "Svømming fra kl. {time} — adgang ikke bekreftet",
+  pl: "Pływanie od {time} — wejście niepotwierdzone",
+  fi: "Uintia klo {time} alkaen — sisäänpääsyä ei ole vahvistettu",
+  "pt-BR": "Natação a partir das {time} — entrada não confirmada",
+  "pt-PT": "Natação a partir das {time} — entrada por confirmar",
+  "zh-TW": "{time} 起可游泳 — 入場尚未確認",
+};
 const swimBookingCopy: Record<Exclude<Language, "en">, [string, string]> = {
   sv: ["Bokning", "Dölj bad som kräver bokning"],
   da: ["Booking", "Skjul svømmebade med bookingkrav"],
@@ -243,6 +260,7 @@ export const geographyTranslations = Object.fromEntries(Object.entries({
   ratingsLoading: coverageSortCopy[locale as Exclude<Language, "en">][1],
   filterByOperator: operatorFilterCopy[locale as Exclude<Language, "en">],
   bookingRequired: bookingRequiredCopy[locale as Exclude<Language, "en">],
+  swimEntryUnknown: swimEntryUnknownCopy[locale as Exclude<Language, "en">],
   swimBooking: swimBookingCopy[locale as Exclude<Language, "en">][0],
   hideBookingOnly: swimBookingCopy[locale as Exclude<Language, "en">][1],
   swimAccess: swimAccessCopy[locale as Exclude<Language, "en">][0],

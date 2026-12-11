@@ -52,7 +52,7 @@ test("Ronneby uses the municipal cashier cutoff while Kallinge remains restricte
   assert.deepEqual(entry(facilities, ronneby).source, { url: hoursCalendarUrl, checkedAt });
   assert.deepEqual(pool.sections[0].hours[0].week[4], [{ start: 900, end: 1170, note: "Allmänbad" }]);
   assert.deepEqual(availability(pool, new Date(checkedAt), true, undefined, { date, minute: 1124 }),
-    { kind: "open", start: 900, end: 1125, lastEntry: true, today: [{ start: 900, end: 1125 }] });
+    { kind: "open", start: 900, end: 1125, lastEntry: true, today: [{ start: 900, end: 1170 }] });
   assert.notEqual(availability(pool, new Date(checkedAt), true, undefined, { date, minute: 1125 }).kind, "open");
 
   const senior = section(facilities, kallinge);

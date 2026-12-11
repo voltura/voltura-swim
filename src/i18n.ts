@@ -36,6 +36,7 @@ export const english = {
   availability: "Open first", straightDistance: "Distances are measured in a straight line.",
   openUntil: "Open until {time}", opensAt: "Opens {day} at {time}", opensToday: "Opens at {time}",
   opensTomorrow: "Opens tomorrow at {time}",
+  swimEntryUnknown: "Swimming from {time} — entry unconfirmed",
   openWindow: "Entry · {hours}",
   laterToday: "Later today",
   opensIn: "Opens in {duration}",

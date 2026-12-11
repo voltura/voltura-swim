@@ -92,6 +92,10 @@ export function statusText(status: DirectoryResult["status"], ctx: ViewContext,
   if (status.kind === "opens" && status.date && status.start !== undefined) {
     const today = localClock(now).date;
     const openingTime = time(status.start);
+    // Known swim hours with an unverified arrival gate must not read as
+    // an ordinary opening: the water time is known, entry at that time is
+    // not. availability() only emits entryUnknown for the queried date.
+    if (status.entryUnknown) return t("swimEntryUnknown", { time: openingTime });
     if (status.date === today) return t("opensToday", { time: openingTime });
     if (status.date === addDays(today, 1)) return t("opensTomorrow", { time: openingTime });
     return t("opensAt", { day: formattedDate(status.date, locale, { weekday: "long", day: "numeric", month: "short" }), time: openingTime });
@@ -104,8 +108,12 @@ function statusBadge(status: DirectoryResult["status"], ctx: ViewContext,
   const kind = upcoming ? "opens" : status.kind;
   const mark = { open: "check", opens: "clock", closed: "minus", unconfirmed: "info", booking: "calendar" } as const;
   const exact = statusText(status, ctx, { planned, upcoming, reservationOnly });
-  const glyph = reservationOnly && kind === "unconfirmed" ? "calendar" : mark[kind];
-  const target = kind === "opens" ? status.start : kind === "open" && status.lastEntry ? status.end : undefined;
+  const glyph = status.entryUnknown && kind === "opens" ? "info"
+    : reservationOnly && kind === "unconfirmed" ? "calendar" : mark[kind];
+  // An unverified arrival gate gets no opening countdown: "Opens in …"
+  // would promise entry at a time entry is not verified for.
+  const target = status.entryUnknown && kind === "opens" ? undefined
+    : kind === "opens" ? status.start : kind === "open" && status.lastEntry ? status.end : undefined;
   const minutes = !planned && !upcoming && target !== undefined
     ? minutesUntilLocalTime(ctx.now, status.date ?? localClock(ctx.now).date, target) : undefined;
   const showCountdown = minutes !== undefined && (kind === "opens" || minutes <= 180);

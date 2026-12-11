@@ -2641,7 +2641,11 @@ test("only a verified admission cutoff can label the end of the current public w
   assert.equal(availability(venue, now, true, [section, sameEnd]).lastEntry, undefined);
   assert.equal(availability(venue, now, true, [sameEnd, section]).lastEntry, undefined);
   const staleEntry = { ...section, hours: [swim, { ...entry, source: stamp(new Date("2026-12-02T09:00Z")) }] };
-  assert.equal(availability(venue, now, true, [staleEntry]).end, 960);
+  // A stale admission source verifies no access at all (PR #87 round 2,
+  // case 4a): the stale cutoff neither labels last entry nor bounds a
+  // walk-in window — the venue reads "unconfirmed", not "open" to 16:00.
+  assert.equal(availability(venue, now, true, [staleEntry]).kind, "unconfirmed");
+  assert.equal(availability(venue, now, true, [staleEntry]).end, undefined);
   assert.equal(availability(venue, now, true, [staleEntry]).lastEntry, undefined);
 });
 
