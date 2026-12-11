@@ -1074,10 +1074,10 @@ const danishPages = {
 };
 const danishNow = new Date("2026-12-08T17:00:00Z");
 
-test("Danish wiring registry covers the 97 reviewed venue adapters", async () => {
+test("Danish wiring registry covers the 106 reviewed venue adapters", async () => {
   const snapshot = await pilot("dk");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  assert.equal(danishPools.length, 97);
+  assert.equal(danishPools.length, 106);
   assert.equal(new Set(danishPools.map(entry => entry.id)).size, danishPools.length);
   for (const entry of danishPools) {
     assert.ok(ids.has(entry.id), entry.id);
@@ -1085,6 +1085,15 @@ test("Danish wiring registry covers the 97 reviewed venue adapters", async () =>
     assert.match(entry.url, /^https:\/\//u);
     assert.equal(typeof (entry.collect ?? entry.parse), "function");
   }
+});
+
+test("Danish follow-up wires nine public schedules without assuming Tilst or club access", () => {
+  const ids = new Set(danishPools.map(entry => entry.id));
+  for (const id of ["dk-floeng-svoemmehal", "dk-taastrup-svoemmehal", "dk-noerre-nebel-svoemmehal",
+    "dk-vorbasse-svoemmehal", "dk-vildbjerg-sports-og-kulturcenter", "dk-ribe-fritidscenter",
+    "dk-lemvig-idraets-kulturcenter", "dk-brande-svoemmecenter", "dk-sportspark-blaavandshuk"]) assert.ok(ids.has(id), id);
+  for (const id of ["dk-tilst-skole-svoemmehal", "dk-kjellerup-svoemmehal",
+    "dk-agerskov-ungdomsskoles-svoemmehal"]) assert.ok(!ids.has(id), id);
 });
 
 test("Danish wiring excludes the unwired venues", () => {
