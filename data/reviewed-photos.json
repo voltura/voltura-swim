@@ -259,6 +259,17 @@
       "caption": "Huvudentrén till Himlabadet, 2024"
     }
   ],
+  "himlabadet-utebad": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Himlabadet.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Himlabadet.jpg/960px-Himlabadet.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Himlabadet.jpg",
+      "publisher": "Listz3 / Wikimedia Commons",
+      "caption": "Himlabadets utebad sett från grässluttningen, 2024",
+      "license": { "name": "CC0 1.0", "url": "https://creativecommons.org/publicdomain/zero/1.0/" },
+      "cover": false
+    }
+  ],
   "huddingehallen": [
     {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Huddingehallen_-_20240203_-_27.jpg/960px-Huddingehallen_-_20240203_-_27.jpg",
