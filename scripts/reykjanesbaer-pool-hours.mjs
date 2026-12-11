@@ -1,6 +1,6 @@
 // Reykjanesbær — Vatnaveröld + Stapalaug + Sundlaug Njarðvíkur.
 // Sources:
-//   https://reykjanesbaer.is/mannlif/sundlaugar/vatnaverold
+//   https://www.reykjanesbaer.is/mannlif/sundlaugar/vatnaverold
 //   https://eldri.reykjanesbaer.is/is/mannlif/utivist/sundlaugar
 //     (old municipal site — hub page for all three pools; the
 //     reykjanesbaer.is/mannlif/sundlaugar/opnunartimar URL 404s since
@@ -50,7 +50,7 @@ import {
 } from "./iceland-pool-hours-shared.mjs";
 
 export const reykjanesbaerHoursUrls = {
-  vatnaverold: "https://reykjanesbaer.is/mannlif/sundlaugar/vatnaverold",
+  vatnaverold: "https://www.reykjanesbaer.is/mannlif/sundlaugar/vatnaverold",
   stapalaug: "https://eldri.reykjanesbaer.is/is/mannlif/utivist/sundlaugar",
   njardevikur: "https://eldri.reykjanesbaer.is/is/mannlif/utivist/sundlaugar",
 };

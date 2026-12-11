@@ -42,6 +42,17 @@ test("operator strings cannot escape the dashboard JSON or HTML", () => {
   assert.equal(html.includes("Refresh report"),false);
 });
 
+test("unassigned hours lists only sections missing a tracked route, including current timetables", () => {
+  const registry = ["pool","spa"].map(section => ({
+    section, name:"Pool & spa", status:"opens", evidence:{hours:{checkedAt:"2026-12-10T00:00:00Z"}}
+  }));
+  const summary = {market:"se",sections:2,facilities:1,hoursWithoutRoute:["pool"],statuses:{},maintenance:{},knownFields:{},reasons:{}};
+  const output = dashboard([{summary,registry,queue:[]}],{live:true});
+  const panel = output.split('class="unassigned">')[1].split("</details>")[0];
+  assert.match(panel,/<td>Pool &amp; spa<\/td><td>pool<\/td><td>opens<\/td><td>2026-12-10<\/td>/u);
+  assert.doesNotMatch(panel,/<td>spa<\/td>/u);
+});
+
 test("follow-ups expire and changes to proof or failure type reopen the task", async () => {
   const { annotateTasks } = await import("../scripts/collection-followup.mjs");
   const task = {market:"se",section:"pool",field:"hours",action:"check-download",download:{status:503,streak:1}};

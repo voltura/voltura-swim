@@ -1,5 +1,5 @@
 // Seltjarnarnes — 1 pool, the cleanest single-pool candidate.
-// Source: https://seltjarnarnes.is/is/ibuar/ithrottir-og-tomstundir/sundlaug
+// Source: https://www.seltjarnarnes.is/is/ibuar/ithrottir-og-tomstundir/sundlaug
 // Captured live 2026-12-08 (fresh crawl).
 //
 // Regular hours under "Opnunartími":
@@ -43,7 +43,7 @@ import {
   readTables, regularHours,
 } from "./iceland-pool-hours-shared.mjs";
 
-export const seltjarnarnesHoursUrl = "https://seltjarnarnes.is/is/ibuar/ithrottir-og-tomstundir/sundlaug";
+export const seltjarnarnesHoursUrl = "https://www.seltjarnarnes.is/is/ibuar/ithrottir-og-tomstundir/sundlaug";
 
 // Catalogue id is NOT in this module: it lives in
 // public/pilots/is/catalog.v1.json and must be mapped at wiring time.

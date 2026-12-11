@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { parseReykjanesbaerPool, reykjanesbaerVenuesForRefresh } from "../scripts/reykjanesbaer-pool-hours.mjs";
 
-const source = { url: "https://reykjanesbaer.is/mannlif/sundlaugar/vatnaverold", checkedAt: "2026-12-08T10:00:00Z" };
+const source = { url: "https://www.reykjanesbaer.is/mannlif/sundlaugar/vatnaverold", checkedAt: "2026-12-08T10:00:00Z" };
 
 // Raw-HTML page shape, Vatnaveröld, fetched 2026-12-09 (curl): the
 // week is one combined line, not per-day lines.
@@ -117,4 +117,5 @@ test("Reykjanesbær: throws on a changed line and an unknown pool", () => {
 
 test("Reykjanesbær: refresh descriptors cover 3 pools", () => {
   assert.equal(reykjanesbaerVenuesForRefresh().length, 3);
+  assert.equal(reykjanesbaerVenuesForRefresh().find(pool => pool.slug === "vatnaverold").url, source.url);
 });

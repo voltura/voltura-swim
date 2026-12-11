@@ -293,17 +293,22 @@ export function parseRaahePool(html, source, id) {
   if (!raahePoolUrl(id)) throw new Error(`Not a Raahe pool: ${id}`);
   assertEdition(source);
   const lines = mainLines(html);
-  requireText(lines, "Poikkeusaukioloajat kaudella 2026", "Raahe exceptions heading");
+  const explicitYears = lines.includes("Poikkeusaukioloajat");
+  if (!explicitYears) requireText(lines, "Poikkeusaukioloajat kaudella 2026", "Raahe exceptions heading");
   requireText(lines, "Lipunmyynti suljetaan tuntia aikaisemmin.", "Raahe entry cutoff");
   requireText(lines, "Allasosasto suljetaan puoli tuntia aikaisemmin.", "Raahe swim exit rule");
-  requireText(lines, "5.12. itsenäisyyspäivän aatto klo 10.00-16.00", "Raahe 5.12");
-  requireText(lines, "6.12. itsenäisyyspäivä SULJETTU", "Raahe 6.12");
-  requireText(lines, "23.12. jouluaatonaatto klo 7.45-16.00", "Raahe 23.12");
-  requireText(lines, "24.-26.12. joulu SULJETTU", "Raahe 24-26.12");
-  requireText(lines, "31.12. uudenvuodenaatto klo 7.45-16.00", "Raahe 31.12");
-  requireText(lines, "1.1. uudenvuodenpäivä SULJETTU", "Raahe 1.1");
-  requireText(lines, "5.1. loppiaisaatto klo 7.45-16.00", "Raahe 5.1");
-  requireText(lines, "6.1. loppiainen SULJETTU", "Raahe 6.1");
+  // The new page lists January before December and prints the year on every row.
+  const expected = new Set([
+    "5.12.2026 itsenäisyyspäivän aatto klo 10.00-16.00", "6.12.2026 itsenäisyyspäivä SULJETTU",
+    "23.12.2026 jouluaatonaatto klo 7.45-16.00", "24.-26.12.2026 joulu SULJETTU",
+    "31.12.2026 uudenvuodenaatto klo 7.45-16.00", "1.1.2027 uudenvuodenpäivä SULJETTU",
+    "5.1.2027 loppiaisaatto klo 7.45-16.00", "6.1.2027 loppiainen SULJETTU",
+  ].map(line => explicitYears ? line : line.replace(/202[67] /u, " ")));
+  for (const line of lines) {
+    if (/^\d+\.(?:[-–]\d+\.)?(?:1|12)\./u.test(line) && !expected.delete(line))
+      throw new Error("Unreviewed Raahe winter timetable");
+  }
+  if (expected.size) throw new Error("Incomplete Raahe winter timetable");
   const week = parseWeekdayLines(lines, "Raahe hours");
   const swimWeek = week.map(slots => applyOffset(slots, -30));
   const entryWeek = entryFrom(week, 60);

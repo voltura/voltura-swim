@@ -77,6 +77,7 @@ export function planNordicSections(route, facility, plan) {
     const entry = route[key];
     if (entry?.extraUrl && !entry.extra) plan(section.id, "hoursSupplement", key, entry.extraUrl);
   }
+  if (route.danish?.extraUrl) plan(section.id, "hoursSupplement", "danish", route.danish.extraUrl);
   if (outdoorPool) plan(outdoorPool.id, "status", "gladsaxeOutdoor", gladsaxeOutdoorUrl);
   if (spa) plan(spa.id, "hours", "oebroSpa", oebroSpaUrl);
   if (route.fauskebadet) return plan(section.id, "facts", "fauskebadet", url);

@@ -28,9 +28,9 @@ const normalized = value => value.replace(/\u00ad/gu, "").replace(/\s+/gu, " ").
 const dateIn = (source, timeZone) => new Intl.DateTimeFormat("en-CA", { timeZone }).format(new Date(source.checkedAt));
 const asDate = (d, m, y) => `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 
-function assertEdition(source) {
+function assertEdition(source, until = editionUntil) {
   const today = dateIn(source, "Europe/Helsinki");
-  if (today < editionStart || today > editionUntil) throw new Error("Finnish municipal timetable needs review for the next edition");
+  if (today < editionStart || today > until) throw new Error("Finnish municipal timetable needs review for the next edition");
 }
 
 // Clock: "6", "6.00", "6:00", "06.30" → minutes since midnight.
@@ -390,7 +390,10 @@ export function tamperePoolUrl(id) {
 }
 export function parseTamperePool(html, source, id) {
   if (!tamperePoolUrl(id)) throw new Error(`Not a Tampere pool: ${id}`);
-  assertEdition(source);
+  // Both regular weeks shown for Hervanta end in December. January holiday
+  // notices alone cannot establish the regular January schedule.
+  const through = id === "fi-hervannan-uimahalli" ? "2026-12-31" : editionUntil;
+  assertEdition(source, through);
   const lines = linesOf(html);
   requireText(lines, "sisäänpääsy loppuu", "Tampere entry rule");
   requireText(lines, "1 tunti 15 minuuttia", "Tampere entry cutoff");
@@ -417,8 +420,9 @@ export function parseTamperePool(html, source, id) {
   const entryDated = new Map();
   // Hervanta dated week override, 14.12–31.12.2026 (Mondays + Saturday 19.12).
   if (id === "fi-hervannan-uimahalli") {
-    const overrideHead = lines.findIndex(line => line.toLowerCase() === "aukiolot 14.12. - 31.12.2026:");
-    if (overrideHead < 0) throw new Error("Hervanta Christmas week override not found");
+    const overrideHead = lines.findIndex(line => /^aukiolo(?:t|ajat) 14\.12\. - 31\.12\.2026:$/iu.test(line));
+    if (overrideHead < head + 7 || !/^aukiolo(?:t|ajat)(?: 7\.12\. - 13\.12\.2026)?:$/iu.test(lines[head - 1]))
+      throw new Error("Hervanta Christmas week override not found");
     const overrideWeek = Array(7).fill(null);
     for (const line of lines.slice(overrideHead + 1, overrideHead + 8)) {
       const match = weekPattern.exec(line.toLowerCase());
@@ -426,6 +430,9 @@ export function parseTamperePool(html, source, id) {
       overrideWeek[finWeekdaysLong.indexOf(match[1])] = [interval(match[2])];
     }
     if (!weekIsFull(overrideWeek)) throw new Error("Incomplete Hervanta override timetable");
+    for (const index of [1, 2, 3, 4, 6]) {
+      if (JSON.stringify(week[index]) !== JSON.stringify(overrideWeek[index])) throw new Error("Hervanta override weekdays changed");
+    }
     for (const day of ["2026-12-14", "2026-12-19", "2026-12-21", "2026-12-28"]) {
       const index = weekdayOf(day);
       if (JSON.stringify(overrideWeek[index]) === JSON.stringify(week[index])) continue;
@@ -469,8 +476,8 @@ export function parseTamperePool(html, source, id) {
   }
   return {
     hours: [
-      regularHours("Yleisöuinti", "swim", swimWeek, editionStart, editionUntil, source),
-      regularHours("Sisäänpääsy", "entry", entryWeek, editionStart, editionUntil, source),
+      regularHours("Yleisöuinti", "swim", swimWeek, editionStart, through, source),
+      regularHours("Sisäänpääsy", "entry", entryWeek, editionStart, through, source),
     ],
     exceptions: [
       ...exceptionListForKind(swimDated, finHolidayDays, editionStart, editionUntil, "swim"),

@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { parseMulathingPool, mulathingVenuesForRefresh } from "../scripts/mulathing-pool-hours.mjs";
+import { assertVisibleIcelandHoursDocument } from "../scripts/iceland-operating-notices.mjs";
 
-const source = { url: "https://mulathing.is/is/thjonusta/ithrottir-og-fristundir/ithrottamidstod", checkedAt: "2026-12-08T10:00:00Z" };
+const source = { url: "https://www.mulathing.is/is/thjonusta/ithrottir-og-fristundir/ithrottamidstod", checkedAt: "2026-12-08T10:00:00Z" };
 
 const section = (seasonLabel, lines) => `<p><strong>${seasonLabel}</strong></p><ul>${lines.map(line => `<li>${line}</li>`).join("")}</ul>`;
 
@@ -65,4 +66,24 @@ test("Múlaþing: throws on a missing winter season and an incomplete week", () 
 
 test("Múlaþing: refresh descriptors cover 3 pools on one URL", () => {
   assert.equal(mulathingVenuesForRefresh().length, 3);
+  assert.ok(mulathingVenuesForRefresh().every(pool => pool.url === source.url));
+});
+
+test("Múlaþing parks menu item does not obscure the timetable or suppress real pool notices", () => {
+  const menu = `<meta property="og:url" content="https://www.mulathing.is/is/thjonusta/ithrottir-og-fristundir/ithrottamidstod">
+    <aside><div class="box box_sitemap"><ul class="menu">
+      <li><a href="/is/thjonusta/ithrottir-og-fristundir/ithrottamidstod"><span>Sundlaug og íþróttahús</span></a></li>
+      <li><a href="/is/thjonusta/umhverfi/opin-svaedi-og-gardar"><span>Opin svæði og garðar</span></a></li>
+    </ul></div></aside>`;
+  const html = assertVisibleIcelandHoursDocument(menu + page);
+  for (const {slug} of mulathingVenuesForRefresh()) {
+    assert.deepEqual(parseMulathingPool(html, source, slug), parseMulathingPool(page, source, slug));
+  }
+  for (const changed of [
+    menu.replace("garðar", "garðar. Sundlaugin er lokuð"),
+    menu.replace("</ul>", "<li>Sundlaug lokuð vegna viðhalds</li></ul>"),
+    menu.replace("</aside>", '<img alt="Sundlaug lokuð"></aside>'),
+    menu.replace("<aside>", '<aside role="alert">'),
+    menu.replace("www.mulathing.is", "example.org"),
+  ]) assert.throws(() => assertVisibleIcelandHoursDocument(changed + page), /Competing visible/);
 });

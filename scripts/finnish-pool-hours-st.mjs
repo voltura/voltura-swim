@@ -438,8 +438,8 @@ export function parseSysmaPool(html, source, id) {
 // Week table; kassa 1 h before close, pool 30 min before. The page carries
 // rotating dated one-off lines above the table (e.g. "Ke 9.12.klo 10-21");
 // each must be a captured line or pre-window, else throw — this page needs
-// frequent re-review. No Christmas list is published: holiday days are
-// unconfirmed.
+// frequent re-review. The Christmas edition also carries a year-qualified
+// New Year's Day closure without a weekday.
 export function tornioPoolUrl(id) {
   return id === "fi-tornion-uimahalli-kylpyla"
     ? "https://www.tornio.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/"
@@ -461,18 +461,32 @@ export function parseTornioPool(html, source, id) {
   }
   if (!weekIsFull(week)) throw new Error("Incomplete Tornio weekday timetable");
   const overridePattern = /^(ma|ti|ke|to|pe|la|su)\s+(\d{1,2})\.(\d{1,2})\.?\s*(?:klo\s*)?(.+)$/u;
-  const allowed = new Map([["2026-12-09", [parseInterval("10-21")]]]);
+  const christmas = lines.includes("*Muina aikoina normaalit aukioloajat");
+  const allowed = christmas ? new Map([
+    ["2026-12-21", [parseInterval("10-21")]], ["2026-12-22", [parseInterval("7-21")]],
+    ["2026-12-23", [parseInterval("7-15")]], ["2026-12-24", []], ["2026-12-25", []],
+    ["2026-12-26", []], ["2026-12-27", []], ["2026-12-31", [parseInterval("7-15")]],
+    ["2027-01-01", []],
+  ]) : new Map([["2026-12-09", [parseInterval("10-21")]]]);
   const swimDated = new Map();
   const entryDated = new Map();
   for (const line of lines) {
     const match = overridePattern.exec(line.toLowerCase());
-    if (!match) continue;
-    const [, short, d, m, value] = match;
-    const iso = asDate(d, m, 2026);
-    checkWeekday(short, iso);
+    const qualified = /^(\d{1,2})\.(\d{1,2})\.(20\d\d) (.+)$/u.exec(line.toLowerCase());
+    if (!match && !qualified) {
+      // Exercise classes below the pool hours use clock ranges such as
+      // 19.50-20.20. A dotted date or an additional closure requires review.
+      if (/(?:^|\s)\d{1,2}\.\d{1,2}(?:\.|\s+(?:klo|suljettu))|\bsuljettu\b/iu.test(line))
+        throw new Error(`Tornio dated notice needs review: ${line}`);
+      continue;
+    }
+    const iso = qualified ? asDate(qualified[1], qualified[2], qualified[3]) :
+      asDate(match[2], match[3], Number(match[3]) === 1 ? 2027 : 2026);
+    const value = (qualified ?? match)[4];
+    if (match) checkWeekday(match[1], iso);
     if (iso < editionStart) continue;
     const expected = allowed.get(iso);
-    if (!expected) throw new Error(`Tornio dated notice needs review: ${line}`);
+    if (!expected || swimDated.has(iso)) throw new Error(`Tornio dated notice needs review: ${line}`);
     if (value === "suljettu") {
       if (expected.length) throw new Error(`Tornio dated notice changed: ${line}`);
       swimDated.set(iso, []);
@@ -485,6 +499,7 @@ export function parseTornioPool(html, source, id) {
       entryDated.set(iso, applyOffset(expected, -60));
     }
   }
+  if (swimDated.size !== allowed.size) throw new Error("Tornio dated notice incomplete");
   return {
     hours: [
       hoursEntry("Yleisöuinti", "swim", week.map(slots => applyOffset(slots, -30)), editionStart, editionUntil, source),

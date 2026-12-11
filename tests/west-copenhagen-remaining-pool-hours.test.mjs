@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { load } from "cheerio";
-import { fetchWestCopenhagenBrowser,westCopenhagenEvidence,westCopenhagenRemainingPools,westCopenhagenWeek } from "../scripts/west-copenhagen-remaining-pool-hours.mjs";
+import { fetchWestCopenhagenBrowser,matchesWestCopenhagenEdition,westCopenhagenEvidence,westCopenhagenRemainingPools,westCopenhagenWeek } from "../scripts/west-copenhagen-remaining-pool-hours.mjs";
+import { preserveVerifiedClosures } from "../scripts/nordic-reviewed-sections.mjs";
 import { adapterVenueIdentityMatches } from "../scripts/danish-42-identity.mjs";
 import { validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
 import { hoursFor,plannedSwimWindows } from "../src/availability.ts";
@@ -47,6 +48,21 @@ test("identity mismatch, future proof and exhausted local edition fail before a 
     await assert.rejects(fetchRecord(a,base,"2026-12-11T08:30:00Z",{fetchImpl:reject}),/horizon/u);
     await assert.rejects(fetchRecord(a,base,at,{fetchImpl:async url=>Object.defineProperty(new Response("",{status:403}),"url",{value:url}),
       browserRead:async()=>new Map()}),/document identity/u);
+  }
+});
+
+test("Høje-Taastrup accepts successive published closures without discarding independent changes",()=>{
+  const closure={from:"2026-12-24",to:"2026-12-26",intervals:[]};
+  const open={from:"2026-12-21",to:"2026-12-21",kind:"swim",intervals:[{start:660,end:1050}]};
+  const edition={hours:[{kind:"swim",label:"Ferie"}],exceptions:[closure,open],hoursSupplement:{url:"https://floengsv.dk/"}};
+  const section={hours:edition.hours,sources:{hoursSupplement:edition.hoursSupplement},exceptions:[]};
+  for(let i=0;i<4;i++){
+    section.exceptions=preserveVerifiedClosures(section.exceptions,edition.exceptions,edition.hours);
+    assert.ok(matchesWestCopenhagenEdition(edition,section));
+  }
+  assert.deepEqual(section.exceptions,[open,closure]);
+  for(const exceptions of [[open],[closure,open,closure],[open,{...closure,to:"2026-12-27"}]]){
+    assert.equal(matchesWestCopenhagenEdition(edition,{...section,exceptions}),false);
   }
 });
 

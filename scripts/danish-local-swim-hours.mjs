@@ -270,7 +270,80 @@ function parseVestbad(html, source, id, status) {
     exceptions, outdoor:{hours:[group("25 m udendørs bassin", week(3))], exceptions:outdoorExceptions} };
 }
 
+const gudskovUrl = "https://fyzfit.dk/svoemning/";
+const gudskovThrough = "2026-12-18";
+const solbjergUrl = "https://xn--svm-1na.solbjerg-if.dk/%C3%A5ben-svoemmehal/";
+const solbjergHoliday = new URL("/generel/ferieplan/",solbjergUrl).href;
+const solbjergBreak = {from:"2026-12-19", to:"2027-01-03", intervals:[]};
+
+function localPage(html, title) {
+  const $ = load(html);
+  $("style,script,noscript,template,nav,[hidden],[inert],[aria-hidden=true i]").remove();
+  $("[style]").filter((_, node) => /(?:display\s*:\s*none|visibility\s*:\s*hidden)/iu.test($(node).attr("style"))).remove();
+  if (text($("title").text()) !== title || $("meta[http-equiv=refresh i]").length) throw Error("Unexpected pool page");
+  $("br").replaceWith(" ");
+  return $;
+}
+
+function parseGudskov(html,source) {
+  const $ = localPage(html,"FyzFit - Gå til svømning på Nordfyn");
+  const body = text($("body").text());
+  const rows = rowsOf($,"table");
+  if ($("link[rel=canonical]").attr("href") !== gudskovUrl || !body.includes("Gudskov Svømmehal") ||
+      !body.includes("Svømmehallen kan benyttes til motionssvømning inden for åbningstiden herunder.") ||
+      !body.includes("der skal altid være en voksen over 18 år til stede") ||
+      !body.includes("betaler du entré via Mobilepay") ||
+      /lukket|ferie|julen?|aflyst|undtag|ændrede|helligdag/iu.test(body.replace("Lukket til børnefødselsdage","")) ||
+      rows.length !== 7 || rows.some((row,i)=>row.length!==2 || row[0]!==days[i]) ||
+      rows[6][1] !== "Lukket til børnefødselsdage") throw Error("Gudskov timetable or access changed");
+  const weekend = /^(.+?) - Motionister (.+?) - Leg børn iflg\. voksne$/u.exec(rows[5][1]);
+  if (!weekend) throw Error("Gudskov Saturday audiences changed");
+  const swim = rows.slice(0,5).map(([,value]) => value.split(" og ").map(interval));
+  swim.push([interval(weekend[1])],[]);
+  const family = days.map(()=>[]);
+  family[5].push(interval(weekend[2]));
+  // Only ordinary opening hours are posted. Do not extrapolate into Christmas.
+  const group = (label,week) => ({label,kind:"swim",source,notes:[],week,validFrom:"2026-12-11",validTo:gudskovThrough});
+  return {hours:[group("Motionssvømning",swim),group("Leg med børn",family)],preserveExistingExceptions:true};
+}
+
+function parseSolbjerg(html,source,id,holiday) {
+  const $ = localPage(html,"Svømning - Åben Svømmehal");
+  const calendar = localPage(holiday,"Svømning - Ferieplan");
+  const body = text($("body").text());
+  const dates = text(calendar("body").text());
+  const opening = /hver lørdag fra kl\. (\d{1,2}\.\d{2} til \d{1,2}\.\d{2})\./u.exec(body);
+  if (!opening || !body.includes("Billetter købes direkte hos livredderen via MobilePay") ||
+      body.match(/hver lørdag/giu)?.length !== 1 || !body.includes("Åben svømmehal") ||
+      ![body,dates].every(t=>t.includes("Solbjerg IF Svømning") && t.includes("Kærgårdsvej 4, 8355 Solbjerg")) ||
+      /ferie|lukke|ændred|aflyst|undtag/iu.test(body) ||
+      /aflyst|ændred|lukket|undtag/iu.test(dates) ||
+      !dates.includes("Ferieplan - Efterår 2026") ||
+      !dates.includes("Juleafslutning 19.12.2026 - 03.01.2027 alle nævnte datoer inkl.") ||
+      dates.match(/\d{2}\.\d{2}\.\d{4}/gu)?.length !== 4) throw Error("Solbjerg opening or holiday plan changed");
+  const week = days.map(()=>[]);
+  week[5].push(interval(opening[1]));
+  return {hours:[{label:"Offentlig svømning",kind:"swim",week,source,notes:[],validFrom:"2026-12-11",validTo:solbjergBreak.to}],
+    exceptions:[structuredClone(solbjergBreak)],hoursSupplement:{url:solbjergHoliday,checkedAt:source.checkedAt}};
+}
+
+function localPool(id,url,through,parse,extraUrl) {
+  return {id,url,through,parse,extraUrl,
+    extra: async ({source,facility,section,sharedPage}) => {
+      const day = localDate.format(new Date(source.checkedAt));
+      if (day < "2026-12-11" || day > through || facility.sections.length!==1 || section.id!==id ||
+          section.website!==url || section.sources.hours.url!==url || section.closure ||
+          Date.parse(section.sources.hours.checkedAt)>Date.parse(source.checkedAt) ||
+          section.hours.some(g=>g.source?.url!==url) ||
+          (extraUrl && section.exceptions.some(e=>e.from!==solbjergBreak.from || e.to!==solbjergBreak.to || e.intervals?.length!==0)))
+        throw Error(id+" timetable needs review");
+      if (extraUrl) return sharedPage(extraUrl);
+    }};
+}
+
 export const danishLocalSwimPools = [
+  localPool("dk-gudskov-svoemmehal-fyzfit",gudskovUrl,gudskovThrough,parseGudskov),
+  localPool("dk-solbjerg-svoemmehal",solbjergUrl,solbjergBreak.to,parseSolbjerg,solbjergHoliday),
   { id: "dk-vestbad", url: vestbadUrl, parse: parseVestbad,
     statusUrl: vestbadStatus, statusSections: ["dk-vestbad", outdoorId], additionalHours: [outdoorId],
     extra: ({ sharedPage }) => sharedPage(vestbadStatus),

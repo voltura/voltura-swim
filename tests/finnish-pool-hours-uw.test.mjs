@@ -339,3 +339,11 @@ test("Valkeala rantasauna parser returns kind sauna hours, including the winter-
   assert.deepEqual(findException(exceptions, "2026-12-31", "sauna").intervals, [{ start: 660, end: 930 }]);
   assert.deepEqual(findException(exceptions, "2027-01-06", "sauna").intervals, [{ start: 780, end: 1050 }]);
 });
+
+test("Vaasa candlelight event preserves the separate public closing times", () => {
+  const page = vaasaHtml.replace("Ke 23.12.</strong></p><ul>", "Ke 23.12.</strong></p><ul><li>Kynttiläuinti klo 06.30-8.</li>");
+  const parse = input => parseVaasaPool(input, source, "fi-vaasan-uimahalli");
+  assert.deepEqual(parse(page), parse(vaasaHtml));
+  assert.throws(() => parse(page.replace("06.30-8.", "06.00-8.")), /exception changed/u);
+  assert.throws(() => parse(page.replace("Kynttiläuinti", "Suljettu")), /exception changed/u);
+});

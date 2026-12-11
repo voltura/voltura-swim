@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { setTimeout as wait } from "node:timers/promises";
 import { join } from "node:path";
 import { collectionHealth } from "./collection-health.mjs";
@@ -16,9 +16,10 @@ const args = process.argv.slice(2);
 const option = key => args.find(v => v.startsWith("--" + key + "="))?.split("=")[1];
 const market = option("market");
 const live = args.includes("--live");
+const capture = args.includes("--capture");
 const db = option("history");
-if ((market && !Object.hasOwn(markets, market)) || (db && live) || args.some(v =>
-  !/^--(market|history|at|previous)=.+$/u.test(v) && v !== "--live")) throw Error("Invalid collection audit arguments");
+if ((market && !Object.hasOwn(markets, market)) || (db && live) || (capture && !live) || args.some(v =>
+  !/^--(market|history|at|previous)=.+$/u.test(v) && !["--live","--capture"].includes(v))) throw Error("Invalid collection audit arguments");
 const now = new Date(option("at") ?? Date.now());
 const directory = "reports/collection-" + (server ? "dashboard" : db ? "history" : live ? "live" : "seed") + (market ? "-" + market : "");
 const json = async path => JSON.parse(await readFile(path, "utf8"));
@@ -41,6 +42,11 @@ async function published(code) {
   return { catalogue: c, release: p.release, publishedAt: p.publishedAt };
 }
 const results = [];
+const captured = new Map();
+const baseline = option("previous") ? await json(join(option("previous"),"summary.json")).catch(error => {
+  if (error.code === "ENOENT") return [];
+  throw error;
+}) : [];
 if (db) {
   const { history } = await import("./collection-history.mjs");
   const h = history(db);
@@ -54,6 +60,12 @@ if (db) {
     if (!isCatalogue(item) || (item.market ?? "se") !== code) throw Error("Invalid catalogue for " + code);
   }
   const report = await collectionHealth(c, now, previous);
+  const prior = baseline.find(s => s.market === code);
+  if (prior && prior.generatedAt === previous.generatedAt) {
+    const unassigned = new Set(prior.hoursWithoutRoute);
+    report.summary.newHoursWithoutRoute = report.summary.hoursWithoutRoute.filter(id => !unassigned.has(id));
+  }
+  if (capture) captured.set(code, c);
   report.discovery = discovery(c, report.registry);
   if (publication) {
     report.summary.release = publication.release;
@@ -72,6 +84,16 @@ if (server && live) {
 await mkdir(directory, { recursive: true });
 const out = (name, data) => writeFile(join(directory, name), data, { mode: 0o600 });
 const summaries = results.map(r => r.summary);
+if (capture) {
+  const root = "reports/collection-snapshots";
+  await mkdir(root, {recursive:true});
+  const destination = await mkdtemp(join(root, new Date().toISOString().replace(/[:.]/gu,"-") + "-"));
+  for (const [code,catalogue] of captured) {
+    await writeFile(join(destination, code + ".json"), JSON.stringify(catalogue), {mode:0o600});
+  }
+  await writeFile(join(destination,"summary.json"),JSON.stringify(summaries,null,2),{mode:0o600});
+  console.log("Compare with --previous=" + destination);
+}
 console.table(summaries.map(s => ({ market: s.market, facilities: s.facilities, unknown: s.statuses.unconfirmed ?? 0,
   gained: s.compared || db ? s.gained.length : null, lost: s.compared || db ? s.lost.length : null, unassigned: s.hoursWithoutRoute.length, newUnassigned: s.newHoursWithoutRoute.length, checked: s.at })));
 for (const s of summaries) {

@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { isDeepStrictEqual as equal } from "node:util";
 import { load } from "cheerio";
 import { readSourceResponse } from "./source-response.mjs";
+import { preserveVerifiedClosures } from "./nordic-reviewed-sections.mjs";
 
 const suffix=["aabningstider-og-priser/hallens-aabningstider","aabningstider-og-priser/ferie-og-lukkedage","aabningstider-og-priser/ferieaabningstider"];
 const authority=(host,quiet=false)=>[...suffix,...(quiet?["aktiviteter/stilleaften"]:[])].map(page=>"https://"+host+"/"+page);
@@ -158,6 +159,14 @@ function isVenue(v,f,s) {
     !s.pools.some(p=>p.restricted||p.swimLength!==undefined||(p.quantity??1)!==1);
 }
 
+// A repeat refresh moves retained closures to the end. Derive both valid
+// layouts from the verified schedule, never from untrusted previous rows.
+export function matchesWestCopenhagenEdition(previous,section) {
+  const {hours,exceptions,hoursSupplement}=previous;
+  return equal(hours,section.hours)&&equal(hoursSupplement,section.sources.hoursSupplement)&&
+    (equal(exceptions,section.exceptions)||equal(preserveVerifiedClosures(exceptions,exceptions,hours),section.exceptions));
+}
+
 export const westCopenhagenRemainingPools=specs.map((v,i)=>({id:v.id,url:v.urls[0],
   async collect({source,facility,section,fetchImpl,browserRead=fetchWestCopenhagenBrowser}) {
     const time=Date.parse(source.checkedAt),day=Number.isFinite(time)?local.format(time):"";
@@ -175,8 +184,7 @@ export const westCopenhagenRemainingPools=specs.map((v,i)=>({id:v.id,url:v.urls[
     });
     if(!blank){
       const previous=schedule(v,documents,old);
-      if(!equal(previous.hours,section.hours)||!equal(previous.exceptions,section.exceptions)||
-        !equal(previous.hoursSupplement,section.sources.hoursSupplement))fail("independent catalogue edition exists");
+      if(!matchesWestCopenhagenEdition(previous,section))fail("independent catalogue edition exists");
     }
     const { $ }=documents[0];
     const expectedAddressLine=v.name+" "+v.printedAddress.replace(", "," ");

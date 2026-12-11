@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { parseAkureyriPool, akureyriVenuesForRefresh } from "../scripts/akureyri-pool-hours.mjs";
 
-const source = { url: "https://akureyri.is/ithrottir/sundlaugar/sundlaug-akureyrar", checkedAt: "2026-12-08T10:00:00Z" };
+const source = { url: "https://www.akureyri.is/ithrottir/sundlaugar/sundlaug-akureyrar", checkedAt: "2026-12-08T10:00:00Z" };
 
 // Raw-HTML page shapes, fetched 2026-12-09 (curl): ONE combined hours
 // table (winter label row, winter rows, summer label row, summer rows)
@@ -168,4 +168,7 @@ test("Akureyri: throws on a missing Christmas table and an unknown pool", () => 
 
 test("Akureyri: refresh descriptors cover 4 pools", () => {
   assert.equal(akureyriVenuesForRefresh().length, 4);
+  for (const {slug,url} of akureyriVenuesForRefresh()) {
+    assert.equal(url, "https://www.akureyri.is/ithrottir/sundlaugar/" + slug);
+  }
 });
