@@ -1,4 +1,4 @@
-import { applyHustadvika, hustadvikaSources, hustadvikaVenue } from "./norwegian-hustadvika-pool-hours.mjs";
+import { applyHustadvika, fetchHustadvikaExact, hustadvikaSources, hustadvikaVenue } from "./norwegian-hustadvika-pool-hours.mjs";
 import { applyLyngenEdition, collectLyngenEvidence, identifyLyngenVenue } from "./lyngen-pool-hours.mjs";
 import { applySelPools, selPoolsThrough, selPoolsUrl, selPoolsVenue } from "./norwegian-sel-pool-hours.mjs";
 import { applyHammerfest, fetchHammerfestPage, hammerfestInEdition, hammerfestVenue } from "./norwegian-hammerfest-pair.mjs";
@@ -547,9 +547,9 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         break;
       }
       try {
-        hustadvikaHub ??= fetchNordicSource(hustadvikaSources.hub, {fetchImpl});
+        hustadvikaHub ??= fetchHustadvikaExact(hustadvikaSources.hub, fetchImpl);
         const [hub, html] = await Promise.all([
-          hustadvikaHub, fetchNordicSource(hustadvikaSources[hustadvika], {fetchImpl}),
+          hustadvikaHub, fetchHustadvikaExact(hustadvikaSources[hustadvika], fetchImpl),
         ]);
         if (applyHustadvika(hustadvika, html, hub, section, checkedAt)) {
           validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});

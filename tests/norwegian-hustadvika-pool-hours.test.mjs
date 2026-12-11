@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { load } from "cheerio";
-import { hustadvikaProof, hustadvikaSources as src } from "../scripts/norwegian-hustadvika-pool-hours.mjs";
+import { fetchHustadvikaExact, hustadvikaProof, hustadvikaSources as src } from "../scripts/norwegian-hustadvika-pool-hours.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { hoursFor, plannedSwimWindows } from "../src/availability.ts";
 const ids={e:"no-elnesvagen-svommehall",i:"no-eide-svommehall"};
@@ -27,16 +27,15 @@ test("Hustadvika current immutable and three exact official editions with indepe
   const original=await immutable.json();
   const actual={...original,cardThumbnails:undefined,facilities:original.facilities.filter(f=>[...Object.values(ids),sibling].includes(f.id))};
   const pages=new Map(await Promise.all(Object.values(src).map(async url=>{
-    const r=await fetch(url,{signal:AbortSignal.timeout(15000),redirect:"error"});
-    assert.equal(r.status,200);assert.equal(r.url,url);
-    return [url,await r.text()];
+    return [url,await fetchHustadvikaExact(url,fetch)];
   })));
   t.diagnostic("Immutable NO "+pointer.release+"; "+pages.size+" canonical municipal pages");
   const calls=[];
   const collect=(snapshot,now,rows=pages)=>refreshNordicCatalogue(snapshot,{now,report(){},fetchImpl:async url=>{
     calls.push(url);
     const html=rows.get(url);
-    return new Response(html??"",{status:html===undefined?404:200,headers:{"content-type":"text/html"}});
+    if (typeof html==="object") return new Response(null,{status:302,headers:{location:html.redirect}});
+    return Object.defineProperty(new Response(html??"",{status:html===undefined?404:200,headers:{"content-type":"text/html"}}),"url",{value:url});
   }});
   const first=await collect(actual,at);
   const e=section(first,"e"),i=section(first,"i");
@@ -76,6 +75,7 @@ test("Hustadvika current immutable and three exact official editions with indepe
     const html=pages.get(src[key]), $=load(html,{sourceCodeLocationInfo:true});
     const main=$("main").get(0).sourceCodeLocation, end=main.endTag.endOffset;
     const formEnd=$("form#aspnetForm").get(0).sourceCodeLocation.endTag.endOffset;
+    const nav=$("nav#mainMenuContainer").get(0).sourceCodeLocation.startTag.endOffset;
     const footer=$("footer.footer").get(0).sourceCodeLocation.startTag.endOffset;
     const actualLink=$("main a[href]").toArray().find(a=>a.attribs.href?.includes("/tjenester/"));
     const href=actualLink.sourceCodeLocation.attrs.href;
@@ -85,13 +85,22 @@ test("Hustadvika current immutable and three exact official editions with indepe
       html.slice(0,end)+" 19. desember: stengt hele dagen. "+html.slice(end),
       html.slice(0,formEnd)+alert+html.slice(formEnd),
       html.slice(0,footer)+alert+html.slice(footer),
+      html.slice(0,nav)+alert+html.slice(nav),
+      html.replace("</head>",'<meta http-equiv="refresh" content="0;url=/stengt/"></head>'),
+      html.replace("</head>","<style>main.main {display:none!important}</style></head>"),
+      html.replace("</head>",'<link rel="canonical" href="/different-venue/"></head>'),
+      html.replace(/<body\b/u,"<body hidden"),
+      html.replace(/<html\b/u,"<html inert"),
+      {redirect:src[key]+"?alternate=1"},
       html.slice(0,href.startOffset)+'href="/different-venue/"'+html.slice(href.endOffset),
     ];
-    for(const changed of cases) {
+    for(const [index,changed] of cases.entries()) {
       const out=await collect(first,next,new Map(pages).set(src[key],changed));
-      assert.deepEqual(section(out,key),section(first,key));
+      assert.deepEqual(section(out,key),section(first,key),key+" mutation "+index);
       assert.equal(section(out,other).sources.hours.checkedAt,next.toISOString());
     }
+    const ordinaryNav=html.slice(0,nav)+'<span>Ny navigasjonstekst</span>'+html.slice(nav);
+    assert.equal(section(await collect(first,next,new Map(pages).set(src[key],ordinaryNav)),key).sources.hours.checkedAt,next.toISOString());
     const hidden=html.slice(0,footer)+'<div hidden>'+alert+'</div>'+html.slice(footer);
     assert.equal(section(await collect(first,next,new Map(pages).set(src[key],hidden)),key).sources.hours.checkedAt,next.toISOString());
     const independent=structuredClone(first), raw=section(independent,key);
