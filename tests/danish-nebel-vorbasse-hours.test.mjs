@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { nebelVorbassePools } from "../scripts/danish-nebel-vorbasse-hours.mjs";
-import { danish42WiredIds, danishPools } from "../scripts/danish-pool-hours-registry.mjs";
+import { danishPools } from "../scripts/danish-pool-hours-registry.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { hoursFor, plannedSwimWindows } from "../src/availability.ts";
 
@@ -61,9 +61,7 @@ test("actual immutable DK + both raw official producers; first, steady, affected
   skip:process.env.NEBEL_VORBASSE_LIVE!=="1",
 },async()=>{
   for (const adapter of nebelVorbassePools) {
-    // Exercise exactly the collector's new registry wiring in this process only.
-    if (!danishPools.some(e=>e.id===adapter.id)) danishPools.push(adapter);
-    danish42WiredIds.add(adapter.id);
+    assert.equal(danishPools.find(entry=>entry.id===adapter.id),adapter);
   }
   const base="https://voltura.se/swim/data/dk/";
   const p=await fetch(base+"current.v1.json");
