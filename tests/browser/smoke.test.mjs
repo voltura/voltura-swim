@@ -885,6 +885,8 @@ test("color mode, theme and distance units show previews in the closed settings 
 
   await settings.tap();
   await modePreview.waitFor();
+  const weight = page.getByRole("combobox", { name: "Gränssnittets stil", exact: true });
+  assert.deepEqual(await weight.locator("option").allTextContents(), ["Standard", "Lätt"]);
   assert.equal(await modePreview.innerHTML(), await headerIcon.innerHTML());
   await mode.tap();
   await mode.locator("option[value=light] svg").waitFor();
@@ -912,6 +914,179 @@ test("color mode, theme and distance units show previews in the closed settings 
   const unitsLabel = await units.locator("selectedcontent span").boundingBox();
   assert.ok(width > 0 && x + width < unitsLabel.x);
 });
+
+for (const size of ["desktop", "phone"]) {
+  test(`UI weight changes and restores outlines in both color modes on ${size}`, async t => {
+    const phone = size === "phone";
+    const page = await openPage(t, {
+      ...(phone ? devices["iPhone 13"] : {}),
+      reducedMotion: "reduce",
+    });
+    if (phone) {
+      await page.context().addInitScript(() => {
+        const key = "voltura-swim-settings";
+        if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify({ uiWeight: "unknown" }));
+      });
+    }
+
+    const settings = page.getByRole("button", { name: "Settings", exact: true });
+    const dialog = page.locator("#dialog");
+    const close = dialog.getByRole("button", { name: "Close", exact: true });
+    const weight = dialog.getByRole("combobox", { name: "UI weight", exact: true });
+    const mode = dialog.getByRole("combobox", { name: "Color mode", exact: true });
+    const theme = dialog.getByRole("combobox", { name: "Theme", exact: true });
+    const card = page.locator("#filtered-cards .card").first();
+    const directoryCard = page.locator(".coverage-list a").first();
+    const density = page.locator(".density-toggle");
+    const tabs = page.locator(".view-switch");
+    const paging = page.locator(".results-paging").first();
+    const sort = page.locator(".result-bar select");
+    const controlWidth = () => page.locator("html").evaluate(element =>
+      getComputedStyle(element).getPropertyValue("--ui-outline-width").trim());
+    const visualWeight = () => card.evaluate(element => ({
+      headerBorder: getComputedStyle(document.querySelector(".topbar")).borderBottomColor,
+      brandWeight: getComputedStyle(document.querySelector(".brand")).fontWeight,
+      titleWeight: getComputedStyle(element.querySelector("h2")).fontWeight,
+      heartStroke: getComputedStyle(element.querySelector(".favorite-button svg")).strokeWidth,
+    }));
+    const outline = locator => locator.evaluate(async element => {
+      const style = getComputedStyle(element);
+      void style.borderTopColor;
+      await Promise.all(element.getAnimations().filter(animation => animation.transitionProperty === "border-top-color")
+        .map(animation => animation.finished));
+      return { color: style.borderTopColor, width: style.borderTopWidth };
+    });
+    const hoverStyle = async locator => {
+      await locator.hover();
+      const style = await locator.evaluate(async element => {
+        const computed = getComputedStyle(element);
+        void computed.top;
+        await Promise.all(element.getAnimations().map(animation => animation.finished));
+        return { top: computed.top, shadow: computed.boxShadow, border: computed.borderTopColor };
+      });
+      await page.mouse.move(0, 0);
+      return style;
+    };
+    const paletteColor = value => page.evaluate(color => {
+      const sample = document.createElement("span");
+      sample.style.color = color;
+      document.body.append(sample);
+      const result = getComputedStyle(sample).color;
+      sample.remove();
+      return result;
+    }, value);
+
+    await openDirectory(page);
+    await settings.click();
+    assert.equal(await weight.inputValue(), "default");
+    assert.deepEqual(await weight.locator("option").allTextContents(), ["Default", "Light"]);
+    assert.equal(await weight.evaluate(select => select.parentElement.previousElementSibling.querySelector("select").name), "preference-theme");
+
+    for (const colorMode of ["light", "dark"]) {
+      await mode.selectOption(colorMode);
+      const edge = await paletteColor("var(--edge)");
+      const accent = await paletteColor("var(--accent)");
+      const selectedAccent = await paletteColor("var(--accent-strong)");
+      const softened = await paletteColor("color-mix(in srgb, var(--edge) 65%, var(--surface) 35%)");
+      const originalCard = { color: edge, width: "1px" };
+      // Chromium can round a fractional border to a whole pixel in computed styles.
+      const originalControl = { color: edge, width: await density.evaluate(element => getComputedStyle(element).borderTopWidth) };
+      const lightOutline = { color: softened, width: "1px" };
+      const lightHover = {
+        top: "-1px",
+        shadow: `rgba(0, 0, 0, ${colorMode === "dark" ? 0.34 : 0.14}) 0px 2px 8px 0px`,
+        border: accent,
+      };
+      const originalVisualWeight = { headerBorder: edge, brandWeight: "600", titleWeight: "700", heartStroke: "1.8px" };
+      assert.deepEqual(await outline(card), originalCard);
+      assert.deepEqual(await visualWeight(), originalVisualWeight);
+      assert.equal(await controlWidth(), "1.5px");
+      for (const control of [density, tabs, paging]) assert.deepEqual(await outline(control), originalControl);
+
+      await weight.selectOption("light");
+      assert.deepEqual(await outline(card), lightOutline);
+      assert.deepEqual(await visualWeight(), { headerBorder: softened, brandWeight: "550", titleWeight: "630", heartStroke: "1.5px" });
+      assert.equal(await controlWidth(), "1px");
+      for (const control of [density, tabs, paging]) assert.deepEqual(await outline(control), lightOutline);
+      assert.deepEqual(await outline(sort), lightOutline);
+      assert.deepEqual(await sort.evaluate(element => {
+        const { color, fontWeight } = getComputedStyle(element);
+        return { color, fontWeight };
+      }), { color: await paletteColor("var(--subtle)"), fontWeight: "550" });
+      assert.equal(await page.locator("html").getAttribute("data-mode"), colorMode);
+      assert.equal(await theme.inputValue(), "modern-blue");
+      await theme.selectOption("sand");
+      assert.deepEqual(await outline(card), {
+        color: await paletteColor("color-mix(in srgb, var(--edge) 65%, var(--surface) 35%)"),
+        width: "1px",
+      });
+      assert.equal(await weight.inputValue(), "light");
+      await theme.selectOption("modern-blue");
+      await close.click();
+
+      if (!phone) {
+        assert.deepEqual(await hoverStyle(card), lightHover);
+        await density.hover();
+        assert.deepEqual(await outline(density), { color: accent, width: "1px" });
+        await page.keyboard.press("Tab");
+        await density.focus();
+        assert.equal(await density.evaluate(element => getComputedStyle(element).outlineWidth), "3px");
+      }
+      await density.click();
+      assert.equal(await density.getAttribute("aria-pressed"), "true");
+      assert.deepEqual(await outline(density), { color: selectedAccent, width: "1px" });
+      await page.mouse.move(0, 0);
+      const compactCard = card.and(page.locator(".compact-card"));
+      assert.deepEqual(await outline(compactCard), lightOutline);
+      if (!phone) assert.deepEqual(await hoverStyle(compactCard), lightHover);
+
+      await page.reload();
+      assert.deepEqual(await outline(compactCard), lightOutline);
+      if (!phone) {
+        for (const path of ["/spas/", "/counties/01/50m/"]) {
+          await page.goto(origin + path);
+          assert.deepEqual(await hoverStyle(compactCard), lightHover);
+          assert.deepEqual(await outline(sort), lightOutline);
+        }
+      }
+      await page.goto(origin + "/counties/");
+      assert.deepEqual(await outline(directoryCard), lightOutline);
+      assert.deepEqual(await outline(sort), lightOutline);
+      if (!phone) {
+        assert.match(await directoryCard.evaluate(element => getComputedStyle(element).transitionProperty), /border-color/);
+        assert.deepEqual(await hoverStyle(directoryCard), lightHover);
+        await page.waitForFunction(color => getComputedStyle(document.querySelector(".coverage-list a")).borderTopColor === color, softened);
+      }
+      await settings.click();
+      assert.equal(await weight.inputValue(), "light");
+      await weight.selectOption("default");
+      if (!phone) {
+        await page.waitForFunction(color => getComputedStyle(document.querySelector(".coverage-list a")).borderTopColor === color, edge);
+      }
+      assert.deepEqual(await outline(directoryCard), originalCard);
+
+      await openDirectory(page);
+      assert.deepEqual(await outline(compactCard), originalCard);
+      if (!phone) {
+        const hover = await hoverStyle(compactCard);
+        const [near, far] = colorMode === "dark" ? [0.667, 0.733] : [0.333, 0.4];
+        assert.deepEqual(hover, {
+          top: "-2px",
+          shadow: `rgba(0, 0, 0, ${near}) 0px 4px 8px 0px, rgba(0, 0, 0, ${far}) 0px 10px 24px 0px`,
+          border: accent,
+        });
+      }
+      await density.click();
+      await page.mouse.move(0, 0);
+      assert.deepEqual(await outline(card), originalCard);
+      assert.deepEqual(await visualWeight(), originalVisualWeight);
+      assert.equal(await controlWidth(), "1.5px");
+      for (const control of [density, tabs, paging]) assert.deepEqual(await outline(control), originalControl);
+      await settings.click();
+      assert.equal(await weight.inputValue(), "default");
+    }
+  });
+}
 
 test("the header is sticky on desktop and its color control works by keyboard and touch", async t => {
   const page = await openPage(t, { colorScheme: "dark" });
