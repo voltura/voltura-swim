@@ -1,7 +1,6 @@
 import { createHash } from "node:crypto";
 import { load } from "cheerio";
 import { isDeepStrictEqual as equal } from "node:util";
-import { bornholmEdition } from "./bornholm-pool-hours.mjs";
 import { fetchSourceResponse, readSourceResponse } from "./source-response.mjs";
 
 export const lyngenHoursUrl="https://www.lyngen.kommune.no/tjenester/kultur-og-fritid/svommehaller";
@@ -18,12 +17,24 @@ const notes=[
 const prices=["Voksne 70 NOK; barn under 16 år gratis; ungdom 17–25 år og pensjonister 50 NOK; familie 170 NOK.",
   "Voksenklippekort 650 NOK. Personlig årskort: voksen 3 500 NOK; ungdom 17–25 år 2 500 NOK."];
 const terms=["Pris for 16-åringer og priser fra 2027 er ikke oppgitt i denne prislisten."];
-const proof=["06617cd02853c7b348c62ec16e6aaf9160b3504cc86f60d032f027ede85ef198","b090428bf9469f1f642fc12d2ad1a90995f45c220f381c811584b9f1594a8614","57d5042ce2414afce070747a62dbe62998709a2dc4a2d2d59e0ebd8eee4bf213"];
-const rulesDigest="cbcc17dc41e04ebb00f6063c958923935b235f6bcf0a27345002730a27a9aa79";
+const proof=["872de51ee9939ea09bb3835fbf34beb4d4183073db30ee39b2b9531c48888aa6","c8bb1a7a22c58f37364a119efe9941b352ee1a494702988198c91e2dcaa55efe","1415b9f663af50b157dcea714ff6ae6168b38d8e0f802f0e99407ce84e7b0133"];
+const rulesDigest="cea6991ffe454ce56af25988d80d6092f51f8c39428e845a3305a1e44e771fc5";
 const norm=x=>x.replace(/\s+/gu," ").trim();
 const fail=message=>{throw Error("Lyngen: "+message);};
 const canon=url=>new URL(url).pathname;
 const clock=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"});
+
+const concealed = element => element.is("[hidden],[inert],[aria-hidden=true i],.hidden,.d-none,.env-hidden,.sv-hidden") ||
+  /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!important)?\s*(?:;|$)/iu.test(element.attr("style")??"");
+function authority($,url,title) {
+  const page=$("html"), body=$("body"), main=$("main"), head=$("head");
+  const headings=head.find("title"), canonicals=head.find("link[rel~=canonical i]");
+  if(page.length!==1||body.length!==1||main.length!==1||
+    [page,body,main].some(concealed)||main.parents().toArray().some(node=>concealed($(node)))||
+    headings.length!==1||norm(headings.text())!==title||
+    canonicals.length!==1||canonicals.attr("href")!==canon(url)||
+    head.find("base,meta[http-equiv=refresh i]").length)fail("municipal document identity or visibility changed");
+}
 
 function fingerprint(root) {
   // Sitevision emits fresh random presentation IDs/classes and CSS per fetch.
@@ -39,9 +50,9 @@ function fingerprint(root) {
     .replace(/^(\/2\.33a2660519545e0ea9147f0a\/)\d+\/\d+(\/print\/slim\/SiteVision\.css)$/u,"$1cache$2")
     .replace(/^(\/2\.33a2660519545e0ea9147f0a\/91\.33a2660519545e0ea9148358\/)\d{13}(\/0\/sv-template-asset\.css)$/u,"$1cache$2"));
   $("script,style,template,svg").remove();
-  return createHash("sha256").update(JSON.stringify([styles,links,norm($("body").text()),
+  return createHash("sha256").update(JSON.stringify([styles,links,norm($("body").text()), $("html,body").toArray().map(e=>[e.name,e.attribs.class??"",e.attribs.style??""]),
     $("body *").toArray().map(e=>[e.name,e.attribs.class??"", e.attribs.role==="button"&&collapse(e.attribs.href)?"#reviewed-collapse":(e.attribs.href??""),...["src","srcset","data-src","data","alt","style","role","aria-hidden"].map(k=>e.attribs[k]??""),
-      Object.hasOwn(e.attribs,"hidden"), e.name==="details"&&Object.hasOwn(e.attribs,"open")])])).digest("hex");
+      Object.hasOwn(e.attribs,"hidden"), Object.hasOwn(e.attribs,"inert"), e.name==="details"&&Object.hasOwn(e.attribs,"open")])])).digest("hex");
 }
 
 async function fetchExact(url,fetchImpl) {
@@ -60,8 +71,8 @@ async function fetchExact(url,fetchImpl) {
 // A changed body invalidates only its own venue. A conflict outside a table
 // is shared unless a visible standalone alert names exactly one venue.
 function inspectLyngenHours(html) {
-  const $=load(html), document=bornholmEdition(html);
-  if(norm(document.title)!=="Svømmehaller - Lyngen kommune" ||document.canonical!==canon(lyngenHoursUrl)||document.malformed)fail("hours page identity changed");
+  const $=load(html);
+  authority($,lyngenHoursUrl,"Svømmehaller - Lyngen kommune");
   const area=$("main article > .pagecontent").filter((_,e)=>$(e).find("h1").length===1);
   const matches=area.find(".sv-text-portlet-content").filter((_,e)=>$(e).children("h2").toArray().some(n=>norm($(n).text())==="Åpningstider"));
   const heading=area.find("h1"), tables=matches.children("table");
@@ -70,7 +81,7 @@ function inspectLyngenHours(html) {
   const blocked=[false,false];
   $("main aside[role=alert]").each((_,e)=>{
     const el=$(e), titles=el.children("h2,h3,h4");
-    if(titles.length!==1||el.parents("table,[hidden],[aria-hidden=true]").length||el.is("[hidden],[aria-hidden=true]"))return;
+    if(titles.length!==1||el.parents("table").length||concealed(el)||el.parents().toArray().some(node=>concealed($(node))))return;
     const t=norm(titles.text()), body=norm(el.text());
     const ix=names.findIndex(name=>t.toLocaleLowerCase("nb").startsWith(name.toLocaleLowerCase("nb"))&&
       (t.length===name.length||/^\p{Punctuation}/u.test(t.slice(name.length).trim())));
@@ -85,9 +96,9 @@ function inspectLyngenHours(html) {
 
 export async function collectLyngenEvidence(fetchImpl) {
   const [html,rules]=await Promise.all([fetchExact(lyngenHoursUrl,fetchImpl),fetchExact(lyngenRulesUrl,fetchImpl)]);
-  const x=inspectLyngenHours(html), y=bornholmEdition(rules);
-  if(x.digests[0]!==proof[0]||fingerprint(rules)!==rulesDigest||y.canonical!==canon(lyngenRulesUrl)||
-    norm(y.title)!=="TRIVSELSREGLER I BASSENGET - Lyngen kommune"||y.malformed)fail("shared timetable notice, tariff or visitor rules changed");
+  const x=inspectLyngenHours(html);
+  authority(load(rules),lyngenRulesUrl,"TRIVSELSREGLER I BASSENGET - Lyngen kommune");
+  if(x.digests[0]!==proof[0]||fingerprint(rules)!==rulesDigest)fail("shared timetable notice, tariff or visitor rules changed");
   return ids.map((_,i)=>!x.blocked[i]&&x.digests[i+1]===proof[i+1]);
 }
 const r=(start,end)=>({start,end});
