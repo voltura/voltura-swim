@@ -113,6 +113,10 @@ test("Jokihelmi exact live holiday, source/identity/facts and linked municipal p
     return html.slice(0,panel.startOffset)+changed+html.slice(panel.endOffset);
   };
   const cases=[
+    html.replace('id="accordion-aukioloajat"','id="accordion-aukioloajat" onclick="event.stopPropagation()"'),
+    html.replace('class="accordion-item"','class="accordion-item" onclick="event.stopPropagation()"'),
+    html.replace('class="accordion"','class="accordion" onclick="event.stopImmediatePropagation()"'),
+    html.replace(/<main\b/u,'<main onpointerdown="event.preventDefault()"'),
     html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/giu,""),
     html.replace('id="scripts-js"','id="scripts-js" type="application/json"'),
     html.replace("</body>",'<script src="'+jokihelmiAccordionUrl+'"></script></body>'),

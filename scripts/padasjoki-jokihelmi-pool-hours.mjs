@@ -55,11 +55,22 @@ export function jokihelmiProjection(html) {
   // the hidden check; any independently hidden schedule/content still fails.
   const panelIds=["aukioloajat","aikuiset","lapset-4-17v-ja-padasjokelaiset-elakelaiset",
     "kuntosali","ohjaus-ja-tilausuinnit"];
-  const panels=article.find(".accordion > .accordion-item > .accordion-panel").toArray();
+  const accordionRoot=article.find(".accordion");
+  const inlineEvent=node=>Object.keys(node.attribs??{}).some(key=>/^on/i.test(key));
+  if(accordionRoot.length!==1||main.find(".accordion").length!==1||
+    !accordionRoot.is('div[class="accordion"][data-allow-toggle=""]')||
+    Object.keys(accordionRoot.attr()).length!==2||
+    accordionRoot.parents().add(accordionRoot).add(accordionRoot.find("*")).toArray().some(inlineEvent))
+    fail("paneelien toiminnallisuus");
+  const panels=accordionRoot.find("> .accordion-item > .accordion-panel").toArray();
   if(panels.length!==panelIds.length||main.find(".accordion-panel,.accordion-trigger").length!==panelIds.length*2)
     fail("aukiolo- ja hintapaneelit");
   for(const [i,panel] of panels.entries()){
-    const id=panelIds[i], tag=$(panel), trigger=tag.parent().find("button.accordion-trigger");
+    const id=panelIds[i], tag=$(panel), item=tag.parent(), trigger=item.find("> h3 > button.accordion-trigger");
+    if(!item.is('div[class="accordion-item"]')||Object.keys(item.attr()).length!==1||
+      trigger.length!==1||Object.keys(trigger.parent().attr()).length||
+      trigger.attr("class")!=="accordion-trigger"||Object.keys(trigger.attr()).length!==4)
+      fail("paneelien toiminnallisuus");
     if(tag.attr("id")!==id||tag.attr("class")!=="accordion-panel"||tag.attr("role")!=="region"||
       tag.attr("aria-labelledby")!=="accordion-"+id||tag.attr("hidden")===undefined||
       tag.is("[inert],[aria-hidden=true i],[style]")||tag.parents().toArray().some(e=>closedUi($(e)))||
