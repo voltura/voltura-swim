@@ -108,9 +108,11 @@ test("market guides have unique canonicals and only published pages have hreflan
     assert(!preview.includes('rel="alternate"'));
     const alandSpas = await read("ax/spas/");
     assert(alandSpas.includes("Day spas in the Åland Islands"));
-    assert(alandSpas.includes("3 spas"));
+    assert(alandSpas.includes("5 spas"));
     assert(alandSpas.includes("Havsviddens poolhus"));
     assert(alandSpas.includes("/ax/bad/brudhall/"));
+    assert(alandSpas.includes("/ax/bad/eckero-camping-stugor/"));
+    assert(alandSpas.includes("/ax/bad/grelsby-strand/"));
     assert((await read("ax/municipalities/318/")).includes("Brudhäll"));
     assert(!alandSpas.includes("/ax/spas/regions/"));
     assert(locations.includes(site + "/ax/spas/"));
@@ -467,7 +469,10 @@ test("the Åland audit covers each municipality and preserves access scope", asy
   assert.equal(snapshot.coverage.find(({ municipalityCode }) => municipalityCode === "318").status, "coverage verified");
   assert.equal(snapshot.coverage.find(({ municipalityCode }) => municipalityCode === "478").status, "coverage verified");
   validateMarketCatalogue("ax", snapshot, true);
-  for (const id of ["folkhalsans-allaktivitetshus", "havsvidden-poolhus", "hotell-adlon", "hotell-savoy", "karingsund-resort", "brudhall"]) {
+  for (const id of [
+    "folkhalsans-allaktivitetshus", "havsvidden-poolhus", "hotell-adlon", "hotell-savoy",
+    "karingsund-resort", "brudhall", "eckero-camping-stugor", "grelsby-strand",
+  ]) {
     const section = snapshot.facilities.find(facility => facility.id === "ax-" + id).sections[0];
     assert.equal(section.reservationOnly, true);
     if (id === "havsvidden-poolhus") {

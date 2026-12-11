@@ -6,7 +6,7 @@ The same Swim app serves Sweden and the five new catalogues. The first-visit cho
 
 | Catalogue | Local preview | Pilot area | Current scope |
 | --- | --- | --- | --- |
-| Åland | [`/ax/`](http://127.0.0.1:5173/ax/) | All 16 municipality reviews complete | [Eight verified listings](aland-coverage.md) |
+| Åland | [`/ax/`](http://127.0.0.1:5173/ax/) | All 16 municipality reviews complete | [Ten verified listings](aland-coverage.md) |
 | Norway | [`/no/`](http://127.0.0.1:5173/no/) | All 15 counties | [216 listings across 129 municipalities](norway-coverage.md) |
 | Finland | [`/fi/`](http://127.0.0.1:5173/fi/) | All 18 mainland regions | [366 listings in 183 municipalities](finland-coverage.md) |
 | Denmark | [`/dk/`](http://127.0.0.1:5173/dk/) | All five regions | [263 listings in 95 municipalities](denmark-coverage.md) |
