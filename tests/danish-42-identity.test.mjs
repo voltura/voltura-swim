@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { gunzipSync } from "node:zlib";
 import { readFile } from "node:fs/promises";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { pageVenueIdentity } from "../scripts/danish-42-identity.mjs";
@@ -17,6 +18,9 @@ const phrases = "24., 26. og 31. dec.: Lukket. 27. 28. 29. &amp; 30. dec.: Åben
   "søndag kl. 10:00 - 12:00 søndag kl. 14:00 - 16:00";
 const page = body => async () => new Response(`<html><body>${body}</body></html>`,
   { status: 200, headers: { "content-type": "text/html" } });
+
+// Official Helle source captured 11 Dec 2026. Runtime-irrelevant scripts/comments were removed; the edition fingerprint is unchanged.
+const reviewedHelle = gunzipSync(await readFile(new URL("./fixtures/dk-helle-audit-edition.html.gz", import.meta.url))).toString("utf8");
 
 async function catalogue() {
   return JSON.parse(await readFile(new URL("../public/pilots/dk/catalog.v1.json", import.meta.url), "utf8"));
@@ -75,7 +79,7 @@ test("danish 42 identity: match applies hours, facts and prices normally", async
   const { snapshot, reviewedSeed } = await scenario();
   const result = await refreshNordicCatalogue(snapshot, {
     now, reviewedSeed,
-    fetchImpl: page(`<h1>Helle Hallen</h1><p>Vrenderupvej 40C, 6818 Årre</p><p>${phrases}</p>`),
+    fetchImpl: async () => new Response(reviewedHelle, {headers: {"content-type": "text/html"}}),
     report: () => {},
   });
   const after = result.facilities[0].sections[0];
