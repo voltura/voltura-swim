@@ -61,6 +61,7 @@ import { stykkisholmurVenuesForRefresh } from "./stykkisholmur-pool-hours.mjs";
 import { sudurnesjabaerVenuesForRefresh } from "./sudurnesjabaer-pool-hours.mjs";
 import { vestmannaeyjarVenuesForRefresh } from "./vestmannaeyjar-pool-hours.mjs";
 import { vesturbyggdVenuesForRefresh } from "./vesturbyggd-pool-hours.mjs";
+import { thingeyjarsveitVenuesForRefresh } from "./thingeyjarsveit-pool-hours.mjs";
 import { vogarVenuesForRefresh } from "./vogar-pool-hours.mjs";
 
 // Slug -> catalogue facility id, verified by venue name against
@@ -128,6 +129,8 @@ const slugToId = {
   "vestmannaeyjar": "is-sundlaug-vestmannaeyja",
   "brattahlid": "is-sundlaug-patreksfjardar",
   "talknafjordur": "is-sundlaug-talknafjardar",
+  "thingeyjarsveit-laugum": "is-sundlaugin-laugum",
+  "thingeyjarsveit-storutjornum": "is-sundlaugin-storutjornum",
   "vogar": "is-sundlaugin-i-vogum",
 };
 
@@ -167,11 +170,12 @@ const descriptors = [
   ...sudurnesjabaerVenuesForRefresh(),
   ...vestmannaeyjarVenuesForRefresh(),
   ...vesturbyggdVenuesForRefresh(),
+  ...thingeyjarsveitVenuesForRefresh(),
   ...vogarVenuesForRefresh(),
 ];
 
-if (descriptors.length !== 62) {
-  throw new Error(`Iceland descriptors changed: expected 62, found ${descriptors.length}`);
+if (descriptors.length !== 64) {
+  throw new Error(`Iceland descriptors changed: expected 64, found ${descriptors.length}`);
 }
 if (new Set(descriptors.map(entry => entry.slug)).size !== descriptors.length) {
   throw new Error("Iceland descriptors contain duplicate slugs");
@@ -200,6 +204,6 @@ export const icelandPools = descriptors
 if (new Set(icelandPools.map(entry => entry.id)).size !== icelandPools.length) {
   throw new Error("Iceland registry contains duplicate catalogue ids");
 }
-if (icelandPools.length !== 60) {
-  throw new Error(`Iceland registry changed: expected 60 wired venues, found ${icelandPools.length}`);
+if (icelandPools.length !== 62) {
+  throw new Error(`Iceland registry changed: expected 62 wired venues, found ${icelandPools.length}`);
 }

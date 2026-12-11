@@ -22548,8 +22548,8 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.thingeyjarsveit.is/is/thjonusta/stofnanir/sundlaugar-og-ithrottahus/sundlaugin-a-laugum",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.thingeyjarsveit.is/is/thjonusta/stofnanir/sundlaugar-og-ithrottahus",
+              "checkedAt": "2026-12-11T00:15:17.689Z"
             },
             "poolMeasurements": {
               "url": "https://www.thingeyjarsveit.is/is/thjonusta/stofnanir/sundlaugar-og-ithrottahus/sundlaugin-a-laugum",
@@ -22560,7 +22560,8 @@
             "notes": [
               "Glæsileg 25 m laug með tveimur rúmgóðum heitum pottum og vaðlaug; í sama húsnæði og íþróttahöllin.",
               "Facebook-síða sundlaugarinnar er lifandi heimild um opnunartíma.",
-              "Deildarstjóri Magnús Már Þorvaldsson (862 1398)."
+              "Deildarstjóri Magnús Már Þorvaldsson (862 1398).",
+              "Opnunartími sundlaugar segir ekki til um laus sundbraut eða opnun íþróttahallarinnar."
             ],
             "links": [
               {
@@ -22570,6 +22571,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/sundlaugin-laugum"
+              },
+              {
+                "title": "Sundlaugar og opnun hjá Þingeyjarsveit",
+                "url": "https://www.thingeyjarsveit.is/is/thjonusta/stofnanir/sundlaugar-og-ithrottahus"
               }
             ]
           },
@@ -23109,8 +23114,8 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.storutjarnaskoli.is/is/foreldrafelag/sundlaug",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.thingeyjarsveit.is/is/thjonusta/stofnanir/sundlaugar-og-ithrottahus",
+              "checkedAt": "2026-12-11T00:15:17.689Z"
             }
           },
           "visit": {
@@ -23118,7 +23123,8 @@
               "Takmarkaður almennur opnunartími á skólaárinu.",
               "Lítil sundlaug við Stórutjarnaskóla ásamt einum heitum potti.",
               "Mjög takmarkaður almennur opnunartími; lokað 17. júlí - 14. ágúst.",
-              "Aðgangseyrir 500 kr; frítt fyrir börn á grunnskólaaldri og yngri og fyrir 60 ára og eldri."
+              "Aðgangseyrir 500 kr; frítt fyrir börn á grunnskólaaldri og yngri og fyrir 60 ára og eldri.",
+              "Almenningsopnun er takmörkuð við tilgreinda tíma; ekki er hægt að gera ráð fyrir lengri opnun á mánudögum."
             ],
             "links": [
               {
@@ -23128,6 +23134,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/sundlaugin-storutjornum"
+              },
+              {
+                "title": "Sundlaugar og opnun hjá Þingeyjarsveit",
+                "url": "https://www.thingeyjarsveit.is/is/thjonusta/stofnanir/sundlaugar-og-ithrottahus"
               }
             ]
           },
