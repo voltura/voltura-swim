@@ -645,8 +645,8 @@
               "checkedAt": "2026-12-07T14:42:13.411Z"
             },
             "visit": {
-              "url": "https://handicampen.ax/app/uploads/2025/05/rapport-mariebad.pdf#page=24",
-              "checkedAt": "2026-12-10T23:10:00.000Z"
+              "url": "https://www.mariehamn.ax/idrott-och-fritid/badhuset-mariebad",
+              "checkedAt": "2026-12-11T02:05:00.000Z"
             }
           },
           "contact": {
@@ -666,7 +666,10 @@
               "Äventyrsbadets vatten håller 30 °C enligt stadens badhusguide. Äventyrsdelen är stängd under reparationsarbetet.",
               "Relaxavdelningens bubbelpool ingår i separat bokning. Äventyrsbadets bubbelpool är stängd för reparation.",
               "Tillgänglighetsrapporten beskriver en bokningsbar lyft vid motionsbassängen. Personalen monterar och manövrerar lyften och hjälper till i och ur vattnet. Kontakta badet före besöket för att boka lyften.",
-              "Ett tillgängligt, könsneutralt omklädningsrum kan förbokas. Badrullstol finns att låna enligt tillgänglighetsrapporten."
+              "Ett tillgängligt, könsneutralt omklädningsrum kan förbokas. Badrullstol finns att låna enligt tillgänglighetsrapporten.",
+              "När stadens reparationsmeddelande gäller: använd utgången på motsatt sida av de stora omklädningsrummen, eller de små omklädningsrummen. Utgången mot äventyrsdelen är stängd.",
+              "Den separat bokningsbara relaxavdelningen har även ångbastu och två omklädningsrum med dusch. Handduk ingår. Staden anger att relaxavdelningen hålls öppen under den aktuella reparationen; se stadens besked inför besöket.",
+              "Ta med eget hänglås till omklädningsskåpet eller hyr eller köp ett i kassan."
             ],
             "links": [
               {
@@ -692,6 +695,10 @@
               {
                 "title": "Tillgängligt omklädningsrum",
                 "url": "https://handicampen.ax/app/uploads/2025/05/rapport-mariebad.pdf#page=19"
+              },
+              {
+                "title": "Bilder och karta över rekreationsbadet",
+                "url": "https://www.mariehamn.ax/idrott-och-fritid/mariebad/rekreationsbad-och-bassanger"
               }
             ]
           },
@@ -1013,7 +1020,10 @@
               "Anpassad parkering, dörröppnare och bokningsbart omklädningsrum. Motionsbassängen och terapibassängen har ramper med räcken.",
               "Duschstol, pall och en rullstol för simhallen finns att låna. Boka det anpassade omklädningsrummet på +358 18 41 555.",
               "Barnbassängen har en vattenrutschkana. Djup: motionsbassäng 1,2–1,8 m, terapibassäng 1,2–1,6 m, barnbassäng 0,4–0,8 m.",
-              "Folkhälsan i Finström ordnar terminsvis vattengymnastik i terapibassängen. Se arrangörens kursanmälan."
+              "Folkhälsan i Finström ordnar terminsvis vattengymnastik i terapibassängen. Se arrangörens kursanmälan.",
+              "Morgonsim tisdag och fredag 06.00–09.00 kräver ingen förhandsbokning. Kontrollera eventuellt sommaruppehåll hos badet. Frukostbuffé erbjuds från 06.30.",
+              "Två anpassade parkeringsplatser finns vid entrén. Entrén har en ramp över tröskeln.",
+              "För blöjbarn krävs en åtsittande badblöja. Simshorts och burkini är tillåtna."
             ],
             "links": [
               {
@@ -1031,6 +1041,14 @@
               {
                 "title": "Folkhälsans vattengymnastik",
                 "url": "https://www.folkhalsan.fi/halsoframjande-arbete/foreningsverksamhet/lokalforeningar/folkhalsan-i-finstrom"
+              },
+              {
+                "title": "Bokningsläge för motionsbanor 1–8",
+                "url": "https://finstrom.interbookfri.se/DisplayCalendar?itemIds=13&itemIds=14&itemIds=15&itemIds=16&itemIds=17&itemIds=18&itemIds=19&itemIds=20&view=day"
+              },
+              {
+                "title": "Bokningsläge för barnbassäng, terapibassäng och anpassat omklädningsrum",
+                "url": "https://finstrom.interbookfri.se/DisplayCalendar?itemIds=12&itemIds=21&itemIds=23&view=day"
               }
             ]
           },
@@ -1061,7 +1079,7 @@
             },
             "visit": {
               "url": "https://www.idrottscenter.com/simhall/",
-              "checkedAt": "2026-12-10T23:10:00.000Z"
+              "checkedAt": "2026-12-11T02:05:00.000Z"
             }
           },
           "location": [

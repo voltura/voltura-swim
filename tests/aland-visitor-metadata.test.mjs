@@ -7,7 +7,7 @@ const reviewed = JSON.parse(await readFile(new URL("../public/pilots/ax/catalog.
 const select = (data, id) => data.facilities.find(facility => facility.id === "ax-" + id).sections[0];
 const ids = ["mariebad", "alands-idrottscenter", "folkhalsans-allaktivitetshus", "havsvidden-poolhus"];
 const refresh = snapshot => refreshNordicCatalogue(snapshot, {
-  reviewedSeed: reviewed, now: new Date("2026-12-10T23:11:00Z"),
+  reviewedSeed: reviewed, now: new Date("2026-12-11T02:06:00Z"),
   download: async () => { throw new Error("simulated official source outage"); }, report: () => {},
 });
 
@@ -24,7 +24,7 @@ test("Åland reviewed visitor facts publish on an existing snapshot without touc
   for (const id of ids) {
     const previous = select(snapshot, id);
     const updated = select(candidate, id);
-    for (const field of ["id", "hours", "exceptions", "pools", "reservationOnly", "notices", "closure"]) {
+    for (const field of ["id", "hours", "exceptions", "pools", "reservationOnly", "notices", "closure", "admission", "booking", "photos"]) {
       assert.deepEqual(updated[field], previous[field]);
     }
     assert.deepEqual(updated.sources.hours, previous.sources.hours);
@@ -32,6 +32,12 @@ test("Åland reviewed visitor facts publish on an existing snapshot without touc
   }
   assert.match(select(candidate, ids[0]).visit.notes.join(" "), /bokningsbar lyft vid motionsbassängen/u);
   assert.match(select(candidate, ids[1]).visit.notes.join(" "), /Barnbassängen har en vattenrutschkana/u);
+  assert.match(select(candidate, ids[0]).visit.notes.join(" "), /reparationsmeddelande gäller.*små omklädningsrummen/u);
+  assert.match(select(candidate, ids[0]).visit.notes.join(" "), /separat bokningsbara relaxavdelningen.*ångbastu/u);
+  assert.ok(select(candidate, ids[0]).visit.links.some(link => link.url.endsWith("/rekreationsbad-och-bassanger")));
+  assert.match(select(candidate, ids[1]).visit.notes.join(" "), /Morgonsim tisdag och fredag.*ingen förhandsbokning/u);
+  assert.equal(select(candidate, ids[1]).visit.links.filter(link =>
+    new URL(link.url).hostname === "finstrom.interbookfri.se").length, 2);
   assert.equal(select(candidate, ids[1]).amenities.classes.available, true);
   assert.equal(select(candidate, ids[1]).amenities.babysim?.available ?? null, null);
   assert.match(select(candidate, ids[2]).visit.notes.join(" "), /inte drop-in-bad/u);
@@ -42,7 +48,7 @@ test("Åland reviewed visitor facts publish on an existing snapshot without touc
 test("Åland older reviewed notes and class information cannot overwrite newer field evidence", async () => {
   const snapshot = structuredClone(reviewed);
   const section = select(snapshot, ids[1]);
-  section.sources.visit.checkedAt = "2026-12-10T23:10:30Z";
+  section.sources.visit.checkedAt = "2026-12-11T02:05:30Z";
   section.visit.notes = ["Newer visitor review"];
   section.amenities.classes = { available: false, source: { ...section.sources.visit } };
   const candidate = await refresh(snapshot);
