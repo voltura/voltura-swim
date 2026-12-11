@@ -25023,14 +25023,35 @@
             "directory": {
               "url": "https://badelandene.no/badeland/ostfoldbadet/",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "visit": {
+              "url": "https://ostfoldbadet.no/badeland/idrettsbassengene/",
+              "checkedAt": "2026-12-11T04:04:54.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Østfoldbadet har to bassenger på 25 × 12,5 m. Treningsbassenget har seks fysiske baner; operatøren setter av to til egen trening. Dette er ikke et oppdatert baneskjema eller en garanti for ledig bane på et bestemt tidspunkt. Det andre 25-metersbassenget har et stupeområde.",
+              "Det er egne tidlige tider for årskortinnehavere og treningssenterets medlemmer. Disse er ikke ordinære publikumstider. Sjekk operatørens badelandstider før besøket.",
+              "Terapibassenget er 10,5 × 7 m, 34 °C og har stolheis og trapp. Grupper og kurs kan begrense publikumskapasiteten enkelte hverdager. Opplysningen om stolheis gjelder terapibassenget.",
+              "Ved terapibassenget er det tre tilrettelagte garderober med dusj og toalett, der ledsager kan bistå. To har stellebenk. Bruk avtales i resepsjonen; inngangen til disse garderobene er ved Henstad Allé."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
                 "url": "https://ostfoldbadet.no/"
+              },
+              {
+                "title": "Østfoldbadet: idrettsbassengene og bassengbilder",
+                "url": "https://ostfoldbadet.no/badeland/idrettsbassengene/"
+              },
+              {
+                "title": "Østfoldbadet: terapibassenget og stolheis",
+                "url": "https://ostfoldbadet.no/badeland/idrettsbassengene/varmtvannsbasseng-terapibasseng/"
+              },
+              {
+                "title": "Østfoldbadet: tilrettelagte garderober",
+                "url": "https://ostfoldbadet.no/info/garderobefasiliteter/"
               }
             ]
           },
