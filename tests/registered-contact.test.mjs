@@ -226,20 +226,22 @@ test("the named pool contacts exclude municipal, hire and shared cashier details
   }
 });
 
-test("the school calendar sets swimming dates while the club contact comes from the Storfors pool page", async () => {
+test("the school calendar sets swimming dates while the Storfors club directory supplies only the pool contact", async () => {
   const { importRegistered } = await import("../scripts/registered.mjs");
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const venue = venues.find(v => v.id === "storfors-simbassang");
   const stamp = "2026-12-03T08:00:00Z";
-  const opening = '<main><div id="svid12_7d72dbd418df2bd93422785"><div class="sv-text-portlet-content"><h2 id="h-Simbassang">Simbassäng</h2>'
-    + '<p>Hösten 2026 bedrivs följande verksamhet:</p><p>Motionssim för vuxna på torsdagar klockan 19.00–20.00. Drop-in.</p>'
-    + '<p>Kontakter:<br><a href="https://filipstadsk.com">Filipstads simklubb</a><br>Anna Simsson 070-111 22 33</p>'
-    + '<p>Vattenmotion: 070-888 99 00</p></div></div></main>';
-  const school = '<p>Elevernas hösttermin 2026-08-20 – 2026-12-21</p><a href="mailto:school@example.org">School</a>';
+  const opening = '<main><h2 id="h-Simbassang">Simbassäng</h2>'
+    + '<p>På torsdagar erbjuder Filipstads simklubb motionssim klockan 19.00-20.00 under terminstid (ej under skollov).</p>'
+    + '<p>Vattenmotion: 070-888 99 00</p></main>';
+  const club = '<p>Lokal: Storfors bassäng vid Vargbroskolan.<br>Information: Anna Simsson 070-111 22 33.<br>'
+    + '<a href="https://filipstadsk.com">Filipstads simklubb</a></p><p>Telefon: 070-999 88 77</p>';
+  const school = '<p>Elevernas hösttermin 2026-08-20 – 2026-12-21</p><p>Höstlov v. 44</p><a href="mailto:school@example.org">School</a>';
   const previous = { facilities: [] };
   const fetchPool = fail => async url => {
     if (fail) throw new Error("offline");
     if (url === venue.url) return opening;
+    if (url === venue.contactUrl) return club;
     if (url === venue.hoursCalendarUrl) return school;
     throw new Error("unavailable");
   };
@@ -252,7 +254,7 @@ test("the school calendar sets swimming dates while the club contact comes from 
   const section = fresh.sections[0];
   assert.equal(section.hours[0].validTo, "2026-12-21");
   assert.equal(section.contact.phone, "070-111 22 33");
-  assert.equal(section.contact.source, venue.url);
+  assert.equal(section.contact.source, venue.contactUrl);
   previous.facilities.push({ ...fresh, sections: [{ ...section, contact: { email: "school@example.org", source: venue.hoursCalendarUrl } }] });
   const [outage] = await importRegistered(fetchPool(true), trySource, previous, stamp, "2026-12-03");
   assert.deepEqual(outage.sections[0].hours, section.hours);

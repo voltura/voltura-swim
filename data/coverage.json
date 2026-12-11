@@ -2596,9 +2596,10 @@
     "municipalityCode": "1760",
     "status": "in review",
     "sources": [
-      "https://www.storfors.se/upplevaochgora/idrottsanlaggningar.4.55cd3a5d147583335eb1835.html",
-      "https://www.storfors.se/barnochutbildning/lasarstider.4.77c9f5d914487e726e131f9.html",
-      "https://www.storfors.se/upplevaochgora/bokalokaler.4.55cd3a5d147583335eb18ee.html",
+      "https://storfors.se/upplevaochgora/idrottsanlaggningar.787.html",
+      "https://storfors.se/barnomsorgochutbildning/lasarstider.684.html",
+      "https://storfors.se/upplevaochgora/bokalokal.786.html",
+      "https://storfors.se/upplevaochgora/foreningar.941.html",
       "https://www.havochvatten.se/badplatser-och-badvatten/kommuner/badplatser-i-storfors-kommun.html"
     ]
   },

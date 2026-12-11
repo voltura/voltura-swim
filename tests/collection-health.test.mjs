@@ -121,6 +121,11 @@ test("shared Danish programmes, closures and secondary sections have independent
   }
   assert.equal(section("dk-kai-vandkulturhuset-papiroeen-wellness").evidence.hours.mode, "unclassified");
   assert.equal(section("dk-bramming-svoemmehal").evidence.hours.mode, "manual");
+  for (const id of ["dk-vestbad","dk-vestbad-friluftsbad"]) {
+    const sources = section(id).sources;
+    assert.ok(sources.some(r=>r.field==="hours" && r.url.endsWith("?side=14")));
+    assert.ok(sources.some(r=>r.field==="status" && r.url.endsWith("?side=25")));
+  }
 });
 
 test("status-only Swedish formats stay distinct from public family swimming and prices", async () => {
@@ -129,6 +134,10 @@ test("status-only Swedish formats stay distinct from public family swimming and 
   const section = id => registry.find(row => row.section === id);
   assert.equal(section("trampoolin-kungsholmstorg").evidence.hours.adapter, "trampoolin");
   assert.equal(section("nasakers-badhus").evidence.admission.adapter, "admission");
+  const aquarena = section("solleftea-aquarena").sources;
+  for (const [field,path] of [["admission","priser"],["facts","bad"],["venue","oppettider"]]) {
+    assert.ok(aquarena.some(r => r.field === field && r.url.endsWith("/solleftea-aquarena/"+path)));
+  }
   assert.ok(registry.some(row => row.sources.some(r => r.adapter === "seasonNotice") &&
     row.evidence.status.mode === "scheduled" && row.evidence.hours.mode !== "scheduled"));
 });

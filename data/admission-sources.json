@@ -4664,8 +4664,10 @@
   ],
   "storfors-simbassang": [
     {
-      "url": "https://www.storfors.se/upplevaochgora/idrottsanlaggningar.4.55cd3a5d147583335eb1835.html",
-      "title": "Priser och badentré"
+      "url": "https://storfors.se/upplevaochgora/idrottsanlaggningar.787.html",
+      "title": "Motionssim och bassänghyra",
+      "selector": "#h-Simbassang + p",
+      "match": "Filipstads simklubb motionssim"
     }
   ],
   "storsjobadet": [

@@ -625,12 +625,12 @@
     "municipalityCode": "1760",
     "operator": "Storfors kommun",
     "format": "datedStorforsSwim",
-    "url": "https://www.storfors.se/upplevaochgora/idrottsanlaggningar.4.55cd3a5d147583335eb1835.html",
-    "contactUrl": "https://www.storfors.se/upplevaochgora/idrottsanlaggningar.4.55cd3a5d147583335eb1835.html",
-    "contactSelector": ".sv-text-portlet-content:has(> #h-Simbassang) > p:contains('Kontakter:'):has(a[href*='filipstadsk.com'])",
+    "url": "https://storfors.se/upplevaochgora/idrottsanlaggningar.787.html",
+    "contactUrl": "https://storfors.se/upplevaochgora/foreningar.941.html",
+    "contactSelector": "p:contains('Storfors bassäng'):has(a[href*='filipstadsk.com'])",
     "contactSourceOnly": true,
     "hoursCalendarUrl": "https://storfors.se/barnomsorgochutbildning/lasarstider.684.html",
-    "factsSelector": "#svid12_7d72dbd418df2bd93422785",
+    "factsSelector": "main .sv-image-portlet:has(img[alt='Simbassäng'])",
     "address": "Skolgatan 2",
     "location": [
       59.544553,
@@ -642,7 +642,7 @@
     ],
     "groups": [
       {
-        "label": "Motionssim för vuxna",
+        "label": "Motionssim",
         "kind": "swim",
         "poolKind": "lap",
         "poolLength": 12
@@ -657,12 +657,16 @@
     ],
     "visit": {
       "notes": [
-        "Filipstads simklubb ordnar motionssim för vuxna under skolterminen. Bassängen kan även hyras."
+        "Filipstads simklubb ordnar motionssim under skolterminen. Kontrollera anmälan och avgift med klubben. Kommuninvånare kan även hyra bassängen."
       ],
       "links": [
         {
-          "url": "https://www.storfors.se/upplevaochgora/bokalokaler.4.55cd3a5d147583335eb18ee.html",
+          "url": "https://storfors.se/upplevaochgora/bokalokal.786.html",
           "title": "Boka bassängen"
+        },
+        {
+          "url": "https://storfors.se/upplevaochgora/foreningar.941.html",
+          "title": "Filipstads simklubb och anmälan"
         }
       ]
     },
@@ -670,7 +674,7 @@
       {
         "images": [
           {
-            "url": "/images/18.7d72dbd418df2bd934228e3/1794824232818/(3)%20Simhall%20jessika%20i%20bakgrunden%20kopiera.webp",
+            "url": "/images/18.44707611a0ad9838c5b3/1794403311262/Bass%C3%A4ng%20kopiera2.webp",
             "caption": "Storfors simbassäng"
           }
         ]

@@ -2,6 +2,7 @@ import { weekdays, weekdayStart, months, bookingHidden, minutes, clockRanges, da
 import { parseSeason, parseSatraBrunnSwim, parseSpaDayHours, parseMoraHotelSpa, parseHallstabergetSpa, parseStrawberrySpaHours, parseArlandaPool, parseElementsSundsvall, parseSanktJorgenPoolClub, parseVanaSpa, parseElementsGoteborg, parseHotelSkansenSpa, parseElementsUmea, parseElementsStockholm, parseRonnebyGardenSpa } from "./swedish-spa-season.mjs";
 import { listedAdmission, municipalExceptions, rimboHolidayNotice, rimboRestrictedHolidayNotice } from "./municipal-exceptions.mjs";
 import { createHash } from "node:crypto";
+import { registeredSources } from "./registered-sources.mjs";
 import { load } from "cheerio";
 import { collectGoteborgAccessibility, goteborgContact, goteborgPoolDetails } from "./goteborg-pools.mjs";
 import { applyAccessibilityGuide, sitevisionAccessibility } from "./municipal-accessibility.mjs";
@@ -15716,37 +15717,47 @@ function parseFilipstadSwim($, venue, source, today, _supportingPage, previousSe
   return { hours, exceptions };
 }
 
-function parseStorforsSwim($, venue, source, _today, schoolPage) {
+function parseStorforsSwim($, venue, source, today, schoolPage) {
+  if (!schoolPage) throw new Error("Missing Storfors school calendar");
   const rows = lines($, $("body p"));
   const term = rows.map(row => row.match(/^(Hösten|Våren) (20\d{2}) bedrivs följande verksamhet/iu)).find(Boolean);
-  const time = rows.map(row => row.match(/motionssim för vuxna på torsdagar klockan (\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2}).*drop-in/iu)?.[1]).find(Boolean);
-  if (!term || !time || !schoolPage) throw new Error("Missing Storfors drop-in season");
-  const [, season, year] = term;
-  const termName = /^hösten$/iu.test(season) ? "hösttermin" : "vårtermin";
-  const termPattern = new RegExp(`^Elevernas ${termName} (${year}-\\d{2}-\\d{2})\\s*[-–]\\s*(${year}-\\d{2}-\\d{2})`, "iu");
+  const time = term
+    ? rows.map(row => row.match(/motionssim för vuxna på torsdagar klockan (\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2}).*drop-in/iu)?.[1]).find(Boolean)
+    : normal($("#h-Simbassang + p").text()).match(/På torsdagar erbjuder Filipstads simklubb motionssim klockan (\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2}) under terminstid \(ej under skollov\)\.?$/iu)?.[1];
+  if (!time) throw new Error("Missing Storfors swim time");
   const calendar = [
     ...lines(schoolPage, schoolPage("body p")),
     ...tableRows(schoolPage, schoolPage("table")).map(cells => cells.join(" ")),
   ];
-  const dates = calendar.map(row => row.match(termPattern)).find(Boolean);
+  const periods = calendar.map(row => row.trim().match(/^Elevernas (hösttermin|vårtermin) (20\d{2}-\d{2}-\d{2})\s*[-–]\s*(20\d{2}-\d{2}-\d{2})$/iu))
+    .filter(Boolean).sort((a, b) => a[2].localeCompare(b[2]));
+  const dates = periods.find(([, name, from, to]) => from <= to && (term
+    ? from.startsWith(term[2]) && name.toLowerCase() === (/^hösten$/iu.test(term[1]) ? "hösttermin" : "vårtermin")
+    : today <= to));
   const windows = clockRanges(time);
-  if (!dates || !windows?.length) throw new Error("Invalid Storfors drop-in schedule");
-  const [, validFrom, validTo] = dates;
-  const week = weekdays.map((_, day) => day === 3 ? windows.map(window => ({ ...window, note: "Drop-in för vuxna" })) : []);
+  if (!dates || !windows?.length) throw new Error("Invalid Storfors term schedule");
+  const [, termName, validFrom, validTo] = dates;
+  const year = validFrom.slice(0, 4);
+  // The recurring edition no longer advertises drop-in. The club directory
+  // refers swimmers to registration, without proving walk-in availability.
+  const access = term ? { note: "Drop-in för vuxna" } : { restricted: true, note: "Kontrollera anmälan med Filipstads simklubb" };
+  const week = weekdays.map((_, day) => day === 3 ? windows.map(window => ({ ...window, ...access })) : []);
   const group = { ...makeGroup(venue.groups[0], week, source), validFrom, validTo };
   const exceptions = [];
-  if (rows.some(row => /inga kurser eller motionssim under skolans lov/iu.test(row))) {
-    const holidays = termName === "hösttermin" ? ["höstlov"] : ["sportlov", "påsklov"];
+  if (!term || rows.some(row => /inga kurser eller motionssim under skolans lov/iu.test(row))) {
+    const holidays = termName.toLowerCase() === "hösttermin" ? ["höstlov"] : ["sportlov", "påsklov"];
     for (const holiday of holidays) {
       const pattern = new RegExp(`^${holiday}\\s+(?:vecka\\s+(\\d{1,2})|v\\.?\\s*(\\d{1,2}))$`, "iu");
-      const found = calendar.map(row => row.match(pattern)).find(Boolean);
+      const found = calendar.map(row => row.trim().match(pattern)).find(Boolean);
       const number = found?.[1] ?? found?.[2];
       if (number) {
         const from = isoWeekStart(Number(year), Number(number));
         if (from && from <= validTo && addDays(from, 6) >= validFrom) {
           exceptions.push({ from, to: addDays(from, 6), label: group.label, kind: group.kind, intervals: [] });
+          continue;
         }
       }
+      if (!term) throw new Error("Missing Storfors school holiday " + holiday);
     }
   }
   return { hours: [group], exceptions };
@@ -17754,8 +17765,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         if (!venue.operator || !municipalityNames.has(venue.municipalityCode)) {
           throw new Error("Missing registered operator or municipality: " + venue.id);
         }
-        const hours = new URL(venue.hoursUrl ?? venue.url, venue.url).href;
-        const facts = new URL(venue.factsUrl ?? venue.url, venue.url).href;
+        const { hours, facts } = registeredSources(venue);
         const serviceGuide = venue.format === "datedServiceGuide";
         const limepark = venue.format === "datedLimeparkCalendar";
         const opening = venue.format === "ersbodabadet" && hours === ersbodabadetHoursUrl ? fetchErsbodabadetHours()

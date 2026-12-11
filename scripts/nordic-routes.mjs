@@ -70,6 +70,13 @@ export function nordicRoute(market, facility, now, frederiksbergInScope) {
 export function planNordicSections(route, facility, plan) {
   const { url, outdoorPool, spa } = route;
   const section = facility.sections[0];
+  if (route.supplementaryUrl && !route.savoy) {
+    plan(section.id, "hoursSupplement", route.kai ? "kai" : route.oulu ? "oulu" : "exceptions", route.supplementaryUrl);
+  }
+  for (const key of ["finnish","norwegian","iceland"]) {
+    const entry = route[key];
+    if (entry?.extraUrl && !entry.extra) plan(section.id, "hoursSupplement", key, entry.extraUrl);
+  }
   if (outdoorPool) plan(outdoorPool.id, "status", "gladsaxeOutdoor", gladsaxeOutdoorUrl);
   if (spa) plan(spa.id, "hours", "oebroSpa", oebroSpaUrl);
   if (route.fauskebadet) return plan(section.id, "facts", "fauskebadet", url);
@@ -86,4 +93,10 @@ export function planNordicSections(route, facility, plan) {
     "stavanger", "aarhus", "drammen", "norwegian", "iceland", "danish", "finnish", "mariehamn",
     "finstrom", "copenhagen", "odense"].find(key => route[key]) ?? "oslo";
   plan(section.id, "hours", adapter, url);
+  for (const id of route.danish?.additionalHours ?? []) {
+    if (facility.sections.some(s => s.id === id)) plan(id, "hours", adapter, url);
+  }
+  for (const id of route.danish?.statusSections ?? []) {
+    if (facility.sections.some(s => s.id === id)) plan(id, "status", adapter, route.danish.statusUrl);
+  }
 }

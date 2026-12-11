@@ -1,6 +1,7 @@
 import admissions from "../data/admission-sources.json" with { type: "json" };
 import accessibility from "../data/accessibility-sources.json" with { type: "json" };
 import { trampoolinSource } from "./trampoolin-application.mjs";
+import { registeredSources } from "./registered-sources.mjs";
 import { availability, fresh, hoursInPeriod, noticeApplies } from "../src/availability.ts";
 import { markets } from "../src/markets.ts";
 import { amenityKeys } from "../src/model.ts";
@@ -29,17 +30,26 @@ export async function collectionRoutes(catalogue, now, refresh) {
     routes.get(id).push({ field, adapter, url, keys });
   }
   if (!catalogue.market || catalogue.market === "se") {
+    const today = marketClock("se",now).date;
     for (const f of catalogue.facilities) for (const s of f.sections) {
       for (const offer of admissions[s.id] ?? []) plan(s.id, "admission", "admission", offer.advertisedAt ?? offer.url);
       if (accessibility[s.id]) plan(s.id, "accessible", "reviewedAccessibility", accessibility[s.id].url);
       const v = registered.get(s.id);
       if (v) {
-        const url = new URL(v.hoursUrl ?? v.url, v.url).href;
+        const {hours:url, facts} = registeredSources(v);
         const family = trampoolinSource(f);
         if (family) plan(s.id, "hours", "trampoolin", family);
         const kind = v.format === "factsOnly" ? "facts" : ["seasonNotice", "summer"].includes(v.format) ? "status" : "venue";
-        plan(s.id, kind, v.format ?? "registered", url);
-        if (v.exceptionsUrl) plan(s.id, "exceptions", v.format, v.exceptionsUrl);
+        const adapter = v.format ?? "registered";
+        plan(s.id, kind, adapter, url);
+        if (facts !== url) plan(s.id, "facts", adapter, facts);
+        if (v.exceptionsUrl) plan(s.id, "exceptions", adapter, v.exceptionsUrl);
+        if (v.hoursCalendarUrl) plan(s.id, "calendar", adapter, v.hoursCalendarUrl);
+        if (v.hoursWordPress) plan(s.id, "hoursSupplement", adapter, v.hoursWordPress);
+        if (v.contactUrl) plan(s.id, "contact", adapter, v.contactUrl);
+        for (const page of v.visitPages ?? []) {
+          if (!page.validTo || page.validTo >= today) plan(s.id, "visitor", adapter, page.url);
+        }
         for (const page of [...v.amenitiesPages ?? [], ...v.amenitiesPage ? [v.amenitiesPage] : []]) {
           plan(s.id, "filters", "registered", page.url, page.keys);
         }
