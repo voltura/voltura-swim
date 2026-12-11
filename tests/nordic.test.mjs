@@ -86,12 +86,17 @@ test("market guides have unique canonicals and only published pages have hreflan
   const site = "https://swim.voltura.se";
   const locations = [];
   const template = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const catalogue = { facilities: [{ id: "swedish-fixture" }] };
   const ax = await pilot("ax");
   const is = await pilot("is");
   try {
-    await publishMarketPages({ dist, template, base: "/", site, revision: "test", locations, production: true,
+    await publishMarketPages({ dist, template, base: "/", site, revision: "test", catalogue, locations, production: true,
       catalogues: [{ market: "ax", snapshot: ax, pilot: false }, { market: "is", snapshot: is, pilot: true }] });
     const read = path => readFile(new URL(path + "index.html", dist), "utf8");
+    const chooser = await read("");
+    assert.match(chooser, /href="\/se\/"[^]*?class="coverage-count">1 listed pool</u);
+    assert.match(chooser, new RegExp(`href="/ax/"[^]*?class="coverage-count">${ax.facilities.length} listed pools<`, "u"));
+    assert(!chooser.includes('href="/is/"'));
     const en = "ax/municipalities/478/";
     const sv = "ax/sv/municipalities/478/";
     for (const path of [en, sv]) {
@@ -119,7 +124,7 @@ test("market guides have unique canonicals and only published pages have hreflan
     assert((await read("is/spas/regions/")).includes('name="robots" content="noindex"'));
     assert(locations.every(url => !url.startsWith(site + "/is/")));
     assert.equal(new Set(locations).size, locations.length);
-    assert((await read("")).includes('name="google-site-verification"'));
+    assert(chooser.includes('name="google-site-verification"'));
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
