@@ -5,12 +5,12 @@ import { hoffellAndSolgardarForRefresh } from "../scripts/hoffell-solgardar-pool
 const [hoffell, solgardar] = hoffellAndSolgardarForRefresh();
 const proof = ({ url }, checkedAt = "2026-12-11T12:00:00Z") => ({ url, checkedAt });
 
-test("Hoffellsböð rolls the published closed months forward without inferring an admission window", () => {
+test("Hoffellsböð bounds the published closed months without inferring an admission window", () => {
   const html = `<h2>OPENINGS</h2><p>May–September: 10:00–21:00<br>
     October–November and February–April: 12:00–21:00<br>
     Last booking at 19:00 every day<br>The baths are closed in January and December.</p>`;
   const result = hoffell.parse(html, proof(hoffell));
-  assert.deepEqual(result.exceptions.slice(0, 2), [
+  assert.deepEqual(result.exceptions, [
     { from: "2026-12-01", to: "2026-12-31", kind: "swim", intervals: [] },
     { from: "2027-01-01", to: "2027-01-31", kind: "swim", intervals: [] },
   ]);
