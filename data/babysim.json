@@ -639,8 +639,7 @@
   },
   "medley-nackenbadet": {
     "url": "https://www.medley.se/nackenbadet/babysimskola/",
-    "evidence": "Simskola för baby Näckenbadet",
-    "validTo": "2027-03-11"
+    "medleyBusinessUnitId": 11109
   },
   "medley-solna-simhall": {
     "url": "https://www.medley.se/solna-simhall/babysimskola/",
