@@ -79,14 +79,15 @@ function assertPublishedSpa(f, now = spaTime) {
   assert.deepEqual(result.status, status);
   assert.deepEqual(directory({ open: true }), []);
   assert.deepEqual(directory({ plan }), []);
-  for (const [locale, label] of [["sv", "Publicerade öppettider: Spa 06:30–22:00 · Se bokning"],
-    ["en", "Published hours: Spa 06:30–22:00 · Check booking"]]) {
+  for (const [locale, label, cardLabel] of [["sv", "Spa 06:30–22:00 · Bokning krävs", "06:30–22:00 · Kontrollerad 11 dec."],
+    ["en", "Spa 06:30–22:00 · Booking required", "06:30–22:00 · Checked Dec 11"]]) {
     const ctx = viewContext(locale, now);
     assert.deepEqual(mapAvailabilitySummary(result, section, ctx), { kind:"unconfirmed",label,hours:"" });
     for (const compact of [false, true]) {
       const card = facilityCard(result, ctx, new Map(), new Set(),
         { compact, expanded: false, favorite: false, reorderable: false, index: 0, failedThumbnails: new Map() });
-      assert.ok(card.includes(label));
+      assert.ok(card.includes(cardLabel), locale);
+      assert.doesNotMatch(card, /(?:Published hours|Publicerade öppettider|Check booking|Se bokning)/u);
       assert.ok(!card.includes("status-clock"));
     }
     const details = facilityDetail(f, [f], "hours", ctx, undefined, false, plan, undefined, "/");
@@ -321,29 +322,34 @@ test("in-window unknown gate keeps multiple named dates and windows distinct, no
   const [result]=directory({});
   assert.notEqual(result.status.kind,"open");
   const marker=mapAvailabilitySummary(result,s,viewContext("da",fixNow));
-  assert.match(marker.label,/Offentliggjorte åbningstider: 25 m 07:00–11:00, 12:00–14:00 · Ingen oplysninger om adgang/u);
+  assert.match(marker.label,/25 m 07:00–11:00, 12:00–14:00 · Ingen oplysninger om adgang/u);
   assert.match(marker.label,/Children's pool 10:00–13:00/u);
   assert.doesNotMatch(marker.label,/Gym|Rehab/u);
   assert.equal(marker.hours,"");
   assert.deepEqual(directory({open:true}),[]);
   assert.deepEqual(directory({plan:{date:fixDate,minute:540,duration:20}}),[]);
-  assert.doesNotMatch(mapAvailabilitySummary(directory({length:25})[0],s,viewContext("da",fixNow)).label,/Offentliggjorte/u);
+  assert.doesNotMatch(mapAvailabilitySummary(directory({length:25})[0],s,viewContext("da",fixNow)).label,/07:00–11:00/u);
   s.hours = [s.hours[0],s.hours.at(-1)];
   s.hours[0].week=weekOf([{start:420,end:660}]);
   assert.equal(availability(f,fixNow,true).kind,"unconfirmed");
   assert.match(mapAvailabilitySummary(directory({})[0],s,viewContext("da",fixNow)).label,/07:00–11:00/u);
 });
 
-test("saved hours show a dated warning and do not overwrite fresh opening, closure or unknown-day semantics", () => {
+test("previously checked hours keep their dates without claiming current opening", () => {
   const f=gatedVenue({entry:unknownEntryGroup(),swimGroups:[swimGroup("Pool",[{start:420,end:660}],fixStale)]});
   const [s]=f.sections, ctx=viewContext("en",fixNow);
   const show = online => mapAvailabilitySummary(findFacilities([f],initialFilters(),"name",undefined,fixNow,online)[0],s,{...ctx,online});
   const initial=show(true);
   assert.equal(initial.kind,"unconfirmed");
-  assert.match(initial.label,/Saved hours: Pool 07:00–11:00 · Checked Dec 11, 2026.*Hours may change\./u);
+  assert.equal(initial.label, "Pool 07:00–11:00 · Checked Dec 11");
+  const [result] = findFacilities([f], initialFilters(), "name", undefined, fixNow, true);
+  const card = facilityCard(result, ctx, new Map(), new Set(),
+    { compact: false, expanded: false, favorite: false, reorderable: false, index: 0, failedThumbnails: new Map() });
+  assert.match(card, /07:00–11:00 · Checked Dec 11/u);
+  assert.doesNotMatch(card, /Saved hours|Hours may change|Pool 07:00|Open until/u);
   assert.equal(initial.hours,"");
   s.hours[0].source=stamp(fixFresh);
-  assert.match(show(false).label,/Saved hours/u);
+  assert.equal(show(false).label, "Pool 07:00–11:00 · Checked Dec 11");
   for(const [name,change] of [
     ["unconfirmed override",s=>s.exceptions.push({from:fixDate,to:fixDate,unconfirmed:true})],
     ["closed override",s=>s.exceptions.push({from:fixDate,to:fixDate,intervals:[]})],
@@ -381,7 +387,7 @@ test("case 1 (round 2): an unverified arrival gate renders different wording fro
   const [result] = findFacilities([venue], initialFilters(), "name", undefined, fixNow, true);
   const card = facilityCard(result, viewContext("en", fixNow), new Map(), new Set(),
     { compact: true, expanded: false, favorite: false, reorderable: false, index: 0, failedThumbnails: new Map() });
-  assert.ok(card.includes("Published hours: Pool 10:00–18:00 · Entry information not available"));
+  assert.ok(card.includes("10:00–18:00 · Checked Dec 11"));
   assert.ok(!card.includes("Opens in"));
   assert.ok(!card.includes("Opens at 10:00"));
   // Control: the same venue with a verified gate renders the ordinary opening.
@@ -753,7 +759,7 @@ test("availability wording separates no applicable data, known limited programme
     const l = summary(limited), a = summary(saved);
     assert.deepEqual(l, { kind: "unconfirmed", label: ctx.t("timetableDetails"), hours: "" }, locale);
     assert.ok(a.label.includes(ctx.t("timetableDetails")), locale);
-    assert.ok(a.label.includes(ctx.t("hoursMayChange")), locale);
+    assert.match(a.label, / · /u, locale);
     assert.doesNotMatch(a.label, /06:30|22:00/u, locale);
     assert.notEqual(ctx.t("unconfirmed"), ctx.t("timetableEntryUnknown"), locale);
     assert.notEqual(ctx.t("timetableDetails"), ctx.t("timetableEntryUnknown"), locale);
