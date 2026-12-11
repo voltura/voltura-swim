@@ -6737,10 +6737,15 @@
           "admission": [
             {
               "url": "https://sportshallerne.dk/aabningstider-og-priser/",
-              "checkedAt": "2026-12-11T12:00:00.000Z",
+              "checkedAt": "2026-12-11T12:41:00.000Z",
               "title": "Entré",
-              "scope": "Enkelt billet voksen 45,- inferred from label/amount order (børn&pensionister 30, familie 130, under 2 0) - verify live | Adult price unverified (label-stripped amounts, order inference) - held out.",
-              "prices": [],
+              "scope": "Almindelig svømning",
+              "prices": [
+                "Voksen (16+): 45 kr",
+                "Barn og pensionist: 30 kr",
+                "Familie: 130 kr",
+                "Under 2 år: gratis"
+              ],
               "terms": []
             }
           ],
@@ -37056,10 +37061,10 @@
           ],
           "amenities": {
             "sauna": {
-              "available": false,
+              "available": true,
               "source": {
-                "url": "https://www.sydthy-svbad.dk/abningstider",
-                "checkedAt": "2026-12-11T09:00:00.000Z"
+                "url": "https://www.sydthy-svbad.dk/faciliteter-sydthy-svoemmebad",
+                "checkedAt": "2026-12-11T12:41:00.000Z"
               }
             },
             "hotTub": {
@@ -37148,7 +37153,8 @@
               "18.-23. dec. åbent 10.00-17.00 (opkald 16.30); lukket 24.-26. dec.; 27.-30. dec. åbent 10.00-17.00; lukket 31. dec.-1. jan.; 2.-3. jan. åbent 10.00-17.00.",
               "13.-21. feb. åbent alle dage 10.00-17.00; stillesvømning onsdag 19.30-21.30 og morgensvømning torsdag 05.30-08.00.",
               "Onsdag 19.30-20.00 er både almindelig svømning i det store bassin og stillesvømning.",
-              "Grotten/strandbassinet mandag: ikke oplyst."
+              "Grotten/strandbassinet mandag: ikke oplyst.",
+              "Finsk sauna 80–100 °C (ikke under morgensvømning). Separat romersk dampbad 37 °C, også åbent mandag og torsdag under morgensvømning."
             ],
             "links": [
               {
@@ -37158,6 +37164,10 @@
               {
                 "title": "Åbningstider og adgang",
                 "url": "https://www.sydthy-svbad.dk/abningstider"
+              },
+              {
+                "title": "Finsk sauna og romersk dampbad",
+                "url": "https://www.sydthy-svbad.dk/faciliteter-sydthy-svoemmebad"
               }
             ]
           },
@@ -37591,25 +37601,21 @@
                 [
                   {
                     "start": 360,
-                    "end": 480,
-                    "note": "morgensvømning gratis kaffe; alle bassiner+wellness"
+                    "end": 480
                   },
                   {
                     "start": 810,
-                    "end": 870,
-                    "note": "morgensvømning gratis kaffe; alle bassiner+wellness"
+                    "end": 870
                   }
                 ],
                 [
                   {
                     "start": 360,
-                    "end": 480,
-                    "note": "saunagus 17:30 & 18:00 pladsreservation"
+                    "end": 480
                   },
                   {
                     "start": 1020,
-                    "end": 1140,
-                    "note": "saunagus 17:30 & 18:00 pladsreservation"
+                    "end": 1140
                   }
                 ],
                 [
@@ -37625,13 +37631,11 @@
                 [
                   {
                     "start": 360,
-                    "end": 480,
-                    "note": "saunagus 18:00 & 18:30"
+                    "end": 480
                   },
                   {
                     "start": 1020,
-                    "end": 1260,
-                    "note": "saunagus 18:00 & 18:30"
+                    "end": 1260
                   }
                 ],
                 [
@@ -37651,15 +37655,13 @@
                 [
                   {
                     "start": 780,
-                    "end": 1020,
-                    "note": "from official birthday PDF/index, main page snippet truncated"
+                    "end": 1020
                   }
                 ],
                 [
                   {
                     "start": 480,
-                    "end": 840,
-                    "note": "from official birthday PDF/index"
+                    "end": 840
                   }
                 ]
               ],
@@ -37669,7 +37671,8 @@
               "source": {
                 "url": "https://themhallerne.dk/aabningstider/",
                 "checkedAt": "2026-12-11T12:00:00.000Z"
-              }
+              },
+              "facilityOnly": true
             },
             {
               "label": "Kuraften kun svømmehal (kun adgang +15 år)",
@@ -37722,6 +37725,28 @@
                 "url": "https://themhallerne.dk/aabningstider/",
                 "checkedAt": "2026-12-11T12:00:00.000Z"
               }
+            },
+            {
+              "kind": "entry",
+              "label": "Sidste indgang ikke bekræftet",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-02-28",
+              "notes": [
+                "Billetkrævet wellness-kuraften er særskilt. Se den officielle booking for adgang, alder og tid."
+              ],
+              "source": {
+                "url": "https://themhallerne.dk/aabningstider/",
+                "checkedAt": "2026-12-11T12:00:00.000Z"
+              }
             }
           ],
           "holidays": [],
@@ -37729,8 +37754,8 @@
             {
               "from": "2026-12-21",
               "to": "2026-12-21",
-              "label": "Jul og nytår 2026",
               "kind": "swim",
+              "label": "Offentlig svømning",
               "intervals": [
                 {
                   "start": 360,
@@ -37743,10 +37768,24 @@
               ]
             },
             {
+              "from": "2026-12-21",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "label": "Kuraften kun svømmehal (kun adgang +15 år)",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-21",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "label": "Kuraften wellness+svømmehal (kun adgang +15 år, kun billet på link)",
+              "unconfirmed": true
+            },
+            {
               "from": "2026-12-22",
               "to": "2026-12-22",
-              "label": "Jul og nytår 2026",
               "kind": "swim",
+              "label": "Offentlig svømning",
               "intervals": [
                 {
                   "start": 360,
@@ -37761,8 +37800,8 @@
             {
               "from": "2026-12-23",
               "to": "2026-12-23",
-              "label": "Jul og nytår 2026",
               "kind": "swim",
+              "label": "Offentlig svømning",
               "intervals": [
                 {
                   "start": 360,
@@ -37777,29 +37816,26 @@
             {
               "from": "2026-12-24",
               "to": "2026-12-24",
-              "label": "Jul og nytår 2026 - Lukket",
               "kind": "swim",
               "intervals": []
             },
             {
               "from": "2026-12-25",
               "to": "2026-12-25",
-              "label": "Jul og nytår 2026 - Lukket",
               "kind": "swim",
               "intervals": []
             },
             {
               "from": "2026-12-26",
               "to": "2026-12-26",
-              "label": "Jul og nytår 2026 - Lukket",
               "kind": "swim",
               "intervals": []
             },
             {
               "from": "2026-12-27",
               "to": "2026-12-27",
-              "label": "Jul og nytår 2026",
               "kind": "swim",
+              "label": "Offentlig svømning",
               "intervals": [
                 {
                   "start": 480,
@@ -37810,8 +37846,8 @@
             {
               "from": "2026-12-28",
               "to": "2026-12-28",
-              "label": "Jul og nytår 2026",
               "kind": "swim",
+              "label": "Offentlig svømning",
               "intervals": [
                 {
                   "start": 600,
@@ -37822,8 +37858,8 @@
             {
               "from": "2026-12-29",
               "to": "2026-12-29",
-              "label": "Jul og nytår 2026",
               "kind": "swim",
+              "label": "Offentlig svømning",
               "intervals": [
                 {
                   "start": 600,
@@ -37834,8 +37870,8 @@
             {
               "from": "2026-12-30",
               "to": "2026-12-30",
-              "label": "Jul og nytår 2026",
               "kind": "swim",
+              "label": "Offentlig svømning",
               "intervals": [
                 {
                   "start": 600,
@@ -37846,22 +37882,20 @@
             {
               "from": "2026-12-31",
               "to": "2026-12-31",
-              "label": "Jul og nytår 2026 - Lukket",
               "kind": "swim",
               "intervals": []
             },
             {
               "from": "2027-01-01",
               "to": "2027-01-01",
-              "label": "Jul og nytår 2026 - Lukket",
               "kind": "swim",
               "intervals": []
             },
             {
               "from": "2027-02-15",
               "to": "2027-02-15",
-              "label": "Uge 7 ændrede tider",
               "kind": "swim",
+              "label": "Offentlig svømning",
               "intervals": [
                 {
                   "start": 360,
@@ -37876,8 +37910,8 @@
             {
               "from": "2027-02-16",
               "to": "2027-02-16",
-              "label": "Uge 7 ændrede tider",
               "kind": "swim",
+              "label": "Offentlig svømning",
               "intervals": [
                 {
                   "start": 360,
@@ -37892,8 +37926,8 @@
             {
               "from": "2027-02-17",
               "to": "2027-02-17",
-              "label": "Uge 7 ændrede tider",
               "kind": "swim",
+              "label": "Offentlig svømning",
               "intervals": [
                 {
                   "start": 360,
@@ -37908,8 +37942,8 @@
             {
               "from": "2027-02-18",
               "to": "2027-02-18",
-              "label": "Uge 7 ændrede tider",
               "kind": "swim",
+              "label": "Offentlig svømning",
               "intervals": [
                 {
                   "start": 360,
@@ -37924,8 +37958,8 @@
             {
               "from": "2027-02-19",
               "to": "2027-02-19",
-              "label": "Uge 7 ændrede tider",
               "kind": "swim",
+              "label": "Offentlig svømning",
               "intervals": [
                 {
                   "start": 360,
@@ -37934,36 +37968,22 @@
                 {
                   "start": 660,
                   "end": 1110
-                },
-                {
-                  "start": 1170,
-                  "end": 1290
                 }
               ]
             },
             {
-              "from": "2027-02-20",
-              "to": "2027-02-20",
-              "label": "Uge 7 ændrede tider",
+              "from": "2027-02-19",
+              "to": "2027-02-19",
               "kind": "swim",
-              "intervals": [
-                {
-                  "start": 780,
-                  "end": 1020
-                }
-              ]
+              "label": "Kuraften kun svømmehal (kun adgang +15 år)",
+              "unconfirmed": true
             },
             {
-              "from": "2027-02-21",
-              "to": "2027-02-21",
-              "label": "Uge 7 ændrede tider",
+              "from": "2027-02-19",
+              "to": "2027-02-19",
               "kind": "swim",
-              "intervals": [
-                {
-                  "start": 480,
-                  "end": 840
-                }
-              ]
+              "label": "Kuraften wellness+svømmehal (kun adgang +15 år, kun billet på link)",
+              "unconfirmed": true
             }
           ],
           "notices": [],
@@ -38088,7 +38108,7 @@
             "notes": [
               "Adgang: mixed",
               "Eventyrland 0-5 år 34°, børnebassin 32°, familiesvømning fredag; kuraften fredag 15+ only",
-              "Bemærk der er ændrede tider ved ferier og helligdage. Jul/nytår 2026 and uge 7 (15.-21.2.2027, ISO week derivation) encoded as dated exceptions; uge 42 changed hours also on page (past for this seed window). Herefter normale åbningstider after 1/1."
+              "Operatørens særskilte juleprogram erstatter almindelig offentlig svømning på de datoer. Saunagus og kuraften har egne adgangsregler."
             ],
             "links": [
               {
@@ -38098,6 +38118,14 @@
               {
                 "title": "Åbningstider og adgang",
                 "url": "https://themhallerne.dk/aabningstider/"
+              },
+              {
+                "title": "Svømmehallens priser",
+                "url": "https://themhallerne.dk/priser"
+              },
+              {
+                "title": "Officiel prisliste",
+                "url": "https://themhallerne.dk/media/jhyfxogh/priser_them_hallerne_med_vand.jpg?quality=80&v=1dd5b0de1eea9c0"
               }
             ]
           },
@@ -38112,14 +38140,18 @@
           ],
           "admission": [
             {
-              "url": "https://themhallerne.dk/aabningstider/",
-              "checkedAt": "2026-12-11T12:00:00.000Z",
+              "url": "https://themhallerne.dk/priser",
+              "checkedAt": "2026-12-11T12:41:00.000Z",
               "title": "Entré",
-              "scope": "voksen 65 kr. (efterårsferie uge 42 official event page; ordinary price page not retrieved - verify)",
+              "scope": "Almindelig svømning",
               "prices": [
-                "Voksen: 65 kr"
+                "Voksen: 65 kr",
+                "Barn (0–15 år): 38 kr",
+                "Familie: 195 kr"
               ],
-              "terms": []
+              "terms": [
+                "Familiebillet: 2 voksne og højst 3 børn. Priserne gælder ikke særskilt billet til kuraften."
+              ]
             }
           ],
           "contact": {
