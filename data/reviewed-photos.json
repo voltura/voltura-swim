@@ -4845,6 +4845,13 @@
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
       "cover": false
+    },
+    {
+      "url": "https://res.cloudinary.com/icelandtours/g_auto%2Cf_auto%2Cc_fill%2Cw_3840%2Cq_auto%3Abest/sky_lagoon_freysteinn_g_jonsson_2e2d378952.jpg",
+      "source": "https://www.icelandtours.is/attractions/sky-lagoon/",
+      "publisher": "Iceland Tours",
+      "caption": "Aðallón Sky Lagoon við ströndina",
+      "cover": false
     }
   ],
   "dk-borupgaard": [
@@ -6597,6 +6604,27 @@
       "source": "https://www.efla.is/frettir-og-blogg/skogarbodin-i-eyjafirdi-opnud",
       "publisher": "efla.is",
       "caption": "Geotermisk bassäng"
+    },
+    {
+      "url": "https://images.prismic.io/forestlagoon/Z9QerxsAHJWomir0_FL4.jpg",
+      "source": "https://www.forestlagoon.is/is",
+      "publisher": "Skógarböðin",
+      "caption": "Steintröppur og minni laug í skógarjaðrinum",
+      "cover": false
+    },
+    {
+      "url": "https://images.prismic.io/forestlagoon/Z9QewhsAHJWomir2_FL2.jpg",
+      "source": "https://www.forestlagoon.is/is",
+      "publisher": "Skógarböðin",
+      "caption": "Þurrsána með útsýni yfir Eyjafjörð",
+      "cover": false
+    },
+    {
+      "url": "https://images.prismic.io/forestlagoon/27c47e92-33de-428d-ac29-e78cde18f14a_image_2023-02-25_180152494.png",
+      "source": "https://www.forestlagoon.is/is",
+      "publisher": "Skógarböðin",
+      "caption": "Skógur Bistro og setusvæði við arininn",
+      "cover": false
     }
   ],
   "is-hrunalaug": [

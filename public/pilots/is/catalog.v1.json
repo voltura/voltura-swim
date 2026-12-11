@@ -14437,18 +14437,124 @@
           ],
           "spaName": "Skógarböðin",
           "spaSource": "https://www.forestlagoon.is/",
-          "hours": [],
+          "hours": [
+            {
+              "label": "Opnunartími lauga",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 600,
+                    "end": 1410
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1410
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1410
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1410
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1410
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1410
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1410
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.forestlagoon.is/is",
+                "checkedAt": "2026-12-11T11:56:00.575Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            },
+            {
+              "label": "Aðgangur háður framboði",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.forestlagoon.is/is",
+                "checkedAt": "2026-12-11T11:56:00.575Z"
+              },
+              "notes": []
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "unconfirmed": true
+            }
+          ],
           "notices": [],
           "pools": [
             {
               "name": "Stærri laug (530 m²)",
-              "kind": "leisure"
+              "kind": "leisure",
+              "temperatureApproximate": 37,
+              "temperatureSource": {
+                "url": "https://www.forestlagoon.is/is",
+                "checkedAt": "2026-12-11T11:56:00.575Z"
+              }
             },
             {
               "name": "Minni laug (330 m²)",
-              "kind": "leisure"
+              "kind": "leisure",
+              "temperatureApproximate": 37,
+              "temperatureSource": {
+                "url": "https://www.forestlagoon.is/is",
+                "checkedAt": "2026-12-11T11:56:00.575Z"
+              }
             },
             {
               "name": "Kaldur pottur",
@@ -14503,20 +14609,20 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://www.forestlagoon.is/",
-              "checkedAt": ""
+              "url": "https://www.forestlagoon.is/is",
+              "checkedAt": "2026-12-11T11:56:00.575Z"
             },
             "facts": {
               "url": "https://www.forestlagoon.is/",
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "poolMeasurements": {
-              "url": "https://www.forestlagoon.is/",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.forestlagoon.is/is",
+              "checkedAt": "2026-12-11T11:56:00.575Z"
             },
             "visit": {
-              "url": "https://www.forestlagoon.is/",
-              "checkedAt": "2026-12-11T09:33:04.737Z"
+              "url": "https://www.forestlagoon.is/is/terms-and-conditions",
+              "checkedAt": "2026-12-11T12:00:34.028Z"
             }
           },
           "visit": {
@@ -14528,7 +14634,11 @@
               "Tímabókaðir miðar á netinu; göngugestir eftir framboði; börn síðasta innritun 18:30.",
               "Opið daglega 10:00-24:00, úr vatni 23:30; handklæðaleiga 1.400 kr.",
               "Warm single admission is 7,490 ISK. Towel rental is 1,400 ISK. Calm and Delight are separate packages.",
-              "Visit Akureyri lists reduced opening on 24 December and different hours on 31 December and 1 January. Check the operator’s booking calendar for the intended date."
+              "Venjulega þarf að fara úr laugunum kl. 23:30 en húsið lokar á miðnætti. Aðgangur er háður lausum tímum.",
+              "Hátíðaryfirlit Visit Akureyri skráir opnun 09:00–16:00 24. desember, 09:00–01:00 31. desember og 12:00–00:00 1. janúar. Síðasti aðgangur og brottför úr laug eru óstaðfest á þessum þremur dögum.",
+              "Kaldur pottur er um 12 °C á íslenskri síðu og 11 °C á ensku síðunni.",
+              "Börn yngri en 16 ára þurfa fylgd 18 ára eða eldri samkvæmt íslenskum skilmálum. Skilmálarnir á ensku eru óskýrir fyrir 16 ára gesti. Í birtri verðskrá er 18:30 síðasti bókunartími fyrir börn 12 ára og yngri. Bæklingur og skilmálar eru ósammála um hvort nákvæmlega 12 ára börn þurfi að fara upp úr kl. 20:00.",
+              "Visit North Iceland merkir staðinn hjólastólaaðgengan. Nákvæm færsla ofan í hvora laug, búnaður og aðstoð starfsfólks eru óstaðfest."
             ],
             "links": [
               {
@@ -14546,6 +14656,22 @@
               {
                 "title": "Regional holiday hours guide",
                 "url": "https://www.visitakureyri.is/static/files/2012-VISIT/pdf/activities-and-opening-hours-christmas-new-year-2026-upda.pdf#page=2"
+              },
+              {
+                "title": "Skilmálar og brottför úr laug",
+                "url": "https://www.forestlagoon.is/is/terms-and-conditions"
+              },
+              {
+                "title": "Algengar spurningar",
+                "url": "https://www.forestlagoon.is/faq"
+              },
+              {
+                "title": "Aðgengismerking Visit North Iceland",
+                "url": "https://www.northiceland.is/static/files/ACW/acw_trade_manual_2025.pdf#page=64"
+              },
+              {
+                "title": "Enskir aðgangsskilmálar",
+                "url": "https://www.forestlagoon.is/terms-and-conditions"
               }
             ]
           },
@@ -14560,6 +14686,45 @@
               "publisher": "efla.is",
               "caption": "Geotermisk bassäng",
               "cover": true
+            },
+            {
+              "url": "https://images.prismic.io/forestlagoon/Z9QerxsAHJWomir0_FL4.jpg",
+              "source": "https://www.forestlagoon.is/is",
+              "publisher": "Skógarböðin",
+              "caption": "Steintröppur og minni laug í skógarjaðrinum",
+              "cover": false
+            },
+            {
+              "url": "https://images.prismic.io/forestlagoon/Z9QewhsAHJWomir2_FL2.jpg",
+              "source": "https://www.forestlagoon.is/is",
+              "publisher": "Skógarböðin",
+              "caption": "Þurrsána með útsýni yfir Eyjafjörð",
+              "cover": false
+            },
+            {
+              "url": "https://images.prismic.io/forestlagoon/27c47e92-33de-428d-ac29-e78cde18f14a_image_2023-02-25_180152494.png",
+              "source": "https://www.forestlagoon.is/is",
+              "publisher": "Skógarböðin",
+              "caption": "Skógur Bistro og setusvæði við arininn",
+              "cover": false
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.forestlagoon.is/is",
+              "checkedAt": "2026-12-11T11:56:00.575Z",
+              "title": "Aðgangur í Skógarböðin",
+              "scope": "Warm – stakur almennur aðgangur",
+              "prices": [
+                "Warm 7.490 ISK",
+                "Handklæðaleiga 1.400 ISK",
+                "Börn 6–15 ára 3.790 ISK",
+                "Börn 5 ára og yngri ókeypis"
+              ],
+              "terms": [
+                "Calm og Delight eru aðrir pakkar. Tímabókaður miði tryggir aðeins aðgang á tilteknum tíma.",
+                "Síðasti bókunartími 18:30 fyrir börn 12 ára og yngri samkvæmt verðskrá."
+              ]
             }
           ]
         }
@@ -14585,18 +14750,167 @@
           ],
           "spaName": "Sky Lagoon",
           "spaSource": "https://www.skylagoon.com/",
-          "hours": [],
+          "hours": [
+            {
+              "label": "Opnunartími lóns",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1230
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-04-30",
+              "source": {
+                "url": "https://www.skylagoon.com/is/heimsokn/opnunartimi/",
+                "checkedAt": "2026-12-11T11:56:00.575Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            },
+            {
+              "label": "Aðgangur háður framboði",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-04-30",
+              "source": {
+                "url": "https://www.skylagoon.com/is/heimsokn/opnunartimi/",
+                "checkedAt": "2026-12-11T11:56:00.575Z"
+              },
+              "notes": []
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 1050
+                }
+              ]
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 1170
+                }
+              ]
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1290
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 1170
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 1290
+                }
+              ]
+            }
+          ],
           "notices": [],
           "pools": [
             {
               "name": "Sky Lagoon",
-              "kind": "leisure"
+              "kind": "leisure",
+              "temperature": [
+                38,
+                40
+              ],
+              "temperatureSource": {
+                "url": "https://www.skylagoon.com/terms-conditions/",
+                "checkedAt": "2026-12-11T11:56:00.575Z"
+              }
             },
             {
               "name": "Kuldi cold plunge",
-              "kind": "leisure"
+              "kind": "leisure",
+              "temperature": [
+                5,
+                5
+              ],
+              "temperatureSource": {
+                "url": "https://www.skylagoon.com/experience/skjol-ritual/",
+                "checkedAt": "2026-12-11T12:00:34.028Z"
+              }
             }
           ],
           "amenities": {
@@ -14647,32 +14961,34 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://www.skylagoon.com/",
-              "checkedAt": ""
+              "url": "https://www.skylagoon.com/is/heimsokn/opnunartimi/",
+              "checkedAt": "2026-12-11T11:56:00.575Z"
             },
             "facts": {
               "url": "https://www.skylagoon.com/visit/opening-hours/",
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.skylagoon.com/accessibility/",
-              "checkedAt": "2026-12-11T09:33:04.737Z"
+              "url": "https://www.skylagoon.com/is/heimsokn/opnunartimi/",
+              "checkedAt": "2026-12-11T11:56:00.575Z"
             },
             "poolMeasurements": {
-              "url": "https://www.skylagoon.com/experience/skjol-ritual/",
-              "checkedAt": "2026-12-08T00:00:00.000Z"
+              "url": "https://www.skylagoon.com/terms-conditions/",
+              "checkedAt": "2026-12-11T11:56:00.575Z"
             }
           },
           "visit": {
             "notes": [
               "Spa facilities available.",
-              "Skjól 7-step ritual included with every pass: lagoon, cold plunge, sauna (classic and phone-free, 80-90 °C), cold mist, body scrub, steam, crowberry elixir. Ritual and Gelmir Bar close 1 hour before the lagoon; Keimur Café closes 30 min earlier; Smakk Bar opens 12:00.",
+              "Skjól 7-step ritual included with every pass: lagoon, cold plunge, sauna (classic and phone-free, 80-90 °C), cold mist, body scrub, steam, crowberry elixir. Ritual and Gelmir Bar close 1 hour before the facility; Keimur Café closes 30 min earlier; Smakk Bar opens 12:00.",
               "Guests leave the lagoon 30 min before closing. Timed booking strongly recommended; walk-ins only if space. Ages 12+ only.",
               "Gelmir Bar (lagoon bar), Keimur Café and Smakk Bar on site.",
               "Lifts serve the main lagoon, the cold plunge and the turfhouse. An accessible private changing suite and an on-site wheelchair are available.",
               "Saman starts at 14,990 ISK and includes the lagoon, cold plunge, Skjól ritual and a towel. Sér adds private changing and shower facilities.",
               "Guests aged 12–14 need a guardian aged 18 or older. Bring proof of the young visitor's age.",
-              "Published hours for 24, 25, 26 and 31 December 2026 and 1 January 2027: 09:00–18:00, 09:00–20:00, 11:00–22:00, 09:00–20:00 and 09:00–22:00 respectively. Leave the water 30 minutes before each closing time."
+              "Published hours for 24, 25, 26 and 31 December 2026 and 1 January 2027: 09:00–18:00, 09:00–20:00, 11:00–22:00, 09:00–20:00 and 09:00–22:00 respectively. Leave the water 30 minutes before each closing time.",
+              "Vetraropnun húsnæðis 21. október–30. apríl er 10:00–21:00. Gestir fara úr lóninu 30 mínútum fyrr. Gildur miði gildir á tilteknum komutíma og framboð ræður lausum tímum.",
+              "Lónið er allt að 1,20 m djúpt samkvæmt algengum spurningum Sky Lagoon. Kaldi potturinn Kuldi er 5 °C í lýsingu Skjól ritúalsins."
             ],
             "links": [
               {
@@ -14698,6 +15014,22 @@
               {
                 "title": "Saman and Sér pricing",
                 "url": "https://www.skylagoon.com/is/leidir-til-ad-njota/"
+              },
+              {
+                "title": "Vetraropnun og hátíðardagar",
+                "url": "https://www.skylagoon.com/is/heimsokn/opnunartimi/"
+              },
+              {
+                "title": "Skilmálar um aðgang og vatnshita",
+                "url": "https://www.skylagoon.com/terms-conditions/"
+              },
+              {
+                "title": "Dýpt lóns og algengar spurningar",
+                "url": "https://www.skylagoon.com/visit/faq/"
+              },
+              {
+                "title": "Kaldi potturinn og Skjól",
+                "url": "https://www.skylagoon.com/experience/skjol-ritual/"
               }
             ]
           },
@@ -14712,6 +15044,27 @@
               "publisher": "skylagoon.com",
               "caption": "Bastu",
               "cover": true
+            },
+            {
+              "url": "https://res.cloudinary.com/icelandtours/g_auto%2Cf_auto%2Cc_fill%2Cw_3840%2Cq_auto%3Abest/sky_lagoon_freysteinn_g_jonsson_2e2d378952.jpg",
+              "source": "https://www.icelandtours.is/attractions/sky-lagoon/",
+              "publisher": "Iceland Tours",
+              "caption": "Aðallón Sky Lagoon við ströndina",
+              "cover": false
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.skylagoon.com/is/leidir-til-ad-njota/",
+              "checkedAt": "2026-12-11T11:56:00.575Z",
+              "title": "Saman aðgangur í Sky Lagoon",
+              "scope": "Venjulegur Saman-miði",
+              "prices": [
+                "Saman frá 14.990 ISK"
+              ],
+              "terms": [
+                "Aðgangur í lónið, Skjól, kaldur pottur og handklæði. Sér með einkaklefa er annar pakki. Tímabókun er háð framboði."
+              ]
             }
           ]
         }
@@ -17191,9 +17544,103 @@
             65.9672381,
             -18.538007
           ],
-          "hours": [],
+          "hours": [
+            {
+              "label": "Afgreiðslutími sundlaugar",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 375,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 375,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 375,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 375,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 375,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 1020
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1035
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://sundlaugar.is/sundlaugasafn/dalvik/",
+                "checkedAt": "2026-12-11T11:56:00.575Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "unconfirmed": true
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -17254,16 +17701,16 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://www.dalvikurbyggd.is/thjonusta/fjolskyldan/ithrottir-og-tomstundir/ithrottamannvirki/throttamidstod-sundlaug-dalvikur",
-              "checkedAt": ""
+              "url": "https://sundlaugar.is/sundlaugasafn/dalvik/",
+              "checkedAt": "2026-12-11T11:56:00.575Z"
             },
             "facts": {
               "url": "https://www.dalvikurbyggd.is/thjonusta/fjolskyldan/ithrottir-og-tomstundir/ithrottamannvirki/throttamidstod-sundlaug-dalvikur",
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://sjalfsbjorg.is/thekkingarmidstod/tomstundir/ithrottir/sundlaugar/",
-              "checkedAt": "2026-12-11T11:21:13.447Z"
+              "url": "https://sundlaugar.is/sundlaugasafn/dalvik/",
+              "checkedAt": "2026-12-11T11:56:00.575Z"
             },
             "poolMeasurements": {
               "url": "https://www.dalvikurbyggd.is/thjonusta/fjolskyldan/ithrottir-og-tomstundir/ithrottamannvirki/throttamidstod-sundlaug-dalvikur",
@@ -17278,7 +17725,8 @@
               "Facebook-síða íþróttamiðstöðvar er lifandi heimild um hitastig laugar og tilkynningar.",
               "Í 2026 dálki gjaldskrár sundlaugar kostar stakt sund 1.400 ISK fyrir fullorðna. Leiga á sundfötum eða handklæði kostar 1.000 ISK.",
               "Börn yngri en 18 ára með þjónustukort sveitarfélagsins fá frítt í sund. Sund fylgir aðgangi að líkamsrækt.",
-              "Sjálfsbjörg skráir sjálfvirkar útidyr, lyftu milli hæða, lágan þröskuld út úr klefa og skábraut um vaðlaug að sundlauginni. Stigi er einnig ofan í sundlaugina."
+              "Sjálfsbjörg skráir sjálfvirkar útidyr, lyftu milli hæða, lágan þröskuld út úr klefa og skábraut um vaðlaug að sundlauginni. Stigi er einnig ofan í sundlaugina.",
+              "Sundlaugar.is birtir sama afgreiðslutíma sundlaugar allt árið. Á sunnudögum opnar sundlaugin kl. 11:00 en líkamsræktin kl. 09:00 samkvæmt aðskildum töflum. Orlofstímar, síðasta miðasala og lokun lauga umfram afgreiðslutíma eru óstaðfest."
             ],
             "links": [
               {
@@ -17296,6 +17744,10 @@
               {
                 "title": "Aðgengi að sundlaugum – Sjálfsbjörg",
                 "url": "https://sjalfsbjorg.is/thekkingarmidstod/tomstundir/ithrottir/sundlaugar/"
+              },
+              {
+                "title": "Afgreiðslutími sundlaugar og líkamsræktar",
+                "url": "https://sundlaugar.is/sundlaugasafn/dalvik/"
               }
             ]
           },
@@ -17310,6 +17762,23 @@
               "publisher": "dalvikurbyggd.is",
               "caption": "Utomhuspool",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.dalvikurbyggd.is/thjonusta/fjolskyldan/ithrottir-og-tomstundir/ithrottamannvirki/throttamidstod-sundlaug-dalvikur",
+              "checkedAt": "2026-12-11T11:56:00.575Z",
+              "title": "Gjaldskrá sundlaugar Dalvíkur 2026",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.400 ISK",
+                "Börn 6–18 ára 500 ISK",
+                "Örorku- og ellilífeyrisþegar 500 ISK",
+                "Leiga á sundfötum eða handklæði 1.000 ISK"
+              ],
+              "terms": [
+                "Börn undir 18 ára með þjónustukort sveitarfélagsins fá frítt í sund."
+              ]
             }
           ]
         }
@@ -19815,9 +20284,103 @@
             64.8969027,
             -23.7127768
           ],
-          "hours": [],
+          "hours": [
+            {
+              "label": "Útisvæði",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 450,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 450,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 450,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 450,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 450,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1020
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1020
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.snb.is/is/thjonusta/ithrottir-og-tomstundir/sundlaugar/sundlaug-snaefellsbaejar",
+                "checkedAt": "2026-12-11T11:56:00.575Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "unconfirmed": true
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -19861,15 +20424,15 @@
           "sources": {
             "hours": {
               "url": "https://www.snb.is/is/thjonusta/ithrottir-og-tomstundir/sundlaugar/sundlaug-snaefellsbaejar",
-              "checkedAt": ""
+              "checkedAt": "2026-12-11T11:56:00.575Z"
             },
             "facts": {
               "url": "https://www.snb.is/is/thjonusta/ithrottir-og-tomstundir/sundlaugar/sundlaug-snaefellsbaejar",
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://sjalfsbjorg.is/thekkingarmidstod/tomstundir/ithrottir/sundlaugar/",
-              "checkedAt": "2026-12-11T11:21:13.447Z"
+              "url": "https://www.snb.is/is/thjonusta/ithrottir-og-tomstundir/sundlaugar/sundlaug-snaefellsbaejar",
+              "checkedAt": "2026-12-11T11:56:00.575Z"
             },
             "poolMeasurements": {
               "url": "https://www.snb.is/is/thjonusta/ithrottir-og-tomstundir/sundlaugar/sundlaug-snaefellsbaejar",
@@ -19884,7 +20447,8 @@
               "Discount cards valid at both Ólafsvík and Lýsulaugar.",
               "Stakt sund kostar 1.400 ISK fyrir fullorðna samkvæmt gjaldskrá sem tók gildi 1. janúar 2026. Börn 9 ára og yngri fá frítt og börn 10–17 ára greiða 500 ISK.",
               "Syndur fylgdarmaður 15 ára eða eldri má fylgja allt að tveimur börnum undir 10 ára aldri. Undanþága gildir um foreldri eða forsjáraðila.",
-              "Aðgengislýsing Sjálfsbjargar skráir þrep við inngang og háa þröskulda í búningsklefa. Sturtustólar eru skráðir í klefum. Innilaugin hefur stiga við annan endann og tröppur með handriði við hinn."
+              "Aðgengislýsing Sjálfsbjargar skráir þrep við inngang og háa þröskulda í búningsklefa. Sturtustólar eru skráðir í klefum. Innilaugin hefur stiga við annan endann og tröppur með handriði við hinn.",
+              "Útisvæði er opið á almennum opnunartíma þótt skólasund sé í 25 m innilauginni. Sundtímar í innilaug, hátíðaropnun og síðasti aðgangur hafa ekki verið staðfest."
             ],
             "links": [
               {
