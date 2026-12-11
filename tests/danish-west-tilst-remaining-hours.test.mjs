@@ -105,6 +105,10 @@ test("rotating owned Sportspark programme renews, independent hours and exact ba
     remap.pools=[{name:"Replacement aquatics",kind:"lap",length:12}];
     const args={source:source(p),facility,section:remap,fetchImpl:async()=>{throw Error("transport reached");}};
     await assert.rejects(async()=>p.extra(args),/venue or basin identity changed/);
+    for(const key of ["reservationOnly","memberSwimming","statusRequired","outdoorStatusRequired"]){
+      const changed={...section,[key]:true};
+      await assert.rejects(async()=>p.extra({...args,section:changed}),/venue or basin identity changed/);
+    }
   }
   const p=find("sportspark"),{facility,section}=destination(p),earlier={...source(p),checkedAt:"2026-12-11T13:42:00.000Z"};
   const live=fixture();live.by_day[2][1].close="17:00";

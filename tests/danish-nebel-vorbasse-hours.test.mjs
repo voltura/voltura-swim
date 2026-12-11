@@ -127,6 +127,10 @@ test("actual immutable DK + both raw official producers; first, steady, affected
   }
   const independent = [
     section => { section.pools[0].length=12; },
+    section => { section.pools[0].swimLength=12; },
+    section => { section.reservationOnly=true; },
+    section => { section.memberSwimming=true; },
+    section => { section.statusRequired=true; },
     section => { section.exceptions.push({from:"2027-01-11",to:"2027-01-11",intervals:[]}); },
     section => { section.hours[0].week[1]=[{start:600,end:660}]; },
     section => { section.sources.hoursSupplement.url="https://example.org/independent"; },
