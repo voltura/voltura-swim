@@ -20,6 +20,7 @@ import { applyReviewedPhotos } from "./reviewed-photos.mjs";
 import { drammenPools, fetchDrammenProgramme } from "./norwegian-drammen-hours.mjs";
 import { norwegianPools } from "./norwegian-municipal-pool-hours.mjs";
 import { applyBakkenteigenVisitorFacts, isBakkenteigenIdentity } from "./norwegian-bakkenteigen-access.mjs";
+import { applyFauskebadetFacts, fauskebadetUrl, isFauskebadet, parseFauskebadetFacts } from "./norwegian-fauskebadet-facts.mjs";
 import { isBrowserFallbackError, norwegianBrowserSource } from "./norwegian-browser-source.mjs";
 import { fetchIcelandOfficialClosure, icelandOfficialClosures } from "./iceland-official-closure-status.mjs";
 import { fetchLaugardalslaugAmenityNotice, laugardalslaugId, replaceLaugardalslaugAmenityNotice } from "./reykjavik-amenity-notice.mjs";
@@ -313,9 +314,10 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const iceland = snapshot.market === "is" ? icelandPools.find(entry => entry.id === facility.id) : undefined;
     const danish = snapshot.market === "dk" ? danishPools.find(entry => entry.id === facility.id) : undefined;
     const finnish = snapshot.market === "fi" ? finnishPools.find(entry => entry.id === facility.id) : undefined;
+    const fauskebadet = isFauskebadet(snapshot.market, facility, section);
     const shared = reykjavik ? reykjavikHoursUrl : "";
-    if (!shared && !finnishCity && !oulu && !kopavogur && !hafnarfjordur && !bergen && !stavanger && !aarhus && !oslo && !kai && !copenhagen && !odense && !mariehamn && !finstrom && !savoy && !norwegian && !drammen && !officialClosure && !iceland && !danish && !finnish && !frederiksberg) continue;
-    const url = drammen ? drammen.url : officialClosure ? officialClosure.url : norwegian ? norwegian.url(facility.id) : iceland ? iceland.url : danish ? danish.url : finnish ? finnish.url : kai ? kaiHoursUrl : frederiksberg ? frederiksbergHoursUrl : shared || finnishCity || oulu || kopavogur || hafnarfjordur || aarhus || stavanger || section.website;
+    if (!fauskebadet && !shared && !finnishCity && !oulu && !kopavogur && !hafnarfjordur && !bergen && !stavanger && !aarhus && !oslo && !kai && !copenhagen && !odense && !mariehamn && !finstrom && !savoy && !norwegian && !drammen && !officialClosure && !iceland && !danish && !finnish && !frederiksberg) continue;
+    const url = fauskebadet ? fauskebadetUrl : drammen ? drammen.url : officialClosure ? officialClosure.url : norwegian ? norwegian.url(facility.id) : iceland ? iceland.url : danish ? danish.url : finnish ? finnish.url : kai ? kaiHoursUrl : frederiksberg ? frederiksbergHoursUrl : shared || finnishCity || oulu || kopavogur || hafnarfjordur || aarhus || stavanger || section.website;
     const supplementaryUrl = savoy ? savoyStatusUrl : kai ? kaiStatusUrl : oulu ? ouluDirectoryUrl(facility.id) : mariehamn ? mariebadExceptions : finstrom ? godbyExceptions : undefined;
     const source = { url, checkedAt };
     if (!canStartSource()) {
@@ -338,7 +340,10 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       }
     }
     try {
-      if (frederiksberg) {
+      if (fauskebadet) {
+        const facts = parseFauskebadetFacts(await fetchNordicSource(url, { fetchImpl }));
+        if (!applyFauskebadetFacts(section, source, facts)) continue;
+      } else if (frederiksberg) {
         const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
           // Both audited section pairs share one official edition, fetched once per run.
           const [normal, holiday] = await (frederiksbergPages ??= Promise.all(
