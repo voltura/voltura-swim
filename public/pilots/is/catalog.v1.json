@@ -4776,7 +4776,16 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Grettislaug",
+              "kind": "leisure"
+            },
+            {
+              "name": "Jarlslaug",
+              "kind": "leisure"
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": null
@@ -4807,15 +4816,19 @@
               "checkedAt": "2026-12-07T16:58:48.450Z"
             },
             "visit": {
-              "url": "https://www.visitskagafjordur.is/matur---drykkur",
-              "checkedAt": "2026-12-07T16:58:48.450Z"
+              "url": "https://www.visitakureyri.is/en/see-and-do/you-can-do-anything/1-32",
+              "checkedAt": "2026-12-11T13:14:32.105Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.northiceland.is/en/experiences/bathing-wellness/geothermal-baths/reykir-reykjastrond-guesthouse",
+              "checkedAt": "2026-12-11T13:14:32.105Z"
             }
           },
           "visit": {
             "notes": [
               "Aðgangur er seldur í Grettis Café. Athugaðu sumaropnun fyrir heimsókn.",
-              "No operator website found — Facebook 'Reykir Grettislaug' only; DMO (northiceland.is) lists season 1 Apr–13 Oct, two natural stone pools, showers, small café, guesthouse, campsite — all DMO/secondary, unverified officially.",
-              "Do NOT confuse with Grettislaug á Reykhólum (reykholar.is) — a different venue, not in this batch."
+              "Grettislaug og Jarlslaug eru tvær náttúrulaugar við Reyki á Reykjaströnd. Þar eru kaffihús, gistiheimili og tjaldsvæði.",
+              "Visit Akureyri birtir 08:00–22:00 frá apríl til október, eftir veðri. Nákvæmir upphafs- og lokadagar liggja ekki fyrir."
             ],
             "links": [
               {
@@ -4825,6 +4838,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://www.visitskagafjordur.is/matur---drykkur"
+              },
+              {
+                "title": "Árstíð og opnun samkvæmt Visit Akureyri",
+                "url": "https://www.visitakureyri.is/en/see-and-do/you-can-do-anything/1-32"
               }
             ]
           },
@@ -7790,7 +7807,8 @@
           "pools": [
             {
               "name": "Útilaug",
-              "kind": "lap"
+              "kind": "lap",
+              "length": 16.5
             }
           ],
           "amenities": {
@@ -7849,12 +7867,12 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "poolMeasurements": {
-              "url": "https://www.illugastadir.is/sundlaugin",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://laug.is/laug/illugastadir",
+              "checkedAt": "2026-12-11T13:14:32.105Z"
             },
             "visit": {
               "url": "https://www.illugastadir.is/sundlaugin",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "checkedAt": "2026-12-11T13:14:32.105Z"
             }
           },
           "visit": {
@@ -7863,7 +7881,8 @@
               "Útilaug með tveimur heitum pottum, einum köldum potti og sólbaðsaðstöðu; opin öllum.",
               "Sumaropnun eingöngu; síðasti opnunardagur sumars 2026 var laugardagurinn 22. ágúst.",
               "Frá 4. ágúst 2026: opið alla daga nema fimmtudaga 12:00-16:00 (heimilt að vera í lauginni til 16:30).",
-              "Aukaopnanir auglýstar á Facebook-síðu byggðarinnar."
+              "Aukaopnanir auglýstar á Facebook-síðu byggðarinnar.",
+              "Útilaugin er 16,5 m samkvæmt Laug.is. Á síðasta sumri kostaði stakur fullorðinsmiði 1.200 ISK, 600 ISK fyrir eldri borgara og öryrkja og 400 ISK fyrir börn 6–16 ára."
             ],
             "links": [
               {
@@ -10464,6 +10483,38 @@
               "caption": "Geotermisk bassäng",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://fontana.is/baths",
+              "title": "Verð Laugarvatns Fontana 2026",
+              "checkedAt": "2026-12-11T13:19:08.578Z",
+              "scope": "Stakur aðgangur að böðunum 2026",
+              "prices": [
+                "16 ára og eldri 7.490 ISK",
+                "Eldri borgarar og öryrkjar 6.490 ISK",
+                "6–15 ára 4.990 ISK",
+                "2–5 ára frítt"
+              ],
+              "terms": [
+                "Lágmarksaldur 2 ár."
+              ]
+            },
+            {
+              "url": "https://fontana.is/baths",
+              "checkedAt": "2026-12-11T13:19:08.578Z",
+              "title": "Verð Laugarvatns Fontana frá 2027",
+              "scope": "Stakur aðgangur að böðunum frá 2027",
+              "prices": [
+                "16 ára og eldri 8.900 ISK",
+                "Eldri borgarar og öryrkjar 7.900 ISK",
+                "6–15 ára 5.900 ISK",
+                "2–5 ára frítt"
+              ],
+              "terms": [
+                "Lágmarksaldur 2 ár."
+              ]
+            }
           ]
         }
       ]
@@ -12618,7 +12669,16 @@
             {
               "name": "20 m laug",
               "kind": "lap",
-              "length": 20
+              "length": 20,
+              "temperatureApproximate": 32,
+              "temperatureSource": {
+                "url": "https://laug.is/laug/reykjafjardarlaug",
+                "checkedAt": "2026-12-11T13:14:32.105Z"
+              }
+            },
+            {
+              "name": "Náttúrulaugin ofan við sundlaugina",
+              "kind": "leisure"
             }
           ],
           "amenities": {
@@ -12651,18 +12711,23 @@
               "checkedAt": "2026-12-07T16:58:48.450Z"
             },
             "visit": {
-              "url": "https://www.westfjords.is/en/place/reykjafjordur-in-arnarfjordur",
-              "checkedAt": "2026-12-11T02:18:00.000Z"
+              "url": "https://laug.is/laug/reykjafjardarlaug",
+              "checkedAt": "2026-12-11T13:14:32.105Z"
             },
             "contact": {
               "url": "https://www.westfjords.is/en/place/reykjafjordur-in-arnarfjordur",
               "checkedAt": "2026-12-11T02:18:00.000Z"
+            },
+            "poolMeasurements": {
+              "url": "https://laug.is/laug/reykjafjardarlaug",
+              "checkedAt": "2026-12-11T13:14:32.105Z"
             }
           },
           "visit": {
             "notes": [
               "Steinsteypta útilaugin er við veg 63 í Reykjarfirði við Arnarfjörð. Þar eru fataklefar og ofan við sundlaugina er sérstök lítil náttúrulaug.",
-              "Sveitarfélagið segir að aðgengi sé allan sólarhringinn þegar vegir eru opnir. Athugaðu færð á vegi 63 fyrir ferðina."
+              "Leiðin að lauginni liggur um veg 63. Athugaðu færð fyrir ferðina.",
+              "Laug.is lýsir steinsteyptu lauginni sem um 20 m langri, 1,2–1,8 m djúpri og um 32 °C. Efri náttúrulaugin er heitari. Heimildin tilgreinir frían aðgang og valkvæð framlög."
             ],
             "links": [
               {
@@ -12676,6 +12741,10 @@
               {
                 "title": "Færð á vegi 63",
                 "url": "https://umferdin.is/"
+              },
+              {
+                "title": "Stærð sundlaugar, vatnshiti og framlög",
+                "url": "https://laug.is/laug/reykjafjardarlaug"
               }
             ]
           },
@@ -14733,8 +14802,8 @@
               "checkedAt": "2026-12-08T12:00:00.000Z"
             },
             "visit": {
-              "url": "https://www.minjastofnun.is/is/byggingararfur/fridlyst-hus-og-mannvirki/seljavallalaug",
-              "checkedAt": "2026-12-08T12:00:00.000Z"
+              "url": "https://visitguide.is/place/seljavallalaug",
+              "checkedAt": "2026-12-11T13:14:32.105Z"
             },
             "poolMeasurements": {
               "url": "https://www.minjastofnun.is/is/byggingararfur/fridlyst-hus-og-mannvirki/seljavallalaug",
@@ -14747,7 +14816,8 @@
               "Free, unstaffed, open access — no operator, no ticket office, no booking. ~1 km walk from parking off Route 242.",
               "25 m outdoor pool built 1923, protected structure (Minjastofnun, protected 6 Jul 2006). Untreated water, no chlorine.",
               "No facilities at all: no sauna, hot tub, gym, classes, cafe, showers, toilets or lifeguard. Basic concrete changing shed in poor condition.",
-              "Not accessible in any practical sense (rough walk, stream crossings, slippery)."
+              "Not accessible in any practical sense (rough walk, stream crossings, slippery).",
+              "Laugin er 25 × 10 m. Um 15–20 mínútna ganga hvora leið um grýttan stíg frá enda vegar 242. Einfaldur búningsklefi er við laugina."
             ],
             "links": [
               {
@@ -14767,6 +14837,13 @@
               "publisher": "visitguide.is",
               "caption": "Utomhuspool",
               "cover": true
+            },
+            {
+              "url": "https://www.minjastofnun.is/static/extras/images/sm/1008a.jpg",
+              "source": "https://www.minjastofnun.is/is/byggingararfur/fridlyst-hus-og-mannvirki/seljavallalaug",
+              "publisher": "Minjastofnun Íslands",
+              "caption": "Seljavallalaug, búningshús og hlíðin ofan við laugina",
+              "cover": false
             }
           ]
         }
@@ -17166,6 +17243,22 @@
               "caption": "Exteriör",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.isafjardarbaer.is/is/stjornsysla/fjarmal/allar-gjaldskrar",
+              "title": "Gjaldskrá sundlauga Ísafjarðarbæjar frá 1. ágúst 2026",
+              "checkedAt": "2026-12-11T13:19:08.578Z",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.420 ISK",
+                "Yngri en 18 ára frítt",
+                "Fylgdarfólk fólks með fötlun fær frítt"
+              ],
+              "terms": [
+                "Valfrjáls handklæða- eða sundfataleiga 1.140 ISK hvort."
+              ]
+            }
           ]
         }
       ]
@@ -18335,6 +18428,23 @@
               "caption": "Utomhuspool",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.bolungarvik.is/thjonusta/heilsa-og-fristund/musteri-vatns-og-vellidunar",
+              "title": "Gjaldskrá Musteris vatns og vellíðunar",
+              "checkedAt": "2026-12-11T13:19:08.578Z",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.390 ISK",
+                "7–16 ára 360 ISK",
+                "Yngri en 6 ára frítt",
+                "Ellilífeyrisþegar og öryrkjar 695 ISK"
+              ],
+              "terms": [
+                "Tækjasalur og sund kosta 1.650 ISK saman. Gjaldskrá tilgreinir ekki verð fyrir 6 ára börn."
+              ]
+            }
           ]
         }
       ]
@@ -19284,6 +19394,22 @@
               "caption": "Utomhuspool",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.grindavik.is/gjaldskra",
+              "title": "Gjaldskrá sundlaugar Grindavíkur",
+              "checkedAt": "2026-12-11T13:19:08.578Z",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.500 ISK",
+                "10–18 ára 400 ISK",
+                "Eldri borgarar og öryrkjar 270 ISK"
+              ],
+              "terms": [
+                "Valfrjáls handklæða- eða sundfataleiga 900 ISK hvort."
+              ]
+            }
           ]
         }
       ]
@@ -19526,6 +19652,23 @@
                 "url": "https://creativecommons.org/licenses/by-sa/4.0/"
               },
               "cover": false
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.grundarfjordur.is/static/files/Gjaldskrar/2026/gjaldskra-fyrir-sundlaug-og-ithrottahus-2026.pdf",
+              "title": "Gjaldskrá Sundlaugar Grundarfjarðar 2026",
+              "checkedAt": "2026-12-11T13:19:08.578Z",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.200 ISK",
+                "10–17 ára 400 ISK",
+                "9 ára og yngri frítt",
+                "Ellilífeyrisþegar og öryrkjar 400 ISK"
+              ],
+              "terms": [
+                "Börn yngri en 10 ára þurfa fylgd synds einstaklings 15 ára eða eldri. Að hámarki tvö börn nema í fylgd foreldris eða forráðamanns."
+              ]
             }
           ]
         }
@@ -24037,6 +24180,22 @@
               "caption": "Utomhuspool",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.fludir.is/static/files/Fjarmal/Gjaldskrar/2026/ithrottamannvirki-gjaldskrar-20262.pdf",
+              "title": "Gjaldskrá íþróttamannvirkja Hrunamannahrepps 2026",
+              "checkedAt": "2026-12-11T13:19:08.578Z",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "18–66 ára 1.400 ISK",
+                "10–17 ára 650 ISK",
+                "67 ára og eldri og öryrkjar frítt"
+              ],
+              "terms": [
+                "Grunnskólabörn búsett í Hrunamannahreppi fá frítt samkvæmt gjaldskrá."
+              ]
+            }
           ]
         }
       ]
@@ -25983,6 +26142,22 @@
               "publisher": "isafjardarbaer.is",
               "caption": "Exteriör",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.isafjardarbaer.is/is/stjornsysla/fjarmal/allar-gjaldskrar",
+              "title": "Gjaldskrá sundlauga Ísafjarðarbæjar frá 1. ágúst 2026",
+              "checkedAt": "2026-12-11T13:19:08.578Z",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.420 ISK",
+                "Yngri en 18 ára frítt",
+                "Fylgdarfólk fólks með fötlun fær frítt"
+              ],
+              "terms": [
+                "Valfrjáls handklæða- eða sundfataleiga 1.140 ISK hvort."
+              ]
             }
           ]
         }
@@ -28650,6 +28825,22 @@
               "caption": "Utomhuspool",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.klaustur.is/static/files/Ymislegt/ska_200126_gjaldskra-.pdf",
+              "title": "Gjaldskrá Íþróttamiðstöðvarinnar 2026",
+              "checkedAt": "2026-12-11T13:19:08.578Z",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 2.000 ISK",
+                "5–15 ára 390 ISK",
+                "Eldri borgarar og öryrkjar 590 ISK"
+              ],
+              "terms": [
+                "Stakur miði í sund og tækjasal saman kostar 3.250 ISK."
+              ]
+            }
           ]
         }
       ]
@@ -30392,6 +30583,22 @@
               "caption": "Utomhuspool",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.isafjardarbaer.is/is/stjornsysla/fjarmal/allar-gjaldskrar",
+              "title": "Gjaldskrá sundlauga Ísafjarðarbæjar frá 1. ágúst 2026",
+              "checkedAt": "2026-12-11T13:19:08.578Z",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.420 ISK",
+                "Yngri en 18 ára frítt",
+                "Fylgdarfólk fólks með fötlun fær frítt"
+              ],
+              "terms": [
+                "Valfrjáls handklæða- eða sundfataleiga 1.140 ISK hvort."
+              ]
+            }
           ]
         }
       ]
@@ -30681,6 +30888,22 @@
               "publisher": "isafjardarbaer.is",
               "caption": "Exteriör",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.isafjardarbaer.is/is/stjornsysla/fjarmal/allar-gjaldskrar",
+              "title": "Gjaldskrá sundlauga Ísafjarðarbæjar frá 1. ágúst 2026",
+              "checkedAt": "2026-12-11T13:19:08.578Z",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.420 ISK",
+                "Yngri en 18 ára frítt",
+                "Fylgdarfólk fólks með fötlun fær frítt"
+              ],
+              "terms": [
+                "Valfrjáls handklæða- eða sundfataleiga 1.140 ISK hvort."
+              ]
             }
           ]
         }
@@ -31199,14 +31422,15 @@
               "checkedAt": "2026-12-07T19:10:49.990Z"
             },
             "visit": {
-              "url": "https://www.borgarbyggd.is/sidur/is/thjonusta/ithrottir-og-tomstundarstarf/sundlaugar",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://sundlaugar.is/sundlaugasafn/ithrottamidstodin-varmalandi/",
+              "checkedAt": "2026-12-11T13:14:32.105Z"
             }
           },
           "visit": {
             "notes": [
               "Winter closed from 18 Aug to June 2027; exact reopening date still unpublished (verified 2026-12-10 — still 'til júní 2027').",
-              "Summer: 10 Jun–17 Aug, daily 12:00–20:00."
+              "Summer: 10 Jun–17 Aug, daily 12:00–20:00.",
+              "Útilaugin er 25 × 12,5 m. Við laugina eru heitur pottur, sólbaðsaðstaða og gufubað."
             ],
             "links": [
               {
@@ -31216,6 +31440,10 @@
               {
                 "title": "Vetrarlokun í Varmalandi",
                 "url": "https://borgarbyggd.is/sidur/is/thjonusta/ithrottir-og-tomstundarstarf/sundlaugar"
+              },
+              {
+                "title": "Sundlaug og aðstaða á Varmalandi",
+                "url": "https://sundlaugar.is/sundlaugasafn/ithrottamidstodin-varmalandi/"
               }
             ]
           },
@@ -31243,6 +31471,22 @@
               "publisher": "ferdalag.is",
               "caption": "Utomhuspool",
               "cover": false
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://sundlaugar.is/sundlaugasafn/ithrottamidstodin-varmalandi/",
+              "title": "Gjaldskrá sumarsins 2026 samkvæmt Sundlaugar.is",
+              "checkedAt": "2026-12-11T13:14:32.105Z",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.600 ISK",
+                "11–15 ára 400 ISK",
+                "Eldri borgarar og öryrkjar 1.600 ISK"
+              ],
+              "terms": [
+                "Börn greiða frá 1. júní árið sem þau verða 11 ára samkvæmt Sundlaugar.is. Gjaldskrá 2027 hefur ekki verið birt."
+              ]
             }
           ]
         }

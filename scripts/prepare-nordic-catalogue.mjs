@@ -285,10 +285,13 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
       }
     }
     if (candidate.market === "is" && facility.id === section.id && reviewed?.admission?.length) {
-      const admission = new Map((section.admission ?? []).map(item => [item.url, item]));
+      // One tariff page can publish different prices for distinct visits or years.
+      const admissionKey = ({ url, scope }) => JSON.stringify([url, scope]);
+      const admission = new Map((section.admission ?? []).map(item => [admissionKey(item), item]));
       for (const item of reviewed.admission) {
-        if (!validReview(item, admission.get(item.url))) continue;
-        admission.set(item.url, item);
+        const key = admissionKey(item);
+        if (!validReview(item, admission.get(key))) continue;
+        admission.set(key, item);
         section.admission = [...admission.values()];
         changed = true;
       }
@@ -360,6 +363,11 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
       const kleppjarnsreykjumOpeningReviewed = candidate.market === "is" && section.id === "is-sundlaugin-kleppjarnsreykjum"
         && reviewed.sources.visit.url === "https://borgarbyggd.is/fundargerdir/20079"
         && reviewedNotes.some(note => note.includes("Sveitarstjórn samþykkti tillögu um opnun 12. nóvember 2026"));
+      const reykjastrondSeasonReviewed = candidate.market === "is" && section.id === "is-grettislaug-reykjastrond"
+        && reviewed.sources.visit.url === "https://www.visitakureyri.is/en/see-and-do/you-can-do-anything/1-32"
+        && reviewedNotes.some(note => note.startsWith("Visit Akureyri birtir 08:00–22:00"));
+      const reykjafjardarlaugBathsReviewed = reykjafjardarlaug && reviewed.sources.visit.url === mixedDirectory
+        && reviewedNotes.includes("Leiðin að lauginni liggur um veg 63. Athugaðu færð fyrir ferðina.");
       if (kleppjarnsreykjumOpeningReviewed) {
         const hours = section.hours.filter(group => !(
           group.kind === "swim" && group.label === "Lokað yfir veturinn"
@@ -390,6 +398,9 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
         !(bjarnalaugConflictReviewed && note === "12.5 m indoor pool with outdoor hot tub; winter only for the public (Sep–end Apr), Sat–Sun 10:00–15:00; water 33–34°C.") &&
         !(jadarsbakkalaugTariffReviewed && note === "Children free until 1 June of the year they turn 16; disabled and seniors 50% off.") &&
         !(kleppjarnsreykjumOpeningReviewed && note === "Summer only: 7 Jun–14 Aug, daily 09:00–18:00; closed the rest of the year.") &&
+        !(reykjastrondSeasonReviewed && (note.startsWith("No operator website found — Facebook 'Reykir Grettislaug' only;") ||
+          note === "Do NOT confuse with Grettislaug á Reykhólum (reykholar.is) — a different venue, not in this batch.")) &&
+        !(reykjafjardarlaugBathsReviewed && note === "Sveitarfélagið segir að aðgengi sé allan sólarhringinn þegar vegir eru opnir. Athugaðu færð á vegi 63 fyrir ferðina.") &&
         !(thingholtPriceReviewed &&
           note === "Day visitors yes, 4,500 kr (groups of 6+ 4,700 kr incl. sparkling/beer). Age 18+; 12+ 08:00–11:00 with an adult."));
       section.visit = {

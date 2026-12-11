@@ -115,6 +115,23 @@ test("Þingeyjarsveit keeps existing visit notes through the reviewed publicatio
   assert.deepEqual(await refresh(published, now), published);
 });
 
+test("Iceland keeps distinct dated admission prices from the same tariff URL", async () => {
+  const reviewedSeed = await snapshot();
+  const id = "is-laugarvatn-fontana";
+  reviewedSeed.facilities = [venue(id, reviewedSeed)];
+  delete reviewedSeed.cardThumbnails;
+  const prior = structuredClone(reviewedSeed);
+  const current = venue(id, prior).sections[0];
+  const [thisYear, nextYear] = venue(id, reviewedSeed).sections[0].admission;
+  current.admission = [{ ...thisYear, checkedAt: "2026-12-10T00:00:00Z", prices: ["Older tariff"] }];
+
+  const now = new Date(Date.parse(nextYear.checkedAt) + 1);
+  const options = { reviewedSeed, now, canStartSource: () => false, report: () => {} };
+  const refreshed = await refreshNordicCatalogue(prior, options);
+  assert.deepEqual(venue(id, refreshed).sections[0].admission, [thisYear, nextYear]);
+  assert.deepEqual(await refreshNordicCatalogue(refreshed, options), refreshed);
+});
+
 test("Iceland catalogue facts are schema-valid and match the verified corrections", async () => {
   const data = await snapshot();
   assert.equal(data.facilities.length, 159);
