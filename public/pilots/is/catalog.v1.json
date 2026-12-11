@@ -14643,6 +14643,28 @@
                 "Vetrartími á laugardögum er óstaðfestur. Opnunartímar á frídögum geta verið aðrir."
               ],
               "facilityOnly": true
+            },
+            {
+              "label": "Innganga · óstaðfest",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-08",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.grundarfjordur.is/is/thjonusta/ithrottir-og-tomstundir/ithrottamidstod",
+                "checkedAt": "2026-12-11T04:05:00.000Z"
+              },
+              "notes": [
+                "Síðasti inngöngutími er ekki staðfestur."
+              ]
             }
           ],
           "holidays": [],

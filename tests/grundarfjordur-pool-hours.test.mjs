@@ -14,11 +14,14 @@ const english = '<h1>Grundarfjörður Sports Center (Sports Hall & Swimming Pool
 const pilot = JSON.parse(await readFile(new URL("../public/pilots/is/catalog.v1.json", import.meta.url), "utf8"));
 const select = c => c.facilities[0].sections[0];
 function onlyVenue() { return { ...structuredClone(pilot), facilities: structuredClone(pilot.facilities.filter(f => f.id === id)) }; }
-const fetchPages = en => async url => new Response(url === nativeUrl ? native : en, {status: url === englishUrl && en === null ? 404 : 200});
+const fetchPages = (en, is=native) => async url => new Response(url === nativeUrl ? is : en, {status: url === englishUrl && en === null ? 404 : 200});
+const withNotice = (html, notice) => html.replace("<table>",notice+"<table>");
 
 test("both municipal pages confirm split weekday swim, no confirmed disputed Saturday", () => {
   const {hours} = parseGrundarfjordur(native, source, "grundarfjordur", english);
   assert.equal(hours[0].facilityOnly, true);
+  assert.equal(hours[1].kind, "entry");
+  assert.deepEqual(hours[1].week, Array(7).fill(null));
   assert.deepEqual(hours[0].week[0], [{start: 420, end: 480}, {start: 900, end: 1260}]);
   assert.equal(hours[0].week[5], null);
   assert.deepEqual(hours[0].week[6], []);
@@ -46,15 +49,26 @@ test("live path retains existing holiday decisions and last-good on scope confli
   assert.ok(!result.visit.links.some(l=>l.url===oldLink));
   assert.deepEqual(hoursFor(result,result.hours[0],"2026-12-12"),null);
   const at=(minute,date="2026-12-11")=>plannedSwimWindows(result,result.hours[0],new Date(stamp),{date,minute,duration:20});
-  assert.equal(at(450).length,1);
-  assert.equal(at(720).length,0);
-  assert.equal(at(960).length,1);
+  assert.deepEqual(hoursFor(result,result.hours[0],"2026-12-11"), [{start:420,end:480},{start:900,end:1260}]);
+  assert.deepEqual(hoursFor(result,result.hours[1],"2026-12-11"), null);
+  for (const minute of [450,720,960]) assert.equal(at(minute).length,0);
   assert.equal(at(930,"2026-12-28").length,0);
   for (const fetchImpl of [fetchPages(null), fetchPages(english.replace("15:00 - 21:00", "16:00 - 21:00")),
+    fetchPages(english, withNotice(native, "<h3>16. desember</h3><p>Sundlaugin er lokuð allan daginn.</p>")),
+    fetchPages(withNotice(english, "<p>On December 16 the swimming pool will be closed all day.</p>")),
     async url=>url===nativeUrl?new Response("Missing",{status:404}):new Response(english)]) {
     const failed = select(await refresh(fetchImpl));
     assert.deepEqual(failed.hours,old.hours);
     assert.deepEqual(failed.sources.hours,old.sources.hours);
     assert.deepEqual(failed.exceptions,old.exceptions);
   }
+});
+
+test("Grundarfjörður ignores unrelated or hidden locally injected closures", () => {
+  const unrelated = withNotice(native, "<h3>16. desember</h3><p>Íþróttahúsið er lokað allan daginn.</p>");
+  const related = withNotice(english, '<div class="related-content"><p>The other swimming pool is closed on December 16.</p></div>');
+  const hidden = withNotice(related, '<div hidden><p>The swimming pool is closed on December 16.</p></div>');
+  assert.doesNotThrow(() => parseGrundarfjordur(unrelated,source,"grundarfjordur",hidden));
+  const splitHeading = withNotice(english, "<h3>Swimming pool: 16 December</h3><p>Closed all day.</p>");
+  assert.throws(() => parseGrundarfjordur(native,source,"grundarfjordur",splitHeading), /dated pool closure/);
 });

@@ -5,6 +5,30 @@ export const grundarfjordurUrl = "https://www.grundarfjordur.is/is/thjonusta/ith
 export const grundarfjordurEnglishUrl = "https://www.grundarfjordur.is/is/eng/sports-leisure-activities/grundarfjordur-sports-center";
 const slug = "grundarfjordur";
 
+// Only scan visible pool-page content, not regular table cells or unrelated linked cards.
+function assertNoPoolNotice($, lang) {
+  const box = $(".entryContent").first().clone();
+  box.find("table, script, style, noscript, template, [hidden], [aria-hidden='true'], nav, [role='navigation'], [role='complementary'], .related, .relatedContent, .related-content, .related-links").remove();
+  box.find("[style]").filter((_i, node) => /(?:display\s*:\s*none|visibility\s*:\s*hidden)/iu.test($(node).attr("style"))).remove();
+  const pool = lang === "is" ? /\b(?:sundlaug\p{L}*|almenningssund|sundtímar?)\b/iu :
+    /\b(?:swimming pool|public swimming|pool access|pool is|pool will|pool closed)\b/iu;
+  const change = lang === "is" ? /(?:lok(?:uð|að|un)|opnar síðar|lokar fyrr|breytt\p{L}* opnun|fellur niður|ekkert almenningssund)/iu :
+    /\b(?:closed|closure|cancell?ed|closes? early|opens? late|no public swimming|modified opening|changed opening)\b/iu;
+  const dated = /(?:\b20\d{2}-\d{2}-\d{2}\b|\b\d{1,2}\.\s*(?:desember|janúar|febrúar)\b|\b(?:december|january|february)\s+\d{1,2}\b|\b\d{1,2}\s+(?:december|january|february)\b)/iu;
+  const exactChange = value => value.split(/[.!?;]\s+/u).some(clause => pool.test(clause) && change.test(clause));
+  const blocks = box.find("h2, h3, h4, h5, p, li, [role='alert'], .notice, .alert, .announcement");
+  for (const node of blocks.toArray()) {
+    const current = normalized($(node).text());
+    if (!current || current.length > 420) continue;
+    if (exactChange(current)) throw new Error("Grundarfjörður pool closure or schedule notice needs review");
+    if (!change.test(current) || !/^(?:lokað|lokuð|closed|closure|opnar síðar|lokar fyrr)/iu.test(current)) continue;
+    const previous = normalized($(node).prev().text());
+    if (previous.length <= 180 && dated.test(previous) && pool.test(previous)) {
+      throw new Error("Grundarfjörður dated pool closure or schedule notice needs review");
+    }
+  }
+}
+
 function scopedTable(html, lang) {
   const $ = load(html);
   const title = lang === "is" ? "Íþróttamiðstöð (sundlaug og íþróttahús)" :
@@ -13,6 +37,7 @@ function scopedTable(html, lang) {
   const labels = lang === "is" ? ["Sumaropnun", "Vetraropnun", "Mánudaga til föstudaga:", "Laugardaga:", "Sunnudaga:"] :
     ["Summer opening", "Winter opening", "Monday to Friday", "Saturday", "Sunday"];
   if (heads.length !== 1 || heads[0] !== title) throw new Error("Grundarfjörður source does not identify the pool");
+  assertNoPoolNotice($, lang);
   const narrative = normalized($(".entryContent").first().text());
   if (lang === "is") {
     if (/sundlaugin og vaðlaugin eru aðeins opnar yfir sumartímann/iu.test(narrative)) {
@@ -56,7 +81,9 @@ export function parseGrundarfjordur(native, source, venueSlug, english) {
   const hours = regularHours("Sundlaug og heitir pottar", "swim", week, EDITION_START, EDITION_END, source);
   hours.facilityOnly = true;
   hours.notes = ["Vetrartími á laugardögum er óstaðfestur. Opnunartímar á frídögum geta verið aðrir."];
-  return { hours: [hours], preserveExistingExceptions: true };
+  const admission = regularHours("Innganga · óstaðfest", "entry", Array(7).fill(null), EDITION_START, EDITION_END, source);
+  admission.notes = ["Síðasti inngöngutími er ekki staðfestur."];
+  return { hours: [hours, admission], preserveExistingExceptions: true };
 }
 
 export function grundarfjordurVenuesForRefresh() {
