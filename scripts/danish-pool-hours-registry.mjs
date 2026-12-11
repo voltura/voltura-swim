@@ -125,11 +125,20 @@ import { northJutlandPools } from "./north-jutland-swim-hours.mjs";
 import { mariagerfjordPools } from "./mariagerfjord-pool-hours.mjs";
 
 import { danish42Pools } from "./danish-42-pool-hours.mjs";
+import { nebelVorbassePools } from "./danish-nebel-vorbasse-hours.mjs";
+import { westCopenhagenRemainingPools } from "./west-copenhagen-remaining-pool-hours.mjs";
+import { westJutlandRemainingPools } from "./west-jutland-remaining-pool-hours.mjs";
+import { westAndTilstRemainingPools } from "./danish-west-tilst-remaining-hours.mjs";
 
 export const danish42WiredIds = new Set(danish42Pools.map(entry => entry.id));
 
 export const danishPools = [
   ...danish42Pools,
+  ...nebelVorbassePools,
+  ...westCopenhagenRemainingPools,
+  ...westJutlandRemainingPools,
+  // Tilst's publisher currently returns an empty closure calendar.
+  ...westAndTilstRemainingPools.filter(entry => entry.id !== "dk-tilst-skole-svoemmehal"),
   ...holbaekGriffenPools,
   ...greveHilleroedPools,
   ...easternMunicipalPools,
