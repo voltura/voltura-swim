@@ -36,7 +36,7 @@ const hallHours = [
 const fullClosures = ["2026-12-19", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01"];
 const edited = /(?:midlertidig\w* stengt|stengt inntil videre|(?:ingen|ikke) offentlig (?:svømming|bading)|opphørte? åpningstider|(?:endrede?|nye) åpningstider)/iu;
 const timing = /(?:mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag|\bkl\.\s*\d|\b\d{1,2}[./-]\d{1,2}\b|\d{1,2}\.\s*(?:desember|januar)|i dag|i morgen)/iu;
-const action = /(?:stengt|stenger|lukket|lukker|åpent|åpner|billett\p{L}*|(?:svømming|bading) avlyst)/iu;
+const action = /(?:stengt|stenger|lukket|lukker|(?<![\p{L}\p{M}])åp(?:en|ent|ne|ner)(?![\p{L}\p{M}])|billett\p{L}*|(?:svømming|bading) avlyst)/iu;
 const ignore = new Set([expected[15][1]]);
 
 function competing($, scope, approved) {

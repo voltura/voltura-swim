@@ -13,7 +13,14 @@ const source = {url, checkedAt: at.toISOString()};
 const fixture = await readFile(new URL("./fixtures/sarpsborg/no-sarpsborg-svommehall.html", import.meta.url), "utf8");
 const scoped = sarpsborg.parse(fixture, source, sarpsborg.id);
 const range = (start,end) => [{start,end}];
+const openingNotices = [
+  "<h2>24. desember</h2><p>Svømmehallen er åpen kl. 12 til 16.</p>",
+  "<h2>24. desember</h2><p>Svømmehallen er åpen 12 til 16.</p>",
+  "<h2>24. desember</h2><p>Vi holder <em>åpent</em> 12 til 16.</p>",
+  "<h2>24. desember</h2><p>Vi vil åpne 12 til 16.</p>"
+].map(notice => fixture.replace("</article>", notice + "</article>"));
 const mutated = [
+  ...openingNotices,
   fixture.replace("15 minutter før stengetid", "30 minutter før stengetid"),
   fixture.replace("19. desember:", "18. desember:"),
   fixture.replace("</article>", "<p>Midlertidig stengt resten av uken.</p></article>"),
@@ -72,7 +79,9 @@ test("wired collector keeps complete Sarpsborg last-good and advances the unrela
   assert.equal(section(first,sarpsborg.id).hours.length,2);
   assert.deepEqual(section(first,sarpsborg.id).pools,section(old,sarpsborg.id).pools);
   const later=new Date("2026-12-11T03:00:00Z");
-  const next=await run(first,later,mutated[3]);
-  assert.deepEqual(section(next,sarpsborg.id),section(first,sarpsborg.id));
-  assert.equal(section(next,gaustad.id).sources.hours.checkedAt,later.toISOString());
+  for (const body of [openingNotices[0],openingNotices[1]]) {
+    const next=await run(first,later,body);
+    assert.deepEqual(section(next,sarpsborg.id),section(first,sarpsborg.id));
+    assert.equal(section(next,gaustad.id).sources.hours.checkedAt,later.toISOString());
+  }
 });
