@@ -581,7 +581,7 @@ const editionEvidence = {
   "dk-sydthy-svoemmebad": ["4b47e356eea97a63f11b826988ada830d3d9692ca89018ddd181cc9267d4ede0"],
   "dk-thyhallens-svoemmecenter": ["4d206679b54543db52b388c531ccc66186fcb6cdbef1d4b331cfa35a3df3bab4"],
   "dk-bjerringbro-svoemmehal": ["c6b739fdb7378d42779b6e26fbc20352d5736f402d6b1473e43122700ebf1a23"],
-  "dk-skals-idraetscenter": ["f8842584dff71af3d8c6c6584e002c5a1de35f45160de30739b39655df635987"],
+  "dk-skals-idraetscenter": ["0b252504a38373f75b9cd729ac69006fd64f2ee05d6d1dcdc89aebdcd9530051"],
   "dk-lystrup-svoemmehal": ["408f608d622752b49155ce380692a17aad9ba38c1c33801146788e637779485f"],
   "dk-braedstrup-svoemmehal": ["988b72d22ac3c17ff6e458b8bdfe9330378f017d206623a2ce343cc24b6d89e4"],
   "dk-roedding-centret": ["b52eb6149c1535cbc33dcedea8820578eed043f4ab74b771006118f25f2ce338"],
@@ -608,8 +608,16 @@ export function danish42Edition(html, address) {
     ...head.find('link[rel="canonical" i],base[href],meta[property="og:url" i]').toArray()
       .map(node => [node.name, $(node).attr("href") ?? $(node).attr("content")]),
   ];
-  const styles = $("style,link[rel~=stylesheet i]").toArray().map(node =>
-    [node.name, $(node).attr("href") ?? "", normalizeEvidenceText($(node).text().replace(/\*wp_block_styles_on_demand_placeholder:[a-f0-9]+\*\//giu, ""))]);
+  // Skals sends the same operational page with or without this exact
+  // cookie-banner stylesheet depending on the request. Keep every other
+  // stylesheet, visible notice, and canonical identity in the comparison.
+  const optionalSkalsConsentStyle = address === "https://www.skalsidraetscenter.dk/svommehal/abningstider"
+    ? "/media/plg_n3tcookieconsent/css/n3tconsentmanager.min.css?c7f9c2" : "";
+  const styles = $("style,link[rel~=stylesheet i]").toArray()
+    .filter(node => node.name !== "link" || !optionalSkalsConsentStyle ||
+      $(node).attr("href") !== optionalSkalsConsentStyle)
+    .map(node => [node.name, $(node).attr("href") ?? "",
+      normalizeEvidenceText($(node).text().replace(/\*wp_block_styles_on_demand_placeholder:[a-f0-9]+\*\//giu, ""))]);
   $("script,style").remove();
   // WordPress optimization toggles transparent placeholders and image-only
   // fallback duplicates; retain the rendered destination and its alt text.
