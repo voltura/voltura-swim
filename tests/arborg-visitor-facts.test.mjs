@@ -22,7 +22,8 @@ test("Arborg verified visitor facts reach a live snapshot without changing hours
   const stokkseyri = old.facilities[1].sections[0];
   stokkseyri.amenities.hotTub = { available: null };
 
-  const refreshed = await refreshNordicCatalogue(old, { reviewedSeed, now: new Date("2026-12-11T00:00:00Z"), canStartSource: () => false, report: () => {} });
+  const latestReview = Math.max(...reviewedSeed.facilities.map(venue => Date.parse(venue.sections[0].sources.visit.checkedAt)));
+  const refreshed = await refreshNordicCatalogue(old, { reviewedSeed, now: new Date(latestReview + 1), canStartSource: () => false, report: () => {} });
   refreshed.facilities.forEach((venue, i) => {
     const section = venue.sections[0];
     const prior = old.facilities[i].sections[0];
