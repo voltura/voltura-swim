@@ -20147,10 +20147,10 @@
           "visit": {
             "notes": [
               "Dagsbilletter sælges i receptionen. Tjek Landal-appen for dagsgæsters badetider og adgang; ved høj belægning kan badelandet være lukket for dagsgæster.",
-              "Dagsbillet til badelandet: 130 DKK pr. person plus 40 DKK i depositum pr. armbånd. Børn til og med 2 år har gratis adgang.",
+              "Dagsbillet til badelandet: 130 DKK pr. person. Børn på 0–2 år har gratis adgang sammen med en betalende voksen. Landal angiver 40 DKK i depositum; spørg receptionen, om det beregnes pr. gæst eller pr. armbånd.",
               "Landal angiver begrænsninger for dagsgæster i højsæson, på helligdage og i skoleferier. Oplysningerne om søndage er modstridende; tjek Landal-appen.",
               "Badelandet har bølgebassin, børnebassin med rutsjebaner, to store vandrutsjebaner, tre spabade, modstrømskanal og afslapningsområde.",
-              "Små børn skal bruge både badeble og tætsiddende neopren-blebadebukser. Se Landals regler for den konkrete aldersgrænse."
+              "Landals danske regler kræver badeble og tætsiddende neopren-blebadebukser til og med 4 år og for børn, der ikke er helt renlige. Spørg receptionen for børn på 5 år, da den engelske formulering er uklar."
             ],
             "links": [
               {
@@ -20160,6 +20160,10 @@
               {
                 "title": "Badelandets faciliteter",
                 "url": "https://www.landal.dk/park/seawest/pa-og-omkring-ferieparken"
+              },
+              {
+                "title": "Praktiske oplysninger og regler om badetøj",
+                "url": "https://www.landal.dk/park/seawest/praktiske-informationer"
               },
               {
                 "title": "Landals billeder fra badelandet",

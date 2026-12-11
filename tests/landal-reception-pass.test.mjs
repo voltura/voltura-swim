@@ -55,7 +55,15 @@ test("Landal replay adds verified day-visitor notes and pool facts, without clai
   assert.match(ron.visit.notes.join(" "), /75 DKK.*110 DKK.*40 DKK.*særskilt udendørs område/u);
   assert.equal(ron.amenities.cafe.available, true);
   assert.equal(ron.amenities.sauna.available, null);
-  assert.match(sea.visit.notes.join(" "), /130 DKK.*40 DKK.*søndage er modstridende/u);
+  const seaNotes = sea.visit.notes.join(" ");
+  assert.match(seaNotes, /130 DKK.*0–2 år.*betalende voksen.*40 DKK i depositum.*om det beregnes pr\. gæst eller pr\. armbånd.*søndage er modstridende/u);
+  assert.doesNotMatch(seaNotes, /40 DKK i depositum pr\./u);
+  assert.match(seaNotes, /til og med 4 år og for børn, der ikke er helt renlige.*spørg receptionen for børn på 5 år/iu);
+  assert.ok(sea.visit.links.some(l => l.url === "https://www.landal.dk/park/seawest/praktiske-informationer"));
+  for (const s of [soho, ron]) {
+    assert.match(s.visit.notes.join(" "), /Børn til og med 2 år har gratis adgang/u);
+    assert.doesNotMatch(s.visit.notes.join(" "), /betalende voksen/u);
+  }
   assert.equal(sea.amenities.hotTub.count, 3);
   assert.equal(sea.amenities.relaxArea.available, true);
   assert.deepEqual(await refresh(updated), updated);
