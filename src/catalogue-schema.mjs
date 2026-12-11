@@ -64,6 +64,9 @@ export function isCatalogue(data, minimumFacilities = 1) {
         && validDates({ from: group.validFrom, to: group.validTo })
         && optional(group.facilityOnly, flag => flag === true && group.kind === "swim"
           && group.poolKind === undefined && group.poolLength === undefined && group.poolName === undefined)
+        && optional(group.bookingSlots, flag => flag === true && group.kind === "swim" && section.reservationOnly === true
+          && date(group.validFrom) && group.validFrom === group.validTo && Array.isArray(group.week)
+          && group.week.every(day => day === null || Array.isArray(day) && day.every(slot => slot?.publicBookable === true)))
         && optional(group.entryBeforeSwim, flag => group.kind === "entry" && flag === true)
         && list(group.week, day => day === null || ordinaryIntervals(day, group.kind === "swim")) && group.week.length === 7)
       && list(section.holidays, holiday)
