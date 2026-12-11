@@ -29639,37 +29639,101 @@
           "notices": [],
           "pools": [
             {
-              "name": "Pääallas",
+              "name": "Kuntouintiallas",
               "length": 25,
               "kind": "lap",
-              "temperature": 27,
+              "temperature": [
+                27,
+                27
+              ],
               "temperatureSource": {
-                "url": "https://api.lipas.fi/v1/sports-places/505907",
-                "checkedAt": "2026-12-07T17:43:22.149Z"
+                "url": "https://www.muurame.fi/palvelut/uimahallin-esittely/",
+                "checkedAt": "2026-12-11T05:10:00.000Z"
+              },
+              "lanes": 4,
+              "lanesSource": {
+                "url": "https://www.muurame.fi/palvelut/uimahallin-esittely/",
+                "checkedAt": "2026-12-11T05:10:00.000Z"
               }
             },
             {
-              "name": "Allas 2",
-              "length": 7,
-              "temperature": 30,
+              "name": "Monitoimiallas",
+              "length": 8,
+              "kind": "leisure",
+              "temperature": [
+                30,
+                30
+              ],
               "temperatureSource": {
-                "url": "https://api.lipas.fi/v1/sports-places/505907",
-                "checkedAt": "2026-12-07T17:43:22.149Z"
+                "url": "https://www.muurame.fi/palvelut/uimahallin-esittely/",
+                "checkedAt": "2026-12-11T05:10:00.000Z"
+              }
+            },
+            {
+              "name": "Lastenallas",
+              "length": 8,
+              "kind": "leisure",
+              "temperature": [
+                30,
+                30
+              ],
+              "temperatureSource": {
+                "url": "https://www.muurame.fi/palvelut/uimahallin-esittely/",
+                "checkedAt": "2026-12-11T05:10:00.000Z"
+              }
+            },
+            {
+              "name": "Kylmäallas",
+              "length": 2,
+              "kind": "leisure",
+              "temperature": [
+                9,
+                9
+              ],
+              "temperatureSource": {
+                "url": "https://www.muurame.fi/palvelut/uimahallin-esittely/",
+                "checkedAt": "2026-12-11T05:10:00.000Z"
               }
             }
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.muurame.fi/esteettomyys-aallottaressa/",
+                "checkedAt": "2026-12-11T05:10:00.000Z"
+              }
             },
             "hotTub": {
               "available": null
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.muurame.fi/esteettomyys-aallottaressa/",
+                "checkedAt": "2026-12-11T05:10:00.000Z"
+              }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.muurame.fi/palvelut/uimahallissa-aikuisille/",
+                "checkedAt": "2026-12-11T05:10:00.000Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.muurame.fi/palvelut/uimahallin-esittely/",
+                "checkedAt": "2026-12-11T05:10:00.000Z"
+              }
+            },
+            "accessible": {
+              "available": true,
+              "source": {
+                "url": "https://www.muurame.fi/esteettomyys-aallottaressa/",
+                "checkedAt": "2026-12-11T05:10:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -29682,10 +29746,24 @@
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505907",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.muurame.fi/palvelut/uimahallin-esittely/",
+              "checkedAt": "2026-12-11T05:10:00.000Z"
+            },
+            "visit": {
+              "url": "https://www.muurame.fi/esteettomyys-aallottaressa/",
+              "checkedAt": "2026-12-11T05:10:00.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Kuntouintiallas on 25 m (27 °C, 1,2–1,8 m syvä). Neljä rataa on altaan fyysinen ratamäärä, ei tieto yleisölle vapaista radoista.",
+              "Monitoimiallas on 8 × 8 m, 30 °C ja 1,2 m syvä. Lastenallas on 7 × 8 m, 30 °C ja 0–0,8 m syvä. Askelmilla varustettu kylmäallas on 2 × 2 m, 9 °C ja 1,2 m syvä.",
+              "Kuntouinti- ja monitoimialtaaseen on allasnostin. Lastenaltaaseen on pyörätuoliramppi. Kunta ei kerro, kuka käyttää nostinta tai pitääkö avusta sopia etukäteen; tarkista tarvittaessa henkilökunnalta.",
+              "Uimahalli on katutasossa ja ulko-ovi avautuu painikkeella. Pesu- ja pukutiloissa on rollaattori ja suihkupyörätuoli. Miesten ja naisten pesutiloissa on puoliyksityisiä suihkukoppeja, joiden ovia ei voi lukita.",
+              "Erillinen esteetön puku-, pesu- ja saunatila (LE-tila) on kunnan mukaan käytettävissä normaalilla sisäänpääsymaksulla EU:n vammaiskorttia näyttämällä. Tilassa on helppokäyttöiset ovet ja kalusteet kahdella korkeudella. Saunassa on säädettävät lauteet ja löylynheittonappi."
+            ],
             "links": [
               {
                 "title": "Aukiolo ja sisäänpääsy",
@@ -29698,6 +29776,22 @@
               {
                 "title": "CC BY 4.0",
                 "url": "https://creativecommons.org/licenses/by/4.0/"
+              },
+              {
+                "title": "Altaiden mitat, lämpötilat ja kahvio",
+                "url": "https://www.muurame.fi/palvelut/uimahallin-esittely/"
+              },
+              {
+                "title": "Esteettömät allasreitit sekä puku- ja pesutilat",
+                "url": "https://www.muurame.fi/esteettomyys-aallottaressa/"
+              },
+              {
+                "title": "Aikuisten ohjattu vesiliikunta",
+                "url": "https://www.muurame.fi/palvelut/uimahallissa-aikuisille/"
+              },
+              {
+                "title": "Kunnan kuvia uudistuneesta Aallottaresta (2024)",
+                "url": "https://www.muurame.fi/aallotar-avattiin-muuramelaisten-ihastukseksi/"
               }
             ]
           },
@@ -29713,7 +29807,8 @@
               "caption": "Simbassäng",
               "cover": true
             }
-          ]
+          ],
+          "poolCount": 4
         }
       ]
     },
