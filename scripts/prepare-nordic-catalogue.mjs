@@ -1,3 +1,4 @@
+import { applyDragFacts, checkDragFacts, dragUrl, isDragVenue } from "./norwegian-drag-facts.mjs";
 import { applyPolarHoliday, isPolarHolidayVenue, polarHolidayTo, polarUrl } from "./norwegian-polarbadet-holiday.mjs";
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
@@ -305,6 +306,24 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         }
       } catch(error) {
         report("Polarbadet holiday programme: " + sourceDiagnostic(error.message));
+      }
+      continue;
+    }
+    if (isDragVenue(snapshot.market, facility, section)) {
+      if (!canStartSource()) {
+        onBudgetReached(facility.id);
+        report("Nordic no: source refresh budget reached; preserving unprocessed venues");
+        break;
+      }
+      try {
+        checkDragFacts(await fetchNordicSource(dragUrl, { fetchImpl }));
+        if (applyDragFacts(section, {url:dragUrl, checkedAt})) {
+          validateMarketCatalogue(snapshot.market, { ...candidate, cardThumbnails: undefined, facilities: [facility] });
+          candidate.facilities[index] = facility;
+          candidate.generatedAt = checkedAt;
+        }
+      } catch (error) {
+        report("Drag visitor facts: " + sourceDiagnostic(error.message));
       }
       continue;
     }
