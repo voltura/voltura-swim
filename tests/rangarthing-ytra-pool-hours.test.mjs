@@ -4,14 +4,14 @@ import { parseRangarthingYtraPool, rangarthingYtraVenuesForRefresh } from "../sc
 
 const source = { url: "https://ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar/sundlaugin-laugalandi", checkedAt: "2026-12-08T10:00:00Z" };
 
-// Raw-HTML shapes, fetched 2026-12-09 (curl). Hellu is the 18 Aug 2026
-// news item: winter hours are one line, not per-day lines.
+// The municipal listing places Hellu and Laugaland in separate sections.
 const hella = `<main>
-<h2>Vetraropnun sundlauga í Rangárþingi ytra</h2>
-<p>Sundlaugin Laugalandi færist yfir í vetraropnun frá og með deginum í dag og eru opnunartímar eftirfarandi:</p>
-<p>Þriðju- og fimmtudaga frá 15:00-19:00</p>
-<p>Sundlaugin Hellu heldur sumaropnun fram yfir næstu helgi en vetraropnun fer af stað helgina 29.-30. ágúst.</p>
-<p>Virka daga: 06:30 - 21:00 Helgar: 10:00 - 16:00</p>
+<h2>Sundlaugin Hellu</h2>
+<p>Sumaropnun frá 23. maí–16. ágúst 2026</p>
+<p>Vetraropnun: Frá 17. ágúst - 22. maí. Virka daga: 06:30 - 21:00 Helgar: 10:00 - 16:00</p>
+<p>Lokað jóladag, annan í jólum og nýársdag.</p>
+<p>Þegar aðfangadag og gamlársdag ber upp á virkan dag er opið frá kl. 06:30–11:00.</p>
+<h2>Sundlaugin Laugalandi</h2>
 </main>`;
 
 const laugaland = `<main>
@@ -60,6 +60,8 @@ test("Rangárþing ytra: throws on the school-site 20:00 close", () => {
 test("Rangárþing ytra: throws when Hellu winter hours change", () => {
   const changed = hella.replace("Helgar: 10:00 - 16:00", "Helgar: 10:00 - 17:00");
   assert.throws(() => parseRangarthingYtraPool(changed, source, "hella"), /Missing captured/);
+  const changedHoliday = hella.replace("06:30–11:00", "06:30–12:00");
+  assert.throws(() => parseRangarthingYtraPool(changedHoliday, source, "hella"), /Missing captured/);
 });
 
 test("Rangárþing ytra: refresh descriptors cover 2 pools", () => {

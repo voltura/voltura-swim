@@ -184,7 +184,7 @@ export function parseReykjavikPool(html, source, id) {
     }
     return { from: day, to: day, kind: "swim", intervals: icelandInterval(rows[0][holidayColumn]) };
   });
-  return { hours: [regularHours("Almennur opnunartími", "swim", week, editionStart, until, source)], exceptions };
+  return { hours: [{ ...regularHours("Almennur opnunartími", "swim", week, editionStart, until, source), facilityOnly: true }], exceptions };
 }
 
 const kopavogurPools = { "is-sundlaug-kopavogs": "kopavogslaug", "is-salalaug": "salalaug" };
@@ -248,7 +248,7 @@ export function parseHafnarfjordurPool(html, source, id) {
     if (rows.length !== 1 || rows[0].length !== 2) throw new Error("Missing Hafnarfjörður holiday: " + holidays[index]);
     return { from: day, to: day, kind: "swim", intervals: icelandInterval(rows[0][1]) };
   });
-  return { hours: [regularHours("Almennur opnunartími", "swim", week, editionStart, until, source)], exceptions };
+  return { hours: [{ ...regularHours("Almennur opnunartími", "swim", week, editionStart, until, source), facilityOnly: true }], exceptions };
 }
 
 export const ouluHoursUrl = "https://www.ouka.fi/en/swimming-pools";

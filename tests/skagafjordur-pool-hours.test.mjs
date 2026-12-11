@@ -75,3 +75,29 @@ test("Skagafjörður: throws on a missing winter season and a wrong season label
 test("Skagafjörður: refresh descriptors cover 4 pools on one URL", () => {
   assert.equal(skagafjordurVenuesForRefresh().length, 4);
 });
+
+test("Skagafjörður: published seasons remain separate and Sauðárkrókur is facility-only", () => {
+  const june = { ...source, checkedAt: "2027-06-02T10:00:00Z" };
+  const [winter, summer] = parseSkagafjordurPool(page, june, "saudarkrokur").hours;
+  assert.equal(winter.validTo, "2027-05-30");
+  assert.equal(summer.validFrom, "2027-06-01");
+  assert.equal(summer.validTo, "2027-08-23");
+  assert.deepEqual(summer.week[5], I(600, 1080));
+  assert.equal(winter.facilityOnly, true);
+  assert.equal(summer.facilityOnly, true);
+  const [, varmaSummer] = parseSkagafjordurPool(page, june, "varmahlid").hours;
+  assert.deepEqual(varmaSummer.week[0], I(720, 1260));
+  assert.throws(() => parseSkagafjordurPool(page, { ...june, checkedAt: "2027-08-24T00:00:00Z" }, "varmahlid"), /next season/u);
+  const changedSummer = page.replace("Sumaropnun 1. júní - 23. ágúst", "Sumaropnun 1. júní - 30. ágúst");
+  assert.throws(() => parseSkagafjordurPool(changedSummer, source, "saudarkrokur"), /Unexpected Icelandic season label/u);
+});
+
+test("municipal hall timetable does not verify exact-date Planner entry",()=>{
+  for (const slug of ["saudarkrokur","hofsos","varmahlid"]) {
+    const { hours }=parseSkagafjordurPool(page,source,slug);
+    const entries=hours.filter(x=>x.kind==="entry");
+    assert.equal(entries.length,2,slug);
+    assert.ok(entries.every(e=>e.week.every(window=>window===null)),slug);
+    assert.ok(hours.some(x=>x.kind==="swim"&&x.week.some(w=>w?.length)),slug);
+  }
+});

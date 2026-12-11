@@ -1,17 +1,15 @@
 // Rangárþing ytra — Hellu + Laugaland.
 // Sources:
-//   https://www.ry.is/is/frettir/vetraropnun-hefst-i-dag (news 18 Aug 2026)
+//   https://www.ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar
 //   https://ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar/sundlaugin-laugalandi
 // Captured 2026-12-08 (search results + round-1 research; rendered text).
-// Raw-HTML validated 2026-12-09: the live pages do NOT carry the
-// per-day lines captured earlier. Hellu winter is one news line
-// ("Virka daga: 06:30 - 21:00 Helgar: 10:00 - 16:00"); Laugaland
+// Hellu's municipal listing publishes the winter week and festive rules. Laugaland
 // lists only its open days under "Vetraropnun 2026-2027" /
 // "Sumaropnun 2026" headings. The parsers below match the raw HTML.
 //
-// Hellu winter 2026–27 from 29 Aug 2026: weekdays 06:30–21:00, winter
-// weekends 10:00–16:00, summer weekends 10:00–19:00. Facilities: 25×11 m
-// competition-legal, 5 hot tubs (1 massage, 2 hot, 2 wading pools),
+// Hellu winter: weekdays 06:30–21:00, winter weekends 10:00–16:00,
+// summer weekends 10:00–19:00. Facilities: 25×11 m competition pool,
+// one massage tub, two other hot tubs and two wading pools,
 // 3 slides (2 large, 1 small), steam bath, sunbathing area, sports hall;
 // phone 488-7040, sport@ry.is. Holiday rules (official): closed 25/26 Dec
 // + 1 Jan; other red days 10:00–16:00; 24/31 Dec if weekday 06:30–11:00.
@@ -43,7 +41,7 @@ import {
 } from "./iceland-pool-hours-shared.mjs";
 
 export const rangarthingYtraHoursUrls = {
-  hella: "https://www.ry.is/is/frettir/vetraropnun-hefst-i-dag",
+  hella: "https://www.ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar",
   laugaland: "https://ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar/sundlaugin-laugalandi",
 };
 
@@ -56,13 +54,11 @@ export const rangarthingYtraPools = {
 
 export const isRangarthingYtraPool = slug => Object.hasOwn(rangarthingYtraPools, slug);
 
-// Hellu winter, one line in the 18 Aug 2026 news item (raw HTML).
 const HELLA_WINTER_LINE = "Virka daga: 06:30 - 21:00 Helgar: 10:00 - 16:00";
-// Guard: the same news item's prose line about the winter start — a
-// changed news item must fail loudly instead of publishing stale hours.
-// (No explicit summer-weekend line exists on the page, so there is no
-// summer guard for Hellu.)
-const HELLA_NEWS_GUARD = "Sundlaugin Hellu heldur sumaropnun fram yfir næstu helgi en vetraropnun fer af stað helgina 29.-30. ágúst.";
+const HELLA_HOLIDAY_RULES = [
+  "Lokað jóladag, annan í jólum og nýársdag.",
+  "Þegar aðfangadag og gamlársdag ber upp á virkan dag er opið frá kl. 06:30–11:00.",
+];
 
 // Laugaland winter: only the two open days are listed (raw HTML).
 const LAUGALAND_WINTER_LINES = [
@@ -95,7 +91,14 @@ function christmasExceptions(rows) {
 }
 
 function parseHella(lines) {
-  assertCapturedLines(lines, [HELLA_WINTER_LINE, HELLA_NEWS_GUARD]);
+  const first = lines.indexOf("Sundlaugin Hellu");
+  const end = lines.indexOf("Sundlaugin Laugalandi", first + 1);
+  if (first < 0 || end < 0) throw new Error("Missing Hellu schedule section");
+  assertCapturedLines(lines.slice(first + 1, end), [
+    "Sumaropnun frá 23. maí–16. ágúst 2026",
+    "Vetraropnun: Frá 17. ágúst - 22. maí. " + HELLA_WINTER_LINE,
+    ...HELLA_HOLIDAY_RULES,
+  ]);
   return weekFromPairs(parseDayValuePairs(HELLA_WINTER_LINE));
 }
 

@@ -38,6 +38,8 @@ import { isBrowserFallbackError, norwegianBrowserSource } from "./norwegian-brow
 import { fetchIcelandOfficialClosure, icelandOfficialClosures } from "./iceland-official-closure-status.mjs";
 import { fetchLaugardalslaugAmenityNotice, laugardalslaugId, replaceLaugardalslaugAmenityNotice } from "./reykjavik-amenity-notice.mjs";
 import { icelandPools } from "./iceland-pool-hours-registry.mjs";
+import { assertVisibleIcelandHoursDocument } from "./iceland-operating-notices.mjs";
+import { refreshReykjavikAdmission, reykjavikAdmissionUrl } from "./reykjavik-admission.mjs";
 import { danishPools } from "./danish-pool-hours-registry.mjs";
 import { adapterVenueIdentityMatches, assertPageVenueIdentity, danish42CohortIds,
   exactReviewedDanish42Destination } from "./danish-42-identity.mjs";
@@ -139,7 +141,7 @@ function preserveVerifiedClosures(existing, incoming = [], groups = []) {
 // A named old closure only governs the same programme after a refresh.
 // Do not publish a renamed or removed scope without an explicit reviewed
 // mapping; a renamed row otherwise makes a verified closure invisible.
-function retainsNamedDanishClosures(section, groups) {
+function retainsNamedVerifiedClosures(section, groups) {
   return section.exceptions.filter(closure => closure.label && closure.intervals?.length === 0 && !closure.unconfirmed)
     .every(closure => {
       const intersects = group => (!group.validFrom || group.validFrom <= closure.to) &&
@@ -188,6 +190,16 @@ function addReviewedVenues(candidate, seed) {
   return true;
 }
 
+// A missing basin inventory may be filled from the reviewed record only when
+// the rest of the exact destination still matches. Never replace a different
+// non-empty basin inventory or apply another venue's reviewed overlay.
+function matchesReviewedIcelandDestination(adapter, facility, section, reviewedFacility, reviewed) {
+  if (!adapter?.destination) return true;
+  if (adapter.destination(facility,section)) return !reviewed || adapter.destination(reviewedFacility,reviewed);
+  return Boolean(!section.pools?.length && reviewed?.pools?.length &&
+    adapter.destination(reviewedFacility,reviewed) && adapter.destination(facility,{...section,pools:reviewed.pools}));
+}
+
 function applyReviewedSections(candidate, seed, checkedAt, report = console.warn) {
   const validReview = (source, previous) => newerSource(source, previous) &&
     (candidate.market !== "is" || Date.parse(source.checkedAt) <= Date.parse(checkedAt));
@@ -204,6 +216,12 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
       !exactReviewedDanish42Destination(reviewedEntry.facility, reviewed, facility, section)) {
       report(`${facility.id}: reviewed seed identity does not match catalogue venue; ` +
         "refusing to apply hours/facts/prices, keeping last-good");
+      continue;
+    }
+    const icelandAdapter = candidate.market === "is" && reviewed
+      ? icelandPools.find(entry=>entry.id===facility.id) : undefined;
+    if (!matchesReviewedIcelandDestination(icelandAdapter,facility,section,reviewedEntry?.facility,reviewed)) {
+      report(facility.id + ": reviewed Icelandic source no longer matches destination; retaining last-good");
       continue;
     }
     if (isKouvolaVisitorReview(reviewed) && (!isKouvolaVisitorDestination(candidate.market, facility, section) ||
@@ -252,8 +270,9 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
       }
     }
     const grundarfjordur = candidate.market === "is" && facility.id === "is-sundlaug-grundarfjardar" && section.id === facility.id;
+    const keepReviewedClosures = candidate.market === "is" || isDanish42(candidate.market, facility, section);
     if (!grundarfjordur && reviewed?.hours?.length && validReview(reviewed.sources?.hours, section.sources?.hours)) {
-      if (isDanish42(candidate.market, facility, section) && !retainsNamedDanishClosures(section, reviewed.hours)) {
+      if (keepReviewedClosures && !retainsNamedVerifiedClosures(section, reviewed.hours)) {
         report(facility.id + ": named verified closure would lose its programme; keeping last-good hours");
       } else if (candidate.market === "is" && facility.id === "is-bylta" && section.id === facility.id) {
         // A facilities opening table supplies entry hours, not swimming, holidays or visitor facts.
@@ -267,8 +286,9 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
           website: reviewed.website,
           hours: reviewed.hours,
           holidays: reviewed.holidays,
-          exceptions: isDanish42(candidate.market, facility, section)
-            ? preserveVerifiedClosures(section.exceptions, reviewed.exceptions, reviewed.hours) : reviewed.exceptions,
+          exceptions: keepReviewedClosures ? preserveVerifiedClosures(
+            icelandAdapter?.retainPriorExceptions?.(section,reviewed.sources.hours) ?? section.exceptions, reviewed.exceptions, reviewed.hours)
+            : reviewed.exceptions,
           ...(!isDanish42(candidate.market, facility, section) && { visit: reviewed.visit ?? section.visit }),
           sources: { ...section.sources, hours: reviewed.sources.hours },
         });
@@ -282,6 +302,18 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
         section.pools = reviewed.pools;
         if (reviewed.poolCount !== undefined) section.poolCount = reviewed.poolCount;
         section.sources = { ...section.sources, poolMeasurements: reviewed.sources.poolMeasurements };
+        changed = true;
+      }
+    }
+    if (candidate.market === "is" && facility.id === section.id && reviewed?.admission?.length) {
+      // One tariff page can publish different prices for distinct visits or years.
+      const admissionKey = ({ url, scope }) => JSON.stringify([url, scope]);
+      const admission = new Map((section.admission ?? []).map(item => [admissionKey(item), item]));
+      for (const item of reviewed.admission) {
+        const key = admissionKey(item);
+        if (!validReview(item, admission.get(key))) continue;
+        admission.set(key, item);
+        section.admission = [...admission.values()];
         changed = true;
       }
     }
@@ -303,6 +335,12 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
         && links.has(reviewed.sources.visit.url);
       if (grundarfjordurReviewed) links.delete("https://www.grundarfjordur.is/is/frettir-og-tilkynningar/sundlaug-grundarfjardar-lokud-yfir-paskana");
       const reviewedNotes = reviewed.visit.notes ?? [];
+      if (candidate.market === "is" && facility.id === "is-sundlaugin-solgordum" && section.id === facility.id
+        && reviewed.sources.visit.url === "https://sotisummits.is/en/article/a-living-tradition-icelandic-pool-culture-at-soti-lodge/"
+        && section.location?.[0] === 66.0525629 && section.location?.[1] === -19.1223727
+        && reviewed.location?.[0] === 66.05217 && reviewed.location?.[1] === -19.11775) {
+        section.location = reviewed.location;
+      }
       if (karingsundSeasonReview && reviewedNotes.some(note => note.startsWith("Poolsäsong 2027 enligt Käringsund:")) &&
         section.closure?.url === karingsundSeasonUrl && section.closure.from === "2026-09-07" && section.closure.to === "2026-12-31" &&
         section.closure.text === "Utepoolerna är stängda för säsongen. Pooldatum för 2027 är ännu inte publicerade." &&
@@ -323,12 +361,70 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
       const thingholtPriceReviewed = candidate.market === "is" && facility.id === "is-thingholt-spa" && section.id === facility.id
         && reviewed.sources.visit.url === "https://www.centerhotels.com/is/hotel-thingholt-reykjavik-thingholt-spa"
         && reviewedNotes.some(note => note.startsWith("Stakur aðgangur kostar 4.500 kr. samkvæmt síðu Þingholts spa."));
+      const editionPriceReviewed = candidate.market === "is" && facility.id === "is-reykjavik-edition-spa" && section.id === facility.id
+        && reviewed.sources.visit.url === "https://www.marriott.com/en-gb/hotels/hotel-information/fitness-spa-services/rekeb-the-reykjavik-edition/"
+        && reviewedNotes.includes("Spa access is 4,350 ISK for hotel guests and 10,000 ISK for non-hotel guests. The spa is for guests aged 18 and over.");
+      const askjaPriceReviewed = candidate.market === "is" && facility.id === "is-natura-spa" && section.id === facility.id
+        && reviewed.sources.visit.url === "https://www.islandshotel.is/is/hotelin/hotel-reykjavik-askja/reykjavik-spa-askja/"
+        && reviewedNotes.some(note => note.startsWith("Íslandshótel and the booking service list different adult prices."));
+      const gvendarlaugTuesdayReviewed = candidate.market === "is" && section.id === "is-gvendarlaug"
+        && reviewed.sources.visit.url === "https://laugarholl.is/is/sundlaug"
+        && reviewedNotes.some(note => note.includes("delays swimming-pool access until 19:00 on Tuesdays for cleaning"));
+      const geoSeaHoursReviewed = candidate.market === "is" && section.id === "is-geosea"
+        && reviewed.sources.visit.url === "https://www.geosea.is/about-us/geosea"
+        && reviewedNotes.some(note => note.includes("íslenska síðan opnun kl. 10:00 og enska kl. 12:00"));
+      const highlandSeasonReviewed = candidate.market === "is" && section.id === "is-highland-baths"
+        && reviewed.sources.visit.url === "https://highlandbase.is/highland-baths"
+        && reviewedNotes.some(note => note.startsWith("The baths page advertises public day entry 1 June to 31 October"));
+      const seltjarnarnesMaintenanceReviewed = candidate.market === "is" && section.id === "is-seltjarnarneslaug"
+        && reviewed.sources.visit.url === "https://www.seltjarnarnes.is/is/mannlif-nattura/hreyfing-og-utivist/sundlaugin"
+        && reviewedNotes.some(note => note.includes("fimm virka daga í maí"));
+      const bjarnalaugConflictReviewed = candidate.market === "is" && section.id === "is-bjarnalaug"
+        && reviewed.sources.visit.url === "https://www.akranes.is/is/english/sports-and-leisure-activities/swimming-pools"
+        && reviewedNotes.some(note => note.includes("ósamræmda vetraropnun"));
+      const jadarsbakkalaugTariffReviewed = candidate.market === "is" && section.id === "is-jadarsbakkalaug"
+        && reviewed.admission?.some(item =>
+          item.url === "https://www.akranes.is/is/gjaldskra-sundlauga/gjaldskra-ithrottamannvirkja"
+          && item.prices.includes("Öryrkjar frítt með örorkuskírteini")
+          && Date.parse(item.checkedAt) <= Date.parse(checkedAt));
+      const kleppjarnsreykjumOpeningReviewed = candidate.market === "is" && section.id === "is-sundlaugin-kleppjarnsreykjum"
+        && reviewed.sources.visit.url === "https://borgarbyggd.is/fundargerdir/20079"
+        && reviewedNotes.some(note => note.includes("Sveitarstjórn samþykkti tillögu um opnun 12. nóvember 2026"));
+      const reykjastrondSeasonReviewed = candidate.market === "is" && section.id === "is-grettislaug-reykjastrond"
+        && reviewed.sources.visit.url === "https://www.visitakureyri.is/en/see-and-do/you-can-do-anything/1-32"
+        && reviewedNotes.some(note => note.startsWith("Visit Akureyri birtir 08:00–22:00"));
+      if (kleppjarnsreykjumOpeningReviewed) {
+        const hours = section.hours.filter(group => !(
+          group.kind === "swim" && group.label === "Lokað yfir veturinn"
+          && group.validFrom === "2026-12-08" && group.validTo === "2027-01-31"
+          && group.source?.url === "https://borgarbyggd.is/sidur/is/thjonusta/ithrottir-og-tomstundarstarf/sundlaugar"
+          && group.notes?.includes("Summer-only pool, daily 09:00-18:00, 7 Jun-14 Aug (municipal news says to 18 Aug).")
+          && group.week.every(day => Array.isArray(day) && day.length === 0)
+        ));
+        if (hours.length !== section.hours.length) {
+          section.hours = hours;
+          if (!hours.length && section.sources.hours.url === "https://borgarbyggd.is/sidur/is/thjonusta/ithrottir-og-tomstundarstarf/sundlaugar") {
+            section.sources.hours = { ...section.sources.hours, checkedAt: "" };
+          }
+        }
+      }
       const priorNotes = (section.visit?.notes ?? []).filter(note =>
         !(grundarfjordurReviewed && note === "Winter hours per the official table: Mon–Fri 07:00–08:00 & 15:00–21:00, Sat 13:00–17:00, Sun closed — resolves the earlier ambiguous table layout.") &&
         !(byltaGymPassReviewed && note === "Kort gilda einnig í Bröttuhlíð á Patreksfirði.") &&
         !(replacesNautholsvikPrice && note.startsWith("Public day access: adults 1,500 kr, children ")) &&
         !(midgardurAgeReviewed && (note === "Bóka þarf aðgang að minnsta kosti sólarhring fyrir heimsókn. Sérstakur fjölskyldutími er í boði." ||
           note === "Family hours 06:00–11:00 ages 6–12 with an adult, from 11:30 ages 14+ with an adult — the overview page says 'adults', flagging an inconsistency.")) &&
+        !(editionPriceReviewed && note === "Day visitors yes: non-residents 10,000 ISK/day, residents 4,350 ISK, free with a 30+ min treatment. Age 18+.") &&
+        !(askjaPriceReviewed && note === "Admission 6,900 ISK, hotel guests 3,800 ISK; last admission 30 minutes before closing.") &&
+        !(gvendarlaugTuesdayReviewed && note === "Þrif á þriðjudögum — laugin opnar aftur 18-22.") &&
+        !(geoSeaHoursReviewed && note === "Vetraropnun á forsíðu: mán-fim 16:00-22:00, fös-sun 12:00-22:00.") &&
+        !(highlandSeasonReviewed && note === "Almennur aðgangur frá 15. júní til 30. september. Athugaðu færð og lausa tíma.") &&
+        !(seltjarnarnesMaintenanceReviewed && note === "Sundleikfimi 4x í viku. Árleg 5 vikna vorlokun í maí.") &&
+        !(bjarnalaugConflictReviewed && note === "12.5 m indoor pool with outdoor hot tub; winter only for the public (Sep–end Apr), Sat–Sun 10:00–15:00; water 33–34°C.") &&
+        !(jadarsbakkalaugTariffReviewed && note === "Children free until 1 June of the year they turn 16; disabled and seniors 50% off.") &&
+        !(kleppjarnsreykjumOpeningReviewed && note === "Summer only: 7 Jun–14 Aug, daily 09:00–18:00; closed the rest of the year.") &&
+        !(reykjastrondSeasonReviewed && (note.startsWith("No operator website found — Facebook 'Reykir Grettislaug' only;") ||
+          note === "Do NOT confuse with Grettislaug á Reykhólum (reykholar.is) — a different venue, not in this batch.")) &&
         !(thingholtPriceReviewed &&
           note === "Day visitors yes, 4,500 kr (groups of 6+ 4,700 kr incl. sparkling/beer). Age 18+; 12+ 08:00–11:00 with an adult."));
       section.visit = {
@@ -732,6 +828,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     if (norwegian?.through && new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo" }).format(now) > norwegian.through) continue;
     const officialClosure = snapshot.market === "is" && icelandOfficialClosures.find(entry => entry.id === facility.id);
     const iceland = snapshot.market === "is" ? icelandPools.find(entry => entry.id === facility.id) : undefined;
+    if (iceland?.destination && !iceland.destination(facility,section)) continue;
     const danish = snapshot.market === "dk" ? danishPools.find(entry => entry.id === facility.id) : undefined;
     const finnish = snapshot.market === "fi" ? finnishPools.find(entry => entry.id === facility.id) : undefined;
     if (finnish?.matches && !finnish.matches(facility,section)) continue;
@@ -893,25 +990,44 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         // The 3 Hafnarfjörður venues never reach this branch: the
         // pre-existing hafnarfjordur handler above runs first for them.
         const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
-          if (iceland.collect) return iceland.collect(source, { fetchImpl });
-          const html = await fetchNordicSource(url, { fetchImpl });
+          const request = async (target, options) => {
+            const response = await fetchImpl(target, options);
+            if (response.headers.get("refresh") !== null) {
+              await response.body?.cancel();
+              throw new Error("Icelandic timetable response requests a redirect");
+            }
+            if (response.ok && /^text\/html\b/iu.test(response.headers.get("content-type") ?? "")) {
+              assertVisibleIcelandHoursDocument(await readSourceResponse(response.clone(), "html"));
+            }
+            return response;
+          };
+          if (iceland.collect) return iceland.collect(source, { fetchImpl: request });
+          const html = assertVisibleIcelandHoursDocument(await fetchNordicSource(url, { fetchImpl: request }));
           let extra;
           if (iceland.extra) {
             // Fjallabyggð’s two venue slices share the same reviewed posters.
-            if (!icelandSupplement.has(iceland.extra)) icelandSupplement.set(iceland.extra, iceland.extra({ fetchImpl }));
+            if (!icelandSupplement.has(iceland.extra)) icelandSupplement.set(iceland.extra, iceland.extra({ fetchImpl: request }));
             extra = await icelandSupplement.get(iceland.extra);
           } else if (iceland.extraUrl) {
-            extra = await fetchNordicSource(iceland.extraUrl, { fetchImpl });
+            extra = await fetchNordicSource(iceland.extraUrl, { fetchImpl: request });
           }
           return iceland.parse(html, source, facility.id, extra);
         }, icelandFailures, report);
         if (parsed === undefined) continue;
         if (!parsed.hours.length && !parsed.exceptions?.length) throw new Error("No usable timetable or dated exceptions");
+        const incumbent = Date.parse(section.sources.hours?.checkedAt ?? "");
+        if (Number.isFinite(incumbent) && Date.parse(source.checkedAt) < incumbent) continue;
+        if (iceland.owns && !iceland.owns(section,source,parsed)) continue;
+        const retainedGroups = parsed.hours.length ? parsed.hours : section.hours;
+        if (!retainsNamedVerifiedClosures(section,retainedGroups)) {
+          throw new Error("Verified named closure would lose its programme; keeping last-good");
+        }
+        const exceptions = parsed.preserveExistingExceptions ? section.exceptions
+          : preserveVerifiedClosures(iceland.retainPriorExceptions?.(section,source) ?? section.exceptions,parsed.exceptions,retainedGroups);
         if (parsed.hours.length === 0) {
-          section.exceptions = parsed.exceptions;
+          section.exceptions = exceptions;
         } else {
-          Object.assign(section, { hours: parsed.hours,
-            exceptions: parsed.preserveExistingExceptions ? section.exceptions : parsed.exceptions ?? [], sources: {
+          Object.assign(section, { hours: parsed.hours,exceptions,sources: {
             ...section.sources, hours: source, ...(parsed.specialHours && { specialHours: parsed.specialHours }),
           } });
         }
@@ -957,7 +1073,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
             "refusing to apply hours/facts/prices, keeping last-good");
         }
         if (!parsed.hours.length && !parsed.exceptions?.length) throw new Error("No usable timetable or dated exceptions");
-        if (danish42 && parsed.hours.length && !retainsNamedDanishClosures(section, parsed.hours)) {
+        if (danish42 && parsed.hours.length && !retainsNamedVerifiedClosures(section, parsed.hours)) {
           throw new Error("Named verified closure would lose its programme; keeping last-good hours");
         }
         // A verified closure already on the section is never replaced
@@ -1044,6 +1160,13 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       report(`${facility.name} · ${url}${supplementaryUrl ? " · " + supplementaryUrl : ""} · ${sourceDiagnostic(error.message)}`);
     }
   }
+  if (snapshot.market === "is" && canStartSource()) {
+    try {
+      if (await refreshReykjavikAdmission(candidate, reviewedSeed, checkedAt, requiredPage)) candidate.generatedAt = checkedAt;
+    } catch (error) {
+      report(`Reykjavík swimming pools · ${reykjavikAdmissionUrl} · ${sourceDiagnostic(error.message)}`);
+    }
+  }
   // No coverage threshold: publish whatever refreshed. A failed venue
   // kept its prior section verbatim above, so a partial run still
   // improves the catalogue — blocking the whole publish would protect
@@ -1052,9 +1175,17 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   if (applyGladsaxeVisitorFacts(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (applyFunenVisitorFacts(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (applyMariagerfjordVisitorFacts(candidate, checkedAt)) candidate.generatedAt = checkedAt;
-  const photoSeed = candidate.market === "dk" && reviewedSeed
+  const photoSeed = (candidate.market === "dk" || candidate.market === "is") && reviewedSeed
     ? new Map(reviewedSeed.facilities.map(facility => [facility.id, facility])) : undefined;
   if (applyReviewedPhotos(candidate.facilities, undefined, (facility,section) => {
+    if (candidate.market === "is") {
+      const adapter = icelandPools.find(entry=>entry.id===facility.id);
+      if (adapter?.destination) {
+        const reviewed = photoSeed?.get(facility.id);
+        return matchesReviewedIcelandDestination(adapter,facility,section,reviewed,
+          reviewed?.sections.find(s=>s.id===section.id)) ? "append-only" : "skip";
+      }
+    }
     if (!isDanish42(candidate.market,facility,section)) return "normal";
     const reviewed = photoSeed?.get(facility.id);
     return exactReviewedDanish42Destination(reviewed,reviewed?.sections.find(s => s.id === section.id),facility,section)

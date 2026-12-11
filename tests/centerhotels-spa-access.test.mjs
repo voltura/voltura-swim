@@ -75,7 +75,10 @@ test("Center Hotels replaces only exact superseded family and group claims, pres
   assert.ok(!reviewedThing.visit.notes.includes(group));
   assert.match(reviewedThing.visit.notes.join(" "), /4.500 kr.*staðfest verð fyrir hópa/u);
   for (const s of [reviewedMid, reviewedThing]) assert.ok(s.visit.notes.includes("An independent retained note."));
-  for (const s of [mid, thing]) s.sources.visit.checkedAt = "2026-12-11T02:11:00.000Z";
+  for (const id of ["is-midgardur-spa", "is-thingholt-spa"]) {
+    const seedStamp = select(reviewedSeed, id).sections[0].sources.visit.checkedAt;
+    select(snapshot, id).sections[0].sources.visit.checkedAt = new Date(Date.parse(seedStamp) + 1).toISOString();
+  }
   const newer = await refresh(snapshot);
   for (const id of ["is-midgardur-spa", "is-thingholt-spa"]) {
     assert.deepEqual(select(newer, id).sections[0].visit, select(snapshot, id).sections[0].visit);

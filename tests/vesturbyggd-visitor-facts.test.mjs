@@ -55,7 +55,8 @@ test("Bylta publishes facility-entry hours only and Laugarneslaug remains season
 test("Bylta entry hours do not overwrite newer visit evidence or a different hours scope", async () => {
   const snapshot = baseline();
   const old = select(snapshot).sections[0];
-  old.sources.visit = { url: old.website, checkedAt: "2026-12-11T03:05:00Z" };
+  const review = select(reviewedSeed).sections[0].sources.visit;
+  old.sources.visit = { url: old.website, checkedAt: new Date(Date.parse(review.checkedAt) + 1).toISOString() };
   const reviewed = select(await refresh(snapshot)).sections[0];
   assert.equal(reviewed.hours[0].kind, "entry");
   assert.deepEqual(reviewed.visit, old.visit);

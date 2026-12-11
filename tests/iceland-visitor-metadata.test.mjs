@@ -6,7 +6,6 @@ import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs"
 import { applyReviewedPhotos } from "../scripts/reviewed-photos.mjs";
 
 const ids = ["is-nautholsvik", "is-sundlaug-stykkisholms", "is-sundlaug-vestmannaeyja"];
-const checked = new Date("2026-12-10T23:10:00Z");
 const get = (snapshot, id) => snapshot.facilities.find(venue => venue.id === id).sections[0];
 const deleteMetadata = section => {
   const { visit: _visit, amenities: _amenities, sources, ...rest } = section;
@@ -34,6 +33,7 @@ test("Iceland visitor metadata is scoped and leaves last-known programmes and ve
   const oldStyk = get(prior, ids[1]);
   oldStyk.amenities.sauna = { available: null, source: old };
   delete oldStyk.amenities.babysim;
+  const checked = new Date(Math.max(...ids.map(id => Date.parse(get(seed, id).sources.visit.checkedAt))));
 
   const next = await refreshNordicCatalogue(prior, {
     reviewedSeed: seed, now: checked, report: () => {}, fetchImpl: async () => new Response(null, { status: 404 }),
@@ -71,7 +71,7 @@ test("future-reviewed Nauthólsvík admission does not remove a price from curre
   beach.visit.notes = ["Public day access: adults 1,500 kr, children 0–9 free with a guardian (old rate)."];
   beach.sources.visit = { url: "https://reykjavik.is/ylstrondin", checkedAt: "2026-12-08T00:00:00Z" };
   const next = await refreshNordicCatalogue(prior, {
-    reviewedSeed: seed, now: new Date("2026-12-10T23:08:00Z"), report: () => {},
+    reviewedSeed: seed, now: new Date("2026-12-11T09:47:38.022Z"), report: () => {},
     fetchImpl: async () => new Response(null, { status: 404 }),
   });
   assert.deepEqual(get(next, ids[0]).visit, beach.visit);

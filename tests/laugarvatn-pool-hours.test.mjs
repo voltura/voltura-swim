@@ -82,7 +82,7 @@ test("Laugarvatn: follows reviewed PDF only inside the municipal pool's section"
   assert.deepEqual(hits, [laugarvatnPoolUrl, laugarvatnPdfUrl]);
 });
 
-test("Laugarvatn collection preserves last-good pool data on changed PDF and leaves Fontana alone", async () => {
+test("Laugarvatn and Fontana keep their own last-good hours when their sources fail", async () => {
   const catalogue = JSON.parse(await readFile(new URL("../public/pilots/is/catalog.v1.json", import.meta.url), "utf8"));
   catalogue.facilities = catalogue.facilities.filter(f => ["is-sundlaugin-laugarvatni", "is-laugarvatn-fontana"].includes(f.id));
   assert.equal(catalogue.facilities.length, 2);
@@ -95,12 +95,13 @@ test("Laugarvatn collection preserves last-good pool data on changed PDF and lea
     now: new Date("2026-12-11T10:00:00Z"), report: line => reports.push(line),
     fetchImpl: async url => {
       hits.push(url);
+      if (url === "https://fontana.is/hours-and-prices") return new Response(null, { status: 404 });
       return new Response(url === laugarvatnPoolUrl ? page : "replacement PDF", { headers: {
         "content-type": url === laugarvatnPoolUrl ? "text/html" : "application/pdf",
       } });
     },
   });
   assert.deepEqual(result.facilities, catalogue.facilities);
-  assert.deepEqual(hits, [laugarvatnPoolUrl, laugarvatnPdfUrl]);
-  assert.match(reports[0], /PDF changed/);
+  assert.deepEqual(hits, ["https://fontana.is/hours-and-prices", laugarvatnPoolUrl, laugarvatnPdfUrl]);
+  assert.ok(reports.some(line => /PDF changed/u.test(line)));
 });

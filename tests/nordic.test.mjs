@@ -929,11 +929,11 @@ const icelandPages = {
 };
 const icelandNow = new Date("2026-12-08T17:00:00Z");
 
-test("Icelandic wiring registry covers exactly the 63 validated venues", async () => {
+test("Icelandic wiring registry covers exactly the 90 validated venues", async () => {
   const snapshot = await pilot("is");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  assert.equal(icelandPools.length, 63);
-  assert.equal(new Set(icelandPools.map(entry => entry.id)).size, 63);
+  assert.equal(icelandPools.length, 90);
+  assert.equal(new Set(icelandPools.map(entry => entry.id)).size, icelandPools.length);
   for (const entry of icelandPools) {
     assert.ok(ids.has(entry.id), entry.id);
     assert.equal(typeof entry.url, "string");
@@ -941,20 +941,21 @@ test("Icelandic wiring registry covers exactly the 63 validated venues", async (
     assert.equal(typeof entry.parse, "function");
     assert.equal(typeof entry.slug, "string");
   }
-  // Gardabær fetches a holiday page; Grundarfjörður cross-checks its English edition.
+  // Garðabær fetches a holiday page, Grundarfjörður checks English, and Vök verifies water-out.
   assert.deepEqual(
     icelandPools.filter(entry => entry.extraUrl).map(entry => entry.slug).sort(),
-    ["alftaneslaug", "asgardslaug", "grundarfjordur"],
+    ["alftaneslaug", "asgardslaug", "bardslaug", "grettislaug", "grundarfjordur", "hvammsvik", "lindin", "reykjabod", "skogarbod", "thorlakshofn", "urridaholtslaug", "vok-baths"],
   );
 });
 
 test("Icelandic wiring excludes the unwired slugs", () => {
-  for (const slug of ["laugarvatn-gym", "sundlaugin-i-grimsey"]) {
+  for (const slug of ["laugarvatn-gym", "sundlaugin-i-grimsey", "solgardar"]) {
     assert.ok(!icelandPools.some(entry => entry.slug === slug), slug);
   }
   for (const id of ["is-sundlaugin-i-grimsey"]) {
     assert.ok(!icelandPools.some(entry => entry.id === id), id);
   }
+  assert.equal(icelandPools.find(entry => entry.slug === "bardslaug").id, "is-sundlaugin-solgordum");
 });
 
 test("Icelandic wiring covers both Borgarnes pools with the indoor entry only", () => {

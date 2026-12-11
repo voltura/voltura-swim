@@ -1,3 +1,5 @@
+import { isVisibleIcelandEvidence } from "./iceland-operating-notices.mjs";
+
 // Shared strict helpers for the Iceland pool-hours adapters (round 5
 // copy — verbatim from round 4 except this header; see round 4 for
 // provenance). Edition window for every adapter in this directory:
@@ -311,9 +313,9 @@ export function readTables($, elements) {
   for (const element of elements) {
     const $el = $(element);
     const found = element.tagName === "table" ? [element] : $el.find("table").toArray();
-    for (const table of found) {
-      const rows = $(table).find("tr").toArray().map(row =>
-        $(row).children("td, th").toArray().map(cell => normalized($(cell).text())));
+    for (const table of found.filter(node=>isVisibleIcelandEvidence($,node))) {
+      const rows = $(table).find("tr").toArray().filter(node=>isVisibleIcelandEvidence($,node)).map(row =>
+        $(row).children("td, th").toArray().filter(node=>isVisibleIcelandEvidence($,node)).map(cell => blockText($,cell)));
       if (rows.length) tables.push(rows);
     }
   }
@@ -342,7 +344,7 @@ function blockText($, element) {
     if (node.type === "text") {
       const text = normalized(node.data);
       if (text) parts.push(text);
-    } else if (node.type === "tag") {
+    } else if (node.type === "tag" && isVisibleIcelandEvidence($, node)) {
       for (const child of node.children ?? []) walk(child);
     }
   };
@@ -355,7 +357,7 @@ function blockText($, element) {
 export function pageLines($) {
   const lines = [];
   $("p, li, td, th, h1, h2, h3, h4, h5, h6").each((_, element) => {
-    const text = blockText($, element);
+    const text = isVisibleIcelandEvidence($,element) ? blockText($, element) : "";
     if (text) lines.push(text);
   });
   return lines;
