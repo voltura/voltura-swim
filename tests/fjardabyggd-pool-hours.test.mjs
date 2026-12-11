@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { publicHoursFor } from "../src/availability.ts";
 import { parseFjardabyggdPool, fjardabyggdVenuesForRefresh } from "../scripts/fjardabyggd-pool-hours.mjs";
 
 const source = { url: "https://fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar", checkedAt: "2026-12-08T10:00:00Z" };
@@ -32,7 +33,7 @@ ${section("Sundlaug Eskifjarðar", "Góð útilaug með heitum pottum.",
   table("Vetur 01.09.-31.05", ["07:00-20:00", "07:00-20:00", "07:00-20:00", "07:00-20:00", "07:00-18:00", "11:00-16:00", "11:00-16:00"], "Sumar 01.06.-31.08", ["07:00-21:00", "07:00-21:00", "07:00-21:00", "07:00-21:00", "07:00-21:00", "10:00-18:00", "10:00-18:00"]))}
 ${section("Sundlaug Fáskrúðsfjarðar", "Innilaug með heitum útipotti.",
   table("Vetur 01.09.-14.05", ["16:00-19:00", "16:00-20:00", "16:00-19:00", "16:00-19:00", "16:00-20:00", "Lokað", "Lokað"], "Sumar 15.05.-31.08", ["Lokað", "Lokað", "Lokað", "Lokað", "Lokað", "Lokað", "Lokað"]))}
-${section("Sundlaug Stöðvarfjarðar", "Lítil útilaug og heitur pottur.",
+${section("Sundlaug Stöðvarfjarðar", "Lítil útilaug og heitur pottur. Opin á sumrin.",
   table("Vetur 01.09.-14.05", ["Lokað", "Lokað", "Lokað", "Lokað", "Lokað", "Lokað", "Lokað"], "Sumar 15.05.-31.08", ["10:00-19:00", "10:00-19:00", "10:00-19:00", "10:00-19:00", "10:00-19:00", "13:00-17:00", "13:00-17:00"], false))}
 ${section("Sundlaug Breiðdals", "Lítil útilaug og heitur pottur.",
   table("Vetur 01.09.-14.05", ["Lokað", "Lokað", "Lokað", "Lokað", "Lokað", "Lokað", "Lokað"], "Sumar 01.06.-15.09", ["14:00-20:00", "14:00-20:00", "14:00-20:00", "14:00-20:00", "14:00-20:00", "13:00-17:00", "13:00-17:00"]))}
@@ -76,4 +77,34 @@ test("Fjarðabyggð: a changed winter time is read faithfully; missing rows and 
   assert.throws(() => parseFjardabyggdPool(wrongLabel, source, "stefanslaug-nordfjordur"), /Unexpected.*season label/);
   assert.throws(() => parseFjardabyggdPool(page, source, "sundlaug-akureyrar"), /Unknown/);
   assert.throws(() => parseFjardabyggdPool(page, { ...source, checkedAt: "2027-02-01T00:00:00Z" }, "eskifjordur"), /next edition/);
+});
+
+test("Only Stöðvarfjörður’s explicit winter closure settles the six holiday dates", () => {
+  for (const { slug } of fjardabyggdVenuesForRefresh()) {
+    const { hours, exceptions } = parseFjardabyggdPool(page, source, slug);
+    const section = { hours, exceptions, holidays: [] };
+    assert.deepEqual(exceptions.map(x => x.from), ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01"]);
+    for (const { from } of exceptions) {
+      assert.deepEqual(publicHoursFor(section, hours[0], from), slug === "stodvarfjordur" ? [] : null);
+    }
+  }
+  for (const revisedPage of [
+    page.replace("Opin á sumrin.", "Sérstök opnun um jól."),
+    page.replace("Opin á sumrin.", "Opin á sumrin. Opið 24. desember kl. 12–14."),
+    page.replace("Opin á sumrin.", "Opin á veturna."),
+    page.replace("</main>", '<aside role="alert"><h3>Sundlaug Stöðvarfjarðar</h3><p>Opið 24. desember 10–12.</p></aside></main>'),
+    page.replace("</main>", "<h3>Jólin á Stöðvarfirði</h3><div><p>Sundlaugin opnar kl. 10.</p></div></main>"),
+    ...["h4", "p"].map(tag => page.replace("</main>",
+      `<article><h3>Sundlaug Stöðvarfjarðar</h3><${tag}>24. desember</${tag}><p>Opið frá 10:00 til 12:00.</p></article></main>`)),
+    page.replace(/(<label>Sundlaug Stöðvarfjarðar<\/label>[\s\S]*?<td>Vetur 01\.09\.-14\.05<\/td>)<td>Lokað<\/td>/u, "$1<td>10:00-19:00</td>"),
+  ]) {
+    const revised = parseFjardabyggdPool(revisedPage, source, "stodvarfjordur");
+    assert.ok(revised.exceptions.every(x => x.unconfirmed));
+  }
+  const siblingNotice = page.replace("</main>", "<h3>Sundlaugin á Breiðdal</h3><p>Opið 24. desember 10–12.</p></main>");
+  const hidden = page.replace("</main>", '<aside hidden><h3>Sundlaug Stöðvarfjarðar</h3><p>Opið 24. desember 10–12.</p></aside></main>');
+  for (const updated of [siblingNotice, hidden]) {
+    const revised = parseFjardabyggdPool(updated, source, "stodvarfjordur");
+    assert.ok(revised.exceptions.every(x => Array.isArray(x.intervals) && x.intervals.length === 0));
+  }
 });
