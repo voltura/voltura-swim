@@ -839,6 +839,7 @@ dialog::backdrop { background:#0a1e2bb0; }
   .directory-picker-choices { max-height:min(37dvh, 24rem); }
 }
 .settings-fields details { border-top:1px solid var(--line); }
+.settings-links { display:flex; flex-wrap:wrap; column-gap:8px; }
 .settings-fields :is(.settings-action-label, .info-link) { display:inline-flex; align-items:center; gap:8px; }
 .settings-action-label { vertical-align:middle; }
 .settings-fields :is(.button, .settings-action-label, .info-link) > svg { flex:none; }
