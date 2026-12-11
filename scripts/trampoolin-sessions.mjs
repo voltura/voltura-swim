@@ -2,7 +2,7 @@ export const trampoolinScheduleUrl = "https://trampoolin.on-courze.app/api/oncou
 export const trampoolinFacilitiesUrl = "https://trampoolin.on-courze.app/api/oncourse-facilities-map?database=trampoolin";
 const facilityNumbers = "155,71,30,23,163,32,49,35,120,113,134,19,38,165,46,76";
 export const trampoolinSourceUrl = "https://trampoolin.on-courze.app/sv/schedule?facilities=" + facilityNumbers;
-const wanted = facilityNumbers.split(",").map(Number);
+const wanted = new Set(facilityNumbers.split(",").map(Number));
 const familyTitle = "Familjesim Öppen simning 1 timme";
 const familyGroups = {
   195: "Familjesim / hyr bassäng / badkalas Skåne",
@@ -15,6 +15,11 @@ export const trampoolinVenues = Object.freeze({
   49: Object.freeze({ name: "Friskis & Svettis Malmö", address: "Friisgatan 45", zip: "214 21", city: "Malmö",
     point: "(55.59392,13.0097468)", groups: Object.freeze([195,396]) }),
 });
+// The booking UI mixes course-specific eligibility with default category ages.
+// Bind each reviewed category default exactly; never promote it as an actual
+// age rule for this product. Course-specific bounds must remain null.
+const reviewedCategoryAges = {195:[{months:3},{years:1}],294:[{months:3},{years:99}],396:[null,null]};
+const disclosure = /^Öppen simtid för alla, liten som stor\. Är barnet under 1 år rekommenderar vi att man har gått på Babysim Boka plats för alla som ska vara med och simma\. Pris: \d+(?:[,.]\d{1,2})? kr per person\.$/u;
 const stockholm = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm", year:"numeric", month:"2-digit",
   day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23" });
 const plain = v => typeof v === "string" ? v.normalize("NFC").replace(/\s+/gu," ").trim() : "";
@@ -32,6 +37,12 @@ const uint = value => {
   if(typeof value === "string" && /^(?:0|[1-9]\d{0,6})$/u.test(value)) return Number(value);
   return Number.isSafeInteger(value) && value>=0 && value<=1_000_000 ? value : null;
 };
+function ageMatches(value,expected) {
+  if(expected===null) return value===null;
+  if(!object(value)) return false;
+  const [unit]=Object.keys(expected);
+  return Object.keys(value).length===1 && value[unit]===expected[unit];
+}
 function fail(reason) { throw new Error("Trampoolin public schedule: "+reason); }
 
 function facilityWitness(raw) {
@@ -43,7 +54,7 @@ function facilityWitness(raw) {
     byId.set(item.facility_no,item);
     byName.set(plain(item.facility_name),item.facility_no);
   }
-  if(wanted.some(n=>!byId.has(n))) fail("requested facility is missing from inventory");
+  if([...wanted].some(n=>!byId.has(n))) fail("requested facility is missing from inventory");
   for(const [id,venue] of Object.entries(trampoolinVenues)) {
     const item = byId.get(Number(id));
     if(item.facility_name!==venue.name||item.facility_address1!==venue.address||item.facility_address2!==null||
@@ -64,14 +75,14 @@ export function parseTrampoolinSessions(schedule, facilities, stamp) {
     !Array.isArray(schedule[3])||!object(schedule[4])||!Array.isArray(schedule[5])) fail("invalid or partial schedule envelope");
 
   const result = new Map(Object.keys(trampoolinVenues).map(value=>[Number(value),{sourceUrl:"https://trampoolin.on-courze.app/sv/schedule?facilities="+value,sessions:[]}]));
-  const represented = new Set(), timed = new Set(), courseIds = new Set(), emitted = new Set();
+  const represented = new Set(), timed = new Set(), familyInventory = new Set(), courseIds = new Set(), emitted = new Set();
   for(const row of schedule[0]) {
     if(!object(row)||!Number.isSafeInteger(row.course_no)||row.course_no<=0||
       typeof row.course!=="string"||!Number.isSafeInteger(row.group_no)||typeof row.group!=="string"||
       !Object.hasOwn(row,"facility")||!Object.hasOwn(row,"first_timeslot_start")||
       !Object.hasOwn(row,"first_timeslot_end")) fail("schedule row lacks required fields");
     const id = roster.get(plain(row.facility));
-    if(id!==undefined && wanted.includes(id)) {
+    if(id!==undefined && wanted.has(id)) {
       represented.add(id);
       if(clock(row.first_timeslot_start)&&clock(row.first_timeslot_end)) timed.add(id);
     }
@@ -85,10 +96,11 @@ export function parseTrampoolinSessions(schedule, facilities, stamp) {
     if(typeof row.group_current_cust_only!=="boolean"||typeof row.group_is_product!=="boolean"||
       typeof row.wait_only!=="boolean"||typeof row.timetable!=="boolean"||!Array.isArray(row.prerequisites)||
       !(Array.isArray(row.first_week_timeslots)||row.first_week_timeslots===null)||!Object.hasOwn(row,"course_age_min")||!Object.hasOwn(row,"course_age_max")) fail("reviewed family activity schema changed");
-    if(row.group_current_cust_only||row.group_is_product||row.wait_only||!row.timetable||row.prerequisites.length||
+    if(row.group_current_cust_only||row.group_is_product||!row.timetable||row.prerequisites.length||
       row.course_age_min!==null||row.course_age_max!==null||row.group_header_no!==null) continue;
-    if(!/(?:^|\s)Öppen simtid\b/iu.test(plain(row.web_info))||
-      !/boka plats/iu.test(plain(row.web_info))||/(?:veckor|medlem|privatlektion|hyr hela)/iu.test(plain(row.web_info))) continue;
+    const [ageMin,ageMax] = reviewedCategoryAges[row.group_no];
+    if(!ageMatches(row.age_min,ageMin)||!ageMatches(row.age_max,ageMax)) fail("reviewed category ages changed");
+    if(!disclosure.test(plain(row.web_info))) fail("reviewed public family disclosure changed");
 
     const first = clock(row.first_timeslot_start), last = clock(row.first_timeslot_end);
     if(!row.first_timeslot_start&&!row.first_timeslot_end&&!row.first_week_timeslots?.length) continue;
@@ -99,7 +111,9 @@ export function parseTrampoolinSessions(schedule, facilities, stamp) {
     const slot = row.first_week_timeslots[0];
     if(!object(slot)||clock(slot.start)?.time!==first.time||clock(slot.end)?.time!==last.time) fail("conflicting family time slot");
     if(!first.aligned||!last.aligned||first.date!==last.date||last.time-first.time!==3600000||
-      last.minute-first.minute!==60||first.time<=personalClock.time) continue;
+      last.minute-first.minute!==60) continue;
+    familyInventory.add(id);
+    if(row.wait_only||first.time<=personalClock.time) continue;
 
     const saleFrom = clock(row.web_start), saleTo = clock(row.web_end);
     if(!saleFrom||!saleTo) fail("missing family activity sales window");
@@ -123,6 +137,7 @@ export function parseTrampoolinSessions(schedule, facilities, stamp) {
   // dated inventory and broad representation of the requested roster.
   // A healthy snapshot can still have zero *bookable family* sessions.
   if(represented.size<8||[...result.keys()].some(id=>!timed.has(id))) fail("requested schedules missing from inventory");
+  if([...result.keys()].some(id=>!familyInventory.has(id))) fail("reviewed family activities missing from venue inventory");
   for(const {sessions} of result.values()) sessions.sort((a,b)=>a.date.localeCompare(b.date)||a.start-b.start||a.id-b.id);
   return result;
 }
