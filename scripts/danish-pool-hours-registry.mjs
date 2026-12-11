@@ -1,3 +1,5 @@
+import { greveHilleroedPools } from "./greve-hilleroed-pool-hours.mjs";
+import { easternMunicipalPools } from "./danish-eastern-municipal-hours.mjs";
 import { bornholmPools } from "./bornholm-pool-hours.mjs";
 import { holbaekGriffenPools } from "./holbaek-griffen-hours.mjs";
 // Wired registry — scripts/prepare-nordic-catalogue.mjs refreshes exactly
@@ -124,6 +126,8 @@ import { mariagerfjordPools } from "./mariagerfjord-pool-hours.mjs";
 
 export const danishPools = [
   ...holbaekGriffenPools,
+  ...greveHilleroedPools,
+  ...easternMunicipalPools,
   ...northJutlandPools,
   ...bornholmPools,
   ...mariagerfjordPools,
