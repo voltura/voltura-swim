@@ -132,9 +132,30 @@ const labelIndices = new Map([
   ["Babybassin", 9], ["Simbassäng", 10],
 ]);
 
+const temporaryClosure: Record<Language, string> = {
+  da: "{1} er midlertidigt lukket.", en: "{1} is temporarily closed.", de: "{1} ist vorübergehend geschlossen.",
+  es: "{1} permanece temporalmente sin servicio.", fr: "{1} est temporairement hors service.",
+  is: "{1} er lokað tímabundið.", it: "{1} è temporaneamente fuori servizio.",
+  ja: "{1}は一時休止中です。", nl: "{1} is tijdelijk gesloten.", nb: "{1} er midlertidig stengt.",
+  pl: "{1} jest tymczasowo niedostępny.", fi: "{1} on tilapäisesti suljettu.",
+  "pt-BR": "{1} está temporariamente fora de funcionamento.", "pt-PT": "{1} está temporariamente fora de serviço.",
+  sv: "{1} är tillfälligt stängt.", "zh-TW": "{1} 暫停開放。",
+};
+const seasonalClosure: Record<Language, string> = {
+  da: "Lukket for sæsonen.", en: "Closed for the season.", de: "Für diese Saison geschlossen.",
+  es: "Cerrado por fin de temporada.", fr: "Fermé pour la saison.", is: "Lokað utan sundvertíðar.",
+  it: "Chiuso per fine stagione.", ja: "今シーズンの営業は終了しました。", nl: "Gesloten voor dit seizoen.",
+  nb: "Stengt for sesongen.", pl: "Sezon zakończony.", fi: "Suljettu kauden päätyttyä.",
+  "pt-BR": "Fechado pelo fim da temporada.", "pt-PT": "Encerrado pelo fim da época.",
+  sv: "Stängt för säsongen.", "zh-TW": "本季已結束，暫停開放。",
+};
+
 export function danishListingCopy(text: string, locale: Language) {
   const entry = copy[locale];
   if (text === copy.da.closure) return entry.closure;
+  if (text === seasonalClosure.da) return seasonalClosure[locale];
+  const closed = /^(Hjortespringbadet|Onsen-badet) er midlertidigt lukket\.$/u.exec(text)?.[1];
+  if (closed) return temporaryClosure[locale].replace("{1}", closed === "Onsen-badet" && locale !== "da" ? "Onsen" : closed);
   const labelIndex = labelIndices.get(text);
   if (labelIndex !== undefined) return entry.labels[labelIndex];
   const length = /^(25|50)(?:-meterbassin| m bassin)$/u.exec(text)?.[1];

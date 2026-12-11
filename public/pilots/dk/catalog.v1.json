@@ -10947,8 +10947,13 @@
           ],
           "hours": [
             {
-              "label": "Offentlig svømning",
               "kind": "swim",
+              "label": "Offentlig svømning",
+              "source": {
+                "url": "https://bmi-egelund.dk/svomning/abningstider/",
+                "checkedAt": "2026-12-11T17:34:06.590Z"
+              },
+              "notes": [],
               "week": [
                 [],
                 [],
@@ -10966,19 +10971,19 @@
                     "end": 720
                   }
                 ],
-                null
+                []
               ],
               "validFrom": "2026-12-11",
-              "validTo": "2027-02-28",
-              "notes": [],
-              "source": {
-                "url": "https://bmi-egelund.dk/svomning/abningstider/",
-                "checkedAt": "2026-12-11T12:00:00.000Z"
-              }
+              "validTo": "2027-02-28"
             },
             {
               "kind": "entry",
               "label": "Sidste indgang ikke bekræftet",
+              "source": {
+                "url": "https://bmi-egelund.dk/svomning/abningstider/",
+                "checkedAt": "2026-12-11T17:34:06.590Z"
+              },
+              "notes": [],
               "week": [
                 null,
                 null,
@@ -10989,12 +10994,7 @@
                 null
               ],
               "validFrom": "2026-12-11",
-              "validTo": "2027-02-28",
-              "source": {
-                "url": "https://bmi-egelund.dk/svomning/abningstider/",
-                "checkedAt": "2026-12-11T12:00:00.000Z"
-              },
-              "notes": []
+              "validTo": "2027-02-28"
             }
           ],
           "holidays": [],
@@ -11067,7 +11067,7 @@
           "sources": {
             "hours": {
               "url": "https://bmi-egelund.dk/svomning/abningstider/",
-              "checkedAt": "2026-12-11T12:00:00.000Z"
+              "checkedAt": "2026-12-11T17:34:06.590Z"
             },
             "facts": {
               "url": "https://bmi-egelund.dk/svomning/abningstider/",
@@ -15244,6 +15244,10 @@
             "facts": {
               "url": "https://albertslund.dk/kultur-og-fritid/fritids-og-kulturoplevelser/kultur-og-fritidsinstitutioner",
               "checkedAt": "2026-12-07T23:46:36.941Z"
+            },
+            "status": {
+              "url": "https://xn--badesen-u1a.albertslund.dk/priser-og-aabningstider-2026",
+              "checkedAt": "2026-12-11T17:37:11.445Z"
             }
           },
           "visit": {
@@ -15265,7 +15269,13 @@
               "caption": "Vattenrutschbana",
               "cover": true
             }
-          ]
+          ],
+          "closure": {
+            "from": "2026-09-14",
+            "to": "2026-12-31",
+            "url": "https://xn--badesen-u1a.albertslund.dk/priser-og-aabningstider-2026",
+            "text": "Lukket for sæsonen."
+          }
         }
       ]
     },
@@ -16064,6 +16074,10 @@
             "directory": {
               "url": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "status": {
+              "url": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/give-friluftsbad/",
+              "checkedAt": "2026-12-11T17:37:11.445Z"
             }
           },
           "visit": {
@@ -16084,7 +16098,13 @@
               "caption": "Utomhuspool",
               "cover": true
             }
-          ]
+          ],
+          "closure": {
+            "from": "2026-08-31",
+            "to": "2026-12-31",
+            "url": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/give-friluftsbad/",
+            "text": "Lukket for sæsonen."
+          }
         }
       ]
     },
@@ -20993,42 +21013,46 @@
           "website": "https://hinnerupbadet.dk/",
           "hours": [
             {
-              "label": "Offentlig svømning",
+              "validFrom": "2026-12-11",
+              "validTo": "2027-02-28",
+              "source": {
+                "url": "https://hinnerupbadet.dk/abningstider/",
+                "checkedAt": "2026-12-11T17:34:06.590Z"
+              },
+              "notes": [],
               "kind": "swim",
+              "label": "Offentlig svømning",
               "week": [
                 [],
                 [
                   {
                     "start": 360,
                     "end": 480,
-                    "note": "06-08 Morgensvømning"
+                    "note": "Morgensvømning"
                   },
                   {
                     "start": 1140,
-                    "end": 1275,
-                    "note": "06-08 Morgensvømning"
+                    "end": 1275
                   }
                 ],
                 [
                   {
                     "start": 360,
                     "end": 480,
-                    "note": "06-08 Morgensvømning, 10-11 Banesvømning"
+                    "note": "Morgensvømning"
                   },
                   {
                     "start": 600,
                     "end": 660,
-                    "note": "06-08 Morgensvømning, 10-11 Banesvømning"
+                    "note": "Banesvømning"
                   },
                   {
                     "start": 660,
-                    "end": 720,
-                    "note": "06-08 Morgensvømning, 10-11 Banesvømning"
+                    "end": 720
                   },
                   {
                     "start": 840,
-                    "end": 990,
-                    "note": "06-08 Morgensvømning, 10-11 Banesvømning"
+                    "end": 990
                   }
                 ],
                 [
@@ -21041,29 +21065,27 @@
                   {
                     "start": 360,
                     "end": 480,
-                    "note": "06-08 Morgensvømning, 13-14 Banesvømning"
+                    "note": "Morgensvømning"
                   },
                   {
                     "start": 780,
                     "end": 840,
-                    "note": "06-08 Morgensvømning, 13-14 Banesvømning"
+                    "note": "Banesvømning"
                   },
                   {
                     "start": 840,
-                    "end": 990,
-                    "note": "06-08 Morgensvømning, 13-14 Banesvømning"
+                    "end": 990
                   }
                 ],
                 [
                   {
                     "start": 420,
                     "end": 540,
-                    "note": "07-09 Banesvømning"
+                    "note": "Banesvømning"
                   },
                   {
                     "start": 780,
-                    "end": 975,
-                    "note": "07-09 Banesvømning"
+                    "end": 975
                   }
                 ],
                 [
@@ -21076,16 +21098,16 @@
                     "end": 975
                   }
                 ]
-              ],
-              "validFrom": "2026-12-11",
-              "validTo": "2027-02-28",
-              "notes": [],
-              "source": {
-                "url": "https://hinnerupbadet.dk/abningstider/",
-                "checkedAt": "2026-12-11T12:00:00.000Z"
-              }
+              ]
             },
             {
+              "validFrom": "2026-12-11",
+              "validTo": "2027-02-28",
+              "source": {
+                "url": "https://hinnerupbadet.dk/abningstider/",
+                "checkedAt": "2026-12-11T17:34:06.590Z"
+              },
+              "notes": [],
               "kind": "entry",
               "label": "Sidste indgang ikke bekræftet",
               "week": [
@@ -21096,14 +21118,7 @@
                 null,
                 null,
                 null
-              ],
-              "validFrom": "2026-12-11",
-              "validTo": "2027-02-28",
-              "source": {
-                "url": "https://hinnerupbadet.dk/abningstider/",
-                "checkedAt": "2026-12-11T12:00:00.000Z"
-              },
-              "notes": []
+              ]
             }
           ],
           "holidays": [],
@@ -21111,8 +21126,8 @@
             {
               "from": "2026-12-19",
               "to": "2026-12-19",
-              "label": "Offentlig svømning",
               "kind": "swim",
+              "label": "Offentlig svømning",
               "intervals": [
                 {
                   "start": 600,
@@ -21123,8 +21138,8 @@
             {
               "from": "2026-12-20",
               "to": "2026-12-20",
-              "label": "Offentlig svømning",
               "kind": "swim",
+              "label": "Offentlig svømning",
               "intervals": [
                 {
                   "start": 600,
@@ -21135,8 +21150,8 @@
             {
               "from": "2026-12-21",
               "to": "2026-12-21",
-              "label": "Offentlig svømning",
               "kind": "swim",
+              "label": "Offentlig svømning",
               "intervals": [
                 {
                   "start": 600,
@@ -21147,16 +21162,210 @@
             {
               "from": "2026-12-22",
               "to": "2026-12-22",
-              "label": "Offentlig svømning",
               "kind": "swim",
+              "label": "Offentlig svømning",
               "intervals": [
                 {
                   "start": 360,
-                  "end": 480
+                  "end": 480,
+                  "note": "Morgensvømning"
                 },
                 {
                   "start": 900,
                   "end": 1185
+                }
+              ]
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "kind": "swim",
+              "label": "Offentlig svømning",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 885
+                }
+              ]
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "kind": "swim",
+              "label": "Offentlig svømning",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 885
+                }
+              ]
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "kind": "swim",
+              "label": "Offentlig svømning",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 480,
+                  "note": "Morgensvømning"
+                },
+                {
+                  "start": 900,
+                  "end": 1185
+                }
+              ]
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "kind": "swim",
+              "label": "Offentlig svømning",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 480,
+                  "note": "Morgensvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 885
+                }
+              ]
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-02",
+              "kind": "swim",
+              "label": "Offentlig svømning",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 885
+                }
+              ]
+            },
+            {
+              "from": "2027-01-03",
+              "to": "2027-01-03",
+              "kind": "swim",
+              "label": "Offentlig svømning",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 885
+                }
+              ]
+            },
+            {
+              "from": "2027-01-04",
+              "to": "2027-01-04",
+              "kind": "swim",
+              "label": "Offentlig svømning",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 885
+                }
+              ]
+            },
+            {
+              "from": "2027-02-15",
+              "to": "2027-02-15",
+              "kind": "swim",
+              "label": "Offentlig svømning",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 885
+                }
+              ]
+            },
+            {
+              "from": "2027-02-16",
+              "to": "2027-02-16",
+              "kind": "swim",
+              "label": "Offentlig svømning",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 480,
+                  "note": "Morgensvømning"
+                },
+                {
+                  "start": 900,
+                  "end": 1185
+                }
+              ]
+            },
+            {
+              "from": "2027-02-17",
+              "to": "2027-02-17",
+              "kind": "swim",
+              "label": "Offentlig svømning",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 480,
+                  "note": "Morgensvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 885
+                }
+              ]
+            },
+            {
+              "from": "2027-02-18",
+              "to": "2027-02-18",
+              "kind": "swim",
+              "label": "Offentlig svømning",
+              "intervals": [
+                {
+                  "start": 900,
+                  "end": 1185
+                }
+              ]
+            },
+            {
+              "from": "2027-02-19",
+              "to": "2027-02-19",
+              "kind": "swim",
+              "label": "Offentlig svømning",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 480,
+                  "note": "Morgensvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 885
+                }
+              ]
+            },
+            {
+              "from": "2027-02-20",
+              "to": "2027-02-20",
+              "kind": "swim",
+              "label": "Offentlig svømning",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 885
+                }
+              ]
+            },
+            {
+              "from": "2027-02-21",
+              "to": "2027-02-21",
+              "kind": "swim",
+              "label": "Offentlig svømning",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 885
                 }
               ]
             },
@@ -21185,62 +21394,6 @@
               "intervals": []
             },
             {
-              "from": "2026-12-27",
-              "to": "2026-12-27",
-              "label": "Offentlig svømning",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 600,
-                  "end": 885
-                }
-              ]
-            },
-            {
-              "from": "2026-12-28",
-              "to": "2026-12-28",
-              "label": "Offentlig svømning",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 600,
-                  "end": 885
-                }
-              ]
-            },
-            {
-              "from": "2026-12-29",
-              "to": "2026-12-29",
-              "label": "Offentlig svømning",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 360,
-                  "end": 480
-                },
-                {
-                  "start": 900,
-                  "end": 1185
-                }
-              ]
-            },
-            {
-              "from": "2026-12-30",
-              "to": "2026-12-30",
-              "label": "Offentlig svømning",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 360,
-                  "end": 480
-                },
-                {
-                  "start": 600,
-                  "end": 885
-                }
-              ]
-            },
-            {
               "from": "2026-12-31",
               "to": "2026-12-31",
               "kind": "swim",
@@ -21251,138 +21404,6 @@
               "to": "2027-01-01",
               "kind": "swim",
               "intervals": []
-            },
-            {
-              "from": "2027-01-02",
-              "to": "2027-01-02",
-              "label": "Offentlig svømning",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 600,
-                  "end": 885
-                }
-              ]
-            },
-            {
-              "from": "2027-01-03",
-              "to": "2027-01-03",
-              "label": "Offentlig svømning",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 600,
-                  "end": 885
-                }
-              ]
-            },
-            {
-              "from": "2027-01-04",
-              "to": "2027-01-04",
-              "label": "Offentlig svømning",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 600,
-                  "end": 885
-                }
-              ]
-            },
-            {
-              "from": "2027-02-15",
-              "to": "2027-02-15",
-              "label": "Offentlig svømning",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 600,
-                  "end": 885
-                }
-              ]
-            },
-            {
-              "from": "2027-02-16",
-              "to": "2027-02-16",
-              "label": "Offentlig svømning",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 360,
-                  "end": 480
-                },
-                {
-                  "start": 900,
-                  "end": 1185
-                }
-              ]
-            },
-            {
-              "from": "2027-02-17",
-              "to": "2027-02-17",
-              "label": "Offentlig svømning",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 360,
-                  "end": 480
-                },
-                {
-                  "start": 600,
-                  "end": 885
-                }
-              ]
-            },
-            {
-              "from": "2027-02-18",
-              "to": "2027-02-18",
-              "label": "Offentlig svømning",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 900,
-                  "end": 1185
-                }
-              ]
-            },
-            {
-              "from": "2027-02-19",
-              "to": "2027-02-19",
-              "label": "Offentlig svømning",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 360,
-                  "end": 480
-                },
-                {
-                  "start": 600,
-                  "end": 885
-                }
-              ]
-            },
-            {
-              "from": "2027-02-20",
-              "to": "2027-02-20",
-              "label": "Offentlig svømning",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 600,
-                  "end": 885
-                }
-              ]
-            },
-            {
-              "from": "2027-02-21",
-              "to": "2027-02-21",
-              "label": "Offentlig svømning",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 600,
-                  "end": 885
-                }
-              ]
             }
           ],
           "notices": [],
@@ -21468,7 +21489,7 @@
           "sources": {
             "hours": {
               "url": "https://hinnerupbadet.dk/abningstider/",
-              "checkedAt": "2026-12-11T12:00:00.000Z"
+              "checkedAt": "2026-12-11T17:34:06.590Z"
             },
             "facts": {
               "url": "https://hinnerupbadet.dk/abningstider/",
@@ -26868,6 +26889,10 @@
             "directory": {
               "url": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "status": {
+              "url": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/jelling-friluftsbad/",
+              "checkedAt": "2026-12-11T17:37:11.445Z"
             }
           },
           "visit": {
@@ -26888,7 +26913,13 @@
               "caption": "Utomhuspool",
               "cover": true
             }
-          ]
+          ],
+          "closure": {
+            "from": "2026-08-31",
+            "to": "2026-12-31",
+            "url": "https://www.vejle.dk/da/fritid-og-faellesskaber/svoemmehaller-og-friluftsbade/jelling-friluftsbad/",
+            "text": "Lukket for sæsonen."
+          }
         }
       ]
     },
@@ -44672,8 +44703,8 @@
           ],
           "hours": [
             {
-              "label": "Det store og det lille bassin",
               "kind": "swim",
+              "label": "Det store og det lille bassin",
               "week": [
                 [
                   {
@@ -44683,7 +44714,6 @@
                   {
                     "start": 570,
                     "end": 600,
-                    "note": "Pensionistsvømning",
                     "restricted": true
                   },
                   {
@@ -44713,7 +44743,6 @@
                   {
                     "start": 570,
                     "end": 600,
-                    "note": "Pensionistsvømning",
                     "restricted": true
                   },
                   {
@@ -44743,7 +44772,6 @@
                   {
                     "start": 570,
                     "end": 600,
-                    "note": "Pensionistsvømning",
                     "restricted": true
                   },
                   {
@@ -44764,18 +44792,17 @@
                   }
                 ]
               ],
-              "validFrom": "2026-12-07",
-              "validTo": "2026-12-20",
               "source": {
                 "url": "https://nordvestbadet.silkeborg.dk/aabningstider",
-                "checkedAt": "2026-12-07T18:50:06.463Z"
+                "checkedAt": "2026-12-11T17:34:06.590Z"
               },
               "notes": [],
+              "validTo": "2027-02-28",
               "poolLength": 25
             },
             {
-              "label": "Varmtvandsbassinet",
               "kind": "swim",
+              "label": "Varmtvandsbassinet",
               "week": [
                 [
                   {
@@ -44785,7 +44812,6 @@
                   {
                     "start": 540,
                     "end": 600,
-                    "note": "Babybadning, gravide og genoptræning",
                     "restricted": true
                   }
                 ],
@@ -44797,13 +44823,11 @@
                   {
                     "start": 540,
                     "end": 600,
-                    "note": "Babybadning, gravide og genoptræning",
                     "restricted": true
                   },
                   {
                     "start": 600,
                     "end": 660,
-                    "note": "Pensionistsvømning",
                     "restricted": true
                   }
                 ],
@@ -44815,7 +44839,6 @@
                   {
                     "start": 480,
                     "end": 540,
-                    "note": "Motion for gravide",
                     "restricted": true
                   },
                   {
@@ -44831,7 +44854,6 @@
                   {
                     "start": 480,
                     "end": 540,
-                    "note": "Babybadning, gravide og genoptræning",
                     "restricted": true
                   },
                   {
@@ -44858,14 +44880,12 @@
                   }
                 ]
               ],
-              "validFrom": "2026-12-07",
-              "validTo": "2026-12-20",
               "source": {
                 "url": "https://nordvestbadet.silkeborg.dk/aabningstider",
-                "checkedAt": "2026-12-07T18:50:06.463Z"
+                "checkedAt": "2026-12-11T17:34:06.590Z"
               },
               "notes": [],
-              "poolKind": "teaching"
+              "validTo": "2027-02-28"
             }
           ],
           "holidays": [],
@@ -44906,7 +44926,7 @@
           "sources": {
             "hours": {
               "url": "https://nordvestbadet.silkeborg.dk/aabningstider",
-              "checkedAt": "2026-12-07T18:50:06.463Z"
+              "checkedAt": "2026-12-11T17:34:06.590Z"
             },
             "facts": {
               "url": "https://nordvestbadet.silkeborg.dk/",
@@ -45321,8 +45341,13 @@
           ],
           "hours": [
             {
-              "label": "Morgensvømning",
               "kind": "swim",
+              "label": "Morgensvømning",
+              "source": {
+                "url": "https://www.svendborgsvoemmeland.dk/da/svoemmehal/aabningstider/",
+                "checkedAt": "2026-12-11T17:34:06.590Z"
+              },
+              "notes": [],
               "week": [
                 [
                   {
@@ -45357,17 +45382,53 @@
                 [],
                 []
               ],
-              "validFrom": "2026-12-07",
-              "validTo": "2026-12-13",
-              "notes": [],
-              "source": {
-                "url": "https://www.svendborgsvoemmeland.dk/da/svoemmehal/aabningstider/",
-                "checkedAt": "2026-12-07T16:07:08.110Z"
-              }
+              "validFrom": "2026-12-11",
+              "validTo": "2027-12-22"
             }
           ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-19",
+              "to": "2027-01-03",
+              "intervals": []
+            },
+            {
+              "from": "2027-02-13",
+              "to": "2027-02-21",
+              "intervals": []
+            },
+            {
+              "from": "2027-03-20",
+              "to": "2027-03-29",
+              "intervals": []
+            },
+            {
+              "from": "2027-05-06",
+              "to": "2027-05-09",
+              "intervals": []
+            },
+            {
+              "from": "2027-05-15",
+              "to": "2027-05-17",
+              "intervals": []
+            },
+            {
+              "from": "2027-06-05",
+              "to": "2027-06-05",
+              "intervals": []
+            },
+            {
+              "from": "2027-06-26",
+              "to": "2027-08-08",
+              "intervals": []
+            },
+            {
+              "from": "2027-10-16",
+              "to": "2027-10-24",
+              "intervals": []
+            }
+          ],
           "notices": [],
           "pools": [],
           "amenities": {
@@ -45389,7 +45450,7 @@
           "sources": {
             "hours": {
               "url": "https://www.svendborgsvoemmeland.dk/da/svoemmehal/aabningstider/",
-              "checkedAt": "2026-12-07T16:07:08.110Z"
+              "checkedAt": "2026-12-11T17:34:06.590Z"
             },
             "facts": {
               "url": "https://www.svendborgsvoemmeland.dk/da/svoemmehal/aabningstider/",
@@ -49810,8 +49871,13 @@
           "website": "https://vandogidraetsby.vallensbaek.dk/svoemmehallen/aabningstider-og-priser",
           "hours": [
             {
-              "kind": "swim",
               "label": "Svømning",
+              "kind": "swim",
+              "notes": [],
+              "source": {
+                "url": "https://vandogidraetsby.vallensbaek.dk/svoemmehallen/aabningstider-og-priser",
+                "checkedAt": "2026-12-11T17:34:06.590Z"
+              },
               "week": [
                 [
                   {
@@ -49856,15 +49922,16 @@
                   }
                 ]
               ],
+              "validTo": "2027-02-28"
+            },
+            {
+              "label": "Entré",
+              "kind": "entry",
               "notes": [],
               "source": {
                 "url": "https://vandogidraetsby.vallensbaek.dk/svoemmehallen/aabningstider-og-priser",
-                "checkedAt": "2026-12-08T05:23:01.414Z"
-              }
-            },
-            {
-              "kind": "entry",
-              "label": "Entré",
+                "checkedAt": "2026-12-11T17:34:06.590Z"
+              },
               "week": [
                 [
                   {
@@ -49909,11 +49976,7 @@
                   }
                 ]
               ],
-              "notes": [],
-              "source": {
-                "url": "https://vandogidraetsby.vallensbaek.dk/svoemmehallen/aabningstider-og-priser",
-                "checkedAt": "2026-12-08T05:23:01.414Z"
-              }
+              "validTo": "2027-02-28"
             }
           ],
           "holidays": [],
@@ -49921,32 +49984,32 @@
             {
               "from": "2026-12-24",
               "to": "2026-12-24",
-              "kind": "swim",
               "intervals": []
             },
             {
               "from": "2026-12-25",
               "to": "2026-12-25",
-              "kind": "swim",
               "intervals": []
             },
             {
               "from": "2026-12-26",
               "to": "2026-12-26",
-              "kind": "swim",
               "intervals": []
             },
             {
               "from": "2026-12-31",
               "to": "2026-12-31",
-              "kind": "swim",
               "intervals": []
             },
             {
               "from": "2027-01-01",
               "to": "2027-01-01",
-              "kind": "swim",
               "intervals": []
+            },
+            {
+              "from": "2027-02-15",
+              "to": "2027-02-19",
+              "unconfirmed": true
             },
             {
               "from": "2026-12-21",
@@ -49982,8 +50045,8 @@
               ]
             },
             {
-              "from": "2027-02-15",
-              "to": "2027-02-19",
+              "from": "2027-01-04",
+              "to": "2027-01-04",
               "kind": "swim",
               "intervals": [
                 {
@@ -49993,34 +50056,15 @@
               ]
             },
             {
-              "from": "2026-12-24",
-              "to": "2026-12-24",
-              "kind": "entry",
-              "intervals": []
-            },
-            {
-              "from": "2026-12-25",
-              "to": "2026-12-25",
-              "kind": "entry",
-              "intervals": []
-            },
-            {
-              "from": "2026-12-26",
-              "to": "2026-12-26",
-              "kind": "entry",
-              "intervals": []
-            },
-            {
-              "from": "2026-12-31",
-              "to": "2026-12-31",
-              "kind": "entry",
-              "intervals": []
-            },
-            {
-              "from": "2027-01-01",
-              "to": "2027-01-01",
-              "kind": "entry",
-              "intervals": []
+              "from": "2027-02-22",
+              "to": "2027-02-26",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 930
+                }
+              ]
             },
             {
               "from": "2026-12-21",
@@ -50056,8 +50100,19 @@
               ]
             },
             {
-              "from": "2027-02-15",
-              "to": "2027-02-19",
+              "from": "2027-01-04",
+              "to": "2027-01-04",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 900
+                }
+              ]
+            },
+            {
+              "from": "2027-02-22",
+              "to": "2027-02-26",
               "kind": "entry",
               "intervals": [
                 {
@@ -50160,7 +50215,7 @@
           "sources": {
             "hours": {
               "url": "https://vandogidraetsby.vallensbaek.dk/svoemmehallen/aabningstider-og-priser",
-              "checkedAt": "2026-12-08T05:23:01.414Z"
+              "checkedAt": "2026-12-11T17:34:06.590Z"
             },
             "facts": {
               "url": "https://vandogidraetsby.vallensbaek.dk/svoemmehallen/faciliteter-og-baderegler",

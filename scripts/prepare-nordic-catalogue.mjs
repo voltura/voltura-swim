@@ -480,7 +480,7 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
 export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, now = new Date(), report = console.warn,
   reviewedSeed, fetchImpl = globalThis.fetch,
   norwegianBrowser = norwegianBrowserSource, canStartSource = () => true,
-  resumeAt, onBudgetReached = () => {} } = {}) {
+  resumeAt, onBudgetReached = () => {}, onDanishTimetableSource = () => {} } = {}) {
   validateMarketCatalogue(snapshot.market, snapshot);
   const candidate = structuredClone(snapshot);
   const checkedAt = now.toISOString();
@@ -949,6 +949,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       report(`Nordic ${snapshot.market}: source refresh budget reached; preserving unprocessed venues`);
       break;
     }
+    if (snapshot.market === "dk") onDanishTimetableSource(facility.id, url);
     if (reykjavik && facility.id === laugardalslaugId) {
       try {
         const notice = await fetchLaugardalslaugAmenityNotice(checkedAt, fetchImpl);

@@ -1,13 +1,21 @@
-// Audit published scope and freshness without changing the collector.
+// Audit published scope and freshness, optionally running the real Danish
+// collector in memory to check which sections it can verify.
 import { readFile } from "node:fs/promises";
 import { availability, fresh, hoursInPeriod, publicHoursFor } from "../src/availability.ts";
 import { amenityKeys } from "../src/model.ts";
 import { markets } from "../src/markets.ts";
 import { validateMarketCatalogue } from "./market-catalogue.mjs";
 
-const codes = ["ax","dk","fi","is","no"];
+const nordicMarkets = ["ax", "dk", "fi", "is", "no"];
+const argumentsList = process.argv.slice(2);
+const marketArgument = argumentsList.find(arg => arg.startsWith("--market="));
+const codes = marketArgument ? [marketArgument.slice("--market=".length)] : nordicMarkets;
 const live = process.argv.includes("--live");
-if (process.argv.slice(2).some(arg => arg !== "--live")) throw new Error("Usage: node scripts/audit-nordic-hours.mjs [--live]");
+const checkDanishSources = argumentsList.includes("--check-danish-sources");
+if (argumentsList.some(arg => arg !== "--live" && arg !== "--check-danish-sources" && arg !== marketArgument) ||
+    codes.some(market => !nordicMarkets.includes(market)) || checkDanishSources && codes.join() !== "dk") {
+  throw new Error("Usage: node scripts/audit-nordic-hours.mjs [--live] [--market=dk [--check-danish-sources]]");
+}
 const now = new Date();
 const readJson = async url => {
   const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
@@ -28,6 +36,29 @@ for (const market of codes) {
       catalogue = JSON.parse(await readFile(new URL(`../public/pilots/${market}/catalog.v1.json`,import.meta.url),"utf8"));
     }
     validateMarketCatalogue(market,catalogue,true);
+    if (checkDanishSources) {
+      const { refreshNordicCatalogue } = await import("./prepare-nordic-catalogue.mjs");
+      const checkedAt = now.toISOString();
+      const sources = new Map(), diagnostics = [];
+      const refreshed = await refreshNordicCatalogue(catalogue, {
+        now, report: line => diagnostics.push(line),
+        onDanishTimetableSource: (id, url) => sources.set(id, url),
+      });
+      const counts = { refreshed: 0, sourceWithoutFreshSectionEvidence: 0, noRefreshSource: 0 };
+      const sections = refreshed.facilities.flatMap(facility => facility.sections.map(section => {
+        const attemptedSource = sources.get(facility.id);
+        const result = section.sources.hours.checkedAt === checkedAt ||
+          section.sources.status?.checkedAt === checkedAt ? "refreshed"
+          : attemptedSource ? "sourceWithoutFreshSectionEvidence" : "noRefreshSource";
+        counts[result]++;
+        return { facility: facility.name, id: section.id, result, attemptedSource,
+          lastHoursSource: section.sources.hours, website: section.website,
+          bookingOnly: Boolean(section.reservationOnly), environment: section.environment,
+          ...(section.closure && { closure: section.closure }) };
+      }));
+      console.log(JSON.stringify({ market, release, checkedAt, ...counts, sections, diagnostics }, null, 2));
+      continue;
+    }
     const zone = markets[market].zone;
     const date = new Intl.DateTimeFormat("en-CA",{timeZone:zone}).format(now);
     const parts = new Intl.DateTimeFormat("en-GB",{timeZone:zone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(now);

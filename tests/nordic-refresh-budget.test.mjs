@@ -20,12 +20,14 @@ test("source budget expiry still returns a publishable partial Nordic refresh", 
   snapshot.facilities = [kai, copenhagen];
   const calls = [];
   const reports = [];
+  const attempts = [];
   let started = 0;
   const now = new Date("2026-12-10T12:00:00Z");
   const candidate = await refreshNordicCatalogue(snapshot, {
     now,
     canStartSource: () => started++ < 1,
     report: message => reports.push(message),
+    onDanishTimetableSource: (id, url) => attempts.push([id, url]),
     download: async url => {
       calls.push(url);
       return url === kaiHoursUrl
@@ -35,6 +37,7 @@ test("source budget expiry still returns a publishable partial Nordic refresh", 
     },
   });
   assert.equal(calls.length, 2);
+  assert.deepEqual(attempts, [[kaiPoolId, kaiHoursUrl]]);
   assert.equal(candidate.generatedAt, now.toISOString());
   assert.equal(candidate.facilities[0].sections[0].sources.hours.checkedAt, now.toISOString());
   assert.deepEqual(candidate.facilities[1], copenhagen);
