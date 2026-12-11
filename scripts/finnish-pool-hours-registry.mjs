@@ -60,7 +60,7 @@
 //   excludes it; do not merge its hours into the pool section.
 //
 // Shared-facility collisions: none. The three Kouvola halls share one
-// exceptions URL and the two Äänekoski halls share one news URL, but each
+// exceptions URL and the two Äänekoski halls share one cashier URL, but each
 // is a distinct catalogue facility with its own hall page, so each is
 // wired separately with its own entry and extraUrl.
 import { finnishCityPoolUrl, ouluPoolUrl } from "./finnish-icelandic-pool-hours.mjs";
@@ -99,8 +99,6 @@ import {
   teuvaPoolUrl, parseTeuvaPool,
   raahePoolUrl, parseRaahePool,
   kunnonpaikkaPoolUrl, parseKunnonpaikkaPool,
-  vesiVelhoR3PoolUrl, aanekoskiNewsUrl, parseVesiVelhoR3Pool,
-  suolahtiR3PoolUrl, parseSuolahtiR3Pool,
 } from "./finnish-pool-hours-r3.mjs";
 import {
   saniFaniPoolUrl, parseSaniFaniPool,
@@ -115,8 +113,6 @@ const single = (id, url, parse) => ({ id, url, parse });
 const extra = (id, url, extraUrl, parse) => ({ id, url, extraUrl, parse });
 const kouvola = id => extra(id, kouvolaPoolUrl(id), kouvolaExceptionsUrl,
   (hallHtml, source, venueId, exceptionsHtml) => parseKouvolaPool(hallHtml, exceptionsHtml, source, venueId));
-const aanekoski = (id, urlFn, parse) => extra(id, urlFn(id), aanekoskiNewsUrl,
-  (html, source, venueId, newsHtml) => parse(html, newsHtml, source, venueId));
 
 import { itakeskusHoursUrl, itakeskusPoolId, parseItakeskusPool } from "./helsinki-itakeskus-pool-hours.mjs";
 
@@ -144,6 +140,7 @@ import { urheiluhallitPools } from "./urheiluhallit-pool-hours.mjs";
 import { mikkeliPools } from "./mikkeli-pool-hours.mjs";
 
 import { jyvaskylaKajaaniPools } from "./jyvaskyla-kajaani-pool-hours.mjs";
+import { aanekoskiPools } from "./aanekoski-pool-hours.mjs";
 
 export const finnishPools = [
   ...jyvaskylaKajaaniPools,
@@ -205,8 +202,7 @@ export const finnishPools = [
   single("fi-teuvan-uimahalli", teuvaPoolUrl("fi-teuvan-uimahalli"), parseTeuvaPool),
   single("fi-kuntokeidas-vesipekka", raahePoolUrl("fi-kuntokeidas-vesipekka"), parseRaahePool),
   single("fi-kylpylahotelli-kunnonpaikka", kunnonpaikkaPoolUrl("fi-kylpylahotelli-kunnonpaikka"), parseKunnonpaikkaPool),
-  aanekoski("fi-aanekosken-uimahalli-vesivelho", vesiVelhoR3PoolUrl, parseVesiVelhoR3Pool),
-  aanekoski("fi-suolahden-uimahalli", suolahtiR3PoolUrl, parseSuolahtiR3Pool),
+  ...aanekoskiPools,
   // Round 4 (finnish-pool-hours-r4.mjs): SaniFani, Heikinhalli,
   // Rautalampi — 3.
   single("fi-kylpyla-sanifani", saniFaniPoolUrl("fi-kylpyla-sanifani"), parseSaniFaniPool),
