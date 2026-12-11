@@ -26,6 +26,7 @@ import { icelandPools } from "./iceland-pool-hours-registry.mjs";
 import { danishPools } from "./danish-pool-hours-registry.mjs";
 import { finnishPools } from "./finnish-pool-hours-registry.mjs";
 import { applyPorvooLegacyPoolCorrection } from "./porvoo-pool-facts.mjs";
+import { applyMuurameMeasuredReview, isMuurameDestination, isMuurameMeasuredReview } from "./muurame-pool-facts.mjs";
 import { retireLandalBookingPlaceholder } from "./landal-reception-pass.mjs";
 import { correctSondervigBookingLink } from "./lalandia-booking-link.mjs";
 import { kinnulaR4PoolUrl, isSupersededKinnulaClosure } from "./finnish-pool-hours-r4.mjs";
@@ -82,6 +83,9 @@ function applyReviewedSections(candidate, seed, checkedAt) {
   let changed = false;
   for (const facility of candidate.facilities) for (const section of facility.sections) {
     const reviewed = sections.get(section.id);
+    const muurameMeasured = isMuurameMeasuredReview(reviewed);
+    if (muurameMeasured && (!isMuurameDestination(candidate.market, facility, section) ||
+      !(Date.parse(reviewed.sources.poolMeasurements.checkedAt) <= Date.parse(checkedAt)))) continue;
     // The old directory paired the Arnarfjörður pool with a Hornstrandir lodging phone.
     const reykjafjardarlaug = candidate.market === "is" && facility.id === "is-reykjafjardarlaug" && section.id === facility.id;
     const arnar = "https://www.westfjords.is/en/place/reykjafjordur-in-arnarfjordur";
@@ -132,10 +136,14 @@ function applyReviewedSections(candidate, seed, checkedAt) {
       }
     }
     if (reviewed && validReview(reviewed.sources?.poolMeasurements, section.sources?.poolMeasurements)) {
-      section.pools = reviewed.pools;
-      if (reviewed.poolCount !== undefined) section.poolCount = reviewed.poolCount;
-      section.sources = { ...section.sources, poolMeasurements: reviewed.sources.poolMeasurements };
-      changed = true;
+      if (muurameMeasured) {
+        if (applyMuurameMeasuredReview(section, reviewed)) changed = true;
+      } else {
+        section.pools = reviewed.pools;
+        if (reviewed.poolCount !== undefined) section.poolCount = reviewed.poolCount;
+        section.sources = { ...section.sources, poolMeasurements: reviewed.sources.poolMeasurements };
+        changed = true;
+      }
     }
     if (reviewed?.visit && validReview(reviewed.sources?.visit, section.sources?.visit)) {
       const links = new Map((reviewed.visit.links ?? []).map(link => [link.url, link]));
