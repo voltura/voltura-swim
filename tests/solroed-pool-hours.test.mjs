@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import {load} from "cheerio";
 import {ordinaryMounted,solroedPool,solroedSources as src} from "../scripts/solroed-pool-hours.mjs";
 import {danishPools} from "../scripts/danish-pool-hours-registry.mjs";
 import {refreshNordicCatalogue} from "../scripts/prepare-nordic-catalogue.mjs";
@@ -85,6 +86,20 @@ test("Solrød exact official charts and visible editions refresh the real immuta
       assert.notEqual(changed,cell.payload);
       const after=await run(output,next,new Map(rows).set(page,{...cell,payload:changed}));
       assert.deepEqual(get(after),get(output));
+    }
+    // Native markup, with no visible text node in the added warning. Cheerio
+    // and browsers both reparent the post-body notice into the rendered body.
+    const pictureNotice='<aside role="alert"><img src="/Media/driftsstatus.png" alt="Svømmehallen er lukket 27. december."></aside>';
+    const afterBody=cell.payload.replace(/<\/body>/iu,"</body>"+pictureNotice);
+    assert.notEqual(afterBody,cell.payload);
+    assert.deepEqual(get(await run(output,next,new Map(rows).set(page,{...cell,payload:afterBody}))),get(output));
+    const chartUrl=page===src.url?ordinaryMounted:src.holidayChart;
+    for(const attributeAt of ["self","parent"]){
+      const $=load(cell.payload);
+      const chart=$('img[src]').filter((_,n)=>new URL($(n).attr("src"),page).href===chartUrl);
+      assert.equal(chart.length,1);
+      (attributeAt==="self"?chart:chart.parent()).attr("style","display:none");
+      assert.deepEqual(get(await run(output,next,new Map(rows).set(page,{...cell,payload:$.html()}))),get(output));
     }
   }
   for (const chart of [src.ordinaryChart,src.holidayChart]){

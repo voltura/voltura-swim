@@ -14,10 +14,10 @@ const holidayChart = "https://cdn.solrod.dk/solroedkommune/Media/639289589980636
 const tariffChart = "https://cdn.solrod.dk/solroedkommune/Media/639317132384688783/svoemmehallen-nye-takster-pr-01012027.png?width=1200";
 export const solroedSources = {url, holiday, price, tariff, ordinaryChart, holidayChart, tariffChart};
 const pages = [
-  [url, "Solrød Svømmehal", "5e0941b46648da0d257a88080132ca5ad4271055936f1022af8a7a0980023a5c", ordinaryMounted, [holiday, price, tariff]],
-  [holiday, "Åbningstider julen og nytår 2026/27", "0d8389ded6e1cfc7781c68ca1c9663b21c36031af0912ee25455b9022d2ffc26", holidayChart],
-  [price, "Priser i Solrød Svømmehal", "d14d015e66fa68f46e5e4929484a0a0d47a21128c8cbf9edb1272a74322623ce"],
-  [tariff, "Nye takster pr. 01.01.2027", "0be88c7fad2624576dceaf00a04cc07aebb2faae71bd2be44695bc5585245826", tariffChart],
+  [url, "Solrød Svømmehal", "5e0941b46648da0d257a88080132ca5ad4271055936f1022af8a7a0980023a5c", "361dde2cec040776fb53761f5b82b83cea60c765435c81ce58173e837f86cdbd", ordinaryMounted, [holiday, price, tariff]],
+  [holiday, "Åbningstider julen og nytår 2026/27", "0d8389ded6e1cfc7781c68ca1c9663b21c36031af0912ee25455b9022d2ffc26", "9a211f895a99d1166081375bfd46eaed1e2fdecd1e6ab46b2a8079ff07f09772", holidayChart],
+  [price, "Priser i Solrød Svømmehal", "d14d015e66fa68f46e5e4929484a0a0d47a21128c8cbf9edb1272a74322623ce", "d0c014fb324ace23f2d3de444c6899223ac48332482fbfe49dada9a2d9920b72"],
+  [tariff, "Nye takster pr. 01.01.2027", "0be88c7fad2624576dceaf00a04cc07aebb2faae71bd2be44695bc5585245826", "82611a8918ad422778118d1138f806ad4c83f70b49c332298b1335c49f49f701", tariffChart],
 ];
 const charts = [
   [ordinaryChart, "c87f9abf9bfff9d07c3b0994f0f77e3636c7d6bb0a9c90c1e6ed3efd7babcecb"],
@@ -39,20 +39,46 @@ async function fetchExact(address, mime, fetchImpl) {
   }
   return readSourceResponse(response, mime === "text/html" ? "text" : "bytes");
 }
-async function checkPage([address,title,digest,chart,links=[]], fetchImpl) {
+const mediaSelector = "img,picture,source,aside,iframe,video,svg,object,embed,[role=alert],[aria-live],[style],[background]";
+const nodeKeys = ["src","srcset","data-src","data-srcset","data","poster","alt","title","background","href",
+  "role","aria-live","aria-label","style","class","hidden","aria-hidden","inert","open","width","height"];
+const ancestorKeys = ["class","role","style","hidden","aria-hidden","inert","open","title","aria-label"];
+const attrs = (node,keys) => keys.map(key => node.attribs?.[key] ?? null);
+function mediaEdition($) {
+  const media = $("body").find(mediaSelector).toArray().map(node =>
+    [$(node).parents().toArray().map(parent=>[parent.name,...attrs(parent,ancestorKeys)]),
+      node.name,...attrs(node,nodeKeys)]);
+  const styles = $("style,link[rel~=stylesheet i]").toArray().map(node =>
+    [node.name,node.attribs.href??null,$(node).text().replace(/\s+/gu," ").trim()]);
+  return hash(JSON.stringify([media,styles]));
+}
+
+function visible($,node) {
+  const ancestry = [node,...$(node).parents().toArray()];
+  return ancestry.every(n => {
+    const attributes = n.attribs ?? {};
+    const style = (attributes.style??"").replace(/\s+/gu,"").toLowerCase();
+    return !["template","noscript"].includes(n.name) && !Object.hasOwn(attributes,"hidden") &&
+      !Object.hasOwn(attributes,"inert") && attributes["aria-hidden"]?.toLowerCase() !== "true" &&
+      !(n.name === "details" && !Object.hasOwn(attributes,"open")) &&
+      !/(?:^|;)(?:display:none|visibility:(?:hidden|collapse)|opacity:0(?:\.0+)?)(?:!important)?(?:;|$)/u.test(style);
+  });
+}
+async function checkPage([address,title,digest,mediaDigest,chart,links=[]], fetchImpl) {
   const html = await fetchExact(address, "text/html", fetchImpl);
   const edition = bornholmEdition(html);
   // Solrød rotates non-content markup; pin all body text (including notices
   // outside its wrapper), mounted evidence, canonical identity and chart bytes.
   const $ = load(html);
+  const mediaSignature = mediaEdition($);
   $("script,style,template").remove();
   const bodyText = $("body").text().replace(/\s+/gu," ").trim();
-  if (edition.malformed || edition.title !== title + " | Solrød Kommune" || edition.canonical !== address || hash(bodyText) !== digest) {
+  if (edition.malformed || edition.title !== title + " | Solrød Kommune" || edition.canonical !== address || hash(bodyText) !== digest || mediaSignature !== mediaDigest) {
     fail("official edition or visible notice changed: " + address);
   }
   const exact = (selector,attr,target) => $("#wrapper").find(selector).toArray().some(n => {
     const value = $(n).attr(attr);
-    return value && !$(n).closest("[hidden],[aria-hidden=true]").length && new URL(value,address).href === target;
+    return value && visible($,n) && new URL(value,address).href === target;
   });
   if ((chart && !exact("img[src]","src",chart)) || links.some(link => !exact("a[href]","href",link))) {
     fail("official schedule or fee link moved: " + address);
