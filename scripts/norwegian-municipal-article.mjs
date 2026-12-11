@@ -33,9 +33,12 @@ export function pool(id, page, through, read, extraUrl) {
       const stamp = new Date(source?.checkedAt ?? "");
       const day = Number.isFinite(stamp.getTime()) ? oslo.format(stamp) : "";
       verify(key === id && source?.url === page && day >= from && day <= through, "edition");
-      const { week, exceptions, label = "Publikumsbading" } = read(article, verify, html, extra);
+      const { week, exceptions, label = "Publikumsbading", entry } = read(article, verify, html, extra);
+      const period = { validFrom: from, validTo: through, notes: [], source };
+      const hours = [{ kind: "swim", label, facilityOnly: true, week, ...period }];
+      if (entry) hours.push({ kind: "entry", label: "Billettsalg", week: entry, ...period });
       return {
-        hours: [{ kind: "swim", label, facilityOnly: true, validFrom: from, validTo: through, week, notes: [], source }],
+        hours,
         exceptions, ...(extraUrl && { hoursSupplement: { ...source, url: extraUrl } }),
       };
     },

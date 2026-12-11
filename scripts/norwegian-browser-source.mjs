@@ -1,6 +1,6 @@
 // Norwegian JS-rendered pool pages — Playwright browser source.
 //
-// Five Norwegian venues publish their hours only after JavaScript runs, so
+// The original five Norwegian venues publish their hours only after JavaScript runs, so
 // a plain fetch returns a shell with no timetable (verified against live
 // raw HTML 2026-12-09: Jessheimbadet, Nes, Orklandbadet, Ringeriksbadet
 // and Høyangerbadet — no timetable block in the raw HTML, parsers in
@@ -10,7 +10,7 @@
 // and scripts/finnish-kitee-browser-source.mjs):
 //
 // - Ordinary plain fetch stays the default. The browser is a fallback only
-//   for the five verified public pages below, and only when the plain
+//   for the verified public pages below, and only when the plain
 //   fetch fails or the plain HTML cannot yield a timetable (see
 //   isBrowserFallbackError: edition-expiry errors never fall back — the
 //   next edition needs a review, not a re-render).
@@ -37,7 +37,12 @@
 
 // Verified public pages, with the venue name the rendered body must
 // contain. Nothing else is ever rendered by this module.
+// Rjukanbadet returned a blank root in plain HTML on 11 December 2026.
+// Chromium on the publisher served the timetable on this exact URL.
+export const rjukanUrl = "https://rjukanbadet.no/besok-oss";
+export const rjukanShell = "Rjukanbadet returned the reviewed empty application shell";
 const norwegianBrowserPages = new Map([
+  [rjukanUrl, "Rjukanbadet"],
   ["https://www.jessheimbadet.no/apningstider/", "Jessheimbadet"],
   ["https://www.nes.kommune.no/tjenester/kultur-og-aktivitet/nes-svommehall/", "Nes svømmehall"],
   ["https://www.orklandbadet.no/apningstider", "Orklandbadet"],
@@ -55,7 +60,8 @@ const norwegianWeekday = /(?:mandag|tirsdag|onsdag|torsdag|fredag|lørdag|sønda
 // same page cannot fix that — it needs a human review of the next
 // edition. Every other failure (fetch error, or a parse that throws
 // because the raw HTML carries no timetable) may use the browser once.
-export function isBrowserFallbackError(error) {
+export function isBrowserFallbackError(error, url) {
+  if (url === rjukanUrl) return error?.message === rjukanShell;
   return !/needs review for the next edition/u.test(error?.message ?? "");
 }
 
@@ -81,7 +87,8 @@ async function readNorwegianPage(url) {
       // for the timetable text.
       const allowed = type === "document"
         ? request.frame() === page.mainFrame() && request.url() === url && request.method() === "GET"
-        : ["script", "xhr", "fetch"].includes(type);
+        : ["script", "xhr", "fetch"].includes(type) &&
+          (url !== rjukanUrl || (request.method() === "GET" && new URL(request.url()).origin === new URL(rjukanUrl).origin));
       return allowed ? route.continue() : route.abort();
     });
     const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 16_000 });
@@ -96,7 +103,7 @@ async function readNorwegianPage(url) {
         const text = document.body?.innerText ?? "";
         return text.includes(name) && new RegExp(weekday, "iu").test(text);
       },
-      { anchor, weekday: norwegianWeekday.source },
+      { name: anchor, weekday: norwegianWeekday.source },
       { timeout: 15_000 },
     );
     const html = await page.content();

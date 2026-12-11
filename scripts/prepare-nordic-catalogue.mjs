@@ -515,7 +515,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     if (!route) continue;
     if (!await refreshNordicFilters({ candidate, facility, index, checkedAt, plan, canStartSource,
       sharedDownload, ordinaryDownload: download === sourceHtml, requiredPage, fetchImpl,
-      finnishFailures, danishFailures, report, onDanishFilterSource })) {
+      finnishFailures, danishFailures, norwegianFailures, icelandFailures, report, onDanishFilterSource })) {
       onBudgetReached(facility.id);
       report(`Nordic ${snapshot.market}: filter refresh budget reached; preserving unprocessed venues`);
       break;
@@ -636,7 +636,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
             const html = await fetchNordicSource(url, { fetchImpl });
             return norwegian.parse(html, source, facility.id, extraHtml);
           } catch (error) {
-            if (!norwegian.browser || !isBrowserFallbackError(error)) throw error;
+            if (!norwegian.browser || !isBrowserFallbackError(error, url)) throw error;
             const rendered = await norwegianBrowser(url, "text", "GET");
             if (rendered === undefined) throw error;
             return norwegian.parse(rendered, source, facility.id, extraHtml);
@@ -841,6 +841,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           Object.assign(section, { ...parsed.visitor?.fields, hours: parsed.hours, exceptions: parsed.exceptions ?? [],
             sources: { ...section.sources, ...parsed.visitor?.sources, hours: source,
             ...(parsed.hoursSupplement && { hoursSupplement: parsed.hoursSupplement }) } });
+          finnish.applyDetails?.(facility, section, parsed);
           if (url === kinnulaR4PoolUrl(facility.id) && isSupersededKinnulaClosure(section.closure)) delete section.closure;
         }
       } else if (savoy) {

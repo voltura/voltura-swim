@@ -41,7 +41,7 @@
 //   200 with no hours in the HTML, so wiring must trigger on a content
 //   check, not only on a fetch error. A browser source module exists
 //   (scripts/finnish-kitee-browser-source.mjs) but is unwired and unrun.
-// - fi-kuhmon-uimahalli (Kuhmo) and fi-ikaalisten-kylpyla (Ikaalinen):
+// - fi-kuhmon-uimahalli (Kuhmo):
 //   their round-5 parsers return dated-record arrays over plain-text
 //   input, not { hours, exceptions } over HTML, and there is no
 //   HTML -> records path in the refresh — wiring them would need a new
@@ -151,10 +151,14 @@ import { joensuuPools } from "./joensuu-pool-hours.mjs";
 import { jokihelmiPool } from "./padasjoki-jokihelmi-pool-hours.mjs";
 import { municipalRefreshPools } from "./fi-municipal-refresh.mjs";
 import { municipalWinterPools } from "./fi-municipal-winter.mjs";
+import { spaAdditions } from "./fi-spa-additions.mjs";
+import { publicAdditions } from "./fi-public-additions.mjs";
+import { municipalAdditions } from "./fi-municipal-additions.mjs";
 
 export const finnishPools = [
   ...municipalRefreshPools,
   ...municipalWinterPools,
+  ...municipalAdditions, ...publicAdditions, ...spaAdditions,
   jokihelmiPool,
   ...joensuuPools,
   ...westernInteriorPools,

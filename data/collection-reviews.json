@@ -7,5 +7,68 @@
     "url": "https://svdk.dk/aabningstider-bramming/",
     "reviewBy": "2027-02-28",
     "reason": "Seed-only edition documented in scripts/danish-42-pool-hours.mjs. Review the timetable before its published period ends."
+  },
+  {
+    "market": "is",
+    "section": "is-blue-lagoon",
+    "field": "hours",
+    "mode": "manual",
+    "url": "https://www.bluelagoon.com/opening-hours",
+    "reviewBy": "2026-12-23",
+    "reason": "The hours page returned HTTP 403 to the Lenovo downloader and Chromium. The main day-visit page also returned HTTP 403 on direct check. Recheck the operator’s timetable, water exit rule and status before the 24 December exception."
+  },
+  {
+    "market": "is",
+    "section": "is-blue-lagoon-retreat-spa",
+    "field": "hours",
+    "mode": "manual",
+    "url": "https://www.bluelagoon.com/opening-hours",
+    "reviewBy": "2026-12-23",
+    "reason": "The shared hours page returned HTTP 403 to the Lenovo downloader and Chromium. Retreat Spa’s day-visit page and fact sheet also returned HTTP 403 on direct checks. Verify its separate booked hours and holiday access before 24 December. Main lagoon dates cannot be reused."
+  },
+  {
+    "market": "dk",
+    "section": "dk-oerestad-svoemmehal",
+    "field": "hours",
+    "mode": "manual",
+    "url": "https://svoemkbh.kk.dk/en/swimming-facilities/swimming-centres/orestad-svommehal",
+    "reviewBy": "2026-12-14",
+    "reason": "HTTP 200. Copenhagen announces opening 14 December 2026. The Danish page https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oerestad-svoemmehal has conflicting years. Recheck public entry and the timetable on opening day before enabling collection."
+  },
+  {
+    "market": "dk",
+    "section": "dk-strandpark-wellness",
+    "field": "hours",
+    "mode": "manual",
+    "url": "https://www.scandichotels.com/da/hoteller/danmark/kobenhavn/scandic-cph-strandpark/wellness",
+    "reviewBy": "2026-12-23",
+    "reason": "HTTP 403 Access Denied in ordinary fetch and local headless Chromium. English wellness and Danish hotel pages also returned 403. Retain prior timestamps and check the official spa booking calendar or a dated operator notice before the 24–25 December exception."
+  },
+  {
+    "market": "dk",
+    "section": "dk-them-svoemmehal",
+    "field": "hours",
+    "mode": "manual",
+    "url": "https://themhallerne.dk/aabningstider/",
+    "reviewBy": "2026-12-20",
+    "reason": "HTTP 200. Public swimming overlaps restricted Friday and separately booked wellness sessions. Check those programmes separately before the 21 December cutover. The Christmas timetable is an image at https://themhallerne.dk/media/lueagn3n/jul-og-nyta-r-i-them-hallerne-web.png and does not verify wellness bookings."
+  },
+  {
+    "market": "no",
+    "section": "no-ado-arena",
+    "field": "hours",
+    "mode": "manual",
+    "url": "https://adoarena.no/apningstider/",
+    "reviewBy": "2026-12-13",
+    "reason": "HTTP 200 gives ordinary hours but no special hours in the relevant block. https://adoarena.no/arrangementer/nordiskstup_26/ limits the competition closure to the diving pool. Recheck at the end of competition on December 13 and verify holiday swimming and entry hours separately before replacing exceptions."
+  },
+  {
+    "market": "no",
+    "section": "no-tingvoll-svommehall",
+    "field": "hours",
+    "mode": "manual",
+    "url": "https://www.tingvoll.kommune.no/tjenester/natur-kultur-og-fritid/idrettshaller-og-svommehall/tingvoll-svommehall/",
+    "reviewBy": "2026-12-15",
+    "reason": "The HTTP 200 timetable through December 19 does not resolve the shower closure until further notice in https://www.tingvoll.kommune.no/aktuelt/pressemelding-fra-tingvoll-kommune-pavist-legionella.10155.aspx. Check municipal announcements before the next listed Tuesday session on December 15 for explicit reopening."
   }
 ]

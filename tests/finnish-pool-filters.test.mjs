@@ -78,7 +78,7 @@ test("a 1 m springboard is not a diving tower and newer foreign proof is kept", 
 test("only the wired municipal halls match, with catalogue identity intact", () => {
   const wired = catalogue.facilities.filter(facility =>
     finnishPoolFilterSource("fi", facility, facility.sections[0]));
-  assert.equal(wired.length, 34);
+  assert.equal(wired.length, 45);
   assert.equal(finnishPoolFilterSource("dk", wired[0], wired[0].sections[0]), undefined);
 });
 

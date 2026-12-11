@@ -11,6 +11,22 @@ const lap25 = { heading: "Motionsbassin", name: "25 m bassin", kind: "lap", leng
 const leisure = (name, length) => ({ heading: name, name, kind: "leisure", length });
 
 const venues = new Map([
+  ["dk-snedsted-hallen", {
+    code:"787", operator:"", name:"Snedsted Hallen", title:"SVØMMEHAL",
+    url:"https://www.snedstedhallen.dk/SV%c3%98MMEHAL", website:"https://snedstedhallen.dk/",
+    allowMissingCanonical:true, titleSelector:"h1", keys:["sauna","divingTower","cafe"],
+    amenitiesOnly:true, read:readSnedsted,
+  }],
+  ["dk-roedby-svoemmehal", {
+    code:"360", operator:"", name:"Rødby Svømmehal", title:"Åbningstider - opening hours",
+    url:"https://www.xn--rdbysvmmehal-vjbf.dk/index.php/abningstider-opening-hours",
+    website:"https://www.xn--rdbysvmmehal-vjbf.dk/", allowMissingCanonical:true,
+    titleSelector:"h1", keys:["classes"], amenitiesOnly:true, read:readRoedby,
+  }],
+  ["dk-svoemmehallen-i-gudenaacenteret", {
+    code:"766", operator:"", name:"Svømmehallen i Gudenåcenteret", title:"Svømmehallen",
+    url:"https://gudenaacenteret.dk/svoemmehal/", titleSelector:"h1", keys:["sauna"], read:readGudenaa,
+  }],
   ["dk-bolbro-svoemmehal", odenseVenue("bolbro", "Bolbro", [lap25, leisure("Legebassin"), leisure("Børnebassin"), leisure("Varmtvandsbassin")])],
   ["dk-hoejme-svoemmehal", odenseVenue("hoejme", "Højme", [lap25, leisure("Varmtvandsbassin", 10)])],
   ["dk-klosterbakken-svoemmehal", odenseVenue("klosterbakken", "Klosterbakken", [lap25])],
@@ -315,6 +331,47 @@ export function municipalPoolFilterSource(market, facility, section) {
       section.environment === "indoor" && !section.reservationOnly) return { ...venue, access: accessProof.get(facility.id) };
 }
 
+function visibleProgramme($) {
+  $("style,script,noscript,svg,header,footer,nav,template,[hidden],[inert],[aria-hidden=true i]").remove();
+  $("[style]").filter((_,e)=>/(display\s*:\s*none|visibility\s*:\s*hidden)/iu.test($(e).attr("style"))).remove();
+  $("br,p,li,div,tr,td,th").each((_,e)=>{$(e).before(" ").after(" ");});
+  return normalize($("body").text());
+}
+
+function readSnedsted($) {
+  const body = visibleProgramme($);
+  if (!body.includes("Snedsted Hallen") || !body.includes("Sauna i begge omlædningsrum Udspringstårn 1 meter vippe") ||
+      !body.includes("Billetter til svømmehallen skal købes i sportscaféen.") ||
+      /lukket|ude af drift|fjernet/iu.test(body)) throw Error("Snedsted facilities changed");
+  return {amenities:{sauna:true,divingTower:true,cafe:true}};
+}
+
+function readRoedby($) {
+  const body = visibleProgramme($);
+  if (!$("a[href*='Roedby%20Svoemmehal']").length || !body.includes("Åbningstider / Opening hours") ||
+      !/Mandag \/ Monday .+?17\.45-18\.30 Aquatræning Tirsdag/u.test(body) ||
+      /aflyst|ophørt|ingen aquatræning/iu.test(body)) throw Error("Rødby aquatic class evidence changed");
+  return {amenities:{classes:true}};
+}
+
+function readGudenaa($) {
+  const body = visibleProgramme($);
+  if (!body.includes("Svømmehallen i Gudenåcenteret") || !body.includes("længde på 25 meter og har 6 svømmebaner") ||
+      !body.includes("Gudenåcenterets børnebassin er 12,5 m.") || !body.includes("Der er sauna i begge baderum.") ||
+      /sauna[^.]{0,40}(?:lukket|ude af drift)/iu.test(body)) throw Error("Gudenåcenteret facilities changed");
+  return {pools:[{name:"25 m bassin",kind:"lap",length:25,lanes:6},{name:"Lille bassin",kind:"leisure",length:12.5}],
+    amenities:{sauna:true}};
+}
+
+function recordAmenities(section,amenities,source,canUpdate) {
+  for (const [key, supported] of Object.entries(amenities)) {
+    const previous = section.amenities[key];
+    if (supported && previous?.available !== false && canUpdate(previous?.source, [source.url])) {
+      section.amenities[key] = { ...previous, available: true, source };
+    }
+  }
+}
+
 export function applyMunicipalPoolFilters(venue, section, html, checkedAt) {
   const $ = load(html);
   const canonicals = $('link[rel="canonical"]');
@@ -328,18 +385,22 @@ export function applyMunicipalPoolFilters(venue, section, html, checkedAt) {
   const source = { url: venue.url, checkedAt };
   const canUpdate = (previous, urls) => !previous || urls.includes(previous.url) &&
     Date.parse(previous.checkedAt) <= Date.parse(checkedAt);
+  if (venue.amenitiesOnly) return recordAmenities(section,amenities,source,canUpdate);
   const managed = section.pools.every(existing =>
-    pools.some(pool => pool.name === existing.name && pool.kind === existing.kind && pool.length === existing.length) &&
+    pools.some(pool => pool.name === existing.name && pool.kind === existing.kind && (pool.length === existing.length ||
+      (venue.read===readGudenaa && existing.length===undefined))) &&
     !existing.restricted && existing.swimLength === undefined);
   if (!managed || new Set(section.pools.map(pool => pool.name)).size !== section.pools.length) {
     throw new Error("Municipal catalogue basin layout changed");
   }
-  for (const { temperature, approximate, length, ...fact } of pools) {
+  for (const { temperature, approximate, length, lanes, ...fact } of pools) {
     let pool = section.pools.find(existing => existing.name === fact.name);
     if (!pool) {
       pool = { ...fact, ...(length && { length }) };
       section.pools.push(pool);
     }
+    if (length && !pool.length && canUpdate(section.sources.poolMeasurements,[source.url])) pool.length = length;
+    if (lanes && canUpdate(pool.lanesSource,[source.url])) Object.assign(pool,{lanes,lanesSource:source});
     if (temperature !== undefined && !pool.temperatureMinimumSource && pool.temperatureApproximate === undefined &&
         canUpdate(pool.temperatureSource, [source.url])) {
       pool.temperature = Array.isArray(temperature) ? temperature : [temperature, temperature];
@@ -360,10 +421,5 @@ export function applyMunicipalPoolFilters(venue, section, html, checkedAt) {
     section.memberSwimming = true;
     section.sources.membership = source;
   }
-  for (const [key, supported] of Object.entries(amenities)) {
-    const previous = section.amenities[key];
-    if (supported && previous?.available !== false && canUpdate(previous?.source, [source.url])) {
-      section.amenities[key] = { ...previous, available: true, source };
-    }
-  }
+  recordAmenities(section,amenities,source,canUpdate);
 }

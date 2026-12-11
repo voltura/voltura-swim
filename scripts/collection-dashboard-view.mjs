@@ -6,10 +6,18 @@ const table = rows => !rows.length ? "<p>No records</p>" :
   "</tr></thead><tbody>" + rows.map(row => "<tr>" + Object.values(row).map(v => "<td>" + html(v) + "</td>").join("") + "</tr>").join("") + "</tbody></table>";
 const total = results.reduce((n,r) => n+r.summary.facilities,0);
 const gaps = results.reduce((n,r) => n+(r.summary.statuses.unconfirmed??0),0);
+function filterTotals(rows) {
+  let known = 0, unknown = 0;
+  for (const {summary} of rows) for (const counts of Object.values(summary.filters ?? {})) {
+    known += counts.yes + counts.no;
+    unknown += counts.unknown;
+  }
+  return known + " / " + (known + unknown);
+}
 const cards = results.map(({summary:s}) => {
   const known = s.facilities - (s.statuses.unconfirmed ?? 0);
   return `<a href="#${s.market}"><strong>${html(markets[s.market].name)}</strong><br>${known} / ${s.facilities}
-    <progress max="${s.facilities}" value="${known}"></progress>${s.hoursWithoutRoute.length} unassigned</a>`;
+    <progress max="${s.facilities}" value="${known}"></progress>${s.hoursWithoutRoute.length} unassigned · ${s.manualHours?.length ?? 0} manual<br>${filterTotals([{summary:s}])} filters</a>`;
 }).join("");
 const blocks = results.map(({summary:s,queue:tasks,repeated,runs,downloads,receipts,discovery,registry=[]}) => {
   const unknown = s.statuses.unconfirmed ?? 0;
@@ -25,6 +33,10 @@ const blocks = results.map(({summary:s,queue:tasks,repeated,runs,downloads,recei
   ${table([s.statuses])}
   </div>
   <details><summary>Unconfirmed sections by reason</summary>${table(Object.entries(s.reasons).map(([reason,sections])=>({reason,sections})))}</details>
+  <details class="filters"><summary>Filter values · ${filterTotals([{summary:s}])} known</summary>
+    <p>Each section counts once per filter. Unknown means we have no verified answer. Some venues never publish these details.</p>
+    ${table(Object.entries(s.filters ?? {}).map(([filter,{yes,no,unknown}])=>({filter,yes,no,unknown})))}</details>
+  ${s.manualHours?.length ? `<details><summary>Hours with manual review · ${s.manualHours.length} sections</summary>${table(s.manualHours)}</details>` : ""}
   <details><summary>Hours maintenance by section</summary>${table([s.maintenance])}</details>
   ${unassigned.size ? `<details class="unassigned"><summary>Unassigned hours · ${unassigned.size} sections</summary>
     <p>These sections have swim hours but no identified collector or documented review plan. Check shared operator pages before adding a new collector.</p>
@@ -44,6 +56,8 @@ const blocks = results.map(({summary:s,queue:tasks,repeated,runs,downloads,recei
   ${server ? '<label><input type="checkbox"> Include deferred</label>' : ""}
   <label>Search <input type="search" placeholder="Venue, field, source"></label>
   <label>Priority <select><option value="">All</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+  <label>Field <select class="field"><option value="">All</option><option value="hours">Hours</option>
+    <optgroup label="Filters">${Object.keys(s.filters ?? {}).map(key=>"<option>"+html(key)+"</option>").join("")}</optgroup></select></label>
   <button type="button" class="back">Previous</button> <button type="button" class="next">Next</button>
   <p aria-live="polite"></p>
   <script type="application/json">${JSON.stringify(tasks).replaceAll("<", "\\u003c")}</script>
@@ -57,6 +71,7 @@ return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewpor
 <h1>Catalogue coverage</h1><p>${db ? "Private candidate history" : live ? "Published releases" : "Repository snapshots"} · Evaluated ${html(results[0].summary.at)}</p>
 ${server ? '<button id="refresh">Refresh report</button><span role="status"></span>' : ""}
 <p><b>${total-gaps} of ${total}</b> facilities have a status · ${gaps} unconfirmed. Status includes closures and booking.</p>
+<p><b>${filterTotals(results)}</b> filter values known across all sections · Includes verified yes and no answers.</p>
 <style>.discovery select{max-width:95%}.discovery a{overflow-wrap:anywhere}</style>
 <nav>${cards}</nav><p>Agent data · <a href="summary.json">Summary</a> · <a href="queue.json">Queue</a> · <a href="registry.json">Registry</a>${db ? "" : ' · <a href="discovery.json">Discovery</a>'}${server||db ? ' · <a href="history.json">History</a>' : ""}</p>
 <p>Unassigned means the section has swim hours but no identified collector or documented review plan. Open Unassigned hours in a market to see the list.</p>
@@ -119,6 +134,7 @@ function renderQueues() {
       continue;
     }
     const search = scope.querySelector("input[type=search]"), priority = scope.querySelector("select");
+    const field = scope.querySelector(".field");
     const deferred = scope.querySelector("input[type=checkbox]");
     const back = scope.querySelector(".back"), next = scope.querySelector(".next");
     const body = scope.querySelector("tbody");
@@ -127,7 +143,7 @@ function renderQueues() {
     function render() {
       const term = search.value.toLowerCase();
       const rows = tasks.filter(t => (!t.deferredUntil || deferred?.checked) &&
-        (!priority.value || String(t.priority) === priority.value) &&
+        (!field.value || field.value === t.field) && (!priority.value || String(t.priority) === priority.value) &&
         ([t.name,t.section,t.field,t.action,t.url,t.diagnostic,t.id].join(" ").toLowerCase().includes(term) ||
           sources(t).some(page => page.url.toLowerCase().includes(term))));
       const offset = page * 25;
@@ -140,7 +156,7 @@ function renderQueues() {
         const row = body.insertRow();
         const detail = t.download ? " · " + (t.download.status || "network error") + " × " + t.download.streak : t.diagnostic ? " · " + t.diagnostic : "";
         const due = t.deferredUntil ? " · deferred until " + t.deferredUntil.slice(0,10) : "";
-        for (const value of [t.priority,t.name,t.field,t.action + detail + due]) row.insertCell().textContent = value;
+        for (const value of [t.priority,t.name,t.field,t.action + detail + due + (t.reviewReason ? " · " + t.reviewReason : "")]) row.insertCell().textContent = value;
         const cell = row.insertCell();
         function appendLink(parent,url) {
           if (!url?.startsWith("https://")) { parent.append(url ?? ""); return; }
@@ -167,7 +183,7 @@ function renderQueues() {
         }
       }
     }
-    search.oninput = priority.onchange = () => { page = 0; render(); };
+    search.oninput = priority.onchange = field.onchange = () => { page = 0; render(); };
     if (deferred) deferred.onchange = search.oninput;
     back.onclick = () => { page--; render(); };
     next.onclick = () => { page++; render(); };
