@@ -34,7 +34,7 @@ import { fetchSourceResponse, readSourceResponse, sourceDiagnostic } from "./sou
 import { applyReviewedPhotos } from "./reviewed-photos.mjs";
 import { applyGladsaxeVisitorFacts } from "./gladsaxe-visitor-facts.mjs";
 import { collectGladsaxeOutdoorEvidence, gladsaxeOutdoorId, gladsaxeOutdoorUrl } from "./gladsaxe-indoor-hours.mjs";
-import { applyFunenVisitorFacts } from "./funen-visitor-facts.mjs";
+import { applyFunenVisitorFacts, applyFunenVisitorFilters, funenVisitorFilterSource } from "./funen-visitor-facts.mjs";
 import { applyMariagerfjordVisitorFacts } from "./mariagerfjord-visitor-facts.mjs";
 import { drammenPools, fetchDrammenProgramme } from "./norwegian-drammen-hours.mjs";
 import { norwegianPools } from "./norwegian-municipal-pool-hours.mjs";
@@ -49,6 +49,7 @@ import { refreshReykjavikAdmission, reykjavikAdmissionUrl } from "./reykjavik-ad
 import { danishPools } from "./danish-pool-hours-registry.mjs";
 import { applyCopenhagenLiftFacts } from "./copenhagen-lift-access.mjs";
 import { applyCopenhagenPoolFilters, copenhagenPoolFilterSource } from "./copenhagen-pool-filters.mjs";
+import { aarhusPoolFilterSource, applyAarhusPoolFilters } from "./aarhus-pool-filters.mjs";
 import { aarsId, isAarsSuccessor, migrateAarsSuccessor } from "./aars-successor.mjs";
 import { adapterVenueIdentityMatches, assertPageVenueIdentity, danish42CohortIds,
   exactReviewedDanish42Destination } from "./danish-42-identity.mjs";
@@ -943,16 +944,22 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     if (finnish?.matches && !finnish.matches(facility,section)) continue;
     const fauskebadet = isFauskebadet(snapshot.market, facility, section);
     const copenhagenFilters = copenhagenPoolFilterSource(snapshot.market, facility, section);
-    if (copenhagenFilters && canStartSource()) {
-      const verified = await tryNordicSource(`${facility.name} · filters · ${copenhagenFilters.url}`, async () => {
+    const aarhusFilters = aarhusPoolFilterSource(snapshot.market, facility, section);
+    const filterUrl = copenhagenFilters?.url ?? aarhusFilters?.url ?? funenVisitorFilterSource(snapshot.market, facility, section);
+    if (filterUrl && canStartSource()) {
+      const verified = await tryNordicSource(`${facility.name} · filters · ${filterUrl}`, async () => {
         const draft = structuredClone(facility);
-        applyCopenhagenPoolFilters(copenhagenFilters, draft.sections[0], await sharedDownload(copenhagenFilters.url), checkedAt);
+        const html = await sharedDownload(filterUrl);
+        if (copenhagenFilters) applyCopenhagenPoolFilters(copenhagenFilters, draft.sections[0], html, checkedAt);
+        else if (aarhusFilters) applyAarhusPoolFilters(aarhusFilters, draft.sections[0], html, checkedAt);
+        else applyFunenVisitorFilters(draft, draft.sections[0], html, { url: filterUrl, checkedAt });
         validateMarketCatalogue(snapshot.market, { ...candidate, cardThumbnails: undefined, facilities: [draft] });
-        return draft.sections[0];
+        return draft;
       }, danishFailures, report);
       if (verified) {
-        Object.assign(section, verified);
-        candidate.facilities[index] = structuredClone(facility);
+        Object.assign(section, structuredClone(verified.sections[0]));
+        if (verified.babysim) facility.babysim = verified.babysim;
+        candidate.facilities[index] = verified;
         candidate.generatedAt = checkedAt;
       }
     }
