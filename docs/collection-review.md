@@ -12,6 +12,29 @@ The optional git-ignored reports/collection-ssh.json contains ssh (executable pa
 
 The JSON endpoints are /summary.json, /registry.json, /queue.json and /history.json. History shows up to 48 SQLite receipts per market in the last day, bounded by 8,000 journal lines. A receipt follows a committed database write. A matching generation timestamp and facility count suggests the corresponding snapshot was published. Use the actual public release to verify fields. A newer candidate can still be awaiting upload. Counts of gains and losses on receipts compare two catalogues at the same instant. Static comparisons require --previous.
 
+## Maintaining a source
+
+Find the venue in the review queue. Expand the extra links or open **Find other sources**. The labels show fields and collector names where known. Search for the section ID, collector name or exact source in the repository. Check the original response and any redirects before changing parsing code.
+
+| What changed | Start here | Keep the change small |
+|---|---|---|
+| A Swedish venue moved a page | data/registered-venues.json | Check hoursUrl, factsUrl and exceptionsUrl independently. Reuse an existing format. |
+| A price or accessibility page changed | data/admission-sources.json or data/accessibility-sources.json | Check which field the page proves and keep unrelated timestamps intact. |
+| Several venues use the same markup | scripts/registered.mjs or scripts/nordic-routes.mjs | Extend the matching format once. Scope it by venue and add a sibling regression test. |
+| A Swedish timetable or exception rule changed | scripts/swedish-timetable.mjs and scripts/municipal-exceptions.mjs | Verify dates and public admission. Keep source-specific exceptions in their own module. |
+| A Nordic filter or timetable is missing | scripts/nordic-filters.mjs or scripts/nordic-routes.mjs | Check the actual dispatch and the offline plan. Adding a reviewed seed alone does not schedule collection. |
+| Only a dated notice can be verified | data/collection-reviews.json | Record a review date and reason. Keep temporary media URLs out of durable rules. |
+
+For example, the Aquarena format has separate timetable, pool and admission pages. Locate the owning code and exercise the parser and transport without fetching a complete catalogue.
+
+```sh
+git grep -n -e solleftea-aquarena -e sollefteaAquarena -- data/registered-venues.json data/admission-sources.json scripts tests
+node --test --test-name-pattern="Sollefteå" tests/batch-a.test.mjs tests/source-response.test.mjs
+node scripts/audit-collection.mjs --market=se
+```
+
+For new formats, keep the parser close to a representative fixture, separate network access from extraction, and reuse the publisher's existing retry, validation and last-good logic. Add a changed-page test and check actual published evidence after deployment.
+
 ## Source discovery and follow-ups
 
 Open **Find other sources** within a market, or read [discovery.json](http://127.0.0.1:5187/discovery.json) by market and section. The report lists known pages, the number of facilities using each URL, possible parent paths and other venues with the same nonempty operator name. It excludes direct fbcdn.net and cdninstagram.com media URLs from discovery. Check each lead independently. An operator name can be ambiguous, a parent path can be missing and a directory record can be the only known page. These leads do not change app data.

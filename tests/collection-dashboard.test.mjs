@@ -70,7 +70,12 @@ test("discovery links related venues without transferring proof or retaining tem
       contact:{facebook:"https://www.facebook.com/venue"},
       visit:{links:[{url:"https://scontent.cdninstagram.com/test.jpg?signature=test"},{url:"javascript:bad()"}]}}]
   }));
-  const rows = discovery({market:"fi",facilities},facilities.map(f=>({section:f.id,sources:[],evidence:{}})));
+  const rows = discovery({market:"fi",facilities},facilities.map(f=>({section:f.id,sources:[
+    {url:f.directory,field:"hours",adapter:"sharedCalendar"},
+    {url:"https://example.org/prices",field:"admission",adapter:"rates"}
+  ],evidence:{status:{url:f.directory}}})));
+  assert.deepEqual(rows[0].pages.find(p=>p.kind==="Directory").roles,["hours (sharedCalendar)","status"]);
+  assert.ok(rows[0].pages.some(p=>p.roles.includes("admission (rates)")));
   assert.equal(rows[0].peers.length,1);
   assert.equal(rows[2].peers.length,0);
   assert.equal(rows[0].pages.find(p=>p.kind==="Directory").facilities,4);

@@ -39,7 +39,7 @@ const blocks = results.map(({summary:s,queue:tasks,repeated,runs,downloads,recei
   <button type="button" class="back">Previous</button> <button type="button" class="next">Next</button>
   <p aria-live="polite"></p>
   <script type="application/json">${JSON.stringify(tasks).replaceAll("<", "\\u003c")}</script>
-  <table><thead><tr><th>Priority</th><th>Facility</th><th>Field</th><th>Action</th><th>Source</th></tr></thead><tbody></tbody></table>
+  <table><thead><tr><th>Priority</th><th>Facility</th><th>Field</th><th>Action</th><th>Sources</th></tr></thead><tbody></tbody></table>
   </details></section>`;
 }).join("");
 return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -56,6 +56,8 @@ ${blocks}<script>(${renderQueues.toString()})();</script></html>`;
 }
 
 function renderQueues() {
+  const pages = new Map();
+  const label = page => [page.kind,...page.roles].join(" · ");
   const refresh = document.querySelector("#refresh");
   if (refresh && location.protocol === "http:") refresh.onclick = async () => {
     refresh.disabled = true;
@@ -75,6 +77,7 @@ function renderQueues() {
     const tasks = JSON.parse(data.textContent);
     const scope = data.parentElement;
     if (scope.classList.contains("discovery")) {
+      for (const item of tasks) pages.set(item.market + "|" + item.section,item.pages);
       const input = scope.querySelector("input"), list = scope.querySelector("select"), panel = scope.querySelector("div");
       const show = () => {
         panel.replaceChildren();
@@ -91,7 +94,7 @@ function renderQueues() {
           line.append(label + " · ",a);
           panel.append(line);
         };
-        for (const page of item.pages) link(page.kind + (page.facilities>1 ? " · shared by "+page.facilities+" facilities" : ""),page.url);
+        for (const page of item.pages) link(label(page) + (page.facilities>1 ? " · shared by "+page.facilities+" facilities" : ""),page.url);
         for (const url of item.candidates) link("Possible parent",url);
         for (const peer of item.peers) link("Same operator name · "+peer.name,peer.url);
       };
@@ -111,12 +114,14 @@ function renderQueues() {
     const deferred = scope.querySelector("input[type=checkbox]");
     const back = scope.querySelector(".back"), next = scope.querySelector(".next");
     const body = scope.querySelector("tbody");
+    const sources = task => pages.get(task.market + "|" + task.section) ?? [];
     let page = 0;
     function render() {
       const term = search.value.toLowerCase();
       const rows = tasks.filter(t => (!t.deferredUntil || deferred?.checked) &&
         (!priority.value || String(t.priority) === priority.value) &&
-        [t.name,t.section,t.field,t.action,t.url,t.diagnostic,t.id].join(" ").toLowerCase().includes(term));
+        ([t.name,t.section,t.field,t.action,t.url,t.diagnostic,t.id].join(" ").toLowerCase().includes(term) ||
+          sources(t).some(page => page.url.toLowerCase().includes(term))));
       const offset = page * 25;
       back.disabled = page === 0;
       next.disabled = offset + 25 >= rows.length;
@@ -129,14 +134,29 @@ function renderQueues() {
         const due = t.deferredUntil ? " · deferred until " + t.deferredUntil.slice(0,10) : "";
         for (const value of [t.priority,t.name,t.field,t.action + detail + due]) row.insertCell().textContent = value;
         const cell = row.insertCell();
-        if (t.url.startsWith("https://")) {
+        function appendLink(parent,url) {
+          if (!url?.startsWith("https://")) { parent.append(url ?? ""); return; }
           const a = document.createElement("a");
-          a.href = t.url;
-          a.textContent = t.url;
+          a.href = url;
+          a.textContent = url;
           a.target = "_blank";
           a.rel = "noreferrer";
-          cell.append(a);
-        } else cell.textContent = t.url;
+          parent.append(a);
+        }
+        appendLink(cell,t.url);
+        const other = sources(t).filter(page => page.url !== t.url);
+        if (other.length) {
+          const details = document.createElement("details"), summary = document.createElement("summary");
+          summary.textContent = "+" + other.length + " more " + (other.length === 1 ? "link" : "links");
+          details.append(summary);
+          for (const page of other) {
+            const line = document.createElement("p");
+            line.append(label(page),document.createElement("br"));
+            appendLink(line,page.url);
+            details.append(line);
+          }
+          cell.append(details);
+        }
       }
     }
     search.oninput = priority.onchange = () => { page = 0; render(); };

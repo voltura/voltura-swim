@@ -20,24 +20,32 @@ export function discovery(catalogue, registry) {
     for (const section of facility.sections) {
       const row = sections.get(section.id);
       const pages = new Map();
-      function add(value, kind) {
+      function add(value, kind, role) {
         const url = safe(value);
-        if (!url || pages.has(url.href)) return;
+        if (!url) return;
+        const existing = pages.get(url.href);
+        if (existing) {
+          if (role && !existing.roles.includes(role)) existing.roles.push(role);
+          return;
+        }
         if (url.hostname === "api.lipas.fi") kind = "LIPAS inventory";
         else if (/(^|\.)(facebook|instagram)\.com$/iu.test(url.hostname)) kind = "Social profile";
         else if (/\.(pdf|jpg|jpeg|png|webp)$/iu.test(url.pathname)) kind = "Document or image";
         const key = url.origin + url.pathname + url.search;
         if (!references.has(key)) references.set(key,new Set());
         references.get(key).add(facility.id);
-        pages.set(url.href,{kind,url:url.href,key});
+        pages.set(url.href,{kind,url:url.href,key,roles:role ? [role] : []});
       }
       add(section.website,"Website");
       add(facility.directory,"Directory");
       for (const link of section.visit?.links ?? []) add(link.url,link.title || "Visitor page");
       add(section.contact?.facebook,"Facebook");
       add(section.contact?.instagram,"Instagram");
-      for (const source of row.sources) add(source.url,source.field);
-      for (const [field,proof] of Object.entries(row.evidence)) add(proof.url,field);
+      for (const source of row.sources) add(source.url,"Collector",source.field + " (" + source.adapter + ")");
+      for (const [field,proof] of Object.entries(row.evidence)) add(proof.url,"Evidence",field);
+      for (const [field,source] of Object.entries(section.sources ?? {})) add(source?.url,"Evidence",field);
+      for (const group of section.hours ?? []) add(group.source?.url,"Timetable","hours");
+      for (const entry of section.admission ?? []) add(entry.url,"Prices","admission");
       const site = safe(section.website);
       const candidates = [];
       if (site && site.hostname !== "api.lipas.fi" && !/(^|\.)(facebook|instagram)\.com$/iu.test(site.hostname)) {
