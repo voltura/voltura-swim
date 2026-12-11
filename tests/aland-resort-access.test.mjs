@@ -55,3 +55,28 @@ test("Åland resort visit notes merge from the reviewed seed while retaining boo
   }
   assert.deepEqual(await refresh(result), result);
 });
+
+test("Eckerö Camping and Grelsby Strand link to operator photos without embedding them", () => {
+  const cases = [
+    ["ax-eckero-camping-stugor", "https://www.eckerocamping.ax/aktiviteter-aventyrsgolf-discgolf/#:~:text=Hyra%20Bastu%20och%20Badtunna",
+      "Bilder och bokningstider för badtunnor och bastur"],
+    ["ax-grelsby-strand", "https://grelsby.ax/", "Bilder, bastu och kontakt hos Grelsby Strand"],
+  ];
+  for (const [id, url, title] of cases) {
+    const facility = seed.facilities.find(entry => entry.id === id);
+    const section = facility.sections[0];
+    assert.equal(section.photos, undefined);
+    assert.equal(section.reservationOnly, true);
+    assert.deepEqual(section.hours, []);
+    assert.deepEqual(section.pools, []);
+    assert.ok(section.booking.length > 0);
+    const rendered = load(facilityDetail(facility, seed.facilities, "photos", {
+      now: new Date("2026-12-11T09:32:00Z"), online: true, units: "metric", locale: "sv", t: key => key,
+    }, undefined, false, { date: "2026-12-11", minute: 720, duration: 30 }));
+    assert.equal(rendered('[data-tab="photos"], img').length, 0);
+    assert.doesNotMatch(rendered(".planned-summary").text(), /plannedEntry/u);
+    assert.ok(rendered("a").filter((_, link) => rendered(link).attr("href") === section.booking[0].url).length);
+    assert.equal(rendered("a").filter((_, link) => rendered(link).attr("href") === url &&
+      rendered(link).text().trim() === title).length, 1);
+  }
+});

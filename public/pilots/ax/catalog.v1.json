@@ -2191,8 +2191,8 @@
                 "url": "https://online.bookvisit.com/extras?channelid=1a35337e-9fc3-4dde-be5f-ef7e6516f210&langid=1"
               },
               {
-                "title": "Badtunnor, bastur och bokningstider",
-                "url": "https://www.eckerocamping.ax/aktiviteter-aventyrsgolf-discgolf/"
+                "title": "Bilder och bokningstider för badtunnor och bastur",
+                "url": "https://www.eckerocamping.ax/aktiviteter-aventyrsgolf-discgolf/#:~:text=Hyra%20Bastu%20och%20Badtunna"
               },
               {
                 "title": "Skag Restaurang",
@@ -2214,23 +2214,6 @@
                 "Badtunnan måste bokas minst fyra timmar i förväg.",
                 "Bastun måste bokas minst två timmar i förväg."
               ]
-            }
-          ],
-          "photos": [
-            {
-              "url": "https://www.eckerocamping.ax/wp-content/uploads/2025/06/BADTUNNA-1024x703.jpg",
-              "preview": "https://www.eckerocamping.ax/wp-content/uploads/2025/06/BADTUNNA-206x206.jpg",
-              "source": "https://www.eckerocamping.ax/aktiviteter-aventyrsgolf-discgolf/",
-              "caption": "Badtunnan vid stugbyn i Skag",
-              "publisher": "Eckerö Camping & Stugor",
-              "cover": true
-            },
-            {
-              "url": "https://www.eckerocamping.ax/wp-content/uploads/2025/06/Badtunna-camping-1024x788.jpeg",
-              "preview": "https://www.eckerocamping.ax/wp-content/uploads/2025/06/Badtunna-camping-231x231.jpeg",
-              "source": "https://www.eckerocamping.ax/aktiviteter-aventyrsgolf-discgolf/",
-              "caption": "Badtunnan vid campingen i Skag",
-              "publisher": "Eckerö Camping & Stugor"
             }
           ]
         }
@@ -2352,7 +2335,7 @@
             ],
             "links": [
               {
-                "title": "Kontakta Grelsby Strand för bokning",
+                "title": "Bilder, bastu och kontakt hos Grelsby Strand",
                 "url": "https://grelsby.ax/"
               },
               {
@@ -2364,17 +2347,7 @@
                 "url": "https://www.vikingline.fi/sv-fi/destinationer/aland/hotell/grelsby-strand-hotell/"
               }
             ]
-          },
-          "photos": [
-            {
-              "url": "https://grelsby.ax/img/b_b0i0758-74ddee.webp",
-              "preview": "https://grelsby.ax/img/b_b0i0758-74ddee.webp",
-              "source": "https://grelsby.ax/",
-              "caption": "Flytbastun och badtunnan vid Grelsby Strand",
-              "publisher": "Grelsby Strand",
-              "cover": true
-            }
-          ]
+          }
         }
       ]
     }
