@@ -80,6 +80,7 @@ import { porsgrunnPools } from "./norwegian-porsgrunn-pool-hours.mjs";
 //   parseKippermoenPool and README.md. Do not wire it as a week parser.
 // See README.md for the full per-venue validation status.
 import { load } from "cheerio";
+import { askerPublicPool } from "./norwegian-asker-public-hours.mjs";
 import { larvikPools } from "./norwegian-larvik-pool-hours.mjs";
 import { solaPools } from "./norwegian-sola-pool-hours.mjs";
 import { sandnesPools } from "./norwegian-sandnes-pool-hours.mjs";
@@ -2234,18 +2235,10 @@ export function parseKippermoenPool(html, source, id) {
 //   rule is genuinely unresolved between official sources. The parsers do
 //   NOT validate or publish any ticket-sales sentence. Do not seed either
 //   value until the operator confirms which page is current.
-// Ordinary week: NOT parsed here. The hall pages' ordinary-hours contact
-// blocks (Holmen Mon 06:00–20:45, Tue 06:00–16:45, Wed 06:00–20:45,
-// Thu 06:00–20:00, Fri 06:00–20:45, Sat–Sun 09:00–17:45; Risenga Mon
-// 09:00–20:45, Tue 06:30–20:45, Wed 09:00–20:45, Thu 06:30–20:45,
-// Fri 09:00–20:45, Sat–Sun 09:00–17:30) were seen ONLY in the search
-// index — the direct text fetch of both hall pages (2026-12-08 23:02 UTC)
-// did not reproduce the block, so no strict selector can be written from
-// captured HTML. The hours are recorded in the round-5 research notes as
-// search-indexed only; confirm on Lenovo raw HTML before building an
-// ordinary-week parser. Like Kippermoen, these parsers return hours: []
-// and ONLY the dated exceptions; the wiring must accept an
-// exceptions-only result and must not wire them as week parsers.
+// This helper still parses only dated exceptions. The wired adapter in
+// norwegian-asker-public-hours.mjs also validates the separate hall contact
+// block now present in raw HTML (reviewed 2026-12-11), keeping the two
+// evidence scopes separate and an unknown arrival gate.
 // Weekday check: the Christmas list carries no weekday names; the dates
 // were verified against the real calendar (21 Dec 2026 is a Monday …
 // 1 Jan 2027 is a Friday) with `date -d` in the research notes.
@@ -2342,10 +2335,10 @@ function parseAskerChristmasPool(html, source, id) {
 export function parseRisengaPool(html, source, id) {
   return parseAskerChristmasPool(html, source, id);
 }
-export function parseHolmenPool(html, source, id) {
+export function parseHolmenPool(html, source, id, keepReviewedCompetition = false) {
   const holiday = parseAskerChristmasPool(html, source, id);
   const localDay = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo" }).format(new Date(source.checkedAt));
-  if (localDay > "2026-12-13") return holiday;
+  if (!keepReviewedCompetition && localDay > "2026-12-13") return holiday;
   const $ = load(html);
   const heading = $("main h3").filter((_, node) => normalized($(node).text()) === "NM Ungdom 2026 11.-13. desember");
   const eventInfo = "Torsdag 10.: Svømmehallen åpent frem til kl. 15:45, billettsalg avsluttes kl. 15, alle må være ute av hallen til kl. 16:00. Fredag - søndag 11.-13.: Svømmehallen stengt.";
@@ -2366,7 +2359,7 @@ export function parseHolmenPool(html, source, id) {
 // still outstanding for those five — on this VM Chromium cannot reach
 // their hosts (net::ERR_TUNNEL_CONNECTION_FAILED, curl returns 200),
 // so a browser failure fails the venue closed and keeps last-good hours
-// until Lenovo confirms the render. Kippermoen, Risenga and Holmen
+// until Lenovo confirms the render. Kippermoen
 // return exceptions only (hours: []) — the wiring keeps the venue's
 // ordinary hours and publishes only their dated exceptions.
 const algardClosureUrl = id => id === "no-algard-svommehall" ? "https://www.gjesdal.kommune.no/aktuelt/algard-svommehall-pusses-opp-slik-at-innbyggere-vil-far-mye-bedre-svommeopplevelser.534265.aspx" : undefined;
@@ -2422,8 +2415,8 @@ export const norwegianPools = [
   { id: "no-raholt-bad", url: raaholtPoolUrl, parse: parseRaaholtPool },
   { id: "no-hitrahallen-svommebasseng", url: hitrahallenPoolUrl, parse: parseHitrahallenPool },
   { id: "no-kippermoen-idrettssenter", url: kippermoenPoolUrl, parse: parseKippermoenPool },
-  { id: "no-risenga-svommehall", url: risengaPoolUrl, parse: parseRisengaPool },
-  { id: "no-holmen-svommehall", url: holmenPoolUrl, parse: parseHolmenPool },
+  askerPublicPool("no-risenga-svommehall", parseRisengaPool),
+  askerPublicPool("no-holmen-svommehall", parseHolmenPool),
   ...larvikPools,
   ...solaPools,
   ...sandnesPools,
