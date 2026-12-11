@@ -80,3 +80,47 @@ test("changed or missing evidence cannot renew these municipal timetables", asyn
   assert.throws(()=>school.parse(nesset,source,school.id,calendar.replace("5. januar","6. januar")),/calendar/u);
   assert.throws(()=>school.parse(nesset.replace("Damer/Jenter","Alle"),source,school.id,calendar),/Onsdag/u);
 });
+const [, , , surnadal, sunndal] = moreSchoolPools;
+const autumn = ["Mandag11.00 - 13.00: Fellesbad/babysvømming","Tirsdag","17.00 - 19.00: Fellesbad","19.00 - 20.00: Voksne (18 år)",
+  "Onsdag og torsdag07.00 - 09.00: Morgenbad","17.00 - 19.00: Fellesbad","19.00 - 20.00: Voksne (18 år)",
+  "Fredag","17.00 - 19.00: Fellesbad","19.00 - 20.00: Voksne (18 år)","NB! Stengt i uke 34, 39, 44, 49 og 1 (2027)",
+  "Lørdag og søndag:","10.00 - 15.00: Fellesbad","NB! Stengt i uke 34, 39, 44, 49 og 1 (2027)",
+  "Oversikt over åpningstider i ferier og høytider publiseres også under aktuelt."];
+const sunPage = page("Sunndal svømmehall","Sunndal", `<p>Her finner du åpningstider for Sunndal svømmehall.</p>
+<h2>Åpningstider (høsten 2026)</h2>${autumn.map(line=>"<p>"+line+"</p>").join("")}`);
+const news = page("Aktuelt","Sunndal","<p>Skole</p>");
+const surPage = page("Svømmehall - åpningstider","Surnadal",`
+<p>Svømmehallen er åpen frå og med 1.oktober til og med 31. mars. Svømmehallen er stengt i skulens juleferie, påskeferie, haustferie (veke 41) og vinterferie (veke 8).</p>
+<table><caption>Opningstider i svømmehallen</caption>${[
+  "Vekedag|Reservert målgruppe|Tidspunkt","Tysdag|Barn med følgje|16.30-18.30","|Familiebading|18.30-20.00",
+  "|Vaksne|20.00-21.30","Onsdag (oppvarma basseng)|Babysvømming|16.00-17.15","|Reservert Surnadal helsesportlag, tlf.|17.30-19.00",
+  "|Reservert Surnadal og Rindal revmatikerforening, tlf.|19.30-21.00","Torsdag|Familiebading|18.30-20.00","|Vaksne|20.00-21.30"
+].map(line=>row(line.split("|"))).join("")}</table>`).replace("kommune</title>","kommune - Startsida</title>");
+const regional = `<title>Skolerute for Møre og Romsdal - Møre og Romsdal fylkeskommune</title>
+<main><article><h1>Skolerute for Møre og Romsdal</h1><table><caption>Skolerute for skoleåret 2026 - 2027</caption>
+${["Merknad","August","September","Oktober","November","Siste skoledag før jul: fredag 18. des. Juleferie: 21. des. - 4. jan.",
+  "Første skoledag etter jul: tysdag 5. januar","Vinterferie: 22. - 26. feb (veke 8)",
+  "Påskeferie: 22. - 29. mars. Første skoledag etter påske: tysdag 30. mars"].map(value=>row(["",value])).join("")}
+</table></article></main>`;
+
+test("Surnadal excludes private clubs and follows the regional school calendar", async () => {
+  const s = section(await refresh({[src(surnadal)]:surPage,[surnadal.extraUrl]:regional}),surnadal);
+  assert.equal(s.sources.hoursSupplement.url,surnadal.extraUrl);
+  const group = s.hours[0];
+  assert.equal(group.week[2].length,1);
+  assert.equal(group.week[2][0].restricted,true);
+  assert.equal(group.week[1][1].restricted,undefined);
+  for(const date of ["2026-12-22","2027-02-24","2027-03-25"]) assert.deepEqual(hoursFor(s,group,date),[]);
+  assert.throws(()=>surnadal.parse(surPage,{url:src(surnadal),checkedAt:now.toISOString()},surnadal.id,
+    regional.replace("5. januar","6. januar")),/calendar/u);
+});
+
+test("Sunndal checks the news page and cannot renew autumn sessions over Christmas", async () => {
+  const s = section(await refresh({[src(sunndal)]:sunPage,[sunndal.extraUrl]:news}),sunndal);
+  assert.equal(s.sources.hoursSupplement.url,sunndal.extraUrl);
+  assert.equal(s.hours[0].week[3][2].restricted,true);
+  assert.equal(s.hours[0].week[3][0].start,420);
+  assert.throws(()=>sunndal.parse(sunPage,{url:src(sunndal),checkedAt:now.toISOString()},sunndal.id,
+    news.replace("Skole","Svømmehallen stengt")),/holiday/u);
+  assert.throws(()=>sunndal.parse(sunPage,{url:src(sunndal),checkedAt:"2026-12-18T23:00:00Z"},sunndal.id,news),/edition/u);
+});
