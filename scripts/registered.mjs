@@ -11763,7 +11763,13 @@ function parseHimlabadet($, venue, source, today) {
   const season = normal(accordion("^Utebadet\\b").children("h3").text());
   const closure = venue.environment === "outdoor" && /stängt för säsongen/iu.test(season)
     ? { text: "Stängt för säsongen", url: source.url } : undefined;
-  return { hours, exceptions, closure };
+  const lap = hours.find(group => group.poolKind === "lap");
+  const lapAccordion = accordion("^Motionssim i motions- och träningsbassängen$");
+  const publicLaneNote = lap?.week[6]?.some(({ start, end, restricted }) => start <= 840 && end >= 960 && !restricted) &&
+    lines($, lapAccordion.find("p")).some(line => /^\*\s*14[.:]00[-–]16[.:]00 finns fyra motionsbanor[.]$/iu.test(line));
+  const visit = publicLaneNote ? { ...venue.visit, notes: [...(venue.visit?.notes ?? []),
+    "På ordinarie söndagar finns fyra motionsbanor kl. 14.00–16.00. Kontrollera dagskalendern vid avvikelser."] } : venue.visit;
+  return { hours, exceptions, closure, visit };
 }
 
 function himlabadetCalendar(venue, html, today, hours) {
@@ -11782,6 +11788,43 @@ function himlabadetCalendar(venue, html, today, hours) {
     addOverride(exceptions, group, date, windows);
   }
   return { exceptions, notices: [] };
+}
+
+export function himlabadetLapCompetition(html, competition, group) {
+  const { from, to, url } = competition;
+  const $ = load(html);
+  $("nav,aside,footer,header,[role='navigation'],[inert]," + bookingHidden).remove();
+  $("[style]").filter((_, node) =>
+    /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/iu.test($(node).attr("style") ?? "")).remove();
+  const article = $("main .single-post__content");
+  const title = normal(article.children("h1").text());
+  const rows = lines($, article.children(".card.container-text").children(".card-block").children("p"));
+  const edited = normal(article.children(".container-text:not(.card)").text());
+  // The URL used to identify an outdoor event. Verify the current article's
+  // published year, visible scope and every date instead of trusting the slug.
+  if (article.length !== 1 || article.children("h1").length !== 1 ||
+    !/^Simtävling inomhus 18[-–]20 december$/iu.test(title) ||
+    edited.match(/^Senast ändrad: \d{1,2} \p{L}+, (20\d{2}),/iu)?.[1] !== from.slice(0, 4)) {
+    throw new Error("Unrecognized Himlabadet indoor competition");
+  }
+  if (rows.some(row => /^Simtävlingen Norrlandsmästerskapen (?:är|har) (?:inställd|ställts in)[.]?$/iu.test(row))) return null;
+  if (!rows.some(row => /^Simtävlingen Norrlandsmästerskapen arrangeras 18[-–]20 december i motions- och träningsbassängen[.]$/iu.test(row))) {
+    throw new Error("Unrecognized Himlabadet competition venue");
+  }
+  const exact = rows.map(row => row.match(/^Motionssimmet är öppet fredag 18 december klockan (\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})[.] Lördag och söndag 19[-–]20 december är det stängt för motionssim\b/iu)).filter(Boolean);
+  const window = exact.length === 1 ? clockRanges(exact[0][1]) : null;
+  if (window?.length !== 1 || group?.kind !== "swim" || group.poolKind !== "lap" || group.poolLength !== 25 ||
+    group.label !== "Motions- och träningsbassängen" || from.slice(5) !== "12-18" || to !== addDays(from, 2)) {
+    throw new Error("Unrecognized Himlabadet competition lap timetable");
+  }
+  const exceptions = [];
+  addOverride(exceptions, group, from, window);
+  addOverride(exceptions, group, addDays(from, 1), []);
+  addOverride(exceptions, group, to, []);
+  const times = exact[0][1].replace(/\s*[-–]\s*/u, "–").replaceAll(":", ".");
+  const notice = { from, to, url,
+    text: `Simtävling i motions- och träningsbassängen. Motionssim fredag ${times}; stängt för motionssim lördag och söndag.` };
+  return { exceptions, notice };
 }
 
 function parseSummerSentence($, _venue, source, today) {
@@ -18823,6 +18866,39 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const notices = section.notices.filter(item => !fromEvent(item));
         if (notice) notices.push(notice);
         facility = { ...facility, sections: [{ ...section, notices }] };
+      }
+      if (facility && venue.id === "himlabadet" && venue.lapCompetition?.to >= today) {
+        const [section] = facility.sections;
+        const event = venue.lapCompetition;
+        const group = section.hours.find(item => item.poolKind === "lap" && item.poolLength === 25);
+        const checked = await trySource(event.url, async () => himlabadetLapCompetition(await fetchOfficial(event.url), event, group));
+        const eventNotice = item => item.url === event.url && item.from === event.from && item.to === event.to;
+        const lastNotice = previousSection?.notices.find(eventNotice);
+        const applies = item => item.kind === group?.kind && item.label === group?.label &&
+          item.from === item.to && item.from >= event.from && item.to <= event.to;
+        const prior = lastNotice ? previousSection.exceptions.filter(applies) : [];
+        const exceptions = checked?.exceptions ?? prior;
+        if (checked === null) {
+          facility = { ...facility, sections: [{ ...section,
+            exceptions: verified ? section.exceptions : section.exceptions.filter(item => !applies(item)),
+            notices: section.notices.filter(item => !eventNotice(item)),
+          }] };
+        } else if (exceptions.length === 3) {
+          facility = { ...facility, sections: [{ ...section,
+            exceptions: [...section.exceptions.filter(item => !applies(item)), ...exceptions],
+            notices: [...section.notices.filter(item => !eventNotice(item)), checked?.notice ?? lastNotice],
+          }] };
+        } else if (checked === undefined && group) {
+          // No verified event yet: never send visitors to the ordinary lap
+          // session during the known competition, or guess a full closure.
+          const unconfirmed = [];
+          for (let date = event.from; date <= event.to; date = addDays(date, 1)) {
+            unconfirmed.push({ from: date, to: date, label: group.label, kind: group.kind, unconfirmed: true });
+          }
+          facility = { ...facility, sections: [{ ...section,
+            exceptions: [...section.exceptions.filter(item => !applies(item)), ...unconfirmed],
+          }] };
+        }
       }
       if (facility && venue.spaAmenityPages?.length) {
         const section = facility.sections[0];
