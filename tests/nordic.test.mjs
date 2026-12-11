@@ -1069,10 +1069,10 @@ const danishPages = {
 };
 const danishNow = new Date("2026-12-08T17:00:00Z");
 
-test("Danish wiring registry covers the 36 reviewed venue adapters", async () => {
+test("Danish wiring registry covers the 42 reviewed venue adapters", async () => {
   const snapshot = await pilot("dk");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  assert.equal(danishPools.length, 36);
+  assert.equal(danishPools.length, 42);
   assert.equal(new Set(danishPools.map(entry => entry.id)).size, danishPools.length);
   for (const entry of danishPools) {
     assert.ok(ids.has(entry.id), entry.id);
