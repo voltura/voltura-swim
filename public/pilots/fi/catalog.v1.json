@@ -46938,10 +46938,17 @@
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505998",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "visit": {
+              "url": "https://viitasaari.fi/kulttuuri-ja-vapaa-aika/simmari/aukioloajat/",
+              "checkedAt": "2026-12-11T04:11:00.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Viitasaaren kaupungin 11.12.2026 tarkistetun tiedon mukaan Simmarin allasosasto on suljettu kesällä 2026 alkaneen peruskorjauksen vuoksi. Kaupunki suunnittelee avaamista syyskaudella 2027, mutta tarkkaa avaamispäivää ei ole ilmoitettu. Tarkista ajantasainen tieto kaupungin sivulta.",
+              "Kuntosali on kaupungin mukaan käytettävissä avainkortilla remontin aikana. Kuntosalin ja korttien kassapalvelun ajat eivät koske uimahallia."
+            ],
             "links": [
               {
                 "title": "Aukiolo ja sisäänpääsy",
@@ -46954,6 +46961,14 @@
               {
                 "title": "CC BY 4.0",
                 "url": "https://creativecommons.org/licenses/by/4.0/"
+              },
+              {
+                "title": "Viitasaaren kaupunki: uimahallin remontin aikaiset tiedot",
+                "url": "https://viitasaari.fi/kulttuuri-ja-vapaa-aika/simmari/aukioloajat/"
+              },
+              {
+                "title": "Viitasaaren kaupunki: peruskorjaustiedote 9.7.2026",
+                "url": "https://viitasaari.fi/simmarin-peruskorjaus-aloitetaan-kesalla-2026/"
               }
             ]
           },
