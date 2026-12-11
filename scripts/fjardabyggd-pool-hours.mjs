@@ -111,6 +111,13 @@ function hasStodvarHolidayNotice($) {
   page.find("section.accordion").filter((_, node) =>
     $(node).find("label").toArray().some(label =>
       Object.values(fjardabyggdPools).some(pool => normalized($(label).text()) === normalized(pool.heading)))).remove();
+  const completeNotice = text => stodvarVenue.test(text) && festiveDate.test(text) && venueOperation.test(text);
+  for (const wrapper of page.find("article,section,aside,[role=alert]").toArray()) {
+    const node = $(wrapper);
+    const blocks = node.find("h1,h2,h3,h4,h5,h6,p,li").toArray().map(block => $(block).text());
+    if (!node.find("article,section,aside,[role=alert]").length
+      && completeNotice(normalized([node.text(), ...blocks].join(" ")))) return true;
+  }
   let heading = "";
   for (const node of page.find("h1,h2,h3,h4,h5,h6,aside,[role=alert],p,li").toArray()) {
     const text = normalized($(node).text());

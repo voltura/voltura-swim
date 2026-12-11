@@ -94,6 +94,8 @@ test("Only Stöðvarfjörður’s explicit winter closure settles the six holida
     page.replace("Opin á sumrin.", "Opin á veturna."),
     page.replace("</main>", '<aside role="alert"><h3>Sundlaug Stöðvarfjarðar</h3><p>Opið 24. desember 10–12.</p></aside></main>'),
     page.replace("</main>", "<h3>Jólin á Stöðvarfirði</h3><div><p>Sundlaugin opnar kl. 10.</p></div></main>"),
+    ...["h4", "p"].map(tag => page.replace("</main>",
+      `<article><h3>Sundlaug Stöðvarfjarðar</h3><${tag}>24. desember</${tag}><p>Opið frá 10:00 til 12:00.</p></article></main>`)),
     page.replace(/(<label>Sundlaug Stöðvarfjarðar<\/label>[\s\S]*?<td>Vetur 01\.09\.-14\.05<\/td>)<td>Lokað<\/td>/u, "$1<td>10:00-19:00</td>"),
   ]) {
     const revised = parseFjardabyggdPool(revisedPage, source, "stodvarfjordur");
