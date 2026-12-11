@@ -12,6 +12,21 @@ The optional git-ignored reports/collection-ssh.json contains ssh (executable pa
 
 The JSON endpoints are /summary.json, /registry.json, /queue.json and /history.json. History shows up to 48 SQLite receipts per market in the last day, bounded by 8,000 journal lines. A receipt follows a committed database write. A matching generation timestamp and facility count suggests the corresponding snapshot was published. Use the actual public release to verify fields. A newer candidate can still be awaiting upload. Counts of gains and losses on receipts compare two catalogues at the same instant. Static comparisons require --previous.
 
+## Source discovery and follow-ups
+
+Open **Find other sources** within a market, or read [discovery.json](http://127.0.0.1:5187/discovery.json) by market and section. The report lists known pages, the number of facilities using each URL, possible parent paths and other venues with the same nonempty operator name. It excludes direct fbcdn.net and cdninstagram.com media URLs from discovery. Check each lead independently. An operator name can be ambiguous, a parent path can be missing and a directory record can be the only known page. These leads do not change app data.
+
+On the dashboard host, use an id from queue.json to defer a specific investigated issue. Example syntax follows.
+
+```sh
+node scripts/collection-followup.mjs TASK_ID YYYY-MM-DD "Pages checked, observed result and next step"
+node scripts/collection-followup.mjs TASK_ID resume "New evidence available"
+```
+
+The private notes stay in reports/collection-followups.jsonl on that host. Refresh the report after the cooldown. Deferred tasks remain in JSON with deferredUntil and can be shown with Include deferred. A change to the task key, including recorded proof time, source URL, diagnostic category or HTTP status, reopens it. An unobserved page change cannot be detected this way. Set a meaningful future UTC review date. The publisher keeps checking scheduled sources regardless of deferrals.
+
+See [the two agent prompts](collection-agents.md) for the next authorized research runs.
+
 ## Get the current work queue
 
 Use Node 26 from the repository root. Read published releases with the first command. The second command examines the repository seeds offline and is useful when checking a branch.

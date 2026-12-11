@@ -7,7 +7,7 @@ import { pathToFileURL } from "node:url";
 
 const execute = promisify(execFile);
 const host = "127.0.0.1:5187";
-const files = ["index.html", "summary.json", "registry.json", "queue.json", "history.json"];
+const files = ["index.html", "summary.json", "registry.json", "queue.json", "history.json", "discovery.json"];
 
 async function load() {
   let journal = "";

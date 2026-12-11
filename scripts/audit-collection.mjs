@@ -8,6 +8,8 @@ import { isCatalogue } from "../src/catalogue-schema.mjs";
 import { dashboard } from "./collection-dashboard-view.mjs";
 import { matchReceipts, journalReceipts } from "./collection-receipts.mjs";
 import { text } from "node:stream/consumers";
+import { applyFollowups } from "./collection-followup.mjs";
+import { discovery } from "./collection-discovery.mjs";
 
 const server = process.env.SWIM_LOCAL_DASHBOARD === "1";
 const args = process.argv.slice(2);
@@ -52,6 +54,7 @@ if (db) {
     if (!isCatalogue(item) || (item.market ?? "se") !== code) throw Error("Invalid catalogue for " + code);
   }
   const report = await collectionHealth(c, now, previous);
+  report.discovery = discovery(c, report.registry);
   if (publication) {
     report.summary.release = publication.release;
     report.summary.publishedAt = publication.publishedAt;
@@ -61,7 +64,10 @@ if (db) {
 }
 if (server && live) {
   const receipts = journalReceipts(await text(process.stdin));
-  for (const result of results) result.receipts = matchReceipts(result, receipts);
+  for (const result of results) {
+    result.receipts = matchReceipts(result, receipts);
+    await applyFollowups(result.queue, now);
+  }
 }
 await mkdir(directory, { recursive: true });
 const out = (name, data) => writeFile(join(directory, name), data, { mode: 0o600 });
@@ -71,10 +77,12 @@ console.table(summaries.map(s => ({ market: s.market, facilities: s.facilities, 
 for (const s of summaries) {
   if (s.newHoursWithoutRoute.length) console.warn(s.market, "New timetables to classify", s.newHoursWithoutRoute.join(", "));
 }
-const queue = results.flatMap(r => r.queue).sort((a,b) => a.priority - b.priority);
+const queue = results.flatMap(r => r.queue).sort((a,b) =>
+  Number(Boolean(a.deferredUntil)) - Number(Boolean(b.deferredUntil)) || a.priority - b.priority);
 await out("summary.json", JSON.stringify(summaries, null, 2));
 await out("registry.json", JSON.stringify(results.flatMap(r => r.registry)));
 await out("queue.json", JSON.stringify(queue));
+if (!db) await out("discovery.json", JSON.stringify(results.flatMap(r=>r.discovery)));
 if (db) await out("history.json", JSON.stringify({ runs: results[0].runs, downloads: results[0].downloads, repeated: results[0].repeated }));
 if (server) await out("history.json", JSON.stringify(results.flatMap(r => r.receipts)));
 await out("index.html", dashboard(results, {live, db, server}));
