@@ -84,6 +84,30 @@ test("Funen reviewed visitor facts preserve hours, covers, and compatible non-ph
   assert.equal(applyFunenVisitorFacts({ ...seed, market: "fi" }, now), false);
 });
 
+test("Funen live filters publish operator measurements and keep baby swim inside the stated season", async () => {
+  const raw = JSON.parse(await readFile(new URL("../public/pilots/dk/catalog.v1.json", import.meta.url), "utf8"));
+  const seed = { ...raw, cardThumbnails: undefined, facilities: ids.map(id => get(raw, id)) };
+  const page = (url, heading, body) => `<head><link rel="canonical" href="${url}"></head><h1>${heading}</h1>${body}`;
+  const facts = new Map([
+    [sourceUrls[0], page(sourceUrls[0], "En svømmehal for alle", `
+      <p>25 m med 6 baner, dybde 120 til 180 cm. temperatur 28,5 C°.</p><p>Billet til svømmehallen købes i caféen.</p>
+      <p>Gældende åbningstider - fra mandag d. 10/8 til søndag d. 20/12-2026</p><p>09.30 - 11.30 ** Baby svømning</p>`)],
+    [sourceUrls[1], page(sourceUrls[1], "Svømmehal", `
+      <p>Munkebo idrætscenters svømmehal tilbyder et stort bassin på 26,9 °C og et mindre børnebassin.</p>
+      <p>Det store bassin måler 25 x 12,5 meter.</p><p>Hos Kerteminde Sport og Fritid tilbyder vi aquafitness hver mandag.</p>`)],
+  ]);
+  const run = at => refreshNordicCatalogue(seed, { now: at, report() {},
+    download: async url => facts.get(url), fetchImpl: async () => { throw new Error("Hours fixture intentionally unavailable"); } });
+  const refreshed = await run(now);
+  const [haarby, munkebo] = refreshed.facilities;
+  assert.deepEqual(haarby.babysim, { url: sourceUrls[0], checkedAt: now.toISOString(), validTo: "2026-12-20" });
+  assert.deepEqual(haarby.sections[0].pools[0].temperature, [28.5, 28.5]);
+  assert.equal(haarby.sections[0].amenities.cafe.source.checkedAt, now.toISOString());
+  assert.equal(munkebo.sections[0].amenities.classes.source.checkedAt, now.toISOString());
+  assert.deepEqual(munkebo.sections[0].hours, seed.facilities[1].sections[0].hours);
+  assert.equal((await run(new Date("2026-12-21T11:00:00Z"))).facilities[0].babysim, undefined);
+});
+
 test("Actual operator evidence and immutable DK visitor catalogue replay", { skip: !process.env.FUNEN_VISITOR_LIVE }, async () => {
   const { release, catalogue } = await live();
   const documents = [...sourceUrls, "https://www.kertemindesport.dk/aabningstider/", "https://www.kertemindesport.dk/nyhed-2/"];
