@@ -37,20 +37,31 @@ const holidayRows = [
   "Ke 6.1. Uimahalli-Urheilutalo suljettu, loppiainen",
 ];
 const laterYear = /^(?:to 25\.3\.|pe 26\.- ma 29\.3\.|pe 30\.4\.|la 1\.5\.|ke 5\.5\.|to 6\.5\.) /iu;
-const dated = /(?:\b(?:1[1-9]|2[0-9]|3[01])\.12\.|\b[1-6]\.1\.|\b(?:jouluaatto|joulupäivä|tapaninpäivä|uudenvuodenaatto|uudenvuodenpäivä|loppiainen)\b)/iu;
-const operation = /sulje|kiinni|\bauki\b|avoinna|avaamme|ovat avoinna|avautu|sulkeutu|kertalip|lipunmyynt|lippukass|kassapalvel|sisäänpääsy|sisään\s+klo|allastiloista|uintiaika|klo\s*\d/iu;
-const otherUse = /^Yksittäiset allas-\/ tilavaraukset|^Uppopallomaajoukkue|^Vauvauinti|^Uimakoulu|^Kuntosali/iu;
+const dated = /(?:\b(?:1[1-9]|2[0-9]|3[01])\.12\.|\b[1-6]\.1\.|\b(?:1[1-9]|2[0-9]|3[01])\.\s+joulukuuta\b|\b[1-6]\.\s+tammikuuta\b|\b(?:jouluaatto|joulupäivä|tapaninpäivä|uudenvuodenaatto|uudenvuodenpäivä|loppiainen)\b)/iu;
+const operation = /sulje|kiinni|\bauki\b|avoinna|avaamme|avautu|sulkeutu|kertalip|lipunmyynt|lippukass|kassapalvel|sisäänpääsy|sisään\s+klo|allastiloista|uintiaika|klo\s*\d|ei\s+yleisuintia/iu;
+const urgent = /^(?:Virkistysuimala Pore|Uimahalli(?:-Urheilutalo)?|Yleisuinti) (?:on |ovat )?(?:suljettu|kiinni)|suljettu toistaiseksi|poikkeuksellisesti suljettu|ei\s+yleisuintia|yleisuinti\p{L}*\s+(?:peruttu|keskeytetty)|(?:toistaiseksi|teknisen vian vuoksi)\s+(?:kiinni|suljettu)/iu;
+const hallSubject = /(?:\buimahall\p{L}*|\buimal\p{L}*|\buimahalli-urheilutal\p{L}*|\bvirkistysuimal\p{L}*|\byleisuint\p{L}*)/iu;
+const otherUse = /^Yksittäiset allas-\/ tilavaraukset|^Uppopallomaajoukkue|^Vauvauinti|^Uimakoulu|^(?:Kuntosali|Hyppyallas|Hyppytorni|Vesiliukumäki|Opetusallas|Monitoimiallas|Kahvio|Puhelinpalvelu|Puhelin|Toimisto)\b/iu;
 function competing($,scope,ignored) {
-  let datedHeading = false;
-  for (const e of scope.find("h2,h3,h4,h5,p,li").toArray()) {
-    if (ignored.includes(e) || $(e).parents().toArray().some(x=>ignored.includes(x))) {
-      if (/^h[2-5]$/u.test(e.name)) datedHeading = false;
-      continue;
+  const block = "h2,h3,h4,h5,p,li,[role=alert],aside,div";
+  for (const root of scope.toArray()) {
+    let datedHeading = false;
+    for (const e of $(root).find(block).toArray()) {
+      if (ignored.includes(e) || $(e).parents().toArray().some(x=>ignored.includes(x))) {
+        if (/^h[2-5]$/u.test(e.name)) datedHeading = false;
+        continue;
+      }
+      const node=$(e);
+      // Read visible direct content in wrappers; their headings and paragraphs
+      // are scanned separately in document order so side-by-side components
+      // don't create one synthetic aggregate alert.
+      const content=node.clone();
+      content.find(block).remove();
+      const txt=lines($,content).join(" ");
+      if (/^h[2-5]$/u.test(e.name)) datedHeading = dated.test(txt);
+      if (!txt || (otherUse.test(txt) && !hallSubject.test(txt))) continue;
+      if (urgent.test(txt) || ((datedHeading || dated.test(txt)) && operation.test(txt))) return true;
     }
-    const parts = lines($,e);
-    const txt = parts.join(" ");
-    if (/^h[2-5]$/u.test(e.name)) datedHeading = dated.test(txt);
-    if ((datedHeading || dated.test(txt)) && operation.test(txt) && !otherUse.test(txt)) return true;
   }
   return false;
 }
@@ -90,6 +101,7 @@ const se = {
     verify(!competing($,article,[regular.get(0),ordinary.get(0),specials.get(0),specialsBody.get(0)]),"Seinäjoki competing notice");
     const rules=htmlDoc(extra), rs=rules("main article#content");
     verify(rs.length===1 && norm(rs.find("h1").text())==="Ohjeita uimahalliin","Seinäjoki visitor rules");
+    verify(!competing(rules,rs,[]),"Seinäjoki competing visitor-rule notice");
     sourceRule(rules,rs,"Sisään uimahalliin pääsee 45 min ennen sulkemista ja uintiaika päättyy 15 min ennen sulkemista.",/sisään uimahalliin|uintiaika päätty/iu);
     return {
       hours:[hours(source,"swim",swim,seWeek.map(([a,b])=>window(a,b-15)),
@@ -123,6 +135,8 @@ const po = {
     verify(!competing($,scope,[]),"Pore competing notice");
     verify(same(extra?.digs,hashes),"Pore exact PDF editions");
     const rules=htmlDoc(extra.rules), rs=rules(".col-content");
+    verify(rs.find("h2").filter((_i,e)=>norm(rules(e).text())==="Virkistysuimala Poreen järjestyssäännöt").length===1,"Pore visitor-rule identity");
+    verify(!competing(rules,rs,[]),"Pore competing visitor-rule notice");
     sourceRule(rules,rs,"Allastiloista on poistuttava viimeistään 30 min ja pesutiloista viimeistään 10 min ennen uimahallin sulkemista.",/allastiloista on poistuttava|pesutiloista viimeistään/iu);
     // Unknown entry is explicit: the app shows the raw pool hours but must not match a confirmed-arrival search.
     const unknownEntry = Array(7).fill(null);

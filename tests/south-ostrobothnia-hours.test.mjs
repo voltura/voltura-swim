@@ -20,7 +20,7 @@ const holiday = pdfBase + "liite_ilmajokihallin_ja_poreen_poikkeavat_aukiolot_20
 const poreRules = po.url + "jarjestyssaannot/";
 const pp = `<h1>Virkistysuimala Pore</h1><div class="col-content">
 <a href="${winter}">Aukioloajat 2026–2027</a><a href="${holiday}">Poikkeavat aukioloajat</a><a href="${poreRules}">Uimahallin järjestyssäännöt</a></div>`;
-const pe = {rules:'<div class="col-content"><ul><li>Allastiloista on poistuttava viimeistään 30 min ja pesutiloista viimeistään 10 min ennen uimahallin sulkemista.</li></ul></div>',digs:[
+const pe = {rules:'<div class="col-content"><h2>Virkistysuimala Poreen järjestyssäännöt</h2><ul><li>Allastiloista on poistuttava viimeistään 30 min ja pesutiloista viimeistään 10 min ennen uimahallin sulkemista.</li></ul></div>',digs:[
   "89acd16fd8257abd22c6206392c6d12829bb5b49cffa7c186d26f0ab92c99ed3",
   "dfd79973d73221763148bd4f7af25b78e50f5953d4fcf7bff55ef7fed2a5880f",
 ]};
@@ -70,4 +70,34 @@ test("Collector keeps Seinäjoki last good and timestamp when upstream posts a c
   assert.equal(base.facilities[0].sections[0].sources.hours.checkedAt,at.toISOString());
   const after=await run(base,new Date("2026-12-12T03:30:00Z"),venue.replace("</article>","<p>24.12. uimahalli avautuu klo 12.</p></article>"));
   assert.deepEqual(after.facilities[0].sections[0],base.facilities[0].sections[0]);
+});
+test("Current Finnish venue notice shapes reject whole-hall closure without turning other operations into pool closures",()=>{
+  const competing = [
+    "<p>Uimahalli on suljettu toistaiseksi teknisen vian vuoksi.</p>",
+    "<h2>Perjantai 11. joulukuuta</h2><p>Ei yleisuintia.</p>",
+    "<h2>Pe 11.12.</h2><p>Ei yleisuintia.</p>",
+    '<div role="alert">Pe 11.12. uimahalli on suljettu.</div>',
+  ];
+  const other = [
+    "<p>Kuntosali suljettu toistaiseksi teknisen vian vuoksi.</p>",
+    '<div role="alert">Hyppytorni suljettu 11.12. klo 16 alkaen.</div>',
+    "<h2>Perjantai 11. joulukuuta</h2><p>Puhelinpalvelu on suljettu.</p>",
+    "<p hidden>Uimahalli on suljettu toistaiseksi teknisen vian vuoksi.</p>",
+  ];
+  const seWith = n => venue.replace("</article>",n+"</article>");
+  const poreWith = n => pp.replace("</div>",n+"</div>");
+  for(const n of competing) {
+    assert.throws(()=>se.parse(seWith(n),stamp(se),se.id,rules),/competing/);
+    assert.throws(()=>po.parse(poreWith(n),stamp(po),po.id,pe),/competing/);
+  }
+  for(const n of other) {
+    assert.doesNotThrow(()=>se.parse(seWith(n),stamp(se),se.id,rules));
+    assert.doesNotThrow(()=>po.parse(poreWith(n),stamp(po),po.id,pe));
+  }
+});
+
+test("Visitor-rule pages with an intact cutoff cannot override a newly posted whole-hall closure",()=>{
+  const alarm='<div role="alert">Uimahalli on suljettu toistaiseksi teknisen vian vuoksi.</div>';
+  assert.throws(()=>se.parse(venue,stamp(se),se.id,rules.replace("</article>",alarm+"</article>")),/competing visitor-rule/);
+  assert.throws(()=>po.parse(pp,stamp(po),po.id,{...pe,rules:pe.rules.replace("</div>",alarm+"</div>")}),/competing visitor-rule/);
 });
