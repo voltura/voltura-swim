@@ -72,6 +72,7 @@ const target = ({facility,section}, record) => {
       section.address !== record.address || section.website !== record.website ||
       section.location?.length !== 2 || !record.location.every((n,i) => section.location[i] === n) || !same(section.pools,record.pools)) fail("Venue no longer matches exact destination");
 };
+const orderedExceptions = values => values?.toSorted((a,b)=>a.from.localeCompare(b.from) || a.to.localeCompare(b.to));
 function owned(section,record,source,parsed) {
   const prior = section.sources?.hours;
   const priorTime = Date.parse(prior?.checkedAt);
@@ -83,7 +84,7 @@ function owned(section,record,source,parsed) {
   if (prior?.url !== source.url || !Number.isFinite(priorTime) || priorTime > Date.parse(source.checkedAt) ||
       !same(proof,{url:parsed.hoursSupplement.url,checkedAt:prior.checkedAt}) ||
       !same(section.hours,parsed.hours.map(h=>({...h,source:prior}))) ||
-      !same(section.exceptions,parsed.exceptions))
+      !same(orderedExceptions(section.exceptions),orderedExceptions(parsed.exceptions)))
     fail("Existing timetable or verification is not owned by this adapter");
 }
 const hidden = "[hidden],[inert],[aria-hidden=true],template,script,noscript,.hidden-xs.hidden-sm.hidden-md.hidden-lg";
@@ -97,7 +98,14 @@ function page(html,url) {
   // An explicit operational alert outside the editorial node can supersede an otherwise unchanged timetable.
   if ($("[role=alert],[role=status],[aria-live]").toArray().some(e => {
     const n = $(e);
-    return isVisible($,n) && /lukket|lukning|åbningstider|aflys|svøm|bassin/iu.test(norm(n.text()+" "+n.attr("aria-label")));
+      if (!isVisible($,n) || n.attr("aria-live")==="off") return false;
+    const media = "img,svg,video,picture,canvas,object,embed,[role=img],[style*=background],[role=presentation][aria-label]";
+    const accessible = [n,...n.find("[aria-label],[alt],[title]").toArray().map(child=>$(child))]
+      .filter(child=>isVisible($,child)).flatMap(child=>["aria-label","alt","title"].map(name=>child.attr(name)));
+    // No request is made for unknown alert media: even a poster without text or alt
+    // can supersede current public hours, so an explicit visible alert requires review.
+    return n.is(media) || n.find(media).toArray().some(child=>isVisible($,$(child))) ||
+      /lukket|lukning|åbningstider|aflys|svøm|bassin/iu.test(norm([n.text(),...accessible].join(" ")));
   })) fail("Additional operational alert");
   return $;
 }
