@@ -37,7 +37,9 @@ import { fetchIcelandOfficialClosure, icelandOfficialClosures } from "./iceland-
 import { fetchLaugardalslaugAmenityNotice, laugardalslaugId, replaceLaugardalslaugAmenityNotice } from "./reykjavik-amenity-notice.mjs";
 import { icelandPools } from "./iceland-pool-hours-registry.mjs";
 import { refreshReykjavikAdmission, reykjavikAdmissionUrl } from "./reykjavik-admission.mjs";
-import { danishPools } from "./danish-pool-hours-registry.mjs";
+import { danish42WiredIds, danishPools } from "./danish-pool-hours-registry.mjs";
+import { adapterVenueIdentityMatches, assertPageVenueIdentity, danish42CohortIds,
+  exactReviewedDanish42Destination } from "./danish-42-identity.mjs";
 import { finnishPools } from "./finnish-pool-hours-registry.mjs";
 import { allowNordreFolloVisitorReview } from "./nordrefollo-visitor-facts.mjs";
 import { isHelsinkiOutdoorDestination, isHelsinkiOutdoorReview } from "./helsinki-outdoor-visitor-facts.mjs";
@@ -80,6 +82,94 @@ const newerSource = (review, active) => {
   return Number.isFinite(reviewedAt) && (!Number.isFinite(activeAt) || activeAt < reviewedAt);
 };
 
+// A dated closure / unconfirmed override is visitor-safety evidence: a
+// timetable refresh or seed merge that did not itself parse that date must
+// not erase it. Only a same-scope replacement exception supersedes it.
+const exceptionKey = entry => [entry.from, entry.to, entry.label ?? "", entry.kind ?? ""].join("|");
+const preserveProtectedExceptions = (existing, incoming = []) => {
+  const keys = new Set(incoming.map(exceptionKey));
+  return [...incoming, ...(existing ?? []).filter(entry =>
+    (entry.unconfirmed || entry.intervals?.length === 0) && !keys.has(exceptionKey(entry)))];
+};
+
+// Danish 42 scope includes orphaned/transplanted section IDs so a wrong
+// parent cannot inherit an approved seed record or gallery by section id.
+const isDanish42 = (market, facility, section) => market === "dk" &&
+  (danish42CohortIds.has(facility.id) || danish42CohortIds.has(section?.id));
+
+const overlapScope = (entry, closure) =>
+  (!entry.kind || !closure.kind || entry.kind === closure.kind) &&
+  (!entry.label || !closure.label || entry.label === closure.label);
+const shiftDate = (date, offset) => new Date(Date.parse(date + "T00:00:00Z") + offset * 86400000).toISOString().slice(0,10);
+function preserveVerifiedClosures(existing, incoming = [], groups = []) {
+  const closures = (existing ?? []).filter(entry => entry.intervals?.length === 0 && !entry.unconfirmed);
+  if (!closures.length) return preserveProtectedExceptions(existing, incoming);
+  const aroundClosures = entry => closures.reduce((pieces, closure) => pieces.flatMap(piece => {
+    if (!overlapScope(piece,closure) || piece.from > closure.to || closure.from > piece.to) return [piece];
+    const middle = [];
+    // A closure for programme A does not settle programme B. For an
+    // overlapping rule scoped more broadly than this closure, retain its
+    // effect inside the overlap for each other real published programme.
+    const fullyCovered = (!closure.kind || piece.kind === closure.kind) &&
+      (!closure.label || piece.label === closure.label);
+    if (!fullyCovered) {
+      const covered = new Set();
+      for (const {kind,label} of groups) {
+        const scope = {kind,label}, key = JSON.stringify(scope);
+        if (!overlapScope(piece,scope) || overlapScope(closure,scope) || covered.has(key)) continue;
+        covered.add(key);
+        middle.push({...piece,...scope,from:piece.from > closure.from ? piece.from : closure.from,
+          to:piece.to < closure.to ? piece.to : closure.to});
+      }
+    }
+    return [
+      ...(piece.from < closure.from ? [{...piece,to:shiftDate(closure.from,-1)}] : []),
+      ...middle,
+      ...(piece.to > closure.to ? [{...piece,from:shiftDate(closure.to,1)}] : []),
+    ];
+  }),[entry]);
+  // An unconfirmed entry takes precedence over a definite closure in the
+  // availability model. Carve out all competing entries before appending
+  // the exact original closure, retaining non-overlapping days and scope.
+  const priorUnknown = (existing ?? []).filter(entry => entry.unconfirmed)
+    .flatMap(aroundClosures);
+  return [...preserveProtectedExceptions(priorUnknown,incoming.flatMap(aroundClosures)),...closures];
+}
+// A named old closure only governs the same programme after a refresh.
+// Do not publish a renamed or removed scope without an explicit reviewed
+// mapping; a renamed row otherwise makes a verified closure invisible.
+function retainsNamedDanishClosures(section, groups) {
+  return section.exceptions.filter(closure => closure.label && closure.intervals?.length === 0 && !closure.unconfirmed)
+    .every(closure => {
+      const intersects = group => (!group.validFrom || group.validFrom <= closure.to) &&
+        (!group.validTo || group.validTo >= closure.from);
+      const oldKinds = closure.kind ? [closure.kind] : [...new Set(section.hours.filter(group =>
+        group.label === closure.label && intersects(group)).map(group => group.kind))];
+      const sameName = groups.filter(group => group.label === closure.label && intersects(group));
+      return sameName.length > 0 && oldKinds.every(kind => sameName.some(group => group.kind === kind));
+    });
+}
+const offerKey = entry => JSON.stringify([entry.url,entry.title,entry.scope]);
+function applyReviewedDanishAdmission(section, reviewed, checkedAt) {
+  const previous = section.admission ?? [];
+  const offers = [...previous];
+  let changed = false;
+  for (const entry of reviewed ?? []) {
+    const stamp = Date.parse(entry.checkedAt);
+    if (!entry.prices?.length || !Number.isFinite(stamp) || stamp > Date.parse(checkedAt)) continue;
+    const matches = offers.flatMap((old,i) => offerKey(old) === offerKey(entry) ? [i] : []);
+    if (!matches.length) {
+      offers.push(entry);
+      changed = true;
+    } else if (matches.length === 1 && newerSource(entry,offers[matches[0]])) {
+      offers[matches[0]] = entry;
+      changed = true;
+    }
+  }
+  if (changed) section.admission = offers;
+  return changed;
+}
+
 function addReviewedVenues(candidate, seed) {
   const active = new Map(candidate.facilities.map(facility => [facility.id, facility]));
   const additions = seed.facilities.filter(facility => !active.has(facility.id));
@@ -97,13 +187,24 @@ function addReviewedVenues(candidate, seed) {
   return true;
 }
 
-function applyReviewedSections(candidate, seed, checkedAt) {
+function applyReviewedSections(candidate, seed, checkedAt, report = console.warn) {
   const validReview = (source, previous) => newerSource(source, previous) &&
     (candidate.market !== "is" || Date.parse(source.checkedAt) <= Date.parse(checkedAt));
-  const sections = new Map(seed.facilities.flatMap(facility => facility.sections.map(section => [section.id, section])));
+  const sections = new Map(seed.facilities.flatMap(facility => facility.sections.map(section => [section.id, { facility, section }])));
   let changed = false;
   for (const facility of candidate.facilities) for (const section of facility.sections) {
-    const reviewed = sections.get(section.id);
+    const reviewedEntry = sections.get(section.id);
+    const reviewed = reviewedEntry?.section;
+    // Danish 42 identity gate: reviewed hours, facts and prices apply
+    // only when the seed entry is provably this venue (name or address
+    // match, no municipality conflict), not merely filed under its id.
+    // A mismatch applies nothing for the section; last-good stays.
+    if (reviewed && isDanish42(candidate.market, facility, section) &&
+      !exactReviewedDanish42Destination(reviewedEntry.facility, reviewed, facility, section)) {
+      report(`${facility.id}: reviewed seed identity does not match catalogue venue; ` +
+        "refusing to apply hours/facts/prices, keeping last-good");
+      continue;
+    }
     if (isKouvolaVisitorReview(reviewed) && (!isKouvolaVisitorDestination(candidate.market, facility, section) ||
       !(Date.parse(reviewed.sources.visit.checkedAt) <= Date.parse(checkedAt)))) continue;
     const lahtiDestination = isLahtiVisitorDestination(candidate.market, facility, section);
@@ -151,7 +252,9 @@ function applyReviewedSections(candidate, seed, checkedAt) {
     }
     const grundarfjordur = candidate.market === "is" && facility.id === "is-sundlaug-grundarfjardar" && section.id === facility.id;
     if (!grundarfjordur && reviewed?.hours?.length && validReview(reviewed.sources?.hours, section.sources?.hours)) {
-      if (candidate.market === "is" && facility.id === "is-bylta" && section.id === facility.id) {
+      if (isDanish42(candidate.market, facility, section) && !retainsNamedDanishClosures(section, reviewed.hours)) {
+        report(facility.id + ": named verified closure would lose its programme; keeping last-good hours");
+      } else if (candidate.market === "is" && facility.id === "is-bylta" && section.id === facility.id) {
         // A facilities opening table supplies entry hours, not swimming, holidays or visitor facts.
         if (reviewed.hours.every(group => group.kind === "entry") && section.hours.every(group => group.kind === "entry")) {
           section.hours = reviewed.hours;
@@ -163,8 +266,9 @@ function applyReviewedSections(candidate, seed, checkedAt) {
           website: reviewed.website,
           hours: reviewed.hours,
           holidays: reviewed.holidays,
-          exceptions: reviewed.exceptions,
-          visit: reviewed.visit ?? section.visit,
+          exceptions: isDanish42(candidate.market, facility, section)
+            ? preserveVerifiedClosures(section.exceptions, reviewed.exceptions, reviewed.hours) : reviewed.exceptions,
+          ...(!isDanish42(candidate.market, facility, section) && { visit: reviewed.visit ?? section.visit }),
           sources: { ...section.sources, hours: reviewed.sources.hours },
         });
         changed = true;
@@ -270,6 +374,8 @@ function applyReviewedSections(candidate, seed, checkedAt) {
       section.sources = { ...section.sources, visit: reviewed.sources.visit };
       changed = true;
     }
+    if (isDanish42(candidate.market, facility, section) &&
+      applyReviewedDanishAdmission(section, reviewed?.admission, checkedAt)) changed = true;
     // The operator's advance-booking requirement applies only to Grandi Spa, not all Center Hotels.
     // Carry it into the active catalogue without replacing timetables, notices or newer booking evidence.
     const grandiPolicy = "https://www.centerhotels.com/is/hotel-grandi-reykjavik/grandi-spa";
@@ -317,7 +423,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   if (reviewedSeed) {
     validateMarketCatalogue(snapshot.market, reviewedSeed);
     const added = addReviewedVenues(candidate, reviewedSeed);
-    if (applyReviewedSections(candidate, reviewedSeed, checkedAt) || added) candidate.generatedAt = checkedAt;
+    if (applyReviewedSections(candidate, reviewedSeed, checkedAt, report) || added) candidate.generatedAt = checkedAt;
   }
   let ovreEikerSharedPage;
   // Norwegian wired venues (norwegianPools): per-venue failure records
@@ -810,19 +916,53 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         // gains morning swim 1 Jan 2027); they are assigned wholesale.
         // The pre-existing Aarhus / Copenhagen / Odense branches above
         // run first for their venues, so no venue is refreshed twice.
+        // Danish 42 identity gate: the fetched page must prove it is
+        // this venue before any refreshed hours/facts/prices apply.
+        // Throwing here is per-venue isolation: nothing is applied and
+        // last-good keeps its original timestamp. Collect-style
+        // adapters fetch pages the collector never sees, so for the
+        // cohort they must return identity evidence instead (see
+        // scripts/danish-42-identity.mjs for the contract).
+        const danish42 = danish42WiredIds.has(facility.id);
         const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
           if (danish.collect) return danish.collect({ fetchImpl, source, section, facility });
-          const html = await (danish.shareEvidence ? danishSharedPage(url) : fetchNordicSource(url, { fetchImpl }));
+          const request = danish42 ? async (destination, options) => {
+            const response = await fetchImpl(destination, options);
+            if (response.headers.get("refresh") !== null) {
+              await response.body?.cancel();
+              throw new Error("Official pool page requested a refresh; retain last-good");
+            }
+            return response;
+          } : fetchImpl;
+          const html = await (danish.shareEvidence && !danish42 ? danishSharedPage(url)
+            : fetchNordicSource(url, { fetchImpl: request }));
+          if (danish42) assertPageVenueIdentity(html, facility, url);
           const extra = danish.extra ? await danish.extra({ fetchImpl, source, html, section, facility, sharedPage: danishSharedPage }) : undefined;
           return danish.parse(html, source, facility.id, extra);
         }, danishFailures, report);
         if (parsed === undefined) continue;
+        if (danish42 && (parsed.identity !== undefined || danish.collect) &&
+          !adapterVenueIdentityMatches(parsed.identity, facility)) {
+          throw new Error(`${facility.id}: adapter identity evidence does not match catalogue venue; ` +
+            "refusing to apply hours/facts/prices, keeping last-good");
+        }
         if (!parsed.hours.length && !parsed.exceptions?.length) throw new Error("No usable timetable or dated exceptions");
-        if (parsed.closure) section.closure = parsed.closure;
+        if (danish42 && parsed.hours.length && !retainsNamedDanishClosures(section, parsed.hours)) {
+          throw new Error("Named verified closure would lose its programme; keeping last-good hours");
+        }
+        // A verified closure already on the section is never replaced
+        // by a refresh for the cohort.
+        if (parsed.closure && !(danish42 && section.closure)) section.closure = parsed.closure;
         if (parsed.hours.length === 0) {
-          section.exceptions = parsed.exceptions;
+          section.exceptions = danish42
+            ? preserveVerifiedClosures(section.exceptions, parsed.exceptions, section.hours)
+            : parsed.exceptions;
         } else {
-          Object.assign(section, { hours: parsed.hours, exceptions: parsed.exceptions ?? [], sources: { ...section.sources, hours: source,
+          Object.assign(section, { hours: parsed.hours,
+            exceptions: parsed.preserveExistingExceptions ? section.exceptions
+              : danish42 ? preserveVerifiedClosures(section.exceptions, parsed.exceptions, parsed.hours)
+              : parsed.exceptions ?? [],
+            sources: { ...section.sources, hours: source,
             ...(parsed.hoursSupplement && { hoursSupplement: parsed.hoursSupplement }) } });
           if (parsed.laneSchedule) {
             const lanes = parsed.laneSchedule;
@@ -909,7 +1049,14 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   if (applyGladsaxeVisitorFacts(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (applyFunenVisitorFacts(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (applyMariagerfjordVisitorFacts(candidate, checkedAt)) candidate.generatedAt = checkedAt;
-  if (applyReviewedPhotos(candidate.facilities)) candidate.generatedAt = checkedAt;
+  const photoSeed = candidate.market === "dk" && reviewedSeed
+    ? new Map(reviewedSeed.facilities.map(facility => [facility.id, facility])) : undefined;
+  if (applyReviewedPhotos(candidate.facilities, undefined, (facility,section) => {
+    if (!isDanish42(candidate.market,facility,section)) return "normal";
+    const reviewed = photoSeed?.get(facility.id);
+    return exactReviewedDanish42Destination(reviewed,reviewed?.sections.find(s => s.id === section.id),facility,section)
+      ? "append-only" : "skip";
+  })) candidate.generatedAt = checkedAt;
   validateMarketCatalogue(candidate.market, candidate);
   return candidate;
 }

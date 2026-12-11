@@ -1256,6 +1256,27 @@
       "source": "https://tonderhallerne.dk/",
       "publisher": "tonderhallerne.dk",
       "caption": "Exteriör"
+    },
+    {
+      "url": "https://tonderhallerne.dk/filer/25-meter-fra-vippe-scaled.jpg",
+      "source": "https://tonderhallerne.dk/svoemmehal-og-spabad/",
+      "publisher": "tonderhallerne.dk",
+      "caption": "25 m basin from diving board (filename)",
+      "cover": false
+    },
+    {
+      "url": "https://tonderhallerne.dk/filer/svoemmehallen-scaled-402x604.jpg",
+      "source": "https://tonderhallerne.dk/svoemmehal-og-spabad/",
+      "publisher": "tonderhallerne.dk",
+      "caption": "Svømmehal med vandrutsjebane",
+      "cover": false
+    },
+    {
+      "url": "https://tonderhallerne.dk/filer/svoemme-6-1-scaled-402x604.jpg",
+      "source": "https://tonderhallerne.dk/svoemmehal-og-spabad/",
+      "publisher": "tonderhallerne.dk",
+      "caption": "Børnesvømning",
+      "cover": false
     }
   ],
   "dk-birkeroed-svoemmehal": [
@@ -4051,6 +4072,27 @@
       "source": "https://www.sydthy-svbad.dk/",
       "publisher": "Sydthy Svømmebad",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/6751cd3d6b4e676e9ada13d5/88f7880f-e4a7-4c94-98dc-60a3fa67f311/rutchebane-sydthy-svoemmebad-12.jpg",
+      "source": "https://www.sydthy-svbad.dk/abningstider",
+      "publisher": "images.squarespace-cdn.com",
+      "caption": "Børn kører ned ad en indendørs vandrutsjebane",
+      "cover": false
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/6751cd3d6b4e676e9ada13d5/1cf9db36-846a-4e29-9f79-ec9a4ddf73ab/varmtvand-bassin-sydthy-svoemmebad-09.jpg",
+      "source": "https://www.sydthy-svbad.dk/",
+      "publisher": "images.squarespace-cdn.com",
+      "caption": "Børne- og voksenbørn svømmer i et indendørs svømmebad",
+      "cover": false
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/6751cd3d6b4e676e9ada13d5/1740510518832-X299857N1O62028HRZMT/babysvoemning-sydthy-svoemmehal-29.jpg",
+      "source": "https://www.sydthy-svbad.dk/",
+      "publisher": "images.squarespace-cdn.com",
+      "caption": "babysvømning",
+      "cover": false
     }
   ],
   "dk-sportium-svoemmehal": [
@@ -6191,6 +6233,20 @@
       "source": "https://arrild-svoemmehal.dk/faciliteter/badeland/",
       "publisher": "arrild-svoemmehal.dk",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://arrild-svoemmehal.dk/wp-content/uploads/Arrild_svoemmehal_5.webp",
+      "source": "https://arrild-svoemmehal.dk/faciliteter/badeland/",
+      "publisher": "arrild-svoemmehal.dk",
+      "caption": "Svømmehal",
+      "cover": false
+    },
+    {
+      "url": "https://arrild-svoemmehal.dk/wp-content/uploads/wellness1.webp",
+      "source": "https://arrild-svoemmehal.dk/faciliteter/wellness/",
+      "publisher": "arrild-svoemmehal.dk",
+      "caption": "wellness",
+      "cover": false
     }
   ],
   "dk-saeby-svoemmebad": [
@@ -7207,6 +7263,20 @@
       "source": "https://www.destinationtrekantomraadet.dk/destination-trekantomraadet/planlaeg-din-tur/magion-svoemmehal-svoemmehal-med-plads-til-baade-afslapning-og-aktiv-motion-i-grindsted-gdk727889",
       "publisher": "destinationtrekantomraadet.dk",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.magion.dk/media/3348/dsc06904.jpg?anchor=center&mode=crop&width=933&height=545&rnd=134193418480000000",
+      "source": "https://www.magion.dk/svoemmehallen/",
+      "publisher": "www.magion.dk",
+      "caption": "pool hall (unverified caption)",
+      "cover": false
+    },
+    {
+      "url": "https://www.magion.dk/media/3306/dsc06971.jpg?anchor=center&mode=crop&width=933&height=545&rnd=134193418480000000",
+      "source": "https://www.magion.dk/svoemmehallen/",
+      "publisher": "www.magion.dk",
+      "caption": "25m pool section",
+      "cover": false
     }
   ],
   "dk-hobro-svoemmehal": [
@@ -8185,6 +8255,20 @@
       "source": "https://www.visitvesterhavet.com/northsea/north-sea-vacation/helle-hallen-swimming-pool-playground-ball-games-disc-golf-accommodation-gdk1130820",
       "publisher": "visitvesterhavet.com",
       "caption": "Exteriör"
+    },
+    {
+      "url": "https://hellehallen.dk/wp-content/uploads/2024/12/helle-svoemmehal-svoemning-2.png",
+      "source": "https://hellehallen.dk/svoemmehal/",
+      "publisher": "hellehallen.dk",
+      "caption": "helle svømmehal svømning (2)",
+      "cover": false
+    },
+    {
+      "url": "https://hellehallen.dk/wp-content/uploads/2024/09/image00029.jpeg",
+      "source": "https://hellehallen.dk/",
+      "publisher": "hellehallen.dk",
+      "caption": "centre",
+      "cover": false
     }
   ],
   "dk-viking": [
@@ -9230,6 +9314,20 @@
       "source": "https://formogfritid.dk/",
       "publisher": "formogfritid.dk",
       "caption": "Lekbassäng"
+    },
+    {
+      "url": "https://www.formogfritid.dk/app/webroot/_resized/uploads/formogfritid/billeder/190705_spp_2438-f0f5020aa3cefde08c7b5ef2de13741a.jpg",
+      "source": "https://www.formogfritid.dk/svoemmehal",
+      "publisher": "www.formogfritid.dk",
+      "caption": "pool",
+      "cover": false
+    },
+    {
+      "url": "https://www.formogfritid.dk/app/webroot/_resized/uploads/formogfritid/billeder/190705_spp_2455-7bf7e65dbb9f898de73eb45778949d59.jpg",
+      "source": "https://www.formogfritid.dk/svoemmehal",
+      "publisher": "www.formogfritid.dk",
+      "caption": "pool",
+      "cover": false
     }
   ],
   "dk-skagen-kultur-og-fritidscenter": [
