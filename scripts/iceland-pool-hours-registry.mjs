@@ -253,6 +253,8 @@ export const icelandPools = descriptors
       slug: entry.slug,
       url: entry.url,
       ...(entry.extraUrl ? { extraUrl: entry.extraUrl } : {}),
+      ...(entry.destination || entry.matches ? { destination: entry.destination ?? entry.matches } : {}),
+      ...(entry.owns ? { owns: entry.owns } : {}),
       ...(entry.extra ? { extra: entry.extra } : {}),
       ...(entry.collect ? { collect: (source, options) => entry.collect(source, entry.slug, options) } : {}),
       parse,

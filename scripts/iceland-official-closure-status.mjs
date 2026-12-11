@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { assertVisibleIcelandHoursDocument, isVisibleIcelandEvidence } from "./iceland-operating-notices.mjs";
 import { readSourceResponse } from "./source-response.mjs";
 import { dateIn, ICELAND_TZ } from "./iceland-pool-hours-shared.mjs";
 
@@ -9,7 +10,8 @@ const hraunsnef = Object.freeze({ id: "is-hraunsnef-natturubod", url: "https://w
 export const icelandOfficialClosures = Object.freeze([beerSpa, reykholt, hraunsnef]);
 
 const normalize = text => text.replace(/\s+/gu, " ").trim();
-const exact = ($, selector, text) => $(selector).filter((_, node) => normalize($(node).text()) === text).length === 1;
+const exact = ($, selector, text) => $(selector).filter((_, node) =>
+  isVisibleIcelandEvidence($,node) && normalize($(node).text()) === text).length === 1;
 
 export async function fetchIcelandOfficialClosure(descriptor, checkedAt, fetchImpl = globalThis.fetch) {
   const official = icelandOfficialClosures.find(({ id, url }) => descriptor?.id === id && descriptor?.url === url);
@@ -26,7 +28,8 @@ export async function fetchIcelandOfficialClosure(descriptor, checkedAt, fetchIm
     await response.body?.cancel();
     throw new Error("Unexpected Iceland closure source response");
   }
-  const $ = load(await readSourceResponse(response, "html"));
+  const html = await readSourceResponse(response, "html");
+  const $ = load(assertVisibleIcelandHoursDocument(html));
   const closure = { url: official.url, ongoing: true };
   if (official === beerSpa) {
     // The operator posts a public announcement on its password landing page.
@@ -45,7 +48,7 @@ export async function fetchIcelandOfficialClosure(descriptor, checkedAt, fetchIm
     closure.text = "Sundlaugin og líkamsræktin í Reykholti eru lokaðar vegna framkvæmda. Íþróttahúsið er opið.";
     closure.unavailableAmenities = ["gym"];
   } else {
-    const baths = $("h2").filter((_, node) => normalize($(node).text()) === "🛁 Náttúruböð");
+    const baths = $("h2").filter((_, node) => isVisibleIcelandEvidence($,node) && normalize($(node).text()) === "🛁 Náttúruböð");
     if (baths.length !== 1 || !normalize(baths.parent().text()).endsWith("Desember & janúar Lokað")) {
       throw new Error("Hraunsnef bathing closure row changed");
     }
