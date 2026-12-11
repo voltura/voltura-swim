@@ -54,13 +54,13 @@ export function parseCopenhagenPool(html, source) {
 
 export const kaiPoolId = "dk-kai-vandkulturhuset-papiroeen";
 export const kaiStatusUrl = "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai";
-export const kaiHoursUrl = "https://kai.kk.dk/vand";
+export const kaiHoursUrl = "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da";
 
 export function parseKaiPool(hoursHtml, statusHtml, source, sections) {
   const $ = load(hoursHtml);
   const normalized = value => value.replace(/\s+/gu, " ").trim();
   const schedule = $("main p").toArray().map(node => normalized($(node).text()))
-    .map(line => /^KAI holder åbnet hver dag kl\. (\d{2})(?:\.(\d{2}))?[-–](\d{2})(?:\.(\d{2}))?\.$/u.exec(line)).filter(Boolean);
+    .map(line => /^KAIs svømmehal har åbnet hver dag kl\. (\d{1,2})(?:[.:](\d{2}))?\s*[-–]\s*(\d{1,2})(?:[.:](\d{2}))?(?:[,.]|$)/u.exec(line)).filter(Boolean);
   if (schedule.length !== 1) throw new Error("Missing KAI regular public swim timetable");
   const interval = (sh, sm, eh, em) => {
     const start = asMinutes(sh, sm ?? 0);
@@ -72,7 +72,9 @@ export function parseKaiPool(hoursHtml, statusHtml, source, sections) {
   const status = load(statusHtml);
   const operations = status("main h2").filter((_, node) => normalized(status(node).text()) === "Driftsinfo");
   const activeNotice = normalized(operations.next("div").text());
-  if (operations.length !== 1 || !/^(?:Normal drift|Dampbadet er midlertidigt lukket pga\. tekniske (?:udfordringer|hensyn)\.?)$/u.test(activeNotice)) {
+  const onsenClosed = /^Onsen-badet er desværre lukket pga\. tekniske problemer\.?$/u.test(activeNotice);
+  if (operations.length !== 1 || !onsenClosed &&
+      !/^(?:Normal drift|Dampbadet er midlertidigt lukket pga\. tekniske (?:udfordringer|hensyn)\.?)$/u.test(activeNotice)) {
     throw new Error("KAI operating notice needs review");
   }
   const notices = status("main li").toArray().map(node => normalized(status(node).text()));
@@ -81,7 +83,7 @@ export function parseKaiPool(hoursHtml, statusHtml, source, sections) {
     throw new Error("KAI pool-specific hours need review");
   }
   if (!(regular.start < 480 && regular.end > 840)) throw new Error("KAI pool-specific hours exceed regular opening hours");
-  const holidays = $("main h3").filter((_, node) => normalized($(node).text()) === "Ændrede åbningstider over julen");
+  const holidays = $("main h4").filter((_, node) => normalized($(node).text()) === "Ændrede åbningstider over julen");
   const holidayRows = holidays.next("ul").children("li");
   if (holidays.length > 1 || holidays.length && !holidayRows.length) throw new Error("Missing KAI holiday hours");
   const published = new Map();
@@ -100,14 +102,21 @@ export function parseKaiPool(hoursHtml, statusHtml, source, sections) {
       override.from >= today && Array.isArray(override.intervals) && !published.has(override.from));
   if (missing) throw new Error("Missing previously verified KAI holiday hours for " + missing.from);
   return sections.filter(section => !section.reservationOnly).map(section => {
-    const hours = section.hours.map(group => {
+    const hours = section.hours.filter(group => group.label !== "Onsen-bad").flatMap(group => {
       const week = Array.from({ length: 7 }, () => [regular]);
       if (group.label === "Motionsbassin") week[1] = [{ ...regular, start: 480 }];
-      if (group.label === "Dalbassin og Onsen") week[2] = [{ ...regular, end: 600 }, { ...regular, start: 840 }];
-      return { ...group, week, source };
+      if (group.label !== "Dalbassin og Onsen" && group.label !== "Dalbassin") return [{ ...group, week, source }];
+      week[2] = [{ ...regular, end: 600 }, { ...regular, start: 840 }];
+      const dal = { ...group, label: "Dalbassin", poolName: "Dalbassin", week, source };
+      return onsenClosed ? [dal] : [dal, { ...dal, label: "Onsen-bad", poolName: "Onsen-bad" }];
     });
     const exceptions = section.exceptions.filter(override => override.kind !== "swim" ||
       override.from !== override.to || override.label || !published.has(override.from));
-    return { section, hours, exceptions: [...exceptions, ...published.values()] };
+    const onsenNotice = "Onsen-badet er midlertidigt lukket.";
+    const notices = section.notices.filter(notice => notice.url !== kaiStatusUrl || notice.text !== onsenNotice);
+    if (onsenClosed && section.pools.some(pool => pool.name === "Onsen-bad")) {
+      notices.push({ text: onsenNotice, url: kaiStatusUrl, from: today, to: today });
+    }
+    return { section, hours, exceptions: [...exceptions, ...published.values()], notices };
   });
 }

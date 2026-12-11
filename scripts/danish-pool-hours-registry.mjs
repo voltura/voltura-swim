@@ -3,6 +3,11 @@ import { greveHilleroedPools } from "./greve-hilleroed-pool-hours.mjs";
 import { easternMunicipalPools } from "./danish-eastern-municipal-hours.mjs";
 import { bornholmPools } from "./bornholm-pool-hours.mjs";
 import { holbaekGriffenPools } from "./holbaek-griffen-hours.mjs";
+import { hoersholmPool } from "./hoersholm-pool.mjs";
+import { hjortespringbadetPool } from "./hjortespringbadet-hours.mjs";
+import { horsensId, horsensUrl, parseHorsensPool } from "./horsens-pool-hours.mjs";
+import { faaborgPool } from "./faaborg-pool-hours.mjs";
+import { lyngbyPool } from "./danish-gapfill-round5-pool-hours.mjs";
 // Wired registry — scripts/prepare-nordic-catalogue.mjs refreshes exactly
 // these Danish venues. One entry per venue: { id, url, parse, extra? } where `id`
 // is the catalogue facility id in public/pilots/dk/catalog.v1.json, `url`
@@ -25,7 +30,7 @@ import { holbaekGriffenPools } from "./holbaek-griffen-hours.mjs";
 // production (the PR's own rule); a changed page throws, never publishes
 // wrong hours.
 //
-// NOT wired (10):
+// NOT wired:
 // - dk-oerestad-svoemmehal (Ørestad): date-gated — the parser throws
 //   until the 14 Dec 2026 public opening by design. Re-wire on/after
 //   14 Dec 2026.
@@ -46,10 +51,6 @@ import { holbaekGriffenPools } from "./holbaek-griffen-hours.mjs";
 // - dk-sjoerring-svoemmehal (Sjørring): no catalogue id, watch-only
 //   parser that never publishes hours (Thursday free-swim time is
 //   unpublished anywhere).
-// - dk-lyngby-svoemmehal (Lyngby): status-only parser (returns
-//   { status }, no hours) — hall closes 14 Dec 2026 for roof
-//   renovation, expected reopening 1 Sep 2027. Needs a status ->
-//   closure-exceptions mapping decision before wiring.
 // - dk-hasle-vandland (Hasle Vandland) and dk-borup-varmtvandsbassin
 //   (Borup): UNMAPPED — no catalogue facility exists for either venue
 //   (checked by name 2026-12-09; Borupgaard Spa and Haslev Svømmehal
@@ -140,6 +141,11 @@ import { alhedeHedenstedPools } from './danish-alhede-hedensted-hours.mjs';
 import { easternSchoolPools } from './eastern-school-pool-hours.mjs';
 
 export const danishPools = [
+  faaborgPool,
+  hjortespringbadetPool,
+  { id: horsensId, url: horsensUrl, parse: parseHorsensPool },
+  hoersholmPool,
+  lyngbyPool,
   solroedPool,
   ...denmarkPublicHoursPools,
   dgiVejlePool,

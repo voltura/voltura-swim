@@ -988,8 +988,8 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         }
       } else if (kai) {
         const [regular, status] = await Promise.all([requiredPage(url), requiredPage(supplementaryUrl)]);
-        for (const { section: pool, hours, exceptions } of parseKaiPool(regular, status, source, facility.sections)) {
-          Object.assign(pool, { hours, exceptions, sources: { ...pool.sources, hours: source,
+        for (const { section: pool, hours, exceptions, notices } of parseKaiPool(regular, status, source, facility.sections)) {
+          Object.assign(pool, { hours, exceptions, notices, sources: { ...pool.sources, hours: source,
             hoursSupplement: { url: kaiStatusUrl, checkedAt } } });
         }
       } else if (oulu) {
@@ -1179,17 +1179,24 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           throw new Error(`${facility.id}: adapter identity evidence does not match catalogue venue; ` +
             "refusing to apply hours/facts/prices, keeping last-good");
         }
-        if (!parsed.hours.length && !parsed.exceptions?.length) throw new Error("No usable timetable or dated exceptions");
+        if (!parsed.hours.length && !parsed.exceptions?.length && !parsed.closure) {
+          throw new Error("No usable timetable, dated exceptions or closure");
+        }
         if (danish42 && parsed.hours.length && !retainsNamedVerifiedClosures(section, parsed.hours)) {
           throw new Error("Named verified closure would lose its programme; keeping last-good hours");
         }
         // A verified closure already on the section is never replaced
         // by a refresh for the cohort.
-        if (parsed.closure && !(danish42 && section.closure)) section.closure = parsed.closure;
+        if (parsed.closure && !(danish42 && section.closure)) {
+          section.closure = parsed.closure;
+          if (!parsed.hours.length) section.sources.status = source;
+        }
         if (parsed.hours.length === 0) {
-          section.exceptions = danish42
-            ? preserveVerifiedClosures(section.exceptions, parsed.exceptions, section.hours)
-            : parsed.exceptions;
+          if (parsed.exceptions?.length) {
+            section.exceptions = danish42
+              ? preserveVerifiedClosures(section.exceptions, parsed.exceptions, section.hours)
+              : parsed.exceptions;
+          }
         } else {
           Object.assign(section, { hours: parsed.hours,
             exceptions: parsed.preserveExistingExceptions ? section.exceptions
@@ -1201,6 +1208,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
             const lanes = parsed.laneSchedule;
             section.schedules = [...section.schedules.filter(item => item.title !== lanes.title || item.url !== lanes.url), lanes];
           }
+          danish.applyDetails?.(facility, section, parsed);
         }
       } else if (finnish) {
         if (finnish.destination && !finnish.destination(facility,section)) continue;

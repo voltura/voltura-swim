@@ -2677,125 +2677,62 @@
                 [
                   {
                     "start": 360,
-                    "end": 440
-                  },
-                  {
-                    "start": 440,
-                    "end": 460,
-                    "restricted": true,
-                    "ticketSalesClosed": true,
-                    "note": "Billetsalget lukker 40 min før lukketid; der kaldes op af vandet 20 min før lukketid."
+                    "end": 460
                   },
                   {
                     "start": 660,
-                    "end": 1220
-                  },
-                  {
-                    "start": 1220,
-                    "end": 1240,
-                    "restricted": true,
-                    "ticketSalesClosed": true,
-                    "note": "Billetsalget lukker 40 min før lukketid; der kaldes op af vandet 20 min før lukketid."
+                    "end": 1240
                   }
                 ],
                 [
                   {
                     "start": 360,
-                    "end": 1220
-                  },
-                  {
-                    "start": 1220,
-                    "end": 1240,
-                    "restricted": true,
-                    "ticketSalesClosed": true,
-                    "note": "Billetsalget lukker 40 min før lukketid; der kaldes op af vandet 20 min før lukketid."
+                    "end": 1240
                   }
                 ],
                 [
                   {
                     "start": 360,
-                    "end": 440
-                  },
-                  {
-                    "start": 440,
-                    "end": 460,
-                    "restricted": true,
-                    "ticketSalesClosed": true,
-                    "note": "Billetsalget lukker 40 min før lukketid; der kaldes op af vandet 20 min før lukketid."
+                    "end": 460
                   },
                   {
                     "start": 660,
-                    "end": 1220
-                  },
-                  {
-                    "start": 1220,
-                    "end": 1240,
-                    "restricted": true,
-                    "ticketSalesClosed": true,
-                    "note": "Billetsalget lukker 40 min før lukketid; der kaldes op af vandet 20 min før lukketid."
+                    "end": 1240
                   }
                 ],
                 [
                   {
                     "start": 360,
-                    "end": 1220
-                  },
-                  {
-                    "start": 1220,
-                    "end": 1240,
-                    "restricted": true,
-                    "ticketSalesClosed": true,
-                    "note": "Billetsalget lukker 40 min før lukketid; der kaldes op af vandet 20 min før lukketid."
+                    "end": 1240
                   }
                 ],
                 [
                   {
                     "start": 420,
-                    "end": 1100
-                  },
-                  {
-                    "start": 1100,
-                    "end": 1120,
-                    "restricted": true,
-                    "ticketSalesClosed": true,
-                    "note": "Billetsalget lukker 40 min før lukketid; der kaldes op af vandet 20 min før lukketid."
+                    "end": 1120
                   }
                 ],
                 [
                   {
                     "start": 480,
-                    "end": 920
-                  },
-                  {
-                    "start": 920,
-                    "end": 940,
-                    "restricted": true,
-                    "ticketSalesClosed": true,
-                    "note": "Billetsalget lukker 40 min før lukketid; der kaldes op af vandet 20 min før lukketid."
+                    "end": 940
                   }
                 ],
                 [
                   {
                     "start": 480,
-                    "end": 920
-                  },
-                  {
-                    "start": 920,
-                    "end": 940,
-                    "restricted": true,
-                    "ticketSalesClosed": true,
-                    "note": "Billetsalget lukker 40 min før lukketid; der kaldes op af vandet 20 min før lukketid."
+                    "end": 940
                   }
                 ]
               ],
-              "validFrom": "2026-12-11",
-              "validTo": "2027-02-28",
-              "notes": [],
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-31",
               "source": {
                 "url": "https://forumhorsens.dk/aqua-forum/aabningstider/",
-                "checkedAt": "2026-12-11T12:00:00.000Z"
+                "checkedAt": "2026-12-11T17:26:38.720Z"
               },
-              "facilityOnly": true
+              "notes": [],
+              "poolName": "Motionsbassin"
             },
             {
               "label": "50m bassin",
@@ -2804,47 +2741,75 @@
                 [
                   {
                     "start": 840,
-                    "end": 960
+                    "end": 960,
+                    "note": "4 baner"
                   },
                   {
                     "start": 960,
-                    "end": 1080
+                    "end": 1080,
+                    "note": "2 baner"
                   }
                 ],
-                null,
-                null,
+                [],
+                [],
                 [
                   {
                     "start": 840,
-                    "end": 960
+                    "end": 960,
+                    "note": "4 baner"
                   },
                   {
                     "start": 960,
-                    "end": 1080
+                    "end": 1080,
+                    "note": "2 baner"
                   }
                 ],
-                null,
+                [],
                 [
                   {
                     "start": 630,
-                    "end": 960
+                    "end": 940,
+                    "note": "4 baner"
                   }
                 ],
                 [
                   {
                     "start": 630,
-                    "end": 960
+                    "end": 940,
+                    "note": "4 baner"
                   }
                 ]
               ],
-              "validFrom": "2026-12-11",
-              "validTo": "2027-02-28",
-              "notes": [],
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-31",
               "source": {
                 "url": "https://forumhorsens.dk/aqua-forum/aabningstider/",
-                "checkedAt": "2026-12-11T12:00:00.000Z"
+                "checkedAt": "2026-12-11T17:26:38.720Z"
               },
-              "poolLength": 50
+              "notes": [],
+              "poolName": "50 m bassin"
+            },
+            {
+              "label": "Sidste indgang ikke bekræftet",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://forumhorsens.dk/aqua-forum/aabningstider/",
+                "checkedAt": "2026-12-11T17:26:38.720Z"
+              },
+              "notes": [
+                "Billetsalget lukker 40 min før lukketid. Der kaldes op af vandet 20 minutter før lukketid."
+              ]
             },
             {
               "label": "Velværebassin",
@@ -2853,7 +2818,7 @@
                 [
                   {
                     "start": 360,
-                    "end": 480
+                    "end": 460
                   },
                   {
                     "start": 840,
@@ -2869,52 +2834,32 @@
                 [
                   {
                     "start": 360,
-                    "end": 480
+                    "end": 460
                   }
                 ],
-                null,
-                null,
+                [],
+                [],
                 [
                   {
                     "start": 480,
-                    "end": 960
+                    "end": 940
                   }
                 ],
                 [
                   {
                     "start": 480,
-                    "end": 960
+                    "end": 940
                   }
                 ]
               ],
-              "validFrom": "2026-12-11",
-              "validTo": "2027-02-28",
+              "validFrom": "2026-12-10",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://forumhorsens.dk/aqua-forum/aabningstider/",
+                "checkedAt": "2026-12-11T17:26:38.720Z"
+              },
               "notes": [],
-              "source": {
-                "url": "https://forumhorsens.dk/aqua-forum/aabningstider/",
-                "checkedAt": "2026-12-11T12:00:00.000Z"
-              },
               "poolName": "Velværebassin"
-            },
-            {
-              "kind": "entry",
-              "label": "Sidste indgang ikke bekræftet",
-              "week": [
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null
-              ],
-              "validFrom": "2026-12-11",
-              "validTo": "2027-02-28",
-              "source": {
-                "url": "https://forumhorsens.dk/aqua-forum/aabningstider/",
-                "checkedAt": "2026-12-11T12:00:00.000Z"
-              },
-              "notes": []
             }
           ],
           "holidays": [],
@@ -2922,43 +2867,435 @@
             {
               "from": "2026-12-11",
               "to": "2026-12-11",
-              "label": "Aqua Forum",
               "kind": "swim",
-              "unconfirmed": true
+              "label": "Aqua Forum",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1060
+                }
+              ]
             },
             {
               "from": "2026-12-21",
               "to": "2026-12-21",
-              "label": "Aqua Forum",
               "kind": "swim",
+              "label": "Aqua Forum",
               "intervals": [
                 {
                   "start": 420,
-                  "end": 1140
+                  "end": 1120
+                }
+              ]
+            },
+            {
+              "from": "2026-12-21",
+              "to": "2026-12-21",
+              "kind": "swim",
+              "label": "50m bassin",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 600
+                },
+                {
+                  "start": 900,
+                  "end": 1120
+                }
+              ]
+            },
+            {
+              "from": "2026-12-21",
+              "to": "2026-12-21",
+              "kind": "swim",
+              "label": "Velværebassin",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1120
                 }
               ]
             },
             {
               "from": "2026-12-22",
               "to": "2026-12-22",
-              "label": "Aqua Forum",
               "kind": "swim",
+              "label": "Aqua Forum",
               "intervals": [
                 {
                   "start": 420,
-                  "end": 1140
+                  "end": 1120
+                }
+              ]
+            },
+            {
+              "from": "2026-12-22",
+              "to": "2026-12-22",
+              "kind": "swim",
+              "label": "50m bassin",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 600
+                },
+                {
+                  "start": 900,
+                  "end": 1120
+                }
+              ]
+            },
+            {
+              "from": "2026-12-22",
+              "to": "2026-12-22",
+              "kind": "swim",
+              "label": "Velværebassin",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1120
                 }
               ]
             },
             {
               "from": "2026-12-23",
               "to": "2026-12-23",
-              "label": "Aqua Forum",
               "kind": "swim",
+              "label": "Aqua Forum",
               "intervals": [
                 {
                   "start": 420,
-                  "end": 1140
+                  "end": 1120
+                }
+              ]
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "label": "50m bassin",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 600
+                },
+                {
+                  "start": 900,
+                  "end": 1120
+                }
+              ]
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "label": "Velværebassin",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1120
+                }
+              ]
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "entry",
+              "label": "Sidste indgang ikke bekræftet",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "entry",
+              "label": "Sidste indgang ikke bekræftet",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "entry",
+              "label": "Sidste indgang ikke bekræftet",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "kind": "swim",
+              "label": "Aqua Forum",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 940
+                }
+              ]
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "kind": "swim",
+              "label": "50m bassin",
+              "intervals": [
+                {
+                  "start": 630,
+                  "end": 940
+                }
+              ]
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "kind": "swim",
+              "label": "Velværebassin",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 940
+                }
+              ]
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "kind": "swim",
+              "label": "Aqua Forum",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1120
+                }
+              ]
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "kind": "swim",
+              "label": "50m bassin",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 600
+                },
+                {
+                  "start": 900,
+                  "end": 1120
+                }
+              ]
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "kind": "swim",
+              "label": "Velværebassin",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1120
+                }
+              ]
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "kind": "swim",
+              "label": "Aqua Forum",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1120
+                }
+              ]
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "kind": "swim",
+              "label": "50m bassin",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 600
+                },
+                {
+                  "start": 900,
+                  "end": 1120
+                }
+              ]
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "kind": "swim",
+              "label": "Velværebassin",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1120
+                }
+              ]
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "kind": "swim",
+              "label": "Aqua Forum",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1120
+                }
+              ]
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "kind": "swim",
+              "label": "50m bassin",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 600
+                },
+                {
+                  "start": 900,
+                  "end": 1120
+                }
+              ]
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "kind": "swim",
+              "label": "Velværebassin",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1120
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "entry",
+              "label": "Sidste indgang ikke bekræftet",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "entry",
+              "label": "Sidste indgang ikke bekræftet",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-02",
+              "kind": "swim",
+              "label": "Aqua Forum",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 940
+                }
+              ]
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-02",
+              "kind": "swim",
+              "label": "50m bassin",
+              "intervals": [
+                {
+                  "start": 630,
+                  "end": 940
+                }
+              ]
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-02",
+              "kind": "swim",
+              "label": "Velværebassin",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 940
+                }
+              ]
+            },
+            {
+              "from": "2027-01-03",
+              "to": "2027-01-03",
+              "kind": "swim",
+              "label": "Aqua Forum",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 940
+                }
+              ]
+            },
+            {
+              "from": "2027-01-03",
+              "to": "2027-01-03",
+              "kind": "swim",
+              "label": "50m bassin",
+              "intervals": [
+                {
+                  "start": 630,
+                  "end": 940
+                }
+              ]
+            },
+            {
+              "from": "2027-01-03",
+              "to": "2027-01-03",
+              "kind": "swim",
+              "label": "Velværebassin",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 940
+                }
+              ]
+            },
+            {
+              "from": "2027-01-04",
+              "to": "2027-01-04",
+              "kind": "swim",
+              "label": "Aqua Forum",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1120
+                }
+              ]
+            },
+            {
+              "from": "2027-01-04",
+              "to": "2027-01-04",
+              "kind": "swim",
+              "label": "50m bassin",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 600
+                },
+                {
+                  "start": 900,
+                  "end": 1120
+                }
+              ]
+            },
+            {
+              "from": "2027-01-04",
+              "to": "2027-01-04",
+              "kind": "swim",
+              "label": "Velværebassin",
+              "intervals": [
+                {
+                  "start": 420,
+                  "end": 1120
                 }
               ]
             },
@@ -2984,54 +3321,6 @@
               "intervals": []
             },
             {
-              "from": "2026-12-27",
-              "to": "2026-12-27",
-              "label": "Aqua Forum",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 480,
-                  "end": 960
-                }
-              ]
-            },
-            {
-              "from": "2026-12-28",
-              "to": "2026-12-28",
-              "label": "Aqua Forum",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 420,
-                  "end": 1140
-                }
-              ]
-            },
-            {
-              "from": "2026-12-29",
-              "to": "2026-12-29",
-              "label": "Aqua Forum",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 420,
-                  "end": 1140
-                }
-              ]
-            },
-            {
-              "from": "2026-12-30",
-              "to": "2026-12-30",
-              "label": "Aqua Forum",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 420,
-                  "end": 1140
-                }
-              ]
-            },
-            {
               "from": "2026-12-31",
               "to": "2026-12-31",
               "label": "Aqua Forum",
@@ -3044,78 +3333,6 @@
               "label": "Aqua Forum",
               "kind": "swim",
               "intervals": []
-            },
-            {
-              "from": "2027-01-02",
-              "to": "2027-01-02",
-              "label": "Aqua Forum",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 480,
-                  "end": 960
-                }
-              ]
-            },
-            {
-              "from": "2027-01-03",
-              "to": "2027-01-03",
-              "label": "Aqua Forum",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 480,
-                  "end": 960
-                }
-              ]
-            },
-            {
-              "from": "2027-01-04",
-              "to": "2027-01-04",
-              "label": "Aqua Forum",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 420,
-                  "end": 1140
-                }
-              ]
-            },
-            {
-              "from": "2026-12-21",
-              "to": "2026-12-21",
-              "label": "Velværebassin",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 420,
-                  "end": 1140
-                }
-              ]
-            },
-            {
-              "from": "2026-12-22",
-              "to": "2026-12-22",
-              "label": "Velværebassin",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 420,
-                  "end": 1140
-                }
-              ]
-            },
-            {
-              "from": "2026-12-23",
-              "to": "2026-12-23",
-              "label": "Velværebassin",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 420,
-                  "end": 1140
-                }
-              ]
             },
             {
               "from": "2026-12-24",
@@ -3139,54 +3356,6 @@
               "intervals": []
             },
             {
-              "from": "2026-12-27",
-              "to": "2026-12-27",
-              "label": "Velværebassin",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 480,
-                  "end": 960
-                }
-              ]
-            },
-            {
-              "from": "2026-12-28",
-              "to": "2026-12-28",
-              "label": "Velværebassin",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 420,
-                  "end": 1140
-                }
-              ]
-            },
-            {
-              "from": "2026-12-29",
-              "to": "2026-12-29",
-              "label": "Velværebassin",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 420,
-                  "end": 1140
-                }
-              ]
-            },
-            {
-              "from": "2026-12-30",
-              "to": "2026-12-30",
-              "label": "Velværebassin",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 420,
-                  "end": 1140
-                }
-              ]
-            },
-            {
               "from": "2026-12-31",
               "to": "2026-12-31",
               "label": "Velværebassin",
@@ -3199,90 +3368,6 @@
               "label": "Velværebassin",
               "kind": "swim",
               "intervals": []
-            },
-            {
-              "from": "2027-01-02",
-              "to": "2027-01-02",
-              "label": "Velværebassin",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 480,
-                  "end": 960
-                }
-              ]
-            },
-            {
-              "from": "2027-01-03",
-              "to": "2027-01-03",
-              "label": "Velværebassin",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 480,
-                  "end": 960
-                }
-              ]
-            },
-            {
-              "from": "2027-01-04",
-              "to": "2027-01-04",
-              "label": "Velværebassin",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 420,
-                  "end": 1140
-                }
-              ]
-            },
-            {
-              "from": "2026-12-21",
-              "to": "2026-12-21",
-              "label": "50m bassin",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 420,
-                  "end": 600
-                },
-                {
-                  "start": 900,
-                  "end": 1140
-                }
-              ]
-            },
-            {
-              "from": "2026-12-22",
-              "to": "2026-12-22",
-              "label": "50m bassin",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 420,
-                  "end": 600
-                },
-                {
-                  "start": 900,
-                  "end": 1140
-                }
-              ]
-            },
-            {
-              "from": "2026-12-23",
-              "to": "2026-12-23",
-              "label": "50m bassin",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 420,
-                  "end": 600
-                },
-                {
-                  "start": 900,
-                  "end": 1140
-                }
-              ]
             },
             {
               "from": "2026-12-24",
@@ -3306,66 +3391,6 @@
               "intervals": []
             },
             {
-              "from": "2026-12-27",
-              "to": "2026-12-27",
-              "label": "50m bassin",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 630,
-                  "end": 960
-                }
-              ]
-            },
-            {
-              "from": "2026-12-28",
-              "to": "2026-12-28",
-              "label": "50m bassin",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 420,
-                  "end": 600
-                },
-                {
-                  "start": 900,
-                  "end": 1140
-                }
-              ]
-            },
-            {
-              "from": "2026-12-29",
-              "to": "2026-12-29",
-              "label": "50m bassin",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 420,
-                  "end": 600
-                },
-                {
-                  "start": 900,
-                  "end": 1140
-                }
-              ]
-            },
-            {
-              "from": "2026-12-30",
-              "to": "2026-12-30",
-              "label": "50m bassin",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 420,
-                  "end": 600
-                },
-                {
-                  "start": 900,
-                  "end": 1140
-                }
-              ]
-            },
-            {
               "from": "2026-12-31",
               "to": "2026-12-31",
               "label": "50m bassin",
@@ -3378,46 +3403,6 @@
               "label": "50m bassin",
               "kind": "swim",
               "intervals": []
-            },
-            {
-              "from": "2027-01-02",
-              "to": "2027-01-02",
-              "label": "50m bassin",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 630,
-                  "end": 960
-                }
-              ]
-            },
-            {
-              "from": "2027-01-03",
-              "to": "2027-01-03",
-              "label": "50m bassin",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 630,
-                  "end": 960
-                }
-              ]
-            },
-            {
-              "from": "2027-01-04",
-              "to": "2027-01-04",
-              "label": "50m bassin",
-              "kind": "swim",
-              "intervals": [
-                {
-                  "start": 420,
-                  "end": 600
-                },
-                {
-                  "start": 900,
-                  "end": 1140
-                }
-              ]
             }
           ],
           "notices": [],
@@ -3536,7 +3521,7 @@
           "sources": {
             "hours": {
               "url": "https://forumhorsens.dk/aqua-forum/aabningstider/",
-              "checkedAt": "2026-12-11T12:00:00.000Z"
+              "checkedAt": "2026-12-11T17:26:38.720Z"
             },
             "facts": {
               "url": "https://forumhorsens.dk/aqua-forum/aabningstider/",
@@ -13286,9 +13271,538 @@
             10.2487033
           ],
           "website": "https://forumfaaborg.dk/svoemmehal/",
-          "hours": [],
+          "hours": [
+            {
+              "label": "25 m bassin",
+              "poolName": "25 m bassin",
+              "poolLength": 25,
+              "kind": "swim",
+              "validFrom": "2026-10-19",
+              "validTo": "2026-12-20",
+              "source": {
+                "url": "https://forumfaaborg.dk/wp-content/uploads/2026/11/SVH_efteraar2026_rettet.pdf",
+                "checkedAt": "2026-12-11T17:26:38.720Z"
+              },
+              "notes": [],
+              "week": [
+                [
+                  {
+                    "start": 360,
+                    "end": 465
+                  },
+                  {
+                    "start": 840,
+                    "end": 900
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 585
+                  },
+                  {
+                    "start": 660,
+                    "end": 750
+                  },
+                  {
+                    "start": 840,
+                    "end": 930
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 750
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 585
+                  },
+                  {
+                    "start": 840,
+                    "end": 930
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 585
+                  },
+                  {
+                    "start": 660,
+                    "end": 690
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 525
+                  },
+                  {
+                    "start": 720,
+                    "end": 840
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 840
+                  }
+                ]
+              ]
+            },
+            {
+              "label": "Varmtvandsbassin",
+              "poolName": "Varmtvandsbassin",
+              "kind": "swim",
+              "validFrom": "2026-10-19",
+              "validTo": "2026-12-20",
+              "source": {
+                "url": "https://forumfaaborg.dk/wp-content/uploads/2026/11/SVH_efteraar2026_rettet.pdf",
+                "checkedAt": "2026-12-11T17:26:38.720Z"
+              },
+              "notes": [],
+              "week": [
+                [
+                  {
+                    "start": 360,
+                    "end": 465
+                  },
+                  {
+                    "start": 720,
+                    "end": 870
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 525
+                  },
+                  {
+                    "start": 720,
+                    "end": 750
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 585
+                  },
+                  {
+                    "start": 840,
+                    "end": 930
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 525
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 465
+                  },
+                  {
+                    "start": 660,
+                    "end": 750
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 525
+                  },
+                  {
+                    "start": 720,
+                    "end": 840
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 840
+                  }
+                ]
+              ]
+            },
+            {
+              "label": "25 m bassin",
+              "poolName": "25 m bassin",
+              "poolLength": 25,
+              "kind": "swim",
+              "validFrom": "2026-12-21",
+              "validTo": "2027-01-03",
+              "source": {
+                "url": "https://forumfaaborg.dk/wp-content/uploads/2026/11/nytaar.pdf",
+                "checkedAt": "2026-12-11T17:26:38.720Z"
+              },
+              "notes": [],
+              "week": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            {
+              "label": "Varmtvandsbassin",
+              "poolName": "Varmtvandsbassin",
+              "kind": "swim",
+              "validFrom": "2026-12-21",
+              "validTo": "2027-01-03",
+              "source": {
+                "url": "https://forumfaaborg.dk/wp-content/uploads/2026/11/nytaar.pdf",
+                "checkedAt": "2026-12-11T17:26:38.720Z"
+              },
+              "notes": [],
+              "week": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ]
+            },
+            {
+              "label": "25 m bassin",
+              "poolName": "25 m bassin",
+              "poolLength": 25,
+              "kind": "swim",
+              "validFrom": "2027-01-04",
+              "validTo": "2027-02-14",
+              "source": {
+                "url": "https://forumfaaborg.dk/wp-content/uploads/2026/11/Aabningstider-i-svoemmehallen27-1.pdf",
+                "checkedAt": "2026-12-11T17:26:38.720Z"
+              },
+              "notes": [],
+              "week": [
+                [
+                  {
+                    "start": 360,
+                    "end": 465
+                  },
+                  {
+                    "start": 840,
+                    "end": 900
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 585
+                  },
+                  {
+                    "start": 660,
+                    "end": 750
+                  },
+                  {
+                    "start": 840,
+                    "end": 930
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 750
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 585
+                  },
+                  {
+                    "start": 840,
+                    "end": 930
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 585
+                  },
+                  {
+                    "start": 660,
+                    "end": 690
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 525
+                  },
+                  {
+                    "start": 720,
+                    "end": 840
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 840
+                  }
+                ]
+              ]
+            },
+            {
+              "label": "Varmtvandsbassin",
+              "poolName": "Varmtvandsbassin",
+              "kind": "swim",
+              "validFrom": "2027-01-04",
+              "validTo": "2027-02-14",
+              "source": {
+                "url": "https://forumfaaborg.dk/wp-content/uploads/2026/11/Aabningstider-i-svoemmehallen27-1.pdf",
+                "checkedAt": "2026-12-11T17:26:38.720Z"
+              },
+              "notes": [],
+              "week": [
+                [
+                  {
+                    "start": 360,
+                    "end": 465
+                  },
+                  {
+                    "start": 720,
+                    "end": 870
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 525
+                  },
+                  {
+                    "start": 720,
+                    "end": 750
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 585
+                  },
+                  {
+                    "start": 840,
+                    "end": 930
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 525
+                  },
+                  {
+                    "start": 1140,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 465
+                  },
+                  {
+                    "start": 660,
+                    "end": 750
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 525
+                  },
+                  {
+                    "start": 720,
+                    "end": 840
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 840
+                  }
+                ]
+              ]
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-21",
+              "to": "2026-12-21",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 840
+                }
+              ]
+            },
+            {
+              "from": "2026-12-22",
+              "to": "2026-12-22",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 525
+                },
+                {
+                  "start": 600,
+                  "end": 840
+                }
+              ]
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 840
+                }
+              ]
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 840
+                }
+              ]
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 525
+                },
+                {
+                  "start": 600,
+                  "end": 840
+                }
+              ]
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-02",
+              "to": "2027-01-02",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-03",
+              "to": "2027-01-03",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-19",
+              "to": "2027-01-19",
+              "kind": "swim",
+              "label": "25 m bassin",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 585
+                },
+                {
+                  "start": 840,
+                  "end": 930
+                }
+              ]
+            },
+            {
+              "from": "2027-02-06",
+              "to": "2027-02-06",
+              "intervals": []
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -13320,8 +13834,8 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://forumfaaborg.dk/svoemmehal/",
-              "checkedAt": ""
+              "url": "https://forumfaaborg.dk/https-forumfaaborg-dk-wp-content-uploads-2025-01-aabningstider-i-svoemmehallen-fra-6-januar-2025-pdf/",
+              "checkedAt": "2026-12-11T17:26:38.720Z"
             },
             "facts": {
               "url": "https://svomning.dk/haller/haller_info.php?id=156&tilf=111",
@@ -21476,6 +21990,11 @@
             {
               "kind": "swim",
               "label": "Svømning",
+              "source": {
+                "url": "https://hjortespringbadet.statusside.dk/",
+                "checkedAt": "2026-12-11T17:26:38.720Z"
+              },
+              "notes": [],
               "week": [
                 [
                   {
@@ -21544,16 +22063,16 @@
                     "end": 990
                   }
                 ]
-              ],
-              "notes": [],
-              "source": {
-                "url": "https://go.herlev.dk/hjortespringbadet/aabningstider-og-priser",
-                "checkedAt": "2026-12-07T23:31:42.982Z"
-              }
+              ]
             },
             {
               "kind": "entry",
               "label": "Billetsalg",
+              "source": {
+                "url": "https://hjortespringbadet.statusside.dk/",
+                "checkedAt": "2026-12-11T17:26:38.720Z"
+              },
+              "notes": [],
               "week": [
                 [
                   {
@@ -21622,13 +22141,7 @@
                     "end": 960
                   }
                 ]
-              ],
-              "notes": [],
-              "source": {
-                "url": "https://go.herlev.dk/hjortespringbadet/aabningstider-og-priser",
-                "checkedAt": "2026-12-07T23:31:42.982Z"
-              },
-              "entryBeforeSwim": true
+              ]
             }
           ],
           "holidays": [],
@@ -21637,6 +22150,107 @@
               "from": "2026-12-07",
               "to": "2026-12-09",
               "intervals": []
+            },
+            {
+              "from": "2026-01-01",
+              "to": "2026-01-01",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-21",
+              "to": "2026-12-21",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2026-12-21",
+              "to": "2026-12-21",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2026-12-22",
+              "to": "2026-12-22",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2026-12-22",
+              "to": "2026-12-22",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
             },
             {
               "from": "2026-12-24",
@@ -21654,6 +22268,102 @@
               "intervals": []
             },
             {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
               "from": "2026-12-31",
               "to": "2026-12-31",
               "intervals": []
@@ -21664,13 +22374,8 @@
               "intervals": []
             },
             {
-              "from": "2026-12-10",
-              "to": "2026-12-13",
-              "unconfirmed": true
-            },
-            {
-              "from": "2026-12-21",
-              "to": "2026-12-21",
+              "from": "2027-02-15",
+              "to": "2027-02-15",
               "kind": "swim",
               "intervals": [
                 {
@@ -21685,8 +22390,8 @@
               ]
             },
             {
-              "from": "2026-12-21",
-              "to": "2026-12-21",
+              "from": "2027-02-15",
+              "to": "2027-02-15",
               "kind": "entry",
               "intervals": [
                 {
@@ -21701,8 +22406,8 @@
               ]
             },
             {
-              "from": "2026-12-23",
-              "to": "2026-12-23",
+              "from": "2027-02-16",
+              "to": "2027-02-16",
               "kind": "swim",
               "intervals": [
                 {
@@ -21717,8 +22422,8 @@
               ]
             },
             {
-              "from": "2026-12-23",
-              "to": "2026-12-23",
+              "from": "2027-02-16",
+              "to": "2027-02-16",
               "kind": "entry",
               "intervals": [
                 {
@@ -21733,8 +22438,8 @@
               ]
             },
             {
-              "from": "2026-12-28",
-              "to": "2026-12-28",
+              "from": "2027-02-17",
+              "to": "2027-02-17",
               "kind": "swim",
               "intervals": [
                 {
@@ -21749,8 +22454,8 @@
               ]
             },
             {
-              "from": "2026-12-28",
-              "to": "2026-12-28",
+              "from": "2027-02-17",
+              "to": "2027-02-17",
               "kind": "entry",
               "intervals": [
                 {
@@ -21765,8 +22470,8 @@
               ]
             },
             {
-              "from": "2026-12-30",
-              "to": "2026-12-30",
+              "from": "2027-02-18",
+              "to": "2027-02-18",
               "kind": "swim",
               "intervals": [
                 {
@@ -21781,8 +22486,8 @@
               ]
             },
             {
-              "from": "2026-12-30",
-              "to": "2026-12-30",
+              "from": "2027-02-18",
+              "to": "2027-02-18",
               "kind": "entry",
               "intervals": [
                 {
@@ -21795,6 +22500,1044 @@
                   "end": 1200
                 }
               ]
+            },
+            {
+              "from": "2027-03-22",
+              "to": "2027-03-22",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-03-22",
+              "to": "2027-03-22",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-03-23",
+              "to": "2027-03-23",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-03-23",
+              "to": "2027-03-23",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-03-24",
+              "to": "2027-03-24",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-03-24",
+              "to": "2027-03-24",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-03-25",
+              "to": "2027-03-25",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 990
+                }
+              ]
+            },
+            {
+              "from": "2027-03-25",
+              "to": "2027-03-25",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 960
+                }
+              ]
+            },
+            {
+              "from": "2027-03-26",
+              "to": "2027-03-26",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 990
+                }
+              ]
+            },
+            {
+              "from": "2027-03-26",
+              "to": "2027-03-26",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 960
+                }
+              ]
+            },
+            {
+              "from": "2027-03-28",
+              "to": "2027-03-28",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 990
+                }
+              ]
+            },
+            {
+              "from": "2027-03-28",
+              "to": "2027-03-28",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 960
+                }
+              ]
+            },
+            {
+              "from": "2027-03-29",
+              "to": "2027-03-29",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 990
+                }
+              ]
+            },
+            {
+              "from": "2027-03-29",
+              "to": "2027-03-29",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 960
+                }
+              ]
+            },
+            {
+              "from": "2027-05-06",
+              "to": "2027-05-06",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 990
+                }
+              ]
+            },
+            {
+              "from": "2027-05-06",
+              "to": "2027-05-06",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 960
+                }
+              ]
+            },
+            {
+              "from": "2027-05-16",
+              "to": "2027-05-16",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 990
+                }
+              ]
+            },
+            {
+              "from": "2027-05-16",
+              "to": "2027-05-16",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 960
+                }
+              ]
+            },
+            {
+              "from": "2027-05-17",
+              "to": "2027-05-17",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 990
+                }
+              ]
+            },
+            {
+              "from": "2027-05-17",
+              "to": "2027-05-17",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 960
+                }
+              ]
+            },
+            {
+              "from": "2027-06-28",
+              "to": "2027-06-28",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-06-28",
+              "to": "2027-06-28",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-06-29",
+              "to": "2027-06-29",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-06-29",
+              "to": "2027-06-29",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-06-30",
+              "to": "2027-06-30",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-06-30",
+              "to": "2027-06-30",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-07-01",
+              "to": "2027-07-01",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-07-01",
+              "to": "2027-07-01",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-07-05",
+              "to": "2027-07-05",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-07-05",
+              "to": "2027-07-05",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-07-06",
+              "to": "2027-07-06",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-07-06",
+              "to": "2027-07-06",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-07-07",
+              "to": "2027-07-07",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-07-07",
+              "to": "2027-07-07",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-07-08",
+              "to": "2027-07-08",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-07-08",
+              "to": "2027-07-08",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-07-12",
+              "to": "2027-07-12",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-07-12",
+              "to": "2027-07-12",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-07-13",
+              "to": "2027-07-13",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-07-13",
+              "to": "2027-07-13",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-07-14",
+              "to": "2027-07-14",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-07-14",
+              "to": "2027-07-14",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-07-15",
+              "to": "2027-07-15",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-07-15",
+              "to": "2027-07-15",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-07-19",
+              "to": "2027-07-19",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-07-19",
+              "to": "2027-07-19",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-07-20",
+              "to": "2027-07-20",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-07-20",
+              "to": "2027-07-20",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-07-21",
+              "to": "2027-07-21",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-07-21",
+              "to": "2027-07-21",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-07-22",
+              "to": "2027-07-22",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-07-22",
+              "to": "2027-07-22",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-07-26",
+              "to": "2027-07-26",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-07-26",
+              "to": "2027-07-26",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-07-27",
+              "to": "2027-07-27",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-07-27",
+              "to": "2027-07-27",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-07-28",
+              "to": "2027-07-28",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-07-28",
+              "to": "2027-07-28",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-07-29",
+              "to": "2027-07-29",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-07-29",
+              "to": "2027-07-29",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-08-02",
+              "to": "2027-08-02",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-08-02",
+              "to": "2027-08-02",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-08-03",
+              "to": "2027-08-03",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-08-03",
+              "to": "2027-08-03",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-08-04",
+              "to": "2027-08-04",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-08-04",
+              "to": "2027-08-04",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-08-05",
+              "to": "2027-08-05",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 540,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1230
+                }
+              ]
+            },
+            {
+              "from": "2027-08-05",
+              "to": "2027-08-05",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 510,
+                  "note": "Kun banesvømning"
+                },
+                {
+                  "start": 600,
+                  "end": 1200
+                }
+              ]
+            },
+            {
+              "from": "2027-12-24",
+              "to": "2027-12-24",
+              "intervals": []
+            },
+            {
+              "from": "2027-12-25",
+              "to": "2027-12-25",
+              "intervals": []
+            },
+            {
+              "from": "2027-12-26",
+              "to": "2027-12-26",
+              "intervals": []
+            },
+            {
+              "from": "2027-12-31",
+              "to": "2027-12-31",
+              "intervals": []
             }
           ],
           "notices": [],
@@ -21861,12 +23604,16 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://go.herlev.dk/hjortespringbadet/aabningstider-og-priser",
-              "checkedAt": "2026-12-07T23:31:42.982Z"
+              "url": "https://hjortespringbadet.statusside.dk/",
+              "checkedAt": "2026-12-11T17:26:38.720Z"
             },
             "facts": {
               "url": "https://go.herlev.dk/hjortespringbadet/faciliteter",
               "checkedAt": "2026-12-07T23:31:42.982Z"
+            },
+            "status": {
+              "url": "https://hjortespringbadet.statusside.dk/wp-json/statusmate/v1/status",
+              "checkedAt": "2026-12-11T17:26:38.720Z"
             }
           },
           "visit": {
@@ -21896,7 +23643,8 @@
               "caption": "Vattenrutschbana",
               "cover": true
             }
-          ]
+          ],
+          "statusRequired": true
         }
       ]
     },
@@ -22235,7 +23983,7 @@
       "municipality": "Hørsholm",
       "municipalityCode": "223",
       "operator": "Hørsholm Kommune",
-      "directory": "https://www.horsholm.dk/nyhed/fra-renovering-til-rekreation-kom-og-oplev-genaabningen-af-din-svoemmehal",
+      "directory": "https://idraetsparken.horsholm.dk/svoemmehallen",
       "sections": [
         {
           "id": "dk-hoersholm-svoemmehal",
@@ -22246,15 +23994,187 @@
             55.8965455,
             12.5167644
           ],
-          "website": "https://www.horsholm.dk/nyhed/fra-renovering-til-rekreation-kom-og-oplev-genaabningen-af-din-svoemmehal",
-          "hours": [],
+          "website": "https://idraetsparken.horsholm.dk/svoemmehallen",
+          "hours": [
+            {
+              "label": "Svømmehallens åbningstider",
+              "kind": "swim",
+              "facilityOnly": true,
+              "source": {
+                "url": "https://idraetsparken.horsholm.dk/svoemmehallen/svoemmehallens-aabningstider",
+                "checkedAt": "2026-12-11T17:03:10.608Z"
+              },
+              "week": [
+                [
+                  {
+                    "start": 360,
+                    "end": 960
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 960
+                  }
+                ],
+                [
+                  {
+                    "start": 420,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 960
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 900
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 900
+                  }
+                ]
+              ],
+              "notes": [
+                "Billetsalget slutter 60 minutter før lukketid. Bassinerne forlades 30 minutter før lukketid."
+              ]
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "label": "Svømmehallens åbningstider",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 840
+                }
+              ]
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "label": "Svømmehallens åbningstider",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 840
+                }
+              ]
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "label": "Svømmehallens åbningstider",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 840
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "label": "Svømmehallens åbningstider",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 840
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "label": "Svømmehallens åbningstider",
+              "kind": "swim",
+              "intervals": []
+            }
+          ],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "25-meterbassin",
+              "length": 25,
+              "kind": "lap",
+              "temperature": [
+                26.8,
+                26.8
+              ],
+              "temperatureSource": {
+                "url": "https://idraetsparken.horsholm.dk/svoemmehallen/svoemmebaneoversigt",
+                "checkedAt": "2026-12-11T17:03:10.608Z"
+              }
+            },
+            {
+              "name": "50-meterbassin",
+              "length": 50,
+              "kind": "lap"
+            },
+            {
+              "name": "Udspringsbassin",
+              "kind": "diving",
+              "temperature": [
+                26.8,
+                26.8
+              ],
+              "temperatureSource": {
+                "url": "https://idraetsparken.horsholm.dk/svoemmehallen/svoemmebaneoversigt",
+                "checkedAt": "2026-12-11T17:03:10.608Z"
+              }
+            },
+            {
+              "name": "Børnebassin",
+              "kind": "leisure",
+              "temperature": [
+                26.8,
+                26.8
+              ],
+              "temperatureSource": {
+                "url": "https://idraetsparken.horsholm.dk/svoemmehallen/svoemmebaneoversigt",
+                "checkedAt": "2026-12-11T17:03:10.608Z"
+              }
+            },
+            {
+              "name": "Babybassin",
+              "kind": "leisure",
+              "temperature": [
+                33,
+                33
+              ],
+              "temperatureSource": {
+                "url": "https://idraetsparken.horsholm.dk/svoemmehallen/svoemmebaneoversigt",
+                "checkedAt": "2026-12-11T17:03:10.608Z"
+              }
+            }
+          ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://idraetsparken.horsholm.dk/svoemmehallen/din-guide-til-hoersholm-svoemmehal",
+                "checkedAt": "2026-12-11T17:03:10.608Z"
+              }
             },
             "hotTub": {
               "available": null
@@ -22263,27 +24183,71 @@
               "available": null
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://idraetsparken.horsholm.dk/svoemmehallen/din-guide-til-hoersholm-svoemmehal",
+                "checkedAt": "2026-12-11T17:03:10.608Z"
+              }
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://idraetsparken.horsholm.dk/svoemmehallen/din-guide-til-hoersholm-svoemmehal",
+                "checkedAt": "2026-12-11T17:03:10.608Z"
+              }
+            },
+            "divingTower": {
+              "available": true,
+              "source": {
+                "url": "https://idraetsparken.horsholm.dk/svoemmehallen/svoemmebaneoversigt",
+                "checkedAt": "2026-12-11T17:03:10.608Z"
+              }
             }
           },
           "schedules": [],
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://www.horsholm.dk/nyhed/fra-renovering-til-rekreation-kom-og-oplev-genaabningen-af-din-svoemmehal",
-              "checkedAt": ""
+              "url": "https://idraetsparken.horsholm.dk/svoemmehallen/svoemmehallens-aabningstider",
+              "checkedAt": "2026-12-11T17:03:10.608Z"
             },
             "facts": {
-              "url": "https://www.horsholm.dk/nyhed/fra-renovering-til-rekreation-kom-og-oplev-genaabningen-af-din-svoemmehal",
-              "checkedAt": "2026-12-07T15:38:04.198Z"
+              "url": "https://idraetsparken.horsholm.dk/svoemmehallen/svoemmebaneoversigt",
+              "checkedAt": "2026-12-11T17:03:10.608Z"
+            },
+            "poolMeasurements": {
+              "url": "https://idraetsparken.horsholm.dk/svoemmehallen/svoemmebaneoversigt",
+              "checkedAt": "2026-12-11T17:03:10.608Z"
+            },
+            "visit": {
+              "url": "https://idraetsparken.horsholm.dk/svoemmehallen/din-guide-til-hoersholm-svoemmehal",
+              "checkedAt": "2026-12-11T17:03:10.608Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "50 m-baner er normalt tilgængelige på hverdage fra åbningstid til kl. 8.50."
+            ],
             "links": [
               {
-                "title": "Se åbningstider og adgang",
-                "url": "https://www.horsholm.dk/nyhed/fra-renovering-til-rekreation-kom-og-oplev-genaabningen-af-din-svoemmehal"
+                "title": "Åbningstider",
+                "url": "https://idraetsparken.horsholm.dk/svoemmehallen/svoemmehallens-aabningstider"
+              },
+              {
+                "title": "Bassiner og 50 m-baner",
+                "url": "https://idraetsparken.horsholm.dk/svoemmehallen/svoemmebaneoversigt"
+              },
+              {
+                "title": "Priser",
+                "url": "https://idraetsparken.horsholm.dk/svoemmehallen/priser-i-hoersholm-svoemmehal"
+              },
+              {
+                "title": "Faciliteter og svømmeundervisning",
+                "url": "https://idraetsparken.horsholm.dk/svoemmehallen/din-guide-til-hoersholm-svoemmehal"
+              },
+              {
+                "title": "Besøg med baby",
+                "url": "https://idraetsparken.horsholm.dk/svoemmehallen/med-baby-i-hoersholm-svoemmehal"
               }
             ]
           },
@@ -25438,8 +27402,8 @@
               ],
               "notes": [],
               "source": {
-                "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai-vandkulturhuset-papiroeen",
-                "checkedAt": "2026-12-08T05:29:33.679Z"
+                "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
+                "checkedAt": "2026-12-11T17:26:38.720Z"
               },
               "poolKind": "lap",
               "poolName": "Motionsbassin",
@@ -25494,8 +27458,8 @@
               ],
               "notes": [],
               "source": {
-                "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai-vandkulturhuset-papiroeen",
-                "checkedAt": "2026-12-08T05:29:33.679Z"
+                "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
+                "checkedAt": "2026-12-11T17:26:38.720Z"
               },
               "poolKind": "teaching",
               "poolName": "Læringsbassin",
@@ -25508,31 +27472,51 @@
               "from": "2026-12-24",
               "to": "2026-12-24",
               "kind": "swim",
-              "unconfirmed": true
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 720
+                }
+              ]
             },
             {
               "from": "2026-12-25",
               "to": "2026-12-25",
               "kind": "swim",
-              "unconfirmed": true
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 900
+                }
+              ]
             },
             {
               "from": "2026-12-26",
               "to": "2026-12-26",
               "kind": "swim",
-              "unconfirmed": true
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 900
+                }
+              ]
             },
             {
               "from": "2026-12-31",
               "to": "2026-12-31",
               "kind": "swim",
-              "unconfirmed": true
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 720
+                }
+              ]
             },
             {
               "from": "2027-01-01",
               "to": "2027-01-01",
               "kind": "swim",
-              "unconfirmed": true
+              "intervals": []
             }
           ],
           "notices": [],
@@ -25596,8 +27580,8 @@
           ],
           "sources": {
             "hours": {
-              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai-vandkulturhuset-papiroeen",
-              "checkedAt": "2026-12-08T05:29:33.679Z"
+              "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
+              "checkedAt": "2026-12-11T17:26:38.720Z"
             },
             "facts": {
               "url": "https://kai.kk.dk/vand/bassiner-i-stueetagen",
@@ -25606,6 +27590,10 @@
             "status": {
               "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai-vandkulturhuset-papiroeen",
               "checkedAt": "2026-12-07T23:05:32.493Z"
+            },
+            "hoursSupplement": {
+              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai",
+              "checkedAt": "2026-12-11T17:26:38.720Z"
             }
           },
           "visit": {
@@ -25670,7 +27658,7 @@
           "website": "https://kai.kk.dk/vand/opvarmede-udendoersbassiner",
           "hours": [
             {
-              "label": "Dalbassin og Onsen",
+              "label": "Dalbassin",
               "kind": "swim",
               "week": [
                 [
@@ -25722,9 +27710,10 @@
               ],
               "notes": [],
               "source": {
-                "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai-vandkulturhuset-papiroeen",
-                "checkedAt": "2026-12-08T05:29:33.679Z"
-              }
+                "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
+                "checkedAt": "2026-12-11T17:26:38.720Z"
+              },
+              "poolName": "Dalbassin"
             },
             {
               "label": "Kaskadebassin",
@@ -25775,8 +27764,8 @@
               ],
               "notes": [],
               "source": {
-                "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai-vandkulturhuset-papiroeen",
-                "checkedAt": "2026-12-08T05:29:33.679Z"
+                "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
+                "checkedAt": "2026-12-11T17:26:38.720Z"
               },
               "poolKind": "leisure",
               "poolName": "Kaskadebassin"
@@ -25788,34 +27777,61 @@
               "from": "2026-12-24",
               "to": "2026-12-24",
               "kind": "swim",
-              "unconfirmed": true
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 720
+                }
+              ]
             },
             {
               "from": "2026-12-25",
               "to": "2026-12-25",
               "kind": "swim",
-              "unconfirmed": true
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 900
+                }
+              ]
             },
             {
               "from": "2026-12-26",
               "to": "2026-12-26",
               "kind": "swim",
-              "unconfirmed": true
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 900
+                }
+              ]
             },
             {
               "from": "2026-12-31",
               "to": "2026-12-31",
               "kind": "swim",
-              "unconfirmed": true
+              "intervals": [
+                {
+                  "start": 480,
+                  "end": 720
+                }
+              ]
             },
             {
               "from": "2027-01-01",
               "to": "2027-01-01",
               "kind": "swim",
-              "unconfirmed": true
+              "intervals": []
             }
           ],
-          "notices": [],
+          "notices": [
+            {
+              "text": "Onsen-badet er midlertidigt lukket.",
+              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai",
+              "from": "2026-12-11",
+              "to": "2026-12-11"
+            }
+          ],
           "pools": [
             {
               "name": "Kaskadebassin",
@@ -25878,8 +27894,8 @@
           ],
           "sources": {
             "hours": {
-              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai-vandkulturhuset-papiroeen",
-              "checkedAt": "2026-12-08T05:29:33.679Z"
+              "url": "https://kai.kk.dk/about-kai/good-to-know-before-your-visit?language=da",
+              "checkedAt": "2026-12-11T17:26:38.720Z"
             },
             "facts": {
               "url": "https://kai.kk.dk/vand/opvarmede-udendoersbassiner",
@@ -25888,6 +27904,10 @@
             "status": {
               "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai-vandkulturhuset-papiroeen",
               "checkedAt": "2026-12-07T15:38:53.639Z"
+            },
+            "hoursSupplement": {
+              "url": "https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/kai",
+              "checkedAt": "2026-12-11T17:26:38.720Z"
             }
           },
           "visit": {
@@ -29540,6 +31560,10 @@
             "directory": {
               "url": "https://svomning.dk/haller/",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "status": {
+              "url": "https://lyngbyidraetsby.ltk.dk/svoemmehal/aabningstider-i-lyngby-svoemmehal",
+              "checkedAt": "2026-12-11T17:08:13.564Z"
             }
           },
           "visit": {
@@ -29559,7 +31583,13 @@
               "caption": "Simbassäng",
               "cover": true
             }
-          ]
+          ],
+          "closure": {
+            "text": "Lukket siden 10. december 2026. Driftsproblemer fremrykkede lukningen for tagrenovering. Genåbning forventes i august 2027.",
+            "url": "https://lyngbyidraetsby.ltk.dk/svoemmehal/aabningstider-i-lyngby-svoemmehal",
+            "from": "2026-12-10",
+            "to": "2027-07-31"
+          }
         }
       ]
     },
@@ -52531,7 +54561,7 @@
       "status": "in review",
       "sources": [
         "https://kokkedalslotcopenhagen.dk/wellness",
-        "https://www.horsholm.dk/nyhed/fra-renovering-til-rekreation-kom-og-oplev-genaabningen-af-din-svoemmehal"
+        "https://idraetsparken.horsholm.dk/svoemmehallen"
       ],
       "reviewedAt": "2026-12-07"
     },
