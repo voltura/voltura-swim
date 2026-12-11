@@ -14352,7 +14352,7 @@
             },
             "visit": {
               "url": "https://www.dalvikurbyggd.is/thjonusta/fjolskyldan/ithrottir-og-tomstundir/ithrottamannvirki/throttamidstod-sundlaug-dalvikur",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "checkedAt": "2026-12-11T09:43:56.911Z"
             },
             "poolMeasurements": {
               "url": "https://www.dalvikurbyggd.is/thjonusta/fjolskyldan/ithrottir-og-tomstundir/ithrottamannvirki/throttamidstod-sundlaug-dalvikur",
@@ -14364,7 +14364,9 @@
               "Ný sauna tekin í notkun 21. október 2026: rúmar 6-8 manns, sjálfvirkt vatnskerfi, útsýni til suðurs inn Svarfaðardal; 14 ára aldurstakmark.",
               "Líkamsrækt með lyftingatækjum, hlaupabrettum og upphitunartækjum; aðgangur að líkamsrækt fylgir aðgangur að sundlaug.",
               "Lítill æfingasalur án tækja þar sem hóptímar fara fram.",
-              "Facebook-síða íþróttamiðstöðvar er lifandi heimild um hitastig laugar og tilkynningar."
+              "Facebook-síða íþróttamiðstöðvar er lifandi heimild um hitastig laugar og tilkynningar.",
+              "Í 2026 dálki gjaldskrár sundlaugar kostar stakt sund 1.400 ISK fyrir fullorðna. Leiga á sundfötum eða handklæði kostar 1.000 ISK.",
+              "Börn yngri en 18 ára með þjónustukort sveitarfélagsins fá frítt í sund. Sund fylgir aðgangi að líkamsrækt."
             ],
             "links": [
               {
@@ -14374,6 +14376,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/sundlaug-dalvikur"
+              },
+              {
+                "title": "Gjaldskrá sundlaugar 2026",
+                "url": "https://www.dalvikurbyggd.is/thjonusta/fjolskyldan/ithrottir-og-tomstundir/ithrottamannvirki/throttamidstod-sundlaug-dalvikur"
               }
             ]
           },
@@ -16335,8 +16341,8 @@
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "visit": {
-              "url": "https://www.snb.is/is/thjonusta/ithrottir-og-tomstundir/sundlaugar/sundlaug-snaefellsbaejar",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.snb.is/static/files/gjaldskrar/2026/06-05-gjaldskra-ithrottahuss-og-sundlaugar-2026.pdf",
+              "checkedAt": "2026-12-11T09:43:56.911Z"
             },
             "poolMeasurements": {
               "url": "https://www.snb.is/is/thjonusta/ithrottir-og-tomstundir/sundlaugar/sundlaug-snaefellsbaejar",
@@ -16348,7 +16354,9 @@
               "25 m indoor pool; indoor hot + cold tubs; outdoor slide, wading pool with children's slide, outdoor hot tubs, cold tub, steam bath and infrared steam.",
               "Indoor pool closed to the public during school swim teaching in winter; outdoor area always open.",
               "Children under 10 only with a swimmer aged 15+.",
-              "Discount cards valid at both Ólafsvík and Lýsulaugar."
+              "Discount cards valid at both Ólafsvík and Lýsulaugar.",
+              "Stakt sund kostar 1.400 ISK fyrir fullorðna samkvæmt gjaldskrá sem tók gildi 1. janúar 2026. Börn 9 ára og yngri fá frítt og börn 10–17 ára greiða 500 ISK.",
+              "Syndur fylgdarmaður 15 ára eða eldri má fylgja allt að tveimur börnum undir 10 ára aldri. Undanþága gildir um foreldri eða forsjáraðila."
             ],
             "links": [
               {
@@ -16358,6 +16366,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/sundlaug-olafsvikur"
+              },
+              {
+                "title": "Gjaldskrá sundlaugar í Ólafsvík 2026",
+                "url": "https://www.snb.is/static/files/gjaldskrar/2026/06-05-gjaldskra-ithrottahuss-og-sundlaugar-2026.pdf"
               }
             ]
           },
