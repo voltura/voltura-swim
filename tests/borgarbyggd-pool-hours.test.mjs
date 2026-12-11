@@ -31,14 +31,14 @@ test("Borgarbyggð: Borgarnes indoor and outdoor share the captured week", () =>
   assert.ok(parseBorgarbyggdPool(page, source, "borgarnes-indoor").exceptions.every(exception => exception.unconfirmed === true));
 });
 
-test("Borgarbyggð: summer-only pools are closed in the winter edition", () => {
+test("Borgarbyggð: only the explicit Varmaland winter closure is published", () => {
   const closed = [[], [], [], [], [], [], []];
-  const klepp = parseBorgarbyggdPool(page, source, "kleppjarnsreykir");
-  assert.deepEqual(klepp.hours[0].week, closed);
-  assert.match(klepp.hours[0].notes.join(" "), /Summer-only pool, daily 09:00-18:00/);
+  assert.throws(() => parseBorgarbyggdPool(page, source, "kleppjarnsreykir"), /no confirmed winter programme/);
   const varm = parseBorgarbyggdPool(page, source, "varmaland");
   assert.deepEqual(varm.hours[0].week, closed);
   assert.match(varm.hours[0].notes.join(" "), /Summer-only pool, daily 12:00-20:00/);
+  const summerOnly = page.replace("<li>vetrarlokun frá 18. ágúst til júní 2027.</li>", "");
+  assert.throws(() => parseBorgarbyggdPool(summerOnly, source, "varmaland"), /Missing explicit Varmaland winter closure/);
 });
 
 test("Borgarbyggð: throws on a changed line and an unknown pool", () => {

@@ -12,13 +12,10 @@
 // 1,600 kr, 11–17 400 kr, under 10 free, seniors/disabled 1,600 kr.
 // sundlaugar.is English mirror says weekdays 06:00–22:00 — wrong opening
 // (06:00 vs 06:30), do not use.
-// Kleppjárnsreykir: summer only 7 Jun–14 Aug, daily 09:00–18:00.
-// Municipal news says to 18 Aug — conflict, page wins provisionally.
+// Kleppjárnsreykir: the swimming page publishes the summer timetable only.
+// Council minutes of 12 November approve an opening proposal without dates.
 // Varmaland: summer 10 Jun–17 Aug daily 12:00–20:00; winter closed
-// 18 Aug–Jun 2027. The two summer-only pools are CLOSED in the winter
-// edition: the parser asserts their summer lines are present on the page
-// and returns an all-closed week (with a note) instead of publishing
-// summer hours in winter.
+// 18 Aug–Jun 2027. Use the explicit closure row for Varmaland.
 // Christmas 2026 unpublished for all three pools.
 //
 // Validation status: validated against the live page's raw HTML
@@ -58,7 +55,6 @@ const BORGARNES_LINES = {
 };
 
 const SUMMER_LINES = {
-  kleppjarnsreykir: "Sumaropnun 7. júní – 14. ágúst. Alla daga frá 09:00 – 18:00.",
   varmaland: "Sumaropnun 10. júní – 17. ágúst- Alla daga frá 12:00 – 20:00.",
 };
 
@@ -68,24 +64,23 @@ export function parseBorgarbyggdPool(html, source, slug) {
   checkEdition(source);
   const pool = borgarbyggdPools[slug];
   if (!pool) throw new Error("Unknown Borgarbyggð pool: " + slug);
+  if (slug === "kleppjarnsreykir") {
+    throw new Error("Kleppjárnsreykir has no confirmed winter programme on the municipal swimming page");
+  }
   const $ = load(html);
   const lines = pageLines($);
   if (pool.summerOnly) {
-    // Summer-only pool: assert the summer line is still on the page
-    // (a changed summer line means a human must review), but publish
-    // a closed week for the winter edition.
     if (!lines.includes(SUMMER_LINES[slug])) {
       throw new Error("Missing captured Borgarbyggð summer line: " + SUMMER_LINES[slug]);
+    }
+    if (!lines.includes("vetrarlokun frá 18. ágúst til júní 2027.")) {
+      throw new Error("Missing explicit Varmaland winter closure");
     }
     const result = {
       hours: [regularHours("Lokað yfir veturinn", "swim", CLOSED_WEEK, EDITION_START, EDITION_END, source)],
       exceptions: unconfirmedExceptions(CHRISTMAS_DATES),
     };
-    result.hours[0].notes.push(
-      slug === "kleppjarnsreykir"
-        ? "Summer-only pool, daily 09:00-18:00, 7 Jun-14 Aug (municipal news says to 18 Aug)."
-        : "Summer-only pool, daily 12:00-20:00, 10 Jun-17 Aug; closed in winter.",
-    );
+    result.hours[0].notes.push("Summer-only pool, daily 12:00-20:00, 10 Jun-17 Aug; closed in winter.");
     return result;
   }
   if (!lines.includes(BORGARNES_LINES[slug])) {
