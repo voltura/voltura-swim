@@ -176,11 +176,11 @@ test("Streteredsbadet keeps public swim and rehab times on their own days", () =
     { start: 960, end: 1020, restricted: true, note: "Förbokning krävs" },
   ]);
   assert.deepEqual(weekOf(section, "Rehabbad")[0], [
-    { start: 480, end: 660, restricted: true, note: "Förbokning och behov av rehabilitering eller anpassat bad" },
+    { start: 480, end: 660, restricted: true, note: "Rehabbad — behov av rehabilitering eller anpassat bad" },
   ]);
   assert.deepEqual(weekOf(section, "Rehabbad")[3], [
-    { start: 780, end: 900, restricted: true, note: "Förbokning och behov av rehabilitering eller anpassat bad" },
-    { start: 960, end: 1020, restricted: true, note: "Förbokning och behov av rehabilitering eller anpassat bad" },
+    { start: 780, end: 900, restricted: true, note: "Rehabbad — behov av rehabilitering eller anpassat bad" },
+    { start: 960, end: 1020, restricted: true, note: "Rehabbad — behov av rehabilitering eller anpassat bad" },
   ]);
 });
 

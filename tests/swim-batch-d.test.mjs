@@ -56,10 +56,18 @@ test("Batch D: Vana Spa Vasastan reads inline spa hours and ignores gym hours", 
     `<p>Barntider: vardagar 09.00-10.00, helger 08.00-09.00.</p>`);
   const section = parseRegistered(venue, html, undefined, batchDToday, batchDCheckedAt).sections[0];
   const [group] = section.hours;
-  // 2026-12-11 policy check: walk-in possible at Vasastan — Elite says
-  // pre-booking is "recommended", not required ("Kom förbi för en
-  // avkopplande spadag"), and says "måste förhandsbokas" where it means it
-  // (children's slots). Flag removed from the seed; the booking link stays.
+  // 2026-12-11 policy check (verified 2026-12-11): walk-in possible at
+  // Vasastan. Elite Palace Hotel page says pre-booking is "recommended",
+  // not required — "För att besöka Vana Spa rekommenderar vi att man
+  // förbokar sitt spabesök eller behandling."
+  // (https://www.elite.se/hotell/stockholm/elite-palace-hotel-stockholm/)
+  // — and the spa page invites walk-ins: "Kom förbi för en avkopplande
+  // spadag" (https://www.elite.se/vana-spa/stockholm/vana-spa-vasastan/).
+  // Elite reserves "måste förhandsbokas" for the school-holiday
+  // children's slots only ("Begränsade platser, måste förhandsbokas.",
+  // https://www.elite.se/vana-spa/barn-spa/). Flag removed from the seed;
+  // the booking link stays. No live slot inventory is published on these
+  // pages, so availability of a specific slot is not asserted here.
   assert.equal(section.reservationOnly, undefined);
   assert.deepEqual(hoursFor(section, group, "2026-12-14"), [{ start: 450, end: 1290 }]);
   assert.deepEqual(hoursFor(section, group, "2026-12-19"), [{ start: 480, end: 1200 }]);

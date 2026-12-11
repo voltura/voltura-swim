@@ -23,7 +23,7 @@ registerHooks({
   },
 });
 
-const { availability } = await import("../src/availability.ts");
+const { availability, hoursFor, publicHoursFor, timetableHoursFor } = await import("../src/availability.ts");
 const { findFacilities, initialFilters } = await import("../src/directory.ts");
 const { translate } = await import("../src/i18n.ts");
 const { statusText } = await import("../src/views.ts");
@@ -35,7 +35,11 @@ const stamp = date => ({ url: "https://example.com/spa/", checkedAt: date.toISOS
 // 2026-12-11 is a Friday, 09:00 local is 08:00Z.
 function bookingVenue(date, { restricted = false } = {}) {
   const source = stamp(date);
-  const week = Array.from({ length: 7 }, () => [{ start: 600, end: 1080, ...(restricted ? { restricted: true } : {}) }]);
+  // A restricted bookable session must carry its booking note: a noteless
+  // restricted interval records no bookability and does not count as
+  // generally bookable (see the Streteredsbadet tests below).
+  const week = Array.from({ length: 7 }, () => [{ start: 600, end: 1080,
+    ...(restricted ? { restricted: true, note: "Förbokning krävs" } : {}) }]);
   return {
     id: "booking-spa", name: "Booking Spa", municipality: "Stockholm", operator: "Spa AB",
     sections: [{
@@ -142,4 +146,202 @@ test("a mixed facility stays walk-in open from its drop-in section while the boo
   assert.equal(availability(venue, now, true, [dropIn.sections[0]]).kind, "open");
   assert.deepEqual(findFacilities([venue], { ...initialFilters(), booking: "bookingRequired" }, "name", undefined, now, true)
     .flatMap(result => result.sections.map(section => section.id)), ["booking-only"]);
+});
+
+// --- PR #87 fix round: Isaac cases 1a, 1b, 2, 3a, 3b ---
+// Stockholm dates throughout: 2026-12-11 is a Friday, 09:00 local is 08:00Z.
+const fixNow = new Date("2026-12-11T08:00Z");
+const fixFresh = new Date(fixNow.getTime() - 60 * 60 * 1000);
+const fixStale = new Date(fixNow.getTime() - 4 * 60 * 60 * 1000);
+const fixDate = "2026-12-11";
+const weekOf = intervals => Array.from({ length: 7 }, () => intervals);
+const swimGroup = (label, intervals, sourceDate = fixFresh) =>
+  ({ label, kind: "swim", notes: [], week: weekOf(intervals), source: stamp(sourceDate) });
+const entryGroup = (intervals, sourceDate = fixFresh) =>
+  ({ label: "Reception", kind: "entry", notes: [], week: weekOf(intervals), source: stamp(sourceDate) });
+const unknownEntryGroup = () =>
+  ({ label: "Reception", kind: "entry", notes: [], week: Array.from({ length: 7 }, () => null), source: stamp(fixFresh) });
+function gatedVenue({ swimGroups, entry, reservationOnly = false }) {
+  const source = stamp(fixFresh);
+  return {
+    id: "gated", name: "Gated", municipality: "Stockholm", operator: "Gated AB",
+    sections: [{
+      id: "gated", name: "Gated", environment: "indoor", address: "Gatan 1",
+      hours: [...swimGroups, ...(entry ? [entry] : [])],
+      holidays: [], exceptions: [], notices: [],
+      pools: [{ name: "Pool", kind: "lap", length: 25 }],
+      amenities: {}, schedules: [], booking: [{ title: "Book", url: "https://example.com/book" }],
+      ...(reservationOnly ? { reservationOnly: true } : {}),
+      sources: { hours: source, facts: source },
+    }],
+  };
+}
+
+test("case 1a: an unknown arrival gate does not erase fresh timetable evidence", () => {
+  const venue = gatedVenue({ swimGroups: [swimGroup("Pool", [{ start: 600, end: 1080 }])], entry: unknownEntryGroup() });
+  const [section] = venue.sections;
+  const [swim] = section.hours;
+  // The swim evidence itself is intact at the hoursFor level.
+  assert.deepEqual(hoursFor(section, swim, fixDate), [{ start: 600, end: 1080 }]);
+  // The walk-up function still reads the unknown gate as unknown…
+  assert.equal(publicHoursFor(section, swim, fixDate), null);
+  // …but the timetable accessor keeps the published programme, so the
+  // unknown gate does not erase the timetable evidence.
+  assert.deepEqual(timetableHoursFor(section, swim, fixDate), [{ start: 600, end: 1080 }]);
+  // The venue reads "opens" at the next verified swim window — never
+  // "unconfirmed" for its timetable, and never walk-in "open" while entry
+  // is unknown. The unknown gate is flagged on the status.
+  assert.deepEqual(availability(venue, fixNow, true),
+    { kind: "opens", start: 600, date: fixDate, entryUnknown: true, today: [{ start: 600, end: 1080 }] });
+  // Inside the swim window it still cannot read as walk-in open — and with
+  // no verified window left today, the unresolved gate keeps the status
+  // "unconfirmed" rather than promising tomorrow's opening (the same
+  // treatment as Gigantium's unknown gate at 20:20, or Lauritsala's
+  // unknown cashier hours inside swim hours).
+  const inside = availability(venue, fixNow, true, venue.sections, { date: fixDate, minute: 720 });
+  assert.notEqual(inside.kind, "open");
+  assert.equal(inside.kind, "unconfirmed");
+});
+
+test("case 1a-booking: a booking-only venue with an unknown arrival gate still reads as booking", () => {
+  const venue = gatedVenue({ swimGroups: [swimGroup("Pool", [{ start: 600, end: 1080 }])],
+    entry: unknownEntryGroup(), reservationOnly: true });
+  assert.deepEqual(availability(venue, fixNow, true),
+    { kind: "booking", start: 600, end: 1080, date: fixDate, today: [{ start: 600, end: 1080 }] });
+});
+
+test("case 1b: a reception cutoff is an entry fact, not a timetable fact", () => {
+  const venue = gatedVenue({ swimGroups: [swimGroup("Pool", [{ start: 600, end: 1080 }])],
+    entry: entryGroup([{ start: 600, end: 960 }]) });
+  const [section] = venue.sections;
+  const [swim] = section.hours;
+  assert.deepEqual(hoursFor(section, swim, fixDate), [{ start: 600, end: 1080 }]);
+  // The today line shows the full swim programme…
+  assert.deepEqual(availability(venue, fixNow, true).today, [{ start: 600, end: 1080 }]);
+  // …while the walk-up status keeps the cutoff exactly as before.
+  const inside = availability(venue, fixNow, true, venue.sections, { date: fixDate, minute: 720 });
+  assert.equal(inside.kind, "open");
+  assert.equal(inside.end, 960);
+  assert.equal(inside.lastEntry, true);
+});
+
+test("case 1b-booking: a booking window is the swim programme, not the reception cutoff", () => {
+  const venue = gatedVenue({ swimGroups: [swimGroup("Pool", [{ start: 600, end: 1080 }])],
+    entry: entryGroup([{ start: 600, end: 960 }]), reservationOnly: true });
+  assert.deepEqual(availability(venue, fixNow, true),
+    { kind: "booking", start: 600, end: 1080, date: fixDate, today: [{ start: 600, end: 1080 }] });
+});
+
+test("case 3a: a stale programme must not contribute windows the fresh section stamp certifies", () => {
+  // Lap pool: fresh, but no window today. Teaching pool: 12:00–15:00, stale.
+  const venue = gatedVenue({ swimGroups: [
+    swimGroup("Lap", [], fixFresh),
+    swimGroup("Teaching", [{ start: 720, end: 900 }], fixStale),
+  ] });
+  // Before the stale window: no verified window exists, so not "opens".
+  assert.equal(availability(venue, fixNow, true).kind, "unconfirmed");
+  // Inside the stale window: must not read as walk-in "open".
+  assert.notEqual(availability(venue, fixNow, true, venue.sections, { date: fixDate, minute: 780 }).kind, "open");
+  // Control: the same fixture with the teaching source fresh reads "opens"
+  // at 12:00 — the fix is about the stamp, not the programme.
+  const freshVenue = gatedVenue({ swimGroups: [
+    swimGroup("Lap", [], fixFresh),
+    swimGroup("Teaching", [{ start: 720, end: 900 }], fixFresh),
+  ] });
+  assert.deepEqual(availability(freshVenue, fixNow, true),
+    { kind: "opens", start: 720, date: fixDate, today: [{ start: 720, end: 900 }] });
+});
+
+test("case 3b: an unresolved sibling must not erase a verified programme's next window", () => {
+  // Lap: fresh 10:00–18:00. Teaching: timetable unpublished (week null).
+  const unresolved = { label: "Teaching", kind: "swim", notes: [],
+    week: Array.from({ length: 7 }, () => null), source: stamp(fixFresh) };
+  const venue = gatedVenue({ swimGroups: [swimGroup("Lap", [{ start: 600, end: 1080 }]), unresolved] });
+  const [section] = venue.sections;
+  // The verified programme is intact at the per-group level…
+  assert.deepEqual(publicHoursFor(section, section.hours[0], fixDate), [{ start: 600, end: 1080 }]);
+  // …and its future window survives the unresolved sibling.
+  assert.equal(availability(venue, fixNow, true, venue.sections, { date: fixDate, minute: 720 }).kind, "open");
+  const status = availability(venue, fixNow, true);
+  assert.equal(status.kind, "opens");
+  assert.equal(status.start, 600);
+  assert.equal(status.date, fixDate);
+  // Control: with the lap programme unresolved too, the guard still fires.
+  const bothUnresolved = gatedVenue({ swimGroups: [
+    { label: "Lap", kind: "swim", notes: [], week: Array.from({ length: 7 }, () => null), source: stamp(fixFresh) },
+    unresolved,
+  ] });
+  assert.equal(availability(bothUnresolved, fixNow, true).kind, "unconfirmed");
+});
+
+test("case 3b-booking: an unresolved sibling must not erase a verified booking window", () => {
+  const unresolved = { label: "Teaching", kind: "swim", notes: [],
+    week: Array.from({ length: 7 }, () => null), source: stamp(fixFresh) };
+  const venue = gatedVenue({ swimGroups: [swimGroup("Lap", [{ start: 600, end: 1080 }]), unresolved],
+    reservationOnly: true });
+  assert.deepEqual(availability(venue, fixNow, true),
+    { kind: "booking", start: 600, end: 1080, date: fixDate, today: [{ start: 600, end: 1080 }] });
+});
+
+// Case 2: Streteredsbadet miniature — public swim is bookable by email,
+// rehab is eligibility-restricted (and, per the official Mölndals stad
+// page, drop-in welcome). The parser note for rehab is now
+// "Rehabbad — behov av rehabilitering eller anpassat bad" (the false
+// "Förbokning" half was dropped); the checked-in catalogue still carries
+// the old conflated note until the next import, and the filter keys on the
+// eligibility words, so both notes are excluded below.
+function streteredsbadet({ groups = ["public", "rehab"], rehabNote = "Rehabbad — behov av rehabilitering eller anpassat bad" } = {}) {
+  const source = stamp(fixFresh);
+  const emptyWeek = () => Array.from({ length: 7 }, () => []);
+  const hours = [];
+  if (groups.includes("public")) {
+    const week = emptyWeek();
+    week[6] = [{ start: 840, end: 1020, restricted: true, note: "Förbokning krävs" }];
+    hours.push({ label: "Allmänhetens bad", kind: "swim", notes: [], week, source });
+  }
+  if (groups.includes("rehab")) {
+    const week = emptyWeek();
+    week[4] = [{ start: 600, end: 780, restricted: true, note: rehabNote }];
+    week[6] = [
+      { start: 780, end: 840, restricted: true, note: rehabNote },
+      { start: 1020, end: 1080, restricted: true, note: rehabNote },
+    ];
+    hours.push({ label: "Rehabbad", kind: "swim", notes: [], week, source });
+  }
+  return {
+    id: "streteredsbadet", name: "Streteredsbadet", municipality: "Mölndal", operator: "Mölndals stad",
+    sections: [{
+      id: "streteredsbadet", name: "Streteredsbadet", environment: "indoor", address: "Ängbackevägen 7B",
+      hours, holidays: [], exceptions: [], notices: [],
+      pools: [{ name: "Varmvattenbassäng", kind: "teaching", length: 12 }],
+      amenities: {}, schedules: [],
+      booking: [{ title: "Förboka bad", url: "https://www.molndal.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/simhallar-och-badhus/streteredsbadet/rehab-och-allmanhetens-bad" }],
+      reservationOnly: true, sources: { hours: source, facts: source },
+    }],
+  };
+}
+
+test("case 2: a rehab-only window must not be the next generally bookable window", () => {
+  // Friday 09:00 local. The next genuinely public bookable window is
+  // Sunday 14:00–17:00; the Friday 10:00–13:00 window is rehab-only.
+  const status = availability(streteredsbadet(), fixNow, true);
+  assert.deepEqual(status,
+    { kind: "booking", start: 840, end: 1020, date: "2026-12-13", today: [] });
+});
+
+test("case 2: a rehab-only venue must not read as generally bookable", () => {
+  // Old conflated note, as still carried by the checked-in catalogue.
+  const venue = streteredsbadet({ groups: ["rehab"],
+    rehabNote: "Förbokning och behov av rehabilitering eller anpassat bad" });
+  const status = availability(venue, fixNow, true);
+  assert.notEqual(status.kind, "booking");
+  assert.equal(status.kind, "closed");
+});
+
+test("case 2: a members-only venue must not read as generally bookable", () => {
+  const venue = streteredsbadet({ groups: ["rehab"], rehabNote: "Medlemstid" });
+  const status = availability(venue, fixNow, true);
+  assert.notEqual(status.kind, "booking");
+  assert.equal(status.kind, "closed");
+  assert.notEqual(statusText(status, viewContext("en", fixNow), { reservationOnly: true }), "Booking required");
 });

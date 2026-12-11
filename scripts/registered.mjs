@@ -1780,7 +1780,7 @@ function parseAbybadetMolndal($, _venue, source) {
 function parseStreteredsbadet($, _venue, source) {
   const groups = [
     ["^Tider för allmänhetens bad$", "Allmänhetens bad", "Förbokning krävs"],
-    ["^Tider för rehabbad$", "Rehabbad", "Förbokning och behov av rehabilitering eller anpassat bad"],
+    ["^Tider för rehabbad$", "Rehabbad", "Rehabbad — behov av rehabilitering eller anpassat bad"],
   ];
   return { hours: groups.map(([pattern, label, note]) => {
     const week = molndalWeek($, pattern, row => clockRanges(row)?.map(interval => ({ ...interval, restricted: true, note })) ?? null);
@@ -14467,7 +14467,12 @@ function parseVanaSpa($, venue, source, today, _supportingPage, previousSection)
   // required (Skellefteå, Eskilstuna, Kiruna, Snäckviken — verified
   // 2026-12-11). It was removed from Vana Spa Vasastan's seed entry
   // because walk-in is possible there; Saltsjöqvarn and Borlänge are
-  // unresolved and keep the flag.
+  // unresolved and keep the flag. Vasastan citation (2026-12-11): Elite
+  // Palace Hotel page, https://www.elite.se/hotell/stockholm/elite-palace-hotel-stockholm/
+  // — "För att besöka Vana Spa rekommenderar vi att man förbokar sitt
+  // spabesök eller behandling." (pre-booking recommended, not required),
+  // and the spa page invites walk-ins ("Kom förbi för en avkopplande
+  // spadag"). No live slot inventory is published on those pages.
   return { hours: [group], exceptions };
 }
 

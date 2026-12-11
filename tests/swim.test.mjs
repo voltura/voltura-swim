@@ -2661,10 +2661,13 @@ test("reservation-only hours count as confirmed bookable hours, never as public 
   const [section] = venue.sections;
   section.reservationOnly = true;
   // Verified hours count toward confirmed coverage (kind "booking"), but the
-  // venue is never "open": walk-in access is not promised. The public window
-  // is the swim programme clipped by the reception cutoff (06:00–16:00).
+  // venue is never "open": walk-in access is not promised. The booking
+  // window is the swim programme (06:00–17:00), not the reception cutoff
+  // (06:00–16:00): the cutoff bounds when a walk-up may last enter, not a
+  // booked guest's session, so it stays as a gateEnd annotation on the
+  // bookable window rather than as the session end.
   assert.deepEqual(availability(venue, now, true),
-    { kind: "booking", start: 360, end: 960, date: "2026-12-02", today: [{ start: 360, end: 960 }] });
+    { kind: "booking", start: 360, end: 1020, date: "2026-12-02", today: [{ start: 360, end: 1020 }] });
   assert.deepEqual(findFacilities([venue], { ...initialFilters(), open: true }, "name", undefined, now, true), []);
 
   section.closure = { text: "Closed", url: "https://example.com/", from: "2026-12-02", to: "2026-12-02" };
@@ -2672,7 +2675,7 @@ test("reservation-only hours count as confirmed bookable hours, never as public 
   // bookable window is tomorrow, the same "next window" reading a walk-in
   // venue gets ("opens") for a one-day closure.
   assert.deepEqual(availability(venue, now, true),
-    { kind: "booking", start: 360, end: 960, date: "2026-12-03", today: [] });
+    { kind: "booking", start: 360, end: 1020, date: "2026-12-03", today: [] });
   assert.equal(availability(venue, now, true, [section], { date: "2026-12-03", minute: 780 }).kind, "booking");
   // A closure covering the whole seven-day scan still reads closed.
   section.closure = { ...section.closure, to: "2026-12-10" };
