@@ -74,7 +74,7 @@ test("actual immutable DK + both raw official producers; first, steady, affected
   const initial={...full,cardThumbnails:undefined,facilities:full.facilities.filter(f=>[nebel.id,vorbasse.id,sibling].includes(f.id))};
   assert.equal(initial.facilities.length,3);
   const fetchImpl=(url,options)=>fetch(url,options);
-  const run=(snapshot,checkedAt,request=fetchImpl)=>refreshNordicCatalogue(snapshot,{now:new Date(checkedAt),fetchImpl:request,report:()=>{}});
+  const run=(snapshot,checkedAt,request=fetchImpl,report=()=>{})=>refreshNordicCatalogue(snapshot,{now:new Date(checkedAt),fetchImpl:request,report});
   const t2="2026-12-11T13:30:00.000Z", t3="2026-12-11T14:00:00.000Z";
   const first=await run(initial,stamp), steady=await run(first,t2);
   const find=(data,id)=>data.facilities.find(f=>f.id===id);
@@ -105,6 +105,26 @@ test("actual immutable DK + both raw official producers; first, steady, affected
   const remap=structuredClone(steady);
   for (const a of nebelVorbassePools) s(remap,a.id).location=[51,12];
   const remapped=await run(remap,t3);
+  const imageNotice='<aside role="alert"><img src="/Media/driftsstatus.png" alt="Svømmehallen er lukket 27. december."></aside>';
+  const publicPages = new Set([nebel.url,nebel.url+"-ferie-og-helligdage",vorbasse.url]);
+  for (const changedPage of [...publicPages,null]) {
+    const hidden=changedPage===null;
+    const reports=[];
+    const mutation=await run(steady,t3,async (url,options)=>{
+      assert.ok(!url.toString().includes("driftsstatus.png"),"external alert image was fetched");
+      const original=await fetchImpl(url,options);
+      if (hidden ? !publicPages.has(url.toString()) : changedPage!==url.toString()) return original;
+      const notice = hidden ? imageNotice.replace("<aside", "<aside hidden") : imageNotice;
+      const body=(await original.text()).replace("</body>",notice+"</body>");
+      return new Response(body,{status:original.status,headers:{"content-type":"text/html; charset=utf-8"}});
+    }, value=>reports.push(value));
+    for (const a of nebelVorbassePools) {
+      if (hidden || !(changedPage===a.url || (a===nebel && changedPage===nebel.url+"-ferie-og-helligdage"))) {
+        assert.equal(s(mutation,a.id).sources.hours.checkedAt,t3,a.id+" "+reports.join(" "));
+      }
+      else assert.deepEqual(s(mutation,a.id),s(steady,a.id));
+    }
+  }
   const independent = [
     section => { section.pools[0].length=12; },
     section => { section.exceptions.push({from:"2027-01-11",to:"2027-01-11",intervals:[]}); },
