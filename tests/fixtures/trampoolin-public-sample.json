@@ -1,0 +1,992 @@
+{
+  "schedule": [
+    [
+      {
+        "course_no": 89163,
+        "course": "Privatlektionskurs",
+        "group_no": 4,
+        "group": "Privatlektion Storsthlm",
+        "group_header_no": null,
+        "group_is_product": false,
+        "group_current_cust_only": false,
+        "regs": "1",
+        "total_quantity": "1",
+        "wait_list": "0",
+        "total_wait_quantity": "0",
+        "max_participants": 1,
+        "first_timeslot_start": "2026-10-25T15:30:00.000Z",
+        "first_timeslot_end": "2026-10-25T16:00:00.000Z",
+        "first_week_timeslots": [
+          {
+            "end": "2026-10-25T16:00:00.000Z",
+            "start": "2026-10-25T15:30:00.000Z"
+          }
+        ],
+        "course_start": "2026-10-24T22:00:00.000Z",
+        "course_end": "2026-12-12T23:00:00.000Z",
+        "web_start": "2026-11-28T23:00:00.000Z",
+        "web_end": "2026-12-12T23:00:00.000Z",
+        "wait_only": false,
+        "timetable": true,
+        "facility": "Rosenlunds sjukhus ",
+        "facility_city": "Stockholm",
+        "prerequisites": [],
+        "course_age_min": null,
+        "course_age_max": null
+      },
+      {
+        "course_no": 89364,
+        "course": "HYRA Salen 1 timme",
+        "group_no": 303,
+        "group": "Hyr bassäng / badkalas Storsthlm",
+        "group_header_no": null,
+        "group_is_product": false,
+        "group_current_cust_only": false,
+        "regs": "0",
+        "total_quantity": "0",
+        "wait_list": "0",
+        "total_wait_quantity": "0",
+        "max_participants": 1,
+        "first_timeslot_start": "2026-12-12T15:00:00.000Z",
+        "first_timeslot_end": "2026-12-12T16:00:00.000Z",
+        "first_week_timeslots": [
+          {
+            "end": "2026-12-12T16:00:00.000Z",
+            "start": "2026-12-12T15:00:00.000Z"
+          }
+        ],
+        "course_start": "2026-12-11T23:00:00.000Z",
+        "course_end": "2026-12-11T23:00:00.000Z",
+        "web_start": "2026-10-24T22:00:00.000Z",
+        "web_end": "2026-12-11T23:00:00.000Z",
+        "wait_only": false,
+        "timetable": true,
+        "facility": "Kungsholmstorg",
+        "facility_city": "Stockholm",
+        "prerequisites": [],
+        "course_age_min": null,
+        "course_age_max": null
+      },
+      {
+        "course_no": 90117,
+        "course": "Familjesim Öppen simning 1 timme",
+        "group_no": 396,
+        "group": "Familjesim",
+        "group_header_no": null,
+        "group_is_product": false,
+        "group_current_cust_only": false,
+        "regs": "5",
+        "total_quantity": "5",
+        "wait_list": "0",
+        "total_wait_quantity": "0",
+        "max_participants": 12,
+        "first_timeslot_start": "2026-12-13T12:00:00.000Z",
+        "first_timeslot_end": "2026-12-13T13:00:00.000Z",
+        "first_week_timeslots": [
+          {
+            "end": "2026-12-13T13:00:00.000Z",
+            "start": "2026-12-13T12:00:00.000Z"
+          }
+        ],
+        "course_start": "2026-12-12T23:00:00.000Z",
+        "course_end": "2026-12-12T23:00:00.000Z",
+        "web_start": "2026-10-20T22:00:00.000Z",
+        "web_end": "2026-12-12T23:00:00.000Z",
+        "wait_only": false,
+        "timetable": true,
+        "facility": "Kungsholmstorg",
+        "facility_city": "Stockholm",
+        "web_info": "Öppen simtid för alla, liten som stor. Är barnet under 1 år rekommenderar vi att man har gått på Babysim Boka plats för alla som ska vara med och simma. Pris: 175 kr per person.",
+        "prerequisites": [],
+        "course_age_min": null,
+        "course_age_max": null
+      },
+      {
+        "course_no": 90822,
+        "course": "Familjesim Öppen simning 0-2 år 30 minuter",
+        "group_no": 294,
+        "group": "Jullovsaktiviteter Storsthlm",
+        "group_header_no": null,
+        "group_is_product": false,
+        "group_current_cust_only": false,
+        "regs": "0",
+        "total_quantity": "0",
+        "wait_list": "0",
+        "total_wait_quantity": "0",
+        "max_participants": 9,
+        "first_timeslot_start": "2026-12-15T09:00:00.000Z",
+        "first_timeslot_end": "2026-12-15T09:30:00.000Z",
+        "first_week_timeslots": [
+          {
+            "end": "2026-12-15T09:30:00.000Z",
+            "start": "2026-12-15T09:00:00.000Z"
+          }
+        ],
+        "course_start": "2026-12-14T23:00:00.000Z",
+        "course_end": "2026-12-14T23:00:00.000Z",
+        "web_start": "2026-11-04T23:00:00.000Z",
+        "web_end": "2026-12-14T23:00:00.000Z",
+        "wait_only": false,
+        "timetable": true,
+        "facility": "Kungsholmstorg",
+        "facility_city": "Stockholm",
+        "web_info": "Öppen simtid för alla, liten som stor. Är barnet under 1 år rekommenderar vi att man har gått på Babysim  Boka plats för alla som ska vara med och simma. Pris: 175 kr per person.",
+        "prerequisites": [],
+        "course_age_min": null,
+        "course_age_max": null
+      },
+      {
+        "course_no": 90514,
+        "course": "Familjesim Öppen simning 1 timme",
+        "group_no": 294,
+        "group": "Jullovsaktiviteter Storsthlm",
+        "group_header_no": null,
+        "group_is_product": false,
+        "group_current_cust_only": false,
+        "regs": "0",
+        "total_quantity": "0",
+        "wait_list": "0",
+        "total_wait_quantity": "0",
+        "max_participants": 9,
+        "first_timeslot_start": "2026-12-15T13:00:00.000Z",
+        "first_timeslot_end": "2026-12-15T14:00:00.000Z",
+        "first_week_timeslots": [
+          {
+            "end": "2026-12-15T14:00:00.000Z",
+            "start": "2026-12-15T13:00:00.000Z"
+          }
+        ],
+        "course_start": "2026-12-14T23:00:00.000Z",
+        "course_end": "2026-12-14T23:00:00.000Z",
+        "web_start": "2026-11-04T23:00:00.000Z",
+        "web_end": "2026-12-14T23:00:00.000Z",
+        "wait_only": false,
+        "timetable": true,
+        "facility": "Kungsholmstorg",
+        "facility_city": "Stockholm",
+        "web_info": "Öppen simtid för alla, liten som stor. Är barnet under 1 år rekommenderar vi att man har gått på Babysim  Boka plats för alla som ska vara med och simma. Pris: 175 kr per person.",
+        "prerequisites": [],
+        "course_age_min": null,
+        "course_age_max": null
+      },
+      {
+        "course_no": 90516,
+        "course": "Familjesim Öppen simning 1 timme",
+        "group_no": 294,
+        "group": "Jullovsaktiviteter Storsthlm",
+        "group_header_no": null,
+        "group_is_product": false,
+        "group_current_cust_only": false,
+        "regs": "0",
+        "total_quantity": "0",
+        "wait_list": "0",
+        "total_wait_quantity": "0",
+        "max_participants": 9,
+        "first_timeslot_start": null,
+        "first_timeslot_end": null,
+        "first_week_timeslots": null,
+        "course_start": "2026-12-14T23:00:00.000Z",
+        "course_end": "2026-12-14T23:00:00.000Z",
+        "web_start": "2026-11-04T23:00:00.000Z",
+        "web_end": "2026-12-14T23:00:00.000Z",
+        "wait_only": false,
+        "timetable": true,
+        "facility": "Kungsholmstorg",
+        "facility_city": "Stockholm",
+        "web_info": "Öppen simtid för alla, liten som stor. Är barnet under 1 år rekommenderar vi att man har gått på Babysim  Boka plats för alla som ska vara med och simma. Pris: 175 kr per person.",
+        "prerequisites": [],
+        "course_age_min": null,
+        "course_age_max": null
+      },
+      {
+        "course_no": 90897,
+        "course": "Familjesim Öppen simning 1 timme",
+        "group_no": 396,
+        "group": "Familjesim",
+        "group_header_no": null,
+        "group_is_product": false,
+        "group_current_cust_only": false,
+        "regs": "0",
+        "total_quantity": "0",
+        "wait_list": "0",
+        "total_wait_quantity": "0",
+        "max_participants": 12,
+        "first_timeslot_start": "2026-12-16T15:00:00.000Z",
+        "first_timeslot_end": "2026-12-16T16:00:00.000Z",
+        "first_week_timeslots": [
+          {
+            "end": "2026-12-16T16:00:00.000Z",
+            "start": "2026-12-16T15:00:00.000Z"
+          }
+        ],
+        "course_start": "2026-12-15T23:00:00.000Z",
+        "course_end": "2026-12-15T23:00:00.000Z",
+        "web_start": "2026-10-20T22:00:00.000Z",
+        "web_end": "2026-12-15T23:00:00.000Z",
+        "wait_only": false,
+        "timetable": true,
+        "facility": "Friskis & Svettis Malmö",
+        "facility_city": "Malmö",
+        "web_info": "Öppen simtid för alla, liten som stor. Är barnet under 1 år rekommenderar vi att man har gått på Babysim Boka plats för alla som ska vara med och simma. Pris: 175 kr per person.",
+        "prerequisites": [],
+        "course_age_min": null,
+        "course_age_max": null
+      },
+      {
+        "course_no": 90896,
+        "course": "Familjesim Öppen simning 1 timme",
+        "group_no": 195,
+        "group": "Familjesim / hyr bassäng / badkalas Skåne",
+        "group_header_no": null,
+        "group_is_product": false,
+        "group_current_cust_only": false,
+        "regs": "0",
+        "total_quantity": "0",
+        "wait_list": "0",
+        "total_wait_quantity": "0",
+        "max_participants": 12,
+        "first_timeslot_start": "2026-12-17T14:00:00.000Z",
+        "first_timeslot_end": "2026-12-17T15:00:00.000Z",
+        "first_week_timeslots": [
+          {
+            "end": "2026-12-17T15:00:00.000Z",
+            "start": "2026-12-17T14:00:00.000Z"
+          }
+        ],
+        "course_start": "2026-12-16T23:00:00.000Z",
+        "course_end": "2026-12-16T23:00:00.000Z",
+        "web_start": "2026-10-20T22:00:00.000Z",
+        "web_end": "2026-12-16T23:00:00.000Z",
+        "wait_only": false,
+        "timetable": true,
+        "facility": "Friskis & Svettis Malmö",
+        "facility_city": "Malmö",
+        "web_info": "Öppen simtid för alla, liten som stor. Är barnet under 1 år rekommenderar vi att man har gått på Babysim Boka plats för alla som ska vara med och simma. Pris: 175 kr per person.",
+        "prerequisites": [],
+        "course_age_min": null,
+        "course_age_max": null
+      },
+      {
+        "course_no": 90895,
+        "course": "Motionssimning 1 lektion",
+        "group_no": 238,
+        "group": "Motionssimning - Friskis & Svettis Parkmöllan ",
+        "group_header_no": null,
+        "group_is_product": false,
+        "group_current_cust_only": false,
+        "regs": "1",
+        "total_quantity": "1",
+        "wait_list": "0",
+        "total_wait_quantity": "0",
+        "max_participants": 3,
+        "first_timeslot_start": "2026-12-19T14:00:00.000Z",
+        "first_timeslot_end": "2026-12-19T15:00:00.000Z",
+        "first_week_timeslots": [
+          {
+            "end": "2026-12-19T15:00:00.000Z",
+            "start": "2026-12-19T14:00:00.000Z"
+          }
+        ],
+        "course_start": "2026-12-18T23:00:00.000Z",
+        "course_end": "2026-12-18T23:00:00.000Z",
+        "web_start": "2026-10-18T22:00:00.000Z",
+        "web_end": "2026-12-18T23:00:00.000Z",
+        "wait_only": false,
+        "timetable": true,
+        "facility": "Friskis & Svettis Malmö",
+        "facility_city": "Malmö",
+        "web_info": "Simma i lugn miljö – max 7 personer i poolen samtidigt.\nDu bokar en fast tid varje vecka under 8 veckor – precis som i vattengympan.\n1 gång/vecka (8 tillfällen)\n1040 kr \n2 gånger/vecka (16 tillfällen)\n1600 kr \n3 gånger/vecka (24 tillfällen)\n1920 kr \nOrdinarie pris 175kr. Pensionär 150 kr.",
+        "prerequisites": [],
+        "course_age_min": null,
+        "course_age_max": null
+      },
+      {
+        "course_no": 90014,
+        "course": "Familjesim Öppen simning 1 timme",
+        "group_no": 294,
+        "group": "Jullovsaktiviteter Storsthlm",
+        "group_header_no": null,
+        "group_is_product": false,
+        "group_current_cust_only": false,
+        "regs": "9",
+        "total_quantity": "9",
+        "wait_list": "0",
+        "total_wait_quantity": "0",
+        "max_participants": 9,
+        "first_timeslot_start": "2026-12-20T11:00:00.000Z",
+        "first_timeslot_end": "2026-12-20T12:00:00.000Z",
+        "first_week_timeslots": [
+          {
+            "end": "2026-12-20T12:00:00.000Z",
+            "start": "2026-12-20T11:00:00.000Z"
+          }
+        ],
+        "course_start": "2026-12-19T23:00:00.000Z",
+        "course_end": "2026-12-19T23:00:00.000Z",
+        "web_start": "2026-11-04T23:00:00.000Z",
+        "web_end": "2026-12-19T23:00:00.000Z",
+        "wait_only": false,
+        "timetable": true,
+        "facility": "Kungsholmstorg",
+        "facility_city": "Stockholm",
+        "web_info": "Öppen simtid för alla, liten som stor. Är barnet under 1 år rekommenderar vi att man har gått på Babysim\nBoka plats för alla som ska vara med och simma. Pris: 175 kr per person.",
+        "prerequisites": [],
+        "course_age_min": null,
+        "course_age_max": null
+      },
+      {
+        "course_no": 90173,
+        "course": "Plask och lek jullovet 4 ggr",
+        "group_no": 401,
+        "group": "Jullovkurs - babysim & plask och Lek",
+        "group_header_no": null,
+        "group_is_product": false,
+        "group_current_cust_only": false,
+        "regs": "2",
+        "total_quantity": "2",
+        "wait_list": "0",
+        "total_wait_quantity": "0",
+        "max_participants": 10,
+        "first_timeslot_start": "2026-12-27T08:30:00.000Z",
+        "first_timeslot_end": "2026-12-27T09:00:00.000Z",
+        "first_week_timeslots": [
+          {
+            "end": "2026-12-27T09:00:00.000Z",
+            "start": "2026-12-27T08:30:00.000Z"
+          },
+          {
+            "end": "2026-12-28T09:00:00.000Z",
+            "start": "2026-12-28T08:30:00.000Z"
+          },
+          {
+            "end": "2026-12-29T09:00:00.000Z",
+            "start": "2026-12-29T08:30:00.000Z"
+          },
+          {
+            "end": "2026-12-30T09:00:00.000Z",
+            "start": "2026-12-30T08:30:00.000Z"
+          }
+        ],
+        "course_start": "2026-12-26T23:00:00.000Z",
+        "course_end": "2026-12-29T23:00:00.000Z",
+        "web_start": "2026-10-28T23:00:00.000Z",
+        "web_end": "2026-12-28T23:00:00.000Z",
+        "wait_only": false,
+        "timetable": true,
+        "facility": "Kungsholmstorg",
+        "facility_city": "Stockholm",
+        "prerequisites": [],
+        "course_age_min": null,
+        "course_age_max": null
+      },
+      {
+        "course_no": 88424,
+        "course": "Motionssimning",
+        "group_no": 238,
+        "group": "Motionssimning - Friskis & Svettis Parkmöllan ",
+        "group_header_no": null,
+        "group_is_product": false,
+        "group_current_cust_only": false,
+        "regs": "0",
+        "total_quantity": "0",
+        "wait_list": "0",
+        "total_wait_quantity": "0",
+        "max_participants": 7,
+        "first_timeslot_start": "2027-01-18T07:00:00.000Z",
+        "first_timeslot_end": "2027-01-18T08:00:00.000Z",
+        "first_week_timeslots": [
+          {
+            "end": "2027-01-18T08:00:00.000Z",
+            "start": "2027-01-18T07:00:00.000Z"
+          }
+        ],
+        "course_start": "2027-01-17T23:00:00.000Z",
+        "course_end": "2027-03-14T23:00:00.000Z",
+        "web_start": "2026-09-26T22:00:00.000Z",
+        "web_end": "2027-02-01T23:00:00.000Z",
+        "wait_only": false,
+        "timetable": true,
+        "facility": "Friskis & Svettis Malmö",
+        "facility_city": "Malmö",
+        "web_info": "Träningen sker i fasta grupper under 8 veckor.\n1 gång/vecka (8 tillfällen)\n1040 kr \nPensionär: 760 kr \n2 gånger/vecka (16 tillfällen)\n1760 kr \nPensionär: 1200 kr",
+        "prerequisites": [],
+        "course_age_min": null,
+        "course_age_max": null
+      },
+      {
+        "course_no": 88432,
+        "course": "Vattengymnastik",
+        "group_no": 300,
+        "group": "Vattengymnastik Skåne",
+        "group_header_no": null,
+        "group_is_product": false,
+        "group_current_cust_only": false,
+        "regs": "8",
+        "total_quantity": "8",
+        "wait_list": "0",
+        "total_wait_quantity": "0",
+        "max_participants": 16,
+        "first_timeslot_start": "2027-01-18T17:30:00.000Z",
+        "first_timeslot_end": "2027-01-18T18:30:00.000Z",
+        "first_week_timeslots": [
+          {
+            "end": "2027-01-18T18:30:00.000Z",
+            "start": "2027-01-18T17:30:00.000Z"
+          }
+        ],
+        "course_start": "2027-01-17T23:00:00.000Z",
+        "course_end": "2027-03-14T23:00:00.000Z",
+        "web_start": "2026-09-26T22:00:00.000Z",
+        "web_end": "2027-02-01T23:00:00.000Z",
+        "wait_only": false,
+        "timetable": true,
+        "facility": "Friskis & Svettis Malmö",
+        "facility_city": "Malmö",
+        "prerequisites": [],
+        "course_age_min": null,
+        "course_age_max": null
+      },
+      {
+        "course_no": 89510,
+        "course": "Privatlektion",
+        "group_no": 4,
+        "group": "Privatlektion Storsthlm",
+        "group_header_no": null,
+        "group_is_product": false,
+        "group_current_cust_only": false,
+        "regs": "0",
+        "total_quantity": "0",
+        "wait_list": "0",
+        "total_wait_quantity": "0",
+        "max_participants": 1,
+        "first_timeslot_start": "2026-12-11T18:00:00.000Z",
+        "first_timeslot_end": "2026-12-11T18:30:00.000Z",
+        "first_week_timeslots": [
+          {
+            "end": "2026-12-11T18:30:00.000Z",
+            "start": "2026-12-11T18:00:00.000Z"
+          }
+        ],
+        "course_start": "2026-12-10T23:00:00.000Z",
+        "course_end": "2026-12-10T23:00:00.000Z",
+        "web_start": "2026-10-26T23:00:00.000Z",
+        "web_end": "2026-12-10T23:00:00.000Z",
+        "wait_only": false,
+        "timetable": true,
+        "facility": "Solna - Lövgatan 43",
+        "facility_city": "Solna",
+        "prerequisites": [],
+        "course_age_min": null,
+        "course_age_max": null
+      },
+      {
+        "course_no": 89899,
+        "course": "Privatlektion",
+        "group_no": 4,
+        "group": "Privatlektion Storsthlm",
+        "group_header_no": null,
+        "group_is_product": false,
+        "group_current_cust_only": false,
+        "regs": "0",
+        "total_quantity": "0",
+        "wait_list": "0",
+        "total_wait_quantity": "0",
+        "max_participants": 1,
+        "first_timeslot_start": "2026-12-12T08:00:00.000Z",
+        "first_timeslot_end": "2026-12-12T08:30:00.000Z",
+        "first_week_timeslots": [
+          {
+            "end": "2026-12-12T08:30:00.000Z",
+            "start": "2026-12-12T08:00:00.000Z"
+          }
+        ],
+        "course_start": "2026-12-11T23:00:00.000Z",
+        "course_end": "2026-12-11T23:00:00.000Z",
+        "web_start": "2026-11-02T23:00:00.000Z",
+        "web_end": "2026-12-10T23:00:00.000Z",
+        "wait_only": false,
+        "timetable": true,
+        "facility": "Oasen",
+        "facility_city": "Stockholm",
+        "prerequisites": [],
+        "course_age_min": null,
+        "course_age_max": null
+      },
+      {
+        "course_no": 89458,
+        "course": "Privatlektion",
+        "group_no": 4,
+        "group": "Privatlektion Storsthlm",
+        "group_header_no": null,
+        "group_is_product": false,
+        "group_current_cust_only": false,
+        "regs": "0",
+        "total_quantity": "0",
+        "wait_list": "0",
+        "total_wait_quantity": "0",
+        "max_participants": 1,
+        "first_timeslot_start": "2026-12-12T08:30:00.000Z",
+        "first_timeslot_end": "2026-12-12T09:00:00.000Z",
+        "first_week_timeslots": [
+          {
+            "end": "2026-12-12T09:00:00.000Z",
+            "start": "2026-12-12T08:30:00.000Z"
+          }
+        ],
+        "course_start": "2026-12-11T23:00:00.000Z",
+        "course_end": "2026-12-11T23:00:00.000Z",
+        "web_start": "2026-10-26T23:00:00.000Z",
+        "web_end": "2026-12-10T23:00:00.000Z",
+        "wait_only": false,
+        "timetable": true,
+        "facility": "Handens sjukhus",
+        "facility_city": "Haninge",
+        "prerequisites": [],
+        "course_age_min": null,
+        "course_age_max": null
+      },
+      {
+        "course_no": 89598,
+        "course": "Privatlektion",
+        "group_no": 4,
+        "group": "Privatlektion Storsthlm",
+        "group_header_no": null,
+        "group_is_product": false,
+        "group_current_cust_only": false,
+        "regs": "0",
+        "total_quantity": "0",
+        "wait_list": "0",
+        "total_wait_quantity": "0",
+        "max_participants": 1,
+        "first_timeslot_start": "2026-12-12T11:00:00.000Z",
+        "first_timeslot_end": "2026-12-12T11:30:00.000Z",
+        "first_week_timeslots": [
+          {
+            "end": "2026-12-12T11:30:00.000Z",
+            "start": "2026-12-12T11:00:00.000Z"
+          }
+        ],
+        "course_start": "2026-12-11T23:00:00.000Z",
+        "course_end": "2026-12-11T23:00:00.000Z",
+        "web_start": "2026-10-27T23:00:00.000Z",
+        "web_end": "2026-12-10T23:00:00.000Z",
+        "wait_only": false,
+        "timetable": true,
+        "facility": "AktivaRe",
+        "facility_city": "Åkersberga",
+        "prerequisites": [],
+        "course_age_min": null,
+        "course_age_max": null
+      },
+      {
+        "course_no": 89585,
+        "course": "Privatlektion",
+        "group_no": 4,
+        "group": "Privatlektion Storsthlm",
+        "group_header_no": null,
+        "group_is_product": false,
+        "group_current_cust_only": false,
+        "regs": "0",
+        "total_quantity": "0",
+        "wait_list": "0",
+        "total_wait_quantity": "0",
+        "max_participants": 1,
+        "first_timeslot_start": "2026-12-12T11:00:00.000Z",
+        "first_timeslot_end": "2026-12-12T11:30:00.000Z",
+        "first_week_timeslots": [
+          {
+            "end": "2026-12-12T11:30:00.000Z",
+            "start": "2026-12-12T11:00:00.000Z"
+          }
+        ],
+        "course_start": "2026-12-11T23:00:00.000Z",
+        "course_end": "2026-12-11T23:00:00.000Z",
+        "web_start": "2026-11-05T23:00:00.000Z",
+        "web_end": "2026-12-11T23:00:00.000Z",
+        "wait_only": false,
+        "timetable": true,
+        "facility": "Feelgood",
+        "facility_city": "Stockholm",
+        "prerequisites": [],
+        "course_age_min": null,
+        "course_age_max": null
+      },
+      {
+        "course_no": 89611,
+        "course": "Privatlektion",
+        "group_no": 4,
+        "group": "Privatlektion Storsthlm",
+        "group_header_no": null,
+        "group_is_product": false,
+        "group_current_cust_only": false,
+        "regs": "0",
+        "total_quantity": "0",
+        "wait_list": "0",
+        "total_wait_quantity": "0",
+        "max_participants": 1,
+        "first_timeslot_start": "2026-12-13T09:00:00.000Z",
+        "first_timeslot_end": "2026-12-13T09:30:00.000Z",
+        "first_week_timeslots": [
+          {
+            "end": "2026-12-13T09:30:00.000Z",
+            "start": "2026-12-13T09:00:00.000Z"
+          }
+        ],
+        "course_start": "2026-12-12T23:00:00.000Z",
+        "course_end": "2026-12-12T23:00:00.000Z",
+        "web_start": "2026-10-27T23:00:00.000Z",
+        "web_end": "2026-12-11T23:00:00.000Z",
+        "wait_only": false,
+        "timetable": true,
+        "facility": "Tibblehemmet",
+        "facility_city": "Täby",
+        "prerequisites": [],
+        "course_age_min": null,
+        "course_age_max": null
+      },
+      {
+        "course_no": 90185,
+        "course": "Privatlektion",
+        "group_no": 4,
+        "group": "Privatlektion Storsthlm",
+        "group_header_no": null,
+        "group_is_product": false,
+        "group_current_cust_only": false,
+        "regs": "0",
+        "total_quantity": "0",
+        "wait_list": "0",
+        "total_wait_quantity": "0",
+        "max_participants": 1,
+        "first_timeslot_start": "2026-12-13T13:30:00.000Z",
+        "first_timeslot_end": "2026-12-13T14:00:00.000Z",
+        "first_week_timeslots": [
+          {
+            "end": "2026-12-13T14:00:00.000Z",
+            "start": "2026-12-13T13:30:00.000Z"
+          }
+        ],
+        "course_start": "2026-12-12T23:00:00.000Z",
+        "course_end": "2026-12-12T23:00:00.000Z",
+        "web_start": "2026-11-09T23:00:00.000Z",
+        "web_end": "2026-12-11T23:00:00.000Z",
+        "wait_only": false,
+        "timetable": true,
+        "facility": "Dragongården",
+        "facility_city": "Upplands Väsby",
+        "prerequisites": [],
+        "course_age_min": null,
+        "course_age_max": null
+      },
+      {
+        "course_no": 89838,
+        "course": "Privatlektionskurs (jullovet - 4 ggr)",
+        "group_no": 4,
+        "group": "Privatlektion Storsthlm",
+        "group_header_no": null,
+        "group_is_product": false,
+        "group_current_cust_only": false,
+        "regs": "0",
+        "total_quantity": "0",
+        "wait_list": "0",
+        "total_wait_quantity": "0",
+        "max_participants": 1,
+        "first_timeslot_start": "2026-12-27T07:00:00.000Z",
+        "first_timeslot_end": "2026-12-27T07:30:00.000Z",
+        "first_week_timeslots": [
+          {
+            "end": "2026-12-27T07:30:00.000Z",
+            "start": "2026-12-27T07:00:00.000Z"
+          },
+          {
+            "end": "2026-12-28T07:30:00.000Z",
+            "start": "2026-12-28T07:00:00.000Z"
+          },
+          {
+            "end": "2026-12-29T07:30:00.000Z",
+            "start": "2026-12-29T07:00:00.000Z"
+          },
+          {
+            "end": "2026-12-30T07:30:00.000Z",
+            "start": "2026-12-30T07:00:00.000Z"
+          }
+        ],
+        "course_start": "2026-12-26T23:00:00.000Z",
+        "course_end": "2026-12-29T23:00:00.000Z",
+        "web_start": "2026-10-28T23:00:00.000Z",
+        "web_end": "2026-12-28T23:00:00.000Z",
+        "wait_only": false,
+        "timetable": true,
+        "facility": "Nacka sjukhus huvudentrén ",
+        "facility_city": "Nacka",
+        "prerequisites": [],
+        "course_age_min": null,
+        "course_age_max": null
+      },
+      {
+        "course_no": 89874,
+        "course": "Simlekis jullovet 4 ggr",
+        "group_no": 295,
+        "group": "Jullovsaktiviteter Skåne",
+        "group_header_no": null,
+        "group_is_product": false,
+        "group_current_cust_only": false,
+        "regs": "1",
+        "total_quantity": "1",
+        "wait_list": "0",
+        "total_wait_quantity": "0",
+        "max_participants": 10,
+        "first_timeslot_start": "2026-12-27T14:00:00.000Z",
+        "first_timeslot_end": "2026-12-27T14:30:00.000Z",
+        "first_week_timeslots": [
+          {
+            "end": "2026-12-27T14:30:00.000Z",
+            "start": "2026-12-27T14:00:00.000Z"
+          },
+          {
+            "end": "2026-12-28T14:30:00.000Z",
+            "start": "2026-12-28T14:00:00.000Z"
+          },
+          {
+            "end": "2026-12-29T14:30:00.000Z",
+            "start": "2026-12-29T14:00:00.000Z"
+          },
+          {
+            "end": "2026-12-30T14:30:00.000Z",
+            "start": "2026-12-30T14:00:00.000Z"
+          }
+        ],
+        "course_start": "2026-12-26T23:00:00.000Z",
+        "course_end": "2026-12-29T23:00:00.000Z",
+        "web_start": "2026-10-28T23:00:00.000Z",
+        "web_end": "2026-12-28T23:00:00.000Z",
+        "wait_only": false,
+        "timetable": true,
+        "facility": "Actic Simhallsbadet Helsingborg",
+        "facility_city": "Helsingborg",
+        "prerequisites": [],
+        "course_age_min": null,
+        "course_age_max": null
+      },
+      {
+        "course_no": 88727,
+        "course": "Babysimskola steg 1",
+        "group_no": 210,
+        "group": "Babysim (3 mån - 1år) Storsthlm",
+        "group_header_no": null,
+        "group_is_product": false,
+        "group_current_cust_only": false,
+        "regs": "1",
+        "total_quantity": "1",
+        "wait_list": "0",
+        "total_wait_quantity": "0",
+        "max_participants": 10,
+        "first_timeslot_start": "2027-01-18T14:30:00.000Z",
+        "first_timeslot_end": "2027-01-18T15:00:00.000Z",
+        "first_week_timeslots": [
+          {
+            "end": "2027-01-18T15:00:00.000Z",
+            "start": "2027-01-18T14:30:00.000Z"
+          }
+        ],
+        "course_start": "2027-01-17T23:00:00.000Z",
+        "course_end": "2027-03-14T23:00:00.000Z",
+        "web_start": "2026-09-26T22:00:00.000Z",
+        "web_end": "2027-02-01T23:00:00.000Z",
+        "wait_only": false,
+        "timetable": true,
+        "facility": "Upplands Bro",
+        "facility_city": "Bro",
+        "prerequisites": [],
+        "course_age_min": null,
+        "course_age_max": null
+      },
+      {
+        "course_no": 89984,
+        "course": "Babysimskola steg 1",
+        "group_no": 210,
+        "group": "Babysim (3 mån - 1år) Storsthlm",
+        "group_header_no": null,
+        "group_is_product": false,
+        "group_current_cust_only": false,
+        "regs": "6",
+        "total_quantity": "6",
+        "wait_list": "8",
+        "total_wait_quantity": "8",
+        "max_participants": 6,
+        "first_timeslot_start": "2027-01-18T15:00:00.000Z",
+        "first_timeslot_end": "2027-01-18T15:30:00.000Z",
+        "first_week_timeslots": [
+          {
+            "end": "2027-01-18T15:30:00.000Z",
+            "start": "2027-01-18T15:00:00.000Z"
+          }
+        ],
+        "course_start": "2027-01-17T23:00:00.000Z",
+        "course_end": "2027-03-14T23:00:00.000Z",
+        "web_start": "2026-11-03T23:00:00.000Z",
+        "web_end": "2027-02-01T23:00:00.000Z",
+        "wait_only": false,
+        "timetable": true,
+        "facility": "Bromma Beckis",
+        "facility_city": "Vällingby",
+        "prerequisites": [],
+        "course_age_min": null,
+        "course_age_max": null
+      },
+      {
+        "course_no": 88555,
+        "course": "Babysimskola steg 1",
+        "group_no": 210,
+        "group": "Babysim (3 mån - 1år) Storsthlm",
+        "group_header_no": null,
+        "group_is_product": false,
+        "group_current_cust_only": false,
+        "regs": "0",
+        "total_quantity": "0",
+        "wait_list": "0",
+        "total_wait_quantity": "0",
+        "max_participants": 5,
+        "first_timeslot_start": "2027-01-19T08:00:00.000Z",
+        "first_timeslot_end": "2027-01-19T08:30:00.000Z",
+        "first_week_timeslots": [
+          {
+            "end": "2027-01-19T08:30:00.000Z",
+            "start": "2027-01-19T08:00:00.000Z"
+          }
+        ],
+        "course_start": "2027-01-18T23:00:00.000Z",
+        "course_end": "2027-03-15T23:00:00.000Z",
+        "web_start": "2026-09-26T22:00:00.000Z",
+        "web_end": "2027-02-02T23:00:00.000Z",
+        "wait_only": false,
+        "timetable": true,
+        "facility": "Måbra - Danderyd",
+        "facility_city": "Danderyd",
+        "prerequisites": [],
+        "course_age_min": null,
+        "course_age_max": null
+      },
+      {
+        "course_no": 88584,
+        "course": "Babysimskola steg 1",
+        "group_no": 210,
+        "group": "Babysim (3 mån - 1år) Storsthlm",
+        "group_header_no": null,
+        "group_is_product": false,
+        "group_current_cust_only": false,
+        "regs": "0",
+        "total_quantity": "0",
+        "wait_list": "0",
+        "total_wait_quantity": "0",
+        "max_participants": 10,
+        "first_timeslot_start": "2027-04-06T08:00:00.000Z",
+        "first_timeslot_end": "2027-04-06T08:30:00.000Z",
+        "first_week_timeslots": [
+          {
+            "end": "2027-04-06T08:30:00.000Z",
+            "start": "2027-04-06T08:00:00.000Z"
+          }
+        ],
+        "course_start": "2027-04-05T22:00:00.000Z",
+        "course_end": "2027-05-24T22:00:00.000Z",
+        "web_start": "2026-09-26T22:00:00.000Z",
+        "web_end": "2027-05-02T22:00:00.000Z",
+        "wait_only": false,
+        "timetable": true,
+        "facility": "Ekerö badhus",
+        "facility_city": "Ekerö",
+        "prerequisites": [],
+        "course_age_min": null,
+        "course_age_max": null
+      }
+    ],
+    [],
+    [
+      {
+        "oc_show_all_identical_courses": "TRUE",
+        "olreg_course_full_when_regwait_exists": "FALSE"
+      }
+    ],
+    [],
+    {},
+    []
+  ],
+  "facilities": [
+    [
+      {
+        "facility_no": 155,
+        "facility_name": "Actic Simhallsbadet Helsingborg"
+      },
+      {
+        "facility_no": 71,
+        "facility_name": "AktivaRe"
+      },
+      {
+        "facility_no": 30,
+        "facility_name": "Bromma Beckis"
+      },
+      {
+        "facility_no": 23,
+        "facility_name": "Dragongården"
+      },
+      {
+        "facility_no": 163,
+        "facility_name": "Ekerö badhus"
+      },
+      {
+        "facility_no": 32,
+        "facility_name": "Feelgood"
+      },
+      {
+        "facility_no": 49,
+        "facility_name": "Friskis & Svettis Malmö",
+        "facility_address1": "Friisgatan 45",
+        "facility_address2": null,
+        "facility_zip_code": "214 21",
+        "facility_city": "Malmö",
+        "facility_lat_lng": "(55.59392,13.0097468)"
+      },
+      {
+        "facility_no": 35,
+        "facility_name": "Handens sjukhus"
+      },
+      {
+        "facility_no": 120,
+        "facility_name": "Kungsholmstorg",
+        "facility_address1": "Södra Agnegatan 20",
+        "facility_address2": null,
+        "facility_zip_code": "112 21",
+        "facility_city": "Stockholm",
+        "facility_lat_lng": "(59.328856,18.041309)"
+      },
+      {
+        "facility_no": 113,
+        "facility_name": "Måbra - Danderyd"
+      },
+      {
+        "facility_no": 134,
+        "facility_name": "Nacka sjukhus huvudentrén "
+      },
+      {
+        "facility_no": 19,
+        "facility_name": "Oasen"
+      },
+      {
+        "facility_no": 38,
+        "facility_name": "Rosenlunds sjukhus "
+      },
+      {
+        "facility_no": 165,
+        "facility_name": "Solna - Lövgatan 43"
+      },
+      {
+        "facility_no": 46,
+        "facility_name": "Tibblehemmet"
+      },
+      {
+        "facility_no": 76,
+        "facility_name": "Upplands Bro"
+      }
+    ]
+  ]
+}
