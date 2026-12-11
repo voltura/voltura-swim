@@ -4710,7 +4710,28 @@
               "validTo": "2027-01-31",
               "source": {
                 "url": "https://www.reykholar.is/is/stjornsysla/reykholahreppur/stofnanir/grettislaug",
-                "checkedAt": "2026-12-11T14:03:42.451Z"
+                "checkedAt": "2026-12-11T14:29:47.502Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            },
+            {
+              "label": "Síðasti aðgangur óstaðfestur",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-11-09",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.reykholar.is/is/stjornsysla/reykholahreppur/stofnanir/grettislaug",
+                "checkedAt": "2026-12-11T14:29:47.502Z"
               },
               "notes": []
             }
@@ -4729,7 +4750,7 @@
               ],
               "source": {
                 "url": "https://www.reykholar.is/is/frettir/breyttur-opnunartimi-i-grettislaug-til-reynslu-1-dag-i-viku",
-                "checkedAt": "2026-12-11T14:03:42.451Z"
+                "checkedAt": "2026-12-11T14:29:47.502Z"
               }
             },
             {
@@ -4744,7 +4765,7 @@
               ],
               "source": {
                 "url": "https://www.reykholar.is/is/frettir/breyttur-opnunartimi-i-grettislaug-til-reynslu-1-dag-i-viku",
-                "checkedAt": "2026-12-11T14:03:42.451Z"
+                "checkedAt": "2026-12-11T14:29:47.502Z"
               }
             },
             {
@@ -4759,7 +4780,7 @@
               ],
               "source": {
                 "url": "https://www.reykholar.is/is/frettir/breyttur-opnunartimi-i-grettislaug-til-reynslu-1-dag-i-viku",
-                "checkedAt": "2026-12-11T14:03:42.451Z"
+                "checkedAt": "2026-12-11T14:29:47.502Z"
               }
             },
             {
@@ -4774,7 +4795,7 @@
               ],
               "source": {
                 "url": "https://www.reykholar.is/is/frettir/breyttur-opnunartimi-i-grettislaug-til-reynslu-1-dag-i-viku",
-                "checkedAt": "2026-12-11T14:03:42.451Z"
+                "checkedAt": "2026-12-11T14:29:47.502Z"
               }
             },
             {
@@ -4789,7 +4810,7 @@
               ],
               "source": {
                 "url": "https://www.reykholar.is/is/frettir/breyttur-opnunartimi-i-grettislaug-til-reynslu-1-dag-i-viku",
-                "checkedAt": "2026-12-11T14:03:42.451Z"
+                "checkedAt": "2026-12-11T14:29:47.502Z"
               }
             },
             {
@@ -4804,7 +4825,7 @@
               ],
               "source": {
                 "url": "https://www.reykholar.is/is/frettir/breyttur-opnunartimi-i-grettislaug-til-reynslu-1-dag-i-viku",
-                "checkedAt": "2026-12-11T14:03:42.451Z"
+                "checkedAt": "2026-12-11T14:29:47.502Z"
               }
             },
             {
@@ -4887,7 +4908,7 @@
           "sources": {
             "hours": {
               "url": "https://www.reykholar.is/is/stjornsysla/reykholahreppur/stofnanir/grettislaug",
-              "checkedAt": "2026-12-11T14:03:42.451Z"
+              "checkedAt": "2026-12-11T14:29:47.502Z"
             },
             "facts": {
               "url": "https://www.reykholar.is/is/stjornsysla/reykholahreppur/stofnanir/grettislaug",
@@ -4899,7 +4920,7 @@
             },
             "specialHours": {
               "url": "https://www.reykholar.is/is/frettir/breyttur-opnunartimi-i-grettislaug-til-reynslu-1-dag-i-viku",
-              "checkedAt": "2026-12-11T14:03:42.451Z"
+              "checkedAt": "2026-12-11T14:29:47.502Z"
             }
           },
           "visit": {
@@ -13370,65 +13391,32 @@
               "validTo": "2027-05-31",
               "source": {
                 "url": "https://dalir.is/ithrottamidstodin-i-budardal/",
-                "checkedAt": "2026-12-11T11:00:54.992Z"
+                "checkedAt": "2026-12-11T14:29:47.502Z"
               },
               "notes": [],
               "facilityOnly": true
             },
             {
-              "label": "Síðasti aðgangur í sund",
+              "label": "Afgreiðsla og síðasti aðgangur óstaðfest",
               "kind": "entry",
               "week": [
-                [
-                  {
-                    "start": 420,
-                    "end": 1230
-                  }
-                ],
-                [
-                  {
-                    "start": 420,
-                    "end": 1230
-                  }
-                ],
-                [
-                  {
-                    "start": 420,
-                    "end": 1230
-                  }
-                ],
-                [
-                  {
-                    "start": 420,
-                    "end": 1230
-                  }
-                ],
-                [
-                  {
-                    "start": 420,
-                    "end": 1230
-                  }
-                ],
-                [
-                  {
-                    "start": 600,
-                    "end": 930
-                  }
-                ],
-                [
-                  {
-                    "start": 600,
-                    "end": 930
-                  }
-                ]
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
               ],
               "validFrom": "2026-12-11",
               "validTo": "2027-05-31",
               "source": {
                 "url": "https://dalir.is/ithrottamidstodin-i-budardal/",
-                "checkedAt": "2026-12-11T11:00:54.992Z"
+                "checkedAt": "2026-12-11T14:29:47.502Z"
               },
-              "notes": []
+              "notes": [
+                "Aðgangur ofan í laugina stöðvast 30 mínútum fyrir auglýsta lokun. Síðasta miðasala og tími til að fara upp úr lauginni eru óstaðfest."
+              ]
             },
             {
               "label": "Sumaropnunartími 1.júní – 31. ágúst",
@@ -13481,65 +13469,32 @@
               "validTo": "2027-08-31",
               "source": {
                 "url": "https://dalir.is/ithrottamidstodin-i-budardal/",
-                "checkedAt": "2026-12-11T11:00:54.992Z"
+                "checkedAt": "2026-12-11T14:29:47.502Z"
               },
               "notes": [],
               "facilityOnly": true
             },
             {
-              "label": "Síðasti aðgangur í sund",
+              "label": "Afgreiðsla og síðasti aðgangur óstaðfest",
               "kind": "entry",
               "week": [
-                [
-                  {
-                    "start": 420,
-                    "end": 1230
-                  }
-                ],
-                [
-                  {
-                    "start": 420,
-                    "end": 1230
-                  }
-                ],
-                [
-                  {
-                    "start": 420,
-                    "end": 1230
-                  }
-                ],
-                [
-                  {
-                    "start": 420,
-                    "end": 1230
-                  }
-                ],
-                [
-                  {
-                    "start": 420,
-                    "end": 1230
-                  }
-                ],
-                [
-                  {
-                    "start": 600,
-                    "end": 1050
-                  }
-                ],
-                [
-                  {
-                    "start": 600,
-                    "end": 1050
-                  }
-                ]
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
               ],
               "validFrom": "2027-06-01",
               "validTo": "2027-08-31",
               "source": {
                 "url": "https://dalir.is/ithrottamidstodin-i-budardal/",
-                "checkedAt": "2026-12-11T11:00:54.992Z"
+                "checkedAt": "2026-12-11T14:29:47.502Z"
               },
-              "notes": []
+              "notes": [
+                "Aðgangur ofan í laugina stöðvast 30 mínútum fyrir auglýsta lokun. Síðasta miðasala og tími til að fara upp úr lauginni eru óstaðfest."
+              ]
             }
           ],
           "exceptions": [
@@ -13631,7 +13586,7 @@
           "sources": {
             "hours": {
               "url": "https://dalir.is/ithrottamidstodin-i-budardal/",
-              "checkedAt": "2026-12-11T11:00:54.992Z"
+              "checkedAt": "2026-12-11T14:29:47.502Z"
             },
             "facts": {
               "url": "https://dalir.is/frettir/ithrottamidstod-opnun-sundlaugar-2-april/",
@@ -13904,12 +13859,36 @@
                   }
                 ]
               ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
               "source": {
                 "url": "https://dalahotel.is/is/adstada-og-thjonusta/",
-                "checkedAt": "2026-12-11T11:13:40.157Z"
+                "checkedAt": "2026-12-11T14:29:47.502Z"
               },
               "notes": [],
               "facilityOnly": true
+            },
+            {
+              "label": "Skilyrði fyrir aðgangi óstaðfest",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://dalahotel.is/is/adstada-og-thjonusta/",
+                "checkedAt": "2026-12-11T14:29:47.502Z"
+              },
+              "notes": [
+                "Staðbundnar aðstæður og lokanir geta skert aðgang að jarðhitalauginni."
+              ]
             }
           ],
           "holidays": [],
@@ -13940,7 +13919,7 @@
           "sources": {
             "hours": {
               "url": "https://dalahotel.is/is/adstada-og-thjonusta/",
-              "checkedAt": "2026-12-11T11:13:40.157Z"
+              "checkedAt": "2026-12-11T14:29:47.502Z"
             },
             "facts": {
               "url": "https://www.west.is/en/place/gudrunarlaug",
@@ -20567,7 +20546,7 @@
               "validTo": "2027-04-30",
               "source": {
                 "url": "https://glacierworld.is/geothermal-hot-springs/",
-                "checkedAt": "2026-12-11T11:07:39.867Z"
+                "checkedAt": "2026-12-11T14:29:47.502Z"
               },
               "notes": [],
               "facilityOnly": true
@@ -20588,10 +20567,10 @@
               "validTo": "2027-04-30",
               "source": {
                 "url": "https://glacierworld.is/geothermal-hot-springs/",
-                "checkedAt": "2026-12-11T11:07:39.867Z"
+                "checkedAt": "2026-12-11T14:29:47.502Z"
               },
               "notes": [
-                "Síðasti bókanlegi tími er kl. 19:00."
+                "Síðasti bókanlegi tími er kl. 19:00. Þetta staðfestir ekki síðasta aðgang án bókunar eða hvenær fara þarf úr pottunum."
               ]
             },
             {
@@ -20645,7 +20624,7 @@
               "validTo": "2027-09-30",
               "source": {
                 "url": "https://glacierworld.is/geothermal-hot-springs/",
-                "checkedAt": "2026-12-11T11:07:39.867Z"
+                "checkedAt": "2026-12-11T14:29:47.502Z"
               },
               "notes": [],
               "facilityOnly": true
@@ -20666,10 +20645,10 @@
               "validTo": "2027-09-30",
               "source": {
                 "url": "https://glacierworld.is/geothermal-hot-springs/",
-                "checkedAt": "2026-12-11T11:07:39.867Z"
+                "checkedAt": "2026-12-11T14:29:47.502Z"
               },
               "notes": [
-                "Síðasti bókanlegi tími er kl. 19:00."
+                "Síðasti bókanlegi tími er kl. 19:00. Þetta staðfestir ekki síðasta aðgang án bókunar eða hvenær fara þarf úr pottunum."
               ]
             },
             {
@@ -20723,7 +20702,7 @@
               "validTo": "2027-11-30",
               "source": {
                 "url": "https://glacierworld.is/geothermal-hot-springs/",
-                "checkedAt": "2026-12-11T11:07:39.867Z"
+                "checkedAt": "2026-12-11T14:29:47.502Z"
               },
               "notes": [],
               "facilityOnly": true
@@ -20744,10 +20723,10 @@
               "validTo": "2027-11-30",
               "source": {
                 "url": "https://glacierworld.is/geothermal-hot-springs/",
-                "checkedAt": "2026-12-11T11:07:39.867Z"
+                "checkedAt": "2026-12-11T14:29:47.502Z"
               },
               "notes": [
-                "Síðasti bókanlegi tími er kl. 19:00."
+                "Síðasti bókanlegi tími er kl. 19:00. Þetta staðfestir ekki síðasta aðgang án bókunar eða hvenær fara þarf úr pottunum."
               ]
             }
           ],
@@ -20775,7 +20754,7 @@
           "notices": [],
           "pools": [
             {
-              "name": "Jarðhitapottar (4)",
+              "name": "Jarðhitapottar",
               "kind": "leisure"
             }
           ],
@@ -20818,7 +20797,7 @@
           "sources": {
             "hours": {
               "url": "https://glacierworld.is/geothermal-hot-springs/",
-              "checkedAt": "2026-12-11T11:07:39.867Z"
+              "checkedAt": "2026-12-11T14:29:47.502Z"
             },
             "facts": {
               "url": "https://glacierworld.is/#baths",
@@ -20843,7 +20822,7 @@
           },
           "visit": {
             "notes": [
-              "Fjórir heitir jarðhitapottar utandyra, sána, bar og búningsaðstaða með sturtum. Aðgangur er innifalinn fyrir næturgesti Glacier World.",
+              "Heitir jarðhitapottar utandyra, sána, bar og búningsaðstaða með sturtum. Aðgangur er innifalinn fyrir næturgesti Glacier World.",
               "Böðin eru lokuð í desember og janúar. Síðasti bókanlegi tími er kl. 19:00 á opnunardögum."
             ],
             "links": [
@@ -24849,9 +24828,10 @@
               "validTo": "2027-05-31",
               "source": {
                 "url": "https://www.fludir.is/is/thjonusta/ithrottir-og-utivist/ithrottamannvirki/sundlaug",
-                "checkedAt": "2026-12-11T09:39:08.824Z"
+                "checkedAt": "2026-12-11T14:29:47.502Z"
               },
-              "notes": []
+              "notes": [],
+              "facilityOnly": true
             },
             {
               "label": "Sumaropnun",
@@ -24904,7 +24884,28 @@
               "validTo": "2027-08-15",
               "source": {
                 "url": "https://www.fludir.is/is/thjonusta/ithrottir-og-utivist/ithrottamannvirki/sundlaug",
-                "checkedAt": "2026-12-11T09:39:08.824Z"
+                "checkedAt": "2026-12-11T14:29:47.502Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            },
+            {
+              "label": "Síðasti aðgangur óstaðfestur",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-08-15",
+              "source": {
+                "url": "https://www.fludir.is/is/thjonusta/ithrottir-og-utivist/ithrottamannvirki/sundlaug",
+                "checkedAt": "2026-12-11T14:29:47.502Z"
               },
               "notes": []
             }
@@ -24921,18 +24922,6 @@
                   "end": 720
                 }
               ]
-            },
-            {
-              "from": "2026-12-24",
-              "to": "2026-12-24",
-              "kind": "swim",
-              "intervals": []
-            },
-            {
-              "from": "2026-12-25",
-              "to": "2026-12-25",
-              "kind": "swim",
-              "intervals": []
             },
             {
               "from": "2026-12-26",
@@ -25001,6 +24990,18 @@
               ]
             },
             {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
               "from": "2027-01-01",
               "to": "2027-01-01",
               "kind": "swim",
@@ -25064,7 +25065,7 @@
           "sources": {
             "hours": {
               "url": "https://www.fludir.is/is/thjonusta/ithrottir-og-utivist/ithrottamannvirki/sundlaug",
-              "checkedAt": "2026-12-11T09:39:08.824Z"
+              "checkedAt": "2026-12-11T14:29:47.502Z"
             },
             "facts": {
               "url": "https://www.fludir.is/is/thjonusta/ithrottir-og-utivist/ithrottamannvirki/sundlaug",
@@ -25080,7 +25081,7 @@
             },
             "specialHours": {
               "url": "https://www.fludir.is/is/frettir/opnunartimi-sundlaugar-og-ithrottahuss-yfir-hatidarnar",
-              "checkedAt": "2026-12-11T09:39:08.824Z"
+              "checkedAt": "2026-12-11T14:29:47.502Z"
             }
           },
           "visit": {
