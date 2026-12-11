@@ -10579,7 +10579,11 @@
           "pools": [],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.io.kommune.no/tjenester/kultur-idrett-og-fritid/kultur-og-fritidsaktiviteter/svommehaller-og-bad/folkebadet-pa-knapstad/",
+                "checkedAt": "2026-12-11T03:04:59.000Z"
+              }
             },
             "hotTub": {
               "available": null
@@ -10605,14 +10609,26 @@
             "directory": {
               "url": "https://svom.no/svommehall/knapstad-svommehall",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "visit": {
+              "url": "https://www.io.kommune.no/tjenester/kultur-idrett-og-fritid/kultur-og-fritidsaktiviteter/svommehaller-og-bad/folkebadet-pa-knapstad/",
+              "checkedAt": "2026-12-11T03:04:59.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Badstuen er åpen for kvinner på lørdager i partallsuker og for menn på lørdager i oddetallsuker.",
+              "Kommunen oppgir 60 kr for voksne over 16 år, 30 kr for barn 1–16 år og 120 kr for familiebillett. Ledsager med bevis betaler ikke. Prisene på nettsiden er ikke datert.",
+              "Privat leie og leie for frivillige organisasjoner bestilles via BookUp mandag til torsdag. Det er ikke folkebad."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
                 "url": "https://www.io.kommune.no/tjenester/kultur-idrett-og-fritid/kultur-og-fritidsaktiviteter/svommehaller-og-bad/folkebadet-pa-knapstad/"
+              },
+              {
+                "title": "Kommunens skolerute 2026/2027",
+                "url": "https://www.io.kommune.no/tjenester/skole-og-utdanning/ferie-og-fridager-skoleruta/skoleruta-2026-2027/"
               }
             ]
           },
