@@ -32,8 +32,9 @@ test("KAI refreshes both public swim sections and preserves booking-only wellnes
   const seed = await pilot("dk");
   const facility = seed.facilities.find(item => item.id === kaiPoolId);
   const now = new Date("2026-12-08T14:30:00Z");
-  const regular = `<main><p>KAI holder åbnet hver dag kl. 06-20.30.</p>
-    <h3>Ændrede åbningstider over julen</h3><ul><li>24.12.2026 kl. 08-12</li><li>01.01.2027 Lukket</li></ul></main>`;
+  const regular = `<main><p>KAIs svømmehal har åbnet hver dag kl. 6-20.30, med undtagelse af særlige åbningstider</p>
+    <h4>Ændrede åbningstider over julen</h4><ul><li>24.12.2026 kl. 08-12</li><li>25.12.2026 kl. 09-15</li>
+      <li>26.12.2026 kl. 09-15</li><li>31.12.2026 kl. 08-12</li><li>01.01.2027 Lukket</li></ul></main>`;
   const status = `<main><h2>Driftsinfo</h2><div><p>Normal drift</p></div><ul><li>Tirsdage åbner motionsbassinet først kl. 08</li>
     <li>Onsdage er Dalbassinet og Onsen lukket fra kl. 10 - 14</li></ul></main>`;
   const download = async url => new Map([[kaiHoursUrl, regular], [kaiStatusUrl, status]]).get(url);
@@ -47,6 +48,12 @@ test("KAI refreshes both public swim sections and preserves booking-only wellnes
   assert.deepEqual(hoursFor(warm, warm.hours[0], "2026-12-24"), [{ start: 480, end: 720 }]);
   assert.deepEqual(hoursFor(lap, lap.hours[0], "2027-01-01"), []);
   assert.deepEqual(wellness, facility.sections[2]);
+  const closed = await refreshNordicCatalogue({ ...seed, facilities: [refreshed] }, { now,
+    download: async url => url === kaiStatusUrl
+      ? status.replace("Normal drift", "Onsen-badet er desværre lukket pga. tekniske problemer") : regular });
+  const warmWithoutOnsen = closed.facilities[0].sections[1];
+  assert.ok(warmWithoutOnsen.hours.some(group => group.poolName === "Dalbassin"));
+  assert.ok(!warmWithoutOnsen.hours.some(group => group.poolName === "Onsen-bad"));
 });
 
 test("Nordic refresh publishes newer reviewed hours without replacing a newer live timetable", async () => {
@@ -1079,10 +1086,10 @@ const danishPages = {
 };
 const danishNow = new Date("2026-12-08T17:00:00Z");
 
-test("Danish wiring registry covers the 145 reviewed venue adapters", async () => {
+test("Danish wiring registry covers the 150 reviewed venue adapters", async () => {
   const snapshot = await pilot("dk");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  assert.equal(danishPools.length, 145);
+  assert.equal(danishPools.length, 150);
   assert.equal(new Set(danishPools.map(entry => entry.id)).size, danishPools.length);
   for (const entry of danishPools) {
     assert.ok(ids.has(entry.id), entry.id);
@@ -1127,11 +1134,10 @@ test("Danish follow-up wires nine public schedules without assuming Tilst or clu
 
 test("Danish wiring excludes the unwired venues", () => {
   // Date-gated (Ørestad opens 14 Dec 2026), provisional id (Sorø),
-  // unverified 403-only (Hvide Sande), status-only parsers with no hours
-  // (Helsingør, Lyngby), no catalogue id (Sjørring), unmapped — no
+  // unverified 403-only (Hvide Sande), no catalogue id (Sjørring), unmapped — no
   // catalogue facility (Hasle Vandland, Borup).
   for (const id of ["dk-oerestad-svoemmehal", "dk-soro-svoemmehal", "dk-hvide-sande-svoemmehal",
-    "dk-lyngby-svoemmehal", "dk-sjoerring-svoemmehal",
+    "dk-sjoerring-svoemmehal",
     "dk-hasle-vandland", "dk-borup-varmtvandsbassin"]) {
     assert.ok(!danishPools.some(entry => entry.id === id), id);
   }

@@ -1,5 +1,6 @@
 import type { Language } from "./i18n";
-import { marketInfo } from "./markets";
+import { danishListingCopy } from "./danish-listing-copy";
+import { activeMarket, marketInfo } from "./markets";
 import { reviewedSource } from "./source-reviewed";
 import { localizedSource as localizedBaseSource, sourceTextIsOriginal } from "./source-text";
 
@@ -21,6 +22,10 @@ export async function loadCataloguePhrases(locale: Language, onReady: () => void
 }
 
 export function localizedSource(text: string, locale: Language, reviewedOnly = false) {
+  if (activeMarket === "dk" && !sourceTextIsOriginal() && (locale !== "da" || text === "Simbassäng")) {
+    const translation = danishListingCopy(text, locale);
+    if (translation) return { text: translation, lang: locale };
+  }
   if (locale === marketInfo.language || sourceTextIsOriginal()) return { text, lang: marketInfo.language };
   const phrase = phrases?.reviewedCatalogueEnglish(text);
   const translation = locale === "en" ? phrase : reviewedSource(phrase, locale);

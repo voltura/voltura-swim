@@ -5,6 +5,11 @@ import { kaiHoursUrl, kaiPoolId } from "../scripts/copenhagen-pool.mjs";
 import { availability } from "../src/availability.ts";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 
+const kaiRegular = "<main><p>KAIs svømmehal har åbnet hver dag kl. 6-20.30, med undtagelse af særlige åbningstider</p>";
+const kaiHolidays = `<h4>Ændrede åbningstider over julen</h4><ul>
+  <li>24.12.2026 kl. 08-12</li><li>25.12.2026 kl. 09-15</li><li>26.12.2026 kl. 09-15</li>
+  <li>31.12.2026 kl. 08-12</li><li>01.01.2027 Lukket</li></ul>`;
+
 test("source budget expiry still returns a publishable partial Nordic refresh", async () => {
   const snapshot = JSON.parse(await readFile(new URL("../public/pilots/dk/catalog.v1.json", import.meta.url), "utf8"));
   const copenhagen = snapshot.facilities.find(({ id, sections }) => id !== kaiPoolId &&
@@ -24,8 +29,7 @@ test("source budget expiry still returns a publishable partial Nordic refresh", 
     download: async url => {
       calls.push(url);
       return url === kaiHoursUrl
-        ? `<main><p>KAI holder åbnet hver dag kl. 06-20.30.</p>
-          <h3>Ændrede åbningstider over julen</h3><ul><li>24.12.2026 kl. 08-12</li><li>01.01.2027 Lukket</li></ul></main>`
+        ? kaiRegular + kaiHolidays + "</main>"
         : `<main><h2>Driftsinfo</h2><div><p>Normal drift</p></div><ul><li>Tirsdage åbner motionsbassinet først kl. 08</li>
           <li>Onsdage er Dalbassinet og Onsen lukket fra kl. 10 - 14</li></ul></main>`;
     },
@@ -40,16 +44,14 @@ test("source budget expiry still returns a publishable partial Nordic refresh", 
 test("KAI does not reverify holiday hours when a previously published future date disappears", async () => {
   const snapshot = JSON.parse(await readFile(new URL("../public/pilots/dk/catalog.v1.json", import.meta.url), "utf8"));
   snapshot.facilities = snapshot.facilities.filter(({ id }) => id === kaiPoolId);
-  const regular = "<main><p>KAI holder åbnet hver dag kl. 06-20.30.</p>";
   const status = `<main><h2>Driftsinfo</h2><div><p>Normal drift</p></div><ul><li>Tirsdage åbner motionsbassinet først kl. 08</li>
     <li>Onsdage er Dalbassinet og Onsen lukket fra kl. 10 - 14</li></ul></main>`;
   const confirmed = await refreshNordicCatalogue(snapshot, { now: new Date("2026-12-10T12:00:00Z"),
-    download: async url => url === kaiHoursUrl ? regular +
-      "<h3>Ændrede åbningstider over julen</h3><ul><li>24.12.2026 kl. 08-12</li><li>01.01.2027 Lukket</li></ul></main>" : status });
+    download: async url => url === kaiHoursUrl ? kaiRegular + kaiHolidays + "</main>" : status });
   assert.equal(confirmed.facilities[0].sections[0].sources.hours.checkedAt, "2026-12-10T12:00:00.000Z");
   const logs = [];
   const failed = await refreshNordicCatalogue(confirmed, { now: new Date("2026-12-11T12:00:00Z"),
-    download: async url => url === kaiHoursUrl ? regular + "</main>" : status, report: message => logs.push(message) });
+    download: async url => url === kaiHoursUrl ? kaiRegular + "</main>" : status, report: message => logs.push(message) });
   assert.deepEqual(failed.facilities, confirmed.facilities);
   assert.equal(failed.generatedAt, confirmed.generatedAt);
   assert.match(logs[0], /Missing previously verified KAI holiday hours/);
