@@ -11505,6 +11505,26 @@
     "operator": "Malmö stad",
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
     "id": "oxievangsbadet",
+    "visitPages": [
+      {
+        "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Besok-Oxievangsbadet/Badets-olika-delar.html",
+        "title": "Badets olika delar",
+        "selector": "main h1",
+        "requiredText": "^Badets olika delar$",
+        "rules": [
+          {
+            "heading": "Undervisningsbassängen",
+            "pattern": "^Undervisningsbassäng: 54 kvm, djup: 60[–-]90 cm, lufttemperatur: 34 grader, vattentemperatur: 32 grader\\.$",
+            "text": "Undervisningsbassängen är 54 m², 60–90 cm djup och håller 32 °C enligt Malmö stad."
+          },
+          {
+            "heading": "Plaskbassängen",
+            "pattern": "^Plaskbassängen: 6\\s*[x×]\\s*2,5 m, djup: 45 cm, lufttemperatur: 34 grader, vattentemperatur: 32 grader\\.$",
+            "text": "Plaskbassängen för de minsta är 6 × 2,5 m, 45 cm djup och håller 32 °C enligt Malmö stad."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Traning--motionssim/Vattentraning.html",
       "keys": ["classes"],
@@ -14959,6 +14979,33 @@
     "operator": "Malmö stad",
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
     "id": "simhallsbadet-malmo",
+    "visitPages": [
+      {
+        "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Simhallsbadet/Bassanger.html",
+        "title": "Bassänger och mått",
+        "selector": "main p",
+        "requiredText": "^På Simhallsbadet finns det en 50-metersbassäng, en undervisningsbassäng och en hoppbassäng\\.$",
+        "rules": [
+          {
+            "heading": "Undervisningsbassäng",
+            "lineCount": 3,
+            "pattern": "^Storlek: 12,45 x 10 meter\\. Djup: 0,9 meter\\. Vattentemperatur: 29[–-]30 grader\\.$",
+            "text": "Undervisningsbassängen är 12,45 × 10 m, 90 cm djup och håller 29–30 °C enligt Malmö stad. Allmänhetens tillgång till undervisningsbassängen är inte bekräftad."
+          },
+          {
+            "heading": "Hoppbassäng",
+            "lineCount": 3,
+            "pattern": "^Storlek: 11,8 x 13,5 meter\\. Djup: 4,3 meter\\. Vattentemperatur: 26,5[–-]27,5 grader\\.$",
+            "text": "Hoppbassängen är 11,8 × 13,5 m och 4,3 m djup."
+          },
+          {
+            "heading": "Hoppbassäng",
+            "pattern": "^Observera att hoppbassängen är stängd tills vidare på grund av renovering\\.$",
+            "text": "Malmö stad anger att hoppbassängen är stängd tills vidare för renovering."
+          }
+        ]
+      }
+    ],
     "reviewedLapPoolLaneCounts": {
       "Motionsbassäng": {
         "lanes": 8,
