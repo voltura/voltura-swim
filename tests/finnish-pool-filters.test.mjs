@@ -56,14 +56,15 @@ test("Korso explicit inaccessible pool entry sets accessible false, never overwr
     "Isoon/syvään altaaseen ei ole esteetöntä pääsyä (jyrkät portaat tai allastikkaat).", source.url), checkedAt);
   assert.equal(facility.sections[0].amenities.sauna.available, true);
   assert.equal(facility.sections[0].amenities.accessible.available, false);
-  // A previous explicit false (gym, from the shared price list) survives refresh.
-  assert.equal(facility.sections[0].amenities.gym.available, false);
+  // No gym evidence was supplied by this page.
+  assert.equal(facility.sections[0].amenities.gym.available, null);
 });
 
 test("a 1 m springboard is not a diving tower and newer foreign proof is kept", () => {
   const facility = structuredClone(venue("fi-raatin-uimahalli"));
   const source = finnishPoolFilterSource("fi", facility, facility.sections[0]);
   assert.equal(facility.sections[0].amenities.divingTower.available, null);
+  facility.sections[0].amenities.divingTower = { available: true, source: { url: "https://www.ouka.fi/en/swimming-pools", checkedAt: "2026-12-07T19:03:18.556Z" } };
   facility.sections[0].amenities.cafe = { available: true,
     source: { url: "https://www.ouka.fi/other", checkedAt: "2026-12-12T00:00:00.000Z" } };
   applyFinnishPoolFilters(source, facility.sections[0], page("Raatin uimahalli",
@@ -113,4 +114,28 @@ test("Hervanta explicit pool inaccessibility sets accessible false", () => {
   assert.equal(facility.sections[0].amenities.accessible.available, false);
   // Sauna proof lives on shared Tampere pages; silence here keeps seed true.
   assert.equal(facility.sections[0].amenities.sauna.available, true);
+});
+
+test("hidden and navigation text cannot establish amenities and unchanged proof keeps its stamp", () => {
+  const f = structuredClone(venue("fi-leppavaaran-uimahalli"));
+  const section = f.sections[0];
+  const source = finnishPoolFilterSource("fi", f, section);
+  section.amenities.cafe = { available: null };
+  const phrase = "Café Windyday";
+  applyFinnishPoolFilters(source, section, page(source.h1,
+    `<script>${phrase}</script><span hidden>${phrase}</span><span style="display: none">${phrase}</span><nav>${phrase}</nav>`, source.url), checkedAt);
+  assert.equal(section.amenities.cafe.available, null);
+  const html = page(source.h1, phrase, source.url);
+  applyFinnishPoolFilters(source, section, html, checkedAt);
+  applyFinnishPoolFilters(source, section, html, "2026-12-12T12:00:00Z");
+  assert.equal(section.amenities.cafe.source.checkedAt, checkedAt);
+});
+
+test("production directory identities accept only the reviewed municipality URL", () => {
+  const f = structuredClone(venue("fi-hervannan-uimahalli"));
+  const s = f.sections[0];
+  assert.equal(s.website, "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala");
+  assert.ok(finnishPoolFilterSource("fi", f, s).url.endsWith("/hervannan-uimahalli"));
+  s.website += "/different";
+  assert.equal(finnishPoolFilterSource("fi", f, s), undefined);
 });

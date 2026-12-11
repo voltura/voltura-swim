@@ -2234,6 +2234,11 @@
   },
   {
     "id": "himlabadet",
+    "lapCompetition": {
+      "from": "2026-12-18",
+      "to": "2026-12-20",
+      "url": "https://himlabadet.se/nyheter/simtavling-pa-utebadet-7-8-september/"
+    },
     "amenitiesPage": {
       "url": "https://himlabadet.se/om-oss/tillganglighet/",
       "accessibilityGuide": {
@@ -6484,6 +6489,10 @@
     "holidayEvent": {
       "date": "2026-12-24",
       "url": "https://www.norrtalje.se/evenemang/2026/december/en-jul-for-alla/"
+    },
+    "restrictedHolidayEvent": {
+      "date": "2026-12-29",
+      "url": "https://www.norrtalje.se/nyheterna/2026-12/jullov-pa-rimbo-badhus2/"
     },
     "address": "Krögaregången 3",
     "location": [

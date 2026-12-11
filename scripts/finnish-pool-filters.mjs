@@ -93,7 +93,7 @@ const venues = new Map([
     sauna: /Sauna on miesten\/naisten pukutilan yhteydessä/u,
     gym: /hyvin varustettu kuntosali/u,
     cafe: /Raatin liikuntakeskuksessa toimii kahvila/u,
-    accessible: /invanostin/u } }],
+    accessible: /Isoon\/syvään altaaseen on esteetön pääsy allashissin tai loivien portaiden avulla/u } }],
   // Helsinki Urheiluhallit: no <main>, single h1 "URHEILUHALLIT <X>".
   ["fi-kontulan-uimahalli", { name: "Kontulan uimahalli", h1: "URHEILUHALLIT KONTULA",
     operator: "Helsinki", code: "091", url: "https://www.urheiluhallit.fi/hallit/kontula/", amenities: {
@@ -153,10 +153,10 @@ const venues = new Map([
     absent: { accessible: [/Allasalueelle käynti ainoastaan portaita pitkin/u, /ei ole invanostinta/u] } }],
   ["fi-pyynikin-uimahalli", { name: "Pyynikin uimahalli", operator: "Tampere", code: "837",
     url: "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/pyynikin-uimahalli", amenities: {
-    hotTub: /poreallas/u,
+    hotTub: /kahluuallas\s*poreallas\s*kylmäallas/u,
     classes: /virtuaalivesijumppanäyttö/u,
     divingTower: /hyppytorni ja ponnahduslaudat/u,
-    accessible: /invanostin/u } }],
+    accessible: /kylmäallas\s*invanostin\s*hyppytorni/u } }],
   ["fi-tampereen-uintikeskus", { name: "Tampereen uintikeskus", operator: "Tampere", code: "837",
     url: "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tampereen-uintikeskus", amenities: {
     sauna: /Sauna- ja pesutiloista pitää lähteä pois/u,
@@ -167,7 +167,7 @@ const venues = new Map([
     accessible: /Henkilönostin on käytössä opetusaltaassa/u } }],
   ["fi-tesoman-uimahalli", { name: "Tesoman uimahalli", operator: "Tampere", code: "837",
     url: "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tesoman-uimahalli", amenities: {
-    hotTub: /poreallas/u,
+    hotTub: /lastenallas\s*poreallas\s*kylmävesiallas/u,
     gym: /Kuntosali sijaitsee Tesoman jäähallin puolella/u,
     classes: /Virtuaalivesijumppa on käytettävissä aina silloin/u,
     divingTower: /3 metrin hyppyteline ja 1 metrin ponnahduslauta/u,
@@ -195,8 +195,7 @@ const venues = new Map([
     classes: /virtuaalivesijumppalaitteet/u,
     babysim: /Monitoimiallas varattu vauvauintien käyttöön/u,
     divingTower: /Hyppytornin ja Wibitin aukioloajat/u,
-    cafe: /Kahvila Laituri/u,
-    accessible: /Kuntolaakson esteettömät liikuntapalvelut/u } }],
+    cafe: /Kahvila Laituri/u } }],
   ["fi-lippumaen-uimahalli", { name: "Lippumäen uimahalli", h1: "Lippumäen uima- ja liikuntahalli",
     operator: "Kuopio", code: "297", url: "https://www.kuopio.fi/kohteet/lippumaen-uimahalli/", amenities: {
     sauna: /Saunoja on kaksi sekä miesten että naisten pesutiloissa/u,
@@ -246,12 +245,20 @@ const venues = new Map([
     cafe: /hallissa on kuntosali ja kahvio/u } }],
 ]);
 
+// Older published catalogues use these municipal directory pages. The
+// collector still downloads only the exact venue URL registered above.
+const directory = new Map([
+  ["Tampere", "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala"],
+  ["Lahti", "https://www.lahti.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahallit/"],
+  ["Jyväskylä", "https://www.jyvaskyla.fi/liikunta"],
+]);
+
 export function finnishPoolFilterSource(market, facility, section) {
   const venue = venues.get(facility.id);
   if (!venue || market !== "fi" || facility.id !== section.id || facility.name !== venue.name ||
-      facility.operator !== venue.operator || facility.municipalityCode !== venue.code ||
+      (facility.operator !== venue.operator && !(facility.id === "fi-kuntolaakson-uimahalli" && facility.operator === "")) || facility.municipalityCode !== venue.code ||
       facility.sections[0] !== section || section.environment !== "indoor" ||
-      section.reservationOnly || section.website !== venue.url) return;
+      section.reservationOnly || !section.website || (section.website !== venue.url && section.website !== directory.get(venue.operator))) return;
   return { ...venue, h1: venue.h1 ?? venue.name };
 }
 
@@ -261,13 +268,24 @@ const matches = (evidence, text) => (Array.isArray(evidence) ? evidence : [evide
 
 export function applyFinnishPoolFilters(venue, section, html, checkedAt) {
   const $ = load(html);
+  $("script,style,noscript,template,nav,footer,[hidden],[aria-hidden=true]").remove();
+  $("[style]").filter((_, node) => /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/iu.test($(node).attr("style"))).remove();
   const canonical = $('head link[rel="canonical"]').attr("href");
-  if ((canonical && canonical !== venue.url) || $("h1").length !== 1 ||
+  if ($('head link[rel="canonical"]').length > 1 || (canonical && canonical !== venue.url) || $("h1").length !== 1 ||
       normalize($("h1").text()) !== venue.h1) {
     throw new Error("Finnish pool filter source identity changed: " + venue.name);
   }
   const text = normalize(($("main").length ? $("main") : $("body")).text());
   if (!text) throw new Error("Finnish pool filter source has no readable content: " + venue.name);
+  // Withdraw only this legacy directory attribution. The venue advertises
+  // a springboard, which establishes neither presence nor absence of a tower.
+  const tower = section.amenities.divingTower;
+  if (section.id === "fi-raatin-uimahalli" && tower?.available === true &&
+      tower.source?.url === "https://www.ouka.fi/en/swimming-pools" &&
+      tower.source.checkedAt === "2026-12-07T19:03:18.556Z" && Date.parse(checkedAt) > Date.parse(tower.source.checkedAt) &&
+      text.includes("Metrin ponnahduslauta yleisön hyppykäytössä") && !/hyppytorni|hyppytaso/iu.test(text)) {
+    section.amenities.divingTower = { available: null };
+  }
   const source = { url: venue.url, checkedAt };
   // A newer reviewed source from another official page is never clobbered;
   // this page only refreshes its own proof or fills an unknown.

@@ -209,6 +209,11 @@ const poolAccessibility = {
     heading: "Plan 2 - Bassäng",
     pattern: /Multibassäng 1 och 2 samt stora bassäng är tillgänglighetsanpassade med trappa och hiss ner i bassäng\./iu,
     summary: "50-metersbassängen och multibassäng 1 och 2 har trappor och hiss ner i vattnet. Se bassängernas egna öppettider inför besöket.",
+    changingRoom: {
+      heading: "Plan 2 - Korridor & omklädningsrum",
+      pattern: /FLEX-omklädningsrummen utrustade med hytter där en har lyftanordning\. Duschbrits finns i FLEX\./u,
+      summary: "I FLEX-omklädningsrummen finns en hytt med lyftanordning och en duschbrits.",
+    },
   },
   tinnerbacksbadet: {
     url: medley + "/tinnerbacksbadet/tillganglighetsinformation-tinnerbacksbadet/",
@@ -1172,7 +1177,8 @@ function readMedleyAccessibilityGuide(url, { title, heading, pattern, checks = [
       const lines = heading ? facilityPageText(page, heading) : visitorInfoLines(page);
       return pattern.test(lines.join(" "));
     });
-    const changing = changingRoom?.pattern.test(visitorInfoLines(page).join(" ")) ? changingRoom.summary : "";
+    const changingLines = changingRoom?.heading ? facilityPageText(page, changingRoom.heading) : visitorInfoLines(page);
+    const changing = changingRoom?.pattern.test(changingLines.join(" ")) ? changingRoom.summary : "";
     return {
       description: [confirmed && summary, changing].filter(Boolean).join(" "),
       outdoor: outdoorSummary && { description: confirmed ? outdoorSummary : "" },
