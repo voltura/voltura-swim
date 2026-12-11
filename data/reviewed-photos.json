@@ -1876,6 +1876,18 @@
       "source": "https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/holmen-svommehall/",
       "publisher": "Asker kommune",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Holmen_sv%C3%B8mmehall_Asker.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Holmen_sv%C3%B8mmehall_Asker.jpg/960px-Holmen_sv%C3%B8mmehall_Asker.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Holmen_sv%C3%B8mmehall_Asker.jpg",
+      "publisher": "Far min",
+      "caption": "Simhallen och de gröna ytorna utanför (2022-06-21)",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "no-lustrabadet": [
@@ -6855,6 +6867,18 @@
       "source": "https://www.stoltz.no/referanseprosjekter/stoltz-riving-miljosanering-as/vannkanten/",
       "publisher": "Vannkanten badeland",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Vannkanten-Waterworld.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Vannkanten-Waterworld.jpg/960px-Vannkanten-Waterworld.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Vannkanten-Waterworld.jpg",
+      "publisher": "Hanno Böck (Hannob)",
+      "caption": "Vattenrutschbanornas rör utanpå Vannkanten (2016-07-03)",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": false
     }
   ],
   "no-drammensbadet": [
@@ -8677,6 +8701,18 @@
       "source": "https://fronbadeland.no/",
       "publisher": "Fron Badeland",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Fron_badeland_II.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Fron_badeland_II.jpg/960px-Fron_badeland_II.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Fron_badeland_II.jpg",
+      "publisher": "Jan-Tore Egge",
+      "caption": "Fron Badelands skyltade fasad vintertid (2016-03-25)",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "no-eid-svommehall": [
