@@ -7,9 +7,15 @@ const expected=new Map([
   ["Kuntouintiallas",[25,27]],["Monitoimiallas",[8,30]],["Lastenallas",[8,30]],["Kylmäallas",[2,9]],
 ]);
 const timestamp=source=>Date.parse(source?.checkedAt??"");
-export const isMuurameMeasuredReview=(market,facility,section,reviewed)=>
-  market==="fi" && facility.id===id && facility.operator===operator && section.id===id && reviewed?.id===id &&
-  reviewed.sources?.poolMeasurements?.url===source;
+// Recognize the incoming packet independently of the destination. A
+// renamed/replaced operator or another basin under the same seed ID must
+// not cause this targeted packet to fall through to generic overwrites.
+export const isMuurameMeasuredReview=reviewed=>
+  reviewed?.id===id && reviewed.sources?.poolMeasurements?.url===source;
+export const isMuurameDestination=(market,facility,section)=>
+  market==="fi" && facility.id===id && facility.operator===operator && facility.municipality===operator &&
+  facility.municipalityCode==="500" && section.id===id && section.environment==="indoor" &&
+  section.website==="https://www.muurame.fi/palvelut/uimahalli-kuntosali-aallotar/";
 
 function oldAlias(p) {
   if(Object.keys(p).length<4 || Object.keys(p).some(k=>!["name","length","kind","temperature","temperatureSource"].includes(k)) ||

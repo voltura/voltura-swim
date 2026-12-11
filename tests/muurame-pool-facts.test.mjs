@@ -60,3 +60,16 @@ test("Aallotar pool upsert preserves unrelated basins and newer reviewed pools, 
  f.sources.poolMeasurements=newer;
  assert.deepEqual(s(await run(original)).pools,f.pools);
 });
+test("Aallotar packet is not applied through generic overlays when venue identity changes",async()=>{
+  for(const incompatible of [
+    (f)=>{f.operator="Replacement operator";},
+    (_f,x)=>{x.website="https://www.muurame.fi/another-venue/";},
+    (_f,x)=>{x.environment="outdoor";},
+  ]) {
+    const candidate=before(), section=s(candidate);
+    section.pools=[{name:"Unrelated successor pool",length:12,kind:"leisure"}];
+    incompatible(candidate.facilities[0],section);
+    const after=await run(candidate);
+    assert.deepEqual(s(after),section);
+  }
+});
