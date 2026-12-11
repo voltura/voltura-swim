@@ -117,7 +117,10 @@ import { glostrupPool } from "./glostrup-pool-hours.mjs";
 import { odsherredPools } from "./odsherred-pool-hours.mjs";
 import { funenPoolHours } from "./funen-pool-hours.mjs";
 
+import { northJutlandPools } from "./north-jutland-swim-hours.mjs";
+
 export const danishPools = [
+  ...northJutlandPools,
   ...odsherredPools,
   ...funenPoolHours,
   boerkopPool,
