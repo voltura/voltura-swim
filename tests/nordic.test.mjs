@@ -50,10 +50,12 @@ test("KAI refreshes both public swim sections and preserves booking-only wellnes
   assert.deepEqual(wellness, facility.sections[2]);
   const closed = await refreshNordicCatalogue({ ...seed, facilities: [refreshed] }, { now,
     download: async url => url === kaiStatusUrl
-      ? status.replace("Normal drift", "Onsen-badet er desværre lukket pga. tekniske problemer") : regular });
-  const warmWithoutOnsen = closed.facilities[0].sections[1];
+      ? status.replace("Normal drift", "Onsen-badet er desværre lukket pga. tekniske problemer")
+      : regular.replace("</main>", '<p><a href="https://computicket.dk/kai/booking">booke timeslot til KAI Wellness</a></p></main>') });
+  const [, warmWithoutOnsen, bookedWellness] = closed.facilities[0].sections;
   assert.ok(warmWithoutOnsen.hours.some(group => group.poolName === "Dalbassin"));
   assert.ok(!warmWithoutOnsen.hours.some(group => group.poolName === "Onsen-bad"));
+  assert.deepEqual(bookedWellness.sources.booking, { url: kaiHoursUrl, checkedAt: now.toISOString() });
 });
 
 test("Copenhagen refresh verifies the separate Øbro spa booking timetable", async () => {
@@ -69,7 +71,13 @@ test("Copenhagen refresh verifies the separate Øbro spa booking timetable", asy
       <td>14:20-16:20</td><td></td><td></td><td></td><td></td></tr>`).join("")}</table></main>`;
   const download = async url => {
     assert.equal(url, swim.website);
-    return "<main><table><tr><th>Dag</th><th>Åbningstider</th></tr><tr><td>Mandag - Søndag</td><td>06:00-20:30</td></tr></table></main>";
+    return `<head><link rel="canonical" href="https://svoemkbh.kk.dk/svoemmeanlaeg/svoemmehaller/oebro-hallen"></head>
+      <main><h1>Øbro-Hallen</h1>
+      <table><tr><th>Dag</th><th>Åbningstider</th></tr><tr><td>Mandag - Søndag</td><td>06:00-20:30</td></tr></table>
+      <table><tr><th>Bassin</th><th>Mål</th><th>M²</th><th>Dybde</th><th>°C</th></tr>
+      <tr><td>25m med 6 baner</td><td>25x12,5m</td><td>162</td><td>1,3-4,9m</td><td>26,5</td></tr>
+      <tr><td>Undervisning</td><td>8x6m</td><td>48</td><td>0,9m</td><td>30</td></tr>
+      <tr><td>Babybassin</td><td>5,4x3m</td><td>16</td><td>0,9m</td><td>33</td></tr></table></main>`;
   };
   const snapshot = { ...seed, cardThumbnails: undefined, facilities: [venue] };
   const { facilities: [refreshed] } = await refreshNordicCatalogue(snapshot, { now, download, report: assert.fail,
@@ -78,6 +86,8 @@ test("Copenhagen refresh verifies the separate Øbro spa booking timetable", asy
   assert.equal(availability(refreshed, now, true, [publicSwim]).kind, "open");
   assert.equal(availability(refreshed, now, true, [kurbad]).kind, "booking");
   assert.equal(kurbad.sources.hours.url, spaUrl);
+  assert.deepEqual(kurbad.sources.booking, { url: spaUrl, checkedAt: now.toISOString() });
+  assert.equal(publicSwim.sources.poolMeasurements.checkedAt, now.toISOString());
   assert.equal(hoursFor(kurbad, kurbad.hours[0], "2026-12-25"), null);
 });
 

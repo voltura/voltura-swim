@@ -48,6 +48,7 @@ import { assertVisibleIcelandHoursDocument } from "./iceland-operating-notices.m
 import { refreshReykjavikAdmission, reykjavikAdmissionUrl } from "./reykjavik-admission.mjs";
 import { danishPools } from "./danish-pool-hours-registry.mjs";
 import { applyCopenhagenLiftFacts } from "./copenhagen-lift-access.mjs";
+import { applyCopenhagenPoolFilters, copenhagenPoolFilterSource } from "./copenhagen-pool-filters.mjs";
 import { aarsId, isAarsSuccessor, migrateAarsSuccessor } from "./aars-successor.mjs";
 import { adapterVenueIdentityMatches, assertPageVenueIdentity, danish42CohortIds,
   exactReviewedDanish42Destination } from "./danish-42-identity.mjs";
@@ -941,6 +942,20 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const finnish = snapshot.market === "fi" ? finnishPools.find(entry => entry.id === facility.id) : undefined;
     if (finnish?.matches && !finnish.matches(facility,section)) continue;
     const fauskebadet = isFauskebadet(snapshot.market, facility, section);
+    const copenhagenFilters = copenhagenPoolFilterSource(snapshot.market, facility, section);
+    if (copenhagenFilters && canStartSource()) {
+      const verified = await tryNordicSource(`${facility.name} · filters · ${copenhagenFilters.url}`, async () => {
+        const draft = structuredClone(facility);
+        applyCopenhagenPoolFilters(copenhagenFilters, draft.sections[0], await sharedDownload(copenhagenFilters.url), checkedAt);
+        validateMarketCatalogue(snapshot.market, { ...candidate, cardThumbnails: undefined, facilities: [draft] });
+        return draft.sections[0];
+      }, danishFailures, report);
+      if (verified) {
+        Object.assign(section, verified);
+        candidate.facilities[index] = structuredClone(facility);
+        candidate.generatedAt = checkedAt;
+      }
+    }
     const shared = reykjavik ? reykjavikHoursUrl : "";
     if (!fauskebadet && !shared && !finnishCity && !oulu && !kopavogur && !hafnarfjordur && !bergen && !stavanger && !aarhus && !oslo && !kai && !copenhagen && !odense && !mariehamn && !finstrom && !savoy && !norwegian && !drammen && !officialClosure && !iceland && !danish && !finnish && !frederiksberg) continue;
     const url = fauskebadet ? fauskebadetUrl : drammen ? drammen.url : officialClosure ? officialClosure.url : norwegian ? norwegian.url(facility.id) : iceland ? iceland.url : danish ? danish.url : finnish ? finnish.url : kai ? kaiHoursUrl : frederiksberg ? frederiksbergHoursUrl : shared || finnishCity || oulu || kopavogur || hafnarfjordur || aarhus || stavanger || section.website;
@@ -1013,7 +1028,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
             hoursSupplement: { url: kaiStatusUrl, checkedAt } } });
         }
         const wellness = facility.sections.find(pool => pool.id === kaiPoolId + "-wellness" && pool.reservationOnly);
-        if (wellness && kaiWellnessBookingVerified(regular)) wellness.sources.status = source;
+        if (wellness && kaiWellnessBookingVerified(regular)) Object.assign(wellness.sources, { status: source, booking: source });
       } else if (oulu) {
         const [html, directory] = await Promise.all([requiredPage(url), requiredPage(supplementaryUrl)]);
         const { hours, exceptions } = parseOuluPool(html, source, directory);
@@ -1282,7 +1297,8 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         const { sources, ...schedule } = parseGodby(regular, holidays, checkedAt);
         Object.assign(section, schedule, { sources: { ...section.sources, ...sources } });
       } else if (copenhagen || odense) {
-        const hours = (copenhagen ? parseCopenhagenPool : parseOdensePool)(await requiredPage(url), source);
+        const html = await (copenhagen ? sharedDownload(url) : requiredPage(url));
+        const hours = (copenhagen ? parseCopenhagenPool : parseOdensePool)(html, source);
         Object.assign(section, { hours, sources: { ...section.sources, hours: source } });
         const spa = facility.sections.find(pool => pool.id === oebroSpaId && pool.website === oebroSpaUrl);
         if (spa) {
@@ -1290,7 +1306,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           onDanishTimetableSource(spa.id, oebroSpaUrl);
           const parsed = await tryNordicSource(`${spa.name} · ${oebroSpaUrl}`, async () =>
             parseOebroSpa(await fetchNordicSource(oebroSpaUrl, { fetchImpl }), spaSource), danishFailures, report);
-          if (parsed) Object.assign(spa, parsed, { sources: { ...spa.sources, hours: spaSource } });
+          if (parsed) Object.assign(spa, parsed, { sources: { ...spa.sources, hours: spaSource, booking: spaSource } });
         }
       } else {
         const hours = parseOsloPool(await requiredPage(url), source);
