@@ -341,16 +341,86 @@ function parseNossebroHours($, venue, source, today) {
   return { hours, exceptions };
 }
 
+const bookingHidden = "[hidden],[aria-hidden=true i],script,template,noscript,[style*='display:none' i],[style*='display: none' i]";
+// Only this reviewed public policy section can issue the marker. Times and
+// dated closures may change; a new visible policy (including a qualifier in
+// a time cell) withholds proof until reviewed instead of trusting an old line.
+function explicitPublicBookingInSection($, parent, timetable, evidence, reviewedLines) {
+  const hidden = node => $(node).closest(bookingHidden).length > 0;
+  const matches = $("main h2").filter((_, node) => !hidden(node) && normal($(node).text()) === parent).toArray();
+  const titles = $("main h1,main h2,main h3,main h4").filter((_, node) => normal($(node).text()) === timetable).toArray();
+  if (matches.length !== 1 || titles.length !== 1 || titles[0].name !== "h3" || hidden(titles[0])) return false;
+
+  // Walk visible text leaves in source order instead of selecting just P/TD
+  // nodes: an announcement in a DIV, TH, smaller heading or wrapper must
+  // count too. Join inline tokens and separate visible block/BR boundaries.
+  let active = false;
+  let foundTimetable = false;
+  let words = "";
+  const block = /^(?:address|article|aside|blockquote|caption|dd|details|div|dl|dt|fieldset|figure|footer|form|h[1-6]|header|hr|legend|li|main|nav|ol|p|section|summary|table|tbody|td|th|thead|tr|ul)$/u;
+  function walk(node) {
+    if (node.type === "text") {
+      if (active) words += node.data;
+      return;
+    }
+    const tag = node.name ?? "";
+    if ($(node).is(bookingHidden)) return;
+    if (tag === "h2") active = node === matches[0];
+    if (tag === "br") {
+      if (active) words += "\n";
+      return;
+    }
+    if (node === titles[0] && active) foundTimetable = true;
+    if (active && block.test(tag)) words += "\n";
+    for (const child of node.children ?? []) walk(child);
+    if (active && block.test(tag)) words += "\n";
+  }
+  $("main").each((_, node) => walk(node));
+  const content = words.split("\n").map(normal).filter(Boolean);
+  if (!foundTimetable || !content.includes(evidence)) return false;
+  const alerts = $("main [role=alert]").filter((_, node) => !hidden(node) && normal($(node).text()));
+  if (alerts.length) return false;
+  const known = new Set([parent, timetable, evidence, ...reviewedLines]);
+  // Accept only whole schedule lines. Parsing out just the times would hide
+  // a trailing limitation, such as a restriction after the last clock range.
+  const ranges = /^(?:(?:måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag)\s+)?(?:\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})(?:\s*[,]?\s*\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})*\s*[,]?$/iu;
+  const closed = /^\d{1,2}(?:\s+\p{L}+)?\s*[-–]\s*\d{1,2}\s+\p{L}+\s*:\s*Bassängen är stängd\.?$/iu;
+  return content.every(line =>
+    !line || known.has(line) || weekdays.includes(line.toLowerCase()) || ranges.test(line) || closed.test(line));
+}
+
+function visibleBookingDocument($) {
+  const clean = load($.html());
+  clean(bookingHidden).remove();
+  return clean;
+}
+
 function parseBackeforsPublicBooking($, _venue, source, today) {
+  $ = visibleBookingDocument($);
   const title = heading($, "^bokningsbara tider$");
   const table = title.parent().find("table").first();
+  const rows = table.find("tr").filter((_, node) => !$(node).closest(bookingHidden).length).toArray();
+  const tableShape = rows.length === 8 && rows.every((row, index) => {
+    const cells = $(row).children("th,td").toArray();
+    return cells.length === 2 && cells.every(cell => ["rowspan", "colspan"].every(attr =>
+      !$(cell).attr(attr) || $(cell).attr(attr) === "1"))
+      && (index === 0 ? cells.every(cell => cell.name === "th")
+        && normal($(cells[0]).text()) === "Veckodag" && normal($(cells[1]).text()) === "Badtid"
+        : cells.every(cell => cell.name === "td") && normal($(cells[0]).text()).toLowerCase() === weekdays[index - 1]);
+  });
+  const publicProof = tableShape && explicitPublicBookingInSection($, "Boka som privatperson (ej förening)", "Bokningsbara tider",
+    "Privatpersoner kan boka badtid under vissa bemannade tider. Då badar du tillsammans med andra.", [
+      "En badvärd finns på plats.", "Du måste boka din plats i förväg. Vi har ingen drop-in.",
+      "Barn ska bada tillsammans med och under uppsikt av en vuxen.", "Du kan endast boka en timmes badtid/tillfälle.",
+      "Veckodag", "Badtid", "Avvikande öppetider:", "Avvikande öppettider:",
+    ]);
   const week = emptyWeek();
-  for (const row of table.find("tr").toArray()) {
+  for (const row of rows) {
     const cells = $(row).children("th,td");
     const day = weekdays.indexOf(normal(cells.first().text()).toLowerCase());
     if (day < 0) continue;
     const intervals = lines($, cells.eq(1)).flatMap(line => clockRanges(line) ?? []);
-    week[day] = intervals.map(interval => ({ ...interval, restricted: true, note: "Förbokning krävs" }));
+    week[day] = intervals.map(interval => ({ ...interval, restricted: true, ...(publicProof && { publicBookable: true }), note: "Förbokning krävs" }));
   }
   if (week.some(day => day === null) || !week.some(day => day.length)) {
     throw new Error("Missing Bäckefors public booking schedule");
@@ -1778,12 +1848,20 @@ function parseAbybadetMolndal($, _venue, source) {
 }
 
 function parseStreteredsbadet($, _venue, source) {
+  $ = visibleBookingDocument($);
+  const publicProof = explicitPublicBookingInSection($, "Allmänhetens bad", "Tider för allmänhetens bad",
+    "Vill du boka dig på allmänhetens bad eller våra rehabtider, mejla: streteredsbadet@molndal.se", [
+      "Streteredsbadet har öppet för allmänheten vissa tider.", "För avvikande öppettider under helger se Streteredsbadet på Facebook.",
+      "Första gången du bokar dig på allmänhetens bad behöver du i mejlet ange:", "tid för bokning",
+      "för- och efternamn på samtliga personer som ska bokas", "telefonnummer",
+      "6 första siffrorna i personnummer på de som ska bokas.", "Detta för att vi ska kunna registrera er som kunder.",
+    ]);
   const groups = [
-    ["^Tider för allmänhetens bad$", "Allmänhetens bad", "Förbokning krävs"],
-    ["^Tider för rehabbad$", "Rehabbad", "Förbokning och behov av rehabilitering eller anpassat bad"],
+    ["^Tider för allmänhetens bad$", "Allmänhetens bad", "Förbokning krävs", publicProof],
+    ["^Tider för rehabbad$", "Rehabbad", "Rehabbad — behov av rehabilitering eller anpassat bad"],
   ];
-  return { hours: groups.map(([pattern, label, note]) => {
-    const week = molndalWeek($, pattern, row => clockRanges(row)?.map(interval => ({ ...interval, restricted: true, note })) ?? null);
+  return { hours: groups.map(([pattern, label, note, bookable]) => {
+    const week = molndalWeek($, pattern, row => clockRanges(row)?.map(interval => ({ ...interval, restricted: true, ...(bookable && { publicBookable: true }), note })) ?? null);
     if (!week.some(day => day?.length)) throw new Error("Missing Streteredsbadet opening hours: " + label);
     return makeGroup({ label, kind: "swim", poolKind: "teaching" }, week.map(day => day ?? []), source);
   }) };
@@ -14459,11 +14537,20 @@ function parseVanaSpa($, venue, source, today, _supportingPage, previousSection)
     if (intervals === null) throw new Error("Invalid reviewed Vana Spa exception for " + venue.name + " on " + rule.from);
     for (let date = rule.from; date <= rule.to; date = addDays(date, 1)) addOverride(exceptions, group, date, intervals);
   }
-// NOTE (2026-12-10, held): the seed keeps reservationOnly for these
+// NOTE (2026-12-11, decided): the seed keeps reservationOnly for these
   // bookable day spas, as do the already-wired Sense Spa and Wellbox.
-  // Dropping the flag is a product decision for Joakim; flip it by
-  // removing reservationOnly from the seed entries and returning
-  // reservationOnly: false here.
+  // Under the new availability logic a reservationOnly section with
+  // verified hours counts toward confirmed coverage as "booking" and is
+  // never presented as walk-in open, so the flag stays where booking is
+  // required (Skellefteå, Eskilstuna, Kiruna, Snäckviken — verified
+  // 2026-12-11). It was removed from Vana Spa Vasastan's seed entry
+  // because walk-in is possible there; Saltsjöqvarn and Borlänge are
+  // unresolved and keep the flag. Vasastan citation (2026-12-11): Elite
+  // Palace Hotel page, https://www.elite.se/hotell/stockholm/elite-palace-hotel-stockholm/
+  // — "För att besöka Vana Spa rekommenderar vi att man förbokar sitt
+  // spabesök eller behandling." (pre-booking recommended, not required),
+  // and the spa page invites walk-ins ("Kom förbi för en avkopplande
+  // spadag"). No live slot inventory is published on those pages.
   return { hours: [group], exceptions };
 }
 

@@ -80,10 +80,16 @@ function intervals(entries: Interval[] | null, t: Translate, noteLocale?: Langua
 type StatusLabelOptions = { planned?: boolean; upcoming?: boolean; reservationOnly?: boolean };
 
 export function statusText(status: DirectoryResult["status"], ctx: ViewContext,
-  { planned = false, upcoming = false, reservationOnly = false }: StatusLabelOptions = {}) {
+  { planned = false, upcoming = false }: StatusLabelOptions = {}) {
   const { t, locale, now } = ctx;
   if (upcoming) return t("comingSoon");
-  if (reservationOnly && status.kind === "unconfirmed") return t("bookingRequired");
+  if (status.kind === "booking") {
+    const label = t("bookingRequired");
+    if (status.date && status.date !== localClock(now).date && status.start !== undefined && status.end !== undefined) {
+      return `${label} · ${formattedDate(status.date, locale, { weekday: "short", day: "numeric", month: "short" })} ${time(status.start)}–${time(status.end)}`;
+    }
+    return label;
+  }
   if (status.kind === "open") {
     if (planned) return t("plannedEntry");
     return status.end === undefined ? t("openNow") : t(status.lastEntry ? "lastEntryAt" : "openUntil", { time: time(status.end) });
@@ -91,6 +97,10 @@ export function statusText(status: DirectoryResult["status"], ctx: ViewContext,
   if (status.kind === "opens" && status.date && status.start !== undefined) {
     const today = localClock(now).date;
     const openingTime = time(status.start);
+    // Known swim hours with an unverified arrival gate must not read as
+    // an ordinary opening: the water time is known, entry at that time is
+    // not. availability() only emits entryUnknown for the queried date.
+    if (status.entryUnknown) return t("swimEntryUnknown", { time: openingTime });
     if (status.date === today) return t("opensToday", { time: openingTime });
     if (status.date === addDays(today, 1)) return t("opensTomorrow", { time: openingTime });
     return t("opensAt", { day: formattedDate(status.date, locale, { weekday: "long", day: "numeric", month: "short" }), time: openingTime });
@@ -101,10 +111,14 @@ export function statusText(status: DirectoryResult["status"], ctx: ViewContext,
 function statusBadge(status: DirectoryResult["status"], ctx: ViewContext,
   { planned = false, upcoming = false, reservationOnly = false, summarizeWindow = false }: StatusLabelOptions & { summarizeWindow?: boolean } = {}) {
   const kind = upcoming ? "opens" : status.kind;
-  const mark = { open: "check", opens: "clock", closed: "minus", unconfirmed: "info" } as const;
+  const mark = { open: "check", opens: "clock", closed: "minus", unconfirmed: "info", booking: "calendar" } as const;
   const exact = statusText(status, ctx, { planned, upcoming, reservationOnly });
-  const glyph = reservationOnly && kind === "unconfirmed" ? "calendar" : mark[kind];
-  const target = kind === "opens" ? status.start : kind === "open" && status.lastEntry ? status.end : undefined;
+  const glyph = status.entryUnknown && kind === "opens" ? "info"
+    : reservationOnly && kind === "unconfirmed" ? "calendar" : mark[kind];
+  // An unverified arrival gate gets no opening countdown: "Opens in …"
+  // would promise entry at a time entry is not verified for.
+  const target = status.entryUnknown && kind === "opens" ? undefined
+    : kind === "opens" ? status.start : kind === "open" && status.lastEntry ? status.end : undefined;
   const minutes = !planned && !upcoming && target !== undefined
     ? minutesUntilLocalTime(ctx.now, status.date ?? localClock(ctx.now).date, target) : undefined;
   const showCountdown = minutes !== undefined && (kind === "opens" || minutes <= 180);
@@ -345,7 +359,7 @@ function sectionHeading(section: Section, facility: Facility, { t, locale }: Vie
 function sectionHours(section: Section, facility: Facility, ctx: ViewContext, showHoursNote: boolean) {
   const { t, locale, now, online } = ctx;
   const status = availability(facility, now, online, [section]);
-  const reservationOnly = section.reservationOnly && status.kind === "unconfirmed";
+  const reservationOnly = section.reservationOnly && (status.kind === "unconfirmed" || status.kind === "booking");
   const booking = facility.operator === "Medley"
     ? section.booking.filter(link => link.url === section.sources.booking?.url) : section.booking;
   const publicToday = status.kind === "unconfirmed" && !status.today.length ? null : status.today;
@@ -569,9 +583,8 @@ function plannedSummary(facility: Facility, areaId: string | undefined, plan: Sh
   const match = section && result.planMatches.get(section.id);
   const unavailable = !match && findFacilities([facility], filters, "name", undefined, now, online, undefined,
     { includeSection, includeOutsideHours: true })[0];
-  const status = match ? "plannedEntry" : unavailable && unavailable.status.kind !== "unconfirmed" ? "swimPlanUnavailable"
-    : facility.sections.filter(includeSection).every(section => section.reservationOnly) && facility.sections.some(includeSection)
-      ? "bookingRequired" : "unconfirmed";
+  const status = match ? "plannedEntry" : unavailable && unavailable.status.kind !== "unconfirmed" && unavailable.status.kind !== "booking" ? "swimPlanUnavailable"
+    : unavailable && unavailable.status.kind === "booking" ? "bookingRequired" : "unconfirmed";
   const badge = match ? "open" : status === "swimPlanUnavailable" ? "closed" : "unconfirmed";
   return `<section class="planned-summary" aria-labelledby="swim-plan-heading">
     <div class="planned-heading"><h2 id="swim-plan-heading">${icon("calendar", 19)}${e(t("swimPlan"))}</h2>

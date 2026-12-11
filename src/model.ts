@@ -10,6 +10,8 @@ export type Interval = {
   restricted?: boolean;
   /** Restricted ordinary water time after walk-up ticket sales stop; not a universal entry cutoff. */
   ticketSalesClosed?: true;
+  /** Operator explicitly offers this restricted session to individual public bookings; not live inventory. */
+  publicBookable?: true;
   note?: string;
 };
 export type Hours = {

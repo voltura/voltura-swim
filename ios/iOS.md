@@ -2,7 +2,7 @@
 
 ## Product and ownership
 
-Voltura Swim for iPhone uses native SwiftUI, MapKit, Core Location and the iOS share sheet. The web app remains available at [swim.voltura.se](https://swim.voltura.se/) and has its own release process. The first App Store release targets full product parity, including the directory, filters, map, facility details, planner, favorites, coverage and specialist guides, anonymous ratings and feedback, all 16 languages, and all 14 appearance themes.
+Voltura Swim for iPhone uses native SwiftUI, MapKit, Core Location and the iOS share sheet. The web app remains available at [swim.voltura.se](https://swim.voltura.se/) and has its own release process. The first App Store release targets full product parity, including the directory, filters, map, facility details, planner, favorites, coverage and specialist guides, anonymous ratings and feedback, all 16 languages, and all 14 appearance themes. One web-only gap remains: the web app's `booking` availability kind (verified hours, entry by booking only, PR #87) has no native Swift counterpart yet, and the native availability still treats booking-required hours as unconfirmed. Add Swift parity for it before the first App Store release.
 
 Allow **10–16 engineering weeks** from project start for a full-parity release, depending on device testing, translations, and image permissions. Apple review and organization enrollment have separate lead times.
 
