@@ -79,7 +79,7 @@ test("danish 42: seed carries verified schedules, pools, amenities and prices fo
   assert.equal(schedules, 30); // Taastrup + Floeng held out (403, unverified)
   assert.ok(pools >= 140, pools);
   assert.ok(amenityValues >= 230, amenityValues);
-  assert.equal(prices, 31); // Taastrup/Floeng held out, Braedstrup price unverified
+  assert.equal(prices, 32); // Braedstrup operator directly labels the adult price
 });
 
 test("danish 42: failed source keeps last-good hours and timestamps", async () => {
@@ -124,7 +124,7 @@ test("danish 42 revision: admission and photos publish through collector merge",
     const section = result.facilities.find(f => f.id === id).sections[0];
     if (section.admission?.[0]?.prices?.length) publishedPrices++;
   }
-  assert.equal(publishedPrices, 31);
+  assert.equal(publishedPrices, 32);
   for (const id of ["dk-arrild-svoemmehal", "dk-helle-hallen", "dk-sydthy-svoemmebad", "dk-toender-svoemmehal"]) {
     const section = result.facilities.find(f => f.id === id).sections[0];
     const urls = section.photos.map(p => p.url);
@@ -164,7 +164,7 @@ test("danish 42 revision: Aqua Forum blank 50m column and ticket-sales end are n
     { ...initialFilters(), ...(length ? { length } : {}), plan: { date, minute, duration: 30, ...(length ? { length } : {}) } },
     "name", undefined, now, true);
   assert.equal(plan("2026-12-15", 900, 50).length, 0); // Tuesday: 50m column blank = unknown
-  assert.equal(plan("2026-12-14", 900, 50).length, 1); // Monday 15:00: 50m open
+  assert.equal(plan("2026-12-14", 900, 50).length, 0); // 50 m programme known; admission cutoff not verified
   assert.equal(plan("2026-12-14", 1230).length, 0); // 20:30 arrival, ticket sales ended 20:20
   assert.equal(plan("2026-12-24", 600).length, 0); // Christmas closed
 });

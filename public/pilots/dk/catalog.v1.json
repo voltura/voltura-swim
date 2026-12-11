@@ -2013,6 +2013,26 @@
                 "checkedAt": "2026-12-11T12:00:00.000Z"
               },
               "poolName": "Velværebassin"
+            },
+            {
+              "kind": "entry",
+              "label": "Sidste indgang ikke bekræftet",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-02-28",
+              "source": {
+                "url": "https://forumhorsens.dk/aqua-forum/aabningstider/",
+                "checkedAt": "2026-12-11T12:00:00.000Z"
+              },
+              "notes": []
             }
           ],
           "holidays": [],
@@ -6915,41 +6935,103 @@
               "notes": [],
               "source": {
                 "url": "https://svdk.dk/aabningstider-bramming/",
-                "checkedAt": "2026-12-11T12:00:00.000Z"
+                "checkedAt": "2026-12-11T12:45:00.000Z"
               }
+            },
+            {
+              "kind": "entry",
+              "label": "Sidste indgang ikke bekræftet",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-02-28",
+              "source": {
+                "url": "https://svdk.dk/aabningstider-bramming/",
+                "checkedAt": "2026-12-11T12:45:00.000Z"
+              },
+              "notes": []
             }
           ],
           "holidays": [],
           "exceptions": [
             {
               "from": "2026-12-24",
-              "to": "2026-12-24",
-              "kind": "swim",
-              "unconfirmed": true
-            },
-            {
-              "from": "2026-12-25",
-              "to": "2026-12-25",
-              "kind": "swim",
-              "unconfirmed": true
-            },
-            {
-              "from": "2026-12-26",
               "to": "2026-12-26",
               "kind": "swim",
-              "unconfirmed": true
+              "intervals": []
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "kind": "swim",
+              "label": "Offentlig svømning",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 900
+                }
+              ]
+            },
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "kind": "swim",
+              "label": "Offentlig svømning",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 480
+                },
+                {
+                  "start": 600,
+                  "end": 960
+                }
+              ]
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-29",
+              "kind": "swim",
+              "label": "Offentlig svømning",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 480
+                },
+                {
+                  "start": 720,
+                  "end": 1140
+                }
+              ]
+            },
+            {
+              "from": "2026-12-30",
+              "to": "2026-12-30",
+              "kind": "swim",
+              "label": "Offentlig svømning",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 480
+                },
+                {
+                  "start": 600,
+                  "end": 960
+                }
+              ]
             },
             {
               "from": "2026-12-31",
-              "to": "2026-12-31",
-              "kind": "swim",
-              "unconfirmed": true
-            },
-            {
-              "from": "2027-01-01",
               "to": "2027-01-01",
               "kind": "swim",
-              "unconfirmed": true
+              "intervals": []
             }
           ],
           "notices": [],
@@ -7008,7 +7090,7 @@
           "sources": {
             "hours": {
               "url": "https://svdk.dk/aabningstider-bramming/",
-              "checkedAt": "2026-12-11T12:00:00.000Z"
+              "checkedAt": "2026-12-11T12:45:00.000Z"
             },
             "facts": {
               "url": "https://svdk.dk/aabningstider-bramming/",
@@ -8658,6 +8740,26 @@
                 "url": "https://bmi-egelund.dk/svomning/abningstider/",
                 "checkedAt": "2026-12-11T12:00:00.000Z"
               }
+            },
+            {
+              "kind": "entry",
+              "label": "Sidste indgang ikke bekræftet",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-02-28",
+              "source": {
+                "url": "https://bmi-egelund.dk/svomning/abningstider/",
+                "checkedAt": "2026-12-11T12:00:00.000Z"
+              },
+              "notes": []
             }
           ],
           "holidays": [],
@@ -17323,6 +17425,26 @@
                 "url": "https://hinnerupbadet.dk/abningstider/",
                 "checkedAt": "2026-12-11T12:00:00.000Z"
               }
+            },
+            {
+              "kind": "entry",
+              "label": "Sidste indgang ikke bekræftet",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-02-28",
+              "source": {
+                "url": "https://hinnerupbadet.dk/abningstider/",
+                "checkedAt": "2026-12-11T12:00:00.000Z"
+              },
+              "notes": []
             }
           ],
           "holidays": [],
@@ -17330,7 +17452,7 @@
             {
               "from": "2026-12-19",
               "to": "2026-12-19",
-              "label": "Juleferie ferieåbningstider",
+              "label": "Offentlig svømning",
               "kind": "swim",
               "intervals": [
                 {
@@ -17342,7 +17464,7 @@
             {
               "from": "2026-12-20",
               "to": "2026-12-20",
-              "label": "Juleferie ferieåbningstider",
+              "label": "Offentlig svømning",
               "kind": "swim",
               "intervals": [
                 {
@@ -17354,7 +17476,7 @@
             {
               "from": "2026-12-21",
               "to": "2026-12-21",
-              "label": "Juleferie ferieåbningstider",
+              "label": "Offentlig svømning",
               "kind": "swim",
               "intervals": [
                 {
@@ -17366,7 +17488,7 @@
             {
               "from": "2026-12-22",
               "to": "2026-12-22",
-              "label": "Juleferie ferieåbningstider",
+              "label": "Offentlig svømning",
               "kind": "swim",
               "intervals": [
                 {
@@ -17382,35 +17504,31 @@
             {
               "from": "2026-12-23",
               "to": "2026-12-23",
-              "label": "Juleferie ferieåbningstider - lukkedag",
               "kind": "swim",
               "intervals": []
             },
             {
               "from": "2026-12-24",
               "to": "2026-12-24",
-              "label": "Juleferie ferieåbningstider - lukkedag",
               "kind": "swim",
               "intervals": []
             },
             {
               "from": "2026-12-25",
               "to": "2026-12-25",
-              "label": "Juleferie ferieåbningstider - lukkedag",
               "kind": "swim",
               "intervals": []
             },
             {
               "from": "2026-12-26",
               "to": "2026-12-26",
-              "label": "Juleferie ferieåbningstider - lukkedag",
               "kind": "swim",
               "intervals": []
             },
             {
               "from": "2026-12-27",
               "to": "2026-12-27",
-              "label": "Juleferie ferieåbningstider",
+              "label": "Offentlig svømning",
               "kind": "swim",
               "intervals": [
                 {
@@ -17422,7 +17540,7 @@
             {
               "from": "2026-12-28",
               "to": "2026-12-28",
-              "label": "Juleferie ferieåbningstider",
+              "label": "Offentlig svømning",
               "kind": "swim",
               "intervals": [
                 {
@@ -17434,7 +17552,7 @@
             {
               "from": "2026-12-29",
               "to": "2026-12-29",
-              "label": "Juleferie ferieåbningstider",
+              "label": "Offentlig svømning",
               "kind": "swim",
               "intervals": [
                 {
@@ -17450,7 +17568,7 @@
             {
               "from": "2026-12-30",
               "to": "2026-12-30",
-              "label": "Juleferie ferieåbningstider",
+              "label": "Offentlig svømning",
               "kind": "swim",
               "intervals": [
                 {
@@ -17466,21 +17584,19 @@
             {
               "from": "2026-12-31",
               "to": "2026-12-31",
-              "label": "Juleferie ferieåbningstider - lukkedag",
               "kind": "swim",
               "intervals": []
             },
             {
               "from": "2027-01-01",
               "to": "2027-01-01",
-              "label": "Juleferie ferieåbningstider - lukkedag",
               "kind": "swim",
               "intervals": []
             },
             {
               "from": "2027-01-02",
               "to": "2027-01-02",
-              "label": "Juleferie ferieåbningstider",
+              "label": "Offentlig svømning",
               "kind": "swim",
               "intervals": [
                 {
@@ -17492,7 +17608,7 @@
             {
               "from": "2027-01-03",
               "to": "2027-01-03",
-              "label": "Juleferie ferieåbningstider",
+              "label": "Offentlig svømning",
               "kind": "swim",
               "intervals": [
                 {
@@ -17504,7 +17620,7 @@
             {
               "from": "2027-01-04",
               "to": "2027-01-04",
-              "label": "Juleferie ferieåbningstider",
+              "label": "Offentlig svømning",
               "kind": "swim",
               "intervals": [
                 {
@@ -17516,7 +17632,7 @@
             {
               "from": "2027-02-15",
               "to": "2027-02-15",
-              "label": "Vinterferie ferieåbningstider",
+              "label": "Offentlig svømning",
               "kind": "swim",
               "intervals": [
                 {
@@ -17528,7 +17644,7 @@
             {
               "from": "2027-02-16",
               "to": "2027-02-16",
-              "label": "Vinterferie ferieåbningstider",
+              "label": "Offentlig svømning",
               "kind": "swim",
               "intervals": [
                 {
@@ -17544,7 +17660,7 @@
             {
               "from": "2027-02-17",
               "to": "2027-02-17",
-              "label": "Vinterferie ferieåbningstider",
+              "label": "Offentlig svømning",
               "kind": "swim",
               "intervals": [
                 {
@@ -17560,7 +17676,7 @@
             {
               "from": "2027-02-18",
               "to": "2027-02-18",
-              "label": "Vinterferie ferieåbningstider",
+              "label": "Offentlig svømning",
               "kind": "swim",
               "intervals": [
                 {
@@ -17572,7 +17688,7 @@
             {
               "from": "2027-02-19",
               "to": "2027-02-19",
-              "label": "Vinterferie ferieåbningstider",
+              "label": "Offentlig svømning",
               "kind": "swim",
               "intervals": [
                 {
@@ -17588,7 +17704,7 @@
             {
               "from": "2027-02-20",
               "to": "2027-02-20",
-              "label": "Vinterferie ferieåbningstider",
+              "label": "Offentlig svømning",
               "kind": "swim",
               "intervals": [
                 {
@@ -17600,7 +17716,7 @@
             {
               "from": "2027-02-21",
               "to": "2027-02-21",
-              "label": "Vinterferie ferieåbningstider",
+              "label": "Offentlig svømning",
               "kind": "swim",
               "intervals": [
                 {
@@ -32619,6 +32735,26 @@
                 "url": "https://www.snedstedhallen.dk/SV%c3%98MMEHAL",
                 "checkedAt": "2026-12-11T12:00:00.000Z"
               }
+            },
+            {
+              "kind": "entry",
+              "label": "Sidste indgang ikke bekræftet",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-02-28",
+              "source": {
+                "url": "https://www.snedstedhallen.dk/SV%c3%98MMEHAL",
+                "checkedAt": "2026-12-11T12:00:00.000Z"
+              },
+              "notes": []
             }
           ],
           "holidays": [],
@@ -37587,7 +37723,7 @@
           "id": "dk-them-svoemmehal",
           "name": "Them Svømmehal",
           "environment": "indoor",
-          "address": "Frisholmvej 13, 8653 Them",
+          "address": "Frisholmvej 13B, 8653 Them",
           "location": [
             56.0801198,
             9.5438034
@@ -38163,7 +38299,7 @@
           }
         }
       ],
-      "address": "Frisholmvej 13, 8653 Them"
+      "address": "Frisholmvej 13B, 8653 Them"
     },
     {
       "id": "dk-thyhallens-svoemmecenter",
