@@ -42,7 +42,7 @@ const pool=/uimahall\p{L}*|yleisuint\p{L}*|aarresaar\p{L}*|\bA\s*-\s*ovi|uintiai
 const action=/sulje|kiinni|\bauki\b|avoinna|avautu|klo\s*\d|peruttu|keskeytetty/iu;
 const urgent=/^(?:Aarresaaren )?(?:uimahalli|yleisuinti)\s+(?:on\s+)?(?:suljettu|kiinni)|suljettu toistaiseksi|ei\s+yleisuintia|yleisuint\p{L}*\s+(?:peruttu|keskeytetty)/iu;
 const other=/^(?:Kuntosali|Kahvio|Vastaanotto|Asiakaspalvelu|Hyppyallas|Puhelinpalvelu)\b/iu;
-function competing($,main,excluded,beforePoster) {
+function competing($,main,excluded,exceptionNoticeBlocks) {
   let datedAt, poolAt, otherAt;
   for(const node of main.find(textBlocks).toArray()){
     const n=$(node);
@@ -58,7 +58,7 @@ function competing($,main,excluded,beforePoster) {
     const ancestry=n.parents().toArray();
     const explicitPool=pool.test(text)||Boolean(poolAt&&ancestry.includes(poolAt));
     const otherScope=!explicitPool&&(other.test(text)||Boolean(otherAt&&ancestry.includes(otherAt)));
-    const scope=explicitPool||beforePoster.has(node)||ancestry.some(parent=>beforePoster.has(parent));
+    const scope=explicitPool||exceptionNoticeBlocks.has(node);
     if(text && !otherScope &&
       (urgent.test(text)||(scope&&(dated.test(text)||Boolean(datedAt&&ancestry.includes(datedAt)))&&action.test(text))))return true;
   }
@@ -103,16 +103,19 @@ export const aarresaariHoursPool={
     check(same(rows,htmlWeek) && same(advice,rules),"regular swimming timetable or cutoff");
     const lead=components.slice(0,pos).filter(".col-text");
     check(lead.find("li").toArray().filter(e=>norm($(e).text())===selfService).length===1,"morning self-service access");
-    // A date-only warning directly between the admission introduction and
-    // the published pool poster can override the poster without repeating
-    // the word "pool". Do not apply that inference to unrelated sidebars.
+    // The operator posts exceptions above the dropdown. A date-only alert
+    // may override the poster from either side, but not inside the accordion
+    // or in navigation and unrelated widgets.
     const tree=heading.closest(".row").find("*").toArray();
-    const intro=lead.first().get(0), target=pictureNodes[0];
-    const start=tree.indexOf(intro), stop=tree.indexOf(target);
-    check(start>=0 && stop>start,"pool notice component");
-    const beforePoster=new Set(tree.slice(start+1,stop).filter(node=>
+    const start=tree.indexOf(lead.first().get(0));
+    const image=tree.indexOf(pictureNodes[0]), stop=tree.indexOf(heading.get(0));
+    check(start>=0 && image>start && stop>image,"pool notice component");
+    const exceptionArea=tree.slice(start+1,stop);
+    const alerts=new Set(exceptionArea.filter(node=>
       $(node).is("aside,[role=alert],.notice-banner") && !$(node).closest(nav).length));
-    check(!competing($,main,[schedule.get(0)],beforePoster),"competing operation notice");
+    const exceptionNoticeBlocks=new Set(exceptionArea.filter(node=>
+      alerts.has(node)||$(node).parents().toArray().some(parent=>alerts.has(parent))));
+    check(!competing($,main,[schedule.get(0)],exceptionNoticeBlocks),"competing operation notice");
     const kindNames=[["swim","Yleisuinti"],["entry","Sisäänpääsy"]];
     return {
       hours:kindNames.map(([kind,label])=>({kind,label,source,validFrom:from,validTo:through,

@@ -62,11 +62,15 @@ test("Aarresaari guards current poster bytes plus operator text, rules and chang
   assert.throws(()=>p.parse(fixture,{...src,checkedAt:"2027-01-10T22:00:00Z"},p.id,digest),/edition/);
 });
 test("Aarresaari treats an adjacent dated terse poster warning as pool-specific, not a gym warning",()=>{
-  const beside = html=>fixture.replace('<img src="'+poster+'">',html+'<img src="'+poster+'">');
+  const before=html=>fixture.replace('<img src="'+poster+'">',html+'<img src="'+poster+'">');
+  const after=html=>fixture.replace('<div class="col-faq col-content">',html+'<div class="col-faq col-content">');
   const sparse='<aside><h3>28. joulukuuta</h3><p>Suljettu koko päivän.</p></aside>';
-  assert.throws(()=>get(beside(sparse)),/competing/);
-  assert.throws(()=>get(beside('<div role="alert"><h3>28. joulukuuta</h3><p>Suljettu koko päivän.</p></div>')),/competing/);
-  assert.doesNotThrow(()=>get(beside('<aside><h3>Kuntosali 28. joulukuuta</h3><p>Suljettu koko päivän.</p></aside>')));
+  for(const beside of [before,after]){
+    assert.throws(()=>get(beside(sparse)),/competing/);
+    assert.throws(()=>get(beside('<div role="alert"><h3>28. joulukuuta</h3><p>Suljettu koko päivän.</p></div>')),/competing/);
+    assert.doesNotThrow(()=>get(beside('<aside><h3>Kuntosali 28. joulukuuta</h3><p>Suljettu koko päivän.</p></aside>')));
+    assert.doesNotThrow(()=>get(beside('<aside hidden><h3>28. joulukuuta</h3><p>Suljettu koko päivän.</p></aside>')));
+  }
+  assert.doesNotThrow(()=>get(fixture.replace('<h2>Yleiset aukioloajat</h2>','<h2>Yleiset aukioloajat</h2>'+sparse)));
   assert.doesNotThrow(()=>get(fixture.replace("</main>",sparse+"</main>")));
-  assert.doesNotThrow(()=>get(beside('<aside hidden><h3>28. joulukuuta</h3><p>Suljettu koko päivän.</p></aside>')));
 });
