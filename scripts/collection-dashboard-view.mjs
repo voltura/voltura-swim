@@ -11,7 +11,7 @@ const cards = results.map(({summary:s}) => {
   return `<a href="#${s.market}"><strong>${html(markets[s.market].name)}</strong><br>${known} / ${s.facilities}
     <progress max="${s.facilities}" value="${known}"></progress>${s.hoursWithoutRoute.length} unassigned</a>`;
 }).join("");
-const blocks = results.map(({summary:s,queue:tasks,repeated,runs,downloads,receipts}) => {
+const blocks = results.map(({summary:s,queue:tasks,repeated,runs,downloads,receipts,discovery}) => {
   const unknown = s.statuses.unconfirmed ?? 0;
   const latest = receipts?.[0];
   return `<section id="${s.market}"><a class="top" href="#">Overview ↑</a><h2>${markets[s.market].name} · ${s.facilities - unknown} of ${s.facilities} with a status</h2>
@@ -25,9 +25,15 @@ const blocks = results.map(({summary:s,queue:tasks,repeated,runs,downloads,recei
   </div>
   <details><summary>Unconfirmed sections by reason</summary>${table(Object.entries(s.reasons).map(([reason,sections])=>({reason,sections})))}</details>
   <details><summary>Hours maintenance by section</summary>${table([s.maintenance])}</details>
+  ${discovery ? `<details class="discovery"><summary>Find other sources · ${discovery.length} sections</summary>
+    <p>These are leads. Verify the venue and dates. Parent paths are untested. Check sibling pages, PDFs, notices and public posts for images.</p>
+    <label>Venue or operator <input type="search" placeholder="Search all sections"></label>
+    <select aria-label="Choose section"></select><div></div>
+    <script type="application/json">${JSON.stringify(discovery).replaceAll("<", "\\u003c")}</script></details>` : ""}
   <details><summary>Fields with evidence across ${s.sections} sections</summary>${table(Object.entries(s.knownFields).map(([field,count])=>({field,count})))}</details>
   ${runs ? "<details><summary>Recent candidates and diagnostics</summary>"+table(runs.map(r=>({at:r.at,unknown:r.statuses.unconfirmed??0,gained:r.gained.length,lost:r.lost.length})))+table(downloads.filter(d => d.consecutive_failures > 0))+table(repeated)+"</details>" : ""}
-  <details><summary>Review queue · ${tasks.length} tasks</summary>
+  <details><summary>Review queue · ${tasks.length} tasks${server ? " · " + tasks.filter(t=>t.deferredUntil).length + " deferred" : ""}</summary>
+  ${server ? '<label><input type="checkbox"> Include deferred</label>' : ""}
   <label>Search <input type="search" placeholder="Venue, field, source"></label>
   <label>Priority <select><option value="">All</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
   <button type="button" class="back">Previous</button> <button type="button" class="next">Next</button>
@@ -43,7 +49,8 @@ return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewpor
 <h1>Catalogue coverage</h1><p>${db ? "Private candidate history" : live ? "Published releases" : "Repository snapshots"} · Evaluated ${html(results[0].summary.at)}</p>
 ${server ? '<button id="refresh">Refresh report</button><span role="status"></span>' : ""}
 <p><b>${total-gaps} of ${total}</b> facilities have a status · ${gaps} unconfirmed. Status includes closures and booking.</p>
-<nav>${cards}</nav><p>Agent data · <a href="summary.json">Summary</a> · <a href="queue.json">Queue</a> · <a href="registry.json">Registry</a>${server||db ? ' · <a href="history.json">History</a>' : ""}</p>
+<style>.discovery select{max-width:95%}.discovery a{overflow-wrap:anywhere}</style>
+<nav>${cards}</nav><p>Agent data · <a href="summary.json">Summary</a> · <a href="queue.json">Queue</a> · <a href="registry.json">Registry</a>${db ? "" : ' · <a href="discovery.json">Discovery</a>'}${server||db ? ' · <a href="history.json">History</a>' : ""}</p>
 <p>Unassigned counts refer to sections with swim hours and no identified refresh route. Verify official evidence before editing.</p>
 ${blocks}<script>(${renderQueues.toString()})();</script></html>`;
 }
@@ -67,14 +74,49 @@ function renderQueues() {
   for (const data of document.querySelectorAll("script[type='application/json']")) {
     const tasks = JSON.parse(data.textContent);
     const scope = data.parentElement;
-    const search = scope.querySelector("input"), priority = scope.querySelector("select");
+    if (scope.classList.contains("discovery")) {
+      const input = scope.querySelector("input"), list = scope.querySelector("select"), panel = scope.querySelector("div");
+      const show = () => {
+        panel.replaceChildren();
+        const item = tasks[list.value];
+        if (!item) { panel.textContent = "No matches"; return; }
+        panel.textContent = [item.operator,item.municipality,item.section].filter(Boolean).join(" · ");
+        const link = (label,url) => {
+          if (!url?.startsWith("https://")) return;
+          const line = document.createElement("p"), a = document.createElement("a");
+          a.textContent = url;
+          a.href = url;
+          a.target = "_blank";
+          a.rel = "noreferrer";
+          line.append(label + " · ",a);
+          panel.append(line);
+        };
+        for (const page of item.pages) link(page.kind + (page.facilities>1 ? " · shared by "+page.facilities+" facilities" : ""),page.url);
+        for (const url of item.candidates) link("Possible parent",url);
+        for (const peer of item.peers) link("Same operator name · "+peer.name,peer.url);
+      };
+      input.oninput = () => {
+        list.replaceChildren();
+        tasks.forEach((item,i) => {
+          if ([item.name,item.operator,item.municipality,item.section].join(" ").toLowerCase().includes(input.value.toLowerCase()))
+            list.add(new Option(item.name + " · " + item.section,String(i)));
+        });
+        show();
+      };
+      list.onchange = show;
+      input.oninput();
+      continue;
+    }
+    const search = scope.querySelector("input[type=search]"), priority = scope.querySelector("select");
+    const deferred = scope.querySelector("input[type=checkbox]");
     const back = scope.querySelector(".back"), next = scope.querySelector(".next");
     const body = scope.querySelector("tbody");
     let page = 0;
     function render() {
       const term = search.value.toLowerCase();
-      const rows = tasks.filter(t => (!priority.value || String(t.priority) === priority.value) &&
-        [t.name,t.section,t.field,t.action,t.url].join(" ").toLowerCase().includes(term));
+      const rows = tasks.filter(t => (!t.deferredUntil || deferred?.checked) &&
+        (!priority.value || String(t.priority) === priority.value) &&
+        [t.name,t.section,t.field,t.action,t.url,t.diagnostic,t.id].join(" ").toLowerCase().includes(term));
       const offset = page * 25;
       back.disabled = page === 0;
       next.disabled = offset + 25 >= rows.length;
@@ -84,7 +126,8 @@ function renderQueues() {
       for (const t of rows.slice(offset,offset+25)) {
         const row = body.insertRow();
         const detail = t.download ? " · " + (t.download.status || "network error") + " × " + t.download.streak : t.diagnostic ? " · " + t.diagnostic : "";
-        for (const value of [t.priority,t.name,t.field,t.action + detail]) row.insertCell().textContent = value;
+        const due = t.deferredUntil ? " · deferred until " + t.deferredUntil.slice(0,10) : "";
+        for (const value of [t.priority,t.name,t.field,t.action + detail + due]) row.insertCell().textContent = value;
         const cell = row.insertCell();
         if (t.url.startsWith("https://")) {
           const a = document.createElement("a");
@@ -97,6 +140,7 @@ function renderQueues() {
       }
     }
     search.oninput = priority.onchange = () => { page = 0; render(); };
+    if (deferred) deferred.onchange = search.oninput;
     back.onclick = () => { page--; render(); };
     next.onclick = () => { page++; render(); };
     render();

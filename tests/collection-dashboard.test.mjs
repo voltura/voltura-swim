@@ -41,3 +41,40 @@ test("operator strings cannot escape the dashboard JSON or HTML", () => {
   assert.equal(html.includes("<img"),false);
   assert.equal(html.includes("Refresh report"),false);
 });
+
+test("follow-ups expire and changes to proof or failure type reopen the task", async () => {
+  const { annotateTasks } = await import("../scripts/collection-followup.mjs");
+  const task = {market:"se",section:"pool",field:"hours",action:"check-download",download:{status:503,streak:1}};
+  const now = new Date("2026-12-11");
+  annotateTasks([task],"",now);
+  const log = JSON.stringify({id:task.id,until:"2026-12-15"});
+  task.download.streak++;
+  annotateTasks([task],log,now);
+  assert.ok(task.deferredUntil);
+  annotateTasks([task],log,new Date("2026-12-15"));
+  assert.equal(task.deferredUntil,undefined);
+  for (const change of [{checkedAt:"2026-12-12"},{download:{status:404}},{field:"price"},{diagnostic:"notice"}]) {
+    const changed = {...task,...change};
+    annotateTasks([changed],log,now);
+    assert.equal(changed.deferredUntil,undefined);
+  }
+  annotateTasks([task],log+"\n"+JSON.stringify({id:task.id,until:null}),now);
+  assert.equal(task.deferredUntil,undefined);
+});
+
+test("discovery links related venues without transferring proof or retaining temporary image links", async () => {
+  const { discovery } = await import("../scripts/collection-discovery.mjs");
+  const facilities = ["A","B","",""].map((id,i)=>({
+    id:String(i),name:id,operator:id ? "Pools" : "",directory:"https://example.org/all",
+    sections:[{id:String(i),website:"https://example.org/venues/"+i+"/hours",
+      contact:{facebook:"https://www.facebook.com/venue"},
+      visit:{links:[{url:"https://scontent.cdninstagram.com/test.jpg?signature=test"},{url:"javascript:bad()"}]}}]
+  }));
+  const rows = discovery({market:"fi",facilities},facilities.map(f=>({section:f.id,sources:[],evidence:{}})));
+  assert.equal(rows[0].peers.length,1);
+  assert.equal(rows[2].peers.length,0);
+  assert.equal(rows[0].pages.find(p=>p.kind==="Directory").facilities,4);
+  assert.ok(rows[0].pages.some(p=>p.kind==="Social profile"));
+  assert.equal(rows[0].candidates[0],"https://example.org/venues/0/");
+  assert.doesNotMatch(JSON.stringify(rows),/signature|javascript/u);
+});
