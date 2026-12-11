@@ -84,3 +84,34 @@ test("Danish verified closure beats same-key unconfirmed and clips partially ove
     }
   }
 });
+
+test("a broad unknown remains unknown for other programmes beside a scoped closure",async()=>{
+  const {snapshot,reviewedSeed,s,r}=setup();
+  const day="2026-12-24", A="Programme A", B="Programme B";
+  const prototype=r.hours.find(h=>h.kind==="swim");
+  const closure={from:day,to:day,kind:"swim",label:A,intervals:[]};
+  const programmes=[A,B].map(label=>({...prototype,label,week:Array(7).fill([{start:600,end:720}])}));
+  s.hours=structuredClone(programmes);
+  r.hours=structuredClone(programmes);
+  s.exceptions=[closure];
+  r.exceptions=[{from:day,to:day,unconfirmed:true}];
+  const out=(await run(snapshot,reviewedSeed)).facilities[0].sections[0];
+  assert.ok(out.exceptions.some(e=>e.label===A&&e.intervals?.length===0));
+  assert.ok(out.exceptions.some(e=>e.label===B&&e.kind==="swim"&&e.unconfirmed));
+  assert.deepEqual(hoursFor(out,out.hours[0],day),[]);
+  assert.equal(hoursFor(out,out.hours[1],day),null);
+  assert.deepEqual(hoursFor(out,out.hours[1],"2026-12-23"),[{start:600,end:720}]);
+});
+
+test("new reviewed hours cannot overwrite independently scoped visit from a newer source",async()=>{
+  const {snapshot,reviewedSeed,s,r}=setup();
+  const independent={url:"https://hellehallen.dk/svoemmehal/",checkedAt:"2026-12-11T12:15:00Z"};
+  s.sources.visit=independent;
+  s.visit={notes:["Independently checked current safety rule."],links:[{title:"Current rule",url:independent.url}]};
+  r.sources.visit={url:"https://hellehallen.dk/svoemmehal/",checkedAt:"2026-12-11T11:00:00Z"};
+  r.visit={notes:["Older unconnected note."],links:[]};
+  const out=(await run(snapshot,reviewedSeed)).facilities[0].sections[0];
+  assert.equal(out.sources.hours.checkedAt,proof);
+  assert.deepEqual(out.sources.visit,independent);
+  assert.deepEqual(out.visit,s.visit);
+});
