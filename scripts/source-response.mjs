@@ -1,3 +1,4 @@
+import { channel } from "node:diagnostics_channel";
 const redirectStatuses = new Set([301, 302, 303, 307, 308]);
 const sourceHost = url => url.hostname.replace(/^www\./u, "");
 const officialUrl = url => url.protocol === "https:" && !url.port && !url.username && !url.password;
@@ -58,7 +59,23 @@ export class SourceWriteRedirect extends Error {
   }
 }
 
+export const sourceChecks = channel("voltura.swim.source");
+
 export async function fetchSourceResponse(url, options, request = fetch) {
+  if (!sourceChecks.hasSubscribers) return requestSource(url, options, request);
+  const target = new URL(url);
+  const key = target.origin + target.pathname;
+  try {
+    const response = await requestSource(url, options, request);
+    sourceChecks.publish({ key, status: response.status, ok: response.ok });
+    return response;
+  } catch (error) {
+    sourceChecks.publish({ key, status: error.cause?.code ?? error.name, ok: false });
+    throw error;
+  }
+}
+
+async function requestSource(url, options, request) {
   const source = new URL(url);
   let destination = source;
   const visited = new Set();

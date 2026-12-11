@@ -1,0 +1,153 @@
+import { availability, fresh, hoursInPeriod, noticeApplies } from "../src/availability.ts";
+import { markets } from "../src/markets.ts";
+import { amenityKeys } from "../src/model.ts";
+import venues from "../data/registered-venues.json" with { type: "json" };
+import reviews from "../data/collection-reviews.json" with { type: "json" };
+
+const registered = new Map(venues.map(v => [v.id, v]));
+const increment = (counts, key) => { counts[key] = (counts[key] ?? 0) + 1; };
+
+export function marketClock(market, now) {
+  const format = new Intl.DateTimeFormat("en-CA", { timeZone: markets[market].zone,
+    year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  const parts = Object.fromEntries(format.formatToParts(now).map(p => [p.type, p.value]));
+  return { date: [parts.year, parts.month, parts.day].join("-"), minute: Number(parts.hour) * 60 + Number(parts.minute) };
+}
+
+function status(f, sections, now, clock) {
+  const result = availability(f, now, true, sections, { ...clock, localToday: clock.date });
+  return result.entryUnknown ? "entryUnknown" : result.kind;
+}
+
+export async function collectionRoutes(catalogue, now, refresh) {
+  const routes = new Map();
+  function plan(id, field, adapter, url, keys) {
+    if (!routes.has(id)) routes.set(id, []);
+    routes.get(id).push({ field, adapter, url, keys });
+  }
+  if (!catalogue.market || catalogue.market === "se") {
+    for (const f of catalogue.facilities) for (const s of f.sections) {
+      const v = registered.get(s.id);
+      if (v) {
+        plan(s.id, "venue", v.format ?? "registered", new URL(v.hoursUrl ?? v.url, v.url).href);
+        for (const page of [...v.amenitiesPages ?? [], ...v.amenitiesPage ? [v.amenitiesPage] : []]) {
+          plan(s.id, "filters", "registered", page.url, page.keys);
+        }
+      } else if (["Medley", "Stockholms stad"].includes(f.operator)) {
+        plan(s.id, "venue", f.operator, s.sources.hours.url);
+      }
+    }
+  } else {
+    const refreshNordicCatalogue = refresh ?? (await import("./prepare-nordic-catalogue.mjs")).refreshNordicCatalogue;
+    const unexpected = () => { throw new Error("Network access during collector planning"); };
+    await refreshNordicCatalogue(catalogue, { plan, now, canStartSource: unexpected,
+      download: unexpected, fetchImpl: unexpected, norwegianBrowser: unexpected });
+  }
+  return routes;
+}
+
+function gap(s, now, date) {
+  const swim = s.hours.filter(g => g.kind === "swim");
+  if (s.closure && noticeApplies(s.closure, date)) return "verify-closure";
+  if (!swim.length) return "missing-programme";
+  if (!swim.some(g => hoursInPeriod(g, date))) return "outside-period";
+  if (!fresh(s.sources.hours, now) || !swim.some(g => hoursInPeriod(g,date) && fresh(g.source, now))) return "stale-evidence";
+  if ((s.statusRequired || s.outdoorStatusRequired) && !fresh(s.sources.status, now)) return "missing-status";
+  if (s.outdoorStatusRequired && !s.statusRequired && !fresh(s.sources.directory, now)) return "missing-directory";
+  return s.reservationOnly ? "verify-public-booking" : "review-access-and-exceptions";
+}
+
+function fields(s) {
+  const values = {};
+  const add = (key, known, source) => {
+    values[key] = { known, url: source?.url, checkedAt: source?.checkedAt };
+  };
+  add("hours", s.hours.some(g => g.kind === "swim"), s.sources.hours);
+  add("status", Boolean(s.sources.status?.checkedAt), s.sources.status);
+  add("admission", Boolean(s.admission?.some(a => a.prices?.length)), s.admission?.find(a => a.prices?.length));
+  add("dimensions", s.pools.some(p => (p.swimLength ?? p.length) > 0), s.sources.poolMeasurements ?? s.sources.facts);
+  const pool = s.pools.find(p => p.temperatureSource || p.temperatureMinimumSource);
+  add("temperature", Boolean(pool), pool?.temperatureSource ?? pool?.temperatureMinimumSource);
+  add("visitor", Boolean(s.visit?.notes?.length), s.sources.visit);
+  add("spa", Boolean(s.spaSource), s.sources.spa);
+  for (const key of amenityKeys) {
+    const a = s.amenities[key];
+    add(key, typeof a?.available === "boolean", a?.source ?? s.sources.amenities);
+    values[key].available = a?.available ?? null;
+  }
+  return values;
+}
+
+export async function collectionHealth(catalogue, now = new Date(), previous, refresh) {
+  const market = catalogue.market ?? "se";
+  const clock = marketClock(market, now);
+  const routes = await collectionRoutes(catalogue, now, refresh);
+  const prior = new Map(previous?.facilities.map(f => [f.id, f]));
+  const summary = { market, at: now.toISOString(), generatedAt: catalogue.generatedAt, facilities: catalogue.facilities.length,
+    sections: 0, hoursWithoutRoute: [], newHoursWithoutRoute: [], maintenance: {}, statuses: {}, knownFields: {}, reasons: {}, gained: [], lost: [], added: [], removed: [] };
+  const registry = [], queue = [], groups = new Map();
+  for (const f of catalogue.facilities) {
+    const current = status(f, f.sections, now, clock);
+    increment(summary.statuses, current);
+    const old = prior.get(f.id);
+    prior.delete(f.id);
+    if (previous && !old) summary.added.push(f.id);
+    if (old) {
+      const was = status(old, old.sections, now, clock);
+      if (was === "unconfirmed" && current !== was) summary.gained.push(f.id);
+      if (was !== "unconfirmed" && current === "unconfirmed") summary.lost.push(f.id);
+    }
+    for (const s of f.sections) {
+      summary.sections++;
+      const sources = routes.get(s.id) ?? [];
+      const route = sources.find(r => ["hours","venue"].includes(r.field));
+      const result = status(f, [s], now, clock);
+      const reason = result === "unconfirmed" ? gap(s, now, clock.date) : undefined;
+      const evidence = fields(s);
+      for (const [field, value] of Object.entries(evidence)) {
+        const manual = reviews.find(r => r.market === market && r.section === s.id && r.field === field && r.url === value.url);
+        const handler = sources.find(r => r.field === field || r.keys?.includes(field));
+        if (handler) {
+          value.mode = "scheduled";
+          value.adapter = handler.adapter;
+        } else if (manual) {
+          value.mode = manual.mode;
+          value.reviewBy = manual.reviewBy;
+          value.reason = manual.reason;
+        } else value.mode = field === "hours" && route ? "venue-handler" : "unclassified";
+        if (value.known) increment(summary.knownFields, field);
+      }
+      increment(summary.maintenance, evidence.hours.mode);
+      if (evidence.hours.known && !route && evidence.hours.mode === "unclassified") {
+        summary.hoursWithoutRoute.push(s.id);
+        const previousSection = old?.sections.find(item => item.id === s.id);
+        if (previous && !previousSection?.hours.some(g => g.kind === "swim")) summary.newHoursWithoutRoute.push(s.id);
+      }
+      const row = { market, facility: f.id, name: f.name, section: s.id, status: result, reason,
+        reservationOnly: Boolean(s.reservationOnly), outdoor: s.environment === "outdoor",
+        sources, evidence, expires: s.hours.filter(g => g.kind === "swim" && g.validTo).map(g => g.validTo).sort() };
+      registry.push(row);
+      if (reason) increment(summary.reasons, reason);
+      const add = (priority, field, action, url) => {
+        const group = url || s.website || s.sources.hours.url || "";
+        if (field === "hours") groups.set(group, (groups.get(group) ?? 0) + 1);
+        queue.push({ priority, market, facility: f.id, name: f.name, section: s.id, field, action,
+          url: group, checkedAt: evidence[field]?.checkedAt, mode: evidence[field]?.mode, reviewBy: evidence[field]?.reviewBy,
+          adapter: evidence[field]?.adapter ?? (field === "hours" ? route?.adapter : undefined), reservationOnly: row.reservationOnly });
+      };
+      if (reason || (!route && evidence.hours.known)) {
+        const action = evidence.hours.mode === "manual" ? "manual-review" : reason ?? "review-refresh-route";
+        const priority = reason === "stale-evidence" ? (route ? 1 : 2) :
+          !route && evidence.hours.known ? 2 : row.reservationOnly || row.outdoor ? 4 : 3;
+        add(priority, "hours", action, route?.url ?? s.sources.hours.url);
+      }
+      for (const key of ["admission", "dimensions", "temperature", "visitor", ...amenityKeys]) {
+        if (!evidence[key].known) add(5, key, "research", sources.find(r => r.keys?.includes(key))?.url ?? s.website);
+      }
+    }
+  }
+  summary.removed = [...prior.keys()];
+  queue.sort((a,b) => a.priority - b.priority || (groups.get(b.url) ?? 0) - (groups.get(a.url) ?? 0) ||
+    a.url.localeCompare(b.url) || a.section.localeCompare(b.section));
+  return { summary, registry, queue };
+}

@@ -307,7 +307,7 @@ function mayHavePublicHours(group: Hours) {
 }
 
 export function availability(facility: Facility, now: Date, online: boolean, sections = facility.sections,
-  atTime?: { date: string; minute: number }, includeHours: (section: Section, group: Hours) => boolean = () => true): Availability {
+  atTime?: { date: string; minute: number; localToday?: string }, includeHours: (section: Section, group: Hours) => boolean = () => true): Availability {
   const { date, minute } = atTime ?? localClock(now);
   const closureVerified = (section: Section) => {
     const closure = section.closure;
@@ -431,7 +431,7 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
   // uncertainty) stays "unconfirmed" even though a later date is verified.
   // An unknown admission label is for actual today's swim programme, not
   // a positive result for a future Planner date.
-  const isActualToday = date === localClock(now).date;
+  const isActualToday = date === (atTime?.localToday ?? localClock(now).date);
   const aheadToday = verified.some(interval => interval.start > minute)
     || isActualToday && timetable(date, eligible, now).some(interval => interval.start > minute && interval.entryUnknown)
     || bookable(date, eligible, now).some(interval => interval.end > minute);

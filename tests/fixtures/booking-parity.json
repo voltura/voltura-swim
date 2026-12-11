@@ -1,0 +1,20 @@
+{
+  "now": "2026-12-11T09:00:00.000Z",
+  "web": "booking",
+  "native": "unconfirmed",
+  "section": {
+    "id": "reservation-fixture",
+    "name": "Reservation test",
+    "environment": "indoor",
+    "reservationOnly": true,
+    "hours": [{
+      "label": "Public booking",
+      "kind": "swim",
+      "week": [[], [], [], [], [{"start": 540, "end": 660, "restricted": true, "publicBookable": true}], [], []],
+      "notes": [],
+      "source": {"url": "https://example.org/hours", "checkedAt": "2026-12-11T08:30:00.000Z"}
+    }],
+    "holidays": [], "notices": [], "exceptions": [], "pools": [], "amenities": {}, "booking": [], "schedules": [],
+    "sources": {"hours": {"url": "https://example.org/hours", "checkedAt": "2026-12-11T08:30:00.000Z"}}
+  }
+}

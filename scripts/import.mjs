@@ -1,3 +1,4 @@
+import { monitorCandidate } from "./collection-history.mjs";
 import { appendFile, mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { setDefaultResultOrder } from "node:dns";
 import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
@@ -382,6 +383,8 @@ const catalogue = { version: 1, generatedAt: stamp, directories, facilities, cov
 if (!isCatalogSnapshot(catalogue)) throw new Error("The refreshed catalogue is invalid.");
 await writeFile(temp, JSON.stringify(catalogue));
 await rename(temp, target);
+await monitorCandidate(catalogue, previous, new Date(stamp),
+  [...sourceFailures].map(([source, reason]) => source + ": " + reason));
 console.log("Published " + facilities.length + " facilities, " + freshHours + " with opening-hours sources checked this run, "
   + registered.length + " registered venues, " + sourceFailures.size + " source failures and "
   + facilities.filter(facility => facility.classes).length + " class timetables");
