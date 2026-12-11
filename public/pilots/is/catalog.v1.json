@@ -2105,7 +2105,58 @@
           ],
           "spaName": "Bylta Bíldudal",
           "spaSource": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
-          "hours": [],
+          "hours": [
+            {
+              "label": "Opnun íþróttamiðstöðvar",
+              "kind": "entry",
+              "source": {
+                "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
+                "checkedAt": "2026-12-11T03:04:00.000Z"
+              },
+              "week": [
+                [
+                  {
+                    "start": 540,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 1140
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 900
+                  }
+                ],
+                []
+              ],
+              "notes": [
+                "Tímarnir eiga við íþróttamiðstöðina. Hér er heitur pottur og gufubað en engin sundlaug. Sérstakir frídagatímar hafa ekki verið staðfestir."
+              ]
+            }
+          ],
           "holidays": [],
           "exceptions": [],
           "notices": [],
@@ -2145,7 +2196,7 @@
           "sources": {
             "hours": {
               "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
-              "checkedAt": ""
+              "checkedAt": "2026-12-11T03:04:00.000Z"
             },
             "facts": {
               "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
@@ -2157,7 +2208,7 @@
             },
             "visit": {
               "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "checkedAt": "2026-12-11T03:04:00.000Z"
             }
           },
           "visit": {
@@ -2165,7 +2216,7 @@
               "Stakur aðgangur er seldur í heitan pott og gufubað.",
               "Engin sundlaug — íþróttamiðstöð með heitum potti og gufubaði (ekki þurr sána).",
               "Íþróttasalur og þreksalur á staðnum.",
-              "Kort gilda einnig í Bröttuhlíð á Patreksfirði."
+              "Kort í þreksal gilda einnig í Bröttuhlíð á Patreksfirði samkvæmt sveitarfélaginu. Það staðfestir ekki að aðgangur í pott og gufu gildi á báðum stöðum."
             ],
             "links": [
               {
@@ -2175,6 +2226,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/bylta"
+              },
+              {
+                "title": "Verðskrá íþróttamiðstöðvarinnar",
+                "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/verdskra/"
               }
             ]
           },
@@ -17714,13 +17769,14 @@
             },
             "visit": {
               "url": "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/sundlaugin-a-birkimel/",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "checkedAt": "2026-12-11T03:04:00.000Z"
             }
           },
           "visit": {
             "notes": [
               "Lítil sundlaug í Laugarnesi við Birkimel; minni náttúrulaug úr steini neðan við í fjörunni.",
-              "Opin daglega yfir sumartímann; rekin af Ungmennafélagi Barðastrandar (UMFB)."
+              "Opin daglega yfir sumartímann; rekin af Ungmennafélagi Barðastrandar (UMFB).",
+              "Sveitarfélagið nefnir laugina Laugarneslaug og gefur upp kl. 09:00–21:00 daglega yfir sumartímann. Nákvæmar dagsetningar sumartímans hafa ekki verið staðfestar."
             ],
             "links": [
               {
