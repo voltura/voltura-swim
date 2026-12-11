@@ -24,7 +24,8 @@ test("official 2026/27 posters replace only the precise known programme and pres
   const input=await response.json();
   t.diagnostic("Immutable DK "+p.release);
   const native=new Map(await Promise.all(Object.values(src).map(async url=>{
-    const r=await fetch(url);
+    const accept=url.endsWith(".png")?"image/png":url.endsWith(".jpg")?"image/jpeg":"text/html";
+    const r=await fetch(url,{headers:{accept}});
     assert.equal(r.status,200,url); assert.equal(r.url,url);
     const type=r.headers.get("content-type");
     return [url,{type,payload:type.startsWith("text/html")?await r.text():new Uint8Array(await r.arrayBuffer())}];
@@ -82,7 +83,7 @@ test("official 2026/27 posters replace only the precise known programme and pres
   assert.equal(time(he,1,"2027-01-04"),null);
   const steady=await run(output,next,native);
   for(const v of [a,h])assert.equal(section(steady,v).sources.hours.checkedAt,next.toISOString());
-  for(const [v,peer,page,poster] of [[a,h,src.ah,src.ap],[h,a,src.hc,src.hp]]){
+  for(const [v,peer,page,poster] of [[a,h,src.ah,src.ap],[h,a,src.hc,src.hp],[h,a,src.hh,src.hp]]){
     const announcement=new Map(native), cell=announcement.get(page);
     announcement.set(page,{...cell,payload:cell.payload.replace(/<\/body>/iu,'<aside role="alert"><h2>27. december</h2><p>Svømmehallen er lukket.</p></aside></body>')});
     assert.notEqual(announcement.get(page).payload,cell.payload);
