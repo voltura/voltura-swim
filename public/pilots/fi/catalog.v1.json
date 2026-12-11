@@ -19803,11 +19803,18 @@
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/98164",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "visit": {
+              "url": "https://www.turku.fi/kupittaan-maauimala/kupittaan-maauimalan-altaat-tilat-ja-palvelut",
+              "checkedAt": "2026-12-11T09:27:26.723Z"
             }
           },
           "visit": {
             "notes": [
-              "Kausikohde. Tarkista kesäkauden aukiolo ennen käyntiä."
+              "Kausikohde. Tarkista kesäkauden aukiolo ennen käyntiä.",
+              "Kesäkaudella alueella on erillinen leikki- ja vapaan uinnin allas, noin 25 × 25 metrin kuntouintiallas, lastenallas ja noin 20 cm:n syvyinen kahluuallas. Kaupunki tavoittelee vähintään 27 °C:n veden lämpötilaa; tämä ei ole mitattu lämpötila.",
+              "Lastenaltaan pieni liukumäki on tarkoitettu alle 7-vuotiaille. Isossa 14 metrin liukumäessä suositusalaikäraja on 5 vuotta; uimataidoton laskee huoltajan valvonnassa. Alle 10-vuotiaat ja uimataidottomat tarvitsevat uimataitoisen aikuisen seurakseen.",
+              "Kaupungin mukaan isossa altaassa on kulkua helpottava luiska. Alueella on yksi esteetön pukutila ja suihku sekä esteettömäksi merkitty WC, jossa on vauvanhoitotaso. Kesäkaudella alueella on myös kahvila."
             ],
             "links": [
               {
@@ -19821,6 +19828,18 @@
               {
                 "title": "CC BY 4.0",
                 "url": "https://creativecommons.org/licenses/by/4.0/"
+              },
+              {
+                "url": "https://www.turku.fi/kupittaan-maauimala/kupittaan-maauimalan-altaat-tilat-ja-palvelut",
+                "title": "Kaupungin altaat, tilat ja palvelut"
+              },
+              {
+                "url": "https://www.turku.fi/liikunta/liikuntapalveluiden-hinnasto",
+                "title": "Kaupungin pääsymaksut"
+              },
+              {
+                "url": "https://www.turku.fi/kupittaan-maauimala/saapuminen-ja-esteettomyys-kupittaan-maauimalassa",
+                "title": "Kaupungin esteettömyystiedot"
               }
             ]
           },
@@ -33812,7 +33831,11 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.turku.fi/petreliuksen-uimahalli/petreliuksen-uimahallin-altaat-tilat-ja-palvelut",
+                "checkedAt": "2026-12-11T09:27:26.723Z"
+              }
             },
             "hotTub": {
               "available": null
@@ -33838,11 +33861,19 @@
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505939",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "visit": {
+              "url": "https://www.turku.fi/petreliuksen-uimahalli/petreliuksen-uimahallin-altaat-tilat-ja-palvelut",
+              "checkedAt": "2026-12-11T09:27:26.723Z"
             }
           },
           "visit": {
             "notes": [
-              "Tarkista joulun ja uudenvuoden poikkeusajat kaupungilta."
+              "Tarkista joulun ja uudenvuoden poikkeusajat kaupungilta.",
+              "Sisäuimahallissa on yksi 25 metrin allas, jossa on neljä rataa. Kaupunki ilmoittaa syvyydeksi 1–2,2 metriä ja veden lämpötilaksi noin 27 °C. Miesten ja naisten puolella on omat saunat.",
+              "Altaaseen ei ole esteetöntä pääsyä: käytössä ovat jyrkät portaat tai allastikkaat. Erillistä esteetöntä pukutilaa ei ole.",
+              "Uimahallin ollessa suljettu ennakkoon ladatulla rannekkeella tai QR-koodilla pääsee ulko-ovesta vain kuntosalille. Uintiin, suihkuihin ja pukutiloihin ei silloin pääse.",
+              "Kaupungin 11.12.2026 tarkistetun tiedon mukaan vesijumppaa tai erillisiä naisten ja miesten uintivuoroja ei tällä hetkellä järjestetä Impivaaran remontin vuoksi."
             ],
             "links": [
               {
@@ -33856,6 +33887,14 @@
               {
                 "title": "CC BY 4.0",
                 "url": "https://creativecommons.org/licenses/by/4.0/"
+              },
+              {
+                "url": "https://www.turku.fi/petreliuksen-uimahalli/petreliuksen-uimahallin-altaat-tilat-ja-palvelut",
+                "title": "Kaupungin altaat, tilat ja palvelut"
+              },
+              {
+                "url": "https://www.turku.fi/liikunta/liikuntapalveluiden-hinnasto",
+                "title": "Kaupungin pääsymaksut"
               }
             ]
           },
@@ -40642,11 +40681,18 @@
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/98171",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "visit": {
+              "url": "https://www.turku.fi/samppalinnan-maauimala/samppalinnan-maauimalan-altaat-tilat-ja-palvelut",
+              "checkedAt": "2026-12-11T09:27:26.723Z"
             }
           },
           "visit": {
             "notes": [
-              "Kausikohde. Tarkista kesäkauden aukiolo ennen käyntiä."
+              "Kausikohde. Tarkista kesäkauden aukiolo ennen käyntiä.",
+              "Kesäkaudella 50 metrin pääaltaassa on alueet kuntouintiin, vesijuoksuun ja uimahyppyihin. Hyppylavat ovat käytössä vain kaupungin ilmoittamina aikoina; silloin osa uintiradoista ja vesijuoksualueesta suljetaan. Erillisessä lastenaltaassa on liukumäki ja syvyys 0,20–0,75 metriä.",
+              "Kaupunki tavoittelee altaissa vähintään 27 °C:n veden lämpötilaa; tämä ei ole mitattu lämpötila. Kesäkaudella hallilla on naisten ja miesten saunat sekä kahvila Pikku Otava.",
+              "Esteetön puku-, pesu- ja saunatila varataan maksutta ennakkoon Varaamossa. Varaus voi kestää enintään kaksi tuntia. Saapuessa ilmoittaudutaan kassalla. Erillinen tilavaraus ei ole yleisöuinnin varaus."
             ],
             "links": [
               {
@@ -40660,6 +40706,18 @@
               {
                 "title": "CC BY 4.0",
                 "url": "https://creativecommons.org/licenses/by/4.0/"
+              },
+              {
+                "url": "https://www.turku.fi/samppalinnan-maauimala/samppalinnan-maauimalan-altaat-tilat-ja-palvelut",
+                "title": "Kaupungin altaat, tilat ja palvelut"
+              },
+              {
+                "url": "https://www.turku.fi/liikunta/liikuntapalveluiden-hinnasto",
+                "title": "Kaupungin pääsymaksut"
+              },
+              {
+                "url": "https://www.turku.fi/samppalinnan-maauimala/saapuminen-ja-esteettomyys-samppalinnan-maauimalassa",
+                "title": "Kaupungin esteettömyystiedot"
               }
             ]
           },
