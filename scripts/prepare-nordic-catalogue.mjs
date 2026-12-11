@@ -26,6 +26,7 @@ import { icelandPools } from "./iceland-pool-hours-registry.mjs";
 import { danishPools } from "./danish-pool-hours-registry.mjs";
 import { finnishPools } from "./finnish-pool-hours-registry.mjs";
 import { applyPorvooLegacyPoolCorrection } from "./porvoo-pool-facts.mjs";
+import { applyOdensePoolAccessReview } from "./odense-pool-access-review.mjs";
 import { applyMuurameMeasuredReview, isMuurameDestination, isMuurameMeasuredReview } from "./muurame-pool-facts.mjs";
 import { retireLandalBookingPlaceholder } from "./landal-reception-pass.mjs";
 import { correctSondervigBookingLink } from "./lalandia-booking-link.mjs";
@@ -198,6 +199,7 @@ function applyReviewedSections(candidate, seed, checkedAt) {
       }
     }
     if (applyPorvooLegacyPoolCorrection(candidate.market, facility, section, reviewed, checkedAt)) changed = true;
+    if (applyOdensePoolAccessReview(candidate.market, facility, section, reviewed, checkedAt)) changed = true;
     if (retireLandalBookingPlaceholder(candidate.market, facility, section, reviewed, checkedAt)) changed = true;
     if (correctSondervigBookingLink(candidate.market, facility, section, reviewed, checkedAt)) changed = true;
     for (const [key, amenity] of Object.entries(reviewed?.amenities ?? {})) {
