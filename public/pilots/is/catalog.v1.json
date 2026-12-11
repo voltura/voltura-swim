@@ -11238,9 +11238,131 @@
             64.0431699,
             -20.2500954
           ],
-          "hours": [],
+          "hours": [
+            {
+              "label": "Vetraropnun",
+              "kind": "swim",
+              "week": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [
+                  {
+                    "start": 600,
+                    "end": 1020
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1020
+                  }
+                ]
+              ],
+              "validFrom": "2026-09-01",
+              "validTo": "2027-05-31",
+              "source": {
+                "url": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/neslaug-i-arnesi",
+                "checkedAt": "2026-12-11T13:57:43.142Z"
+              },
+              "notes": []
+            },
+            {
+              "label": "Miðasala",
+              "kind": "entry",
+              "week": [
+                [],
+                [],
+                [],
+                [],
+                [],
+                [
+                  {
+                    "start": 600,
+                    "end": 990
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 990
+                  }
+                ]
+              ],
+              "validFrom": "2026-09-01",
+              "validTo": "2027-05-31",
+              "source": {
+                "url": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/neslaug-i-arnesi",
+                "checkedAt": "2026-12-11T13:57:43.142Z"
+              },
+              "notes": []
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "unconfirmed": true,
+              "source": {
+                "url": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/neslaug-i-arnesi",
+                "checkedAt": "2026-12-11T13:57:43.142Z"
+              }
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "unconfirmed": true,
+              "source": {
+                "url": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/neslaug-i-arnesi",
+                "checkedAt": "2026-12-11T13:57:43.142Z"
+              }
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "unconfirmed": true,
+              "source": {
+                "url": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/neslaug-i-arnesi",
+                "checkedAt": "2026-12-11T13:57:43.142Z"
+              }
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "unconfirmed": true,
+              "source": {
+                "url": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/neslaug-i-arnesi",
+                "checkedAt": "2026-12-11T13:57:43.142Z"
+              }
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "unconfirmed": true,
+              "source": {
+                "url": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/neslaug-i-arnesi",
+                "checkedAt": "2026-12-11T13:57:43.142Z"
+              }
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "unconfirmed": true,
+              "source": {
+                "url": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/neslaug-i-arnesi",
+                "checkedAt": "2026-12-11T13:57:43.142Z"
+              }
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -11298,7 +11420,7 @@
           "sources": {
             "hours": {
               "url": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/neslaug-i-arnesi",
-              "checkedAt": ""
+              "checkedAt": "2026-12-11T13:57:43.142Z"
             },
             "facts": {
               "url": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/neslaug-i-arnesi",
@@ -11345,6 +11467,21 @@
               "publisher": "skeidgnup.is",
               "caption": "Exteriör",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/neslaug-i-arnesi",
+              "checkedAt": "2026-12-11T13:57:43.142Z",
+              "title": "Verðskrá Neslaugar",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 1.500 ISK",
+                "11–18 ára 500 ISK",
+                "0–10 ára frítt",
+                "67 ára og eldri og öryrkjar 500 ISK"
+              ],
+              "terms": []
             }
           ]
         }
@@ -14922,30 +15059,210 @@
         {
           "id": "is-skeidalaug",
           "name": "Skeiðalaug Brautarholti",
-          "website": "https://laug.is/laug/skeidalaug",
+          "website": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/skeidalaug-i-brautarholti",
           "environment": "mixed",
           "address": "Brautarholti, 804 Selfossi (dreifbýli)",
           "location": [
             64.0218124,
             -20.521384
           ],
-          "hours": [],
+          "hours": [
+            {
+              "label": "Sundlaug",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 960,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 960,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 960,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 960,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 960,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1320
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-08",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/skeidalaug-i-brautarholti",
+                "checkedAt": "2026-12-11T13:57:43.280Z"
+              },
+              "notes": []
+            },
+            {
+              "label": "Miðasala",
+              "kind": "entry",
+              "week": [
+                [
+                  {
+                    "start": 960,
+                    "end": 1290
+                  }
+                ],
+                [
+                  {
+                    "start": 960,
+                    "end": 1290
+                  }
+                ],
+                [
+                  {
+                    "start": 960,
+                    "end": 1290
+                  }
+                ],
+                [
+                  {
+                    "start": 960,
+                    "end": 1290
+                  }
+                ],
+                [
+                  {
+                    "start": 960,
+                    "end": 1290
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1290
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 1290
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-08",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/skeidalaug-i-brautarholti",
+                "checkedAt": "2026-12-11T13:57:43.280Z"
+              },
+              "notes": []
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "unconfirmed": true,
+              "source": {
+                "url": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/skeidalaug-i-brautarholti",
+                "checkedAt": "2026-12-11T13:57:43.280Z"
+              }
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "unconfirmed": true,
+              "source": {
+                "url": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/skeidalaug-i-brautarholti",
+                "checkedAt": "2026-12-11T13:57:43.280Z"
+              }
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "unconfirmed": true,
+              "source": {
+                "url": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/skeidalaug-i-brautarholti",
+                "checkedAt": "2026-12-11T13:57:43.280Z"
+              }
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "unconfirmed": true,
+              "source": {
+                "url": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/skeidalaug-i-brautarholti",
+                "checkedAt": "2026-12-11T13:57:43.280Z"
+              }
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "unconfirmed": true,
+              "source": {
+                "url": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/skeidalaug-i-brautarholti",
+                "checkedAt": "2026-12-11T13:57:43.280Z"
+              }
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "unconfirmed": true,
+              "source": {
+                "url": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/skeidalaug-i-brautarholti",
+                "checkedAt": "2026-12-11T13:57:43.280Z"
+              }
+            }
+          ],
           "notices": [],
           "pools": [
             {
               "name": "16.68×8.00 m laug",
               "kind": "lap",
-              "length": 16.68
+              "length": 16.68,
+              "temperature": [
+                30,
+                32
+              ],
+              "temperatureSource": {
+                "url": "https://www.skeidgnup.is/static/one/attachments/02_skeidalaug-verdskra-2026.pdf",
+                "checkedAt": "2026-12-11T13:57:43.280Z"
+              }
             }
           ],
           "amenities": {
             "sauna": {
-              "available": null,
+              "available": true,
               "source": {
-                "url": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/skeidalaug-i-brautarholti",
-                "checkedAt": "2026-12-10T22:30:00.000Z"
+                "url": "https://www.skeidgnup.is/static/one/attachments/02_skeidalaug-verdskra-2026.pdf",
+                "checkedAt": "2026-12-11T13:57:43.280Z"
               }
             },
             "hotTub": {
@@ -14988,8 +15305,8 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://laug.is/laug/skeidalaug",
-              "checkedAt": ""
+              "url": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/skeidalaug-i-brautarholti",
+              "checkedAt": "2026-12-11T13:57:43.280Z"
             },
             "facts": {
               "url": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/skeidalaug-i-brautarholti",
@@ -15008,7 +15325,7 @@
             "notes": [
               "Spa facilities available.",
               "16.68 x 8.00 m pool, hot tub, spacious steam-bath room with rest benches (hvíldarbekkir). Described by the operator as a 'vellíðunarlaug' (wellness pool).",
-              "The operator lists a steam bath. A dry sauna has not been confirmed.",
+              "Í gjaldskrá 2026 eru venjulegt og innrautt gufubað skráð sitt í hvoru lagi. Sundlaugin er 30–32 °C, heitu pottarnir 38–41 °C og kaldi potturinn 4–6 °C.",
               "Gym in the basement, opened 17 Jun 2025, daily 06:00-22:00. Annual-pass holders only (access code); annual pass includes gym.",
               "Entry stops 30 min before close.",
               "Sjálfsbjörg skráir lága þröskulda að laug. Í grynnri enda eru 80 cm breiðar tröppur með handriði. Við heita pottinn eru um 60 cm breiðar tröppur með handriði."
@@ -15016,11 +15333,15 @@
             "links": [
               {
                 "title": "Opnun og aðgangur",
-                "url": "https://laug.is/laug/skeidalaug"
+                "url": "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/skeidalaug-i-brautarholti"
               },
               {
                 "title": "Aðgengi að sundlaugum – Sjálfsbjörg",
                 "url": "https://sjalfsbjorg.is/thekkingarmidstod/tomstundir/ithrottir/sundlaugar/"
+              },
+              {
+                "title": "Gjaldskrá og hitastig lauga",
+                "url": "https://www.skeidgnup.is/static/one/attachments/02_skeidalaug-verdskra-2026.pdf"
               }
             ]
           },
@@ -15035,6 +15356,23 @@
               "publisher": "laug.is",
               "caption": "Utomhuspool",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.skeidgnup.is/static/one/attachments/02_skeidalaug-verdskra-2026.pdf",
+              "checkedAt": "2026-12-11T13:57:43.280Z",
+              "title": "Gjaldskrá Skeiðalaugar 2026",
+              "scope": "Stakur aðgangur í sundlaug",
+              "prices": [
+                "Fullorðnir 3.000 ISK",
+                "11–18 ára 500 ISK",
+                "0–10 ára frítt",
+                "67 ára og eldri og öryrkjar 1.500 ISK"
+              ],
+              "terms": [
+                "Sturta án sundferðar kostar 500 ISK. Aðgangur að líkamsrækt fylgir árskorti."
+              ]
             }
           ]
         }
@@ -21574,9 +21912,191 @@
             64.0334958,
             -22.699774
           ],
-          "hours": [],
+          "hours": [
+            {
+              "label": "Vetraropnun",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 390,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 960
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 960
+                  }
+                ]
+              ],
+              "validFrom": "2026-09-01",
+              "validTo": "2027-05-31",
+              "source": {
+                "url": "https://www.ig.is/sandgerdi/opnunartimi",
+                "checkedAt": "2026-12-11T13:57:43.600Z"
+              },
+              "notes": []
+            },
+            {
+              "label": "Sumaropnun",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 390,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 390,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 960
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 960
+                  }
+                ]
+              ],
+              "validFrom": "2027-06-01",
+              "validTo": "2027-08-31",
+              "source": {
+                "url": "https://www.ig.is/sandgerdi/opnunartimi",
+                "checkedAt": "2026-12-11T13:57:43.600Z"
+              },
+              "notes": []
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 390,
+                  "end": 1080
+                }
+              ],
+              "source": {
+                "url": "https://www.ig.is/sandgerdi/opnunartimi",
+                "checkedAt": "2026-12-11T13:57:43.600Z"
+              }
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 660
+                }
+              ],
+              "source": {
+                "url": "https://www.ig.is/sandgerdi/opnunartimi",
+                "checkedAt": "2026-12-11T13:57:43.600Z"
+              }
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": [],
+              "source": {
+                "url": "https://www.ig.is/sandgerdi/opnunartimi",
+                "checkedAt": "2026-12-11T13:57:43.600Z"
+              }
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": [],
+              "source": {
+                "url": "https://www.ig.is/sandgerdi/opnunartimi",
+                "checkedAt": "2026-12-11T13:57:43.600Z"
+              }
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [],
+              "source": {
+                "url": "https://www.ig.is/sandgerdi/opnunartimi",
+                "checkedAt": "2026-12-11T13:57:43.600Z"
+              }
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": [],
+              "source": {
+                "url": "https://www.ig.is/sandgerdi/opnunartimi",
+                "checkedAt": "2026-12-11T13:57:43.600Z"
+              }
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -21623,8 +22143,8 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://www.sudurnesjabaer.is/is/thjonusta/fristundir/ithrottamidstodin-sandgerdi",
-              "checkedAt": ""
+              "url": "https://www.ig.is/sandgerdi/opnunartimi",
+              "checkedAt": "2026-12-11T13:57:43.600Z"
             },
             "facts": {
               "url": "https://www.ig.is/sandgerdi/sundlaug",
@@ -26197,9 +26717,291 @@
             64.0727696,
             -22.6554776
           ],
-          "hours": [],
+          "hours": [
+            {
+              "label": "Vetraropnun",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 360,
+                    "end": 480
+                  },
+                  {
+                    "start": 870,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 480
+                  },
+                  {
+                    "start": 870,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 480
+                  },
+                  {
+                    "start": 870,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 480
+                  },
+                  {
+                    "start": 870,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 480
+                  },
+                  {
+                    "start": 870,
+                    "end": 1230
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 960
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 960
+                  }
+                ]
+              ],
+              "validFrom": "2026-09-01",
+              "validTo": "2027-05-31",
+              "source": {
+                "url": "https://www.ig.is/opnunartimi",
+                "checkedAt": "2026-12-11T13:57:43.532Z"
+              },
+              "notes": []
+            },
+            {
+              "label": "Sumaropnun",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 360,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 960
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 960
+                  }
+                ]
+              ],
+              "validFrom": "2027-06-01",
+              "validTo": "2027-08-22",
+              "source": {
+                "url": "https://www.ig.is/opnunartimi",
+                "checkedAt": "2026-12-11T13:57:43.532Z"
+              },
+              "notes": []
+            },
+            {
+              "label": "Sumaropnun",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 360,
+                    "end": 480
+                  },
+                  {
+                    "start": 870,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 480
+                  },
+                  {
+                    "start": 870,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 480
+                  },
+                  {
+                    "start": 870,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 480
+                  },
+                  {
+                    "start": 870,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 480
+                  },
+                  {
+                    "start": 870,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 960
+                  }
+                ],
+                [
+                  {
+                    "start": 600,
+                    "end": 960
+                  }
+                ]
+              ],
+              "validFrom": "2027-08-23",
+              "validTo": "2027-08-31",
+              "source": {
+                "url": "https://www.ig.is/opnunartimi",
+                "checkedAt": "2026-12-11T13:57:43.532Z"
+              },
+              "notes": []
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 1080
+                }
+              ],
+              "source": {
+                "url": "https://www.ig.is/opnunartimi",
+                "checkedAt": "2026-12-11T13:57:43.532Z"
+              }
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 660
+                }
+              ],
+              "source": {
+                "url": "https://www.ig.is/opnunartimi",
+                "checkedAt": "2026-12-11T13:57:43.532Z"
+              }
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": [],
+              "source": {
+                "url": "https://www.ig.is/opnunartimi",
+                "checkedAt": "2026-12-11T13:57:43.532Z"
+              }
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": [],
+              "source": {
+                "url": "https://www.ig.is/opnunartimi",
+                "checkedAt": "2026-12-11T13:57:43.532Z"
+              }
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 660
+                }
+              ],
+              "source": {
+                "url": "https://www.ig.is/opnunartimi",
+                "checkedAt": "2026-12-11T13:57:43.532Z"
+              }
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": [],
+              "source": {
+                "url": "https://www.ig.is/opnunartimi",
+                "checkedAt": "2026-12-11T13:57:43.532Z"
+              }
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -26242,8 +27044,8 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://laug.is/laug/sundlaugin-gardi",
-              "checkedAt": ""
+              "url": "https://www.ig.is/opnunartimi",
+              "checkedAt": "2026-12-11T13:57:43.532Z"
             },
             "facts": {
               "url": "https://www.ig.is/sundlaug",

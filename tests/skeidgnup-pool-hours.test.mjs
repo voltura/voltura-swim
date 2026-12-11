@@ -18,6 +18,7 @@ const skeidalaug = `<main>
 <tr><td>Laugardaga</td><td>10:00-22:00</td></tr>
 <tr><td>Sunnudagar</td><td>10:00-22:00</td></tr>
 </table>
+<p>Hætt er að selja ofan í laugina hálftíma fyrir lokun.</p>
 </main>`;
 
 const neslaug = `<main>
@@ -27,6 +28,7 @@ const neslaug = `<main>
 <tr><td>Laugardaga</td><td>10:00-17:00</td></tr>
 <tr><td>Sunnudaga</td><td>10:00-17:00</td></tr>
 </table>
+<p>Hætt er að selja ofan í laugina hálftíma fyrir lokun.</p>
 </main>`;
 
 const I = (start, end) => [{ start, end }];
@@ -38,8 +40,12 @@ test("Skeiða- og Gnúpverjahreppur: Skeiðalaug week from the table", () => {
 });
 
 test("Skeiða- og Gnúpverjahreppur: Neslaug weekends only in winter", () => {
-  assert.deepEqual(parseSkeidgnupPool(neslaug, source, "neslaug").hours[0].week,
-    [[], [], [], [], [], I(600, 1020), I(600, 1020)]);
+  const spring = { ...source, checkedAt: "2027-05-30T12:00:00Z" };
+  const { hours: [swim, entry] } = parseSkeidgnupPool(neslaug, spring, "neslaug");
+  assert.deepEqual(swim.week, [[], [], [], [], [], I(600, 1020), I(600, 1020)]);
+  assert.deepEqual(entry.week, [[], [], [], [], [], I(600, 990), I(600, 990)]);
+  assert.equal(entry.validTo, "2027-05-31");
+  assert.throws(() => parseSkeidgnupPool(neslaug, { ...spring, checkedAt: "2027-06-01T12:00:00Z" }, "neslaug"), /outside its published dates/);
 });
 
 test("Skeiða- og Gnúpverjahreppur: throws on a changed table row or season", () => {
@@ -47,6 +53,7 @@ test("Skeiða- og Gnúpverjahreppur: throws on a changed table row or season", (
   assert.throws(() => parseSkeidgnupPool(changed, source, "skeidalaug"), /Missing captured/);
   const wrongSeason = neslaug.replace("1. september 2026 til 31. maí 2027", "1. september 2025 til 31. maí 2026");
   assert.throws(() => parseSkeidgnupPool(wrongSeason, source, "neslaug"), /Missing captured/);
+  assert.throws(() => parseSkeidgnupPool(skeidalaug.replace("hálftíma", "klukkustund"), source, "skeidalaug"), /Missing captured/);
   assert.throws(() => parseSkeidgnupPool(skeidalaug, source, "neslaug-arnesi"), /Unknown/);
 });
 
