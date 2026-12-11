@@ -42,8 +42,8 @@ const pool=/uimahall\p{L}*|yleisuint\p{L}*|aarresaar\p{L}*|\bA\s*-\s*ovi|uintiai
 const action=/sulje|kiinni|\bauki\b|avoinna|avautu|klo\s*\d|peruttu|keskeytetty/iu;
 const urgent=/^(?:Aarresaaren )?(?:uimahalli|yleisuinti)\s+(?:on\s+)?(?:suljettu|kiinni)|suljettu toistaiseksi|ei\s+yleisuintia|yleisuint\p{L}*\s+(?:peruttu|keskeytetty)/iu;
 const other=/^(?:Kuntosali|Kahvio|Vastaanotto|Asiakaspalvelu|Hyppyallas|Puhelinpalvelu)\b/iu;
-function competing($,main,excluded) {
-  let datedAt, poolAt;
+function competing($,main,excluded,beforePoster) {
+  let datedAt, poolAt, otherAt;
   for(const node of main.find(textBlocks).toArray()){
     const n=$(node);
     if(excluded.includes(node) || n.parents().toArray().some(x=>excluded.includes(x)) || n.closest(nav).length) continue;
@@ -53,10 +53,13 @@ function competing($,main,excluded) {
     if(/^h[2-5]$/u.test(node.name)){
       datedAt=dated.test(text)?n.parent().get(0):undefined;
       poolAt=pool.test(text)?n.parent().get(0):undefined;
+      otherAt=other.test(text)&&!pool.test(text)?n.parent().get(0):undefined;
     }
     const ancestry=n.parents().toArray();
-    const scope=pool.test(text)||Boolean(poolAt&&ancestry.includes(poolAt));
-    if(text && !(other.test(text)&&!pool.test(text)) &&
+    const explicitPool=pool.test(text)||Boolean(poolAt&&ancestry.includes(poolAt));
+    const otherScope=!explicitPool&&(other.test(text)||Boolean(otherAt&&ancestry.includes(otherAt)));
+    const scope=explicitPool||beforePoster.has(node)||ancestry.some(parent=>beforePoster.has(parent));
+    if(text && !otherScope &&
       (urgent.test(text)||(scope&&(dated.test(text)||Boolean(datedAt&&ancestry.includes(datedAt)))&&action.test(text))))return true;
   }
   return false;
@@ -100,7 +103,16 @@ export const aarresaariHoursPool={
     check(same(rows,htmlWeek) && same(advice,rules),"regular swimming timetable or cutoff");
     const lead=components.slice(0,pos).filter(".col-text");
     check(lead.find("li").toArray().filter(e=>norm($(e).text())===selfService).length===1,"morning self-service access");
-    check(!competing($,main,[schedule.get(0)]),"competing operation notice");
+    // A date-only warning directly between the admission introduction and
+    // the published pool poster can override the poster without repeating
+    // the word "pool". Do not apply that inference to unrelated sidebars.
+    const tree=heading.closest(".row").find("*").toArray();
+    const intro=lead.first().get(0), target=pictureNodes[0];
+    const start=tree.indexOf(intro), stop=tree.indexOf(target);
+    check(start>=0 && stop>start,"pool notice component");
+    const beforePoster=new Set(tree.slice(start+1,stop).filter(node=>
+      $(node).is("aside,[role=alert],.notice-banner") && !$(node).closest(nav).length));
+    check(!competing($,main,[schedule.get(0)],beforePoster),"competing operation notice");
     const kindNames=[["swim","Yleisuinti"],["entry","Sisäänpääsy"]];
     return {
       hours:kindNames.map(([kind,label])=>({kind,label,source,validFrom:from,validTo:through,
