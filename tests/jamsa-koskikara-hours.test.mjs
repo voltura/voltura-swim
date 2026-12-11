@@ -60,3 +60,12 @@ test("Koskikara refuses a changed cutoff or another visible operational notice w
   assert.doesNotThrow(()=>get(add("<p>Hyppyallas suljettu 24.12. klo 12–16.</p>")));
   assert.doesNotThrow(()=>get(add("<p hidden>Uimahalli on suljettu toistaiseksi.</p>")));
 });
+test("Koskikara catches a conflicting visible dated notice in main layout siblings, not ancillary news",()=>{
+  for(const wrapper of [
+    '<section class="layout-textblock"><div><h3>Torstai 24. joulukuuta</h3><p>Uimahalli on avoinna klo 12–16.</p></div></section>',
+    '<div class="notice-banner"><h3>24. joulukuuta</h3><p>Uimahalli on avoinna klo 12–16.</p></div>',
+  ]) {
+    assert.throws(()=>get(fixture.replace("</main>",wrapper+"</main>")),/operational notice/);
+    assert.doesNotThrow(()=>get(fixture.replace("</main>",'<section class="related">'+wrapper+'</section></main>')));
+  }
+});

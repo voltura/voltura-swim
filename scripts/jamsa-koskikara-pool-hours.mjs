@@ -32,12 +32,13 @@ const scope = /^(?:kuntosali|hyppyallas|vesiliukumäki|terapia-allas|lastenallas
 const hallSubject = /(?:\buimahall\p{L}*|\byleisuint\p{L}*|\blipunmyynt\p{L}*)/iu;
 const operational = /sulje|kiinni|\bauki\b|avoinna|avautu|avaamme|sulkeutu|lippukass|lipunmyynt|kertalip|uintiaika|yleisuintia?|sisäänpääsy|klo\s*\d/iu;
 const urgent = /^(?:Koskikara|Uimahalli|Yleisuinti) (?:on |ovat )?(?:suljettu|kiinni)|suljettu toistaiseksi|poikkeuksellisesti suljettu|ei\s+yleisuintia|yleisuinti\p{L}*\s+(?:peruttu|keskeytetty)/iu;
-const block = "h1,h2,h3,h4,h5,p,li,[role=alert],aside,div";
+const block = "h1,h2,h3,h4,h5,p,li,[role=alert],aside,div,section";
+const ancillary = "nav,[role=navigation],.sidebar__layouts,section.related,section.related-posts";
 function competing($, roots, excluded) {
   for (const root of roots.toArray()) {
     let datedHeading = false;
     for (const e of $(root).find(block).add($(root).filter(block)).toArray()) {
-      if (e===excluded || $(e).parents().toArray().includes(excluded)) {
+      if (e===excluded || $(e).parents().toArray().includes(excluded) || $(e).closest(ancillary).length) {
         if (/^h[1-5]$/u.test(e.name)) datedHeading = false;
         continue;
       }
@@ -61,15 +62,16 @@ export const jamsaKoskikaraPool = { id, url, parse(html,source,candidate) {
   if(candidate!==id || source?.url!==url || day<validFrom || day>validTo)fail("edition/venue changed");
   const $=load(html);
   $(visibility).remove();
-  const heading=$("main h1");
+  const main=$("main");
+  const heading=main.find("h1");
   const venue=$("main article.rs-read-content");
-  if(heading.length!==1 || normalize(heading.text())!==title || venue.length!==1 ||
+  if(main.length!==1 || heading.length!==1 || normalize(heading.text())!==title || venue.length!==1 ||
      $("link[rel=canonical]").length!==1 || $("link[rel=canonical]").attr("href")!==url) fail("page identity changed");
   const timetable=venue.find(".layout-textblock__text").filter((_i,e)=>$(e).children("p").toArray()
     .some(n=>lines($,n)[0]===expected[3][0]));
   const content=timetable.children().toArray().map(e=>[e.name,lines($,e)]);
   if(timetable.length!==1 || JSON.stringify(content)!==JSON.stringify(expected.map(r=>["p",r])))fail("source text changed");
-  if(competing($,venue.add($("main").children("[role=alert],aside")),timetable.get(0)))fail("operational notice changed");
+  if(competing($,main,timetable.get(0)))fail("operational notice changed");
 
   const specs=[{kind:"swim",label:"Yleisuinti"},{kind:"entry",label:"Sisäänpääsy"}];
   const cashier = [
