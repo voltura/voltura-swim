@@ -89,6 +89,7 @@ import { fetchNaestvedRules, naestvedId, naestvedUrl, parseNaestvedPool } from "
 import { loekkenId, loekkenUrl, parseLoekkenPool } from "./loekken-pool-hours.mjs";
 import { egtvedId, egtvedUrl, fetchEgtvedPosters, parseEgtvedPool } from "./egtved-pool-hours.mjs";
 import { thyregodId, thyregodUrl, parseThyregodHours } from "./thyregod-pool-hours.mjs";
+import { fetchThyregodHolidayPosters } from "./thyregod-holiday-poster.mjs";
 
 import { slotsoebadetPool } from "./slotsoebadet-pool-hours.mjs";
 
@@ -109,7 +110,10 @@ import { frederikssundPools } from "./frederikssund-pool-hours.mjs";
 import { kildeskovHolidayPool } from "./kildeskovshallen-holiday-hours.mjs";
 import { oelstykkePool } from "./oelstykke-pool-hours.mjs";
 
+import { vadumPool } from "./vadum-pool-hours.mjs";
+
 export const danishPools = [
+  vadumPool,
   kildeskovHolidayPool,
   oelstykkePool,
   ...frederikssundPools,
@@ -123,7 +127,7 @@ export const danishPools = [
   slotsoebadetPool,
   { id: naestvedId, url: naestvedUrl, parse: parseNaestvedPool, extra: fetchNaestvedRules },
   { id: loekkenId, url: loekkenUrl, parse: parseLoekkenPool },
-  { id: thyregodId, url: thyregodUrl, parse: parseThyregodHours },
+  { id: thyregodId, url: thyregodUrl, parse: parseThyregodHours, extra: fetchThyregodHolidayPosters },
   { id: egtvedId, url: egtvedUrl, parse: parseEgtvedPool, extra: fetchEgtvedPosters },
   ...aalborgPools,
   ...lalandiaPools,
