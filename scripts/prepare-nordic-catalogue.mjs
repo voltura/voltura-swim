@@ -1,3 +1,5 @@
+import { applyTrondelagFacts, applyTrondelagHours, trondelagParts, trondelagSources, trondelagVenue } from "./norwegian-trondelag-visit.mjs";
+import { applyRyfylkeFacts, applyRyfylkeHours, fetchSaudaPoster, ryfylkeParts, ryfylkeSources, ryfylkeVenue } from "./norwegian-ryfylke-holiday.mjs";
 import { applyDragFacts, checkDragFacts, dragUrl, isDragVenue } from "./norwegian-drag-facts.mjs";
 import { applyPolarHoliday, isPolarHolidayVenue, polarHolidayTo, polarUrl } from "./norwegian-polarbadet-holiday.mjs";
 import { randomUUID } from "node:crypto";
@@ -19,6 +21,9 @@ import { finnishCityPoolUrl, hafnarfjordurPoolUrl, isReykjavikPool, kopavogurHou
   reykjavikHoursUrl } from "./finnish-icelandic-pool-hours.mjs";
 import { fetchSourceResponse, readSourceResponse, sourceDiagnostic } from "./source-response.mjs";
 import { applyReviewedPhotos } from "./reviewed-photos.mjs";
+import { applyGladsaxeVisitorFacts } from "./gladsaxe-visitor-facts.mjs";
+import { applyFunenVisitorFacts } from "./funen-visitor-facts.mjs";
+import { applyMariagerfjordVisitorFacts } from "./mariagerfjord-visitor-facts.mjs";
 import { drammenPools, fetchDrammenProgramme } from "./norwegian-drammen-hours.mjs";
 import { norwegianPools } from "./norwegian-municipal-pool-hours.mjs";
 import { applyBakkenteigenVisitorFacts, isBakkenteigenIdentity } from "./norwegian-bakkenteigen-access.mjs";
@@ -27,9 +32,13 @@ import { isBrowserFallbackError, norwegianBrowserSource } from "./norwegian-brow
 import { fetchIcelandOfficialClosure, icelandOfficialClosures } from "./iceland-official-closure-status.mjs";
 import { fetchLaugardalslaugAmenityNotice, laugardalslaugId, replaceLaugardalslaugAmenityNotice } from "./reykjavik-amenity-notice.mjs";
 import { icelandPools } from "./iceland-pool-hours-registry.mjs";
-import { danishPools } from "./danish-pool-hours-registry.mjs";
+import { danish42WiredIds, danishPools } from "./danish-pool-hours-registry.mjs";
+import { adapterVenueIdentityMatches, assertPageVenueIdentity, danish42CohortIds,
+  reviewedVenueIdentityMatches } from "./danish-42-identity.mjs";
 import { finnishPools } from "./finnish-pool-hours-registry.mjs";
+import { allowNordreFolloVisitorReview } from "./nordrefollo-visitor-facts.mjs";
 import { isHelsinkiOutdoorDestination, isHelsinkiOutdoorReview } from "./helsinki-outdoor-visitor-facts.mjs";
+import { isTurkuVisitorDestination, isTurkuVisitorReview } from "./turku-visitor-facts.mjs";
 import { isLahtiVisitorDestination, isLahtiVisitorReview } from "./lahti-visitor-facts.mjs";
 import { isVantaaVisitorDestination, isVantaaVisitorReview } from "./vantaa-visitor-facts.mjs";
 import { applyPorvooLegacyPoolCorrection } from "./porvoo-pool-facts.mjs";
@@ -78,6 +87,24 @@ const preserveProtectedExceptions = (existing, incoming = []) => {
     (entry.unconfirmed || entry.intervals?.length === 0) && !keys.has(exceptionKey(entry)))];
 };
 
+// Danish 42 cohort: an independently verified closure (a dated
+// exception asserting no intervals) is never overwritten by refreshed
+// hours, facts or prices — not even by an incoming exception for the
+// same dates asserting open intervals. The closure is kept and the
+// conflicting incoming entry is dropped; lifting a closure is a
+// reviewed reseed decision, not a refresh side effect. Unconfirmed
+// dates keep the preserveProtectedExceptions behaviour above.
+const isDanish42 = (market, facility) => market === "dk" && danish42CohortIds.has(facility.id);
+const preserveVerifiedClosures = (existing, incoming = []) => {
+  const closures = (existing ?? []).filter(entry => entry.intervals?.length === 0);
+  if (!closures.length) return preserveProtectedExceptions(existing, incoming);
+  const opensClosedDate = entry => entry.intervals?.length > 0 && closures.some(closure =>
+    (!entry.kind || !closure.kind || entry.kind === closure.kind) &&
+    (!entry.label || !closure.label || entry.label === closure.label) &&
+    entry.from <= closure.to && closure.from <= entry.to);
+  return preserveProtectedExceptions(existing, incoming.filter(entry => !opensClosedDate(entry)));
+};
+
 function addReviewedVenues(candidate, seed) {
   const active = new Map(candidate.facilities.map(facility => [facility.id, facility]));
   const additions = seed.facilities.filter(facility => !active.has(facility.id));
@@ -95,13 +122,25 @@ function addReviewedVenues(candidate, seed) {
   return true;
 }
 
-function applyReviewedSections(candidate, seed, checkedAt) {
+function applyReviewedSections(candidate, seed, checkedAt, report = console.warn) {
   const validReview = (source, previous) => newerSource(source, previous) &&
     (candidate.market !== "is" || Date.parse(source.checkedAt) <= Date.parse(checkedAt));
-  const sections = new Map(seed.facilities.flatMap(facility => facility.sections.map(section => [section.id, section])));
+  const sections = new Map(seed.facilities.flatMap(facility =>
+    facility.sections.map(section => [section.id, { facility, section }])));
   let changed = false;
   for (const facility of candidate.facilities) for (const section of facility.sections) {
-    const reviewed = sections.get(section.id);
+    const reviewedEntry = sections.get(section.id);
+    const reviewed = reviewedEntry?.section;
+    // Danish 42 identity gate: reviewed hours, facts and prices apply
+    // only when the seed entry is provably this venue (name or address
+    // match, no municipality conflict), not merely filed under its id.
+    // A mismatch applies nothing for the section; last-good stays.
+    if (reviewed && isDanish42(candidate.market, facility) &&
+      !reviewedVenueIdentityMatches(reviewedEntry.facility, reviewed, facility, section)) {
+      report(`${facility.id}: reviewed seed identity does not match catalogue venue; ` +
+        "refusing to apply hours/facts/prices, keeping last-good");
+      continue;
+    }
     if (isKouvolaVisitorReview(reviewed) && (!isKouvolaVisitorDestination(candidate.market, facility, section) ||
       !(Date.parse(reviewed.sources.visit.checkedAt) <= Date.parse(checkedAt)))) continue;
     const lahtiDestination = isLahtiVisitorDestination(candidate.market, facility, section);
@@ -113,6 +152,9 @@ function applyReviewedSections(candidate, seed, checkedAt) {
     const helsinkiOutdoorDestination = isHelsinkiOutdoorDestination(candidate.market, facility, section);
     const allowHelsinkiOutdoorReview = source => !isHelsinkiOutdoorReview(section, source) ||
       (helsinkiOutdoorDestination && Date.parse(source.checkedAt) <= Date.parse(checkedAt));
+    const turkuDestination = isTurkuVisitorDestination(candidate.market, facility, section);
+    const allowTurkuReview = source => !isTurkuVisitorReview(section, source) ||
+      (turkuDestination && Date.parse(source.checkedAt) <= Date.parse(checkedAt));
     const muurameMeasured = isMuurameMeasuredReview(reviewed);
     if (muurameMeasured && (!isMuurameDestination(candidate.market, facility, section) ||
       !(Date.parse(reviewed.sources.poolMeasurements.checkedAt) <= Date.parse(checkedAt)))) continue;
@@ -158,7 +200,9 @@ function applyReviewedSections(candidate, seed, checkedAt) {
           website: reviewed.website,
           hours: reviewed.hours,
           holidays: reviewed.holidays,
-          exceptions: preserveProtectedExceptions(section.exceptions, reviewed.exceptions),
+          exceptions: isDanish42(candidate.market, facility)
+            ? preserveVerifiedClosures(section.exceptions, reviewed.exceptions)
+            : preserveProtectedExceptions(section.exceptions, reviewed.exceptions),
           visit: reviewed.visit ?? section.visit,
           sources: { ...section.sources, hours: reviewed.sources.hours },
         });
@@ -175,8 +219,17 @@ function applyReviewedSections(candidate, seed, checkedAt) {
         changed = true;
       }
     }
-    if (reviewed?.visit && allowLahtiReview(reviewed.sources?.visit) && allowVantaaReview(reviewed.sources?.visit) &&
-      allowHelsinkiOutdoorReview(reviewed.sources?.visit) && validReview(reviewed.sources?.visit, section.sources?.visit)) {
+    const karingsundSeasonUrl = "https://www.karingsund.ax/oppettider";
+    const karingsundSeasonReview = reviewed?.id === "ax-karingsund-resort" && reviewed.sources?.visit?.url === karingsundSeasonUrl;
+    const karingsundDestination = candidate.market === "ax" && facility.id === section.id &&
+      facility.operator === "Käringsund Resort & Conference" && facility.municipalityCode === "043" &&
+      section.address === "Käringsundsvägen 194, 22270 Eckerö" && section.environment === "outdoor" &&
+      section.reservationOnly === true && section.website === "https://www.karingsund.ax/aktiviteter/bastu-bad-chillax";
+    if (reviewed?.visit && (!karingsundSeasonReview || karingsundDestination &&
+      Date.parse(reviewed.sources.visit.checkedAt) <= Date.parse(checkedAt)) && allowLahtiReview(reviewed.sources?.visit) && allowVantaaReview(reviewed.sources?.visit) &&
+      allowHelsinkiOutdoorReview(reviewed.sources?.visit) && allowTurkuReview(reviewed.sources?.visit) &&
+      allowNordreFolloVisitorReview(candidate.market, facility, section, reviewed.sources?.visit, checkedAt) &&
+      validReview(reviewed.sources?.visit, section.sources?.visit)) {
       const links = new Map((reviewed.visit.links ?? []).map(link => [link.url, link]));
       for (const link of section.visit?.links ?? []) if (!links.has(link.url)) links.set(link.url, link);
       if (reykjafjardarlaug && reviewed.sources.visit.url === arnar && links.has(arnar)) links.delete(mixedDirectory);
@@ -184,6 +237,13 @@ function applyReviewedSections(candidate, seed, checkedAt) {
         && links.has(reviewed.sources.visit.url);
       if (grundarfjordurReviewed) links.delete("https://www.grundarfjordur.is/is/frettir-og-tilkynningar/sundlaug-grundarfjardar-lokud-yfir-paskana");
       const reviewedNotes = reviewed.visit.notes ?? [];
+      if (karingsundSeasonReview && reviewedNotes.some(note => note.startsWith("Poolsäsong 2027 enligt Käringsund:")) &&
+        section.closure?.url === karingsundSeasonUrl && section.closure.from === "2026-09-07" && section.closure.to === "2026-12-31" &&
+        section.closure.text === "Utepoolerna är stängda för säsongen. Pooldatum för 2027 är ännu inte publicerade." &&
+        section.sources.status?.url === karingsundSeasonUrl && section.sources.status.checkedAt === "2026-12-07T14:44:23.842Z") {
+        // Correct obsolete copy, not the scope, time span or freshness of the pre-existing closure.
+        section.closure = { ...section.closure, text: "Utepoolerna är stängda för säsongen 2026." };
+      }
       const byltaGymPassReviewed = candidate.market === "is" && facility.id === "is-bylta" && section.id === facility.id
         && reviewed.sources.visit.url === "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/"
         && reviewedNotes.includes("Kort í þreksal gilda einnig í Bröttuhlíð á Patreksfirði samkvæmt sveitarfélaginu. Það staðfestir ekki að aðgangur í pott og gufu gildi á báðum stöðum.");
@@ -247,7 +307,9 @@ function applyReviewedSections(candidate, seed, checkedAt) {
     if (correctSondervigBookingLink(candidate.market, facility, section, reviewed, checkedAt)) changed = true;
     for (const [key, amenity] of Object.entries(reviewed?.amenities ?? {})) {
       if (!allowLahtiReview(amenity.source) || !allowVantaaReview(amenity.source) ||
-        !allowHelsinkiOutdoorReview(amenity.source) || !validReview(amenity.source, section.amenities?.[key]?.source)) continue;
+        !allowHelsinkiOutdoorReview(amenity.source) || !allowTurkuReview(amenity.source) ||
+        !allowNordreFolloVisitorReview(candidate.market, facility, section, amenity.source, checkedAt) ||
+        !validReview(amenity.source, section.amenities?.[key]?.source)) continue;
       section.amenities = { ...section.amenities, [key]: amenity };
       changed = true;
     }
@@ -270,7 +332,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   if (reviewedSeed) {
     validateMarketCatalogue(snapshot.market, reviewedSeed);
     const added = addReviewedVenues(candidate, reviewedSeed);
-    if (applyReviewedSections(candidate, reviewedSeed, checkedAt) || added) candidate.generatedAt = checkedAt;
+    if (applyReviewedSections(candidate, reviewedSeed, checkedAt, report) || added) candidate.generatedAt = checkedAt;
   }
   // Norwegian wired venues (norwegianPools): per-venue failure records
   // for tryNordicSource. There is NO coverage threshold in the live
@@ -319,6 +381,66 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     // A bad parser result must not replace the last known good record.
     const facility = structuredClone(previous);
     const section = facility.sections[0];
+    const trondelag=trondelagVenue(snapshot.market,facility,section);
+    if(trondelag) {
+      if (!canStartSource()) {
+        onBudgetReached(facility.id);
+        report("Nordic no: source refresh budget reached; preserving unprocessed venues");
+        break;
+      }
+      const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(now);
+      const pages=new Map();
+      const page=key=>{
+        if(!pages.has(key))pages.set(key,fetchNordicSource(trondelagSources[key],{fetchImpl}));
+        return pages.get(key);
+      };
+      for(const [kind,apply] of [["hours",applyTrondelagHours],["visitor facts",applyTrondelagFacts]]) {
+        const keys=trondelagParts(trondelag,kind,today);
+        if(!keys.length) continue;
+        try {
+          const inputs=Object.fromEntries(await Promise.all(keys.map(async key=>[key,await page(key)])));
+          const next=structuredClone(candidate.facilities[index]);
+          if (apply(trondelag,inputs,next.sections[0],checkedAt)) {
+            validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[next]});
+            candidate.facilities[index]=next;
+            candidate.generatedAt=checkedAt;
+          }
+        } catch(error) {
+          report(facility.id+" "+kind+": "+sourceDiagnostic(error.message));
+        }
+      }
+      continue;
+    }
+    const ryfylke=ryfylkeVenue(snapshot.market,facility,section);
+    if (ryfylke) {
+      if (!canStartSource()) {
+        onBudgetReached(facility.id);
+        report("Nordic no: source refresh budget reached; preserving unprocessed venues");
+        break;
+      }
+      const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(now);
+      const pages=new Map();
+      const page=key=>{
+        if(!pages.has(key))pages.set(key,key==="sp"?fetchSaudaPoster(fetchImpl):fetchNordicSource(ryfylkeSources[key],{fetchImpl}));
+        return pages.get(key);
+      };
+      for(const [kind,apply] of [["hours",applyRyfylkeHours],["visitor facts",applyRyfylkeFacts]]) {
+        const keys=ryfylkeParts(ryfylke,kind,today);
+        if(!keys.length) continue;
+        try {
+          const inputs=Object.fromEntries(await Promise.all(keys.map(async key=>[key,await page(key)])));
+          const next=structuredClone(candidate.facilities[index]);
+          if (apply(ryfylke,inputs,next.sections[0],checkedAt)) {
+            validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[next]});
+            candidate.facilities[index]=next;
+            candidate.generatedAt=checkedAt;
+          }
+        } catch(error) {
+          report(facility.id+" "+kind+": "+sourceDiagnostic(error.message));
+        }
+      }
+      continue;
+    }
     if (isPolarHolidayVenue(snapshot.market, facility, section)) {
       if (new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(now)>polarHolidayTo) continue;
       if (!canStartSource()) {
@@ -382,6 +504,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     const iceland = snapshot.market === "is" ? icelandPools.find(entry => entry.id === facility.id) : undefined;
     const danish = snapshot.market === "dk" ? danishPools.find(entry => entry.id === facility.id) : undefined;
     const finnish = snapshot.market === "fi" ? finnishPools.find(entry => entry.id === facility.id) : undefined;
+    if (finnish?.matches && !finnish.matches(facility,section)) continue;
     const fauskebadet = isFauskebadet(snapshot.market, facility, section);
     const shared = reykjavik ? reykjavikHoursUrl : "";
     if (!fauskebadet && !shared && !finnishCity && !oulu && !kopavogur && !hafnarfjordur && !bergen && !stavanger && !aarhus && !oslo && !kai && !copenhagen && !odense && !mariehamn && !finstrom && !savoy && !norwegian && !drammen && !officialClosure && !iceland && !danish && !finnish && !frederiksberg) continue;
@@ -573,20 +696,39 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         // gains morning swim 1 Jan 2027); they are assigned wholesale.
         // The pre-existing Aarhus / Copenhagen / Odense branches above
         // run first for their venues, so no venue is refreshed twice.
+        // Danish 42 identity gate: the fetched page must prove it is
+        // this venue before any refreshed hours/facts/prices apply.
+        // Throwing here is per-venue isolation: nothing is applied and
+        // last-good keeps its original timestamp. Collect-style
+        // adapters fetch pages the collector never sees, so for the
+        // cohort they must return identity evidence instead (see
+        // scripts/danish-42-identity.mjs for the contract).
+        const danish42 = danish42WiredIds.has(facility.id);
         const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
           if (danish.collect) return danish.collect({ fetchImpl, source, section, facility });
           const html = await (danish.shareEvidence ? danishSharedPage(url) : fetchNordicSource(url, { fetchImpl }));
+          if (danish42) assertPageVenueIdentity(html, facility, url);
           const extra = danish.extra ? await danish.extra({ fetchImpl, source, html, section, facility, sharedPage: danishSharedPage }) : undefined;
           return danish.parse(html, source, facility.id, extra);
         }, danishFailures, report);
         if (parsed === undefined) continue;
+        if (danish42 && (parsed.identity !== undefined || danish.collect) &&
+          !adapterVenueIdentityMatches(parsed.identity, facility)) {
+          throw new Error(`${facility.id}: adapter identity evidence does not match catalogue venue; ` +
+            "refusing to apply hours/facts/prices, keeping last-good");
+        }
         if (!parsed.hours.length && !parsed.exceptions?.length) throw new Error("No usable timetable or dated exceptions");
-        if (parsed.closure) section.closure = parsed.closure;
+        // A verified closure already on the section is never replaced
+        // by a refresh for the cohort.
+        if (parsed.closure && !(danish42 && section.closure)) section.closure = parsed.closure;
         if (parsed.hours.length === 0) {
-          section.exceptions = preserveProtectedExceptions(section.exceptions, parsed.exceptions);
+          section.exceptions = danish42
+            ? preserveVerifiedClosures(section.exceptions, parsed.exceptions)
+            : preserveProtectedExceptions(section.exceptions, parsed.exceptions);
         } else {
           Object.assign(section, { hours: parsed.hours,
             exceptions: parsed.preserveExistingExceptions ? section.exceptions
+              : danish42 ? preserveVerifiedClosures(section.exceptions, parsed.exceptions)
               : preserveProtectedExceptions(section.exceptions, parsed.exceptions),
             sources: { ...section.sources, hours: source,
             ...(parsed.hoursSupplement && { hoursSupplement: parsed.hoursSupplement }) } });
@@ -596,6 +738,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           }
         }
       } else if (finnish) {
+        if (finnish.destination && !finnish.destination(facility,section)) continue;
         // Wired Finnish pools: resilient fetch (16 s timeout, retries
         // honouring Retry-After) with per-venue isolation. A failed fetch
         // or a throwing parser logs, counts as failed, and keeps the prior
@@ -610,20 +753,24 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         // branches above run first for their venues, so no venue is
         // refreshed twice.
         const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
-          const html = await fetchNordicSource(url, { fetchImpl });
+          const html = finnish.fetch ? await finnish.fetch({ fetchImpl }) : await fetchNordicSource(url, { fetchImpl });
           const extraHtml = finnish.extra ? await finnish.extra({ fetchImpl }) :
             finnish.extraUrl ? await fetchNordicSource(finnish.extraUrl, { fetchImpl }) : undefined;
-          return finnish.parse(html, source, facility.id, extraHtml);
+          const hoursResult = finnish.parse(html, source, facility.id, extraHtml);
+          if (finnish.ownsPrevious && !finnish.ownsPrevious(section, hoursResult, now)) throw new Error("Existing reviewed Finnish timetable differs; preserving previous proof");
+          const visitor = finnish.visitor?.(section, source);
+          return { ...hoursResult, visitor };
         }, finnishFailures, report);
         if (parsed === undefined) continue;
         if (!parsed.hours.length && !parsed.exceptions?.length) throw new Error("No usable timetable or dated exceptions");
+        if (finnish.canReplace && !finnish.canReplace(section,parsed,source)) continue;
         if (parsed.hours.length === 0) {
           section.exceptions = preserveProtectedExceptions(section.exceptions, parsed.exceptions);
         } else {
-          Object.assign(section, { hours: parsed.hours,
+          Object.assign(section, { ...parsed.visitor?.fields, hours: parsed.hours,
             exceptions: parsed.preserveExistingExceptions ? section.exceptions
               : preserveProtectedExceptions(section.exceptions, parsed.exceptions),
-            sources: { ...section.sources, hours: source,
+            sources: { ...section.sources, ...parsed.visitor?.sources, hours: source,
             ...(parsed.hoursSupplement && { hoursSupplement: parsed.hoursSupplement }) } });
           if (url === kinnulaR4PoolUrl(facility.id) && isSupersededKinnulaClosure(section.closure)) delete section.closure;
         }
@@ -662,6 +809,9 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   // improves the catalogue — blocking the whole publish would protect
   // nothing. (The 75% guard was deleted 2026-12-09; no percentage
   // check anywhere in this branch may stop data reaching the site.)
+  if (applyGladsaxeVisitorFacts(candidate, checkedAt)) candidate.generatedAt = checkedAt;
+  if (applyFunenVisitorFacts(candidate, checkedAt)) candidate.generatedAt = checkedAt;
+  if (applyMariagerfjordVisitorFacts(candidate, checkedAt)) candidate.generatedAt = checkedAt;
   if (applyReviewedPhotos(candidate.facilities)) candidate.generatedAt = checkedAt;
   validateMarketCatalogue(candidate.market, candidate);
   return candidate;

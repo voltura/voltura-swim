@@ -1,3 +1,4 @@
+import { bornholmPools } from "./bornholm-pool-hours.mjs";
 // Wired registry — scripts/prepare-nordic-catalogue.mjs refreshes exactly
 // these Danish venues. One entry per venue: { id, url, parse, extra? } where `id`
 // is the catalogue facility id in public/pilots/dk/catalog.v1.json, `url`
@@ -118,7 +119,18 @@ import { glostrupPool } from "./glostrup-pool-hours.mjs";
 import { odsherredPools } from "./odsherred-pool-hours.mjs";
 import { funenPoolHours } from "./funen-pool-hours.mjs";
 
+import { northJutlandPools } from "./north-jutland-swim-hours.mjs";
+import { mariagerfjordPools } from "./mariagerfjord-pool-hours.mjs";
+
+// The 24 wired Danish-42 cohort venues. prepare-nordic-catalogue.mjs
+// applies the venue identity gate (scripts/danish-42-identity.mjs) to
+// exactly these live refreshes; other Danish adapters are unchanged.
+export const danish42WiredIds = new Set(danish42Pools.map(entry => entry.id));
+
 export const danishPools = [
+  ...northJutlandPools,
+  ...bornholmPools,
+  ...mariagerfjordPools,
   ...odsherredPools,
   ...funenPoolHours,
   boerkopPool,
