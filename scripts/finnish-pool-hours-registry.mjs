@@ -69,7 +69,6 @@ import {
   kuopioPoolUrl, parseKuopioPool,
   poriPoolUrl, parsePoriPool,
   tamperePoolUrl, parseTamperePool,
-  jyvaskylaPoolUrl, parseJyvaskylaPool,
 } from "./finnish-municipal-pool-hours.mjs";
 import {
   tuusulaPoolUrl, parseTuusulaPool,
@@ -114,12 +113,6 @@ const single = (id, url, parse) => ({ id, url, parse });
 // Two-page entry: the second page is fetched by prepare-nordic-catalogue
 // inside the same per-venue try/catch and passed as the 4th argument.
 const extra = (id, url, extraUrl, parse) => ({ id, url, extraUrl, parse });
-// Jyväskylä: translate the catalogue id to the parser's short id.
-const jyvaskyla = (id, shortId) => ({
-  id,
-  url: jyvaskylaPoolUrl(shortId),
-  parse: (html, source, _id) => parseJyvaskylaPool(html, source, shortId),
-});
 const kouvola = id => extra(id, kouvolaPoolUrl(id), kouvolaExceptionsUrl,
   (hallHtml, source, venueId, exceptionsHtml) => parseKouvolaPool(hallHtml, exceptionsHtml, source, venueId));
 const aanekoski = (id, urlFn, parse) => extra(id, urlFn(id), aanekoskiNewsUrl,
@@ -150,7 +143,10 @@ import { urheiluhallitPools } from "./urheiluhallit-pool-hours.mjs";
 
 import { mikkeliPools } from "./mikkeli-pool-hours.mjs";
 
+import { jyvaskylaKajaaniPools } from "./jyvaskyla-kajaani-pool-hours.mjs";
+
 export const finnishPools = [
+  ...jyvaskylaKajaaniPools,
   ...mikkeliPools,
   ...urheiluhallitPools,
   porvooPool,
@@ -178,8 +174,6 @@ export const finnishPools = [
   single("fi-pyynikin-uimahalli", tamperePoolUrl("fi-pyynikin-uimahalli"), parseTamperePool),
   single("fi-hervannan-uimahalli", tamperePoolUrl("fi-hervannan-uimahalli"), parseTamperePool),
   single("fi-tesoman-uimahalli", tamperePoolUrl("fi-tesoman-uimahalli"), parseTamperePool),
-  jyvaskyla("fi-vesiliikuntakeskus-aaltoalvari", "fi-aaltoalvari"),
-  jyvaskyla("fi-vaajakosken-uimahalli-wellamo", "fi-wellamo"),
   // Batch 2 (finnish-pool-hours-st.mjs / -uw.mjs): Tuusula, Salo,
   // Siuntio, Suonenjoki, Sysmä, Tornio, Vaasa, Ylivieska, Ylöjärvi,
   // Valkeakoski, Kouvola x3 — 13.
@@ -223,8 +217,8 @@ export const finnishPools = [
 if (new Set(finnishPools.map(entry => entry.id)).size !== finnishPools.length) {
   throw new Error("Finnish registry contains duplicate catalogue ids");
 }
-if (finnishPools.length !== 65) {
-  throw new Error(`Finnish registry changed: expected 65 wired venues, found ${finnishPools.length}`);
+if (finnishPools.length !== 66) {
+  throw new Error(`Finnish registry changed: expected 66 wired venues, found ${finnishPools.length}`);
 }
 for (const entry of finnishPools) {
   if (typeof entry.url !== "string" || !entry.url.startsWith("https://")) {
