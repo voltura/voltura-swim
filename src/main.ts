@@ -1726,6 +1726,7 @@ function showReportForm(correction?: Facility, reportMunicipality?: string) {
 }
 
 function requestDialogClose() {
+  if (modal === "update") deferredUpdate = waitingUpdate;
   if (modal === "settings-privacy" || modal === "settings-credits") {
     const action = modal === "settings-privacy" ? "privacy" : "arms-credits";
     showSettings();
@@ -1809,7 +1810,8 @@ async function submitReport(form: HTMLFormElement) {
 }
 
 function showWaitingUpdate(fromSettings = false) {
-  if (tourOpen || (dialog.open && !(fromSettings && modal === "settings")) || !waitingUpdate || waitingUpdate === deferredUpdate || waitingUpdate.state !== "installed") return;
+  if (tourOpen || (dialog.open && !(fromSettings && modal === "settings")) || !waitingUpdate || waitingUpdate === deferredUpdate) return;
+  if (waitingUpdate.state !== "installed" && !(fromSettings && waitingUpdate.state === "activated")) return;
   modalContent("update", t("updateReady"), `<p class="update-hint">${tHtml("updateHint")}</p>
     <p class="update-hint update-status" role="status"></p>
     <div class="update-actions"><button class="button update-primary" data-action="update-now">${tHtml("updateNow")}</button>
@@ -1820,9 +1822,11 @@ async function applyUpdate() {
   const button = dialog.querySelector<HTMLButtonElement>('[data-action="update-now"]');
   const status = dialog.querySelector<HTMLElement>(".update-status");
   if (!button || !status || button.disabled || !waitingUpdate || !appUpdates) return;
+  const worker = waitingUpdate;
   button.disabled = true;
   try {
-    await appUpdates.apply(waitingUpdate, () => toast("updateApplyFailed"));
+    await appUpdates.apply(worker, () => toast("updateApplyFailed"));
+    if (waitingUpdate === worker) waitingUpdate = undefined;
     if (modal === "update" && button.isConnected) dialog.close();
     toast("updateInstalling");
   } catch {
@@ -2909,7 +2913,6 @@ dialog.addEventListener("close", () => {
   }
   dialog.removeAttribute("aria-describedby");
   dialog.classList.remove("photo-fullscreen");
-  if (modal === "update") deferredUpdate = waitingUpdate;
   modal = "";
   activePhotoFacility = undefined;
   photoSwipeStart = undefined;
@@ -2939,7 +2942,7 @@ dialog.addEventListener("input", event => {
   if (count) count.textContent = t("reportCharactersLeft", { remaining: String(remaining), limit: String(field.maxLength) });
 });
 dialog.addEventListener("click", event => {
-  if (event.target === dialog) requestDialogClose();
+  if (event.target === dialog && modal !== "update") requestDialogClose();
   else if (modal === "directions" && !event.defaultPrevented && (event.target as Element).closest("a[data-provider]")) dialog.close();
 });
 dialog.addEventListener("mousedown", event => {
@@ -3144,4 +3147,5 @@ document.addEventListener("visibilitychange", () => {
 const appUpdates = watchForAppUpdates(base + "sw.js", worker => {
   waitingUpdate = worker;
   showWaitingUpdate(checkingForAppUpdate);
-}, () => !tourOpen && !(dialog.open && modal === "report"));
+}, () => !tourOpen && !(dialog.open && (modal === "report" || modal === "update"))
+  && !(deferredUpdate && deferredUpdate === waitingUpdate));
