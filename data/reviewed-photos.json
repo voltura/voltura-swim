@@ -10058,5 +10058,21 @@
       "caption": "Jarðhitalaugin við Laugafell",
       "cover": true
     }
+  ],
+  "is-hellulaug": [
+    {
+      "url": "https://res.cloudinary.com/itb-database/image/upload/s--61HHvRa_--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/Places/ea740a008a4af3ee530f94645c66e018",
+      "source": "https://www.westfjords.is/en/place/hellulaug",
+      "publisher": "Visit Westfjords",
+      "caption": "Náttúrulaugin Hellulaug og grjótbakkinn",
+      "cover": true
+    },
+    {
+      "url": "https://framerusercontent.com/images/N4RIP1kbYzjs8d9mQWK9K796kI.webp?width=1080&height=1350",
+      "source": "https://www.flokalundur.is/is/blog/hellulaug",
+      "publisher": "Hótel Flókalundur",
+      "caption": "Hellulaug í fjöruborðinu, séð ofan frá",
+      "cover": false
+    }
   ]
 }

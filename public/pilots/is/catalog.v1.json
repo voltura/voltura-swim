@@ -11047,6 +11047,121 @@
       ]
     },
     {
+      "id": "is-hellulaug",
+      "name": "Hellulaug við Flókalund",
+      "municipality": "Vesturbyggð",
+      "municipalityCode": "4604",
+      "operator": "",
+      "directory": "https://www.westfjords.is/en/place/hellulaug",
+      "sections": [
+        {
+          "id": "is-hellulaug",
+          "name": "Hellulaug við Flókalund",
+          "website": "https://www.westfjords.is/en/place/hellulaug",
+          "environment": "outdoor",
+          "address": "Vatnsfjörður við Flókalund, 451 Patreksfjörður",
+          "location": [
+            65.577155731,
+            -23.159701407
+          ],
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [
+            {
+              "name": "Náttúrulaugin",
+              "kind": "leisure",
+              "temperatureApproximate": 38,
+              "temperatureSource": {
+                "url": "https://www.vestfjardaleidin.is/is/moya/travel-vest/place/hellulaug",
+                "checkedAt": "2026-12-11T11:43:37.027Z"
+              }
+            }
+          ],
+          "amenities": {
+            "sauna": {
+              "available": null
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "hours": {
+              "url": "https://ust.is/nattura/natturuverndarsvaedi/fridlyst-svaedi/vestfirdir/vatnsfjordur-vesturbyggd/adgengi-og-thjonusta/",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://www.flokalundur.is/is/blog/hellulaug",
+              "checkedAt": "2026-12-11T11:43:37.027Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.vestfjardaleidin.is/is/moya/travel-vest/place/hellulaug",
+              "checkedAt": "2026-12-11T11:43:37.027Z"
+            },
+            "visit": {
+              "url": "https://www.flokalundur.is/is/blog/hellulaug",
+              "checkedAt": "2026-12-11T11:43:37.027Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Ein náttúruleg jarðhitalaug í fjöruborði friðlandsins í Vatnsfirði. Hún er um 60 cm djúp og um 38 °C samkvæmt Vestfjarðaleiðinni. Hótel Flókalundur lýsir um 38–40 °C.",
+              "Bílastæði við þjóðveginn og stígur niður að lauginni. Hótelið staðfestir að engin afgreiðsla eða búningsaðstaða sé við laugina. Leiga á baðsloppum í móttöku hótelsins er sérþjónusta.",
+              "Ferðavefir lýsa ókeypis baði með valfrjálsu framlagi. Enginn staðfestur fastur opnunartími liggur fyrir."
+            ],
+            "links": [
+              {
+                "title": "Staðsetning og laugin",
+                "url": "https://www.westfjords.is/en/place/hellulaug"
+              },
+              {
+                "title": "Aðgengi í friðlandi Vatnsfjarðar",
+                "url": "https://ust.is/nattura/natturuverndarsvaedi/fridlyst-svaedi/vestfirdir/vatnsfjordur-vesturbyggd/adgengi-og-thjonusta/"
+              },
+              {
+                "title": "Gönguleið og aðstaða",
+                "url": "https://www.flokalundur.is/is/blog/hellulaug"
+              },
+              {
+                "title": "Dýpt og vatnshiti",
+                "url": "https://www.vestfjardaleidin.is/is/moya/travel-vest/place/hellulaug"
+              },
+              {
+                "title": "Upplýsingar um frjáls framlög",
+                "url": "https://gonow.is/place/hellulaug-pool-hot-spring/"
+              }
+            ]
+          },
+          "photos": [
+            {
+              "url": "https://res.cloudinary.com/itb-database/image/upload/s--61HHvRa_--/c_fill,dpr_auto,f_auto,h_600,q_auto:eco,w_800/v1/Places/ea740a008a4af3ee530f94645c66e018",
+              "source": "https://www.westfjords.is/en/place/hellulaug",
+              "publisher": "Visit Westfjords",
+              "caption": "Náttúrulaugin Hellulaug og grjótbakkinn",
+              "cover": true
+            },
+            {
+              "url": "https://framerusercontent.com/images/N4RIP1kbYzjs8d9mQWK9K796kI.webp?width=1080&height=1350",
+              "source": "https://www.flokalundur.is/is/blog/hellulaug",
+              "publisher": "Hótel Flókalundur",
+              "caption": "Hellulaug í fjöruborðinu, séð ofan frá",
+              "cover": false
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "is-pollurinn",
       "name": "Pollurinn við Tálknafjörð",
       "municipality": "Vesturbyggð",
