@@ -27,7 +27,7 @@ test("real Kildeskovshallen pages + immutable DK replay: three separate basins, 
       assert.equal(r.status,200,u);assert.equal(r.url,u);return r;
     };
     const [snapshot,holiday,ordinary,rud]=await Promise.all([
-      fetchOne("https://voltura.se/swim/data/dk/releases/20261211T064604202Z/catalog.v1.json").then(r=>r.json()),
+      (async()=>{const root="https://voltura.se/swim/data/dk"; const current=await fetchOne(root+"/current.v1.json").then(r=>r.json()); return fetchOne(root+"/releases/"+(process.env.KILDESKOV_REPLAY_RELEASE||current.release)+"/catalog.v1.json").then(r=>r.json());})(),
       ...[p.url,p.extraUrl,sibling.url].map(u=>fetchOne(u).then(r=>r.text())),
     ]);
     const run=(base,stamp,a=holiday,b=ordinary)=>refreshNordicCatalogue(base,{
@@ -36,8 +36,8 @@ test("real Kildeskovshallen pages + immutable DK replay: three separate basins, 
         return html===undefined?new Response(null,{status:404}):new Response(html,{headers:{"content-type":"text/html; charset=utf-8"}});
       },download:async()=>{throw Error("outside verified sources");},
     });
-    danishPools.push(p);
-    try {
+    assert.deepEqual(danishPools.filter(row=>row.id===p.id),[p]);
+    {
       const first=await run(snapshot,now);
       const old=by(snapshot,p.id), result=by(first,p.id);
       assert.equal(old.hours.length,0);
@@ -72,5 +72,5 @@ test("real Kildeskovshallen pages + immutable DK replay: three separate basins, 
         }
       }
       assert.throws(()=>p.parse(holiday,{url:p.url,checkedAt:"2027-01-03T23:00:00Z"},p.id,ordinary),/review window/);
-    } finally { danishPools.pop(); }
+    }
   });

@@ -83,10 +83,8 @@ test("Ølstykke rejected update retains the complete prior section while a genui
         { headers: { "content-type": "text/html" } });
     },
   });
-  // This local slice leaves registry wiring to the integrator.
-  const appended = !danishPools.some(row => row.id === oelstykkePool.id);
-  if (appended) danishPools.push(oelstykkePool);
-  try {
+  assert.deepEqual(danishPools.filter(row => row.id === oelstykkePool.id),[oelstykkePool]);
+  {
     const good = await refresh(snapshot, at, html);
     const later = new Date("2026-12-11T06:45:00Z");
     assert.equal(section(good, oelstykkePool.id).sources.hours.checkedAt, at.toISOString());
@@ -95,7 +93,5 @@ test("Ølstykke rejected update retains the complete prior section while a genui
       assert.deepEqual(section(bad, oelstykkePool.id), section(good, oelstykkePool.id));
       assert.equal(section(bad, sibling.id).sources.hours.checkedAt, later.toISOString());
     }
-  } finally {
-    if (appended) danishPools.pop();
   }
 });
