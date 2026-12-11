@@ -114,8 +114,12 @@ import { vadumPool } from "./vadum-pool-hours.mjs";
 import { boerkopPool } from "./boerkop-pool-hours.mjs";
 import { gladsaxeIndoorPools } from "./gladsaxe-indoor-hours.mjs";
 import { glostrupPool } from "./glostrup-pool-hours.mjs";
+import { odsherredPools } from "./odsherred-pool-hours.mjs";
+import { funenPoolHours } from "./funen-pool-hours.mjs";
 
 export const danishPools = [
+  ...odsherredPools,
+  ...funenPoolHours,
   boerkopPool,
   ...gladsaxeIndoorPools,
   glostrupPool,

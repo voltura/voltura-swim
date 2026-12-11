@@ -501,6 +501,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         // The pre-existing Aarhus / Copenhagen / Odense branches above
         // run first for their venues, so no venue is refreshed twice.
         const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
+          if (danish.collect) return danish.collect({ fetchImpl, source, section, facility });
           const html = await (danish.shareEvidence ? danishSharedPage(url) : fetchNordicSource(url, { fetchImpl }));
           const extra = danish.extra ? await danish.extra({ fetchImpl, source, html, section, facility, sharedPage: danishSharedPage }) : undefined;
           return danish.parse(html, source, facility.id, extra);
