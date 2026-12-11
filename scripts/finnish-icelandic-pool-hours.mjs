@@ -109,8 +109,11 @@ export function parseFinnishCityPool(html, source, id) {
     [centralEspoo ? "Yleisöuinti kassan aukioloaikana" : "Yleisöuinti", "swim", swimOffset],
     ["Kassan aukiolo", "entry", 0],
   ];
-  const hours = definitions.map(([label, kind, offset]) =>
-    regularHours(label, kind, week.map((slots, index) => applyWomenOnly(open(slots, offset), index)), editionStart, until, source));
+  // Espoo publishes a facility timetable; a physical pool length does not establish a timed swim at that distance.
+  const hours = definitions.map(([label, kind, offset]) => ({
+    ...regularHours(label, kind, week.map((slots, index) => applyWomenOnly(open(slots, offset), index)), editionStart, until, source),
+    ...(espoo && kind === "swim" && { facilityOnly: true }),
+  }));
   const days = new Set([...finHolidayDays.filter(day => day >= editionStart), ...dated.keys()]);
   const exceptions = definitions.flatMap(([, kind, offset]) => [...days].sort().map(day => {
     const record = dated.get(day);
