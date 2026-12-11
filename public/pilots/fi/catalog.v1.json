@@ -48392,10 +48392,21 @@
               "available": null
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/wellamo/wellamon-altaat-ja-muut-tilat",
+                "checkedAt": "2026-12-11T01:07:08.557Z"
+              }
             },
             "classes": {
               "available": null
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/wellamo/wellamon-altaat-ja-muut-tilat",
+                "checkedAt": "2026-12-11T01:07:08.557Z"
+              }
             }
           },
           "schedules": [],
@@ -48408,11 +48419,28 @@
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/506030",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "visit": {
+              "url": "https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/wellamo/wellamon-altaat-ja-muut-tilat",
+              "checkedAt": "2026-12-11T01:07:08.557Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "25 m altaassa on viisi fyysistä rataa ja noin 27 °C vesi. 11 m monitoimialtaassa on allasnostin ja noin 30 °C vesi. Allasnostintieto koskee monitoimiallasta.",
+              "Kaupunki ilmoittaa 10 m lastenaltaan vedeksi noin 28 °C; LIPASin tieto on 29 °C. Erillinen kylmäallas on kaupungin mukaan noin 9 °C.",
+              "Aulan kahvio noudattaa uimahallin kassan aukioloaikoja.",
+              "Jyväskylän vuoden 2026 hinnasto: aikuisen normaali kertamaksu 7,00 €. Ti–pe klo 6–10 aamu-uinti 5,50 €; aamulippu ei sisällä kuntosalia eikä ohjattuja ryhmiä."
+            ],
             "links": [
+              {
+                "title": "Jyväskylän kaupunki: altaat, allasnostin ja kuvat",
+                "url": "https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/wellamo/wellamon-altaat-ja-muut-tilat"
+              },
+              {
+                "title": "Jyväskylän kaupunki: Wellamon sisäänpääsymaksut",
+                "url": "https://www.jyvaskyla.fi/liikunta/hinnasto-ja-yhteystiedot/hinnasto"
+              },
               {
                 "title": "Aukiolo ja sisäänpääsy",
                 "url": "https://www.jyvaskyla.fi/liikunta"
@@ -49325,13 +49353,21 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/aaltoalvari/aaltoalvarin-altaat",
+                "checkedAt": "2026-12-11T01:07:08.557Z"
+              }
             },
             "hotTub": {
               "available": null
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.jyvaskyla.fi/liikunta/hinnasto-ja-yhteystiedot/hinnasto",
+                "checkedAt": "2026-12-11T01:07:08.557Z"
+              }
             },
             "classes": {
               "available": null
@@ -49347,11 +49383,28 @@
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/506020",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "visit": {
+              "url": "https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/aaltoalvari/aaltoalvarin-altaat",
+              "checkedAt": "2026-12-11T01:07:08.557Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "25 m muuntoaltaassa on neljä fyysistä rataa, noin 30 °C vesi ja korkeussäädettävä pohja. Ratojen rakenne ei kerro yleisön käytössä olevien ratojen määrää.",
+              "25 m hyppyallas on noin 27 °C. 1, 3 ja 5 metrin hyppypaikat ovat asiakkaiden käytössä hallin ilmoittamina hyppyaikoina.",
+              "Kolmessa ennakkoon varattavassa esteettömässä tilaussaunassa on säädettävät lauteet, esteettömät WC:t ja suihkujen tukikaiteet. Puulämmitteinen vastasauna ei ole esteetön; yleisövuoron toteutuminen riippuu säästä.",
+              "Jyväskylän vuoden 2026 hinnasto: aikuisen normaali kertamaksu 9,50 €. Arkisin klo 6–10 aamu-uinti ja sauna 6,50 €; aamulippu ei sisällä kuntosalia tai ohjattuja ryhmiä. Vastasaunan yleisövuoro maksaa 2,50 € sisäänpääsyn lisäksi."
+            ],
             "links": [
+              {
+                "title": "Jyväskylän kaupunki: altaat, kuvat, hyppyajat ja esteettömät tilaussaunat",
+                "url": "https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/aaltoalvari/aaltoalvarin-altaat"
+              },
+              {
+                "title": "Jyväskylän kaupunki: sisäänpääsy ja saunalisä",
+                "url": "https://www.jyvaskyla.fi/liikunta/hinnasto-ja-yhteystiedot/hinnasto"
+              },
               {
                 "title": "Aukiolo ja sisäänpääsy",
                 "url": "https://www.jyvaskyla.fi/liikunta"
@@ -49457,13 +49510,21 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://kajaani.fi/kulttuuri-ja-liikunta/vesiliikuntakeskus-kaukavesi/allastilat/",
+                "checkedAt": "2026-12-11T01:07:08.557Z"
+              }
             },
             "hotTub": {
               "available": null
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://kajaani.fi/kulttuuri-ja-liikunta/vesiliikuntakeskus-kaukavesi/",
+                "checkedAt": "2026-12-11T01:07:08.557Z"
+              }
             },
             "classes": {
               "available": null
@@ -49479,11 +49540,28 @@
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/516720",
               "checkedAt": "2026-12-07T17:43:22.149Z"
+            },
+            "visit": {
+              "url": "https://kajaani.fi/kulttuuri-ja-liikunta/vesiliikuntakeskus-kaukavesi/allastilat/",
+              "checkedAt": "2026-12-11T01:07:08.557Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Kajaanin kaupunki kuvaa yhden pääaltaan, jossa on neljä 25 m ja neljä 50 m rataa. 50 m radat ovat käytössä erillisinä aikoina; ratamäärä ei takaa vapaata rataa.",
+              "Kaupungin mukaan noin 20 m opetusallas on 30 °C; LIPASin tieto on 28 °C.",
+              "Kaupungin mukaan allastilassa on kaksi henkilönostinta, joilla voidaan avustaa siirtymisiä myös altaaseen ja altaasta. Pukutiloissa on suihkupyörätuoleja. Tästä ei voi päätellä nostimen saatavuutta jokaisessa altaassa.",
+              "Joulukuussa 2026 tarkistettu hinnasto: aikuisen kertauinti 8,70 €, ma–pe klo 16 asti 7,90 €. Uinti ja kuntosali yhteensä 9,40 €. Hinnaston 7,40 € rannekemaksu koskee sarja- ja kausirannekkeita, ei kertauintia."
+            ],
             "links": [
+              {
+                "title": "Kajaanin kaupunki: altaat, esteettömyys ja kuvat",
+                "url": "https://kajaani.fi/kulttuuri-ja-liikunta/vesiliikuntakeskus-kaukavesi/allastilat/"
+              },
+              {
+                "title": "Kajaanin kaupunki: uintiliput ja rannekemaksut",
+                "url": "https://kajaani.fi/kulttuuri-ja-liikunta/vesiliikuntakeskus-kaukavesi/hinnasto/"
+              },
               {
                 "title": "Aukiolo ja sisäänpääsy",
                 "url": "https://kajaani.fi/kulttuuri-ja-liikunta/vesiliikuntakeskus-kaukavesi/"
