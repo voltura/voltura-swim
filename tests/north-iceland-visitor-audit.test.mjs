@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { availability, hoursFor, plannedSwimWindows, timetableHoursFor } from "../src/availability.ts";
-import { earthLagoonUrl, parseEarthLagoonHours, parseThelamorkPool,
+import { earthLagoonUrl, geoSeaHoursUrl, parseEarthLagoonHours, parseGeoSeaHours, parseThelamorkPool,
   thelamorkUrl } from "../scripts/north-iceland-pool-hours.mjs";
 import { reykjavikAdmissionUrl, reykjavikTariffNotice } from "../scripts/reykjavik-admission.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
@@ -33,6 +33,21 @@ const posterText = [
   "Geothermal pool - Sundlaugin Hrafnagili",
 ].join(" ");
 const seed = JSON.parse(await readFile(new URL("../public/pilots/is/catalog.v1.json", import.meta.url), "utf8"));
+
+test("GeoSea shows only the reconciled winter water hours and leaves entry unknown", () => {
+  const icelandic = lines(["desember - 28. febrúar", "16:00 - 22:00 (mán-fimmt)", "10:00 - 22:00 (föst-sun)",
+    "Gestir geta notið baðanna til 21:45"]);
+  const english = lines(["December 1st - February 28th", "16:00 - 22:00 (Monday - Thursday)",
+    "12:00 - 22:00 (Friday - Sunday)", "Gests are able to enjoy the baths", "until 21:45"]);
+  const source = { url: geoSeaHoursUrl, checkedAt };
+  const section = { ...parseGeoSeaHours(icelandic, english, source), holidays: [] };
+  const [swim] = section.hours;
+  assert.deepEqual(hoursFor(section, swim, "2026-12-14"), [{ start: 960, end: 1305 }]);
+  assert.equal(hoursFor(section, swim, "2026-12-12"), null);
+  assert.equal(hoursFor(section, swim, "2026-12-24"), null);
+  assert.deepEqual(plannedSwimWindows(section, swim, now, { date: "2026-12-14", minute: 1020 }), []);
+  assert.throws(() => parseGeoSeaHours(icelandic, english.replace("21:45", "21:30"), source), /Missing captured/u);
+});
 
 test("Earth Lagoon keeps the water timetable visible without a walk-in Planner match", () => {
   const facility = structuredClone(seed.facilities.find(f => f.id === "is-myvatn-nature-baths"));

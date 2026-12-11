@@ -1,6 +1,6 @@
 import { load } from "cheerio";
 import { extractText } from "unpdf";
-import { assertCapturedLines, checkEdition, EDITION_END, interval, normalized, pageLines, pageTables,
+import { assertCapturedLines, checkEdition, CHRISTMAS_DATES, EDITION_END, interval, normalized, pageLines, pageTables,
   regularHours, weekFromLines } from "./iceland-pool-hours-shared.mjs";
 import { fetchNordicSource } from "./nordic-source-resilience.mjs";
 import { fetchSourceResponse, readSourceResponse } from "./source-response.mjs";
@@ -9,6 +9,8 @@ export const thelamorkUrl = "https://www.horgarsveit.is/is/thjonusta/ithrottir-o
 export const holidayGuideUrl = "https://www.visitakureyri.is/static/files/2012-VISIT/pdf/activities-and-opening-hours-christmas-new-year-2026-upda.pdf";
 export const earthLagoonUrl = "https://www.earthlagoon.is/is";
 export const earthLagoonFaqUrl = "https://www.earthlagoon.is/faq?lang=en";
+export const geoSeaHoursUrl = "https://www.geosea.is/about-us/geosea";
+export const geoSeaEnglishHoursUrl = "https://www.geosea.is/en/about-us/geosea";
 const holidayEnd = "2027-01-02";
 
 const holidayHeader = "21 Dec 22 Dec 23 Dec 24 Dec 25 Dec 26 Dec 27 Dec 28 Dec 29 Dec 30 Dec 31 Dec 1 Jan 2 Jan";
@@ -113,6 +115,27 @@ export function parseEarthLagoonHours(html, faq, source) {
   };
 }
 
+export function parseGeoSeaHours(icelandic, english, source) {
+  const today = checkEdition(source);
+  assertCapturedLines(pageLines(load(icelandic)), [
+    "desember - 28. febrúar", "16:00 - 22:00 (mán-fimmt)", "10:00 - 22:00 (föst-sun)",
+    "Gestir geta notið baðanna til 21:45",
+  ]);
+  assertCapturedLines(pageLines(load(english)), [
+    "December 1st - February 28th", "16:00 - 22:00 (Monday - Thursday)", "12:00 - 22:00 (Friday - Sunday)",
+    "Gests are able to enjoy the baths", "until 21:45",
+  ]);
+  // Both operator pages agree on Monday–Thursday. The Friday–Sunday start and all festive dates are unresolved.
+  const winterWeek = Array.from({ length: 7 }, (_, day) => day < 4 ? [interval("16:00-21:45")] : null);
+  return {
+    hours: [
+      { ...regularHours("Vetraropnun lóns", "swim", winterWeek, today, EDITION_END, source), facilityOnly: true },
+      regularHours("Aðgangur háður framboði", "entry", Array(7).fill(null), today, EDITION_END, source),
+    ],
+    exceptions: CHRISTMAS_DATES.filter(date => date >= today).map(date => ({ from: date, to: date, unconfirmed: true })),
+  };
+}
+
 export const northIcelandVenuesForRefresh = () => [
   {
     slug: "thelamork", url: thelamorkUrl,
@@ -132,6 +155,15 @@ export const northIcelandVenuesForRefresh = () => [
       const [html, faq] = await Promise.all([earthLagoonUrl, earthLagoonFaqUrl]
         .map(url => fetchNordicSource(url, { fetchImpl })));
       return parseEarthLagoonHours(html, faq, source);
+    },
+  },
+  {
+    slug: "geosea", url: geoSeaHoursUrl,
+    async collect(source, _slug, { fetchImpl }) {
+      checkEdition(source);
+      const [icelandic, english] = await Promise.all([geoSeaHoursUrl, geoSeaEnglishHoursUrl]
+        .map(url => fetchNordicSource(url, { fetchImpl })));
+      return parseGeoSeaHours(icelandic, english, source);
     },
   },
 ];

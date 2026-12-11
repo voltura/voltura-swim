@@ -189,6 +189,12 @@ function applyReviewedSections(candidate, seed, checkedAt) {
       const gvendarlaugTuesdayReviewed = candidate.market === "is" && section.id === "is-gvendarlaug"
         && reviewed.sources.visit.url === "https://laugarholl.is/is/sundlaug"
         && reviewedNotes.some(note => note.includes("delays swimming-pool access until 19:00 on Tuesdays for cleaning"));
+      const geoSeaHoursReviewed = candidate.market === "is" && section.id === "is-geosea"
+        && reviewed.sources.visit.url === "https://www.geosea.is/about-us/geosea"
+        && reviewedNotes.some(note => note.includes("íslenska síðan opnun kl. 10:00 og enska kl. 12:00"));
+      const highlandSeasonReviewed = candidate.market === "is" && section.id === "is-highland-baths"
+        && reviewed.sources.visit.url === "https://highlandbase.is/highland-baths"
+        && reviewedNotes.some(note => note.startsWith("The baths page advertises public day entry 1 June to 31 October"));
       const priorNotes = (section.visit?.notes ?? []).filter(note =>
         !(grundarfjordurReviewed && note === "Winter hours per the official table: Mon–Fri 07:00–08:00 & 15:00–21:00, Sat 13:00–17:00, Sun closed — resolves the earlier ambiguous table layout.") &&
         !(byltaGymPassReviewed && note === "Kort gilda einnig í Bröttuhlíð á Patreksfirði.") &&
@@ -198,6 +204,8 @@ function applyReviewedSections(candidate, seed, checkedAt) {
         !(editionPriceReviewed && note === "Day visitors yes: non-residents 10,000 ISK/day, residents 4,350 ISK, free with a 30+ min treatment. Age 18+.") &&
         !(askjaPriceReviewed && note === "Admission 6,900 ISK, hotel guests 3,800 ISK; last admission 30 minutes before closing.") &&
         !(gvendarlaugTuesdayReviewed && note === "Þrif á þriðjudögum — laugin opnar aftur 18-22.") &&
+        !(geoSeaHoursReviewed && note === "Vetraropnun á forsíðu: mán-fim 16:00-22:00, fös-sun 12:00-22:00.") &&
+        !(highlandSeasonReviewed && note === "Almennur aðgangur frá 15. júní til 30. september. Athugaðu færð og lausa tíma.") &&
         !(thingholtPriceReviewed &&
           note === "Day visitors yes, 4,500 kr (groups of 6+ 4,700 kr incl. sparkling/beer). Age 18+; 12+ 08:00–11:00 with an adult."));
       section.visit = {
