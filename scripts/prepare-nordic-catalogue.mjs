@@ -36,6 +36,7 @@ import { isBrowserFallbackError, norwegianBrowserSource } from "./norwegian-brow
 import { fetchIcelandOfficialClosure, icelandOfficialClosures } from "./iceland-official-closure-status.mjs";
 import { fetchLaugardalslaugAmenityNotice, laugardalslaugId, replaceLaugardalslaugAmenityNotice } from "./reykjavik-amenity-notice.mjs";
 import { icelandPools } from "./iceland-pool-hours-registry.mjs";
+import { assertVisibleIcelandHoursDocument } from "./iceland-operating-notices.mjs";
 import { refreshReykjavikAdmission, reykjavikAdmissionUrl } from "./reykjavik-admission.mjs";
 import { danishPools } from "./danish-pool-hours-registry.mjs";
 import { adapterVenueIdentityMatches, assertPageVenueIdentity, danish42CohortIds,
@@ -761,6 +762,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     if (norwegian?.through && new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo" }).format(now) > norwegian.through) continue;
     const officialClosure = snapshot.market === "is" && icelandOfficialClosures.find(entry => entry.id === facility.id);
     const iceland = snapshot.market === "is" ? icelandPools.find(entry => entry.id === facility.id) : undefined;
+    if (iceland?.destination && !iceland.destination(facility,section)) continue;
     const danish = snapshot.market === "dk" ? danishPools.find(entry => entry.id === facility.id) : undefined;
     const finnish = snapshot.market === "fi" ? finnishPools.find(entry => entry.id === facility.id) : undefined;
     if (finnish?.matches && !finnish.matches(facility,section)) continue;
@@ -922,25 +924,44 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         // The 3 Hafnarfjörður venues never reach this branch: the
         // pre-existing hafnarfjordur handler above runs first for them.
         const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
-          if (iceland.collect) return iceland.collect(source, { fetchImpl });
-          const html = await fetchNordicSource(url, { fetchImpl });
+          const request = async (target, options) => {
+            const response = await fetchImpl(target, options);
+            if (response.headers.get("refresh") !== null) {
+              await response.body?.cancel();
+              throw new Error("Icelandic timetable response requests a redirect");
+            }
+            if (response.ok && /^text\/html\b/iu.test(response.headers.get("content-type") ?? "")) {
+              assertVisibleIcelandHoursDocument(await readSourceResponse(response.clone(), "html"));
+            }
+            return response;
+          };
+          if (iceland.collect) return iceland.collect(source, { fetchImpl: request });
+          const html = assertVisibleIcelandHoursDocument(await fetchNordicSource(url, { fetchImpl: request }));
           let extra;
           if (iceland.extra) {
             // Fjallabyggð’s two venue slices share the same reviewed posters.
-            if (!icelandSupplement.has(iceland.extra)) icelandSupplement.set(iceland.extra, iceland.extra({ fetchImpl }));
+            if (!icelandSupplement.has(iceland.extra)) icelandSupplement.set(iceland.extra, iceland.extra({ fetchImpl: request }));
             extra = await icelandSupplement.get(iceland.extra);
           } else if (iceland.extraUrl) {
-            extra = await fetchNordicSource(iceland.extraUrl, { fetchImpl });
+            extra = await fetchNordicSource(iceland.extraUrl, { fetchImpl: request });
           }
           return iceland.parse(html, source, facility.id, extra);
         }, icelandFailures, report);
         if (parsed === undefined) continue;
         if (!parsed.hours.length && !parsed.exceptions?.length) throw new Error("No usable timetable or dated exceptions");
+        const incumbent = Date.parse(section.sources.hours?.checkedAt ?? "");
+        if (Number.isFinite(incumbent) && Date.parse(source.checkedAt) < incumbent) continue;
+        if (iceland.owns && !iceland.owns(section,source,parsed)) continue;
+        const retainedGroups = parsed.hours.length ? parsed.hours : section.hours;
+        if (!retainsNamedDanishClosures(section,retainedGroups)) {
+          throw new Error("Verified named closure would lose its programme; keeping last-good");
+        }
+        const exceptions = parsed.preserveExistingExceptions ? section.exceptions
+          : preserveVerifiedClosures(section.exceptions,parsed.exceptions,retainedGroups);
         if (parsed.hours.length === 0) {
-          section.exceptions = parsed.exceptions;
+          section.exceptions = exceptions;
         } else {
-          Object.assign(section, { hours: parsed.hours,
-            exceptions: parsed.preserveExistingExceptions ? section.exceptions : parsed.exceptions ?? [], sources: {
+          Object.assign(section, { hours: parsed.hours,exceptions,sources: {
             ...section.sources, hours: source, ...(parsed.specialHours && { specialHours: parsed.specialHours }),
           } });
         }
