@@ -1332,6 +1332,17 @@
       "source": "https://akturum.dk/slotssobadet/",
       "publisher": "akturum.dk",
       "caption": "Bastu"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Slotss%C3%B8badet.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Slotss%C3%B8badet.jpg/960px-Slotss%C3%B8badet.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Slotss%C3%B8badet.jpg",
+      "publisher": "Leif Jørgensen",
+      "caption": "Slotssøbadet vid sjön Slotsø (2024-08-06)",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
     }
   ],
   "dk-marienlyst": [
@@ -2613,6 +2624,17 @@
       "source": "https://www.urheiluhallit.fi/hallit/makelanrinne/",
       "publisher": "Urheiluhallit",
       "caption": "Bastu för privat bokning"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/M%C3%A4kel%C3%A4nrinne_swimming_centre_on_an_evening_in_June_2026.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/M%C3%A4kel%C3%A4nrinne_swimming_centre_on_an_evening_in_June_2026.jpg/960px-M%C3%A4kel%C3%A4nrinne_swimming_centre_on_an_evening_in_June_2026.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:M%C3%A4kel%C3%A4nrinne_swimming_centre_on_an_evening_in_June_2026.jpg",
+      "publisher": "JIP",
+      "caption": "Mäkelänrinne simhall, exteriör (2026-06-24)",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
     }
   ],
   "fi-vuosaaren-uimahalli": [
@@ -4864,6 +4886,17 @@
       "source": "https://www.kuopio.fi/kohteet/kuntolaakson-uimahalli/",
       "publisher": "kuopio.fi",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Kuntolaakso_swimming_pool_%28Kuntolaakson_uimahalli%2C_Kuopio%2C_Finland%29_Aug_25%2C_2026.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Kuntolaakso_swimming_pool_%28Kuntolaakson_uimahalli%2C_Kuopio%2C_Finland%29_Aug_25%2C_2026.jpg/960px-Kuntolaakso_swimming_pool_%28Kuntolaakson_uimahalli%2C_Kuopio%2C_Finland%29_Aug_25%2C_2026.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Kuntolaakso_swimming_pool_%28Kuntolaakson_uimahalli%2C_Kuopio%2C_Finland%29_Aug_25%2C_2026.jpg",
+      "publisher": "Lasse Keskinen",
+      "caption": "Kuntolaakson uimahalli, huvudentrén (2026-08-25)",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
     }
   ],
   "fi-utsjoen-uimahalli": [
