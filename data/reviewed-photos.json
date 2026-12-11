@@ -447,6 +447,32 @@
       "caption": "Relaxavdelningen på Munktellbadet, 2016"
     }
   ],
+  "medley-taby-simhall": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/T%C3%A4by_Simhall_-_Entr%C3%A9.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/T%C3%A4by_Simhall_-_Entr%C3%A9.jpg/960px-T%C3%A4by_Simhall_-_Entr%C3%A9.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:T%C3%A4by_Simhall_-_Entr%C3%A9.jpg",
+      "publisher": "Anass Sedrati / Wikimedia Commons",
+      "caption": "Huvudentrén till Täby simhall, januari 2025",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/T%C3%A4by_Simhall_-_Main_Pool.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/T%C3%A4by_Simhall_-_Main_Pool.jpg/960px-T%C3%A4by_Simhall_-_Main_Pool.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:T%C3%A4by_Simhall_-_Main_Pool.jpg",
+      "publisher": "Anass Sedrati / Wikimedia Commons",
+      "caption": "Stora bassängen sedd från sittplatserna, januari 2025",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
   "mellanselsbadet": [
     {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Mellansel%2C_utomhusbad.jpg/960px-Mellansel%2C_utomhusbad.jpg",
