@@ -226,7 +226,8 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
   </article>`;
   const place = found.district || facility.municipality;
   const featureTag = (key: AmenityKey) => `<span class="feature" data-pill>${icon(key, 16)}${e(amenityLabel(key))}</span>`;
-  const hoursLabel = planned ? t("plannedHours", { day: formattedDate(planned.date, locale, { day: "numeric", month: "short" }) }) : t("todayHours");
+  const hoursLabel = planned ? t("plannedHours", { day: formattedDate(planned.date, locale, { day: "numeric", month: "short" }) })
+    : t(entry.entryUnknown || entry.kind === "unconfirmed" ? "swimming" : "todayHours");
   const photo = thumbnails.get(found.id) ?? sections.map(section => thumbnails.get(section.id)).find(Boolean);
   const hosted = photo && cardThumbnails?.[photo.url];
   const thumbnailUrl = hosted ? hosted + "-400.webp" : import.meta.env?.DEV ? photo?.preview : undefined;
@@ -389,7 +390,7 @@ function sectionHours(section: Section, facility: Facility, ctx: ViewContext, sh
     ${section.address ? `<p class="muted">${e(section.address)}</p>` : ""}
     ${reservationOnly ? (booking?.length ? `<ul class="links">${booking.map(link =>
       `<li><a href="${href(link.url)}" target="_blank" rel="noopener">${sourceSpan(link.title, locale)}</a></li>`).join("")}</ul>` : "")
-      : showToday ? `<div class="section-today"><strong>${e(t("todayHours"))}</strong>${intervals(publicToday, t)}</div>` : ""}
+      : showToday ? `<div class="section-today"><strong>${e(t(status.today.length && (status.entryUnknown || status.kind === "unconfirmed") ? "swimming" : "todayHours"))}</strong>${intervals(publicToday, t)}</div>` : ""}
     ${sourceDetails ? `<p class="muted hours-source">${sourceDetails}</p>` : ""}
     ${entryHours.length ? `<details class="entry"><summary>${e(t("publicHours"))}</summary>${entryHours.map(group => weekly(section, [group], ctx)).join("")}</details>` : ""}
     ${swimProgrammes.map(programme => weekly(section, programme, ctx)).join("")}

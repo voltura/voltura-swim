@@ -493,6 +493,22 @@
               "caption": "Utomhuspool",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://reykjavik.is/sundlaugar/gjaldskra",
+              "checkedAt": "2026-12-11T09:22:24.977Z",
+              "title": "Gjaldskrá sundlauga",
+              "scope": "Stakt gjald í sund frá 8. desember 2026",
+              "prices": [
+                "Fullorðnir 2.100 ISK",
+                "Börn 0–9 ára í fylgd fá frítt",
+                "Börn 10–17 ára 400 ISK"
+              ],
+              "terms": [
+                "Ókeypis aðgangur fyrir börn og ungmenni með lögheimili í Reykjavík gegn framvísun aðgangskorts þar sem við á."
+              ]
+            }
           ]
         }
       ]
@@ -2081,6 +2097,22 @@
               "caption": "Utomhuspool",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://reykjavik.is/sundlaugar/gjaldskra",
+              "checkedAt": "2026-12-11T09:22:24.977Z",
+              "title": "Gjaldskrá sundlauga",
+              "scope": "Stakt gjald í sund frá 8. desember 2026",
+              "prices": [
+                "Fullorðnir 2.100 ISK",
+                "Börn 0–9 ára í fylgd fá frítt",
+                "Börn 10–17 ára 400 ISK"
+              ],
+              "terms": [
+                "Ókeypis aðgangur fyrir börn og ungmenni með lögheimili í Reykjavík gegn framvísun aðgangskorts þar sem við á."
+              ]
+            }
           ]
         }
       ]
@@ -2505,6 +2537,22 @@
               "publisher": "Reykjavíkurborg",
               "caption": "Utomhuspool",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://reykjavik.is/sundlaugar/gjaldskra",
+              "checkedAt": "2026-12-11T09:22:24.977Z",
+              "title": "Gjaldskrá sundlauga",
+              "scope": "Stakt gjald í sund frá 8. desember 2026",
+              "prices": [
+                "Fullorðnir 2.100 ISK",
+                "Börn 0–9 ára í fylgd fá frítt",
+                "Börn 10–17 ára 400 ISK"
+              ],
+              "terms": [
+                "Ókeypis aðgangur fyrir börn og ungmenni með lögheimili í Reykjavík gegn framvísun aðgangskorts þar sem við á."
+              ]
             }
           ]
         }
@@ -3409,6 +3457,22 @@
               "publisher": "Reykjavíkurborg",
               "caption": "Utomhuspool",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://reykjavik.is/sundlaugar/gjaldskra",
+              "checkedAt": "2026-12-11T09:22:24.977Z",
+              "title": "Gjaldskrá sundlauga",
+              "scope": "Stakt gjald í sund frá 8. desember 2026",
+              "prices": [
+                "Fullorðnir 2.100 ISK",
+                "Börn 0–9 ára í fylgd fá frítt",
+                "Börn 10–17 ára 400 ISK"
+              ],
+              "terms": [
+                "Ókeypis aðgangur fyrir börn og ungmenni með lögheimili í Reykjavík gegn framvísun aðgangskorts þar sem við á."
+              ]
             }
           ]
         }
@@ -6405,6 +6469,22 @@
               "caption": "Utomhuspool",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://reykjavik.is/sundlaugar/gjaldskra",
+              "checkedAt": "2026-12-11T09:22:24.977Z",
+              "title": "Gjaldskrá sundlauga",
+              "scope": "Stakt gjald í sund frá 8. desember 2026",
+              "prices": [
+                "Fullorðnir 2.100 ISK",
+                "Börn 0–9 ára í fylgd fá frítt",
+                "Börn 10–17 ára 400 ISK"
+              ],
+              "terms": [
+                "Ókeypis aðgangur fyrir börn og ungmenni með lögheimili í Reykjavík gegn framvísun aðgangskorts þar sem við á."
+              ]
+            }
           ]
         }
       ]
@@ -7547,6 +7627,22 @@
               "caption": "Utomhuspool",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://reykjavik.is/sundlaugar/gjaldskra",
+              "checkedAt": "2026-12-11T09:22:24.977Z",
+              "title": "Gjaldskrá sundlauga",
+              "scope": "Stakt gjald í sund frá 8. desember 2026",
+              "prices": [
+                "Fullorðnir 2.100 ISK",
+                "Börn 0–9 ára í fylgd fá frítt",
+                "Börn 10–17 ára 400 ISK"
+              ],
+              "terms": [
+                "Ókeypis aðgangur fyrir börn og ungmenni með lögheimili í Reykjavík gegn framvísun aðgangskorts þar sem við á."
+              ]
+            }
           ]
         }
       ]
@@ -8200,14 +8296,124 @@
           ],
           "spaName": "Earth Lagoon Mývatn",
           "spaSource": "https://www.earthlagoon.is/is",
-          "hours": [],
+          "hours": [
+            {
+              "label": "Vetraropnun lóns",
+              "kind": "swim",
+              "week": [
+                [
+                  {
+                    "start": 720,
+                    "end": 1300
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1300
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1300
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1300
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1300
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1300
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1300
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.earthlagoon.is/faq?lang=en",
+                "checkedAt": "2026-12-11T09:22:24.977Z"
+              },
+              "notes": [],
+              "facilityOnly": true
+            },
+            {
+              "label": "Aðgangur háður lausum skápum",
+              "kind": "entry",
+              "week": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-01-31",
+              "source": {
+                "url": "https://www.earthlagoon.is/faq?lang=en",
+                "checkedAt": "2026-12-11T09:22:24.977Z"
+              },
+              "notes": []
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": []
+            }
+          ],
           "notices": [],
           "pools": [
             {
               "name": "Lón",
-              "kind": "leisure"
+              "kind": "leisure",
+              "temperature": [
+                36,
+                40
+              ],
+              "temperatureSource": {
+                "url": "https://www.earthlagoon.is/faq?lang=en",
+                "checkedAt": "2026-12-11T09:22:24.977Z"
+              }
             }
           ],
           "amenities": {
@@ -8240,10 +8446,10 @@
               }
             },
             "accessible": {
-              "available": null,
+              "available": true,
               "source": {
-                "url": "https://www.earthlagoon.is/is",
-                "checkedAt": "2026-12-10T21:30:00.000Z"
+                "url": "https://www.earthlagoon.is/faq?lang=en",
+                "checkedAt": "2026-12-11T09:22:24.977Z"
               }
             },
             "cafe": {
@@ -8259,19 +8465,19 @@
           "sources": {
             "hours": {
               "url": "https://www.earthlagoon.is/is",
-              "checkedAt": ""
+              "checkedAt": "2026-12-11T09:22:24.977Z"
             },
             "facts": {
               "url": "https://www.earthlagoon.is/is",
               "checkedAt": "2026-12-10T21:30:00.000Z"
             },
             "poolMeasurements": {
-              "url": "https://www.earthlagoon.is/is",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.earthlagoon.is/faq?lang=en",
+              "checkedAt": "2026-12-11T09:22:24.977Z"
             },
             "visit": {
-              "url": "https://www.earthlagoon.is/is",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "url": "https://www.earthlagoon.is/faq?lang=en",
+              "checkedAt": "2026-12-11T09:22:24.977Z"
             }
           },
           "visit": {
@@ -8281,7 +8487,12 @@
               "Lón 36-40°C, brennisteinsríkt; náttúrulegt gufubað / gufuhellir (gufa 45°C að meðaltali, 100% raki) — engin þurr sauna skráð.",
               "Earth Bistro; nudd 30-60 mín; KYRRÐ-flokkur með einkalóni, hvíldarrými og arinstofu.",
               "Opið daglega 12:00-22:00; jól: 24./25./31. des 12:00-16:00, 1. jan lokað.",
-              "Bókun á netinu, verð breytilegt eftir tíma; börn 5 ára og yngri frítt með fullorðnum."
+              "Bókun á netinu, verð breytilegt eftir tíma; börn 5 ára og yngri frítt með fullorðnum.",
+              "Á venjulegum vetrardögum þarf að fara úr lóninu kl. 21:40 og yfirgefa húsið fyrir kl. 22:00.",
+              "Á jólum 2026 er húsið opið 12:00–16:00 24., 25. og 31. desember. Sérstakur tími til að fara úr vatni er óstaðfestur. Lokað 1. janúar 2027.",
+              "Mælt er með bókun. Tekið er á móti gestum án bókunar ef skápar eru lausir. Hópar með 10 gesti eða fleiri eru beðnir um að bóka fyrirfram.",
+              "Lónið er aðgengilegt hjólastólum og hægt er að fá hjólastól milli sturtu og lóns. Hafið samband við staðinn varðandi aðferðina við að komast ofan í vatnið.",
+              "Lónið er um 1,2 m djúpt að meðaltali og mest 1,3 m. Læstur skápur fylgir aðgangi."
             ],
             "links": [
               {
@@ -8291,6 +8502,10 @@
               {
                 "title": "Upplýsingar um aðstöðuna",
                 "url": "https://laug.is/laug/myvatn-nature-baths"
+              },
+              {
+                "title": "Spurningar um aðgang, bókun og aðstöðu",
+                "url": "https://www.earthlagoon.is/faq?lang=en"
               }
             ]
           },
@@ -13027,6 +13242,22 @@
               "publisher": "Akigka · CC BY-SA 4.0",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://reykjavik.is/sundlaugar/gjaldskra",
+              "checkedAt": "2026-12-11T09:22:24.977Z",
+              "title": "Gjaldskrá sundlauga",
+              "scope": "Stakt gjald í sund frá 8. desember 2026",
+              "prices": [
+                "Fullorðnir 2.100 ISK",
+                "Börn 0–9 ára í fylgd fá frítt",
+                "Börn 10–17 ára 400 ISK"
+              ],
+              "terms": [
+                "Ókeypis aðgangur fyrir börn og ungmenni með lögheimili í Reykjavík gegn framvísun aðgangskorts þar sem við á."
+              ]
+            }
           ]
         }
       ]
@@ -14783,6 +15014,18 @@
               "publisher": "grundarfjordur.is",
               "caption": "Utomhuspool",
               "cover": true
+            },
+            {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Grundarfj%C3%B6r%C3%B0ur_Swimming_Pool.jpg",
+              "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Grundarfj%C3%B6r%C3%B0ur_Swimming_Pool.jpg/960px-Grundarfj%C3%B6r%C3%B0ur_Swimming_Pool.jpg",
+              "source": "https://commons.wikimedia.org/wiki/File:Grundarfj%C3%B6r%C3%B0ur_Swimming_Pool.jpg",
+              "publisher": "Chr Grundo",
+              "caption": "Flygvy över simbassängen, barnbassängen och de varma baden",
+              "license": {
+                "name": "CC BY-SA 4.0",
+                "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+              },
+              "cover": false
             }
           ]
         }
@@ -24525,8 +24768,8 @@
           ],
           "hours": [
             {
-              "kind": "swim",
               "label": "Vetraropnun",
+              "kind": "swim",
               "week": [
                 [
                   {
@@ -24566,17 +24809,17 @@
                   }
                 ]
               ],
-              "notes": [],
+              "validFrom": "2026-12-11",
+              "validTo": "2027-06-05",
               "source": {
                 "url": "https://www.horgarsveit.is/is/thjonusta/ithrottir-og-tomstundarstarf/ithrottamidstodin-a-thelamork",
-                "checkedAt": "2026-12-07T23:50:41.372Z"
+                "checkedAt": "2026-12-11T09:22:24.977Z"
               },
-              "validFrom": "2026-09-01",
-              "validTo": "2027-06-05"
+              "notes": []
             },
             {
-              "kind": "swim",
               "label": "Sumaropnun",
+              "kind": "swim",
               "week": [
                 [
                   {
@@ -24621,13 +24864,13 @@
                   }
                 ]
               ],
-              "notes": [],
+              "validFrom": "2027-06-06",
+              "validTo": "2027-08-23",
               "source": {
                 "url": "https://www.horgarsveit.is/is/thjonusta/ithrottir-og-tomstundarstarf/ithrottamidstodin-a-thelamork",
-                "checkedAt": "2026-12-07T23:50:41.372Z"
+                "checkedAt": "2026-12-11T09:22:24.977Z"
               },
-              "validFrom": "2027-06-06",
-              "validTo": "2027-08-23"
+              "notes": []
             }
           ],
           "holidays": [],
@@ -24635,27 +24878,58 @@
             {
               "from": "2026-12-24",
               "to": "2026-12-24",
-              "unconfirmed": true
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 720
+                }
+              ]
             },
             {
               "from": "2026-12-25",
               "to": "2026-12-25",
-              "unconfirmed": true
+              "kind": "swim",
+              "intervals": []
             },
             {
               "from": "2026-12-26",
               "to": "2026-12-26",
-              "unconfirmed": true
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1080
+                }
+              ]
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1080
+                }
+              ]
             },
             {
               "from": "2026-12-31",
               "to": "2026-12-31",
-              "unconfirmed": true
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 600,
+                  "end": 720
+                }
+              ]
             },
             {
               "from": "2027-01-01",
               "to": "2027-01-01",
-              "unconfirmed": true
+              "kind": "swim",
+              "intervals": []
             }
           ],
           "notices": [],
@@ -24751,7 +25025,7 @@
           "sources": {
             "hours": {
               "url": "https://www.horgarsveit.is/is/thjonusta/ithrottir-og-tomstundarstarf/ithrottamidstodin-a-thelamork",
-              "checkedAt": "2026-12-07T23:50:41.372Z"
+              "checkedAt": "2026-12-11T09:22:24.977Z"
             },
             "facts": {
               "url": "https://www.horgarsveit.is/is/thjonusta/ithrottir-og-tomstundarstarf/ithrottamidstodin-a-thelamork",
@@ -24763,14 +25037,20 @@
             },
             "visit": {
               "url": "https://www.horgarsveit.is/is/thjonusta/ithrottir-og-tomstundarstarf/ithrottamidstodin-a-thelamork",
-              "checkedAt": "2026-12-10T21:30:00.000Z"
+              "checkedAt": "2026-12-11T09:22:24.977Z"
+            },
+            "specialHours": {
+              "url": "https://www.visitakureyri.is/static/files/2012-VISIT/pdf/activities-and-opening-hours-christmas-new-year-2026-upda.pdf",
+              "checkedAt": "2026-12-11T09:22:24.977Z"
             }
           },
           "visit": {
             "notes": [
               "Ein heitasta sundlaug landsins, alltaf 33-35°C; tveir heitir pottar 38-40°C og 40-42°C; vaðlaug (sumar), lendingarlaug rennibrautar 36-38°C, vatnsgufubað 44-46°C, kaldur pottur — engin þurr sauna skráð.",
               "Aðgangur keyptur á netinu ('Kaupa aðgang'); vetrarföstudagar lokaðir.",
-              "Einnig þekkt sem Jónasarlaug."
+              "Einnig þekkt sem Jónasarlaug.",
+              "Börn yngri en 10 ára þurfa fylgd sundfærs einstaklings sem er að minnsta kosti 15 ára. Að jafnaði mega tvö börn fylgja hverjum fylgdarmanni. Foreldrar og forsjáraðilar eru undanþegnir fjöldatakmörkuninni.",
+              "Samkvæmt gjaldskrá 2026 kostar eitt sund 1.300 ISK fyrir fullorðna (16 ára og eldri samkvæmt gjaldskránni)."
             ],
             "links": [
               {
@@ -24784,6 +25064,14 @@
               {
                 "title": "Opnunartími",
                 "url": "https://www.horgarsveit.is/is/thjonusta/ithrottir-og-tomstundarstarf/ithrottamidstodin-a-thelamork"
+              },
+              {
+                "title": "Jóla- og áramótaopnun 2026–27",
+                "url": "https://www.visitakureyri.is/static/files/2012-VISIT/pdf/activities-and-opening-hours-christmas-new-year-2026-upda.pdf"
+              },
+              {
+                "title": "Myndir af Þelamerkurlaug",
+                "url": "https://sundlaugar.is/sundlaugasafn/thelamerkurlaug/"
               }
             ]
           },
@@ -25711,6 +25999,22 @@
               "publisher": "Reykjavíkurborg",
               "caption": "Utomhuspool",
               "cover": false
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://reykjavik.is/sundlaugar/gjaldskra",
+              "checkedAt": "2026-12-11T09:22:24.977Z",
+              "title": "Gjaldskrá sundlauga",
+              "scope": "Stakt gjald í sund frá 8. desember 2026",
+              "prices": [
+                "Fullorðnir 2.100 ISK",
+                "Börn 0–9 ára í fylgd fá frítt",
+                "Börn 10–17 ára 400 ISK"
+              ],
+              "terms": [
+                "Ókeypis aðgangur fyrir börn og ungmenni með lögheimili í Reykjavík gegn framvísun aðgangskorts þar sem við á."
+              ]
             }
           ]
         }

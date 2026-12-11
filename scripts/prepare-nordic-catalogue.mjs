@@ -24,6 +24,7 @@ import { isBrowserFallbackError, norwegianBrowserSource } from "./norwegian-brow
 import { fetchIcelandOfficialClosure, icelandOfficialClosures } from "./iceland-official-closure-status.mjs";
 import { fetchLaugardalslaugAmenityNotice, laugardalslaugId, replaceLaugardalslaugAmenityNotice } from "./reykjavik-amenity-notice.mjs";
 import { icelandPools } from "./iceland-pool-hours-registry.mjs";
+import { refreshReykjavikAdmission, reykjavikAdmissionUrl } from "./reykjavik-admission.mjs";
 import { danishPools } from "./danish-pool-hours-registry.mjs";
 import { finnishPools } from "./finnish-pool-hours-registry.mjs";
 import { isLahtiVisitorDestination, isLahtiVisitorReview } from "./lahti-visitor-facts.mjs";
@@ -575,6 +576,13 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       candidate.generatedAt = checkedAt;
     } catch (error) {
       report(`${facility.name} · ${url}${supplementaryUrl ? " · " + supplementaryUrl : ""} · ${sourceDiagnostic(error.message)}`);
+    }
+  }
+  if (snapshot.market === "is" && canStartSource()) {
+    try {
+      if (await refreshReykjavikAdmission(candidate, reviewedSeed, checkedAt, requiredPage)) candidate.generatedAt = checkedAt;
+    } catch (error) {
+      report(`Reykjavík swimming pools · ${reykjavikAdmissionUrl} · ${sourceDiagnostic(error.message)}`);
     }
   }
   // No coverage threshold: publish whatever refreshed. A failed venue
