@@ -62,7 +62,7 @@ test("Jokihelmi exact live holiday, source/identity/facts and linked municipal p
   const feature=steady.facilities.find(f=>f.id===jokihelmiId);
   for (const [date,intervals] of [["2026-12-15",spans([390,570],[840,1170])],["2027-01-06",spans([840,1050])]]) {
     assert.deepEqual(statusTimetables(feature,[now],next,true,date),
-      [{scope:"Yleisuinti",windows:intervals,access:"unconfirmed",checkedAt:next.toISOString(),stale:false}]);
+      [{scope:"Yleisuinti",needsScope:true,windows:intervals,access:"unconfirmed",checkedAt:next.toISOString(),stale:false}]);
     assert.deepEqual(plannedSwimWindows(now,now.hours[0],next,{date,minute:850,duration:20}),[]);
   }
   for(const date of ["2026-12-18","2026-12-24","2026-12-27"])
@@ -93,7 +93,17 @@ test("Jokihelmi exact live holiday, source/identity/facts and linked municipal p
   const header=$("header .header-top").get(0).sourceCodeLocation.startTag.endOffset;
   const a=$("main article a").first().get(0).sourceCodeLocation.attrs.href;
   const alert='<aside role="alert"><h3>6. tammikuuta</h3><p>Suljettu koko päivän.</p></aside>';
+  const changePanel=(id,change)=>{
+    const panel=$("#"+id).get(0).sourceCodeLocation;
+    const old=html.slice(panel.startOffset,panel.endOffset), changed=change(old);
+    assert.notEqual(changed,old,id);
+    return html.slice(0,panel.startOffset)+changed+html.slice(panel.endOffset);
+  };
   const cases=[
+    changePanel("aukioloajat",old=>old.replace("20:00","21:00")),
+    changePanel("aikuiset",old=>old.replace("5,00","6,00")),
+    changePanel("aukioloajat",old=>old.replace("hidden",'hidden style="display:none!important"')),
+    html.replace('aria-controls="aukioloajat"','aria-controls="kuntosali"'),
     html.replace("</head>",'<meta http-equiv="refresh" content="0;url=/suljettu"></head>'),
     html.replace("</head>","<style>main.site-main{display:none!important}</style></head>"),
     html.replace(/<body\b/u,"<body hidden"),html.replace(/<html\b/u,"<html inert"),
