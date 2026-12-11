@@ -578,9 +578,9 @@ const editionEvidence = {
   "dk-vinderup-svoemmehal": ["7b5a23393c8228067eb56f610e028c3d0ce6e0da966c6a2cd53e548d00c07f79"],
   "dk-ikast-svoemmecenter": ["36681df3d8fb4e66576324c21d36c1d1ca131182e2d9a4074e55fd80845f82a5","0c630c20f817a876994d2fd18e15d919ea3b4397d68de8b4989ee1d6509e291a"],
   "dk-struer-svoemmehal": ["e55219853fb58c23dee5e10b9f73a3a0f3ba9c7f76f259daeaef2d76e71eccd4"],
-  "dk-sydthy-svoemmebad": ["4b47e356eea97a63f11b826988ada830d3d9692ca89018ddd181cc9267d4ede0"],
+  "dk-sydthy-svoemmebad": ["35f97f993f26fdaaab02623e4eff62d289e698782ceac573aef0505cb0a0c541"],
   "dk-thyhallens-svoemmecenter": ["4d206679b54543db52b388c531ccc66186fcb6cdbef1d4b331cfa35a3df3bab4"],
-  "dk-bjerringbro-svoemmehal": ["c6b739fdb7378d42779b6e26fbc20352d5736f402d6b1473e43122700ebf1a23"],
+  "dk-bjerringbro-svoemmehal": ["8853dde225c39b0351251a3869ed2f535656333e0a404015b4a0e98b13dc2fea"],
   "dk-skals-idraetscenter": ["0b252504a38373f75b9cd729ac69006fd64f2ee05d6d1dcdc89aebdcd9530051"],
   "dk-lystrup-svoemmehal": ["408f608d622752b49155ce380692a17aad9ba38c1c33801146788e637779485f"],
   "dk-braedstrup-svoemmehal": ["988b72d22ac3c17ff6e458b8bdfe9330378f017d206623a2ce343cc24b6d89e4"],
@@ -745,6 +745,25 @@ function projectEdition(entry, source) {
       replace(publicProgramme, row => shorten(row, 30));
       groups[0] = { ...groups[0], week: groups[0].week.map(day => day?.map(value => ({...value,end:value.end - 30})) ?? null) };
       break;
+    case "dk-bjerringbro-svoemmehal": {
+      // The pinned operator edition adds a separate dated swimming-pool
+      // column for Christmas. The sauna hours do not follow that column.
+      const christmasRows = [
+        ["2026-12-22", [[360, 720]]], ["2026-12-23", [[960, 1260]]], ["2026-12-24", [[540, 780]]],
+        ["2026-12-25", []], ["2026-12-26", []], ["2026-12-27", [[600, 960]]], ["2026-12-28", [[600, 1200]]],
+        ["2026-12-29", [[600, 1200]]], ["2026-12-30", [[600, 1200]]], ["2026-12-31", []],
+        ["2027-01-01", [[660, 900]]], ["2027-01-02", [[420, 540], [720, 960]]], ["2027-01-03", [[600, 960]]],
+      ];
+      schedule.splice(0, schedule.length,
+        ...christmasRows.map(([date, times]) => ({
+          from: date, to: date, kind: "swim", intervals: times.map(([start, end]) => ({ start, end: end - 15 })),
+        })),
+        { from: "2026-12-22", to: "2027-01-03", kind: "swim", label: "Stillesvømning (+15 år)", intervals: [] });
+      for (const group of groups) {
+        group.week = group.week.map(day => day?.map(value => ({ ...value, end: value.end - 15 })) ?? null);
+      }
+      break;
+    }
     case "dk-grindsted-svoemmehal":
       replace(publicProgramme);
       break;

@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { load } from "cheerio";
+import { fetchNordicSource } from "./nordic-source-resilience.mjs";
 
 const base = "https://idraet.gladsaxe.dk/idraetsanlaeg/";
 const outdoor = "https://idraet.gladsaxe.dk/aktiviteter/friluftsbadet";
@@ -11,6 +12,25 @@ const from = "2026-12-11";
 const to = "2026-12-31";
 const lastReview = "2027-01-04";
 const norm = text => text.replace(/\s+/gu, " ").trim();
+
+export const gladsaxeOutdoorId = "dk-gladsaxe-friluftsbad";
+export const gladsaxeOutdoorUrl = outdoor;
+
+export async function collectGladsaxeOutdoorEvidence(checkedAt, fetchImpl) {
+  const $ = load(await fetchNordicSource(outdoor, { fetchImpl }));
+  const copy = norm($("main").text());
+  const from = "2026-10-01", to = "2027-04-01";
+  const today = calendar.format(new Date(checkedAt));
+  if ($('link[rel="canonical"]').attr("href") !== outdoor || norm($("main h1").text()) !== "Friluftsbadet" ||
+      !copy.includes("Friluftsbadet er åbent for vinterbadning.") ||
+      !copy.includes("(for sæsonen 1. oktober 2026 til 1. april 2027)") ||
+      !copy.includes("vinterbade i Gladsaxe Friluftsbad og benytte saunaen ved køb af sæsonabonnement") ||
+      today < from || today > to) {
+    throw new Error("Gladsaxe Friluftsbad winter access needs a current source edition");
+  }
+  // The listed weekday times apply to the sauna, not to the outdoor pool.
+  return { status: { url: outdoor, checkedAt }, notice: { text: "Vinterbadning med sæsonabonnement.", url: outdoor, from, to } };
+}
 
 const commonHoliday = {
   "2026-12-24": [], "2026-12-25": [], "2026-12-31": [], "2027-01-01": [],

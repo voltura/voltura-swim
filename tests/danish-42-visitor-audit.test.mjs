@@ -194,11 +194,14 @@ test("danish 42 reseed: Ikast and Holstebro Christmas programmes match the opera
     assert.deepEqual(holstebroDay(date).intervals, [{ start: 480, end: 1080 }], date);
   }
   assert.equal(holstebroDay("2027-01-04"), undefined);
-  // Bjerringbro Christmas programme could not be verified on any official
-  // page; the dates stay unconfirmed, never asserted open or closed.
-  for (const exception of exceptionsOf("dk-bjerringbro-svoemmehal")) {
-    assert.equal(exception.unconfirmed, true, exception.from);
-  }
+  // The newly published pool column supersedes the older unknown dates.
+  const bjerringbro = exceptionsOf("dk-bjerringbro-svoemmehal");
+  const bjerringbroDay = date => bjerringbro.find(entry => entry.from === date && !entry.label);
+  assert.deepEqual(bjerringbroDay("2026-12-24").intervals, [{ start: 540, end: 765 }]);
+  assert.deepEqual(bjerringbroDay("2026-12-25").intervals, []);
+  assert.deepEqual(bjerringbroDay("2027-01-01").intervals, [{ start: 660, end: 885 }]);
+  assert.deepEqual(bjerringbroDay("2027-01-02").intervals, [{ start: 420, end: 525 }, { start: 720, end: 945 }]);
+  assert.ok(bjerringbro.some(entry => entry.label === "Stillesvømning (+15 år)" && entry.intervals?.length === 0));
 });
 
 test("danish 42 reseed: holiday programme pages are fetched fail-closed", async () => {
