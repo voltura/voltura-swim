@@ -105,6 +105,8 @@ export const english = {
   hour: "Hour", minute: "Minute", quarterHours: "Quarter hours", otherMinutes: "Other minutes",
   planIntro: "Choose when you want to arrive to find pools admitting swimmers at that time.",
   plannedHours: "Entry hours for {day}", hoursMayChange: "Hours may change.",
+  publishedTimetable: "Published hours: {hours}", savedTimetable: "Saved hours: {hours}",
+  timetableEntryUnknown: "Entry unconfirmed", timetableCheckBooking: "Check booking",
   comingSoon: "Opening soon", operator: "Operator", allOperators: "All operators", filterByOperator: "Show pools operated by {operator}",
   searchOperators: "Search operators", searchCounties: "Search counties", searchMunicipalities: "Search municipalities", noPickerMatches: "No matches.",
   location: "Location", county: "County", allCounties: "All counties", municipality: "Municipality", allMunicipalities: "All municipalities",
