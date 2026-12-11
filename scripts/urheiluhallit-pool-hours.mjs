@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { scopedUrheiluhallitPools } from "./urheiluhallit-scoped-pool-hours.mjs";
 
 const base = "https://www.urheiluhallit.fi/aukioloajat/";
 const from = "2026-12-10";
@@ -84,4 +85,4 @@ export function parseUrheiluhallitPool(html, source, id) {
   };
 }
 
-export const urheiluhallitPools = [...venues].map(([id, { url }]) => ({ id, url, parse: parseUrheiluhallitPool }));
+export const urheiluhallitPools = [...venues].map(([id, { url }]) => ({ id, url, parse: parseUrheiluhallitPool })).concat(scopedUrheiluhallitPools);
