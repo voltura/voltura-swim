@@ -80,7 +80,7 @@ test("danish 42 identity: match applies hours, facts and prices normally", async
   });
   const after = result.facilities[0].sections[0];
   assert.equal(after.sources.hours.checkedAt, now.toISOString()); // live refresh applied
-  assert.deepEqual(after.admission[0].prices, ["Voksen: 1 kr"]);
+  assert.deepEqual(after.admission[0].prices, ["Voksen: 999 kr"]);
   assert.equal(after.amenities.sauna.available, false);
   assert.ok(after.visit.notes.includes("Identity gate test note"));
 });
