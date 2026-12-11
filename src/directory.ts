@@ -125,6 +125,7 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
     })).sort((a, b) => a.km - b.km) : [];
     const closest = entrances[0];
     return [{ facility, sections: availableSections, sectionStatuses, status, poolSetting: filters.environment, km: closest?.km ?? Infinity,
+      showStatusTimetables: !plan && !filters.open && !filters.length && !filters.temperature,
       nearestSection: closest && Number.isFinite(closest.km) ? closest.section : undefined, planned: plan, planMatches, laneInfo,
       plannedLength: plan ? filters.length : 0, plannedTemperature: plan ? filters.temperature : 0 }];
   });
