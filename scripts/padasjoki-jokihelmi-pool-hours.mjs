@@ -1,0 +1,163 @@
+import { createHash } from "node:crypto";
+import { isDeepStrictEqual as same } from "node:util";
+import { load } from "cheerio";
+import { fetchSourceResponse, readSourceResponse } from "./source-response.mjs";
+import { swimmingLength } from "../src/model.ts";
+
+export const jokihelmiUrl="https://www.padasjoki.fi/hyvinvointi-ja-kulttuuri/vapaa-aika-ja-liikunta/uimahalli-jokihelmi";
+export const jokihelmiId="fi-padasjoen-uimahalli-jokihelmi";
+const lipas="https://api.lipas.fi/v1/sports-places/505931";
+const point=[61.3511436961415,25.281539141917];
+const from="2026-12-11", through="2027-01-10";
+const clock=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Helsinki"});
+const name="Padasjoen uimahalli Jokihelmi";
+const gallery=[
+  ["Kunnan kuva: uintiallas ja harjoitusvälineet","https://www.padasjoki.fi/media/20230608_110437-scaled.jpg"],
+  ["Kunnan kuva: uimahallin allasnäkymä","https://www.padasjoki.fi/media/20220302_105516-scaled.jpg"],
+];
+const norms=text=>text.replace(/\s+/gu," ").trim();
+const sha=data=>createHash("sha256").update(JSON.stringify(data)).digest("hex");
+const fail=scope=>{throw new Error("Jokihelmi: "+scope+" muuttunut; tarkista lähde uudelleen");};
+const cssRevision="7814bbf366ee8793a111355d28861025123450d0d0d30d1c705ec8112e0bd83e";
+const reviewedProjection="8c5c3e464ecc7295cd6c0ada6b6911b837e3dd73df11180bcfcfdeffd072ac93";
+const closedUi = tag=>tag.is("script,style,noscript,template,iframe,[hidden],[inert],[aria-hidden=true i],.hidden,.d-none")||
+  /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!important)?\s*(?:;|$)/iu.test(tag.attr("style")??"");
+export function jokihelmiProjection(html) {
+  const $=load(html??""), root=$("body > #page.site"), main=root.find("> .site-content > main.site-main");
+  const article=main.find("article.article-content"), canonical=$('head > link[rel~=canonical i]'), og=$('head > meta[property="og:url"]');
+  const footer=root.children("footer#colophon.site-footer"), header=root.children("header.site-header");
+  const bodyClass="wp-singular page-template-default page page-id-2096 page-child parent-pageid-403 wp-theme-padasjoki";
+  if(root.length!==1||main.length!==1||$("main").length!==1||article.length!==1||header.length!==1||footer.length!==1||
+    canonical.length!==1||canonical.attr("href")!==jokihelmiUrl||og.length!==1||og.attr("content")!==jokihelmiUrl||
+    $("head > title").length!==1||norms($("head > title").text())!=="Uimahalli Jokihelmi - Padasjoki"||
+    $("base,meta[http-equiv=refresh i]").length||$("html").attr("class")||$("body").attr("class")!==bodyClass||
+    article.parents().add(article).toArray().some(x=>closedUi($(x))||$(x).attr("style")!==undefined)||
+    main.find("h1").length!==1||norms(main.find("h1").text())!=="Uimahalli Jokihelmi")fail("sivun tunniste");
+  const styles=$("link").filter((_,e)=>/(?:^|\s)stylesheet(?:\s|$)/iu.test(e.attribs.rel??"")||e.attribs.as?.toLowerCase()==="style");
+  const css={links:styles.toArray().map(e=>Object.entries(e.attribs).sort()),
+    styles:$("style").toArray().map(e=>[Object.entries(e.attribs).sort(),norms($(e).text())])};
+  if(sha(css)!==cssRevision)fail("tyylitiedostot");
+  const bits=[];
+  function read(node, output=bits) {
+    if(node.type==="text"){const t=norms(node.data);if(t)output.push(t);return;}
+    const tag=$(node);
+    if(closedUi(tag))return;
+    if(tag.is("a[href]"))output.push(["link",new URL(tag.attr("href"),jokihelmiUrl).href]);
+    if(tag.is("img[src]"))output.push(["image",tag.attr("src"),tag.attr("srcset")??"",tag.attr("alt")??""]);
+    for(const child of node.children??[])read(child,output);
+  }
+  read(main.get(0));
+  for (const [region,excluded] of [
+    [$("body"),"#page,.skip-link,#top"],[root,"header.site-header,footer.site-footer,.site-content"],
+    [main.parent(),"main.site-main"],[header,".header-top,.header-bottom"],[footer,".container,.footer-bottom"],
+  ]) {
+    if(closedUi(region))continue;
+    for(const node of region.contents().toArray())if(!$(node).is(excluded))read(node);
+  }
+  // An authored alert inside the responsive navigation/footer is relevant
+  // even when normal navigation and shared site chrome remain unbound.
+  for(const node of $("body [role=alert],body [role=status]").toArray()) {
+    if($(node).parents().toArray().some(n=>closedUi($(n))&&!$(n).is("nav[aria-hidden=true i]")))continue;
+    const alert=[];
+    read(node,alert);
+    if(alert.length)bits.push(["notice",alert]);
+  }
+  return sha(bits);
+}
+async function exactPage({fetchImpl}) {
+  const response=await fetchSourceResponse(jokihelmiUrl,{headers:{accept:"text/html"},signal:AbortSignal.timeout(12000)},(u,o)=>{
+    if(u.href!==jokihelmiUrl)fail("uudelleenohjaus");
+    return fetchImpl(u.href,o);
+  });
+  if(response.url!==jokihelmiUrl||response.redirected||response.status!==200||
+    !/^text\/html\b/iu.test(response.headers.get("content-type")??"")){
+    await response.body?.cancel();
+    fail("virallinen sivu");
+  }
+  return readSourceResponse(response,"text");
+}
+const w=(start,end)=>({start,end});
+const week=[[w(840,1170)],[w(390,570),w(840,1170)],[w(840,1170)],[w(390,570),w(840,1170)],[],[w(840,1050)],[w(840,1050)]];
+const ranges=[
+  ["2026-12-23","2026-12-26",[]],["2026-12-27","2026-12-30",null],
+  ["2026-12-31","2027-01-01",[]],["2027-01-02","2027-01-05",null],
+  ["2027-01-06","2027-01-06",[w(840,1050)]],
+];
+function schedule(source) {
+  const boundaries={validFrom:from,validTo:through,source};
+  const swim={kind:"swim",label:"Yleisuinti",facilityOnly:true,week,...boundaries,
+    notes:["Allastilat sulkeutuvat 30 minuuttia ennen hallin sulkemista. Perjantait ovat tilausuintia varten. Yleistä viimeistä sisäänpääsyaikaa ei ole ilmoitettu."]};
+  const entry={kind:"entry",label:"Sisäänpääsy",week:week.map(row=>row.length?null:[]),...boundaries,notes:[]};
+  const exceptions=ranges.flatMap(([from,to,row])=>[swim,entry].map(({kind,label})=>({
+    kind,label,from,to,...(row===null||kind==="entry"&&row.length?{unconfirmed:true}:{intervals:row}),
+  })));
+  return {hours:[swim,entry],exceptions};
+}
+const general=[
+  "Sunnuntaisin järjestetään ohjattua vauva- ja perheuintia, johon ilmoittaudutaan ennakkoon. Tämä ei ole tavallinen yleisövuoro.",
+  "Perjantait ovat yksityisiä tilausuinteja. Kuntosalin henkilökohtainen kulkukoodi ei anna pääsyä uimahalliin sen aukioloaikojen ulkopuolella.",
+];
+const poolFacts=[
+  "Kunnan mukaan hallissa on kolme allasta: pääallas, terapia-allas ja liukumäellä varustettu lastenallas. Kunnan allaskuvaus ja LIPASin allasrivit eroavat toisistaan.",
+  "Pääaltaan neljä rataa ovat 16,67 m. Kaksi on ensisijaisesti uimareille ja kaksi vesijuoksuun tai muuhun vesiliikuntaan. Vapaita ratoja ei taata.",
+  "Kunta ilmoittaa terapia-altaalle mitat 5 × 12 m ja noin 30 °C veden sekä hierontapisteet.",
+];
+const discrepancy="Terapia-altaalle kirjattu LIPAS-lämpötila on 32 °C; ero kunnan noin 30 °C kuvaukseen on ratkaisematta.";
+function matchesBasins(s){
+  const legacy=s.pools;
+  return legacy.length===2&&legacy.some(p=>p.name==="Pääallas"&&p.length===16.67&&swimmingLength(p)===16.67&&!p.restricted&&(p.quantity??1)===1)&&
+    legacy.some(p=>p.name==="Allas 2"&&p.length===12&&swimmingLength(p)===12&&!p.restricted&&(p.quantity??1)===1);
+}
+function visit(s,source){
+  const fields={}, sources={}, old=s.sources.visit, own=old?.url===jokihelmiUrl&&old.checkedAt===s.sources.hours.checkedAt;
+  const previous=s.visit??{notes:[],links:[]}, basins=matchesBasins(s);
+  if(!old||own) {
+    const links=[...previous.links];
+    for(const [title,url] of [["Kunnan aukioloajat, hinnat ja kuvagalleria",jokihelmiUrl],...gallery])
+      if(!links.some(link=>link.url===url))links.push({title,url});
+    const conflicting=basins&&s.pools.some(p=>p.name==="Allas 2"&&p.temperature===32&&p.temperatureSource?.url===lipas);
+    const notes=[...previous.notes.filter(n=>!own||!poolFacts.includes(n)&&n!==discrepancy),...general,
+      ...(basins?poolFacts:[]),...(conflicting?[discrepancy]:[])];
+    fields.visit={...previous,notes:[...new Set(notes)],links};
+    sources.visit=source;
+  }
+  const offer={...source,title:"Kertauinti",scope:"Yleisuinti",
+    prices:["Aikuinen 5,00 €","Aikuinen arkisin klo 14–16: 4,00 €","4–17-vuotiaat ja padasjokelaiset eläkeläiset 2,00 €"],
+    terms:["Ohjausmaksu 3,00 € koskee ohjausta. Tilausuinnit ja kuntosali hinnoitellaan erikseen."]};
+  const offers=s.admission??[];
+  if(!offers.length||offers.length===1&&same({...offers[0],checkedAt:source.checkedAt},offer)&&
+    Date.parse(offers[0].checkedAt)<=Date.parse(source.checkedAt))fields.admission=[offer];
+  const amenities={...s.amenities};
+  for(const key of ["gym","classes","babysim"]){
+    const pre=amenities[key];
+    if(pre?.available==null||pre.available===true&&pre.source?.url===source.url&&
+      Date.parse(pre.source.checkedAt)<=Date.parse(source.checkedAt))amenities[key]={available:true,source};
+  }
+  fields.amenities=amenities;
+  return {fields,sources};
+}
+export const jokihelmiPool={
+  id:jokihelmiId,url:jokihelmiUrl,fetch:exactPage,
+  matches(f,s){
+    return f.id===jokihelmiId&&f.name===name&&f.operator==="Padasjoki"&&f.municipality==="Padasjoki"&&f.municipalityCode==="576"&&
+      !f.upcoming&&f.sections.length===1&&s.id===jokihelmiId&&s.name===name&&s.environment==="indoor"&&!s.reservationOnly&&
+      s.address==="Tammitie 7, 17500 Padasjoki"&&s.location?.length===2&&s.location.every(Number.isFinite)&&
+      point.every((x,i)=>Math.abs(x-s.location[i])<=0.00025)&&s.sources.facts?.url===lipas&&
+      [lipas,jokihelmiUrl].includes(s.website)&&[lipas,jokihelmiUrl].includes(s.sources.hours?.url);
+  },
+  parse(html,source,id){
+    const dt=new Date(source?.checkedAt??""), date=Number.isFinite(dt.getTime())?clock.format(dt):"";
+    if(id!==jokihelmiId||source?.url!==jokihelmiUrl||date<from||date>through)fail("tarkistusjakso");
+    if(jokihelmiProjection(html)!==reviewedProjection)fail("kunnan ilmoitus");
+    return schedule(source);
+  },
+  ownsPrevious(section,parsed,now){
+    if(section.closure||section.holidays.length||section.sources.hoursSupplement)return false;
+    const source=section.sources.hours;
+    if(!section.hours.length&&!section.exceptions.length&&source.url===lipas&&!source.checkedAt)return true;
+    if(source.url!==jokihelmiUrl||!Number.isFinite(Date.parse(source.checkedAt))||Date.parse(source.checkedAt)>now.getTime())return false;
+    const own=schedule(source);
+    return same(section.hours,own.hours)&&same(section.exceptions,own.exceptions)&&parsed.hours.every(x=>x.source.url===jokihelmiUrl);
+  },
+  visitor:visit,
+};

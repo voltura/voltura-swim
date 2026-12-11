@@ -1,0 +1,111 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { load } from "cheerio";
+import { createHash } from "node:crypto";
+import { jokihelmiPool, jokihelmiId, jokihelmiUrl } from "../scripts/padasjoki-jokihelmi-pool-hours.mjs";
+import { finnishPools } from "../scripts/finnish-pool-hours-registry.mjs";
+import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
+import { hoursFor, plannedSwimWindows } from "../src/availability.ts";
+const at=new Date("2026-12-11T12:31:00Z");
+const next=new Date("2026-12-11T12:41:00Z");
+const s=c=>c.facilities.find(f=>f.id===jokihelmiId).sections[0];
+const w=(x,date,kind="swim")=>hoursFor(x,x.hours.find(h=>h.kind===kind),date);
+const spans=(...rows)=>rows.map(([start,end])=>({start,end}));
+test("one exact Jokihelmi adapter and bounded Helsinki civil edition",()=>{
+  assert.equal(finnishPools.filter(x=>x.id===jokihelmiId).length,1);
+  assert.throws(()=>jokihelmiPool.parse("",{url:jokihelmiUrl,checkedAt:"2027-01-10T22:00:00Z"},jokihelmiId),/tarkistusjakso/u);
+});
+test("Jokihelmi exact live holiday, source/identity/facts and linked municipal photos",{skip:process.env.JOKIHELMI_LIVE!=="1"},async t=>{
+  const base="https://voltura.se/swim/data/fi/";
+  const p=await (await fetch(base+"current.v1.json")).json();
+  assert.match(p.release,/^\d{8}T\d{9}Z$/u);
+  const immutable=await fetch(base+"releases/"+p.release+"/catalog.v1.json");
+  assert.equal(immutable.status,200);
+  assert.match(immutable.headers.get("cache-control"),/immutable/u);
+  const actual=await immutable.json();
+  const html=await jokihelmiPool.fetch({fetchImpl:fetch});
+  t.diagnostic("Immutable FI "+p.release+" and exact municipal HTML");
+  const collector=(d,now,body)=>refreshNordicCatalogue(d,{now,report(){},fetchImpl:async url=>{
+    if(url!==jokihelmiUrl||body===undefined)return new Response("",{status:404});
+    if(typeof body==="object")return new Response("",{status:302,headers:{location:body.location}});
+    return Object.defineProperty(new Response(body,{headers:{"content-type":"text/html"}}),"url",{value:url});
+  }});
+  const noSource=await collector(actual,at);
+  const first=await collector(actual,at,html);
+  assert.deepEqual(first.facilities.filter((f,i)=>JSON.stringify(f)!==JSON.stringify(noSource.facilities[i])).map(f=>f.id),[jokihelmiId]);
+  const single=d=>({...d,cardThumbnails:undefined,facilities:d.facilities.filter(f=>f.id===jokihelmiId)});
+  const steady=await collector(single(first),next,html);
+  const before=s(noSource), now=s(steady);
+  for(const key of ["photos","pools","booking","location","address","website","notices","closure"])
+    assert.deepEqual(now[key],before[key],key);
+  assert.equal(now.sources.hours.checkedAt,next.toISOString());
+  for(const date of ["2026-12-14","2026-12-16"])assert.deepEqual(w(now,date),spans([840,1170]));
+  for(const date of ["2026-12-15","2026-12-17"])assert.deepEqual(w(now,date),spans([390,570],[840,1170]));
+  assert.deepEqual(w(now,"2026-12-18"),[]);
+  assert.deepEqual(w(now,"2026-12-19"),spans([840,1050]));
+  for(const date of ["2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-31","2027-01-01"]) {
+    assert.deepEqual(w(now,date),[]);
+    assert.deepEqual(w(now,date,"entry"),[]);
+  }
+  for(const date of ["2026-12-27","2026-12-28","2026-12-29","2026-12-30","2027-01-02","2027-01-03","2027-01-04","2027-01-05","2027-01-11"])
+    assert.equal(w(now,date),null);
+  assert.deepEqual(w(now,"2027-01-06"),spans([840,1050]));
+  assert.equal(w(now,"2027-01-06","entry"),null);
+  assert.equal(now.hours[0].facilityOnly,true);
+  assert.equal(now.hours[0].poolLength,undefined);
+  assert.deepEqual(plannedSwimWindows(now,now.hours[0],at,{date:"2027-01-06",minute:850,duration:20}),[]);
+  assert.match(now.admission[0].prices[0],/5,00/u);
+  assert.match(now.admission[0].prices[1],/arkisin klo 14–16: 4,00/u);
+  assert.ok(now.amenities.babysim.available&&now.amenities.classes.available&&now.amenities.gym.available);
+  assert.match(now.visit.notes.join(" "),/ennakkoon/u);
+  assert.match(now.visit.notes.join(" "),/Vapaita ratoja ei taata/u);
+  assert.match(now.visit.notes.join(" "),/32 °C.+30 °C/u);
+  const photos=now.visit.links.filter(item=>item.title.startsWith("Kunnan kuva:"));
+  assert.equal(photos.length,2);
+  const imgHashes=await Promise.all(photos.map(async item=>{
+    assert.ok(html.includes(item.url));
+    const r=await fetch(item.url,{redirect:"error",signal:AbortSignal.timeout(12000)});
+    assert.equal(r.status,200);
+    assert.equal(r.url,item.url);
+    assert.match(r.headers.get("content-type"),/^image\/jpeg\b/iu);
+    return createHash("sha256").update(Buffer.from(await r.arrayBuffer())).digest("hex");
+  }));
+  assert.equal(new Set(imgHashes).size,2);
+  const $=load(html,{sourceCodeLocationInfo:true});
+  const main=$("main").get(0).sourceCodeLocation.endTag.endOffset;
+  const footer=$("footer#colophon").get(0).sourceCodeLocation.startTag.endOffset;
+  const header=$("header .header-top").get(0).sourceCodeLocation.startTag.endOffset;
+  const a=$("main article a").first().get(0).sourceCodeLocation.attrs.href;
+  const alert='<aside role="alert"><h3>6. tammikuuta</h3><p>Suljettu koko päivän.</p></aside>';
+  const cases=[
+    html.replace("</head>",'<meta http-equiv="refresh" content="0;url=/suljettu"></head>'),
+    html.replace("</head>","<style>main.site-main{display:none!important}</style></head>"),
+    html.replace(/<body\b/u,"<body hidden"),html.replace(/<html\b/u,"<html inert"),
+    html.slice(0,main)+alert+html.slice(main),html.slice(0,footer)+alert+html.slice(footer),html.slice(0,header)+alert+html.slice(header),
+    html.slice(0,a.startOffset)+'href="/new-swim-booking"'+html.slice(a.endOffset),
+    {location:jokihelmiUrl+"?refresh=1"},
+  ];
+  for (const [i,caseBody] of cases.entries())
+    assert.deepEqual(s(await collector(single(first),next,caseBody)),s(first),"mutation "+i);
+  const hidden=html.slice(0,footer)+"<div hidden>"+alert+"</div>"+html.slice(footer);
+  assert.equal(s(await collector(single(first),next,hidden)).sources.hours.checkedAt,next.toISOString());
+  const independent=single(structuredClone(first)), changed=s(independent);
+  changed.exceptions.push({from:"2027-01-06",to:"2027-01-06",kind:"swim",intervals:[]});
+  assert.deepEqual(s(await collector(independent,next,html)),changed);
+  const remap=single(structuredClone(first)), altered=s(remap);
+  altered.pools[1].length=9;
+  const revised=s(await collector(remap,next,html));
+  assert.deepEqual(revised.pools,altered.pools);
+  assert.deepEqual(revised.photos,altered.photos);
+  assert.ok(!revised.visit.notes.some(n=>n.includes("LIPAS-lämpötila")||n.includes("hierontapisteet")));
+  const independentFacts=single(structuredClone(first)), prior=s(independentFacts);
+  prior.sources.visit={url:"https://www.padasjoki.fi/",checkedAt:"2026-12-11T12:30:00Z"};
+  prior.visit.notes.push("Erikseen tarkistettu käyntiohje.");
+  prior.admission.push({...prior.admission[0],scope:"Oma ryhmä",prices:["12 €"]});
+  const result=s(await collector(independentFacts,next,html));
+  assert.deepEqual(result.visit,prior.visit);
+  assert.deepEqual(result.admission,prior.admission);
+  const wrong=single(structuredClone(actual)), moved=s(wrong);
+  moved.location=[62,25];
+  assert.deepEqual(s(await collector(wrong,next,html)),moved);
+});

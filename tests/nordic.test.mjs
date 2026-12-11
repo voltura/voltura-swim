@@ -1308,10 +1308,10 @@ const finnishPages = {
 };
 const finnishNow = new Date("2026-12-08T17:00:00Z");
 
-test("Finnish wiring registry covers exactly the 85 validated venues", async () => {
+test("Finnish wiring registry covers exactly the 86 validated venues", async () => {
   const snapshot = await pilot("fi");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  assert.equal(finnishPools.length, 85);
+  assert.equal(finnishPools.length, 86);
   assert.equal(finnishPools.filter(entry => entry.id === "fi-saarijarven-uimahalli" && typeof entry.extra === "function").length, 1);
   assert.equal(new Set(finnishPools.map(entry => entry.id)).size, finnishPools.length);
   for (const entry of finnishPools) {
