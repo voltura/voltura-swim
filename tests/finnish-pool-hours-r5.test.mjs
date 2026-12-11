@@ -14,7 +14,7 @@ import {
 import { R5_ENTRIES, EDITION_WINDOW } from '../scripts/finnish-pool-hours-r5-registry.mjs';
 
 const dir = join(dirname(fileURLToPath(import.meta.url)), 'fixtures');
-const read = (name) => readFileSync(join(dir, name), 'utf8');
+const read = (name) => readFileSync(join(dir, name), 'utf8').replace(/\r\n/g, '\n');
 
 const byDate = (records, date) => records.find((r) => r.date === date);
 

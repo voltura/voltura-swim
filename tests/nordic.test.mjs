@@ -1079,10 +1079,10 @@ const danishPages = {
 };
 const danishNow = new Date("2026-12-08T17:00:00Z");
 
-test("Danish wiring registry covers the 111 reviewed venue adapters", async () => {
+test("Danish wiring registry covers the 145 reviewed venue adapters", async () => {
   const snapshot = await pilot("dk");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  assert.equal(danishPools.length, 111);
+  assert.equal(danishPools.length, 145);
   assert.equal(new Set(danishPools.map(entry => entry.id)).size, danishPools.length);
   for (const entry of danishPools) {
     assert.ok(ids.has(entry.id), entry.id);
@@ -1090,6 +1090,30 @@ test("Danish wiring registry covers the 111 reviewed venue adapters", async () =
     assert.match(entry.url, /^https:\/\//u);
     assert.equal(typeof (entry.collect ?? entry.parse), "function");
   }
+});
+
+test("Hirtshals refresh uses public swim hours and excludes Friday Saunagus", async () => {
+  const snapshot = await pilot("dk");
+  const id = "dk-hirtshals-svoemmehal";
+  const facility = snapshot.facilities.find(entry => entry.id === id);
+  const url = facility.sections[0].website;
+  const html = `<link rel="canonical" href="${url}">
+    <div><h1>Saunagus</h1><h3>Fredag 17:00 - 19:00</h3></div>
+    <div><h1>Svømmehal og lille saunaer</h1>
+      <h4>Åbningstider<br><br>Onsdag 18:30 - 20:15<br>Torsdag 19:30 - 21:15<br>Søndag 10:30 - 13:00<br>
+        Vi kalder "op af vandet" 10-15 før lukketid.<br>Børn Kr. 25,- Voksen Kr. 35,-</h4>
+      <a href="${url}">SKAL DU I SVØMMEHALLEN <br>BETALER DU I DØREN VED LIVREDDEN</a>
+    </div>`;
+  const now = new Date("2026-12-11T12:00:00+01:00");
+  const singleVenue = { ...snapshot, cardThumbnails: undefined, facilities: [facility] };
+  const refreshed = await refreshNordicCatalogue(singleVenue, { now, fetchImpl: danishFetch({ [url]: html }), report: assert.fail });
+  const section = refreshed.facilities[0].sections[0];
+  assert.deepEqual(section.hours[0].week, [[], [], [{ start: 1110, end: 1200 }],
+    [{ start: 1170, end: 1260 }], [], [], [{ start: 630, end: 765 }]]);
+  assert.deepEqual(section.sources.hours, { url, checkedAt: now.toISOString() });
+  assert.deepEqual(section.exceptions.map(item => [item.from, item.unconfirmed]), [
+    ["2026-12-24", true], ["2026-12-31", true],
+  ]);
 });
 
 test("Danish follow-up wires nine public schedules without assuming Tilst or club access", () => {

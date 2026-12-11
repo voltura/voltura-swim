@@ -13,8 +13,8 @@ test("DGI Vejle keeps sourced pool and staffed ticket times distinct without con
   const snapshot = JSON.parse(await readFile(page, "utf8"));
   const venue = snapshot.facilities.find(candidate => candidate.id === id);
   const section = venue.sections[0];
-  assert.deepEqual(section.hours, []);
-  assert.deepEqual(section.exceptions, []);
+  assert.ok(section.hours.some(group => group.kind === "swim"));
+  assert.deepEqual(section.hours.find(group => group.kind === "entry")?.week, Array(7).fill(null));
   assert.ok(section.visit.links.some(link => link.url === poolUrl));
   assert.ok(section.visit.links.some(link => link.url === ticketsUrl));
   assert.ok(section.visit.notes.some(note => note.startsWith("Bassinområdets juleprogram 2026:") && note.includes("31. december 08:00–12:00")));
@@ -41,7 +41,8 @@ test("DGI visitor facts carry through a catalogue refresh without inferring pool
   old.visit = { notes: [], links: [] };
   const out = await refreshNordicCatalogue(before, {
     reviewedSeed: seed, now: new Date("2026-12-11T00:00:00Z"),
-    fetchImpl: async () => assert.fail("This is not an opening-hours adapter"),
+    canStartSource: () => false,
+    fetchImpl: async () => assert.fail("An offline facts refresh must not fetch hours"),
   });
   const result = out.facilities[0].sections[0];
   assert.deepEqual(result.hours, old.hours);
