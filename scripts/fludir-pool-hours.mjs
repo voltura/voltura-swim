@@ -1,3 +1,4 @@
+import { isDeepStrictEqual as same } from "node:util";
 import { createHash } from "node:crypto";
 import { load } from "cheerio";
 import { assertCapturedLines, checkEdition, icelandInterval, normalized, pageLines,
@@ -7,6 +8,27 @@ import { fetchSourceResponse, readSourceResponse } from "./source-response.mjs";
 
 export const fludirPoolUrl = "https://www.fludir.is/is/thjonusta/ithrottir-og-utivist/ithrottamannvirki/sundlaug";
 export const fludirHolidayUrl = "https://www.fludir.is/is/frettir/opnunartimi-sundlaugar-og-ithrottahuss-yfir-hatidarnar";
+
+const identity=Object.freeze({
+  id:"is-sundlaugin-a-fludum", name:"Sundlaugin á Flúðum", municipality:"Hrunamannahreppur", code:"8710",
+  address:"Flúðum, 846 Flúðum (dreifbýli)", point:[64.1288661,-20.3245354],
+});
+const websites=new Set([fludirPoolUrl,"https://laug.is/laug/sundlaugin-a-fludum"]);
+const knownPool={name:"25 m laug",kind:"lap",length:25};
+export function fludirDestination(facility,section) {
+  const prior=section?.sources?.hours;
+  return !!(facility?.id===identity.id&&section?.id===identity.id&&facility.sections?.length===1&&
+    facility.name===identity.name&&section.name===identity.name&&facility.operator===""&&
+    facility.municipality===identity.municipality&&facility.municipalityCode===identity.code&&
+    section.address===identity.address&&same(section.location,identity.point)&&websites.has(section.website)&&
+    section.environment==="outdoor"&&!facility.hotel&&!facility.upcoming&&!section.reservationOnly&&!section.memberSwimming&&
+    same(section.pools,[knownPool])&&(
+      same(prior,{url:section.website,checkedAt:""})&&!section.hours?.length&&!section.sources.specialHours ||
+      prior?.url===fludirPoolUrl&&Number.isFinite(Date.parse(prior.checkedAt))&&
+      (!section.sources.specialHours||section.sources.specialHours.url===fludirHolidayUrl)
+    ));
+}
+
 const posterPath = "/static/files/_blob/8ulbv1wtfzvcoarm3i8roo.png";
 export const fludirPosterUrl = new URL(posterPath, fludirHolidayUrl).href;
 const posterHash = "f6e515c8e8a33975aeca4c5848efe0c5ca42f68e6d62f346176b4f8cc8a25941";
@@ -22,6 +44,7 @@ const holiday = [
 ];
 
 export function parseFludirPool(html, source, notice, poster) {
+  if(source.url!==fludirPoolUrl) throw new Error("Flúðir source identity changed");
   const today = checkEdition(source);
   assertCapturedLines(pageLines(load(html)), [
     "Sundlaugin á Flúðum",
@@ -48,8 +71,9 @@ export function parseFludirPool(html, source, notice, poster) {
   const summer = Array.from({ length: 7 }, (_, index) => icelandInterval(index < 5 ? "10:00-20:00" : "10:00-18:00"));
   return {
     hours: [
-      regularHours("Vetraropnun", "swim", winter, today, "2027-05-31", source),
-      regularHours("Sumaropnun", "swim", summer, "2027-06-01", "2027-08-15", source),
+      {...regularHours("Vetraropnun", "swim", winter, today, "2027-05-31", source),facilityOnly:true},
+      {...regularHours("Sumaropnun", "swim", summer, "2027-06-01", "2027-08-15", source),facilityOnly:true},
+      regularHours("Síðasti aðgangur óstaðfestur", "entry", Array(7).fill(null), today, "2027-08-15", source),
     ],
     exceptions: today <= holidayEnd ? holiday.map(([date, value]) => ({
       from: date, to: date, kind: "swim", intervals: icelandInterval(value),
@@ -70,7 +94,7 @@ async function fetchPoster(fetchImpl) {
 
 export function fludirPoolForRefresh() {
   return {
-    slug: "fludir", url: fludirPoolUrl,
+    slug: "fludir", url: fludirPoolUrl, destination: fludirDestination,
     async collect(source, _slug, { fetchImpl }) {
       const today = checkEdition(source);
       const [html, notice, poster] = await Promise.all([
