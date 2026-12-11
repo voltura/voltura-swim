@@ -1,12 +1,12 @@
-import { applyNaeroysund, naeroysundSources, naeroysundThrough, naeroysundVenue } from "./norwegian-naeroysund-pair.mjs";
-import { applyHustadvika, fetchHustadvikaExact, hustadvikaSources, hustadvikaVenue } from "./norwegian-hustadvika-pool-hours.mjs";
-import { applyLyngenEdition, collectLyngenEvidence, identifyLyngenVenue } from "./lyngen-pool-hours.mjs";
 import { applySelPools, selPoolsThrough, selPoolsUrl, selPoolsVenue } from "./norwegian-sel-pool-hours.mjs";
 import { applyHammerfest, fetchHammerfestPage, hammerfestInEdition, hammerfestVenue } from "./norwegian-hammerfest-pair.mjs";
 import { applyKarmoyBryneFacts, applyKarmoyBryneHours, fetchBryneSchoolDigest, karmoyBryneSources, karmoyBryneThrough, karmoyBryneVenue } from "./norwegian-karmoy-bryne.mjs";
 import { applyRandabergTysvaerFacts, applyRandabergTysvaerHours, randabergTysvaerParts, randabergTysvaerSources, randabergTysvaerVenue } from "./norwegian-randaberg-tysvaer.mjs";
 import { applyOvreEikerFacts, applyOvreEikerHours, fetchOvreEikerSchoolDigest, ovreEikerSources, ovreEikerThrough, ovreEikerVenue } from "./norwegian-ovre-eiker.mjs";
 import { collectTelemark, telemarkVenue } from "./norwegian-telemark-pool-hours.mjs";
+import { applyNaeroysund, naeroysundSources, naeroysundThrough, naeroysundVenue } from "./norwegian-naeroysund-pair.mjs";
+import { applyHustadvika, fetchHustadvikaExact, hustadvikaSources, hustadvikaVenue } from "./norwegian-hustadvika-pool-hours.mjs";
+import { applyLyngenEdition, collectLyngenEvidence, identifyLyngenVenue } from "./lyngen-pool-hours.mjs";
 import { applyTrondelagFacts, applyTrondelagHours, trondelagParts, trondelagSources, trondelagVenue } from "./norwegian-trondelag-visit.mjs";
 import { applyRyfylkeFacts, applyRyfylkeHours, fetchSaudaPoster, ryfylkeParts, ryfylkeSources, ryfylkeVenue } from "./norwegian-ryfylke-holiday.mjs";
 import { applyDragFacts, checkDragFacts, dragUrl, isDragVenue } from "./norwegian-drag-facts.mjs";
