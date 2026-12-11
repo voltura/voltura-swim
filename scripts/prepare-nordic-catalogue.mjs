@@ -100,13 +100,30 @@ const overlapScope = (entry, closure) =>
   (!entry.kind || !closure.kind || entry.kind === closure.kind) &&
   (!entry.label || !closure.label || entry.label === closure.label);
 const shiftDate = (date, offset) => new Date(Date.parse(date + "T00:00:00Z") + offset * 86400000).toISOString().slice(0,10);
-function preserveVerifiedClosures(existing, incoming = []) {
+function preserveVerifiedClosures(existing, incoming = [], groups = []) {
   const closures = (existing ?? []).filter(entry => entry.intervals?.length === 0 && !entry.unconfirmed);
   if (!closures.length) return preserveProtectedExceptions(existing, incoming);
   const aroundClosures = entry => closures.reduce((pieces, closure) => pieces.flatMap(piece => {
     if (!overlapScope(piece,closure) || piece.from > closure.to || closure.from > piece.to) return [piece];
+    const middle = [];
+    // A closure for programme A does not settle programme B. For an
+    // overlapping rule scoped more broadly than this closure, retain its
+    // effect inside the overlap for each other real published programme.
+    const fullyCovered = (!closure.kind || piece.kind === closure.kind) &&
+      (!closure.label || piece.label === closure.label);
+    if (!fullyCovered) {
+      const covered = new Set();
+      for (const {kind,label} of groups) {
+        const scope = {kind,label}, key = JSON.stringify(scope);
+        if (!overlapScope(piece,scope) || overlapScope(closure,scope) || covered.has(key)) continue;
+        covered.add(key);
+        middle.push({...piece,...scope,from:piece.from > closure.from ? piece.from : closure.from,
+          to:piece.to < closure.to ? piece.to : closure.to});
+      }
+    }
     return [
       ...(piece.from < closure.from ? [{...piece,to:shiftDate(closure.from,-1)}] : []),
+      ...middle,
       ...(piece.to > closure.to ? [{...piece,from:shiftDate(closure.to,1)}] : []),
     ];
   }),[entry]);
@@ -233,8 +250,8 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
           hours: reviewed.hours,
           holidays: reviewed.holidays,
           exceptions: isDanish42(candidate.market, facility, section)
-            ? preserveVerifiedClosures(section.exceptions, reviewed.exceptions) : reviewed.exceptions,
-          visit: reviewed.visit ?? section.visit,
+            ? preserveVerifiedClosures(section.exceptions, reviewed.exceptions, reviewed.hours) : reviewed.exceptions,
+          ...(!isDanish42(candidate.market, facility, section) && { visit: reviewed.visit ?? section.visit }),
           sources: { ...section.sources, hours: reviewed.sources.hours },
         });
         changed = true;
@@ -872,12 +889,12 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         if (parsed.closure && !(danish42 && section.closure)) section.closure = parsed.closure;
         if (parsed.hours.length === 0) {
           section.exceptions = danish42
-            ? preserveVerifiedClosures(section.exceptions, parsed.exceptions)
+            ? preserveVerifiedClosures(section.exceptions, parsed.exceptions, section.hours)
             : parsed.exceptions;
         } else {
           Object.assign(section, { hours: parsed.hours,
             exceptions: parsed.preserveExistingExceptions ? section.exceptions
-              : danish42 ? preserveVerifiedClosures(section.exceptions, parsed.exceptions)
+              : danish42 ? preserveVerifiedClosures(section.exceptions, parsed.exceptions, parsed.hours)
               : parsed.exceptions ?? [],
             sources: { ...section.sources, hours: source,
             ...(parsed.hoursSupplement && { hoursSupplement: parsed.hoursSupplement }) } });
