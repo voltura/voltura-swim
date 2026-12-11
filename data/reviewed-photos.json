@@ -3762,6 +3762,13 @@
       "source": "https://laug.is/laug/sundlaugin-hrisey",
       "publisher": "laug.is",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://akureyri.payload.is/api/media/file/sundlaugin-i-hrisey-2000x1500.jpg",
+      "source": "https://www.akureyri.is/ithrottir/sundlaugar/sundlaugin-i-hrisey",
+      "publisher": "Akureyrarbær",
+      "caption": "Útisundlaug og pottar í Hrísey",
+      "cover": false
     }
   ],
   "is-sundlaugin-kleppjarnsreykjum": [
