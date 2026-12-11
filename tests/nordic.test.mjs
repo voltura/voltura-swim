@@ -222,7 +222,8 @@ test("Oulu applies dated Christmas hours and keeps checks unchanged when a requi
     download: async url => url === secondary ? "" : html, report: message => reports.push(message) });
   assert.equal(missing.generatedAt, known.generatedAt);
   assert.deepEqual(missing.facilities, known.facilities);
-  assert.match(reports[0], /Missing required official source page/);
+  assert.ok(reports.some(message => /Missing required official source page/u.test(message)),
+    "blank required page is reported alongside any filter-source failure");
 
 });
 
