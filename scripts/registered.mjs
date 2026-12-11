@@ -346,37 +346,69 @@ const bookingHidden = "[hidden],[aria-hidden=true i],script,template,noscript,[s
 // dated closures may change; a new visible policy (including a qualifier in
 // a time cell) withholds proof until reviewed instead of trusting an old line.
 function explicitPublicBookingInSection($, parent, timetable, evidence, reviewedLines) {
-  const elements = $("main h2,main h3,main h4,main p,main li,main td,main caption,main aside,main [role=alert]").filter((_, node) =>
-    !$(node).closest(bookingHidden).length).toArray();
-  const matches = elements.map((node, at) => node.name === "h2" && normal($(node).text()) === parent ? at : -1).filter(at => at >= 0);
-  if (matches.length !== 1) return false;
-  const from = matches[0];
-  const next = elements.findIndex((node, at) => at > from && node.name === "h2");
-  const content = elements.slice(from + 1, next < 0 ? undefined : next);
+  const hidden = node => $(node).closest(bookingHidden).length > 0;
+  const matches = $("main h2").filter((_, node) => !hidden(node) && normal($(node).text()) === parent).toArray();
   const titles = $("main h1,main h2,main h3,main h4").filter((_, node) => normal($(node).text()) === timetable).toArray();
-  if (titles.length !== 1 || titles[0].name !== "h3" || !content.includes(titles[0])
-    || !content.some(node => node.name === "p" && normal($(node).text()) === evidence)) return false;
-  if (elements.some(node => !content.includes(node) && $(node).is("[role=alert]") && normal($(node).text()))) return false;
-  const known = new Set([timetable, evidence, ...reviewedLines]);
+  if (matches.length !== 1 || titles.length !== 1 || titles[0].name !== "h3" || hidden(titles[0])) return false;
+
+  // Walk visible text leaves in source order instead of selecting just P/TD
+  // nodes: an announcement in a DIV, TH, smaller heading or wrapper must
+  // count too. Join inline tokens and separate visible block/BR boundaries.
+  let active = false;
+  let foundTimetable = false;
+  let words = "";
+  const block = /^(?:address|article|aside|blockquote|caption|dd|details|div|dl|dt|fieldset|figure|footer|form|h[1-6]|header|hr|legend|li|main|nav|ol|p|section|summary|table|tbody|td|th|thead|tr|ul)$/u;
+  function walk(node) {
+    if (node.type === "text") {
+      if (active) words += node.data;
+      return;
+    }
+    const tag = node.name ?? "";
+    if ($(node).is(bookingHidden)) return;
+    if (tag === "h2") active = node === matches[0];
+    if (tag === "br") {
+      if (active) words += "\n";
+      return;
+    }
+    if (node === titles[0] && active) foundTimetable = true;
+    if (active && block.test(tag)) words += "\n";
+    for (const child of node.children ?? []) walk(child);
+    if (active && block.test(tag)) words += "\n";
+  }
+  $("main").each((_, node) => walk(node));
+  const content = words.split("\n").map(normal).filter(Boolean);
+  if (!foundTimetable || !content.includes(evidence)) return false;
+  const alerts = $("main [role=alert]").filter((_, node) => !hidden(node) && normal($(node).text()));
+  if (alerts.length) return false;
+  const known = new Set([parent, timetable, evidence, ...reviewedLines]);
   // Accept only whole schedule lines. Parsing out just the times would hide
   // a trailing limitation, such as a restriction after the last clock range.
   const ranges = /^(?:(?:måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag)\s+)?(?:\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})(?:\s*[,]?\s*\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})*\s*[,]?$/iu;
   const closed = /^\d{1,2}(?:\s+\p{L}+)?\s*[-–]\s*\d{1,2}\s+\p{L}+\s*:\s*Bassängen är stängd\.?$/iu;
-  return content.flatMap(node => lines($, $(node)).map(normal)).every(line =>
+  return content.every(line =>
     !line || known.has(line) || weekdays.includes(line.toLowerCase()) || ranges.test(line) || closed.test(line));
 }
 
 function parseBackeforsPublicBooking($, _venue, source, today) {
   const title = heading($, "^bokningsbara tider$");
   const table = title.parent().find("table").first();
-  const publicProof = explicitPublicBookingInSection($, "Boka som privatperson (ej förening)", "Bokningsbara tider",
+  const rows = table.find("tr").filter((_, node) => !$(node).closest(bookingHidden).length).toArray();
+  const tableShape = rows.length === 8 && rows.every((row, index) => {
+    const cells = $(row).children("th,td").toArray();
+    return cells.length === 2 && cells.every(cell => ["rowspan", "colspan"].every(attr =>
+      !$(cell).attr(attr) || $(cell).attr(attr) === "1"))
+      && (index === 0 ? cells.every(cell => cell.name === "th")
+        && normal($(cells[0]).text()) === "Veckodag" && normal($(cells[1]).text()) === "Badtid"
+        : cells.every(cell => cell.name === "td") && normal($(cells[0]).text()).toLowerCase() === weekdays[index - 1]);
+  });
+  const publicProof = tableShape && explicitPublicBookingInSection($, "Boka som privatperson (ej förening)", "Bokningsbara tider",
     "Privatpersoner kan boka badtid under vissa bemannade tider. Då badar du tillsammans med andra.", [
       "En badvärd finns på plats.", "Du måste boka din plats i förväg. Vi har ingen drop-in.",
       "Barn ska bada tillsammans med och under uppsikt av en vuxen.", "Du kan endast boka en timmes badtid/tillfälle.",
       "Veckodag", "Badtid", "Avvikande öppetider:", "Avvikande öppettider:",
     ]);
   const week = emptyWeek();
-  for (const row of table.find("tr").filter((_, node) => !$(node).closest(bookingHidden).length).toArray()) {
+  for (const row of rows) {
     const cells = $(row).children("th,td");
     const day = weekdays.indexOf(normal(cells.first().text()).toLowerCase());
     if (day < 0) continue;
