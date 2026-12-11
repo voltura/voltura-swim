@@ -17,9 +17,14 @@ const { hoursFor } = await import("../src/availability.ts");
 // Göteborg and Rooftop Spa Landskrona gain published timetables.
 // Hagabadet is NOT wired here: its hours live in JS tabs and the parser
 // DOM is unverified — needs one live render on the Lenovo first.
-// reservationOnly is HELD for all nine venues (seed keeps the flag, the
-// parsers do not return reservationOnly: false) pending Joakim's call:
+// reservationOnly is HELD for all venues except Vana Spa Vasastan (seed
+// keeps the flag, the parsers do not return reservationOnly: false):
 // Sense Spa and Wellbox still carry the flag alongside wired hours.
+// Vasastan's flag was removed 2026-12-11 after the per-venue policy
+// check: walk-in is possible there (pre-booking "recommended", not
+// required). The other Vana flags stay: booking required at Skellefteå,
+// Eskilstuna, Kiruna and Snäckviken (verified 2026-12-11); Saltsjöqvarn
+// and Borlänge unresolved, flag left as is.
 // Batch D (hotel/spa chains, 2026-12-10): Vana Spa, Hagabadet, Elements
 // Spa Göteborg and Rooftop Spa Landskrona gain published timetables.
 // These tests run against the PATCHED seed — apply
@@ -51,7 +56,11 @@ test("Batch D: Vana Spa Vasastan reads inline spa hours and ignores gym hours", 
     `<p>Barntider: vardagar 09.00-10.00, helger 08.00-09.00.</p>`);
   const section = parseRegistered(venue, html, undefined, batchDToday, batchDCheckedAt).sections[0];
   const [group] = section.hours;
-  assert.equal(section.reservationOnly, true); // held: flag kept pending Joakim's decision, see parsers
+  // 2026-12-11 policy check: walk-in possible at Vasastan — Elite says
+  // pre-booking is "recommended", not required ("Kom förbi för en
+  // avkopplande spadag"), and says "måste förhandsbokas" where it means it
+  // (children's slots). Flag removed from the seed; the booking link stays.
+  assert.equal(section.reservationOnly, undefined);
   assert.deepEqual(hoursFor(section, group, "2026-12-14"), [{ start: 450, end: 1290 }]);
   assert.deepEqual(hoursFor(section, group, "2026-12-19"), [{ start: 480, end: 1200 }]);
   assert.deepEqual(hoursFor(section, group, "2026-12-20"), [{ start: 480, end: 1200 }]);

@@ -128,7 +128,7 @@ export function findFacilities(facilities: Facility[], filters: Filters, sort: S
       nearestSection: closest && Number.isFinite(closest.km) ? closest.section : undefined, planned: plan, planMatches, laneInfo,
       plannedLength: plan ? filters.length : 0, plannedTemperature: plan ? filters.temperature : 0 }];
   });
-  const rank = { open: 0, opens: 1, closed: 2, unconfirmed: 3 };
+  const rank = { open: 0, opens: 1, booking: 2, closed: 3, unconfirmed: 4 };
   const order = sort === "nearest-open" && !location ? "availability" : sort;
   return result.sort((a, b) => {
     if (order === "nearest-open") {

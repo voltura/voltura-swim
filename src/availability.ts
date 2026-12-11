@@ -232,7 +232,7 @@ export function plannedSwimWindows(section: Section, hours: Hours, now: Date, pl
 }
 
 type Availability = {
-  kind: "open" | "opens" | "closed" | "unconfirmed";
+  kind: "open" | "opens" | "closed" | "unconfirmed" | "booking";
   end?: number;
   lastEntry?: true;
   start?: number;
@@ -274,13 +274,23 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
     return fresh(hours, now) && dated.length > 0 && dated.every(group => fresh(group.source, now)
       && group.week.every(day => day?.length === 0));
   };
-  const eligible = sections.filter(section => (!section.reservationOnly || section.closure && noticeApplies(section.closure, date))
-    && fresh(section.sources.hours, now)
+  // A booking-required section with verified hours counts toward confirmed
+  // coverage: its hours are known, so the venue is not "unconfirmed". It
+  // still never contributes a walk-in window below, and its status is the
+  // separate "booking" kind, never "open" or "opens".
+  const eligible = sections.filter(section => fresh(section.sources.hours, now)
     && (!(section.statusRequired || section.outdoorStatusRequired) || fresh(section.sources.status, now))
     && (!(section.outdoorStatusRequired && !section.statusRequired) || fresh(section.sources.directory, now)));
   const at = (day: string, included: Section[], checkedAt?: Date) => merge(included.flatMap(section => section.reservationOnly ? [] : section.hours
     .filter(group => group.kind === "swim" && includeHours(section, group))
     .flatMap(group => (publicWindowsFor(section, group, day, checkedAt) ?? []).filter(interval => !interval.restricted))));
+  // Bookable windows include restricted intervals: for a booking-only
+  // section those are the bookable sessions (typically noted "Förbokning
+  // krävs"), so filtering them out would label a bookable venue "Closed".
+  // Walk-in windows above still exclude them.
+  const bookable = (day: string, included: Section[], checkedAt?: Date) => merge(included.flatMap(section => !section.reservationOnly ? [] : section.hours
+    .filter(group => group.kind === "swim" && includeHours(section, group))
+    .flatMap(group => publicWindowsFor(section, group, day, checkedAt) ?? [])));
   const intervals = (windows: PublicWindow[]) => windows.map(({ start, end }) => ({ start, end }));
   const today = at(date, sections);
   if (!online || !sections.length) return { kind: "unconfirmed", today: intervals(today) };
@@ -299,6 +309,14 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
     const day = addDays(date, offset);
     const next = at(day, eligible).find(interval => offset > 0 || interval.start > minute);
     if (next) return { kind: "opens", start: next.start, date: day, today: intervals(today) };
+  }
+  // No walk-in window in the next seven days, but a verified bookable window
+  // exists: the hours are confirmed, entry is by booking only. The window is
+  // the current-or-next bookable one; it never promises a free booking slot.
+  for (let offset = 0; offset <= 7; offset++) {
+    const day = addDays(date, offset);
+    const window = bookable(day, eligible).find(interval => offset > 0 || interval.end > minute);
+    if (window) return { kind: "booking", start: window.start, end: window.end, date: day, today: intervals(bookable(date, eligible)) };
   }
   return { kind: "closed", today: intervals(today) };
 }

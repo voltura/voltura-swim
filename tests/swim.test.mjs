@@ -2655,17 +2655,28 @@ test("dated caps and swim-only closures affect their own dates and service", () 
   assert.equal(hoursFor(section, section.hours[1], "2026-12-12")[0].end, 960);
 });
 
-test("reservation-only hours never qualify as public drop-in and an active verified closure remains closed", () => {
+test("reservation-only hours count as confirmed bookable hours, never as public drop-in, and a verified closure still suppresses its own dates", () => {
   const now = new Date("2026-12-02T12:00Z");
   const venue = openTestVenue(now);
   const [section] = venue.sections;
   section.reservationOnly = true;
-  assert.deepEqual(availability(venue, now, true), { kind: "unconfirmed", today: [] });
+  // Verified hours count toward confirmed coverage (kind "booking"), but the
+  // venue is never "open": walk-in access is not promised. The public window
+  // is the swim programme clipped by the reception cutoff (06:00–16:00).
+  assert.deepEqual(availability(venue, now, true),
+    { kind: "booking", start: 360, end: 960, date: "2026-12-02", today: [{ start: 360, end: 960 }] });
   assert.deepEqual(findFacilities([venue], { ...initialFilters(), open: true }, "name", undefined, now, true), []);
 
   section.closure = { text: "Closed", url: "https://example.com/", from: "2026-12-02", to: "2026-12-02" };
+  // The closure still suppresses today — no window today — and the next
+  // bookable window is tomorrow, the same "next window" reading a walk-in
+  // venue gets ("opens") for a one-day closure.
+  assert.deepEqual(availability(venue, now, true),
+    { kind: "booking", start: 360, end: 960, date: "2026-12-03", today: [] });
+  assert.equal(availability(venue, now, true, [section], { date: "2026-12-03", minute: 780 }).kind, "booking");
+  // A closure covering the whole seven-day scan still reads closed.
+  section.closure = { ...section.closure, to: "2026-12-10" };
   assert.deepEqual(availability(venue, now, true), { kind: "closed", today: [] });
-  assert.equal(availability(venue, now, true, [section], { date: "2026-12-03", minute: 780 }).kind, "unconfirmed");
   assert.equal(translate("sv", "bookingRequired"), "Bokning krävs");
 });
 

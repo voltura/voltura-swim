@@ -83,6 +83,7 @@ export function statusText(status: DirectoryResult["status"], ctx: ViewContext,
   { planned = false, upcoming = false, reservationOnly = false }: StatusLabelOptions = {}) {
   const { t, locale, now } = ctx;
   if (upcoming) return t("comingSoon");
+  if (status.kind === "booking") return t("bookingRequired");
   if (reservationOnly && status.kind === "unconfirmed") return t("bookingRequired");
   if (status.kind === "open") {
     if (planned) return t("plannedEntry");
@@ -101,7 +102,7 @@ export function statusText(status: DirectoryResult["status"], ctx: ViewContext,
 function statusBadge(status: DirectoryResult["status"], ctx: ViewContext,
   { planned = false, upcoming = false, reservationOnly = false, summarizeWindow = false }: StatusLabelOptions & { summarizeWindow?: boolean } = {}) {
   const kind = upcoming ? "opens" : status.kind;
-  const mark = { open: "check", opens: "clock", closed: "minus", unconfirmed: "info" } as const;
+  const mark = { open: "check", opens: "clock", closed: "minus", unconfirmed: "info", booking: "calendar" } as const;
   const exact = statusText(status, ctx, { planned, upcoming, reservationOnly });
   const glyph = reservationOnly && kind === "unconfirmed" ? "calendar" : mark[kind];
   const target = kind === "opens" ? status.start : kind === "open" && status.lastEntry ? status.end : undefined;
@@ -345,7 +346,7 @@ function sectionHeading(section: Section, facility: Facility, { t, locale }: Vie
 function sectionHours(section: Section, facility: Facility, ctx: ViewContext, showHoursNote: boolean) {
   const { t, locale, now, online } = ctx;
   const status = availability(facility, now, online, [section]);
-  const reservationOnly = section.reservationOnly && status.kind === "unconfirmed";
+  const reservationOnly = section.reservationOnly && (status.kind === "unconfirmed" || status.kind === "booking");
   const booking = facility.operator === "Medley"
     ? section.booking.filter(link => link.url === section.sources.booking?.url) : section.booking;
   const publicToday = status.kind === "unconfirmed" && !status.today.length ? null : status.today;
@@ -569,7 +570,7 @@ function plannedSummary(facility: Facility, areaId: string | undefined, plan: Sh
   const match = section && result.planMatches.get(section.id);
   const unavailable = !match && findFacilities([facility], filters, "name", undefined, now, online, undefined,
     { includeSection, includeOutsideHours: true })[0];
-  const status = match ? "plannedEntry" : unavailable && unavailable.status.kind !== "unconfirmed" ? "swimPlanUnavailable"
+  const status = match ? "plannedEntry" : unavailable && unavailable.status.kind !== "unconfirmed" && unavailable.status.kind !== "booking" ? "swimPlanUnavailable"
     : facility.sections.filter(includeSection).every(section => section.reservationOnly) && facility.sections.some(includeSection)
       ? "bookingRequired" : "unconfirmed";
   const badge = match ? "open" : status === "swimPlanUnavailable" ? "closed" : "unconfirmed";

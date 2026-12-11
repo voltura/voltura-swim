@@ -14459,11 +14459,15 @@ function parseVanaSpa($, venue, source, today, _supportingPage, previousSection)
     if (intervals === null) throw new Error("Invalid reviewed Vana Spa exception for " + venue.name + " on " + rule.from);
     for (let date = rule.from; date <= rule.to; date = addDays(date, 1)) addOverride(exceptions, group, date, intervals);
   }
-// NOTE (2026-12-10, held): the seed keeps reservationOnly for these
+// NOTE (2026-12-11, decided): the seed keeps reservationOnly for these
   // bookable day spas, as do the already-wired Sense Spa and Wellbox.
-  // Dropping the flag is a product decision for Joakim; flip it by
-  // removing reservationOnly from the seed entries and returning
-  // reservationOnly: false here.
+  // Under the new availability logic a reservationOnly section with
+  // verified hours counts toward confirmed coverage as "booking" and is
+  // never presented as walk-in open, so the flag stays where booking is
+  // required (Skellefteå, Eskilstuna, Kiruna, Snäckviken — verified
+  // 2026-12-11). It was removed from Vana Spa Vasastan's seed entry
+  // because walk-in is possible there; Saltsjöqvarn and Borlänge are
+  // unresolved and keep the flag.
   return { hours: [group], exceptions };
 }
 
