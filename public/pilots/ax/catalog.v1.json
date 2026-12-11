@@ -645,8 +645,8 @@
               "checkedAt": "2026-12-07T14:42:13.411Z"
             },
             "visit": {
-              "url": "https://www.mariehamn.ax/idrott-och-fritid/badhuset-mariebad",
-              "checkedAt": "2026-12-11T02:05:00.000Z"
+              "url": "https://handicampen.ax/app/uploads/2025/05/rapport-mariebad.pdf#page=20",
+              "checkedAt": "2026-12-11T05:06:00.000Z"
             }
           },
           "contact": {
@@ -669,7 +669,8 @@
               "Ett tillgängligt, könsneutralt omklädningsrum kan förbokas. Badrullstol finns att låna enligt tillgänglighetsrapporten.",
               "När stadens reparationsmeddelande gäller: använd utgången på motsatt sida av de stora omklädningsrummen, eller de små omklädningsrummen. Utgången mot äventyrsdelen är stängd.",
               "Den separat bokningsbara relaxavdelningen har även ångbastu och två omklädningsrum med dusch. Handduk ingår. Staden anger att relaxavdelningen hålls öppen under den aktuella reparationen; se stadens besked inför besöket.",
-              "Ta med eget hänglås till omklädningsskåpet eller hyr eller köp ett i kassan."
+              "Ta med eget hänglås till omklädningsskåpet eller hyr eller köp ett i kassan.",
+              "I tillgänglighetsinventeringen 2025 var ingången till det förbokningsbara, könsneutrala omklädningsrummet tröskelfri, med 86 cm fri dörrbredd när dörren var öppen 90°. Det finns en lång bänk där man kan ligga ner. Fråga receptionen vilken väg du ska ta mellan omklädningsrummet och bassängen under reparationen."
             ],
             "links": [
               {
@@ -699,6 +700,10 @@
               {
                 "title": "Bilder och karta över rekreationsbadet",
                 "url": "https://www.mariehamn.ax/idrott-och-fritid/mariebad/rekreationsbad-och-bassanger"
+              },
+              {
+                "title": "Mått och utrustning i det anpassade omklädningsrummet",
+                "url": "https://handicampen.ax/app/uploads/2025/05/rapport-mariebad.pdf#page=20"
               }
             ]
           },
@@ -1023,7 +1028,8 @@
               "Folkhälsan i Finström ordnar terminsvis vattengymnastik i terapibassängen. Se arrangörens kursanmälan.",
               "Morgonsim tisdag och fredag 06.00–09.00 kräver ingen förhandsbokning. Kontrollera eventuellt sommaruppehåll hos badet. Frukostbuffé erbjuds från 06.30.",
               "Två anpassade parkeringsplatser finns vid entrén. Entrén har en ramp över tröskeln.",
-              "För blöjbarn krävs en åtsittande badblöja. Simshorts och burkini är tillåtna."
+              "För blöjbarn krävs en åtsittande badblöja. Simshorts och burkini är tillåtna.",
+              "Operatören beskriver ramper med räcken till motions- och terapibassängerna. Det framgår inte om ramperna går ner i vattnet eller om personal kan hjälpa till vid i- och urstigning."
             ],
             "links": [
               {
@@ -1079,7 +1085,7 @@
             },
             "visit": {
               "url": "https://www.idrottscenter.com/simhall/",
-              "checkedAt": "2026-12-11T02:05:00.000Z"
+              "checkedAt": "2026-12-11T05:06:00.000Z"
             }
           },
           "location": [
