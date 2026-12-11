@@ -669,10 +669,11 @@ export function facilityDetail(facility: Facility, catalog: Facility[], requeste
   const website = main.website ?? main.sources.hours.url;
   const spaLinks = new Map((area ? [area] : facility.sections).flatMap(section =>
     section.spaSource && section.spaSource !== website ? [[section.spaSource, section.spaName ?? t("spa")]] : []));
-  const summaryStatus = statusBadge(status, ctx, { upcoming: facility.upcoming,
-    ...timetableOptions(facility, area ? [area] : facility.sections, status, ctx) }).markup;
+  const summaryTimetable = timetableOptions(facility, area ? [area] : facility.sections, status, ctx);
+  const summaryStatus = statusBadge(status, ctx, { upcoming: facility.upcoming, ...summaryTimetable }).markup;
   // Only a single section necessarily has the same scope as the venue summary.
-  const comparableSummary = facility.sections.length === 1 ? summaryStatus : undefined;
+  const comparableSummary = facility.sections.length === 1 && needsTimetable(status) && summaryTimetable.timetables?.length
+    ? summaryStatus : undefined;
   return `<div class="detail">
     <div class="detail-tools"><a href="${e(back)}" data-nav="home" class="back">${icon("back", 18)}${e(t("back"))}</a>
       <button class="button subtle" data-action="share">${icon("share", 17)}${e(t("share"))}</button></div>
