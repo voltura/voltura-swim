@@ -49,6 +49,14 @@ test("Petrelius reads the public holiday dialog and preserves the split Wednesda
     "Uimahallin kassan aukioloajat 1.9.2026 alkaen ma 6.00–19.00 ti 14.00–19.00 ke 6.00–10.00 ke 14.00–19.00 to 14.00–19.00 pe 6.00–18.00 la–su 10.00–16.00 Kuntosali Kuntoiluaika loppuu 30 minuuttia kassan sulkemisen jälkeen."+
     '<button aria-haspopup="dialog">Katso pyhäaukioloajat</button><div role="dialog" aria-labelledby="modal__title--holiday-opening-hours"><h4>Juhlapyhien aukioloajat</h4>'+
     rows.map(row=>'<div class="holiday-opening-hours">'+row+'</div>').join("")+'</div>',"1.1.2027");
+  const route = publicAdditions.find(x => x.id === "fi-petreliuksen-uimahalli");
+  const prior = { ...result, sources: { hours: result.hours[0].source },
+    exceptions: [{ kind: "entry", from: "2026-12-24", to: "2026-12-25", intervals: [] }] };
+  const time = new Date("2026-12-14T12:00Z");
+  assert.ok(route.ownsPrevious(prior, result, time));
+  const conflicting = structuredClone(result);
+  conflicting.exceptions.find(x => x.from === "2026-12-25" && x.kind === "entry").intervals = [{start: 600, end: 660}];
+  assert.equal(route.ownsPrevious(prior, conflicting, time), false);
   assert.deepEqual(result.hours[1].week[2],[{start:360,end:630},{start:840,end:1170}]);
   assert.deepEqual(result.exceptions.filter(e=>e.from==="2026-12-31").map(e=>e.intervals[0].end),[1020,1050]);
 });

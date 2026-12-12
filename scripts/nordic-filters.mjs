@@ -1,3 +1,4 @@
+import { fetchFinnishPage } from "./fi-browser-source.mjs";
 import { validateMarketCatalogue } from "./market-catalogue.mjs";
 import { spaFilterSources, applySpaFilters } from "./fi-spa-filters.mjs";
 import { amenityPages, applyAmenityPage } from "./nordic-amenity-pages.mjs";
@@ -45,7 +46,7 @@ export async function refreshNordicFilters({ candidate, facility, index, checked
     const verified = await tryNordicSource(`${facility.name} · filters · ${factsUrl}`, async () => {
       const draft = structuredClone(facility);
       const html = await sharedDownload(factsUrl, (page || finnishFilters || municipalFilters || spaFilters) && ordinaryDownload
-        ? url => fetchNordicSource(url, { fetchImpl, retries: 0 })
+        ? url => (market === "fi" ? fetchFinnishPage : fetchNordicSource)(url, { fetchImpl, retries: 0 })
         : requiredPage);
       if (page) apply(page, draft.sections.find(s => s.id === page.sectionId), html, checkedAt);
       else if (access) applyMunicipalPoolAccess(access, draft.sections[0], html, checkedAt);
