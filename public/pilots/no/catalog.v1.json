@@ -515,7 +515,64 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Idrettsbasseng",
+              "kind": "lap",
+              "length": 50,
+              "temperature": 28,
+              "temperatureSource": {
+                "url": "https://aquarama.no/badeland/fasiliteter",
+                "checkedAt": "2026-12-12T11:36:35.580Z"
+              }
+            },
+            {
+              "name": "Klatrebasseng",
+              "kind": "leisure"
+            },
+            {
+              "name": "Barnebasseng",
+              "kind": "leisure"
+            },
+            {
+              "name": "Bølgebasseng",
+              "kind": "leisure"
+            },
+            {
+              "name": "Paradisbukta",
+              "kind": "leisure"
+            },
+            {
+              "name": "Utestamp 1",
+              "kind": "leisure",
+              "temperature": 34,
+              "temperatureSource": {
+                "url": "https://aquarama.no/fasilitet/utebasseng",
+                "checkedAt": "2026-12-12T11:38:28.854Z"
+              }
+            },
+            {
+              "name": "Utestamp 2",
+              "kind": "leisure",
+              "temperature": 38,
+              "temperatureSource": {
+                "url": "https://aquarama.no/fasilitet/utebasseng",
+                "checkedAt": "2026-12-12T11:38:28.854Z"
+              }
+            },
+            {
+              "name": "Utestamp 3",
+              "kind": "leisure",
+              "temperature": [
+                28,
+                32
+              ],
+              "temperatureSource": {
+                "url": "https://aquarama.no/fasilitet/utebasseng",
+                "checkedAt": "2026-12-12T11:38:28.854Z"
+              }
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": null
@@ -546,13 +603,18 @@
               "checkedAt": "2026-12-07T16:28:21.617Z"
             },
             "visit": {
-              "url": "https://aquarama.no/badeland/idrettsbasseng/svomming",
-              "checkedAt": "2026-12-10T22:41:00.000Z"
+              "url": "https://aquarama.no/fasilitet/utebasseng",
+              "checkedAt": "2026-12-12T11:38:28.854Z"
+            },
+            "poolMeasurements": {
+              "url": "https://aquarama.no/badeland/fasiliteter",
+              "checkedAt": "2026-12-12T11:36:35.580Z"
             }
           },
           "visit": {
             "notes": [
-              "Idrettsbassenget deles inn for publikum, skolesvømming, kurs og idrett. Sjekk operatørens baneplan; 50 m svømming er ikke alltid tilgjengelig."
+              "Idrettsbassenget deles inn for publikum, skolesvømming, kurs og idrett. Sjekk operatørens baneplan; 50 m svømming er ikke alltid tilgjengelig.",
+              "Den tredje utestampen har justerbar temperatur og dybde på 0–2 m."
             ],
             "links": [
               {
@@ -562,6 +624,10 @@
               {
                 "title": "Idrettsbasseng og baneinndeling",
                 "url": "https://aquarama.no/badeland/idrettsbasseng/svomming"
+              },
+              {
+                "title": "Praktisk informasjon",
+                "url": "https://aquarama.no/fasilitet/utebasseng"
               }
             ]
           },
@@ -572,6 +638,21 @@
               "publisher": "Aquarama",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://aquarama.no/badeland/priser",
+              "checkedAt": "2026-12-12T11:36:33.837Z",
+              "title": "Priser og billetter",
+              "scope": "Aquarama Bad · drop-in",
+              "prices": [
+                "Voksen fra 16 år 259 kr · barn, student og honnør 225 kr",
+                "Barn under 3 år 99 kr"
+              ],
+              "terms": [
+                "Billett kjøpes i resepsjonen ved ankomst. Barn under 11 år må ha med en badende voksen over 16 år."
+              ]
             }
           ]
         }
@@ -599,7 +680,42 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Idrettsbasseng",
+              "kind": "lap",
+              "length": 25,
+              "temperature": 27,
+              "temperatureSource": {
+                "url": "https://www.atlanterhavsbadet.no/opplevelser/idrettsbasseng/",
+                "checkedAt": "2026-12-12T11:37:21.751Z"
+              },
+              "lanes": 6,
+              "lanesSource": {
+                "url": "https://www.atlanterhavsbadet.no/opplevelser/idrettsbasseng/",
+                "checkedAt": "2026-12-12T11:37:21.751Z"
+              }
+            },
+            {
+              "name": "Bølgebasseng",
+              "kind": "leisure",
+              "length": 25,
+              "temperature": 31,
+              "temperatureSource": {
+                "url": "https://www.atlanterhavsbadet.no/opplevelser/bolgebasseng/",
+                "checkedAt": "2026-12-12T11:37:23.555Z"
+              }
+            },
+            {
+              "name": "Boblebad",
+              "kind": "leisure",
+              "temperature": 38,
+              "temperatureSource": {
+                "url": "https://www.atlanterhavsbadet.no/opplevelser/boblebad/",
+                "checkedAt": "2026-12-12T11:37:25.354Z"
+              }
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": null
@@ -628,14 +744,28 @@
             "directory": {
               "url": "https://svom.no/svommehall/atlanterhavsbadet",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.atlanterhavsbadet.no/opplevelser/idrettsbasseng/",
+              "checkedAt": "2026-12-12T11:37:21.751Z"
+            },
+            "visit": {
+              "url": "https://www.atlanterhavsbadet.no/opplevelser/idrettsbasseng/",
+              "checkedAt": "2026-12-12T11:37:21.751Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Idrettsbassenget måler 25 × 12,5 m. Den grunne delen er 0,9–1,7 m dyp, stupedelen er 4 m dyp."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
                 "url": "https://www.atlanterhavsbadet.no/"
+              },
+              {
+                "title": "Praktisk informasjon",
+                "url": "https://www.atlanterhavsbadet.no/opplevelser/idrettsbasseng/"
               }
             ]
           },
@@ -646,6 +776,21 @@
               "publisher": "Per Kvalvik",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.atlanterhavsbadet.no/priser/ordinaere-priser/",
+              "checkedAt": "2026-12-12T11:37:20.100Z",
+              "title": "Priser og billetter",
+              "scope": "Fra 1. januar 2026 · hverdag / helg og skoleferie",
+              "prices": [
+                "Voksen fra 18 år 160 / 195 kr · ungdom 10–17 år, student, honnør og pensjonist 145 / 170 kr",
+                "Barn 3–9 år 130 / 160 kr · 0–2 år med badebleie 75 / 95 kr"
+              ],
+              "terms": [
+                "Barn under 10 år må ha med en badende voksen over 16 år. Billettsalget slutter én time før stenging, badetiden 30 minutter før."
+              ]
             }
           ]
         }
@@ -878,7 +1023,17 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Havbassenget ute",
+              "kind": "lap",
+              "length": 25
+            },
+            {
+              "name": "Bølgen",
+              "kind": "leisure"
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": null
@@ -907,10 +1062,20 @@
             "directory": {
               "url": "https://svom.no/svommehall/badelandet-i-dyreparken",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.dyreparken.no/badelandet/",
+              "checkedAt": "2026-12-12T11:35:41.460Z"
+            },
+            "visit": {
+              "url": "https://www.dyreparken.no/badelandet/",
+              "checkedAt": "2026-12-12T11:35:41.460Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Badelandet har sesong fra 1. mai til 31. august. Sjekk dagsprogrammet for åpne aktiviteter. Havbassenget er for svømmedyktige, og barn under 10 år må ha med en voksen der."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
@@ -4555,16 +4720,25 @@
             "facts": {
               "url": "https://farrisbad.no/en/day-packages",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "visit": {
+              "url": "https://farrisbad.no/en/day-spa",
+              "checkedAt": "2026-12-12T11:36:33.952Z"
             }
           },
           "visit": {
             "notes": [
-              "Bestill en dagpakke med spaadgang. Se aldersgrense og vilkår hos hotellet."
+              "Bestill en dagpakke med spaadgang. Se aldersgrense og vilkår hos hotellet.",
+              "Forhåndsbestill dagspa og betal ved ankomst. Ta med badetøy. Badekåpe, håndkle og tøfler kan lånes."
             ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
                 "url": "https://farrisbad.no/en/day-packages"
+              },
+              {
+                "title": "Praktisk informasjon",
+                "url": "https://farrisbad.no/en/day-spa"
               }
             ]
           },
@@ -4579,6 +4753,20 @@
               "publisher": "Farris Bad",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://farrisbad.no/en/day-packages",
+              "checkedAt": "2026-12-12T11:35:42.060Z",
+              "title": "Priser og billetter",
+              "scope": "Dagpakker · fra-priser per person",
+              "prices": [
+                "Evening Spa fra 595 kr · Lunch & Spa fra 895 kr · Premium Day Spa fra 995 kr"
+              ],
+              "terms": [
+                "Aldersgrensen i spaet er 16 år."
+              ]
             }
           ]
         }
@@ -4653,10 +4841,16 @@
             "directory": {
               "url": "https://svom.no/svommehall/farrishallen",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "visit": {
+              "url": "https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/farrishallen/",
+              "checkedAt": "2026-12-12T11:35:42.032Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Badetiden er én time. Gå opp av vannet 30 minutter før stenging og ut av badstua 15 minutter før. Ta med hengelås. Barn må kunne svømme for å komme alene. Hver foresatt kan ha med maks to barn."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
@@ -4671,6 +4865,19 @@
               "publisher": "Jarle A. Melby",
               "caption": "Exteriör",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/farrishallen/",
+              "checkedAt": "2026-12-12T11:35:42.032Z",
+              "title": "Priser og billetter",
+              "scope": "Enkeltbillett",
+              "prices": [
+                "Voksen fra 15 år 80 kr · barn 3–14 år 45 kr · under 3 år gratis",
+                "Pensjonist, ufør, student og militær 60 kr"
+              ],
+              "terms": []
             }
           ]
         }
@@ -8167,7 +8374,42 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Treningsbasseng",
+              "kind": "lap",
+              "length": 25,
+              "temperature": 28,
+              "temperatureSource": {
+                "url": "https://www.hardangerbadet.no/ta-deg-eit-hardangerbad/",
+                "checkedAt": "2026-12-12T11:36:35.601Z"
+              },
+              "lanes": 6,
+              "lanesSource": {
+                "url": "https://www.hardangerbadet.no/ta-deg-eit-hardangerbad/",
+                "checkedAt": "2026-12-12T11:36:35.601Z"
+              }
+            },
+            {
+              "name": "Familiebasseng",
+              "kind": "leisure",
+              "temperature": 29,
+              "temperatureSource": {
+                "url": "https://www.hardangerbadet.no/ta-deg-eit-hardangerbad/",
+                "checkedAt": "2026-12-12T11:36:35.601Z"
+              }
+            },
+            {
+              "name": "Terapi- og opplæringsbasseng",
+              "kind": "teaching",
+              "length": 12.5,
+              "temperatureApproximate": 33,
+              "temperatureSource": {
+                "url": "https://www.hardangerbadet.no/ta-deg-eit-hardangerbad/",
+                "checkedAt": "2026-12-12T11:36:35.601Z"
+              }
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": null
@@ -8196,14 +8438,28 @@
             "directory": {
               "url": "https://badelandene.no/badeland/hardangerbadet/",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.hardangerbadet.no/ta-deg-eit-hardangerbad/",
+              "checkedAt": "2026-12-12T11:36:35.601Z"
+            },
+            "visit": {
+              "url": "https://www.hardangerbadet.no/ta-deg-eit-hardangerbad/",
+              "checkedAt": "2026-12-12T11:36:35.601Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Både treningsbassenget og terapi- og opplæringsbassenget har heis ned i vatnet. Sistnemnde har justerbar botn og ei maksimal djupne på 1,60 m."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
                 "url": "https://www.hardangerbadet.no/"
+              },
+              {
+                "title": "Praktisk informasjon",
+                "url": "https://www.hardangerbadet.no/ta-deg-eit-hardangerbad/"
               }
             ]
           },
@@ -8214,6 +8470,21 @@
               "publisher": "Hardangerbadet",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.hardangerbadet.no/prisar/",
+              "checkedAt": "2026-12-12T11:36:33.864Z",
+              "title": "Priser og billetter",
+              "scope": "Bad · kvardag / helg og ferie",
+              "prices": [
+                "Vaksen 191 / 216 kr · 13–19 år, honnør og student 144 / 175 kr",
+                "Barn 4–12 år 134 / 150 kr · 0–3 år med badebleie 60 / 65 kr"
+              ],
+              "terms": [
+                "Det finst eigne prisar for barn og ungdom i barnefamiliar frå same husstand."
+              ]
             }
           ]
         }
@@ -8286,6 +8557,20 @@
               "publisher": "Larvik kommune",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/gratis-svoemmetilbud-paa-brunla-og-hedrum/",
+              "checkedAt": "2026-12-12T11:35:42.030Z",
+              "title": "Priser og billetter",
+              "scope": "Familiebad på Hedrum · utvalgte torsdager høsten 2026 og våren 2027",
+              "prices": [
+                "Gratis inngang"
+              ],
+              "terms": [
+                "Maks én time i vannet. Du må kunne svømme eller ha følge av en voksen."
+              ]
             }
           ]
         }
@@ -11074,7 +11359,18 @@
             "from": "2026-12-07",
             "ongoing": true
           },
-          "pools": [],
+          "pools": [
+            {
+              "name": "Svømmebasseng",
+              "kind": "lap",
+              "length": 25,
+              "temperature": 28,
+              "temperatureSource": {
+                "url": "https://www.karasjok.kommune.no/tjenester/sprak-kultur-idrett-og-fritid/idrett/",
+                "checkedAt": "2026-12-12T11:41:19.911Z"
+              }
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": null
@@ -11103,14 +11399,28 @@
             "status": {
               "url": "https://www.karasjok.kommune.no/aktuelt/folkebadet-er-stengt-til-hosten-2027.12799.aspx",
               "checkedAt": "2026-12-07T16:32:42.294Z"
+            },
+            "visit": {
+              "url": "https://www.karasjok.kommune.no/aktuelt/folkebadet-er-stengt-til-hosten-2027.12799.aspx",
+              "checkedAt": "2026-12-12T11:35:41.219Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.karasjok.kommune.no/tjenester/sprak-kultur-idrett-og-fritid/idrett/",
+              "checkedAt": "2026-12-12T11:41:19.911Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Folkebadet er stengt på grunn av byggearbeider fram til høsten 2027."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
                 "url": "https://www.karasjok.kommune.no/aktuelt/folkebadet-er-stengt-til-hosten-2027.12799.aspx"
+              },
+              {
+                "title": "Basseng og tilrettelegging",
+                "url": "https://www.karasjok.kommune.no/tjenester/sprak-kultur-idrett-og-fritid/idrett/"
               }
             ]
           }
@@ -11186,6 +11496,21 @@
               "publisher": "Karmøy kommune",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.karmoy.kommune.no/innbygger/kultur-og-fritid/karmoyhallen/",
+              "checkedAt": "2026-12-12T11:35:41.364Z",
+              "title": "Priser og billetter",
+              "scope": "Karmøyhallen · én time",
+              "prices": [
+                "Voksen 60 kr · barn, student og pensjonist 45 kr",
+                "Under 3 år gratis med registrering i døra · badstue 40 kr"
+              ],
+              "terms": [
+                "Vis QR-koden fra TicketCo ved inngangen. Ta med en tikroning eller pollett til skapet."
+              ]
             }
           ]
         }
@@ -11649,6 +11974,21 @@
               "caption": "Exteriör",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.io.kommune.no/tjenester/kultur-idrett-og-fritid/kultur-og-fritidsaktiviteter/svommehaller-og-bad/folkebadet-pa-knapstad/",
+              "checkedAt": "2026-12-12T11:35:41.333Z",
+              "title": "Priser og billetter",
+              "scope": "Folkebad på lørdager",
+              "prices": [
+                "Voksne over 16 år 60 kr · barn 1–16 år 30 kr",
+                "Familiebillett 120 kr · ledsager med bevis gratis"
+              ],
+              "terms": [
+                "Barn under 10 år må ha med foresatt."
+              ]
+            }
           ]
         }
       ]
@@ -11675,7 +12015,29 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Svømmebasseng",
+              "kind": "lap",
+              "length": 25
+            },
+            {
+              "name": "Terapibasseng",
+              "kind": "teaching"
+            },
+            {
+              "name": "Lekebasseng",
+              "kind": "leisure"
+            },
+            {
+              "name": "Babybasseng",
+              "kind": "leisure"
+            },
+            {
+              "name": "Boblebad",
+              "kind": "leisure"
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": null
@@ -11704,10 +12066,20 @@
             "directory": {
               "url": "https://svom.no/svommehall/kongsbadet",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.kongsvinger.kommune.no/kultur-idrett-fritid/kongsbadet-svommehall/",
+              "checkedAt": "2026-12-12T11:35:41.409Z"
+            },
+            "visit": {
+              "url": "https://www.kongsvinger.kommune.no/kultur-idrett-fritid/kongsbadet-svommehall/",
+              "checkedAt": "2026-12-12T11:35:41.409Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Det er rullestolrampe og to HC-garderober. Damegarderoben har personheis og stellebord. Sjekk gruppeaktivitetene før du bruker terapibassenget."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
@@ -11722,6 +12094,19 @@
               "publisher": "Kongsvinger kommune",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.kongsvinger.kommune.no/kultur-idrett-fritid/kongsbadet-svommehall/",
+              "checkedAt": "2026-12-12T11:35:41.409Z",
+              "title": "Priser og billetter",
+              "scope": "Enkeltbillett",
+              "prices": [
+                "Voksen 115 kr · barn under 6 år 45 kr",
+                "Barn 6–16 år, student og honnør 70 kr · boblebad 50 kr"
+              ],
+              "terms": []
             }
           ]
         }
@@ -12053,11 +12438,15 @@
             "facts": {
               "url": "https://www.krageroresort.no/en/spa-2/",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "visit": {
+              "url": "https://www.krageroresort.no/en/spa-2/",
+              "checkedAt": "2026-12-12T11:35:41.369Z"
             }
           },
           "visit": {
             "notes": [
-              "Dagspa kan bestilles på forhånd. Drop-in er avhengig av kapasitet."
+              "Forhåndsbestill dagspa. Drop-in er kun mulig ved ledig kapasitet og mot et tillegg. Barn har adgang fram til kl. 15. På lørdager er aldersgrensen 18 år fra kl. 15."
             ],
             "links": [
               {
@@ -12078,6 +12467,18 @@
               "publisher": "Morten Bergene / Kragerø Resort",
               "caption": "Spaavdelning",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://krageroresort.try.be/offerings/categories/692da37d50cc14ce5e09499a/dagspa#results",
+              "checkedAt": "2026-12-12T11:37:20.264Z",
+              "title": "Priser og billetter",
+              "scope": "Dagspa · 180 minutter",
+              "prices": [
+                "Fra 16 år 310 kr · 4–15 år 155 kr · 0–3 år 75 kr"
+              ],
+              "terms": []
             }
           ]
         }
@@ -12152,6 +12553,20 @@
               "publisher": "Kragerø kommune",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.kragero.kommune.no/tjenester/kultur-idrett-og-fritid/idrett-og-friluftsliv/idrett/apningstider-svommehallen/",
+              "checkedAt": "2026-12-12T11:35:41.380Z",
+              "title": "Priser og billetter",
+              "scope": "Pris per time",
+              "prices": [
+                "Voksen 95 kr · barn og pensjonist 62 kr"
+              ],
+              "terms": [
+                "Barn må ha fylt 10 år og kunne svømme for å bade alene. Ellers må en forelder være med i vannet."
+              ]
             }
           ]
         }
@@ -12930,7 +13345,49 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Idrettsbasseng",
+              "kind": "lap",
+              "length": 25,
+              "temperature": 28,
+              "temperatureSource": {
+                "url": "https://kvinabadet.no/informasjon/innhold-i-badet/",
+                "checkedAt": "2026-12-12T11:36:35.880Z"
+              }
+            },
+            {
+              "name": "Terapibasseng",
+              "kind": "teaching",
+              "temperature": 34,
+              "temperatureSource": {
+                "url": "https://kvinabadet.no/informasjon/innhold-i-badet/",
+                "checkedAt": "2026-12-12T11:36:35.880Z"
+              }
+            },
+            {
+              "name": "Plaskebasseng",
+              "kind": "leisure"
+            },
+            {
+              "name": "Innendørs boblebad",
+              "kind": "leisure",
+              "temperature": 39,
+              "temperatureSource": {
+                "url": "https://kvinabadet.no/informasjon/innhold-i-badet/",
+                "checkedAt": "2026-12-12T11:36:35.880Z"
+              }
+            },
+            {
+              "name": "Utendørs boblebad",
+              "kind": "leisure",
+              "temperature": 39,
+              "temperatureSource": {
+                "url": "https://kvinabadet.no/informasjon/innhold-i-badet/",
+                "checkedAt": "2026-12-12T11:36:35.880Z"
+              }
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": null
@@ -12959,14 +13416,28 @@
             "directory": {
               "url": "https://svom.no/svommehall/kvinabadet",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "poolMeasurements": {
+              "url": "https://kvinabadet.no/informasjon/innhold-i-badet/",
+              "checkedAt": "2026-12-12T11:36:35.880Z"
+            },
+            "visit": {
+              "url": "https://kvinabadet.no/informasjon/innhold-i-badet/",
+              "checkedAt": "2026-12-12T11:36:35.880Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Idrettsbassenget har heis og justerbar bunn. Terapibassenget har rampe og egne HC-garderober. Plaskebassenget er maksimalt 30 cm dypt."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
                 "url": "https://kvinabadet.no/"
+              },
+              {
+                "title": "Praktisk informasjon",
+                "url": "https://kvinabadet.no/informasjon/innhold-i-badet/"
               }
             ]
           },
@@ -12977,6 +13448,19 @@
               "publisher": "Kvinabadet",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://kvinabadet.no/priser/",
+              "checkedAt": "2026-12-12T11:36:34.172Z",
+              "title": "Priser og billetter",
+              "scope": "Enkeltbillett · ordinær / helg og høytid",
+              "prices": [
+                "Voksen 125 / 150 kr · barn, student og honnør 95 / 115 kr",
+                "Morgenbading 85 kr · ikke-badende gjest 45 kr"
+              ],
+              "terms": []
             }
           ]
         }
@@ -13640,10 +14124,16 @@
             "directory": {
               "url": "https://svom.no/svommehall/lier-svommehall",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "visit": {
+              "url": "https://www.lier.kommune.no/kultur-og-fritid/lierhallen/",
+              "checkedAt": "2026-12-12T11:35:42.359Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Svømmehallen er stengt i skoleferiene. Den første timen på lørdag er for pensjonister, honnør og Lier helsesportlag."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
@@ -13658,6 +14148,18 @@
               "publisher": "Lier kommune",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.lier.kommune.no/kultur-og-fritid/lierhallen/",
+              "checkedAt": "2026-12-12T11:35:42.359Z",
+              "title": "Priser og billetter",
+              "scope": "Enkeltbillett",
+              "prices": [
+                "Voksen 100 kr · barn, ungdom, student, pensjonist og honnør 50 kr"
+              ],
+              "terms": []
             }
           ]
         }
@@ -15998,16 +16500,25 @@
             "facts": {
               "url": "https://www.norefjellskiogspa.no/apningstider/",
               "checkedAt": "2026-12-07T16:31:03.525Z"
+            },
+            "visit": {
+              "url": "https://www.norefjellskiogspa.no/spa/",
+              "checkedAt": "2026-12-12T11:36:47.539Z"
             }
           },
           "visit": {
             "notes": [
-              "Velvære Spa har egen inngangsbillett. Se hotellets bestilling og vilkår."
+              "Velvære Spa har egen inngangsbillett. Se hotellets bestilling og vilkår.",
+              "Bestill inngang på forhånd. Velvære Spa i 7. etasje har 18-årsgrense og egne åpningstider. Her er boblebad ute og inne, finsk badstue, infrarød badstue og varm og kald kulp."
             ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
                 "url": "https://www.norefjellskiogspa.no/apningstider/"
+              },
+              {
+                "title": "Praktisk informasjon",
+                "url": "https://www.norefjellskiogspa.no/spa/"
               }
             ]
           },
@@ -16018,6 +16529,20 @@
               "publisher": "Norefjell Ski & Spa",
               "caption": "Bastu",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://norefjellskiogspa.try.be/items/662266ace6ea4649b9047545/spainngang",
+              "checkedAt": "2026-12-12T11:38:09.578Z",
+              "title": "Priser og billetter",
+              "scope": "Velvære Spa · to timer fra 18 år",
+              "prices": [
+                "Inngang fra 399 kr"
+              ],
+              "terms": [
+                "Inngang samme dag er inkludert ved bestilling av minst 50 minutters spabehandling. Avbestill senest 24 timer i forveien for å unngå full belastning."
+              ]
             }
           ]
         }
@@ -24828,7 +25353,46 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Lengdebasseng",
+              "kind": "lap",
+              "length": 25,
+              "temperature": 28,
+              "temperatureSource": {
+                "url": "https://www.levangerarena.no/aktiviteter/svomming-bading/",
+                "checkedAt": "2026-12-12T11:35:43.166Z"
+              }
+            },
+            {
+              "name": "Opplæringsbasseng med strandsone",
+              "kind": "teaching",
+              "length": 12.5,
+              "temperature": 34,
+              "temperatureSource": {
+                "url": "https://www.levangerarena.no/aktiviteter/svomming-bading/",
+                "checkedAt": "2026-12-12T11:35:43.166Z"
+              }
+            },
+            {
+              "name": "Stupebasseng",
+              "kind": "diving",
+              "temperature": 28,
+              "temperatureSource": {
+                "url": "https://www.levangerarena.no/aktiviteter/svomming-bading/",
+                "checkedAt": "2026-12-12T11:35:43.166Z"
+              }
+            },
+            {
+              "name": "Boblebad",
+              "kind": "leisure",
+              "temperature": 33,
+              "temperatureSource": {
+                "url": "https://www.levangerarena.no/aktiviteter/svomming-bading/",
+                "checkedAt": "2026-12-12T11:35:43.166Z"
+              }
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": null
@@ -24864,6 +25428,10 @@
             "directory": {
               "url": "https://svom.no/svommehall/tronderhallen",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.levangerarena.no/aktiviteter/svomming-bading/",
+              "checkedAt": "2026-12-12T11:35:43.166Z"
             }
           },
           "visit": {
@@ -24882,6 +25450,19 @@
               "publisher": "byggeprosjekter.bygg.no",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.levangerarena.no/priser/",
+              "checkedAt": "2026-12-12T11:36:35.049Z",
+              "title": "Priser og billetter",
+              "scope": "Alle dager · enkeltbillett",
+              "prices": [
+                "Voksen fra 18 år 170 kr · barn 3–17 år 105 kr · under 3 år med badebleie 60 kr",
+                "Familie med inntil to voksne og tre barn 425 kr"
+              ],
+              "terms": []
             }
           ]
         }
@@ -27207,7 +27788,53 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Treningsbasseng",
+              "kind": "lap",
+              "length": 25,
+              "lanes": 6,
+              "lanesSource": {
+                "url": "https://ostfoldbadet.no/badeland/idrettsbassengene/",
+                "checkedAt": "2026-12-12T11:37:20.609Z"
+              }
+            },
+            {
+              "name": "Svømmebasseng med stupeområde",
+              "kind": "lap",
+              "length": 25
+            },
+            {
+              "name": "Terapibasseng",
+              "kind": "teaching",
+              "length": 10.5,
+              "temperature": 34,
+              "temperatureSource": {
+                "url": "https://ostfoldbadet.no/badeland/varmtvannsbasseng/",
+                "checkedAt": "2026-12-12T11:37:22.045Z"
+              }
+            },
+            {
+              "name": "Opplæringsbasseng",
+              "kind": "teaching",
+              "length": 12.5,
+              "temperature": 34,
+              "temperatureSource": {
+                "url": "https://ostfoldbadet.no/badeland/varmtvannsbasseng/",
+                "checkedAt": "2026-12-12T11:37:22.045Z"
+              }
+            },
+            {
+              "name": "Bølgebasseng",
+              "kind": "leisure",
+              "length": 25,
+              "temperature": 31,
+              "temperatureSource": {
+                "url": "https://ostfoldbadet.no/badeland/bolgebasseng/",
+                "checkedAt": "2026-12-12T11:37:23.546Z"
+              }
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": null
@@ -27238,8 +27865,12 @@
               "checkedAt": "2026-12-07T16:28:21.617Z"
             },
             "visit": {
+              "url": "https://ostfoldbadet.no/badeland/varmtvannsbasseng/",
+              "checkedAt": "2026-12-12T11:37:22.045Z"
+            },
+            "poolMeasurements": {
               "url": "https://ostfoldbadet.no/badeland/idrettsbassengene/",
-              "checkedAt": "2026-12-11T04:04:54.000Z"
+              "checkedAt": "2026-12-12T11:37:20.609Z"
             }
           },
           "visit": {
@@ -27247,7 +27878,8 @@
               "Østfoldbadet har to bassenger på 25 × 12,5 m. Treningsbassenget har seks fysiske baner; to er ifølge operatøren forbeholdt kunder som vil trene på egenhånd. Dette er ikke et oppdatert baneskjema eller en garanti for ledig bane på et bestemt tidspunkt. Det andre 25-metersbassenget har et stupeområde.",
               "Det er egne tidlige tider for årskortinnehavere og treningssenterets medlemmer. Disse er ikke ordinære publikumstider. Sjekk operatørens badelandstider før besøket.",
               "Terapibassenget er 10,5 × 7 m, 34 °C og har stolheis og trapp. Grupper og kurs kan begrense publikumskapasiteten enkelte hverdager. Opplysningen om stolheis gjelder terapibassenget.",
-              "Ved terapibassenget er det tre tilrettelagte garderober med dusj og toalett, der ledsager kan bistå. To har stellebenk. Bruk avtales i resepsjonen; inngangen til disse garderobene er ved Henstad Allé."
+              "Ved terapibassenget er det tre tilrettelagte garderober med dusj og toalett, der ledsager kan bistå. To har stellebenk. Bruk avtales i resepsjonen; inngangen til disse garderobene er ved Henstad Allé.",
+              "Opplæringsbassenget har hev- og senkbar bunn og brukes mye til undervisning på hverdager. Se informasjonstavlen ved inngangen for ledig badetid."
             ],
             "links": [
               {
@@ -27265,6 +27897,10 @@
               {
                 "title": "Østfoldbadet: tilrettelagte garderober",
                 "url": "https://ostfoldbadet.no/info/garderobefasiliteter/"
+              },
+              {
+                "title": "Praktisk informasjon",
+                "url": "https://ostfoldbadet.no/badeland/varmtvannsbasseng/"
               }
             ]
           },
@@ -27276,6 +27912,19 @@
               "publisher": "Østfoldbadet",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://ostfoldbadet.no/info/priser/",
+              "checkedAt": "2026-12-12T11:36:34.421Z",
+              "title": "Priser og billetter",
+              "scope": "2026 · hverdag / helg og ferie",
+              "prices": [
+                "Voksen 221 / 256 kr · ungdom og honnør 188 / 211 kr",
+                "Barn 2–12 år 170 / 195 kr · familie med to voksne og to barn 754 / 856 kr"
+              ],
+              "terms": []
             }
           ]
         }
@@ -27332,10 +27981,16 @@
             "directory": {
               "url": "https://svom.no/svommehall/oyatun-svommehall",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "visit": {
+              "url": "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+              "checkedAt": "2026-12-12T11:35:41.857Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Ei badeøkt varer i 45 minutt. Øyatun har eigne økter for familiar, alle og vaksne over 16 år. Vis årskortet til badevakta før bading."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
@@ -29332,6 +29987,10 @@
             "facts": {
               "url": "https://www.oppkokbadstue.no/badstuer/nordlandet",
               "checkedAt": "2026-12-12T09:04:36.315Z"
+            },
+            "visit": {
+              "url": "https://www.oppkokbadstue.no/badstuer/nordlandet",
+              "checkedAt": "2026-12-12T11:35:42.689Z"
             }
           },
           "visit": {
@@ -29342,7 +30001,8 @@
               }
             ],
             "notes": [
-              "Kun privat bestilling. Du eller gruppen din har badstuen alene i 90 minutter."
+              "Kun privat bestilling. Du eller gruppen din har badstuen alene i 90 minutter.",
+              "Nordlandet har plass til omtrent åtte personer, eget skiftebygg, badetrapp og parkering ved badstua."
             ]
           },
           "photos": [
@@ -29664,6 +30324,10 @@
             "facts": {
               "url": "https://www.oppkokbadstue.no/badstuer/goma",
               "checkedAt": "2026-12-12T09:04:36.315Z"
+            },
+            "visit": {
+              "url": "https://www.oppkokbadstue.no/badstuer/goma",
+              "checkedAt": "2026-12-12T11:35:42.709Z"
             }
           },
           "visit": {
@@ -29674,7 +30338,8 @@
               }
             ],
             "notes": [
-              "Bestill plass i fellesbadstuen eller hele badstuen privat. Økten varer i 90 minutter."
+              "Bestill plass i fellesbadstuen eller hele badstuen privat. Økten varer i 90 minutter.",
+              "Goma har plass til 8–10 personer, stor garderobe med dusj, badetrapp og parkering ved badstua."
             ]
           },
           "photos": [

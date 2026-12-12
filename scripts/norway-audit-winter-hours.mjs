@@ -123,6 +123,60 @@ function sunnmore() {
     notes: ["Vassgymnastikk er ikkje med i opningstidene."] };
 }
 
+function kongsbadet() {
+  const short = day(390, 930), long = day(510, 1140), weekend = day(660, 960);
+  const entry = [short, long, short, long, day(390, 1140), weekend, weekend];
+  const week = entry.map(row => row.map(slot => ({ ...slot, end: slot.end + 45 })));
+  return { week, entry, exceptions: holidayUnknown(), notes: ["Badetiden slutter 45 minutter etter siste innslipp."] };
+}
+
+function kragero() {
+  const morning = time(420, 900);
+  const normal = [morning, time(900, 1260, "Barn har tilgang til kl. 15.")];
+  return { week: [normal, normal, normal, normal, normal, [morning, time(900, 1320, "18-årsgrense.")], normal],
+    notes: ["Dagspa må forhåndsbookes. Drop-in kun ved ledig kapasitet og mot tillegg."], exceptions: holidayUnknown() };
+}
+
+function atlanterhavsbadet() {
+  const normal = time(600, 1230), early = [time(390, 480), normal], weekend = day(600, 1050);
+  return { week: [day(840, 1230), early, [normal], early, [normal], weekend, weekend],
+    notes: ["Badetiden slutter 30 minutter før stengetid. Egne tider i skoleferiene."] };
+}
+
+function hardangerbadet() {
+  const normal = time(840, 1230), weekend = day(660, 1050);
+  return { week: [[time(420, 480), normal], [normal], [normal], day(420, 1230), day(900, 1230), weekend, weekend],
+    notes: ["Alle må opp av bassenga 30 minutt før stengetid."],
+    exceptions: [change(24, 25), change(31, 1)] };
+}
+
+function kvinabadet() {
+  const morning = day(375, 510), weekend = day(720, 1020);
+  // Stop before the anniversary weekend, which replaces ordinary weekend hours.
+  return { week: [morning, [time(1020, 1140), time(1140, 1260, "Over 16 år.")], morning, [],
+    day(960, 1200), weekend, weekend], notes: ["Ungdomsarrangement etter publikumsbading er ikke med."] };
+}
+
+function oyatun() {
+  const family = start => time(start, start + 45, "Familiebading.");
+  const adults = start => time(start, start + 45, "Vaksne over 16 år.");
+  const open = start => time(start, start + 45);
+  const monday = [family(990), family(1035), open(1080), adults(1140), adults(1200)];
+  const wednesday = [family(1020), family(1080), open(1140), adults(1200)];
+  return { week: [monday, [], wednesday, [], [], [family(840), family(900), open(960)],
+    [open(630), open(690), open(750)]],
+    notes: ["Kvar badetime varer 45 minutt. Øyatun er ope 28. og 30. desember."],
+    exceptions: [change(23, 27), change(28, 28, monday), change(29, 29), change(30, 30, wednesday),
+      change(31, 1), { from: date(2), to: date(3), unconfirmed: true }] };
+}
+
+function lierhallen() {
+  const morning = day(420, 480);
+  return { week: [day(1020, 1260), morning, null, morning, day(960, 1260),
+    [time(600, 660, "Pensjonister, honnør og Lier helsesportlag."), time(660, 900)], day(660, 900)],
+    notes: ["Stengt i skolenes ferier."] };
+}
+
 function edition(id, code, name, website, title, hash, through, schedule, page = website) {
   return {
     id, through, schedule, url: key => key === id ? page : undefined,
@@ -218,4 +272,36 @@ export const norwayAuditPools = [
     "OPNINGSTIDER | Sunnmørsbadet",
     "d5cf07420c6017355b4fcbacf811ce9606f51b5d4ad6c4775376eb2cbe839d78", "2026-12-18", sunnmore,
     "https://www.sunnmorsbadet.no/opningstider"),
+  edition("no-kongsbadet", "3401", "Kongsbadet",
+    "https://www.kongsvinger.kommune.no/kultur-idrett-fritid/kongsbadet-svommehall/",
+    "Kongsbadet (svømmehall) - Kongsvinger kommune",
+    "9ddb18d9e711b6234aeb5418fe3265b11747bdcd4536364776c3c83782c9063b", "2027-01-31", kongsbadet),
+  edition("no-kragero-resort-spa", "4014", "Kragerø Resort Spa",
+    "https://www.krageroresort.no/en/spa-2/",
+    "Spa og velvære | Kragerø Resort",
+    "aa691fe40ed23cfe6f02b5549d2bf6b9b7ddf082733ab0860e460b9d91b17e86", "2027-01-31", kragero,
+    "https://www.krageroresort.no/spa"),
+  edition("no-atlanterhavsbadet", "1505", "Atlanterhavsbadet",
+    "https://www.atlanterhavsbadet.no/",
+    "Åpningstider - Atlanterhavsbadet",
+    "aa244fdc8b591ec53613a1e78f9038733f82fd01852e626a35d015438c1c0835", "2026-12-18", atlanterhavsbadet,
+    "https://www.atlanterhavsbadet.no/apningstider/"),
+  edition("no-hardangerbadet", "4622", "Hardangerbadet",
+    "https://www.hardangerbadet.no/",
+    "Opningstider - Hardangerbadet",
+    "75073fe1e06b168ed9561e602c15bb4a7c7f87291da82037ebf13514d37db1ca", "2027-01-31", hardangerbadet,
+    "https://www.hardangerbadet.no/opningstider/"),
+  edition("no-kvinabadet", "4227", "Kvinabadet",
+    "https://kvinabadet.no/",
+    "Åpningstider - Kvinabadet",
+    "83fda8b86261828cd17321cd33073610bd70399871d73c7d13e30030502c6889", "2026-12-18", kvinabadet,
+    "https://kvinabadet.no/informasjon/apningstider/"),
+  edition("no-oyatun-svommehall", "4617", "Øyatun svømmehall",
+    "https://www.kvinnherad.kommune.no/tenester/kultur-og-fritid/symjehallar-og-offentleg-bading/symjehallar",
+    "Symjehallar - Kvinnherad kommune",
+    "43b96ca8bb069455b28b73f7a68a1ee9dd6fc25612de303a028e9733044c2f29", "2027-01-31", oyatun),
+  edition("no-lier-svommehall", "3312", "Lier svømmehall",
+    "https://www.lier.kommune.no/kultur-og-fritid/lierhallen/",
+    "Lierhallen svømmehall - Lier kommune",
+    "7bf0ee10d73da72c4dad027eb3ff9b946a1cc8f879ca1cc3b8ec2ef52dba846c", "2026-12-18", lierhallen),
 ];

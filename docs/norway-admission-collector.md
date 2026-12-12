@@ -37,6 +37,15 @@ On 12 December 2026 the review added 19 of the next 21 tariffs. The two batches 
 - [Fyresdal](https://www.fyresdal.kommune.no/tenester/kultur-idrett-og-fritid/symjehall) varies its related article order. The collector sorts only those labels. The [municipal rates](https://www.fyresdal.kommune.no/tenester/avgifter-og-gebyr/symjehallen---dagsbillett-og-arskort) also confirm 30 kr for adults and 10 kr for children.
 - [Elverum](https://www.elverum.kommune.no/vare-tjenester/kultur-idrett-og-fritid/svommehallen/) requires the UngINN card and identification at arrival. A proof with the card alone cannot renew.
 
+## Batch 3 · Hábmer through Indre Fosen
+
+On 12 December 2026 all 15 [third review](norway-admission-review.md#third-review-hábmer-to-indre-fosen) offers matched a second download from their operators. The three batches now cover 59 offers, 56 distinct HTML pages and three posters.
+
+- [Bakkenteigen](https://www.ssn.no/trening/vestfold/studentidrettssenteret-i-vestfold) charges 50 kr for a swim drop-in. A separate 50 kr student padel price appears earlier on the page. SSN requires advance purchase the day before morning swims and lists 14 December as the last swim before Christmas. Checks end after 13 December Oslo time. Recheck rates before the announced 4 January reopening.
+- [Holmestrand](https://www.holmestrandif.no/svomming/) ends autumn public swimming on 19 December. Checks end after 18 December Oslo time. Review the spring timetable before renewing.
+- [Drag](https://www.hamaroy.kommune.no/tjenester/barn-unge-og-familie/svommebasseng) charges 270 kr for an hour of mixed group hire. The collector checks the hire conditions separately from the facts on the same page. [Isbjørnhallen](https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/isbjornhallen-svommebasseng/) also shares a download with the timetable. Breidablikk uses separate [admission](https://hammerfest.kommune.no/ung/fritidstilbud/liste-a-a/svommehaller/breidablikk-svommebasseng/) and [timetable](https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/breidablikk-svommebasseng/) addresses. Hammerfest's three-year free trial from summer 2025 applies to public swimming.
+- [Fýri](https://fyrinorway.com/pool-club/) lists starting prices per day guest. The detailed schedule limits the 4+ morning window to weekends. [Ankerskogen](https://www.ankerskogen.no/svommehall/) shows weekend rates first and a 20 kr reduction on ordinary weekdays. Its UngINN discount ends in December.
+
 ## Next review
 
 [Råholt Bad](https://www.eidsvoll.kommune.no/tjenester/Kultur-idrett-og-fritid/raholt-bad/priser-raholt-bad-2020/) timed out connecting to port 443 after ten seconds. Repeat that URL on Lenovo before considering a different client. [Tafjord](https://www.fjord.kommune.no/tenester/kultur-idrett-og-fritid/tafjord-friluftsbad/) lists June–August 2026 only. Review its next summer schedule and rates before enabling automatic checks.

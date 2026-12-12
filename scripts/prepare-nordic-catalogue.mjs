@@ -3,7 +3,7 @@ import { poolStatistics } from "../src/model.ts";
 import { monitorCandidate } from "./collection-history.mjs";
 import { collectLillestrom, lillestromInEdition, lillestromVenue } from "./norwegian-lillestrom-folkebad.mjs";
 import { applySelPools, selPoolsThrough, selPoolsUrl, selPoolsVenue } from "./norwegian-sel-pool-hours.mjs";
-import { applyHammerfest, fetchHammerfestPage, hammerfestInEdition, hammerfestVenue } from "./norwegian-hammerfest-pair.mjs";
+import { applyHammerfest, fetchHammerfestPage, hammerfestInEdition, hammerfestSources, hammerfestVenue } from "./norwegian-hammerfest-pair.mjs";
 import { applyKarmoyBryneFacts, applyKarmoyBryneHours, fetchBryneSchoolDigest, karmoyBryneSources, karmoyBryneThrough, karmoyBryneVenue } from "./norwegian-karmoy-bryne.mjs";
 import { applyRandabergTysvaerFacts, applyRandabergTysvaerHours, randabergTysvaerParts, randabergTysvaerSources, randabergTysvaerVenue } from "./norwegian-randaberg-tysvaer.mjs";
 import { applyOvreEikerFacts, applyOvreEikerHours, fetchOvreEikerSchoolDigest, ovreEikerSources, ovreEikerThrough, ovreEikerVenue } from "./norwegian-ovre-eiker.mjs";
@@ -129,6 +129,14 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     if (!sharedPages.has(url)) sharedPages.set(url, load(url));
     return sharedPages.get(url);
   };
+  const refreshFilters = async (facility, index) => {
+    if (await refreshNordicFilters({ candidate, facility, index, checkedAt, plan, canStartSource,
+      sharedDownload, ordinaryDownload: download === sourceHtml, requiredPage, fetchImpl,
+      finnishFailures, danishFailures, norwegianFailures, icelandFailures, report, onDanishFilterSource })) return true;
+    onBudgetReached(facility.id);
+    report(`Nordic ${snapshot.market}: filter refresh budget reached; preserving unprocessed venues`);
+    return false;
+  };
   // Resume at the first unattempted source after a partial run. Rotate
   // traversal only, not the public catalogue or any last-good timestamps.
   const resumeIndex = candidate.facilities.findIndex(facility => facility.id === resumeAt);
@@ -203,6 +211,35 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       continue;
     }
     const hammerfest=hammerfestVenue(snapshot.market,facility,section);
+    // Reuse only an exact municipal URL with the stricter redirect policy.
+    // Breidablikk has separate admission and hours URLs.
+    let hammerfestPage;
+    const readHammerfest = () => hammerfestPage ??= fetchHammerfestPage(hammerfest, fetchImpl);
+    // Tariffs can use a separate operator URL even without an hours route.
+    // The production refresher supplies reviewedSeed. A plan never downloads.
+    if (snapshot.market === "no" && (reviewedSeed || plan)) {
+      const tariffs = norwegianTariffRoute(facility, now, plan);
+      if (tariffs) {
+        const readTariff = url => {
+          if (download !== sourceHtml) return requiredPage(url);
+          if (hammerfest && url === hammerfestSources[hammerfest]) return readHammerfest();
+          return fetchNordicSource(url, { fetchImpl, retries: 0 });
+        };
+        const verified = await tryNordicSource(facility.name + " · admission · " + tariffs[0],
+          () => verifyNorwegianTariff(tariffs, url => sharedDownload(url, readTariff), fetchImpl, canStartSource),
+          norwegianFailures, report);
+        if (verified === false) {
+          onBudgetReached(facility.id);
+          report("Nordic no: admission refresh budget reached; preserving unprocessed venues");
+          break;
+        }
+        if (verified) {
+          section.admission[0].checkedAt = checkedAt;
+          candidate.facilities[index] = structuredClone(facility);
+          candidate.generatedAt = checkedAt;
+        }
+      }
+    }
     if(hammerfest) {
       if(!hammerfestInEdition(checkedAt)) continue;
       if (plan) { plan(section.id, "venue", "hammerfest", section.sources.hours.url); continue; }
@@ -214,7 +251,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       try {
         const [indexPage,venuePage]=await Promise.all([
           hammerfestIndex??=fetchHammerfestPage("index",fetchImpl),
-          fetchHammerfestPage(hammerfest,fetchImpl),
+          readHammerfest(),
         ]);
         if(applyHammerfest(hammerfest,{index:indexPage,venue:venuePage},section,checkedAt)) {
           validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
@@ -227,7 +264,10 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       continue;
     }
     const trondelag=trondelagVenue(snapshot.market,facility,section);
+    // A changed identity must not fall through to website-only amenity rules.
+    if (!trondelag && snapshot.market === "no" && facility.id === "no-tronderhallen") continue;
     if(trondelag) {
+      if (!await refreshFilters(facility, index)) break;
       if (plan) { plan(section.id, "venue", "trondelag", section.sources.hours.url); continue; }
       if (!canStartSource()) {
         onBudgetReached(facility.id);
@@ -237,7 +277,8 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(now);
       const pages=new Map();
       const page=key=>{
-        if(!pages.has(key))pages.set(key,fetchNordicSource(trondelagSources[key],{fetchImpl}));
+        if(!pages.has(key)) pages.set(key, priorPage(trondelagSources[key]).then(html =>
+          html ?? fetchNordicSource(trondelagSources[key], { fetchImpl })));
         return pages.get(key);
       };
       for(const [kind,apply] of [["hours",applyTrondelagHours],["visitor facts",applyTrondelagFacts]]) {
@@ -507,7 +548,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         break;
       }
       try {
-        checkDragFacts(await fetchNordicSource(dragUrl, { fetchImpl }));
+        checkDragFacts(await priorPage(dragUrl) ?? await fetchNordicSource(dragUrl, { fetchImpl }));
         if (applyDragFacts(section, {url:dragUrl, checkedAt})) {
           validateMarketCatalogue(snapshot.market, { ...candidate, cardThumbnails: undefined, facilities: [facility] });
           candidate.facilities[index] = facility;
@@ -518,36 +559,9 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       }
       continue;
     }
-    // Tariffs can use a separate operator URL even without an hours route.
-    // The production refresher supplies reviewedSeed. A plan never downloads.
-    if (snapshot.market === "no" && (reviewedSeed || plan)) {
-      const tariffs = norwegianTariffRoute(facility, now, plan);
-      if (tariffs) {
-        const verified = await tryNordicSource(facility.name + " · admission · " + tariffs[0],
-          () => verifyNorwegianTariff(tariffs, url => sharedDownload(url, download === sourceHtml
-            ? address => fetchNordicSource(address, { fetchImpl, retries: 0 }) : requiredPage), fetchImpl, canStartSource),
-          norwegianFailures, report);
-        if (verified === false) {
-          onBudgetReached(facility.id);
-          report("Nordic no: admission refresh budget reached; preserving unprocessed venues");
-          break;
-        }
-        if (verified) {
-          section.admission[0].checkedAt = checkedAt;
-          candidate.facilities[index] = structuredClone(facility);
-          candidate.generatedAt = checkedAt;
-        }
-      }
-    }
     const route = nordicRoute(snapshot.market, facility, now, frederiksbergInScope);
     if (!route) continue;
-    if (!await refreshNordicFilters({ candidate, facility, index, checkedAt, plan, canStartSource,
-      sharedDownload, ordinaryDownload: download === sourceHtml, requiredPage, fetchImpl,
-      finnishFailures, danishFailures, norwegianFailures, icelandFailures, report, onDanishFilterSource })) {
-      onBudgetReached(facility.id);
-      report(`Nordic ${snapshot.market}: filter refresh budget reached; preserving unprocessed venues`);
-      break;
-    }
+    if (!await refreshFilters(facility, index)) break;
     if (route.filtersOnly) continue;
     const { finnishCity, oulu, reykjavik, kopavogur, hafnarfjordur, bergen, stavanger, aarhus, frederiksberg, kai, copenhagen, odense, savoy, mariehamn, finstrom, drammen, norwegian, officialClosure, iceland, danish, finnish, fauskebadet, shared, url, supplementaryUrl } = route;
     const source = { url, checkedAt };

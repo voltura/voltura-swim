@@ -16,12 +16,60 @@ test("Norwegian admission planning includes shared tariffs, three posters and th
   await refreshNordicCatalogue(catalogue, { now, plan(id, field, adapter, url) {
     if (field === "admission") calls.push({ id, adapter, url });
   }, download: assert.fail, fetchImpl: assert.fail });
-  assert.equal(new Set(calls.map(x => x.id)).size, 44);
+  assert.equal(new Set(calls.map(x => x.id)).size, 59);
   assert.equal(calls.filter(x => x.adapter === "norwegianTariffPoster").length, 3);
   assert.equal(calls.filter(x => x.id === "no-nordnes-sjobad").length, 2);
   assert.deepEqual(calls.filter(x => bergen.includes(x.id)).map(x => x.id).sort(), [...bergen].sort());
   assert.equal(new Set(calls.filter(x => bergen.includes(x.id)).map(x => x.url)).size, 1);
   assert.ok(calls.every(x => x.id !== "no-hotel-norge-pool-spa"));
+});
+
+test("Drag and Hammerfest plan both admission and their dedicated venue checks", async () => {
+  const batch = subset("no-drag-svommebasseng", "no-isbjornhallen", "no-breidablikk-svommebasseng");
+  const calls = [];
+  await refreshNordicCatalogue(batch, { now, plan(id, field, adapter, url) {
+    calls.push({ id, field, adapter, url });
+  }, download: assert.fail, fetchImpl: assert.fail });
+  assert.equal(batch.facilities.length, 3);
+  for (const venue of batch.facilities) {
+    const planned = calls.filter(c => c.id === venue.id);
+    assert.ok(planned.some(c => c.adapter === "norwegianReviewedTariff" && c.url === offer(venue).url));
+    assert.ok(planned.some(c => c.adapter === (venue.id === "no-drag-svommebasseng" ? "drag" : "hammerfest")));
+  }
+});
+
+test("Drag and Isbjørnhallen share exact municipal pages and reject changed tariffs", async () => {
+  const batch = subset("no-drag-svommebasseng", "no-isbjornhallen");
+  const original = structuredClone(batch);
+  const hits = [], reports = [];
+  const result = await refreshNordicCatalogue(batch, { now, reviewedSeed: original,
+    report: message => reports.push(message),
+    fetchImpl: async url => {
+      hits.push(url);
+      const response = new Response("<main>Ny pris 999 kr</main>", { headers: { "content-type": "text/html" } });
+      Object.defineProperty(response, "url", { value: url });
+      return response;
+    },
+  });
+  for (const venue of original.facilities) {
+    const { url } = offer(venue);
+    assert.equal(hits.filter(value => value === url).length, 1, url);
+    assert.ok(reports.some(line => line.includes("Tariff or conditions changed: " + url)));
+  }
+  assert.deepEqual(result.facilities.map(offer), original.facilities.map(offer));
+  assert.deepEqual(batch, original);
+});
+
+test("December swim tariffs stop a full day before closure in Oslo", () => {
+  for (const [id, lastCheck] of [["no-bakkenteigen-svommehall", 13], ["no-holmestrand-svommehall", 18]]) {
+    const [venue] = subset(id).facilities;
+    const stop = Date.UTC(2026, 11, lastCheck, 23);
+    assert.deepEqual(norwegianTariffRoute(venue, new Date(stop - 1)), [offer(venue).url]);
+    assert.equal(norwegianTariffRoute(venue, new Date(stop)), undefined);
+  }
+  const [drag] = subset("no-drag-svommebasseng").facilities;
+  offer(drag).scope = "Enkeltbillett";
+  assert.equal(norwegianTariffRoute(drag, now), undefined);
 });
 
 test("second tariff batch excludes seasonal, blocked and sibling venues", () => {
@@ -139,6 +187,6 @@ test("live Norwegian tariff replay requires every referenced page and poster", {
     }
     count++;
   }
-  assert.equal(count, 44);
-  assert.equal(pages.size, 41);
+  assert.equal(count, 59);
+  assert.equal(pages.size, 56);
 });

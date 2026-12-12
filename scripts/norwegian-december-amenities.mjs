@@ -762,4 +762,236 @@ export const norwegianDecemberPages = [
       cafe: "anna godt ein får kjøpt i kaféen."
     }
   }],
+  // Municipality audit, Indre Østfold through Lier.
+  ["no-ostfoldbadet", {
+    website: "https://ostfoldbadet.no/",
+    url: "https://ostfoldbadet.no/badeland/",
+    title: "Badeland | Askim, Østfold | Landets beste | Østfoldbadet",
+    proof: {
+      sauna: "badstue, steambadstue og kaldkulp",
+      hotTub: "boblebad, utendørs massasjebad",
+      divingTower: "fire stupebrett/plattformer i ulike høyder"
+    }
+  }],
+  ["no-ostfoldbadet", {
+    website: "https://ostfoldbadet.no/",
+    url: "https://ostfoldbadet.no/treningssenter/",
+    title: "Treningssenter Askim | I vann eller på land | Østfoldbadet",
+    heading: "Ditt nye treningssenter (Askim / Østfold)",
+    proof: {
+      gym: "Østfoldbadet har eget treningssenter"
+    }
+  }],
+  ["no-ostfoldbadet", {
+    website: "https://ostfoldbadet.no/",
+    url: "https://ostfoldbadet.no/kurs/",
+    title: "Våre svømmekurs med godkjente instruktører | Østfoldbadet",
+    proof: {
+      babysim: "babysvømmingskurs – småbarnssvømming",
+      classes: "svømmekurs for barn – svømmekurs for voksne"
+    }
+  }],
+  ["no-kragero-resort-spa", {
+    website: "https://www.krageroresort.no/en/spa-2/",
+    url: "https://www.krageroresort.no/spa",
+    title: "Spa og velvære | Kragerø Resort",
+    heading: "Tid til åsenke skuldrene",
+    proof: {
+      gym: "Spa-inngang inkluderer tilgang til spa og treningsrom",
+      sauna: "der du har sittet i dampbadstuen",
+      cafe: "Spa-baren er åpen kl. 15:00–21:00."
+    }
+  }],
+  ["no-aquarama", {
+    website: "https://aquarama.no/badeland",
+    url: "https://aquarama.no/badeland/fasiliteter",
+    title: "Fasiliteter - Aquarama Badeland",
+    proof: {
+      relaxArea: "nyt velværeområdet i Aquarama Bad"
+    }
+  }],
+  ["no-aquarama", {
+    website: "https://aquarama.no/badeland",
+    url: "https://aquarama.no/badeland/mat-og-drikke",
+    title: "Mat og drikke - Aquarama Badeland",
+    proof: {
+      cafe: "kafeen ved resepsjonen."
+    }
+  }],
+  ["no-aquarama", {
+    website: "https://aquarama.no/badeland",
+    url: "https://aquarama.no/badeland/idrettsbasseng",
+    title: "Idrettsbasseng - Aquarama Badeland",
+    proof: {
+      divingTower: "stupetårn og brett i flere høyder"
+    }
+  }],
+  ["no-aquarama", {
+    website: "https://aquarama.no/badeland",
+    url: "https://aquarama.no/kurs/babysvomming-0-2",
+    title: "Babysvømming - Kurs - Aquarama",
+    heading: "Babysvømming",
+    proof: {
+      babysim: "Opplev babysvømming på Aquarama i Kristiansand!"
+    }
+  }],
+  ["no-aquarama", {
+    website: "https://aquarama.no/badeland",
+    url: "https://aquarama.no/kurs/vanngymnastikk",
+    title: "Vanngymnastikk - Kurs - Aquarama",
+    heading: "Vanngymnastikk",
+    proof: {
+      classes: "Vanngymnastikk er en skånsom og effektiv treningsform i vann"
+    }
+  }],
+  ["no-badelandet-i-dyreparken", {
+    url: "https://www.dyreparken.no/badelandet/",
+    title: "Badelandet | Dyreparken",
+    heading: "En hel øy med badegøy!",
+    proof: {
+      hotTub: "plaskebasseng, klatrevegg, boblebad og sklier",
+      accessible: "Rullestoler kan trilles ut i inneområdet via Dønningen"
+    }
+  }],
+  ["no-atlanterhavsbadet", {
+    website: "https://www.atlanterhavsbadet.no/",
+    url: "https://www.atlanterhavsbadet.no/opplevelser/gruppetrim-i-varmebassenget/",
+    title: "Gruppetrim i varmebassenget - Atlanterhavsbadet",
+    heading: "Gruppetrim i varmebassenget",
+    proof: {
+      classes: "Alle er velkommen til vår gruppe i varmebassenget"
+    }
+  }],
+  ["no-atlanterhavsbadet", {
+    website: "https://www.atlanterhavsbadet.no/",
+    url: "https://www.atlanterhavsbadet.no/opplevelser/stupeanlegg/",
+    title: "Stupeanlegg - Atlanterhavsbadet",
+    heading: "Stupeanlegg",
+    proof: {
+      divingTower: "Plattform på 3 og 5 meters høyde"
+    }
+  }],
+  ["no-atlanterhavsbadet", {
+    website: "https://www.atlanterhavsbadet.no/",
+    url: "https://www.atlanterhavsbadet.no/opplevelser/felles-tepedarium-finsk-badstu/",
+    title: "Felles Tepedarium / Finsk Badstu - Atlanterhavsbadet",
+    heading: "Felles Tepedarium / Finsk Badstu",
+    proof: {
+      sauna: "Finsk Badstu er en del av velværeavdelingen"
+    }
+  }],
+  ["no-atlanterhavsbadet", {
+    website: "https://www.atlanterhavsbadet.no/",
+    url: "https://www.atlanterhavsbadet.no/opplevelser/boblebad/",
+    title: "Boblebad - Atlanterhavsbadet",
+    heading: "Boblebad",
+    proof: {
+      hotTub: "Boblebadet er en del av familieavdelingen"
+    }
+  }],
+  ["no-norefjell-velvaere-spa", {
+    website: "https://www.norefjellskiogspa.no/apningstider/",
+    url: "https://www.norefjellskiogspa.no/spa/",
+    title: "Spa - Norefjell Ski & Spa",
+    heading: "Spa",
+    proof: {
+      hotTub: "Boblebad ute og inne",
+      sauna: "Finsk sauna– IR sauna"
+    }
+  }],
+  ["no-hardangerbadet", {
+    website: "https://www.hardangerbadet.no/",
+    url: "https://www.hardangerbadet.no/ta-deg-eit-hardangerbad/",
+    title: "Ta deg eit Hardangerbad - Hardangerbadet",
+    proof: {
+      accessible: "Ein kan nytta heis for enkel tilgang til bassenget"
+    }
+  }],
+  ["no-hardangerbadet", {
+    website: "https://www.hardangerbadet.no/",
+    url: "https://www.hardangerbadet.no/om-hardangerbadet/basseng-og-treningsrom/",
+    title: "Fasilitetar - Hardangerbadet",
+    heading: "Om bassenga og treningsrommet",
+    proof: {
+      divingTower: "stupetårnet. Her kan du hoppe og stupe frå 1 eller frå 3 meter."
+    }
+  }],
+  ["no-hardangerbadet", {
+    website: "https://www.hardangerbadet.no/",
+    url: "https://www.hardangerbadet.no/trening/",
+    title: "Trening - Hardangerbadet",
+    heading: "Trening",
+    proof: {
+      gym: "Hardangerbadet har eit lyst og moderne treningsrom"
+    }
+  }],
+  ["no-kvinabadet", {
+    website: "https://kvinabadet.no/",
+    url: "https://kvinabadet.no/aktiviteter/babysvomming/",
+    title: "Babysvømming - Kvinabadet",
+    heading: "Babysvømming",
+    proof: {
+      babysim: "Kvinesdal Svømmeklubb tilbyr både babysvømming (0-2 år) og småbarnsvømming (2-3 år)."
+    }
+  }],
+  ["no-farris-bad", {
+    url: "https://farrisbad.no/en/day-packages",
+    title: "Day Packages - Experience a Day of Wellness | Farris Bad",
+    heading: "Day Packages",
+    proof: {
+      sauna: "atmospheric saunas, hot baths, steam baths",
+      gym: "entrance to spa/gym",
+      relaxArea: "wellness smoothie in the spa lounge",
+      cafe: "dinner dish at Seaside Lounge &Foodbar"
+    }
+  }],
+  ["no-farrishallen", {
+    url: "https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/farrishallen/",
+    title: "Farrishallen - Larvik kommune",
+    heading: "Farrishallen",
+    proof: {
+      sauna: "Morgensvøm/ badstubad"
+    }
+  }],
+  ["no-tronderhallen", {
+    url: "https://www.levangerarena.no/aktiviteter/svomming-bading/",
+    title: "Svømming - Levanger Arena",
+    proof: {
+      babysim: "Babysvømming - videregående (8-12 måneder)"
+    }
+  }],
+  ["no-tronderhallen", {
+    website: "https://www.levangerarena.no/aktiviteter/svomming-bading/",
+    url: "https://www.levangerarena.no/kafe/",
+    title: "Kafé & butikk - Levanger Arena",
+    heading: "Kafé og butikk i Trønderhallen",
+    proof: {
+      cafe: "Kafé og butikk i Trønderhallen"
+    }
+  }],
+  ["no-ostfoldbadet", {
+    website: "https://ostfoldbadet.no/",
+    url: "https://ostfoldbadet.no/badeland/varmtvannsbasseng/",
+    title: "Varmtvannsbasseng | Trening og rehabilitering| Østfoldbadet",
+    proof: {
+      accessible: "En stolheis for funksjonshemmede"
+    }
+  }],
+  ["no-ostfoldbadet", {
+    website: "https://ostfoldbadet.no/",
+    url: "https://ostfoldbadet.no/badeland/velvaerebad/",
+    title: "Velværebad | Badeland for alle aldre | Østfoldbadet",
+    proof: {
+      relaxArea: "Østfoldbadet har en rekke tilbud innenfor velværebad."
+    }
+  }],
+  ["no-kvinabadet", {
+    website: "https://kvinabadet.no/",
+    url: "https://kvinabadet.no/informasjon/innhold-i-badet/",
+    title: "Innhold i badet - Kvinabadet",
+    heading: "Innhold i badet",
+    proof: {
+      accessible: "egen heis som gjør at man lett kan komme ut i vannet"
+    }
+  }],
 ];

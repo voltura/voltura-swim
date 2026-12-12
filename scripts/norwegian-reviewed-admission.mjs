@@ -90,6 +90,22 @@ function visiblePage(html, url, poster) {
 // The offer hash pins venue identity, URL, prices and terms. The page hash
 // pins the operator's title and visible text. Review both before changing.
 const offers = {
+  // Batch 3, Hábmer through Indre Fosen.
+  "no-ankerskogen-svommehall-og-idrettspark": "82eab5366519ce6d828ddcc694bdafe4386d1b0b1c2d7763253c9587e8b6ceb7",
+  "no-bakkenteigen-svommehall": "bfcf7aee556e94e8cd69274ef066ed1d8bb387eafa84892793d8e99bd67294f6",
+  "no-breidablikk-svommebasseng": "ac044779f3dc2f1a0b85cb674bbe93fd3f4287e98547cd8074bb300243fbffa4",
+  "no-drag-svommebasseng": "e072390114929ef8ea330f491c5f6914490ed8090f05e4d41a2a8599f7f2be55",
+  "no-fyri-pool-club": "3efc067bcda1584275699edceb3675f6cd03b4cb304124b2246cf304d9f69ac0",
+  "no-grottebadet": "001fb3e7ef1d80bcee1650cda43e2d250e2ca02d348990f5ae269c2255694986",
+  "no-hitrahallen-svommebasseng": "ea56da318e2c8c4f782829c920f168fd08218f3c671e86ec29bcf2b119fc906d",
+  "no-holmestrand-svommehall": "ce7129673c85dcbb0b701e53698be0c1b37363ff11a5b34b71c52a5361d36d1d",
+  "no-horten-svommehall": "ccaf7bdb3cc2b06a858cfbbdd4deb011d5ba7d1a476e1446c4531b0d21fb2615",
+  "no-hoyangerbadet": "395b3386ab72e1b85de610f0014bdb9be51dd4821400ef6ed36189e9de317c97",
+  "no-isbjornhallen": "677cced2091d2c34cddd2ac9cddbc3c577e15a53ba8f613000c6e5a633876bf7",
+  "no-remmen-svommehall": "ca86d390d65103c037ef7781d8cae026c8ec794597aad0452b382d4bf57c9074",
+  "no-ringeriksbadet": "947792345acb24f6a4c7829705ced972d6dc65de790ef0bda9ec2326e3970117",
+  "no-sanitetsbadet-hammerfest": "2ae81bb70dd0293e6879fa1cbc2404b4d783ab6aa0fbb22adc0f13789145faa0",
+  "no-sunnmorsbadet-fosnavag-as": "8470a8bc41737747bb8357705b0a0beea2e62a629ab2f2b32e8669c150b59c6c",
   // Batch 2, Drammen through Grimstad.
   "no-bolgen-badebyen-drobak": "cc6bcf7efcb0f289619db54760e57d396ffd17f33888ea5653215a66449392b2",
   "no-drammensbadet": "ccc2a104b2873e4892f1981035cb5c3b299f20de1404729ab5543e402333793d",
@@ -139,6 +155,22 @@ const offers = {
 };
 
 const pages = {
+  // Batch 3, Hábmer through Indre Fosen.
+  "https://www.ankerskogen.no/svommehall/": "5d500818943e984fc0aef7e54f2b28bbef956df7e75333248862486038d958bd",
+  "https://www.ssn.no/trening/vestfold/studentidrettssenteret-i-vestfold": "3a9eb609d135f9b4f8170b208e7b38e0d6cbc77078392403a6e23f0970b1aca5",
+  "https://hammerfest.kommune.no/ung/fritidstilbud/liste-a-a/svommehaller/breidablikk-svommebasseng/": "9b6f67c7310f01be6d55a23d194246ed773cdef6cee931a4059db2ddbadb1d86",
+  "https://www.hamaroy.kommune.no/tjenester/barn-unge-og-familie/svommebasseng": "52e4d0614d4de940079efd910a0ce576d2d450ff56fe6976667005e1b6b5e2ea",
+  "https://fyrinorway.com/pool-club/": "8e3261e019c262efe7ff5a95a236874cde09334d23cacaa7f59bfa2d8b204f62",
+  "https://grottebadet.no/priser/": "001a99ea836be0ad191277487b7601455069070c9201d557214d0d33141427d2",
+  "https://www.hitrahallen.com/svommehall/": "d768f28d4af4ea0b1ded3ce75f1e362b2f5d453e81e1aa585a01c62a1e37d310",
+  "https://www.holmestrandif.no/svomming/": "1b338469df7059ba55df31a75cfad242501ad61999186af4335ac0a5232be25c",
+  "https://www.horten.kommune.no/kultur-idrett-og-fritid/idrett-og-friluftsliv/horten-svommehall/": "a09b944860834cd60555dc67fedcebd6153195aebb91af22c803a0d6bf6567f1",
+  "https://www.hoyanger.kommune.no/hoyangerbadet/prisar/": "92228ccf4561a5bbe47fcdd6ebfd05d14d18f57b627e31cef08fb47c61ed11f9",
+  "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/isbjornhallen-svommebasseng/": "c5ed8f7055f0ff3d69dfe1330a0ee16c61d9b84825411fa49a444d6eb1012821",
+  "https://www.halden.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/idrettsanlegg/remmen-svommehall/": "6fb6334b7114e6450adfed02088b83498fb466c5153548ea459ef8cb5763a371",
+  "https://ringeriksbadet.no/priser/": "3c03d41eab30856bdf2e230abcd0cc15a0c6c33d485d1b0644c72beca3fa6913",
+  "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/sanitetsbadet/": "6065c365689f37091c2161acf93795b2620c19f0d485c873948973e0ff000628",
+  "https://www.sunnmorsbadet.no/prisar": "d5f50376c7755ee6f3a28faba670dcc8d259d711328ad802ca57717aa734d253",
   // Batch 2, Drammen through Grimstad.
   "https://bolgenbad.no/priser/": "522b699de8997c4317bd17b1cf1879f5d85e842b5b7a2f3770fc4ae57b8acd15",
   "https://drammensbadet.no/billetter-og-priser/": "287c76e621258063e43c0d2709c77e46d1220d6f7a7a373d2a702d8c0ddb2ded",
@@ -214,7 +246,8 @@ export function norwegianTariffRoute(facility, now, plan) {
   const section = facility.sections[0];
   const day = oslo.format(now);
   // Stop a day early. A successful check is displayed for another 24 h.
-  const through = "2026-12-30";
+  const through = facility.id === "no-bakkenteigen-svommehall" ? "2026-12-13" :
+    facility.id === "no-holmestrand-svommehall" ? "2026-12-18" : "2026-12-30";
   if (day < "2026-12-12" || day > through || facility.sections.length !== 1 ||
       section.admission?.length !== 1 || !Object.hasOwn(offers, facility.id) ||
       offers[facility.id] !== offerProof(facility)) return;

@@ -72,7 +72,7 @@ test("Karmøyhallen exact public windows with audience restrictions; Bryne authe
     const plan={date:"2026-12-22",minute:1110,duration:20,length:25};
     assert.deepEqual(plannedSwimWindows(s,s.hours[0],at,plan),[]);
     assert.notEqual(availability(facility(result,s.id),at,true,[s],plan).kind,"open");
-    assert.equal(s.admission,undefined);
+    assert.deepEqual(s.admission,section(local,s.id).admission);
   }
 });
 

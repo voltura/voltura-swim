@@ -20,6 +20,24 @@ const venues=new Map([
   ["no-tronderhallen",["t","5037","Høgskolevegen 5, 7600 Levanger",trondelagSources.tp,"Levanger Arena",[63.7535936,11.30829]]],
   ["no-gimse-svommehall",["g","5028","Gammelbakkan 17",g,"Melhus kommune",[63.2855619,10.2629518]]],
 ]);
+// The last publication had no pool list. Accept the reviewed Levanger list
+// as well, while still rejecting changed dimensions, names or attribution.
+function reviewedPools(key, pools) {
+  if (isDeepStrictEqual(pools, [])) return true;
+  if (key !== "t" || !Array.isArray(pools)) return false;
+  const reviewed = (name, kind, temperature, length) => ({
+    name, kind, temperature, ...(length && {length}),
+    temperatureSource: {url:trondelagSources.tp},
+  });
+  return isDeepStrictEqual(pools.map(pool => ({
+    ...pool, temperatureSource: {url:pool.temperatureSource?.url},
+  })), [
+    reviewed("Lengdebasseng", "lap", 28, 25),
+    reviewed("Opplæringsbasseng med strandsone", "teaching", 34, 12.5),
+    reviewed("Stupebasseng", "diving", 28),
+    reviewed("Boblebad", "leisure", 33),
+  ]);
+}
 export function trondelagVenue(market, facility, section) {
   const match=venues.get(facility.id);
   if (!match || market!=="no" || section.id!==facility.id || facility.sections.length!==1 ||
@@ -27,7 +45,7 @@ export function trondelagVenue(market, facility, section) {
       section.environment!=="indoor" || section.reservationOnly || section.memberSwimming ||
       section.statusRequired || section.outdoorStatusRequired ||
       section.address!==match[2] || section.website!==match[3] || !isDeepStrictEqual(section.location,match[5]) ||
-      !isDeepStrictEqual(section.pools,[]) || section.poolCount !== undefined) return undefined;
+      !reviewedPools(match[0],section.pools) || section.poolCount !== undefined) return undefined;
   return match[0];
 }
 
