@@ -67,6 +67,24 @@
       "priceRows": "^Bad"
     }
   ],
+  "akerbobadet": [
+    {
+      "url": "https://www.borgholm.se/akerbobadet/",
+      "title": "Badentré",
+      "selector": ".page-content",
+      "heading": "Priser",
+      "priceColumns": [
+        "september-maj",
+        "juni-augusti"
+      ],
+      "labelColumn": "Åkerbobadet",
+      "rows": "tr:nth-child(-n+5),p",
+      "prices": true,
+      "priceRows": "^(?:Vuxna|Barn|Pensionärer) \\((?:september-maj|juni-augusti)\\) –",
+      "terms": "^Åkerbobadet erbjuder gratis inträde för barn under 12 år den sista fredagen i månaden till och med maj 2027\\.",
+      "validTo": "2027-05-31"
+    }
+  ],
   "akersbadet": [
     {
       "url": "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/akersbadet#h-EntreavgifttillAkersbadet",
@@ -591,6 +609,18 @@
       "terms": "^All betalande entré är i mån av plats och kan inte garanteras i förväg[.]$"
     }
   ],
+  "borgholms-badhus": [
+    {
+      "url": "https://borgholmsbadhus.se/priser/",
+      "title": "Priser och badentré",
+      "heading": "Priser badhuset",
+      "audienceHeading": "h4",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^Priser för (?:vuxna|barn|pensionär & student) – 1 gång:|^Pris(?:er)? för familjer – Familjebiljett 1 gång",
+      "terms": "^Entré gäller för samtliga"
+    }
+  ],
   "bosons-simbassang": [
     {
       "url": "https://www.boson.se/traning-och-tester/idrottsytor/framgangshallen/",
@@ -722,7 +752,13 @@
   "borgholms-kallbadhus": [
     {
       "url": "https://www.borgholm.se/kallbadhuset/",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": ".page-content",
+      "heading": "Priser 2026",
+      "match": "Kallbadhuset",
+      "prices": true,
+      "priceRows": "^Dagskort –",
+      "validTo": "2026-12-31"
     }
   ],
   "boxholms-simhall": [
@@ -1255,6 +1291,17 @@
       "rows": "tr",
       "priceColumn": "Entréavgift",
       "priceRows": "^(?:Barn|Ungdom|Vuxen|Pensionär|Studerande)"
+    }
+  ],
+  "farjestaden-hotel-skansen-spa": [
+    {
+      "url": "https://www.hotelskansen.com/spa/dagspa/",
+      "title": "Dagspaentré utan lunch",
+      "selector": "div.text:has(> h4:contains('Entrépris dagspa'))",
+      "heading": "Entrépris dagspa",
+      "prices": true,
+      "lineBreakRows": true,
+      "priceRows": "^(?:Måndag – fredag|Lördag – söndag) \\d+:-$"
     }
   ],
   "farsta-simhall": [
@@ -5166,6 +5213,18 @@
     {
       "url": "https://www.thelodge.se/svenska/honulelespa/dagspa-skane/",
       "title": "Boka dagspa och se paket"
+    }
+  ],
+  "the-nest-downtown-camper": [
+    {
+      "url": "https://www.scandichotels.com/sv/hotell/downtown-camper-by-scandic/wellness",
+      "title": "Priser för wellnessbesök",
+      "selector": "main",
+      "heading": "Bokningsbara tider",
+      "rows": "li",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Måndag[ -]+torsdag|Fredag[ -]+lördag|Söndag):\\s*\\d+ kr\\s*/\\s*person$"
     }
   ],
   "tibro-badhus": [

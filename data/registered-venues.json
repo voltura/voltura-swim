@@ -722,6 +722,21 @@
   },
   {
     "id": "trampoolin-kungsholmstorg",
+    "visitPages": [
+      {
+        "url": "https://trampoolin.com/kungsholmstorg-kungsholmen/",
+        "title": "Inför besöket",
+        "selector": "main h1",
+        "requiredText": "^Simskola på Kungsholmen, Kungsholmstorg$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "hela bassängen för er själva.*under 1 timme.*Att hyra bassängen kostar 1950 kr[.]$",
+            "text": "Privat hyra av hela bassängen kostar 1 950 kr för en timme."
+          }
+        ]
+      }
+    ],
     "name": "Trampoolin Kungsholmstorg",
     "operator": "Trampoolin",
     "municipalityCode": "0180",
@@ -3163,6 +3178,21 @@
   },
   {
     "id": "trampoolin-rosenlundsbadet",
+    "visitPages": [
+      {
+        "url": "https://trampoolin.com/sodermalm-rosenlunds-sjukhus/",
+        "title": "Inför besöket",
+        "selector": "main h1",
+        "requiredText": "^Babysim, Simskola & Vuxensim på Södermalm, Rosenlunds sjukhus$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "Kod behövs för att komma in i huset[.] Den finns på din bekräftelse.*Koden används på två ställen[.] Dels vid entrén in till huset och dels för glasdörrarna in till korridoren[.]",
+            "text": "Använd koden från kursbekräftelsen både vid entrén och vid glasdörrarna till korridoren."
+          }
+        ]
+      }
+    ],
     "name": "Trampoolin Rosenlundsbadet",
     "operator": "Trampoolin",
     "municipalityCode": "0180",
@@ -9276,7 +9306,26 @@
         "summary": "De fyra inomhusbassängerna nås med mobillyft. Multibassängen har även lyftbord och taklyft."
       }
     }],
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/fragor-och-svar/",
+        "title": "Service och familjebad",
+        "selector": "main h1",
+        "requiredText": "^Frågor och svar – Uppsala simarena$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "Du kan köpa fikabröd, smörgåsar och dryck via automat[.] Det går också bra att ta med eget fika och sitta i cafédelen utanför bassängområdena",
+            "text": "Fikabröd, smörgåsar och dryck finns i automat. Eget fika går bra utanför bassängområdet."
+          },
+          {
+            "selector": "main p",
+            "pattern": "saknar en särskild plask-, lek- eller äventyrsdel för barn",
+            "text": "Uppsala simarena har ingen särskild plask-, lek- eller äventyrsdel för barn."
+          }
+        ]
+      },
+      {
       "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/tillganglighet-uppsala-arenan/",
       "title": "Anpassad omklädning på simarenan",
       "rules": [{
@@ -15737,6 +15786,19 @@
     "visitPages": [
       {
         "url": "https://trampoolin.com/malmo-friskis-svettis/",
+        "title": "Inför besöket",
+        "selector": "main h1",
+        "requiredText": "^Simskola i Malmö, Friskis & Svettis Parkmöllan$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "hela bassängen för er själva.*under 1 timme.*tillkommer 150 kronor per person[.] Vi rekommenderar max 12 personer.*1950 kr[.]$",
+            "text": "Privat hyra av hela bassängen kostar 1 950 kr för en timme. Över 10 personer tillkommer 150 kr per person; operatören rekommenderar högst 12."
+          }
+        ]
+      },
+      {
+        "url": "https://trampoolin.com/malmo-friskis-svettis/",
         "title": "Inför besöket på Parkmöllan",
         "rules": [
           {
@@ -21138,6 +21200,26 @@
   },
   {
     "id": "skonvikshallen",
+    "visitPages": [
+      {
+        "url": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/simhall-och-bastu/",
+        "title": "Bassängmått",
+        "selector": "main h1",
+        "requiredText": "^Simhall och bastu$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Är man inte simkunnig bokar du badkalas i lilla bassängen[.] Den är 10×6 meter",
+            "text": "Lilla bassängen är 10 × 6 meter."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^För simkunniga passar det kanske bättre att kalasa och leka i den stora bassängen[.] Den är 25×12 meter",
+            "text": "Stora bassängen är 25 × 12 meter."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/simhall-och-bastu/",
       "keys": ["relaxArea"],
@@ -21192,6 +21274,34 @@
   },
   {
     "id": "skonviks-varmbad",
+    "visitPages": [
+      {
+        "url": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/vattentraning/",
+        "title": "Boka egen vattenträning",
+        "selector": "main h1",
+        "requiredText": "^Vattenträning$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "under den allmänna öppettiden[.] Du måste boka tid i förväg[.] Högst 10 personer kan vistas samtidigt i varmvattenbassängen[.]",
+            "text": "Egen vattenträning måste förbokas. Högst 10 personer i varmvattenbassängen samtidigt."
+          }
+        ]
+      },
+      {
+        "url": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/skonviks-varmbad/",
+        "title": "Babybad",
+        "selector": "main h1",
+        "requiredText": "^Skönviks varmbad$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Babybad är vanligt bad för föräldrar med barn upp till två års ålder[.] En badvärd finns på plats men ingen instruktör[.]$",
+            "text": "Babybad är för föräldrar med barn upp till två år. Badvärd finns på plats, men ingen instruktör."
+          }
+        ]
+      }
+    ],
     "name": "Skönviks varmbad",
     "municipalityCode": "2082",
     "operator": "Säters kommun",
@@ -23052,6 +23162,31 @@
   },
   {
     "id": "experium-aventyrsbad",
+    "visitPages": [
+      {
+        "url": "https://www.skistar.com/sv/experium/aventyrsbad-surf/aventyrsbad/",
+        "selector": "main h1",
+        "requiredText": "^Experium äventyrsbad$",
+        "title": "Äventyrsbadets besöksvillkor",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Bada och åk vattenrutschbanor så mycket du vill under tre timmar[.]$",
+            "text": "En ordinarie biljett till äventyrsbadet gäller i tre timmar."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Barn och ungdomar 0[–-]11 år besöker oss i sällskap av betalande vuxen[.]$",
+            "text": "Barn under 12 år måste komma med en betalande vuxen."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Ungdomar från 12 år som besöker oss utan sällskap av vuxen måste kunna simma minst 200 meter[.]$",
+            "text": "Besökare från 12 år som kommer utan vuxen måste kunna simma minst 200 meter."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://www.skistar.com/sv/experium/aventyrsbad-surf/",
@@ -42175,6 +42310,16 @@
     "spaAmenityPages": [
       {
         "url": "https://www.hagabadet.se/utbud/spa/spa-haga/",
+        "selector": "main .wp-block-mild-wrapper-block:has(> h3:contains(Orangeriet))",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Njut av något gott i Orangeriet$"
+        }
+      },
+      {
+        "url": "https://www.hagabadet.se/utbud/spa/spa-haga/",
         "keys": [
           "sauna",
           "relaxArea"
@@ -42452,6 +42597,21 @@
   },
   {
     "id": "frost-spa-hundfjallet",
+    "visitPages": [
+      {
+        "url": "https://www.skistar.com/sv/boende/hotel-lodge/skistar-lodge-hundfjallet/frost-pool-sauna/",
+        "selector": "main h1",
+        "requiredText": "^Frost Spa$",
+        "title": "Familjebesök på Frost Spa",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Barn under 12 år är välkomna varje dag kl[.] 10[.]00[–-]19[.]00 i sällskap med en betalande vuxen[.]$",
+            "text": "Barn under 12 år är välkomna kl. 10.00–19.00 i sällskap med en betalande vuxen, inom spats öppettider."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://www.skistar.com/sv/boende/hotel-lodge/skistar-lodge-hundfjallet/frost-pool-sauna/",
@@ -42531,36 +42691,6 @@
   },
   {
     "id": "oasen-bad-motion-kungsholmen",
-    "visitPages": [
-      {
-        "url": "https://www.oasenbadmotion.com/uploads/LEZYdA3O/FamiljesimA42.pdf",
-        "linkedFrom": "https://www.oasenbadmotion.com/",
-        "pdfPage": 1,
-        "title": "Besöksregler för familjesim",
-        "requiredText": "^• Familjesimmet är exklusivt för medlemmar[.]$",
-        "rules": [
-          {
-            "lineCount": 3,
-            "pattern": "^• Max två barn per medlem kan tas med på familjesim utan kostnad[.] Medlem kan ta med sig max ett extra barn för 100 kr/gång[.]$",
-            "text": "Vid familjesim ingår två barn per medlem. Ett tredje barn kostar 100 kr per tillfälle."
-          },
-          {
-            "pattern": "^• Barn till och med 14 år kan delta på familjesim[.]$",
-            "text": "Barn till och med 14 år får delta i familjesim."
-          },
-          {
-            "lineCount": 3,
-            "pattern": "^• Av säkerhetsskäl har vi en maxgräns på 38 badande per timme[.] Därav kan väntetid förekomma innan bad kan ske[.]$",
-            "text": "Familjesim har plats för 38 badande per timme; väntetid kan förekomma."
-          },
-          {
-            "lineCount": 2,
-            "pattern": "^• Oasen har ingen badvakt[.] Föräldrar är ansvariga för sina barn[.]$",
-            "text": "Vid familjesim finns ingen badvakt. Föräldrar ansvarar för sina barn."
-          }
-        ]
-      }
-    ],
     "amenitiesPages": [
       {
         "url": "https://www.farledare.se/arrangor/arrangorer-a-o/profile/oasen-bad-motion%2C79?ord_t=desc&order=loc",
@@ -42625,6 +42755,34 @@
       }
     ],
     "visitPages": [
+      {
+        "url": "https://www.oasenbadmotion.com/uploads/LEZYdA3O/FamiljesimA42.pdf",
+        "linkedFrom": "https://www.oasenbadmotion.com/",
+        "pdfPage": 1,
+        "title": "Besöksregler för familjesim",
+        "requiredText": "^• Familjesimmet är exklusivt för medlemmar[.]$",
+        "rules": [
+          {
+            "lineCount": 3,
+            "pattern": "^• Max två barn per medlem kan tas med på familjesim utan kostnad[.] Medlem kan ta med sig max ett extra barn för 100 kr/gång[.]$",
+            "text": "Vid familjesim ingår två barn per medlem. Ett tredje barn kostar 100 kr per tillfälle."
+          },
+          {
+            "pattern": "^• Barn till och med 14 år kan delta på familjesim[.]$",
+            "text": "Barn till och med 14 år får delta i familjesim."
+          },
+          {
+            "lineCount": 3,
+            "pattern": "^• Av säkerhetsskäl har vi en maxgräns på 38 badande per timme[.] Därav kan väntetid förekomma innan bad kan ske[.]$",
+            "text": "Familjesim har plats för 38 badande per timme; väntetid kan förekomma."
+          },
+          {
+            "lineCount": 2,
+            "pattern": "^• Oasen har ingen badvakt[.] Föräldrar är ansvariga för sina barn[.]$",
+            "text": "Vid familjesim finns ingen badvakt. Föräldrar ansvarar för sina barn."
+          }
+        ]
+      },
       {
         "url": "https://www.oasenbadmotion.com/medlemskap",
         "title": "Medlemskap och trivselregler",
@@ -43136,6 +43294,21 @@
   },
   {
     "id": "almunge-simhall",
+    "visitPages": [
+      {
+        "url": "https://www.uppsala.se/kultur-idrott-fritid/boka/prislista/",
+        "title": "Kommunens pris för privat hyra",
+        "selector": "main h4:contains('Almunge simhall')",
+        "requiredText": "^Almunge simhall$",
+        "rules": [
+          {
+            "selector": "main h4:contains('Almunge simhall') + div + ul + div + ul + div:has(h5:contains('Priskategori 3')):has(p:contains('Gäller för privatpersoner')) + ul li",
+            "pattern": "^717 kr/timme$",
+            "text": "Privat hyra av bassängen för privatpersoner kostar 717 kr per timme enligt kommunens taxa."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://klangssimochaquateknik.se/",
@@ -44722,7 +44895,49 @@
   },
   {
     "id": "vana-spa-karlstad",
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://www.elite.se/restauranger/karlstad/rooftop-by-vana/",
+        "title": "Rooftop by Vana – tillträde",
+        "selector": "main h1",
+        "requiredText": "^Rooftop By Vana$",
+        "rules": [
+          {
+            "selector": "#sectionTwo p",
+            "pattern": "Bor du inte på hotellet, men önskar njuta av poolen, löser du enkelt spaentré på Vana Spa",
+            "text": "Besökare som inte bor på hotellet kan köpa spaentré på Vana Spa för att bada i takpoolen. Ombyte och dusch finns på spat."
+          }
+        ]
+      },
+      {
+        "url": "https://www.elite.se/vana-spa/karlstad/vana-spa-karlstad/rooftop-by-vana/",
+        "title": "Rooftop by Vana – poolens öppettider",
+        "selector": "main h1",
+        "requiredText": "^Rooftop By Vana$",
+        "rules": [
+          {
+            "selector": "main .accordion-block__text",
+            "lineCount": 2,
+            "pattern": "^Rooftop by Vana - Pool Måndag–söndag: 09[.]00–21[.]30$",
+            "text": "Takpoolens ordinarie öppettider är 09.00–21.30. Det är inte tider för bokningsbara dagspapass."
+          }
+        ]
+      },
+      {
+        "url": "https://www.elite.se/hotell/karlstad/elite-stadshotellet-karlstad/",
+        "title": "Elite Stadshotellet – takpoolens temperatur",
+        "selector": "main h1",
+        "requiredText": "^Elite Stadshotellet, Karlstad$",
+        "rules": [
+          {
+            "selector": "main .hotel-service-block__content-text p",
+            "pattern": "^Rooftop by Vana Vi erbjuder alla övernattande hotellgäster fri entré till vår takterrass med pool uppvärmd till 38 grader[.]",
+            "lineCount": 2,
+            "text": "Takpoolen är uppvärmd till 38 °C enligt Elite Stadshotellet. Uppgiften gäller inte inomhuspoolen."
+          }
+        ]
+      },
+{
       "url": "https://www.elite.se/vana-spa/karlstad/vana-spa-karlstad/medlemskap/",
       "title": "Medlemskap på Vana Spa Karlstad",
       "rules": [{ "pattern": "fri tillgång till spa och gym", "text": "Medlemskap på Vana Spa ger tillgång till gymmet." }]
@@ -45083,6 +45298,42 @@
   {
     "id": "ystad-saltsjobad",
     "visitPages": [
+      {
+        "url": "https://booking.ysb.se/se/extras/d079c939-fa58-4635-aa27-9ec52dd3c5e0",
+        "linkedFrom": "https://booking.ysb.se/se/standalone-extras",
+        "title": "Day Pass Morning – tid och pris",
+        "selector": "h1",
+        "requiredText": "^Day Pass Morning$",
+        "rules": [
+          {
+            "selector": "div:has(> h1:contains(\"Day Pass Morning\"))",
+            "pattern": "^Ordinarie pris 399 SEK\\s*Inkluderar\\s*:$",
+            "text": "Ordinarie pris för Day Pass Morning är 399 kr. Priset gäller morgonpaketet."
+          },
+          {
+            "selector": "div:has(> h1:contains(\"Day Pass Morning\"))",
+            "pattern": "^• Lido Club & Spa kl[.] 8:00-11:30 \\(Utomhuspoolen på innergården inkluderas inte under sommarperioden 16 Juni till 17 augusti[.]\\)$",
+            "text": "Day Pass Morning gäller kl. 08.00–11.30. Innergårdens utomhuspool ingår inte 16 juni–17 augusti."
+          }
+        ]
+      },
+      {
+        "url": "https://booking.ysb.se/se/extras/65b167c3-7293-448d-9b22-f62d74fb10a3",
+        "linkedFrom": "https://booking.ysb.se/se/standalone-extras",
+        "validTo": "2026-12-31",
+        "title": "Nyårsafton 2026 – Pool Club Edition",
+        "selector": "h1",
+        "requiredText": "^New Year's - Pool Club Edition$",
+        "rules": [
+          {
+            "selector": "div:has(> h1:contains(\"Pool Club Edition\"))",
+            "pattern": "Cheers to 2027!\\s+-?\\s*Inkluderar:\\s+- Lido Club & Spa klockan 20:30-00:30",
+            "lineCount": 7,
+            "text": "Nyårsafton 2026: Pool Club Edition kl. 20.30–00.30 är ett förbokningsbart specialpaket, inte ordinarie öppettider."
+          }
+        ]
+      },
+
       {
         "url": "https://booking.ysb.se/se/extras/029ccb1f-8155-4c97-bf39-1f2201274846",
         "linkedFrom": "https://booking.ysb.se/se/standalone-extras",
@@ -46642,10 +46893,7 @@
     "name": "The Nest – Downtown Camper",
     "operator": "Scandic Hotels",
     "municipalityCode": "0180",
-    "format": "factsOnly",
     "url": "https://www.scandichotels.com/sv/hotell/downtown-camper-by-scandic/wellness",
-    "requiredSourceHeading": "The Nest at Downtown Camper",
-    "requiredText": "External Guest",
     "environment": "outdoor",
     "district": "Norrmalm",
     "address": "Brunkebergstorg 9",
@@ -46668,6 +46916,44 @@
     "contact": {
       "phone": "+46 8 517 263 00",
       "email": "thenest.downtowncamper@scandichotels.com"
+    },
+    "format": "spaDayHours",
+    "hoursUrl": "https://www.scandichotels.com/en/hotels/downtown-camper-by-scandic/wellness",
+    "requiredSourceHeading": "The Nest Wellness",
+    "requiredText": "Whether you're staying at the hotel or visiting for the day",
+    "groups": [
+      {
+        "kind": "swim",
+        "label": "The Nest Wellness",
+        "facilityOnly": true
+      }
+    ],
+    "hoursCalendarUrl": "https://www.scandichotels.com/sv/hotell/downtown-camper-by-scandic/wellness",
+    "spaDayHours": {
+      "publicBooking": true,
+      "match": "Whether you're staying at the hotel or visiting for the day",
+      "selector": "main p:contains(\"visiting for the day\"), main h3:contains(\"Admission\") + ul > li, main h3:contains(\"Bookable slot hours\"), main h3:contains(\"Bookable slot hours\") + ul > li",
+      "week": [
+        {
+          "from": 0,
+          "to": 3,
+          "pattern": "^Mon-Thurs:\\s*\\d+ sek/pp\\n(\\d{1,2}[.]\\d{2}\\s*[-–]\\s*\\d{1,2}[.]\\d{2}),\\s*(\\d{1,2}[.]\\d{2}\\s*[-–]\\s*\\d{1,2}[.]\\d{2}),\\s*(\\d{1,2}[.]\\d{2}\\s*[-–]\\s*\\d{1,2}[.]\\d{2})$"
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "pattern": "^Fri-Sat:\\s*\\d+ sek/pp\\n(\\d{1,2}[.]\\d{2}\\s*[-–]\\s*\\d{1,2}[.]\\d{2}),\\s*(\\d{1,2}[.]\\d{2}\\s*[-–]\\s*\\d{1,2}[.]\\d{2}),\\s*(\\d{1,2}[.]\\d{2}\\s*[-–]\\s*\\d{1,2}[.]\\d{2}),\\s*(\\d{1,2}[.]\\d{2}\\s*[-–]\\s*\\d{1,2}[.]\\d{2}),\\s*(\\d{1,2}[.]\\d{2}\\s*[-–]\\s*\\d{1,2}[.]\\d{2})$"
+        },
+        {
+          "from": 6,
+          "to": 6,
+          "pattern": "^Sun:\\s*\\d+ sek/pp\\n(\\d{1,2}[.]\\d{2}\\s*[-–]\\s*\\d{1,2}[.]\\d{2}),\\s*(\\d{1,2}[.]\\d{2}\\s*[-–]\\s*\\d{1,2}[.]\\d{2}),\\s*(\\d{1,2}[.]\\d{2}\\s*[-–]\\s*\\d{1,2}[.]\\d{2}),\\s*(\\d{1,2}[.]\\d{2}\\s*[-–]\\s*\\d{1,2}[.]\\d{2})$"
+        }
+      ],
+      "publicBookingProof": {
+        "selector": "main h3:contains(\"Entré\") + ul > li",
+        "marker": "Boka i förväg (även hotellgäster)."
+      }
     },
     "reservationOnly": true,
     "booking": [
@@ -46703,7 +46989,6 @@
         ]
       }
     ],
-    "hoursUrl": "https://boka.se/thenestwellness",
     "factsUrl": "https://boka.se/thenestwellness"
   },
   {
@@ -51740,7 +52025,55 @@
   },
   {
     "id": "farjestaden-hotel-skansen-spa",
+    "visitPages": [
+      {
+        "url": "https://www.hotelskansen.com/spa/oppettider-spa/",
+        "linkedFrom": "https://www.hotelskansen.com/spa/dagspa/",
+        "selector": "div.text h2",
+        "requiredText": "^Öppettider relaxavdelning Hotel Skansen Öland$",
+        "title": "Relaxavdelningens öppettider",
+        "rules": [
+          {
+            "selector": "div.text > p:has(> strong:contains('Öppettider för relax'))",
+            "lineCount": 5,
+            "pattern": "^Öppettider för relax\\s+Söndag – tisdag: 09[.]00 – 20[.]00\\s+Onsdag – lördag: 09[.]00 – 22[.]00$",
+            "text": "Ordinarie relaxtider för daggäster: sön–tis 09.00–20.00 och ons–lör 09.00–22.00. Se avvikelser vid helg."
+          }
+        ]
+      }
+    ],
+    "poolTemperatures": {
+      "url": "https://www.hotelskansen.com/spa/nyhet-varm-pool/",
+      "selector": "body:has(h1:contains('Varm utomhuspool')) .text > p:contains('vår utomhuspool ett måste')",
+      "prefixes": {
+        "Uppvärmd utomhuspool": "Med sina "
+      },
+      "suffixes": {
+        "Uppvärmd utomhuspool": " både sommartid och vintertid."
+      },
+      "splitSentences": true
+    },
     "spaAmenityPages": [
+      {
+        "url": "https://www.hotelskansen.com/spa/",
+        "selector": ".content-toggle:has(> p:contains('Studentspa hos oss på Öland nära Kalmar'))",
+        "keys": [
+          "hotTub"
+        ],
+        "evidence": {
+          "hotTub": "Studentspa hos oss på Öland nära Kalmar innehåller.*inomhuspool och vårt varma badtunna"
+        }
+      },
+      {
+        "url": "https://www.hotelskansen.com/spa/dagspa/",
+        "selector": "body:has(h1:contains('Dagspa')) p:contains('beställa snacks')",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "I anslutning till relaxen finns även en bar där du kan beställa snacks, läsk eller alkoholhaltiga drycker[.]"
+        }
+      },
       {
         "url": "https://www.hotelskansen.com/spa/dagspa/",
         "keys": [
@@ -54428,6 +54761,16 @@
     "spaAmenityPages": [
       {
         "url": "https://www.hagabadet.se/utbud/spa/spa-alvstranden/",
+        "selector": "main .wp-block-mild-wrapper-block:has(> h3:contains(spacafét))",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Njut av något gott i spacafét$"
+        }
+      },
+      {
+        "url": "https://www.hagabadet.se/utbud/spa/spa-alvstranden/",
         "keys": [
           "sauna",
           "hotTub",
@@ -57029,6 +57372,16 @@
   },
   {
     "id": "piggelins-martenslund",
+    "poolTemperatures": {
+      "url": "https://www.piggelins.se/babysim-i-lund/",
+      "selector": "body:has(h1:contains('Babysim i Lund')) p:contains('temperaturen ligger kring')",
+      "prefixes": {
+        "Varmvattenbassäng": "Undervisningen sker i vår sköna varmvattenbassäng där temperaturen ligger kring "
+      },
+      "splitSentences": true,
+      "valueOnly": true,
+      "approximate": true
+    },
     "name": "Mårtenslunds varmbassäng – Piggelins barnsim",
     "operator": "Piggelins barnsim",
     "municipalityCode": "1281",

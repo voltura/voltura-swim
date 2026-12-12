@@ -133,6 +133,17 @@
       "caption": "Bastun intill inomhuspoolen i Skogens Ro"
     }
   ],
+  "borgholms-kallbadhus": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Borgholms_kallbadhus.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Borgholms_kallbadhus.jpg/960px-Borgholms_kallbadhus.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Borgholms_kallbadhus.jpg",
+      "publisher": "I99pema / Wikimedia Commons",
+      "license": {"name":"CC BY-SA 4.0","url":"https://creativecommons.org/licenses/by-sa/4.0/"},
+      "caption": "Borgholms kallbadhus och gångbryggan i dagsljus",
+      "cover": false
+    }
+  ],
   "breviksbadet": [
     {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Breviksbadet%2C_juli_2021.jpg/960px-Breviksbadet%2C_juli_2021.jpg",
@@ -219,6 +230,17 @@
       "source": "https://www.strandbaden.se/pool-club-spa/",
       "publisher": "Falkenberg Strandbad",
       "caption": "Utomhusområdet vid Falkenberg Strandbads Pool Club"
+    }
+  ],
+  "farjestaden-hotel-skansen-spa": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/F%C3%A4rjestadens_tingshus.jpg",
+      "preview": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/F%C3%A4rjestadens_tingshus.jpg/960px-F%C3%A4rjestadens_tingshus.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:F%C3%A4rjestadens_tingshus.jpg",
+      "publisher": "Kalmar läns museum / DigitaltMuseum",
+      "license": {"name":"CC0 1.0","url":"https://creativecommons.org/publicdomain/zero/1.0/"},
+      "caption": "Tingshuset i Färjestaden år 1920. Byggnaden inrymmer i dag Hotel Skansens inomhuspool.",
+      "cover": false
     }
   ],
   "furuviks-aventyrspool": [

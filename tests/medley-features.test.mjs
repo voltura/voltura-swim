@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { huvudstabadetRampPage, importMedley, parseMedley } from "../scripts/medley.mjs";
+import { load } from "cheerio";
+import { huvudstabadetRampPage, importMedley, medleyHours, parseMedley } from "../scripts/medley.mjs";
 
 const date = "2026-12-03", checkedAt = date + "T12:00Z";
 const venue = { id: "solna-simhall", name: "Solna simhall", url: "https://www.medley.se/solna-simhall/", environment: "indoor" };
@@ -416,4 +417,46 @@ test("Solskiftesbadet confirms booked baby swimming without moving the filter to
   assert.notEqual(absent.amenities.babysim?.available, true);
   const wrong = section(await refresh(proof("Bad &amp; upplevelser på Söra", line), later), "medley-solskiftesbadet");
   assert.notEqual(wrong.amenities.babysim?.available, true);
+});
+
+const holidayRows = (label, rows) => '<div class="info-box"><h4>' + label + '</h4>' + rows.map(([name, value]) =>
+  '<div class="price-item"><span class="price-label">' + name + '</span><span class="price-value">' + value + '</span></div>').join("") + '</div>';
+
+const ordinaryHours = label => '<tr><td>' + label + '</td>' +
+  '<td><time datetime="09:00"></time><time datetime="17:00"></time></td>'.repeat(7) + '</tr>';
+
+test("Fjärås rejects the stale Christmas edition without replacing ordinary hours", () => {
+  const holidaySite = { id: "fjaras-simhall", url: "https://www.medley.se/fjaras-simhall/", environment: "indoor" };
+  const labels = ["Motionssimbanor, lekbanor &amp; plaskbassäng", "Gym"];
+  const parse = weekday => {
+    const rows = [[weekday + " (23 Dec)", "10:00–18:00"], ["Julafton (24 Dec)", "Stängt"],
+      ["Juldagen (25 Dec)", "10:00–15:00"], ["Annandag jul (26 Dec)", "10:00–15:00"],
+      ["Nyårsafton (31 Dec)", "Stängt"], ["Nyårsdagen (1 Jan)", "Stängt"]];
+    const html = '<link rel="canonical" href="' + holidaySite.url + 'oppettider/"><main><h1>Öppettider på Fjärås Simhall</h1>' +
+      '<table><tbody>' + [...labels, "Endast motionssim från 12 år"].map(ordinaryHours).join("") + '</tbody></table>' +
+      labels.map(label => holidayRows(label, rows)).join("") + '</main>';
+    return medleyHours(load(html), holidaySite, date, checkedAt);
+  };
+  const stale = parse("Tisdag"), current = parse("Onsdag");
+  const dates = ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01"];
+  assert.deepEqual(stale.hours, current.hours);
+  assert.deepEqual([...new Set(stale.exceptions.map(row => row.from))], dates);
+  assert.ok(stale.exceptions.length >= 12 && stale.exceptions.every(row => row.unconfirmed && row.intervals === undefined));
+  assert.ok(current.exceptions.some(row => row.kind === "swim" && row.from === "2026-12-25" && row.intervals[0].start === 600));
+});
+
+test("Harjagersbadet reports only the exact relax and family-area closure", () => {
+  const holidaySite = { id: "harjagersbadet", url: "https://www.medley.se/harjagersbadet/", environment: "indoor" };
+  const html = '<link rel="canonical" href="' + holidaySite.url + 'oppettider/"><main><table><tbody>' +
+    ordinaryHours("Simhall") + '</tbody></table>' +
+    holidayRows("Relax", [["Storstädning av poolen (15 Dec)", "Stängt"]]) +
+    holidayRows("Vattenrutschkana", [["Barnlandet och vattenrutschbanan stängt pga storstädning i poolen (15 Dec)", "Stängt"]]) + '</main>';
+  const result = medleyHours(load(html), holidaySite, date, checkedAt);
+  assert.equal(result.notices.length, 2);
+  assert.deepEqual(result.notices.map(row => row.from), ["2026-12-15", "2026-12-15"]);
+  assert.deepEqual(result.notices.map(row => row.unavailableAmenities), [["relaxArea"], undefined]);
+  assert.equal(result.exceptions.length, 0);
+  assert.equal(result.closure, undefined);
+  assert.equal(result.hours[0].week[1][0].start, 540);
+  assert.equal(medleyHours(load(html.replace('/harjagersbadet/', '/annan-anlaggning/')), holidaySite, date, checkedAt).notices.length, 0);
 });
