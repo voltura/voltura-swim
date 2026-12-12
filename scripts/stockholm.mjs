@@ -900,7 +900,15 @@ export function parseSection(html, item, checkedAt, extras = {}) {
       if (exactDates.length && closingTime) for (const date of exactDates) {
         alertDetails.push({ from: date, to: date, cap: minute(closingTime[1]) });
       }
-      if (from && to && /alla bassänger stängda/iu.test(text)) alertDetails.push({ from, to, kind: "swim", intervals: [] });
+      const gihDate = item.id === "gih-badet" && title.match(/^Bassängerna stängda (\d{1,2}\s+\p{L}+)$/iu);
+      const gihClosed = gihDate && from && from === to && namedDate(gihDate[1], year) === from
+        && text.match(/^(måndagen|tisdagen|onsdagen|torsdagen|fredagen|lördagen|söndagen)\s+(\d{1,2}\s+\p{L}+)\s+är våra bassänger stängda för allmänheten\./iu);
+      const gihWeekdays = ["söndagen", "måndagen", "tisdagen", "onsdagen", "torsdagen", "fredagen", "lördagen"];
+      const matchingGihClosure = gihClosed && namedDate(gihClosed[2], year) === from
+        && gihClosed[1].toLowerCase() === gihWeekdays[new Date(from).getUTCDay()];
+      if (from && to && (/alla bassänger stängda/iu.test(text) || matchingGihClosure)) {
+        alertDetails.push({ from, to, kind: "swim", intervals: [] });
+      }
       if (item.id === "farsta-simhall" && /^bassängerna stängda\b/iu.test(title)) {
         saunaOperatingNormally ||= $(top).nextUntil("h2, h3", "p").toArray()
           .some(paragraph => /\bbastu är igång precis som vanligt\b/iu.test(normal($(paragraph).text())));

@@ -46777,7 +46777,7 @@
     "municipalityCode": "1415",
     "format": "spaDayHours",
     "url": "https://stenungsbaden.se/spa-vastkusten",
-    "hoursUrl": "https://stenungsbaden.se/oppettider",
+    "hoursUrl": "https://stenungsbaden.se/spa-vastkusten",
     "requiredText": "Upplev ett dagspa nära Göteborg",
     "district": "Stenungsön",
     "address": "Södra Stenungsön",
@@ -46845,23 +46845,24 @@
       }
     ],
     "spaDayHours": {
-      "selector": "p",
-      "match": "Öppettider Spa",
+      "selector": "main .block-column__inner:has(> .block-module--heading h3:contains('Spaentré')):has(a[href$='/spa-dag-kvall']) :is(h3,p)",
+      "match": "4h spa & gym",
+      "publicBooking": true,
       "week": [
         {
           "from": 0,
           "to": 3,
-          "pattern": "mån\\s*[-–]\\s*tors\\s+(\\d{1,2}\\s*[-–]\\s*\\d{1,2})"
+          "pattern": "^Sön\\s*[-–]\\s*Tors\\s+kl\\.\\s*(\\d{2}:\\d{2}\\s*[-–]\\s*\\d{2}:\\d{2})$"
         },
         {
           "from": 4,
           "to": 5,
-          "pattern": "fre\\s*[-–]\\s*lör\\s+(\\d{1,2}\\s*[-–]\\s*\\d{1,2})"
+          "pattern": "^Fre\\s*[-–]\\s*Lör\\s+kl\\.\\s*(\\d{2}:\\d{2}\\s*[-–]\\s*\\d{2}:\\d{2})$"
         },
         {
           "from": 6,
           "to": 6,
-          "pattern": "sön\\s+(\\d{1,2}\\s*[-–]\\s*\\d{1,2})"
+          "pattern": "^Sön\\s*[-–]\\s*Tors\\s+kl\\.\\s*(\\d{2}:\\d{2}\\s*[-–]\\s*\\d{2}:\\d{2})$"
         }
       ]
     },
@@ -48309,6 +48310,16 @@
         "evidence": {
           "sauna": "^Bastuflotten$",
           "hotTub": "^Utomhustunnor$"
+        }
+      },
+      {
+        "url": "https://booking.marstrands.se/se/extras",
+        "keys": [
+          "cafe"
+        ],
+        "selector": "[data-testid=\"standalone_addon_package\"]:has(h2:contains(\"Kontrasternas Dagspa & Räksmörgås\"))",
+        "evidence": {
+          "cafe": "\\bI Kontrasternas Spa finns en bar\\b"
         }
       }
     ],
