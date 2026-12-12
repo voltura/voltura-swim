@@ -37,19 +37,22 @@ const seed = async () => {
   assert.equal(c.facilities.length, 2);
   return c;
 };
+const babyUrl = "https://frederiksbergbadene.frederiksberg.dk/baby-og-holdsvoemning";
+const babyHtml = "<title>Baby- og holdsvømning</title><h1>Baby- og holdsvømning</h1>";
 const feed = body => new Response(body, { headers: { "content-type": "text/html" } });
 const get = (snapshot, name) => snapshot.facilities.find(f => f.id === "dk-" + name + "-svoemmehal");
 const run = (snapshot, changes = {}) => refreshNordicCatalogue(snapshot, { now, report() {},
   fetchImpl: async url => feed(url === frederiksbergHoursUrl ? normal : holiday), ...changes });
 const window = (s, i, day) => hoursFor(s, s.hours[i], day);
 
-test("Frederiksberg Badene update all four exact sections with two shared requests and preserve ticket scope", async () => {
+test("Frederiksberg Badene update all four exact sections with two shared hours requests and one baby-swim request and preserve ticket scope", async () => {
   const fetched = [];
   const updated = await run(await seed(), { fetchImpl: async url => {
     fetched.push(url);
+    if (url === babyUrl) return feed(babyHtml);
     return feed(url === frederiksbergHoursUrl ? normal : holiday);
   } });
-  assert.deepEqual(fetched, [frederiksbergHoursUrl, frederiksbergHolidayUrl]);
+  assert.deepEqual(fetched, [babyUrl, frederiksbergHoursUrl, frederiksbergHolidayUrl]);
   const [pool, spa] = get(updated, "frederiksberg").sections;
   const [flin, flinSpa] = get(updated, "flintholm").sections;
   for (const section of [pool, spa, flin, flinSpa]) {
@@ -94,10 +97,10 @@ test("Frederiksberg Badene keeps last-good data after required page failure and 
   assert.equal(get(changed, "frederiksberg").sections[1].sources.hours.checkedAt, later.toISOString());
   assert.deepEqual(await run(before, { now: later, fetchImpl: async url => url === frederiksbergHoursUrl ?
     feed(normal.replace(dates, dates + "-draft")) : feed(holiday) }), before);
-  let fetches = 0;
-  assert.deepEqual(await run(before, { now: new Date("2027-01-17T23:00:00Z"), fetchImpl: async () => {
-    fetches++;
-    return feed(normal);
+  const fetches = [];
+  assert.deepEqual(await run(before, { now: new Date("2027-01-17T23:00:00Z"), fetchImpl: async url => {
+    fetches.push(url);
+    return new Response("Not found", { status: 404 });
   } }), before);
-  assert.equal(fetches, 0);
+  assert.deepEqual(fetches, [babyUrl]);
 });

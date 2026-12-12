@@ -342,11 +342,13 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
         && reviewed.sources.visit.url === "https://www.marriott.com/en-gb/hotels/hotel-information/fitness-spa-services/rekeb-the-reykjavik-edition/"
         && reviewedNotes.includes("Spa access is 4,350 ISK for hotel guests and 10,000 ISK for non-hotel guests. The spa is for guests aged 18 and over.");
       const askjaPriceReviewed = candidate.market === "is" && facility.id === "is-natura-spa" && section.id === facility.id
-        && reviewed.sources.visit.url === "https://www.islandshotel.is/is/hotelin/hotel-reykjavik-askja/reykjavik-spa-askja/"
-        && reviewedNotes.some(note => note.startsWith("Íslandshótel and the booking service list different adult prices."));
-      const gvendarlaugTuesdayReviewed = candidate.market === "is" && section.id === "is-gvendarlaug"
-        && reviewed.sources.visit.url === "https://laugarholl.is/is/sundlaug"
-        && reviewedNotes.some(note => note.includes("delays swimming-pool access until 19:00 on Tuesdays for cleaning"));
+        && facility.municipalityCode === "0000" && section.website === reviewed.website
+        && reviewed.sources.visit.url === "https://www.reykjavikspa.is/is/reykjavik-spa-askja/"
+        && reviewedNotes.includes("Reykjavík Spa Askja lists 6,900 ISK for spa admission and 3,800 ISK for hotel guests.");
+      const gvendarlaugTuesdayReviewed = candidate.market === "is" && facility.id === "is-gvendarlaug" && section.id === facility.id
+        && facility.municipalityCode === "4902" && section.website === "https://laugarholl.is/is/sundlaug"
+        && reviewed.website === section.website && reviewed.sources.visit.url === "https://www.laugarholl.is/natural-pools"
+        && reviewedNotes.includes("Laugarhóll lists different Tuesday cleaning periods on its swimming pool and natural pools pages. Check Tuesday pool access directly before travelling.");
       const geoSeaHoursReviewed = candidate.market === "is" && section.id === "is-geosea"
         && reviewed.sources.visit.url === "https://www.geosea.is/about-us/geosea"
         && reviewedNotes.some(note => note.includes("íslenska síðan opnun kl. 10:00 og enska kl. 12:00"));
@@ -392,7 +394,8 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
         !(midgardurAgeReviewed && (note === "Bóka þarf aðgang að minnsta kosti sólarhring fyrir heimsókn. Sérstakur fjölskyldutími er í boði." ||
           note === "Family hours 06:00–11:00 ages 6–12 with an adult, from 11:30 ages 14+ with an adult — the overview page says 'adults', flagging an inconsistency.")) &&
         !(editionPriceReviewed && note === "Day visitors yes: non-residents 10,000 ISK/day, residents 4,350 ISK, free with a 30+ min treatment. Age 18+.") &&
-        !(askjaPriceReviewed && note === "Admission 6,900 ISK, hotel guests 3,800 ISK; last admission 30 minutes before closing.") &&
+        !(askjaPriceReviewed && (note === "Admission 6,900 ISK, hotel guests 3,800 ISK; last admission 30 minutes before closing." ||
+          note === "Íslandshótel and the booking service list different adult prices. The hotel displays 5,900 ISK for one entry, while the booking service lists 6,900 ISK for an 80-minute visit. The hotel lists 3,800 ISK for hotel guests.")) &&
         !(gvendarlaugTuesdayReviewed && note === "Þrif á þriðjudögum — laugin opnar aftur 18-22.") &&
         !(geoSeaHoursReviewed && note === "Vetraropnun á forsíðu: mán-fim 16:00-22:00, fös-sun 12:00-22:00.") &&
         !(highlandSeasonReviewed && note === "Almennur aðgangur frá 15. júní til 30. september. Athugaðu færð og lausa tíma.") &&

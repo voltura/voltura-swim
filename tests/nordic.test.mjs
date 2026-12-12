@@ -1,3 +1,4 @@
+import { applyReviewedPhotos } from "../scripts/reviewed-photos.mjs";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -115,6 +116,7 @@ test("Nordic refresh can publish approved additions from the seed", async () => 
   const offline = () => { throw new Error("Offline fixture"); };
   const candidate = await refreshNordicCatalogue(snapshot, { reviewedSeed,
     download: offline, fetchImpl: offline, report: () => {} });
+  applyReviewedPhotos(additions);
   assert.deepEqual(candidate.facilities.slice(-3), additions);
   assert.doesNotThrow(() => validateMarketCatalogue("dk", candidate, true));
 
@@ -1004,7 +1006,7 @@ test("Icelandic wiring registry covers the validated venues", async () => {
   // Garðabær fetches a holiday page, Grundarfjörður checks English, and Vök verifies water-out.
   assert.deepEqual(
     icelandPools.filter(entry => entry.extraUrl).map(entry => entry.slug).sort(),
-    ["alftaneslaug", "asgardslaug", "bardslaug", "grettislaug", "grundarfjordur", "hvammsvik", "lindin", "reykjabod", "skogarbod", "thorlakshofn", "urridaholtslaug", "vok-baths"],
+    ["alftaneslaug", "asgardslaug", "bardslaug", "grettislaug", "grundarfjordur", "gvendarlaug", "hvammsvik", "lindin", "natura-spa", "nautholsvik", "reykjabod", "riverside-spa-selfoss", "skogarbod", "thorlakshofn", "urridaholtslaug", "vok-baths"],
   );
 });
 

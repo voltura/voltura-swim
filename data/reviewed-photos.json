@@ -10539,5 +10539,23 @@
       "caption": "Bassängen med stora fönster i Oltedal svømmehall",
       "cover": true
     }
+  ],
+  "is-bylta": [
+    {
+      "url": "https://assets.laug.is/images/bylta/main.jpg",
+      "source": "https://laug.is/laug/bylta",
+      "publisher": "Laug.is",
+      "caption": "Utomhusbadet vid Bylta i Bíldudalur",
+      "cover": true
+    }
+  ],
+  "dk-naeshoejskolens-svoemmehal": [
+    {
+      "url": "https://harlevapp.dk/wp-content/uploads/2021/10/2021-10-29_617be868bd59d_Vand.png",
+      "source": "https://harlevapp.dk/2021/10/29/den-store-aktivitetsbane-kommer-i-vandet-loerdag-den-30-10/",
+      "publisher": "HIK Svømning / HarlevApp",
+      "caption": "Harlev Svømmehal med uppblåsbar hinderbana vid ett aktivitetstillfälle",
+      "cover": true
+    }
   ]
 }
