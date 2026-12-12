@@ -72,10 +72,17 @@ export const mikkeliPools = rows.map(row => {
         ...(ordinary && { ticketSalesClosed: true }),
         note: "Lipunmyynti on päättynyt. Altaat ovat vielä auki." },
     ];
-    const exceptions = Object.entries(row.dates).map(([m, value]) => {
+    const exceptions = Object.entries(row.dates).flatMap(([m, value]) => {
       const day = (m.startsWith("01") ? "2027-" : "2026-") + m;
-      return value === null ? { from: day, to: day, unconfirmed: true } :
-        { from: day, to: day, kind: "swim", intervals: swim(value) };
+      if (value === null) return [{ from: day, to: day, unconfirmed: true }];
+      // Entry exceptions mirror the seeded Christmas rows (ticket sales end
+      // 60 min before close, pinned in signals): without them a refresh
+      // overwrote the seeded entry rows with swim-only exceptions and the
+      // proven last-entry times were lost (Rantakeidas, 2026-12-12). No
+      // entry programme: ordinary entry stays encoded in the swim tail.
+      return [{ from: day, to: day, kind: "swim", intervals: swim(value) },
+        { from: day, to: day, kind: "entry",
+          intervals: value.length ? [{ start: value[0], end: value[1] - 60 }] : [] }];
     });
     const window = { validFrom: from, validTo: to, source, notes: [row.note] };
     // Dated overrides cannot use the ordinary ticket-sale planner tail marker.

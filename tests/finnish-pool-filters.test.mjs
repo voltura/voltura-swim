@@ -634,3 +634,24 @@ test("Kangasala supplemental filters refresh independently when the primary page
   assert.deepEqual(updated.hours, section.hours);
   assert.deepEqual(updated.sources.hours, section.sources.hours);
 });
+
+test("2026-12-12 website repoints dual-accept old and new catalogue websites", () => {
+  const repointed = {
+    "fi-karkolan-uimahalli": "https://api.lipas.fi/v1/sports-places/505876",
+    "fi-lieksan-uimahalli": "https://api.lipas.fi/v1/sports-places/505890",
+    "fi-piispalan-uimahalli": "https://api.lipas.fi/v1/sports-places/505942",
+    "fi-sysman-uimahalli": "https://sysma.fi/",
+    "fi-virkistyskylpyla-kiannon-kuohut":
+      "https://suomussalmi.fi:443/fi/kulttuuri-vapaa-aika-ja-nuoret/kylpyla-kiannon-kuohut",
+  };
+  for (const [id, oldWebsite] of Object.entries(repointed)) {
+    const facility = structuredClone(venue(id));
+    // Reviewed seed website (official page) and pre-reseed website both pass;
+    // the collector URL and h1 identity anchors are unchanged.
+    assert.ok(finnishPoolFilterSource("fi", facility, facility.sections[0]), id);
+    facility.sections[0].website = oldWebsite;
+    assert.ok(finnishPoolFilterSource("fi", facility, facility.sections[0]), id + " old");
+    facility.sections[0].website = "https://example.test/other";
+    assert.equal(finnishPoolFilterSource("fi", facility, facility.sections[0]), undefined, id + " third");
+  }
+});

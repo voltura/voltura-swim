@@ -31,12 +31,14 @@
 // id to the short id inside `parse` (the Iceland slug-translation
 // pattern); the entry id stays the catalogue id.
 //
-// NOT wired:
-// - fi-kotkan-uimala-katariina (Katariina) and fi-karhulan-uimahalli
-//   (Karhula): UNVALIDATED — kotka.fi drops connections from this VM, no
-//   saved raw HTML; Karhula's hyvinvointia mirror alone is not enough
-//   for its two-source parser. Needs a fetch from Lenovo or another
-//   network.
+// Kotka Katariina + Karhula and Tammisaari wired 2026-12-12 after
+// Codex Lenovo raw captures (Katariina parse OK; Karhula h1 + weekly
+// line exact, 1.1 UNCONFIRMED — live hyvinvointia text failed that
+// check, so the r5 two-source closure is not used; Tammisaari
+// canonical/h1/typo heading, cap 2027-02-28 — exception table has
+// no February row and exact row-set pinning throws on one; spring
+// unclaimed, Easter rows conflict). See
+// finnish-pool-hours-kotka-tammisaari.mjs.
 // - Valkeala rantasauna: parseValkealaRantasauna returns kind "sauna"
 //   hours and has no catalogue section id — the batch-2 registry already
 //   excludes it; do not merge its hours into the pool section.
@@ -67,6 +69,7 @@ import {
   kouvolaPoolUrl, kouvolaExceptionsUrl, parseKouvolaPool,
 } from "./finnish-pool-hours-uw.mjs";
 import {
+  katariinaPoolUrl, parseKatariinaPool,
   pikkuSaimaaPoolUrl, parsePikkuSaimaaPool,
   someroPoolUrl, someroExceptionsUrl, parseSomeroPool, vierumakiPoolUrl, parseVierumakiPool,
   wintteriPoolUrl, parseWintteriPool,
@@ -120,6 +123,32 @@ import {
 
 // Single-page entry: the parser takes (html, source, id) directly.
 const single = (id, url, parse) => ({ id, url, parse });
+// No-shorten guard (worker-d-1117-r7 cap audit): for venues whose
+// reviewed seed programme runs past the collector edition (or, for
+// the 2027-02-28 venues, exactly to it), a refresh must never
+// silently shorten validity, drop a programme kind, or drop a
+// dated exception past the collector cap. Week/notes may still
+// change on fresh proof; only coverage may not shrink. A blocked
+// refresh preserves the seed verbatim (prepare throws, last-good
+// kept) until the collector pins are extended to the seed proof.
+// Exceptions of a kind with no seed programme (orphan rows, e.g.
+// Savitaipale entry 21.12 with no entry programme) are not guarded.
+const noShorten = (id, url, parse) => ({ id, url, parse,
+  ownsPrevious(section, parsed) {
+    if (!section.hours.length) return true;
+    const kinds = new Set(section.hours.map(h => h.kind));
+    const covered = section.hours.every(old =>
+      parsed.hours.some(next => next.kind === old.kind &&
+        (!old.validTo || (next.validTo && next.validTo >= old.validTo))));
+    if (!covered) return false;
+    const cap = parsed.hours.map(h => h.validTo).filter(Boolean).sort().at(-1);
+    return (section.exceptions ?? []).every(old =>
+      !kinds.has(old.kind) || old.to <= cap ||
+      (parsed.exceptions ?? []).some(next =>
+        next.kind === old.kind && next.from === old.from && next.to === old.to &&
+        !!next.unconfirmed === !!old.unconfirmed &&
+        JSON.stringify(next.intervals ?? null) === JSON.stringify(old.intervals ?? null)));
+  } });
 // Two-page entry: the second page is fetched by prepare-nordic-catalogue
 // inside the same per-venue try/catch and passed as the 4th argument.
 const extra = (id, url, extraUrl, parse) => ({ id, url, extraUrl, parse });
@@ -181,6 +210,10 @@ import { publicAdditions } from "./fi-public-additions.mjs";
 import { municipalAdditions } from "./fi-municipal-additions.mjs";
 import { puuharyhmaPools } from "./puuharyhma-seasonal-pool-hours.mjs";
 import { serenaPool } from "./serena-pool-hours.mjs";
+import {
+  karhulaPoolUrl, parseKarhulaPool,
+  tammisaariPoolUrl, parseTammisaariPool,
+} from "./finnish-pool-hours-kotka-tammisaari.mjs";
 
 export const finnishPools = [
   ...municipalRefreshPools,
@@ -195,13 +228,14 @@ export const finnishPools = [
   aarresaariHoursPool,
   ...southOstrobothniaPools,
   ...lapuaPools,
-  ...jyvaskylaLahtiSaunas,
+  // Sataman Viilu seed + collector both 2027-02-28: no-shorten guard.
+  ...jyvaskylaLahtiSaunas.map(e => e.id === "fi-sataman-viilu-sauna-jyvaskyla" ? noShorten(e.id, e.url, e.parse) : e),
   single("fi-norrvallan-uimahalli", norrvallaUrl, parseNorrvalla),
   single("fi-mustasaaren-uimahalli", mustasaariHoursUrl, parseMustasaari),
   extra("fi-kristiinankaupungin-uimahalli", kristiinaUrl, kristiinaExceptionsUrl, parseKristiina),
   extra("fi-laihian-uimahalli", laihiaUrl, laihiaExceptionsUrl, parseLaihia),
   single("fi-uintikeskus-vesiveijari", vesiveijariUrl, parseVesiVeijari),
-  single("fi-pietarsaaren-uimahalli", pietarsaariUrl, parsePietarsaari),
+  noShorten("fi-pietarsaaren-uimahalli", pietarsaariUrl, parsePietarsaari),
   jamsaKoskikaraPool,
   leivonmakiPool,
   piispalaHolidayPool,
@@ -228,11 +262,11 @@ export const finnishPools = [
   single("fi-saksalan-uimahalli", lahtiPoolUrl("fi-saksalan-uimahalli"), parseLahtiPool),
   single("fi-kuntolaakson-uimahalli", kuopioPoolUrl("fi-kuntolaakson-uimahalli"), parseKuopioPool),
   single("fi-lippumaen-uimahalli", kuopioPoolUrl("fi-lippumaen-uimahalli"), parseKuopioPool),
-  single("fi-porin-keskustan-uimahalli", poriPoolUrl("fi-porin-keskustan-uimahalli"), parsePoriPool),
-  single("fi-meri-porin-uimahalli", poriPoolUrl("fi-meri-porin-uimahalli"), parsePoriPool),
+  noShorten("fi-porin-keskustan-uimahalli", poriPoolUrl("fi-porin-keskustan-uimahalli"), parsePoriPool),
+  noShorten("fi-meri-porin-uimahalli", poriPoolUrl("fi-meri-porin-uimahalli"), parsePoriPool),
   extra("fi-tampereen-uintikeskus", tamperePoolUrl("fi-tampereen-uintikeskus"), tampereChristmasMemoUrl, parseTamperePool),
   single("fi-pyynikin-uimahalli", tamperePoolUrl("fi-pyynikin-uimahalli"), parseTamperePool),
-  single("fi-hervannan-uimahalli", tamperePoolUrl("fi-hervannan-uimahalli"), parseTamperePool),
+  noShorten("fi-hervannan-uimahalli", tamperePoolUrl("fi-hervannan-uimahalli"), parseTamperePool),
   single("fi-tesoman-uimahalli", tamperePoolUrl("fi-tesoman-uimahalli"), parseTamperePool),
   // Batch 2 (finnish-pool-hours-st.mjs / -uw.mjs): Tuusula, Salo,
   // Siuntio, Suonenjoki, Sysmä, Tornio, Vaasa, Ylivieska, Ylöjärvi,
@@ -243,7 +277,7 @@ export const finnishPools = [
   single("fi-suonenjoen-uimahalli", suonenjokiPoolUrl("fi-suonenjoen-uimahalli"), parseSuonenjokiPool),
   single("fi-sysman-uimahalli", sysmaPoolUrl("fi-sysman-uimahalli"), parseSysmaPool),
   single("fi-tornion-uimahalli-kylpyla", tornioPoolUrl("fi-tornion-uimahalli-kylpyla"), parseTornioPool),
-  single("fi-vaasan-uimahalli", vaasaPoolUrl("fi-vaasan-uimahalli"), parseVaasaPool),
+  noShorten("fi-vaasan-uimahalli", vaasaPoolUrl("fi-vaasan-uimahalli"), parseVaasaPool),
   single("fi-ylivieskan-liikuntakeskuksen-uimahalli", ylivieskaPoolUrl("fi-ylivieskan-liikuntakeskuksen-uimahalli"), parseYlivieskaPool),
   single("fi-ylojarven-urheilutalon-uimahalli", ylojarviPoolUrl("fi-ylojarven-urheilutalon-uimahalli"), parseYlojarviPool),
   pirkanmaaValkeakoski,
@@ -255,7 +289,7 @@ export const finnishPools = [
   single("fi-uimahalli-pikkusaimaa", pikkuSaimaaPoolUrl("fi-uimahalli-pikkusaimaa"), parsePikkuSaimaaPool),
   extra("fi-someron-uimahalli-loiske", someroPoolUrl("fi-someron-uimahalli-loiske"), someroExceptionsUrl, parseSomeroPool),
   single("fi-wintterin-uimahalli", wintteriPoolUrl("fi-wintterin-uimahalli"), parseWintteriPool),
-  single("fi-savitaipaleen-uimahalli", savitaipalePoolUrl("fi-savitaipaleen-uimahalli"), parseSavitaipalePool),
+  noShorten("fi-savitaipaleen-uimahalli", savitaipalePoolUrl("fi-savitaipaleen-uimahalli"), parseSavitaipalePool),
   single("fi-ilomantsin-uimahalli", ilomantsiPoolUrl("fi-ilomantsin-uimahalli"), parseIlomantsiPool),
   extra("fi-kiteen-uimahalli-vespeli", kiteePoolUrl("fi-kiteen-uimahalli-vespeli"), kiteeFridayClosureUrl, parseKiteePool),
   single("fi-varkauden-uimahalli-ilopisara", ilopisaraPoolUrl("fi-varkauden-uimahalli-ilopisara"), parseIlopisaraPool),
@@ -289,7 +323,7 @@ single("fi-virkistysuimala-neidonkeidas", neidonkeidasPoolUrl("fi-virkistysuimal
   extra("fi-kaarinan-uimahalli", kaarinaPoolUrl("fi-kaarinan-uimahalli"), kaarinaExceptionsUrl, parseKaarinaPool),
   single("fi-kangasalan-uimahalli-kuohu", kangasalaPoolUrl("fi-kangasalan-uimahalli-kuohu"), parseKangasalaPool),
   extra("fi-nivalan-uimahalli-uikko", nivalaPoolUrl("fi-nivalan-uimahalli-uikko"), nivalaHallUrl, parseNivalaPool),
-  single("fi-orimattilan-uimahalli", orimattilaPoolUrl("fi-orimattilan-uimahalli"), parseOrimattilaPool),
+  noShorten("fi-orimattilan-uimahalli", orimattilaPoolUrl("fi-orimattilan-uimahalli"), parseOrimattilaPool),
   single("fi-pyhajarven-uimahalli", pyhajarviPoolUrl("fi-pyhajarven-uimahalli"), parsePyhajarviPool),
   single("fi-kuhmon-uimahalli", kuhmoPoolUrl("fi-kuhmon-uimahalli"), parseKuhmoPool),
   single("fi-vesimaailma-louhi", louhiPoolUrl("fi-vesimaailma-louhi"), parseLouhiPool),
@@ -316,6 +350,12 @@ single("fi-virkistysuimala-neidonkeidas", neidonkeidasPoolUrl("fi-virkistysuimal
   single("fi-uimahalli-heikinhalli", kinnulaR4PoolUrl("fi-uimahalli-heikinhalli"), parseKinnulaR4Pool),
   single("fi-rautalammin-uimahalli", rautalampiR4PoolUrl("fi-rautalammin-uimahalli"), parseRautalampiR4Pool),
   single("fi-vierumaen-uimahalli", vierumakiPoolUrl("fi-vierumaen-uimahalli"), parseVierumakiPool),
+  // Kotka + Tammisaari (2026-12-12 Lenovo captures): swim-only Kotka
+  // (entry model undecided, 1.1/6.1 unconfirmed), Tammisaari swim+entry
+  // capped 2027-02-28 (no February exception row; exact row-set pin).
+  single("fi-kotkan-uimala-katariina", katariinaPoolUrl("fi-kotkan-uimala-katariina"), parseKatariinaPool),
+  single("fi-karhulan-uimahalli", karhulaPoolUrl("fi-karhulan-uimahalli"), parseKarhulaPool),
+  noShorten("fi-tammisaaren-uimahalli", tammisaariPoolUrl("fi-tammisaaren-uimahalli"), parseTammisaariPool),
 ];
 
 if (new Set(finnishPools.map(entry => entry.id)).size !== finnishPools.length) {

@@ -42,7 +42,10 @@ test("Lahti visitor notes and exact venue links preserve holiday, pool, photo an
   for (const s of [kivimaan,nastolan]) {
     assert.match(s.visit.notes.join(" "),/kaksi esteetöntä pukuhuonetta/u);
     assert.equal(s.amenities.hotTub.available,null);
-    assert.equal(s.amenities.accessible.available,null);
+    // Newer reviewed accessible proof (2026-12-12, invapukuhuoneet +
+    // invapysäköinti) is preserved, not clobbered by the older visit review.
+    assert.equal(s.amenities.accessible.available,true);
+    assert.deepEqual(s.amenities.accessible.source,{url:s.sources.visit.url,checkedAt:"2026-12-12"});
   }
   assert.equal(nastolan.amenities.sauna.available,true);
   assert.equal(saksalan.amenities.sauna.available,true);
@@ -77,4 +80,24 @@ test("exact city venue URL works, but newer visitor and amenity sources take pre
   const fresh = await collect(old);
   assert.equal(byId(fresh,ids[0]).sections[0].amenities.hotTub.available,true);
   assert.deepEqual(byId(fresh,ids[2]).sections[0],nastolan);
+});
+
+test("reviewed Kylmävesiallas dual-accepts old and new basin inventories, other extras fail closed", async () => {
+  // Pre-reseed snapshot: Kivimaa/Nastola without the measured cold pool
+  // still receive the reviewed visitor notes.
+  const old = before();
+  for (const id of ["fi-kivimaan-uimahalli","fi-nastolan-uimahalli"]) {
+    const s = byId(old,id).sections[0];
+    s.pools = s.pools.filter(pool => pool.name !== "Kylmävesiallas");
+    assert.equal(s.pools.length,2);
+  }
+  const fresh = await collect(old);
+  for (const id of ["fi-kivimaan-uimahalli","fi-nastolan-uimahalli"])
+    assert.equal(byId(fresh,id).sections[0].visit.notes.length,4,id);
+  // An unreviewed extra basin is a different inventory: nothing applies.
+  const wrong = before();
+  byId(wrong,ids[0]).sections[0].pools.push({name:"Kylmävesiallas",temperature:[9,9]});
+  const rejected = await collect(wrong);
+  assert.equal(byId(rejected,ids[0]).sections[0].visit.notes.length,1);
+  assert.equal(byId(rejected,ids[0]).sections[0].amenities.hotTub.available,null);
 });

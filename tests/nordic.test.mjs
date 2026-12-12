@@ -1281,9 +1281,10 @@ const finnishLahtiHtml = `<main>
 <li>6.12. suljettu</li><li>23.12. kassa suljetaan klo 16</li>
 <li>24.12. suljettu</li><li>25.12. suljettu</li>
 <li>31.12. kassa suljetaan klo 16</li><li>1.1. suljettu</li><li>6.1. suljettu</li>
+<li>9.1. suljettu ( Lahden uimaseuran uintikisat)</li>
 <li>25.3. kassa suljetaan klo 16</li><li>26.3. suljettu</li>
 <li>30.4. kassat suljetaan klo 16</li><li>1.5. suljettu</li><li>6.5. suljettu</li>
-<li>9.1. suljettu ( Lahden uimaseuran uintikisat)</li></ul></main>`;
+<li>17.5. halli aukeaa klo 16 ( alakoulujen kisat)</li></ul></main>`;
 
 const finnishTuusulaHtml = `<main><h2>Yhteystiedot ja aukioloajat</h2><h3>Aukioloajat:</h3><ul>
 <li>maanantai kello 6.00−21.00</li><li>tiistai kello 6.00−21.00</li>

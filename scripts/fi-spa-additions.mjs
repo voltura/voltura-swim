@@ -115,13 +115,24 @@ function rokua({ body }) {
       open(31, last), exception("2027-01-01", [], "2027-01-17")] };
 }
 
+// Sunborn (Naantali/Ruissalo) publish one Mon-Sun week at a time:
+// emitted validity is exactly that printed week, never the adapter
+// edition cap ("through" 2027-01-31 is only a ceiling checked in
+// adapter()). Ruissalo seed cap 2026-12-13 vs adapter cap
+// 2027-01-31 is therefore not an extension path (worker-c-1117-r1
+// flag, checked worker-d-1117-r2): a refresh can only re-emit the
+// week containing today, a stale or future week throws, and the
+// 7-day pin below stops a multi-week header (e.g. 7.12.2026-
+// 31.1.2027) from emitting validity past the printed week.
 function sunbornWeek(body, source) {
   const matches = [...body.matchAll(/(?:(\d{1,2})\.(\d{1,2})\.(\d{4})|(\d{1,2})\.) ?- ?(\d{1,2})\.(\d{1,2})\.(\d{4}) \(vko \d{1,2}\)/gu)];
   if (matches.length !== 1) throw new Error("Sunborn week header changed");
   const [, d1, mo1, y1, d1b, d2, mo2, y2] = matches[0];
   const validFrom = asDate(d1 ?? d1b, mo1 ?? mo2, y1 ?? y2), validTo = asDate(d2, mo2, y2);
   const today = dateIn(source);
-  if (weekdayOf(validFrom) !== 0 || weekdayOf(validTo) !== 6 || today < validFrom || today > validTo)
+  const spanDays = (Date.parse(validTo) - Date.parse(validFrom)) / 86400000;
+  if (weekdayOf(validFrom) !== 0 || weekdayOf(validTo) !== 6 || spanDays !== 6 ||
+      today < validFrom || today > validTo)
     throw new Error("Stale Sunborn week " + validFrom + ".." + validTo);
   return { validFrom, validTo };
 }

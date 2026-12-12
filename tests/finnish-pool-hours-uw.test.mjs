@@ -248,6 +248,11 @@ test("Ylivieska parser applies the week-51 table and the dated weeks 52, 53 and 
   assert.deepEqual(findException(exceptions, "2027-01-06", "swim").intervals, []);
   assert.deepEqual(findException(exceptions, "2027-01-07", "swim").intervals, [{ start: 840, end: 1230 }]);
   assert.deepEqual(findException(exceptions, "2027-01-10", "swim").intervals, [{ start: 720, end: 930 }]);
+  // Entry-closed rows only: seeded entry exceptions survive refresh, but
+  // no entry times are invented for open days (no kassa rule printed).
+  for (const day of ["2026-12-24", "2026-12-25", "2026-12-26", "2027-01-01", "2027-01-06"])
+    assert.deepEqual(findException(exceptions, day, "entry").intervals, [], day);
+  assert.equal(findException(exceptions, "2026-12-23", "entry"), undefined);
   const late = { ...source, checkedAt: "2027-01-11T10:00:00Z" };
   assert.throws(() => parseYlivieskaPool(ylivieskaHtml, late, "fi-ylivieskan-liikuntakeskuksen-uimahalli"), /needs review for the next edition/u);
 });

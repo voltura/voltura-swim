@@ -75,7 +75,12 @@ export function parseUrheiluhallitPool(html, source, id) {
   // Keep the earlier end for public planning; do not assume any basin survives.
   const schoolDay = kallio ? [{ start: 375, end: 510 }, afterWaterOut(840, descriptor.weekdayClose)] : ordinaryWeekday;
   const week = [ordinaryWeekday, ordinaryWeekday, schoolDay, schoolDay, schoolDay, saturday, sunday];
+  // The operator holiday list starts 24.12 and states no
+  // unlisted=normal rule, so 23.12 (day before Christmas Eve) is
+  // unconfirmed at every hall, never weekly-normal. This also keeps
+  // the Kontula seed's 23.12 unconfirmed row alive across refresh.
   const variations = new Map([
+    ["2026-12-23", "unconfirmed"],
     ["2026-12-24", []], ["2026-12-25", []], ["2026-12-26", sunday],
     ["2026-12-31", kallio ? [{ start: 375, end: 510 }, afterWaterOut(840, 1020)] : [afterWaterOut(375, 1020)]], ["2027-01-01", []], ["2027-01-06", sunday],
   ]);
@@ -85,7 +90,9 @@ export function parseUrheiluhallitPool(html, source, id) {
         ...(kallio ? ["Koululaisuinnit rajoittavat tavallisesti yleisuintia keskiviikosta perjantaihin. Joululomalla 21.12.2026–6.1.2027 ei ole koululaisuinteja. Tämä ei vahvista yleisuintia tavallisten uintijaksojen välissä, esimerkiksi 23. ja 30.12."] : []),
         ...(kontula ? ["Keskiviikon koululaisuintien aikana yleisö voi käyttää vain osaa altaista."] : [])] }],
     exceptions: [...variations].sort(([a],[b]) => a.localeCompare(b))
-      .map(([day, intervals]) => ({ from: day, to: day, kind: "swim", intervals })),
+      .map(([day, intervals]) => intervals === "unconfirmed"
+        ? { from: day, to: day, kind: "swim", unconfirmed: true }
+        : { from: day, to: day, kind: "swim", intervals }),
   };
 }
 

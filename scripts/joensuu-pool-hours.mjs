@@ -4,7 +4,15 @@ import { load } from "cheerio";
 import { swimmingLength } from "../src/model.ts";
 
 const hub = "https://www.joensuu.fi/vapaa-aika/liikunta-ja-ulkoilupaikat/";
-const from = "2026-12-07", to = "2027-01-06";
+// Edition through 2027-01-31 (extended 2026-12-12, worker D r11): both
+// official pages publish an undated standing week, exception lists ending
+// 1.1 (Vesikko; 6.1 unlisted, stays unconfirmed) / 6.1 (Rantakylä), and
+// generic early-close rules for spring eves — no season end. That is the
+// same evidence the catalogue seed's 31.1 cap rests on; 7.–31.1 has no FI
+// holiday, so every date is the standing week. The whole-page hash pin
+// fails closed if the city publishes a January exception meanwhile.
+// February is NOT claimed: re-review in late January.
+const from = "2026-12-07", to = "2027-01-31";
 const previousCheck = "2026-12-07T19:48:57.954Z";
 const clock = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Helsinki" });
 const plain = text => text.replace(/[\u00ad\u200b]/gu, "").replace(/\s+/gu, " ").trim();
@@ -51,6 +59,8 @@ const commonNotes = [
 const specs = [
   {
     id: "fi-rantakylan-uimahalli", slug: "rantakylan-uimahalli", name: "Rantakylän uimahalli",
+    seedStamp: "2026-12-12T04:53:31.000Z",
+    seedNote: "Kauden päättymistä ei ole julkaistu — tarkista tammikuussa.",
     hash: "d2ef8f002fcec9d9eb486c3d755711000164073dd8533713346f67322072b174",
     lipas: 505954, address: ["Pataluodonkatu 2, 80160 Joensuu"], point: [62.614287253367, 29.8199249101607],
     week: [[720,1200],[390,1230],[720,1200],[390,1230],[720,1200],[540,1020],[540,960]],
@@ -71,6 +81,8 @@ const specs = [
   },
   {
     id: "fi-virkistysuimala-vesikko", slug: "vesikko", name: "Virkistysuimala Vesikko",
+    seedStamp: "2026-12-12T04:56:30.000Z",
+    seedNote: "Kauden päättymistä ei ole julkaistu — tarkista tammikuussa. Jouluaaton aattona, uuden vuoden aattona, kiirastorstaina, vapun aattona, juhannusaaton ja itsenäisyyspäivän aattona suljetaan klo 15.00.",
     hash: "f0ef82f2dec269960b1f24fd929445818f22ae4e83948512fc9cd57a49412eb4",
     lipas: 506027, address: ["Uimarintie 1, 80100 Joensuu","Uimarintie 1, 80110 Joensuu"], point: [62.6029849187667,29.7433332522219],
     week: [[390,1230],[720,1200],[390,1200],[720,1200],[390,1200],[600,1020],[660,1020]],
@@ -96,7 +108,7 @@ function schedule(spec, source, legacy = false) {
     const label = swim ? "Yleisöuinti" : legacy ? "Lipunmyynti" : "Sisäänpääsy";
     const unknownEntry = !legacy && !swim;
     const hours = {kind,label,week:spec.week.map(slot => unknownEntry ? null : intervals(slot,offset)),
-      validFrom:from, validTo:to, notes:legacy ? [] : swim ? commonNotes : [],source,
+      validFrom:from, validTo:to, notes:legacy ? [] : swim ? [...commonNotes,spec.seedNote] : [],source,
       ...(!legacy && swim && {facilityOnly:true})};
     const exceptions = spec.dates.map(([day,slot]) => {
       const row = {from:day,to:day,kind};
@@ -160,10 +172,32 @@ export const joensuuPools = specs.map(spec => {
       if(!section.hours.length && !section.exceptions.length && !section.sources.hours.checkedAt) return true;
       const source=section.sources.hours;
       if(source.url!==url || !Number.isFinite(Date.parse(source.checkedAt)) || Date.parse(source.checkedAt)>now.getTime() ||
-          section.hours.some(row=>!isDeepStrictEqual(row.source,source))) return false;
-      const want=source.checkedAt===previousCheck ? schedule(spec,source,true) : schedule(spec,source);
-      return isDeepStrictEqual(section.hours,want.hours) && isDeepStrictEqual(section.exceptions,want.exceptions) &&
-        parsed.hours.every(row=>row.source.url===url);
+          !parsed.hours.every(row=>row.source.url===url)) return false;
+      // Exact shapes this collector (or the coordinator seed derived from
+      // it) may have published; anything else stays frozen fail-closed.
+      const candidates=[];
+      if(section.hours.every(row=>isDeepStrictEqual(row.source,source))) {
+        const current=schedule(spec,source);
+        candidates.push(current);
+        // Previous collector output: edition ended 2027-01-06 and the swim
+        // programme did not yet carry the seed's season-end note.
+        candidates.push({
+          hours:current.hours.map(row=>({...row,validTo:"2027-01-06",
+            notes:row.kind==="swim" ? commonNotes : row.notes})),
+          exceptions:current.exceptions});
+      }
+      if(source.checkedAt===previousCheck || source.checkedAt===spec.seedStamp) {
+        // Legacy programme (concrete ticket-sale entry) as published before
+        // 2026-12-11, and the coordinator seed of 2026-12-12: same rows,
+        // validTo extended to the seed cap, seed note on both programmes,
+        // programme source still the 2026-12-07 check.
+        const legacy=schedule(spec,{url,checkedAt:previousCheck},true);
+        for(const [validTo,notes] of [["2027-01-06",[]],[to,[spec.seedNote]]])
+          candidates.push({hours:legacy.hours.map(row=>({...row,validTo,notes})),
+            exceptions:legacy.exceptions});
+      }
+      return candidates.some(want=>isDeepStrictEqual(section.hours,want.hours) &&
+        isDeepStrictEqual(section.exceptions,want.exceptions));
     },
     visitor(section,source) {return visitor(spec,section,source);},
   };
