@@ -72,12 +72,16 @@ test("Nynäs Havsbad publishes Mon-Thu 13-20, Fri 09-20, Sat 09-22, Sun 09-20", 
 });
 
 test("Strana Ocean Spa publishes the footer hours Mon-Thu 11-18, Fri 11-21, Sat 09-21, Sun 09-18", () => {
-  const html = `<main><p>Öppettider</p></main><footer><p>Spa Mån-tor 11-18, Fre 11-21, Lör 09-21, Sön 09-18</p></footer>`;
-  const section = read("hotel-strana-ocean-spa", html);
-  assert.deepEqual(weekOf(section)[0], [{ start: 660, end: 1080 }]);
-  assert.deepEqual(weekOf(section)[4], [{ start: 660, end: 1260 }]);
-  assert.deepEqual(weekOf(section)[5], [{ start: 540, end: 1260 }]);
-  assert.deepEqual(weekOf(section)[6], [{ start: 540, end: 1080 }]);
+  const html = "<footer><div id=\"block-c3276c9b1a06a179aff0\"><h4><a href=\"/strana-ocean-spa\">Spa</a></h4></div><div id=\"block-8e7122438ef96a093a8e\"><p>Mån-tor 11-18</p><p>Fre 11-21</p><p>Lör 09-21</p><p>Sön 09-18</p></div></footer>";
+  const stranaProof = '<link rel="canonical" href="https://www.hotelstrana.com/dagspa">'
+    + '<main><ul><li class="list-item"><h2>Ocean Spa Day Entrance</h2><p>Ett paket utan boende</p>'
+    + '<a href="https://online.bookvisit.com/extras/7822d54c-e1f0-4a51-b736-48c519c0cdae?channelid=13b7ce7b">Boka</a></li></ul></main>';
+  const section = parseRegistered(byId("hotel-strana-ocean-spa"), html, undefined, today, stamp, undefined, undefined, stranaProof).sections[0];
+  assert.equal(section.reservationOnly, true);
+  assert.deepEqual(weekOf(section)[0], [{ start: 660, end: 1080, restricted: true, publicBookable: true }]);
+  assert.deepEqual(weekOf(section)[4], [{ start: 660, end: 1260, restricted: true, publicBookable: true }]);
+  assert.deepEqual(weekOf(section)[5], [{ start: 540, end: 1260, restricted: true, publicBookable: true }]);
+  assert.deepEqual(weekOf(section)[6], [{ start: 540, end: 1080, restricted: true, publicBookable: true }]);
 });
 
 test("Jörns badhus publishes public swimming Mon, Tue and Fri 15-19 only", () => {
@@ -130,12 +134,19 @@ test("Hagastrand publishes the four entry slots as 10:00-22:00 every day", () =>
   ]);
 });
 
-test("Stenungsbaden publishes Mon-Thu 07-21, Fri-Sat 07-23, Sun 07-21", () => {
-  const html = `<p>Öppettider Spa:</p><p>1. mån - tors 07 - 21</p><p>2. fre - lör 07 - 23</p><p>3. sön 07 - 21</p>`;
+test("Stenungsbaden proves booked day-spa hours from its own four-hour admission card only", () => {
+  const hotel = '<p>Öppettider Spa:</p><p>mån - tors 07 - 21</p>';
+  const card = '<div class="block-column__inner"><div class="block-module--heading"><h3>Spaentré</h3></div>'
+    + '<p>4h spa &amp; gym</p><p>Sön – Tors kl. 09:00 – 21:00</p><p>Fre – Lör kl. 09:00 – 23:00</p>'
+    + '<a href="https://stenungsbaden.try.be/items/662a5235fbba40f4c604ff99/spa-dag-kvall">Boka</a></div>';
+  const html = '<main>' + hotel + card + '</main>';
   const section = read("stenungsbaden-bluewater-spa", html);
-  assert.deepEqual(weekOf(section)[0], [{ start: 420, end: 1260 }]);
-  assert.deepEqual(weekOf(section)[4], [{ start: 420, end: 1380 }]);
-  assert.deepEqual(weekOf(section)[6], [{ start: 420, end: 1260 }]);
+  assert.deepEqual(weekOf(section)[0], [{ start: 540, end: 1260, restricted: true, publicBookable: true }]);
+  assert.deepEqual(weekOf(section)[4], [{ start: 540, end: 1380, restricted: true, publicBookable: true }]);
+  assert.deepEqual(weekOf(section)[6], weekOf(section)[0]);
+  assert.equal(section.reservationOnly, true);
+  assert.throws(() => read("stenungsbaden-bluewater-spa", html.replace("4h spa &amp; gym", "Hotellgäster")),
+    /Unrecognized published spa timetable/u);
 });
 
 test("VIDA Spa publishes Mon-Thu 11-22, Fri-Sat 11-23, Sun 11-17 plus Christmas exceptions", () => {
@@ -298,19 +309,19 @@ test("Högbo reads the single-line FAQ answer Mon-Thu 10-20, Fri-Sat 09-23, Sun 
   assert.deepEqual(weekOf(section)[6], [{ start: 540, end: 1200 }]);
 });
 
-test("Kivik publishes the two entry passes as 09:00-15:00 every day, and the old Morgon-sim config throws", () => {
+test("Kivik preserves morning swim separately from the two day-spa passes", () => {
   const html = `<p>Inträde i Spa med tillgång till pool, jacuzzi, torrbastu samt relaxrum.</p>`
     + `<p><strong>Måndag – Torsdag, 395 kr/person</strong></p><p>9.00-12.00 eller 12.00-15.00</p>`
     + `<p><strong>Fredag – Söndag, 495 kr/person</strong></p><p>9.00-12.00 eller 12.00-15.00</p>`
-    + `<p><em>(Spa öppnar kl. 09.00)</em></p>`;
+    + `<p><em>(Spa öppnar kl. 09.00)</em></p><p>Morgon-sim alla dagar 7.00-9.00</p>`;
   const section = read("kiviks-hotell-spa", html);
   assert.deepEqual(weekOf(section)[0], [{ start: 540, end: 720 }, { start: 720, end: 900 }]);
   assert.deepEqual(weekOf(section)[6], [{ start: 540, end: 720 }, { start: 720, end: 900 }]);
   assert.equal(section.hours[0].label, "Spa");
-  const old = JSON.parse(JSON.stringify(byId("kiviks-hotell-spa")));
-  old.spaDayHours = { selector: "p:has(strong:contains('Morgon-sim'))",
-    week: [{ from: 0, to: 6, pattern: "^Morgon-sim alla dagar (.+)$" }] };
-  assert.throws(() => parseRegistered(old, html, undefined, today, stamp),
+  assert.equal(section.hours[1].label, "Morgonsim");
+  assert.deepEqual(section.hours[1].week, Array(7).fill([{ start: 420, end: 540 }]));
+  assert.equal(section.reservationOnly, true);
+  assert.throws(() => read("kiviks-hotell-spa", html.replace("Morgon-sim alla dagar", "Frukost alla dagar")),
     /Missing published spa opening hours/u);
 });
 

@@ -1,5 +1,7 @@
 # How Voltura Swim is hosted
 
+[Download the architecture presentation](voltura-swim-architecture.pptx) (PowerPoint, 13 slides). The coverage figures are a snapshot from 11 December 2026.
+
 Opening [Voltura Swim](https://swim.voltura.se/) downloads the app from GitHub Pages. The browser then asks one.com for the current pool catalogue. A privately operated Ubuntu publisher gathers official source data, prepares translations and uploads each release to one.com. Visitors can use the published data while the publisher is offline.
 
 | Component | Responsibility |

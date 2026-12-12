@@ -135,6 +135,24 @@ test("Eriksdalsbadet counts full 50 m columns 0 through 9 and withholds a count 
   ]);
 });
 
+test("The lower 50 m PDF header must keep dates and lane numbers on its weekday row", () => {
+  const { items, grid, cell, left, right } = lapGrid(10);
+  cell("Motionssim", left, right, 772, 722);
+  for (const item of items) item.y -= 10;
+  for (const line of grid.horizontal) line.y -= 10;
+  for (const line of [...grid.vertical, ...grid.fillEdges]) { line.y -= 10; line.top -= 10; }
+  assert.equal(parseLapDay(items, grid, lapDate, 25), null);
+  assert.deepEqual(parseLapDay(items, grid, lapDate, 50), [
+    { date: lapDate, start: 360, end: 510, publicLanes: 10, activities: ["Motionssim"] },
+  ]);
+  const date = items.find(item => item.text === "03-dec");
+  date.y += 4;
+  assert.equal(parseLapDay(items, grid, lapDate, 50), null);
+  date.y -= 4;
+  items.find(item => item.text === "9").y += 4;
+  assert.equal(parseLapDay(items, grid, lapDate, 50), null);
+});
+
 test("Eriksdalsbadet takes indoor physical lane counts from the city's inventory independently of schedules", () => {
   const pools = [{ name: "Tävlingsbassängen 25 meter", kind: "lap", length: 25, lanes: 10 },
     { name: "Simbassängen 50 meter", kind: "lap", length: 50 }];

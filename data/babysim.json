@@ -639,13 +639,11 @@
   },
   "medley-nackenbadet": {
     "url": "https://www.medley.se/nackenbadet/babysimskola/",
-    "evidence": "Simskola för baby Näckenbadet",
-    "validTo": "2027-03-11"
+    "medleyBusinessUnitId": 11109
   },
   "medley-solna-simhall": {
     "url": "https://www.medley.se/solna-simhall/babysimskola/",
-    "evidence": "Simskola för baby Solna Simhall",
-    "validTo": "2027-03-13"
+    "medleyBusinessUnitId": 1
   },
   "medley-taby-simhall": {
     "url": "https://www.medley.se/taby-simhall/babysimskola/",

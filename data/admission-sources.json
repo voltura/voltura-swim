@@ -2684,6 +2684,19 @@
       "title": "Priser och badentré"
     }
   ],
+  "kustparksbadet": [
+    {
+      "url": "https://www.gotlandsidrottscenter.se/tr%C3%A4na/simhallen-21361321",
+      "title": "Priser och badentré",
+      "selector": "#block_container_84075934:has(strong:contains(\"Priser\"))",
+      "match": "Välkommen till Kustparksbadet.",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^Entré (?:vuxna|övriga): \\d+ kr(?: \\*)?$",
+      "terms": "^\\*Gäller barn, ungdom under 18 år, studerande samt pensionärer\\.$"
+    }
+  ],
   "lagedammsbadet": [
     {
       "url": "https://www.horby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/horby-sportcenter/lagedammsbadet/biljetterochpriser/",
@@ -5106,7 +5119,7 @@
   ],
   "tranas-simhall": [
     {
-      "url": "https://tranas.se/uppleva-och-gora/simhallen/oppettider-i-simhallen/",
+      "url": "https://tranas.se/uppleva-och-gora/idrott-och-anlaggningar/simhallen/oppettider-i-simhallen/",
       "title": "Priser och badentré",
       "heading": "Engångsentré",
       "prices": true

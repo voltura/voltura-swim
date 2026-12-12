@@ -209,6 +209,12 @@ const poolAccessibility = {
     heading: "Plan 2 - Bassäng",
     pattern: /Multibassäng 1 och 2 samt stora bassäng är tillgänglighetsanpassade med trappa och hiss ner i bassäng\./iu,
     summary: "50-metersbassängen och multibassäng 1 och 2 har trappor och hiss ner i vattnet. Se bassängernas egna öppettider inför besöket.",
+    visitorDetails: [
+      { heading: "Hitta till Täby Simhall", pattern: /^Det finns 4 st hk-platser i direkt anslutning till entrén[.]$/u,
+        summary: "Det finns fyra tillgängliga parkeringsplatser precis vid entrén." },
+      { heading: "Plan 2 - Bassäng", pattern: /^Från bassängplan kan du handla från caféet[.]$/u,
+        summary: "Du kan handla från caféet på bassängplanet." },
+    ],
     changingRoom: {
       heading: "Plan 2 - Korridor & omklädningsrum",
       pattern: /FLEX-omklädningsrummen utrustade med hytter där en har lyftanordning\. Duschbrits finns i FLEX\./u,
@@ -371,6 +377,12 @@ export function medleyHours($, venue, today, checkedAt) {
   const source = { url: venue.url + "oppettider/", checkedAt };
   const currentMonday = addDays(today, -weekday(today));
   const amenityHours = new Set();
+  const fjarasEarlyCardholders = venue.id === "fjaras-simhall" &&
+    normal($("main h1").text()) === "Öppettider på Fjärås Simhall" &&
+    $("main p").toArray().some(node =>
+      !$(node).closest("[hidden],[aria-hidden='true'],[inert]").length &&
+      /På tisdagar och torsdagar kl[.]? 07[.:]00[-–]08[.:]00 har vi enbart öppet för kortinnehavare, kassan är då stängd[.]/iu
+        .test(normal($(node).text())));
   const info = new Map($("main h4").toArray().flatMap(header => {
     const nodes = $(header).nextUntil("h4,h3", "p,ul");
     const lines = [...nodes.filter("p").toArray(), ...nodes.find("li").toArray()].map(node => normal($(node).text()));
@@ -386,13 +398,16 @@ export function medleyHours($, venue, today, checkedAt) {
       : /^hopptorn$/iu.test(label) ? "divingTower" : undefined;
     if ((!kind && !amenity) || cells.length !== 8) return [];
     const restricted = /kvinnosim|bokad aktivitet|endast motionssim från/iu.test(label) || bookedActivityHours.test(label);
-    const week = cells.slice(1).map(cell => {
+    const week = cells.slice(1).map((cell, dayIndex) => {
       const el = $(cell);
       const clocks = el.find("time[datetime]").toArray();
       if (!clocks.length) return el.find(".closed").length || /stängt/iu.test(el.text()) ? [] : null;
       return timePairs(clocks.map(node => $(node).attr("datetime")))?.map((interval, index) => {
         const note = kind === "swim" && (venue.id === "lidingo-simhall" || venue.id === "taby-simhall")
-          ? normal($(clocks[index * 2 + 1]).next("small.oh-info").text()) : "";
+          ? normal($(clocks[index * 2 + 1]).next("small.oh-info").text())
+          : fjarasEarlyCardholders && kind === "swim" && restricted && /^Endast motionssim från 12 år$/iu.test(label) &&
+            (dayIndex === 1 || dayIndex === 3) && interval.start === 420 && interval.end === 480
+            ? "Endast kortinnehavare, kassan är stängd." : "";
         return { ...interval, ...(restricted && { restricted: true }), ...(note && { note }) };
       }) ?? null;
     });
@@ -1092,18 +1107,26 @@ async function collectNackenbadetSauna(section, prior, fetchOfficial, trySource,
   }
 }
 
-async function collectNackenbadetDivingTower(section, prior, fetchOfficial, trySource, checkedAt) {
-  if (section.amenities.divingTower?.available) return;
+async function collectNackenbadetProjectAmenities(section, prior, fetchOfficial, trySource, checkedAt) {
   const url = nackenbadetProjectFaq;
-  const absent = await trySource(url, async () => {
+  const verdicts = await trySource(url, async () => {
     const page = load(await fetchOfficial(url));
     if (page("link[rel=canonical]").attr("href") !== url) throw new Error("Unrecognized Näckenbadet project FAQ");
-    const question = page("main h2").filter((_, node) => /^Kommer det finnas ett hopptorn\?$/iu.test(normal(page(node).text())));
-    return question.length === 1 && /^Nej\.$/iu.test(normal(question.next("p").text()));
+    const answer = pattern => {
+      const question = page("main h2").filter((_, node) => pattern.test(normal(page(node).text())));
+      return question.length === 1 ? normal(question.next("p").text()) : "";
+    };
+    return {
+      divingTower: /^Nej\.$/iu.test(answer(/^Kommer det finnas ett hopptorn\?$/iu)) ? false : undefined,
+      relaxArea: /^Nej\.$/iu.test(answer(/^Kommer det finnas relax\?$/iu)) ? false : undefined,
+    };
   });
-  if (absent) section.amenities.divingTower = { available: false, source: { url, checkedAt } };
-  else if (absent === undefined && prior?.amenities.divingTower?.source?.url === url) {
-    section.amenities.divingTower = prior.amenities.divingTower;
+  for (const key of ["divingTower", "relaxArea"]) {
+    if (section.amenities[key]?.available != null) continue;
+    if (verdicts?.[key] === false) section.amenities[key] = { available: false, source: { url, checkedAt } };
+    else if ((key === "relaxArea" || verdicts === undefined) && prior?.amenities[key]?.source?.url === url) {
+      section.amenities[key] = prior.amenities[key];
+    }
   }
 }
 
@@ -1167,7 +1190,7 @@ async function collectMyrsjoOpening(section, today, fetchOfficial, trySource) {
   });
 }
 
-function readMedleyAccessibilityGuide(url, { title, heading, pattern, checks = [{ heading, pattern }], summary, changingRoom, outdoorSummary }, fetchOfficial, trySource) {
+function readMedleyAccessibilityGuide(url, { title, heading, pattern, checks = [{ heading, pattern }], summary, changingRoom, visitorDetails = [], outdoorSummary }, fetchOfficial, trySource) {
   return trySource(url, async () => {
     const page = load(await fetchOfficial(url));
     if (page("link[rel=canonical]").attr("href") !== url || normal(page("main h1").text()).toLocaleLowerCase("sv") !== title.toLocaleLowerCase("sv")) {
@@ -1179,8 +1202,10 @@ function readMedleyAccessibilityGuide(url, { title, heading, pattern, checks = [
     });
     const changingLines = changingRoom?.heading ? facilityPageText(page, changingRoom.heading) : visitorInfoLines(page);
     const changing = changingRoom?.pattern.test(changingLines.join(" ")) ? changingRoom.summary : "";
+    const details = confirmed || changing ? visitorDetails.flatMap(({ heading, pattern, summary }) =>
+      facilityPageText(page, heading).some(line => pattern.test(line)) ? [summary] : []) : [];
     return {
-      description: [confirmed && summary, changing].filter(Boolean).join(" "),
+      description: [confirmed && summary, changing, ...details].filter(Boolean).join(" "),
       outdoor: outdoorSummary && { description: confirmed ? outdoorSummary : "" },
     };
   });
@@ -1239,7 +1264,7 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
         if (!facts) retainStockholmMedleyPoolNotes(venue, updated.sections[0].visit, prior?.sections[0].visit);
         if (venue.id === "nackenbadet") await Promise.all([
           collectNackenbadetSauna(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp),
-          collectNackenbadetDivingTower(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp),
+          collectNackenbadetProjectAmenities(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp),
         ]);
         if (venue.id === "myrsjo-badhus" && updated.upcoming) {
           await collectMyrsjoOpening(updated.sections[0], today, fetchOfficial, trySource);

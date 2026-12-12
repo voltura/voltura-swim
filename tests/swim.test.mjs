@@ -6169,18 +6169,21 @@ test("Scandic Karlskrona publishes only its verified winter wellness hours", asy
 test("public water park hours apply only within the operator's dated edition", async () => {
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const venue = venues.find(item => item.id === "barnens-gard-vattenland");
-  const page = year => `<main><h1>Poolfloden</h1><h2>Öppettider - 2025</h2><p>1 Maj till 6 Maj 08:00 - 09:00</p></main><footer><div class="text">
+  const page = year => `<main><h1>Poolfloden</h1><h2>Öppettider - 2025</h2><p>1 Maj till 6 Maj 08:00 - 09:00</p>
+    <p>Vattenlandets attraktioner stänger kl. 17.45.</p>
+    <p>Samtliga attraktioner i vattenlandet stänger 15 minuter innan parken stänger.</p>
+    </main><footer><div class="text">
     <h1>Öppettider - ${year}</h1><p>13 Juni till 16 Augusti 10:00 - 18:00</p>
     <p>Midsommarafton har vi stängt!</p></div></footer>`;
   const parse = (today, year) => parseRegistered(venue, page(year), undefined, today, today + "T12:00:00Z").sections[0];
   const section = parse("2026-06-15", 2026);
-  assert.deepEqual(hoursFor(section, section.hours[0], "2026-06-18"), [{ start: 600, end: 1080 }]);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-06-18"), [{ start: 600, end: 1065 }]);
   assert.deepEqual(hoursFor(section, section.hours[0], "2026-06-19"), []);
   assert.equal(hoursFor(section, section.hours[0], "2027-06-18"), null);
   assert.deepEqual(parse("2027-01-01", 2026).hours, []);
   assert.equal(parse("2027-01-01", 2026).closure, undefined);
   const next = parse("2027-06-15", 2027);
-  assert.deepEqual(hoursFor(next, next.hours[0], "2027-06-24"), [{ start: 600, end: 1080 }]);
+  assert.deepEqual(hoursFor(next, next.hours[0], "2027-06-24"), [{ start: 600, end: 1065 }]);
   assert.deepEqual(hoursFor(next, next.hours[0], "2027-06-25"), []);
 });
 

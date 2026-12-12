@@ -1953,8 +1953,10 @@ function showSettings(showInstall = false) {
     </div>${installation}
     ${catalogue?.facilities.length ? `<button class="button" data-action="replay-tour">${icon("route")}${e(replayTourLabel[locale])}</button>` : ""}
     ${appUpdates ? `<button class="button" data-action="check-update">${icon("refresh")}${tHtml("checkUpdates")}</button>` : ""}
-    ${privacyLink(true)}
-    <button type="button" class="text-button info-link" data-action="arms-credits" aria-haspopup="dialog">${icon("photo", 18)}${e(imageCredits(locale))}</button>
+    <div class="settings-links">
+      ${privacyLink(true)}
+      <button type="button" class="text-button info-link" data-action="arms-credits" aria-haspopup="dialog">${icon("photo", 18)}${e(imageCredits(locale))}</button>
+    </div>
     </div>`);
 }
 

@@ -44,8 +44,8 @@
   },
   "barnens-gard-vattenland": {
     "url": "https://barnensgard.se/vi-tipsar/planera-ditt-besok/",
-    "evidence": ["Handikapptoaletter finns både vid poolområdet och i huvudbyggnaden", "automatiska skjutdörrar som är 120 cm breda"],
-    "summary": "Tillgängliga toaletter finns vid poolområdet och i huvudbyggnaden. Parkentréns automatiska skjutdörrar är 120 cm breda."
+    "evidence": ["tillgänglighetsanpassade toaletter finns vid poolområdet och i huvudbyggnaden"],
+    "summary": "Tillgängliga toaletter finns vid poolområdet och i huvudbyggnaden."
   },
   "billingebadet": {
     "url": "https://www.t-d.se/sv/TD3/Avtal/Skovde-kommun/Billingens-fritidsomrade-Billingebadet/",
@@ -64,6 +64,18 @@
     "heading": "Aurora Spa",
     "evidence": ["rullstol kommer in i vår entré och in i våra omklädningsrum", "handikappanpassad toalett och dusch", "komma in via en dörr i entrén", "flera trappor med ledstång", "kant som är 73 cm hög"],
     "summary": "Spaentrén och omklädningsrummen kan nås med rullstol. Anpassad toalett och dusch finns. En dörr vid entrén ger en annan väg in till spaet. Utomhuspoolen nås via trappor med ledstång. Inomhuspoolens kant är 60 respektive 73 cm hög."
+  },
+  "farsta-simhall": {
+    "url": "https://motionera.stockholm/trana-gymma-simma/farsta-simhall/",
+    "selector": "main h1, main .accordion-item__body h3:contains(\"Mer om tillgängligheten\") ~ ul > li",
+    "evidence": [
+      "^Farsta simhall$",
+      "^Flexomklädningsrum$",
+      "^Duschstol på hjul$",
+      "^Lyft till bassängerna$",
+      "^Duschstol utan hjul$"
+    ],
+    "summary": "Lyft till bassängerna och ett flexomklädningsrum finns. Duschstolar finns med och utan hjul."
   },
   "karra-simhall": {
     "url": "https://goteborg.se/wps/portal/enheter/karra-simhall/infor-ditt-besok/sa-funkar-det-hos-oss",
@@ -355,10 +367,36 @@
     "evidence": ["Rehabbassängen bokas via lokalbokningen","I rehabbassängen är det 34 grader & vi har olika alternativ för människor med funktionshinder att ta sig ner & upp ur bassängen."],
     "summary": "Den bokningsbara rehabbassängen har anpassade sätt att ta sig i och ur vattnet. Kontakta lokalbokningen för uppgifter om hjälpmedlen."
   },
+  "hogdalens-simhall": {
+    "url": "https://motionera.stockholm/trana-gymma-simma/hogdalens-simhall/",
+    "selector": "main h1, main .accordion-item__body h3:contains(\"Mer om tillgängligheten\") ~ ul > li",
+    "evidence": [
+      "^Högdalens simhall$",
+      "^Flexomklädningsrum$",
+      "^Duschstol på hjul$",
+      "^Lyft till bassängerna$",
+      "^Duschstol utan hjul$"
+    ],
+    "summary": "Lyft till bassängerna och ett flexomklädningsrum finns. Duschstolar finns med och utan hjul."
+  },
   "hooks-herrgard-spa": {
     "url": "https://www.hooksherrgard.se/hotellet/faq/",
     "evidence": ["lift finns för att underlätta bad i våra pooler\\.","Informera oss vid bokning om du kommer behöva liften vid ankomst"],
     "summary": "Spaet har en bassänglift. Meddela vid bokningen om du behöver liften."
+  },
+  "husbybadet": {
+    "url": "https://motionera.stockholm/trana-gymma-simma/husbybadet/",
+    "selector": "main h1, main .accordion-item__body h3:contains(\"Mer om tillgängligheten\") ~ ul > li",
+    "evidence": [
+      "^Husbybadet$",
+      "^Flexomklädningsrum$",
+      "^Duschstol på hjul$",
+      "^Lyft till stora bassängen$",
+      "^Mobil lyft$",
+      "^Duschstol/pall utan hjul$",
+      "^Tillgängligt gym$"
+    ],
+    "summary": "Det finns lyft till stora bassängen och en mobil lyft, samt flexomklädningsrum. Duschstol med hjul och duschstol eller pall utan hjul finns. Gymmet är tillgängligt."
   },
   "jacyz-pachanga-pool-club": {
     "url": "https://jacyzhotel.com/pachanga/",
