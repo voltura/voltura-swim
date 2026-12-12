@@ -1,6 +1,6 @@
-import { withStrandparkFallback } from "./danish-strandpark.mjs";
 import { poolStatistics } from "../src/model.ts";
 import { monitorCandidate } from "./collection-history.mjs";
+import { withStrandparkFallback } from "./danish-strandpark.mjs";
 import { collectLillestrom, lillestromInEdition, lillestromVenue } from "./norwegian-lillestrom-folkebad.mjs";
 import { applySelPools, selPoolsThrough, selPoolsUrl, selPoolsVenue } from "./norwegian-sel-pool-hours.mjs";
 import { applyHammerfest, fetchHammerfestPage, hammerfestInEdition, hammerfestVenue } from "./norwegian-hammerfest-pair.mjs";
