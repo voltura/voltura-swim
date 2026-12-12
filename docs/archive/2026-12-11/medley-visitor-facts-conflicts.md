@@ -1,6 +1,8 @@
 # Sweden visitor-facts audit — conflict resolution round (2026-12-11)
 
-Companion to `docs/medley-visitor-facts-audit.md` (round 1: 47 facilities, 498 new verified
+> Archived research from 11 December 2026. Recheck the operator page before using any finding in the catalogue. Counts and open questions reflect the original review.
+
+Companion to `medley-visitor-facts-audit.md` (round 1: 47 facilities, 498 new verified
 facts, 274 unresolved gaps, 47 conflicts). Evidence-only. No changes to scripts, catalogue
 data, hours, or PR #46. Branch: `medley-visitor-facts-audit`. Every finding traces to an
 official URL checked 2026-12-11 (Europe/Stockholm); no aggregator-sourced facts.
