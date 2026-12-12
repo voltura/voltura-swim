@@ -1,0 +1,134 @@
+import { load } from "cheerio";
+import { isDeepStrictEqual } from "node:util";
+
+const id = "dk-strandpark-wellness";
+const previous = "https://www.scandichotels.com/da/hoteller/danmark/kobenhavn/scandic-cph-strandpark/wellness";
+const url = "https://www.scandichotels.com/da/hoteller/scandic-cph-strandpark/wellness";
+const photo = "https://imagevault.scandichotels.com/publishedmedia/daicwg27azk2bkra53to/Scandic_CPH_Strandpark_wellness_walking-_wide.jpg";
+const matches = (facility, section) => facility?.id === id && facility.name === "Strandpark Wellness" &&
+  facility.operator === "Scandic Hotels" && facility.municipalityCode === "185" &&
+  facility.hotel === "Scandic CPH Strandpark" && facility.sections.length === 1 &&
+  section.id === id && section.name === facility.name && section.environment === "indoor" &&
+  section.address === "Amager Strandvej 401, 2770 Kastrup" && section.reservationOnly === true;
+
+// The operator retired its Copenhagen path. Retain the original verification
+// dates and leave independent photos, measurements and other sources alone.
+export function migrateStrandpark(candidate, facility, section, entry) {
+  const review = entry?.section;
+  if (!matches(facility, section) || !matches(entry?.facility, review) ||
+      section.website !== previous || review.website !== url) return false;
+  section.website = url;
+  if (facility.directory === previous && entry.facility.directory === url) facility.directory = url;
+  if (section.spaSource === previous && review.spaSource === url) section.spaSource = url;
+  for (const group of ["booking", "visit"]) {
+    const links = s => (group === "booking" ? s.booking : s.visit?.links) ?? [];
+    for (const link of links(section)) {
+      if (link.url === previous && links(review).some(v => v.url === url && v.title === link.title)) link.url = url;
+    }
+  }
+  for (const item of section.photos ?? []) {
+    if (item.url === photo && item.source === previous && review.photos?.some(p => p.url === photo && p.source === url)) item.source = url;
+  }
+  const rebase = (old, current) => {
+    if (old?.url === previous && current?.url === url && old.checkedAt === current.checkedAt) old.url = url;
+  };
+  rebase(section.sources.facts, review.sources.facts);
+  for (const key of ["sauna", "relaxArea"]) {
+    if (section.amenities[key]?.available === true && review.amenities[key]?.available === true)
+      rebase(section.amenities[key].source, review.amenities[key].source);
+  }
+  if (section.hours.length === 1 && review.hours.length === 1 &&
+      isDeepStrictEqual({ ...section.hours[0], source: review.hours[0].source }, review.hours[0]) &&
+      isDeepStrictEqual(section.exceptions, review.exceptions)) {
+    rebase(section.hours[0].source, review.hours[0].source);
+    rebase(section.sources.hours, review.sources.hours);
+  }
+  const coverage = candidate.coverage?.find(row => row.municipalityCode === facility.municipalityCode);
+  if (coverage?.sources?.includes(previous)) {
+    coverage.sources = [...new Set(coverage.sources.map(link => link === previous ? url : link))];
+  }
+  return true;
+}
+
+const text = element => element.text().replace(/\s+/gu, " ").trim();
+function strandparkPage($) {
+  $("script,style,noscript,template,nav,footer,[hidden],[inert],[aria-hidden=true i]").remove();
+  if ($('link[rel="canonical"]').length !== 1 || $('link[rel="canonical"]').attr("href") !== url ||
+      $("meta[http-equiv=refresh i]").length || !$("main").length ||
+      !text($("main")).includes("besøg i Strandpark Wellness")) throw Error("Strandpark identity changed");
+}
+
+export const strandparkFilters = {
+  id, url, matches,
+  read($) {
+    strandparkPage($);
+    const heading = $("main h5").filter((_, node) => text($(node)) === "Faciliteter");
+    const list = heading.next("ul").find("li").toArray().map(node => text($(node)));
+    if (heading.length !== 1 || !list.includes("Pool- og loungeområde")) throw Error("Strandpark amenities changed");
+    return { amenities: { gym: list.includes("Fitnesslokale"), sauna: list.includes("Finsk sauna"), relaxArea: true } };
+  },
+};
+
+function interval(value) {
+  const m = /^([01]\d|2[0-3])\.([0-5]\d)\s*-\s*([01]\d|2[0-3])\.([0-5]\d)$/u.exec(value);
+  if (!m) throw Error("Strandpark time changed");
+  const start = Number(m[1]) * 60 + Number(m[2]), end = Number(m[3]) * 60 + Number(m[4]);
+  if (start >= end) throw Error("Strandpark interval reversed");
+  return [{ start, end }];
+}
+
+function parse(html, source, venueId) {
+  if (venueId !== id || source.url !== url) throw Error("Wrong Strandpark source");
+  const $ = load(html);
+  strandparkPage($);
+  $("br").replaceWith(" ");
+  const heading = $("main h5").filter((_, node) => text($(node)) === "Praktiske oplysninger og priser");
+  const rows = heading.nextUntil("h2");
+  const parts = rows.map((_, el) => text($(el))).get();
+  if (heading.length !== 1 || rows.toArray().map(n => n.tagName).join() !== "p,p,p,ul" ||
+      !parts[0].startsWith("Åbningstider: Mandag kl. ") || !parts[1].startsWith("Tirsdag - søndag kl. ") ||
+      !parts[3].includes("adgang til pool og termisk område") ||
+      !parts[3].includes("Alle fra 16 år er velkomne i wellnessområdet") ||
+      !parts[3].includes("Børn fra 5 år er velkomne i særlige familie-wellness-tidsrum")) throw Error("Strandpark access changed");
+  const week = [interval(parts[0].slice("Åbningstider: Mandag kl. ".length)),
+    ...Array.from({ length: 6 }, () => interval(parts[1].slice("Tirsdag - søndag kl. ".length)))];
+  // The wellness block omits the year. On 12 Dec the hotel page one level
+  // up explicitly confirmed the 24–25 Dec and 1 Jan 2027 closures.
+  const outside = $("main").clone();
+  outside.find("h5").filter((_, node) => text($(node)) === "Praktiske oplysninger og priser").nextUntil("h2").remove();
+  if (/lukket|lukning|lukkedage|åbningstider/iu.test(text(outside)))
+    throw Error("Additional Strandpark opening notice needs review");
+  const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen" }).format(new Date(source.checkedAt));
+  const holiday = /^Særlige åbningstider i julen 26\. december: (\d\d\.\d\d-\d\d\.\d\d) 31\. december: (\d\d\.\d\d-\d\d\.\d\d) Wellnessområdet holder lukket den 24\.-25\. december samt den 1\. januar\. /u.exec(parts[2]);
+  if (holiday ? day < "2026-12-01" || day > "2027-01-01" : day <= "2027-01-01")
+    throw Error("Strandpark holiday edition needs review");
+  const rates = /^For hotelgæster Fra \d+ kr\. for 2 timers adgang For eksterne gæster Fra ([1-9]\d{1,3}) kr\. for 2 timers adgang$/u.exec(parts[2].slice(holiday?.[0].length ?? 0));
+  if (!rates) throw Error("Strandpark external guest terms changed");
+  const exceptions = holiday ? [
+    { from: "2026-12-24", to: "2026-12-25", kind: "swim", intervals: [] },
+    { from: "2026-12-26", to: "2026-12-26", kind: "swim", intervals: interval(holiday[1]) },
+    { from: "2026-12-31", to: "2026-12-31", kind: "swim", intervals: interval(holiday[2]) },
+    { from: "2027-01-01", to: "2027-01-01", kind: "swim", intervals: [] },
+  ] : [];
+  const hours = [{ kind: "swim", label: "Wellness", week, notes: [], source }];
+  const admission = { ...source, title: "Strandpark Wellness", scope: "Eksterne gæster, 2 timers adgang",
+    prices: ["Fra " + rates[1] + " kr."], terms: ["Fra 16 år. Børn fra 5 år kun i særlige familie-wellness-tidsrum."] };
+  return { hours, exceptions, admission };
+}
+
+export const strandparkPool = {
+  id, url, parse,
+  extra({ facility, section, source }) {
+    if (!matches(facility, section) || section.website !== url || section.spaSource !== url ||
+        section.hours.length !== 1 || section.hours[0].kind !== "swim" || section.hours[0].label !== "Wellness" ||
+        section.hours[0].source?.url !== url || section.sources.hours?.url !== url ||
+        !(Date.parse(section.sources.hours.checkedAt) <= Date.parse(source.checkedAt)))
+      throw Error("Strandpark destination changed");
+  },
+  applyDetails(_facility, section, { admission }) {
+    const prior = section.admission?.[0];
+    if (!section.admission?.length || (section.admission.length === 1 && prior.url === url &&
+        prior.scope === admission.scope && Date.parse(prior.checkedAt) <= Date.parse(admission.checkedAt) &&
+        !isDeepStrictEqual(prior, { ...admission, checkedAt: prior.checkedAt }))) section.admission = [admission];
+  },
+};

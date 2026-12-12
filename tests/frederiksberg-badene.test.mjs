@@ -37,6 +37,8 @@ const seed = async () => {
   assert.equal(c.facilities.length, 2);
   return c;
 };
+const divingUrl = "https://frederiksbergbadene.frederiksberg.dk/frederiksberg-svoemmehal/faciliteter/vipper";
+const divingHtml = "<title>Vipper</title><h1>Vipper</h1><p>I 25 meter-hallen er der en 1 meter-vippe, en 3 meter-vippe og en 5 meter-platform.</p>";
 const cafeUrl = "https://frederiksbergbadene.frederiksberg.dk/flintholm-svoemmehal/cafeer";
 const cafeHtml = "<title>Caféer</title><h1>Caféer</h1><p>Flintholm Svømmehal har tre caféer med et bredt udvalg af sund mad</p>";
 const babyUrl = "https://frederiksbergbadene.frederiksberg.dk/baby-og-holdsvoemning";
@@ -47,17 +49,20 @@ const run = (snapshot, changes = {}) => refreshNordicCatalogue(snapshot, { now, 
   fetchImpl: async url => feed(url === frederiksbergHoursUrl ? normal : holiday), ...changes });
 const window = (s, i, day) => hoursFor(s, s.hours[i], day);
 
-test("Frederiksberg Badene update all four exact sections with two shared hours requests and separate baby-swim and café requests and preserve ticket scope", async () => {
+test("Frederiksberg Badene update all four exact sections with two shared hours requests and separate baby-swim, café and diving requests and preserve ticket scope", async () => {
   const fetched = [];
   const updated = await run(await seed(), { fetchImpl: async url => {
     fetched.push(url);
+    if (url === divingUrl) return feed(divingHtml);
     if (url === cafeUrl) return feed(cafeHtml);
     if (url === babyUrl) return feed(babyHtml);
     return feed(url === frederiksbergHoursUrl ? normal : holiday);
   } });
-  assert.deepEqual(fetched, [babyUrl, cafeUrl, frederiksbergHoursUrl, frederiksbergHolidayUrl]);
+  assert.deepEqual(fetched, [babyUrl, cafeUrl, frederiksbergHoursUrl, frederiksbergHolidayUrl, divingUrl]);
   const [pool, spa] = get(updated, "frederiksberg").sections;
   const [flin, flinSpa] = get(updated, "flintholm").sections;
+  assert.equal(pool.amenities.divingTower.source.url, divingUrl);
+  assert.equal(spa.amenities.divingTower?.available ?? null, null);
   for (const section of [pool, spa, flin, flinSpa]) {
     assert.equal(section.sources.hours.checkedAt, now.toISOString());
     assert.equal(section.sources.hoursSupplement.url, frederiksbergHolidayUrl);
@@ -107,5 +112,5 @@ test("Frederiksberg Badene keeps last-good data after required page failure and 
     fetches.push(url);
     return new Response("Not found", { status: 404 });
   } }), before);
-  assert.deepEqual(fetches, [babyUrl, cafeUrl]);
+  assert.deepEqual(fetches, [babyUrl, cafeUrl, divingUrl]);
 });
