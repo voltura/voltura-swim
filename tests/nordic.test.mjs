@@ -1133,6 +1133,8 @@ const danishFetch = pages => async url => {
   return { ok: true, status: 200, headers: { get: () => null }, text: async () => pages[url] };
 };
 const danishPages = {
+  "https://viborgsvoemmehal.viborg.dk/": '<title>Viborg Svømmehals forside - Viborg Svømmehal</title><h1>Viborg Svømmehal</h1><p>et dejligt spabassin under åben himmel.</p>',
+  "https://viborgsvoemmehal.viborg.dk/wellness-og-saunagus/": '<title>Wellness og saunagus - Viborg Svømmehal</title><h1>Wellness og saunagus</h1><p>Kom til saunagus hver dag ude i vores wellness område.</p>',
   "https://sonderborg.dk/kultur/svoemmehal/": danishSonderborgHtml,
   "https://durup-hallen.dk/svommehal": danishDurupHtml,
   "https://hjoerringhallerne.hjoerring.dk/vandhuset/aabningstider-and-priser": danishHjoerringHtml,
@@ -1268,6 +1270,8 @@ test("Danish refresh keeps last-good hours when one venue fails and others still
   assert.deepEqual(byId.get("dk-viborg-svoemmehal").hours[0].week[0], [{ start: 600, end: 1200 }]);
   assert.deepEqual(byId.get("dk-durup-svoemmehal"), prior.get("dk-durup-svoemmehal"));
   assert.equal(byId.get("dk-durup-svoemmehal").sources.hours.checkedAt, prior.get("dk-durup-svoemmehal").sources.hours.checkedAt);
+  assert.equal(byId.get("dk-viborg-svoemmehal").amenities.hotTub.available, true);
+  assert.equal(byId.get("dk-viborg-svoemmehal").amenities.sauna.available, true);
   assert.equal(messages.length, 1);
   assert.match(messages[0], /Durup Svømmehal.*fetch failed/u);
 });
