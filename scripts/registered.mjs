@@ -51,6 +51,8 @@ import { parseFalkenbergStrandbad } from "./falkenberg-strandbad.mjs";
 import { parseElleryBeachHouse } from "./ellery-beach-house.mjs";
 import { alvstrandenNewYearClosure, collectOstersundTickets } from "./swedish-spa-public-events.mjs";
 import { parseAquaFamily } from "./swedish-family-booking.mjs";
+import { senseSpaVisit } from "./swedish-sense-prices.mjs";
+import { parseMossbyPasses } from "./swedish-mossbylund-passes.mjs";
 import { parseTylosandSpa } from "./tylosand-spa.mjs";
 import { parseFrostSpa } from "./frost-spa.mjs";
 import { parseSkreaPool } from "./skrea-pool.mjs";
@@ -17681,6 +17683,7 @@ const parsers = {
   alvstrandenNewYear: alvstrandenNewYearClosure,
   clarionOstersundTickets: parseSeason,
   aquaBarnFamily: parseAquaFamily,
+  mossbyPasses: parseMossbyPasses,
   almungeEvents: parseSeason,
 };
 
@@ -17807,6 +17810,9 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   }
   if (venue.id === "uppsala-simarena") uppsalaPoloNotice(timetable, supportingPage, previousSection, today);
   if (venue.id === "rosenlundsbadet") rosenlundCompetition(published, source, timetable, today);
+  if (venue.id === "sense-spa-lulea" && venue.hoursCalendarUrl === "https://sensespa.se/") {
+    timetable.visit = senseSpaVisit(venue, previousSection, supportingPage);
+  }
   const { hours = [], exceptions = [], holidays = [], notices = [], visit = venue.visit } = timetable;
   const month = Number(today.slice(5, 7));
   const summerOutdoor = venue.environment === "outdoor" && venue.outdoorSummerOnly && (month >= 11 || month <= 3)

@@ -124,10 +124,9 @@ test("Färna keeps confirmed prebooked weekdays and withholds conflicting Sunday
   assert.equal(weekOf(section)[6], null);
 });
 
-test("Mossbylund publishes spa 07:00-24:00 every day", () => {
-  const section = read("mossbylund-spa", `<p>Öppettider: 7 – 24 varje dag.</p><p>Vårt spa är öppet från 07.00 varje dag</p>`);
-  assert.deepEqual(weekOf(section)[0], [{ start: 420, end: 1440 }]);
-  assert.deepEqual(weekOf(section)[6], [{ start: 420, end: 1440 }]);
+test("Mossbylund does not promote hotel spa hours to public day-pass hours", () => {
+  const hotel = "<p>Daily spa hours: 07:00-24:00</p>";
+  assert.throws(() => read("mossbylund-spa", hotel), /Unverified Mossbylund public spa windows/u);
 });
 
 test("Billingehus publishes Elevation Spa Mon 09-20, Tue-Fri 14-20, Sat-Sun 09-20", () => {

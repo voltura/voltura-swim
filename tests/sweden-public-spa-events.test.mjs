@@ -42,6 +42,13 @@ test("Östersund only assigns guarded pool time to exact ticket dates", async ()
   const later = "2026-12-12T18:01:49.582Z";
   assert.deepEqual(await collectOstersundTickets(blank, previous, today, later, gone, safe), previous);
   assert.deepEqual(await collectOstersundTickets(blank, previous, "2026-12-14", later, gone, safe), blank);
+  const cancelled = html.replace("Köp biljett", "Inställt") + '<link itemprop="eventStatus" href="https://schema.org/EventCancelled">';
+  assert.equal(parseOstersundTicket(cancelled, ticket, stamp), null);
+  assert.deepEqual(await collectOstersundTickets(previous, previous, today, later,
+    async url => url === ostersundTickets ? index : cancelled, safe), blank);
+  const damagedIndex = index + '<a href="/event/unknown">Breakfast &amp; Relax</a>';
+  assert.throws(() => ostersundTicketLinks(damagedIndex, today), /date link/u);
+  assert.deepEqual(await collectOstersundTickets(blank, previous, today, later, async () => damagedIndex, safe), previous);
 });
 
 const alv = { id: "hagabadet-alvstranden" };

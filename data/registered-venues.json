@@ -21355,20 +21355,31 @@
   },
   {
     "id": "enabadet-rattvik",
-    "amenitiesPages": [{
-      "url": "https://www.enabadet.se/om-badet/",
-      "keys": ["cafe"],
-      "evidence": { "cafe": "^Inne på badet finns en mysig servering med sittplatser intill barnpoolen\\." }
-    }, {
-      "url": "https://www.enabadet.se/om-badet/",
-      "selector": ".sectionheader p:contains('25-meters bassängen')",
-      "keys": ["relaxArea", "hotTub", "sauna"],
-      "evidence": {
-        "relaxArea": "även innehåller relaxavdelning,",
-        "hotTub": "barnpool, bubbelpool,",
-        "sauna": "bubbelpool, bastu,"
+    "amenitiesPages": [
+      {
+        "url": "https://www.enabadet.se/om-badet/",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Inne på badet finns en mysig servering med sittplatser intill barnpoolen\\."
+        }
+      },
+      {
+        "url": "https://www.enabadet.se/om-badet/",
+        "selector": ".sectionheader p:contains('25-meters bassängen')",
+        "keys": [
+          "relaxArea",
+          "hotTub",
+          "sauna"
+        ],
+        "evidence": {
+          "relaxArea": "även innehåller relaxavdelning,",
+          "hotTub": "barnpool, bubbelpool,",
+          "sauna": "bubbelpool, bastu,"
+        }
       }
-    }],
+    ],
     "name": "Enåbadet",
     "municipalityCode": "2031",
     "operator": "First Camp",
@@ -21410,6 +21421,21 @@
           }
         ],
         "publisher": "First Camp"
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.enabadet.se/oppettider/",
+        "title": "Extra varmt på torsdagar",
+        "selector": "p:contains(\"Mellan september\")",
+        "requiredText": "^Mellan september\\s*&\\s*april har vi extra varmt i poolen varje torsdag[.]",
+        "rules": [
+          {
+            "selector": "p:contains(\"Mellan september\")",
+            "pattern": "Vattentemperaturen i stora poolen\\s*&\\s*barnpoolen ligger då på 34\\+ grader[.]",
+            "text": "Torsdagar september–april: minst 34 °C i stora poolen och barnpoolen."
+          }
+        ]
       }
     ]
   },
@@ -21872,16 +21898,27 @@
   },
   {
     "id": "sunne-sommarland",
-    "amenitiesPages": [{
-      "url": "https://www.sunnesommarland.se/infor-besoket/",
-      "keys": ["cafe"],
-      "evidence": { "cafe": "^Kioskerna erbjuder hamburgare, korv med bröd\\b" }
-    }, {
-      "url": "https://www.sunnesommarland.se/attraktioner/",
-      "selector": ".pageinfo_bodytext p:contains('Sunne Sommarland')",
-      "keys": ["sauna"],
-      "evidence": { "sauna": "så finns bastu och varma källor att värma sig i\\." }
-    }],
+    "amenitiesPages": [
+      {
+        "url": "https://www.sunnesommarland.se/infor-besoket/",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Kioskerna erbjuder hamburgare, korv med bröd\\b"
+        }
+      },
+      {
+        "url": "https://www.sunnesommarland.se/attraktioner/",
+        "selector": ".pageinfo_bodytext p:contains('Sunne Sommarland')",
+        "keys": [
+          "sauna"
+        ],
+        "evidence": {
+          "sauna": "så finns bastu och varma källor att värma sig i\\."
+        }
+      }
+    ],
     "contactUrl": "https://www.sunnesommarland.se/",
     "contactSelector": ".footer__content__block:has(a[href^='mailto:'])",
     "name": "Sunne Sommarland",
@@ -21893,29 +21930,71 @@
     "factsUrl": "https://www.sunne.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus/",
     "environment": "outdoor",
     "address": "Kolsnäsvägen 4",
-    "location": [59.82626, 13.14374],
+    "location": [
+      59.82626,
+      13.14374
+    ],
     "groups": [
-      { "label": "Vattenlandet", "kind": "swim", "poolKind": "leisure" },
-      { "label": "Motionssim vid Kolsnäs", "kind": "swim", "poolKind": "lap" }
+      {
+        "label": "Vattenlandet",
+        "kind": "swim",
+        "poolKind": "leisure"
+      },
+      {
+        "label": "Motionssim vid Kolsnäs",
+        "kind": "swim",
+        "poolKind": "lap"
+      }
     ],
     "pools": [
-      { "name": "Utomhusbassänger", "kind": "leisure" },
-      { "name": "Barnpoolen", "kind": "leisure" }
+      {
+        "name": "Utomhusbassänger",
+        "kind": "leisure"
+      },
+      {
+        "name": "Barnpoolen",
+        "kind": "leisure"
+      }
     ],
     "visit": {
-      "notes": ["Kommunens motionssim vid Kolsnäs har separat entré bakom Sunne Krog & Bowling."],
-      "links": [{
-        "url": "https://www.sunne.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus/",
-        "title": "Motionssim vid Kolsnäs"
-      }]
-    },
-    "photoSources": [{
-      "url": "https://www.sunnesommarland.se/attraktioner/",
-      "images": [
-        { "url": "/wp-content/uploads/2024/09/pooler-600x375.jpg", "caption": "Poolerna på Sunne Sommarland" },
-        { "url": "/wp-content/uploads/2024/09/barnpool-600x375.jpg", "caption": "Barnpoolen på Sunne Sommarland" }
+      "notes": [
+        "Kommunens motionssim vid Kolsnäs har separat entré bakom Sunne Krog & Bowling."
+      ],
+      "links": [
+        {
+          "url": "https://www.sunne.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus/",
+          "title": "Motionssim vid Kolsnäs"
+        }
       ]
-    }]
+    },
+    "photoSources": [
+      {
+        "url": "https://www.sunnesommarland.se/attraktioner/",
+        "images": [
+          {
+            "url": "/wp-content/uploads/2024/09/pooler-600x375.jpg",
+            "caption": "Poolerna på Sunne Sommarland"
+          },
+          {
+            "url": "/wp-content/uploads/2024/09/barnpool-600x375.jpg",
+            "caption": "Barnpoolen på Sunne Sommarland"
+          }
+        ]
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.sunnesommarland.se/infor-besoket/",
+        "title": "Entré för rullstolsburna och ledsagare",
+        "rules": [
+          {
+            "selector": ".accordion-block__item__answer p:contains(\"Ledsagaren går in gratis\")",
+            "pattern": "undantaget rullstolsburna som betalar 80 kr[.] Ledsagaren går in gratis mot uppvisande av ett ledsagarintyg[.] Ledsagaren ska ha fyllt 18 år[.]",
+            "text": "Rullstolsburna som behöver ledsagare betalar 80 kr. Ledsagare från 18 år går in gratis med ledsagarintyg."
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "fredriksbergsbadet",
@@ -26554,26 +26633,67 @@
     "directory": "https://www.svalov.se/uppleva--gora/idrott--motion",
     "address": "Blinkarpsvägen 5",
     "district": "Röstånga",
-    "location": [55.9961263, 13.2807862],
-    "contact": { "phone": "0435-910 64", "email": "rostanga@firstcamp.se" },
+    "location": [
+      55.9961263,
+      13.2807862
+    ],
+    "contact": {
+      "phone": "0435-910 64",
+      "email": "rostanga@firstcamp.se"
+    },
     "pools": [
-      { "name": "50-metersbassängen", "kind": "lap", "length": 50 },
-      { "name": "Tre mindre bassänger", "kind": "leisure" }
+      {
+        "name": "50-metersbassängen",
+        "kind": "lap",
+        "length": 50
+      },
+      {
+        "name": "Tre mindre bassänger",
+        "kind": "leisure"
+      }
     ],
     "visit": {
-      "notes": ["Dagbesökare köper badentré. Badband hämtas hos badkassan eller receptionen."],
-      "links": [{ "title": "Badentré och öppettider", "url": "https://firstcamp.se/destinationer/rostanga-soderasen/aktiviteter" }]
+      "notes": [
+        "Dagbesökare köper badentré. Badband hämtas hos badkassan eller receptionen."
+      ],
+      "links": [
+        {
+          "title": "Badentré och öppettider",
+          "url": "https://firstcamp.se/destinationer/rostanga-soderasen/aktiviteter"
+        },
+        {
+          "title": "First Camp Bistro (sommaröppet)",
+          "url": "https://firstcamp.se/destinationer/rostanga-soderasen/restaurang"
+        }
+      ]
     },
-    "photoSources": [{
-      "url": "https://firstcamp.se/destinationer/rostanga-soderasen/aktiviteter",
-      "images": [{
-        "url": "https://firstcamp.fra1.digitaloceanspaces.com/cms-public/2022/05/Soderasen-Rostanga-02-1024x683.jpg",
-        "caption": "50-metersbassängen på Röstånga friluftsbad"
-      }, {
-        "url": "https://firstcamp.fra1.digitaloceanspaces.com/cms-public/2022/05/Soderasen-Rostanga-37-1024x683.jpg",
-        "caption": "Besökare badar på Röstånga friluftsbad"
-      }]
-    }]
+    "photoSources": [
+      {
+        "url": "https://firstcamp.se/destinationer/rostanga-soderasen/aktiviteter",
+        "images": [
+          {
+            "url": "https://firstcamp.fra1.digitaloceanspaces.com/cms-public/2022/05/Soderasen-Rostanga-02-1024x683.jpg",
+            "caption": "50-metersbassängen på Röstånga friluftsbad"
+          },
+          {
+            "url": "https://firstcamp.fra1.digitaloceanspaces.com/cms-public/2022/05/Soderasen-Rostanga-37-1024x683.jpg",
+            "caption": "Besökare badar på Röstånga friluftsbad"
+          }
+        ]
+      }
+    ],
+    "spaAmenityPages": [
+      {
+        "url": "https://firstcamp.se/destinationer/rostanga-soderasen/restaurang",
+        "selector": "p:contains(\"Vi serverar mat i klassisk First Camp Bistro-stil\")",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Vi serverar mat i klassisk First Camp Bistro-stil"
+        }
+      }
+    ]
   },
   {
     "id": "orkelljunga-simhall",
@@ -46427,6 +46547,22 @@
           }
         ]
       }
+    ],
+    "visitPages": [
+      {
+        "url": "https://varbergskusthotell.se/spa-varberg/",
+        "title": "Inomhuspool och ombyggnad",
+        "validTo": "2026-12-31",
+        "selector": "main .textandimage :is(h1,h2,h3)",
+        "requiredText": "^TVÅ NYA SPAVÅNINGAR$",
+        "rules": [
+          {
+            "selector": "main .textandimage:has(:is(h1,h2,h3):contains(\"TVÅ NYA SPAVÅNINGAR\")) p",
+            "pattern": "Inomhuspoolen håller öppet som vanligt under hela 2026[.]",
+            "text": "Inomhuspoolen är öppen under 2026. Kontrollera tillgången efter årsskiftet."
+          }
+        ]
+      }
     ]
   },
   {
@@ -48295,8 +48431,8 @@
     ],
     "visit": {
       "notes": [
-        "Dagspa för externa gäster förbokas per telefon. Entrén gäller två timmar.",
-        "Åldersgräns 12 år. Under vissa lov finns särskilda tider från 6 år."
+        "Dagspa för externa gäster förbokas per telefon. Tvåtimmarspass startar på hel och halv timme.",
+        "Ordinarie åldersgräns är 12 år. Kontrollera tider och åldersgräns för lovpass med spareceptionen."
       ],
       "links": [
         {
@@ -48327,7 +48463,8 @@
         "kind": "swim",
         "label": "Spa"
       }
-    ]
+    ],
+    "hoursCalendarUrl": "https://sensespa.se/"
   },
   {
     "id": "froso-park-spa",
@@ -51887,7 +52024,8 @@
         ],
         "evidence": {
           "hotTub": "I diamantpoolen kopplar du av i en av de 6 relaxstolarna som bjuder på en kittlande kombination av vattenstrålar och champagnebubblor"
-        }
+        },
+        "selector": "#main-content p:contains(\"I diamantpoolen kopplar du av i en av de 6 relaxstolarna\")"
       },
       {
         "url": "https://sarohus.se/egenbehandling/",
@@ -51895,6 +52033,26 @@
           "sauna",
           "relaxArea"
         ]
+      },
+      {
+        "url": "https://sarohus.se/egenbehandling/",
+        "selector": "#main-content p:contains(\"I spabaren kan du beställa något att äta eller dricka\")",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "I spabaren kan du beställa något att äta eller dricka"
+        }
+      },
+      {
+        "url": "https://sarohus.se/utegym/",
+        "selector": "#main-content:has(h1:contains(\"Utegym\")) p:contains(\"När gymmet inte är bokat av någon grupp så är det fritt fram för alla att träna där\")",
+        "keys": [
+          "gym"
+        ],
+        "evidence": {
+          "gym": "När gymmet inte är bokat av någon grupp så är det fritt fram för alla att träna där"
+        }
       }
     ],
     "name": "Särö Källa Spa – Säröhus",
@@ -51940,6 +52098,10 @@
         {
           "title": "Pooler och besöksinformation",
           "url": "https://sarohus.se/egenbehandling/"
+        },
+        {
+          "title": "Utegym, när det inte är gruppbokat",
+          "url": "https://sarohus.se/utegym/"
         }
       ]
     },
@@ -51950,6 +52112,31 @@
           {
             "url": "https://sarohus.se/wp-content/uploads/20221024_100221336_iOS-scaled.jpg",
             "caption": "Poolområdet på Särö Källa Spa"
+          }
+        ]
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://sarohus.se/dagspa/",
+        "title": "Förbokade spapass",
+        "selector": ".et_pb_text_inner h2",
+        "requiredText": "^Morgondoppet$",
+        "rules": [
+          {
+            "selector": ".et_pb_column:has(.et_pb_text_inner h2:contains(\"Morgondoppet\")) p:contains(\"Spaentré:\")",
+            "pattern": "Spaentré:\\s*07[.]30\\s*[-–]\\s*9[.]30",
+            "text": "Morgondoppet 07.30–09.30."
+          },
+          {
+            "selector": ".et_pb_column:has(.et_pb_text_inner h2:contains(\"Relax Dag\")) p:contains(\"Spaentré:\")",
+            "pattern": "Spaentré:\\s*10[.]30\\s*[-–]\\s*13[.]30",
+            "text": "Relax Dag 10.30–13.30."
+          },
+          {
+            "selector": ".et_pb_column:has(.et_pb_text_inner h2:contains(\"Kvällsro\")) p:contains(\"Spaentré:\")",
+            "pattern": "Spaentré:\\s*18[.]30\\s*[-–]\\s*21[.]30",
+            "text": "Kvällsro 18.30–21.30."
           }
         ]
       }
@@ -53102,9 +53289,8 @@
     "name": "Hotell Mossbylund Spa",
     "operator": "Hotell Mossbylund",
     "municipalityCode": "1264",
-    "format": "spaDayHours",
+    "format": "mossbyPasses",
     "url": "https://mossbylund.se/spa/",
-    "requiredText": "Dagspa",
     "environment": "mixed",
     "district": "Skivarp",
     "address": "Mossbystrand",
@@ -53137,7 +53323,16 @@
       "notes": [
         "Dag- och kvällsspa bokas online. Kontrollera operatörens åldersgränser för det valda passet."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "Boka Vardagsspa",
+          "url": "https://boka.mossbylund.se/sv/extras/d77d09da-c9f1-4d7c-90aa-369401fa4f3c"
+        },
+        {
+          "title": "Boka Helgspa",
+          "url": "https://boka.mossbylund.se/sv/extras/262cb68e-8213-4cac-9713-df27b5dafd06"
+        }
+      ]
     },
     "photoSources": [
       {
@@ -53160,23 +53355,8 @@
         ]
       }
     ],
-    "spaDayHours": {
-      "selector": "p",
-      "match": "Öppettider:",
-      "week": [
-        {
-          "from": 0,
-          "to": 6,
-          "pattern": "Öppettider:\\s*(\\d{1,2}\\s*[–-]\\s*\\d{1,2})\\s*varje dag"
-        }
-      ]
-    },
-    "groups": [
-      {
-        "label": "Spa",
-        "kind": "swim"
-      }
-    ]
+    "hoursUrl": "https://boka.mossbylund.se/sv/extras/d77d09da-c9f1-4d7c-90aa-369401fa4f3c",
+    "hoursCalendarUrl": "https://boka.mossbylund.se/sv/extras/262cb68e-8213-4cac-9713-df27b5dafd06"
   },
   {
     "id": "hooks-herrgard-spa",
@@ -54064,14 +54244,34 @@
         "keys": [
           "sauna"
         ]
+      },
+      {
+        "url": "https://spa.hogbygard.se/paket/badpaket/",
+        "keys": [
+          "cafe"
+        ],
+        "selector": "article#post-362 .entry-content",
+        "evidence": {
+          "cafe": "^Enklare tilltugg och fika går bra att beställa på plats\\."
+        }
+      },
+      {
+        "url": "https://spa.hogbygard.se/paket/skona-sondag/",
+        "keys": [
+          "classes"
+        ],
+        "selector": "article#post-371 .entry-content",
+        "evidence": {
+          "classes": "På söndagar erbjuder vi yoga, lunch, sköna bad i vår spaavdelning.*ett skönt yogapass"
+        }
       }
     ],
     "name": "Högby Spa & Konferens",
     "operator": "Högby Spa & Konferens",
     "municipalityCode": "0583",
-    "format": "factsOnly",
+    "format": "partialWeekSpaDayHours",
     "url": "https://spa.hogbygard.se/spa/dagspa/",
-    "requiredText": "Simbassäng 8x5 meter",
+    "requiredText": "Badpaket",
     "environment": "mixed",
     "district": "Borensberg",
     "address": "Högby gård 312",
@@ -54110,9 +54310,15 @@
     ],
     "visit": {
       "notes": [
-        "Förbokad dagentré omfattar simbassängen på 8 × 5 meter och de övriga spapoolerna."
+        "Förbokad dagentré omfattar simbassängen på 8 × 5 meter och de övriga spapoolerna.",
+        "Vissa måndagar kan bokas. Se operatörens bokning för aktuella måndagspass."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "Förbokade badpaket och eventuella avvikelser",
+          "url": "https://spa.hogbygard.se/paket/badpaket/"
+        }
+      ]
     },
     "photoSources": [
       {
@@ -54124,7 +54330,52 @@
           }
         ]
       }
-    ]
+    ],
+    "hoursUrl": "https://spa.hogbygard.se/paket/badpaket/",
+    "hoursCalendarUrl": "https://spa.hogbygard.se/spa/dagspa/",
+    "factsUrl": "https://spa.hogbygard.se/spa/dagspa/",
+    "groups": [
+      {
+        "label": "Badpaket",
+        "kind": "swim",
+        "poolKind": "leisure"
+      }
+    ],
+    "spaDayHours": {
+      "match": "Badpaket, 3 timmar, tisdag-fredag.",
+      "selector": "article#post-362 .entry-content p",
+      "publicBooking": true,
+      "publicBookingProof": {
+        "selector": "article#post-165 .entry-content p:has(em)",
+        "marker": "Alla besök förbokas."
+      },
+      "week": [
+        {
+          "from": 1,
+          "to": 4,
+          "pattern": "^Förmiddag (\\d{1,2}(?:[.]\\d{2})?\\s*[-–]\\s*\\d{1,2}(?:[.]\\d{2})?)$\\n^Eftermiddag (\\d{1,2}(?:[.]\\d{2})?\\s*[-–]\\s*\\d{1,2}(?:[.]\\d{2})?)$\\n^Kväll (\\d{1,2}(?:[.]\\d{2})?\\s*[-–]\\s*\\d{1,2}(?:[.]\\d{2})?)$"
+        },
+        {
+          "from": 5,
+          "to": 5,
+          "pattern": "^Badpaket, 3 timmar, lördag (\\d{1,2}(?:[.]\\d{2})?\\s*[-–]\\s*\\d{1,2}(?:[.]\\d{2})?)$"
+        },
+        {
+          "from": 6,
+          "to": 6,
+          "pattern": "^Söndagar, (\\d{1,2}(?:[.]\\d{2})?\\s*[-–]\\s*\\d{1,2}(?:[.]\\d{2})?)$"
+        }
+      ]
+    },
+    "poolTemperatures": {
+      "url": "https://spa.hogbygard.se/spa/dagspa/",
+      "selector": "article#post-165 .entry-content p:has(i br)",
+      "splitLineBreaks": true,
+      "approximate": true,
+      "prefixes": {
+        "Varm inomhuspool": "* Varm stilla pool, inomhus, ca "
+      }
+    }
   },
   {
     "id": "bastad-hotel-skansen-spa",
@@ -54591,6 +54842,16 @@
         ],
         "evidence": {
           "gym": "Här kan du njuta av våra uppvärmda pooler inne och ute, relaxavdelning och gym\\."
+        }
+      },
+      {
+        "url": "https://www.johannesbergsslott.se/hotellet.html",
+        "selector": "#wsite-content",
+        "keys": [
+          "hotTub"
+        ],
+        "evidence": {
+          "hotTub": "I en av våra flyglar finner ni vårt Spa\\.\\s*(?:\\|\\s*)?Här njuter ni av vår inom\\s*&\\s*utomhuspool, jacuzzi, bastu,"
         }
       }
     ],
@@ -55766,6 +56027,16 @@
           "sauna",
           "hotTub"
         ]
+      },
+      {
+        "url": "https://www.hotel1622.se/sv/spa",
+        "selector": ".articleTemplate_BlockContent > p:contains(\"Från spa kan ni ringa in er dryckesbeställning till baren för poolservice\")",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "Från spa kan ni ringa in er dryckesbeställning till baren för poolservice"
+        }
       }
     ],
     "name": "Hotel 1622 Spa",
@@ -55776,7 +56047,7 @@
     "requiredText": "lyxigt SPA med pool",
     "environment": "indoor",
     "district": "Rydebäck",
-    "address": "Ytterövägen 162",
+    "address": "Ytterövägen 167",
     "location": [
       55.9681979,
       12.7601804
@@ -55805,6 +56076,10 @@
         {
           "title": "Pooler och besöksinformation",
           "url": "https://www.hotel1622.se/"
+        },
+        {
+          "title": "Förbokade spapass utan övernattning",
+          "url": "https://book.hotel1622.se/sv/extras/21a6925c-fc91-48d1-b0cb-60254ab494a0"
         }
       ]
     },
@@ -55981,7 +56256,12 @@
       "notes": [
         "Dagspa kan förbokas utan övernattning. Utomhuspoolen ingår under sommaren enligt operatören."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "Boka privat spa för två",
+          "url": "https://www.bokadirekt.se/boka-tjanst/spirit-spa-54008/privat-spa-for-tva-personer-tillgang-till-spa-med-en-charktallrik-ett-glas-bubbel-och-80-minuters-massage-2970772"
+        }
+      ]
     },
     "photoSources": [
       {
@@ -55990,6 +56270,21 @@
           {
             "url": "https://spiritspa.se/wp-content/uploads/2024/01/Dagspa-For-tva-1.jpg",
             "caption": "Utomhuspoolen på Spirit Spa"
+          }
+        ]
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://spiritspa.se/spa-uplevelser/dag-spa-for-tva/",
+        "title": "Ankomst och privat spa",
+        "selector": "h1",
+        "requiredText": "^Privat spa för två personer$",
+        "rules": [
+          {
+            "selector": ".wp-block-paragraph",
+            "pattern": "(?:^|\\s)Checka in[.] Kom 10 min innan bokad tid[.](?=\\s|$)",
+            "text": "Kom tio minuter före den bokade tiden."
           }
         ]
       }
@@ -57721,6 +58016,10 @@
         {
           "title": "Hitta hit",
           "url": "https://hagaslott.se/kontakt/"
+        },
+        {
+          "title": "Boka gym i samband med restaurangbesök",
+          "url": "https://hagaslott.se/gym/"
         }
       ]
     },
@@ -57736,6 +58035,16 @@
           "sauna": "torr- och ångbastu",
           "relaxArea": "loungemiljöer med kamin",
           "cafe": "erbjuder vi även tilltugg och drycker"
+        }
+      },
+      {
+        "url": "https://hagaslott.se/gym/",
+        "selector": "div[data-id=\"6c832e7\"] p:contains(\"restaurangbesök\")",
+        "keys": [
+          "gym"
+        ],
+        "evidence": {
+          "gym": "Bokningar för gymbesök kan göras i samband med våra weekendpaket, konferenser eller restaurangbesök[.]"
         }
       }
     ],

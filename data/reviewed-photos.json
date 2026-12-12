@@ -12503,5 +12503,35 @@
       },
       "cover": false
     }
+  ],
+  "haga-slott-spa": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Haga_slott,_Enk%C3%B6ping,_flygel,_juli_2018a.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Haga_slott,_Enk%C3%B6ping,_flygel,_juli_2018a.jpg/960px-Haga_slott,_Enk%C3%B6ping,_flygel,_juli_2018a.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Haga_slott,_Enk%C3%B6ping,_flygel,_juli_2018a.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Holger.Ellgaard",
+      "caption": "Flygeln Natt & Dag där Haga Slotts spa ligger (exteriör, 2018)",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "hotell-havsbaden-grisslehamn": [
+    {
+      "url": "https://ppmfzxvvolobufdehxoz.supabase.co/storage/v1/object/public/media-library/originals/1777464097418-dsc2327-hdr-havsbaden-fotografanderses-2.jpg",
+      "preview": "https://ppmfzxvvolobufdehxoz.supabase.co/storage/v1/render/image/public/media-library/originals/1777464097418-dsc2327-hdr-havsbaden-fotografanderses-2.jpg?width=1280&quality=85",
+      "source": "https://hotellhavsbaden.se/mediabank",
+      "publisher": "Hotell Havsbaden",
+      "credit": "Anders ES",
+      "caption": "Inomhuspoolen på Hotell Havsbaden i Grisslehamn",
+      "license": {
+        "name": "Pressbild för redaktionell användning",
+        "url": "https://hotellhavsbaden.se/mediabank"
+      },
+      "cover": false
+    }
   ]
 }

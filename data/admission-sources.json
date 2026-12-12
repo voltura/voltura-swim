@@ -2189,7 +2189,13 @@
   "hogby-spa": [
     {
       "url": "https://spa.hogbygard.se/paket/badpaket/",
-      "title": "Priser och bokning för badpaket"
+      "title": "Förbokade badpaket – pris per person",
+      "prices": true,
+      "selector": "article#post-362",
+      "heading": "Badpaket",
+      "rows": "p",
+      "priceRows": "^(?:Badpaket, 3 timmar, (?:tisdag-fredag|lördag)|Söndagar,)",
+      "terms": "^Avvikande tider kan förekomma"
     }
   ],
   "hogdalens-simhall": [
@@ -2433,6 +2439,14 @@
     {
       "url": "https://www.johannesbergsslott.se/dagspa.html",
       "title": "Pris och förbokning av dagspa"
+    },
+    {
+      "url": "https://www.johannesbergsslott.se/vanligafragor.html",
+      "title": "Dagspa utan övernattning",
+      "selector": "#wsite-content .paragraph:contains(\"Förbokning för dagsentré sker via mail\")",
+      "rows": "font",
+      "prices": true,
+      "priceRows": "^Vid besök i spa och gymavdelning för er som inte bokat boende [0-9]+ kr\\s*/\\s*person$"
     }
   ],
   "kaitumbadet": [
@@ -6540,6 +6554,16 @@
       "lineBreakRows": true,
       "prices": true,
       "priceRows": "^(?:Tisdag\\s*[–-]\\s*torsdag|Fredag\\s*[–-]\\s*söndag): \\d+ kr$"
+    }
+  ],
+  "haga-slott-spa": [
+    {
+      "url": "https://hagaslott.se/dagspa/",
+      "title": "Dagspa med måltid – paketpriser",
+      "selector": "div[data-id=\"0ee053d\"] p:contains(\"Spapaket:\")",
+      "rows": "p",
+      "lineBreakRows": true,
+      "terms": "^Dagspa och (?:lunch|3-rätters middag|4-rätters middag|eftermiddagsbjudning) \\d{3,4},-/p \\("
     }
   ]
 }
