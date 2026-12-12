@@ -32,6 +32,7 @@ import { norrtaljePoolDetails } from "./norrtalje-pools.mjs";
 import { collectLarslundaCompetition } from "./larslunda-holiday.mjs";
 import { salaWinterMondays } from "./sala-winter-holidays.mjs";
 import { ljungbyWinterEdition } from "./ljungby-winter-edition.mjs";
+import { parseBastadKallbadhuset } from "./bastad-kallbadhuset.mjs";
 import { farnaDaySpa } from "./farna-day-spa.mjs";
 import { alvsbynWinterScope, appendAlvsbynWinter } from "./alvsbyn-winter.mjs";
 import { sodertornClosedHolidays, varbyHoursDetails, varbyPoolDetails, varbyReception } from "./varby.mjs";
@@ -17673,6 +17674,7 @@ const parsers = {
   vanaSpa: parseVanaSpa,
   elementsGoteborg: parseElementsGoteborg,
   hotelSkansenSpa: parseHotelSkansenSpa,
+  bastadKallbadhuset: parseBastadKallbadhuset,
   ronnebyGardenSpa: parseRonnebyGardenSpa,
   datedVisbySummerPools: parseVisbySummerPools,
   maryhillDayPass: parseMaryhillDayPass,
@@ -18630,6 +18632,17 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         }] };
       }
       let facility = verified ?? fallback;
+      if (facility && venue.id === "kallan-hotell-spa") {
+        const section = facility.sections[0];
+        // Correct only the known obsolete address and pin, including during an outage.
+        // The operator identifies the venue as Åmliden 70; keep any unrelated current facts.
+        const staleAddress = section.address === "Kallsjövägen 26";
+        const staleLocation = section.location?.[0] === 64.9059 && section.location?.[1] === 19.4795;
+        if (staleAddress || staleLocation) facility = { ...facility, sections: [{ ...section,
+          ...(staleAddress && { address: venue.address }),
+          ...(staleLocation && { location: [...venue.location] }),
+        }] };
+      }
       if (facility && venue.format === "clarionOstersundTickets") {
         const [section] = facility.sections;
         const amended = await collectOstersundTickets(section, previousSection, today, stamp, fetchOfficial, trySource);

@@ -1,4 +1,32 @@
 {
+  "forsgrenska-badet": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Forsgrenska_badet_Arne_Borg_1943.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Forsgrenska_badet_Arne_Borg_1943.jpg/960px-Forsgrenska_badet_Arne_Borg_1943.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Forsgrenska_badet_Arne_Borg_1943.jpg",
+      "publisher": "Studio Gullers / Stockholmskällan / Wikimedia Commons",
+      "caption": "Arne Borg visar simteknik i Forsgrénska badet, 1943 (historisk bild).",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "bastad-kallbadhuset": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Bastad_kallbadhus.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Bastad_kallbadhus.jpg/960px-Bastad_kallbadhus.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bastad_kallbadhus.jpg",
+      "publisher": "Gronbladh / Wikimedia Commons",
+      "caption": "Kallbadhuset i Båstad från land vid skymning, 2014.",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": true
+    }
+  ],
   "gustavsvik-sommarbadet": [
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Gustavsviks_utomhusbad_02.jpg",

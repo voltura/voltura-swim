@@ -54748,6 +54748,79 @@
     }
   },
   {
+    "id": "bastad-kallbadhuset",
+    "name": "Kallbadhuset i Båstad",
+    "operator": "Hotel Skansen",
+    "municipalityCode": "1278",
+    "format": "bastadKallbadhuset",
+    "url": "https://hotelskansen.se/spa/kallbadhuset/",
+    "hoursUrl": "https://hotelskansen.se/kontakta-oss/oppettider/",
+    "directory": "https://bthab.se/sv/kallbadhuset",
+    "environment": "outdoor",
+    "district": "Båstad",
+    "address": "Hamngatan, längst ut på kallbadhusbryggan",
+    "location": [
+      56.4366765,
+      12.8393215
+    ],
+    "groups": [
+      {
+        "label": "Kallbadhuset",
+        "kind": "swim",
+        "poolName": "Japansk stilla utomhuspool"
+      }
+    ],
+    "pools": [
+      {
+        "name": "Japansk stilla utomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "contact": {
+      "phone": "+46431558204"
+    },
+    "spaAmenityPages": [
+      {
+        "url": "https://hotelskansen.se/spa/",
+        "selector": "main ul:has(> li:contains(Gemensam japansk stilla utomhuspool))",
+        "keys": [
+          "sauna",
+          "relaxArea",
+          "cafe"
+        ],
+        "evidence": {
+          "sauna": "^Torrbastu med fönster mot havet, dam och herr$",
+          "relaxArea": "^Gemensam relaxavdelning med eldstad och panoramafönster mot havet$",
+          "cafe": "^Servering av kalla och varma drycker samt enklare snacks$"
+        }
+      }
+    ],
+    "poolTemperatures": {
+      "url": "https://hotelskansen.se/spa/",
+      "selector": "main li:contains(Gemensam japansk stilla utomhuspool)",
+      "prefixes": {
+        "Japansk stilla utomhuspool": "Gemensam japansk stilla utomhuspool "
+      },
+      "valueOnly": true
+    },
+    "visit": {
+      "notes": [
+        "Drop-in för externa gäster i mån av plats. Hotellgäster har företräde. Förbokning av enskild entré erbjuds inte.",
+        "Separata bastur, omklädningsrum och nedgångar till havet. Den gemensamma varma utomhuspoolen är separat från havsbadet."
+      ],
+      "links": [
+        {
+          "title": "Entré, barntider och praktisk information",
+          "url": "https://hotelskansen.se/spa/kallbadhuset/"
+        },
+        {
+          "title": "Ordinarie öppettider och avvikelser",
+          "url": "https://hotelskansen.se/kontakta-oss/oppettider/"
+        }
+      ]
+    }
+  },
+  {
     "id": "bastad-hotel-skansen-spa",
     "poolTemperatures": {
       "url": "https://hotelskansen.se/spa/",

@@ -1,4 +1,15 @@
 {
+  "bastad-kallbadhuset": [
+    {
+      "url": "https://hotelskansen.se/spa/kallbadhuset/",
+      "title": "Entré för externa gäster",
+      "prices": true,
+      "selector": "main p:has(> strong:contains(Pris för externa gäster))",
+      "rows": "p",
+      "lineBreakRows": true,
+      "priceRows": "^(?:Vuxen .+ kr [(](?:mån[-–]tor|fre[-–]sön samt röda dagar)[)]|Barn under 13 år .+ kr [(]endast onsdagar[)])$"
+    }
+  ],
   "abborrtrask-utebad": [
     {
       "url": "https://www.visitarvidsjaur.se/se-g%C3%B6ra",
