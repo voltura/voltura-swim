@@ -997,7 +997,7 @@ test("Icelandic wiring registry covers the validated venues", async () => {
   // Garðabær fetches a holiday page, Grundarfjörður checks English, and Vök verifies water-out.
   assert.deepEqual(
     icelandPools.filter(entry => entry.extraUrl).map(entry => entry.slug).sort(),
-    ["alftaneslaug", "asgardslaug", "bardslaug", "grettislaug", "grundarfjordur", "hvammsvik", "lindin", "nautholsvik", "reykjabod", "riverside-spa-selfoss", "skogarbod", "thorlakshofn", "urridaholtslaug", "vok-baths"],
+    ["alftaneslaug", "asgardslaug", "bardslaug", "grettislaug", "grundarfjordur", "gvendarlaug", "hvammsvik", "lindin", "natura-spa", "nautholsvik", "reykjabod", "riverside-spa-selfoss", "skogarbod", "thorlakshofn", "urridaholtslaug", "vok-baths"],
   );
 });
 

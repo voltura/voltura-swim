@@ -1,6 +1,9 @@
 // Require evidence specific to the pool. Bare mentions of steam alone
 // don't establish a sauna. These pages distinguish steam and infrared
 // cabins or list a separate steam bath alongside the sauna.
+const hladirMunicipality = "https://www.hvalfjardarsveit.is/is/thjonusta/ithrottir-og-tomstundamal/sundlaugin-ad-hlodum";
+const talknafjordurMunicipality = "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/ithrottamidstodin-a-talkanfirdi/";
+
 export const icelandDecemberPages = [
   ["is-stapalaug", {
     url: "https://www.reykjanesbaer.is/mannlif/sundlaugar/stapalaug",
@@ -62,5 +65,51 @@ export const icelandDecemberPages = [
     title: "Sundlaugin í Hrísey - Akureyrarbær", heading: "Sundlaugin í Hrísey",
     // Adapted changing room, shower and wheelchair access to the deck. No pool or hot tub lift.
     proof: { accessible: "Í Hrísey er sérstakur búnings- og sturtuklefi fyrir fatlað fólk með góðu aðgengi út á sundlaugarsvæði fyrir hjólastóla." },
+  }],
+  ["is-grettislaug-reykjastrond", {
+    url: "https://www.northiceland.is/en/experiences/bathing-wellness/geothermal-baths/reykir-reykjastrond-guesthouse",
+    title: "Reykir Reykjastrond Guesthouse | Visit North Iceland", heading: "Reykir Reykjastrond Guesthouse",
+    proof: { cafe: "two natural hot pots, small café, guesthouse and camping." },
+  }],
+  ["is-gvendarlaug", {
+    website: "https://laugarholl.is/is/sundlaug", url: "https://laugarholl.is/is/veitingastadur",
+    title: "Veitingastaður — Laugarhóll",
+    proof: { cafe: "Veitingastaður Við bjóðum upp á bragðgóðan mat úr héraðinu" },
+  }],
+  ["is-heydalur", {
+    website: "https://www.heydalur.is/", url: "https://www.heydalur.is/is/restaurant",
+    title: "Heydalur — Veitingar", heading: "Velkomin!",
+    proof: { cafe: "Veitingastaður. Veitingar eru bornar fram samkvæmt matseðli" },
+  }],
+  ["is-hveravellir", {
+    website: "https://hveravellir.is/pricelist/", url: "https://hveravellir.is/restaurant-hveravellir/",
+    title: "RESTAURANT HVERAVELLIR - Natural Hot Springs & Accomodation on Kjölur route / Road 35 \u200b", heading: "RESTAURANT HVERAVELLIR",
+    proof: { cafe: "the Hveravellir Restaurant & Café offers a warm and welcoming dining experience" },
+  }],
+  ["is-laugarfell", {
+    website: "https://laugarfell.is/hot-springs/", url: "https://laugarfell.is/food/",
+    title: "FOOD | Laugarfell", heading: "FOOD",
+    proof: { cafe: "Café Relax in our café with a selection of coffee, tea, hot chocolate, homemade cakes" },
+  }],
+  ["is-sundlaug-talknafjardar", {
+    website: "https://laug.is/laug/sundlaug-talknafjardar",
+    url: "https://www.westfjords.is/en/service/talknafjordur-swimming-pool",
+    title: "Tálknafjörður Swimming pool | Visit Westfjords", heading: "Tálknafjörður Swimming pool",
+    priorUnknownSource: { sauna: talknafjordurMunicipality },
+    proof: {
+      accessible: "There is also a lift for disabled people to assist in entering and exiting the pool.",
+      sauna: "25 meter outdoor pool, two hot tubs, sauna, cold tub, baby pool and waterslide.",
+    },
+  }],
+  ["is-sundlaugin-hlodum", {
+    website: hladirMunicipality,
+    url: "https://hladirsund.is/",
+    title: "Sundlaugin að Hlöðum | Hlaðir sundlaug",
+    priorUnknownSource: { sauna: hladirMunicipality, hotTub: hladirMunicipality },
+    proof: {
+      accessible: "Aðgengi fyrir hjólastóla er í útiklefa.",
+      sauna: "Hefðbundin sauna með rafmagnsofni, 75–90 gráður.",
+      hotTub: "Þrír heitir pottar. Tveir hitaveitupottar",
+    },
   }],
 ];

@@ -10,7 +10,7 @@ The same Swim app serves Sweden and the five new catalogues. The first-visit cho
 | Norway | [`/no/`](http://127.0.0.1:5173/no/) | All 15 counties | [228 listings across 132 municipalities](norway-coverage.md) |
 | Finland | [`/fi/`](http://127.0.0.1:5173/fi/) | All 18 mainland regions | [366 listings in 183 municipalities](finland-coverage.md) |
 | Denmark | [`/dk/`](http://127.0.0.1:5173/dk/) | All five regions | [274 listings in 95 municipalities](denmark-coverage.md) |
-| Iceland | [`/is/`](http://127.0.0.1:5173/is/) | All eight regions | [149 listings in 57 municipalities](iceland-coverage.md) |
+| Iceland | [`/is/`](http://127.0.0.1:5173/is/) | All eight regions | [159 listings in 57 municipalities](iceland-venue-audit.md) |
 
 Review venue candidates under the [Swedish catalogue source rules](sweden-rollout.md). Keep the physical municipality, source, check time, and public access evidence for each listing. Keep the municipality in review until its coverage audit is complete. A pilot snapshot lives under `public/pilots/<catalogue>/catalog.v1.json` and uses the existing catalogue schema plus a catalogue code. Its venue and section IDs carry the catalogue prefix.
 
