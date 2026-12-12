@@ -10785,7 +10785,7 @@
       "source": "https://www.eurajoki.fi/asuminen-ymparisto/tilapalvelut/",
       "publisher": "Eurajoen kunta",
       "caption": "Lekplats vid Lahdenperä",
-      "cover": false
+      "cover": true
     },
     {
       "url": "https://www.eurajoki.fi/wp-content/uploads/2017/01/eurajoen-kunta-lahdenperan-ulkoa-03.png",
@@ -10798,8 +10798,8 @@
       "url": "https://www.eurajoki.fi/wp-content/uploads/2017/01/eurajoen-kunta-lahdenperan-tilat.png",
       "source": "https://www.eurajoki.fi/asuminen-ymparisto/tilapalvelut/",
       "publisher": "Eurajoen kunta",
-      "caption": "Bastu",
-      "cover": true
+      "caption": "Samlingsrum (takkahuone)",
+      "cover": false
     }
   ],
   "fi-laihian-uimahalli": [
@@ -10999,11 +10999,18 @@
   ],
   "fi-rantalan-sauna-lempaala": [
     {
+      "url": "https://www.lempaala.fi/wp-content/uploads/2018/10/Rakennus-takaa2-681x383.jpg",
+      "source": "https://www.lempaala.fi/hyvinvointi-ja-vapaa-aika/tilat-ja-alueet/vuokrattavat-tilat/saunat/lempoisten-uimala/rantalan-sauna/",
+      "publisher": "Lempäälän kunta",
+      "caption": "Exteriör",
+      "cover": true
+    },
+    {
       "url": "https://www.lempaala.fi/wp-content/uploads/2018/10/Sauna-681x383.jpg",
       "source": "https://www.lempaala.fi/hyvinvointi-ja-vapaa-aika/tilat-ja-alueet/vuokrattavat-tilat/saunat/lempoisten-uimala/rantalan-sauna/",
       "publisher": "Lempäälän kunta",
       "caption": "Bastu",
-      "cover": true
+      "cover": false
     }
   ],
   "fi-roiske-arctic-sauna-retreat-rovaniemi": [
@@ -11753,6 +11760,84 @@
       "publisher": "Koveron Nuorisoseura ry",
       "caption": "Lavarna i avantosaunan Löyly",
       "cover": false
+    }
+  ],
+  "fi-fressi-clubhouse-uima-allas": [
+    {
+      "url": "https://www.fressi.fi/wp-content/uploads/bb-plugin/cache/fressi_clubhouse_allas-circle.jpg",
+      "source": "https://www.fressi.fi/palvelut/saunat-ja-uima-altaat/",
+      "publisher": "Fressi",
+      "caption": "Simbassäng",
+      "cover": true
+    }
+  ],
+  "fi-norrvallan-uimahalli": [
+    {
+      "url": "https://www.nordicrakennus.fi/wp-content/uploads/2025/02/norrvalla_simhall_01.jpg",
+      "source": "https://www.nordicrakennus.fi/2025/02/22/folkhalsan-norrvallan-uusi-uimahalli-voyri/",
+      "publisher": "Nordic Rakennus",
+      "caption": "Simbassäng",
+      "cover": true
+    }
+  ],
+  "fi-tohlopin-tynnyrisauna-tampere": [
+    {
+      "url": "https://visittampere.fi/wp-content/uploads/2025/10/Visit_Tampere_Tohlopin_tynnyrisauna_Tohloppi_sauna_Winter_Talvi_2020_Laura_Vanzo-39-1.jpg",
+      "source": "https://visittampere.fi/artikkelit/tampereen-kuumimmat-yleiset-saunat",
+      "publisher": "Laura Vanzo / Visit Tampere",
+      "caption": "Bastu",
+      "cover": true
+    }
+  ],
+  "fi-kakola-spa": [
+    {
+      "url": "https://elamys-group2.imgix.net/sites/3/sites/book_turku/2024/07/322A4225-scaled.jpg",
+      "source": "https://bookturku.fi/aktiviteetti/irtiotto-arjesta-kakolan-kylpylassa/",
+      "publisher": "Visit Turku & Archipelago",
+      "caption": "Simbassäng",
+      "cover": true
+    }
+  ],
+  "fi-apparan-rantasauna-hameenlinna": [
+    {
+      "url": "https://cdn.prod.website-files.com/6952d5859244939dba658251/6957a1a2f066353664f70018_apparan-rantasauna%20(2).avif",
+      "source": "https://www.appara.fi/ahveniston-rantasauna",
+      "publisher": "Apparan Elämyskeskus Oy",
+      "caption": "Fasad",
+      "cover": true
+    }
+  ],
+  "fi-halkoniemen-sauna-nokia": [
+    {
+      "url": "https://visitnokia.fi/wp-content/uploads/sites/3/2025/08/Halkoniemen-sauna.jpg",
+      "source": "https://visitnokia.fi/kohteet/halkoniemen-sauna/",
+      "publisher": "Visit Nokia",
+      "caption": "Entré",
+      "cover": true
+    },
+    {
+      "url": "https://visitnokia.fi/wp-content/uploads/sites/3/2025/08/halkonimen-sauna.jpg",
+      "source": "https://visitnokia.fi/kohteet/halkoniemen-sauna/",
+      "publisher": "Visit Nokia",
+      "caption": "Utomhusbad"
+    }
+  ],
+  "fi-elonkierron-savusauna-jokioinen": [
+    {
+      "url": "https://www.elonkierto.fi/wp-content/uploads/2024/07/DJI_0753.jpg",
+      "source": "https://www.elonkierto.fi/savusauna-2/",
+      "publisher": "Elonkierto",
+      "caption": "Bastu",
+      "cover": true
+    }
+  ],
+  "fi-tommolansalmen-rantasauna-mantyharju": [
+    {
+      "url": "https://www.tommolansalmi.fi/vanha_sivusto/images/photoalbum_photos/sauna/IMG_0839_600x900px.jpg",
+      "source": "https://www.tommolansalmi.fi/vanha_sivusto/traditional_sauna_en.html",
+      "publisher": "Lomakeskus Tommolansalmi Oy",
+      "caption": "Bastu",
+      "cover": true
     }
   ]
 }
