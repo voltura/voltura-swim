@@ -1,10 +1,12 @@
 const karlskrona = "https://www.karlskrona.se";
 const poolDirectory = karlskrona + "/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/";
 const poolHours = poolDirectory + "oppettider/";
+const poolPrices = poolDirectory + "priser/";
 const companionAdmission = karlskrona + "/omsorg-och-stod/funktionsnedsattning/aktiviteter/kompiskortet/";
 const headings = new Map([
   [poolDirectory, "Simhallar och utebad"],
   [poolHours, "Öppettider"],
+  [poolPrices, "Priser"],
   [companionAdmission, "Kompiskortet Karlskrona"],
 ]);
 
