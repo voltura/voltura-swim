@@ -285,6 +285,19 @@
       "source": "https://commons.wikimedia.org/wiki/File:Goteborg_Hagabadet_4.jpg",
       "publisher": "Andrzej Otrębski / Wikimedia Commons, CC BY-SA 4.0",
       "caption": "Hagabadet Hagas historiska fasad, 2017"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Goteborg_Hagabadet_1.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Goteborg_Hagabadet_1.jpg/500px-Goteborg_Hagabadet_1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Goteborg_Hagabadet_1.jpg",
+      "publisher": "Wikimedia Commons",
+      "caption": "Hagabadet Hagas entré och skorsten (2016)",
+      "credit": "Andrzej Otrębski",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "halleviksbadet": [
@@ -12224,6 +12237,105 @@
       "license": {
         "name": "CC BY-SA 4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "ellery-beach-house": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Blue_Hotel,_pool,_sept_2021.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Blue_Hotel,_pool,_sept_2021.jpg/330px-Blue_Hotel,_pool,_sept_2021.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Blue_Hotel,_pool,_sept_2021.jpg",
+      "publisher": "Wikimedia Commons",
+      "caption": "Utomhuspool på Ellery Beach House, september 2021",
+      "credit": "Holger.Ellgaard",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "mossebergs-kurort-spa": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/M%C3%B6ssebergs_Kurort_Falk%C3%B6ping_V%C3%A4sterg%C3%B6tland_Sweden_1.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/M%C3%B6ssebergs_Kurort_Falk%C3%B6ping_V%C3%A4sterg%C3%B6tland_Sweden_1.jpg/960px-M%C3%B6ssebergs_Kurort_Falk%C3%B6ping_V%C3%A4sterg%C3%B6tland_Sweden_1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:M%C3%B6ssebergs_Kurort_Falk%C3%B6ping_V%C3%A4sterg%C3%B6tland_Sweden_1.jpg",
+      "publisher": "Wikimedia Commons",
+      "caption": "Mössebergs kurort i Falköping, exteriör (2010)",
+      "credit": "Nasko",
+      "license": {
+        "name": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/Template:PD-self"
+      },
+      "cover": false
+    }
+  ],
+  "djuronaset": [
+    {
+      "url": "https://www.djuronaset.com/wp-content/uploads/2024/10/djuronosetspakvall21200.jpg",
+      "preview": "https://www.djuronaset.com/wp-content/uploads/2024/10/djuronosetspakvall21200-358x250.jpg",
+      "source": "https://www.djuronaset.com/bildgalleri/#bildgalleri-spa",
+      "publisher": "Djurönäset",
+      "credit": "Djurönäset",
+      "caption": "Djurönäsets infinitypool kvällstid",
+      "license": {
+        "name": "Pressbild med fotokredit",
+        "url": "https://www.djuronaset.com/press/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://www.djuronaset.com/wp-content/uploads/2025/01/djuronsaet-bastulandskap-relax.jpg",
+      "preview": "https://www.djuronaset.com/wp-content/uploads/2025/01/djuronsaet-bastulandskap-relax-358x242.jpg",
+      "source": "https://www.djuronaset.com/bildgalleri/#bildgalleri-spa",
+      "publisher": "Djurönäset",
+      "credit": "Djurönäset",
+      "caption": "Relax vid bastulandskapet på Djurönäset",
+      "license": {
+        "name": "Pressbild med fotokredit",
+        "url": "https://www.djuronaset.com/press/"
+      },
+      "cover": false
+    }
+  ],
+  "the-lamp-spa": [
+    {
+      "url": "https://static.wixstatic.com/media/5d01c2_7b913140330b4ba5a881793fda923150~mv2.jpg",
+      "preview": "https://static.wixstatic.com/media/5d01c2_7b913140330b4ba5a881793fda923150~mv2.jpg/v1/fit/w_300,h_250,q_45/7b913140330b4ba5a881793fda923150.jpg",
+      "source": "https://www.magnentus.se/om-magnentus/press",
+      "publisher": "Magnentus",
+      "credit": "Magnentus",
+      "caption": "Inomhuspoolen på The Lamp Spa",
+      "license": {
+        "name": "Redaktionell användning",
+        "url": "https://www.magnentus.se/om-magnentus/press"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://static.wixstatic.com/media/5d01c2_794e475146234ab7a01491aca092baf7~mv2.jpg",
+      "preview": "https://static.wixstatic.com/media/5d01c2_794e475146234ab7a01491aca092baf7~mv2.jpg/v1/fit/w_300,h_250,q_45/794e475146234ab7a01491aca092baf7.jpg",
+      "source": "https://www.magnentus.se/om-magnentus/press",
+      "publisher": "Magnentus",
+      "credit": "Magnentus",
+      "caption": "Relaxrummet på The Lamp Spa",
+      "license": {
+        "name": "Redaktionell användning",
+        "url": "https://www.magnentus.se/om-magnentus/press"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://static.wixstatic.com/media/5d01c2_2616f45071b04c3cade2a830b3dd687d~mv2.jpg",
+      "preview": "https://static.wixstatic.com/media/5d01c2_2616f45071b04c3cade2a830b3dd687d~mv2.jpg/v1/fit/w_300,h_250,q_45/2616f45071b04c3cade2a830b3dd687d.jpg",
+      "source": "https://www.magnentus.se/om-magnentus/press",
+      "publisher": "Magnentus",
+      "credit": "Magnentus",
+      "caption": "Omklädningsrummet på The Lamp Spa",
+      "license": {
+        "name": "Redaktionell användning",
+        "url": "https://www.magnentus.se/om-magnentus/press"
       },
       "cover": false
     }

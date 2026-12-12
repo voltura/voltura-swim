@@ -967,12 +967,8 @@
   ],
   "clarion-grand-ostersund-relax": [
     {
-      "url": "https://www.strawberry.se/event/breakfast-relax-tickster-c45u9klj0t055ur-eyanjnfpzczzmjj/",
-      "title": "Boka Breakfast & Relax"
-    },
-    {
       "url": "https://www.tickster.com/se/sv/events/at/zrrx48at59bec5m/clarion-hotel-grand-ostersund",
-      "title": "Se entrébiljetter och pris"
+      "title": "Se aktuella Breakfast & Relax-biljetter"
     }
   ],
   "dafto-resort-poolomrade": [
@@ -1033,6 +1029,13 @@
     }
   ],
   "djuronaset": [
+    {
+      "url": "https://www.djuronaset.com/spa/dagspa/",
+      "title": "Dagspa höst och vinter – frånpris",
+      "selector": "main .prose:has(>h3:contains(\"Dagspa höst, vinter.\"))",
+      "rows": "p",
+      "terms": "^Pris från \\d{3,4}:-$"
+    },
     {
       "url": "https://bokning.djuronaset.com/se/standalone-extras",
       "title": "Priser och bokning för dagspa",
@@ -4733,7 +4736,17 @@
   "skytteholm-nordic-spa": [
     {
       "url": "https://www.skytteholm.se/nordic-spa-skytteholm/dagspa-lunch/",
-      "title": "Priser och badentré"
+      "title": "Dagspa med lunch – paketpris",
+      "selector": "main:has(h1:contains(\"Dagspa med lunch vid Mälaren\"))",
+      "rows": "p",
+      "terms": "^Pris: \\d{3,4} kr/person$"
+    },
+    {
+      "url": "https://www.skytteholm.se/nordic-spa-skytteholm/dagspa-frukost/",
+      "title": "Dagspa med frukost – paketpris",
+      "selector": "main:has(h1:contains(\"Dagspa med frukost vid Mälaren\"))",
+      "rows": "p",
+      "terms": "^Pris: \\d{3,4} kr/person$"
     }
   ],
   "slite-strand-resort-pool": [
@@ -6421,6 +6434,46 @@
       "lineBreakRows": true,
       "prices": true,
       "priceRows": "^Pris: \\d+ kr per person$"
+    }
+  ],
+  "ellery-beach-house": [
+    {
+      "url": "https://www.ellerybeachhouse.com/beach-club/day-passes/",
+      "title": "Coco Entré – frånpris",
+      "selector": "main .fusion-layout-column:has(h3:contains(\"Coco Entré\"))",
+      "rows": "p",
+      "terms": "^Från \\d{3,4} kr/pers$"
+    },
+    {
+      "url": "https://booking.ellerybeachhouse.com/extras/9979b0cb-70e4-4a4f-9c43-d6ba1a4712ff?channelId=fc8167b5-1656-4caf-9602-66175f123f57&langId=1",
+      "title": "Boka ordinarie Coco Entré"
+    }
+  ],
+  "mossebergs-kurort-spa": [
+    {
+      "url": "https://mossebergskurort.se/spa/dagspa",
+      "title": "Ordinarie spaentré – prisintervall",
+      "selector": ".block-content:has(> h1:contains(\"Spaentré\"))",
+      "rows": ".text > p",
+      "terms": "^från \\d{3,4}\\s*[-–]\\s*\\d{3,4} kr$"
+    }
+  ],
+  "blommenhof-skogens-ro": [
+    {
+      "url": "https://www.blommenhof.se/med-en-kansla-av-spa-430414-972518.html",
+      "title": "Dagspa två timmar – exklusive lördagar",
+      "selector": "#wsite-content div.paragraph:has(> strong > font:contains(\"Dagspa -2 timmar\"))",
+      "rows": "strong > font",
+      "terms": "^Dagspa -2 timmar\\s+\\d{3,4} SEK$"
+    }
+  ],
+  "hogberga-gard-havsspa": [
+    {
+      "url": "https://hogberga.se/",
+      "title": "Dag-SPA och helgfrukost – paketpris",
+      "selector": "main .wp-block-cover__inner-container:has(>h2:contains(\"helgfrukost\")) .wp-block-group.price",
+      "rows": "p",
+      "terms": "^\\d{3,4} kr pp$"
     }
   ]
 }

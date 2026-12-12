@@ -53,13 +53,13 @@ test("Källan publishes day guests Mon-Sat 13:00-18:00, Sunday closed", () => {
   assert.deepEqual(weekOf(section)[6], []);
 });
 
-test("Blommenhof publishes Mon 10-22, Tue-Sun 09-22", () => {
-  const html = `<p>Öppettider</p><p>Måndag: 10.00–22.00</p><p>Tisdag–fredag: 09.00–22.00</p>`
-    + `<p>Lördag–söndag: 09.00–22.00</p>`;
+test("Blommenhof does not apply hotel guest hours to public day spa", () => {
+  const html = "<main><p>Dagspa kan förbokas utom lördagar.</p>" +
+    "<p>För våra övernattande gäster: Måndag 10.00–22.00, tisdag–söndag 09.00–22.00.</p></main>";
   const section = read("blommenhof-skogens-ro", html);
-  assert.deepEqual(weekOf(section)[0], [{ start: 600, end: 1320 }]);
-  assert.deepEqual(weekOf(section)[1], [{ start: 540, end: 1320 }]);
-  assert.deepEqual(weekOf(section)[6], [{ start: 540, end: 1320 }]);
+  assert.equal(section.reservationOnly, true);
+  assert.deepEqual(section.hours, []);
+  assert.equal(section.sources.hours.checkedAt, "");
 });
 
 test("Nynäs Havsbad publishes Mon-Thu 13-20, Fri 09-20, Sat 09-22, Sun 09-20", () => {

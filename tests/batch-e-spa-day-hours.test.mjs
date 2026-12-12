@@ -69,15 +69,13 @@ test("Arken Art Garden Spa wires the outdoor terrace pool hours, not the general
   assert.deepEqual(hoursFor(section, swim(section), "2026-12-19"), [{ start: 540, end: 1320 }]);
 });
 
-test("Kalk Spa by Face Fairy wires the official contact-page hours", () => {
-  const opening = page("https://www.kalkbyfacefairy.se/kontakt", "Kontakt",
-    "Öppettider\nMåndag, 10:00–18:00, Tisdag, 10:00–18:00, Onsdag, 10:00–18:00, " +
-    "Torsdag, 10:00–20:00, Fredag, 10:00–20:00, Lördag, 10:00–20:00, Söndag, 10:00–20:00");
+test("Kalk Spa does not turn reception hours into public spa sessions", () => {
+  const opening = page("https://www.kalkbyfacefairy.se/om-oss", "Ett hav av lugn, byggt med omsorg",
+    "Boka en behandling eller en spa-entré. Öppettider: Måndag 10:00–18:00; söndag 10:00–20:00.");
   const section = parse("kalk-spa-face-fairy", opening);
-  assert.deepEqual(hoursFor(section, swim(section), "2026-12-14"), [{ start: 600, end: 1080 }]);
-  assert.deepEqual(hoursFor(section, swim(section), "2026-12-19"), [{ start: 600, end: 1200 }]);
-  // Sunday is 10.00–20.00 on the official page, not 10.00–18.00 as an aggregator claims.
-  assert.deepEqual(hoursFor(section, swim(section), "2026-12-20"), [{ start: 600, end: 1200 }]);
+  assert.equal(section.reservationOnly, true);
+  assert.deepEqual(section.hours, []);
+  assert.equal(section.sources.hours.checkedAt, "");
 });
 
 test("Pachanga Pool Club at Jacy'z wires the daily 08.45–22.30 opening hours", () => {

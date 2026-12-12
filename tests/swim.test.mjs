@@ -318,9 +318,12 @@ test("a source timeout retains verified facts and publishes independently review
     applyReviewedPhotos(refreshed);
     return refreshed;
   };
-  assert.deepEqual(await collect([]), [seed]);
+  const galleryExpected = structuredClone(seed);
+  applyReviewedPhotos([galleryExpected]);
+  assert.deepEqual(galleryExpected.sections[0].photos.slice(0, photos.length), photos);
+  assert.deepEqual(await collect([]), [galleryExpected]);
   const [retained] = await collect([existing]);
-  assert.deepEqual(retained, { ...existing, sections: [{ ...existing.sections[0], photos }] });
+  assert.deepEqual(retained, { ...existing, sections: [{ ...existing.sections[0], photos: galleryExpected.sections[0].photos }] });
   assert.equal(existing.sections[0].photos, undefined);
 });
 
