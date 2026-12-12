@@ -109,6 +109,11 @@ export function kuhmoHolidayClosures(venueId = 'fi-kuhmon-uimahalli') {
 }
 
 // --------------------------------------------------------------- Karhula
+// SUPERSEDED for wiring 2026-12-12: live hyvinvointia text FAILED the
+// 1 Jan closure check on Codex's Lenovo capture, so Karhula 1.1 is
+// UNCONFIRMED and this two-source parser must NOT be wired. The wired
+// swim-only parser is parseKarhulaPool in
+// finnish-pool-hours-kotka-tammisaari.mjs (1.1/6.1 unconfirmed).
 // kotka.fi Karhula page text must contain the week line and the eve rule:
 //   Syksyn aukioloajat 24.8. alkaen: Ma klo 12-20 Ti klo 6.30-21 Ke klo 6.30-20 To ja pe klo 6.30-21 La ja su klo 9-16
 //   Pyhäsulkua edeltävänä aattona liikuntapaikat suljetaan klo 18.00.

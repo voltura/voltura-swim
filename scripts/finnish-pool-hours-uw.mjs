@@ -254,7 +254,15 @@ export function parseYlivieskaPool(html, source, id) {
     hours: [
       hoursEntry("Yleisöuinti", "swim", doorWeek.map(slots => applyOffset(slots, -30)), editionStart, ylivieskaUntil, source),
     ],
-    exceptions: exceptionListForKind(swimDated, finHolidayDays, editionStart, ylivieskaUntil, "swim"),
+    // Entry-closed rows for dated closed days mirror the seeded Christmas
+    // exceptions: no kassa rule is printed (no entry programme, no entry
+    // times on open days), but a closed hall is closed for entry too, and
+    // a swim-only refresh would otherwise erase the seeded entry rows.
+    exceptions: [
+      ...exceptionListForKind(swimDated, finHolidayDays, editionStart, ylivieskaUntil, "swim"),
+      ...[...swimDated].filter(([day, slots]) => !slots.length && day >= editionStart && day <= ylivieskaUntil)
+        .map(([day]) => ({ from: day, to: day, kind: "entry", intervals: [] })),
+    ],
   };
 }
 

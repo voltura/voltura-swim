@@ -452,6 +452,15 @@ export function parseWintteriPool(html, source, id) {
 // reads "Uintiaika päättyy 30 min ennen uimahallin sulkemisaikaa."
 // The page's "pe 1.1.2026" has conflicting weekday and year. Keep New
 // Year's Day unconfirmed until the municipality explicitly publishes 2027.
+// February gate (2026-12-12, worker-c-1017-r14): the heading prints the
+// season 31.8.2026-13.6.2027 and the exception list spans Dec-May with
+// no February row (live page re-checked 2026-12-12, crawl 10:00 UTC:
+// exactly the eight rows pinned below). Per-parser edition therefore
+// runs to 2027-02-28 (shared editionUntil stays 2027-01-31 for the
+// other r2 parsers); the heading and the dated-line set are pinned
+// exactly, so any February row throws fail-closed. March-May is not
+// claimed: spring exceptions are allow-listed only, never emitted.
+const savitaipaleUntil = "2027-02-28";
 export function savitaipalePoolUrl(id) {
   return id === "fi-savitaipaleen-uimahalli"
     ? "https://savitaipale.fi/uimahalli"
@@ -459,10 +468,12 @@ export function savitaipalePoolUrl(id) {
 }
 export function parseSavitaipalePool(html, source, id) {
   if (!savitaipalePoolUrl(id)) throw new Error(`Not a Savitaipale pool: ${id}`);
-  assertEdition(source);
+  assertEdition(source, savitaipaleUntil);
   const lines = mainLines(html);
   requireText(lines, "Uintiaika päättyy 30 min ennen uimahallin sulkemisaikaa.", "Savitaipale swim exit rule");
-  const head = lines.findIndex(line => line.toLowerCase().startsWith("savitaipaleen uimahallin aukioloajat"));
+  const head = lines.findIndex(line =>
+    line.toLowerCase() === "savitaipaleen uimahallin aukioloajat 31.8.2026-13.6.2027");
+  if (head < 0) throw new Error("Savitaipale season heading changed");
   const tail = lines.findIndex(line => line.toLowerCase().includes("uintiaika päättyy 30 min"));
   if (head < 0 || tail < 0 || tail <= head) throw new Error("Savitaipale hours block changed");
   const week = Array(7).fill(null);
@@ -477,6 +488,9 @@ export function parseSavitaipalePool(html, source, id) {
   if (week[6] === null) week[6] = [];
   if (!weekIsFull(week)) throw new Error("Incomplete Savitaipale weekday timetable");
   const swimWeek = week.map(slots => applyOffset(slots, -30));
+  // 21.12 candle swim 15-19 replaces the normal Monday session, but no
+  // swim/entry cutoffs are stated for it: unconfirmed, never normal.
+  requireText(lines, "Ma 21.12. kynttiläuinti klo 15 - 19, normaali uimahallimaksu.", "Savitaipale 21.12 candle swim");
   requireText(lines, "to-pe 24.-25.12.2026 suljettu, joulu", "Savitaipale 24-25.12");
   const boxingDay = lines.filter(line => /^la 26\.12\.2026 /iu.test(line));
   if (boxingDay.length !== 1 || !/^la 26\.12\.2026 (?:tapaninpäivä|tapaninpäivän maksuton uinti), avoinna klo 12-16$/iu.test(boxingDay[0]))
@@ -492,12 +506,38 @@ export function parseSavitaipalePool(html, source, id) {
   requireText(lines, "ma 29.3.2027 suljettu, 2.pääsiäispäivä", "Savitaipale 29.3");
   requireText(lines, "la 1.5.2027 suljettu, vappu", "Savitaipale 1.5");
   requireText(lines, "to 6.5.2027 suljettu, helatorstai", "Savitaipale 6.5");
+  // Exact dated-line set: every weekday-prefixed dated line on the page
+  // must be allow-listed (26.12/1.1 variants and the optional free-swim
+  // notice included), so a February exception row throws instead of
+  // being silently ignored past the old 31.1 cap.
+  const datedLines = lines.filter(line =>
+    /^(ma|ti|ke|to|pe|la|su)(-(ma|ti|ke|to|pe|la|su))?\s+\d{1,2}\.\d{1,2}\./iu.test(line));
+  const allowedDated = new Set([
+    "ma 21.12. kynttiläuinti klo 15 - 19, normaali uimahallimaksu.",
+    "la 26.12. kunta tarjoaa maksuttoman yleisöuinnin klo 12-16.",
+    "to-pe 24.-25.12.2026 suljettu, joulu",
+    "la 26.12.2026 tapaninpäivä, avoinna klo 12-16",
+    "la 26.12.2026 tapaninpäivän maksuton uinti, avoinna klo 12-16",
+    "pe 1.1.2026 suljettu, uudenvuodenpäivä",
+    "pe 1.1.2027 suljettu, uudenvuodenpäivä",
+    "ke 6.1.2027 suljettu, loppiainen",
+    "pe 26.3.2027 suljettu, pitkäperjantai",
+    "ma 29.3.2027 suljettu, 2.pääsiäispäivä",
+    "la 1.5.2027 suljettu, vappu",
+    "to 6.5.2027 suljettu, helatorstai",
+  ]);
+  for (const line of datedLines) {
+    if (!allowedDated.has(line.toLowerCase())) {
+      throw new Error(`Savitaipale: unlisted dated line ${JSON.stringify(line.slice(0, 120))}`);
+    }
+  }
   checkWeekday("to", "2026-12-24");
   checkWeekday("pe", "2026-12-25");
   checkWeekday("la", "2026-12-26");
   checkWeekday("pe", "2027-01-01");
   checkWeekday("ke", "2027-01-06");
   const dated = new Map();
+  dated.set("2026-12-21", "unconfirmed");
   dated.set("2026-12-24", []);
   dated.set("2026-12-25", []);
   dated.set("2026-12-26", applyOffset([parseInterval("12-16")], -30));
@@ -507,8 +547,8 @@ export function parseSavitaipalePool(html, source, id) {
   dated.set("2027-03-29", []);
   dated.set("2027-05-01", []);
   dated.set("2027-05-06", []);
-  const exceptions = exceptionListForKind(dated, finHolidayDays, editionStart, editionUntil, "swim");
-  const hours = [hoursEntry("Yleisöuinti", "swim", swimWeek, editionStart, editionUntil, source)];
+  const exceptions = exceptionListForKind(dated, finHolidayDays, editionStart, savitaipaleUntil, "swim");
+  const hours = [hoursEntry("Yleisöuinti", "swim", swimWeek, editionStart, savitaipaleUntil, source)];
   return { hours, exceptions };
 }
 
@@ -641,7 +681,17 @@ export function parseIlomantsiPool(html, source, id) {
 // The printed week IS the swim week: the page has no pool-early-close rule —
 // the rules say to leave the changing room by the end of the shift and not
 // to enter before the shift starts. The page labels the shifts
-// "YLEISET VUOROT 2026" — Lenovo must confirm they run into Jan 2027.
+// "YLEISET VUOROT 2026" with no Christmas programme and no 2027 heading
+// (checked 2026-12-12, worker-c-1117-r1), so proof ends at the seeded
+// cap 2026-12-22: this parser itself is capped there, not just the
+// fi-municipal-winter.mjs wrapper that is wired in finnishPools — the
+// standalone round-2 registry path must not extend the 2026 week to
+// editionUntil 2027-01-31 either. A refresh after 22.12 (or a page
+// flipped to a 2027 heading, which fails the requireText below)
+// throws fail-closed and keeps last-good; Christmas/January hours
+// stay unconfirmed until the operator publishes them (recheck in the
+// 20-22.12 Christmas sweep).
+const luumakiThrough = "2026-12-22";
 export function luumakiPoolUrl(id) {
   return id === "fi-luumaen-palvelukeskuksen-allasosasto"
     ? "https://luumaki.fi/fi/palvelut/palvelukeskus/allasosasto"
@@ -649,7 +699,7 @@ export function luumakiPoolUrl(id) {
 }
 export function parseLuumakiPool(html, source, id) {
   if (!luumakiPoolUrl(id)) throw new Error(`Not a Luumäki pool: ${id}`);
-  assertEdition(source);
+  assertEdition(source, luumakiThrough);
   const lines = mainLines(html);
   requireText(lines, "YLEISET VUOROT 2026", "Luumäki shifts heading");
   requireText(lines, "Poistu pukuhuoneesta vuoron loppumisajankohtaan mennessä.", "Luumäki exit rule");
@@ -664,8 +714,11 @@ export function parseLuumakiPool(html, source, id) {
     }
   }
   if (!weekIsFull(week)) throw new Error("Incomplete Luumäki weekday timetable");
-  const exceptions = exceptionListForKind(new Map(), finHolidayDays, editionStart, editionUntil, "swim");
-  const hours = [hoursEntry("Yleisöuinti", "swim", week, editionStart, editionUntil, source)];
+  // No holiday exceptions inside the capped window (first finHoliday
+  // is 23.12, past luumakiThrough): Christmas stays unconfirmed by
+  // the programme simply ending, never by guessed closures.
+  const exceptions = exceptionListForKind(new Map(), finHolidayDays, editionStart, luumakiThrough, "swim");
+  const hours = [hoursEntry("Yleisöuinti", "swim", week, editionStart, luumakiThrough, source)];
   return { hours, exceptions };
 }
 
@@ -1058,8 +1111,11 @@ export function parseLinnoitusPool(html, source, id) {
 // Printed week is spa opening; swim ends 30 min before close (guard
 // sentence). No entry/kassa cutoff is printed, so no entry programme is
 // encoded (never invented). Christmas/New Year days are OPEN with printed
-// hours; 23.12 and 6.1 are not listed -> unconfirmed. Maintenance closure
-// 11.-12.1.2027 is a dated closed exception for swim.
+// hours; 6.1 is not listed -> unconfirmed. Wed 23.12 keeps the standing
+// 16:00 opening (not in the Christmas list) and the pinned candle swim
+// "ke 23.12. klo 19.15-20.30 (altailta poistuminen 20.30)" extends pool
+// exit to 20:30, so swim that day is 16:00-20:30 (union, overlapping).
+// Maintenance closure 11.-12.1.2027 is a dated closed exception for swim.
 export function tanhuvaaraPoolUrl(id) {
   return id === "fi-tanhuvaara-sport-spa" ? "https://tanhuvaara.fi/sport-spa/" : undefined;
 }
@@ -1069,6 +1125,7 @@ export function parseTanhuvaaraPool(html, source, id) {
   const lines = mainLines(html);
   requireText(lines, "Uintiaika päättyy 30 minuuttia ennen sulkemista.", "Tanhuvaara swim end");
   requireText(lines, "Sport Spa suljettuna 11.-12.1.2027 huoltotöiden vuoksi.", "Tanhuvaara maintenance");
+  requireText(lines, "ke 23.12. klo 19.15-20.30 (altailta poistuminen 20.30)", "Tanhuvaara candle swim");
   const head = lines.findIndex(line => line === "Aukioloajat:");
   if (head < 0) throw new Error("Tanhuvaara hours block changed");
   const week = Array(7).fill(null);
@@ -1095,6 +1152,11 @@ export function parseTanhuvaaraPool(html, source, id) {
     checkWeekday(short, day);
     dated.set(day, applyOffset([parseInterval(interval)], -30));
   }
+  checkWeekday("ke", "2026-12-23");
+  // Candle swim 19:15-20:30 overlaps normal Wed swim (ends 20:00), so the
+  // union is continuous; fail closed if the week ever stops overlapping.
+  if (swimWeek[2][0].end < 19 * 60 + 15) throw new Error("Tanhuvaara candle swim no longer overlaps normal swim");
+  dated.set("2026-12-23", [{ start: swimWeek[2][0].start, end: 20 * 60 + 30 }]);
   checkWeekday("ma", "2027-01-11"); checkWeekday("ti", "2027-01-12");
   dated.set("2027-01-11", []); dated.set("2027-01-12", []);
   const exceptions = exceptionListForKind(dated, finHolidayDays, editionStart, editionUntil, "swim");
@@ -1102,9 +1164,12 @@ export function parseTanhuvaaraPool(html, source, id) {
   return { hours, exceptions };
 }
 
-const datedExceptions = (swimDated, entryDated) => [
-  ...exceptionListForKind(swimDated, finHolidayDays, editionStart, editionUntil, "swim"),
-  ...(entryDated ? exceptionListForKind(entryDated, finHolidayDays, editionStart, editionUntil, "entry") : []),
+// `until` defaults to the shared edition end; a parser whose official
+// season + exception list prove February (Heinola, Tervakoski) passes its
+// own later end so the exception window matches its programme validity.
+const datedExceptions = (swimDated, entryDated, until = editionUntil) => [
+  ...exceptionListForKind(swimDated, finHolidayDays, editionStart, until, "swim"),
+  ...(entryDated ? exceptionListForKind(entryDated, finHolidayDays, editionStart, until, "entry") : []),
 ];
 
 // --- Hyvinkää Sveitsin uimala (indoor section only; outdoor pools closed
@@ -1661,7 +1726,17 @@ export function parseHollolaPool(html, source, id) {
 // line is guarded so a change forces re-review. Exceptions:
 // 21-22.12 12-19.30, 23-25.12 closed, 26-27.12 10-16,
 // 28-30.12 12-19.30, 31.12.2026-1.1.2027 closed, 6.1 10-16.
-// The 3.5.-30.5.2027 spring week lower on the page is not read.
+// February 2027 (checked 2026-12-12, C r12): the printed season runs to
+// 2.5.2027 and the Poikkeusajat list spans it — after 6.1 it jumps to
+// 26.3 closed, 29.3 10-16, 30.4 closed, 1.5 closed, then the
+// 3.5.-30.5.2027 week (9.5 closed) — with no February row and no FI
+// holiday in February, so the standing week holds every February date.
+// Edition therefore ends 2027-02-28 for this parser only; March-May is
+// NOT claimed (spring exceptions are pinned below, not emitted). The
+// whole list through the May week is pinned line-exact and any February
+// date token after the hours block throws, so a new February exception
+// row fails closed instead of being silently ignored.
+const heinolaUntil = "2027-02-28";
 export function heinolaPoolUrl(id) {
   return id === "fi-heinolan-uimahalli"
     ? "https://www.heinola.fi/hyvinvointi-ja-vapaa-aika/liikunta-ja-ulkoilu/uimahalli/uimahallin-aukioloajat/"
@@ -1669,7 +1744,7 @@ export function heinolaPoolUrl(id) {
 }
 export function parseHeinolaPool(html, source, id) {
   if (!heinolaPoolUrl(id)) throw new Error(`Not a Heinola pool: ${id}`);
-  assertEdition(source);
+  assertEdition(source, heinolaUntil);
   const lines = mainLines(html);
   requireText(lines, "Urheilukatu 3", "Heinola identity");
   requireText(lines, "18100 Heinola", "Heinola postcode");
@@ -1692,6 +1767,9 @@ export function parseHeinolaPool(html, source, id) {
       lines[head + 11] !== "Uimahallin ulko-ovi ja kassa suljetaan tuntia ennen ja allastiloista on poistuttava puoli tuntia ennen hallin sulkeutumista.") {
     throw new Error("Heinola aamu-uinti/exit lines changed");
   }
+  // Full season list pinned, spring rows and the May week included: an
+  // inserted February row shifts the slice and throws. The May week is
+  // pinned as proof of the season span, never emitted as hours.
   const expected = [
     "Poikkeusajat",
     "21.-22.12. klo 12-19.30 (ei aamu-uintia)",
@@ -1700,9 +1778,30 @@ export function parseHeinolaPool(html, source, id) {
     "28.-30.12. klo 12-19.30 (ei aamu-uintia)",
     "31.12.2026-1.1.2027 suljettu",
     "6.1. klo 10-16",
+    "26.3. suljettu",
+    "29.3. klo 10-16",
+    "30.4. suljettu",
+    "1.5. suljettu",
+    "3.5.-30.5.2027",
+    "ma 12-19.30",
+    "ti 8-14",
+    "ke 12-19.30",
+    "to 8-14",
+    "pe suljettu",
+    "la 10-16",
+    "su 10-16",
+    "Aamu-uinti tiistaisin ja torstaisin klo 6-8 sarjakortilla.",
+    "Uimahallin ulko-ovi ja kassa suljetaan tuntia ennen ja allastiloista on poistuttava puoli tuntia ennen hallin sulkeutumista.",
+    "Poikkeusajat",
+    "9.5. suljettu",
   ];
-  if (JSON.stringify(lines.slice(head + 12, head + 19)) !== JSON.stringify(expected)) {
+  if (JSON.stringify(lines.slice(head + 12, head + 12 + expected.length)) !== JSON.stringify(expected)) {
     throw new Error("Heinola exceptions changed");
+  }
+  // No February date may appear anywhere after the hours block, even
+  // appended past the pinned list.
+  if (lines.slice(head + 12).some(line => /\b\d{1,2}\.2\./u.test(line))) {
+    throw new Error("Heinola February exception appeared");
   }
   const dated = [
     ["2026-12-21", "12-19.30"], ["2026-12-22", "12-19.30"],
@@ -1722,12 +1821,17 @@ export function parseHeinolaPool(html, source, id) {
   checkWeekday("ma", "2026-12-21");
   checkWeekday("la", "2026-12-26");
   checkWeekday("ke", "2027-01-06");
+  // Pinned spring rows (proof of span only, not emitted): 26.3 Fri,
+  // 29.3 Mon, 30.4 Fri, 1.5 Sat, May week from Mon 3.5, 9.5 Sun.
+  checkWeekday("pe", "2027-03-26"); checkWeekday("ma", "2027-03-29");
+  checkWeekday("pe", "2027-04-30"); checkWeekday("la", "2027-05-01");
+  checkWeekday("ma", "2027-05-03"); checkWeekday("su", "2027-05-09");
   return {
     hours: [
-      hoursEntry("Yleisöuinti", "swim", week.map(slots => applyOffset(slots, -30)), editionStart, editionUntil, source),
-      hoursEntry("Kassa", "entry", week.map(slots => applyOffset(slots, -60)), editionStart, editionUntil, source),
+      hoursEntry("Yleisöuinti", "swim", week.map(slots => applyOffset(slots, -30)), editionStart, heinolaUntil, source),
+      hoursEntry("Kassa", "entry", week.map(slots => applyOffset(slots, -60)), editionStart, heinolaUntil, source),
     ],
-    exceptions: datedExceptions(swimDated, entryDated),
+    exceptions: datedExceptions(swimDated, entryDated, heinolaUntil),
   };
 }
 
@@ -2657,6 +2761,17 @@ export function parseLieksaPool(html, source, id, christmasHtml) {
 // 23.12 is not listed in POIKKEUS- JA ERIKOISPÄIVÄT and the page warns
 // one-off exceptions are announced separately → unconfirmed, never guessed.
 // Raw-verified 2026-12-12 (h1 "Tervakosken uimahalli", canonical = url).
+// February 2027 (checked 2026-12-12, C r12): printed season to
+// 30.5.2027; the season exception list's only February item is
+// pe 19.2.2027 Vesidisko (event inside ordinary hours, no hours change
+// stated), then vko 9 talviloma starts 1.3 (March, not claimed) and
+// spring rows 25.3/26.-29.3/31.3/5.5/6.5. No FI holiday in February, so
+// the standing week holds every February date. Edition therefore ends
+// 2027-02-28 for this parser only. Because the page warns one-off
+// exceptions are announced separately, the spring list from 19.2 is
+// pinned line-exact and any other February date token in the list
+// throws — a new February row fails closed, never silently ignored.
+const tervakoskiUntil = "2027-02-28";
 export function tervakoskiPoolUrl(id) {
   return id === "fi-tervakosken-uimahalli"
     ? "https://www.janakkala.fi/vapaa-aika-ja-matkailu/liikunta/tervakosken-uimahalli/"
@@ -2664,7 +2779,7 @@ export function tervakoskiPoolUrl(id) {
 }
 export function parseTervakoskiPool(html, source, id) {
   if (!tervakoskiPoolUrl(id)) throw new Error(`Not a Tervakoski pool: ${id}`);
-  assertEdition(source);
+  assertEdition(source, tervakoskiUntil);
   const lines = mainLines(html);
   requireText(lines, "Sisäänpääsy päättyy tuntia ennen sulkemisaikaa, uinti-, kuntosali- ja kahvioaika päättyy puoli tuntia ennen sulkemisaikaa.", "Tervakoski exit rule");
   const head = lines.findIndex(line => line === "Uimahallin aukioloajat Ma 31.8.2026- Su 30.5.2027");
@@ -2686,10 +2801,53 @@ export function parseTervakoskiPool(html, source, id) {
   requireText(lines, "Pe 1.1. 2027 suljettu", "Tervakoski 1.1");
   requireText(lines, "Ti 5.1.2027 aukiolo 6.00- 18.00", "Tervakoski 5.1");
   requireText(lines, "Ke 6.1.2027 suljettu", "Tervakoski 6.1");
+  // Spring span pinned line-exact from the only February item. The
+  // talviloma sub-item may render merged into the Vko 9 line (nested
+  // list item) or as its own line; both exact forms are accepted,
+  // anything else throws.
+  const listHead = lines.findIndex(line => line === "POIKKEUS- JA ERIKOISPÄIVÄT kaudella 2026-2027");
+  if (listHead < 0) throw new Error("Tervakoski exception list changed");
+  const spring = [
+    "Pe 19.2.2027 Vesidisko",
+    "Vko 9 1.3.- 7.3.2027 koululaisten talviloma, poikkeavat aukioloajat mahdollisia.",
+    "To 25.3.2027 aukiolo 6.00- 18.00",
+    "Pe 26.3.- Ma 29.3.2027 suljettu",
+    "Ke 31.3.2027 ohjaustoiminta peruttu 8.00-12.00, huoltotyöt.",
+    "Ke 5.5.2027 aukiolo 15-18.00",
+    "To 6.5.2027 suljettu",
+    "Kesäsulku alkaa ke 23.6.2027->",
+  ];
+  const talvilomaNote = "Viikon aikana uimahallikäynnin yhteydessä maksuton uimamatkamerkkien suoritus ja maksuttomat merkit, hyppytunnit ke klo 18.30-19.30 & pe klo 18.00-19.00";
+  const springAt = lines.indexOf(spring[0], listHead);
+  if (springAt < 0) throw new Error("Tervakoski spring exceptions changed");
+  const tailLines = lines.slice(springAt, springAt + spring.length + 1);
+  const merged = [spring[0], `${spring[1]} ${talvilomaNote}`, ...spring.slice(2)];
+  const separate = [spring[0], spring[1], talvilomaNote, ...spring.slice(2)];
+  if (JSON.stringify(tailLines.slice(0, merged.length)) !== JSON.stringify(merged) &&
+      JSON.stringify(tailLines.slice(0, separate.length)) !== JSON.stringify(separate)) {
+    throw new Error("Tervakoski spring exceptions changed");
+  }
+  // 19.2 vesidisko is the only February date allowed in the list; a new
+  // February row anywhere in it (even past the pinned slice) throws.
+  for (const line of lines.slice(listHead)) {
+    for (const match of line.matchAll(/\b(\d{1,2})\.2\./gu)) {
+      if (match[1] !== "19" || !line.startsWith("Pe 19.2.2027 Vesidisko")) {
+        throw new Error(`Tervakoski February exception appeared: ${line}`);
+      }
+    }
+  }
   checkWeekday("to", "2026-12-24"); checkWeekday("su", "2026-12-27");
   checkWeekday("ma", "2026-12-28"); checkWeekday("ke", "2026-12-30");
   checkWeekday("to", "2026-12-31"); checkWeekday("pe", "2027-01-01");
   checkWeekday("ti", "2027-01-05"); checkWeekday("ke", "2027-01-06");
+  // Pinned spring rows (proof of span only, not emitted): 19.2 Fri,
+  // talviloma Mon 1.3, 25.3 Thu, 26.3 Fri-29.3 Mon, 31.3 Wed, 5.5 Wed,
+  // 6.5 Thu, kesäsulku Wed 23.6.
+  checkWeekday("pe", "2027-02-19"); checkWeekday("ma", "2027-03-01");
+  checkWeekday("to", "2027-03-25"); checkWeekday("pe", "2027-03-26");
+  checkWeekday("ma", "2027-03-29"); checkWeekday("ke", "2027-03-31");
+  checkWeekday("ke", "2027-05-05"); checkWeekday("to", "2027-05-06");
+  checkWeekday("ke", "2027-06-23");
   const hallDated = new Map([
     ["2026-12-24", []], ["2026-12-25", []], ["2026-12-26", []], ["2026-12-27", []],
     ["2026-12-28", [parseInterval("14-20")]], ["2026-12-29", [parseInterval("14-20")]],
@@ -2699,10 +2857,10 @@ export function parseTervakoskiPool(html, source, id) {
   const swimDated = new Map([...hallDated].map(([d, s]) => [d, applyOffset(s, -30)]));
   const entryDated = new Map([...hallDated].map(([d, s]) => [d, applyOffset(s, -60)]));
   const hours = [
-    hoursEntry("Yleisöuinti", "swim", week.map(slots => applyOffset(slots, -30)), editionStart, editionUntil, source),
-    hoursEntry("Sisäänpääsy", "entry", week.map(slots => applyOffset(slots, -60)), editionStart, editionUntil, source),
+    hoursEntry("Yleisöuinti", "swim", week.map(slots => applyOffset(slots, -30)), editionStart, tervakoskiUntil, source),
+    hoursEntry("Sisäänpääsy", "entry", week.map(slots => applyOffset(slots, -60)), editionStart, tervakoskiUntil, source),
   ];
-  return { hours, exceptions: datedExceptions(swimDated, entryDated) };
+  return { hours, exceptions: datedExceptions(swimDated, entryDated, tervakoskiUntil) };
 }
 
 // --- Mänttä (Mänttä-Vilppula): manttavilppula.fi …/uimahalli/

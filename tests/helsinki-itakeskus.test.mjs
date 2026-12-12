@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { itakeskusHoursUrl, itakeskusPoolId } from "../scripts/helsinki-itakeskus-pool-hours.mjs";
+import { itakeskusHoursUrl, itakeskusPoolId, parseItakeskusPool } from "../scripts/helsinki-itakeskus-pool-hours.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 
 // Trimmed fixture from the Helsinki Service Map (41835), 10 December 2026.
@@ -37,6 +37,12 @@ test("Itäkeskus separates access, swim end, 50 m pool division and holiday unce
   const section = result.facilities[0].sections[0];
   const [swim, entry, longCourse] = section.hours;
   assert.equal(section.sources.hours.checkedAt, now.toISOString());
+  // February gate (C 1117 r9): "valid for the time being" + no
+  // February exception/holiday, so all three programmes run to
+  // 2027-02-28 and no February exception is emitted.
+  assert.deepEqual(section.hours.map(h => h.validTo),
+    ["2027-02-28", "2027-02-28", "2027-02-28"]);
+  assert.equal(section.exceptions.some(x => x.from >= "2027-02-01"), false);
   assert.deepEqual(swim.week[5], [{ start: 480, end: 1290 }]);
   assert.deepEqual(entry.week[5], [{ start: 480, end: 1230 }]);
   assert.equal(longCourse.poolLength, 50);
@@ -56,16 +62,38 @@ test("Itäkeskus keeps last-good data and timestamps when the source changes or 
   const prior = await refresh(fixture, html);
   const section = prior.facilities[0].sections[0];
   const tomorrow = new Date("2026-12-11T20:59:31.962Z");
-  const expiredLocal = new Date("2027-01-31T22:05:00Z");
+  // 2027-02-28T22:05Z is already 1.3 in Helsinki: March not claimed.
+  const expiredLocal = new Date("2027-02-28T22:05:00Z");
   for (const [body, time] of [
     [html.replace("swimming clubs", "public swimmers"), tomorrow],
     [html.replace("Entry until 8:30 pm.", "Entry until 8:00 pm."), tomorrow],
     [html.replace("Christmas Day: Dec. 25, 2026 closed", ""), tomorrow],
+    // A February exception inside the timetable paragraph breaks the
+    // exact edition pin; one in a separate paragraph trips the
+    // February-date token scan. Both preserve last-good.
+    [html.replace("Date period: Jan. 1, 2027 closed",
+      "Date period: Jan. 1, 2027 closed\nDate period: Feb. 15, 2027 closed"), tomorrow],
+    [`${html}\n<p>Maintenance break 15.2.2027, hall closed.</p>`, tomorrow],
+    [`${html}\n<p>Poikkeusaukiolo helmikuussa ilmoitetaan myöhemmin.</p>`, tomorrow],
     [html, expiredLocal],
   ]) {
     const result = await refresh(prior, body, time);
     assert.deepEqual(result.facilities[0].sections[0], section);
   }
+});
+
+test("Itäkeskus February edition parses in February and stops at 28.2", () => {
+  const source = { url: itakeskusHoursUrl, checkedAt: "2027-02-15T10:00:00Z" };
+  const parsed = parseItakeskusPool(html, source);
+  assert.deepEqual(parsed.hours.map(h => [h.label, h.kind, h.validTo]), [
+    ["Yleisöuinti", "swim", "2027-02-28"],
+    ["Kassan aukiolo", "entry", "2027-02-28"],
+    ["Yleisöuinti 50 m", "swim", "2027-02-28"],
+  ]);
+  assert.equal(parseItakeskusPool(html,
+    { ...source, checkedAt: "2027-02-28T10:00:00Z" }).hours[0].validTo, "2027-02-28");
+  assert.throws(() => parseItakeskusPool(html,
+    { ...source, checkedAt: "2027-03-01T10:00:00Z" }), /requires review/u);
 });
 
 test("Itäkeskus reviewed facts reach an existing live section even when refresh is unavailable", async () => {

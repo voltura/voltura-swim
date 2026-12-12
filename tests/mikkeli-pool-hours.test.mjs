@@ -44,6 +44,13 @@ test("Mikkeli publishes only supported facility swimming and exact 2026–27 dat
   assert.deepEqual(hoursFor(nais, nais.hours[0], "2027-01-01"), []);
   assert.equal(hoursFor(nais, nais.hours[0], "2027-01-07"), null);
   assert.ok([rant, nais].every(data => !data.hours.some(group => group.kind === "entry")));
+  // Entry exceptions mirror the seeded Christmas rows so refresh cannot
+  // erase proven last-entry times (ticket sales end close-60).
+  const entry = (value, date) => value.exceptions.find(e => e.kind === "entry" && e.from === date)?.intervals;
+  assert.deepEqual(entry(rant, "2026-12-24"), []);
+  assert.deepEqual(entry(rant, "2026-12-28"), [{start:660,end:1170}]);
+  assert.deepEqual(entry(rant, "2026-12-31"), [{start:660,end:900}]);
+  assert.deepEqual(entry(rant, "2027-01-06"), [{start:660,end:1020}]);
   assert.ok([rant, nais].every(data => data.hours[0].facilityOnly));
 });
 

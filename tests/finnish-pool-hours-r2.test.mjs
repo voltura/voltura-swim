@@ -119,6 +119,7 @@ const wintteriHtml = `<main>
 <p>1.1. Uudenvuodenpäivä</p></main>`;
 
 const savitaipaleHtml = `<main>
+<p>Ma 21.12. kynttiläuinti klo 15 - 19, normaali uimahallimaksu.</p>
 <p>Savitaipaleen uimahallin aukioloajat 31.8.2026-13.6.2027</p>
 <ul><li>Maanantai klo 15.00-19.00</li><li>Tiistai klo 6.00 - 9.00</li><li>Keskiviikko klo 15.00 - 20.00</li><li>Torstai klo 6.00 - 9.00</li><li>Perjantai klo 15.00 - 19.00</li><li>Lauantai klo 12.00 - 18.00</li></ul>
 <p>Uintiaika päättyy 30 min ennen uimahallin sulkemisaikaa. Uintiaika on 1,5 tuntia.</p>
@@ -298,8 +299,28 @@ test("Savitaipale handles Sunday closed, the 26.12 free swim and the 1.1 typo", 
   assert.deepEqual(findException(exceptions, "2027-01-06", "swim").intervals, []);
   assert.equal(findException(exceptions, "2026-12-23", "swim").unconfirmed, true);
   assert.equal(findException(exceptions, "2026-12-31", "swim").unconfirmed, true);
-  // Out-of-window 2027 exceptions are allow-listed but never emitted.
+  // 21.12 candle swim: unconfirmed, never the normal Monday session.
+  assert.equal(findException(exceptions, "2026-12-21", "swim").unconfirmed, true);
+  assert.throws(() => parseSavitaipalePool(
+    savitaipaleHtml.replace("kynttiläuinti klo 15 - 19", "kynttiläuinti klo 15 - 20"),
+    source, "fi-savitaipaleen-uimahalli"), /21\.12 candle/u);
+  // February gate: season heading + Dec-May exception list with no
+  // February row carry the edition to 2027-02-28; spring rows are
+  // allow-listed but never emitted, and a February row throws.
+  assert.equal(swim.validTo, "2027-02-28");
   assert.equal(exceptions.some(item => item.from >= "2027-02-01"), false);
+  assert.throws(() => parseSavitaipalePool(
+    savitaipaleHtml.replace("</main>", "<p>ma 15.2.2027 suljettu, talviloma</p></main>"),
+    source, "fi-savitaipaleen-uimahalli"), /unlisted dated line "ma 15\.2\.2027/u);
+  assert.throws(() => parseSavitaipalePool(
+    savitaipaleHtml.replace("31.8.2026-13.6.2027", "31.8.2026-31.1.2027"),
+    source, "fi-savitaipaleen-uimahalli"), /season heading/u);
+  assert.equal(parseSavitaipalePool(savitaipaleHtml,
+    { ...source, checkedAt: "2027-02-28T10:00:00Z" },
+    "fi-savitaipaleen-uimahalli").hours[0].validTo, "2027-02-28");
+  assert.throws(() => parseSavitaipalePool(savitaipaleHtml,
+    { ...source, checkedAt: "2027-03-01T10:00:00Z" },
+    "fi-savitaipaleen-uimahalli"), /needs review/u);
 });
 
 test("Kitee closes Friday, ends the edition 2026-12-31, and keeps morning swims", () => {
@@ -349,15 +370,28 @@ test("Ilomantsi throws when the Christmas week drifts from the normal week", () 
   assert.throws(() => parseIlomantsiPool(ilomantsiHtml.replace("ma 21.12. klo 14.00-20.00", "ma 21.12. klo 12.00-20.00"), source, "fi-ilomantsin-uimahalli"), /drifted from normal week/);
 });
 
-test("Luumäki week is the swim week with no offset", () => {
-  const { hours: [swim], exceptions } = parseLuumakiPool(luumakiHtml, source, "fi-luumaen-palvelukeskuksen-allasosasto");
+test("Luumäki week is the swim week with no offset, capped at the seeded 22.12 proof", () => {
+  const id = "fi-luumaen-palvelukeskuksen-allasosasto";
+  const { hours: [swim], exceptions } = parseLuumakiPool(luumakiHtml, source, id);
   assert.deepEqual(swim.week[0], [{ start: 840, end: 1140 }]);
   assert.deepEqual(swim.week[4], [{ start: 600, end: 1020 }]);
   assert.deepEqual(swim.week[5], [{ start: 510, end: 780 }]);
   assert.deepEqual(swim.week[6], [{ start: 600, end: 840 }]);
-  assert.equal(swim.validTo, "2027-01-31");
-  assert.equal(findException(exceptions, "2026-12-25", "swim").unconfirmed, true);
-  assert.equal(findException(exceptions, "2027-01-01", "swim").unconfirmed, true);
+  // Seed/collector mismatch closed (worker-c-1117-r1 flag): the
+  // "YLEISET VUOROT 2026" week has no Christmas/2027 proof, so the
+  // parser itself stops at 2026-12-22 instead of editionUntil
+  // 2027-01-31 — on every path, not only the municipal-winter
+  // wrapper. No holiday exception is invented past the cap.
+  assert.equal(swim.validTo, "2026-12-22");
+  assert.deepEqual(exceptions, []);
+  // A refresh after the cap throws fail-closed (last-good kept),
+  // and a page flipped to a 2027 heading throws for review instead
+  // of silently rolling the 2026 week into January.
+  assert.throws(() => parseLuumakiPool(luumakiHtml,
+    { ...source, checkedAt: "2026-12-23T09:00:00Z" }, id), /next edition/);
+  assert.throws(() => parseLuumakiPool(
+    luumakiHtml.replace("YLEISET VUOROT 2026", "YLEISET VUOROT 2027"), source, id),
+    /Luumäki shifts heading/);
 });
 
 test("Teuva image transcription is kept and records the 21.12–4.1 closure", () => {
@@ -557,6 +591,8 @@ const tanhuvaaraHtml = `<main>
 <p>to 24.12. klo 10:00-16:00</p><p>pe 25.12. klo 12:00-20:00</p><p>la 26.12. klo 12:00-20:00</p>
 <p>Vuodenvaihteen aukioloajat:</p>
 <p>To 31.12. klo 11:00-17:30</p><p>Pe 1.1.2027 klo 11:00-17:30</p>
+<p>Kynttiläuinnit:</p>
+<p>ke 23.12. klo 19.15-20.30 (altailta poistuminen 20.30)</p>
 <p>Sport Spa suljettuna 11.-12.1.2027 huoltotöiden vuoksi.</p>
 <p>Uintiaika päättyy 30 minuuttia ennen sulkemista.</p>
 </main>`;
@@ -580,7 +616,7 @@ test("Linnoitus: hall week minus swim/entry cutoffs, Christmas closed, 6.1 uncon
     source, "fi-linnoituksen-uimahalli"), /Linnoitus Christmas/);
 });
 
-test("Tanhuvaara: open Christmas, 23.12/6.1 unconfirmed, maintenance closure", () => {
+test("Tanhuvaara: open Christmas, 23.12 candle swim to 20:30, 6.1 unconfirmed, maintenance closure", () => {
   const { hours, exceptions } = parseTanhuvaaraPool(tanhuvaaraHtml, source, "fi-tanhuvaara-sport-spa");
   assert.equal(hours.length, 1);
   assert.deepEqual(hours[0].week[0], [{ start: 960, end: 1200 }]);
@@ -589,10 +625,16 @@ test("Tanhuvaara: open Christmas, 23.12/6.1 unconfirmed, maintenance closure", (
   assert.deepEqual(findException(exceptions, "2026-12-24", "swim").intervals, [{ start: 600, end: 930 }]);
   assert.deepEqual(findException(exceptions, "2026-12-25", "swim").intervals, [{ start: 720, end: 1170 }]);
   assert.deepEqual(findException(exceptions, "2027-01-01", "swim").intervals, [{ start: 660, end: 1020 }]);
-  assert.equal(findException(exceptions, "2026-12-23", "swim").unconfirmed, true);
+  // Byte-equal to the catalogue seed row: standing Wed opening 16:00,
+  // candle swim extends pool exit to 20:30 (normal swim ends 20:00).
+  assert.deepEqual(findException(exceptions, "2026-12-23", "swim"),
+    { from: "2026-12-23", to: "2026-12-23", kind: "swim", intervals: [{ start: 960, end: 1230 }] });
   assert.equal(findException(exceptions, "2027-01-06", "swim").unconfirmed, true);
   assert.deepEqual(findException(exceptions, "2027-01-11", "swim").intervals, []);
   assert.deepEqual(findException(exceptions, "2027-01-12", "swim").intervals, []);
+  assert.throws(() => parseTanhuvaaraPool(
+    tanhuvaaraHtml.replace("ke 23.12. klo 19.15-20.30 (altailta poistuminen 20.30)", "ke 23.12. klo 19.15-20.00"),
+    source, "fi-tanhuvaara-sport-spa"), /Tanhuvaara candle swim/u);
 });
 
 const hyvinkaaHtml = `<main><p>Teerimäenkatu 6, 05900 Hyvinkää</p><p>Aukioloajat</p>
@@ -772,7 +814,14 @@ const heinolaHtml=`<main><p>Uimahallin yhteystiedot</p><p>Urheilukatu 3</p><p>18
 <p>Poikkeusajat</p>
 <p>21.-22.12. klo 12-19.30 (ei aamu-uintia)</p><p>23.-25.12. suljettu</p>
 <p>26.-27.12. klo 10-16</p><p>28.-30.12. klo 12-19.30 (ei aamu-uintia)</p>
-<p>31.12.2026-1.1.2027 suljettu</p><p>6.1. klo 10-16</p></main>`;
+<p>31.12.2026-1.1.2027 suljettu</p><p>6.1. klo 10-16</p>
+<p>26.3. suljettu</p><p>29.3. klo 10-16</p><p>30.4. suljettu</p><p>1.5. suljettu</p>
+<p>3.5.-30.5.2027</p>
+<p>ma 12-19.30</p><p>ti 8-14</p><p>ke 12-19.30</p><p>to 8-14</p><p>pe suljettu</p>
+<p>la 10-16</p><p>su 10-16</p>
+<p>Aamu-uinti tiistaisin ja torstaisin klo 6-8 sarjakortilla.</p>
+<p>Uimahallin ulko-ovi ja kassa suljetaan tuntia ennen ja allastiloista on poistuttava puoli tuntia ennen hallin sulkeutumista.</p>
+<p>Poikkeusajat</p><p>9.5. suljettu</p></main>`;
 {
   const {hours:[swim,entry],exceptions}=parseHeinolaPool(heinolaHtml,source,"fi-heinolan-uimahalli");
   assert.deepEqual(swim.week[0],[{start:720,end:1140}]);
@@ -781,8 +830,22 @@ const heinolaHtml=`<main><p>Uimahallin yhteystiedot</p><p>Urheilukatu 3</p><p>18
   assert.deepEqual(findException(exceptions,"2026-12-22","swim").intervals,[{start:720,end:1140}]);
   assert.deepEqual(findException(exceptions,"2026-12-25","entry").intervals,[]);
   assert.equal(exceptions.some(i=>i.unconfirmed),false);
+  // February gate (C r12): season to 2.5.2027 + exception list spans it
+  // with no February row, so validity runs to 2027-02-28 only; spring
+  // rows are pinned, never emitted.
+  assert.equal(swim.validTo,"2027-02-28");
+  assert.equal(entry.validTo,"2027-02-28");
+  assert.equal(exceptions.some(i=>i.from>="2027-02-01"),false);
   assert.throws(()=>parseHeinolaPool(heinolaHtml.replace("sarjakortilla","yleisölle"),source,"fi-heinolan-uimahalli"),/aamu-uinti/);
-  
+  // A new February row in the list, appended past it, or a moved spring
+  // row all throw.
+  assert.throws(()=>parseHeinolaPool(heinolaHtml.replace("<p>26.3. suljettu</p>","<p>15.2. suljettu</p><p>26.3. suljettu</p>"),source,"fi-heinolan-uimahalli"),/exceptions changed/);
+  assert.throws(()=>parseHeinolaPool(heinolaHtml.replace("</main>","<p>15.2. suljettu</p></main>"),source,"fi-heinolan-uimahalli"),/February exception/);
+  assert.throws(()=>parseHeinolaPool(heinolaHtml.replace("29.3. klo 10-16","29.3. suljettu"),source,"fi-heinolan-uimahalli"),/exceptions changed/);
+  // Edition gate: 28.2 still parses, 1.3 throws (March not claimed).
+  assert.equal(parseHeinolaPool(heinolaHtml,{...source,checkedAt:"2027-02-28T10:00:00Z"},"fi-heinolan-uimahalli").hours[0].validTo,"2027-02-28");
+  assert.throws(()=>parseHeinolaPool(heinolaHtml,{...source,checkedAt:"2027-03-01T10:00:00Z"},"fi-heinolan-uimahalli"),/needs review/);
+
 }
 });
 
@@ -1057,9 +1120,17 @@ const tervakoskiHtml = `<main>
 <p>Ke 15.00- 20.30, vesijumpat klo 9:30 – 10:00 ja 10:15-10:45</p>
 <p>To 6.00- 20.30</p><p>Pe 6.00- 20.30</p><p>La 11.00- 16.00</p>
 <p>Sisäänpääsy päättyy tuntia ennen sulkemisaikaa, uinti-, kuntosali- ja kahvioaika päättyy puoli tuntia ennen sulkemisaikaa.</p>
+<p>POIKKEUS- JA ERIKOISPÄIVÄT kaudella 2026-2027</p>
 <p>To 24.12- Su 27.12. suljettu</p><p>Ma-Ke 28.-30.12. aukiolo 14.00-20.00</p>
 <p>To 31.12. aukiolo 12.00-18.00</p><p>Pe 1.1. 2027 suljettu</p>
-<p>Ti 5.1.2027 aukiolo 6.00- 18.00</p><p>Ke 6.1.2027 suljettu</p></main>`;
+<p>Ti 5.1.2027 aukiolo 6.00- 18.00</p><p>Ke 6.1.2027 suljettu</p>
+<p>Pe 19.2.2027 Vesidisko</p>
+<p>Vko 9 1.3.- 7.3.2027 koululaisten talviloma, poikkeavat aukioloajat mahdollisia.</p>
+<p>Viikon aikana uimahallikäynnin yhteydessä maksuton uimamatkamerkkien suoritus ja maksuttomat merkit, hyppytunnit ke klo 18.30-19.30 & pe klo 18.00-19.00</p>
+<p>To 25.3.2027 aukiolo 6.00- 18.00</p><p>Pe 26.3.- Ma 29.3.2027 suljettu</p>
+<p>Ke 31.3.2027 ohjaustoiminta peruttu 8.00-12.00, huoltotyöt.</p>
+<p>Ke 5.5.2027 aukiolo 15-18.00</p><p>To 6.5.2027 suljettu</p>
+<p>Kesäsulku alkaa ke 23.6.2027-></p></main>`;
 const manttaHtml = `<main>
 <p>Aukioloajat (ei koske poikkeusaukioloaikoja):</p>
 <p>MAANANTAI (Suljettu)*</p><p>TIISTAI 6.30 – 20.00 (21)</p>
@@ -1088,6 +1159,36 @@ test("Tervakoski swim/entry split, Sunday closed, 23.12 unconfirmed", () => {
   assert.equal(findException(exceptions, "2026-12-23", "swim").unconfirmed, true);
   assert.deepEqual(findException(exceptions, "2026-12-28", "swim").intervals, [{ start: 840, end: 1170 }]);
   assert.throws(() => parseTervakoskiPool(tervakoskiHtml.replace("La 11.00- 16.00", "La 11.00- 16.00</p><p>Su 11.00- 16.00"), source, "fi-tervakosken-uimahalli"));
+  // February gate (C r12): season to 30.5.2027, only February item is
+  // 19.2 vesidisko inside ordinary hours, talviloma starts 1.3 — so
+  // validity runs to 2027-02-28 only, spring rows pinned not emitted.
+  assert.equal(hours[0].validTo, "2027-02-28");
+  assert.equal(hours[1].validTo, "2027-02-28");
+  assert.equal(exceptions.some(i => i.from >= "2027-02-01"), false);
+  // Nested-list rendering (talviloma note merged into the Vko 9 line)
+  // parses identically.
+  const merged = tervakoskiHtml.replace(
+    "mahdollisia.</p>\n<p>Viikon aikana", "mahdollisia. Viikon aikana");
+  assert.equal(parseTervakoskiPool(merged, source, "fi-tervakosken-uimahalli").hours[0].validTo, "2027-02-28");
+  // A new February row, a moved spring row, or a changed vesidisko row
+  // all throw.
+  assert.throws(() => parseTervakoskiPool(tervakoskiHtml.replace(
+    "<p>Pe 19.2.2027 Vesidisko</p>", "<p>Ma 15.2.2027 suljettu</p><p>Pe 19.2.2027 Vesidisko</p>"),
+    source, "fi-tervakosken-uimahalli"), /February exception/);
+  assert.throws(() => parseTervakoskiPool(tervakoskiHtml.replace(
+    "</main>", "<p>Ma 15.2.2027 suljettu</p></main>"),
+    source, "fi-tervakosken-uimahalli"), /February exception/);
+  assert.throws(() => parseTervakoskiPool(tervakoskiHtml.replace(
+    "To 25.3.2027 aukiolo 6.00- 18.00", "To 25.3.2027 suljettu"),
+    source, "fi-tervakosken-uimahalli"), /spring exceptions changed/);
+  assert.throws(() => parseTervakoskiPool(tervakoskiHtml.replace(
+    "Pe 19.2.2027 Vesidisko", "Pe 19.2.2027 suljettu"),
+    source, "fi-tervakosken-uimahalli"), /spring exceptions changed|February exception/);
+  // Edition gate: 28.2 still parses, 1.3 throws (talviloma not claimed).
+  assert.equal(parseTervakoskiPool(tervakoskiHtml,
+    { ...source, checkedAt: "2027-02-28T10:00:00Z" }, "fi-tervakosken-uimahalli").hours[0].validTo, "2027-02-28");
+  assert.throws(() => parseTervakoskiPool(tervakoskiHtml,
+    { ...source, checkedAt: "2027-03-01T10:00:00Z" }, "fi-tervakosken-uimahalli"), /needs review/);
 });
 test("Mänttä parenthesis is hall closing; .docx Mondays open", () => {
   const { hours, exceptions } = parseManttaPool(manttaHtml, source, "fi-mantan-uimahalli");

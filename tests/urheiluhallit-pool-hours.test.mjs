@@ -76,6 +76,11 @@ test("Urheiluhallit shares six holiday rules without promoting gym, admission or
       assert.deepEqual(hoursFor(section, section.hours[0], date), []);
       assert.deepEqual(plan(venue,date,780),[]);
     }
+    // 23.12 is unlisted in the operator holiday list (no
+    // unlisted=normal rule): unconfirmed at every hall, preserving
+    // the Kontula seed row across refresh.
+    assert.deepEqual(section.exceptions.filter(e=>e.from==="2026-12-23"),
+      [{from:"2026-12-23",to:"2026-12-23",kind:"swim",unconfirmed:true}]);
     assert.equal(plan(venue,"2026-12-31",989)[0].end,990);
     assert.equal(plan(venue,"2026-12-31",989)[0].lastEntry,undefined);
     assert.deepEqual(plan(venue,"2026-12-31",990),[]);
@@ -93,7 +98,10 @@ test("The venue-specific school boundary keeps Kallio conservative and Kontula g
   assert.equal(plan(kallio,"2026-12-16",509)[0].end,510);
   assert.deepEqual(plan(kallio,"2026-12-16",510),[]);
   assert.equal(plan(kallio,"2026-12-16",840)[0].start,840);
-  for (const date of ["2026-12-23", "2026-12-30", "2026-12-31"]) {
+  // 23.12 unconfirmed (unlisted): no confirmed window at all.
+  assert.deepEqual(plan(kallio,"2026-12-23",600),[]);
+  assert.deepEqual(plan(kallio,"2026-12-23",840),[]);
+  for (const date of ["2026-12-30", "2026-12-31"]) {
     assert.deepEqual(plan(kallio,date,600),[]);
     assert.equal(plan(kallio,date,840)[0].start,840);
   }

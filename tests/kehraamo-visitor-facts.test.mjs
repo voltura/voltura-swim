@@ -27,7 +27,8 @@ test("Kehräämö visitor facts carry to live without creating a swim timetable"
   delete old.amenities.accessible;
   const next = (await collect(prior, reviewed)).facilities[0].sections[0];
   assert.deepEqual(next.hours, []);
-  assert.deepEqual(next.exceptions, []);
+  assert.deepEqual(next.exceptions, before.exceptions);
+  assert.ok(next.exceptions.every(e=>e.unconfirmed && !e.intervals));
   assert.deepEqual(next.holidays, []);
   assert.deepEqual(next.pools, before.pools);
   assert.deepEqual(next.sources.hours, before.sources.hours);
