@@ -809,4 +809,289 @@ export const danishDecemberPages = [
       accessible: "I begge svømmehaller er der adgangsfrit niveau for borger med handicap, således at alle kan komme niveau-frit fra indgang til bassiner.",
     },
   }],
+  ["dk-aqua-forum", {
+    website: "https://forumhorsens.dk/aqua-forum/",
+    url: "https://forumhorsens.dk/information/cafeen/",
+    title: "Caféen - Forum Horsens",
+    heading: "Caféen",
+    proof: {
+      cafe: "Henvendelser til cafeen sker via mail",
+    },
+  }],
+  ["dk-arden-svoemmehal", {
+    website: "https://arden-hallerne.dk/DK/Sv%C3%B8mmehal.aspx",
+    url: "https://arden-hallerne.dk/DK/Fitness.aspx",
+    title: "Arden Fitness - arden-hallerne.dk",
+    proof: {
+      gym: "Træning i Arden Fitness",
+    },
+  }],
+  ["dk-arden-svoemmehal", {
+    website: "https://arden-hallerne.dk/DK/Sv%C3%B8mmehal.aspx",
+    url: "https://arden-hallerne.dk/DK/Caf%C3%A9%20Forbr%C3%A6ndingen.aspx",
+    title: "Café Forbrændingen - arden-hallerne.dk",
+    proof: {
+      cafe: "Vores café og køkken 'Forbrændingen' ligger i hjertet af vores",
+    },
+  }],
+  ["dk-dgi-huset-vejle", {
+    website: "https://dgihusetvejle.dk/om-os/aabningstider/aabningstider-svoemmehallen",
+    url: "https://dgihusetvejle.dk/om-os/cafe-og-koekken",
+    title: "Café og køkken",
+    proof: {
+      cafe: "I caféen handler det om mere end at stille sulten. Her er der plads til den hurtige kaffe",
+    },
+  }],
+  ["dk-dgi-huset-vejle", {
+    website: "https://dgihusetvejle.dk/om-os/aabningstider/aabningstider-svoemmehallen",
+    url: "https://dgihusetvejle.dk/vand-og-motion/medlemskaber-og-priser/svoemmehal-og-fitness",
+    title: "Svømmehal og fitness",
+    heading: "Svømmehal og fitness",
+    proof: {
+      gym: "Et fleksibelt medlemskab med adgang til fitness og svømmehal",
+    },
+  }],
+  ["dk-dgi-huset-vordingborg", {
+    website: "https://dgihusetvordingborg.dk/",
+    url: "https://dgihusetvordingborg.dk/motion-idraet/fitness/",
+    title: "Fitness | DGI Huset Vordingborg",
+    heading: "Fitness",
+    proof: {
+      gym: "Velkommen til fitnesscenteret i DGI Huset Vordingborg!",
+    },
+  }],
+  ["dk-dgi-huset-vordingborg", {
+    website: "https://dgihusetvordingborg.dk/",
+    url: "https://dgihusetvordingborg.dk/fest-mad/cafe/",
+    title: "Café | DGI Huset Vordingborg",
+    heading: "Café",
+    proof: {
+      cafe: "Velkommen til caféen i DGI Huset Vordingborg",
+    },
+  }],
+  ["dk-koege-svoemmeland", {
+    website: "https://svoemmeland.dk/",
+    url: "https://svoemmeland.dk/fitness",
+    title: "Fitness",
+    proof: {
+      gym: "Vores hyggelige motionscenter på 1. sal over damernes omklædningsrum",
+    },
+  }],
+  ["dk-koege-svoemmeland", {
+    website: "https://svoemmeland.dk/",
+    url: "https://svoemmeland.dk/boblebad.6603.aspx",
+    title: "Boblebad",
+    proof: {
+      hotTub: "36º varmt vand Her er masser af bobler",
+    },
+  }],
+  ["dk-koege-svoemmeland", {
+    website: "https://svoemmeland.dk/",
+    url: "https://svoemmeland.dk/saunagus",
+    title: "SaunaGus i Køge Svømmeland",
+    proof: {
+      sauna: "hældes forsigtigt på saunaovnen og duftene spreder i saunaen.",
+    },
+  }],
+  ["dk-koege-svoemmeland", {
+    website: "https://svoemmeland.dk/",
+    url: "https://svoemmeland.dk/vandgymnastik.8672.aspx",
+    title: "VandGymnastik",
+    proof: {
+      classes: "Vandgymnastik er en motionsform der kombinerer muskel- og ledtræning",
+    },
+  }],
+  ["dk-koege-svoemmeland", {
+    website: "https://svoemmeland.dk/",
+    url: "https://svoemmeland.dk/cafe-bassinkanten.7209.aspx",
+    title: "Café Bassinkanten",
+    proof: {
+      cafe: "I Køge Svømmeland byder Café Bassinkanten på lidt lækkert at spise og drikke.",
+    },
+  }],
+  ["dk-roskildebadet", {
+    website: "https://www.roskildebadene.dk/da-dk/",
+    url: "https://www.roskildebadene.dk/da-dk/aktiviteter/aqua-baby/",
+    title: "Aqua Baby - Roskilde Badet",
+    heading: "Aqua Baby",
+    proof: {
+      babysim: "Aqua Baby hold: 2 – 7 mdr. 6 – 12 mdr.",
+    },
+  }],
+  ["dk-spektrum-odder-svoemmehal", {
+    website: "https://spektrumodder.dk/svoemmehallen/",
+    url: "https://spektrumodder.dk/cafeen/",
+    title: "Café i Spektrum Odder | Mad & Drikke",
+    heading: "Spektrum Café – god mad fra eget køkken",
+    proof: {
+      cafe: "Spektrum Café – god mad fra eget køkken",
+    },
+  }],
+  ["dk-svoemmehallen-i-gudenaacenteret", {
+    website: "https://gudenaacenteret.dk/svoemmehal/",
+    url: "https://gudenaacenteret.dk/cafe/",
+    title: "Café | Gudenåcenteret",
+    heading: "Café Gudenåcenteret",
+    proof: {
+      cafe: "Caféen i Gudenåcenteret drives af Tørring",
+    },
+  }],
+  ["dk-sydthy", {
+    website: "https://www.sydthykurbad.dk/aabningstider-sydthy-kurbad",
+    url: "https://www.sydthykurbad.dk/sauna-omraade",
+    title: "Saunaområde — Sydthy Kurbad",
+    proof: {
+      sauna: "Saunaområdet er en oase af afslapning og velvære",
+    },
+  }],
+  ["dk-sydthy", {
+    website: "https://www.sydthykurbad.dk/aabningstider-sydthy-kurbad",
+    url: "https://www.sydthykurbad.dk/cafe",
+    title: "Café — Sydthy Kurbad",
+    proof: {
+      cafe: "I caféen kan du forudbestille lækre anretninger",
+    },
+  }],
+  ["dk-vallensbaek-vand-og-idraetsby", {
+    website: "https://vandogidraetsby.vallensbaek.dk/svoemmehallen/aabningstider-og-priser",
+    url: "https://vandogidraetsby.vallensbaek.dk/cafe",
+    title: "Café Trophies",
+    heading: "Café Trophies",
+    proof: {
+      cafe: "Café Trophies er et oplagt sted at mødes før og efter træning.",
+    },
+  }],
+  ["dk-water-wellness-randers", {
+    website: "https://www.waterwellness.dk/",
+    url: "https://www.waterwellness.dk/wellness",
+    title: "Wellnessområdet i - Water & Wellness Randers",
+    proof: {
+      sauna: "Oplev total afslapning med vores fem unikke saunaer",
+    },
+  }],
+  ["dk-dgi-huset-vordingborg", {
+    website: "https://dgihusetvordingborg.dk/",
+    url: "https://dgihusetvordingborg.dk/aquahold/",
+    title: "AquaHold | DGI Huset Vordingborg",
+    heading: "AquaHold",
+    proof: {
+      classes: "I Vandhuset tilbyder vi en række forskellige AquaHold i både sports- og terapibassinet.",
+      sauna: "saunagus , som kombinerer sauna og aromaterapi",
+      babysim: "Babyplask Øvelser over og under vand, som udvikler og styrker din babys sanser og motorik",
+    },
+  }],
+  ["dk-east-kilbride-badet", {
+    website: "https://www.eastkilbride.dk/",
+    url: "https://www.eastkilbride.dk/aktiviteter/vandgymnastik/",
+    title: "Vandgymnastik - East Kilbride Badet",
+    proof: {
+      classes: "Vandgymnastik i East Kilbride Badet er et åbent hold",
+    },
+  }],
+  ["dk-flintholm-svoemmehal", {
+    website: "https://frederiksbergbadene.frederiksberg.dk/flintholm-svoemmehal",
+    url: "https://frederiksbergbadene.frederiksberg.dk/baby-og-holdsvoemning",
+    title: "Baby- og holdsvømning",
+    heading: "Baby- og holdsvømning",
+    proof: {
+      babysim: "I Flintholm Svømmehal benyttes varmtvandsbassinet til holdundervisning.",
+    },
+  }],
+  ["dk-gigantium-svoemmehal", {
+    website: "https://gigantium.dk/svoemmehal/",
+    url: "https://gigantium.dk/baby-og-smaaboerns-svoemning/",
+    title: "Baby- og småbørnssvømning – Gigantium",
+    heading: "Baby- og småbørnssvømning",
+    proof: {
+      babysim: "Baby- og småbørnssvømning 9 gange undervisning",
+    },
+  }],
+  ["dk-gribskov-svoemmehal", {
+    website: "https://xn--gribskovsvm-pgb.dk/",
+    url: "https://xn--gribskovsvm-pgb.dk/aktiviteter-for-voksne/aqua-fit-og-aqua-power",
+    title: "Aqua Fit og Aqua Power | gribskovsvøm.dk",
+    heading: "Aqua Fit og Aqua Power",
+    proof: {
+      classes: "Aquafit & Aqua Power starter første tirsdag",
+    },
+  }],
+  ["dk-haraldslund-vand-og-kulturhus", {
+    website: "https://haraldslund.com/",
+    url: "https://haraldslund.com/baby-og-smaaboerns-svoemning/",
+    title: "Baby- og småbørnssvømning – Haraldslund",
+    proof: {
+      babysim: "Baby- og småbørnssvømning 10 gange undervisning",
+    },
+  }],
+  ["dk-herning-svoemmehal", {
+    website: "https://herningbad.dk/",
+    url: "https://herningbad.dk/babysvoemning",
+    title: "Babysvømning i Herning – Tryg Start for Din Baby | Book Nu",
+    heading: "Babysvømning i Herning Svømmehal",
+    proof: {
+      babysim: "Kom til babysvømning i Herning Svømmehal",
+    },
+  }],
+  ["dk-ishoej-svoemmehal", {
+    website: "https://ishojsvommehal.dk/",
+    url: "https://ishojsvommehal.dk/babysvomning/",
+    title: "Babysvømning | Ishøj Svømmehal",
+    proof: {
+      babysim: "Gratis Babysvømning Drop-In i barnets første leveår",
+    },
+  }],
+  ["dk-ringkoebing-svoemmehal", {
+    website: "https://www.ringkobingsvommehal.dk/",
+    url: "https://www.ringkobingsvommehal.dk/aktivitet/babysvoemning",
+    title: "Babysvømning",
+    heading: "Babysvømning",
+    proof: {
+      babysim: "nye hold til babysvømning i Ringkøbing Svømmehal",
+    },
+  }],
+  ["dk-ringsted-svoemmeland", {
+    website: "https://ringstedsportscenter.dk/",
+    url: "https://ringstedsportscenter.dk/ringsted-svoemmeland/babysvoemning/",
+    title: "Babysvømning i Ringsted Svømmeland",
+    heading: "Babysvømning i Ringsted Svømmeland",
+    proof: {
+      babysim: "Book plads til babysvømning her",
+    },
+  }],
+  ["dk-ringsted-svoemmeland", {
+    website: "https://ringstedsportscenter.dk/",
+    url: "https://ringstedsportscenter.dk/ringsted-svoemmeland/aquafitness/",
+    title: "Aquafitness og aquarun | Ringsted Svømmeland",
+    heading: "Aquafitness i Ringsted Svømmeland",
+    proof: {
+      classes: "Aquafitness i Ringsted Svømmeland",
+    },
+  }],
+  ["dk-svendborg-svoemmeland", {
+    website: "https://www.svendborgsvoemmeland.dk/da/",
+    url: "https://www.svendborgsvoemmeland.dk/da/aqua-hold/",
+    title: "Aqua-hold - Svendborg Svømmeland",
+    heading: "Aqua-hold",
+    proof: {
+      classes: "AquaFitness er holdet, hvor du får puls, styrke",
+    },
+  }],
+  ["dk-tangsoe-idraetscenter-svoemmehal", {
+    website: "https://tangsoecentret.dk/aabningstider/",
+    url: "https://tangsoecentret.dk/svoemmehold/",
+    title: "Svømmehold – Tangsø Idrætscenter",
+    heading: "Svømmehold",
+    proof: {
+      classes: "Intensiv aquagymnastik Mandag",
+    },
+  }],
+  ["dk-frederiksberg-svoemmehal", {
+    website: "https://frederiksbergbadene.frederiksberg.dk/frederiksberg-svoemmehal",
+    url: "https://frederiksbergbadene.frederiksberg.dk/baby-og-holdsvoemning",
+    title: "Baby- og holdsvømning",
+    heading: "Baby- og holdsvømning",
+    proof: {
+      babysim: "I Frederiksberg Svømmehal benyttes babybassinet til holdundervisning",
+    },
+  }],
 ];
