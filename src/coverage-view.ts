@@ -1,3 +1,4 @@
+import { poolStatistics, sumCounts } from "./pool-statistics.ts";
 import { activeMarket } from "./markets.ts";
 import { localClock } from "./availability";
 import { countyForMunicipality, counties, countyName, municipalities, municipalityForPath, municipalityPagePath } from "./geography";
@@ -230,11 +231,15 @@ export function coverageView(page: NonNullable<ReturnType<typeof coveragePage>>,
   };
 
   if (page === "statistics") {
+    const counts = sumCounts(Object.values(poolStatistics(facilities)));
     const withListings = municipalities.filter(({ code }) => totals.has(code));
     const withCounties = counties.filter(({ code }) => totals.has(code)).length;
     return `${header}<dl class="coverage-summary">
       ${([
         ["listedPools", number.format(listedCount)],
+        ["spa", number.format(counts.spa)],
+        ["sauna", number.format(counts.sauna)],
+        ["hotTub", number.format(counts.hotTub)],
         ["municipalitiesListed", number.format(withListings.length)],
         ["countiesListed", `${number.format(withCounties)} / ${number.format(counties.length)}`],
       ] as const).map(([label, amount]) => `<div><dt>${e(t(label))}</dt><dd>${e(amount)}</dd></div>`).join("")}

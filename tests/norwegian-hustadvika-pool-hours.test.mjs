@@ -46,7 +46,12 @@ test("Hustadvika current immutable and three exact official editions with indepe
   for(const key of ["e","i"]){
     const old=section(actual,key), inUse=section(steady,key);
     assert.equal(inUse.sources.hours.checkedAt,next.toISOString());
-    for(const k of ["photos","pools","booking","location","address","website","amenities","notices","closure"]) assert.deepEqual(inUse[k],old[k],k);
+    const expected=structuredClone(old.amenities);
+    if(key==="e") for(const field of ["classes","babysim"]) {
+      if(expected[field]?.available==null && !expected[field]?.source) expected[field]={available:true,source:e.sources.hours};
+    }
+    assert.deepEqual(inUse.amenities,expected);
+    for(const k of ["photos","pools","booking","location","address","website","notices","closure"]) assert.deepEqual(inUse[k],old[k],k);
     assert.ok(inUse.hours[0].facilityOnly);assert.equal(inUse.hours[0].poolLength,undefined);
     assert.equal(windows(inUse,"2026-12-12","entry"),null);
     assert.deepEqual(plan(inUse,"2026-12-12",700),[]);

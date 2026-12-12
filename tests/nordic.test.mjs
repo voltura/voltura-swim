@@ -1119,6 +1119,8 @@ const danishPages = {
   "https://sonderborg.dk/kultur/svoemmehal/": danishSonderborgHtml,
   "https://durup-hallen.dk/svommehal": danishDurupHtml,
   "https://hjoerringhallerne.hjoerring.dk/vandhuset/aabningstider-and-priser": danishHjoerringHtml,
+  "https://hjoerringhallerne.hjoerring.dk/vandhuset/vandhusets-bassiner-and-wellness":
+    "<title>Vandhusets bassiner &amp; wellness | Hjørring Hallerne</title><main>en biosauna og et fantastisk flot mosaik dampbad</main>",
   "https://viborgsvoemmehal.viborg.dk/aabningstider-for-svoemmehallen-og-varmtvandsbassin/": danishViborgHtml,
 };
 const danishNow = new Date("2026-12-08T17:00:00Z");
@@ -1235,6 +1237,7 @@ test("Danish refresh keeps last-good hours when one venue fails and others still
   const byId = new Map(result.facilities.map(facility => [facility.id, facility.sections[0]]));
   assert.equal(byId.get("dk-humlehoej-svoemmehal").hours.length, 2);
   assert.deepEqual(byId.get("dk-vandhuset-hjoerring").hours[0].week[0], [{ start: 360, end: 1260 }]);
+  assert.equal(byId.get("dk-vandhuset-hjoerring").amenities.sauna.available, true);
   assert.deepEqual(byId.get("dk-viborg-svoemmehal").hours[0].week[0], [{ start: 600, end: 1200 }]);
   assert.deepEqual(byId.get("dk-durup-svoemmehal"), prior.get("dk-durup-svoemmehal"));
   assert.equal(byId.get("dk-durup-svoemmehal").sources.hours.checkedAt, prior.get("dk-durup-svoemmehal").sources.hours.checkedAt);

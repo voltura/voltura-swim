@@ -28,7 +28,10 @@ async function refresh(input = seed, { rewrite, reject, at = now } = {}) {
       if (reject === url) return new Response("Not found", { status: 404 });
       assert.ok(fixtures[url], url);
       const html = rewrite?.(url, fixtures[url]) ?? fixtures[url];
-      return new Response(html, { headers: { "content-type": "text/html" } });
+      // The Aabybro schedule excerpt omits the page identity used by the filter reader.
+      const identity = url === aaby.url
+        ? "<title>DGI Badet - DGI Huset Aabybro</title><h1>Svøm en tur i DGI Badet</h1>" : "";
+      return new Response(identity + html, { headers: { "content-type": "text/html" } });
     },
   });
   return { output, calls, report };

@@ -972,6 +972,38 @@ dialog::backdrop { background:#0a1e2bb0; }
   text-decoration: underline;
   text-underline-offset: .2em;
 }
+.nordic-stats { max-width:760px; }
+.nordic-stats nav { margin-bottom:16px; }
+.nordic-stats .coverage-summary { grid-template-columns:repeat(4,1fr); }
+.nordic-stats .coverage-summary div:first-child { background:var(--tint); border-color:var(--edge); }
+.nordic-stats .coverage-summary dd { color:var(--accent-strong); }
+.nordic-stats .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.stats-row {
+  display:grid; grid-template-columns:36% 19% 13% 16% 16%; align-items:center;
+  text-align:end; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; padding:12px 8px;
+}
+.stats-row > span:first-child { text-align:start; }
+.stats-head { color:var(--subtle); font-size:.86rem; }
+.nordic-stats details { border-top:1px solid var(--line); }
+.nordic-stats summary { cursor:pointer; font-weight:700; border-radius:6px; list-style:none; }
+.nordic-stats summary::-webkit-details-marker { display:none; }
+.nordic-stats summary:is(:hover, :focus-visible), .nordic-stats details[open] summary { background:var(--tint); }
+.nordic-stats summary > span:first-child { display:flex; align-items:center; gap:9px; }
+.nordic-stats summary > span:first-child::before {
+  content:""; width:6px; height:6px; flex:none; border:solid var(--accent-strong);
+  border-width:0 2px 2px 0; transform:rotate(-45deg);
+}
+.nordic-stats details[open] summary > span:first-child::before { transform:rotate(45deg); }
+.nordic-stats ul { margin:0; padding:0; }
+.nordic-stats li { font-size:.93rem; padding-block:9px; }
+.nordic-stats li + li { border-top:1px solid var(--line); }
+@media (max-width:640px) {
+  .nordic-stats .coverage-summary { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .stats-row { padding-inline:2px; font-size:.88rem; }
+  .stats-head { font-size:.75rem; }
+  .nordic-stats summary > span:first-child { gap:5px; }
+  .nordic-stats .market-flag { width:20px; height:15px; }
+}
 .market-chooser {
   max-width: 42rem;
 }

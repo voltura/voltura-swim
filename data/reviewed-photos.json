@@ -10469,5 +10469,48 @@
       "caption": "Exteriör",
       "cover": true
     }
+  ],
+  "no-garnes": [
+    {
+      "url": "https://www.bergen.kommune.no/api/rest/bilder/V69508058?scaleWidth=1400",
+      "source": "https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+      "publisher": "Ola Henning Målsnes / Bergen kommune",
+      "caption": "Startpallarna och 25-metersbassängen i Garnes svømmehall",
+      "cover": true
+    }
+  ],
+  "no-smia-svommehall": [
+    {
+      "url": "https://www.indrefosen.kommune.no/handlers/bv.ashx/i4dd6fb3f-0ffa-40b3-a39e-0b1bda9fe205/w1200/q83/k2c1bf9c8f203/smia-leksvik.jpeg",
+      "source": "https://www.indrefosen.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/",
+      "publisher": "Indre Fosen kommune",
+      "caption": "Bassängen i Smia svømmehall i Leksvik",
+      "cover": true
+    }
+  ],
+  "no-oppkok-elnesvagen": [
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/67c45d84fdc6f827ed64fa1e/707ac8f0-312d-468e-8c63-330971202f5f/IMG_6568+2.jpeg",
+      "source": "https://www.oppkokbadstue.no/badstuer/elnesvagen",
+      "publisher": "OPPKOK Badstue",
+      "caption": "Bastun vid vattnet i Elnesvågen",
+      "cover": true
+    }
+  ],
+  "no-randaberghallen": [
+    {
+      "url": "https://randaberghallen.no/wp-content/uploads/2016/04/25mbasseng_web.jpg",
+      "source": "https://randaberghallen.no/publikumsbading/",
+      "publisher": "Randaberghallen",
+      "caption": "25-metersbassängen i Randaberghallen",
+      "cover": true
+    },
+    {
+      "url": "https://randaberghallen.no/wp-content/uploads/2016/04/barnebasseng_web.jpg",
+      "source": "https://randaberghallen.no/publikumsbading/",
+      "publisher": "Randaberghallen",
+      "caption": "Barnbassängen i Randaberghallen",
+      "cover": false
+    }
   ]
 }

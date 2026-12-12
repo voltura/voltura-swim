@@ -1,3 +1,4 @@
+import { poolStatistics } from "../src/pool-statistics.ts";
 import { monitorCandidate } from "./collection-history.mjs";
 import { collectLillestrom, lillestromInEdition, lillestromVenue } from "./norwegian-lillestrom-folkebad.mjs";
 import { applySelPools, selPoolsThrough, selPoolsUrl, selPoolsVenue } from "./norwegian-sel-pool-hours.mjs";
@@ -767,7 +768,11 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
             }
             return response;
           } : fetchImpl;
-          const html = await (danish.shareEvidence && !danish42 ? danishSharedPage(url)
+          // Reuse a successful public filter download for the same timetable.
+          // Keep the stricter Danish 42 transport and normal retry path separate.
+          const evidence = !danish42 && download === sourceHtml && sharedPages.has(url)
+            ? await sharedPages.get(url).catch(() => undefined) : undefined;
+          const html = evidence ?? await (danish.shareEvidence && !danish42 ? danishSharedPage(url)
             : fetchNordicSource(url, { fetchImpl: request }));
           if (danish42) assertPageVenueIdentity(html, facility, url);
           const extra = danish.extra ? await danish.extra({ fetchImpl, source, html, section, facility, sharedPage: danishSharedPage }) : undefined;
@@ -941,7 +946,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     reviewedSeed, canStartSource: () => performance.now() < sourceDeadline,
     resumeAt, onBudgetReached: id => { next = id; },
   });
-  const index = { version: 1, generatedAt: candidate.generatedAt, ids: candidate.facilities.map(({ id }) => id).sort() };
+  const index = { version: 1, generatedAt: candidate.generatedAt, statistics: poolStatistics(candidate.facilities), ids: candidate.facilities.map(({ id }) => id).sort() };
   const directory = resolve(output);
   await mkdir(directory);
   await Promise.all([

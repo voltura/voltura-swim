@@ -1,8 +1,47 @@
+import { icelandDecemberPages } from "./iceland-december-amenities.mjs";
+import { danishDecemberPages } from "./danish-december-amenities.mjs";
 import { load } from "cheerio";
 
 // Each rule belongs to one identified public page. A changed or absent
 // statement never turns into a negative answer or replaces contrary proof.
-const pages = new Map([
+const bolgen = "https://bolgenbad.no/";
+const nordlandsbadet = "https://bodospektrum.no/nordlandsbadet/";
+const pages = [
+  ...danishDecemberPages,
+  ...icelandDecemberPages,
+  ["ax-folkhalsans-allaktivitetshus", {
+    url: "https://www.folkhalsan.fi/vara-verksamhetsplatser/allaktivitetshuset-i-mariehamn",
+    title: "Allaktivitetshuset i Mariehamn", heading: "Folkhälsans allaktivitetshus i Mariehamn",
+    proof: { gym: "en terapibassäng och ett gym, dels för husets invånare, dels för att kunna utnyttjas av utomstående" },
+  }],
+  ["is-bylta", {
+    url: "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
+    title: "Bylta – Vesturbyggð", heading: "Bylta",
+    proof: { sauna: "þreksalur, heitur pottur og gufubað" },
+  }],
+  ["no-bolgen-badebyen-drobak", {
+    url: bolgen, title: "Bølgen bad & aktivitetssenter Drøbak • Helse og glede for alle | Badeland, svømmehall og trening",
+    proof: { gym: "Treningssenteret er stort, lyst og luftig!", divingTower: "8 baner og stupetårn", cafe: "Åpningstider Bølgen kafé" },
+  }],
+  ["no-bolgen-badebyen-drobak", {
+    website: bolgen, url: bolgen + "regler_retningslinjer/",
+    title: "Regler og retningslinjer for våre gjester - Bølgen bad & aktivitetssenter",
+    heading: "Regler og retningslinjer på Bølgen",
+    proof: { sauna: "boblebadet og badstuene", hotTub: "boblebadet og badstuene" },
+  }],
+  ["no-bolgen-badebyen-drobak", {
+    website: bolgen, url: bolgen + "kurs-i-vann-for-barn-2027-var/", title: "Kurs i vann for barn",
+    proof: { classes: "Kurs i vann for barn - våren 2027", babysim: "babysvømming og småbarnsvømming for barn mellom 3 måneder og 8 år" },
+  }],
+  ["no-nordlandsbadet", {
+    url: nordlandsbadet, title: "Nordlandsbadet - Bodø Spektrum", heading: "Nordlandsbadet - alltid sommer",
+    proof: { relaxArea: "Nordlandsbadet, med spa- og velværeavdeling", cafe: "Tur Kafe Spektrum",
+      babysim: "Babysvømming drop-in", classes: "Svømmekurs vår 2027" },
+  }],
+  ["no-nordlandsbadet", {
+    website: nordlandsbadet, url: nordlandsbadet + "bassengoversikt/", title: "Bassengoversikt - Bodø Spektrum",
+    heading: "Bassengoversikt", proof: { hotTub: "Boblebadet" },
+  }],
   ["no-lambertseter-bad", {
     url:"https://www.lsvk.no/publikumsbading-2/", title:"Publikum – LAMBERTSETER SVØMMEKLUBB",
     heading:"Publikumsbading", proof:{
@@ -19,13 +58,13 @@ const pages = new Map([
     title:"Sundlaug | Eyjafjarðarsveit", heading:"Íþróttamiðstöð Eyjafjarðarsveitar",
     proof:{gym:"Kort gilda fyrir sund og líkamsrækt"},
   }],
-]);
+];
 
 export function amenityPages(market, facility) {
-  const page = pages.get(facility.id);
-  if (!page || !facility.id.startsWith(market + "-") || facility.sections[0].id !== facility.id ||
-      facility.sections[0].website !== page.url) return [];
-  return [{...page,sectionId:facility.id,keys:Object.keys(page.proof)}];
+  const section = facility.sections[0];
+  if (!facility.id.startsWith(market + "-") || section.id !== facility.id) return [];
+  return pages.filter(([id, page]) => id === facility.id && section.website === (page.website ?? page.url))
+    .map(([, page]) => ({ ...page, sectionId: section.id, keys: Object.keys(page.proof) }));
 }
 
 export function applyAmenityPage(page, section, html, checkedAt) {
