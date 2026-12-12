@@ -67,6 +67,32 @@ const babySwimmingDirectory = {
 };
 
 export const icelandDecemberPages = [
+  ["is-jadarsbakkalaug", {
+    website: "https://www.akranes.is/thjonusta/fristund/sundlaugar",
+    url: "https://www.west.is/is/thjonustur/sundlaugin-akranesi",
+    title: "Jaðarsbakkalaug | Upplifðu Vesturland", heading: "Jaðarsbakkalaug",
+    priorUnknownSource: { sauna: "https://akranes.is/thjonusta/fristund/sundlaugar" },
+    proof: { sauna: "Jaðarsbakkalaug er 25 m útisundlaug með 5 heitum pottum, gufu og vatnsrennibraut." },
+  }],
+  ["is-geosea", {
+    url: "https://www.geosea.is/",
+    title: "Geosea Geothermal Sea Baths",
+    proof: { sauna: "gufuböðin bjóða upp á enn frekari slökun." },
+  }],
+  ["is-nautholsvik", {
+    website: "https://reykjavik.is/ylstrondin",
+    url: "https://visitreykjavik.is/service/nautholsvik-geothermal-beach",
+    title: "Nauthólsvík Geothermal Beach | Visit Reykjavík", heading: "Nauthólsvík Geothermal Beach",
+    priorUnknownSource: { sauna: "https://reykjavik.is/ylstrondin" },
+    proof: { sauna: "The beach is equipped with changing facilities and showers, steam baths and hot tubs." },
+  }],
+  ["is-reykjavik-edition-spa", {
+    website: "https://www.marriott.com/en-gb/hotels/hotel-information/fitness-spa-services/rekeb-the-reykjavik-edition/",
+    url: "https://www.marriott.com/en-us/hotels/rekeb-the-reykjavik-edition/experiences/",
+    title: "Curated Experiences | The Reykjavik EDITION", heading: "Sanctuary for Body and Soul",
+    priorUnknownSource: { cafe: "https://www.marriott.com/en-gb/hotels/hotel-information/fitness-spa-services/rekeb-the-reykjavik-edition/" },
+    proof: { cafe: "The relaxed lounge and spa bar serve dry snacks, detoxifying elixirs, and curated teas" },
+  }],
   ["is-riverside-spa-selfoss", {
     website: "https://www.hotelselfoss.is/is/spa",
     url: "https://www.hotelselfoss.is/food", title: "DINING",

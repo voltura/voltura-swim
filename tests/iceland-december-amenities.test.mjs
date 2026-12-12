@@ -4,6 +4,10 @@ import { icelandDecemberPages } from "../scripts/iceland-december-amenities.mjs"
 import { applyAmenityPage } from "../scripts/nordic-amenity-pages.mjs";
 
 const samples = [
+  ["is-jadarsbakkalaug", "sauna", "<p>Jaðarsbakkalaug er 25 m útisundlaug með 5 heitum pottum, gufu og vatnsrennibraut.</p>"],
+  ["is-geosea", "sauna", "<p>gufuböðin bjóða upp á enn frekari slökun.</p>"],
+  ["is-nautholsvik", "sauna", "<p>The beach is equipped with changing facilities and showers, steam baths and hot tubs.</p>"],
+  ["is-reykjavik-edition-spa", "cafe", "<p>The relaxed lounge and spa bar serve dry snacks, detoxifying elixirs, and curated teas</p>"],
   ["is-grandi-spa", "cafe", "<p>With a lively bar, restaurant, spa, and cozy rooms</p>"],
   ["is-midgardur-spa", "cafe", "<p>The hotel features Jörgensen Kitchen & Bar, known for its local flavors and live music, as well as a spa</p>"],
   ["is-riverside-spa-selfoss", "cafe", "<p>Ós Restaurant warmly welcomes all guests, whether staying at the hotel or simply joining us for a memorable dining experience.</p>"],
