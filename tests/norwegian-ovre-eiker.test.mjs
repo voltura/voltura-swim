@@ -1,3 +1,4 @@
+import { assertNorwegianReplay } from "./helpers/norwegian-replay.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -115,7 +116,7 @@ test("opt-in exact public immutable plus shared venue source and independent act
   const release=process.env.OVRE_EIKER_REPLAY_RELEASE ?? (await (await get(baseUrl+"current.v1.json")).json()).release;
   assert.match(release,/^\d{8}T\d{9}Z$/u);
   const base=await (await get(baseUrl+"releases/"+release+"/catalog.v1.json")).json();
-  assert.equal(base.facilities.length,216);
+  assertNorwegianReplay(base);
   const docs=Object.fromEntries(await Promise.all(["venue","hs","hp","vs","vp"].map(async key=>{
     const response=await get(src[key]);
     return [src[key],key.endsWith("p")?new Uint8Array(await response.arrayBuffer()):await response.text()];

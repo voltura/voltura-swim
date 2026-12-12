@@ -1,3 +1,4 @@
+import { assertNorwegianReplay } from "./helpers/norwegian-replay.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -107,7 +108,7 @@ test("opt-in exact public immutable, all six official sources and independent la
   const manifest=await (await read(root+"current.v1.json")).json();
   const version=process.env.LILLESTROM_REPLAY_RELEASE??manifest.release;
   const catalogue=await (await read(root+"releases/"+version+"/catalog.v1.json")).json();
-  assert.equal(catalogue.facilities.length,216);
+  assertNorwegianReplay(catalogue);
   t.diagnostic("NO immutable "+version);
   const docs={};
   for(const url of Object.values(src)) docs[url]=await readSourceResponse(await read(url),"text");
