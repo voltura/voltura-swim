@@ -1187,15 +1187,32 @@
         }
       }
     },
-    "amenitiesPages": [{
-      "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/njurundahallen",
-      "keys": ["relaxArea", "classes"],
-      "evidence": {
-        "relaxArea": "motionspass, relax, bubbelpool och ångbastu",
-        "classes": "^Medryckande och inspirerande stationsträning i grupp i vårt gym\\."
+    "amenitiesPages": [
+      {
+        "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/njurundahallen",
+        "keys": [
+          "relaxArea",
+          "classes"
+        ],
+        "evidence": {
+          "relaxArea": "motionspass, relax, bubbelpool och ångbastu",
+          "classes": "^Medryckande och inspirerande stationsträning i grupp i vårt gym\\."
+        },
+        "accessibilityGuide": {
+          "pattern": "^(?:Dörröppnare på båda entrédörrarna|Duschstol)\\.$"
+        }
       },
-      "accessibilityGuide": { "pattern": "^(?:Dörröppnare på båda entrédörrarna|Duschstol)\\.$" }
-    }],
+      {
+        "url": "https://www.naturkartan.se/sv/vasternorrlands-lan/njurundahallen-bad-och-idrottshall",
+        "selector": "main p",
+        "keys": [
+          "divingTower"
+        ],
+        "evidence": {
+          "divingTower": "25 m bassäng med hopptorn 3 meter och 5 meter samt svikt 1 meter\\."
+        }
+      }
+    ],
     "visitPages": [{
       "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/njurundahallen",
       "title": "Tillgänglighet i Njurundahallen",
@@ -1442,16 +1459,32 @@
   },
   {
     "id": "stodehuset",
-    "amenitiesPages": [{
-      "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset",
-      "keys": ["cafe"],
-      "evidence": { "cafe": "golf- och skyttesimulator, kafé samt fritidsgård" },
-      "accessibilityGuide": {
-        "heading": "Tillgänglighet och trivselregler",
-        "pattern": "Tillgänglighetsanpassade toaletter Dörröppnare till samtliga dörrar i omklädningsrum och simhall Duschstolar i duscharna\\. Duschsäng\\b",
-        "summary": "Simhallen och omklädningsrummen har dörröppnare. Duschstolar, duschsäng och rullstolsanpassade toaletter finns."
+    "amenitiesPages": [
+      {
+        "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "golf- och skyttesimulator, kafé samt fritidsgård"
+        },
+        "accessibilityGuide": {
+          "heading": "Tillgänglighet och trivselregler",
+          "pattern": "Tillgänglighetsanpassade toaletter Dörröppnare till samtliga dörrar i omklädningsrum och simhall Duschstolar i duscharna\\. Duschsäng\\b",
+          "summary": "Simhallen och omklädningsrummen har dörröppnare. Duschstolar, duschsäng och rullstolsanpassade toaletter finns."
+        }
+      },
+      {
+        "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset",
+        "selector": "main .sv-text-portlet-content > p:contains(\"Vänder sig till barn från 3 månaders ålder upp till 2 år\")",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Vänder sig till barn från 3 månaders ålder upp till 2 år, som tillsammans med förälder eller annan vuxen badar under ledning av utbildad instruktör\\.$"
+        }
       }
-    }],
+    ],
     "name": "Stödehuset",
     "municipalityCode": "2281",
     "operator": "Sundsvalls kommun",
@@ -1511,7 +1544,19 @@
         "preview": "https://sundsvall.se/images/200.609507db1993e2d56a6a658a/1758057473337/(2)%209R4A7141.jpg",
         "caption": "Malandsbadets utomhusbassänger"
       }]
-    }]
+    }],
+    "amenitiesPages": [
+      {
+        "url": "https://www.naturkartan.se/sv/vasternorrlands-lan/malandsbadet",
+        "selector": "main p",
+        "keys": [
+          "divingTower"
+        ],
+        "evidence": {
+          "divingTower": "Bassäng 35 meter, hopptorn 3 meter och 1 meters sviktbräda\\."
+        }
+      }
+    ]
   },
   {
     "id": "nackstabadet",
@@ -2298,16 +2343,38 @@
       "url": "https://himlabadet.se/boka/vattentraning/",
       "prefixes": { "Multibassängen": "Multibassängen (multi), höj- och sänkbar botten," }
     }],
-    "amenitiesPages": [{
-      "url": "https://himlabadet.se/boka/",
-      "keys": ["relaxArea"],
-      "evidence": { "relaxArea": "Kom och upplev lugnet på relaxen" }
-    }, {
-      "url": "https://himlabadet.se/om-oss/mat-dryck-2/",
-      "keys": ["cafe"],
-      "selector": ".header-content__content > p",
-      "evidence": { "cafe": "^Vår restaurang och café är öppet samma tider som badet\\b" }
-    }],
+    "amenitiesPages": [
+      {
+        "url": "https://himlabadet.se/boka/",
+        "keys": [
+          "relaxArea"
+        ],
+        "evidence": {
+          "relaxArea": "Kom och upplev lugnet på relaxen"
+        }
+      },
+      {
+        "url": "https://himlabadet.se/om-oss/mat-dryck-2/",
+        "keys": [
+          "cafe"
+        ],
+        "selector": ".header-content__content > p",
+        "evidence": {
+          "cafe": "^Vår restaurang och café är öppet samma tider som badet\\b"
+        }
+      },
+      {
+        "url": "https://himlabadet.se/boka/kurser/babysim-minisim/",
+        "selector": "main .sk-collapse > h2:contains(\"Tider babysim period 1 vecka 2-9, 2027\")",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Tider babysim period 1 vecka 2-9, 2027$"
+        },
+        "validTo": "2027-03-07"
+      }
+    ],
     "name": "Himlabadet",
     "municipalityCode": "2281",
     "operator": "Sundsvalls kommun",
@@ -53189,6 +53256,10 @@
       {
         "name": "Uppvärmd utomhuspool",
         "kind": "leisure"
+      },
+      {
+        "name": "Bubbelpool utomhus",
+        "kind": "leisure"
       }
     ],
     "amenities": [
@@ -53198,7 +53269,7 @@
     "booking": [
       {
         "title": "Dagspa och entré",
-        "url": "https://www.willowhotel.se/spa-pages/dagspa"
+        "url": "https://booking.willowhotel.se/sv/extras/d201ef6e-7840-429e-9822-9a81eb6aacb9"
       }
     ],
     "visit": {
@@ -53234,23 +53305,28 @@
       }
     ],
     "spaDayHours": {
-      "selector": "p",
-      "match": "Dagspagäster är välkomna",
+      "selector": ".faq-item:has(> .faq-answer:contains(\"Dagspagäster är välkomna\")) > .faq-answer",
+      "match": "Följande spatider går att boka:",
+      "publicBooking": true,
+      "publicBookingProof": {
+        "selector": ".faq-item:has(> .faq-answer-3:contains(\"Dagspagäster är välkomna\")) > .faq-answer-3",
+        "marker": "Följande spatider går att boka:"
+      },
       "week": [
         {
           "from": 0,
           "to": 3,
-          "pattern": "Dagspagäster är välkomna kl\\.\\s*(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})\\s*söndag[–-]torsdag"
+          "pattern": "Följande spatider går att boka:\\s*(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2}),\\s*(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2}),\\s*(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})\\s+samt\\s*(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})\\s*\\(söndag\\s*[–-]\\s*torsdag\\)"
         },
         {
           "from": 4,
           "to": 5,
-          "pattern": "kl\\.\\s*(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})\\s*fredag[–-]lördag"
+          "pattern": "Följande spatider går att boka:\\s*(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2}),\\s*(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2}),\\s*(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})\\s+samt\\s*(?:\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})\\s*\\(söndag\\s*[–-]\\s*torsdag\\)\\s+eller\\s*(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})\\s*\\(fredag\\s*[–-]\\s*lördag\\)"
         },
         {
           "from": 6,
           "to": 6,
-          "pattern": "Dagspagäster är välkomna kl\\.\\s*(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})\\s*söndag[–-]torsdag"
+          "pattern": "Följande spatider går att boka:\\s*(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2}),\\s*(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2}),\\s*(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})\\s+samt\\s*(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})\\s*\\(söndag\\s*[–-]\\s*torsdag\\)"
         }
       ]
     },
@@ -53259,7 +53335,9 @@
         "label": "Spa",
         "kind": "swim"
       }
-    ]
+    ],
+    "requiredSourceHeading": "Dagspa i Skåne",
+    "hoursCalendarUrl": "https://www.willowhotel.se/faq"
   },
   {
     "id": "mossbylund-spa",
@@ -54537,7 +54615,12 @@
         "temperature": [
           38,
           38
-        ]
+        ],
+        "length": 12
+      },
+      {
+        "name": "Kallbassäng",
+        "kind": "leisure"
       }
     ],
     "amenities": [
@@ -54552,7 +54635,8 @@
     ],
     "visit": {
       "notes": [
-        "Ett förköpt dagspapass ger fyra timmar i Honulele Spa och tillgång till infinitypoolen."
+        "Ett förköpt dagspapass ger fyra timmar i Honulele Spa och tillgång till infinitypoolen.",
+        "I det förbokade fyratimmarspasset ingår även gym."
       ],
       "links": [
         {
@@ -54568,6 +54652,20 @@
           {
             "url": "https://www.thelodge.se/wp-content/bildbank/The-Lodge-Honulele-Spa-i-Skane-DJI_0079-2-e1750760239984.jpg",
             "caption": "Infinitypoolen på Honulele Spa"
+          }
+        ]
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.thelodge.se/news/jul-nyar-och-trettonhelg-pa-the-lodge/",
+        "title": "Spabesök jul och nyår 2026–2027",
+        "selector": ".entry-content > p",
+        "validTo": "2027-01-06",
+        "rules": [
+          {
+            "pattern": "^På julafton den 24 december håller vi stängt\\. På nyårsafton den 31 december har Honulele Spa öppet för alla kl\\. 14[–-]20, och i övrigt välkomnar vi bara våra hotellgäster\\.$",
+            "text": "Stängt den 24 december 2026. På nyårsafton annonserar hotellet spabesök för alla kl. 14–20; se bokningen för lediga pass."
           }
         ]
       }
@@ -54676,12 +54774,22 @@
           "hotTub",
           "relaxArea"
         ]
+      },
+      {
+        "url": "https://www.granso.se/spa/",
+        "selector": ".shurtcutCard__text p",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "Spa-baren ligger i direkt anslutning till relaxen\\."
+        }
       }
     ],
     "name": "Gränsö Slott Spa",
     "operator": "Gränsö Slott",
     "municipalityCode": "0883",
-    "format": "factsOnly",
+    "format": "gransoDaySpa",
     "url": "https://www.granso.se/spa/",
     "requiredText": "Se våra olika Dagspapaket",
     "environment": "mixed",
@@ -54708,14 +54816,20 @@
     "booking": [
       {
         "title": "Boka dagspa",
-        "url": "https://www.granso.se/spa/"
+        "url": "https://boka.granso.se/sv/extras/b090659e-699a-43be-8bda-65ce2e7774b3"
       }
     ],
     "visit": {
       "notes": [
-        "Boka ett dagspapaket för tillgång till spaloungen och de pooler som ingår i passet."
+        "Boka ett dagspapaket för tillgång till spaloungen och de pooler som ingår i passet.",
+        "De heta isländska källorna utomhus håller 37 °C året runt. Temperaturen gäller inte massagepoolen."
       ],
-      "links": []
+      "links": [
+        {
+          "title": "Jul- och nyårspaket (inte dagspa)",
+          "url": "https://www.granso.se/jul-nyar/"
+        }
+      ]
     },
     "photoSources": [
       {
@@ -54727,7 +54841,8 @@
           }
         ]
       }
-    ]
+    ],
+    "hoursCalendarUrl": "https://boka.granso.se/sv/extras/b090659e-699a-43be-8bda-65ce2e7774b3"
   },
   {
     "id": "starby-spa",
@@ -55123,10 +55238,9 @@
     "name": "Elisefarm Spa",
     "operator": "Elisefarm",
     "municipalityCode": "1267",
-    "format": "spaDayHours",
+    "format": "elisefarmDaySpa",
     "url": "https://elisefarm.se/dagspa/",
     "factsUrl": "https://elisefarm.se/spa/",
-    "requiredText": "Dagspa bokas enklast",
     "environment": "outdoor",
     "district": "Fogdarp",
     "address": "Elisefarm",
@@ -55152,12 +55266,17 @@
     ],
     "visit": {
       "notes": [
-        "Dagspa kan bokas separat. Den uppvärmda utomhuspoolen är öppen maj–september."
+        "Dagspa kan bokas separat. Den uppvärmda utomhuspoolen är öppen maj–september.",
+        "Dagspatiderna gäller spaavdelningen. Utomhuspoolen är säsongsöppen."
       ],
       "links": [
         {
           "title": "Pooler och besöksinformation",
           "url": "https://elisefarm.se/spa/"
+        },
+        {
+          "title": "Boka kvällsspa",
+          "url": "https://boka.elisefarm.se/sv/extras/cb63d77a-4e6f-408d-8294-0eba0a5b8d3f"
         }
       ]
     },
@@ -55172,23 +55291,9 @@
         ]
       }
     ],
-    "groups": [
-      {
-        "kind": "swim",
-        "label": "Spa"
-      }
-    ],
-    "spaDayHours": {
-      "match": "Våra öppettider",
-      "selector": "body",
-      "week": [
-        {
-          "from": 0,
-          "pattern": "^Alla dagar\\s+(\\d{1,2}:\\d{2}\\s*[–-]\\s*\\d{1,2}:\\d{2})$",
-          "to": 6
-        }
-      ]
-    }
+    "hoursUrl": "https://boka.elisefarm.se/sv/extras/e3a18a29-c3dd-469d-9dbf-a85d2ed728f8",
+    "hoursCalendarUrl": "https://boka.elisefarm.se/sv/extras/9947b725-e28d-4b31-9a20-bd4baa1d409f",
+    "eveningBookingUrl": "https://boka.elisefarm.se/sv/extras/cb63d77a-4e6f-408d-8294-0eba0a5b8d3f"
   },
   {
     "id": "vimmerby-stadshotell-spa",
@@ -56332,12 +56437,13 @@
     "booking": [
       {
         "title": "Boka dagspa",
-        "url": "https://www.trosastadshotell.se/spa/dagspapaket/"
+        "url": "https://boka.trosastadshotell.se/sv/extras/3d902fa1-ffb2-47b4-b663-772e53e816eb"
       }
     ],
     "visit": {
       "notes": [
-        "Dagspapaket kan bokas separat. Den byggda varma bassängen är avsedd för relax."
+        "Dagspapaket kan bokas separat. Den byggda varma bassängen är avsedd för relax.",
+        "Dagspa bokas i förväg. Hotellets nyårspaket kan ha egna spatider den 31 december."
       ],
       "links": [
         {
@@ -56374,7 +56480,7 @@
       }
     ],
     "spaDayHours": {
-      "selector": "main",
+      "selector": ".wysiwyg-editor:has(p > strong:contains(\"Ordinarie tider/priser\")), h3:contains(\"Spa med butik\") + ul",
       "week": [
         {
           "from": 0,
@@ -56403,9 +56509,21 @@
           "from": "2026-12-21",
           "to": "2026-12-27",
           "pattern": "SPA har (stängt) under perioden 21/12[-–]27/12"
+        },
+        {
+          "from": "2026-12-31",
+          "to": "2027-01-01",
+          "pattern": "31 dec\\s*[-–]\\s*1 jan\\s*(STÄNGT)"
         }
-      ]
-    }
+      ],
+      "publicBooking": true,
+      "publicBookingProof": {
+        "selector": ".wysiwyg-editor:has(a[href=\"mailto:spa@trosastadshotell.se\"])",
+        "marker": "Sparelax utan logi förbokas (dagspa)"
+      }
+    },
+    "requiredSourceHeading": "Dagspapaket",
+    "hoursCalendarUrl": "https://www.trosastadshotell.se/spa/"
   },
   {
     "id": "tanumstrand-spa-horisont",
@@ -58748,10 +58866,23 @@
       "url": "https://boka.ripan.se/extras/9867a48e-7802-4460-8f9a-bbfcc7722b5d?channelid=c6626ac6-d46f-42a9-9dd5-bf74eae3c60a&langid=1&currency=SEK"
     }],
     "visit": {
-      "notes": ["Daggäster förbokar ett tvåtimmarspass. Se bokningen för lediga pass och åldersvillkor."],
+      "notes": [
+        "Daggäster förbokar ett tvåtimmarspass. Se bokningen för lediga pass och åldersvillkor.",
+        "Anpassad dusch och toalett finns. Fråga personalen om alternativ passage till den grunda kallbäcken för att undvika ett trappsteg. Båda poolerna har nivåskillnader."
+      ],
       "links": [
-        { "title": "Öppettider och priser", "url": "https://ripan.se/spa/oppettider/" },
-        { "title": "Tillgänglighet på Aurora Spa", "url": "https://ripan.se/boende/hotellstuga-handikappanpassad/" }
+        {
+          "title": "Öppettider och priser",
+          "url": "https://ripan.se/spa/oppettider/"
+        },
+        {
+          "title": "Tillgänglighet på Aurora Spa",
+          "url": "https://ripan.se/boende/hotellstuga-handikappanpassad/"
+        },
+        {
+          "title": "Vintertider för Aurora Spa 14 december 2026–14 mars 2027 (PDF)",
+          "url": "https://ripan.se/wp-content/uploads/2026/12/A4_Oppettider_Vinter_2026_2027_WEBB.pdf"
+        }
       ]
     },
     "photoSources": [{
@@ -58767,7 +58898,19 @@
           "caption": "Utomhuspoolen på Aurora Spa"
         }
       ]
-    }]
+    }],
+    "spaAmenityPages": [
+      {
+        "url": "https://ripan.se/spa/oppettider/",
+        "selector": ".block-puffs__item:has(>h2.block-puffs__title:contains(\"Meny Aurora Spa\"))",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Se vår meny på Aurora Spa[.] .*både salt och sött snacks"
+        }
+      }
+    ]
   },
   {
     "id": "barnens-gard-vattenland",

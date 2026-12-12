@@ -1178,6 +1178,15 @@
   ],
   "elisefarm-spa": [
     {
+      "url": "https://elisefarm.se/dagspa/",
+      "title": "Dagspa utan övernattning",
+      "prices": true,
+      "heading": "Dagspa på Elisefarm",
+      "selector": ".et_pb_row:has(h2:contains('Dagspa på Elisefarm'))",
+      "rows": "p",
+      "priceRows": "^från\\s+\\d+:-\\s*/\\s*person$"
+    },
+    {
       "url": "https://online.bookvisit.com/extras?channelid=30b403c3-5d42-4aaf-b2c3-954556396857",
       "title": "Priser och bokning för dagspa",
       "advertisedAt": "https://elisefarm.se/spa/"
@@ -5281,7 +5290,11 @@
   "the-lodge-honulele-spa": [
     {
       "url": "https://www.thelodge.se/svenska/honulelespa/dagspa-skane/",
-      "title": "Boka dagspa och se paket"
+      "title": "Pris för fyra timmar med dagspa och gym",
+      "prices": true,
+      "selector": ".entry-content",
+      "rows": "h5",
+      "priceRows": "^Day Spa [0-9]+\\s*:-$"
     }
   ],
   "the-nest-downtown-camper": [
@@ -5475,10 +5488,26 @@
       "format": "pdf"
     }
   ],
+  "willow-noory-spa": [
+    {
+      "url": "https://www.willowhotel.se/spa-pages/dagspa",
+      "title": "Dagspa utan övernattning",
+      "selector": ".faq-item:has(> summary .faq-q-text:contains(\"Kan jag besöka spat utan att bo på hotellet?\")) > .faq-answer",
+      "rows": ".faq-answer",
+      "prices": true,
+      "match": "Spaentré kostar",
+      "priceRows": "^Ja\\. Spaentré kostar \\d+ SEK per person måndag till torsdag och \\d+ SEK per person fredag till söndag\\."
+    }
+  ],
   "trosa-stadshotell-spa": [
     {
       "url": "https://www.trosastadshotell.se/spa/dagspapaket/",
-      "title": "Priser för spaentré och dagspapaket"
+      "title": "Pris för bokat dagspa utan logi",
+      "prices": true,
+      "selector": ".wysiwyg-editor:has(p > strong:contains(\"Ordinarie tider/priser\"))",
+      "rows": "p",
+      "lineBreakRows": true,
+      "priceRows": "^(?:Mån\\s*[-–]\\s*tor|Fre|Lör|Sön) kl\\s.+\\b\\d+ kr$"
     }
   ],
   "tumlaren": [

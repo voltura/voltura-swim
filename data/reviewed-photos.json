@@ -12504,6 +12504,36 @@
       "cover": false
     }
   ],
+  "granso-slott-spa": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/010622_Granso_Slott_Spa_Vastervik_0114_%2852323922644%29.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/010622_Granso_Slott_Spa_Vastervik_0114_%2852323922644%29.jpg/960px-010622_Granso_Slott_Spa_Vastervik_0114_%2852323922644%29.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:010622_Granso_Slott_Spa_Vastervik_0114_(52323922644).jpg",
+      "publisher": "News Øresund",
+      "credit": "Johan Wessman / News Øresund",
+      "caption": "Spaavdelningen och terrassen på Gränsö Slott",
+      "license": {
+        "name": "CC BY 3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "cover": false
+    }
+  ],
+  "trosa-stadshotell-spa": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/1Trosa_Stadshotell_-_Vastra_Langgatan.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/1Trosa_Stadshotell_-_Vastra_Langgatan.jpg/960px-1Trosa_Stadshotell_-_Vastra_Langgatan.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:1Trosa_Stadshotell_-_Vastra_Langgatan.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Sinikka Halme",
+      "caption": "Trosa Stadshotell & Spa vid Västra Långgatan och Källargränd",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
   "haga-slott-spa": [
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Haga_slott,_Enk%C3%B6ping,_flygel,_juli_2018a.jpg",

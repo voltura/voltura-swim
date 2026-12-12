@@ -216,13 +216,23 @@ test("Badhotellet guest, reception and gym hours are not public day-spa hours", 
   assert.throws(() => parseRegistered(venue, wrongContent, undefined, today, stamp, undefined, undefined, proof), /public day-spa package/);
 });
 
-test("Willow Noory Spa publishes day guests Sun-Thu 10-22, Fri-Sat 10-23", () => {
-  const html = `<p>Vilka öppettider har spat?</p><p>Dagspagäster är välkomna kl. 10.00–22.00 söndag–torsdag `
-    + `och kl. 10.00–23.00 fredag–lördag.</p>`;
-  const section = read("willow-noory-spa", html);
-  assert.deepEqual(weekOf(section)[0], [{ start: 600, end: 1320 }]);
-  assert.deepEqual(weekOf(section)[4], [{ start: 600, end: 1380 }]);
-  assert.deepEqual(weekOf(section)[6], [{ start: 600, end: 1320 }]);
+test("Willow Noory Spa keeps four public pass windows separate from hotel-only hours", () => {
+  const venue = byId("willow-noory-spa");
+  const content = "Dagspagäster är välkomna kl. 10.00–22.00. Hotellets gäster kan även använda spat 08.00–10.00."
+    + "<br>Följande spatider går att boka: 10.00–13.00, 13.00–16.00, 16.00–19.00 samt 19.00–22.00 "
+    + "(söndag–torsdag) eller 19.00–23.00 (fredag–lördag).";
+  const page = (url, cls) => '<link rel="canonical" href="' + url + '"><h1>Dagspa i Skåne</h1>'
+    + '<details class="faq-item"><summary>Vilka öppettider har spat?</summary><div class="' + cls + '">' + content + '</div></details>';
+  const main = page(venue.url, "faq-answer"), access = page(venue.hoursCalendarUrl, "faq-answer-3");
+  const read = (opening, proof) => parseRegistered(venue, opening, undefined, today, stamp, undefined, undefined, proof).sections[0];
+  const section = read(main, access);
+  const slot = (start, end) => ({ start, end, restricted: true, publicBookable: true });
+  const daytime = [slot(600, 780), slot(780, 960), slot(960, 1140)];
+  assert.deepEqual(weekOf(section)[0], [...daytime, slot(1140, 1320)]);
+  assert.deepEqual(weekOf(section)[4], [...daytime, slot(1140, 1380)]);
+  assert.deepEqual(weekOf(section)[6], weekOf(section)[0]);
+  assert.throws(() => read(main, access.replace(venue.hoursCalendarUrl, venue.url)), /Missing independent public day-spa admission/u);
+  assert.throws(() => read(main.replace("går att boka", "för hotellgäster"), access), /Unrecognized published spa timetable/u);
 });
 
 test("Carlia Lagoon publishes 15:00-21:00 every day", () => {

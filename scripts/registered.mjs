@@ -53,6 +53,8 @@ import { alvstrandenNewYearClosure, collectOstersundTickets } from "./swedish-sp
 import { parseAquaFamily } from "./swedish-family-booking.mjs";
 import { senseSpaVisit } from "./swedish-sense-prices.mjs";
 import { parseMossbyPasses } from "./swedish-mossbylund-passes.mjs";
+import { parseGransoDaySpa } from "./swedish-granso-day-spa.mjs";
+import { forgetElisefarmPropertyHours, parseElisefarmDaySpa } from "./swedish-elisefarm-day-spa.mjs";
 import { parseTylosandSpa } from "./tylosand-spa.mjs";
 import { parseFrostSpa } from "./frost-spa.mjs";
 import { parseSkreaPool } from "./skrea-pool.mjs";
@@ -17684,6 +17686,7 @@ const parsers = {
   clarionOstersundTickets: parseSeason,
   aquaBarnFamily: parseAquaFamily,
   mossbyPasses: parseMossbyPasses,
+  gransoDaySpa: parseGransoDaySpa,
   almungeEvents: parseSeason,
 };
 
@@ -17756,7 +17759,7 @@ function enrichFyrishovClosure(closure, project, previousClosure, today) {
   return updates.length ? { ...closure, text: [closure.text, ...updates].join(" "), url: fyrishovRenovationUrl } : closure;
 }
 
-export function parseRegistered(venue, opening, facts, today, checkedAt, specialHours, previousSection, hoursCalendar) {
+export function parseRegistered(venue, opening, facts, today, checkedAt, specialHours, previousSection, hoursCalendar, eveningHtml) {
   const hoursUrl = new URL(venue.hoursUrl ?? venue.url, venue.url).href;
   const factsUrl = new URL(venue.factsUrl ?? venue.url, venue.url).href;
   const source = { url: hoursUrl, checkedAt };
@@ -17790,7 +17793,9 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     }
   }
   const timetable = factsClosure ?? (reference ? karlskronaHours(reference.rows, venue, source, reference.date, reference.admissionOffset)
-    : missingOptionalHours ? {} : venue.id === "farna-herrgard-spa"
+    : missingOptionalHours ? {} : venue.format === "elisefarmDaySpa"
+      ? parseElisefarmDaySpa(published, venue, source, today, supportingPage, eveningHtml && load(eveningHtml))
+      : venue.id === "farna-herrgard-spa"
       ? farnaDaySpa(published, venue, source, today, supportingPage, parseSpaDayHours)
       : venue.format === "tanumHorisontHours"
         ? tanumHorisontHours(published, venue, source, today, supportingPage, specialHours)
@@ -18189,6 +18194,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       const amenityPages = [...(venue.amenitiesPage ? [venue.amenitiesPage] : []), ...(venue.amenitiesPages ?? [])];
       let fallback = old.get(venue.id);
       if (venue.format === "badhotelletDaySpa") fallback = forgetBadhotelletGuestHours(fallback, venue);
+      if (venue.format === "elisefarmDaySpa") fallback = forgetElisefarmPropertyHours(fallback, venue);
       const expiredAmenityPages = amenityPages.filter(page => page.validTo && page.validTo < today);
       if (fallback && expiredAmenityPages.length) {
         const section = fallback.sections[0];
@@ -18275,10 +18281,11 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           }) : venue.hoursOptional || (venue.id === grosvadId && today >= grosvadClosureFrom) ||
             (venue.id === halmstadSimhallsbadetId && today >= halmstadClosureFrom) ? trySource(hours, () => fetchOfficial(hours)) : fetchOfficial(hours);
         const gymUrl = venue.medleyGymUrl && new URL("oppettider/", venue.medleyGymUrl).href;
-        const [openingHtml, factsHtml, hoursCalendar, special, gym] = await Promise.all([opening,
+        const [openingHtml, factsHtml, hoursCalendar, special, eveningHtml, gym] = await Promise.all([opening,
           facts === hours && !serviceGuide ? limepark ? opening.then(pages => pages[0]) : opening : trySource(facts, () => fetchOfficial(facts)),
           venue.hoursCalendarUrl ? trySource(venue.hoursCalendarUrl, () => fetchOfficial(venue.hoursCalendarUrl)) : undefined,
           venue.exceptionsUrl ? trySource(venue.exceptionsUrl, () => fetchRegisteredExceptions(venue, fetchOfficial)) : undefined,
+          venue.format === "elisefarmDaySpa" ? trySource(venue.eveningBookingUrl, () => fetchOfficial(venue.eveningBookingUrl)) : undefined,
           gymUrl ? trySource(gymUrl, async () => {
             const parsed = medleyHours(load(await fetchOfficial(gymUrl)), { id: venue.id, url: venue.medleyGymUrl }, today, stamp);
             if (!parsed.hours.some(group => group.kind === "gym")) throw new Error("Missing Medley gym opening hours");
@@ -18291,7 +18298,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           && (!venue.referenceHours || previouslyFetchedHours)) return fallback;
         let facility;
         try {
-          facility = parseRegistered(venue, openingHtml ?? "", factsHtml, today, stamp, special, prior, hoursCalendar);
+          facility = parseRegistered(venue, openingHtml ?? "", factsHtml, today, stamp, special, prior, hoursCalendar, eveningHtml);
         } catch (error) {
           const sources = hours === facts ? hours : `${hours} (facility details: ${facts})`;
           throw new Error(`${sources}: ${error.message}`, { cause: error });
