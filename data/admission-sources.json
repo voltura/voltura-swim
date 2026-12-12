@@ -4569,13 +4569,13 @@
   "scandic-sodra-kajen-wellness": [
     {
       "url": "https://www.scandichotels.com/sv/hotell/scandic-sodra-kajen/wellness",
-      "title": "Wellnessentré för icke boende",
+      "title": "Wellnessentré",
       "selector": "main",
       "match": "Uppe på Scandic Södra Kajens wellness",
       "rows": "li",
       "audienceHeading": "p:contains(\"Pris för boende gäster\"),p:contains(\"Pris för övriga gäster\")",
       "prices": true,
-      "priceRows": "^Pris för övriga gäster [–-] \\d+ kr$"
+      "priceRows": "^Pris för (?:boende|övriga) gäster [–-] \\d+ kr(?: \\(mån[-–]tor 25% rabatt för Scandic Friends\\))?$"
     }
   ],
   "season-spa-ekero": [

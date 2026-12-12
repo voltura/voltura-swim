@@ -58653,6 +58653,9 @@
       }
     ],
     "reservationOnly": true,
+    "contact": {
+      "email": "sodrakajen@scandichotels.com"
+    },
     "booking": [
       {
         "title": "Boka wellness",
