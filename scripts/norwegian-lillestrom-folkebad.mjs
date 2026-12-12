@@ -65,12 +65,13 @@ export function lillestromVenue(market,facility,section) {
   const found=Object.entries(records).find(([,x])=>x.id===facility.id);
   if(!found)return undefined;
   const [key,r]=found;
+  const reviewedMelvold = key === "m" && same(section.pools, [{name:"Svømmebasseng",kind:"lap",length:25}]);
   if(facility.sections.length!==1||section.id!==r.id||section.name!==r.name||facility.name!==r.name||
     facility.operator!==r.operator||facility.municipality!=="Lillestrøm"||facility.municipalityCode!=="3205"||
     section.website!==src[key]||section.address!==r.address||!same(section.location,r.point)||section.environment!=="indoor"||
     facility.hotel||facility.upcoming||section.poolCount!==undefined||section.reservationOnly||section.memberSwimming||
     section.statusRequired||section.outdoorStatusRequired||section.closure||section.holidays.length||
-    !(section.pools.length===0||r.pool&&same(section.pools,[r.pool]))) return undefined;
+    !(section.pools.length===0||reviewedMelvold||r.pool&&same(section.pools,[r.pool]))) return undefined;
   return key;
 }
 function slot(start,end,restricted=false) {return {start,end,...(restricted&&{restricted:true})};}

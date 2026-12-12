@@ -177,6 +177,53 @@ function lierhallen() {
     notes: ["Stengt i skolenes ferier."] };
 }
 
+function jorekstad() {
+  const ordinary = time(780, 1260), early = [time(360, 480), ordinary];
+  const weekend = day(600, 1080), long = day(600, 1260), short = day(600, 900);
+  // No early swim in weeks 51 through 1, including the first week back.
+  return { week: [[ordinary], early, [ordinary], [ordinary], early, weekend, weekend],
+    notes: ["Ingen morgensvømming i uke 51 til og med uke 1. Utendørsbassenget har egen sesong."],
+    exceptions: [change(15, 15, [ordinary]), change(18, 18, [ordinary]), change(22, 22, long),
+      change(23, 23, weekend), change(24, 24, short), change(25, 25, day(600, 960)),
+      change(26, 30, weekend), change(31, 1, short), change(2, 2, long),
+      change(5, 5, [ordinary]), change(8, 8, [ordinary])] };
+}
+
+function sorlandsbadet() {
+  // Pool hours, not the longer gym day shown immediately below.
+  const early = time(360, 450), normal = time(720, 1230), full = [early, normal];
+  const weekend = day(600, 1050), holiday = time(600, 1170), holidayEarly = [early, holiday];
+  return { week: [full, [normal], full, [normal], full, weekend, weekend],
+    notes: ["Alle må opp av vannet 30 minutter før stengetid. Tidene viser badetid."],
+    exceptions: [change(21, 21, holidayEarly), change(22, 22, [holiday]), change(23, 23, holidayEarly),
+      change(24, 26), change(28, 28, holidayEarly), change(29, 29, [holiday]), change(30, 30, holidayEarly),
+      change(31, 1)] };
+}
+
+function fjellhamar() {
+  const weekend = day(660, 960);
+  return { week: [[], [], day(1140, 1320, "Fra 16 år."), [], [], weekend, weekend],
+    notes: ["Kjenn folkebad har et annet billettsystem."] };
+}
+
+function sommerland() {
+  return { closed: "Bø Sommarland avsluttet 2026-sesongen 16. august. Sjekk neste sesong hos parken." };
+}
+
+function gullbring() {
+  const evening = day(1020, 1200), weekend = day(780, 1050);
+  return { week: [day(1140, 1320, "Voksenbad fra 16 år."), evening, [time(420, 780), ...evening],
+    evening, day(1035, 1200), weekend, weekend], exceptions: holidayUnknown() };
+}
+
+function furumo() {
+  const early = day(375, 1215), late = day(540, 1215), weekend = day(600, 975), short = day(600, 900);
+  return { week: [day(375, 945), late, early, late, early, weekend, weekend],
+    notes: ["Tidene gjelder basseng og badstue. Dørene stenger senere."],
+    exceptions: [change(22, 22, weekend), change(23, 25), change(26, 26, short),
+      change(27, 30, weekend), change(31, 31, short), change(1, 1)] };
+}
+
 function edition(id, code, name, website, title, hash, through, schedule, page = website) {
   return {
     id, through, schedule, url: key => key === id ? page : undefined,
@@ -304,4 +351,33 @@ export const norwayAuditPools = [
     "https://www.lier.kommune.no/kultur-og-fritid/lierhallen/",
     "Lierhallen svømmehall - Lier kommune",
     "7bf0ee10d73da72c4dad027eb3ff9b946a1cc8f879ca1cc3b8ec2ef52dba846c", "2026-12-18", lierhallen),
+  edition("no-jorekstad-fritidsbad", "3405", "Jorekstad Fritidsbad",
+    "https://jorekstad.no/",
+    "Åpningstider - Jorekstad Fritidsbad Lillehammer",
+    "0257f17298000f6fccd8e96b536d275faad0e5a3396dee5ac531061485b47495", "2027-01-31", jorekstad,
+    "https://jorekstad.no/apningstider/"),
+  edition("no-sorlandsbadet", "4225", "Sørlandsbadet",
+    "https://sorlandsbadet.no/",
+    "Sørlandsbadet",
+    "1d9e03c107ed3efcd269a05e269c082015eee1951eddfe8977bdccc3d27c8492", "2027-01-31", sorlandsbadet),
+  edition("no-fjellhamar", "3222", "Fjellhamar",
+    "https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/fjellhamar-arena-svommehall/",
+    "Åpningstider og priser - Lørenskog kommune",
+    "972d3a4b0b02be874d1f6792371a4202b23e676bac7f0dd32af5088485d2a0cb", "2026-12-20", fjellhamar,
+    "https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/fjellhamar-arena-svommehall/apningstider-og-priser/"),
+  edition("no-bo-sommerland", "4020", "Bø Sommarland",
+    "https://www.sommarland.no/",
+    "Åpningstider for Bø Sommarland | Planlegg ditt besøk",
+    "ca2602d3347f9eb90c9514d620339660aec40d7e0cb75fa4ee2c36fcf163dcd8", "2027-01-31", sommerland,
+    "https://www.sommarland.no/priser-og-apningstider/apningstider"),
+  edition("no-gullbringbadet", "4020", "Gullbringbadet",
+    "https://www.gullbring.no/bad",
+    "Gullbring Kulturanlegg | Åpningstider",
+    "717d2a572a3c09519ce75f1d6090a18f4e438e735b4ff58c41bea4984ea3b2e4", "2027-01-31", gullbring,
+    "https://www.gullbring.no/apningstider"),
+  edition("no-furumo-svommehall", "3316", "Furumo svømmehall",
+    "https://furumo-svommehall.no/",
+    "Jul og nyttår 2026 - Furumo Svømmehall",
+    "bb5713d8086ad5245da4582d16d26cff31f5c983e785aeb793b272bba71420d4", "2027-01-31", furumo,
+    "https://furumo-svommehall.no/aktuelt/jul-nyttar-2016/"),
 ];

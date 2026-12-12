@@ -16,7 +16,7 @@ test("Norwegian admission planning includes shared tariffs, three posters and th
   await refreshNordicCatalogue(catalogue, { now, plan(id, field, adapter, url) {
     if (field === "admission") calls.push({ id, adapter, url });
   }, download: assert.fail, fetchImpl: assert.fail });
-  assert.equal(new Set(calls.map(x => x.id)).size, 59);
+  assert.equal(new Set(calls.map(x => x.id)).size, 75);
   assert.equal(calls.filter(x => x.adapter === "norwegianTariffPoster").length, 3);
   assert.equal(calls.filter(x => x.id === "no-nordnes-sjobad").length, 2);
   assert.deepEqual(calls.filter(x => bergen.includes(x.id)).map(x => x.id).sort(), [...bergen].sort());
@@ -61,7 +61,7 @@ test("Drag and Isbjørnhallen share exact municipal pages and reject changed tar
 });
 
 test("December swim tariffs stop a full day before closure in Oslo", () => {
-  for (const [id, lastCheck] of [["no-bakkenteigen-svommehall", 13], ["no-holmestrand-svommehall", 18]]) {
+  for (const [id, lastCheck] of [["no-bakkenteigen-svommehall", 13], ["no-hedrum-svommehall", 16], ["no-holmestrand-svommehall", 18]]) {
     const [venue] = subset(id).facilities;
     const stop = Date.UTC(2026, 11, lastCheck, 23);
     assert.deepEqual(norwegianTariffRoute(venue, new Date(stop - 1)), [offer(venue).url]);
@@ -70,6 +70,52 @@ test("December swim tariffs stop a full day before closure in Oslo", () => {
   const [drag] = subset("no-drag-svommebasseng").facilities;
   offer(drag).scope = "Enkeltbillett";
   assert.equal(norwegianTariffRoute(drag, now), undefined);
+});
+
+test("Kragerø spa rates need both the price list and the resort rules", () => {
+  const [spa] = subset("no-kragero-resort-spa").facilities;
+  const rules = "https://www.krageroresort.no/en/spa-2/";
+  assert.deepEqual(norwegianTariffRoute(spa, now), [offer(spa).url, rules]);
+  const digest = html => norwegianTariffFingerprint(spa, html, rules).page;
+  assert.notEqual(digest("<main>Tillegg på kr 100</main>"), digest("<main>Tillegg på kr 200</main>"));
+  assert.throws(() => norwegianTariffFingerprint(spa, "<main/>", rules + "other/"), /Unreviewed/u);
+  assert.match(offer(spa).terms.join(" "), /100 kr/u);
+  offer(spa).terms = [];
+  assert.equal(norwegianTariffRoute(spa, now), undefined);
+});
+
+test("Østfoldbadet requires the operator's tariff year link alongside the rates", () => {
+  const [venue] = subset("no-ostfoldbadet").facilities;
+  const html = '<main>Voksen 221 256</main><footer><a href="https://ostfoldbadet.no/info/priser">Priser 2026</a></footer>';
+  const digest = source => norwegianTariffFingerprint(venue, source).page;
+  assert.notEqual(digest(html), digest(html.replace("221", "222")));
+  for (const change of [html.replace("2026", "2027"), html.replace("footer>", "footer hidden>"),
+    html.replace("/priser", "/arkiv"), html + html])
+    assert.throws(() => digest(change), /tariff year changed/u);
+});
+
+test("Kragerø municipal rates and hours share a strict HTML download without following redirects", async () => {
+  const input = subset("no-kragero-svommehall");
+  const original = structuredClone(input);
+  const url = offer(input.facilities[0]).url;
+  for (const [response, reason] of [
+    [new Response("", { status: 302, headers: { location: url + "other/" } }), "unreviewed source redirect"],
+    [new Response("Rates", { headers: { "content-type": "text/plain" } }), "municipal source unavailable"],
+    [new Response("<main>New rates</main>", { headers: { "content-type": "text/html" } }), "Tariff or conditions changed"],
+  ]) {
+    const calls = [], reports = [];
+    const result = await refreshNordicCatalogue(input, { now, reviewedSeed: original,
+      report: line => reports.push(line), fetchImpl: async requested => {
+        calls.push(requested);
+        return response;
+      },
+    });
+    assert.deepEqual(calls, [url]);
+    assert.ok(reports.some(line => line.includes("admission") && line.includes(reason)), reports.join("\n"));
+    assert.deepEqual(result.facilities.map(offer), original.facilities.map(offer));
+    assert.deepEqual(result.facilities[0].sections[0].hours, original.facilities[0].sections[0].hours);
+    assert.deepEqual(input, original);
+  }
 });
 
 test("second tariff batch excludes seasonal, blocked and sibling venues", () => {
@@ -187,6 +233,6 @@ test("live Norwegian tariff replay requires every referenced page and poster", {
     }
     count++;
   }
-  assert.equal(count, 59);
-  assert.equal(pages.size, 56);
+  assert.equal(count, 75);
+  assert.equal(pages.size, 73);
 });

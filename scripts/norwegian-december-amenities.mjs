@@ -994,4 +994,237 @@ export const norwegianDecemberPages = [
       accessible: "egen heis som gjør at man lett kan komme ut i vannet"
     }
   }],
+  // Municipality audit, Lillehammer through Namsos.
+  ["no-jorekstad-fritidsbad", {
+    website: "https://jorekstad.no/",
+    url: "https://jorekstad.no/bassengomradene/",
+    title: "Bassengområdene - Jorekstad Fritidsbad Lillehammer",
+    heading: "Bassengområdene",
+    proof: {
+      divingTower: "stupetårn på 1, 3 og 5 meter",
+      cafe: "kiosk med alt fra brus og kioskvarer til enklere varme retter"
+    }
+  }],
+  ["no-jorekstad-fritidsbad", {
+    website: "https://jorekstad.no/",
+    url: "https://jorekstad.no/treningssenter/",
+    title: "Treningssenter - MOVA JOREKSTAD - Jorekstad Fritidsbad Lillehammer",
+    heading: "Treningssenter – MOVA JOREKSTAD",
+    proof: {
+      gym: "treningssenteret MOVA Jorekstad"
+    }
+  }],
+  ["no-lustrabadet", {
+    website: "https://www.lustrabadet.no/",
+    url: "https://www.lustrabadet.no/fasilitetar",
+    title: "Fasilitetar — Lustrabadet",
+    proof: {
+      divingTower: "Stupetårn Tårnet har følgande satsar",
+      sauna: "Badstova Klassisk sauna",
+      hotTub: "Varmekulp 39 grader, massasjedyser"
+    }
+  }],
+  ["no-lustrabadet", {
+    website: "https://www.lustrabadet.no/",
+    url: "https://www.lustrabadet.no/kafe",
+    title: "Kafé — Lustrabadet",
+    proof: {
+      cafe: "I kaféen vår har me eit godt utval"
+    }
+  }],
+  ["no-sorlandsbadet", {
+    website: "https://sorlandsbadet.no/",
+    url: "https://sorlandsbadet.no/aktiviteter-og-fasiliteter/vanntrening",
+    title: "Vanntrening – Sørlandsbadet",
+    proof: {
+      classes: "Hydrohex – virtuell vanntrening"
+    }
+  }],
+  ["no-sorlandsbadet", {
+    website: "https://sorlandsbadet.no/",
+    url: "https://sorlandsbadet.no/trening",
+    title: "Trening – Sørlandsbadet",
+    proof: {
+      gym: "På Sørlandsbadet Trening finner du et treningsstudio"
+    }
+  }],
+  ["no-sorlandsbadet", {
+    website: "https://sorlandsbadet.no/",
+    url: "https://sorlandsbadet.no/aktiviteter-og-fasiliteter/familieaktiviteter",
+    title: "Familieaktiviteter – Sørlandsbadet",
+    proof: {
+      divingTower: "utfordre seg selv i stupetårnet",
+      hotTub: "et avslappende boblebad"
+    }
+  }],
+  ["no-sorlandsbadet", {
+    website: "https://sorlandsbadet.no/",
+    url: "https://sorlandsbadet.no/aktiviteter-og-fasiliteter/velvaere",
+    title: "Velvære – Sørlandsbadet",
+    proof: {
+      relaxArea: "Velværeavdelingen vår er en fredelig oase",
+      sauna: "vår badstue og dampbadstue",
+      babysim: "bassenget reservert for babysvømming"
+    }
+  }],
+  ["no-sorlandsbadet", {
+    website: "https://sorlandsbadet.no/",
+    url: "https://sorlandsbadet.no/aktiviteter-og-fasiliteter/kafe-butikk",
+    title: "Kafé og butikk – Sørlandsbadet",
+    proof: {
+      cafe: "Kafeen er et naturlig samlingspunkt for påfyll av mat og drikke"
+    }
+  }],
+  ["no-sorlandsbadet", {
+    website: "https://sorlandsbadet.no/",
+    url: "https://sorlandsbadet.no/aktiviteter-og-fasiliteter/garderober",
+    title: "Garderober – Sørlandsbadet",
+    proof: {
+      accessible: "en egen HC-garderobe som er universelt utformet"
+    }
+  }],
+  ["no-bo-sommerland", {
+    website: "https://www.sommarland.no/",
+    url: "https://www.sommarland.no/se-og-gjore/hva-du-kan-gjore/spise",
+    title: "Spis godt i parken | Sjekk utvalget | Bø Sommarland",
+    heading: "Spise",
+    proof: {
+      cafe: "Ta en titt på spisestedene våre og sjekk ut utvalget."
+    }
+  }],
+  ["no-gullbringbadet", {
+    website: "https://www.gullbring.no/bad",
+    url: "https://www.gullbring.no/kafe",
+    title: "Gullbring Kulturanlegg | Kafe",
+    proof: {
+      cafe: "Foruten en kafé og kiosk er det også resepsjonen i Gullbring"
+    }
+  }],
+  ["no-gullbringbadet", {
+    website: "https://www.gullbring.no/bad",
+    url: "https://www.gullbring.no/trening",
+    title: "Gullbring Kulturanlegg | Trening",
+    heading: "Gullbring Trening",
+    proof: {
+      gym: "leier lokaler i Gullbring Kulturhus. Treningssenteret"
+    }
+  }],
+  ["no-furumo-svommehall", {
+    website: "https://furumo-svommehall.no/",
+    url: "https://furumo-svommehall.no/kursaktiviteter/babysvomming/",
+    title: "Babysvømming - Furumo Svømmehall",
+    proof: {
+      babysim: "Babysvømming er en trivelig vannaktivitet for barn"
+    }
+  }],
+  ["no-furumo-svommehall", {
+    website: "https://furumo-svommehall.no/",
+    url: "https://furumo-svommehall.no/trening-i-vann/",
+    title: "Trening i vann - Furumo Svømmehall",
+    proof: {
+      classes: "Trening til musikk i varmt vann, 45 min"
+    }
+  }],
+  ["no-furumo-svommehall", {
+    website: "https://furumo-svommehall.no/",
+    url: "https://furumo-svommehall.no/om-oss-2/",
+    title: "Om oss - Furumo Svømmehall",
+    proof: {
+      accessible: "Rullestolrampe. 34°C i vannet.",
+      hotTub: "Boblebad til 7 personer",
+      sauna: "Badstuer både i tilknytning til damedusj og herredusj",
+      cafe: "Kiosk med salg av enkel mat, is og drikke."
+    }
+  }],
+  ["no-moldebadet", {
+    website: "https://www.moldebadet.no/",
+    url: "https://www.moldebadet.no/bassengene-vare/velvarebassenget/",
+    title: "Velværebassenget - Moldebadet",
+    proof: {
+      relaxArea: "Velværebassenget er laget for ro, avslapning og velvære."
+    }
+  }],
+  ["no-moldebadet", {
+    website: "https://www.moldebadet.no/",
+    url: "https://www.moldebadet.no/bassengene-vare/boblebadet/",
+    title: "Boblebadet - Moldebadet",
+    proof: {
+      hotTub: "nyt det varme vannet i vårt boblebad."
+    }
+  }],
+  ["no-moldebadet", {
+    website: "https://www.moldebadet.no/",
+    url: "https://www.moldebadet.no/bassengene-vare/torrbadstue/",
+    title: "Tørrbadstue - Moldebadet",
+    proof: {
+      sauna: "Vi tilbyr badstuer både i dame- og herregarderobene."
+    }
+  }],
+  ["no-moldebadet", {
+    website: "https://www.moldebadet.no/",
+    url: "https://www.moldebadet.no/bassengene-vare/idrettsbassenget/",
+    title: "Idrettsbassenget - Moldebadet",
+    proof: {
+      divingTower: "flere svømmebaner og stupetårn"
+    }
+  }],
+  ["no-moldebadet", {
+    website: "https://www.moldebadet.no/",
+    url: "https://www.moldebadet.no/bassengene-vare/tilpasset-garderobe/",
+    title: "Tilpasset garderobe - Moldebadet",
+    proof: {
+      accessible: "tilrettelagte garderobefasiliteter"
+    }
+  }],
+  ["no-riviera-pool-wellness", {
+    website: "https://hotelriviera.no/en/day-spa",
+    url: "https://hotelriviera.no/en/pool-wellness",
+    title: "Rooftop Pool & Wellness Club - Hotel Riviera",
+    heading: "Rooftop Pool &Wellness Club",
+    proof: {
+      sauna: "warmth of the saunas",
+      hotTub: "relax in the hot tubs",
+      gym: "changing rooms, gym, treatment rooms",
+      cafe: "outdoor bar and terrace",
+      relaxArea: "wellness facilities, lounge areas and a bar"
+    }
+  }],
+  ["no-polarbadet", {
+    url: "https://www.polarbadet.no/",
+    title: "Polarbadet - Bardufoss Badeland | Norges Mest Moderne Badeland",
+    proof: {
+      sauna: "tyrkisk dampbadstue og tradisjonell badstue",
+      hotTub: "boblebad både inne og ute",
+      accessible: "universelt utformet, med både HC-garderobe",
+      divingTower: "stupetårn, idrettsbasseng, terapibasseng"
+    }
+  }],
+  ["no-polarbadet", {
+    website: "https://www.polarbadet.no/",
+    url: "https://www.polarbadet.no/kafe/",
+    title: "Bølgen Kafé | Polarbadet",
+    heading: "Mat og drikke i koselige omgivelser",
+    proof: {
+      cafe: "Kafeens åpningstider"
+    }
+  }],
+  ["no-polarbadet", {
+    website: "https://www.polarbadet.no/",
+    url: "https://www.polarbadet.no/kurs-og-aktiviteter/",
+    title: "Kurs og aktiviteter | Polarbadet",
+    heading: "Lær å svømme trygt med profesjonelle instruktører",
+    proof: {
+      classes: "Svømmekurs for alle aldre",
+      babysim: "BabysvømmingGi babyen din en fantastisk start"
+    }
+  }],
+  ["no-oasen-svomme-og-miljosenter", {
+    website: "https://namsos.kommune.no/oasen-namsos/",
+    url: "https://namsos.kommune.no/oasen-namsos/om-oasen/",
+    title: "Om Oasen - Oasen Namsos",
+    proof: {
+      sauna: "KaldvasstampBadstu",
+      hotTub: "VannsklieBoblebad"
+    }
+  }],
 ];

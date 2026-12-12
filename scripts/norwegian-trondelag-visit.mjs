@@ -20,10 +20,11 @@ const venues=new Map([
   ["no-tronderhallen",["t","5037","Høgskolevegen 5, 7600 Levanger",trondelagSources.tp,"Levanger Arena",[63.7535936,11.30829]]],
   ["no-gimse-svommehall",["g","5028","Gammelbakkan 17",g,"Melhus kommune",[63.2855619,10.2629518]]],
 ]);
-// The last publication had no pool list. Accept the reviewed Levanger list
+// The last publication had no pool list. Accept reviewed Levanger and Gimse lists
 // as well, while still rejecting changed dimensions, names or attribution.
 function reviewedPools(key, pools) {
   if (isDeepStrictEqual(pools, [])) return true;
+  if (key === "g") return isDeepStrictEqual(pools, [{name:"Svømmebasseng",kind:"leisure",length:12.5}]);
   if (key !== "t" || !Array.isArray(pools)) return false;
   const reviewed = (name, kind, temperature, length) => ({
     name, kind, temperature, ...(length && {length}),

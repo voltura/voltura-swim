@@ -32,8 +32,14 @@ function visiblePage(html, url, poster) {
       answer.removeAttr("aria-hidden");
     }
   }
-  $("script,style,noscript,svg,template,nav,footer,header,[hidden],[inert],[aria-hidden=true i]").remove();
+  $("script,style,noscript,svg,template,nav,header,[hidden],[inert],[aria-hidden=true i]").remove();
   $("[style]").filter((_, node) => /display\s*:\s*none|visibility\s*:\s*hidden/iu.test(node.attribs.style)).remove();
+  // Østfoldbadet identifies the applicable year only in its footer price link.
+  if (url === "https://ostfoldbadet.no/info/priser/") {
+    const year = $('footer a[href="https://ostfoldbadet.no/info/priser"]');
+    if (year.length !== 1 || year.text().trim() !== "Priser 2026") throw Error("Østfoldbadet tariff year changed");
+  }
+  $("footer").remove();
   const content = $("main").length ? $("main") : $("body");
   if (poster) {
     const images = content.find("img").filter((_, img) => {
@@ -90,6 +96,23 @@ function visiblePage(html, url, poster) {
 // The offer hash pins venue identity, URL, prices and terms. The page hash
 // pins the operator's title and visible text. Review both before changing.
 const offers = {
+  // Batch 4, Indre Østfold through Lier.
+  "no-aquarama": "c9bfe87ac596cd4b012abb950747f22c1e640dabf56c2f2bdf580430b89f0b22",
+  "no-atlanterhavsbadet": "5e1d6be3da837ecd1d662dca2696054eca860d66878b3399784e3b66011345a0",
+  "no-farris-bad": "d3232302912e483b637cbd056fc95c9d8a8189c3bbf0a4a405cc487d0ff58019",
+  "no-farrishallen": "150b49e8280411a9aabea58e6c853df5200f2aacc8d067fd642044e999c16ebe",
+  "no-hardangerbadet": "66e1fdd2b303d9278d4384f4d9fd6a08a9917fa67ef1247d82229e483daed241",
+  "no-hedrum-svommehall": "98117590996ff76e06c2180b7ff007c6fa328627eb6a84de6d638b4c7fafed15",
+  "no-karmoyhallen": "3e7e1e6e0e2827af11f7028d362a17b01e238aa1da014cd66b80f15a03601683",
+  "no-knapstad-svommehall": "8334770961b8fc9c622cc1d16d3b8d99bc165f4fb66a07a0171db14f9f6293ce",
+  "no-kongsbadet": "42e593f1124b18dd333fe356f6e1c7ced605e455c2b66f7c663fcb6432d7adaa",
+  "no-kragero-resort-spa": "b8c2b15ed8fd2e86c4909f599dcbbe556c87fcdf05b6ace69685f7e87c859f1e",
+  "no-kragero-svommehall": "53b4bbfcfcd2c5f272b9b60597f99b66d5f00ed55abd0222f4cca8800d35720e",
+  "no-kvinabadet": "e29bd2f983257ea1b66c7881b605bd9d1574211c8cdb9d696cc71c6be652f913",
+  "no-lier-svommehall": "70da9d982e18f6c3b3630b924e963e3fd95b835e2f4f77ec723c7134b9dcdbaa",
+  "no-norefjell-velvaere-spa": "b87564de33e684ba7ce1a1999702cf6d43c5c097ab139b6e77b8ab5dbd2cc346",
+  "no-tronderhallen": "8796daa3eb9667458cf79855a27bc9be45498844f80a4bf5fe5182bdafc5fe94",
+  "no-ostfoldbadet": "d7a5a56d23726e6a205df4c91b645e8619b24f4346dfd32178b810ad29e59db0",
   // Batch 3, Hábmer through Indre Fosen.
   "no-ankerskogen-svommehall-og-idrettspark": "82eab5366519ce6d828ddcc694bdafe4386d1b0b1c2d7763253c9587e8b6ceb7",
   "no-bakkenteigen-svommehall": "bfcf7aee556e94e8cd69274ef066ed1d8bb387eafa84892793d8e99bd67294f6",
@@ -155,6 +178,24 @@ const offers = {
 };
 
 const pages = {
+  // Batch 4, Indre Østfold through Lier.
+  "https://aquarama.no/badeland/priser": "5f9497f7facb4c95648cfc36f8a8a41e7c19cda53c659b0d91f2caaa0c8b2a33",
+  "https://www.atlanterhavsbadet.no/priser/ordinaere-priser/": "71061c6a893fbd4b48b50923998fef42695ca79ea93dae01b4901bb0569e05df",
+  "https://farrisbad.no/en/day-packages": "baf4e627a86dea7c7ae9f4c619c74a6cc65daa5d786fe0f8b9a5bb66749433f1",
+  "https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/farrishallen/": "ac51fe091f5fcaf31acb330d871270fb057945ee68d2675cee66347af8f22dde",
+  "https://www.hardangerbadet.no/prisar/": "98bac3717c0f97bd5d7ca8ec53f764e07d65530b02fedb2e639cc49aef9829c2",
+  "https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/gratis-svoemmetilbud-paa-brunla-og-hedrum/": "410cb14ae28d983a80b6e7064106e22bfe8e306a4b219036a570ad305e78ed8c",
+  "https://www.karmoy.kommune.no/innbygger/kultur-og-fritid/karmoyhallen/": "68bad077a5bdded33cb0012b93ca913f953ccb6a7f59db6b2b8cef6ab50c1851",
+  "https://www.io.kommune.no/tjenester/kultur-idrett-og-fritid/kultur-og-fritidsaktiviteter/svommehaller-og-bad/folkebadet-pa-knapstad/": "acf10d425aaddaed5b131a8bc361d3f1c5724ab84bae22703609265982ca103d",
+  "https://www.kongsvinger.kommune.no/kultur-idrett-fritid/kongsbadet-svommehall/": "c7ba179b35db9851bc8103f9a38c242886b8fe31a658c1ece02501ffc428e7a4",
+  "https://krageroresort.try.be/offerings/categories/692da37d50cc14ce5e09499a/dagspa#results": "eabbaf223aea50b267c5aed65621f6980c0134434e32156b84691ed5bfc34939",
+  "https://www.kragero.kommune.no/tjenester/kultur-idrett-og-fritid/idrett-og-friluftsliv/idrett/apningstider-svommehallen/": "1052cf0f85066a08672bce2f0344a3c3437eb29ec1d6b4b6aee48e11f527150d",
+  "https://kvinabadet.no/priser/": "5a6c16150a6176fc944156b48ea1ac7a6c18d12189121e690f2ad00ebdec508d",
+  "https://www.lier.kommune.no/kultur-og-fritid/lierhallen/": "b0bb9202ef4a81be834c58453489b7023561dbfac3caa34a9679ab81e883d07f",
+  "https://norefjellskiogspa.try.be/items/662266ace6ea4649b9047545/spainngang": "e0aa6429ee5c9bdab6f64a0a2a6b8706731fcbc59b442cfa70dd10b1fbfe6879",
+  "https://www.levangerarena.no/priser/": "07885d3bcdc645d32fbe9d85fd15de73732c3063cfe3e9aa3c51e5c42aa3da23",
+  "https://ostfoldbadet.no/info/priser/": "6e3aae08a00ea4d6c2e71a9a25660cf96655abc23e4be73fa5ecdedd16fce9cc",
+  "https://www.krageroresort.no/en/spa-2/": "372bcc67ce5d617596e809bad2a139649c465cdd15065ed4fcd5919f50ff6e07",
   // Batch 3, Hábmer through Indre Fosen.
   "https://www.ankerskogen.no/svommehall/": "5d500818943e984fc0aef7e54f2b28bbef956df7e75333248862486038d958bd",
   "https://www.ssn.no/trening/vestfold/studentidrettssenteret-i-vestfold": "3a9eb609d135f9b4f8170b208e7b38e0d6cbc77078392403a6e23f0970b1aca5",
@@ -233,12 +274,22 @@ const posters = {
   }
 };
 
-const christmas = "https://nordnessjobad.no/arrangementer/julebadet-2026/";
+const supplements = new Map([
+  ["no-nordnes-sjobad", "https://nordnessjobad.no/arrangementer/julebadet-2026/"],
+  ["no-kragero-resort-spa", "https://www.krageroresort.no/en/spa-2/"],
+]);
+
+const lastChecks = new Map([
+  ["no-bakkenteigen-svommehall", "2026-12-13"],
+  ["no-hedrum-svommehall", "2026-12-16"],
+  ["no-holmestrand-svommehall", "2026-12-18"],
+]);
 
 // Review tooling only. Fingerprint a locally captured official page without
 // writing the manifest, changing the catalogue or advancing any timestamp.
-export function norwegianTariffFingerprint(facility, html) {
-  const url = facility.sections[0].admission[0].url;
+export function norwegianTariffFingerprint(facility, html, url = facility.sections[0].admission[0].url) {
+  if (url !== facility.sections[0].admission[0].url && url !== supplements.get(facility.id))
+    throw Error("Unreviewed tariff supplement");
   return { id: facility.id, offer: offerProof(facility), url, page: visiblePage(html, url, posters[url]) };
 }
 
@@ -246,14 +297,13 @@ export function norwegianTariffRoute(facility, now, plan) {
   const section = facility.sections[0];
   const day = oslo.format(now);
   // Stop a day early. A successful check is displayed for another 24 h.
-  const through = facility.id === "no-bakkenteigen-svommehall" ? "2026-12-13" :
-    facility.id === "no-holmestrand-svommehall" ? "2026-12-18" : "2026-12-30";
+  const through = lastChecks.get(facility.id) ?? "2026-12-30";
   if (day < "2026-12-12" || day > through || facility.sections.length !== 1 ||
       section.admission?.length !== 1 || !Object.hasOwn(offers, facility.id) ||
       offers[facility.id] !== offerProof(facility)) return;
   const [offer] = section.admission;
   const urls = [offer.url];
-  if (facility.id === "no-nordnes-sjobad") urls.push(christmas);
+  if (supplements.has(facility.id)) urls.push(supplements.get(facility.id));
   if (plan) {
     for (const url of urls) {
       plan(section.id, "admission", "norwegianReviewedTariff", url, undefined, through);

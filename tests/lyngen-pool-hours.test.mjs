@@ -1,3 +1,5 @@
+import { applyReviewedPhotos } from "../scripts/reviewed-photos.mjs";
+import { facilityThumbnails, gallery } from "../src/photos.ts";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
@@ -14,6 +16,19 @@ const get=(c,i)=>c.facilities.find(f=>f.id===ids[i]);
 const base="https://voltura.se/swim/data/no/";
 const firstAt=new Date("2026-12-11T12:09:00Z");
 const nextAt=new Date("2026-12-11T12:14:00Z");
+
+test("Lyngen school exteriors appear in the right pool galleries and on cards",async()=>{
+  const seed=JSON.parse(await readFile(new URL("../public/pilots/no/catalog.v1.json",import.meta.url),"utf8"));
+  const facilities=seed.facilities.filter(f=>ids.includes(f.id));
+  applyReviewedPhotos(facilities);
+  const cards=facilityThumbnails(facilities);
+  for(const [i,id] of ids.entries()) {
+    const cover=cards.get(id);
+    assert.equal(cover.publisher,"Lyngen kommune");
+    assert.ok(cover.url.endsWith((i===0?"Eidebakken":"Lenangen")+"%20skole.jpg"));
+    assert.equal(gallery(get(seed,i))[0].url,cover.url);
+  }
+});
 
 test("Lyngen exact record requires current period, same venue, unchanged old or owned programmes",async()=>{
   const seed=JSON.parse(await readFile(new URL("../public/pilots/no/catalog.v1.json",import.meta.url),"utf8"));
@@ -36,6 +51,7 @@ test("Lyngen real shared transport, exact programme audiences, scoped alerts and
     const p=await fetch(base+"current.v1.json").then(r=>r.json());
     const live=await fetch(base+"releases/"+p.release+"/catalog.v1.json").then(r=>r.json());
     t.diagnostic(p.release);
+    applyReviewedPhotos(live.facilities);
     live.facilities=live.facilities.filter(f=>ids.includes(f.id)||f.id==="no-sola-strand-spa");
     const full=new Map(await Promise.all([lyngenHoursUrl,lyngenRulesUrl].map(async url=>{
       const r=await fetch(url);

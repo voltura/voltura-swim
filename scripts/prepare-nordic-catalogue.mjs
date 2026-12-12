@@ -7,14 +7,14 @@ import { applyHammerfest, fetchHammerfestPage, hammerfestInEdition, hammerfestSo
 import { applyKarmoyBryneFacts, applyKarmoyBryneHours, fetchBryneSchoolDigest, karmoyBryneSources, karmoyBryneThrough, karmoyBryneVenue } from "./norwegian-karmoy-bryne.mjs";
 import { applyRandabergTysvaerFacts, applyRandabergTysvaerHours, randabergTysvaerParts, randabergTysvaerSources, randabergTysvaerVenue } from "./norwegian-randaberg-tysvaer.mjs";
 import { applyOvreEikerFacts, applyOvreEikerHours, fetchOvreEikerSchoolDigest, ovreEikerSources, ovreEikerThrough, ovreEikerVenue } from "./norwegian-ovre-eiker.mjs";
-import { collectTelemark, telemarkVenue } from "./norwegian-telemark-pool-hours.mjs";
+import { collectTelemark, telemarkReader, telemarkSources, telemarkVenue } from "./norwegian-telemark-pool-hours.mjs";
 import { applyNaeroysund, naeroysundSources, naeroysundThrough, naeroysundVenue } from "./norwegian-naeroysund-pair.mjs";
 import { applyHustadvika, fetchHustadvikaExact, hustadvikaSources, hustadvikaVenue } from "./norwegian-hustadvika-pool-hours.mjs";
 import { applyLyngenEdition, collectLyngenEvidence, identifyLyngenVenue } from "./lyngen-pool-hours.mjs";
 import { applyTrondelagFacts, applyTrondelagHours, trondelagParts, trondelagSources, trondelagVenue } from "./norwegian-trondelag-visit.mjs";
 import { applyRyfylkeFacts, applyRyfylkeHours, fetchSaudaPoster, ryfylkeParts, ryfylkeSources, ryfylkeVenue } from "./norwegian-ryfylke-holiday.mjs";
 import { applyDragFacts, checkDragFacts, dragUrl, isDragVenue } from "./norwegian-drag-facts.mjs";
-import { applyPolarHoliday, isPolarHolidayVenue, polarHolidayTo, polarUrl } from "./norwegian-polarbadet-holiday.mjs";
+import { applyPolarHoliday, isPolarHolidayVenue, polarHolidayTo, polarId, polarUrl } from "./norwegian-polarbadet-holiday.mjs";
 import { readCursor, releaseOf, proposeCursor } from "./refresh-cursor.mjs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -113,6 +113,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   // Finnish-city and Oulu branches run first for their venues and are
   // not in the registry, so no venue is refreshed twice.
   const finnishFailures = new Map();
+  const readTelemark = telemarkReader(fetchImpl);
   let hammerfestIndex;
   let selPoolsPage;
   let naeroysundOperations;
@@ -191,25 +192,6 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       }
       continue;
     }
-    const telemark = telemarkVenue(snapshot.market,facility,section);
-    if (telemark) {
-      if (plan) { plan(section.id, "venue", "telemark", section.sources.hours.url); continue; }
-      if (!canStartSource()) {
-        onBudgetReached(facility.id);
-        report("Nordic no: source refresh budget reached; preserving unprocessed venues");
-        break;
-      }
-      try {
-        if (await collectTelemark(telemark,section,checkedAt,fetchImpl)) {
-          validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
-          candidate.facilities[index]=facility;
-          candidate.generatedAt=checkedAt;
-        }
-      } catch(error) {
-        report(facility.id+" municipal swim: "+sourceDiagnostic(error.message));
-      }
-      continue;
-    }
     const hammerfest=hammerfestVenue(snapshot.market,facility,section);
     // Reuse only an exact municipal URL with the stricter redirect policy.
     // Breidablikk has separate admission and hours URLs.
@@ -221,6 +203,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       const tariffs = norwegianTariffRoute(facility, now, plan);
       if (tariffs) {
         const readTariff = url => {
+          if (url === telemarkSources.k) return readTelemark("k");
           if (download !== sourceHtml) return requiredPage(url);
           if (hammerfest && url === hammerfestSources[hammerfest]) return readHammerfest();
           return fetchNordicSource(url, { fetchImpl, retries: 0 });
@@ -239,6 +222,25 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           candidate.generatedAt = checkedAt;
         }
       }
+    }
+    const telemark = telemarkVenue(snapshot.market,facility,section);
+    if (telemark) {
+      if (plan) { plan(section.id, "venue", "telemark", section.sources.hours.url); continue; }
+      if (!canStartSource()) {
+        onBudgetReached(facility.id);
+        report("Nordic no: source refresh budget reached; preserving unprocessed venues");
+        break;
+      }
+      try {
+        if (await collectTelemark(telemark,section,checkedAt,fetchImpl,readTelemark)) {
+          validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
+          candidate.facilities[index]=facility;
+          candidate.generatedAt=checkedAt;
+        }
+      } catch(error) {
+        report(facility.id+" municipal swim: "+sourceDiagnostic(error.message));
+      }
+      continue;
     }
     if(hammerfest) {
       if(!hammerfestInEdition(checkedAt)) continue;
@@ -340,7 +342,8 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(now);
       let html;
       try {
-        html=await fetchNordicSource(karmoyBryneSources[karmoyBryne],{fetchImpl});
+        const url = karmoyBryneSources[karmoyBryne];
+        html = await priorPage(url) ?? await fetchNordicSource(url, { fetchImpl });
       } catch(error) {
         report(facility.id+" municipal source: "+sourceDiagnostic(error.message));
         continue;
@@ -520,7 +523,9 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       }
       continue;
     }
-    if (isPolarHolidayVenue(snapshot.market, facility, section)) {
+    if (snapshot.market === "no" && facility.id === polarId) {
+      if (!isPolarHolidayVenue(snapshot.market, facility, section)) continue;
+      if (!await refreshFilters(facility, index)) break;
       if (new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Oslo"}).format(now)>polarHolidayTo) continue;
       if (plan) { plan(section.id, "venue", "polar", section.sources.hours.url); continue; }
       if (!canStartSource()) {
@@ -529,7 +534,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         break;
       }
       try {
-        const html=await fetchNordicSource(polarUrl,{fetchImpl});
+        const html = await priorPage(polarUrl) ?? await fetchNordicSource(polarUrl, { fetchImpl });
         if (applyPolarHoliday(html,section,{url:polarUrl,checkedAt})) {
           validateMarketCatalogue(snapshot.market,{...candidate,cardThumbnails:undefined,facilities:[facility]});
           candidate.facilities[index]=facility;
