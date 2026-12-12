@@ -30786,6 +30786,12 @@
     "operator": "Hydrotrim",
     "directory": "https://visiteskilstuna.se/se--gora/aktiviteter--idrott/bad-badplatser--simning/hydrotrim",
     "id": "hydrotrim-eskilstuna",
+    "amenitiesPages": [{
+      "url": "https://www.hydrotrim.nu/relaxen",
+      "heading": "Relaxen: Bad, bubbel och bastu",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "^Boka en stund att bara vara[.] Bada i den varma och sköna bassängen, bubbla i bubbelpoolen och basta[.]" }
+    }],
     "name": "Hydrotrim",
     "format": "datedImageSchedule",
     "url": "https://www.hydrotrim.nu/drop-in-bad",
@@ -45367,6 +45373,11 @@
     "id": "farna-herrgard-spa",
     "spaAmenityPages": [
       {
+        "url": "https://farnaherrgard.se/aktiviteter/virtuell-vattentraning-nyhet/",
+        "keys": ["classes"],
+        "evidence": { "classes": "^Hydrohex passen ingår för boendegäster, dagspa gäster samt" }
+      },
+      {
         "url": "https://farnaherrgard.se/spa/dagspa/",
         "keys": [
           "sauna",
@@ -54282,6 +54293,8 @@
       "datesPattern": "^(\\d{1,2} \\p{L}+) till (\\d{1,2} \\p{L}+) \\d",
       "hoursPattern": "^\\d{1,2} \\p{L}+ till \\d{1,2} \\p{L}+ (\\d{1,2}:\\d{2}\\s*[-–]\\s*\\d{1,2}:\\d{2})$",
       "publicAccess": "Poolfloden",
+      "waterClosePattern": "^Vattenlandets attraktioner stänger kl[.] (\\d{1,2})[.:](\\d{2})[.]$",
+      "waterCloseLeadPattern": "^Samtliga attraktioner i vattenlandet stänger (\\d{1,2}) minuter innan parken stänger[.]$",
       "midsummerEveClosedText": "Midsommarafton har vi stängt!"
     },
     "booking": [{ "title": "Köp entrébiljett", "url": "https://www.nortic.se/ticket/organizer/2414" }],
