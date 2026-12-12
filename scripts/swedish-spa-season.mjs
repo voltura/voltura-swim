@@ -165,6 +165,12 @@ function parseSpaDayHours($, venue, source, today, accessPage) {
   const holidayClosing = holidayCap && lines($, $(holidayCap.selector)).join(" ").match(new RegExp(holidayCap.pattern, "iu"))?.[1];
   const cap = holidayClosing && readRanges("00:00–" + holidayClosing)?.[0]?.end;
   const holidays = cap ? holidayCap.names.map(name => ({ name, kind: "cap", end: cap })) : [];
+  if (venue.spaDayHours.publicBooking) {
+    if (!venue.reservationOnly || walkInPattern || !match) throw new Error("Missing guarded public booking policy");
+    const booked = intervals => intervals?.map(interval => ({ ...interval, restricted: true, publicBookable: true })) ?? null;
+    for (const group of hours) group.week = group.week.map(booked);
+    for (const exception of exceptions) exception.intervals = booked(exception.intervals);
+  }
   return { hours, exceptions, holidays, reservationOnly };
 }
 

@@ -119,6 +119,20 @@
       "caption": "Flygfoto över Poolfloden som omger Solön på Barnens Gård"
     }
   ],
+  "blommenhof-skogens-ro": [
+    {
+      "url": "https://www.blommenhof.se/uploads/9/3/7/9/93793918/20231006-080132700-ios.jpg",
+      "source": "https://www.blommenhof.se/minisemester.html",
+      "publisher": "Blommenhof Hotell",
+      "caption": "Utomhuspoolen i Skogens Ro"
+    },
+    {
+      "url": "https://www.blommenhof.se/uploads/9/3/7/9/93793918/spa-bastu-pool-blommenhof-hotell-nyk-ping_10.png",
+      "source": "https://www.blommenhof.se/minisemester.html",
+      "publisher": "Blommenhof Hotell",
+      "caption": "Bastun intill inomhuspoolen i Skogens Ro"
+    }
+  ],
   "breviksbadet": [
     {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Breviksbadet%2C_juli_2021.jpg/960px-Breviksbadet%2C_juli_2021.jpg",
@@ -223,6 +237,14 @@
       "caption": "Motionsbassängen i GIH-badet, 2016"
     }
   ],
+  "gustavsvik": [
+    {
+      "url": "https://gustavsvik.se/wp-content/uploads/2022/01/Lost-City_2019_03-1920x1280.jpg",
+      "source": "https://gustavsvik.se/besok-lost-city/",
+      "publisher": "Gustavsvik",
+      "caption": "Äventyrsbadet Lost City på Gustavsvik"
+    }
+  ],
   "hagabadet-haga": [
     {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Goteborg_Hagabadet_4.jpg/960px-Goteborg_Hagabadet_4.jpg",
@@ -243,6 +265,20 @@
       "source": "https://www.halleviksbadet.se/",
       "publisher": "Hälleviksbadet AB",
       "caption": "Vattenrutschkanan på Hälleviksbadet"
+    }
+  ],
+  "hallstaberget-spa": [
+    {
+      "url": "https://hallstaberget.se/wp-content/uploads/elementor/thumbs/Hallsta_bastuavdelning_juli2025-2-scaled-r9lzqpxsdt7b8t64hy1yieoglon434dkwkoux7yqyo.jpg",
+      "source": "https://hallstaberget.se/spa/",
+      "publisher": "Hotell Hallstaberget",
+      "caption": "Sittplatser i Hallstabergets spaavdelning"
+    },
+    {
+      "url": "https://hallstaberget.se/wp-content/uploads/elementor/thumbs/Hallsta_bastuavdelning_juli2025-8-scaled-r9lzqwinpngbi2wkfiwchv0ordqol03p9h99a5ozr4.jpg",
+      "source": "https://hallstaberget.se/spa/",
+      "publisher": "Hotell Hallstaberget",
+      "caption": "Grönbelyst del av Hallstabergets spaavdelning"
     }
   ],
   "hertso-badhus": [
@@ -428,6 +464,23 @@
       "source": "https://commons.wikimedia.org/wiki/File:Lundbybadet_2016_004.jpg",
       "publisher": "Averater / Wikimedia Commons, CC BY 4.0",
       "caption": "Lundbybadets exteriör på Hisingen, 2016"
+    }
+  ],
+  "marholmen-spa": [
+    {
+      "url": "https://marholmen.se/wp-content/uploads/2026/08/Marholmen_Spa_Fotbad-800x800.jpg",
+      "source": "https://marholmen.se/marholmen-spa/",
+      "publisher": "Marholmen",
+      "caption": "Fotbad på Marholmen Spa"
+    }
+  ],
+  "marstrands-havshotell-kontrasternas-spa": [
+    {
+      "url": "https://a.storyblok.com/f/308107/1024x1280/5a2c8a101d/jennybastuflotte_redigerad.png",
+      "preview": "https://a.storyblok.com/f/308107/1024x1280/5a2c8a101d/jennybastuflotte_redigerad.png/m/768x0/filters:quality(85)",
+      "source": "https://marstrands.se/kontrasternas-spa",
+      "publisher": "Marstrands Havshotell",
+      "caption": "Bastumiljö på Marstrands Havshotell"
     }
   ],
   "medley-centralbadet": [
@@ -624,6 +677,18 @@
       "source": "https://selmaspa.se/spa-i-varmland/vara-pooler-bastur/",
       "publisher": "Selma Spa",
       "caption": "Bubbelpoolen vid Selma Spas panoramafönster"
+    },
+    {
+      "url": "https://selmaspa.se/wp-content/uploads/2026/07/NYA_SELMA_SPA_26_2.jpg",
+      "source": "https://selmaspa.se/spa-i-varmland/vara-pooler-bastur/",
+      "publisher": "Selma Spa",
+      "caption": "Stenklädd bastu på Selma Spa"
+    },
+    {
+      "url": "https://selmaspa.se/wp-content/uploads/2026/09/SELMASPA_SPA-VAR26-KM-42.webp",
+      "source": "https://selmaspa.se/spa-i-varmland/vara-pooler-bastur/",
+      "publisher": "Selma Spa",
+      "caption": "Träklädd bastu på Selma Spa"
     }
   ],
   "sjobo-simanlaggning": [
@@ -748,6 +813,22 @@
       "source": "https://www.trelleborg.se/nyheter/aventyrsbadet-oppnar-igen-lagom-till-hostlovet/",
       "publisher": "Trelleborgs kommun",
       "caption": "Vattenrutschkanan och bassängen i Trelleborgs äventyrsbad, 2025"
+    }
+  ],
+  "ugglebadet": [
+    {
+      "url": "https://www.ugglebadet.se/wp-content/uploads/2020/07/i4.jpg",
+      "source": "https://www.ugglebadet.se/inomhusbad/",
+      "publisher": "Ugglebadet / Perstorps kommun",
+      "caption": "Motionssim i Ugglebadets inomhusbassäng"
+    }
+  ],
+  "ugglebadet-utomhus": [
+    {
+      "url": "https://www.ugglebadet.se/wp-content/uploads/2020/07/u16.jpg",
+      "source": "https://www.ugglebadet.se/utomhusbad/",
+      "publisher": "Ugglebadet / Perstorps kommun",
+      "caption": "Ugglebadets 50-metersbassäng utomhus"
     }
   ],
   "valhallabadet": [
