@@ -14,7 +14,7 @@ async function load() {
   try {
     const {ssh,key,destination} = JSON.parse(await readFile("reports/collection-ssh.json", "utf8"));
     if (!/^[\w.-]+@[\w.-]+$/u.test(destination)) throw Error("Invalid destination");
-    const command = 'journalctl -u voltura-swim-refresh.service -u "voltura-swim-nordic-refresh@*.service" --since "24 hours ago" --no-pager -o json --output-fields=MESSAGE,_SYSTEMD_INVOCATION_ID --grep="^Swim monitor |^Swim collection receipt |^Source refresh: .*https://| · https://" -n 8000';
+    const command = 'journalctl -u voltura-swim-refresh.service -u "voltura-swim-nordic-refresh@*.service" --since "24 hours ago" --no-pager --all -o json --output-fields=MESSAGE,_SYSTEMD_INVOCATION_ID --grep="^Swim monitor |^Swim collection receipt |^Source refresh: .*https://| · https://" -n 8000';
     journal = (await execute(ssh, ["-i",key,"-o","IdentitiesOnly=yes","-o","BatchMode=yes","-o",
       "StrictHostKeyChecking=yes","-o","ConnectTimeout=6",destination,command],
     { timeout: 20000, windowsHide: true, maxBuffer: 16000000 })).stdout;
