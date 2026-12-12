@@ -624,6 +624,9 @@ const norwegianFetch = pages => async url => {
   return { ok: true, status: 200, headers: { get: () => null }, text: async () => pages[url] };
 };
 const norwegianPages = {
+  "https://www.tromsobadet.no/": `<title>Tromsøbadet – badeland, svømmehall og utebasseng i Tromsø</title>
+    <main><h1>Badeland, svømmehall og badstue i Tromsø</h1><p>Svømmekurs med ledige plasser Påmeldingen er åpen</p></main>`,
+  "https://www.moldebadet.no/": "<title>Moldebadet</title><p>Moldebadet Café</p>",
   "https://www.tromsobadet.no/apningstider": norwegianTromsoHtml,
   "https://www.tromsobadet.no/hva-skjer/hoytid": norwegianTromsoHolidayHtml,
   "https://www.moldebadet.no/apningstider/": norwegianMoldeHtml,
@@ -718,8 +721,10 @@ test("Norwegian refresh keeps last-good hours when one venue fails and publishes
     assert.notEqual(availability(facility, norwegianNow, true, [section],
       { date: "2026-12-24", minute: 12 * 60 }).kind, "open");
   }
-  assert.equal(messages.length, 1);
-  assert.match(messages[0], /Moldebadet.*fetch failed/u);
+  assert.equal(byId.get("no-tromsobadet").amenities.classes.available, true);
+  assert.equal(messages.length, 2);
+  assert.match(messages[0], /Moldebadet.*filters.*fetch failed/u);
+  assert.match(messages[1], /Moldebadet.*apningstider.*fetch failed/u);
 });
 
 test("Asker holiday source alone never certifies stale ordinary swimming hours", async () => {
@@ -858,16 +863,20 @@ test("Norwegian refresh never launches the browser for an expired edition", asyn
   const prior = new Map(facilities.map(facility => [facility.id, structuredClone(facility.sections[0])]));
   const pages = { ...norwegianPages, "https://www.jessheimbadet.no/apningstider/": norwegianJessheimShell };
   let browserCalls = 0;
-  // Every venue's edition has expired, so all four fail closed — but
-  // there is no coverage guard any more, so the run still returns a
-  // candidate with every section kept verbatim, and the browser is
-  // never launched for the expired edition.
+  // Timetables have expired. Independent operator evidence may still add
+  // amenities without changing any hours or launching the browser.
   const result = await refreshNordicCatalogue({ ...snapshot, facilities }, {
     now: new Date("2027-02-01T17:00:00Z"), fetchImpl: norwegianFetch(pages),
     norwegianBrowser: async () => { browserCalls += 1; return norwegianJessheimRendered; },
     report: () => {},
   });
   assert.equal(browserCalls, 0);
+  prior.get("no-tromsobadet").amenities.classes = {
+    available: true, source: { url: "https://www.tromsobadet.no/", checkedAt: "2027-02-01T17:00:00.000Z" },
+  };
+  prior.get("no-moldebadet").amenities.cafe = {
+    available: true, source: { url: "https://www.moldebadet.no/", checkedAt: "2027-02-01T17:00:00.000Z" },
+  };
   const byId = new Map(result.facilities.map(facility => [facility.id, facility.sections[0]]));
   for (const id of ["no-tromsobadet", "no-moldebadet", "no-kippermoen-idrettssenter", "no-jessheimbadet"]) {
     assert.deepEqual(byId.get(id), prior.get(id));
