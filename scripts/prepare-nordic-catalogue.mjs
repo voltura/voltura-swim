@@ -1,3 +1,4 @@
+import { withStrandparkFallback } from "./danish-strandpark.mjs";
 import { poolStatistics } from "../src/model.ts";
 import { monitorCandidate } from "./collection-history.mjs";
 import { collectLillestrom, lillestromInEdition, lillestromVenue } from "./norwegian-lillestrom-folkebad.mjs";
@@ -67,7 +68,7 @@ async function sourceHtml(url) {
 const norwegianHolidayProgramme = "Avvikende åpningstider";
 
 export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, now = new Date(), report = console.warn,
-  reviewedSeed, fetchImpl = globalThis.fetch,
+  reviewedSeed, fetchImpl = snapshot.market === "dk" ? withStrandparkFallback(globalThis.fetch) : globalThis.fetch,
   norwegianBrowser = norwegianBrowserSource, canStartSource = () => true,
   plan, resumeAt, onBudgetReached = () => {}, onDanishTimetableSource = () => {}, onDanishFilterSource = () => {} } = {}) {
   validateMarketCatalogue(snapshot.market, snapshot);
