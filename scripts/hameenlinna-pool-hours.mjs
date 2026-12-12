@@ -8,7 +8,7 @@ const venues = [
 ];
 const days = ["maanantai", "tiistai", "keskiviikko", "torstai", "perjantai", "lauantai(?:n)?", "sunnuntai"];
 const from = "2026-12-05";
-const to = "2027-01-10";
+const to = "2027-01-31";
 const required = ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-06"];
 const cutoff = "Uinti- ja kuntoiluaika on kaksi tuntia. Lippujen myynti lopetetaan tuntia ennen sulkemisaikaa. Uintiaika loppuu puoli tuntia ennen sulkemista.";
 const normalize = value => value.replace(/\s+/gu, " ").trim();

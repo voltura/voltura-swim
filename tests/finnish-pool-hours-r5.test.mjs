@@ -57,9 +57,13 @@ test('Kuhmo: rule closures are 1.1 and 6.1 only — 31.12 is NOT emitted', () =>
 });
 
 // ---------------------------------------------------------------- Karhula
-test('Karhula: 31.12 swim ends 17:30 (hall closes 18:00) + 1.1 closed', () => {
+test('Karhula: 23.12 eve swim, 24-26.12 closed, 31.12 swim ends 17:30 + 1.1 closed', () => {
   const recs = parseKarhulaR5(read('karhula-kotka.txt'), read('karhula-hyvinvointia.txt'));
-  assert.equal(recs.length, 2);
+  assert.equal(recs.length, 6);
+  assert.equal(byDate(recs, '2026-12-23').close, '17:30');
+  for (const d of ['2026-12-24', '2026-12-25', '2026-12-26']) {
+    assert.equal(byDate(recs, d).status, 'closed');
+  }
   assert.deepEqual(byDate(recs, '2026-12-31'), {
     venueId: 'fi-karhulan-uimahalli', date: '2026-12-31', status: 'open',
     open: '06:30', close: '17:30', derived: true,

@@ -32,7 +32,7 @@ test("Lahti visitor notes and exact venue links preserve holiday, pool, photo an
     for (const key of ["hours","holidays","exceptions","schedules","pools","poolCount","photos","admission","environment","closure","booking"])
       assert.deepEqual(b[key], a[key], id+":"+key);
     assert.deepEqual(b.sources.hours,a.sources.hours);
-    assert.equal(b.visit.notes.length,3);
+    assert.equal(b.visit.notes.length,4); // existing note preserved + 3 reviewed
     assert.ok(b.visit.links.some(l => l.url === b.sources.visit.url));
     assert.ok(b.visit.links.some(l => l.url.includes("/kuntosalit/")));
   }
@@ -42,7 +42,7 @@ test("Lahti visitor notes and exact venue links preserve holiday, pool, photo an
   for (const s of [kivimaan,nastolan]) {
     assert.match(s.visit.notes.join(" "),/kaksi esteetöntä pukuhuonetta/u);
     assert.equal(s.amenities.hotTub.available,null);
-    assert.equal(s.amenities.accessible,undefined);
+    assert.equal(s.amenities.accessible.available,null);
   }
   assert.equal(nastolan.amenities.sauna.available,true);
   assert.equal(saksalan.amenities.sauna.available,true);

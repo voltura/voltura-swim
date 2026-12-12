@@ -14,7 +14,7 @@ const hashes = [
   "dfd79973d73221763148bd4f7af25b78e50f5953d4fcf7bff55ef7fed2a5880f",
 ];
 const from = "2026-12-11";
-const through = "2027-01-06";
+const through = "2027-01-31";
 const helsinki = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Helsinki" });
 const norm = t => t.replace(/[–—−]/gu,"-").replace(/\s+/gu," ").trim();
 const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
@@ -37,7 +37,7 @@ const holidayRows = [
   "Ke 6.1. Uimahalli-Urheilutalo suljettu, loppiainen",
 ];
 const laterYear = /^(?:to 25\.3\.|pe 26\.- ma 29\.3\.|pe 30\.4\.|la 1\.5\.|ke 5\.5\.|to 6\.5\.) /iu;
-const dated = /(?:\b(?:1[1-9]|2[0-9]|3[01])\.12\.|\b[1-6]\.1\.|\b(?:1[1-9]|2[0-9]|3[01])\.\s+joulukuuta\b|\b[1-6]\.\s+tammikuuta\b|\b(?:jouluaatto|joulupäivä|tapaninpäivä|uudenvuodenaatto|uudenvuodenpäivä|loppiainen)\b)/iu;
+const dated = /(?:\b(?:1[1-9]|2[0-9]|3[01])\.12\.|\b(?:[1-9]|[12][0-9]|3[01])\.1\.|\b(?:1[1-9]|2[0-9]|3[01])\.\s+joulukuuta\b|\b(?:[1-9]|[12][0-9]|3[01])\.\s+tammikuuta\b|\b(?:jouluaatto|joulupäivä|tapaninpäivä|uudenvuodenaatto|uudenvuodenpäivä|loppiainen)\b)/iu;
 const operation = /sulje|kiinni|\bauki\b|avoinna|avaamme|avautu|sulkeutu|kertalip|lipunmyynt|lippukass|kassapalvel|sisäänpääsy|sisään\s+klo|allastiloista|uintiaika|klo\s*\d|ei\s+yleisuintia/iu;
 const urgent = /^(?:Virkistysuimala Pore|Uimahalli(?:-Urheilutalo)?|Yleisuinti) (?:on |ovat )?(?:suljettu|kiinni)|suljettu toistaiseksi|poikkeuksellisesti suljettu|ei\s+yleisuintia|yleisuinti\p{L}*\s+(?:peruttu|keskeytetty)|(?:toistaiseksi|teknisen vian vuoksi)\s+(?:kiinni|suljettu)/iu;
 const hallSubject = /(?:\buimahall\p{L}*|\buimal\p{L}*|\buimahalli-urheilutal\p{L}*|\bvirkistysuimal\p{L}*|\byleisuint\p{L}*)/iu;
@@ -132,19 +132,22 @@ const po = {
     const $=htmlDoc(html), title=$("h1").filter((_i,e)=>norm($(e).text())==="Virkistysuimala Pore");
     const scope=$(".col-content");
     verify(title.length===1 && [winter,holiday,poreRules].every(u=>scope.find("a[href]").toArray().some(x=>$(x).attr("href")===u)),"Pore linked current editions");
-    verify(!competing($,scope,[]),"Pore competing notice");
+    const entryRule="Lipunmyynti suljetaan tuntia ja allasosasto puoli tuntia aikaisemmin.";
+    const entryEls=scope.find("p,li").toArray().filter(e=>lines($,e).includes(entryRule));
+    verify(entryEls.length===1,"Pore entry rule");
+    verify(!competing($,scope,entryEls),"Pore competing notice");
     verify(same(extra?.digs,hashes),"Pore exact PDF editions");
     const rules=htmlDoc(extra.rules), rs=rules(".col-content");
     verify(rs.find("h2").filter((_i,e)=>norm(rules(e).text())==="Virkistysuimala Poreen järjestyssäännöt").length===1,"Pore visitor-rule identity");
     verify(!competing(rules,rs,[]),"Pore competing visitor-rule notice");
     sourceRule(rules,rs,"Allastiloista on poistuttava viimeistään 30 min ja pesutiloista viimeistään 10 min ennen uimahallin sulkemista.",/allastiloista on poistuttava|pesutiloista viimeistään/iu);
-    // Unknown entry is explicit: the app shows the raw pool hours but must not match a confirmed-arrival search.
-    const unknownEntry = Array(7).fill(null);
+    // Entry: lipunmyynti closes 60 min before hall close (pinned above, r313).
     const closed = [...closures,"2026-12-31"];
     return {
-      hours:[hours(source,"swim",swim,poWeek.map(([a,b])=>window(a,b-30)),["Sisäänpääsyn viimeistä aikaa ei ole julkaistu. Altaista on poistuttava 30 minuuttia ennen hallin sulkemista."]),
-        hours(source,"entry",gate,unknownEntry,["Viimeistä sisäänpääsyaikaa ei ole vahvistettu."])],
-      exceptions:[...closed.flatMap(d=>[over(d,"swim",swim,[]),over(d,"entry",gate,[])]),over("2026-12-23","swim",swim,window(420,930))],
+      hours:[hours(source,"swim",swim,poWeek.map(([a,b])=>window(a,b-30)),["Altaista on poistuttava 30 minuuttia ennen hallin sulkemista. Lipunmyynti suljetaan tuntia aikaisemmin."]),
+        hours(source,"entry",gate,poWeek.map(([a,b])=>window(a,b-60)))],
+      exceptions:[...closed.flatMap(d=>[over(d,"swim",swim,[]),over(d,"entry",gate,[])]),
+        over("2026-12-23","swim",swim,window(420,930)),over("2026-12-23","entry",gate,window(420,900))],
       hoursSupplement:{...source,url:poreRules},
     };
   },

@@ -47,7 +47,7 @@ test("Haapajärvi separates pool exit and ticket sales, excluding restricted Tue
   assert.deepEqual(hours[0].week[1], [{ start: 840, end: 1230 }]);
   assert.deepEqual(hours[1].week[1], [{ start: 840, end: 1200 }]);
   assert.deepEqual(exceptions[0], { from: "2026-12-21", to: "2026-12-27", intervals: [] });
-  assert.throws(() => parse(haapa, haapaHtml, "2027-01-12T22:00:00Z"), /edition/);
+  assert.throws(() => parse(haapa, haapaHtml, "2027-01-31T22:00:00Z"), /edition/);
   assert.throws(() => parse(haapa, alaHtml), /Wrong/);
   assert.throws(() => parse(haapa, haapaHtml.replace("<main>", "<main><p>Uimahalli kiinni</p>")), /Competing/);
 });
@@ -56,6 +56,8 @@ test("Finnish recurring routes retain previous proof for a changed page or compe
   const snapshot = structuredClone(seed);
   snapshot.facilities = [ala,haapa].map(pool => snapshot.facilities.find(f => f.id === pool.id));
   const refresh = (html, input = snapshot, time = now) => refreshNordicCatalogue(input, { now: time, report: () => {},
+    // Filter pages use download, not fetchImpl: serve the same fixtures.
+    download: async url => String(url) === ala.url ? html : haapaHtml,
     fetchImpl: async url => new Response(String(url) === ala.url ? html : haapaHtml, { headers: { "content-type": "text/html" } }) });
   const fresh = await refresh(alaHtml);
   for (const f of fresh.facilities) assert.equal(f.sections[0].sources.hours.checkedAt, now.toISOString());

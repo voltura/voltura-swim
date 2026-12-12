@@ -50,14 +50,18 @@ const venues = new Map([
   ["fi-matinkylan-uimahalli", { name: "Matinkylän uimahalli", operator: "Espoo", code: "049", url: espoo("matinkylan"), amenities: {
     gym: /kahvio, kuntosali ja liikuntasali/u,
     cafe: /kahvio, kuntosali ja liikuntasali/u,
-    classes: hydrohex, accessible: accessibleEspoo } }],
+    classes: hydrohex, accessible: accessibleEspoo },
+    extraSources: [{ h1: "Matinkylän uimahalli on valmistunut - Espoon uusin uimahalli hyödyntää lämmityksessä uusiutuvia energiamuotoja",
+      url: "https://www.espoo.fi/fi/uutiset/2022/01/matinkylan-uimahalli-on-valmistunut-espoon-uusin-uimahalli-hyodyntaa-lammityksessa-uusiutuvia",
+      amenities: { relaxArea: /monitoimi-kuntoutusallas poreiluistuimin/u } }] }],
   ["fi-hakunilan-uimahalli", { name: "Hakunilan uimahalli", operator: "Vantaa", code: "092", url: vantaa("hakunilan"), amenities: {
     sauna: vantaaSauna,
     hotTub: /Porealtaaseen on esteetön pääsy loivan luiskan kautta/u,
-    gym: /Hallissa on myös kuntosali/u,
+    gym: /Hallissa toimii myös kuntosali/u,
     classes: /järjestetään vesijumppia/u,
     babysim: /Vauvauintia hallissa järjestää Folkhälsan ry/u,
-    accessible: /allasnosturi 25 metrin altaan yhteydessä/u } }],
+    accessible: /allasnosturi 25 metrin altaan yhteydessä/u,
+    relaxArea: /25 metrin allas, opetusallas, lasten kahluuallas, kylmävesiallas ja terapia-allas/u } }],
   ["fi-korson-uimahalli", { name: "Korson uimahalli", operator: "Vantaa", code: "092", url: vantaa("korson"), amenities: {
     sauna: /Sauna on miesten\/naisten pukutilan yhteydessä/u,
     classes: /järjestää uimahallissa ohjattua vesiliikuntaa/u },
@@ -71,10 +75,11 @@ const venues = new Map([
     // The read-more ellipsis splits "kaksi saunaa" in the raw HTML.
     sauna: [/molemmilla puolilla kaksi saun/u, /leppoisammille löylyille/u],
     hotTub: /Porealtaaseen on esteetön pääsy allashissin tai loivien portaiden avulla/u,
-    gym: /Hallissa on myös kuntosali/u,
+    gym: /urheilutalon kuntosalit ja liikuntasalit sekä kahvila/u,
     classes: /järjestää uimahallissa, kuntosalilla ja liikuntasalissa ohjattua liikuntaa/u,
     cafe: /urheilutalon kuntosalit ja liikuntasalit sekä kahvila/u,
-    accessible: /siirrettävä allasnosturi/u } }],
+    accessible: /siirrettävä allasnosturi/u,
+    relaxArea: /opetusallas, lasten kahluuallas, kylmävesiallas, terapia-allas ja hyppyallas/u } }],
   ["fi-tikkurilan-uimahalli", { name: "Tikkurilan uimahalli", operator: "Vantaa", code: "092", url: vantaa("tikkurilan"), amenities: {
     // Read-more ellipsis splits the second half of this sentence in raw HTML.
     sauna: /Miesten tilojen yhteydessä on kolme saunaa/u,
@@ -84,8 +89,10 @@ const venues = new Map([
     accessible: /siirrettävä allasnosturi/u } }],
   ["fi-haukiputaan-uimahalli-vesi-jatuli", { name: "Haukiputaan uimahalli Vesi-Jatuli", h1: "Uimahalli Vesi-Jatuli",
     operator: "Oulu", code: "564", url: oulu("uimahalli-vesi-jatuli"), amenities: {
+    // No sauna proof: official page names only höyrysaunat (steam) + tilaussaunaosasto.
     babysim: /vauvauinnin aikana/u,
-    accessible: [/invanostin/u, /invalidiluiska/u] } }],
+    accessible: [/invanostin/u, /invalidiluiska/u],
+    relaxArea: /monitoimiallas, jossa on vesihieronta- ja niskasuihkut, vesiporepenkki ja invanostin/u } }],
   ["fi-linnanmaan-uimahalli", { name: "Linnanmaan uimahalli", operator: "Oulu", code: "564", url: oulu("linnanmaan-uimahalli"), amenities: {
     sauna: /Esteetön sauna on erillisen esteettömän pukutilan yhteydessä/u,
     gym: /Kuntosali on yleisövuoroilla kuntalaisten käytössä/u,
@@ -103,7 +110,8 @@ const venues = new Map([
     sauna: /kylmävesiallas, vesihieronta-allas ja sauna/u,
     gym: /Kontulan kuntosali on/u,
     classes: /Kontulassa järjestetään ryhmäliikuntaa sekä salissa että vedessä/u,
-    accessible: /allasalueelle pääsee esteettömällä hissillä/u } }],
+    accessible: /allasalueelle pääsee esteettömällä hissillä/u,
+    relaxArea: /kylmävesiallas, vesihieronta-allas ja sauna/u } }],
   ["fi-makelanrinteen-uintikeskus", { name: "Mäkelänrinteen uintikeskus", h1: "URHEILUHALLIT MÄKELÄNRINNE",
     operator: "Helsinki", code: "091", url: "https://www.urheiluhallit.fi/hallit/makelanrinne/", amenities: {
     sauna: /Hallissa on lisäksi saunat ja höyrysaunat/u,
@@ -111,14 +119,16 @@ const venues = new Map([
     classes: /Mäkelänrinteessä järjestetään yli 100 ryhmäliikuntatuntia/u,
     divingTower: /Hyppyaltaassa on 10-metrin hyppytorni/u,
     cafe: /Kahvila Uppopulla/u,
-    accessible: /Mäkelänrinteessä on esteetön pääsy kaikkiin tiloihin/u } }],
+    accessible: /Mäkelänrinteessä on esteetön pääsy kaikkiin tiloihin/u,
+    relaxArea: /vesihieronta- ja virkistysallas, kahluuallas/u } }],
   ["fi-malmin-uimahalli", { name: "Malmin uimahalli", h1: "URHEILUHALLIT MALMI",
     operator: "Helsinki", code: "091", url: "https://www.urheiluhallit.fi/hallit/malmi/", amenities: {
     sauna: /rentoutua tavallisessa saunassa tai höyrysaunassa/u,
     gym: /Malmin monipuolinen kuntosali/u,
     classes: /järjestetään lisäksi Hydrobic- ja vesivoimistelutunteja/u,
     cafe: /Kahvila Pelinainen/u,
-    accessible: /Allasalueella on allashissi ja loivat portaat/u } }],
+    accessible: /Allasalueella on allashissi ja loivat portaat/u,
+    relaxArea: /opetusallas, vesihieronta- ja virkistysallas sekä kylmävesiallas/u } }],
   ["fi-siltamaen-uimahalli", { name: "Siltamäen uimahalli", h1: "URHEILUHALLIT SILTAMÄKI",
     operator: "Helsinki", code: "091", url: "https://www.urheiluhallit.fi/hallit/siltamaki/", amenities: {
     sauna: /rentoutua tavallisessa saunassa tai vihtasaunassa/u,
@@ -132,13 +142,15 @@ const venues = new Map([
     gym: /Töölön kuntosali on/u,
     classes: /järjestetään lisäksi vesiliikuntatunteja/u,
     cafe: /Lounaskahvila Welldone/u,
-    accessible: /allasalueelle pääsee hissillä/u } }],
+    accessible: /allasalueelle pääsee hissillä/u,
+    relaxArea: /hieronta- ja virkistysallas sekä kylmävesiallas/u } }],
   ["fi-urheiluhallit-kallio", { name: "Urheiluhallit Kallio", h1: "URHEILUHALLIT KALLIO",
     operator: "Helsinki", code: "091", url: "https://www.urheiluhallit.fi/hallit/kallio/", amenities: {
     sauna: /rentoutua saunassa\./u,
     gym: /Kallion kuntosalilla on/u,
     classes: /Kalliossa järjestetään monipuolisesti ryhmäliikuntaa/u,
-    accessible: /Isossa altaassa on allashissi/u },
+    accessible: /Isossa altaassa on allashissi/u,
+    relaxArea: /opetusallas, vesihieronta-allas sekä kylmävesiallas/u },
     absent: { divingTower: /Hyppytorni \(avoinna vain koululaisuinneissa\)/u } }],
   ["fi-vuosaaren-uimahalli", { name: "Vuosaaren uimahalli", h1: "URHEILUHALLIT VUOSAARI",
     operator: "Helsinki", code: "091", url: "https://www.urheiluhallit.fi/hallit/vuosaari/", amenities: {
@@ -147,7 +159,8 @@ const venues = new Map([
     gym: /Vuosaaressa on kolme eri tavoin varusteltua kuntosalia/u,
     classes: /Vuosaaressa järjestetään sekä salissa pidettävää ryhmäliikuntaa että vesiliikuntaa/u,
     cafe: /Cafeteria Vuokki/u,
-    accessible: /esteettömyyttä tukevat muun muassa allashissi/u } }],
+    accessible: /esteettömyyttä tukevat muun muassa allashissi/u,
+    relaxArea: /Vesihieronta-\/virkistysallas/u } }],
   // Tampere: sauna proof is on shared pages except Uintikeskus; seed keeps it.
   ["fi-hervannan-uimahalli", { name: "Hervannan uimahalli", operator: "Tampere", code: "837",
     url: "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/hervannan-uimahalli", amenities: {
@@ -159,7 +172,11 @@ const venues = new Map([
     hotTub: /kahluuallas\s*poreallas\s*kylmäallas/u,
     classes: /virtuaalivesijumppanäyttö/u,
     divingTower: /hyppytorni ja ponnahduslaudat/u,
-    accessible: /kylmäallas\s*invanostin\s*hyppytorni/u } }],
+    accessible: /kylmäallas\s*invanostin\s*hyppytorni/u },
+    extraSources: [{ h1: "Pyynikin uimahalli",
+      url: "https://www.suomi.fi/palvelut/palvelupiste/pyynikin-uimahalli-tampereen-kaupunki/abe31a48-d6f7-4567-a901-b5aaf6bde1fd",
+      // External gym operator in the premises; separate admission.
+      amenities: { gym: /tiloissa toimii myös ulkopuolinen kuntosaliyrittäjä/u } }] }],
   ["fi-tampereen-uintikeskus", { name: "Tampereen uintikeskus", operator: "Tampere", code: "837",
     url: "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tampereen-uintikeskus", amenities: {
     sauna: /Sauna- ja pesutiloista pitää lähteä pois/u,
@@ -174,22 +191,63 @@ const venues = new Map([
     gym: /Kuntosali sijaitsee Tesoman jäähallin puolella/u,
     classes: /Virtuaalivesijumppa on käytettävissä aina silloin/u,
     divingTower: /3 metrin hyppyteline ja 1 metrin ponnahduslauta/u,
-    cafe: /toimii Kahvila Tesoma/u } }],
+    cafe: /toimii Kahvila Tesoma/u },
+    extraSources: [{ h1: "Hyvä tietää uimahallien ja maauimalan käytöstä",
+      url: "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/hyva-tietaa-uimahallien-ja-maauimalan-kaytosta",
+      // Pool lift winter-season only.
+      amenities: { accessible: /Tesoman uimahallissa \(vain talvikaudella\)[^.]*invanostin altaaseen/u } }] }],
   ["fi-vesiliikuntakeskus-aaltoalvari", { name: "Vesiliikuntakeskus AaltoAlvari", operator: "Jyväskylä", code: "179",
     url: "https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/aaltoalvari", amenities: {
     sauna: /puulämmitteiseen vastasaunaan pääsee saunomaan yleisten saunavuorojen aikana/u,
     gym: /Uinti- ja kuntosaliaika pukeutumisineen kolme tuntia/u,
     classes: /AaltoAlvarissa on käytössä Virtuaalivesijumppa/u,
-    cafe: /AaltoAlvarin kahviopalveluista vastaa Cafe Pukkari/u } }],
+    cafe: /AaltoAlvarin kahviopalveluista vastaa Cafe Pukkari/u },
+    extraSources: [
+      { h1: "AaltoAlvarin altaat, hyppyajat ja muut tilat",
+        url: "https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/aaltoalvari/aaltoalvarin-altaat",
+        amenities: {
+          hotTub: /Aaltoallas, poreallas, kuohuallas ja liukumäet/u,
+          babysim: /Altaassa järjestetään mm\. vauvauintia ja uimakouluja/u,
+          divingTower: /hyppytelineet ja ponnahduslaudat 1, 3 ja 5 metrin korkeudessa\. Hyppypaikat ovat asiakkaiden vapaassa käytössä hyppyaikoina/u,
+          relaxArea: /AaltoAlvarissa on kaksi kylmävesiallasta/u,
+        } },
+    ], }],
   ["fi-vaajakosken-uimahalli-wellamo", { name: "Vaajakosken uimahalli Wellamo", h1: "Uimahalli Wellamo",
     operator: "Jyväskylä", code: "179",
     url: "https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/wellamo", amenities: {
     sauna: /uimahallin saunassa, pesu- tai pukuhuonetiloissa/u,
     gym: /uintivuoron aikana kuntosali on avoinna kaikille/u,
-    cafe: /kassa- ja kahviopalvelut suljetaan/u } }],
+    cafe: /kassa- ja kahviopalvelut suljetaan/u },
+    extraSources: [
+      { h1: "Wellamon altaat ja muut tilat",
+        url: "https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/wellamo/wellamon-altaat-ja-muut-tilat",
+        amenities: {
+          accessible: /Monitoimialtaalla on invanostin/u,
+          classes: /Altaan toisessa päädyssä on Virtuaalivesijumppa-näyttö/u,
+          relaxArea: /Wellamon monitoimialtaan vieressä on pieni 1,30 metriä syvä kylmäallas/u,
+        } },
+    ], }],
   ["fi-vesiliikuntakeskus-kaukavesi", { name: "Vesiliikuntakeskus Kaukavesi", operator: "Kajaani", code: "205",
     url: "https://kajaani.fi/kulttuuri-ja-liikunta/vesiliikuntakeskus-kaukavesi/", amenities: {
-    gym: /Saman katon alta löytyvät myös nykyaikainen kuntosali/u } }],
+    gym: /Saman katon alta löytyvät myös nykyaikainen kuntosali/u },
+    extraSources: [
+      { h1: "Allastilat",
+        url: "https://kajaani.fi/kulttuuri-ja-liikunta/vesiliikuntakeskus-kaukavesi/allastilat/",
+        amenities: {
+          sauna: /Sekä naisten että miesten puolella on omat saunatilansa/u,
+          accessible: /Allastilasta löytyy kaksi henkilönostinta/u,
+          divingTower: /Kaksi hyppykorkeutta, 1 ja 3 metriä/u,
+          relaxArea: /Monitoimialtaan lämpöinen vesi, niskaa ja hartioita hierovat pore- ja suihkupisteet/u,
+        } },
+      { h1: "Liikuntaryhmät",
+        url: "https://kajaani.fi/kulttuuri-ja-liikunta/vesiliikuntakeskus-kaukavesi/liikuntaryhmat/",
+        amenities: { classes: /Kaukaveden jumpat ovat kaikille avoimia/u } },
+      { h1: "Muut palvelut",
+        url: "https://kajaani.fi/kulttuuri-ja-liikunta/vesiliikuntakeskus-kaukavesi/muut-palvelut/",
+        amenities: { cafe: /Kaukaveden kahvio/u,
+          babysim: [/Mahdollistamme kuitenkin omatoimisen vauvauinnin/u,
+            /Lauantaisin monitoimiallaspuoli on varattu pienille uimareille perheineen klo 10\.00–12\.00/u] } },
+    ] }],
   ["fi-kuntolaakson-uimahalli", { name: "Kuntolaakson uimahalli", operator: "Kuopio", code: "297",
     url: "https://www.kuopio.fi/kohteet/kuntolaakson-uimahalli/", amenities: {
     sauna: /poreallas, aromasauna/u,
@@ -246,6 +304,14 @@ const venues = new Map([
     sauna: /2 naisten saunaa, 2 miesten saunaa/u,
     gym: /Pääsymaksu sisältää uinnin lisäksi kuntosalin käytön/u,
     cafe: /hallissa on kuntosali ja kahvio/u } }],
+  ["fi-vesipuisto-serena", { name: "Vesipuisto Serena", operator: "", code: "049",
+    environment: "mixed", website: "https://www.serena.fi/",
+    url: "https://serena.fi/info/usein-kysytyt-kysymykset/",
+    h1: "Usein kysytyt kysymykset", amenities: {
+    sauna: /Naisten ja miesten puolilla on kummassakin 2 saunaa/u,
+    hotTub: /Sisävesipuiston Lastenmaan ja porealtaiden vesi on \+34 °C/u,
+    cafe: /Kaikkiin ravintola- ja kahvilapisteisiin voi tulla myös uima-asussa/u },
+    absent: { accessible: /altaisiin ja liukumäkiin pääsy tapahtuu portaiden kautta, jolloin pääsyä pyörätuolilla ei ole/u } }],
 ]);
 
 // Older published catalogues use these municipal directory pages. The
@@ -258,12 +324,34 @@ const directory = new Map([
 
 export function finnishPoolFilterSource(market, facility, section) {
   const venue = venues.get(facility.id);
+  // Dual-accept identity during seed corrections: a venue may pin the
+  // previous catalogue website (venue.website, e.g. a LIPAS URL) while the
+  // reviewed seed already carries the official page (venue.url), and may
+  // name the previous operator (venue.operatorAlias) after an operator
+  // change. Either snapshot generation then passes; a third value fails.
   if (!venue || market !== "fi" || facility.id !== section.id || facility.name !== venue.name ||
-      (facility.operator !== venue.operator && !(facility.id === "fi-kuntolaakson-uimahalli" && facility.operator === "")) || facility.municipalityCode !== venue.code ||
+      (facility.operator !== venue.operator && facility.operator !== venue.operatorAlias &&
+        !(facility.id === "fi-kuntolaakson-uimahalli" && facility.operator === "")) ||
+      facility.municipalityCode !== venue.code ||
       facility.sections[0] !== section || section.environment !== (venue.environment ?? "indoor") ||
-      section.reservationOnly || !section.website || (section.website !== (venue.website ?? venue.url) &&
+      (section.reservationOnly && !venue.allowReservationOnly) || !section.website ||
+      (section.website !== venue.url && section.website !== venue.website && !venue.websites?.includes(section.website) &&
       (venue.website || section.website !== directory.get(venue.operator)))) return;
   return { ...venue, h1: venue.h1 ?? venue.name };
+}
+
+// Extra official pages for one venue, normalised to the descriptor shape
+// applyFinnishPoolFilters takes, plus sectionId/keys for the shared loop
+// in nordic-filters.mjs.
+export function finnishPoolFilterSources(market, facility, section) {
+  const venue = finnishPoolFilterSource(market, facility, section);
+  if (!venue?.extraSources) return [];
+  const { extraSources, headings: _headings, canonical: _canonical, absent: _absent, ...base } = venue;
+  return extraSources.map(extra => {
+    const descriptor = { ...base, ...extra, absent: extra.absent ?? {}, sectionId: section.id };
+    descriptor.keys = Object.keys({ ...descriptor.amenities, ...descriptor.absent });
+    return descriptor;
+  });
 }
 
 const normalize = text => text.replace(/\s+/gu, " ").trim();
@@ -272,11 +360,27 @@ const matches = (evidence, text) => (Array.isArray(evidence) ? evidence : [evide
 
 export function applyFinnishPoolFilters(venue, section, html, checkedAt) {
   const $ = load(html);
+  // Valkeakoski's amenity proof sits in collapsed accordion panels
+  // (aria-hidden until expanded, verified live 2026-12-12); expose only
+  // those reviewed panels, mirroring the Flamingo spa precedent.
+  if (venue.url === "https://www.valkeakoski.fi/kulttuuri-ja-liikunta/liikunta/liikuntapaikat/uimahalli/") {
+    $(".js-accordion__content").removeAttr("aria-hidden");
+  }
+  // Suomi.fi accessibility proof sits in fi-expander accordions
+  // (aria-hidden in raw HTML, verified Kamppi 2026-12-12, worker-e r86).
+  if (venue.url.startsWith("https://www.suomi.fi/palvelut/")) { // Kamppi + INRA verified
+    $(".fi-expander_content").removeAttr("aria-hidden");
+  }
+  // Turku.fi accessibility accordion is [hidden] until expanded
+  // (verified Petrelius 2026-12-12, worker-d r130).
+  if (venue.url === "https://www.turku.fi/petreliuksen-uimahalli") {
+    $(".accordion-item__content").removeAttr("hidden");
+  }
   $("script,style,noscript,template,nav,footer,[hidden],[inert],[aria-hidden=true i]").remove();
   $("[style]").filter((_, node) => /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/iu.test($(node).attr("style"))).remove();
   const canonical = $('head link[rel="canonical"]').attr("href");
   const headings = venue.headings ?? [venue.h1];
-  if ($('head link[rel="canonical"]').length > 1 || (canonical && new URL(canonical,venue.url).href !== venue.url) ||
+  if ($('head link[rel="canonical"]').length > 1 || (canonical && new URL(canonical,venue.url).href !== (venue.canonical ?? venue.url)) ||
       $("h1").length !== headings.length || headings.some((expected,i)=>normalize($("h1").eq(i).text()) !== expected)) {
     throw new Error("Finnish pool filter source identity changed: " + venue.name);
   }

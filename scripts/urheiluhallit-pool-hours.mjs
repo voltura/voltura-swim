@@ -3,7 +3,7 @@ import { scopedUrheiluhallitPools } from "./urheiluhallit-scoped-pool-hours.mjs"
 
 const base = "https://www.urheiluhallit.fi/aukioloajat/";
 const from = "2026-12-10";
-const to = "2027-01-17";
+const to = "2027-01-31";
 const dayInFinland = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Helsinki" });
 const normalize = value => value.replace(/\s+/gu, " ").trim();
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -52,7 +52,11 @@ export function parseUrheiluhallitPool(html, source, id) {
   if (normalize($("h1").text()) !== descriptor.title || swimWidget.length !== 1 ||
       water[0] !== descriptor.schedule || water.filter(value => value === descriptor.cutoff).length !== 1 ||
       holidayLabel.length !== 1 || !holidayRule.test(holidayText[0] ?? "") ||
-      !same(holidayText.slice(1, 8), expectedHolidayRows)) {
+      !same(holidayText.slice(1), [...expectedHolidayRows,
+        "26.3. pe pitkäperjantai Hallit suljettu",
+        "27.3. la pääsiäislauantai Halleilla la aukioloaika",
+        "28.3. su pääsiäispäivä Mäkelänrinne, Töölö ja Vuosaari avoinna su aukioloajoin. Muut hallit suljettu.",
+        "29.3. ma 2. pääsiäispäivä Halleilla su aukioloaika Pasila avoinna klo 14.00-22.00"])) {
     throw new Error("Urheiluhallit public swim, water-out or dated holiday scope changed");
   }
 

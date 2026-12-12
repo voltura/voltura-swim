@@ -360,13 +360,12 @@ export function parseRaahePool(html, source, id) {
 // (ma–to 7:00–20:30, pe 7:00–21:30, la 8:00–20:30, su 8:00–19:30);
 // no pool-early-close rule was found on the page, so the spa hours are
 // encoded as printed — Lenovo must confirm whether they are hall or swim
-// hours. The page publishes explicit Christmas hours 23–26.12 under
-// "Joulun aukioloajat 23.–26.12.2026"; it states NO public-holiday rule,
-// so 1.1 and 6.1 are unconfirmed, NOT Sunday hours. (An earlier draft
-// derived them from an "Arkipyhinä noudatamme kylpylässä sunnuntain
-// aukioloaikoja." sentence that is not on this page; that was wrong and
-// is removed here.) 31.12 has no specific exception listed and is emitted
-// as unconfirmed.
+// hours. Since 2026-12-11 the page publishes a full Christmas/New Year
+// programme "Joulun ja vuodenvaihteen aukioloajat 21.12.2026–10.1.2027"
+// with a Kylpylä range list; every range line is anchored in order so any
+// edit throws. This makes 31.12, 1.1 and 6.1 explicit (8:00–19:30) and
+// 8.1 shorter than a regular Friday, 9.1/10.1 longer than usual. Dates equal to the regular
+// week stay weekly, except 23.12 which is dated because it is verified.
 export function kunnonpaikkaPoolUrl(id) {
   return id === "fi-kylpylahotelli-kunnonpaikka"
     ? "https://kunnonpaikka.com/info/aukioloajat/"
@@ -376,11 +375,20 @@ export function parseKunnonpaikkaPool(html, source, id) {
   if (!kunnonpaikkaPoolUrl(id)) throw new Error(`Not a Kunnonpaikka pool: ${id}`);
   assertEdition(source);
   const lines = mainLines(html);
-  requireText(lines, "Joulun aukioloajat 23.–26.12.2026", "Kunnonpaikka Christmas heading");
-  requireText(lines, "Ke 23.12. klo 7:00–20:30", "Kunnonpaikka 23.12");
-  requireText(lines, "To 24.12. klo 8:00–17:30", "Kunnonpaikka 24.12");
-  requireText(lines, "Pe 25.12. klo 8:00–19:30", "Kunnonpaikka 25.12");
-  requireText(lines, "La 26.12. klo 8:00–19:30", "Kunnonpaikka 26.12");
+  requireText(lines, "Joulun ja vuodenvaihteen aukioloajat 21.12.2026–10.1.2027", "Kunnonpaikka Christmas heading");
+  // The Kylpylä range lines are the only swim programme in the holiday
+  // block; reception/restaurant/kitchen/breakfast ranges follow and are
+  // not swim. Anchor every range in order after the Kylpylä heading.
+  const holidayRanges = [
+    "21.–23.12. 7:00–20:30", "24.12. 8:00–17:30", "25.–27.12. 8:00–19:30",
+    "28.–30.12. 7:00–20:30", "31.12.–1.1. 8:00–19:30", "2.1. 8:00–20:30",
+    "3.1. 8:00–19:30", "4.–5.1. 7:00–20:30", "6.1. 8:00–19:30",
+    "7.–8.1. 7:00–20:30", "9.1. 8:00–21:30", "10.1. 8:00–20:30",
+  ];
+  const holidayAt = lines.indexOf(holidayRanges[0]);
+  if (holidayAt < 1 || lines[holidayAt - 1] !== "Kylpylä" ||
+      holidayRanges.some((range, index) => lines[holidayAt + index] !== range))
+    throw new Error("Finnish timetable changed: Kunnonpaikka Christmas spa hours");
   // First match in document order: the page repeats this table in the
   // footer (same hours); findTable would see two "ma–to" tables and throw.
   const rows = findFirstTable(html, cell => cell.toLowerCase() === "ma–to", "Kunnonpaikka hours");
@@ -398,11 +406,23 @@ export function parseKunnonpaikkaPool(html, source, id) {
   checkWeekday("to", "2026-12-24");
   checkWeekday("pe", "2026-12-25");
   checkWeekday("la", "2026-12-26");
+  checkWeekday("to", "2026-12-31");
+  checkWeekday("pe", "2027-01-01");
+  checkWeekday("ke", "2027-01-06");
+  checkWeekday("pe", "2027-01-08");
+  checkWeekday("la", "2027-01-09");
+  checkWeekday("su", "2027-01-10");
   const dated = new Map();
   dated.set("2026-12-23", [{ start: 420, end: 1230 }]);
   dated.set("2026-12-24", [{ start: 480, end: 1050 }]);
   dated.set("2026-12-25", [{ start: 480, end: 1170 }]);
   dated.set("2026-12-26", [{ start: 480, end: 1170 }]);
+  dated.set("2026-12-31", [{ start: 480, end: 1170 }]);
+  dated.set("2027-01-01", [{ start: 480, end: 1170 }]);
+  dated.set("2027-01-06", [{ start: 480, end: 1170 }]);
+  dated.set("2027-01-08", [{ start: 420, end: 1230 }]);
+  dated.set("2027-01-09", [{ start: 480, end: 1290 }]);
+  dated.set("2027-01-10", [{ start: 480, end: 1230 }]);
   const exceptions = exceptionListForKind(dated, finHolidayDays, editionStart, editionUntil, "swim");
   const hours = [hoursEntry("Yleisöuinti", "swim", week, editionStart, editionUntil, source)];
   return { hours, exceptions };

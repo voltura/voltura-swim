@@ -32,7 +32,7 @@ test("Santasport shifts only holiday weekday mornings, with pool exit during eve
   const venue = (await collect(await seed())).facilities[0];
   const section = venue.sections[0];
   assert.deepEqual(section.hours.map(hour => [hour.kind, hour.validFrom, hour.validTo]), [
-    ["swim", "2026-12-10", "2026-12-20"], ["swim", "2026-12-21", "2027-01-08"],
+    ["swim", "2026-12-10", "2026-12-20"], ["swim", "2026-12-21", "2027-01-08"], ["swim", "2027-01-09", "2027-01-31"],
   ]);
   assert.equal(section.sources.hours.checkedAt, now.toISOString());
   const plan = (date, minute, duration = 1) =>
@@ -51,7 +51,9 @@ test("Santasport shifts only holiday weekday mornings, with pool exit during eve
   assert.equal(plan("2026-12-26", 450, 75).length, 1);
   assert.equal(plan("2026-12-26", 720).length, 1);
   assert.equal(plan("2026-12-26", 1125).length, 0);
-  assert.equal(status("2027-01-09", 720), "unconfirmed");
+  assert.equal(status("2027-01-09", 720), "open");
+  assert.equal(plan("2027-01-11", 405).length, 1);
+  assert.equal(plan("2027-01-11", 480).length, 0);
 });
 
 test("Santasport keeps last-good data on changed timing, scope, edition, or fetch failure", async () => {
@@ -64,6 +66,6 @@ test("Santasport keeps last-good data on changed timing, scope, edition, or fetc
     [html.replace("21.12.2026", "21.12.2027"), later, 200],
     [html.replace("14:00", "15:00"), later, 200],
     [html, later, 503],
-    [html, new Date("2027-01-08T22:00:00Z"), 200],
+    [html, new Date("2027-01-31T22:00:00Z"), 200],
   ]) assert.deepEqual((await collect(prior, page, at, status)).facilities[0], prior.facilities[0]);
 });

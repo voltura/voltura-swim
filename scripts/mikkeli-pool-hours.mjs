@@ -17,7 +17,7 @@ const rows = [
       "Lipunmyynti päättyy 60 minuuttia ja uintiaika 30 minuuttia ennen sulkemista. Aamu-uinneille vain kausi- ja sarjakorteilla."],
     week: [[795,1230],[795,1230],[795,1230],[795,1230],[795,1230],[660,1080],[660,1080]],
     dates: { "12-14": [], "12-23": [], "12-24": [], "12-25": [], "12-26": [660,1080], "12-27": [660,1080],
-      "12-28": [660,1230], "12-29": [660,1230], "12-30": [660,1230], "12-31": [660,960], "01-01": null, "01-06": [660,1080] },
+      "12-28": [660,1230], "12-29": [660,1230], "12-30": [660,1230], "12-31": [660,960], "01-01": [660, 1080], "01-06": [660,1080] },
     note: "Aamu-uinti tiistaisin ja torstaisin vain kausi- ja sarjakorteilla. Lipunmyynti päättyy tuntia ennen hallin sulkemista.",
   },
   {
@@ -26,8 +26,14 @@ const rows = [
     digest: "998c28c8df25d6dd03caaee83225aa419a7ae99eeaad53009e05fac4194f4b4a",
     signals: ["Maanantai - torstai 14.15-20.00", "Perjantaisin 13.30-20.00",
       "Lauantaisin naistenuinti klo 12.00-13.00 ja yleisöuinti 13.00-18.00 (syys-maaliskuu)",
+      // Morning-swim access (card-only vs walk-in) and 8.15 end semantics are
+      // unpublished, so it stays unencoded; the signal fail-closes on change.
+      "Aamu-uinnit maanantaina, keskiviikkona ja perjantaina 6.00-8.15",
       "Kassa sulkeutuu tuntia ennen ja uinti- ja kuntosaliaika päättyy 30 minuuttia ennen uimahallin sulkeutumista."],
     week: [[855,1200],[855,1200],[855,1200],[855,1200],[810,1200],[780,1080],[]],
+    // Saturday women's swim (Sep-Mar) precedes public swim; restricted, and
+    // dated exceptions replace the whole day so closed Saturdays omit it.
+    restrictedWeek: { 5: [{ start: 720, end: 780, restricted: true, note: "Naistenuinti" }] },
     dates: { "12-21": [780,1200], "12-22": [780,1200], "12-23": [720,1020],
       "12-24": [], "12-25": [], "12-26": [], "12-27": [], "12-28": [780,1200], "12-29": [780,1200],
       "12-30": [780,1200], "12-31": [720,1020], "01-01": [], "01-02": [], "01-06": [] },
@@ -75,7 +81,7 @@ export const mikkeliPools = rows.map(row => {
     // Dated overrides cannot use the ordinary ticket-sale planner tail marker.
     // They still distinguish the known walk-up window from physical water time.
     return { hours: [
-      { ...window, label: "Yleisöuinti", kind: "swim", facilityOnly: true, week: row.week.map(day => swim(day, true)) },
+      { ...window, label: "Yleisöuinti", kind: "swim", facilityOnly: true, week: row.week.map((day, index) => [...(row.restrictedWeek?.[index] ?? []), ...swim(day, true)]) },
     ], exceptions, hoursSupplement: { ...source, url: pdfUrl } };
   } };
 });

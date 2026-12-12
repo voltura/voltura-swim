@@ -58,7 +58,7 @@ export function westernPoolFingerprint(url,html) {
 }
 function authorizeHtml(url,html){if(westernPoolFingerprint(url,html)!==checks.get(url))fail(url);}
 
-const edition={from:"2026-12-11",to:"2027-01-10"};
+const edition={from:"2026-12-11",to:"2027-01-31"};
 const clock=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Helsinki"});
 const d=n=>"2026-12-"+n,j=n=>"2027-01-"+n;
 const closed=(...dates)=>dates.map(date=>[date,null]);
@@ -169,7 +169,10 @@ export const westernInteriorPools=details.map(spec=>({
     const lipas="https://api.lipas.fi/v1/sports-places/"+spec.lipas;
     return f.id===spec.id&&f.name===spec.name&&f.municipality===spec.city&&f.operator===spec.city&&f.municipalityCode===spec.code&&
       !f.upcoming&&f.sections.length===1&&s.id===spec.id&&s.environment==="indoor"&&s.sources.facts?.url===lipas&&
-      [spec.primary,lipas].includes(s.website)&&[spec.primary,lipas].includes(s.sources.hours?.url)&&
+      // Ulvila seed website corrected to the official Kaskelotti page;
+      // dual-accept it or matches() silently disables the collector.
+      [spec.primary,lipas,...(spec.primary===ulvila?[ulvilaAccess]:[])].includes(s.website)&&
+      [spec.primary,lipas].includes(s.sources.hours?.url)&&
       text(s.address??"").toLowerCase()===spec.address.toLowerCase()&&s.location?.length===2&&s.location.every(Number.isFinite)&&
       Math.abs(s.location[0]-spec.loc[0])<=0.00025&&Math.abs(s.location[1]-spec.loc[1])<=0.0005;
   },

@@ -373,7 +373,8 @@ export function parsePoriPool(html, source, id) {
 // "Poikkeusaukioloajat" block: "jouluaatto 24.12.2026 suljettu" or the
 // bare "23.12.2026 6.00–18.00". Each venue's list differs (Uintikeskus
 // 1.1 is OPEN 10–18, the other three close it; Uintikeskus has no 26.12
-// line, so it stays unconfirmed there). Hervanta additionally publishes a
+// line — the city Christmas memo, fetched as extraHtml for that venue
+// only, confirms it open 10–18, guarded below and hoursSupplement-stamped). Hervanta additionally publishes a
 // dated week override "Aukiolot 14.12. - 31.12.2026:" — Monday differs
 // (13–21 instead of 13–17) and Saturday differs (10–18 instead of
 // 12–18), encoded as dated records for 14/21/28.12 (Mon) and 19.12 (Sat).
@@ -388,7 +389,9 @@ export function tamperePoolUrl(id) {
   const slug = slugs[id];
   return slug ? `https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/${slug}` : undefined;
 }
-export function parseTamperePool(html, source, id) {
+export const tampereChristmasMemoUrl =
+  "https://www.tampere.fi/en/current/christmas-season-memo-2026";
+export function parseTamperePool(html, source, id, extraHtml) {
   if (!tamperePoolUrl(id)) throw new Error(`Not a Tampere pool: ${id}`);
   // Both regular weeks shown for Hervanta end in December. January holiday
   // notices alone cannot establish the regular January schedule.
@@ -465,8 +468,23 @@ export function parseTamperePool(html, source, id) {
       entryDated.set(iso, [{ start: hall[0].start, end: hall[0].end - 75 }]);
     }
   }
+  if (id === "fi-tampereen-uintikeskus") {
+    if (!extraHtml) throw new Error("Tampere Christmas memo missing");
+    const memo = linesOf(extraHtml);
+    requireText(memo, "Swimming pools", "Tampere memo section");
+    requireText(memo, "On Christmas 24–25 December all swimming pools are closed", "Tampere memo 24-25.12");
+    requireText(memo, "On 26 December only Tampere Swimming Centre is open from 10-18", "Tampere memo 26.12");
+    requireText(memo, "On 31 December all swimming pools are open: Tampere Swimming Centre from 10-18", "Tampere memo 31.12");
+    requireText(memo, "Updated 11.12.2026", "Tampere memo edition");
+    const memoSwim = [{ start: 600, end: 1050 }], memoEntry = [{ start: 600, end: 1005 }];
+    if (swimDated.has("2026-12-26") &&
+        JSON.stringify(swimDated.get("2026-12-26")) !== JSON.stringify(memoSwim))
+      throw new Error("Tampere 26.12 venue page conflicts with Christmas memo");
+    swimDated.set("2026-12-26", memoSwim);
+    entryDated.set("2026-12-26", memoEntry);
+  }
   const expected = {
-    "fi-tampereen-uintikeskus": ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01", "2027-01-06"],
+    "fi-tampereen-uintikeskus": ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-06"],
     "fi-pyynikin-uimahalli": ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-06"],
     "fi-hervannan-uimahalli": ["2026-12-14", "2026-12-19", "2026-12-21", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-28", "2026-12-31", "2027-01-01", "2027-01-06"],
     "fi-tesoman-uimahalli": ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-06"],
@@ -483,6 +501,8 @@ export function parseTamperePool(html, source, id) {
       ...exceptionListForKind(swimDated, finHolidayDays, editionStart, editionUntil, "swim"),
       ...exceptionListForKind(entryDated, finHolidayDays, editionStart, editionUntil, "entry"),
     ],
+    ...(id === "fi-tampereen-uintikeskus" &&
+      { hoursSupplement: { url: tampereChristmasMemoUrl, checkedAt: source.checkedAt } }),
   };
 }
 

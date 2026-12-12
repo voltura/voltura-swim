@@ -63,6 +63,10 @@ const specs = [
       "Kaupungin mukaan lastenallas on 0,30–0,70 m syvä ja 26 °C; altaaseen pääsee luiskaa pitkin tai reunan yli.",
     ],
     prices: ["Aikuisten kertalippu arkiaamuna klo 6.30–14, 5,50 €", "Aikuisten kertalippu iltaisin ja viikonloppuna 6,20 €",
+      "Alennettu kertalippu arkiaamuna klo 6.30–14, 3,30 €; iltaisin ja viikonloppuna 4,10 €",
+      "5–15-vuotiaan kertalippu arkiaamuna klo 6.30–14, 2,00 €; iltaisin ja viikonloppuna 2,20 €"],
+    // Exact prices emitted before the 2026-12-12 widening (guard migration).
+    legacyPrices: ["Aikuisten kertalippu arkiaamuna klo 6.30–14, 5,50 €", "Aikuisten kertalippu iltaisin ja viikonloppuna 6,20 €",
       "5–15-vuotiaan kertalippu arkiaamuna klo 6.30–14, 2,00 €; iltaisin ja viikonloppuna 2,20 €"],
   },
   {
@@ -123,7 +127,8 @@ function visitor(spec, section, source) {
   const offer = {...source,title:"Uinnin kertaliput",scope:"Yleisöuinti",prices:spec.prices,
     terms:["Aamuhinta ei koske viikonloppua.","Viiden euron korttipantti koskee sarjalippua, ei kertalippua."]};
   const prior = section.admission ?? [];
-  if (!prior.length || prior.length===1 && isDeepStrictEqual({...prior[0],checkedAt:source.checkedAt},offer) &&
+  const ownedOffers = spec.legacyPrices ? [offer,{...offer,prices:spec.legacyPrices}] : [offer];
+  if (!prior.length || prior.length===1 && ownedOffers.some(candidate=>isDeepStrictEqual({...prior[0],checkedAt:source.checkedAt},candidate)) &&
       Date.parse(prior[0].checkedAt)<=Date.parse(source.checkedAt)) fields.admission=[offer];
   const sauna = section.amenities.sauna;
   if (sauna?.available==null || sauna.available && sauna.source?.url===source.url &&

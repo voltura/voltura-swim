@@ -310,7 +310,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:Himlabadet.jpg",
       "publisher": "Listz3 / Wikimedia Commons",
       "caption": "Himlabadets utebad sett från grässluttningen, 2024",
-      "license": { "name": "CC0 1.0", "url": "https://creativecommons.org/publicdomain/zero/1.0/" },
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
       "cover": false
     }
   ],
@@ -3358,7 +3361,14 @@
   ],
   "fi-satamosaaren-sauna-lappeenranta": [
     {
-      "url": "https://ekvas.fi/wp-content/uploads/2026/04/ruha-2021-ho-3.jpg",
+      "url": "https://ekvas.fi/wp-content/uploads/2026/04/copy-of-retkisatamat-satamosaari-16.jpg",
+      "source": "https://ekvas.fi/saunat/",
+      "publisher": "ekvas.fi",
+      "caption": "Exteriör",
+      "cover": true
+    },
+    {
+      "url": "https://ekvas.fi/wp-content/uploads/2026/04/satamosaari-ho-4.jpeg",
       "source": "https://ekvas.fi/saunat/",
       "publisher": "ekvas.fi",
       "caption": "Exteriör"
@@ -10440,6 +10450,24 @@
       "source": "https://www.nsark.dk/projekter/vestbad",
       "publisher": "Nøhr & Sigsgaard Arkitektfirma",
       "caption": "Vestbads wellnessafdeling"
+    }
+  ],
+  "fi-ruhan-sauna-taipalsaari": [
+    {
+      "url": "https://ekvas.fi/wp-content/uploads/2026/04/ruha-2021-ho-3.jpg",
+      "source": "https://ekvas.fi/saunat/",
+      "publisher": "ekvas.fi",
+      "caption": "Exteriör",
+      "cover": true
+    }
+  ],
+  "fi-hietasaaren-sauna-taipalsaari": [
+    {
+      "url": "https://ekvas.fi/wp-content/uploads/2026/04/hietasaaren-saunatalkoot-2025-12.jpg",
+      "source": "https://ekvas.fi/saunat/",
+      "publisher": "ekvas.fi",
+      "caption": "Exteriör",
+      "cover": true
     }
   ]
 }

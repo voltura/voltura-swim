@@ -14,7 +14,7 @@ const muhosHoliday = "https://muhos.fi/ajankohtaista/kunnan-palvelut-vuodenvaiht
 const zimmari = "https://kempele.fi/virkistysuimala-zimmari/";
 const zimmariTariff = zimmari + "zimmarin-hinnasto/";
 const editionFrom = "2026-12-11";
-const editionTo = "2027-01-10";
+const editionTo = "2027-01-31";
 const helsinki = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Helsinki" });
 const plain = input => input.replace(/\s+/gu, " ").trim();
 const sha = input => createHash("sha256").update(input).digest("hex");
@@ -24,24 +24,33 @@ const fail = part => { throw new Error("Northern Ostrobothnia: " + part + " chan
 // analytics, a shared navbar, or the rotating list of unrelated press links.
 // Standard linked news titles are screened before omission; anything new
 // about closures or hours stays in the proof and invalidates the snapshot.
-const posts = ".elementor-posts-container article.elementor-post, .kempele-post-listing-block li";
+const posts = ".elementor-posts-container article.elementor-post, .kempele-post-listing-block li, aside.sidebar .sidebar__panel .posts-list li";
 const knownHeadlines = new Set([
   "Kaupungin toimipisteiden aukioloaikojen poikkeukset jouluna ja vuoden vaihteessa",
   "Puikkarin aukioloajat jouluna ja vuodenvaihteessa",
   "Wibit -rata rakennetaan Zimmariin maanantaina 21.12. isoon altaaseen radoille 1-3",
   "Joulukuun kuntatiedote on ilmestynyt",
   "Syyskuun kuntatiedote on ilmestynyt",
+  // Reviewed 2026-12-12: adult-education office closure and an old
+  // wellbeing-pass compensation notice; neither states pool hours.
+  "Kansalaisopiston toimisto on suljettu 23.12.2026-6.1.2027",
+  "Hyvinvointipassin lunastaneille hyvitys Virkistysuimala Puikkarin kiinniolosta",
 ]);
-const potentiallyOperative = /(?:poikkea|suljet|kiinni|aukiolo|käyttökatko|huoltokatko|teknin|keskeyt|perut|ei yleisöuintia|ei uintia|ei pääsyä|avaut|avataan|avoinna|\bklo\s*\d|\d{1,2}[.:]\d{1,2}\s*[–-]\s*\d)/iu;
-const headings = "h1,h2,h3,h4,h5,h6";
+const potentiallyOperative = /(?:poikkea|suljet|kiinni|aukiolo|käyttökatko|huoltokatko|teknin|keskeyt|perut|tauko|remont|poikkeu|häiriö|rajoit|ei yleisöuintia|ei uintia|ei pääsyä|avaut|avataan|avoinna|\bklo\s*\d|\d{1,2}[.:]\d{1,2}\s*[–-]\s*\d)/iu;
+// Pudasjärvi tagline cards title with <p class="elementor-post__title"> and
+// Muhos sidebar items with a bare link; screen both like heading cards.
+const headings = "h1,h2,h3,h4,h5,h6,p.elementor-post__title";
 const scopes = new Map([
-  [puikkari, [".site-content", "47e730404e5139729d1e4487a170ebd7ecb06bf695bb41369df17e961cf5cd88"]],
+  // Card screening widened 2026-12-12 (p.title + Muhos sidebar links);
+  // operative week/offsets/Christmas/prices unchanged, bulletin hash
+  // returns to its pre-rotation value.
+  [puikkari, [".site-content", "908e7c310c19880b5d037b239f290c38b4c69968dd783478d7f3cbda6190f890"]],
   [puikkariHoliday, [".site-content", "04ab4d821b68baffb227aaaf0317230bacdf3f7fb19fc90034990eb8f9cec453"]],
   [puikkariCity, [".site-content", "3b738e9b8c106ae20551a12cb57f38468989afedf71f377e65b82397a469af34"]],
-  [puikkariPools, [".site-content", "b28c406e5b6baa8e55e4895ab9c02a36ad7cbb4ef2b917910aa9723dc8e412e4"]],
-  [puikkariTariff, [".site-content", "8df0ceb3c991464be2d5bb99381995360cf419cd4621952144888af7e469c8a8"]],
+  [puikkariPools, [".site-content", "7bda834ce0ccecc2dc5395847336950b606ce3d703c3431c09444575639b91af"]],
+  [puikkariTariff, [".site-content", "e9759351ac3d8024d9c413a3b6174ec486eef3d7d84b9b5b7324d55d10c1d8de"]],
   [muhos, ["main", "f494664096595b92ffb6ea7be89252818645b67101c5e6d032b9d5b1a7ea3dd9"]],
-  [muhosHoliday, ["main", "4683776f07926925634d314695bf85e4953cf577636aa809f75078fd78f71883"]],
+  [muhosHoliday, ["main", "94909c8d3a738cac21d27ad32d6f60d7bbc274a6bac3cf83378f2c305ecf3069"]],
   [zimmari, ["main", "73febf970218a0a40aa49cad702150a91a1ba80a6323d8cec7cc11bd8d93ce63"]],
   [zimmariTariff, ["main", "834d8a6d37154b624ae811d79931c05d5a33e44c1e423cc553f35c4293fbac11"]],
 ]);
@@ -60,14 +69,15 @@ export function northernEvidenceFingerprint(url, html) {
   }
   scope.find(posts).each((_, node) => {
     const card = $(node);
-    const heading = card.find(headings);
+    const heading = card.find(headings).add(card.children("a[href]"));
     const title = plain(heading.text());
-    if (heading.length !== 1 || !heading.find("a[href]").length || (!knownHeadlines.has(title) && potentiallyOperative.test(title))) return;
+    if (heading.length !== 1 || (!heading.is("a[href]") && !heading.find("a[href]").length) || (!knownHeadlines.has(title) && potentiallyOperative.test(title))) return;
     if (card.find("[role=alert],aside").length) return;
     // Do not discard an operational alert inserted into otherwise routine
     // link markup. Only the exact expected heading/date/category card shape.
     const extra = card.clone();
     extra.find(headings + ", time, img, .elementor-post__meta-data, .post-categories").remove();
+    extra.children("a[href]").remove();
     if (potentiallyOperative.test(extra.text())) return;
     card.remove();
   });
@@ -126,6 +136,8 @@ const zWeek = ["12:00-20:00","06:30-21:00","06:30-21:00","06:30-21:00","09:00-20
 const zDays = [
   ...pairs([m(23),m(24),m(25),j("01")], null),
   ...pairs([m(26),j("06")], "09:00-17:00"), [m(31), "06:30-16:00"],
+  // Kempeleuinnit 23.-24.1.2027 closed; Tue 26.1 open 12-20.
+  ...pairs([j("23"),j("24")], null), [j("26"), "12:00-20:00"],
 ];
 
 const hoursAndDays = ({week,days,gate,source,note}) => {
@@ -153,7 +165,15 @@ const specs = [
     ], physicalNotes:[
       "Kaupungin allaskuvaus: pääallas 28 °C, opetusallas 29 °C sekä lasten kahluuallas ja monitoimiallas 30 °C. Lisäksi liukuallas ja -mäki, kylmäallas ja erillinen poreallas.",
     ], links:[link("Puikkarin altaat ja tilat",puikkariPools),link("Puikkarin kuvat ja aukioloajat",puikkari),link("Puikkarin hinnasto",puikkariTariff)],
-    amenities:{hotTub:proof(puikkariPools,at)},admission:adult(puikkariTariff,at,["Aikuisten kertalippu 6,00 €"],["Viiden euron palautettava pantti koskee sarjakortteja."])}; } },
+    amenities:{hotTub:proof(puikkariPools,at)},admission:adult(puikkariTariff,at,
+      ["Aikuisten kertalippu 6,00 €",
+       "Alennettu kertalippu (5–16-vuotiaat, opiskelijat, eläkeläiset, työttömät ja varusmiehet) 4,00 €",
+       "Perhelippu (2+3 tai 1+5) 20,00 €"],
+      ["Alle 5-vuotiaat maksutta.","Viiden euron palautettava pantti koskee sarjakortteja."])}; },
+    // Exact offer emitted before the 2026-12-12 widening; the admission
+    // guard migrates only this, never an independently recorded offer.
+    legacyAdmission:{prices:["Aikuisten kertalippu 6,00 €"],
+      terms:["Viiden euron palautettava pantti koskee sarjakortteja."]} },
   { id:"fi-muhoksen-uimahalli", municipality:"Muhos", name:"Muhoksen uimahalli", code:"494", lipas:505909,
     addresses:["Veturitie 7, 91500 Muhos","Veturitie 9, 91500 Muhos"], location:[64.8029687413037,26.0088207124956],
     topology:[["Pääallas",16.6],["Allas 2",8],["Allas 3",5]], url:muhos, secondary:[muhosHoliday], week:mWeek,days:mDays,gate:false,
@@ -196,7 +216,7 @@ function matchesLocation(section, spec) {
     Math.abs(section.location[0]-spec.location[0])<=0.00025 &&
     Math.abs(section.location[1]-spec.location[1])<=0.0005;
 }
-function visitorFields(section, {visitUrl,notes,physicalNotes,physicalAmenityKeys=[],links,amenities,admission}, checkedAt, compatiblePools) {
+function visitorFields(section, {visitUrl,notes,physicalNotes,physicalAmenityKeys=[],links,amenities,admission}, checkedAt, compatiblePools, legacyAdmission) {
   const current = section.visit ?? {notes:[], links:[]};
   const sources = {};
   const old = section.sources.visit;
@@ -230,10 +250,13 @@ function visitorFields(section, {visitUrl,notes,physicalNotes,physicalAmenityKey
     result.amenities[key] = {available:true,source};
   }
   const oldAdmission = section.admission ?? [];
+  const legacy = legacyAdmission && {...admission,prices:legacyAdmission.prices,terms:legacyAdmission.terms};
   if (!oldAdmission.length) result.admission = [admission];
   else if (oldAdmission.length === 1 && oldAdmission[0].url === admission.url &&
       !Object.keys(oldAdmission[0]).some(k=>!Object.hasOwn(admission,k)) &&
-      JSON.stringify({...oldAdmission[0],checkedAt}) === JSON.stringify(admission)) result.admission = [admission];
+      (JSON.stringify({...oldAdmission[0],checkedAt}) === JSON.stringify(admission) ||
+       legacy && Date.parse(oldAdmission[0].checkedAt) <= Date.parse(checkedAt) &&
+       JSON.stringify({...oldAdmission[0],checkedAt}) === JSON.stringify(legacy))) result.admission = [admission];
   return {fields:result,sources};
 }
 
@@ -271,5 +294,5 @@ export const northernOstrobothniaPools = specs.map(spec=>({
       isDeepStrictEqual(semanticHours(section.hours),semanticHours(parsed.hours)) &&
       isDeepStrictEqual(section.exceptions,parsed.exceptions);
   },
-  visitor(section,source) {return visitorFields(section,spec.facts(source.checkedAt),source.checkedAt,matchesTopology(section,spec.topology));},
+  visitor(section,source) {return visitorFields(section,spec.facts(source.checkedAt),source.checkedAt,matchesTopology(section,spec.topology),spec.legacyAdmission);},
 }));

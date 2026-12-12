@@ -48,6 +48,7 @@ import { kinnulaR4PoolUrl, isSupersededKinnulaClosure } from "./finnish-pool-hou
 import { fetchNordicSource, tryNordicSource } from "./nordic-source-resilience.mjs";
 import { parseSavoyClosure, savoyPoolUrl, savoyStatusUrl } from "./aland-savoy-status.mjs";
 import { newerSource, isDanish42, preserveVerifiedClosures, retainsNamedVerifiedClosures, addReviewedVenues, matchesReviewedIcelandDestination, applyReviewedSections } from "./nordic-reviewed-sections.mjs";
+import { fetchFinnishPage } from "./fi-browser-source.mjs";
 import { refreshNordicFilters } from "./nordic-filters.mjs";
 import { nordicRoute, planNordicSections } from "./nordic-routes.mjs";
 
@@ -824,9 +825,9 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         // branches above run first for their venues, so no venue is
         // refreshed twice.
         const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
-          const html = finnish.fetch ? await finnish.fetch({ fetchImpl }) : await fetchNordicSource(url, { fetchImpl });
+          const html = finnish.fetch ? await finnish.fetch({ fetchImpl }) : await fetchFinnishPage(url, { fetchImpl });
           const extraHtml = finnish.extra ? await finnish.extra({ fetchImpl }) :
-            finnish.extraUrl ? await fetchNordicSource(finnish.extraUrl, { fetchImpl }) : undefined;
+            finnish.extraUrl ? await fetchFinnishPage(finnish.extraUrl, { fetchImpl }) : undefined;
           const hoursResult = finnish.parse(html, source, facility.id, extraHtml);
           if (finnish.ownsPrevious && !finnish.ownsPrevious(section, hoursResult, now)) throw new Error("Existing reviewed Finnish timetable differs; preserving previous proof");
           const visitor = finnish.visitor?.(section, source);
