@@ -29,3 +29,22 @@ All ten match sauna, café and the directory's without-membership filter. All ha
 - [Eckerö Camping's service building](https://www.eckerocamping.ax/camping-husbil-husvagn-talt-med-el-eller-utan-servicehus/) has an adapted WC and shower. Day access and help entering the tub remain unconfirmed.
 - [Folkhälsan booking](https://folkhalsan.timeworks.fi/shop/sv/products/1) lists €59 standard pool hire without a confirmed unit of time. The [€75 children's party](https://www.folkhalsan.fi/boka/fodelsedagskalas-och-fest-for-barn) includes one hour in the pool and one in party rooms.
 - Käringsund lists two-hour sauna and tub packages at €358, €560 and €665. Extra hours cost €50, €100 and €100 respectively. These are group rates. Eight venues now have structured prices. Havsvidden and Grelsby Strand still require enquiries for relevant visitor rates.
+
+## Refresh and dashboard reconciliation
+
+On 12 December the local collection dashboard listed 76 questions. A replay against AX release 20261212T221630955Z resolved the four described above. No questions were hidden or marked negative. The remaining 72 are accounted for below.
+
+| Question type | Remaining | Disposition |
+|---|---:|---|
+| Amenities | 49 | Unknown or outside the listed offer. See the table above. No source establishes an explicit negative for these fields. |
+| Dimensions and water temperature | 14 | Four pool venues lack measurements for both fields. The other six questions concern the three sauna and tub listings. |
+| Prices | 2 | Enquire at Havsvidden and Grelsby Strand. |
+| Swim programmes | 7 | One scheduled booking-only entry programme at Havsvidden, one seasonal closure at Käringsund, five private booking offers without a verified public calendar. |
+
+The filter checks cover 41 recorded positive amenity answers across all ten venues. The Mariebad outage suppresses one in the directory. Existing facts retain their original evidence date. Changed or missing required text triggers a diagnostic. Check the actual change before removing a pool, adding a new service or updating a measurement. The checks do not automatically classify new wording.
+
+- The refresh plan has 27 HTML filter checks, two document checks, and seven timetable, supplementary and status checks. Planning counts individual roles, not unique URLs. Mariebad uses conditional PDF requests with byte checks for a full response.
+- [Havsvidden in English](https://www.havsvidden.com/en/information) gives the individual weekend windows. The Swedish page confirms the season and access conditions. Both editions must match. Review before 20 December, the last covered day. Only an entry programme is renewed.
+- [Käringsund opening dates](https://www.karingsund.ax/oppettider) are checked separately from sauna hire. Review the closure by 30 December. The five other booking calendars have a proposed manual review on 12 January 2027. These are internal reminders.
+- [Eckerö Camping](https://www.eckerocamping.ax/aktiviteter-aventyrsgolf-discgolf/) lists five daily time choices for each of two hot tubs. Check selectable dates with the operator. The time choices do not establish daily opening.
+- For a source replay set ALAND_OPERATOR_REPLAY and KARINGSUND_IMMUTABLE_REPLAY to 1 and run `node --test tests/aland-*.test.mjs tests/nordic.test.mjs`. The directory test uses the Åland route and a simulated fresh Saturday afternoon for opening filters.
