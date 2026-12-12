@@ -73,7 +73,10 @@ test("Nynäs Havsbad publishes Mon-Thu 13-20, Fri 09-20, Sat 09-22, Sun 09-20", 
 
 test("Strana Ocean Spa publishes the footer hours Mon-Thu 11-18, Fri 11-21, Sat 09-21, Sun 09-18", () => {
   const html = "<footer><div id=\"block-c3276c9b1a06a179aff0\"><h4><a href=\"/strana-ocean-spa\">Spa</a></h4></div><div id=\"block-8e7122438ef96a093a8e\"><p>Mån-tor 11-18</p><p>Fre 11-21</p><p>Lör 09-21</p><p>Sön 09-18</p></div></footer>";
-  const section = read("hotel-strana-ocean-spa", html);
+  const stranaProof = '<link rel="canonical" href="https://www.hotelstrana.com/dagspa">'
+    + '<main><ul><li class="list-item"><h2>Ocean Spa Day Entrance</h2><p>Ett paket utan boende</p>'
+    + '<a href="https://online.bookvisit.com/extras/7822d54c-e1f0-4a51-b736-48c519c0cdae?channelid=13b7ce7b">Boka</a></li></ul></main>';
+  const section = parseRegistered(byId("hotel-strana-ocean-spa"), html, undefined, today, stamp, undefined, undefined, stranaProof).sections[0];
   assert.equal(section.reservationOnly, true);
   assert.deepEqual(weekOf(section)[0], [{ start: 660, end: 1080, restricted: true, publicBookable: true }]);
   assert.deepEqual(weekOf(section)[4], [{ start: 660, end: 1260, restricted: true, publicBookable: true }]);

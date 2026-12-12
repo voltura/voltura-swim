@@ -42,12 +42,16 @@ test("Trosa booked day-spa uses the exact timetable and closes only during the d
   assert.doesNotThrow(() => parseRegistered(venue, noHolidayProof, "", "2026-12-28", stamp));
 });
 
+const stranaProof = '<link rel="canonical" href="https://www.hotelstrana.com/dagspa">'
+  + '<main><ul><li class="list-item"><h2>Ocean Spa Day Entrance</h2><p>Ett paket utan boende</p>'
+  + '<a href="https://online.bookvisit.com/extras/7822d54c-e1f0-4a51-b736-48c519c0cdae?channelid=13b7ce7b">Boka</a></li></ul></main>';
+
 test("Strana verifies its own spa hours without promoting hotel or reception hours to public swim", () => {
   const venue = find("hotel-strana-ocean-spa");
   const page = '<footer><div id="block-c3276c9b1a06a179aff0"><h4><a href="/strana-ocean-spa">Spa</a></h4></div>'
     + '<div id="block-8e7122438ef96a093a8e"><p>Mån-tor 11-18</p><p>Fre 11-21</p><p>Lör 09-21</p><p>Sön 09-18</p></div>'
     + '<div><h4>Reception</h4><p>Mån-tor 07-23</p></div></footer>';
-  const facility = parseRegistered(venue, page, "", today, stamp);
+  const facility = parseRegistered(venue, page, "", today, stamp, undefined, undefined, stranaProof);
   const section = facility.sections[0], group = section.hours[0];
   assert.equal(section.reservationOnly, true);
   assert.deepEqual(group.week[0], [booking(660, 1080)]);
@@ -55,8 +59,11 @@ test("Strana verifies its own spa hours without promoting hotel or reception hou
   assert.deepEqual(group.week[5], [booking(540, 1260)]);
   assert.deepEqual(group.week[6], [booking(540, 1080)]);
   assert.equal(availability(facility, new Date(stamp), true).kind, "booking");
-  assert.throws(() => parseRegistered(venue, page.replace("/strana-ocean-spa", "/hotel"), "", today, stamp), /Unrecognized/u);
-  assert.throws(() => parseRegistered({ ...venue, reservationOnly: false }, page, "", today, stamp), /guarded public booking/u);
+  assert.throws(() => parseRegistered(venue, page.replace("/strana-ocean-spa", "/hotel"), "", today, stamp, undefined, undefined, stranaProof), /Unrecognized/u);
+  assert.throws(() => parseRegistered({ ...venue, reservationOnly: false }, page, "", today, stamp, undefined, undefined, stranaProof), /guarded public booking/u);
+  assert.throws(() => parseRegistered(venue, page, "", today, stamp), /Missing independent public day-spa admission/u);
+  assert.throws(() => parseRegistered(venue, page, "", today, stamp, undefined, undefined, stranaProof.replace("utan boende", "för hotellgäster")),
+    /Missing independent public day-spa admission/u);
 });
 
 test("Swedish spa filter proofs cannot leak from restaurants or workshop decoys and survive transport failures", async () => {
