@@ -256,3 +256,44 @@ test("Falster accepts shared club lessons only while both centres are explicitly
     assert.deepEqual(section.amenities.classes, { available: true, source: { url, checkedAt } });
   }
 });
+
+test("Skanderborg confirms each facility independently and keeps the original proof on repeat", () => {
+  const facility = structuredClone(catalogue.facilities.find(f => f.id === "dk-skanderborg-svoemmehal"));
+  const section = facility.sections[0];
+  const url = "https://vandvirke.dk/faciliteter/";
+  const page = amenityPages("dk", facility).find(p => p.url === url);
+  const checkedAt = "2026-12-12T12:06:00.000Z";
+  const html = `<title>Faciliteter</title><h1>Faciliteter</h1>
+    <p>25 meter bassinet med baner og to vipper på 1 og 3 meter</p>
+    <p>Der er handicapvenlig adgang, så alle kan få glæde af svømmehallen.</p>
+    <nav>Der er boblebad og modstrømsanlæg i den ene ende af bassinet</nav>`;
+  for (const key of ["divingTower", "accessible", "hotTub"]) section.amenities[key] = { available: null };
+  applyAmenityPage(page, section, html, checkedAt);
+  applyAmenityPage(page, section, html, "2026-12-12T13:06:00.000Z");
+  for (const key of ["divingTower", "accessible"])
+    assert.deepEqual(section.amenities[key], { available: true, source: { url, checkedAt } });
+  assert.deepEqual(section.amenities.hotTub, { available: null });
+});
+
+test("Fladså requires explicit negative evidence for diving and never overwrites an existing answer", () => {
+  const facility = structuredClone(catalogue.facilities.find(f => f.id === "dk-fladsaa-svoemmehal"));
+  const section = facility.sections[0];
+  const page = amenityPages("dk", facility).find(p => p.keys.includes("divingTower"));
+  const checkedAt = "2026-12-12T12:06:00.000Z";
+  const proof = "Vi har desværre <strong>ingen vipper eller rutschebaner.</strong>";
+  const html = `<title>Fladsaahallen</title><h1>Svømmehallen</h1>
+    <p>Saunaerne er åbne i de nævnte tider.</p>`;
+  section.amenities.sauna = { available: null };
+  section.amenities.divingTower = { available: null };
+  applyAmenityPage(page, section, html + "<p hidden>" + proof + "</p>", checkedAt);
+  assert.deepEqual(section.amenities.divingTower, { available: null });
+  const source = { url: page.url, checkedAt };
+  assert.deepEqual(section.amenities.sauna, { available: true, source });
+  applyAmenityPage(page, section, html + proof, checkedAt);
+  assert.deepEqual(section.amenities.divingTower, { available: false, source });
+  applyAmenityPage(page, section, html, "2026-12-12T13:00:00.000Z");
+  assert.deepEqual(section.amenities.divingTower, { available: false, source });
+  section.amenities.divingTower = { available: true, source };
+  applyAmenityPage(page, section, html + proof, "2026-12-12T14:00:00.000Z");
+  assert.deepEqual(section.amenities.divingTower, { available: true, source });
+});

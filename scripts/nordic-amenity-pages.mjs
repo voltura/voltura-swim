@@ -102,8 +102,11 @@ export function applyAmenityPage(page, section, html, checkedAt) {
     area = list;
   }
   const content = text(area);
-  for (const [key,phrase] of Object.entries(page.proof)) {
-    if (!content.includes(phrase)) continue;
+  for (const [key, proof] of Object.entries(page.proof)) {
+    // A negative requires its own explicit statement. Missing evidence never means "no".
+    const available = typeof proof === "string";
+    const phrase = available ? proof : proof?.absent;
+    if (typeof phrase !== "string" || !phrase.trim() || !content.includes(phrase)) continue;
     const old = section.amenities[key];
     if (old?.available != null) continue;
     if (old?.source && old.source.url !== page.url) {
@@ -112,6 +115,6 @@ export function applyAmenityPage(page, section, html, checkedAt) {
       if (!prior || old.available !== null || old.source.url !== prior ||
           !(Date.parse(old.source.checkedAt) <= Date.parse(checkedAt))) continue;
     }
-    section.amenities[key] = {available:true,source:{url:page.url,checkedAt}};
+    section.amenities[key] = { available, source: { url: page.url, checkedAt } };
   }
 }
