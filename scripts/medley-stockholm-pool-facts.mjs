@@ -158,6 +158,29 @@ export async function collectStockholmMedleyPoolFacts(venue, section, prior, fet
       if (pool.temperatureSource?.url === url) section.sources.details ??= pool.temperatureSource;
     }
   }
+  if (venue.id === "tyreso-aquarena") {
+    const url = "https://www.tyreso.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/simhallar.html";
+    const verified = await trySource(url, async () => {
+      const $ = load(await fetchOfficial(url));
+      const canonical = $("link[rel=canonical]").attr("href");
+      if (!canonical || new URL(canonical, url).href !== url) throw new Error("Unexpected Tyresö pool inventory page");
+      const lines = facilityPageText($, "Tyresö Aquarena");
+      if (!lines.some(line => /\bfamiljebad med rutschbana, bubbelpool, strömkanal och barnbassäng\b/iu.test(line))) {
+        throw new Error("Missing Tyresö Aquarena family-pool inventory");
+      }
+      return { url, checkedAt };
+    });
+    const previous = prior?.sources.poolMeasurements?.url === url ? prior.sources.poolMeasurements : undefined;
+    if (verified || previous) {
+      const records = [["Bubbelpool", /^bubbelpool(?:en)?$/iu], ["Strömbassäng", /^ström(?:bassäng|kanal)(?:en)?$/iu]];
+      for (const [name, pattern] of records) {
+        if (section.pools.some(pool => pattern.test(pool.name))) continue;
+        const carried = prior?.pools?.find(pool => pool.kind === "leisure" && pattern.test(pool.name));
+        if (verified || carried) section.pools.push(carried || { name, kind: "leisure" });
+      }
+      section.sources.poolMeasurements = verified ?? previous;
+    }
+  }
   if (venue.id === "nacka-simhall") {
     await collectNackaPoolDepths(section, prior, fetchOfficial, trySource, checkedAt);
     const name = /^undervisningsbassäng(?:en)?$/iu;

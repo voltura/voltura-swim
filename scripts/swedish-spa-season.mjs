@@ -160,6 +160,11 @@ function parseSpaDayHours($, venue, source, today, accessPage) {
     if (reviewedThrough && !intervals) throw new Error("Missing reviewed spa exception on " + from);
     if (intervals) exceptions.push({ from, to, label: spec.label, kind: spec.kind, intervals });
   }
+  const proof = venue.spaDayHours.publicBookingProof;
+  if (proof && (!accessPage || accessPage("link[rel=canonical]").attr("href") !== venue.hoursCalendarUrl ||
+    !lines(accessPage, accessPage(proof.selector)).some(row => row.includes(proof.marker)))) {
+    throw new Error("Missing independent public day-spa admission for " + venue.name);
+  }
   const policy = accessPage ?? $;
   const reservationOnly = walkInPattern ? !new RegExp(walkInPattern, "iu").test(normal(policy("body").text())) : undefined;
   const holidayClosing = holidayCap && lines($, $(holidayCap.selector)).join(" ").match(new RegExp(holidayCap.pattern, "iu"))?.[1];
