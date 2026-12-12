@@ -11744,7 +11744,8 @@ function parseSummerSentence($, _venue, source, today) {
 }
 
 function parseDatedDayVisitorPool($, venue, source, today) {
-  const { selector, seasonSelector, yearPattern, datesPattern, hoursPattern, publicAccess, midsummerEveClosedText } = venue.dayVisitorSeason;
+  const { selector, seasonSelector, yearPattern, datesPattern, hoursPattern, publicAccess, midsummerEveClosedText,
+    waterClosePattern, waterCloseLeadPattern } = venue.dayVisitorSeason;
   const text = lines($, $(selector)).join("\n");
   if (!text.includes(publicAccess)) throw new Error("Missing public admission for " + venue.name);
   const schedule = seasonSelector ? lines($, $(seasonSelector)).join("\n") : text;
@@ -11756,6 +11757,17 @@ function parseDatedDayVisitorPool($, venue, source, today) {
   const to = seasonDate(end);
   const windows = publishedHours && outdoorClockRanges(publishedHours);
   if (!from || !to || from > to || windows?.length !== 1) throw new Error("Missing dated public pool season for " + venue.name);
+  if (waterClosePattern || waterCloseLeadPattern) {
+    const proofs = pattern => pattern ? text.split("\n").map(line => line.match(new RegExp(pattern, "iu"))).filter(Boolean) : [];
+    const clock = proofs(waterClosePattern);
+    const lead = proofs(waterCloseLeadPattern);
+    const end = clock.length === 1 ? minutes(clock[0][1], clock[0][2]) : NaN;
+    const beforePark = lead.length === 1 ? Number(lead[0][1]) : NaN;
+    if (!Number.isInteger(end) || beforePark < 1 || beforePark > 60 || end !== windows[0].end - beforePark || end <= windows[0].start) {
+      throw new Error("Missing or conflicting water closing time for " + venue.name);
+    }
+    windows[0] = { ...windows[0], end };
+  }
 
   const yearEnd = `${year}-12-31`;
   if (today > yearEnd) return {};
