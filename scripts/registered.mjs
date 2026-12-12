@@ -5718,13 +5718,18 @@ function parseValhallaWarmHours($, venue, source, today, referral) {
   const eligibility = referral
     ? /fysisk aktivitet på recept \(FaR\) eller ett badintyg från legitimerad vårdpersonal\b/iu.test(normal($("main .article-page__preamble").text()))
     : /minst en vuxen\b.*max tre barn\b.*under sju år\b/iu.test(rows.slice(0, regular).join(" "));
-  if (!heading($, "^" + title + "$").length || regular < 0 || !eligibility) {
+  if (!heading($, "^" + title + "$").length || !eligibility || regular < 0 && !referral) {
     throw new Error("Missing Varmbadet opening hours or eligibility rule");
   }
   const changedHours = referral ? /^Ändrade öppettider för remissbad\b/iu : /^Ändrade öppettider för familjebad\b/iu;
   const different = rows.findIndex(row => changedHours.test(row));
   const dated = rows.findIndex(row => /^Dagar med ändrade öppettider$/iu.test(row));
-  const readWeek = block => {
+  // Some referral editions publish only a bounded winter timetable. Never treat it as a new ordinary week.
+  const bounded = regular < 0 && different >= 0 ? valhallaWarmPeriod(rows[different], today) : undefined;
+  if (regular < 0 && (!bounded || rows.filter(row => changedHours.test(row)).length !== 1 || dated >= 0 && dated <= different)) {
+    throw new Error("Missing current bounded Varmbadet referral edition");
+  }
+  const readWeek = (block, recurringOnly = false) => {
     if (!/^Bassängtid en halvtimme därefter\.$/iu.test(block.at(-1) ?? "")) {
       throw new Error("Missing Varmbadet pool closing time");
     }
@@ -5732,16 +5737,18 @@ function parseValhallaWarmHours($, venue, source, today, referral) {
     for (const row of block.slice(0, -1)) {
       const day = weekdays.indexOf(row.match(weekdayStart)?.[0].toLowerCase());
       const intervals = clockRanges(row);
-      if (day < 0 || intervals === null) throw new Error("Unrecognized Varmbadet hours: " + row);
+      if (day < 0 || intervals === null || recurringOnly && dateOf(row, bounded.from)) {
+        throw new Error("Unrecognized Varmbadet hours: " + row);
+      }
       week[day].push(...intervals);
     }
     if (!week.some(day => day.length)) throw new Error("Missing Varmbadet sessions");
     return week;
   };
-  const regularRows = rows.slice(regular + 1, different >= 0 ? different : dated >= 0 ? dated : undefined);
-  const admissionWeek = readWeek(regularRows);
+  const regularRows = bounded ? [] : rows.slice(regular + 1, different >= 0 ? different : dated >= 0 ? dated : undefined);
+  const admissionWeek = bounded ? emptyWeek() : readWeek(regularRows);
   const dates = regularRows.slice(0, -1).map(row => dateOf(row, today));
-  const datedOnly = dates.some(Boolean);
+  const datedOnly = Boolean(bounded) || dates.some(Boolean);
   if (datedOnly && (new Set(dates).size !== dates.length || dates.some((date, i) =>
     !date || weekdays[weekday(date)] !== regularRows[i].match(weekdayStart)?.[0].toLowerCase()))) {
     throw new Error("Ambiguous dated Varmbadet sessions");
@@ -5758,8 +5765,8 @@ function parseValhallaWarmHours($, venue, source, today, referral) {
     addOverride(exceptions, entry, date, intervals);
   });
   if (different >= 0) {
-    const week = readWeek(rows.slice(different + 1, dated >= 0 ? dated : undefined));
-    const period = valhallaWarmPeriod(rows[different], today);
+    const week = readWeek(rows.slice(different + 1, dated >= 0 ? dated : undefined), Boolean(bounded));
+    const period = bounded ?? valhallaWarmPeriod(rows[different], today);
     if (period) {
       const { from, to } = period;
       for (const { label, kind } of [swim, entry]) exceptions.push({ from, to, label, kind, intervals: [] });
@@ -5771,16 +5778,22 @@ function parseValhallaWarmHours($, venue, source, today, referral) {
       }
     }
   }
+  const listedDates = new Set();
   if (dated >= 0) for (const row of rows.slice(dated + 1)) {
-    const date = dateOf(row, today);
+    // Resolve yearless overrides against the same edition, even on its last days in January.
+    const date = dateOf(row, bounded?.from ?? today);
     const day = row.match(weekdayStart)?.[0].toLowerCase();
     const intervals = clockRanges(row);
     if (!date || !day || intervals === null) throw new Error("Unrecognized Varmbadet exception: " + row);
+    if (bounded && (date < bounded.from || date > bounded.to || weekdays[weekday(date)] !== day || listedDates.has(date))) {
+      throw new Error("Ambiguous Varmbadet exception outside or duplicated in referral edition: " + row);
+    }
+    listedDates.add(date);
     if (date < today || weekdays[weekday(date)] !== day) continue;
     addOverride(exceptions, swim, date, poolTime(intervals));
     addOverride(exceptions, entry, date, intervals);
   }
-  return { hours: [swim, entry], exceptions, datedOnly };
+  return { hours: [swim, entry], exceptions, datedOnly, bounded };
 }
 
 function parseValhallaFamily($, venue, source, today) {
@@ -5788,19 +5801,20 @@ function parseValhallaFamily($, venue, source, today) {
 }
 
 function parseValhallaReferral($, venue, source, today) {
-  const { hours: [swim, entry], exceptions } = parseValhallaWarmHours($, venue, source, today, true);
+  const { hours: [swim, entry], exceptions, bounded } = parseValhallaWarmHours($, venue, source, today, true);
   const calendar = { exceptions, holidays: [] };
-  const to = exceptions.reduce((latest, exception) => latest < exception.to ? exception.to : latest, addDays(today, 13));
+  const from = bounded && bounded.from > today ? bounded.from : today;
+  const to = bounded?.to ?? exceptions.reduce((latest, exception) => latest < exception.to ? exception.to : latest, addDays(today, 13));
   const windows = [];
   const activities = [[entry, "Insläpp med FaR eller badintyg"], [swim, "Bassängtid med FaR eller badintyg"]];
-  for (let date = today; date <= to; date = addDays(date, 1)) {
+  for (let date = from; date <= to; date = addDays(date, 1)) {
     for (const [group, activity] of activities) {
       for (const { start, end } of hoursFor(calendar, group, date) ?? []) {
         windows.push({ date, start, end, publicLanes: null, activities: [activity] });
       }
     }
   }
-  return { title: "Remissbad i varmbadet", ...source, from: today, to, windows };
+  return { title: "Remissbad i varmbadet", ...source, from, to, windows };
 }
 
 function parseVaggerydWeek($, _venue, source, today) {
