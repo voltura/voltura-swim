@@ -318,9 +318,12 @@ test("a source timeout retains verified facts and publishes independently review
     applyReviewedPhotos(refreshed);
     return refreshed;
   };
-  assert.deepEqual(await collect([]), [seed]);
+  const galleryExpected = structuredClone(seed);
+  applyReviewedPhotos([galleryExpected]);
+  assert.deepEqual(galleryExpected.sections[0].photos.slice(0, photos.length), photos);
+  assert.deepEqual(await collect([]), [galleryExpected]);
   const [retained] = await collect([existing]);
-  assert.deepEqual(retained, { ...existing, sections: [{ ...existing.sections[0], photos }] });
+  assert.deepEqual(retained, { ...existing, sections: [{ ...existing.sections[0], photos: galleryExpected.sections[0].photos }] });
   assert.equal(existing.sections[0].photos, undefined);
 });
 
@@ -437,16 +440,28 @@ test("Rosenlundsbadet dates public diving closures without changing other pool h
   const venue = venues.find(entry => entry.id === "rosenlundsbadet");
   const weekdays = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
   const row = (day, time, basin) => `<tr><td>${day}</td><td>${time}</td><td>${basin}</td><td>Julklappshoppet</td></tr>`;
-  const calendar = (year, context, rows) => `<div><div><div class="sol-js-collapsible-header">
-    <h2>Avvikande öppettider i bassäng ${year}</h2></div></div>
-    <p>${context}</p><table><tr><th>Datum</th><th>Tid</th><th>Bassäng</th><th>Aktivitet</th></tr>${rows}</table></div>`;
+  const holidays = [
+    "Nyårsdagen stängt", "Trettondedag jul 10.00-17.00", "Skärtorsdag 06.30-20.00", "Långfredag 10.00–17.00",
+    "Påskafton 10.00–15.00", "Påskdagen 10.00–17.00", "Annandag påsk 10.00–17.00", "Första maj 10.00–17.00",
+    "Kristi himmelsfärdsdag 10.00–17.00", "Nationaldagen 10.00–17.00", "Midsommarafton stängt",
+    "Midsommardagen 10.00-17.00", "Alla helgons dag 10.00-17.00", "Julafton stängt", "Juldagen stängt",
+    "Annandag jul 10.00–17.00", "Nyårsafton 10.00–15.00",
+  ];
+  const pane = (title, inner) => `<div><div class="sv-script-portlet"><div class="sol-js-collapsible-header">
+    <h2>${title}</h2></div></div><div class="sol-decoration-expand"><div class="sv-decoration-content">${inner}</div></div></div>`;
+  const calendar = (year, context, rows) => pane("Avvikande öppettider i bassäng " + year,
+    `<p>${context}</p><table><tr><th>Datum</th><th>Tid</th><th>Bassäng</th><th>Aktivitet</th></tr>${rows}</table>`);
+  const holidaysPage = pane("Avvikande öppettider i samband med helgdagar", "<p>Öppettiderna gäller receptionen. " +
+    "Badtiden upphör 30 minuter efter receptionen har stängt.</p><ul>" +
+    holidays.map(item => "<li>" + item + "</li>").join("") + "</ul>");
   const scope = "Under nedanstående datum, tider och bassänger är det stängt för allmänheten";
-  const page = `<main><h3>Receptionens öppettider</h3>${weekdays.map(day => `<p>${day}: 10.00–18.00</p>`).join("")}
+  const page = `<link rel="canonical" href="${venue.hoursUrl}"><main><h1>Öppettider och kontakt</h1><h3>Receptionens öppettider</h3>${weekdays.map(day => `<p>${day}: 10.00–18.00</p>`).join("")}
     <table><tr><th>Dag</th><th>Öppettider</th></tr>
     ${weekdays.map(day => `<tr><td>${day}</td><td>Motionssim: 10.00–18.30. Äventyrsbad: 10.00–18.30.</td></tr>`).join("")}</table>
     ${calendar(2026, scope, row("Fre 4/12", "13.00-20.30", "Hoppbassängen") +
       row("Lör 5/12", "10.00-17.30", "Hoppbassängen") + row("Lör 6/12", "10.00-14.00", "Hoppbassängen"))}
-    ${calendar(2027, scope + "</p><p>*Hopptornen på avsatserna 5–10 meter är avstängda.",
+    ${holidaysPage}
+    ${calendar(2027, scope + ".</p><p>*Hopptornen på avsatserna 5–10 meter är avstängda.",
       row("Lör 11/12", "10.00-17.30", "Hoppbassängen") + row("Sön 12/12", "10.00-17.30", "Simbassängen *"))}
     ${calendar(2028, "Hopptornen på avsatserna 5–10 meter är avstängda.", row("Mån 11/12", "10.00-17.30", "Hoppbassängen"))}
     </main>`;
@@ -456,11 +471,12 @@ test("Rosenlundsbadet dates public diving closures without changing other pool h
     ["2026-12-04", "2026-12-04", "Hoppbassängen är stängd för allmänheten kl. 13.00–20.30.", venue.hoursUrl],
     ["2026-12-05", "2026-12-05", "Hoppbassängen är stängd för allmänheten kl. 10.00–17.30.", venue.hoursUrl],
     ["2027-12-11", "2027-12-11", "Hoppbassängen är stängd för allmänheten kl. 10.00–17.30.", venue.hoursUrl],
+    ["2027-12-12", "2027-12-12", "Motionsbassängen (50 m) är stängd för allmänheten kl. 10.00–17.30.", venue.hoursUrl],
   ]);
   assert.equal(section.closure, undefined);
   assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-04"), [{ start: 600, end: 1110 }]);
-  assert.deepEqual(parse("2026-12-06").notices.map(notice => notice.from), ["2027-12-11"]);
-  assert.deepEqual(parse("2027-12-12").notices, []);
+  assert.deepEqual(parse("2026-12-06").notices.map(notice => notice.from), ["2027-12-11", "2027-12-12"]);
+  assert.deepEqual(parse("2027-12-13").notices, []);
 });
 
 test("Småland venue sources scope Strandvägen contact and verify Kaskad's reopening plan independently of closure", async () => {

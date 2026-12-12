@@ -126,3 +126,50 @@ test("opt-in exact public anonymous native schedule and facility identity",{
   for(const [id,entry] of result) t.diagnostic(id+": "+entry.sessions.length+" vetted upcoming sessions at the historical replay stamp");
   if(process.env.TRAMPOOLIN_VERIFY_COUNTS==="1") assert.deepEqual([...result].map(([id,x])=>[id,x.sessions.length]),[[49,8],[120,33]]);
 });
+
+function lapFixture() {
+  const x=structuredClone(fixture);
+  const title="Motionssimning 1 lektion";
+  for(const [id,date,start,end,midnight] of [
+    [90895,"2026-12-19","14:00","15:00","2026-12-18T23:00:00.000Z"],
+    [90894,"2026-12-20","08:00","09:00","2026-12-19T23:00:00.000Z"],
+  ]){
+    const first=date+"T"+start+":00.000Z",last=date+"T"+end+":00.000Z";
+    x.schedule[0]=x.schedule[0].filter(r=>r.course_no!==id);
+    x.schedule[0].push({...row(x,90897),course_no:id,course:title,
+      group_no:238,group:"Motionssimning - Friskis & Svettis Parkmöllan ",area:"Friskis & Svettis 2",
+      course_start:midnight,course_end:midnight,web_end:midnight,web_start:"2026-10-18T22:00:00.000Z",
+      first_timeslot_start:first,first_timeslot_end:last,first_week_timeslots:[{start:first,end:last}],
+      group_header_no:null,group_header:null,age_min:null,age_max:null,age_flex:false,
+      wait_only:false,timetable:true,group_current_cust_only:false,group_is_product:false,prerequisites:[],
+      course_age_min:null,course_age_max:null,price:"175.00",
+      regs:"1",total_quantity:"1",max_participants:7,wait_list:"0",total_wait_quantity:"0",
+      web_info:"Simma i lugn miljö – max 7 personer i poolen samtidigt. Du bokar en fast tid varje vecka under 8 veckor. Ordinarie pris 175kr. Pensionär 150 kr."});
+  }
+  return x;
+}
+
+test("only Parkmöllan one-off lap rows qualify; a bad lap lane does not poison family",()=>{
+  const x=lapFixture(), base=get(x);
+  assert.deepEqual(base.get(49).lapSessions.map(({id,date,start,end,label})=>[id,date,start,end,label]),
+    [[90895,"2026-12-19",900,960,"Motionssim"],[90894,"2026-12-20",540,600,"Motionssim"]]);
+  assert.equal(base.get(120).lapSessions,undefined);
+  assert.deepEqual(ids(base,49),ids(get(),49));
+  for(const change of [
+    {area:"Different site"},
+    {course_end:"2026-12-20T23:00:00.000Z"},
+    {group_no:300},
+    {price:"0.00"},
+    {web_info:"Simma i lugn miljö. Ordinarie pris 175kr. Endast för medlemmar."},
+    {age_min:{years:3}},
+    {web_end:"2026-12-19T06:00:00.000Z"},
+  ]){
+    const mixed=get(edit(y=>Object.assign(row(y,90895),change),x));
+    assert.deepEqual(ids(mixed,49),ids(base,49));
+    assert.equal(mixed.get(49).lapSessions,undefined);
+  }
+  assert.equal(get(edit(y=>{row(y,90895).course="Motionssimning";},x)).get(49).lapSessions.length,1);
+  assert.equal(get(edit(y=>{row(y,90895).wait_only=true;},x)).get(49).lapSessions.length,1);
+  assert.deepEqual(get(x,"2026-12-18T23:00:00.000Z").get(49).lapSessions.map(r=>r.id),[90894]);
+  assert.deepEqual(get(x,"2026-12-19T23:00:00.000Z").get(49).lapSessions,[]);
+});

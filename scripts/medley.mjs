@@ -1,3 +1,5 @@
+import { collectTinnerbacksbadetMeet } from "./tinnerbacksbadet-meet.mjs";
+import { logarangsWinterHours } from "./logarangs-winter-hours.mjs";
 import { load } from "cheerio";
 import { extractText } from "unpdf";
 import { addDays, publicHoursFor, weekday } from "../src/availability.ts";
@@ -445,11 +447,49 @@ export function medleyHours($, venue, today, checkedAt) {
   const notices = [];
   const holidaySwimming = [];
   const tabyHolidayDates = new Set();
+  const staleFjaras = new Map();
+  const exactHoursPage = $("link[rel=canonical]").attr("href") === source.url;
   for (const header of $(".info-box h4").toArray()) {
     const label = normal($(header).text());
     const group = hours.find(entry => entry.label.toLowerCase() === label.toLowerCase());
+    const items = $(header).parent().find(".price-item").toArray();
+    if (exactHoursPage && venue.id === "harjagersbadet" && ["Relax", "Vattenrutschkana"].includes(label)) {
+      for (const item of items) {
+        const name = normal($(item).find(".price-label").text());
+        const value = normal($(item).find(".price-value").text());
+        const date = isoDate(name, today);
+        const exactClosure = label === "Relax" ? /^Storstädning av poolen \(15 Dec\)$/iu
+          : /^Barnlandet och vattenrutschbanan stängt pga storstädning i poolen \(15 Dec\)$/iu;
+        if (date === "2026-12-15" && today <= date && exactClosure.test(name) && /^stängt$/iu.test(value)) {
+          const text = label === "Relax" ? "Relaxavdelningen stängd för storstädning."
+            : "Barnlandet och vattenrutschbanan stängda för storstädning.";
+          notices.push({ text, url: source.url, from: date, to: date,
+            ...(label === "Relax" && { unavailableAmenities: ["relaxArea"] }) });
+        }
+      }
+    }
     if (!group) continue;
-    for (const item of $(header).parent().find(".price-item").toArray()) {
+    if (exactHoursPage && venue.id === "fjaras-simhall"
+      && normal($("main h1").text()) === "Öppettider på Fjärås Simhall"
+      && ["Motionssimbanor, lekbanor & plaskbassäng", "Gym"].includes(label)) {
+      const names = items.map(item => normal($(item).find(".price-label").text()));
+      // A weekday contradicting the date identifies a different holiday edition.
+      // Do not accept the remaining Christmas rows simply because they omit a weekday.
+      const wrongEdition = names.some(name => /^(?:söndag|måndag|tisdag|onsdag|torsdag|fredag|lördag) \(23 Dec\)$/iu.test(name)
+        && !isoDate(name, today));
+      if (wrongEdition) {
+        const affected = names.filter(name => /\((?:23|24|25|26|31) Dec\)$|\(1 Jan\)$/iu.test(name))
+          .map(name => isoDate(name.slice(name.lastIndexOf("(")), today)).filter(date => date && date >= today);
+        for (const date of affected) {
+          const kinds = staleFjaras.get(date) ?? new Set();
+          kinds.add(group.kind);
+          if (group.kind === "swim") kinds.add("entry");
+          staleFjaras.set(date, kinds);
+        }
+        continue;
+      }
+    }
+    for (const item of items) {
       const name = normal($(item).find(".price-label").text());
       const value = normal($(item).find(".price-value").text());
       const date = isoDate(name, today);
@@ -500,6 +540,16 @@ export function medleyHours($, venue, today, checkedAt) {
       exceptions.push({ label: group.label, kind: group.kind, from: date, to: date, unconfirmed: true });
     }
   };
+  for (const [date, kinds] of staleFjaras) {
+    for (const group of hours.filter(group => kinds.has(group.kind))) {
+      const prior = exceptions.find(row => row.label === group.label && row.kind === group.kind && row.from === date);
+      if (prior) {
+        delete prior.intervals;
+        prior.unconfirmed = true;
+      } else leaveUnconfirmed(group, date);
+    }
+    notices.push({ text: "Helgens öppettider är inte bekräftade. Kontrollera med simhallen.", url: source.url, from: date, to: date });
+  }
   for (const date of tabyHolidayDates) {
     for (const group of hours.filter(group => group.kind === "swim" || group.kind === "entry")) leaveUnconfirmed(group, date);
   }
@@ -545,6 +595,7 @@ export function medleyHours($, venue, today, checkedAt) {
       closure = { from: today, to: today, text: "Stängt för säsongen", url: source.url };
     }
   }
+  logarangsWinterHours($, venue, today, hours, exceptions);
   const schedule = { hours, exceptions, holidays: [], closure };
   for (const { group, override, name, value } of holidaySwimming) {
     const date = override.from;
@@ -718,10 +769,13 @@ async function collectMedleyOpenSwim(venue, section, previous, fetchOfficial, tr
     const includesChanging = lines.some(line => /under två timmar\. Tiden inkluderar ombyte före och efter badet\./iu.test(line));
     const text = "Öppet bad bokas och betalas per tillfälle." + (includesChanging ? " Två timmar inklusive ombyte." : "");
     section.notices.push({ text, url });
+    if (venue.id === "solskiftesbadet") {
+      const price = lines.find(line => /^\d{2,4} kronor per bad\/person \(2 timmar\)\./iu.test(line));
+      if (price) section.notices.push({ text: price.match(/^\d{2,4} kronor per bad\/person \(2 timmar\)\./iu)[0], url });
+    }
   } else if (!page && previous?.sources.booking?.url === url) {
     section.sources.booking = previous.sources.booking;
-    const notice = previous.notices.find(item => item.url === url);
-    if (notice) section.notices.push(notice);
+    section.notices.push(...previous.notices.filter(item => item.url === url));
   }
   if (!section.sources.booking) return;
   const link = { title: "Boka öppet bad", url };
@@ -1319,6 +1373,9 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
           if (pools.length === 1 && !pools[0].lanes) Object.assign(pools[0], reviewed50mLanes[venue.id]);
         }
         await collectMedleyLanes(updated.sections[0], prior?.sections[0], home, fetchOfficial, trySource, stamp, today);
+        if (venue.id === "tinnerbacksbadet") {
+          await collectTinnerbacksbadetMeet(updated.sections[0], prior?.sections[0], today, fetchOfficial, trySource);
+        }
         await collectFamilyPoolTemperatures(venue, updated.sections[0], prior?.sections[0], facts, fetchOfficial, trySource, stamp);
         if (venue.id === "sora-simhall") await collectSoraPoolTemperatures(venue, updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
         const access = officialLinks.get(venue.id);

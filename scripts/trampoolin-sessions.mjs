@@ -63,6 +63,54 @@ function facilityWitness(raw) {
   return byName;
 }
 
+export const trampoolinLapLabel = "Motionssim";
+const lapTitle = "Motionssimning 1 lektion";
+const lapGroup = "Motionssimning - Friskis & Svettis Parkmöllan";
+
+function parkmollanLapSessions(rows, roster, checked) {
+  const seen = new Set(), windows = new Set(), sessions = [];
+  let found = false;
+  for (const row of rows) {
+    if (plain(row.course) !== lapTitle || roster.get(plain(row.facility)) !== 49) continue;
+    if (row.group_no !== 238 || plain(row.group) !== lapGroup ||
+        row.facility !== trampoolinVenues[49].name || row.facility_city !== "Malmö" ||
+        row.area !== "Friskis & Svettis 2" || seen.has(row.course_no)) return;
+    seen.add(row.course_no);
+    if (typeof row.wait_only !== "boolean" || typeof row.timetable !== "boolean" ||
+        typeof row.group_current_cust_only !== "boolean" || typeof row.group_is_product !== "boolean" ||
+        !Array.isArray(row.prerequisites) || !Array.isArray(row.first_week_timeslots) ||
+        row.age_min !== null || row.age_max !== null || row.course_age_min !== null || row.course_age_max !== null ||
+        row.age_flex !== false || row.group_header_no !== null || row.group_header !== null ||
+        typeof row.price !== "string" || !/^[1-9]\d{0,3}[.]\d\d$/u.test(row.price)) return;
+    const start = clock(row.first_timeslot_start), end = clock(row.first_timeslot_end);
+    const from = clock(row.course_start), to = clock(row.course_end);
+    const saleFrom = clock(row.web_start), saleTo = clock(row.web_end);
+    const [slot] = row.first_week_timeslots;
+    if (!start?.aligned || !end?.aligned || !from || !to || !saleFrom || !saleTo ||
+        end.date !== start.date || from.date !== start.date || to.date !== start.date ||
+        end.time - start.time !== 3_600_000 || end.minute - start.minute !== 60 ||
+        row.first_week_timeslots.length !== 1 || !object(slot) ||
+        clock(slot.start)?.time !== start.time || clock(slot.end)?.time !== end.time ||
+        saleTo.date !== start.date || saleTo.minute !== 0 || !saleTo.aligned || saleFrom.time >= saleTo.time) return;
+    const info = plain(row.web_info);
+    if (!info.startsWith("Simma i lugn miljö") || !/\bOrdinarie pris \d+(?:[,.]\d{1,2})?\s*kr[.]/u.test(info) ||
+        /\b(?:endast för medlemmar|slutet sällskap|inte öppet för allmänheten)\b/iu.test(info)) return;
+    found = true;
+    const key = [start.date,start.minute,end.minute].join("|");
+    if (windows.has(key)) return;
+    windows.add(key);
+    if (!row.timetable || row.wait_only || row.group_current_cust_only || row.group_is_product ||
+        row.prerequisites.length || saleFrom.time > checked.time || saleTo.time <= checked.time || start.time <= checked.time) continue;
+    const seats = [row.regs,row.total_quantity,row.wait_list,row.total_wait_quantity,row.max_participants].map(uint);
+    if (seats.some(n => n === null)) return;
+    const [registered,total,waiting,totalWaiting,maximum] = seats;
+    if (!maximum || registered >= maximum || total >= maximum || waiting || totalWaiting) continue;
+    sessions.push({id:row.course_no,date:start.date,start:start.minute,end:end.minute,kind:"lap",
+      label:trampoolinLapLabel,restricted:true,publicBookable:true});
+  }
+  return found ? sessions.sort((a,b)=>a.date.localeCompare(b.date)||a.start-b.start||a.id-b.id) : undefined;
+}
+
 /** Parses a full anonymous UI response. No course dates, entry rules or prices are seeded. */
 export function parseTrampoolinSessions(schedule, facilities, stamp) {
   const personalClock = clock(stamp instanceof Date ? stamp.toISOString() : stamp);
@@ -139,6 +187,8 @@ export function parseTrampoolinSessions(schedule, facilities, stamp) {
   if(represented.size<8||[...result.keys()].some(id=>!timed.has(id))) fail("requested schedules missing from inventory");
   if([...result.keys()].some(id=>!familyInventory.has(id))) fail("reviewed family activities missing from venue inventory");
   for(const {sessions} of result.values()) sessions.sort((a,b)=>a.date.localeCompare(b.date)||a.start-b.start||a.id-b.id);
+  const lapSessions = parkmollanLapSessions(schedule[0], roster, personalClock);
+  if (lapSessions !== undefined) result.get(49).lapSessions = lapSessions;
   return result;
 }
 
