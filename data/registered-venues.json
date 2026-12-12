@@ -19026,6 +19026,15 @@
             "caption": "Simträning på Leksandshallen"
           }
         ]
+      },
+      {
+        "url": "https://leksand.se/uppleva-och-gora/leksandshallen/relaxavdelning",
+        "images": [
+          {
+            "url": "https://leksand.se/images/18.c3cd1d0199370e86131141b/1757689701224/DSCF8503.webp",
+            "caption": "Bubbelpoolen i relaxavdelningen på Leksandshallen"
+          }
+        ]
       }
     ],
     "visit": {
@@ -25855,6 +25864,18 @@
   },
   {
     "id": "orkelljunga-simhall",
+    "amenitiesPages": [
+      {
+        "url": "https://www.simmotionbowling.se/simhall-2/",
+        "heading": "Simhall",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Under skolloven är det fart som gäller i simhallen[.].*har speciell lovmeny i kiosken[.]$"
+        }
+      }
+    ],
     "name": "Örkelljunga simhall",
     "operator": "Sim & Motion Bowling",
     "municipalityCode": "1257",
@@ -30718,6 +30739,15 @@
           "url": "/images/200.5765ada618f37976ded57cb/1715343561864/holjebadets-entre-ute.webp",
           "caption": "Holjebadets huvudentré"
         }]
+      },
+      {
+        "url": "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet/bastu-och-temakvall",
+        "images": [
+          {
+            "url": "https://olofstrom.se/images/200.5765ada618f37976ded5776/1715342362462/20170809_101030990_iOS.webp",
+            "caption": "Bastu på Holjebadet"
+          }
+        ]
       }
     ],
     "visit": {
@@ -35853,6 +35883,15 @@
       }
     },
     "amenitiesPages": [{
+      "url": "https://vaggabadet.karlshamn.se/simskola/babysim/",
+      "selector": "main article.main-article:has(> .text > h2:contains('Babysim')) > .the_content_div",
+      "keys": [
+        "babysim"
+      ],
+      "evidence": {
+        "babysim": "^På babysim får barnet lära sig att flyta, trygghet i vattnet, grundläggande grepp, balans, rotationer, träna på dyk och respekt för vatten[.]$"
+      }
+    }, {
       "url": "https://vaggabadet.karlshamn.se/aktiviteter/bad-motionssim/",
       "keys": ["cafe"],
       "evidence": { "cafe": "^Reception och café$" }
@@ -35879,6 +35918,7 @@
     "format": "vaggaIndoor",
     "url": "https://vaggabadet.karlshamn.se/",
     "hoursUrl": "https://vaggabadet.karlshamn.se/aktiviteter/bad-motionssim/",
+    "hoursCalendarUrl": "https://vaggabadet.karlshamn.se/aktiviteter/avvikande-oppettider/",
     "factsUrl": "https://vaggabadet.karlshamn.se/om-oss/",
     "pools": [
       {
@@ -35956,7 +35996,17 @@
           {
             "url": "https://vaggabadet.karlshamn.se/wp-content/uploads/2019/03/Ombyggnad_Vaggabdet_049-1200x579.jpeg",
             "preview": "https://vaggabadet.karlshamn.se/wp-content/uploads/2019/03/Ombyggnad_Vaggabdet_049-600x290.jpeg",
-            "caption": "Väggabadets inomhusdel"
+            "caption": "Väggabadets utomhusdel"
+          },
+          {
+            "url": "https://vaggabadet.karlshamn.se/wp-content/uploads/2019/03/Ombyggnad-Va%CC%88ggabdet-038-1200x799.jpg",
+            "preview": "https://vaggabadet.karlshamn.se/wp-content/uploads/2019/03/Ombyggnad-Va%CC%88ggabdet-038-600x399.jpg",
+            "caption": "Barnpoolen inomhus på Väggabadet"
+          },
+          {
+            "url": "https://vaggabadet.karlshamn.se/wp-content/uploads/2019/03/Ombyggnad-Va%CC%88ggabdet-023-1200x800.jpg",
+            "preview": "https://vaggabadet.karlshamn.se/wp-content/uploads/2019/03/Ombyggnad-Va%CC%88ggabdet-023-600x400.jpg",
+            "caption": "Bubbelpoolen inomhus på Väggabadet"
           }
         ]
       }
@@ -39399,6 +39449,20 @@
           }
         ]
       }
+    ],
+    "visitPages": [
+      {
+        "url": "https://nordanstig.se/startsida/sidor/uppleva-och-gora/bad/bergsjo-simhall.html",
+        "title": "Bassängmått och betalning",
+        "selector": "main h1, main .sv-text-portlet-content p",
+        "requiredText": "^Bergsjö simhall$",
+        "rules": [
+          {
+            "pattern": "^Bassängen i simhallen är 17x10 meter och har ett djup mellan 0,9[–-]1,6 meter[.]",
+            "text": "Bassängen är 17 × 10 meter och 0,9–1,6 meter djup."
+          }
+        ]
+      }
     ]
   },
   {
@@ -41346,6 +41410,16 @@
         "keys": [
           "gym"
         ]
+      },
+      {
+        "url": "https://lokabrunn.se/vart-spa/",
+        "keys": [
+          "cafe"
+        ],
+        "selector": "article#post-2610 .wp-block-column:has(>h1.wp-block-heading)",
+        "evidence": {
+          "cafe": "^För den som vill förlänga avkopplingen finns den rogivande delen Gläntan, där du kan vila en stund, eller beställa något gott att äta och dricka från vår spa-meny[.]"
+        }
       }
     ],
     "name": "Loka Brunn – Vattensalongen",
@@ -41410,6 +41484,24 @@
       {
         "label": "Vattensalongen",
         "kind": "swim"
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://lokabrunn.se/vart-spa/",
+        "title": "Poolerna i Vattensalongen",
+        "selector": "article#post-2610 .wp-block-column:has(>h1.wp-block-heading) > p.wp-block-paragraph",
+        "requiredText": "^Välkommen till vårt spa, Vattensalongen",
+        "rules": [
+          {
+            "pattern": "^Utomhus väntar en enastående upplevelse där tre större och två mindre pooler",
+            "text": "Vattensalongen har fem utomhusbassänger: tre större och två mindre."
+          },
+          {
+            "pattern": "\\bvår kallpool[.]",
+            "text": "Vattensalongen har en kallpool."
+          }
+        ]
       }
     ]
   },
@@ -42045,6 +42137,16 @@
           "sauna",
           "hotTub"
         ]
+      },
+      {
+        "url": "https://sbrunn.se/spa/",
+        "keys": [
+          "cafe"
+        ],
+        "selector": "main .fusion-panel:has(.fusion-toggle-heading:contains(\"Mat & Dryck\")) .panel-body",
+        "evidence": {
+          "cafe": "^Avnjut av mat & dryck även i vår Spa- och wellnessavdelningen[.]"
+        }
       }
     ],
     "name": "Söderköpings Brunn Spa",
@@ -42136,6 +42238,19 @@
       {
         "label": "Spa",
         "kind": "swim"
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://sbrunn.se/spa/",
+        "title": "Åldersgräns för spa",
+        "selector": "main .fusion-panel:has(.fusion-toggle-heading:contains(\"Åldergräns\")) .panel-body p",
+        "rules": [
+          {
+            "pattern": "^Barn mellan 5[-–]12 år välkomna alla dagar mellan kl\\s*08:00[-–]16:00[.]",
+            "text": "Barn 5–12 år är välkomna i spaet kl. 08.00–16.00."
+          }
+        ]
       }
     ]
   },
@@ -42957,21 +43072,23 @@
       }
     ],
     "spaDayHours": {
-      "match": "Heldag kl 8.00 – 21.00",
+      "match": "utan att boka en övernattning",
       "selector": "main",
       "week": [
         {
           "from": 0,
-          "pattern": "^Måndag till torsdag\\s+Heldag kl\\s+(8\\.00\\s*[–-]\\s*21\\.00)",
+          "pattern": "^Måndag till torsdag\\s+Heldag kl\\s+(\\d{1,2}\\.\\d{2}\\s*[–-]\\s*\\d{1,2}\\.\\d{2})\\s*[–-]\\s*från\\b",
           "to": 3
         },
         {
           "from": 4,
-          "pattern": "^Fredag till söndag\\s+Heldag kl\\s+(8\\.00\\s*[–-]\\s*21\\.00)",
+          "pattern": "^Fredag till söndag\\s+Heldag kl\\s+(\\d{1,2}\\.\\d{2}\\s*[–-]\\s*\\d{1,2}\\.\\d{2})\\s*[–-]\\s*från\\b",
           "to": 6
         }
-      ]
-    }
+      ],
+      "publicBooking": true
+    },
+    "hoursCalendarUrl": "https://online.bookvisit.com/extras?channelId=22893edf-14af-413c-93e4-debe5fa01b80"
   },
   {
     "id": "fagelbro-sateri",
@@ -51772,6 +51889,16 @@
           "sauna",
           "gym"
         ]
+      },
+      {
+        "url": "https://astadvingard.se/restauranger/smakbaren/",
+        "keys": [
+          "cafe"
+        ],
+        "selector": "main#main-content #oppet .two-magic-cols__text__inner",
+        "evidence": {
+          "cafe": "^Mat\\s*&\\s*dryck i spamiljöerna serveras alla dagar i veckan mellan \\d{2}:\\d{2}[–-]\\d{2}:\\d{2}\\.$"
+        }
       }
     ],
     "name": "Sinnenas Spa – Ästad Vingård",
@@ -51898,7 +52025,20 @@
         }
       ],
       "match": "Öppettider:"
-    }
+    },
+    "visitPages": [
+      {
+        "url": "https://astadvingard.se/sinnenas-spa/dagspa/",
+        "title": "Åldersgräns för dagspa",
+        "selector": "main#main-content #en-avkopplande-miljo .two-magic-cols__text__inner p",
+        "rules": [
+          {
+            "pattern": "\\bSinnenas Spa en ålder[s]?gräns på 13 år\\b",
+            "text": "Åldersgränsen för dagspa på Sinnenas Spa är 13 år."
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "elisefarm-spa",
