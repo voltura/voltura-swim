@@ -73,10 +73,18 @@ export function amenityPages(market, facility) {
 
 export function applyAmenityPage(page, section, html, checkedAt) {
   const $ = load(html);
+  // Check adjacency before pruning so a hidden heading cannot shift another
+  // venue's list under the target heading.
+  const text = node => node.text().replace(/\s+/gu," ").trim();
+  const heading = page.venueListHeading && $("h4").filter((_, node) => text($(node)) === page.venueListHeading);
+  const list = heading && heading.next("ul");
+  if (heading && (heading.length !== 1 || list.length !== 1 ||
+      list.find("h1,h2,h3,h4,h5,h6,ul,ol").length)) throw Error("Amenity venue list changed");
   $("script,style,noscript,template,nav,footer,[hidden],[inert],[aria-hidden=true i]").remove();
   $("[style]").filter((_, node) => /display\s*:\s*none|visibility\s*:\s*hidden/iu.test(node.attribs.style)).remove();
-  const text = node => node.text().replace(/\s+/gu," ").trim();
-  if (section.id !== page.sectionId || text($("title")) !== page.title || $("meta[http-equiv=refresh i]").length ||
+  // Inline icon labels are neither document titles nor visible facility evidence.
+  $("svg title, svg desc").remove();
+  if (section.id !== page.sectionId || $("title").length !== 1 || text($("title")) !== page.title || $("meta[http-equiv=refresh i]").length ||
       (page.heading && ($("h1").length !== 1 || text($("h1")) !== page.heading))) throw Error("Amenity page identity changed");
   let area = $("main").length ? $("main") : $("body");
   if (page.betweenHeadings) {
@@ -87,6 +95,11 @@ export function applyAmenityPage(page, section, html, checkedAt) {
       throw Error("Amenity page venue boundaries changed");
     }
     area = start.nextUntil("h2");
+  }
+  if (list) {
+    if (!area.find(heading).length || !area.find(list).length || !list.children("li").length ||
+        text(heading) !== page.venueListHeading) throw Error("Amenity venue list changed");
+    area = list;
   }
   const content = text(area);
   for (const [key,phrase] of Object.entries(page.proof)) {
