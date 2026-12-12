@@ -1,5 +1,6 @@
 import { confirmHavsviddenHours } from "./aland-havsvidden.mjs";
 import { norwegianTariffRoute, verifyNorwegianTariff } from "./norwegian-reviewed-admission.mjs";
+import { applyIcelandTariff, icelandTariff } from "./iceland-reviewed-admission.mjs";
 import { poolStatistics } from "../src/model.ts";
 import { monitorCandidate } from "./collection-history.mjs";
 import { withStrandparkFallback } from "./danish-strandpark.mjs";
@@ -565,6 +566,20 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         report("Drag visitor facts: " + sourceDiagnostic(error.message));
       }
       continue;
+    }
+    if (snapshot.market === "is" && (reviewedSeed || plan)) {
+      const tariff = icelandTariff(facility, now, plan);
+      if (tariff) {
+        if (!canStartSource()) { onBudgetReached(facility.id); break; }
+        const verified = await tryNordicSource(facility.name + " · admission · " + tariff.url,
+          async () => tariff.verify(await sharedDownload(tariff.url, download === sourceHtml
+            ? url => fetchNordicSource(url, { fetchImpl, retries: 0 }) : requiredPage)), icelandFailures, report);
+        if (verified) {
+          applyIcelandTariff(section, verified);
+          candidate.facilities[index] = structuredClone(facility);
+          candidate.generatedAt = checkedAt;
+        }
+      }
     }
     const route = nordicRoute(snapshot.market, facility, now, frederiksbergInScope);
     if (!route) continue;
