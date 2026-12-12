@@ -149,3 +149,42 @@ test("Slangerup uses shared step-free access evidence, never the Frederikssund p
   applyAmenityPage(page, section, html + shared, checkedAt);
   assert.deepEqual(section.amenities.accessible, { available: true, source: { url: page.url, checkedAt } });
 });
+
+test("Køge collects gym and café evidence from separate pages without borrowing the site's navigation", () => {
+  const facility = structuredClone(catalogue.facilities.find(f => f.id === "dk-koege-svoemmeland"));
+  const section = facility.sections[0];
+  const pages = amenityPages("dk", facility);
+  const gym = pages.find(p => p.url === "https://svoemmeland.dk/fitness");
+  const cafe = pages.find(p => p.url === "https://svoemmeland.dk/cafe-bassinkanten.7209.aspx");
+  const checkedAt = "2026-12-12T11:00:00.000Z";
+  const gymHtml = `<title>Fitness</title>
+    <nav>Boblebad SaunaGus Café Bassinkanten</nav>
+    <p>Vores hyggelige motionscenter på 1. sal over damernes omklædningsrum</p>`;
+  const cafeHtml = `<title>Café Bassinkanten</title>
+    <p>I Køge Svømmeland byder Café Bassinkanten på lidt lækkert at spise og drikke.</p>`;
+  section.amenities.gym = { available: null };
+  section.amenities.cafe = { available: null };
+  const expected = structuredClone(section);
+  applyAmenityPage(gym, section, gymHtml, checkedAt);
+  expected.amenities.gym = { available: true, source: { url: gym.url, checkedAt } };
+  assert.deepEqual(section, expected);
+  assert.throws(() => applyAmenityPage(cafe, section, gymHtml, checkedAt), /identity/);
+  applyAmenityPage(cafe, section, cafeHtml, checkedAt);
+  expected.amenities.cafe = { available: true, source: { url: cafe.url, checkedAt } };
+  assert.deepEqual(section, expected);
+});
+
+test("Frederiksberg's shared baby-swim page only confirms the hall named in its lesson evidence", () => {
+  const url = "https://frederiksbergbadene.frederiksberg.dk/baby-og-holdsvoemning";
+  const checkedAt = "2026-12-12T11:00:00.000Z";
+  const html = `<title>Baby- og holdsvømning</title><h1>Baby- og holdsvømning</h1>
+    <p>I Frederiksberg Svømmehal benyttes babybassinet til holdundervisning.</p>`;
+  for (const [id, confirmed] of [["dk-frederiksberg-svoemmehal", true], ["dk-flintholm-svoemmehal", false]]) {
+    const facility = structuredClone(catalogue.facilities.find(f => f.id === id));
+    const section = facility.sections[0];
+    const page = amenityPages("dk", facility).find(p => p.url === url);
+    section.amenities.babysim = { available: null };
+    applyAmenityPage(page, section, html, checkedAt);
+    assert.deepEqual(section.amenities.babysim, confirmed ? { available: true, source: { url, checkedAt } } : { available: null });
+  }
+});

@@ -61,17 +61,25 @@ test("Aqua Forum preserves true water windows, pool scopes, lane boundaries and 
 });
 
 test("Aqua Forum failure retains last-good edition and check timestamp",async()=>{
+  const cafeUrl="https://forumhorsens.dk/information/cafeen/";
+  const cafeHtml="<title>Caféen - Forum Horsens</title><h1>Caféen</h1><p>Henvendelser til cafeen sker via mail</p>";
   const first=await refreshNordicCatalogue(seed,{now,report:assert.fail,fetchImpl:async url=>{
+    if(url===cafeUrl)return new Response(cafeHtml);
     assert.equal(url,horsensUrl);return new Response(html);
   }});
+  assert.equal(first.facilities[0].sections[0].amenities.cafe.available,true);
   for(const body of [html.replace("40 min","45 min"),html.replace("lukker svømmehallen kl. 18","lukker svømmehallen kl. 17"),
     html.replace("01.01.27","01.01.26"),html.replace("4 baner","5 baner"),html.replace("06:00 – 07:45","06:00 – 08:00")]){
     const reports=[];
     const next=await refreshNordicCatalogue(first,{now:new Date("2026-12-10T12:40:00Z"),
-      report:r=>reports.push(r),fetchImpl:async()=>new Response(body)});
+      report:r=>reports.push(r),fetchImpl:async url=>new Response(url===cafeUrl?cafeHtml:body)});
     assert.equal(reports.length,1);
-    assert.deepEqual(next,first);
+    // The independent café refresh advances only the catalogue generation date.
+    assert.deepEqual(next,{...first,generatedAt:"2026-12-10T12:40:00.000Z"});
   }
+  const unavailable=await refreshNordicCatalogue(first,{now:new Date("2026-12-10T12:40:00Z"),
+    report:()=>{},fetchImpl:async()=>new Response("Unavailable",{status:404})});
+  assert.deepEqual(unavailable,first);
   const expired=await refreshNordicCatalogue(first,{now:new Date("2027-01-31T23:00:00Z"),
     report:()=>{},fetchImpl:async()=>new Response(html)});
   assert.deepEqual(expired,first);
