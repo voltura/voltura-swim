@@ -1,7 +1,7 @@
 {
   "version": 1,
   "market": "dk",
-  "generatedAt": "2026-12-08T05:23:01.414Z",
+  "generatedAt": "2026-12-12T09:41:37.475Z",
   "directories": [
     {
       "url": "https://frederiksbergbadene.frederiksberg.dk/aabningstider",
@@ -54696,6 +54696,727 @@
           ]
         }
       ]
+    },
+    {
+      "id": "dk-copenhot-lille-sibirien",
+      "name": "CopenHot Lille Sibirien",
+      "directory": "https://copenhot.com/da/lille-sibirien",
+      "municipality": "København",
+      "municipalityCode": "101",
+      "operator": "CopenHot",
+      "sections": [
+        {
+          "id": "dk-copenhot-lille-sibirien",
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://copenhot.com/da/lille-sibirien",
+                "checkedAt": "2026-12-12T09:41:37.475Z"
+              }
+            },
+            "hotTub": {
+              "available": true,
+              "source": {
+                "url": "https://copenhot.com/da/lille-sibirien",
+                "checkedAt": "2026-12-12T09:41:37.475Z"
+              }
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Bestil tid",
+              "url": "https://copenhot.com/da/book-nu"
+            }
+          ],
+          "name": "CopenHot Lille Sibirien",
+          "website": "https://copenhot.com/da/lille-sibirien",
+          "address": "Refshalevej 195, 1432 København K",
+          "environment": "mixed",
+          "spaName": "CopenHot Lille Sibirien",
+          "spaSource": "https://copenhot.com/da/lille-sibirien",
+          "reservationOnly": true,
+          "sources": {
+            "hours": {
+              "url": "https://copenhot.com/da/lille-sibirien",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://copenhot.com/da/lille-sibirien",
+              "checkedAt": "2026-12-12T09:41:37.475Z"
+            }
+          },
+          "visit": {
+            "links": [
+              {
+                "title": "Om stedet",
+                "url": "https://copenhot.com/da/lille-sibirien"
+              },
+              {
+                "title": "Find vej",
+                "url": "https://copenhot.com/da/find-os"
+              }
+            ],
+            "notes": [
+              "Book 90 minutter i eget vildmarksbad med adgang til sauna og kolde kar. På HotDays deler gæsterne badene."
+            ]
+          },
+          "photos": [
+            {
+              "url": "https://images.squarespace-cdn.com/content/v1/583746652e69cfabd97cb5f4/1784809636780-WOYEUDUGLOTANQGS8WOE/DSC_1709.jpg?format=1000w",
+              "source": "https://copenhot.com/da/lille-sibirien",
+              "publisher": "CopenHot",
+              "caption": "Udendørs vildmarksbad på Refshaleøen",
+              "cover": true
+            }
+          ],
+          "location": [
+            55.6907941,
+            12.6236846
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dk-sauna-house-nordhavn",
+      "name": "Sauna House Nordhavn",
+      "directory": "https://saunahouse.dk/en/locations/nordhavn",
+      "municipality": "København",
+      "municipalityCode": "101",
+      "operator": "Sauna House",
+      "sections": [
+        {
+          "id": "dk-sauna-house-nordhavn",
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://saunahouse.dk/en/locations/nordhavn",
+                "checkedAt": "2026-12-12T09:41:37.475Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": true,
+              "source": {
+                "url": "https://saunahouse.dk/en/locations/nordhavn",
+                "checkedAt": "2026-12-12T09:41:37.475Z"
+              }
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Dagskort og priser",
+              "url": "https://saunahouse.dk/en/prices"
+            }
+          ],
+          "name": "Sauna House Nordhavn",
+          "website": "https://saunahouse.dk/en/locations/nordhavn",
+          "address": "Dunkerquegade 31, 2150 København",
+          "environment": "indoor",
+          "spaName": "Sauna House Nordhavn",
+          "spaSource": "https://saunahouse.dk/en/locations/nordhavn",
+          "sources": {
+            "hours": {
+              "url": "https://saunahouse.dk/en/locations/nordhavn",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://saunahouse.dk/en/locations/nordhavn",
+              "checkedAt": "2026-12-12T09:41:37.475Z"
+            }
+          },
+          "visit": {
+            "links": [
+              {
+                "title": "Om stedet",
+                "url": "https://saunahouse.dk/en/locations/nordhavn"
+              }
+            ],
+            "notes": [
+              "Dagskort til Nordhavn sælges i begrænset antal. Der er tre saunaer, koldtvandsområde og lounge."
+            ]
+          },
+          "photos": [
+            {
+              "url": "https://saunahouse.dk/files/media/variants/a16b73d90fa9a389/800.webp",
+              "source": "https://saunahouse.dk/en/locations/nordhavn",
+              "publisher": "Sauna House",
+              "caption": "Sauna i Nordhavn",
+              "cover": true
+            }
+          ],
+          "location": [
+            55.709484,
+            12.596241
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dk-la-banchina",
+      "name": "La Banchina Sauna",
+      "directory": "https://www.labanchina.dk/sauna",
+      "municipality": "København",
+      "municipalityCode": "101",
+      "operator": "La Banchina",
+      "sections": [
+        {
+          "id": "dk-la-banchina",
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.labanchina.dk/sauna",
+                "checkedAt": "2026-12-12T09:41:37.475Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.labanchina.dk/",
+                "checkedAt": "2026-12-12T09:41:37.475Z"
+              }
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Bestil tid",
+              "url": "https://www.labanchina.dk/sauna"
+            }
+          ],
+          "name": "La Banchina Sauna",
+          "website": "https://www.labanchina.dk/sauna",
+          "address": "Refshalevej 141, 1432 København K",
+          "environment": "mixed",
+          "spaName": "La Banchina Sauna",
+          "spaSource": "https://www.labanchina.dk/sauna",
+          "sources": {
+            "hours": {
+              "url": "https://www.labanchina.dk/sauna",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://www.labanchina.dk/sauna",
+              "checkedAt": "2026-12-12T09:41:37.475Z"
+            }
+          },
+          "visit": {
+            "links": [
+              {
+                "title": "Om stedet",
+                "url": "https://www.labanchina.dk/sauna"
+              }
+            ],
+            "notes": [
+              "Bestil privat sauna i 1 time og 45 minutter. På søndage fra 18. oktober til udgangen af marts sælger baren også pladser til en times fællessauna under Soup & Sauna."
+            ]
+          },
+          "photos": [
+            {
+              "url": "https://images.squarespace-cdn.com/content/v1/68065b7c37d2232655404b73/92bae59e-b363-4694-8ada-44d551955d89/DSC07329.jpg?format=1000w",
+              "source": "https://www.labanchina.dk/sauna",
+              "publisher": "La Banchina",
+              "caption": "Sauna ved vandet på Refshaleøen",
+              "cover": true
+            }
+          ],
+          "location": [
+            55.689272,
+            12.610966
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dk-sauna85-amager",
+      "name": "Sauna85 Amager",
+      "directory": "https://www.sauna85.dk/lokationer/#amager",
+      "municipality": "København",
+      "municipalityCode": "101",
+      "operator": "Sauna85",
+      "sections": [
+        {
+          "id": "dk-sauna85-amager",
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.sauna85.dk/lokationer/#amager",
+                "checkedAt": "2026-12-12T09:41:37.475Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Bestil tid",
+              "url": "https://www.sauna85.dk/en/booking/"
+            }
+          ],
+          "name": "Sauna85 Amager",
+          "website": "https://www.sauna85.dk/lokationer/#amager",
+          "address": "Yderlandsvej 1, 2300 København S",
+          "environment": "mixed",
+          "spaName": "Sauna85 Amager",
+          "spaSource": "https://www.sauna85.dk/lokationer/#amager",
+          "reservationOnly": true,
+          "sources": {
+            "hours": {
+              "url": "https://www.sauna85.dk/lokationer/#amager",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://www.sauna85.dk/lokationer/#amager",
+              "checkedAt": "2026-12-12T09:41:37.475Z"
+            }
+          },
+          "visit": {
+            "links": [
+              {
+                "title": "Om stedet",
+                "url": "https://www.sauna85.dk/lokationer/#amager"
+              },
+              {
+                "title": "Billetter og klippekort",
+                "url": "https://www.sauna85.dk/billetter-klippekort/"
+              }
+            ],
+            "notes": [
+              "Book saunagus fra 15 år. Saunaen har plads til 20 gæster. Der er koldtvandsbad og kolde udendørs brusere."
+            ]
+          },
+          "photos": [
+            {
+              "url": "https://www.sauna85.dk/wp-content/uploads/2026/04/S85_Amager.webp",
+              "source": "https://www.sauna85.dk/lokationer/#amager",
+              "publisher": "Sauna85",
+              "caption": "Sauna85 Amager",
+              "cover": true
+            }
+          ],
+          "location": [
+            55.6690783,
+            12.6221558
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dk-sauna85-nordvest",
+      "name": "Sauna85 Nordvest",
+      "directory": "https://www.sauna85.dk/lokationer/#nordvest",
+      "municipality": "København",
+      "municipalityCode": "101",
+      "operator": "Sauna85",
+      "sections": [
+        {
+          "id": "dk-sauna85-nordvest",
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.sauna85.dk/lokationer/#nordvest",
+                "checkedAt": "2026-12-12T09:41:37.475Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Bestil tid",
+              "url": "https://www.sauna85.dk/en/booking/"
+            }
+          ],
+          "name": "Sauna85 Nordvest",
+          "website": "https://www.sauna85.dk/lokationer/#nordvest",
+          "address": "Rentemestervej 64, 2400 København NV",
+          "environment": "mixed",
+          "spaName": "Sauna85 Nordvest",
+          "spaSource": "https://www.sauna85.dk/lokationer/#nordvest",
+          "reservationOnly": true,
+          "sources": {
+            "hours": {
+              "url": "https://www.sauna85.dk/lokationer/#nordvest",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://www.sauna85.dk/lokationer/#nordvest",
+              "checkedAt": "2026-12-12T09:41:37.475Z"
+            }
+          },
+          "visit": {
+            "links": [
+              {
+                "title": "Om stedet",
+                "url": "https://www.sauna85.dk/lokationer/#nordvest"
+              },
+              {
+                "title": "Billetter og klippekort",
+                "url": "https://www.sauna85.dk/billetter-klippekort/"
+              }
+            ],
+            "notes": [
+              "Book saunagus fra 15 år. Saunaen har plads til 25 gæster. Der er koldtvandsbad og kolde udendørs brusere."
+            ]
+          },
+          "photos": [
+            {
+              "url": "https://www.sauna85.dk/wp-content/uploads/2026/04/S85_Nordvest.webp",
+              "source": "https://www.sauna85.dk/lokationer/#nordvest",
+              "publisher": "Sauna85",
+              "caption": "Sauna85 Nordvest",
+              "cover": true
+            }
+          ],
+          "location": [
+            55.7077308,
+            12.5249988
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dk-sofiebadet",
+      "name": "Sofiebadet",
+      "directory": "https://www.sofiebadet.dk/spaoplevelser/kurbad",
+      "municipality": "København",
+      "municipalityCode": "101",
+      "operator": "Sofiebadet",
+      "sections": [
+        {
+          "id": "dk-sofiebadet",
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://www.sofiebadet.dk/spaoplevelser/kurbad",
+                "checkedAt": "2026-12-12T09:41:37.475Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://www.sofiebadet.dk/spaoplevelser/kurbad",
+                "checkedAt": "2026-12-12T09:41:37.475Z"
+              }
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Bestil tid",
+              "url": "https://www.sofiebadet.dk/book-tid"
+            }
+          ],
+          "name": "Sofiebadet",
+          "website": "https://www.sofiebadet.dk/spaoplevelser/kurbad",
+          "address": "Sofiegade 15B, 1418 København K",
+          "environment": "indoor",
+          "spaName": "Sofiebadet",
+          "spaSource": "https://www.sofiebadet.dk/spaoplevelser/kurbad",
+          "sources": {
+            "hours": {
+              "url": "https://www.sofiebadet.dk/spaoplevelser/kurbad",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://www.sofiebadet.dk/spaoplevelser/kurbad",
+              "checkedAt": "2026-12-12T09:41:37.475Z"
+            }
+          },
+          "visit": {
+            "links": [
+              {
+                "title": "Om stedet",
+                "url": "https://www.sofiebadet.dk/spaoplevelser/kurbad"
+              },
+              {
+                "title": "Før dit besøg",
+                "url": "https://www.sofiebadet.dk/praktisk"
+              }
+            ],
+            "notes": [
+              "Sofies Kurbad varer to timer inklusive omklædning og giver adgang til sauna, dampbad og koldt kar. Der er også økologisk café."
+            ]
+          },
+          "photos": [
+            {
+              "url": "https://www.sofiebadet.dk/images/2022/07/18/sauna-spa.jpg",
+              "source": "https://www.sofiebadet.dk/spaoplevelser/kurbad",
+              "publisher": "Sofiebadet",
+              "caption": "Sauna i Sofiebadet",
+              "cover": true
+            }
+          ],
+          "location": [
+            55.6709,
+            12.591197
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dk-amazing-space-angleterre",
+      "name": "Amazing Space Hotel d’Angleterre",
+      "directory": "https://amazing-space.dk/hotel-dangleterre/",
+      "municipality": "København",
+      "municipalityCode": "101",
+      "operator": "Amazing Space",
+      "sections": [
+        {
+          "id": "dk-amazing-space-angleterre",
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://amazing-space.dk/hotel-dangleterre/",
+                "checkedAt": "2026-12-12T09:41:37.475Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": true,
+              "source": {
+                "url": "https://amazing-space.dk/hotel-dangleterre/",
+                "checkedAt": "2026-12-12T09:41:37.475Z"
+              }
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Bestil tid",
+              "url": "https://amazing-space.dk/hotel-dangleterre/"
+            }
+          ],
+          "name": "Amazing Space Hotel d’Angleterre",
+          "website": "https://amazing-space.dk/hotel-dangleterre/",
+          "address": "Hovedvagtsgade 3, 1103 København K",
+          "environment": "indoor",
+          "spaName": "Amazing Space Hotel d’Angleterre",
+          "spaSource": "https://amazing-space.dk/hotel-dangleterre/",
+          "reservationOnly": true,
+          "sources": {
+            "hours": {
+              "url": "https://amazing-space.dk/hotel-dangleterre/",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://amazing-space.dk/hotel-dangleterre/",
+              "checkedAt": "2026-12-12T09:41:37.475Z"
+            }
+          },
+          "visit": {
+            "links": [
+              {
+                "title": "Om stedet",
+                "url": "https://amazing-space.dk/hotel-dangleterre/"
+              }
+            ],
+            "notes": [
+              "Spa med pool på 10 × 12 meter, sauna, dampbad og lounge er inkluderet ved kropsbehandling eller massage. Ved hånd-, fod- og ansigtsbehandling kan adgang tilkøbes."
+            ]
+          },
+          "photos": [
+            {
+              "url": "https://amazing-space.dk/wp-content/uploads/2019/12/hotel-dangleterre-spa-amazing-space-06.jpg",
+              "source": "https://amazing-space.dk/hotel-dangleterre/",
+              "publisher": "Amazing Space",
+              "caption": "Indendørs pool på Hotel d’Angleterre",
+              "cover": true
+            }
+          ],
+          "location": [
+            55.680694,
+            12.584255
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dk-arndal-spa",
+      "name": "Arndal Spa",
+      "directory": "https://arndalspa.dk/",
+      "municipality": "København",
+      "municipalityCode": "101",
+      "operator": "Arndal",
+      "sections": [
+        {
+          "id": "dk-arndal-spa",
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://arndalspa.dk/spa/behag-smag/",
+                "checkedAt": "2026-12-12T09:41:37.475Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Bestil tid",
+              "url": "https://arndalspa.dk/spa/"
+            }
+          ],
+          "name": "Arndal Spa",
+          "website": "https://arndalspa.dk/",
+          "address": "Store Kongensgade 21, 1264 København K",
+          "environment": "indoor",
+          "spaName": "Arndal Spa",
+          "spaSource": "https://arndalspa.dk/",
+          "reservationOnly": true,
+          "sources": {
+            "hours": {
+              "url": "https://arndalspa.dk/",
+              "checkedAt": ""
+            },
+            "facts": {
+              "url": "https://arndalspa.dk/",
+              "checkedAt": "2026-12-12T09:41:37.475Z"
+            }
+          },
+          "visit": {
+            "links": [
+              {
+                "title": "Om stedet",
+                "url": "https://arndalspa.dk/"
+              },
+              {
+                "title": "Behag & Smag",
+                "url": "https://arndalspa.dk/spa/behag-smag/"
+              }
+            ],
+            "notes": [
+              "Massage inkluderer adgang til spaområdet. Pakken Behag & Smag giver adgang til sauna, dampbad og saltvandskar."
+            ]
+          },
+          "photos": [
+            {
+              "url": "https://arndalspa.dk/wp-content/uploads/2019/11/Arndalfotohelespaomr%C3%A5det-2000x1333.jpg",
+              "source": "https://arndalspa.dk/",
+              "publisher": "Arndal",
+              "caption": "Spaområdet hos Arndal",
+              "cover": true
+            }
+          ],
+          "location": [
+            55.682374,
+            12.585881
+          ]
+        }
+      ]
     }
   ],
   "coverage": [
@@ -54725,9 +55446,17 @@
         "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/valby",
         "https://svoemkbh.kk.dk/swimming-facilities/swimming-centres/vesterbro",
         "https://nimat.dk/Praktisk-info/",
-        "https://svoemkbh.kk.dk/svoemmeanlaeg/skole-og-terapibassiner/kirsebaerhaven"
+        "https://svoemkbh.kk.dk/svoemmeanlaeg/skole-og-terapibassiner/kirsebaerhaven",
+        "https://copenhot.com/da/lille-sibirien",
+        "https://saunahouse.dk/en/locations/nordhavn",
+        "https://www.labanchina.dk/sauna",
+        "https://www.sauna85.dk/lokationer/#amager",
+        "https://www.sauna85.dk/lokationer/#nordvest",
+        "https://www.sofiebadet.dk/spaoplevelser/kurbad",
+        "https://amazing-space.dk/hotel-dangleterre/",
+        "https://arndalspa.dk/"
       ],
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-12"
     },
     {
       "municipalityCode": "147",
