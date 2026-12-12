@@ -1,5 +1,7 @@
 # Sweden visitor-facts audit — municipal Skåne (66 facilities)
 
+> Archived research from 11 December 2026. Recheck the operator page before using any finding in the catalogue. Counts and open questions reflect the original review.
+
 Evidence-only audit, verified 2026-12-11 (Europe/Stockholm). One new audit file; no
 changes to scripts, catalogue data, hours, PR #46 or PR #49. Branch:
 `skane-municipal-visitor-facts`, off main `59b438e` (merge PR #46).
@@ -463,7 +465,7 @@ this audit worked from.
 
 ## Group B — Northwest Skåne (Höganäs, Bjuv, Klippan, Åstorp, Båstad, Perstorp, Osby, Bromölla, Ängelholm)
 
-### Hoganas Sportcenter (`hoganas-sportcenter`) — 
+### Hoganas Sportcenter (`hoganas-sportcenter`)
 
 | Pool / programme | Who can use it | Verified fact | Source |
 |---|---|---|---|
@@ -494,7 +496,7 @@ this audit worked from.
 
 **Photos:** hoganas.se main page images (entrance, pool, gym, reception); no reuse prohibition found
 
-### Billesholms simhall (`billesholms-simhall`) — 
+### Billesholms simhall (`billesholms-simhall`)
 
 | Pool / programme | Who can use it | Verified fact | Source |
 |---|---|---|---|
@@ -513,7 +515,7 @@ this audit worked from.
 
 **Photos:** No photo gallery found on official Bjuv pages; no reuse prohibition found
 
-### Friluftsbadet i Bjuv (`bjuvs-friluftsbad`) — 
+### Friluftsbadet i Bjuv (`bjuvs-friluftsbad`)
 
 | Pool / programme | Who can use it | Verified fact | Source |
 |---|---|---|---|
@@ -527,7 +529,7 @@ this audit worked from.
 
 **Photos:** No photo gallery found on official Bjuv pages; no reuse prohibition found
 
-### Klippans badhus (`klippans-badhus`) — 
+### Klippans badhus (`klippans-badhus`)
 
 | Pool / programme | Who can use it | Verified fact | Source |
 |---|---|---|---|
@@ -550,7 +552,7 @@ this audit worked from.
 
 **Photos:** klippan.se images on the badhus pages (pool, gym, Hydrohex, solrum); no reuse prohibition found
 
-### Ljungbyheds friluftsbad (`ljungbyheds-friluftsbad`) — 
+### Ljungbyheds friluftsbad (`ljungbyheds-friluftsbad`)
 
 | Pool / programme | Who can use it | Verified fact | Source |
 |---|---|---|---|
@@ -567,7 +569,7 @@ this audit worked from.
 
 **Photos:** No photo gallery found on the official Klippan friluftsbad page; no reuse prohibition found
 
-### Kvidinge friluftsbad (`kvidinge-friluftsbad`) — 
+### Kvidinge friluftsbad (`kvidinge-friluftsbad`)
 
 | Pool / programme | Who can use it | Verified fact | Source |
 |---|---|---|---|
@@ -584,7 +586,7 @@ this audit worked from.
 
 **Photos:** astorp.se page image of the pool; no reuse prohibition found
 
-### Malenbadet (`malenbadet`) — 
+### Malenbadet (`malenbadet`)
 
 | Pool / programme | Who can use it | Verified fact | Source |
 |---|---|---|---|
@@ -603,7 +605,7 @@ this audit worked from.
 
 **Photos:** No photo gallery found on the official Bastad page; no reuse prohibition found
 
-### Ugglebadet (`ugglebadet`) — 
+### Ugglebadet (`ugglebadet`)
 
 | Pool / programme | Who can use it | Verified fact | Source |
 |---|---|---|---|
@@ -633,7 +635,7 @@ this audit worked from.
 
 **Photos:** ugglebadet.se images; no reuse prohibition found
 
-### Ugglebadet utomhus (`ugglebadet-utomhus`) — 
+### Ugglebadet utomhus (`ugglebadet-utomhus`)
 
 | Pool / programme | Who can use it | Verified fact | Source |
 |---|---|---|---|
@@ -650,7 +652,7 @@ this audit worked from.
 
 **Photos:** ugglebadet.se images; no reuse prohibition found
 
-### Bromolla simhall (`bromolla-simhall`) — 
+### Bromolla simhall (`bromolla-simhall`)
 
 | Pool / programme | Who can use it | Verified fact | Source |
 |---|---|---|---|
@@ -683,7 +685,7 @@ this audit worked from.
 
 **Photos:** bromolla.se simhall images, credited 'Foto: Precious People'; no reuse prohibition found
 
-### Osby simhall (`osby-simhall`) — 
+### Osby simhall (`osby-simhall`)
 
 | Pool / programme | Who can use it | Verified fact | Source |
 |---|---|---|---|
@@ -700,7 +702,7 @@ this audit worked from.
 
 **Photos:** No photo gallery found on the official Osby page; no reuse prohibition found
 
-### Lonsboda simhall (`lonsboda-simhall`) — 
+### Lonsboda simhall (`lonsboda-simhall`)
 
 | Pool / programme | Who can use it | Verified fact | Source |
 |---|---|---|---|
@@ -724,7 +726,7 @@ this audit worked from.
 
 **Photos:** No photo gallery found on the official Osby pages; no reuse prohibition found
 
-### Toftabadet (`toftabadet`) — 
+### Toftabadet (`toftabadet`)
 
 | Pool / programme | Who can use it | Verified fact | Source |
 |---|---|---|---|
@@ -742,7 +744,7 @@ this audit worked from.
 
 **Photos:** No photo gallery found on the official Engelholm page; no reuse prohibition found
 
-### Vejbybadet (`vejbybadet`) — 
+### Vejbybadet (`vejbybadet`)
 
 | Pool / programme | Who can use it | Verified fact | Source |
 |---|---|---|---|

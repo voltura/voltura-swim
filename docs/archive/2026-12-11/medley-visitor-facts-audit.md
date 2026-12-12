@@ -1,5 +1,7 @@
 # Sweden visitor-facts audit — Medley (36 facilities) and Actic (11 facilities)
 
+> Archived research from 11 December 2026. Recheck the operator page before using any finding in the catalogue. Counts and open questions reflect the original review.
+
 Evidence-only audit, verified 2026-12-11 (Europe/Stockholm). One new audit file; no
 changes to scripts, catalogue data, hours, or PR #46. Branch: `medley-visitor-facts-audit`,
 off main `aab9cbe` (merge PR #45).
