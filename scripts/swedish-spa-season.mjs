@@ -377,7 +377,7 @@ function parseElementsGoteborg($, venue, source, today, faq) {
   return { hours: [group], exceptions };
 }
 
-function parseHotelSkansenSpa($, venue, source, today) {
+function parseHotelSkansenSpa($, venue, source, today, _special, prior) {
   const areas = [
     { title: "^SPA$", text: /^Externa gäster i mån av plats\s*(.+)$/iu },
     { title: "^ROOFTOP$", text: /^Externa gäster\s+måndag\s*[-–]\s*söndag\s+från\s+(.+?)\s+i mån av plats\b/iu },
@@ -389,6 +389,44 @@ function parseHotelSkansenSpa($, venue, source, today) {
     if (!time) throw new Error("Missing Hotel Skansen external admission hours for " + venue.groups[index].label);
     return completeSpaWeek(venue, source, ["Måndag–söndag " + time], venue.groups[index]);
   });
+  // Bind the holiday announcement to each pool, not the property's other schedules.
+  const scopes = areas.map(({ title }) => lines($, heading($, title).nextUntil("h1,h2,h3,h4", "p")).join(" "));
+  const seasonal = scopes.some(scope => /\ben liten paus före jul\b/iu.test(scope));
+  if (seasonal) {
+    const edition = $('meta[property="article:modified_time"]');
+    const shown = edition.length === 1 && edition.attr("content")?.match(/^(20\d{2})-12-(\d{2})T/u);
+    const time = String.raw`(\d{1,2}[.:]\d{2})`;
+    const readArea = (scope, label) => {
+      const match = scope.match(new RegExp("\\b" + label + " stänger (\\d{1,2}) december(?: kl\\.?)?\\s+" + time +
+        " och öppnar igen (\\d{1,2}) december(?: kl\\.?)?\\s+" + time + "\\b", "iu"));
+      const headingDates = scope.match(/\bEn liten paus före jul (\d{1,2})[–-](\d{1,2}) december\b/iu);
+      if (!match || !headingDates || !shown || headingDates[1] !== match[1] ||
+        Number(headingDates[2]) !== Number(match[3]) - 1 ||
+        Number(shown[2]) >= Number(match[3]) || Number(match[1]) >= Number(match[3]) - 1) return;
+      const from = dateOf(match[1] + "/12", today, shown[1]), to = dateOf(match[3] + "/12", today, shown[1]);
+      if (!from || !to || ![match[2], match[4]].every(value => /^(?:[01]?\d|2[0-3])[.:][0-5]\d$/u.test(value))) return;
+      return { from, to, shut: match[2].replace(".", ":"), reopen: match[4].replace(".", ":") };
+    };
+    const lower = readArea(scopes[0], "Spa"), rooftop = readArea(scopes[1], "Rooftop");
+    if (!lower || !rooftop || ["from", "to", "shut", "reopen"].some(key => lower[key] !== rooftop[key])) {
+      throw new Error("Missing or conflicting Hotel Skansen spa closure dates");
+    }
+    const { from, to, shut, reopen } = lower;
+    if (to < today) return { hours, exceptions: [] };
+    const exceptions = hours.flatMap(group => [
+      { from, to: from, label: group.label, kind: group.kind, unconfirmed: true },
+      { from: addDays(from, 1), to: addDays(to, -1), label: group.label, kind: group.kind, intervals: [] },
+      { from: to, to, label: group.label, kind: group.kind, unconfirmed: true },
+    ]);
+    const day = date => Number(date.slice(-2));
+    return { hours, exceptions, notices: [{ from, to, url: source.url,
+      text: "Juluppehåll för nedre spa och rooftop: stänger " + day(from) + " december kl. " + shut +
+        ", öppnar igen " + day(to) + " december kl. " + reopen + "." }] };
+  }
+  if (prior?.notices?.some(notice => notice.to >= today && notice.url === source.url &&
+    notice.text.startsWith("Juluppehåll för nedre spa och rooftop:"))) {
+    throw new Error("Could not reverify Hotel Skansen’s published spa closure");
+  }
   const closure = lines($, $("main p")).map(row => row.match(
     /Hotellet stänger efter utcheckning den (\d{1,2} december),? och öppnar igen till lunch den (\d{1,2} december) (20\d{2})\./iu)).find(Boolean);
   const exceptions = [];

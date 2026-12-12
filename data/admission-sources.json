@@ -576,6 +576,16 @@
     {
       "url": "https://hotelskansen.se/en/day-spa/",
       "title": "Dagspa, priser och bokning"
+    },
+    {
+      "url": "https://hotelskansen.se/spa/",
+      "title": "Spaentré för externa gäster",
+      "heading": "ENTRÉPRISER - EXTERNA GÄSTER",
+      "prices": true,
+      "lineBreakRows": true,
+      "audienceLine": "^Entré Spa/Rooftop/Kallbadhus/Gym$",
+      "priceRows": "^Entré Spa/Rooftop/Kallbadhus/Gym – (?:Måndag–torsdag|Fredag–söndag, samt röda dagar) \\d+ kr$",
+      "terms": "^All betalande entré är i mån av plats och kan inte garanteras i förväg[.]$"
     }
   ],
   "beckomberga-simhall": [
@@ -3186,6 +3196,14 @@
       "heading": "engångsEntré BAD",
       "priceRows": "^Bad",
       "terms": "före 14 gäller lovfri"
+    },
+    {
+      "url": "https://www.medley.se/munktellbadet/priser/#:~:text=Relaxpriser%203h",
+      "title": "River Relax, separat entré",
+      "prices": true,
+      "format": "medley",
+      "heading": "Relaxpriser 3h",
+      "priceRows": "^(?:Fullservice entré|SelfService Entré|Lyx entré)\\s*[–-]"
     }
   ],
   "medley-nacka-simhall": [

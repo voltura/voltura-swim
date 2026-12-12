@@ -2,6 +2,94 @@ import { load } from "cheerio";
 import { addDays } from "../src/availability.ts";
 import { clockRanges } from "./swedish-timetable.mjs";
 
+const dailyId = "12.498bd3ca1841889c0a141b57";
+const dailyParameter = "date" + dailyId.replace(".", "_");
+const dailyProgrammes = new Map([
+  ["eb24f250-9a24-11ec-8c76-3cecef0e24c0", "Leklandet"],
+  ["eb5fd870-9a24-11ec-8c76-3cecef0e24c0", "Multibassängen (80 cm djup)"],
+  ["eb88e440-9a24-11ec-8c76-3cecef0e24c0", "Multibassängen (Endast för vuxna, 130 cm djup)"],
+  ["eb93e0c0-9a24-11ec-8c76-3cecef0e24c0", "Stora bassängen (Motionssim)"],
+  ["3c394d90-a140-11ec-912d-3cecef5f2400", "Stora bassängen (Lunchsim endast 1 bana)"],
+  ["ebaa27e0-9a24-11ec-8c76-3cecef0e24c0", "Stora bassängen (Allmänt bad)"],
+]);
+const stockholmDate = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "Europe/Stockholm", year: "numeric", month: "2-digit", day: "2-digit",
+});
+const stockholmClock = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "Europe/Stockholm", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+});
+
+function matchesDailyWidget(data) {
+  return data?.dateParameter === dailyParameter && data.onlyShowOpen === null &&
+    Array.isArray(data.scheduleIds) && data.scheduleIds.length === dailyProgrammes.size &&
+    new Set(data.scheduleIds).size === dailyProgrammes.size &&
+    data.scheduleIds.every(id => dailyProgrammes.has(id)) &&
+    Array.isArray(data.schedules) && data.schedules.length === dailyProgrammes.size &&
+    new Set(data.schedules.map(row => row?.dsid)).size === dailyProgrammes.size &&
+    data.schedules.every(row => dailyProgrammes.has(row?.dsid) && dailyProgrammes.get(row.dsid) === row.name);
+}
+
+function onStockholmDate(value, date, exactMinute = true) {
+  return typeof value === "string" && /^20\d{2}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/u.test(value) && (!exactMinute || value.endsWith(":00.000Z")) &&
+    Number.isFinite(Date.parse(value)) && stockholmDate.format(new Date(value)) === date;
+}
+
+function dailyItem({ name, currentRule: rule }, date) {
+  if (!onStockholmDate(rule?.date, date) || stockholmClock.format(new Date(rule.date)) !== "00:00" || rule.openType !== "time" || rule.opensFreeText !== "" ||
+    typeof rule.isOpen !== "boolean" || rule.isClosed !== !rule.isOpen ||
+    ![rule.opens, rule.closes, rule.openhours].every(Array.isArray) ||
+    rule.opens.length !== rule.closes.length || rule.opens.length !== rule.openhours.length ||
+    rule.isOpen !== (rule.opens.length > 0)) return;
+  let previousEnd = "";
+  for (const [index, hours] of rule.openhours.entries()) {
+    const start = rule.opens[index], end = rule.closes[index];
+    if (![start, end].every(clock => typeof clock === "string" && /^(?:[01]\d|2[0-3])\.[0-5]\d$/u.test(clock)) ||
+      start >= end || start < previousEnd || !onStockholmDate(hours?.opens, date) || !onStockholmDate(hours?.closes, date) ||
+      stockholmClock.format(new Date(hours.opens)) !== start.replace(".", ":") ||
+      stockholmClock.format(new Date(hours.closes)) !== end.replace(".", ":")) return;
+    previousEnd = end;
+  }
+  return { name, isToday: false, currentRule: { isOpen: rule.isOpen, opens: rule.opens, closes: rule.closes } };
+}
+
+async function almhultDailyWeek(venue, dates, today, fetchOfficial) {
+  const page = "https://www.almhult.se/haganasbadet.3357.html";
+  if (venue.id !== "haganasbadet" || venue.url !== page || venue.groups.length !== dailyProgrammes.size ||
+    new Set(venue.groups.map(spec => spec.calendar)).size !== dailyProgrammes.size ||
+    !venue.groups.every(spec => [...dailyProgrammes.values()].includes(spec.calendar) &&
+      /^12\.[0-9a-f]+$/u.test(spec.calendarId))) return;
+  const prefix = "AppRegistry.registerInitialState('" + dailyId + "',";
+  try {
+    const $ = load(await fetchOfficial(page));
+    const scripts = $("script").toArray().map(node => $(node).text()).filter(script => script.startsWith(prefix));
+    if (scripts.length !== 1) return;
+    const inline = JSON.parse(scripts[0].slice(scripts[0].indexOf("{"), scripts[0].lastIndexOf("}") + 1));
+    if (inline.route !== "/" || inline.useNavigation !== true || inline.disableNext !== false ||
+      !matchesDailyWidget(inline) || !inline.schedules.every(row => onStockholmDate(row.currentRule?.date, today, false))) return;
+    const days = new Map();
+    // Bound municipal requests to seven and do not read nextState, which may be on another date.
+    for (const date of dates) {
+      const endpoint = new URL(page);
+      endpoint.searchParams.set("sv.target", dailyId);
+      endpoint.searchParams.set("sv." + dailyId + ".route", "/");
+      endpoint.searchParams.set(dailyParameter, date);
+      endpoint.searchParams.set("svAjaxReqParam", "ajax");
+      const data = await fetchOfficial(endpoint.href, "json", { headers: { "X-Requested-With": "XMLHttpRequest" } });
+      if (!matchesDailyWidget(data)) return;
+      const items = data.schedules.map(row => dailyItem(row, date));
+      if (items.some(item => !item)) return;
+      days.set(date, items);
+    }
+    return venue.groups.map(spec => {
+      const daysMap = Object.fromEntries([...days].map(([date, items]) =>
+        [date, { items: [items.find(item => item.name === spec.calendar)] }]));
+      // Reuse the weekly parser and its exact group, restriction, and lane-count rules.
+      return "<script>AppRegistry.registerInitialState('" + spec.calendarId + "'," +
+        JSON.stringify({ daysMap }).replaceAll("<", "\\u003c") + ");</script>";
+    }).join("");
+  } catch { return; }
+}
+
 export async function almhultNextWeek(first, venue, url, today, fetchOfficial, prior) {
   const $ = load(first);
   const monday = addDays(today, -((new Date(today).getUTCDay() + 6) % 7));
@@ -44,6 +132,11 @@ export async function almhultNextWeek(first, venue, url, today, fetchOfficial, p
     } catch { return; }
   }));
   if (modules.every(Boolean)) return [first, modules.join("")];
+  // Do not mix or override individually validated weekly programme responses.
+  if (!modules.some(Boolean)) {
+    const daily = await almhultDailyWeek(venue, dates, today, fetchOfficial);
+    if (daily) return [first, daily];
+  }
   if (prior?.sources.hours.url === url &&
     (prior.exceptions.some(item => item.to >= dates[0] && item.from <= dates[6]) ||
       prior.schedules?.some(item => item.url === url && item.to >= dates[0] && item.from <= dates[6]))) {

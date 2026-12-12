@@ -38562,6 +38562,25 @@
   },
   {
     "id": "akersbadet",
+    "visitPages": [
+      {
+        "url": "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/akersbadet",
+        "title": "Besöksregler på Åkersbadet",
+        "requiredText": "^Åkersbadet$",
+        "rules": [
+          {
+            "heading": "Viktigt att veta:",
+            "pattern": "^Barn under 12 år måste alltid ha sällskap av simkunnig och helst ombytt vuxen som också betalar entréavgift[.] 1 vuxen har ansvar för max 3 barn[.]$",
+            "text": "Barn under 12 år behöver en simkunnig vuxen som också betalar entré. Högst tre barn per vuxen."
+          },
+          {
+            "heading": "Viktigt att veta:",
+            "pattern": "^Dusch och bastu stänger 15 minuter innan badet stänger[.]$",
+            "text": "Dusch och bastu stänger 15 minuter innan badhuset stänger."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/akersbadet",
       "selector": ".sv-text-portlet-content > p:contains('Åkersbadet i Åkers Styckebruk')",
@@ -51166,6 +51185,36 @@
           "sauna",
           "hotTub",
           "gym"
+        ]
+      },
+      {
+        "url": "https://hotelskansen.se/spa/rooftop/",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^I rooftopbaren, bara ett par meter från poolkanten, serveras drycker, snacks och lättare rätter,"
+        }
+      },
+      {
+        "url": "https://hotelskansen.se/spa/traning-och-gym/",
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "^PRISER FÖR GYM-MEDLEM[ |]+Teckna vårt helårs- eller halvårskort så ingår rundvisning av gym och maskiner samt helgernas träningspass \\(i mån av plats\\)[.]$"
+        }
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://hotelskansen.se/spa/traning-och-gym/",
+        "title": "Medlemskap och träningspass",
+        "rules": [
+          {
+            "pattern": "^PRISER FÖR GYM-MEDLEM[ |]+Teckna vårt helårs- eller halvårskort så ingår rundvisning av gym och maskiner samt helgernas träningspass \\(i mån av plats\\)[.]$",
+            "text": "Helgens träningspass ingår i gymmets halvårs- och helårskort i mån av plats."
+          }
         ]
       }
     ],
