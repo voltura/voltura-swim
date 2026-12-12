@@ -1,6 +1,23 @@
 // Each excerpt must occur on the named operator page. Do not infer access
 // to neighbouring pools from shared menus, timetables or course directories.
 export const norwegianDecemberPages = [
+  ["no-forsand-svommehall", {
+    website: "https://svom.no/svommehall/forsand-svommehall",
+    url: "https://www.sandnes.kommune.no/artikkel/forsand-svoemmehall",
+    title: "Forsand svømmehall - Sandnes kommune",
+    proof: { divingTower: "stupetårn på tre meter og fem meter" },
+  }],
+  ["no-riska-svommehall", {
+    website: "https://svom.no/svommehall/hommersak",
+    url: "https://www.sandnes.kommune.no/artikkel/riska-svoemmehall",
+    title: "Riska svømmehall - Sandnes kommune",
+    proof: { divingTower: "stupetårn på tre og fem meter" },
+  }],
+  ["no-sarpsborg-svommehall", {
+    url: "https://www.sarpsborg.com/kultur-og-fritid/sarpsborg-svommehall/",
+    title: "Sarpsborg kommune - Sarpsborg svømmehall",
+    proof: { accessible: "kjøpt inn en handicap-heis, slik at svømmehallen er handicapvennlig" },
+  }],
   ["no-ankerskogen-svommehall-og-idrettspark", {
     url: "https://www.ankerskogen.no/",
     title: "Ankerskogen | Svømmehall, badeland, treningssenter, spa- og velvære",

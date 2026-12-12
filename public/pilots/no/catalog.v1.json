@@ -938,7 +938,16 @@
             {
               "name": "25 m basseng",
               "length": 25,
-              "kind": "lap"
+              "kind": "lap",
+              "lanes": 8
+            },
+            {
+              "name": "Hev og senk-basseng",
+              "kind": "teaching"
+            },
+            {
+              "name": "Terapibasseng",
+              "kind": "leisure"
             }
           ],
           "amenities": {
@@ -969,6 +978,10 @@
             "directory": {
               "url": "https://svom.no/svommehall/austratt-svommehall",
               "checkedAt": "2026-12-07T16:31:03.525Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.sandnes.kommune.no/artikkel/austraatt-svoemmehall",
+              "checkedAt": "2026-12-12T12:31:54.169Z"
             }
           },
           "visit": {
@@ -996,6 +1009,20 @@
               "publisher": "aftenbladet.no",
               "caption": "Simbassäng",
               "cover": false
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.sandnes.kommune.no/artikkel/austraatt-svoemmehall",
+              "checkedAt": "2026-12-12T12:31:54.169Z",
+              "scope": "Enkeltbilletter fra 1. januar 2025",
+              "title": "Priser",
+              "prices": [
+                "Voksen 18–66 år 85 kr · barn og ungdom 10–17 år, student, honnør og pensjonist 67+ 50 kr"
+              ],
+              "terms": [
+                "Barn under 10 år har gratis inngang og må ha med en badende voksen. Gyldig bevis kreves for student- og honnørpris."
+              ]
             }
           ]
         }
@@ -5789,6 +5816,20 @@
               "caption": "Simbassäng",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.sandnes.kommune.no/artikkel/forsand-svoemmehall",
+              "checkedAt": "2026-12-12T12:31:54.202Z",
+              "scope": "Enkeltbilletter fra 1. januar 2025",
+              "title": "Priser",
+              "prices": [
+                "Voksen 18–66 år 85 kr · barn og ungdom 10–17 år, student, honnør og pensjonist 67+ 50 kr"
+              ],
+              "terms": [
+                "Barn under 10 år har gratis inngang og må ha med en badende voksen. Gyldig bevis kreves for student- og honnørpris."
+              ]
+            }
           ]
         }
       ]
@@ -8136,6 +8177,20 @@
               "caption": "Simbassäng",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.sandnes.kommune.no/artikkel/giske-svoemmehall",
+              "checkedAt": "2026-12-12T12:31:54.161Z",
+              "scope": "Enkeltbilletter fra 1. januar 2025",
+              "title": "Priser",
+              "prices": [
+                "Voksen 18–66 år 85 kr · barn og ungdom 10–17 år, student, honnør og pensjonist 67+ 50 kr"
+              ],
+              "terms": [
+                "Barn under 10 år har gratis inngang og må ha med en badende voksen. Gyldig bevis kreves for student- og honnørpris."
+              ]
+            }
           ]
         }
       ]
@@ -8949,13 +9004,18 @@
             "poolMeasurements": {
               "url": "https://www.sel.kommune.no/tjenester/kultur-og-fritid/svommehaller/",
               "checkedAt": "2026-12-07T19:37:28.047Z"
+            },
+            "visit": {
+              "url": "https://www.sel.kommune.no/tjenester/kultur-og-fritid/svommehaller/",
+              "checkedAt": "2026-12-12T12:31:44.494Z"
             }
           },
           "booking": [],
           "schedules": [],
           "visit": {
             "notes": [
-              "Bassenget er utleid mellom fellesbad og voksensvømming."
+              "Bassenget er utleid mellom fellesbad og voksensvømming.",
+              "Bassenget i Heidal er 0,90–1,55 m dypt. Det er badstuer i svømmehallen."
             ],
             "links": [
               {
@@ -8971,6 +9031,20 @@
               "publisher": "Heidal IL / Sel kommune",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.sel.kommune.no/tjenester/kultur-og-fritid/svommehaller/",
+              "checkedAt": "2026-12-12T12:31:44.494Z",
+              "scope": "Heidal · enkeltbillett",
+              "title": "Priser og billetter",
+              "prices": [
+                "Voksen, pensjonist og ufør 77 kr · barn og ungdom 0–20 år 21 kr"
+              ],
+              "terms": [
+                "Betal i hallen med Vipps eller bankkort. Ledsagerbevis godtas."
+              ]
             }
           ]
         }
@@ -18387,12 +18461,18 @@
             "poolMeasurements": {
               "url": "https://www.sel.kommune.no/tjenester/kultur-og-fritid/svommehaller/",
               "checkedAt": "2026-12-07T19:37:28.047Z"
+            },
+            "visit": {
+              "url": "https://www.sel.kommune.no/tjenester/kultur-og-fritid/svommehaller/",
+              "checkedAt": "2026-12-12T12:31:44.494Z"
             }
           },
           "booking": [],
           "schedules": [],
           "visit": {
-            "notes": [],
+            "notes": [
+              "Bassenget i Otta er 0,90–1,80 m dypt. Det er badstuer i svømmehallen."
+            ],
             "links": [
               {
                 "title": "Åpningstider og adgang",
@@ -18407,6 +18487,20 @@
               "publisher": "Sel kommune",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.sel.kommune.no/tjenester/kultur-og-fritid/svommehaller/",
+              "checkedAt": "2026-12-12T12:31:44.494Z",
+              "scope": "Otta · enkeltbillett",
+              "title": "Priser og billetter",
+              "prices": [
+                "Voksen, pensjonist og ufør 95 kr · barn og ungdom 0–20 år 26 kr"
+              ],
+              "terms": [
+                "Betal i hallen med Vipps eller bankkort. Ledsagerbevis godtas."
+              ]
             }
           ]
         }
@@ -19804,7 +19898,21 @@
                 "url": "https://svom.no/svommehall/hommersak"
               }
             ]
-          }
+          },
+          "admission": [
+            {
+              "url": "https://www.sandnes.kommune.no/artikkel/riska-svoemmehall",
+              "checkedAt": "2026-12-12T12:31:54.165Z",
+              "scope": "Enkeltbilletter fra 1. januar 2025",
+              "title": "Priser",
+              "prices": [
+                "Voksen 18–66 år 85 kr · barn og ungdom 10–17 år, student, honnør og pensjonist 67+ 50 kr"
+              ],
+              "terms": [
+                "Barn under 10 år har gratis inngang og må ha med en badende voksen. Gyldig bevis kreves for student- og honnørpris."
+              ]
+            }
+          ]
         }
       ]
     },
@@ -21386,7 +21494,21 @@
               "cover": true
             }
           ],
-          "poolCount": 3
+          "poolCount": 3,
+          "admission": [
+            {
+              "url": "https://www.sarpsborg.com/kultur-og-fritid/sarpsborg-svommehall/",
+              "checkedAt": "2026-12-12T12:31:44.276Z",
+              "scope": "Enkeltbesøk 2026",
+              "title": "Priser og billetter",
+              "prices": [
+                "Voksen 110 kr · barn under 18 år, honnør, student og vernepliktig 50 kr"
+              ],
+              "terms": [
+                "Kommunens andreklassinger har fri inngang med gyldig bevis fra skolen. Ledsagere kommer gratis inn med gyldig ledsagerbevis."
+              ]
+            }
+          ]
         }
       ]
     },
@@ -21412,7 +21534,38 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Innendørs svømmebasseng",
+              "kind": "lap",
+              "length": 25,
+              "temperature": 29.6,
+              "temperatureSource": {
+                "url": "https://saudahallen.no/utebad-innebad/",
+                "checkedAt": "2026-12-12T12:31:55.712Z"
+              }
+            },
+            {
+              "name": "Plaskebasseng inne",
+              "kind": "leisure"
+            },
+            {
+              "name": "Opplæringsbasseng inne",
+              "kind": "teaching"
+            },
+            {
+              "name": "Helårsbasseng ute",
+              "kind": "leisure",
+              "temperature": [
+                32,
+                33
+              ],
+              "temperatureSource": {
+                "url": "https://saudahallen.no/utebad-innebad/",
+                "checkedAt": "2026-12-12T12:31:55.712Z"
+              }
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": null
@@ -21441,14 +21594,28 @@
             "directory": {
               "url": "https://svom.no/svommehall/saudahallen",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "poolMeasurements": {
+              "url": "https://saudahallen.no/utebad-innebad/",
+              "checkedAt": "2026-12-12T12:31:55.712Z"
+            },
+            "visit": {
+              "url": "https://saudahallen.no/utebad-innebad/",
+              "checkedAt": "2026-12-12T12:31:55.712Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Innebassenget er 1–4 m dypt og har stupebrett på 1 og 3 m. Om vinteren er bare det 1,20 m dype helårsbassenget åpent ute."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
                 "url": "https://saudahallen.no/"
+              },
+              {
+                "title": "Utebad og svømmehall",
+                "url": "https://saudahallen.no/utebad-innebad/"
               }
             ]
           },

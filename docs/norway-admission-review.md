@@ -220,3 +220,19 @@ Checked six venues on 12 December 2026. Five published tariffs in NOK. Åndalsne
 | [OPPKOK Åndalsnes](https://www.oppkokbadstue.no/badstuer/andalsnes) | Private sauna, 90 minutes | Unverified | Check the linked booking service before adding a price. |
 | [Åndalsnes svømmehall](https://www.rauma.kommune.no/tjenester/kultur-fritid-og-friluftsliv/fritid-idrett-og-friluftsliv/idrett/svommehall/) | Enkeltbillett | Voksen 113 kr · barn under 16 år 65 kr · elev og student over 16 år med bevis 65 kr · Familie 65 kr per familiemedlem | — |
 | [Mjøsbadet](https://www.ringsaker.kommune.no/tjenester/kultur-natur-og-fritid/idrett-og-friluftsliv/svommebasseng/mjosbadet-i-brumunddal) | Enkeltbillett | Voksen 110 kr · honnør og student 90 kr · barn 3–15 år 60 kr · under 3 år gratis · Familie med to voksne og to barn 280 kr · 13–21 år med UngINN-kort gratis | Billettsalget slutter 30 minutter før stenging. |
+
+## Eighth review, Sandnes to Sel
+
+Checked 12 December 2026. Amounts are NOK. Sel publishes two different tariffs on one page.
+
+| Venue | Single entry | Conditions |
+| --- | --- | --- |
+| [Austrått svømmehall](https://www.sandnes.kommune.no/artikkel/austraatt-svoemmehall) | Voksen 18–66 år 85 kr · barn og ungdom 10–17 år, student, honnør og pensjonist 67+ 50 kr | Barn under 10 år har gratis inngang og må ha med en badende voksen. Gyldig bevis kreves for student- og honnørpris. |
+| [Forsand svømmehall](https://www.sandnes.kommune.no/artikkel/forsand-svoemmehall) | Voksen 18–66 år 85 kr · barn og ungdom 10–17 år, student, honnør og pensjonist 67+ 50 kr | Barn under 10 år har gratis inngang og må ha med en badende voksen. Gyldig bevis kreves for student- og honnørpris. |
+| [Giskehallen svømmehall](https://www.sandnes.kommune.no/artikkel/giske-svoemmehall) | Voksen 18–66 år 85 kr · barn og ungdom 10–17 år, student, honnør og pensjonist 67+ 50 kr | Barn under 10 år har gratis inngang og må ha med en badende voksen. Gyldig bevis kreves for student- og honnørpris. |
+| [Riska svømmehall](https://www.sandnes.kommune.no/artikkel/riska-svoemmehall) | Voksen 18–66 år 85 kr · barn og ungdom 10–17 år, student, honnør og pensjonist 67+ 50 kr | Barn under 10 år har gratis inngang og må ha med en badende voksen. Gyldig bevis kreves for student- og honnørpris. |
+| [Sarpsborg svømmehall](https://www.sarpsborg.com/kultur-og-fritid/sarpsborg-svommehall/) | Voksen 110 kr · barn under 18 år, honnør, student og vernepliktig 50 kr | Kommunens andreklassinger har fri inngang med gyldig bevis fra skolen. Ledsagere kommer gratis inn med gyldig ledsagerbevis. |
+| [Heidal svømmehall](https://www.sel.kommune.no/tjenester/kultur-og-fritid/svommehaller/) | Voksen, pensjonist og ufør 77 kr · barn og ungdom 0–20 år 21 kr | Betal i hallen med Vipps eller bankkort. Ledsagerbevis godtas. |
+| [Otta svømmehall](https://www.sel.kommune.no/tjenester/kultur-og-fritid/svommehaller/) | Voksen, pensjonist og ufør 95 kr · barn og ungdom 0–20 år 26 kr | Betal i hallen med Vipps eller bankkort. Ledsagerbevis godtas. |
+
+[Saudahallen](https://saudahallen.no/aapningstider-og-priser/) still labels the tariff 2025. Verify the current season before publishing prices. [Pool specifications](https://saudahallen.no/utebad-innebad/) distinguish the year-round outdoor pool from the seasonal facilities. Each Sandnes page states that its rates apply from 1 January 2025, with no end date.
