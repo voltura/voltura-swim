@@ -128,9 +128,7 @@ function parseSpaDayHours($, venue, source, today, accessPage) {
       }
       for (let day = from; day <= to; day++) week[day] = windows;
     }
-    const group = makeGroup(spec, week, source);
-    if (venue.spaDayHours.publicBooking && venue.spaDayHours.bookingSlots) group.bookingSlots = true;
-    return group;
+    return makeGroup(spec, week, source);
   };
   let hours;
   if (seasons) {
@@ -152,12 +150,25 @@ function parseSpaDayHours($, venue, source, today, accessPage) {
     }
   } else hours = [readWeek(regularWeek, text)];
   const exceptions = [];
-  for (const { from, to, pattern, required } of dated) {
+  for (const { from, to, pattern } of dated) {
     if (to < today) continue;
     const match = text.match(new RegExp(pattern, "imu"));
     const intervals = match && readRanges(match[1]);
-    if ((required || reviewedThrough) && !intervals) throw new Error("Missing reviewed spa exception on " + from);
+    if (reviewedThrough && !intervals) throw new Error("Missing reviewed spa exception on " + from);
     if (intervals) exceptions.push({ from, to, label: spec.label, kind: spec.kind, intervals });
+  }
+  for (const { from, to, required } of dated) {
+    if (required && to >= today && !exceptions.some(item => item.from === from && item.to === to)) {
+      throw new Error("Missing reviewed spa exception on " + from);
+    }
+  }
+  const proof = venue.spaDayHours.publicBookingProof;
+  if (proof && (!accessPage || accessPage("link[rel=canonical]").attr("href") !== venue.hoursCalendarUrl ||
+    !lines(accessPage, accessPage(proof.selector)).some(row => row.includes(proof.marker)))) {
+    throw new Error("Missing independent public day-spa admission for " + venue.name);
+  }
+  if (venue.spaDayHours.publicBooking && venue.spaDayHours.bookingSlots) {
+    for (const group of hours) group.bookingSlots = true;
   }
   const policy = accessPage ?? $;
   const reservationOnly = walkInPattern ? !new RegExp(walkInPattern, "iu").test(normal(policy("body").text())) : undefined;

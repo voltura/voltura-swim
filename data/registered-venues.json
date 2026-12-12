@@ -51907,10 +51907,12 @@
       }
     ],
     "hoursUrl": "https://www.hotelstrana.com/oppettider",
+    "hoursCalendarUrl": "https://www.hotelstrana.com/dagspa",
     "spaDayHours": {
       "match": "Spa\nMån-tor",
       "selector": "footer #block-c3276c9b1a06a179aff0 h4:has(a[href='/strana-ocean-spa']), footer #block-8e7122438ef96a093a8e p",
       "publicBooking": true,
+      "publicBookingProof": {"selector":"main li.list-item:has(h2:contains(\"Ocean Spa Day Entrance\")):has(a[href^=\"https://online.bookvisit.com/extras/7822d54c-e1f0-4a51-b736-48c519c0cdae?\"])","marker":"utan boende"},
       "week": [
         {
           "from": 0,
