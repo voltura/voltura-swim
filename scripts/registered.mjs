@@ -2241,7 +2241,71 @@ function karlskronaHours(rows, venue, source, today, offset) {
   return { hours, exceptions };
 }
 
-function parseVaggaIndoor($, _venue, source) {
+function vaggaChristmasHours($, venue, source, today, calendar) {
+  const url = "https://vaggabadet.karlshamn.se/aktiviteter/avvikande-oppettider/";
+  if (venue.hoursCalendarUrl !== url || !calendar ||
+    $("link[rel=canonical]").length !== 1 || $("link[rel=canonical]").attr("href") !== source.url ||
+    calendar("link[rel=canonical]").length !== 1 || calendar("link[rel=canonical]").attr("href") !== url ||
+    !$('main article.main-article > .the_content_div a[href]').toArray().some(node => {
+      const href = $(node).attr("href");
+      return URL.canParse(href, source.url) && new URL(href, source.url).href === url;
+    })) return;
+  const article = "main article.main-article";
+  const heading = calendar(article + " > .text > h2");
+  if (heading.length !== 1 || normal(heading.text()) !== "Öppettider över jul och nyår") return;
+  const paragraphs = calendar(article + " > .the_content_div > p").toArray()
+    .map(node => lines(calendar, node));
+  const editions = paragraphs.flat().map(line => line.match(/^Öppettider på Väggabadet (\d{1,2}) december (20\d{2}) till (\d{1,2}) januari (20\d{2})[.]$/u)).filter(Boolean);
+  if (editions.length !== 1 || !paragraphs.flat().some(line =>
+    /^Tiderna för motionssim och allmänt bad är när bassängerna stänger[.] Kassa och café stänger 30 minuter tidigare[.]$/u.test(line))) return;
+  const [, fromDay, fromYear, toDay, toYear] = editions[0];
+  const from = dateOf(fromDay + " december", today, Number(fromYear));
+  const to = dateOf(toDay + " januari", today, Number(toYear));
+  if (!from || !to || Number(toYear) !== Number(fromYear) + 1 || to > addDays(from, 35) || today > to) return;
+  const hours = [
+    { label: "Motionssim – jul och nyår", kind: "swim", poolKind: "lap" },
+    { label: "Allmänt bad – jul och nyår", kind: "swim", poolKind: "leisure" },
+    { label: "Insläpp – jul och nyår", kind: "entry" },
+  ].map(spec => ({ ...makeGroup(spec, emptyWeek(), { url, checkedAt: source.checkedAt }), validFrom: from, validTo: to }));
+  const records = paragraphs.filter(([day]) => /^\p{L}+\s+\d{1,2}\/\d{1,2}$/u.test(day ?? ""));
+  if (addDays(from, records.length - 1) !== to) return;
+  const exceptions = [], notices = [];
+  try {
+    for (const [index, [day, ...rows]] of records.entries()) {
+      const date = addDays(from, index);
+      const [, dayName, dayNumber] = day.match(/^(\p{L}+)\s+(\d{1,2}\/\d{1,2})$/u);
+      if (dayName.toLowerCase() !== weekdays[weekday(date)] || dateOf(dayNumber, today, Number(date.slice(0, 4))) !== date) return;
+      if (rows.length === 1 && /^(?:Julafton|Nyårsafton) stängt$/u.test(rows[0])) {
+        if (date.slice(5) !== (rows[0].startsWith("Julafton") ? "12-24" : "12-31")) return;
+        exceptions.push({ from: date, to: date, kind: "swim", intervals: [] },
+          { from: date, to: date, kind: "entry", intervals: [] });
+        continue;
+      }
+      if (rows.some(row => !/^\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2}\s+(?:Motionssim|Allmänt bad|Hinderbana|Actic|Vattengympa)$/iu.test(row))) return;
+      const clock = label => {
+        const times = rows.map(row => row.match(new RegExp("^(\\d{1,2}[.:]\\d{2}\\s*[-–]\\s*\\d{1,2}[.:]\\d{2})\\s+" + label + "$", "iu"))).filter(Boolean);
+        return times.length === 1 ? clockRanges(times[0][1])?.[0] : undefined;
+      };
+      const lap = clock("Motionssim"), family = clock("Allmänt bad"), obstacle = clock("Hinderbana");
+      if (!lap || !family && !obstacle) return;
+      if (rows.filter(line => /\bMotionssim$/iu.test(line)).length !== 1 ||
+        rows.filter(line => /\bAllmänt bad$/iu.test(line)).length !== (family ? 1 : 0)) return;
+      addOverride(exceptions, hours[0], date, [lap]);
+      if (family) addOverride(exceptions, hours[1], date, [family]);
+      else exceptions.push({ from: date, to: date, label: hours[1].label, kind: "swim", unconfirmed: true });
+      // The cashier close is explicit; its open time is not. Never claim walk-up access starting with the first swim interval.
+      exceptions.push({ from: date, to: date, label: hours[2].label, kind: "entry", unconfirmed: true });
+      const close = Math.max(lap.end, family?.end ?? 0) - 30;
+      const formatClock = minute => String(Math.floor(minute / 60)).padStart(2, "0") + ":" + String(minute % 60).padStart(2, "0");
+      notices.push({ from: date, to: date, text: "Kassan stänger kl. " + formatClock(close) + ".", url });
+      if (obstacle) notices.push({ from: date, to: date,
+        text: "Hinderbana " + formatClock(obstacle.start) + "–" + formatClock(obstacle.end) + " i stora bassängen.", url });
+    }
+  } catch { return; }
+  return { hours, exceptions, notices, from, to };
+}
+
+function parseVaggaIndoor($, venue, source, today, calendar, prior) {
   const title = normal(heading($, "^Allmänt bad och motionssim").text());
   const edition = title.match(/\b(hösten|våren|sommaren)\s+(20\d{2})\b/iu);
   if (!edition) throw new Error("Missing Väggabadet schedule edition");
@@ -2284,7 +2348,26 @@ function parseVaggaIndoor($, _venue, source) {
     const date = dateOf(item[1], validity.validTo);
     if (date) exceptions.push({ from: date, to: date, intervals: [] });
   }
-  return { hours, exceptions };
+  const holiday = vaggaChristmasHours($, venue, source, today, calendar);
+  const saved = prior?.hours.filter(group => group.source.url === venue.hoursCalendarUrl &&
+    group.validFrom && group.validTo >= today) ?? [];
+  const [first] = saved;
+  const retained = saved.length === 3 && saved.every(group => group.validFrom === first.validFrom && group.validTo === first.validTo) ? {
+    from: first.validFrom, to: first.validTo, hours: saved,
+    exceptions: prior.exceptions.filter(row => row.from >= first.validFrom && row.to <= first.validTo &&
+      saved.some(group => row.kind === group.kind && (!row.label || row.label === group.label))),
+    notices: prior.notices.filter(row => row.url === venue.hoursCalendarUrl && row.from >= first.validFrom && row.to <= first.validTo),
+  } : undefined;
+  const current = holiday ?? retained;
+  if (!current) return { hours, exceptions };
+  const ordinary = hours.flatMap(group => group.validTo < current.from || group.validFrom > current.to ? [group] : [
+    ...(group.validFrom < current.from ? [{ ...group, validTo: addDays(current.from, -1) }] : []),
+    ...(group.validTo > current.to ? [{ ...group, validFrom: addDays(current.to, 1) }] : []),
+  ]);
+  return { hours: [...ordinary, ...current.hours], datedOnly: true,
+    exceptions: [...exceptions.filter(row => row.from < current.from || row.to > current.to), ...current.exceptions],
+    ...(today >= current.from && today <= current.to && { hoursSource: current.hours[0].source }),
+    notices: current.notices };
 }
 
 function parseSummerHalf($, venue, source, today) {
@@ -15602,7 +15685,68 @@ function parseNybroHours($, _venue, source, today) {
   return { hours, exceptions };
 }
 
-function parseLeksandSwim($, _venue, source, today) {
+function leksandSwimCells($, swimCell, receptionCell) {
+  const swimText = lines($, swimCell).join(" ");
+  const times = [...swimText.matchAll(/\b\d{1,2}[.:]\d\d\s*[-–]\s*\d{1,2}[.:]\d\d(?=\D|$)/gu)];
+  if (!times.length && !/^stängt$/iu.test(swimText)) throw new Error("Missing Leksandshallen daily swim times");
+  const swim = times.flatMap((time, pos) => {
+    const note = normal(swimText.slice(time.index + time[0].length, times[pos + 1]?.index)).replace(/^,|,$/gu, "").trim();
+    return (clockRanges(time[0]) ?? []).map(interval => ({ ...interval,
+      ...(note ? { note } : {}), ...(/rehab|crawlträning|babybad/iu.test(note) ? { restricted: true } : {}) }));
+  });
+  const reception = clockRanges(lines($, receptionCell).join(" "));
+  if (!reception) throw new Error("Missing Leksandshallen reception hours");
+  return { swim, reception };
+}
+
+function leksandSwimEntry(swim, reception) {
+  return swim.filter(interval => !interval.restricted).flatMap(water => reception.map(register => ({
+    start: Math.max(water.start, register.start), end: Math.min(water.end, register.end),
+  })).filter(window => window.start < window.end));
+}
+
+function leksandChristmasSwim($, source, today, regular, published) {
+  const title = $("main h2#h-Oppettiderjulnyar");
+  const canonical = $("link[rel=canonical]");
+  if (title.length !== 1 || normal(title.text()) !== "Öppettider jul & nyår" ||
+    canonical.length !== 1 || !URL.canParse(canonical.attr("href"), source.url) ||
+    new URL(canonical.attr("href"), source.url).href !== source.url ||
+    $("main h1").length !== 1 || normal($("main h1").text()) !== "Simhall" ||
+    normal(title.next("p").text()) !== "Dessa tider gäller i stora och lilla bassängen under jul- och nyårshelgerna.") return;
+  const table = title.closest(".sv-text-portlet").nextAll(".sv-text-portlet").first().find("table");
+  const caption = normal(table.children("caption").text()).match(/^Stora bassängens öppettider (\d{1,2}) december\s*[-–]\s*(\d{1,2}) januari[.]$/u);
+  const year = Number(published?.slice(0, 4));
+  const from = caption && dateOf(caption[1] + " december", today, year);
+  const to = caption && dateOf(caption[2] + " januari", today, year + 1);
+  if (table.length !== 1 || !from || !to || !/^20\d\d-12-\d\dT/u.test(published ?? "") || today > to ||
+    regular.some(group => addDays(group.validTo, 1) !== from)) return;
+  const [header, ...rows] = table.find("tr").toArray();
+  const labels = $(header).children("th,td").toArray().map(cell => normal($(cell).text()));
+  if (labels.join("|") !== "Dag|Öppettider|Receptionens öppettider" || !rows.length || rows.length > 31 ||
+    addDays(from, rows.length - 1) !== to) return;
+  const exceptions = [];
+  const named = { julafton: "12-24", juldagen: "12-25", annandagen: "12-26",
+    nyårsafton: "12-31", nyårsdagen: "01-01", trettondagen: "01-06" };
+  try {
+    for (const [index, row] of rows.entries()) {
+      const cells = $(row).children("th,td").toArray();
+      const label = normal($(cells[0]).text()).toLowerCase().match(/^(\p{L}+) (\d{1,2}) (december|januari)$/u);
+      const date = addDays(from, index);
+      if (cells.length !== 3 || !label || dateOf(label[2] + " " + label[3], today, Number(date.slice(0, 4))) !== date ||
+        (label[1] !== weekdays[weekday(date)] && named[label[1]] !== date.slice(5))) return;
+      const { swim, reception } = leksandSwimCells($, cells[1], cells[2]);
+      if (Boolean(swim.length) !== Boolean(reception.length) ||
+        swim.some(window => window.note && !/^(?:Motionssimning|Morgonsimning|Crawlträning)$/iu.test(window.note))) return;
+      // Both pools share the published hours, but not a promise of crawl training or lap lanes in the small pool.
+      const small = swim.filter(window => !window.restricted).map(({ start, end }) => ({ start, end }));
+      [swim, leksandSwimEntry(swim, reception), small, leksandSwimEntry(small, reception)]
+        .forEach((value, i) => addOverride(exceptions, regular[i], date, value));
+    }
+  } catch { return; }
+  return exceptions;
+}
+
+function parseLeksandSwim($, _venue, source, today, _supporting, prior) {
   const year = Number($("main time[datetime]").first().attr("datetime")?.slice(0, 4));
   const hours = [];
   for (const [prefix, label, poolKind] of [
@@ -15623,25 +15767,25 @@ function parseLeksandSwim($, _venue, source, today) {
       const [day, swimCell, receptionCell] = $(row).children("th,td").toArray();
       const index = weekdays.indexOf(normal($(day).text()).toLowerCase());
       if (index < 0) continue;
-      const swimText = lines($, swimCell).join(" ");
-      const ranges = /\b\d{1,2}[.:]\d\d\s*[-–]\s*\d{1,2}[.:]\d\d(?=\D|$)/gu;
-      const times = [...swimText.matchAll(ranges)];
-      if (!times.length && !/\bstängt\b/iu.test(swimText)) throw new Error("Missing Leksandshallen daily swim times");
-      weekly[index] = times.flatMap((time, position) => {
-        const description = normal(swimText.slice(time.index + time[0].length, times[position + 1]?.index)).replace(/^,|,$/gu, "").trim();
-        const restricted = /rehab|crawlträning|babybad/iu.test(description);
-        return (clockRanges(time[0]) ?? []).map(interval => ({ ...interval,
-          ...(description ? { note: description } : {}), ...(restricted ? { restricted: true } : {}) }));
-      });
-      const reception = clockRanges(lines($, receptionCell).join(" "));
-      if (!reception) throw new Error("Missing Leksandshallen reception hours");
-      entry[index] = weekly[index].filter(interval => !interval.restricted).flatMap(swim => reception.map(register => ({
-        start: Math.max(swim.start, register.start), end: Math.min(swim.end, register.end),
-      })).filter(window => window.start < window.end));
+      const { swim, reception } = leksandSwimCells($, swimCell, receptionCell);
+      weekly[index] = swim;
+      entry[index] = leksandSwimEntry(swim, reception);
     }
     if (weekly.some(day => day === null) || entry.some(day => day === null)) throw new Error("Incomplete Leksandshallen swim timetable");
     hours.push({ ...makeGroup({ label, kind: "swim", poolKind, ...(poolKind === "lap" ? { poolLength: 25 } : {}) }, weekly, source), validFrom, validTo });
     hours.push({ ...makeGroup({ label: "Insläpp " + label.toLowerCase(), kind: "entry" }, entry, source), validFrom, validTo });
+  }
+  const published = $("main time[datetime]");
+  const holiday = published.length === 1 && leksandChristmasSwim($, source, today, hours, published.attr("datetime"));
+  if (holiday) return { hours, exceptions: holiday };
+  // The holiday table and ordinary table share one source. Do not refresh its stamp for a previously accepted
+  // holiday edition if only the ordinary table could be read. Exact overrides already carry their own dates.
+  const priorDays = prior?.exceptions.filter(row => prior.hours.some(group => row.label === group.label && row.kind === group.kind &&
+    group.validTo && row.from > group.validTo && row.to <= addDays(group.validTo, 31))) ?? [];
+  const currentOverlap = hours.some(group => priorDays.some(row => group.kind === row.kind && group.label === row.label &&
+    group.validFrom <= row.to && row.from <= group.validTo));
+  if (prior?.sources.hours.url === source.url && !currentOverlap && priorDays.some(row => row.to >= today)) {
+    return { hours: prior.hours, hoursSource: prior.sources.hours, exceptions: priorDays };
   }
   return { hours };
 }

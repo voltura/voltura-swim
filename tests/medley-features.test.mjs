@@ -382,3 +382,38 @@ test("Täby applies only the changing-room evidence scoped to FLEX, and retains 
   assert.match(outOfScope.visit.notes.join(" "), /hiss ner i vattnet/u);
   assert.doesNotMatch(outOfScope.visit.notes.join(" "), /duschbrits/u);
 });
+
+test("Solskiftesbadet confirms booked baby swimming without moving the filter to Söra or opening a public session", async () => {
+  const operator = "https://www.medley.se/";
+  const sol = operator + "solskiftesbadet/", sora = operator + "sora-simhall/";
+  const roster = '<div class="region"><h4>Stor-Stockholm</h4>' +
+    ["solskiftesbadet", "sora-simhall", ...Array.from({ length: 10 }, (_, index) => "spare-" + index)]
+      .map(id => '<a href="/' + id + '/">' + id + "</a>").join("") + "</div>";
+  const title = "Bad &amp; upplevelser på Solskiftesbadet";
+  const line = "Här bedrivs även babysimskola och minisimskola.";
+  const proof = (heading, text) => '<link rel="canonical" href="' + sol + 'bad/"><main><h1>' + heading + "</h1><p>" + text + "</p></main>";
+  const refresh = (details, timestamp, previous) => importMedley(async url => {
+    if (url === operator + "vara-anlaggningar/") return roster;
+    if (url === operator + "sitemap-0.xml") return "<urlset/>";
+    if (url === sol || url === sora) return site([], url);
+    if (url === sol + "oppettider/" || url === sora + "oppettider/") return week;
+    if (url === sora + "simskola-simkurser/") return '<link rel="canonical" href="' + url + '"><main><p>Observera att babysimskola och minisimskola genomförs på Solskiftesbadet.</p></main>';
+    if (url === sol + "bad/" && details) return details;
+    throw new Error("Unconfigured source");
+  }, async (url, run) => { if (!url.includes("spare-")) try { return await run(); } catch { return undefined; } },
+  previous, timestamp, date);
+  const section = ({ venues }, id) => venues.find(venue => venue.id === id).sections[0];
+  const result = await refresh(proof(title, line), checkedAt);
+  const finding = section(result, "medley-solskiftesbadet");
+  assert.deepEqual(finding.amenities.babysim, { available: true, source: { url: sol + "bad/", checkedAt } });
+  assert.equal(section(result, "medley-sora-simhall").amenities.babysim.available, false);
+  assert(!finding.hours.filter(group => group.kind === "swim").some(group => group.week.some(value => value?.length)));
+  const later = date + "T13:00Z";
+  const previous = { facilities: result.venues, directories: [] };
+  const offline = section(await refresh(undefined, later, previous), "medley-solskiftesbadet");
+  assert.deepEqual(offline.amenities.babysim, finding.amenities.babysim);
+  const absent = section(await refresh(proof(title, "Aktiviteter bokas separat."), later, previous), "medley-solskiftesbadet");
+  assert.notEqual(absent.amenities.babysim?.available, true);
+  const wrong = section(await refresh(proof("Bad &amp; upplevelser på Söra", line), later), "medley-solskiftesbadet");
+  assert.notEqual(wrong.amenities.babysim?.available, true);
+});

@@ -106,10 +106,64 @@ function completeSpaWeek(venue, source, rows, spec = venue.groups[0]) {
   return makeGroup(spec, week, source);
 }
 
+const kostaDaySpaPage = "https://kostabodaarthotel.se/dagsspa/";
+const kostaBookingChannel = "https://online.bookvisit.com/extras?channelId=22893edf-14af-413c-93e4-debe5fa01b80";
+const kostaHeldagProduct = "https://online.bookvisit.com/extras/c922ad67-daef-48fc-852e-c12e8ffe7015?channelid=22893edf-14af-413c-93e4-debe5fa01b80";
+
+function hasKostaFullDayBooking($, venue, source, channel) {
+  const oneText = (page, selector, text) => page(selector).length === 1 && normal(page(selector).text()) === text;
+  const kostaName = "Kosta Boda Art Hotel";
+  if (source.url !== kostaDaySpaPage || venue.hoursCalendarUrl !== kostaBookingChannel || !channel ||
+    $("link[rel=canonical]").length !== 1 || $("link[rel=canonical]").attr("href") !== kostaDaySpaPage ||
+    !oneText($, "main h1", "Dagspa i Småland på " + kostaName)) return false;
+  const onlineBooking = $("main a[href]").filter((_, node) => normal($(node).text()) === "Boka dagsspa online");
+  if (onlineBooking.length !== 1 || onlineBooking.attr("href") !== kostaBookingChannel ||
+    !oneText(channel, "title", "Boka servicetjänster – " + kostaName)) return false;
+  const canonical = channel("link[rel=canonical]");
+  if (canonical.length && (canonical.length !== 1 || canonical.attr("href") !== kostaBookingChannel)) return false;
+  const businesses = channel("script[type='application/ld+json']").toArray().flatMap(node => {
+    try {
+      const data = JSON.parse(channel(node).text());
+      return data?.["@type"] === "LodgingBusiness" ? [data] : [];
+    } catch { return []; }
+  });
+  if (businesses.length !== 1 || businesses[0].name !== kostaName ||
+    businesses[0].url !== "https://online.bookvisit.com/extras") return false;
+  // BookVisit streams the published list in a React segment. Accept an identified segment only if the page
+  // contains its matching template and the exact reveal instruction. No JavaScript is executed.
+  const shown = link => {
+    if (link.closest("[aria-hidden=true i],script,template,noscript,[style*='display:none' i],[style*='display: none' i]").length) return false;
+    const hidden = link.closest("[hidden]");
+    if (!hidden.length) return true;
+    const id = hidden.attr("id");
+    const segment = id?.match(/^S:(\d+)$/u)?.[1];
+    return Boolean(segment && hidden.parents("[hidden]").length === 0 && channel("template[id]").toArray()
+      .filter(node => channel(node).attr("id") === "B:" + segment).length === 1 &&
+      channel("script").toArray().some(node => channel(node).text().trim() ===
+        '$RC("B:' + segment + '","S:' + segment + '")'));
+  };
+  const offer = channel('main#outer_div [role=listitem] a[href]').filter((_, node) => {
+    const link = channel(node);
+    const title = link.find("h2,h3,h4");
+    return title.length === 1 && normal(title.text()) === "Dagspa heldag" &&
+      shown(link);
+  });
+  const href = offer.attr("href");
+  return offer.length === 1 && URL.canParse(href, kostaBookingChannel) &&
+    new URL(href, kostaBookingChannel).href === kostaHeldagProduct;
+}
+
 function parseSpaDayHours($, venue, source, today, accessPage) {
+  if (venue.id === "kosta-boda-art-hotel-spa" && venue.spaDayHours.publicBooking &&
+    !hasKostaFullDayBooking($, venue, source, accessPage)) {
+    throw new Error("Missing Kosta Boda full-day public booking offer");
+  }
   const { selector, week: regularWeek, dated = [], seasons, match, walkInPattern, holidayCap, reviewedThrough, additionalProgramme } = venue.spaDayHours;
   if (reviewedThrough && today > reviewedThrough) return {};
-  const rows = lines($, $(selector));
+  const region = $(selector);
+  const visible = venue.id === "kosta-boda-art-hotel-spa"
+    ? region.clone().find("script,style,template,noscript,[hidden],[aria-hidden=true i]").remove().end() : region;
+  const rows = lines($, visible);
   const text = rows.join("\n");
   if (match && !text.includes(match)) {
     throw new Error("Unrecognized published spa timetable for " + venue.name);
