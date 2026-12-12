@@ -24,6 +24,7 @@ import { ersbodabadetHoursUrl, fetchErsbodabadetHours } from "./ersbodabadet.mjs
 import { botkyrkaPoolDetails, collectActicPoolTemperature, ekeroPoolDetails, hagabadetPoolDetails, hakkasPoolDetails, halmstadOutdoorPoolDetails, harjedalenPoolDetails, himlabadetOutdoorDetails, huddingePoolDetails, koppelhallanDetails, lundOutdoorPoolDetails, malmoOutdoorPoolDetails, midgardsbadetOutdoorDetails, norrahammarPoolDetails, parkbadetKronanDetails, piteaPoolDetails, refreshNamedPoolLaneCounts, refreshNamedPoolTemperatureMinimums, refreshNamedPoolTemperatures, ronnebyPoolDetails, rosenlundPoolDetails, skellefteaPoolDetails, sommarlandPoolDetails, sorredsbadetPoolDetails, svedalaOutdoorPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
 import { norrtaljePoolDetails } from "./norrtalje-pools.mjs";
 import { collectLarslundaCompetition } from "./larslunda-holiday.mjs";
+import { salaWinterMondays } from "./sala-winter-holidays.mjs";
 import { sodertornClosedHolidays, varbyHoursDetails, varbyPoolDetails, varbyReception } from "./varby.mjs";
 import { collectActicLaneCalendar, collectMorbybadetCalendar, collectSydpoolenDetails } from "./sydpoolen.mjs";
 import { fetchHjortvikenPass, parseHjortvikenPass } from "./hjortviken.mjs";
@@ -1730,25 +1731,59 @@ function parseForshallen($, _venue, source, today) {
   return { hours: [entry, swim], exceptions };
 }
 
-function parseTibroWarm($, _venue, source, today) {
-  const booking = normal(heading($, "^Bokning$").next("p").text());
-  const range = booking.match(/mellan (\d{1,2} \p{L}+) och (\d{1,2} \p{L}+) (20\d{2})/iu);
+function parseTibroWarm($, venue, source, today, _calendar, previous) {
+  const title = $("h1");
+  const section = heading($, "^Bokning$");
+  if (venue.id !== "tibro-varmbadhus" || section.length !== 1 ||
+      (title.length && (title.length !== 1 || normal(title.text()) !== "Varmbadhuset"))) {
+    throw new Error("Unrecognized Tibro Varmbadhuset booking page");
+  }
+  const booking = normal(section.next("p").text());
+  const range = booking.match(/mellan (?:den )?(\d{1,2} \p{L}+) och (?:den )?(\d{1,2} \p{L}+) (20\d{2})/iu);
   const window = booking.match(/helgfri måndag till fredag kl\.\s*(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/iu);
   if (!range || !window) throw new Error("Missing Tibro Varmbadhuset booking schedule");
   const year = Number(range[3]);
   const from = dateOf(range[1], today, year);
   const to = dateOf(range[2], today, year);
   if (!from || !to || from > to) throw new Error("Invalid Tibro Varmbadhuset booking dates");
-  const holidays = holidayDates(year);
-  const closed = new Set(publicHolidays.map(name => holidays[name]));
+  const successor = booking.match(/Efter juluppehållet öppnar badhuset igen den (\d{1,2} januari) och håller öppet till och med den (\d{1,2} \p{L}+) (20\d{2})\./iu);
+  if (/efter juluppehållet/iu.test(booking) && !successor) throw new Error("Unrecognized Tibro spring booking season");
+  const seasons = [[from, to]];
+  let notices = [];
+  if (successor) {
+    const nextYear = Number(successor[3]);
+    const start = dateOf(successor[1], today, nextYear);
+    const end = dateOf(successor[2], today, nextYear);
+    if (nextYear !== year + 1 || !to.startsWith(year + "-12") || !start || !end || end < start || start <= to) {
+      throw new Error("Invalid Tibro spring booking dates");
+    }
+    seasons.push([start, end]);
+    if (addDays(to, 1) < start && addDays(start, -1) >= today) {
+      notices = [{ from: addDays(to, 1), to: addDays(start, -1), text: "Stängt för juluppehåll", url: source.url }];
+    }
+  }
+  const holidaySet = new Set([year, year + 1].flatMap(y => {
+    const dates = holidayDates(y);
+    return publicHolidays.map(name => dates[name]);
+  }));
   const hours = makeGroup({ label: "Bokningsbara tider", kind: "swim", poolKind: "teaching" }, emptyWeek(), source);
   const intervals = clockRanges(window[1]).map(interval => ({ ...interval, restricted: true, note: "Förbokning krävs" }));
   const exceptions = [];
-  for (let date = today < from ? from : today; date <= to && date <= addDays(today, 42); date = addDays(date, 1)) {
-    const weekday = new Date(date).getUTCDay();
-    addOverride(exceptions, hours, date, !closed.has(date) && weekday >= 1 && weekday <= 5 ? intervals : []);
+  for (const [seasonFrom, seasonTo] of seasons) {
+    for (let date = today < seasonFrom ? seasonFrom : today; date <= seasonTo && date <= addDays(today, 42); date = addDays(date, 1)) {
+      const day = new Date(date).getUTCDay();
+      addOverride(exceptions, hours, date, !holidaySet.has(date) && day >= 1 && day <= 5 ? intervals : []);
+    }
   }
-  return { hours: [hours], exceptions };
+  const price = normal(section.next("p").next("p").text()).match(/^Priset är (\d+) kr\/timme till och med december (20\d{2})\. Från och med januari (20\d{2}) är priset (\d+) kr\/timme\. Max tio personer kan bada samtidigt\.$/iu);
+  const baseNotes = (venue.visit?.notes ?? []).filter(note => !note.startsWith("Helbassängshyra:"));
+  const retained = previous?.visit?.notes?.find(note => note.startsWith("Helbassängshyra:"));
+  const note = price && Number(price[2]) === year && Number(price[3]) === year + 1
+    ? "Helbassängshyra: " + price[1] + " kr/timme till och med december " + price[2] +
+      ", därefter " + price[4] + " kr/timme från januari " + price[3] + "."
+    : retained;
+  const visit = note ? { ...venue.visit, notes: [...baseNotes, note] } : venue.visit;
+  return { hours: [hours], exceptions, notices, visit };
 }
 
 function parseAbybadetMolndal($, _venue, source) {
@@ -2494,7 +2529,7 @@ function parseHultsfredHours($, venue, source) {
   ] };
 }
 
-function parseSalaSwim($, _venue, source, today) {
+function parseSalaSwim($, venue, source, today, calendar, previous) {
   const region = heading($, "^Öppettider$").nextUntil("h2,h3,h4");
   const items = region.filter("p").toArray().map(node => lines($, node));
   const week = emptyWeek();
@@ -2547,7 +2582,9 @@ function parseSalaSwim($, _venue, source, today) {
       }
     }
   }
-  return { hours, exceptions };
+  const winter = venue.id === "larkans-familjebad" && venue.hoursCalendarUrl &&
+    salaWinterMondays($, region, calendar, previous, today, hours, exceptions, lead);
+  return { hours, exceptions, ...(winter?.retained && previous?.sources.hours && { hoursSource: previous.sources.hours }) };
 }
 
 function parseBorgholmHours($, venue, source, today) {

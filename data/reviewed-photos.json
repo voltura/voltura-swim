@@ -744,6 +744,20 @@
       "caption": "Entrén till Solbergabadet i Visby, 2024"
     }
   ],
+  "tensta-simhall": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Tensta_simhall.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Tensta_simhall.jpg/960px-Tensta_simhall.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Tensta_simhall.jpg",
+      "publisher": "Stockholmskännaren / Wikimedia Commons",
+      "caption": "Tensta sim- och idrottshall, exteriör (2009)",
+      "license": {
+        "name": "Public domain (author release)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tensta_simhall.jpg#Licensing"
+      },
+      "cover": false
+    }
+  ],
   "skepplanda-simhall": [
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Skepplanda_simhallen05.jpg",

@@ -7957,6 +7957,29 @@
       ]
     }],
     "visitPages": [
+  {
+        "url": "https://www.kungalv.se/kultur--fritid/bada/utebadet/",
+        "title": "Besöksregler på Utebadet",
+        "selector": "#maincontent h1",
+        "requiredText": "^Utebadet i Kungälv$",
+        "rules": [
+          {
+            "selector": "#maincontent h3:contains(\"Inför ditt besök på Utebadet\") + p + ul > li",
+            "pattern": "^Simkunnighet - för att besöka badet krävs att du har fyllt 12 år om du kommer utan förälder[.] Viktigt är att du kan simma 200 meter, hoppa på djupt vatten och doppa huvudet[.]$",
+            "text": "För att bada utan förälder måste du vara minst 12 år, simma 200 meter, kunna hoppa på djupt vatten och doppa huvudet."
+          },
+          {
+            "selector": "#maincontent h3:contains(\"Inför ditt besök på Utebadet\") + p + ul > li",
+            "pattern": "^Barn som inte kan simma, ska ha sällskap med simkunnig vuxen [(]18 år[)]$",
+            "text": "Barn som inte kan simma måste ha sällskap av en simkunnig vuxen."
+          },
+          {
+            "selector": "#maincontent h3:contains(\"Inför ditt besök på Utebadet\") + p + ul > li",
+            "pattern": "^Observera! Bassängen är obevakad[.] Personalen som finns på plats på Utebadet har livräddningutbildning[.]$",
+            "text": "Bassängerna är inte bevakade. Personalen på plats har livräddningsutbildning."
+          }
+        ]
+      },
       {
         "url": "https://www.kungalv.se/omsorg--hjalp/funktionsnedsattning/folja-med-kortet/",
         "title": "Kungälvs Följa-med-kort",
@@ -12944,6 +12967,7 @@
     "municipalityCode": "1981",
     "format": "salaSwim",
     "url": "https://www.sala.se/info/14135",
+    "hoursCalendarUrl": "https://www.sala.se/info/4684/",
     "factsUrl": "https://www.sala.se/contact/1866",
     "contactUrl": "https://destinationsala.se/produkt/larkans-familjebad/",
     "contactSelector": "#activities .contact-info-section",
@@ -13892,7 +13916,42 @@
   },
   {
     "id": "ugglebadet",
+    "visitPages": [
+      {
+        "url": "https://www.ugglebadet.se/trivselregler/",
+        "title": "Trivselregler på Ugglebadet",
+        "requiredText": "^Ugglebadet är en plats för alla[.]",
+        "rules": [
+          {
+            "selector": ".entry-content .et_pb_text_inner > p",
+            "pattern": "Är du 10 år och simkunnig \\(simma 200 meter, varav 50 i ryggläge efter hopp på djupt vatten\\) är du välkommen utan föräldrars sällskap",
+            "text": "Bada utan förälder från 10 år om du kan simma 200 meter, varav 50 på rygg efter hopp på djupt vatten."
+          },
+          {
+            "selector": ".entry-content .et_pb_text_inner > p",
+            "pattern": "Ledsagare eller assistent som medföljer brukare in i anläggningen har fri entréavgift mot uppvisande av intyg[.]",
+            "text": "Ledsagare eller assistent går in gratis mot intyg."
+          },
+          {
+            "selector": ".entry-content .et_pb_text_inner > p",
+            "pattern": "Ditt klädskåp låser du me[d]? hänglås som går att köpa i entrén[.]",
+            "text": "Ta med hänglås eller köp ett i entrén."
+          },
+          {
+            "selector": ".entry-content .et_pb_text_inner > p",
+            "pattern": "Barnvagnar parkeras vid vår barnvagnsparkering, den finns direkt innanför entrédörrarna[.]",
+            "text": "Barnvagnsparkering finns innanför entrén."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
+      {
+        "url": "https://www.perstorp.se/upplevagora/nyheter/valkommenbadpremiarpaugglebadet.5.1f935eae18da5398a1a90.html",
+        "selector": "main .sv-text-portlet-content p:contains(\"den så kallade relaxdelen\")",
+        "keys": ["relaxArea"],
+        "evidence": {"relaxArea":"^Förutom att processanäggningen renoverats har även den så kallade relaxdelen fräschats upp med nytt kakel, ett fönster ut mot naturen och en ny bassäng[.]"}
+      },
       {
         "url": "https://www.perstorp.se/upplevagora/nyheter/nybassangliftettlyftforugglebadet.5.348da407163a571b3943d13.html",
         "accessibilityGuide": {"pattern": "Den nya är mobil, lättmanövrerad för personalen och kan användas såväl inomhus som utomhus\\.", "summary": "Kommunen beskriver en mobil bassänglift för både inomhus- och utomhusbad. En glidbräda och duschpallar finns också enligt kommunens uppgifter."}
@@ -13967,6 +14026,20 @@
   },
   {
     "id": "ugglebadet-utomhus",
+    "visitPages": [
+      {
+        "url": "https://www.ugglebadet.se/trivselregler/",
+        "title": "Trivselregler på Ugglebadet",
+        "requiredText": "^Ugglebadet är en plats för alla[.]",
+        "rules": [
+          {
+            "selector": ".entry-content .et_pb_text_inner > p",
+            "pattern": "^Hopptornen 3 meters och 5 meters är öppna en gång i timmen[.] För att det ska vara så säkert som möjligt att hoppa så styrs detta av en badpersonal[.]$",
+            "text": "Hopptornen på 3 och 5 meter öppnar en gång i timmen under uppsikt av badpersonal."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://www.ugglebadet.se/utomhusbad/",
       "keys": ["divingTower"],
@@ -28399,6 +28472,18 @@
     "id": "gustavsvik",
     "amenitiesPages": [
       {
+        "url": "https://gustavsvik.se/faq/",
+        "selector": "details.gvik-faq:has(> summary:contains(\"Kan vi köpa mat i badet?\")) > .gvik-faq-answer > p",
+        "keys": ["cafe"],
+        "evidence": {"cafe":"I vår cafédel, The Jungle Café hittar du"}
+      },
+      {
+        "url": "https://gustavsvik.se/motionsbad/",
+        "selector": "h3:contains('HOPPTORN OCH SVIKT') ~ p:contains('Vårt hopptorn består av fyra avsatser')",
+        "keys": ["divingTower"],
+        "evidence": {"divingTower":"^Vårt hopptorn består av fyra avsatser: 3, 5, 7,5 och 10 meter\\.$"}
+      },
+      {
         "url": "https://gustavsvik.se/avvikelser/",
         "keys": ["hotTub", "relaxArea"],
         "unavailableEvidence": {"hotTub": "Även om Lost City, motionsbadet och Relaxen håller stängt är du fortfarande varmt välkommen till Gustavsvik", "relaxArea": "^Nej, Relaxen kommer att vara stängd under perioden\\."}
@@ -38261,7 +38346,8 @@
     ],
     "visit": {
       "notes": [
-        "Badhuset är bokningsbart 28 september 2026–1 juni 2027. Anläggningen kan hyras av privatpersoner. Bokning krävs och nyckel samt passerkort hämtas hos biblioteket."
+        "Badhuset är bokningsbart 28 september 2026–1 juni 2027. Anläggningen kan hyras av privatpersoner. Bokning krävs och nyckel samt passerkort hämtas hos biblioteket.",
+        "Hela badhuset kostar 315 kr per timme för privatpersoner. Bidragsberättigade föreningar i Tibro kommun betalar 105 kr per timme."
       ],
       "links": [
         {
@@ -42693,6 +42779,31 @@
   },
   {
     "id": "marholmen-spa",
+    "visitPages": [
+      {
+        "url": "https://marholmen.se/om-marholmen/faq/",
+        "title": "Parkering på Marholmen",
+        "rules": [
+          {
+            "selector": ".accordion-item:has(h2:contains('Var kan jag parkera?')) .accordion-body p",
+            "pattern": "besöker Marholmen Spa, parkerar gratis på hänvisade platser[.] Observera att du alltid måste registrera ditt fordon i receptionen",
+            "text": "Spagäster parkerar gratis på hänvisade platser. Registrera fordonet i receptionen."
+          }
+        ]
+      },
+      {
+        "url": "https://marholmen.se/marholmen-spa/",
+        "title": "Vanliga frågor om Marholmen Spa",
+        "rules": [
+          {
+            "selector": ".content-block-container:has(h3:contains('Fakta, frågor & svar om Marholmen Spa')) > p",
+            "pattern": "^Vad händer om jag vill avboka[?]\\s+Meddela oss via mejl till reception@marholmen[.]se senast 24 timmar innan din bokade tid .* annars debiteras fullt pris[.] Gäller både spaentré och spabehandlingar[.]",
+            "text": "Avboka spaentrén via e-post minst 24 timmar före besöket. Senare avbokning debiteras fullt; grupper följer bokningsvillkoren.",
+            "lineCount": 3
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://marholmen.se/marholmen-spa/",

@@ -1431,7 +1431,25 @@
       "prices": true
     }
   ],
+  "farna-herrgard-spa": [
+    {
+      "url": "https://farnaherrgard.se/spa/dagspa/",
+      "title": "Förbokad spaentré (halvdag)",
+      "selector": "main .col-inner:has(>h4:contains('Öppettider för spaentré')):has(>p:contains('Spaentré behöver alltid förbokas.'))",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^(?:Måndag[–-]torsdag|Fredag[–-]söndag & helgdagar): \\d+ kr per vuxen$"
+    }
+  ],
   "gih-badet": [
+    {
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "title": "Priser och badentré",
+      "prices": true,
+      "caption": "Övriga simhallar och utomhusbassänger"
+    }
+  ],
+  "nalstabadet": [
     {
       "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
       "title": "Priser och badentré",
@@ -1700,6 +1718,19 @@
       "rows": "p,li",
       "lineBreakRows": true,
       "priceRows": "^(?:Under 18 år|Vuxna)"
+    }
+  ],
+  "hallstaberget-spa": [
+    {
+      "url": "https://hallstaberget.se/faq/",
+      "title": "Dagspa utan övernattning",
+      "selector": ".jet-accordion__item:has(.jet-toggle__label-text:contains('Vad kostar entré till Spa & Relax?')) .jet-toggle__content-inner",
+      "match": "Fredagar: i mån av plats.",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^Söndag\\s*[–-]\\s*Torsdag:\\s*\\d+\\s*kr/person$",
+      "terms": "^Entré till spa Ink[.] Hyra av handduk & badrock[.]$|^Fredagar: i mån av plats[.]$|^Lördagar: i mån av plats[.]$"
     }
   ],
   "hallstavik-badhus": [
@@ -3211,6 +3242,14 @@
       "prices": true,
       "format": "medley",
       "heading": "BadEntré alla tider"
+    },
+    {
+      "url": "https://www.medley.se/logarangsbadet/priser/#:~:text=Bad%20lovfri%20vard%20f%C3%B6re%20kl%2014",
+      "title": "Badentré vardag före 14",
+      "prices": true,
+      "format": "medley",
+      "heading": "Bad lovfri vard före kl 14",
+      "terms": "^Badentré – lovfri vardag före klockan 14 gäller ej dessa dagar:"
     }
   ],
   "medley-munktellbadet": [
@@ -5233,7 +5272,8 @@
       "prices": true,
       "selector": "table:has(tr:contains('Bassäng- och bastubad'))",
       "rows": "tr",
-      "priceRows": "^(?:Pris per gång, (?:barn|vuxen \\(18 år och äldre\\)|pensionär)|Familjebiljett)"
+      "priceRows": "^(?:Pris per gång, (?:barn|vuxen \\(18 år och äldre\\)|pensionär)|Familjebiljett)",
+      "terms": "^Pris per gång, vuxen \\(icke badande\\) – \\d+ kr$"
     }
   ],
   "ulricehamns-simhall": [
