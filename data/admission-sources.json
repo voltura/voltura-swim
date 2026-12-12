@@ -3400,6 +3400,15 @@
       ],
       "priceRows": "^Enkelbiljett \\(",
       "terms": "^\\*\\*?(?:Gäller barn|Biljetter och kort för familj)"
+    },
+    {
+      "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/priser-pa-midgardsbadet.html#h-Relaxavdelningen",
+      "title": "Relaxentré inklusive bad",
+      "prices": true,
+      "caption": "Relax",
+      "rows": "tr",
+      "priceColumn": "Barn och vuxna",
+      "priceRows": "^Enkelbiljett \\(Barn och vuxna\\) –"
     }
   ],
   "midnattssolsbadet": [
