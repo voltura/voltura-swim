@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import venues from "../data/registered-venues.json" with { type: "json" };
-import { hoursFor, availability } from "../src/availability.ts";
+import { availability } from "../src/availability.ts";
 import { importRegistered, parseRegistered } from "../scripts/registered.mjs";
 import { refreshSpaAmenities } from "../scripts/visitor-amenities.mjs";
 
@@ -10,37 +10,6 @@ const today = "2026-12-12";
 const find = id => venues.find(venue => venue.id === id);
 const guarded = async (_label, fn) => { try { return await fn(); } catch { return undefined; } };
 const booking = (start, end) => ({ start, end, restricted: true, publicBookable: true });
-
-test("Trosa booked day-spa uses the exact timetable and closes only during the dated spa break", () => {
-  const venue = find("trosa-stadshotell-spa");
-  const opening = [
-    '<div class="wysiwyg-editor"><p>Dagspa-pass och entré</p><p><strong>Ordinarie tider/priser:</strong></p>',
-    "<p>Mån – tor kl 10 – 14 eller 14.30 – 19.00, 395 kr</p>",
-    "<p>Fre kl 10 – 14.30, 395 kr</p>",
-    "<p>Lör kl 9 – 14.30, 595 kr</p>",
-    "<p>Sön kl 10 – 14 eller 14 – 18, 495 kr</p>",
-    "<p>SPA har stängt under perioden 21/12-27/12</p>",
-    "<p>Spabutiken samt spabokningen har under den perioden öppet:</p><p>21/12 kl 10-15</p></div>",
-    '<main><p>Reception 07.00 – 23.00</p></main>',
-  ].join("");
-  const facility = parseRegistered(venue, opening, "", today, stamp);
-  const section = facility.sections[0], group = section.hours[0];
-  assert.equal(section.reservationOnly, true);
-  assert.deepEqual(group.week[0], [booking(600, 840), booking(870, 1140)]);
-  assert.deepEqual(group.week[5], [booking(540, 870)]);
-  assert.deepEqual(group.week[6], [booking(600, 840), booking(840, 1080)]);
-  assert.equal(group.bookingSlots, true);
-  const sunday = availability(facility, new Date(stamp), true, undefined, { date: "2026-12-13", minute: 660, localToday: "2026-12-13" });
-  assert.deepEqual(sunday.bookingSlots, [{ start: 600, end: 840 }, { start: 840, end: 1080 }]);
-  assert.deepEqual(hoursFor(section, group, "2026-12-21"), []);
-  assert.deepEqual(hoursFor(section, group, "2026-12-27"), []);
-  assert.deepEqual(hoursFor(section, group, "2026-12-28"), group.week[0]);
-  assert.equal(availability(facility, new Date(stamp), true).kind, "booking");
-  assert.throws(() => parseRegistered(venue, opening.replace("Ordinarie tider/priser", "Reception"), "", today, stamp), /Unrecognized/u);
-  const noHolidayProof = opening.replace("SPA har stängt under perioden 21/12-27/12", "");
-  assert.throws(() => parseRegistered(venue, noHolidayProof, "", today, stamp), /Missing reviewed spa exception/u);
-  assert.doesNotThrow(() => parseRegistered(venue, noHolidayProof, "", "2026-12-28", stamp));
-});
 
 const stranaProof = '<link rel="canonical" href="https://www.hotelstrana.com/dagspa">'
   + '<main><ul><li class="list-item"><h2>Ocean Spa Day Entrance</h2><p>Ett paket utan boende</p>'

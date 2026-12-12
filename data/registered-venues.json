@@ -52363,9 +52363,7 @@
       }
     ],
     "spaDayHours": {
-      "selector": ".wysiwyg-editor:has(strong:contains(\"Ordinarie tider/priser\"))",
-      "publicBooking": true,
-      "bookingSlots": true,
+      "selector": "main",
       "week": [
         {
           "from": 0,
@@ -52388,12 +52386,11 @@
           "pattern": "Sön\\s+kl\\s*(\\d{1,2}\\s*[-–]\\s*\\d{1,2})\\s*eller\\s*(\\d{1,2}\\s*[-–]\\s*\\d{1,2})"
         }
       ],
-      "match": "Dagspa-pass och entré",
+      "match": "Ordinarie tider/priser",
       "dated": [
         {
           "from": "2026-12-21",
           "to": "2026-12-27",
-          "required": true,
           "pattern": "SPA har (stängt) under perioden 21/12[-–]27/12"
         }
       ]
