@@ -2251,15 +2251,31 @@
         "summary": "Multibassängen har hiss för att själv ta sig ner i vattnet."
       }
     },
-    "visitPages": [{
-      "url": "https://himlabadet.se/om-oss/tillganglighet/",
-      "title": "Tillgänglighet på Himlabadet",
-      "rules": [{
-        "heading": "Eget omklädningsrum",
-        "pattern": "^Det finns handikappanpassade enskilda omklädningsrum för en person med assistent\\.",
-        "text": "Det finns enskilda anpassade omklädningsrum för dig som byter om med assistent."
-      }]
-    }],
+    "visitPages": [
+      {
+        "url": "https://himlabadet.se/om-oss/tillganglighet/",
+        "title": "Tillgänglighet på Himlabadet",
+        "rules": [
+          {
+            "heading": "Eget omklädningsrum",
+            "pattern": "^Det finns handikappanpassade enskilda omklädningsrum för en person med assistent\\.",
+            "text": "Det finns enskilda anpassade omklädningsrum för dig som byter om med assistent."
+          }
+        ]
+      },
+      {
+        "url": "https://himlabadet.se/oppettider/",
+        "title": "Multibassängen på Himlabadet",
+        "requiredText": "^Öppettider$",
+        "rules": [
+          {
+            "selector": "main .collapse > p",
+            "pattern": "^Öppen klockan 12[.]00-14[.]45 på lördagar och 12[.]00-14[.]45 på söndagar för de som löst in sig till äventyrsbadet eller relaxen under vinterhalvåret[.] Vattendjup 75-100 cm[.] Övriga tider öppen endast för gruppverksamhet och bokningar[.]$",
+            "text": "Vintertid är multibassängen öppen lördag och söndag 12:00–14:45 med entré till äventyrsbadet eller relaxen. Övriga tider är för grupper och bokningar."
+          }
+        ]
+      }
+    ],
     "poolTemperatures": [{
       "url": "https://himlabadet.se/motionssim/motions-och-traningsbassangen/",
       "prefixes": { "Motions- och träningsbassängen": "Den nya tränings- och motionsbassängen är" }
@@ -4198,6 +4214,23 @@
   },
   {
     "id": "gustavsbergsbadet",
+    "visitPages": [
+      {
+        "url": "https://www.varmdo.se/gustavsbergsbadet/badalek.4.4e920ca319618e167edfc3f.html",
+        "title": "Besöksregler för äventyrsbadet",
+        "requiredText": "^Bada & lek$",
+        "rules": [
+          {
+            "pattern": "\\bBesökstiden är max tre timmar[.] Du kan komma in senast en timme efter din bokade starttid[.]$",
+            "text": "Äventyrsbad: besöket är högst tre timmar. Kom senast en timme efter bokad start."
+          },
+          {
+            "pattern": "\\bBubbelpoolen har en åldersgräns från tre år[.]",
+            "text": "Äventyrsbadets bubbelpool har treårsgräns."
+          }
+        ]
+      }
+    ],
     "poolTemperatures": [{
       "url": "https://www.varmdo.se/gustavsbergsbadet/simmatrana.4.4e920ca319618e167edfcd6.html",
       "approximate": true,
@@ -4303,7 +4336,7 @@
         "Undervisningsbassängen är 10 × 6 meter och har höj- och sänkbar botten.",
         "Undervisningsbassängen är ofta reserverad för simskola, men kan användas av badgäster när den är ledig.",
         "Relaxens bastur kräver relaxentré och har 18-årsgräns. Förboka för garanterad plats på helgen.",
-        "Babyplask ingår i äventyrsbadet. Barn under tre år behöver tätslutande babybadbyxor. För att bada själv behöver barnet ha fyllt 12 år och vara simkunnigt.",
+        "Babyplask ingår i äventyrsbadet. Barn under tre år behöver tätslutande babybadbyxor. För att bada själv behöver barnet ha fyllt 12 år och kunna simma minst 200 meter.",
         "Babyplasket är cirka 10–50 centimeter djupt i tre steg."
       ],
       "links": [
@@ -4530,6 +4563,24 @@
   },
   {
     "id": "bro-simhall",
+    "visitPages": [
+      {
+        "url": "https://www.upplands-bro.se/uppleva-och-gora/simhallen/oppettider.html",
+        "title": "Motionsbanor och sista insläpp",
+        "rules": [
+          {
+            "heading": "Familjebad",
+            "pattern": "\\bUnder öppettiderna för familjebad finns det alltid två banor för motionssimning\\.$",
+            "text": "Två motionsbanor är tillgängliga under familjebadet."
+          },
+          {
+            "selector": "p.sv-font-innehallssida-ingress",
+            "pattern": "\\bFram till 30 minuter före stängningstid kan du komma in i simhallen eller gymmet\\. 30 minuter efter stängning ska du ha lämnat omklädningsrummet\\.$",
+            "text": "Sista insläpp är 30 minuter före stängning. Omklädningsrummet ska vara lämnat 30 minuter efter stängning."
+          }
+        ]
+      }
+    ],
     "visit": {
       "notes": [
         "Ordinarie badentré gäller även vid besök enbart för bastu.",
@@ -15700,6 +15751,23 @@
   },
   {
     "id": "klitterbadet",
+    "visitPages": [
+      {
+        "url": "https://klitterbadet.se/relaxa/bastu-och-bubbelpool",
+        "title": "Bastu och bubbelpool på Klitterbadet",
+        "requiredText": "^Bastu och bubbelpool$",
+        "rules": [
+          {
+            "pattern": "^Vi har tre bastur på Klitterbadet, en torrbastu i respektive omklädningsrum och en ångbastu i simhallen[.]$",
+            "text": "Två torrbastur finns i omklädningsrummen och en ångbastu i simhallen."
+          },
+          {
+            "pattern": "^Tänk på att du måste boka en plats i bubbelpoolen[.] Bokningen är 15 minuter och du kan antingen boka en plats \\(max 5 personer per tid\\) eller boka hela bubbelpoolen om du vill ha den för dig själv[.]$",
+            "text": "Bubbelpoolen bokas separat i 15 minuter, upp till fem personer per pass. Hela bubbelpoolen går också att boka."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://klitterbadet.se/bada/badfakta",
       "keys": ["cafe"],
@@ -46209,7 +46277,7 @@
       {
         "url": "https://www.copperhill.se/spa/dagspa-spapaket/",
         "keys": ["sauna", "gym", "cafe"],
-        "evidence": {"cafe": "I vår spabar hittar du allt från svalkande drycker och bubbel till kaffe, smoothies och lättare snacks\\."}
+        "evidence": {"sauna": "^(?<count>\\d+) bastur$", "cafe": "I vår spabar hittar du allt från svalkande drycker och bubbel till kaffe, smoothies och lättare snacks\\."}
       }
     ],
     "name": "Copperhill Level Spa",
