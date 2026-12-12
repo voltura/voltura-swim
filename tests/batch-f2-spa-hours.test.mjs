@@ -130,12 +130,19 @@ test("Hagastrand publishes the four entry slots as 10:00-22:00 every day", () =>
   ]);
 });
 
-test("Stenungsbaden publishes Mon-Thu 07-21, Fri-Sat 07-23, Sun 07-21", () => {
-  const html = `<p>Öppettider Spa:</p><p>1. mån - tors 07 - 21</p><p>2. fre - lör 07 - 23</p><p>3. sön 07 - 21</p>`;
+test("Stenungsbaden proves booked day-spa hours from its own four-hour admission card only", () => {
+  const hotel = '<p>Öppettider Spa:</p><p>mån - tors 07 - 21</p>';
+  const card = '<div class="block-column__inner"><div class="block-module--heading"><h3>Spaentré</h3></div>'
+    + '<p>4h spa &amp; gym</p><p>Sön – Tors kl. 09:00 – 21:00</p><p>Fre – Lör kl. 09:00 – 23:00</p>'
+    + '<a href="https://stenungsbaden.try.be/items/662a5235fbba40f4c604ff99/spa-dag-kvall">Boka</a></div>';
+  const html = '<main>' + hotel + card + '</main>';
   const section = read("stenungsbaden-bluewater-spa", html);
-  assert.deepEqual(weekOf(section)[0], [{ start: 420, end: 1260 }]);
-  assert.deepEqual(weekOf(section)[4], [{ start: 420, end: 1380 }]);
-  assert.deepEqual(weekOf(section)[6], [{ start: 420, end: 1260 }]);
+  assert.deepEqual(weekOf(section)[0], [{ start: 540, end: 1260, restricted: true, publicBookable: true }]);
+  assert.deepEqual(weekOf(section)[4], [{ start: 540, end: 1380, restricted: true, publicBookable: true }]);
+  assert.deepEqual(weekOf(section)[6], weekOf(section)[0]);
+  assert.equal(section.reservationOnly, true);
+  assert.throws(() => read("stenungsbaden-bluewater-spa", html.replace("4h spa &amp; gym", "Hotellgäster")),
+    /Unrecognized published spa timetable/u);
 });
 
 test("VIDA Spa publishes Mon-Thu 11-22, Fri-Sat 11-23, Sun 11-17 plus Christmas exceptions", () => {
