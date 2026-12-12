@@ -34,6 +34,25 @@ Every newly discovered facility needs a real photo of that exact venue before ca
 - Verify that gallery() contains the credited photo and facilityThumbnails() selects it for a card using the full market in src/photos.ts. Use an explicit cover when needed. Run node scripts/check-new-venue-photos.mjs origin/main before handoff.
 - After publication the maintainer checks the live cardThumbnails mapping, confirms the hosted WebP loads and verifies the Photos tab and source credit on mobile. Count uncovered facilities separately from failed uploads.
 
+## Grouped assignments for each hourly run
+
+Isaac owns Sweden (se). Musse owns Finland (fi, excluding Åland). Codex owns no, dk, is and ax, shared code, reviews and publishing. Keep existing schedules, PR rules and deadlines. Do not start a second coordinator or another AI service.
+
+Before assigning workers, read the current main version of this guide. Use the private [grouped research report](http://127.0.0.1:5187/research.json) only on the dashboard PC. On a separate VM, generate the same assignment format locally. The following example is for Musse. Isaac substitutes se and his worker name.
+
+```sh
+node scripts/audit-collection.mjs --live --market=fi
+node scripts/research-worker.mjs --market=fi
+node scripts/research-worker.mjs --market=fi --claim=musse-filters --field=sauna
+node scripts/research-worker.mjs --market=fi --claim=musse-hours --field=hours
+```
+
+- Run the live audit once per round from an updated checkout. The coordinator alone claims each family once, then forwards the entire JSON result to a named worker. Select fields in rotation, omit the field for the highest remaining priority. For a dashboard report add `--input=reports/collection-dashboard/research.json`. Use the same private `--out` directory across rounds. Do not send private files to GitHub.
+- Claims are local to that directory. Check active PRs and handoffs first. A family is exclusive for an hour. Identical assignments cool down for a day. A null result means no eligible family for this filter. Rotate fields or investigate discovery leads. Carry unfinished assignments in the handoff even after the lease expires.
+- Keep one operator with one worker. Check every linked facility separately, including exceptions, admission, hours, dimensions, temperatures, filters, accessibility and credited photos. Do not infer the same answer across venues. Record which sections changed, which were rechecks, and unresolved questions with URLs and next dates.
+- For related links, run `node scripts/research-worker.mjs --market=fi --discover` once if needed. Review the [registry comparison](registry-discovery.md) and [document tools](document-review.md). Treat inventories, text recognition and link changes as leads. Require dated operator evidence and replay the real importer. Hand off unsupported OCR, shared collectors and live-server checks to Codex.
+- When a VM cannot fetch the live catalogue or is still on an older branch, keep the current assignments and last handoff, report the limitation and use the new commands at the next clean synchronization. Never overwrite local work to update tooling.
+
 ## Team procedure
 
 1. **Check ownership before editing.** Use separate checkouts for Isaac and Musse. Fetch origin/main, inspect the current branch, dirty files, recent commits, open PRs and last handoff. Preserve unfinished work. If the previous run is still active, leave its files and assignments alone. Do not start a second writer in the same checkout. If the branch or scope is unclear, do read-only research and flag the conflict.

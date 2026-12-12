@@ -11,6 +11,11 @@ import { text } from "node:stream/consumers";
 import { applyFollowups } from "./collection-followup.mjs";
 import { discovery } from "./collection-discovery.mjs";
 
+import { plan, monitorEvents } from "./research-plan.mjs";
+import { publishedOutcomes } from "./research-outcomes.mjs";
+import { facilityThumbnails } from "../src/photos.ts";
+import { pathId } from "./collection-receipts.mjs";
+
 const server = process.env.SWIM_LOCAL_DASHBOARD === "1";
 const args = process.argv.slice(2);
 const option = key => args.find(v => v.startsWith("--" + key + "="))?.split("=")[1];
@@ -41,7 +46,7 @@ async function published(code) {
   if (c.generatedAt !== p.generatedAt) throw Error("Release mismatch " + code);
   return { catalogue: c, release: p.release, publishedAt: p.publishedAt };
 }
-const results = [];
+const results = [], publishedData = [];
 const captured = new Map();
 const baseline = option("previous") ? await json(join(option("previous"),"summary.json")).catch(error => {
   if (error.code === "ENOENT") return [];
@@ -65,6 +70,12 @@ if (db) {
     const unassigned = new Set(prior.hoursWithoutRoute);
     report.summary.newHoursWithoutRoute = report.summary.hoursWithoutRoute.filter(id => !unassigned.has(id));
   }
+  const covers = facilityThumbnails(c.facilities);
+  report.photoGaps = new Set(c.facilities.filter(f=>!f.sections.some(s=>{
+    const cover = covers.get(s.id);
+    return cover?.source && cover.publisher && (!live || c.cardThumbnails?.[cover.url]);
+  })).map(f=>f.id));
+  if (server && publication) publishedData.push(publication);
   if (capture) captured.set(code, c);
   report.discovery = discovery(c, report.registry);
   if (publication) {
@@ -74,12 +85,44 @@ if (db) {
   report.summary.compared = Boolean(previous);
   results.push(report);
 }
+const research = {at:now.toISOString(),markets:[],outcomes:[]};
+let events = [];
 if (server && live) {
-  const receipts = journalReceipts(await text(process.stdin));
+  const journal = await text(process.stdin);
+  const receipts = journalReceipts(journal);
+  events = monitorEvents(journal, now);
+  research.outcomes = await publishedOutcomes(publishedData,"reports/research",now);
+  for (const {catalogue} of publishedData) {
+    const code = catalogue.market ?? "se";
+    const facilities = catalogue.facilities.map(({id,name,municipality,sections})=>({
+      id,name,municipality,sections:sections.map(s=>({name:s.name,location:s.location}))
+    }));
+    await writeFile("reports/research/current-"+code+".json",JSON.stringify({market:code,facilities}),{mode:0o600});
+  }
   for (const result of results) {
     result.receipts = matchReceipts(result, receipts);
     await applyFollowups(result.queue, now);
   }
+}
+for (const result of results) {
+  const code = result.summary.market;
+  if (db) events = (result.sourceChanges??[]).flatMap(c=>c.fields.map(field=>({
+    market:code,pathId:pathId(c.url),time:Date.parse(c.at),change:true,field
+  })));
+  if (!server) await applyFollowups(result.queue,now);
+  const assignments = plan(result,events,now);
+  const signals = events.filter(e=>e.market===code);
+  const item = {market:code,assignments,
+    changed:signals.filter(e=>e.change).length,leads:signals.filter(e=>!e.change).length,
+    deferred:result.queue.filter(q=>q.deferredUntil).length,
+    reopened:result.queue.filter(q=>q.reopened).length};
+  if (server) {
+    for (const [key,file] of [["inventory","registry-"+code],["siblings","siblings-"+code],["documents","documents-"+code]]) {
+      try { item[key]=await json("reports/research/"+file+".json"); }
+      catch (error) { if (error.code!=="ENOENT") console.warn("Unavailable",file); }
+    }
+  }
+  research.markets.push(item);
 }
 await mkdir(directory, { recursive: true });
 const out = (name, data) => writeFile(join(directory, name), data, { mode: 0o600 });
@@ -105,7 +148,8 @@ await out("summary.json", JSON.stringify(summaries, null, 2));
 await out("registry.json", JSON.stringify(results.flatMap(r => r.registry)));
 await out("queue.json", JSON.stringify(queue));
 if (!db) await out("discovery.json", JSON.stringify(results.flatMap(r=>r.discovery)));
-if (db) await out("history.json", JSON.stringify({ runs: results[0].runs, downloads: results[0].downloads, repeated: results[0].repeated }));
+if (db) await out("history.json", JSON.stringify({ runs: results[0].runs, downloads: results[0].downloads, sourceChanges:results[0].sourceChanges, sourceLeads:results[0].sourceLeads, repeated: results[0].repeated }));
 if (server) await out("history.json", JSON.stringify(results.flatMap(r => r.receipts)));
-await out("index.html", dashboard(results, {live, db, server}));
+await out("research.json", JSON.stringify(research));
+await out("index.html", dashboard(results, {live, db, server, research}));
 console.log(directory + "/index.html");
