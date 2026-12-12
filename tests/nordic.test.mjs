@@ -1562,3 +1562,30 @@ test("Finnish refresh publishes a low-coverage run: the refreshed venue updates,
     assert.equal(byId.get(id).sources.hours.checkedAt, prior.get(id).sources.hours.checkedAt);
   }
 });
+
+test("Finnish reviewed admission fills only a missing, matching section and preserves price evidence", async () => {
+  const snapshot = await pilot("fi");
+  const facility = snapshot.facilities.find(f => f.id === "fi-flamingo-spa");
+  const reviewedSeed = { ...snapshot, cardThumbnails: undefined, facilities: [facility] };
+  const prior = structuredClone(reviewedSeed);
+  const [spa, water] = prior.facilities[0].sections;
+  delete water.admission;
+  spa.admission[0].prices = ["Previously verified tariff"];
+  const refresh = seed => refreshNordicCatalogue(prior, { reviewedSeed: seed,
+    now: new Date("2026-12-13T10:00:00Z"), canStartSource: () => false });
+  const result = await refresh(reviewedSeed);
+  const [updatedSpa, updatedWater] = result.facilities[0].sections;
+  assert.deepEqual(updatedSpa.admission, spa.admission);
+  assert.deepEqual(updatedWater.admission, facility.sections[1].admission);
+  assert.ok(updatedWater.admission.length);
+  assert.equal(water.admission, undefined);
+  for (const change of [
+    f => { f.name = "Other venue"; },
+    f => { f.sections[1].name = "Other section"; },
+    f => { f.sections[1].admission[0].checkedAt = "2027-01-01T10:00:00Z"; },
+  ]) {
+    const seed = structuredClone(reviewedSeed);
+    change(seed.facilities[0]);
+    assert.equal((await refresh(seed)).facilities[0].sections[1].admission, undefined);
+  }
+});
