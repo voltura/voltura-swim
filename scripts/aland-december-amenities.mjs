@@ -2,6 +2,13 @@
 // separately reserved with the smoke sauna, as explained in the venue's
 // visit notes. The operator's guest schedules do not establish public hours.
 export const alandDecemberPages = [
+  // The gym is on site. Non-residents can pay separately at /aktiviteter/uthyrning-tjanster.
+  ["ax-karingsund-resort", {
+    website: "https://www.karingsund.ax/aktiviteter/bastu-bad-chillax",
+    url: "https://www.karingsund.ax/grupp-konferens/skol-sportgrupper/sportgrupper",
+    title: "Sportgrupper | Käringsund Resort & Conference", heading: "Sportgrupper",
+    proof: { gym: "Njut av vårt eget gym som ligger i receptionsbyggnaden." },
+  }],
   ["ax-mariebad", {
     website: "https://www.mariehamn.ax/idrott-och-fritid/badhuset-mariebad",
     url: "https://www.motion.ax/grupptraning/vattengymnastik",

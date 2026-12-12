@@ -5,6 +5,9 @@ import { amenityPages, applyAmenityPage } from "../scripts/nordic-amenity-pages.
 
 const seed = JSON.parse(await readFile(new URL("../public/pilots/ax/catalog.v1.json", import.meta.url), "utf8"));
 const fixtures = [
+  ["ax-karingsund-resort", "sportgrupper", "gym",
+    "<title>Sportgrupper | Käringsund Resort &amp; Conference</title><h1>Sportgrupper</h1>",
+    "Njut av vårt eget gym som ligger i receptionsbyggnaden."],
   ["ax-mariebad", "vattengymnastik", "classes",
     "<title>Vattengymnastik | Ålands Motionsförening</title><h1>Vattengymnastik</h1>",
     "Vattenpilates ordnas i terapibassängen på Mariebad"],
@@ -31,6 +34,7 @@ for (const [id, slug, field, header, statement] of fixtures) {
     const section = structuredClone(before);
     const apply = (body, time = checkedAt) => applyAmenityPage(page, section, header + "<main>" + body + "</main>", time);
     apply("<p hidden>" + statement + "</p>");
+    if (slug === "sportgrupper") apply("Idrottsparken i Mariehamn har ett utegym.");
     if (slug === "vattengymnastik") apply(statement.replace("Mariebad", "Godby"));
     if (slug === "mat-dryck") apply(statement.replace("Savoy", "Adlon"));
     if (slug === "aktiviteter") apply("Med privat bastu och/eller jacuzzi i de flesta enheter");
