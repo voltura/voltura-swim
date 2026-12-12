@@ -25,6 +25,7 @@ import { botkyrkaPoolDetails, collectActicPoolTemperature, ekeroPoolDetails, hag
 import { norrtaljePoolDetails } from "./norrtalje-pools.mjs";
 import { collectLarslundaCompetition } from "./larslunda-holiday.mjs";
 import { salaWinterMondays } from "./sala-winter-holidays.mjs";
+import { ljungbyWinterEdition } from "./ljungby-winter-edition.mjs";
 import { sodertornClosedHolidays, varbyHoursDetails, varbyPoolDetails, varbyReception } from "./varby.mjs";
 import { collectActicLaneCalendar, collectMorbybadetCalendar, collectSydpoolenDetails } from "./sydpoolen.mjs";
 import { fetchHjortvikenPass, parseHjortvikenPass } from "./hjortviken.mjs";
@@ -15160,7 +15161,7 @@ function ljungbyInterruptions(windows, interruptions, note) {
   }), windows);
 }
 
-function parseLjungbyIndoor($, _venue, source, today) {
+function parseLjungbyIndoor($, venue, source, today) {
   const table = heading($, "^Öppettider$").next("table");
   const specs = [
     { label: "Simhall", kind: "swim", poolKind: "lap", poolLength: 25 },
@@ -15176,6 +15177,7 @@ function parseLjungbyIndoor($, _venue, source, today) {
   }), source));
   const exceptions = [];
   const notices = [];
+  if (ljungbyWinterEdition($, venue, source, today, hours, exceptions, notices)) return { hours, exceptions, notices };
   const special = heading($, "^Avvikande öppettider").next("ul").children("li");
   for (const published of special.toArray().map(node => lines($, node).join(" "))) {
     const text = published.replace(/\.$/u, "");

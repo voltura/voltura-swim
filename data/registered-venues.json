@@ -5723,6 +5723,21 @@
   },
   {
     "id": "kalarne-simhall",
+    "visitPages": [
+      {
+        "url": "https://pro.se/distrikt/jamtland/kommun/bracke/pro-kalarnebygden/vara-aktiviteter/aktivitet?id=257609",
+        "title": "PRO:s vattengymnastik i Kälarne simhall",
+        "selector": "main h1",
+        "requiredText": "^Vattengymnastik Kälarne simhall$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Tillträde till dusch och omklädningsrum TIDIGAST kl[.] 14:30[.] Bastu finns[.]$",
+            "text": "Bastu finns vid PRO:s vattengymnastik. Tillgång vid öppet bad är inte bekräftad."
+          }
+        ]
+      }
+    ],
     "name": "Kälarne simhall",
     "municipalityCode": "2305",
     "operator": "Bräcke kommun",
@@ -6262,6 +6277,21 @@
   },
   {
     "id": "lillpitepoolen",
+    "visitPages": [
+      {
+        "url": "https://www.pitea.se/invanare/fritid-kultur/fritid-och-natur/idrottsanlaggningar-och-lokaler/lokaler/lokaler-for-uthyrning/lillpite---lillpite-if/",
+        "title": "Piteå kommuns uppgifter om Lillpite IF",
+        "selector": "h1",
+        "requiredText": "^Lillpite - Lillpite IF$",
+        "rules": [
+          {
+            "selector": ".mainbody h3:contains('Används till') + p",
+            "pattern": "^Föreningsmöten, fester, träningsläger, bingo,\\s*utomhuspool 25x6 m$",
+            "text": "Utomhusbassängen är 25 × 6 meter."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.lillpite.se/project/lillpite-idrottsforening/",
       "selector": ".et_pb_text_inner p:contains('öppnar vi utomhuspoolen')",
@@ -40446,6 +40476,31 @@
   },
   {
     "id": "svegsbadet",
+    "visitPages": [
+      {
+        "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/svegsbadet.html",
+        "title": "Ordningsregler och säkerhetsföreskrifter",
+        "selector": "main h1",
+        "requiredText": "^Svegsbadet$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Kassan stänger 30 minuter före stängningstid[.]$",
+            "text": "Kassan stänger 30 minuter före stängning."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Simhallen låses 30 minuter efter stängning[.]$",
+            "text": "Simhallen låses 30 minuter efter stängning."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Pris: Ordinarie entré plus 20 kronor för vattengympan[.]$",
+            "text": "Vattengympa kostar 20 kr utöver ordinarie entré."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/svegsbadet.html",
       "keys": ["cafe"],
@@ -40503,6 +40558,31 @@
   },
   {
     "id": "hede-simhall",
+    "visitPages": [
+      {
+        "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/simhallen-i-hede.html",
+        "title": "Ordningsregler och säkerhetsföreskrifter",
+        "selector": "main h1",
+        "requiredText": "^Simhallen i Hede$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Kassan stänger 20 minuter före stängningstid[.]$",
+            "text": "Kassan stänger 20 minuter före stängning."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Simhallen låses 30 minuter efter stängning[.]$",
+            "text": "Simhallen låses 30 minuter efter stängning."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Barn 0-2 år \\(gratis\\)$",
+            "text": "Barn 0–2 år badar gratis."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.korpen.se/korpenhede/aktiviteter/vattentraning/",
@@ -40530,6 +40610,31 @@
   },
   {
     "id": "lillhardals-simhall",
+    "visitPages": [
+      {
+        "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/simhall-lillhardal.html",
+        "title": "Ordningsregler och säkerhetsföreskrifter",
+        "selector": "main h1",
+        "requiredText": "^Simhallen i Lillhärdal$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Kassan stänger 20 minuter före stängningstid[.]$",
+            "text": "Kassan stänger 20 minuter före stängning."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Simhallen låses 30 minuter efter stängning[.]$",
+            "text": "Simhallen låses 30 minuter efter stängning."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Barn 0-2 år \\(gratis\\)$",
+            "text": "Barn 0–2 år badar gratis."
+          }
+        ]
+      }
+    ],
     "photoSources": [{
       "url": "https://www.lillhardal.se/service",
       "publisher": "Lillhärdal",
@@ -40558,6 +40663,36 @@
   },
   {
     "id": "ytterhogdals-simhall",
+    "visitPages": [
+      {
+        "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/simhallen-i-ytterhogdal.html",
+        "title": "Ordningsregler och säkerhetsföreskrifter",
+        "selector": "main h1",
+        "requiredText": "^Simhallen i Ytterhogdal$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Kassan stänger 20 minuter före stängningstid[.]$",
+            "text": "Kassan stänger 20 minuter före stängning."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Simhallen låses 30 minuter efter stängning[.]$",
+            "text": "Simhallen låses 30 minuter efter stängning."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Barn 0-2 år \\(gratis\\)$",
+            "text": "Barn 0–2 år badar gratis."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Max fyra icke simkunniga barn per simkunnig vuxen \\(18 år\\)[.]$",
+            "text": "Högst fyra barn som inte kan simma per simkunnig vuxen (18 år)."
+          }
+        ]
+      }
+    ],
     "photoSources": [
       {
         "url": "https://www.instagram.com/hogdalsbygden/p/De8yBzUthET/",
@@ -42728,6 +42863,21 @@
   },
   {
     "id": "sundinska-vreten",
+    "visitPages": [
+      {
+        "url": "https://vastmanland.rbu.se/bad/",
+        "title": "RBU:s bad och anmälan",
+        "selector": "article .prose p:has(> strong:contains(\"Dag: Tisdagar\")) > strong",
+        "requiredText": "^Tid: 18:00\\. Då träffas vi alla för ombyte, och inget insläpp efter det, entrédörren låses\\.$",
+        "rules": [
+          {
+            "selector": "article .prose p:has(> strong:contains(\"Dag: Tisdagar\"))",
+            "pattern": "^Vi har sedan möjlighet att bada fram till kl\\.19:15\\.$",
+            "text": "RBU anger samling 18.00 på tisdagar. Därefter låses entrén; badet avslutas 19.15. Kontakta RBU om aktuella tillfällen."
+          }
+        ]
+      }
+    ],
     "name": "Sundinska Vreten",
     "operator": "Region Västmanland",
     "municipalityCode": "1980",
