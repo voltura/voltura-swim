@@ -102,6 +102,10 @@ test("Laugarvatn and Fontana keep their own last-good hours when their sources f
     },
   });
   assert.deepEqual(result.facilities, catalogue.facilities);
-  assert.deepEqual(hits, ["https://fontana.is/hours-and-prices", laugarvatnPoolUrl, laugarvatnPdfUrl]);
+  // A failed café check must not suppress the independent, stricter timetable request.
+  const fontana = "https://fontana.is/hours-and-prices";
+  assert.deepEqual(hits, [fontana, fontana, laugarvatnPoolUrl, laugarvatnPdfUrl]);
+  assert.ok(reports.some(line => line.includes("filters") && line.includes(fontana)));
+  assert.ok(reports.some(line => !line.includes("filters") && line.includes(fontana)));
   assert.ok(reports.some(line => /PDF changed/u.test(line)));
 });

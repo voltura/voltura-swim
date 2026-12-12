@@ -101,6 +101,9 @@ test("The Danish refresh publishes Lyngby's closure without creating reopening h
   const refreshed = await refreshNordicCatalogue({ ...snapshot, cardThumbnails: undefined, facilities: [venue] }, {
     now,
     fetchImpl: async requested => {
+      if (requested === "https://lyngbyidraetsby.ltk.dk/svoemmehal") {
+        return new Response("<title>Svømmehal</title><p>babybassin samt infrarød sauna.</p>");
+      }
       assert.equal(requested, url);
       return new Response(lyngbyHtml);
     },
@@ -108,6 +111,7 @@ test("The Danish refresh publishes Lyngby's closure without creating reopening h
   });
   const [facility] = refreshed.facilities;
   const [section] = facility.sections;
+  assert.equal(section.amenities.sauna.available, true);
   assert.equal(section.closure.from, "2026-12-10");
   assert.equal(section.closure.to, "2027-07-31");
   assert.match(section.closure.text, /august 2027/u);

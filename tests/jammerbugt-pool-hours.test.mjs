@@ -28,9 +28,10 @@ async function refresh(input = seed, { rewrite, reject, at = now } = {}) {
       if (reject === url) return new Response("Not found", { status: 404 });
       assert.ok(fixtures[url], url);
       const html = rewrite?.(url, fixtures[url]) ?? fixtures[url];
-      // The Aabybro schedule excerpt omits the page identity used by the filter reader.
-      const identity = url === aaby.url
-        ? "<title>DGI Badet - DGI Huset Aabybro</title><h1>Svøm en tur i DGI Badet</h1>" : "";
+      // Preserve the page identities without adding new amenity claims to these schedule excerpts.
+      const identity = url === aaby.url ? "<title>DGI Badet - DGI Huset Aabybro</title><h1>Svøm en tur i DGI Badet</h1>"
+        : url === fj.url ? "<title>Fjerritslev svømmehal -</title>"
+        : url === jets.url ? "<title>ÅBNINGSTID – Jetsmark Idrætscenter</title><h1>ÅBNINGSTID</h1>" : "";
       return new Response(identity + html, { headers: { "content-type": "text/html" } });
     },
   });
