@@ -339,7 +339,7 @@ Söker efter din position…|Tillbaka till baden|Öppettider|Bassänger och utbu
 Vanligtvis fler besökare|{operator} uppger att fler besöker simhallarna på kvällar och helger.|Officiella källor|Kontrollerad {date}|Bilder|Bildkälla|Bilden kunde inte hämtas.|Öppna original|Föregående|Nästa|Pass och bokning|Dela|Länken kopierades
 Alternativ i närheten|Språk|Automatiskt|Färgläge|Tema|System|Ljust|Mörkt|Östersjö|Skiffer|Sand
 Installera app|Öppna Dela i Safari, välj Lägg till på hemskärmen och aktivera Öppna som webbapp.|Öppna menyn i Chrome och välj Installera app eller Lägg till på startskärmen.|Kartbilden är inte tillgänglig. Du kan använda listan eller öppna vägbeskrivningen.|Bassängområde|Alla|Karta över simhallar|Källa från {operator}|Tillträde|{count} bassänger|Badet hittades inte.
-Vägbeskrivning saknas|Datum|Simning|Kopiera länken från adressfältet.|Uppgifterna kan vara inaktuella.|Senast kontrollerad {date}|Visa tider|Dagens inpassering|Sista inpassering|Säsongsöppen bassäng
+Vägbeskrivning saknas|Datum|Simning|Kopiera länken från adressfältet.|Uppgifterna kan vara inaktuella.|Senast kontrollerad {date}|Visa tider|Dagens öppettider|Sista inpassering|Säsongsöppen bassäng
 Vissa bad kan saknas i filtrerade resultat.|Så fungerar filtren|Ett bad kan ha **till exempel en bastu** även om vi saknar uppgift om det. Prova att ta bort ett filter för att se fler bad.`,
   da: `Find et sted at svømme|Svømmehaller og bassiner i Sverige|Søg efter navn, adresse eller område|Åbent nu|Filtre|Liste|Kort|{count} resultater|{count} resultat|Sortering|Navn (A–Å)|Nærmest
 Åbent til {time}|Åbner {day} kl. {time}|Åbner kl. {time}|Lukket|Åbningstider ikke bekræftet|I dag|Rutevejledning|Indstillinger|Ryd filtre|Luk|Fjern {filter}
@@ -349,7 +349,7 @@ Finder din placering…|Tilbage til svømmehaller|Åbningstider|Bassiner og faci
 Normalt flere besøgende|{operator} melder om flere besøg om aftenen og i weekender.|Officielle kilder|Kontrolleret {date}|Billeder|Billedkilde|Billedet kunne ikke indlæses.|Åbn original|Forrige|Næste|Hold og booking|Del|Link kopieret
 Alternativ i nærheden|Sprog|Automatisk|Farvetilstand|Tema|System|Lys|Mørk|Østersø|Skifer|Sand
 Installer app|Åbn Del i Safari, vælg Føj til hjemmeskærm og Åbn som webapp.|Åbn menuen i Chrome og vælg Installer app eller Føj til startskærm.|Kortet er ikke tilgængeligt. Brug listen eller åbn rutevejledning.|Bassinområde|Alle|Kort over svømmehaller|Kilde fra {operator}|Adgang|{count} bassiner|Svømmehallen blev ikke fundet.
-Rutevejledning ikke tilgængelig|Dato|Svømning|Kopiér linket fra adresselinjen.|Oplysningerne kan være forældede.|Sidst kontrolleret {date}|Vis tider|Adgang i dag|Sidste adgang|Sæsonbassin
+Rutevejledning ikke tilgængelig|Dato|Svømning|Kopiér linket fra adresselinjen.|Oplysningerne kan være forældede.|Sidst kontrolleret {date}|Vis tider|Åbningstider i dag|Sidste adgang|Sæsonbassin
 Nogle svømmehaller vises muligvis ikke, når du bruger filtre.|Sådan virker filtrene|En svømmehal kan have **for eksempel en sauna**, selv om vi ikke har fået det bekræftet. Prøv at fjerne et filter for at se flere svømmehaller.`,
   de: `Finde ein Schwimmbad|Schwimmbäder in Schweden|Nach Name, Adresse oder Stadtteil suchen|Jetzt geöffnet|Filter|Liste|Karte|{count} Ergebnisse|{count} Ergebnis|Sortierung|Name (A–Z)|In der Nähe
 Geöffnet bis {time}|Öffnet {day} um {time}|Öffnet um {time}|Geschlossen|Öffnungszeiten unbestätigt|Heute|Route|Einstellungen|Filter zurücksetzen|Schließen|{filter} entfernen
@@ -359,7 +359,7 @@ Standort wird ermittelt…|Zurück zu den Bädern|Öffnungszeiten|Becken und Aus
 Meist stärker besucht|{operator} meldet mehr Besuche am Abend und am Wochenende.|Offizielle Quellen|Geprüft {date}|Fotos|Bildquelle|Dieses Foto konnte nicht geladen werden.|Original öffnen|Zurück|Weiter|Kurse und Buchung|Teilen|Link kopiert
 Alternative in der Nähe|Sprache|Automatisch|Farbmodus|Design|System|Hell|Dunkel|Ostsee|Schiefer|Sand
 App installieren|Öffne in Safari Teilen und wähle Zum Home-Bildschirm und Als Web-App öffnen.|Öffne das Menü in Chrome und wähle App installieren oder Zum Startbildschirm hinzufügen.|Karte nicht verfügbar. Du kannst die Liste oder die Route öffnen.|Beckenbereich|Alle|Karte der Schwimmbäder|Quelle von {operator}|Zugangsdetails|{count} Becken|Schwimmbad nicht gefunden.
-Route nicht verfügbar|Datum|Schwimmen|Link aus der Adressleiste kopieren.|Die Angaben sind möglicherweise veraltet.|Zuletzt geprüft {date}|Zeiten anzeigen|Einlass heute|Letzter Einlass|Saisonbecken
+Route nicht verfügbar|Datum|Schwimmen|Link aus der Adressleiste kopieren.|Die Angaben sind möglicherweise veraltet.|Zuletzt geprüft {date}|Zeiten anzeigen|Öffnungszeiten heute|Letzter Einlass|Saisonbecken
 Einige Schwimmbäder fehlen möglicherweise in den gefilterten Ergebnissen.|So funktionieren die Filter|Ein Schwimmbad kann **zum Beispiel eine Sauna** haben, auch wenn uns dazu keine Angaben vorliegen. Entferne einen Filter, um mehr Schwimmbäder zu sehen.`,
   es: `Encuentra dónde nadar|Piscinas en Suecia|Busca por nombre, dirección o barrio|Abierto ahora|Filtros|Lista|Mapa|{count} resultados|{count} resultado|Ordenar|Nombre (A–Z)|Más cerca
 Abierto hasta las {time}|Abre {day} a las {time}|Abre a las {time}|Cerrado|Horario sin confirmar|Hoy|Cómo llegar|Ajustes|Borrar filtros|Cerrar|Quitar {filter}
@@ -369,7 +369,7 @@ Buscando tu ubicación…|Volver a las piscinas|Horarios|Piscinas y servicios|Pr
 Suele haber más gente|{operator} registra más visitas por las tardes y los fines de semana.|Fuentes oficiales|Comprobado {date}|Fotos|Fuente de la foto|No se pudo cargar esta foto.|Abrir original|Anterior|Siguiente|Clases y reservas|Compartir|Enlace copiado
 Alternativa cercana|Idioma|Automático|Modo de color|Tema|Sistema|Claro|Oscuro|Báltico|Pizarra|Arena
 Instalar aplicación|En Safari, abre Compartir, Añadir a pantalla de inicio y Abrir como app web.|En Chrome, abre el menú y elige Instalar aplicación o Añadir a pantalla de inicio.|El mapa no está disponible. Puedes usar la lista o abrir la ruta.|Zona de piscinas|Todas|Mapa de piscinas|Fuente de {operator}|Información de acceso|{count} piscinas|Piscina no encontrada.
-Ruta no disponible|Fecha|Natación|Copia el enlace de la barra de direcciones.|La información puede estar desactualizada.|Última comprobación {date}|Ver horarios|Acceso hoy|Última entrada|Piscina de temporada
+Ruta no disponible|Fecha|Natación|Copia el enlace de la barra de direcciones.|La información puede estar desactualizada.|Última comprobación {date}|Ver horarios|Horario de hoy|Última entrada|Piscina de temporada
 Es posible que algunas piscinas no aparezcan al aplicar filtros.|Cómo funcionan los filtros|Una piscina puede tener, **por ejemplo, una sauna**, aunque no lo hayamos confirmado. Prueba a quitar un filtro para ver más piscinas.`,
   fr: `Trouvez où nager|Piscines en Suède|Rechercher par nom, adresse ou quartier|Ouvert maintenant|Filtres|Liste|Carte|{count} résultats|{count} résultat|Tri|Nom (A–Z)|Les plus proches
 Ouvert jusqu’à {time}|Ouvre {day} à {time}|Ouvre à {time}|Fermé|Horaires non confirmés|Aujourd’hui|Itinéraire|Paramètres|Effacer les filtres|Fermer|Retirer {filter}
@@ -379,7 +379,7 @@ Recherche de votre position…|Retour aux piscines|Horaires|Bassins et équipeme
 Habituellement plus fréquenté|{operator} signale plus de visites le soir et le week-end.|Sources officielles|Vérifié {date}|Photos|Source de la photo|Impossible de charger cette photo.|Ouvrir l’original|Précédent|Suivant|Cours et réservation|Partager|Lien copié
 Autre piscine à proximité|Langue|Automatique|Mode de couleur|Thème|Système|Clair|Sombre|Baltique|Ardoise|Sable
 Installer l’application|Dans Safari, ouvrez Partager, choisissez Sur l’écran d’accueil et activez Ouvrir comme app web.|Dans Chrome, ouvrez le menu puis choisissez Installer l’application ou Ajouter à l’écran d’accueil.|Carte indisponible. Vous pouvez consulter la liste ou ouvrir l’itinéraire.|Espace de baignade|Tous|Carte des piscines|Source de {operator}|Conditions d’accès|{count} bassins|Piscine introuvable.
-Itinéraire indisponible|Date|Natation|Copiez le lien dans la barre d’adresse.|Les informations peuvent être périmées.|Dernière vérification {date}|Voir les horaires|Admission aujourd’hui|Dernière admission|Bassin saisonnier
+Itinéraire indisponible|Date|Natation|Copiez le lien dans la barre d’adresse.|Les informations peuvent être périmées.|Dernière vérification {date}|Voir les horaires|Horaires du jour|Dernière admission|Bassin saisonnier
 Certaines piscines peuvent ne pas apparaître dans les résultats filtrés.|Comment fonctionnent les filtres|Une piscine peut **par exemple avoir un sauna** même si nous n’en avons pas la confirmation. Essayez de retirer un filtre pour voir plus de piscines.`,
   is: `Finndu sundlaug|Sundlaugar í Svíþjóð|Leitaðu eftir nafni, heimilisfangi eða hverfi|Opið núna|Síur|Listi|Kort|{count} niðurstöður|{count} niðurstaða|Röðun|Nafn (A–Ö)|Næst
 Opið til {time}|Opnar {day} kl. {time}|Opnar kl. {time}|Lokað|Opnunartími óstaðfestur|Í dag|Leiðarlýsing|Stillingar|Hreinsa síur|Loka|Fjarlægja {filter}
@@ -389,7 +389,7 @@ Finn staðsetningu þína…|Til baka í sundlaugar|Opnunartími|Laugar og aðst
 Yfirleitt fleiri gestir|{operator} segir að fleiri komi á kvöldin og um helgar.|Opinberar heimildir|Yfirfarið {date}|Myndir|Myndheimild|Ekki tókst að hlaða myndinni.|Opna frumrit|Fyrri|Næsta|Tímar og bókun|Deila|Tengill afritaður
 Annar kostur í nágrenninu|Tungumál|Sjálfvirkt|Litastilling|Þema|Kerfi|Ljóst|Dökkt|Eystrasalt|Skífa|Sandur
 Setja upp forrit|Opnaðu Deila í Safari, veldu Bæta við heimaskjá og Opna sem vefforrit.|Opnaðu valmyndina í Chrome og veldu Setja upp forrit eða Bæta við heimaskjá.|Kort er ótiltækt. Þú getur skoðað listann eða opnað leiðarlýsingu.|Laugarsvæði|Allar|Kort af sundlaugum|Heimild frá {operator}|Aðgangsupplýsingar|{count} laugar|Sundlaugin fannst ekki.
-Leiðarlýsing ótiltæk|Dagsetning|Sund|Afritaðu tengilinn úr veffangastikunni.|Upplýsingarnar kunna að vera úreltar.|Síðast yfirfarið {date}|Sjá tíma|Aðgangur í dag|Síðasti aðgangur|Árstíðabundin laug
+Leiðarlýsing ótiltæk|Dagsetning|Sund|Afritaðu tengilinn úr veffangastikunni.|Upplýsingarnar kunna að vera úreltar.|Síðast yfirfarið {date}|Sjá tíma|Opnunartími í dag|Síðasti aðgangur|Árstíðabundin laug
 Sumar sundlaugar birtast ef til vill ekki þegar þú notar síur.|Svona virka síurnar|Í sundlaug getur **til dæmis verið sána** þótt við höfum ekki fengið það staðfest. Prófaðu að fjarlægja síu til að sjá fleiri sundlaugar.`,
   it: `Trova dove nuotare|Piscine in Svezia|Cerca per nome, indirizzo o quartiere|Aperto ora|Filtri|Elenco|Mappa|{count} risultati|{count} risultato|Ordina|Nome (A–Z)|Più vicino
 Aperto fino alle {time}|Apre {day} alle {time}|Apre alle {time}|Chiuso|Orari non confermati|Oggi|Indicazioni|Impostazioni|Azzera filtri|Chiudi|Rimuovi {filter}
@@ -399,7 +399,7 @@ Ricerca della tua posizione…|Torna alle piscine|Orari|Vasche e servizi|Orari d
 Solitamente più affollato|{operator} rileva più visite la sera e nei fine settimana.|Fonti ufficiali|Verificato {date}|Foto|Fonte della foto|Impossibile caricare questa foto.|Apri originale|Precedente|Successiva|Corsi e prenotazioni|Condividi|Link copiato
 Alternativa nelle vicinanze|Lingua|Automatica|Modalità colore|Tema|Sistema|Chiara|Scura|Baltico|Ardesia|Sabbia
 Installa app|In Safari apri Condividi, scegli Aggiungi alla schermata Home e Apri come app web.|In Chrome apri il menu e scegli Installa app o Aggiungi a schermata Home.|Mappa non disponibile. Puoi consultare l’elenco o aprire le indicazioni.|Area piscine|Tutte|Mappa delle piscine|Fonte di {operator}|Dettagli di accesso|{count} vasche|Piscina non trovata.
-Indicazioni non disponibili|Data|Nuoto|Copia il link dalla barra degli indirizzi.|Le informazioni potrebbero essere obsolete.|Ultima verifica {date}|Vedi orari|Ingresso oggi|Ultimo ingresso|Vasca stagionale
+Indicazioni non disponibili|Data|Nuoto|Copia il link dalla barra degli indirizzi.|Le informazioni potrebbero essere obsolete.|Ultima verifica {date}|Vedi orari|Orari di oggi|Ultimo ingresso|Vasca stagionale
 Alcune piscine potrebbero non comparire nei risultati filtrati.|Come funzionano i filtri|Una piscina può avere **per esempio una sauna**, anche se non ne abbiamo conferma. Prova a rimuovere un filtro per vedere più piscine.`,
   ja: `泳げる場所を探す|スウェーデンのプール|施設名・住所・地区で検索|営業中|絞り込み|一覧|地図|{count} 件|{count} 件|並べ替え|施設名順|近い順
 {time} まで営業|{day} {time} に開館|{time} に開館|閉館中|営業時間未確認|今日|経路案内|設定|条件をクリア|閉じる|{filter} を削除
@@ -409,7 +409,7 @@ Alcune piscine potrebbero non comparire nei risultati filtrati.|Come funzionano 
 混みやすい時間帯|{operator}の報告では、夕方以降や週末に利用者が増えます。|公式情報源|{date} 確認|写真|写真の出典|写真を読み込めませんでした。|元の画像を開く|前へ|次へ|教室と予約|共有|リンクをコピーしました
 近くの代替施設|言語|自動|配色モード|テーマ|端末の設定|ライト|ダーク|バルト海|スレート|砂
 アプリをインストール|Safari の共有メニューで「ホーム画面に追加」を選び、「Webアプリとして開く」を有効にします。|Chrome のメニューで「アプリをインストール」または「ホーム画面に追加」を選びます。|地図を表示できません。一覧または経路案内をご利用ください。|プールエリア|すべて|プールの地図|{operator}の情報|利用条件|プール {count} 面|プールが見つかりませんでした。
-経路案内は利用できません|日付|水泳|アドレスバーからリンクをコピーしてください。|情報が古い可能性があります。|最終確認 {date}|時間を見る|今日の入場時間|最終入場|季節営業のプール
+経路案内は利用できません|日付|水泳|アドレスバーからリンクをコピーしてください。|情報が古い可能性があります。|最終確認 {date}|時間を見る|本日の営業時間|最終入場|季節営業のプール
 絞り込み結果に表示されないプールもあります。|絞り込みの仕組み|**たとえばサウナ**の有無を確認できていなくても、実際にはサウナがあるプールもあります。条件をひとつ外すと、ほかのプールも見つかることがあります。`,
   nl: `Vind een plek om te zwemmen|Zwembaden in Zweden|Zoek op naam, adres of wijk|Nu open|Filters|Lijst|Kaart|{count} resultaten|{count} resultaat|Sorteren|Naam (A–Z)|Dichtstbij
 Open tot {time}|Opent {day} om {time}|Opent om {time}|Gesloten|Openingstijden onbevestigd|Vandaag|Route|Instellingen|Filters wissen|Sluiten|{filter} verwijderen
@@ -419,7 +419,7 @@ Je locatie wordt gezocht…|Terug naar zwembaden|Openingstijden|Baden en voorzie
 Meestal drukker|{operator} meldt meer bezoeken in de avond en in het weekend.|Officiële bronnen|Gecontroleerd {date}|Foto’s|Fotobron|Deze foto kon niet worden geladen.|Open origineel|Vorige|Volgende|Lessen en reserveren|Delen|Link gekopieerd
 Alternatief in de buurt|Taal|Automatisch|Kleurmodus|Thema|Systeem|Licht|Donker|Oostzee|Leisteen|Zand
 App installeren|Open Deel in Safari en kies Zet op beginscherm en Open als webapp.|Open het menu in Chrome en kies App installeren of Toevoegen aan startscherm.|Kaart niet beschikbaar. Gebruik de lijst of open de route.|Badgedeelte|Alle|Kaart met zwembaden|Bron van {operator}|Toegangsgegevens|{count} baden|Zwembad niet gevonden.
-Route niet beschikbaar|Datum|Zwemmen|Kopieer de link uit de adresbalk.|De informatie kan verouderd zijn.|Laatst gecontroleerd {date}|Tijden bekijken|Toegang vandaag|Laatste toegang|Seizoensbad
+Route niet beschikbaar|Datum|Zwemmen|Kopieer de link uit de adresbalk.|De informatie kan verouderd zijn.|Laatst gecontroleerd {date}|Tijden bekijken|Openingstijden vandaag|Laatste toegang|Seizoensbad
 Sommige zwembaden ontbreken mogelijk in de gefilterde resultaten.|Zo werken de filters|Een zwembad kan **bijvoorbeeld een sauna** hebben, ook als we dat niet hebben kunnen bevestigen. Verwijder een filter om meer zwembaden te zien.`,
   nb: `Finn et sted å svømme|Svømmehaller og basseng i Sverige|Søk etter navn, adresse eller område|Åpent nå|Filtre|Liste|Kart|{count} treff|{count} treff|Sortering|Navn (A–Å)|Nærmest
 Åpent til {time}|Åpner {day} kl. {time}|Åpner kl. {time}|Stengt|Åpningstider ikke bekreftet|I dag|Veibeskrivelse|Innstillinger|Fjern filtre|Lukk|Fjern {filter}
@@ -429,7 +429,7 @@ Finner posisjonen din…|Tilbake til svømmehallene|Åpningstider|Basseng og fas
 Vanligvis travlere|{operator} melder om flere besøk om kvelden og i helgene.|Offisielle kilder|Kontrollert {date}|Bilder|Bildekilde|Bildet kunne ikke lastes.|Åpne original|Forrige|Neste|Trening og bestilling|Del|Lenke kopiert
 Alternativ i nærheten|Språk|Automatisk|Fargemodus|Tema|System|Lys|Mørk|Østersjøen|Skifer|Sand
 Installer app|Åpne Del i Safari, velg Legg til på Hjem-skjerm og Åpne som nettapp.|Åpne menyen i Chrome og velg Installer app eller Legg til på startskjermen.|Kartet er utilgjengelig. Se listen eller åpne veibeskrivelsen.|Bassengområde|Alle|Kart over svømmehaller|Kilde fra {operator}|Adgangsdetaljer|{count} basseng|Fant ikke svømmehallen.
-Veibeskrivelse utilgjengelig|Dato|Svømming|Kopier lenken fra adresselinjen.|Opplysningene kan være utdaterte.|Sist kontrollert {date}|Vis tider|Adgang i dag|Siste innslipp|Sesongbasseng
+Veibeskrivelse utilgjengelig|Dato|Svømming|Kopier lenken fra adresselinjen.|Opplysningene kan være utdaterte.|Sist kontrollert {date}|Vis tider|Åpningstider i dag|Siste innslipp|Sesongbasseng
 Noen svømmehaller kan mangle i de filtrerte resultatene.|Slik fungerer filtrene|En svømmehall kan ha **for eksempel en badstue** selv om vi ikke har fått det bekreftet. Prøv å fjerne et filter for å se flere svømmehaller.`,
   pl: `Znajdź miejsce do pływania|Pływalnie w Szwecji|Szukaj według nazwy, adresu lub dzielnicy|Otwarte teraz|Filtry|Lista|Mapa|Wyniki: {count}|Wyniki: {count}|Sortuj|Nazwa (A–Z)|Najbliższe
 Otwarte do {time}|Otwarcie {day} o {time}|Otwarcie o {time}|Zamknięte|Godziny niepotwierdzone|Dzisiaj|Trasa|Ustawienia|Wyczyść filtry|Zamknij|Usuń {filter}
@@ -439,7 +439,7 @@ Ustalanie lokalizacji…|Wróć do pływalni|Godziny|Baseny i udogodnienia|Godzi
 Zwykle większy ruch|{operator} odnotowuje więcej wizyt wieczorami i w weekendy.|Oficjalne źródła|Sprawdzono {date}|Zdjęcia|Źródło zdjęcia|Nie udało się wczytać zdjęcia.|Otwórz oryginał|Poprzednie|Następne|Zajęcia i rezerwacja|Udostępnij|Skopiowano link
 Alternatywa w pobliżu|Język|Automatycznie|Tryb kolorów|Motyw|Systemowy|Jasny|Ciemny|Bałtyk|Łupek|Piasek
 Zainstaluj aplikację|W Safari wybierz Udostępnij, Dodaj do ekranu początkowego i Otwórz jako aplikację internetową.|W Chrome otwórz menu i wybierz Zainstaluj aplikację lub Dodaj do ekranu głównego.|Mapa niedostępna. Możesz użyć listy lub otworzyć trasę.|Strefa basenowa|Wszystkie|Mapa pływalni|Źródło – {operator}|Zasady dostępu|Baseny: {count}|Nie znaleziono pływalni.
-Brak trasy|Data|Pływanie|Skopiuj link z paska adresu.|Informacje mogą być nieaktualne.|Ostatnie sprawdzenie {date}|Pokaż godziny|Wstęp dzisiaj|Ostatnie wejście|Basen sezonowy
+Brak trasy|Data|Pływanie|Skopiuj link z paska adresu.|Informacje mogą być nieaktualne.|Ostatnie sprawdzenie {date}|Pokaż godziny|Godziny otwarcia dzisiaj|Ostatnie wejście|Basen sezonowy
 Niektóre baseny mogą nie pojawić się w wynikach po zastosowaniu filtrów.|Jak działają filtry|Na basenie może być **na przykład sauna**, nawet jeśli nie mamy potwierdzenia. Spróbuj usunąć filtr, aby zobaczyć więcej basenów.`,
   fi: `Löydä uimapaikka|Uimahallit ja altaat Ruotsissa|Hae nimellä, osoitteella tai alueella|Auki nyt|Suodattimet|Luettelo|Kartta|{count} tulosta|{count} tulos|Lajittele|Nimi (A–Ö)|Lähin
 Auki klo {time} asti|Avautuu {day} klo {time}|Avautuu klo {time}|Suljettu|Aukioloaikaa ei ole vahvistettu|Tänään|Reittiohjeet|Asetukset|Tyhjennä suodattimet|Sulje|Poista {filter}
@@ -449,7 +449,7 @@ Paikannetaan…|Takaisin uimapaikkoihin|Aukioloajat|Altaat ja palvelut|Tulevien 
 Yleensä vilkkaampaa|{operator} ilmoittaa kävijöitä olevan enemmän iltaisin ja viikonloppuisin.|Viralliset lähteet|Tarkistettu {date}|Kuvat|Kuvan lähde|Kuvaa ei voitu ladata.|Avaa alkuperäinen|Edellinen|Seuraava|Tunnit ja varaus|Jaa|Linkki kopioitu
 Vaihtoehto lähellä|Kieli|Automaattinen|Väritila|Teema|Järjestelmä|Vaalea|Tumma|Itämeri|Liuskekivi|Hiekka
 Asenna sovellus|Avaa Safarissa Jaa, valitse Lisää Koti-valikkoon ja avaa verkkosovelluksena.|Avaa Chromen valikko ja valitse Asenna sovellus tai Lisää aloitusnäyttöön.|Kartta ei ole käytettävissä. Voit avata luettelon tai reittiohjeet.|Allasalue|Kaikki|Uimapaikkojen kartta|Lähde – {operator}|Pääsyehdot|{count} allasta|Uimapaikkaa ei löytynyt.
-Reittiohje ei ole käytettävissä|Päivämäärä|Uinti|Kopioi linkki osoiteriviltä.|Tiedot voivat olla vanhentuneita.|Tarkistettu viimeksi {date}|Näytä ajat|Sisäänpääsy tänään|Viimeinen sisäänpääsy|Kausiallas
+Reittiohje ei ole käytettävissä|Päivämäärä|Uinti|Kopioi linkki osoiteriviltä.|Tiedot voivat olla vanhentuneita.|Tarkistettu viimeksi {date}|Näytä ajat|Aukioloajat tänään|Viimeinen sisäänpääsy|Kausiallas
 Osa uimapaikoista voi puuttua suodatetuista tuloksista.|Näin suodattimet toimivat|Uimapaikassa voi olla **esimerkiksi sauna**, vaikka meillä ei olisi siitä vahvistettua tietoa. Kokeile poistaa yksi suodatin, niin voit nähdä lisää uimapaikkoja.`,
   "pt-BR": `Encontre um lugar para nadar|Piscinas na Suécia|Busque por nome, endereço ou bairro|Aberto agora|Filtros|Lista|Mapa|{count} resultados|{count} resultado|Ordenar|Nome (A–Z)|Mais perto
 Aberto até {time}|Abre {day} às {time}|Abre às {time}|Fechado|Horário não confirmado|Hoje|Como chegar|Configurações|Limpar filtros|Fechar|Remover {filter}
@@ -459,7 +459,7 @@ Localizando você…|Voltar às piscinas|Horários|Piscinas e instalações|Hor�
 Geralmente mais movimentado|{operator} registra mais visitas à noite e nos fins de semana.|Fontes oficiais|Verificado {date}|Fotos|Fonte da foto|Não foi possível carregar esta foto.|Abrir original|Anterior|Próxima|Aulas e reservas|Compartilhar|Link copiado
 Alternativa próxima|Idioma|Automático|Modo de cor|Tema|Sistema|Claro|Escuro|Báltico|Ardósia|Areia
 Instalar aplicativo|No Safari, abra Compartilhar, escolha Adicionar à Tela de Início e Abrir como App da Web.|No Chrome, abra o menu e escolha Instalar aplicativo ou Adicionar à tela inicial.|Mapa indisponível. Você pode usar a lista ou abrir a rota.|Área de piscinas|Todas|Mapa das piscinas|Fonte de {operator}|Condições de acesso|{count} piscinas|Piscina não encontrada.
-Rota indisponível|Data|Natação|Copie o link da barra de endereços.|Os dados podem estar desatualizados.|Última verificação {date}|Ver horários|Entrada hoje|Última entrada|Piscina sazonal
+Rota indisponível|Data|Natação|Copie o link da barra de endereços.|Os dados podem estar desatualizados.|Última verificação {date}|Ver horários|Horário de hoje|Última entrada|Piscina sazonal
 Algumas piscinas podem não aparecer nos resultados filtrados.|Como funcionam os filtros|Uma piscina pode ter, **por exemplo, uma sauna**, mesmo que ainda não tenhamos confirmado essa informação. Experimente remover um filtro para ver mais piscinas.`,
   "pt-PT": `Encontre um local para nadar|Piscinas na Suécia|Pesquise por nome, morada ou bairro|Aberto agora|Filtros|Lista|Mapa|{count} resultados|{count} resultado|Ordenar|Nome (A–Z)|Mais perto
 Aberto até às {time}|Abre {day} às {time}|Abre às {time}|Fechado|Horário por confirmar|Hoje|Como chegar|Definições|Limpar filtros|Fechar|Remover {filter}
@@ -469,7 +469,7 @@ A localizar…|Voltar às piscinas|Horários|Piscinas e instalações|Horários 
 Normalmente mais movimentado|{operator} indica mais visitas à noite e aos fins de semana.|Fontes oficiais|Verificado {date}|Fotografias|Fonte da fotografia|Não foi possível carregar esta fotografia.|Abrir original|Anterior|Seguinte|Aulas e reservas|Partilhar|Ligação copiada
 Alternativa próxima|Idioma|Automático|Modo de cor|Tema|Sistema|Claro|Escuro|Báltico|Ardósia|Areia
 Instalar aplicação|No Safari, abra Partilhar, escolha Adicionar ao ecrã principal e Abrir como aplicação web.|No Chrome, abra o menu e escolha Instalar aplicação ou Adicionar ao ecrã principal.|Mapa indisponível. Pode consultar a lista ou abrir o percurso.|Área de piscinas|Todas|Mapa de piscinas|Fonte de {operator}|Condições de acesso|{count} piscinas|Piscina não encontrada.
-Percurso indisponível|Data|Natação|Copie a ligação da barra de endereços.|As informações podem estar desatualizadas.|Última verificação {date}|Ver horários|Entrada hoje|Última entrada|Piscina sazonal
+Percurso indisponível|Data|Natação|Copie a ligação da barra de endereços.|As informações podem estar desatualizadas.|Última verificação {date}|Ver horários|Horário de hoje|Última entrada|Piscina sazonal
 Algumas piscinas podem não aparecer nos resultados filtrados.|Como funcionam os filtros|Uma piscina pode ter, **por exemplo, uma sauna**, mesmo que não tenhamos confirmação. Experimente retirar um filtro para ver mais piscinas.`,
   "zh-TW": `尋找游泳場所|瑞典的游泳池|依名稱、地址或地區搜尋|目前開放|篩選|清單|地圖|{count} 筆結果|{count} 筆結果|排序方式|名稱順序|距離最近
 開放至 {time}|{day} {time} 開放|{time} 開放|已關閉|開放時間未確認|今天|路線導航|設定|清除篩選|關閉|移除 {filter}
@@ -479,7 +479,7 @@ Algumas piscinas podem não aparecer nos resultados filtrados.|Como funcionam os
 通常較繁忙|{operator}表示，晚間及週末的到訪人數較多。|官方來源|查核時間 {date}|照片|照片來源|無法載入這張照片。|開啟原圖|上一張|下一張|課程與預約|分享|已複製連結
 附近替代選擇|語言|自動|色彩模式|主題|系統|淺色|深色|波羅的海|板岩|沙色
 安裝應用程式|在 Safari 開啟分享選單，選擇加入主畫面並開啟網頁應用程式模式。|在 Chrome 開啟選單，選擇安裝應用程式或新增至主畫面。|地圖無法使用。你仍可瀏覽清單或開啟導航。|泳池區域|全部|泳池地圖|{operator}資料來源|入場詳情|{count} 座泳池|找不到泳池。
-無法提供路線|日期|游泳|請從網址列複製連結。|資料可能已過時。|最後查核 {date}|查看時段|今日入場時間|最後入場|季節性泳池
+無法提供路線|日期|游泳|請從網址列複製連結。|資料可能已過時。|最後查核 {date}|查看時段|今日開放時間|最後入場|季節性泳池
 部分泳池可能不會出現在篩選結果中。|篩選功能如何運作|**以三溫暖為例**，即使我們尚未確認，泳池也可能設有這項設施。試著移除一個篩選條件，就有機會看到更多泳池。`,
 };
 
@@ -491,21 +491,21 @@ export const translations = Object.fromEntries(Object.entries(catalogs).map(([lo
 
 const plannerKeys = ["plan", "arrival", "plannedEntry", "plannedHours", "comingSoon", "operator", "allOperators"] as const;
 const planner: Record<Exclude<Language, "en">, string> = {
-  sv: "Planera ett bad|Ankomsttid|Planerad inpassering|Inpassering {day}|Öppnar snart|Drivs av|Alla aktörer",
-  da: "Planlæg en svømmetur|Ankomsttid|Planlagt adgang|Adgang {day}|Åbner snart|Operatør|Alle operatører",
-  de: "Schwimmen planen|Ankunftszeit|Geplanter Einlass|Einlasszeiten {day}|Eröffnet bald|Betreiber|Alle Betreiber",
-  es: "Planear un baño|Hora de llegada|Entrada prevista|Horario de entrada {day}|Próxima apertura|Operador|Todos los operadores",
-  fr: "Préparer une baignade|Heure d’arrivée|Entrée prévue|Admission {day}|Ouverture prochaine|Exploitant|Tous les exploitants",
-  is: "Skipuleggja sundferð|Komutími|Áætlaður aðgangur|Aðgangur {day}|Opnar brátt|Rekstraraðili|Allir rekstraraðilar",
-  it: "Pianifica una nuotata|Ora di arrivo|Ingresso previsto|Orari di ingresso {day}|Prossima apertura|Gestore|Tutti i gestori",
-  ja: "泳ぎに行く予定を立てる|到着時刻|入場予定|{day} の入場時間|近日オープン|運営者|すべての運営者",
-  nl: "Plan een zwembezoek|Aankomsttijd|Geplande toegang|Toegang {day}|Binnenkort open|Exploitant|Alle exploitanten",
-  nb: "Planlegg svømming|Ankomsttid|Planlagt adgang|Adgang {day}|Åpner snart|Operatør|Alle operatører",
-  pl: "Zaplanuj pływanie|Godzina przyjścia|Zaplanowany wstęp|Wstęp {day}|Wkrótce otwarcie|Operator|Wszyscy operatorzy",
-  fi: "Suunnittele uinti|Saapumisaika|Suunniteltu sisäänpääsy|Sisäänpääsy {day}|Avautuu pian|Ylläpitäjä|Kaikki ylläpitäjät",
-  "pt-BR": "Planejar um mergulho|Hora de chegada|Entrada prevista|Horário de entrada {day}|Abre em breve|Operador|Todos os operadores",
-  "pt-PT": "Planear um mergulho|Hora de chegada|Entrada prevista|Horário de entrada {day}|Abre em breve|Operador|Todos os operadores",
-  "zh-TW": "規劃游泳行程|抵達時間|預計入場|{day} 入場時間|即將開幕|營運單位|所有營運單位",
+  sv: "Planera ett bad|Ankomsttid|Planerad inpassering|Öppettider {day}|Öppnar snart|Drivs av|Alla aktörer",
+  da: "Planlæg en svømmetur|Ankomsttid|Planlagt adgang|Åbningstider {day}|Åbner snart|Operatør|Alle operatører",
+  de: "Schwimmen planen|Ankunftszeit|Geplanter Einlass|Öffnungszeiten am {day}|Eröffnet bald|Betreiber|Alle Betreiber",
+  es: "Planear un baño|Hora de llegada|Entrada prevista|Horario del {day}|Próxima apertura|Operador|Todos los operadores",
+  fr: "Préparer une baignade|Heure d’arrivée|Entrée prévue|Horaires du {day}|Ouverture prochaine|Exploitant|Tous les exploitants",
+  is: "Skipuleggja sundferð|Komutími|Áætlaður aðgangur|Opnunartími {day}|Opnar brátt|Rekstraraðili|Allir rekstraraðilar",
+  it: "Pianifica una nuotata|Ora di arrivo|Ingresso previsto|Orari del {day}|Prossima apertura|Gestore|Tutti i gestori",
+  ja: "泳ぎに行く予定を立てる|到着時刻|入場予定|{day}の営業時間|近日オープン|運営者|すべての運営者",
+  nl: "Plan een zwembezoek|Aankomsttijd|Geplande toegang|Openingstijden op {day}|Binnenkort open|Exploitant|Alle exploitanten",
+  nb: "Planlegg svømming|Ankomsttid|Planlagt adgang|Åpningstider {day}|Åpner snart|Operatør|Alle operatører",
+  pl: "Zaplanuj pływanie|Godzina przyjścia|Zaplanowany wstęp|Godziny otwarcia {day}|Wkrótce otwarcie|Operator|Wszyscy operatorzy",
+  fi: "Suunnittele uinti|Saapumisaika|Suunniteltu sisäänpääsy|Aukioloajat {day}|Avautuu pian|Ylläpitäjä|Kaikki ylläpitäjät",
+  "pt-BR": "Planejar um mergulho|Hora de chegada|Entrada prevista|Horário de {day}|Abre em breve|Operador|Todos os operadores",
+  "pt-PT": "Planear um mergulho|Hora de chegada|Entrada prevista|Horário de {day}|Abre em breve|Operador|Todos os operadores",
+  "zh-TW": "規劃游泳行程|抵達時間|預計入場|{day} 開放時間|即將開幕|營運單位|所有營運單位",
 };
 const directoryPickerCopy: Record<Exclude<Language, "en">, [string, string, string, string]> = {
   sv: ["Sök aktörer", "Sök län", "Sök kommuner", "Inga träffar."],

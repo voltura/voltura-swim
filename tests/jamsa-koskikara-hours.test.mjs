@@ -44,6 +44,7 @@ test("Koskikara tracks dated Christmas and Epiphany ticket times without borrowi
   assert.match(s.hours[0].notes.join(" "),/26.12., 31.12. ja 6.1. kassan lipunmyynti klo 12–16.30; uinti päättyy klo 17.30/);
   assert.equal(span(s,"2026-12-23"),undefined);
   assert.deepEqual(span(s,"2027-01-07"),[[810,1230]]);
+  assert.equal(s.hours[0].validTo,"2027-01-31");
   assert.throws(()=>p.parse(fixture,{...source,checkedAt:"2027-01-31T22:00:00Z"},p.id),/edition/);
   assert.throws(()=>get(fixture.replace(p.url,"https://jamsa.fi/ajankohtaista/tiedotteet/uimahalli-avoinna-myos-paasiaisena/")),/identity/);
 });

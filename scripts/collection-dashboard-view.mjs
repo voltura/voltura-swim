@@ -1,11 +1,59 @@
 import { markets } from "../src/markets.ts";
-export function dashboard(results, {live, db, server}) {
+export function dashboard(results, {live, db, server, research}) {
 const html = value => String(value ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const table = rows => !rows.length ? "<p>No records</p>" :
   "<table><thead><tr>" + Object.keys(rows[0]).map(k => "<th>" + html(k) + "</th>").join("") +
   "</tr></thead><tbody>" + rows.map(row => "<tr>" + Object.values(row).map(v => "<td>" + html(v) + "</td>").join("") + "</tr>").join("") + "</tbody></table>";
+function researchView() {
+  if (!research) return "";
+  const batches = research.markets.flatMap(m=>m.assignments);
+  const questions = batches.reduce((n,a)=>n+a.count,0);
+  const metrics = research.markets.map(m=>({
+    market:m.market.toUpperCase(),families:m.assignments.length,
+    deferred:m.deferred,reopened:m.reopened,changes:m.changed,
+    "lead signals":m.leads,"related links":m.siblings?.leads.length??"—",
+    "documents reviewed":m.documents?.records.filter(d=>d.digest).length??"—",
+    "inventory leads":m.inventory?.candidates.filter(c=>c.classification!=="likely-listed").length??"—"
+  }));
+  const detail = research.markets.map(m=>{
+    const candidates = m.inventory?.candidates.filter(c=>c.classification!=="likely-listed")??[];
+    return `<details><summary>${html(markets[m.market].name)} · ${m.assignments.length} assignments</summary>
+      ${table(m.assignments.slice(0,12).map(a=>({
+        priority:a.priority,operator:a.operators.join(", ")||a.items[0].name,venues:a.facilities.length,
+        questions:a.count,fields:a.fields.join(", "),changes:a.changed.join(", "),id:a.id
+      })))}
+      ${m.siblings ? "<h3>Related pages</h3>"+table(m.siblings.leads.slice(0,12).map(({source,kind,url})=>({source,kind,url}))) : ""}
+      ${m.documents ? "<h3>Document review</h3>"+table(m.documents.records.slice(-10).map(d=>({
+        source:d.source,checked:d.attemptedAt,result:d.error??d.pages?.flatMap(p=>p.lines).slice(0,3).join(" · ")
+      }))) : ""}
+      ${m.inventory ? "<h3>Facility discovery</h3>"+table(m.inventory.sources.map(s=>({
+        source:s.credit,licence:s.license,checked:s.checkedAt,result:s.error??s.count
+      })))+table(candidates.slice(0,12).map(c=>({name:c.name,municipality:c.municipality,classification:c.classification,url:c.url}))) : ""}
+    </details>`;
+  }).join("");
+  return `<section id="research"><h2>Automation and research</h2>
+    <p><b>${questions.toLocaleString("en")} questions</b> grouped into <b>${batches.length.toLocaleString("en")} assignments</b>.
+    <a href="research.json">Full research queue (JSON)</a></p>
+    <p>Changes and link signals are sampled from private collector history. Verify leads before use. A dash means no report yet.</p>
+    <div class="scroll">${table(metrics)}</div>
+    ${research.outcomes.length ? "<details><summary>Published gains and losses by market</summary><p>Compared with the previous distinct release observed here. Blank values mark the baseline. Owners coordinate each market. These counts include automatic updates and other contributors.</p>"+table(research.outcomes)+"</details>":""}
+    ${detail}</section>`;
+}
 const total = results.reduce((n,r) => n+r.summary.facilities,0);
-const gaps = results.reduce((n,r) => n+(r.summary.statuses.unconfirmed??0),0);
+function timetables(registry = []) {
+  return new Set(registry.filter(row => row.evidence.hours.known).map(row => row.facility)).size;
+}
+const recorded = results.reduce((n,r) => n + timetables(r.registry), 0);
+function snapshot(reports) {
+  const count = key => reports.reduce((n,r) => n + (r.summary.statuses[key] ?? 0), 0);
+  const stale = reports.reduce((n,r) => n + (r.summary.reasons["stale-evidence"] ?? 0), 0);
+  return `<div class="snapshot"><strong>Availability at report time</strong>
+    <dl>${[["Open now","open"],["Next opening known","opens"],["Closed","closed"],["Booking required","booking"],
+      ["Upcoming hours, entry uncertain","entryUnknown"],["Unconfirmed","unconfirmed"]]
+    .map(([label,key]) => `<div><dt>${label}</dt><dd>${count(key)}</dd></div>`).join("")}</dl>
+    <p>Each venue counts once. When a session starts and entry is still uncertain, the venue moves to Unconfirmed. Hours stay on file.</p>
+    <p>Hours overdue for a recheck in <b>${stale} sections</b>. A venue can have several sections.</p></div>`;
+}
 function filterTotals(rows) {
   let known = 0, unknown = 0;
   for (const {summary} of rows) for (const counts of Object.values(summary.filters ?? {})) {
@@ -14,24 +62,22 @@ function filterTotals(rows) {
   }
   return known + " / " + (known + unknown);
 }
-const cards = results.map(({summary:s}) => {
-  const known = s.facilities - (s.statuses.unconfirmed ?? 0);
-  return `<a href="#${s.market}"><strong>${html(markets[s.market].name)}</strong><br>${known} / ${s.facilities}
+const cards = results.map(({summary:s,registry}) => {
+  const known = timetables(registry);
+  return `<a href="#${s.market}"><strong>${html(markets[s.market].name)}</strong><br>${known} / ${s.facilities} with hours
     <progress max="${s.facilities}" value="${known}"></progress>${s.hoursWithoutRoute.length} unassigned · ${s.manualHours?.length ?? 0} manual<br>${filterTotals([{summary:s}])} filters</a>`;
 }).join("");
 const blocks = results.map(({summary:s,queue:tasks,repeated,runs,downloads,receipts,discovery,registry=[]}) => {
-  const unknown = s.statuses.unconfirmed ?? 0;
+  const recordedHere = timetables(registry);
   const unassigned = new Set(s.hoursWithoutRoute);
   const latest = receipts?.[0];
-  return `<section id="${s.market}"><a class="top" href="#">Overview ↑</a><h2>${markets[s.market].name} · ${s.facilities - unknown} of ${s.facilities} with a status</h2>
+  return `<section id="${s.market}"><a class="top" href="#">Overview ↑</a><h2>${markets[s.market].name} · ${recordedHere} of ${s.facilities} with swimming hours on file</h2>
   <p>${s.release ? "Release " + html(s.release) + " · Published " + html(s.publishedAt) : "Catalogue " + html(s.generatedAt)}</p>
   ${latest ? `<p>SQLite run ${latest.run} · ${html(latest.at)} · ${latest.attempted} downloads · ${latest.failed} failed · ${latest.recovered} recovered<br>
     ${s.matchedRun ? "Public timestamp and size match run " + s.matchedRun : "No matching public snapshot in recent runs"}</p>
     <details><summary>Recent collector runs</summary>${table(receipts.map(r=>({run:r.run,at:r.at,unknown:r.unknown,gained:r.gained,lost:r.lost,downloads:r.attempted,failed:r.failed,recovered:r.recovered,diagnostics:r.diagnostics})))}</details>` :
     server ? "<p>No recent database receipt available</p>" : ""}
-  <div class="scroll">
-  ${table([s.statuses])}
-  </div>
+  ${snapshot([{summary:s}])}
   <details><summary>Unconfirmed sections by reason</summary>${table(Object.entries(s.reasons).map(([reason,sections])=>({reason,sections})))}</details>
   <details class="filters"><summary>Filter values · ${filterTotals([{summary:s}])} known</summary>
     <p>Each section counts once per filter. Unknown means we have no verified answer. Some venues never publish these details.</p>
@@ -67,15 +113,18 @@ const blocks = results.map(({summary:s,queue:tasks,repeated,runs,downloads,recei
 return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Swim collection review</title><style>body{font:16px/1.5 system-ui;color:#123249;background:#edf5f7;margin:auto;padding:3vw;max-width:1100px}section{background:white;border-radius:16px;padding:2vw;margin:20px auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:8px;overflow-wrap:anywhere;border-bottom:1px solid #dae5eb}th{background:#e2f4f1}summary{cursor:pointer;color:#065e64;font-weight:600;margin:16px 0}details{overflow:auto}input,select,button{font:inherit;padding:6px;border:1px solid #9db8c1;background:white;border-radius:6px;margin:4px}button:enabled{color:#05655d;cursor:pointer}a{color:#05655d}</style>
 <style>nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}nav a{background:#123249;color:white;border-radius:12px;padding:14px;text-decoration:none}nav a:hover,nav a:focus{background:#065e64}nav strong{font-size:19px}progress{display:block;width:100%;margin:10px auto;accent-color:#21daba}h1,h2{line-height:1.15;letter-spacing:-.03em}.top{float:right}p{overflow-wrap:anywhere}.scroll{overflow:auto}button#refresh{background:#075d60;color:white;padding:8px 18px}[role=alert]{color:#a32216}section{padding:clamp(14px,3vw,32px)}details table{min-width:570px}header{font-weight:bold;letter-spacing:.1em;color:#065e64}</style>
+<style>.snapshot{background:#edf6f6;border-radius:12px;padding:16px;margin:16px 0}.snapshot dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.snapshot dl div{display:flex;flex-direction:column-reverse;justify-content:end}.snapshot dd{margin:0;font-size:1.55rem;font-weight:bold;color:#065e64}.snapshot p{margin:6px 0;font-size:.94rem}</style>
 <header>VOLTURA SWIM · PRIVATE</header>
 <h1>Catalogue coverage</h1><p>${db ? "Private candidate history" : live ? "Published releases" : "Repository snapshots"} · Evaluated ${html(results[0].summary.at)}</p>
 ${server ? '<button id="refresh">Refresh report</button><span role="status"></span>' : ""}
-<p><b>${total-gaps} of ${total}</b> facilities have a status · ${gaps} unconfirmed. Status includes closures and booking.</p>
+<h2>${recorded} of ${total} venues have swimming hours on file</h2>
+<p><b>${total-recorded} without a timetable.</b> We count each venue once, including seasonal and older timetables. This total stays the same as the clock advances.</p>
+${snapshot(results)}
 <p><b>${filterTotals(results)}</b> filter values known across all sections · Includes verified yes and no answers.</p>
 <style>.discovery select{max-width:95%}.discovery a{overflow-wrap:anywhere}</style>
 <nav>${cards}</nav><p>Agent data · <a href="summary.json">Summary</a> · <a href="queue.json">Queue</a> · <a href="registry.json">Registry</a>${db ? "" : ' · <a href="discovery.json">Discovery</a>'}${server||db ? ' · <a href="history.json">History</a>' : ""}</p>
 <p>Unassigned means the section has swim hours but no identified collector or documented review plan. Open Unassigned hours in a market to see the list.</p>
-${blocks}<script>(${renderQueues.toString()})();</script></html>`;
+${researchView()}${blocks}<script>(${renderQueues.toString()})();</script></html>`;
 }
 
 function renderQueues() {

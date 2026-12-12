@@ -73,7 +73,12 @@ test("Korpilampi and Majvik never infer reopening after closure", () => {
 test("Rokua includes both December closures, holiday exits and January maintenance", () => {
   const a = venue("rokua");
   const body = "Kylpylä MA-TO 16.00-20.00 PE 16.00-21.00 LA 14.00-20.00 SU 10.00-18.00 Huomioithan, että uintiaika päättyy 30 minuuttia ennen sulkemisaikaa. Kylpylän poikkeusaukioloajat 18.12.2026-17.1.2027: 18.12. avoinna klo 15-20 19.-22.12. suljettu 23.12. avoinna klo 16-21 24.12. avoinna klo 9-16 25.12. avoinna klo 10-18 26.12. avoinna klo 9-16 27.-30.12. suljettu 31.12. avoinna klo 16-21 1.-17.1.2027 suljettu huoltotauon vuoksi Kuntosali";
-  const { exceptions } = read(a, body);
+  const { hours, exceptions } = read(a, body);
+  // Standing week resumes after the 1.-17.1. maintenance closure and is
+  // claimed only through 2027-01-31 (18.1. Mon / 31.1. Sun swim, -30 min).
+  assert.equal(hours[0].validTo, "2027-01-31");
+  assert.deepEqual(hours[0].week[0], [{ start: 960, end: 1170 }]);
+  assert.deepEqual(hours[0].week[6], [{ start: 600, end: 1050 }]);
   assert.deepEqual(exceptions.filter(e => !e.intervals.length).map(e => e.to), ["2026-12-22", "2026-12-30", "2027-01-17"]);
   assert.deepEqual(exceptions[3].intervals, [{ start: 540, end: 930 }]);
   assert.throws(() => read(a, body.replace("19.-22.", "20.-22.")));
@@ -122,6 +127,72 @@ test("Sunborn weekly pages carry their stated validity; holidays unconfirmed", (
   // Past unconfirmed exceptions do not block the next weekly roll.
   assert.equal(n.ownsPrevious({ exceptions: x.exceptions }, parsed, "2026-12-28T12:00:00Z"), true);
   assert.equal(n.ownsPrevious({ exceptions: [{ from: "2027-01-01", to: "2027-01-01", intervals: [] }] }, parsed, "2026-12-28T12:00:00Z"), false);
+});
+
+test("Naantali dated Christmas seeds cannot be overwritten in weeks 52/53", () => {
+  // Current catalogue seed exceptions (C 1017 r2, verified programme
+  // pages): confirmed dated rows + 6.1 unconfirmed. The collector only
+  // emits current-week hours + holiday-unconfirmed, so ownsPrevious
+  // must stay false while any dated row is future: refresh preserves
+  // the seed (fail-closed) instead of downgrading it to unconfirmed.
+  const n = venue("naantalin");
+  const extra = html({ title: "Kylpylän altaat - saunat ja altaat | Naantalin Kylpylä - Naantali Spa & Hotel",
+    url: n.extraUrl }, "Altaat ja saunat huoltotöitä 7.-21.12.2026.");
+  const body = "Saunat ja altaat Pe-la klo 20-22 ikäraja 18 vuotta Ma-To 8-20.45 Pe-La 8-21.45 Su 8-20.45 " +
+    "Kassa ja info: Spa & Wellness Center Ma-To 8-19.45 Pe-La 8-20.45 Su 8-19.45";
+  const row = (from, start, end) => ({ from, to: from, kind: "swim", intervals: [{ start, end }] });
+  const seed = [row("2026-12-23",480,1260), row("2026-12-24",480,1080),
+    row("2026-12-25",480,1260), row("2026-12-26",480,1320),
+    row("2026-12-31",480,1260), row("2027-01-01",480,1320),
+    { from: "2027-01-06", to: "2027-01-06", kind: "swim", unconfirmed: true }];
+  for (const [week, at] of [["21. - 27.12.2026 (vko 52)", "2026-12-24T12:00:00Z"],
+                            ["28.12.2026 - 3.1.2027 (vko 53)", "2026-12-31T12:00:00Z"]]) {
+    const parsed = n.parse(html(n, week + " " + body),
+      { url: n.url, checkedAt: at }, n.id, extra);
+    assert.ok(parsed.exceptions.every(e => e.unconfirmed));
+    assert.equal(n.ownsPrevious({ exceptions: seed }, parsed, at), false, week);
+  }
+  // Once every dated row is past, the weekly roll owns again.
+  const jan = n.parse(html(n, "4. - 10.1.2027 (vko 1) " + body),
+    { url: n.url, checkedAt: "2027-01-07T12:00:00Z" }, n.id, extra);
+  assert.equal(n.ownsPrevious({ exceptions: seed }, jan, "2027-01-07T12:00:00Z"), true);
+});
+
+test("Ruissalo weekly roll cannot overwrite the seed Christmas unconfirmed ranges", () => {
+  const r = venue("ruissalon");
+  const body = "7.-13.12.2026 (vko 50) Kylpylän altaat ja saunat Ma-La 8-21 Su 9-21";
+  const parsed = r.parse(html(r, body), { url: r.url, checkedAt: "2026-12-12T12:00:00Z" }, r.id);
+  assert.equal(parsed.hours[0].validTo, "2026-12-13");
+  assert.deepEqual(parsed.exceptions, []);
+  const seedExceptions = [
+    { from: "2026-12-27", to: "2026-12-30", kind: "swim", unconfirmed: true },
+    { from: "2027-01-02", to: "2027-01-05", kind: "swim", unconfirmed: true }];
+  assert.equal(r.ownsPrevious({ exceptions: seedExceptions }, parsed, "2026-12-12T12:00:00Z"), false);
+  // Even a Christmas-week roll only confirms that week's holidays as
+  // unconfirmed; the 27-30.12 seed range still blocks the overwrite.
+  const xmas = body.replace("7.-13.12.2026 (vko 50)", "21. - 27.12.2026 (vko 52)");
+  const x = r.parse(html(r, xmas), { url: r.url, checkedAt: "2026-12-24T12:00:00Z" }, r.id);
+  assert.deepEqual(x.exceptions.map(e => e.from),
+    ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26"]);
+  assert.ok(x.exceptions.every(e => e.unconfirmed));
+  assert.equal(r.ownsPrevious({ exceptions: seedExceptions }, x, "2026-12-24T12:00:00Z"), false);
+  // Seed cap 13.12 vs adapter cap 31.1 (worker-c-1117-r1 flag): the
+  // 31.1 "through" is only an edition ceiling. Emitted validity is
+  // the printed Mon-Sun week containing today — week 51 rolls to
+  // 20.12, never to 31.1; a future week, a stale week and a
+  // multi-week header all throw fail-closed.
+  const at = (week, stamp) => r.parse(html(r, body.replace("7.-13.12.2026 (vko 50)", week)),
+    { url: r.url, checkedAt: stamp }, r.id);
+  assert.equal(at("14. - 20.12.2026 (vko 51)", "2026-12-14T12:00:00Z").hours[0].validTo,
+    "2026-12-20");
+  assert.throws(() => at("14. - 20.12.2026 (vko 51)", "2026-12-12T12:00:00Z"), /Stale/);
+  assert.throws(() => at("7.-13.12.2026 (vko 50)", "2026-12-14T12:00:00Z"), /Stale/);
+  assert.throws(() => at("7.12.2026 - 31.1.2027 (vko 50)", "2026-12-12T12:00:00Z"), /Stale/);
+  // Even the last week inside the edition only emits its own
+  // Sunday; the following February week is past "through".
+  assert.equal(at("25. - 31.1.2027 (vko 4)", "2027-01-27T12:00:00Z").hours[0].validTo,
+    "2027-01-31");
+  assert.throws(() => at("1. - 7.2.2027 (vko 5)", "2027-02-01T12:00:00Z"));
 });
 
 test("Kasnäs closure binds without canonical; wrong title throws", () => {
@@ -359,4 +430,18 @@ test("standalone spa filter pages resolve without a spaAdditions adapter", () =>
     assert.equal(rules.length, count, id);
     assert.ok(rules.every(r => r.url && r.title && r.sectionId === id), id);
   }
+});
+
+test("Järvisydän relaxArea is anchored on the Finnish spa page, earlier proof kept", () => {
+  const id = "fi-jarvisydamen-jarvikylpyla";
+  const section = { id, amenities: {} };
+  const [rule] = spaFilterSources("fi", { id, sections: [section] });
+  assert.ok(rule.keys.includes("relaxArea"));
+  const body = "Kylpylästämme löytyy lounge-tiloja, joita voi vuokrata oman seurueen tai ryhmän käyttöön.";
+  applySpaFilters(rule, section, html(rule, body), checkedAt);
+  assert.deepEqual(section.amenities.relaxArea,
+    { available: true, source: { url: "https://www.jarvisydan.com/jarvikylpyla/", checkedAt } });
+  // An existing proof (e.g. the DE seespa seed source) is never overwritten.
+  applySpaFilters(rule, section, html(rule, body), "2026-12-12T12:00:00Z");
+  assert.equal(section.amenities.relaxArea.source.checkedAt, checkedAt);
 });

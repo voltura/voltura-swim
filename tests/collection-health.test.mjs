@@ -34,7 +34,7 @@ test("collector plans use actual Finnish filter routing without downloads or see
   const c = JSON.parse(await readFile("public/pilots/fi/catalog.v1.json"));
   const before = structuredClone(c);
   const { registry } = await collectionHealth(c, now);
-  assert.equal(registry.filter(row => row.sources.some(r => r.adapter === "finnishPoolFilters")).length, 375);
+  assert.equal(registry.filter(row => row.sources.some(r => r.adapter === "finnishPoolFilters")).length, 376);
   assert.deepEqual(c, before);
 });
 

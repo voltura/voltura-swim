@@ -20,7 +20,9 @@ export function annotateTasks(tasks, log, now) {
     task.id = createHash("sha256").update(JSON.stringify(evidence)).digest("hex").slice(0,24);
     const row = followups.get(task.id);
     delete task.deferredUntil;
+    delete task.deferredAt;
     if (row && typeof row.until === "string" && Date.parse(row.until) > now.getTime()) {
+      task.deferredAt = row.at;
       task.deferredUntil = new Date(row.until).toISOString();
     }
   }

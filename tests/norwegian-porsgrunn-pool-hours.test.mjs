@@ -85,7 +85,9 @@ test("actual importer preserves a failed candidate with old hours and proof, ref
   for (const pool of porsgrunnPools) {
     const before = section(snapshot,pool), after = section(first,pool);
     assert.equal(after.sources.hours.checkedAt, at.toISOString());
-    for (const field of ["pools","booking","photos","admission","visit","amenities","holidays","closure"]) {
+    const proof = { available: true, source: { url, checkedAt: at.toISOString() } };
+    assert.deepEqual(after.amenities, { ...before.amenities, sauna: proof, classes: proof });
+    for (const field of ["pools","booking","photos","admission","visit","holidays","closure"]) {
       assert.deepEqual(after[field], before[field]);
     }
   }

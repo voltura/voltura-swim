@@ -1,5 +1,13 @@
 # Iceland venue audit
 
+## 12 December follow-up
+
+The [reviewed catalogue](../public/pilots/is/catalog.v1.json) now contains 159 venues in 57 municipalities, 142 with a map location. The earlier baseline below remains fixed for comparison.
+
+- [Gvendarlaug](https://laugarholl.is/is/sundlaug) lists 08:00–22:00. The [pool](https://www.laugarholl.is/swimming-pool) and [natural baths](https://www.laugarholl.is/natural-pools) disagree on Tuesday cleaning, so that day's swimming hours remain unconfirmed.
+- [Reykjavík Spa Askja](https://www.reykjavikspa.is/is/reykjavik-spa-askja/) confirms weekday hours with admission ending 30 minutes before closing. Weekend hours remain unresolved. Both winter programmes require a fresh review after 31 January 2027.
+- [Hlaðir](https://hladirsund.is/) confirms a dry sauna, hot tubs and adapted changing facilities. [Tálknafjörður](https://www.westfjords.is/en/service/talknafjordur-swimming-pool) confirms a lift and sauna. These pages can fill unknown answers tied to the reviewed municipal sources. They cannot replace an existing yes or no.
+
 ## Baseline and queue
 
 The integration base is main at `2b2a0366bdc0ed00ca46346b567fcdd51a7cae39`. The app loaded from [the production site](https://swim.voltura.se/). Its Iceland feed is schema version 1. The audit first observed release `20261211T084556670Z` and repeated the comparison at Iceland time 09:25 on 11 December 2026 using release `20261211T091559843Z`, generated at 09:15:08.597 UTC. Both contained 149 venues. The checked-in seed at the base was generated on 8 December at 05:23:01.414 UTC. [Production Iceland pointer](https://voltura.se/swim/data/is/current.v1.json)

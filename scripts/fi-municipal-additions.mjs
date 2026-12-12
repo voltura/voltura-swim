@@ -106,7 +106,10 @@ const jarvenpaa = pool({
     ]);
     return programme(source,through,["6-21","6-21","6-21","6-21","8-21","9-18","9-18"],
       range=>[earlier(periods(range),range==="9-18"?30:20),earlier(periods(range),30)],
-      [[23,23,"?"],[24,26],[27,31,"9-18"],[1,1],[6,6,"9-18"]]);
+      // 27.12 is a Sunday: the stated Sat-Sun/holiday 17:30 swim and
+      // ticket cutoffs apply. 28-31.12 are weekdays with a stated hall
+      // window but no exception cutoffs, so they stay unconfirmed.
+      [[23,23,"?"],[24,26],[27,27,"9-18"],[28,31,"?"],[1,1],[6,6,"9-18"]]);
   },
 });
 
@@ -232,7 +235,7 @@ const haapavesiImages=[
   ["https://haapavesi.fi/sites/default/files/Uimahalli%20avoinna%20seuraavina%20sunnuntaina%20-26-27.png","8d33bdad392a533966cd05118c464ea5a2dcbb9d0790a1c9cc2d6cfe3f6ef667"],
 ];
 const haapavesi=pool({
-  id:"fi-haapaveden-uimahalli",url:"https://haapavesi.fi/uimahalli",title:"Uimahalli | Haapavesi",selector:".main-content",through:"2027-01-31",
+  id:"fi-haapaveden-uimahalli",url:"https://haapavesi.fi/uimahalli",title:"Uimahalli | Haapavesi",selector:".main-content",through:"2027-04-04",
   extra:({fetchImpl})=>posters(haapavesiImages,fetchImpl),
   read(page,source,through,proof) {
     linked(page,source.url,haapavesiImages,proof);
@@ -250,6 +253,17 @@ const haapavesi=pool({
         item.unconfirmed=true;
       }
     }
+    // Pinned Sunday list runs to 4.4.2027 (edition through); Easter
+    // 26./29.3. is unlisted, so unconfirmed, never weekly-normal.
+    // Christmas poster hashes above still fail closed if unlinked.
+    for (const date of ["2027-02-07","2027-03-07","2027-04-04"]) {
+      const slots=[periods("12-17"),earlier(periods("12-17"),30)];
+      ["swim","entry"].forEach((kind,i)=>
+        result.exceptions.push({from:date,to:date,kind,intervals:slots[i]}));
+    }
+    for (const date of ["2027-03-26","2027-03-29"])
+      for (const kind of ["swim","entry"])
+        result.exceptions.push({from:date,to:date,kind,unconfirmed:true});
     return result;
   },
 });
@@ -360,11 +374,17 @@ const paimio=pool({
       "POIKKEUSAIKATAULU SYKSY 2026 SU 6.12. SULJETTU, itsenäisyyspäivä KE 23.-LA 26.12. SULJETTU, joululoma TO 31.12. SULJETAAN KLO 17, uudenvuoden aatto PE 1.1.2027 SULJETTU, uudenvuoden päivä KE 6.1.2027 SULJETTU, loppiainen ma klo 8-21 vesijumpan takia allastilat sulkeutuvat muulta käytöltä klo 19.30 ti klo 6-21 ke klo 12-21 to 6-21 kuntosalilla varattu vakiovuorojen ohjauksille klo 8.00-15.00 vesijumpan takia allastilat sulkeutuvat muulta käytöltä klo 19.30 pe 9-21 la 12-18 kuntosalille pääsee jo klo 10 klo 10-12 allastilat varattu opetuskäyttöön su 12-17 kuntosalille pääsee jo klo 10 klo 10-12 allastilat varattu opetuskäyttöön klo 12-13 opetusallas on varattu Energiabuusterin ryhmiä varten (16.8.-4.1026) Ulko-ovet ja kassa suljetaan 60 min ennen aukioloajan päättymistä. Kuntosalilta ja altailta on poistuttava 30 min ennen aukioloajan päättymistä",
       "Paimio");
     // Mon/Thu pools close to other use at 19.30 (vesijumppa); desk/gym
-    // keep the -60/-30 rules. 31.12 states only the 17.00 closing.
+    // keep the -60/-30 rules. Swim ends at whichever binds first: the
+    // 19.30 vesijumppa cap on a normal 21.00 close, or pool-exit -30 on
+    // an early close (Thu 31.12 closes 17.00, so swim ends 16.30, not
+    // 17.00). 31.12 states only the 17.00 closing; opening is Friday's 9.
     return programme(source,through,["8-21","6-21","12-21","6-21","9-21","12-18","12-17"],
-      (range,i)=>i===0||i===3
-        ? [periods(range.replace("-21","-19.30")),earlier(periods(range),60)]
-        : standard(range),
+      (range,i)=>{
+        if (i!==0&&i!==3) return standard(range);
+        const slots=periods(range);
+        return [slots.map(({start,end})=>({start,end:Math.min(1170,end-30)})),
+          earlier(slots,60)];
+      },
       [[23,26],[31,31,"9-17"],[1,1],[6,6]]);
   },
 });
@@ -664,12 +684,20 @@ const syk=pool({
 // swim label says so. Printed range is hall time; swim -30, ticket
 // sales -60 (kassa itself stays open to close for series cards).
 // Exceptions live on the shared pori.fi poikkeavat page (extraUrl);
-// only the Maauimala segment is pinned. 26.12 needs no record: Saturday
-// is closed in the regular week. Through stays winterEnd although the
-// season runs to 2.4.2027 — spring holiday exceptions are unpublished.
+// only the Maauimala segment is pinned, through the next facility
+// heading ("Porin urheilutalo:") so a February row appended to the
+// Maauimala list breaks the pin instead of slipping past it, while
+// other facilities' rows stay out of scope. 26.12 needs no record:
+// Saturday is closed in the regular week. February 2027 (checked
+// 2026-12-12, C 1117 r9): the explicit season 15.10.2026-2.4.2027
+// brackets every February date, the exception list ends 6.1 with no
+// February row and February has no FI public holiday, so through
+// runs to 2027-02-28 only — March/Easter needs a recheck despite
+// the season running to 2.4. A February dated notice on the venue
+// page throws for review.
 const poriMaauimalaExtra="https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/poikkeavat-aukioloajat/";
 const poriMaauimala=pool({
-  id:"fi-porin-maauimala",title:"Maauimala - Porin kaupunki",environment:"outdoor",through:"2027-01-31",
+  id:"fi-porin-maauimala",title:"Maauimala - Porin kaupunki",environment:"outdoor",through:"2027-02-28",
   url:"https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/maauimala/",
   extraUrl:poriMaauimalaExtra,
   read({text},source,through,extra) {
@@ -679,13 +707,13 @@ const poriMaauimala=pool({
     pinned(text,"Uintiaika päättyy","Kassa on auki laitoksen sulkemiseen saakka",
       "Uintiaika päättyy puoli tuntia ennen sulkemisaikaa. Lipunmyynti sulkeutuu tuntia ennen sulkemisaikaa. Kassa on auki laitoksen sulkemiseen saakka",
       "Porin maauimala exit rules");
-    if (/\b(?:2[0-9]|3[01])\.12\.2026|\b[1-6]\.1\.2027/u.test(text))
+    if (/\b(?:2[0-9]|3[01])\.12\.2026|\b[1-6]\.1\.2027|\b\d{1,2}\.2\.2027|helmikuu/iu.test(text))
       throw Error("Porin maauimala dated notice on venue page needs review");
     const notice=readPage(extra,poriMaauimalaExtra,"Poikkeavat aukioloajat - Porin kaupunki","main");
-    pinned(notice.text,"Maauimala: Altaiden vuorot","6.1.2027 suljettu loppiainen",
+    pinned(notice.text,"Maauimala: Altaiden vuorot","Porin urheilutalo:",
       "Maauimala: Altaiden vuorot, Timmi Muiden tilojen vuorot, Timmi Maauimalan nettikamerat "+
       "23.12.2026 avoinna klo 12-18 jouluaaton aatto 24.-25.12.2026 suljettu joulu "+
-      "31.12.2026-1.1.2027 suljettu uusi vuosi 6.1.2027 suljettu loppiainen",
+      "31.12.2026-1.1.2027 suljettu uusi vuosi 6.1.2027 suljettu loppiainen Porin urheilutalo:",
       "Porin maauimala exceptions");
     const result=programme(source,through,
       ["15-21","","15-21","15-21","15-21","",""],standard,
@@ -705,13 +733,14 @@ const poriMaauimala=pool({
 // Printed range is hall hours: swim -20, last entry -45 (not
 // `standard`). Pinned segment ends before "Liikuntasalit" so the
 // sports-hall rental hours/prices/exceptions below it on the same
-// page can never be read as swim hours. Edition capped at
-// winterEnd; segment carries Easter 26.-29.3.2027, 1.5./6.5.2027
-// and summer break from 5.6.2027 — re-review before 2027-01-06.
+// page can never be read as swim hours. Edition through the last
+// spring session 4.6.2027: the pinned segment itself carries Easter
+// 26.-29.3.2027, 1.5./6.5.2027 and summer break from 5.6.2027, and
+// any page change (e.g. a talviloma notice) throws fail-closed.
 const lauttasaari=pool({
   id:"fi-lauttasaaren-uimahalli-lauttasaaren-yhteiskoulu",
   title:"Uimahalli ja liikuntasalit - Lauttasaaren Yhteiskoulu",
-  url:"https://lauttasaarenyhteiskoulu.fi/uimahalli/",through:"2027-01-31",
+  url:"https://lauttasaarenyhteiskoulu.fi/uimahalli/",through:"2027-06-04",
   read({text},source,through) {
     pinned(text,"Uimahalli avataan","Mukavia uintihetkiä toivottaa Lykin väki!",
       "Uimahalli avataan julkisivuremontin jälkeen maanantaina 2.11.2026. "+
@@ -737,6 +766,10 @@ const lauttasaari=pool({
       range=>[earlier(periods(range),20),earlier(periods(range),45)],
       [[20,1],[6,6]]);
     result.hours[1].label="Sisäänpääsy"; // last entry, not kassa hours
+    for (const [from,to] of [["2027-03-26","2027-03-29"],["2027-05-01","2027-05-01"],
+        ["2027-05-06","2027-05-06"]])
+      for (const kind of ["swim","entry"])
+        result.exceptions.push({from,to,kind,intervals:[]});
     result.hours[0].notes=[
       "Yleisöuinti ti–pe klo 16.30–21 ja la klo 7.30–16.30; ma ja su suljettu. Kevään viimeinen vuoro 4.6.2027, kesätauko 5.6.2027 alkaen.",
       "Uintiaika päättyy 20 minuuttia ennen sulkemisaikaa; sisään pääsee vielä 45 minuuttia ennen sulkemista.",

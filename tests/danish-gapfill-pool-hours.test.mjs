@@ -226,6 +226,9 @@ test("Alsik planner cannot extend confirmed Christmas Eve hours with unscoped No
   const now = new Date("2026-12-10T12:00:00Z");
   const { facilities: [facility] } = await refreshNordicCatalogue(snapshot, { now,
     fetchImpl: async url => {
+      if (url === "https://alsik.dk/en/spa/nordicspa/") {
+        return new Response("<title>Alsik Nordic Spa | Alsik Hotel &amp; Spa</title><h1>Alsik Nordic Spa</h1><p>Herbal Sauna with delightful aromas, a lounge with infrared chairs</p>");
+      }
       assert.equal(url, alsikPoolUrl("dk-alsik"));
       return new Response(alsikHtml);
     },

@@ -3,7 +3,18 @@ import { load } from "cheerio";
 export const itakeskusHoursUrl = "https://servicemap.hel.fi/en/unit/41835";
 export const itakeskusPoolId = "fi-itakeskuksen-uimahalli";
 const from = "2026-12-10";
-const to = "2027-01-31";
+// February 2027 (checked 2026-12-12, C 1117 r9): the service-map
+// edition is "Valid for the time being" with dated exceptions ending
+// 1.1.2027, and February has no Finnish public holiday, so the
+// standing week holds every February date. The cap therefore runs
+// to 2027-02-28 only — open-ended validity is not a spring
+// programme. The exact edition pin below is unchanged, so any week
+// change or new dated exception inside the timetable paragraph
+// throws; a February-date token anywhere else in the page
+// paragraphs throws too, instead of publishing February on stale
+// proof.
+const to = "2027-02-28";
+const februaryToken = /\bFeb(?:ruary)?\.?\s+\d{1,2}\b|\b\d{1,2}\s+Feb(?:ruary)?\b|\b\d{1,2}\.2\.(?:2027)?\b|\b2027-02-\d{2}\b|helmikuu/iu;
 const edition = [
   "Valid for the time being:",
   "– Mon-Wed 6.15-22.00",
@@ -26,7 +37,8 @@ export function parseItakeskusPool(html, source) {
   const paragraphs = $("p").toArray().map(node => normalize($(node).text()));
   const candidates = paragraphs.filter(value => value.startsWith("Valid for the time being:"));
   if (localDay < from || localDay > to || title.length !== 1 || candidates.length !== 1 ||
-      candidates[0] !== edition || !paragraphs.some(value => value.includes(division))) {
+      candidates[0] !== edition || !paragraphs.some(value => value.includes(division)) ||
+      paragraphs.some(value => februaryToken.test(value))) {
     throw new Error("Itäkeskus public timetable or 50 m division rule requires review");
   }
 

@@ -138,6 +138,7 @@ export const publicFilters = [
   ["fi-piispalan-uimahalli", {
     name: "Piispalan uimahalli", operator: "Kannonkoski", code: "216",
     h1: "Day visitors", website: "https://api.lipas.fi/v1/sports-places/505942",
+    websites: ["https://www.snk.fi/en/nuorisokeskukset/piispala-2/"],
     url: "https://piispala.fi/en/services/day-visitors/",
     amenities: {
       gym: /a cafeteria, a gym and meeting rooms in the same building/u,

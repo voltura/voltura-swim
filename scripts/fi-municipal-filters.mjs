@@ -1102,6 +1102,7 @@ export const municipalFilters = [
   ["fi-virkistyskylpyla-kiannon-kuohut", { name:"Virkistyskylpylä Kiannon Kuohut", operator:"Suomussalmi", code:"777",
     h1:"", headings:[""],
     website:"https://suomussalmi.fi:443/fi/kulttuuri-vapaa-aika-ja-nuoret/kylpyla-kiannon-kuohut",
+    websites:["https://suomussalmi.fi/fi/kulttuuri-vapaa-aika-ja-nuoret/kylpyla-kiannon-kuohut/aukioloajat"],
     url:"https://suomussalmi.fi/fi/kulttuuri-vapaa-aika-ja-nuoret/kylpyla-kiannon-kuohut",
     amenities:{ sauna:/Suomalaisten saunojen lisäksi on myös yrttihöyrysauna/u,
       hotTub:/pore- ja kylmävesialtaat/u,
@@ -1233,6 +1234,7 @@ export const municipalFilters = [
     accessible: /Isoon\/syvään altaaseen on esteetön pääsy allashissin tai loivien portaiden avulla/u } }],
 ["fi-karkolan-uimahalli", { name: "Kärkölän uimahalli", h1: "Uimahalli", operator: "Kärkölä", code: "316",
   website: "https://api.lipas.fi/v1/sports-places/505876",
+  websites: ["https://www.karkola.fi/vapaa-aika/liikunta/uimahalli"],
   url: "https://karkola.fi/vapaa-aika/liikunta/uimahalli/",
   amenities: {
     gym: /Kuntohuoneen käyttö sisältyy uimahallin pääsymaksuun/u,
@@ -1240,6 +1242,7 @@ export const municipalFilters = [
     babysim: /Lauantaisin altaiden vesi on vauvauintien jälkeen/u } }],
 ["fi-lieksan-uimahalli", { name: "Lieksan uimahalli", h1: "Uimahalli", operator: "Lieksa", code: "422",
   website: "https://api.lipas.fi/v1/sports-places/505890",
+  websites: ["https://lieksa.fi/uimahalli"],
   url: "https://www.lieksa.fi/uimahalli/",
   amenities: {
     cafe: /Uima\u00ad?hal\u00ad?lin kahvio/u,
@@ -1317,7 +1320,8 @@ export const municipalFilters = [
                 cafe:/Tasokas 65 m² kahvio/u,
                 classes:/vesijumppamonitori vapaasti käytettävissä/u } }],
   ["fi-sysman-uimahalli", { name:"Sysmän uimahalli", operator:"Sysmä", code:"781", h1:"Uimahalli",
-    website:"https://sysma.fi/", url:"https://sysma.fi/uimahalli/",
+    website:"https://sysma.fi/", websites:["https://www.sysma.fi/uimahalli"],
+    url:"https://sysma.fi/uimahalli/",
     amenities:{ gym:/Uimahalli, kuntosali ja kahvio/u, cafe:/Kahvion aukioloajat/u,
                 classes:/Ohjattuihin vesivoimisteluryhmiin/u } }],
   ["fi-salon-uimahalli", { name:"Salon uimahalli", operator:"Salo", code:"734",

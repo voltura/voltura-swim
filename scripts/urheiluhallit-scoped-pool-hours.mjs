@@ -80,6 +80,10 @@ const siltEarly = [row([780,1230]),row([390,510],[780,1230]),row([780,1230]),row
 // with the holiday general-hours line, only the unambiguous public pieces survive.
 const siltLate = [row([390,510],[780,1230]),siltEarly[1],row([390,1230]),row([390,660],[750,1230]),
   siltEarly[4],siltEarly[5],siltEarly[6]];
+// Coordinator seed's Siltamäki joululoma week: Monday continuous, unlike the
+// collector's baby-swim split above. Pinned only for exact-seed migration.
+const siltSeedLate = [row([390,1230]),siltEarly[1],row([390,1230]),row([390,660],[750,1230]),
+  siltEarly[4],siltEarly[5],siltEarly[6]];
 const vuoEarly = [...Array(5).fill(row([375,1230])),...Array(2).fill(row([600,1230]))];
 const vuoLate = [...vuoEarly.slice(0,5),...Array(2).fill(row([480,1230]))];
 const d = n => "2026-12-" + n;
@@ -91,6 +95,24 @@ const offers = [
     regularProof:[4506,"SILTAMÄEN AUKIOLOAJAT","3faec25ce4ba82b480f6c8e4c79a8e1e17b3a7694b3ae55fef7f92f611725529"],
     hallProof:[4024,"URHEILUHALLIT SILTAMÄKI","c7ded0393ce13ba2fdfb0a12f7c24a22743c1d8cbf07442b611560d86b29df57"],
     firstEnd:d(20), secondEnd:j(10), thirdEnd:j(31), weeks:[siltEarly,siltLate,siltEarly], seedThrough:d(20),
+    labels:["Yleisöuinti","Yleisöuinti (joululoma)","Yleisöuinti"],
+    extraNotes:[[],["Joululomalla 21.12.2026–6.1.2027 ei koululaisuinteja."],
+      ["Aukiolo 11.1.2027 alkaen ei ole erikseen julkaistu (jouluohjelma 10.1. saakka) — tarkista tammikuussa."]],
+    // Exact coordinator seed (2026-12-12) for migration; see ownsPrevious.
+    seed:{ stamp:"2026-12-12T05:06:00.000Z",
+      hours:[
+        {label:"Yleisöuinti",week:siltEarly,validFrom:d("07"),validTo:d(20),notes:[],checkedAt:"2026-12-07T18:34:10.479Z"},
+        {label:"Yleisöuinti (joululoma)",week:siltSeedLate,validFrom:d(21),validTo:j(10),
+          notes:["Joululomalla 21.12.2026–6.1.2027 ei koululaisuinteja.","Uintiaika päättyy 30 min ennen sulkemista."],
+          checkedAt:"2026-12-12T04:49:00.000Z"},
+        {label:"Yleisöuinti",week:siltEarly,validFrom:j(11),validTo:j(31),
+          notes:["Aukiolo 11.1.2027 alkaen ei ole erikseen julkaistu (jouluohjelma 10.1. saakka) — tarkista tammikuussa.",
+            "Uintiaika päättyy 30 min ennen sulkemista."],checkedAt:"2026-12-12T05:06:00.000Z"}],
+      exceptions:[[d(24),d(25),[]],[d(26),d(26),row([780,1110])],[d(31),d(31),row([390,990])],
+        [j("01"),j("01"),[]],[j("06"),j("06"),row([780,1230])]],
+      // Correct 7.1 row (school swims resume): migration output always has
+      // it; the seed may or may not have been fixed with it yet.
+      seedFix:[j("07"),j("07"),row([390,510],[750,1230])] },
     dates:[...commonDates,[d(26),row([780,1110])],[d(31),row([390,990])],[j("06"),row([780,1230])],[j("07"),siltEarly[3]]],
     notes:[
       "Urheiluhallien 11.12.2026 tarkistetun tiedon mukaan allashissi on toistaiseksi pois käytöstä. Hallin yleinen allaskuvaus kertoo hissistä; varmista sen käyttötilanne ennen käyntiä.",
@@ -104,8 +126,36 @@ const offers = [
     address:"Vuosaarentie 5, 00980 Helsinki", location:[60.2088488869123,25.1410266042504], lipas:506029,
     regularProof:[4531,"VUOSAAREN AUKIOLOAJAT","0e33eba1a3613f9fa598b613c9919ec0a8a4ab5cfc16c1f370ed6c670f884d69"],
     hallProof:[4069,"URHEILUHALLIT VUOSAARI","b7815ccde0b6abeb893773839f6a0ec729fe6d71089f8a52e3af47c9af9b2a2c"],
-    firstEnd:j(24), secondEnd:"2027-02-19", weeks:[vuoEarly,vuoLate], seedThrough:d(23),
-    dates:[...commonDates,[d(26),row([480,1230])],[d(27),row([480,1230])],[d(31),row([375,990])],[j("06"),row([600,1230])]],
+    // Second programme runs to Easter Monday 29.3.2027, the seed's
+    // validity: the page's "25.1. alkaen" week is undated and its Easter
+    // list names Vuosaari (26.3 closed, 27.3 Saturday hours, 28.–29.3
+    // Sunday hours). Feb/Mar page items are partial-pool reservations,
+    // not closures. All three page hashes fail closed on any operator
+    // change, so the longer edition cannot absorb a silent change.
+    firstEnd:j(24), secondEnd:"2027-03-29", weeks:[vuoEarly,vuoLate], seedThrough:d(23),
+    labels:["Yleisöuinti (allasalue 2)","Yleisöuinti (allasalue 1 ja 2)"],
+    extraNotes:[["La–su klo 8–10 uimahalli varattu uimakouluille ja uimaseuralle; muille asiakkaille klo 10 alkaen.",
+        "Remontista johtuen Vuosaaressa ei järjestetä joulusaunaa 24.12.2026."],
+      ["Allasalue 1 aukeaa 25.1.2027; hyppytorni ja virtuaalivesijumppa avataan."]],
+    // 23.12 is unconfirmed (null): the holiday list starts 24.12 and the
+    // page states no unlisted-equals-normal rule. Easter rows per date.
+    dates:[[d(23),null],...commonDates,[d(26),row([480,1230])],[d(27),row([480,1230])],[d(31),row([375,990])],
+      [j("06"),row([600,1230])],["2027-03-26",[]],["2027-03-27",row([480,1230])],
+      ["2027-03-28",row([480,1230])],["2027-03-29",row([480,1230])]],
+    seed:{ stamp:"2026-12-12T04:50:30.000Z",
+      hours:[
+        {label:"Yleisöuinti (allasalue 2)",week:vuoEarly,validFrom:d("07"),validTo:j(24),
+          notes:["Uintiaika päättyy 30 min ennen sulkemista.",
+            "La–su klo 8–10 uimahalli varattu uimakouluille ja uimaseuralle; muille asiakkaille klo 10 alkaen.",
+            "Remontista johtuen Vuosaaressa ei järjestetä joulusaunaa 24.12.2026."],
+          checkedAt:"2026-12-12T04:50:30.000Z"},
+        {label:"Yleisöuinti (allasalue 1 ja 2)",week:vuoLate,validFrom:j(25),validTo:"2027-03-29",
+          notes:["Allasalue 1 aukeaa 25.1.2027; hyppytorni ja virtuaalivesijumppa avataan.",
+            "Uintiaika päättyy 30 min ennen sulkemista."],checkedAt:"2026-12-12T04:50:30.000Z"}],
+      exceptions:[[d(23),d(23),null],[d(24),d(24),[]],[d(25),d(25),[]],[d(26),d(26),row([480,1230])],
+        [d(27),d(27),row([480,1230])],[d(31),d(31),row([375,990])],[j("01"),j("01"),[]],
+        [j("06"),j("06"),row([600,1230])],["2027-03-26","2027-03-26",[]],
+        ["2027-03-27","2027-03-27",row([480,1230])],["2027-03-28","2027-03-29",row([480,1230])]] },
     notes:[
       "Allasalue 2 on avoinna 24.1.2027 asti; tavallinen viikonlopun yleisuinti alkaa klo 10, koska klo 8–10 on varattu uimakouluille ja uimaseuralle. Poikkeuksena 26.–27.12.2026 yleisöaika alkaa klo 8.",
       "Urheiluhallien suunnitelman mukaan allasalue 1 avataan uudelleen 25.1.2027; hyppytorni ja virtuaalivesijumppa on ilmoitettu alkaviksi samana päivänä. Tämä ei takaa yksittäisen altaan tai radan vapautta.",
@@ -120,15 +170,27 @@ function programme(spec, source) {
   const groups = spec.weeks.flatMap((week,i) => {
     const base = { source, validFrom:starts[i], validTo:ends[i] };
     return [
-      { ...base,label:"Yleisuinti",kind:"swim",facilityOnly:true,week,notes:[spec.swimNote] },
+      { ...base,label:spec.labels[i],kind:"swim",facilityOnly:true,week,notes:[spec.swimNote,...spec.extraNotes[i]] },
       { ...base,label:"Sisäänpääsy",kind:"entry",week:Array(7).fill(null),notes:[] },
     ];
   });
+  // Swim exceptions carry no label: programme labels differ per period
+  // (allasalue/joululoma), and a labelled exception only applies to the
+  // programme with that exact label. Unlabelled applies to swim as such.
   const exceptions = spec.dates.flatMap(([day,intervals]) => [
-    { from:day,to:day,label:"Yleisuinti",kind:"swim",intervals },
-    { from:day,to:day,label:"Sisäänpääsy",kind:"entry",...(intervals.length ? {unconfirmed:true} : {intervals:[]}) },
+    intervals === null
+      ? { from:day,to:day,kind:"swim",unconfirmed:true }
+      : { from:day,to:day,kind:"swim",intervals },
+    { from:day,to:day,label:"Sisäänpääsy",kind:"entry",...(intervals?.length || intervals === null ? {unconfirmed:true} : {intervals:[]}) },
   ]);
   return { hours:groups, exceptions };
+}
+// Programme builder exported for offline tests; parse() remains the only
+// production path and hash-pins all three pages before returning it.
+export function urheiluhallitScopedProgramme(id, source) {
+  const spec = offers.find(offer => offer.id === id);
+  if (!spec) fail("programme id");
+  return programme(spec, source);
 }
 function visitor(spec, section, source) {
   const fields = {}, sources = {};
@@ -176,12 +238,36 @@ export const scopedUrheiluhallitPools = offers.map(spec => {
       const legacy = { label:"Yleisöuinti",kind:"swim",week:spec.weeks[0],validFrom:d("07"),validTo:spec.seedThrough,
         notes:[],source:{url,checkedAt:stamp} };
       if (proof.checkedAt === stamp && same(section.hours,[legacy]) && !section.exceptions.length) return true;
+      // Exact coordinator seed of 2026-12-12 (pinned stamps, labels, notes,
+      // validity, exceptions). Siltamäki is accepted with or without the
+      // correct 7.1 seed-fix row appended, so the fix and this migration
+      // can land in either order. Anything else stays frozen fail-closed.
+      const seedRow = ([start,end,intervals]) => ({ from:start,to:end,kind:"swim",
+        ...(intervals === null ? {unconfirmed:true} : {intervals}) });
+      const seedHours = spec.seed.hours.map(h => ({ label:h.label,kind:"swim",week:h.week,
+        validFrom:h.validFrom,validTo:h.validTo,notes:h.notes,source:{url,checkedAt:h.checkedAt} }));
+      const seedExceptions = [spec.seed.exceptions.map(seedRow)];
+      if (spec.seed.seedFix) seedExceptions.push([...seedExceptions[0],seedRow(spec.seed.seedFix)]);
+      if (proof.checkedAt === spec.seed.stamp && same(section.hours,seedHours) &&
+          seedExceptions.some(rows => same(section.exceptions,rows))) return true;
+      // Current collector output, the previous collector output (plain
+      // "Yleisuinti" label, swim note only; Vuosaari validity to 19.2.2027
+      // with no 23.12/Easter rows), and Siltamäki's earlier two-programme
+      // output. Compared stamp-blind; every row must carry the proof stamp.
       const comparison = rows => rows.map(h => ({...h,source:{...h.source,checkedAt:""}}));
-      const legacyParsed = spec.slug === "siltamaki" ? parsed.hours.slice(0,4) : parsed.hours;
+      const previous = {
+        hours:parsed.hours.map(h => h.kind === "swim"
+          ? {...h,label:"Yleisuinti",notes:[spec.swimNote],
+             ...(spec.slug === "vuosaari" && h.validFrom === j(25) ? {validTo:"2027-02-19"} : {})}
+          : h),
+        exceptions:parsed.exceptions.filter(e => e.from !== d(23) && e.from < "2027-03-26")
+          .map(e => e.kind === "swim" ? {...e,label:"Yleisuinti"} : e),
+      };
+      const candidates = [parsed,previous];
+      if (spec.slug === "siltamaki") candidates.push({hours:previous.hours.slice(0,4),exceptions:previous.exceptions});
       return section.hours.every(h => h.source.checkedAt === proof.checkedAt) &&
-        (same(comparison(section.hours),comparison(parsed.hours)) ||
-         same(comparison(section.hours),comparison(legacyParsed))) &&
-        same(section.exceptions,parsed.exceptions);
+        candidates.some(want => same(comparison(section.hours),comparison(want.hours)) &&
+          same(section.exceptions,want.exceptions));
     },
     visitor(section,source) { return visitor(spec,section,source); },
   };

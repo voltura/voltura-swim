@@ -35,9 +35,11 @@ const getSeed = async () => {
   const full = JSON.parse(await readFile(new URL("../public/pilots/is/catalog.v1.json", import.meta.url), "utf8"));
   return { ...full, facilities: full.facilities.filter(venue => venue.id === poolId) };
 };
+const accessibility = "https://sjalfsbjorg.is/thekkingarmidstod/tomstundir/ithrottir/sundlaugar/";
 const collect = (seed, { at = now, page = ordinary, dated = notice, calls = [], noticeStatus = 200 } = {}) =>
   refreshNordicCatalogue(seed, { now: at, report: () => {}, fetchImpl: async url => {
     calls.push(url);
+    if (url === accessibility) return new Response("<title>Sundlaugar – Sjálfsbjörg</title><main><h4>Sundlaugin Stykkishólmi</h4><ul><li>Sturtustólar eru til staðar í búningsklefunum.</li></ul></main>");
     assert.ok([stykkisholmurPoolUrl, stykkisholmurNoticeUrl].includes(url));
     return url === stykkisholmurPoolUrl ? new Response(page) : new Response(dated, { status: noticeStatus });
   } });
@@ -47,7 +49,7 @@ test("Stykkishólmur refreshes only pool water and admission, including Dec 12, 
   const { facilities: [venue] } = await collect(await getSeed(), { calls });
   const [section] = venue.sections;
   const [swim, entry] = section.hours;
-  assert.deepEqual(calls, [stykkisholmurPoolUrl, stykkisholmurNoticeUrl]);
+  assert.deepEqual(calls, [accessibility, stykkisholmurPoolUrl, stykkisholmurNoticeUrl]);
   assert.deepEqual(section.hours.map(item => item.kind), ["swim", "entry"]);
   assert.ok(section.hours.every(item => !item.poolLength));
   assert.equal(swim.facilityOnly, true);
@@ -76,7 +78,7 @@ test("Stykkishólmur preserves last-good before Dec 13 on missing or changed poo
   }
   const calls = [];
   const next = await collect(prior, { at: new Date("2026-12-13T00:00:00Z"), calls, noticeStatus: 404 });
-  assert.deepEqual(calls, [stykkisholmurPoolUrl]);
+  assert.deepEqual(calls, [accessibility, stykkisholmurPoolUrl]);
   const [section] = next.facilities[0].sections;
   assert.equal(hoursFor(section, section.hours[0], "2026-12-12"), null);
   assert.ok(!section.exceptions.some(override => override.from === "2026-12-12"));

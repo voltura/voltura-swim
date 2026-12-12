@@ -60,13 +60,17 @@ export class SourceWriteRedirect extends Error {
 }
 
 export const sourceChecks = channel("voltura.swim.source");
+export const sourceBodies = channel("voltura.swim.source.body");
+const monitored = new WeakMap();
 
 export async function fetchSourceResponse(url, options, request = fetch) {
-  if (!sourceChecks.hasSubscribers) return requestSource(url, options, request);
+  if (!sourceChecks.hasSubscribers && !sourceBodies.hasSubscribers) return requestSource(url, options, request);
   const target = new URL(url);
   const key = target.origin + target.pathname;
   try {
     const response = await requestSource(url, options, request);
+    if (sourceBodies.hasSubscribers && response.status === 200 && !target.search &&
+        (!options?.method || options.method === "GET") && !options?.body) monitored.set(response, key);
     sourceChecks.publish({ key, status: response.status, ok: response.ok });
     return response;
   } catch (error) {
@@ -120,9 +124,19 @@ export async function readSourceResponse(response, format) {
     }
   }
   const bytes = Buffer.concat(chunks, total);
-  if (format === "bytes") return new Uint8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  if (format === "json") return JSON.parse(new TextDecoder().decode(bytes));
+  const text = format === "bytes" ? undefined : decodeSource(response,bytes);
+  const key = monitored.get(response);
+  if (key) {
+    monitored.delete(response);
+    const contentType = (response.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
+    sourceBodies.publish({key, base:response.url || key, contentType, bytes, text});
+  }
+  return text ?? new Uint8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+}
+
+function decodeSource(response, bytes) {
   const text = new TextDecoder().decode(bytes);
-  if (format === "json") return JSON.parse(text);
   if (!text.includes("\uFFFD")) return text;
   const contentType = response.headers.get("content-type") ?? "";
   const headerCharset = contentType.match(/;\s*charset\s*=\s*["']?([\w-]+)/iu)?.[1];

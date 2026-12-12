@@ -16,6 +16,8 @@ const seed = await read("../public/pilots/dk/catalog.v1.json");
 seed.facilities = seed.facilities.filter(f => jammerbugtPools.some(v => v.id === f.id));
 delete seed.cardThumbnails;
 const [aaby, fj, jets] = jammerbugtPools;
+const fjGym = "https://icjb.dk/motionscenter/";
+fixtures[fjGym] = "<title>Motionscenter i Fjerritslev, Nordjylland | Styrke og cardio</title>";
 const christmas = "https://dgihusetaabybro.dk/aabningstider/";
 const now = new Date("2026-12-10T23:40:00Z");
 const get = (snapshot, venue) => snapshot.facilities.find(f => f.id === venue.id);
@@ -28,9 +30,10 @@ async function refresh(input = seed, { rewrite, reject, at = now } = {}) {
       if (reject === url) return new Response("Not found", { status: 404 });
       assert.ok(fixtures[url], url);
       const html = rewrite?.(url, fixtures[url]) ?? fixtures[url];
-      // The Aabybro schedule excerpt omits the page identity used by the filter reader.
-      const identity = url === aaby.url
-        ? "<title>DGI Badet - DGI Huset Aabybro</title><h1>Svøm en tur i DGI Badet</h1>" : "";
+      // Keep the venue identity and use only evidence already in the schedule excerpt.
+      const identity = url === aaby.url ? "<title>DGI Badet - DGI Huset Aabybro</title><h1>Svøm en tur i DGI Badet</h1>"
+        : url === fj.url ? "<title>Fjerritslev svømmehal -</title>"
+        : url === jets.url ? "<title>ÅBNINGSTID – Jetsmark Idrætscenter</title><h1>ÅBNINGSTID</h1>" : "";
       return new Response(identity + html, { headers: { "content-type": "text/html" } });
     },
   });
@@ -39,14 +42,17 @@ async function refresh(input = seed, { rewrite, reject, at = now } = {}) {
 
 test("Jammerbugt imports three public operator editions, preserving unrelated data and the Aabybro year-bound holiday scope", async () => {
   const { output, calls, report } = await refresh();
-  assert.deepEqual(new Set(calls), new Set([...jammerbugtPools.map(v => v.url), christmas]));
-  assert.equal(calls.length, 4);
+  assert.deepEqual(new Set(calls), new Set([...jammerbugtPools.map(v => v.url), christmas, fjGym]));
+  assert.equal(calls.length, 5);
   assert.deepEqual(report, []);
   for (const v of jammerbugtPools) {
     assert.equal(danishPools.filter(row => row.id === v.id).length, 1);
     const before = section(seed, v), s = section(output, v);
     assert.deepEqual(s.sources.hours, { url: v.url, checkedAt: now.toISOString() });
-    for (const key of ["pools", "schedules", "photos", "booking", "amenities", "environment"]) assert.deepEqual(s[key], before[key], key);
+    for (const key of ["pools", "schedules", "photos", "booking", "environment"]) assert.deepEqual(s[key], before[key], key);
+    const expected = structuredClone(before.amenities);
+    if (v.id === jets.id) expected.divingTower = { available: true, source: { url: jets.url, checkedAt: now.toISOString() } };
+    assert.deepEqual(s.amenities, expected);
   }
   const s = section(output, aaby), h = s.hours[0];
   assert.equal(h.facilityOnly, true);

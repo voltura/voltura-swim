@@ -538,6 +538,21 @@ test("case 2 (round 2): the open branch keeps the full water timetable with its 
   assert.ok(card.includes("Last entry at 16:00"));
   assert.ok(card.includes("10:00–18:00"));
   assert.ok(!card.includes("10:00–16:00"));
+  assert.ok(card.includes("Today’s opening hours"));
+  const labels = {
+    en:"Today’s opening hours", sv:"Dagens öppettider", da:"Åbningstider i dag", de:"Öffnungszeiten heute",
+    es:"Horario de hoy", fr:"Horaires du jour", is:"Opnunartími í dag", it:"Orari di oggi", ja:"本日の営業時間",
+    nl:"Openingstijden vandaag", nb:"Åpningstider i dag", pl:"Godziny otwarcia dzisiaj", fi:"Aukioloajat tänään",
+    "pt-BR":"Horário de hoje", "pt-PT":"Horário de hoje", "zh-TW":"今日開放時間",
+  };
+  for (const locale of Object.keys(languages)) {
+    const ctx = viewContext(locale, now);
+    const $ = load(facilityDetail(venue, [venue], "hours", ctx, undefined, false, undefined, undefined, "/"));
+    assert.equal($(".section-today strong").text(), labels[locale], locale);
+    assert.ok($(".section-today").text().includes("10:00–18:00"),locale);
+    assert.ok($("details.entry").text().includes("10:00–16:00"),locale);
+    assert.ok(translate(locale,"plannedHours",{day:"12"}).includes("12"),locale);
+  }
 });
 
 test("case 1a: an unknown arrival gate does not erase fresh timetable evidence", () => {

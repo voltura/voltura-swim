@@ -1,3 +1,4 @@
+import { strandparkPool } from "./danish-strandpark.mjs";
 import { solroedPool } from "./solroed-pool-hours.mjs";
 import { greveHilleroedPools } from "./greve-hilleroed-pool-hours.mjs";
 import { easternMunicipalPools } from "./danish-eastern-municipal-hours.mjs";
@@ -143,7 +144,11 @@ export const danish42WiredIds = new Set(danish42Pools.map(entry => entry.id));
 import { alhedeHedenstedPools } from './danish-alhede-hedensted-hours.mjs';
 import { easternSchoolPools } from './eastern-school-pool-hours.mjs';
 
+import { danishChristmasPools } from "./danish-december-public-hours.mjs";
+
 export const danishPools = [
+  strandparkPool,
+  ...danishChristmasPools,
   ...danishOutdoorSeasonStatus,
   ...danishLocalSwimPools,
     ...winterPublicPools,

@@ -1,3 +1,4 @@
+import { assertNorwegianReplay } from "./helpers/norwegian-replay.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -117,7 +118,7 @@ test("opt-in exact public immutable plus all native documents and independently 
   const release=process.env.RANDABERG_TYSVAER_REPLAY_RELEASE ?? (await (await get(baseUrl+"current.v1.json")).json()).release;
   assert.match(release,/^\d{8}T\d{9}Z$/u);
   const base=await (await get(baseUrl+"releases/"+release+"/catalog.v1.json")).json();
-  assert.equal(base.facilities.length,216);
+  assertNorwegianReplay(base);
   applyReviewedPhotos(base.facilities);
   const docs=Object.fromEntries(await Promise.all(Object.values(src).map(async url=>[url,await (await get(url)).text()])));
   const {result:first,logs}=await replay(base,at,{},docs);

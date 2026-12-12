@@ -5285,7 +5285,7 @@
             },
             "visit": {
               "url": "https://www.laugarholl.is/natural-pools",
-              "checkedAt": "2026-12-11T11:39:46.037Z"
+              "checkedAt": "2026-12-12T09:39:15.825Z"
             },
             "poolMeasurements": {
               "url": "https://laugarholl.is/is/sundlaug",
@@ -5298,7 +5298,8 @@
               "Engin sundlaugarvörður; börn fara í laugina á ábyrgð forráðamanna.",
               "Upprunalega Gvendarlaug frá 12. öld er friðuð og ekki til baða.",
               "Icelandic and English operator pages give different admission prices (600 ISK and 1,000 ISK respectively for a visitor age 13+). They both list 08:00–22:00 in general, but the English timetable delays swimming-pool access until 19:00 on Tuesdays for cleaning. The nearby natural hot spring is still available during cleaning.",
-              "Laugarhóll gefur upp um 30–34 °C í 25 m lauginni, sem getur kólnað í vindi. Forna friðlýsta laugin ofar er önnur laug og þar er ekki leyfilegt að baða sig."
+              "Laugarhóll gefur upp um 30–34 °C í 25 m lauginni, sem getur kólnað í vindi. Forna friðlýsta laugin ofar er önnur laug og þar er ekki leyfilegt að baða sig.",
+              "Laugarhóll lists different Tuesday cleaning periods on its swimming pool and natural pools pages. Check Tuesday pool access directly before travelling."
             ],
             "links": [
               {
@@ -11253,8 +11254,8 @@
               "checkedAt": "2026-12-10T21:27:00.000Z"
             },
             "visit": {
-              "url": "https://www.islandshotel.is/is/hotelin/hotel-reykjavik-askja/reykjavik-spa-askja/",
-              "checkedAt": "2026-12-11T09:47:38.023Z"
+              "url": "https://www.reykjavikspa.is/is/reykjavik-spa-askja/",
+              "checkedAt": "2026-12-12T09:39:15.825Z"
             },
             "poolMeasurements": {
               "url": "https://book.sinna.is/reykjavikspaaskja/service",
@@ -11268,7 +11269,7 @@
               "Reykjavik Spa Askja is inside Hotel Reykjavik Askja, formerly Berjaya Reykjavik Natura Hotel.",
               "Heated indoor pool (floatation), sauna, relaxation room, hot saltwater tub, white-noise room; lounge with fireplace, drinks and light dishes after 14:00.",
               "Children of hotel guests (12 and under) welcome with adults weekdays 11:00–15:00, weekends 10:00–13:00 (spa booking page).",
-              "Íslandshótel and the booking service list different adult prices. The hotel displays 5,900 ISK for one entry, while the booking service lists 6,900 ISK for an 80-minute visit. The hotel lists 3,800 ISK for hotel guests.",
+              "Reykjavík Spa Askja lists 6,900 ISK for spa admission and 3,800 ISK for hotel guests.",
               "Both sources list 11:00–19:00 Monday to Wednesday and Friday, and 11:00–20:00 Thursday. Weekend closing times differ between the hotel and booking pages. The hotel states last admission is 30 minutes before closing."
             ],
             "links": [
@@ -11287,6 +11288,10 @@
               {
                 "title": "Reykjavík Spa Askja – day access booking",
                 "url": "https://www.sinna.is/reykjavikspaaskja"
+              },
+              {
+                "title": "Reykjavík Spa Askja – admission and opening hours",
+                "url": "https://www.reykjavikspa.is/is/reykjavik-spa-askja/"
               }
             ]
           },

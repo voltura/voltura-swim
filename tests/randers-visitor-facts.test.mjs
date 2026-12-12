@@ -41,15 +41,24 @@ test("Randers facts refresh without fetching public hours, retaining previous re
   const old = existing.facilities[0].sections[0];
   old.visit = { notes: [], links: [] };
   delete old.sources.visit;
-  let requests = 0;
-  const options = { now, fetchImpl: async () => { requests++; return new Response("Unavailable", { status: 503 }); } };
+  const requests = [];
+  const wellness = "https://www.waterwellness.dk/wellness";
+  const options = {
+    now, report: assert.fail,
+    fetchImpl: async requested => {
+      requests.push(requested);
+      return new Response("<title>Wellnessområdet i - Water & Wellness Randers</title><p>Oplev total afslapning med vores fem unikke saunaer.</p>");
+    },
+  };
   const fresh = await refreshNordicCatalogue(existing, { ...options, reviewedSeed: seed });
-  assert.deepEqual(fresh.facilities, seed.facilities);
+  const expected = structuredClone(seed.facilities);
+  expected[0].sections[0].amenities.sauna = { available: true, source: { url: wellness, checkedAt: now.toISOString() } };
+  assert.deepEqual(fresh.facilities, expected);
   checkUnconfirmed(fresh.facilities[0]);
   assert.deepEqual((await refreshNordicCatalogue(fresh, options)).facilities, fresh.facilities);
   const stale = structuredClone(seed);
   stale.facilities[0].sections[0].sources.visit.checkedAt = "2026-12-09T14:00:00Z";
   stale.facilities[0].sections[0].visit.notes = ["Older notes"];
   assert.deepEqual((await refreshNordicCatalogue(fresh, { ...options, reviewedSeed: stale })).facilities, fresh.facilities);
-  assert.equal(requests, 0);
+  assert.deepEqual(requests, [wellness, wellness, wellness]);
 });

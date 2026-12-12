@@ -116,7 +116,7 @@ test("hotel spa price corrections retire only the superseded claim", async () =>
     ["is-reykjavik-edition-spa", "Day visitors yes: non-residents 10,000 ISK/day, residents 4,350 ISK, free with a 30+ min treatment. Age 18+.",
       "Spa access is 4,350 ISK for hotel guests"],
     ["is-natura-spa", "Admission 6,900 ISK, hotel guests 3,800 ISK; last admission 30 minutes before closing.",
-      "Íslandshótel and the booking service list different adult prices."],
+      "Reykjavík Spa Askja lists 6,900 ISK for spa admission"],
   ];
   const reviewedSeed = { ...seed, facilities: seed.facilities.filter(facility => cases.some(([id]) => id === facility.id)) };
   const snapshot = structuredClone(reviewedSeed);
@@ -125,7 +125,8 @@ test("hotel spa price corrections retire only the superseded claim", async () =>
     section.sources.visit.checkedAt = "2026-12-10T00:00:00Z";
     section.visit.notes = [obsolete, "Other source-backed spa detail"];
   }
-  const output = await refreshNordicCatalogue(snapshot, { now: new Date("2026-12-11T11:00:00Z"), reviewedSeed, report: () => {} });
+  const output = await refreshNordicCatalogue(snapshot, { now: new Date("2026-12-12T10:00:00Z"), reviewedSeed, report: () => {},
+    fetchImpl: async () => new Response(null, {status:404}) });
   for (const [id, obsolete, corrected] of cases) {
     const [section] = output.facilities.find(facility => facility.id === id).sections;
     assert.ok(section.visit.notes.some(note => note.startsWith(corrected)));
