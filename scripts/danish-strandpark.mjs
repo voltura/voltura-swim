@@ -1,3 +1,5 @@
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import { load } from "cheerio";
 import { isDeepStrictEqual } from "node:util";
 
@@ -132,3 +134,54 @@ export const strandparkPool = {
         !isDeepStrictEqual(prior, { ...admission, checkedAt: prior.checkedAt }))) section.admission = [admission];
   },
 };
+
+// On Lenovo only this operator's direct 403 was resolved by the Swedish
+// desktop headers used for Ersbodabadet. Never forward a caller-supplied URL.
+async function recoverStrandpark(run, signal) {
+  const args = [
+    "--disable", "--fail", "--silent", "--show-error", "--max-time", "8",
+    "--max-filesize", "2000000",
+    "-A", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+    "-H", "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8",
+    "-H", "Accept-Language: sv-SE,sv;q=0.9,en;q=0.8",
+    "-H", "Upgrade-Insecure-Requests: 1",
+    "-H", 'Sec-CH-UA: "Chromium";v="142", "Google Chrome";v="142", "Not_A Brand";v="99"',
+    "-H", "Sec-CH-UA-Mobile: ?0",
+    "-H", 'Sec-CH-UA-Platform: "Windows"',
+    "-H", "Sec-Fetch-Dest: document",
+    "-H", "Sec-Fetch-Mode: navigate",
+    "-H", "Sec-Fetch-Site: none",
+    "-H", "Sec-Fetch-User: ?1",
+    "--proto", "=https", "--max-redirs", "0",
+    "--write-out", "\n%{http_code}\t%{num_redirects}\t%{url_effective}\t%{content_type}",
+    url,
+  ];
+  const { stdout } = await run(process.platform === "win32" ? "curl.exe" : "curl", args, {
+    encoding: "utf8", maxBuffer: 2_000_000, timeout: 10_000, windowsHide: true, signal,
+  });
+  const split = stdout.lastIndexOf("\n");
+  const [status, redirects, effective, type] = stdout.slice(split + 1).split("\t");
+  if (split < 1 || status !== "200" || redirects !== "0" || effective !== url ||
+      !/^text\/html(?:;|$)/iu.test(type)) throw Error("Strandpark fallback rejected response");
+  const html = stdout.slice(0, split);
+  strandparkPage(load(html));
+  return html;
+}
+
+// One recovery per refresh, even if a failed filter download is retried by
+// the timetable. The ordinary shared-page cache handles successful downloads.
+export function withStrandparkFallback(request, run = promisify(execFile)) {
+  let recovery;
+  return async (target, options) => {
+    const response = await request(target, options);
+    if (target !== url || response.status !== 403 || response.url !== url || response.redirected ||
+        (options?.method ?? "GET") !== "GET") return response;
+    await response.body?.cancel();
+    recovery ??= recoverStrandpark(run, options?.signal);
+    try {
+      return new Response(await recovery, { headers: { "content-type": "text/html; charset=utf-8" } });
+    } catch (error) {
+      throw new Error("Strandpark HTTP 403 and fallback failed: " + (error.code ?? error.message), { cause: error });
+    }
+  };
+}

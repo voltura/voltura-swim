@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
-import { strandparkPool } from "../scripts/danish-strandpark.mjs";
+import { strandparkPool, withStrandparkFallback } from "../scripts/danish-strandpark.mjs";
 
 const { id, url } = strandparkPool;
 const old = "https://www.scandichotels.com/da/hoteller/danmark/kobenhavn/scandic-cph-strandpark/wellness";
@@ -91,4 +91,70 @@ test("Strandpark keeps last-good data on failure, changed identity, lost externa
   }
   const next = await run(result, html, "2027-12-12T12:15:00Z");
   assert.deepEqual(section(next.result), section(result));
+});
+
+const operatorResponse = (status = 403, finalUrl = url) =>
+  Object.defineProperty(new Response(status === 200 ? html : "Denied", { status }), "url", { value: finalUrl });
+const direct = html + "\n200\t0\t" + url + "\ttext/html; charset=utf-8";
+
+test("Strandpark uses one bounded direct curl recovery for filters and timetable after a direct 403", async () => {
+  const calls = [];
+  const fetchImpl = withStrandparkFallback(async target => {
+    calls.push(target);
+    return operatorResponse();
+  }, async (program, args, options) => {
+    calls.push(program);
+    assert.equal(args[0], "--disable");
+    assert.equal(args.at(-1), url);
+    assert.ok(args.includes("Accept-Language: sv-SE,sv;q=0.9,en;q=0.8"));
+    assert.equal(args[args.indexOf("--max-redirs") + 1], "0");
+    assert.equal(args[args.indexOf("--max-filesize") + 1], "2000000");
+    assert.ok(!args.some(a => ["--location", "-L", "-k", "--insecure"].includes(a)));
+    assert.equal(options.maxBuffer, 2_000_000);
+    assert.equal(options.timeout, 10_000);
+    return { stdout: direct };
+  });
+  const result = await refreshNordicCatalogue(seed, { fetchImpl, now: new Date(time), report: assert.fail });
+  assert.deepEqual(calls, [url, process.platform === "win32" ? "curl.exe" : "curl"]);
+  const s = section(result);
+  assert.equal(s.amenities.gym.available, true);
+  assert.equal(s.sources.hours.checkedAt, time);
+  assert.deepEqual(s.admission[0].prices, ["Fra 395 kr."]);
+  assert.equal(s.exceptions.length, 4);
+});
+
+test("Strandpark leaves other requests and direct responses alone", async () => {
+  for (const [target, status, finalUrl] of [[url, 200, url], [url, 429, url], [url, 404, url],
+    [url, 403, old], [old, 403, old], [url + "?a=1", 403, url]]) {
+    const response = operatorResponse(status, finalUrl);
+    const fetchImpl = withStrandparkFallback(async () => response, assert.fail);
+    assert.equal(await fetchImpl(target), response);
+  }
+  const offline = withStrandparkFallback(async () => { throw Error("offline"); }, assert.fail);
+  await assert.rejects(offline(url), /offline/u);
+  const errors = [];
+  const injected = await refreshNordicCatalogue(seed, {
+    now: new Date(time), fetchImpl: async () => operatorResponse(), report: error => errors.push(error),
+  });
+  assert.deepEqual(section(injected), section(seed));
+  assert.equal(errors.length, 2);
+  assert.ok(errors.every(e => e.includes("HTTP 403") && !e.includes("fallback")));
+});
+
+test("Strandpark rejects bad transfers and retains last-good values after both paths fail", async () => {
+  for (const stdout of [direct.replace("\n200", "\n302"), direct.replace("\t0\t", "\t1\t"),
+    direct.replace("\t" + url, "\t" + old), direct.replace("text/html", "application/json"),
+    direct.replace(url, old), html]) {
+    const request = withStrandparkFallback(async () => operatorResponse(), async () => ({ stdout }));
+    await assert.rejects(request(url), /fallback failed/u);
+  }
+  const { result } = await run(seed);
+  let attempts = 0;
+  const fetchImpl = withStrandparkFallback(async () => operatorResponse(), async () => {
+    attempts++;
+    throw Object.assign(Error("partial transfer"), { code: 18, stdout: direct });
+  });
+  const failed = await refreshNordicCatalogue(result, { fetchImpl, now: new Date("2026-12-12T12:15:00Z"), report() {} });
+  assert.equal(attempts, 1);
+  assert.deepEqual(section(failed), section(result));
 });
