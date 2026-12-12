@@ -93,3 +93,59 @@ test("Bov lessons require named evidence even when another Aabenraa pool offers 
     assert.deepEqual(section.amenities[key], { available: true, source: { url: page.url, checkedAt } });
   }
 });
+
+test("Rundforbi accessibility is specific to the entrance and pool lift, independent of swim lessons", () => {
+  const facility = structuredClone(catalogue.facilities.find(f => f.id === "dk-rundforbi-svoemmehal"));
+  const section = facility.sections[0];
+  const page = amenityPages("dk", facility).find(p => p.url === "https://rudersdal.dk/kultur-og-fritid/svoemmehaller/rundforbi-svoemmehal");
+  const checkedAt = "2026-12-12T11:00:00.000Z";
+  const html = `<title>Rundforbi Svømmehal | Rudersdal Kommune</title>
+    <main><h1>Rundforbi Svømmehal</h1>
+    <p>Borgere med handicap</p>
+    <p>Der er handicapindgang til svømmehallen, samt lift ned til bassinerne.</p>
+    <p>Kravet gælder også, når du er tilmeldt babysvømningshold via f.eks. Sigma Swim.</p>
+    <p>Der er ingen Aquafitness d. 23/12 - 03/01</p></main>`;
+  for (const key of page.keys) section.amenities[key] = { available: null };
+  const expected = structuredClone(section);
+  for (const key of ["accessible", "babysim"]) {
+    expected.amenities[key] = { available: true, source: { url: page.url, checkedAt } };
+  }
+  applyAmenityPage(page, section, html, checkedAt);
+  assert.deepEqual(section, expected);
+  applyAmenityPage(page, section, html.replace("lift ned til bassinerne", "ingen lift"), "2026-12-13T10:00:00.000Z");
+  assert.deepEqual(section, expected);
+});
+
+test("Kongeåbadet links wheelchair access to the accessibility page independently of ticket prices", () => {
+  const facility = structuredClone(catalogue.facilities.find(f => f.id === "dk-kongeaabadet"));
+  const section = facility.sections[0];
+  const page = amenityPages("dk", facility).find(p => p.url === "https://akturum.dk/kongeabadet/handicapforhold/");
+  const checkedAt = "2026-12-12T11:00:00.000Z";
+  const html = `<title>Handicapforhold - Akturum</title>
+    <h1>Handicapforhold i Kongeåbadet</h1>
+    <p>Kongeåbadet tilbyder gode handicapforhold med kørestolsvenlige indgange, separat omklædning og badeforhold med hjælpemidler.</p>`;
+  section.amenities.accessible = { available: null };
+  assert.equal(section.website, "https://akturum.dk/kongeabadet/priser/");
+  const expected = structuredClone(section);
+  expected.amenities.accessible = { available: true, source: { url: page.url, checkedAt } };
+  assert.throws(() => applyAmenityPage(page, section, html.replace("i Kongeåbadet", "i Slotssøbadet"), checkedAt), /identity/);
+  applyAmenityPage(page, section, html, checkedAt);
+  assert.deepEqual(section, expected);
+});
+
+test("Slangerup uses shared step-free access evidence, never the Frederikssund pool lift", () => {
+  const facility = structuredClone(catalogue.facilities.find(f => f.id === "dk-slangerup-svoemmehal"));
+  const section = facility.sections[0];
+  const page = amenityPages("dk", facility).find(p => p.url.endsWith("/Borgere-med-Handicap-Svoemmehal"));
+  const checkedAt = "2026-12-12T11:00:00.000Z";
+  const html = `<title>Borgere med Handicap - Svømmehal - Frederikssund Idrætsanlæg</title>
+    <h1>Borgere med handicap</h1>
+    <p>Frederikssund Svømmehal: Inde i svømmehallen er der en bassinlift.</p>
+    <p>Slangerup Svømmehal: Har i øjeblikket ingen bassinlift.</p>`;
+  section.amenities.accessible = { available: null };
+  applyAmenityPage(page, section, html, checkedAt);
+  assert.equal(section.amenities.accessible.available, null);
+  const shared = "<p>I begge svømmehaller er der adgangsfrit niveau for borger med handicap, således at alle kan komme niveau-frit fra indgang til bassiner.</p>";
+  applyAmenityPage(page, section, html + shared, checkedAt);
+  assert.deepEqual(section.amenities.accessible, { available: true, source: { url: page.url, checkedAt } });
+});
