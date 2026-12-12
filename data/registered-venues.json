@@ -15883,11 +15883,7 @@
       "selector": "main h1.flush--top",
       "prefixes": { "Äventyrsbad": "Tropisk värme och " }
     },
-    "amenitiesPage": {
-      "url": "https://fyrishov.se/bad/relaxavdelning/",
-      "keys": ["relaxArea"],
-      "unavailableEvidence": { "relaxArea": "^Relaxbadet stängdes permanent\\b" }
-    },
+    "closureUnavailableAmenities": ["relaxArea"],
     "name": "Fyrishov",
     "municipalityCode": "0380",
     "operator": "Uppsala kommun arenor och fastigheter AB",
@@ -54393,16 +54389,20 @@
     "spaDayHours": {
       "selector": "p",
       "match": "Måndag – Torsdag, 395 kr/person",
+      "additionalProgramme": {
+        "label": "Morgonsim",
+        "week": [{ "from": 0, "to": 6, "pattern": "^Morgon-sim alla dagar ([0-9.:-]+\\s*[-–]\\s*[0-9.:]+)$" }]
+      },
       "week": [
         {
           "from": 0,
           "to": 3,
-          "pattern": "Måndag [–-] Torsdag,\\s*395 kr/person\\s*([0-9.:–-]+) eller ([0-9.:–-]+)"
+          "pattern": "Måndag [–-] Torsdag,\\s*395 kr/person\\.?\\s*([0-9.:–-]+) eller ([0-9.:–-]+)"
         },
         {
           "from": 4,
           "to": 6,
-          "pattern": "Fredag [–-] Söndag,\\s*495 kr/person\\s*([0-9.:–-]+) eller ([0-9.:–-]+)"
+          "pattern": "Fredag [–-] Söndag,\\s*495 kr/person\\.?\\s*([0-9.:–-]+) eller ([0-9.:–-]+)"
         }
       ]
     },
@@ -54430,6 +54430,13 @@
       "sauna",
       "hotTub",
       "relaxArea"
+    ],
+    "spaAmenityPages": [
+      {
+        "url": "https://kivikshotell.se/gym/",
+        "keys": ["gym"],
+        "evidence": { "gym": ["Även ni som inte bor hos oss kan köpa kort till vårt gym"] }
+      }
     ],
     "reservationOnly": true,
     "contact": {

@@ -1101,18 +1101,26 @@ async function collectNackenbadetSauna(section, prior, fetchOfficial, trySource,
   }
 }
 
-async function collectNackenbadetDivingTower(section, prior, fetchOfficial, trySource, checkedAt) {
-  if (section.amenities.divingTower?.available) return;
+async function collectNackenbadetProjectAmenities(section, prior, fetchOfficial, trySource, checkedAt) {
   const url = nackenbadetProjectFaq;
-  const absent = await trySource(url, async () => {
+  const verdicts = await trySource(url, async () => {
     const page = load(await fetchOfficial(url));
     if (page("link[rel=canonical]").attr("href") !== url) throw new Error("Unrecognized Näckenbadet project FAQ");
-    const question = page("main h2").filter((_, node) => /^Kommer det finnas ett hopptorn\?$/iu.test(normal(page(node).text())));
-    return question.length === 1 && /^Nej\.$/iu.test(normal(question.next("p").text()));
+    const answer = pattern => {
+      const question = page("main h2").filter((_, node) => pattern.test(normal(page(node).text())));
+      return question.length === 1 ? normal(question.next("p").text()) : "";
+    };
+    return {
+      divingTower: /^Nej\.$/iu.test(answer(/^Kommer det finnas ett hopptorn\?$/iu)) ? false : undefined,
+      relaxArea: /^Nej\.$/iu.test(answer(/^Kommer det finnas relax\?$/iu)) ? false : undefined,
+    };
   });
-  if (absent) section.amenities.divingTower = { available: false, source: { url, checkedAt } };
-  else if (absent === undefined && prior?.amenities.divingTower?.source?.url === url) {
-    section.amenities.divingTower = prior.amenities.divingTower;
+  for (const key of ["divingTower", "relaxArea"]) {
+    if (section.amenities[key]?.available != null) continue;
+    if (verdicts?.[key] === false) section.amenities[key] = { available: false, source: { url, checkedAt } };
+    else if ((key === "relaxArea" || verdicts === undefined) && prior?.amenities[key]?.source?.url === url) {
+      section.amenities[key] = prior.amenities[key];
+    }
   }
 }
 
@@ -1248,7 +1256,7 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
         if (!facts) retainStockholmMedleyPoolNotes(venue, updated.sections[0].visit, prior?.sections[0].visit);
         if (venue.id === "nackenbadet") await Promise.all([
           collectNackenbadetSauna(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp),
-          collectNackenbadetDivingTower(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp),
+          collectNackenbadetProjectAmenities(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp),
         ]);
         if (venue.id === "myrsjo-badhus" && updated.upcoming) {
           await collectMyrsjoOpening(updated.sections[0], today, fetchOfficial, trySource);

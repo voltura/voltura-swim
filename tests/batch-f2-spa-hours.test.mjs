@@ -298,19 +298,19 @@ test("Högbo reads the single-line FAQ answer Mon-Thu 10-20, Fri-Sat 09-23, Sun 
   assert.deepEqual(weekOf(section)[6], [{ start: 540, end: 1200 }]);
 });
 
-test("Kivik publishes the two entry passes as 09:00-15:00 every day, and the old Morgon-sim config throws", () => {
+test("Kivik preserves morning swim separately from the two day-spa passes", () => {
   const html = `<p>Inträde i Spa med tillgång till pool, jacuzzi, torrbastu samt relaxrum.</p>`
     + `<p><strong>Måndag – Torsdag, 395 kr/person</strong></p><p>9.00-12.00 eller 12.00-15.00</p>`
     + `<p><strong>Fredag – Söndag, 495 kr/person</strong></p><p>9.00-12.00 eller 12.00-15.00</p>`
-    + `<p><em>(Spa öppnar kl. 09.00)</em></p>`;
+    + `<p><em>(Spa öppnar kl. 09.00)</em></p><p>Morgon-sim alla dagar 7.00-9.00</p>`;
   const section = read("kiviks-hotell-spa", html);
   assert.deepEqual(weekOf(section)[0], [{ start: 540, end: 720 }, { start: 720, end: 900 }]);
   assert.deepEqual(weekOf(section)[6], [{ start: 540, end: 720 }, { start: 720, end: 900 }]);
   assert.equal(section.hours[0].label, "Spa");
-  const old = JSON.parse(JSON.stringify(byId("kiviks-hotell-spa")));
-  old.spaDayHours = { selector: "p:has(strong:contains('Morgon-sim'))",
-    week: [{ from: 0, to: 6, pattern: "^Morgon-sim alla dagar (.+)$" }] };
-  assert.throws(() => parseRegistered(old, html, undefined, today, stamp),
+  assert.equal(section.hours[1].label, "Morgonsim");
+  assert.deepEqual(section.hours[1].week, Array(7).fill([{ start: 420, end: 540 }]));
+  assert.equal(section.reservationOnly, true);
+  assert.throws(() => read("kiviks-hotell-spa", html.replace("Morgon-sim alla dagar", "Frukost alla dagar")),
     /Missing published spa opening hours/u);
 });
 
