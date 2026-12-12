@@ -1227,4 +1227,190 @@ export const norwegianDecemberPages = [
       hotTub: "VannsklieBoblebad"
     }
   }],
+  // Municipality audit, Nannestad through Oslo.
+  ["no-krakstad-svommehall", {
+    url: "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/Krakstad-bad/",
+    title: "Nordre Follo kommune - Kråkstad bad",
+    heading: "Kråkstad bad",
+    proof: {
+      classes: "Publikumsbad og svømmekursKråkstad IL"
+    }
+  }],
+  ["no-langhusbadet", {
+    url: "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/langhus-bad/",
+    title: "Nordre Follo kommune - Langhusbadet",
+    heading: "Langhusbadet",
+    proof: {
+      cafe: "en kiosk med minglearealer ved hovedinngangen"
+    }
+  }],
+  ["no-sofiemyrhallen", {
+    url: "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/Sofiemyr-svommehall/",
+    title: "Nordre Follo kommune - Sofiemyr svømmehall",
+    heading: "Sofiemyr svømmehall",
+    proof: {
+      accessible: "egne garderober for personer med funksjonsnedsettelser"
+    }
+  }],
+  ["no-the-well", {
+    website: "https://thewell.no/en/spa/your-spa-visit/prices-and-opening-hours/",
+    url: "https://thewell.no/en/about-the-well/faq/",
+    title: "FAQ – Frequently Asked Questions About Spa, Hotel & Stay | The Well | The Well",
+    heading: "FAQ",
+    proof: {
+      sauna: "Access to 15 saunas and steam baths",
+      hotTub: "cold plunge pools, jacuzzis and outdoor pools",
+      relaxArea: "Access to indoor and outdoor relaxation areas",
+      accessible: "Can wheelchair users visit The Well? Yes."
+    }
+  }],
+  ["no-the-well", {
+    website: "https://thewell.no/en/spa/your-spa-visit/prices-and-opening-hours/",
+    url: "https://thewell.no/en/food-beverage/",
+    title: "Food & Beverage at The Well | Mori, Brasserie & Bar | Culinary Spa Experience | The Well",
+    heading: "Food & Beverage",
+    proof: {
+      cafe: "Mori is The Well’s modern Asian restaurant"
+    }
+  }],
+  ["no-orklandbadet", {
+    website: "https://www.orklandbadet.no/",
+    url: "https://www.orklandbadet.no/avdelinger/orklandbadet",
+    title: "Orklandbadet",
+    heading: "Orklandbadet",
+    proof: {
+      accessible: "egen rullestolrampe som gjør det mulig for alle å komme lett i vannet"
+    }
+  }],
+  ["no-orklandbadet", {
+    website: "https://www.orklandbadet.no/",
+    url: "https://www.orklandbadet.no/avdelinger/gomle-kafeteria",
+    title: "Gomle kafeteria",
+    heading: "Gomle kafeteria",
+    proof: {
+      cafe: "kafe/restaurant Gomle i Orklandbadet"
+    }
+  }],
+  ["no-orklandbadet", {
+    website: "https://www.orklandbadet.no/",
+    url: "https://www.orklandbadet.no/kurs",
+    title: "KURS | Orklandbadet",
+    heading: "KURS",
+    proof: {
+      classes: "informasjon om svømmekurs i Orklandbadet"
+    }
+  }],
+  ["no-boler-bad", {
+    website: "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/boler-bad/",
+    url: "https://www.lsvk.no/svommeopplaering3/kursbasseng/",
+    title: "Basseng – LAMBERTSETER SVØMMEKLUBB",
+    heading: "Våre svømmeskolebasseng",
+    proof: {
+      classes: "Bøler bad Bølerlia 3, 0691 Oslo Se kart for Bøler bad"
+    }
+  }],
+  ["no-frognerbadet", {
+    url: "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/frognerbadet/",
+    title: "Frognerbadet - Svømmehaller i Oslo - Oslo kommune",
+    heading: "Frognerbadet",
+    proof: {
+      accessible: "Tilpassede garderoberRullestolvennlig området",
+      divingTower: "StupetårnHøyder 1, 3, 5, 7 og 10 meter"
+    }
+  }],
+  ["no-furuset-bad", {
+    url: "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/furuset-bad/",
+    title: "Furuset bad - Svømmehaller i Oslo - Oslo kommune",
+    heading: "Furuset bad",
+    proof: {
+      gym: "Treningsstudio Mova (for medlemmer)"
+    }
+  }],
+  ["no-holmlia-bad", {
+    website: "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/holmlia-bad/",
+    url: "https://www.lsvk.no/svommeopplaering3/kursbasseng/",
+    title: "Basseng – LAMBERTSETER SVØMMEKLUBB",
+    heading: "Våre svømmeskolebasseng",
+    proof: {
+      classes: "Holmlia bad Holmlia Senter vei 34, 1255 Oslo Se kart for Holmlia bad"
+    }
+  }],
+  ["no-lambertseter-bad", {
+    website: "https://www.lsvk.no/publikumsbading-2/",
+    url: "https://www.lsvk.no/svommeopplaering3/kursbasseng/",
+    title: "Basseng – LAMBERTSETER SVØMMEKLUBB",
+    heading: "Våre svømmeskolebasseng",
+    proof: {
+      classes: "Våre svømmeskolebasseng Lambertseter bad Langbølgen 24, 1155 Oslo"
+    }
+  }],
+  ["no-manglerud-bad", {
+    url: "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+    title: "Manglerud bad - Svømmehaller i Oslo - Oslo kommune",
+    heading: "Manglerud bad",
+    proof: {
+      hotTub: "BoblebadTemperatur: 36 grader",
+      accessible: "Heis på bakkeplan for å komme inn på anleggetDusjstoler i dusjeneHC-heis"
+    }
+  }],
+  ["no-montebello-bad-og-trim", {
+    url: "https://montebellobad.no/",
+    title: "Montebello Bad og Trim : et tilbud til deg som vil holde kroppen i form",
+    proof: {
+      gym: "treningsapparater, badstuer og dusjfasiliteter",
+      sauna: "badstuer og dusjfasiliteter",
+      classes: "arrangeres det ukentlige kurs i vannaerobic hos oss."
+    }
+  }],
+  ["no-romsas-bad", {
+    url: "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/romsas-bad/",
+    title: "Romsås bad - Svømmehaller i Oslo - Oslo kommune",
+    heading: "Romsås bad",
+    proof: {
+      accessible: "2 frittstående HC-garderober med dusjstoler"
+    }
+  }],
+  ["no-roa-bad", {
+    website: "https://www.roabadet.no/",
+    url: "https://www.roabadet.no/svommekurs/",
+    title: "Svømmekurs - Røabadet - Badeland & Velvære",
+    heading: "SvømmekursRøabadet",
+    proof: {
+      babysim: "enten det er babysvømming eller barnesvømming."
+    }
+  }],
+  ["no-stovner-bad", {
+    url: "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/stovner-bad/",
+    title: "Stovner bad - Svømmehaller i Oslo - Oslo kommune",
+    heading: "Stovner bad",
+    proof: {
+      hotTub: "Boblebad36 grader",
+      cafe: "kafeen heter Græb Stovner."
+    }
+  }],
+  ["no-sorenga-sjobad", {
+    url: "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/badeplasser/sorenga-sjobad",
+    title: "Sørenga sjøbad - Badeplasser - Oslo kommune",
+    heading: "Sørenga sjøbad",
+    proof: {
+      divingTower: "stupetårn, utedusjer, HC-toalett"
+    }
+  }],
+  ["no-vestkantbadet", {
+    url: "https://www.sommerrohouse.com/vestkantbadet/bath-wellness/",
+    title: "Basseng og badstue",
+    heading: "VestkantbadetBasseng & Sauna",
+    proof: {
+      sauna: "svømming og finsk sauna"
+    }
+  }],
+  ["no-vestkantbadet", {
+    website: "https://www.sommerrohouse.com/vestkantbadet/bath-wellness/",
+    url: "https://www.sommerrohouse.com/vestkantbadet/",
+    title: "Velvære hos Sommerro | Et komplett velværeparadis i Oslo",
+    heading: "VESTKANT­BADET",
+    proof: {
+      gym: "VestkantbadetGym Vår 400 m2 store gym"
+    }
+  }],
 ];

@@ -17,9 +17,39 @@ function offerProof(facility) {
   ]));
 }
 
+const priceAccordions = new Map([
+  ["https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/fjellhamar-arena-svommehall/apningstider-og-priser/", "1853"],
+  ["https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/kjenn-folkebad/nar-har-vi-apent-og-hva-koster-det/", "1624"],
+]);
+const sorlandsbadet = "https://sorlandsbadet.no/priser";
+
 function visiblePage(html, url, poster) {
   const $ = load(html);
   if ($("meta[http-equiv=refresh i]").length) throw Error("Tariff page redirected");
+  // Match each Lørenskog hall's own ticket button to the table it reveals.
+  if (priceAccordions.has(url)) {
+    const row = $('main .faq[data-id="faqsporsmal-' + priceAccordions.get(url) + '"]');
+    const question = row.children(".divFaqSporsmal"), button = question.children("button");
+    const answer = question.next(".divFaqSvar");
+    if (row.length !== 1 || button.length !== 1 || button.text().trim() !== "Enkeltbilletter" ||
+        button.attr("aria-expanded") !== "false" || !button.attr("aria-controls") ||
+        answer.length !== 1 || button.attr("aria-controls") !== answer.attr("id") ||
+        answer.attr("aria-hidden") !== "true" || answer.find("table").length !== 1)
+      throw Error("Lørenskog ticket accordion changed");
+    answer.removeAttr("aria-hidden");
+  }
+  // Sørlandsbadet renders prices from embedded product JSON. Compare all
+  // ticket classes, notes, enabled flags and seasons as well as visible text.
+  let productData = "";
+  if (url === sorlandsbadet) {
+    const data = $('script.sbd-root-data[type="application/json"]');
+    if (data.length !== 1 || !data.text().trim()) throw Error("Sørlandsbadet product data changed");
+    const payload = JSON.parse(data.text());
+    if (!Number.isSafeInteger(payload.serverTime) || !Array.isArray(payload.products))
+      throw Error("Sørlandsbadet price schema changed");
+    delete payload.serverTime;
+    productData = JSON.stringify(payload);
+  }
   // A click on "Priser" exposes this municipal FAQ. Pin the separate
   // relocation notice as well, so the common tariff cannot leak to Ålgård.
   if (url === "https://www.gjesdal.kommune.no/tjenester/kultur-og-fritid/fritid/svommehall/") {
@@ -44,7 +74,8 @@ function visiblePage(html, url, poster) {
   if (poster) {
     const images = content.find("img").filter((_, img) => {
       const src = $(img).attr("src");
-      if (!poster.lazy) return src === poster.url;
+      if (!poster.lazy) return src === poster.url &&
+        (!poster.srcset || hash($(img).attr("srcset") ?? "") === poster.srcset);
       return src?.startsWith("data:image/svg+xml;base64,") && $(img).attr("data-lazyloaded") === "1" &&
         $(img).attr("data-src") === poster.url && hash($(img).attr("data-srcset") ?? "") === poster.srcset;
     });
@@ -68,7 +99,14 @@ function visiblePage(html, url, poster) {
       $(ul).append(items.sort((a, b) => clean($(a)) < clean($(b)) ? -1 : clean($(a)) > clean($(b)) ? 1 : 0));
     });
   }
-  let body = clean(content);
+  // Fet displays both current and struck-through historical prices.
+  if (url === "https://www.fetsk.no/folkebad/") {
+    const retired = content.find("del").toArray().map(el => clean($(el)));
+    if (retired.join("|") !== "kr 40,-|kr 60,-|kr 130,-" || content.find("s,strike").length)
+      throw Error("Fet retired prices changed");
+    content.find("del").remove();
+  }
+  let body = clean(content) + productData;
   // Only ignore live counters, thermometers and the optional footer language switch.
   if (url.startsWith("https://adoarena.no/") || url.startsWith("https://nordnessjobad.no/")) {
     body = body.replace(/Besøkende \d+ (?:(?:Hovedbasseng|Kulp|Opplæringsbasseng|Ute|Basseng|Sjøvann) -?\d+(?:[,.]\d+)?°C ?)+(?:English )?/u, "");
@@ -96,6 +134,20 @@ function visiblePage(html, url, poster) {
 // The offer hash pins venue identity, URL, prices and terms. The page hash
 // pins the operator's title and visible text. Review both before changing.
 const offers = {
+  // Batch 5, Lillehammer through Namsos.
+  "no-dalen-svommehall": "b7c0114a45cea48f36e6138475092769b940f0caf2518c61e137adc9c05a2529",
+  "no-fjellhamar": "a04f0e0b99574121715e840c09d9befe3408cede091f3537a4a42397cbfedde9",
+  "no-gimse-svommehall": "87e6c4b112913de0d21e3b6ed93f31750ff3e107676a7a34c86a2b663eaf4423",
+  "no-gullbringbadet": "ab4a2fff3229023341bc6ccd0a5a596c75c1d67d2e53e3a5722a3d25f2e7ffcc",
+  "no-jorekstad-fritidsbad": "7752e8368026c4e6816ea24422388fdadf2d77ba0479a24258ba0a9e20f82414",
+  "no-kjenn-folkebad": "d64bcdcf63166db3a1841c27a97c119828c667f1585455824ab23b897537d34d",
+  "no-lustrabadet": "6aa3f35592a5f8bf6b842cb9cb2cfaee30bb58fd03c45faf4563068265a79bb3",
+  "no-melvold-svommehall": "762f12dc4fc41e6aa6d4362b4a9630a5663f20fb0ac964f7bb67251bc8a69519",
+  "no-meloy-fritidsbad": "a4394b51b1495b85e00b1bcc915ed0e42d982f82d9ceaa1487dfd31c20cc6e19",
+  "no-moldebadet": "60df194e2ec8d157291156b7355a3f202c3434c07e4fdf3a4fd362cde60dd855",
+  "no-nesset-folkebad": "7b4551a231dae805307f568741efd43ea399c29b3a1123d6a665b26d89506829",
+  "no-skjetten-svommehall": "f21ee7e6bc7f2363c0e63f7225aabad2222d86596a8dc2833cba369ef26c558d",
+  "no-sorlandsbadet": "89334193db6966f658d1ca663fae1c88468e199ab9ce1ab37f525de5dcce3c08",
   // Batch 4, Indre Østfold through Lier.
   "no-aquarama": "c9bfe87ac596cd4b012abb950747f22c1e640dabf56c2f2bdf580430b89f0b22",
   "no-atlanterhavsbadet": "5e1d6be3da837ecd1d662dca2696054eca860d66878b3399784e3b66011345a0",
@@ -178,6 +230,20 @@ const offers = {
 };
 
 const pages = {
+  // Batch 5, Lillehammer through Namsos.
+  "https://www.fetsk.no/folkebad/": "6d4c40ff4deca7aac13e6562fc8ad54ad8fcb1dbbb290d095fb554ae960c5120",
+  "https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/fjellhamar-arena-svommehall/apningstider-og-priser/": "48d526fe66b547fe071fb1a1479b22c60f9f1c6e62a47eaa263fc67e0ba5cfeb",
+  "https://www.melhus.kommune.no/tjenester/kultur-og-fritidsaktiviteter/haller-og-samfunnshus/svommehaller/gimse-svommehall": "31f994857a62e7f1d9ea1fe202ba7b7d495e1ea323dea0f0b18a73b80fb7c0c5",
+  "https://www.gullbring.no/bad": "3e355defcb6d1087212df2ab3d3747d73fba71306f0cc43661df9a7102132136",
+  "https://jorekstad.no/priser/": "623ed5699532b5ea4906da12962e8ca757cc77b06cda85f719d278a989493f0a",
+  "https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/kjenn-folkebad/nar-har-vi-apent-og-hva-koster-det/": "05694f394963af46953aaae257e4be3712d3c6494f3aa94ac10b30f5889c23ac",
+  "https://www.lustrabadet.no/prisar": "02e0a5898bf7f83051c11d6cba9f9cea22aab27a9f13e2f0f065958d3eba43d5",
+  "https://www.lillestrom.kommune.no/kultur-fritid-og-friluftsliv/idrettsanlegg-og-baner/svommehaller-og-badeplasser/folkebadet-pa-frogner---melvold-svommehall/": "a372f95bed58eadc94607ed08b6e1069eea3c91a04abd82318718f646aa9c4b8",
+  "https://www.meloy.kommune.no/fritidsbad": "843e12b31e376d8ec2e722c33beb2a87401e46415f4c61b14a12fe551c5474ff",
+  "https://www.moldebadet.no/priser/": "ea6539828614c7d9aa388b40a4221982dd23918b7332cb7624f8f0ba8ef2eeab",
+  "https://www.molde.kommune.no/kultur-idrett-og-fritid/fritid/svommehall-eidsvag/": "55f476849f056e25ecb3058ef104ca814af04d5ccdd267bac5a90f33311c2696",
+  "https://www.tritonlillestrom.no/folkebad": "ad9a8be5d0e3bb7d064412d08f56722aaf8e98196e63adbe4853c9873f2de090",
+  "https://sorlandsbadet.no/priser": "61582bdef8a8b0ed86807f360aaf506e31782d5c4fc83a162f6a249a15c3a1e8",
   // Batch 4, Indre Østfold through Lier.
   "https://aquarama.no/badeland/priser": "5f9497f7facb4c95648cfc36f8a8a41e7c19cda53c659b0d91f2caaa0c8b2a33",
   "https://www.atlanterhavsbadet.no/priser/ordinaere-priser/": "71061c6a893fbd4b48b50923998fef42695ca79ea93dae01b4901bb0569e05df",
@@ -258,6 +324,12 @@ const pages = {
 };
 
 const posters = {
+  "https://www.lustrabadet.no/prisar": {
+    "url": "https://images.squarespace-cdn.com/content/v1/61f93be8ad75195f57fbe332/470e98da-fed2-44f5-9bf6-47109b1796eb/Prisar+2026.jpg",
+    "sha256": "6e5f39f709bbab2ff54038cd947a9cfa542976d2a96e460540644c70a69c5f32",
+    "srcset": "45ea0156f0e38ffec4d4c8a1d9fa700594cea2e110423b8c87d442a8e8aba2a1",
+    "webp": true
+  },
   "https://bolgenbad.no/priser/": {
     "url": "https://bolgenbad.no/wp-content/uploads/2026/02/2026-Prisliste-in-progress-scaled.png",
     "sha256": "1c2bc113b18f6bba49d1c7ff5aa6d65c7cbfcf4d7babe0fb8517f66d2c3e5d6b",
@@ -280,6 +352,7 @@ const supplements = new Map([
 ]);
 
 const lastChecks = new Map([
+  ["no-skjetten-svommehall", "2026-12-17"],
   ["no-bakkenteigen-svommehall", "2026-12-13"],
   ["no-hedrum-svommehall", "2026-12-16"],
   ["no-holmestrand-svommehall", "2026-12-18"],
@@ -319,7 +392,7 @@ async function verifyPoster(poster, fetchImpl) {
     redirect: "error", signal: AbortSignal.timeout(12000),
   }, fetchImpl);
   if (response.status !== 200 || response.url !== poster.url ||
-      !/^image\/(?:jpeg|png)\b/iu.test(response.headers.get("content-type") ?? "")) {
+      !(poster.webp ? /^image\/webp\b/iu : /^image\/(?:jpeg|png)\b/iu).test(response.headers.get("content-type") ?? "")) {
     await response.body?.cancel();
     throw Error("Tariff poster unavailable: " + poster.url);
   }

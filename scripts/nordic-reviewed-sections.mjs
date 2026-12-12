@@ -178,10 +178,16 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
     // physical site before seeding Norwegian tariffs and their associated facts.
     if (candidate.market === "no" && reviewed?.admission?.length) {
       const owner = reviewedEntry.facility;
+      // The Langhus hours collector uses the municipality's short URL.
+      const langhusAlias = section.id === "no-langhusbadet" &&
+        reviewed.website === "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/langhus-bad/" &&
+        reviewed.sources?.visit?.url === reviewed.website &&
+        reviewed.admission.every(item => item.url === reviewed.website) &&
+        allowNordreFolloVisitorReview(candidate.market, facility, section, reviewed.sources.visit, checkedAt);
       if (seed.market !== "no" || facility.id !== owner.id || facility.name !== owner.name ||
           facility.municipalityCode !== owner.municipalityCode || facility.operator !== owner.operator ||
           section.name !== reviewed.name || section.environment !== reviewed.environment ||
-          section.address !== reviewed.address || section.website !== reviewed.website) continue;
+          section.address !== reviewed.address || (section.website !== reviewed.website && !langhusAlias)) continue;
       // Preserve live tariffs and original review times. Importing the seed
       // does not independently confirm the values for another 24 hours.
       if (!section.admission?.length && reviewed.admission.every(item =>

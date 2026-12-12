@@ -55,6 +55,22 @@ On 12 December 2026 a second download matched all 16 [fourth review](norway-admi
 - [Hedrum](https://www.larvik.kommune.no/kultur-idrett-og-frivillighet/idrettsanlegg-og-svoemmehaller/gratis-svoemmetilbud-paa-brunla-og-hedrum/) offers free family swimming on selected Thursdays. Checks end after 16 December Oslo time, ahead of the final Thursday in week 51. Review the spring dates for week 3 of 2027 separately from Brunla.
 - [Østfoldbadet](https://ostfoldbadet.no/info/priser/) identifies the tariff year in its footer link. The collector requires both this 2026 label and the reviewed table. [Atlanterhavsbadet](https://www.atlanterhavsbadet.no/priser/ordinaere-priser/) requires proof of student status and uses weekend prices throughout school holidays.
 
+## Batch 5 · Lillehammer through Namsos
+
+On 12 December 2026 a second operator download matched 13 [fifth review](norway-admission-review.md#fifth-review-lillehammer-to-namsos) rates. The five batches now cover 88 offers, 86 distinct HTML pages and four posters.
+
+- [Dalen](https://www.fetsk.no/folkebad/) shows current and crossed-out prices together. The collector checks which three prices were retired before comparing the current 20, 30 and 70 kr rates.
+- [Fjellhamar](https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/fjellhamar-arena-svommehall/apningstider-og-priser/) and [Kjenn](https://www.lorenskog.kommune.no/tjenester/kultur-idrett-og-fritid/park-idrett-og-fritidsaktiviteter/idrett/idrettsanlegg/kjenn-folkebad/nar-har-vi-apent-og-hva-koster-det/) use different expandable ticket tables. Both were opened in Chromium and checked against the HTML. Each button must still control its reviewed table. Only Kjenn offers the 67 kr morning ticket with coffee.
+- [Lustrabadet](https://www.lustrabadet.no/prisar) lists its [2026 admission prices](https://images.squarespace-cdn.com/content/v1/61f93be8ad75195f57fbe332/470e98da-fed2-44f5-9bf6-47109b1796eb/Prisar+2026.jpg) in an image. The URL ends in .jpg and the operator served WebP. The collector checks the responsive image list and full-size bytes. Review the [new prices](https://www.lustrabadet.no/heim/nye-prisar-fr-1-januar-2027) before extending into 2027.
+- [Skjetten](https://www.tritonlillestrom.no/folkebad) has different end dates for morning swimming and free adult sessions. Checks stop after 17 December Oslo time, ahead of the last free Friday session on 18 December.
+- [Sørlandsbadet](https://sorlandsbadet.no/priser) publishes all three price periods in embedded product data. The fingerprint includes the entire product list and future publication notice, excluding only the server clock.
+
+[Bø Sommarland](https://www.sommarland.no/priser-og-apningstider/priser) needs a fresh review for next summer. Confirm [Riviera](https://hotelriviera.no/en/day-spa) morning packages against the December [pool notice](https://hotelriviera.no/en/pool-wellness) before scheduling renewals. [Polarbadet](https://www.polarbadet.no/priser/) returned the expandable ticket buttons without the rates in the downloaded HTML. The five OPPKOK booking pages also require JavaScript. Those offers retain their original check times.
+
+## Lyngen municipal checks
+
+Outside the 88 offers above, Eidebakken and Lenangen share [municipal hours and 2026 prices](https://www.lyngen.kommune.no/tjenester/kultur-og-fritid/svommehaller) and [visitor rules](https://www.lyngen.kommune.no/artikler/2025/q1/2025-02-05-trivselsregler-i-bassenget). The [Lyngen collector](../scripts/lyngen-pool-hours.mjs) can renew its own unchanged prices after 12 hours when both pages and that venue's timetable still match. This requires no extra requests and expires with the timetable edition after 20 December Oslo time. The municipal table omits age 16.
+
 ## Next review
 
 [Råholt Bad](https://www.eidsvoll.kommune.no/tjenester/Kultur-idrett-og-fritid/raholt-bad/priser-raholt-bad-2020/) timed out connecting to port 443 after ten seconds. Repeat that URL on Lenovo before considering a different client. [Tafjord](https://www.fjord.kommune.no/tenester/kultur-idrett-og-fritid/tafjord-friluftsbad/) lists June–August 2026 only. Review its next summer schedule and rates before enabling automatic checks.

@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
 import test from "node:test";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
-import { identifyLyngenVenue, lyngenHoursUrl, lyngenRulesUrl } from "../scripts/lyngen-pool-hours.mjs";
+import { applyLyngenEdition, identifyLyngenVenue, lyngenHoursUrl, lyngenRulesUrl } from "../scripts/lyngen-pool-hours.mjs";
 import { hoursFor, plannedSwimWindows } from "../src/availability.ts";
 registerHooks({resolve(specifier, context, next) {
   return next(context.parentURL?.includes("/src/") && /^\.\/[a-z0-9-]+$/u.test(specifier) ? specifier+".ts" : specifier,context);
@@ -43,6 +43,41 @@ test("Lyngen exact record requires current period, same venue, unchanged old or 
     changed.sections[0].exceptions=[];
     changed.sections[0].address="Videregående";
     assert.equal(identifyLyngenVenue("no",changed,changed.sections[0],firstAt.toISOString()),undefined);
+  }
+});
+
+test("Lyngen renews only its exact 2026 prices at twelve hours with matching venue evidence",async()=>{
+  const seed=JSON.parse(await readFile(new URL("../public/pilots/no/catalog.v1.json",import.meta.url),"utf8"));
+  const at=firstAt.toISOString(), due=new Date(+firstAt+12*60*60_000).toISOString();
+  for(const [i,id] of ids.entries()) {
+    const facility=get(seed,i), section=facility.sections[0];
+    assert.equal(identifyLyngenVenue("no",facility,section,at),i);
+    applyLyngenEdition(i,[true,true],section,at);
+    const original=structuredClone(section.admission);
+    assert.equal(original[0].url,lyngenHoursUrl);
+    assert.match(original[0].title,/2026/u);
+    assert.match(original[0].prices[0],/70 NOK/u);
+    applyLyngenEdition(i,[true,true],section,new Date(Date.parse(due)-1).toISOString());
+    assert.deepEqual(section.admission,original);
+    const evidence=[true,true];
+    evidence[i]=false;
+    assert.throws(()=>applyLyngenEdition(i,evidence,section,due),/timetable/u);
+    assert.deepEqual(section.admission,original);
+    for(const mutate of [
+      a=>a[0].url=lyngenRulesUrl, a=>a[0].prices[0]="80 NOK", a=>a[0].terms=[],
+      a=>a[0].title="Bassengpriser 2027", a=>a.push(structuredClone(a[0])),
+      a=>a[0].checkedAt="2026-12-19T10:00:00Z",
+    ]) {
+      const altered=structuredClone(section);
+      mutate(altered.admission);
+      const before=structuredClone(altered.admission);
+      applyLyngenEdition(i,[true,true],altered,due);
+      assert.deepEqual(altered.admission,before,id);
+    }
+    assert.equal(identifyLyngenVenue("no",{...facility,operator:"Other"},section,due),undefined);
+    assert.equal(identifyLyngenVenue("no",facility,section,"2026-12-20T23:00:00Z"),undefined);
+    applyLyngenEdition(i,[true,true],section,due);
+    assert.deepEqual(section.admission,[{...original[0],checkedAt:due}]);
   }
 });
 

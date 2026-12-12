@@ -11,13 +11,13 @@ const subset = (...ids) => structuredClone({ ...catalogue, cardThumbnails: undef
 const offer = facility => facility.sections[0].admission[0];
 const bergen = ["no-garnes", "no-ortun", "no-slatthaughallen", "no-stemmemyren-svommehall", "no-astveit-svommehall"];
 
-test("Norwegian admission planning includes shared tariffs, three posters and the separate Nordnes Christmas notice", async () => {
+test("Norwegian admission planning includes shared tariffs, four posters and the separate Nordnes Christmas notice", async () => {
   const calls = [];
   await refreshNordicCatalogue(catalogue, { now, plan(id, field, adapter, url) {
     if (field === "admission") calls.push({ id, adapter, url });
   }, download: assert.fail, fetchImpl: assert.fail });
-  assert.equal(new Set(calls.map(x => x.id)).size, 75);
-  assert.equal(calls.filter(x => x.adapter === "norwegianTariffPoster").length, 3);
+  assert.equal(new Set(calls.map(x => x.id)).size, 88);
+  assert.equal(calls.filter(x => x.adapter === "norwegianTariffPoster").length, 4);
   assert.equal(calls.filter(x => x.id === "no-nordnes-sjobad").length, 2);
   assert.deepEqual(calls.filter(x => bergen.includes(x.id)).map(x => x.id).sort(), [...bergen].sort());
   assert.equal(new Set(calls.filter(x => bergen.includes(x.id)).map(x => x.url)).size, 1);
@@ -61,7 +61,7 @@ test("Drag and Isbjørnhallen share exact municipal pages and reject changed tar
 });
 
 test("December swim tariffs stop a full day before closure in Oslo", () => {
-  for (const [id, lastCheck] of [["no-bakkenteigen-svommehall", 13], ["no-hedrum-svommehall", 16], ["no-holmestrand-svommehall", 18]]) {
+  for (const [id, lastCheck] of [["no-bakkenteigen-svommehall", 13], ["no-hedrum-svommehall", 16], ["no-skjetten-svommehall", 17], ["no-holmestrand-svommehall", 18]]) {
     const [venue] = subset(id).facilities;
     const stop = Date.UTC(2026, 11, lastCheck, 23);
     assert.deepEqual(norwegianTariffRoute(venue, new Date(stop - 1)), [offer(venue).url]);
@@ -116,6 +116,40 @@ test("Kragerø municipal rates and hours share a strict HTML download without fo
     assert.deepEqual(result.facilities[0].sections[0].hours, original.facilities[0].sections[0].hours);
     assert.deepEqual(input, original);
   }
+});
+
+test("Lørenskog ties each single-ticket table to its own accordion", () => {
+  const panel = id => '<main><div class="faq" data-id="faqsporsmal-' + id + '">' +
+    '<div class="divFaqSporsmal"><button aria-controls="price" aria-expanded="false">Enkeltbilletter</button></div>' +
+    '<div class="divFaqSvar" aria-hidden="true" id="price"><table><tr><td>98 kr</td></tr></table></div></div></main>';
+  for (const [id, key, sibling] of [["no-fjellhamar", 1853, 1624], ["no-kjenn-folkebad", 1624, 1853]]) {
+    const [venue] = subset(id).facilities;
+    const digest = html => norwegianTariffFingerprint(venue, html).page;
+    const html = panel(key);
+    assert.notEqual(digest(html), digest(html.replace("98 kr","100 kr")));
+    for (const changed of [panel(sibling), html + html, html.replace('id="price"', 'id="other"')])
+      assert.throws(() => digest(changed), /accordion changed/u);
+  }
+});
+
+test("Dalen preserves the difference between struck-through old prices and current tickets", () => {
+  const [venue] = subset("no-dalen-svommehall").facilities;
+  const html = "<main>kr 20,- <del>kr 40,-</del> kr 30,- <del>kr 60,-</del> kr 70,- <del>kr 130,-</del></main>";
+  const digest = input => norwegianTariffFingerprint(venue, input).page;
+  assert.notEqual(digest(html), digest(html.replace("20,-","25,-")));
+  assert.throws(() => digest(html.replace("<del>kr 40,-</del>", "kr 40,-")), /retired prices/u);
+});
+
+test("Sørlandsbadet ignores server time but verifies every rate and future publication notice", () => {
+  const [venue] = subset("no-sorlandsbadet").facilities;
+  const html = '<script class="sbd-root-data" type="application/json">' +
+    '{"products":[{"prices":{"weekday":195,"high":285}}],"serverTime":100,"nextPublication":null}</script>';
+  const digest = input => norwegianTariffFingerprint(venue, input).page;
+  assert.equal(digest(html), digest(html.replace("100","120")));
+  for (const changed of [html.replace("285","295"), html.replace("null","200")])
+    assert.notEqual(digest(html), digest(changed));
+  assert.throws(() => digest(html + html), /product data changed/u);
+  assert.throws(() => digest(html.replace("products","other")), /schema changed/u);
 });
 
 test("second tariff batch excludes seasonal, blocked and sibling venues", () => {
@@ -233,6 +267,6 @@ test("live Norwegian tariff replay requires every referenced page and poster", {
     }
     count++;
   }
-  assert.equal(count, 75);
-  assert.equal(pages.size, 73);
+  assert.equal(count, 88);
+  assert.equal(pages.size, 86);
 });

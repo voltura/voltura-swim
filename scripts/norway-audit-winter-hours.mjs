@@ -224,6 +224,40 @@ function furumo() {
       change(27, 30, weekend), change(31, 31, short), change(1, 1)] };
 }
 
+function theWell() {
+  const ordinary = day(600, 1320);
+  return { week: Array(7).fill(ordinary), exceptions: holidayUnknown(),
+    notes: ["Tidene gjelder dagspass til spaet. Andre pakker kan ha kortere adgang."] };
+}
+
+function montebello() {
+  const morning = [time(480, 600), time(600, 630, "Bare for kvinner.")], full = day(480, 975);
+  return { week: [[...morning, time(780, 1110)], full, morning, full, day(480, 690), [], []],
+    notes: ["Medlemskap kreves. Forlat garderoben innen stengetid. Utleie og kurs er ikke med."],
+    exceptions: holidayUnknown() };
+}
+
+function roa() {
+  const early = time(360, 420, "Early bird lapping."), full = [early, time(420, 1320)];
+  return { week: [full, full, full, full, [time(360, 420, "Kun 25 m-bassenget."), time(420, 1260)],
+    day(480, 1080), day(480, 1200)], exceptions: holidayUnknown(),
+    notes: ["Kun medlemmer. Tidene gjelder badeavdelingen. Resepsjon og velvære har egne tider."] };
+}
+
+function vestkantbadet() {
+  const ordinary = day(420, 1260);
+  // Only hotel guests and members have Saturday times in the published table.
+  return { week: [ordinary, ordinary, ordinary, ordinary, day(420, 1200), null, day(840, 1200)],
+    notes: ["Fra 16 år. Eksterne gjester i Vestkantbadet, ikke takbassenget."],
+    exceptions: holidayUnknown() };
+}
+
+function memberEdition(...args) {
+  const source = edition(...args);
+  return { ...source, matches: (facility, section) =>
+    section.memberSwimming === true && source.matches(facility, section) };
+}
+
 function edition(id, code, name, website, title, hash, through, schedule, page = website) {
   return {
     id, through, schedule, url: key => key === id ? page : undefined,
@@ -380,4 +414,21 @@ export const norwayAuditPools = [
     "Jul og nyttår 2026 - Furumo Svømmehall",
     "bb5713d8086ad5245da4582d16d26cff31f5c983e785aeb793b272bba71420d4", "2027-01-31", furumo,
     "https://furumo-svommehall.no/aktuelt/jul-nyttar-2016/"),
+  edition("no-the-well", "3207", "The Well",
+    "https://thewell.no/en/spa/your-spa-visit/prices-and-opening-hours/",
+    "Prices and Opening Hours | The Well – Scandinavia’s Largest Spa Near Oslo | The Well",
+    "a067dfd6173ce9574acb9aa4a9fe6826ef3eb26cba79fc74318e43619c408e18", "2027-01-31", theWell),
+  memberEdition("no-montebello-bad-og-trim", "0301", "Montebello bad og trim",
+    "https://montebellobad.no/",
+    "Åpningstider : Montebello Trimog Bad",
+    "607fb97a752a5be144984cda9c7289b9e58e4d35175979b36a3898e654061d50", "2027-01-31", montebello,
+    "https://montebellobad.no/apningstider/"),
+  memberEdition("no-roa-bad", "0301", "Røabadet",
+    "https://www.roabadet.no/",
+    "Home - Røabadet - Badeland & Velvære",
+    "635118eca457458f643aa3022d1f00b357fdb33f90a9dd636dff8f6ed8b9ceff", "2027-01-31", roa),
+  edition("no-vestkantbadet", "0301", "Vestkantbadet",
+    "https://www.sommerrohouse.com/vestkantbadet/bath-wellness/",
+    "Basseng og badstue",
+    "89d544c2996960a948b2944ed791a241b906bb79af1b7f6a02e12e0c321b5506", "2027-01-31", vestkantbadet),
 ];

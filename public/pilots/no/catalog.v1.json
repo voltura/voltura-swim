@@ -1711,6 +1711,21 @@
               "caption": "Simbassäng",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/priser-og-kontaktinformasjon/",
+              "checkedAt": "2026-12-12T12:03:21.362Z",
+              "title": "Priser og billetter",
+              "scope": "Narvik kommune · pris per time",
+              "prices": [
+                "Voksen 125 kr · barn 70 kr · student og honnør 92 kr",
+                "Familie med to voksne og to barn under 10 år 270 kr"
+              ],
+              "terms": [
+                "Barn under 5 år bader gratis sammen med en voksen."
+              ]
+            }
           ]
         }
       ]
@@ -2149,6 +2164,21 @@
               "publisher": "Narvik kommune",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/priser-og-kontaktinformasjon/",
+              "checkedAt": "2026-12-12T12:03:21.362Z",
+              "title": "Priser og billetter",
+              "scope": "Narvik kommune · pris per time",
+              "prices": [
+                "Voksen 125 kr · barn 70 kr · student og honnør 92 kr",
+                "Familie med to voksne og to barn under 10 år 270 kr"
+              ],
+              "terms": [
+                "Barn under 5 år bader gratis sammen med en voksen."
+              ]
             }
           ]
         }
@@ -3121,6 +3151,11 @@
               "lanesSource": {
                 "url": "https://www.oslo.kommune.no/get-file/1122656/3c643686920a04b1d511fca5aaa16f191c43d95016505073a9a76535e78eedc4#page=144",
                 "checkedAt": "2026-12-07T22:48:28.115Z"
+              },
+              "temperature": 32,
+              "temperatureSource": {
+                "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/boler-bad/",
+                "checkedAt": "2026-12-12T12:02:45.402Z"
               }
             }
           ],
@@ -3166,11 +3201,17 @@
             },
             "poolMeasurements": {
               "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/boler-bad/",
-              "checkedAt": "2026-12-07T18:34:10.479Z"
+              "checkedAt": "2026-12-12T12:02:45.402Z"
+            },
+            "visit": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/boler-bad/",
+              "checkedAt": "2026-12-12T12:02:45.402Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Barn må være over 10 år og kunne svømme for å bade alene. Barn under 10 år og alle som ikke kan svømme, må være under kontinuerlig tilsyn av en svømmedyktig voksen over 18 år."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
@@ -3185,6 +3226,21 @@
               "publisher": "Oslo kommune",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/billettpriser-for-badene/",
+              "checkedAt": "2026-12-12T12:03:21.240Z",
+              "title": "Priser og billetter",
+              "scope": "Oslo kommunes bad · enkeltbillett",
+              "prices": [
+                "Voksen 18–66 år 175 kr · barn og ungdom 3–17 år 40 kr · under 3 år gratis",
+                "Student og honnør 125 kr · familie med to voksne og to barn 390 kr"
+              ],
+              "terms": [
+                "Studentpris krever gyldig studiebevis fra en norsk utdanningsinstitusjon. Ledsagerbevis gir gratis adgang for ledsager."
+              ]
             }
           ]
         }
@@ -5766,7 +5822,22 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Utendørs 50-metersbasseng",
+              "kind": "lap",
+              "length": 50,
+              "quantity": 2
+            },
+            {
+              "name": "Plaskebasseng",
+              "kind": "leisure"
+            },
+            {
+              "name": "Stupebasseng",
+              "kind": "diving"
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": null
@@ -5799,14 +5870,28 @@
             "status": {
               "url": "https://www.oslo.kommune.no/slik-bygger-vi-oslo/rehabilitering-frognerbadet",
               "checkedAt": "2026-12-07T16:31:03.525Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/frognerbadet/",
+              "checkedAt": "2026-12-12T12:02:45.412Z"
+            },
+            "visit": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/billettpriser-for-badene/",
+              "checkedAt": "2026-12-12T12:03:21.240Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Oslo kommune oppgir at Frognerbadet er under rehabilitering. Sjekk status før du planlegger besøk."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
                 "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/frognerbadet/"
+              },
+              {
+                "title": "Praktisk informasjon",
+                "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/billettpriser-for-badene/"
               }
             ]
           },
@@ -6684,6 +6769,21 @@
               "lanesSource": {
                 "url": "https://www.oslo.kommune.no/get-file/1122656/3c643686920a04b1d511fca5aaa16f191c43d95016505073a9a76535e78eedc4#page=144",
                 "checkedAt": "2026-12-07T22:48:28.115Z"
+              },
+              "temperature": 28,
+              "temperatureSource": {
+                "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/furuset-bad/",
+                "checkedAt": "2026-12-12T12:02:45.455Z"
+              }
+            },
+            {
+              "name": "Barnebasseng",
+              "kind": "leisure",
+              "length": 10,
+              "temperature": 28,
+              "temperatureSource": {
+                "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/furuset-bad/",
+                "checkedAt": "2026-12-12T12:02:45.455Z"
               }
             }
           ],
@@ -6719,10 +6819,20 @@
             "directory": {
               "url": "https://svom.no/svommehall/furuset-bad",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "visit": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/furuset-bad/",
+              "checkedAt": "2026-12-12T12:02:45.455Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/furuset-bad/",
+              "checkedAt": "2026-12-12T12:02:45.455Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Barn må være over 10 år og kunne svømme for å bade alene. Barn under 10 år og alle som ikke kan svømme, må være under kontinuerlig tilsyn av en svømmedyktig voksen over 18 år."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
@@ -6737,6 +6847,22 @@
               "publisher": "Oslo kommune",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/billettpriser-for-badene/",
+              "checkedAt": "2026-12-12T12:03:21.240Z",
+              "title": "Priser og billetter",
+              "scope": "Oslo kommunes bad · enkeltbillett",
+              "prices": [
+                "Voksen 18–66 år 175 kr · barn og ungdom 3–17 år 40 kr · under 3 år gratis",
+                "Student og honnør 125 kr · familie med to voksne og to barn 390 kr"
+              ],
+              "terms": [
+                "Studentpris krever gyldig studiebevis fra en norsk utdanningsinstitusjon. Ledsagerbevis gir gratis adgang for ledsager.",
+                "Medlemmer av Mova Furuset kommer gratis inn på Furuset bad."
+              ]
             }
           ]
         }
@@ -10048,6 +10174,16 @@
                 "url": "https://www.oslo.kommune.no/get-file/1122656/3c643686920a04b1d511fca5aaa16f191c43d95016505073a9a76535e78eedc4#page=144",
                 "checkedAt": "2026-12-07T22:48:28.115Z"
               }
+            },
+            {
+              "name": "Plaskebasseng",
+              "kind": "leisure",
+              "length": 2.15,
+              "temperature": 28,
+              "temperatureSource": {
+                "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/holmlia-bad/",
+                "checkedAt": "2026-12-12T12:02:45.467Z"
+              }
             }
           ],
           "booking": [],
@@ -10089,6 +10225,14 @@
             "details": {
               "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Holmlia%20senter%20vei%2034",
               "checkedAt": "2026-12-07T12:09:28.305Z"
+            },
+            "visit": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/holmlia-bad/",
+              "checkedAt": "2026-12-12T12:02:45.467Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/holmlia-bad/",
+              "checkedAt": "2026-12-12T12:02:45.467Z"
             }
           },
           "contact": {
@@ -10098,7 +10242,8 @@
           },
           "visit": {
             "notes": [
-              "Bassenget stenger 30 minutter etter billettsalget. Deler av hovedbassenget kan være avsatt til organisert aktivitet."
+              "Bassenget stenger 30 minutter etter billettsalget. Deler av hovedbassenget kan være avsatt til organisert aktivitet.",
+              "Barn må være over 10 år og kunne svømme for å bade alene. Barn under 10 år og alle som ikke kan svømme, må være under kontinuerlig tilsyn av en svømmedyktig voksen over 18 år."
             ],
             "links": [
               {
@@ -10118,6 +10263,21 @@
               "publisher": "Oslo kommune",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/billettpriser-for-badene/",
+              "checkedAt": "2026-12-12T12:03:21.240Z",
+              "title": "Priser og billetter",
+              "scope": "Oslo kommunes bad · enkeltbillett",
+              "prices": [
+                "Voksen 18–66 år 175 kr · barn og ungdom 3–17 år 40 kr · under 3 år gratis",
+                "Student og honnør 125 kr · familie med to voksne og to barn 390 kr"
+              ],
+              "terms": [
+                "Studentpris krever gyldig studiebevis fra en norsk utdanningsinstitusjon. Ledsagerbevis gir gratis adgang for ledsager."
+              ]
             }
           ]
         }
@@ -12895,6 +13055,20 @@
               "caption": "Entré",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.krakstad-il.no/next/blog/post/286386/folkebadet-hoest-2026---vaar-2027?ispage=true",
+              "checkedAt": "2026-12-12T12:04:37.529Z",
+              "title": "Priser og billetter",
+              "scope": "Folkebad høsten 2026 og våren 2027",
+              "prices": [
+                "Voksen 60 kr · barn og pensjonist 40 kr"
+              ],
+              "terms": [
+                "Kun Vipps. Betal på forhånd for barn som kommer alene."
+              ]
+            }
           ]
         }
       ]
@@ -13765,6 +13939,11 @@
               "lanesSource": {
                 "url": "https://www.oslo.kommune.no/get-file/1122656/3c643686920a04b1d511fca5aaa16f191c43d95016505073a9a76535e78eedc4#page=144",
                 "checkedAt": "2026-12-07T22:48:28.115Z"
+              },
+              "temperatureApproximate": 28,
+              "temperatureSource": {
+                "url": "https://www.lsvk.no/publikumsbading-2/",
+                "checkedAt": "2026-12-12T12:02:45.574Z"
               }
             }
           ],
@@ -13796,11 +13975,20 @@
             "directory": {
               "url": "https://svom.no/svommehall/lambertseter-bad",
               "checkedAt": "2026-12-07T16:31:03.525Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.lsvk.no/publikumsbading-2/",
+              "checkedAt": "2026-12-12T12:02:45.574Z"
+            },
+            "visit": {
+              "url": "https://www.lsvk.no/publikumsbading-2/",
+              "checkedAt": "2026-12-12T12:02:45.574Z"
             }
           },
           "visit": {
             "notes": [
-              "Klubben selger billetter til publikumsbading i helgene."
+              "Klubben selger billetter til publikumsbading i helgene.",
+              "Barn under 10 år og barn som ikke kan svømme må ha en voksen med i bassenget. Garderobene er åpne 15 minutter før og etter bassengtiden."
             ],
             "links": [
               {
@@ -13816,6 +14004,20 @@
               "publisher": "lsvk.no",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.lsvk.no/publikumsbading-2/",
+              "checkedAt": "2026-12-12T12:02:45.574Z",
+              "title": "Priser og billetter",
+              "scope": "Publikumsbading i helgene",
+              "prices": [
+                "Voksen 155 kr · barn 3–16 år 45 kr · under 3 år gratis · student og honnør 115 kr"
+              ],
+              "terms": [
+                "OBOS-medlemmer får 50 % rabatt på egen billett ved fremvisning av kort eller innlogget app."
+              ]
             }
           ]
         }
@@ -14128,6 +14330,11 @@
               "lanesSource": {
                 "url": "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/langhus-bad/",
                 "checkedAt": "2026-12-07T22:48:28.115Z"
+              },
+              "temperature": 28,
+              "temperatureSource": {
+                "url": "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/langhus-bad/",
+                "checkedAt": "2026-12-12T12:02:45.169Z"
               }
             }
           ],
@@ -14167,6 +14374,10 @@
             "visit": {
               "url": "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/langhus-bad/",
               "checkedAt": "2026-12-11T10:11:00.000Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/langhus-bad/",
+              "checkedAt": "2026-12-12T12:02:45.169Z"
             }
           },
           "visit": {
@@ -14203,6 +14414,20 @@
               "publisher": "Nordre Follo kommune",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/langhus-bad/",
+              "checkedAt": "2026-12-12T12:02:45.169Z",
+              "title": "Priser og billetter",
+              "scope": "Publikumsbad",
+              "prices": [
+                "Voksen 130 kr · barn, honnør, student og vernepliktig 65 kr"
+              ],
+              "terms": [
+                "Ledsager kommer gratis inn med person som har ledsagerbevis."
+              ]
             }
           ]
         }
@@ -14998,6 +15223,39 @@
               "lanesSource": {
                 "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
                 "checkedAt": "2026-12-07T22:48:28.115Z"
+              },
+              "temperature": 28,
+              "temperatureSource": {
+                "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+                "checkedAt": "2026-12-12T12:02:45.475Z"
+              }
+            },
+            {
+              "name": "Opplæringsbasseng",
+              "kind": "teaching",
+              "length": 12.5,
+              "temperature": 32,
+              "temperatureSource": {
+                "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+                "checkedAt": "2026-12-12T12:02:45.475Z"
+              }
+            },
+            {
+              "name": "Familiebasseng",
+              "kind": "leisure",
+              "temperature": 32,
+              "temperatureSource": {
+                "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+                "checkedAt": "2026-12-12T12:02:45.475Z"
+              }
+            },
+            {
+              "name": "Boblebad",
+              "kind": "leisure",
+              "temperature": 36,
+              "temperatureSource": {
+                "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+                "checkedAt": "2026-12-12T12:02:45.475Z"
               }
             }
           ],
@@ -15047,10 +15305,21 @@
             "directory": {
               "url": "https://svom.no/svommehall/manglerud-bad",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "visit": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+              "checkedAt": "2026-12-12T12:02:45.475Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/manglerud-bad/",
+              "checkedAt": "2026-12-12T12:02:45.475Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Barn må være over 10 år og kunne svømme for å bade alene. Barn under 10 år og alle som ikke kan svømme, må være under kontinuerlig tilsyn av en svømmedyktig voksen over 18 år.",
+              "Opplæringsbassenget har hev- og senkbar bunn. Familiebassenget har plass til høyst 25 personer per time."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
@@ -15065,6 +15334,21 @@
               "publisher": "Oslo kommune",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/billettpriser-for-badene/",
+              "checkedAt": "2026-12-12T12:03:21.240Z",
+              "title": "Priser og billetter",
+              "scope": "Oslo kommunes bad · enkeltbillett",
+              "prices": [
+                "Voksen 18–66 år 175 kr · barn og ungdom 3–17 år 40 kr · under 3 år gratis",
+                "Student og honnør 125 kr · familie med to voksne og to barn 390 kr"
+              ],
+              "terms": [
+                "Studentpris krever gyldig studiebevis fra en norsk utdanningsinstitusjon. Ledsagerbevis gir gratis adgang for ledsager."
+              ]
             }
           ]
         }
@@ -15694,7 +15978,12 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Svømmebasseng",
+              "kind": "leisure"
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": null
@@ -15723,6 +16012,10 @@
             "directory": {
               "url": "https://svom.no/svommehall/montebello-bad-og-trim",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "poolMeasurements": {
+              "url": "https://montebellobad.no/",
+              "checkedAt": "2026-12-12T12:02:45.860Z"
             }
           },
           "visit": {
@@ -15750,6 +16043,19 @@
               "publisher": "aktivioslo.no",
               "caption": "Simbassäng",
               "cover": false
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://montebellobad.no/prisliste/",
+              "checkedAt": "2026-12-12T12:03:21.261Z",
+              "title": "Priser og billetter",
+              "scope": "Drop-in og svømmemedlemskap",
+              "prices": [
+                "Drop-in 340 kr per gang",
+                "Kun svømming 860 kr per måned med 12 måneders binding og avtalegiro eller 1 340 kr for én måned uten binding"
+              ],
+              "terms": []
             }
           ]
         }
@@ -16102,6 +16408,21 @@
               "publisher": "Narvik kommune",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.narvik.kommune.no/innbygger/tjenester/kultur-idrett-og-fritid/idrett-og-fritid/svommehaller/priser-og-kontaktinformasjon/",
+              "checkedAt": "2026-12-12T12:03:21.362Z",
+              "title": "Priser og billetter",
+              "scope": "Narvik kommune · pris per time",
+              "prices": [
+                "Voksen 125 kr · barn 70 kr · student og honnør 92 kr",
+                "Familie med to voksne og to barn under 10 år 270 kr"
+              ],
+              "terms": [
+                "Barn under 5 år bader gratis sammen med en voksen."
+              ]
             }
           ]
         }
@@ -17189,6 +17510,21 @@
               "caption": "Simbassäng",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/naroysund-arena-kolvereid-svommehall/",
+              "checkedAt": "2026-12-12T12:02:45.592Z",
+              "title": "Priser og billetter",
+              "scope": "Enkeltbillett",
+              "prices": [
+                "Voksen 116 kr · honnør og student 85 kr · barn 0–16 år gratis",
+                "Ledsager med ledsagerbevis gratis"
+              ],
+              "terms": [
+                "Barn under 11 år må ha følge av en badende voksen over 18 år."
+              ]
+            }
           ]
         }
       ]
@@ -17419,7 +17755,26 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Svømmebasseng",
+              "kind": "lap",
+              "length": 25
+            },
+            {
+              "name": "Gangåsvatnet",
+              "kind": "teaching",
+              "temperature": 34,
+              "temperatureSource": {
+                "url": "https://www.orklandbadet.no/avdelinger/orklandbadet",
+                "checkedAt": "2026-12-12T12:03:22.990Z"
+              }
+            },
+            {
+              "name": "Velværebasseng",
+              "kind": "leisure"
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": null
@@ -17448,14 +17803,28 @@
             "directory": {
               "url": "https://svom.no/svommehall/orklandbadet",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.orklandbadet.no/avdelinger/orklandbadet",
+              "checkedAt": "2026-12-12T12:03:22.990Z"
+            },
+            "visit": {
+              "url": "https://www.orklandbadet.no/avdelinger/orklandbadet",
+              "checkedAt": "2026-12-12T12:03:22.990Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Terapibassenget Gangåsvatnet har rullestolrampe og justerbar dybde på 0–1,60 m. Badet oppgir at alle må opp av vannet kl. 19.30 på hverdager og kl. 16.30 i helgene."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
                 "url": "https://www.orklandbadet.no/"
+              },
+              {
+                "title": "Praktisk informasjon",
+                "url": "https://www.orklandbadet.no/avdelinger/orklandbadet"
               }
             ]
           },
@@ -17466,6 +17835,19 @@
               "publisher": "Orklandbadet",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.orklandbadet.no/avdelinger/orklandbadet",
+              "checkedAt": "2026-12-12T12:03:22.990Z",
+              "title": "Priser og billetter",
+              "scope": "Bad · enkeltbillett",
+              "prices": [
+                "Voksen 190 kr · ungdom, student og honnør 165 kr · barn 130 kr · baby 70 kr",
+                "Familie fra 575 kr · morgensvømming 120 kr · ikke-badende 55 kr"
+              ],
+              "terms": []
             }
           ]
         }
@@ -19898,6 +20280,21 @@
               "lanesSource": {
                 "url": "https://www.oslo.kommune.no/get-file/1122656/3c643686920a04b1d511fca5aaa16f191c43d95016505073a9a76535e78eedc4#page=144",
                 "checkedAt": "2026-12-07T22:48:28.115Z"
+              },
+              "temperature": 32,
+              "temperatureSource": {
+                "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/romsas-bad/",
+                "checkedAt": "2026-12-12T12:02:45.583Z"
+              }
+            },
+            {
+              "name": "Plaskebasseng",
+              "kind": "leisure",
+              "length": 4,
+              "temperature": 33,
+              "temperatureSource": {
+                "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/romsas-bad/",
+                "checkedAt": "2026-12-12T12:02:45.583Z"
               }
             }
           ],
@@ -19933,10 +20330,21 @@
             "directory": {
               "url": "https://svom.no/svommehall/romsas-bad",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "visit": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/romsas-bad/",
+              "checkedAt": "2026-12-12T12:02:45.583Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/romsas-bad/",
+              "checkedAt": "2026-12-12T12:02:45.583Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Barn må være over 10 år og kunne svømme for å bade alene. Barn under 10 år og alle som ikke kan svømme, må være under kontinuerlig tilsyn av en svømmedyktig voksen over 18 år.",
+              "Hovedbassenget er 1,80 m dypt og har plass til maks 85 personer per time. Plaskebassenget er 50 cm dypt."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
@@ -19951,6 +20359,21 @@
               "publisher": "Oslo kommune",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/billettpriser-for-badene/",
+              "checkedAt": "2026-12-12T12:03:21.240Z",
+              "title": "Priser og billetter",
+              "scope": "Oslo kommunes bad · enkeltbillett",
+              "prices": [
+                "Voksen 18–66 år 175 kr · barn og ungdom 3–17 år 40 kr · under 3 år gratis",
+                "Student og honnør 125 kr · familie med to voksne og to barn 390 kr"
+              ],
+              "terms": [
+                "Studentpris krever gyldig studiebevis fra en norsk utdanningsinstitusjon. Ledsagerbevis gir gratis adgang for ledsager."
+              ]
             }
           ]
         }
@@ -19979,7 +20402,45 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "25-metersbasseng",
+              "kind": "lap",
+              "length": 25
+            },
+            {
+              "name": "Terapibasseng",
+              "kind": "teaching",
+              "temperature": 34,
+              "temperatureSource": {
+                "url": "https://www.roabadet.no/",
+                "checkedAt": "2026-12-12T12:02:46.353Z"
+              }
+            },
+            {
+              "name": "Barnebasseng",
+              "kind": "leisure",
+              "temperature": 32,
+              "temperatureSource": {
+                "url": "https://www.roabadet.no/",
+                "checkedAt": "2026-12-12T12:02:46.353Z"
+              }
+            },
+            {
+              "name": "Virvelbasseng",
+              "kind": "leisure",
+              "temperature": 32,
+              "temperatureSource": {
+                "url": "https://www.roabadet.no/",
+                "checkedAt": "2026-12-12T12:02:46.353Z"
+              }
+            },
+            {
+              "name": "Varmekulp",
+              "kind": "leisure",
+              "quantity": 2
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": null
@@ -20008,11 +20469,20 @@
             "directory": {
               "url": "https://svom.no/svommehall/roa-bad",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.roabadet.no/",
+              "checkedAt": "2026-12-12T12:02:46.353Z"
+            },
+            "visit": {
+              "url": "https://www.roabadet.no/",
+              "checkedAt": "2026-12-12T12:02:46.353Z"
             }
           },
           "visit": {
             "notes": [
-              "Ordinær adgang krever medlemskap. Se hvilke abonnement som gir tilgang til badeland."
+              "Ordinær adgang krever medlemskap. Se hvilke abonnement som gir tilgang til badeland.",
+              "Ingen drop-in eller ordinært billettsalg. Barnebassenget er 20–50 cm dypt. Virvelbassenget er 1,5 m dypt."
             ],
             "links": [
               {
@@ -20143,10 +20613,10 @@
           "name": "Rørvikhallen",
           "website": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/rorvik-svommehall/",
           "environment": "indoor",
-          "address": "Nyvegen 2, 7900 Rørvik",
+          "address": "Ingebrigt Østnes gate 25, 7900 Rørvik",
           "location": [
-            64.8632266,
-            11.2305958
+            64.86670684814453,
+            11.232209205627441
           ],
           "hours": [],
           "holidays": [],
@@ -20181,6 +20651,10 @@
             "directory": {
               "url": "https://svom.no/svommehall/rorvikhallen",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "location": {
+              "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/rorvik-svommehall/",
+              "checkedAt": "2026-12-11T16:15:21.661Z"
             }
           },
           "visit": {
@@ -20199,6 +20673,21 @@
               "publisher": "Nærøysund kommune",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.naroysund.kommune.no/tjenester/kultur-og-fritid/idrett-og-idrettsbygg/svommehaller/rorvik-svommehall/",
+              "checkedAt": "2026-12-12T12:02:45.414Z",
+              "title": "Priser og billetter",
+              "scope": "Enkeltbillett",
+              "prices": [
+                "Voksen 116 kr · honnør og student 85 kr · barn 0–16 år gratis",
+                "Ledsager med ledsagerbevis gratis"
+              ],
+              "terms": [
+                "Barn under 11 år må ha følge av en badende voksen over 18 år."
+              ]
             }
           ]
         }
@@ -21410,7 +21899,22 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Svømmebasseng",
+              "kind": "lap",
+              "length": 25
+            },
+            {
+              "name": "Opplæringsbasseng",
+              "kind": "teaching",
+              "temperatureMinimum": 32,
+              "temperatureSource": {
+                "url": "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/Sofiemyr-svommehall/",
+                "checkedAt": "2026-12-12T12:02:45.215Z"
+              }
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": true,
@@ -21451,6 +21955,10 @@
             "visit": {
               "url": "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/Sofiemyr-svommehall/",
               "checkedAt": "2026-12-11T10:11:00.000Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/Sofiemyr-svommehall/",
+              "checkedAt": "2026-12-12T12:02:45.215Z"
             }
           },
           "visit": {
@@ -21475,6 +21983,20 @@
               "publisher": "Nordre Follo kommune",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/Sofiemyr-svommehall/",
+              "checkedAt": "2026-12-12T12:02:45.215Z",
+              "title": "Priser og billetter",
+              "scope": "Publikumsbad",
+              "prices": [
+                "Voksen 130 kr · barn, honnør, student og vernepliktig 65 kr"
+              ],
+              "terms": [
+                "Ledsager kommer gratis inn med person som har ledsagerbevis."
+              ]
             }
           ]
         }
@@ -23300,6 +23822,78 @@
               "lanesSource": {
                 "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/kapasitet-i-svommehallene",
                 "checkedAt": "2026-12-07T22:48:28.115Z"
+              },
+              "temperature": 28,
+              "temperatureSource": {
+                "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/stovner-bad/",
+                "checkedAt": "2026-12-12T12:02:45.601Z"
+              }
+            },
+            {
+              "name": "Stupebasseng",
+              "kind": "diving",
+              "length": 11.5,
+              "temperature": 28,
+              "temperatureSource": {
+                "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/stovner-bad/",
+                "checkedAt": "2026-12-12T12:02:45.601Z"
+              }
+            },
+            {
+              "name": "Opplæringsbasseng",
+              "kind": "teaching",
+              "length": 12.5,
+              "temperature": 32,
+              "temperatureSource": {
+                "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/stovner-bad/",
+                "checkedAt": "2026-12-12T12:02:45.601Z"
+              }
+            },
+            {
+              "name": "Familiebasseng",
+              "kind": "leisure",
+              "length": 15.5,
+              "temperature": 32,
+              "temperatureSource": {
+                "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/stovner-bad/",
+                "checkedAt": "2026-12-12T12:02:45.601Z"
+              }
+            },
+            {
+              "name": "Barnebasseng",
+              "kind": "leisure",
+              "length": 10,
+              "temperature": 32,
+              "temperatureSource": {
+                "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/stovner-bad/",
+                "checkedAt": "2026-12-12T12:02:45.601Z"
+              }
+            },
+            {
+              "name": "Varmkulp",
+              "kind": "leisure",
+              "temperature": 36,
+              "temperatureSource": {
+                "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/stovner-bad/",
+                "checkedAt": "2026-12-12T12:02:45.601Z"
+              }
+            },
+            {
+              "name": "Kaldkulp",
+              "kind": "leisure",
+              "temperature": 12,
+              "temperatureSource": {
+                "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/stovner-bad/",
+                "checkedAt": "2026-12-12T12:02:45.601Z"
+              }
+            },
+            {
+              "name": "Boblebad",
+              "kind": "leisure",
+              "temperature": 36,
+              "temperatureSource": {
+                "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/stovner-bad/",
+                "checkedAt": "2026-12-12T12:02:45.601Z"
               }
             }
           ],
@@ -23345,11 +23939,18 @@
             },
             "poolMeasurements": {
               "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/stovner-bad/",
-              "checkedAt": "2026-12-07T18:34:10.479Z"
+              "checkedAt": "2026-12-12T12:02:45.601Z"
+            },
+            "visit": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/stovner-bad/",
+              "checkedAt": "2026-12-12T12:02:45.601Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Barn må være over 10 år og kunne svømme for å bade alene. Barn under 10 år og alle som ikke kan svømme, må være under kontinuerlig tilsyn av en svømmedyktig voksen over 18 år.",
+              "Opplæringsbassenget er reservert for skolesvømming på dagtid. Sjekk ledig kapasitet før besøket."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
@@ -23364,6 +23965,21 @@
               "publisher": "Oslo kommune",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/billettpriser-for-badene/",
+              "checkedAt": "2026-12-12T12:03:21.240Z",
+              "title": "Priser og billetter",
+              "scope": "Oslo kommunes bad · enkeltbillett",
+              "prices": [
+                "Voksen 18–66 år 175 kr · barn og ungdom 3–17 år 40 kr · under 3 år gratis",
+                "Student og honnør 125 kr · familie med to voksne og to barn 390 kr"
+              ],
+              "terms": [
+                "Studentpris krever gyldig studiebevis fra en norsk utdanningsinstitusjon. Ledsagerbevis gir gratis adgang for ledsager."
+              ]
             }
           ]
         }
@@ -25321,7 +25937,77 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Wellness Pool",
+              "kind": "leisure",
+              "length": 30,
+              "temperatureApproximate": 32,
+              "temperatureSource": {
+                "url": "https://thewell.no/en/spa/pools-showers/",
+                "checkedAt": "2026-12-12T12:03:49.646Z"
+              }
+            },
+            {
+              "name": "Jacuzzi",
+              "kind": "leisure",
+              "quantity": 4,
+              "temperatureApproximate": 36,
+              "temperatureSource": {
+                "url": "https://thewell.no/en/spa/pools-showers/",
+                "checkedAt": "2026-12-12T12:03:49.646Z"
+              }
+            },
+            {
+              "name": "Cold Plunge Pool",
+              "kind": "leisure",
+              "temperatureApproximate": 16,
+              "temperatureSource": {
+                "url": "https://thewell.no/en/spa/pools-showers/",
+                "checkedAt": "2026-12-12T12:03:49.646Z"
+              }
+            },
+            {
+              "name": "Hot Spring Bath",
+              "kind": "leisure",
+              "temperatureApproximate": 36,
+              "temperatureSource": {
+                "url": "https://thewell.no/en/spa/pools-showers/",
+                "checkedAt": "2026-12-12T12:03:49.646Z"
+              }
+            },
+            {
+              "name": "Onsen",
+              "kind": "leisure",
+              "temperatureApproximate": 36,
+              "temperatureSource": {
+                "url": "https://thewell.no/en/spa/pools-showers/",
+                "checkedAt": "2026-12-12T12:03:49.646Z"
+              }
+            },
+            {
+              "name": "Caldarium",
+              "kind": "leisure",
+              "temperatureApproximate": 36,
+              "temperatureSource": {
+                "url": "https://thewell.no/en/spa/pools-showers/",
+                "checkedAt": "2026-12-12T12:03:49.646Z"
+              }
+            },
+            {
+              "name": "Outdoor Warm Pool",
+              "kind": "leisure",
+              "temperatureApproximate": 36,
+              "temperatureSource": {
+                "url": "https://thewell.no/en/spa/pools-showers/",
+                "checkedAt": "2026-12-12T12:03:49.646Z"
+              }
+            },
+            {
+              "name": "Outdoor Pool",
+              "kind": "leisure"
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": null
@@ -25351,14 +26037,28 @@
             "facts": {
               "url": "https://thewell.no/en/spa/your-spa-visit/prices-and-opening-hours/",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "poolMeasurements": {
+              "url": "https://thewell.no/en/spa/pools-showers/",
+              "checkedAt": "2026-12-12T12:03:49.646Z"
+            },
+            "visit": {
+              "url": "https://thewell.no/en/spa/pools-showers/",
+              "checkedAt": "2026-12-12T12:03:49.646Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Outdoor Pool holder 10 °C om høsten og vinteren og 28 °C om sommeren. Outdoor Warm Pool er et annet basseng. To av boblebadene er inne i første etasje og to ute i tredje etasje."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
                 "url": "https://thewell.no/en/spa/your-spa-visit/prices-and-opening-hours/"
+              },
+              {
+                "title": "Praktisk informasjon",
+                "url": "https://thewell.no/en/spa/pools-showers/"
               }
             ]
           },
@@ -25373,6 +26073,21 @@
               "publisher": "The Well",
               "caption": "Bastu",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://thewell.no/spa/ditt-spabesoek/priser-og-aapningstider/",
+              "checkedAt": "2026-12-12T12:03:21.258Z",
+              "title": "Priser og billetter",
+              "scope": "Spa · fra-priser",
+              "prices": [
+                "Dagspass kl. 10–22 fra 645 kr · kl. 11–15 eller kl. 17–22 fra 545 kr",
+                "Spa og frokost kl. 08–12 fra 595 kr"
+              ],
+              "terms": [
+                "Ved kjøp i resepsjonen ved ankomst tilkommer 100 kr. Leie av badekåpe, tøfler og håndklær er inkludert."
+              ]
             }
           ]
         }
@@ -26770,6 +27485,19 @@
                 "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/toyenbadet/",
                 "checkedAt": "2026-12-07T18:34:10.479Z"
               }
+            },
+            {
+              "name": "Opplæringsbasseng",
+              "kind": "teaching",
+              "length": 12.5,
+              "temperature": [
+                32,
+                34
+              ],
+              "temperatureSource": {
+                "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/toyenbadet/",
+                "checkedAt": "2026-12-12T12:02:45.640Z"
+              }
             }
           ],
           "amenities": {
@@ -26825,11 +27553,18 @@
             },
             "poolMeasurements": {
               "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/toyenbadet/",
-              "checkedAt": "2026-12-07T18:34:10.479Z"
+              "checkedAt": "2026-12-12T12:02:45.640Z"
+            },
+            "visit": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/toyenbadet/",
+              "checkedAt": "2026-12-12T12:02:45.640Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Barn må være over 10 år og kunne svømme for å bade alene. Barn under 10 år og alle som ikke kan svømme, må være under kontinuerlig tilsyn av en svømmedyktig voksen over 18 år.",
+              "Opplæringsbassenget er 1,30 m dypt. Det finnes to HC-garderober og tre rullestoler som kan brukes fra garderoben til bassenget."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
@@ -26844,6 +27579,21 @@
               "publisher": "Oslo kommune",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/billettpriser-for-badene/",
+              "checkedAt": "2026-12-12T12:03:21.240Z",
+              "title": "Priser og billetter",
+              "scope": "Oslo kommunes bad · enkeltbillett",
+              "prices": [
+                "Voksen 18–66 år 175 kr · barn og ungdom 3–17 år 40 kr · under 3 år gratis",
+                "Student og honnør 125 kr · familie med to voksne og to barn 390 kr"
+              ],
+              "terms": [
+                "Studentpris krever gyldig studiebevis fra en norsk utdanningsinstitusjon. Ledsagerbevis gir gratis adgang for ledsager."
+              ]
             }
           ]
         }
@@ -27614,7 +28364,13 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Vestkantbadet",
+              "kind": "lap",
+              "length": 12.5
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": null
@@ -27639,16 +28395,29 @@
             "facts": {
               "url": "https://www.sommerrohouse.com/vestkantbadet/bath-wellness/",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.sommerrohouse.com/vestkantbadet/bath-wellness/",
+              "checkedAt": "2026-12-12T12:02:47.145Z"
+            },
+            "visit": {
+              "url": "https://vestkantbadet.try.be/items/66deb3bc26180c80b4010807/vestkantbadet-basseng-&-sauna",
+              "checkedAt": "2026-12-12T12:03:21.517Z"
             }
           },
           "visit": {
             "notes": [
-              "Dagsgjester kan bestille adgang til det historiske svømmebassenget. Takbassenget har egne adgangsvilkår."
+              "Dagsgjester kan bestille adgang til det historiske svømmebassenget. Takbassenget har egne adgangsvilkår.",
+              "Bestillingen for basseng og sauna varer i 90 minutter."
             ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
                 "url": "https://www.sommerrohouse.com/vestkantbadet/bath-wellness/"
+              },
+              {
+                "title": "Praktisk informasjon",
+                "url": "https://vestkantbadet.try.be/items/66deb3bc26180c80b4010807/vestkantbadet-basseng-&-sauna"
               }
             ]
           },
@@ -27659,6 +28428,20 @@
               "publisher": "Sommerro",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.sommerrohouse.com/vestkantbadet/bath-wellness/",
+              "checkedAt": "2026-12-12T12:02:47.145Z",
+              "title": "Priser og billetter",
+              "scope": "Vestkantbadet · basseng og sauna",
+              "prices": [
+                "Dagsgjest 325 kr · inkludert for hotellgjester og medlemmer"
+              ],
+              "terms": [
+                "Aldersgrense 16 år. Ett stort og ett lite håndkle er inkludert."
+              ]
             }
           ]
         }
@@ -28276,6 +29059,11 @@
               "lanesSource": {
                 "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/kapasitet-i-svommehallene",
                 "checkedAt": "2026-12-07T22:48:28.115Z"
+              },
+              "temperature": 28,
+              "temperatureSource": {
+                "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/",
+                "checkedAt": "2026-12-12T12:02:45.869Z"
               }
             }
           ],
@@ -28317,11 +29105,17 @@
             },
             "poolMeasurements": {
               "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/",
-              "checkedAt": "2026-12-07T18:34:10.479Z"
+              "checkedAt": "2026-12-12T12:02:45.869Z"
+            },
+            "visit": {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/okern-bad/",
+              "checkedAt": "2026-12-12T12:02:45.869Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Barn må være over 10 år og kunne svømme for å bade alene. Barn under 10 år og alle som ikke kan svømme, må være under kontinuerlig tilsyn av en svømmedyktig voksen over 18 år."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
@@ -28343,6 +29137,21 @@
               "publisher": "Oslo kommune",
               "caption": "Exteriör",
               "cover": false
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/svommehaller-i-oslo/billettpriser-for-badene/",
+              "checkedAt": "2026-12-12T12:03:21.240Z",
+              "title": "Priser og billetter",
+              "scope": "Oslo kommunes bad · enkeltbillett",
+              "prices": [
+                "Voksen 18–66 år 175 kr · barn og ungdom 3–17 år 40 kr · under 3 år gratis",
+                "Student og honnør 125 kr · familie med to voksne og to barn 390 kr"
+              ],
+              "terms": [
+                "Studentpris krever gyldig studiebevis fra en norsk utdanningsinstitusjon. Ledsagerbevis gir gratis adgang for ledsager."
+              ]
             }
           ]
         }

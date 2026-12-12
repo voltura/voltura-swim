@@ -135,7 +135,13 @@ export function applyLyngenEdition(i,evidence,section,checkedAt) {
   const source={url:lyngenHoursUrl,checkedAt};
   section.hours=programmes(i,source);
   section.sources.hours=source;
-  if(!section.admission?.length) section.admission=[{...source,title:"Bassengpriser 2026",scope:"Publikumsbading i Lyngen",prices,terms}];
+  // The shared page fingerprint includes the 2026 price table. Only renew
+  // this exact offer after the venue and its timetable have also matched.
+  const offer={...source,title:"Bassengpriser 2026",scope:"Publikumsbading i Lyngen",prices:[...prices],terms:[...terms]};
+  const previous=section.admission?.[0];
+  const elapsed=Date.parse(checkedAt)-Date.parse(previous?.checkedAt);
+  if(!section.admission?.length || (section.admission.length===1 && elapsed>=12*60*60_000 &&
+      equal(previous,{...offer,checkedAt:previous.checkedAt}))) section.admission=[offer];
   const visit=section.visit;
   if(visit?.notes.length===0&&equal(visit.links,[{title:"Åpningstider og adgang",url:lyngenHoursUrl}])&&!section.sources.visit) {
     section.visit={notes,links:[...visit.links,{title:"Trivselsregler i bassenget",url:lyngenRulesUrl}]};
