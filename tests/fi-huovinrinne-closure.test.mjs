@@ -102,6 +102,18 @@ test("seed shows closed for renovation with owner evidence and no tourism URL", 
   assert.equal(availability(seedFacility, now, true).kind, "closed");
 });
 
+test("the published Huovinrinne guidance drops only the superseded session note", async () => {
+  const snapshot = structuredClone(reviewedSeed);
+  const section = snapshot.facilities[0].sections[0];
+  const independent = "Sisäänkäynti on rakennuksen päädyssä.";
+  section.visit.notes = [
+    "Yleisövuoroja järjestetään ajoittain. Tarkista vuorot ja kulkuohjeet ennen käyntiä.",
+    independent, huovinrinneClosureText,
+  ];
+  const after = await refresh(snapshot);
+  assert.deepEqual(after.facilities[0].sections[0].visit.notes, [independent, huovinrinneClosureText]);
+});
+
 test("normal Finland refresh restores no tourism URL and infers no opening", async () => {
   const after = await refresh(previous());
   const facility = after.facilities[0], section = facility.sections[0];
