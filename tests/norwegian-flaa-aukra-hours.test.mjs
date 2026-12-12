@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { flaaPool, aukraPool } from "../scripts/norwegian-flaa-aukra-hours.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
+import { applyReviewedPhotos } from "../scripts/reviewed-photos.mjs";
 import { hoursFor } from "../src/availability.ts";
 
 const now = new Date("2026-12-11T20:30:00Z");
@@ -37,6 +38,7 @@ ${rows.map(([day,...entries])=>`<div><button class="js-toggle-faq-button" aria-c
 </table></div></div>`).join("")}</article></main>`;
 const snapshot = JSON.parse(await readFile(new URL("../public/pilots/no/catalog.v1.json", import.meta.url)));
 snapshot.facilities = snapshot.facilities.filter(f=>[flaaPool.id,aukraPool.id].includes(f.id));
+applyReviewedPhotos(snapshot.facilities);
 const section = (catalogue, pool) => catalogue.facilities.find(f=>f.id===pool.id).sections[0];
 function refresh(overrides = {}) {
   const pages = { [flaa]: sessions, [flaaPool.extraUrl]: holidays, [aukra]: programme, ...overrides };

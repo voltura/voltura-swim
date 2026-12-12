@@ -1,3 +1,4 @@
+import { assertNorwegianReplay } from "./helpers/norwegian-replay.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -137,7 +138,7 @@ test("opt-in exact public immutable plus shared native Sel page and independent 
   assert.equal(official.status,200);
   assert.equal(immutable.status,200);
   const html=await official.text(),base=await immutable.json();
-  assert.equal(base.facilities.length,216);
+  assertNorwegianReplay(base);
   const {result,logs,calls}=await replay(base,at,html);
   assert.deepEqual(calls,[selPoolsUrl]);
   assert.deepEqual(logs.filter(log=>ids.some(id=>log.startsWith(id))),[]);

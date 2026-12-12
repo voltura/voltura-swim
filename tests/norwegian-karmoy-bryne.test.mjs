@@ -1,3 +1,4 @@
+import { assertNorwegianReplay } from "./helpers/norwegian-replay.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -159,7 +160,7 @@ test("opt-in exact public immutable plus native municipal sources and independen
   const release=process.env.KARMOY_BRYNE_REPLAY_RELEASE ?? (await (await get(root+"current.v1.json")).json()).release;
   assert.match(release,/^\d{8}T\d{9}Z$/u);
   const live=await (await get(root+"releases/"+release+"/catalog.v1.json")).json();
-  assert.equal(live.facilities.length,216);
+  assertNorwegianReplay(live);
   const docs=Object.fromEntries(await Promise.all(["k","b","schoolIndex","school"].map(async key=>{
     const response=await get(src[key]);
     return [src[key],key==="school"?new Uint8Array(await response.arrayBuffer()):await response.text()];
