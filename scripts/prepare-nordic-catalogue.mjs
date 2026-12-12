@@ -120,6 +120,10 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   const frederiksbergInScope = snapshot.market === "dk" &&
     new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen" }).format(now) <= frederiksbergThrough;
   const sharedPages = new Map();
+  // Reuse a successful amenity download. A failed download still gets
+  // the timetable's regular retries and any approved browser fallback.
+  const priorPage = async url => download === sourceHtml && sharedPages.has(url)
+    ? sharedPages.get(url).catch(() => undefined) : undefined;
   const sharedDownload = (url, load = requiredPage) => {
     if (!sharedPages.has(url)) sharedPages.set(url, load(url));
     return sharedPages.get(url);
@@ -633,9 +637,10 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         // a re-render. A browser failure throws into the same
         // per-venue isolation as any other failure.
         const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
-          const extraHtml = norwegian.extraUrl ? await fetchNordicSource(norwegian.extraUrl, { fetchImpl }) : undefined;
+          const extraHtml = norwegian.extraUrl
+            ? await priorPage(norwegian.extraUrl) ?? await fetchNordicSource(norwegian.extraUrl, { fetchImpl }) : undefined;
           try {
-            const html = await fetchNordicSource(url, { fetchImpl });
+            const html = await priorPage(url) ?? await fetchNordicSource(url, { fetchImpl });
             return norwegian.parse(html, source, facility.id, extraHtml);
           } catch (error) {
             if (!norwegian.browser || !isBrowserFallbackError(error, url)) throw error;
@@ -770,8 +775,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           } : fetchImpl;
           // Reuse a successful public filter download for the same timetable.
           // Keep the stricter Danish 42 transport and normal retry path separate.
-          const evidence = !danish42 && download === sourceHtml && sharedPages.has(url)
-            ? await sharedPages.get(url).catch(() => undefined) : undefined;
+          const evidence = danish42 ? undefined : await priorPage(url);
           const html = evidence ?? await (danish.shareEvidence && !danish42 ? danishSharedPage(url)
             : fetchNordicSource(url, { fetchImpl: request }));
           if (danish42) assertPageVenueIdentity(html, facility, url);
