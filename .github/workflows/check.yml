@@ -22,6 +22,8 @@ jobs:
       - run: npm audit --audit-level=low
       - run: npm run lint
       - run: npm test
+      - name: Require credited cover photos for new catalogue venues
+        run: node scripts/check-new-venue-photos.mjs HEAD^1
       - name: Compare catalogue availability and collector assignments
         continue-on-error: true
         run: |
