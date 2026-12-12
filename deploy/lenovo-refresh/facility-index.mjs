@@ -1,4 +1,3 @@
-import { poolStatistics } from "../../src/pool-statistics.ts";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { isCatalogSnapshot } from "../../scripts/catalog-snapshot.mjs";
@@ -11,6 +10,6 @@ if (ids.some(id => !/^[a-z0-9][a-z0-9-]{0,99}$/u.test(id)) || new Set(ids).size 
   throw new Error("Invalid or duplicate facility ID");
 }
 await writeFile(join(directory, "facility-ids.v1.json"), JSON.stringify({
-  version: 1, generatedAt: catalogue.generatedAt, ids, statistics: poolStatistics(catalogue.facilities),
+  version: 1, generatedAt: catalogue.generatedAt, ids,
 }));
 console.log(`Validated ${ids.length} facility IDs for ${catalogue.generatedAt}`);
