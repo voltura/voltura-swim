@@ -39474,6 +39474,19 @@
           }
         ]
       }
+    ],
+    "amenitiesPages": [
+      {
+        "url": "https://www.sjojungfrunssimskola.se/kurs/babysim/",
+        "heading": "Tibro- varmbadhuset",
+        "validTo": "2027-04-22",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Start torsdagar med start (?:21/1|11/3)$"
+        }
+      }
     ]
   },
   {
@@ -58860,14 +58873,13 @@
       { "name": "Utomhuspool", "kind": "leisure", "depth": [1, 1] }
     ],
     "amenities": ["sauna", "relaxArea"],
-    "reservationOnly": true,
     "booking": [{
       "title": "Boka spa som daggäst",
       "url": "https://boka.ripan.se/extras/9867a48e-7802-4460-8f9a-bbfcc7722b5d?channelid=c6626ac6-d46f-42a9-9dd5-bf74eae3c60a&langid=1&currency=SEK"
     }],
     "visit": {
       "notes": [
-        "Daggäster förbokar ett tvåtimmarspass. Se bokningen för lediga pass och åldersvillkor.",
+        "Spatiden är två timmar. Förbokning rekommenderas; drop-in i mån av plats.",
         "Anpassad dusch och toalett finns. Fråga personalen om alternativ passage till den grunda kallbäcken för att undvika ett trappsteg. Båda poolerna har nivåskillnader."
       ],
       "links": [

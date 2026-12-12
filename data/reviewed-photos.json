@@ -7,6 +7,19 @@
       "caption": "Huvudentrén till Åkeshovs simhall efter ombyggnaden, 2018"
     }
   ],
+  "aquarena-soderhamn": [
+    {
+      "url": "https://media.swedenherald.com/media/2026/11/b548ed0347104b57/c4x5/w1200.webp",
+      "source": "https://swedenherald.com/travel/gavleborg/aquarena-indoor-swimming-at-hallasen-copy",
+      "publisher": "Söderhamns kommun (soderhamn.se), via Visit Swedens nationella API; beskuren av Sweden Herald",
+      "caption": "Sim- och hoppbassängen på Aquarena Hällåsen",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "cover": false
+    }
+  ],
   "alnobadet": [
     {
       "url": "https://uploads.naturkartan-cdn.se/aeb1792a94f953f2aa3c447676c2ccbc.jpg?width=960&quality=90&optimizer=image",
