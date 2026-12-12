@@ -16249,6 +16249,45 @@
             "text": "Minivattenlandet är stängt tills vidare. Se de separata tiderna för 25-metersbassängen och undervisningsbassängen."
           }
         ]
+      },
+      {
+        "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen/bassanger-bubbelpool-och-bastu",
+        "title": "Undervisningsbassängen på Vanningen",
+        "rules": [
+          {
+            "heading": "Undervisningsbassängen",
+            "pattern": "För att hålla god vattenkvalitet får maximalt 20 personer bada samtidigt[.]",
+            "text": "Högst 20 personer får bada samtidigt i undervisningsbassängen."
+          }
+        ]
+      },
+      {
+        "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen/vanningens-trivselregler",
+        "title": "Trivselregler på Vanningen",
+        "rules": [
+          {
+            "heading": "Innan badet",
+            "pattern": "^Barn som är simkunniga och har fyllt 12 år får bada själva[.] Yngre barn ska alltid ha en ombytt vuxen med i simhallen[.] Barn under 7 år eller som inte kan simma ska ha en vuxen med i vattnet[.]$",
+            "text": "Simkunniga barn från 12 år får bada själva. Yngre barn behöver en ombytt vuxen i simhallen. Barn under 7 år och barn som inte kan simma behöver en vuxen i vattnet."
+          },
+          {
+            "heading": "Innan badet",
+            "pattern": "^Barnvagnar parkeras vid kassan[.] Du kan låna lås eller ta med eget[.] Barnvagnar får inte tas med in i omklädningsrum eller simhall[.]$",
+            "text": "Barnvagnar parkeras vid kassan. Du kan låna lås eller ta med eget."
+          }
+        ]
+      },
+      {
+        "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen/vattengymnastik",
+        "title": "Vattengymnastik på Vanningen",
+        "requiredText": "^Vattengymnastiken hålls på onsdagar klockan 19[.]30[.]",
+        "rules": [
+          {
+            "heading": "Bra att veta",
+            "pattern": "^Under vattengymnastiken finns inga motionsbanor lediga[.] Aktuell information finns alltid på Vanningens förstasida[.]$",
+            "text": "Vattengymnastiken börjar normalt kl. 19.30 på onsdagar. Under passet finns inga motionsbanor lediga. Kontrollera aktuella tider före besöket."
+          }
+        ]
       }
     ],
     "poolTemperatures": {
@@ -41774,6 +41813,30 @@
           }
         ]
       }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.oasenbadmotion.com/medlemskap",
+        "title": "Medlemskap och trivselregler",
+        "rules": [
+          {
+            "pattern": "^Alla som fyllt 18 år är välkomna att bli medlemmar i Oasen[.] Ungdomar mellan 15-17 år kan bli medlemmar i Club Ungdom[.] Inskrivning sker då tillsammans med målsman[.]$",
+            "text": "Vuxna kan köpa medlemskap. Ungdomar 15–17 år registreras tillsammans med målsman."
+          },
+          {
+            "pattern": "[.] Vår anläggning är kontantfri[.]$",
+            "text": "Anläggningen är kontantfri."
+          },
+          {
+            "pattern": "Barnvagnar ska parkeras på plan 1, där finns speciell plats för att låsa barnvagnen[.]$",
+            "text": "Barnvagnar parkeras på plan 1 där de kan låsas fast."
+          },
+          {
+            "pattern": "^I Oasen finns låsbara skåp för dina kläder[.] Till det behöver du ett eget hänglås[.]$",
+            "text": "Ta med eget hänglås för skåpet."
+          }
+        ]
+      }
     ]
   },
   {
@@ -42775,6 +42838,16 @@
         "evidence": {
           "classes": "både träningsklasser & ett fullt utrustat gym"
         }
+      },
+      {
+        "url": "https://kostabodaarthotel.se/pool-bar/",
+        "selector": "main .rich-text:has(> h2:contains(\"Välkommen till Poolbaren\"))",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "I poolbaren serveras klassiska drinkar, noga utvalda viner och andra uppfriskande drycker, tillsammans med enklare rätter och lättare tilltugg"
+        }
       }
     ],
     "name": "Kosta Boda Art Hotel Spa",
@@ -42862,6 +42935,17 @@
             "url": "https://kostabodaarthotel.se/wp-content/uploads/2026/03/Spa-01-1024x683.jpg",
             "preview": "https://kostabodaarthotel.se/wp-content/uploads/2026/03/Spa-01-768x512.jpg",
             "caption": "Poolområde på Kosta Boda Art Hotel Spa"
+          }
+        ]
+      },
+      {
+        "url": "https://kostabodaarthotel.se/om-vart-spa/",
+        "publisher": "Kosta Boda Art Hotel",
+        "images": [
+          {
+            "url": "https://kostabodaarthotel.se/wp-content/uploads/2026/04/031KBAH-1024x651.jpg",
+            "preview": "https://kostabodaarthotel.se/wp-content/uploads/2026/04/031KBAH-500x318.jpg",
+            "caption": "Inomhuspoolen med glaskonst på Kosta Boda Art Hotel Spa"
           }
         ]
       }
@@ -49266,6 +49350,16 @@
           "hotTub": "Bubbelpool – här kan du njuta",
           "classes": "gym och aktivitetspass"
         }
+      },
+      {
+        "url": "https://arkenhotel.com/erbjudanden/njuta-halvdag/",
+        "selector": "main h3:has(> button:contains(\"Får man dricka alkohol på spa?\")) + .wp-block-accordion__item-content .accordion-content-wrapper",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^I din spavistelse ingår te, frukt och vatten[.] Vi serverar även smoothies och tilltugg[.]$"
+        }
       }
     ],
     "name": "Arken Art Garden Spa",
@@ -49311,6 +49405,27 @@
           {
             "url": "https://arkenhotel.com/wp-content/uploads/sites/5/2025/10/utepool-arken-hotel-art-garden-spa-DSC9232-1024x682.jpg",
             "caption": "En utomhuspool på Art Garden Spa"
+          }
+        ]
+      },
+      {
+        "url": "https://arkenhotel.com/erbjudanden/late-night-spa/",
+        "publisher": "Arken Hotel",
+        "images": [
+          {
+            "url": "https://arkenhotel.com/wp-content/uploads/sites/5/2025/08/bastu-naturstensbastu-art-garden-spa-arken-6926.jpg",
+            "preview": "https://arkenhotel.com/wp-content/uploads/sites/5/2025/08/bastu-naturstensbastu-art-garden-spa-arken-6926-400x267.jpg",
+            "caption": "Naturstensbastun på Art Garden Spa"
+          },
+          {
+            "url": "https://arkenhotel.com/wp-content/uploads/sites/5/2025/08/varma-kallor-arken-spa-4641.jpg",
+            "preview": "https://arkenhotel.com/wp-content/uploads/sites/5/2025/08/varma-kallor-arken-spa-4641-400x267.jpg",
+            "caption": "Varma och kalla källor inomhus på Art Garden Spa"
+          },
+          {
+            "url": "https://arkenhotel.com/wp-content/uploads/sites/5/2025/08/art-garden-spa-morkerrum-0026.jpg",
+            "preview": "https://arkenhotel.com/wp-content/uploads/sites/5/2025/08/art-garden-spa-morkerrum-0026-400x267.jpg",
+            "caption": "Mörkerrummet på Art Garden Spa"
           }
         ]
       }
@@ -51922,15 +52037,25 @@
           "sauna",
           "gym"
         ]
+      },
+      {
+        "url": "https://badhotellet.com/mer-om-vart-spa/",
+        "selector": "main .wp-block-media-text__content:has(>h1:contains('Badhotellets Spashop'))",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "samt lättare rätter, drycker och annat smått och gott att njuta av[.]"
+        }
       }
     ],
     "name": "Badhotellet Spa",
     "operator": "Badhotellet",
     "municipalityCode": "0687",
-    "format": "spaDayHours",
+    "format": "badhotelletDaySpa",
     "url": "https://badhotellet.com/dagspapaket/",
     "factsUrl": "https://badhotellet.com/mer-om-vart-spa/",
-    "requiredText": "Tillgång till SPA med relax, pooler och bastus",
+    "requiredText": "Entré till SPA",
     "environment": "indoor",
     "district": "Tranås",
     "address": "Ågatan 16",
@@ -51978,35 +52103,46 @@
             "caption": "Inomhuspoolen på Badhotellet i Tranås"
           }
         ]
+      },
+      {
+        "url": "https://badhotellet.com/dagspapaket/",
+        "publisher": "Badhotellet",
+        "images": [
+          {
+            "url": "https://badhotellet.com/app/uploads/2023/02/2015-04-01_0750-web2048-1024x683.jpg",
+            "caption": "Relaxmiljö på Badhotellet i Tranås"
+          },
+          {
+            "url": "https://badhotellet.com/app/uploads/2024/07/2017-10-31_0334-web2048-medium-1024x683.jpg",
+            "caption": "Bastu på Badhotellet i Tranås"
+          }
+        ]
       }
     ],
-    "hoursUrl": "https://badhotellet.com/valkommen-till-badhotellet/",
+    "hoursUrl": "https://badhotellet.com/dagspapaket/",
     "spaDayHours": {
-      "selector": "body",
-      "match": "Relaxavdelningen får fritt disponeras",
-      "seasons": [
+      "selector": "main .wp-block-media-text__content:has(> p:first-child > strong:contains(\"Dagspa\")):has(a[href*=\"964ca56c-3a1c-4d62-b142-335548514040\"])",
+      "match": "Entré till SPA",
+      "publicBooking": true,
+      "publicBookingProof": {
+        "selector": "h1",
+        "marker": "Dagspa på Badhotellet"
+      },
+      "week": [
         {
-          "from": "01-01",
-          "to": "12-31",
-          "heading": "SPA & Gym",
-          "closedUnlistedDays": true,
-          "week": [
-            {
-              "from": 1,
-              "to": 1,
-              "pattern": "^tisdag\\s+(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})$"
-            },
-            {
-              "from": 2,
-              "to": 5,
-              "pattern": "^onsdag\\s*[–-]\\s*lördag\\s+(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})$"
-            },
-            {
-              "from": 6,
-              "to": 6,
-              "pattern": "^söndag\\s+(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})$"
-            }
-          ]
+          "from": 1,
+          "to": 3,
+          "pattern": "^tisdag/onsdag/torsdag \\d+ kr \\(kl-\\s*(\\d{1,2}-\\d{1,2})\\)$"
+        },
+        {
+          "from": 4,
+          "to": 4,
+          "pattern": "^(?:I )?Förmiddag kl\\s*(\\d{1,2}[.:]\\d{2}-\\d{1,2}[.:]\\d{2})\\nfredag \\d+ kr\\nlördag \\d+ kr\\nEftermiddag\\ntisdag/onsdag/torsdag \\d+ kr \\(kl-\\s*\\d{1,2}-\\d{1,2}\\)\\nfredag \\d+ kr \\(kl\\.\\s*(\\d{1,2}-\\d{1,2})\\)$"
+        },
+        {
+          "from": 5,
+          "to": 5,
+          "pattern": "^(?:I )?Förmiddag kl\\s*(\\d{1,2}[.:]\\d{2}-\\d{1,2}[.:]\\d{2})\\nfredag \\d+ kr\\nlördag \\d+ kr$"
         }
       ]
     },
@@ -52015,7 +52151,8 @@
         "label": "Spa",
         "kind": "swim"
       }
-    ]
+    ],
+    "hoursCalendarUrl": "https://bokning.badhotellet.com/sv/extras/964ca56c-3a1c-4d62-b142-335548514040"
   },
   {
     "id": "lognas-gard-spa",
@@ -52135,6 +52272,16 @@
           "sauna",
           "relaxArea"
         ]
+      },
+      {
+        "url": "https://nynashavsbad.se/sv/om-badet",
+        "selector": "main p:has(> strong:contains(\"Havspaviljongens bar\"))",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Havspaviljongens bar – där du kan beställa något svalkande att dricka och lättare förtäring$"
+        }
       }
     ],
     "name": "Nynäs Havsbad",
@@ -52185,6 +52332,16 @@
           {
             "url": "https://nynashavsbad.se/sites/cb_nynas/files/styles/w480/public/havsbaden_perspektiv_fyrant.jpg.webp?itok=3wJyvHNZ",
             "caption": "Nynäs Havsbad vid havet"
+          }
+        ]
+      },
+      {
+        "url": "https://nynashavsbad.se/sv/spa-bad",
+        "publisher": "Nynäs Havsbad",
+        "images": [
+          {
+            "url": "https://nynashavsbad.se/sites/cb_nynas/files/styles/w1280/public/0B6A1585%20kvadrat.jpg.webp?itok=TKbh6y7O",
+            "caption": "Bastun med havsutsikt på Nynäs Havsbad"
           }
         ]
       }
@@ -52632,6 +52789,16 @@
         "keys": [
           "sauna"
         ]
+      },
+      {
+        "url": "https://akersberg.se/andrum/yoga-stillhet-rorelse/",
+        "selector": ".elementor .elementor-widget-text-editor:has(p:contains(\"Här, mitt i Andrum Spa\"))",
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "Till vattenyogan får ni gärna komma 15 minuter innan för dusch och ombyte, poolen är 35 grader[.]"
+        }
       }
     ],
     "name": "Andrum Spa – Stiftsgården Åkersberg",
@@ -52694,6 +52861,14 @@
           {
             "url": "https://akersberg.se/wp-content/uploads/elementor/thumbs/andrum-spa-bassang-qcokfa2hla507wp1bcy1rm9q7mne4lamx5k4o0iyk0.jpg",
             "caption": "Utomhuspoolen på Andrum Spa"
+          },
+          {
+            "url": "https://akersberg.se/wp-content/uploads/elementor/thumbs/andrum-spa-lounge-qcokferojgbftyi7jwz6m3316k0872talstk2ebzow.jpg",
+            "caption": "Loungen på Andrum Spa"
+          },
+          {
+            "url": "https://akersberg.se/wp-content/uploads/elementor/thumbs/andrum-spa-bastu-qcokfby5yy7kv4mb0drawlsneee4jzi3lev3mkg67k.jpg",
+            "caption": "Ångbastun på Andrum Spa"
           }
         ]
       }

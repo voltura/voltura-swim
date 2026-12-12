@@ -187,7 +187,7 @@ test("Paloma Pool Club publishes Mon-Thu 15-21, Fri 13-22, Sat 10-22, Sun 10-19"
   assert.deepEqual(weekOf(section)[6], [{ start: 600, end: 1140 }]);
 });
 
-test("Badhotellet publishes the relax area Tue 14-22, Wed-Sat 06-22, Sun 06-11, Monday closed", () => {
+test("Badhotellet guest, reception and gym hours are not public day-spa hours", () => {
   const html = `<body><h2>Öppettider Restaurang</h2><p>Frukost vardagar 06.30 – 10.00</p>`
     + `<h2>SPA &amp; Gym</h2><p><strong>SPA-avdelning</strong></p>`
     + `<p><strong>Relaxavdelningen</strong> får fritt disponeras av våra hotellgäster:</p>`
@@ -195,12 +195,11 @@ test("Badhotellet publishes the relax area Tue 14-22, Wed-Sat 06-22, Sun 06-11, 
     + `<p><strong>Vår bemannade SPA-avdelning</strong> med shop och reception är öppen:</p>`
     + `<p>tisdag – torsdag, 14.00 – 20.00, fredag – lördag, 10.00 – 20.00</p>`
     + `<p><strong>Gym</strong></p><p>Alla dagar 05.00-22.00</p></body>`;
-  const section = read("badhotellet-tranas-spa", html);
-  assert.deepEqual(weekOf(section)[0], []);
-  assert.deepEqual(weekOf(section)[1], [{ start: 840, end: 1320 }]);
-  assert.deepEqual(weekOf(section)[2], [{ start: 360, end: 1320 }]);
-  assert.deepEqual(weekOf(section)[5], [{ start: 360, end: 1320 }]);
-  assert.deepEqual(weekOf(section)[6], [{ start: 360, end: 660 }]);
+  const venue = byId("badhotellet-tranas-spa");
+  const proof = `<link rel="canonical" href="${venue.hoursCalendarUrl}"><main><h1>Dagspa på Badhotellet</h1></main>`;
+  assert.throws(() => parseRegistered(venue, html, undefined, today, stamp, undefined, undefined, proof), /public day-spa package/);
+  const wrongContent = `<link rel="canonical" href="${venue.hoursUrl}">` + html;
+  assert.throws(() => parseRegistered(venue, wrongContent, undefined, today, stamp, undefined, undefined, proof), /public day-spa package/);
 });
 
 test("Willow Noory Spa publishes day guests Sun-Thu 10-22, Fri-Sat 10-23", () => {
