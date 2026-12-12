@@ -80,7 +80,13 @@ export function applyAmenityPage(page, section, html, checkedAt) {
   for (const [key,phrase] of Object.entries(page.proof)) {
     if (!content.includes(phrase)) continue;
     const old = section.amenities[key];
-    if (old?.available != null || (old?.source && old.source.url !== page.url)) continue;
+    if (old?.available != null) continue;
+    if (old?.source && old.source.url !== page.url) {
+      // Only a reviewed field and exact prior URL may replace another source's explicit unknown.
+      const prior = page.priorUnknownSource?.[key];
+      if (!prior || old.available !== null || old.source.url !== prior ||
+          !(Date.parse(old.source.checkedAt) <= Date.parse(checkedAt))) continue;
+    }
     section.amenities[key] = {available:true,source:{url:page.url,checkedAt}};
   }
 }

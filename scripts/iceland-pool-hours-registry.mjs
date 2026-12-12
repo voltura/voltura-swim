@@ -33,6 +33,7 @@
 
 import { akureyriVenuesForRefresh } from "./akureyri-pool-hours.mjs";
 import { icelandWinterPools } from "./iceland-winter-hours.mjs";
+import { partialWinterPools } from "./iceland-partial-winter-hours.mjs";
 import { nautholsvik } from "./nautholsvik-hours.mjs";
 import { selfossSpa } from "./selfoss-spa-hours.mjs";
 import { skyLagoon } from "./sky-lagoon-hours.mjs";
@@ -87,6 +88,7 @@ import { vogarVenuesForRefresh } from "./vogar-pool-hours.mjs";
 // (the catalogue facility carries the Brattahlíð page as its website).
 const slugToId = {
   ...Object.fromEntries(icelandWinterPools.map(({slug}) => [slug, "is-" + slug])),
+  ...Object.fromEntries(partialWinterPools.map(({slug}) => [slug, "is-" + slug])),
   "nautholsvik": "is-nautholsvik",
   "riverside-spa-selfoss": "is-riverside-spa-selfoss",
   "sky-lagoon": "is-sky-lagoon",
@@ -192,6 +194,7 @@ const excludedSlugs = new Set([
 
 const descriptors = [
   ...icelandWinterPools,
+  ...partialWinterPools,
   nautholsvik,
   selfossSpa,
   skyLagoon,
