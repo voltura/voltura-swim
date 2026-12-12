@@ -1,0 +1,109 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import catalogue from "../public/pilots/no/catalog.v1.json" with { type: "json" };
+import { norwegianTariffRoute, verifyNorwegianTariff } from "../scripts/norwegian-reviewed-admission.mjs";
+import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
+import { fetchNordicSource } from "../scripts/nordic-source-resilience.mjs";
+
+const now = new Date("2026-12-13T10:00:00Z");
+const subset = (...ids) => structuredClone({ ...catalogue, cardThumbnails: undefined,
+  facilities: catalogue.facilities.filter(f => ids.includes(f.id)) });
+const offer = facility => facility.sections[0].admission[0];
+const bergen = ["no-garnes", "no-ortun", "no-slatthaughallen", "no-stemmemyren-svommehall", "no-astveit-svommehall"];
+
+test("Norwegian admission planning includes shared tariffs, both posters and the separate Nordnes Christmas notice", async () => {
+  const calls = [];
+  await refreshNordicCatalogue(catalogue, { now, plan(id, field, adapter, url) {
+    if (field === "admission") calls.push({ id, adapter, url });
+  }, download: assert.fail, fetchImpl: assert.fail });
+  assert.equal(new Set(calls.map(x => x.id)).size, 25);
+  assert.equal(calls.filter(x => x.adapter === "norwegianTariffPoster").length, 2);
+  assert.equal(calls.filter(x => x.id === "no-nordnes-sjobad").length, 2);
+  assert.deepEqual(calls.filter(x => bergen.includes(x.id)).map(x => x.id).sort(), [...bergen].sort());
+  assert.equal(new Set(calls.filter(x => bergen.includes(x.id)).map(x => x.url)).size, 1);
+  assert.ok(calls.every(x => x.id !== "no-hotel-norge-pool-spa"));
+});
+
+test("Norway tariffs require exact venue and prices, wait 12 hours and retire before New Year", () => {
+  const [original] = subset("no-garnes").facilities;
+  assert.deepEqual(norwegianTariffRoute(original, now), [offer(original).url]);
+  for (const change of [
+    f => { f.municipalityCode = "0000"; },
+    f => { f.sections[0].website += "other"; },
+    f => { f.sections[0].id = "no-ortun"; },
+    f => { offer(f).terms = []; },
+    f => { offer(f).prices = ["Voksen 999 kr"]; },
+    f => { offer(f).url += "?changed"; },
+    f => { f.sections[0].admission.push(structuredClone(offer(f))); },
+  ]) {
+    const changed = structuredClone(original);
+    change(changed);
+    assert.equal(norwegianTariffRoute(changed, now), undefined);
+  }
+  offer(original).checkedAt = now.toISOString();
+  assert.equal(norwegianTariffRoute(original, new Date("2026-12-13T21:59:59Z")), undefined);
+  assert.deepEqual(norwegianTariffRoute(original, new Date("2026-12-13T22:00:00Z")), [offer(original).url]);
+  assert.equal(norwegianTariffRoute(original, new Date("2026-12-30T23:00:00Z")), undefined);
+});
+
+test("Bergen shares one download between five halls and hours while incomplete tariff evidence keeps the old times", async () => {
+  const prior = subset(...bergen);
+  const calls = [], failures = [];
+  const result = await refreshNordicCatalogue(prior, { now, reviewedSeed: prior, report: line => failures.push(line),
+    fetchImpl: assert.fail, download: async url => {
+      calls.push(url);
+      return '<main><div class="accordion__item"><h2>Billetter og priser - svømmehaller</h2>Voksne: 145 kroner</div></main>';
+    } });
+  assert.deepEqual(calls, [offer(prior.facilities[0]).url]);
+  assert.equal(failures.filter(line => line.includes("· admission ·")).length, 5);
+  assert.deepEqual(result.facilities.map(offer), prior.facilities.map(offer));
+});
+
+test("Nordic admission work obeys the resume cursor and leaves rates alone on budget exhaustion or a missing poster", async () => {
+  const prior = subset("no-austevollbadet");
+  const calls = [];
+  const result = await refreshNordicCatalogue(prior, { now, reviewedSeed: prior, fetchImpl: assert.fail, report() {},
+    canStartSource: () => false, onBudgetReached: id => calls.push(id) });
+  assert.deepEqual(calls, ["no-austevollbadet"]);
+  assert.deepEqual(result.facilities.map(offer), prior.facilities.map(offer));
+  await assert.rejects(verifyNorwegianTariff(norwegianTariffRoute(prior.facilities[0], now),
+    async () => "<title>Prisar - Austevollbadet</title><p>Prisar</p>", assert.fail, () => true), /poster changed/u);
+});
+
+test("a failed check cannot modify the input catalogue or its seed", async () => {
+  const input = subset("no-austevollbadet");
+  const original = structuredClone(input);
+  const seed = structuredClone(input);
+  const reports = [];
+  const result = await refreshNordicCatalogue(input, { now, reviewedSeed: seed, report: line => reports.push(line),
+    fetchImpl: async () => new Response("", { status: 404 }) });
+  assert.equal(reports.filter(line => line.includes("· admission ·")).length, 1);
+  assert.deepEqual(input, original);
+  assert.deepEqual(seed, original);
+  assert.deepEqual(result.facilities.map(offer), original.facilities.map(offer));
+});
+
+// Opt in during a tariff review. Verify both the real operator evidence and
+// that one changed digit in the shared table cannot renew any Bergen offer.
+test("live Norwegian tariff replay requires every referenced page and poster", {
+  skip: process.env.SWIM_LIVE_NORWEGIAN_TARIFFS !== "1",
+}, async () => {
+  const pages = new Map();
+  const read = url => {
+    if (!pages.has(url)) pages.set(url, fetchNordicSource(url, { retries: 0 }));
+    return pages.get(url);
+  };
+  let count = 0;
+  for (const facility of catalogue.facilities) {
+    const urls = norwegianTariffRoute(facility, now);
+    if (!urls) continue;
+    assert.equal(await verifyNorwegianTariff(urls, read, fetch, () => true), true, facility.id);
+    if (bergen.includes(facility.id)) {
+      await assert.rejects(verifyNorwegianTariff(urls, async url => (await read(url)).replaceAll("145", "146"),
+        fetch, () => true), /changed/u);
+    }
+    count++;
+  }
+  assert.equal(count, 25);
+  assert.equal(pages.size, 22);
+});

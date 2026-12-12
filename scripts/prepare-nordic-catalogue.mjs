@@ -1,3 +1,4 @@
+import { norwegianTariffRoute, verifyNorwegianTariff } from "./norwegian-reviewed-admission.mjs";
 import { poolStatistics } from "../src/model.ts";
 import { monitorCandidate } from "./collection-history.mjs";
 import { collectLillestrom, lillestromInEdition, lillestromVenue } from "./norwegian-lillestrom-folkebad.mjs";
@@ -517,6 +518,27 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
       }
       continue;
     }
+    // Tariffs can use a separate operator URL even without an hours route.
+    // The production refresher supplies reviewedSeed. A plan never downloads.
+    if (snapshot.market === "no" && (reviewedSeed || plan)) {
+      const tariffs = norwegianTariffRoute(facility, now, plan);
+      if (tariffs) {
+        const verified = await tryNordicSource(facility.name + " · admission · " + tariffs[0],
+          () => verifyNorwegianTariff(tariffs, url => sharedDownload(url, download === sourceHtml
+            ? address => fetchNordicSource(address, { fetchImpl, retries: 0 }) : requiredPage), fetchImpl, canStartSource),
+          norwegianFailures, report);
+        if (verified === false) {
+          onBudgetReached(facility.id);
+          report("Nordic no: admission refresh budget reached; preserving unprocessed venues");
+          break;
+        }
+        if (verified) {
+          section.admission[0].checkedAt = checkedAt;
+          candidate.facilities[index] = structuredClone(facility);
+          candidate.generatedAt = checkedAt;
+        }
+      }
+    }
     const route = nordicRoute(snapshot.market, facility, now, frederiksbergInScope);
     if (!route) continue;
     if (!await refreshNordicFilters({ candidate, facility, index, checkedAt, plan, canStartSource,
@@ -609,7 +631,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         const { hours, exceptions } = parse(html, source, facility.id);
         Object.assign(section, { hours, exceptions, sources: { ...section.sources, hours: source } });
       } else if (bergen || stavanger || aarhus) {
-        const html = await (bergen ? bergenPage ??= requiredPage(url) : requiredPage(url));
+        const html = await (bergen ? bergenPage ??= (sharedPages.get(url)?.catch(() => requiredPage(url)) ?? requiredPage(url)) : requiredPage(url));
         const { hours, exceptions } = bergen ? parseBergenPool(html, source, facility.id)
           : aarhus ? parseAarhusPool(html, source, facility.id)
           : { hours: parseStavangerPool(html, source, facility.id), exceptions: [] };
