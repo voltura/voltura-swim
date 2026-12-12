@@ -9,7 +9,7 @@ const loiske = "https://www.ahtari.fi/index.php/vapaa-aika-ja-liikunta/liikunta-
 const signatures = new Map([
   [alavus,"d6b363f90947ce8d2be811af3f7f623dbe236efce0ce40ec18437792fd196b58"], [alavusAccess,"8edf9e1bc6f5d50d2e490147fa3662294eb3cf89fec0f3f9825b278973dbfd9e"], [loiske,"ddd3d2d2978b00cb4a5244982c5444deec158161f8db880f460ce9ac8b29b054"],
 ]);
-const edition = {from:"2026-12-11",to:"2027-01-10"};
+const edition = {from:"2026-12-11",to:"2027-01-31"};
 const clock = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Helsinki"});
 const plain = text => text.replace(/\s+/gu," ").trim();
 const fail = part => { throw new Error("Alavus / Ähtäri: "+part+" changed; re-review"); };

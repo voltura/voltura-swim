@@ -26,19 +26,20 @@ test("Water World Levi separates ticket admission, pool exit and building time",
   const { facilities: [venue] } = await collect(await seed());
   const section = venue.sections[0];
   const swim = section.hours.find(hour => hour.kind === "swim");
-  const plan = (date, minute, duration = 1) => plannedSwimWindows(section, swim, now, { date, minute, duration });
+  const plan = (date, minute, duration = 1) => section.hours.filter(h => h.kind === "swim").flatMap(h => plannedSwimWindows(section, h, now, { date, minute, duration }));
   assert.equal(swim.poolLength, undefined);
   assert.equal(swim.poolName, undefined);
   assert.deepEqual(plan("2026-12-18", 1139, 31), [{ start: 720, end: 1170, swimFrom: 1139, lastEntry: 1140 }]);
   assert.deepEqual(plan("2026-12-18", 1139, 32), []);
   assert.deepEqual(plan("2026-12-18", 1140), []);
-  for (const date of ["2026-12-24", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-06", "2027-01-18"]) {
+  for (const date of ["2026-12-24", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-06"]) {
     assert.deepEqual(plan(date, 780), []);
     assert.equal(availability(venue, now, true, [section], { date, minute: 780 }).kind, "unconfirmed");
   }
   assert.equal(plan("2027-01-08", 780).length, 1);
   assert.deepEqual(plan("2027-01-09", 1220), []);
-  assert.deepEqual(plan("2027-01-18", 600), []);
+  assert.equal(plan("2027-01-18", 600).length, 1);
+  assert.deepEqual(plan("2027-01-19", 600), []);
 });
 
 test("Water World Levi keeps the complete last-good record on missing or changed evidence", async () => {
@@ -50,6 +51,6 @@ test("Water World Levi keeps the complete last-good record on missing or changed
     [later, operator.replace("24.12. avoinna klo 10–16", "24.12. avoinna klo 10–15"), tourism, 200],
     [later, operator, tourism.replace("half-hour", "quarter-hour"), 200],
     [later, operator, tourism.replaceAll("Water World Levi", "Levi Wellness Club"), 200],
-    [new Date("2027-01-17T22:00:00Z"), operator, tourism, 200],
+    [new Date("2027-01-31T22:00:00Z"), operator, tourism, 200],
   ]) assert.deepEqual((await collect(prior, at, official, extra, status)).facilities[0], prior.facilities[0]);
 });

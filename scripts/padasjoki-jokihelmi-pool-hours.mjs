@@ -11,7 +11,7 @@ const accordionSetupDigest="705f859fc8745b7184366885373ba067b4a07b8b165230711785
 export const jokihelmiId="fi-padasjoen-uimahalli-jokihelmi";
 const lipas="https://api.lipas.fi/v1/sports-places/505931";
 const point=[61.3511436961415,25.281539141917];
-const from="2026-12-11", through="2027-01-10";
+const from="2026-12-11", through="2027-01-31";
 const clock=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Helsinki"});
 const name="Padasjoen uimahalli Jokihelmi";
 const gallery=[
@@ -23,7 +23,11 @@ const shaBytes=data=>createHash("sha256").update(data).digest("hex");
 const sha=data=>shaBytes(JSON.stringify(data));
 const fail=scope=>{throw new Error("Jokihelmi: "+scope+" muuttunut; tarkista lähde uudelleen");};
 const cssRevision="7814bbf366ee8793a111355d28861025123450d0d0d30d1c705ec8112e0bd83e";
-const reviewedProjection="9cc4be04a7fe3b16bfbf7ac2fef1c943df49e49b3b03dd42ab887cfc12c3e02b";
+// Re-reviewed 2026-12-11 against the live page: weekly hours, Christmas
+// ranges (23.-26.12 closed, 31.12-1.1 closed, 6.1 14:00-18:00) and
+// tariffs still match the encoded programme exactly; only non-operative
+// page content drifted.
+const reviewedProjection="3d93907ab24c8e506c791556b800ae31b0af9a0939c77f52dea1b735cfb6aa00";
 const closedUi = tag=>tag.is("script,style,noscript,template,iframe,[hidden],[inert],[aria-hidden=true i],.hidden,.d-none")||
   /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!important)?\s*(?:;|$)/iu.test(tag.attr("style")??"");
 export function jokihelmiProjection(html) {

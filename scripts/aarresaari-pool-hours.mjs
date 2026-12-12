@@ -8,7 +8,7 @@ const poster="https://saarijarvi.fi/wp-content/uploads/2026/12/aukiolot-aarresaa
 const digest="55694d1ec727ff2c788b2095172cc21205e34311121939394794778dc8a4e7c5";
 const from="2026-12-11";
 // The poster restarts general hours Jan 7. Check the subsequent week anew.
-const through="2027-01-10";
+const through="2027-01-31";
 const local=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Helsinki"});
 const norm=t=>t.replace(/[–—−]/gu,"-").replace(/\s+/gu," ").trim();
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);

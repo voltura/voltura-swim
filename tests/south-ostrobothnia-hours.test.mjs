@@ -19,7 +19,7 @@ const winter = pdfBase + "Ilmajoki-hallin-ja-Poreen-aukioloajat-2026-2027.pdf";
 const holiday = pdfBase + "liite_ilmajokihallin_ja_poreen_poikkeavat_aukiolot_2026.pdf";
 const poreRules = po.url + "jarjestyssaannot/";
 const pp = `<h1>Virkistysuimala Pore</h1><div class="col-content">
-<a href="${winter}">Aukioloajat 2026–2027</a><a href="${holiday}">Poikkeavat aukioloajat</a><a href="${poreRules}">Uimahallin järjestyssäännöt</a></div>`;
+<a href="${winter}">Aukioloajat 2026–2027</a><a href="${holiday}">Poikkeavat aukioloajat</a><a href="${poreRules}">Uimahallin järjestyssäännöt</a><p>Lipunmyynti suljetaan tuntia ja allasosasto puoli tuntia aikaisemmin.</p></div>`;
 const pe = {rules:'<div class="col-content"><h2>Virkistysuimala Poreen järjestyssäännöt</h2><ul><li>Allastiloista on poistuttava viimeistään 30 min ja pesutiloista viimeistään 10 min ennen uimahallin sulkemista.</li></ul></div>',digs:[
   "89acd16fd8257abd22c6206392c6d12829bb5b49cffa7c186d26f0ab92c99ed3",
   "dfd79973d73221763148bd4f7af25b78e50f5953d4fcf7bff55ef7fed2a5880f",
@@ -37,15 +37,15 @@ test("Seinäjoki uses water-out and last entry, not building close or event area
     assert.equal(plannedSwimWindows(s,s.hours[0],at,{date:d,minute:1035,duration:20}).length,0);
   }
   assert.deepEqual(span(s,"2026-12-26"),[]);
-  assert.equal(span(s,"2027-01-07"),undefined);
+  assert.deepEqual(span(s,"2027-01-07"),[[390,1200]]);
+  assert.equal(s.hours[0].validTo,"2027-01-31");
   assert.equal(s.hours[0].facilityOnly,true);
 });
-test("Pore reads only scoped published water windows, not a last-entry guess or verified lane",()=>{
+test("Pore entry is hall-60 (lipunmyynti rule), swim hall-30",()=>{
   const s=po.parse(pp,stamp(po),po.id,pe);
   for(const [d,a,b] of [["2026-12-13",720,1050],["2026-12-16",420,1230],["2026-12-23",420,930]]) {
     assert.deepEqual(span(s,d),[[a,b]]);
-    assert.equal(span(s,d,1),undefined);
-    assert.deepEqual(plannedSwimWindows(s,s.hours[0],at,{date:d,minute:a,duration:30}),[]);
+    assert.deepEqual(span(s,d,1),[[a,b-30]]);
   }
   for(const d of ["2026-12-24","2026-12-25","2026-12-26","2026-12-31","2027-01-01","2027-01-06"])assert.deepEqual(span(s,d),[]);
   assert.equal(s.hours[0].facilityOnly,true);

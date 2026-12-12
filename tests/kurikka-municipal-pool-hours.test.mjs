@@ -20,7 +20,7 @@ test("Kurikka binds both migrated municipal canonicals and only adds two collect
   assert.equal(kurikkaPools.length,2);
   for(const p of kurikkaPools){
     assert.equal(finnishPools.filter(entry=>entry.id===p.id).length,1);
-    assert.throws(()=>p.parse("",{url:p.url,checkedAt:"2027-01-11T08:00:00Z"},p.id),/edition/u);
+    assert.throws(()=>p.parse("",{url:p.url,checkedAt:"2027-02-01T08:00:00Z"},p.id),/edition/u);
     assert.throws(()=>p.parse("",{url:p.url,checkedAt:at.toISOString()},p.id),/identity/u);
   }
   assert.throws(()=>kurikkaVisibleProof(polskis.url,'<link rel="canonical" href="https://kurikka.fi/"><main><h1>Polskis</h1></main>'),/identity/u);

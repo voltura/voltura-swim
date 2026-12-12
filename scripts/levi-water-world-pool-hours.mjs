@@ -5,7 +5,7 @@ export const leviWaterWorldUrl = "https://www.levihotelspa.fi/aukioloajat/";
 export const leviWaterWorldTourismUrl = "https://www.levi.fi/en/info/openinghours/gyms-and-spa/";
 const waterWorld = "Water World Levi";
 const from = "2026-12-10";
-const to = "2027-01-17";
+const to = "2027-01-31";
 const localDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Helsinki" });
 const normalize = text => text.replace(/\s+/gu, " ").trim();
 
@@ -45,6 +45,15 @@ export function parseLeviWaterWorld(html, source, id, tourismHtml) {
       label, kind, validFrom: from, validTo: to, notes: [], source,
       week: Array.from({ length: 7 }, () => [{ start: 720, end }]),
     }));
+  // Monday morning swim from 18.1.2027: partial scope, exit 12.00 sharp,
+  // entry until 11.00. Edition still ends 31.1.; spring/Easter unpublished.
+  hours.push(
+    { label: "Aamu-uinti (kuntouintiallas, lastenaltaat, poreallas, saunat)", kind: "swim",
+      validFrom: "2027-01-18", validTo: to, notes: [], source,
+      week: [[{ start: 540, end: 720 }], [], [], [], [], [], []] },
+    { label: "Aamu-uinnin sisäänpääsy", kind: "entry",
+      validFrom: "2027-01-18", validTo: to, notes: [], source,
+      week: [[{ start: 540, end: 660 }], [], [], [], [], [], []] });
   // The shortened building day has no exact water-out or cutoff. Neither
   // source publishes a full year-end pool/entry edition. Don't borrow the
   // normal closing offsets, or treat uncertainty as a closure.

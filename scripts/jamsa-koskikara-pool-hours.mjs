@@ -3,7 +3,7 @@ import { load } from "cheerio";
 const id = "fi-jamsan-uimahalli-koskikara";
 const url = "https://jamsa.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahalli-koskikara/";
 const validFrom = "2026-12-11";
-const validTo = "2027-01-06";
+const validTo = "2027-01-31";
 const helsinki = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Helsinki" });
 const normalize = value => value.replace(/[–—−]/gu,"-").replace(/\s+/gu," ").trim();
 const lines = ($,el) => $(el).clone().find("br").replaceWith("\n").end().text().split("\n").map(normalize).filter(Boolean);

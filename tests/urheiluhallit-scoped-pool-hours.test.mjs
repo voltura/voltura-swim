@@ -18,7 +18,7 @@ test("keeps all five earlier Urheiluhallit parsers and adds only two scoped desc
   assert.equal(urheiluhallitPools.length,7);
   assert.equal(new Set(urheiluhallitPools.map(p=>p.id)).size,7);
   assert.equal(urheiluhallitPools.filter(p=>p.parse.name==="parseUrheiluhallitPool").length,5);
-  for(const [entry,after] of [[silt,"2027-01-11"],[vuo,"2027-01-25"]]) assert.throws(()=>entry.parse("",{url:entry.url,checkedAt:after+"T00:00:00Z"},entry.id),/edition/u);
+  for(const [entry,after] of [[silt,"2027-02-01"],[vuo,"2027-02-20"]]) assert.throws(()=>entry.parse("",{url:entry.url,checkedAt:after+"T00:00:00Z"},entry.id),/edition/u);
 });
 
 test("current immutable FI, five authorities, scoped dates, independent sources and photos",{skip:process.env.URHEILUHALLIT_TWO_LIVE!=="1"},async t=>{
@@ -56,10 +56,12 @@ test("current immutable FI, five authorities, scoped dates, independent sources 
   assert.deepEqual(windows(a,"2026-12-12"),ranges([720,1110]));
   for(const date of ["2026-12-21","2026-12-28","2027-01-04"]) assert.deepEqual(windows(a,date),ranges([390,510],[780,1230]));
   assert.deepEqual(windows(a,"2026-12-23"),ranges([390,1230]));
+  assert.deepEqual(windows(a,"2026-12-26"),ranges([780,1110])); // swim hall 13-19, not gym 20.30
   assert.deepEqual(windows(a,"2026-12-31"),ranges([390,990]));
   assert.deepEqual(windows(a,"2027-01-06"),ranges([780,1230]));
   assert.deepEqual(windows(a,"2027-01-07"),ranges([390,510],[750,1230]));
-  assert.equal(windows(a,"2027-01-11"),null);
+  assert.deepEqual(windows(a,"2027-01-11"),ranges([780,1230]));
+  assert.deepEqual(windows(a,"2027-01-12"),ranges([390,510],[780,1230]));
   assert.match(b.admission[0].prices[0],/6,50/u);
   assert.deepEqual(windows(b,"2026-12-19"),ranges([600,1230]));
   assert.deepEqual(windows(b,"2026-12-26"),ranges([480,1230]));

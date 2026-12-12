@@ -20,7 +20,7 @@ const assets = [
     "ma-pe 13.15-20.30<br>ti ja to 7.00-9.15<br>la-su 11.00-18.00 Lipunmyynti päättyy 60 minuuttia ja uintiaika 30 minuuttia ennen sulkemista. Aamu-uinneille<br>vain kausi- ja sarjakorteilla."],
   ["Naisvuoren uimahallin aukioloajat", "NV-poikkeavat-aukioloajat-2026-2027-1.pdf",
     "998c28c8df25d6dd03caaee83225aa419a7ae99eeaad53009e05fac4194f4b4a",
-    "Maanantai – torstai 14.15-20.00 Perjantaisin 13.30-20.00 Lauantaisin naistenuinti klo 12.00-13.00 ja yleisöuinti 13.00-18.00 (syys-maaliskuu) Kassa sulkeutuu tuntia ennen ja uinti- ja kuntosaliaika päättyy 30 minuuttia ennen uimahallin sulkeutumista."],
+    "Maanantai – torstai 14.15-20.00 Perjantaisin 13.30-20.00 Lauantaisin naistenuinti klo 12.00-13.00 ja yleisöuinti 13.00-18.00 (syys-maaliskuu) Aamu-uinnit maanantaina, keskiviikkona ja perjantaina 6.00-8.15 Kassa sulkeutuu tuntia ennen ja uinti- ja kuntosaliaika päättyy 30 minuuttia ennen uimahallin sulkeutumista."],
 ];
 const pdfUrl = asset => "https://mikkeli.fi/wp-content/uploads/2026/06/" + asset[1];
 const html = asset => '<main><h1>' + asset[0] + '</h1><p>' + asset[3] + '</p><a href="' + pdfUrl(asset) + '">2026–2027</a></main>';
@@ -36,8 +36,10 @@ test("Mikkeli publishes only supported facility swimming and exact 2026–27 dat
   assert.deepEqual(spans(rant, "2026-12-15"), [[795,1170],[1170,1200]]);
   assert.deepEqual(spans(rant, "2026-12-29"), [[660,1170],[1170,1200]]);
   assert.deepEqual(hoursFor(rant, rant.hours[0], "2026-12-14"), []);
-  assert.equal(hoursFor(rant, rant.hours[0], "2027-01-01"), null);
-  assert.deepEqual(spans(nais, "2026-12-19"), [[780,1020],[1020,1050]]);
+  assert.deepEqual(spans(rant, "2027-01-01"), [[660,1020],[1020,1050]]);
+  assert.deepEqual(spans(nais, "2026-12-19"), [[720,780],[780,1020],[1020,1050]]);
+  assert.equal(hoursFor(nais, nais.hours[0], "2026-12-19")[0].restricted, true);
+  assert.deepEqual(hoursFor(nais, nais.hours[0], "2026-12-26"), []);
   assert.deepEqual(spans(nais, "2026-12-31"), [[720,960],[960,990]]);
   assert.deepEqual(hoursFor(nais, nais.hours[0], "2027-01-01"), []);
   assert.equal(hoursFor(nais, nais.hours[0], "2027-01-07"), null);
@@ -59,6 +61,13 @@ test("Mikkeli rejects a changed PDF or conflicting HTML and retains unchanged la
   for (const code of [200, 404]) {
     const result = await refreshNordicCatalogue(seed, {
       now: new Date("2026-12-11T21:00:00Z"), report: () => {},
+      // Filter pages use download, not fetchImpl: serve only the timetable
+      // fixtures so no live filter page can change amenities in this test.
+      download: async url => {
+        const index = mikkeliPools.findIndex(pool => pool.url === url);
+        if (index < 0) throw new Error("Changed or missing filter page");
+        return html(assets[index]);
+      },
       fetchImpl: async url => {
         const index = mikkeliPools.findIndex(pool => pool.url === url);
         return index >= 0 ? new Response(html(assets[index])) : new Response("Changed or missing", {status: code});

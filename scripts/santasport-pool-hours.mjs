@@ -6,6 +6,7 @@ const ordinaryFrom = "2026-12-10";
 const ordinaryTo = "2026-12-20";
 const holidayFrom = "2026-12-21";
 const holidayTo = "2027-01-08";
+const resumeTo = "2027-01-31";
 const localDay = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Helsinki" });
 const normalize = value => value.replace(/\s+/gu, " ").trim();
 const rows = [
@@ -19,7 +20,7 @@ const poolInfo = "Allasosasto tyhjennetään 15 minuuttia ennen sulkemisaikaa. J
 export function parseSantasportPool(html, source, id) {
   const instant = new Date(source.checkedAt);
   const day = Number.isFinite(instant.getTime()) ? localDay.format(instant) : "";
-  if (id !== santasportId || source.url !== santasportUrl || day < ordinaryFrom || day > holidayTo) {
+  if (id !== santasportId || source.url !== santasportUrl || day < ordinaryFrom || day > resumeTo) {
     throw new Error("Santasport holiday edition requires review");
   }
 
@@ -49,6 +50,7 @@ export function parseSantasportPool(html, source, id) {
   return { hours: [
     hours(ordinaryFrom, ordinaryTo, swim(6 * 60 + 30, 8 * 60)),
     hours(holidayFrom, holidayTo, swim(7 * 60 + 30, 9 * 60)),
+    hours("2027-01-09", resumeTo, swim(6 * 60 + 30, 8 * 60)),
   ], exceptions: [] };
 }
 

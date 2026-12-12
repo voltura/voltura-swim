@@ -89,7 +89,7 @@ const alajarvi = timetable({
 
 const haapajarvi = timetable({
   id: "fi-haapajarven-uimahalli", url: "https://haapajarvi.fi/aukioloajat",
-  title: "Aukioloajat | Haapajärven kaupunki", until: "2027-01-12",
+  title: "Aukioloajat | Haapajärven kaupunki", until: "2027-01-31",
   pattern: new RegExp(
     `Ma: Suljettu Ti-pe: ${span} \\+ aamu-uinti tiistaisin klo 6-8\\.30 \\(allas-aika 6-8\\) La: ${span} Su: Suljettu ` +
     String.raw`Uimahalli on suljettuna viikon 52, to 31\.12\., pe 1\.1\. ja ke 6\.1\. Muuten voimassa normaalit aukioloajat\. ` +

@@ -83,7 +83,7 @@ const sysmaHtml = `<main>
 <p>Uintiaika päättyy eli allas sulkeutuu puoli tuntia ennen ovien sulkeutumista eli 19.30 (lauantaisin 14.30).</p>
 <p>Uimahallin lipunmyynti päättyy ja kahvio suljetaan tuntia ennen uimahallin sulkeutumista eli 19 (lauantaisin klo 14), silloin sulkeutuu myös ulko-ovi.</p>
 <p>Maanantaisin halli on suljettu, silloin ei ole yleisöuintia. Sunnuntaisin ja arkipyhinä halli on suljettu.</p>
-<p>UIMAHALLI AVOINNA</p>
+<p>Joulunajan aukioloajat</p><p>UIMAHALLI AVOINNA</p>
 <table><tr><th>viikonpäivä</th><th>aamulla</th><th>illalla</th></tr>
 <tr><td>tiistai</td><td>7-9</td><td>16-20</td></tr>
 <tr><td>keskiviikko</td><td>7-9</td><td>13-20</td></tr>
@@ -149,7 +149,9 @@ test("Salo parser applies the -30 min swim / -60 min entry offsets, the 18.12 ea
   assert.deepEqual(entry.week[2], [{ start: 720, end: 1140 }]);
   assert.deepEqual(findException(exceptions, "2026-12-18", "swim").intervals, [{ start: 360, end: 990 }]);
   assert.deepEqual(findException(exceptions, "2026-12-18", "entry").intervals, [{ start: 360, end: 960 }]);
-  assert.deepEqual(findException(exceptions, "2026-12-23", "swim").intervals, [{ start: 720, end: 1050 }]);
+  // 23.12 conflict page 12-18 vs decision 6-14: unconfirmed, no winner picked.
+  assert.equal(findException(exceptions, "2026-12-23", "swim").unconfirmed, true);
+  assert.equal(findException(exceptions, "2026-12-23", "entry").unconfirmed, true);
   assert.deepEqual(findException(exceptions, "2026-12-25", "swim").intervals, []);
   assert.deepEqual(findException(exceptions, "2026-12-31", "swim").intervals, [{ start: 360, end: 810 }]);
   assert.deepEqual(findException(exceptions, "2027-01-06", "entry").intervals, []);
@@ -213,9 +215,16 @@ test("Sysmä parser applies the table, the Friday diving-hour gap and the public
   assert.deepEqual(entry.week[5], [{ start: 600, end: 840 }]);
   assert.deepEqual(findException(exceptions, "2026-12-25", "swim").intervals, []);
   assert.deepEqual(findException(exceptions, "2027-01-06", "entry").intervals, []);
-  assert.equal(findException(exceptions, "2026-12-23", "swim").unconfirmed, true);
-  assert.equal(findException(exceptions, "2026-12-24", "swim").unconfirmed, true);
-  assert.equal(findException(exceptions, "2026-12-31", "entry").unconfirmed, true);
+  // Christmas 2026 news 9.12.2026: 23.12 door 7-9 + 13-16, 24-27.12 and
+  // 31.12-3.1 closed, 28.12 + 4.1 cafe only (no swim).
+  assert.deepEqual(findException(exceptions, "2026-12-23", "swim").intervals,
+    [{ start: 420, end: 510 }, { start: 780, end: 930 }]);
+  assert.deepEqual(findException(exceptions, "2026-12-23", "entry").intervals,
+    [{ start: 780, end: 900 }]);
+  assert.deepEqual(findException(exceptions, "2026-12-24", "swim").intervals, []);
+  assert.deepEqual(findException(exceptions, "2026-12-28", "swim").intervals, []);
+  assert.deepEqual(findException(exceptions, "2026-12-31", "entry").intervals, []);
+  assert.deepEqual(findException(exceptions, "2027-01-02", "swim").intervals, []);
 });
 
 test("Sysmä parser fails closed when the Friday diving hour does not fill the gap", () => {

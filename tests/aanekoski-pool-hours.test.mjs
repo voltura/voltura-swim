@@ -55,20 +55,24 @@ test("Äänekoski holiday closures are explicit and a posted hall window does no
     assert.deepEqual(spans(x,d,1),[]);
   }
   assert.deepEqual(spans(s,"2026-12-27"),[]);
-  assert.equal(spans(v,"2026-12-27"),undefined);
-  for (const d of ["2026-12-26","2026-12-30"]) {
-    assert.equal(spans(s,d),undefined);
-    assert.equal(spans(s,d,1),undefined);
-  }
+  assert.deepEqual(spans(v,"2026-12-27"),[[720,1050]]);
+  assert.deepEqual(spans(v,"2026-12-29"),[[360,570],[840,1230]]);
+  assert.deepEqual(spans(s,"2026-12-29"),[[840,1170]]);
+  assert.deepEqual(spans(s,"2027-01-03"),[]);
+  assert.deepEqual(spans(s,"2026-12-26"),[[720,1050]]);
+  assert.deepEqual(spans(s,"2026-12-26",1),[[720,1020]]);
+  assert.deepEqual(spans(s,"2026-12-30"),[[360,510],[840,1230]]);
+  assert.deepEqual(spans(s,"2026-12-30",1),[[360,480],[840,1200]]);
+  assert.deepEqual(spans(v,"2026-12-26"),[[720,1050]]);
   assert.match(s.hours[0].notes.join(" "),/26\.12\. klo 12-18.*30\.12\. klo 6-9 sekä 14-21/);
-  assert.equal(spans(s,"2027-01-07"),undefined);
+  assert.deepEqual(spans(s,"2027-01-07"),[[840,1230]]);
 });
 test("Äänekoski guard rejects hidden, conflicting, stale and changed rules",()=>{
   assert.throws(()=>parse(0,page(0).replace("<li>"+holiday(0),"<li hidden>"+holiday(0))),/holiday/);
   assert.throws(()=>parse(1,page(1).replace(holiday(1)+"</li>",holiday(1)+"</li><li>Ke 30.12. klo 9-12</li>")),/holiday/);
   assert.throws(()=>parse(1,page(1).replace(rules[1][1],rules[1][1].replace("60 min","45 min"))),/ticket/);
   assert.throws(()=>parse(0,page(0),tariff.replace("06.00 - 08.30","06.00 - 09.00")),/cashier/);
-  assert.throws(()=>parse(0,page(0),tariff,new Date("2027-01-06T22:00:00Z")),/edition/);
+  assert.throws(()=>parse(0,page(0),tariff,new Date("2027-01-31T22:00:00Z")),/edition/);
 });
 test("Äänekoski refresh uses exact registry entries and protects last-good water, admission and metadata",async()=>{
   const seed = JSON.parse(readFileSync(new URL("../public/pilots/fi/catalog.v1.json",import.meta.url)));

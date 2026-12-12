@@ -24,7 +24,7 @@ test("Northern Ostrobothnia entries are uniquely wired and reject the wrong date
     assert.equal(finnishPools.filter(p=>p.id===pool.id).length,1);
     assert.throws(()=>pool.parse("",source(pool),pool.id,[]),/identity/u);
     assert.throws(()=>pool.parse("",source(pool),"fi-north-fictional",[]),/edition/u);
-    assert.throws(()=>pool.parse("",{...source(pool),checkedAt:"2027-01-10T22:00:00Z"},pool.id,[]),/edition/u);
+    assert.throws(()=>pool.parse("",{...source(pool),checkedAt:"2027-01-31T22:00:00Z"},pool.id,[]),/edition/u);
   }
   assert.equal(northernOstrobothniaPools.length,3);
 });
@@ -36,6 +36,18 @@ test("visible dated or terse nearby notices change the proof; inert unrelated ca
   assert.notEqual(digest(base),digest(base.replace("</main>","</main>"+conflict)));
   assert.equal(digest(base),digest(base.replace("</main>",`<section aria-hidden="true">${conflict}</section></main>`)));
   assert.notEqual(digest(base),digest(base.replace("Aukioloajat","Uimahalli on suljettu toistaiseksi teknisen vian vuoksi.")));
+});
+
+test("p.title and sidebar link cards are screened like heading cards; operative titles stay in the proof",()=>{
+  const card=title=>`<div class="elementor-posts-container"><article class="elementor-post"><p class="elementor-post__title"><a href="https://www.pudasjarvi.fi/x/">${title}</a></p></article></div>`;
+  const page=title=>`<html><head><link rel="canonical" href="${puikkari.url}"></head><body><div class="site-content"><h1>Puikkari</h1>${card(title)}</div></body></html>`;
+  const digest=html=>northernEvidenceFingerprint(puikkari.url,html);
+  assert.equal(digest(page("Kirjaston satutunti")),digest(page("Kansalaisopiston kevään kurssit")));
+  assert.notEqual(digest(page("Kirjaston satutunti")),digest(page("Puikkari suljettu 28.12.")));
+  const side=title=>shell(muhos.url,`<h1>Muhoksen uimahalli</h1><aside class="sidebar"><div class="sidebar__panel"><div><ul class="posts-list"><li><time>12.12.2026</time> <a href="https://muhos.fi/x/">${title}</a></li></ul></div></div></aside>`);
+  const sideDigest=html=>northernEvidenceFingerprint(muhos.url,html);
+  assert.equal(sideDigest(side("Uusi tiedote")),sideDigest(side("Toinen tiedote")));
+  assert.notEqual(sideDigest(side("Uusi tiedote")),sideDigest(side("Uimahalli suljettu 28.12.")));
 });
 
 const optIn = process.env.SWIM_NORTH_FI_LIVE === "1";
@@ -87,8 +99,10 @@ test("actual Finnish immutable replay updates only three venues with separately 
   assert.deepEqual(phases(p,"2026-12-15"),[[{start:375,end:510},{start:720,end:1170}],[{start:375,end:480},{start:720,end:1140}]]);
   assert.deepEqual(phases(p,"2026-12-26"),[z(720,1050),z(720,1020)]);
   assert.deepEqual(phases(p,"2026-12-27"),[null,null]);
+  assert.deepEqual(p.exceptions.filter(r=>r.from==="2026-12-27").map(r=>r.unconfirmed),[true,true]);
+  assert.deepEqual(phases(p,"2027-01-06"),[z(720,1050),z(720,1020)]);
   assert.deepEqual(phases(p,"2027-01-05"),[z(375,1050),z(375,1020)]);
-  assert.deepEqual(phases(p,"2027-01-11"),[null,null]);
+  assert.deepEqual(phases(p,"2027-02-01"),[null,null]);
   assert.deepEqual(phases(m,"2026-12-23"),[z(600,930),null]);
   assert.deepEqual(phases(m,"2026-12-26"),[[],[]]);
   assert.deepEqual(phases(m,"2026-12-28"),[z(660,1050),null]);
@@ -220,4 +234,16 @@ test("actual Finnish immutable replay updates only three venues with separately 
   const replacement=structuredClone(output);
   replacement.facilities.find(f=>f.id===muhos.id).operator="Replacement operator";
   assert.deepEqual(get(await run(replacement,next,sources),muhos),get(replacement,muhos));
+});
+
+test("Puikkari admission widening migrates only the exact previous offer",()=>{
+  const section=admission=>({visit:{notes:[],links:[]},sources:{},amenities:{},pools:[],admission});
+  const narrow={url:"https://www.pudasjarvi.fi/puikkari/puikkarin-hinnasto/",checkedAt:"2026-12-11T10:42:00.000Z",
+    title:"Uinnin kertaliput",scope:"Yleisöuinti",prices:["Aikuisten kertalippu 6,00 €"],
+    terms:["Viiden euron palautettava pantti koskee sarjakortteja."]};
+  const migrated=puikkari.visitor(section([narrow]),{url:puikkari.url,checkedAt:next.toISOString()}).fields.admission;
+  assert.equal(migrated[0].prices.length,3);
+  assert.equal(migrated[0].checkedAt,next.toISOString());
+  const independent={...narrow,prices:["Independent"]};
+  assert.equal(puikkari.visitor(section([independent]),{url:puikkari.url,checkedAt:next.toISOString()}).fields.admission,undefined);
 });

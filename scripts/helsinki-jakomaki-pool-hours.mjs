@@ -3,7 +3,7 @@ import { load } from "cheerio";
 export const jakomakiId = "fi-jakomaen-uimahalli";
 export const jakomakiUrl = "https://palvelukartta.hel.fi/fi/unit/40838";
 const from = "2026-12-10";
-const to = "2027-01-07";
+const to = "2027-01-31";
 const edition = [
   "Syys- ja kevätkausi 2026-2027:",
   "– ma",

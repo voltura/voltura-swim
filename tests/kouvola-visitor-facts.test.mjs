@@ -41,7 +41,7 @@ test("Kouvola reviewed facts preserve pool records, holiday hours, source timest
     assert.ok(next.visit.links.some(x => x.url.endsWith(`${id.slice(3)}/`)));
     assert.ok(next.visit.links.some(x => x.url.endsWith("/uimahallien-hinnasto/")));
     assert.equal(next.amenities.gym.available,true);
-    assert.equal(next.amenities.accessible,prev.amenities.accessible);
+    assert.deepEqual(next.amenities.accessible,prev.amenities.accessible);
   }
   assert.equal(read(out,selected[0]).amenities.hotTub.available,true);
   assert.match(read(out,selected[1]).visit.notes.join(" "), /pääaltaassa.*allashissi/u);

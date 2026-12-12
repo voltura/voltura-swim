@@ -28,7 +28,7 @@ test("Turku stable sauna filter and scoped seasonal notes preserve planner, cove
   assert.match(k.visit.notes.join(" "),/tavoittelee vähintään 27 °C:n.*ei ole mitattu/u);
   assert.match(k.visit.notes.join(" "),/Isossa 14 metrin liukumäessä.*5 vuotta/u);
   assert.equal(p.amenities.sauna.available,true);
-  assert.equal(p.amenities.classes.available,null);
+  assert.equal(p.amenities.classes.available,true); // seeded 2026-12-11 from official Turku services page
   assert.match(p.visit.notes.join(" "),/pääsee ulko-ovesta vain kuntosalille.*ei silloin pääse/u);
   assert.match(s.visit.notes.join(" "),/Erillinen tilavaraus ei ole yleisöuinnin varaus/u);
   for (const id of ids.slice(0,3)) {
