@@ -27,16 +27,13 @@ test("Strömstad FLOW Spa uses the spa's general hours, not the children's hours
 });
 
 test("Trosa Stadshotell publishes day-spa slots and a Christmas closure", () => {
-  const page = `<main><h2>Dagspapaket – utan logi</h2><p>Ordinarie tider/priser:</p>
-    <p>Mån – tor kl 10 – 14 eller 14.30 – 19.00, 395 kr Fre kl 10 – 14.30, 395 kr
-    Lör kl 9 – 14.30, 595 kr Sön kl 10 – 14 eller 14 – 18, 495 kr</p>
-    <p>SPA har stängt under perioden 21/12-27/12</p></main>`;
+  const page = "<div class=\"wysiwyg-editor\"><p>Dagspa-pass och entré</p><p><strong>Ordinarie tider/priser:</strong></p><p>Mån – tor kl 10 – 14 eller 14.30 – 19.00, 395 kr</p><p>Fre kl 10 – 14.30, 395 kr</p><p>Lör kl 9 – 14.30, 595 kr</p><p>Sön kl 10 – 14 eller 14 – 18, 495 kr</p><p>SPA har stängt under perioden 21/12-27/12</p></div>";
   const section = read("trosa-stadshotell-spa", page);
   assert.equal(section.reservationOnly, true);
-  assert.deepEqual(section.hours[0].week[0], [{ start: 600, end: 840 }, { start: 870, end: 1140 }]);
-  assert.deepEqual(section.hours[0].week[4], [{ start: 600, end: 870 }]);
-  assert.deepEqual(section.hours[0].week[5], [{ start: 540, end: 870 }]);
-  assert.deepEqual(section.hours[0].week[6], [{ start: 600, end: 840 }, { start: 840, end: 1080 }]);
+  assert.deepEqual(section.hours[0].week[0], [{ start: 600, end: 840, restricted: true, publicBookable: true }, { start: 870, end: 1140, restricted: true, publicBookable: true }]);
+  assert.deepEqual(section.hours[0].week[4], [{ start: 600, end: 870, restricted: true, publicBookable: true }]);
+  assert.deepEqual(section.hours[0].week[5], [{ start: 540, end: 870, restricted: true, publicBookable: true }]);
+  assert.deepEqual(section.hours[0].week[6], [{ start: 600, end: 840, restricted: true, publicBookable: true }, { start: 840, end: 1080, restricted: true, publicBookable: true }]);
   assert.deepEqual(section.exceptions.map(({ from, to, intervals }) => [from, to, intervals]),
     [["2026-12-21", "2026-12-27", []]]);
 });

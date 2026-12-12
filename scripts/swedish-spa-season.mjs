@@ -128,7 +128,9 @@ function parseSpaDayHours($, venue, source, today, accessPage) {
       }
       for (let day = from; day <= to; day++) week[day] = windows;
     }
-    return makeGroup(spec, week, source);
+    const group = makeGroup(spec, week, source);
+    if (venue.spaDayHours.publicBooking && venue.spaDayHours.bookingSlots) group.bookingSlots = true;
+    return group;
   };
   let hours;
   if (seasons) {
@@ -150,11 +152,11 @@ function parseSpaDayHours($, venue, source, today, accessPage) {
     }
   } else hours = [readWeek(regularWeek, text)];
   const exceptions = [];
-  for (const { from, to, pattern } of dated) {
+  for (const { from, to, pattern, required } of dated) {
     if (to < today) continue;
     const match = text.match(new RegExp(pattern, "imu"));
     const intervals = match && readRanges(match[1]);
-    if (reviewedThrough && !intervals) throw new Error("Missing reviewed spa exception on " + from);
+    if ((required || reviewedThrough) && !intervals) throw new Error("Missing reviewed spa exception on " + from);
     if (intervals) exceptions.push({ from, to, label: spec.label, kind: spec.kind, intervals });
   }
   const policy = accessPage ?? $;
@@ -162,6 +164,12 @@ function parseSpaDayHours($, venue, source, today, accessPage) {
   const holidayClosing = holidayCap && lines($, $(holidayCap.selector)).join(" ").match(new RegExp(holidayCap.pattern, "iu"))?.[1];
   const cap = holidayClosing && readRanges("00:00–" + holidayClosing)?.[0]?.end;
   const holidays = cap ? holidayCap.names.map(name => ({ name, kind: "cap", end: cap })) : [];
+  if (venue.spaDayHours.publicBooking) {
+    if (!venue.reservationOnly || walkInPattern || !match) throw new Error("Missing guarded public booking policy");
+    const booked = intervals => intervals?.map(interval => ({ ...interval, restricted: true, publicBookable: true })) ?? null;
+    for (const group of hours) group.week = group.week.map(booked);
+    for (const exception of exceptions) exception.intervals = booked(exception.intervals);
+  }
   return { hours, exceptions, holidays, reservationOnly };
 }
 

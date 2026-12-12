@@ -72,12 +72,13 @@ test("Nynäs Havsbad publishes Mon-Thu 13-20, Fri 09-20, Sat 09-22, Sun 09-20", 
 });
 
 test("Strana Ocean Spa publishes the footer hours Mon-Thu 11-18, Fri 11-21, Sat 09-21, Sun 09-18", () => {
-  const html = `<main><p>Öppettider</p></main><footer><p>Spa Mån-tor 11-18, Fre 11-21, Lör 09-21, Sön 09-18</p></footer>`;
+  const html = "<footer><div id=\"block-c3276c9b1a06a179aff0\"><h4><a href=\"/strana-ocean-spa\">Spa</a></h4></div><div id=\"block-8e7122438ef96a093a8e\"><p>Mån-tor 11-18</p><p>Fre 11-21</p><p>Lör 09-21</p><p>Sön 09-18</p></div></footer>";
   const section = read("hotel-strana-ocean-spa", html);
-  assert.deepEqual(weekOf(section)[0], [{ start: 660, end: 1080 }]);
-  assert.deepEqual(weekOf(section)[4], [{ start: 660, end: 1260 }]);
-  assert.deepEqual(weekOf(section)[5], [{ start: 540, end: 1260 }]);
-  assert.deepEqual(weekOf(section)[6], [{ start: 540, end: 1080 }]);
+  assert.equal(section.reservationOnly, true);
+  assert.deepEqual(weekOf(section)[0], [{ start: 660, end: 1080, restricted: true, publicBookable: true }]);
+  assert.deepEqual(weekOf(section)[4], [{ start: 660, end: 1260, restricted: true, publicBookable: true }]);
+  assert.deepEqual(weekOf(section)[5], [{ start: 540, end: 1260, restricted: true, publicBookable: true }]);
+  assert.deepEqual(weekOf(section)[6], [{ start: 540, end: 1080, restricted: true, publicBookable: true }]);
 });
 
 test("Jörns badhus publishes public swimming Mon, Tue and Fri 15-19 only", () => {
