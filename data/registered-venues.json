@@ -3454,7 +3454,26 @@
         "url": "/wp-content/uploads/2025/08/BO-pool.jpg",
         "caption": "Simbassängen och dess omgivning på Bosön"
       }]
-    }]
+    }],
+    "visitPages": [
+      {
+        "url": "https://www.boson.se/traning-och-tester/idrottsytor/pool/",
+        "title": "Fakta om Bosöns simbassäng",
+        "rules": [
+          {
+            "heading": "Fakta",
+            "pattern": "^Inträde till poolen \\(i mån av plats\\) ingår för dig som löst dagsentré eller har träningskort[.] Max antal i poolen är 18 deltagare[.]$",
+            "text": "Poolen har plats för högst 18 deltagare."
+          },
+          {
+            "selector": "h2:contains(\"Fakta\") + p + p",
+            "lineCount": 3,
+            "pattern": "^Djup: 1,1 och 3,5 meter Längd: 16 meter Bredd: 6 meter$",
+            "text": "Simbassängen är 6 meter bred och har de angivna djupen 1,1 och 3,5 meter."
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "breviksbadet",
@@ -7810,7 +7829,38 @@
         "preview": "https://www.kungalv.se/siteassets/bilder/fritid/bada-i-kungalv/oasen/img_8182.jpg?preset=small",
         "caption": "Oasen sim- och ishall"
       }]
-    }]
+    }],
+    "visitPages": [
+      {
+        "url": "https://www.kungalv.se/kultur--fritid/idrottsanlaggningar/oasen-sim-och-ishall/infor-ditt-besok/",
+        "title": "Inför ditt besök på Oasen",
+        "rules": [
+          {
+            "heading": "Övrigt",
+            "pattern": "^Vid morgonsim 7 - 8 är kassan stängd[.] Passagekort köps vid annat tillfälle[.]$",
+            "text": "För morgonsim 07.00–08.00 behöver du köpa passagekort vid ett annat tillfälle eftersom kassan är stängd."
+          },
+          {
+            "heading": "Lagunen (varmbassängen)",
+            "pattern": "^Maximalt 10 stycken badande/halvtimma[.]",
+            "text": "Högst tio personer per halvtimme får bada i Lagunen."
+          }
+        ]
+      },
+      {
+        "url": "https://www.kungalv.se/omsorg--hjalp/funktionsnedsattning/folja-med-kortet/",
+        "title": "Kungälvs Följa-med-kort",
+        "selector": "h2:contains(\"Så använder du kortet\") + ul > li",
+        "requiredText": "^Visa Följa med-kortet så får din vän följa med dig in gratis[.]$",
+        "rules": [
+          {
+            "selector": "h2:contains(\"Följa-med-kortet gäller hos följande aktörer\") + p",
+            "pattern": "^Oasen simhall – entré till simhallen$",
+            "text": "Besökare med Kungälvs Följa-med-kort betalar sin entré. En stödperson som omfattas av villkoren följer med utan extra entréavgift."
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "utebadet-kungalv",
@@ -7854,7 +7904,22 @@
           "caption": "Utebadets bassänger"
         }
       ]
-    }]
+    }],
+    "visitPages": [
+      {
+        "url": "https://www.kungalv.se/omsorg--hjalp/funktionsnedsattning/folja-med-kortet/",
+        "title": "Kungälvs Följa-med-kort",
+        "selector": "h2:contains(\"Så använder du kortet\") + ul > li",
+        "requiredText": "^Visa Följa med-kortet så får din vän följa med dig in gratis[.]$",
+        "rules": [
+          {
+            "selector": "h2:contains(\"Följa-med-kortet gäller hos följande aktörer\") + p",
+            "pattern": "^Utebadet entré$",
+            "text": "Besökare med Kungälvs Följa-med-kort betalar sin entré. En stödperson som omfattas av villkoren följer med utan extra entréavgift."
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "huddingehallen",
@@ -8870,9 +8935,39 @@
       "notes": ["Badet har 16-årsgräns och kräver simkunnighet motsvarande 200 meter.", "Varmbassängen är cirka 80 cm djup."],
       "links": [{ "title": "Badentré", "url": "https://www.actic.se/hitta-gym/gym-i-uppsala/uppsala-centralbadet/bad/#priser" }]
     },
-    "photoSources": [{
-      "selector": "main img[src*='centralbadet_bassang' i]"
-    }]
+    "photoSources": [
+      {
+        "selector": "main img[src*='centralbadet_bassang' i]"
+      },
+      {
+        "url": "https://www.actic.se/hitta-gym/gym-i-uppsala/uppsala-centralbadet/bad/",
+        "selector": "main img[src$='/simbassang_gym_uppsala.jpg']",
+        "publisher": "Actic"
+      },
+      {
+        "url": "https://www.actic.se/hitta-gym/gym-i-uppsala/uppsala-centralbadet/",
+        "selector": "main img[src$='/bassang_uppsala_centralbadet.jpg']",
+        "publisher": "Actic"
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.actic.se/hitta-gym/gym-i-uppsala/uppsala-centralbadet/bad/",
+        "title": "Säkerhet och förvaring",
+        "rules": [
+          {
+            "heading": "Vanliga frågor",
+            "pattern": "^Nej[.] Badvärd cirkulerar i anläggningen vilket innebär att badet delvis är obevakat[.]$",
+            "text": "Badvärden cirkulerar i anläggningen. Bassängen är inte alltid bevakad."
+          },
+          {
+            "heading": "Vanliga frågor",
+            "pattern": "^Du ansvarar själv för dina värdesaker, både i simhallen och i skåpen[.] Ta med ett eget hänglås om du vill låsa ditt skåp[.]$",
+            "text": "Ta med ett eget hänglås om du vill låsa ditt skåp."
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "gottsundabadet",
@@ -11516,7 +11611,25 @@
         { "title": "Familjebad i varmbadet", "url": "https://gotevent.se/arenor/valhallabadet/varmbadet/familjebad/" },
         { "title": "Tillgänglighet i Varmbadet", "url": "https://www.t-d.se/sv/TD3/Avtal/Goteborgs-stad/Valhallabadet/Valhallabadet-Varmbadet/" }
       ]
-    }
+    },
+    "visitPages": [
+      {
+        "url": "https://gotevent.se/arenor/valhallabadet/varmbadet/familjebad/",
+        "title": "Familjebad i varmbadet",
+        "rules": [
+          {
+            "selector": "main .rich-text h3:contains('Barnvagnsparkering') + p",
+            "pattern": "^Barnvagnar parkeras vid barnvagnsparkeringen i Valhallabadets huvudentré[.] Ta med egen låsvajer[.]",
+            "text": "Barnvagnar parkeras vid huvudentrén. Ta med egen låsvajer."
+          },
+          {
+            "selector": "main .rich-text h3:contains('Barnvagnsparkering') + p + p",
+            "pattern": "^För dig som besöker varmbadet med din bebis finns det omklädningsrum med skötbord och barnstolar[.]$",
+            "text": "Det finns omklädningsrum med skötbord och barnstolar för besökare med bebis."
+          }
+        ]
+      }
+    ]
   },
   {
     "municipalityCode": "1280",
@@ -17089,6 +17202,36 @@
             "caption": "Gimo simhall"
           }
         ]
+      },
+      {
+        "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/gimo-simhall-fakta/",
+        "publisher": "Östhammars kommun",
+        "images": [
+          {
+            "url": "https://www.osthammar.se/globalassets/idrottshallar-och-motion/dokument/gimo-simhall-undervisningsbassangen.jpg",
+            "caption": "Undervisningsbassängen i Gimo simhall"
+          }
+        ]
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/gimo-simhall-fakta/",
+        "title": "Bassängdjup",
+        "selector": "h1",
+        "requiredText": "^Gimo Simhall Fakta$",
+        "rules": [
+          {
+            "selector": "p:contains(\"Stora bassängen/6 banor\") + table.table-default tr:has(> td:first-child:contains(\"Djup\")) > td:nth-child(2)",
+            "pattern": "^1,25-3,6m$",
+            "text": "Stora bassängen: 1,25–3,6 meter djup."
+          },
+          {
+            "selector": "p:contains(\"Undervisningsbassängen\") + table.table-default tr:has(> td:first-child:contains(\"Djup\")) > td:nth-child(2)",
+            "pattern": "^0,66-0,97m$",
+            "text": "Undervisningsbassängen: 0,66–0,97 meter djup."
+          }
+        ]
       }
     ]
   },
@@ -17150,6 +17293,26 @@
           {
             "url": "/contentassets/bf1e31bce9c34c149fe4c665adffbe39/simhall-osterbybruk_1880.jpg",
             "caption": "Österbybruks simhall"
+          }
+        ]
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/osterbybruks-simhall-fakta/",
+        "title": "Bassängdjup",
+        "selector": "h1",
+        "requiredText": "^Österbybruks simhall Fakta$",
+        "rules": [
+          {
+            "selector": "p:contains(\"Stora bassängen/5 banor\") + table.table-default tr:has(> td:first-child:contains(\"Djup\")) > td:nth-child(2)",
+            "pattern": "^0,9-1,9m$",
+            "text": "Stora bassängen: 0,9–1,9 meter djup."
+          },
+          {
+            "selector": "p:contains(\"Undervisningsbassängen\") + table.table-default tr:has(> td:first-child:contains(\"Djup\")) > td:nth-child(2)",
+            "pattern": "^0,6-0,9m$",
+            "text": "Undervisningsbassängen: 0,6–0,9 meter djup."
           }
         ]
       }
@@ -23890,7 +24053,22 @@
         { "url": "/wp-content/uploads/2018/06/bild-spaerb.hemsida.jpg", "caption": "Inomhusbassängen på Hindåsgården" },
         { "url": "/wp-content/uploads/2018/05/bla-pool.jpg", "caption": "Hindåsgårdens poolområde" }
       ]
-    }]
+    }],
+    "visitPages": [
+      {
+        "url": "https://hindasgarden.se/wp-content/uploads/2026/04/nya-2026spa-meny.pdf#page=2",
+        "linkedFrom": "https://hindasgarden.se/spa/spameny/",
+        "pdfPage": 2,
+        "title": "Aktuell prislista för gym och bad",
+        "rules": [
+          {
+            "pattern": "^Välkommen på gym och bad: mån-tors 09,00-20,00 och fredag 09,00-14,00 Pris: 200 kronor för 3 timmar$",
+            "lineCount": 3,
+            "text": "Gym och bad: 200 kr för tre timmar enligt den aktuella spamenyn."
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "hjortviken-pool-club",
@@ -43817,6 +43995,16 @@
           "hotTub",
           "gym"
         ]
+      },
+      {
+        "url": "https://www.ysb.se/spa/dagspa/",
+        "selector": "main p:contains(\"Lido Clubs & Spa\")",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "svalkande drinkar och inte minst, riktigt god mat att ropa in till loungesängen!"
+        }
       }
     ],
     "name": "Ystad Saltsjöbad – Lido Club & Spa",
@@ -43889,6 +44077,20 @@
           {
             "url": "https://cdn5-8e4c.kxcdn.com/wp-content/uploads/2026/09/Spa-Ystad-Saltsjobad-Ystad.webp",
             "caption": "Pool på Lido Club & Spa vid Ystad Saltsjöbad"
+          }
+        ]
+      },
+      {
+        "url": "https://booking.ysb.se/sv/extras/f7aa6def-52ca-439b-afc6-dd1287e960b2",
+        "publisher": "Ystad Saltsjöbad",
+        "images": [
+          {
+            "url": "https://images.bookvisit.com/img/f693f742-d05d-49aa-a0a1-e3088bffb31a.jpg?maxwidth=900&maxheight=900&mode=scale&format=webp&quality=80",
+            "caption": "Spapool med solstolar på Lido Club & Spa"
+          },
+          {
+            "url": "https://images.bookvisit.com/img/b63210e0-acda-4c2a-981c-4b0f6f6b2462.jpg?maxwidth=900&maxheight=900&mode=scale&format=webp&quality=80",
+            "caption": "Loungen på Lido Club & Spa"
           }
         ]
       }
@@ -48135,6 +48337,29 @@
           {
             "url": "https://static.thatsup.website/387/100758/responsive-images/VF-tornk%C3%A4llan-med-kvinna-web___media_library_original_1920_1080.jpg?v=1790085905",
             "caption": "Tornkällan på Villa Foresta, foto Chatarina Lundin"
+          }
+        ]
+      },
+      {
+        "url": "https://villaforesta.se/spa/pooler",
+        "publisher": "Villa Foresta",
+        "images": [
+          {
+            "url": "https://static.thatsup.website/387/100514/Proseccopool.jpg?v=1789994679",
+            "caption": "Proseccopool i Acqua di Foresta"
+          }
+        ]
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://villaforesta.se/faq",
+        "title": "Åldersgräns för Acqua di Foresta",
+        "rules": [
+          {
+            "selector": "main .faq-item:has(> button:contains('Vad är åldersgränsen på Acqua di Foresta?')) .faq-inner p",
+            "pattern": "^Åldersgränsen i Acqua di Foresta är 16 år, i målsmans sällskap[.]$",
+            "text": "Åldersgränsen i Acqua di Foresta är 16 år, i målsmans sällskap."
           }
         ]
       }

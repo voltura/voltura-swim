@@ -351,9 +351,13 @@ test("Täby applies only the changing-room evidence scoped to FLEX, and retains 
   const directory = '<div class="region"><h4>Stor-Stockholm</h4>'
     + ["taby-simhall", ...Array.from({ length: 11 }, (_, i) => "fixture-" + i)]
       .map(id => '<a href="/' + id + '/">' + id + "</a>").join("") + "</div>";
-  const guide = (heading, text) => '<link rel="canonical" href="' + access + '"><main><h1>Tillgänglighetsinformation Täby simhall</h1>'
+  const scoped = "<h4>Hitta till Täby Simhall</h4><p>Det finns 4 st hk-platser i direkt anslutning till entrén.</p>";
+  const cafe = "<p>Från bassängplan kan du handla från caféet.</p>";
+  const guide = (heading, text, extras = false) => '<link rel="canonical" href="' + access + '"><main><h1>Tillgänglighetsinformation Täby simhall</h1>'
+    + (extras ? scoped : "")
     + "<h4>" + heading + "</h4><p>" + text + "</p><h4>Plan 2 - Bassäng</h4>"
-    + "<p>Multibassäng 1 och 2 samt stora bassäng är tillgänglighetsanpassade med trappa och hiss ner i bassäng.</p></main>";
+    + "<p>Multibassäng 1 och 2 samt stora bassäng är tillgänglighetsanpassade med trappa och hiss ner i bassäng.</p>"
+    + (extras ? cafe : "") + "</main>";
   const refresh = async (html, before) => (await importMedley(async url => {
     if (url.endsWith("/vara-anlaggningar/")) return directory;
     if (url.endsWith("/sitemap-0.xml")) return "<urlset><url><loc>" + access + "</loc></url></urlset>";
@@ -363,9 +367,14 @@ test("Täby applies only the changing-room evidence scoped to FLEX, and retains 
     throw new Error("Missing");
   }, async (_label, read) => { try { return await read(); } catch { return undefined; } },
   before ? { facilities: [before] } : undefined, before ? date + "T13:00Z" : checkedAt, date)).venues[0];
-  const confirmed = await refresh(guide("Plan 2 - Korridor & omklädningsrum", flex));
+  const confirmed = await refresh(guide("Plan 2 - Korridor & omklädningsrum", flex, true));
   const section = confirmed.sections[0];
   assert.match(section.visit.notes.join(" "), /hiss ner i vattnet.*hytt med lyftanordning och en duschbrits/u);
+  assert.match(section.visit.notes.join(" "), /fyra tillgängliga parkeringsplatser.*caféet på bassängplanet/u);
+  const decoy = await refresh(guide("Plan 2 - Korridor & omklädningsrum", flex, true)
+    .replace("Hitta till Täby Simhall", "Besök vårt andra bad").replace("Från bassängplan", "Från entrén"), confirmed);
+  assert.equal(decoy.sections[0].amenities.accessible.available, true);
+  assert.doesNotMatch(decoy.sections[0].visit.notes.join(" "), /fyra tillgängliga|caféet på bassängplanet/u);
   const outage = (await refresh(undefined, confirmed)).sections[0];
   assert.deepEqual(outage.amenities.accessible, section.amenities.accessible);
   assert.deepEqual(outage.visit.notes, section.visit.notes);
