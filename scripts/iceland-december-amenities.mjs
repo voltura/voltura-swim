@@ -4,7 +4,63 @@
 const hladirMunicipality = "https://www.hvalfjardarsveit.is/is/thjonusta/ithrottir-og-tomstundamal/sundlaugin-ad-hlodum";
 const talknafjordurMunicipality = "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/ithrottamidstodin-a-talkanfirdi/";
 
+// An adaptation may be a lift, a shower chair, a ramp, or grab rails.
+// The venue notes distinguish which facilities a wheelchair user can reach.
+// A true final field authorizes replacing an unknown from this exact website.
+const accessDirectory = [
+  ["is-sudurbaejarlaug", "https://hafnarfjordur.is/sundlaug/sudurbaejarlaug/",
+    "Suðurbæjarlaug – Hafnarfirði", "Hjólastólalyfta fyrir fatlaða er við innilaug", true],
+  ["is-salalaug", "https://www.kopavogur.is/lif-i-baenum/hreyfing-og-utivist/sundlaugar/salalaug",
+    "Salalaug – Kópavogi", "sturtustóll og baðbekkur til staðar", true],
+  ["is-sundlaug-kopavogs", "https://www.kopavogur.is/lif-i-baenum/hreyfing-og-utivist/sundlaugar/kopavogslaug",
+    "Sundlaug Kópavogs", "Það er lyfta í 25 metra innilaugina", true],
+  ["is-sundlaugin-borgarnesi", "https://www.borgarbyggd.is/sidur/is/thjonusta/ithrottir-og-tomstundarstarf/sundlaugar",
+    "Íþróttamiðstöðin Borgarnesi", "Það er lyfta við innilaug."],
+  ["is-sundlaug-olafsvikur", "https://www.snb.is/is/thjonusta/ithrottir-og-tomstundir/sundlaugar/sundlaug-snaefellsbaejar",
+    "Sundlaugin Ólafsvík", "Sturtustólar eru í búningsaðstöðum."],
+  ["is-sundlaug-stykkisholms", "https://www.stykkisholmur.is/is/mannlif/afthreying/yfirlit-thjonustu/sundlaug",
+    "Sundlaugin Stykkishólmi", "Sturtustólar eru til staðar í búningsklefunum."],
+  ["is-sundlaug-patreksfjardar", "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/brattahlid/",
+    "Íþróttamiðstöðin Bröttuhlíð – Patreksfirði", "Það er lyfta í sundlaugina en ekki í potta"],
+  ["is-sundlaugin-a-drangsnesi", "https://www.drangsnes.is/sundlaugin-a-drangsnesi",
+    "Sundlaugin Drangsnesi", "Það er sér aðstaða fyrir fatlaða ef þeir vilja og þar er stóll sem má nota í sturtunni."],
+  ["is-sundlaugin-thingeyri", "https://www.isafjardarbaer.is/is/menning-og-ithrottir/ithrottir/sundlaugar/thingeyrarlaug",
+    "Þingeyrarlaug", "Það eru sturtustólar við sturturnar."],
+  ["is-sundlaugin-blonduosi", "https://imb.is/",
+    "Íþróttamiðstöðin Blönduósi", "Það er sturtustóll til staðar."],
+  ["is-sundlaugin-varmahlid", "https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar",
+    "Sundlaugin Varmahlíð", "Það er sturtustóll til staðar."],
+  ["is-sundlaug-dalvikur", "https://www.dalvikurbyggd.is/thjonusta/fjolskyldan/ithrottir-og-tomstundir/ithrottamannvirki/throttamidstod-sundlaug-dalvikur",
+    "Sundlaug Dalvíkur", "Það er nægt rými fyrir hjólastól til að fara í þann skáa.", true],
+  ["is-sundlaug-husavikur", "https://www.nordurthing.is/is/thjonusta/ithrottir-og-tomstundir/ithrottamannvirki/sundlaug-husavikur",
+    "Sundlaug Húsavíkur", "Það er skábraut að útidyrum", true],
+  ["is-sundlaug-raufarhafnar", "https://www.nordurthing.is/is/thjonusta/ithrottir-og-tomstundir/ithrottamannvirki",
+    "Sundlaugin Raufarhöfn", "snyrting þar sem salernisstoðir eru við salernið.", true],
+  ["is-sundlaugin-kirkjubaejarklaustri", "https://www.klaustur.is/is/ibuar/heilsa-og-fristundir/ithrottamidstodin-kirkjubaejarklaustri",
+    "Íþróttamiðstöð Kirkjubæjarklausturs", "Það er sturtustóll til staðar.", true],
+  ["is-neslaug", "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/neslaug-i-arnesi",
+    "Neslaug – Árnesi", "Það eru salernisstoðir við salernin.", true],
+  ["is-sundlaug-hafnar-i-hornafirdi", "https://www.hornafjordur.is/thjonusta/ithrottir-og-fristundir/ithrottamannvirki/sundlaug-hafnar",
+    "Sundlaug Hornafjarðar", "Það er einnig lyfta til staðar til að komast í laugina.", true],
+  ["is-sundlaugin-hvolsvelli", "https://www.hvolsvollur.is/is/ibuar/ithrottamidstodin/sundlaug",
+    "Sundlaugin á Hvolsvelli", "sér búningsaðstaða, salernisstoðir við salerni og sturtustóll.", "https://laug.is/laug/sundlaugin-hvolsvelli"],
+  ["is-sundlaugin-gardi", "https://laug.is/laug/sundlaugin-gardi",
+    "Sundlaugin Garði", "Það eru salernisstoðir á salernum og handrið í sturtum."],
+  ["is-sundlaug-grindavikur", "https://www.grindavik.is/sundlaug",
+    "Sundlaugin Grindavík", "er þar sturtustóll, aðstaða fyrir aðstoðarmann"],
+  ["is-sundlaug-sandgerdis", "https://www.sudurnesjabaer.is/is/thjonusta/fristundir/ithrottamidstodin-sandgerdi",
+    "Sundlaugin Sandgerði", "þar eru salernisstoðir við salernið og sturtustóll."],
+].map(([id, website, venueListHeading, accessible, prior]) => [id, {
+  website,
+  url: "https://sjalfsbjorg.is/thekkingarmidstod/tomstundir/ithrottir/sundlaugar/",
+  title: "Sundlaugar – Sjálfsbjörg",
+  venueListHeading,
+  priorUnknownSource: prior ? { accessible: prior === true ? website : prior } : undefined,
+  proof: { accessible },
+}]);
+
 export const icelandDecemberPages = [
+  ...accessDirectory,
   ["is-stapalaug", {
     url: "https://www.reykjanesbaer.is/mannlif/sundlaugar/stapalaug",
     title: "Stapalaug | Sundlaug í Innri-Njarðvík - Reykjanesbær", heading: "Stapalaug",
@@ -111,5 +167,43 @@ export const icelandDecemberPages = [
       sauna: "Hefðbundin sauna með rafmagnsofni, 75–90 gráður.",
       hotTub: "Þrír heitir pottar. Tveir hitaveitupottar",
     },
+  }],
+  ["is-hreppslaug", {
+    url: "https://www.west.is/en/service/hreppslaug-swimming-pool",
+    title: "Hreppslaug geothermal pool | Visit West Iceland", heading: "Hreppslaug geothermal pool",
+    proof: { sauna: "Facilities include two hot tubs, a sauna, an outdoor shower, and a cold plunge." },
+  }],
+  ["is-nautholsvik", {
+    website: "https://reykjavik.is/ylstrondin",
+    url: "https://reykjavik.is/en/geothermal-beach/accessibility",
+    title: "Geothermal beach - Accessibility | Reykjavik", heading: "Geothermal Beach",
+    priorUnknownSource: { accessible: "https://reykjavik.is/ylstrondin" },
+    proof: { accessible: "Both changing rooms feature accessible restrooms and showers." },
+  }],
+  ["is-sundlaug-vestmannaeyja", {
+    website: "https://laug.is/laug/sundlaug-vestmannaeyja",
+    url: "https://www.south.is/en/experiences/bathing-wellness/swimming-pools/vestmannaeyjar-swimmingpool",
+    title: "Vestmannaeyjar Swimmingpool | Visit South Iceland", heading: "Vestmannaeyjar Swimmingpool",
+    priorUnknownSource: { hotTub: "https://vestmannaeyjar.is/menning-mannlif/ithrottir/sundlaug" },
+    proof: { hotTub: "There are three tiled hot tubs with temperature ranging from 37°C to 42°C" },
+  }],
+  ["is-sundlaugin-djupavogi", {
+    website: "https://www.mulathing.is/is/thjonusta/ithrottir-og-fristundir/ithrottamidstod",
+    url: "https://www.east.is/en/experiences/bathing-wellness/swimming-pools/djupivogur-swimming-pool",
+    title: "Djúpivogur Swimming pool | Visit Austurland", heading: "Djúpivogur Swimming pool",
+    priorUnknownSource: { sauna: "https://www.mulathing.is/is/thjonusta/ithrottir-og-fristundir/ithrottamidstod" },
+    proof: { sauna: "Gym, sauna and a newly built indoor swimming pool with hot tubs" },
+  }],
+  ["is-sundlaugin-kleppjarnsreykjum", {
+    website: "https://laug.is/laug/sundlaugin-kleppjarnsreykjum",
+    url: "https://www.west.is/en/experiences/activities/swimming-pools/kleppjarnsreykir-swimming-pool",
+    title: "Kleppjárnsreykir Swimming pool | Visit West Iceland", heading: "Kleppjárnsreykir Swimming pool",
+    proof: { gym: "An outside pool, hot tub and a gym." },
+  }],
+  ["is-sundlaugin-varmahlid", {
+    website: "https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar",
+    url: "https://www.northiceland.is/en/experiences/bathing-wellness/swimming-pools/varmahlid",
+    title: "Varmahlíð | Visit North Iceland", heading: "Varmahlíð",
+    proof: { sauna: "hot tub with massage jets and a sauna." },
   }],
 ];

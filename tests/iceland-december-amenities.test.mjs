@@ -26,6 +26,12 @@ const samples = [
   ["is-sundlaug-talknafjardar", "sauna", "<p>There is an 25 meter outdoor pool, two hot tubs, sauna, cold tub, baby pool and waterslide.</p>"],
   ["is-sundlaugin-hlodum", "sauna", "<p>Hefðbundin sauna með rafmagnsofni, 75–90 gráður.</p>"],
   ["is-sundlaugin-hlodum", "hotTub", "<p>Þrír heitir pottar. Tveir hitaveitupottar, hitastig 38–39 gráður og 39–40 gráður.</p>"],
+  ["is-hreppslaug", "sauna", "<p>Facilities include two hot tubs, a sauna, an outdoor shower, and a cold plunge.</p>"],
+  ["is-nautholsvik", "accessible", "<p>Both changing rooms feature accessible restrooms and showers.</p>"],
+  ["is-sundlaug-vestmannaeyja", "hotTub", "<p>There are three tiled hot tubs with temperature ranging from 37°C to 42°C</p>"],
+  ["is-sundlaugin-djupavogi", "sauna", "<p>Gym, sauna and a newly built indoor swimming pool with hot tubs</p>"],
+  ["is-sundlaugin-kleppjarnsreykjum", "gym", "<p>An outside pool, hot tub and a gym.</p>"],
+  ["is-sundlaugin-varmahlid", "sauna", "<p>hot tub with massage jets and a sauna.</p>"],
 ];
 
 for (const [id, key, sample] of samples) {
@@ -82,6 +88,51 @@ test("alternate sources replace only reviewed unknown fields at the exact munici
       const expected = structuredClone(record);
       applyAmenityPage(page, record, html, checkedAt);
       assert.deepEqual(record, expected);
+    }
+  }
+});
+
+test("Sjálfsbjörg proof is confined to the named pool's own adjacent list", () => {
+  const id = "is-sundlaug-kopavogs";
+  const page = { ...icelandDecemberPages.find(([key, p]) => key === id && p.venueListHeading)[1], sectionId: id };
+  const time = "2026-12-12T09:55:00Z";
+  const section = { id, amenities: { accessible: { available: null, source: {
+    url: page.website, checkedAt: "2026-12-10T12:00:00Z",
+  } } } };
+  const baseline = structuredClone(section);
+  const target = "<h4><strong>Sundlaug Kópavogs</strong></h4>";
+  const sibling = "<h4>Salalaug – Kópavogi</h4>";
+  const list = "<ul><li>Aðstaða – Það er lyfta í 25 metra innilaugina en 10 metra laugin er með bakka</li></ul>";
+  const document = body => `<title>Sundlaugar – Sjálfsbjörg</title><main>${body}</main>`;
+  const apply = body => applyAmenityPage(page, section, document(body), time);
+  for (const invalid of [
+    sibling + list, target + list + target + list, target + sibling + list,
+    target + "<h4 hidden>Other venue</h4>" + list, target + "<ul hidden><li>Closed</li></ul>" + list,
+    target + "<ul><li>" + sibling + list + "</li></ul>", "<aside hidden>" + target + list + "</aside>",
+  ]) assert.throws(() => apply(invalid), /venue list changed/);
+  apply(target + "<ul><li>Stigi</li></ul>" + sibling + list);
+  assert.deepEqual(section, baseline);
+  apply(sibling + "<ul><li>Stigi</li></ul>" + target + list);
+  assert.deepEqual(section.amenities.accessible, { available: true, source: { url: page.url, checkedAt: time } });
+});
+
+test("Sjálfsbjörg adaptations never overwrite a reviewed answer or another site's unknown", () => {
+  const directory = icelandDecemberPages.filter(([, page]) => page.venueListHeading);
+  assert.ok(directory.length > 1);
+  assert.equal(new Set(directory.map(([, p]) => p.venueListHeading)).size, directory.length);
+  for (const [id, rule] of directory) {
+    const page = { ...rule, sectionId: id };
+    const html = `<title>${page.title}</title><h4>${page.venueListHeading}</h4><ul><li>${page.proof.accessible}</li></ul>`;
+    const checkedAt = "2026-12-12T09:55:00Z";
+    const blank = { id, amenities: {} };
+    applyAmenityPage(page, blank, html, checkedAt);
+    assert.deepEqual(blank.amenities.accessible, { available: true, source: { url: page.url, checkedAt } });
+    for (const available of [false, true, null]) {
+      const source = { url: available === null ? page.website + "?other" : page.website, checkedAt: "2026-12-10T00:00:00Z" };
+      const section = { id, amenities: { accessible: { available, source } } };
+      const before = structuredClone(section);
+      applyAmenityPage(page, section, html, checkedAt);
+      assert.deepEqual(section, before);
     }
   }
 });
