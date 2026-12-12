@@ -37,6 +37,12 @@ export const alandDecemberPages = [
     website: "https://www.havsvidden.com/sv/information",
     url: "https://www.havsvidden.com/sv/aktiviteter",
     title: "Aktiviteter | Havsvidden",
-    proof: { hotTub: "Rökbastu och badtunna – för privat avkoppling Att boka vår rökbastu och vedeldade badtunna" },
+    // The terrace corroborates the existing relaxation area. It cannot establish a new one.
+    checkOnly: ["relaxArea"],
+    proof: {
+      sauna: "Här finns flera bastur, en inomhuspool och en terrass med havsbris.",
+      relaxArea: "Poolhus och Bastu Havsviddens poolhus ligger vid gästhamnen med utsikt över det mäktiga Norrhavet. Här finns flera bastur, en inomhuspool och en terrass med havsbris.",
+      hotTub: "Rökbastu och badtunna – för privat avkoppling Att boka vår rökbastu och vedeldade badtunna",
+    },
   }],
 ];

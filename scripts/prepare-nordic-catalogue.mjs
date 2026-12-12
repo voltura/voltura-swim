@@ -1,3 +1,4 @@
+import { confirmHavsviddenHours } from "./aland-havsvidden.mjs";
 import { norwegianTariffRoute, verifyNorwegianTariff } from "./norwegian-reviewed-admission.mjs";
 import { poolStatistics } from "../src/model.ts";
 import { monitorCandidate } from "./collection-history.mjs";
@@ -896,6 +897,11 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           finnish.applyDetails?.(facility, section, parsed);
           if (url === kinnulaR4PoolUrl(facility.id) && isSupersededKinnulaClosure(section.closure)) delete section.closure;
         }
+      } else if (route.havsvidden) {
+        const [english, swedish] = await Promise.all([requiredPage(url), requiredPage(supplementaryUrl)]);
+        confirmHavsviddenHours(english, swedish);
+        section.hours[0].source = source;
+        section.sources.hours = source;
       } else if (savoy) {
         const [pool, hotel] = await Promise.all([requiredPage(savoyPoolUrl), requiredPage(savoyStatusUrl)]);
         const status = { url: savoyStatusUrl, checkedAt };

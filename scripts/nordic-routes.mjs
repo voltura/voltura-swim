@@ -1,3 +1,5 @@
+import { isReviewedAlandSite, matchesAlandSite } from "./aland-filter-pages.mjs";
+import { havsviddenRoute } from "./aland-havsvidden.mjs";
 import { amenityPages } from "./nordic-amenity-pages.mjs";
 import { aarsId, isAarsSuccessor } from "./aars-successor.mjs";
 import { gladsaxeOutdoorId, gladsaxeOutdoorUrl } from "./gladsaxe-indoor-hours.mjs";
@@ -27,6 +29,8 @@ const copenhagenPools = new Set([
 // use the same validated destination and the same precedence.
 export function nordicRoute(market, facility, now, frederiksbergInScope) {
   const section = facility.sections[0];
+  if (market === "ax" && isReviewedAlandSite(facility.id) && !matchesAlandSite(facility)) return;
+  if (market === "ax" && facility.id === "ax-havsvidden-poolhus") return havsviddenRoute(facility, now);
   const finnishCity = market === "fi" && finnishCityPoolUrl(facility.id);
   const oulu = market === "fi" && ouluPoolUrl(facility.id);
   const reykjavik = market === "is" && isReykjavikPool(facility.id);
@@ -43,8 +47,8 @@ export function nordicRoute(market, facility, now, frederiksbergInScope) {
   const odense = market === "dk" && facility.municipalityCode === "461"
     && /^https:\/\/odense-idraetspark\.dk\/aabningstider-og-info\/svoemmehallen-(?:bolbro|hoejme|klosterbakken|universitetet)$/u.test(section.website);
   const savoy = market === "ax" && facility.id === savoyId && section.website === savoyPoolUrl;
-  const mariehamn = facility.id === "ax-mariebad" && section.website === mariebad;
-  const finstrom = facility.id === "ax-alands-idrottscenter" && section.website === godby;
+  const mariehamn = market === "ax" && facility.id === "ax-mariebad" && section.website === mariebad;
+  const finstrom = market === "ax" && facility.id === "ax-alands-idrottscenter" && section.website === godby;
   const drammen = market === "no" && drammenPools.get(facility.id);
   const norwegian = market === "no" ? norwegianPools.find(entry => entry.id === facility.id) : undefined;
   if (norwegian?.id === "no-bakkenteigen-svommehall" && !isBakkenteigenIdentity(facility, section)) return;
@@ -74,7 +78,7 @@ export function planNordicSections(route, facility, plan) {
   const { url, outdoorPool, spa } = route;
   const section = facility.sections[0];
   if (route.supplementaryUrl && !route.savoy) {
-    plan(section.id, "hoursSupplement", route.kai ? "kai" : route.oulu ? "oulu" : "exceptions", route.supplementaryUrl);
+    plan(section.id, "hoursSupplement", route.havsvidden ? "havsvidden" : route.kai ? "kai" : route.oulu ? "oulu" : "exceptions", route.supplementaryUrl);
   }
   for (const key of ["finnish","norwegian","iceland"]) {
     const entry = route[key];
@@ -95,7 +99,7 @@ export function planNordicSections(route, facility, plan) {
   }
   const adapter = ["oulu", "reykjavik", "finnishCity", "kopavogur", "hafnarfjordur", "bergen",
     "stavanger", "aarhus", "drammen", "norwegian", "iceland", "danish", "finnish", "mariehamn",
-    "finstrom", "copenhagen", "odense"].find(key => route[key]) ?? "oslo";
+    "finstrom", "havsvidden", "copenhagen", "odense"].find(key => route[key]) ?? "oslo";
   plan(section.id, "hours", adapter, url, undefined, route[adapter]?.through);
   for (const id of route[adapter]?.additionalHours ?? []) {
     if (facility.sections.some(s => s.id === id)) plan(id, "hours", adapter, url, undefined, route[adapter].through);
