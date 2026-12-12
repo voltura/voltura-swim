@@ -145,4 +145,415 @@ export const danishDecemberPages = [
       relaxArea: "adgang til vores spa og wellnessområde",
     },
   }],
+  ["dk-great-northern", {
+    url: "https://greatnorthern.dk/en/spa/aqua-spa/",
+    title: "Aqua Spa - Great Northern",
+    heading: "A Q U A S P A",
+    proof: {
+      sauna: "Enjoy the warm baths, sauna, and relaxation areas",
+      hotTub: "WhirlpoolTempature: 38° Warm jets create bubbling",
+      relaxArea: "Enjoy the warm baths, sauna, and relaxation areas",
+    },
+  }],
+  ["dk-haraldslund-vand-og-kulturhus", {
+    url: "https://haraldslund.com/",
+    title: "Haraldslund",
+    heading: "Velkommen til Haraldslund Vand- og Kulturhus",
+    proof: {
+      hotTub: "Spabad med luft– og vandmassage",
+      gym: "Motionscenter Sundhed i bevægelse",
+      classes: "Specialhold i vandgymnastik inkl. saunagus",
+      cafe: "Svømmehal, café og motion i et hus!",
+      relaxArea: "Relaxområde med stole og solsenge",
+    },
+  }],
+  ["dk-hedenstedcentret", {
+    url: "https://hedenstedcentret.dk/svoemmehal/",
+    title: "Svømmehal - Hedensted Centret",
+    heading: "Svømmehal Hedensted Centret",
+    proof: {
+      babysim: "Babysvømning (Offentlig åbningstid)",
+    },
+  }],
+  ["dk-himmerland", {
+    url: "https://himmerlandresort.dk/aktiviteter/spa/",
+    title: "Spa & wellness - HimmerLand",
+    heading: "Spa & wellness",
+    proof: {
+      sauna: "boblebad, infinity pool, urtesauna, klassisk sauna",
+      hotTub: "dampbad, boblebad, infinity pool",
+      relaxArea: "en afslappende salt relax lounge",
+      cafe: "morgenmadsbuffet i restaurant Hul19",
+    },
+  }],
+  ["dk-holstebro-svoemmecenter", {
+    url: "https://holstebrosvoemmecenter.dk/",
+    title: "Holstebro Svømmecenter",
+    heading: "Holstebro Svømmecenter",
+    proof: {
+      hotTub: "Børnebassin - Spabad - multibassin",
+    },
+  }],
+  ["dk-hornsyld-idraetscenter", {
+    url: "https://www.hicenter.dk/svoemmehal.aspx",
+    title: "Svømmehal med badeland for børn, stor fælles sauna og dampbad",
+    heading: "Svømmehal",
+    proof: {
+      sauna: "Sauna - beliggende i svømmehallen med udkig til bassinerne",
+      accessible: "Svømmehallen er meget børne- og handicapvenlig. Mulighed for kørestol.",
+    },
+  }],
+  ["dk-kokkedal-slot-spa", {
+    url: "https://kokkedalslotcopenhagen.dk/wellness",
+    title: "Wellness i Nordsjælland · Kokkedal Slot Copenhagen",
+    heading: "Wellness på slottet.",
+    proof: {
+      classes: "Aqua Fitness på slottet.Træning i vand",
+      gym: "Fitness på slottetDu bestemmer tempoet.Træn på egen hånd",
+    },
+  }],
+  ["dk-kurbad-limfjorden", {
+    url: "https://kurbadlimfjorden.dk/dagspa/dagspa-entre/",
+    title: "Dagspa Entré i Struer | Kurbad Limfjorden",
+    heading: "Dagspa Entré",
+    proof: {
+      sauna: "bassiner, udespa, saunaer og dampbad",
+      relaxArea: "en pause i wellness lounge med udsigt over vandet",
+    },
+  }],
+  ["dk-laeso", {
+    url: "https://saltkur.dk/booking/",
+    title: "Booking – Læsø Kur",
+    heading: "Wellness behandlinger",
+    proof: {
+      sauna: "varme saltbade, saunaer og dampbade",
+      hotTub: "udendørs spabad, swimmingpool, varme saltbade",
+      cafe: "frokost i caféen med panini",
+    },
+  }],
+  ["dk-lalandia-billund", {
+    url: "https://www.lalandia.dk/en/billund/go%20exploring/the%20aquadome",
+    title: "Waterpark: Visit Scandinavia’s largest at Lalandia Billund",
+    heading: "Fun-filled days in the Aquadome™",
+    proof: {
+      sauna: "Infrared sauna Sauna Aromatherapy sauna",
+      hotTub: "Relax in one of our jacuzzis",
+    },
+  }],
+  ["dk-landal-seawest", {
+    url: "https://www.landal.dk/park/seawest/dagsgaester",
+    title: "Dagsgæster Landal Seawest",
+    heading: "Dagsgæst på Landal Seawest",
+    proof: {
+      gym: "Priser - fitness, badeland og kombibilletter",
+    },
+  }],
+  ["dk-landal-sohojlandet", {
+    url: "https://www.landal.dk/park/sohojlandet/dagsgaester",
+    title: "Dagsgæster Landal Søhøjlandet",
+    heading: "Dagsgæst på Landal Søhøjlandet",
+    proof: {
+      cafe: "en lækker brunch tallerken i restauranten",
+    },
+  }],
+  ["dk-lubker", {
+    url: "https://www.lubker.com/spa-wellness/dagspa/",
+    title: "Dagspa i Jylland | Nyd en spadag hos Lübker",
+    heading: "Dagspa på Djursland",
+    proof: {
+      gym: "adgang til Spa & Wellness og fitness",
+      cafe: "Square Café & Lounge tilbyder frokostretter",
+    },
+  }],
+  ["dk-manon", {
+    url: "https://guldsmedenhotels.com/spa-day-pass-at-manon-les-suites/",
+    title: "Spa Day Pass at Manon Les Suites | JungleFish Pool & Spa",
+    proof: {
+      cafe: "voucher to use in the restaurant or at the pool bar",
+      relaxArea: "relaxation in the Jungle Fish Pool & Lounge Area",
+    },
+  }],
+  ["dk-marienlyst", {
+    url: "https://www.marienlyst.dk/pool-club/dagsspa/",
+    title: "DAGSPA - Marienlyst | Danmarks bedste Badehotel",
+    heading: "Dagsspa",
+    proof: {
+      sauna: "varme saunaer og dampbade, stille zoner",
+      relaxArea: "varme saunaer og dampbade, stille zoner",
+    },
+  }],
+  ["dk-ringsted-svoemmeland", {
+    url: "https://ringstedsportscenter.dk/",
+    title: "Ringsted Sportscenter | svømmehal, idræt og café",
+    heading: "Ringsted Sportscenter - Velkommen til et aktivt fællesskab",
+    proof: {
+      cafe: "Bliver du sulten, står Caféen klar med en snack",
+    },
+  }],
+  ["dk-romulus", {
+    url: "https://skallerup.dk/wellness",
+    title: "Romulus - Spa & Wellness: En verden af velvære",
+    heading: "Velvære Velfortjent Wellness",
+    proof: {
+      sauna: "termalbade, dampbade, saunaer og rislende vand",
+    },
+  }],
+  ["dk-svoemmestadion-danmark", {
+    url: "https://svdk.dk/",
+    title: "Danmarks største svømmehal og vandland | Svømmestadion Danmark",
+    heading: "Svømmehal og vandland samlet ét sted",
+    proof: {
+      sauna: "Spa, wellness og sauna – tag en pause fra hverdagen med boblebad",
+      hotTub: "Spa, wellness og sauna – tag en pause fra hverdagen med boblebad",
+      cafe: "omklædningsmuligheder, vores café og booking af bassiner",
+      classes: "rolige svømmetider og vandtræning",
+      babysim: "babysvømning, hos os hedder det Baby Vandvaks",
+      accessible: "familieomklædning, handicapvenlige faciliteter og livreddere",
+    },
+  }],
+  ["dk-valhal-havbad", {
+    url: "https://vandogidraetsby.vallensbaek.dk/valhal/faciliteter",
+    title: "Faciliteter",
+    heading: "Faciliteter",
+    proof: {
+      sauna: "Indendørs er der omklædningsrum, sauna og et fælleslokale",
+    },
+  }],
+  ["dk-arden-svoemmehal", {
+    url: "https://arden-hallerne.dk/DK/Sv%C3%B8mmehal.aspx",
+    title: "Svømmehal - arden-hallerne.dk",
+    proof: {
+      classes: "deltage i svømmehold som f.eks. babysvømning, familiesvømning",
+      babysim: "deltage i svømmehold som f.eks. babysvømning, familiesvømning",
+    },
+  }],
+  ["dk-arena-aabenraa", {
+    url: "https://arenaaabenraa.dk/svoemmehal/",
+    title: "Arena Aabenraas svømmehal",
+    proof: {
+      gym: "i både svømmehallen og fitnessafdelingen",
+    },
+  }],
+  ["dk-avedoere-svoemmehal", {
+    url: "https://aic.hvidovre.dk/aabningstider",
+    title: "Åbningstider",
+    heading: "Åbningstider",
+    proof: {
+      sauna: "Saunaer MandagMorgen",
+      gym: "Motionscenter Almindelige åbningstider",
+      classes: "Der er vandgymnastik i 25 meter bassinet",
+      babysim: "Mandag har Svømmeklubben babysvømning",
+    },
+  }],
+  ["dk-birkeroed-svoemmehal", {
+    url: "https://rudersdal.dk/kultur-og-fritid/idraetsanlaeg/birkeroed-idraetscenter",
+    title: "Birkerød Idrætscenter | Rudersdal Kommune",
+    heading: "Birkerød Idrætscenter",
+    proof: {
+      gym: "blandt andet multihal, fitnesscenter, idrætssale",
+    },
+  }],
+  ["dk-bov-svoemmehal", {
+    url: "https://aktivaabenraa.dk/svoemmehaller/bov-svoemmehal",
+    title: "Bov Svømmehal",
+    heading: "Bov Svømmehal",
+    proof: {
+      classes: "Gå til vandgymnastik i Bov Svømmehal",
+      babysim: "Gå til babysvømning i Bov Svømmehal",
+    },
+  }],
+  ["dk-broenderslev-svoemmehal", {
+    url: "https://broenderslevhallen.dk/svoemmehal-aabningstider-og-priser/",
+    title: "Svømmehal åbningstider og priser - Brønderslev Hallerne",
+    proof: {
+      sauna: "adgang til saunagus også kræver en gyldig entrébillet til svømmehallen",
+      accessible: "Brønderslev Svømmehal er en dejlig bruger- og handicapvenlig svømmehal",
+    },
+  }],
+  ["dk-dragoer-svoemmehal", {
+    url: "https://www.dragoer.dk/hollaenderhallen/dragoer-svoemmehal",
+    title: "Dragør Svømmehal | Hollænderhallen - Dragørs idrætsfaciliteter",
+    proof: {
+      babysim: "Babysvømning En fantastisk måde at være sammen med dit barn på.",
+    },
+  }],
+  ["dk-east-kilbride-badet", {
+    url: "https://www.eastkilbride.dk/",
+    title: "East Kilbride Badet",
+    proof: {
+      babysim: "Kom til babysvømning eller børnesvømning og gør dit barn tryg ved vand.",
+    },
+  }],
+  ["dk-fjerritslev-svoemmehal", {
+    url: "https://icjb.dk/svommehal/",
+    title: "Fjerritslev svømmehal -",
+    proof: {
+      sauna: "Der er sauna i hvert omklædningsrum.",
+    },
+  }],
+  ["dk-fredericia-idraetscenter", {
+    url: "https://www.fic.dk/da",
+    title: "Fredericia Idrætscenter | Badeland, svømmehal, fitness & konferencer",
+    proof: {
+      hotTub: "slap af i det varme spabad under åben himmel",
+      gym: "Ficness – meget mere end et fitnesscenter",
+    },
+  }],
+  ["dk-gribskov-svoemmehal", {
+    url: "https://xn--gribskovsvm-pgb.dk/",
+    title: "Gribskov Svømmehal | Åbningstider, priser og aktiviteter | gribskovsvøm.dk",
+    proof: {
+      babysim: "Svømmehallen tilbyder vores meget populære Babysvømning",
+      sauna: "Alle bassiner, sauna og dampbad er åbne.",
+    },
+  }],
+  ["dk-haderslev-svoemmehal", {
+    url: "https://www.haderslevic.dk/faciliteter/haderslev-svoemmehal",
+    title: "Haderslev Svømmehal - Haderslev Idrætscenter | Haderslev Idrætscenter",
+    heading: "Haderslev Svømmehal",
+    proof: {
+      classes: "tilmelding til diverse svømmehold eller offentlig svømning",
+    },
+  }],
+  ["dk-hirtshals-svoemmehal", {
+    url: "https://hiric.dk/faciliteter/svoemmehallen/",
+    title: "Svøm og Gus - Hirtshals idrætscenter",
+    proof: {
+      accessible: "værdiskabe, sauna, handicaptoilet og brusefaciliteter",
+    },
+  }],
+  ["dk-hjallerup-svoemmehal", {
+    url: "https://www.hjallerup-ic.dk/",
+    title: "Hjallerup Idrætscenter",
+    proof: {
+      gym: "I fitnesscenteret kan du træne styrke og kondition på moderne udstyr",
+    },
+  }],
+  ["dk-humlehoej-svoemmehal", {
+    url: "https://sonderborg.dk/kultur/svoemmehal/",
+    title: "Humlehøj Svømmehal: Åbningstider og priser | Sønderborg.dk",
+    heading: "Humlehøj Svømmehal",
+    proof: {
+      sauna: "Sauna i omklædningen Handicaplift ved behov",
+      accessible: "Sauna i omklædningen Handicaplift ved behov",
+    },
+  }],
+  ["dk-jetsmark-svoemmehal", {
+    url: "https://jic.dk/aabningstid/",
+    title: "ÅBNINGSTID – Jetsmark Idrætscenter",
+    heading: "ÅBNINGSTID",
+    proof: {
+      cafe: "Café Norma Mad, kolde drikke og lidt til den søde",
+      gym: "Fitnesscenter i Jetsmark Idrætscenter",
+    },
+  }],
+  ["dk-jyllinge-svoemmehal", {
+    url: "https://jyllingehallerne.dk/aabningstider/",
+    title: "Åbningstider Jyllingehallerne – Jyllingehallerne- sport, svømning og kultur i Jyllinge",
+    heading: "Åbningstider Jyllingehallerne",
+    proof: {
+      cafe: "Jyllinge Sportscafé",
+      gym: "Fitness – Jyllinge-Gundsømagle Vægttræningscenter",
+    },
+  }],
+  ["dk-kattegat-strand-camping-pool", {
+    url: "https://kattegatstrandcamping.dk/dagsbesoeg/",
+    title: "Dagsbesøg - Kattegat Strand Camping",
+    proof: {
+      cafe: "lækre måltider i vores restaurant/pizzeria",
+    },
+  }],
+  ["dk-kildeskovshallen", {
+    url: "https://kildeskovshallen.gentofte.dk/",
+    title: "Kildeskovshallen - Kildeskovshallen",
+    heading: "Kildeskovshallen",
+    proof: {
+      cafe: "I Kildeskovshallen byder de på friskbagt bagværk, kaffe og lette måltider",
+    },
+  }],
+  ["dk-lyngby-svoemmehal", {
+    url: "https://lyngbyidraetsby.ltk.dk/svoemmehal",
+    title: "Svømmehal",
+    proof: {
+      sauna: "babybassin samt infrarød sauna",
+      cafe: "slut af med fødselsdagsmenu i caféen",
+    },
+  }],
+  ["dk-moens-svoemmehal", {
+    url: "https://www.moena.dk/svommehal",
+    title: "Svømmehal — Moena Mønshallerne - et hus med rum til alle",
+    proof: {
+      sauna: "Sauna og baderum med vippespand",
+      accessible: "I svømmehallen er der trinløs adgang hele vejen fra indgangen",
+    },
+  }],
+  ["dk-ringkoebing-svoemmehal", {
+    url: "https://www.ringkobingsvommehal.dk/",
+    title: "Ringkøbing Svømmehal - Få en uforglemmelig oplevelse",
+    proof: {
+      cafe: "Café La Vista Mad & Udsigt",
+      gym: "Sport og Fitness \"Dit Center\" i Ringkøbing Svømmehal",
+    },
+  }],
+  ["dk-saeby-svoemmebad", {
+    url: "https://saebysvoemmebad.dk/",
+    title: "Kom og oplev Sæby Svømmebad, Wellness & Fitness Center",
+    proof: {
+      cafe: "altid velkommen i cafeen",
+      gym: "E-Gym og Træning Vores nye intelligente træningssystem",
+      babysim: "fra babysvømning til vandgymnastik",
+      classes: "fra babysvømning til vandgymnastik",
+    },
+  }],
+  ["dk-skansen-svoemmehal", {
+    url: "https://oplevskansen.dk/",
+    title: "Svømmehal, wellness og fitness i Aalborg | Skansen",
+    heading: "Svømmehal, sauna, fitness, HYROX, café og overnatning",
+    proof: {
+      gym: "Svømmehal, sauna, fitness, HYROX, café og overnatning",
+      cafe: "Svømmehal, sauna, fitness, HYROX, café og overnatning",
+      babysim: "Babysvømning0 til 2 år i varmt vand",
+      classes: "Svømme-forløbPlask og legFra 8 måneder",
+      accessible: "Ja, der er både familie- og handicapomklædning.",
+    },
+  }],
+  ["dk-solroed-svoemmehal", {
+    url: "https://solrod.dk/fritidsliv/solroed-svoemmehal",
+    title: "Solrød Svømmehal | Solrød Kommune",
+    proof: {
+      babysim: "Babysvømning De mindste kan også få glæde af vandet!",
+    },
+  }],
+  ["dk-stoevring-svoemmehal", {
+    url: "https://www.xn--stvringmultihus-6tb.dk/",
+    title: "Støvring Multihus",
+    heading: "Støvring Multihus Velkommen til Støvring Multihus - huset med svømmehal, motion og fitness der passer dig.",
+    proof: {
+      gym: "Byens svømmehal og motionscenter",
+    },
+  }],
+  ["dk-tangsoe-idraetscenter-svoemmehal", {
+    url: "https://tangsoecentret.dk/aabningstider/",
+    title: "Åbningstider – Tangsø Idrætscenter",
+    heading: "Åbningstider",
+    proof: {
+      gym: "Motionscentret Mandag:",
+      babysim: "Offentlig Babysvømning Torsdag:",
+    },
+  }],
+  ["dk-vadum-svoemmehal", {
+    url: "https://www.vadumsvoemmehal.dk/",
+    title: "Forside",
+    proof: {
+      accessible: "Faciliteterne fremstår pæne og rene og er handicapvenligt indrettede.",
+    },
+  }],
+  ["dk-vojens-svoemmehal", {
+    url: "https://vojenshallerne.dk/svommehal/",
+    title: "Svømmehal",
+    heading: "En oplevelse for hele familien",
+    proof: {
+      classes: "Svømmehold i den kommende sæson – 2026/2027",
+    },
+  }],
 ];

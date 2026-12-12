@@ -52,3 +52,44 @@ test("Aabybro refresh records visible pool activities without changing earlier a
   assert.deepEqual(facility, expected);
   assert.throws(() => applyAmenityPage(page, section, html.replace("Svøm en tur", "Træn"), checkedAt), /identity/);
 });
+
+test("Svømmestadion Danmark confirms each amenity independently and keeps the original evidence on replay", () => {
+  const facility = structuredClone(catalogue.facilities.find(f => f.id === "dk-svoemmestadion-danmark"));
+  const section = facility.sections[0];
+  const page = amenityPages("dk", facility).find(p => p.url === "https://svdk.dk/");
+  const checkedAt = "2026-12-12T10:00:00.000Z";
+  const html = `<title>Danmarks største svømmehal og vandland | Svømmestadion Danmark</title>
+    <main><h1>Svømmehal og vandland samlet ét sted</h1>
+    <p>Spa, wellness og sauna – tag en pause fra hverdagen med boblebad, saunagus og romersk bad</p>
+    <p>Her finder du både familieomklædning, handicapvenlige faciliteter og livreddere.</p>
+    <p hidden>babysvømning, hos os hedder det Baby Vandvaks.</p>
+    <p>Seniorer får rolige svømmetider.</p></main>`;
+  for (const key of page.keys) section.amenities[key] = { available: null };
+  const expected = structuredClone(section);
+  for (const key of ["sauna", "hotTub", "accessible"]) {
+    expected.amenities[key] = { available: true, source: { url: page.url, checkedAt } };
+  }
+  applyAmenityPage(page, section, html, checkedAt);
+  assert.deepEqual(section, expected);
+  applyAmenityPage(page, section, html, "2026-12-13T10:00:00.000Z");
+  assert.deepEqual(section, expected);
+  assert.throws(() => applyAmenityPage(page, section, html.replace("samlet ét sted", "i en anden by"), checkedAt), /identity/);
+});
+
+test("Bov lessons require named evidence even when another Aabenraa pool offers classes", () => {
+  const facility = structuredClone(catalogue.facilities.find(f => f.id === "dk-bov-svoemmehal"));
+  const section = facility.sections[0];
+  const page = amenityPages("dk", facility).find(p => p.url === "https://aktivaabenraa.dk/svoemmehaller/bov-svoemmehal");
+  const checkedAt = "2026-12-12T10:00:00.000Z";
+  for (const key of ["classes", "babysim"]) section.amenities[key] = { available: null };
+  const pageHtml = hall => `<title>Bov Svømmehal</title><h1>Bov Svømmehal</h1>
+    <p>Gå til babysvømning i ${hall}.</p>
+    <p>Gå til vandgymnastik i ${hall}.</p>`;
+  applyAmenityPage(page, section, pageHtml("Arena Aabenraa"), checkedAt);
+  assert.equal(section.amenities.classes.available, null);
+  assert.equal(section.amenities.babysim.available, null);
+  applyAmenityPage(page, section, pageHtml("Bov Svømmehal"), checkedAt);
+  for (const key of ["classes", "babysim"]) {
+    assert.deepEqual(section.amenities[key], { available: true, source: { url: page.url, checkedAt } });
+  }
+});

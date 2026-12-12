@@ -433,7 +433,8 @@ test("unreviewed pilots cannot be published, and failed refreshes keep original 
   const reported = [];
   const result = await refreshNordicCatalogue(snapshot, { download: () => { throw new Error("HTTP 503"); }, report: message => reported.push(message) });
   assert.deepEqual(result, snapshot);
-  assert.match(reported[0], /Mariebad.*mariehamn\.ax.*HTTP 503/u);
+  assert.match(reported.join("\n"), /Mariebad.*mariehamn\.ax.*HTTP 503/u);
+  assert.match(reported.join("\n"), /Mariebad.*filters.*motion\.ax.*HTTP 503/u);
 });
 
 test("the national launch review covers the recorded inventory and permits timetable refreshes", async () => {
@@ -940,9 +941,10 @@ ${icelandChristmasTable([
 ])}
 </main>`;
 
-const icelandHriseyPage = `<main>
+const icelandHriseyPage = `<title>Sundlaugin í Hrísey - Akureyrarbær</title><main>
 <h1>Sundlaugin í Hrísey</h1>
 <h2>Aðgengismál</h2>
+<p>Í Hrísey er sérstakur búnings- og sturtuklefi fyrir fatlað fólk með góðu aðgengi út á sundlaugarsvæði fyrir hjólastóla.</p>
 <h2>Opnunartímar</h2>
 ${icelandCombinedTable("Vetraropnun 17. ágúst til 5. júní", [
   ["Mán. – fimmtudaga:", "15:00 - 19:00"],
@@ -1048,6 +1050,7 @@ test("Icelandic refresh keeps last-good hours when one venue fails and others st
   assert.deepEqual(byId.get("is-sundlaugin-laugaskardi").hours[0].week[0], [{ start: 390, end: 1230 }]);
   assert.deepEqual(byId.get("is-glerarlaug"), prior.get("is-glerarlaug"));
   assert.equal(byId.get("is-glerarlaug").sources.hours.checkedAt, prior.get("is-glerarlaug").sources.hours.checkedAt);
+  assert.equal(byId.get("is-sundlaugin-hrisey").amenities.accessible.available, true);
   assert.equal(messages.length, 1);
   assert.match(messages[0], /Glerárlaug.*fetch failed/u);
 });
@@ -1104,7 +1107,10 @@ test("Icelandic refresh publishes a low-coverage run: the refreshed venue update
 // tests/danish-municipal-pool-hours.test.mjs and
 // tests/danish-gapfill-pool-hours.test.mjs (real raw-HTML shapes,
 // validated against live pages 2026-12-09). Nothing is invented.
-const danishSonderborgHtml = `<div><h3>Aktuelt</h3><p><strong>Åbningstider i juleferien:</strong></p><p>Humlehøj Svømmehal holder offentligt åbent mandag til onsdag i uge 52 kl. 08.00–17.00.</p><p>Herefter holder svømmehallen lukket fra og med 24. december 2026 til og med 1. januar 2027.</p><p>Normal åbningstid genoptages fra lørdag den 2. januar 2027. Fra d. 1. januar 2027 vil der fremover være morgensvømning for offentligheden mandage, onsdage og fredage kl. 06.00 - 07.45.</p><p>Søndag d. 24.01.2027 afholdes der svømmestævne i Humlehøj svømmehal, hvorfor der er lukket for offentlig svømning.</p><h3>Åbningstider for offentligheden</h3><div><p><strong>Mandag</strong></p><ul><li>Lukket pga. foreningsaktiviteter</li></ul><p><strong>Tirsdag</strong></p><ul><li>Kl. 06.00 – 07.45: Åbent for alle</li><li>Kl. 14.00 – 20.00: Åbent for alle (i tidsrummet 17.00 – 20.00 er kun 2 svømmebaner åbne)</li></ul><p><strong>Onsdag</strong></p><ul><li>Kl. 14.00 – 16.30: Åbent for alle</li></ul><p><strong>Torsdag</strong></p><ul><li>Kl. 06.00 – 07.45: Åbent for alle</li><li>Kl. 14.00 – 21.30: Åbent for alle (i tidsrummet 17.00 – 20.00 er kun 2 svømmebaner åbne)</li></ul><p><strong>Fredag</strong></p><ul><li>Kl. 06.00 – 07.45: Åbent for alle</li><li>Kl. 11.00 – 16.00: Åbent for alle</li></ul><p><strong>Lørdag</strong></p><ul><li>Kl. 08.30 – 16.30: Åbent for alle</li></ul><p><strong>Søndag</strong></p><ul><li>Kl. 09.00 – 13.00: Åbent for alle</li></ul><p>Sidste indgang 1 time før lukketid. Opkald af vandet 15 min. før lukketid. Omklædningsrum skal forlades 15 min. efter sidste opkald.</p></div></div>`;
+const danishSonderborgHtml = `<title>Humlehøj Svømmehal: Åbningstider og priser | Sønderborg.dk</title>
+    <h1>Humlehøj Svømmehal</h1>
+    <p>Sauna i omklædningen Handicaplift ved behov</p>
+    <div><h3>Aktuelt</h3><p><strong>Åbningstider i juleferien:</strong></p><p>Humlehøj Svømmehal holder offentligt åbent mandag til onsdag i uge 52 kl. 08.00–17.00.</p><p>Herefter holder svømmehallen lukket fra og med 24. december 2026 til og med 1. januar 2027.</p><p>Normal åbningstid genoptages fra lørdag den 2. januar 2027. Fra d. 1. januar 2027 vil der fremover være morgensvømning for offentligheden mandage, onsdage og fredage kl. 06.00 - 07.45.</p><p>Søndag d. 24.01.2027 afholdes der svømmestævne i Humlehøj svømmehal, hvorfor der er lukket for offentlig svømning.</p><h3>Åbningstider for offentligheden</h3><div><p><strong>Mandag</strong></p><ul><li>Lukket pga. foreningsaktiviteter</li></ul><p><strong>Tirsdag</strong></p><ul><li>Kl. 06.00 – 07.45: Åbent for alle</li><li>Kl. 14.00 – 20.00: Åbent for alle (i tidsrummet 17.00 – 20.00 er kun 2 svømmebaner åbne)</li></ul><p><strong>Onsdag</strong></p><ul><li>Kl. 14.00 – 16.30: Åbent for alle</li></ul><p><strong>Torsdag</strong></p><ul><li>Kl. 06.00 – 07.45: Åbent for alle</li><li>Kl. 14.00 – 21.30: Åbent for alle (i tidsrummet 17.00 – 20.00 er kun 2 svømmebaner åbne)</li></ul><p><strong>Fredag</strong></p><ul><li>Kl. 06.00 – 07.45: Åbent for alle</li><li>Kl. 11.00 – 16.00: Åbent for alle</li></ul><p><strong>Lørdag</strong></p><ul><li>Kl. 08.30 – 16.30: Åbent for alle</li></ul><p><strong>Søndag</strong></p><ul><li>Kl. 09.00 – 13.00: Åbent for alle</li></ul><p>Sidste indgang 1 time før lukketid. Opkald af vandet 15 min. før lukketid. Omklædningsrum skal forlades 15 min. efter sidste opkald.</p></div></div>`;
 const danishDurupHtml = `<div><h1>DURUP IDRÆTS- &amp; SVØMMEHAL</h1><h2>Faciliteter</h2><p>Sportsbassin på 25 x 12,5 meter, med 6 baner</p><p>Lille bassin med vanddybde på 0,80 meter vandtemperatur 30 grader (lørdag 33-34° undtagen december måned)</p><div><h2><span>Åbningstider</span></h2></div><div><p><span>Mandag 18:30 - 20:00</span></p><p><span>Tirsdag 05:30 - 07:30</span></p><p><span>Onsdag 09:30 - 11:00 + 18:30 - 20:00</span></p><p><span>Torsdag 05:30 - 07:30</span></p><p><span>Lørdag 12:30 - 15:00</span></p><p><span>Søndag 12:30 - 15:00</span></p></div><div><p><span><span>Bemærk:</span> Der kan være ændrede åbningstider i forbindelse med skoleferier og helligdage.</span></p></div><div><p>Enkelt billetter</p><p>Voksen: 35,-</p></div><h2>Priser</h2><p>Enkelt billetter, Voksen: 35,-</p></div>`;
 const danishHjoerringHtml = `<div><h1>Åbningstider &amp; priser | Vandhuset Hjørring</h1><div class="section"><div class="section-header"><h2><span>Almindelige Åbningstider</span></h2></div><div class="section-body"><table><tbody><tr><td>Mandag</td><td>kl. 06.00 - 21.00</td></tr><tr><td>Tirsdag</td><td>kl. 06.00 - 21.00</td></tr><tr><td>Onsdag</td><td>kl. 06.00 - 21.00</td></tr><tr><td>Torsdag</td><td>kl. 06.00 - 20.00</td></tr><tr><td>Torsdag</td><td>kl. 20.00 - 22.00 Voksenaften* (adgangskrav min. 16 år)</td></tr><tr><td>Fredag</td><td>kl. 06.00 - 18.00</td></tr><tr><td>Lørdag</td><td>kl. 07.00 - 16.00</td></tr><tr><td>Søn- og helligdage</td><td>kl. 10.00 - 16.00</td></tr></tbody></table><div><strong><em>Morgensvømning mandag til torsdag kl. 06:00 - 08:00</em></strong></div><div><strong><em>Fredag kl. 06:00 - 10:00</em></strong></div><div><strong><em>Lørdag kl. 07:00 - 09:00</em></strong></div></div></div></div>`;
 const danishViborgHtml = `<main><h1>Viborg Svømmehal</h1><p>I Viborg Svømmehal har vi, som udgangspunkt, åbent alle årets dage, bortset fra den 24. 25. og 31. december samt den 1. januar.</p><table><tr><th>Ugedag</th><th>Åbningstider Svømmehallen (Husk at der bliver kaldt op af vandet 15 min. før lukketid)</th><th>Åbningstider Saunahytte og udendørs wellnessområde</th></tr><tr><td>Mandag</td><td>Kl. 10.00-20.00</td><td>Kl. 10.00-19.00</td></tr><tr><td>Tirsdag</td><td>Kl. 06.00-21.00 (OBS. Stillesvømning kl. 18.00-20.30)</td><td>Kl. 06.00-20.30*</td></tr><tr><td>Onsdag</td><td>Kl. 06.00-21.00 (H2Onsdag kl. 17.00-20.30)</td><td>Kl. 06.00-20.30*</td></tr><tr><td>Torsdag</td><td>Kl. 06.00-21.00 (OBS. Stillesvømning kl. 18.00-20.30)</td><td>Kl. 06.00-20.30*</td></tr><tr><td>Fredag</td><td>Kl. 10.00-18.00</td><td>Kl. 10.00-17.00</td></tr><tr><td>Lørdag, søndag, helligdag og skoleferie</td><td>kl. 09.00-17.00</td><td>kl. 09.00-16.00</td></tr></table><table><tr><td>Mandag</td><td>10-20</td></tr><tr><td>Tirsdag</td><td>06-21</td></tr><tr><td>Onsdag</td><td>06-20</td></tr><tr><td>Torsdag</td><td>06-21</td></tr><tr><td>Fredag</td><td>10-18</td></tr><tr><td>Lørdag</td><td>09-17</td></tr><tr><td>Søndag</td><td>09-17</td></tr></table></main>`;
@@ -1144,6 +1150,8 @@ test("Hirtshals refresh uses public swim hours and excludes Friday Saunagus", as
   const facility = snapshot.facilities.find(entry => entry.id === id);
   const url = facility.sections[0].website;
   const html = `<link rel="canonical" href="${url}">
+    <title>Svøm og Gus - Hirtshals idrætscenter</title>
+    <p>værdiskabe, sauna, handicaptoilet og brusefaciliteter</p>
     <div><h1>Saunagus</h1><h3>Fredag 17:00 - 19:00</h3></div>
     <div><h1>Svømmehal og lille saunaer</h1>
       <h4>Åbningstider<br><br>Onsdag 18:30 - 20:15<br>Torsdag 19:30 - 21:15<br>Søndag 10:30 - 13:00<br>
@@ -1154,6 +1162,7 @@ test("Hirtshals refresh uses public swim hours and excludes Friday Saunagus", as
   const singleVenue = { ...snapshot, cardThumbnails: undefined, facilities: [facility] };
   const refreshed = await refreshNordicCatalogue(singleVenue, { now, fetchImpl: danishFetch({ [url]: html }), report: assert.fail });
   const section = refreshed.facilities[0].sections[0];
+  assert.equal(section.amenities.accessible.available, true);
   assert.deepEqual(section.hours[0].week, [[], [], [{ start: 1110, end: 1200 }],
     [{ start: 1170, end: 1260 }], [], [], [{ start: 630, end: 765 }]]);
   assert.deepEqual(section.sources.hours, { url, checkedAt: now.toISOString() });
@@ -1236,6 +1245,7 @@ test("Danish refresh keeps last-good hours when one venue fails and others still
   });
   const byId = new Map(result.facilities.map(facility => [facility.id, facility.sections[0]]));
   assert.equal(byId.get("dk-humlehoej-svoemmehal").hours.length, 2);
+  assert.equal(byId.get("dk-humlehoej-svoemmehal").amenities.accessible.available, true);
   assert.deepEqual(byId.get("dk-vandhuset-hjoerring").hours[0].week[0], [{ start: 360, end: 1260 }]);
   assert.equal(byId.get("dk-vandhuset-hjoerring").amenities.sauna.available, true);
   assert.deepEqual(byId.get("dk-viborg-svoemmehal").hours[0].week[0], [{ start: 600, end: 1200 }]);

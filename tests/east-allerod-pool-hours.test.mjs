@@ -41,7 +41,11 @@ ${poolBlock("Blovstrød", "Byagervej 12", b)}${poolBlock("Engholm", "Rådhusvej 
 const calendar = `<link rel="canonical" href="${school}"><article><h1>Skoleferie og fravær</h1><div class="section"><h3>Ferieplan 2026-27</h3>
 <table><caption>Ferier og fridage i folkeskolerne 2026-27</caption><tr><th>Juleferie</th><td>21.12.2026</td><td>01.01.2027</td></tr></table>
 <p>Alle dage inklusive</p></div><table><tr><th>Juleferie 2026</th><td>28/12 - 31/12</td></tr></table></article>`;
-const fixtures = new Map([[east.url, eastern], [blov.url, common], [school, calendar]]);
+// The independent baby-swim listing uses the homepage, outside the hours page.
+const fixtures = new Map([
+  ["https://www.eastkilbride.dk/", "<title>East Kilbride Badet</title>"],
+  [east.url, eastern], [blov.url, common], [school, calendar],
+]);
 async function refresh(input = seed, { rewrite, reject, at = now } = {}) {
   const calls = [], warnings = [];
   const output = await refreshNordicCatalogue(input, { now: at, report: line => warnings.push(line), fetchImpl: async url => {
@@ -56,7 +60,7 @@ const plan = ({ hours, ...s }, date, minute, duration = 1) => plannedSwimWindows
 
 test("East Kilbride separates true admission from water-out and does not invent the Christmas Monday scope", async () => {
   const { output, calls, warnings } = await refresh();
-  assert.equal(calls.length, 3);
+  assert.equal(calls.length, fixtures.size);
   assert.deepEqual(new Set(calls), new Set(fixtures.keys()));
   assert.deepEqual(warnings, []);
   const s = section(output, east);
@@ -109,7 +113,7 @@ test("malformed evidence retains exact last-good sections and never leaks beside
     [[blov,eng], { rewrite: change(school,"01.01.2027","02.01.2027") }],
   ]) {
     const { output, warnings, calls } = await refresh(prior,{at:next,...options});
-    assert.equal(calls.length,3);
+    assert.equal(calls.length, fixtures.size);
     assert.equal(warnings.length,blocked.length);
     for(const v of eastAllerodPools) {
       if(blocked.includes(v)) assert.deepEqual(get(output,v),get(prior,v));

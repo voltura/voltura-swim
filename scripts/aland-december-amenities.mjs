@@ -1,0 +1,35 @@
+// The Havsvidden hot tub is
+// separately reserved with the smoke sauna, as explained in the venue's
+// visit notes. The operator's guest schedules do not establish public hours.
+export const alandDecemberPages = [
+  ["ax-mariebad", {
+    website: "https://www.mariehamn.ax/idrott-och-fritid/badhuset-mariebad",
+    url: "https://www.motion.ax/grupptraning/vattengymnastik",
+    title: "Vattengymnastik | Ålands Motionsförening", heading: "Vattengymnastik",
+    proof: { classes: "Vattenpilates ordnas i terapibassängen på Mariebad" },
+  }],
+  ["ax-hotell-adlon", {
+    website: "https://www.alandhotels.fi/sv/hotell-adlon/bastu-pool",
+    url: "https://www.alandhotels.fi/sv/hotell-adlon/adlon-pizzeria-sportbar",
+    title: "Adlon Pizzeria & sportbar | Ålandhotels", heading: "Adlon Pizzeria & Sportbar",
+    proof: { cafe: "Hotell Adlons restaurang är Ålands enda sportbar som också serverar de bästa pizzorna." },
+  }],
+  ["ax-hotell-savoy", {
+    website: "https://www.alandhotels.fi/sv/hotell-savoy/bastu-pool",
+    url: "https://www.alandhotels.fi/sv/hotell-savoy/mat-dryck",
+    title: "Mat & dryck | Ålandhotels", heading: "Mat & dryck",
+    proof: { cafe: "Hotellet har en lobbybar med drycker och lättare snacks. Vi kan servera måltider för förbokade grupper mot förfrågan. Välkommen med din förfrågan! Kontakta Hotell Savoy" },
+  }],
+  ["ax-havsvidden-poolhus", {
+    website: "https://www.havsvidden.com/sv/information",
+    url: "https://www.havsvidden.com/sv/restaurang",
+    title: "Restaurang på Åland | Havsvidden | Havsvidden",
+    proof: { cafe: "I hjärtat av Havsviddens restaurang pulserar kärleken till åländska smaker och lokala råvaror." },
+  }],
+  ["ax-havsvidden-poolhus", {
+    website: "https://www.havsvidden.com/sv/information",
+    url: "https://www.havsvidden.com/sv/aktiviteter",
+    title: "Aktiviteter | Havsvidden",
+    proof: { hotTub: "Rökbastu och badtunna – för privat avkoppling Att boka vår rökbastu och vedeldade badtunna" },
+  }],
+];

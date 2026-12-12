@@ -1,3 +1,4 @@
+import { alandDecemberPages } from "./aland-december-amenities.mjs";
 import { icelandDecemberPages } from "./iceland-december-amenities.mjs";
 import { danishDecemberPages } from "./danish-december-amenities.mjs";
 import { load } from "cheerio";
@@ -7,6 +8,7 @@ import { load } from "cheerio";
 const bolgen = "https://bolgenbad.no/";
 const nordlandsbadet = "https://bodospektrum.no/nordlandsbadet/";
 const pages = [
+  ...alandDecemberPages,
   ...danishDecemberPages,
   ...icelandDecemberPages,
   ["ax-folkhalsans-allaktivitetshus", {
