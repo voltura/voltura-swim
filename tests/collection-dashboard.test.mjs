@@ -5,6 +5,21 @@ import { request } from "node:http";
 import { localDashboard } from "../scripts/collection-dashboard.mjs";
 import { dashboard } from "../scripts/collection-dashboard-view.mjs";
 
+test("timetable coverage survives admission uncertainty and ageing evidence", () => {
+  const registry = ["pool","spa","reception"].map((section,i) => ({
+    facility:i === 2 ? "other" : "shared", section, evidence:{hours:{known:i < 2}}
+  }));
+  for (const status of ["entryUnknown","unconfirmed"]) {
+    const summary = {market:"se",sections:3,facilities:2,hoursWithoutRoute:[],statuses:{closed:1,[status]:1},
+      maintenance:{},knownFields:{},reasons:{"stale-evidence":status === "unconfirmed" ? 2 : 0}};
+    const page = dashboard([{summary,registry,queue:[]}],{live:true});
+    assert.match(page,/1 of 2 venues have swimming hours on file/);
+    assert.match(page,/1 without a timetable/);
+    assert.match(page,status === "unconfirmed" ? /Unconfirmed<\/dt><dd>1/ : /Upcoming hours, entry uncertain<\/dt><dd>1/);
+    assert.match(page,status === "unconfirmed" ? /2 sections<\/b>/ : /0 sections<\/b>/);
+  }
+});
+
 test("private dashboard restricts host, origin, methods and paths and coalesces refreshes", async t => {
   let calls = 0;
   let finish;

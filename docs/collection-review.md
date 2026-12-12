@@ -4,7 +4,7 @@ The publisher continues on the existing systemd timers. Dot (Isaac) and Muse (Mu
 
 ## Reading coverage
 
-Status counts facilities. Filter coverage counts individual answers across sections. A confirmed no counts as known. Unknown can mean the venue never publishes that detail. Select a filter in the market review queue to see its gaps independently of hours. The summary JSON includes yes, no and unknown per filter. When using a previous snapshot, gained and lost count moves between unknown and a known answer, while changed counts reversals. These comparisons use matching section IDs.
+The headline counts each facility with at least one swimming timetable once, including older and seasonal schedules. Availability is evaluated separately at the report time. A venue with uncertain entry can move to unconfirmed when a session begins or evidence expires. Overdue checks count sections. Filter coverage counts individual answers across sections. A confirmed no counts as known. Unknown can mean the venue never publishes that detail. Select a filter in the market review queue to see its gaps independently of hours. The summary JSON includes yes, no and unknown per filter. When using a previous snapshot, gained and lost count moves between unknown and a known answer, while changed counts reversals. These comparisons use matching section IDs.
 
 Unassigned counts stored swim programmes without a collector or documented review. Manual reviews have a dated reason and remain visible after their deadline. Sections without any programme are a separate gap.
 
