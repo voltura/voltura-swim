@@ -258,6 +258,20 @@ function memberEdition(...args) {
     section.memberSwimming === true && source.matches(facility, section) };
 }
 
+function mjosbadet() {
+  const evening = day(990, 1230), daytime = day(600, 900);
+  const week = [[], evening, [], evening, evening, daytime, []];
+  const sales = row => row.map(({start, end}) => ({start, end: end - 30}));
+  const holidays = [change(21, 22, evening), change(23, 23, daytime), change(24, 25),
+    change(26, 30, daytime), change(31, 1), change(2, 2, daytime), change(3, 3)];
+  return { week, entry: week.map(sales),
+    exceptions: holidays.flatMap(period => [
+      { ...period, kind: "swim" },
+      { ...period, kind: "entry", intervals: sales(period.intervals) },
+    ]),
+    notes: ["Billettsalget slutter 30 minutter før bassenget stenger. Garderobene er åpne 15 minutter lenger."] };
+}
+
 function edition(id, code, name, website, title, hash, through, schedule, page = website) {
   return {
     id, through, schedule, url: key => key === id ? page : undefined,
@@ -431,4 +445,8 @@ export const norwayAuditPools = [
     "https://www.sommerrohouse.com/vestkantbadet/bath-wellness/",
     "Basseng og badstue",
     "89d544c2996960a948b2944ed791a241b906bb79af1b7f6a02e12e0c321b5506", "2027-01-31", vestkantbadet),
+  edition("no-mjosbadet", "3411", "Mjøsbadet",
+    "https://www.ringsaker.kommune.no/tjenester/kultur-natur-og-fritid/idrett-og-friluftsliv/svommebasseng/mjosbadet-i-brumunddal",
+    "Mjøsbadet i Brumunddal - Ringsaker kommune",
+    "65253070ce0e48e326ab0cbf2bbc5bcc039183e6e8d7ec06ceb95f5d6526bc41", "2027-01-31", mjosbadet),
 ];

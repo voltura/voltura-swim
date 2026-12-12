@@ -12260,10 +12260,16 @@
             "directory": {
               "url": "https://svom.no/svommehall/kjolnesbadet",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "visit": {
+              "url": "https://www.porsgrunn.kommune.no/kultur-idrett-fritid-og-frivillighet/idrett/svoemmehall/",
+              "checkedAt": "2026-12-12T12:19:31.626Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Barn under 10 år skal ha med en svømmedyktig voksen over 16 år i vannet hele tiden. Hinderløypa settes ut lørdag og søndag."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
@@ -12278,6 +12284,21 @@
               "publisher": "porsgrunn.kommune.no",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.porsgrunn.kommune.no/kultur-idrett-fritid-og-frivillighet/idrett/svoemmehall/",
+              "checkedAt": "2026-12-12T12:19:31.626Z",
+              "title": "Priser og billetter",
+              "scope": "Porsgrunn · fra 2. januar 2026",
+              "prices": [
+                "Voksen 125 kr · barn, student og honnør 75 kr",
+                "Barn under 3 år og ledsager med ledsagerbevis gratis"
+              ],
+              "terms": [
+                "Badetiden er to timer fra billettkjøp. Alle må opp av vannet senest 15 minutter før stenging."
+              ]
             }
           ]
         }
@@ -15673,7 +15694,34 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Konkurransebasseng",
+              "kind": "lap",
+              "length": 25,
+              "temperature": [
+                27,
+                28
+              ],
+              "temperatureSource": {
+                "url": "https://www.ringsaker.kommune.no/tjenester/kultur-natur-og-fritid/idrett-og-friluftsliv/svommebasseng/mjosbadet-i-brumunddal",
+                "checkedAt": "2026-12-12T12:19:31.778Z"
+              }
+            },
+            {
+              "name": "Terapibasseng",
+              "kind": "teaching",
+              "length": 25,
+              "temperature": [
+                33,
+                34
+              ],
+              "temperatureSource": {
+                "url": "https://www.ringsaker.kommune.no/tjenester/kultur-natur-og-fritid/idrett-og-friluftsliv/svommebasseng/mjosbadet-i-brumunddal",
+                "checkedAt": "2026-12-12T12:19:31.778Z"
+              }
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": null
@@ -15702,10 +15750,20 @@
             "directory": {
               "url": "https://svom.no/svommehall/mjosbadet",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.ringsaker.kommune.no/tjenester/kultur-natur-og-fritid/idrett-og-friluftsliv/svommebasseng/mjosbadet-i-brumunddal",
+              "checkedAt": "2026-12-12T12:19:31.778Z"
+            },
+            "visit": {
+              "url": "https://www.ringsaker.kommune.no/tjenester/kultur-natur-og-fritid/idrett-og-friluftsliv/svommebasseng/mjosbadet-i-brumunddal",
+              "checkedAt": "2026-12-12T12:19:31.778Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Konkurransebassenget er 18 m bredt og 1,30–2 m dypt. Terapibassenget er 12 m bredt og 0,80–1,60 m dypt. Du må ha fylt 12 år og kunne svømme for å komme alene. Barn under 12 år må ha en svømmedyktig voksen over 18 år med i vannet."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
@@ -15720,6 +15778,21 @@
               "publisher": "Ringsaker kommune",
               "caption": "Exteriör",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.ringsaker.kommune.no/tjenester/kultur-natur-og-fritid/idrett-og-friluftsliv/svommebasseng/mjosbadet-i-brumunddal",
+              "checkedAt": "2026-12-12T12:19:31.778Z",
+              "title": "Priser og billetter",
+              "scope": "Enkeltbillett",
+              "prices": [
+                "Voksen 110 kr · honnør og student 90 kr · barn 3–15 år 60 kr · under 3 år gratis",
+                "Familie med to voksne og to barn 280 kr · 13–21 år med UngINN-kort gratis"
+              ],
+              "terms": [
+                "Billettsalget slutter 30 minutter før stenging."
+              ]
             }
           ]
         }
@@ -18921,7 +18994,22 @@
                 "url": "https://randaberghallen.no/publikumsbading/"
               }
             ]
-          }
+          },
+          "admission": [
+            {
+              "url": "https://randaberghallen.no/publikumsbading/",
+              "checkedAt": "2026-12-12T12:19:53.981Z",
+              "title": "Priser og billetter",
+              "scope": "Enkeltbillett · 90 minutter inkludert garderobe",
+              "prices": [
+                "Voksen fra 18 år 70 kr · barn, student, honnør og ikke-badende 50 kr",
+                "Barn 0–9 år med Barnas badekort gratis"
+              ],
+              "terms": [
+                "Avklar med betjeningen om du kan bli lenger på rolige dager."
+              ]
+            }
+          ]
         }
       ]
     },
@@ -24074,7 +24162,21 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Stort basseng",
+              "kind": "leisure",
+              "length": 16.7
+            },
+            {
+              "name": "Barnebasseng",
+              "kind": "leisure"
+            },
+            {
+              "name": "Plaskebasseng",
+              "kind": "leisure"
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": null
@@ -24103,10 +24205,20 @@
             "directory": {
               "url": "https://svom.no/svommehall/stridsklevhallen",
               "checkedAt": "2026-12-07T16:28:21.617Z"
+            },
+            "poolMeasurements": {
+              "url": "https://www.porsgrunn.kommune.no/kultur-idrett-fritid-og-frivillighet/idrett/svoemmehall/",
+              "checkedAt": "2026-12-12T12:19:31.615Z"
+            },
+            "visit": {
+              "url": "https://www.porsgrunn.kommune.no/kultur-idrett-fritid-og-frivillighet/idrett/svoemmehall/",
+              "checkedAt": "2026-12-12T12:19:31.615Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Det store bassenget måler 16,7 × 12,5 m. Kommunen oppgir omtrent 34 °C for Stridsklevhallen uten å skille mellom bassengene. Badstuen er åpen."
+            ],
             "links": [
               {
                 "title": "Se åpningstider og adgang",
@@ -24121,6 +24233,21 @@
               "publisher": "bookup.no",
               "caption": "Exteriör",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.porsgrunn.kommune.no/kultur-idrett-fritid-og-frivillighet/idrett/svoemmehall/",
+              "checkedAt": "2026-12-12T12:19:31.615Z",
+              "title": "Priser og billetter",
+              "scope": "Porsgrunn · fra 2. januar 2026",
+              "prices": [
+                "Voksen 125 kr · barn, student og honnør 75 kr",
+                "Barn under 3 år og ledsager med ledsagerbevis gratis"
+              ],
+              "terms": [
+                "Badetiden er to timer fra billettkjøp. Alle må opp av vannet senest 15 minutter før stenging."
+              ]
             }
           ]
         }
@@ -29787,13 +29914,18 @@
             "poolMeasurements": {
               "url": "https://www.rauma.kommune.no/tjenester/kultur-fritid-og-friluftsliv/fritid-idrett-og-friluftsliv/idrett/svommehall/",
               "checkedAt": "2026-12-07T19:39:14.158Z"
+            },
+            "visit": {
+              "url": "https://www.rauma.kommune.no/tjenester/kultur-fritid-og-friluftsliv/fritid-idrett-og-friluftsliv/idrett/svommehall/",
+              "checkedAt": "2026-12-12T12:19:31.685Z"
             }
           },
           "booking": [],
           "schedules": [],
           "visit": {
             "notes": [
-              "Måndag til torsdag har eigne økter for barn, ungdom og vaksne. Familiebading fredag og laurdag. Stengt i juleferien."
+              "Måndag til torsdag har eigne økter for barn, ungdom og vaksne. Familiebading fredag og laurdag. Stengt i juleferien.",
+              "Bassenget måler 12,5 × 8 m. Det finnes heis, rampe og egen tilrettelagt garderobe. Betal ved hovedinngangen. Garderobene i bassengplanet har egen inngang i motsatt ende av hallen."
             ],
             "links": [
               {
@@ -29809,6 +29941,19 @@
               "publisher": "Rauma kommune",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://www.rauma.kommune.no/tjenester/kultur-fritid-og-friluftsliv/fritid-idrett-og-friluftsliv/idrett/svommehall/",
+              "checkedAt": "2026-12-12T12:19:31.685Z",
+              "title": "Priser og billetter",
+              "scope": "Enkeltbillett",
+              "prices": [
+                "Voksen 113 kr · barn under 16 år 65 kr · elev og student over 16 år med bevis 65 kr",
+                "Familie 65 kr per familiemedlem"
+              ],
+              "terms": []
             }
           ]
         }
@@ -31311,6 +31456,10 @@
             "facts": {
               "url": "https://www.oppkokbadstue.no/badstuer/andalsnes",
               "checkedAt": "2026-12-12T09:04:36.315Z"
+            },
+            "visit": {
+              "url": "https://www.oppkokbadstue.no/badstuer/andalsnes",
+              "checkedAt": "2026-12-12T12:19:33.404Z"
             }
           },
           "visit": {
@@ -31321,7 +31470,8 @@
               }
             ],
             "notes": [
-              "Kun privat bestilling. Du eller gruppen din har badstuen alene i 90 minutter."
+              "Kun privat bestilling. Du eller gruppen din har badstuen alene i 90 minutter.",
+              "Badstuen har plass til omtrent åtte personer. Det er en liten garderobe med kald dusj og en kuldekulp rett utenfor."
             ]
           },
           "photos": [
