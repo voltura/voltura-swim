@@ -4,7 +4,7 @@ import { amenityPages, applyAmenityPage } from "./nordic-amenity-pages.mjs";
 import { applyFunenVisitorFilters, funenVisitorFilterSource } from "./funen-visitor-facts.mjs";
 import { applyCopenhagenPoolFilters, copenhagenPoolFilterSource } from "./copenhagen-pool-filters.mjs";
 import { aarhusPoolFilterSource, applyAarhusPoolFilters } from "./aarhus-pool-filters.mjs";
-import { applyFinnishPoolFilters, finnishPoolFilterSource } from "./finnish-pool-filters.mjs";
+import { applyFinnishPoolFilters, finnishPoolFilterSource, finnishPoolFilterSources } from "./finnish-pool-filters.mjs";
 import { applyMunicipalPoolAccess, applyMunicipalPoolFilters, municipalPoolFilterSource } from "./danish-municipal-pool-filters.mjs";
 import { applyDanishSpaFilters, danishSpaFilterSource } from "./danish-spa-filters.mjs";
 import { fetchNordicSource, tryNordicSource } from "./nordic-source-resilience.mjs";
@@ -22,6 +22,9 @@ export async function refreshNordicFilters({ candidate, facility, index, checked
   const filterUrl = copenhagenFilters?.url ?? aarhusFilters?.url ?? finnishFilters?.url ?? municipalFilters?.url ?? spaFilters?.url ??
     funenVisitorFilterSource(market, facility, section);
   const filterSources = filterUrl ? [{ url: filterUrl }] : [];
+  for (const page of finnishPoolFilterSources(market, facility, section)) {
+    filterSources.push({ url: page.url, page, apply: applyFinnishPoolFilters, adapter: "finnishPoolFilters" });
+  }
   if (municipalFilters?.access) filterSources.push({ url: municipalFilters.access.url, access: municipalFilters.access });
   for (const page of amenityPages(market,facility)) {
     filterSources.push({url:page.url, page, apply:applyAmenityPage, adapter:"amenityPage"});
@@ -41,7 +44,7 @@ export async function refreshNordicFilters({ candidate, facility, index, checked
     if (!canStartSource()) return false;
     const verified = await tryNordicSource(`${facility.name} · filters · ${factsUrl}`, async () => {
       const draft = structuredClone(facility);
-      const html = await sharedDownload(factsUrl, (page || municipalFilters || spaFilters) && ordinaryDownload
+      const html = await sharedDownload(factsUrl, (page || finnishFilters || municipalFilters || spaFilters) && ordinaryDownload
         ? url => fetchNordicSource(url, { fetchImpl, retries: 0 })
         : requiredPage);
       if (page) apply(page, draft.sections.find(s => s.id === page.sectionId), html, checkedAt);

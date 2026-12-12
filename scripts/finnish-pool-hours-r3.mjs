@@ -364,7 +364,7 @@ export function parseRaahePool(html, source, id) {
 // programme "Joulun ja vuodenvaihteen aukioloajat 21.12.2026–10.1.2027"
 // with a Kylpylä range list; every range line is anchored in order so any
 // edit throws. This makes 31.12, 1.1 and 6.1 explicit (8:00–19:30) and
-// 9.1/10.1 longer than the regular weekend. Dates equal to the regular
+// 8.1 shorter than a regular Friday, 9.1/10.1 longer than usual. Dates equal to the regular
 // week stay weekly, except 23.12 which is dated because it is verified.
 export function kunnonpaikkaPoolUrl(id) {
   return id === "fi-kylpylahotelli-kunnonpaikka"
@@ -409,6 +409,7 @@ export function parseKunnonpaikkaPool(html, source, id) {
   checkWeekday("to", "2026-12-31");
   checkWeekday("pe", "2027-01-01");
   checkWeekday("ke", "2027-01-06");
+  checkWeekday("pe", "2027-01-08");
   checkWeekday("la", "2027-01-09");
   checkWeekday("su", "2027-01-10");
   const dated = new Map();
@@ -419,6 +420,7 @@ export function parseKunnonpaikkaPool(html, source, id) {
   dated.set("2026-12-31", [{ start: 480, end: 1170 }]);
   dated.set("2027-01-01", [{ start: 480, end: 1170 }]);
   dated.set("2027-01-06", [{ start: 480, end: 1170 }]);
+  dated.set("2027-01-08", [{ start: 420, end: 1230 }]);
   dated.set("2027-01-09", [{ start: 480, end: 1290 }]);
   dated.set("2027-01-10", [{ start: 480, end: 1230 }]);
   const exceptions = exceptionListForKind(dated, finHolidayDays, editionStart, editionUntil, "swim");

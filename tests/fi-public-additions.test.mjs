@@ -223,7 +223,7 @@ test("Kaupinoja header week plus holiday post, Jurttasauna not merged",()=>{
 });
 
 test("Jurttasauna Saunatemppeli week plus Wed morning sauna, holidays unconfirmed",()=>{
-  const route = publicAdditions.find(v=>v.id==="fi-jurttasauna-tampere");
+  const route = publicAdditions.find(v=>v.id==="fi-saunatemppeli-tampere");
   const source = {url:route.url,checkedAt};
   const page = '<title>SAUNATEMPPELI | Rauhallinen yleinen sauna Tampereella</title>'+
     '<link rel="canonical" href="https://www.saunatemppeli.fi"><main>'+

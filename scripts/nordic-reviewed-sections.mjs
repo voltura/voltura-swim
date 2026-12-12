@@ -227,7 +227,7 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
           exceptions: keepReviewedClosures ? preserveVerifiedClosures(
             icelandAdapter?.retainPriorExceptions?.(section,reviewed.sources.hours) ?? section.exceptions, reviewed.exceptions, reviewed.hours)
             : reviewed.exceptions,
-          ...(!isDanish42(candidate.market, facility, section) && { visit: reviewed.visit ?? section.visit }),
+          ...(candidate.market !== "fi" && !isDanish42(candidate.market, facility, section) && { visit: reviewed.visit ?? section.visit }),
           sources: { ...section.sources, hours: reviewed.sources.hours },
         });
         changed = true;

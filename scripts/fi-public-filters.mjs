@@ -164,7 +164,7 @@ export const publicFilters = [
   ["fi-sompasauna", { name:"Sompasauna", operator:"", code:"091", h1:"Sompasauna",
     url:"https://sompasauna.fi/home.html",
     amenities:{ sauna:[/Sompasauna is always open/u,/The sauna is free of charge/u] } }],
-  ["fi-jurttasauna-tampere", { name:"Saunatemppeli", operator:"Saunatemppeli", code:"837", headings:[],
+  ["fi-saunatemppeli-tampere", { name:"Saunatemppeli", operator:"Saunatemppeli", code:"837", headings:[],
     url:"https://www.saunatemppeli.fi/",
     amenities:{ sauna:[/MON-FRI 17-21/u,/No reservation needed, tickets from the Kaupinoja ticket office/u],
       relaxArea:/The cool-down yurt offers atmosphere and a moment to pause/u } }],

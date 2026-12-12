@@ -244,6 +244,9 @@ test("Kunnonpaikka publishes the full 21.12–10.1 Christmas programme, 31.12/1.
   assert.deepEqual(findException(exceptions, "2027-01-06", "swim").intervals, [{ start: 480, end: 1170 }]);
   assert.deepEqual(findException(exceptions, "2027-01-09", "swim").intervals, [{ start: 480, end: 1290 }]);
   assert.deepEqual(findException(exceptions, "2027-01-10", "swim").intervals, [{ start: 480, end: 1230 }]);
+  // 7–8 January both end at 20:30, even though Fridays normally end at 21:30.
+  assert.deepEqual(findException(exceptions, "2027-01-08", "swim").intervals, [{ start: 420, end: 1230 }]);
+  assert.equal(findException(exceptions, "2027-01-15", "swim"), undefined);
   // Any edit to the anchored Kylpylä range list fails closed.
   assert.throws(() => parseKunnonpaikkaPool(
     kunnonpaikkaHtml.replace("9.1. 8:00–21:30", "9.1. 8:00–20:30"), source, "fi-kylpylahotelli-kunnonpaikka"));

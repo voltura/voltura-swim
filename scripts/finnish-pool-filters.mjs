@@ -342,7 +342,7 @@ export function finnishPoolFilterSource(market, facility, section) {
 
 // Extra official pages for one venue, normalised to the descriptor shape
 // applyFinnishPoolFilters takes, plus sectionId/keys for the shared loop
-// (Codex hook in nordic-filters.mjs; inert until that lands).
+// in nordic-filters.mjs.
 export function finnishPoolFilterSources(market, facility, section) {
   const venue = finnishPoolFilterSource(market, facility, section);
   if (!venue?.extraSources) return [];

@@ -373,7 +373,7 @@ const kaupinoja = programme("fi-kaupinojan-sauna-tampere", "https://talviuimarit
   }, {extraUrl:"https://talviuimarit.fi/2026/11/27/joulunajan-aukiolot-holiday-opening-hours/",
       extraTitle:"Joulunajan aukiolot/ Holiday opening hours – Tampereen Talviuimarit ry"});
 
-const jurttasauna = programme("fi-jurttasauna-tampere", "https://www.saunatemppeli.fi/",
+const jurttasauna = programme("fi-saunatemppeli-tampere", "https://www.saunatemppeli.fi/",
   "SAUNATEMPPELI | Rauhallinen yleinen sauna Tampereella", "2027-01-31", ({text, verify, group}) => {
     // Distinct product at Kaupinoja (own operator Saunatemppeli, own
     // ticket), never merged into Kaupinoja hours. Operator page pins

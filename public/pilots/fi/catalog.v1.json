@@ -10082,10 +10082,10 @@
           "pools": [],
           "amenities": {
             "sauna": {
-              "available": false,
+              "available": true,
               "source": {
                 "url": "https://www.holidayclubresorts.com/fi/etusivu/uutiset/Saariselankylpylaremontti/",
-                "checkedAt": "2026-12-12T04:52:32.000Z"
+                "checkedAt": "2026-12-07T17:43:22.149Z"
               }
             },
             "hotTub": {
@@ -16934,7 +16934,7 @@
       ]
     },
     {
-      "id": "fi-jurttasauna-tampere",
+      "id": "fi-saunatemppeli-tampere",
       "name": "Saunatemppeli",
       "municipality": "Tampere",
       "municipalityCode": "837",
@@ -16945,7 +16945,7 @@
       ],
       "sections": [
         {
-          "id": "fi-jurttasauna-tampere",
+          "id": "fi-saunatemppeli-tampere",
           "name": "Saunatemppeli",
           "website": "https://www.saunatemppeli.fi/",
           "environment": "indoor",
@@ -20293,18 +20293,6 @@
               "to": "2027-01-01",
               "kind": "entry",
               "intervals": []
-            },
-            {
-              "from": "2027-01-06",
-              "to": "2027-01-06",
-              "kind": "swim",
-              "unconfirmed": true
-            },
-            {
-              "from": "2027-01-06",
-              "to": "2027-01-06",
-              "kind": "entry",
-              "unconfirmed": true
             }
           ],
           "notices": [],
@@ -41137,7 +41125,7 @@
                 "checkedAt": "2026-12-07T17:54:55.179Z"
               },
               "validFrom": "2026-12-07",
-              "validTo": "2027-01-31",
+              "validTo": "2026-12-22",
               "week": [
                 [
                   {
@@ -41182,44 +41170,11 @@
                   }
                 ]
               ],
-              "notes": [
-                "Vuoden 2027 vuoroja ei ole erikseen julkaistu (yleiset vuorot julkaistu vuodelle 2026) — tarkista tammikuussa."
-              ]
+              "notes": []
             }
           ],
           "holidays": [],
-          "exceptions": [
-            {
-              "from": "2026-12-24",
-              "to": "2026-12-26",
-              "kind": "swim",
-              "unconfirmed": true
-            },
-            {
-              "from": "2026-12-31",
-              "to": "2026-12-31",
-              "kind": "swim",
-              "unconfirmed": true
-            },
-            {
-              "from": "2027-01-01",
-              "to": "2027-01-01",
-              "kind": "swim",
-              "unconfirmed": true
-            },
-            {
-              "from": "2027-01-06",
-              "to": "2027-01-06",
-              "kind": "swim",
-              "unconfirmed": true
-            },
-            {
-              "from": "2026-12-23",
-              "to": "2026-12-23",
-              "kind": "swim",
-              "unconfirmed": true
-            }
-          ],
+          "exceptions": [],
           "notices": [],
           "pools": [
             {
@@ -41273,7 +41228,7 @@
           "sources": {
             "hours": {
               "url": "https://www.luumaki.fi/fi/palvelut/palvelukeskus/allasosasto",
-              "checkedAt": "2026-12-12T05:12:00.000Z"
+              "checkedAt": "2026-12-07T17:54:55.179Z"
             },
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505934",
