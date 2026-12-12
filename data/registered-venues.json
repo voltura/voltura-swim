@@ -13833,6 +13833,74 @@
   },
   {
     "id": "midnattssolsbadet",
+    "visitPages": [
+      {
+        "url": "https://kiruna.se/midnattssolsbadet/arkiv/driftstorningar/driftstorningar/2026-09-07-kallpool-pa-relaxavdelning-avstangd.html",
+        "title": "Driftinformation för relaxen",
+        "selector": "main h1",
+        "requiredText": "^Kallpool på relaxavdelning avstängd$",
+        "rules": [
+          {
+            "selector": "main p.font-description",
+            "pattern": "^Kallpoolen på relaxavdelningen är avstängd på grund av tekniska problem[.]$",
+            "text": "Relaxens kallpool är tillfälligt avstängd."
+          }
+        ],
+        "linkedFrom": "https://kiruna.se/midnattssolsbadet/arkiv/driftstorningar.html"
+      },
+      {
+        "url": "https://kiruna.se/midnattssolsbadet/startsida/bad/priser-och-oppettider.html",
+        "title": "Motionssim och banbokningar",
+        "selector": "main h1",
+        "requiredText": "^Priser och öppettider$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Måndag: 15[.]00-19[.]30 [(]4 banor abonnerade 16[.]00-18[.]00[)]$",
+            "text": "Motionssim: fyra banor är bokade måndag 16.00-18.00.",
+            "lineCount": 2
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Onsdag: 06[.]30-19[.]30 [(]4 banor abonnerade 18[.]00-19[.]30[)]$",
+            "text": "Motionssim: fyra banor är bokade onsdag 18.00-19.30.",
+            "lineCount": 2
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Torsdag: 06[.]30-19[.]30 [(]4 banor abonnerade 17[.]00-18[.]00[)]$",
+            "text": "Motionssim: fyra banor är bokade torsdag 17.00-18.00.",
+            "lineCount": 2
+          }
+        ]
+      },
+      {
+        "url": "https://kiruna.se/stadsomvandling/startsida/invanare/aktuella-projekt/badhus.html",
+        "title": "Kommunens bassängbeskrivning",
+        "selector": "main h1",
+        "requiredText": "^Badhus$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Motionsbassängen är anpassad för träning, simundervisning och tävlingsverksamhet[.] Bassängen är 25 meter lång och 20 meter bred, har åtta banor och ett vattendjup på 1,20 till 2 meter[.]",
+            "text": "Motionsbassängens djup är 1,20–2,00 m."
+          }
+        ]
+      },
+      {
+        "url": "https://kiruna.se/midnattssolsbadet/startsida/bad/bassanger.html",
+        "title": "Bassängernas mått",
+        "selector": "main h1",
+        "requiredText": "^Bassänger$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Bredvid hopp- och lekbassängen finns det en multibassäng med höj-och sänkbar botten, djupet kan vi anpassa från 0-2m efter behov[.].*som lekbassäng och då på cirka 80 cm djup[.]$",
+            "text": "Multibassäng 1 har ställbart djup 0–2 m, cirka 0,8 m vid lekbad."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://kiruna.se/midnattssolsbadet/startsida/bad/trivselregler.html",
@@ -41722,6 +41790,30 @@
     "visitPages": [
       {
         "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/svegsbadet.html",
+        "title": "Bastusittning och privat bad",
+        "selector": "main h1",
+        "requiredText": "^Svegsbadet$",
+        "rules": [
+          {
+            "selector": "main p:contains(Förbokas i receptionen)",
+            "pattern": "^Förbokas i receptionen eller via webbplatsen[.]$",
+            "text": "Bastusittning (aufguss) förbokas i receptionen eller på operatörens webbplats."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Pris: Ordinarie entré plus 20 kronor för bastusittning[.]$",
+            "text": "Bastusittning kostar 20 kr utöver ordinarie entré."
+          },
+          {
+            "selector": "main p:contains(Hallen hyrs utöver)",
+            "pattern": "^Hallen hyrs utöver ordinarie öppettider[.] Personal finns på plats[.] Pris:1500 kronor per timme[.]$",
+            "text": "Privat simhallshyra utanför ordinarie öppettider: 1 500 kr/timme, med personal på plats.",
+            "lineCount": 2
+          }
+        ]
+      },
+      {
+        "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/svegsbadet.html",
         "title": "Ordningsregler och säkerhetsföreskrifter",
         "selector": "main h1",
         "requiredText": "^Svegsbadet$",
@@ -44229,6 +44321,24 @@
   {
     "id": "almunge-simhall",
     "visitPages": [
+      {
+        "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/almunge-simhall/",
+        "title": "Bassängmått och kapacitet",
+        "selector": "main h1",
+        "requiredText": "^Almunge simhall$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Bassängen är 12 x 5,5 meter med 70[–-]170 centimeter djup[.]",
+            "text": "Bassängen är 12 × 5,5 m och 0,70–1,70 m djup."
+          },
+          {
+            "selector": "main p",
+            "pattern": "Bassängen är begränsad till 30 personer[.]$",
+            "text": "Bassängen tar högst 30 personer."
+          }
+        ]
+      },
       {
         "url": "https://www.uppsala.se/kultur-idrott-fritid/boka/prislista/",
         "title": "Kommunens pris för privat hyra",
@@ -48446,6 +48556,40 @@
   },
   {
     "id": "farna-herrgard-spa",
+    "visitPages": [
+      {
+        "url": "https://farnaherrgard.se/behandlingar/barn-pa-spa/",
+        "title": "Barntider och barnpriser",
+        "selector": "main h1",
+        "requiredText": "^Barn på spa$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Tisdag–torsdag kl[.] 09[.]00–11[.]30 Pris: 175 kr/barn [(]under 13 år[)]",
+            "text": "Ordinarie barntid tis–tors 09.00–11.30: 175 kr per barn under 13 år."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Fredag–söndag kl[.] 09[.]00–11[.]30 Pris: 275 kr/barn [(]under 13 år[)]$",
+            "text": "Ordinarie barntid fre–sön 09.00–11.30: 275 kr per barn under 13 år."
+          }
+        ]
+      },
+      {
+        "url": "https://farnaherrgard.se/spa/dagspa/",
+        "title": "Kvällspa",
+        "selector": "main h1",
+        "requiredText": "^Våra Dagspa$",
+        "rules": [
+          {
+            "selector": "main .text:has(> h3:contains(Kvällspa)) > p",
+            "pattern": "^Tid: Fredagar & lördagar kl[.] 18[.]30–22[.]00 Pris: 695 kr per person$",
+            "text": "Kvällspa: ordinarie fre–lör 18.30–22.00, 695 kr per person. Förbokas; se operatörens vinteruppehåll och undantag.",
+            "lineCount": 2
+          }
+        ]
+      }
+    ],
     "hoursCalendarUrl": "https://boka.farnaherrgard.se/sv/extras/44452fa7-05fc-44f5-ae39-549738588d8e",
     "spaAmenityPages": [
       {
@@ -53787,6 +53931,26 @@
     "visitPages": [
       {
         "url": "https://www.hotelskansen.com/spa/oppettider-spa/",
+        "title": "Barntider på relaxen",
+        "selector": "div.text h2",
+        "requiredText": "^Öppettider relaxavdelning Hotel Skansen Öland$",
+        "rules": [
+          {
+            "selector": "div.text > p:has(> strong:contains(Barntider i relaxavdelningen))",
+            "pattern": "^Barntider i relaxavdelningen, för blöjfria ?barn under 13 år +Varje dag 09[.]00-13[.]00$",
+            "text": "Blöjfria barn under 13 år: dagligen 09.00–13.00 i relaxavdelningen.",
+            "lineCount": 3
+          },
+          {
+            "selector": "div.text > p:contains(Alla barn under 16 år)",
+            "pattern": "Alla barn under 16 år ska besöka relaxavdelningen i sällskap med vuxen[.]$",
+            "text": "Besökare under 16 år behöver ha en vuxen med sig i relaxavdelningen."
+          }
+        ],
+        "linkedFrom": "https://www.hotelskansen.com/spa/dagspa/"
+      },
+      {
+        "url": "https://www.hotelskansen.com/spa/oppettider-spa/",
         "linkedFrom": "https://www.hotelskansen.com/spa/dagspa/",
         "selector": "div.text h2",
         "requiredText": "^Öppettider relaxavdelning Hotel Skansen Öland$",
@@ -54590,7 +54754,8 @@
       "heading": "SPA",
       "valueOnly": true,
       "prefixes": {
-        "Klöverformad inomhuspool": "Klöverformad pool "
+        "Klöverformad inomhuspool": "Klöverformad pool ",
+        "Japansk stilla inomhuspool": "Japansk stilla pool "
       }
     },
     "spaAmenityPages": [
@@ -54653,6 +54818,10 @@
       12.838423
     ],
     "pools": [
+      {
+        "name": "Japansk stilla inomhuspool",
+        "kind": "leisure"
+      },
       {
         "name": "Klöverformad inomhuspool",
         "kind": "leisure"
