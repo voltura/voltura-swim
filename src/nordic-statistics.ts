@@ -3,7 +3,7 @@ import { translate, type Language } from "./i18n";
 import { marketStatistics } from "./live-catalogue";
 import { geographyForMarket } from "./market-geography";
 import { availableMarkets, localizedMarketName, marketChooser, marketFlag, type Market } from "./markets";
-import { emptyCounts, sumCounts, type Counts, type Statistics } from "./pool-statistics";
+import { emptyCounts, sumCounts, type Counts, type Statistics } from "./model";
 
 export const isStatistics = () => new URLSearchParams(location.search).get("view") === "statistics";
 const metrics = ["listedPools", "spa", "sauna", "hotTub"] as const;

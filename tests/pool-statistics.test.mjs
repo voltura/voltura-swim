@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { geographyForMarket } from "../src/market-geography.ts";
-import { poolStatistics, sumCounts, validStatistics } from "../src/pool-statistics.ts";
+import { poolStatistics, sumCounts, validStatistics } from "../src/model.ts";
 
 test("statistics count venues once per confirmed amenity, including mixed evidence", () => {
   const section = available => ({ amenities: { sauna: { available } } });

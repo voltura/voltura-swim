@@ -1,10 +1,9 @@
-import { poolStatistics, validStatistics } from "./pool-statistics.ts";
 import { activeMarket, publishedMarkets, type Market } from "./markets.ts";
 import { isCatalogue } from "./catalogue-schema.mjs";
 import { base } from "./html";
 import { cachedRelease, saveRelease } from "./release-cache";
 import type { Language } from "./i18n";
-import { backfillReviewedSpas } from "./model";
+import { backfillReviewedSpas, poolStatistics, validStatistics } from "./model";
 
 const pilot = activeMarket !== "se" && !publishedMarkets.includes(activeMarket);
 const local = import.meta.env.DEV || pilot;
@@ -50,7 +49,7 @@ export async function marketStatistics(market: Market) {
   const localMarket = import.meta.env.DEV || market !== "se" && !publishedMarkets.includes(market);
   const index = localMarket ? undefined : await facilityIndex(market);
   if (index && validStatistics(index.statistics, index.count)) return index.statistics;
-  // Older immutable releases predate the aggregate index.
+  // Sweden and older Nordic releases only publish IDs. Read that exact release.
   if (!localMarket && !index) throw Error("Unavailable index");
   const directory = index ? releaseDirectory(hostedRoot(market), index.release.release)
     : base + (market === "se" ? "data/" : "pilots/" + market + "/");

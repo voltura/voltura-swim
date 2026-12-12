@@ -1,4 +1,4 @@
-import { poolStatistics, sumCounts } from "./pool-statistics.ts";
+import { poolStatistics, sumCounts } from "./model.ts";
 import { activeMarket } from "./markets.ts";
 import { localClock } from "./availability";
 import { countyForMunicipality, counties, countyName, municipalities, municipalityForPath, municipalityPagePath } from "./geography";
