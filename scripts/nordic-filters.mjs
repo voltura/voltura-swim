@@ -1,3 +1,4 @@
+import { mariebadDocuments, verifyMariebadDocument } from "./aland-mariebad-documents.mjs";
 import { fetchFinnishPage } from "./fi-browser-source.mjs";
 import { validateMarketCatalogue } from "./market-catalogue.mjs";
 import { spaFilterSources, applySpaFilters } from "./fi-spa-filters.mjs";
@@ -28,21 +29,34 @@ export async function refreshNordicFilters({ candidate, facility, index, checked
   }
   if (municipalFilters?.access) filterSources.push({ url: municipalFilters.access.url, access: municipalFilters.access });
   for (const page of amenityPages(market,facility)) {
-    filterSources.push({url:page.url, page, apply:applyAmenityPage, adapter:"amenityPage"});
+    filterSources.push({ url: page.url, page: market === "ax" ? { ...page, verifyProof: true } : page,
+      apply: applyAmenityPage, adapter: "amenityPage" });
+  }
+  for (const document of mariebadDocuments(market, facility)) {
+    filterSources.push({ url: document.url, document, adapter: "mariebadDocument" });
   }
   for (const page of spaFilterSources(market, facility)) {
     filterSources.push({url:page.url, page, apply:applySpaFilters, adapter:"finnishSpaFilters"});
   }
   const failures = {no:norwegianFailures,is:icelandFailures,fi:finnishFailures,dk:danishFailures}[market];
-  for (const { url: factsUrl, access, page, apply, adapter } of filterSources) {
+  for (const { url: factsUrl, access, page, apply, adapter, document } of filterSources) {
     if (plan) {
       const descriptor = finnishFilters || aarhusFilters;
-      const keys = access ? ["accessible"] : page?.keys ?? municipalFilters?.keys ??
+      const keys = document ? [document.key] : access ? ["accessible"] : page?.keys ?? municipalFilters?.keys ??
         (descriptor && Object.keys({ ...descriptor.amenities, ...descriptor.absent }));
       plan(page?.sectionId ?? section.id, "filters", adapter ?? (finnishFilters ? "finnishPoolFilters" : "danishFilters"), factsUrl, keys);
       continue;
     }
     if (!canStartSource()) return false;
+    if (document) {
+      if (ordinaryDownload) {
+        await tryNordicSource(facility.name + " · filters · " + factsUrl, async () => {
+          await verifyMariebadDocument(document, fetchImpl);
+          return true;
+        }, failures, report);
+      }
+      continue;
+    }
     const verified = await tryNordicSource(`${facility.name} · filters · ${factsUrl}`, async () => {
       const draft = structuredClone(facility);
       const html = await sharedDownload(factsUrl, (page || finnishFilters || municipalFilters || spaFilters) && ordinaryDownload

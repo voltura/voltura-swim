@@ -70,5 +70,59 @@
     "url": "https://www.tingvoll.kommune.no/tjenester/natur-kultur-og-fritid/idrettshaller-og-svommehall/tingvoll-svommehall/",
     "reviewBy": "2026-12-15",
     "reason": "The HTTP 200 timetable through December 19 does not resolve the shower closure until further notice in https://www.tingvoll.kommune.no/aktuelt/pressemelding-fra-tingvoll-kommune-pavist-legionella.10155.aspx. Check municipal announcements before the next listed Tuesday session on December 15 for explicit reopening."
+  },
+  {
+    "market": "ax",
+    "section": "ax-folkhalsans-allaktivitetshus",
+    "field": "hours",
+    "mode": "manual",
+    "url": "https://www.folkhalsan.fi/vara-verksamhetsplatser/allaktivitetshuset-i-mariehamn",
+    "reviewBy": "2027-01-12",
+    "reason": "Whole therapy pool hire and courses by reservation. Check Timeworks for an independently published swim timetable before adding hours."
+  },
+  {
+    "market": "ax",
+    "section": "ax-hotell-adlon",
+    "field": "hours",
+    "mode": "manual",
+    "url": "https://www.alandhotels.fi/sv/hotell-adlon/bastu-pool",
+    "reviewBy": "2027-01-12",
+    "reason": "Booking by enquiry. Hotel guest periods do not establish non-resident access. Check for published public booking times."
+  },
+  {
+    "market": "ax",
+    "section": "ax-karingsund-resort",
+    "field": "hours",
+    "mode": "manual",
+    "url": "https://www.karingsund.ax/oppettider",
+    "reviewBy": "2026-12-30",
+    "reason": "The 2026 closure ends on 31 December. The operator lists separate 2027 pool seasons without daily hours. Recheck the outdoor status before year-end."
+  },
+  {
+    "market": "ax",
+    "section": "ax-brudhall",
+    "field": "hours",
+    "mode": "manual",
+    "url": "https://www.brudhall.com/boka-nu/",
+    "reviewBy": "2027-01-12",
+    "reason": "Jacuzzi and sauna by advance booking. Check for independently dated jacuzzi availability."
+  },
+  {
+    "market": "ax",
+    "section": "ax-eckero-camping-stugor",
+    "field": "hours",
+    "mode": "manual",
+    "url": "https://online.bookvisit.com/extras?channelid=1a35337e-9fc3-4dde-be5f-ef7e6516f210&langid=1",
+    "reviewBy": "2027-01-12",
+    "reason": "Both tubs list five two-hour slots without bookable dates. Check the booking calendar before adding public hours."
+  },
+  {
+    "market": "ax",
+    "section": "ax-grelsby-strand",
+    "field": "hours",
+    "mode": "manual",
+    "url": "https://grelsby.ax/",
+    "reviewBy": "2027-01-12",
+    "reason": "Private outdoor tub by enquiry. Check for published dates and prices rather than using hotel or bakery hours."
   }
 ]
