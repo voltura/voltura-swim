@@ -224,3 +224,35 @@ test("Frederikssund and Slangerup only accept classes listed inside their own sc
     assert.deepEqual(section.amenities.classes, { available: true, source: { url, checkedAt } });
   }
 });
+
+test("Copenhagen harbour platforms stay scoped to the named harbour and exact heights", () => {
+  const checkedAt = "2026-12-12T10:58:00.000Z";
+  const facility = structuredClone(catalogue.facilities.find(f => f.id === "dk-fisketorvet"));
+  const section = facility.sections[0];
+  const page = amenityPages("dk", facility).find(p => p.keys.includes("divingTower"));
+  const html = (name, heights) => `<title>Havnebadet ${name} | SvømKBH</title>
+    <h1>Havnebadet ${name}</h1><p>Udspringsplatforme: ${heights}</p>`;
+  section.amenities.divingTower = { available: null };
+  assert.throws(() => applyAmenityPage(page, section, html("Islands Brygge", "1, 3 og 5m"), checkedAt), /identity/);
+  applyAmenityPage(page, section, html("Fisketorvet", "1, 3 og 5m"), checkedAt);
+  assert.deepEqual(section.amenities.divingTower, { available: null });
+  applyAmenityPage(page, section, html("Fisketorvet", "1, 2, og 3m"), checkedAt);
+  assert.deepEqual(section.amenities.divingTower, { available: true, source: { url: section.website, checkedAt } });
+});
+
+test("Falster accepts shared club lessons only while both centres are explicitly covered", () => {
+  const checkedAt = "2026-12-12T10:59:00.000Z";
+  const url = "https://www.svoemvelvaere.dk/info/sv%C3%B8mmeundervisning/1238";
+  const html = scope => `<title>Svømmeundervisning</title><h1>Svømmeundervisning</h1>
+    <p>Svømmeklubben Syd - som har hold for begyndere, øvede og elite i ${scope}</p>`;
+  for (const id of ["dk-svoemmecenter-nordfalster", "dk-svommecenter-falster"]) {
+    const facility = structuredClone(catalogue.facilities.find(f => f.id === id));
+    const section = facility.sections[0];
+    const page = amenityPages("dk", facility).find(p => p.url === url);
+    section.amenities.classes = { available: null };
+    applyAmenityPage(page, section, html("Nordfalster"), checkedAt);
+    assert.deepEqual(section.amenities.classes, { available: null });
+    applyAmenityPage(page, section, html("begge vores svømmecentre"), checkedAt);
+    assert.deepEqual(section.amenities.classes, { available: true, source: { url, checkedAt } });
+  }
+});

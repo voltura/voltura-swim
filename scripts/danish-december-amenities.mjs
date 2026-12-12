@@ -10,6 +10,7 @@ export const danishDecemberPages = [
       hotTub: "a natural sauna and outdoor hot tub",
       gym: "including access to the fitness centre",
       relaxArea: "Sun loungers, hanging chairs and outdoor spa park",
+      cafe: "In the spa bar you can order light dishes and refreshing drinks.",
     },
   }],
   ["dk-brolokke", {
@@ -248,6 +249,7 @@ export const danishDecemberPages = [
     heading: "Dagsgæst på Landal Seawest",
     proof: {
       gym: "Priser - fitness, badeland og kombibilletter",
+      cafe: "serverer vi lækre pizzaer enten på tallerken eller som buffet i Brasseriet.",
     },
   }],
   ["dk-landal-sohojlandet", {
@@ -636,6 +638,7 @@ export const danishDecemberPages = [
       sauna: "Panoramasauna I den 80 grader varme sauna",
       hotTub: "hot pools med massagedyser",
       relaxArea: "indendørs afslapningsområde med hot pools",
+      cafe: "Spisesteder i Aquadome Surf Club Food Court",
     },
   }],
   ["dk-lyseng-svoemmebad", {
@@ -672,6 +675,7 @@ export const danishDecemberPages = [
     heading: "Havnebadet Sluseholmen",
     proof: {
       sauna: "Adgang til sauna: Badekompaniet",
+      divingTower: "Udspringsbro 1,5 og 3m's højde",
     },
   }],
   ["dk-ugerloese-friluftsbad", {
@@ -1545,6 +1549,92 @@ export const danishDecemberPages = [
     heading: "Caféer",
     proof: {
       cafe: "Flintholm Svømmehal har tre caféer med et bredt udvalg af sund mad",
+    },
+  }],
+  ["dk-kellers-park", {
+    website: "https://www.comwell.com/hoteller/comwell-hotel-kellers-park/spa/dagspa",
+    url: "https://www.comwell.com/hoteller/comwell-hotel-kellers-park/spa",
+    title: "Spaophold i Jylland på Kellers Park | Spa fra kun 395 kr. | Comwell",
+    heading: "Spaophold i Jylland: Oplev de nye faciliteter",
+    proof: {
+      sauna: "Urtesauna med æteriske olier",
+      hotTub: "udendørs boblebad på 38 grader",
+      relaxArea: "Udendørs terrasse og afslapningsområde samt salt- og skovlounge",
+      gym: "AquaSpa og fitness har åbent",
+    },
+  }],
+  ["dk-kellers-park", {
+    website: "https://www.comwell.com/hoteller/comwell-hotel-kellers-park/spa/dagspa",
+    url: "https://www.comwell.com/hoteller/comwell-hotel-kellers-park/spa/information-om-dit-spaophold",
+    title: "Vigtig info om dit spaophold på Kellers Park",
+    heading: "Spørgsmål og svar om spaophold på Kellers Park",
+    proof: {
+      cafe: "Nyd et udvalg af drikkevarer og lette frokostanretninger i spaområdet.",
+    },
+  }],
+  ["dk-landal-ronbjerg", {
+    website: "https://www.landal.dk/park/ronbjerg/dagsgaester",
+    url: "https://www.landal.dk/park/ronbjerg/pa-og-omkring-ferieparken",
+    title: "Landal | Rønbjerg | Faciliteter",
+    heading: "Aktiviteter Feriepark Rønbjerg",
+    proof: {
+      sauna: "koldtvandskaret efterfulgt af en tur i saunaen",
+    },
+  }],
+  ["dk-fisketorvet", {
+    url: "https://svoemkbh.kk.dk/swimming-facilities/harbour/harbour-pools/fisketorvet",
+    title: "Havnebadet Fisketorvet | SvømKBH",
+    heading: "Havnebadet Fisketorvet",
+    proof: {
+      divingTower: "Udspringsplatforme: 1, 2, og 3m",
+    },
+  }],
+  ["dk-islands-brygge", {
+    url: "https://svoemkbh.kk.dk/swimming-facilities/harbour/harbour-pools/islands-brygge",
+    title: "Havnebadet Islands Brygge | SvømKBH",
+    heading: "Havnebadet Islands Brygge",
+    proof: {
+      divingTower: "Udspringsplatforme: 1, 3 og 5m",
+    },
+  }],
+  ["dk-svoemmecenter-nordfalster", {
+    website: "https://www.svoemvelvaere.dk/%C3%A5bningstider/1155",
+    url: "https://www.svoemvelvaere.dk/nordfalstersv%C3%B8mmecenter/911",
+    title: "Nordfalster Svømmecenter",
+    heading: "Vi byder på masser af sjov til hele familien",
+    proof: {
+      accessible: "Vi har både mobil lift og en brugervenlig “lang trappe”",
+      sauna: "traditionel sauna, infrarød sauna, tyrkisk bad",
+      divingTower: "Hop fra 1 eller 3 meter vippen",
+    },
+  }],
+  ["dk-svommecenter-falster", {
+    website: "https://www.guldborgsund.dk/borger/kultur-idraet-og-oplevelser/fritid-og-idraet/svoemmehaller",
+    url: "https://www.svoemvelvaere.dk/sv%C3%B8mmecenterfalster/1106",
+    title: "Svømmecenter Falster",
+    heading: "Oplev vandglæde og velvære under ét tag",
+    proof: {
+      accessible: "nem adgang for kørestolsbrugere og barnevogne.",
+      cafe: "Café Plask, som har udsigt over bassinerne.",
+      hotTub: "66 meter lang vandrutsjebane, spabad",
+    },
+  }],
+  ["dk-svoemmecenter-nordfalster", {
+    website: "https://www.svoemvelvaere.dk/%C3%A5bningstider/1155",
+    url: "https://www.svoemvelvaere.dk/info/sv%C3%B8mmeundervisning/1238",
+    title: "Svømmeundervisning",
+    heading: "Svømmeundervisning",
+    proof: {
+      classes: "Svømmeklubben Syd - som har hold for begyndere, øvede og elite i begge vores svømmecentre",
+    },
+  }],
+  ["dk-svommecenter-falster", {
+    website: "https://www.guldborgsund.dk/borger/kultur-idraet-og-oplevelser/fritid-og-idraet/svoemmehaller",
+    url: "https://www.svoemvelvaere.dk/info/sv%C3%B8mmeundervisning/1238",
+    title: "Svømmeundervisning",
+    heading: "Svømmeundervisning",
+    proof: {
+      classes: "Svømmeklubben Syd - som har hold for begyndere, øvede og elite i begge vores svømmecentre",
     },
   }],
 ];
