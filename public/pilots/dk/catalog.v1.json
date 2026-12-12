@@ -53894,7 +53894,7 @@
     {
       "id": "dk-strandpark-wellness",
       "name": "Strandpark Wellness",
-      "directory": "https://www.scandichotels.com/da/hoteller/danmark/kobenhavn/scandic-cph-strandpark/wellness",
+      "directory": "https://www.scandichotels.com/da/hoteller/scandic-cph-strandpark/wellness",
       "municipality": "Tårnby",
       "municipalityCode": "185",
       "operator": "Scandic Hotels",
@@ -53952,7 +53952,7 @@
               ],
               "notes": [],
               "source": {
-                "url": "https://www.scandichotels.com/da/hoteller/danmark/kobenhavn/scandic-cph-strandpark/wellness",
+                "url": "https://www.scandichotels.com/da/hoteller/scandic-cph-strandpark/wellness",
                 "checkedAt": "2026-12-08T00:17:53.503Z"
               }
             }
@@ -54006,7 +54006,7 @@
             "sauna": {
               "available": true,
               "source": {
-                "url": "https://www.scandichotels.com/da/hoteller/danmark/kobenhavn/scandic-cph-strandpark/wellness",
+                "url": "https://www.scandichotels.com/da/hoteller/scandic-cph-strandpark/wellness",
                 "checkedAt": "2026-12-08T00:17:53.503Z"
               }
             },
@@ -54022,7 +54022,7 @@
             "relaxArea": {
               "available": true,
               "source": {
-                "url": "https://www.scandichotels.com/da/hoteller/danmark/kobenhavn/scandic-cph-strandpark/wellness",
+                "url": "https://www.scandichotels.com/da/hoteller/scandic-cph-strandpark/wellness",
                 "checkedAt": "2026-12-08T00:17:53.503Z"
               }
             }
@@ -54031,23 +54031,23 @@
           "booking": [
             {
               "title": "Book wellnessadgang",
-              "url": "https://www.scandichotels.com/da/hoteller/danmark/kobenhavn/scandic-cph-strandpark/wellness"
+              "url": "https://www.scandichotels.com/da/hoteller/scandic-cph-strandpark/wellness"
             }
           ],
           "name": "Strandpark Wellness",
           "address": "Amager Strandvej 401, 2770 Kastrup",
-          "website": "https://www.scandichotels.com/da/hoteller/danmark/kobenhavn/scandic-cph-strandpark/wellness",
+          "website": "https://www.scandichotels.com/da/hoteller/scandic-cph-strandpark/wellness",
           "environment": "indoor",
           "spaName": "Strandpark Wellness",
-          "spaSource": "https://www.scandichotels.com/da/hoteller/danmark/kobenhavn/scandic-cph-strandpark/wellness",
+          "spaSource": "https://www.scandichotels.com/da/hoteller/scandic-cph-strandpark/wellness",
           "reservationOnly": true,
           "sources": {
             "facts": {
-              "url": "https://www.scandichotels.com/da/hoteller/danmark/kobenhavn/scandic-cph-strandpark/wellness",
+              "url": "https://www.scandichotels.com/da/hoteller/scandic-cph-strandpark/wellness",
               "checkedAt": "2026-12-08T00:17:53.503Z"
             },
             "hours": {
-              "url": "https://www.scandichotels.com/da/hoteller/danmark/kobenhavn/scandic-cph-strandpark/wellness",
+              "url": "https://www.scandichotels.com/da/hoteller/scandic-cph-strandpark/wellness",
               "checkedAt": "2026-12-08T00:17:53.503Z"
             },
             "poolMeasurements": {
@@ -54058,7 +54058,7 @@
           "photos": [
             {
               "url": "https://imagevault.scandichotels.com/publishedmedia/daicwg27azk2bkra53to/Scandic_CPH_Strandpark_wellness_walking-_wide.jpg",
-              "source": "https://www.scandichotels.com/da/hoteller/danmark/kobenhavn/scandic-cph-strandpark/wellness",
+              "source": "https://www.scandichotels.com/da/hoteller/scandic-cph-strandpark/wellness",
               "caption": "Wellnesspool hos Scandic CPH Strandpark"
             },
             {
@@ -54073,7 +54073,7 @@
             "links": [
               {
                 "title": "Åbningstider og dagsadgang",
-                "url": "https://www.scandichotels.com/da/hoteller/danmark/kobenhavn/scandic-cph-strandpark/wellness"
+                "url": "https://www.scandichotels.com/da/hoteller/scandic-cph-strandpark/wellness"
               }
             ],
             "notes": [
@@ -55798,7 +55798,7 @@
         "https://www.taarnby.dk/kultur-og-fritid/vandet-i-byen/kastrup-sobad/",
         "https://www.oplevtaarnby.dk/brugbyen/kastrups%C3%B8bad/1350",
         "https://www.idan.dk/media/sqsbhebq/vandtid-i-taarnby-kommune_med-forside-og-bilag.pdf#page=21",
-        "https://www.scandichotels.com/da/hoteller/danmark/kobenhavn/scandic-cph-strandpark/wellness",
+        "https://www.scandichotels.com/da/hoteller/scandic-cph-strandpark/wellness",
         "https://www.strawberryhotels.com/hotels/denmark/kastrup/clarion-hotel-copenhagen-airport/",
         "https://nimat.dk/aabningstider/",
         "https://www.taarnby.dk/kultur-og-fritid/vandet-i-byen/svommehaller/kastrup-svommehal/lukkedage/"

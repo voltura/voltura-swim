@@ -1,6 +1,7 @@
 import { validateMarketCatalogue } from "./market-catalogue.mjs";
 import { icelandPools } from "./iceland-pool-hours-registry.mjs";
 import { aarsId, isAarsSuccessor } from "./aars-successor.mjs";
+import { migrateStrandpark } from "./danish-strandpark.mjs";
 import { applyDanishLocation } from "./danish-reviewed-locations.mjs";
 import { danish42CohortIds, exactReviewedDanish42Destination } from "./danish-42-identity.mjs";
 import { allowNordreFolloVisitorReview } from "./nordrefollo-visitor-facts.mjs";
@@ -187,6 +188,8 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
     }
     if (candidate.market === "dk" && seed.market === "dk" &&
         applyDanishLocation(facility, section, reviewedEntry, checkedAt)) changed = true;
+    if (candidate.market === "dk" && seed.market === "dk" &&
+        migrateStrandpark(candidate, facility, section, reviewedEntry)) changed = true;
     const icelandAdapter = candidate.market === "is" && reviewed
       ? icelandPools.find(entry=>entry.id===facility.id) : undefined;
     if (!matchesReviewedIcelandDestination(icelandAdapter,facility,section,reviewedEntry?.facility,reviewed)) {

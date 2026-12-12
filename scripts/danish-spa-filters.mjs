@@ -1,3 +1,4 @@
+import { strandparkFilters } from "./danish-strandpark.mjs";
 import { load } from "cheerio";
 
 const normalize = text => text.replace(/\s+/gu, " ").trim();
@@ -66,6 +67,8 @@ function readManon($) {
 }
 
 export function danishSpaFilterSource(market, facility, section) {
+  if (market === "dk" && strandparkFilters.matches(facility, section) &&
+      section.website === strandparkFilters.url && section.spaSource === section.website) return strandparkFilters;
   const evidence = venues.get(facility.id);
   if (!evidence || market !== "dk" || facility.name !== evidence.name || facility.municipalityCode !== evidence.code ||
       facility.operator !== evidence.operator || facility.sections.length !== 1 || section.id !== facility.id ||
@@ -75,6 +78,14 @@ export function danishSpaFilterSource(market, facility, section) {
 
 export function applyDanishSpaFilters(venue, section, html, checkedAt) {
   const $ = load(html);
+  if (venue === strandparkFilters) {
+    for (const [key, supported] of Object.entries(venue.read($).amenities)) {
+      const prior = section.amenities[key];
+      if (supported && prior?.available == null && !prior?.source)
+        section.amenities[key] = { available: true, source: { url: venue.url, checkedAt } };
+    }
+    return;
+  }
   const canonical = $('link[rel="canonical"]');
   if ($("h1").toArray().filter(node => normalize($(node).text()) === venue.title).length !== 1 ||
       canonical.length > 1 || (canonical.length > 0 || !venue.allowMissingCanonical) && canonical.attr("href") !== venue.url) {

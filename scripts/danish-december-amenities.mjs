@@ -1637,4 +1637,23 @@ export const danishDecemberPages = [
       classes: "Svømmeklubben Syd - som har hold for begyndere, øvede og elite i begge vores svømmecentre",
     },
   }],
+  ["dk-gigantium-svoemmehal", {
+    website: "https://gigantium.dk/svoemmehal/",
+    url: "https://gigantium.dk/vand-wellness/",
+    title: "Vand & Wellness – Gigantium",
+    heading: "Faciliteter",
+    proof: {
+      divingTower: "Du kan hoppe fra fem-meter-vippen",
+      classes: "tilmelde dig en af vores mange træningshold, som består af alt fra hyggelig babysvømning til benhård intervaltræning i vand",
+    },
+  }],
+  ["dk-frederiksberg-svoemmehal", {
+    website: "https://frederiksbergbadene.frederiksberg.dk/frederiksberg-svoemmehal",
+    url: "https://frederiksbergbadene.frederiksberg.dk/frederiksberg-svoemmehal/faciliteter/vipper",
+    title: "Vipper",
+    heading: "Vipper",
+    proof: {
+      divingTower: "I 25 meter-hallen er der en 1 meter-vippe, en 3 meter-vippe og en 5 meter-platform.",
+    },
+  }],
 ];
