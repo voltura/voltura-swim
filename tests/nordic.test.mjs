@@ -1171,9 +1171,15 @@ test("Hirtshals refresh uses public swim hours and excludes Friday Saunagus", as
     </div>`;
   const now = new Date("2026-12-11T12:00:00+01:00");
   const singleVenue = { ...snapshot, cardThumbnails: undefined, facilities: [facility] };
-  const refreshed = await refreshNordicCatalogue(singleVenue, { now, fetchImpl: danishFetch({ [url]: html }), report: assert.fail });
+  const refreshed = await refreshNordicCatalogue(singleVenue, { now, fetchImpl: danishFetch({
+    [url]: html,
+    "https://hiric.dk/cafeteria/cafeteria-menu/": "<title>Cafeteria Menu - Hirtshals idrætscenter</title><h1>Cafeteria Menu</h1><p>Vores helt klassiske cafeteria menu.</p>",
+    "https://hiric.dk/fitnesscenter/": "<title>Fitnesscenter, træningscenter, styrketræning, Hirtshals</title><p>cross-trainers og styrketræningsudstyr</p>",
+  }), report: assert.fail });
   const section = refreshed.facilities[0].sections[0];
   assert.equal(section.amenities.accessible.available, true);
+  assert.equal(section.amenities.cafe.available, true);
+  assert.equal(section.amenities.gym.available, true);
   assert.deepEqual(section.hours[0].week, [[], [], [{ start: 1110, end: 1200 }],
     [{ start: 1170, end: 1260 }], [], [], [{ start: 630, end: 765 }]]);
   assert.deepEqual(section.sources.hours, { url, checkedAt: now.toISOString() });

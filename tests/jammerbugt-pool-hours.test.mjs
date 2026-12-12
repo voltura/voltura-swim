@@ -16,6 +16,8 @@ const seed = await read("../public/pilots/dk/catalog.v1.json");
 seed.facilities = seed.facilities.filter(f => jammerbugtPools.some(v => v.id === f.id));
 delete seed.cardThumbnails;
 const [aaby, fj, jets] = jammerbugtPools;
+const fjGym = "https://icjb.dk/motionscenter/";
+fixtures[fjGym] = "<title>Motionscenter i Fjerritslev, Nordjylland | Styrke og cardio</title>";
 const christmas = "https://dgihusetaabybro.dk/aabningstider/";
 const now = new Date("2026-12-10T23:40:00Z");
 const get = (snapshot, venue) => snapshot.facilities.find(f => f.id === venue.id);
@@ -40,8 +42,8 @@ async function refresh(input = seed, { rewrite, reject, at = now } = {}) {
 
 test("Jammerbugt imports three public operator editions, preserving unrelated data and the Aabybro year-bound holiday scope", async () => {
   const { output, calls, report } = await refresh();
-  assert.deepEqual(new Set(calls), new Set([...jammerbugtPools.map(v => v.url), christmas]));
-  assert.equal(calls.length, 4);
+  assert.deepEqual(new Set(calls), new Set([...jammerbugtPools.map(v => v.url), christmas, fjGym]));
+  assert.equal(calls.length, 5);
   assert.deepEqual(report, []);
   for (const v of jammerbugtPools) {
     assert.equal(danishPools.filter(row => row.id === v.id).length, 1);
