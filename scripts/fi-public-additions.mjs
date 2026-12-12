@@ -1,14 +1,25 @@
 import { isDeepStrictEqual } from "node:util";
 import { load } from "cheerio";
 import { assertEdition, normalized, parseInterval, applyOffset, exceptionListForKind, finHolidayDays } from "./finnish-pool-hours-shared.mjs";
-import { fetchNordicSource } from "./nordic-source-resilience.mjs";
-import { sourceChecks } from "./source-response.mjs";
-
-const petrelius = "https://www.turku.fi/petreliuksen-uimahalli";
+import { fetchFinnishPage, petrelius } from "./fi-browser-source.mjs";
 const day = value => value ? value.split(",").map(parseInterval) : [];
 const from = "2026-12-11";
 const firstHoliday = "2026-12-22";
 const epiphany = "2027-01-06";
+
+// A previous multi-day closure may now appear as separate dated entries.
+// Require exact proof for every day, including kind and any prior metadata.
+function retainsException(row, exceptions) {
+  if (exceptions.some(next => isDeepStrictEqual(row, next))) return true;
+  if (row.intervals?.length !== 0 || !(row.from < row.to)) return false;
+  const days = (Date.parse(row.to) - Date.parse(row.from)) / 86400000 + 1;
+  if (!Number.isInteger(days) || days < 2 || days > exceptions.length) return false;
+  for (let i = 0; i < days; i++) {
+    const date = new Date(Date.parse(row.from) + i * 86400000).toISOString().slice(0, 10);
+    if (!exceptions.some(next => isDeepStrictEqual({ ...row, from: date, to: date }, next))) return false;
+  }
+  return true;
+}
 
 function programme(id, url, title, through, read, options = {}) {
   function verify(test, reason = "programme") {
@@ -29,7 +40,7 @@ function programme(id, url, title, through, read, options = {}) {
           parsed.hours.some(next => next.kind === old.kind && next.validTo >= old.validTo &&
             isDeepStrictEqual(next.week,old.week) &&
             isDeepStrictEqual(next.notes ?? [],old.notes ?? []))) &&
-        (section.exceptions ?? []).every(row => parsed.exceptions.some(next => isDeepStrictEqual(row,next)));
+        (section.exceptions ?? []).every(row => retainsException(row, parsed.exceptions));
     },
     parse(html, source, venue, extraHtml) {
       assertEdition(source, through);
@@ -160,31 +171,8 @@ const ikaalinen = programme("fi-ikaalisten-kylpyla",
 
 // A normal GET repeatedly timed out on Windows and Lenovo. Browser navigation on
 // Lenovo reached the exact canonical HTTPS page, including its public holiday modal.
-async function turkuDownload({fetchImpl}) {
-  try {
-    return await fetchNordicSource(petrelius,{fetchImpl,retries:0});
-  } catch (error) {
-    if (error.name !== "TimeoutError" || fetchImpl !== globalThis.fetch) throw error;
-  }
-  const {chromium} = await import("playwright");
-  const browser = await chromium.launch({timeout:15000});
-  try {
-    const page = await browser.newPage({serviceWorkers:"block"});
-    await page.route("**/*",route => {
-      const req = route.request();
-      return req.method() === "GET" && req.isNavigationRequest() && req.frame() === page.mainFrame() &&
-        req.url() === petrelius ? route.continue() : route.abort();
-    });
-    const res = await page.goto(petrelius,{waitUntil:"domcontentloaded",timeout:16000});
-    if (res?.status() !== 200 || res.url() !== petrelius || page.url() !== petrelius ||
-        res.request().redirectedFrom() || !/^text\/html\b/iu.test(res.headers()["content-type"] ?? "") ||
-        res.headers().refresh !== undefined || Number(res.headers()["content-length"]) > 12000000)
-      throw Error("Unexpected Petrelius page response");
-    const html = await page.content();
-    if (Buffer.byteLength(html) > 12000000) throw Error("Unexpected Petrelius document size");
-    sourceChecks.publish({key:petrelius,status:200,ok:true});
-    return html;
-  } finally { await browser.close(); }
+function turkuDownload({fetchImpl}) {
+  return fetchFinnishPage(petrelius, {fetchImpl, retries:0});
 }
 
 const turku = programme("fi-petreliuksen-uimahalli",petrelius,"Petreliuksen uimahalli | Turku.fi","2027-01-31",

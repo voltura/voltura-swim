@@ -13709,11 +13709,7 @@
           ],
           "amenities": {
             "sauna": {
-              "available": false,
-              "source": {
-                "url": "https://www.turku.fi/impivaaran-uimahalli",
-                "checkedAt": "2026-12-12T04:44:53.000Z"
-              }
+              "available": null
             },
             "hotTub": {
               "available": null
@@ -50967,11 +50963,7 @@
               }
             },
             "cafe": {
-              "available": false,
-              "source": {
-                "url": "https://www.turku.fi/en/petrelius-swimming-hall/pools-facilities-and-services-petrelius-swimming-hall",
-                "checkedAt": "2026-12-12T05:31:00.000Z"
-              }
+              "available": null
             },
             "babysim": {
               "available": null

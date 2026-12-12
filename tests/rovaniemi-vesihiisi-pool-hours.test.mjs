@@ -68,3 +68,19 @@ test("Vesihiisi keeps the entire last checked record on incomplete, changed, or 
     { at: new Date("2027-01-06T22:00:00Z") },
   ]) assert.deepEqual((await collect(good, change)).facilities[0], good.facilities[0]);
 });
+
+test("Finnish browser fallback only handles the reviewed URLs and failure modes", async () => {
+  const { finnishBrowserFallback, petrelius } = await import("../scripts/fi-browser-source.mjs");
+  const read = url => url;
+  const certificate = { cause: { code: "UNABLE_TO_VERIFY_LEAF_SIGNATURE" } };
+  for (const url of [vesihiisiUrl, vesihiisiEventUrl]) {
+    assert.equal(finnishBrowserFallback(url, certificate, read), url);
+    assert.equal(finnishBrowserFallback(url, { status: 403 }, read), url);
+    assert.equal(finnishBrowserFallback(url, { status: 404 }, read), undefined);
+    assert.equal(finnishBrowserFallback(url + "?other", certificate, read), undefined);
+    assert.equal(finnishBrowserFallback(url.replace("https:", "http:"), certificate, read), undefined);
+  }
+  assert.equal(finnishBrowserFallback(petrelius, { name: "TimeoutError" }, read), petrelius);
+  assert.equal(finnishBrowserFallback(petrelius, certificate, read), undefined);
+  assert.equal(finnishBrowserFallback(petrelius + "/other", { name: "TimeoutError" }, read), undefined);
+});
