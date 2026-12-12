@@ -194,7 +194,19 @@ const specs = [
       "Allasnostin on monitoimialtaalla. Varattavissa on esteettömiä pukuhuoneita, ja käytössä on rollaattoreita sekä suihkutuoleja.",
     ], physicalAmenityKeys:["accessible"], links:[link("Zimmarin altaat, kuvat ja esteettömyyskartoitus",zimmari),link("Zimmarin hinnasto",zimmariTariff)],
     amenities:{sauna:proof(zimmari,at),hotTub:proof(zimmari,at),cafe:proof(zimmari,at),accessible:proof(zimmari,at)},
-    admission:adult(zimmariTariff,at,["Aikuisten kertalippu 8,00 €"],["Hinnasto voimassa 1.10.2026 alkaen.","Alle 5-vuotias maksavan aikuisen mukana ilmaiseksi."])}; } },
+    admission:adult(zimmariTariff,at,["Aikuisten kertalippu 8,00 €","Lapset 5–16-vuotiaat 3,30 €",
+      "Alennusryhmät 5,00 €","Aamu-uinti ti–to klo 6.30–9.00 6,00 €","Perhelippu 19,00 €"],
+      ["Hinnasto voimassa 1.10.2026 alkaen.","Alle 5-vuotias maksavan aikuisen mukana ilmaiseksi."])}; },
+    // Exact offers emitted/recorded before the 2026-12-12 widening: the
+    // adult-only tariff offer (live) and the September bulletin PDF offer
+    // (seed). The guard migrates only these, never an independent offer.
+    legacyAdmission:[
+      {prices:["Aikuisten kertalippu 8,00 €"],
+       terms:["Hinnasto voimassa 1.10.2026 alkaen.","Alle 5-vuotias maksavan aikuisen mukana ilmaiseksi."]},
+      {url:"https://kempele.fi/wp-content/uploads/2026/09/kuntatiedote_syyskuu26_web.pdf",
+       title:"Kertamaksut (hinnasto 1.10.2026 alkaen)",scope:null,
+       prices:["Aikuiset 8,00 €","Alennusryhmät 5,00 €"],
+       terms:["Lasten 5–16-vuotiaiden hinnat ennallaan 1.10.2026 hinnastossa; määrää ei julkaistu tiedotteessa."]}] },
 ];
 
 // Section metadata has several generic basin names today. Keep the approved
@@ -250,13 +262,20 @@ function visitorFields(section, {visitUrl,notes,physicalNotes,physicalAmenityKey
     result.amenities[key] = {available:true,source};
   }
   const oldAdmission = section.admission ?? [];
-  const legacy = legacyAdmission && {...admission,prices:legacyAdmission.prices,terms:legacyAdmission.terms};
+  const legacies = (Array.isArray(legacyAdmission) ? legacyAdmission : legacyAdmission ? [legacyAdmission] : [])
+    .map(legacy => ({url:legacy.url ?? admission.url,checkedAt,
+      title:legacy.title ?? admission.title,
+      ...(legacy.scope === null ? {} : {scope:legacy.scope ?? admission.scope}),
+      prices:legacy.prices,terms:legacy.terms}));
   if (!oldAdmission.length) result.admission = [admission];
-  else if (oldAdmission.length === 1 && oldAdmission[0].url === admission.url &&
-      !Object.keys(oldAdmission[0]).some(k=>!Object.hasOwn(admission,k)) &&
-      (JSON.stringify({...oldAdmission[0],checkedAt}) === JSON.stringify(admission) ||
-       legacy && Date.parse(oldAdmission[0].checkedAt) <= Date.parse(checkedAt) &&
-       JSON.stringify({...oldAdmission[0],checkedAt}) === JSON.stringify(legacy))) result.admission = [admission];
+  else if (oldAdmission.length === 1 &&
+      ((oldAdmission[0].url === admission.url &&
+        !Object.keys(oldAdmission[0]).some(k=>!Object.hasOwn(admission,k)) &&
+        JSON.stringify({...oldAdmission[0],checkedAt}) === JSON.stringify(admission)) ||
+       Date.parse(oldAdmission[0].checkedAt) <= Date.parse(checkedAt) &&
+       legacies.some(legacy => !Object.keys(oldAdmission[0]).some(k=>!Object.hasOwn(legacy,k)) &&
+         JSON.stringify({...oldAdmission[0],checkedAt}) === JSON.stringify(legacy))))
+    result.admission = [admission];
   return {fields:result,sources};
 }
 

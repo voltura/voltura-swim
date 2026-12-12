@@ -113,7 +113,9 @@ const offers = [
       // Correct 7.1 row (school swims resume): migration output always has
       // it; the seed may or may not have been fixed with it yet.
       seedFix:[j("07"),j("07"),row([390,510],[750,1230])] },
-    dates:[...commonDates,[d(26),row([780,1110])],[d(31),row([390,990])],[j("06"),row([780,1230])],[j("07"),siltEarly[3]]],
+    // 26.12 hall 13.00-21.00 (Uimahalli section + holiday block), swim ends
+    // 30 min before close: 13:00-20:30, not the normal Saturday 18:30.
+    dates:[...commonDates,[d(26),row([780,1230])],[d(31),row([390,990])],[j("06"),row([780,1230])],[j("07"),siltEarly[3]]],
     notes:[
       "Urheiluhallien 11.12.2026 tarkistetun tiedon mukaan allashissi on toistaiseksi pois käytöstä. Hallin yleinen allaskuvaus kertoo hissistä; varmista sen käyttötilanne ennen käyntiä.",
       "Uimahallin allasalue, pukuhuoneet ja suihkut ovat katutasossa samassa kerroksessa. Kuntosaliin ei pääse esteettä: sinne ei ole hissiä.",
@@ -248,6 +250,9 @@ export const scopedUrheiluhallitPools = offers.map(spec => {
         validFrom:h.validFrom,validTo:h.validTo,notes:h.notes,source:{url,checkedAt:h.checkedAt} }));
       const seedExceptions = [spec.seed.exceptions.map(seedRow)];
       if (spec.seed.seedFix) seedExceptions.push([...seedExceptions[0],seedRow(spec.seed.seedFix)]);
+      // Siltamäki seed with the corrected 26.12 swim end (20:30) also migrates.
+      if (spec.slug === "siltamaki") for (let i = 0, n = seedExceptions.length; i < n; i++)
+        seedExceptions.push(seedExceptions[i].map(e => e.from === d(26) ? {...e,intervals:row([780,1230])} : e));
       if (proof.checkedAt === spec.seed.stamp && same(section.hours,seedHours) &&
           seedExceptions.some(rows => same(section.exceptions,rows))) return true;
       // Current collector output, the previous collector output (plain

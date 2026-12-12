@@ -250,9 +250,10 @@ export const pirkanmaaValkeakoski = {
     const parsed=parseValkeakoskiPool(html,source,id);
     const hours=parsed.hours.map(group=>({...group,validFrom:from,validTo:through,
       ...(group.kind==="swim"&&{facilityOnly:true,notes:["Yleisuinti ei vahvista yhden altaan tai radan saatavuutta."]})}));
-    return {hours,exceptions:[
-      ...parsed.exceptions.filter(x=>x.from>=from&&x.to<=through).map(x=>({...x,label:hours.find(g=>g.kind===x.kind).label})),
-      ...hours.map(g=>({from:"2027-01-05",to:"2027-01-05",kind:g.kind,label:g.label,unconfirmed:true})),
-    ]};
+    // 5.1 is a normal Tuesday: the anchored holiday rule states other
+    // holiday eves follow normal schedules ("muiden pyhäpäivien aattoina
+    // halli on avoinna normaalien aikataulujen mukaisesti").
+    return {hours,exceptions:
+      parsed.exceptions.filter(x=>x.from>=from&&x.to<=through).map(x=>({...x,label:hours.find(g=>g.kind===x.kind).label}))};
   },
 };

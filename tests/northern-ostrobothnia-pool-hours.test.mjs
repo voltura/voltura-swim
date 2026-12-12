@@ -247,3 +247,22 @@ test("Puikkari admission widening migrates only the exact previous offer",()=>{
   const independent={...narrow,prices:["Independent"]};
   assert.equal(puikkari.visitor(section([independent]),{url:puikkari.url,checkedAt:next.toISOString()}).fields.admission,undefined);
 });
+
+test("Zimmari admission widening migrates only the exact previous offers",()=>{
+  const section=admission=>({visit:{notes:[],links:[]},sources:{},amenities:{},pools:[],admission});
+  const pdf={url:"https://kempele.fi/wp-content/uploads/2026/09/kuntatiedote_syyskuu26_web.pdf",
+    checkedAt:"2026-12-12T03:54:00.000Z",title:"Kertamaksut (hinnasto 1.10.2026 alkaen)",
+    prices:["Aikuiset 8,00 €","Alennusryhmät 5,00 €"],
+    terms:["Lasten 5–16-vuotiaiden hinnat ennallaan 1.10.2026 hinnastossa; määrää ei julkaistu tiedotteessa."]};
+  const adultOnly={url:"https://kempele.fi/virkistysuimala-zimmari/zimmarin-hinnasto/",
+    checkedAt:"2026-12-12T08:15:00.000Z",title:"Uinnin kertaliput",scope:"Yleisöuinti",
+    prices:["Aikuisten kertalippu 8,00 €"],
+    terms:["Hinnasto voimassa 1.10.2026 alkaen.","Alle 5-vuotias maksavan aikuisen mukana ilmaiseksi."]};
+  for (const prior of [pdf,adultOnly]) {
+    const migrated=zimmari.visitor(section([prior]),{url:zimmari.url,checkedAt:"2026-12-12T14:00:00.000Z"}).fields.admission;
+    assert.equal(migrated[0].prices.length,5);
+    assert.match(migrated[0].prices[1],/3,30/u);
+  }
+  const mutated={...pdf,prices:["Aikuiset 8,00 €"]};
+  assert.equal(zimmari.visitor(section([mutated]),{url:zimmari.url,checkedAt:"2026-12-12T14:00:00.000Z"}).fields.admission,undefined);
+});

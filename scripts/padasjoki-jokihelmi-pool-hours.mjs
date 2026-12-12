@@ -23,11 +23,11 @@ const shaBytes=data=>createHash("sha256").update(data).digest("hex");
 const sha=data=>shaBytes(JSON.stringify(data));
 const fail=scope=>{throw new Error("Jokihelmi: "+scope+" muuttunut; tarkista lähde uudelleen");};
 const cssRevision="7814bbf366ee8793a111355d28861025123450d0d0d30d1c705ec8112e0bd83e";
-// Re-reviewed 2026-12-11 against the live page: weekly hours, Christmas
-// ranges (23.-26.12 closed, 31.12-1.1 closed, 6.1 14:00-18:00) and
-// tariffs still match the encoded programme exactly; only non-operative
-// page content drifted.
-const reviewedProjection="3d93907ab24c8e506c791556b800ae31b0af9a0939c77f52dea1b735cfb6aa00";
+// Re-reviewed 2026-12-12 against the live page: operative hours,
+// Christmas ranges (23.-26.12 closed, 31.12-1.1 closed, 6.1 14:00-18:00)
+// and tariffs unchanged; drift = consent-gated taeggie social embed +
+// gym webshop wording. Fail-closed sensitivity kept.
+const reviewedProjection="5d98f535f88cce771883f2db91fbd433e9fe1f886f8cf7cc0371152366813533";
 const closedUi = tag=>tag.is("script,style,noscript,template,iframe,[hidden],[inert],[aria-hidden=true i],.hidden,.d-none")||
   /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!important)?\s*(?:;|$)/iu.test(tag.attr("style")??"");
 export function jokihelmiProjection(html) {

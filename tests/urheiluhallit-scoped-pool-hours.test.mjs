@@ -57,7 +57,7 @@ test("current immutable FI, five authorities, scoped dates, independent sources 
   assert.deepEqual(windows(a,"2026-12-12"),ranges([720,1110]));
   for(const date of ["2026-12-21","2026-12-28","2027-01-04"]) assert.deepEqual(windows(a,date),ranges([390,510],[780,1230]));
   assert.deepEqual(windows(a,"2026-12-23"),ranges([390,1230]));
-  assert.deepEqual(windows(a,"2026-12-26"),ranges([780,1110])); // swim hall 13-19, not gym 20.30
+  assert.deepEqual(windows(a,"2026-12-26"),ranges([780,1230])); // hall 13-21, swim ends 30 min before close
   assert.deepEqual(windows(a,"2026-12-31"),ranges([390,990]));
   assert.deepEqual(windows(a,"2027-01-06"),ranges([780,1230]));
   assert.deepEqual(windows(a,"2027-01-07"),ranges([390,510],[750,1230]));

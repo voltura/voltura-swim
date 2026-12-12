@@ -115,6 +115,17 @@ const pages = new Map([
     "Ravintolat ja palvelut | Tampereen Kehräämö | Holiday Club",
     { cafe: "Allasbaari Juomat ja pikkupurtavat rennosti kylpytakissa." })
 ]],
+["fi-holiday-club-vierumaen-kylpyla", [
+  main({ sauna: "Saunamaailmasta löydät viisi erilaista tunnelmallista saunaa",
+    hotTub: "Kaksi poreallasta",
+    relaxArea: "Vesihierontapisteitä ja hierovia suihkuja" }),
+  page("https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/vierumaki/tekemista/",
+    "Vierumäki aktiviteetit | Vierumäki | Holiday Club | Holiday Club",
+    { gym: "hyvin varusteltu kuntohuone" }),
+  page("https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/vierumaki/ravintolat-ja-palvelut/",
+    "Ravintolat ja palvelut | Vierumäki | Holiday Club | Holiday Club",
+    { cafe: "Tule nautiskelemaan vastapaahdetuista pavuista" })
+]],
 ["fi-kylpylahotelli-rauhalahti", [
   main({ classes: "Kaikille kylpylän asiakkaille avoin vesijumppa",
          cafe: "Allasbaarissa maksuton vesipiste" }),
@@ -211,8 +222,8 @@ const pages = new Map([
       { cafe: "kylpylä SaniFanin tiloissa" })]],
   ["fi-kuopion-saana", [
     page("https://www.kuopionsaana.fi/sauna-kylpyla/", "Saunat & kylpylä - Saana",
-      { sauna: "sisätiloista sähkösauna ja poreallas",
-        hotTub: "sisätiloista sähkösauna ja poreallas",
+      { sauna: "Kylpylästä löytyy sauna, poreallas",
+        hotTub: "Kylpylästä löytyy sauna, poreallas",
         cafe: "Kylpylän puolella palvelee myös baari",
         relaxArea: "lämpötuoleja" })]],
   ["fi-lohja-spa", [
