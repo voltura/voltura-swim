@@ -81,7 +81,7 @@ test("Itäkeskus reviewed facts reach an existing live section even when refresh
   delete old.sources.visit;
   // Metadata has its own check dates and must merge even if the existing
   // live hours timestamp is already newer than the seed.
-  old.sources.hours.checkedAt = "2026-12-10T21:00:00.000Z";
+  old.sources.hours.checkedAt = new Date(Date.parse(old.sources.hours.checkedAt) + 60_000).toISOString();
   old.visit = { notes: ["Preserve a previous visit note."], links: [] };
   const result = await refreshNordicCatalogue(prior, { reviewedSeed, canStartSource: () => false, report: () => {} });
   const section = result.facilities[0].sections[0];

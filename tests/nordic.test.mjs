@@ -1395,22 +1395,56 @@ test("Finnish wiring registry covers the validated venues", async () => {
   }
   // These venues use a direct supplemental page URL.
   assert.deepEqual(finnishPools.filter(entry => entry.extraUrl).map(entry => entry.id).sort(), [
-    "fi-aanekosken-uimahalli-vesivelho", "fi-alavuden-uimahalli", "fi-hameenlinnan-uimahalli", "fi-inkeroisten-uimahalli",
-    "fi-kankaanpaan-uimahalli", "fi-kuusankosken-uimahalli", "fi-lammin-uimahalli", "fi-lappeenrannan-uimahalli",
+    "fi-aanekosken-uimahalli-vesivelho",
+    "fi-alavuden-uimahalli",
+    "fi-hameenlinnan-uimahalli",
+    "fi-imatran-kylpyla",
+    "fi-inkeroisten-uimahalli",
+    "fi-kaarinan-uimahalli",
+    "fi-kankaanpaan-uimahalli",
+    "fi-katinkullan-kylpyla",
+    "fi-kaupinojan-sauna-tampere",
+    "fi-kemin-uimahalli",
+    "fi-kiteen-uimahalli-vespeli",
+    "fi-kristiinankaupungin-uimahalli",
+    "fi-kuusankosken-uimahalli",
+    "fi-laihian-uimahalli",
+    "fi-lammin-uimahalli",
+    "fi-lappeenrannan-uimahalli",
     "fi-lauritsalan-uimahalli",
-    "fi-leivonmaen-uimahalli", "fi-levi-hotel-spa", "fi-nokian-uimahalli",
-    "fi-porvoon-uimahalli", "fi-seinajoen-uimahalli", "fi-suolahden-uimahalli", "fi-uimahalli-vesihiisi", "fi-valkealatalon-uimahalli", "fi-xo-center-spa",
+    "fi-leivonmaen-uimahalli",
+    "fi-levi-hotel-spa",
+    "fi-lieksan-uimahalli",
+    "fi-loimaan-virkistysuimala-vesihovi",
+    "fi-lylyn-pisara",
+    "fi-naantalin-kylpyla",
+    "fi-nivalan-uimahalli-uikko",
+    "fi-nokian-uimahalli",
+    "fi-olosauna",
+    "fi-porin-maauimala",
+    "fi-porvoon-uimahalli",
+    "fi-puuhamaan-vesipuisto",
+    "fi-rajaportin-sauna-tampere",
+    "fi-seinajoen-uimahalli",
+    "fi-someron-uimahalli-loiske",
+    "fi-suolahden-uimahalli",
+    "fi-tampereen-uintikeskus",
+    "fi-tropiclandia",
+    "fi-uimahalli-vesihiisi",
+    "fi-valkealatalon-uimahalli",
+    "fi-vesiliikuntakeskus-sampola",
+    "fi-vesipuisto-serena",
+    "fi-visulahden-vesipuisto",
+    "fi-vuokatin-uimahalli",
+    "fi-xo-center-spa",
   ]);
 });
 
 test("Finnish wiring excludes the unvalidated, JS-only and record-shaped venues", async () => {
-  // Katariina + Karhula: kotka.fi unvalidated from this VM. Kitee: JS
-  // shell, needs a content-checked browser source. Kuhmo returns dated
-  // records over plain text, not { hours, exceptions } over HTML.
+  // Only the two Kotka venues still need validation.
   const snapshot = await pilot("fi");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
-  for (const id of ["fi-kotkan-uimala-katariina", "fi-karhulan-uimahalli", "fi-kiteen-uimahalli-vespeli",
-    "fi-kuhmon-uimahalli"]) {
+  for (const id of ["fi-kotkan-uimala-katariina", "fi-karhulan-uimahalli"]) {
     assert.ok(!finnishPools.some(entry => entry.id === id), id);
     assert.ok(ids.has(id), `${id} exists in the catalogue but stays unwired`);
   }
@@ -1468,8 +1502,9 @@ test("Finnish refresh keeps last-good hours when one venue fails and others stil
   assert.deepEqual(byId.get("fi-tuusulan-uimahalli").hours[0].week[0], [{ start: 360, end: 1240 }]);
   assert.deepEqual(byId.get("fi-inkeroisten-uimahalli").hours[0].week[0], [{ start: 780, end: 1230 }]);
   assert.deepEqual(byId.get("fi-kuusankosken-uimahalli").hours[0].week[1], [{ start: 780, end: 1230 }]);
-  assert.equal(messages.length, 1);
-  assert.match(messages[0], /Lahden uimahalli.*fetch failed/u);
+  const timetableFailures = messages.filter(message => !message.includes(" · filters · "));
+  assert.equal(timetableFailures.length, 1);
+  assert.match(timetableFailures[0], /Lahden uimahalli.*fetch failed/u);
 });
 
 test("Finnish extraUrl venue refreshes only when both fetches succeed", async () => {

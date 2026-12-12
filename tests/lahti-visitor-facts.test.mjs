@@ -42,7 +42,7 @@ test("Lahti visitor notes and exact venue links preserve holiday, pool, photo an
   for (const s of [kivimaan,nastolan]) {
     assert.match(s.visit.notes.join(" "),/kaksi esteetöntä pukuhuonetta/u);
     assert.equal(s.amenities.hotTub.available,null);
-    assert.equal(s.amenities.accessible,undefined);
+    assert.equal(s.amenities.accessible.available,null);
   }
   assert.equal(nastolan.amenities.sauna.available,true);
   assert.equal(saksalan.amenities.sauna.available,true);

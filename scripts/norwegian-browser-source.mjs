@@ -6,8 +6,7 @@
 // and Høyangerbadet — no timetable block in the raw HTML, parsers in
 // scripts/norwegian-municipal-pool-hours.mjs throw on it). This module
 // follows the Sweden pattern exactly (scripts/sala-browser-source.mjs,
-// scripts/karlskrona-browser-source.mjs, scripts/aminne-browser-source.mjs
-// and scripts/finnish-kitee-browser-source.mjs):
+// scripts/karlskrona-browser-source.mjs and scripts/aminne-browser-source.mjs):
 //
 // - Ordinary plain fetch stays the default. The browser is a fallback only
 //   for the verified public pages below, and only when the plain

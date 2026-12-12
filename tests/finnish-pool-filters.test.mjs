@@ -610,3 +610,27 @@ test("seed identity corrections dual-accept old and new website/operator", () =>
   wrongOperator.operator = "Someone Else";
   assert.equal(finnishPoolFilterSource("fi", wrongOperator, wrongOperator.sections[0]), undefined);
 });
+
+test("Kangasala supplemental filters refresh independently when the primary page fails", async () => {
+  const { refreshNordicCatalogue } = await import("../scripts/prepare-nordic-catalogue.mjs");
+  const facility = structuredClone(venue("fi-kangasalan-uimahalli-kuohu"));
+  const section = facility.sections[0];
+  const [facts] = finnishPoolFilterSources("fi", facility, section);
+  for (const key of facts.keys) section.amenities[key] = { available: null };
+  const snapshot = { ...catalogue, facilities: [facility], cardThumbnails: undefined };
+  const result = await refreshNordicCatalogue(snapshot, {
+    now: new Date(checkedAt), report() {},
+    fetchImpl: async url => String(url) === facts.url
+      ? new Response(page("Faktat", "Saunaosastot: 2 kpl perinteistä saunaa molemmilla puolilla. " +
+          "Hyppyallas: ponnahduslauta 1 m ja hyppytorni 3 m. " +
+          "Monitoimialtaassa kiinteä invanostin, esteettömät tilat.", facts.url))
+      : new Response("", { status: 404 }),
+  });
+  const updated = result.facilities[0].sections[0];
+  for (const key of facts.keys) {
+    assert.equal(updated.amenities[key].available, true);
+    assert.deepEqual(updated.amenities[key].source, { url: facts.url, checkedAt });
+  }
+  assert.deepEqual(updated.hours, section.hours);
+  assert.deepEqual(updated.sources.hours, section.sources.hours);
+});
