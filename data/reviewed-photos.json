@@ -1,4 +1,17 @@
 {
+  "gustavsvik-sommarbadet": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Gustavsviks_utomhusbad_02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Gustavsviks_utomhusbad_02.jpg",
+      "publisher": "Calle Eklund / V-wolf, Wikimedia Commons",
+      "caption": "Gustavsviks utomhusbad, juni 2010",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
   "akeshovs-simhall": [
     {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/%C3%85keshovs_sim-_och_idrotsshalls_entr%C3%A9.jpg/960px-%C3%85keshovs_sim-_och_idrotsshalls_entr%C3%A9.jpg",

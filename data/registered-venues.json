@@ -7769,6 +7769,26 @@
           }
         ]
       }
+    ],
+    "visitPages": [
+      {
+        "url": "https://essunga.se/uppleva--gora/nossebro-bad-och-camping/bad/hyr-simhallen.html",
+        "title": "Hyr simhallen i Nossebro",
+        "selector": "main h1",
+        "requiredText": "^Hyr simhallen$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Vi hyr ut söndagar klockan 11[.]00[-–]12[.]00[.]",
+            "text": "Inomhusbadet kan hyras privat söndagar 11.00–12.00. Förboka via kommunens bokning."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Pris 550 kr$",
+            "text": "Privat hyra av inomhusbadet: 550 kr för hela bokningen."
+          }
+        ]
+      }
     ]
   },
   {
@@ -14262,6 +14282,35 @@
             "selector": ".entry-content .et_pb_text_inner > p",
             "pattern": "Barnvagnar parkeras vid vår barnvagnsparkering, den finns direkt innanför entrédörrarna[.]",
             "text": "Barnvagnsparkering finns innanför entrén."
+          }
+        ]
+      },
+      {
+        "url": "https://www.ugglebadet.se/oppettider/",
+        "title": "Hinderbana under jullovet",
+        "selector": ".entry-content .et_pb_text_inner:has(> p:contains(\"ÖPPETTIDER JUL OCH NYÅR\")) > p",
+        "requiredText": "^ÖPPETTIDER JUL OCH NYÅR$",
+        "validTo": "2027-01-10",
+        "rules": [
+          {
+            "pattern": "^28/12 10[.]00[-–]20[.]00 Hinderbana 12[.]00[-–]15[.]00(?: Extra varmt i reken)?$",
+            "text": "Hinderbana i Ugglebadet 28 december 2026 kl. 12.00–15.00."
+          },
+          {
+            "pattern": "^29/12 10[.]00[-–]20[.]00 Hinderbana 12[.]00[-–]15[.]00(?: Extra varmt i reken)?$",
+            "text": "Hinderbana i Ugglebadet 29 december 2026 kl. 12.00–15.00."
+          },
+          {
+            "pattern": "^4/1 10[.]00[-–]20[.]00 Hinderbana 12[.]00[-–]15[.]00(?: Extra varmt i reken)?$",
+            "text": "Hinderbana i Ugglebadet 4 januari 2027 kl. 12.00–15.00."
+          },
+          {
+            "pattern": "^5/1 10[.]00[-–]20[.]00 Hinderbana 12[.]00[-–]15[.]00(?: Extra varmt i reken)?$",
+            "text": "Hinderbana i Ugglebadet 5 januari 2027 kl. 12.00–15.00."
+          },
+          {
+            "pattern": "^7/1 10[.]00[-–]20[.]00 Hinderbana 12[.]00[-–]15[.]00(?: Extra varmt i reken)?$",
+            "text": "Hinderbana i Ugglebadet 7 januari 2027 kl. 12.00–15.00."
           }
         ]
       }
@@ -27071,78 +27120,109 @@
         "Märlan": "För dig som önskar bada i lite varmare vatten finns en separat varmvattenbassäng med en vattentemperatur på "
       }
     },
-    "visitPages": [{
-      "url": "https://www.kristianstad.se/kristianstadsbadrike/trana/motionssim.4851.html",
-      "title": "Motionsbassängens djup",
-      "rules": [{
-        "heading": "Motionssim",
-        "pattern": "Motionsbassängen är 25 meter lång och 110 cm till 180 cm djup\\.",
-        "text": "Motionsbassängen är 110–180 centimeter djup."
-      }]
-    }, {
-      "url": "https://www.kristianstad.se/kristianstadsbadrike/skolornassimundervisning/obligatorisksimskola.4883.html",
-      "title": "Skolsim och bassängdjup",
-      "rules": [{
-        "heading": "Årskurs 1",
-        "pattern": "^Undervisningsbassängen heter Uttern och har en höj-\\s*och sänkbar botten",
-        "text": "Undervisningsbassängen Uttern har höj- och sänkbar botten och används för skolsim."
-      }, {
-        "heading": "Årskurs 5",
-        "pattern": "^Eleverna i årskurs 5 håller till i träningsbassängen\\. Den är 25 meter lång[^.]*\\. Bassängen är 1[.,]80 meter djup\\.",
-        "text": "Träningsbassängen är 25 meter lång och 1,80 meter djup. Den används för bland annat skolsim."
-      }]
-    }, {
-      "url": "https://www.kristianstad.se/kristianstadsbadrike/bada/vattenland.4838.html",
-      "title": "Bassänger och djup i vattenlandet",
-      "rules": [{
-        "heading": "Hoppbassäng",
-        "pattern": "Hoppbassängen är 3[.,]8 meter djup\\.",
-        "text": "Hoppbassängen är 3,8 meter djup."
-      }]
-    }, {
-      "url": "https://www.kristianstad.se/kristianstadsbadrike/infordittbesok.44692.html",
-      "title": "Tillgänglighet och entré på Badriket",
-      "rules": [{
-        "heading": "Ledsagare",
-        "pattern": "^Ledsagare i tjänst till person med funktionsnedsättning går in fritt på Badriket\\. Ledsagaren visar upp intyg i receptionen\\. Ledsagaren ska vara ombytt till badkläder för att få vistas i bassängområdena\\.$",
-        "text": "Ledsagare i tjänst går in gratis mot intyg i receptionen. Badkläder krävs i bassängområdena."
-      }, {
-        "heading": "Tillgänglighet",
-        "pattern": "^Våra omklädningsrum är tillgänglighetsanpassade\\. Ett av omklädningsrummen är dessutom könsneutralt och anpassat med taklyft\\.$",
-        "text": "Det finns ett könsneutralt tillgängligt omklädningsrum med taklift."
-      }, {
-        "heading": "Bassängerna",
-        "pattern": "Säg gärna till redan i receptionen om du behöver bli visad hur det fungerar\\.",
-        "text": "Säg till i receptionen om du vill bli visad hur bassängliften fungerar."
-      }, {
-        "pattern": "^För att få gå in på Badriket utan vuxen ska du ha fyllt 12 år och vara simkunnig\\. Att vara simkunnig innebär att du kan simma 200 meter på djupt vatten\\.$",
-        "text": "För att gå in utan vuxen behöver du ha fyllt 12 år och kunna simma 200 meter på djupt vatten."
-      }]
-    }, {
-      "url": "https://www.kristianstad.se/kristianstadsbadrike/bada/varmvattenbassang.61996.html",
-      "title": "Tillträde till Badrikets varmvattenbassänger",
-      "rules": [{
-        "pattern": "^Våra varmvattenbassänger heter Vassen och Märlan\\. I Märlan finns tillgång till taklift\\.",
-        "text": "Varmvattenbassängen Märlan har taklift."
-      }, {
-        "pattern": "^Våra varmvattenbassänger heter Vassen och Märlan\\..*Personer under 18 år måste alltid vara i sällskap med vuxen\\.$",
-        "text": "Besökare under 18 år behöver sällskap av en vuxen i varmvattenbassängerna."
-      }]
-    }, {
-      "url": "https://www.kristianstad.se/kristianstadsbadrike/kopplaav/relax.4856.html",
-      "title": "Badrikets relaxavdelning",
-      "rules": [{
-        "pattern": "^Till relaxen är det 18-årsgräns\\. Vid speciella dagar och tider öppnar vi upp relaxavdelningen för hela familjen\\b",
-        "text": "Relaxen har vanligtvis 18-årsgräns."
-      }]
-    }, {
-      "url": "https://www.kristianstad.se/kristianstadsbadrike/kopplaav/familjedagarparelaxen.4867.html",
-      "title": "Familjedagar på relaxen",
-      "rules": [{
-        "pattern": "^Under familjedagarna är det åldersgräns 10 år, ungdomar från 10 år - fram tills du fyller 18 år kommer i sällskap av vuxen\\.",
-        "text": "På relaxens familjedagar är åldersgränsen 10 år. Besökare under 18 år kommer med en vuxen."
-      }]
-    },
+    "visitPages": [
+      {
+        "url": "https://www.kristianstad.se/kristianstadsbadrike/trana/motionssim.4851.html",
+        "title": "Motionsbassängens djup",
+        "rules": [
+          {
+            "heading": "Motionssim",
+            "pattern": "Motionsbassängen är 25 meter lång och 110 cm till 180 cm djup\\.",
+            "text": "Motionsbassängen är 110–180 centimeter djup."
+          }
+        ]
+      },
+      {
+        "url": "https://www.kristianstad.se/kristianstadsbadrike/skolornassimundervisning/obligatorisksimskola.4883.html",
+        "title": "Skolsim och bassängdjup",
+        "rules": [
+          {
+            "heading": "Årskurs 1",
+            "pattern": "^Undervisningsbassängen heter Uttern och har en höj-\\s*och sänkbar botten",
+            "text": "Undervisningsbassängen Uttern har höj- och sänkbar botten och används för skolsim."
+          },
+          {
+            "heading": "Årskurs 5",
+            "pattern": "^Eleverna i årskurs 5 håller till i träningsbassängen\\. Den är 25 meter lång[^.]*\\. Bassängen är 1[.,]80 meter djup\\.",
+            "text": "Träningsbassängen är 25 meter lång och 1,80 meter djup. Den används för bland annat skolsim."
+          }
+        ]
+      },
+      {
+        "url": "https://www.kristianstad.se/kristianstadsbadrike/bada/vattenland.4838.html",
+        "title": "Bassänger och djup i vattenlandet",
+        "rules": [
+          {
+            "heading": "Hoppbassäng",
+            "pattern": "Hoppbassängen är 3[.,]8 meter djup\\.",
+            "text": "Hoppbassängen är 3,8 meter djup."
+          }
+        ]
+      },
+      {
+        "url": "https://www.kristianstad.se/kristianstadsbadrike/infordittbesok.44692.html",
+        "title": "Tillgänglighet och entré på Badriket",
+        "rules": [
+          {
+            "heading": "Ledsagare",
+            "pattern": "^Ledsagare i tjänst till person med funktionsnedsättning går in fritt på Badriket\\. Ledsagaren visar upp intyg i receptionen\\. Ledsagaren ska vara ombytt till badkläder för att få vistas i bassängområdena\\.$",
+            "text": "Ledsagare i tjänst går in gratis mot intyg i receptionen. Badkläder krävs i bassängområdena."
+          },
+          {
+            "heading": "Tillgänglighet",
+            "pattern": "^Våra omklädningsrum är tillgänglighetsanpassade\\. Ett av omklädningsrummen är dessutom könsneutralt och anpassat med taklyft\\.$",
+            "text": "Det finns ett könsneutralt tillgängligt omklädningsrum med taklift."
+          },
+          {
+            "heading": "Bassängerna",
+            "pattern": "Säg gärna till redan i receptionen om du behöver bli visad hur det fungerar\\.",
+            "text": "Säg till i receptionen om du vill bli visad hur bassängliften fungerar."
+          },
+          {
+            "pattern": "^För att få gå in på Badriket utan vuxen ska du ha fyllt 12 år och vara simkunnig\\. Att vara simkunnig innebär att du kan simma 200 meter på djupt vatten\\.$",
+            "text": "För att gå in utan vuxen behöver du ha fyllt 12 år och kunna simma 200 meter på djupt vatten."
+          }
+        ]
+      },
+      {
+        "url": "https://www.kristianstad.se/kristianstadsbadrike/bada/varmvattenbassang.61996.html",
+        "title": "Tillträde till Badrikets varmvattenbassänger",
+        "rules": [
+          {
+            "pattern": "^Våra varmvattenbassänger heter Vassen och Märlan\\. I Märlan finns tillgång till taklift\\.",
+            "text": "Varmvattenbassängen Märlan har taklift."
+          },
+          {
+            "pattern": "^Våra varmvattenbassänger heter Vassen och Märlan\\..*Personer under 18 år måste alltid vara i sällskap med vuxen\\.$",
+            "text": "Besökare under 18 år behöver sällskap av en vuxen i varmvattenbassängerna."
+          }
+        ]
+      },
+      {
+        "url": "https://www.kristianstad.se/kristianstadsbadrike/kopplaav/relax.4856.html",
+        "title": "Badrikets relaxavdelning",
+        "rules": [
+          {
+            "pattern": "^Till relaxen är det 18-årsgräns\\. Vid speciella dagar och tider öppnar vi upp relaxavdelningen för hela familjen\\b",
+            "text": "Relaxen har vanligtvis 18-årsgräns."
+          }
+        ]
+      },
+      {
+        "url": "https://www.kristianstad.se/kristianstadsbadrike/kopplaav/familjedagarparelaxen.4867.html",
+        "title": "Familjedagar på relaxen",
+        "rules": [
+          {
+            "pattern": "^Under familjedagarna är det åldersgräns 10 år, ungdomar från 10 år - fram tills du fyller 18 år kommer i sällskap av vuxen\\.",
+            "text": "På relaxens familjedagar är åldersgränsen 10 år. Besökare under 18 år kommer med en vuxen."
+          },
+          {
+            "selector": "main p, main li",
+            "pattern": "^Första tisdagen i varje månad \\(drop in\\)$",
+            "text": "Familjedagar på relaxen är normalt drop-in första tisdagen i månaden. Se eventuella förköpsdatum."
+          }
+        ]
+      },
       {
         "url": "https://www.kristianstad.se/kristianstadsbadrike/badriketsnyheter/nyheterbadriket/hoppbassangenstangd1612kl13301500.62835.html",
         "title": "Hoppbassängen den 16 december",
@@ -27154,6 +27234,25 @@
             "selector": "main p",
             "pattern": "^Hoppbassängen är abonnerad den 16/12 mellan klockan 13[.]30[.]15[.]00[.]",
             "text": "Den 16 december 2026 kl. 13.30–15.00 är hoppbassängen abonnerad."
+          }
+        ]
+      },
+      {
+        "url": "https://www.kristianstad.se/kristianstadsbadrike/kopplaav/familjedagarparelaxen.4867.html",
+        "title": "Familjerelax med förköp",
+        "selector": "main h1",
+        "requiredText": "^Familjedagar på relaxen$",
+        "validTo": "2027-01-05",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^29 december \\(förköp\\)$",
+            "text": "Familjerelax 29 december 2026: förköp krävs."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^5 januari \\(förköp\\)$",
+            "text": "Familjerelax 5 januari 2027: förköp krävs, inte drop-in."
           }
         ]
       }
@@ -51729,20 +51828,24 @@
         "requiredText": "^Dagspa$",
         "rules": [
           {
-            "pattern": "^Lån av badrock och handduk ingår[.]$",
+            "pattern": "^Lån av badrock och handduk ingår[.]",
             "text": "Badrock och handduk ingår."
           },
           {
-            "pattern": "^Parkering ingår inte[.]$",
+            "pattern": "(?:^|[.] )Parkering ingår inte[.]$",
             "text": "Parkering ingår inte."
           },
           {
-            "pattern": "^I linje med vår miljöpolicy uppmuntrar vi våra gäster att ta med egna tofflor[.]$",
+            "pattern": "^I linje med vår miljöpolicy uppmuntrar vi våra gäster att ta med egna tofflor[.]",
             "text": "Ta gärna med egna tofflor."
           },
           {
-            "pattern": "^Notera att vi har en 12-års gräns i vårt spa[.]$",
+            "pattern": "(?:^|[.] )Notera att vi har en 12-års gräns i vårt spa[.]",
             "text": "Dagspa har 12-årsgräns."
+          },
+          {
+            "pattern": "^09[.]00[-–]12[.]30 \\| 12[.]00[-–]15[.]30 \\| 15[.]00[-–]18[.]30 \\| 18[.]00[-–]21[.]00 \\| 20[.]00[-–]22[.]00$",
+            "text": "Dagspatider som visas i bokningen: 09.00–12.30, 12.00–15.30, 15.00–18.30, 18.00–21.00 och 20.00–22.00. Se aktuellt datum i bokningen."
           }
         ]
       },
@@ -51757,6 +51860,18 @@
             "selector": "div:has(>h1:contains('Kontrasternas Dagspa'))",
             "pattern": "^Kontrasternas Dagspa\\s*Från 545 \\| Vi har öppnat ett helt nytt spa format av Marstrands årstider[.]",
             "text": "Kontrasternas Dagspa annonseras från 545 kr. Se datum och slutpris vid bokning."
+          }
+        ]
+      },
+      {
+        "url": "https://marstrands.se/vanliga-fragor/hcp-anpassade-rum",
+        "title": "Tillgänglighet på Kontrasternas Spa",
+        "selector": "h1, h1 + div > p",
+        "requiredText": "^HCP-anpassning$",
+        "rules": [
+          {
+            "pattern": "^Till vårt spa finns tillgänglighet, men dessvärre har vi ingen access till våra pooler eller utomhusområde för dig som är i behov av ramp[.]$",
+            "text": "Spaentrén är tillgänglig. Bassängerna och utomhusdelen kan inte nås med ramp."
           }
         ]
       }
