@@ -40,6 +40,9 @@ import { fetchHjortvikenPass, parseHjortvikenPass } from "./hjortviken.mjs";
 import { nybroChristmas } from "./nybro-christmas.mjs";
 import { tanumHorisontHours } from "./tanum-horisont-hours.mjs";
 import { uppsalaPoloNotice } from "./uppsala-polo-notice.mjs";
+import { rosenlundCompetition } from "./rosenlund-competition.mjs";
+import { parsePartialSpaWeek } from "./swedish-partial-spa-week.mjs";
+import { parseStorhognaSwim } from "./storhogna-public-passes.mjs";
 import { collectAlmungeEvents } from "./almunge-naturist-events.mjs";
 import { parseMarholmenSpa } from "./marholmen-spa.mjs";
 import { parseLokaBrunn } from "./loka-brunn.mjs";
@@ -16466,21 +16469,6 @@ function parseRatansSeason($, venue, source, today) {
   return { visit, ...(winter && { closure: { from: winter[0], to: winter[1], text: "Stängt för säsongen", url: source.url } }) };
 }
 
-function parseStorhognaSwim($, _venue, source) {
-  const page = normal($("main").text() || $("body").text());
-  const regular = page.slice(page.indexOf("Ordinarie öppettider"));
-  const time = regular.match(/Pool\s*&\s*Bastu\s*Alla dagar\s*(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})\s*\(externa gäster\)/iu);
-  const windows = time && clockRanges(time[1]);
-  if (!windows?.length || !/ej boende gäster/iu.test(regular)) throw new Error("Missing Storhogna public pool schedule");
-  const { start, end } = windows[0];
-  const nights = regular.match(/Tyst\s*&\s*Lugnt vatten mellan.+?och\s+(\d{1,2})[.:](\d{2})/iu);
-  const evening = nights && minutes(nights[1], nights[2]);
-  const intervals = evening > start && evening < end
-    ? [{ start, end: evening }, { start: evening, end, note: "Kvällsbad med åldersgräns, se bokningen." }]
-    : windows;
-  return { hours: [makeGroup({ label: "Bad & bastu", kind: "swim", poolKind: "leisure" }, weekdays.map(() => intervals), source)] };
-}
-
 function parseLangbrohallen($, _venue, source, today) {
   const rows = lines($, $(".entry-content").first());
   const start = rows.findIndex(row => /^öppettider simhallen allmänhetens bad/iu.test(row));
@@ -17683,6 +17671,7 @@ const parsers = {
   datedVisbySummerPools: parseVisbySummerPools,
   maryhillDayPass: parseMaryhillDayPass,
   spaDayHours: parseSpaDayHours,
+  partialWeekSpaDayHours: parsePartialSpaWeek,
   badhotelletDaySpa: parseBadhotelletDaySpa,
   sanktJorgenPoolClub: parseSanktJorgenPoolClub,
   strawberrySpaHours: parseStrawberrySpaHours,
@@ -17812,6 +17801,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     });
   }
   if (venue.id === "uppsala-simarena") uppsalaPoloNotice(timetable, supportingPage, previousSection, today);
+  if (venue.id === "rosenlundsbadet") rosenlundCompetition(published, source, timetable, today);
   const { hours = [], exceptions = [], holidays = [], notices = [], visit = venue.visit } = timetable;
   const month = Number(today.slice(5, 7));
   const summerOutdoor = venue.environment === "outdoor" && venue.outdoorSummerOnly && (month >= 11 || month <= 3)

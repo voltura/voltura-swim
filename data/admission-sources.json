@@ -6323,5 +6323,104 @@
       "prices": true,
       "priceRows": "^Spaentré är \\d+:- per person[.]"
     }
+  ],
+  "villa-lovik-spa": [
+    {
+      "url": "https://www.lovik.se/om-oss/vanliga-fragor/",
+      "title": "Spaentré utan övernattning",
+      "selector": ".wpb_wrapper:has(>p > strong:contains(\"VAD KOSTAR INTRÄDFE TILL POOL, RELAX OCH BASTU\"))",
+      "match": "FRÅGA: VAD KOSTAR INTRÄDFE TILL POOL, RELAX OCH BASTU?",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^För gäster som inte bor på hotellet kostar inträdet \\d+ kr/person[.]$"
+    }
+  ],
+  "nova-park-water-lounge": [
+    {
+      "url": "https://novapark.se/water-lounge/after-work/",
+      "title": "After Work Spa – vardagspris",
+      "selector": "main .teknik-fakta .wp-block-column:has(>h3:contains(\"Pris\"))",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^\\d{3,4}:-/person$"
+    }
+  ],
+  "storhogna-pool": [
+    {
+      "url": "https://storhogna.se/att-gora/spa-och-pool/",
+      "title": "Ordinarie badpass för externa gäster: tid, vuxenpris och barnpris 4–12 år",
+      "selector": "main .media-and-text__text > p:has(> strong:contains(\"Pris vuxen\"))",
+      "match": "Pris vuxen",
+      "rows": "p",
+      "lineBreakRows": true,
+      "terms": "^\\d{2}[.]\\d{2}-\\d{2}[.]\\d{2} \\d+ kr (?:\\d+ kr|–)$"
+    }
+  ],
+  "allegria-spa-retreat": [
+    {
+      "url": "https://hotelfratelli.se/spa/",
+      "title": "Dagspa utan övernattning",
+      "selector": "main .wp-block-group:has(> h5:contains(\"Dagspa\")):has(a[href*=\"/items/66713a01b31c758bb1098cd3/\"])",
+      "rows": "a[href*=\"/items/66713a01b31c758bb1098cd3/\"]",
+      "match": "När du bokar dagspa ingår spaentré samt lån av badrock och tofflor.",
+      "prices": true,
+      "priceRows": "^Boka från \\d+ kr/pers$"
+    }
+  ],
+  "lejondals-slott-spa": [
+    {
+      "url": "https://lejondalsslott.se/dagspa",
+      "title": "Dagspa med måltid: pris per person",
+      "selector": "main .block--text-390",
+      "rows": "p",
+      "lineBreakRows": true,
+      "terms": "^(?:Dagspa .*? Bokningsbart lördagar|Slottsfrukost .*? Bokningsbart söndagar)[.] Pris \\d+ kr per person[.]$"
+    }
+  ],
+  "the-wellbox-linkoping": [
+    {
+      "url": "https://qualityhotelthebox.try.be/items/652e42d228b3c4dbf50208b5/spaentre-formiddag-ons-fre",
+      "title": "Spaentré förmiddag ons-fre",
+      "selector": "body:has(h1:contains(\"Spaentré förmiddag ons-fre\"))",
+      "match": "Spaentré förmiddag ons-fre",
+      "rows": "div.text-gray-500.flex-1",
+      "terms": "^(?:From )?SEK \\d+(?:[.,]\\d{2})?$"
+    },
+    {
+      "url": "https://qualityhotelthebox.try.be/items/6530503e1fc0f0014d044bd7/spaentre-eftermiddag-ons-fre",
+      "title": "Spaentré eftermiddag ons-fre",
+      "selector": "body:has(h1:contains(\"Spaentré eftermiddag ons-fre\"))",
+      "match": "Spaentré eftermiddag ons-fre",
+      "rows": "div.text-gray-500.flex-1",
+      "terms": "^(?:From )?SEK \\d+(?:[.,]\\d{2})?$"
+    },
+    {
+      "url": "https://qualityhotelthebox.try.be/items/65305b48a7c04d85bf0af7b5/spaentre-lordag",
+      "title": "Spaentré Lördag",
+      "selector": "body:has(h1:contains(\"Spaentré Lördag\"))",
+      "match": "Spaentré Lördag",
+      "rows": "div.text-gray-500.flex-1",
+      "terms": "^(?:From )?SEK \\d+(?:[.,]\\d{2})?$"
+    },
+    {
+      "url": "https://qualityhotelthebox.try.be/items/6527c133c570fba6410fd652/spaentre-barn",
+      "title": "Spaentré (Barn)",
+      "selector": "body:has(h1:contains(\"Spaentré (Barn)\"))",
+      "match": "Spaentré (Barn)",
+      "rows": "div.text-gray-500.flex-1",
+      "terms": "^(?:From )?SEK \\d+(?:[.,]\\d{2})?$"
+    }
+  ],
+  "fagelbro-sateri": [
+    {
+      "url": "https://www.fagelbrosateri.se/spa/besok-oss-over-dagen/",
+      "title": "Spaentré utan övernattning",
+      "selector": ".highlight-block__content:has(>p:contains(\"Spaentré, ej övernattande gäster\")) > p:contains(\"Spaentré, ej övernattande gäster\") + p + p",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^Pris: \\d+ kr per person$"
+    }
   ]
 }

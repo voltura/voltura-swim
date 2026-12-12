@@ -5739,6 +5739,18 @@
     "spaAmenityPages": [
       {
         "url": "https://storhogna.se/att-gora/spa-och-pool/",
+        "selector": "main .media-and-text__text",
+        "keys": [
+          "relaxArea",
+          "classes"
+        ],
+        "evidence": {
+          "relaxArea": "Spalounge, ett mysigt kryp in i anslutning till Poolen och Vinterträdgården med direktaccess från poolområdet",
+          "classes": "Entré till wellnessalen ingår och ev[.] pass[.]"
+        }
+      },
+      {
+        "url": "https://storhogna.se/att-gora/spa-och-pool/",
         "keys": ["sauna", "hotTub", "gym", "cafe"],
         "evidence": {"cafe": "njuta av snacks och dryck från spabaren"}
       }
@@ -21534,6 +21546,34 @@
   },
   {
     "id": "haggardsbadet",
+    "visitPages": [
+      {
+        "url": "https://fisab.se/",
+        "title": "Återkommande privat hyrtid",
+        "selector": ".contentgroup__body-wrapper .contentgroup__heading",
+        "requiredText": "^Haggårdsbadet$",
+        "rules": [
+          {
+            "selector": ".contentgroup__body-wrapper:has(.contentgroup__heading:contains(\"Haggårdsbadet\")) p",
+            "pattern": "^Du kan också boka stående tider i poolen varje vecka[.]$",
+            "text": "Operatören erbjuder även stående bokning av bassängen varje vecka."
+          }
+        ]
+      },
+      {
+        "url": "https://fisab.se/lediga-lokaler/hagg%C3%A5rdsbadet-42066979",
+        "title": "Utrustning vid privat hyra",
+        "selector": ".row__container .js-text-content > h2",
+        "requiredText": "^Haggårdsbadet$",
+        "rules": [
+          {
+            "selector": ".row__container:has(.js-text-content > h2:contains(\"Haggårdsbadet\")) .js-text-content > span",
+            "pattern": "Anläggningen är utrustad med ljudanläggning och stort urval av vattenleksaker och träningsredskap, stolhiss, omklädningsrum, träningslokal",
+            "text": "Anläggningen har vattenleksaker, träningsredskap, ljudanläggning och en träningslokal. Fråga operatören om tillgång vid bokning."
+          }
+        ]
+      }
+    ],
     "name": "Haggårdsbadet",
     "municipalityCode": "2083",
     "operator": "Förvaltning i Skönvik AB",
@@ -39784,6 +39824,42 @@
     ],
     "visitPages": [
       {
+        "url": "https://www.svenskalag.se/soderhamnsbabysim",
+        "title": "Hyra och priser",
+        "selector": "#contentContainer .section-content > [id=\"541235\"]:has(>h1:contains(\"Ljusne inomhusbad\")) .template-text p",
+        "rules": [
+          {
+            "pattern": "^350 kr per timme 3-timmarspass för 800 kr$",
+            "lineCount": 2,
+            "text": "Privat hyra av bassängen kostar 350 kr per timme eller 800 kr för tre timmar."
+          },
+          {
+            "pattern": "^lördag 14-17 lördag 18-21 söndag 9-12 söndag 18-21$",
+            "lineCount": 4,
+            "text": "Ordinarie bokningsförfrågningar för helgpass: lördag 14–17 och 18–21, söndag 09–12 och 18–21. Kontrollera lediga tider i Rbok."
+          },
+          {
+            "pattern": "^Vardagar hyr vi ut enstaka tider under dagtid då skolan har förtur[.] Under lov kan det bli aktuellt med andra tider och utökade möjligheter till att hyra[.]$",
+            "text": "Enstaka vardagstider kan hyras när skolan inte använder bassängen. Lovtider kan avvika."
+          }
+        ]
+      },
+      {
+        "url": "https://www.svenskalag.se/soderhamnsbabysim/sida/72328/nastkommande-kurs",
+        "title": "Babysim och minisim: kursstart 2027",
+        "selector": "#contentContainer .section-content > [id=\"517282\"] > h2",
+        "requiredText": "^Nästa kurs 1 2027$",
+        "validTo": "2027-01-24",
+        "rules": [
+          {
+            "selector": "#contentContainer .section-content > [id=\"517282\"] .template-text > p",
+            "lineCount": 2,
+            "pattern": "^Nästa babysim- och minisimskola i Ljusne startar vecka 3[.] Det jobbas i detta nu med tider och placeringar i grupper[.]",
+            "text": "Babysim och minisim i Ljusne startar vecka 3 år 2027. Gruppindelning och tider är preliminära."
+          }
+        ]
+      },
+      {
         "url": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/idrottsanlaggningar/ljusne-inomhusbad.html",
         "title": "Bassängfakta för Ljusne inomhusbad",
         "rules": [
@@ -44454,6 +44530,31 @@
   },
   {
     "id": "fagelbro-sateri",
+    "visitPages": [
+      {
+        "url": "https://www.fagelbrosateri.se/spa/besok-oss-med-barn/",
+        "title": "Familjetider och inträde",
+        "selector": "main h1",
+        "requiredText": "^Spa och kvalitetstid för hela familjen$",
+        "rules": [
+          {
+            "selector": ".highlight-block__content:has(>h2:contains(\"Barntider & priser\")) > ul > li",
+            "pattern": "^Måndag-lördag, kl 09[.]00-11[.]00 alt[.] 11[.]00-13[.]00 alt[.] 13[.]00-15[.]00$",
+            "text": "Familjepass måndag–lördag: 09.00–11.00, 11.00–13.00 eller 13.00–15.00."
+          },
+          {
+            "selector": ".highlight-block__content:has(>h2:contains(\"Barntider & priser\")) > ul > li",
+            "pattern": "^Söndagar kl 08[.]00-10[.]00 alt[.] 10[.]00-12[.]00$",
+            "text": "Familjepass söndag: 08.00–10.00 eller 10.00–12.00."
+          },
+          {
+            "selector": ".highlight-block__content:has(>h2:contains(\"Barntider & priser\")) > ul > li",
+            "pattern": "^Pris för spaentré: vuxen 295 kr, barn 195 kr$",
+            "text": "Familjepass: vuxen 295 kr, barn 195 kr."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://www.fagelbrosateri.se/spa/",
@@ -44473,6 +44574,8 @@
     "operator": "Fågelbro Säteri",
     "municipalityCode": "0120",
     "format": "spaDayHours",
+    "hoursCalendarUrl": "https://www.fagelbrosateri.se/spa/besok-oss-over-dagen/",
+    "requiredSourceHeading": "Unna dig tid i vårt spa på Värmdö - utomhuspool året om",
     "url": "https://www.fagelbrosateri.se/spa/besok-oss-over-dagen/",
     "factsUrl": "https://www.fagelbrosateri.se/spa/",
     "contactUrl": "https://www.fagelbrosateri.se/hotellet/om-oss/kontakt-hitta-hit/",
@@ -44566,18 +44669,23 @@
       }
     ],
     "spaDayHours": {
-      "selector": "p",
-      "match": "Måndag-lördag",
+      "selector": ".highlight-block__content:has(>h2:contains(\"Öppettider\")):has(>p a[href=\"https://sabis.goactivebooking.com/service-categories/17\"])",
+      "match": "Entré till spa bokas med slottider om två timmar:",
+      "publicBooking": true,
+      "publicBookingProof": {
+        "selector": ".highlight-block__content:has(>p:contains(\"Spaentré, ej övernattande gäster\"))",
+        "marker": "Spaéntre bokas direkt via vår reception, info@fagelbrosateri.se"
+      },
       "week": [
         {
           "from": 0,
           "to": 5,
-          "pattern": "Måndag-lördag\\s+(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})"
+          "pattern": "^Måndag-lördag\\n(\\d{2}[.]\\d{2}[-–]\\d{2}[.]\\d{2})\\n(\\d{2}[.]\\d{2}[-–]\\d{2}[.]\\d{2})\\n(\\d{2}[.]\\d{2}[-–]\\d{2}[.]\\d{2})\\n(\\d{2}[.]\\d{2}[-–]\\d{2}[.]\\d{2})\\n(\\d{2}[.]\\d{2}[-–]\\d{2}[.]\\d{2})\\n(\\d{2}[.]\\d{2}[-–]\\d{2}[.]\\d{2})$"
         },
         {
           "from": 6,
           "to": 6,
-          "pattern": "Söndagar\\s+(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})"
+          "pattern": "^Söndag\\n(\\d{2}[.]\\d{2}[-–]\\d{2}[.]\\d{2})\\n(\\d{2}[.]\\d{2}[-–]\\d{2}[.]\\d{2})$"
         }
       ]
     },
@@ -46630,7 +46738,51 @@
   },
   {
     "id": "season-spa-ekero",
+    "visitPages": [
+      {
+        "url": "https://seasonhotel.se/spa",
+        "title": "Separata dagspapaket",
+        "selector": ".sp-hero h1",
+        "requiredText": "^Season Spa$",
+        "rules": [
+          {
+            "selector": ".sp-answer > h3:contains(\"Dagspa för dig som är 65+\") + p",
+            "pattern": "^Måndag[–-]torsdag kl[.] 08[.]00[–-]11[.]00 eller 11[.]00[–-]14[.]00: dagspa, kaffe och fika för 195 kr per person[.] Ta med giltig legitimation[.]$",
+            "text": "Dagspa för 65+: måndag–torsdag 08.00–11.00 eller 11.00–14.00, 195 kr med fika. Giltig legitimation krävs."
+          },
+          {
+            "selector": ".sp-answer > h3:contains(\"Frukost & Spa\") + p",
+            "pattern": "^Frukost före ditt spabesök och spa kl[.] 10[.]00[–-]13[.]00[.] Välj datum, antal gäster och önskad frukosttid i bokningen[.]$",
+            "text": "Paketet Frukost & Spa har spatid kl. 10.00–13.00. Kontrollera tillgängliga datum i bokningen."
+          }
+        ]
+      },
+      {
+        "url": "https://seasonhotel.se/spa",
+        "title": "Lovspa 2026–2027",
+        "validTo": "2027-01-10",
+        "selector": ".sp-hero h1",
+        "requiredText": "^Season Spa$",
+        "rules": [
+          {
+            "selector": ".sp-answer > p",
+            "pattern": "^Jul och nyår 2026/2027: Barn är välkomna kl[.] 08[.]00[–-]17[.]00 den 14 december 2026[–-]10 januari 2027[.] På nyårsafton gäller kl[.] 08[.]00[–-]11[.]00 för barn[.] Under perioden är kvällstiden kl[.] 17[.]00[–-]20[.]00 från 18 år[.]$",
+            "text": "14 dec 2026–10 jan 2027: barn är välkomna 08.00–17.00 (nyårsafton 08.00–11.00). Kvällstiden 17.00–20.00 är från 18 år."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
+      {
+        "url": "https://seasonhotel.se/food-drinks",
+        "selector": ".dn-bar:has(h2:contains(\"En paus i Spabaren\")) p:not([class])",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Ett lättare mål, snacks eller något gott i glaset mellan baden[.] Spabaren är en naturlig förlängning av din stund på Season Spa"
+        }
+      },
       {
         "url": "https://seasonhotel.se/spa",
         "keys": [
@@ -46833,7 +46985,51 @@
   },
   {
     "id": "allegria-spa-retreat",
+    "amenitiesPages": [
+      {
+        "url": "https://hotelfratelli.se/tillganglighetsanpassning/",
+        "selector": "main .faq-item:has(> .faq-question > h6:contains(\"Spa\")) > .faq-answer > p",
+        "accessibilityGuide": {
+          "pattern": "^I Allegria Retreat Club kan du enkelt ta dig fram med rullstol[.] Det finns en poollyft i poolområdet som underlättar så du kan njuta av det varma vattnet[.]$",
+          "summary": "Spaområdet har plats för rullstol. En poollyft finns vid den varma poolen."
+        }
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://hotelfratelli.se/faq/",
+        "title": "Pris för dagspa utan övernattning",
+        "selector": "main .faq-item:has(> .faq-question > h3:contains(\"Allegria Spa & Retreat\")) > .faq-answer > p",
+        "rules": [
+          {
+            "pattern": "För dig som inte är hotellgäst finns möjligheten att boka dagspa[.] Entrépriset varierar då mellan 495[-–]595 kr beroende på dag[.]",
+            "text": "Dagspa utan övernattning kostar 495–595 kr beroende på dag."
+          }
+        ]
+      },
+      {
+        "url": "https://hotelfratelli.se/spa/",
+        "title": "Kallbad",
+        "selector": ".faq-item:has(> .faq-question > h3:contains(\"Vilka bastur, bad och upplevelser finns i era spafaciliteter\")) > .faq-answer > p",
+        "rules": [
+          {
+            "pattern": "Här finns en varm pool på 37 grader, kallbad på 10[-–]12 grader, finsk bastu, Stonebath, ångrum",
+            "text": "Spaet har ett separat kallbad som operatören anger till 10–12 °C."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
+      {
+        "url": "https://hotelfratelli.se/spa/",
+        "selector": "main .wp-block-cover__inner-container:has(> h3:contains(\"Poolen\")) > p:contains(\"precis vid poolkanten\")",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "Njut av svalkande dryck och fräsch mat från baren precis vid poolkanten[.]$"
+        }
+      },
       {
         "url": "https://hotelfratelli.se/spa/",
         "keys": [
@@ -46845,6 +47041,8 @@
     "operator": "Hotel Fratelli",
     "municipalityCode": "1780",
     "format": "spaDayHours",
+    "hoursCalendarUrl": "https://hotelfratelli.se/faq/",
+    "accessibilityGuideOnly": true,
     "url": "https://hotelfratelli.se/spa/",
     "requiredText": "Oavsett om du är hotellgäst eller inte så har du möjlighet att boka spa.",
     "address": "Drottninggatan 17",
@@ -46911,7 +47109,9 @@
     ],
     "spaDayHours": {
       "match": "Slottider söndag-torsdag:",
-      "selector": "main",
+      "selector": "main .wp-block-group:has(> h2:contains(\"Öppettider\")):has(> p:contains(\"Oavsett om du är hotellgäst eller inte\"))",
+      "publicBooking": true,
+      "publicBookingProof": {"selector":"main .faq-item:has(> .faq-question > h3:contains(\"Allegria Spa & Retreat\")) > .faq-answer > p","marker":"För dig som inte är hotellgäst finns möjligheten att boka dagspa."},
       "week": [
         {
           "from": 0,
@@ -46934,6 +47134,16 @@
   {
     "id": "paloma-pool-club-spa",
     "spaAmenityPages": [
+      {
+        "url": "https://www.thedockhotel.se/spa",
+        "selector": ".accordion-item:has(> .accordion-title .accordion-title-text:contains(\"Vad finns på Paloma Pool Club & Spa?\"))",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Paloma Pool Club & Spa erbjuder en utomhus Pool Club, ett inomhusspa med olika pooler och bastur, härliga loungemiljöer med mat och dryck och en gym & wellness-avdelning[.](?: \\|)?$"
+        }
+      },
       {
         "url": "https://www.thedockhotel.se/spa",
         "keys": [
@@ -47059,7 +47269,46 @@
   },
   {
     "id": "the-wellbox-linkoping",
+    "visitPages": [
+      {
+        "url": "https://qualityhotelthebox.try.be/items/66e7ec44093ec7303a086063/spa-lunch",
+        "title": "Spa & Lunch: tillgång till gym",
+        "selector": "h1",
+        "requiredText": "^SPA & Lunch$",
+        "rules": [
+          {
+            "selector": "body:has(h1:contains(\"SPA & Lunch\")) .prose:has(p:contains(\"Inträde till The Wellbox\")) p:has(+ p):contains(\"Fri tillgång till ute- och innegym\")",
+            "pattern": "^Fri tillgång till ute- och innegym$",
+            "text": "Paketet Spa & Lunch inkluderar The Wellbox samt inomhus- och utomhusgym. Villkoren för vanlig spaentré kan vara andra."
+          }
+        ]
+      },
+      {
+        "url": "https://qualityhotelthebox.try.be/items/6527c133c570fba6410fd652/spaentre-barn",
+        "title": "Barntider och entré",
+        "selector": "h1",
+        "requiredText": "^Spaentré [(]Barn[)]$",
+        "rules": [
+          {
+            "selector": ".prose p:has(> strong:contains(\"Dagspa\"))",
+            "lineCount": 8,
+            "pattern": "^Dagspa Boka entré för barn mellan 2-15 år: Barn, upp till 15 år, är varmt välkomna följande tider: Söndag-torsdag: Fram till 17[.]00\\s+Fredag och lördag: Fram till 15[.]00$",
+            "text": "För barn 2–15 år gäller särskild biljett: söndag–torsdag fram till kl. 17.00, fredag–lördag fram till kl. 15.00."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
+      {
+        "url": "https://qualityhotelthebox.try.be/items/66e7ec44093ec7303a086063/spa-lunch",
+        "selector": "body:has(h1:contains(\"SPA & Lunch\")) .prose:has(p:contains(\"Inträde till The Wellbox\")) p:has(+ p):contains(\"Fri tillgång till ute- och innegym\")",
+        "keys": [
+          "gym"
+        ],
+        "evidence": {
+          "gym": "^Fri tillgång till ute- och innegym$"
+        }
+      },
       {
         "url": "https://www.strawberry.se/spa/sverige/linkoping/the-wellbox/",
         "keys": [
@@ -49288,6 +49537,39 @@
   },
   {
     "id": "clarion-sea-u-takpool",
+    "visitPages": [
+      {
+        "url": "https://www.strawberry.se/spa/sverige/helsingborg/takpool-clarion-hotel-sea-u/",
+        "title": "Poolentré och villkor",
+        "selector": "main h1",
+        "requiredText": "^Lyxig takpool på Clarion Hotel® Sea U$",
+        "rules": [
+          {
+            "selector": "main div:has(>h3:contains(\"Pris och öppettider\")) p",
+            "pattern": "^Pris: 125\\s*kr/person och timme [(]195\\s*kr för gäster utanför hotellet[)]$",
+            "text": "Poolentré för gäster utan övernattning kostar 195 kr per person och timme."
+          },
+          {
+            "selector": "main div:has(>h3:contains(\"Pris och öppettider\")) p",
+            "pattern": "^Badrock och tofflor ingår[.]$",
+            "text": "Badrock och tofflor ingår i poolentrén."
+          }
+        ]
+      },
+      {
+        "url": "https://www.strawberry.se/hotell/sverige/helsingborg/clarion-hotel-sea-u/",
+        "title": "Åldersregler för takpoolen",
+        "selector": "main h1",
+        "requiredText": "^Clarion Hotel® Sea U$",
+        "rules": [
+          {
+            "selector": "main p:has(>strong:contains(\"Observera:\"))",
+            "pattern": "Det finns ingen åldersgräns för att besöka poolen, men barn under 12 år måste ha vuxet sällskap[.]$",
+            "text": "Poolen har ingen åldersgräns. Barn under 12 år måste ha vuxet sällskap."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://www.strawberry.se/spa/sverige/helsingborg/takpool-clarion-hotel-sea-u/",
@@ -50063,7 +50345,37 @@
   },
   {
     "id": "nova-park-water-lounge",
+    "visitPages": [
+      {
+        "url": "https://novapark.se/water-lounge/for-spahelgen/spapaket/",
+        "title": "Utvalda spahelger",
+        "selector": "main .wp-block-cover__inner-container > p",
+        "requiredText": "^SPAPAKET$",
+        "rules": [
+          {
+            "selector": "main .teknik-fakta .wp-block-media-text__content:has(> p.upper:contains(\"SATURDAY EVENING\")) .wp-block-column:has(>h3:contains(\"Tillgång Spa\")) > p",
+            "pattern": "^Lördag 14:00\\s*[–-]\\s*20:00$",
+            "text": "Saturday Evening: på utvalda spahelger kl. 14.00–20.00 med trerättersmiddag."
+          },
+          {
+            "selector": "main .teknik-fakta .wp-block-media-text__content:has(> p.upper:contains(\"Sunday Daytime\")) .wp-block-column:has(>h3:contains(\"Tillgång Spa\")) > p",
+            "pattern": "^Söndag 09:00\\s*[–-]\\s*15:00$",
+            "text": "Sunday Daytime: på utvalda spahelger kl. 09.00–15.00 med frukost."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
+      {
+        "url": "https://novapark.se/hotellparm/",
+        "selector": "#rank-math-faq .rank-math-list-item:has(>h3:contains(\"WATER LOUNGE\")) .rank-math-answer p",
+        "keys": [
+          "sauna"
+        ],
+        "evidence": {
+          "sauna": "Här finns även en mosaikbastu, jacuzzi"
+        }
+      },
       {
         "url": "https://novapark.se/water-lounge/",
         "keys": [
@@ -50075,9 +50387,13 @@
     "name": "Water Lounge – Nova Park",
     "operator": "Nova Park",
     "municipalityCode": "0330",
-    "format": "factsOnly",
+    "format": "partialWeekSpaDayHours",
+    "hoursUrl": "https://novapark.se/water-lounge/after-work/",
+    "factsUrl": "https://novapark.se/water-lounge/",
+    "hoursCalendarUrl": "https://novapark.se/water-lounge/for-spahelgen/spapaket/",
+    "requiredSourceHeading": "Koppla avpå en After work",
     "url": "https://novapark.se/water-lounge/",
-    "requiredText": "After Work",
+    "requiredText": "Tillgång Spa",
     "environment": "indoor",
     "district": "Knivsta",
     "address": "Gredelbyleden",
@@ -50094,6 +50410,23 @@
     "amenities": [
       "relaxArea"
     ],
+    "groups": [{"label": "After Work Spa", "kind": "swim"}],
+    "spaDayHours": {
+      "match": "Tillgång Spa",
+      "selector": "main:has(a[href*=\"5d25c8e2-cd31-46dd-8a86-defd2fdb4030\"][href*=\"92a692a7-8acf-47b9-bead-38ba31cd3fb3\"]) .teknik-fakta .wp-block-column:has(>h3:contains(\"Tillgång Spa\"))",
+      "publicBooking": true,
+      "publicBookingProof": {
+        "selector": "main .teknik-fakta .wp-block-media-text__content:has(> p.upper:contains(\"After Work Spa\")) a[href*=\"5d25c8e2-cd31-46dd-8a86-defd2fdb4030\"][href*=\"92a692a7-8acf-47b9-bead-38ba31cd3fb3\"]",
+        "marker": "Boka After Work SPA"
+      },
+      "week": [
+        {
+          "from": 0,
+          "to": 4,
+          "pattern": "^Vardagar (\\d\\d:\\d\\d\\s*[–-]\\s*\\d\\d:\\d\\d)$"
+        }
+      ]
+    },
     "reservationOnly": true,
     "booking": [
       {
@@ -50121,7 +50454,55 @@
   },
   {
     "id": "villa-lovik-spa",
+    "visitPages": [
+      {
+        "url": "https://www.lovik.se/spa/",
+        "title": "Villa Loviks pool och spaentré",
+        "selector": ".wpb_wrapper:has(>h3:contains(\"Poolens öppettider\")) > h3",
+        "requiredText": "^Poolens öppettider$",
+        "rules": [
+          {
+            "selector": ".wpb_wrapper:has(>h3:contains(\"Poolens öppettider\")) > p",
+            "pattern": "I mån av plats kan gäster som inte har inträdet inkluderat i sitt paket samt gäster utan boende också köpa tillgång till pool, relax och bastu på fredagar efter 13:00[.]$",
+            "text": "På fredagar efter kl. 13.00 kan även den som inte bor på hotellet köpa spaentré i mån av plats."
+          },
+          {
+            "selector": ".wpb_wrapper:has(>h3:contains(\"Poolens öppettider\")) > p",
+            "pattern": "^Observera att det är 13-års åldersgräns i SPA området$",
+            "text": "Ordinarie åldersgräns i spaområdet är 13 år."
+          },
+          {
+            "selector": ".wpb_wrapper:has(>h3:contains(\"En plats för avkoppling och harmoni\")) > p",
+            "pattern": "^[–-] Utomhuspool som är 38 grader varm under vintern och något svalare under sommaren$",
+            "text": "Utomhuspoolen håller 38 °C på vintern och är något svalare på sommaren."
+          }
+        ]
+      },
+      {
+        "url": "https://boka.lovik.se/extras/33dec3fd-f2d4-4833-b2bc-a605adf775ff?channelid=34dd954f-1acc-484c-ba2d-3a4cee7bf221&currency=SEK&langid=1",
+        "title": "Dagspa & frukost",
+        "selector": "h1",
+        "requiredText": "^Dagspa & frukost by Villa Lovik$",
+        "rules": [
+          {
+            "selector": "div:has(>h1:contains(\"Dagspa & frukost by Villa Lovik\"))",
+            "pattern": "Tillgång till spa: 09:00[-–]10[.:]30$",
+            "text": "Paketet Dagspa & frukost anger spatid 09.00–10.30. Se bokningen för tillgängliga datum."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
+      {
+        "url": "https://www.lovik.se/spa/",
+        "selector": ".wpb_wrapper:has(>h3:contains(\"Svalka strupen i bastuns hetta\"))",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "I vår spalounge kan ni beställa kalla drycker, salta snacks, frukt"
+        }
+      },
       {
         "url": "https://www.lovik.se/om-oss/vanliga-fragor/",
         "keys": [
@@ -50184,7 +50565,7 @@
     ],
     "spaDayHours": {
       "match": "Poolens öppettider",
-      "selector": "body",
+      "selector": ".wpb_wrapper:has(>h3:contains(\"Poolens öppettider\"))",
       "week": [
         {
           "from": 0,
@@ -50206,7 +50587,32 @@
   },
   {
     "id": "lejondals-slott-spa",
+    "visitPages": [
+      {
+        "url": "https://lejondalsslott.se/om-oss",
+        "title": "Åldersgräns i pool och relax",
+        "selector": "main h1",
+        "requiredText": "^om oss$",
+        "rules": [
+          {
+            "selector": "main .block--text-431 p:contains(\"Får barn vara i ert spa?\")",
+            "pattern": "^Svar: Vi har 16-årsgräns i vår pool- och relaxavdelning[.]",
+            "text": "Pool- och relaxavdelningen har 16-årsgräns."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
+      {
+        "url": "https://lejondalsslott.se/erbjudanden/dagspa",
+        "selector": "main .block--section-53259",
+        "keys": [
+          "hotTub"
+        ],
+        "evidence": {
+          "hotTub": "^Unna er några sköna timmar i The Manor House Pool Lounge[.].*dopp i poolen eller bubblar bort en stund i jacuzzin[.]"
+        }
+      },
       {
         "url": "https://lejondalsslott.se/spa-pool",
         "keys": [
@@ -50218,7 +50624,31 @@
     "name": "Lejondals Slott Spa",
     "operator": "Lejondals Slott",
     "municipalityCode": "0139",
-    "format": "factsOnly",
+    "format": "partialWeekSpaDayHours",
+    "hoursCalendarUrl": "https://lejondalsslott.se/erbjudanden/dagspa",
+    "requiredSourceHeading": "Dagspa",
+    "groups": [{"kind": "swim", "label": "Dagspa"}],
+    "spaDayHours": {
+      "selector": "main .block--text-390",
+      "match": "Dagspa & Afternoon Tea",
+      "publicBooking": true,
+      "publicBookingProof": {
+        "selector": "main .block--section-53259",
+        "marker": "Dagspa är bokningsbart med Afternoon Tea på lördagar och slottsfrukost på söndagar."
+      },
+      "week": [
+        {
+          "from": 5,
+          "to": 5,
+          "pattern": "^Dagspa (\\d{2}[.]\\d{2}-\\d{2}[.]\\d{2}) följt av Afternoon Tea \\d{2}[.]\\d{2}-\\d{2}[.]\\d{2}[.] Bokningsbart lördagar[.] Pris \\d+ kr per person[.]$"
+        },
+        {
+          "from": 6,
+          "to": 6,
+          "pattern": "^Slottsfrukost serveras \\d{2}[.]\\d{2}-\\d{2}[.]\\d{2} följt av dagspa (\\d{2}[.]\\d{2}-\\d{2}[.]\\d{2})[.] Bokningsbart söndagar[.] Pris \\d+ kr per person[.]$"
+        }
+      ]
+    },
     "url": "https://lejondalsslott.se/dagspa",
     "factsUrl": "https://lejondalsslott.se/spa-pool",
     "requiredText": "Dagspa",
@@ -52832,7 +53262,64 @@
   },
   {
     "id": "strand-oland-the-treat-club",
+    "visitPages": [
+      {
+        "url": "https://strandoland.se/spa-wellness/",
+        "title": "Club & Garden: separata badpass",
+        "selector": "main h2",
+        "requiredText": "^Entréer till The Treat$",
+        "rules": [
+          {
+            "selector": ".elementor-element-5c4256e > p:has(> strong:contains(\"Mornings at The Treat\"))",
+            "lineCount": 3,
+            "pattern": "^Mornings at The Treat 08[.]00–12[.]00 Boka här$",
+            "text": "Mornings at The Treat: 08.00–12.00. Kontrollera bokningsbara datum."
+          },
+          {
+            "selector": ".elementor-element-5c4256e > p:has(> strong:contains(\"Dip & Drift\"))",
+            "lineCount": 3,
+            "pattern": "^Dip & Drift 12[.]30–15[.]30 Boka här$",
+            "text": "Dip & Drift: 12.30–15.30. Kontrollera bokningsbara datum."
+          },
+          {
+            "selector": ".elementor-element-5c4256e > p:has(> strong:contains(\"Bubbles & Bliss\"))",
+            "lineCount": 3,
+            "pattern": "^Bubbles & Bliss 16[.]00–19[.]00 Boka här$",
+            "text": "Bubbles & Bliss: 16.00–19.00. Kontrollera bokningsbara datum."
+          },
+          {
+            "selector": ".elementor-element-5c4256e > p:has(> strong:contains(\"Sip & Soak\"))",
+            "lineCount": 3,
+            "pattern": "^Sip & Soak 19[.]30–23[.]00 Boka här$",
+            "text": "Sip & Soak: 19.30–23.00. Kontrollera bokningsbara datum."
+          }
+        ]
+      },
+      {
+        "url": "https://strandoland.se/move-studio/",
+        "title": "Move Studio",
+        "selector": "h1",
+        "requiredText": "^Move Studio$",
+        "rules": [
+          {
+            "selector": ".elementor-element-5b9e9eb > p",
+            "pattern": "^Gymmet är tillgängligt för hotellgäster och medlemmar[.] Vi erbjuder inte separata drop-in-besök[.]$",
+            "text": "Move Studio är öppet för hotellgäster och medlemmar, inte för drop-in."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
+      {
+        "url": "https://strandoland.se/spa-wellness/the-treat-club/",
+        "selector": ".elementor-element-5bf460f6 > p:contains(\"I The Treat Club finns pool\")",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "I baren serveras signaturdrinkar, snacks och lättare rätter[.]$"
+        }
+      },
       {
         "url": "https://strandoland.se/spa-wellness/the-treat-club/",
         "keys": [
@@ -58067,6 +58554,76 @@
   },
   {
     "id": "duva-pool-motion",
+    "amenitiesPages": [
+      {
+        "url": "https://duvapool.se/vattengymnastik/",
+        "selector": ".et_pb_text_inner:has(>h3:contains(\"Drop-in vattengympa\"))",
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "^Drop-in vattengympa:$"
+        }
+      },
+      {
+        "url": "https://monasimskola.com/platser/linkoping-simskola/linkoping-duva-pool/",
+        "selector": ".et_pb_text_1 .et_pb_text_inner > p:contains(\"Duva Pool & Motion i Linköping erbjuder\")",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Duva Pool & Motion i Linköping erbjuder simskola med babysim, småbarnssim, simskola för både barn och vuxna och familjesim[.]$"
+        }
+      }
+    ],
+    "spaAmenityPages": [
+      {
+        "url": "https://duvapool.se/uthyrning/",
+        "selector": ".et_pb_text_inner:has(>h2:contains(\"Boka privat spa\"))",
+        "keys": [
+          "relaxArea",
+          "cafe"
+        ],
+        "evidence": {
+          "relaxArea": "^Loungeavdelning för avkoppling och umgänge$",
+          "cafe": "^Möjlighet att beställa något enklare att äta och något gott i glasen$"
+        }
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://duvapool.se/vattengymnastik/",
+        "title": "Vattengympa utan förbokning",
+        "selector": "h1",
+        "requiredText": "^Vattengympa$",
+        "rules": [
+          {
+            "selector": ".et_pb_text_inner:has(>h3:contains(\"Drop-in vattengympa\")) > p",
+            "lineCount": 3,
+            "pattern": "^Torsdagar kl[.] 13[.]00 150 kr/gång Ingen bokning behövs[.]$",
+            "text": "Drop-in vattengympa torsdagar kl. 13.00, 150 kr per gång. Ingen bokning behövs."
+          }
+        ]
+      },
+      {
+        "url": "https://duvapool.se/uthyrning/",
+        "title": "Vid privat spabokning",
+        "selector": "h1",
+        "requiredText": "^Hyr Duva Pool$",
+        "rules": [
+          {
+            "selector": ".et_pb_text_inner:has(>h2:contains(\"Boka privat spa\")) > ul > li",
+            "pattern": "^Loungeavdelning för avkoppling och umgänge$",
+            "text": "Vid privat spabokning ingår en separat lounge för avkoppling."
+          },
+          {
+            "selector": ".et_pb_text_inner:has(>h2:contains(\"Boka privat spa\")) > ul > li",
+            "pattern": "^Möjlighet att beställa något enklare att äta och något gott i glasen$",
+            "text": "Vid privat spabokning kan enklare mat och dryck beställas."
+          }
+        ]
+      }
+    ],
     "name": "Duva Pool & Motion",
     "operator": "Duva Pool & Motion",
     "municipalityCode": "0580",

@@ -245,12 +245,25 @@ test("Hooks publishes the day-guest window 09:00-20:00 (staffed reception hours)
   assert.deepEqual(weekOf(section)[6], [{ start: 540, end: 1200 }]);
 });
 
-test("Fågelbro publishes Mon-Sat 09-21, Sun 08-12", () => {
-  const html = `<p>Öppettider</p><p>Måndag-lördag 09.00–21.00</p><p>Söndagar 08.00–12.00</p>`;
-  const section = read("fagelbro-sateri", html);
-  assert.deepEqual(weekOf(section)[0], [{ start: 540, end: 1260 }]);
-  assert.deepEqual(weekOf(section)[5], [{ start: 540, end: 1260 }]);
-  assert.deepEqual(weekOf(section)[6], [{ start: 480, end: 720 }]);
+test("Fågelbro publishes separate prebooked sessions for non-hotel guests", () => {
+  const venue = byId("fagelbro-sateri");
+  const heading = "Unna dig tid i vårt spa på Värmdö - utomhuspool året om";
+  const opening = `<link rel="canonical" href="${venue.hoursUrl}"><main><h1>${heading}</h1>
+    <div class="highlight-block__content"><h2>Öppettider</h2>
+    <p>Entré till spa bokas med slottider om två timmar: <a href="https://sabis.goactivebooking.com/service-categories/17">Boka</a></p>
+    <p>Måndag-lördag<br>09.00–11.00<br>11.00–13.00<br>13.00–15.00<br>15.00–17.00<br>17.00–19.00<br>19.00–21.00</p>
+    <p>Söndag<br>08.00–10.00<br>10.00–12.00</p></div></main>`;
+  const proof = `<link rel="canonical" href="${venue.hoursCalendarUrl}"><main><div class="highlight-block__content">
+    <p>Spaentré, ej övernattande gäster</p><p>Spaéntre bokas direkt via vår reception, info@fagelbrosateri.se</p></div></main>`;
+  const read = (page, access) => parseRegistered(venue, page, undefined, today, stamp, undefined, undefined, access).sections[0];
+  const section = read(opening, proof);
+  const hours = weekOf(section);
+  assert(hours.every(day => day.every(slot => slot.restricted && slot.publicBookable)));
+  assert.deepEqual(hours[0].map(h => h.start), [540, 660, 780, 900, 1020, 1140]);
+  assert.deepEqual(hours[5], hours[0]);
+  assert.deepEqual(hours[6].map(h => [h.start, h.end]), [[480, 600], [600, 720]]);
+  assert.throws(() => read(opening, proof.replace("Spaentré, ej övernattande gäster", "Spaentré för hotellgäster")),
+    /Missing independent public day-spa admission/u);
 });
 
 test("Warmbadhuset publishes Tue-Thu 13:00-20:30, Fri-Sat 09:00-20:30, Sun 09:00-16:30, Monday closed", () => {
