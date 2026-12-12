@@ -31,6 +31,14 @@ export function parseHjortvikenPass($, venue, _source, today) {
   const age = rows.find(row => /^OBS \d+-årsgräns gäller i Pool Club/iu.test(row))?.match(/\d+-årsgräns/u)?.[0];
   const notes = [...venue.visit?.notes ?? []];
   if (times.length) notes.push("Dagpassens tider: " + times.join(", ") + ". Se lediga platser i bokningen.");
+  const ratePattern = /^Från (\d{2,4}) kr per person$/iu;
+  const rates = times.map(time => {
+    const matches = rows.flatMap((row, index) => row === time ? [rows[index + 1]?.match(ratePattern)?.[1]] : []);
+    return matches.length === 1 ? matches[0] : undefined;
+  });
+  if (rates.length && rates.every(Boolean)) {
+    notes.push("Dagspassens frånpriser: " + times.map((time, index) => time + " " + rates[index] + " kr").join(", ") + ".");
+  }
   if (age) notes.push("Pool Club har " + age + ".");
   return { hours: [], reservationOnly: true, booking: [{ title: "Se lediga tider och boka dagpass", url: url.href }],
     visit: { notes, links: venue.visit?.links ?? [] } };

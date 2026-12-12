@@ -1058,7 +1058,14 @@
   "dufweholms-herrgard-rosenbadet": [
     {
       "url": "https://www.dufweholm.se/hotell/hotellerbjudanden/dagspa/",
-      "title": "Priser och boka dagspa"
+      "title": "Dagspaentré (två timmar)",
+      "selector": "main .wp-block-column:has(> h3:contains(\"Entré till dagspa\"))",
+      "heading": "Entré till dagspa",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Måndag [–-] fredag|Lördag|Söndag): \\d+ SEK$",
+      "terms": "^Max 2 timmar per sällskap[.]$"
     }
   ],
   "duveholmshallens-simhall": [
@@ -4524,6 +4531,18 @@
       "priceRows": "^Pris (?:ej boende gäster|barn)"
     }
   ],
+  "scandic-sodra-kajen-wellness": [
+    {
+      "url": "https://www.scandichotels.com/sv/hotell/scandic-sodra-kajen/wellness",
+      "title": "Wellnessentré för icke boende",
+      "selector": "main",
+      "match": "Uppe på Scandic Södra Kajens wellness",
+      "rows": "li",
+      "audienceHeading": "p:contains(\"Pris för boende gäster\"),p:contains(\"Pris för övriga gäster\")",
+      "prices": true,
+      "priceRows": "^Pris för övriga gäster [–-] \\d+ kr$"
+    }
+  ],
   "season-spa-ekero": [
     {
       "url": "https://booking.seasonhotel.se/extras/27b58a0f-4253-4a58-a932-b80eef76a011?currency=SEK",
@@ -5191,6 +5210,16 @@
     {
       "url": "https://www.tangahed.se/aktiviteter/pool/",
       "title": "Priser och badentré"
+    }
+  ],
+  "tanumstrand-spa-horisont": [
+    {
+      "url": "https://tanumstrand.se/oppettider-priser/",
+      "title": "Spaentré till Spa Horisont",
+      "selector": "#content ul:has(> li:contains(\"SPA-avdelningen har 16-årsgräns\")):has(> li:contains(\"Vi tillämpar SPA-tider\"))",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^Pris \\d{2,4} kr$"
     }
   ],
   "tarnabadet": [

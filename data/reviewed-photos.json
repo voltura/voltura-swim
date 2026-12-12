@@ -230,6 +230,18 @@
       "source": "https://www.strandbaden.se/pool-club-spa/",
       "publisher": "Falkenberg Strandbad",
       "caption": "Utomhusområdet vid Falkenberg Strandbads Pool Club"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Hotel_Strandbaden_%2C_Falkenberg_%286251556597%29.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Hotel_Strandbaden_%2C_Falkenberg_%286251556597%29.jpg/960px-Hotel_Strandbaden_%2C_Falkenberg_%286251556597%29.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Hotel_Strandbaden_,_Falkenberg_(6251556597).jpg",
+      "publisher": "nakhon100 / Wikimedia Commons",
+      "license": {
+        "name": "CC BY 2.0",
+        "url": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "caption": "Falkenberg Strandbad sett från bryggan vid Skrea strand, 2011.",
+      "cover": false
     }
   ],
   "farjestaden-hotel-skansen-spa": [
@@ -704,6 +716,20 @@
       "caption": "Byggnaden med Sätra Brunns bassäng, 2015"
     }
   ],
+  "scandic-sodra-kajen-wellness": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Scandic_S%C3%B6dra_Kajen.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Scandic_S%C3%B6dra_Kajen.jpg/960px-Scandic_S%C3%B6dra_Kajen.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Scandic_S%C3%B6dra_Kajen.jpg",
+      "publisher": "Bene Riobó / Wikimedia Commons",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "caption": "Scandic Södra Kajen i Värtahamnen, exteriör.",
+      "cover": true
+    }
+  ],
   "selma-spa-sunne": [
     {
       "url": "https://selmaspa.se/wp-content/uploads/2021/07/Selma-spa_varmaka%CC%88llan-pa%CC%8A-selma-spa.jpg",
@@ -910,6 +936,20 @@
       "source": "https://commons.wikimedia.org/wiki/File:Subdstabadet3.JPG",
       "publisher": "Janee / Wikimedia Commons, CC BY-SA 3.0",
       "caption": "Sundstabadets huvudentré och glasfasad, 2015"
+    }
+  ],
+  "the-winery-hotel-rooftop-pool": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Winery_hotel_1000_Solnabilder.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Winery_hotel_1000_Solnabilder.jpg/960px-Winery_hotel_1000_Solnabilder.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Winery_hotel_1000_Solnabilder.jpg",
+      "publisher": "Sniper Zeta / Wikimedia Commons",
+      "caption": "The Winery Hotel vid Järva krog i Solna, exteriör.",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "toreboda-camping-bad": [

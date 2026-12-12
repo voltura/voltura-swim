@@ -22502,6 +22502,17 @@
   },
   {
     "id": "stora-bla-tanumstrand",
+    "amenitiesPages": [
+      {
+        "url": "https://tanumstrand.se/storabla/",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "Här säljs korv med bröd, dricka, fika och annat smått och gott\\."
+        }
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://tanumstrand.se/storabla/",
@@ -23195,7 +23206,18 @@
         ]
       }
     ],
-    "amenitiesPages": [{
+    "amenitiesPages": [
+      {
+        "url": "https://www.skistar.com/sv/experium/halsa/traning/grupptraning/",
+        "selector": "main",
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "^Köp av ett gruppträningstillfälle"
+        }
+      },
+      {
       "url": "https://www.skistar.com/sv/experium/aventyrsbad-surf/aventyrsbad/",
       "keys": ["cafe"],
       "evidence": { "cafe": "^Poolcafé$" }
@@ -24692,6 +24714,7 @@
       }
     ],
     "poolTemperatures": {
+      "approximate": true,
       "url": "https://hjortviken.se/Sommar/",
       "heading": "Passar Hjortviken för barnfamiljer på sommaren?",
       "prefixes": { "Uppvärmd utomhusbassäng": "Med övernattning Alla barn som bor hos oss är varmt välkomna att använda vår stora utomhuspool" }
@@ -42597,6 +42620,18 @@
   },
   {
     "id": "frost-spa-hundfjallet",
+    "amenitiesPages": [
+      {
+        "url": "https://www.skistar.com/sv/boende/hotel-lodge/skistar-lodge-hundfjallet/gym/",
+        "selector": "main",
+        "keys": [
+          "gym"
+        ],
+        "evidence": {
+          "gym": "^Gäster som inte bor på SkiStar Lodge Hundfjället besöker oss i mån av plats[.]$"
+        }
+      }
+    ],
     "visitPages": [
       {
         "url": "https://www.skistar.com/sv/boende/hotel-lodge/skistar-lodge-hundfjallet/frost-pool-sauna/",
@@ -45214,7 +45249,68 @@
   },
   {
     "id": "falkenberg-strandbad",
+    "visitPages": [
+      {
+        "url": "https://booking.strandbaden.se/sv/extras/ce28ff6e-b410-44d5-8947-f49caae5c38e",
+        "linkedFrom": "https://booking.strandbaden.se/sv/standalone-extras",
+        "selector": "h1",
+        "requiredText": "^ENTRÉ TILL RETREAT CLUB$",
+        "title": "Retreat Club: dagpass utan övernattning",
+        "rules": [
+          {
+            "selector": "div:has(>h1:contains(\"ENTRÉ TILL RETREAT CLUB\"))",
+            "lineCount": 5,
+            "pattern": "^MORNING RETREAT HELG\\s+• Bokningsbart lördag, söndag & lovdagar\\s+• Pool Club access kl[.]\\s*9:00\\s*[-–]\\s*12:00$",
+            "text": "Morning Retreat: helger och lovdagar 09.00–12.00. Se lediga tider vid bokning."
+          },
+          {
+            "selector": "div:has(>h1:contains(\"ENTRÉ TILL RETREAT CLUB\"))",
+            "lineCount": 5,
+            "pattern": "^DAY RETREAT\\s+• Bokningsbart måndag\\s*[-–]\\s*fredag\\s+• Pool Club access kl[.]\\s*9:00\\s*[-–]\\s*15:00$",
+            "text": "Day Retreat: måndag–fredag 09.00–15.00. Se lediga tider vid bokning."
+          },
+          {
+            "selector": "div:has(>h1:contains(\"ENTRÉ TILL RETREAT CLUB\"))",
+            "lineCount": 5,
+            "pattern": "^DAY RETREAT HELG\\s+• Bokningsbart lördag, söndag & lovdagar\\s+• Pool Club access kl[.]\\s*13:00\\s*[-–]\\s*16:00$",
+            "text": "Day Retreat helg: helger och lovdagar 13.00–16.00. Se lediga tider vid bokning."
+          },
+          {
+            "selector": "div:has(>h1:contains(\"ENTRÉ TILL RETREAT CLUB\"))",
+            "lineCount": 5,
+            "pattern": "^AFTERNOON RETREAT\\s+• Bokningsbart måndag\\s*[-–]\\s*torsdag\\s+• Pool Club access kl[.]\\s*16:00\\s*[-–]\\s*19:00$",
+            "text": "Afternoon Retreat: måndag–torsdag 16.00–19.00. Se lediga tider vid bokning."
+          },
+          {
+            "selector": "div:has(>h1:contains(\"ENTRÉ TILL RETREAT CLUB\"))",
+            "lineCount": 5,
+            "pattern": "^EVENING RETREAT\\s+• Bokningsbart måndag\\s*[-–]\\s*söndag\\s+• Pool Club access kl[.]\\s*19:00\\s*[-–]\\s*23:30$",
+            "text": "Evening Retreat: alla dagar 19.00–23.30. Se lediga tider vid bokning."
+          },
+          {
+            "selector": "div:has(>h1:contains(\"ENTRÉ TILL RETREAT CLUB\"))",
+            "pattern": "^Barn i alla åldrar är alltid välkomna att bada i en av våra uppvärmda utomhuspooler$",
+            "text": "Barn i alla åldrar får bada i en av de uppvärmda utomhuspoolerna."
+          },
+          {
+            "selector": "div:has(>h1:contains(\"ENTRÉ TILL RETREAT CLUB\"))",
+            "pattern": "^Barn från 13 år är välkomna i alla delar av vår Pool Club tillsammans med vuxen$",
+            "text": "Barn från 13 år får besöka hela Pool Club tillsammans med en vuxen."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
+      {
+        "url": "https://www.strandbaden.se/pool-club-spa/",
+        "selector": "main p:contains(\"Här finns god mat och dryck från the Retreat Bar\")",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "Retreat Club har pooler både inomhus och utomhus.*Här finns god mat och dryck från the Retreat Bar"
+        }
+      },
       {
         "url": "https://www.strandbaden.se/pool-club-spa/",
         "keys": [
@@ -53909,6 +54005,21 @@
   },
   {
     "id": "dufweholms-herrgard-rosenbadet",
+    "visitPages": [
+      {
+        "url": "https://www.dufweholm.se/spa/",
+        "title": "Förbokning och åldersgräns",
+        "selector": "main p:contains(\"alla besök behöver förbokas\")",
+        "requiredText": "^Vänligen observera att alla besök behöver förbokas och att åldersgränsen på besökare till vårt spa är 12 år[.]$",
+        "rules": [
+          {
+            "selector": "main p:contains(\"alla besök behöver förbokas\")",
+            "pattern": "^Vänligen observera att alla besök behöver förbokas och att åldersgränsen på besökare till vårt spa är 12 år[.]$",
+            "text": "Alla besök måste förbokas. Åldersgränsen är 12 år."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://www.dufweholm.se/hotell/hotellerbjudanden/dagspa/",
@@ -53979,7 +54090,13 @@
         "label": "Spa"
       }
     ],
+    "hoursCalendarUrl": "https://www.dufweholm.se/se-och-gora/rosenbadet/",
     "spaDayHours": {
+      "publicBooking": true,
+      "publicBookingProof": {
+        "selector": "main:has(h1:contains(\"Rosenbadet\")) li",
+        "marker": "Alla besök behöver förbokas"
+      },
       "match": "Måndag – lördag kl.10.00 – 22.00",
       "selector": "main",
       "week": [
@@ -54584,6 +54701,79 @@
   },
   {
     "id": "tanumstrand-spa-horisont",
+    "visitPages": [
+      {
+        "url": "https://tanumstrand.se/oppettider-priser/",
+        "title": "Spa Horisont: tider och drop-in",
+        "selector": "h1",
+        "requiredText": "^Öppettider & Priser$",
+        "rules": [
+          {
+            "selector": "#content .elementor-widget-container:has(> p:contains(\"Öppettider alla dagar\")) > p",
+            "lineCount": 5,
+            "pattern": "^Öppettider alla dagar om året: Kl 9[.]00[-–]11[.]30 Kl[.] 11[.]30[-–]14[.]00 Kl 14[.]30[-–]17[.]00 Kl 17[.]30[-–]20[.]00$",
+            "text": "Ordinarie spapass: 09.00–11.30, 11.30–14.00, 14.30–17.00 och 17.30–20.00. Se helg- och Nightspa-tider."
+          },
+          {
+            "selector": "#content p",
+            "pattern": "Vi tar emot drop in i mån av plats",
+            "text": "Drop-in i mån av plats. Förboka för att vara säker på att få plats."
+          }
+        ]
+      },
+      {
+        "url": "https://tanumstrand.se/paket/julaftonspaket/",
+        "title": "Julens avvikande spatider 2026",
+        "validTo": "2026-12-25",
+        "selector": "h6",
+        "requiredText": "^Onsdag 23 december:$",
+        "rules": [
+          {
+            "selector": "h6:contains('Onsdag 23 december:') + ul li",
+            "pattern": "^SPA Horisont öppet 09[.]00[-–]23[.]00 [–-] Drop in",
+            "text": "23 december 2026: Spa Horisont 09.00–23.00, drop-in i mån av plats."
+          },
+          {
+            "selector": "h6:contains('Torsdag 24 december:') + ul li",
+            "pattern": "^SPA Horisont öppet 09[.]00[-–]16[.]00 [–-] Drop in",
+            "text": "24 december 2026: Spa Horisont 09.00–16.00, drop-in i mån av plats."
+          },
+          {
+            "selector": "h6:contains('Fredag 25 december:') + ul li",
+            "pattern": "^SPA Horisont öppet 09[.]00\\s*[-–]\\s*20[.]00 [–-] Drop in",
+            "text": "25 december 2026: Spa Horisont 09.00–20.00, drop-in i mån av plats."
+          }
+        ]
+      },
+      {
+        "url": "https://tanumstrand.se/paket/nyarspaket/",
+        "title": "Nyårsdagen 2027",
+        "validTo": "2027-01-01",
+        "selector": "h3",
+        "requiredText": "Välkommen att fira in 2027",
+        "rules": [
+          {
+            "selector": "h6:contains('Alla dagar:') + ul li",
+            "pattern": "^SPA Horisont öppet 09[.]00[-–]20[.]00 och på nyårsdagen till 23[.]00 [–-] Drop in",
+            "text": "Nyårsdagen 2027: Spa Horisont 09.00–23.00, drop-in i mån av plats."
+          }
+        ]
+      },
+      {
+        "url": "https://tanumstrand.se/oppettider-priser/",
+        "title": "Nightspa",
+        "validTo": "2027-06-18",
+        "selector": "h1",
+        "requiredText": "^Öppettider & Priser$",
+        "rules": [
+          {
+            "selector": "#content p",
+            "pattern": "^Fre och lör från 1 oktober 2026 till 18 juni 2027 [–-] Nightspa kl 17[.]30[-–]23[.]00$",
+            "text": "Nightspa fredag och lördag 17.30–23.00, till och med 18 juni 2027. Helgtider kan avvika."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://tanumstrand.se/spa-horisont/",
@@ -54639,7 +54829,7 @@
     ],
     "visit": {
       "notes": [
-        "Spa Horisont har separat inträde från Stora Blå. Förboka dagspa eller fråga om drop-in i mån av plats."
+        "Spa Horisont har separat inträde från Stora Blå."
       ],
       "links": [
         {
@@ -55757,6 +55947,21 @@
   },
   {
     "id": "the-winery-hotel-rooftop-pool",
+    "visitPages": [
+      {
+        "url": "https://www.thewineryhotel.se/besok/pool",
+        "title": "Barnregler för hotellgäster",
+        "selector": "h1",
+        "requiredText": "^ROOFTOP POOL$",
+        "rules": [
+          {
+            "selector": "h3:contains(\"Får barn vistas i poolen?\") + p",
+            "pattern": "Barn är välkomna att bada i poolen varje dag fram till kl[.] 12[.]00[.] Därefter gäller 16-årsgräns[.]$",
+            "text": "För hotellgäster gäller normalt 16-årsgräns i poolen efter kl. 12.00."
+          }
+        ]
+      }
+    ],
     "name": "The Winery Hotel Rooftop Pool",
     "operator": "The Winery Hotel",
     "municipalityCode": "0184",
@@ -56468,6 +56673,109 @@
     }
   },
   {
+    "id": "scandic-sodra-kajen-wellness",
+    "name": "Scandic Södra Kajen Wellness",
+    "hotel": "Scandic Södra Kajen",
+    "operator": "Scandic Hotels",
+    "municipalityCode": "0180",
+    "format": "spaDayHours",
+    "url": "https://www.scandichotels.com/sv/hotell/scandic-sodra-kajen/wellness",
+    "requiredSourceHeading": "Wellness",
+    "requiredText": "Uppe på Scandic Södra Kajens wellness",
+    "environment": "indoor",
+    "address": "Södra Kajen 37",
+    "district": "Värtahamnen",
+    "location": [
+      59.348749,
+      18.113945
+    ],
+    "groups": [
+      {
+        "kind": "swim",
+        "label": "Wellness",
+        "facilityOnly": true
+      }
+    ],
+    "pools": [
+      {
+        "name": "Relaxbad",
+        "kind": "leisure",
+        "length": 3,
+        "width": 2,
+        "depth": [
+          0.8,
+          0.8
+        ]
+      }
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka wellness",
+        "url": "https://boka.se/scandicsodrakajen"
+      }
+    ],
+    "hoursCalendarUrl": "https://boka.se/scandicsodrakajen/om",
+    "spaDayHours": {
+      "publicBooking": true,
+      "match": "Uppe på Scandic Södra Kajens wellness",
+      "selector": "main p:contains(\"Uppe på Scandic Södra Kajens wellness\"), main h2:contains(\"Bokningsbara tider\") + p, main h2:contains(\"Bokningsbara tider\") + p + ul > li",
+      "week": [
+        {
+          "from": 0,
+          "to": 6,
+          "pattern": "^Mån–sön\\n(\\d{2}:\\d{2}[–-]\\d{2}:\\d{2})\\n(\\d{2}:\\d{2}[–-]\\d{2}:\\d{2})\\n(\\d{2}:\\d{2}[–-]\\d{2}:\\d{2})\\n(\\d{2}:\\d{2}[–-]\\d{2}:\\d{2})\\n(\\d{2}:\\d{2}[–-]\\d{2}:\\d{2})$"
+        }
+      ],
+      "publicBookingProof": {
+        "selector": "body:has(h1:contains(\"Scandic Södra Kajen Wellness\")) p:contains(\"Tänk på att du behöver boka ditt besök i förväg\")",
+        "marker": "Tänk på att du behöver boka ditt besök i förväg, även som boende på hotellet."
+      }
+    },
+    "spaAmenityPages": [
+      {
+        "url": "https://www.scandichotels.com/sv/hotell/scandic-sodra-kajen/wellness",
+        "selector": "main p:contains(\"tillgång till hela wellnessområdet\")",
+        "keys": [
+          "sauna",
+          "relaxArea"
+        ],
+        "evidence": {
+          "sauna": "I priset ingår tillgång till hela wellnessområdet med relaxbad, fotbad, bastu och relaxrum",
+          "relaxArea": "I priset ingår tillgång till hela wellnessområdet med relaxbad, fotbad, bastu och relaxrum"
+        }
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.scandichotels.com/sv/hotell/scandic-sodra-kajen/wellness",
+        "title": "Wellness: bad, åldersgräns och besöksvillkor",
+        "selector": "main h1",
+        "requiredText": "^Wellness$",
+        "rules": [
+          {
+            "selector": "main p:contains(\"Vårt relaxbad är en avkopplande plats\")",
+            "pattern": "^Vårt relaxbad är en avkopplande plats där du sitter i stillhet.*80 cm djupt och ca 2 [x×] 3 meter brett[.]$",
+            "text": "Relaxbadet är till för sittande avkoppling, inte motionssim."
+          },
+          {
+            "selector": "main p:contains(\"Åldersgräns 10 år\")",
+            "pattern": "Åldersgräns 10 år[.] Barn 10[–-]17 år i sällskap med vuxen[.]$",
+            "text": "Åldersgräns 10 år. Barn 10–17 år badar i sällskap med en vuxen."
+          }
+        ]
+      }
+    ],
+    "visit": {
+      "links": [
+        {
+          "title": "Scandics bilder av wellnessområdet",
+          "url": "https://www.scandichotels.com/sv/hotell/scandic-sodra-kajen/wellness"
+        }
+      ]
+    }
+  },
+  {
     "id": "scandic-karlskrona-wellness",
     "name": "Scandic Karlskrona Wellness",
     "hotel": "Scandic Karlskrona",
@@ -56724,6 +57032,33 @@
   },
   {
     "id": "toftagarden-pool",
+    "visitPages": [
+      {
+        "url": "https://www.toftagarden.se/vanliga-fr%C3%A5gor",
+        "title": "Pooldjup och besöksinformation",
+        "selector": "h2:contains(\"Har ni pool?\")",
+        "requiredText": "^Har ni pool[?]$",
+        "rules": [
+          {
+            "selector": "h2:contains(\"Har ni pool?\") + p",
+            "pattern": "^Vi har en säsongsöppen pool som är 1,30\\s*m djup och alla boende gäster på Hotell Toftagården har fri tillgång till poolen[.]$",
+            "text": "Utomhuspoolen är 1,30 meter djup."
+          }
+        ]
+      }
+    ],
+    "amenitiesPages": [
+      {
+        "url": "https://www.toftagarden.se/vanliga-fr%C3%A5gor",
+        "selector": "h2:contains(\"Kan man träna hos er?\") + p",
+        "keys": [
+          "gym"
+        ],
+        "unavailableEvidence": {
+          "gym": "^Det går alldeles utmärkt att ta en löptur, promenad eller simma i poolen[.] Tyvärr har vi inget gym[.]$"
+        }
+      }
+    ],
     "name": "Hotell Toftagårdens pool",
     "operator": "Hotell Toftagården",
     "hotel": "Hotell Toftagården",

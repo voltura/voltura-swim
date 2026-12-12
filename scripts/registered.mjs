@@ -37,6 +37,7 @@ import { alvsbynWinterScope, appendAlvsbynWinter } from "./alvsbyn-winter.mjs";
 import { sodertornClosedHolidays, varbyHoursDetails, varbyPoolDetails, varbyReception } from "./varby.mjs";
 import { collectActicLaneCalendar, collectMorbybadetCalendar, collectSydpoolenDetails } from "./sydpoolen.mjs";
 import { fetchHjortvikenPass, parseHjortvikenPass } from "./hjortviken.mjs";
+import { nybroChristmas } from "./nybro-christmas.mjs";
 import { parseMarholmenSpa } from "./marholmen-spa.mjs";
 import { parseLokaBrunn } from "./loka-brunn.mjs";
 import { parseAkersbergSpa } from "./akersberg-spa.mjs";
@@ -15720,8 +15721,59 @@ function parseNybroHours($, _venue, source, today) {
     else exceptions.push({ from: date, to: date, label: reception.label, kind: reception.kind, unconfirmed: true });
     for (const group of activities) exceptions.push({ from: date, to: date, label: group.label, kind: group.kind, unconfirmed: true });
   }
+  const detailed = nybroChristmas($, source, today, {
+    detailed: answer("Jullovs öppettider v.53-1"),
+    generic: answer("Avvikande tider"),
+  });
+  const notices = [];
+  if (detailed) {
+    const generic = new Map(exceptions.filter(row => row.label === holidaySwim.label || row.label === reception.label && row.intervals?.length === 0)
+      .map(row => [row.from, row.intervals]));
+    const retained = exceptions.filter(row => !detailed.has(row.from));
+    exceptions.splice(0, exceptions.length, ...retained);
+    // Holiday timetable lists venue programmes; it does not allocate 25 m lanes.
+    holidaySwim.facilityOnly = true;
+    const unknown = (group, date) => exceptions.push({ from: date, to: date, label: group.label, kind: group.kind, unconfirmed: true });
+    const display = window => [window.start, window.end].map(minute => String(Math.floor(minute / 60)).padStart(2, "0")
+      + ":" + String(minute % 60).padStart(2, "0")).join("–");
+    for (const [date, day] of detailed) {
+      const bound = generic.get(date);
+      const all = [...day.passes, ...day.drop];
+      const conflict = bound && (day.closed ? bound.length > 0
+        : all.some(window => !bound.some(limit => limit.start <= window.start && window.end <= limit.end)));
+      if (conflict) {
+        for (const group of [...hours, holidaySwim]) unknown(group, date);
+        notices.push({ from: date, to: date, url: source.url, text: "Olika stängningstider anges för simhallen och badpasset. Kontrollera med simhallen." });
+        continue;
+      }
+      if (day.closed) {
+        for (const group of [...hours, holidaySwim]) addOverride(exceptions, group, date, []);
+        continue;
+      }
+      for (const group of activities) unknown(group, date);
+      if (day.drop.length) {
+        addOverride(exceptions, holidaySwim, date, day.drop);
+        const lastWater = Math.max(...all.map(window => window.end));
+        if (cutoff) {
+          const gate = day.drop.map(({ start, end }) => ({ start, end: Math.min(end, lastWater - Number(cutoff)) }))
+            .filter(window => window.start < window.end);
+          addOverride(exceptions, reception, date, day.break
+            ? poolHoursWithin(gate, [{ start: 0, end: day.break.start }, { start: day.break.end, end: 1440 }])
+            : gate);
+        } else unknown(reception, date);
+      } else {
+        unknown(holidaySwim, date);
+        unknown(reception, date);
+      }
+      // Nybro is not globally booking-only. Keep advertised passes separate from planner availability.
+      const clock = day.passes.map(display).join(", ");
+      const lunch = day.break ? " Receptionen har lunchstängt " + display(day.break) + "." : "";
+      notices.push({ from: date, to: date, url: source.url,
+        text: "Bokningsbara badpass: " + clock + ". Klipp-, års- och Actickort har separata villkor." + lunch });
+    }
+  }
   if (exceptions.some(item => item.label === holidaySwim.label && item.from >= addDays(today, -6))) hours.push(holidaySwim);
-  return { hours, exceptions };
+  return { hours, exceptions, notices };
 }
 
 function leksandSwimCells($, swimCell, receptionCell) {
