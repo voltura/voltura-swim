@@ -67,6 +67,66 @@ const babySwimmingDirectory = {
 };
 
 export const icelandDecemberPages = [
+  ["is-krauma", {
+    website: "https://www.krauma.is/",
+    url: "https://www.krauma.is/en/Krauma-geothermal-baths",
+    title: "Krauma Geothermal Baths - Luxury and Relaxation in Iceland's Natural H", heading: "GEOTHERMAL BATHS",
+    proof: { accessible: "The facilities at Krauma are designed and constructed to ensure full accessibility to all guests." },
+  }],
+  ["is-hraunborgir", {
+    website: "https://hraunborgircamping.is/sundlaug/",
+    url: "https://hraunborgircamping.is/veitingastadur/",
+    title: "Veitingastaður - Hraunborgir", heading: "Veitingastaður",
+    priorUnknownSource: { cafe: "https://hraunborgircamping.is/sundlaug/" },
+    proof: { cafe: "Huggulegur veitingastaður með áherslu á hinar sívinsælu heimabökuðu pizzur og einfalda smárétti." },
+  }],
+  ["is-sundlaugin-laugaskardi", {
+    url: "https://www.hveragerdi.is/is/mannlif/hvad-er-i-hvergerdi/sundlaugin-laugaskardi",
+    title: "Sundlaugin Laugaskarði | Hveragerði",
+    priorUnknownSource: { sauna: "https://laugaskard.is/" },
+    proof: { sauna: "heitur pottur með vatnsnuddi og náttúrulegt gufubað." },
+  }],
+  ["is-sundlaugin-a-drangsnesi", {
+    website: "https://www.drangsnes.is/sundlaugin-a-drangsnesi",
+    url: "https://www.westfjords.is/en/experiences/things-to-do/swimming-pools/drangsnes-swimming-pool",
+    title: "Drangsnes Swimming pool | Visit Westfjords", heading: "Drangsnes Swimming pool",
+    priorUnknownSource: { sauna: "https://www.drangsnes.is/sundlaugin-a-drangsnesi" },
+    proof: { sauna: "a hot tub where you can switch on massages, one paddling pool and a steam room." },
+  }],
+  ["is-sundlaug-patreksfjardar", {
+    website: "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/brattahlid/",
+    url: "https://www.westfjords.is/en/experiences/things-to-do/swimming-pools/patreksfjordur-swimming-pool",
+    title: "Patreksfjörður Swimming pool | Visit Westfjords", heading: "Patreksfjörður Swimming pool",
+    priorUnknownSource: { sauna: "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/brattahlid/" },
+    proof: { sauna: "The pool is 16,5 x 8 meters, two hot pots and one small pool, sauna." },
+  }],
+  ["is-sundlaug-saudarkroks", {
+    website: "https://www.skagafjordur.is/is/thjonusta/ithrottir-og-utivera/sundlaugar",
+    url: "https://www.northiceland.is/en/experiences/bathing-wellness/swimming-pools/saudarkrokur-swimming-pool",
+    title: "Sauðárkrókur Swimming Pool | Visit North Iceland", heading: "Sauðárkrókur Swimming Pool",
+    proof: { sauna: "The pool is a 25m outdoor pool with sauna and sunbeds." },
+  }],
+  ["is-sundlaugin-hellu", {
+    website: "https://www.ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar",
+    url: "https://www.south.is/en/experiences/bathing-wellness/swimming-pools/hella-swimming-pool",
+    title: "Hella Swimming pool | Visit South Iceland", heading: "Hella Swimming pool",
+    priorUnknownSource: { sauna: "https://ry.is/is/mannlif/sundlaugar-og-ithrottahus/sundlaugar/sundlaugin-hellu-1" },
+    proof: { sauna: "Steambath and tanning area is available." },
+  }],
+  ["is-vatnaverold-reykjanesbae", {
+    website: "https://www.reykjanesbaer.is/mannlif/sundlaugar/vatnaverold",
+    url: "https://www.visitreykjanes.is/en/experiences/swimming-and-geothermal-areas/swimming-pools/waterworld",
+    title: "Waterworld | Visit Reykjanes", heading: "Waterworld",
+    priorUnknownSource: { sauna: "https://www.reykjanesbaer.is/mannlif/sundlaugar/vatnaverold" },
+    proof: { sauna: "a 50 m long indoor pool, 4 hot tubs, and a steam bath." },
+  }],
+  ["is-sundlaug-grindavikur", {
+    website: "https://www.grindavik.is/sundlaug",
+    url: "https://www.visitreykjanes.is/en/experiences/swimming-and-geothermal-areas/swimming-pools/grindavik-swimming-pool",
+    title: "Grindavík Swimming pool | Visit Reykjanes", heading: "Grindavík Swimming pool",
+    priorUnknownSource: { sauna: "https://www.grindavik.is/sundlaug" },
+    proof: { sauna: "Two hot tubs, one with jet massageCold potSaunaChildren's poolWaterslide" },
+  }],
   ["is-stefanslaug", {
     url: "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar",
     title: "Sundlaugar | Fjarðabyggð",
@@ -360,8 +420,14 @@ export const icelandDecemberPages = [
     website: "https://laug.is/laug/sundlaug-vestmannaeyja",
     url: "https://www.south.is/en/experiences/bathing-wellness/swimming-pools/vestmannaeyjar-swimmingpool",
     title: "Vestmannaeyjar Swimmingpool | Visit South Iceland", heading: "Vestmannaeyjar Swimmingpool",
-    priorUnknownSource: { hotTub: "https://vestmannaeyjar.is/menning-mannlif/ithrottir/sundlaug" },
-    proof: { hotTub: "There are three tiled hot tubs with temperature ranging from 37°C to 42°C" },
+    priorUnknownSource: {
+      hotTub: "https://vestmannaeyjar.is/menning-mannlif/ithrottir/sundlaug",
+      sauna: "https://vestmannaeyjar.is/menning-mannlif/ithrottir/sundlaug",
+    },
+    proof: {
+      hotTub: "There are three tiled hot tubs with temperature ranging from 37°C to 42°C",
+      sauna: "The outside area is family friendly with tubs, sauna and water slides.",
+    },
   }],
   ["is-sundlaugin-djupavogi", {
     website: "https://www.mulathing.is/is/thjonusta/ithrottir-og-fristundir/ithrottamidstod",
