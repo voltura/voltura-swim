@@ -684,6 +684,19 @@
       "source": "https://commons.wikimedia.org/wiki/File:Pontusbadet_-_Lule%C3%A5.jpg",
       "publisher": "Leogs / Wikimedia Commons, CC BY-SA 3.0",
       "caption": "Pontusbadets glasfasad i Luleå, 2011"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Bastugatan.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Bastugatan.jpg/960px-Bastugatan.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bastugatan.jpg",
+      "publisher": "Wikimedia Commons",
+      "caption": "Pontusbadet vid Bastugatan, med Luleå Energi Arena intill (flygfoto från 2013)",
+      "credit": "Tortap (Torbjörn Tapani)",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
     }
   ],
   "rimnersbadet": [
@@ -782,6 +795,32 @@
       "source": "https://www.sommarland.se/attraktioner",
       "publisher": "Skara Sommarland",
       "caption": "Bassängen vid klipporna på Skara Sommarlands vattenpark"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Skara_sommarland3.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Skara_sommarland3.jpg/960px-Skara_sommarland3.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Skara_sommarland3.jpg",
+      "publisher": "Wikimedia Commons",
+      "caption": "Vattenparken på Skara Sommarland (arkivbild från 2011)",
+      "credit": "Gräsmark",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Skara_Sommarland_v%C3%A5gbad.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Skara_Sommarland_v%C3%A5gbad.jpg/960px-Skara_Sommarland_v%C3%A5gbad.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Skara_Sommarland_v%C3%A5gbad.jpg",
+      "publisher": "Wikimedia Commons",
+      "caption": "Vågpoolen på Skara Sommarland (arkivbild från 2010)",
+      "credit": "Pieter Kuiper",
+      "license": {
+        "name": "Public domain (author release)",
+        "url": "https://commons.wikimedia.org/wiki/Template:PD-self"
+      },
+      "cover": false
     }
   ],
   "solbergabadet": [
@@ -12126,6 +12165,21 @@
       "source": "https://www.koveronnuorisoseura.com/galleria",
       "publisher": "Koveron Nuorisoseura ry",
       "caption": "Lavarna i avantosaunan Löyly",
+      "cover": false
+    }
+  ],
+  "stufvenas-gastgifveri-spa": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Stufven%C3%A4s_g%C3%A4stgifveri.jpeg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Stufven%C3%A4s_g%C3%A4stgifveri.jpeg/960px-Stufven%C3%A4s_g%C3%A4stgifveri.jpeg",
+      "source": "https://commons.wikimedia.org/wiki/File:Stufven%C3%A4s_g%C3%A4stgifveri.jpeg",
+      "publisher": "Wikimedia Commons",
+      "caption": "Entrén till Stufvenäs Gästgifveri",
+      "credit": "VisbyStar",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
       "cover": false
     }
   ]

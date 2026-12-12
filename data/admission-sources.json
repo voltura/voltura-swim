@@ -2708,6 +2708,15 @@
       "heading": "Vattenlandet, priser",
       "priceColumn": "Pris",
       "priceRows": "^(?:Vuxen|Ungdom|Barn|Pensionär|Student)"
+    },
+    {
+      "url": "https://www.kristianstad.se/kristianstadsbadrike/oppettiderpriserbokning.4869.html",
+      "title": "Motionssim 2026",
+      "heading": "Motionssim, priser",
+      "prices": true,
+      "priceColumn": "Pris 2025/2026",
+      "priceRows": "^(?:Vuxen|Ungdom)",
+      "validTo": "2026-12-31"
     }
   ],
   "kristinebergs-simhall": [
@@ -5068,6 +5077,10 @@
   "stromsunds-camping-friluftsbad": [
     {
       "url": "https://www.stromsund.se/1790.html",
+      "selector": "#h-Gratisfriluftsbad",
+      "rows": "h2",
+      "prices": true,
+      "priceRows": "^Gratis friluftsbad$",
       "title": "Fri entré till friluftsbadet"
     }
   ],
@@ -6287,6 +6300,28 @@
       "priceRows": "^(Enstaka bad:|Terminskort:)",
       "validFrom": "2026-08-17",
       "validTo": "2026-12-17"
+    }
+  ],
+  "upper-house-spa": [
+    {
+      "url": "https://upperhouse.se/erbjudanden/spaentre/",
+      "title": "Spaentré (3 timmar)",
+      "selector": "body:has(h1.page-title:contains(\"Spaentré\")) main",
+      "match": "Entré till vårt spa under tre timmar.",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Söndag-torsdag|Fredag-lördag) \\d+:-/person$"
+    }
+  ],
+  "stufvenas-gastgifveri-spa": [
+    {
+      "url": "https://www.stufvenas.se/hotell/vanliga-fragor/",
+      "title": "Spaentré",
+      "selector": "#elementor-tab-content-96618",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Spaentré är \\d+:- per person[.]"
     }
   ]
 }

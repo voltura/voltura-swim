@@ -38,6 +38,9 @@ import { sodertornClosedHolidays, varbyHoursDetails, varbyPoolDetails, varbyRece
 import { collectActicLaneCalendar, collectMorbybadetCalendar, collectSydpoolenDetails } from "./sydpoolen.mjs";
 import { fetchHjortvikenPass, parseHjortvikenPass } from "./hjortviken.mjs";
 import { nybroChristmas } from "./nybro-christmas.mjs";
+import { tanumHorisontHours } from "./tanum-horisont-hours.mjs";
+import { uppsalaPoloNotice } from "./uppsala-polo-notice.mjs";
+import { collectAlmungeEvents } from "./almunge-naturist-events.mjs";
 import { parseMarholmenSpa } from "./marholmen-spa.mjs";
 import { parseLokaBrunn } from "./loka-brunn.mjs";
 import { parseAkersbergSpa } from "./akersberg-spa.mjs";
@@ -17684,6 +17687,7 @@ const parsers = {
   sanktJorgenPoolClub: parseSanktJorgenPoolClub,
   strawberrySpaHours: parseStrawberrySpaHours,
   factsOnly: parseSeason,
+  almungeEvents: parseSeason,
 };
 
 function publishedCoordinates(latitude, longitude) {
@@ -17791,7 +17795,9 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const timetable = factsClosure ?? (reference ? karlskronaHours(reference.rows, venue, source, reference.date, reference.admissionOffset)
     : missingOptionalHours ? {} : venue.id === "farna-herrgard-spa"
       ? farnaDaySpa(published, venue, source, today, supportingPage, parseSpaDayHours)
-      : parsers[venue.format](published, venue, source, today, supportingPage, previousSection));
+      : venue.format === "tanumHorisontHours"
+        ? tanumHorisontHours(published, venue, source, today, supportingPage, specialHours)
+        : parsers[venue.format](published, venue, source, today, supportingPage, previousSection));
   if (venue.format === "kristianstadBadrike" && venue.hoursCalendarUrl) {
     applyBadrikeWarmPoolHours(venue, supportingPage, timetable, previousSection, checkedAt);
   }
@@ -17805,6 +17811,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
       hours: previousSection.hours, exceptions: dated, hoursSource: previousSection.sources.hours,
     });
   }
+  if (venue.id === "uppsala-simarena") uppsalaPoloNotice(timetable, supportingPage, previousSection, today);
   const { hours = [], exceptions = [], holidays = [], notices = [], visit = venue.visit } = timetable;
   const month = Number(today.slice(5, 7));
   const summerOutdoor = venue.environment === "outdoor" && venue.outdoorSummerOnly && (month >= 11 || month <= 3)
@@ -17816,7 +17823,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     from: today, to: month === 3 && nextWeek.slice(5) > "03-31" ? today.slice(0, 4) + "-03-31" : nextWeek,
     text: "Stängt för säsongen", url: hoursUrl,
   } : undefined);
-  const seasonal = ["summer", "seasonNotice", "factsOnly", "wineryHotelGuestPool", "ursandSeason", "jokkmokkSummer", "overkalixSummer", "arildSummer", "lyckseleKristineberg", "kalarneTerms", "ratansSeason", "oasenKungsholmen", "sturebadetDayPass"].includes(venue.format);
+  const seasonal = ["summer", "seasonNotice", "factsOnly", "wineryHotelGuestPool", "ursandSeason", "jokkmokkSummer", "overkalixSummer", "arildSummer", "lyckseleKristineberg", "kalarneTerms", "ratansSeason", "oasenKungsholmen", "sturebadetDayPass", "almungeEvents"].includes(venue.format);
   const scheduleMayBeUnpublished = (venue.id === halmstadSimhallsbadetId && today >= halmstadClosureFrom) || Boolean(venue.spaDayHours?.reviewedThrough)
     || ["datedHjortvikenPass", "datedPiteOutdoor", "datedMarieviksbadet", "vastervikResort", "solvikenPool", "blackstadPool", "summerHalf", "datedBergsjoSwim", "datedHasselaSwim", "datedHasselabadetSummer", "datedVargardaWeek", "datedTangaSeason", "datedNossebroHours", "datedVitaSandarsPool", "hindasgardenHours", "datedStodeSummer", "datedObbolabadet", "datedSkultunabadet", "datedDrottninghogsbadet", "datedVisbySummerPools", "datedDayVisitorPool"].includes(venue.format);
   if (((seasonal || scheduleMayBeUnpublished) && !hours.length || missingOptionalHours) && !closure) source.checkedAt = "";
@@ -17825,7 +17832,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     !datedOnly && hours.some(group => group.week.some(value => value === null)))) {
     throw new Error("Incomplete opening hours");
   }
-  const irregular = specialHours && !["datedArenaSkovde", "brahogsbadetIndoor", "datedVictoriabadet", "orkelljungaPool", "farilaSwim", "moraSwim", "boxholmSwim", "ribersborgBath"].includes(venue.format)
+  const irregular = specialHours && !["datedArenaSkovde", "brahogsbadetIndoor", "datedVictoriabadet", "orkelljungaPool", "farilaSwim", "moraSwim", "boxholmSwim", "ribersborgBath", "tanumHorisontHours"].includes(venue.format)
     ? registeredExceptions(venue, specialHours, today, hours, timetable.admissionLead, checkedAt, published) : { exceptions: [], notices: [] };
   const priorStatus = previousSection?.sources.status;
   const previousStatus = priorStatus?.url === venue.exceptionsUrl ? priorStatus : undefined;
@@ -17858,7 +17865,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
       ...Object.fromEntries(visitorAmenityKeys.filter(key => venue.amenities?.includes(key)).map(key => [key, { available: true }])),
     },
     statusRequired: venue.format === orkelljungaFormat ? orkelljungaHolidayRelevant(today)
-      : Boolean(venue.exceptionsUrl) && venue.format !== "datedArenaSkovde",
+      : Boolean(venue.exceptionsUrl) && !["datedArenaSkovde", "tanumHorisontHours"].includes(venue.format),
     ...((timetable.reservationOnly ?? venue.reservationOnly) && { reservationOnly: true }),
     ...(venue.memberSwimming && { memberSwimming: true }),
     schedules: timetable.schedules ?? (venue.schedule ? [{ title: "Bassängschema", url: new URL(venue.schedule, venue.url).href }] : []),
@@ -18238,6 +18245,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         || venue.contactSourceOnly && previousContactSource !== venue.contactUrl)) {
         fallback = { ...fallback, sections: [{ ...previousSection, contact: undefined }] };
       }
+      let almungeIndex;
       const verified = await trySource(venue.name, async () => {
         if (!venue.operator || !municipalityNames.has(venue.municipalityCode)) {
           throw new Error("Missing registered operator or municipality: " + venue.id);
@@ -18275,6 +18283,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             if (!parsed.hours.some(group => group.kind === "gym")) throw new Error("Missing Medley gym opening hours");
             return parsed;
           }) : undefined]);
+        if (venue.format === "almungeEvents") almungeIndex = hoursCalendar ?? null;
         const prior = fallback?.sections[0];
         const previouslyFetchedHours = prior?.sources.hours?.url === hours && prior.sources.hours.checkedAt;
         if (!openingHtml && venue.hoursOptional && prior?.hours.length
@@ -18613,6 +18622,10 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         }] };
       }
       let facility = verified ?? fallback;
+      if (facility && venue.format === "almungeEvents") {
+        const [section] = facility.sections;
+        facility = { ...facility, sections: [await collectAlmungeEvents(section, previousSection, today, stamp, fetchOfficial, trySource, almungeIndex)] };
+      }
       if (facility && !verified && venue.id === "oasen-bad-motion-kungsholmen") {
         const [section] = facility.sections;
         const index = await trySource(venue.hoursCalendarUrl, () => fetchOfficial(venue.hoursCalendarUrl));

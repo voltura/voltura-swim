@@ -39,10 +39,15 @@ test("Grand Hôtel keeps booked Nordic day spa but never publishes treatment hou
 });
 
 test("Upper House Spa wires the spa hours and keeps treatment and gym hours separate", () => {
-  const opening = page("https://upperhouse.se/spa/oppettider/", "Öppettider",
-    "Måndag-torsdag: 08.00 – 20.00\nFredag: 08.00 – 21.00\nLördag: 09.00 – 22.00\nSöndag: 09.00 – 21.00\n" +
-    "Öppettider behandling\nMåndag-söndag 11.00-18.00\n" +
-    "Öppettider Upper House Gym\nMåndag-torsdag 07.30-21.00\nFredag-söndag 08.00-22.00");
+  const opening = page("https://upperhouse.se/spa/oppettider/", "Våra öppettider",
+    '<div class="text-column"><h2>Öppettider behandling</h2><p>Måndag-torsdag: 11.00–18.00</p></div>' +
+    '<div class="text-column"><h2>Öppettider Upper House Gym</h2><p>Måndag-torsdag: 07.30–21.00</p></div>' +
+    '<div class="text-column"><h2>Öppettider Spa</h2><p>Måndag-torsdag: 08.00 – 20.00</p><p>Fredag: 08.00 – 21.00</p>' +
+    '<p>Lördag: 09.00 – 22.00</p><p>Söndag: 09.00 – 21.00</p></div>');
+  assert.throws(() => parse("upper-house-spa", opening.replace("Öppettider Spa", "Öppettider aktiviteter")),
+    /Unrecognized published spa timetable/u);
+  assert.throws(() => parse("upper-house-spa", opening.replace("Våra öppettider", "Frukost")),
+    /Unrecognized facility page/u);
   const section = parse("upper-house-spa", opening);
   assert.deepEqual(hoursFor(section, swim(section), "2026-12-14"), [{ start: 480, end: 1200 }]);
   assert.deepEqual(hoursFor(section, swim(section), "2026-12-18"), [{ start: 480, end: 1260 }]);

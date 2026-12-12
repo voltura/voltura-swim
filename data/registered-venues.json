@@ -9308,6 +9308,20 @@
     }],
     "visitPages": [
       {
+        "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/virtuell-vattentraning/",
+        "title": "Virtuell vattenträning",
+        "selector": "main h1",
+        "requiredText": "^Virtuell vattenträning$",
+        "rules": [
+          {
+            "selector": "main li",
+            "lineCount": 2,
+            "pattern": "^Du behöver inte förboka plats[.] Virtuell vattenträning ingår i badentrén[.]$",
+            "text": "Virtuell vattenträning i 25-metersbassängen ingår i badentrén och behöver inte förbokas."
+          }
+        ]
+      },
+      {
         "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/fragor-och-svar/",
         "title": "Service och familjebad",
         "selector": "main h1",
@@ -9391,6 +9405,7 @@
     "contactSourceOnly": true,
     "refreshContactWithoutHours": true,
     "hoursUrl": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/oppettider/",
+    "hoursCalendarUrl": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/arkiv-till-aktuellt/aktuelltposter/simning-utan-banlinor-i-50-metersbassangen-sondag-20-december/",
     "directory": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/",
     "address": "Edith Södergrans gata 12",
     "district": "Gränby",
@@ -11393,6 +11408,68 @@
       {
         "name": "Vågpoolen",
         "kind": "leisure"
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://assets.ctfassets.net/49ktgogijq8a/6XOnBLivuDCaytkNEzh8ic/dbf7e54282ae4da3f39c41ac79f05693/da279085-fedb-4531-9f76-4c738bfdf8f8.pdf#page=1",
+        "linkedFrom": "https://www.sommarland.se/tillganglighet",
+        "pdfPage": 1,
+        "title": "Tillgänglighet i vattenparken",
+        "rules": [
+          {
+            "lineCount": 3,
+            "pattern": "^4 Vågpoolen God simkunnighet Inga trappsteg[.] Sluttning ner i badet[.]$",
+            "text": "Vågpoolen har sluttande ingång till vattnet utan trappsteg."
+          },
+          {
+            "lineCount": 2,
+            "pattern": "^2 Piratön Trappsteg ner i pool[.]$",
+            "text": "Piratön har trappsteg ner i poolen."
+          },
+          {
+            "lineCount": 2,
+            "pattern": "^3 Sagopoolerna God simkunnighet Höga steg och trappor[.]$",
+            "text": "Sagopoolerna har höga steg och trappor."
+          }
+        ]
+      },
+      {
+        "url": "https://www.sommarland.se/attraktioner/vagpoolen",
+        "title": "Vågpoolen",
+        "selector": "main p",
+        "rules": [
+          {
+            "pattern": "Vågpoolen har en 60 meter lång strandkant och en meter höga vågor",
+            "text": "Vågpoolen har en 60 meter lång strandkant och upp till en meter höga vågor."
+          }
+        ]
+      },
+      {
+        "url": "https://www.sommarland.se/attraktioner/sagopoolerna",
+        "title": "Sagopoolerna",
+        "selector": "main p",
+        "rules": [
+          {
+            "pattern": "Poolen har sluttande kanter samt varierande djup och är som djupast 1,5 meter",
+            "text": "Mellan Sagopool har sluttande kanter och är som djupast 1,5 meter."
+          },
+          {
+            "pattern": "Barn under 12 år får inte bada utan vuxet simkunnigt sällskap[.] Vuxen får ansvara för max 2 barn samtidigt i poolen",
+            "text": "I Mellan Sagopool behöver barn under 12 år en simkunnig vuxen, högst två barn per vuxen."
+          }
+        ]
+      },
+      {
+        "url": "https://www.sommarland.se/attraktioner/lagunen",
+        "title": "Lagunen",
+        "selector": "main li",
+        "rules": [
+          {
+            "pattern": "Åldersgräns\\s*Max 7 år",
+            "text": "Lagunen har en övre åldersgräns på 7 år."
+          }
+        ]
       }
     ],
     "visit": {
@@ -14624,6 +14701,18 @@
     },
     "amenitiesPages": [
       {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/babysim.html",
+        "selector": "main:has(h1:contains(\"Babysim\")) .sv-text-portlet-content:has(a[href=\"https://lulea.entryevent.se/membersapp/sv\"]) > p:contains(\"Pontusbadet vecka 4-14\")",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Pontusbadet vecka 4[-–]14 \\(uppehåll v[.]7 för utbildning och v[.]9 för sportlov och vecka 13 för påsklov\\)$"
+        },
+        "validTo": "2027-04-11"
+      },
+
+      {
         "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/pontusbadet.html",
         "keys": ["cafe", "divingTower"],
         "evidence": { "cafe": "Öppettider café och kassa", "divingTower": "trampolin \\d+ meter och hopptorn \\d+ meter" }
@@ -14751,6 +14840,18 @@
       }
     ],
     "amenitiesPages": [
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/babysim.html",
+        "selector": "main:has(h1:contains(\"Babysim\")) .sv-text-portlet-content:has(a[href=\"https://lulea.entryevent.se/membersapp/sv\"]) > p:contains(\"Hertsö badhus vecka 14-21\")",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Hertsö badhus vecka 14[-–]21$"
+        },
+        "validTo": "2027-05-30"
+      },
+
       {
         "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/hertso-badhus.html",
         "keys": [
@@ -16161,7 +16262,38 @@
   },
   {
     "id": "varvets-bad-ellos",
+    "visitPages": [
+      {
+        "url": "https://www.hotellvarvet.se/bad",
+        "title": "Varvets Bad & Lounge",
+        "selector": "h1",
+        "requiredText": "^Välkommen till Varvets Bad & Lounge i Ellös!$",
+        "rules": [
+          {
+            "selector": "div:has(>h1:contains(\"Välkommen till Varvets Bad & Lounge i Ellös!\")) > p.mobile-oversized:contains(\"skön loungeyta\")",
+            "pattern": "Här väntar en stor, inbjudande simbassäng, ångbastu, finsk bastu och infrabastu, en uppfriskande kallbadstunna samt en skön loungeyta",
+            "text": "Kallbadstunna finns vid simbassängen."
+          },
+          {
+            "selector": "li > p",
+            "pattern": "^Badet är obevakat och all vistelse sker på egen risk[.]",
+            "text": "Badet är obevakat."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
+      {
+        "url": "https://www.hotellvarvet.se/bad",
+        "selector": "div:has(>h1:contains(\"Välkommen till Varvets Bad & Lounge i Ellös!\")) > p.mobile-oversized:contains(\"skön loungeyta\")",
+        "keys": [
+          "relaxArea"
+        ],
+        "evidence": {
+          "relaxArea": "Här väntar en stor, inbjudande simbassäng, ångbastu, finsk bastu och infrabastu, en uppfriskande kallbadstunna samt en skön loungeyta"
+        }
+      },
+
       {
         "url": "https://www.hotellvarvet.se/bad",
         "keys": [
@@ -16575,6 +16707,45 @@
           34
         ],
         "kind": "teaching"
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/idrottsanlaggningar/bassangen-pa-hedens-by",
+        "title": "Terminstider, avgifter och badregler",
+        "selector": "main h1",
+        "requiredText": "^Bassängen på Hedens by$",
+        "rules": [
+          {
+            "selector": "main #h-Simhallellerbadhus + p",
+            "lineCount": 2,
+            "pattern": "^Bassängens mått: 6 m x 12 m Bassängens djup: 1,20 m till 1,50 m$",
+            "text": "Varmvattenbassängen är 6 × 12 meter och 1,20–1,50 meter djup."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Centralt på Hönö.+Varje timma är bokad för olika grupper och föreningar[.] I bassängen får max 15 personer vara samtidigt[.]$",
+            "text": "Max 15 personer får vistas i bassängen samtidigt."
+          }
+        ]
+      },
+      {
+        "url": "https://minasidor.ockero.se/hedensbybassang",
+        "title": "Boka bassängen",
+        "selector": "h1",
+        "requiredText": "^Bokning av Hedens Bys Bassäng$",
+        "rules": [
+          {
+            "selector": "p",
+            "pattern": "Observera att du hyr hela bassängen en timma i denna E-bokningstjänst[.]",
+            "text": "Vid enskild bokning hyr du hela bassängen i en timme."
+          },
+          {
+            "selector": "p",
+            "pattern": "Rekommenderat antal personer i bassängen samtidigt är 15 personer[.] Bassängen är obemannad[.]",
+            "text": "Bassängen är obemannad."
+          }
+        ]
       }
     ],
     "visit": {
@@ -26712,7 +26883,22 @@
         "pattern": "^Under familjedagarna är det åldersgräns 10 år, ungdomar från 10 år - fram tills du fyller 18 år kommer i sällskap av vuxen\\.",
         "text": "På relaxens familjedagar är åldersgränsen 10 år. Besökare under 18 år kommer med en vuxen."
       }]
-    }],
+    },
+      {
+        "url": "https://www.kristianstad.se/kristianstadsbadrike/badriketsnyheter/nyheterbadriket/hoppbassangenstangd1612kl13301500.62835.html",
+        "title": "Hoppbassängen den 16 december",
+        "selector": "main h1",
+        "requiredText": "^Hoppbassängen stängd 16/12 kl 13[.]30[-–]15[.]00$",
+        "validTo": "2026-12-16",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Hoppbassängen är abonnerad den 16/12 mellan klockan 13[.]30[.]15[.]00[.]",
+            "text": "Den 16 december 2026 kl. 13.30–15.00 är hoppbassängen abonnerad."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.kristianstad.se/kristianstadsbadrike/infordittbesok.44692.html",
       "accessibilityGuide": {
@@ -26721,7 +26907,19 @@
         "summary": "Bassängerna kan nås via lyftplan, taklift eller portabel bassänglift."
       }
     },
-    "amenitiesPages": [{
+    "amenitiesPages": [
+      {
+        "url": "https://www.kristianstad.se/kristianstadsbadrike/trana/babysimochminisim.4848.html",
+        "selector": "table > caption:contains(\"Kursperioder babysim\")",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Kursperioder babysim vårtermin 2027$"
+        },
+        "validTo": "2027-05-30"
+      },
+    {
       "url": "https://www.kristianstad.se/kristianstadsbadrike/bada/vattenland.4838.html",
       "keys": ["divingTower"],
       "evidence": { "divingTower": "^I en del av vårt vattenland finns ett hopptorn med .*en fast trampolin från \\d+ meter" }
@@ -30493,7 +30691,18 @@
     "visitPages": [{
       "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/rosenlundsbadet/besoka-rosenlundsbadet/tillganglighet-besoka-badhuset-med-funktionsnedsattning",
       "title": "Hjälp med bassänglift på Rosenlundsbadet",
-      "rules": [{
+      "rules": [
+        {
+          "selector": "main #svid12_614797b215f9fd9ce513bb4 li",
+          "pattern": "^Duschrullstolar till utlåning bakom entrén[.]$",
+          "text": "Duschrullstolar finns att låna bakom entrén."
+        },
+        {
+          "selector": "main #svid12_614797b215f9fd9ce513bb5 li",
+          "pattern": "^Flexibelt omklädningsrum med 4 bås för enskilt ombyte varav ett är med höj och sänkbar brits[.]$",
+          "text": "Flexomklädningen har fyra enskilda bås, varav ett med höj- och sänkbar brits."
+        },
+    {
         "heading": "Om du behöver hjälp",
         "pattern": "Kontakta badpersonalen om du vill använda lift till simbassängen eller relaxbassängen\\.$",
         "text": "Kontakta badpersonalen för att använda liften till simbassängen eller relaxbassängen."
@@ -30624,7 +30833,26 @@
       }
     },
     "pluspolareName": "Norrahammars Sportcenter",
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/norrahammar-sportcenter/om-norrahammar-sportcenter",
+        "title": "Bassängdjup och relax",
+        "selector": "main h1",
+        "requiredText": "^Om Norrahammar sportcenter$",
+        "rules": [
+          {
+            "selector": "main #svid12_4da3cff01874b5a045d3026d li",
+            "pattern": "^Simbassäng: 25 x 8,5 meter[.] Djup 0[.,]9[-–]1[.,]3 meter[.]",
+            "text": "Simbassängen är 25 × 8,5 meter och 0,9–1,3 meter djup."
+          },
+          {
+            "selector": "main #svid12_4da3cff01874b5a045d3026d li",
+            "pattern": "^Relaxavdelning: Massagepool [(]max 4 personer samtidigt[)][.]",
+            "text": "Massagepoolen i relaxavdelningen rymmer högst fyra personer samtidigt."
+          }
+        ]
+      },
+    {
       "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/norrahammar-sportcenter/oppettider-och-kontakt",
       "title": "Öppettider för bubbelpool och ångbastu",
       "rules": [{
@@ -30715,6 +30943,35 @@
     "operator": "Jönköpings kommun",
     "directory": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger",
     "id": "stadsgardsbadet",
+    "poolTemperatures": {
+      "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/stadsgardsbadet-raslatt/stadsgardsbadets-olika-delar-och-bassanger",
+      "selector": "main #svid12_4a60c29b186da77e9022c613 li:contains(\"Simbassäng med fyra banor\")",
+      "splitSentences": true,
+      "prefixes": {
+        "25-metersbassäng": "Vattentemperatur "
+      },
+      "valueOnly": true
+    },
+    "visitPages": [
+      {
+        "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/stadsgardsbadet-raslatt/stadsgardsbadets-olika-delar-och-bassanger",
+        "title": "Barnbassäng, plaskbassäng och djup",
+        "selector": "main h1",
+        "requiredText": "^Stadsgårdsbadets olika delar och bassänger$",
+        "rules": [
+          {
+            "selector": "main #svid12_4a60c29b186da77e9022c613 li",
+            "pattern": "^Barnbassäng 8x5 meter[.] Djup 0,75 meter$",
+            "text": "Barnbassängen är 8 × 5 meter och 0,75 meter djup."
+          },
+          {
+            "selector": "main #svid12_4a60c29b186da77e9022c613 li",
+            "pattern": "^Plaskbassäng för de minsta barnen, 3x3,5 meter[.] Djup 0,3 meter[.]$",
+            "text": "Plaskbassängen är 3 × 3,5 meter och 0,3 meter djup."
+          }
+        ]
+      }
+    ],
     "pluspolareName": "Stadsgårdsbadet, Råslätt",
     "amenitiesPage": {
       "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/stadsgardsbadet-raslatt/besoka-stadsgardsbadet/tillganglighet",
@@ -30927,6 +31184,21 @@
     "operator": "Jönköpings kommun",
     "directory": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger",
     "id": "kumlabybadet",
+    "visitPages": [
+      {
+        "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/kumlabybadet-visingso-",
+        "title": "Bassängmått på Kumlabybadet",
+        "selector": "main h1",
+        "requiredText": "^Kumlabybadet, Visingsö$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Två bassänger: 15 x 12,5 m och en plaskbassäng [(]8 x 4 m[)]$",
+            "text": "Stora bassängen är 15 × 12,5 meter och plaskbassängen 8 × 4 meter."
+          }
+        ]
+      }
+    ],
     "pluspolareName": "Kumlabybadet; Visingsö",
     "amenitiesPage": {
       "url": "https://jkpg.com/upplevelser/kumlabybadet",
@@ -36415,7 +36687,45 @@
   },
   {
     "id": "vaggabadet",
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://vaggabadet.karlshamn.se/bra-att-veta/tillganglighet/",
+        "title": "Tillgänglighet på anläggningen",
+        "selector": "main article.main-article:has(> .text > h2:contains(\"Tillgänglighet\")) > .the_content_div",
+        "rules": [
+          {
+            "pattern": "^Parkering för funktionsvarierade finns nära entrén[.]",
+            "text": "Tillgänglig parkering finns nära entrén."
+          },
+          {
+            "pattern": "Anläggningen har breda gångar och dörrar vilket gör att rullstolar lätt kan ta sig fram[.]$",
+            "text": "Breda gångar och dörrar underlättar för rullstolar."
+          }
+        ]
+      },
+      {
+        "url": "https://vaggabadet.karlshamn.se/aktiviteter/saunaritual/",
+        "title": "Sauna ritual",
+        "selector": "main article.main-article:has(> .text > h2:contains(\"Sauna ritual\")) > .the_content_div > p:contains(\"exkl entréavgift\")",
+        "rules": [
+          {
+            "pattern": "^Kostnad 40 kr exkl entréavgift$",
+            "text": "Sauna ritual kostar 40 kr utöver badentrén."
+          }
+        ]
+      },
+      {
+        "url": "https://vaggabadet.karlshamn.se/bra-att-veta/sakerhetsregler/",
+        "title": "Väggabadets säkerhetsregler",
+        "selector": "main article.main-article:has(> .text > h2:contains(\"Säkerhetsregler\")) > .the_content_div > ul > li",
+        "rules": [
+          {
+            "pattern": "^För att få bada själv på Väggabadet ska man vara minst 12 år och simkunnig.*200 meter i följd",
+            "text": "För att bada utan vuxen måste besökaren vara minst 12 år och kunna simma 200 meter i följd."
+          }
+        ]
+      },
+    {
       "linkedFrom": "https://www.karlshamn.se/omsorg-och-hjalp/funktionsnedsattning/stod-i-vardagen/kompiskortet/",
       "url": "https://www.karlshamn.se/omsorg-och-hjalp/funktionsnedsattning/stod-i-vardagen/kompiskortet/har-galler-kompiskortet-i-karlshamn/",
       "title": "Kompiskortet i Karlshamn",
@@ -40409,6 +40719,33 @@
   },
   {
     "id": "stromsunds-simhall",
+    "visitPages": [
+      {
+        "url": "https://www.regionjh.se/halsa--vard/halsa-livsstil-och-kultur/levnadsvanor/fysisk-aktivitet/hitta-en-aktivitet-som-passar-dig/hitta-en-aktivitet-som-passar-dig/listningsobjekt/piggfrisk",
+        "title": "Vattengympa med Pigg & Frisk",
+        "selector": "main h1",
+        "requiredText": "^Pigg&Frisk$",
+        "rules": [
+          {
+            "selector": "main li:contains(\"Vattengympa i badet vid Hjalmar Strömerskolan\")",
+            "pattern": "^Vattengympa i badet vid Hjalmar Strömerskolan[.]$",
+            "text": "Pigg & Frisk erbjuder vattengympa i simhallen. Se arrangörens medlemskap och provpass."
+          }
+        ]
+      }
+    ],
+    "amenitiesPages": [
+      {
+        "url": "https://www.regionjh.se/halsa--vard/halsa-livsstil-och-kultur/levnadsvanor/fysisk-aktivitet/hitta-en-aktivitet-som-passar-dig/hitta-en-aktivitet-som-passar-dig/listningsobjekt/piggfrisk",
+        "selector": "main li:contains(\"Vattengympa i badet vid Hjalmar Strömerskolan\")",
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "^Vattengympa i badet vid Hjalmar Strömerskolan[.]$"
+        }
+      }
+    ],
     "name": "Strömsunds simhall",
     "municipalityCode": "2313",
     "operator": "Strömsunds kommun",
@@ -40473,6 +40810,41 @@
   },
   {
     "id": "hammerdals-simhall",
+    "amenitiesPages": [
+      {
+        "url": "https://hammerdalsif.se/sektioner/gymnastik/",
+        "selector": ".et_pb_text_inner:has(>h2:contains(\"Aktiviteter 2026/2027\")) > p:has(>strong:contains(\"Vattengymnastik\")) + ul li:contains(\"simhallen kl\")",
+        "validTo": "2026-12-17",
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "^Torsdagar med start 24/9, simhallen kl 19[–-]20, ansvarig"
+        }
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://hammerdalsif.se/sektioner/gymnastik/",
+        "title": "Vattengymnastik hos Hammerdals IF",
+        "validTo": "2026-12-17",
+        "selector": ".et_pb_text_inner h2",
+        "requiredText": "^Aktiviteter 2026/2027$",
+        "rules": [
+          {
+            "selector": ".et_pb_text_inner:has(>h2:contains(\"Aktiviteter 2026/2027\")) > p:has(>strong:contains(\"Vattengymnastik\")) + ul li:contains(\"simhallen kl\")",
+            "pattern": "^Torsdagar med start 24/9, simhallen kl 19[–-]20, ansvarig",
+            "text": "Hösten 2026 erbjuder Hammerdals IF vattengymnastik i simhallen. Se föreningens villkor och deltagaravgifter."
+          },
+          {
+            "selector": ".et_pb_text_inner ul:has(>li:contains(\"Medlemskap i Hammerdals IF\")) > li",
+            "lineCount": 2,
+            "pattern": "^Deltagarkort: Vuxna 200 kr, skolungdom 100 kr/termin [(]löses vid terminsstarten[)] Medlemskap i Hammerdals IF$",
+            "text": "Hösten 2026 krävs medlemskap och deltagarkort för föreningens ordinarie pass: 200 kr per termin för vuxna och 100 kr för skolungdom."
+          }
+        ]
+      }
+    ],
     "name": "Hammerdals simhall",
     "municipalityCode": "2313",
     "operator": "Strömsunds kommun",
@@ -43361,7 +43733,8 @@
       59.866509476148224,
       18.072642487736246
     ],
-    "format": "factsOnly",
+    "format": "almungeEvents",
+    "hoursCalendarUrl": "https://www.naturism.se/serie/almunge-simhall/",
     "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/almunge-simhall/",
     "requiredText": "privatpersoner kan boka simhallen per timme",
     "reservationOnly": true,
@@ -44972,7 +45345,7 @@
           }
         ]
       },
-{
+    {
       "url": "https://www.elite.se/vana-spa/karlstad/vana-spa-karlstad/medlemskap/",
       "title": "Medlemskap på Vana Spa Karlstad",
       "rules": [{ "pattern": "fri tillgång till spa och gym", "text": "Medlemskap på Vana Spa ger tillgång till gymmet." }]
@@ -48311,7 +48684,38 @@
   },
   {
     "id": "carlia-spa-club-lagoon",
+    "visitPages": [
+      {
+        "url": "https://www.carlia.com/sv/lagoon",
+        "title": "Yoga och spaets lounge",
+        "selector": "h1",
+        "requiredText": "^Escape, Explore, Enjoy$",
+        "rules": [
+          {
+            "selector": ".cms-text-content:has(>h2:contains(\"Relax Room\")) > p",
+            "pattern": "^I vårt relax room kan du boka in dig för en yogasession på morgonen[.] Yoga läggs till som ett tillval i din paketbokning[.]",
+            "text": "Morgonyoga i Relax Room bokas som separat tillval."
+          },
+          {
+            "selector": ".cms-text-content:has(>h2:contains(\"Loungeområde\")) > p",
+            "pattern": "^Ta en paus och relaxa en stund i vårt loungeområde[.] Här kan du njuta av den harmoniska viben medan du sippar på ett glas bubbel eller tar en öl[.]$",
+            "text": "Spaets lounge serverar bubbel och öl."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
+      {
+        "url": "https://www.carlia.com/sv/lagoon",
+        "selector": ".cms-text-content:has(>h2:contains(\"Relax Room\"))",
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "^I vårt relax room kan du boka in dig för en yogasession på morgonen[.] Yoga läggs till som ett tillval i din paketbokning[.]"
+        }
+      },
+
       {
         "url": "https://www.carlia.com/sv/lagoon",
         "keys": [
@@ -49967,6 +50371,28 @@
     "id": "upper-house-spa",
     "spaAmenityPages": [
       {
+        "url": "https://upperhouse.se/spa/relaxavdelning/",
+        "selector": "main .text-column:has(>h3:contains(\"Mat & dryck\")) > h3:contains(\"Mat & dryck\") + p",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^När du önskar finns möjlighet att beställa något lätt att äta, såsom snacks, sallader eller wraps,"
+        }
+      },
+      {
+        "url": "https://upperhouse.se/yoga-traning/traningskort/",
+        "selector": "main .text-column > p:has(a[href=\"/spa/medlemskap/\"])",
+        "keys": [
+          "gym",
+          "classes"
+        ],
+        "evidence": {
+          "gym": "Du som inte är medlem kan istället köpa ett klippkort som gäller för våra träningspass, yogapass och för vårt gym:",
+          "classes": "Du som inte är medlem kan istället köpa ett klippkort som gäller för våra träningspass, yogapass och för vårt gym:"
+        }
+      },
+      {
         "url": "https://upperhouse.se/spa/spaentre/",
         "keys": [
           "sauna"
@@ -49980,6 +50406,7 @@
     "url": "https://upperhouse.se/spa/spaentre/",
     "factsUrl": "https://upperhouse.se/hotell-med-pool/",
     "requiredText": "Våra spaentréer",
+    "requiredSourceHeading": "Våra öppettider",
     "environment": "mixed",
     "district": "Göteborg",
     "address": "Mässans gata 24",
@@ -49988,6 +50415,10 @@
       11.9890508
     ],
     "pools": [
+      {
+        "name": "Soffpool",
+        "kind": "leisure"
+      },
       {
         "name": "Inomhuspool med motström",
         "kind": "leisure"
@@ -50007,9 +50438,35 @@
         "url": "https://upperhouse.se/spa/spaentre/"
       }
     ],
+    "visitPages": [
+      {
+        "url": "https://upperhouse.se/spa/oppettider/",
+        "title": "Spaets öppettider",
+        "selector": "main h1",
+        "requiredText": "^Våra öppettider$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Upper House Spa är kontantfritt och åldersgräns är 18 år[.] Från 15 år i målsmans sällskap[.]$",
+            "text": "Åldersgränsen är 18 år eller från 15 år med målsman."
+          }
+        ]
+      },
+      {
+        "url": "https://upperhouse.se/yoga-traning/traningskort/",
+        "title": "Separat träningskort",
+        "selector": "main .text-column > p:has(a[href=\"/spa/medlemskap/\"])",
+        "rules": [
+          {
+            "pattern": "Du som inte är medlem kan istället köpa ett klippkort som gäller för våra träningspass, yogapass och för vårt gym:",
+            "text": "Gym, träning och yoga erbjuds med separat träningskort."
+          }
+        ]
+      }
+    ],
     "visit": {
       "notes": [
-        "Spaentré bokas separat och omfattar poolerna. 18 år, eller från 16 år med målsman."
+        "Spaentré bokas separat och omfattar poolerna."
       ],
       "links": [
         {
@@ -50041,8 +50498,8 @@
       }
     ],
     "spaDayHours": {
-      "selector": "main",
-      "match": "Öppettider behandling",
+      "selector": "main .text-column:has(> h2:contains(\"Öppettider Spa\"))",
+      "match": "Öppettider Spa",
       "week": [
         {
           "from": 0,
@@ -50701,6 +51158,27 @@
   },
   {
     "id": "kusthotellet-styrso-havskuren",
+    "visitPages": [
+      {
+        "url": "https://kusthotelletstyrso.se/havskuren-spa/",
+        "title": "Pooler och besöksinformation",
+        "selector": "h1",
+        "requiredText": "^Havskuren spa och pool$",
+        "rules": [
+          {
+            "selector": ".wp-block-group > h1:contains(\"Poolen\") + p",
+            "pattern": "^Njut av utsikten i vår uppvärmda pool som håller 38 grader under vinterhalvåret och 28 grader under sommartid[.] Poolen ingår i vårt Spapaket Havskuren",
+            "text": "Operatören anger att utomhuspoolen håller 38 °C under vinterhalvåret och 28 °C sommartid."
+          },
+          {
+            "selector": ".wp-block-column:has(> p:contains(\"sänker åldern i vårt spa till 12 år\")) > p:contains(\"Bokningsbara datum:\")",
+            "lineCount": 7,
+            "pattern": "^Bokningsbara datum: 21 dec [–-] 23 dec 2026 25 dec [–-] 31 dec 2026 01 jan [–-] 10 jan 2027 15 feb [–-] 07 mars 2027 21 mars [–-] 26 mars 2027 29 mars [–-] 04 apr 2027$",
+            "text": "Lovspa har särskilda bokningsbara tider för barn från 12 år. Se hotellets datum för 2026–2027."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://kusthotelletstyrso.se/havskuren-spa/",
@@ -52486,6 +52964,16 @@
     "spaAmenityPages": [
       {
         "url": "https://www.stufvenas.se/spa/",
+        "selector": ".elementor-element-3e89249 p",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Alla spagäster bjuds på färsk frukt och ekologiskt te[.] För den som är sugen på annat finns både lyxiga sallader, snacks och goda drycker att beställa från vår spameny[.](?: \\|)?$"
+        }
+      },
+      {
+        "url": "https://www.stufvenas.se/spa/",
         "keys": [
           "sauna"
         ]
@@ -52497,7 +52985,10 @@
     "format": "spaDayHours",
     "url": "https://www.stufvenas.se/spa/dagspa/",
     "factsUrl": "https://www.stufvenas.se/spa/",
-    "requiredText": "Njuta Dag",
+    "requiredText": "Det här är för dig som bara vill boka spaentré.",
+    "requiredSourceHeading": "Våra paket",
+    "hoursUrl": "https://www.stufvenas.se/paketerbjudande/spaentre/",
+    "hoursCalendarUrl": "https://www.stufvenas.se/spa/dagspa/",
     "environment": "mixed",
     "district": "Söderåkra",
     "address": "Stufvenäsvägen 1",
@@ -52519,6 +53010,24 @@
       {
         "title": "Dagspa och entré",
         "url": "https://www.stufvenas.se/spa/dagspa/"
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.stufvenas.se/paketerbjudande/spaentre/",
+        "title": "Spaentré och åldersgräns",
+        "selector": ".elementor-widget-theme-post-content p",
+        "requiredText": "^Det här är för dig som bara vill boka spaentré[.]",
+        "rules": [
+          {
+            "pattern": "^Åldersgräns 13 år \\(om inget annat är angivet\\)[.]$",
+            "text": "Ordinarie åldersgräns är 13 år; familjepass har särskilda villkor."
+          },
+          {
+            "pattern": "^Det här är för dig som bara vill boka spaentré[.].*35 och 38 grader varma pooler både inne och ute på Stufvenäs Spa[.]",
+            "text": "Stufvenäs Spa uppger 35 och 38 °C för de varma poolerna inne och ute."
+          }
+        ]
       }
     ],
     "visit": {
@@ -52550,18 +53059,23 @@
       }
     ],
     "spaDayHours": {
-      "match": "Måndag – Torsdag 09.00-20.00",
-      "selector": "body",
+      "selector": ".elementor-widget-theme-post-content",
+      "match": "Ring och boka på 0486-219 12.",
+      "publicBooking": true,
+      "publicBookingProof": {
+        "selector": ".elementor-element-3879c31 .public-DraftStyleDefault-block",
+        "marker": "Även om du inte övernattar."
+      },
       "week": [
         {
           "from": 0,
-          "pattern": "^Måndag\\s*[–-]\\s*Torsdag\\s+(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})",
-          "to": 3
+          "to": 3,
+          "pattern": "^Det här är för dig som bara vill boka spaentré[.] Nu kan du boka antingen dagspa eller kvällsspa[.] Varmt välkommen måndag\\s*[–-]\\s*torsdag kl (\\d{1,2}\\s*[-–]\\s*\\d{1,2}) och fredag\\s*[–-]\\s*söndag kl \\d{1,2}\\s*[-–]\\s*\\d{1,2}[.]"
         },
         {
           "from": 4,
-          "pattern": "^Fredag\\s*[–-]\\s*Söndag\\s+(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})",
-          "to": 6
+          "to": 6,
+          "pattern": "^Det här är för dig som bara vill boka spaentré[.] Nu kan du boka antingen dagspa eller kvällsspa[.] Varmt välkommen måndag\\s*[–-]\\s*torsdag kl \\d{1,2}\\s*[-–]\\s*\\d{1,2} och fredag\\s*[–-]\\s*söndag kl (\\d{1,2}\\s*[-–]\\s*\\d{1,2})[.]"
         }
       ]
     }
@@ -54793,7 +55307,10 @@
     "name": "Spa Horisont",
     "operator": "TanumStrand SPA & Resort",
     "municipalityCode": "1435",
-    "format": "factsOnly",
+    "format": "tanumHorisontHours",
+    "hoursUrl": "https://tanumstrand.se/oppettider-priser/",
+    "hoursCalendarUrl": "https://tanumstrand.se/paket/nyarspaket/",
+    "exceptionsUrl": "https://tanumstrand.se/paket/julaftonspaket/",
     "url": "https://tanumstrand.se/dagspa/",
     "factsUrl": "https://tanumstrand.se/spa-horisont/",
     "requiredText": "Ingår alltid i alla dagSPA paket",
@@ -54848,8 +55365,7 @@
           }
         ]
       }
-    ],
-    "reservationOnly": true
+    ]
   },
   {
     "id": "linneabassangen-uppsala",

@@ -648,11 +648,21 @@ test("Sollefteå Aquarena scans the page for the weekday rows", () => {
   assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-25"), [{ start: 600, end: 960 }]);
 });
 
-test("Tanumstrand Spa Horisont is booking-only, not an unconfirmed swim section", () => {
-  const spa = { ...venue("tanumstrand-spa-horisont"), reservationOnly: true };
-  const html = `<main><h1>Dagspa</h1><p>Ingår alltid i alla dagSPA paket.</p><p>Boka dagspa.</p></main>`;
-  const section = parseRegistered(spa, html, undefined, today, stamp).sections[0];
-  assert.equal(section.reservationOnly, true);
-  assert.deepEqual(section.hours, []);
-  assert.equal(section.sources.hours.checkedAt, "");
+test("Tanumstrand Spa Horisont uses verified capacity-dependent drop-in, not booking-only", () => {
+  const spa = venue("tanumstrand-spa-horisont");
+  const summer = "2027-07-14";
+  const checkedAt = summer + "T10:00:00Z";
+  const opening = `<head><link rel="canonical" href="${spa.hoursUrl}"></head>
+    <main id="content"><h1>Öppettider &amp; Priser</h1>
+    <p>SPA Horisont är öppet året om. Vi tar emot drop in i mån av plats, men vi rekommenderar varmt att du förbokar din SPA-entré innan ankomst.</p>
+    <div class="elementor-widget-container"><p>Öppettider alla dagar om året:</p>
+    <p>Kl 9.00-11.30</p><p>Kl. 11.30-14.00</p><p>Kl 14.30-17.00</p><p>Kl 17.30-20.00</p></div></main>`;
+  const section = parseRegistered(spa, opening, undefined, summer, checkedAt).sections[0];
+  assert.equal(section.reservationOnly, undefined);
+  assert.deepEqual(hoursFor(section, section.hours[0], summer), [
+    { start: 540, end: 690 }, { start: 690, end: 840 }, { start: 870, end: 1020 }, { start: 1050, end: 1200 },
+  ]);
+  assert.equal(section.sources.hours.checkedAt, checkedAt);
+  assert.throws(() => parseRegistered(spa, "<main><h1>Dagspa</h1><p>Boka dagspa.</p></main>", undefined, summer, checkedAt),
+    /Unrecognized Spa Horisont hours page/u);
 });
