@@ -4,6 +4,31 @@ import { icelandDecemberPages } from "../scripts/iceland-december-amenities.mjs"
 import { applyAmenityPage } from "../scripts/nordic-amenity-pages.mjs";
 
 const samples = [
+  ["is-sundholl-hafnarfjardar", "classes", "<p>Sundfélag Hafnarfjarðar Sundhöll - Suðurbæjarlaug - Ásvallalaug</p>"],
+  ["is-sundlaug-kopavogs", "classes", "<p>Mörgæsir – Kópavogslaug (2020-2019) Þriðjudagar: 16:30 – 17:10 Fimmtudagar: 16:30 – 17:10 Æfingarlaugar: Litla innilaugin Færni: Skriðsund</p>"],
+  ["is-salalaug", "classes", "<p>Mörgæsir – Salalaug (2020-2019) Mánudagar: 16:30 – 17.10 Miðvikudagar: 16:30 – 17:10 Æfingarlaugar: Innilaug Færni: Skriðsund</p>"],
+  ["is-breidholtslaug", "classes", "<p>Aqua Fitness Breiðholtslaug(innilaug) Leiðbeinandi</p>"],
+  ["is-laugardalslaug", "classes", "<h3>Laugardalslaug</h3><p>50m · 8 brautir — Sundlaugavegur 30a</p>" +
+    "<table><tr><th>Hópur</th><th>Aldur</th><th>Þjálfari</th><th>Tímar</th></tr>" +
+    "<tr><td>Sundskóli</td><td>3–4 ára</td></tr></table>"],
+  ["is-arbaejarlaug", "classes", "<h3>Árbæjarlaug</h3><p>25m · 6 brautir — Fylkisvegur 9</p>" +
+    "<table><tr><th>Hópur</th><th>Aldur</th><th>Þjálfari</th><th>Tímar</th></tr>" +
+    "<tr><td>Sundskóli 3. ára</td><td>3–4 ára</td></tr></table>"],
+  ["is-grafarvogslaug", "classes", "<h3>Grafarvogslaug</h3><p>25m · 6 brautir</p>" +
+    "<table><tr><th>Hópur</th><th>Aldur</th><th>Þjálfari</th><th>Tímar</th></tr>" +
+    "<tr><td>Sundskóli</td><td>3–4 ára</td></tr></table>"],
+  ["is-dalslaug", "classes", "<h3>Dalslaug</h3>" +
+    "<table><tr><th>Hópur</th><th>Aldur</th><th>Þjálfari</th><th>Tímar</th></tr>" +
+    "<tr><td>Sundskóli</td><td>3–4 ára</td></tr></table>"],
+  ["is-krauma", "accessible", "<p>The facilities at Krauma are designed and constructed to ensure full accessibility to all guests.</p>"],
+  ["is-hraunborgir", "cafe", "<p>Huggulegur veitingastaður með áherslu á hinar sívinsælu heimabökuðu pizzur og einfalda smárétti.</p>"],
+  ["is-sundlaugin-laugaskardi", "sauna", "<p>heitur pottur með vatnsnuddi og náttúrulegt gufubað.</p>"],
+  ["is-sundlaugin-a-drangsnesi", "sauna", "<p>a hot tub where you can switch on massages, one paddling pool and a steam room.</p>"],
+  ["is-sundlaug-patreksfjardar", "sauna", "<p>The pool is 16,5 x 8 meters, two hot pots and one small pool, sauna.</p>"],
+  ["is-sundlaug-saudarkroks", "sauna", "<p>The pool is a 25m outdoor pool with sauna and sunbeds.</p>"],
+  ["is-sundlaugin-hellu", "sauna", "<p>Steambath and tanning area is available.</p>"],
+  ["is-vatnaverold-reykjanesbae", "sauna", "<p>a 50 m long indoor pool, 4 hot tubs, and a steam bath.</p>"],
+  ["is-sundlaug-grindavikur", "sauna", "<ul><li>Two hot tubs, one with jet massage</li><li>Cold pot</li><li>Sauna</li><li>Children's pool</li><li>Waterslide</li></ul>"],
   ["is-stefanslaug", "sauna", "<p>Stefánslaug Neskaupstað á Norðfirði Útilaug, pottar, gufubað og frábær sólbaðsaðstaða</p>"],
   ["is-sundlaug-eskifjardar", "sauna", "<p>Sundlaug Eskifjarðar Góð útilaug með heitum pottum og gufubaði.</p>"],
   ["is-sundlaugin-laugarvatni", "sauna", "<p>Í íþróttamiðstöðinni á Laugarvatni má finna útisundlaug, heita potta, gufubað</p>"],
@@ -53,6 +78,7 @@ const samples = [
   ["is-sundlaugin-hlodum", "hotTub", "<p>Þrír heitir pottar. Tveir hitaveitupottar, hitastig 38–39 gráður og 39–40 gráður.</p>"],
   ["is-hreppslaug", "sauna", "<p>Facilities include two hot tubs, a sauna, an outdoor shower, and a cold plunge.</p>"],
   ["is-nautholsvik", "accessible", "<p>Both changing rooms feature accessible restrooms and showers.</p>"],
+  ["is-sundlaug-vestmannaeyja", "sauna", "<p>The outside area is family friendly with tubs, sauna and water slides.</p>"],
   ["is-sundlaug-vestmannaeyja", "hotTub", "<p>There are three tiled hot tubs with temperature ranging from 37°C to 42°C</p>"],
   ["is-sundlaugin-djupavogi", "sauna", "<p>Gym, sauna and a newly built indoor swimming pool with hot tubs</p>"],
   ["is-sundlaugin-kleppjarnsreykjum", "gym", "<p>An outside pool, hot tub and a gym.</p>"],
@@ -74,6 +100,39 @@ for (const [id, key, sample] of samples) {
     assert.deepEqual(section.amenities, { [key]: { available: true, source: { url: page.url, checkedAt } } });
   });
 }
+
+test("Vestmannaeyjar can add sauna proof without retiming the hot tub", () => {
+  const id = "is-sundlaug-vestmannaeyja";
+  const [, rule] = icelandDecemberPages.find(([venue, page]) => venue === id && page.proof.sauna);
+  const old = { url: "https://vestmannaeyjar.is/menning-mannlif/ithrottir/sundlaug", checkedAt: "2026-12-08T12:00:00Z" };
+  const section = { id, amenities: {
+    hotTub: { available: true, source: { ...old } },
+    sauna: { available: null, source: { ...old } },
+  } };
+  const checkedAt = "2026-12-12T11:49:00Z";
+  const body = samples.filter(([venue]) => venue === id).map(([, , sample]) => sample).join(" ");
+  const html = `<title>${rule.title}</title><main><h1>${rule.heading}</h1>${body}</main>`;
+  applyAmenityPage({ ...rule, sectionId: id }, section, html, checkedAt);
+  assert.deepEqual(section.amenities.hotTub, { available: true, source: old });
+  assert.deepEqual(section.amenities.sauna, { available: true, source: { url: rule.url, checkedAt } });
+});
+
+test("a shared swim school schedule cannot lend another pool its classes", () => {
+  for (const ids of [
+    ["is-laugardalslaug", "is-arbaejarlaug", "is-grafarvogslaug", "is-dalslaug"],
+    ["is-sundlaug-kopavogs", "is-salalaug"],
+  ]) {
+    for (const id of ids) {
+      const [, rule] = icelandDecemberPages.find(([venue, page]) => venue === id && page.proof.classes);
+      const others = samples.filter(([venue, field]) =>
+        ids.includes(venue) && venue !== id && field === "classes").map(([, , sample]) => sample).join("");
+      const html = `<title>${rule.title}</title><main>${others}</main>`;
+      const section = { id, amenities: {} };
+      applyAmenityPage({ ...rule, sectionId: id }, section, html, "2026-12-12T12:06:00Z");
+      assert.deepEqual(section.amenities, {});
+    }
+  }
+});
 
 test("a Suðurnesjabær sauna must appear in the named pool description", () => {
   const pools = ["is-sundlaug-sandgerdis", "is-sundlaugin-gardi"];

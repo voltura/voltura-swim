@@ -494,6 +494,23 @@
     "evidence": ["Dörrar har breddats och försetts med dörröppnare, hissar har installerats","Vid bassängen finns en lift för att rörelsehindrade ska kunna ta sig i och ur vattnet\\."],
     "summary": "Det finns en lift för att komma i och ur vattnet. Simhallen har också breddade dörrar med dörröppnare och hissar mellan planen. Fråga personalen vilken bassäng liften kan användas i."
   },
+  "nossebrobadet": {
+    "url": "https://essunga.se/uppleva--gora.html",
+    "selector": ".lp-main-box:has(a[href='/uppleva--gora/nossebro-bad-och-camping.html']) p",
+    "evidence": ["På Nossebro bad och camping finns en stor utomhusbassäng och en modern, funktionshinderanpassad inomhusbassäng\\."],
+    "summary": "Essunga kommun beskriver inomhusbassängen som funktionshinderanpassad."
+  },
+  "oasen-bad-motion-kungsholmen": {
+    "url": "https://www.farledare.se/arrangor/arrangorer-a-o/profile/oasen-bad-motion%2C79?ord_t=desc&order=loc",
+    "selector": ".row_arrangrsinformation .profile_row_value",
+    "available": false,
+    "evidence": [
+      "Lokalen är inte anpassad för funktionsnedsatta med rullator eller rullstol[.]",
+      "Hiss finns men först trappor för att komma till hissen[.]",
+      "Duschstol finns i duschrum[.]"
+    ],
+    "summary": "Oasen uppger att lokalen inte är anpassad för rullstol eller rullator. Trappor leder till hissen. Duschstol finns."
+  },
   "osterasbadet": {
     "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/ditt-besok",
     "evidence": ["Alla omklädningsrum är tillgänglighetsanpassade och utrustade med tillgänglighetsanpassade toaletter","Hiss går mellan samtliga våningsplan"],
@@ -606,6 +623,12 @@
     "url": "https://trampoolin.com/malmo-friskis-svettis/",
     "evidence": ["Barkgatan 24, Malmö, en våning ner med hiss."],
     "summary": "Bassängen nås med hiss en våning ner från Barkgatan 24."
+  },
+  "tibro-badhus": {
+    "url": "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar/badhuset/",
+    "selector": "main h1, .article-editor p",
+    "evidence": ["^Badhuset$","Omklädningsrum finns på entréplan medan badhuset ligger en trappa ner\\.","Bastu och duschrum finns på samma plan som badet och hiss finns att tillgå\\.","Hiss finns att tillgå, meddela vid bokning om du önskar kvittera ut nyckel till hiss\\."],
+    "summary": "Omklädning finns på entréplanet. Hiss finns till bad, bastu och duschar. Be om hissnyckel vid bokningen."
   },
   "utebadet-kungalv": {
     "url": "https://www.kungalv.se/siteassets/dokument/kommun-och-politik/kvalitet-och-uppfoljning/social-hallbarhet---uppfoljning-2024/uppfoljning-2024-plan-for-okad-delaktighet.pdf#page=9",

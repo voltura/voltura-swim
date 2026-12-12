@@ -1,3 +1,4 @@
+import { applyReviewedPhotos } from "../scripts/reviewed-photos.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -8,7 +9,7 @@ const html=await readFile(new URL("./fixtures/drag-visitor-facts.html",import.me
 const catalogue=JSON.parse(await readFile(new URL("../public/pilots/no/catalog.v1.json",import.meta.url),"utf8"));
 const at=new Date("2026-12-11T08:18:00Z");
 const next=new Date("2026-12-11T08:19:00Z");
-const seed=()=>{const x=structuredClone(catalogue);x.facilities=x.facilities.filter(f=>f.id===id);delete x.cardThumbnails;return x;};
+const seed=()=>{const x=structuredClone(catalogue);x.facilities=x.facilities.filter(f=>f.id===id);delete x.cardThumbnails;applyReviewedPhotos(x.facilities);return x;};
 const section=x=>x.facilities[0].sections[0];
 const replay=(x,body=html,now=at,status=200)=>refreshNordicCatalogue(x,{now,report(){},fetchImpl:async input=>{
   assert.equal(String(input),url);

@@ -1,6 +1,7 @@
 import { validateMarketCatalogue } from "./market-catalogue.mjs";
 import { icelandPools } from "./iceland-pool-hours-registry.mjs";
 import { aarsId, isAarsSuccessor } from "./aars-successor.mjs";
+import { migrateStrandpark } from "./danish-strandpark.mjs";
 import { applyDanishLocation } from "./danish-reviewed-locations.mjs";
 import { danish42CohortIds, exactReviewedDanish42Destination } from "./danish-42-identity.mjs";
 import { allowNordreFolloVisitorReview } from "./nordrefollo-visitor-facts.mjs";
@@ -175,6 +176,28 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
     const reviewed = reviewedEntry?.section;
     if (candidate.market === "no" && facility.id === "no-oppkok-elnesvagen" &&
       migrateElnesvagenPage(candidate, seed, facility, section, reviewedEntry)) changed = true;
+    // Some municipalities publish one price list for several venues. Match the
+    // physical site before seeding Norwegian tariffs and their associated facts.
+    if (candidate.market === "no" && reviewed?.admission?.length) {
+      const owner = reviewedEntry.facility;
+      // The Langhus hours collector uses the municipality's short URL.
+      const langhusAlias = section.id === "no-langhusbadet" &&
+        reviewed.website === "https://www.nordrefollo.kommune.no/tjenester/kultur-idrett-og-fritid/svommehaller/langhus-bad/" &&
+        reviewed.sources?.visit?.url === reviewed.website &&
+        reviewed.admission.every(item => item.url === reviewed.website) &&
+        allowNordreFolloVisitorReview(candidate.market, facility, section, reviewed.sources.visit, checkedAt);
+      if (seed.market !== "no" || facility.id !== owner.id || facility.name !== owner.name ||
+          facility.municipalityCode !== owner.municipalityCode || facility.operator !== owner.operator ||
+          section.name !== reviewed.name || section.environment !== reviewed.environment ||
+          section.address !== reviewed.address || (section.website !== reviewed.website && !langhusAlias)) continue;
+      // Preserve live tariffs and original review times. Importing the seed
+      // does not independently confirm the values for another 24 hours.
+      if (!section.admission?.length && reviewed.admission.every(item =>
+        item.url.startsWith("https://") && Date.parse(item.checkedAt) <= Date.parse(checkedAt))) {
+        section.admission = structuredClone(reviewed.admission);
+        changed = true;
+      }
+    }
     // Danish 42 identity gate: reviewed hours, facts and prices apply
     // only when the seed entry is provably this venue (name or address
     // match, no municipality conflict), not merely filed under its id.
@@ -187,6 +210,8 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
     }
     if (candidate.market === "dk" && seed.market === "dk" &&
         applyDanishLocation(facility, section, reviewedEntry, checkedAt)) changed = true;
+    if (candidate.market === "dk" && seed.market === "dk" &&
+        migrateStrandpark(candidate, facility, section, reviewedEntry)) changed = true;
     const icelandAdapter = candidate.market === "is" && reviewed
       ? icelandPools.find(entry=>entry.id===facility.id) : undefined;
     if (!matchesReviewedIcelandDestination(icelandAdapter,facility,section,reviewedEntry?.facility,reviewed)) {

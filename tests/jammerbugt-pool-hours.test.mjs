@@ -30,7 +30,7 @@ async function refresh(input = seed, { rewrite, reject, at = now } = {}) {
       if (reject === url) return new Response("Not found", { status: 404 });
       assert.ok(fixtures[url], url);
       const html = rewrite?.(url, fixtures[url]) ?? fixtures[url];
-      // Preserve the page identities without adding new amenity claims to these schedule excerpts.
+      // Keep the venue identity and use only evidence already in the schedule excerpt.
       const identity = url === aaby.url ? "<title>DGI Badet - DGI Huset Aabybro</title><h1>Svøm en tur i DGI Badet</h1>"
         : url === fj.url ? "<title>Fjerritslev svømmehal -</title>"
         : url === jets.url ? "<title>ÅBNINGSTID – Jetsmark Idrætscenter</title><h1>ÅBNINGSTID</h1>" : "";
@@ -49,7 +49,10 @@ test("Jammerbugt imports three public operator editions, preserving unrelated da
     assert.equal(danishPools.filter(row => row.id === v.id).length, 1);
     const before = section(seed, v), s = section(output, v);
     assert.deepEqual(s.sources.hours, { url: v.url, checkedAt: now.toISOString() });
-    for (const key of ["pools", "schedules", "photos", "booking", "amenities", "environment"]) assert.deepEqual(s[key], before[key], key);
+    for (const key of ["pools", "schedules", "photos", "booking", "environment"]) assert.deepEqual(s[key], before[key], key);
+    const expected = structuredClone(before.amenities);
+    if (v.id === jets.id) expected.divingTower = { available: true, source: { url: jets.url, checkedAt: now.toISOString() } };
+    assert.deepEqual(s.amenities, expected);
   }
   const s = section(output, aaby), h = s.hours[0];
   assert.equal(h.facilityOnly, true);

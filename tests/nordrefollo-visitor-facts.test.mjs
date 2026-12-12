@@ -1,3 +1,4 @@
+import { applyReviewedPhotos } from "../scripts/reviewed-photos.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -8,6 +9,7 @@ const reviewedSeed = JSON.parse(await readFile(new URL("../public/pilots/no/cata
 const sibling = "no-drag-svommebasseng";
 reviewedSeed.facilities = reviewedSeed.facilities.filter(f => [...ids,sibling].includes(f.id));
 delete reviewedSeed.cardThumbnails;
+applyReviewedPhotos(reviewedSeed.facilities);
 const byId = (catalogue, id) => catalogue.facilities.find(f => f.id === id);
 const collect = (snapshot, now = new Date("2026-12-11T10:20:00Z")) => refreshNordicCatalogue(snapshot, { now,
   reviewedSeed, canStartSource:() => false, fetchImpl:async () => assert.fail("Reviewed metadata must not require source reads"), report() {} });

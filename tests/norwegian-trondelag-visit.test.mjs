@@ -74,7 +74,36 @@ test("Identity guards and failed exact sources preserve all last-good sections",
   const failed=await refreshNordicCatalogue(old,{now:new Date("2026-12-11T10:40:00Z"),
     report:m=>errors.push(m),fetchImpl:async()=>new Response("<main>Unrelated content</main>",{headers:{"content-type":"text/html"}})});
   assert.deepEqual(failed,old);
-  assert.equal(errors.length,6);
+  assert.equal(errors.filter(line=>line.includes("· filters ·")).length,2);
+  assert.equal(errors.filter(line=>!line.includes("· filters ·")).length,6);
+});
+
+const cafeUrl = "https://www.levangerarena.no/kafe/";
+test("Trønderhallen checks classes and café independently of hours for both reviewed pool lists",async()=>{
+  for (const pools of [[],section("t").pools]) {
+    const venue=structuredClone(base.facilities.find(f=>f.id===ids.t)), s=venue.sections[0];
+    s.pools=pools;
+    assert.equal(trondelagVenue("no",venue,s),"t");
+    const changed=structuredClone(venue);
+    changed.sections[0].pools.push({kind:"lap",name:"Other basin",length:25});
+    assert.equal(trondelagVenue("no",changed,changed.sections[0]),undefined);
+    const calls=[];
+    const result=await refreshNordicCatalogue({...base,facilities:[venue]},{
+      now:new Date("2026-12-13T10:00:00Z"),report(){},fetchImpl:async url=>{
+        calls.push(url);
+        if(url===cafeUrl) return new Response("<title>Kafé &amp; butikk - Levanger Arena</title><main><h1>Kafé og butikk i Trønderhallen</h1></main>");
+        if(url===trondelagSources.tp) return new Response("<title>Svømming - Levanger Arena</title><main>Babysvømming - videregående (8-12 måneder)</main>");
+        return new Response("No evidence",{status:404});
+      },
+    });
+    const updated=result.facilities[0].sections[0];
+    assert.equal(updated.amenities.babysim?.available,true);
+    assert.equal(updated.amenities.cafe?.available,true);
+    assert.equal(calls.filter(url=>url===trondelagSources.tp).length,1);
+    assert.deepEqual(updated.pools,s.pools);
+    assert.deepEqual(updated.visit,s.visit);
+    assert.deepEqual(updated.hours,s.hours);
+  }
 });
 
 const officialFetcher = url => fetch(url, {
@@ -92,7 +121,7 @@ test("Exact official Trøndelag replay isolates poster changes, contextual ident
     assert.equal(immutable.status,200);
     const all = await immutable.json();
     const snapshot = {...all,cardThumbnails:undefined,facilities:all.facilities.filter(f=>Object.values(ids).includes(f.id))};
-    const pages = new Map(await Promise.all(Object.values(trondelagSources).map(async url=>{
+    const pages = new Map(await Promise.all([...Object.values(trondelagSources),cafeUrl].map(async url=>{
       const response = await officialFetcher(url);
       assert.equal(response.status,200,url);
       assert.equal(response.url,url);
@@ -172,7 +201,9 @@ test("Exact official Trøndelag replay isolates poster changes, contextual ident
       assert.equal(result.sources.hours.checkedAt,initial);
       assert.deepEqual(result.sources.visit,before.sources.visit);
       assert.deepEqual(result.visit,before.visit);
-      assert.deepEqual(result.amenities,before.amenities);
+      const expected=structuredClone(before.amenities);
+      if(key==="t" && expected.cafe?.available==null) expected.cafe={available:true,source:{url:cafeUrl,checkedAt:initial}};
+      assert.deepEqual(result.amenities,expected);
     }
     console.log("Trøndelag official replay against immutable NO:",release);
   });

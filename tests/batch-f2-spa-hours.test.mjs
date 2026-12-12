@@ -13,13 +13,21 @@ const stamp = "2026-12-10T08:00:00.000Z";
 const read = (id, html, facts) => parseRegistered(byId(id), html, facts, today, stamp).sections[0];
 const weekOf = section => section.hours[0].week;
 
-test("Yasuragi publishes the Japanese bath 08:00-22:30 every day", () => {
-  const html = `<main><p>Det japanska bad är öppet mellan 08.00-22.30 alla dagar.</p>`
-    + `<p>Det japanska badet har öppet 08.00-22.30 alla dagar i veckan.</p></main>`;
-  const section = read("yasuragi", html);
-  assert.deepEqual(weekOf(section)[0], [{ start: 480, end: 1350 }]);
-  assert.deepEqual(weekOf(section)[6], [{ start: 480, end: 1350 }]);
+test("Yasuragi publishes only the linked public day and evening booking packages", () => {
+  const html = '<main><ul><li class="accordion-css__item"><h3>Vad ingår i dag- respektive kvällspaketen?</h3>' +
+    '<p>Om du bokat dagpaket kan du besöka oss mellan 08.00-14.00 och för kvällspaket 14.00-22.00</p></li></ul>' +
+    '<p>Det japanska badet har öppet 08.00-22.30 alla dagar i veckan.</p></main>';
+  const booking = '<link rel="canonical" href="https://yasuragi.se/spapaket-dag-och-kvall/dagpaket">' +
+    '<li class="accordion-css__item"><h3>Måste jag göra en bokning?</h3>' +
+    '<p>Ja, du behöver boka din vistelse i förväg då alla våra paket är i mån av plats.</p></li>';
+  const venue = byId("yasuragi");
+  const readYasuragi = (calendar = booking) => parseRegistered(venue, html, html, today, stamp, undefined, undefined, calendar).sections[0];
+  const section = readYasuragi();
+  assert.deepEqual(weekOf(section)[0], [{ start: 480, end: 840, restricted: true, publicBookable: true },
+    { start: 840, end: 1320, restricted: true, publicBookable: true }]);
+  assert.deepEqual(weekOf(section)[6], weekOf(section)[0]);
   assert.equal(section.reservationOnly, true);
+  assert.throws(() => readYasuragi(booking.replace("i förväg", "på plats")), /Missing independent/u);
 });
 
 test("The Lamp Spa publishes spareception 08:00-20:00 every day", () => {
@@ -53,13 +61,13 @@ test("Källan publishes day guests Mon-Sat 13:00-18:00, Sunday closed", () => {
   assert.deepEqual(weekOf(section)[6], []);
 });
 
-test("Blommenhof publishes Mon 10-22, Tue-Sun 09-22", () => {
-  const html = `<p>Öppettider</p><p>Måndag: 10.00–22.00</p><p>Tisdag–fredag: 09.00–22.00</p>`
-    + `<p>Lördag–söndag: 09.00–22.00</p>`;
+test("Blommenhof does not apply hotel guest hours to public day spa", () => {
+  const html = "<main><p>Dagspa kan förbokas utom lördagar.</p>" +
+    "<p>För våra övernattande gäster: Måndag 10.00–22.00, tisdag–söndag 09.00–22.00.</p></main>";
   const section = read("blommenhof-skogens-ro", html);
-  assert.deepEqual(weekOf(section)[0], [{ start: 600, end: 1320 }]);
-  assert.deepEqual(weekOf(section)[1], [{ start: 540, end: 1320 }]);
-  assert.deepEqual(weekOf(section)[6], [{ start: 540, end: 1320 }]);
+  assert.equal(section.reservationOnly, true);
+  assert.deepEqual(section.hours, []);
+  assert.equal(section.sources.hours.checkedAt, "");
 });
 
 test("Nynäs Havsbad publishes Mon-Thu 13-20, Fri 09-20, Sat 09-22, Sun 09-20", () => {
@@ -98,21 +106,27 @@ test("Jörns badhus publishes public swimming Mon, Tue and Fri 15-19 only", () =
   assert.equal(section.reservationOnly, undefined);
 });
 
-test("Färna publishes spa entry Mon 12:30-16:00, Tue-Sat 09:00-16:00, Sun 09:00-14:00", () => {
-  const html = `<html><head><link rel="canonical" href="https://farnaherrgard.se/spa/dagspa/"></head><body>`
-    + `<h1>Våra Dagspa</h1><p>Öppettider för spaentré:</p><p>Tisdag–lördag förmiddag: 09.00–12.30</p>`
-    + `<p>Måndag–lördag eftermiddag: 12.30–16.00</p><p>Söndag: 09.00–14.00</p></body></html>`;
-  const section = read("farna-herrgard-spa", html);
-  assert.deepEqual(weekOf(section)[0], [{ start: 750, end: 960 }]);
-  assert.deepEqual(weekOf(section)[1], [{ start: 540, end: 750 }, { start: 750, end: 960 }]);
-  assert.deepEqual(weekOf(section)[5], [{ start: 540, end: 750 }, { start: 750, end: 960 }]);
-  assert.deepEqual(weekOf(section)[6], [{ start: 540, end: 840 }]);
+test("Färna keeps confirmed prebooked weekdays and withholds conflicting Sunday times", () => {
+  const id = "farna-herrgard-spa";
+  const venue = byId(id);
+  const html = '<link rel="canonical" href="' + venue.url + '"><main><h1>Våra Dagspa</h1><div class="col-inner">' +
+    "<p>Spaentré behöver alltid förbokas.</p><h4>Öppettider för spaentré</h4>" +
+    "<p>Tisdag–lördag förmiddag: 09.00–12.30</p><p>Måndag–lördag eftermiddag: 12.30–16.00</p>" +
+    "<p>Söndag: 09.00–14.00</p></div></main>";
+  const product = '<link rel="canonical" href="' + venue.hoursCalendarUrl + '"><div><h1>Spaentré helg</h1>' +
+    "<p>Förmiddag: 09:00 – 12:30</p><p>Eftermiddag: 12:30 – 16:00 (ej söndag)</p><p>Bokningsbart: fre-sön</p></div>";
+  const section = parseRegistered(venue, html, undefined, today, stamp, undefined, undefined, product).sections[0];
+  const am = { start: 540, end: 750, restricted: true, publicBookable: true };
+  const pm = { start: 750, end: 960, restricted: true, publicBookable: true };
+  assert.deepEqual(weekOf(section)[0], [pm]);
+  assert.deepEqual(weekOf(section)[1], [am, pm]);
+  assert.deepEqual(weekOf(section)[5], [am, pm]);
+  assert.equal(weekOf(section)[6], null);
 });
 
-test("Mossbylund publishes spa 07:00-24:00 every day", () => {
-  const section = read("mossbylund-spa", `<p>Öppettider: 7 – 24 varje dag.</p><p>Vårt spa är öppet från 07.00 varje dag</p>`);
-  assert.deepEqual(weekOf(section)[0], [{ start: 420, end: 1440 }]);
-  assert.deepEqual(weekOf(section)[6], [{ start: 420, end: 1440 }]);
+test("Mossbylund does not promote hotel spa hours to public day-pass hours", () => {
+  const hotel = "<p>Daily spa hours: 07:00-24:00</p>";
+  assert.throws(() => read("mossbylund-spa", hotel), /Unverified Mossbylund public spa windows/u);
 });
 
 test("Billingehus publishes Elevation Spa Mon 09-20, Tue-Fri 14-20, Sat-Sun 09-20", () => {
@@ -187,7 +201,7 @@ test("Paloma Pool Club publishes Mon-Thu 15-21, Fri 13-22, Sat 10-22, Sun 10-19"
   assert.deepEqual(weekOf(section)[6], [{ start: 600, end: 1140 }]);
 });
 
-test("Badhotellet publishes the relax area Tue 14-22, Wed-Sat 06-22, Sun 06-11, Monday closed", () => {
+test("Badhotellet guest, reception and gym hours are not public day-spa hours", () => {
   const html = `<body><h2>Öppettider Restaurang</h2><p>Frukost vardagar 06.30 – 10.00</p>`
     + `<h2>SPA &amp; Gym</h2><p><strong>SPA-avdelning</strong></p>`
     + `<p><strong>Relaxavdelningen</strong> får fritt disponeras av våra hotellgäster:</p>`
@@ -195,21 +209,30 @@ test("Badhotellet publishes the relax area Tue 14-22, Wed-Sat 06-22, Sun 06-11, 
     + `<p><strong>Vår bemannade SPA-avdelning</strong> med shop och reception är öppen:</p>`
     + `<p>tisdag – torsdag, 14.00 – 20.00, fredag – lördag, 10.00 – 20.00</p>`
     + `<p><strong>Gym</strong></p><p>Alla dagar 05.00-22.00</p></body>`;
-  const section = read("badhotellet-tranas-spa", html);
-  assert.deepEqual(weekOf(section)[0], []);
-  assert.deepEqual(weekOf(section)[1], [{ start: 840, end: 1320 }]);
-  assert.deepEqual(weekOf(section)[2], [{ start: 360, end: 1320 }]);
-  assert.deepEqual(weekOf(section)[5], [{ start: 360, end: 1320 }]);
-  assert.deepEqual(weekOf(section)[6], [{ start: 360, end: 660 }]);
+  const venue = byId("badhotellet-tranas-spa");
+  const proof = `<link rel="canonical" href="${venue.hoursCalendarUrl}"><main><h1>Dagspa på Badhotellet</h1></main>`;
+  assert.throws(() => parseRegistered(venue, html, undefined, today, stamp, undefined, undefined, proof), /public day-spa package/);
+  const wrongContent = `<link rel="canonical" href="${venue.hoursUrl}">` + html;
+  assert.throws(() => parseRegistered(venue, wrongContent, undefined, today, stamp, undefined, undefined, proof), /public day-spa package/);
 });
 
-test("Willow Noory Spa publishes day guests Sun-Thu 10-22, Fri-Sat 10-23", () => {
-  const html = `<p>Vilka öppettider har spat?</p><p>Dagspagäster är välkomna kl. 10.00–22.00 söndag–torsdag `
-    + `och kl. 10.00–23.00 fredag–lördag.</p>`;
-  const section = read("willow-noory-spa", html);
-  assert.deepEqual(weekOf(section)[0], [{ start: 600, end: 1320 }]);
-  assert.deepEqual(weekOf(section)[4], [{ start: 600, end: 1380 }]);
-  assert.deepEqual(weekOf(section)[6], [{ start: 600, end: 1320 }]);
+test("Willow Noory Spa keeps four public pass windows separate from hotel-only hours", () => {
+  const venue = byId("willow-noory-spa");
+  const content = "Dagspagäster är välkomna kl. 10.00–22.00. Hotellets gäster kan även använda spat 08.00–10.00."
+    + "<br>Följande spatider går att boka: 10.00–13.00, 13.00–16.00, 16.00–19.00 samt 19.00–22.00 "
+    + "(söndag–torsdag) eller 19.00–23.00 (fredag–lördag).";
+  const page = (url, cls) => '<link rel="canonical" href="' + url + '"><h1>Dagspa i Skåne</h1>'
+    + '<details class="faq-item"><summary>Vilka öppettider har spat?</summary><div class="' + cls + '">' + content + '</div></details>';
+  const main = page(venue.url, "faq-answer"), access = page(venue.hoursCalendarUrl, "faq-answer-3");
+  const read = (opening, proof) => parseRegistered(venue, opening, undefined, today, stamp, undefined, undefined, proof).sections[0];
+  const section = read(main, access);
+  const slot = (start, end) => ({ start, end, restricted: true, publicBookable: true });
+  const daytime = [slot(600, 780), slot(780, 960), slot(960, 1140)];
+  assert.deepEqual(weekOf(section)[0], [...daytime, slot(1140, 1320)]);
+  assert.deepEqual(weekOf(section)[4], [...daytime, slot(1140, 1380)]);
+  assert.deepEqual(weekOf(section)[6], weekOf(section)[0]);
+  assert.throws(() => read(main, access.replace(venue.hoursCalendarUrl, venue.url)), /Missing independent public day-spa admission/u);
+  assert.throws(() => read(main.replace("går att boka", "för hotellgäster"), access), /Unrecognized published spa timetable/u);
 });
 
 test("Carlia Lagoon publishes 15:00-21:00 every day", () => {
@@ -239,12 +262,25 @@ test("Hooks publishes the day-guest window 09:00-20:00 (staffed reception hours)
   assert.deepEqual(weekOf(section)[6], [{ start: 540, end: 1200 }]);
 });
 
-test("Fågelbro publishes Mon-Sat 09-21, Sun 08-12", () => {
-  const html = `<p>Öppettider</p><p>Måndag-lördag 09.00–21.00</p><p>Söndagar 08.00–12.00</p>`;
-  const section = read("fagelbro-sateri", html);
-  assert.deepEqual(weekOf(section)[0], [{ start: 540, end: 1260 }]);
-  assert.deepEqual(weekOf(section)[5], [{ start: 540, end: 1260 }]);
-  assert.deepEqual(weekOf(section)[6], [{ start: 480, end: 720 }]);
+test("Fågelbro publishes separate prebooked sessions for non-hotel guests", () => {
+  const venue = byId("fagelbro-sateri");
+  const heading = "Unna dig tid i vårt spa på Värmdö - utomhuspool året om";
+  const opening = `<link rel="canonical" href="${venue.hoursUrl}"><main><h1>${heading}</h1>
+    <div class="highlight-block__content"><h2>Öppettider</h2>
+    <p>Entré till spa bokas med slottider om två timmar: <a href="https://sabis.goactivebooking.com/service-categories/17">Boka</a></p>
+    <p>Måndag-lördag<br>09.00–11.00<br>11.00–13.00<br>13.00–15.00<br>15.00–17.00<br>17.00–19.00<br>19.00–21.00</p>
+    <p>Söndag<br>08.00–10.00<br>10.00–12.00</p></div></main>`;
+  const proof = `<link rel="canonical" href="${venue.hoursCalendarUrl}"><main><div class="highlight-block__content">
+    <p>Spaentré, ej övernattande gäster</p><p>Spaéntre bokas direkt via vår reception, info@fagelbrosateri.se</p></div></main>`;
+  const read = (page, access) => parseRegistered(venue, page, undefined, today, stamp, undefined, undefined, access).sections[0];
+  const section = read(opening, proof);
+  const hours = weekOf(section);
+  assert(hours.every(day => day.every(slot => slot.restricted && slot.publicBookable)));
+  assert.deepEqual(hours[0].map(h => h.start), [540, 660, 780, 900, 1020, 1140]);
+  assert.deepEqual(hours[5], hours[0]);
+  assert.deepEqual(hours[6].map(h => [h.start, h.end]), [[480, 600], [600, 720]]);
+  assert.throws(() => read(opening, proof.replace("Spaentré, ej övernattande gäster", "Spaentré för hotellgäster")),
+    /Missing independent public day-spa admission/u);
 });
 
 test("Warmbadhuset publishes Tue-Thu 13:00-20:30, Fri-Sat 09:00-20:30, Sun 09:00-16:30, Monday closed", () => {
