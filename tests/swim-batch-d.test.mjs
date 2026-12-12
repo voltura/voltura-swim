@@ -100,11 +100,17 @@ test("Batch D: Vana Spa Skellefteå applies the Christmas Eve closure", async ()
   const html = vanaPage(venue, "Vana Spa i Skellefteå",
     `<p>den härliga utomhuspoolen</p>` +
     `<h2>Öppettider</h2><p>Måndag-lördag: 09.00-21.30<br>Söndag: 09.00-19.00</p>` +
-    `<p>Julafton 24 dec -stängt</p>`);
+    `<p>Julafton 24 dec -stängt</p>` +
+    `<div class="spa-service-block" id="123976"><h2>Spa-entré</h2></div>` +
+    `<div id="spaSectionFour"><div class="accordion-block__text"><h4>Bokningsbara slottider (2,5 timmar)</h4>` +
+    `<p>09.00–11.30<br>11.30–14.00<br>14.00–16.30<br>16.30–19.00<br>19.00–21.30</p>` +
+    `<p>Du behöver inte vara gäst på hotellet för att besöka oss.</p></div></div>`);
   const section = parseRegistered(venue, html, undefined, batchDToday, batchDCheckedAt).sections[0];
   const [group] = section.hours;
-  assert.deepEqual(hoursFor(section, group, "2026-12-14"), [{ start: 540, end: 1290 }]);
-  assert.deepEqual(hoursFor(section, group, "2026-12-20"), [{ start: 540, end: 1140 }]);
+  const dates = [540, 690, 840, 990, 1140];
+  const slot = start => ({ start, end: start + 150, restricted: true, publicBookable: true });
+  assert.deepEqual(hoursFor(section, group, "2026-12-14"), dates.map(slot));
+  assert.deepEqual(hoursFor(section, group, "2026-12-20"), dates.slice(0, 4).map(slot));
   assert.deepEqual(hoursFor(section, group, "2026-12-24"), []);
 });
 

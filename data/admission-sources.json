@@ -67,6 +67,24 @@
       "priceRows": "^Bad"
     }
   ],
+  "akerbobadet": [
+    {
+      "url": "https://www.borgholm.se/akerbobadet/",
+      "title": "Badentré",
+      "selector": ".page-content",
+      "heading": "Priser",
+      "priceColumns": [
+        "september-maj",
+        "juni-augusti"
+      ],
+      "labelColumn": "Åkerbobadet",
+      "rows": "tr:nth-child(-n+5),p",
+      "prices": true,
+      "priceRows": "^(?:Vuxna|Barn|Pensionärer) \\((?:september-maj|juni-augusti)\\) –",
+      "terms": "^Åkerbobadet erbjuder gratis inträde för barn under 12 år den sista fredagen i månaden till och med maj 2027\\.",
+      "validTo": "2027-05-31"
+    }
+  ],
   "akersbadet": [
     {
       "url": "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/akersbadet#h-EntreavgifttillAkersbadet",
@@ -197,7 +215,10 @@
   "ange-badhus": [
     {
       "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "#svid12_76e697c618e55cadc6741197 ul:first-of-type",
+      "rows": "li",
+      "prices": true
     }
   ],
   "angered-arena": [
@@ -576,6 +597,38 @@
     {
       "url": "https://hotelskansen.se/en/day-spa/",
       "title": "Dagspa, priser och bokning"
+    },
+    {
+      "url": "https://hotelskansen.se/spa/",
+      "title": "Spaentré för externa gäster",
+      "heading": "ENTRÉPRISER - EXTERNA GÄSTER",
+      "prices": true,
+      "lineBreakRows": true,
+      "audienceLine": "^Entré Spa/Rooftop/Kallbadhus/Gym$",
+      "priceRows": "^Entré Spa/Rooftop/Kallbadhus/Gym – (?:Måndag–torsdag|Fredag–söndag, samt röda dagar) \\d+ kr$",
+      "terms": "^All betalande entré är i mån av plats och kan inte garanteras i förväg[.]$"
+    }
+  ],
+  "borgholms-badhus": [
+    {
+      "url": "https://borgholmsbadhus.se/priser/",
+      "title": "Priser och badentré",
+      "heading": "Priser badhuset",
+      "audienceHeading": "h4",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^Priser för (?:vuxna|barn|pensionär & student) – 1 gång:|^Pris(?:er)? för familjer – Familjebiljett 1 gång",
+      "terms": "^Entré gäller för samtliga"
+    }
+  ],
+  "bosons-simbassang": [
+    {
+      "url": "https://www.boson.se/traning-och-tester/idrottsytor/framgangshallen/",
+      "title": "Dagsentré till träningshallen (pool i mån av plats)",
+      "selector": ".ewd-ufaq-faq-div:has(h4:contains('Vad kostar entré till Framgångshallen?'))",
+      "heading": "Vad kostar entré till Framgångshallen?",
+      "rows": ".ewd-ufaq-faq-post p",
+      "terms": "^Vuxna \\d+ kr[.] Barn t[.]o[.]m[.] 12 år \\d+ kr[.] \\(Vuxen måste närvara vid barn under 15 år\\)$"
     }
   ],
   "beckomberga-simhall": [
@@ -699,7 +752,13 @@
   "borgholms-kallbadhus": [
     {
       "url": "https://www.borgholm.se/kallbadhuset/",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": ".page-content",
+      "heading": "Priser 2026",
+      "match": "Kallbadhuset",
+      "prices": true,
+      "priceRows": "^Dagskort –",
+      "validTo": "2026-12-31"
     }
   ],
   "boxholms-simhall": [
@@ -788,6 +847,13 @@
       "priceColumn": "Enkel",
       "labelColumn": "Ålder",
       "rows": "tr"
+    },
+    {
+      "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html#svid12_7da469241501635415112e1b",
+      "title": "Privat hyra av Brunflobadet",
+      "caption": "Priser för att hyra Brunflobadet:",
+      "rows": "tr",
+      "terms": "^Privatpersoner på lördagar\\*\\* – \\d+ kr/tim$"
     }
   ],
   "brunstorpsbadet": [
@@ -901,12 +967,8 @@
   ],
   "clarion-grand-ostersund-relax": [
     {
-      "url": "https://www.strawberry.se/event/breakfast-relax-tickster-c45u9klj0t055ur-eyanjnfpzczzmjj/",
-      "title": "Boka Breakfast & Relax"
-    },
-    {
       "url": "https://www.tickster.com/se/sv/events/at/zrrx48at59bec5m/clarion-hotel-grand-ostersund",
-      "title": "Se entrébiljetter och pris"
+      "title": "Se aktuella Breakfast & Relax-biljetter"
     }
   ],
   "dafto-resort-poolomrade": [
@@ -968,6 +1030,13 @@
   ],
   "djuronaset": [
     {
+      "url": "https://www.djuronaset.com/spa/dagspa/",
+      "title": "Dagspa höst och vinter – frånpris",
+      "selector": "main .prose:has(>h3:contains(\"Dagspa höst, vinter.\"))",
+      "rows": "p",
+      "terms": "^Pris från \\d{3,4}:-$"
+    },
+    {
       "url": "https://bokning.djuronaset.com/se/standalone-extras",
       "title": "Priser och bokning för dagspa",
       "prices": false,
@@ -992,7 +1061,14 @@
   "dufweholms-herrgard-rosenbadet": [
     {
       "url": "https://www.dufweholm.se/hotell/hotellerbjudanden/dagspa/",
-      "title": "Priser och boka dagspa"
+      "title": "Dagspaentré (två timmar)",
+      "selector": "main .wp-block-column:has(> h3:contains(\"Entré till dagspa\"))",
+      "heading": "Entré till dagspa",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Måndag [–-] fredag|Lördag|Söndag): \\d+ SEK$",
+      "terms": "^Max 2 timmar per sällskap[.]$"
     }
   ],
   "duveholmshallens-simhall": [
@@ -1101,6 +1177,15 @@
     }
   ],
   "elisefarm-spa": [
+    {
+      "url": "https://elisefarm.se/dagspa/",
+      "title": "Dagspa utan övernattning",
+      "prices": true,
+      "heading": "Dagspa på Elisefarm",
+      "selector": ".et_pb_row:has(h2:contains('Dagspa på Elisefarm'))",
+      "rows": "p",
+      "priceRows": "^från\\s+\\d+:-\\s*/\\s*person$"
+    },
     {
       "url": "https://online.bookvisit.com/extras?channelid=30b403c3-5d42-4aaf-b2c3-954556396857",
       "title": "Priser och bokning för dagspa",
@@ -1225,6 +1310,17 @@
       "rows": "tr",
       "priceColumn": "Entréavgift",
       "priceRows": "^(?:Barn|Ungdom|Vuxen|Pensionär|Studerande)"
+    }
+  ],
+  "farjestaden-hotel-skansen-spa": [
+    {
+      "url": "https://www.hotelskansen.com/spa/dagspa/",
+      "title": "Dagspaentré utan lunch",
+      "selector": "div.text:has(> h4:contains('Entrépris dagspa'))",
+      "heading": "Entrépris dagspa",
+      "prices": true,
+      "lineBreakRows": true,
+      "priceRows": "^(?:Måndag – fredag|Lördag – söndag) \\d+:-$"
     }
   ],
   "farsta-simhall": [
@@ -1421,7 +1517,34 @@
       "prices": true
     }
   ],
+  "farna-herrgard-spa": [
+    {
+      "url": "https://farnaherrgard.se/spa/dagspa/",
+      "title": "Förbokad spaentré (halvdag)",
+      "selector": "main .col-inner:has(>h4:contains('Öppettider för spaentré')):has(>p:contains('Spaentré behöver alltid förbokas.'))",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^(?:Måndag[–-]torsdag|Fredag[–-]söndag & helgdagar): \\d+ kr per vuxen$"
+    }
+  ],
+  "copperhill-level-spa": [
+    {
+      "url": "https://www.copperhill.se/spa/dagspa-spapaket/",
+      "title": "Dagspa för externa besökare (frånpris)",
+      "selector": ".elementor-element-db96549:has(h4:contains('Dagspa'))",
+      "rows": "p",
+      "terms": "^Från \\d+ SEK$"
+    }
+  ],
   "gih-badet": [
+    {
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "title": "Priser och badentré",
+      "prices": true,
+      "caption": "Övriga simhallar och utomhusbassänger"
+    }
+  ],
+  "nalstabadet": [
     {
       "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
       "title": "Priser och badentré",
@@ -1690,6 +1813,19 @@
       "rows": "p,li",
       "lineBreakRows": true,
       "priceRows": "^(?:Under 18 år|Vuxna)"
+    }
+  ],
+  "hallstaberget-spa": [
+    {
+      "url": "https://hallstaberget.se/faq/",
+      "title": "Dagspa utan övernattning",
+      "selector": ".jet-accordion__item:has(.jet-toggle__label-text:contains('Vad kostar entré till Spa & Relax?')) .jet-toggle__content-inner",
+      "match": "Fredagar: i mån av plats.",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^Söndag\\s*[–-]\\s*Torsdag:\\s*\\d+\\s*kr/person$",
+      "terms": "^Entré till spa Ink[.] Hyra av handduk & badrock[.]$|^Fredagar: i mån av plats[.]$|^Lördagar: i mån av plats[.]$"
     }
   ],
   "hallstavik-badhus": [
@@ -2062,7 +2198,13 @@
   "hogby-spa": [
     {
       "url": "https://spa.hogbygard.se/paket/badpaket/",
-      "title": "Priser och bokning för badpaket"
+      "title": "Förbokade badpaket – pris per person",
+      "prices": true,
+      "selector": "article#post-362",
+      "heading": "Badpaket",
+      "rows": "p",
+      "priceRows": "^(?:Badpaket, 3 timmar, (?:tisdag-fredag|lördag)|Söndagar,)",
+      "terms": "^Avvikande tider kan förekomma"
     }
   ],
   "hogdalens-simhall": [
@@ -2306,12 +2448,23 @@
     {
       "url": "https://www.johannesbergsslott.se/dagspa.html",
       "title": "Pris och förbokning av dagspa"
+    },
+    {
+      "url": "https://www.johannesbergsslott.se/vanligafragor.html",
+      "title": "Dagspa utan övernattning",
+      "selector": "#wsite-content .paragraph:contains(\"Förbokning för dagsentré sker via mail\")",
+      "rows": "font",
+      "prices": true,
+      "priceRows": "^Vid besök i spa och gymavdelning för er som inte bokat boende [0-9]+ kr\\s*/\\s*person$"
     }
   ],
   "kaitumbadet": [
     {
       "url": "https://www.jokkmokk.se/kultur-och-fritid/boka-idrotts-och-fritidsanlaeggningar/",
-      "title": "Boka varmvattenbassängen och se hyrespriser"
+      "title": "Boka varmvattenbassängen och se hyrespriser",
+      "selector": "main .text-block p:has(> strong:contains('Priser Kaitumbadet')) + ul",
+      "rows": "li",
+      "terms": "^(?:Pensionärsföreningar, föreningsverksamhet barn, föreningar inom funktionsrätt \\d+ kr/timme \\(max 3 tim/vecka\\)|Övriga ideella föreningar och privatpersoner \\d+ kr/timme|Företag \\d+ kr/timme \\(heldag, mer än 5 timmar [\\d ]+ kr\\))$"
     }
   ],
   "kalarne-simhall": [
@@ -2581,6 +2734,15 @@
       "heading": "Vattenlandet, priser",
       "priceColumn": "Pris",
       "priceRows": "^(?:Vuxen|Ungdom|Barn|Pensionär|Student)"
+    },
+    {
+      "url": "https://www.kristianstad.se/kristianstadsbadrike/oppettiderpriserbokning.4869.html",
+      "title": "Motionssim 2026",
+      "heading": "Motionssim, priser",
+      "prices": true,
+      "priceColumn": "Pris 2025/2026",
+      "priceRows": "^(?:Vuxen|Ungdom)",
+      "validTo": "2026-12-31"
     }
   ],
   "kristinebergs-simhall": [
@@ -2719,7 +2881,13 @@
   "langbrohallen": [
     {
       "url": "https://www.langbrohallen.se/",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": ".entry-content > p:has(> strong > span:contains('PRISLISTA BAD'))",
+      "rows": "p",
+      "lineBreakRows": true,
+      "match": "PRISLISTA BAD:",
+      "validTo": "2026-12-18",
+      "terms": "^(?:Vuxen:|Pensionär:|Ungdom: upp till 18 år samt studerande:) Terminskort \\d+ kr eller \\d+ kr /gång$"
     }
   ],
   "larkans-familjebad": [
@@ -2772,7 +2940,9 @@
       "title": "Priser och badentré",
       "prices": true,
       "heading": "Prislista",
-      "priceRows": "^(?:Vuxen|Pensionär|Barn|Familj|Student)"
+      "priceRows": "^(?:Vuxen|Pensionär|Ungdom|Barn|Familj|Student)",
+      "rows": "li",
+      "terms": "^Vattengympa \\+ \\d+ kronor på inträdet$"
     }
   ],
   "lidkopings-badhus": [
@@ -2837,6 +3007,13 @@
       "heading": "Litsbadet",
       "rows": "p",
       "priceRows": "^På Litsbadet vid Treälvsskolan badar du gratis"
+    },
+    {
+      "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html#h-Hyrabadhuset-0",
+      "title": "Hyra hela badet (inte badentré)",
+      "caption": "Prislista för att hyra Litsbadet:",
+      "rows": "tr",
+      "terms": "^Privatpersoner – \\d+ kr/tim$"
     }
   ],
   "ljungandalens-bad-och-sport": [
@@ -2867,7 +3044,17 @@
       "selector": "#svid12_7852058518f0f742abb9f83",
       "heading": "Entré en gång",
       "validTo": "2026-12-31",
-      "priceRows": "^(?:Vuxen|Pensionär|Ungdom|Barn)"
+      "priceRows": "^(?:Vuxen|Pensionär|Ungdom|Barn|Familj)"
+    },
+    {
+      "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/ljungby-simhall-och-aventyrsbad#svid12_33035b6c1a23a7695892867",
+      "title": "Priser och badentré",
+      "prices": true,
+      "selector": "#svid12_33035b6c1a23a7695892867",
+      "heading": "Entré en gång",
+      "validTo": "2027-12-31",
+      "priceRows": "^(?:Vuxen|Pensionär|Ungdom|Barn|Familj)",
+      "validFrom": "2027-01-01"
     }
   ],
   "ljungbyheds-friluftsbad": [
@@ -3086,6 +3273,15 @@
       "rows": "tr",
       "priceColumn": "Entré",
       "priceRows": "^(?:Vuxna|Ungdom|Barn|Småbarn|Grupp|Ledsagare)\\b"
+    },
+    {
+      "url": "https://www.habo.se/uppleva-och-gora/balsta-simhall/oppettider-och-priser/priser.html#h-Avgifterentrerodavgang",
+      "title": "Röd avgång (vardagar före kl. 14)",
+      "prices": true,
+      "heading": "Avgifter entré röd avgång",
+      "rows": "tr",
+      "priceColumn": "Entré",
+      "priceRows": "^(?:Pensionär|Vuxna|Ungdom|Barn|Småbarn|Grupp)\\b"
     }
   ],
   "medley-centralbadet": [
@@ -3146,6 +3342,23 @@
       "heading": "engångsEntré Alla tider",
       "priceRows": "^(?:\\d|Vuxna|Grupp)",
       "terms": "avgift för entréband"
+    },
+    {
+      "url": "https://www.medley.se/kungsbacka-badhus/priser/#:~:text=M%C3%A5n%20-%20tors%20f%C3%B6re%2014",
+      "title": "Badentré mån–tors före kl. 14",
+      "prices": true,
+      "format": "medley",
+      "heading": "engångsEntré Mån - tors före 14",
+      "priceRows": "^Vuxna, motionssim(?: och familjebad)? –"
+    },
+    {
+      "url": "https://www.medley.se/kungsbacka-badhus/priser/#:~:text=RELAX%20(2-timmar)",
+      "title": "Relaxentré, 2 timmar (bokning krävs)",
+      "prices": true,
+      "format": "medley",
+      "heading": "RELAX (2-timmar)",
+      "priceRows": "^Engångsentré, Vuxen –",
+      "terms": "^Observera att bokning krävs[.]$"
     }
   ],
   "medley-lidingo-simhall": [
@@ -3168,6 +3381,16 @@
       "priceRows": "^(?:\\d|Bad vuxen|Familj|Student)"
     }
   ],
+  "medley-goco": [
+    {
+      "url": "https://www.medley.se/goco/priser/",
+      "title": "Engångsentré: träning inkl bad",
+      "prices": true,
+      "format": "medley",
+      "heading": "Träning inkl bad",
+      "priceRows": "^Vuxen .+ kr$"
+    }
+  ],
   "medley-logarangsbadet": [
     {
       "url": "https://www.medley.se/logarangsbadet/priser/",
@@ -3175,6 +3398,14 @@
       "prices": true,
       "format": "medley",
       "heading": "BadEntré alla tider"
+    },
+    {
+      "url": "https://www.medley.se/logarangsbadet/priser/#:~:text=Bad%20lovfri%20vard%20f%C3%B6re%20kl%2014",
+      "title": "Badentré vardag före 14",
+      "prices": true,
+      "format": "medley",
+      "heading": "Bad lovfri vard före kl 14",
+      "terms": "^Badentré – lovfri vardag före klockan 14 gäller ej dessa dagar:"
     }
   ],
   "medley-munktellbadet": [
@@ -3186,6 +3417,14 @@
       "heading": "engångsEntré BAD",
       "priceRows": "^Bad",
       "terms": "före 14 gäller lovfri"
+    },
+    {
+      "url": "https://www.medley.se/munktellbadet/priser/#:~:text=Relaxpriser%203h",
+      "title": "River Relax, separat entré",
+      "prices": true,
+      "format": "medley",
+      "heading": "Relaxpriser 3h",
+      "priceRows": "^(?:Fullservice entré|SelfService Entré|Lyx entré)\\s*[–-]"
     }
   ],
   "medley-nacka-simhall": [
@@ -3356,6 +3595,15 @@
       ],
       "priceRows": "^Enkelbiljett \\(",
       "terms": "^\\*\\*?(?:Gäller barn|Biljetter och kort för familj)"
+    },
+    {
+      "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/priser-pa-midgardsbadet.html#h-Relaxavdelningen",
+      "title": "Relaxentré inklusive bad",
+      "prices": true,
+      "caption": "Relax",
+      "rows": "tr",
+      "priceColumn": "Barn och vuxna",
+      "priceRows": "^Enkelbiljett \\(Barn och vuxna\\) –"
     }
   ],
   "midnattssolsbadet": [
@@ -3367,6 +3615,24 @@
       "rows": "li",
       "priceRows": "^(?:Barn|Ungdom|Vuxen|Pensionär|1 vuxen|2 vuxna|Extra barn)\\b",
       "selector": ".kir-collapsible:has(h2:contains('Motionssim priser'))"
+    },
+    {
+      "url": "https://kiruna.se/midnattssolsbadet/startsida/bad/priser-och-oppettider.html#h-Engangsentre-0",
+      "title": "Entré för familjebad",
+      "prices": true,
+      "heading": "Engångsentré",
+      "rows": "li",
+      "priceRows": "^(?:Barn|Ungdom|Vuxen|Pensionär|1 vuxen|2 vuxna|Extra barn)\\b",
+      "selector": ".kir-collapsible:has(h2:contains('Familjebad priser'))"
+    },
+    {
+      "url": "https://kiruna.se/midnattssolsbadet/startsida/bad/priser-och-oppettider.html#h-Engangsentre-1",
+      "title": "Entré till relax (18+)",
+      "prices": true,
+      "heading": "Engångsentré",
+      "rows": "li",
+      "priceRows": "^(?:Barn|Ungdom|Vuxen|Pensionär|1 vuxen|2 vuxna|Extra barn|Morgonrelax)\\b",
+      "selector": ".kir-collapsible:has(h2:contains('Relax priser'))"
     }
   ],
   "moga-fritid-simhall": [
@@ -3793,6 +4059,13 @@
     {
       "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html#h-sv-default-anchor-0",
       "title": "Hyra och priser för Östbergsbadet"
+    },
+    {
+      "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html#h-Hyrabadhuset-2",
+      "title": "Hyra hela badet (inte badentré)",
+      "caption": "Prislista för att hyra Östbergsbadet:",
+      "rows": "tr",
+      "terms": "^Privatpersoner – \\d+ kr/tim$"
     }
   ],
   "osterasbadet": [
@@ -4293,6 +4566,18 @@
       "priceRows": "^Pris (?:ej boende gäster|barn)"
     }
   ],
+  "scandic-sodra-kajen-wellness": [
+    {
+      "url": "https://www.scandichotels.com/sv/hotell/scandic-sodra-kajen/wellness",
+      "title": "Wellnessentré för icke boende",
+      "selector": "main",
+      "match": "Uppe på Scandic Södra Kajens wellness",
+      "rows": "li",
+      "audienceHeading": "p:contains(\"Pris för boende gäster\"),p:contains(\"Pris för övriga gäster\")",
+      "prices": true,
+      "priceRows": "^Pris för övriga gäster [–-] \\d+ kr$"
+    }
+  ],
   "season-spa-ekero": [
     {
       "url": "https://booking.seasonhotel.se/extras/27b58a0f-4253-4a58-a932-b80eef76a011?currency=SEK",
@@ -4474,7 +4759,17 @@
   "skytteholm-nordic-spa": [
     {
       "url": "https://www.skytteholm.se/nordic-spa-skytteholm/dagspa-lunch/",
-      "title": "Priser och badentré"
+      "title": "Dagspa med lunch – paketpris",
+      "selector": "main:has(h1:contains(\"Dagspa med lunch vid Mälaren\"))",
+      "rows": "p",
+      "terms": "^Pris: \\d{3,4} kr/person$"
+    },
+    {
+      "url": "https://www.skytteholm.se/nordic-spa-skytteholm/dagspa-frukost/",
+      "title": "Dagspa med frukost – paketpris",
+      "selector": "main:has(h1:contains(\"Dagspa med frukost vid Mälaren\"))",
+      "rows": "p",
+      "terms": "^Pris: \\d{3,4} kr/person$"
     }
   ],
   "slite-strand-resort-pool": [
@@ -4691,6 +4986,13 @@
       "selector": "table:has(tr:first-child :contains('Engångentré'))",
       "rows": "tr",
       "priceRows": "^(?:Barn|Ungdom 12|Vuxen –|Familj)"
+    },
+    {
+      "url": "https://www.storsjobadet.se/priser-oppettider/#:~:text=R%C3%B6d%20avg%C3%A5ng",
+      "title": "Röd avgång och kombibiljetter",
+      "selector": "table:has(tr:first-child :contains('Engångentré'))",
+      "rows": "tr",
+      "terms": "^(?:Röd avgång|Vuxen\\+|Ungdom\\+).*"
     }
   ],
   "storsjohallen-aquarena": [
@@ -4811,6 +5113,10 @@
   "stromsunds-camping-friluftsbad": [
     {
       "url": "https://www.stromsund.se/1790.html",
+      "selector": "#h-Gratisfriluftsbad",
+      "rows": "h2",
+      "prices": true,
+      "priceRows": "^Gratis friluftsbad$",
       "title": "Fri entré till friluftsbadet"
     }
   ],
@@ -4955,6 +5261,16 @@
       "title": "Priser och badentré"
     }
   ],
+  "tanumstrand-spa-horisont": [
+    {
+      "url": "https://tanumstrand.se/oppettider-priser/",
+      "title": "Spaentré till Spa Horisont",
+      "selector": "#content ul:has(> li:contains(\"SPA-avdelningen har 16-årsgräns\")):has(> li:contains(\"Vi tillämpar SPA-tider\"))",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^Pris \\d{2,4} kr$"
+    }
+  ],
   "tarnabadet": [
     {
       "url": "https://www.tarnabadet.se/",
@@ -4974,7 +5290,23 @@
   "the-lodge-honulele-spa": [
     {
       "url": "https://www.thelodge.se/svenska/honulelespa/dagspa-skane/",
-      "title": "Boka dagspa och se paket"
+      "title": "Pris för fyra timmar med dagspa och gym",
+      "prices": true,
+      "selector": ".entry-content",
+      "rows": "h5",
+      "priceRows": "^Day Spa [0-9]+\\s*:-$"
+    }
+  ],
+  "the-nest-downtown-camper": [
+    {
+      "url": "https://www.scandichotels.com/sv/hotell/downtown-camper-by-scandic/wellness",
+      "title": "Priser för wellnessbesök",
+      "selector": "main",
+      "heading": "Bokningsbara tider",
+      "rows": "li",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Måndag[ -]+torsdag|Fredag[ -]+lördag|Söndag):\\s*\\d+ kr\\s*/\\s*person$"
     }
   ],
   "tibro-badhus": [
@@ -5156,10 +5488,26 @@
       "format": "pdf"
     }
   ],
+  "willow-noory-spa": [
+    {
+      "url": "https://www.willowhotel.se/spa-pages/dagspa",
+      "title": "Dagspa utan övernattning",
+      "selector": ".faq-item:has(> summary .faq-q-text:contains(\"Kan jag besöka spat utan att bo på hotellet?\")) > .faq-answer",
+      "rows": ".faq-answer",
+      "prices": true,
+      "match": "Spaentré kostar",
+      "priceRows": "^Ja\\. Spaentré kostar \\d+ SEK per person måndag till torsdag och \\d+ SEK per person fredag till söndag\\."
+    }
+  ],
   "trosa-stadshotell-spa": [
     {
       "url": "https://www.trosastadshotell.se/spa/dagspapaket/",
-      "title": "Priser för spaentré och dagspapaket"
+      "title": "Pris för bokat dagspa utan logi",
+      "prices": true,
+      "selector": ".wysiwyg-editor:has(p > strong:contains(\"Ordinarie tider/priser\"))",
+      "rows": "p",
+      "lineBreakRows": true,
+      "priceRows": "^(?:Mån\\s*[-–]\\s*tor|Fre|Lör|Sön) kl\\s.+\\b\\d+ kr$"
     }
   ],
   "tumlaren": [
@@ -5180,7 +5528,8 @@
       "prices": true,
       "selector": "table:has(tr:contains('Bassäng- och bastubad'))",
       "rows": "tr",
-      "priceRows": "^(?:Pris per gång, (?:barn|vuxen \\(18 år och äldre\\)|pensionär)|Familjebiljett)"
+      "priceRows": "^(?:Pris per gång, (?:barn|vuxen \\(18 år och äldre\\)|pensionär)|Familjebiljett)",
+      "terms": "^Pris per gång, vuxen \\(icke badande\\) – \\d+ kr$"
     }
   ],
   "ulricehamns-simhall": [
@@ -5299,6 +5648,15 @@
       "lineBreakRows": true,
       "rows": "p",
       "priceRows": "^(?:Vuxen|Ungdom|Gruppbad|Pensionär|Studerande|Lågpris|Helgpris)\\b"
+    },
+    {
+      "url": "https://gotevent.se/arenor/valhallabadet/priser/#:~:text=Relaxbadet",
+      "title": "Separat inträde till Relaxbadet",
+      "prices": true,
+      "heading": "Engångsavgift",
+      "lineBreakRows": true,
+      "rows": "p",
+      "priceRows": "^Relaxbadet:\\s*Måndag-Fredag\\s+kl\\..*\\d+\\s+kr$"
     }
   ],
   "valhallabadet-varmbadet": [
@@ -5367,7 +5725,11 @@
   "vana-spa-karlstad": [
     {
       "url": "https://www.elite.se/vana-spa/karlstad/vana-spa-karlstad/#button-100971-top-cta",
-      "title": "Priser och bokning för dagspa"
+      "title": "Förbokad spaentré (frånpris)",
+      "selector": ".spa-service-block[id='100971']",
+      "heading": "Spaentré",
+      "rows": ".spa-service-block__price-container",
+      "terms": "^fr[.] \\d+ SEK$"
     }
   ],
   "vana-spa-kiruna": [
@@ -5391,19 +5753,40 @@
   "vana-spa-skelleftea": [
     {
       "url": "https://www.elite.se/vana-spa/skelleftea/vana-spa-skelleftea/#button-123976-top-cta",
-      "title": "Priser och bokning för dagspa"
+      "title": "Förbokad spaentré (frånpris)",
+      "selector": ".spa-service-block[id='123976']",
+      "heading": "Spa-entré",
+      "rows": ".spa-service-block__price-container",
+      "terms": "^fr[.] \\d+ SEK$"
+    },
+    {
+      "url": "https://www.elite.se/vana-spa/skelleftea/vana-spa-skelleftea/#spaSectionFour",
+      "title": "Ordinarie dagspa",
+      "selector": "#spaSectionFour .accordion-block__text",
+      "heading": "Priser",
+      "rows": "p",
+      "lineBreakRows": true,
+      "terms": "^(?:Måndag[–-]fredag|Fredag efter kl[.] 14[.]00|Lördag|Söndag): \\d+ kr/person$"
     }
   ],
   "vana-spa-snackviken": [
     {
       "url": "https://www.elite.se/vana-spa/sodertalje/vana-spa-snackviken/#spaSectionThree",
-      "title": "Priser och bokning för dagspa"
+      "title": "Förbokad spaentré (frånpris)",
+      "selector": ".spa-service-block[id='66354']",
+      "heading": "Spaentré",
+      "rows": ".spa-service-block__price-container",
+      "terms": "^fr[.] \\d+ SEK$"
     }
   ],
   "vana-spa-vasastan": [
     {
       "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-vasastan/#button-138359-top-cta",
-      "title": "Priser och bokning för dagspa"
+      "title": "Förbokad spaentré (frånpris)",
+      "selector": ".spa-service-block[id='138359']",
+      "heading": "Spaentré",
+      "rows": ".spa-service-block__price-container",
+      "terms": "^fr[.] \\d+ SEK$"
     }
   ],
   "vanadisbadet": [
@@ -5797,6 +6180,18 @@
       "title": "Köp badbiljett till Vitbergsbadet"
     }
   ],
+  "svappavaara-simhall": [
+    {
+      "url": "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar/svappavaara-simhall.html",
+      "title": "Priser och badentré",
+      "prices": true,
+      "selector": "table:has(tr:contains('Badentré'))",
+      "rows": "tbody > tr:not(tr:has(td:contains('Säsongskort')) ~ tr)",
+      "priceRows": "^(?:Vuxna|Barn)\\b",
+      "priceColumn": "Kr",
+      "labelColumn": "Badentré"
+    }
+  ],
   "vittangi-simhall": [
     {
       "url": "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar/vittangi-simhall.html",
@@ -5826,7 +6221,24 @@
   "welcome-spa-barkarby": [
     {
       "url": "https://www.welcomehotel.se/spa/",
-      "title": "Priser och bokning för dagspa"
+      "title": "Breakfast & Spa – paketpris",
+      "selector": ".elementor-inner-column:has(h2:contains(\"Breakfast & Spa\"))",
+      "rows": "li",
+      "terms": "^(?:Vardagar|Helger) \\d{3,4} kr / person$"
+    },
+    {
+      "url": "https://www.welcomehotel.se/spa/",
+      "title": "Lunch & Spa – paketpris",
+      "selector": ".elementor-inner-column:has(h2:contains(\"Lunch & Spa\"))",
+      "rows": "li",
+      "terms": "^(?:Vardagar|Helger) \\d{3,4} kr / person$"
+    },
+    {
+      "url": "https://www.welcomehotel.se/spa/",
+      "title": "Dine & Spa – paketpris",
+      "selector": ".elementor-inner-column:has(h2:contains(\"Dine & Spa\"))",
+      "rows": "li",
+      "terms": "^(?:Sön–tors|Fre–lör): \\d{3,4} kr / person$"
     },
     {
       "url": "https://boka.welcomehotel.se/se/standalone-extras",
@@ -5838,7 +6250,17 @@
   "yasuragi": [
     {
       "url": "https://yasuragi.se/spapaket-dag-och-kvall/dagpaket",
-      "title": "Dagspa, frånpris och bokning"
+      "title": "Dagpaket – frånpris",
+      "selector": "p:contains(\"Pris från:\")",
+      "rows": "p",
+      "terms": "^Pris från:\\s*\\d{3,4} kr per person$"
+    },
+    {
+      "url": "https://yasuragi.se/spapaket-dag-och-kvall/kvallspaket",
+      "title": "Kvällspaket med middag – frånpris",
+      "selector": "p:contains(\"Pris från:\")",
+      "rows": "p",
+      "terms": "^Pris från:\\s*\\d{3,4} kr per person$"
     }
   ],
   "ystad-arena-bad": [
@@ -5961,6 +6383,216 @@
       "priceRows": "^(Enstaka bad:|Terminskort:)",
       "validFrom": "2026-08-17",
       "validTo": "2026-12-17"
+    }
+  ],
+  "upper-house-spa": [
+    {
+      "url": "https://upperhouse.se/erbjudanden/spaentre/",
+      "title": "Spaentré (3 timmar)",
+      "selector": "body:has(h1.page-title:contains(\"Spaentré\")) main",
+      "match": "Entré till vårt spa under tre timmar.",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Söndag-torsdag|Fredag-lördag) \\d+:-/person$"
+    }
+  ],
+  "stufvenas-gastgifveri-spa": [
+    {
+      "url": "https://www.stufvenas.se/hotell/vanliga-fragor/",
+      "title": "Spaentré",
+      "selector": "#elementor-tab-content-96618",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Spaentré är \\d+:- per person[.]"
+    }
+  ],
+  "villa-lovik-spa": [
+    {
+      "url": "https://www.lovik.se/om-oss/vanliga-fragor/",
+      "title": "Spaentré utan övernattning",
+      "selector": ".wpb_wrapper:has(>p > strong:contains(\"VAD KOSTAR INTRÄDFE TILL POOL, RELAX OCH BASTU\"))",
+      "match": "FRÅGA: VAD KOSTAR INTRÄDFE TILL POOL, RELAX OCH BASTU?",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^För gäster som inte bor på hotellet kostar inträdet \\d+ kr/person[.]$"
+    }
+  ],
+  "nova-park-water-lounge": [
+    {
+      "url": "https://novapark.se/water-lounge/after-work/",
+      "title": "After Work Spa – vardagspris",
+      "selector": "main .teknik-fakta .wp-block-column:has(>h3:contains(\"Pris\"))",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^\\d{3,4}:-/person$"
+    }
+  ],
+  "storhogna-pool": [
+    {
+      "url": "https://storhogna.se/att-gora/spa-och-pool/",
+      "title": "Ordinarie badpass för externa gäster: tid, vuxenpris och barnpris 4–12 år",
+      "selector": "main .media-and-text__text > p:has(> strong:contains(\"Pris vuxen\"))",
+      "match": "Pris vuxen",
+      "rows": "p",
+      "lineBreakRows": true,
+      "terms": "^\\d{2}[.]\\d{2}-\\d{2}[.]\\d{2} \\d+ kr (?:\\d+ kr|–)$"
+    }
+  ],
+  "allegria-spa-retreat": [
+    {
+      "url": "https://hotelfratelli.se/spa/",
+      "title": "Dagspa utan övernattning",
+      "selector": "main .wp-block-group:has(> h5:contains(\"Dagspa\")):has(a[href*=\"/items/66713a01b31c758bb1098cd3/\"])",
+      "rows": "a[href*=\"/items/66713a01b31c758bb1098cd3/\"]",
+      "match": "När du bokar dagspa ingår spaentré samt lån av badrock och tofflor.",
+      "prices": true,
+      "priceRows": "^Boka från \\d+ kr/pers$"
+    }
+  ],
+  "lejondals-slott-spa": [
+    {
+      "url": "https://lejondalsslott.se/dagspa",
+      "title": "Dagspa med måltid: pris per person",
+      "selector": "main .block--text-390",
+      "rows": "p",
+      "lineBreakRows": true,
+      "terms": "^(?:Dagspa .*? Bokningsbart lördagar|Slottsfrukost .*? Bokningsbart söndagar)[.] Pris \\d+ kr per person[.]$"
+    }
+  ],
+  "the-wellbox-linkoping": [
+    {
+      "url": "https://qualityhotelthebox.try.be/items/652e42d228b3c4dbf50208b5/spaentre-formiddag-ons-fre",
+      "title": "Spaentré förmiddag ons-fre",
+      "selector": "body:has(h1:contains(\"Spaentré förmiddag ons-fre\"))",
+      "match": "Spaentré förmiddag ons-fre",
+      "rows": "div.text-gray-500.flex-1",
+      "terms": "^(?:From )?SEK \\d+(?:[.,]\\d{2})?$"
+    },
+    {
+      "url": "https://qualityhotelthebox.try.be/items/6530503e1fc0f0014d044bd7/spaentre-eftermiddag-ons-fre",
+      "title": "Spaentré eftermiddag ons-fre",
+      "selector": "body:has(h1:contains(\"Spaentré eftermiddag ons-fre\"))",
+      "match": "Spaentré eftermiddag ons-fre",
+      "rows": "div.text-gray-500.flex-1",
+      "terms": "^(?:From )?SEK \\d+(?:[.,]\\d{2})?$"
+    },
+    {
+      "url": "https://qualityhotelthebox.try.be/items/65305b48a7c04d85bf0af7b5/spaentre-lordag",
+      "title": "Spaentré Lördag",
+      "selector": "body:has(h1:contains(\"Spaentré Lördag\"))",
+      "match": "Spaentré Lördag",
+      "rows": "div.text-gray-500.flex-1",
+      "terms": "^(?:From )?SEK \\d+(?:[.,]\\d{2})?$"
+    },
+    {
+      "url": "https://qualityhotelthebox.try.be/items/6527c133c570fba6410fd652/spaentre-barn",
+      "title": "Spaentré (Barn)",
+      "selector": "body:has(h1:contains(\"Spaentré (Barn)\"))",
+      "match": "Spaentré (Barn)",
+      "rows": "div.text-gray-500.flex-1",
+      "terms": "^(?:From )?SEK \\d+(?:[.,]\\d{2})?$"
+    }
+  ],
+  "fagelbro-sateri": [
+    {
+      "url": "https://www.fagelbrosateri.se/spa/besok-oss-over-dagen/",
+      "title": "Spaentré utan övernattning",
+      "selector": ".highlight-block__content:has(>p:contains(\"Spaentré, ej övernattande gäster\")) > p:contains(\"Spaentré, ej övernattande gäster\") + p + p",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^Pris: \\d+ kr per person$"
+    }
+  ],
+  "ellery-beach-house": [
+    {
+      "url": "https://www.ellerybeachhouse.com/beach-club/day-passes/",
+      "title": "Coco Entré – frånpris",
+      "selector": "main .fusion-layout-column:has(h3:contains(\"Coco Entré\"))",
+      "rows": "p",
+      "terms": "^Från \\d{3,4} kr/pers$"
+    },
+    {
+      "url": "https://booking.ellerybeachhouse.com/extras/9979b0cb-70e4-4a4f-9c43-d6ba1a4712ff?channelId=fc8167b5-1656-4caf-9602-66175f123f57&langId=1",
+      "title": "Boka ordinarie Coco Entré"
+    }
+  ],
+  "mossebergs-kurort-spa": [
+    {
+      "url": "https://mossebergskurort.se/spa/dagspa",
+      "title": "Ordinarie spaentré – prisintervall",
+      "selector": ".block-content:has(> h1:contains(\"Spaentré\"))",
+      "rows": ".text > p",
+      "terms": "^från \\d{3,4}\\s*[-–]\\s*\\d{3,4} kr$"
+    }
+  ],
+  "blommenhof-skogens-ro": [
+    {
+      "url": "https://www.blommenhof.se/med-en-kansla-av-spa-430414-972518.html",
+      "title": "Dagspa två timmar – exklusive lördagar",
+      "selector": "#wsite-content div.paragraph:has(> strong > font:contains(\"Dagspa -2 timmar\"))",
+      "rows": "strong > font",
+      "terms": "^Dagspa -2 timmar\\s+\\d{3,4} SEK$"
+    }
+  ],
+  "hogberga-gard-havsspa": [
+    {
+      "url": "https://hogberga.se/",
+      "title": "Dag-SPA och helgfrukost – paketpris",
+      "selector": "main .wp-block-cover__inner-container:has(>h2:contains(\"helgfrukost\")) .wp-block-group.price",
+      "rows": "p",
+      "terms": "^\\d{3,4} kr pp$"
+    }
+  ],
+  "riverton-serenity-spa": [
+    {
+      "url": "https://www.riverton.se/paket-och-erbjudanden-i-goteborg/frukost-morgonspa",
+      "title": "Morgonspa med frukost – paketpris",
+      "selector": ".section-detail__entry.entry",
+      "heading": "Pris",
+      "rows": "p",
+      "terms": "^\\d{3,4} SEK per person$"
+    },
+    {
+      "url": "https://www.riverton.se/spa-gym-i-goteborg/serenity-spa",
+      "title": "Dagspa utan övernattning – frånpris",
+      "selector": ".working-hours__entry.entry",
+      "heading": "DAGSPA ENTRÉAVGIFT",
+      "rows": "p",
+      "lineBreakRows": true,
+      "terms": "^(?:Från \\d{3,4} SEK per person / session|Tillgängligt Söndag-Torsdag[.])$"
+    }
+  ],
+  "warmbadhuset-vastervik": [
+    {
+      "url": "https://slottsholmen.com/spa/",
+      "title": "Spaentré utan övernattning – frånpris",
+      "selector": ".o-gutter-bottom-md:has(> .o-gutter__item > h2:contains(\"Spaentré\")):has(a[href*=\"7a1df387-e0bf-4887-81d0-50633d8306d5\"])",
+      "rows": "p",
+      "terms": "^Från \\d+ kr per person$"
+    }
+  ],
+  "elements-spa-karlatornet": [
+    {
+      "url": "https://elementsspa.co/goteborg/besok/",
+      "title": "Ordinarie spaentré för externa gäster",
+      "selector": "main .wp-block-column:has(>h2#h-priser) > p:has(>strong:contains(\"När du inte bor på hotellet eller i Karlatornet\"))",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Tisdag\\s*[–-]\\s*torsdag|Fredag\\s*[–-]\\s*söndag): \\d+ kr$"
+    }
+  ],
+  "haga-slott-spa": [
+    {
+      "url": "https://hagaslott.se/dagspa/",
+      "title": "Dagspa med måltid – paketpriser",
+      "selector": "div[data-id=\"0ee053d\"] p:contains(\"Spapaket:\")",
+      "rows": "p",
+      "lineBreakRows": true,
+      "terms": "^Dagspa och (?:lunch|3-rätters middag|4-rätters middag|eftermiddagsbjudning) \\d{3,4},-/p \\("
     }
   ]
 }

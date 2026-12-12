@@ -107,3 +107,88 @@ test("Kälarne retains the exact school break through partial outage and expires
   assert.throws(() => read(undefined, base, today, main.replace("Kälarne", "Gällö")), /Missing Kälarne/u);
 });
 
+
+test("Haganäsbadet independently recovers the next holiday week from exact dated daily programmes", async () => {
+  const venue = find("haganasbadet");
+  const url = venue.hoursUrl;
+  const day = "2026-12-14";
+  const firstDates = walk(7, day);
+  const nextDates = walk(7, "2026-12-21");
+  const id = "12.498bd3ca1841889c0a141b57";
+  const parameter = "date12_498bd3ca1841889c0a141b57";
+  const codes = ["eb93e0c0-9a24-11ec-8c76-3cecef0e24c0", "3c394d90-a140-11ec-912d-3cecef5f2400",
+    "ebaa27e0-9a24-11ec-8c76-3cecef0e24c0", "eb24f250-9a24-11ec-8c76-3cecef0e24c0",
+    "eb5fd870-9a24-11ec-8c76-3cecef0e24c0", "eb88e440-9a24-11ec-8c76-3cecef0e24c0"];
+  const script = (key, json) => "<script>AppRegistry.registerInitialState('" + key + "'," +
+    JSON.stringify(json) + ");</script>";
+  const first = venue.groups.map(({ calendarId, calendar }) => script(calendarId, {
+    route: "/", dateParameter: "date" + calendarId.replace(".", "_"), useNavigation: true, disableNext: false,
+    navigation: { next: { date: "52-2026" } }, daysInCurrentWeek: firstDates,
+    daysMap: Object.fromEntries(firstDates.map(date => [date, { items: [
+      { name: calendar, isToday: date === day, currentRule: { isOpen: false, opens: [], closes: [] } },
+    ] }])),
+  })).join("");
+  const daily = date => ({
+    dateParameter: parameter, scheduleIds: codes, onlyShowOpen: null, route: "/", useNavigation: true, disableNext: false,
+    schedules: venue.groups.map(({ calendar, label }, index) => {
+      const open = date === nextDates[1] && ["Lunchsim", "Multibassängen, 130 cm"].includes(label);
+      return { dsid: codes[index], name: calendar, currentRule: {
+        date: addDays(date, -1) + "T23:00:00.000Z", openType: "time", opensFreeText: "", isOpen: open, isClosed: !open,
+        opens: open ? ["12.00"] : [], closes: open ? ["13.00"] : [],
+        openhours: open ? [{ opens: date + "T11:00:00.000Z", closes: date + "T12:00:00.000Z" }] : [],
+        nextState: { isOpen: true, date: addDays(date, 1), opens: ["00.00"], closes: ["23.59"] },
+      } };
+    }),
+  });
+  const calls = [];
+  const fetcher = async (target, type, options) => {
+    const endpoint = new URL(target);
+    if (!endpoint.search && target === venue.url) return script(id, daily(day));
+    const requested = endpoint.searchParams.get("sv.target");
+    assert.equal(type, "json");
+    assert.equal(options.headers["X-Requested-With"], "XMLHttpRequest");
+    assert.equal(endpoint.searchParams.get("svAjaxReqParam"), "ajax");
+    if (requested !== id) return { daysInCurrentWeek: firstDates };
+    assert.equal(endpoint.origin + endpoint.pathname, venue.url);
+    assert.equal(endpoint.searchParams.get("sv." + id + ".route"), "/");
+    const date = endpoint.searchParams.get(parameter);
+    calls.push(date);
+    return daily(date);
+  };
+  const collected = await almhultNextWeek(first, venue, url, day, fetcher);
+  assert.deepEqual(calls, nextDates);
+  assert.equal(collected.length, 2);
+  assert.equal(load(collected[1])("script").length, 6);
+  assert.deepEqual(collected, await almhultNextWeek(first, venue, url, day, fetcher));
+  const [section] = parseRegistered(venue, collected, undefined, day, stamp).sections;
+  const lookup = (label, date) => hoursFor(section, section.hours.find(group => group.label === label), date);
+  assert.deepEqual(lookup("Lunchsim", "2026-12-22"), [{ start: 720, end: 780, note: "Endast en bana" }]);
+  assert.deepEqual(lookup("Multibassängen, 130 cm", "2026-12-22"),
+    [{ start: 720, end: 780, note: "Endast för vuxna", restricted: true }]);
+  assert.ok(section.hours.every(group => hoursFor(section, group, "2026-12-24").length === 0));
+  assert.equal(lookup("Lunchsim", "2026-12-28"), null);
+  assert.deepEqual(section.schedules[0].windows.map(({ date, publicLanes }) => ({ date, publicLanes })),
+    [{ date: "2026-12-22", publicLanes: 1 }]);
+
+  const prior = { sources: { hours: { url, checkedAt: stamp } },
+    exceptions: [{ from: "2026-12-22", to: "2026-12-22" }] };
+  for (const corrupt of [
+    data => { data.schedules[0].currentRule.date = "2026-12-22T23:00:00.000Z"; },
+    data => { data.schedules[1].currentRule.openhours[0].opens = "2026-12-22T12:00:00.000Z"; },
+    data => { data.schedules[1].currentRule.isClosed = true; },
+    data => { data.schedules[1].currentRule.opens[0] = "12.90"; },
+    data => { data.schedules[0].name = "Skolbad"; },
+    data => { data.schedules[1].dsid = data.schedules[0].dsid; },
+    data => { data.schedules.pop(); },
+    () => { throw new Error("daily widget offline"); },
+  ]) {
+    const failing = async (...args) => {
+      const data = await fetcher(...args);
+      if (new URL(args[0]).searchParams.get(parameter) === "2026-12-22") corrupt(data);
+      return data;
+    };
+    assert.deepEqual(await almhultNextWeek(first, venue, url, day, failing), [first]);
+    await assert.rejects(almhultNextWeek(first, venue, url, day, failing, prior), /Could not reverify/u);
+  }
+  assert.equal(prior.sources.hours.checkedAt, stamp);
+});

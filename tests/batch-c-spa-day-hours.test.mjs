@@ -26,19 +26,32 @@ test("Strömstad FLOW Spa uses the spa's general hours, not the children's hours
     /Unrecognized published spa timetable/u);
 });
 
-test("Trosa Stadshotell publishes day-spa slots and a Christmas closure", () => {
-  const page = `<main><h2>Dagspapaket – utan logi</h2><p>Ordinarie tider/priser:</p>
-    <p>Mån – tor kl 10 – 14 eller 14.30 – 19.00, 395 kr Fre kl 10 – 14.30, 395 kr
-    Lör kl 9 – 14.30, 595 kr Sön kl 10 – 14 eller 14 – 18, 495 kr</p>
-    <p>SPA har stängt under perioden 21/12-27/12</p></main>`;
-  const section = read("trosa-stadshotell-spa", page);
+test("Trosa uses independently verified day-spa slots, not store or hotel hours", () => {
+  const sectionUrl = "https://www.trosastadshotell.se/spa/dagspapaket/";
+  const accessUrl = "https://www.trosastadshotell.se/spa/";
+  const page = '<link rel="canonical" href="' + sectionUrl + '"><h1>Dagspapaket</h1>'
+    + '<h3>Receptionen</h3><ul><li>31 dec - 1 jan 08:00 - 18:00</li></ul>'
+    + '<h3>Spa med butik</h3><ul><li>31 dec - 1 jan STÄNGT</li></ul>'
+    + '<div class="wysiwyg-editor"><p><strong>Ordinarie tider/priser:</strong></p>'
+    + '<p>Mån – tor kl 10 – 14 eller 14.30 – 19.00, 395 kr<br>Fre kl 10 – 14.30, 395 kr<br>'
+    + 'Lör kl 9 – 14.30, 595 kr<br>Sön kl 10 – 14 eller 14 – 18, 495 kr</p>'
+    + '<p>SPA har stängt under perioden 21/12-27/12</p></div>';
+  const booking = '<link rel="canonical" href="' + accessUrl + '"><div class="wysiwyg-editor">'
+    + '<p>Sparelax utan logi förbokas (dagspa) på <a href="mailto:spa@trosastadshotell.se">kontakta oss</a>.</p></div>';
+  const replay = (access = booking, opening = page) =>
+    parseRegistered(byId("trosa-stadshotell-spa"), opening, undefined, "2026-12-10", stamp, undefined, undefined, access).sections[0];
+  const section = replay();
+  const pass = (start, end) => ({ start, end, restricted: true, publicBookable: true });
   assert.equal(section.reservationOnly, true);
-  assert.deepEqual(section.hours[0].week[0], [{ start: 600, end: 840 }, { start: 870, end: 1140 }]);
-  assert.deepEqual(section.hours[0].week[4], [{ start: 600, end: 870 }]);
-  assert.deepEqual(section.hours[0].week[5], [{ start: 540, end: 870 }]);
-  assert.deepEqual(section.hours[0].week[6], [{ start: 600, end: 840 }, { start: 840, end: 1080 }]);
+  assert.deepEqual(section.hours[0].week[0], [pass(600, 840), pass(870, 1140)]);
+  assert.deepEqual(section.hours[0].week[4], [pass(600, 870)]);
+  assert.deepEqual(section.hours[0].week[5], [pass(540, 870)]);
+  assert.deepEqual(section.hours[0].week[6], [pass(600, 840), pass(840, 1080)]);
   assert.deepEqual(section.exceptions.map(({ from, to, intervals }) => [from, to, intervals]),
-    [["2026-12-21", "2026-12-27", []]]);
+    [["2026-12-21", "2026-12-27", []], ["2026-12-31", "2027-01-01", []]]);
+  assert.throws(() => replay(booking.replace(accessUrl, sectionUrl)), /Missing independent public day-spa admission/u);
+  assert.throws(() => replay(booking.replace("utan logi", "för hotellgäster")), /Missing independent public day-spa admission/u);
+  assert.throws(() => replay(booking, page.replace("Ordinarie tider", "Andra tider")), /Unrecognized published spa timetable/u);
 });
 
 test("Asia Spa Varberg uses its ordinary spa hours", () => {

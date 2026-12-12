@@ -147,3 +147,30 @@ test("an ordinary verified booking on the same day is not hidden by discrete slo
   const [result]=findFacilities([target],initialFilters(),"name",undefined,now,true);
   assert.deepEqual(result.status.bookingSlots,[{start:840,end:900},{start:900,end:960},{start:1020,end:1080}]);
 });
+
+test("Parkmöllan lap groups keep their own stamp when family data refreshes",()=>{
+  const first=base(), r=response();
+  const offer={...slot(90895,"2026-12-19",900),kind:"lap",label:"Motionssim"};
+  r.get(49).lapSessions=[offer];r.get(120).lapSessions=[offer];
+  applyTrampoolinSessions(first,[],r,stamp);
+  const family=s(first,"parkmollan").hours.find(h=>h.label==="Familjesim");
+  const lap=s(first,"parkmollan").hours.find(h=>h.label==="Motionssim");
+  assert(lap);assert(family);assert.ok(s(first).hours.every(h=>h.label==="Familjesim"));
+  assert.equal(lap.validFrom,"2026-12-19");assert.equal(lap.validTo,"2026-12-19");
+  assert.deepEqual(hoursFor(s(first,"parkmollan"),lap,"2026-12-19"),[{start:900,end:960,restricted:true,publicBookable:true}]);
+  const freshFamily=base(), stamp2=later(stamp,30);
+  applyTrampoolinSessions(freshFamily,first,response(),stamp2);
+  assert.equal(s(freshFamily,"parkmollan").sources.hours.checkedAt,stamp2);
+  assert.deepEqual(s(freshFamily,"parkmollan").hours.find(h=>h.label==="Motionssim"),lap);
+  assert.equal(s(freshFamily,"parkmollan").hours.find(h=>h.label==="Familjesim").source.checkedAt,stamp2);
+  const offline=base();
+  applyTrampoolinSessions(offline,freshFamily,undefined,later(stamp2,30));
+  assert.deepEqual(s(offline,"parkmollan").hours,s(freshFamily,"parkmollan").hours);
+  const cutoff=base();
+  applyTrampoolinSessions(cutoff,freshFamily,undefined,"2026-12-18T23:00:00.000Z");
+  assert.ok(s(cutoff,"parkmollan").hours.every(h=>h.label!=="Motionssim"));
+  const empty=base(), refreshed=response();
+  refreshed.get(49).lapSessions=[];
+  applyTrampoolinSessions(empty,freshFamily,refreshed,later(stamp2,90));
+  assert.ok(s(empty,"parkmollan").hours.every(h=>h.label==="Familjesim"));
+});
