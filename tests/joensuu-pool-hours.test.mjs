@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { load } from "cheerio";
 import { joensuuPageProof, joensuuPools } from "../scripts/joensuu-pool-hours.mjs";
@@ -14,7 +15,9 @@ const get=(catalogue,spec)=>catalogue.facilities.find(f=>f.id===spec.id).section
 test("Joensuu is wired once per exact venue, fails closed outside its reviewed edition",()=>{
   for(const item of joensuuPools){
     assert.equal(finnishPools.filter(x=>x.id===item.id).length,1);
-    assert.throws(()=>item.parse("",{url:item.url,checkedAt:"2027-01-07T08:00:00Z"},item.id),/edition/u);
+    assert.throws(()=>item.parse("",{url:item.url,checkedAt:"2027-02-01T08:00:00Z"},item.id),/edition/u);
+    // Edition runs through 2027-01-31: that date reaches identity proof.
+    assert.throws(()=>item.parse("",{url:item.url,checkedAt:"2027-01-31T08:00:00Z"},item.id),/identity/u);
     assert.throws(()=>item.parse("",{url:item.url,checkedAt:at.toISOString()},item.id),/identity/u);
   }
 });
@@ -119,4 +122,27 @@ test("Rantakylä admission widening migrates only the exact previous offer",()=>
   assert.equal(migrated[0].prices.length,4);
   const independent={...narrow,prices:["Independent"]};
   assert.equal(rantakyla.visitor(section([independent]),{url:rantakyla.url,checkedAt:next.toISOString()}).fields.admission,undefined);
+});
+
+test("Joensuu coordinator seed (validTo 2027-01-31) is owned; mutations stay frozen",()=>{
+  const catalogue=JSON.parse(readFileSync(new URL("../public/pilots/fi/catalog.v1.json",import.meta.url),"utf8"));
+  const now=new Date("2026-12-12T10:00:00Z");
+  for(const item of joensuuPools){
+    const section=catalogue.facilities.find(f=>f.id===item.id).sections[0];
+    assert.ok(section.hours.every(row=>row.validTo==="2027-01-31"),item.id);
+    const parsed={hours:[{source:{url:item.url,checkedAt:now.toISOString()}}],exceptions:[]};
+    assert.equal(item.ownsPrevious(section,parsed,now),true,item.id);
+    const capped=structuredClone(section);
+    capped.hours.forEach(row=>row.validTo="2027-02-28");
+    assert.equal(item.ownsPrevious(capped,parsed,now),false,item.id);
+    const noted=structuredClone(section);
+    noted.hours[1].notes=["Independent note."];
+    assert.equal(item.ownsPrevious(noted,parsed,now),false,item.id);
+    const excepted=structuredClone(section);
+    excepted.exceptions.push({from:"2027-01-15",to:"2027-01-15",kind:"swim",intervals:[]});
+    assert.equal(item.ownsPrevious(excepted,parsed,now),false,item.id);
+    const restamped=structuredClone(section);
+    restamped.sources.hours.checkedAt="2026-12-12T09:00:00.000Z";
+    assert.equal(item.ownsPrevious(restamped,parsed,now),false,item.id);
+  }
 });

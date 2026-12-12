@@ -31,6 +31,20 @@ function pirkanmaaCanReplace(section,parsed,source) {
   const prior=section.sources?.hours, extra=section.sources?.hoursSupplement;
   if (!section.hours.length && !section.exceptions.length &&
       prior?.checkedAt==="" && prior.url===section.website && !extra) return true;
+  // Exceptions-only reviewed seed (Christmas rows seeded standalone, weekly
+  // programme collector-owned): the seed proof is this same official page,
+  // so a fresher anchored parse supersedes it — otherwise canReplace froze
+  // the seed forever and the weekly programme never arrived (Nokia and
+  // Valkeakoski, 2026-12-12). Guard: no programme to protect, every seeded
+  // row inside this edition, swim/entry kinds only, and any supplement the
+  // seed already carries must be the collector's own. A seed row beyond
+  // the edition (e.g. a separately verified later closure) still blocks.
+  if (!section.hours.length && prior?.url===source.url &&
+      Number.isFinite(Date.parse(prior.checkedAt)) &&
+      Date.parse(prior.checkedAt)<Date.parse(source.checkedAt) &&
+      (!extra || (parsed.hoursSupplement && extra.url===parsed.hoursSupplement.url)) &&
+      section.exceptions.every(e=>(e.kind==="swim"||e.kind==="entry") &&
+        e.from>=from && e.to<=through)) return true;
   if (prior?.url!==source.url || !Number.isFinite(Date.parse(prior.checkedAt)) ||
       Date.parse(prior.checkedAt)>=Date.parse(source.checkedAt)) return false;
   if (Boolean(extra)!==Boolean(parsed.hoursSupplement) ||

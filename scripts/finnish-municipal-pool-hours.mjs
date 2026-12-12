@@ -112,9 +112,38 @@ function parseShortGroup(value) {
 // Exceptions live under "Poikkeusaukioloajat": "6.12. suljettu",
 // "23.12. kassa suljetaan klo 16" (entry closes 16:00, swim ends 16:30),
 // "9.1. suljettu ( Lahden uimaseuran uintikisat)" (Lahden only).
-// 26.12 is listed closed at Nastola/Saksala but NOT at Lahden/Kivimaa,
-// where it runs normal Saturday hours — the parser reads each venue's own
-// list, so no venue inherits another's exception.
+// 26.12 is listed closed at Nastola/Saksala but NOT at Lahden/Kivimaa:
+// unlisted there, so finHolidayDays keeps it unconfirmed (never normal
+// Saturday hours, never another venue's closure).
+// February 2027 (Kivimaa checked 2026-12-12, C r13; Lahden, Nastolan
+// and Saksalan checked 2026-12-12, C 1117 r9): each hall's exception
+// list spans Dec-May with no February row and February has no FI
+// public holiday, so each standing week holds every February date.
+// All four halls therefore run to 2027-02-28, each with its own full
+// list pinned by exact date in page order (spring rows included, not
+// emitted: Lahden 9.1 uintikisat + 17.5 late opening, Nastolan/
+// Saksalan 26.12 + 29.3) and any February date after the exceptions
+// heading throwing. March-May is not claimed.
+const lahtiUntil = {
+  "fi-lahden-uimahalli": "2027-02-28",
+  "fi-kivimaan-uimahalli": "2027-02-28",
+  "fi-nastolan-uimahalli": "2027-02-28",
+  "fi-saksalan-uimahalli": "2027-02-28",
+};
+const lahtiListed = {
+  "fi-lahden-uimahalli": ["2026-12-06", "2026-12-23", "2026-12-24", "2026-12-25",
+    "2026-12-31", "2027-01-01", "2027-01-06", "2027-01-09", "2027-03-25",
+    "2027-03-26", "2027-04-30", "2027-05-01", "2027-05-06", "2027-05-17"],
+  "fi-kivimaan-uimahalli": ["2026-12-06", "2026-12-23", "2026-12-24", "2026-12-25",
+    "2026-12-31", "2027-01-01", "2027-01-06", "2027-03-25", "2027-03-26",
+    "2027-04-30", "2027-05-01", "2027-05-06"],
+  "fi-nastolan-uimahalli": ["2026-12-06", "2026-12-23", "2026-12-24", "2026-12-25",
+    "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-06", "2027-03-25",
+    "2027-03-26", "2027-03-29", "2027-04-30", "2027-05-01", "2027-05-06"],
+  "fi-saksalan-uimahalli": ["2026-12-06", "2026-12-23", "2026-12-24", "2026-12-25",
+    "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-06", "2027-03-25",
+    "2027-03-26", "2027-03-29", "2027-04-30", "2027-05-01", "2027-05-06"],
+};
 export function lahtiPoolUrl(id) {
   const slugs = { "fi-lahden-uimahalli": "lahden", "fi-kivimaan-uimahalli": "kivimaan", "fi-nastolan-uimahalli": "nastolan", "fi-saksalan-uimahalli": "saksalan" };
   const slug = slugs[id];
@@ -122,7 +151,8 @@ export function lahtiPoolUrl(id) {
 }
 export function parseLahtiPool(html, source, id) {
   if (!lahtiPoolUrl(id)) throw new Error(`Not a Lahti pool: ${id}`);
-  assertEdition(source);
+  const until = lahtiUntil[id] ?? editionUntil;
+  assertEdition(source, until);
   const lines = linesOf(html);
   requireText(lines, "uintiaika päättyy puoli tuntia kassan sulkemisen jälkeen", "Lahti swim exit rule");
   const head = lines.findIndex(line => line.toLowerCase() === "sisäänpääsyajat");
@@ -153,11 +183,13 @@ export function parseLahtiPool(html, source, id) {
   const opensPattern = /^(\d{1,2})\.(\d{1,2})\.?\s+halli aukeaa klo (\d{1,2})(?:\s*\(.*\))?$/u;
   const dated = new Map();
   const entryDated = new Map();
+  const listed = []; // every dated row in the list, in-window or not
   for (const line of lines.slice(tail + 1)) {
     let match = closedPattern.exec(line);
     if (match) {
       const iso = asDate(match[1], match[2], +match[2] === 12 ? 2026 : 2027);
-      if (iso < editionStart || iso > editionUntil) continue;
+      listed.push(iso);
+      if (iso < editionStart || iso > until) continue;
       if (dated.has(iso)) throw new Error(`Duplicate Lahti exception: ${iso}`);
       dated.set(iso, []);
       entryDated.set(iso, []);
@@ -166,7 +198,8 @@ export function parseLahtiPool(html, source, id) {
     match = kassaPattern.exec(line);
     if (match) {
       const iso = asDate(match[1], match[2], +match[2] === 12 ? 2026 : 2027);
-      if (iso < editionStart || iso > editionUntil) continue;
+      listed.push(iso);
+      if (iso < editionStart || iso > until) continue;
       if (dated.has(iso)) throw new Error(`Duplicate Lahti exception: ${iso}`);
       const index = weekdayOf(iso);
       entryDated.set(iso, [{ start: entryWeek[index][0].start, end: +match[3] * 60 }]);
@@ -174,8 +207,23 @@ export function parseLahtiPool(html, source, id) {
       continue;
     }
     match = opensPattern.exec(line);
-    if (match) continue; // Late opening, out of window (17.5) — shape-checked only.
+    if (match) { // Late opening, out of window (17.5) — shape-checked only.
+      listed.push(asDate(match[1], match[2], +match[2] === 12 ? 2026 : 2027));
+      continue;
+    }
     break;
+  }
+  // Full Dec-May list pinned by exact date in page order, spring rows
+  // included: a new February row (in-window now) or a moved spring
+  // row throws instead of being skipped.
+  if (JSON.stringify(listed) !== JSON.stringify(lahtiListed[id])) {
+    throw new Error(`Lahti exceptions changed for ${id}: ${listed.join(",")}`);
+  }
+  // No February date anywhere after the exceptions heading either —
+  // an event notice below the list (cf. 20.12 Aquakino) must not
+  // smuggle a February change past the list pin.
+  if (lines.slice(tail + 1).some(line => /\b\d{1,2}\.2\./u.test(line))) {
+    throw new Error(`Lahti February exception appeared for ${id}`);
   }
   // The list must be intact: every in-window exception the live page
   // publishes for this venue, no more, no fewer.
@@ -190,12 +238,12 @@ export function parseLahtiPool(html, source, id) {
   }
   return {
     hours: [
-      regularHours("Yleisöuinti", "swim", swimWeek, editionStart, editionUntil, source),
-      regularHours("Sisäänpääsy", "entry", entryWeek, editionStart, editionUntil, source),
+      regularHours("Yleisöuinti", "swim", swimWeek, editionStart, until, source),
+      regularHours("Sisäänpääsy", "entry", entryWeek, editionStart, until, source),
     ],
     exceptions: [
-      ...exceptionListForKind(dated, finHolidayDays, editionStart, editionUntil, "swim"),
-      ...exceptionListForKind(entryDated, finHolidayDays, editionStart, editionUntil, "entry"),
+      ...exceptionListForKind(dated, finHolidayDays, editionStart, until, "swim"),
+      ...exceptionListForKind(entryDated, finHolidayDays, editionStart, until, "entry"),
     ],
   };
 }
@@ -209,8 +257,11 @@ export function parseLahtiPool(html, source, id) {
 // "Uintiaika jatkuu 30 min kassan sulkemisen jälkeen" — swim ends 30 min
 // after kassa close, entry is the kassa hours.
 // Dated exceptions are prose lines with explicit kassa/swim-end times.
-// Lippumäki closes for renovation in week 3/2027 (Mon 12.1.2027), reopening
-// by 1 July 2027 — recorded as dated closures through the edition window.
+// Lippumäki closes for renovation "viikolla 3 (2027)", reopening by
+// 1 July 2027. ISO week 3/2027 is Mon 18.1–Sun 24.1, so the standing
+// week runs through Sun 17.1; the exact closure day inside week 3 is
+// unpublished (18.–24.1 unconfirmed, never guessed closed or open) and
+// 25.–31.1 is closed (after week 3, long before the July reopening).
 export function kuopioPoolUrl(id) {
   const slugs = { "fi-kuntolaakson-uimahalli": "kuntolaakson", "fi-lippumaen-uimahalli": "lippumaen" };
   const slug = slugs[id];
@@ -295,7 +346,14 @@ export function parseKuopioPool(html, source, id) {
   addOpen("2027-01-06", kuopioException(joined, openPattern("6", "1", "2027", "loppiainen"), "6.1"));
   if (id === "fi-lippumaen-uimahalli") {
     requireText(lines, "uimahalli suljetaan remontin ajaksi viikolla 3 (2027)", "Lippumäki renovation closure");
-    for (let day = 12; day <= 31; day += 1) addClosed(asDate(day, 1, 2027));
+    requireText(lines, "avautuu asiakkaille viimeistään 1.7.2027", "Lippumäki reopening");
+    // Week 3/2027 = 18.–24.1: exact closure day unpublished, so those
+    // dates are unconfirmed; 25.–31.1 is after week 3 and closed.
+    for (let day = 18; day <= 24; day += 1) {
+      swimDated.set(asDate(day, 1, 2027), "unconfirmed");
+      entryDated.set(asDate(day, 1, 2027), "unconfirmed");
+    }
+    for (let day = 25; day <= 31; day += 1) addClosed(asDate(day, 1, 2027));
   }
   return {
     hours: [

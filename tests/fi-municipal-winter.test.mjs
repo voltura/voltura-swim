@@ -43,6 +43,16 @@ test("Kauniainen separates last admission, swim exit and unknown early holiday p
   assert.equal(exceptions[0].unconfirmed,true);
   assert.deepEqual(exceptions[1].intervals,[{start:540,end:840}]);
   assert.deepEqual(exceptions[4].intervals,[]);
+  // 6.1 is unlisted in the 2026 exception table: unconfirmed both
+  // kinds, edition capped there so ownsPrevious accepts the seed's
+  // 6.1 unconfirmed rows instead of freezing refresh.
+  assert.equal(swim.validTo,"2027-01-06");
+  assert.deepEqual(exceptions.filter(e=>e.from==="2027-01-06"),
+    [{from:"2027-01-06",to:"2027-01-06",kind:"swim",unconfirmed:true},
+     {from:"2027-01-06",to:"2027-01-06",kind:"entry",unconfirmed:true}]);
+  const seedSection = seed.facilities.find(f=>f.id===kauniainen.id).sections[0];
+  assert.equal(kauniainen.ownsPrevious(seedSection,{hours:[swim,entry],exceptions},now),true);
+  assert.throws(()=>parse(kauniainen,kauniainenHtml,"2027-01-06T22:00:00Z"));
   assert.throws(()=>parse(kauniainen,kauniainenHtml.replace("24.-26.","23.-26.")));
   assert.throws(()=>parse(kauniainen,kauniainenHtml.replace("6.12.","16.12.")));
   assert.throws(()=>parse(kauniainen,kauniainenHtml.replace("20.40","20.50")));

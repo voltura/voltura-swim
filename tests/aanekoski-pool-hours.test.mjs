@@ -66,6 +66,14 @@ test("Äänekoski holiday closures are explicit and a posted hall window does no
   assert.deepEqual(spans(v,"2026-12-26"),[[720,1050]]);
   assert.match(s.hours[0].notes.join(" "),/26\.12\. klo 12-18.*30\.12\. klo 6-9 sekä 14-21/);
   assert.deepEqual(spans(s,"2027-01-07"),[[840,1230]]);
+  // 4-5.1 are unlisted in the holiday sentence and poster: unconfirmed
+  // at both halls, never weekly-normal.
+  for (const x of [v,s]) for (const d of ["2027-01-04","2027-01-05"]) {
+    assert.deepEqual(x.exceptions.filter(e=>e.from===d),[{from:d,to:d,unconfirmed:true}]);
+    assert.equal(spans(x,d),undefined);
+    assert.equal(spans(x,d,1),undefined);
+  }
+  for (const x of [v,s]) assert.equal(x.hours[0].validTo,"2027-01-31");
 });
 test("Äänekoski guard rejects hidden, conflicting, stale and changed rules",()=>{
   assert.throws(()=>parse(0,page(0).replace("<li>"+holiday(0),"<li hidden>"+holiday(0))),/holiday/);

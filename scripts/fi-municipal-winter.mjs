@@ -48,8 +48,13 @@ const luumaki = hall(luumakiId, luumakiPoolUrl(luumakiId).replace("https://", "h
 
 const days = ["Maanantai","Tiistai","Keskiviikko","Torstai","Perjantai","Lauantai ja sunnuntai"];
 const rows = ($, table) => table.find("tr").toArray().map(tr => $(tr).children("th,td").toArray().map(td => text($(td))));
+// Edition through Epiphany: the exception table ends 1.1.2027 and 6.1 is
+// unlisted with no unlisted=normal rule, so 6.1 is emitted unconfirmed
+// (both kinds) instead of freezing ownsPrevious against the seed's
+// 6.1 unconfirmed rows. The weekly table is undated; capping validity at
+// 6.1 forces re-review once the 2027 table appears.
 const kauniainen = hall("fi-kauniaisten-uimahalli", "https://www.kauniainen.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/",
-  "Uimahalli - Kauniainen", "2027-01-01", ($, main, source, through) => {
+  "Uimahalli - Kauniainen", "2027-01-06", ($, main, source, through) => {
     const schedule = main.find("details").filter((_, el) => text($(el).find("summary")) === "Aukioloajat ja poikkeavat aukioloajat");
     const tables = schedule.find("table");
     if (schedule.length !== 1 || tables.length !== 2 ||
@@ -89,6 +94,7 @@ const kauniainen = hall("fi-kauniaisten-uimahalli", "https://www.kauniainen.fi/k
     for (const [from,to] of [["2026-12-24","2026-12-26"],["2027-01-01","2027-01-01"]]) {
       for (const kind of ["swim","entry"]) exceptions.push({from,to,kind,intervals:[]});
     }
+    for (const kind of ["swim","entry"]) exceptions.push({from:"2027-01-06",to:"2027-01-06",kind,unconfirmed:true});
     return {hours:[group("swim","Uintiaika",swim),{...group("entry","Lipunmyynti",entry),entryBeforeSwim:true}],exceptions};
   });
 

@@ -66,7 +66,10 @@ function windows(s) {
   return [...s.matchAll(/([0-2]\d\.\d{2}) - ([0-2]\d\.\d{2})/gu)].map(([,a,b]) => [toMin(a),toMin(b)]);
 }
 const closure = ["2026-12-23","2026-12-24","2026-12-25","2026-12-31","2027-01-01","2027-01-06"];
-const uncertain = ["2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30","2027-01-02","2027-01-03"];
+// 4-5.1 are unlisted in both the holiday sentence and the Christmas
+// poster, so they stay unconfirmed rather than falling back to the
+// weekly programme (recheck 20-22.12).
+const uncertain = ["2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30","2027-01-02","2027-01-03","2027-01-04","2027-01-05"];
 // Christmas poster (Joulun_2026_aukioloajat.jpg, visually read 2026-12-12):
 // hall windows; swim/entry derived by the printed -30/-60 general rules.
 const datedByIndex = [new Map([

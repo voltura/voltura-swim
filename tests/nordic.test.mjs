@@ -1316,9 +1316,10 @@ const finnishLahtiHtml = `<main>
 <li>6.12. suljettu</li><li>23.12. kassa suljetaan klo 16</li>
 <li>24.12. suljettu</li><li>25.12. suljettu</li>
 <li>31.12. kassa suljetaan klo 16</li><li>1.1. suljettu</li><li>6.1. suljettu</li>
+<li>9.1. suljettu ( Lahden uimaseuran uintikisat)</li>
 <li>25.3. kassa suljetaan klo 16</li><li>26.3. suljettu</li>
 <li>30.4. kassat suljetaan klo 16</li><li>1.5. suljettu</li><li>6.5. suljettu</li>
-<li>9.1. suljettu ( Lahden uimaseuran uintikisat)</li></ul></main>`;
+<li>17.5. halli aukeaa klo 16 ( alakoulujen kisat)</li></ul></main>`;
 
 const finnishTuusulaHtml = `<main><h2>Yhteystiedot ja aukioloajat</h2><h3>Aukioloajat:</h3><ul>
 <li>maanantai kello 6.00−21.00</li><li>tiistai kello 6.00−21.00</li>
@@ -1460,6 +1461,7 @@ test("Finnish wiring registry covers the validated venues", async () => {
     "fi-porvoon-uimahalli",
     "fi-puuhamaan-vesipuisto",
     "fi-rajaportin-sauna-tampere",
+    "fi-saunaravintola-kuuma-tampere",
     "fi-seinajoen-uimahalli",
     "fi-someron-uimahalli-loiske",
     "fi-suolahden-uimahalli",
@@ -1475,13 +1477,15 @@ test("Finnish wiring registry covers the validated venues", async () => {
   ]);
 });
 
-test("Finnish wiring excludes the unvalidated, JS-only and record-shaped venues", async () => {
-  // Only the two Kotka venues still need validation.
+test("Both Kotka collectors use the reviewed venue URLs", async () => {
   const snapshot = await pilot("fi");
   const ids = new Set(snapshot.facilities.map(facility => facility.id));
   for (const id of ["fi-kotkan-uimala-katariina", "fi-karhulan-uimahalli"]) {
-    assert.ok(!finnishPools.some(entry => entry.id === id), id);
-    assert.ok(ids.has(id), `${id} exists in the catalogue but stays unwired`);
+    assert.ok(ids.has(id), id);
+    const route = finnishPools.find(entry=>entry.id===id);
+    const section = snapshot.facilities.find(f=>f.id===id).sections[0];
+    assert.equal(route.url,section.sources.hours.url,id);
+    assert.equal(new URL(route.url).hostname,"www.kotka.fi");
   }
 });
 

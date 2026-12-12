@@ -265,7 +265,12 @@ const pages = new Map([
       "Järvikylpylä - Hotel & Spa Resort Järvisydän",
       { sauna: "Kylpylässämme on 6 saunaa",
         hotTub: "Poreallas Savolaisen bumerangin muotoisessa altaassa",
-        cafe: "Allasalueen ylätasanteella sijaitseva allasbaari tarjoaa" }),
+        cafe: "Allasalueen ylätasanteella sijaitseva allasbaari tarjoaa",
+        // FI anchor verified live 2026-12-12 (worker-d-1017-r2), replacing
+        // the DE seespa seed source as collector proof. Lounges are
+        // rentable/private: maintains the existing seed judgement only;
+        // if policy requires public relax areas, revisit the seed value.
+        relaxArea: "Kylpylästämme löytyy lounge-tiloja, joita voi vuokrata oman seurueen tai ryhmän käyttöön." }),
     page("https://www.jarvisydan.com/aktiviteetti/kuntosali/",
       "Kuntosali - Hotel & Spa Resort Järvisydän",
       { gym: "Monipuolinen kuntosali palvelee asiakkaita päivittäin klo 6.00-22.00" },

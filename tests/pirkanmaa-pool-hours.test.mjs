@@ -11,7 +11,10 @@ registerHooks({resolve(specifier,context,next) {
 }});
 const { findFacilities, initialFilters } = await import("../src/directory.ts");
 const [nokia,ori] = pirkanmaaPools;
-const now = new Date("2026-12-11T10:00:00Z");
+// After the seeded Christmas exceptions proof (2026-12-12T09:27Z): an
+// exceptions-only seed from the same official page must bootstrap into
+// the collector programme, not freeze (canReplace regression).
+const now = new Date("2026-12-12T12:00:00Z");
 const base = JSON.parse(await readFile(new URL("../public/pilots/fi/catalog.v1.json",import.meta.url),"utf8"));
 delete base.cardThumbnails;
 base.facilities=base.facilities.filter(f=>[nokia.id,ori.id,"fi-valkeakosken-uimahalli"].includes(f.id));
@@ -101,7 +104,7 @@ test("Visible nested dated notices invalidate only their own venue and protect N
           assert.deepEqual(plan(actual,"2026-12-23",880),[nokia.id]);
           assert.deepEqual(plan(actual,"2026-12-23",885),[]);
           // One minute of false re-stamping would still admit this arrival.
-          const expiryProbe=new Date("2026-12-11T13:00:30Z");
+          const expiryProbe=new Date(now.getTime()+3*3600000+30000);
           assert.deepEqual(plan(actual,"2026-12-23",880,0,30,expiryProbe),[]);
         }
       }
@@ -151,4 +154,24 @@ test("Only exact Pirkanmaa destinations and the owned programme may be replaced"
       assert.equal(find(refused,sibling.id).sections[0].sources.hours.checkedAt,later.toISOString());
     }
   }
+});
+
+test("Exceptions-only seed beyond the edition still blocks Pirkanmaa replacement",async()=>{
+  const changed=structuredClone(base), target=find(changed,nokia.id), s=target.sections[0];
+  assert.deepEqual(s.hours,[]);
+  s.exceptions.push({from:"2027-03-01",to:"2027-03-01",kind:"swim",intervals:[]});
+  const refused=await collect(changed,new Date(now.getTime()+60000));
+  assert.deepEqual(find(refused,nokia.id).sections[0].hours,[]);
+  assert.equal(find(refused,nokia.id).sections[0].sources.hours.checkedAt,s.sources.hours.checkedAt);
+  // And the plain seeded state does bootstrap into the full programme,
+  // keeping Nokia 5.1 unconfirmed in both kinds.
+  const bootstrapped=await collect(base,new Date(now.getTime()+60000));
+  const section=find(bootstrapped,nokia.id).sections[0];
+  assert.equal(section.hours.length,2);
+  for(const kind of ["swim","entry"])
+    assert.ok(section.exceptions.some(e=>e.from==="2027-01-05"&&e.kind===kind&&e.unconfirmed),kind);
+  const valkeSection=find(bootstrapped,valke.id).sections[0];
+  assert.equal(valkeSection.hours.length,2);
+  for(const kind of ["swim","entry"])
+    assert.ok(valkeSection.exceptions.some(e=>e.from==="2027-01-05"&&e.kind===kind&&e.unconfirmed),kind);
 });

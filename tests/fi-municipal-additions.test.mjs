@@ -95,6 +95,14 @@ test("Järvenpää keeps uncertain early-exit times separate from ordinary pool 
   assert.equal(result.hours[0].week[6][0].end,1050);
   assert.equal(result.exceptions[0].unconfirmed,true);
   assert.equal(result.exceptions[1].unconfirmed,true);
+  // 27.12 Sunday keeps the stated 17:30 cutoffs; 28-31.12 weekday
+  // exception cutoffs are unstated, so both kinds stay unconfirmed.
+  for (const kind of ["swim","entry"]) {
+    const sun=result.exceptions.find(e=>e.from==="2026-12-27"&&e.kind===kind);
+    assert.deepEqual([sun.to,sun.intervals],["2026-12-27",[{start:540,end:1050}]]);
+    const weekdays=result.exceptions.find(e=>e.from==="2026-12-28"&&e.kind===kind);
+    assert.deepEqual([weekdays.to,weekdays.unconfirmed],["2026-12-31",true]);
+  }
   assert.throws(()=>parse(p,html.replace("klo 6-15","klo 6-16")));
 });
 
@@ -159,7 +167,22 @@ test("Paimio ends Mon/Thu public swim at 19.30 and pins the exception list",()=>
   const result=parse(p,html);
   assert.deepEqual(result.hours[0].week[0],[{start:480,end:1170}]);
   assert.deepEqual(result.hours[1].week[0],[{start:480,end:1200}]);
+  assert.deepEqual(result.hours[0].week[3],[{start:360,end:1170}]);
   assert.deepEqual(result.hours[0].week[5],[{start:720,end:1050}]);
+  // Thu 31.12 closes 17.00: pool-exit -30 binds (swim 9-16.30), not the
+  // Mon/Thu 19.30 vesijumppa cap and not the raw 17.00 close. Entry -60.
+  // Exact set equals the seeded rows, so refresh cannot overwrite them.
+  const byDateKind=(a,b)=>(a.from+a.kind).localeCompare(b.from+b.kind);
+  assert.deepEqual([...result.exceptions].sort(byDateKind),[
+    {from:"2026-12-23",to:"2026-12-26",kind:"entry",intervals:[]},
+    {from:"2026-12-23",to:"2026-12-26",kind:"swim",intervals:[]},
+    {from:"2026-12-31",to:"2026-12-31",kind:"entry",intervals:[{start:540,end:960}]},
+    {from:"2026-12-31",to:"2026-12-31",kind:"swim",intervals:[{start:540,end:990}]},
+    {from:"2027-01-01",to:"2027-01-01",kind:"entry",intervals:[]},
+    {from:"2027-01-01",to:"2027-01-01",kind:"swim",intervals:[]},
+    {from:"2027-01-06",to:"2027-01-06",kind:"entry",intervals:[]},
+    {from:"2027-01-06",to:"2027-01-06",kind:"swim",intervals:[]},
+  ].sort(byDateKind));
   assert.throws(()=>parse(p,html.replace("23.-LA 26.12.","23.-LA 27.12.")));
 });
 
@@ -498,9 +521,17 @@ test("Porin maauimala winter talviuinti, outdoor route and pinned exceptions",()
   const extra=page(p.extraUrl,"Poikkeavat aukioloajat - Porin kaupunki",
     "Maauimala: Altaiden vuorot, Timmi Muiden tilojen vuorot, Timmi Maauimalan nettikamerat "+
     "23.12.2026 avoinna klo 12-18 jouluaaton aatto 24.-25.12.2026 suljettu joulu "+
-    "31.12.2026-1.1.2027 suljettu uusi vuosi 6.1.2027 suljettu loppiainen");
+    "31.12.2026-1.1.2027 suljettu uusi vuosi 6.1.2027 suljettu loppiainen "+
+    "Porin urheilutalo: Palloilusalin vuorot, Timmi Kuntosalin vuorot, Timmi "+
+    "23.12.2026 avoinna klo 8-16 jouluaaton aatto 6.1.2027 avoinna klo 10-17 loppiainen");
   const result=parse(p,html,extra);
   assert.equal(result.hours[0].label,"Talviuinti");
+  // February gate (C 1117 r9): season 15.10.2026-2.4.2027 brackets
+  // February, exception list has no February row, so through runs
+  // to 2027-02-28 only (March/Easter unclaimed).
+  assert.equal(p.through,"2027-02-28");
+  assert.deepEqual(result.hours.map(h=>h.validTo),["2027-02-28","2027-02-28"]);
+  assert.equal(result.exceptions.some(e=>e.from>="2027-02-01"),false);
   assert.deepEqual(result.hours[0].week[0],[{start:900,end:1230}]);
   assert.deepEqual(result.hours[0].week[1],[]);
   assert.deepEqual(result.hours[1].week[4],[{start:900,end:1200}]);
@@ -509,6 +540,21 @@ test("Porin maauimala winter talviuinti, outdoor route and pinned exceptions",()
   assert.throws(()=>parse(p,html.replace("15.00-21.00","15.00-20.00"),extra));
   assert.throws(()=>parse(p,html,extra.replace("klo 12-18","klo 12-16")));
   assert.throws(()=>parse(p,html));
+  // A February row appended to the Maauimala list (before the next
+  // facility heading) breaks the extended pin; a February row under
+  // another facility does not. A February notice on the venue page
+  // throws for review.
+  assert.throws(()=>parse(p,html,extra.replace("Porin urheilutalo:",
+    "15.2.2027 suljettu huolto Porin urheilutalo:")),/exceptions/u);
+  assert.equal(parse(p,html,extra.replace("6.1.2027 avoinna klo 10-17 loppiainen",
+    "6.1.2027 avoinna klo 10-17 loppiainen 15.2.2027 suljettu huolto"))
+    .hours[0].validTo,"2027-02-28");
+  assert.throws(()=>parse(p,html.replace("</main>",
+    "<p>Huoltokatko 15.2.2027.</p></main>"),extra),/dated notice/u);
+  // Edition gate: 28.2 parses, 1.3 throws.
+  const at=checkedAt=>p.parse(html,{url:p.url,checkedAt},p.id,extra);
+  assert.equal(at("2027-02-28T10:00:00Z").hours[0].validTo,"2027-02-28");
+  assert.throws(()=>at("2027-03-01T10:00:00Z"));
 });
 
 test("Lauttasaari school public swim ti-pe + la, swim -20, entry -45, Christmas closed",()=>{
@@ -539,6 +585,25 @@ test("Lauttasaari school public swim ti-pe + la, swim -20, entry -45, Christmas 
   assert.deepEqual(r.hours[1].week[1],[{start:990,end:1215}]);
   assert.deepEqual(r.hours[1].week[5],[{start:450,end:945}]);
   assert.deepEqual(r.exceptions.filter(e=>e.kind==="swim").map(e=>[e.from,e.to]),
-    [["2026-12-20","2027-01-01"],["2027-01-06","2027-01-06"]]);
+    [["2026-12-20","2027-01-01"],["2027-01-06","2027-01-06"],
+     ["2027-03-26","2027-03-29"],["2027-05-01","2027-05-01"],["2027-05-06","2027-05-06"]]);
+  assert.equal(p.through,"2027-06-04");
+  assert.equal(r.hours[0].validTo,"2027-06-04");
+  // Seed Easter/May swim closures are now retained, so refresh can
+  // replace the seed hall-hours week with swim -20 / entry -45.
+  const seedSection=seed.facilities.find(f=>f.id===p.id).sections[0];
+  assert.equal(p.ownsPrevious(seedSection,r,new Date("2026-12-12T12:00:00Z")),true);
   assert.throws(()=>parse(p,html.replace("16.30-21.00","16.30-20.00")));
+});
+
+test("winterEnd seven carry per-venue through 2027-01-31, shared cap unmoved",()=>{
+  // Standing week + bounded holiday exceptions through 6.1.; 7.-31.1. has
+  // no Finnish public holiday. Each venue extends individually; the shared
+  // winterEnd default (2027-01-06) must not move for unreviewed venues.
+  for(const id of ["fi-kankaanpaan-uimahalli","fi-isonkyron-uimahalli",
+      "fi-keravan-uimahalli","fi-imatran-uimahalli","fi-kemin-uimahalli"])
+    assert.equal(municipalAdditions.find(p=>p.id===id).through,"2027-01-31",id);
+  // Pinned copy itself runs further: Haapavesi Sunday list to
+  // 4.4.2027, Lauttasaari last spring session 4.6.2027.
+  assert.equal(get("haapaveden").through,"2027-04-04");
 });
