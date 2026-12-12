@@ -27,8 +27,16 @@ console.log(norwegianTariffFingerprint(venue, html));
 4. For a poster, inspect the image and register its exact URL and SHA-256 of the response bytes in `posters` before generating the page fingerprint. For a separate notice, include the second URL in the venue route and its reviewed hash in `pages`. Nordnes Christmas swimming is the existing example.
 5. Update [the test expectations](../tests/norwegian-reviewed-admission.test.mjs). Run `node --test tests/norwegian-reviewed-admission.test.mjs` and repeat with `SWIM_LIVE_NORWEGIAN_TARIFFS=1`. Replay the importer twice against the previous publication. Check timestamps advance only on verified offers, including when a shared source changes or a poster disappears.
 
+## Batch 2 · Drammen through Grimstad
+
+On 12 December 2026 the review added 19 of the next 21 tariffs. The two batches together cover 44 offers, 41 distinct HTML pages and three posters. See the [admission review](norway-admission-review.md) for all 21 source URLs and rate periods.
+
+- [Bølgen](https://bolgenbad.no/priser/) publishes a [2026 poster](https://bolgenbad.no/wp-content/uploads/2026/02/2026-Prisliste-in-progress-scaled.png) by lazy loading. The collector checks the image reference, responsive image list and full-size PNG bytes. Only the drop-in swimming row applies.
+- [Gjesdal](https://www.gjesdal.kommune.no/tjenester/kultur-idrett-og-fritid/fritid/svommehall/) shows prices inside a collapsed panel. The reviewer opened it in Chromium and confirmed 40 kr per child and 60 kr per adult. The collector also checks the separate relocation notice. While Ålgård is under renovation, the tariff belongs to Oltedal only.
+- [Drammen](https://oppkokbadstue.no/badstuer/drammen) shows 600 kr for private sauna hire beside a rolling booking calendar. The collector ignores changing slots and rejects price text inside that calendar. No other OPPKOK venue inherits the offer.
+- [Fyresdal](https://www.fyresdal.kommune.no/tenester/kultur-idrett-og-fritid/symjehall) varies its related article order. The collector sorts only those labels. The [municipal rates](https://www.fyresdal.kommune.no/tenester/avgifter-og-gebyr/symjehallen---dagsbillett-og-arskort) also confirm 30 kr for adults and 10 kr for children.
+- [Elverum](https://www.elverum.kommune.no/vare-tjenester/kultur-idrett-og-fritid/svommehallen/) requires the UngINN card and identification at arrival. A proof with the card alone cannot renew.
+
 ## Next review
 
-Start with [Drammensbadet](https://drammensbadet.no/billetter-og-priser/) and [Eknes](https://drammensbadet.no/eknes-svommehall/). Both returned text containing the recorded amounts on 12 December. Check the categories and terms separately before enabling checks.
-
-The ordinary downloader returned pages for [Bølgen](https://bolgenbad.no/priser/) and [Oltedal](https://www.gjesdal.kommune.no/tjenester/kultur-idrett-og-fritid/fritid/svommehall/) but the visible text used by this collector lacked the reviewed amounts. [Råholt Bad](https://www.eidsvoll.kommune.no/tjenester/Kultur-idrett-og-fritid/raholt-bad/priser-raholt-bad-2020/) failed during fetch. Keep all three out of automatic checks until complete evidence is available.
+[Råholt Bad](https://www.eidsvoll.kommune.no/tjenester/Kultur-idrett-og-fritid/raholt-bad/priser-raholt-bad-2020/) timed out connecting to port 443 after ten seconds. Repeat that URL on Lenovo before considering a different client. [Tafjord](https://www.fjord.kommune.no/tenester/kultur-idrett-og-fritid/tafjord-friluftsbad/) lists June–August 2026 only. Review its next summer schedule and rates before enabling automatic checks.

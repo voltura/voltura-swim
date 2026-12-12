@@ -20,13 +20,48 @@ function offerProof(facility) {
 function visiblePage(html, url, poster) {
   const $ = load(html);
   if ($("meta[http-equiv=refresh i]").length) throw Error("Tariff page redirected");
+  // A click on "Priser" exposes this municipal FAQ. Pin the separate
+  // relocation notice as well, so the common tariff cannot leak to Ålgård.
+  if (url === "https://www.gjesdal.kommune.no/tjenester/kultur-og-fritid/fritid/svommehall/") {
+    for (const [id, label] of [["1108", "Priser"], ["1579", "Publikumsbading - Åpningstider"]]) {
+      const row = $('main .faq[data-id="faqsporsmal-' + id + '"]');
+      const question = row.children(".divFaqSporsmal"), answer = question.next(".divFaqSvar");
+      if (row.length !== 1 || question.length !== 1 || question.text().trim() !== label ||
+          answer.length !== 1 || answer.attr("aria-hidden") !== "true")
+        throw Error("Gjesdal tariff accordion changed");
+      answer.removeAttr("aria-hidden");
+    }
+  }
   $("script,style,noscript,svg,template,nav,footer,header,[hidden],[inert],[aria-hidden=true i]").remove();
   $("[style]").filter((_, node) => /display\s*:\s*none|visibility\s*:\s*hidden/iu.test(node.attribs.style)).remove();
   const content = $("main").length ? $("main") : $("body");
-  if (poster && content.find("img").filter((_, img) => $(img).attr("src") === poster.url).length !== 1)
-    throw Error("Tariff poster changed");
+  if (poster) {
+    const images = content.find("img").filter((_, img) => {
+      const src = $(img).attr("src");
+      if (!poster.lazy) return src === poster.url;
+      return src?.startsWith("data:image/svg+xml;base64,") && $(img).attr("data-lazyloaded") === "1" &&
+        $(img).attr("data-src") === poster.url && hash($(img).attr("data-srcset") ?? "") === poster.srcset;
+    });
+    if (images.length !== 1) throw Error("Tariff poster changed");
+  }
+  // The Drammen offer sits outside its daily list of available slots. A
+  // new price in that widget would need a separate comparison.
+  if (url === "https://oppkokbadstue.no/badstuer/drammen") {
+    const slots = content.find("section#ledige-tider");
+    if (slots.length !== 1 || !slots.text().includes("Sanntid fra Periode") ||
+        /(?:\bkr\b|NOK|pris|kroner|rabatt)/iu.test(slots.text())) throw Error("Drammen booking terms changed");
+    slots.remove();
+  }
   $("br,p,li,div,tr,td,th,h1,h2,h3,h4,span").each((_, e) => { $(e).before(" ").after(" "); });
   const clean = node => node.text().replace(/[\s\u200b]+/gu, " ").trim();
+  // Fyresdal varies the order of its related article links between requests.
+  // Keep the labels but sort just those list items before hashing.
+  if (url === "https://www.fyresdal.kommune.no/tenester/kultur-idrett-og-fritid/symjehall") {
+    content.find(".sv-marketplace-sitevision-nkm-categories-list ul.normal").each((_, ul) => {
+      const items = $(ul).children("li").toArray();
+      $(ul).append(items.sort((a, b) => clean($(a)) < clean($(b)) ? -1 : clean($(a)) > clean($(b)) ? 1 : 0));
+    });
+  }
   let body = clean(content);
   // Only ignore live counters, thermometers and the optional footer language switch.
   if (url.startsWith("https://adoarena.no/") || url.startsWith("https://nordnessjobad.no/")) {
@@ -55,6 +90,27 @@ function visiblePage(html, url, poster) {
 // The offer hash pins venue identity, URL, prices and terms. The page hash
 // pins the operator's title and visible text. Review both before changing.
 const offers = {
+  // Batch 2, Drammen through Grimstad.
+  "no-bolgen-badebyen-drobak": "cc6bcf7efcb0f289619db54760e57d396ffd17f33888ea5653215a66449392b2",
+  "no-drammensbadet": "ccc2a104b2873e4892f1981035cb5c3b299f20de1404729ab5543e402333793d",
+  "no-eknes-svommehall": "c4f0ec2bd67a536881573deeb97d438921cd7dfbe6f16b7e0431f3e40bff93ca",
+  "no-elverum-svommehall": "bd5c3e6f2a920e4d1b3784f6dd2a226bab3998afa978041877cb4215b130d589",
+  "no-fauskebadet": "3cfb38a3726c4446864077fb60dfd2da68e43b32d94719051e71f911ab8d7e07",
+  "no-fla-svommehall": "36fd8cca045c3eb4ac0288c5eaa067a8495502e912caf84406049f567d10b243",
+  "no-frolandia-bad": "16c91122db5f3e697aafd1d85309262d704ae20fe4cb56f877ad1293e4d9847c",
+  "no-fyresdal-symjehall": "14b2a622e6438fa314a82f41585aaf435d6cb1acca2e7e4df2866ba4ee48c124",
+  "no-gaustadbadet": "61041bb9ddb2518a3b316ce71b2cb2d124bdfa9d8ecc570b0463726de0ac563e",
+  "no-grimstad-svommehall": "73106f223ab31299f182b5ffa71637df977e9c8965cac878f8a1a30ec66e42c0",
+  "no-kongstenbadet": "38e960507410c9c49c1b4f1f202ef2da96182d540647cc0e914d0ac5a2081f0a",
+  "no-oltedal-svommehall": "6c160e5282f58d52ff24531b73f5b41fa73fcfe27cd5e83d432f84ab4867ef9a",
+  "no-svommehallen-gol": "b365fc28b0c24afb944131847024663aeb4491bec6ffaa0ea87490ec95b4122f",
+  "no-tropicana-badeland": "1d3a060d93a3cbeef3d3f68590df1d7c6110494f835fb25584d45fa9b8f72818",
+  "no-ueneshallen": "40904066ed7f8b37187938fb608b9e9f8f3802beae63f6d607fd34fa5970b744",
+  "no-muritunet-svommebasseng": "0b6be4c70df6e6d65945fbeff6cadbe765dcc8c23315f311d8a9dd7019a39090",
+  "no-stordal-skule-symjebasseng": "e1a9455226c252db00d515146fd7373de7f988728241b39282f636582709ee6d",
+  "no-meretes-garden-badehus": "7c37f696da784c56486b443b2fabded2f86fb3a2d6080eb3518637d1c0c0c2a2",
+  "no-oppkok-drammen": "c3dc13f551273f50497ced65b001b41b3e83358d8a595c002935bd467dd655f9",
+  // Batch 1, Alstahaug through Bærum.
   "no-ado-arena": "bad49cbadabaa88d8400819c0234d102618554b166f87080b910d7452ae86e26",
   "no-austevollbadet": "0734660231658c1437569d1bf0faf6754fce6af1f3ac6663e2238677b475cbe7",
   "no-badeparken-i-langesund": "cf071c80ecd37ec2de4836d68209be5098c24e5c40e90b6372fc9a28e5b1affa",
@@ -83,6 +139,27 @@ const offers = {
 };
 
 const pages = {
+  // Batch 2, Drammen through Grimstad.
+  "https://bolgenbad.no/priser/": "522b699de8997c4317bd17b1cf1879f5d85e842b5b7a2f3770fc4ae57b8acd15",
+  "https://drammensbadet.no/billetter-og-priser/": "287c76e621258063e43c0d2709c77e46d1220d6f7a7a373d2a702d8c0ddb2ded",
+  "https://drammensbadet.no/eknes-svommehall/": "c34a60bed0cf74b0e90bafd28e1bdc334780f3444971e5c09366d48857ba60de",
+  "https://www.elverum.kommune.no/vare-tjenester/kultur-idrett-og-fritid/svommehallen/": "0648f6cea2a6b9dcdc634dbd50a0c648c65641014592f079ebb0b6e052fbb7d7",
+  "https://www.fauske.kommune.no/tjenester/kultur-og-fritid/svommehaller": "c5a347521f1d11a3ad0de03a5218d73cdfa963081517b121f0061fb9e67637ae",
+  "https://flaa.kommune.no/meny/kultur-og-fritid/svommehall/": "9de04155b98f6d1007fe62df75d09610bbae242a53bd1bad5ec05aa880938914",
+  "https://www.froland.kommune.no/frolandia/bad/priser/": "ac300157d0522cfd46bcdf187f8cc34960f250a4e2f359e7d25adf98c18339ef",
+  "https://www.fyresdal.kommune.no/tenester/kultur-idrett-og-fritid/symjehall": "57f35463eff8fe83c934356572c020127334de93ce029d24a180ac9d1859cddc",
+  "https://www.fredrikstad.kommune.no/tjenester/idrett-aktivitet-og-friluftsliv/svoemmehaller/gaustadbadet-svoemmehall/": "efda99c207e76d3db6ff1312d62f09499f4c648d73c6884f398f3be736528661",
+  "https://www.grimstad.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/": "fd848f5d5b89583ce99b62bf9b659b4f583718a5935780e07832fe11b8e3ca49",
+  "https://www.fredrikstad.kommune.no/tjenester/idrett-aktivitet-og-friluftsliv/svoemmehaller/kongstenbadet-svoemmehall/": "0614df2083819eca69f732c5b4080eb9ff239f0cabac7775718a499233a3ecfd",
+  "https://www.gjesdal.kommune.no/tjenester/kultur-og-fritid/fritid/svommehall/": "9a8e5d0cb2a83bb13290c816299ebe82d473686567293c18401e91b8789fc4b5",
+  "https://gol.kommune.no/meny/kultur-fritid-og-aktivitet/offentleg-bading/": "2ccad6c11292ba7acf314d12a7045f16aab74f8a966d67766a82df151af88d59",
+  "https://pers.no/tropicana-badeland/": "9be0fc46edeb7ce7bdb2d24726b87e3117e7b1b65d8ca123c3bcd36e61017605",
+  "https://www.flekkefjord.kommune.no/tjenester/kultur-idrett-og-fritid/idrett-og-friluftsliv/idrettsanlegg/svommehall/": "9d06b069c87448e5f61f0f5d258bea7270ec0c63b1fd09150eea07dac241f7e6",
+  "https://www.muritunet.no/offentleg-bading": "b2e21e29056f827ecaaf42fc6194e755f0b487f2e0452553975f94b13e4ea44a",
+  "https://www.fjord.kommune.no/sjolvbetening/betalingssatsar/barnehage-og-skule/stordal-skule-leigeprisar.64991.aspx": "17b7d207aea4989e60684491359000e6717bae67c01c504813d97bd425aaa500",
+  "https://meretesgarden.no/meditasjon-yoga-spa/": "5d1eac6e17d069c89e31cdd3fb2b23c2eb55f22c4b04bdd4c0c92ddeb0255d3b",
+  "https://oppkokbadstue.no/badstuer/drammen": "3f2d87d376615131c358f272b1562c38b1db2c4f11a17c6adf4397b803fa5508",
+  // Batch 1, Alstahaug through Bærum.
   "https://adoarena.no/billetter/": "e4803d1f4d4a03d54c7a249af83d45de5bfced50caca854f8e3ccff6c7582870",
   "https://www.austevollbadet.no/opningstider/prisar": "e03a9b7f55bb8e3d7dca2aec9224e1e3f8af89e7749c217315f870b129ada2b8",
   "https://badeparken.no/apningstider-og-priser": "167b1fc38a33f807627b8798de9b42a8c3309e2c77d1d5cbd76e7d976a5a0a26",
@@ -108,6 +185,12 @@ const pages = {
 };
 
 const posters = {
+  "https://bolgenbad.no/priser/": {
+    "url": "https://bolgenbad.no/wp-content/uploads/2026/02/2026-Prisliste-in-progress-scaled.png",
+    "sha256": "1c2bc113b18f6bba49d1c7ff5aa6d65c7cbfcf4d7babe0fb8517f66d2c3e5d6b",
+    "lazy": true,
+    "srcset": "7a48b04671bffa425a88eef434c1b64e38ac1c7b50415294eb08e5255be69c7b"
+  },
   "https://www.austevollbadet.no/opningstider/prisar": {
     "url": "https://cdn.yourvismawebsite.com/img/04/6ca2dde6-904d-4b5c-b96d-3ff0aa643df5/1920",
     "sha256": "3f25e11e7787875e0709d9610fa50720ed3cd0b71db6cb315d4468ae61704018"

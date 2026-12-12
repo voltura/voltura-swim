@@ -158,7 +158,9 @@ export const norwegianDecemberPages = [
     title: "Horten svømmehall - Horten kommune",
     heading: "Horten svømmehall",
     proof: {
-      sauna: "vannsklie og badstue."
+      sauna: "vannsklie og badstue.",
+      gym: "for å benytte badstue og trimrom.",
+      divingTower: "stupefasiliteter (1, 3 og 5 m)"
     }
   }],
   ["no-hovden-badeland", {
@@ -296,7 +298,8 @@ export const norwegianDecemberPages = [
     title: "Ringeriksbadet - Ringeriksbadet",
     heading: "Ringeriksbadet",
     proof: {
-      classes: "Delta på vannaerobic eller svømmekurs for både barn og voksne"
+      classes: "Delta på vannaerobic eller svømmekurs for både barn og voksne",
+      babysim: "baby- og småbarnssvømming hos Ringeriksbadet"
     }
   }],
   ["no-risenga-svommehall", {
@@ -659,6 +662,104 @@ export const norwegianDecemberPages = [
     heading: "Offentleg bading (Symjehallen)",
     proof: {
       sauna: "Det er 1 badstove i kvar garderobe."
+    }
+  }],
+  // Municipality audit, Hábmer through Indre Fosen.
+  ["no-ankerskogen-svommehall-og-idrettspark", {
+    website: "https://www.ankerskogen.no/",
+    url: "https://www.ankerskogen.no/svommehall/",
+    title: "Ankerskogen svømmehall | Ankerskogen",
+    proof: {
+      babysim: "Ankerskogen arrangerer babysvømming for de aller minste",
+      classes: "Babysvømming og svømmekurs Vi har kurs for ulike aldersgrupper"
+    }
+  }],
+  ["no-ankerskogen-svommehall-og-idrettspark", {
+    website: "https://www.ankerskogen.no/",
+    url: "https://www.ankerskogen.no/kafeen/",
+    title: "Spise og drikke på Ankerskogen | Ankerskogen",
+    heading: "Spise og drikke i Ankerskogen",
+    proof: {
+      cafe: "Ankerskogen kafé Noe for enhver smak i kafeen vår"
+    }
+  }],
+  ["no-grottebadet", {
+    website: "https://grottebadet.no/",
+    url: "https://grottebadet.no/svommeskole/babysvomming/",
+    title: "Babysvømming - Grottebadet",
+    proof: {
+      babysim: "Babysvømming (fra 3 mnd)",
+      classes: "svømmekurs for voksne"
+    }
+  }],
+  ["no-fyri-pool-club", {
+    url: "https://fyrinorway.com/pool-club/",
+    title: "Fýri Resort Pool Club",
+    heading: "Fýri Resort Pool Club",
+    proof: {
+      sauna: "Heated pools, sauna, and 35°C water",
+      relaxArea: "a sauna, a relaxation room, and music playing"
+    }
+  }],
+  ["no-sunnmorsbadet-fosnavag-as", {
+    website: "https://www.sunnmorsbadet.no/",
+    url: "https://www.sunnmorsbadet.no/fasilitetar",
+    title: "FASILITETAR | Sunnmørsbadet",
+    heading: "FASILITETAR",
+    proof: {
+      sauna: "Klassisk badstue.",
+      divingTower: "5-metaren, er der stupetårn."
+    }
+  }],
+  ["no-sunnmorsbadet-fosnavag-as", {
+    website: "https://www.sunnmorsbadet.no/",
+    url: "https://www.sunnmorsbadet.no/opningstider",
+    title: "OPNINGSTIDER | Sunnmørsbadet",
+    proof: {
+      classes: "09:30 - 10:15 • vassgymnastikk"
+    }
+  }],
+  ["no-ringeriksbadet", {
+    website: "https://ringeriksbadet.no/",
+    url: "https://ringeriksbadet.no/fasiliteter/badstu-og-garderober/",
+    title: "Badstu og garderober - Ringeriksbadet",
+    heading: "Badstu og garderober",
+    proof: {
+      sauna: "fellesbadstue på hele 15 m²",
+      accessible: "handicap-garderobe med et godt utvalg av assisterende hjelpemidler"
+    }
+  }],
+  ["no-ringeriksbadet", {
+    website: "https://ringeriksbadet.no/",
+    url: "https://ringeriksbadet.no/fasiliteter/bassengene/",
+    title: "Bassengene - Ringeriksbadet",
+    heading: "Bassengene",
+    proof: {
+      divingTower: "et 5 meter høyt stupetårn"
+    }
+  }],
+  ["no-holmestrand-svommehall", {
+    url: "https://www.holmestrandif.no/svomming/",
+    title: "Svømming - Holmestrand IF",
+    proof: {
+      sauna: "Badstu 40 kr",
+      classes: "Voksen svøm Svømmekurs og Trim for voksne"
+    }
+  }],
+  ["no-bakkenteigen-svommehall", {
+    url: "https://www.ssn.no/trening/vestfold/studentidrettssenteret-i-vestfold",
+    title: "SSN Studentidrettssenter Vestfold - SSN",
+    proof: {
+      gym: "Med treningssenter, padelbane og svømmehall på campus"
+    }
+  }],
+  ["no-hoyangerbadet", {
+    website: "https://www.hoyanger.kommune.no/hoyangerbadet/",
+    url: "https://www.hoyanger.kommune.no/hoyangerbadet/fasilitetar/utebasseng.27793.aspx",
+    title: "Utebasseng - Høyanger",
+    heading: "Utebasseng",
+    proof: {
+      cafe: "anna godt ein får kjøpt i kaféen."
     }
   }],
 ];

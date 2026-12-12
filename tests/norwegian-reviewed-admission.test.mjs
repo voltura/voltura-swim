@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import catalogue from "../public/pilots/no/catalog.v1.json" with { type: "json" };
-import { norwegianTariffRoute, verifyNorwegianTariff } from "../scripts/norwegian-reviewed-admission.mjs";
+import { norwegianTariffFingerprint, norwegianTariffRoute, verifyNorwegianTariff } from "../scripts/norwegian-reviewed-admission.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { fetchNordicSource } from "../scripts/nordic-source-resilience.mjs";
 
@@ -11,17 +11,52 @@ const subset = (...ids) => structuredClone({ ...catalogue, cardThumbnails: undef
 const offer = facility => facility.sections[0].admission[0];
 const bergen = ["no-garnes", "no-ortun", "no-slatthaughallen", "no-stemmemyren-svommehall", "no-astveit-svommehall"];
 
-test("Norwegian admission planning includes shared tariffs, both posters and the separate Nordnes Christmas notice", async () => {
+test("Norwegian admission planning includes shared tariffs, three posters and the separate Nordnes Christmas notice", async () => {
   const calls = [];
   await refreshNordicCatalogue(catalogue, { now, plan(id, field, adapter, url) {
     if (field === "admission") calls.push({ id, adapter, url });
   }, download: assert.fail, fetchImpl: assert.fail });
-  assert.equal(new Set(calls.map(x => x.id)).size, 25);
-  assert.equal(calls.filter(x => x.adapter === "norwegianTariffPoster").length, 2);
+  assert.equal(new Set(calls.map(x => x.id)).size, 44);
+  assert.equal(calls.filter(x => x.adapter === "norwegianTariffPoster").length, 3);
   assert.equal(calls.filter(x => x.id === "no-nordnes-sjobad").length, 2);
   assert.deepEqual(calls.filter(x => bergen.includes(x.id)).map(x => x.id).sort(), [...bergen].sort());
   assert.equal(new Set(calls.filter(x => bergen.includes(x.id)).map(x => x.url)).size, 1);
   assert.ok(calls.every(x => x.id !== "no-hotel-norge-pool-spa"));
+});
+
+test("second tariff batch excludes seasonal, blocked and sibling venues", () => {
+  const planned = catalogue.facilities.filter(f => norwegianTariffRoute(f, now)).map(f => f.id);
+  for (const id of ["no-oltedal-svommehall", "no-oppkok-drammen", "no-bolgen-badebyen-drobak", "no-elverum-svommehall"])
+    assert.ok(planned.includes(id), id);
+  for (const id of ["no-algard-svommehall", "no-oppkok-valldal", "no-tafjord-friluftsbad", "no-raholt-bad"])
+    assert.ok(!planned.includes(id), id);
+  const elverum = subset("no-elverum-svommehall").facilities[0];
+  assert.match(offer(elverum).terms[0], /kortet og legitimasjon/u);
+  offer(elverum).terms[0] = offer(elverum).terms[0].replace(" og legitimasjon", "");
+  assert.equal(norwegianTariffRoute(elverum, now), undefined);
+});
+
+test("only the reviewed Gjesdal price and relocation accordion answers enter the page fingerprint", () => {
+  const venue = subset("no-oltedal-svommehall").facilities[0];
+  const row = (key, title, answer) => '<div class="faq" data-id="faqsporsmal-' + key + '">' +
+    '<div class="divFaqSporsmal">' + title + '</div><div class="divFaqSvar" aria-hidden="true">' + answer + '</div></div>';
+  const html = "<main>" + row(1579, "Publikumsbading - Åpningstider", "Flyttet til Oltedal") +
+    row(1108, "Priser", "Barn kr. 40,- pr. parti.") + row(1105, "Annet", "Ukjent") + "</main>";
+  const digest = source => norwegianTariffFingerprint(venue, source).page;
+  assert.notEqual(digest(html), digest(html.replace("40,-", "50,-")));
+  assert.notEqual(digest(html), digest(html.replace("Oltedal", "Ålgård")));
+  assert.equal(digest(html), digest(html.replace("Ukjent", "Endret")));
+  assert.throws(() => digest(html.replace("1108", "1109")), /accordion changed/u);
+  assert.throws(() => digest(html + html), /accordion changed/u);
+});
+
+test("Drammen slot availability is independent from its reviewed private hire rate", () => {
+  const venue = subset("no-oppkok-drammen").facilities[0];
+  const html = '<main>Privat booking for kr 600,-<section id="ledige-tider">Sanntid fra Periode 4 plasser ledig</section></main>';
+  const digest = source => norwegianTariffFingerprint(venue, source).page;
+  assert.notEqual(digest(html), digest(html.replace("600", "700")));
+  assert.equal(digest(html), digest(html.replace("4 plasser", "3 plasser")));
+  assert.throws(() => digest(html.replace("4 plasser", "500 kr")), /booking terms changed/u);
 });
 
 test("Norway tariffs require exact venue and prices, wait 12 hours and retire before New Year", () => {
@@ -104,6 +139,6 @@ test("live Norwegian tariff replay requires every referenced page and poster", {
     }
     count++;
   }
-  assert.equal(count, 25);
-  assert.equal(pages.size, 22);
+  assert.equal(count, 44);
+  assert.equal(pages.size, 41);
 });

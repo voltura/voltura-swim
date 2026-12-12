@@ -96,6 +96,33 @@ function tafjord() {
   return { closed: "Tafjord friluftsbad er berre ope i juni, juli og august." };
 }
 
+function remmen() {
+  const late = day(1020, 1200), entry = [late, day(900, 1080), late, day(720, 1080), late, day(600, 900), []];
+  const week = entry.map(row => row.map(slot => ({ ...slot, end: slot.end + 40 })));
+  return { week, entry, notes: ["Badetid 60 minutter. Barn har innslipp kl. 17–19 mandag, onsdag og fredag, kl. 16–18 tirsdag."],
+    exceptions: holidayUnknown() };
+}
+
+function holmestrand() {
+  return { week: [[], [], [], [], day(1020, 1230), day(735, 1050), []],
+    entry: [[], [], [], [], day(1020, 1200), day(735, 1020), []],
+    notes: ["Fellesbad. Billettsalget slutter 60 minutter og badetiden 30 minutter før stengetid."] };
+}
+
+function sanitetsbadet() {
+  const visit = end => [time(1020, 1095), time(1095, end, "For voksne over 16 år.")];
+  const sessions = end => [[], visit(end), [], visit(end), [], [], []];
+  return { week: sessions(1170), entry: sessions(1110), notes: ["Siste innslipp kl. 18.30."] };
+}
+
+function sunnmore() {
+  const morning = time(390, 510), all = time(900, 1200), adult = time(1200, 1260, "Vaksenbading.");
+  const weekend = day(600, 1080);
+  return { week: [[morning, all, time(1200, 1320, "Damebading.")], [all, time(1200, 1320, "Vaksenbading.")],
+    [morning, all, adult], [morning, time(750, 840, "Seniorbading."), all, adult], [all, adult], weekend, weekend],
+    notes: ["Vassgymnastikk er ikkje med i opningstidene."] };
+}
+
 function edition(id, code, name, website, title, hash, through, schedule, page = website) {
   return {
     id, through, schedule, url: key => key === id ? page : undefined,
@@ -173,4 +200,22 @@ export const norwayAuditPools = [
     "https://www.grimstad.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/",
     "Grimstad svømmehall - Grimstad kommune",
     "0c5852d9b967fd16b060812dafcd2a8a63960a9f4f01576bf81bcb415061d1d3", "2027-01-31", grimstad),
+  edition("no-remmen-svommehall", "3101", "Remmen svømmehall",
+    "https://www.halden.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/idrettsanlegg/remmen-svommehall/",
+    "Remmen svømmehall - Halden kommune",
+    "e4a33cf70f395c071393825d73c804cd69e5b2011e4912a4d2cc391d39320a00", "2027-01-31", remmen),
+  edition("no-holmestrand-svommehall", "3903", "Holmestrand svømmehall",
+    "https://www.holmestrandif.no/svomming/",
+    "Svømming - Holmestrand IF",
+    "5453c87ee1288c42570a2f26dfbf05be6252aefc336645f9edcdc4e9c12db0f0", "2026-12-19", holmestrand),
+  edition("no-sanitetsbadet-hammerfest", "5603", "Sanitetsbadet",
+    "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/",
+    "Sanitetsbadet - Hammerfest kommune",
+    "3f52829942fe7ca157b0a1b58585a028f086ca3eb8564c93c79870d7c518c1a8", "2026-12-18", sanitetsbadet,
+    "https://hammerfest.kommune.no/tjenester/kultur-fritid-friluftsliv/kff/svommehaller/sanitetsbadet/"),
+  edition("no-sunnmorsbadet-fosnavag-as", "1515", "Sunnmørsbadet Fosnavåg",
+    "https://www.sunnmorsbadet.no/",
+    "OPNINGSTIDER | Sunnmørsbadet",
+    "d5cf07420c6017355b4fcbacf811ce9606f51b5d4ad6c4775376eb2cbe839d78", "2026-12-18", sunnmore,
+    "https://www.sunnmorsbadet.no/opningstider"),
 ];
