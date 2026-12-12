@@ -10716,5 +10716,14 @@
       "caption": "Undervisningsbassängen",
       "cover": false
     }
+  ],
+  "no-svommehallen-gol": [
+    {
+      "url": "https://www.fritidhallingdal.no/wp-content/uploads/2021/01/Fra-Hallingsvom-november-2019-1024x580.jpeg",
+      "source": "https://www.fritidhallingdal.no/aktivitet/gol-il-svomming/",
+      "publisher": "Gol IL – Svømming / Fritid Hallingdal",
+      "caption": "Starten under Hallingsvøm i Gol, november 2019",
+      "cover": true
+    }
   ]
 }

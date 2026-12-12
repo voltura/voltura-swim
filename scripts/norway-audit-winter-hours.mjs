@@ -55,6 +55,47 @@ function hovden() {
       change(29, 29, long), change(30, 30, early), change(31, 1, weekend), change(2, 3, long)] };
 }
 
+function uenes() {
+  const adults = day(1080, 1260, "Voksne");
+  const family = day(720, 1020, "Familiebading");
+  return { week: [adults, [], adults, day(1080, 1260, "Familiebading"), adults, family, family],
+    exceptions: holidayUnknown() };
+}
+
+function fyresdal() {
+  const evening = day(1020, 1260);
+  return { week: [[], [], evening, [], evening, day(660, 900), []], exceptions: holidayUnknown() };
+}
+
+function gol() {
+  const evening = [time(1020, 1140, "Familiebading"), time(1140, 1260, "Mosjonistar")];
+  // The municipality explicitly closes ISO weeks 52 and 53 of the 2026 season.
+  return { week: [[], evening, [], evening, [], day(660, 900), []], exceptions: [change(21, 3)] };
+}
+
+function tropicana() {
+  // The ordinary table and older footnote disagree about unstaffed weekdays.
+  const week = [null, null, null, null, day(900, 1110), day(600, 1110), day(600, 990)];
+  const entry = week.map(row => row?.map(slot => time(slot.start, slot.end - 30)) ?? null);
+  return { week, entry, exceptions: holidayUnknown(),
+    notes: ["Billettluken stenger én time før anlegget. Alle må gå i garderoben 30 minutter før stengetid.",
+      "Uteparken åpner igjen 26. juni 2027. Skliene kan stenge ved kulde."] };
+}
+
+function grimstad() {
+  // Ticket desk closes first. Water access continues for 40 more minutes.
+  const regular = day(1050, 1290), weekend = day(600, 960);
+  const entry = [[], regular, regular, regular, [time(930, 1050, "Voksensvømming"), ...regular], weekend, weekend];
+  const week = entry.map(row => row.map((slot, i) => i === row.length - 1 ? time(slot.start, slot.end + 40) : slot));
+  return { week, entry, exceptions: [change(24, 26), change(31, 1)],
+    notes: ["Billetten gjelder én time. Bassengtiden slutter 40 minutter etter at billettluka stenger."] };
+}
+
+function tafjord() {
+  // June–August seasonal pool. This covers the winter review only.
+  return { closed: "Tafjord friluftsbad er berre ope i juni, juli og august." };
+}
+
 function edition(id, code, name, website, title, hash, through, schedule, page = website) {
   return {
     id, through, schedule, url: key => key === id ? page : undefined,
@@ -72,7 +113,8 @@ function edition(id, code, name, website, title, hash, through, schedule, page =
         createHash("sha256").update(body).digest("hex") !== hash) {
         throw Error(id + " winter timetable or identity needs review");
       }
-      const { week, entry, exceptions, notes = [] } = schedule();
+      const { week, entry, exceptions, notes = [], closed } = schedule();
+      if (closed) return { closure: { from, to: through, text: closed, url: page } };
       const period = { validFrom: from, validTo: through, notes, source };
       const hours = [{ kind: "swim", label: name, facilityOnly: true, week, ...period }];
       if (entry) hours.push({ kind: "entry", label: "Billettsalg", week: entry, ...period });
@@ -107,4 +149,28 @@ export const norwayAuditPools = [
     "https://hovden.com/hovden-fjellbad",
     "Hovden Fjellbad | Hovden.com",
     "4d675d841508a8f86bd19f9d6519cba36312b655818272ed8da76ed7c15370b3", "2027-01-03", hovden),
+  edition("no-tafjord-friluftsbad", "1578", "Tafjord friluftsbad",
+    "https://www.fjord.kommune.no/tenester/kultur-idrett-og-fritid/tafjord-friluftsbad/",
+    "Tafjord friluftsbad - Fjord kommune",
+    "97be8359d1b7e132346d7404e44d61a74568566cb9a43d472334a6c60c1dbd93", "2027-01-31", tafjord),
+  edition("no-ueneshallen", "4207", "Ueneshallen",
+    "https://www.flekkefjord.kommune.no/tjenester/kultur-idrett-og-fritid/idrett-og-friluftsliv/idrettsanlegg/svommehall/",
+    "Svømmehall - Flekkefjord kommune",
+    "1ede9833210d79099333e6cb16177da7449fff0e4a01fb7093d2bdbe50cf3bf8", "2027-01-31", uenes),
+  edition("no-fyresdal-symjehall", "4032", "Fyresdal Symjehall",
+    "https://www.fyresdal.kommune.no/tenester/kultur-idrett-og-fritid/symjehall",
+    "Symjehall - FYRESDAL KOMMUNE",
+    "3e63a8d03895b4b447f73050465c007f3460a964102fa123ace51e1b90158875", "2027-01-31", fyresdal),
+  edition("no-svommehallen-gol", "3324", "Svømmehallen Gol",
+    "https://gol.kommune.no/meny/kultur-fritid-og-aktivitet/offentleg-bading/",
+    "Offentleg bading (Symjehallen) - Gol kommune",
+    "06016ce46a46828650c38725a1d0cbf72e414585651bbef9a91279098e802fb2", "2027-01-31", gol),
+  edition("no-tropicana-badeland", "3324", "Tropicana Badeland",
+    "https://pers.no/tropicana-badeland/",
+    "Tropicana Badeland – Pers Hotell",
+    "ee6015675e3637dc5cab768e6b681f3c8688dc051a86a2f2718e5f41babbf247", "2027-01-31", tropicana),
+  edition("no-grimstad-svommehall", "4202", "Grimstad svømmehall",
+    "https://www.grimstad.kommune.no/tjenester/kultur-idrett-og-fritid/svommehall/",
+    "Grimstad svømmehall - Grimstad kommune",
+    "0c5852d9b967fd16b060812dafcd2a8a63960a9f4f01576bf81bcb415061d1d3", "2027-01-31", grimstad),
 ];

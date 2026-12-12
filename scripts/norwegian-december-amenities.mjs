@@ -419,7 +419,9 @@ export const norwegianDecemberPages = [
     url: "https://pers.no/tropicana-badeland/",
     title: "Tropicana Badeland – Pers Hotell",
     proof: {
-      hotTub: "i boblebadet kan du synke ned i varmen"
+      hotTub: "i boblebadet kan du synke ned i varmen",
+      cafe: "Tropicana Kiosken. Her er det salg av enkel varmmat, is, snacks og diverse drikke.",
+      relaxArea: "Palmehagen er stedet for deg som ønsker å koble av i rolige omgivelser."
     }
   }],
   ["no-tynset-svommehall", {
@@ -568,6 +570,95 @@ export const norwegianDecemberPages = [
     heading: "Terapibassenget",
     proof: {
       accessible: "Vi har handikapheis som kan løfte personer med behov ut i bassenget."
+    }
+  }],
+  // Municipality audit, Drammen through Grimstad.
+  ["no-bolgen-badebyen-drobak", {
+    website: "https://bolgenbad.no/",
+    url: "https://bolgenbad.no/bolgen-bad/",
+    title: "Bølgen bad - bad for alle | Bølgen bad & aktivitetssenter | Drøbak",
+    heading: "Bad og basseng på Bølgen",
+    proof: {
+      accessible: "rampe og heis for rullestol."
+    }
+  }],
+  ["no-drammensbadet", {
+    website: "https://drammensbadet.no/",
+    url: "https://drammensbadet.no/velvaere/",
+    title: "Velvære - Drammensbadet",
+    heading: "Velvære på Drammensbadet",
+    proof: {
+      sauna: "tørrbadstue, dampbadstue og infrarød badstue",
+      hotTub: "boblebad, kaldkulp, tørrbadstue"
+    }
+  }],
+  ["no-drammensbadet", {
+    website: "https://drammensbadet.no/",
+    url: "https://drammensbadet.no/praktisk-informasjon/tilgjengelighet/",
+    title: "Tilgjengelighet - Drammensbadet",
+    heading: "Tilgjengelighet",
+    proof: {
+      accessible: "rullestolramper til bassengene"
+    }
+  }],
+  ["no-eknes-svommehall", {
+    url: "https://drammensbadet.no/eknes-svommehall/",
+    title: "Eknes Svømmehall - Drammensbadet",
+    heading: "Eknes Svømmehall",
+    proof: {
+      classes: "Fredag – kl 11.30 – 12.15 Vanngymnastikk"
+    }
+  }],
+  ["no-kongstenbadet", {
+    url: "https://www.fredrikstad.kommune.no/tjenester/idrett-aktivitet-og-friluftsliv/svoemmehaller/kongstenbadet-svoemmehall/",
+    title: "Fredrikstad kommune - Kongstenbadet svømmehallKongstenbadet svømmehall",
+    heading: "Kongstenbadet svømmehall",
+    proof: {
+      classes: "Aquagym i den grunne delen av lekebanen"
+    }
+  }],
+  ["no-frolandia-bad", {
+    website: "https://www.froland.kommune.no/frolandia/",
+    url: "https://www.froland.kommune.no/frolandia/trening/fasiliteter/",
+    title: "Frolandia Trening - Frolandia",
+    heading: "Frolandia Trening",
+    proof: {
+      gym: "Ved Froland IdrettsAnlegg finner du Treningssenter og Frisklivssentral."
+    }
+  }],
+  ["no-frolandia-bad", {
+    website: "https://www.froland.kommune.no/frolandia/",
+    url: "https://www.froland.kommune.no/frolandia/bad/fasiliteter/stupetarn/",
+    title: "Stupetårn - Frolandia",
+    heading: "Stupetårn",
+    proof: {
+      divingTower: "I Frolandia har vi tre stupetårn med 1, 3 og 5 meters stupebrett."
+    }
+  }],
+  ["no-frolandia-bad", {
+    website: "https://www.froland.kommune.no/frolandia/",
+    url: "https://www.froland.kommune.no/frolandia/bad/kurs-og-aktiviteter/crawl/",
+    title: "Lyst til å lære crawl? - Frolandia",
+    heading: "Lyst til å lære crawl?",
+    proof: {
+      classes: "Crawlkurset passer for deg over 18 år som kan svømme"
+    }
+  }],
+  ["no-frolandia-bad", {
+    website: "https://www.froland.kommune.no/frolandia/",
+    url: "https://www.froland.kommune.no/frolandia/bad/kurs-og-aktiviteter/babysvomming/",
+    title: "Babysvømming - Frolandia",
+    heading: "Babysvømming",
+    proof: {
+      babysim: "Babysvømming NybegynnerVideregående"
+    }
+  }],
+  ["no-svommehallen-gol", {
+    url: "https://gol.kommune.no/meny/kultur-fritid-og-aktivitet/offentleg-bading/",
+    title: "Offentleg bading (Symjehallen) - Gol kommune",
+    heading: "Offentleg bading (Symjehallen)",
+    proof: {
+      sauna: "Det er 1 badstove i kvar garderobe."
     }
   }],
 ];
