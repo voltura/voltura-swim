@@ -59,11 +59,27 @@ function programme(id, url, title, through, read, options = {}) {
         verify(typeof pageHtml === "string" && pageHtml.length > 0, "page missing");
         const $ = load(pageHtml);
         const canonical = $('head link[rel="canonical"]');
+        // httpCanonical (Blogger): fetched over https, declares an
+        // http canonical. Only the expected canonical string is
+        // relaxed to the http form of the same URL; nothing is
+        // fetched over http and an https/foreign canonical fails.
+        const expectedCanonical = options.httpCanonical
+          ? pageUrl.replace(/^https:/u, "http:") : pageUrl;
+        // relativeCanonical (Radalla): the page declares its canonical
+        // as a root-relative path; resolve it against the fetched URL
+        // and still require the exact same absolute URL.
+        const declaredCanonical = canonical.length === 1
+          ? new URL(canonical.attr("href"), options.relativeCanonical ? pageUrl : undefined).href
+          : undefined;
+        // extraBareIdentity (Radalla aukioloajat): the extra page
+        // declares no canonical; title-only identity for that page,
+        // main page keeps its canonical check.
+        const bareIdentity = pageUrl === url ? options.bareIdentity : (options.extraBareIdentity ?? options.bareIdentity);
         verify(source.url === url && !$('meta[http-equiv="refresh" i]').length &&
-          (options.bareIdentity
+          (bareIdentity
             ? canonical.length === 0 && $('link[rel="canonical"]').length === 0 &&
               $("head > title").length === 1 && normalized($("head > title").first().text()) === pageTitle
-            : canonical.length === 1 && new URL(canonical.attr("href")).href === pageUrl &&
+            : canonical.length === 1 && declaredCanonical === expectedCanonical &&
               normalized($("head > title").first().text()) === pageTitle), "page identity");
         $("br,p,li,h1,h2,h3,h4,div,td,th").each((_,e)=>{$(e).before(" ").after(" ");});
         const footer = normalized($("footer").text());
@@ -650,13 +666,14 @@ const eura = programme("fi-euran-uimahalli",
 // verified 2026-12-12); Mon/Wed evenings org shifts, Fri/Sat rental.
 const paimioSauna = programme("fi-maauimalan-sauna-paimio",
   "https://www.paimio.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/ulkoliikunta/uimarannat/maauimalan-sauna/",
-  "Maauimalan sauna - Paimio", "2027-01-03", ({text, verify, group}) => {
+  "Maauimalan sauna - Paimio", "2027-01-06", ({text, verify, group}) => {
     verify(text.includes("Kaupungin avoimet saunavuorot Maanantai klo 14.00-16.00 Tiistai klo 16.00-21.30 Keskiviikko klo 9.00-13.00 Torstai klo 16.00-21.30 Sunnuntai klo 9.00-13.00 ja klo 16.00-21.30") &&
       text.includes("ke 23. 12. kaupungin avoin saunavuoro klo 9.00-13.00, ei järjestöjen vuoroja") &&
       text.includes("to 24.- la 26.12. sauna suljettu jouluna") &&
       text.includes("to 31.12.- la 2.1. sauna suljettu vuoden vaihteessa") &&
       text.includes("su 3.1. avoinna normaalisti, kaupungin avoin saunavuoro") &&
       text.includes("ma 4.1. alkaen auki vuorojen 2027 mukaisesti") &&
+      text.includes("ke 6.1. avoinna normaalisti loppiaisena") &&
       text.includes("Perjantaisin ja lauantaisin sauna-, pukuhuone- ja takkahuonetiloja voi varata"));
     return {hours:[{...group(["14-16","16-21.30","9-13","16-21.30","","","9-13,16-21.30"],
         "Kaupungin avoin saunavuoro","entry"),
@@ -664,6 +681,239 @@ const paimioSauna = programme("fi-maauimalan-sauna-paimio",
       exceptions:exceptionListForKind(new Map([
         ["2026-12-23",day("9-13")],["2026-12-24",[]],["2026-12-25",[]],
         ["2026-12-26",[]],["2026-12-31",[]],["2027-01-01",[]],["2027-01-02",[]],
-      ]),finHolidayDays,from,"2027-01-03","entry")};
+        ["2027-01-06",day("9-13")],
+      ]),finHolidayDays,from,"2027-01-06","entry")
+        // 4-5.1.2027 shifts unpublished (2027 vuorot): unconfirmed, not
+        // the 2026 week; 6.1. confirmed normal Wednesday 9-13.
+        .concat(["2027-01-04","2027-01-05"].map(from=>({from,to:from,kind:"entry",unconfirmed:true})))
+        .sort((a,b)=>a.from.localeCompare(b.from))};
   });
-export const publicAdditions = [ikaalinen,kihnio,loviisa,turku,rateva,saari,yrjo,lainesauna,olosauna,kotiharju,kulttuurisauna,kuuma,rajaportti,kaupinoja,jurttasauna,loyly,baseEatHeat,rantamakasiini,allas,forumSauna,eura,paimioSauna];
+
+// Pappilanniemi (Hattula) Wed/Sun sauna, raw-verified 2026-12-12; no
+// season dates or holiday programme, edition caps 2027-02-28.
+const pappilanniemi = programme("fi-pappilanniemen-avantouintipaikka-hattula",
+  "https://hattula.fi/palvelut/vapaa-aika/liikunta/talviliikunta/talviuinti/",
+  "Talviuinti, Pappilanniemen avantouintipaikka - Hattula.fi", "2027-02-28",
+  ({text, verify, group}) => {
+    verify(text.includes("Sauna ja pukuhuoneet ovat avoinna uimareita varten keskiviikkoisin kello 17.00-21.00 ja sunnuntaisin kello 16.00-21.00, sekä satunnaisesti erikseen ilmoitettuina ajankohtina.") &&
+      text.includes("Tilojen käyttö edellyttää kausimaksun (80 €) maksamista. Kausimaksu on henkilökohtainen. Saunalle on lisäksi myynnissä kertalippuja 5 € hintaan.") &&
+      text.includes("Ilman sisätilojen käyttöä uimaan voi mennä milloin tahansa.") &&
+      text.includes("Saunaa ei vuokrata yksityiskäyttöön.") &&
+      !/joulu|poikkeus|suljettu|kiinni|peruttu|loppiainen|uudenvuod/iu.test(text));
+    return {hours:[{...group(["","","17-21","","","","16-21"],"Yleinen saunavuoro","entry"),
+        notes:["Kauden päättymistä ei ole julkaistu — tarkista helmikuussa.",
+               "Lisäksi satunnaisia saunavuoroja erikseen ilmoitettuina ajankohtina (talviuintipaikan Facebook)."]}],
+      exceptions:exceptionListForKind(new Map(),finHolidayDays,from,epiphany,"entry")};
+  }, {seedUrls:["https://www.suomi.fi/palvelut/palvelupiste/pappilanniemen-avantouintipaikka-hattulan-kunta/da4a60b6-6351-4de7-853b-a19af3a3eea8"]});
+// Lauteet winter week + summer Fri-Sun, raw-verified 2026-12-12; price
+// pinned, holidays unconfirmed, Monday suljettu is the anchor itself.
+const lauteet = programme("fi-avantosauna-lauteet-siilinjarvi",
+  "https://lauteetsauna.fi/ohjeet-saunomaan-tulijalle/",
+  "Ohjeet saunomaan tulijalle - Avantosauna Lauteet - Yleinen sauna Siilinjärvi",
+  "2027-08-31", ({text, verify, group}) => {
+    verify(text.includes("Sauna on auki ja lämpimänä ti-pe klo 16-22, viikonloppuisin klo 13-22. Maanantaisin sauna on suljettu huoltoa ja yksityistilaisuuksia varten.") &&
+      text.includes("Kesä-, heinä- ja elokuussa saunan yleisövuorot ovat pe-su klo 16-22. Kesällä saunaan pääsee kertamaksulla, jäsenyys ei ole voimassa kesällä.") &&
+      text.includes("Kausijäsenyys on voimassa talviuintikauden ajan (syyskuu–toukokuu). Kertalippuja voi ostaa ympäri vuoden. Kertalipun hinta on 10,90€.") &&
+      text.includes("Aukioloaikojen ulkopuolella saunaa voi varata yksityiskäyttöön 100€/h. Kysy vapaita yksityisvuoroja info@lauteetsauna.fi") &&
+      !/joulu|uudenvuod|loppiainen|poikkeus|peruttu|kiinni/iu.test(text));
+    return {hours:[
+      {...group(["","16-22","16-22","16-22","16-22","13-22","13-22"],"Yleinen saunavuoro","entry"),
+        validTo:"2027-05-31",
+        notes:["Talviuintikausi syyskuu–toukokuu; maanantaisin suljettu huoltoa ja yksityistilaisuuksia varten."]},
+      {...group(["","","","","16-22","16-22","16-22"],"Yleinen saunavuoro (kesä)","entry"),
+        validFrom:"2027-06-01",validTo:"2027-08-31",
+        notes:["Kesä–elokuussa vain kertamaksu, kausijäsenyys ei voimassa."]}],
+      exceptions:exceptionListForKind(new Map(),finHolidayDays,from,epiphany,"entry")};
+  }, {seedUrls:["https://lauteetsauna.fi/"],
+      previousNotes:[["Ti–pe klo 16–22, la–su klo 13–22 talviuintikaudella 1.9.–31.5. Muina aikoina yksityisvaraus. Joulunajan poikkeuksia ei ole julkaistu — tarkista 20.–22.12."]]});
+
+// Veteraanimaja (Iitti) winter/summer sauna, raw-verified 2026-12-12;
+// price pairs unlabelled on page, price-pin 9,08 only.
+const veteraanimaja = programme("fi-veteraanimajan-sauna-iitti",
+  "https://www.iitti.fi/vapaa-aika-ja-hyvinvointi/ulkoilu-ja-luonto/avantouinti-ja-yleiset-saunat/",
+  "Avantouinti ja yleiset saunat | Iitin kunta", "2027-09-30", ({text, verify, group}) => {
+    verify(text.includes("Veteraanimajan saunojen yleisövuorot ovat talviaikana (1.10.–31.5.) maanantaisin, keskiviikkoisin, torstaisin ja lauantaisin. Saunat lämpenevät klo 16–20.") &&
+      text.includes("Kesäaikana (1.6.–30.9.) sauna lämpenee keskiviikkoisin klo 17–21.") &&
+      text.includes("Veteraanimajalla saunomiseen yleisinä aukioloaikoina tarvitaan joko kertalippu tai avainkortti.") &&
+      text.includes("Saunoja Veteraanimajalla on kaksi: isompi ja pienempi") &&
+      text.includes("9,08") &&
+      !/joulu|poikkeus|suljettu|kiinni|peruttu|loppiainen|uudenvuod/iu.test(text));
+    return {hours:[
+      {...group(["16-20","","16-20","16-20","","16-20",""],"Yleinen saunavuoro","entry"),
+        validTo:"2027-05-31",notes:["Talviaika 1.10.–31.5.; kertalippu tai avainkortti Iitti-pisteestä."]},
+      {...group(["","","17-21","","","",""],"Yleinen saunavuoro (kesä)","entry"),
+        validFrom:"2027-06-01",validTo:"2027-09-30",notes:["Kesäaika 1.6.–30.9."]}],
+      exceptions:exceptionListForKind(new Map(),finHolidayDays,from,epiphany,"entry")};
+  }, {seedUrls:["https://www.suomi.fi/palvelut/palvelupiste/veteraanimaja-iitin-kunta/43440522-f9e4-4a9d-b8c7-dc0c6350d2b3"]});
+// Kontiolahti (Blogger, raw-verified 2026-12-12): both pages declare
+// an http canonical while fetched over https (httpCanonical; the
+// fi-public-filters route already pins the same http canonical).
+// Dec-Apr Tue/Thu 17-20 Sat 15-20, May Tue/Thu/Sat 17-20; summer
+// Tue-only months are not enumerated on the page, so the summer
+// sentence is pinned as a trap and no summer programme is emitted —
+// edition expiry 2027-05-31 forces the summer review. Hinnasto
+// extra page price-pins the seed admission (6/1/2 EUR, list
+// 1.9.2026-31.8.2027); a price change throws for review. No holiday
+// programme published: finHolidayDays stay unconfirmed. The one
+// "joulu" in the text is inside the season anchor, count-pinned.
+const kontiolahti = programme("fi-kontiolahden-avantouimarit",
+  "https://kontiolahdenavantouimarit.blogspot.com/p/yleista.html",
+  "Kontiolahden Avantouimarit: Yleistä", "2027-05-31",
+  ({text, extraText, verify, group}) => {
+    verify(text.includes("Sauna on avoinna:") &&
+      text.includes("loka-marras ja toukokuussa sauna lämmin tiistaisin, torstaisin ja lauantaisin klo 17-20 ja joulu-huhtikuussa tiistaisin ja torstaisin klo 17-20 sekä lauantaisin klo 15-20") &&
+      text.includes("Kesällä sauna lämmin tiistaisin klo 17.00-20.00.") &&
+      text.includes("Saunaa voi vuokrata yksityiskäyttöön, yleisten vuorojen ulkopuolella.") &&
+      (text.match(/joulu/giu) ?? []).length === 1 &&
+      !/poikkeus|suljettu|kiinni|peruttu|loppiainen|uudenvuod|huolto/iu.test(text));
+    verify(extraText.includes("HINNASTO 1.9.2026– 31.8.2027") &&
+      extraText.includes("Yleisien vuorojen aikana vierailijan saunamaksu on 6 €.") &&
+      extraText.includes("Lapsi 5 – 15 v aikuisen seurassa 1 €.") &&
+      extraText.includes("Suihku yleisillä vuoroilla 2 €/ henkilö, myös jäsenet.") &&
+      !/joulu|poikkeus|suljettu|kiinni|peruttu|loppiainen|uudenvuod|huolto/iu.test(extraText), "hinnasto");
+    return {hours:[
+      {...group(["","17-20","","17-20","","15-20",""],"Yleinen saunavuoro","entry"),
+        validTo:"2027-04-30",
+        notes:["Joulu–huhtikuussa ti ja to klo 17–20, la klo 15–20. Joulunajan poikkeuksia ei ole julkaistu — tarkista 20.–22.12."]},
+      {...group(["","17-20","","17-20","","17-20",""],"Yleinen saunavuoro","entry"),
+        validFrom:"2027-05-01",validTo:"2027-05-31",
+        notes:["Toukokuussa ti, to ja la klo 17–20. Kesällä yleisövuoro tiistaisin klo 17–20; kesäkuukausia ei ole eritelty — tarkista huhtikuussa."]}],
+      exceptions:exceptionListForKind(new Map(),finHolidayDays,from,epiphany,"entry")};
+  }, {httpCanonical:true,
+      extraUrl:"https://kontiolahdenavantouimarit.blogspot.com/p/hinnasto.html",
+      extraTitle:"Kontiolahden Avantouimarit: Hinnasto",
+      seedUrls:["https://visitkontiolahti.fi/wp-content/uploads/2026/04/Kontiolahti-matkailuesite-sahkoinen-1.pdf#page=4"],
+      previousNotes:[["Sauna lämmin joulu–huhtikuussa ti ja to klo 17–20, la klo 15–20 (Visit Kontiolahti -esite); tarkkaa kauden päättymispäivää ei ole julkaistu — tarkista tammikuussa."]]});
+// Kyrön maauimala (Pöytyä) volunteer winter swim, municipal page
+// raw-verified 2026-12-12; no price/season end, sauna use on the
+// public shift unpublished, 25.12 + 1.1 (programme days) unconfirmed.
+const kyro = programme("fi-kyron-maauimala",
+  "https://www.poytya.fi/voi-hyvin/liikunta/talviuintipaikat/",
+  "Talviuintipaikat | Pöytyän kunta", "2027-02-28", ({text, verify, group}) => {
+    verify(text.includes("Vapaaehtoisten ylläpitämä Kyrön maauimala Tiistaisin ja perjantaisin klo 17.30-21.00 Ollilantie 12, 21800 Kyrö Kyrön Seudun Kyläyhdistys") &&
+      text.includes("kylmän veden aikaan") &&
+      !/joulu|uudenvuod|loppiai|suljettu|poikkeus|peruttu|kiinni/iu.test(text));
+    return {hours:[{...group(["","17.30-21","","","17.30-21","",""],
+        "Yleinen talviuintivuoro","entry"),
+        notes:["Vapaaehtoisten ylläpitämä talviuintivuoro ti ja pe klo 17.30–21 kylmän veden aikaan (Pöytyän kunta). Vuoron hintaa ei ole julkaistu.",
+               "Kauden päättymistä ei ole julkaistu — tarkista helmikuussa. Saunan käytöstä yleisellä vuorolla ei ole julkaistua tietoa."]}],
+      exceptions:["2026-12-25","2027-01-01"].map(from=>({from,to:from,kind:"entry",unconfirmed:true}))};
+  }, {seedUrls:["https://kyronseudunkylayhdistys.yhdistysavain.fi/maauimala/"]});
+// Rukatonttu (Kuusamo) daily public sauna, raw-verified
+// 2026-12-12 on the homepage and dually on /sauna/ (extraUrl:
+// "Yleinen saunavuoro kaikille joka päivä klo 17-21:00, 18€/hlö").
+// Christmas unpublished: 24-26.12, 1.1, 6.1 unconfirmed,
+// 23 + 31.12 normal weekdays.
+const rukatonttu = programme("fi-rukatonttu-kuusamo",
+  "https://rukatonttu.fi/",
+  "Hotelli-ravintola Rukatonttu – Hotelli-ravintola, saunat+avanto sekä AuroraHut-igluveneet Talvijärven rannalla. Lämpimästi tervetuloa!",
+  epiphany, ({text, extraText, verify, group}) => {
+    verify(extraText.includes("Yleinen saunavuoro kaikille joka päivä klo 17-21:00, 18€/hlö. Oma pyyhe mukaan!"), "sauna page");
+    verify(text.includes("Yleinen sauna vuoro kaikille joka päivä 17-21:00, 18€. Oma pyyhe mukaan!") &&
+      text.includes("Ravintola Joka päivä klo 17-21") &&
+      !/joulu|uudenvuod|loppiai|suljettu|poikkeus|peruttu|kiinni/iu
+        .test(text.replace("Joulupukki Uskotko joulupukkiin vasta kun näet?","")));
+    return {hours:[{...group(["17-21","17-21","17-21","17-21","17-21","17-21","17-21"],
+        "Yleinen saunavuoro","entry"),
+        notes:["Yleinen saunavuoro joka päivä klo 17–21, 18 €. Oma pyyhe mukaan.",
+               "Joulun/uudenvuoden poikkeuksia ei ole julkaistu — tarkista ennen 24.12."]}],
+      exceptions:["2026-12-24","2026-12-25","2026-12-26","2027-01-01","2027-01-06"]
+        .map(from=>({from,to:from,kind:"entry",unconfirmed:true}))};
+  }, {seedUrls:["https://rukatonttu.fi/sauna/"],
+      extraUrl:"https://rukatonttu.fi/sauna/",
+      extraTitle:"Sauna – Hotelli-ravintola Rukatonttu"});
+// Kylpylänrannan sauna (Heinola) Wed women / Thu-Sun mixed,
+// raw-verified 2026-12-12; "JOULUN SAUNAT" via saunat.fi proves
+// Christmas sessions exist but no dates, so 24-26.12, 1.1, 6.1
+// stay unconfirmed; 23 + 31.12 normal. Private prices conflict on
+// the page (120/140 vs 99) and are deliberately not pinned.
+const heinola = programme("fi-kylpylanrannan-sauna-heinola",
+  "https://www.rantakylpyla.fi/sauna",
+  "Kylpylänrannan sauna | Heinola", epiphany, ({text, verify, group}) => {
+    verify(text.includes("Palvelemme Marraskuusta alkaen: Ke naisten sauna klo 18-21 To, Pe,La, Su sekasauna klo 18-21 Lipunmyynti 19:30 saakka") &&
+      text.includes("Aikuiset 12 €") &&
+      text.includes("JOULUN SAUNAT www.saunat.fi") &&
+      !/uudenvuod|loppiai|suljettu|poikkeus|peruttu|kiinni/iu.test(text) &&
+      (text.match(/joulu/giu) ?? []).length === 1);
+    return {hours:[{...group(["","","18-21","18-21","18-21","18-21","18-21"],
+        "Yleinen saunavuoro","entry"),
+        notes:["Ke naisten sauna, to–su sekasauna klo 18–21. Lipunmyynti ja sisäänpääsy vain klo 19.30 saakka.",
+               "Joulun saunavuorot myynnissä saunat.fi:ssä; tarkkoja joulunajan päiviä ei ole julkaistu operaattorin sivulla."]}],
+      exceptions:["2026-12-24","2026-12-25","2026-12-26","2027-01-01","2027-01-06"]
+        .map(from=>({from,to:from,kind:"entry",unconfirmed:true}))};
+  }, {seedUrls:["https://www.rantakylpyla.fi/"]});
+// Niihaman sauna (Tampere) public Tue-Thu shift, raw-verified
+// 2026-12-12; no season end or Christmas programme published, so
+// validity caps in February and the programme-day holidays 24.12
+// and 6.1 stay unconfirmed (23 + 31.12 are normal weekdays).
+const niihama = programme("fi-niihaman-sauna-tampere",
+  "https://www.niihamanulkoilumaja.fi/sauna/",
+  "Sauna Niihaman Ulkoilumajalla | Yksityinen saunavuoro ja yleinen saunavuoro Tampereella",
+  "2027-02-28", ({text, verify, group}) => {
+    verify(text.includes("Sauna on avoinna yleiseen käyttöön tiistaisin, keskiviikkoisin ja torstaisin klo 16–19.") &&
+      text.includes("Yleisen saunavuoron hinta on 8 € / saunoja") &&
+      text.includes("Ei ennakkovarausta") &&
+      !/joulu|uudenvuod|loppiai|suljettu|poikkeus|peruttu|kiinni/iu.test(text));
+    return {hours:[{...group(["","16-19","16-19","16-19","","",""],
+        "Yleinen saunavuoro","entry"),
+        notes:["Yleinen sekasauna (uimapuku) ti–to klo 16–19, 8 €/saunoja, ei ennakkovarausta.",
+               "Kauden päättymistä tai joulunajan poikkeuksia ei ole julkaistu — tarkista ennen 24.12. ja helmikuussa."]}],
+      exceptions:["2026-12-24","2027-01-06"]
+        .map(from=>({from,to:from,kind:"entry",unconfirmed:true}))};
+  });
+// Radalla Resort rantasauna (Iitti) Friday public shift,
+// raw-verified 2026-12-12; bathing is in the floating sauna,
+// rantasauna holds changing rooms/showers. The rantasauna page
+// declares a root-relative canonical (relativeCanonical) and
+// generic "perjantaisin", but /info/aukioloajat/ (extraUrl, no
+// canonical: extraBareIdentity) enumerates the open Fridays and
+// the list ends 18.12.2026, so validity caps there; the exact
+// dated list is anchored fail-closed if it rolls forward.
+// 26.12 brunch morning sauna is note-only (no public interval,
+// details unpublished). 25.12 + 1.1 unconfirmed, never normal.
+const radalla = programme("fi-rantasauna-iitti",
+  "https://radallaresort.fi/saunat/rantasauna/",
+  "Rantasauna | Radalla Resort", "2026-12-18", ({text, extraText, verify, group}) => {
+    verify(text.includes("Yleiset saunavuorot lautta-, ja rantasaunoilla perjantaisin klo 16-21.") &&
+      text.includes("Saunominen lauttasaunassa, avanto lauttasaunalla, pukuhuoneet, suihkut ja WC:t rantasaunalla") &&
+      text.includes("Saunaliput Aikuinen / 10€ 6-12v / 5€") &&
+      !/joulu|uudenvuod|loppiai|suljettu|poikkeus|peruttu|kiinni/iu.test(text));
+    verify(extraText.includes("Tulevat avoimet vuorot Kaikki avoimet vuorot klo 16–21. Perjantaisin11.9. ja 18.9. 2.10., 9.10., 23.10. ja 30.10. 6.11., 13.11., 20.11. ja 27.11. 18.12. Keskiviikkoisin14.10. ja 21.10.") &&
+      extraText.includes("La 26.12.Tapaninpäivän brunssi ja aamusaunat"), "dated list");
+    return {hours:[{...group(["","","","","16-21","",""],
+        "Yleinen saunavuoro","entry"),
+        notes:["Yleinen saunavuoro vain ilmoitettuina perjantaina klo 16–21; aukioloajat-sivun lista päättyy 18.12.2026 — seuraavia vuoroja ei ole julkaistu. Saunominen lauttasaunassa, pukuhuoneet ja suihkut rantasaunalla.",
+               "26.12. Tapaninpäivän brunssi ja aamusaunat brunssin yhteydessä; tarkemmat tiedot julkaistaan myöhemmin — yleisövuoroa ei ole vahvistettu. 25.12. ja 1.1. vahvistamatta."]}],
+      exceptions:["2026-12-25","2027-01-01"]
+        .map(from=>({from,to:from,kind:"entry",unconfirmed:true}))};
+  }, {relativeCanonical:true,
+      extraUrl:"https://radallaresort.fi/info/aukioloajat/",
+      extraTitle:"Aukioloajat ja aikataulut 2026 | Radalla Resort",
+      extraBareIdentity:true,
+      previousNotes:[["Yleinen saunavuoro perjantaisin klo 16–21; saunominen lauttasaunassa, pukuhuoneet ja suihkut rantasaunalla.",
+                      "Joulun/uudenvuoden poikkeuksia ei ole julkaistu — 25.12. ja 1.1. vahvistamatta."]]});
+// Katismaan Saaren sauna (Säkylä) clock programme + Christmas,
+// raw-verified 2026-12-12 on /aukioloajat/: Mon closed, Tue-Thu
+// 16-21, Fri 16-21:30, Sat morning sauna 8-12 + 14-21:30, Sun
+// 14-21. 24.12 7-12, 25.12 closed, 26.12 14-22, 27-30.12 normal;
+// New Year update pending, so 31.12, 1.1, 6.1 unconfirmed.
+// No season end published: cap February. Sekasauna wording on
+// aukioloajat conflicts with women/men sides on /sauna/ (seed
+// note surfaces both; neither picked).
+const katismaa = programme("fi-katismaan-saaren-sauna-sakyla",
+  "https://katismaansaari.fi/aukioloajat/",
+  "Aukioloajat - Katismaan Saari", "2027-02-28", ({text, verify, group}) => {
+    verify(text.includes("Sauna: Ma Suljettu Ti 16-21 Ke 16-21 To 16-21 Pe 16-21:30 La AAMUSAUNA 8-12 // 14-21:30 Su 14-21 Ti – su kaksi sekasaunaa kuumana.") &&
+      text.includes("24.12. Aattosauna & puuro klo 7-12 (ilta suljettu) 25.12. Suljettu 26.12. 14-22 (huom. ei aamiaista) 27.12.-30.12. Auki normaaliin tapaan Uudenvuoden aukioloajat päivittyy myöhemmin."));
+    return {hours:[{...group(["","16-21","16-21","16-21","16-21.30","8-12,14-21.30","14-21"],
+        "Yleinen saunavuoro","entry"),
+        notes:["Ma suljettu, ti–to klo 16–21, pe klo 16–21.30, la aamusauna klo 8–12 ja klo 14–21.30, su klo 14–21.",
+               "Kauden päättymistä ei ole julkaistu — tarkista helmikuussa. Uudenvuoden aukioloajat päivittyy myöhemmin: 31.12., 1.1. ja 6.1. vahvistamatta."]}],
+      exceptions:[
+        {from:"2026-12-24",to:"2026-12-24",kind:"entry",intervals:[{start:420,end:720}]},
+        {from:"2026-12-25",to:"2026-12-25",kind:"entry",intervals:[]},
+        {from:"2026-12-26",to:"2026-12-26",kind:"entry",intervals:[{start:840,end:1320}]},
+        ...["2026-12-31","2027-01-01","2027-01-06"]
+          .map(from=>({from,to:from,kind:"entry",unconfirmed:true}))]};
+  }, {seedUrls:["https://katismaansaari.fi/sauna/"]});
+export const publicAdditions = [ikaalinen,kihnio,loviisa,turku,rateva,saari,yrjo,lainesauna,olosauna,kotiharju,kulttuurisauna,kuuma,rajaportti,kaupinoja,jurttasauna,loyly,baseEatHeat,rantamakasiini,allas,forumSauna,eura,paimioSauna,pappilanniemi,lauteet,veteraanimaja,kontiolahti,kyro,rukatonttu,heinola,niihama,radalla,katismaa];

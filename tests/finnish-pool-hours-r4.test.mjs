@@ -178,8 +178,11 @@ test("Kinnula's verified hours retire only the superseded open-ended closure", a
   const snapshot = JSON.parse(await readFile(new URL("../public/pilots/fi/catalog.v1.json", import.meta.url), "utf8"));
   const id = "fi-uimahalli-heikinhalli";
   snapshot.facilities = snapshot.facilities.filter(facility => facility.id === id);
-  const oldClosure = snapshot.facilities[0].sections[0].closure;
-  assert.ok(oldClosure, "exercise the real checked-in closure record");
+  // Seed no longer carries the superseded closure (removed 2026-12-12,
+  // worker-i); inject the exact retired record to exercise retirement.
+  const oldClosure = { text: "Uimahalli on kunnan mukaan suljettu toistaiseksi.",
+    url: "https://www.kinnula.fi/hyvinvointi-liikunta-ja-sote-palvelut/liikuntapalvelut/uimahalli.html" };
+  snapshot.facilities[0].sections[0].closure = oldClosure;
   const now = new Date("2026-12-10T12:00:00Z");
   const options = { now, report: () => {}, fetchImpl: async url => {
     assert.equal(url, kinnulaR4PoolUrl(id));

@@ -214,6 +214,8 @@ import {
   karhulaPoolUrl, parseKarhulaPool,
   tammisaariPoolUrl, parseTammisaariPool,
 } from "./finnish-pool-hours-kotka-tammisaari.mjs";
+import { huovinrinnePool } from "./fi-huovinrinne-closure.mjs";
+import { renovationClosurePools } from "./fi-renovation-closures.mjs";
 
 export const finnishPools = [
   ...municipalRefreshPools,
@@ -330,9 +332,7 @@ single("fi-virkistysuimala-neidonkeidas", neidonkeidasPoolUrl("fi-virkistysuimal
   single("fi-uimahalli-lahde", oulainenPoolUrl("fi-uimahalli-lahde"), parseOulainenPool),
   extra("fi-lylyn-pisara", lylynPoolUrl("fi-lylyn-pisara"), lylynExtraUrl, parseLylynPool),
   extra("fi-tropiclandia", tropiclandiaPoolUrl("fi-tropiclandia"), tropiclandiaExtraUrl, parseTropiclandiaPool),
-  // Closures: wire only after the Codex prepare hook lands, else the
-  // finnish branch throws "No usable timetable" every refresh:
-  // single("fi-keuruun-uimahalli", keuruuPoolUrl("fi-keuruun-uimahalli"), parseKeuruuClosure),
+  // Ivalo closure still unwired (same hook question as before):
   // single("fi-ivalon-uimahalli", ivaloPoolUrl("fi-ivalon-uimahalli"), parseIvaloClosure),
   // Linnoitus enabled 2026-12-12: PTV "updated" date is a nightly bulk
   // sync (worker-e-linnoitus-kotka-r16); hamina.fi week is authoritative.
@@ -356,6 +356,14 @@ single("fi-virkistysuimala-neidonkeidas", neidonkeidasPoolUrl("fi-virkistysuimal
   single("fi-kotkan-uimala-katariina", katariinaPoolUrl("fi-kotkan-uimala-katariina"), parseKatariinaPool),
   single("fi-karhulan-uimahalli", karhulaPoolUrl("fi-karhulan-uimahalli"), parseKarhulaPool),
   noShorten("fi-tammisaaren-uimahalli", tammisaariPoolUrl("fi-tammisaaren-uimahalli"), parseTammisaariPool),
+  // Huovinrinne: closed for renovation, public sessions paused
+  // 14.12.2025 (Senaatti owner notice); closed programme + visitor
+  // scrub so the Retkikohteet tourist URL never returns on refresh.
+  huovinrinnePool,
+  // Keuruu + Simmari: renovation-closed pools (closed swim programme +
+  // closure record, Huovinrinne pattern); gym/sauna-evening/card-desk
+  // services are never encoded as swim hours.
+  ...renovationClosurePools,
 ];
 
 if (new Set(finnishPools.map(entry => entry.id)).size !== finnishPools.length) {
