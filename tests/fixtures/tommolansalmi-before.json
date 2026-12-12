@@ -1,0 +1,92 @@
+{
+  "id": "fi-tommolansalmen-rantasauna-mantyharju",
+  "name": "Tommolansalmen rantasauna",
+  "municipality": "Mäntyharju",
+  "municipalityCode": "507",
+  "operator": "Lomakeskus Tommolansalmi Oy",
+  "directory": "",
+  "sections": [
+    {
+      "id": "fi-tommolansalmen-rantasauna-mantyharju",
+      "name": "Tommolansalmen rantasauna",
+      "website": "https://www.tommolansalmi.fi/vanha_sivusto/traditional_sauna_en.html",
+      "environment": "mixed",
+      "address": "Kouvolantie 2216, 52700 Mäntyharju",
+      "hours": [],
+      "holidays": [],
+      "exceptions": [],
+      "notices": [],
+      "pools": [],
+      "reservationOnly": true,
+      "booking": [
+        {
+          "url": "https://www.tommolansalmi.fi/vanha_sivusto/traditional_sauna_en.html",
+          "checkedAt": "2026-12-12T06:35:00.000Z",
+          "title": "Varaa saunavuoro"
+        }
+      ],
+      "amenities": {
+        "sauna": {
+          "available": true,
+          "source": {
+            "url": "https://www.tommolansalmi.fi/vanha_sivusto/traditional_sauna_en.html",
+            "checkedAt": "2026-12-12T06:35:00.000Z"
+          }
+        },
+        "hotTub": {
+          "available": null
+        },
+        "gym": {
+          "available": null
+        },
+        "classes": {
+          "available": null
+        },
+        "babysim": {
+          "available": null
+        },
+        "divingTower": {
+          "available": null
+        },
+        "cafe": {
+          "available": true,
+          "source": {
+            "url": "https://www.tommolansalmi.fi/palvelut/ravintola/",
+            "checkedAt": "2026-12-12T07:20:00.000Z"
+          },
+          "note": "Kesäravintola ja kahvila lomakeskuksessa (kausiluonteinen)."
+        },
+        "accessible": {
+          "available": null
+        },
+        "relaxArea": {
+          "available": null
+        }
+      },
+      "schedules": [],
+      "sources": {
+        "hours": {
+          "url": "https://www.tommolansalmi.fi/vanha_sivusto/traditional_sauna_en.html",
+          "checkedAt": ""
+        },
+        "facts": {
+          "url": "https://www.tommolansalmi.fi/vanha_sivusto/traditional_sauna_en.html",
+          "checkedAt": "2026-12-12T06:35:00.000Z"
+        }
+      },
+      "visit": {
+        "notes": [
+          "Tommolansalmen perinteinen puulämmitteinen rantasauna Korpijärven rannalla. Vuokrattavissa myös muille kuin majoittujille (perheet, ryhmät, yhdistykset); varaus ravintolasta/vastaanotosta. Ei sähköä/suihkutilaa — pesuvesi lämmitetään padassa."
+        ],
+        "links": [
+          {
+            "title": "Puulämmitteinen rantasauna",
+            "url": "https://www.tommolansalmi.fi/vanha_sivusto/traditional_sauna_en.html"
+          }
+        ]
+      },
+      "photos": [],
+      "admission": []
+    }
+  ]
+}
