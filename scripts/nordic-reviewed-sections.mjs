@@ -174,6 +174,22 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
     const reviewed = reviewedEntry?.section;
     if (candidate.market === "no" && facility.id === "no-oppkok-elnesvagen" &&
       migrateElnesvagenPage(candidate, seed, facility, section, reviewedEntry)) changed = true;
+    // Some municipalities publish one price list for several venues. Match the
+    // physical site before seeding Norwegian tariffs and their associated facts.
+    if (candidate.market === "no" && reviewed?.admission?.length) {
+      const owner = reviewedEntry.facility;
+      if (seed.market !== "no" || facility.id !== owner.id || facility.name !== owner.name ||
+          facility.municipalityCode !== owner.municipalityCode || facility.operator !== owner.operator ||
+          section.name !== reviewed.name || section.environment !== reviewed.environment ||
+          section.address !== reviewed.address || section.website !== reviewed.website) continue;
+      // Preserve live tariffs and original review times. Importing the seed
+      // does not independently confirm the values for another 24 hours.
+      if (!section.admission?.length && reviewed.admission.every(item =>
+        item.url.startsWith("https://") && Date.parse(item.checkedAt) <= Date.parse(checkedAt))) {
+        section.admission = structuredClone(reviewed.admission);
+        changed = true;
+      }
+    }
     // Danish 42 identity gate: reviewed hours, facts and prices apply
     // only when the seed entry is provably this venue (name or address
     // match, no municipality conflict), not merely filed under its id.

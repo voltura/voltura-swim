@@ -448,4 +448,126 @@ export const norwegianDecemberPages = [
       cafe: "Kafé med godt utvalg og butikk med badeutstyr"
     }
   }],
+  // Municipality audit, Alstahaug through Bærum.
+  ["no-folkebadet-hemnes", {
+    website: "https://www.aurskog-holand.kommune.no/innhold/kultur-idrett-fritid/folkebad/",
+    url: "https://www.shiul.no/folkebadet",
+    title: "SHIUL FOLKEBADET",
+    proof: {
+      sauna: "BADSTUE PÅ FREDAGER."
+    }
+  }],
+  ["no-folkebadet-hemnes", {
+    website: "https://www.aurskog-holand.kommune.no/innhold/kultur-idrett-fritid/folkebad/",
+    url: "https://www.shiul.no/svomming-voksne",
+    title: "Svømmekurs for voksne | SHIUL",
+    proof: {
+      classes: "Sted: Bråte skole Svømmekurs for voksne"
+    }
+  }],
+  ["no-hovden-badeland", {
+    website: "https://hovden.com/hovden-fjellbad",
+    url: "https://hovden.com/hovden-fjellbad/faq",
+    title: "FAQ - Hovden Fjellbad | Hovden.com",
+    heading: "FAQ - Hovden Badeland",
+    proof: {
+      accessible: "Du kan låne en egen rullestol i plast som kan rulles ut i bassenget."
+    }
+  }],
+  ["no-risenga-svommehall", {
+    website: "https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/risenga-svommehall/",
+    url: "https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/risenga-svommehall/fakta-om-anlegget/",
+    title: "Om Risenga svømmeanlegg | Asker kommune",
+    heading: "Om Risenga svømmeanlegg",
+    proof: {
+      sauna: "Tørrbadstu og dampbadstu",
+      hotTub: "Boblebad (37 grader)"
+    }
+  }],
+  ["no-roykenbadet", {
+    website: "https://www.roykenbadet.no/",
+    url: "https://www.roykenbadet.no/trening",
+    title: "Trening | Røykenbadet",
+    heading: "Røykenbadets treningssenter",
+    proof: {
+      gym: "Røykenbadets treningssenter"
+    }
+  }],
+  ["no-roykenbadet", {
+    website: "https://www.roykenbadet.no/",
+    url: "https://www.roykenbadet.no/kafeteria",
+    title: "Kafeteria | Røykenbadet",
+    heading: "velkommen til vår kafeteria",
+    proof: {
+      cafe: "Kafeteriaen har ca 20 sitteplasser i hyggelige omgivelser i resepsjonsområdet"
+    }
+  }],
+  ["no-romskog-spa", {
+    url: "https://romskogspa.no/dagspa/",
+    title: "Spa-pakker | Rømskog Hotell Spa & Resort",
+    heading: "Spa-pakker",
+    proof: {
+      sauna: "steambadstu • tradisjonell sauna",
+      hotTub: "Ute har vi jacuzzi og en varmkulp"
+    }
+  }],
+  ["no-barduhallen-svommehall", {
+    website: "https://www.bardu.kommune.no/barduhallen.533378.no.html",
+    url: "https://www.bardu.kommune.no/offentlig-bading.543611.no.html",
+    title: "Offentlig bading - Bardu kommune",
+    proof: {
+      sauna: "Badstu pr person 80,-",
+      babysim: "Babysvømming 70,- KontaktBarduhallen"
+    }
+  }],
+  ["no-hotel-norge-pool-spa", {
+    url: "https://www.scandichotels.com/en/hotels/hotel-norge-by-scandic/the-pool-spa",
+    title: "The Pool & Spa | Scandic Hotels",
+    heading: "The Pool & Spa",
+    proof: {
+      sauna: "a heated pool, sauna, cold shower, steam bath",
+      gym: "free access to our ultra-modern fitness room",
+      relaxArea: "a wonderful relaxation area with daybeds"
+    }
+  }],
+  ["no-vannkanten-badeland", {
+    website: "https://vestkantenopplevelser.no/badeland",
+    url: "https://vestkantenopplevelser.no/svommekurs",
+    title: "Svømmekurs | Vestkanten Opplevelser",
+    heading: "Svømmekurs",
+    proof: {
+      classes: "svømmekurs for barn og voksne på ulike nivåer",
+      babysim: "Vi har babysvømming som gir en trygg og positiv introduksjon til vann"
+    }
+  }],
+  ["no-osbadet", {
+    website: "https://www.osbadet.no/",
+    url: "https://www.osbadet.no/fasiliteter",
+    title: "Fasiliteter | Osbadet",
+    proof: {
+      sauna: "Ei badstove i kvar garderobe.",
+      hotTub: "BoblebadKapasitet 10 personar.",
+      cafe: "Kafeområde med sal av kioskvarer og varmmat.",
+      accessible: "rullestolrampe og sitjebenk med boblar",
+      divingTower: "startpallar og 1 m, 3 m og 5 m stup."
+    }
+  }],
+  ["no-osbadet", {
+    website: "https://www.osbadet.no/",
+    url: "https://www.osbadet.no/kurs-og-opplevelser",
+    title: "Kurs og opplevelser | Osbadet",
+    proof: {
+      classes: "Crawl-kurs for vaksne",
+      babysim: "Babysvømming nybegynnerkurs"
+    }
+  }],
+  ["no-nordlandsbadet", {
+    website: "https://bodospektrum.no/nordlandsbadet/",
+    url: "https://bodospektrum.no/nordlandsbadet/bassengoversikt/terapibassenget/",
+    title: "Terapibassenget - Bodø Spektrum",
+    heading: "Terapibassenget",
+    proof: {
+      accessible: "Vi har handikapheis som kan løfte personer med behov ut i bassenget."
+    }
+  }],
 ];

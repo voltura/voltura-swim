@@ -289,6 +289,7 @@ test("Bergen publishes separate Ortun hours and keeps the previous check when a 
   assert.deepEqual(hours[1].week[0], [{ start: 870, end: 1050 }]);
   const snapshot = await pilot("no");
   const facility = snapshot.facilities.find(item => item.id === "no-ortun");
+  applyReviewedPhotos([facility]);
   const messages = [];
   const result = await refreshNordicCatalogue({ ...snapshot, facilities: [facility] }, {
     now, download: async () => "<h2>Another pool</h2>", report: message => messages.push(message),

@@ -1964,10 +1964,25 @@
   ],
   "no-baerum-idrettspark-svommehall": [
     {
+      "url": "https://www.baerum.kommune.no/contentassets/8a8b3c939061470e98b0398ec8d45512/bip-svommehall-store-basseng2.jpg?mode=pad&anchor=middlecenter&scale=down&factor=2",
+      "source": "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/barum-idrettspark-svommehall/",
+      "publisher": "Bærum kommune",
+      "caption": "Träningsbassängen i Bærum idrettspark",
+      "cover": true
+    },
+    {
+      "url": "https://www.baerum.kommune.no/globalassets/tjenester/natur-kultur-og-fritid/svommehaller/svommehaller---bilder/bip-svommehall-lille-basseng1.jpg?mode=pad&anchor=middlecenter&scale=down&factor=2",
+      "source": "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/barum-idrettspark-svommehall/",
+      "publisher": "Merete Alhaug / Bærum kommune",
+      "caption": "Undervisningsbassängen i Bærum idrettspark",
+      "cover": false
+    },
+    {
       "url": "https://www.baerum.kommune.no/globalassets/tjenester/natur-kultur-og-fritid/svommehaller/svommehaller---bilder/bip-svommehall-utvendig1.jpg?mode=pad&anchor=middlecenter&scale=down&factor=2&width=900",
       "source": "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/barum-idrettspark-svommehall/",
       "publisher": "Bærum kommune",
-      "caption": "Exteriör"
+      "caption": "Exteriör",
+      "cover": false
     }
   ],
   "no-mjosbadet": [
@@ -2135,7 +2150,8 @@
       "url": "https://www.asker.kommune.no/globalassets/natur-kultur.-idrett-og-fritid/idrett/holmen-svommehall/holmen-svommehall-hovedbasseng.jpg?mode=crop&quality=80&width=1200&height=675",
       "source": "https://www.asker.kommune.no/kultur-idrett-og-fritid/idrett/svommehaller/holmen-svommehall/",
       "publisher": "Asker kommune",
-      "caption": "Simbassäng"
+      "caption": "Simbassäng",
+      "cover": true
     },
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Holmen_sv%C3%B8mmehall_Asker.jpg",
@@ -2160,10 +2176,25 @@
   ],
   "no-nadderudhallen": [
     {
+      "url": "https://www.baerum.kommune.no/globalassets/tjenester/natur-kultur-og-fritid/svommehaller/nadderudhallen/nadderudhallen-baerum-kommune-5.jpg?anchor=middlecenter&mode=crop&width=1500&height=700",
+      "source": "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/nadderudhallen/",
+      "publisher": "Bærum kommune",
+      "caption": "Simbanorna i Nadderudhallen",
+      "cover": true
+    },
+    {
+      "url": "https://www.baerum.kommune.no/globalassets/tjenester/natur-kultur-og-fritid/svommehaller/nadderudhallen/nadderudhallen-baerum-kommune-1.jpg?anchor=middlecenter&mode=crop&width=1500&height=700",
+      "source": "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/nadderudhallen/",
+      "publisher": "Bærum kommune",
+      "caption": "Vattenlek i Nadderudhallen",
+      "cover": false
+    },
+    {
       "url": "https://www.baerum.kommune.no/globalassets/tjenester/natur-kultur-og-fritid/svommehaller/nadderudhallen/nadderudhallen-baerum-kommune-4.jpg?anchor=middlecenter&mode=crop&width=1500&height=700",
       "source": "https://www.baerum.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/svommehallene/nadderudhallen/",
       "publisher": "Bærum kommune",
-      "caption": "Simbassäng"
+      "caption": "Simbassäng",
+      "cover": false
     }
   ],
   "no-pirbadet": [
@@ -4131,10 +4162,25 @@
   ],
   "no-nordlandsbadet": [
     {
+      "url": "https://bodospektrum.no/wp-content/uploads/2017/04/terapibassenget-1280x640.jpg",
+      "source": "https://bodospektrum.no/nordlandsbadet/bassengoversikt/terapibassenget/",
+      "publisher": "Bodø Spektrum",
+      "caption": "Terapibassängen i Nordlandsbadet",
+      "cover": true
+    },
+    {
+      "url": "https://bodospektrum.no/wp-content/uploads/2017/04/Mosjonsbassenget-1280x640.jpg",
+      "source": "https://bodospektrum.no/nordlandsbadet/bassengoversikt/mosjonsbassenget/",
+      "publisher": "Bodø Spektrum",
+      "caption": "Motionssimning i Nordlandsbadet",
+      "cover": false
+    },
+    {
       "url": "https://bodospektrum.no/wp-content/uploads/2023/11/20231117_105910.jpg",
       "source": "https://bodospektrum.no/nordlandsbadet/",
       "publisher": "Nordlandsbadet",
-      "caption": "Simbassäng"
+      "caption": "Simbassäng",
+      "cover": false
     }
   ],
   "no-riviera-pool-wellness": [
@@ -4147,10 +4193,18 @@
   ],
   "no-hovden-badeland": [
     {
+      "url": "https://hovden.com/sites/cb_visithovden/files/styles/slide_medium/public/dsc_061524-11-2017-022204-51724660%2B0100.JPG.webp?itok=SfuryvoD",
+      "source": "https://hovden.com/hovden-fjellbad",
+      "publisher": "John Thein / Hovden Fjellbad",
+      "caption": "Översikt över bassängerna och vattenrutschbanan i Hovden Fjellbad",
+      "cover": true
+    },
+    {
       "url": "https://hovden.com/sites/cb_visithovden/files/styles/slide_medium/public/hovden%20fjellbad_visitsorlandet%20iselinn%20andersen_9.jpg.webp?itok=FgaF8Arb",
       "source": "https://hovden.com/hovden-fjellbad",
       "publisher": "Hovden Fjellbad",
-      "caption": "Bubbelbad"
+      "caption": "Bubbelbad",
+      "cover": false
     }
   ],
   "no-oppkok-valldal": [
@@ -4182,7 +4236,22 @@
       "url": "https://adoarena-no.s3.amazonaws.com/images/nattbading.f3aaab78.fill-1200x630.jpg",
       "source": "https://nordnessjobad.no/",
       "publisher": "Nordnes sjøbad",
-      "caption": "Utomhuspool"
+      "caption": "Utomhuspool",
+      "cover": true
+    },
+    {
+      "url": "https://adoarena-no.s3.amazonaws.com/images/Nordnes__Sjobad_06.max-3000x2000.jpg",
+      "source": "https://nordnessjobad.no/bilder/",
+      "publisher": "Nordnes Sjøbad",
+      "caption": "Utomhusbassängen med Hurtigruten i bakgrunden",
+      "cover": false
+    },
+    {
+      "url": "https://adoarena-no.s3.amazonaws.com/images/Nordnes__Sjobad_01.max-3000x2000.jpg",
+      "source": "https://nordnessjobad.no/bilder/",
+      "publisher": "Nordnes Sjøbad",
+      "caption": "Solplatsen vid bassängen och havet",
+      "cover": false
     }
   ],
   "no-saudahallen": [
@@ -5730,7 +5799,22 @@
       "url": "https://static.wixstatic.com/media/49fd5d_824cd6b39ddd4222b35fec67a4209b26~mv2.jpg/v1/fill/w_958,h_684,fp_0.33_0.35,q_85,enc_avif,quality_auto/49fd5d_824cd6b39ddd4222b35fec67a4209b26~mv2.jpg",
       "source": "https://www.osbadet.no/",
       "publisher": "Osbadet",
-      "caption": "Simbassäng"
+      "caption": "Simbassäng",
+      "cover": true
+    },
+    {
+      "url": "https://static.wixstatic.com/media/49fd5d_3327bb9a93904aa6a1fceda30cb61500~mv2.jpg",
+      "source": "https://www.osbadet.no/fasiliteter",
+      "publisher": "ELLA POULSSOM · © John A Poulsson / Osbadet",
+      "caption": "Bubbelbadet i Osbadet",
+      "cover": false
+    },
+    {
+      "url": "https://static.wixstatic.com/media/49fd5d_ce5853b0ccb9447aaa85da0ed2ecd876~mv2.jpg",
+      "source": "https://www.osbadet.no/fasiliteter",
+      "publisher": "ELLA POULSSOM · © John A Poulsson / Osbadet",
+      "caption": "Bastun i Osbadet",
+      "cover": false
     }
   ],
   "no-fauskebadet": [
@@ -8649,24 +8733,62 @@
   ],
   "no-kulturbadet-sandnessjoen": [
     {
+      "url": "https://www.alstahaug.kommune.no/images/200.3b1b4ebd1961de7aeaa10762/1745933351593/2017-04-11%2009.30.46%20HDR.jpg",
+      "source": "https://www.alstahaug.kommune.no/tjenester/kultur-idrett-og-fritid/idrett-og-friluftsliv/badeanlegg",
+      "publisher": "Alstahaug kommune",
+      "caption": "Bassängerna och hopptornet på Kulturbadet i Sandnessjøen",
+      "cover": true
+    },
+    {
+      "url": "https://visithelgeland.com/app/uploads/2024/04/evaj-morgensv%E2%94%9C%C2%A9mming.jpg",
+      "source": "https://visithelgeland.com/no/product/kulturbadet-i-sandnessjoen/",
+      "publisher": "Kulturbadet / Visit Helgeland",
+      "caption": "Morgonsim med hopptornet i motljus",
+      "cover": false
+    },
+    {
+      "url": "https://visithelgeland.com/app/uploads/2024/04/kulturbadet.jpg",
+      "source": "https://visithelgeland.com/no/product/kulturbadet-i-sandnessjoen/",
+      "publisher": "Kulturbadet / Visit Helgeland",
+      "caption": "Den lilla rutschkanan i barnbassängen",
+      "cover": false
+    },
+    {
+      "url": "https://visithelgeland.com/app/uploads/2024/04/trine-scaled.jpg",
+      "source": "https://visithelgeland.com/no/product/kulturbadet-i-sandnessjoen/",
+      "publisher": "Kulturbadet / Visit Helgeland",
+      "caption": "Bassängerna vid de stora fönstren",
+      "cover": false
+    },
+    {
       "url": "https://www.petal.no/media/projects/34-kulturbadet-i-sandnessjen/3c98c3ba68e0/2400.webp",
       "source": "https://www.petal.no/prosjekt/kulturbadet-i-sandnessjen",
       "publisher": "petal.no",
-      "caption": "Exteriör"
+      "caption": "Exteriör",
+      "cover": false
     }
   ],
   "no-ortun": [
     {
+      "url": "https://www.bergen.kommune.no/api/rest/bilder/V10097100?scaleWidth=950&cropX1=173&cropY1=218&cropX2=1841&cropY2=1164",
+      "source": "https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+      "publisher": "Bergen kommune",
+      "caption": "Bassängen framför de färgade fönstren i Ortun svømmehall",
+      "cover": true
+    },
+    {
       "url": "https://norconsult.no/media/ic4dymq4/ortun-svoemmeanlegg_foto-hugo-lucherath_2.jpg?width=2560&height=1440&v=1d98fde03cfc500&format=webp",
       "source": "https://norconsult.no/prosjekter/ortun-svoemmeanlegg/",
       "publisher": "Hugo Lucherath / Norconsult",
-      "caption": "Exteriör"
+      "caption": "Exteriör",
+      "cover": false
     },
     {
       "url": "https://norconsult.no/media/eqvha2mv/ortun-svoemmeanlegg_foto-hugo-lucherath_7.jpg?width=995&height=600&v=1d98fddfcf48d10&format=webp",
       "source": "https://norconsult.no/prosjekter/ortun-svoemmeanlegg/",
       "publisher": "Hugo Lucherath / Norconsult",
-      "caption": "Simbassäng"
+      "caption": "Simbassäng",
+      "cover": false
     }
   ],
   "no-grevlingen-svommehall": [
@@ -9265,11 +9387,18 @@
   ],
   "no-djupet-aukra-kulturhus": [
     {
+      "url": "https://www.aukra.kommune.no/handlers/bv.ashx/e1/i5ccae0f2-a7de-4eb0-9906-67c82f34184e/w1040/h432/q1411/kdd93dc60fd32/img_4029.jpg",
+      "source": "https://www.aukra.kommune.no/tenester/kultur-fritid-og-frivilligheit/fritid/svommebasseng/",
+      "publisher": "Aukra kommune",
+      "caption": "Startpallarna och bassängen i Djupet vid Aukra kulturhus",
+      "cover": true
+    },
+    {
       "url": "https://dx-cw-static-files.imgix.net/419/volleyballnett-bassenget.png",
       "source": "https://aukrakulturhus.no/bassenget",
       "publisher": "Aukra kommune",
       "caption": "Simbassäng",
-      "cover": true
+      "cover": false
     }
   ],
   "fi-sompasauna": [
@@ -10556,6 +10685,36 @@
       "publisher": "HIK Svømning / HarlevApp",
       "caption": "Harlev Svømmehal med uppblåsbar hinderbana vid ett aktivitetstillfälle",
       "cover": true
+    }
+  ],
+  "no-ado-arena": [
+    {
+      "url": "https://adoarena-no.s3.amazonaws.com/images/interior-2.width-800.jpg",
+      "source": "https://adoarena.no/om-ado-arena/fasilitetene/",
+      "publisher": "AdO arena",
+      "caption": "50-metersbassängen med startpallar i AdO arena",
+      "cover": true
+    },
+    {
+      "url": "https://adoarena-no.s3.amazonaws.com/images/interior-10.width-800.jpg",
+      "source": "https://adoarena.no/om-ado-arena/fasilitetene/",
+      "publisher": "AdO arena",
+      "caption": "Hopptorn och hoppbassäng",
+      "cover": false
+    },
+    {
+      "url": "https://adoarena-no.s3.amazonaws.com/images/interior-19.width-800.jpg",
+      "source": "https://adoarena.no/om-ado-arena/fasilitetene/",
+      "publisher": "AdO arena",
+      "caption": "Vattenrutschbanorna",
+      "cover": false
+    },
+    {
+      "url": "https://adoarena-no.s3.amazonaws.com/images/interior-9.width-800.jpg",
+      "source": "https://adoarena.no/om-ado-arena/fasilitetene/",
+      "publisher": "AdO arena",
+      "caption": "Undervisningsbassängen",
+      "cover": false
     }
   ]
 }
