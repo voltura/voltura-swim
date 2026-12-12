@@ -18819,10 +18819,20 @@
               "available": null
             },
             "cafe": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.kotka.fi/vapaa-aika/liikunta/uimahallit/karhulan-uimahalli/muut-uimahallipalvelut/",
+                "checkedAt": "2026-12-12T08:22:17.000Z"
+              },
+              "note": "Kahvila Lime (Sotek-säätiö)."
             },
             "accessible": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.kotka.fi/vapaa-aika/liikunta/uimahallit/karhulan-uimahalli/",
+                "checkedAt": "2026-12-12T08:21:35.000Z"
+              },
+              "note": "Invapuku- ja pesutilat; poissa käytöstä ke ja pe klo 6–7 siivouksen vuoksi."
             }
           },
           "schedules": [],
@@ -18871,13 +18881,17 @@
           ],
           "admission": [
             {
-              "url": "https://www.suomi.fi/palvelut/uimahallit-kotkan-kaupunki/c3634704-cb85-49d0-8d45-ead813cbf29e",
-              "checkedAt": "2026-12-12T06:40:00Z",
-              "title": "Sisäänpääsy",
-              "prices": [],
+              "url": "https://www.kotka.fi/wp-content/uploads/2026/09/Liikuntapalveluiden-harjoitusvuoromaksut-tilavuokrat-ja-palvelumaksut-1.9.2026.pdf",
+              "checkedAt": "2026-12-12T08:22:17.000Z",
+              "title": "Uimahallit, hinnasto 1.9.2026 alkaen",
+              "prices": [
+                "Normaali 5,50 €",
+                "Alennusryhmät 2,80 €",
+                "Alle 8-vuotiaat aikuisen seurassa maksutta",
+                "Sotaveteraanit maksutta"
+              ],
               "terms": [
-                "Uimahallin käytöstä peritään sisäänpääsymaksu; kertalipun hintaa ei ole vielä vahvistettu kaupungin 1.9.2026 alkaen voimassa olevasta maksutaulukosta.",
-                "Alle 8-vuotiaat lapset aikuisen kanssa ja sotaveteraanit maksutta.",
+                "Kertamaksu sisältää kuntosalin.",
                 "Uintiaika pukeutumisaikoineen 1,5 tuntia; kesäaikana ei aikarajoitusta."
               ]
             }
@@ -26691,7 +26705,12 @@
               "available": null
             },
             "cafe": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.kotka.fi/vapaa-aika/liikunta/uimahallit/kotkan-uimala-katariina/muut-uimahallipalvelut/",
+                "checkedAt": "2026-12-12T08:22:17.000Z"
+              },
+              "note": "Kahvilapalvelut PP Kahvilat oy."
             },
             "accessible": {
               "available": null
@@ -26741,13 +26760,17 @@
           ],
           "admission": [
             {
-              "url": "https://www.suomi.fi/palvelut/uimahallit-kotkan-kaupunki/c3634704-cb85-49d0-8d45-ead813cbf29e",
-              "checkedAt": "2026-12-12T06:40:00Z",
-              "title": "Sisäänpääsy",
-              "prices": [],
+              "url": "https://www.kotka.fi/wp-content/uploads/2026/09/Liikuntapalveluiden-harjoitusvuoromaksut-tilavuokrat-ja-palvelumaksut-1.9.2026.pdf",
+              "checkedAt": "2026-12-12T08:22:17.000Z",
+              "title": "Uimahallit, hinnasto 1.9.2026 alkaen",
+              "prices": [
+                "Normaali 5,50 €",
+                "Alennusryhmät 2,80 €",
+                "Alle 8-vuotiaat aikuisen seurassa maksutta",
+                "Sotaveteraanit maksutta"
+              ],
               "terms": [
-                "Uimahallin käytöstä peritään sisäänpääsymaksu; kertalipun hintaa ei ole vielä vahvistettu kaupungin 1.9.2026 alkaen voimassa olevasta maksutaulukosta.",
-                "Alle 8-vuotiaat lapset aikuisen kanssa ja sotaveteraanit maksutta.",
+                "Kertamaksu sisältää kuntosalin.",
                 "Uintiaika pukeutumisaikoineen 1,5 tuntia; kesäaikana ei aikarajoitusta."
               ]
             }
@@ -39371,7 +39394,7 @@
                   }
                 ]
               ],
-              "validTo": "2027-01-31",
+              "validTo": "2027-01-10",
               "notes": [
                 "Pe ja la klo 19.30–22 vain yli 18-vuotiaille.",
                 "Uintiaika päättyy 30 ja sauna-aika 15 minuuttia ennen sulkemista.",
@@ -39430,7 +39453,7 @@
                   }
                 ]
               ],
-              "validTo": "2027-01-31",
+              "validTo": "2027-01-10",
               "notes": [
                 "Saavu viimeistään 60 minuuttia ennen sulkemista.",
                 "Aukiolo 11.1.2027 alkaen ei ole erikseen julkaistu (yleinen viikko julkaistu 20.12. saakka, jouluohjelma 10.1. saakka) — tarkista tammikuussa."
@@ -39841,7 +39864,7 @@
           "admission": [
             {
               "url": "https://www.lohjaspa.fi/kylpyla/aukioloajat-hinnat/",
-              "checkedAt": "2026-12-11T23:36:00.000Z",
+              "checkedAt": "2026-12-12T08:21:00.000Z",
               "title": "Kertakäynti (2 h)",
               "prices": [
                 "Aikuinen 25 €",
@@ -39852,7 +39875,9 @@
               ],
               "terms": [
                 "Lippu maksetaan vastaanottoon; ennakkovarausta ei tarvita.",
-                "Ruuhka-aikoina (la–su) sisäänpääsyä voidaan tilapäisesti rajoittaa."
+                "Ruuhka-aikoina (la–su) sisäänpääsyä voidaan tilapäisesti rajoittaa.",
+                "Pyyhe ei sisälly hintaan; pyyhkeen vuokraus 5 €.",
+                "Alle 12-vuotiaat vain huoltajan seurassa."
               ]
             }
           ]
@@ -49738,7 +49763,7 @@
           "admission": [
             {
               "url": "https://bastusauna.fi/",
-              "checkedAt": "2026-12-12T01:28:42.000Z",
+              "checkedAt": "2026-12-12T08:21:00.000Z",
               "title": "Yleinen saunavuoro (1,5 h)",
               "prices": [
                 "19,90 €/hlö / 1,5 h",
@@ -49746,7 +49771,9 @@
               ],
               "terms": [
                 "Vuoro varataan ja maksetaan verkossa; ovikoodi tekstiviestillä/sähköpostilla.",
-                "Peruutusehto: maksuton peruutus 24 h ennen vuoroa."
+                "Peruutusehto: maksuton peruutus 24 h ennen vuoroa.",
+                "Sarjakortti voimassa 6 kk.",
+                "Yksityisvaraus koko sauna (max 20 hlö) 590 €; kesto 2 h hinnaston ja UKK:n mukaan (etusivulla myös maininta 1,5 h — tarkista varattaessa)."
               ]
             }
           ]
@@ -66866,16 +66893,247 @@
         {
           "id": "fi-tammisaaren-uimahalli",
           "name": "Tammisaaren uimahalli",
-          "website": "https://www.raseborg.fi/fi/",
+          "website": "https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/uimahalli/",
           "environment": "indoor",
           "address": "Flemingsgatan 19, 10600 Tammisaari",
           "location": [
             59.9717441096929,
             23.4477224441309
           ],
-          "hours": [],
+          "hours": [
+            {
+              "kind": "swim",
+              "label": "Yleisöuinti",
+              "week": [
+                [
+                  {
+                    "start": 360,
+                    "end": 1245
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 1245
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 1245
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1245
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 1245
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1065
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1065
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-12",
+              "validTo": "2027-01-31",
+              "notes": [
+                "Altaat suljetaan klo 20.45 (ma–pe) ja 17.45 (la–su); poikkeuspäivinä uinti päättyy 15 min ennen sulkemista.",
+                "Yksi vierailu oikeuttaa kahden tunnin oleskeluun. Erityisjärjestelyt 2.11.2026 alkaen remontin vuoksi."
+              ],
+              "source": {
+                "url": "https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/uimahalli/",
+                "checkedAt": "2026-12-12T08:21:00.000Z"
+              }
+            },
+            {
+              "kind": "entry",
+              "label": "Sisäänpääsy",
+              "week": [
+                [
+                  {
+                    "start": 360,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 540,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 360,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 480,
+                    "end": 1200
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1020
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1020
+                  }
+                ]
+              ],
+              "validFrom": "2026-12-12",
+              "validTo": "2027-01-31",
+              "notes": [
+                "Kassa ja portti suljetaan tuntia ennen uimahallin sulkemista."
+              ],
+              "source": {
+                "url": "https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/uimahalli/",
+                "checkedAt": "2026-12-12T08:21:00.000Z"
+              }
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 945
+                }
+              ]
+            },
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 540,
+                  "end": 900
+                }
+              ]
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 945
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 360,
+                  "end": 900
+                }
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "entry",
+              "intervals": []
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1065
+                }
+              ]
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "entry",
+              "intervals": [
+                {
+                  "start": 660,
+                  "end": 1020
+                }
+              ]
+            }
+          ],
           "notices": [],
           "pools": [
             {
@@ -66909,16 +67167,31 @@
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/uimahalli/",
+                "checkedAt": "2026-12-12T08:21:00.000Z"
+              },
+              "note": "Kaksi tavallista saunaa sekä kaksi höyrysaunaa."
             },
             "hotTub": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/uimahalli/",
+                "checkedAt": "2026-12-12T08:21:00.000Z"
+              },
+              "note": "Poreallas."
             },
             "gym": {
               "available": null
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/uimahalli/",
+                "checkedAt": "2026-12-12T08:21:00.000Z"
+              },
+              "note": "Drop-in vesivoimistelu viikoilla 36–49; kevään aikataulua ei ole vielä julkaistu."
             },
             "babysim": {
               "available": null
@@ -66930,7 +67203,12 @@
               "available": null
             },
             "accessible": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/uimahalli/",
+                "checkedAt": "2026-12-12T08:21:21.000Z"
+              },
+              "note": "Invaramppi pää- ja terapia-altaassa."
             },
             "relaxArea": {
               "available": null
@@ -66940,8 +67218,8 @@
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://www.raseborg.fi/fi/",
-              "checkedAt": ""
+              "url": "https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/uimahalli/",
+              "checkedAt": "2026-12-12T08:21:00.000Z"
             },
             "facts": {
               "url": "https://api.lipas.fi/v1/sports-places/505787",
@@ -66953,7 +67231,7 @@
             "links": [
               {
                 "title": "Aukiolo ja sisäänpääsy",
-                "url": "https://www.raseborg.fi/fi/"
+                "url": "https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/uimahalli/"
               },
               {
                 "title": "LIPAS · Jyväskylän yliopisto",
@@ -66980,6 +67258,19 @@
           ],
           "admission": [
             {
+              "url": "https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/uimahalli/uimahallinmaksut/",
+              "checkedAt": "2026-12-12T08:21:21.000Z",
+              "title": "Uimahallin maksut",
+              "prices": [
+                "Aikuinen 6,50 €",
+                "Aamu-uinti ma/to klo 6–8: 5,50 €"
+              ],
+              "terms": [
+                "Yksi vierailu oikeuttaa kahden tunnin oleskeluun.",
+                "Kahvila on toistaiseksi poissa käytöstä tulipalon jälkeisten erityisjärjestelyjen vuoksi."
+              ]
+            },
+            {
               "url": "https://www.raseborg.fi/wp-content/uploads/2026/01/Liikuntapaikkojen-vuokrat-1.1.2026-lahtien.pdf",
               "checkedAt": "2026-12-12T05:13:00.000Z",
               "title": "Uimahallin altaiden vuokraus 1.1.2026 alkaen",
@@ -66988,8 +67279,7 @@
                 "Raaseporilaiset aikuisten yhdistykset 14,25 € / tunti (hintaluokka B)"
               ],
               "terms": [
-                "Altaat varattavissa vain urheilu- tai liikuntatoimintaan; käyttö veloitetaan täydeltä tai puolelta tunnilta.",
-                "Yleisöuinnin kertamaksua ei ole julkaistu kaupungin sivuilla — tarkista hinta uimahallilta."
+                "Altaat varattavissa vain urheilu- tai liikuntatoimintaan; käyttö veloitetaan täydeltä tai puolelta tunnilta."
               ]
             }
           ]
