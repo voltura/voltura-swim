@@ -916,4 +916,28 @@ const katismaa = programme("fi-katismaan-saaren-sauna-sakyla",
         ...["2026-12-31","2027-01-01","2027-01-06"]
           .map(from=>({from,to:from,kind:"entry",unconfirmed:true}))]};
   }, {seedUrls:["https://katismaansaari.fi/sauna/"]});
-export const publicAdditions = [ikaalinen,kihnio,loviisa,turku,rateva,saari,yrjo,lainesauna,olosauna,kotiharju,kulttuurisauna,kuuma,rajaportti,kaupinoja,jurttasauna,loyly,baseEatHeat,rantamakasiini,allas,forumSauna,eura,paimioSauna,pappilanniemi,lauteet,veteraanimaja,kontiolahti,kyro,rukatonttu,heinola,niihama,radalla,katismaa];
+// Lenkkisauna (Asikkala) gender programmes, raw-verified
+// 2026-12-12: men Tue+Thu 16-21, women Wed 17-21, Sep-Apr with
+// May-Aug break; exact season dates and the sauna fee (residents/
+// summer residents free per Suomi.fi, others unpublished) are not
+// published, so validity caps at April's end and no price is
+// seeded. The hall's year-end exceptions PDF (linked from the
+// page, anchored below) closes the hall at 15:00 on 24.12 and
+// 31.12, before the men's shift, and keeps 6.1 normal; sauna
+// shifts on 23/24/31.12 and 6.1 still stay unconfirmed.
+const lenkkisauna = programme("fi-lenkkisauna-asikkala",
+  "https://asikkala.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat2/",
+  "Liikuntapaikat - Asikkala", "2027-04-30", ({text, verify, group}) => {
+    verify(text.includes("Lenkkisauna liikuntahallin alakerrassa lämpenee syys-huhtikuussa seuraavasti: Miehet: Tiistai ja torstai klo 16-21. Naiset: Keskiviikko 17-21. (Sauna kesätauolla toukokuu-elokuu)") &&
+      text.includes("Liikuntahallin poikkeavat aukioloajat, loppuvuosi 2026") &&
+      !/joulu|uudenvuod|loppiai|suljettu|peruttu|kiinni/iu.test(text));
+    const holiday = "Joulun ja vuodenvaihteen saunavuoroja ei ole vahvistettu: liikuntahalli on 24.12. ja 31.12. avoinna vain klo 8–15 (poikkeavat aukioloajat, loppuvuosi 2026), 6.1. normaalisti — tarkista kunnalta.";
+    return {hours:[
+      {...group(["","16-21","","16-21","","",""],"Miesten lenkkisauna","entry"),
+        notes:["Miehet ti ja to klo 16–21, naiset ke klo 17–21. Sauna lämpenee syys–huhtikuussa, kesätauko touko–elokuu; tarkkoja kauden päivämääriä ei ole julkaistu.", holiday]},
+      {...group(["","","17-21","","","",""],"Naisten lenkkisauna","entry"),
+        notes:["Naiset ke klo 17–21, miehet ti ja to klo 16–21. Sauna lämpenee syys–huhtikuussa, kesätauko touko–elokuu; tarkkoja kauden päivämääriä ei ole julkaistu.", holiday]}],
+      exceptions:["2026-12-23","2026-12-24","2026-12-31","2027-01-06"]
+        .map(from=>({from,to:from,kind:"entry",unconfirmed:true}))};
+  });
+export const publicAdditions = [ikaalinen,kihnio,loviisa,turku,rateva,saari,yrjo,lainesauna,olosauna,kotiharju,kulttuurisauna,kuuma,rajaportti,kaupinoja,jurttasauna,loyly,baseEatHeat,rantamakasiini,allas,forumSauna,eura,paimioSauna,pappilanniemi,lauteet,veteraanimaja,kontiolahti,kyro,rukatonttu,heinola,niihama,radalla,katismaa,lenkkisauna];

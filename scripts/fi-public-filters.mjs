@@ -47,7 +47,9 @@ export const publicFilters = [
       {h1:"Vesijumpat", url:"https://ikaalinenspa.fi/aktiviteetit-elamykset/vesijumpat",
        amenities:{classes:/Ohjelmastamme löydät sekä ohjattuja että virtuaalisia vesijumppia/u}},
       {h1:"Kuntosali", url:"https://ikaalinenspa.fi/aktiviteetit-elamykset/kuntosali",
-       amenities:{gym:/Monipuolinen kuntosalimme palvelee niin hotelliasiakkaita kuin päivävierailijoitakin/u}}],
+       amenities:{gym:/Monipuolinen kuntosalimme palvelee niin hotelliasiakkaita kuin päivävierailijoitakin/u}},
+      {h1:"FAQ :: Ikaalinen Spa & Resort", url:"https://ikaalinenspa.fi/en/company-faq/faq",
+       amenities:{accessible:/Our premises have step-free access and barrier-free movement between spaces/u}}],
   }],
   ["fi-tanhuvaara-sport-spa", {
     name: "Tanhuvaara Sport Spa", operator: "", code: "740",
@@ -521,7 +523,8 @@ export const publicFilters = [
   operator:"Kaunissaaren Ravintola & Retkikeskus", code:"091",
   allowReservationOnly:true, h1:"KAUNISSAAREN SaunaT",
   url:"https://www.kaunissaarenravintola.fi/uusi-sivu",
-  amenities:{ sauna:[/PERHESAUNA \(pienempi sauna/u, /62 € \/ 1,5h/u] } }],
+  amenities:{ sauna:[/PERHESAUNA \(pienempi sauna/u, /62 € \/ 1,5h/u],
+    relaxArea:/Takkahuoneessa on pieni tunnelmallinen takka/u } }],
 ["fi-uunisaaren-sauna-helsinki", { name:"Uunisaaren sauna",
   operator:"Ravintola Uunisaari", code:"091", h1:"Rantasaunojen pehmeät löylyt",
   url:"https://www.uunisaari.fi/sauna/",
@@ -534,12 +537,14 @@ export const publicFilters = [
   operator:"Etelä-Karjalan virkistysaluesäätiö", code:"405",
   allowReservationOnly:true, h1:"Saunat", url:"https://ekvas.fi/saunat/",
   amenities:{ sauna:[/Muukonsaaren sauna \(Lappeenranta\/Joutseno\)/u,
-    /Haapasaaeren ja Muukonsaaren saunat on mahdollista saada käyttöön vuokrausta vastaan/u] } }],
+    /Haapasaaeren ja Muukonsaaren saunat on mahdollista saada käyttöön vuokrausta vastaan/u],
+    relaxArea:/Terassilla ja pienessä saunatuvassa on tilaa vilvoitella/u } }],
 ["fi-haapasaaren-sauna-imatra", { name:"Haapasaaren sauna",
   operator:"Etelä-Karjalan virkistysaluesäätiö", code:"153",
   allowReservationOnly:true, h1:"Saunat", url:"https://ekvas.fi/saunat/",
   amenities:{ sauna:[/Haapasaaren sauna ja tupa \(Imatra\)/u,
-    /Haapasaaeren ja Muukonsaaren saunat on mahdollista saada käyttöön vuokrausta vastaan/u] } }],
+    /Haapasaaeren ja Muukonsaaren saunat on mahdollista saada käyttöön vuokrausta vastaan/u],
+    relaxArea:/Terassilla on tilaa vilvoitella ja pirtin puolella voi istua takkatulen ääressä/u } }],
   // Kaija/Käenkoski/Kauhtua raw-verified 2026-12-12 (r128).
   ["fi-cafe-kaijan-sauna", {
     name:"Café Kaijan sauna", operator:"Café Kaija", code:"072",
@@ -811,7 +816,7 @@ export const publicFilters = [
     {h1:"Virkun järjestyssäännöt",
      url:"https://kauhajoki.fi/hyvinvointi-ja-vapaa-aika/liikuntapalvelut/virkistysuimala-urheilutalo-virkku/uimala/virkun-jarjestyssaannot/",
      amenities:{sauna:/Ennen saunaan ja altaisiin menoa on peseydyttävä huolellisesti/u}}]}],
-  ["fi-veteraanitalon-uima-allas",{name:"Veteraanitalon uima-allas",operator:"",code:"106",
+  ["fi-veteraanitalon-uima-allas",{name:"Veteraanitalon uima-allas",operator:"Hyvinkään Veteraanitalosäätiö",code:"106",
    allowReservationOnly:true,h1:"Palvelukeskuksen tilat",
    url:"https://veteraanitalo.fi/tilat/",
    amenities:{sauna:/Allasosastolla on lämminvesiallas, kaksi saunaa sekä oleskelutila/u,
@@ -887,7 +892,8 @@ export const publicFilters = [
      cafe:/Voit myös yhdistää saunavuoron ravintolan tarjoiluihin/u}}],
   ["fi-motell-marinen-sauna-raasepori",{name:"Motell Marinen sauna",operator:"Motel Marine",code:"710",environment:"mixed",allowReservationOnly:true,h1:"Bastu & övriga",
    url:"https://motelmarine.fi/bastu-aktiviteter/",
-   amenities:{sauna:/Såväl motellets gäster, som övriga, har möjlighet att använda vår omtyckta bastu/u}}],
+   amenities:{sauna:/Såväl motellets gäster, som övriga, har möjlighet att använda vår omtyckta bastu/u,
+     hotTub:/Det finns även möjlighet att bada i vår utomhus bubbelpool\.\s*155 € för 2 timmar/u}}],
   ["fi-kopparon-saunat-raasepori",{name:"Kopparön saunat",operator:"Tammisaaren Kopparö Oy",code:"710",environment:"mixed",headings:[],
    website:"https://kopparo.fi/",url:"https://kopparo.fi/en/services/rules-of-order-and-instructions/",
    amenities:{sauna:/General sauna hours are included in the fees/u}}],
@@ -1010,7 +1016,8 @@ export const publicFilters = [
   ["fi-elonkierron-savusauna-jokioinen",{name:"Elonkierron savusauna",operator:"Elonkierto",code:"169",environment:"mixed",
    h1:"Savusauna ja laavu",url:"https://www.elonkierto.fi/savusauna-2/",
    website:"https://www.elonkierto.fi/2026/11/26/savusaunailta-6/",
-   amenities:{sauna:/Perinteikäs ja tunnelmallinen savusauna/u},
+   amenities:{sauna:/Perinteikäs ja tunnelmallinen savusauna/u,
+              relaxArea:/laavu makkaranpaistoa varten/u},
    absent:{accessible:/saunatilat ja kulku saunalle eivät ole esteettömiä/u}}],
   // r265 discovery seed+wired, raw-verified 2026-12-12.
   ["fi-jarvela-lieto",{name:"Järvelä",operator:"Villa Järvelä Oy",code:"423",environment:"mixed",
@@ -1079,4 +1086,31 @@ export const publicFilters = [
     amenities:{ sauna:[/Kunnalla on Lomakodin alueella Mallasveden rannassa sauna/u,
       /Tiloissa on sähkölämmitteinen kiuas, suihkut, takka/u] },
     absent:{ accessible:/Sauna ei ole esteetön tila/u } }],
+  // Lenkkisauna (Asikkala) new venue 2026-12-12, raw-verified
+  // h1/canonical (trailing slash) + anchors; gym is the same
+  // hall's resident-free kuntosali, basement sauna access route
+  // unproven so accessible stays unwired.
+  ["fi-lenkkisauna-asikkala", { name:"Lenkkisauna",
+    operator:"Asikkalan kunta", code:"016", environment:"indoor",
+    h1:"Liikuntapaikat",
+    url:"https://asikkala.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat2/",
+    amenities:{
+      sauna:/Lenkkisauna liikuntahallin alakerrassa lämpenee syys-huhtikuussa/u,
+      gym:/kuntalaisille maksuttomalla kuntosalillaan/u } }],
+  // Vanai Bistro & Bastu (Hämeenlinna) new venue 2026-12-12,
+  // raw-verified h1/canonical + anchors. Public sessions exist
+  // (saunaetiketti page) but schedule/price unpublished, so the
+  // seed is reservationOnly with private packages; the terrace
+  // tub is private-only (seed note carries the scope) and there
+  // is no separate lounge in the sauna building.
+  ["fi-vanai-bastu-hameenlinna", { name:"Vanai Bistro & Bastu",
+    operator:"Vanai Bistro & Bastu", code:"109", environment:"mixed",
+    allowReservationOnly:true,
+    h1:"Saunaelämys Hämeenlinnan keskustan tuntumassa",
+    url:"https://vanai.fi/sauna-ja-poreet/",
+    amenities:{
+      sauna:/perinteinen hirsisauna/u,
+      hotTub:/terassin poreammeessa/u,
+      cafe:/saunaravintola/u },
+    absent:{ relaxArea:/Erillistä oleskelutilaa ei saunarakennuksessa ole/u } }],
 ];
