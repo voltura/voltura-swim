@@ -8463,6 +8463,25 @@
   },
   {
     "id": "kustparksbadet",
+    "visitPages": [
+      {
+        "url": "https://www.gotlandsidrottscenter.se/tr%C3%A4na/simhallen-21361321",
+        "title": "Bassängerna på Kustparksbadet",
+        "selector": "#block_container_84075934 p",
+        "requiredText": "^Välkommen till Kustparksbadet[.]",
+        "rules": [
+          {
+            "pattern": "^Bassängmått: 18x9 m +Maxdjup: 2 m$",
+            "lineCount": 3,
+            "text": "Motionsbassängen är 18 × 9 meter och som djupast 2 meter."
+          },
+          {
+            "pattern": "^Barnbassäng: 7x2 m \\(15 cm djup\\)$",
+            "text": "Barnbassängen är 7 × 2 meter och 15 cm djup."
+          }
+        ]
+      }
+    ],
     "name": "Kustparksbadet",
     "operator": "Gotlands Idrottscenter",
     "municipalityCode": "0980",
@@ -8494,7 +8513,18 @@
         "preview": "https://dst15js82dk7j.cloudfront.net/174583/91491524-Ra742.jpg",
         "caption": "Bassängen i Kustparksbadet"
       }]
-    }]
+    },
+      {
+        "url": "https://www.gotlandsidrottscenter.se/tr%C3%A4na/gymmet-21361322",
+        "publisher": "Gotlands Idrottscenter",
+        "images": [
+          {
+            "url": "https://dst15js82dk7j.cloudfront.net/174583/97038247-JqAts.jpg",
+            "caption": "Gymmet vid Kustparksbadet"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "kneippbyn-vattenland",
@@ -13014,6 +13044,7 @@
     "municipalityCode": "2505",
     "operator": "Arvidsjaurs kommun",
     "format": "arvidsjaurWeek",
+    "hoursCalendarUrl": "https://arvidsjaur.se/kulturfritid/anlaggningarochsporthallar/juloppettiderfritidsanlaggningar2627.6326.html",
     "directory": "https://arvidsjaur.se/kulturfritid/anlaggningarochsporthallar.920.html",
     "url": "https://arvidsjaur.se/kulturfritid/anlaggningarochsporthallar/sparbankennordsportochsimhall.916.html",
     "address": "Stationsgatan 42",
@@ -13047,6 +13078,16 @@
           "url": "/images/18.424b6f9619aeec45d761e9/1765899568253/LITEN%20Simhall%20Foto%20Kent%20Norberg%20invigning%20251206%20kopiera.webp",
           "caption": "Bassängen vid simhallens invigning. Foto Kent Norberg."
         }]
+      },
+      {
+        "url": "https://www.ncc.se/vara-projekt/ncc-bygger-arvidsjaur-nya-sport--och-simhall/",
+        "publisher": "NCC",
+        "images": [
+          {
+            "url": "https://res.cloudinary.com/adaptiveimages-ncc/image/upload/f_auto,q_auto,w_1200/optimizely/000160db-b892-431a-bedf-7226e2ceddcb/90331-en-arvidsjaurs-badhus-2-december-2025-37-90314.jpg",
+            "caption": "Entrén till Sparbanken Nord sport- och simhall"
+          }
+        ]
       }
     ]
   },
@@ -27119,6 +27160,18 @@
   },
   {
     "id": "haganasbadet",
+    "amenitiesPages": [
+      {
+        "url": "https://www.almhult.se/haganasbadet/inforbesoket.2984.html",
+        "heading": "Fika",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Fikar gör vi uppe på läktaren[.] Där kan du välja att antingen äta din medhavda fika eller handla något från kafeterian[.] Du behöver inte gå ut från simhallen för att handla[.]"
+        }
+      }
+    ],
     "reviewedLapPoolLaneCounts": {
       "Stora bassängen": {
         "lanes": 6,
@@ -27161,6 +27214,7 @@
     "municipalityCode": "0765",
     "operator": "Älmhults kommun",
     "format": "datedLimeparkCalendar",
+    "limeparkNextWeek": true,
     "url": "https://www.almhult.se/haganasbadet.3357.html",
     "hoursUrl": "https://www.almhult.se/haganasbadet/oppettiderochvarabassanger.2985.html",
     "directory": "https://www.almhult.se/upplevgora.3084.html",
@@ -27195,7 +27249,18 @@
         { "url": "/images/200.9dd02d2184b91be42518c3f/1670594494420/Simhall,%20vatten%20bass%C3%A4ng,%20simma%20-%20original%20(240448).webp", "caption": "Simbassängen på Haganäsbadet" },
         { "url": "/images/200.277156bf1851504f7a4261/1671101389517/multibass%C3%A4ngen.webp", "caption": "Multibassängen på Haganäsbadet" }
       ]
-    }]
+    },
+      {
+        "url": "https://www.almhult.se/haganasbadet.3357.html",
+        "publisher": "Älmhults kommun",
+        "images": [
+          {
+            "url": "https://www.almhult.se/images/200.20eeca1b182e8f92f149ac5/1662019252669/hagan%C3%A4sbadet-vatten.jpg",
+            "caption": "Stora bassängen på Haganäsbadet"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "virda-bad-och-sportcenter",
@@ -45695,6 +45760,19 @@
   },
   {
     "id": "copperhill-level-spa",
+    "visitPages": [
+      {
+        "url": "https://www.copperhill.se/hotellet/om-copperhill/faq/",
+        "title": "Tillgänglighet på Copperhill Level Spa",
+        "selector": "li.accordion.block:has(.acc-btn:contains('Vilka tillgänglighetsanpassningar finns på hotellet?')) .acc-content .text p",
+        "rules": [
+          {
+            "pattern": "^De flesta delar av hotellet är enkla att ta sig till, inklusive restaurang och gemensamma utrymmen[.] Vänligen notera att spaavdelningen har begränsad tillgänglighet[.]$",
+            "text": "Hotellet uppger att spaavdelningen har begränsad tillgänglighet. Kontakta Copperhill för att planera besöket."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://www.copperhill.se/spa/dagspa-spapaket/",
@@ -45791,6 +45869,16 @@
             "url": "https://www.copperhill.se/wp-content/uploads/2026/05/spa-utsikt-infinitypool-1024x819.jpg",
             "preview": "https://www.copperhill.se/wp-content/uploads/2026/05/spa-utsikt-infinitypool-300x240.jpg",
             "caption": "Spa med fjällutsikt på Copperhill"
+          }
+        ]
+      },
+      {
+        "url": "https://www.copperhill.se/spa/dagspa-spapaket/",
+        "publisher": "Copperhill Mountain Lodge",
+        "images": [
+          {
+            "url": "https://www.copperhill.se/wp-content/uploads/2025/03/spa-pool-relax-copperhill-1024x819.jpg",
+            "caption": "Relaxloungen på Copperhill Level Spa"
           }
         ]
       }
@@ -49521,6 +49609,16 @@
           "sauna",
           "hotTub"
         ]
+      },
+      {
+        "url": "https://www.willowhotel.se/spa-pages/dagspa",
+        "selector": ".dagspa-pillar-rt h2:contains(\"Spaanläggningen\") + p",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "och en bar för dryck och lättare mat"
+        }
       }
     ],
     "name": "Noory Spa & Pool Club – Willow Hotel",
@@ -49575,6 +49673,16 @@
           {
             "url": "https://cdn.prod.website-files.com/69aff692234f73c303dd6e6f/6a57f1a4b4f44fa21f16fcab_6a5176a30e70f7d18fef63d7_willowxsmak-15.webp",
             "caption": "Takpoolen på Noory Spa & Pool Club"
+          }
+        ]
+      },
+      {
+        "url": "https://www.willowhotel.se/spa-pages/dagspa",
+        "publisher": "Willow Hotel",
+        "images": [
+          {
+            "url": "https://cdn.prod.website-files.com/69aff692234f73c303dd6e6f/6b128e66fd7600c8f56a5a5f_WILLOW%20SPA.webp",
+            "caption": "Bastun på Noory Spa"
           }
         ]
       }
