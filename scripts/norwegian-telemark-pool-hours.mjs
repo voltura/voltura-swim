@@ -113,6 +113,14 @@ async function document(key,fetchImpl) {
   }
   return readSourceResponse(r,"text");
 }
+// Keep the municipality’s stricter URL and MIME checks for both consumers.
+export function telemarkReader(fetchImpl) {
+  const pages = new Map();
+  return key => {
+    if (!pages.has(key)) pages.set(key, document(key, fetchImpl));
+    return pages.get(key);
+  };
+}
 const interval = (start,end,note,restricted=false) => ({start,end,...(note&&{note}),...(restricted&&{restricted:true})});
 const publicK = (start,end) => [interval(start,end)];
 const kWeek = [
@@ -181,11 +189,11 @@ const visit = {
     "Offentlig bading og svømmeklubbens trening har separate tider. Bestillingslenken er operatørens hallkalender, ikke bevis på en ledig bane eller krav om forhåndsbestilling.",
   ],
 };
-export async function collectTelemark(key,section,checkedAt,fetchImpl) {
+export async function collectTelemark(key,section,checkedAt,fetchImpl,readPage=telemarkReader(fetchImpl)) {
   const stamp=Date.parse(checkedAt), day=Number.isFinite(stamp) ? clock.format(new Date(stamp)) : "";
   if(day<from || day>through || !owns(section,key,checkedAt)) return false;
   const keys=key==="k" ? ["k"] : ["g","op"];
-  await Promise.all(keys.map(async k => verify(await document(k,fetchImpl),k)));
+  await Promise.all(keys.map(async k => verify(await readPage(k),k)));
   const next=programme(key,checkedAt);
   section.hours=next.hours;
   section.exceptions=next.exceptions;

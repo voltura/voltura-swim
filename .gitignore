@@ -4,3 +4,12 @@ dist/
 test-results/
 public/data/source-text/
 /reports/
+
+# Local environment variables and AI provider settings
+.env
+.env.*
+!.env.example
+.gemini/
+.antigravity/
+.agy/
+*.dpapi
