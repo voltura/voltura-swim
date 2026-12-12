@@ -289,6 +289,7 @@ test("Bergen publishes separate Ortun hours and keeps the previous check when a 
   assert.deepEqual(hours[1].week[0], [{ start: 870, end: 1050 }]);
   const snapshot = await pilot("no");
   const facility = snapshot.facilities.find(item => item.id === "no-ortun");
+  applyReviewedPhotos([facility]);
   const messages = [];
   const result = await refreshNordicCatalogue({ ...snapshot, facilities: [facility] }, {
     now, download: async () => "<h2>Another pool</h2>", report: message => messages.push(message),
@@ -624,6 +625,11 @@ const norwegianFetch = pages => async url => {
   return { ok: true, status: 200, headers: { get: () => null }, text: async () => pages[url] };
 };
 const norwegianPages = {
+  "https://www.moldebadet.no/bassengene-vare/velvarebassenget/": "<title>Velværebassenget - Moldebadet</title><p>Velværebassenget er laget for ro, avslapning og velvære.</p>",
+  "https://www.moldebadet.no/bassengene-vare/boblebadet/": "<title>Boblebadet - Moldebadet</title><p>nyt det varme vannet i vårt boblebad.</p>",
+  "https://www.moldebadet.no/bassengene-vare/torrbadstue/": "<title>Tørrbadstue - Moldebadet</title><p>Vi tilbyr badstuer både i dame- og herregarderobene.</p>",
+  "https://www.moldebadet.no/bassengene-vare/idrettsbassenget/": "<title>Idrettsbassenget - Moldebadet</title><p>flere svømmebaner og stupetårn</p>",
+  "https://www.moldebadet.no/bassengene-vare/tilpasset-garderobe/": "<title>Tilpasset garderobe - Moldebadet</title><p>tilrettelagte garderobefasiliteter</p>",
   "https://www.tromsobadet.no/": `<title>Tromsøbadet – badeland, svømmehall og utebasseng i Tromsø</title>
     <main><h1>Badeland, svømmehall og badstue i Tromsø</h1><p>Svømmekurs med ledige plasser Påmeldingen er åpen</p></main>`,
   "https://www.moldebadet.no/": "<title>Moldebadet</title><p>Moldebadet Café</p>",
@@ -722,9 +728,9 @@ test("Norwegian refresh keeps last-good hours when one venue fails and publishes
       { date: "2026-12-24", minute: 12 * 60 }).kind, "open");
   }
   assert.equal(byId.get("no-tromsobadet").amenities.classes.available, true);
-  assert.equal(messages.length, 2);
-  assert.match(messages[0], /Moldebadet.*filters.*fetch failed/u);
-  assert.match(messages[1], /Moldebadet.*apningstider.*fetch failed/u);
+  assert.equal(messages.length, 7);
+  for (const warning of messages.slice(0, 6)) assert.match(warning, /Moldebadet.*filters.*fetch failed/u);
+  assert.match(messages[6], /Moldebadet.*apningstider.*fetch failed/u);
 });
 
 test("Asker holiday source alone never certifies stale ordinary swimming hours", async () => {
@@ -874,9 +880,15 @@ test("Norwegian refresh never launches the browser for an expired edition", asyn
   prior.get("no-tromsobadet").amenities.classes = {
     available: true, source: { url: "https://www.tromsobadet.no/", checkedAt: "2027-02-01T17:00:00.000Z" },
   };
-  prior.get("no-moldebadet").amenities.cafe = {
-    available: true, source: { url: "https://www.moldebadet.no/", checkedAt: "2027-02-01T17:00:00.000Z" },
-  };
+  for (const [field, path] of Object.entries({
+    cafe: "", sauna: "bassengene-vare/torrbadstue/", relaxArea: "bassengene-vare/velvarebassenget/",
+    divingTower: "bassengene-vare/idrettsbassenget/", accessible: "bassengene-vare/tilpasset-garderobe/",
+    hotTub: "bassengene-vare/boblebadet/",
+  })) {
+    prior.get("no-moldebadet").amenities[field] = {
+      available: true, source: { url: "https://www.moldebadet.no/" + path, checkedAt: "2027-02-01T17:00:00.000Z" },
+    };
+  }
   const byId = new Map(result.facilities.map(facility => [facility.id, facility.sections[0]]));
   for (const id of ["no-tromsobadet", "no-moldebadet", "no-kippermoen-idrettssenter", "no-jessheimbadet"]) {
     assert.deepEqual(byId.get(id), prior.get(id));

@@ -1,3 +1,4 @@
+import { norwayAuditPools } from "./norway-audit-winter-hours.mjs";
 import { tromsoChristmasProgramme, tromsoHolidayUrl } from "./norwegian-tromso-christmas.mjs";
 import { nordnesPool } from "./norwegian-nordnes-hours.mjs";
 import { baerumHolidayPools } from "./norwegian-baerum-holiday-closures.mjs";
@@ -2368,6 +2369,7 @@ function parseAlgardClosure(html, source) {
 import { bolgenPool } from "./bolgen-drobak-hours.mjs";
 
 export const norwegianPools = [
+  ...norwayAuditPools,
   bolgenPool,
   ...publicProgrammes,
   ...moreSchoolPools,

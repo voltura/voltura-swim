@@ -9,8 +9,8 @@ import { selPoolsUrl } from "../scripts/norwegian-sel-pool-hours.mjs";
 const ids=["no-heidal-svommehall","no-otta-svommehall"];
 const fixture=await readFile(new URL("./fixtures/sel-pool-hours.html",import.meta.url),"utf8");
 const catalogue=JSON.parse(await readFile(new URL("../public/pilots/no/catalog.v1.json",import.meta.url),"utf8"));
-const at=new Date("2026-12-11T13:07:00Z");
-const next=new Date("2026-12-11T13:11:00Z");
+const at=new Date("2026-12-12T13:07:00Z");
+const next=new Date("2026-12-12T13:11:00Z");
 const facility=(catalog,id)=>catalog.facilities.find(f=>f.id===id);
 const section=(catalog,id)=>facility(catalog,id).sections[0];
 function seed() {

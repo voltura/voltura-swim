@@ -7,7 +7,10 @@ import fixture from "./fixtures/booking-parity.json" with { type: "json" };
 test("amenities require visible evidence on the reviewed page and preserve previous proof", () => {
   const id = "no-lambertseter-bad";
   const section = {id,website:"https://www.lsvk.no/publikumsbading-2/",amenities:{}};
-  const [page] = amenityPages("no",{id,sections:[section]});
+  const pages = amenityPages("no",{id,sections:[section]});
+  const page = pages.find(p => p.url === section.website);
+  assert.ok(page);
+  assert.ok(pages.some(p => p.url === "https://www.lsvk.no/svommeopplaering3/kursbasseng/"));
   const html = "<title>Publikum \u2013 LAMBERTSETER SVØMMEKLUBB</title><h1>Publikumsbading</h1><p>Badstue: Ja</p>";
   assert.throws(()=>applyAmenityPage(page,section,html.replace("Publikum","Other"),fixture.now));
   applyAmenityPage(page,section,html.replace("<p>","<p hidden>"),fixture.now);

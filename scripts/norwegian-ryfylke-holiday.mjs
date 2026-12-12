@@ -23,7 +23,16 @@ export function ryfylkeVenue(market, facility, section) {
       section.statusRequired || section.outdoorStatusRequired ||
       section.address!==match[2] || section.website!==ryfylkeSources[match[0]] ||
       !isDeepStrictEqual(section.location,match[4])) return undefined;
-  if (section.poolCount!==undefined || (section.pools.length &&
+  // Accept the reviewed Sauda inventory without admitting arbitrary replacement basins.
+  const measurement=section.sources.poolMeasurements;
+  const reviewedSauda=match[0]==="sa" && measurement?.url===sa+"utebad-innebad/" &&
+    isDeepStrictEqual(section.pools,[
+      {name:"Innendørs svømmebasseng",kind:"lap",length:25,temperature:29.6,temperatureSource:measurement},
+      {name:"Plaskebasseng inne",kind:"leisure"},
+      {name:"Opplæringsbasseng inne",kind:"teaching"},
+      {name:"Helårsbasseng ute",kind:"leisure",temperature:[32,33],temperatureSource:measurement},
+    ]);
+  if (section.poolCount!==undefined || (section.pools.length && !reviewedSauda &&
       (match[0]!=="su" || section.sources.facts?.url!==ryfylkeSources.sf ||
         !isDeepStrictEqual(section.pools,suldalPools(section.sources.facts))))) return undefined;
   return match[0];
