@@ -80,11 +80,15 @@ function continuousVerticals(grid) {
 
 const sameEdge = (a, b) => Math.abs(a - b) < 1.5;
 
-export function parseLapDay(items, geometry, expectedDate) {
-  const date = items.find(item => item.y > 770 && namedDate(item.text, Number(expectedDate.slice(0, 4))) === expectedDate);
-  const weekday = items.find(item => item.y > 770 && weekdays.includes(item.text));
+export function parseLapDay(items, geometry, expectedDate, poolLength) {
+  const lowerHeader = poolLength === 50;
+  const headerFloor = lowerHeader ? 760 : 770;
+  const weekday = items.find(item => item.y > headerFloor && weekdays.includes(item.text));
+  const sameHeader = item => Math.abs(item.y - weekday?.y) < 3;
+  const date = items.find(item => item.y > headerFloor && (!lowerHeader || sameHeader(item))
+    && namedDate(item.text, Number(expectedDate.slice(0, 4))) === expectedDate);
   if (!date || !weekday) return null;
-  const numbers = items.filter(item => /^\d{1,2}$/u.test(item.text) && item.y > 768)
+  const numbers = items.filter(item => /^\d{1,2}$/u.test(item.text) && (lowerHeader ? sameHeader(item) : item.y > 768))
     .sort((a, b) => a.x - b.x);
   if (![10, 12].includes(numbers.length) || !numbers.every((number, index) => number.text === String(index))) return null;
   const laneCenters = numbers.map(item => item.x);
@@ -187,7 +191,7 @@ async function parseSchedulePdf(bytes, schedule, daysPerPage, readPage) {
 }
 
 export function parseLanePdf(bytes, schedule) {
-  return parseSchedulePdf(bytes, schedule, 1, parseLapDay);
+  return parseSchedulePdf(bytes, schedule, 1, (items, grid, date) => parseLapDay(items, grid, date, schedule.length));
 }
 
 export function parseDivingPdf(bytes, schedule) {
