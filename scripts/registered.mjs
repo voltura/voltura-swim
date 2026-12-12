@@ -39,6 +39,7 @@ import { grosvadClosureFrom, grosvadId, parseGrosvadMunicipalClosure } from "./g
 import { bookingPoolDetails } from "./ornskoldsvik-pools.mjs";
 import { collectAlvhogsborgFamilyRelax } from "./arena-alvhogsborg-notices.mjs";
 import { isKlippanHolidayPage, updateKlippanHolidayWarmPool } from "./klippan-holiday-lovbad.mjs";
+import { forgetBadhotelletGuestHours, parseBadhotelletDaySpa } from "./badhotellet-day-spa.mjs";
 
 const municipalityNames = new Map(geography.municipalities);
 const baseAmenityKeys = ["sauna", "hotTub", "gym", "classes"];
@@ -17444,6 +17445,7 @@ const parsers = {
   ronnebyGardenSpa: parseRonnebyGardenSpa,
   datedVisbySummerPools: parseVisbySummerPools,
   spaDayHours: parseSpaDayHours,
+  badhotelletDaySpa: parseBadhotelletDaySpa,
   sanktJorgenPoolClub: parseSanktJorgenPoolClub,
   strawberrySpaHours: parseStrawberrySpaHours,
   factsOnly: parseSeason,
@@ -17938,6 +17940,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       const venue = venues[index];
       const amenityPages = [...(venue.amenitiesPage ? [venue.amenitiesPage] : []), ...(venue.amenitiesPages ?? [])];
       let fallback = old.get(venue.id);
+      if (venue.format === "badhotelletDaySpa") fallback = forgetBadhotelletGuestHours(fallback, venue);
       const expiredAmenityPages = amenityPages.filter(page => page.validTo && page.validTo < today);
       if (fallback && expiredAmenityPages.length) {
         const section = fallback.sections[0];
