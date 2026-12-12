@@ -12,7 +12,7 @@ const next=new Date("2026-12-11T09:10:00Z");
 const seed=()=>{const x=structuredClone(catalogue);x.facilities=x.facilities.filter(f=>f.id===id);delete x.cardThumbnails;return x;};
 const s=x=>x.facilities[0].sections[0];
 const replay=(x,body=html,now=at,status=200)=>refreshNordicCatalogue(x,{now,report(){},fetchImpl:async input=>{
-  assert.equal(String(input),url);
+  if (String(input) !== url) return new Response("No amenity evidence", {status:404});
   return new Response(body,{status,headers:{"content-type":"text/html"}});
 }});
 const append=markup=>html.replace(/<\/main>/u,markup+"</main>");
@@ -62,9 +62,10 @@ test("Polarbadet fails closed on moved edition, dated conflicts or unknown ident
   const benignAdjacent = benign.replace("</main>","</main><div role=alert>Kafé 27.12.: Stengt hele dagen.</div>").replace("</section>","<div role=alert hidden>27. desember: Stengt hele dagen.</div></section>").replace("</footer>","<div role=alert>27. desember: Stengt hele dagen.</div></footer>");
   assert.equal(s(await replay(old,benignAdjacent,next)).sources.hours.checkedAt,next.toISOString());
   assert.deepEqual(await replay(old,"gone",next,404),old);
-  assert.deepEqual(await refreshNordicCatalogue(old,{now:new Date("2027-01-01T23:00:00Z"),report(){},fetchImpl:async()=>assert.fail("expired programme must not fetch")}),old);
   const wrong=seed();s(wrong).address="Bardufoss";
-  assert.deepEqual(await refreshNordicCatalogue(wrong,{now:at,report(){},fetchImpl:async()=>assert.fail("wrong identity must not fetch")}),wrong);
+  const calls = [];
+  assert.deepEqual(await refreshNordicCatalogue(wrong,{now:at,report(){},fetchImpl:async input=>calls.push(input)}),wrong);
+  assert.deepEqual(calls, []);
 });
 
 test("Polarbadet holiday import does not overwrite independently reviewed conflicting hours or exceptions",async()=>{
@@ -77,4 +78,55 @@ test("Polarbadet holiday import does not overwrite independently reviewed confli
   section.exceptions=[{kind:"swim",from:"2027-01-02",to:"2027-01-02",intervals:[]}];
   const next=await replay(x);
   assert.deepEqual(s(next).exceptions[0],section.exceptions[0]);
+});
+
+test("Polarbadet shares its verified homepage while independent filters outlast holiday hours", async () => {
+  const cafe = url + "kafe/", courses = url + "kurs-og-aktiviteter/";
+  const pages = new Map([
+    [url, html.replace("<main>", "<title>Polarbadet - Bardufoss Badeland | Norges Mest Moderne Badeland</title><main>" +
+      "<p>tyrkisk dampbadstue og tradisjonell badstue</p><p>boblebad både inne og ute</p>" +
+      "<p>universelt utformet, med både HC-garderobe</p><p>stupetårn, idrettsbasseng, terapibasseng</p>")],
+    [cafe, "<title>Bølgen Kafé | Polarbadet</title><main><h1>Mat og drikke i koselige omgivelser</h1><p>Kafeens åpningstider</p></main>"],
+    [courses, "<title>Kurs og aktiviteter | Polarbadet</title><main><h1>Lær å svømme trygt med profesjonelle instruktører</h1>" +
+      "<p>Svømmekurs for alle aldre</p><h2>Babysvømming</h2><p>Gi babyen din en fantastisk start</p></main>"],
+  ]);
+  for (const expired of [false, true]) {
+    const now = expired ? new Date("2027-01-01T23:00:00Z") : at;
+    const base = seed(), calls = [], plan = [];
+    await refreshNordicCatalogue(base, { now, plan: (_id, field, adapter) => plan.push([field,adapter]) });
+    assert.equal(plan.filter(([,a]) => a === "polar").length, expired ? 0 : 1);
+    assert.equal(plan.filter(([field]) => field === "filters").length, 3);
+    const result = await refreshNordicCatalogue(base, { now, report() {}, fetchImpl: async input => {
+      calls.push(input);
+      return new Response(pages.get(input));
+    } });
+    assert.deepEqual(calls.sort(), [...pages.keys()].sort());
+    for (const [source, keys] of [[url, ["sauna","hotTub","accessible","divingTower"]], [cafe, ["cafe"]], [courses, ["classes","babysim"]]]) {
+      for (const key of keys) assert.deepEqual(s(result).amenities[key],
+        { available:true, source:{ url:source, checkedAt:now.toISOString() } }, key);
+    }
+    if (expired) {
+      assert.deepEqual(s(result).hours, s(base).hours);
+      assert.deepEqual(s(result).sources.hours, s(base).sources.hours);
+    } else assert.equal(s(result).sources.hours.checkedAt, now.toISOString());
+  }
+});
+
+test("Polarbadet retries failed filter evidence for hours and respects the venue budget", async () => {
+  const base = seed(), original = structuredClone(base);
+  let downloads = 0;
+  const result = await refreshNordicCatalogue(base, { now:at, report() {}, fetchImpl:async input => {
+    if (input === url && ++downloads === 2) return new Response(html);
+    return new Response("", {status:404});
+  } });
+  assert.equal(downloads, 2);
+  assert.deepEqual(s(result).amenities, s(base).amenities);
+  assert.equal(s(result).sources.hours.checkedAt, at.toISOString());
+  const stopped = [], requests = [];
+  const limited = await refreshNordicCatalogue(base, { now:at, report() {}, canStartSource:()=>false,
+    onBudgetReached:venue=>stopped.push(venue), fetchImpl:async input=>requests.push(input) });
+  assert.deepEqual(stopped, [id]);
+  assert.deepEqual(requests, []);
+  assert.deepEqual(limited, original);
+  assert.deepEqual(base, original);
 });

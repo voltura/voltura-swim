@@ -9,7 +9,7 @@ import { hoursFor, plannedSwimWindows, timetableHoursFor } from "../src/availabi
 const [bId,iId,protectedId] = ["no-breidablikk-svommebasseng","no-isbjornhallen","no-sanitetsbadet"];
 const fixtures=JSON.parse(await readFile(new URL("./fixtures/hammerfest-pair.json",import.meta.url),"utf8"));
 const seed=JSON.parse(await readFile(new URL("../public/pilots/no/catalog.v1.json",import.meta.url),"utf8"));
-const stamp="2026-12-11T13:00:00.000Z",later="2026-12-11T13:05:00.000Z";
+const stamp="2026-12-12T13:00:00.000Z",later="2026-12-12T13:05:00.000Z";
 const keyFor=new Map(Object.entries(src).map(([k,url])=>[url,k]));
 const scope=cat=>({...cat,cardThumbnails:undefined,facilities:cat.facilities.filter(f=>[bId,iId,protectedId].includes(f.id))});
 const fetchFixture=async url=>{

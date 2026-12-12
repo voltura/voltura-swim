@@ -17,6 +17,11 @@ const sec=(x,i)=>fac(x,i).sections[0];
 function seed() {
   const x=structuredClone(local);
   x.facilities=x.facilities.filter(f=>ids.includes(f.id));
+  // Replay the pre-migration snapshot with the former address and coordinates.
+  const legacy=sec(x,1);
+  legacy.address="Nyvegen 2, 7900 Rørvik";
+  legacy.location=[64.8632266,11.2305958];
+  delete legacy.sources.location;
   delete x.cardThumbnails;
   return x;
 }
@@ -88,6 +93,11 @@ test("exact shared operation witness fetched once; separate programmes, water/sa
   assert.deepEqual(first.logs,[]);
   assert.equal(first.calls.filter(x=>x===src.ops).length,1);
   semantics(base,first.result);
+  const updated=sec(first.result,1);
+  const current=sec(local,1);
+  assert.equal(updated.address,current.address);
+  assert.deepEqual(updated.location,current.location);
+  assert.equal(updated.sources.location.url,current.sources.location.url);
   const steady=await replay(first.result,next);
   for(const i of [0,1]) assert.equal(sec(steady.result,i).sources.hours.checkedAt,next.toISOString());
   const expired=await replay(steady.result,new Date("2026-12-20T23:00:00Z"));

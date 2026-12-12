@@ -156,6 +156,7 @@ test("offline: invalid Saudahallen bytes cannot publish hours; Suldal remains in
   const {result,diagnostics}=await replay(base,{sp:Buffer.from("changed")});
   const sa=section(result,ids[0]),su=section(result,ids[1]);
   assert.ok(diagnostics.some(x=>x.startsWith(ids[0]+" hours:")));
+  assert.deepEqual(sa.pools,section(base,ids[0]).pools);
   assert.deepEqual(sa.hours,[]);
   assert.deepEqual(sa.sources.hours,section(base,ids[0]).sources.hours);
   assert.deepEqual(water(su,"2026-12-29"),[[720,1050,false]]);
