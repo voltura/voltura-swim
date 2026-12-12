@@ -238,6 +238,8 @@ export const danishDecemberPages = [
     proof: {
       sauna: "Infrared sauna Sauna Aromatherapy sauna",
       hotTub: "Relax in one of our jacuzzis",
+      relaxArea: "lounge chairs by the indoor beach",
+      cafe: "Satisfy your hunger at the Aquadome – in the Food Court you can choose from Asian, Italian and American dishes.",
     },
   }],
   ["dk-landal-seawest", {
@@ -343,6 +345,7 @@ export const danishDecemberPages = [
       gym: "Motionscenter Almindelige åbningstider",
       classes: "Der er vandgymnastik i 25 meter bassinet",
       babysim: "Mandag har Svømmeklubben babysvømning",
+      hotTub: "Spa bobler i intervaller af 15 minutter",
     },
   }],
   ["dk-birkeroed-svoemmehal", {
@@ -620,6 +623,9 @@ export const danishDecemberPages = [
     heading: "World-class watery fun in the Aquadome™",
     proof: {
       sauna: "Indulge yourself with a relaxing wellness session in the sauna",
+      relaxArea: "Book a comfy lounge sofa and get the perfect base for the family in the Aquadome.",
+      hotTub: "enjoy the bubbles in our indoor and outdoor spa pools",
+      cafe: "In the Aquadome, you’ll find the Oasis, a great option for all the family to get a quick snack or a filling breakfast",
     },
   }],
   ["dk-lalandia-sondervig", {
@@ -1407,6 +1413,138 @@ export const danishDecemberPages = [
     heading: "Hyggelige stunder i vores bistro",
     proof: {
       cafe: "I vores First Camp Bistro kan du læne dig tilbage og få serveret god mad",
+    },
+  }],
+  ["dk-bosei-svoemmehal", {
+    url: "https://www.bosei.dk/om-bosei/offentlig-svomning/",
+    title: "Åbningstider for svømmehallen",
+    heading: "Offentlig svømning på Idrætshøjskolen Bosei",
+    proof: {
+      classes: "rabatter for pensionister og AquaFit-hold",
+    },
+  }],
+  ["dk-fladsaa-svoemmehal", {
+    url: "https://fladsaahallen.dk/svoemmehallen-2?mobile_ver=0",
+    title: "Fladsaahallen",
+    heading: "Svømmehallen",
+    proof: {
+      sauna: "Saunaerne er åbne i de nævnte tider.",
+    },
+  }],
+  ["dk-frederikssund-svoemmehal", {
+    url: "https://idraet.frederikssund.dk/Svoemmehaller/Aabningstider",
+    title: "Åbningstider - Frederikssund Idrætsanlæg",
+    heading: "Åbningstider sæson 2026/27",
+    betweenHeadings: ["Frederikssund svømmehal (fra 10. august 2026)", "Slangerup Svømmehal (fra 10. august 2026)"],
+    proof: {
+      classes: "Vandgymnastik kl. 12:15-12:50 i Familiebassinet",
+    },
+  }],
+  ["dk-maribo-svoemmehal", {
+    url: "https://maribohallerne.dk/svoemmehallen/",
+    title: "Svømmehallen – Maribo Hallerne",
+    heading: "Svømmehallen",
+    proof: {
+      sauna: "Den infrarøde sauna har en behagelig varme og luftfugtighed.",
+      accessible: "Niveaufri adgang til bassiner",
+      classes: "12.30 – 13.30 Aqua Gym*",
+    },
+  }],
+  ["dk-slangerup-svoemmehal", {
+    url: "https://idraet.frederikssund.dk/Svoemmehaller/Aabningstider",
+    title: "Åbningstider - Frederikssund Idrætsanlæg",
+    heading: "Åbningstider sæson 2026/27",
+    betweenHeadings: ["Slangerup Svømmehal (fra 10. august 2026)", "Ferier og helligdage"],
+    proof: {
+      classes: "Vandgymnastik kl. 16:30-17:00 i 25-meter bassinet",
+    },
+  }],
+  ["dk-viborg-svoemmehal", {
+    url: "https://viborgsvoemmehal.viborg.dk/",
+    title: "Viborg Svømmehals forside - Viborg Svømmehal",
+    heading: "Viborg Svømmehal",
+    proof: {
+      hotTub: "et dejligt spabassin under åben himmel.",
+    },
+  }],
+  ["dk-gigantium-svoemmehal", {
+    website: "https://gigantium.dk/svoemmehal/",
+    url: "https://gigantium.dk/cafe/",
+    title: "Café – Gigantium",
+    heading: "Café",
+    proof: {
+      cafe: "Café Gigantium følger åbningstiderne for Vand & Wellness",
+    },
+  }],
+  ["dk-helle-hallen", {
+    website: "https://hellehallen.dk/",
+    url: "https://hellehallen.dk/id/cafe-aabningstider-i-helle-hallen/",
+    title: "Cafe - Helle Hallen",
+    heading: "Cafe",
+    proof: {
+      cafe: "Helle Hallen´s cafeteria er åbent på bestemte tidspunkter",
+    },
+  }],
+  ["dk-kongeaabadet", {
+    website: "https://akturum.dk/kongeabadet/priser/",
+    url: "https://akturum.dk/event/aquafitness-2/",
+    title: "AquaFitness - Akturum",
+    proof: {
+      classes: "Holdet instrueres af Kongeåbadets egne erfarne instruktører.",
+    },
+  }],
+  ["dk-maribo-svoemmehal", {
+    website: "https://maribohallerne.dk/svoemmehallen/",
+    url: "https://maribohallerne.dk/sportscafeen/",
+    title: "SportsCaféen – Maribo Hallerne",
+    heading: "SportsCaféen",
+    proof: {
+      cafe: "SPORTSCAFÉEN HAR UDSIGT TIL BASSINERNE I SVØMMEHALLEN",
+    },
+  }],
+  ["dk-sydthy", {
+    website: "https://www.sydthykurbad.dk/aabningstider-sydthy-kurbad",
+    url: "https://www.sydthykurbad.dk/jacuzzi",
+    title: "Jacuzzi — Sydthy Kurbad",
+    heading: "Nyd luksuriøs afslapning i Sydthy Kurbads jacuzzi",
+    proof: {
+      hotTub: "moderne og behagelige jacuzzi.",
+    },
+  }],
+  ["dk-viborg-svoemmehal", {
+    website: "https://viborgsvoemmehal.viborg.dk/",
+    url: "https://viborgsvoemmehal.viborg.dk/wellness-og-saunagus/",
+    title: "Wellness og saunagus - Viborg Svømmehal",
+    heading: "Wellness og saunagus",
+    proof: {
+      sauna: "Kom til saunagus hver dag ude i vores wellness område.",
+    },
+  }],
+  ["dk-frederikssund-svoemmehal", {
+    website: "https://idraet.frederikssund.dk/Svoemmehaller/Aabningstider",
+    url: "https://idraet.frederikssund.dk/Svoemmehaller/Wellness",
+    title: "Wellness - Frederikssund Idrætsanlæg",
+    heading: "Wellness",
+    proof: {
+      sauna: "Almindelig (finsk) sauna med udsigt over Sillebro Ådalen.",
+      relaxArea: "Området er en stillezone på tværs af køn, hvor du kan nyde varmen og slappe af.",
+    },
+  }],
+  ["dk-arndal-spa", {
+    website: "https://arndalspa.dk/",
+    url: "https://arndalspa.dk/fitness-arndal/medlemsskab/",
+    title: "Fitness medlemskab i København | Arndal Spa",
+    proof: {
+      gym: "Arndal er et eksklusivt og hyggeligt fitnesscenter",
+    },
+  }],
+  ["dk-flintholm-svoemmehal", {
+    website: "https://frederiksbergbadene.frederiksberg.dk/flintholm-svoemmehal",
+    url: "https://frederiksbergbadene.frederiksberg.dk/flintholm-svoemmehal/cafeer",
+    title: "Caféer",
+    heading: "Caféer",
+    proof: {
+      cafe: "Flintholm Svømmehal har tre caféer med et bredt udvalg af sund mad",
     },
   }],
 ];

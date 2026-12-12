@@ -202,3 +202,25 @@ test("Brønderslev confirms pool amenities separately from the other building's 
   for (const key of ["gym", "hotTub"]) assert.deepEqual(section.amenities[key], { available: true, source: { url, checkedAt } });
   assert.deepEqual(section.amenities.cafe, { available: null });
 });
+
+test("Frederikssund and Slangerup only accept classes listed inside their own schedules", () => {
+  const checkedAt = "2026-12-12T10:20:00.000Z";
+  const url = "https://idraet.frederikssund.dk/Svoemmehaller/Aabningstider";
+  const schedule = (first, second) => `<title>Åbningstider - Frederikssund Idrætsanlæg</title>
+    <h1>Åbningstider sæson 2026/27</h1>
+    <h2>Frederikssund svømmehal (fra 10. august 2026)</h2><p>${first}</p>
+    <h2>Slangerup Svømmehal (fra 10. august 2026)</h2><p>${second}</p>
+    <h2>Ferier og helligdage</h2>`;
+  const family = "Vandgymnastik kl. 12:15-12:50 i Familiebassinet";
+  const lanes = "Vandgymnastik kl. 16:30-17:00 i 25-meter bassinet";
+  for (const id of ["dk-frederikssund-svoemmehal", "dk-slangerup-svoemmehal"]) {
+    const facility = structuredClone(catalogue.facilities.find(f => f.id === id));
+    const section = facility.sections[0];
+    const page = amenityPages("dk", facility).find(p => p.url === url);
+    section.amenities.classes = { available: null };
+    applyAmenityPage(page, section, schedule(lanes, family), checkedAt);
+    assert.deepEqual(section.amenities.classes, { available: null });
+    applyAmenityPage(page, section, schedule(family, lanes), checkedAt);
+    assert.deepEqual(section.amenities.classes, { available: true, source: { url, checkedAt } });
+  }
+});
