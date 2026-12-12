@@ -1749,6 +1749,10 @@
           "name": "AIRE Ancient Baths København",
           "environment": "indoor",
           "address": "Ny Carlsberg Vej 101, 1799 København",
+          "location": [
+            55.667123877407555,
+            12.533395602140851
+          ],
           "website": "https://beaire.com/en/aire-ancient-baths-copenhagen",
           "spaSource": "https://beaire.com/en/aire-ancient-baths-copenhagen",
           "spaName": "AIRE Ancient Baths København",
@@ -1786,6 +1790,10 @@
             "facts": {
               "url": "https://beaire.com/en/aire-ancient-baths-copenhagen",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "location": {
+              "url": "https://beaire.com/en/aire-ancient-baths-copenhagen",
+              "checkedAt": "2026-12-12T11:37:56.000Z"
             }
           },
           "visit": {
@@ -7626,6 +7634,10 @@
           "id": "dk-borupgaard",
           "name": "Borupgaard Spa",
           "environment": "mixed",
+          "location": [
+            56.0117378,
+            12.5795946
+          ],
           "website": "https://www.comwell.com/en/hotels/comwell-hotel-borupgaard/spa",
           "spaSource": "https://www.comwell.com/en/hotels/comwell-hotel-borupgaard/spa",
           "spaName": "Borupgaard Spa",
@@ -7663,6 +7675,10 @@
             "facts": {
               "url": "https://www.comwell.com/en/hotels/comwell-hotel-borupgaard/spa",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "location": {
+              "url": "https://www.comwell.com/en/hotels/comwell-hotel-borupgaard",
+              "checkedAt": "2026-12-12T11:37:56.000Z"
             }
           },
           "visit": {
@@ -9060,6 +9076,10 @@
           "name": "Broløkke Spa & Wellness",
           "environment": "indoor",
           "address": "Hedevejen 33, 5932 Humble",
+          "location": [
+            54.8329,
+            10.7042
+          ],
           "website": "https://brolokke.dk/ophold/dagsspa/",
           "spaSource": "https://brolokke.dk/ophold/dagsspa/",
           "spaName": "Broløkke Spa & Wellness",
@@ -9097,6 +9117,10 @@
             "facts": {
               "url": "https://brolokke.dk/ophold/dagsspa/",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "location": {
+              "url": "https://brolokke.dk/ophold/dagsspa/",
+              "checkedAt": "2026-12-12T11:37:56.000Z"
             }
           },
           "visit": {
@@ -16715,6 +16739,10 @@
           "id": "dk-glamsbjerg-friluftsbad",
           "name": "Glamsbjerg Friluftsbad",
           "environment": "outdoor",
+          "location": [
+            55.2791569,
+            10.1076868
+          ],
           "website": "https://glamsbjergfritidscenter.dk/friluftsbadet/",
           "address": "Mågevej 7, 5620 Glamsbjerg",
           "outdoorStatusRequired": true,
@@ -16751,6 +16779,10 @@
             "status": {
               "url": "https://glamsbjergfritidscenter.dk/friluftsbadet/",
               "checkedAt": "2026-12-07T16:07:08.110Z"
+            },
+            "location": {
+              "url": "https://glamsbjergfritidscenter.dk/friluftsbadet/",
+              "checkedAt": "2026-12-12T11:37:56.000Z"
             }
           },
           "visit": {
@@ -17235,6 +17267,10 @@
           "name": "Great Northern Aqua Spa",
           "environment": "indoor",
           "address": "Great Northern Avenue 1, 5300 Kerteminde",
+          "location": [
+            55.4631095,
+            10.6450865
+          ],
           "website": "https://greatnorthern.dk/en/spa/aqua-spa/",
           "spaSource": "https://greatnorthern.dk/en/spa/aqua-spa/",
           "spaName": "Great Northern Aqua Spa",
@@ -17272,6 +17308,10 @@
             "facts": {
               "url": "https://greatnorthern.dk/en/spa/aqua-spa/",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "location": {
+              "url": "https://greatnorthern.dk/en/",
+              "checkedAt": "2026-12-12T11:37:56.000Z"
             }
           },
           "visit": {
@@ -28773,6 +28813,10 @@
           "id": "dk-kellers-park",
           "name": "Kellers Park Spa",
           "environment": "mixed",
+          "location": [
+            55.6709898,
+            9.6809544
+          ],
           "website": "https://www.comwell.com/hoteller/comwell-hotel-kellers-park/spa/dagspa",
           "spaSource": "https://www.comwell.com/hoteller/comwell-hotel-kellers-park/spa/dagspa",
           "spaName": "Kellers Park Spa",
@@ -28810,6 +28854,10 @@
             "facts": {
               "url": "https://www.comwell.com/hoteller/comwell-hotel-kellers-park/spa/dagspa",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "location": {
+              "url": "https://www.comwell.com/hoteller/comwell-hotel-kellers-park",
+              "checkedAt": "2026-12-12T11:37:56.000Z"
             }
           },
           "visit": {
@@ -30076,6 +30124,10 @@
           "name": "Lalandia Billund Aquadome",
           "environment": "mixed",
           "address": "Ellehammers Allé 3, 7190 Billund",
+          "location": [
+            55.733441,
+            9.138285
+          ],
           "website": "https://www.lalandia.dk/en/billund/go%20exploring/the%20aquadome",
           "hours": [
             {
@@ -30263,6 +30315,10 @@
             "visit": {
               "url": "https://www.lalandia.dk/da-dk/billund/ga-pa-opdagelse/aquadome",
               "checkedAt": "2026-12-10T21:36:03.695Z"
+            },
+            "location": {
+              "url": "https://www.lalandia.dk/da-dk/billund",
+              "checkedAt": "2026-12-12T11:37:56.000Z"
             }
           },
           "visit": {
@@ -30307,6 +30363,10 @@
           "id": "dk-lalandia-rodby",
           "name": "Lalandia Rødby Aquadome",
           "environment": "mixed",
+          "location": [
+            54.666191,
+            11.333044
+          ],
           "website": "https://www.lalandia.dk/en/rodby/go-exploring/the-aquadome",
           "hours": [
             {
@@ -30494,6 +30554,10 @@
             "visit": {
               "url": "https://www.lalandia.dk/da-dk/rodby/ga-pa-opdagelse/aquadome",
               "checkedAt": "2026-12-10T21:36:09.284Z"
+            },
+            "location": {
+              "url": "https://www.lalandia.dk/da-dk/rodby",
+              "checkedAt": "2026-12-12T11:37:56.000Z"
             }
           },
           "visit": {
@@ -30539,6 +30603,10 @@
           "id": "dk-lalandia-sondervig",
           "name": "Lalandia Søndervig Aquadome",
           "environment": "mixed",
+          "location": [
+            56.120904,
+            8.118695
+          ],
           "website": "https://www.lalandia.dk/da-dk/sondervig/ga-pa-opdagelse/aquadome",
           "hours": [
             {
@@ -30730,6 +30798,10 @@
             "booking": {
               "url": "https://lsticket.lalandia.dk/products/ls-aq-billet",
               "checkedAt": "2026-12-11T05:06:30.000Z"
+            },
+            "location": {
+              "url": "https://www.lalandia.dk/da-dk/sondervig",
+              "checkedAt": "2026-12-12T11:37:56.000Z"
             }
           },
           "visit": {
@@ -30779,6 +30851,10 @@
           "id": "dk-landal-ronbjerg",
           "name": "Landal Rønbjerg Badeland",
           "environment": "indoor",
+          "location": [
+            56.8928079,
+            9.1690028
+          ],
           "website": "https://www.landal.dk/park/ronbjerg/dagsgaester",
           "hours": [],
           "holidays": [],
@@ -30841,6 +30917,10 @@
             "poolMeasurements": {
               "url": "https://www.landal.dk/park/ronbjerg/dagsgaester/boernefoedselsdag",
               "checkedAt": "2026-12-11T04:04:00.000Z"
+            },
+            "location": {
+              "url": "https://www.landal.dk/park/ronbjerg",
+              "checkedAt": "2026-12-12T11:37:56.000Z"
             }
           },
           "visit": {
@@ -30895,6 +30975,11 @@
           "id": "dk-landal-seawest",
           "name": "Landal Seawest Badeland",
           "environment": "indoor",
+          "address": "Vesterhavsvej 81, 6830 Nørre Nebel",
+          "location": [
+            55.787794,
+            8.2460973
+          ],
           "website": "https://www.landal.dk/park/seawest/dagsgaester",
           "hours": [],
           "holidays": [],
@@ -30958,6 +31043,10 @@
             "poolMeasurements": {
               "url": "https://www.landal.dk/park/seawest/pa-og-omkring-ferieparken",
               "checkedAt": "2026-12-11T04:04:00.000Z"
+            },
+            "location": {
+              "url": "https://www.landal.dk/park/seawest",
+              "checkedAt": "2026-12-12T11:37:56.000Z"
             }
           },
           "visit": {
@@ -31011,6 +31100,10 @@
           "id": "dk-landal-sohojlandet",
           "name": "Landal Søhøjlandet Badeland",
           "environment": "indoor",
+          "location": [
+            56.217768,
+            9.7272133
+          ],
           "website": "https://www.landal.dk/park/sohojlandet/dagsgaester",
           "hours": [],
           "holidays": [],
@@ -31067,6 +31160,10 @@
             "poolMeasurements": {
               "url": "https://www.landal.dk/park/sohojlandet/pa-og-omkring-ferieparken",
               "checkedAt": "2026-12-11T04:04:00.000Z"
+            },
+            "location": {
+              "url": "https://www.landal.dk/park/sohojlandet",
+              "checkedAt": "2026-12-12T11:37:56.000Z"
             }
           },
           "visit": {
@@ -33732,6 +33829,10 @@
           "id": "dk-nimat-spa",
           "name": "Ni’mat Spa",
           "address": "Nørre Søgade 11, 1370 København K",
+          "location": [
+            55.6867,
+            12.5699
+          ],
           "website": "https://arthurhotels.com/hotel-kong-arthur/wellness/nimat-spa/",
           "environment": "indoor",
           "spaName": "Ni’mat Spa",
@@ -33786,6 +33887,10 @@
             "facts": {
               "url": "https://arthurhotels.com/hotel-kong-arthur/wellness/nimat-spa/",
               "checkedAt": "2026-12-07T23:00:53.896Z"
+            },
+            "location": {
+              "url": "https://arthurhotels.com/hotel-kong-arthur/wellness/nimat-spa/",
+              "checkedAt": "2026-12-12T11:37:56.000Z"
             }
           },
           "visit": {
@@ -37961,6 +38066,10 @@
           "name": "Rox Resort Pool Club & Wellness",
           "environment": "mixed",
           "address": "Nordstranden 10, 4600 Køge",
+          "location": [
+            55.472816861319,
+            12.195405541199
+          ],
           "website": "https://roxresort.com/spa/",
           "spaSource": "https://roxresort.com/spa/",
           "spaName": "Rox Resort Pool Club & Wellness",
@@ -37998,6 +38107,10 @@
             "facts": {
               "url": "https://roxresort.com/spa/",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "location": {
+              "url": "https://roxresort.com/spa/",
+              "checkedAt": "2026-12-12T11:37:56.000Z"
             }
           },
           "visit": {
@@ -40406,6 +40519,10 @@
           "name": "Kurhotel Skodsborg Spa",
           "environment": "mixed",
           "address": "Skodsborg Strandvej 139, 2942 Skodsborg",
+          "location": [
+            55.824091,
+            12.569284
+          ],
           "website": "https://skodsborg.dk/spaoplevelser-spa-day/",
           "spaSource": "https://skodsborg.dk/spaoplevelser-spa-day/",
           "spaName": "Kurhotel Skodsborg Spa",
@@ -40443,6 +40560,10 @@
             "facts": {
               "url": "https://skodsborg.dk/spaoplevelser-spa-day/",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "location": {
+              "url": "https://skodsborg.dk/",
+              "checkedAt": "2026-12-12T11:37:56.000Z"
             }
           },
           "visit": {
@@ -41861,6 +41982,10 @@
           "id": "dk-sommerland-sjaelland",
           "name": "Sommerland Sjælland Vandland",
           "environment": "outdoor",
+          "location": [
+            55.894554,
+            11.615342
+          ],
           "website": "https://sommerlandsj.dk/da/page/priser-og-tider",
           "outdoorStatusRequired": true,
           "hours": [],
@@ -41897,6 +42022,10 @@
             "facts": {
               "url": "https://sommerlandsj.dk/da/page/priser-og-tider",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "location": {
+              "url": "https://sommerlandsj.dk/da/page/priser-og-tider",
+              "checkedAt": "2026-12-12T11:37:56.000Z"
             }
           },
           "visit": {
@@ -46281,6 +46410,10 @@
           "name": "Sydthy Kurbad",
           "environment": "mixed",
           "address": "Idrætsvej 5, 7760 Hurup Thy",
+          "location": [
+            56.7524131,
+            8.415601
+          ],
           "website": "https://www.sydthykurbad.dk/aabningstider-sydthy-kurbad",
           "spaSource": "https://www.sydthykurbad.dk/aabningstider-sydthy-kurbad",
           "spaName": "Sydthy Kurbad",
@@ -46318,6 +46451,10 @@
             "facts": {
               "url": "https://www.sydthykurbad.dk/aabningstider-sydthy-kurbad",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "location": {
+              "url": "https://www.sydthykurbad.dk/aabningstider-sydthy-kurbad",
+              "checkedAt": "2026-12-12T11:42:01.000Z"
             }
           },
           "visit": {
@@ -52246,6 +52383,10 @@
           "name": "Hotel Viking Spa & Wellness",
           "environment": "mixed",
           "address": "Vikingvej 2, 9300 Sæby",
+          "location": [
+            57.34631052808099,
+            10.514263326362304
+          ],
           "website": "https://hotelviking.dk/vare/dagsoplevelse-vaelg-selv/",
           "spaSource": "https://hotelviking.dk/vare/dagsoplevelse-vaelg-selv/",
           "spaName": "Hotel Viking Spa & Wellness",
@@ -52283,6 +52424,10 @@
             "facts": {
               "url": "https://hotelviking.dk/vare/dagsoplevelse-vaelg-selv/",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "location": {
+              "url": "https://hotelviking.dk/vare/dagsoplevelse-vaelg-selv/",
+              "checkedAt": "2026-12-12T11:37:56.000Z"
             }
           },
           "visit": {
@@ -54220,6 +54365,10 @@
           "schedules": [],
           "booking": [],
           "name": "Bogense Søbad",
+          "location": [
+            55.569263045,
+            10.078605592
+          ],
           "website": "https://www.visitfyn.dk/fyn/oplevelser/bogense-soebad-gdk942904",
           "address": "Østre Havnevej 30, 5400 Bogense",
           "environment": "outdoor",
@@ -54231,6 +54380,10 @@
             "facts": {
               "url": "https://www.visitdenmark.dk/danmark/explore/havsvoemmebane-ved-bogense-kyst-gdk1092040",
               "checkedAt": "2026-12-08T05:18:38.595Z"
+            },
+            "location": {
+              "url": "https://www.visitfyn.dk/fyn/oplevelser/bogense-soebad-gdk942904",
+              "checkedAt": "2026-12-12T11:37:56.000Z"
             }
           },
           "visit": {
@@ -54314,6 +54467,10 @@
           "schedules": [],
           "booking": [],
           "name": "Hasmark Strand Badeland",
+          "location": [
+            55.562755,
+            10.455518
+          ],
           "website": "https://firstcamp.dk/destinationer/hasmark-strand-fyn/badeland",
           "address": "Strandvejen 205, 5450 Otterup",
           "environment": "indoor",
@@ -54337,6 +54494,10 @@
             "status": {
               "url": "https://firstcamp.dk/destinationer/hasmark-strand-fyn/badeland",
               "checkedAt": "2026-12-08T05:20:12.997Z"
+            },
+            "location": {
+              "url": "https://firstcamp.dk/destinationer/hasmark-strand-fyn",
+              "checkedAt": "2026-12-12T11:37:56.000Z"
             }
           },
           "visit": {
@@ -54379,6 +54540,10 @@
           "name": "Gammelbro Camping Badeland",
           "environment": "indoor",
           "address": "Gammelbrovej 62, 6100 Haderslev",
+          "location": [
+            55.250772,
+            9.710945
+          ],
           "website": "https://gammelbro.dk/oplevelser/badeland/",
           "hours": [],
           "holidays": [],
@@ -54427,6 +54592,10 @@
             "poolMeasurements": {
               "url": "https://gammelbro.dk/oplevelser/badeland/",
               "checkedAt": "2026-12-08T11:01:21.916Z"
+            },
+            "location": {
+              "url": "https://gammelbro.dk/oplevelser/badeland/",
+              "checkedAt": "2026-12-12T11:37:56.000Z"
             }
           },
           "visit": {
