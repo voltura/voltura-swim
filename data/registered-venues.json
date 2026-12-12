@@ -49110,6 +49110,46 @@
   },
   {
     "id": "marstrands-havshotell-kontrasternas-spa",
+    "visitPages": [
+      {
+        "url": "https://marstrands.se/vanliga-fragor/dagspa",
+        "title": "Praktisk information om dagspa",
+        "selector": "h1, h1 + div > p",
+        "requiredText": "^Dagspa$",
+        "rules": [
+          {
+            "pattern": "^Lån av badrock och handduk ingår[.]$",
+            "text": "Badrock och handduk ingår."
+          },
+          {
+            "pattern": "^Parkering ingår inte[.]$",
+            "text": "Parkering ingår inte."
+          },
+          {
+            "pattern": "^I linje med vår miljöpolicy uppmuntrar vi våra gäster att ta med egna tofflor[.]$",
+            "text": "Ta gärna med egna tofflor."
+          },
+          {
+            "pattern": "^Notera att vi har en 12-års gräns i vårt spa[.]$",
+            "text": "Dagspa har 12-årsgräns."
+          }
+        ]
+      },
+      {
+        "url": "https://booking.marstrands.se/se/extras/38ada265-e593-4f1d-b8e3-364eeefac9ac",
+        "linkedFrom": "https://booking.marstrands.se/se/extras",
+        "title": "Förboka Kontrasternas Dagspa",
+        "selector": "h1",
+        "requiredText": "^Kontrasternas Dagspa$",
+        "rules": [
+          {
+            "selector": "div:has(>h1:contains('Kontrasternas Dagspa'))",
+            "pattern": "^Kontrasternas Dagspa\\s*Från 545 \\| Vi har öppnat ett helt nytt spa format av Marstrands årstider[.]",
+            "text": "Kontrasternas Dagspa annonseras från 545 kr. Se datum och slutpris vid bokning."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://marstrands.se/kontrasternas-spa",

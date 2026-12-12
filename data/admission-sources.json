@@ -2813,7 +2813,9 @@
       "title": "Priser och badentré",
       "prices": true,
       "heading": "Prislista",
-      "priceRows": "^(?:Vuxen|Pensionär|Barn|Familj|Student)"
+      "priceRows": "^(?:Vuxen|Pensionär|Ungdom|Barn|Familj|Student)",
+      "rows": "li",
+      "terms": "^Vattengympa \\+ \\d+ kronor på inträdet$"
     }
   ],
   "lidkopings-badhus": [
@@ -2908,7 +2910,17 @@
       "selector": "#svid12_7852058518f0f742abb9f83",
       "heading": "Entré en gång",
       "validTo": "2026-12-31",
-      "priceRows": "^(?:Vuxen|Pensionär|Ungdom|Barn)"
+      "priceRows": "^(?:Vuxen|Pensionär|Ungdom|Barn|Familj)"
+    },
+    {
+      "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/ljungby-simhall-och-aventyrsbad#svid12_33035b6c1a23a7695892867",
+      "title": "Priser och badentré",
+      "prices": true,
+      "selector": "#svid12_33035b6c1a23a7695892867",
+      "heading": "Entré en gång",
+      "validTo": "2027-12-31",
+      "priceRows": "^(?:Vuxen|Pensionär|Ungdom|Barn|Familj)",
+      "validFrom": "2027-01-01"
     }
   ],
   "ljungbyheds-friluftsbad": [
@@ -3235,6 +3247,16 @@
       "priceRows": "^(?:\\d|Bad vuxen|Familj|Student)"
     }
   ],
+  "medley-goco": [
+    {
+      "url": "https://www.medley.se/goco/priser/",
+      "title": "Engångsentré: träning inkl bad",
+      "prices": true,
+      "format": "medley",
+      "heading": "Träning inkl bad",
+      "priceRows": "^Vuxen .+ kr$"
+    }
+  ],
   "medley-logarangsbadet": [
     {
       "url": "https://www.medley.se/logarangsbadet/priser/",
@@ -3459,6 +3481,24 @@
       "rows": "li",
       "priceRows": "^(?:Barn|Ungdom|Vuxen|Pensionär|1 vuxen|2 vuxna|Extra barn)\\b",
       "selector": ".kir-collapsible:has(h2:contains('Motionssim priser'))"
+    },
+    {
+      "url": "https://kiruna.se/midnattssolsbadet/startsida/bad/priser-och-oppettider.html#h-Engangsentre-0",
+      "title": "Entré för familjebad",
+      "prices": true,
+      "heading": "Engångsentré",
+      "rows": "li",
+      "priceRows": "^(?:Barn|Ungdom|Vuxen|Pensionär|1 vuxen|2 vuxna|Extra barn)\\b",
+      "selector": ".kir-collapsible:has(h2:contains('Familjebad priser'))"
+    },
+    {
+      "url": "https://kiruna.se/midnattssolsbadet/startsida/bad/priser-och-oppettider.html#h-Engangsentre-1",
+      "title": "Entré till relax (18+)",
+      "prices": true,
+      "heading": "Engångsentré",
+      "rows": "li",
+      "priceRows": "^(?:Barn|Ungdom|Vuxen|Pensionär|1 vuxen|2 vuxna|Extra barn|Morgonrelax)\\b",
+      "selector": ".kir-collapsible:has(h2:contains('Relax priser'))"
     }
   ],
   "moga-fritid-simhall": [
@@ -5888,6 +5928,18 @@
     {
       "url": "https://skelleftea.entryevent.se/ticketshop/vitbergsbadet",
       "title": "Köp badbiljett till Vitbergsbadet"
+    }
+  ],
+  "svappavaara-simhall": [
+    {
+      "url": "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar/svappavaara-simhall.html",
+      "title": "Priser och badentré",
+      "prices": true,
+      "selector": "table:has(tr:contains('Badentré'))",
+      "rows": "tbody > tr:not(tr:has(td:contains('Säsongskort')) ~ tr)",
+      "priceRows": "^(?:Vuxna|Barn)\\b",
+      "priceColumn": "Kr",
+      "labelColumn": "Badentré"
     }
   ],
   "vittangi-simhall": [

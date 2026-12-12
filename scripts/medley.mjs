@@ -1,4 +1,5 @@
 import { collectTinnerbacksbadetMeet } from "./tinnerbacksbadet-meet.mjs";
+import { logarangsWinterHours } from "./logarangs-winter-hours.mjs";
 import { load } from "cheerio";
 import { extractText } from "unpdf";
 import { addDays, publicHoursFor, weekday } from "../src/availability.ts";
@@ -538,6 +539,7 @@ export function medleyHours($, venue, today, checkedAt) {
       closure = { from: today, to: today, text: "Stängt för säsongen", url: source.url };
     }
   }
+  logarangsWinterHours($, venue, today, hours, exceptions);
   const schedule = { hours, exceptions, holidays: [], closure };
   for (const { group, override, name, value } of holidaySwimming) {
     const date = override.from;

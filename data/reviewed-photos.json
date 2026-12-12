@@ -744,6 +744,20 @@
       "caption": "Entrén till Solbergabadet i Visby, 2024"
     }
   ],
+  "medley-simstadion": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Simstadion_Varberg.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Simstadion_Varberg.jpg/960px-Simstadion_Varberg.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Simstadion_Varberg.jpg",
+      "publisher": "Hövding / Wikimedia Commons",
+      "caption": "Simstadions utomhusbassänger med havet i bakgrunden (arkivbild från 2009)",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
   "tensta-simhall": [
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Tensta_simhall.jpg",
