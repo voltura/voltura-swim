@@ -1,9 +1,44 @@
 import { markets } from "../src/markets.ts";
-export function dashboard(results, {live, db, server}) {
+export function dashboard(results, {live, db, server, research}) {
 const html = value => String(value ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const table = rows => !rows.length ? "<p>No records</p>" :
   "<table><thead><tr>" + Object.keys(rows[0]).map(k => "<th>" + html(k) + "</th>").join("") +
   "</tr></thead><tbody>" + rows.map(row => "<tr>" + Object.values(row).map(v => "<td>" + html(v) + "</td>").join("") + "</tr>").join("") + "</tbody></table>";
+function researchView() {
+  if (!research) return "";
+  const batches = research.markets.flatMap(m=>m.assignments);
+  const questions = batches.reduce((n,a)=>n+a.count,0);
+  const metrics = research.markets.map(m=>({
+    market:m.market.toUpperCase(),families:m.assignments.length,
+    deferred:m.deferred,reopened:m.reopened,changes:m.changed,
+    "lead signals":m.leads,"related links":m.siblings?.leads.length??"—",
+    "documents reviewed":m.documents?.records.filter(d=>d.digest).length??"—",
+    "inventory leads":m.inventory?.candidates.filter(c=>c.classification!=="likely-listed").length??"—"
+  }));
+  const detail = research.markets.map(m=>{
+    const candidates = m.inventory?.candidates.filter(c=>c.classification!=="likely-listed")??[];
+    return `<details><summary>${html(markets[m.market].name)} · ${m.assignments.length} assignments</summary>
+      ${table(m.assignments.slice(0,12).map(a=>({
+        priority:a.priority,operator:a.operators.join(", ")||a.items[0].name,venues:a.facilities.length,
+        questions:a.count,fields:a.fields.join(", "),changes:a.changed.join(", "),id:a.id
+      })))}
+      ${m.siblings ? "<h3>Related pages</h3>"+table(m.siblings.leads.slice(0,12).map(({source,kind,url})=>({source,kind,url}))) : ""}
+      ${m.documents ? "<h3>Document review</h3>"+table(m.documents.records.slice(-10).map(d=>({
+        source:d.source,checked:d.attemptedAt,result:d.error??d.pages?.flatMap(p=>p.lines).slice(0,3).join(" · ")
+      }))) : ""}
+      ${m.inventory ? "<h3>Facility discovery</h3>"+table(m.inventory.sources.map(s=>({
+        source:s.credit,licence:s.license,checked:s.checkedAt,result:s.error??s.count
+      })))+table(candidates.slice(0,12).map(c=>({name:c.name,municipality:c.municipality,classification:c.classification,url:c.url}))) : ""}
+    </details>`;
+  }).join("");
+  return `<section id="research"><h2>Automation and research</h2>
+    <p><b>${questions.toLocaleString("en")} questions</b> grouped into <b>${batches.length.toLocaleString("en")} assignments</b>.
+    <a href="research.json">Full research queue (JSON)</a></p>
+    <p>Changes and link signals are sampled from private collector history. Verify leads before use. A dash means no report yet.</p>
+    <div class="scroll">${table(metrics)}</div>
+    ${research.outcomes.length ? "<details><summary>Published gains and losses by market</summary><p>Compared with the previous distinct release observed here. Blank values mark the baseline. Owners coordinate each market. These counts include automatic updates and other contributors.</p>"+table(research.outcomes)+"</details>":""}
+    ${detail}</section>`;
+}
 const total = results.reduce((n,r) => n+r.summary.facilities,0);
 const gaps = results.reduce((n,r) => n+(r.summary.statuses.unconfirmed??0),0);
 function filterTotals(rows) {
@@ -75,7 +110,7 @@ ${server ? '<button id="refresh">Refresh report</button><span role="status"></sp
 <style>.discovery select{max-width:95%}.discovery a{overflow-wrap:anywhere}</style>
 <nav>${cards}</nav><p>Agent data · <a href="summary.json">Summary</a> · <a href="queue.json">Queue</a> · <a href="registry.json">Registry</a>${db ? "" : ' · <a href="discovery.json">Discovery</a>'}${server||db ? ' · <a href="history.json">History</a>' : ""}</p>
 <p>Unassigned means the section has swim hours but no identified collector or documented review plan. Open Unassigned hours in a market to see the list.</p>
-${blocks}<script>(${renderQueues.toString()})();</script></html>`;
+${researchView()}${blocks}<script>(${renderQueues.toString()})();</script></html>`;
 }
 
 function renderQueues() {
