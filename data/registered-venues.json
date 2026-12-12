@@ -12476,13 +12476,57 @@
         { "title": "Bassänger och särskilda badtider", "url": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet/bad-och-anlaggning" }
       ]
     },
-    "photoSources": [{
-      "images": [{
-        "url": "/images/200.2781f14e19c90d25f89584/1771963027782/Lundbybadet%2025%20meter%20puff.webp",
-        "preview": "https://www.mjolby.se/images/200.2781f14e19c90d25f89582/1771963027562/Lundbybadet%2025%20meter%20puff.webp",
-        "caption": "25-metersbassängen på Lundbybadet"
-      }]
-    }]
+    "photoSources": [
+      {
+        "images": [
+          {
+            "url": "/images/200.2781f14e19c90d25f89584/1771963027782/Lundbybadet%2025%20meter%20puff.webp",
+            "preview": "https://www.mjolby.se/images/200.2781f14e19c90d25f89582/1771963027562/Lundbybadet%2025%20meter%20puff.webp",
+            "caption": "25-metersbassängen på Lundbybadet"
+          }
+        ]
+      },
+      {
+        "url": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet",
+        "publisher": "Mjölby kommun",
+        "images": [
+          {
+            "url": "https://www.mjolby.se/images/200.577772e619cb28c10eaa5bb/1772722219821/Puff%20Lundbybadet.webp",
+            "preview": "https://www.mjolby.se/images/200.577772e619cb28c10eaa5b9/1772722219493/Puff%20Lundbybadet.webp",
+            "caption": "Lundbybadets bassäng i Mjölby"
+          }
+        ]
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet/infor-ditt-besok",
+        "title": "Säkerhetsregler på Lundbybadet",
+        "rules": [
+          {
+            "heading": "Säkerhetsregler",
+            "pattern": "^En vuxen får ansvara för högst tre barn under 12 år[.]$",
+            "text": "En vuxen får ansvara för högst tre barn under 12 år."
+          },
+          {
+            "heading": "Säkerhetsregler",
+            "pattern": "^Badbevaka varandra[.] Personal finns i anläggningen, men inte alltid vid bassängkanten[.]$",
+            "text": "Personal finns i anläggningen, men är inte alltid vid bassängkanten."
+          }
+        ]
+      },
+      {
+        "url": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet/bad-och-anlaggning",
+        "title": "Varmvattenbassängen på Lundbybadet",
+        "rules": [
+          {
+            "heading": "Varmvattenbassäng",
+            "pattern": "\\bVarmvattenbassängen är öppen för alla på lördagar [(]hela dagen[)] samt söndagar efter klockan 12[.]45[.] På loven och röda dagar är bassängen öppen för lek under våra öppettider, med undantag för eventuell lovsimskola vissa förmiddagar[.]",
+            "text": "Under ordinarie helger är varmvattenbassängen öppen för alla på lördagar och efter 12.45 på söndagar. Kontrollera tider inför lov och röda dagar."
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "lundbybadet-mjolby-utomhus",
@@ -17626,6 +17670,18 @@
           }
         ]
       }
+    ],
+    "amenitiesPages": [
+      {
+        "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/friluftsbad/frenningebadet.html",
+        "selector": "main .sv-text-portlet-content p:contains(\"På Frenningebadet finns\"):contains(\"kiosk med glass\")",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "Ett stort grönområde med bänkar, samt kiosk med glass, snacks, varm och kall dryck och lättare mat[.]$"
+        }
+      }
     ]
   },
   {
@@ -17677,6 +17733,18 @@
             "caption": "Simning – bild från Sjöbo kommun"
           }
         ]
+      }
+    ],
+    "amenitiesPages": [
+      {
+        "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/friluftsbad/ostra-farsbadet.html",
+        "selector": "main .sv-text-portlet-content p:contains(\"Välkommen till Östra Färsbadet i Lövestad\"):contains(\"kiosk med glass\")",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "Dessutom finns en kiosk med glass, snacks, varm och kall dryck och lättare mat[.]$"
+        }
       }
     ]
   },
@@ -33289,6 +33357,16 @@
           {
             "pattern": "^För att få bada utan vuxens sällskap krävs att man är 12 år \\(året man fyller\\) och att man kan simma 200 meter\\. Undantaget är vårt Aqualand där alla under 16 år behöver ha med sig målsman\\.",
             "text": "Du får bada utan vuxen från det år du fyller 12 om du kan simma 200 meter. I Aqualand behöver besökare under 16 år ha med sig målsman."
+          },
+          {
+            "selector": "main p:has(> strong:contains(\"Åldersgräns vattenrutschbanor\"))",
+            "pattern": "^Barn under 7 år får endast åka rutschbana tillsammans med ansvarig vuxen[.] Barn 7-11 år får inte lämnas utan vuxens tillsyn[.]$",
+            "text": "Barn under 7 år måste åka vattenrutschbana med en ansvarig vuxen. Barn 7–11 år behöver vuxens tillsyn."
+          },
+          {
+            "selector": "main li:contains(\"barnvagnsparkering\")",
+            "pattern": "^Inga barnvagnar i simhall eller omklädningsrum[.] .*Det finns en barnvagnsparkering i anslutning till vår reception[.] Det finns möjlighet att låsa fast din barnvagn om du tar med dig ett cykellås[.]$",
+            "text": "Barnvagnar lämnas vid receptionen. Ta med eget cykellås om du vill låsa fast vagnen."
           }
         ]
       },
@@ -36463,6 +36541,19 @@
           {
             "url": "/images/200.31d9e51d18529a0962619da5/1674815039236/(2)%20Badhus_entre02_la%CC%8Ag.jpg",
             "caption": "Entrén till Klippans badhus"
+          }
+        ]
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.klippan.se/uppleva--gora/klippans-badhus/simhall/trivselregler-i-simhallen",
+        "title": "Vuxenansvaret i Klippans simhall",
+        "rules": [
+          {
+            "heading": "Vuxenansvaret",
+            "pattern": "Barn under 10 år och likaså inte simkunniga upp till 18 år ska alltid ha vuxen med inne i badet[.] En vuxen får ansvara för högst tre barn[.]$",
+            "text": "Barn under 10 år och inte simkunniga upp till 18 år ska ha en vuxen med sig inne i badet. En vuxen får ansvara för högst tre barn."
           }
         ]
       }
@@ -41426,6 +41517,16 @@
         "keys": [
           "sauna"
         ]
+      },
+      {
+        "url": "https://slottsholmen.com/spa/",
+        "selector": "section:has(h2:contains(\"Mat & dryck\")) p",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^I baren finns ett urval av lättare mat, tilltugg, snacks, vin, öl, mousserande drycker och alkoholfria alternativ[.]"
+        }
       }
     ],
     "name": "Warmbadhuset",
@@ -41526,6 +41627,19 @@
       {
         "label": "Spa",
         "kind": "swim"
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://slottsholmen.com/spa/",
+        "title": "Poolen i Warmbadhuset",
+        "rules": [
+          {
+            "selector": "h4:contains(\"Swimmingpool\") + p",
+            "pattern": "Poolen håller en behaglig temperatur på 27[–-]28 °C och har ett djup på 1,35 meter[.]",
+            "text": "Den ursprungliga simbassängen är 1,35 meter djup."
+          }
+        ]
       }
     ]
   },
@@ -44112,6 +44226,16 @@
         "keys": [
           "classes"
         ]
+      },
+      {
+        "url": "https://www.tylosand.se/spa-traning/spa/om-the-spa",
+        "selector": "main .blockText p:contains(\"Intill infinitypoolen\")",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Intill infinitypoolen frestar en snyggt designad bar med läckra drycker och en meny med smårätter[.]"
+        }
       }
     ],
     "name": "Hotel Tylösand – The Spa",
@@ -53496,7 +53620,20 @@
         }
       ],
       "selector": "body"
-    }
+    },
+    "visitPages": [
+      {
+        "url": "https://kallanhotel.com/relax",
+        "title": "Barnpris vid dagbesök i relaxavdelningen",
+        "rules": [
+          {
+            "selector": "section h2:contains('VÅR RELAXAVDELNING') ~ p",
+            "pattern": "^Daggäster är välkomna med förbokning via vår hemsida[.] Pris från \\d+ kr/person, barn upp till 6 år halva priset[.]",
+            "text": "Barn upp till 6 år betalar halva priset för dagbesök i relaxavdelningen."
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "lundsbrunn-nova-spa",
