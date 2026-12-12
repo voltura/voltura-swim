@@ -645,6 +645,19 @@
       "source": "https://nynashavsbad.se/sv/spa-bad",
       "publisher": "Nynäs Havsbad",
       "caption": "Flygfoto över poolområdet på Nynäs Havsbad"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Nyn%C3%A4s_havsbad%2C_Havspaviljonen.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Nyn%C3%A4s_havsbad%2C_Havspaviljonen.jpg/330px-Nyn%C3%A4s_havsbad%2C_Havspaviljonen.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Nyn%C3%A4s_havsbad,_Havspaviljonen.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Esquilo",
+      "caption": "Havspaviljongen på Nynäs Havsbad, sedd från land",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
     }
   ],
   "pepparrotsbadet": [
@@ -12336,6 +12349,157 @@
       "license": {
         "name": "Redaktionell användning",
         "url": "https://www.magnentus.se/om-magnentus/press"
+      },
+      "cover": false
+    }
+  ],
+  "elements-spa-karlatornet": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Clarion_Hotel_Karlatornet,_Elements_Spa_-_20250330_-_14.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Clarion_Hotel_Karlatornet,_Elements_Spa_-_20250330_-_14.jpg/330px-Clarion_Hotel_Karlatornet,_Elements_Spa_-_20250330_-_14.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Clarion_Hotel_Karlatornet,_Elements_Spa_-_20250330_-_14.jpg",
+      "publisher": "Wikimedia Commons",
+      "caption": "Loungepool och vilstolar på Elements Spa i Karlatornet (2025)",
+      "credit": "AleWi",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Sauna,_Clarion_Hotel_Karlatornet,_Elements_Spa_-_20250330_-_15.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Sauna,_Clarion_Hotel_Karlatornet,_Elements_Spa_-_20250330_-_15.jpg/330px-Sauna,_Clarion_Hotel_Karlatornet,_Elements_Spa_-_20250330_-_15.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sauna,_Clarion_Hotel_Karlatornet,_Elements_Spa_-_20250330_-_15.jpg",
+      "publisher": "Wikimedia Commons",
+      "caption": "Bastun på Elements Spa i Karlatornet (2025)",
+      "credit": "AleWi",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "warmbadhuset-vastervik": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/VastervikVarmbadhuset20150714.JPG",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/VastervikVarmbadhuset20150714.JPG/960px-VastervikVarmbadhuset20150714.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:VastervikVarmbadhuset20150714.JPG",
+      "publisher": "Wikimedia Commons",
+      "caption": "Warmbadhuset på Strömsholmen i Västervik före renoveringen (2015)",
+      "credit": "Patrik Nylin",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/V%C3%A4stervik_varmbadhus_2015.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/V%C3%A4stervik_varmbadhus_2015.jpg/960px-V%C3%A4stervik_varmbadhus_2015.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:V%C3%A4stervik_varmbadhus_2015.jpg",
+      "publisher": "Wikimedia Commons",
+      "caption": "Warmbadhuset sett från vattnet, före renoveringen (2015)",
+      "credit": "Holger.Ellgaard",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "riverton-serenity-spa": [
+    {
+      "url": "https://cdn.filestackcontent.com/nl3abrINSsO7UZJWMVaX",
+      "preview": "https://cdn.filestackcontent.com/auto_image/vCcqS7f7Spme3DKDBgJp",
+      "source": "https://pressrum.riverton.se/presskits",
+      "publisher": "Hotel Riverton",
+      "credit": "Hotel Riverton",
+      "caption": "Serenity Spa-poolen från relaxdelen",
+      "license": {
+        "name": "Pressbild för redaktionell användning",
+        "url": "https://pressrum.riverton.se/presskits"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://cdn.filestackcontent.com/qSsgggdSgC9rYinsNeuy",
+      "preview": "https://cdn.filestackcontent.com/auto_image/EjN2DeFVQIOGJGIfDLIX",
+      "source": "https://pressrum.riverton.se/presskits",
+      "publisher": "Hotel Riverton",
+      "credit": "Hotel Riverton",
+      "caption": "Uppvärmda vilstolar på Serenity Spa",
+      "license": {
+        "name": "Pressbild för redaktionell användning",
+        "url": "https://pressrum.riverton.se/presskits"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://cdn.filestackcontent.com/RUcvH7rQRWS8DB2eeYm1",
+      "preview": "https://cdn.filestackcontent.com/auto_image/NG26n8LGRoCRa3Gu4Ct4",
+      "source": "https://pressrum.riverton.se/presskits",
+      "publisher": "Hotel Riverton",
+      "credit": "Hotel Riverton",
+      "caption": "Spa Lounge på Serenity Spa",
+      "license": {
+        "name": "Pressbild för redaktionell användning",
+        "url": "https://pressrum.riverton.se/presskits"
+      },
+      "cover": false
+    }
+  ],
+  "yasuragi": [
+    {
+      "url": "https://cdn.filestackcontent.com/PqO3jBRuQrWy39Xphu7U",
+      "preview": "https://cdn.filestackcontent.com/auto_image/T0zNAa2TjO9rTNsdWmTN",
+      "source": "https://press.yasuragi.se/presskits/6733/yasuragi-photographs-for-our-guests-and-press-to-share",
+      "publisher": "Yasuragi",
+      "credit": "Renee Kemps",
+      "caption": "Varm källa vid japanska badets terrass",
+      "license": {
+        "name": "Pressbild för redaktionell användning",
+        "url": "https://press.yasuragi.se/presskits/6733/yasuragi-photographs-for-our-guests-and-press-to-share"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://cdn.filestackcontent.com/FZzhHcrPTOicU8cpLMPt",
+      "preview": "https://cdn.filestackcontent.com/auto_image/WKeu93mRQkuKg6D4wgoj",
+      "source": "https://press.yasuragi.se/presskits/6733/yasuragi-photographs-for-our-guests-and-press-to-share",
+      "publisher": "Yasuragi",
+      "credit": "Renee Kemps",
+      "caption": "Varm källa på nedre terrassen",
+      "license": {
+        "name": "Pressbild för redaktionell användning",
+        "url": "https://press.yasuragi.se/presskits/6733/yasuragi-photographs-for-our-guests-and-press-to-share"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://cdn.filestackcontent.com/3gjhaZgTL2M4XGbftKvl",
+      "preview": "https://cdn.filestackcontent.com/auto_image/7F3tIaLNQ3attkZiB4J1",
+      "source": "https://press.yasuragi.se/presskits/6733/yasuragi-photographs-for-our-guests-and-press-to-share",
+      "publisher": "Yasuragi",
+      "credit": "Renee Kemps",
+      "caption": "Torrbastu med utsikt mot tallskogen",
+      "license": {
+        "name": "Pressbild för redaktionell användning",
+        "url": "https://press.yasuragi.se/presskits/6733/yasuragi-photographs-for-our-guests-and-press-to-share"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://cdn.filestackcontent.com/K7qYWsEGQKqpIdJYpFAO",
+      "preview": "https://cdn.filestackcontent.com/auto_image/vugYzeTYGURckCyXu6g7",
+      "source": "https://press.yasuragi.se/presskits/6733/yasuragi-photographs-for-our-guests-and-press-to-share",
+      "publisher": "Yasuragi",
+      "credit": "Renee Kemps",
+      "caption": "Vilstolar vid det japanska badet",
+      "license": {
+        "name": "Pressbild för redaktionell användning",
+        "url": "https://press.yasuragi.se/presskits/6733/yasuragi-photographs-for-our-guests-and-press-to-share"
       },
       "cover": false
     }

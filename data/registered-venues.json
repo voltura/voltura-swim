@@ -3734,6 +3734,18 @@
   },
   {
     "id": "sydpoolen",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.actic.se/hitta-gym/gym-i-sodertalje/stockholm-sodertalje-sydpoolen/simskola/",
+        "selector": "main p:contains(\"På Actic Södertälje Sydpoolen hittar du en lekfull och trygg simskola med babysim\")",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "På Actic Södertälje Sydpoolen hittar du en lekfull och trygg simskola med babysim,"
+        }
+      }
+    ],
     "visitPages": [
       {
         "url": "https://www.actic.se/hitta-gym/gym-i-sodertalje/stockholm-sodertalje-sydpoolen/bad/",
@@ -15991,13 +16003,17 @@
     ],
     "visit": {
       "notes": [
-        "Bassängen kan hyras per timme för privat bad. Motionssim bokas som en återkommande tid under åtta veckor.",
+        "Bassängen kan hyras per timme för privat bad. Motionssim erbjuds som enstaka bokningspass och som en separat kurs.",
         "Barnvagnsentré med hiss från Friisgatan 45."
       ],
       "links": [
         {
           "title": "Friskis gym och träningskort",
           "url": "https://www.friskis.com/sv-se/malmo/friskis-parkmollan?facilityId=491"
+        },
+        {
+          "title": "Se bokningsbara motionssimpass",
+          "url": "https://trampoolin.on-courze.app/sv/schedule?facilities=49&groups=238"
         }
       ]
     },
@@ -28533,6 +28549,18 @@
   },
   {
     "id": "actic-vaxjo-simhall",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.actic.se/hitta-gym/gym-i-vaxjo/vaxjo-simhall/simskola/",
+        "selector": "main p:contains(\"På simskolan i Växjö simhall simmar vi i multibassängen\")",
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "^På simskolan i Växjö simhall simmar vi i multibassängen där vattnet är cirka 29 grader[.] Vi erbjuder simkurser från 5 år och uppåt[.]"
+        }
+      }
+    ],
     "visitPages": [{
       "url": "https://www.actic.se/hitta-gym/gym-i-vaxjo/vaxjo-simhall/simskola/",
       "title": "Actics simkurser i Växjö",
@@ -43040,7 +43068,7 @@
     "url": "https://slottsholmen.com/spa/",
     "requiredText": "Spaentré kan bokas tisdag",
     "factsSelector": "div:has(> a[href*=\"maps/place/Warmbadhuset\"])",
-    "address": "Slottsholmsvägen 10",
+    "address": "Strömspromenaden 1",
     "district": "Västervik",
     "location": [
       57.7606715,
@@ -43073,6 +43101,10 @@
         {
           "title": "Badentré och biljettpriser",
           "url": "https://slottsholmen.com/spa/"
+        },
+        {
+          "title": "Warmbadhusets entré och öppettider",
+          "url": "https://slottsholmen.com/oppettider-info/"
         }
       ]
     },
@@ -43774,6 +43806,26 @@
         "keys": [
           "sauna"
         ]
+      },
+      {
+        "url": "https://yasuragi.se/faq-vanliga-fragor",
+        "selector": "li.accordion-css__item:has(h3:contains(\"Kan jag träna hos er?\")) p:contains(\"Vi har ett utegym\")",
+        "keys": [
+          "gym"
+        ],
+        "evidence": {
+          "gym": "^Vi har ett utegym som står till förfogande för alla gäster[.]"
+        }
+      },
+      {
+        "url": "https://yasuragi.se/mat-dryck/restaurang-nagi",
+        "selector": "p:contains(\"belägen i direkt anslutning till det japanska badet\")",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Välkommen till Restaurang Nagi, belägen i direkt anslutning till det japanska badet[.]"
+        }
       }
     ],
     "name": "Yasuragi",
@@ -43781,8 +43833,8 @@
     "municipalityCode": "0182",
     "format": "spaDayHours",
     "url": "https://yasuragi.se/japanska-badet/vara-bad-och-kallor",
-    "hoursUrl": "https://yasuragi.se/infor-ditt-besok",
-    "requiredText": "japanska badet",
+    "hoursUrl": "https://yasuragi.se/spapaket-dag-kvall",
+    "requiredText": "tillgång till det japanska badet",
     "environment": "mixed",
     "district": "Saltsjö-Boo",
     "address": "Hamndalsvägen 8",
@@ -43824,6 +43876,18 @@
         {
           "title": "Inför ditt besök",
           "url": "https://yasuragi.se/infor-ditt-besok"
+        },
+        {
+          "title": "Separat morgonbad med frukost",
+          "url": "https://yasuragi.se/spapaket-dag-och-kvall/morgonbad"
+        },
+        {
+          "title": "Vinterkväll – separat erbjudande",
+          "url": "https://yasuragi.se/spapaket-dag-och-kvall/vinterkvall"
+        },
+        {
+          "title": "Åldersgräns och undantag",
+          "url": "https://yasuragi.se/om-yasuragi/aldersgrans/"
         }
       ]
     },
@@ -43846,16 +43910,22 @@
       }
     ],
     "spaDayHours": {
-      "match": "Det japanska bad",
-      "selector": "p",
+      "match": "Om du bokat dagpaket",
+      "selector": "li.accordion-css__item:has(h3:contains(\"Vad ingår i dag- respektive kvällspaketen?\")) p",
+      "publicBooking": true,
+      "publicBookingProof": {
+        "selector": "li.accordion-css__item:has(h3:contains(\"Måste jag göra en bokning?\")) p",
+        "marker": "du behöver boka din vistelse i förväg då alla våra paket är i mån av plats."
+      },
       "week": [
         {
           "from": 0,
-          "pattern": "Det japanska bad(?:et)? (?:är öppet mellan|har öppet)\\s*(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})\\s*alla dagar",
-          "to": 6
+          "to": 6,
+          "pattern": "Om du bokat dagpaket kan du besöka oss mellan (\\d\\d[.]\\d\\d-\\d\\d[.]\\d\\d) och för kvällspaket (\\d\\d[.]\\d\\d-\\d\\d[.]\\d\\d)$"
         }
       ]
-    }
+    },
+    "hoursCalendarUrl": "https://yasuragi.se/spapaket-dag-och-kvall/dagpaket"
   },
   {
     "id": "almunge-simhall",
@@ -46478,6 +46548,16 @@
           "hotTub",
           "relaxArea"
         ]
+      },
+      {
+        "url": "https://www.welcomehotel.se/en/spa/",
+        "selector": "p:contains(\"All drinks and snacks are ordered via QR codes\")",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^All drinks and snacks are ordered via QR codes[.]"
+        }
       }
     ],
     "name": "Welcome Spa",
@@ -46518,8 +46598,7 @@
     "visit": {
       "notes": [
         "Dagspa för gäster utan övernattning förbokas med frukost, lunch eller middag.",
-        "Publicerade spatider för dagspa är 09:00–12:00, 13:00–16:00, 16:30–19:30 eller 20:00–23:00, beroende på paket.",
-        "Åldersgränsen är 16 år i målsmans sällskap. Särskilda regler gäller för barn under morgonpasset, se villkoren vid bokning."
+        "För dagspagäster gäller 16-årsgräns i målsmans sällskap. Hotellets morgonundantag för barn gäller boende gäster."
       ],
       "links": [
         {
@@ -46555,15 +46634,32 @@
       }
     ],
     "spaDayHours": {
-      "match": "Welcome Spa har öppet",
-      "selector": "body",
+      "match": "Spa kl. ",
+      "selector": ".elementor-inner-column:has(h2:contains(\"Breakfast & Spa\")) li:contains(\"Spa kl.\"), .elementor-inner-column:has(h2:contains(\"Lunch & Spa\")) li:contains(\"Spa kl.\"), .elementor-inner-column:has(h2:contains(\"Dine & Spa\")) li:contains(\"Spa kl.\")",
+      "publicBooking": true,
+      "publicBookingProof": {
+        "selector": "main:has(a[href=\"/sv/extras/8d07d75d-b057-4a3e-914b-f5b9d866761c\"] h2):has(a[href=\"/sv/extras/b95951fe-88a4-4c03-9592-a99a53edec6a\"] h2):has(a[href=\"/sv/extras/ed2e7606-84d0-4534-b02f-9c770c41ac74\"] h2):has(a[href=\"/sv/extras/3a669075-b83b-48af-a80a-343f619e73dd\"] h2) a[href=\"/sv/extras/14d7a15d-71aa-4078-8a5d-52d0e11c5c19\"] h2",
+        "marker": "5. Late Spa & Dine"
+      },
       "week": [
         {
           "from": 0,
-          "pattern": "Welcome Spa har öppet varje dag mellan\\s+(\\d{1,2}:\\d{2}-\\d{1,2}:\\d{2})",
-          "to": 6
+          "to": 6,
+          "pattern": "^Spa kl[.] (\\d{2}[.]\\d{2}[–-]\\d{2}[.]\\d{2})$[\\s\\S]*?^Spa kl[.] \\d{2}[.]\\d{2}[–-]\\d{2}[.]\\d{2} eller (\\d{2}[.]\\d{2}[–-]\\d{2}[.]\\d{2})$[\\s\\S]*?^Spa kl[.] (\\d{2}[.]\\d{2}[–-]\\d{2}[.]\\d{2}) eller (\\d{2}[.]\\d{2}[–-]\\d{2}[.]\\d{2})$"
         }
       ]
+    },
+    "hoursCalendarUrl": "https://boka.welcomehotel.se/sv/standalone-extras",
+    "poolTemperatures": {
+      "url": "https://www.welcomehotel.se/en/wellness-club/",
+      "selectors": {
+        "Uppvärmd utomhuspool": "li:contains(\"heated infinity pool\")"
+      },
+      "prefixes": {
+        "Uppvärmd utomhuspool": "Stockholm’s most inviting spa, featuring a "
+      },
+      "valueOnly": true,
+      "valueBefore": " heated infinity pool"
     }
   },
   {
@@ -47816,6 +47912,26 @@
           "gym",
           "relaxArea"
         ]
+      },
+      {
+        "url": "https://www.skepparholmen.se/spa/infor/",
+        "selector": "li:contains(\"Snacks och dryck finns tillgängligt att köpa i spareceptionen\")",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Snacks och dryck finns tillgängligt att köpa i spareceptionen"
+        }
+      },
+      {
+        "url": "https://www.skepparholmen.se/spa/infor/",
+        "selector": ".faq-box[data-id=\"1\"]:has(> .faq-answer:contains(\"Åldersgränsen för spa är 15 år\"))",
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "^Åldersgränsen för spa är 15 år i målsmans sällskap[.] Under lov sänks den till 10 år[.] Efter kl 20 gäller 18 år[.]$"
+        }
       }
     ],
     "name": "Skepparholmen Nacka Spa",
@@ -48746,6 +48862,16 @@
         "evidence": {
           "cafe": "I spabaren kan man köpa enklare mat/tilltugg och dryck"
         }
+      },
+      {
+        "url": "https://clarionhotelkarlatornet.try.be/items/668169e9613e5a0a2c05b776/day-spa",
+        "selector": "body:has(h1:contains(\"Day Spa\")) .prose li:contains(\"Access to our gym\")",
+        "keys": [
+          "gym"
+        ],
+        "evidence": {
+          "gym": "^Access to our gym$"
+        }
       }
     ],
     "name": "Elements Spa Göteborg",
@@ -48791,6 +48917,10 @@
         {
           "title": "Inför ditt besök",
           "url": "https://elementsspa.co/goteborg/besok/"
+        },
+        {
+          "url": "https://clarionhotelkarlatornet.try.be/items/668169e9613e5a0a2c05b776/day-spa",
+          "title": "Dagspa med gym"
         }
       ]
     },
@@ -51509,6 +51639,26 @@
           "sauna",
           "relaxArea"
         ]
+      },
+      {
+        "url": "https://jacyzhotel.com/pachanga/",
+        "selector": "p:contains(\"Vi har 13-årsgräns tillsammans med målsman\")",
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "^Vi har 13-årsgräns tillsammans med målsman mellan 08:00-15:00 och 16-årsgräns tillsammans med målsman mellan 15:00-22:30 i Pachanga Pool Club & Spa[.]$"
+        }
+      },
+      {
+        "url": "https://jacyzhotel.com/pachanga/",
+        "selector": "p:contains(\"Ja, vi har en bar och restaurang i Pachanga Pool Club\")",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Ja, vi har en bar och restaurang i Pachanga Pool Club[.]"
+        }
       }
     ],
     "name": "Pachanga Pool Club – Jacy’z",
@@ -51602,21 +51752,37 @@
     "spaAmenityPages": [
       {
         "url": "https://www.riverton.se/spa-gym-i-goteborg/serenity-spa",
-        "keys": ["sauna"]
+        "keys": [
+          "sauna"
+        ]
       },
       {
         "url": "https://www.riverton.se/paket-och-erbjudanden-i-goteborg/frukost-morgonspa",
-        "keys": ["gym"],
-        "evidence": {"gym": "Dagspa i Serenity Spa & Gym"}
+        "keys": [
+          "gym"
+        ],
+        "evidence": {
+          "gym": "Dagspa i Serenity Spa & Gym"
+        }
+      },
+      {
+        "url": "https://www.riverton.se/spa-gym-i-goteborg",
+        "selector": "main .accordion__entry h5:contains(\"FÅR JAG TA MED MITT BARN PÅ SPA PÅ RIVERTON I GÖTEBORG?\") + p",
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "^Nej, barn får inte följa med in i vårt spa[.] Åldersgränsen för att nyttja Serenity Spa är 18 år, 16 år i målsmans sällskap[.]$"
+        }
       }
     ],
     "name": "Serenity Spa – Hotel Riverton",
     "operator": "Hotel Riverton",
     "municipalityCode": "1480",
-    "format": "factsOnly",
+    "format": "partialWeekSpaDayHours",
     "url": "https://www.riverton.se/spa-gym-i-goteborg",
     "factsUrl": "https://www.riverton.se/spa-gym-i-goteborg/serenity-spa",
-    "requiredText": "DAGSPA i Göteborg",
+    "requiredText": "Morgonspa i Serenity Spa",
     "environment": "indoor",
     "district": "Göteborg",
     "address": "Stora Badhusgatan 26",
@@ -51636,13 +51802,18 @@
     "reservationOnly": true,
     "booking": [
       {
+        "title": "Boka morgonspa med frukost",
+        "url": "https://www.riverton.se/paket-och-erbjudanden-i-goteborg/frukost-morgonspa"
+      },
+      {
         "title": "Dagspa och entré",
         "url": "https://www.riverton.se/spa-gym-i-goteborg"
       }
     ],
     "visit": {
       "notes": [
-        "Förbokad dagspaentré kan köpas även utan hotellrum."
+        "Förbokad dagspaentré kan köpas även utan hotellrum.",
+        "Spaentré utan frukost erbjuds söndag–torsdag; kontrollera starttider i den separata bokningen."
       ],
       "links": [
         {
@@ -51661,7 +51832,50 @@
           }
         ]
       }
-    ]
+    ],
+    "hoursUrl": "https://www.riverton.se/paket-och-erbjudanden-i-goteborg/frukost-morgonspa",
+    "hoursCalendarUrl": "https://www.riverton.se/en/packages-in-gothenburg/breakfast-with-morningspa",
+    "requiredSourceHeading": "Breakfast & Morning Spa",
+    "groups": [
+      {
+        "label": "Morgonspa med frukost",
+        "kind": "swim",
+        "poolKind": "leisure"
+      }
+    ],
+    "spaDayHours": {
+      "match": "Morgonspa i Serenity Spa:",
+      "selector": ".section-detail__entry.entry",
+      "publicBooking": true,
+      "publicBookingProof": {
+        "selector": ".section-detail__entry.entry li",
+        "marker": "Day Spa in Serenity Spa & Gym 09:00-12:00"
+      },
+      "week": [
+        {
+          "from": 0,
+          "to": 4,
+          "pattern": "^Morgonspa i Serenity Spa:\\nSöndag-Fredag (\\d{2}:\\d{2}\\s*[-–]\\s*\\d{2}:\\d{2})$"
+        },
+        {
+          "from": 6,
+          "to": 6,
+          "pattern": "^Morgonspa i Serenity Spa:\\nSöndag-Fredag (\\d{2}:\\d{2}\\s*[-–]\\s*\\d{2}:\\d{2})$"
+        }
+      ]
+    },
+    "poolTemperatures": {
+      "url": "https://www.riverton.se/spa-gym-i-goteborg",
+      "selectors": {
+        "Uppvärmd inomhuspool": "main .accordion__entry h3:contains(\"SERENITY POOL\") + p"
+      },
+      "prefixes": {
+        "Uppvärmd inomhuspool": "Med sina organiska former och en temperatur på "
+      },
+      "splitSentences": true,
+      "valueOnly": true,
+      "valueBefore": " är det"
+    }
   },
   {
     "id": "sarohus-saro-kalla-spa",
@@ -55090,6 +55304,16 @@
         "evidence": {
           "cafe": "^Havspaviljongens bar – där du kan beställa något svalkande att dricka och lättare förtäring$"
         }
+      },
+      {
+        "url": "https://nynashavsbad.se/sv/om-badet",
+        "selector": "main p:has(> strong:contains(\"15 år\"))",
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "^Vårt dagspapaket har en åldersgräns på 15 år[.] Under skollov erbjuder vi särskilda lovpaket från 6 år[.]$"
+        }
       }
     ],
     "name": "Nynäs Havsbad",
@@ -55099,7 +55323,7 @@
     "url": "https://nynashavsbad.se/sv/spa-bad",
     "factsUrl": "https://nynashavsbad.se/sv/om-badet",
     "requiredText": "Boka dagspa",
-    "environment": "indoor",
+    "environment": "mixed",
     "district": "Nynäshamn",
     "address": "Oskarsgatan 9",
     "location": [
@@ -55109,6 +55333,10 @@
     "pools": [
       {
         "name": "Varm inomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Varm sittpool utomhus",
         "kind": "leisure"
       }
     ],
@@ -55124,7 +55352,7 @@
     ],
     "visit": {
       "notes": [
-        "Dagspa bokas för en vald tid. Operatören har särskilda besöksregler för barn."
+        "Dagspa bokas för en vald tid. Ordinarie åldersgräns är 15 år. Särskilda lovpaket kan bokas från 6 år."
       ],
       "links": [
         {
@@ -56461,8 +56689,11 @@
     "operator": "Aqua Barn",
     "municipalityCode": "1480",
     "address": "Banehagsgatan 10",
-    "location": [57.6884334, 11.9036134],
-    "format": "factsOnly",
+    "location": [
+      57.6884334,
+      11.9036134
+    ],
+    "format": "aquaBarnFamily",
     "url": "https://aquabarn.se/oppetbad/",
     "requiredText": "bad på Vattenkompaniet",
     "contactUrl": "https://aquabarn.se/kontakt/",
@@ -56472,46 +56703,94 @@
     "amenitiesPages": [
       {
         "url": "https://aquabarn.se/project/vattenkompaniet-aquabassangen/",
-        "keys": ["babysim"],
-        "evidence": { "babysim": "^Babysim och simskola Vattenkompaniet Aquabassängen" }
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Babysim och simskola Vattenkompaniet Aquabassängen"
+        }
       },
       {
         "url": "https://aquabarn.se/hydrohex/",
-        "keys": ["classes"],
-        "evidence": { "classes": "Bassängen är belägen hos oss på Vattenkompaniet, Banehagsgatan 10\\." }
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "Bassängen är belägen hos oss på Vattenkompaniet, Banehagsgatan 10\\."
+        }
       }
     ],
     "pools": [
-      { "name": "Aquabassängen", "length": 12, "kind": "leisure", "temperature": [32, 32] },
-      { "name": "Kupolbassängen", "length": 9, "kind": "leisure", "temperature": [32, 32] }
+      {
+        "name": "Aquabassängen",
+        "length": 12,
+        "kind": "leisure",
+        "temperature": [
+          32,
+          32
+        ]
+      },
+      {
+        "name": "Kupolbassängen",
+        "length": 9,
+        "kind": "leisure",
+        "temperature": [
+          32,
+          32
+        ]
+      }
     ],
     "booking": [
-      { "title": "Boka Öppet Bad och se lediga tider", "url": "https://boka.aquabarn.se/bokning/aktivitetstyper/1" }
+      {
+        "title": "Boka Öppet Bad och se lediga tider",
+        "url": "https://boka.aquabarn.se/bokning/aktivitetstyper/1"
+      }
     ],
     "visit": {
       "notes": [
-        "Öppet Bad är 30–60 minuters förbokad badtid för barn med vuxen. Minst en vuxen per barn ska vara med i vattnet. Den ansvariga vuxna ska kunna simma 200 meter."
+        "Öppet Bad är 30–60 minuters förbokad badtid för barn med vuxen. Minst en vuxen per barn ska vara med i vattnet. Den ansvariga vuxna ska kunna simma 200 meter.",
+        "Välj en bassäng i bokningen. Operatören kan flytta passet till en annan bassäng. Badvakt finns inte."
       ],
       "links": [
-        { "title": "Aquabassängen", "url": "https://aquabarn.se/project/vattenkompaniet-aquabassangen/" },
-        { "title": "Kupolbassängen", "url": "https://aquabarn.se/project/vattenkompaniet-kupolbassangen/" },
-        { "title": "Bokningsbar vattenträning med instruktör på skärm", "url": "https://aquabarn.se/hydrohex/" }
+        {
+          "title": "Aquabassängen",
+          "url": "https://aquabarn.se/project/vattenkompaniet-aquabassangen/"
+        },
+        {
+          "title": "Kupolbassängen",
+          "url": "https://aquabarn.se/project/vattenkompaniet-kupolbassangen/"
+        },
+        {
+          "title": "Bokningsbar vattenträning med instruktör på skärm",
+          "url": "https://aquabarn.se/hydrohex/"
+        },
+        {
+          "title": "Bokningsvillkor för Öppet Bad",
+          "url": "https://aquabarn.se/bokningsvillkor/"
+        }
       ]
     },
     "photoSources": [
       {
         "url": "https://aquabarn.se/project/vattenkompaniet-aquabassangen/",
         "images": [
-          { "url": "/wp-content/uploads/2019/05/Aquabassangen.jpg", "caption": "Aquabassängen" }
+          {
+            "url": "/wp-content/uploads/2019/05/Aquabassangen.jpg",
+            "caption": "Aquabassängen"
+          }
         ]
       },
       {
         "url": "https://aquabarn.se/project/vattenkompaniet-kupolbassangen/",
         "images": [
-          { "url": "/wp-content/uploads/2025/05/IMG_7193-003.jpg", "caption": "Kupolbassängen" }
+          {
+            "url": "/wp-content/uploads/2025/05/IMG_7193-003.jpg",
+            "caption": "Kupolbassängen"
+          }
         ]
       }
-    ]
+    ],
+    "hoursCalendarUrl": "https://boka.aquabarn.se/bokning/aktivitetstyper/1"
   },
   {
     "id": "brandbergsbadet",
@@ -58233,27 +58512,81 @@
     "environment": "outdoor",
     "district": "Onsala",
     "address": "Jojos väg 33",
-    "location": [57.398547, 12.017219],
-    "contact": { "phone": "031-774 01 83", "email": "strannegarden.gbg@neuro.se" },
-    "pools": [{ "name": "Tempererad utomhuspool", "kind": "leisure" }],
-    "amenities": ["sauna", "gym"],
+    "location": [
+      57.398547,
+      12.017219
+    ],
+    "contact": {
+      "phone": "031-774 01 83",
+      "email": "strannegarden.gbg@neuro.se"
+    },
+    "pools": [
+      {
+        "name": "Tempererad utomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "gym"
+    ],
     "memberSwimming": true,
     "reservationOnly": true,
-    "booking": [{ "title": "Kontakta Strannegården för dagbesök", "url": "https://neuro.se/forening/foereningar-a-oe/goeteborg/d-j-strannegaarden/kontakta-oss/" }],
+    "booking": [
+      {
+        "title": "Kontakta Strannegården för dagbesök",
+        "url": "https://neuro.se/forening/foereningar-a-oe/goeteborg/d-j-strannegaarden/kontakta-oss/"
+      }
+    ],
     "visit": {
-      "notes": ["Förbokade sommarbesök för personer med neurologisk diagnos eller skada. Medlemmar i Neuroförbundet Göteborg kan boka. Medlemmar i andra Neuroföreningar kan boka i mån av plats."],
+      "notes": [
+        "Förbokade sommarbesök för personer med neurologisk diagnos eller skada. Medlemmar i Neuroförbundet Göteborg kan boka. Medlemmar i andra Neuroföreningar kan boka i mån av plats.",
+        "Bokade sommargäster kan erbjudas vattengympa. Relax finns vid bastun."
+      ],
       "links": [
-        { "title": "Vem kan boka på Strannegården?", "url": "https://neuro.se/forening/foereningar-a-oe/goeteborg/d-j-strannegaarden/vem-kan-boka/" },
-        { "title": "Adress och vägbeskrivning", "url": "https://neuro.se/forening/foereningar-a-oe/goeteborg/d-j-strannegaarden/hitta-hit/" }
+        {
+          "title": "Vem kan boka på Strannegården?",
+          "url": "https://neuro.se/forening/foereningar-a-oe/goeteborg/d-j-strannegaarden/vem-kan-boka/"
+        },
+        {
+          "title": "Adress och vägbeskrivning",
+          "url": "https://neuro.se/forening/foereningar-a-oe/goeteborg/d-j-strannegaarden/hitta-hit/"
+        }
       ]
     },
-    "photoSources": [{
-      "url": "https://neuro.se/forening/foereningar-a-oe/goeteborg/d-j-strannegaarden/vem-kan-boka/",
-      "images": [{
-        "url": "/media/15696/pool.jpg?width=560&height=290&v=1d9145f14d592d0",
-        "caption": "Utomhuspoolen på Strannegården"
-      }]
-    }]
+    "photoSources": [
+      {
+        "url": "https://neuro.se/forening/foereningar-a-oe/goeteborg/d-j-strannegaarden/vem-kan-boka/",
+        "images": [
+          {
+            "url": "/media/15696/pool.jpg?width=560&height=290&v=1d9145f14d592d0",
+            "caption": "Utomhuspoolen på Strannegården"
+          }
+        ]
+      }
+    ],
+    "spaAmenityPages": [
+      {
+        "url": "https://neuro.se/forening/foereningar-a-oe/goeteborg/d-j-strannegaarden/gaest-paa-strannegaarden/",
+        "selector": "main .generic-text p:contains(\"vår aktivitetsledare flera dagliga aktiviteter\")",
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "^Under veckan erbjuder vår aktivitetsledare flera dagliga aktiviteter, det kan vara vattengympa,"
+        }
+      },
+      {
+        "url": "https://neuro.se/forening/foereningar-a-oe/goeteborg/d-j-strannegaarden/vem-kan-boka/",
+        "selector": "main div[data-name=\"bild9.jpg\"] p:contains(\"Relax vid bastun\")",
+        "keys": [
+          "relaxArea"
+        ],
+        "evidence": {
+          "relaxArea": "^Relax vid bastun$"
+        }
+      }
+    ]
   },
   {
     "id": "toftagarden-pool",

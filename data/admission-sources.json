@@ -6178,7 +6178,24 @@
   "welcome-spa-barkarby": [
     {
       "url": "https://www.welcomehotel.se/spa/",
-      "title": "Priser och bokning för dagspa"
+      "title": "Breakfast & Spa – paketpris",
+      "selector": ".elementor-inner-column:has(h2:contains(\"Breakfast & Spa\"))",
+      "rows": "li",
+      "terms": "^(?:Vardagar|Helger) \\d{3,4} kr / person$"
+    },
+    {
+      "url": "https://www.welcomehotel.se/spa/",
+      "title": "Lunch & Spa – paketpris",
+      "selector": ".elementor-inner-column:has(h2:contains(\"Lunch & Spa\"))",
+      "rows": "li",
+      "terms": "^(?:Vardagar|Helger) \\d{3,4} kr / person$"
+    },
+    {
+      "url": "https://www.welcomehotel.se/spa/",
+      "title": "Dine & Spa – paketpris",
+      "selector": ".elementor-inner-column:has(h2:contains(\"Dine & Spa\"))",
+      "rows": "li",
+      "terms": "^(?:Sön–tors|Fre–lör): \\d{3,4} kr / person$"
     },
     {
       "url": "https://boka.welcomehotel.se/se/standalone-extras",
@@ -6190,7 +6207,17 @@
   "yasuragi": [
     {
       "url": "https://yasuragi.se/spapaket-dag-och-kvall/dagpaket",
-      "title": "Dagspa, frånpris och bokning"
+      "title": "Dagpaket – frånpris",
+      "selector": "p:contains(\"Pris från:\")",
+      "rows": "p",
+      "terms": "^Pris från:\\s*\\d{3,4} kr per person$"
+    },
+    {
+      "url": "https://yasuragi.se/spapaket-dag-och-kvall/kvallspaket",
+      "title": "Kvällspaket med middag – frånpris",
+      "selector": "p:contains(\"Pris från:\")",
+      "rows": "p",
+      "terms": "^Pris från:\\s*\\d{3,4} kr per person$"
     }
   ],
   "ystad-arena-bad": [
@@ -6474,6 +6501,45 @@
       "selector": "main .wp-block-cover__inner-container:has(>h2:contains(\"helgfrukost\")) .wp-block-group.price",
       "rows": "p",
       "terms": "^\\d{3,4} kr pp$"
+    }
+  ],
+  "riverton-serenity-spa": [
+    {
+      "url": "https://www.riverton.se/paket-och-erbjudanden-i-goteborg/frukost-morgonspa",
+      "title": "Morgonspa med frukost – paketpris",
+      "selector": ".section-detail__entry.entry",
+      "heading": "Pris",
+      "rows": "p",
+      "terms": "^\\d{3,4} SEK per person$"
+    },
+    {
+      "url": "https://www.riverton.se/spa-gym-i-goteborg/serenity-spa",
+      "title": "Dagspa utan övernattning – frånpris",
+      "selector": ".working-hours__entry.entry",
+      "heading": "DAGSPA ENTRÉAVGIFT",
+      "rows": "p",
+      "lineBreakRows": true,
+      "terms": "^(?:Från \\d{3,4} SEK per person / session|Tillgängligt Söndag-Torsdag[.])$"
+    }
+  ],
+  "warmbadhuset-vastervik": [
+    {
+      "url": "https://slottsholmen.com/spa/",
+      "title": "Spaentré utan övernattning – frånpris",
+      "selector": ".o-gutter-bottom-md:has(> .o-gutter__item > h2:contains(\"Spaentré\")):has(a[href*=\"7a1df387-e0bf-4887-81d0-50633d8306d5\"])",
+      "rows": "p",
+      "terms": "^Från \\d+ kr per person$"
+    }
+  ],
+  "elements-spa-karlatornet": [
+    {
+      "url": "https://elementsspa.co/goteborg/besok/",
+      "title": "Ordinarie spaentré för externa gäster",
+      "selector": "main .wp-block-column:has(>h2#h-priser) > p:has(>strong:contains(\"När du inte bor på hotellet eller i Karlatornet\"))",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Tisdag\\s*[–-]\\s*torsdag|Fredag\\s*[–-]\\s*söndag): \\d+ kr$"
     }
   ]
 }

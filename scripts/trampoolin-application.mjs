@@ -1,4 +1,5 @@
 import { isDeepStrictEqual as same } from "node:util";
+import { trampoolinLapLabel } from "./trampoolin-sessions.mjs";
 
 const sessionLabel="Familjesim";
 const providers = [
@@ -25,18 +26,22 @@ const isWindow=i=>i?.restricted===true&&i.publicBookable===true&&Number.isIntege
   i.start>=0&&i.end<=1440&&i.end-i.start===60;
 function owned(s,v) {
   const src=s?.sources.hours;
-  if(src?.url!==v.url||!isStamp(src.checkedAt)||!s.hours.every(h=>h.kind==="swim"&&h.label===sessionLabel&&
-    h.facilityOnly===true&&h.bookingSlots===true&&!h.poolLength&&!h.poolName&&!h.poolKind&&same(h.source,src)&&h.notes.length===0&&
+  if(src?.url!==v.url||!isStamp(src.checkedAt)||!s.hours.every(h=>h.kind==="swim"&&(h.label===sessionLabel||v.no===49&&h.label===trampoolinLapLabel)&&
+    h.facilityOnly===true&&h.bookingSlots===true&&!h.poolLength&&!h.poolName&&!h.poolKind&&
+    h.source?.url===src.url&&isStamp(h.source.checkedAt)&&Date.parse(h.source.checkedAt)<=Date.parse(src.checkedAt)&&
+    (h.label!==sessionLabel||same(h.source,src))&&h.notes.length===0&&
     isDate(h.validFrom)&&h.validFrom===h.validTo&&h.week.length===7&&
     h.week.every((slots,i)=>i===mondayIndex(h.validFrom)?Array.isArray(slots)&&slots.length>0&&slots.every(isWindow):slots===null)))return;
   return {hours:s.hours,source:src};
 }
-function fromProvider(value,v,stamp,today) {
-  if(value?.sourceUrl!==v.url||!Array.isArray(value.sessions))return;
+function fromProvider(value,v,stamp,today,kind="family") {
+  const list=kind==="family"?value?.sessions:value?.lapSessions;
+  const label=kind==="family"?sessionLabel:trampoolinLapLabel;
+  if(value?.sourceUrl!==v.url||!Array.isArray(list))return;
   const ids=new Map(), dates=new Map();
-  for(const item of value.sessions) {
-    if(!Number.isSafeInteger(item?.id)||item.id<=0||item.kind!=="family"||item.label!==sessionLabel||
-      !isDate(item.date)||item.date<today||!isWindow(item))return;
+  for(const item of list) {
+    if(!Number.isSafeInteger(item?.id)||item.id<=0||item.kind!==kind||item.label!==label||
+      !isDate(item.date)||(kind==="lap"?item.date<=today:item.date<today)||!isWindow(item))return;
     if(ids.has(item.id)&&!same(ids.get(item.id),item))return;
     ids.set(item.id,item);
     const windows=dates.get(item.date)??new Map();
@@ -51,13 +56,13 @@ function fromProvider(value,v,stamp,today) {
     // gap stays unknown and cannot collapse separate booking times.
     const week=Array(7).fill(null);
     week[mondayIndex(date)]=[...windows.values()].sort((a,b)=>a.start-b.start||a.end-b.end);
-    return {kind:"swim",label:sessionLabel,facilityOnly:true,bookingSlots:true,validFrom:date,validTo:date,week,notes:[],source};
+    return {kind:"swim",label,facilityOnly:true,bookingSlots:true,validFrom:date,validTo:date,week,notes:[],source};
   });
   return {hours,source};
 }
 
 /**
- * Apply only recognized public-family sessions. An explicit, complete empty
+ * Apply only recognized public booking sessions. An explicit, complete empty
  * venue list withdraws sold-out/removed slots; missing or invalid data
  * retains our exact last-good dated windows and original verification stamp.
  */
@@ -77,7 +82,15 @@ export function applyTrampoolinSessions(facilities,previousFacilities,result,sta
     const previous=[currentProof,priorProof].filter(Boolean).sort((a,b)=>Date.parse(b.source.checkedAt)-Date.parse(a.source.checkedAt))[0];
     const verified=result instanceof Map?fromProvider(result.get(v.no),v,stamp,today):undefined;
     const next=previous&&Date.parse(previous.source.checkedAt)>Date.parse(stamp)?undefined:verified;
-    const publish=next??previous;
+    let publish=next??previous;
+    if(v.no===49&&publish){
+      // Laps are booked before the session date. A missing or malformed lap
+      // lane retains its original source stamp, but never past that cutoff.
+      const priorLap=previous?.hours.filter(h=>h.label===trampoolinLapLabel&&h.validTo>today)??[];
+      const incoming=next?fromProvider(result.get(v.no),v,stamp,today,"lap"):undefined;
+      const lap=incoming?.hours??priorLap;
+      publish={...publish,hours:[...publish.hours.filter(h=>h.label!==trampoolinLapLabel),...lap]};
+    }
     if(!publish)continue;
     if(!same(current.hours,publish.hours)||!same(current.sources.hours,publish.source)) {
       current.hours=structuredClone(publish.hours);

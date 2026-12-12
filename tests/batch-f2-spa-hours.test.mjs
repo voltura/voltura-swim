@@ -13,13 +13,21 @@ const stamp = "2026-12-10T08:00:00.000Z";
 const read = (id, html, facts) => parseRegistered(byId(id), html, facts, today, stamp).sections[0];
 const weekOf = section => section.hours[0].week;
 
-test("Yasuragi publishes the Japanese bath 08:00-22:30 every day", () => {
-  const html = `<main><p>Det japanska bad är öppet mellan 08.00-22.30 alla dagar.</p>`
-    + `<p>Det japanska badet har öppet 08.00-22.30 alla dagar i veckan.</p></main>`;
-  const section = read("yasuragi", html);
-  assert.deepEqual(weekOf(section)[0], [{ start: 480, end: 1350 }]);
-  assert.deepEqual(weekOf(section)[6], [{ start: 480, end: 1350 }]);
+test("Yasuragi publishes only the linked public day and evening booking packages", () => {
+  const html = '<main><ul><li class="accordion-css__item"><h3>Vad ingår i dag- respektive kvällspaketen?</h3>' +
+    '<p>Om du bokat dagpaket kan du besöka oss mellan 08.00-14.00 och för kvällspaket 14.00-22.00</p></li></ul>' +
+    '<p>Det japanska badet har öppet 08.00-22.30 alla dagar i veckan.</p></main>';
+  const booking = '<link rel="canonical" href="https://yasuragi.se/spapaket-dag-och-kvall/dagpaket">' +
+    '<li class="accordion-css__item"><h3>Måste jag göra en bokning?</h3>' +
+    '<p>Ja, du behöver boka din vistelse i förväg då alla våra paket är i mån av plats.</p></li>';
+  const venue = byId("yasuragi");
+  const readYasuragi = (calendar = booking) => parseRegistered(venue, html, html, today, stamp, undefined, undefined, calendar).sections[0];
+  const section = readYasuragi();
+  assert.deepEqual(weekOf(section)[0], [{ start: 480, end: 840, restricted: true, publicBookable: true },
+    { start: 840, end: 1320, restricted: true, publicBookable: true }]);
+  assert.deepEqual(weekOf(section)[6], weekOf(section)[0]);
   assert.equal(section.reservationOnly, true);
+  assert.throws(() => readYasuragi(booking.replace("i förväg", "på plats")), /Missing independent/u);
 });
 
 test("The Lamp Spa publishes spareception 08:00-20:00 every day", () => {
