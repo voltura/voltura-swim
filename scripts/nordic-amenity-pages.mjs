@@ -1,3 +1,4 @@
+import { norwegianDecemberPages } from "./norwegian-december-amenities.mjs";
 import { alandDecemberPages } from "./aland-december-amenities.mjs";
 import { icelandDecemberPages } from "./iceland-december-amenities.mjs";
 import { danishDecemberPages } from "./danish-december-amenities.mjs";
@@ -8,6 +9,7 @@ import { load } from "cheerio";
 const bolgen = "https://bolgenbad.no/";
 const nordlandsbadet = "https://bodospektrum.no/nordlandsbadet/";
 const pages = [
+  ...norwegianDecemberPages,
   ...alandDecemberPages,
   ...danishDecemberPages,
   ...icelandDecemberPages,
@@ -76,7 +78,17 @@ export function applyAmenityPage(page, section, html, checkedAt) {
   const text = node => node.text().replace(/\s+/gu," ").trim();
   if (section.id !== page.sectionId || text($("title")) !== page.title || $("meta[http-equiv=refresh i]").length ||
       (page.heading && ($("h1").length !== 1 || text($("h1")) !== page.heading))) throw Error("Amenity page identity changed");
-  const content = text($("main").length ? $("main") : $("body"));
+  let area = $("main").length ? $("main") : $("body");
+  if (page.betweenHeadings) {
+    const [from, to] = page.betweenHeadings;
+    const find = name => area.find("h2").filter((_, node) => text($(node)) === name);
+    const start = find(from), end = find(to);
+    if (start.length !== 1 || end.length !== 1 || start.nextAll("h2").first()[0] !== end[0]) {
+      throw Error("Amenity page venue boundaries changed");
+    }
+    area = start.nextUntil("h2");
+  }
+  const content = text(area);
   for (const [key,phrase] of Object.entries(page.proof)) {
     if (!content.includes(phrase)) continue;
     const old = section.amenities[key];

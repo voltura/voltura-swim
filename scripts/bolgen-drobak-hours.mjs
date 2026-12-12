@@ -43,7 +43,6 @@ const christmas = [
 
 export const bolgenPool = {
   id, url: key => key === id ? timetable : undefined, extraUrl: rules, through,
-  filtersAfterExpiry: true,
   matches(facility, section) {
     return facility.id === id && facility.municipalityCode === "3214" && facility.sections.length === 1
       && section.id === id && section.website === "https://bolgenbad.no/";
