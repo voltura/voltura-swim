@@ -1,9 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { icelandDecemberPages } from "../scripts/iceland-december-amenities.mjs";
-import { applyAmenityPage } from "../scripts/nordic-amenity-pages.mjs";
+import { amenityPages, applyAmenityPage } from "../scripts/nordic-amenity-pages.mjs";
+import { readFileSync } from "node:fs";
 
 const samples = [
+  ["is-jadarsbakkalaug", "accessible", "<p>tveir sérklefar, sem henta meðal annars fyrir fólk í hjólastól.</p>"],
+  ["is-klebergslaug", "accessible", "<h2>Klébergslaug</h2> Aðkoma: Eitt P-merkt bílastæði fyrir framan aðalinngang. Búningsaðstaða og aðstaða við sundlaug/potta/sána: Aðgengi að búningsklefum og að laugarsvæði er hindrunarlaust. Engin lyfta."],
+  ["is-sundholl-selfoss", "babysim", "<p>ungbarnasund á Selfossi síðan 1991. Kennt er innilaug Sundhallar Selfoss í upphitaðri sundlaug um 34° c. Námskeiðin eru seinnipart fimmtudags</p>"],
+  ["is-lagafellslaug", "classes", "<p>Fjör í vatni 3-4 ára með Fabio Námskeiðið er kennt á mánudögum og hægt er að velja um annað hvort 16.50-17.20 eða 17.30 -18.00. Kennt er í Lágafellslaug.</p>"],
   ["is-sundholl-hafnarfjardar", "classes", "<p>Sundfélag Hafnarfjarðar Sundhöll - Suðurbæjarlaug - Ásvallalaug</p>"],
   ["is-sundlaug-kopavogs", "classes", "<p>Mörgæsir – Kópavogslaug (2020-2019) Þriðjudagar: 16:30 – 17:10 Fimmtudagar: 16:30 – 17:10 Æfingarlaugar: Litla innilaugin Færni: Skriðsund</p>"],
   ["is-salalaug", "classes", "<p>Mörgæsir – Salalaug (2020-2019) Mánudagar: 16:30 – 17.10 Miðvikudagar: 16:30 – 17:10 Æfingarlaugar: Innilaug Færni: Skriðsund</p>"],
@@ -186,6 +191,26 @@ test("alternate sources replace only reviewed unknown fields at the exact munici
       assert.deepEqual(record, expected);
     }
   }
+});
+
+test("Only the reviewed Skeiðalaug records can gain the pool step handrail evidence", () => {
+  const seed = JSON.parse(readFileSync(new URL("../public/pilots/is/catalog.v1.json", import.meta.url)));
+  const facility = seed.facilities.find(f => f.id === "is-skeidalaug");
+  const section = facility.sections[0];
+  const pages = () => amenityPages("is", facility).filter(p => p.venueListHeading);
+  const checkedAt = "2026-12-13T00:00:00Z";
+  for (const website of [section.website, "https://laug.is/laug/skeidalaug"]) {
+    section.website = website;
+    assert.equal(pages().length, 1);
+    const [page] = pages();
+    const draft = structuredClone(section);
+    const html = "<title>Sundlaugar – Sjálfsbjörg</title><h4>Skeiðalaug – Brautarholti</h4><ul><li>Handrið er meðfram tröppunum í sundlaguina.</li></ul>";
+    applyAmenityPage(page, draft, html, checkedAt);
+    assert.deepEqual(draft, { ...section, amenities: { ...section.amenities,
+      accessible: { available: true, source: { url: page.url, checkedAt } } } });
+  }
+  section.website += "?other";
+  assert.deepEqual(pages(), []);
 });
 
 test("Sjálfsbjörg proof is confined to the named pool's own adjacent list", () => {

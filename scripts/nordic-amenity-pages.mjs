@@ -70,7 +70,8 @@ export function amenityPages(market, facility) {
   const section = facility.sections[0];
   if (!facility.id.startsWith(market + "-") || section.id !== facility.id) return [];
   if (market === "ax" && !matchesAlandSite(facility)) return [];
-  return pages.filter(([id, page]) => id === facility.id && section.website === (page.website ?? page.url))
+  return pages.filter(([id, page]) => id === facility.id && (section.website === (page.website ?? page.url) ||
+      (page.alternateWebsite && section.website === page.alternateWebsite)))
     .map(([, page]) => ({ ...page, sectionId: section.id, keys: Object.keys(page.proof) }));
 }
 
