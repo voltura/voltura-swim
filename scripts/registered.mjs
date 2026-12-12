@@ -1,3 +1,5 @@
+import { arvidsjaurHoliday } from "./arvidsjaur-holiday.mjs";
+import { almhultNextWeek } from "./almhult-limepark.mjs";
 import { weekdays, weekdayStart, months, bookingHidden, minutes, clockRanges, dateOf, lines, heading, addOverride, combineSwimWindows, weeklyCell, publicHolidays, emptyWeek, makeGroup, poolHoursWithin, fullClock, isoWeekStart, eslovClock } from "./swedish-timetable.mjs";
 import { parseSeason, parseSatraBrunnSwim, parseSpaDayHours, parseMoraHotelSpa, parseHallstabergetSpa, parseStrawberrySpaHours, parseArlandaPool, parseElementsSundsvall, parseSanktJorgenPoolClub, parseVanaSpa, parseElementsGoteborg, parseHotelSkansenSpa, parseElementsUmea, parseElementsStockholm, parseRonnebyGardenSpa } from "./swedish-spa-season.mjs";
 import { listedAdmission, municipalExceptions, rimboHolidayNotice, rimboRestrictedHolidayNotice } from "./municipal-exceptions.mjs";
@@ -35,6 +37,8 @@ import { parseSkreaPool } from "./skrea-pool.mjs";
 import { parseWineryHotelGuestPool } from "./winery-hotel-guest-pool.mjs";
 import { grosvadClosureFrom, grosvadId, parseGrosvadMunicipalClosure } from "./grosvad-municipal-closure.mjs";
 import { bookingPoolDetails } from "./ornskoldsvik-pools.mjs";
+import { collectAlvhogsborgFamilyRelax } from "./arena-alvhogsborg-notices.mjs";
+import { isKlippanHolidayPage, updateKlippanHolidayWarmPool } from "./klippan-holiday-lovbad.mjs";
 
 const municipalityNames = new Map(geography.municipalities);
 const baseAmenityKeys = ["sauna", "hotTub", "gym", "classes"];
@@ -5130,7 +5134,7 @@ function parsePajalaWeeks($, venue, source, today) {
   return { hours, exceptions };
 }
 
-function parseArvidsjaur($, venue, source) {
+function parseArvidsjaur($, venue, source, today, holiday, prior) {
   const table = $("main table").filter((_, node) => /Motionssim\s*:/iu.test($(node).text())).first();
   const hours = venue.groups.map(group => makeGroup(group, emptyWeek(), source));
   for (const row of table.find("tr").toArray()) {
@@ -5154,7 +5158,7 @@ function parseArvidsjaur($, venue, source) {
       group.week[day] = intervals;
     }
   }
-  return { hours };
+  return venue.hoursCalendarUrl ? arvidsjaurHoliday($, venue, source, today, holiday, prior, hours) : { hours };
 }
 
 function parseOverkalixIndoor($, venue, source, today, specialHours) {
@@ -5718,13 +5722,18 @@ function parseValhallaWarmHours($, venue, source, today, referral) {
   const eligibility = referral
     ? /fysisk aktivitet på recept \(FaR\) eller ett badintyg från legitimerad vårdpersonal\b/iu.test(normal($("main .article-page__preamble").text()))
     : /minst en vuxen\b.*max tre barn\b.*under sju år\b/iu.test(rows.slice(0, regular).join(" "));
-  if (!heading($, "^" + title + "$").length || regular < 0 || !eligibility) {
+  if (!heading($, "^" + title + "$").length || !eligibility || regular < 0 && !referral) {
     throw new Error("Missing Varmbadet opening hours or eligibility rule");
   }
   const changedHours = referral ? /^Ändrade öppettider för remissbad\b/iu : /^Ändrade öppettider för familjebad\b/iu;
   const different = rows.findIndex(row => changedHours.test(row));
   const dated = rows.findIndex(row => /^Dagar med ändrade öppettider$/iu.test(row));
-  const readWeek = block => {
+  // Some referral editions publish only a bounded winter timetable. Never treat it as a new ordinary week.
+  const bounded = regular < 0 && different >= 0 ? valhallaWarmPeriod(rows[different], today) : undefined;
+  if (regular < 0 && (!bounded || rows.filter(row => changedHours.test(row)).length !== 1 || dated >= 0 && dated <= different)) {
+    throw new Error("Missing current bounded Varmbadet referral edition");
+  }
+  const readWeek = (block, recurringOnly = false) => {
     if (!/^Bassängtid en halvtimme därefter\.$/iu.test(block.at(-1) ?? "")) {
       throw new Error("Missing Varmbadet pool closing time");
     }
@@ -5732,16 +5741,18 @@ function parseValhallaWarmHours($, venue, source, today, referral) {
     for (const row of block.slice(0, -1)) {
       const day = weekdays.indexOf(row.match(weekdayStart)?.[0].toLowerCase());
       const intervals = clockRanges(row);
-      if (day < 0 || intervals === null) throw new Error("Unrecognized Varmbadet hours: " + row);
+      if (day < 0 || intervals === null || recurringOnly && dateOf(row, bounded.from)) {
+        throw new Error("Unrecognized Varmbadet hours: " + row);
+      }
       week[day].push(...intervals);
     }
     if (!week.some(day => day.length)) throw new Error("Missing Varmbadet sessions");
     return week;
   };
-  const regularRows = rows.slice(regular + 1, different >= 0 ? different : dated >= 0 ? dated : undefined);
-  const admissionWeek = readWeek(regularRows);
+  const regularRows = bounded ? [] : rows.slice(regular + 1, different >= 0 ? different : dated >= 0 ? dated : undefined);
+  const admissionWeek = bounded ? emptyWeek() : readWeek(regularRows);
   const dates = regularRows.slice(0, -1).map(row => dateOf(row, today));
-  const datedOnly = dates.some(Boolean);
+  const datedOnly = Boolean(bounded) || dates.some(Boolean);
   if (datedOnly && (new Set(dates).size !== dates.length || dates.some((date, i) =>
     !date || weekdays[weekday(date)] !== regularRows[i].match(weekdayStart)?.[0].toLowerCase()))) {
     throw new Error("Ambiguous dated Varmbadet sessions");
@@ -5758,8 +5769,8 @@ function parseValhallaWarmHours($, venue, source, today, referral) {
     addOverride(exceptions, entry, date, intervals);
   });
   if (different >= 0) {
-    const week = readWeek(rows.slice(different + 1, dated >= 0 ? dated : undefined));
-    const period = valhallaWarmPeriod(rows[different], today);
+    const week = readWeek(rows.slice(different + 1, dated >= 0 ? dated : undefined), Boolean(bounded));
+    const period = bounded ?? valhallaWarmPeriod(rows[different], today);
     if (period) {
       const { from, to } = period;
       for (const { label, kind } of [swim, entry]) exceptions.push({ from, to, label, kind, intervals: [] });
@@ -5771,16 +5782,22 @@ function parseValhallaWarmHours($, venue, source, today, referral) {
       }
     }
   }
+  const listedDates = new Set();
   if (dated >= 0) for (const row of rows.slice(dated + 1)) {
-    const date = dateOf(row, today);
+    // Resolve yearless overrides against the same edition, even on its last days in January.
+    const date = dateOf(row, bounded?.from ?? today);
     const day = row.match(weekdayStart)?.[0].toLowerCase();
     const intervals = clockRanges(row);
     if (!date || !day || intervals === null) throw new Error("Unrecognized Varmbadet exception: " + row);
+    if (bounded && (date < bounded.from || date > bounded.to || weekdays[weekday(date)] !== day || listedDates.has(date))) {
+      throw new Error("Ambiguous Varmbadet exception outside or duplicated in referral edition: " + row);
+    }
+    listedDates.add(date);
     if (date < today || weekdays[weekday(date)] !== day) continue;
     addOverride(exceptions, swim, date, poolTime(intervals));
     addOverride(exceptions, entry, date, intervals);
   }
-  return { hours: [swim, entry], exceptions, datedOnly };
+  return { hours: [swim, entry], exceptions, datedOnly, bounded };
 }
 
 function parseValhallaFamily($, venue, source, today) {
@@ -5788,19 +5805,20 @@ function parseValhallaFamily($, venue, source, today) {
 }
 
 function parseValhallaReferral($, venue, source, today) {
-  const { hours: [swim, entry], exceptions } = parseValhallaWarmHours($, venue, source, today, true);
+  const { hours: [swim, entry], exceptions, bounded } = parseValhallaWarmHours($, venue, source, today, true);
   const calendar = { exceptions, holidays: [] };
-  const to = exceptions.reduce((latest, exception) => latest < exception.to ? exception.to : latest, addDays(today, 13));
+  const from = bounded && bounded.from > today ? bounded.from : today;
+  const to = bounded?.to ?? exceptions.reduce((latest, exception) => latest < exception.to ? exception.to : latest, addDays(today, 13));
   const windows = [];
   const activities = [[entry, "Insläpp med FaR eller badintyg"], [swim, "Bassängtid med FaR eller badintyg"]];
-  for (let date = today; date <= to; date = addDays(date, 1)) {
+  for (let date = from; date <= to; date = addDays(date, 1)) {
     for (const [group, activity] of activities) {
       for (const { start, end } of hoursFor(calendar, group, date) ?? []) {
         windows.push({ date, start, end, publicLanes: null, activities: [activity] });
       }
     }
   }
-  return { title: "Remissbad i varmbadet", ...source, from: today, to, windows };
+  return { title: "Remissbad i varmbadet", ...source, from, to, windows };
 }
 
 function parseVaggerydWeek($, _venue, source, today) {
@@ -7373,6 +7391,49 @@ function parseLammhultSummer($, venue, source, today) {
   return result;
 }
 
+function luleaBasinWindows(value, excludePlayFromLap = false) {
+  if (excludePlayFromLap) value = value.replace(/(\d)(?=(?:Endast )?(?:motionssim(?: och lek)?|lek)\*?:)/giu, "$1 ");
+  const windows = clockRanges(value) ?? (/^Ej motionssim$/iu.test(value) ? [] : null);
+  const modes = [...value.matchAll(/((?:Endast )?(?:motionssim(?: och lek)?|lek))\*?:\s*(.+?)(?=\s+(?:Endast )?(?:motionssim(?: och lek)?|lek)\*?:|$)/giu)];
+  const labels = new Map(modes.flatMap(([, mode, text]) => (clockRanges(text) ?? []).map(interval => [interval.start, mode])));
+  return windows?.map(interval => {
+    const note = labels.get(interval.start);
+    return note ? { ...interval, note, ...(excludePlayFromLap && /^Endast lek$/iu.test(note) && { restricted: true }) } : interval;
+  }) ?? null;
+}
+
+function pontusChristmasBasins($, tables, venue, today) {
+  const headings = $("main h2,main h3").toArray().map(node => normal($(node).text()))
+    .map(text => text.match(/^Öppettider jullov \((\d{1,2}\/\d{1,2})\s*[-–]\s*(\d{1,2}\/\d{1,2})\)$/iu)).filter(Boolean);
+  if (!headings.length) return undefined;
+  if (headings.length !== 1) throw new Error("Ambiguous Pontusbadet holiday edition");
+  const from = dateOf(headings[0][1], today), to = dateOf(headings[0][2], today);
+  if (!from || !to || to <= from || to > addDays(from, 31)) throw new Error("Invalid Pontusbadet holiday edition");
+  const dates = new Map();
+  const candidates = tables.toArray().map(node => tableRows($, $(node))).filter(([columns]) =>
+    columns?.[0] === "Datum" && venue.groups.every(spec => columns.filter(value => new RegExp(spec.heading, "iu").test(value)).length === 1));
+  if (candidates.length > 1) throw new Error("Ambiguous Pontusbadet holiday basin table");
+  if (candidates.length) {
+    const [columns, ...rows] = candidates[0];
+    for (const [label, ...cells] of rows) {
+      const range = label.match(/^(\d{1,2})(?:[-–](\d{1,2}))?\/(\d{1,2})$/u);
+      if (!range) continue;
+      const start = dateOf(range[1] + "/" + range[3], today);
+      const end = dateOf((range[2] ?? range[1]) + "/" + range[3], today);
+      if (!start || !end || start < from || end > to || start > end) continue;
+      const basins = Object.fromEntries(venue.groups.map(spec => {
+        const column = columns.findIndex(value => new RegExp(spec.heading, "iu").test(value));
+        return [spec.label, luleaBasinWindows(cells[column - 1] ?? "", spec.poolKind === "lap") ?? undefined];
+      }));
+      for (let date = start; date <= end; date = addDays(date, 1)) {
+        if (dates.has(date)) throw new Error("Duplicate Pontusbadet holiday basin date");
+        dates.set(date, basins);
+      }
+    }
+  }
+  return { from, to, dates };
+}
+
 function parseLuleaIndoor($, venue, source, today) {
   const tables = $("main table");
   const titled = (table, pattern) => {
@@ -7382,7 +7443,17 @@ function parseLuleaIndoor($, venue, source, today) {
       .map(node => normal($(node).text())).find(text => text.length > 0);
     return pattern.test(nearby ?? "");
   };
-  const regular = tables.filter((_, table) => titled(table, /^Öppettider (?:bassänger|på)/iu)).first();
+  const pontus = venue.id === "pontusbadet";
+  const poolTables = tables.filter((_, table) => titled(table, /^Öppettider (?:bassänger|på)/iu));
+  // Pontusbadet now publishes the dated Christmas basin table first under
+  // the same caption. Only its uniquely complete named weekday table recurs.
+  const regular = pontus ? poolTables.filter((_, table) => {
+    if ($(table).closest("[hidden],[aria-hidden='true'],[inert]").length) return false;
+    const [columns, ...rows] = tableRows($, $(table));
+    const days = rows.map(([day]) => day.toLowerCase());
+    return days.length === weekdays.length && weekdays.every(day => days.includes(day)) &&
+      venue.groups.every(spec => columns?.slice(1).filter(column => new RegExp(spec.heading, "iu").test(column)).length === 1);
+  }) : poolTables.first();
   const changes = tables.filter((_, table) => titled(table, /^Avvikande öppettider/iu)).first();
   const admissions = tables.filter((_, table) => titled(table, /^Öppettider café och kassa$/iu)).first();
   const exceptions = [];
@@ -7394,21 +7465,19 @@ function parseLuleaIndoor($, venue, source, today) {
       const index = weekdays.indexOf(weekday.toLowerCase());
       if (index < 0) continue;
       const value = cells[column - 1] ?? "";
-      const windows = clockRanges(value) ?? (/^Ej motionssim$/iu.test(value) ? [] : null);
-      const modes = [...value.matchAll(/((?:Endast )?(?:motionssim(?: och lek)?|lek))\*?:\s*(.+?)(?=\s+(?:Endast )?(?:motionssim(?: och lek)?|lek)\*?:|$)/giu)];
-      const labels = new Map(modes.flatMap(([, mode, text]) => (clockRanges(text) ?? []).map(interval => [interval.start, mode])));
-      week[index] = windows?.map(interval => labels.has(interval.start) ? { ...interval, note: labels.get(interval.start) } : interval) ?? null;
+      week[index] = luleaBasinWindows(value, pontus && label === "Stora bassängen");
     }
     return week;
   };
   const [columns, ...rows] = tableRows($, regular);
-  if (!columns || !changes.length) throw new Error("Missing Luleå pool or exception table");
+  if (!columns || !changes.length || (pontus && regular.length !== 1)) throw new Error("Missing unique Luleå pool or exception table");
   const hours = venue.groups.map(spec => makeGroup(spec, weekFor(rows,
     columns.findIndex(column => new RegExp(spec.heading, "iu").test(column)), spec.label), source));
   if (admissions.length) {
     const [, ...rows] = tableRows($, admissions);
     hours.push(makeGroup({ label: "Insläpp", kind: "entry" }, weekFor(rows, 1, "Insläpp"), source));
   }
+  const christmas = pontus ? pontusChristmasBasins($, poolTables.not(regular), venue, today) : undefined;
   let year;
   for (const [label, value, reason] of tableRows($, changes).slice(1)) {
     if (/^20\d{2}$/u.test(label)) {
@@ -7427,7 +7496,18 @@ function parseLuleaIndoor($, venue, source, today) {
     }
     const intervals = clockRanges(value ?? "");
     if (!intervals) throw new Error("Unrecognized Luleå exception: " + label + " " + value);
-    exceptions.push({ from, to: from, intervals });
+    if (christmas && from >= christmas.from && from <= christmas.to && intervals.length) {
+      // The general facility window can cap a basin, but cannot prove a
+      // basin's programme or ticket desk hours. The extra Café column is not Kassa.
+      for (const group of hours) {
+        const windows = group.kind === "swim" ? christmas.dates.get(from)?.[group.label] : undefined;
+        if (windows === undefined) exceptions.push({ from, to: from, label: group.label, kind: group.kind, unconfirmed: true });
+        else addOverride(exceptions, group, from, windows.flatMap(window => intervals.map(limit =>
+          ({ ...window, start: Math.max(window.start, limit.start), end: Math.min(window.end, limit.end) }))
+          .filter(window => window.start < window.end)));
+      }
+      if (!christmas.dates.has(from) && from >= today) notices.push({ from, to: from, text: label + ": Badets öppettider " + value + ". Kontrollera bassängschema och insläpp hos badet.", url: source.url });
+    } else exceptions.push({ from, to: from, intervals });
     if (from >= today && reason && /tävling|underhåll|träningsläger/iu.test(reason)) {
       notices.push({ from, to: from, text: reason, url: source.url });
     }
@@ -7451,6 +7531,15 @@ function parseLuleaIndoor($, venue, source, today) {
   for (const [index, line] of current.entries()) {
     if (/^(?:Dambastun|Bubbelpoolen).*(?:trasig|stängd)/iu.test(line)) {
       notices.push({ text: line, url: source.url, ongoing: true });
+    }
+    if (pontus) {
+      const early = line.match(/^(\p{L}+ \d{1,2} \p{L}+) stänger (?:Pontusbadet|badet) klockan (\d{1,2})[.:](\d{2}) i\s?stället för (?:klockan )?\d{1,2}[.:]\d{2}\b/iu);
+      const day = early && dateOf(early[1], today);
+      if (day && day >= today && day <= addDays(today, 35) &&
+        weekdays[weekday(day)] === early[1].split(" ")[0].toLowerCase()) {
+        applyClosed(day, { start: minutes(early[2], early[3]), end: 1440 });
+        notices.push({ from: day, to: day, text: line, url: source.url });
+      }
     }
     const closure = line.match(/Stängt mellan\s*(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/iu);
     const date = closure && dateOf(line, today);
@@ -9419,7 +9508,20 @@ function grumsHolidayHours(venue, html, today, hours) {
   return { exceptions, notices: [] };
 }
 
-function sundbybergPoolDetails($, source, today, checkedAt) {
+function clipSundbybergSchedule(section, schedule) {
+  if (!schedule.windows?.length) return schedule;
+  // The pool widgets can show a full day even during a dated facility closure.
+  const swim = section.hours.find(group => group.kind === "swim");
+  if (!swim) return schedule;
+  const { windows, from: _from, to: _to, checkedAt, ...metadata } = schedule;
+  const valid = windows.flatMap(window => hoursFor(section, swim, window.date) !== null
+    ? clipLaneWindowsToPublicHours(section, swim, [window]) : [window])
+    .sort((a, b) => a.date.localeCompare(b.date) || a.start - b.start);
+  if (!valid.length) return metadata;
+  return { ...metadata, from: valid[0].date, to: valid.at(-1).date, checkedAt, windows: valid };
+}
+
+function sundbybergPoolDetails($, section, source, today, checkedAt) {
   const pools = [], notes = [], schedules = [];
   const kinds = new Map([["Stora bassängen", "lap"], ["Multibassäng", "teaching"], ["Undervisningsbassäng", "teaching"],
     ["Barnbassäng (regnbågsbassängen)", "leisure"], ["Plaskbassängen", "leisure"]]);
@@ -9463,8 +9565,8 @@ function sundbybergPoolDetails($, source, today, checkedAt) {
     const url = new URL(source);
     if ($(widget).attr("id")) url.hash = $(widget).attr("id");
     windows.sort((a, b) => a.date.localeCompare(b.date) || a.start - b.start);
-    schedules.push({ title, url: url.href,
-      ...(windows.length && { from: windows[0].date, to: windows.at(-1).date, checkedAt, windows }) });
+    schedules.push(clipSundbybergSchedule(section, { title, url: url.href,
+      ...(windows.length && { from: windows[0].date, to: windows.at(-1).date, checkedAt, windows }) }));
   }
   if (!pools.length) throw new Error("Missing Sundbyberg pool inventory");
   return { pools, notes, schedules, amenities: [] };
@@ -10146,8 +10248,9 @@ function parseLimeparkCalendar(pages, venue, source, today) {
   return { hours, exceptions, schedules };
 }
 
-async function fetchLimeparkCalendar(venue, url, today, fetchOfficial) {
+async function fetchLimeparkCalendar(venue, url, today, fetchOfficial, prior) {
   const first = await fetchOfficial(url);
+  if (venue.limeparkNextWeek) return almhultNextWeek(first, venue, url, today, fetchOfficial, prior);
   const monday = addDays(today, -((new Date(today).getUTCDay() + 6) % 7));
   const future = await Promise.all([7, 14, 21, 28, 35].map(offset => {
     const thursday = new Date(addDays(monday, offset + 3));
@@ -11673,7 +11776,8 @@ function parseSummerSentence($, _venue, source, today) {
 }
 
 function parseDatedDayVisitorPool($, venue, source, today) {
-  const { selector, seasonSelector, yearPattern, datesPattern, hoursPattern, publicAccess, midsummerEveClosedText } = venue.dayVisitorSeason;
+  const { selector, seasonSelector, yearPattern, datesPattern, hoursPattern, publicAccess, midsummerEveClosedText,
+    waterClosePattern, waterCloseLeadPattern } = venue.dayVisitorSeason;
   const text = lines($, $(selector)).join("\n");
   if (!text.includes(publicAccess)) throw new Error("Missing public admission for " + venue.name);
   const schedule = seasonSelector ? lines($, $(seasonSelector)).join("\n") : text;
@@ -11685,6 +11789,17 @@ function parseDatedDayVisitorPool($, venue, source, today) {
   const to = seasonDate(end);
   const windows = publishedHours && outdoorClockRanges(publishedHours);
   if (!from || !to || from > to || windows?.length !== 1) throw new Error("Missing dated public pool season for " + venue.name);
+  if (waterClosePattern || waterCloseLeadPattern) {
+    const proofs = pattern => pattern ? text.split("\n").map(line => line.match(new RegExp(pattern, "iu"))).filter(Boolean) : [];
+    const clock = proofs(waterClosePattern);
+    const lead = proofs(waterCloseLeadPattern);
+    const end = clock.length === 1 ? minutes(clock[0][1], clock[0][2]) : NaN;
+    const beforePark = lead.length === 1 ? Number(lead[0][1]) : NaN;
+    if (!Number.isInteger(end) || beforePark < 1 || beforePark > 60 || end !== windows[0].end - beforePark || end <= windows[0].start) {
+      throw new Error("Missing or conflicting water closing time for " + venue.name);
+    }
+    windows[0] = { ...windows[0], end };
+  }
 
   const yearEnd = `${year}-12-31`;
   if (today > yearEnd) return {};
@@ -12421,7 +12536,7 @@ function parseKungalvUtebad($, _venue, source, today) {
   return { hours: [group], exceptions, closure };
 }
 
-function parseKlippanHours($, venue, source, today, holidayPage) {
+function parseKlippanHours($, venue, source, today, holidayPage, previousSection) {
   const groups = [
     { label: "Allmänt bad", kind: "swim", poolKind: "lap", poolLength: 25 },
     { label: "Varmvattenbassängen", kind: "swim", poolKind: "leisure" },
@@ -12460,13 +12575,22 @@ function parseKlippanHours($, venue, source, today, holidayPage) {
     }
   }
 
-  if (holidayPage && venue.factsUrl) {
+  const periods = new Map();
+  const seenHolidayRows = new Set();
+  const url = new URL(venue.factsUrl, venue.url).href;
+  if (!isKlippanHolidayPage(holidayPage, url)) holidayPage = undefined;
+  if (holidayPage) {
     for (const table of holidayPage("main table").toArray()) {
       if (!/Reception\/Badtid/iu.test(holidayPage(table).find("tr").first().text())) continue;
       for (const [label, period] of tableRows(holidayPage, table).slice(1)) {
         const date = osbyPublishedDate(label, today);
         const times = clockRanges(period ?? "");
-        if (!date || date < today || date > addDays(today, 60) || times === null) continue;
+        if (!date || times === null) continue;
+        const holidaySwim = (period ?? "").match(/(\d{2}:\d{2}-\d{2}:\d{2}) Lovbad\s*$/u);
+        if (seenHolidayRows.has(date)) periods.delete(date);
+        else if (holidaySwim) periods.set(date, clockRanges(holidaySwim[1]));
+        seenHolidayRows.add(date);
+        if (date < today || date > addDays(today, 60)) continue;
         const day = weekdays.indexOf(label.split(/\s/u, 1)[0].toLowerCase());
         const lap = day === 0 ? times.flatMap(({ start, end }) => [
           { start, end: Math.min(end, 960) },
@@ -12478,7 +12602,8 @@ function parseKlippanHours($, venue, source, today, holidayPage) {
       }
     }
   }
-  return { hours, holidays, exceptions };
+  const notices = updateKlippanHolidayWarmPool({ opening: $, holiday: holidayPage, url, today, hours, exceptions, periods, previous: previousSection });
+  return { hours, holidays, exceptions, notices };
 }
 
 function parseLjungbyhedSummer($, _venue, source, today) {
@@ -15254,12 +15379,20 @@ function parseKristinebergSeason($, venue, source, today, calendar) {
   return { hours: [swim], exceptions, hoursSource };
 }
 
-function parseKalarneTerms($, venue, _source, today, school) {
+function parseKalarneTerms($, venue, _source, today, school, prior) {
   const hall = heading($, "^Kälarne$").next("p");
   if (!/^Öppet bad på måndagar och torsdagar under terminstid\b/iu.test(normal(hall.text()))) {
     throw new Error("Missing Kälarne public swim days");
   }
-  if (!school) return {};
+  const noticeText = "Ordinarie öppet bad har uppehåll mellan höst- och vårterminen.";
+  const date = value => typeof value === "string" && Number.isFinite(Date.parse(value)) && addDays(value, 0) === value;
+  const fallback = () => {
+    const notices = (prior?.notices ?? []).filter(n => n.url === venue.hoursCalendarUrl && n.text === noticeText &&
+      date(n.from) && date(n.to) && n.from.slice(5, 7) === "12" && n.to.slice(5, 7) === "01" &&
+      Number(n.to.slice(0, 4)) === Number(n.from.slice(0, 4)) + 1 && n.to >= today && n.from <= addDays(today, 60));
+    return notices.length === 1 ? { notices } : {};
+  };
+  if (!school) return fallback();
 
   const schoolYear = heading(school, "^Läsårsdagar \\d{2}/\\d{2}$");
   const rows = lines(school, schoolYear.next("ul").children("li"));
@@ -15267,12 +15400,13 @@ function parseKalarneTerms($, venue, _source, today, school) {
   const spring = rows.find(row => /^Vårtermin:/iu.test(row))?.match(/:\s*(20\d{2}-\d{2}-\d{2})\b/u)?.[1];
   if (!autumn || !spring || autumn.slice(5, 7) !== "12" || spring.slice(5, 7) !== "01"
     || Number(spring.slice(0, 4)) !== Number(autumn.slice(0, 4)) + 1
-    || ![autumn, spring].every(date => Number.isFinite(Date.parse(date)) && addDays(date, 0) === date)) return {};
+    || ![autumn, spring].every(date => Number.isFinite(Date.parse(date)) && addDays(date, 0) === date)) return fallback();
 
   const from = addDays(autumn, 1);
   const to = addDays(spring, -1);
-  return to < today || from > to ? {} : { notices: [
-    { from, to, text: "Ordinarie öppet bad har uppehåll mellan höst- och vårterminen.", url: venue.hoursCalendarUrl },
+  if (to < today || from > to) return fallback();
+  return { notices: [
+    { from, to, text: noticeText, url: venue.hoursCalendarUrl },
   ] };
 }
 
@@ -17389,7 +17523,9 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const factsUrl = new URL(venue.factsUrl ?? venue.url, venue.url).href;
   const source = { url: hoursUrl, checkedAt };
   const published = ["datedLimeparkCalendar", "datedServiceGuide", "datedFalkenbergCalendar", "datedPirateIslandCalendar"].includes(venue.format) ? opening : load(opening);
-  const parsedFactsPage = facts ? load(facts) : undefined;
+  const decodedFactsPage = facts ? load(facts) : undefined;
+  const parsedFactsPage = venue.format === "klippanHours" && !isKlippanHolidayPage(decodedFactsPage, factsUrl)
+    ? undefined : decodedFactsPage;
   const supportingPage = venue.hoursCalendarUrl ? hoursCalendar && load(hoursCalendar)
     : ["datedMarieviksbadet", "datedLandbadet", "sjoboIndoor", "datedSjoboOutdoor", "datedEslovOutdoor", "solvikenPool", "datedGoingeSummer", "klippanHours", "datedSunnePark", "datedHasselaSwim", "arbogaWeek", "datedPlasket", "datedLeksandSommarland", "skonvikWarmWeek", "datedBreviksbadet", "kalixSportCity"].includes(venue.format) ? parsedFactsPage : specialHours;
   const missingOptionalHours = venue.hoursOptional && !opening;
@@ -17486,7 +17622,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     ...((timetable.reservationOnly ?? venue.reservationOnly) && { reservationOnly: true }),
     ...(venue.memberSwimming && { memberSwimming: true }),
     schedules: timetable.schedules ?? (venue.schedule ? [{ title: "Bassängschema", url: new URL(venue.schedule, venue.url).href }] : []),
-    booking: timetable.booking ?? venue.booking ?? [], sources: { hours: timetable.hoursSource ?? source, facts: facts ? { url: factsUrl, checkedAt } : previousSection?.sources.facts ?? { url: factsUrl, checkedAt: "" },
+    booking: timetable.booking ?? venue.booking ?? [], sources: { hours: timetable.hoursSource ?? source, facts: parsedFactsPage ? { url: factsUrl, checkedAt } : previousSection?.sources.facts ?? { url: factsUrl, checkedAt: "" },
       ...(timetable.bookingSource && { booking: timetable.bookingSource }),
       ...(specialHours ? { status: { url: venue.exceptionsUrl, checkedAt } } : previousStatus ? { status: previousStatus } : {}) },
     ...(visit && { visit: { notes: visit.notes ?? [], links: visit.links ?? [] } }),
@@ -17856,7 +17992,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const opening = venue.format === "ersbodabadet" && hours === ersbodabadetHoursUrl ? fetchErsbodabadetHours()
           : venue.format === "datedHjortvikenPass" ? fetchHjortvikenPass(hours, today, fetchOfficial)
           : serviceGuide ? fetchServiceGuide(venue, today, fetchOfficial)
-          : limepark ? fetchLimeparkCalendar(venue, hours, today, fetchOfficial)
+          : limepark ? fetchLimeparkCalendar(venue, hours, today, fetchOfficial, previousSection)
           : venue.format === "datedFalkenbergCalendar" ? fetchFalkenbergCalendar(venue.calendarUrl, today, fetchOfficial)
           // The undated venue list drops today's sessions once they finish.
           : venue.format === "datedEdeforsCalendar" ? fetchOfficial(new URL("?tribe-bar-date=" + today, hours).href)
@@ -18080,7 +18216,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             if (venue.id === "oxievangsbadet") return {
               pools: section.pools, amenities: [], notes: [], schedules: oxieLaneSchedule(load(html), section, url, today, stamp),
             };
-            return venue.id === "sundbybergs-simhall" ? sundbybergPoolDetails(load(html), url, today, stamp) : parsePools(section, html, factsHtml);
+            return venue.id === "sundbybergs-simhall" ? sundbybergPoolDetails(load(html), section, url, today, stamp) : parsePools(section, html, factsHtml);
           });
           if (details) {
             section.pools = details.pools;
@@ -18105,7 +18241,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
                 links: [...links.values()],
               };
             } else if (venue.format !== "harjedalenMunicipalSwim" && venue.id !== "oxievangsbadet") section.visit = prior.visit;
-            if (venue.id === "sundbybergs-simhall") section.schedules = prior.schedules;
+            if (venue.id === "sundbybergs-simhall") section.schedules = prior.schedules?.map(schedule => clipSundbybergSchedule(section, schedule));
             else if (venue.id === "oxievangsbadet") {
               const swim = section.hours.find(group => group.kind === "swim");
               section.schedules = prior.schedules.filter(schedule => schedule.url === url && schedule.to >= today)
@@ -18210,6 +18346,11 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         }] };
       }
       let facility = verified ?? fallback;
+      if (facility && venue.id === "arena-alvhogsborg") {
+        const [section] = facility.sections;
+        const amended = await collectAlvhogsborgFamilyRelax(section, previousSection, today, fetchOfficial, trySource);
+        facility = { ...facility, sections: [amended] };
+      }
       if (facility && venue.id === "rimbo-badhus" && venue.restrictedHolidayEvent?.date >= today) {
         const event = venue.restrictedHolidayEvent;
         const result = await trySource(event.url, async () => rimboRestrictedHolidayNotice(await fetchOfficial(event.url), event));

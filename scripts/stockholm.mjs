@@ -827,6 +827,21 @@ function outdoorPoolDepthNotes(facts, pools, id) {
   });
 }
 
+function akeshovVisitorDetails(item, facts, ordinary) {
+  if (item.id !== "akeshovs-simhall" || item.environment !== "indoor" ||
+    item.url !== city + "/trana-gymma-simma/akeshovs-simhall/") return [];
+  const descriptions = facts.flatMap(text => {
+    const match = text.match(/^((?:25-metersbassäng|Undervisningsbassäng) [12]): (Djup \d,\d[–-]\d,\d meter|Höj- och sänkbar från 0 till \d,\d meter), temperatur \d{2} grader[.]$/u);
+    return match ? [[match[1], match[2]]] : [];
+  });
+  const details = [...Map.groupBy(descriptions, ([name]) => name)].flatMap(([name, matches]) =>
+    new Set(matches.map(([, detail]) => detail)).size === 1 ? [name + ": " + matches[0][1] + "."] : []);
+  if (ordinary.some(line => /(?:^|\s)äventyrsbadet \(för barn 0[–-]6 år\)/iu.test(line))) {
+    details.push("Äventyrsbadet är avsett för barn 0–6 år.");
+  }
+  return details;
+}
+
 export function parseSection(html, item, checkedAt, extras = {}) {
   const $ = load(html);
   const main = $("main");
@@ -900,7 +915,15 @@ export function parseSection(html, item, checkedAt, extras = {}) {
       if (exactDates.length && closingTime) for (const date of exactDates) {
         alertDetails.push({ from: date, to: date, cap: minute(closingTime[1]) });
       }
-      if (from && to && /alla bassänger stängda/iu.test(text)) alertDetails.push({ from, to, kind: "swim", intervals: [] });
+      const gihDate = item.id === "gih-badet" && title.match(/^Bassängerna stängda (\d{1,2}\s+\p{L}+)$/iu);
+      const gihClosed = gihDate && from && from === to && namedDate(gihDate[1], year) === from
+        && text.match(/^(måndagen|tisdagen|onsdagen|torsdagen|fredagen|lördagen|söndagen)\s+(\d{1,2}\s+\p{L}+)\s+är våra bassänger stängda för allmänheten\./iu);
+      const gihWeekdays = ["söndagen", "måndagen", "tisdagen", "onsdagen", "torsdagen", "fredagen", "lördagen"];
+      const matchingGihClosure = gihClosed && namedDate(gihClosed[2], year) === from
+        && gihClosed[1].toLowerCase() === gihWeekdays[new Date(from).getUTCDay()];
+      if (from && to && (/alla bassänger stängda/iu.test(text) || matchingGihClosure)) {
+        alertDetails.push({ from, to, kind: "swim", intervals: [] });
+      }
       if (item.id === "farsta-simhall" && /^bassängerna stängda\b/iu.test(title)) {
         saunaOperatingNormally ||= $(top).nextUntil("h2, h3", "p").toArray()
           .some(paragraph => /\bbastu är igång precis som vanligt\b/iu.test(normal($(paragraph).text())));
@@ -1242,6 +1265,8 @@ export function parseSection(html, item, checkedAt, extras = {}) {
       "Undervisningsbassängen är 12,5 × 12,5 meter.");
   }
   const generalVisitNotes = [...new Set(visitNotes)].slice(0, 10);
+  const localDetails = akeshovVisitorDetails(item, facts, groups.filter(([label]) => /ordinarie/iu.test(label))
+    .flatMap(([, body]) => lines($, body.find("li"))));
   return { id: item.id, name: item.name, environment: item.environment, address, district: item.district, website: item.url,
     contact: stockholmVisitorContact($, main, item),
     location: item.location ?? coordinates(mapPoints(html).find(feature =>
@@ -1250,7 +1275,7 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     closure, notices, pools, poolCount: count ? numbers[count[1].toLowerCase()] ?? Number(count[1]) : pools.length ? pools.reduce((total, pool) => total + (pool.quantity ?? 1), 0) : undefined,
     amenities, schedules, booking, photos: uniquePhotos,
     visit: { notes: [...new Set([...visitOffers, ...poolDetailNotes, ...accessEquipment, ...accessibleToilets, ...assistanceDogRules, ...generalVisitNotes,
-      ...outdoorDepths,
+      ...outdoorDepths, ...localDetails,
       ...(divingEquipment ? [eriksdalDivingEquipmentNote] : [])])], links: visitLinks },
     sources: { hours: source, facts: projectLink ? { ...source, referenceDate: pageUpdateDate($) } : source,
       ...(detail ? { details: fieldSource(extras.poolsUrl, checkedAt) } : {}) },
