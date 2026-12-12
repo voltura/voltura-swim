@@ -1962,6 +1962,54 @@
       "cover": false
     }
   ],
+  "no-ado-arena": [
+    {
+      "url": "https://adoarena-no.s3.amazonaws.com/images/interior-2.width-800.jpg",
+      "source": "https://adoarena.no/om-ado-arena/fasilitetene/",
+      "publisher": "AdO arena",
+      "caption": "50-metersbassängen med startpallar i AdO arena",
+      "cover": true
+    },
+    {
+      "url": "https://adoarena-no.s3.amazonaws.com/images/interior-10.width-800.jpg",
+      "source": "https://adoarena.no/om-ado-arena/fasilitetene/",
+      "publisher": "AdO arena",
+      "caption": "Hopptorn och hoppbassäng",
+      "cover": false
+    },
+    {
+      "url": "https://adoarena-no.s3.amazonaws.com/images/interior-19.width-800.jpg",
+      "source": "https://adoarena.no/om-ado-arena/fasilitetene/",
+      "publisher": "AdO arena",
+      "caption": "Vattenrutschbanorna",
+      "cover": false
+    },
+    {
+      "url": "https://adoarena-no.s3.amazonaws.com/images/interior-9.width-800.jpg",
+      "source": "https://adoarena.no/om-ado-arena/fasilitetene/",
+      "publisher": "AdO arena",
+      "caption": "Undervisningsbassängen",
+      "cover": false
+    }
+  ],
+  "no-svommehallen-gol": [
+    {
+      "url": "https://www.fritidhallingdal.no/wp-content/uploads/2021/01/Fra-Hallingsvom-november-2019-1024x580.jpeg",
+      "source": "https://www.fritidhallingdal.no/aktivitet/gol-il-svomming/",
+      "publisher": "Gol IL – Svømming / Fritid Hallingdal",
+      "caption": "Starten under Hallingsvøm i Gol, november 2019",
+      "cover": true
+    }
+  ],
+  "no-drag-svommebasseng": [
+    {
+      "url": "https://www.hamaroy.kommune.no/images/18.e6106cc19936f872c41fcfb/1757593025406/Drag+sv%C3%B8mmebasseng.jpg",
+      "source": "https://www.hamaroy.kommune.no/artikler/2025/q3/2025-08-07-vedlikehold-av-drag-svommebasseng",
+      "publisher": "Hamarøy kommune",
+      "caption": "Inngangen til Drag svømmehall",
+      "cover": true
+    }
+  ],
   "no-baerum-idrettspark-svommehall": [
     {
       "url": "https://www.baerum.kommune.no/contentassets/8a8b3c939061470e98b0398ec8d45512/bip-svommehall-store-basseng2.jpg?mode=pad&anchor=middlecenter&scale=down&factor=2",
@@ -10684,54 +10732,6 @@
       "source": "https://harlevapp.dk/2021/10/29/den-store-aktivitetsbane-kommer-i-vandet-loerdag-den-30-10/",
       "publisher": "HIK Svømning / HarlevApp",
       "caption": "Harlev Svømmehal med uppblåsbar hinderbana vid ett aktivitetstillfälle",
-      "cover": true
-    }
-  ],
-  "no-ado-arena": [
-    {
-      "url": "https://adoarena-no.s3.amazonaws.com/images/interior-2.width-800.jpg",
-      "source": "https://adoarena.no/om-ado-arena/fasilitetene/",
-      "publisher": "AdO arena",
-      "caption": "50-metersbassängen med startpallar i AdO arena",
-      "cover": true
-    },
-    {
-      "url": "https://adoarena-no.s3.amazonaws.com/images/interior-10.width-800.jpg",
-      "source": "https://adoarena.no/om-ado-arena/fasilitetene/",
-      "publisher": "AdO arena",
-      "caption": "Hopptorn och hoppbassäng",
-      "cover": false
-    },
-    {
-      "url": "https://adoarena-no.s3.amazonaws.com/images/interior-19.width-800.jpg",
-      "source": "https://adoarena.no/om-ado-arena/fasilitetene/",
-      "publisher": "AdO arena",
-      "caption": "Vattenrutschbanorna",
-      "cover": false
-    },
-    {
-      "url": "https://adoarena-no.s3.amazonaws.com/images/interior-9.width-800.jpg",
-      "source": "https://adoarena.no/om-ado-arena/fasilitetene/",
-      "publisher": "AdO arena",
-      "caption": "Undervisningsbassängen",
-      "cover": false
-    }
-  ],
-  "no-svommehallen-gol": [
-    {
-      "url": "https://www.fritidhallingdal.no/wp-content/uploads/2021/01/Fra-Hallingsvom-november-2019-1024x580.jpeg",
-      "source": "https://www.fritidhallingdal.no/aktivitet/gol-il-svomming/",
-      "publisher": "Gol IL – Svømming / Fritid Hallingdal",
-      "caption": "Starten under Hallingsvøm i Gol, november 2019",
-      "cover": true
-    }
-  ],
-  "no-drag-svommebasseng": [
-    {
-      "url": "https://www.hamaroy.kommune.no/images/18.e6106cc19936f872c41fcfb/1757593025406/Drag+sv%C3%B8mmebasseng.jpg",
-      "source": "https://www.hamaroy.kommune.no/artikler/2025/q3/2025-08-07-vedlikehold-av-drag-svommebasseng",
-      "publisher": "Hamarøy kommune",
-      "caption": "Inngangen til Drag svømmehall",
       "cover": true
     }
   ]
