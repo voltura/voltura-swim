@@ -203,6 +203,14 @@ const poolAccessibility = {
       { heading: "Till omklädningsrummen", pattern: /En duschstol finns i anslutning till herrarnas duschrum\./iu },
     ],
     summary: "Det finns hiss från entréplanet till receptionen. En duschstol finns vid herrarnas duschrum.",
+    visitorDetails: [
+      { heading: "Hitta till Söra Simhall", pattern: /^Det finns 2 st hk-platser på gatan i direkt anslutning till entrén[.](?: |$)/u,
+        summary: "Det finns två tillgängliga parkeringsplatser på gatan vid entrén." },
+      { heading: "Inne i badhuset", pattern: /^Café, shop och handikapptoalett finns i anslutning till receptionen[.](?: |$)/u,
+        summary: "Det finns en tillgänglig toalett vid receptionen." },
+      { heading: "Till omklädningsrummen", pattern: /^I omklädningsrummen finns skåp, och även hytter för dig som behöver byta om enskilt[.](?: |$)/u,
+        summary: "Det finns hytter för enskilt ombyte." },
+    ],
   },
   "taby-simhall": {
     title: "Tillgänglighetsinformation Täby simhall",
@@ -1279,6 +1287,19 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
           if (admission) {
             section.visit.notes.push(admission);
             if (!section.visit.links.some(link => link.url === url)) section.visit.links.push({ title: "Inför ditt besök", url });
+          }
+        }
+        if (venue.id === "solskiftesbadet") {
+          const section = updated.sections[0];
+          const page = facts && load(facts);
+          const heading = page && page("main h1");
+          // The operator repeats generic course copy on sibling pages. Only this pool’s guide confirms where it takes place.
+          if (heading?.length === 1 && normal(heading.text()) === "Bad & upplevelser på Solskiftesbadet" &&
+            page("link[rel=canonical]").attr("href") === factsUrl && visitorInfoLines(page).some(line =>
+              /(?:^|[.] )Här bedrivs även babysimskola och minisimskola[.](?: |$)/u.test(line))) {
+            section.amenities.babysim = { available: true, source: { url: factsUrl, checkedAt: stamp } };
+          } else if (facts && section.amenities.babysim?.source?.url === factsUrl) {
+            delete section.amenities.babysim;
           }
         }
         if (venue.id === "myrsjo-badhus" || venue.id === "sora-simhall") {
