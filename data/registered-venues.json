@@ -12765,6 +12765,23 @@
   },
   {
     "id": "hagadal-simhall",
+    "amenitiesPages": [
+      {
+        "url": "https://www.hultsfred.se/artikel/hagadal-sim-och-sporthall/?output=1",
+        "heading": "Café",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Medans du väntar kan du slå dig ner i vårt café där det finns smoothie, frallor, kakor, kaffe och läsk[.]$"
+        },
+        "accessibilityGuide": {
+          "heading": "Simhallen",
+          "pattern": "Omklädningsrummen är handikappsanpassade[.] Lift finns till stora bassängen och undervisningsbassängen[.]",
+          "summary": "Tillgänglighetsanpassade omklädningsrum. Bassänglift finns vid stora bassängen och undervisningsbassängen."
+        }
+      }
+    ],
     "visitPages": [
       {
         "url": "https://www.hultsfred.se/artikel/simhallens-oppettider/",
@@ -12802,6 +12819,7 @@
     "municipalityCode": "0860",
     "format": "datedHagadal",
     "url": "https://www.hultsfred.se/artikel/simhallens-oppettider/",
+    "hoursCalendarUrl": "https://www.hultsfred.se/artikel/lasarstider-2026-2027-grundskola-och-hultsfreds-gymnasium/",
     "factsUrl": "https://www.hultsfred.se/artikel/kontakt/hagadal/",
     "factsSelector": "article",
     "address": "Sågdammsvägen 1",
@@ -15491,6 +15509,29 @@
     "operator": "Trampoolin",
     "directory": "https://trampoolin.com/bassanger-skane/",
     "id": "trampoolin-parkmollan",
+    "visitPages": [
+      {
+        "url": "https://trampoolin.com/malmo-friskis-svettis/",
+        "title": "Inför besöket på Parkmöllan",
+        "rules": [
+          {
+            "heading": "Välkommen till Malmö, Friskis & Svettis Parkmöllan!",
+            "pattern": "^Skötbäddar för de minsta barnen finns i eller utanför omklädningsrummen[.]$",
+            "text": "Skötbäddar finns i eller utanför omklädningsrummen."
+          },
+          {
+            "heading": "Välkommen till Malmö, Friskis & Svettis Parkmöllan!",
+            "pattern": "^Barnvagnar parkeras på lämpligt ställe precis utanför omklädningsrummen[.] De går tyvärr inte att låsa fast[.]",
+            "text": "Barnvagnar parkeras utanför omklädningsrummen och kan inte låsas fast."
+          },
+          {
+            "heading": "Babysim, simskola & vuxensim i Malmö",
+            "pattern": "\\bLåsbara skåp finns och vi säljer lås i receptionen[.]$",
+            "text": "Det finns låsbara skåp. Lås säljs i receptionen."
+          }
+        ]
+      }
+    ],
     "name": "Trampoolin Parkmöllan",
     "format": "factsOnly",
     "url": "https://trampoolin.com/malmo-friskis-svettis/",
@@ -15662,6 +15703,20 @@
   },
   {
     "id": "ornahallens-halsocenter",
+    "visitPages": [
+      {
+        "url": "https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter/utbud/simhall",
+        "title": "Tillgänglighet på Örnahallens simhall",
+        "rules": [
+          {
+            "heading": "Tillgänglighet",
+            "pattern": "^Det finns ett särskilt omklädningsrum .*Här finns enskild dusch och skåp för förvaring av personliga saker[.]$",
+            "nextLinePattern": "^För att få tillgång till omklädningsrummet behöver du säga till i receptionen så hjälper vi dig[.]$",
+            "text": "Säg till i receptionen om du behöver det särskilda omklädningsrummet. Där finns en enskild dusch och förvaringsskåp."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter/utbud/simhall",
       "accessibilityGuide": {
@@ -15696,7 +15751,18 @@
     "photoSources": [{
       "selector": "main img[src*='ornahallens-halsocenter-2023-14.jpg'], main img[src*='ornahallens-halsocenter-2023-22.jpg'], main img[src*='ornahallens-halsocenter-2023-23.jpg']",
       "publisher": "Hylte kommun"
-    }]
+    },
+      {
+        "url": "https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter/utbud/simhall",
+        "publisher": "Hylte kommun",
+        "images": [
+          {
+            "url": "https://www.hylte.se/images/18.5a2a35a4188b9e66871a8325/1692366238775/ornahallens-halsocenter-2023-18.jpg",
+            "caption": "Bassängkant och stege på Örnahallens simhall"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "klitterbadet",
@@ -41506,6 +41572,17 @@
             "preview": "https://sturebadet.se/api/utils/file/download?key=42b97505-a4be-45b3-9c5f-543157c17a9d&size=384"
           }
         ]
+      },
+      {
+        "url": "https://sturebadet.se/produkter/sturebadsdag",
+        "publisher": "Sturebadet",
+        "images": [
+          {
+            "url": "https://d36szuo3i5x415.cloudfront.net/sturebadet.zoezi.se/?key=640bec17-bdd0-4c56-a59c-f95454e510e6&size=1200",
+            "preview": "https://d36szuo3i5x415.cloudfront.net/sturebadet.zoezi.se/?key=640bec17-bdd0-4c56-a59c-f95454e510e6&size=384",
+            "caption": "Bassängen i Turkiska Badet på Sturebadet"
+          }
+        ]
       }
     ]
   },
@@ -41875,6 +41952,19 @@
   },
   {
     "id": "garden-spa-ronneby-brunn",
+    "visitPages": [
+      {
+        "url": "https://ronnebybrunn.se/garden-spa/spa-2/entre-oppettider/",
+        "title": "Badtunnor i spaträdgården",
+        "selector": "[data-id='c6ac829'] p",
+        "rules": [
+          {
+            "pattern": "^Våra badtunnor i spaträdgården förbokas för att användas och detta görs på plats i spareceptionen[.]$",
+            "text": "Badtunnorna i spaträdgården bokas på plats i spareceptionen."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://ronnebybrunn.se/garden-spa/spa-2/entre-oppettider/",
@@ -41888,6 +41978,16 @@
       }
     ],
     "spaAmenityPages": [
+      {
+        "url": "https://ronnebybrunn.se/spaaktiviteter/mat-dryck/",
+        "selector": "main.post-24596 > .page-content",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^På Garden Spa finns det en enkel meny med bland annat en god sallad[.]"
+        }
+      },
       {
         "url": "https://ronnebybrunn.se/garden-spa/spa-2/entre-oppettider/",
         "keys": [
@@ -44330,6 +44430,26 @@
     "id": "varbergs-kusthotell-spa",
     "spaAmenityPages": [
       {
+        "url": "https://varbergskusthotell.se/traning-varbergs-kusthotell/",
+        "selector": "main .textandimage:has(h1:contains('TRÄNING'))",
+        "keys": [
+          "gym"
+        ],
+        "evidence": {
+          "gym": "^Kom och träna i Varbergs Kusthotells vackra lokaler och välutrustade gym[.] Träning är möjligt för dig som bokat en vistelse med spa, såväl spapaket med övernattning som dagspabesök[.]$"
+        }
+      },
+      {
+        "url": "https://varbergskusthotell.se/spa-varberg/",
+        "selector": "main .textandimage:has(:is(h1,h2,h3):contains('MELLAN BAD OCH BASTU'))",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Kom förbi orangerierna på spavåning 2 eller 3 där du hittar enklare servering av snacks, dryck, te, kaffe och husets vinlista[.]"
+        }
+      },
+      {
         "url": "https://varbergskusthotell.se/spa-varberg/",
         "keys": [
           "sauna"
@@ -44395,11 +44515,40 @@
             "caption": "Utomhusbadet på Varbergs Kusthotell"
           }
         ]
+      },
+      {
+        "url": "https://varbergskusthotell.se/spa-varberg/nya-spamiljoer/",
+        "publisher": "Varbergs Kusthotell",
+        "images": [
+          {
+            "url": "https://varbergskusthotell.se/wp-content/uploads/utomhusbad_pool_varbergs_kusthotell.jpg",
+            "caption": "Trappsteg ner i ett av utomhusbaden på Varbergs Kusthotell"
+          }
+        ]
       }
     ]
   },
   {
     "id": "centralbadet-stockholm",
+    "visitPages": [
+      {
+        "url": "https://centralbadet.se/renovering-2026",
+        "title": "Renovering och återöppning",
+        "requiredText": "^Renovering 2026$",
+        "rules": [
+          {
+            "heading": "När öppnar ni igen?",
+            "pattern": "^Preliminärt är det beräknat att renoveringen kommer att pågå till hösten 2027,",
+            "text": "Centralbadet räknar preliminärt med återöppning hösten 2027. Inget exakt datum är publicerat."
+          },
+          {
+            "heading": "Behandlingar under renoveringen?",
+            "pattern": "^Pooler, bastur och gym håller stängt men våra härliga behandlingar går fortsatt att boka i våra nya lokaler på Engelbrektsgatan 5[.]$",
+            "text": "Behandlingar går att boka på Engelbrektsgatan 5. Pooler, bastur och gym är stängda under renoveringen."
+          }
+        ]
+      }
+    ],
     "name": "Centralbadet",
     "operator": "Centralbadet",
     "municipalityCode": "0180",
@@ -44462,7 +44611,7 @@
     },
     "visit": {
       "notes": [
-        "Badet är stängt för renovering. Centralbadet räknar preliminärt med att öppna igen våren 2027."
+        "Badet är stängt för renovering."
       ],
       "links": [
         {
