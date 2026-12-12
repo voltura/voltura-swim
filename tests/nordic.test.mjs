@@ -984,6 +984,7 @@ const icelandFetch = pages => async url => {
 };
 const icelandEntry = slug => icelandPools.find(entry => entry.slug === slug);
 const icelandPages = {
+  "https://www.ungbarnasund.is/ungbarnasundnamskeid": "<title>Ungbarnasund</title><h1>Listi yfir starfandi ungbarnasundkennara</h1><p>Akureyrarlaug (innilauginni niðri) Social Media Ungbarnasund fyrir börn frá 3-12 mánaða</p>",
   [icelandEntry("sundlaug-akureyrar").url]: icelandAkureyriPage,
   [icelandEntry("glerarlaug").url]: icelandGlerarlaugPage,
   [icelandEntry("sundlaugin-i-hrisey").url]: icelandHriseyPage,

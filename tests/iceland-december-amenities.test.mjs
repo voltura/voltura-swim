@@ -4,6 +4,11 @@ import { icelandDecemberPages } from "../scripts/iceland-december-amenities.mjs"
 import { applyAmenityPage } from "../scripts/nordic-amenity-pages.mjs";
 
 const samples = [
+  ["is-grandi-spa", "cafe", "<p>With a lively bar, restaurant, spa, and cozy rooms</p>"],
+  ["is-midgardur-spa", "cafe", "<p>The hotel features Jörgensen Kitchen & Bar, known for its local flavors and live music, as well as a spa</p>"],
+  ["is-riverside-spa-selfoss", "cafe", "<p>Ós Restaurant warmly welcomes all guests, whether staying at the hotel or simply joining us for a memorable dining experience.</p>"],
+  ["is-djupidalur", "hotTub", "<p>Lítil innisundlaug með heitum potti er á staðnum.</p>"],
+  ["is-reykjabod", "accessible", "<p>A private changing room with 8 lockers is fully equipped for families or guests with disabilities or special needs.</p>"],
   ["is-stapalaug", "sauna", "<ul><li>Gufubað</li><li>Infrarauður klefi</li></ul>"],
   ["is-sundlaug-kopavogs", "sauna", "<ul><li>Gufubað.</li><li>Eimbað er í boði.</li></ul>"],
   ["is-sundlaug-olafsvikur", "sauna", "<p>Kaldan pott utandyra Gufubað Infrarauða gufu</p>"],
@@ -36,7 +41,7 @@ const samples = [
 
 for (const [id, key, sample] of samples) {
   test(`${id} requires visible venue-specific evidence for ${key}`, () => {
-    const page = { ...new Map(icelandDecemberPages).get(id), sectionId: id };
+    const page = { ...icelandDecemberPages.find(([venue, rule]) => venue === id && Object.hasOwn(rule.proof, key))[1], sectionId: id };
     const section = { id, amenities: {} };
     const checkedAt = "2026-12-12T08:41:12Z";
     const html = body => `<title>${page.title}</title><main><h1>${page.heading ?? "Hótel Selfoss spa"}</h1>${body}</main>`;
@@ -134,5 +139,29 @@ test("Sjálfsbjörg adaptations never overwrite a reviewed answer or another sit
       applyAmenityPage(page, section, html, checkedAt);
       assert.deepEqual(section, before);
     }
+  }
+});
+
+test("Busla's course directory confines baby swimming and classes to each named venue", () => {
+  const sources = icelandDecemberPages.filter(([, page]) => page.url === "https://www.ungbarnasund.is/ungbarnasundnamskeid");
+  const proof = {
+    "is-sundlaug-akureyrar": "<h5>Akureyrarlaug (innilauginni niðri)</h5> Social Media Ungbarnasund fyrir börn frá 3-12 mánaða",
+    "is-sundlaugin-borgarnesi": "<h4>Ungbarnasund hjá Fabio</h4><h5>Sundhöll Borgarnes</h5> Social Media 6 vikna námskeið. Námskeiðin fara fram í sundlauginni í Borgarnesi.",
+    "is-sundlaugin-faskrudsfirdi": "<p>Ungbarnasund á sunnudögum í sundlauginni á Fáskrúðsfirði.</p>",
+  };
+  assert.deepEqual(sources.map(([id]) => id).sort(), Object.keys(proof).sort());
+  const checkedAt = "2026-12-12T10:24:00Z";
+  for (const [id, rule] of sources) {
+    const page = { ...rule, sectionId: id };
+    const section = { id, amenities: {} };
+    const siblings = Object.entries(proof).filter(([key]) => key !== id).map(([, text]) => text).join("");
+    const html = body => `<title>Ungbarnasund</title><h1>Listi yfir starfandi ungbarnasundkennara</h1>${siblings}${body}`;
+    applyAmenityPage(page, section, html(`<div hidden>${proof[id]}</div>`), checkedAt);
+    assert.deepEqual(section.amenities, {});
+    applyAmenityPage(page, section, html(proof[id]), checkedAt);
+    applyAmenityPage(page, section, html(proof[id]), "2026-12-13T10:00:00Z");
+    const positive = { available: true, source: { url: page.url, checkedAt } };
+    const expected = id === "is-sundlaug-akureyrar" ? { babysim: positive } : { babysim: positive, classes: positive };
+    assert.deepEqual(section.amenities, expected);
   }
 });

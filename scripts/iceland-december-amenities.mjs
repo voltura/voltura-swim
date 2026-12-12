@@ -59,7 +59,69 @@ const accessDirectory = [
   proof: { accessible },
 }]);
 
+// Busla lists active certified instructors. Require named pools in each
+// statement and omit Vestmannaeyjar, which explicitly has no fixed lessons.
+const babySwimmingDirectory = {
+  url: "https://www.ungbarnasund.is/ungbarnasundnamskeid",
+  title: "Ungbarnasund", heading: "Listi yfir starfandi ungbarnasundkennara",
+};
+
 export const icelandDecemberPages = [
+  ["is-riverside-spa-selfoss", {
+    website: "https://www.hotelselfoss.is/is/spa",
+    url: "https://www.hotelselfoss.is/food", title: "DINING",
+    priorUnknownSource: { cafe: "https://www.hotelselfoss.is/is/spa" },
+    proof: { cafe: "Ós Restaurant warmly welcomes all guests, whether staying at the hotel or simply joining us for a memorable dining experience." },
+  }],
+  ["is-grandi-spa", {
+    website: "https://www.centerhotels.com/is/spa",
+    url: "https://www.centerhotels.com/en/hotel-grandi-reykjavik",
+    title: "Grandi by Center Hotels Reykjavik | Center Hotels Iceland", heading: "Stylish harbor hotel with spa",
+    priorUnknownSource: { cafe: "https://www.centerhotels.com/en/hotel-grandi-reykjavik/grandi-spa" },
+    proof: { cafe: "With a lively bar, restaurant, spa, and cozy rooms" },
+  }],
+  ["is-midgardur-spa", {
+    website: "https://www.centerhotels.com/en/hotel-midgardur-reykjavik-midgardur-spa",
+    url: "https://www.centerhotels.com/en/hotel-midgardur-reykjavik",
+    title: "Midgardur by Center Hotels | Spa Hotel in Reykjavik Iceland", heading: "City Center Spa Hotel in Reykjavik",
+    priorUnknownSource: { cafe: "https://www.centerhotels.com/en/hotel-midgardur-reykjavik-midgardur-spa" },
+    proof: { cafe: "The hotel features Jörgensen Kitchen & Bar, known for its local flavors and live music, as well as a spa" },
+  }],
+  ["is-djupidalur", {
+    website: "https://laug.is/laug/djupidalur",
+    url: "https://www.westfjords.is/is/thjonusta/ferdathjonustan-i-djupadal",
+    title: "Ferðaþjónustan í Djúpadal | Markaðsstofa Vestfjarða", heading: "Ferðaþjónustan í Djúpadal",
+    proof: { hotTub: "Lítil innisundlaug með heitum potti er á staðnum." },
+  }],
+  ["is-reykjabod", {
+    website: "https://reykjabod.is/",
+    url: "https://reykjabod.is/faq",
+    title: "FAQ | Reykjaböð Hot Springs in Reykjadalur", heading: "Frequently Asked Questions",
+    priorUnknownSource: { accessible: "https://reykjabod.is/about" },
+    proof: { accessible: "A private changing room with 8 lockers is fully equipped for families or guests with disabilities or special needs." },
+  }],
+  ["is-sundlaug-akureyrar", {
+    ...babySwimmingDirectory,
+    website: "https://www.visitakureyri.is/is/moya/extras/allt-sem-thu-oskar-ther/swimming-in-thermal-pools",
+    proof: { babysim: "Akureyrarlaug (innilauginni niðri) Social Media Ungbarnasund fyrir börn frá 3-12 mánaða" },
+  }],
+  ["is-sundlaugin-borgarnesi", {
+    ...babySwimmingDirectory,
+    website: "https://www.borgarbyggd.is/sidur/is/thjonusta/ithrottir-og-tomstundarstarf/sundlaugar",
+    proof: {
+      babysim: "Ungbarnasund hjá FabioSundhöll Borgarnes Social Media 6 vikna námskeið",
+      classes: "Námskeiðin fara fram í sundlauginni í Borgarnesi.",
+    },
+  }],
+  ["is-sundlaugin-faskrudsfirdi", {
+    ...babySwimmingDirectory,
+    website: "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar#accordion-sundlaug-faskrudsfjardar",
+    priorUnknownSource: { classes: "https://www.fjardabyggd.is/ibuar/ithrottir-og-tomstundir/sundlaugar" },
+    proof: {
+      babysim: "Ungbarnasund á sunnudögum í sundlauginni á Fáskrúðsfirði.",
+      classes: "Ungbarnasund á sunnudögum í sundlauginni á Fáskrúðsfirði.",
+    },
+  }],
   ...accessDirectory,
   ["is-stapalaug", {
     url: "https://www.reykjanesbaer.is/mannlif/sundlaugar/stapalaug",
