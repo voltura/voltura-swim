@@ -64,7 +64,7 @@ function schedule(spec,source){
 
 const entries=[
   {id:"fi-kurikan-uimahalli-molskis",name:"Kurikan uimahalli Molskis",lipas:505871,
-   url:molskisHours,extra:[molskis,molskisRules],through:"2027-01-10",week:molWeek,dates:molDays,
+   url:molskisHours,extra:[molskis,molskisRules],through:"2027-01-31",week:molWeek,dates:molDays,
    point:[62.6194028988972,22.3994156616551],addresses:["Keskuspuistikko 24, 61300 Kurikka"],
    poolLayout:[["Pääallas",25,"lap"],["Allas 2",17],["Allas 3",10],["Allas 4",5]],visitUrl:molskis,
    general:[
@@ -73,7 +73,7 @@ const entries=[
    ],
    physical:["Molskiksessa on 25 metrin pääallas, monitoimiallas, opetusallas, kahluuallas ja kylmävesiallas."],
    links:[["Molskiksen altaat ja kaupungin kuvat",molskis],["Molskiksen aukioloajat ja hinnasto",molskisHours],["Molskiksen järjestyssäännöt",molskisRules]],
-   amenities:{sauna:molskisRules},
+   amenities:{sauna:molskisRules,classes:molskisHours},
    prices:["Aikuisten kertalippu 5,00 €","Aikuisten kertalippu arkisin ennen klo 14, 4,50 €","Alennettu kertalippu 3,00 €; arkisin ennen klo 14, 2,50 €"],
    priceTerms:["Ennen klo 14 voimassa olevat hinnat koskevat vain arkipäiviä, eivät viikonloppuja.","Yritysuinti on erillinen tarjous, ei tavallinen kertalippu."],
   },

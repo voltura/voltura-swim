@@ -69,7 +69,7 @@ test("Changed/missing official pages do not advance last-good proof",async()=>{
   assert.deepEqual(find(next,ori.id),find(first,ori.id));
   const valkeChange=markup[3].replace("</main>","<p>23.12. kassa suljetaan aiemmin klo 16.</p></main>");
   assert.deepEqual(find(await collect(first,later,new Map([[valke.url,valkeChange]])),valke.id),find(first,valke.id));
-  const expired=await collect(first,new Date("2027-01-07T06:00:00Z"));
+  const expired=await collect(first,new Date("2027-02-01T06:00:00Z"));
   assert.deepEqual(expired.facilities,first.facilities);
 });
 
@@ -131,7 +131,10 @@ test("Only exact Pirkanmaa destinations and the owned programme may be replaced"
       s.exceptions.push({from:date,to:date,kind:group.kind,label:group.label,intervals:[]});
     }
     const guarded=await collect(independentlyClosed,later);
-    assert.deepEqual(find(guarded,target.id),closed);
+    // Filter collectors may advance amenities (Nokian classes, wired
+    // 2026-12-12); the guarded hours programme must stay untouched.
+    const stripAmenities=f=>({...f,sections:f.sections.map(({amenities:_amenities,...section})=>section)});
+    assert.deepEqual(stripAmenities(find(guarded,target.id)),stripAmenities(closed));
     assert.deepEqual(plan(find(guarded,target.id),date,900,0,30,later),[]);
     assert.equal(find(guarded,sibling.id).sections[0].sources.hours.checkedAt,later.toISOString());
 
@@ -143,7 +146,7 @@ test("Only exact Pirkanmaa destinations and the owned programme may be replaced"
       const changed=structuredClone(base), reused=find(changed,target.id);
       remap(reused,reused.sections[0]);
       const refused=await collect(changed,later);
-      assert.deepEqual(find(refused,target.id),reused);
+      assert.deepEqual(stripAmenities(find(refused,target.id)),stripAmenities(reused));
       assert.deepEqual(plan(find(refused,target.id),date,900,0,30,later),[]);
       assert.equal(find(refused,sibling.id).sections[0].sources.hours.checkedAt,later.toISOString());
     }

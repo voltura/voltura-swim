@@ -25,7 +25,7 @@ const refresh=snapshot=>refreshNordicCatalogue(snapshot,{ now:at,reviewedSeed,re
 test("Simmari adds date-scoped renovation context without a machine-readable closure or reopening",async()=>{
   const before=previous(), after=await refresh(before), old=section(before), s=section(after);
   assert.equal(s.sources.visit.checkedAt,checkedAt);
-  assert.equal(s.visit.notes.length,3);
+  assert.equal(s.visit.notes.length,4); // +1 seed note added 2026-12-12
   assert.ok(s.visit.notes.includes("Aiempi käyntitieto."));
   assert.match(s.visit.notes.join(" "),/11\.12\.2026.*allasosasto on suljettu.*suunnittelee avaamista syyskaudella 2027.*tarkkaa avaamispäivää ei ole ilmoitettu.*Kuntosali.*avainkortilla/u);
   for (const word of ["aukioloajat","simmarin-peruskorjaus-aloitetaan-kesalla-2026"]) {

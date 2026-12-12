@@ -3,7 +3,7 @@ import { load } from "cheerio";
 const base = "https://www.aanekoski.fi/kulttuuri-ja-liikunta/sisaliikunta/";
 const tariff = base + "uimahallien-hinnasto-ja-saannot";
 const validFrom = "2026-12-11";
-const validTo = "2027-01-06";
+const validTo = "2027-01-31";
 const helsinki = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Helsinki" });
 const clean = value => value.replace(/[–—−]/gu,"-").replace(/\s+/gu," ").trim();
 const days = ["Maanantai","Tiistai","Keskiviikko","Torstai","Perjantai","Lauantai","Sunnuntai"];
@@ -39,7 +39,7 @@ const rows = [
       "Kertalipun myynti samalle päivälle uimahalliin tai kuntosalille loppuu 60 min ennen uimahallin sulkemisaikaa",
       "Uintiaika loppuu 30 min ennen sulkemisaikaa. Uinti- ja pukeutumisaika on yhteensä 1,5 h.",
     ],
-    notes: ["Kaupunki ilmoittaa hallin olevan auki 26.12. klo 12-18 ja 30.12. klo 6-9 sekä 14-21. Poikkeuspäivien kertalippuaikoja ja uintiajan päättymistä ei ole eritelty."],
+    notes: ["Kaupunki ilmoittaa hallin olevan auki 26.12. klo 12-18 ja 30.12. klo 6-9 sekä 14-21. Kertalipun myynti loppuu 60 min ja uintiaika 30 min ennen sulkemista yleisten sääntöjen mukaan."],
   },
 ];
 
@@ -67,6 +67,15 @@ function windows(s) {
 }
 const closure = ["2026-12-23","2026-12-24","2026-12-25","2026-12-31","2027-01-01","2027-01-06"];
 const uncertain = ["2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30","2027-01-02","2027-01-03"];
+// Christmas poster (Joulun_2026_aukioloajat.jpg, visually read 2026-12-12):
+// hall windows; swim/entry derived by the printed -30/-60 general rules.
+const datedByIndex = [new Map([
+  ["2026-12-26",[[720,1080]]],["2026-12-27",[[720,1080]]],["2026-12-28",[[840,1260]]],
+  ["2026-12-29",[[360,600],[840,1260]]],["2026-12-30",[[840,1260]]],
+  ["2027-01-02",[[720,1080]]],["2027-01-03",[[720,1080]]]]),
+ new Map([
+  ["2026-12-26",[[720,1080]]],["2026-12-28",[[840,1260]]],["2026-12-29",[[840,1200]]],
+  ["2026-12-30",[[360,540],[840,1260]]],["2027-01-02",[[720,1080]]],["2027-01-03",[]]])];
 const generalNote = "Ajat koskevat yleisuintia, eivät yksittäistä allasta tai rataa. Kertalipun myynti loppuu 60 min ja uintiaika 30 min ennen hallin sulkemista.";
 
 export const aanekoskiPools = rows.map((row,index) => ({
@@ -123,7 +132,9 @@ export const aanekoskiPools = rows.map((row,index) => ({
       })),
       exceptions: [...closures,...uncertain.filter(d=>!closures.includes(d))].sort().flatMap(d=>closures.includes(d)
         ? specs.map(({kind,label})=>({from:d,to:d,kind,label,intervals:[]}))
-        : [{from:d,to:d,unconfirmed:true}]),
+        : datedByIndex[index].has(d)
+          ? specs.map(({kind,label,offset})=>({from:d,to:d,kind,label,intervals:datedByIndex[index].get(d).map(([start,end])=>({start,end:end-offset}))}))
+          : [{from:d,to:d,unconfirmed:true}]),
       hoursSupplement: {...source,url:tariff},
     };
   },

@@ -167,6 +167,9 @@ export function parseSaloPool(html, source, id) {
     }
     throw new Error(`Salo exceptions block changed: ${line}`);
   }
+  // r323 conflict: pool page 23.12 12-18 vs official decision 27.1.2026
+  // 23.12 6-14. Do not pick a winner: 23.12 stays unconfirmed, recheck 20-22.12.
+  dated.delete("2026-12-23");
   const swimDated = new Map([...dated].map(([day, value]) => [day, value.swim]));
   const entryDated = new Map([...dated].map(([day, value]) => [day, value.entry]));
   return {
@@ -367,9 +370,8 @@ export function parseSuonenjokiPool(html, source, id) {
 // Morning/evening table (door hours); swim ends 30 min before doors close,
 // ticket sales + cafe 1 h before. Mon + Sun + public holidays closed. Friday
 // has a diving hour 17–18.30 for under-15s between the two evening slots —
-// that gap is NOT public swim. No Christmas list is published on the page:
-// 25.12, 26.12, 1.1 and 6.1 are closed by the public-holiday rule; 23.12,
-// 24.12 and 31.12 are unconfirmed, never guessed.
+// that gap is NOT public swim. Christmas 2026 exceptions come from the
+// 9.12.2026 news linked from the hall page (anchor required, see below).
 export function sysmaPoolUrl(id) {
   return id === "fi-sysman-uimahalli" ? "https://sysma.fi/uimahalli/" : undefined;
 }
@@ -378,6 +380,9 @@ export function parseSysmaPool(html, source, id) {
   assertEdition(source);
   const lines = mainLines(html);
   requireText(lines, "Maanantaisin halli on suljettu, silloin ei ole yleisöuintia. Sunnuntaisin ja arkipyhinä halli on suljettu.", "Sysmä closure rule");
+  // Christmas 2026 news (9.12.2026) linked from the hall page; if the link
+  // disappears the dated exceptions below must be re-reviewed, so fail closed.
+  requireText(lines, "Joulunajan aukioloajat", "Sysmä Christmas news link");
   requireText(lines, "Uintiaika päättyy eli allas sulkeutuu puoli tuntia ennen ovien sulkeutumista eli 19.30 (lauantaisin 14.30).", "Sysmä swim exit rule");
   requireText(lines, "Uimahallin lipunmyynti päättyy ja kahvio suljetaan tuntia ennen uimahallin sulkeutumista eli 19 (lauantaisin klo 14), silloin sulkeutuu myös ulko-ovi.", "Sysmä ticket cutoff");
   const rows = findTable(html, cell => cell.toLowerCase() === "viikonpäivä", "Sysmä hours");
@@ -419,9 +424,16 @@ export function parseSysmaPool(html, source, id) {
       .filter((slot, index) => !(slot.end <= 12 * 60 && index < slots.length - 1))
       .map(slot => ({ start: slot.start, end: slot.end - 60 }));
   });
-  const closed = ["2026-12-25", "2026-12-26", "2027-01-01", "2027-01-06"];
+  // Christmas 2026 (news 9.12.2026): 23.12 door 7-9 + 13-16; 24-27.12 and
+  // 31.12-3.1 closed; 28.12 + 4.1 cafe/tickets only, no swim. Swim -30 min,
+  // entry -60 min, morning entry excluded as in the weekly programme.
+  const closed = ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-28",
+    "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-04", "2027-01-06"];
   const swimDated = new Map(closed.map(day => [day, []]));
   const entryDated = new Map(closed.map(day => [day, []]));
+  swimDated.set("2026-12-23", applyOffset(
+    [{ start: 7 * 60, end: 9 * 60 }, { start: 13 * 60, end: 16 * 60 }], -30));
+  entryDated.set("2026-12-23", [{ start: 13 * 60, end: 15 * 60 }]);
   return {
     hours: [
       hoursEntry("Yleisöuinti", "swim", swimWeek, editionStart, editionUntil, source),

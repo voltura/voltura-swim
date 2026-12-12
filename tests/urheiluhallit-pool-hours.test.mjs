@@ -19,6 +19,10 @@ const shared = [
   "26.12. tapaninpäivä Pasila suljettu. Muilla halleilla sunnuntain aukioloaika.",
   "31.12. uudenvuodenaatto Hallit suljetaan klo 17", "2027", "1.1.2027 uudenvuodenpäivä Hallit suljettu",
   "6.1. ke loppiainen Pasila avoinna klo 14.00-22.00 Muilla halleilla su aukioloaika",
+  "26.3. pe pitkäperjantai Hallit suljettu",
+  "27.3. la pääsiäislauantai Halleilla la aukioloaika",
+  "28.3. su pääsiäispäivä Mäkelänrinne, Töölö ja Vuosaari avoinna su aukioloajoin. Muut hallit suljettu.",
+  "29.3. ma 2. pääsiäispäivä Halleilla su aukioloaika Pasila avoinna klo 14.00-22.00",
 ];
 const rows = new Map([
   ["fi-urheiluhallit-kallio", ["KALLION", "ma–ti 6.15–21.00 ke–pe 6.15–9.00 ja 14.00–21.00 la–su 8.00–21.00",
@@ -75,7 +79,7 @@ test("Urheiluhallit shares six holiday rules without promoting gym, admission or
     assert.equal(plan(venue,"2026-12-31",989)[0].end,990);
     assert.equal(plan(venue,"2026-12-31",989)[0].lastEntry,undefined);
     assert.deepEqual(plan(venue,"2026-12-31",990),[]);
-    assert.equal(availability(venue, now, true, [section], {date:"2027-01-18",minute:780}).kind,"unconfirmed");
+    assert.equal(availability(venue, now, true, [section], {date:"2027-01-18",minute:780}).kind,"open");
   }
   assert.equal(plan(get(result,"fi-kontulan-uimahalli"),"2026-12-26",420)[0].start,420);
   assert.deepEqual(plan(get(result,"fi-toolon-uimahalli"),"2026-12-26",420),[]);
@@ -129,6 +133,6 @@ test("Urheiluhallit retains last good on withheld school scope, fixture conflict
     assert.deepEqual(get(next,kallio),get(prior,kallio));
     assert.equal(get(next,"fi-kontulan-uimahalli").sections[0].sources.hours.checkedAt,retry.toISOString());
   }
-  const expired = await collect(prior,new Date("2027-01-17T22:00:00Z"));
+  const expired = await collect(prior,new Date("2027-01-31T22:00:00Z"));
   assert.deepEqual(expired.facilities,prior.facilities);
 });

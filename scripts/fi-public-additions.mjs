@@ -1,51 +1,78 @@
 import { isDeepStrictEqual } from "node:util";
 import { load } from "cheerio";
 import { assertEdition, normalized, parseInterval, applyOffset, exceptionListForKind, finHolidayDays } from "./finnish-pool-hours-shared.mjs";
-import { fetchNordicSource } from "./nordic-source-resilience.mjs";
-import { sourceChecks } from "./source-response.mjs";
-
-const petrelius = "https://www.turku.fi/petreliuksen-uimahalli";
+import { fetchFinnishPage, petrelius } from "./fi-browser-source.mjs";
 const day = value => value ? value.split(",").map(parseInterval) : [];
 const from = "2026-12-11";
 const firstHoliday = "2026-12-22";
 const epiphany = "2027-01-06";
 
-function programme(id, url, title, through, read) {
+// A previous multi-day closure may now appear as separate dated entries.
+// Require exact proof for every day, including kind and any prior metadata.
+function retainsException(row, exceptions) {
+  if (exceptions.some(next => isDeepStrictEqual(row, next))) return true;
+  if (row.intervals?.length !== 0 || !(row.from < row.to)) return false;
+  const days = (Date.parse(row.to) - Date.parse(row.from)) / 86400000 + 1;
+  if (!Number.isInteger(days) || days < 2 || days > exceptions.length) return false;
+  for (let i = 0; i < days; i++) {
+    const date = new Date(Date.parse(row.from) + i * 86400000).toISOString().slice(0, 10);
+    if (!exceptions.some(next => isDeepStrictEqual({ ...row, from: date, to: date }, next))) return false;
+  }
+  return true;
+}
+
+function programme(id, url, title, through, read, options = {}) {
   function verify(test, reason = "programme") {
     if (!test) throw Error(id + " needs review of " + reason);
   }
   return {
-    id, url, through,
+    id, url, through, ...(options.extraUrl ? {extraUrl: options.extraUrl} : {}),
     matches: (facility, section) => facility.sections.length === 1 && section.id === id && section.sources.hours.url === url,
     // These pages confirm the reviewed week and extend its dated coverage.
     // Do not wipe out a later correction, an independent proof or a closure.
     ownsPrevious(section, parsed, now) {
+      // Bootstrap: an empty seed (no hours, no stamp) has no previous
+      // proof to preserve; the first verified parse may fill it.
+      if (!section.hours.length && !section.sources.hours.checkedAt &&
+          !(section.exceptions ?? []).length) return true;
       return Date.parse(section.sources.hours.checkedAt) <= +now &&
-        section.hours.every(old => old.source?.url === url && !old.notes?.length &&
+        section.hours.every(old => old.source?.url === url &&
           parsed.hours.some(next => next.kind === old.kind && next.validTo >= old.validTo &&
-            isDeepStrictEqual(next.week,old.week))) &&
-        (section.exceptions ?? []).every(row => parsed.exceptions.some(next => isDeepStrictEqual(row,next)));
+            isDeepStrictEqual(next.week,old.week) &&
+            isDeepStrictEqual(next.notes ?? [],old.notes ?? []))) &&
+        (section.exceptions ?? []).every(row => retainsException(row, parsed.exceptions));
     },
-    parse(html, source, venue) {
+    parse(html, source, venue, extraHtml) {
       assertEdition(source, through);
-      const $ = load(html);
-      const canonical = $('head link[rel="canonical"]');
-      verify(venue === id && source.url === url && canonical.length === 1 &&
-        new URL(canonical.attr("href")).href === url && normalized($("head > title").first().text()) === title &&
-        !$('meta[http-equiv="refresh" i]').length, "page identity");
-      $("script,style,noscript,template,nav,footer,[hidden],[inert]").remove();
-      $("[style]").filter((_, node) => /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/iu.test($(node).attr("style"))).remove();
-      const modal = url === petrelius ? $('[role=dialog][aria-labelledby="modal__title--holiday-opening-hours"]').remove() : undefined;
-      $('[aria-hidden=true i]').remove();
-      $("br,p,li,h1,h2,h3,h4,div,td,th").each((_,e)=>{$(e).before(" ").after(" ");});
-      const text = normalized(($("main").length ? $("main") : $("body")).text());
+      verify(venue === id, "page identity");
+      const page = (pageHtml, pageUrl, pageTitle) => {
+        verify(typeof pageHtml === "string" && pageHtml.length > 0, "page missing");
+        const $ = load(pageHtml);
+        const canonical = $('head link[rel="canonical"]');
+        verify(source.url === url && !$('meta[http-equiv="refresh" i]').length &&
+          (options.bareIdentity
+            ? canonical.length === 0 && $('link[rel="canonical"]').length === 0 &&
+              $("head > title").length === 1 && normalized($("head > title").first().text()) === pageTitle
+            : canonical.length === 1 && new URL(canonical.attr("href")).href === pageUrl &&
+              normalized($("head > title").first().text()) === pageTitle), "page identity");
+        $("br,p,li,h1,h2,h3,h4,div,td,th").each((_,e)=>{$(e).before(" ").after(" ");});
+        const footer = normalized($("footer").text());
+        if (options.footer && pageUrl === url) verify($("footer").length === 1 && footer.length > 0, "footer");
+        $("script,style,noscript,template,nav,footer,[hidden],[inert]").remove();
+        $("[style]").filter((_, node) => /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/iu.test($(node).attr("style"))).remove();
+        const modal = pageUrl === petrelius ? $('[role=dialog][aria-labelledby="modal__title--holiday-opening-hours"]').remove() : undefined;
+        $('[aria-hidden=true i]').remove();
+        return {$, footer, modal, text: normalized(($("main").length ? $("main") : $("body")).text())};
+      };
+      const {text, footer, modal, $} = page(html, url, title);
+      const extraText = options.extraUrl ? page(extraHtml, options.extraUrl, options.extraTitle).text : undefined;
       const group = (rows, label = "Yleisöuinti", kind = "swim", offset = 0) => {
         verify(rows.length === 7);
         const week = rows.map(row => applyOffset(day(row),offset));
         verify(week.flat().every(slot => slot.start < slot.end && slot.end <= 1440));
         return { label, kind, week, validFrom: from, validTo: through, notes: [], source };
       };
-      return { exceptions: [], ...read({text, verify, group, modal, $}) };
+      return { exceptions: [], ...read({text, footer, extraText, verify, group, modal, $}) };
     },
   };
 }
@@ -91,7 +118,7 @@ const saari = programme("fi-saaren-uimahalli",
 
 const yrjo = programme("fi-yrjonkatu",
   "https://www.hel.fi/en/culture-and-leisure/sports/yrjonkatu-swimming-hall/opening-hours-and-contact-info",
-  "Opening hours and contact info | Yrjönkatu swimming hall | City of Helsinki", epiphany, ({text,verify,group}) => {
+  "Opening hours and contact info | Yrjönkatu swimming hall | City of Helsinki", "2027-01-31", ({text,verify,group}) => {
     // First floor public sessions only. Do not extend public admission to the
     // post-entry swim allowance or include Sunday special-card sessions.
     const extra = " 13.00-20.00 2nd floor";
@@ -114,7 +141,7 @@ const yrjo = programme("fi-yrjonkatu",
 
 const ikaalinen = programme("fi-ikaalisten-kylpyla",
   "https://ikaalinenspa.fi/vesitropiikki/vesitropiikki/aukioloajat-ja-hinnasto",
-  "Ikaalinen Spa & Resort | Kylpylä Vesitropiikki", epiphany, ({text,verify,group}) => {
+  "Ikaalinen Spa & Resort | Kylpylä Vesitropiikki", "2027-01-31", ({text,verify,group}) => {
     // The guest Christmas programme gives a conflicting 24 December close.
     // Only the day-visitor page can supply public hours. Keep holidays uncertain.
     const pool = text.split("Kylpylähinnasto")[0];
@@ -125,42 +152,30 @@ const ikaalinen = programme("fi-ikaalisten-kylpyla",
       pool.includes("Sisäänpääsy kylpylään tuntia ennen sulkemista.") &&
       pool.includes("Poikkeukset aukioloajoissa / Exceptional opening hours: · 24.12. 8:00-19:30 · 27.12. 8:00-21:00 · 3.1. 8:00-21:00 · 16.1. 8:00-23:30 Ikaalinen Spalla on vuosittainen huoltoviikko alkaen sunnuntaina 17.1.2027") &&
       text.includes("Kylpylähinnasto") && !/suljettu|kiinni|peruttu/iu.test(pool.split("huoltoviikko")[0]));
+    verify(pool.includes("huoltoviikko alkaen sunnuntaina 17.1.2027 klo 18.00 ja päättyen maanantaina 25.1.2027 klo 8.00. Huoltoviikon aikana resorttimme ja kaikki palvelumme ovat suljettuina."), "maintenance end");
     const hours = [group(regular,"Lipunmyynti","entry",-60),group(regular,"Yleisöuinti","swim",-30)];
-    return {hours,exceptions:hours.flatMap(({kind,week}) => exceptionListForKind(new Map([
+    // Edition to 2027-01-25 (verified 2026-12-12): 16.1 late opening,
+    // 17.1 truncated 8-18, maintenance closed 18.-24.1, normal 25.1.
+    const dated = hours.flatMap(({kind}) => {
+      const off = kind === "entry" ? -60 : -30;
+      return [
+        {from:"2027-01-16",to:"2027-01-16",kind,intervals:applyOffset(day("8:00-23:30"),off)},
+        {from:"2027-01-17",to:"2027-01-17",kind,intervals:applyOffset(day("8:00-18:00"),off)},
+        {from:"2027-01-18",to:"2027-01-24",kind,intervals:[]},
+      ];
+    });
+    return {hours,exceptions:[...hours.flatMap(({kind,week}) => exceptionListForKind(new Map([
       ["2026-12-27",week[0]],["2027-01-03",week[0]],
-    ]),finHolidayDays,from,epiphany,kind))};
+    ]),finHolidayDays,from,epiphany,kind)),...dated]};
   });
 
 // A normal GET repeatedly timed out on Windows and Lenovo. Browser navigation on
 // Lenovo reached the exact canonical HTTPS page, including its public holiday modal.
-async function turkuDownload({fetchImpl}) {
-  try {
-    return await fetchNordicSource(petrelius,{fetchImpl,retries:0});
-  } catch (error) {
-    if (error.name !== "TimeoutError" || fetchImpl !== globalThis.fetch) throw error;
-  }
-  const {chromium} = await import("playwright");
-  const browser = await chromium.launch({timeout:15000});
-  try {
-    const page = await browser.newPage({serviceWorkers:"block"});
-    await page.route("**/*",route => {
-      const req = route.request();
-      return req.method() === "GET" && req.isNavigationRequest() && req.frame() === page.mainFrame() &&
-        req.url() === petrelius ? route.continue() : route.abort();
-    });
-    const res = await page.goto(petrelius,{waitUntil:"domcontentloaded",timeout:16000});
-    if (res?.status() !== 200 || res.url() !== petrelius || page.url() !== petrelius ||
-        res.request().redirectedFrom() || !/^text\/html\b/iu.test(res.headers()["content-type"] ?? "") ||
-        res.headers().refresh !== undefined || Number(res.headers()["content-length"]) > 12000000)
-      throw Error("Unexpected Petrelius page response");
-    const html = await page.content();
-    if (Buffer.byteLength(html) > 12000000) throw Error("Unexpected Petrelius document size");
-    sourceChecks.publish({key:petrelius,status:200,ok:true});
-    return html;
-  } finally { await browser.close(); }
+function turkuDownload({fetchImpl}) {
+  return fetchFinnishPage(petrelius, {fetchImpl, retries:0});
 }
 
-const turku = programme("fi-petreliuksen-uimahalli",petrelius,"Petreliuksen uimahalli | Turku.fi",epiphany,
+const turku = programme("fi-petreliuksen-uimahalli",petrelius,"Petreliuksen uimahalli | Turku.fi","2027-01-31",
   ({text,verify,group,modal,$}) => {
     verify(text.includes("Uimahallin kassan aukioloajat 1.9.2026 alkaen ma 6.00–19.00 ti 14.00–19.00 ke 6.00–10.00 ke 14.00–19.00 to 14.00–19.00 pe 6.00–18.00 la–su 10.00–16.00 Kuntosali") &&
       text.includes("Kuntoiluaika loppuu 30 minuuttia kassan sulkemisen jälkeen.") && !/kiinni|suljettu|peruttu/iu.test(text));
@@ -177,4 +192,343 @@ const turku = programme("fi-petreliuksen-uimahalli",petrelius,"Petreliuksen uima
     })))};
   });
 turku.fetch = turkuDownload;
-export const publicAdditions = [ikaalinen,kihnio,loviisa,turku,rateva,saari,yrjo];
+const lainesauna = programme("fi-lainesauna", "https://www.lainesauna.fi/",
+  "Saunalautta Oulu | Vuokraa elämys Oulujoella – Lainesauna", "2027-01-31", ({text, verify, group}) => {
+    // Winter public sessions, stated three times. The undated sticky banner
+    // ("Yleisövuoro ma-pe 17-21, la 16-21.") conflicts with all three; pin it
+    // exactly once so any change forces review instead of picking a winner.
+    // Private-rental (11-22) and summer hours are not public winter hours.
+    verify(text.includes("Talvikaudella ovet yleisövuoroille aukeavat maanantaisin ja tiistaisin 17 – 21 sekä perjantaisin ja lauantaisin klo 17–22. Yksityisvuorot voivat vaikuttaa yleisövuoron aukioloaikoihin.") &&
+      text.includes("Yleisövuorot talvikaudella: Maanantaina ja tiistaina klo 17–21. perjantaina ja lauantaina klo 17 – 22.") &&
+      text.includes("Käyttöajat yleisövuorolla: Ma, ti 17-21 pe, la 17-22") &&
+      text.includes("Palju lämpiää marraskuun alusta yleisövuoroilla perjantaisin ja lauantaisin. Pääset nauttimaan saunasta, uinnista ja paljusta 20 eurolla.") &&
+      (text.match(/Yleisövuoro ma-pe 17-21, la 16-21\./gu) ?? []).length === 1 &&
+      !/joulu|uudenvuod|uusi vuosi|loppiainen|suljettu|poikkeus|peruttu|kiinni/iu.test(text));
+    // No Christmas/New Year/Epiphany programme published: holidays stay
+    // unconfirmed, never assumed to run the winter week.
+    return {hours:[group(["17-21","17-21","","","17-22","17-22",""],"Yleinen saunavuoro","entry")],
+      exceptions:exceptionListForKind(new Map(),finHolidayDays,from,"2027-01-31","entry")};
+  });
+
+const olosauna = programme("fi-olosauna", "https://www.olosauna.fi/",
+  "Olosauna | Moderni kyläsauna", "2027-01-31", ({text, footer, extraText, verify, group}) => {
+    // Week lives only in the home footer (the Christmas page footer omits
+    // it); dated Christmas programme is the extra page, scoped before its
+    // blog list so past "Poikkeusaikataulu" posts cannot leak in. Older
+    // EN/blog hours (Tue closed) predate week 40 and are not read. A bot-
+    // check interstitial has no canonical/title, so identity fails closed.
+    verify(footer.includes("Avoinna MA-TO 14-21 PE 14-22 LA 12-22 SU 12–18") &&
+      text.includes("Katso aukioloajat") &&
+      !/joulu|uudenvuod|loppiainen|suljettu|poikkeus|peruttu|kiinni/iu.test(text), "footer week");
+    const xmas = extraText.split("Luitko jo nämä?")[0];
+    verify(extraText.includes("Luitko jo nämä?") &&
+      xmas.includes("Jouluaatto to 24.12. Avoinna klo 9–17 Aikuiset 32 €, lapset 28 €, hintaan sisältyy glögitarjoilu") &&
+      xmas.includes("Joulupäivä pe 25.12. Avoinna klo 10–15 Aikuiset 32 €, lapset 28 €, hintaan sisältyy glögitarjoilu") &&
+      xmas.includes("Tapaninpäivä la 26.12. Avoinna klo 12–22 Normaalihinnat: aikuiset 28 €, lapset 22 €") &&
+      !/suljettu|23\.12|31\.12|\b\d{1,2}\.1\./iu.test(xmas), "Christmas programme");
+    return {hours:[group(["14-21","14-21","14-21","14-21","14-22","12-22","12-18"],"Yleinen saunavuoro","entry")],
+      exceptions:exceptionListForKind(new Map([
+        ["2026-12-24",day("9-17")],["2026-12-25",day("10-15")],["2026-12-26",day("12-22")],
+      ]),finHolidayDays,from,epiphany,"entry")};
+  }, {footer:true, extraUrl:"https://www.olosauna.fi/joulun-aukioloajat/", extraTitle:"Joulun aukioloajat - Olosauna"});
+
+const kotiharju = programme("fi-kotiharjun-sauna-helsinki", "https://www.kotiharjunsauna.fi/",
+  "Kotiharjun sauna | traditional finnish sauna | Harjutorinkatu 1, Helsinki, Finland", "2027-01-31",
+  ({text, verify, group}) => {
+    // Wix homepage; canonical is the bare origin (normalises to the URL).
+    // FI says closed 25-27.12, SV omits 27.12: pin both lines and keep
+    // 27.12 unconfirmed, never pick a winner. Private tilaussauna hours
+    // on the same page are not public hours.
+    const exceptionsText = "Poikkeukset: Auki jouluaattona 24.12.2026 klo 10-17 Kiinni 25-27.12., 31.12.2026 ja 1.1.2027";
+    const exceptionsSv = "Öppet 24.12.2026 kl 10-17 Stängd 25.12., 26.12., 31.12.2026 och 1.1.2027";
+    verify(text.includes("Tiistai – Sunnuntai klo 14:00 – 20:00 (Saunomisaika klo 21:30 asti)") &&
+      text.includes("Yleiselle puolelle ei tarvitse varata aikoja") &&
+      text.includes(exceptionsText) && text.includes(exceptionsSv) &&
+      text.includes("Saunamaksu 16 €") && text.includes("Hintaryhmä 2 9 € Lapset 12-16-v") &&
+      !/suljettu|kiinni|stängd|poikkeus|peruttu/iu.test(text.replace(exceptionsText, "").replace(exceptionsSv, "")));
+    return {hours:[{...group(["","14-20","14-20","14-20","14-20","14-20","14-20"],"Yleinen saunavuoro","entry"),
+        notes:["Saunomisaika klo 21:30 asti. Yleiseen saunaan ei tarvitse varata aikaa."]}],
+      exceptions:[
+        {kind:"entry",from:"2026-12-23",to:"2026-12-23",unconfirmed:true},
+        {kind:"entry",from:"2026-12-24",to:"2026-12-24",intervals:day("10-17")},
+        {kind:"entry",from:"2026-12-25",to:"2026-12-26",intervals:[]},
+        {kind:"entry",from:"2026-12-27",to:"2026-12-27",unconfirmed:true},
+        {kind:"entry",from:"2026-12-31",to:"2026-12-31",intervals:[]},
+        {kind:"entry",from:"2027-01-01",to:"2027-01-01",intervals:[]},
+        {kind:"entry",from:"2027-01-06",to:"2027-01-06",unconfirmed:true}]};
+  });
+
+const kulttuurisauna = programme("fi-kulttuurisauna-helsinki", "https://kulttuurisauna.fi/",
+  "kulttuurisauna – k u l t t u u r i s a u n a", "2027-01-31", ({text, verify, group}) => {
+    // Mornings walk-in, evenings pre-booked: two entry programmes, no
+    // blanket reservationOnly. 24/26.12, 1.1 and 6.1 are not listed in
+    // the exceptional-hours block, so they stay unconfirmed.
+    const exceptional = "Poikkeusaukioloajat / Exceptional open hours Pe 25.12. kiinni / Fri 25 December closed " +
+      "Ke 30.12. kiinni / Wed 30 December closed To 31.12. kiinni / Thu 31 December closed";
+    verify(text.includes(exceptional) &&
+      text.includes("AAMUVUORO PE, LA & SU: klo 8–11:30 (viimeinen sisäänotto 10:30) Aamuvuorot ilman ajanvarausta.") &&
+      text.includes("ILTAVUORO KE—SU: klo 16–20 (viimeinen sisäänotto 18:45) Saunominen ennakkovarauksella") &&
+      text.includes("Saunavuoro on 90 min.") && text.includes("Aikuinen / Adults 17 €") &&
+      !/kiinni|suljettu|poikkeus|peruttu/iu.test(text.replace(exceptional, "")));
+    return {hours:[
+        {...group(["","","","","8-11.30","8-11.30","8-11.30"],"Aamuvuoro (ilman ajanvarausta)","entry"),
+          notes:["Viimeinen sisäänotto 10:30. Aamuvuorot ilman ajanvarausta."]},
+        {...group(["","","16-20","16-20","16-20","16-20","16-20"],"Iltavuoro (ennakkovaraus)","entry"),
+          notes:["Viimeinen sisäänotto 18:45. Saunominen ennakkovarauksella; saunavuoro 90 min.",
+                 "Perjantai-iltaisin hiljainen saunavuoro. Ei ryhmiä (yli 2 hlö = ryhmä)."]}],
+      exceptions:[
+        {kind:"entry",from:"2026-12-23",to:"2026-12-24",unconfirmed:true},
+        {kind:"entry",from:"2026-12-25",to:"2026-12-25",intervals:[]},
+        {kind:"entry",from:"2026-12-26",to:"2026-12-26",unconfirmed:true},
+        {kind:"entry",from:"2026-12-30",to:"2026-12-31",intervals:[]},
+        {kind:"entry",from:"2027-01-01",to:"2027-01-01",unconfirmed:true},
+        {kind:"entry",from:"2027-01-06",to:"2027-01-06",unconfirmed:true}]};
+  });
+
+const kuuma = programme("fi-saunaravintola-kuuma-tampere", "https://www.saunaravintolakuuma.fi/saunat/",
+  "Sauna Tampere - Saunaravintola Kuuma", "2027-01-31", ({text, verify, group}) => {
+    // No Christmas/New Year/Epiphany programme on the page: every
+    // finHolidayDay stays unconfirmed, and any holiday/closure word
+    // appearing fails closed for re-review.
+    verify(text.includes("Kuumassa on kolme yleistä sekasaunaa") &&
+      text.includes("Saunojen aukioloajat Maanantai 11–22 Tiistai 11–22 Keskiviikko 11–23 Torstai 11–23 Perjantai 11–23 Lauantai 12–23 Sunnuntai 12–21") &&
+      text.includes("Aamusaunat ovat päällä tiistaista perjantaihin kolmessa vuorossa: klo 6.00–7.30 klo 7.30–9.00 klo 9.00–10.30") &&
+      text.includes("Saunavuoro 19 €") && text.includes("Saunavuoron pituus 1,5h") &&
+      !/joulu|uudenvuod|uusi vuosi|loppiainen|suljettu|poikkeus|peruttu|kiinni/iu.test(text));
+    return {hours:[
+        {...group(["","6-10.30","6-10.30","6-10.30","6-10.30","",""],"Aamusauna","entry"),
+          notes:["Aamusaunat kolmessa 1,5 h vuorossa klo 6.00–10.30."]},
+        {...group(["11-22","11-22","11-23","11-23","11-23","12-23","12-21"],"Yleinen saunavuoro","entry"),
+          notes:["Saunavuoron pituus 1,5 h. Lippu ravintolan kassalta."]}],
+      exceptions:exceptionListForKind(new Map(),finHolidayDays,from,epiphany,"entry")};
+  });
+
+const rajaportti = programme("fi-rajaportin-sauna-tampere", "https://www.rajaportinsauna.fi/",
+  "Rajaportin sauna", "2027-01-31", ({text, extraText, verify, group}) => {
+    // XHTML pages with no canonical (bareIdentity): identity is the exact
+    // <title> on both pages plus the pinned blocks. Mixed sauna is dated
+    // Thursdays only (17.12 and 31.12 in this edition), never weekly;
+    // 23.12 normal per "Muuten ollaan avoinna normaalisti"; 6.1 unconfirmed.
+    const yearEnd = "Rajaportin saunan vuodenvaihteen 2027 aukioloaikojen erikoispäivät: " +
+      "Jouluaattona to 24.12.2026 sauna avoinna klo 12 - 18 Joulupäivänä pe 25.12.2026 sauna suljettu " +
+      "Tapaninpäivänä la 26.12.2026 sauna avoinna klo 14 - 22 Uudenvuodenaattona to 31.12.2026 sauna avoinna klo 16 - 23 " +
+      "Uudenvuodenpäivänä pe 1.1.2027 sauna avoinna klo 14 - 22 " +
+      "Muuten ollaan avoinna normaalisti viikonpäivien aikataulujen mukaan ma, ke, pe ja la.";
+    verify(text.includes("Rajaportin sauna ma, ke 16 - 22 pe, la 14 - 22") &&
+      text.includes("Rajaportin kahvila ma, ke 15:30 - 23:00 pe, la 13:30 - 23:00") &&
+      text.includes(yearEnd) &&
+      text.includes("järjestetään seuraavina torstaipäivinä klo 16 - 23: 17.12.2026") &&
+      text.includes("31.12.2026 siiderimaistelu") &&
+      (text.match(/suljettu/gu) ?? []).length === 2 &&
+      extraText.includes("Aukioloajat ma, ke 16 - 22 pe, la 14 - 22 Pääsymaksut ma, ke: 8 € pe, la: 12 € lapset (6-15 v.): 4 € alle 6-vuotiaat: ilmaiseksi") &&
+      extraText.includes("Rajaportin hiljainen sauna järjestetään kunkin kuukauden viimeisenä keskiviikkona."));
+    return {hours:[{...group(["16-22","","16-22","","14-22","14-22",""],"Yleinen saunavuoro","entry"),
+        notes:["Sekasauna to 17.12.2026 ja 31.12.2026 klo 16–23, saunamaksu 8 €.",
+               "Hiljainen sauna kuukauden viimeisenä keskiviikkona."]}],
+      exceptions:exceptionListForKind(new Map([
+        ["2026-12-17",day("16-23")],["2026-12-23",day("16-22")],["2026-12-24",day("12-18")],["2026-12-25",[]],
+        ["2026-12-26",day("14-22")],["2026-12-31",day("16-23")],["2027-01-01",day("14-22")],
+      ]),finHolidayDays,from,epiphany,"entry")};
+  }, {bareIdentity:true, extraUrl:"https://www.rajaportinsauna.fi/sauna.html", extraTitle:"Rajaportin sauna - Sauna"});
+
+const kaupinoja = programme("fi-kaupinojan-sauna-tampere", "https://talviuimarit.fi/",
+  "Tampereen Talviuimarit ry – Kaupinojan Sauna", "2027-01-31", ({text, extraText, verify, group}) => {
+    // Week/prices live in the front-page header (before the post list,
+    // which rolls); the dated holiday rows are the extra post, whose
+    // front-page excerpt truncates the 6.1 row. Jurttasauna is a
+    // separate product on the same page — pinned, never merged.
+    // Edition to 2027-01-31 (raw replay 2026-12-12): second-Tuesday
+    // maintenance 12.1.2027 encoded closed; no holiday 7.-31.1.
+    const header = text.split("Tiedotteita")[0];
+    verify(header.includes("KAUPINOJAN SAUNA Julkinen avantosauna Näsijärven rannalla.") &&
+      header.includes("Kertamaksut Aikuiset 13€ Lapset 7-12v. 5€") &&
+      header.includes("Aukioloajat Kaupinoja Ma-Pe klo 15:00 – 21:15 La-Su klo 12:00 – 21:15") &&
+      header.includes("Jurttasauna Ma-Pe klo 17:00 – 21:00 La-Su klo 15:00 – 21:00") &&
+      header.includes("Sisäänpääsy päättyy 20.30. Huom! Joka kuukauden toinen tiistai saunat suljettu huoltopäivän johdosta.") &&
+      !/kiinni|poikkeus|peruttu/iu.test(header) &&
+      text.includes("Arkipyhinä sauna on viikonlopun aukioloaikojen mukaan auki.") &&
+      extraText.includes("Joulunajan aukiolot/ Holiday opening hours marras 27, 2026 Ajankohtaista, Tiedote " +
+        "6.12. 12 – 21.15 24.12. 10 – 14 25.12. 14 – 18 26.12. 12 – 21.15 31.12. 15 – 21.15 1.1. 12 – 21.15 6.1. 12 – 21.15"));
+    return {hours:[{...group(["15-21.15","15-21.15","15-21.15","15-21.15","15-21.15","12-21.15","12-21.15"],"Yleinen saunavuoro","entry"),
+        notes:["Sisäänpääsy päättyy 20.30.",
+               "Joka kuukauden toinen tiistai saunat suljettu huoltopäivän johdosta.",
+               "Hiljainen sauna ke & su klo 19–21; klo 12 avautuessa klo 12–13."]}],
+      exceptions:exceptionListForKind(new Map([
+        ["2026-12-24",day("10-14")],["2026-12-25",day("14-18")],["2026-12-26",day("12-21.15")],
+        ["2026-12-31",day("15-21.15")],["2027-01-01",day("12-21.15")],["2027-01-06",day("12-21.15")],
+        ["2027-01-12",[]],
+      ]),finHolidayDays,from,"2027-01-31","entry")};
+  }, {extraUrl:"https://talviuimarit.fi/2026/11/27/joulunajan-aukiolot-holiday-opening-hours/",
+      extraTitle:"Joulunajan aukiolot/ Holiday opening hours – Tampereen Talviuimarit ry"});
+
+const jurttasauna = programme("fi-saunatemppeli-tampere", "https://www.saunatemppeli.fi/",
+  "SAUNATEMPPELI | Rauhallinen yleinen sauna Tampereella", "2027-01-31", ({text, verify, group}) => {
+    // Distinct product at Kaupinoja (own operator Saunatemppeli, own
+    // ticket), never merged into Kaupinoja hours. Operator page pins
+    // the week, Wed morning sauna, second-Tuesday maintenance closure
+    // and gentle-talking Mon-Wed (silent Thu-Sun). December holidays
+    // are an Instagram image ("Joulukuun pyhät … Muuten ollaan auki
+    // normaalisti!") with no extractable dates: every finHolidayDay
+    // stays unconfirmed, Kaupinoja holiday rows are never copied.
+    // Private turns (arkisin 15-17, la-su 12-15) are pinned as a trap
+    // and never emitted. Second Tuesday falls on 12.1.2027 inside
+    // this edition (to 2027-01-31) as a dated closure.
+    verify(text.includes("MON-FRI 17-21 SAT-SUN 15-21") &&
+      text.includes("MORNING SAUNA EVERY WEDNESDAY FROM 8 TO 10") &&
+      text.includes("No reservation needed, tickets from the Kaupinoja ticket office") &&
+      text.includes("Every second tuesday of the month, sauna closed for maintenance") &&
+      text.includes("Gentle talking is allowed MON-WED") &&
+      text.includes("KAUPINOJA, TAMPERE Kaupinpuistonkatu 1A, 33500 Tampere") &&
+      text.includes("Aamusauna keskiviikkoisin 8-10") &&
+      text.includes("10€ (mobile pay, korttimaksu, kymppikortti) Maksu Saunatemppelin lämmittäjälle, Kaupinojan sauna ei auki aamusaunan yhteydessä.") &&
+      text.includes("Joulukuun pyhät 🌝 Muuten ollaan auki normaalisti!") &&
+      text.includes("Yksityisvuorot arkisin 15-17 ja la-su 12-15."));
+    return {hours:[
+      {...group(["17-21","17-21","17-21","17-21","17-21","15-21","15-21"],"Yleinen saunavuoro","entry"),
+        notes:["Hiljainen sauna to–su. Käynnit maksetaan Kaupinojan kassalle.",
+               "Joka kuukauden toinen tiistai saunat suljettu huoltopäivän johdosta.",
+               "Kauden päättymistä ei ole julkaistu — tarkista tammikuussa. Joulukuun pyhien poikkeukset ilmoitettu operaattorin sivulla kuvana; tarkista ennen joulua."]},
+      {...group(["","","8-10","","","",""],"Aamusauna","entry"),
+        notes:["Keskiviikkoaamun sauna klo 8–10, oma maksu."]}],
+      exceptions:exceptionListForKind(new Map([["2027-01-12",[]]]),finHolidayDays,from,"2027-01-31","entry")};
+  });
+
+const loyly = programme("fi-loyly-helsinki", "https://www.loylyhelsinki.fi/info",
+  "Aukioloajat ja yhteystiedot | Löyly Helsinki", epiphany, ({text, verify, group}) => {
+    // Sauna block only; restaurant week/Christmas on the same page are
+    // pinned as a trap and never merged. 23.12 and 6.1 unlisted stay
+    // unconfirmed. No canonical on the page (bareIdentity).
+    verify(text.includes("Aukioloajat Maanantai 11-23 Tiistai 11-23 Keskiviikko 10-23 Torstai 11-23 Perjantai 11-00 Lauantai 10-00 Sunnuntai 10-22") &&
+      text.includes("Saunat +358 50 4768741 sauna@loylyhelsinki.fi Saunavarauksia koskevat viestit.") &&
+      text.includes("Aukioloajat Maanantai 12-22 Tiistai 12-22 Keskiviikko 9-11 & 13-22 Torstai 12-22 Perjantai 13-23 Lauantai 9-11 & 13-23 Sunnuntai 11-21") &&
+      text.includes("Poikkeukset Jouluaatto 24.12.2026 Sauna avoinna 12-18 Joulupäivä 25.12.2026 Sauna avoinna 12-22 Tapaninpäivä 26.12.2026 Sauna avoinna 9-11 & 13-23 Uudenvuodenaatto 31.12.2026 Sauna avoinna 12-22 Uudenvuodenpäivä 1.1.2027 Sauna avoinna 12-22") &&
+      !/suljettu|kiinni|peruttu/iu.test(text));
+    return {hours:[{...group(["12-22","12-22","9-11,13-22","12-22","13-23","9-11,13-23","11-21"],
+        "Yleinen saunavuoro","entry"),
+        notes:["Saunavuoro 2 h, 29 €; varaus suositeltu. Sekasauna, uima-asu pakollinen; meriuinti ympäri vuoden sään salliessa."]}],
+      exceptions:exceptionListForKind(new Map([
+        ["2026-12-24",day("12-18")],["2026-12-25",day("12-22")],
+        ["2026-12-26",day("9-11,13-23")],["2026-12-31",day("12-22")],
+        ["2027-01-01",day("12-22")],
+      ]),finHolidayDays,from,epiphany,"entry")};
+  }, {bareIdentity:true});
+const baseEatHeat = programme("fi-base-eat-heat-kuusamo",
+  "https://www.baseeatheat.fi/sauna-x-heat", "SAUNA | Base Eat & Heat",
+  epiphany, ({text, verify, group}) => {
+    // No Christmas/New Year/Epiphany programme: every finHolidayDay
+    // stays unconfirmed; holiday/closure wording fails closed.
+    verify(text.includes("Sauna on avoinna päivittäin klo 12–22") &&
+      text.includes("Kahden tunnin yleinen saunavuoro: 25€") &&
+      text.includes("Saunavuoro tulee maksaa varauksen yhteydessä.") &&
+      text.includes("Klo 18 alkaen saunavuoro on vain täysi-ikäisille (K-18). Tämä tarkoittaa, että viimeinen saunavuoro lasten kanssa on varattava klo 16.") &&
+      text.includes("Muina aikoina yli 6-vuotiaat ovat tervetulleita saunomaan huoltajan seurassa.") &&
+      !/joulu|uudenvuod|loppiai|suljettu|poikkeus|peruttu|kiinni/iu.test(text));
+    return {hours:[{...group(["12-22","12-22","12-22","12-22","12-22","12-22","12-22"],
+        "Yleinen saunavuoro","entry"),
+        notes:["Kahden tunnin saunavuoro 25 €, maksetaan varauksen yhteydessä; peruutus maksutta 2 h ennen.",
+               "Klo 18 alkaen vain täysi-ikäisille (K-18); yli 6-vuotiaat huoltajan seurassa muina aikoina."]}],
+      exceptions:exceptionListForKind(new Map(),finHolidayDays,from,epiphany,"entry")};
+  });
+const rantamakasiini = programme("fi-merimaskun-rantamakasiini-naantali",
+  "https://www.rantamakasiini.fi/",
+  "Merimaskun Rantamakasiini | Ravintola | vierassvenesatama | Merimasku | Naantali",
+  epiphany, ({text, verify, group}) => {
+    // Cold-swim season from 7.11.2026, no end date published. Christmas
+    // unlisted: finHolidayDays unconfirmed. Marina sauna (17-20, harbour
+    // fee) and the summer restaurant are traps, pinned not merged.
+    const news = text.split("Ravintola Ravintola")[0];
+    verify(news.includes("KYLMÄUINTI ALKAA MARRASKUUSSA 7.11.2026!") &&
+      news.includes("Avoinna 7.11.2026 lähtien: Tiistaisin klo 18.00 - 21.00 Lauaintaisin klo 12.00 - 20.00") &&
+      news.includes("KAUSI 2026-2027 HINNAT 1 kerta 10 € 5 kertaa 45 € 10 kertaa 80 €") &&
+      !/joulu|uudenvuod|loppiai|suljettu|poikkeus|peruttu|kiinni/iu.test(news) &&
+      text.includes("Satamamaksu 35,00 €/vene. Maksu sisältää veden ja sähkön sekä veneilijöiden saunan klo 17 - 20") &&
+      text.includes("Aukioloajat Kylmäuintia 7.11.2026 lähtien Tiistaisin klo 18.00 - 21.00 Lauantaisin klo 12.00 - 20.00"));
+    return {hours:[{...group(["","18-21","","","","12-20",""],"Kylmäuinti ja sauna","entry"),
+        notes:["Kylmäuintikausi 2026–2027 alkoi 7.11.2026. Kertalippu 10 €, 5 kertaa 45 €, 10 kertaa 80 €."]}],
+      exceptions:exceptionListForKind(new Map(),finHolidayDays,from,epiphany,"entry")};
+  });
+
+const allas = programme("fi-allas-pool", "https://www.allaspool.fi/info/",
+  "Info - Allas Pool", epiphany, ({text, verify, group}) => {
+    // Venue hours; ticket sales -60, swim/sauna end -20. Christmas,
+    // New Year and Epiphany all published; only 23.12 unlisted stays
+    // unconfirmed. Restaurant hours are not pool hours.
+    verify(text.includes("Avoinna Ma-pe 6.30–21.00 La-su 8.00–21.00") &&
+      text.includes("Poikkeusaukioloajat Joulu 24.–26.12. To 24.12. I Jouluaatto 7.00–17.30 Pe 25.12. I Joulupäivä 9.00–21.00 La 26.12. I Tapaninpäivä 8.00–21.00") &&
+      text.includes("Uusivuosi 31.12.–1.1. To 31.12. I Uudenvuodenaatto 6.30–21.00 Pe 1.1. I Uudenvuodenpäivä 8.00–21.00") &&
+      text.includes("Loppiainen 6.1. Ke 6.1. I Loppiainen 8.00–21.00") &&
+      text.includes("lipunmyynti päättyy 1 h ennen sulkemista ja uinti- ja sauna-aika 20 minuuttia ennen sulkemista") &&
+      !/suljettu|peruttu/iu.test(text));
+    const week = ["6.30-21","6.30-21","6.30-21","6.30-21","6.30-21","8-21","8-21"];
+    const dated = [["2026-12-24","7-17.30"],["2026-12-25","9-21"],
+      ["2026-12-26","8-21"],["2026-12-31","6.30-21"],
+      ["2027-01-01","8-21"],["2027-01-06","8-21"]];
+    const hours = [group(week,"Lipunmyynti","entry",-60),
+      {...group(week,"Yleisöuinti ja sauna","swim",-20),
+       notes:["Avoinna ympäri vuoden. Lipunmyynti päättyy tuntia ja uinti- ja sauna-aika 20 minuuttia ennen sulkemista."]}];
+    return {hours,exceptions:["swim","entry"].flatMap(kind =>
+      exceptionListForKind(new Map(dated.map(([d,r]) =>
+        [d,day(r).map(s=>({start:s.start,end:s.end+(kind==="entry"?-60:-20)}))])),
+        finHolidayDays,from,epiphany,kind))};
+  });
+const forumSauna = programme("fi-forum-sauna-turku", "https://forumsauna.fi/",
+  "Forum Sauna | Rentouttavan ihanat sauna- ja hemmotteluhoidot Turussa",
+  epiphany, ({text, verify, group}) => {
+    // Public session Fri 15-18 only; everything else is booking-only.
+    // Christmas unpublished: finHolidayDays unconfirmed.
+    verify(text.includes("YLEINEN SAUNA ON AVOINNA PERJANTAISIN KLO 15.00-18.00. MUUT SAUNAVUOROT SEKÄ HOIDOT AJANVARAUKSELLA.") &&
+      !/joulu|uudenvuod|loppiai|suljettu|poikkeus|peruttu|kiinni/iu.test(text));
+    return {hours:[{...group(["","","","","15-18","",""],"Yleinen saunavuoro","entry"),
+        notes:["Yleinen saunavuoro perjantaisin klo 15–18, 20 €. Muut saunavuorot ja hoidot ajanvarauksella."]}],
+      exceptions:exceptionListForKind(new Map(),finHolidayDays,from,epiphany,"entry")};
+  });
+
+const eura = programme("fi-euran-uimahalli",
+  "https://www.euranurheilutalo.fi/uimahalli/aukiolo", "Uimahalli",
+  epiphany, ({text, verify, group}) => {
+    // Public swim ma-pe + la; morning swim ma/ke/pe is card-only with
+    // the desk closed, encoded separately. Desk closes -30.
+    verify(text.includes("MA-PE 11.30-20.00") &&
+      text.includes("LA: 11.00-16.00") && text.includes("SU: SULJETTU") &&
+      text.includes("Lippukassa suljetaan puoli tuntia ennen uintiajan päättymistä.") &&
+      text.includes("Aamu-uinnit MA, KE, PE klo 6.00-8.00 Huom! Aamu-uintiin tulee ostaa kortti etukäteen. Lippukassa ei ole avoinna aamuisin.") &&
+      text.includes("Poikkeuspäivät Uimahallin poikkeavat kiinniolot: 24.-26.12.2026, 1.1.2027, 6.1.2027") &&
+      !/peruttu|poikkeus(?!päivät)/iu.test(text));
+    const week = ["11.30-20","11.30-20","11.30-20","11.30-20","11.30-20","11-16",""];
+    const morning = ["6-8","","6-8","","6-8","",""];
+    const hours = [
+      {...group(week,"Yleisöuinti","swim"),
+       notes:["Lippukassa suljetaan puoli tuntia ennen uintiajan päättymistä."]},
+      group(week,"Lipunmyynti","entry",-30),
+      {...group(morning,"Aamu-uinti (kortilla)","swim"),
+       notes:["Aamu-uintiin kortti ostettava etukäteen; lippukassa ei ole avoinna aamuisin."]},
+      group(morning,"Aamu-uinti (kortilla)","entry"),
+    ];
+    return {hours,exceptions:hours.flatMap(({kind}) =>
+      exceptionListForKind(new Map([
+        ["2026-12-24",[]],["2026-12-25",[]],["2026-12-26",[]],
+        ["2027-01-01",[]],["2027-01-06",[]],
+      ]),finHolidayDays,from,epiphany,kind))};
+  }, {bareIdentity:true});
+
+// Paimio Maauimalan sauna city open sessions (worker-c r103, raw
+// verified 2026-12-12); Mon/Wed evenings org shifts, Fri/Sat rental.
+const paimioSauna = programme("fi-maauimalan-sauna-paimio",
+  "https://www.paimio.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/ulkoliikunta/uimarannat/maauimalan-sauna/",
+  "Maauimalan sauna - Paimio", "2027-01-03", ({text, verify, group}) => {
+    verify(text.includes("Kaupungin avoimet saunavuorot Maanantai klo 14.00-16.00 Tiistai klo 16.00-21.30 Keskiviikko klo 9.00-13.00 Torstai klo 16.00-21.30 Sunnuntai klo 9.00-13.00 ja klo 16.00-21.30") &&
+      text.includes("ke 23. 12. kaupungin avoin saunavuoro klo 9.00-13.00, ei järjestöjen vuoroja") &&
+      text.includes("to 24.- la 26.12. sauna suljettu jouluna") &&
+      text.includes("to 31.12.- la 2.1. sauna suljettu vuoden vaihteessa") &&
+      text.includes("su 3.1. avoinna normaalisti, kaupungin avoin saunavuoro") &&
+      text.includes("ma 4.1. alkaen auki vuorojen 2027 mukaisesti") &&
+      text.includes("Perjantaisin ja lauantaisin sauna-, pukuhuone- ja takkahuonetiloja voi varata"));
+    return {hours:[{...group(["14-16","16-21.30","9-13","16-21.30","","","9-13,16-21.30"],
+        "Kaupungin avoin saunavuoro","entry"),
+        notes:["Kertamaksu aikuinen 3 €, eläkeläiset/opiskelijat/työttömät 1,50 €, alle 15-vuotiaat 0 €. Pe–la vain vuokraus."]}],
+      exceptions:exceptionListForKind(new Map([
+        ["2026-12-23",day("9-13")],["2026-12-24",[]],["2026-12-25",[]],
+        ["2026-12-26",[]],["2026-12-31",[]],["2027-01-01",[]],["2027-01-02",[]],
+      ]),finHolidayDays,from,"2027-01-03","entry")};
+  });
+export const publicAdditions = [ikaalinen,kihnio,loviisa,turku,rateva,saari,yrjo,lainesauna,olosauna,kotiharju,kulttuurisauna,kuuma,rajaportti,kaupinoja,jurttasauna,loyly,baseEatHeat,rantamakasiini,allas,forumSauna,eura,paimioSauna];

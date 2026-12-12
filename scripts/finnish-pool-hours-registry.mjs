@@ -31,23 +31,12 @@
 // id to the short id inside `parse` (the Iceland slug-translation
 // pattern); the entry id stays the catalogue id.
 //
-// NOT wired (6):
+// NOT wired:
 // - fi-kotkan-uimala-katariina (Katariina) and fi-karhulan-uimahalli
 //   (Karhula): UNVALIDATED — kotka.fi drops connections from this VM, no
 //   saved raw HTML; Karhula's hyvinvointia mirror alone is not enough
 //   for its two-source parser. Needs a fetch from Lenovo or another
 //   network.
-// - fi-kiteen-uimahalli-vespeli (Kitee): JS shell — a plain fetch returns
-//   200 with no hours in the HTML, so wiring must trigger on a content
-//   check, not only on a fetch error. A browser source module exists
-//   (scripts/finnish-kitee-browser-source.mjs) but is unwired and unrun.
-// - fi-kuhmon-uimahalli (Kuhmo):
-//   their round-5 parsers return dated-record arrays over plain-text
-//   input, not { hours, exceptions } over HTML, and there is no
-//   HTML -> records path in the refresh — wiring them would need a new
-//   text-extraction + record -> exceptions conversion layer, unvalidated.
-//   Kuhmo's records also cover only the 21–27 Dec week, not an ordinary
-//   week. Leave unwired until that conversion is built and validated.
 // - Valkeala rantasauna: parseValkealaRantasauna returns kind "sauna"
 //   hours and has no catalogue section id — the batch-2 registry already
 //   excludes it; do not merge its hours into the pool section.
@@ -61,7 +50,7 @@ import {
   lahtiPoolUrl, parseLahtiPool,
   kuopioPoolUrl, parseKuopioPool,
   poriPoolUrl, parsePoriPool,
-  tamperePoolUrl, parseTamperePool,
+  tamperePoolUrl, parseTamperePool, tampereChristmasMemoUrl,
 } from "./finnish-municipal-pool-hours.mjs";
 import {
   tuusulaPoolUrl, parseTuusulaPool,
@@ -79,10 +68,43 @@ import {
 } from "./finnish-pool-hours-uw.mjs";
 import {
   pikkuSaimaaPoolUrl, parsePikkuSaimaaPool,
-  someroPoolUrl, parseSomeroPool,
+  someroPoolUrl, someroExceptionsUrl, parseSomeroPool, vierumakiPoolUrl, parseVierumakiPool,
   wintteriPoolUrl, parseWintteriPool,
   savitaipalePoolUrl, parseSavitaipalePool,
-  ilomantsiPoolUrl, parseIlomantsiPool,
+  ilomantsiPoolUrl, parseIlomantsiPool, kiteePoolUrl, kiteeFridayClosureUrl, parseKiteePool,
+  ilopisaraPoolUrl, parseIlopisaraPool,
+  sampolaPoolUrl, sampolaHinnastoUrl, parseSampolaPool,
+  kiuruvesiPoolUrl, parseKiuruvesiPool,
+  pieksamakiPoolUrl, parsePieksamakiPool,
+  tanhuvaaraPoolUrl, parseTanhuvaaraPool,
+  linnoitusPoolUrl, parseLinnoitusPool,
+  hyvinkaaPoolUrl, parseHyvinkaaPool,
+  kirkkonummiPoolUrl, parseKirkkonummiPool,
+  rajamakiPoolUrl, parseRajamakiPool,
+  neidonkeidasPoolUrl, parseNeidonkeidasPool,
+  vihtiPoolUrl, parseVihtiPool,
+  saukkoPoolUrl, parseSaukkoPool,
+  hollolaPoolUrl, parseHollolaPool,
+  heinolaPoolUrl, parseHeinolaPool,
+  huittinenPoolUrl, parseHuittinenPool,
+  kokemakiPoolUrl, parseKokemakiPool,
+  merikarviaPoolUrl, parseMerikarviaPool,
+  kannusPoolUrl, parseKannusPool,
+  liperiPoolUrl, parseLiperiPool, outokumpuPoolUrl, parseOutokumpuPool,
+  kuortanePoolUrl, parseKuortanePool, kiannonPoolUrl, parseKiannonPool,
+  veteliPoolUrl, parseVeteliPool,
+  lylynPoolUrl, lylynExtraUrl, parseLylynPool,
+  tropiclandiaPoolUrl, tropiclandiaExtraUrl, parseTropiclandiaPool,
+  siilashalliPoolUrl, parseSiilashalliPool,
+  karkolaPoolUrl, parseKarkolaPool, lieksaPoolUrl, lieksaChristmasUrl, parseLieksaPool,
+  tervakoskiPoolUrl, parseTervakoskiPool, manttaPoolUrl, parseManttaPool,
+  vuokattiPoolUrl, vuokattiHallUrl, parseVuokattiPool,
+  kaarinaPoolUrl, kaarinaExceptionsUrl, parseKaarinaPool,
+  kangasalaPoolUrl, parseKangasalaPool,
+  nivalaPoolUrl, nivalaHallUrl, parseNivalaPool,
+  orimattilaPoolUrl, parseOrimattilaPool,
+  pyhajarviPoolUrl, parsePyhajarviPool,
+  kuhmoPoolUrl, parseKuhmoPool, oulainenPoolUrl, parseOulainenPool, louhiPoolUrl, parseLouhiPool,
 } from "./finnish-pool-hours-r2.mjs";
 import {
   raumaPoolUrl, parseRaumaPool,
@@ -134,6 +156,9 @@ import { jyvaskylaKajaaniPools } from "./jyvaskyla-kajaani-pool-hours.mjs";
 import { aanekoskiPools } from "./aanekoski-pool-hours.mjs";
 
 import { southOstrobothniaPools } from "./south-ostrobothnia-pool-hours.mjs";
+import { lapuaPools } from "./lapua-pool-hours.mjs";
+import { jyvaskylaLahtiSaunas } from "./jyvaskyla-lahti-saunas.mjs";
+import { norrvallaUrl, parseNorrvalla, mustasaariHoursUrl, parseMustasaari, kristiinaUrl, kristiinaExceptionsUrl, parseKristiina, laihiaUrl, laihiaExceptionsUrl, parseLaihia, vesiveijariUrl, parseVesiVeijari, pietarsaariUrl, parsePietarsaari } from "./vaasa-region-pool-hours.mjs";
 import { jamsaKoskikaraPool } from "./jamsa-koskikara-pool-hours.mjs";
 import { leivonmakiPool } from "./finnish-joutsa-leivonmaki-hours.mjs";
 import { piispalaHolidayPool } from "./piispala-holiday-pool-hours.mjs";
@@ -154,11 +179,13 @@ import { municipalWinterPools } from "./fi-municipal-winter.mjs";
 import { spaAdditions } from "./fi-spa-additions.mjs";
 import { publicAdditions } from "./fi-public-additions.mjs";
 import { municipalAdditions } from "./fi-municipal-additions.mjs";
+import { puuharyhmaPools } from "./puuharyhma-seasonal-pool-hours.mjs";
+import { serenaPool } from "./serena-pool-hours.mjs";
 
 export const finnishPools = [
   ...municipalRefreshPools,
   ...municipalWinterPools,
-  ...municipalAdditions, ...publicAdditions, ...spaAdditions,
+  ...municipalAdditions, ...publicAdditions, ...spaAdditions, ...puuharyhmaPools, serenaPool,
   jokihelmiPool,
   ...joensuuPools,
   ...westernInteriorPools,
@@ -167,6 +194,14 @@ export const finnishPools = [
   ...southInlandPools,
   aarresaariHoursPool,
   ...southOstrobothniaPools,
+  ...lapuaPools,
+  ...jyvaskylaLahtiSaunas,
+  single("fi-norrvallan-uimahalli", norrvallaUrl, parseNorrvalla),
+  single("fi-mustasaaren-uimahalli", mustasaariHoursUrl, parseMustasaari),
+  extra("fi-kristiinankaupungin-uimahalli", kristiinaUrl, kristiinaExceptionsUrl, parseKristiina),
+  extra("fi-laihian-uimahalli", laihiaUrl, laihiaExceptionsUrl, parseLaihia),
+  single("fi-uintikeskus-vesiveijari", vesiveijariUrl, parseVesiVeijari),
+  single("fi-pietarsaaren-uimahalli", pietarsaariUrl, parsePietarsaari),
   jamsaKoskikaraPool,
   leivonmakiPool,
   piispalaHolidayPool,
@@ -195,7 +230,7 @@ export const finnishPools = [
   single("fi-lippumaen-uimahalli", kuopioPoolUrl("fi-lippumaen-uimahalli"), parseKuopioPool),
   single("fi-porin-keskustan-uimahalli", poriPoolUrl("fi-porin-keskustan-uimahalli"), parsePoriPool),
   single("fi-meri-porin-uimahalli", poriPoolUrl("fi-meri-porin-uimahalli"), parsePoriPool),
-  single("fi-tampereen-uintikeskus", tamperePoolUrl("fi-tampereen-uintikeskus"), parseTamperePool),
+  extra("fi-tampereen-uintikeskus", tamperePoolUrl("fi-tampereen-uintikeskus"), tampereChristmasMemoUrl, parseTamperePool),
   single("fi-pyynikin-uimahalli", tamperePoolUrl("fi-pyynikin-uimahalli"), parseTamperePool),
   single("fi-hervannan-uimahalli", tamperePoolUrl("fi-hervannan-uimahalli"), parseTamperePool),
   single("fi-tesoman-uimahalli", tamperePoolUrl("fi-tesoman-uimahalli"), parseTamperePool),
@@ -218,10 +253,56 @@ export const finnishPools = [
   // Round 2 (finnish-pool-hours-r2.mjs): PikkuSaimaa, Seinäjoki, Somero,
   // Wintteri, Savitaipale, Ilomantsi — 6.
   single("fi-uimahalli-pikkusaimaa", pikkuSaimaaPoolUrl("fi-uimahalli-pikkusaimaa"), parsePikkuSaimaaPool),
-  single("fi-someron-uimahalli-loiske", someroPoolUrl("fi-someron-uimahalli-loiske"), parseSomeroPool),
+  extra("fi-someron-uimahalli-loiske", someroPoolUrl("fi-someron-uimahalli-loiske"), someroExceptionsUrl, parseSomeroPool),
   single("fi-wintterin-uimahalli", wintteriPoolUrl("fi-wintterin-uimahalli"), parseWintteriPool),
   single("fi-savitaipaleen-uimahalli", savitaipalePoolUrl("fi-savitaipaleen-uimahalli"), parseSavitaipalePool),
   single("fi-ilomantsin-uimahalli", ilomantsiPoolUrl("fi-ilomantsin-uimahalli"), parseIlomantsiPool),
+  extra("fi-kiteen-uimahalli-vespeli", kiteePoolUrl("fi-kiteen-uimahalli-vespeli"), kiteeFridayClosureUrl, parseKiteePool),
+  single("fi-varkauden-uimahalli-ilopisara", ilopisaraPoolUrl("fi-varkauden-uimahalli-ilopisara"), parseIlopisaraPool),
+  extra("fi-vesiliikuntakeskus-sampola", sampolaPoolUrl("fi-vesiliikuntakeskus-sampola"), sampolaHinnastoUrl, parseSampolaPool),
+  single("fi-kiuruveden-uimahalli", kiuruvesiPoolUrl("fi-kiuruveden-uimahalli"), parseKiuruvesiPool),
+  single("fi-pieksamaen-uimahalli", pieksamakiPoolUrl("fi-pieksamaen-uimahalli"), parsePieksamakiPool),
+  single("fi-tanhuvaara-sport-spa", tanhuvaaraPoolUrl("fi-tanhuvaara-sport-spa"), parseTanhuvaaraPool),
+single("fi-hyvinkaan-sveitsin-uimala", hyvinkaaPoolUrl("fi-hyvinkaan-sveitsin-uimala"), parseHyvinkaaPool),
+single("fi-kirkkonummen-uimahalli", kirkkonummiPoolUrl("fi-kirkkonummen-uimahalli"), parseKirkkonummiPool),
+single("fi-rajamaen-uimahalli", rajamakiPoolUrl("fi-rajamaen-uimahalli"), parseRajamakiPool),
+single("fi-virkistysuimala-neidonkeidas", neidonkeidasPoolUrl("fi-virkistysuimala-neidonkeidas"), parseNeidonkeidasPool),
+  single("fi-vihdin-uimahalli", vihtiPoolUrl("fi-vihdin-uimahalli"), parseVihtiPool),
+  single("fi-saukko-iisalmen-uimahalli", saukkoPoolUrl("fi-saukko-iisalmen-uimahalli"), parseSaukkoPool),
+  single("fi-hollolan-uimahalli", hollolaPoolUrl("fi-hollolan-uimahalli"), parseHollolaPool),
+  single("fi-heinolan-uimahalli", heinolaPoolUrl("fi-heinolan-uimahalli"), parseHeinolaPool),
+  single("fi-huittisten-uimahalli", huittinenPoolUrl("fi-huittisten-uimahalli"), parseHuittinenPool),
+  single("fi-kokemaen-uimahalli", kokemakiPoolUrl("fi-kokemaen-uimahalli"), parseKokemakiPool),
+  single("fi-vapaa-aikakeskus-rysan-uimahalli", merikarviaPoolUrl("fi-vapaa-aikakeskus-rysan-uimahalli"), parseMerikarviaPool),
+  single("fi-kitinvaparin-uimahalli", kannusPoolUrl("fi-kitinvaparin-uimahalli"), parseKannusPool),
+  single("fi-liperin-uimahalli-liprakka", liperiPoolUrl("fi-liperin-uimahalli-liprakka"), parseLiperiPool),
+  single("fi-outokummun-uimahalli", outokumpuPoolUrl("fi-outokummun-uimahalli"), parseOutokumpuPool),
+  single("fi-kuortaneen-uintikeskus-oy", kuortanePoolUrl("fi-kuortaneen-uintikeskus-oy"), parseKuortanePool),
+  single("fi-virkistyskylpyla-kiannon-kuohut", kiannonPoolUrl("fi-virkistyskylpyla-kiannon-kuohut"), parseKiannonPool),
+  single("fi-vetelin-uimahalli", veteliPoolUrl("fi-vetelin-uimahalli"), parseVeteliPool),
+  single("fi-siilashallin-uimahalli", siilashalliPoolUrl("fi-siilashallin-uimahalli"), parseSiilashalliPool),
+  single("fi-karkolan-uimahalli", karkolaPoolUrl("fi-karkolan-uimahalli"), parseKarkolaPool),
+  extra("fi-lieksan-uimahalli", lieksaPoolUrl("fi-lieksan-uimahalli"), lieksaChristmasUrl, parseLieksaPool),
+  single("fi-tervakosken-uimahalli", tervakoskiPoolUrl("fi-tervakosken-uimahalli"), parseTervakoskiPool),
+  single("fi-mantan-uimahalli", manttaPoolUrl("fi-mantan-uimahalli"), parseManttaPool),
+  extra("fi-vuokatin-uimahalli", vuokattiPoolUrl("fi-vuokatin-uimahalli"), vuokattiHallUrl, parseVuokattiPool),
+  extra("fi-kaarinan-uimahalli", kaarinaPoolUrl("fi-kaarinan-uimahalli"), kaarinaExceptionsUrl, parseKaarinaPool),
+  single("fi-kangasalan-uimahalli-kuohu", kangasalaPoolUrl("fi-kangasalan-uimahalli-kuohu"), parseKangasalaPool),
+  extra("fi-nivalan-uimahalli-uikko", nivalaPoolUrl("fi-nivalan-uimahalli-uikko"), nivalaHallUrl, parseNivalaPool),
+  single("fi-orimattilan-uimahalli", orimattilaPoolUrl("fi-orimattilan-uimahalli"), parseOrimattilaPool),
+  single("fi-pyhajarven-uimahalli", pyhajarviPoolUrl("fi-pyhajarven-uimahalli"), parsePyhajarviPool),
+  single("fi-kuhmon-uimahalli", kuhmoPoolUrl("fi-kuhmon-uimahalli"), parseKuhmoPool),
+  single("fi-vesimaailma-louhi", louhiPoolUrl("fi-vesimaailma-louhi"), parseLouhiPool),
+  single("fi-uimahalli-lahde", oulainenPoolUrl("fi-uimahalli-lahde"), parseOulainenPool),
+  extra("fi-lylyn-pisara", lylynPoolUrl("fi-lylyn-pisara"), lylynExtraUrl, parseLylynPool),
+  extra("fi-tropiclandia", tropiclandiaPoolUrl("fi-tropiclandia"), tropiclandiaExtraUrl, parseTropiclandiaPool),
+  // Closures: wire only after the Codex prepare hook lands, else the
+  // finnish branch throws "No usable timetable" every refresh:
+  // single("fi-keuruun-uimahalli", keuruuPoolUrl("fi-keuruun-uimahalli"), parseKeuruuClosure),
+  // single("fi-ivalon-uimahalli", ivaloPoolUrl("fi-ivalon-uimahalli"), parseIvaloClosure),
+  // Linnoitus enabled 2026-12-12: PTV "updated" date is a nightly bulk
+  // sync (worker-e-linnoitus-kotka-r16); hamina.fi week is authoritative.
+  single("fi-linnoituksen-uimahalli", linnoitusPoolUrl("fi-linnoituksen-uimahalli"), parseLinnoitusPool),
   // Round 3 (finnish-pool-hours-r3.mjs): Rauma, Teuva, Vesipekka,
   // Kunnonpaikka, VesiVelho, Suolahti — 7.
   single("fi-rauman-uimahalli", raumaPoolUrl("fi-rauman-uimahalli"), parseRaumaPool),
@@ -234,6 +315,7 @@ export const finnishPools = [
   single("fi-kylpyla-sanifani", saniFaniPoolUrl("fi-kylpyla-sanifani"), parseSaniFaniPool),
   single("fi-uimahalli-heikinhalli", kinnulaR4PoolUrl("fi-uimahalli-heikinhalli"), parseKinnulaR4Pool),
   single("fi-rautalammin-uimahalli", rautalampiR4PoolUrl("fi-rautalammin-uimahalli"), parseRautalampiR4Pool),
+  single("fi-vierumaen-uimahalli", vierumakiPoolUrl("fi-vierumaen-uimahalli"), parseVierumakiPool),
 ];
 
 if (new Set(finnishPools.map(entry => entry.id)).size !== finnishPools.length) {

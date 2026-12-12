@@ -81,7 +81,7 @@ test("Lappeenranta cannot mark an unrecognizable or expired timetable fresh", as
   for (const [options, id] of [
     [{ at: later, shared: summary.replace("jonka jälkeen lippuja saa automaatista korttimaksulla", "eikä automaatti myy lippuja") }, 1],
     [{ at: later, sharedStatus: 404 }, 0],
-    [{ at: new Date("2027-01-23T22:00:00Z") }, 0],
+    [{ at: new Date("2027-01-31T22:00:00Z") }, 0],
     [{ at: new Date("2027-04-03T22:00:00Z") }, 1],
   ]) assert.deepEqual((await collect(good, options)).facilities[id], good.facilities[id]);
 });

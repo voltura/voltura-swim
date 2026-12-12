@@ -50,7 +50,7 @@ export function parseFinnishCityPool(html, source, id) {
     throw new Error("Missing public cash-desk hours or pool exit rule");
   }
   const today = dateIn(source, "Europe/Helsinki");
-  const until = "2027-01-07";
+  const until = "2027-01-31";
   if (today < editionStart || today > until) throw new Error("Finnish city timetable needs review for the next edition");
   const week = Array(7).fill(null);
   const dated = new Map();

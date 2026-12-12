@@ -3,7 +3,7 @@ import { load } from "cheerio";
 export const itakeskusHoursUrl = "https://servicemap.hel.fi/en/unit/41835";
 export const itakeskusPoolId = "fi-itakeskuksen-uimahalli";
 const from = "2026-12-10";
-const to = "2027-01-07";
+const to = "2027-01-31";
 const edition = [
   "Valid for the time being:",
   "– Mon-Wed 6.15-22.00",

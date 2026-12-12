@@ -43,8 +43,8 @@ test("Koskikara tracks dated Christmas and Epiphany ticket times without borrowi
   }
   assert.match(s.hours[0].notes.join(" "),/26.12., 31.12. ja 6.1. kassan lipunmyynti klo 12–16.30; uinti päättyy klo 17.30/);
   assert.equal(span(s,"2026-12-23"),undefined);
-  assert.equal(span(s,"2027-01-07"),undefined);
-  assert.throws(()=>p.parse(fixture,{...source,checkedAt:"2027-01-06T22:00:00Z"},p.id),/edition/);
+  assert.deepEqual(span(s,"2027-01-07"),[[810,1230]]);
+  assert.throws(()=>p.parse(fixture,{...source,checkedAt:"2027-01-31T22:00:00Z"},p.id),/edition/);
   assert.throws(()=>get(fixture.replace(p.url,"https://jamsa.fi/ajankohtaista/tiedotteet/uimahalli-avoinna-myos-paasiaisena/")),/identity/);
 });
 test("Koskikara refuses a changed cutoff or another visible operational notice without treating basin/hidden content as venue status",()=>{

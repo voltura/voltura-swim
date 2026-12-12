@@ -28,7 +28,7 @@ test("Aarresaari honors specific holiday swimming periods, cashier-only closure 
   }
   for(const d of ["2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2027-01-01","2027-01-06","2027-01-10"])
     for(const i of [0,1])assert.deepEqual(span(s,d,i),[],d);
-  assert.equal(span(s,"2027-01-11"),undefined);
+  assert.equal(span(s,"2027-02-01"),undefined);
   assert.equal(s.hours[0].facilityOnly,true);
   assert.equal(s.hours[0].poolLength,undefined);
 });
@@ -59,7 +59,7 @@ test("Aarresaari guards current poster bytes plus operator text, rules and chang
     assert.throws(()=>get(fixture.replace("</main>",s+"</main>")),/competing/);
   }
   assert.doesNotThrow(()=>get(fixture.replace("</main>","<h3>24. joulukuuta</h3><p>Kuntosali suljettu.</p></main>")));
-  assert.throws(()=>p.parse(fixture,{...src,checkedAt:"2027-01-10T22:00:00Z"},p.id,digest),/edition/);
+  assert.throws(()=>p.parse(fixture,{...src,checkedAt:"2027-01-31T22:00:00Z"},p.id,digest),/edition/);
 });
 test("Aarresaari treats an adjacent dated terse poster warning as pool-specific, not a gym warning",()=>{
   const before=html=>fixture.replace('<img src="'+poster+'">',html+'<img src="'+poster+'">');

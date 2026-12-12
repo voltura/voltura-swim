@@ -37,8 +37,9 @@ const rows=[
     "jolloin uimahalli on kokonaan suljettu."]],
 ];
 const dated=[
-  ["2026-12-22",990,1200],["2026-12-26",600,960],["2026-12-29",840,1200],
-  ["2027-01-02",600,960],["2027-01-05",840,1200],["2027-01-07",840,1200],["2027-01-09",600,960],
+  ["2026-12-15",[[690,780],[990,1200]]],["2026-12-17",[[990,1200]]],["2026-12-19",[[600,960]]],
+  ["2026-12-22",[[990,1200]]],["2026-12-26",[[600,960]]],["2026-12-29",[[840,1200]]],
+  ["2027-01-02",[[600,960]]],["2027-01-05",[[840,1200]]],["2027-01-07",[[840,1200]]],["2027-01-09",[[600,960]]],
 ];
 const poolSignal=/uimahall\p{L}*|yleisuint\p{L}*|(?:pool|swimming)\b/iu;
 const alertSignal=/sulje|kiinni|\bauki\b|avoinna|avautu|klo\s*\d|peruttu|keskeytetty|closed|reopen/iu;
@@ -111,7 +112,7 @@ export const piispalaHolidayPool={
           ["Viimeistä sisäänpääsyaikaa ei ole vahvistettu."],
       })),
       exceptions:[
-        ...dated.map(([date,start,end])=>({kind:"swim",label:"Yleisuinti",from:date,to:date,intervals:[{start,end}]})),
+        ...dated.map(([date,slots])=>({kind:"swim",label:"Yleisuinti",from:date,to:date,intervals:slots.map(([start,end])=>({start,end}))})),
         ...names.map(([kind,label])=>({kind,label,from:"2027-01-11",to:"2027-01-15",intervals:[]})),
       ],
       hoursSupplement:{...source,url:pdf+"#page=4"},

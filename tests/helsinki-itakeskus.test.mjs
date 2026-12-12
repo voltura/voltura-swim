@@ -56,7 +56,7 @@ test("Itäkeskus keeps last-good data and timestamps when the source changes or 
   const prior = await refresh(fixture, html);
   const section = prior.facilities[0].sections[0];
   const tomorrow = new Date("2026-12-11T20:59:31.962Z");
-  const expiredLocal = new Date("2027-01-07T22:05:00Z");
+  const expiredLocal = new Date("2027-01-31T22:05:00Z");
   for (const [body, time] of [
     [html.replace("swimming clubs", "public swimmers"), tomorrow],
     [html.replace("Entry until 8:30 pm.", "Entry until 8:00 pm."), tomorrow],
@@ -81,7 +81,7 @@ test("Itäkeskus reviewed facts reach an existing live section even when refresh
   delete old.sources.visit;
   // Metadata has its own check dates and must merge even if the existing
   // live hours timestamp is already newer than the seed.
-  old.sources.hours.checkedAt = "2026-12-10T21:00:00.000Z";
+  old.sources.hours.checkedAt = new Date(Date.parse(old.sources.hours.checkedAt) + 60_000).toISOString();
   old.visit = { notes: ["Preserve a previous visit note."], links: [] };
   const result = await refreshNordicCatalogue(prior, { reviewedSeed, canStartSource: () => false, report: () => {} });
   const section = result.facilities[0].sections[0];
