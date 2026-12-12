@@ -56,7 +56,7 @@ test("Itäkeskus keeps last-good data and timestamps when the source changes or 
   const prior = await refresh(fixture, html);
   const section = prior.facilities[0].sections[0];
   const tomorrow = new Date("2026-12-11T20:59:31.962Z");
-  const expiredLocal = new Date("2027-01-07T22:05:00Z");
+  const expiredLocal = new Date("2027-01-31T22:05:00Z");
   for (const [body, time] of [
     [html.replace("swimming clubs", "public swimmers"), tomorrow],
     [html.replace("Entry until 8:30 pm.", "Entry until 8:00 pm."), tomorrow],

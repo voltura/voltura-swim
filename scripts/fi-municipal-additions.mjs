@@ -20,11 +20,16 @@ function breaks(slots) {
   return slots;
 }
 
-function readPage(html, url, title, selector) {
+function readPage(html, url, title, selector, searchChrome = false) {
   const $ = load(html);
+  // Kuusamo's WordPress search autocomplete puts sr-only role=alert live
+  // regions in the nav; only that reviewed chrome is exempt, opt-in per
+  // venue. Any alert elsewhere (incl. main) still throws.
+  const alerts = $('[role="alert"]').filter((_, e) =>
+    !(searchChrome && $(e).closest("nav .search-form__autocomplete").length));
   if (normalized($("head title").text()) !== title || $('link[rel="canonical"]').length !== 1 ||
       $('link[rel="canonical"]').attr("href")?.replace(/^http:/u,"https:") !== url ||
-      $('meta[http-equiv="refresh" i],[role="alert"]').length) throw Error("Unexpected municipal source at " + url);
+      $('meta[http-equiv="refresh" i]').length || alerts.length) throw Error("Unexpected municipal source at " + url);
   $("script,style,noscript,svg,template,nav,footer,[hidden],[inert],[aria-hidden=true i]").remove();
   $("[style]").filter((_,e)=>/display\s*:\s*none|visibility\s*:\s*hidden/iu.test(e.attribs.style)).remove();
   const el = $(selector);
@@ -68,15 +73,15 @@ function programme(source, through, week, hours, changes, supplement) {
   return {hours:groups,exceptions,...(supplement && {hoursSupplement:{url:supplement,checkedAt:source.checkedAt}})};
 }
 const standard = range => [earlier(periods(range),30),earlier(periods(range),60)];
-function pool({id,url,title,selector="main",through=winterEnd,read,...extras}) {
+function pool({id,url,title,selector="main",through=winterEnd,searchChrome,environment="indoor",read,...extras}) {
   return {
     id,url,through,...extras,
-    matches:(facility,section)=>facility.sections[0]===section && section.environment==="indoor" &&
+    matches:(facility,section)=>facility.sections[0]===section && section.environment===environment &&
       section.id===id && section.sources.hours.url===url,
     parse(html,source,key,extra) {
       assertEdition(source,through);
       if (key!==id || source.url!==url || dateIn(source)<"2026-12-11") throw Error("Wrong municipal pool or edition");
-      return read(readPage(html,url,title,selector),source,through,extra);
+      return read(readPage(html,url,title,selector,searchChrome),source,through,extra);
     },
     ownsPrevious(section,result,now) {
       if (section.closure || Date.parse(section.sources.hours.checkedAt)>+new Date(now) ||
@@ -90,7 +95,7 @@ function pool({id,url,title,selector="main",through=winterEnd,read,...extras}) {
 }
 
 const jarvenpaa = pool({
-  id:"fi-jarvenpaan-uimahalli",title:"Uimahalli | Järvenpää",selector:"#content",through:"2027-01-01",
+  id:"fi-jarvenpaan-uimahalli",title:"Uimahalli | Järvenpää",selector:"#content",through:"2027-01-31",
   url:"https://www.jarvenpaa.fi/vapaa-aika-ja-harrastaminen/liikunta-ja-ulkoilu/liikunta-ja-ulkoilupaikat/uimahalli",
   read({text},source,through) {
     requireCopy(text.replace("Liukumäki on suljettu vaurioiden vuoksi.",""),[
@@ -101,13 +106,13 @@ const jarvenpaa = pool({
     ]);
     return programme(source,through,["6-21","6-21","6-21","6-21","8-21","9-18","9-18"],
       range=>[earlier(periods(range),range==="9-18"?30:20),earlier(periods(range),30)],
-      [[23,23,"?"],[24,26],[27,31,"9-18"],[1,1]]);
+      [[23,23,"?"],[24,26],[27,31,"9-18"],[1,1],[6,6,"9-18"]]);
   },
 });
 
 const kankaanpaaExtra = "https://www.kankaanpaa.fi/kulttuuri-liikunta-ja-nuoriso/liikunta/poikkeusaukioloajat/";
 const kankaanpaa = pool({
-  id:"fi-kankaanpaan-uimahalli",title:"Uimahalli - Kankaanpään kaupunki",selector:".content",
+  id:"fi-kankaanpaan-uimahalli",title:"Uimahalli - Kankaanpään kaupunki",selector:".content",through:"2027-01-31",
   url:"https://www.kankaanpaa.fi/kulttuuri-liikunta-ja-nuoriso/liikunta/uimahalli/",extraUrl:kankaanpaaExtra,
   read({text},source,through,extra) {
     requireCopy(text,["ponkku on kiinni tiistaisin ja torstaisin","Kassa suljettu arkisin kello 11 – 11.20 sekä 17 – 17.20.",
@@ -129,7 +134,7 @@ const kankaanpaa = pool({
 });
 
 const narpio = pool({
-  id:"fi-narpion-uimahalli",title:"Uimahalli - Närpes stad / Närpiön kaupunki",
+  id:"fi-narpion-uimahalli",title:"Uimahalli - Närpes stad / Närpiön kaupunki",through:"2027-01-31",
   url:"https://www.narpes.fi/fi/kulttuuri-vapaa-aika-ja-nuoriso/liikunta-ja-ulkoilu/uimahalli/",
   read({el},source,through) {
     requireCopy(clean(el.find("article.page").text()),[
@@ -172,29 +177,40 @@ const harjavaltaImages=[
   ["https://www.harjavalta.fi/wp-content/uploads/2026/09/2026-SYKSY-HUOMIOITAVAT-AUKIOLOAJAT-1024x1024.png","185037774f96fb9287720f2e5ca8b502882f84d2f1f7145a0cdf13d6530fc363"],
   ["https://www.harjavalta.fi/wp-content/uploads/2026/09/2027-KEVAT-HUOMIOITAVAT-AUKIOLOAJAT-1024x1024.png","1af475762f62211719978ba487e6dd3c54f78ed964b96141447408756478437e"],
 ];
+// Spring poster (hash-pinned above, transcribed 2026-12-12) proves the
+// edition to summer break end 2027-08-08: Easter 26.-27.3. 10-16,
+// 28.-29.3. closed, 30.4.-1.5. closed, 6.5. and 9.5. 10-16, summer
+// break closed 14.6.-8.8.2027. Recheck late July 2027 for autumn.
 const harjavalta=pool({
-  id:"fi-harjavallan-uimahalli",title:"Aukioloajat - Harjavallan kaupunki",
+  id:"fi-harjavallan-uimahalli",title:"Aukioloajat - Harjavallan kaupunki",through:"2027-08-08",
   url:"https://www.harjavalta.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-uimahalli/aukioloajat/",
   extra:({fetchImpl})=>posters(harjavaltaImages,fetchImpl),
   read(page,source,through,proof) {
     linked(page,source.url,harjavaltaImages,proof);
     const text=page.text.split("Kuntosali")[0];
     requireCopy(text,["Lipunmyynti sulkeutuu tuntia ennen sulkemista.","Uintiaika päättyy 30 min ennen sulkemista."]);
-    return programme(source,through,weekdays(text,"Aukioloajat Uimahalli","klo"),standard,
+    const result=programme(source,through,weekdays(text,"Aukioloajat Uimahalli","klo"),standard,
       [[21,27],[28,28,"14-20"],[29,29,"6-20"],[30,30,"8-20"],[31,1],[6,6,"10-16"]]);
+    for (const [from,to,range] of [["2027-03-26","2027-03-27","10-16"],["2027-03-28","2027-03-29",""],
+        ["2027-04-30","2027-05-01",""],["2027-05-06","2027-05-06","10-16"],
+        ["2027-05-09","2027-05-09","10-16"],["2027-06-14","2027-08-08",""]]) {
+      const slots=range?standard(range):[[],[]];
+      ["swim","entry"].forEach((kind,i)=>result.exceptions.push({from,to,kind,intervals:slots[i]}));
+    }
+    return result;
   },
 });
 
 const isokyroNews="https://isokyro.fi/hyvinvointi-ja-vapaa-aika/vapaa-aika/uimahalli-parske/ajankohtaista/";
 const isokyroImages=[["https://isokyro.fi/images/kuvapankki/large/joulu-ja-vuodenvaihde-2026_13853.jpg","fc8d5b7a3af073e89a2ad325d003a2a69ccc3b1801c4dc3329e2c4da077e4aa6"]];
 const isokyro=pool({
-  id:"fi-isonkyron-uimahalli",title:"Aukioloajat ja maksut - Isokyrö",
+  id:"fi-isonkyron-uimahalli",title:"Aukioloajat ja maksut - Isokyrö",through:"2027-01-31",
   url:"https://isokyro.fi/hyvinvointi-ja-vapaa-aika/vapaa-aika/uimahalli-parske/aukioloajat-ja-maksut/",
   async extra({fetchImpl}) {
     const page=readPage(await fetchNordicSource(isokyroNews,{fetchImpl}),isokyroNews,"Ajankohtaista - Isokyrö","main");
     linked(page,isokyroNews,isokyroImages,await posters(isokyroImages,fetchImpl));
     requireCopy(page.text,["Uimahallin joulu ja vuodenvaihde","Tiistaisin suljetaan klo 18","Perjantaisin avataan vasta klo 15",
-      "8.12. saakka.","2.12. saakka klo 16","2.12. saakka 14.30"]);
+      "Vauvauinti jatkuu tammikuussa.","JUMPAT JA KERHOT JOULUTAUOLLA!"]);
     return checked;
   },
   read({text},source,through,proof) {
@@ -216,7 +232,7 @@ const haapavesiImages=[
   ["https://haapavesi.fi/sites/default/files/Uimahalli%20avoinna%20seuraavina%20sunnuntaina%20-26-27.png","8d33bdad392a533966cd05118c464ea5a2dcbb9d0790a1c9cc2d6cfe3f6ef667"],
 ];
 const haapavesi=pool({
-  id:"fi-haapaveden-uimahalli",url:"https://haapavesi.fi/uimahalli",title:"Uimahalli | Haapavesi",selector:".main-content",
+  id:"fi-haapaveden-uimahalli",url:"https://haapavesi.fi/uimahalli",title:"Uimahalli | Haapavesi",selector:".main-content",through:"2027-01-31",
   extra:({fetchImpl})=>posters(haapavesiImages,fetchImpl),
   read(page,source,through,proof) {
     linked(page,source.url,haapavesiImages,proof);
@@ -265,7 +281,7 @@ async function keravaPage({fetchImpl}) {
 }
 
 const kerava=pool({
-  id:"fi-keravan-uimahalli",title:"Uimahalli - Kerava",url:keravaUrl,fetch:keravaPage,
+  id:"fi-keravan-uimahalli",title:"Uimahalli - Kerava",url:keravaUrl,fetch:keravaPage,through:"2027-01-31",
   read({text},source,through) {
     requireCopy(text,["Lipunmyynti ja sisäänpääsy uimaan ja kuntosalille päättyvät tunti ennen sulkemista.",
       "Uintiaika päättyy 30 minuuttia ennen sulkemisaikaa.",
@@ -275,4 +291,459 @@ const kerava=pool({
   },
 });
 
-export const municipalAdditions=[jarvenpaa,kankaanpaa,narpio,harjavalta,isokyro,haapavesi,kerava];
+
+// Imatra verified live 2026-12-12. The page legitimately contains other
+// suljettu/poikkeavat text, so both timetable blocks are pinned as exact
+// normalised segments instead of requireCopy. Entry is the gate cutoff
+// (-45 min), not the shorter kassa hours; the lobby machine sells tickets.
+// Through stays at winterEnd: spring exceptions are not published yet.
+const imatra=pool({
+  id:"fi-imatran-uimahalli",title:"Uimahalli ja urheilutalo | Imatran kaupunki",through:"2027-01-31",
+  url:"https://www.imatra.fi/kulttuuri-ja-liikunta/liikunta/sisaliikuntapaikat/uimahalli-ja-urheilutalo",
+  read({text},source,through) {
+    const segment=(from,to)=>{
+      const a=text.indexOf(from),b=text.indexOf(to,a);
+      if(a<0||b<0||text.indexOf(from,a+1)>=0) throw Error("Imatra timetable segment changed: "+from);
+      return text.slice(a,b).trim();
+    };
+    if(segment("Uimahallin aukioloajat (allasajat)","Lasten uimakoulut")!==
+      "Uimahallin aukioloajat (allasajat) 31.8.2026-25.4.2027 maanantai klo 8.00-19.45 tiistai klo 10.00-19.45 keskiviikko klo 8.00-19.45 torstai klo 8.00-19.45 perjantai klo 8.00-18.45 lauantai klo 10.00-15.30 sunnuntai klo 10.00-15.30 Huom! Miesten höyrysauna on suljettu vian takia. Portit sulkeutuvat 45 min ennen sulkemisaikaa, jonka jälkeen uimahalliin ei pääse. Poikkeavat aukioloajat uimahalli keskiviikko 23.12 klo 7.00-15.00 (allasaika) torstai-lauantai 24.12-26.12 suljettu torstai 31.12 8.00-15.00 (allasaika) perjantai 1.1.2027 suljettu tiistai-keskiviikko 5.1.-6.1.2027 suljettu")
+      throw Error("Imatra swim timetable changed");
+    if(segment("Urheilutalo ja kuntosali aukioloajat","Kuntosalissa ryhmiä")!==
+      "Urheilutalo ja kuntosali aukioloajat 31.8.2026-25.4.2027 maanantai-torstai klo 8.00-21.30 perjantai klo 8.00-20.00 lauantai klo 10.00-17.30 sunnuntai klo 10.00-17.30 Suorituspaikat suljetaan 1/2 h ennen sulkemisaikaa. Poikkeavat aukioloajat urheilutalo keskiviikko 23.12 klo 7.00-16.00 torstai-lauantai 24.12-26.12 suljettu torstai 31.12 8.00-16.00 perjantai 1.1.2027 suljettu tiistai-keskiviikko 5.1.-6.1.2027 suljettu Suorituspaikat suljetaan 1/2 h ennen sulkemisaikaa.")
+      throw Error("Imatra gym timetable changed");
+    const result=programme(source,through,
+      ["8-19.45","10-19.45","8-19.45","8-19.45","8-18.45","10-15.30","10-15.30"],
+      range=>[periods(range),earlier(periods(range),45)],
+      [[23,23,"7-15"],[24,26],[31,31,"8-15"],[1,1],[5,6]]);
+    result.hours[1].label="Sisäänpääsy"; // gate cutoff, not kassa hours
+    result.hours.push({kind:"gym",label:"Kuntosali",source,validFrom:"2026-12-11",validTo:through,
+      week:["8-21.30","8-21.30","8-21.30","8-21.30","8-20","10-17.30","10-17.30"]
+        .map(range=>earlier(periods(range),30)),notes:[]});
+    for(const [start,end,range] of [[23,23,"7-16"],[24,26],[31,31,"8-16"],[1,1],[5,6]])
+      result.exceptions.push({from:day(start),to:day(end),kind:"gym",
+        intervals:range?earlier(periods(range),30):[]});
+    return result;
+  },
+});
+
+// Varsinais-Suomi verified live 2026-12-11. Exact segment pins (Imatra
+// precedent): these pages carry other suljettu/reservation text, so
+// requireCopy would false-positive. Paimio raw title/canonical/segment
+// unverified (site returned 500 from the build VM; content from the
+// 23:19 UTC crawl) — fail-closed until first successful fetch confirms.
+function pinned(text,from,to,expected,name) {
+  const a=text.indexOf(from),b=text.indexOf(to,a);
+  if(a<0||b<0||text.indexOf(from,a+1)>=0 ||
+     text.slice(a,b+to.length)!==expected)
+    throw Error(name+" timetable segment changed");
+}
+
+const raisio=pool({
+  id:"fi-raision-uintikeskus-ulpukka",title:"Uintikeskus Ulpukka (uimahalli) | Raisio",through:"2027-01-31",
+  url:"https://raisio.fi/fi/ulpukka",
+  read({text},source,through) {
+    pinned(text,"Aukioloajat ma, ti","6.1. avoinna klo 11-18",
+      "Aukioloajat ma, ti, to ja pe klo 6-21 ke klo 11-21 la ja su klo 11-18 (terapia-allas klo. 11.30-) Palvelupiste suljetaan tuntia aikaisemmin. Uinti-ja kuntosaliaika päättyy 30 min ennen uimahallin sulkeutumista. _ Poikkeusaukioloajat 10.12. suljetaan klo 17, palvelupiste klo 16, IKM loppukilpailut 11.-13.12. suljettu, IKM loppukilpailut 16.-17.12. suljettu, huolto 23.12. suljetaan klo 18, aatonaatto 24.-26.12. suljettu, joulu 31.12. suljetaan klo 18 1.1.2027. suljettu, uusi vuosi 5.1. suljetaan klo 18, aatto 6.1. avoinna klo 11-18",
+      "Raisio");
+    // Early-close days state only the closing; opening is the normal one.
+    return programme(source,through,["6-21","6-21","11-21","6-21","6-21","11-18","11-18"],standard,
+      [[11,13],[16,17],[23,23,"11-18"],[24,26],[31,31,"6-18"],[1,1],[5,5,"6-18"],[6,6,"11-18"]]);
+  },
+});
+
+const paimio=pool({
+  id:"fi-paimion-uimahalli-solina",title:"Aukioloajat ja yhteystiedot - Paimio",through:"2027-01-31",
+  url:"https://www.paimio.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/uimahalli-solina/aukioloajat-ja-yhteystiedot/",
+  read({text},source,through) {
+    pinned(text,"POIKKEUSAIKATAULU SYKSY 2026","poistuttava 30 min ennen aukioloajan päättymistä",
+      "POIKKEUSAIKATAULU SYKSY 2026 SU 6.12. SULJETTU, itsenäisyyspäivä KE 23.-LA 26.12. SULJETTU, joululoma TO 31.12. SULJETAAN KLO 17, uudenvuoden aatto PE 1.1.2027 SULJETTU, uudenvuoden päivä KE 6.1.2027 SULJETTU, loppiainen ma klo 8-21 vesijumpan takia allastilat sulkeutuvat muulta käytöltä klo 19.30 ti klo 6-21 ke klo 12-21 to 6-21 kuntosalilla varattu vakiovuorojen ohjauksille klo 8.00-15.00 vesijumpan takia allastilat sulkeutuvat muulta käytöltä klo 19.30 pe 9-21 la 12-18 kuntosalille pääsee jo klo 10 klo 10-12 allastilat varattu opetuskäyttöön su 12-17 kuntosalille pääsee jo klo 10 klo 10-12 allastilat varattu opetuskäyttöön klo 12-13 opetusallas on varattu Energiabuusterin ryhmiä varten (16.8.-4.1026) Ulko-ovet ja kassa suljetaan 60 min ennen aukioloajan päättymistä. Kuntosalilta ja altailta on poistuttava 30 min ennen aukioloajan päättymistä",
+      "Paimio");
+    // Mon/Thu pools close to other use at 19.30 (vesijumppa); desk/gym
+    // keep the -60/-30 rules. 31.12 states only the 17.00 closing.
+    return programme(source,through,["8-21","6-21","12-21","6-21","9-21","12-18","12-17"],
+      (range,i)=>i===0||i===3
+        ? [periods(range.replace("-21","-19.30")),earlier(periods(range),60)]
+        : standard(range),
+      [[23,26],[31,31,"9-17"],[1,1],[6,6]]);
+  },
+});
+
+const mynamaki=pool({
+  id:"fi-mynamaen-uimahalli",title:"Uimahalli | Mynämäki",through:"2027-01-31",
+  url:"https://www.mynamaki.fi/vapaa-aika-ja-kulttuuri/liikunta/uimahalli/",
+  read({text},source,through) {
+    pinned(text,"Uimahallin syksy 2026","(HSM alkaa vko 4)",
+      "Uimahallin syksy 2026 HUOM!! Uimahallin ovi sekä kassapalvelut sulkeutuvat aina tunti ennen sulkemisaikaa Kuntosalikortteja voi ladata hallilla kassan aukioloaikojen puitteissa Aukioloajat 18.8. alkaen: Ma klo 14.00-21.00 (Huom! Yleisöuintiaika alkaa klo 15.30 koululaiskerhon vuoksi) Ti klo 14.00-20.00 Ke klo 13.30-18.30 To aamu-uinti klo 6.15-8.30, yleisöuinti klo 16.00-18.00 Pe klo 13.00-20.00 (Huom! Parillisilla viikoilla, parittomat perjantait halli on suljettu) Pace-sali on avoinna uimahallin aukioloaikojen puitteissa. Sali on vapaasti käytössä ohjattujen ryhmien välisenä aikana. Katso ohjatut ryhmät tästä linkistä. Viimeiset ohjatut ryhmät viikolla 50. Vuonna 2027 ryhmät alkavat viikolla 3, (HSM vko 4). Kynttiläuinnit: Pe 27.11. klo 17.00-19.30 , ja ke 16.12. klo 17.00-19.30 Vesipeuhu lapsille ja perheille joka tiistai klo 16.15-18.00 ja perjantaisin parillisilla viikoilla klo 17.00-18.30. Uimataidottomat lapset huoltajan seurassa. Altaassa isot vesilelut vapaasti käytettävissä. Halli jää joulutauolle 17.12.2026.-6.1.2027. Kevät 2027 aukioloajat: Vko 1: To ja Pe halli auki klo 11-17 Vko 2: Ma 14-20 Ti 14-20 Ke 13.30-18.30 (klo 17-18 kinkunsulatusvesijumppa) To 6.15-14 Pe suljettu Vko 3 normaalit aukiolot, ohjatut ryhmät alkavat. (HSM alkaa vko 4)",
+      "Mynämäki");
+    // No pool-exit offset is published: swim ends at hall close, entry
+    // (door+cash) -60. Friday is even-ISO-week only: forced closed in
+    // the week, opened by the dated 11.12 record (week 50); later
+    // Fridays in the window fall in the Christmas break. Spring
+    // weeks 1-2 and the even-week Friday 29.1. are dated below;
+    // re-review before the 2027-01-31 edition end.
+    const result=programme(source,through,
+      ["14-21","14-20","13.30-18.30","6.15-8.30/16-18","","",""],
+      (range,i)=>i===0
+        ? [periods("15.30-21"),periods("15.30-20")]
+        : [periods(range),earlier(periods(range),60)],
+      [[11,11,"13-20"],[17,6]]);
+    // Spring week 1: hall 11-17 Thu 7.1 and Fri 8.1.2027 (day() cannot
+    // express January dates past the 6th, so push explicit dates).
+    for (const date of ["2027-01-07","2027-01-08"]) {
+      result.exceptions.push({from:date,to:date,kind:"swim",intervals:periods("11-17")});
+      result.exceptions.push({from:date,to:date,kind:"entry",intervals:periods("11-16")});
+    }
+    // Spring week 2 (11.-15.1.): Mon close 20.00 (15.30 swim start kept,
+    // not restated), Thu continuous 6.15-14; Tue/Wed/Fri already match
+    // the week. Week 3+ normal; Fri 29.1. is an even week, so open.
+    for (const [date,swim,entry] of [["2027-01-11","15.30-20","15.30-19"],
+        ["2027-01-14","6.15-14","6.15-13"],["2027-01-29","13-20","13-19"]]) {
+      result.exceptions.push({from:date,to:date,kind:"swim",intervals:periods(swim)});
+      result.exceptions.push({from:date,to:date,kind:"entry",intervals:periods(entry)});
+    }
+    return result;
+  },
+});
+
+const laitila=pool({
+  id:"fi-laitilan-uimahalli",title:"Uimahalli - Laitila",through:"2027-01-31",
+  url:"https://www.laitila.fi/kulttuuri-ja-vapaa-aika/liikunta/sisaliikuntatilat/uimahalli/",
+  read({text},source,through) {
+    pinned(text,"Aukioloajat JOULU-JA TAMMIKUUN","Uintiaika päättyy 30 min ennen sulkemisaikaa.",
+      "Aukioloajat JOULU-JA TAMMIKUUN 2026-2027 POIKKEUSAUKIOLOT 2026 Su 6.12. Suljettu Pe 18.12. Suljettu Ke 23.12. klo 06.00-14.00 To-su 24.-27.12. Suljettu Ke 30.12. klo 06.00-14.00 To 31.12. klo 10.00-17.00 2027 Pe 01.01. Suljettu Ti 05.01. klo 14.00-18.00 Ke 06.01. Suljettu Uimahallin aukiolo 31.8.2026 alkaen: maanantai 14.00-21.00 tiistai 14.00-21.00 keskiviikko 06.00-08.30 & 14.00-21.00 torstai 14.00-21.00 perjantai 14.00-21.00 lauantai 12.00-17.00 sunnuntai 12.00-17.00 Uintiaika päättyy 30 min ennen sulkemisaikaa.",
+      "Laitila");
+    // Swim -30 is stated; no entry/desk cutoff is published, so the
+    // entry group is dropped (UI shows entry unknown), never guessed.
+    const result=programme(source,through,
+      ["14-21","14-21","6-8.30/14-21","14-21","14-21","12-17","12-17"],
+      range=>[earlier(periods(range),30),[]],
+      [[18,18],[23,23,"6-14"],[24,27],[30,30,"6-14"],[31,31,"10-17"],
+       [1,1],[5,5,"14-18"],[6,6]]);
+    result.hours=result.hours.filter(g=>g.kind==="swim");
+    result.exceptions=result.exceptions.filter(e=>e.kind==="swim");
+    return result;
+  },
+});
+
+// Kuusamo verified live 2026-12-12. Printed end is the changing-room exit
+// deadline; allasosasto (swim) closes 15 min earlier. No pool last-entry
+// time is published (kassa hours + card entry after desk closes), so
+// swim-only with notes. Christmas: the pool-specific block governs; the
+// generic holiday list matches the gym/hall block (centre-level) and is
+// pinned so a change forces re-review of the conflict.
+const kuusamo=pool({
+  id:"fi-kuusamon-uimahalli",title:"Liikuntakeskuksen aukioloajat - Kuusamo",searchChrome:true,through:"2027-01-31",
+  url:"https://www.kuusamo.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntakeskus/liikuntakeskuksen-aukioloajat/",
+  read({text},source,through) {
+    for (const pin of [
+      "KE 23.12 avoinna klo 7-15.45 TO 24.12 suljettu, jouluaatto PE 25.12 suljettu, joulupäivä LA-SU 26.-27.12 avoinna klo 10-17.45 TO 31.12 avoinna klo 7-15.45 PE 1.1 suljettu KE 6.1 klo 10-17.45",
+      "Ovet ja kassa suljetaan tuntia aiemmin 1.1. suljettu 6.1. avoinna klo 10-18",
+      "23.12. avoinna klo 7-16 24.-25.12. suljettu 26.12. avoinna klo 10-18 31.12. avoinna klo 7-16",
+      "Palvelupisteen/kassan poikkeavat aukioloajat: KE 23.12 avoinna klo 7-15.00",
+      "Palvelupisteen normaalit aukioloajat: ma-pe klo 7-20 la-su klo 10-17 Palvelupisteen ollessa suljettu sisäänpääsy vain omalla voimassa olevalla kausi-tai sarjakortilla.",
+      "Saunat ovat avoinna uimahallin aukioloaikojen mukaisesti.",
+      "Uimahalli ja saunat ma klo 9-19.45** ti-pe klo 7-19.45** la ja su klo 10-17.45 Allasosasto suljetaan 15 minuuttia aiemmin. Puku-ja pesutiloista on poistuttava ma-pe klo 19.45 ja viikonloppuisin klo 17.45 mennessä",
+      "**Huomioithan, että altaat ovat kouluaikoina arkipäivisin koulujen opetuskäytössä ja siellä voi olla aikoja jolloin allasosasto on muilta asiakkailta suljettu.",
+      "Pieni allas on varattu opetuskäyttöön kouluaikoina pääsääntöisesti ma-pe klo 9-12.30",
+      "*Lisäksi pieni allas on varattu vauvauintiin torstaisin (ei 24.12-21.1) klo 13.30-17.15. ja varattu sunnuntaisin klo 17.00-17.30.",
+    ]) if (text.split(pin).length !== 2) throw Error("Kuusamo timetable changed near " + pin.slice(0, 42));
+    const result=programme(source,through,
+      ["9-19.45","7-19.45","7-19.45","7-19.45","7-19.45","10-17.45","10-17.45"],
+      range=>[earlier(periods(range),15),[]],
+      [[23,23,"7-15.45"],[24,25],[26,27,"10-17.45"],[31,31,"7-15.45"],[1,1],[6,6,"10-17.45"]]);
+    result.hours=result.hours.filter(group=>group.kind==="swim");
+    result.exceptions=result.exceptions.filter(item=>item.kind==="swim");
+    result.hours[0].notes=[
+      "Allasosasto suljetaan 15 minuuttia ennen uimahallin sulkemisaikaa. Puku- ja pesutiloista on poistuttava ma–pe klo 19.45 ja viikonloppuisin klo 17.45 mennessä. Viimeistä sisäänpääsyaikaa ei ole vahvistettu.",
+      "Saunat ovat avoinna uimahallin aukioloaikojen mukaisesti.",
+      "Kouluaikoina altaat ovat arkipäivisin koulujen opetuskäytössä ja allasosasto voi olla aikoina suljettu muilta asiakkailta; pieni allas on pääsääntöisesti varattu opetuskäyttöön ma–pe klo 9–12.30. Ratakohtainen tilanne Julius-varausjärjestelmässä.",
+      "Pieni allas on varattu vauvauintiin torstaisin klo 13.30–17.15 (ei 24.12.–21.1.) ja sunnuntaisin klo 17.00–17.30.",
+      "Palvelupiste/kassa on normaalisti avoinna ma–pe klo 7–20 ja la–su klo 10–17; palvelupisteen ollessa suljettu sisäänpääsy vain omalla voimassa olevalla kausi- tai sarjakortilla.",
+    ];
+    return result;
+  },
+});
+
+// Lappi verified live 2026-12-12 (raw title/canonical/h1/main).
+// Kemi printed yleisöuintiaika is the swim time; no last-entry time is
+// published (kassa hours cover the gym too), so swim-only with notes.
+// Christmas lives on the city notice (extraUrl): its 7-15 is hall
+// hours (kassa/gym close 14), swim ends 14.30 by the venue page's own
+// -30 rule. The 12.12 competition closure is pinned from the news
+// block in main; date-aware after 12.12 (clean rotation accepted).
+const kemiExtra="https://www.kemi.fi/tiedotteet/kaupungin-toimipisteiden-aukiolot-joulun-aikaan-2026-ja-vuoden-vaihteessa/";
+const kemi=pool({
+  id:"fi-kemin-uimahalli",title:"Uimahalli | Kemi",extraUrl:kemiExtra,through:"2027-01-31",
+  url:"https://www.kemi.fi/vapaa-aika-ja-kulttuuri/liikunta-ja-luonto/uimahalli/",
+  read({text},source,through,extra) {
+    pinned(text,"Aukioloajat Allasosasto yleisöuintiaika:","Hinnasto Tästä linkistä hinnastosivulle",
+      "Aukioloajat Allasosasto yleisöuintiaika: Maanantai 7.00-20.30 Tiistai 7.00-20.30 Keskiviikko 7.00-20.30 Torstai 7.00-20.30 Perjantai 7.00-20.30 Lauantai 12.00-16.30 Sunnuntai 9.00-16.30 Yleisöuinti päättyy arkisin klo 20.30 ja viikonloppuisin klo 16.30. Allasosastoa käyttävät uimaseurat yleisöuintiajan ulkopuolella maanantaista torstaihin kello 21.30 saakka. Näiden käyttäjien uintiaika jatkuu yleisöuintiajan päättymisen jälkeen. Kassa ja kuntosali avoinna: Arkisin 7.00-20.30 Lauantaisin ja sunnuntaisin 9.00-16.00 Poikkeavat aukioloajat Muutoksia aukioloajoissa: uimahalli on suljettuna 6.12.2026 Uimahallin henkilöstön palaveripäivinä aamupäivän uintiaika on kello 7.00-12.30 halli on suljettu kello 13.00-15.00 loppupäivän aukioloaika on kello 15.00-21.00 ja ikääntyvien vesijumppa on poikkeuksellisesti jo kello 12.00. Palaveripäivät syyskaudella 2026 Keskiviikot 9.9., 7.10., 11.11, ja 9.12. Hinnasto Tästä linkistä hinnastosivulle",
+      "Kemi");
+    // The news list rotates; the 12.12 competition item is operative
+    // only through 2026-12-12. On/before that day its exact pin is
+    // required (absence would publish an open Saturday). After it, a
+    // clean rotation must not stop the refresh, but a replacement
+    // operative item still fails closed for re-review. The past
+    // closure exception/note stay as history.
+    const news="Ajankohtaista uimahallista 9.12.2026 Lauantaina 12.12.2026 uimahalli kilpakäytössä Lauantaina 12.12.2026 uimahallissa mitellään nopeudesta ja taidoista, joten koko halli on varattu kilpauimareiden käyttöön. Uimahalli…";
+    const at=text.indexOf("Ajankohtaista uimahallista");
+    if (at<0 || !text.startsWith(news,at)) {
+      if (dateIn(source)<="2026-12-12")
+        throw Error("Kemi competition news missing before 12.12.2026");
+      if (at>=0 && /kilpakäytössä|varattu|suljettu|suljettuna|kiinni|peruttu/iu
+          .test(text.slice(at,at+1200)))
+        throw Error("Kemi competition news changed");
+    }
+    for (const pin of ["Uimahallin sulkeutuessa uintiaika päättyy 30 minuuttia aiemmin.",
+        "Uimahallin käyttöaika on 2 tuntia. Se sisältää uimahallin allasosaston ja kuntosalin vapaan käytön."])
+      if (text.split(pin).length!==2) throw Error("Kemi rule changed near "+pin.slice(0,42));
+    const notice=readPage(extra,kemiExtra,
+      "Kaupungin toimipisteiden aukiolot joulun aikaan 2026 ja vuoden vaihteessa | Kemi","main");
+    if (notice.text.split("Muina aikoina ovat voimassa kunkin paikan normaaliaikataulut.").length!==2)
+      throw Error("Kemi Christmas notice changed");
+    pinned(notice.text,"Uimahalli Uimahalli on auki","Kemi Areena",
+      "Uimahalli Uimahalli on auki normaalin aikataulun mukaan lukuun ottamatta seuraavia aikoja: 23.12. kello 7-15, kassa ja kuntosali suljetaan kello 14 24.12.-27.12. suljettu 31.12. kello 7-15, kassa ja kuntosali suljetaan kello 14 1.1. suljettu 6.1. suljettu Uimahallin normaalit aukioloajat Kemi Areena",
+      "Kemi Christmas");
+    const result=programme(source,through,
+      ["7-20.30","7-20.30","7-20.30","7-20.30","7-20.30","12-16.30","9-16.30"],
+      range=>[periods(range),[]],
+      [[12,12],[23,23,"7-14.30"],[24,27],[31,31,"7-14.30"],[1,1],[6,6]],kemiExtra);
+    result.hours=result.hours.filter(g=>g.kind==="swim");
+    result.exceptions=result.exceptions.filter(e=>e.kind==="swim");
+    result.hours[0].notes=[
+      "Kassa ja kuntosali avoinna arkisin klo 7–20.30, lauantaisin ja sunnuntaisin klo 9–16. Viimeistä sisäänpääsyaikaa ei ole vahvistettu.",
+      "Uimahallin käyttöaika on 2 tuntia (allasosasto ja kuntosali).",
+      "Lauantaina 12.12.2026 koko halli on varattu kilpauimareiden käyttöön.",
+    ];
+    return result;
+  },
+});
+
+// Utsjoki: Mon/Wed/Thu only; printed range is the swim time, kassa
+// (entry) closes 30 min before. March closures pinned for re-review.
+const utsjoki=pool({
+  id:"fi-utsjoen-uimahalli",title:"Utsjoen uimahalli | Utsjoki",through:"2027-03-29",
+  url:"https://www.utsjoki.fi/vapaa-aika-ja-hyvinvointi/liikuntapaikat/uimahalli/",
+  read({text},source,through) {
+    // The 12.12 extra opening rotates off after the day; accept its
+    // absence only then. A changed/replacement extra opening throws.
+    pinned(text,"Aukioloajat 24.8.2026 alkaen","Hinnasto",
+      "Aukioloajat 24.8.2026 alkaen Maanantai 15-20 Keskiviikko 14-18 Torstai 16-19 POIKKEUKSET: "+
+      (dateIn(source)>"2026-12-12" && !text.includes("Ylimääräinen aukiolo") ? "" :
+        "Ylimääräinen aukiolo: la 12.12.2026 klo 14-18. ")+
+      "Uimahalli on suljettu 21.12.2026-3.1.2027 (joulu-& uudenvuodenviikko) Uimahalli on suljettu 6.1.2027 (loppiainen) Uimahalli on suljettu 17.3.2027 Uimahalli on suljettu 26.-29.3.2027 (pääsiäinen) Hinnasto",
+      "Utsjoki");
+    if (text.split("Uimahallin kassa suljetaan puoli tuntia ennen sulkemista.").length!==2)
+      throw Error("Utsjoki kassa rule changed");
+    const result=programme(source,through,
+      ["15-20","","14-18","16-19","","",""],
+      range=>[periods(range),earlier(periods(range),30)],
+      [[12,12,"14-18"],[21,3],[6,6]]);
+    for (const [from,to] of [["2027-03-17","2027-03-17"],["2027-03-26","2027-03-29"]])
+      for (const kind of ["swim","entry"])
+        result.exceptions.push({from,to,kind,intervals:[]});
+    return result;
+  },
+});
+
+// Riihimäki verified live 2026-12-12 (raw title/canonical/h1/main).
+// Printed middle column is swim time; kassa closes 1 h before hall,
+// swim 30 min before, so entry ends 30 min before swim. Exception
+// ranges are swim times (printed hall 10-18 -> swim 10-17.30).
+// 5.12/6.12 already past validFrom; 23.1.2027 competition closure is
+// beyond through and inexpressible via day() — re-review on extension.
+const riihimaki=pool({
+  id:"fi-riihimaen-uimahalli",title:"Uimahalli - Riihimäki",through:"2027-01-31",
+  url:"https://www.riihimaki.fi/ela-ja-voi-hyvin/liikunta/sisaliikuntapaikat/uimahalli/",
+  read({text},source,through) {
+    pinned(text,"Kassa ja kahvio avoinna","Poikkeavat aukioloajat ja tapahtumat",
+      "Kassa ja kahvio avoinna Uinti-ja kuntosali avoinna Uimahalli avoinna "+
+      "Maanantai 6-20 6-20.30 6-21 Tiistai 10-20 10-20.30 10-21 Keskiviikko 6-20 6-20.30 6-21 "+
+      "Torstai 6-20 6-20.30 6-21 Perjantai 6-20 6-20.30 6-21 Lauantai 10-17 10-17.30 10-18 "+
+      "Sunnuntai 10-17 10-17.30 10-18 Poikkeavat aukioloajat ja tapahtumat",
+      "Riihimäki");
+    pinned(text,"Itsenäisyyspäivän aattona","Loppiaisena 6. tammikuuta 2027 olemme avoinna kello 10-18",
+      "Itsenäisyyspäivän aattona 5. joulukuuta olemme avoinna 10-18. Itsenäisyyspäivänä 6. joulukuuta "+
+      "uimahalli on suljettu. Joulu ja Uusi Vuosi Jouluaaton aattona 23. joulukuuta olemme avoinna kello 10-18. "+
+      "Olemme suljettuna 24. joulukuuta 2026-3. tammikuuta 2027 välisen ajan lasten kahluualtaan remontin "+
+      "vuoksi. Avaamme jälleen maanantaina 4. tammikuuta kello 6. Loppiainen "+
+      "Loppiaisena 6. tammikuuta 2027 olemme avoinna kello 10-18",
+      "Riihimäki exceptions");
+    for (const pin of ["Kassa sulkeutuu tuntia ennen uimahallin sulkeutumista.",
+        "Uinti-ja kuntosaliaika päättyy puolituntia ennen hallin sulkeutumista."])
+      if (text.split(pin).length!==2) throw Error("Riihimäki rule changed near "+pin.slice(0,42));
+    if (!text.includes("Riihimäen uimaseura järjestää uintikilpailut 23. tammikuuta 2027. "+
+        "Uimahalli on suljettuna koko päivän ajan muulta käytöltä."))
+      throw Error("Riihimäki competition closure changed");
+    const result=programme(source,through,
+      ["6-20.30","10-20.30","6-20.30","6-20.30","6-20.30","10-17.30","10-17.30"],
+      range=>[periods(range),earlier(periods(range),30)],
+      [[23,23,"10-17.30"],[24,3],[6,6,"10-17.30"]]);
+    for (const kind of ["swim","entry"])
+      result.exceptions.push({from:"2027-01-23",to:"2027-01-23",kind,intervals:[]});
+    return result;
+  },
+});
+
+const vesihoviExtra = "https://www.vesihovi.fi/aukiolojajat-ja-hinnat/poikkeusaukioloajat/";
+const vesihovi = pool({
+  id: "fi-loimaan-virkistysuimala-vesihovi", title: "Aukioloajat ja hinnat - Vesihovi", through: "2027-03-31",
+  url: "https://www.vesihovi.fi/aukiolojajat-ja-hinnat/", extraUrl: vesihoviExtra,
+  read({ text }, source, through, extra) {
+    requireCopy(text, [
+      "Aukioloajat ma 9.00-21.00 ti 6.00-21.00 ke 9.00-20.00 to 6.00-21.00 pe 9.00-21.00 la 11.00-16.30 * su 11.00-16.30**",
+      "Sunnuntaiaukiolo voimassa 1.10.2026-31.3.2027 välisen ajan.",
+      "Lipunmyynti sekä sisäänpääsy halliin loppuu tuntia ennen sulkemisaikaa. Virkistysuimala Vesihovi ja kuntosalit ovat suljettuina sunnuntaisin 30.9. saakka. Sunnuntaisin avoinna 4.10. alkaen."]);
+    const $ = load(extra), canonical = $('link[rel="canonical"]');
+    if (normalized($("head title").text()) !== "Poikkeusaukioloajat - Vesihovi" ||
+        canonical.length !== 1 || canonical.attr("href") !== vesihoviExtra ||
+        $('meta[http-equiv="refresh" i]').length || $("main").length !== 1)
+      throw Error("Vesihovi exceptions page changed");
+    $("script,style,noscript,svg,template,nav,footer,[hidden],[inert],[aria-hidden=true i]").remove();
+    const body = clean($("main").text());
+    const anchor = "21.12.-27.12.2026 suljettu to 31.12.2026 suljetaan klo 14.00 pe 1.1.2027 suljettu ke 6.1.2027 suljettu pe 26.3.2027 suljettu ma 29.3.2027 suljettu";
+    if (!body.includes(anchor)) throw Error("Vesihovi exceptions changed");
+    if (/\d{1,2}\.(?:12\.2026|[1-3]\.2027)/u.test(body.replace(anchor, "")))
+      throw Error("New Vesihovi Dec/Jan exception");
+    const result = programme(source, through, ["9-21", "6-21", "9-20", "6-21", "9-21", "11-16.30", "11-16.30"],
+      range => [periods(range), earlier(periods(range), 60)],
+      [[21, 27], [31, 31, "6-14"], [1, 1], [6, 6]], vesihoviExtra);
+    for (const date of ["2027-03-26","2027-03-29"])
+      for (const kind of ["swim","entry"])
+        result.exceptions.push({from:date,to:date,kind,intervals:[]});
+    return result;
+  },
+});
+
+// SYK (Helsingin Suomalainen Yhteiskoulu) verified live 2026-12-12
+// (raw title/canonical/h1; no <main>, article.article-content is the
+// single content container). School hall, public swim ke-pe + la only,
+// season 1.9.2026-31.5.2027. Printed range is hall hours: last entry
+// -60, out of pool -30, so `standard` applies unchanged. Edition is
+// Edition runs to season end 2027-05-31 (verified 2026-12-12): the
+// pinned segment carries the complete closure list incl. Easter
+// 25.-29.3.2027 and Ascension 6.5.2027, encoded as explicit-date
+// exceptions because day() cannot express post-6.1 dates.
+const syk=pool({
+  id:"fi-helsingin-suomalaisen-yhteiskoulun-uimahalli",title:"Uimahalli - SYK",
+  selector:"article.article-content",through:"2027-05-31",
+  url:"https://syk.fi/palvelut/uimahalli/",
+  read({text},source,through) {
+    pinned(text,"Uimahalli on avoinna yleisölle","Maksuvälineenä käy vain kortti, ei käteinen.",
+      "Uimahalli on avoinna yleisölle 1.9.2026-31.5.2027 seuraavasti: "+
+      "keskiviikkoisin, torstaisin ja perjantaisin klo 16.00-21.00 lauantaisin klo 9.00-16.00 "+
+      "Huom. sisälle pääsee vielä tunti ennen sulkemisaikaa ja altaasta pitää poistua viimeistään puoli tuntia ennen sulkemisaikaa "+
+      "Huom. poikkeusajat, jolloin uimahalli on suljettu: itsenäisyyspäivänä sunnuntaina 6.12.2026 "+
+      "jouluna keskiviikosta 23.12.2026 sunnuntaihin 27.12.2026 uutenavuotena torstaista 31.12.2026 perjantaihin 1.1.2027 "+
+      "loppiaisena keskiviikkona 6.1.2027 pääsiäisenä torstaista 25.3.2027 maanantaihin 29.3.2027 helatorstaina 6.5.2027 "+
+      "Maksut Kertamaksut Aikuiset 5,95 € Lapset (0-6 v) 0 €, (7-16 v) 3,25 € "+
+      "Huom. alle 12-vuotiaat voivat käydä uimassa vain aikuisen seurassa. "+
+      "Eläkeläiset, opiskelijat, varus-/siviilipalvelusmiehet 3,25 € "+
+      "Sarjaliput Aikuiset 10 uintikertaa 53,60 € Lapset, eläkeläiset, opiskelijat 10 uintikertaa 29,10 € "+
+      "Maksuvälineenä käy vain kortti, ei käteinen.",
+      "SYK");
+    const result=programme(source,through,
+      ["","","16-21","16-21","16-21","9-16",""],standard,
+      [[23,27],[31,1],[6,6]]);
+    for (const [from,to] of [["2027-03-25","2027-03-29"],["2027-05-06","2027-05-06"]])
+      for (const kind of ["swim","entry"])
+        result.exceptions.push({from,to,kind,intervals:[]});
+    result.hours[1].label="Sisäänpääsy"; // last entry, not kassa hours
+    result.hours[0].notes=[
+      "Yleisöuinti ke–pe klo 16–21 ja la klo 9–16 kaudella 1.9.2026–31.5.2027; ma, ti ja su suljettu.",
+      "Sisälle pääsee vielä tunti ennen sulkemisaikaa; altaasta on poistuttava viimeistään puoli tuntia ennen sulkemisaikaa.",
+      "Kertamaksu aikuiset 5,95 €, 7–16-vuotiaat sekä eläkeläiset, opiskelijat ja varus-/siviilipalvelusmiehet 3,25 €, alle 7-vuotiaat maksutta. Alle 12-vuotiaat vain aikuisen seurassa. Maksuvälineenä käy vain kortti.",
+    ];
+    return result;
+  },
+});
+
+// Porin maauimala verified live 2026-12-12 (raw title/canonical/h1/main).
+// Winter programme is talviuinti (avantouinti, 3-5 C), not summer swim:
+// swim label says so. Printed range is hall time; swim -30, ticket
+// sales -60 (kassa itself stays open to close for series cards).
+// Exceptions live on the shared pori.fi poikkeavat page (extraUrl);
+// only the Maauimala segment is pinned. 26.12 needs no record: Saturday
+// is closed in the regular week. Through stays winterEnd although the
+// season runs to 2.4.2027 — spring holiday exceptions are unpublished.
+const poriMaauimalaExtra="https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/poikkeavat-aukioloajat/";
+const poriMaauimala=pool({
+  id:"fi-porin-maauimala",title:"Maauimala - Porin kaupunki",environment:"outdoor",through:"2027-01-31",
+  url:"https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/maauimala/",
+  extraUrl:poriMaauimalaExtra,
+  read({text},source,through,extra) {
+    pinned(text,"Aukioloajat 15.10.2026","ti, la-su suljettu",
+      "Aukioloajat 15.10.2026-2.4.2027, talviuinti ma, ke-pe klo 15.00-21.00 ti, la-su suljettu",
+      "Porin maauimala");
+    pinned(text,"Uintiaika päättyy","Kassa on auki laitoksen sulkemiseen saakka",
+      "Uintiaika päättyy puoli tuntia ennen sulkemisaikaa. Lipunmyynti sulkeutuu tuntia ennen sulkemisaikaa. Kassa on auki laitoksen sulkemiseen saakka",
+      "Porin maauimala exit rules");
+    if (/\b(?:2[0-9]|3[01])\.12\.2026|\b[1-6]\.1\.2027/u.test(text))
+      throw Error("Porin maauimala dated notice on venue page needs review");
+    const notice=readPage(extra,poriMaauimalaExtra,"Poikkeavat aukioloajat - Porin kaupunki","main");
+    pinned(notice.text,"Maauimala: Altaiden vuorot","6.1.2027 suljettu loppiainen",
+      "Maauimala: Altaiden vuorot, Timmi Muiden tilojen vuorot, Timmi Maauimalan nettikamerat "+
+      "23.12.2026 avoinna klo 12-18 jouluaaton aatto 24.-25.12.2026 suljettu joulu "+
+      "31.12.2026-1.1.2027 suljettu uusi vuosi 6.1.2027 suljettu loppiainen",
+      "Porin maauimala exceptions");
+    const result=programme(source,through,
+      ["15-21","","15-21","15-21","15-21","",""],standard,
+      [[23,23,"12-18"],[24,25],[31,1],[6,6]],poriMaauimalaExtra);
+    result.hours[0].label="Talviuinti";
+    result.hours[0].notes=[
+      "Talviuinti 15.10.2026-2.4.2027 avantouintina: veden lämpötila 3-5 °C. Uintiaika päättyy puoli tuntia ennen sulkemisaikaa ja lipunmyynti sulkeutuu tuntia ennen sulkemisaikaa; kassa on auki laitoksen sulkemiseen saakka.",
+      "Talvikaudella perjantaisin klo 17-21 hiljainen saunavuoro sekä miesten että naisten saunoissa.",
+    ];
+    return result;
+  },
+});
+
+// Lauttasaaren yhteiskoulu (LYK) verified live 2026-12-12 (raw
+// title/canonical/h1/main). School hall reopened 2.11.2026 after
+// facade renovation, first public session 3.11.2026, ti-pe + la.
+// Printed range is hall hours: swim -20, last entry -45 (not
+// `standard`). Pinned segment ends before "Liikuntasalit" so the
+// sports-hall rental hours/prices/exceptions below it on the same
+// page can never be read as swim hours. Edition capped at
+// winterEnd; segment carries Easter 26.-29.3.2027, 1.5./6.5.2027
+// and summer break from 5.6.2027 — re-review before 2027-01-06.
+const lauttasaari=pool({
+  id:"fi-lauttasaaren-uimahalli-lauttasaaren-yhteiskoulu",
+  title:"Uimahalli ja liikuntasalit - Lauttasaaren Yhteiskoulu",
+  url:"https://lauttasaarenyhteiskoulu.fi/uimahalli/",through:"2027-01-31",
+  read({text},source,through) {
+    pinned(text,"Uimahalli avataan","Mukavia uintihetkiä toivottaa Lykin väki!",
+      "Uimahalli avataan julkisivuremontin jälkeen maanantaina 2.11.2026. "+
+      "Ensimmäinen yleisövuoro on tiistaina 3.11.2026. "+
+      "Täältä voit tutustua liikuntatilojen pelastussuunnitelmaan. "+
+      "Aukioloajat Päivä Klo Tiistai 16.30-21.00 Keskiviikko 16.30-21.00 "+
+      "Torstai 16.30-21.00 Perjantai 16.30-21.00 Lauantai 7.30-16.30 "+
+      "Poikkeukset Uimahalli on suljettu 6.12.2026 itsenäisyyspäivä "+
+      "20.12.2026-1.1.2027 joululoma 6.1.2027 loppiainen "+
+      "26.-29.3.2027 pääsiäinen 1.5.2027 vappu 6.5.2027 helatorstai "+
+      "Uimahalli jää kesätauolle 5.6.2027 alkaen ja se avautuu taas syksyllä 2027. "+
+      "Kevään viimeinen vuoro on siis 4.6.2027. "+
+      "Uintihinnat Ryhmä Kertalippu 10 kerran sarjalippu Aikuiset 7 € 62 € "+
+      "Opiskelijat 4,5 € 40 € Lapset (7-17v) 4 € 35 € Eläkeläiset 4 € 35 € "+
+      "Työttömät 4 € 35 € Invalidit 4 € 35 € Lykin oppilaat ja opiskelijat 2 € "+
+      "Muuta Uintiaika päättyy 20 minuuttia ennen sulkemisaikaa. "+
+      "Sisään pääsee vielä 45 minuuttia ennen sulkemista. "+
+      "Uimavalvonnasta ja kassapalvelusta vastaa tällä kaudella TG Klubben Oy. "+
+      "Mukavia uintihetkiä toivottaa Lykin väki!",
+      "Lauttasaari");
+    const result=programme(source,through,
+      ["","16.30-21","16.30-21","16.30-21","16.30-21","7.30-16.30",""],
+      range=>[earlier(periods(range),20),earlier(periods(range),45)],
+      [[20,1],[6,6]]);
+    result.hours[1].label="Sisäänpääsy"; // last entry, not kassa hours
+    result.hours[0].notes=[
+      "Yleisöuinti ti–pe klo 16.30–21 ja la klo 7.30–16.30; ma ja su suljettu. Kevään viimeinen vuoro 4.6.2027, kesätauko 5.6.2027 alkaen.",
+      "Uintiaika päättyy 20 minuuttia ennen sulkemisaikaa; sisään pääsee vielä 45 minuuttia ennen sulkemista.",
+      "Kertamaksu aikuiset 7 €, opiskelijat 4,5 €, 7–17-vuotiaat, eläkeläiset, työttömät ja invalidit 4 €.",
+    ];
+    return result;
+  },
+});
+
+export const municipalAdditions=[jarvenpaa,kankaanpaa,narpio,harjavalta,isokyro,haapavesi,kerava,imatra,raisio,paimio,mynamaki,laitila,kuusamo,kemi,utsjoki,riihimaki,vesihovi,syk,poriMaauimala,lauttasaari];

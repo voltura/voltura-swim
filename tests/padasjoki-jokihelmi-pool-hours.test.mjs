@@ -18,7 +18,7 @@ const w=(x,date,kind="swim")=>hoursFor(x,x.hours.find(h=>h.kind===kind),date);
 const spans=(...rows)=>rows.map(([start,end])=>({start,end}));
 test("one exact Jokihelmi adapter and bounded Helsinki civil edition",()=>{
   assert.equal(finnishPools.filter(x=>x.id===jokihelmiId).length,1);
-  assert.throws(()=>jokihelmiPool.parse("",{url:jokihelmiUrl,checkedAt:"2027-01-10T22:00:00Z"},jokihelmiId),/tarkistusjakso/u);
+  assert.throws(()=>jokihelmiPool.parse("",{url:jokihelmiUrl,checkedAt:"2027-01-31T22:00:00Z"},jokihelmiId),/tarkistusjakso/u);
 });
 test("Jokihelmi exact live holiday, source/identity/facts and linked municipal photos",{skip:process.env.JOKIHELMI_LIVE!=="1"},async t=>{
   const base="https://voltura.se/swim/data/fi/";

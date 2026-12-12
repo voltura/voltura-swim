@@ -44,7 +44,7 @@ function pirkanmaaCanReplace(section,parsed,source) {
 }
 
 const from = "2026-12-11";
-const through = "2027-01-06";
+const through = "2027-01-31";
 const ymd = new Intl.DateTimeFormat("en-CA", { timeZone:"Europe/Helsinki" });
 const normalize = s => s.replace(/[–—−]/gu,"-").replace(/\s+/gu," ").trim().toLowerCase();
 const selector = "h1,h2,h3,h4,p,li,tr";

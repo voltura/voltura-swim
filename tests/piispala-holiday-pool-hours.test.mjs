@@ -17,8 +17,11 @@ Vko 1 (4.–10.1.2027)<br>ti 5.1. klo 14.00–20.00<br>to 7.1. klo 14.00–20.00
 <p>Voit ostaa kertakäyttöisen pefletin vastaanotostamme hintaan 0,50€/kpl.</p><h5>Keilahalli</h5><p>Avoinna vastaanoton aukioloaikojen mukaisesti.</p></td></tr></table></main>`;
 const get=html=>p.parse(html,source,p.id,etag);
 const span=(s,d,i=0)=>hoursFor(s,s.hours[i],d)?.map(({start,end})=>[start,end]);
-test("Piispala's seven dated swim windows are not known last entry, regular hours or available lanes",()=>{
+test("Piispala's dated swim windows incl. vko 51 are not known last entry, regular hours or available lanes",()=>{
   const s=get(fixture);
+  assert.deepEqual(span(s,"2026-12-15"),[[690,780],[990,1200]]);
+  assert.deepEqual(span(s,"2026-12-17"),[[990,1200]]);
+  assert.deepEqual(span(s,"2026-12-19"),[[600,960]]);
   for(const [date,start,end] of [["2026-12-22",990,1200],["2026-12-26",600,960],["2026-12-29",840,1200],["2027-01-02",600,960],
     ["2027-01-05",840,1200],["2027-01-07",840,1200],["2027-01-09",600,960]]) {
     assert.deepEqual(span(s,date),[[start,end]]);

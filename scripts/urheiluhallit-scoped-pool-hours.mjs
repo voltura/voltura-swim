@@ -90,8 +90,8 @@ const offers = [
     address:"Jousimiehentie 3, 00740 Helsinki", location:[60.274672404622116,24.98955800354539], lipas:505965,
     regularProof:[4506,"SILTAMÄEN AUKIOLOAJAT","3faec25ce4ba82b480f6c8e4c79a8e1e17b3a7694b3ae55fef7f92f611725529"],
     hallProof:[4024,"URHEILUHALLIT SILTAMÄKI","c7ded0393ce13ba2fdfb0a12f7c24a22743c1d8cbf07442b611560d86b29df57"],
-    firstEnd:d(20), secondEnd:j(10), weeks:[siltEarly,siltLate], seedThrough:d(20),
-    dates:[...commonDates,[d(26),row([780,1230])],[d(31),row([390,990])],[j("06"),row([780,1230])],[j("07"),siltEarly[3]]],
+    firstEnd:d(20), secondEnd:j(10), thirdEnd:j(31), weeks:[siltEarly,siltLate,siltEarly], seedThrough:d(20),
+    dates:[...commonDates,[d(26),row([780,1110])],[d(31),row([390,990])],[j("06"),row([780,1230])],[j("07"),siltEarly[3]]],
     notes:[
       "Urheiluhallien 11.12.2026 tarkistetun tiedon mukaan allashissi on toistaiseksi pois käytöstä. Hallin yleinen allaskuvaus kertoo hissistä; varmista sen käyttötilanne ennen käyntiä.",
       "Uimahallin allasalue, pukuhuoneet ja suihkut ovat katutasossa samassa kerroksessa. Kuntosaliin ei pääse esteettä: sinne ei ole hissiä.",
@@ -115,9 +115,10 @@ const offers = [
     adult:"6,50", reduced:"3,70" },
 ];
 function programme(spec, source) {
-  const secondStart = spec.slug === "siltamaki" ? d(21) : j(25);
+  const starts = spec.slug === "siltamaki" ? [from, d(21), j(11)] : [from, j(25)];
+  const ends = [spec.firstEnd, spec.secondEnd, spec.thirdEnd];
   const groups = spec.weeks.flatMap((week,i) => {
-    const base = { source, validFrom:i ? secondStart : from, validTo:i ? spec.secondEnd : spec.firstEnd };
+    const base = { source, validFrom:starts[i], validTo:ends[i] };
     return [
       { ...base,label:"Yleisuinti",kind:"swim",facilityOnly:true,week,notes:[spec.swimNote] },
       { ...base,label:"Sisäänpääsy",kind:"entry",week:Array(7).fill(null),notes:[] },
@@ -163,7 +164,7 @@ export const scopedUrheiluhallitPools = offers.map(spec => {
     parse(html,source,id,extra) {
       const at = new Date(source?.checkedAt ?? "");
       const local = Number.isFinite(at.getTime()) ? clock.format(at) : "";
-      if (id !== spec.id || source?.url !== url || local < from || local > (spec.slug === "siltamaki" ? spec.secondEnd : spec.firstEnd)) fail("edition");
+      if (id !== spec.id || source?.url !== url || local < from || local > (spec.thirdEnd ?? spec.secondEnd)) fail("edition");
       check(url,html,spec.regularProof);
       check(spec.hall,extra?.[0],spec.hallProof);
       check(tariff,extra?.[1],priceProof);
@@ -176,8 +177,11 @@ export const scopedUrheiluhallitPools = offers.map(spec => {
         notes:[],source:{url,checkedAt:stamp} };
       if (proof.checkedAt === stamp && same(section.hours,[legacy]) && !section.exceptions.length) return true;
       const comparison = rows => rows.map(h => ({...h,source:{...h.source,checkedAt:""}}));
+      const legacyParsed = spec.slug === "siltamaki" ? parsed.hours.slice(0,4) : parsed.hours;
       return section.hours.every(h => h.source.checkedAt === proof.checkedAt) &&
-        same(comparison(section.hours),comparison(parsed.hours)) && same(section.exceptions,parsed.exceptions);
+        (same(comparison(section.hours),comparison(parsed.hours)) ||
+         same(comparison(section.hours),comparison(legacyParsed))) &&
+        same(section.exceptions,parsed.exceptions);
     },
     visitor(section,source) { return visitor(spec,section,source); },
   };

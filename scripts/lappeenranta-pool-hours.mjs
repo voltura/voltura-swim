@@ -12,7 +12,7 @@ const dates = {
 const commonRows = ["24.-26.12. suljettu", "31.12. klo 6-16", "1.1. suljettu", "6.1. klo 10-18"];
 const main = {
   id: "fi-lappeenrannan-uimahalli", title: "Lappeenrannan uimahalli",
-  url: base + "/fi/palvelupaikat/lappeenrannan-uimahalli", to: "2027-01-23",
+  url: base + "/fi/palvelupaikat/lappeenrannan-uimahalli", to: "2027-01-31",
   weekly: ["ma, ke, to klo 6-20", "ti, pe klo 12-20", "la klo 11-19", "su klo 10-18"],
   starts: [360, 720, 360, 360, 720, 660, 600], dec23: 360,
   rows: [...commonRows, "11.12. yleisöuintiaika klo 12-14.30, lasten vesitapahtuma klo 16-20",

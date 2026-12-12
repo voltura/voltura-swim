@@ -22,7 +22,7 @@ test("two disjoint exact registry IDs, canonical identities, adjacent visible vs
   assert.equal(southInlandPools.length,2);
   for(const entry of southInlandPools) {
     assert.equal(finnishPools.filter(x=>x.id===entry.id).length,1);
-    assert.throws(()=>entry.parse("",{url:entry.url,checkedAt:"2027-01-10T22:00:00Z"},entry.id),/edition/u);
+    assert.throws(()=>entry.parse("",{url:entry.url,checkedAt:"2027-01-31T22:00:00Z"},entry.id),/edition/u);
   }
   const proof=html=>southInlandVisibleProof(alavus.url,html);
   const normal=shell("<p>Uimahalli</p>");
@@ -84,7 +84,7 @@ test("Alavus and Ähtäri actual immutable replay, own proofs, remaps and unchan
   assert.deepEqual(phases(l,"2026-12-31"),[[],[]]);
   assert.deepEqual(phases(l,"2027-01-03"),[span(720,1050),null]);
   assert.deepEqual(phases(l,"2027-01-06"),[[],[]]);
-  assert.deepEqual(phases(l,"2027-01-11"),[null,null]);
+  assert.deepEqual(phases(l,"2027-02-01"),[null,null]);
   assert.match(l.visit.notes.find(x=>x.includes("Aamu-uinti")),/keskiviikkoisin ja perjantaisin.*MobilePay/u);
   assert.match(l.admission[0].prices[0],/7,00/u);
   assert.match(l.admission[0].prices[1],/11,00.*8–10, 26–34 ja 42/u);

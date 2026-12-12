@@ -118,7 +118,10 @@ export function kuhmoHolidayClosures(venueId = 'fi-kuhmon-uimahalli') {
 //   emitted the same 17:30 dated swim record).
 // hyvinvointia.kymenhva.fi (text by Kotkan kaupunki) must list:
 //   Uudenvuodenpäivä / Suljettu 1.1.2027
-// Emits exactly two dated records:
+// kotka.fi Poikkeusaukioloajat 2026 must list 24.12.- 26.12. Suljettu (Joulu)
+// (verified r306). Emits dated records:
+//   2026-12-23 open 06:30-17:30 swim (Wed week, eve rule hall 18:00, swim -30)
+//   2026-12-24/25/26 closed (Joulu)
 //   2026-12-31 open 06:30-17:30 swim (Thu week hours, hall closes 18:00 by eve rule, swim -30)
 //   2027-01-01 closed
 // 6.1 is NOT emitted: no source confirms it. If the hyvinvointia 1.1 line
@@ -131,6 +134,9 @@ export function parseKarhulaR5(kotkaText, hyvinvointiaText, venueId = 'fi-karhul
   if (!kotkaText.includes('Pyhäsulkua edeltävänä aattona liikuntapaikat suljetaan klo 18.00.')) {
     throw new Error('Karhula: kotka.fi eve rule changed or missing');
   }
+  if (!/24\.12\.\s*[-–]\s*26\.12\.\s*Suljettu \(Joulu\)/.test(kotkaText)) {
+    throw new Error('Karhula: kotka.fi Christmas closure 24-26.12 changed or missing');
+  }
   if (!kotkaText.includes('uintiaika päättyy 30 min ennen uimahallin sulkeutumista.')) {
     throw new Error('Karhula: kotka.fi swim exit rule changed or missing');
   }
@@ -140,6 +146,12 @@ export function parseKarhulaR5(kotkaText, hyvinvointiaText, venueId = 'fi-karhul
     throw new Error('Karhula: hyvinvointia 1.1.2027 closure not found');
   }
   return [
+    { venueId, date: '2026-12-23', status: 'open', open: '06:30', close: '17:30',
+      derived: true,
+      source: 'kotka.fi eve rule (hall closes 18:00, swim ends 17:30) + 24-26.12 Joulu closure + Wed week hours 6.30-20' },
+    ...['2026-12-24', '2026-12-25', '2026-12-26'].map((date) => (
+      { venueId, date, status: 'closed', open: null, close: null,
+        source: 'kotka.fi: Poikkeusaukioloajat 2026, 24.12.- 26.12. Suljettu (Joulu)' })),
     { venueId, date: '2026-12-31', status: 'open', open: '06:30', close: '17:30',
       derived: true,
       source: 'kotka.fi eve rule (hall closes 18:00, swim ends 17:30) + hyvinvointia 1.1.2027 closure + Thu week hours 6.30-21' },

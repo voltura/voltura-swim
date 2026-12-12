@@ -4,7 +4,7 @@ const url = "https://www.joutsa.fi/vapaa-aika/liikuntapaikat/";
 const extraUrl = "https://www.joutsa.fi/vapaa-aika/vapaa-aikatoimen-liikuntaryhmat/";
 const id = "fi-leivonmaen-uimahalli";
 const from = "2026-12-07";
-const through = "2027-01-10";
+const through = "2027-01-31";
 const helsinki = new Intl.DateTimeFormat("en-CA", {timeZone:"Europe/Helsinki"});
 const normalize = value => value.replace(/\s+/gu," ").trim();
 const text = ($,node) => normalize($(node).clone().find("br").replaceWith(" ").end().text());

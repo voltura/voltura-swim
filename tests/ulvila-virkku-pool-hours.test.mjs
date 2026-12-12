@@ -19,7 +19,7 @@ test("Ulvila adds one unique registry slot and Virkku replaces only its legacy r
   assert.equal(westernInteriorPools.length,2);
   for(const p of westernInteriorPools) {
     assert.equal(finnishPools.filter(entry=>entry.id===p.id).length,1);
-    assert.throws(()=>p.parse("",{url:p.url,checkedAt:"2027-01-10T22:00:00Z"},p.id),/edition/u);
+    assert.throws(()=>p.parse("",{url:p.url,checkedAt:"2027-01-31T22:00:00Z"},p.id),/edition/u);
     assert.throws(()=>p.parse("",{url:p.url,checkedAt:at.toISOString()},p.id),/identity/u);
   }
   assert.equal(new URL(virkku.url).hostname,"kauhajoki.fi");
@@ -75,7 +75,10 @@ test("live 2-venue Finnish replay, redirect-safe tariff and holiday safeguards",
   assert.deepEqual(phase(v,"2026-12-16"),[[{start:420,end:510},{start:780,end:1170}],null]);
   assert.deepEqual(phase(v,"2026-12-17"),[[],[]]);
   assert.deepEqual(phase(v,"2026-12-18"),[[],[]]);
-  for (const date of ["2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-31","2027-01-01","2027-01-06","2027-01-11"]) assert.deepEqual(phase(v,date),[null,null]);
+  for (const date of ["2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-31","2027-01-01","2027-01-06"]) assert.deepEqual(phase(v,date),[null,null]);
+  assert.deepEqual(phase(v,"2027-01-11"),[span(780,1170),null]);
+  assert.equal(u.hours[0].validTo,"2027-01-31");
+  assert.equal(v.hours[0].validTo,"2027-01-31");
   assert.match(v.admission[0].prices[0],/5,00/u);
   assert.match(v.admission[0].prices[2],/Alle 16-vuotiaat maksutta/u);
   assert.match(v.visit.notes.find(x=>x.startsWith("Kaupungin allaskuvaus")),/Terapia-allas.+henkilönostin/u);

@@ -25,9 +25,18 @@ const getFixture = async () => {
   const snapshot = JSON.parse(await readFile(new URL("../public/pilots/fi/catalog.v1.json", import.meta.url), "utf8"));
   return { ...snapshot, facilities: holidayClubPools.map(entry => snapshot.facilities.find(f => f.id === entry.id)) };
 };
+const christmasProgramme = "<p>10.00–17.00 Savusauna lämpimänä kylpylälipun ostaneille (kylpylä auki klo 10–18)</p>";
 const refresh = (data, input, time = now) => refreshNordicCatalogue(data, {
   now: time, report: () => {},
-  fetchImpl: async url => new Response(input[holidayClubPools.findIndex(entry => entry.url === url)], { status: 200 }),
+  // Filter pages use download, not fetchImpl: serve fixtures / fail closed.
+  download: async url => {
+    const index = holidayClubPools.findIndex(entry => entry.url === url);
+    if (index < 0) throw new Error("Changed or missing filter page");
+    return input[index];
+  },
+  fetchImpl: async url => new Response(
+    url === "https://www.holidayclubresorts.com/joulu" ? christmasProgramme
+      : input[holidayClubPools.findIndex(entry => entry.url === url)], { status: 200 }),
 });
 test("Holiday Club separates entry from pool end and does not infer holiday windows", async () => {
   const snapshot = await refresh(await getFixture(), fixtures);
@@ -36,7 +45,8 @@ test("Holiday Club separates entry from pool end and does not infer holiday wind
   assert.equal(check(salla, "2026-12-14", 1130, 40).length, 1);
   assert.equal(check(salla, "2026-12-14", 1140, 15).length, 0);
   assert.equal(check(salla, "2026-12-24", 900, 30).length, 0);
-  assert.equal(check(kat, "2026-12-24", 800, 30).length, 0);
+  assert.equal(check(kat, "2026-12-24", 800, 30).length, 1);
+  assert.equal(check(kat, "2026-12-24", 1030, 30).length, 0);
   assert.equal(check(kat, "2026-12-25", 1190, 40).length, 1);
   assert.equal(check(kuus, "2026-12-24", 830, 40).length, 1);
   assert.equal(check(kuus, "2026-12-24", 840, 15).length, 0);

@@ -107,3 +107,16 @@ test("Joensuu genuine raw sources migrate both old rows on the actual Finnish im
   assert.deepEqual(reconciled.photos,rep.photos);
   assert.equal(reconciled.sources.hours.checkedAt,next.toISOString());
 });
+
+test("Rantakylä admission widening migrates only the exact previous offer",()=>{
+  const section=admission=>({visit:{notes:[],links:[]},sources:{hours:{url:rantakyla.url,checkedAt:at.toISOString()}},
+    amenities:{},pools:[],admission});
+  const narrow={url:rantakyla.url,checkedAt:at.toISOString(),title:"Uinnin kertaliput",scope:"Yleisöuinti",
+    prices:["Aikuisten kertalippu arkiaamuna klo 6.30–14, 5,50 €","Aikuisten kertalippu iltaisin ja viikonloppuna 6,20 €",
+      "5–15-vuotiaan kertalippu arkiaamuna klo 6.30–14, 2,00 €; iltaisin ja viikonloppuna 2,20 €"],
+    terms:["Aamuhinta ei koske viikonloppua.","Viiden euron korttipantti koskee sarjalippua, ei kertalippua."]};
+  const migrated=rantakyla.visitor(section([narrow]),{url:rantakyla.url,checkedAt:next.toISOString()}).fields.admission;
+  assert.equal(migrated[0].prices.length,4);
+  const independent={...narrow,prices:["Independent"]};
+  assert.equal(rantakyla.visitor(section([independent]),{url:rantakyla.url,checkedAt:next.toISOString()}).fields.admission,undefined);
+});

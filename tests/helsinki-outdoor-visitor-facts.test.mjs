@@ -32,8 +32,8 @@ test("Outdoor facts retain reviewed details without asserting availability after
   assert.equal(k.amenities.gym.available,null);
   assert.match(u.visit.notes.join(" "),/50 metrin pääallas.*allashissillä.*Erillistä esteetöntä pukutilaa ei ole/u);
   assert.match(u.visit.notes.join(" "),/tavoite on avata Uimastadion 9\.5\.2027, mutta avauspäivää ei ole vahvistettu/u);
-  assert.equal(u.amenities.gym.available,null);
-  assert.equal(u.amenities.cafe,undefined);
+  assert.equal(u.amenities.gym.available,true);
+  assert.equal(u.amenities.cafe.available,true);
   for (const id of ids.slice(0,2)) {
     const a=byId(old,id).sections[0], b=byId(fresh,id).sections[0];
     for(const key of ["hours","holidays","exceptions","schedules","pools","poolCount","photos","admission","environment","closure","booking"])

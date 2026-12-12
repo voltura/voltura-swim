@@ -36,7 +36,7 @@ test("Leivonmäki published public swim is separate from known admission and hol
     assert.deepEqual(hoursFor(section,swim,date),[]);
     assert.deepEqual(hoursFor(section,entry,date),[]);
   }
-  assert.equal(hoursFor(section,swim,"2027-01-11"),null);
+  assert.equal(hoursFor(section,swim,"2027-02-01"),null);
 });
 
 test("Leivonmäki rejects visibly competing region notices and superseding date or reopening changes",()=>{
@@ -49,7 +49,7 @@ test("Leivonmäki rejects visibly competing region notices and superseding date 
   }
   assert.deepEqual(parse(venue.replace("</main>","<aside hidden>"+outside+"</aside></main>")),parse());
   assert.throws(()=>parse(venue,""),/identity/u);
-  assert.throws(()=>parse(venue,calendar,{...source,checkedAt:"2027-01-10T22:00:00Z"}),/edition/u);
+  assert.throws(()=>parse(venue,calendar,{...source,checkedAt:"2027-01-31T22:00:00Z"}),/edition/u);
 });
 
 test("Finnish collector preserves exact Leivonmäki last-good data on changed secondary evidence",async()=>{
@@ -59,7 +59,10 @@ test("Finnish collector preserves exact Leivonmäki last-good data on changed se
     const input=JSON.parse(await readFile(new URL("../public/pilots/fi/catalog.v1.json",import.meta.url),"utf8"));
     input.facilities=input.facilities.filter(f=>f.id===pool.id);
     delete input.cardThumbnails;
-    const run=(snapshot,now,extra)=>refreshNordicCatalogue(snapshot,{now,report(){},fetchImpl:async url=>{
+    const run=(snapshot,now,extra)=>refreshNordicCatalogue(snapshot,{now,report(){},
+      // Filter pages use download, not fetchImpl: serve the venue fixture.
+      download:async url=>{ if(url!==pool.url) throw new Error("Changed or missing filter page"); return venue; },
+      fetchImpl:async url=>{
       assert.ok([pool.url,pool.extraUrl].includes(url),url);
       return new Response(url===pool.url?venue:extra,{headers:{"content-type":"text/html"}});
     }});
@@ -67,7 +70,10 @@ test("Finnish collector preserves exact Leivonmäki last-good data on changed se
     const after=first.facilities[0].sections[0], prior=input.facilities[0].sections[0];
     assert.equal(after.sources.hours.checkedAt,at.toISOString());
     assert.deepEqual(after.sources.hoursSupplement,{url:pool.extraUrl,checkedAt:at.toISOString()});
-    for(const key of ["pools","booking","photos","admission","amenities","visit"]) assert.deepEqual(after[key],prior[key]);
+    for(const key of ["pools","booking","photos","admission","visit"]) assert.deepEqual(after[key],prior[key]);
+    // The fixture has no h1, so the filter collector fail-closes and
+    // prior amenities are retained (no live fetch in this test).
+    assert.deepEqual(after.amenities,prior.amenities);
     const changed=await run(first,new Date("2026-12-11T04:20:00Z"),beside(calendar,"Lisätiedot",holidayReopen));
     assert.deepEqual(changed.facilities[0].sections[0],after);
   } finally { if(needs)finnishPools.splice(pos,1); }

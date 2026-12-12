@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { applyFinnishPoolFilters, finnishPoolFilterSource } from "../scripts/finnish-pool-filters.mjs";
+import { applyFinnishPoolFilters, finnishPoolFilterSource, finnishPoolFilterSources } from "../scripts/finnish-pool-filters.mjs";
 
 const catalogue = JSON.parse(await readFile(new URL("../public/pilots/fi/catalog.v1.json", import.meta.url), "utf8"));
 const venue = id => catalogue.facilities.find(facility => facility.id === id);
@@ -51,6 +51,7 @@ test("Korso explicit inaccessible pool entry sets accessible false, never overwr
   const facility = structuredClone(venue("fi-korson-uimahalli"));
   const source = finnishPoolFilterSource("fi", facility, facility.sections[0]);
   facility.sections[0].amenities.accessible = { available: null };
+  facility.sections[0].amenities.gym = { available: null };
   applyFinnishPoolFilters(source, facility.sections[0], page("Korson uimahalli",
     "Sauna on miesten/naisten pukutilan yhteydessä. " +
     "Isoon/syvään altaaseen ei ole esteetöntä pääsyä (jyrkät portaat tai allastikkaat).", source.url), checkedAt);
@@ -78,7 +79,7 @@ test("a 1 m springboard is not a diving tower and newer foreign proof is kept", 
 test("only the wired municipal halls match, with catalogue identity intact", () => {
   const wired = catalogue.facilities.filter(facility =>
     finnishPoolFilterSource("fi", facility, facility.sections[0]));
-  assert.equal(wired.length, 45);
+  assert.equal(wired.length, 377); // +1 r296 Lamminranta recovered
   assert.equal(finnishPoolFilterSource("dk", wired[0], wired[0].sections[0]), undefined);
 });
 
@@ -138,4 +139,474 @@ test("production directory identities accept only the reviewed municipality URL"
   assert.ok(finnishPoolFilterSource("fi", f, s).url.endsWith("/hervannan-uimahalli"));
   s.website += "/different";
   assert.equal(finnishPoolFilterSource("fi", f, s), undefined);
+});
+
+test("Keski-Suomi and Kuhmo halls anchor on their official pages", () => {
+  const cases = [
+    ["fi-aanekosken-uimahalli-vesivelho",
+      "Hallissa on neljä tavallista saunaa. Käytössä virtuaalivesijumpat. " +
+      "Osta henkilökohtainen vauvauintikortti. Lippukassa ja kahviopalvelut. " +
+      "Sekä lämminvesialtaaseen että kuntouintialtaaseen on hydrauliset nostolaitteet.",
+      ["sauna", "classes", "babysim", "cafe", "accessible"]],
+    ["fi-suolahden-uimahalli",
+      "2 saunaa, 2 höyrysaunaa, kahvio ja Suolahden uimahallin kuntosali. " +
+      "poreallas (+32 C). Käytössä virtuaalivesijumppatelevisio. " +
+      "Kuntouintialtaaseen ja lasten altaaseen on yhteinen hydraulinen nostolaite.",
+      ["sauna", "hotTub", "gym", "cafe", "classes", "accessible"]],
+    ["fi-saarijarven-uimahalli", "Poreallas ja kylmäallas. Yläkerrassa kuntosali. Kahvio, asiakaspalveluaikoina.",
+      ["hotTub", "gym", "cafe"]],
+    ["fi-jamsan-uimahalli-koskikara",
+      "terapia-allas, lasten allas ja kuntosali. Pesuhuoneista löytyy sauna ja höyrysauna. " +
+      "Kahviosta voi ostaa virvokkeita.", ["sauna", "gym", "cafe"]],
+    ["fi-muuramen-uimahalli", "Kassa- ja kahviopalvelut avoinna. vesiliikuntaryhmiin ilmoittautuminen.",
+      ["cafe", "classes"]],
+    ["fi-kuhmon-uimahalli",
+      "Uimahallissa on kaksi allasta, sauna- ja suihkutilat. " +
+      "virtuaalivesijumppanäytön jumppaohjelmien avulla.", ["sauna", "classes"]],
+  ];
+  for (const [id, body, keys] of cases) {
+    const facility = structuredClone(venue(id));
+    const source = finnishPoolFilterSource("fi", facility, facility.sections[0]);
+    assert.ok(source, id);
+    const section = facility.sections[0];
+    for (const key of keys) section.amenities[key] = { available: null };
+    applyFinnishPoolFilters(source, section, page(source.h1, body, source.url), checkedAt);
+    for (const key of keys) assert.equal(section.amenities[key].available, true, `${id} ${key}`);
+    assert.throws(() => applyFinnishPoolFilters(source, section,
+      page("Väärä halli", body, source.url), checkedAt), /identity changed/u);
+  }
+  // Muurame seed facts from the esittely subpage survive main-page silence.
+  const muurame = structuredClone(venue("fi-muuramen-uimahalli"));
+  const muurameSource = finnishPoolFilterSource("fi", muurame, muurame.sections[0]);
+  applyFinnishPoolFilters(muurameSource, muurame.sections[0],
+    page(muurameSource.h1, "Tervetuloa uimaan.", muurameSource.url), checkedAt);
+  assert.equal(muurame.sections[0].amenities.sauna.available, true);
+  assert.equal(muurame.sections[0].amenities.accessible.available, true);
+});
+
+test("Varsinais-Suomi, Kuusamo, Pyhäjärvi and Imatra anchor on official pages", () => {
+  const cases = [
+    ["fi-kaarinan-uimahalli",
+      "hallissa järjestetään myös ohjattua toimintaa, kuten uimakouluja, vesijumppia.",
+      ["classes"]],
+    ["fi-raision-uintikeskus-ulpukka",
+      "Uinti- ja kuntosaliaika päättyy 30 min ennen uimahallin sulkeutumista.",
+      ["gym"]],
+    ["fi-paimion-uimahalli-solina",
+      "Uimahalli Solina ja kuntosali Kolina. Poreallas lämpötila 32 astetta.",
+      ["hotTub", "gym"]],
+    ["fi-mynamaen-uimahalli",
+      "Uimahallissa järjestetään erilaisia vesijumppia.",
+      ["classes"]],
+    ["fi-laitilan-uimahalli",
+      "neljässä eri altaassa: 25m allas, monitoimiallas, lasten allas ja poreallas. " +
+      "osallistua ohjattuun vesiliikuntaan. " +
+      "Vauvauintia Laitilan uimahallissa järjestää Kunto Kärki.",
+      ["hotTub", "classes", "babysim"]],
+    ["fi-kuusamon-uimahalli",
+      "Uimahallin yhteydessä on myös kuntosali ja kahvio. virtuaalivesijumppa. " +
+      "Liikuntakeskuksen järjestetään allasjumpat. Ohjatut vauvauintiryhmät.",
+      ["gym", "cafe", "classes", "babysim"]],
+    ["fi-imatran-uimahalli",
+      "Urheilutalo ja kuntosali aukioloajat 31.8.2026 - 25.4.2027. " +
+      "Uimahallissa on virtuaalivesijumppanäyttö. " +
+      "Imatran uimahallin kahvio palvelee pääsisäänkäynnin vieressä. " +
+      "Huom! Miesten höyrysauna on suljettu vian takia.",
+      ["gym", "classes", "cafe"]],
+  ];
+  for (const [id, body, keys] of cases) {
+    const facility = structuredClone(venue(id));
+    const source = finnishPoolFilterSource("fi", facility, facility.sections[0]);
+    assert.ok(source, id);
+    const section = facility.sections[0];
+    for (const key of keys) section.amenities[key] = { available: null };
+    if (id === "fi-imatran-uimahalli") section.amenities.sauna = { available: null };
+    applyFinnishPoolFilters(source, section, page(source.h1, body, source.url), checkedAt);
+    for (const key of keys) assert.equal(section.amenities[key].available, true, `${id} ${key}`);
+    // Steam sauna wording alone never confirms sauna at Imatra.
+    if (id === "fi-imatran-uimahalli") assert.equal(section.amenities.sauna.available, null);
+    assert.throws(() => applyFinnishPoolFilters(source, section,
+      page("Väärä halli", body, source.url), checkedAt), /identity changed/u);
+  }
+  // Pyhäjärvi canonical metadata is http on the https page; the exact
+  // reviewed pin passes, any other canonical still throws.
+  const pyhajarvi = structuredClone(venue("fi-pyhajarven-uimahalli"));
+  const source = finnishPoolFilterSource("fi", pyhajarvi, pyhajarvi.sections[0]);
+  assert.ok(source);
+  const body = "Uimahallin alakerrassa sijaitsee kuntosali. " +
+    "Käytössänne on myös virtuaalivesijumppari.";
+  applyFinnishPoolFilters(source, pyhajarvi.sections[0],
+    page(source.h1, body, "http://www.pyhajarvi.fi/fi/uimahalli-ja-kuntosali"), checkedAt);
+  assert.equal(pyhajarvi.sections[0].amenities.gym.available, true);
+  assert.equal(pyhajarvi.sections[0].amenities.classes.available, true);
+  assert.equal(pyhajarvi.sections[0].amenities.gym.source.url, source.url);
+  for (const canonical of [source.url, "http://www.pyhajarvi.fi/fi/uimahalli"]) {
+    assert.throws(() => applyFinnishPoolFilters(source, pyhajarvi.sections[0],
+      page(source.h1, body, canonical), checkedAt), /identity changed/u);
+  }
+});
+
+test("Kiuruvesi, Pieksämäki, Ilopisara and Sampola filters anchor on exact official phrases", () => {
+  const cases = [
+    ["fi-kiuruveden-uimahalli", page("Uimahalli ja kuntosali",
+      "Kuukausi- ja vuosikorttilaisille sisäänpääsy kuntosalille kulkulätkällä 24/7 alaovesta. " +
+      "Ohjattu vesijumppa klo 7.10-7.30", "https://kiuruvesi.fi/palvelut/liikunta-ja-ulkoilu/liikuntapaikat-ja-luontopolut/uimahalli-ja-kuntosali/"),
+      ["gym", "classes"]],
+    ["fi-pieksamaen-uimahalli", page("Uimahalli",
+      "Katso Allasosaston, lipunmyynnin ja kuntosalin aukioloajat tästä. " +
+      "Uimahallilla on asiakkaiden käytössä kahvi- sekä välipala-automaatti.",
+      "https://sport.pieksamaki.fi/liikuntapaikat/uimahalli/"),
+      ["gym"]],
+    ["fi-varkauden-uimahalli-ilopisara", page("Ulkoilu- ja liikuntapaikat",
+      "Tavalliset saunat. Perheosasto - perheallas, poreallas ja kylmävesiallas. " +
+      "Ilopisarassa voi samalla lipulla käyttää sekä allasosaston ja kuntosalin palveluja yhdellä käyntikerralla. " +
+      "kahviossa tarjolla maistuvia suolaisia ja makeita kahvileipiä sekä virvokkeita uimahallin aukioloaikoina. " +
+      "Uimahallissa järjestetään ohjattuja vesijumppia, koulujen uinninopetusta, lasten uimakouluja, vauvauintia",
+      "https://varkaus.fi/fi/sivu/ulkoilu-ja-liikuntapaikat"),
+      ["sauna", "hotTub", "gym", "cafe", "classes", "babysim"]],
+  ];
+  for (const [id, html, keys] of cases) {
+    const facility = structuredClone(venue(id));
+    const source = finnishPoolFilterSource("fi", facility, facility.sections[0]);
+    assert.ok(source, id);
+    const section = facility.sections[0];
+    for (const key of keys) section.amenities[key] = { available: null };
+    applyFinnishPoolFilters(source, section, html, checkedAt);
+    for (const key of keys) {
+      assert.equal(section.amenities[key].available, true, `${id} ${key}`);
+      assert.deepEqual(section.amenities[key].source, { url: source.url, checkedAt });
+    }
+    if (id === "fi-pieksamaen-uimahalli") assert.equal(section.amenities.cafe.available, false);
+  }
+  const sampola = structuredClone(venue("fi-vesiliikuntakeskus-sampola"));
+  const sampolaSource = finnishPoolFilterSource("fi", sampola, sampola.sections[0]);
+  assert.ok(sampolaSource);
+  const sampolaH1 = "Vesiliikuntakeskus Sampola on koko perheen uimahalli ja kuntokeskus Juvalla.";
+  const sampolaHtml = `<html><head></head><body><h1>${sampolaH1}</h1><h1>${sampolaH1}</h1>` +
+    "<main><p>Viisi perinteistä saunaa. Poreallas (+32 C⁰). Vesiliikuntakeskuksen kuntosalilla on vapaat painot. " +
+    "Sisääntuloaulassa lipunmyynnin yhteydessä palvelee 30-paikkainen kahvila. Kahvila on avoinna uimahallin aukioloaikoina. " +
+    "Säännölliset aamu-uinnit, vesijumpat sekä vauva- ja perheuinnit.</p></main></body></html>";
+  for (const key of ["sauna", "hotTub", "gym", "cafe", "classes", "babysim"]) {
+    sampola.sections[0].amenities[key] = { available: null };
+  }
+  applyFinnishPoolFilters(sampolaSource, sampola.sections[0], sampolaHtml, checkedAt);
+  for (const key of ["sauna", "hotTub", "gym", "cafe", "classes", "babysim"]) {
+    assert.equal(sampola.sections[0].amenities[key].available, true, `sampola ${key}`);
+  }
+});
+
+test("Linnoitus and Tanhuvaara filters anchor on exact official phrases", () => {
+  const cases = [
+    ["fi-linnoituksen-uimahalli", page("Linnoituksen uimahalli",
+      "Naisten ja miesten pesutiloissa on kummassakin kaksi saunaa. Poreallas, lämpötila 30oC, Ø 4m. " +
+      "Linnoituksen uimahallin kuntosali. vesijumppa7,00 (sis. uimahallimaksun). " +
+      "kaksi invapysäköintipaikkaa sekä esteetön kulku uimahallille. Monitoimiallas, lämpötila 30oC, syv. 1,2m -1,35m, allasnostin",
+      "https://www.hamina.fi/hyvinvointi-vapaa-aika/liikkuva-hamina/liikuntapaikat-ja-tilat/linnoituksen-uimahalli/"),
+      ["sauna", "hotTub", "gym", "classes", "accessible"]],
+    ["fi-tanhuvaara-sport-spa", page("Tanhuvaaran Sport Spa – meille ja mestareille",
+      "Otathan oman pefletin mukaan saunatiloihin, kiitos! Poreallas ja kylmävesiallas täydentävät kokonaisuuden. " +
+      "Spa + kuntosali. Tanhuvaaran vesijumppatunnit on suunniteltu. Hyvinvointialtaassa rentoudut 30-asteisessa vedessä",
+      "https://tanhuvaara.fi/sport-spa/"),
+      ["sauna", "hotTub", "gym", "classes", "relaxArea"]],
+  ];
+  for (const [id, html, keys] of cases) {
+    const facility = structuredClone(venue(id));
+    const source = finnishPoolFilterSource("fi", facility, facility.sections[0]);
+    assert.ok(source, id);
+    const section = facility.sections[0];
+    for (const key of keys) section.amenities[key] = { available: null };
+    applyFinnishPoolFilters(source, section, html, checkedAt);
+    for (const key of keys) {
+      assert.equal(section.amenities[key].available, true, `${id} ${key}`);
+      assert.deepEqual(section.amenities[key].source, { url: source.url, checkedAt });
+    }
+  }
+});
+
+test("Uusimaa round-7 filters anchor on exact official phrases", () => {
+  const cases = [
+    ["fi-hyvinkaan-sveitsin-uimala", page("Altaat ja tilat",
+      "Teerimäenkatu 6, 05900 Hyvinkää Lipunmyynti ja kahvila. " +
+      "6 rataa ja 3- ja 5-metrin hyppytelineet. vesihierontapisteitä, poreallas ja 30 m pitkä vesiliukumäki. " +
+      "allaslaitteet ovat osittain suljettuna vesijumpparyhmien aikana. " +
+      "Sekä naisten että miesten puolella on molemmissa kaksi saunaa. Kuntosalit Ma, ti, to & pe klo 6.30-20.30"),
+      ["sauna", "hotTub", "gym", "cafe", "classes", "divingTower"]],
+    ["fi-kirkkonummen-uimahalli", page("Tilat ja käyttövuorot",
+      "ponnahduslauta 1 m ja hyppytorni 3 m. Virtuaalivesijumppa käytettävissä aina. " +
+      "Uimahallin pohjakerroksessa on matalankynnyksen kuntosali",
+      "https://kirkkonummi.fi/uimahalli/tilat-ja-kayttovuorot/"),
+      ["gym", "classes", "divingTower"]],
+    ["fi-rajamaen-uimahalli", page("Altaat",
+      "osallistua ohjattuihin vesijumppiin- ja treeneihin. Rajamäen Uimahalliin on esteetön pääsy. " +
+      "Liikuntaesteisille on oma erityissaunansa ja monitoimialtaassa on invanostin. " +
+      "Hyppytornissa on 5m, 3m ja 1 m hyppytasanteet",
+      "https://www.rajamaen-uh.fi/altaat/"),
+      ["sauna", "classes", "divingTower", "accessible"]],
+    ["fi-virkistysuimala-neidonkeidas", page("Allasosasto",
+      "4 hierovaa suihkua, inva-nostin. ponnahduslauta 1 m, hyppytorni 3 m. " +
+      "POREALLAS syvyys 70cm lämpötila 33 astetta",
+      "https://www.neidonkeidas.fi/neidonkeidas-2/allasosasto/"),
+      ["hotTub", "divingTower", "accessible"]],
+  ];
+  for (const [id, html, keys] of cases) {
+    const facility = structuredClone(venue(id));
+    const source = finnishPoolFilterSource("fi", facility, facility.sections[0]);
+    assert.ok(source, id);
+    const section = facility.sections[0];
+    for (const key of keys) section.amenities[key] = { available: null };
+    applyFinnishPoolFilters(source, section, html, checkedAt);
+    for (const key of keys) {
+      assert.equal(section.amenities[key].available, true, `${id} ${key}`);
+      assert.deepEqual(section.amenities[key].source, { url: source.url, checkedAt });
+    }
+  }
+});
+
+test("Uusimaa round-8 filters anchor on exact official phrases", () => {
+  const cases = [
+    ["fi-vihdin-uimahalli", page("Uimahalli",
+      "Hiidenvedentie 3, 03100 Nummela. Ryhmä kattaa kaikki liikuntapalveluiden vesijumpat."),
+      ["classes"]],
+    ["fi-hyvinvointikeskus-onnin-uima-allas", page("Vesiliikunta",
+      "Hyvinvointikeskus Onnin sauna- ja allasosaston syyskausi alkaa viikolla 36 (31.8.). " +
+      "Virtuaalivesijumpassa altaalla jumpataan omatoimisesti virtuaalisen ohjauksen mukaan. " +
+      "Hyvinvointikeskus Onnin uima-altaalle kulku on esteetön. " +
+      "Altaaseen pystyy laskeutumaan myös nosturituolin avulla."),
+      ["sauna", "classes", "accessible"]],
+    ["fi-monninkylan-maauimala", page("Maauimala",
+      "Monninkylän maauimala. Vesijumpat maanantaisin klo 8-8.45 torstaisin klo 18-18.45"),
+      ["classes"]],
+  ];
+  for (const [id, html, keys] of cases) {
+    const facility = structuredClone(venue(id));
+    const source = finnishPoolFilterSource("fi", facility, facility.sections[0]);
+    assert.ok(source, id);
+    const section = facility.sections[0];
+    for (const key of keys) section.amenities[key] = { available: null };
+    applyFinnishPoolFilters(source, section, html, checkedAt);
+    for (const key of keys) {
+      assert.equal(section.amenities[key].available, true, `${id} ${key}`);
+      assert.deepEqual(section.amenities[key].source, { url: source.url, checkedAt });
+    }
+  }
+});
+
+test("Keski-Suomi round-9 filters anchor on exact official phrases", () => {
+  const cases = [
+    ["fi-leivonmaen-uimahalli", page("Liikuntapaikat",
+      "Leivonmäen uimahalli sijaitsee aivan kylän keskustassa, Kurkiauran koulun yhteydessä. " +
+      "Uimahallissa on yksi uima-allas (12,5m x 6 m) sekä miesten ja naisten sauna- ja pukuhuonetilat. " +
+      "Leivonmäen kuntosali Leivonmäentie 6, Leivonmäki",
+      "https://www.joutsa.fi/vapaa-aika/liikuntapaikat/"),
+      ["sauna", "gym"]],
+  ];
+  for (const [id, html, keys] of cases) {
+    const facility = structuredClone(venue(id));
+    const source = finnishPoolFilterSource("fi", facility, facility.sections[0]);
+    assert.ok(source, id);
+    const section = facility.sections[0];
+    for (const key of keys) section.amenities[key] = { available: null };
+    applyFinnishPoolFilters(source, section, html, checkedAt);
+    for (const key of keys) {
+      assert.equal(section.amenities[key].available, true, `${id} ${key}`);
+      assert.deepEqual(section.amenities[key].source, { url: source.url, checkedAt });
+    }
+  }
+  // Heikinhalli: no h1, canonical under vapaa-aikapalvelut, empty operator.
+  const facility = structuredClone(venue("fi-uimahalli-heikinhalli"));
+  const source = finnishPoolFilterSource("fi", facility, facility.sections[0]);
+  assert.ok(source);
+  const section = facility.sections[0];
+  for (const key of ["sauna", "hotTub"]) section.amenities[key] = { available: null };
+  const html = `<html><head><link rel="canonical" href="${source.url}"></head><body><main>` +
+    `<p>Seurakuntakodin alakerrassa on pienoiskylpylä: uima-allas (16,7m), sauna, pore- ja lastenallas.</p>` +
+    `</main></body></html>`;
+  applyFinnishPoolFilters(source, section, html, checkedAt);
+  assert.equal(section.amenities.sauna.available, true);
+  assert.equal(section.amenities.hotTub.available, true);
+  assert.throws(() => applyFinnishPoolFilters(source, section,
+    html.replace("<main>", "<main><h1>Uimahalli</h1>"), checkedAt), /identity changed/u);
+});
+
+test("Kaakkois-Suomi filters anchor on exact phrases; porealue/nav-sauna stay unknown", () => {
+  const cases = [
+    ["fi-inkeroisten-uimahalli", "Inkeroisten uimahalli",
+      "sauna-poletti (Maksu oikeuttaa käyttämään 45 minuuttia kaupungin uimahallien pukuhuone-, sauna- ja pesutiloja.) Kylmäallas ja poreallas Kuntosali avoinna uimahallin aukioloaikoina. Uimahallissa on vesijumppanäyttö Inkeroisten Startti-kioski Uimahalli on liikuntaesteetön.",
+      ["sauna", "hotTub", "gym", "classes", "cafe", "accessible"]],
+    ["fi-kuusankosken-uimahalli", "Kuusankosken uimahalli",
+      "sauna-poletti (Maksu oikeuttaa käyttämään 45 minuuttia kaupungin uimahallien pukuhuone-, sauna- ja pesutiloja.) Allasalueella myös poreallas. Kuntosali avoinna uimahallin aukioloaikoina. Uimahallissa on vesijumppanäyttö Hyppytasot 1 m ja 3 m Invahissi",
+      ["sauna", "hotTub", "gym", "classes", "divingTower", "accessible"]],
+    ["fi-valkealatalon-uimahalli", "Valkealatalon uimahalli",
+      "sauna-poletti (Maksu oikeuttaa käyttämään 45 minuuttia kaupungin uimahallien pukuhuone-, sauna- ja pesutiloja.) Niskahierontasuihku ja porealue Höyrysauna Kuntosali avoinna uimahallin aukioloaikoina. Uimahallissa on vesijumppanäyttö Uimahalli on liikuntaesteetön.",
+      ["sauna", "gym", "classes", "accessible"]],
+    ["fi-lappeenrannan-uimahalli", null,
+      "2 saunaa ja 1 höyrysauna Kuntosali Kahvio Vesijumppanäyttö Hyppyallas (1, 3 ja 5 m hyppypaikat) Kahvioyrittäjänä toimii Paalu Partners Oy Allastiloissa siirrettävä tuolihissi.",
+      ["sauna", "gym", "classes", "divingTower", "cafe", "accessible"]],
+    ["fi-lauritsalan-uimahalli", null,
+      "Saunat Lappeenrannan uimahallin tilaussaunat 2 kuntosalia laiteharjoitteluun ja vapaisiin painoihin Vesijumppanäyttö Isossa altaassa pyörätuolihissi",
+      ["gym", "classes", "accessible"]],
+  ];
+  for (const [id, h1, body, keys] of cases) {
+    const facility = structuredClone(venue(id));
+    const source = finnishPoolFilterSource("fi", facility, facility.sections[0]);
+    assert.ok(source, id);
+    const section = facility.sections[0];
+    for (const key of Object.keys(section.amenities)) section.amenities[key] = { available: null };
+    const html = h1 ? page(h1, body, source.url)
+      : `<html><head><link rel="canonical" href="${source.url}"></head><body><main>` +
+        `<h1>Suosikit</h1><h1>${facility.name}</h1><p>${body}</p></main></body></html>`;
+    applyFinnishPoolFilters(source, section, html, checkedAt);
+    for (const key of keys) assert.equal(section.amenities[key].available, true, `${id} ${key}`);
+    // Valkeala in-pool porealue and Lauritsala nav-only sauna prove nothing.
+    if (id === "fi-valkealatalon-uimahalli") assert.equal(section.amenities.hotTub.available, null);
+    if (id === "fi-lauritsalan-uimahalli") assert.equal(section.amenities.sauna.available, null);
+  }
+});
+
+test("Savitaipale filters anchor on exact phrases; separate liikuntatalo gym stays unknown", () => {
+  const facility = structuredClone(venue("fi-savitaipaleen-uimahalli"));
+  const source = finnishPoolFilterSource("fi", facility, facility.sections[0]);
+  assert.ok(source);
+  const section = facility.sections[0];
+  for (const key of ["sauna","hotTub","gym","classes","babysim","divingTower","cafe","accessible","relaxArea"])
+    section.amenities[key] = { available: null };
+  applyFinnishPoolFilters(source, section, page("Uimahalli",
+    "Virtuaalivesijumppanäyttö Näiden lisäksi järjestämme myös vauva- ja perheuintia lauantaisin. " +
+    "Erityisryhmien uinti- ja kuntosalikortit Savitaipaleen uimahalliin ja kuntosalille. " +
+    "Allastiloissa terapia-altaassa on tuolihissi.", source.url), checkedAt);
+  for (const key of ["classes", "babysim", "accessible"]) {
+    assert.equal(section.amenities[key].available, true, key);
+  }
+  for (const key of ["sauna", "hotTub", "gym", "divingTower", "cafe", "relaxArea"]) {
+    assert.equal(section.amenities[key].available, null, key);
+  }
+  assert.throws(() => applyFinnishPoolFilters(source, section,
+    page("Kirjasto", "Virtuaalivesijumppanäyttö", source.url), checkedAt), /identity changed/u);
+});
+
+test("extra filter sources normalise without leaking primary identity pins", () => {
+  const facility = structuredClone(venue("fi-kangasalan-uimahalli-kuohu"));
+  const [faktat] =
+    finnishPoolFilterSources("fi", facility, facility.sections[0]);
+  // Primary headings: [] must not suppress the subpage h1 check.
+  assert.equal(faktat.h1, "Faktat");
+  assert.equal(faktat.headings, undefined);
+  assert.equal(faktat.sectionId, facility.id);
+  assert.deepEqual(faktat.keys, ["sauna", "divingTower", "accessible"]);
+  assert.deepEqual(faktat.absent, {});
+  // Identity + anchors apply per page; silence/false semantics unchanged.
+  const section = facility.sections[0];
+  for (const key of faktat.keys) section.amenities[key] = { available: null };
+  applyFinnishPoolFilters(faktat, section, page("Faktat",
+    "Saunaosastot: 2 kpl perinteistä saunaa molemmilla puolilla. " +
+    "Hyppyallas: ponnahduslauta 1 m ja hyppytorni 3 m. " +
+    "Monitoimialtaassa kiinteä invanostin, esteettömät tilat.", faktat.url), checkedAt);
+  for (const key of faktat.keys) {
+    assert.equal(section.amenities[key].available, true, key);
+    assert.deepEqual(section.amenities[key].source, { url: faktat.url, checkedAt });
+  }
+  assert.throws(() => applyFinnishPoolFilters(faktat, section,
+    page("One moment, please...", "…", faktat.url), checkedAt), /identity changed/u);
+  assert.deepEqual(finnishPoolFilterSources("dk", facility, facility.sections[0]), []);
+});
+
+test("extra sources are unique, disjoint from the primary page, and identified", () => {
+  for (const facility of catalogue.facilities) {
+    const primary = finnishPoolFilterSource("fi", facility, facility.sections[0]);
+    if (!primary) continue;
+    const seen = new Set([primary.url]);
+    const claimed = new Set(Object.keys({ ...primary.amenities, ...primary.absent }));
+    for (const extra of finnishPoolFilterSources("fi", facility, facility.sections[0])) {
+      assert.ok(!seen.has(extra.url), `${facility.id} duplicate ${extra.url}`);
+      seen.add(extra.url);
+      assert.ok(extra.h1 || extra.headings, `${facility.id} ${extra.url} unidentified`);
+      for (const key of extra.keys) {
+        assert.ok(!claimed.has(key), `${facility.id} ${key} claimed twice`);
+        claimed.add(key);
+      }
+    }
+  }
+});
+
+test("Valkeakoski accordion panels are readable; other aria-hidden text is not", () => {
+  const facility = structuredClone(venue("fi-valkeakosken-uimahalli"));
+  const source = finnishPoolFilterSource("fi", facility, facility.sections[0]);
+  assert.ok(source);
+  const section = facility.sections[0];
+  for (const key of ["sauna", "gym", "cafe", "classes"]) section.amenities[key] = { available: null };
+  const html = `<html><head><link rel="canonical" href="${source.url}"></head><body><main>` +
+    `<h1>Uimahalli</h1><div class="js-accordion__content" aria-hidden="true">` +
+    `<p>molemmilla puolilla kaksi saunaa. Uintimaksut oikeuttavat altaiden, ` +
+    `pukeutumistilojen ja kuntosalin käyttöön. Tasokas 65 m² kahvio. ` +
+    `vesijumppamonitori vapaasti käytettävissä</p></div>` +
+    `<div aria-hidden="true"><p>hyppytorni</p></div></main></body></html>`;
+  applyFinnishPoolFilters(source, section, html, checkedAt);
+  for (const key of ["sauna", "gym", "cafe", "classes"]) {
+    assert.equal(section.amenities[key].available, true, key);
+  }
+});
+
+test("Kitee, Jalasjarvi, Ahvenisto, Naisvuori and Rautalampi anchor on official pages", () => {
+  const cases = [
+    ["fi-kiteen-uimahalli-vespeli",
+      "lämpöisen veden uimahalli porealtaineen ja liukumäkineen, laadukas kuntosali, " +
+      "viihtyisä kahvio. Virtuaali - vesitreenisovellus maksutta asiakkaiden käytössä!",
+      ["hotTub", "gym", "cafe", "classes"]],
+    ["fi-jalasjarven-uimahalli",
+      "mahdollisuus virtuaaliseen vesijumppaan. " +
+      "Uimahallissa järjestetään vesiliikuntaa kaupungin ja yhteistyökumppaneiden kanssa.",
+      ["classes"]],
+    ["fi-ahveniston-maauimala",
+      "Allas-alueelta löytyy myös 10 metrin hyppytorni. " +
+      "Saat vesiesteradan erillisen rannekkeen ostettua kahvilasta. " +
+      "Altaalle pääsee helposti ja turvallisesti allashissillä.",
+      ["divingTower", "cafe", "accessible"]],
+    ["fi-naisvuoren-uimahalli",
+      "Sauna on miesten/naisten pukutilan yhteydessä. " +
+      "Uimahallissa on yksi iso allas, lasten allas, poreallas ja kylmäallas. " +
+      "Kuntosali on avoinna uimahallin aukioloaikoina ja yli 15-vuotiaat pääsevät sinne uintilipun hinnalla. " +
+      "Uimahallissa järjestetään ohjattuja vesijumppia. Uimahallista löytyy myös pieni kahvila. " +
+      "Meillä ei ole allashissiä käytettävissä. " +
+      "Pyydämme pyörätuolia käyttäviä asiakkaita käyttämään Viihdeuimala Rantakeitaan palveluita.",
+      ["sauna", "hotTub", "gym", "classes", "cafe"]],
+    ["fi-rautalammin-uimahalli",
+      "Pelkkä sauna 2 euroa/saunakerta. TORSTAI klo 16-18.25 kansalaisopiston vesijumpat",
+      ["sauna", "classes"]],
+  ];
+  for (const [id, body, keys] of cases) {
+    const facility = structuredClone(venue(id));
+    const source = finnishPoolFilterSource("fi", facility, facility.sections[0]);
+    assert.ok(source, id);
+    const section = facility.sections[0];
+    for (const key of keys) section.amenities[key] = { available: null };
+    const headings = (source.headings ?? [source.h1]).map(h => `<h1>${h}</h1>`).join("");
+    applyFinnishPoolFilters(source, section,
+      `<html><head><link rel="canonical" href="${source.url}"></head>` +
+      `<body><main>${headings}<p>${body}</p></main></body></html>`, checkedAt);
+    for (const key of keys) assert.equal(section.amenities[key].available, true, `${id} ${key}`);
+  }
+  const naisvuori = structuredClone(venue("fi-naisvuoren-uimahalli"));
+  const naisvuoriSource = finnishPoolFilterSource("fi", naisvuori, naisvuori.sections[0]);
+  naisvuori.sections[0].amenities.accessible = { available: null };
+  applyFinnishPoolFilters(naisvuoriSource, naisvuori.sections[0],
+    page(naisvuoriSource.h1, cases[3][1], naisvuoriSource.url), checkedAt);
+  assert.equal(naisvuori.sections[0].amenities.accessible.available, false);
+});
+
+test("seed identity corrections dual-accept old and new website/operator", () => {
+  const facility = structuredClone(venue("fi-ahveniston-maauimala"));
+  const section = facility.sections[0];
+  assert.ok(finnishPoolFilterSource("fi", facility, section));
+  // Pre-reseed live snapshot: old operator + LIPAS website pin.
+  const old = structuredClone(facility);
+  old.operator = "Hämeenlinna";
+  old.sections[0].website = "https://api.lipas.fi/v1/sports-places/515409";
+  assert.ok(finnishPoolFilterSource("fi", old, old.sections[0]));
+  // A third website/operator still fails closed.
+  const wrong = structuredClone(facility);
+  wrong.sections[0].website = "https://example.test/other";
+  assert.equal(finnishPoolFilterSource("fi", wrong, wrong.sections[0]), undefined);
+  const wrongOperator = structuredClone(facility);
+  wrongOperator.operator = "Someone Else";
+  assert.equal(finnishPoolFilterSource("fi", wrongOperator, wrongOperator.sections[0]), undefined);
 });
