@@ -5,6 +5,8 @@ import { parseSeason, parseSatraBrunnSwim, parseSpaDayHours, parseMoraHotelSpa, 
 import { listedAdmission, municipalExceptions, rimboHolidayNotice, rimboRestrictedHolidayNotice } from "./municipal-exceptions.mjs";
 import { createHash } from "node:crypto";
 import { registeredSources } from "./registered-sources.mjs";
+import { forgetMaryhillPropertyHours, parseMaryhillDayPass } from "./maryhill-day-pass.mjs";
+import { collectOasenMemberSchedule } from "./oasen-kungsholmen-member-schedule.mjs";
 import { load } from "cheerio";
 import { collectGoteborgAccessibility, goteborgContact, goteborgPoolDetails } from "./goteborg-pools.mjs";
 import { applyAccessibilityGuide, sitevisionAccessibility } from "./municipal-accessibility.mjs";
@@ -17443,6 +17445,7 @@ const parsers = {
   hotelSkansenSpa: parseHotelSkansenSpa,
   ronnebyGardenSpa: parseRonnebyGardenSpa,
   datedVisbySummerPools: parseVisbySummerPools,
+  maryhillDayPass: parseMaryhillDayPass,
   spaDayHours: parseSpaDayHours,
   sanktJorgenPoolClub: parseSanktJorgenPoolClub,
   strawberrySpaHours: parseStrawberrySpaHours,
@@ -17976,6 +17979,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           } }] };
         }
       }
+      if (venue.format === "maryhillDayPass") fallback = forgetMaryhillPropertyHours(fallback, venue);
       const previousSection = fallback?.sections[0];
       const previousContactSource = previousSection?.contact?.source;
       if (previousContactSource && (previousContactSource === venue.hoursCalendarUrl
@@ -18308,6 +18312,10 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         if (serviceGuide && !amenityPages.some(page => page.accessibilityGuide && page.url === accessSource)) {
           await collectGoteborgAccessibility(facility.sections[0], prior, venue, fetchOfficial, trySource, stamp);
         }
+        if (venue.id === "oasen-bad-motion-kungsholmen" && section.memberSwimming) {
+          section.schedules = [{ title: "Bassängschema", url: venue.hoursCalendarUrl },
+            ...await collectOasenMemberSchedule(hoursCalendar, prior, today, stamp, fetchOfficial, trySource)];
+        }
         if (venue.visitPages) {
           await refreshRegisteredVisitPages(facility.sections[0], prior, venue.visitPages, fetchOfficial, trySource, today);
         }
@@ -18346,6 +18354,14 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         }] };
       }
       let facility = verified ?? fallback;
+      if (facility && !verified && venue.id === "oasen-bad-motion-kungsholmen") {
+        const [section] = facility.sections;
+        const index = await trySource(venue.hoursCalendarUrl, () => fetchOfficial(venue.hoursCalendarUrl));
+        const schedules = section.memberSwimming
+          ? await collectOasenMemberSchedule(index, section, today, stamp, fetchOfficial, trySource, false)
+          : [];
+        facility = { ...facility, sections: [{ ...section, schedules: [{ title: "Bassängschema", url: venue.hoursCalendarUrl }, ...schedules] }] };
+      }
       if (facility && venue.id === "arena-alvhogsborg") {
         const [section] = facility.sections;
         const amended = await collectAlvhogsborgFamilyRelax(section, previousSection, today, fetchOfficial, trySource);

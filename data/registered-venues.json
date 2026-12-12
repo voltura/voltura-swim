@@ -49631,6 +49631,17 @@
             "caption": "Utomhuspoolen på Orbaden, foto Katarina Hansson"
           }
         ]
+      },
+      {
+        "url": "https://orbaden.se/spa/spapaket/dagspa/",
+        "publisher": "Orbaden Spa & Resort",
+        "images": [
+          {
+            "url": "https://orbaden.se/wp-content/uploads/2020/05/orbaden-spa-resort-inomhuspooler-1024x681.jpg",
+            "preview": "https://orbaden.se/wp-content/uploads/2020/05/orbaden-spa-resort-inomhuspooler-300x200.jpg",
+            "caption": "Inomhuspoolen på Orbaden Spa & Resort"
+          }
+        ]
       }
     ],
     "spaDayHours": {
@@ -49668,6 +49679,19 @@
       {
         "kind": "swim",
         "label": "Spa"
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://orbaden.se/spa/spapaket/dagspa/",
+        "title": "Tillgänglighet på Orbaden",
+        "rules": [
+          {
+            "selector": "[data-id=\"2b1ed72c\"] p",
+            "pattern": "^Observera även att vi har begränsad tillgänglighet till hjälpmedel vid funktionsvariationer[.]$",
+            "text": "Spaet har begränsad tillgång till hjälpmedel. Kontakta anläggningen inför ditt besök om du behöver hjälpmedel."
+          }
+        ]
       }
     ]
   },
@@ -50241,6 +50265,16 @@
         "evidence": {
           "classes": "Vissa tider har vi vattengympa i inomhuspoolen\\."
         }
+      },
+      {
+        "url": "https://mossbylund.se/spa/",
+        "selector": ".et_pb_text_inner:has(>h2:contains(\"havsritual\"))",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "Irish coffee v(?:ä|a\\u0308)ntar i spacaf(?:é|e\\u0301)et"
+        }
       }
     ],
     "name": "Hotell Mossbylund Spa",
@@ -50290,6 +50324,16 @@
           {
             "url": "https://mossbylund.se/wp-content/uploads/2024/11/mossbylund-spa-inomhuspool-dagspa.jpg",
             "caption": "Inomhuspoolen på Mossbylund"
+          }
+        ]
+      },
+      {
+        "url": "https://mossbylund.se/erbjudanden/",
+        "publisher": "Mossbylund",
+        "images": [
+          {
+            "url": "https://mossbylund.se/wp-content/uploads/2024/11/mossbylund-spa-vinter.jpg",
+            "caption": "Utomhuspoolen på Mossbylund vintertid"
           }
         ]
       }
@@ -50937,12 +50981,22 @@
         "keys": [
           "sauna"
         ]
+      },
+      {
+        "url": "https://maryhillestate.com/pool-club-spa/",
+        "selector": "main .fusion-panel:has(.fusion-toggle-heading:contains(\"Jag har bokat dagspa. Kan jag beställa mat i er Pool Club?\")) .panel-body",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Ja! Vår Pool Club erbjuder både underbara, saltiga smårätter och dryck[.]"
+        }
       }
     ],
     "name": "Maryhill Estate – Pool Club & Spa",
     "operator": "Maryhill Estate",
     "municipalityCode": "1282",
-    "format": "spaDayHours",
+    "format": "maryhillDayPass",
     "url": "https://maryhillestate.com/pool-club-spa/",
     "requiredText": "besök endast över dagen",
     "environment": "mixed",
@@ -50999,6 +51053,20 @@
             "caption": "Utomhuspoolen på Maryhill Estate"
           }
         ]
+      },
+      {
+        "url": "https://maryhillestate.com/pool-club-spa/",
+        "publisher": "Maryhill Estate",
+        "images": [
+          {
+            "url": "https://maryhillestate.com/wp-content/uploads/2026/02/Maryhill-Estate-Pool-Club-Relax.jpg",
+            "caption": "Eldrelaxen på Maryhill Estate"
+          },
+          {
+            "url": "https://maryhillestate.com/wp-content/uploads/2025/09/MaryhillBastu.jpg",
+            "caption": "Bastun på Maryhill Estate"
+          }
+        ]
       }
     ],
     "groups": [
@@ -51008,16 +51076,22 @@
       }
     ],
     "spaDayHours": {
-      "match": "Pool Club öppet från",
-      "selector": "main",
+      "selector": "main .fusion-text:has(p:contains(\"Morgonpass:\")):has(p:contains(\"Bokningsbart i mån av plats — gäller alla dagar i veckan.\"))",
+      "match": "Bokningsbart i mån av plats — gäller alla dagar i veckan.",
+      "publicBooking": true,
+      "publicBookingProof": {
+        "selector": "h1",
+        "marker": "Pool Club Day Pass"
+      },
       "week": [
         {
           "from": 0,
-          "pattern": "^Pool Club öppet från\\s+(\\d{1,2}:\\d{2}\\s*[–-]\\s*\\d{1,2}:\\d{2})",
-          "to": 6
+          "to": 6,
+          "pattern": "^Morgonpass: kl[.] (\\d{2}:\\d{2}\\s*[–-]\\s*\\d{2}:\\d{2})\\nDagspass: kl[.] (\\d{2}:\\d{2}\\s*[–-]\\s*\\d{2}:\\d{2})\\nKvällpass: kl[.] (\\d{2}:\\d{2}\\s*[–-]\\s*\\d{2}:\\d{2})$"
         }
       ]
-    }
+    },
+    "hoursCalendarUrl": "https://booking.maryhillestate.com/sv/extras/0c8b4412-406c-4435-b395-e1e835188c41"
   },
   {
     "id": "hogby-spa",
@@ -51720,6 +51794,16 @@
           "sauna",
           "hotTub"
         ]
+      },
+      {
+        "url": "https://elisefarm.se/dagspa/",
+        "selector": ".et_pb_promo_description:has(>h2:contains(\"Spa Meny\"))",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "I baren erbjuder vi en noga utvald meny med smakfulla mellanrätter, tilltugg och ett brett utbud av både alkoholhaltiga och alkoholfria drycker[.]"
+        }
       }
     ],
     "name": "Elisefarm Spa",
