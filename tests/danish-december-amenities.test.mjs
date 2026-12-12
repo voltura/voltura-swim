@@ -188,3 +188,17 @@ test("Frederiksberg's shared baby-swim page only confirms the hall named in its 
     assert.deepEqual(section.amenities.babysim, confirmed ? { available: true, source: { url, checkedAt } } : { available: null });
   }
 });
+
+test("Brønderslev confirms pool amenities separately from the other building's café", () => {
+  const facility = structuredClone(catalogue.facilities.find(f => f.id === "dk-broenderslev-svoemmehal"));
+  const section = facility.sections[0];
+  const pages = amenityPages("dk", facility);
+  const url = "https://broenderslevhallen.dk/svoemmehal/";
+  const checkedAt = "2026-12-12T09:52:00.000Z";
+  const page = pages.find(p => p.url === url);
+  assert.equal(pages.some(p => p.url === "https://broenderslevhallen.dk/faciliteter/cafeen/"), false);
+  for (const key of ["gym", "hotTub", "cafe"]) section.amenities[key] = { available: null };
+  applyAmenityPage(page, section, "<title>Svømmehal - Brønderslev Hallerne</title><p>boblebad, dampbad, sauna og motionsrum</p>", checkedAt);
+  for (const key of ["gym", "hotTub"]) assert.deepEqual(section.amenities[key], { available: true, source: { url, checkedAt } });
+  assert.deepEqual(section.amenities.cafe, { available: null });
+});

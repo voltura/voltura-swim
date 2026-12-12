@@ -1094,4 +1094,319 @@ export const danishDecemberPages = [
       babysim: "I Frederiksberg Svømmehal benyttes babybassinet til holdundervisning",
     },
   }],
+  ["dk-alhede-hallernes-svoemmehal", {
+    website: "https://alhede-hallerne.dk/svoemmehal/",
+    url: "https://alhede-hallerne.dk/fitnesscenter/",
+    title: "Alhedens Fitnesscenter – Alhedens Idræts- og Kulturcenter",
+    heading: "Alhedens Fitnesscenter",
+    proof: {
+      gym: "Årskort fitness/svømning",
+    },
+  }],
+  ["dk-alsik", {
+    website: "https://alsik.dk/en/alsik-spa/spa-day-prices/",
+    url: "https://alsik.dk/en/spa/nordicspa/",
+    title: "Alsik Nordic Spa | Alsik Hotel & Spa",
+    heading: "Alsik Nordic Spa",
+    proof: {
+      sauna: "Herbal Sauna with delightful aromas",
+      relaxArea: "a lounge with infrared chairs",
+    },
+  }],
+  ["dk-arena-aabenraa", {
+    website: "https://arenaaabenraa.dk/svoemmehal/",
+    url: "https://arenaaabenraa.dk/cafe-arena-aabenraa/",
+    title: "Arena Aabenraa Café tilbyder lækkert og sundt mad samt kolde og varme drikke.",
+    proof: {
+      cafe: "Arena Aabenraa Café tilbyder lækre frisksmurte sandwichs",
+    },
+  }],
+  ["dk-bjerringbro-svoemmehal", {
+    website: "https://bjerringbroip.dk/aabningstider/",
+    url: "https://sportogfitness.dk/jylland/bjerringbro/",
+    title: "Bjerringbro - Sport og fitness",
+    heading: "Velkommen til Sport og Fitness Bjerringbro.",
+    proof: {
+      gym: "Fitness BjerringbroVestre Ringvej 78850 Bjerringbro",
+    },
+  }],
+  ["dk-broenderslev-svoemmehal", {
+    website: "https://broenderslevhallen.dk/svoemmehal-aabningstider-og-priser/",
+    url: "https://broenderslevhallen.dk/svoemmehal/",
+    title: "Svømmehal - Brønderslev Hallerne",
+    proof: {
+      hotTub: "boblebad, dampbad, sauna og motionsrum",
+      gym: "boblebad, dampbad, sauna og motionsrum",
+    },
+  }],
+  ["dk-feriecenter-samso", {
+    website: "https://feriecentersamso.dk/aktiviteter/",
+    url: "https://feriecentersamso.dk/restaurant/",
+    title: "Restaurant på samsø | Morgenbuffet, frokost og aftensmad",
+    heading: "Restaurant",
+    proof: {
+      cafe: "Hyggelig restaurant der serverer mad både morgen, middag og aften",
+    },
+  }],
+  ["dk-fjerritslev-svoemmehal", {
+    website: "https://icjb.dk/svommehal/",
+    url: "https://icjb.dk/motionscenter/",
+    title: "Motionscenter i Fjerritslev, Nordjylland | Styrke og cardio",
+    proof: {
+      gym: "I Fjerritslev motionscenter er der plads til alle",
+    },
+  }],
+  ["dk-forum-faaborg-svoemmehal", {
+    website: "https://forumfaaborg.dk/svoemmehal/",
+    url: "https://forumfaaborg.dk/om-svoemmehal/",
+    title: "Om Svømmehal | FORUM FAABORG ApS",
+    heading: "Om Svømmehal",
+    proof: {
+      accessible: "loftslift direkte fra handicapomklædning",
+      sauna: "dampbad, koldtvandskar og sauna.",
+    },
+  }],
+  ["dk-glamsbjerg-friluftsbad", {
+    website: "https://glamsbjergfritidscenter.dk/friluftsbadet/",
+    url: "https://glamsbjergfritidscenter.dk/glamsbjerg-fitness/",
+    title: "Glamsbjerg Fitness - Den Selvejende Institution Glamsbjerg Fritidscenter",
+    heading: "Glamsbjerg Fitness",
+    proof: {
+      gym: "Glamsbjerg Fitness holder til på førstesalen i Glamsbjerg Fritidscenter.",
+    },
+  }],
+  ["dk-glamsbjerg-friluftsbad", {
+    website: "https://glamsbjergfritidscenter.dk/friluftsbadet/",
+    url: "https://glamsbjergfritidscenter.dk/cafe-detdet/",
+    title: "Café DetDet - Den Selvejende Institution Glamsbjerg Fritidscenter",
+    heading: "Café DetDet",
+    proof: {
+      cafe: "Café DetDet Tlf:",
+    },
+  }],
+  ["dk-himmerland", {
+    website: "https://himmerlandresort.dk/aktiviteter/spa/",
+    url: "https://himmerlandresort.dk/aktiviteter/fitness/",
+    title: "Fitness i HimmerLand | Dyrk fitness i topmoderne fitnesscenter",
+    heading: "Fitness i HimmerLand",
+    proof: {
+      gym: "topmoderne fitnesscenter hvor I kan slå jer løs med både funktionel træning og styrketræning",
+    },
+  }],
+  ["dk-hirtshals-svoemmehal", {
+    website: "https://hiric.dk/faciliteter/svoemmehallen/",
+    url: "https://hiric.dk/cafeteria/cafeteria-menu/",
+    title: "Cafeteria Menu - Hirtshals idrætscenter",
+    heading: "Cafeteria Menu",
+    proof: {
+      cafe: "Vores helt klassiske cafeteria menu.",
+    },
+  }],
+  ["dk-hirtshals-svoemmehal", {
+    website: "https://hiric.dk/faciliteter/svoemmehallen/",
+    url: "https://hiric.dk/fitnesscenter/",
+    title: "Fitnesscenter, træningscenter, styrketræning, Hirtshals",
+    proof: {
+      gym: "cross-trainers og styrketræningsudstyr",
+    },
+  }],
+  ["dk-hjallerup-svoemmehal", {
+    website: "https://www.hjallerup-ic.dk/",
+    url: "https://www.hjallerup-ic.dk/caf-k-kken-lokaler",
+    title: "Café | Hjallerup Idrætscenter",
+    proof: {
+      cafe: "HIC Café tilbyder et varieret udvalg af fastfood.",
+    },
+  }],
+  ["dk-idraetscenter-midtfyn-svoemmehal", {
+    website: "https://www.icmidtfyn.dk/bningstider-1",
+    url: "https://www.icmidtfyn.dk/infrard-sauna",
+    title: "Infrarød sauna — Idrætscenter Midtfyn",
+    proof: {
+      sauna: "Infrarød SaunaEn infrarød sauna afgiver stråler",
+    },
+  }],
+  ["dk-idraetscenter-midtfyn-svoemmehal", {
+    website: "https://www.icmidtfyn.dk/bningstider-1",
+    url: "https://www.icmidtfyn.dk/cafe",
+    title: "Café — Idrætscenter Midtfyn",
+    heading: "Café Idrætscenter Midtfyn",
+    proof: {
+      cafe: "Café Idrætscenter Midtfyn Telefon:",
+    },
+  }],
+  ["dk-idraetscenter-midtfyn-svoemmehal", {
+    website: "https://www.icmidtfyn.dk/bningstider-1",
+    url: "https://www.icmidtfyn.dk/trningsfaciliteter",
+    title: "Træningafaciliteter — Idrætscenter Midtfyn",
+    heading: "Hvis du har viljen, så har vi faciliteterne.",
+    proof: {
+      gym: "650 m2 indendørs fitness-og holdtræningslokaler.",
+    },
+  }],
+  ["dk-kraftvaerket-videbaek-svoemmehal", {
+    website: "https://kraftvaerket-videbaek.dk/traen-bevaeg-dig/svoemmehal/",
+    url: "https://kraftvaerket-videbaek.dk/traen-bevaeg-dig/fitness/",
+    title: "Fitness i Videbæk – Træn styrke og cardio hos Kraftværket",
+    heading: "Fitness i Kraftværket Videbæk",
+    proof: {
+      gym: "I fitnesscenteret i Kraftværket Videbæk kan du træne på egen hånd",
+    },
+  }],
+  ["dk-kraftvaerket-videbaek-svoemmehal", {
+    website: "https://kraftvaerket-videbaek.dk/traen-bevaeg-dig/svoemmehal/",
+    url: "https://kraftvaerket-videbaek.dk/moeder-selskaber/cafe-sult/",
+    title: "Café SULT i Kraftværket Videbæk | Nem mad og takeaway",
+    heading: "Café SULT",
+    proof: {
+      cafe: "Café SULT ligger i forhallen ved hovedindgangen til Kraftværket Videbæk.",
+    },
+  }],
+  ["dk-kurbad-limfjorden", {
+    website: "https://kurbadlimfjorden.dk/dagspa/dagspa-entre/",
+    url: "https://kurbadlimfjorden.dk/kurbadet/udespa/",
+    title: "Kurbad Limfjorden - Nyd panoramaudsigten fra vores udespa - Book dit besøg her | Kurbad Limfjorden",
+    heading: "Udespa",
+    proof: {
+      hotTub: "Du kan aktivere spa-programmet, der bl.a. byder på massagebobler",
+    },
+  }],
+  ["dk-nord-als-idraetscenter", {
+    website: "https://www.n-i-c.dk/",
+    url: "https://www.n-i-c.dk/motionscenter.aspx",
+    title: "Motionscenter i Nordborg på Als | Motionister & Eliteudøvere",
+    heading: "Motionscenter på Als - Til Motionister & Eliteudøver",
+    proof: {
+      gym: "Besøg dit motionscenter i Nordborg",
+    },
+  }],
+  ["dk-nyborg-svoemme-og-badeland", {
+    website: "https://ni-f.dk/",
+    url: "https://ni-f.dk/cafe-jumpfood/",
+    title: "Café Jumpfood i Nyborg Idrætscenter | Hygge og forplejning",
+    heading: "Café Jumpfood",
+    proof: {
+      cafe: "Tag en pause hos Café Jumpfood",
+    },
+  }],
+  ["dk-ringkoebing-svoemmehal", {
+    website: "https://www.ringkobingsvommehal.dk/",
+    url: "https://www.ringkobingsvommehal.dk/aktivitet/saunagus",
+    title: "Saunagus",
+    heading: "Saunagus",
+    proof: {
+      sauna: "Aromaterapi i saunaen I saunagus bliver der hældt vand",
+    },
+  }],
+  ["dk-ringsted-svoemmeland", {
+    website: "https://ringstedsportscenter.dk/",
+    url: "https://ringstedsportscenter.dk/ringsted-svoemmeland/saunagus/",
+    title: "Saunagus i Ringsted Svømmeland | tider og priser",
+    heading: "Saunagus i Ringsted Svømmeland",
+    proof: {
+      sauna: "Saunagus i Ringsted Svømmeland, hvor gusmesteren styrer varme",
+    },
+  }],
+  ["dk-saeby-svoemmebad", {
+    website: "https://saebysvoemmebad.dk/",
+    url: "https://saebysvoemmebad.dk/wellness-og-saunagus/",
+    title: "Wellness, saunagus og massage – Sæby Svømmebad & Wellness",
+    heading: "Wellness for Krop og Sjæl. Din Oase af Ro og Nydelse",
+    proof: {
+      hotTub: "2 Spabade: Skab balance med boblende velvære",
+      sauna: "Den store sauna er forbeholdt SerieGus",
+    },
+  }],
+  ["dk-sakskoebing-svoemmehal", {
+    website: "https://saxsport.dk/svoemmehallens-aabningstider/",
+    url: "https://saxsport.dk/motionsrum/",
+    title: "Motionsrum | Sakskøbing Sportcenter",
+    heading: "Motionsrum",
+    proof: {
+      gym: "I forbindelse med hal B findes vores hyggelige motionsrum",
+    },
+  }],
+  ["dk-sakskoebing-svoemmehal", {
+    website: "https://saxsport.dk/svoemmehallens-aabningstider/",
+    url: "https://saxsport.dk/cafeteria/",
+    title: "Saxsport Cafeteria | Sakskøbing Sportcenter",
+    heading: "Saxsport Cafeteria",
+    proof: {
+      cafe: "Cafeteriet ligger midt imellem Hal A og svømmehallen",
+    },
+  }],
+  ["dk-skanderborg-svoemmehal", {
+    website: "https://vandvirke.dk/information/reglement/",
+    url: "https://vandvirke.dk/traening/fitness-united/",
+    title: "Fitness United",
+    heading: "Fitness",
+    proof: {
+      gym: "moderne træningsmuligheder i hallens fitnessområde",
+    },
+  }],
+  ["dk-spjald-fritidscenter", {
+    website: "https://spjaldcenter.dk/faciliteter/svoemmehal-2/",
+    url: "https://spjaldcenter.dk/faciliteter/motionscenter/",
+    title: "Fitnesscenter – Spjald FritidsCenter",
+    proof: {
+      gym: "Fitnesscenter med stort udvalg af maskiner og træningsredskaber",
+    },
+  }],
+  ["dk-stoevring-svoemmehal", {
+    website: "https://www.xn--stvringmultihus-6tb.dk/",
+    url: "https://www.xn--stvringmultihus-6tb.dk/hallen/faciliteter/",
+    title: "Faciliteter - Støvring Multihus",
+    heading: "Svømmehallens faciliteter",
+    proof: {
+      sauna: "mønt depositum), sauna, pusleplads til babyer.",
+      accessible: "handicaplift med stol eller sejl.",
+    },
+  }],
+  ["dk-svendborg-svoemmeland", {
+    website: "https://www.svendborgsvoemmeland.dk/da/",
+    url: "https://www.svendborgsvoemmeland.dk/da/bassiner/spa/",
+    title: "Spa - Svendborg Svømmeland",
+    heading: "Spa",
+    proof: {
+      hotTub: "vandets bobler masserer kroppen",
+    },
+  }],
+  ["dk-tangsoe-idraetscenter-svoemmehal", {
+    website: "https://tangsoecentret.dk/aabningstider/",
+    url: "https://tangsoecentret.dk/wellness-svoemmehal/",
+    title: "Wellness – Tangsø Idrætscenter",
+    heading: "Wellness",
+    proof: {
+      hotTub: "Mulighed for at nyde boblerne både liggende og siddende.",
+      relaxArea: "Mærke roen sænke sig, mens du ligger i vores behagelige liggestole",
+    },
+  }],
+  ["dk-tarm-svoemmehal", {
+    website: "https://icit.dk/svoemmehallen-50-aar/",
+    url: "https://icit.dk/fitness-svoemmehal/faciliteter/",
+    title: "Faciliteter - Tarm Idrætscenter",
+    heading: "Faciliteter",
+    proof: {
+      sauna: "Herudover er der sauna i begge omklædningsrum.",
+      gym: "Fitnesscenteret har flere lokaler tilknyttet",
+    },
+  }],
+  ["dk-tarm-svoemmehal", {
+    website: "https://icit.dk/svoemmehallen-50-aar/",
+    url: "https://icit.dk/cafe/",
+    title: "Cafe - Tarm Idrætscenter",
+    heading: "Cafe",
+    proof: {
+      cafe: "Caféen er hjertet i Tarm Idrætscenter",
+    },
+  }],
+  ["dk-hasmark-strand-badeland", {
+    website: "https://firstcamp.dk/destinationer/hasmark-strand-fyn/badeland",
+    url: "https://firstcamp.dk/destinationer/hasmark-strand-fyn/restaurant",
+    title: "Restaurant |",
+    heading: "Hyggelige stunder i vores bistro",
+    proof: {
+      cafe: "I vores First Camp Bistro kan du læne dig tilbage og få serveret god mad",
+    },
+  }],
 ];
