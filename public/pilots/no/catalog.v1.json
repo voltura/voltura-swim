@@ -26025,7 +26025,7 @@
     {
       "id": "no-oppkok-elnesvagen",
       "name": "OPPKOK Elnesvågen",
-      "directory": "https://www.oppkokbadstue.no/elnesvagen",
+      "directory": "https://www.oppkokbadstue.no/badstuer/elnesvagen",
       "municipality": "Hustadvika",
       "municipalityCode": "1579",
       "operator": "OPPKOK Elnesvågen",
@@ -26041,7 +26041,7 @@
             "sauna": {
               "available": true,
               "source": {
-                "url": "https://www.oppkokbadstue.no/elnesvagen",
+                "url": "https://www.oppkokbadstue.no/badstuer/elnesvagen",
                 "checkedAt": "2026-12-08T00:16:40.647Z"
               }
             },
@@ -26059,23 +26059,23 @@
           "booking": [
             {
               "title": "Bestill badstue",
-              "url": "https://www.oppkokbadstue.no/elnesvagen"
+              "url": "https://www.oppkokbadstue.no/badstuer/elnesvagen"
             }
           ],
           "name": "OPPKOK Elnesvågen",
           "address": "6440 Elnesvågen",
-          "website": "https://www.oppkokbadstue.no/elnesvagen",
+          "website": "https://www.oppkokbadstue.no/badstuer/elnesvagen",
           "environment": "indoor",
           "spaName": "OPPKOK Elnesvågen",
-          "spaSource": "https://www.oppkokbadstue.no/elnesvagen",
+          "spaSource": "https://www.oppkokbadstue.no/badstuer/elnesvagen",
           "reservationOnly": true,
           "sources": {
             "facts": {
-              "url": "https://www.oppkokbadstue.no/elnesvagen",
+              "url": "https://www.oppkokbadstue.no/badstuer/elnesvagen",
               "checkedAt": "2026-12-08T00:16:40.647Z"
             },
             "hours": {
-              "url": "https://www.oppkokbadstue.no/elnesvagen",
+              "url": "https://www.oppkokbadstue.no/badstuer/elnesvagen",
               "checkedAt": ""
             }
           },
@@ -26083,7 +26083,7 @@
             "links": [
               {
                 "title": "Badstue og sjøbad",
-                "url": "https://www.oppkokbadstue.no/elnesvagen"
+                "url": "https://www.oppkokbadstue.no/badstuer/elnesvagen"
               }
             ],
             "notes": []
@@ -27025,7 +27025,7 @@
         "https://hustadvika.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller/elnesvagen-svommehall/",
         "https://hustadvika.kommune.no/tjenester/kultur-og-fritid/idrettsanlegg/svommehaller/eide-svommehall/",
         "https://budbadstue.no/",
-        "https://www.oppkokbadstue.no/elnesvagen",
+        "https://www.oppkokbadstue.no/badstuer/elnesvagen",
         "https://svettsjo.com/",
         "https://bookbadstue.no/badstuer/hustadvika",
         "https://visitatlanterhavsveien.no/steder/hustadvika-havhotell/"

@@ -172,6 +172,13 @@ export function applyHustadvika(key,html,hubHtml,section,checkedAt) {
   if(!v||today<from||today>through)fail("review edition");
   if(!owns(v,section,source))return false;
   if(hustadvikaProof("hub",hubHtml)!==witness.hub[1]||hustadvikaProof(key,html)!==witness[key][1])fail("municipal source evidence");
+  // The pinned Elnesvågen programme explicitly lists swimming lessons and baby swimming.
+  if(key==="e" && section.amenities) {
+    for(const field of ["classes","babysim"]) {
+      const current=section.amenities[field];
+      if(current?.available==null && !current?.source) section.amenities[field]={available:true,source};
+    }
+  }
   const old=section.sources.visit, ownVisit=old?.url===source.url&&old.checkedAt===section.sources.hours.checkedAt;
   if(!old||ownVisit) {
     const visit=section.visit??{notes:[],links:[]},links=[...visit.links];

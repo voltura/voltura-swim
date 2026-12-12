@@ -2365,7 +2365,10 @@ function parseAlgardClosure(html, source) {
   } };
 }
 
+import { bolgenPool } from "./bolgen-drobak-hours.mjs";
+
 export const norwegianPools = [
+  bolgenPool,
   ...publicProgrammes,
   ...moreSchoolPools,
   flaaPool,

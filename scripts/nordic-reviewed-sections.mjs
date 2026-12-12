@@ -135,6 +135,32 @@ function matchesReviewedIcelandDestination(adapter, facility, section, reviewedF
     adapter.destination(reviewedFacility,reviewed) && adapter.destination(facility,{...section,pools:reviewed.pools}));
 }
 
+// OPPKOK moved this venue's page. Repair its references without advancing
+// any proof timestamps or inferring opening hours from reservation slots.
+function migrateElnesvagenPage(candidate, seed, facility, section, review) {
+  const previous = "https://www.oppkokbadstue.no/elnesvagen";
+  const current = "https://www.oppkokbadstue.no/badstuer/elnesvagen";
+  const matches = (venue, entry) => venue?.id === "no-oppkok-elnesvagen" &&
+    venue.municipalityCode === "1579" && venue.operator === "OPPKOK Elnesvågen" &&
+    venue.name === venue.operator && entry.id === venue.id && entry.name === venue.name &&
+    entry.address === "6440 Elnesvågen";
+  if (seed.market !== "no" || section.website !== previous || review?.section.website !== current ||
+      !matches(facility, section) || !matches(review.facility, review.section)) return false;
+  section.website = current;
+  if (facility.directory === previous) facility.directory = current;
+  if (section.spaSource === previous) section.spaSource = current;
+  for (const link of [...(section.booking ?? []), ...(section.visit?.links ?? []),
+    section.amenities?.sauna?.source, section.sources?.facts, section.sources?.hours]) {
+    if (link?.url === previous) link.url = current;
+  }
+  const coverage = candidate.coverage?.find(entry => entry.municipalityCode === facility.municipalityCode);
+  if (coverage?.sources?.includes(previous)) {
+    coverage.sources = coverage.sources.includes(current) ? coverage.sources.filter(url => url !== previous)
+      : coverage.sources.map(url => url === previous ? current : url);
+  }
+  return true;
+}
+
 function applyReviewedSections(candidate, seed, checkedAt, report = console.warn) {
   const validReview = (source, previous) => newerSource(source, previous) &&
     (candidate.market !== "is" || Date.parse(source.checkedAt) <= Date.parse(checkedAt));
@@ -146,6 +172,8 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
     if (candidate.market === "dk" && facility.id === aarsId && !isAarsSuccessor(facility)) continue;
     const reviewedEntry = sections.get(section.id);
     const reviewed = reviewedEntry?.section;
+    if (candidate.market === "no" && facility.id === "no-oppkok-elnesvagen" &&
+      migrateElnesvagenPage(candidate, seed, facility, section, reviewedEntry)) changed = true;
     // Danish 42 identity gate: reviewed hours, facts and prices apply
     // only when the seed entry is provably this venue (name or address
     // match, no municipality conflict), not merely filed under its id.

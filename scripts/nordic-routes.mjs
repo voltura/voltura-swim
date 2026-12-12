@@ -47,7 +47,9 @@ export function nordicRoute(market, facility, now, frederiksbergInScope) {
   const drammen = market === "no" && drammenPools.get(facility.id);
   const norwegian = market === "no" ? norwegianPools.find(entry => entry.id === facility.id) : undefined;
   if (norwegian?.id === "no-bakkenteigen-svommehall" && !isBakkenteigenIdentity(facility, section)) return;
-  if (norwegian?.through && new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo" }).format(now) > norwegian.through) return;
+  if (norwegian?.matches && !norwegian.matches(facility, section)) return;
+  if (norwegian?.through && new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo" }).format(now) > norwegian.through)
+    return norwegian.filtersAfterExpiry ? { filtersOnly: true } : undefined;
   const officialClosure = market === "is" && icelandOfficialClosures.find(entry => entry.id === facility.id);
   const iceland = market === "is" ? icelandPools.find(entry => entry.id === facility.id) : undefined;
   if (iceland?.destination && !iceland.destination(facility,section)) return;
