@@ -4,6 +4,22 @@ import { icelandDecemberPages } from "../scripts/iceland-december-amenities.mjs"
 import { applyAmenityPage } from "../scripts/nordic-amenity-pages.mjs";
 
 const samples = [
+  ["is-stefanslaug", "sauna", "<p>Stefánslaug Neskaupstað á Norðfirði Útilaug, pottar, gufubað og frábær sólbaðsaðstaða</p>"],
+  ["is-sundlaug-eskifjardar", "sauna", "<p>Sundlaug Eskifjarðar Góð útilaug með heitum pottum og gufubaði.</p>"],
+  ["is-sundlaugin-laugarvatni", "sauna", "<p>Í íþróttamiðstöðinni á Laugarvatni má finna útisundlaug, heita potta, gufubað</p>"],
+  ["is-sundlaug-egilsstada", "sauna", "<p>Útisundlaug (25 m) er við Íþróttamiðstöðina á Egilsstöðum, með tveimur heitum pottum, barnalaug, köldu keri, vaðlaug, gufubaði og rennibraut.</p>"],
+  ["is-dalslaug", "sauna", "<p>Þar er útilaug, innilaug, heitir pottar, kaldur pottur, eimbað og vatnsrennibrautir</p>"],
+  ["is-sundlaug-hafnar-i-hornafirdi", "sauna", "<p>tvo heita potta (annar þeirra er nuddpottur), gufubað og þrjár mismunandi rennibrautir.</p>"],
+  ["is-sundlaugin-a-hvammstanga", "sauna", "<ul><li>Kaldur pottur</li><li>Gufubað</li><li>Þvottavél og þurrkari til afnota</li></ul>"],
+  ["is-asvallalaug", "sauna", "<p>Innanhúss er einnig vinsæl vatnsrennibraut, þrír heitir pottar og gufubað.</p>"],
+  ["is-asgardslaug", "sauna", "<p>Gufubað (47°C).</p>"],
+  ["is-sundlaug-thorlakshafnar", "sauna", "<p>Við laugina er vatnsgufa, tveir rúmgóðir búningsklefar og tveir útiklefar.</p>"],
+  ["is-sundlaugin-thingeyri", "sauna", "<p>Í sama húsi er íþróttasalur, gufubað og líkamsrækt.</p>"],
+  ["is-sundlaug-sandgerdis", "sauna", "<p>Sundlaugin í Sandgerði býður upp á 25 m keppnislaug, vaðlaug og tvær vatnsrennibrautir. Þar eru einnig tveir heitir pottar, gufubað og kaldur pottur.</p>"],
+  ["is-sundlaugin-gardi", "sauna", "<p>Íþróttamiðstöð Garðs býður upp á 25 x 8 metra útisundlaug, tvo heita potta og kaldan pott, vaðlaug, gufubað og rennibraut.</p>"],
+  ["is-sundlaugin-borg", "sauna", "<p>Í Íþróttamiðstöðinni Borg má finna sundlaug, heita potta, gufubað, líkamsræktaraðstöðu og íþróttasal</p>"],
+  ["is-highland-baths", "cafe", "<p>From coffee and waffles to bistro comfort food and buffet dining, we have something for every appetite.</p>"],
+  ["is-myvatn-nature-baths", "sauna", "<p>Slakaðu á í náttúrulegu gufubaði, umvafinn hrauni og grjóti</p>"],
   ["is-jadarsbakkalaug", "sauna", "<p>Jaðarsbakkalaug er 25 m útisundlaug með 5 heitum pottum, gufu og vatnsrennibraut.</p>"],
   ["is-geosea", "sauna", "<p>gufuböðin bjóða upp á enn frekari slökun.</p>"],
   ["is-nautholsvik", "sauna", "<p>The beach is equipped with changing facilities and showers, steam baths and hot tubs.</p>"],
@@ -58,6 +74,18 @@ for (const [id, key, sample] of samples) {
     assert.deepEqual(section.amenities, { [key]: { available: true, source: { url: page.url, checkedAt } } });
   });
 }
+
+test("a Suðurnesjabær sauna must appear in the named pool description", () => {
+  const pools = ["is-sundlaug-sandgerdis", "is-sundlaugin-gardi"];
+  for (const id of pools) {
+    const [, rule] = icelandDecemberPages.find(([venue, page]) => venue === id && page.proof.sauna);
+    const [, , other] = samples.find(([venue, key]) => pools.includes(venue) && venue !== id && key === "sauna");
+    const html = `<title>${rule.title}</title><main><h1>${rule.heading}</h1>${other}</main>`;
+    const section = { id, amenities: {} };
+    applyAmenityPage({ ...rule, sectionId: id }, section, html, "2026-12-12T11:37:00Z");
+    assert.deepEqual(section.amenities, {});
+  }
+});
 
 test("shared pool pages never borrow activities from their sibling", () => {
   for (const [id, other] of [
