@@ -1,4 +1,8 @@
 {
+  "hammarbadet": {
+    "url": "https://goteborg.se/wps/portal/enheter/hammarbadet/bada/simskola-och-simundervisning",
+    "evidence": "Här i simhallen finns möjlighet att gå på simskola för barn och vuxna, babysim och simträning[.]"
+  },
   "stufvenas-gastgifveri-spa": {"url":"https://www.stufvenas.se/spa/babysim/","validTo":"2027-12-12","evidence":"Vi erbjuder babysim/simskola för barn från fyra månader och uppåt.{0,3500}Startdatum\\s*2027\\s*:"},
   "medley-ramdalens-sportcenter": {"url":"https://www.medley.se/ramdalens-sportcenter/simskola-simkurser/","medleyBusinessUnitId":8341},
   "medley-munktellbadet": {"url":"https://www.medley.se/munktellbadet/simskola-simkurser/","medleyBusinessUnitId":16781},

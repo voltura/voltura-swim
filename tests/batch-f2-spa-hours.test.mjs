@@ -98,15 +98,22 @@ test("Jörns badhus publishes public swimming Mon, Tue and Fri 15-19 only", () =
   assert.equal(section.reservationOnly, undefined);
 });
 
-test("Färna publishes spa entry Mon 12:30-16:00, Tue-Sat 09:00-16:00, Sun 09:00-14:00", () => {
-  const html = `<html><head><link rel="canonical" href="https://farnaherrgard.se/spa/dagspa/"></head><body>`
-    + `<h1>Våra Dagspa</h1><p>Öppettider för spaentré:</p><p>Tisdag–lördag förmiddag: 09.00–12.30</p>`
-    + `<p>Måndag–lördag eftermiddag: 12.30–16.00</p><p>Söndag: 09.00–14.00</p></body></html>`;
-  const section = read("farna-herrgard-spa", html);
-  assert.deepEqual(weekOf(section)[0], [{ start: 750, end: 960 }]);
-  assert.deepEqual(weekOf(section)[1], [{ start: 540, end: 750 }, { start: 750, end: 960 }]);
-  assert.deepEqual(weekOf(section)[5], [{ start: 540, end: 750 }, { start: 750, end: 960 }]);
-  assert.deepEqual(weekOf(section)[6], [{ start: 540, end: 840 }]);
+test("Färna keeps confirmed prebooked weekdays and withholds conflicting Sunday times", () => {
+  const id = "farna-herrgard-spa";
+  const venue = byId(id);
+  const html = '<link rel="canonical" href="' + venue.url + '"><main><h1>Våra Dagspa</h1><div class="col-inner">' +
+    "<p>Spaentré behöver alltid förbokas.</p><h4>Öppettider för spaentré</h4>" +
+    "<p>Tisdag–lördag förmiddag: 09.00–12.30</p><p>Måndag–lördag eftermiddag: 12.30–16.00</p>" +
+    "<p>Söndag: 09.00–14.00</p></div></main>";
+  const product = '<link rel="canonical" href="' + venue.hoursCalendarUrl + '"><div><h1>Spaentré helg</h1>' +
+    "<p>Förmiddag: 09:00 – 12:30</p><p>Eftermiddag: 12:30 – 16:00 (ej söndag)</p><p>Bokningsbart: fre-sön</p></div>";
+  const section = parseRegistered(venue, html, undefined, today, stamp, undefined, undefined, product).sections[0];
+  const am = { start: 540, end: 750, restricted: true, publicBookable: true };
+  const pm = { start: 750, end: 960, restricted: true, publicBookable: true };
+  assert.deepEqual(weekOf(section)[0], [pm]);
+  assert.deepEqual(weekOf(section)[1], [am, pm]);
+  assert.deepEqual(weekOf(section)[5], [am, pm]);
+  assert.equal(weekOf(section)[6], null);
 });
 
 test("Mossbylund publishes spa 07:00-24:00 every day", () => {

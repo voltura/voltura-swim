@@ -3061,6 +3061,34 @@
   },
   {
     "id": "langbrohallen",
+    "visitPages": [
+      {
+        "url": "https://www.langbrohallen.se/",
+        "title": "Allmänhetens badtider och bastu",
+        "selector": "h1",
+        "requiredText": "^Dusch och tvätt av kropp och hår är obligatoriskt före bad!$",
+        "rules": [
+          {
+            "selector": "h1",
+            "pattern": "^Dusch och tvätt av kropp och hår är obligatoriskt före bad!$",
+            "text": "Duscha och tvätta kropp och hår före bad."
+          }
+        ]
+      },
+      {
+        "url": "https://alvsjoaiksimning.se/oppet-hus",
+        "title": "Älvsjö AIK:s öppna simning för barn och ungdomar",
+        "selector": "main h1",
+        "requiredText": "^Öppet hus – simma, lek och träna i Långbrohallen$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Barn som inte kan simma måste ha en vuxen med sig i vattnet[.] Den vuxna ansvarar själv för sitt barns säkerhet[.]$",
+            "text": "Vid öppet hus ska barn som inte kan simma ha en vuxen med sig i vattnet."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.langbrohallen.se/",
       "keys": ["sauna"],
@@ -4747,6 +4775,22 @@
   },
   {
     "id": "kvarnbadet",
+    "visitPages": [
+      {
+        "url": "https://www.vallentuna.se/download/18.63572f8619eeecafce08355/1782478376599/4.4.8%20Avgifter%20Kvarnbadet.pdf",
+        "linkedFrom": "https://www.vallentuna.se/kommun-och-politik/styrning-mal-och-kvalitet/styrdokument?svmapp=19.63572f8619eeecafce082db",
+        "pdfPage": 1,
+        "title": "Dagsbiljetter enligt Vallentuna kommuns taxa",
+        "requiredText": "^Avgifter Kvarnbadet$",
+        "rules": [
+          {
+            "pattern": "^Dagsbiljetter Vuxen: 60 kr Pensionär/student: 30 kr Ungdom 3-17 år: 20 kr Barn 0-2 år: 0 kr Säsongskort$",
+            "lineCount": 6,
+            "text": "Dagsbiljett: vuxen 60 kr, pensionär/student 30 kr, ungdom 3–17 år 20 kr, barn 0–2 år gratis."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.vallentuna.se/uppleva-och-gora/idrott-motion-och-anlaggningar/utebad-kvarnbadet",
       "keys": ["cafe"],
@@ -13868,6 +13912,18 @@
   },
   {
     "id": "arctic-camp-utebad",
+    "amenitiesPages": [
+      {
+        "url": "https://arcticcampjokkmokk.se/faq/",
+        "keys": [
+          "cafe"
+        ],
+        "selector": ".elementor-tab-content p:contains('butik/glassbar med fika')",
+        "evidence": {
+          "cafe": "^I anslutning till vår reception hittar du vår butik/glassbar med fika, massor av glass"
+        }
+      }
+    ],
     "poolTemperatures": {"allPoolsPrefix": "Alla pooler är uppvärmda och håller normalt omkring"},
     "name": "Arctic Camp utebad",
     "municipalityCode": "2510",
@@ -14176,6 +14232,21 @@
   },
   {
     "id": "junosuando-badhus",
+    "visitPages": [
+      {
+        "url": "https://www.naturkartan.se/sv/norrbottens-lan/badhus-junosuando",
+        "title": "Besöksinformation",
+        "selector": "h1",
+        "requiredText": "^Junosuando badhus$",
+        "rules": [
+          {
+            "selector": ".fix-anchors > p",
+            "pattern": "^Bad sker på egen risk$",
+            "text": "Bad sker på egen risk."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://www.pajala.se/fritid-och-kultur/idrott-och-motion/idrottsanlaggningar/",
       "keys": ["cafe", "gym"],
@@ -14204,7 +14275,7 @@
     },
     "photoSources": [{
       "url": "https://www.naturkartan.se/sv/norrbottens-lan/badhus-junosuando",
-      "publisher": "Pajala kommun",
+      "publisher": "Carina Alskog / Pajala kommun",
       "images": [
         {
           "url": "https://uploads.naturkartan-cdn.se/d96dcd034e5c34d53851533169c35c9c.jpg",
@@ -28783,6 +28854,31 @@
     "operator": "Göteborgs Stad",
     "directory": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21/",
     "id": "styrso-simhall",
+    "visitPages": [
+      {
+        "url": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar?id=5048",
+        "title": "Hyra och regler på Styrsö simhall",
+        "selector": "main h1",
+        "requiredText": "^Styrsö simhall$",
+        "rules": [
+          {
+            "selector": "main .rc-rich-text p",
+            "pattern": "^Det kostar 629 kronor i timmen att hyra simhallen[.]$",
+            "text": "Privat hyra: 629 kr per timme för hela simhallen."
+          },
+          {
+            "selector": "main .rc-rich-text p",
+            "pattern": "^För aktivitetsbidragsgodkända föreningar kostar det 583 kronor per timme[.]$",
+            "text": "Aktivitetsbidragsgodkända föreningar: 583 kr per timme."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Max 13 personer i bassängen per timme$",
+            "text": "Max 13 personer i bassängen per timme."
+          }
+        ]
+      }
+    ],
     "poolTemperatures": { "prefixes": { "Bassäng": "Temperatur:" } },
     "name": "Styrsö simhall",
     "format": "factsOnly",
@@ -32880,7 +32976,18 @@
         }
       }
     },
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://www.storsjobadet.se/priser-oppettider/",
+        "title": "Villkor för Röd avgång",
+        "rules": [
+          {
+            "selector": "p:contains(\"Röd avgång enkelentré\")",
+            "pattern": "^\\*Röd avgång enkelentré gäller alla vardagar mellan kl[.] 10[.]00-15[.]00, gäller inte röda dagar och på skolloven i Sverige[.]$",
+            "text": "Enkelbiljett för Röd avgång gäller vardagar kl. 10–15, utom röda dagar och skollov."
+          }
+        ]
+      },{
       "url": "https://www.storsjobadet.se/simma/motionsbassang/",
       "title": "Motionssim på Storsjöbadet",
       "selector": ".elementor-widget-theme-post-content p.wp-block-paragraph",
@@ -34674,7 +34781,25 @@
       "keys": ["cafe"],
       "evidence": { "cafe": "ett café där besökarna kan köpa enklare tilltugg" }
     }],
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://www.alvsbyn.se/uppleva-och-gora/idrott-och-motion/alvsbyns-sportcenter/simhall/oppettider-simhall/",
+        "title": "Simhallens dusch- och omklädningstider",
+        "selector": "main h1",
+        "requiredText": "^Öppettider simhall$",
+        "rules": [
+          {
+            "selector": "main p strong",
+            "pattern": "^Dusch och bastu stänger 15 minuter efter bassängerna[.]$",
+            "text": "Dusch och bastu stänger 15 minuter efter bassängerna."
+          },
+          {
+            "selector": "main p strong",
+            "pattern": "^Omklädningsrummen stänger 30 minuter efter bassängerna[.]$",
+            "text": "Omklädningsrummen stänger 30 minuter efter bassängerna."
+          }
+        ]
+      },{
       "url": "https://www.medley.se/alvsbyns-sportcenter",
       "title": "Träning på Älvsbyns sportcenter",
       "selector": "article.post-footer p",
@@ -40904,6 +41029,21 @@
   },
   {
     "id": "vattenhuset-vasastan",
+    "visitPages": [
+      {
+        "url": "https://vattenhuset.com/priser-villkor",
+        "title": "Priser för vattengymnastik",
+        "selector": "h1",
+        "requiredText": "^Priser & Villkor$",
+        "rules": [
+          {
+            "selector": "p:has(> strong:contains('Vattengymnastiken kostar på våra anläggningar')) + ul > li",
+            "pattern": "^Drop in 220kr i Sickla, Älvsjö, Östermalm, Vasastan, Hammarby[.]$",
+            "text": "Drop-in vattengymnastik kostar 220 kr per pass. Det är inte entré till bad."
+          }
+        ]
+      }
+    ],
     "name": "Vattenhuset Vasastan",
     "operator": "Vattenhuset",
     "municipalityCode": "0180",
@@ -40971,6 +41111,21 @@
   },
   {
     "id": "vattenhuset-hammarby-sjostad",
+    "visitPages": [
+      {
+        "url": "https://vattenhuset.com/priser-villkor",
+        "title": "Priser för vattengymnastik",
+        "selector": "h1",
+        "requiredText": "^Priser & Villkor$",
+        "rules": [
+          {
+            "selector": "p:has(> strong:contains('Vattengymnastiken kostar på våra anläggningar')) + ul > li",
+            "pattern": "^Drop in 220kr i Sickla, Älvsjö, Östermalm, Vasastan, Hammarby[.]$",
+            "text": "Drop-in vattengymnastik kostar 220 kr per pass. Det är inte entré till bad."
+          }
+        ]
+      }
+    ],
     "name": "Vattenhuset Hammarby Sjöstad",
     "operator": "Vattenhuset",
     "municipalityCode": "0180",
@@ -41038,6 +41193,21 @@
   },
   {
     "id": "vattenhuset-alvsjo",
+    "visitPages": [
+      {
+        "url": "https://vattenhuset.com/priser-villkor",
+        "title": "Priser för vattengymnastik",
+        "selector": "h1",
+        "requiredText": "^Priser & Villkor$",
+        "rules": [
+          {
+            "selector": "p:has(> strong:contains('Vattengymnastiken kostar på våra anläggningar')) + ul > li",
+            "pattern": "^Drop in 220kr i Sickla, Älvsjö, Östermalm, Vasastan, Hammarby[.]$",
+            "text": "Drop-in vattengymnastik kostar 220 kr per pass. Det är inte entré till bad."
+          }
+        ]
+      }
+    ],
     "name": "Vattenhuset Älvsjö",
     "operator": "Vattenhuset",
     "municipalityCode": "0180",
@@ -41114,6 +41284,21 @@
   },
   {
     "id": "vattenhuset-ostermalm",
+    "visitPages": [
+      {
+        "url": "https://vattenhuset.com/priser-villkor",
+        "title": "Priser för vattengymnastik",
+        "selector": "h1",
+        "requiredText": "^Priser & Villkor$",
+        "rules": [
+          {
+            "selector": "p:has(> strong:contains('Vattengymnastiken kostar på våra anläggningar')) + ul > li",
+            "pattern": "^Drop in 220kr i Sickla, Älvsjö, Östermalm, Vasastan, Hammarby[.]$",
+            "text": "Drop-in vattengymnastik kostar 220 kr per pass. Det är inte entré till bad."
+          }
+        ]
+      }
+    ],
     "name": "Vattenhuset Östermalm",
     "operator": "Vattenhuset",
     "municipalityCode": "0180",
@@ -41198,6 +41383,21 @@
   },
   {
     "id": "vattenhuset-bergshamra",
+    "visitPages": [
+      {
+        "url": "https://vattenhuset.com/priser-villkor",
+        "title": "Priser för vattengymnastik",
+        "selector": "h1",
+        "requiredText": "^Priser & Villkor$",
+        "rules": [
+          {
+            "selector": "p:has(> strong:contains('Vattengymnastiken kostar på våra anläggningar')) + ul > li",
+            "pattern": "^Drop in 180kr i Solna, Södertälje och Tyresö[.]$",
+            "text": "Drop-in vattengymnastik kostar 180 kr per pass. Det är inte entré till bad."
+          }
+        ]
+      }
+    ],
     "name": "Vattenhuset Bergshamra",
     "operator": "Vattenhuset",
     "municipalityCode": "0184",
@@ -41274,6 +41474,21 @@
   },
   {
     "id": "vattenhuset-tyreso",
+    "visitPages": [
+      {
+        "url": "https://vattenhuset.com/priser-villkor",
+        "title": "Priser för vattengymnastik",
+        "selector": "h1",
+        "requiredText": "^Priser & Villkor$",
+        "rules": [
+          {
+            "selector": "p:has(> strong:contains('Vattengymnastiken kostar på våra anläggningar')) + ul > li",
+            "pattern": "^Drop in 180kr i Solna, Södertälje och Tyresö[.]$",
+            "text": "Drop-in vattengymnastik kostar 180 kr per pass. Det är inte entré till bad."
+          }
+        ]
+      }
+    ],
     "name": "Vattenhuset Tyresö",
     "operator": "Vattenhuset",
     "municipalityCode": "0138",
@@ -41354,6 +41569,21 @@
   },
   {
     "id": "vattenhuset-saltskog",
+    "visitPages": [
+      {
+        "url": "https://vattenhuset.com/priser-villkor",
+        "title": "Priser för vattengymnastik",
+        "selector": "h1",
+        "requiredText": "^Priser & Villkor$",
+        "rules": [
+          {
+            "selector": "p:has(> strong:contains('Vattengymnastiken kostar på våra anläggningar')) + ul > li",
+            "pattern": "^Drop in 180kr i Solna, Södertälje och Tyresö[.]$",
+            "text": "Drop-in vattengymnastik kostar 180 kr per pass. Det är inte entré till bad."
+          }
+        ]
+      }
+    ],
     "name": "Vattenhuset Saltskog",
     "operator": "Vattenhuset",
     "municipalityCode": "0181",
@@ -41427,6 +41657,21 @@
   },
   {
     "id": "vattenhuset-sickla",
+    "visitPages": [
+      {
+        "url": "https://vattenhuset.com/priser-villkor",
+        "title": "Priser för vattengymnastik",
+        "selector": "h1",
+        "requiredText": "^Priser & Villkor$",
+        "rules": [
+          {
+            "selector": "p:has(> strong:contains('Vattengymnastiken kostar på våra anläggningar')) + ul > li",
+            "pattern": "^Drop in 220kr i Sickla, Älvsjö, Östermalm, Vasastan, Hammarby[.]$",
+            "text": "Drop-in vattengymnastik kostar 220 kr per pass. Det är inte entré till bad."
+          }
+        ]
+      }
+    ],
     "name": "Vattenhuset Sickla",
     "operator": "Vattenhuset",
     "municipalityCode": "0182",
@@ -42078,6 +42323,48 @@
   },
   {
     "id": "oasen-bad-motion-kungsholmen",
+    "visitPages": [
+      {
+        "url": "https://www.oasenbadmotion.com/uploads/LEZYdA3O/FamiljesimA42.pdf",
+        "linkedFrom": "https://www.oasenbadmotion.com/",
+        "pdfPage": 1,
+        "title": "Besöksregler för familjesim",
+        "requiredText": "^• Familjesimmet är exklusivt för medlemmar[.]$",
+        "rules": [
+          {
+            "lineCount": 3,
+            "pattern": "^• Max två barn per medlem kan tas med på familjesim utan kostnad[.] Medlem kan ta med sig max ett extra barn för 100 kr/gång[.]$",
+            "text": "Vid familjesim ingår två barn per medlem. Ett tredje barn kostar 100 kr per tillfälle."
+          },
+          {
+            "pattern": "^• Barn till och med 14 år kan delta på familjesim[.]$",
+            "text": "Barn till och med 14 år får delta i familjesim."
+          },
+          {
+            "lineCount": 3,
+            "pattern": "^• Av säkerhetsskäl har vi en maxgräns på 38 badande per timme[.] Därav kan väntetid förekomma innan bad kan ske[.]$",
+            "text": "Familjesim har plats för 38 badande per timme; väntetid kan förekomma."
+          },
+          {
+            "lineCount": 2,
+            "pattern": "^• Oasen har ingen badvakt[.] Föräldrar är ansvariga för sina barn[.]$",
+            "text": "Vid familjesim finns ingen badvakt. Föräldrar ansvarar för sina barn."
+          }
+        ]
+      }
+    ],
+    "amenitiesPages": [
+      {
+        "url": "https://www.farledare.se/arrangor/arrangorer-a-o/profile/oasen-bad-motion%2C79?ord_t=desc&order=loc",
+        "selector": ".row_arrangrsinformation .profile_row_value",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "Oasen Bad och Motion är en träningsverksamhet med bad, gym, gruppträning, personlig träning, café med bemannad reception[.]"
+        }
+      }
+    ],
     "name": "Oasen Bad & Motion",
     "operator": "Oasen Bad & Motion",
     "municipalityCode": "0180",
@@ -43916,6 +44203,9 @@
   },
   {
     "id": "vana-spa-borlange",
+    "amenitiesPages": [
+      {"url":"https://www.elite.se/globalassets/svenska-12.pdf#page=1","pdfPage":1,"keys":["cafe"],"evidence":{"cafe":"Toast Skagen\\s+Serveras på grillad levain"}}
+    ],
     "spaAmenityPages": [
       {
         "url": "https://www.elite.se/vana-spa/borlange/vana-spa-borlange/",
@@ -44312,6 +44602,9 @@
   },
   {
     "id": "vana-spa-skelleftea",
+    "amenitiesPages": [
+      {"url":"https://www.elite.se/contentassets/85c1d4a44387477a8d0e1b11c085fd96/vana-menu-260901.pdf","pdfPage":1,"keys":["cafe"],"evidence":{"cafe":"CAESARSALLAD[\\s\\S]+KRÄFTSALLAD"}}
+    ],
     "spaAmenityPages": [
       {
         "url": "https://www.elite.se/vana-spa/skelleftea/vana-spa-skelleftea/",
@@ -44488,6 +44781,29 @@
   },
   {
     "id": "ystad-saltsjobad",
+    "visitPages": [
+      {
+        "url": "https://booking.ysb.se/se/extras/029ccb1f-8155-4c97-bf39-1f2201274846",
+        "linkedFrom": "https://booking.ysb.se/se/standalone-extras",
+        "title": "Pool Club Entré – dag- och kvällspass",
+        "selector": "h1",
+        "requiredText": "^Pool Club Entré$",
+        "rules": [
+          {
+            "selector": "div:has(> h1:contains(\"Pool Club Entré\"))",
+            "pattern": "^POOL CLUB DAY\\s+• Lido Club & Spa kl[.] 12:00-15:00$",
+            "lineCount": 3,
+            "text": "Dagspass för Pool Club Entré anges kl. 12–15. Se lediga datum och pris vid bokning."
+          },
+          {
+            "selector": "div:has(> h1:contains(\"Pool Club Entré\"))",
+            "pattern": "^POOL CLUB EVENING\\s+• Lido Club & Spa kl[.] 20:00-23:15$",
+            "lineCount": 3,
+            "text": "Kvällspass för Pool Club Entré anges kl. 20–23.15. Se lediga datum och pris vid bokning."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.ysb.se/traning-i-grupp/",
@@ -46250,6 +46566,7 @@
   },
   {
     "id": "farna-herrgard-spa",
+    "hoursCalendarUrl": "https://boka.farnaherrgard.se/sv/extras/44452fa7-05fc-44f5-ae39-549738588d8e",
     "spaAmenityPages": [
       {
         "url": "https://farnaherrgard.se/aktiviteter/virtuell-vattentraning-nyhet/",
@@ -46349,7 +46666,7 @@
     ],
     "spaDayHours": {
       "match": "Öppettider för spaentré",
-      "selector": "p",
+      "selector": "main .col-inner:has(>h4:contains('Öppettider för spaentré')):has(>p:contains('Spaentré behöver alltid förbokas.'))",
       "week": [
         {
           "from": 0,
@@ -46360,13 +46677,9 @@
           "from": 1,
           "pattern": "Tisdag[–-]lördag förmiddag:\\s*(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})[\\s\\S]*?Måndag[–-]lördag eftermiddag:\\s*(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})",
           "to": 5
-        },
-        {
-          "from": 6,
-          "pattern": "Söndag:\\s*(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})",
-          "to": 6
         }
-      ]
+      ],
+      "publicBooking": true
     }
   },
   {
@@ -46595,6 +46908,34 @@
   {
     "id": "copperhill-level-spa",
     "visitPages": [
+  {
+        "url": "https://copperhill.try.be/offerings/categories/68edf6f40912bba08b034b28/spa-entrance",
+        "linkedFrom": "https://www.copperhill.se/spa/dagspa-spapaket/",
+        "title": "Aktuella priser och bokningsbara spapass",
+        "selector": "h1",
+        "requiredText": "^Spa Entrance$",
+        "rules": [
+          {
+            "selector": "a[href$=\"/external-1500-1700-adult\"]:has(.text-gray-500:contains(\"495.00\")) .font-heading",
+            "pattern": "^External 15:00-17:00 \\| Adult$",
+            "text": "Ett eftermiddagspass för vuxna externa gäster (15.00–17.00) listas för 495 kr. Se datum och slutpris vid bokning."
+          }
+        ]
+      },
+      {
+        "url": "https://www.copperhill.se/spa/privat-spa/",
+        "linkedFrom": "https://www.copperhill.se/spa/",
+        "title": "Boka privat spa",
+        "selector": "h1",
+        "requiredText": "^En exklusiv spaupplevelse$",
+        "rules": [
+          {
+            "selector": "p",
+            "pattern": "^Upplev en avskild och lyxig oas med bubbelbad, bastu, rödljusterapi och avkopplande relaxytor",
+            "text": "Bubbelbad finns i den separat bokningsbara privata spaavdelningen."
+          }
+        ]
+      },
       {
         "url": "https://www.copperhill.se/hotellet/om-copperhill/faq/",
         "title": "Tillgänglighet på Copperhill Level Spa",

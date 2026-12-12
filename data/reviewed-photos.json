@@ -758,6 +758,46 @@
       "cover": false
     }
   ],
+  "hamnbadet-jubileumsparken": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Utomhusbad_i_Jubileumsparken%2C_G%C3%B6teborg_01.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Utomhusbad_i_Jubileumsparken%2C_G%C3%B6teborg_01.jpg/960px-Utomhusbad_i_Jubileumsparken%2C_G%C3%B6teborg_01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Utomhusbad_i_Jubileumsparken,_G%C3%B6teborg_01.jpg",
+      "publisher": "Alicia Fagerving / Wikimedia Commons",
+      "caption": "Bassängerna vid Hamnbadet i Jubileumsparken (2023)",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "angered-arena": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Angered_Arena_-_simhall.JPG",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Angered_Arena_-_simhall.JPG/960px-Angered_Arena_-_simhall.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Angered_Arena_-_simhall.JPG",
+      "publisher": "Albin Olsson / Wikimedia Commons",
+      "caption": "Banhallen i Angered Arena",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Angered_Arena_-_bubbelpool_1.JPG",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Angered_Arena_-_bubbelpool_1.JPG/960px-Angered_Arena_-_bubbelpool_1.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Angered_Arena_-_bubbelpool_1.JPG",
+      "publisher": "Albin Olsson / Wikimedia Commons",
+      "caption": "Bubbelpoolen i Angered Arena",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
   "tensta-simhall": [
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Tensta_simhall.jpg",

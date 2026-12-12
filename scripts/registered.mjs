@@ -11,6 +11,7 @@ import { applyAccessibilityGuide, sitevisionAccessibility } from "./municipal-ac
 import { tdAccessibilitySource } from "./td-accessibility-source.mjs";
 import { vattenhusetAccessibility } from "./vattenhuset.mjs";
 import { collectValhallaLanes } from "./valhalla-lanes.mjs";
+import { collectValhallaCompetition } from "./valhalla-juldopp.mjs";
 import { interbookPoolContact, pdfReceptionContact, receptionContact } from "./registered-contact.mjs";
 import { medleyHours } from "./medley.mjs";
 import { extractText } from "unpdf";
@@ -26,6 +27,8 @@ import { norrtaljePoolDetails } from "./norrtalje-pools.mjs";
 import { collectLarslundaCompetition } from "./larslunda-holiday.mjs";
 import { salaWinterMondays } from "./sala-winter-holidays.mjs";
 import { ljungbyWinterEdition } from "./ljungby-winter-edition.mjs";
+import { farnaDaySpa } from "./farna-day-spa.mjs";
+import { alvsbynWinterScope, appendAlvsbynWinter } from "./alvsbyn-winter.mjs";
 import { sodertornClosedHolidays, varbyHoursDetails, varbyPoolDetails, varbyReception } from "./varby.mjs";
 import { collectActicLaneCalendar, collectMorbybadetCalendar, collectSydpoolenDetails } from "./sydpoolen.mjs";
 import { fetchHjortvikenPass, parseHjortvikenPass } from "./hjortviken.mjs";
@@ -5831,8 +5834,14 @@ function parseValhallaWarmHours($, venue, source, today, referral) {
     if (bounded && (date < bounded.from || date > bounded.to || weekdays[weekday(date)] !== day || listedDates.has(date))) {
       throw new Error("Ambiguous Varmbadet exception outside or duplicated in referral edition: " + row);
     }
+    if (!bounded && listedDates.has(date)) throw new Error("Ambiguous Varmbadet exception: " + row);
     listedDates.add(date);
     if (date < today || weekdays[weekday(date)] !== day) continue;
+    if (!referral) {
+      for (let i = exceptions.length - 1; i >= 0; i--) {
+        if (exceptions[i].from === date && exceptions[i].to === date) exceptions.splice(i, 1);
+      }
+    }
     addOverride(exceptions, swim, date, poolTime(intervals));
     addOverride(exceptions, entry, date, intervals);
   }
@@ -9072,7 +9081,10 @@ function parseAlvsbynWeeks($, venue, source, today) {
   let period;
   let days = [];
   const dayPattern = new RegExp("^(" + weekdays.join("|") + ")(?:\\s*(?:&|och|[-–])\\s*(" + weekdays.join("|") + "))?(?:\\s+(\\d.*))?$", "iu");
-  for (const row of lines($, scope.find("h3,h4,p"))) {
+  const edition = alvsbynWinterScope($, scope, source, updated);
+  const regular = scope.find("h3,h4,p").toArray();
+  const before = edition.heading ? regular.slice(0, regular.indexOf(edition.heading[0])) : regular;
+  for (const row of lines($, $(before))) {
     const numbered = row.match(/^vecka\s+(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\s*$/iu);
     if (numbered) {
       const startWeek = Number(numbered[1]);
@@ -9088,11 +9100,24 @@ function parseAlvsbynWeeks($, venue, source, today) {
       continue;
     }
     if (!period) continue;
-    const heading = row.match(dayPattern);
+    const heading = row.replace(/^(\p{L}+):(?=\s+\d)/u, "$1").match(dayPattern);
     if (heading) {
       // The municipal week headings and weekdays disambiguate mistyped dates in the schedule.
       days = heading.slice(1, 3).filter(Boolean).map(day => weekdays.indexOf(day.toLowerCase()));
       const dates = heading[3]?.match(/^(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\/(\d{1,2})$/u);
+      if (edition.from && days.length === 1 && dates && !dates[2]) {
+        const m = Number(dates[3]),d = Number(dates[1]);
+        const exact = year + "-" + String(m).padStart(2,"0") + "-" + String(d).padStart(2,"0");
+        if (exact < edition.from && exact > addDays(period.last, 6) && exact >= addDays(edition.from,-2) &&
+            Number.isFinite(Date.parse(exact)) && weekday(exact) === days[0]) {
+          const monday = addDays(exact,-days[0]);
+          const prior = schedule.at(-1);
+          if (prior.first !== monday) {
+            period = { first:monday,last:monday,days:new Map(),dates:new Map() };
+            schedule.push(period);
+          }
+        }
+      }
       for (const [index, day] of days.entries()) {
         period.days.set(day, hours.map(() => []));
         if (dates && Boolean(dates[2]) === (days.length === 2)) {
@@ -9136,6 +9161,7 @@ function parseAlvsbynWeeks($, venue, source, today) {
       }
     }
   }
+  appendAlvsbynWinter($, edition, hours, exceptions, publishedLanes, today);
   if (!exceptions.some(entry => entry.to >= today)) throw new Error("No current Älvsbyn swimming schedule");
   const warning = lines($, scope.find("p")).find(row => /^Bubbelpoolen.*(?:ur funktion|avstängd|stängd)/iu.test(row));
   const notices = warning ? [{ text: warning, url: source.url, ongoing: true }] : [];
@@ -17592,7 +17618,9 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     }
   }
   const timetable = factsClosure ?? (reference ? karlskronaHours(reference.rows, venue, source, reference.date, reference.admissionOffset)
-    : missingOptionalHours ? {} : parsers[venue.format](published, venue, source, today, supportingPage, previousSection));
+    : missingOptionalHours ? {} : venue.id === "farna-herrgard-spa"
+      ? farnaDaySpa(published, venue, source, today, supportingPage, parseSpaDayHours)
+      : parsers[venue.format](published, venue, source, today, supportingPage, previousSection));
   if (venue.format === "kristianstadBadrike" && venue.hoursCalendarUrl) {
     applyBadrikeWarmPoolHours(venue, supportingPage, timetable, previousSection, checkedAt);
   }
@@ -18329,6 +18357,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         if (venue.acticLaneCalendar && (venue.id !== grosvadId || !section.closure)) {
           await collectActicLaneCalendar(facility.sections[0], prior, venue.acticLaneCalendar, today, stamp, fetchOfficial, trySource);
         }
+        if (venue.id === "valhallabadet") await collectValhallaCompetition(section, prior, fetchOfficial, trySource, stamp, today);
         if (venue.format === "valhallaHours" && venue.schedule) {
           await collectValhallaLanes(facility.sections[0], prior, venue, fetchOfficial, trySource, stamp, today);
         }

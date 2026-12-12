@@ -1,3 +1,4 @@
+import { skellefteaDaySpa } from "./vana-skelleftea-day-spa.mjs";
 import { normal, parseWeek } from "./stockholm.mjs";
 import { addDays, holidayDates, weekday } from "../src/availability.ts";
 import { weekdays, minutes, clockRanges, dateOf, lines, heading, addOverride, publicHolidays, emptyWeek, makeGroup, poolHoursWithin, fullClock, isoWeekStart, eslovClock } from "./swedish-timetable.mjs";
@@ -336,7 +337,7 @@ function parseVanaSpa($, venue, source, today, _supportingPage, previousSection)
   // spabesök eller behandling." (pre-booking recommended, not required),
   // and the spa page invites walk-ins ("Kom förbi för en avkopplande
   // spadag"). No live slot inventory is published on those pages.
-  return { hours: [group], exceptions };
+  return skellefteaDaySpa($, venue, source, today, previousSection, group, exceptions) ?? { hours: [group], exceptions };
 }
 
 function parseElementsGoteborg($, venue, source, today, faq) {

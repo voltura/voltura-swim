@@ -500,6 +500,17 @@
     "evidence": ["På Nossebro bad och camping finns en stor utomhusbassäng och en modern, funktionshinderanpassad inomhusbassäng\\."],
     "summary": "Essunga kommun beskriver inomhusbassängen som funktionshinderanpassad."
   },
+  "oasen-bad-motion-kungsholmen": {
+    "url": "https://www.farledare.se/arrangor/arrangorer-a-o/profile/oasen-bad-motion%2C79?ord_t=desc&order=loc",
+    "selector": ".row_arrangrsinformation .profile_row_value",
+    "available": false,
+    "evidence": [
+      "Lokalen är inte anpassad för funktionsnedsatta med rullator eller rullstol[.]",
+      "Hiss finns men först trappor för att komma till hissen[.]",
+      "Duschstol finns i duschrum[.]"
+    ],
+    "summary": "Oasen uppger att lokalen inte är anpassad för rullstol eller rullator. Trappor leder till hissen. Duschstol finns."
+  },
   "osterasbadet": {
     "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/ditt-besok",
     "evidence": ["Alla omklädningsrum är tillgänglighetsanpassade och utrustade med tillgänglighetsanpassade toaletter","Hiss går mellan samtliga våningsplan"],
