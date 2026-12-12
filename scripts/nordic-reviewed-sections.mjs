@@ -243,6 +243,17 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
         changed = true;
       }
     }
+    // Finnish prices are reviewed per section. A shared operator URL does
+    // not imply that the water park and the adult spa have the same prices.
+    if (candidate.market === "fi" && reviewed?.admission?.length && !section.admission?.length &&
+        reviewedEntry.facility.id === facility.id && reviewedEntry.facility.name === facility.name &&
+        reviewedEntry.facility.municipalityCode === facility.municipalityCode &&
+        reviewed.name === section.name && reviewed.environment === section.environment &&
+        reviewed.admission.every(item => item.url.startsWith("https://") &&
+          Date.parse(item.checkedAt) <= Date.parse(checkedAt))) {
+      section.admission = structuredClone(reviewed.admission);
+      changed = true;
+    }
     if (candidate.market === "is" && facility.id === section.id && reviewed?.admission?.length) {
       // One tariff page can publish different prices for distinct visits or years.
       const admissionKey = ({ url, scope }) => JSON.stringify([url, scope]);
