@@ -23,6 +23,7 @@ import { advertisedPreview, normal, parseContact, parseWeek, sourceAddress } fro
 import { ersbodabadetHoursUrl, fetchErsbodabadetHours } from "./ersbodabadet.mjs";
 import { botkyrkaPoolDetails, collectActicPoolTemperature, ekeroPoolDetails, hagabadetPoolDetails, hakkasPoolDetails, halmstadOutdoorPoolDetails, harjedalenPoolDetails, himlabadetOutdoorDetails, huddingePoolDetails, koppelhallanDetails, lundOutdoorPoolDetails, malmoOutdoorPoolDetails, midgardsbadetOutdoorDetails, norrahammarPoolDetails, parkbadetKronanDetails, piteaPoolDetails, refreshNamedPoolLaneCounts, refreshNamedPoolTemperatureMinimums, refreshNamedPoolTemperatures, ronnebyPoolDetails, rosenlundPoolDetails, skellefteaPoolDetails, sommarlandPoolDetails, sorredsbadetPoolDetails, svedalaOutdoorPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
 import { norrtaljePoolDetails } from "./norrtalje-pools.mjs";
+import { collectLarslundaCompetition } from "./larslunda-holiday.mjs";
 import { sodertornClosedHolidays, varbyHoursDetails, varbyPoolDetails, varbyReception } from "./varby.mjs";
 import { collectActicLaneCalendar, collectMorbybadetCalendar, collectSydpoolenDetails } from "./sydpoolen.mjs";
 import { fetchHjortvikenPass, parseHjortvikenPass } from "./hjortviken.mjs";
@@ -18325,6 +18326,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         }
         if (venue.pluspolareName) {
           await refreshJonkopingPluspolare(facility.sections[0], prior, venue.pluspolareName, fetchOfficial, trySource);
+        }
+        if (venue.id === "larslunda-simhall") {
+          await collectLarslundaCompetition(facility.sections[0], prior, factsHtml, today, fetchOfficial, trySource);
         }
         return facility;
       });

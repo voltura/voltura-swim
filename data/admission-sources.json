@@ -3096,6 +3096,15 @@
       "rows": "tr",
       "priceColumn": "Entré",
       "priceRows": "^(?:Vuxna|Ungdom|Barn|Småbarn|Grupp|Ledsagare)\\b"
+    },
+    {
+      "url": "https://www.habo.se/uppleva-och-gora/balsta-simhall/oppettider-och-priser/priser.html#h-Avgifterentrerodavgang",
+      "title": "Röd avgång (vardagar före kl. 14)",
+      "prices": true,
+      "heading": "Avgifter entré röd avgång",
+      "rows": "tr",
+      "priceColumn": "Entré",
+      "priceRows": "^(?:Pensionär|Vuxna|Ungdom|Barn|Småbarn|Grupp)\\b"
     }
   ],
   "medley-centralbadet": [
@@ -3156,6 +3165,23 @@
       "heading": "engångsEntré Alla tider",
       "priceRows": "^(?:\\d|Vuxna|Grupp)",
       "terms": "avgift för entréband"
+    },
+    {
+      "url": "https://www.medley.se/kungsbacka-badhus/priser/#:~:text=M%C3%A5n%20-%20tors%20f%C3%B6re%2014",
+      "title": "Badentré mån–tors före kl. 14",
+      "prices": true,
+      "format": "medley",
+      "heading": "engångsEntré Mån - tors före 14",
+      "priceRows": "^Vuxna, motionssim(?: och familjebad)? –"
+    },
+    {
+      "url": "https://www.medley.se/kungsbacka-badhus/priser/#:~:text=RELAX%20(2-timmar)",
+      "title": "Relaxentré, 2 timmar (bokning krävs)",
+      "prices": true,
+      "format": "medley",
+      "heading": "RELAX (2-timmar)",
+      "priceRows": "^Engångsentré, Vuxen –",
+      "terms": "^Observera att bokning krävs[.]$"
     }
   ],
   "medley-lidingo-simhall": [

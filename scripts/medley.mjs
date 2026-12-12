@@ -1,3 +1,4 @@
+import { collectTinnerbacksbadetMeet } from "./tinnerbacksbadet-meet.mjs";
 import { load } from "cheerio";
 import { extractText } from "unpdf";
 import { addDays, publicHoursFor, weekday } from "../src/availability.ts";
@@ -1298,6 +1299,9 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
           if (pools.length === 1 && !pools[0].lanes) Object.assign(pools[0], reviewed50mLanes[venue.id]);
         }
         await collectMedleyLanes(updated.sections[0], prior?.sections[0], home, fetchOfficial, trySource, stamp, today);
+        if (venue.id === "tinnerbacksbadet") {
+          await collectTinnerbacksbadetMeet(updated.sections[0], prior?.sections[0], today, fetchOfficial, trySource);
+        }
         await collectFamilyPoolTemperatures(venue, updated.sections[0], prior?.sections[0], facts, fetchOfficial, trySource, stamp);
         if (venue.id === "sora-simhall") await collectSoraPoolTemperatures(venue, updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
         const access = officialLinks.get(venue.id);

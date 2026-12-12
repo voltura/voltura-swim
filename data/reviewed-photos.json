@@ -522,6 +522,20 @@
       "caption": "Relaxavdelningen på Munktellbadet, 2016"
     }
   ],
+  "medley-sora-simhall": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/S%C3%B6ra_Simhall_-_December_2024.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/S%C3%B6ra_Simhall_-_December_2024.jpg/960px-S%C3%B6ra_Simhall_-_December_2024.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:S%C3%B6ra_Simhall_-_December_2024.jpg",
+      "publisher": "Anass Sedrati / Wikimedia Commons",
+      "caption": "Söra simhall i Åkersberga, december 2024",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
   "medley-taby-simhall": [
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/T%C3%A4by_Simhall_-_Entr%C3%A9.jpg",
@@ -736,6 +750,18 @@
       "source": "https://commons.wikimedia.org/wiki/File:Stadsparksbadet2.jpg",
       "publisher": "Idawendle / Wikimedia Commons, CC BY-SA 4.0",
       "caption": "Stadsparksbadets exteriör, 2016"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Stadsparksbadet.JPG",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Stadsparksbadet.JPG/960px-Stadsparksbadet.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Stadsparksbadet.JPG",
+      "publisher": "Mikael Ejdemyr / Wikimedia Commons",
+      "caption": "Stadsparksbadet sett från stadsparken (arkivbild)",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
     }
   ],
   "storkyrkobadet": [

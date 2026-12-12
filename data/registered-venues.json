@@ -24157,8 +24157,12 @@
         "keys": [
           "sauna",
           "gym",
-          "relaxArea"
-        ]
+          "relaxArea",
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "Koppla gärna av en stund i ångbastun och njut av något gott att dricka från vår poolbar!$"
+        }
       }
     ],
     "hotel": "Hindåsgården Konferens & Spa",
@@ -26964,6 +26968,27 @@
   },
   {
     "id": "medley-balsta-simhall",
+    "visitPages": [
+      {
+        "url": "https://www.habo.se/uppleva-och-gora/balsta-simhall/infor-besoket/trivselregler.html",
+        "title": "Säkerhetsregler i Bålsta simhall",
+        "requiredText": "^Trivselregler$",
+        "rules": [
+          {
+            "heading": "Säkerhet",
+            "lineCount": 2,
+            "pattern": "^Barn under 12 år måste, oavsett simkunnighet, ha sällskap av en ombytt simkunnig vuxen \\(minst 18 år\\).* En vuxen får ansvara för högst tre barn under 12 år, oavsett om barnen är simkunniga eller inte\\.$",
+            "text": "Barn under 12 år måste ha sällskap av en ombytt, simkunnig vuxen (minst 18 år). Högst tre barn under 12 år per vuxen."
+          },
+          {
+            "heading": "Säkerhet",
+            "lineCount": 3,
+            "pattern": "Simkunnig är den som .*simma 200 meter i en följd, varav 50 meter ryggsim\\..*Är du mellan 12-17 år får du besöka simhallen själv om du är simkunnig\\.$",
+            "text": "Besökare 12–17 år får bada själva om de kan simma 200 meter i följd, varav 50 meter på rygg."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": { "url": "https://www.habo.se/uppleva-och-gora/balsta-simhall/oppettider-och-priser/oppettider.html", "keys": ["relaxArea", "cafe"] },
     "amenitiesPages": [{
       "url": "https://www.habo.se/uppleva-och-gora/balsta-simhall/infor-besoket/tillganglighet.html",
@@ -38516,21 +38541,42 @@
       }
     ],
     "amenitiesPage": { "url": "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/larslunda-simhall/oppettider-i-larslunda-simhall", "keys": ["cafe"] },
-    "visitPages": [{
-      "url": "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/larslunda-simhall/bassanger-i-larslunda-simhall",
-      "title": "Bassänger i Larslunda simhall",
-      "rules": [
-        {
-          "heading": "Undervisningsbassängen",
-          "pattern": "^En fast hiss för personer med funktionshinder\\.?$",
-          "text": "Undervisningsbassängen har en fast bassänglift."
-        },
-        {
-          "pattern": "I rehabbassängen finns en fast hiss för personer med funktionshinder\\.",
-          "text": "Varmvattenbassängen för rehab har en fast bassänglift."
-        }
-      ]
-    }],
+    "visitPages": [
+      {
+        "url": "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/larslunda-simhall/bassanger-i-larslunda-simhall",
+        "title": "Bassänger i Larslunda simhall",
+        "rules": [
+          {
+            "heading": "Undervisningsbassängen",
+            "pattern": "^En fast hiss för personer med funktionshinder\\.?$",
+            "text": "Undervisningsbassängen har en fast bassänglift."
+          },
+          {
+            "pattern": "I rehabbassängen finns en fast hiss för personer med funktionshinder\\.",
+            "text": "Varmvattenbassängen för rehab har en fast bassänglift."
+          }
+        ]
+      },
+      {
+        "url": "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/larslunda-simhall/infor-ditt-besok-i-larslunda-simhall",
+        "title": "Inför ditt besök i Larslunda simhall",
+        "requiredText": "^Inför ditt besök i Larslunda simhall$",
+        "rules": [
+          {
+            "pattern": "^Larslunda simhall är kontantfri[.] Det går att betala inträde med kort och swish[.]$",
+            "text": "Larslunda simhall är kontantfri. Betala entrén med kort eller Swish."
+          },
+          {
+            "pattern": "^Dusch och bastu stänger 15 minuter innan badet stänger[.]$",
+            "text": "Dusch och bastu stänger 15 minuter före simhallen."
+          },
+          {
+            "pattern": "^Alla barn under 12 år måste alltid ha sällskap av simkunnig, och helst ombytt, vuxen[.] Vuxna betalar entré och får som mest ansvara över tre barn[.]",
+            "text": "Barn under 12 år behöver en simkunnig vuxen som betalar entré. Högst tre barn per vuxen."
+          }
+        ]
+      }
+    ],
     "name": "Larslunda simhall",
     "municipalityCode": "0486",
     "operator": "Strängnäs kommun",
@@ -44681,8 +44727,12 @@
         "keys": [
           "sauna",
           "hotTub",
-          "gym"
-        ]
+          "gym",
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "(?:^|\\|\\s*)Fitnessbar med hälsosam mat$"
+        }
       },
       {
         "url": "https://grandhotel.se/spa/fitness",
@@ -45845,8 +45895,12 @@
       {
         "url": "https://hogberga.se/weekend-stockholm/havsspa/",
         "keys": [
-          "sauna"
-        ]
+          "sauna",
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^I baren finns öl, vin, snacks och cider och för den som önskar erbjuder vi sköna spa-behandlingar[.]$"
+        }
       },
       {
         "url": "https://boka.hogberga.se/extras?channelid=a9fab1a0-7065-4b22-b722-fa42a73a1217",
@@ -51178,6 +51232,14 @@
   },
   {
     "id": "bastad-hotel-skansen-spa",
+    "poolTemperatures": {
+      "url": "https://hotelskansen.se/spa/",
+      "heading": "SPA",
+      "valueOnly": true,
+      "prefixes": {
+        "Klöverformad inomhuspool": "Klöverformad pool "
+      }
+    },
     "spaAmenityPages": [
       {
         "url": "https://hotelskansen.se/en/spa/",
