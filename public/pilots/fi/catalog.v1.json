@@ -345,7 +345,8 @@
             "notes": [
               "Kausikohde. Tarkista kesäkauden aukiolo ennen käyntiä.",
               "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä.",
-              "Altaan syvyys 1,3–4,5 m. Noin 900-paikkainen istumakatsomo."
+              "Altaan syvyys 1,3–4,5 m. Noin 900-paikkainen istumakatsomo.",
+              "Alle 12-vuotiaat lapset ovat maauimalassa huoltajan vastuulla. Vesiesterata on tarkoitettu hyvän uimataidon omaaville, suositusikä noin 10–12 vuotta ja sitä vanhemmat; lipun voi ostaa myös verkkokaupasta (verkkokauppa.appara.fi)."
             ],
             "links": [
               {
@@ -1167,7 +1168,10 @@
                 "Työttömät arkisin klo 15 saakka 5,00 €",
                 "Perhelippu (2 aikuista + max. 4 lasta 6–15 v.) 26,00 €",
                 "Alavutelaiset 75+ vuotiaat maksutta",
-                "Sarjalippu 10 krt: aikuiset 70,60 €, lapset 6–15 v. 31,90 €, eläkeläiset/opiskelijat/varusmiehet 46,70 €"
+                "Sarjalippu 10 krt: aikuiset 70,60 €, lapset 6–15 v. 31,90 €, eläkeläiset/opiskelijat/varusmiehet 46,70 €",
+                "25 kerran sarja: 154 € / 76,40 € / 108 €",
+                "Vuosikortti: 404 € / 273 €",
+                "Seniorit 70+ vuosikortti 91 €"
               ],
               "terms": [
                 "Uimalipun hintaan sisältyy kuntosalin käyttö (3 h).",
@@ -1201,7 +1205,7 @@
           "name": "Allas Pool",
           "website": "https://allaspool.fi/",
           "environment": "outdoor",
-          "address": "Katajanokanlaituri 2, 00160 Helsinki",
+          "address": "Katajanokanlaituri 2 A, 00160 Helsinki",
           "location": [
             60.167085612138216,
             24.957441568098215
@@ -1369,11 +1373,22 @@
               "temperatureSource": {
                 "url": "https://www.allaspool.fi/",
                 "checkedAt": "2026-12-07T18:34:10.479Z"
-              }
+              },
+              "note": "Syvyys 1,6 m."
             },
             {
               "name": "Merivesiallas",
-              "kind": "leisure"
+              "kind": "leisure",
+              "length": 11,
+              "temperature": [
+                0,
+                22
+              ],
+              "temperatureSource": {
+                "url": "https://www.allaspool.fi/en/pools/",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              },
+              "note": "Merivesiallas, syvyys 1,8 m; lämpötila vaihtelee sään mukaan."
             },
             {
               "name": "Lastenallas",
@@ -1386,7 +1401,8 @@
                 "checkedAt": "2026-12-12T09:52:00.000Z",
                 "url": "https://www.allaspool.fi/en/pools/"
               },
-              "length": 17
+              "length": 17,
+              "note": "Syvyys 0,6 m; suljettu talvikaudella."
             }
           ],
           "amenities": {
@@ -1404,7 +1420,11 @@
               "available": null
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.allaspool.fi/tunnit-ja-kurssit/",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              }
             },
             "babysim": {
               "available": null
@@ -1413,13 +1433,27 @@
               "available": null
             },
             "cafe": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.allaspool.fi/",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              }
             },
             "accessible": {
-              "available": null
+              "available": false,
+              "source": {
+                "url": "https://www.allaspool.fi/info/",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              },
+              "note": "Altaisiin ei ole pyörätuoliliuskaa tai -hissiä; pukuhuoneet, pesutilat ja Maisemasauna ovat esteettömiä, avustaja maksutta EU-vammaiskortilla."
             },
             "relaxArea": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.allaspool.fi/en/pools/",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              },
+              "note": "Allasalue ja aurinkotuolit kesäkaudella."
             }
           },
           "schedules": [],
@@ -1440,7 +1474,8 @@
           },
           "visit": {
             "notes": [
-              "Avoinna ympäri vuoden. Lipunmyynti päättyy tuntia ja uinti- ja sauna-aika 20 minuuttia ennen sulkemista."
+              "Avoinna ympäri vuoden. Lipunmyynti päättyy tuntia ja uinti- ja sauna-aika 20 minuuttia ennen sulkemista.",
+              "Viisi saunaa. Ennakkoliput operaattorin verkkokaupasta."
             ],
             "links": [
               {
@@ -1462,10 +1497,10 @@
             ]
           },
           "contact": {
-            "phone": "040 565 6582",
-            "phoneSource": "https://api.lipas.fi/v1/sports-places/523277",
-            "email": "info@allasseapool.fi",
-            "emailSource": "https://api.lipas.fi/v1/sports-places/523277"
+            "phone": "+358 40 565 6582",
+            "phoneSource": "https://www.allaspool.fi/",
+            "email": "info@allaspool.fi",
+            "emailSource": "https://www.allaspool.fi/"
           },
           "photos": [
             {
@@ -1490,6 +1525,23 @@
                 "Alle 3-vuotiaat maksutta.",
                 "Lippu voimassa 2 tuntia.",
                 "Viikonloppu- ja pyhähinnasto erikseen operaattorin sivuilla."
+              ]
+            },
+            {
+              "checkedAt": "2026-12-12T21:05:00.000Z",
+              "url": "https://www.allaspool.fi/altaat-ja-saunat/",
+              "title": "Viikonloppu-, sarja- ja kuukausiliput",
+              "prices": [
+                "Viikonloppu/pyhä (pe klo 14 alkaen) aikuiset 24 €",
+                "Opiskelijat, varusmiehet, eläkeläiset ja työttömät 18 €",
+                "Lapset 3–12 v. 14 €, alle 3-vuotiaat maksutta",
+                "10 kerran sarjalippu 158 € / alennusryhmät 115 € / lapset 83 € (voimassa 12 kk, henkilökohtainen, ranneke 5 €)",
+                "Kuukausikortti 88 € / lapset 48 € (30 vrk)",
+                "Jäsenyydet: Day 49 €/kk (ma–pe 8–15), Member 73 €/kk, Member 12 kk 60 €/kk"
+              ],
+              "terms": [
+                "Lippu voimassa 2 tuntia.",
+                "Pyyhevuokra 8,90 €."
               ]
             }
           ]
@@ -2117,7 +2169,13 @@
             {
               "url": "https://harriniva.fi/wp-content/uploads/2025/07/Arctic-Sauna-World-Outside-6.jpg",
               "source": "https://harriniva.fi/en/arctic-sauna-world/",
-              "caption": "Arctic Sauna World, Harriniva Hotels & Safaris",
+              "caption": "Arctic Sauna World, Harriniva Hotels & Safaris"
+            },
+            {
+              "url": "https://harriniva.fi/wp-content/uploads/2025/11/Arctic_Sauna_World_Summer-98.jpg",
+              "source": "https://harriniva.fi/en/arctic-sauna-world/",
+              "publisher": "Harriniva Hotels & Safaris",
+              "caption": "Arctic Sauna World i Muonio, bastu med sjöutsikt",
               "cover": true
             }
           ],
@@ -2291,7 +2349,7 @@
       "name": "Aurajärvi",
       "municipality": "Sastamala",
       "municipalityCode": "790",
-      "operator": "",
+      "operator": "Äetsän Kunto 81 ry",
       "directory": "https://www.pulahda.fi/saunat/",
       "sections": [
         {
@@ -2338,7 +2396,11 @@
               "available": null
             },
             "relaxArea": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.aetsankunto81.fi/aurajarven-rantasauna/",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -2355,7 +2417,8 @@
           },
           "visit": {
             "notes": [
-              "Yleinen saunavuoro. Tarkista vuorot, hinnat ja mahdollinen varaus ylläpitäjältä."
+              "Yleinen saunavuoro. Tarkista vuorot, hinnat ja mahdollinen varaus ylläpitäjältä.",
+              "Saunalla käytössä järvivesi, talousvesi vietävä itse. Yleinen vuoro vain kesäkaudella ti–to 14–20; talvella vain vuokraus."
             ],
             "links": [
               {
@@ -2369,7 +2432,13 @@
               "url": "https://www.aetsankunto81.fi/wp-content/uploads/2025/03/Aurajarvi-2-768x432.jpg",
               "source": "https://www.aetsankunto81.fi/aurajarven-rantasauna/",
               "publisher": "aetsankunto81.fi",
-              "caption": "Exteriör",
+              "caption": "Exteriör"
+            },
+            {
+              "url": "https://www.aetsankunto81.fi/wp-content/uploads/2025/05/Sauna-pieni-1.jpg",
+              "source": "https://www.aetsankunto81.fi/aurajarven-rantasauna/",
+              "publisher": "aetsankunto81.fi",
+              "caption": "Bastu",
               "cover": true
             }
           ],
@@ -2387,9 +2456,28 @@
                 "Sauna auki kesäkaudella ti–to klo 14–20 (aukeaa 2.6.); muina aikoina vuokrattavissa.",
                 "Tarkista hinnat ennen kauden 2027 alkua."
               ]
+            },
+            {
+              "checkedAt": "2026-12-12T21:05:00.000Z",
+              "url": "https://aetsankunto81.fi/aurajarven-rantasauna/",
+              "title": "Yksityisvuokraus",
+              "prices": [
+                "Jäsenet 75 €/vrk, 150 €/vkl",
+                "Ei-jäsenet 100 €/vrk, 200 €/vkl",
+                "Siivousmaksu 100 €, jos vuokraaja ei siivoa"
+              ],
+              "terms": [
+                "Tiedustelut ja varaukset: jukka.rapeli@gmail.com, 040 5582677."
+              ]
             }
           ],
-          "address": "Aurajärventie 757, 32740 Sastamala"
+          "address": "Aurajärventie 757, 32740 Sastamala",
+          "contact": {
+            "phone": "040 5582677",
+            "phoneSource": "https://aetsankunto81.fi/aurajarven-rantasauna/",
+            "email": "jukka.rapeli@gmail.com",
+            "emailSource": "https://aetsankunto81.fi/aurajarven-rantasauna/"
+          }
         }
       ]
     },
@@ -5934,7 +6022,13 @@
               "url": "https://www.haapajarvi.fi/sites/haapajarvi.fi/files/styles/nostokuva_iso/public/nostot/uimahalli%2520ulkoa.jpg?itok=PzlMZcxJ",
               "source": "https://www.haapajarvi.fi/uimahalli",
               "publisher": "Haapajärvi",
-              "caption": "Exteriör",
+              "caption": "Exteriör"
+            },
+            {
+              "url": "https://www.haapajarvi.fi/sites/haapajarvi.fi/files/styles/crop_slideshow/public/slideshow/uimahlli_2.jpg?itok=o9CypAhI",
+              "source": "https://www.haapajarvi.fi/uimahalli",
+              "publisher": "Haapajärvi",
+              "caption": "Simhallen i Haapajärvi, stora bassängen",
               "cover": true
             }
           ],
@@ -7656,7 +7750,10 @@
             "notes": [
               "Lipunmyynti päättyy tuntia ja uinti puoli tuntia ennen uimahallin sulkemista. Uinti- ja kuntoiluaika on enintään kaksi tuntia.",
               "Vesivoimistelualtaaseen johtaa luiska. Esteettömän erillispukutilan voi varata; siellä on oma pesutila ja sauna.",
-              "Kuntosali varattuna liikuntaryhmille torstaisin klo 9.00–11.00 ja perjantaisin klo 8.00–9.00; kuntosalin ikäraja 15 vuotta."
+              "Kuntosali varattuna liikuntaryhmille torstaisin klo 9.00–11.00 ja perjantaisin klo 8.00–9.00; kuntosalin ikäraja 15 vuotta.",
+              "Alle 10-vuotiaat, uimataidottomat tai erityistä tukea tarvitsevat henkilöt voivat käyttää uimahallia vain vastuullisen aikuisen valvonnassa. Pukuhuoneissa ei ole hiustenkuivaajia.",
+              "Piha-alueella on kaksi maksutonta pysäköintialuetta uimahallin asiakkaille; paikat ovat 3 tunnin kiekkopaikkoja.",
+              "Altaiden syvyydet: pääallas 1,2–2,0 m, lastenallas 0,3–0,9 m, hyppyallas 4 m."
             ],
             "links": [
               {
@@ -10608,7 +10705,8 @@
           "visit": {
             "notes": [
               "Retkisaaren sauna Saimaalla (uusi sauna 2025), omatoiminen lämmitys. Yhteisvuorot päivittäin klo 18–22 (naiset 18–20, miehet 20–22); kausi tarkistettava ylläpitäjältä.",
-              "Sijainti on Hietasaaren retkisataman (satamanumero 4135) piste, ei ylläpitäjän julkaisema koordinaatti."
+              "Sijainti on Hietasaaren retkisataman (satamanumero 4135) piste, ei ylläpitäjän julkaisema koordinaatti.",
+              "Uusi sauna rakennettu kesällä 2025 retkisatamaan. Lämmitys 1–1,5 h; pesupaikka saunan takana, vesi kannetaan järvestä."
             ],
             "links": [
               {
@@ -10626,7 +10724,13 @@
               "cover": true
             }
           ],
-          "address": "Hietasaari, Taipalsaari"
+          "address": "Hietasaari, Taipalsaari",
+          "contact": {
+            "phone": "040 823 5105",
+            "phoneSource": "https://ekvas.johku.com/fi_FI/hietasaari/hietasaaren-sauna",
+            "email": "virkistysaluesaatio@ekvas.fi",
+            "emailSource": "https://ekvas.johku.com/fi_FI/hietasaari/hietasaaren-sauna"
+          }
         }
       ]
     },
@@ -12136,7 +12240,13 @@
               "url": "https://www.korpilampi.fi/wp-content/uploads/2024/05/Hotelli-Korpilampi-Espoo-savusauna-riihi.jpg",
               "source": "https://www.korpilampi.fi/palvelut/",
               "publisher": "Hotelli Korpilampi",
-              "caption": "Exteriör",
+              "caption": "Exteriör"
+            },
+            {
+              "url": "https://www.korpilampi.fi/wp-content/uploads/2024/05/DSC09305-scaled.jpg",
+              "source": "https://www.korpilampi.fi/palvelut/",
+              "publisher": "Hotelli Korpilampi",
+              "caption": "Hotelli Korpilampi i Esbo, inomhusbassängen",
               "cover": true
             }
           ],
@@ -14015,7 +14125,11 @@
               }
             },
             "accessible": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://ikaalinenspa.fi/en/company-faq/faq",
+                "checkedAt": "2026-12-12T21:33:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -14088,7 +14202,10 @@
               "prices": [
                 "Aikuiset ma–to 21 €, pe–su 24 €, sesonkiajat 27 €",
                 "Eläkeläiset, opiskelijat ja lapset 4–14 vuotta ma–to 14 €, pe–su 17 €, sesonkiajat 20 €",
-                "Perhelippu (2 aikuista ja 2–3 lasta) ma–to 54 €, pe–su 68 €, sesonkiajat 72 €"
+                "Perhelippu (2 aikuista ja 2–3 lasta) ma–to 54 €, pe–su 68 €, sesonkiajat 72 €",
+                "10 kerran kortti: aikuiset 177 €, lapset 130 €",
+                "Utu-sauna lisä: 9 € (hotellivieraat 7 €, 0–14-vuotiaat maksutta)",
+                "Kuntosali päivittäin klo 6–23: 7 €, sarja 50 €"
               ],
               "terms": [
                 "Alle 4-vuotiaat maksutta.",
@@ -14778,7 +14895,13 @@
               "url": "https://www.imatrankylpyla.fi/resources/public/kuvaukset/drone-4-8-2026/imatran-kylpyla-ilmakuva-saimaa-3.jpg",
               "source": "https://www.imatrankylpyla.fi/",
               "publisher": "imatrankylpyla.fi",
-              "caption": "Exteriör",
+              "caption": "Exteriör"
+            },
+            {
+              "url": "https://www.imatrankylpyla.fi/resources/public/kylpylaosasto/aikuiset/imatran-kylpyla-taikametsa-poreallas-kalliot.jpg",
+              "source": "https://www.imatrankylpyla.fi/kylpyla-taikametsa/altaat-ja-vesiliukumaet",
+              "publisher": "imatrankylpyla.fi",
+              "caption": "Imatran Kylpylä, Taikametsän allasosasto",
               "cover": true
             }
           ],
@@ -16989,6 +17112,23 @@
                 "Alle 7-vuotiaat, sotaveteraanit, lotat ja omaishoitajat maksutta.",
                 "68 vuotta täyttäneet maksutta arkisin klo 11–15 yleisövuoroilla."
               ]
+            },
+            {
+              "url": "https://www.hel.fi/fi/uutiset/liikuntapalveluiden-hinnasto-uudistuu-vuonna-2027",
+              "checkedAt": "2026-12-12T21:25:00.000Z",
+              "title": "Hinnasto vuoden 2027 alusta",
+              "scope": "Ui ja liiku -tuotekategoria",
+              "prices": [
+                "Kertakäynti: aikuiset 6,60 €, alennusryhmät 3,30 €",
+                "10 käyntikertaa: aikuiset 52 €, alennusryhmät 26 €",
+                "1 kk (30 päivää): aikuiset 52 €, alennusryhmät 26 €",
+                "4 kk (120 päivää): aikuiset 120 €, alennusryhmät 60 €",
+                "Arkipäivätuote 6 kk 60 € (ma–pe klo 11–15)"
+              ],
+              "terms": [
+                "Uudistettu hinnasto tulee voimaan vuoden 2027 alussa.",
+                "Arkipäivätuotetta voi käyttää kaikissa liikuntapalveluiden toimipisteissä yleisövuoroilla ma–pe klo 11–15, myös maauimaloissa ja Jakomäen uimahallissa."
+              ]
             }
           ]
         }
@@ -17527,6 +17667,23 @@
                 "Alle 7-vuotiaat, sotaveteraanit, lotat ja omaishoitajat maksutta.",
                 "68 vuotta täyttäneet maksutta arkisin klo 11–15 yleisövuorojen puitteissa. Arkipäivätuotetta ei voi käyttää Jakomäen uimahallissa."
               ]
+            },
+            {
+              "url": "https://www.hel.fi/fi/uutiset/liikuntapalveluiden-hinnasto-uudistuu-vuonna-2027",
+              "checkedAt": "2026-12-12T21:25:00.000Z",
+              "title": "Hinnasto vuoden 2027 alusta",
+              "scope": "Ui ja liiku -tuotekategoria",
+              "prices": [
+                "Kertakäynti: aikuiset 6,60 €, alennusryhmät 3,30 €",
+                "10 käyntikertaa: aikuiset 52 €, alennusryhmät 26 €",
+                "1 kk (30 päivää): aikuiset 52 €, alennusryhmät 26 €",
+                "4 kk (120 päivää): aikuiset 120 €, alennusryhmät 60 €",
+                "Arkipäivätuote 6 kk 60 € (ma–pe klo 11–15)"
+              ],
+              "terms": [
+                "Uudistettu hinnasto tulee voimaan vuoden 2027 alussa.",
+                "Arkipäivätuotetta voi käyttää kaikissa liikuntapalveluiden toimipisteissä yleisövuoroilla ma–pe klo 11–15, myös maauimaloissa ja Jakomäen uimahallissa."
+              ]
             }
           ]
         }
@@ -17545,7 +17702,7 @@
           "name": "Jalasjärven uimahalli",
           "website": "https://kurikka.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/liikuntapaikat-kaikenikaisille/uimapaikat/uimahallit/jalasjarven-uimahalli-polskis/",
           "environment": "indoor",
-          "address": "Torikuja, 61600 Jalasjärvi",
+          "address": "Torikuja 9, 61600 Jalasjärvi",
           "location": [
             62.4899359988248,
             22.7584353983162
@@ -18280,7 +18437,8 @@
               }
             ],
             "notes": [
-              "23.12. uimahalli on avoinna klo 6–15. Tarkista altaasta poistumis- ja lipunmyyntiaika hallilta."
+              "23.12. uimahalli on avoinna klo 6–15. Tarkista altaasta poistumis- ja lipunmyyntiaika hallilta.",
+              "Altaiden syvyydet: pääallas 1,3–2,1 m, monitoimiallas 1,2–1,4 m, kylmäallas 1,2 m."
             ]
           },
           "contact": {
@@ -21416,6 +21574,10 @@
               "prices": [
                 "Normaali 5,50 €",
                 "Alennusryhmät 2,80 €",
+                "Vanhempain- tai hoitovapaalla oleva 2,80 €",
+                "Vesijumppa 2 € + sisäänpääsy",
+                "Uimahallien 10 kerran kortti (voimassa 24 kk) 50 €, alennusryhmät 25 €",
+                "Uimahallien kortti 12 kk 200 €, alennusryhmät 130 €; 6 kk 130 €, alennusryhmät 85 €",
                 "Alle 8-vuotiaat aikuisen seurassa maksutta",
                 "Sotaveteraanit maksutta"
               ],
@@ -23443,7 +23605,13 @@
               "url": "https://talviuimarit.fi/wp-content/uploads/2024/07/kaupinojan-sauna-6-768x519.jpg",
               "source": "https://talviuimarit.fi/",
               "publisher": "talviuimarit.fi",
-              "caption": "Exteriör",
+              "caption": "Exteriör"
+            },
+            {
+              "url": "https://talviuimarit.fi/wp-content/uploads/2024/08/kaupinojan-sauna.jpg",
+              "source": "https://talviuimarit.fi/",
+              "publisher": "talviuimarit.fi",
+              "caption": "Kaupinojan sauna i Tammerfors, bastun",
               "cover": true
             }
           ],
@@ -24136,7 +24304,8 @@
           },
           "visit": {
             "notes": [
-              "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä."
+              "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä.",
+              "Wibit-vesiesterata radoilla 1–3 ajalla 21.12.2026–6.1.2027."
             ],
             "links": [
               {
@@ -24155,7 +24324,8 @@
           },
           "contact": {
             "phone": "050-3169 406",
-            "phoneSource": "https://api.lipas.fi/v1/sports-places/506028"
+            "phoneSource": "https://api.lipas.fi/v1/sports-places/506028",
+            "email": "zimmari.uimala@kempele.fi"
           },
           "photos": [
             {
@@ -24639,7 +24809,13 @@
               "url": "https://kerava.production.geniem.io/uploads/sites/2/2024/11/aurinkoinen-uimahalli-e1731059537907-1024x542.jpg",
               "source": "https://www.kerava.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/",
               "publisher": "Keravan kaupunki",
-              "caption": "Exteriör",
+              "caption": "Exteriör"
+            },
+            {
+              "url": "https://kerava.production.geniem.io/uploads/sites/2/2024/12/uimahalli.jpg",
+              "source": "https://www.kerava.fi/liikunta-ja-ulkoilu/liikuntapalvelujen-hintoihin-korotuksia-1-1-2025-alkaen/",
+              "publisher": "Keravan kaupunki",
+              "caption": "Simhallen i Kervo, stora bassängen",
               "cover": true
             }
           ],
@@ -26002,7 +26178,11 @@
               "available": null
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.kihnio.fi/fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/sisaliikuntapaikat",
+                "checkedAt": "2026-12-12T21:17:00.000Z"
+              }
             },
             "babysim": {
               "available": null
@@ -26400,7 +26580,13 @@
               "url": "https://www.kiilopaa.fi/media/savusauna-talvella-63.jpg",
               "source": "https://www.kiilopaa.fi/kuurakaltio-savusauna-ja-uintipaikka",
               "publisher": "kiilopaa.fi",
-              "caption": "Exteriör",
+              "caption": "Exteriör"
+            },
+            {
+              "url": "https://www.kiilopaa.fi/media/4-7.jpg",
+              "source": "https://www.kiilopaa.fi/kuurakaltio-savusauna-ja-uintipaikka",
+              "publisher": "kiilopaa.fi",
+              "caption": "Kiilopään Kuurakaltio-rökbastu i Enare, lavarna",
               "cover": true
             }
           ],
@@ -27298,8 +27484,8 @@
             "sauna": {
               "available": true,
               "source": {
-                "url": "https://api.lipas.fi/v1/sports-places/505850",
-                "checkedAt": "2026-12-12T06:46:00Z"
+                "url": "https://kiuruvesi.fi/palvelut/liikunta-ja-ulkoilu/liikuntapaikat-ja-luontopolut/uimahalli-ja-kuntosali/",
+                "checkedAt": "2026-12-12T21:38:00.000Z"
               }
             },
             "hotTub": {
@@ -27308,15 +27494,15 @@
             "gym": {
               "available": true,
               "source": {
-                "url": "https://api.lipas.fi/v1/sports-places/505850",
-                "checkedAt": "2026-12-12T06:46:00Z"
+                "url": "https://kiuruvesi.fi/palvelut/liikunta-ja-ulkoilu/liikuntapaikat-ja-luontopolut/uimahalli-ja-kuntosali/",
+                "checkedAt": "2026-12-12T21:38:00.000Z"
               }
             },
             "classes": {
               "available": true,
               "source": {
-                "url": "https://api.lipas.fi/v1/sports-places/505850",
-                "checkedAt": "2026-12-12T06:46:00Z"
+                "url": "https://kiuruvesi.fi/palvelut/liikunta-ja-ulkoilu/liikuntapaikat-ja-luontopolut/uimahalli-ja-kuntosali/",
+                "checkedAt": "2026-12-12T21:38:00.000Z"
               }
             },
             "babysim": {
@@ -27367,7 +27553,7 @@
             ]
           },
           "contact": {
-            "phone": "0400 271 143",
+            "phone": "0400 271 143, 040 576 6507",
             "phoneSource": "https://kiuruvesi.fi/palvelut/liikunta-ja-ulkoilu/liikuntapaikat-ja-luontopolut/uimahalli-ja-kuntosali/",
             "email": "uimahalli@kiuruvesi.fi",
             "emailSource": "https://kiuruvesi.fi/palvelut/liikunta-ja-ulkoilu/liikuntapaikat-ja-luontopolut/uimahalli-ja-kuntosali/"
@@ -28892,7 +29078,8 @@
           },
           "visit": {
             "notes": [
-              "Varaa ryhmävuoro vähintään 7 päivää etukäteen. Ryhmällä on oltava pelastustaitonsa osoittanut vastuuhenkilö."
+              "Varaa ryhmävuoro vähintään 7 päivää etukäteen. Ryhmällä on oltava pelastustaitonsa osoittanut vastuuhenkilö.",
+              "Allas on 6 × 3,5 m, syvyys säädettävä."
             ],
             "links": [
               {
@@ -28910,8 +29097,8 @@
             ]
           },
           "contact": {
-            "phone": "040 748 2093",
-            "phoneSource": "https://api.lipas.fi/v1/sports-places/517272",
+            "phone": "040 6315 838",
+            "phoneSource": "https://konnevesi.fi/vapaa-aika-ja-kulttuuri/vapaa-aika/sisaliikuntapaikat/terapia-allas/",
             "email": "jenni.lappalainen@konnevesi.fi",
             "emailSource": "https://api.lipas.fi/v1/sports-places/517272"
           },
@@ -30360,6 +30547,10 @@
               "prices": [
                 "Normaali 5,50 €",
                 "Alennusryhmät 2,80 €",
+                "Vanhempain- tai hoitovapaalla oleva 2,80 €",
+                "Vesijumppa 2 € + sisäänpääsy",
+                "Uimahallien 10 kerran kortti (voimassa 24 kk) 50 €, alennusryhmät 25 €",
+                "Uimahallien kortti 12 kk 200 €, alennusryhmät 130 €; 6 kk 130 €, alennusryhmät 85 €",
                 "Alle 8-vuotiaat aikuisen seurassa maksutta",
                 "Sotaveteraanit maksutta"
               ],
@@ -31722,6 +31913,23 @@
                 "Kausi 2026 päättynyt; tarkista hinnat ennen kesäkautta 2027.",
                 "Alennusryhmät: opiskelijat, työttömät, eläkeläiset, varusmies- ja siviilipalvelusta suorittavat, invalidit."
               ]
+            },
+            {
+              "url": "https://www.hel.fi/fi/uutiset/liikuntapalveluiden-hinnasto-uudistuu-vuonna-2027",
+              "checkedAt": "2026-12-12T21:25:00.000Z",
+              "title": "Hinnasto vuoden 2027 alusta",
+              "scope": "Ui ja liiku -tuotekategoria",
+              "prices": [
+                "Kertakäynti: aikuiset 6,60 €, alennusryhmät 3,30 €",
+                "10 käyntikertaa: aikuiset 52 €, alennusryhmät 26 €",
+                "1 kk (30 päivää): aikuiset 52 €, alennusryhmät 26 €",
+                "4 kk (120 päivää): aikuiset 120 €, alennusryhmät 60 €",
+                "Arkipäivätuote 6 kk 60 € (ma–pe klo 11–15)"
+              ],
+              "terms": [
+                "Uudistettu hinnasto tulee voimaan vuoden 2027 alussa.",
+                "Arkipäivätuotetta voi käyttää kaikissa liikuntapalveluiden toimipisteissä yleisövuoroilla ma–pe klo 11–15, myös maauimaloissa ja Jakomäen uimahallissa."
+              ]
             }
           ]
         }
@@ -32850,7 +33058,13 @@
               "url": "https://ylitornio.fi/wp-content/uploads/2025/06/kuntotalo-talvella-ulkoa-2048x1365.jpg",
               "source": "https://ylitornio.fi/vapaa-aika/liikunta/kuntotalo/",
               "publisher": "Ylitornio",
-              "caption": "Exteriör",
+              "caption": "Exteriör"
+            },
+            {
+              "url": "https://ylitornio.fi/wp-content/uploads/2025/06/uimahalli_004-1536x1024.jpg",
+              "source": "https://ylitornio.fi/vapaa-aika/liikunta/kuntotalo/",
+              "publisher": "Ylitornio",
+              "caption": "Simhallen i Kuntotalo, Övertorneå",
               "cover": true
             }
           ],
@@ -37006,7 +37220,13 @@
               "url": "https://www.rauhalahti.fi/wp-content/uploads/sites/3/2026/04/Air-3-1024x576.webp",
               "source": "https://www.rauhalahti.fi/",
               "publisher": "rauhalahti.fi",
-              "caption": "Exteriör",
+              "caption": "Exteriör"
+            },
+            {
+              "url": "https://www.rauhalahti.fi/wp-content/uploads/sites/3/2025/11/Poreallas_talvella.jpg",
+              "source": "https://www.rauhalahti.fi/kylpylahotelli-rauhalahti/poreallas_talvella/",
+              "publisher": "rauhalahti.fi",
+              "caption": "Kylpylähotelli Rauhalahti i Kuopio, bubbelpoolen",
               "cover": true
             }
           ],
@@ -37428,7 +37648,13 @@
               "url": "https://laguuniin.fi/app/uploads/2026/11/P1522481-600x450.jpg",
               "source": "https://laguuniin.fi/m-s-laguuni-on-taalla-uusi-sauna-keilaniemen-laiturilla/",
               "publisher": "Laguuni",
-              "caption": "Exteriör",
+              "caption": "Exteriör"
+            },
+            {
+              "url": "https://laguuniin.fi/app/uploads/2026/11/vaakasauna-1536x1024.jpg",
+              "source": "https://laguuniin.fi/m-s-laguuni-on-taalla-uusi-sauna-keilaniemen-laiturilla/",
+              "publisher": "Laguuni",
+              "caption": "Bastu",
               "cover": true
             }
           ],
@@ -39270,7 +39496,9 @@
             "notes": [
               "Lipunmyynti päättyy tuntia ja uinti puoli tuntia ennen uimahallin sulkemista. Uinti- ja kuntoiluaika on enintään kaksi tuntia.",
               "Henkilökunta avustaa tarvittaessa allashissin käytössä isoon altaaseen ja terapia-altaaseen. Sisäänkäynnin ovi on raskas, ja kynnykset ovat yli 2 cm.",
-              "Terapia-allas ja lasten kahluuallas ovat lauantaisin 31 °C. Kuntosali varattuna tiistaisin klo 10.30–12.30 sekä torstaisin klo 10.00–12.00 ja 13.00–14.00."
+              "Terapia-allas ja lasten kahluuallas ovat lauantaisin 31 °C. Kuntosali varattuna tiistaisin klo 10.30–12.30 sekä torstaisin klo 10.00–12.00 ja 13.00–14.00.",
+              "Kuntosali on käytettävissä uimahallin aukioloaikoina sisäänpääsymaksulla ja aukioloaikojen ulkopuolella erillisellä kulkulätkällä.",
+              "Altaiden syvyydet: pääallas 1,2–2,0 m, terapia-allas 0,8/1,3 m, lasten kahluuallas 0,4 m."
             ],
             "links": [
               {
@@ -41081,7 +41309,13 @@
               "url": "https://lauteethameenlinna.fi/wp-content/uploads/2026/06/hmlvalmis2-3-1-400x284.jpg",
               "source": "https://lauteethameenlinna.fi/en/",
               "publisher": "lauteethameenlinna.fi",
-              "caption": "Exteriör",
+              "caption": "Exteriör"
+            },
+            {
+              "url": "https://lauteethameenlinna.fi/wp-content/uploads/2026/06/valmishml_webres-6.jpg",
+              "source": "https://lauteethameenlinna.fi/en/",
+              "publisher": "lauteethameenlinna.fi",
+              "caption": "Bastu",
               "cover": true
             }
           ],
@@ -41718,6 +41952,201 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "fi-lenkkisauna-asikkala",
+      "name": "Lenkkisauna",
+      "municipality": "Asikkala",
+      "municipalityCode": "016",
+      "operator": "Asikkalan kunta",
+      "directory": "",
+      "sections": [
+        {
+          "id": "fi-lenkkisauna-asikkala",
+          "name": "Lenkkisauna",
+          "website": "https://asikkala.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat2/",
+          "environment": "indoor",
+          "address": "Asikkalantie 14, 17200 Vääksy",
+          "location": [
+            61.1778949,
+            25.5234977
+          ],
+          "hours": [
+            {
+              "kind": "entry",
+              "label": "Miesten lenkkisauna",
+              "week": [
+                [],
+                [
+                  {
+                    "start": 960,
+                    "end": 1260
+                  }
+                ],
+                [],
+                [
+                  {
+                    "start": 960,
+                    "end": 1260
+                  }
+                ],
+                [],
+                [],
+                []
+              ],
+              "validFrom": "2026-12-12",
+              "validTo": "2027-04-30",
+              "notes": [
+                "Miehet ti ja to klo 16–21, naiset ke klo 17–21. Sauna lämpenee syys–huhtikuussa, kesätauko touko–elokuu; tarkkoja kauden päivämääriä ei ole julkaistu.",
+                "Joulun ja vuodenvaihteen saunavuoroja ei ole vahvistettu: liikuntahalli on 24.12. ja 31.12. avoinna vain klo 8–15 (poikkeavat aukioloajat, loppuvuosi 2026), 6.1. normaalisti — tarkista kunnalta."
+              ],
+              "source": {
+                "url": "https://asikkala.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat2/",
+                "checkedAt": "2026-12-12T20:55:00.000Z"
+              }
+            },
+            {
+              "kind": "entry",
+              "label": "Naisten lenkkisauna",
+              "week": [
+                [],
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1260
+                  }
+                ],
+                [],
+                [],
+                [],
+                []
+              ],
+              "validFrom": "2026-12-12",
+              "validTo": "2027-04-30",
+              "notes": [
+                "Naiset ke klo 17–21, miehet ti ja to klo 16–21. Sauna lämpenee syys–huhtikuussa, kesätauko touko–elokuu; tarkkoja kauden päivämääriä ei ole julkaistu.",
+                "Joulun ja vuodenvaihteen saunavuoroja ei ole vahvistettu: liikuntahalli on 24.12. ja 31.12. avoinna vain klo 8–15 (poikkeavat aukioloajat, loppuvuosi 2026), 6.1. normaalisti — tarkista kunnalta."
+              ],
+              "source": {
+                "url": "https://asikkala.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat2/",
+                "checkedAt": "2026-12-12T20:55:00.000Z"
+              }
+            }
+          ],
+          "holidays": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "entry",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "entry",
+              "unconfirmed": true
+            }
+          ],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://asikkala.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat2/",
+                "checkedAt": "2026-12-12T20:55:00.000Z"
+              }
+            },
+            "hotTub": {
+              "available": null
+            },
+            "gym": {
+              "available": true,
+              "source": {
+                "url": "https://asikkala.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat2/",
+                "checkedAt": "2026-12-12T20:55:00.000Z"
+              },
+              "note": "Liikuntahallin kuntosali, kuntalaisille maksuton."
+            },
+            "classes": {
+              "available": null
+            },
+            "cafe": {
+              "available": null
+            },
+            "accessible": {
+              "available": null
+            },
+            "relaxArea": {
+              "available": null
+            },
+            "divingTower": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [],
+          "sources": {
+            "hours": {
+              "url": "https://asikkala.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat2/",
+              "checkedAt": "2026-12-12T20:55:00.000Z"
+            },
+            "facts": {
+              "url": "https://asikkala.fi/kulttuuri-ja-vapaa-aika/liikunta/",
+              "checkedAt": "2026-12-12T20:55:00.000Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Lenkkisauna Asikkalan liikuntahallin alakerrassa. Miehet ti ja to klo 16–21, naiset ke klo 17–21, syys–huhtikuussa; kesätauko touko–elokuu.",
+              "Kunnan liikuntapaikat ovat maksuttomia kuntalaisille ja kesäasukkaille (Suomi.fi 31.1.2024); lenkkisaunan maksua muille ei ole julkaistu — tarkista kunnalta. Ei ennakkovarausta koskevaa tietoa; vuorot ovat yleisiä."
+            ],
+            "links": [
+              {
+                "title": "Liikuntapaikat ja lenkkisauna",
+                "url": "https://asikkala.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat2/"
+              },
+              {
+                "title": "Liikuntahallin poikkeavat aukioloajat, loppuvuosi 2026",
+                "url": "https://asikkala.fi/wp-content/uploads/2026/11/Poikkeavat-aukiolot-loppuvuosi-2026-2.pdf"
+              }
+            ]
+          },
+          "photos": [
+            {
+              "url": "https://asikkala.fi/wp-content/uploads/2021/09/Liikuntahalli1.jpg",
+              "source": "https://asikkala.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat2/",
+              "publisher": "Asikkalan kunta",
+              "caption": "Asikkalan liikuntahalli, lenkkisauna alakerrassa",
+              "cover": true
+            }
+          ],
+          "admission": [],
+          "contact": {
+            "phone": "044 778 0740",
+            "email": "kimmo.kainulainen@asikkala.fi",
+            "phoneSource": "https://asikkala.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat2/",
+            "emailSource": "https://asikkala.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat2/"
+          }
         }
       ]
     },
@@ -44024,7 +44453,13 @@
               "url": "https://efeh4kjo5c9.exactdn.com/app/uploads/sites/2/2023/11/DJI_0801.jpg?strip=all&webp=70&w=450",
               "source": "https://www.hamina.fi/hyvinvointi-vapaa-aika/liikkuva-hamina/liikuntapaikat-ja-tilat/linnoituksen-uimahalli/",
               "publisher": "Hamina",
-              "caption": "Exteriör",
+              "caption": "Exteriör"
+            },
+            {
+              "url": "https://www.hamina.fi/app/uploads/sites/2/2023/12/uimahalli.jpg",
+              "source": "https://www.hamina.fi/uimahalli/",
+              "publisher": "Hamina",
+              "caption": "Simhallen i Fredrikshamn, stora bassängen",
               "cover": true
             }
           ],
@@ -46050,7 +46485,8 @@
           },
           "visit": {
             "notes": [
-              "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä."
+              "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä.",
+              "Alle 4-vuotiaat pääsevät maksutta huoltajan kanssa. Alle 10-vuotiaat ja uimataidottomat vain aikuisen valvonnassa. Altaaseen hyppääminen on sallittu vain kuntoaltaan syvästä päästä (lähtötelineet, rata 1)."
             ],
             "links": [
               {
@@ -46101,7 +46537,10 @@
                 "Vuosilippu 12 kk: aikuiset 355 €, lapset 195 €, eläkeläiset/opiskelijat/varusmiehet 240 €, ähtäriläiset seniorit yli 70 v. 100 €",
                 "Ryhmät yli 10 hlö: aikuiset 6 €/hlö, lapset/eläkeläiset/opiskelijat/varusmiehet/työttömät 4 €/hlö",
                 "Sesonkiviikoilla ryhmät yli 10 hlö: aikuiset 10 €, lapset/eläkeläiset/opiskelijat 6 €",
-                "Uima-asun ja pyyhkeen vuokra 2 €/kpl"
+                "Uima-asun ja pyyhkeen vuokra 2 €/kpl",
+                "Laudeliinan vuokra 0,50 €",
+                "Yhdistykset/yritykset (erillinen sopimus) 6/4 €",
+                "Koululaisuinti ähtäriläisille 3 €"
               ],
               "terms": [
                 "Uintiaika 2 tuntia.",
@@ -46119,7 +46558,7 @@
       "name": "Lonnan sauna",
       "municipality": "Helsinki",
       "municipalityCode": "091",
-      "operator": "",
+      "operator": "Lonna Moments Oy",
       "directory": "https://www.lonna.fi/saaren-palvelut/sauna/",
       "sections": [
         {
@@ -46131,7 +46570,14 @@
           "reservationOnly": true,
           "hours": [],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-12",
+              "to": "2027-04-30",
+              "kind": "swim",
+              "intervals": []
+            }
+          ],
           "notices": [],
           "pools": [],
           "amenities": {
@@ -46158,20 +46604,28 @@
               "available": null
             },
             "cafe": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.lonna.fi/saaren-palvelut/sauna/",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              }
             },
             "accessible": {
               "available": null
             },
             "relaxArea": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.lonna.fi/saaren-palvelut/sauna/",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              }
             }
           },
           "schedules": [],
           "booking": [
             {
               "title": "Varaa saunavuoro",
-              "url": "https://www.lonna.fi/saaren-palvelut/sauna/"
+              "url": "https://reservations.lonna.online/"
             }
           ],
           "sources": {
@@ -46186,7 +46640,8 @@
           },
           "visit": {
             "notes": [
-              "Kausikohde. Yleinen saunavuoro varataan etukäteen."
+              "Kausikohde. Yleinen saunavuoro varataan etukäteen.",
+              "Sauna suljettu talveksi; Lonnan saari avautuu jälleen toukokuussa 2027 (tarkka päivä julkaisematta). Kaudella ti–la 2 h sekavuoroja, 12 paikkaa/puoli; kellonajat varauskalenterissa."
             ],
             "links": [
               {
@@ -46264,7 +46719,13 @@
           "location": [
             60.1538297,
             24.9893033
-          ]
+          ],
+          "contact": {
+            "phone": "+358 44 7199409",
+            "phoneSource": "https://www.lonna.fi/saaren-palvelut/sauna/",
+            "email": "sauna@lonna.fi",
+            "emailSource": "https://www.lonna.fi/saaren-palvelut/sauna/"
+          }
         }
       ]
     },
@@ -47081,30 +47542,176 @@
       "name": "Luoto Kuopio",
       "municipality": "Kuopio",
       "municipalityCode": "297",
-      "operator": "",
-      "directory": "https://www.hellokuopio.fi/nae-ja-koe/aktiviteetit/avantouinti/",
+      "operator": "Isompi Visio Oy",
+      "directory": "https://www.luotokuopio.fi/fi/tilat-ja-palvelut",
       "sections": [
         {
           "id": "fi-luoto-kuopio",
           "name": "Luoto Kuopio",
-          "website": "https://www.hellokuopio.fi/nae-ja-koe/aktiviteetit/avantouinti/",
+          "website": "https://www.luotokuopio.fi/fi/tilat-ja-palvelut",
           "environment": "indoor",
-          "address": "Kuopio",
+          "address": "Makasiininkatu 5, 70100 Kuopio",
           "location": [
             62.8934,
             27.70467
           ],
-          "hours": [],
+          "hours": [
+            {
+              "kind": "entry",
+              "label": "Viimeiset saunojat sisään",
+              "week": [
+                [],
+                [
+                  {
+                    "start": 660,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1260
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 960
+                  }
+                ]
+              ],
+              "notes": [],
+              "source": {
+                "url": "https://www.luotokuopio.fi/fi/saunan-aukioloajat-ja-hinnasto",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              },
+              "validFrom": "2026-12-12",
+              "validTo": "2027-01-31"
+            },
+            {
+              "kind": "swim",
+              "label": "Sauna",
+              "week": [
+                [],
+                [
+                  {
+                    "start": 660,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 660,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1320
+                  }
+                ],
+                [
+                  {
+                    "start": 720,
+                    "end": 1020
+                  }
+                ]
+              ],
+              "notes": [
+                "Ma suljettu. Saunomisaika 2 h, ei ennakkovarausta yleiseen saunaan."
+              ],
+              "source": {
+                "url": "https://www.luotokuopio.fi/fi/saunan-aukioloajat-ja-hinnasto",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              },
+              "validFrom": "2026-12-12",
+              "validTo": "2027-01-31"
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "swim",
+              "unconfirmed": true
+            }
+          ],
           "notices": [],
           "pools": [],
           "amenities": {
             "sauna": {
               "available": true,
               "source": {
-                "url": "https://www.hellokuopio.fi/nae-ja-koe/aktiviteetit/avantouinti/",
-                "checkedAt": "2026-12-07T17:43:22.149Z"
+                "url": "https://www.luotokuopio.fi/fi/tilat-ja-palvelut",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
               }
             },
             "hotTub": {
@@ -47123,44 +47730,53 @@
               "available": null
             },
             "cafe": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.luotokuopio.fi/fi/tilat-ja-palvelut",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              }
             },
             "accessible": {
               "available": null
             },
             "relaxArea": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.luotokuopio.fi/fi/tilat-ja-palvelut",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              }
             }
           },
           "schedules": [],
           "booking": [],
           "sources": {
             "hours": {
-              "url": "https://www.hellokuopio.fi/nae-ja-koe/aktiviteetit/avantouinti/",
-              "checkedAt": ""
+              "url": "https://www.luotokuopio.fi/fi/saunan-aukioloajat-ja-hinnasto",
+              "checkedAt": "2026-12-12T21:05:00.000Z"
             },
             "facts": {
-              "url": "https://www.hellokuopio.fi/nae-ja-koe/aktiviteetit/avantouinti/",
-              "checkedAt": "2026-12-07T17:43:22.149Z"
+              "url": "https://www.luotokuopio.fi/fi/tilat-ja-palvelut",
+              "checkedAt": "2026-12-12T21:05:00.000Z"
             }
           },
           "visit": {
             "notes": [
-              "Yleinen saunavuoro. Tarkista vuorot, hinnat ja mahdollinen varaus ylläpitäjältä."
+              "Yleinen saunavuoro. Tarkista vuorot, hinnat ja mahdollinen varaus ylläpitäjältä.",
+              "Kaksi yleistä sekasaunaa (Hehku puulämmitteinen, Haiku sähkö), kapasiteetti 25. Uinti Kallaveteen laiturilta ympäri vuoden."
             ],
             "links": [
               {
                 "title": "Saunavuorot ja sisäänpääsy",
-                "url": "https://www.hellokuopio.fi/nae-ja-koe/aktiviteetit/avantouinti/"
+                "url": "https://www.luotokuopio.fi/fi/saunan-aukioloajat-ja-hinnasto"
               }
             ]
           },
           "photos": [
             {
-              "url": "https://www.hellokuopio.fi/app/uploads/2023/03/Avantouinti_Jatkankamppa_Kuopio-1024x576.jpg",
-              "source": "https://www.hellokuopio.fi/nae-ja-koe/aktiviteetit/avantouinti/",
-              "publisher": "hellokuopio.fi",
-              "caption": "Badbrygga",
+              "url": "https://www.luotokuopio.fi/images/2023/April/lg/Luotosauna5.jpg",
+              "source": "https://www.luotokuopio.fi/fi/saunan-aukioloajat-ja-hinnasto",
+              "publisher": "Luoto Kuopio",
+              "caption": "Bastu",
               "cover": true
             }
           ],
@@ -47179,8 +47795,25 @@
                 "Saunomisaika 2 h, saunaranneke ostetaan ravintolan kassalta viimeistään tuntia ennen sulkemisaikaa, ei ennakkovarausta.",
                 "Pyyhkeen ja uima-asun vuokra 3 €/kpl."
               ]
+            },
+            {
+              "checkedAt": "2026-12-12T21:05:00.000Z",
+              "url": "https://www.luotokuopio.fi/fi/saunan-aukioloajat-ja-hinnasto",
+              "title": "Perjantain aamusauna (varaus)",
+              "prices": [
+                "Aamusauna pe 7.00/7.30/8.00/8.30, 24 € (sis. aamiaisen)"
+              ],
+              "terms": [
+                "Ennakkovaraus ja -maksu; varaus sulkeutuu 2 vrk ennen. Erillinen varausohjelma, ei yleinen vuoro."
+              ]
             }
-          ]
+          ],
+          "contact": {
+            "phone": "+358 41 3190 181",
+            "phoneSource": "https://www.luotokuopio.fi/fi/yhteystiedot-aukioloajat-ja-saapuminen",
+            "email": "asiakaspalvelu@luotokuopio.fi",
+            "emailSource": "https://www.luotokuopio.fi/fi/yhteystiedot-aukioloajat-ja-saapuminen"
+          }
         }
       ],
       "website": "https://www.luotokuopio.fi/fi/tilat-ja-palvelut",
@@ -47293,7 +47926,11 @@
               "available": null
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.luumaki.fi/fi/palvelut/palvelukeskus/allasosasto",
+                "checkedAt": "2026-12-12T21:29:00.000Z"
+              }
             },
             "babysim": {
               "available": null
@@ -47302,7 +47939,11 @@
               "available": null
             },
             "cafe": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.luumaki.fi/fi/palvelut/palvelukeskus/kahvila-ravintola",
+                "checkedAt": "2026-12-12T21:30:00.000Z"
+              }
             },
             "accessible": {
               "available": null
@@ -49191,7 +49832,13 @@
               "url": "https://www.satamarine.fi/wp-content/uploads/2024/08/kahvila-ja-sauna-satamarine-300x225.jpg",
               "source": "https://www.satamarine.fi/kahvila/",
               "publisher": "satamarine.fi",
-              "caption": "Exteriör",
+              "caption": "Exteriör"
+            },
+            {
+              "url": "https://www.satamarine.fi/wp-content/uploads/2024/01/sauna-satamarine.jpg",
+              "source": "https://www.satamarine.fi/kahvila/",
+              "publisher": "satamarine.fi",
+              "caption": "Bastu",
               "cover": true
             }
           ],
@@ -55112,7 +55759,8 @@
           },
           "visit": {
             "notes": [
-              "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä."
+              "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä.",
+              "Hyppytorni avoinna lauantaisin klo 14–15."
             ],
             "links": [
               {
@@ -55159,7 +55807,9 @@
                 "Vuosikortti: aikuinen 250 €, alennusryhmät 125 €, lapset alle 16 v. 100 €",
                 "Kevätkausikortti 2.1.–11.6.2027: aikuinen 150 €, alennusryhmät 75 €, lapset 60 €",
                 "Syyskausikortti 17.8.–30.12.2026: aikuinen 130 €, alennusryhmät 65 €, lapset 52 €",
-                "Korttimaksu ensimmäisellä ostokerralla 8,50 € (ei palauteta)"
+                "Korttimaksu ensimmäisellä ostokerralla 8,50 € (ei palauteta)",
+                "Perhesauna 20 €/h",
+                "Takkasauna 22 €/h"
               ],
               "terms": [
                 "Sisäänpääsymaksu oikeuttaa 2,5 tunnin oleskeluun; sisältyy kunto- ja liikuntasalien käyttö.",
@@ -56484,7 +57134,8 @@
           },
           "visit": {
             "notes": [
-              "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä."
+              "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä.",
+              "Vesijumpat: ma klo 17.30–18.15 (terapia- ja kuntouintiallas), ke klo 15–15.45 (terapia-allas); kevätkausi 11.1.–9.4.2027. Uimahallilippu käy myös liikuntahallille."
             ],
             "links": [
               {
@@ -57168,7 +57819,11 @@
               "available": null
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.padasjoki.fi/hyvinvointi-ja-kulttuuri/vapaa-aika-ja-liikunta/uimahalli-jokihelmi",
+                "checkedAt": "2026-12-12T21:31:00.000Z"
+              }
             },
             "classes": {
               "available": true,
@@ -57258,7 +57913,11 @@
               "prices": [
                 "Aikuinen 5,00 €",
                 "Aikuinen arkisin klo 14–16: 4,00 €",
-                "4–17-vuotiaat ja padasjokelaiset eläkeläiset 2,00 €"
+                "4–17-vuotiaat ja padasjokelaiset eläkeläiset 2,00 €",
+                "Aikuinen 10 krt 40 € (ark. 14–16: 30 €), 1 kk 30 €, uintilisä 2 €",
+                "4–17-vuotiaat ja padasjokelaiset eläkeläiset 10 krt 15 €, 3 kk 25 €",
+                "Ohjaus 3 €, 10 krt 20 €",
+                "Kuntosali 4 €, 1 kk 30 €, vuosi 300 €, lisä 1 €"
               ],
               "terms": [
                 "Ohjattuihin vesiliikuntaryhmiin, uimakouluihin sekä vauva- ja perheuintiin ilmoittaudutaan ennakkoon uimahallille.",
@@ -60246,6 +60905,23 @@
                 "Alennusryhmät: lapset 7–17 v., opiskelijat, työttömät, eläkeläiset, varusmies- ja siviilipalvelusta suorittavat, invalidit, tilapäistä suojelua hakeneet ja asiasta päätöksen jo saaneet.",
                 "Alle 7-vuotiaat, sotaveteraanit, lotat ja omaishoitajat maksutta.",
                 "68 vuotta täyttäneet maksutta arkisin klo 11–15 yleisövuoroilla."
+              ]
+            },
+            {
+              "url": "https://www.hel.fi/fi/uutiset/liikuntapalveluiden-hinnasto-uudistuu-vuonna-2027",
+              "checkedAt": "2026-12-12T21:25:00.000Z",
+              "title": "Hinnasto vuoden 2027 alusta",
+              "scope": "Ui ja liiku -tuotekategoria",
+              "prices": [
+                "Kertakäynti: aikuiset 6,60 €, alennusryhmät 3,30 €",
+                "10 käyntikertaa: aikuiset 52 €, alennusryhmät 26 €",
+                "1 kk (30 päivää): aikuiset 52 €, alennusryhmät 26 €",
+                "4 kk (120 päivää): aikuiset 120 €, alennusryhmät 60 €",
+                "Arkipäivätuote 6 kk 60 € (ma–pe klo 11–15)"
+              ],
+              "terms": [
+                "Uudistettu hinnasto tulee voimaan vuoden 2027 alussa.",
+                "Arkipäivätuotetta voi käyttää kaikissa liikuntapalveluiden toimipisteissä yleisövuoroilla ma–pe klo 11–15, myös maauimaloissa ja Jakomäen uimahallissa."
               ]
             }
           ]
@@ -64601,7 +65277,13 @@
               "url": "https://radallaresort.fi/wp-content/uploads/rantasaunan-ulkoapain2.jpeg",
               "source": "https://radallaresort.fi/saunat/rantasauna/",
               "publisher": "radallaresort.fi",
-              "caption": "Exteriör",
+              "caption": "Exteriör"
+            },
+            {
+              "url": "https://radallaresort.fi/wp-content/uploads/rantasaunan-loylyhuone2-1.jpeg",
+              "source": "https://radallaresort.fi/saunat/rantasauna/",
+              "publisher": "radallaresort.fi",
+              "caption": "Bastu",
               "cover": true
             }
           ],
@@ -65093,7 +65775,7 @@
           "name": "Rauman maauimala Makis",
           "website": "https://raumanmakis.fi/",
           "environment": "outdoor",
-          "address": "Suvitie 1, Rauma",
+          "address": "Suvitie 2, Rauma",
           "location": [
             61.1379722712241,
             21.4725163381622
@@ -65124,16 +65806,30 @@
               "available": null
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://raumanmakis.fi/",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              },
+              "note": "Vesijumpat kesäkaudella (Wellness Friski)."
             },
             "babysim": {
               "available": null
             },
             "divingTower": {
-              "available": null
+              "available": false,
+              "source": {
+                "url": "https://raumanmakis.fi/",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              },
+              "note": "Hyppytorni ei ole käytössä."
             },
             "cafe": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://raumanmakis.fi/",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              }
             },
             "accessible": {
               "available": null
@@ -65156,7 +65852,8 @@
           },
           "visit": {
             "notes": [
-              "Kesäkohde. Tarkista seuraavan kauden aukiolo ja liput ylläpitäjältä."
+              "Kesäkohde. Tarkista seuraavan kauden aukiolo ja liput ylläpitäjältä.",
+              "Kesäkohde; kauden 2027 aukiolo julkaisematta. Wibit-vesipuisto kesäkaudella."
             ],
             "links": [
               {
@@ -65174,8 +65871,10 @@
             ]
           },
           "contact": {
-            "phone": "044 793 3265",
-            "phoneSource": "https://api.lipas.fi/v1/sports-places/98170"
+            "phone": "040 845 1664",
+            "phoneSource": "https://raumanmakis.fi/",
+            "email": "info@raumanmakis.fi",
+            "emailSource": "https://raumanmakis.fi/"
           },
           "photos": [
             {
@@ -65201,6 +65900,19 @@
               ],
               "terms": [
                 "Hyvinvointipassilla (ent. senioripassi) ilmainen sisäänpääsy.",
+                "Kesäkauden 2026 hinnat; tarkista ennen kesää 2027."
+              ]
+            },
+            {
+              "checkedAt": "2026-12-12T21:05:00.000Z",
+              "url": "https://raumanmakis.fi/",
+              "title": "Minigolf, vesijumppa ja uimakoulut (kesä 2026)",
+              "prices": [
+                "Minigolf aikuiset 7 € / alle 15-vuotiaat 5 € (−1 € päivärannekkeella)",
+                "Vesijumppa 10,20 € (jäsenet 8,20 €)",
+                "Lasten uimakoulu 42 €, aikuisten tekniikkakurssi 52 €"
+              ],
+              "terms": [
                 "Kesäkauden 2026 hinnat; tarkista ennen kesää 2027."
               ]
             }
@@ -66102,7 +66814,13 @@
               "url": "https://www.pirkkala.fi/wp-content/uploads/sites/4/files/5f60fddc475a6c3696d134df/Reipin_sauna-scaled.jpg",
               "source": "https://www.pirkkala.fi/toimipisteet/reipin-sauna/",
               "publisher": "pirkkala.fi",
-              "caption": "Exteriör",
+              "caption": "Exteriör"
+            },
+            {
+              "url": "https://www.pirkkala.fi/wp-content/uploads/sites/4/files/5f608959475a6c3065c8c76a/reippi7_sauna-scaled.jpg",
+              "source": "https://www.pirkkala.fi/toimipisteet/reipin-sauna/",
+              "publisher": "pirkkala.fi",
+              "caption": "Bastu",
               "cover": true
             }
           ],
@@ -66688,7 +67406,12 @@
             }
           },
           "schedules": [],
-          "booking": [],
+          "booking": [
+            {
+              "title": "Tilavarauskalenteri (tilaussaunat ja jumppa-allas)",
+              "url": "https://riihimaki.asio.fi/onlinekalenteri/riihimaki/guest.php?kt=tila%2C672&laji=Uinti&sijainti=UIM&ctila=55"
+            }
+          ],
           "sources": {
             "hours": {
               "url": "https://www.riihimaki.fi/ela-ja-voi-hyvin/liikunta/sisaliikuntapaikat/uimahalli/",
@@ -66714,7 +67437,8 @@
               "Lasten kahluualtaan remontin ajan tilaussaunan allas (nostopohja 0,30 m) on lapsiperheiden käytössä toistaiseksi torstaisin klo 10–20 ja sunnuntaisin klo 10–13 uimahallin ollessa auki. Tilaussaunan puku-, pesu- ja saunatilat ovat suljettuina; kulku altaalle pääallastilan portaiden kautta.",
               "Virtuaalivesijumppaa voi tehdä ison altaan näytöillä milloin tahansa aukioloaikoina; jumppa-altaan näytöllä on rajoitetut ajat (ma 6–9 ja 15–17.30, ke 6–8.30, to 6–9, pe 6–9, 12–15 ja 16–17.30, la 12–15, su 10.30–13).",
               "Yli 10-vuotias riittävän uimataidon omaava lapsi voi käydä uimahallissa ilman aikuista. Peseydy ja sauno ilman uima-asua.",
-              "Kuntosalin ikäraja on 15 vuotta; 13–14-vuotiaat vain liikuntaneuvojan opastuksen ja kuntosalipassin kanssa."
+              "Kuntosalin ikäraja on 15 vuotta; 13–14-vuotiaat vain liikuntaneuvojan opastuksen ja kuntosalipassin kanssa.",
+              "Lasten kahluuallas on suljettu remontin vuoksi; uimahalli on suljettuna 24.12.2026–3.1.2027 ja avautuu jälleen 4.1.2027 klo 6. Kahluualtaan avautumispäivää ei ole ilmoitettu."
             ],
             "links": [
               {
@@ -67521,7 +68245,10 @@
                 "Aikuinen 20 € (ma–pe, su) / 23 € (la), sis. OLOfitness-kuntosali",
                 "Eläkeläinen ma–pe klo 8–15: 7 €, sis. OLOfitness-kuntosali",
                 "Lapsi 4–12 v 6,50 €",
-                "Hoidon yhteydessä 9 €"
+                "Hoidon yhteydessä 9 €",
+                "Tilaussauna 135 € / 2 h (enintään 10 hlöä)",
+                "Pyyhe 2 €",
+                "Kylpylä uloskirjautumisen jälkeen 12 €, lapset 6,50 € (sis. pyyhkeen)"
               ],
               "terms": [
                 "Hotellivieraille kylpylän käyttö maksutonta."
@@ -68060,10 +68787,16 @@
           "reservationOnly": true,
           "photos": [
             {
-              "url": "https://ruokolahti.fi/media/kuvat/nae-ja-koe/rantasauna-20260826_191954.jpg?v=HvY7rgPN-U68xdt9U-QRKVQYYnbgAAv2Fzy4Jn_C0R8&autoorient=true&width=1360&height=765&rmode=crop&format=webp&quality=80&rxy=0.5,0.5&token=7JaDa9ebL5Mw%2BfwapWyJyHcQde9%2F0NrY%2BkN6Xt19aIo%3D",
+              "url": "https://ruokolahti.fi/media/kuvat/nae-ja-koe/rantasauna-20260826_191954.jpg?v=HvY7rgPN-U68xdt9U-QRKVQYYnbgAAv2Fzy4Jn_C0R8&autoorient=true&width=1360&height=765&rmode=crop&format=webp&quality=80&rxy=0.5,0.5",
               "source": "https://ruokolahti.fi/fi/ajankohtaista/sataman-rantasauna-on-vuokrattavissa",
               "publisher": "Ruokolahden kunta",
-              "caption": "Exteriör",
+              "caption": "Exteriör"
+            },
+            {
+              "url": "https://ruokolahti.fi/media/kuvat/nae-ja-koe/rantasauna-2026-lauteet.jpg?autoorient=true&width=1200&format=webp&quality=80",
+              "source": "https://ruokolahti.fi/fi/ajankohtaista/sataman-rantasauna-on-vuokrattavissa",
+              "publisher": "Ruokolahden kunta",
+              "caption": "Bastu",
               "cover": true
             }
           ],
@@ -69827,7 +70560,13 @@
               "url": "https://kohteet.visitsalo.fi/wp-content/uploads/sites/5/2020/08/Uippis-scaled.jpg",
               "source": "https://kohteet.visitsalo.fi/salon-uimahalli/",
               "publisher": "Salo",
-              "caption": "Exteriör",
+              "caption": "Exteriör"
+            },
+            {
+              "url": "https://kohteet.visitsalo.fi/wp-content/uploads/sites/5/2020/08/Uh-joulusauna-kuva.jpg",
+              "source": "https://kohteet.visitsalo.fi/salon-uimahalli/",
+              "publisher": "Salo",
+              "caption": "Simhallen i Salo, hoppbassängen",
               "cover": true
             }
           ],
@@ -72015,7 +72754,13 @@
               "url": "https://linnakallio.fi/wp-content/uploads/2024/03/Saunatsavusauna-1536x2048.jpg",
               "source": "https://linnakallio.fi/saunat/",
               "publisher": "linnakallio.fi",
-              "caption": "Exteriör",
+              "caption": "Exteriör"
+            },
+            {
+              "url": "https://linnakallio.fi/wp-content/uploads/2024/03/Saunatsavusauna4-1152x1536.jpg",
+              "source": "https://linnakallio.fi/saunat/",
+              "publisher": "linnakallio.fi",
+              "caption": "Bastu",
               "cover": true
             }
           ],
@@ -73434,6 +74179,12 @@
               "publisher": "Tuuri Resorts",
               "caption": "Exteriör",
               "cover": true
+            },
+            {
+              "url": "https://static.wixstatic.com/media/9d6375_20d15bafb4984602922ee6f73ee3f27e~mv2.jpg/v1/fill/w_1200,h_800,al_c,q_90,enc_jpg/tuuriresorts1139.jpg",
+              "source": "https://en.tuuriresorts.fi/about-1",
+              "publisher": "Tuuri Resorts",
+              "caption": "Bastu"
             }
           ],
           "admission": [
@@ -73450,8 +74201,26 @@
                 "Yleiset saunavuorot sunnuntaisin 20.12.2026 alkaen klo 18–21; vastaanotto auki klo 20 saakka.",
                 "Avantokausi päättyy 7.3.2027."
               ]
+            },
+            {
+              "checkedAt": "2026-12-12T21:05:00.000Z",
+              "url": "https://www.tuuriresorts.fi/about-1",
+              "title": "Yksityisvuokraus",
+              "prices": [
+                "Yksityinen saunavuoro 100 €/3 h",
+                "Ulkopalju +100 € (sis. lämmityksen)"
+              ],
+              "terms": [
+                "Varaus: 040-66-333-71, posti@tuuriresorts.fi."
+              ]
             }
-          ]
+          ],
+          "contact": {
+            "phone": "040-66-333-71",
+            "phoneSource": "https://www.tuuriresorts.fi/about-1",
+            "email": "posti@tuuriresorts.fi",
+            "emailSource": "https://www.tuuriresorts.fi/about-1"
+          }
         }
       ]
     },
@@ -74707,7 +75476,7 @@
       "name": "Sotainvalidien sauna",
       "municipality": "Helsinki",
       "municipalityCode": "091",
-      "operator": "",
+      "operator": "Sotainvalidien kesämajayhdistys ry",
       "directory": "https://www.pulahda.fi/saunat/",
       "sections": [
         {
@@ -74751,14 +75520,28 @@
               "available": null
             },
             "accessible": {
-              "available": null
+              "available": false,
+              "source": {
+                "url": "https://www.soke.fi/kesasaunat",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              },
+              "note": "Tilat soveltuvat liikuntarajoitteisille erittäin rajoitetusti; ei esteettömiä wc-tiloja."
             },
             "relaxArea": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.soke.fi/kesasaunat",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              }
             }
           },
           "schedules": [],
-          "booking": [],
+          "booking": [
+            {
+              "title": "Varaa saunavuoro",
+              "url": "https://www.varaaheti.fi/sotainvalidiensauna/saunavuorot"
+            }
+          ],
           "sources": {
             "hours": {
               "url": "https://www.soke.fi/kesasaunat",
@@ -74771,7 +75554,9 @@
           },
           "visit": {
             "notes": [
-              "Yleinen saunavuoro. Tarkista vuorot, hinnat ja mahdollinen varaus ylläpitäjältä."
+              "Yleinen saunavuoro. Tarkista vuorot, hinnat ja mahdollinen varaus ylläpitäjältä.",
+              "Saunalla ei ole virallista osoitetta; se sijaitsee Länsiulapanniemen rannassa Lauttasaaressa (osoite Länsiulapanpolku 29 on veljesmajan navigointiosoite).",
+              "Yleisvuorot touko–syyskuussa kuun viimeisenä sunnuntaina vain etukäteen varatulla ja maksetulla vuorolla (max 12). Puulämmitteinen sauna, uinti mereen laiturilta tai hiekkarannalta."
             ],
             "links": [
               {
@@ -74804,7 +75589,12 @@
               ]
             }
           ],
-          "address": "Länsiulapanpolku 29, Helsinki"
+          "address": "Länsiulapanpolku 29, Helsinki",
+          "reservationOnly": true,
+          "contact": {
+            "email": "sauna@soke.fi",
+            "emailSource": "https://www.soke.fi/kesasaunat"
+          }
         }
       ]
     },
@@ -76596,7 +77386,9 @@
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Erityisjärjestelyt 2.11.2026 alkaen: sisäänkäynti Hakarinteen pysäköintialueen puoleisesta pienestä ovesta, kassa käytävässä. Pyyhkeitä ja uima-asuja ei tällä hetkellä vuokrata. Ryhmien tulee ottaa yhteyttä uimavalvojaan (019-289 2193) ennen vierailua."
+            ],
             "links": [
               {
                 "title": "Aukiolo ja sisäänpääsy",
@@ -76632,11 +77424,17 @@
               "title": "Uimahallin maksut",
               "prices": [
                 "Aikuinen 6,50 €",
-                "Aamu-uinti ma/to klo 6–8: 5,50 €"
+                "Aamu-uinti ma/to klo 6–8: 5,50 €",
+                "Lapset 5–17 v. 4,00 €; 10 krt 37 €, 20 krt 67 €, 50 krt 154 €",
+                "Alennusryhmät 4,70 €; 10 krt 44 €, 20 krt 80 €, 50 krt 181 €",
+                "Aikuiset sarjakortit: 10 krt 60 €, 20 krt 110 €, 50 krt 250 €",
+                "Aamu-uinti ma/to klo 6–8: lapset 3,80 €, alennusryhmät 4,00 €",
+                "Alle 5-vuotiaat maksutta maksavan aikuisen seurassa"
               ],
               "terms": [
                 "Yksi vierailu oikeuttaa kahden tunnin oleskeluun.",
-                "Kahvila on toistaiseksi poissa käytöstä tulipalon jälkeisten erityisjärjestelyjen vuoksi."
+                "Kahvila on toistaiseksi poissa käytöstä tulipalon jälkeisten erityisjärjestelyjen vuoksi.",
+                "Korttimaksu 6 €. Sarjakortti voimassa 2 vuotta. Hinnat sisältävät ALV 13,5 %."
               ]
             },
             {
@@ -83351,6 +84149,23 @@
                 "Kausi 10.5.–11.9.2026; tarkista hinnat ennen kesäkautta 2027.",
                 "Alennusryhmät: opiskelijat, työttömät, eläkeläiset, varusmies- ja siviilipalvelusta suorittavat, invalidit."
               ]
+            },
+            {
+              "url": "https://www.hel.fi/fi/uutiset/liikuntapalveluiden-hinnasto-uudistuu-vuonna-2027",
+              "checkedAt": "2026-12-12T21:25:00.000Z",
+              "title": "Hinnasto vuoden 2027 alusta",
+              "scope": "Ui ja liiku -tuotekategoria",
+              "prices": [
+                "Kertakäynti: aikuiset 6,60 €, alennusryhmät 3,30 €",
+                "10 käyntikertaa: aikuiset 52 €, alennusryhmät 26 €",
+                "1 kk (30 päivää): aikuiset 52 €, alennusryhmät 26 €",
+                "4 kk (120 päivää): aikuiset 120 €, alennusryhmät 60 €",
+                "Arkipäivätuote 6 kk 60 € (ma–pe klo 11–15)"
+              ],
+              "terms": [
+                "Uudistettu hinnasto tulee voimaan vuoden 2027 alussa.",
+                "Arkipäivätuotetta voi käyttää kaikissa liikuntapalveluiden toimipisteissä yleisövuoroilla ma–pe klo 11–15, myös maauimaloissa ja Jakomäen uimahallissa."
+              ]
             }
           ]
         }
@@ -83780,7 +84595,8 @@
           },
           "visit": {
             "notes": [
-              "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä."
+              "Tarkista aukiolo ja yleisövuorot kunnalta tai ylläpitäjältä.",
+              "Lipunmyynti päättyy tunti ennen sulkemisaikaa. Kertalippu on voimassa yhden päivän, sarjakortti vuoden. Yli 70-vuotiaat ulvilalaiset saavat maksuttoman 10 kerran kortin kahdesti vuodessa."
             ],
             "links": [
               {
@@ -84809,9 +85625,105 @@
             60.15936,
             24.91812
           ],
-          "hours": [],
+          "hours": [
+            {
+              "kind": "swim",
+              "label": "Sauna",
+              "week": [
+                [],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1440
+                  }
+                ],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1440
+                  }
+                ],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1440
+                  }
+                ],
+                [
+                  {
+                    "start": 1020,
+                    "end": 1440
+                  }
+                ],
+                [
+                  {
+                    "start": 960,
+                    "end": 1440
+                  }
+                ],
+                [
+                  {
+                    "start": 960,
+                    "end": 1380
+                  }
+                ]
+              ],
+              "notes": [
+                "Ma suljettu. Ei ennakkovarausta yleisiin saunoihin."
+              ],
+              "source": {
+                "url": "https://uusisauna.fi/",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              },
+              "validFrom": "2026-12-12",
+              "validTo": "2027-01-31"
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-23",
+              "to": "2026-12-23",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-24",
+              "to": "2026-12-24",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-26",
+              "to": "2026-12-26",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "swim",
+              "unconfirmed": true
+            }
+          ],
           "notices": [],
           "pools": [],
           "amenities": {
@@ -84838,13 +85750,22 @@
               "available": null
             },
             "cafe": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://uusisauna.fi/",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              }
             },
             "accessible": {
               "available": null
             },
             "relaxArea": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://uusisauna.fi/",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              },
+              "note": "Kaksi terassia ja ravintola; tiloihin voi tulla myös saunomatta."
             }
           },
           "schedules": [],
@@ -84861,7 +85782,8 @@
           },
           "visit": {
             "notes": [
-              "Yleinen saunavuoro. Tarkista vuorot, hinnat ja mahdollinen varaus ylläpitäjältä."
+              "Yleinen saunavuoro. Tarkista vuorot, hinnat ja mahdollinen varaus ylläpitäjältä.",
+              "Miesten ja naisten puupellettisaunat (n. 20 hlöä) sekä varattava sähköinen sekasauna (10–15 hlöä)."
             ],
             "links": [
               {
@@ -84919,9 +85841,26 @@
                 "Ei ennakkovarausta yleisiin saunoihin.",
                 "Pyyhevuokra 5,00 €, kylpytakkivuokra 8,00 €."
               ]
+            },
+            {
+              "checkedAt": "2026-12-12T21:05:00.000Z",
+              "url": "https://uusisauna.fi/",
+              "title": "Yksityinen sähkosauna",
+              "prices": [
+                "350 €/2 h + 100 €/h (sis. pyyhkeet ja pesuaineet)"
+              ],
+              "terms": [
+                "10 kerran kortti verkkokaupassa; hintaa ei julkaistu sivulla."
+              ]
             }
           ],
-          "address": "Välimerenkatu 10, Helsinki"
+          "address": "Välimerenkatu 10, Helsinki",
+          "contact": {
+            "phone": "044 758 3228",
+            "phoneSource": "https://uusisauna.fi/",
+            "email": "info@uusisauna.fi",
+            "emailSource": "https://uusisauna.fi/"
+          }
         }
       ]
     },
@@ -85725,34 +86664,44 @@
               "name": "Pääallas",
               "length": 25,
               "kind": "lap",
+              "lanes": 6,
               "temperature": 27,
               "temperatureSource": {
-                "url": "https://api.lipas.fi/v1/sports-places/505994",
-                "checkedAt": "2026-12-07T17:43:22.149Z"
-              }
+                "url": "https://www.valkeakoski.fi/kulttuuri-ja-liikunta/liikunta/liikuntapaikat/uimahalli/",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              },
+              "note": "12,5 × 25 m, syvyys 1,2–2,5 m, lähtökorokkeet."
             },
             {
-              "name": "Allas 2",
+              "name": "Opetusallas",
               "length": 10,
+              "kind": "leisure",
               "temperature": 30,
               "temperatureSource": {
-                "url": "https://api.lipas.fi/v1/sports-places/505994",
-                "checkedAt": "2026-12-07T17:43:22.149Z"
-              }
+                "url": "https://www.valkeakoski.fi/kulttuuri-ja-liikunta/liikunta/liikuntapaikat/uimahalli/",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              },
+              "note": "5,5 × 10 m, syvyys 0,15–0,8 m."
             },
             {
-              "name": "Allas 3",
+              "name": "Kahluuallas",
               "length": 5.5,
+              "kind": "leisure",
               "temperature": 30,
               "temperatureSource": {
-                "url": "https://api.lipas.fi/v1/sports-places/505994",
-                "checkedAt": "2026-12-07T17:43:22.149Z"
-              }
+                "url": "https://www.valkeakoski.fi/kulttuuri-ja-liikunta/liikunta/liikuntapaikat/uimahalli/",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              },
+              "note": "3 × 5,5 m, liukumäki, syvyys 0–0,3 m."
             }
           ],
           "amenities": {
             "sauna": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.valkeakoski.fi/kulttuuri-ja-liikunta/liikunta/liikuntapaikat/uimahalli/",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              }
             },
             "hotTub": {
               "available": false,
@@ -85762,10 +86711,19 @@
               }
             },
             "gym": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.valkeakoski.fi/kulttuuri-ja-liikunta/liikunta/liikuntapaikat/uimahalli/",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              }
             },
             "classes": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.valkeakoski.fi/kulttuuri-ja-liikunta/liikunta/liikuntapaikat/uimahalli/",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              },
+              "note": "Vesijumppamonitori vapaasti käytettävissä."
             },
             "babysim": {
               "available": null
@@ -85774,7 +86732,11 @@
               "available": null
             },
             "cafe": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.valkeakoski.fi/kulttuuri-ja-liikunta/liikunta/liikuntapaikat/uimahalli/",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              }
             },
             "accessible": {
               "available": null
@@ -85802,6 +86764,10 @@
             "links": [
               {
                 "title": "Aukiolo ja sisäänpääsy",
+                "url": "https://www.valkeakoski.fi/kulttuuri-ja-liikunta/liikunta/liikuntapaikat/uimahalli/"
+              },
+              {
+                "title": "Aukiolo ja sisäänpääsy",
                 "url": "https://api.lipas.fi/v1/sports-places/505994"
               },
               {
@@ -85816,9 +86782,7 @@
           },
           "contact": {
             "phone": "040 335 6806",
-            "phoneSource": "https://api.lipas.fi/v1/sports-places/505994",
-            "email": "liikunta@valkeakoski.fi",
-            "emailSource": "https://api.lipas.fi/v1/sports-places/505994"
+            "phoneSource": "https://www.valkeakoski.fi/kulttuuri-ja-liikunta/liikunta/liikuntapaikat/uimahalli/"
           },
           "photos": [
             {
@@ -85831,17 +86795,21 @@
           ],
           "admission": [
             {
-              "url": "https://www.valkeakoski.fi/tapahtumat/joulun-kynttilauinnit/",
-              "checkedAt": "2026-12-12T10:20:00.000Z",
-              "title": "Uimahallimaksu (joulukuu 2026)",
+              "url": "https://www.valkeakoski.fi/kulttuuri-ja-liikunta/liikunta/liikuntapaikat/uimahalli/",
+              "checkedAt": "2026-12-12T21:05:00.000Z",
+              "title": "Uimahallimaksut 1.8.2026 alkaen",
               "prices": [
-                "Aikuiset 7,20 €",
-                "Eläkeläiset 4,00 €",
-                "Lapset 5–17 v. 2,80 €"
+                "Aikuiset 7,20 € (10× 65 €, 50× 290 €)",
+                "Eläkeläiset 4,00 € (10× 37 €, 50× 170 €)",
+                "Lapset 5–17 v. 2,80 € (10× 25 €, 50× 118 €)",
+                "0–4-vuotiaat aikuisen kanssa maksutta; valkeakoskelaiset 80+ maksutta",
+                "Pelkkä kuntosali: aikuiset 5,50 € / eläkeläiset 3,00 €",
+                "Uima-asu- ja pyyhevuokra 3,00 €, laudeliina 0,20 €"
               ],
               "terms": [
-                "Avainkortin hallussapitoaika 2 h.",
-                "Muut alennusryhmät ja alle 5-vuotiaiden hinta julkaisematta — tarkista hinnasto."
+                "Uintiaika 2 h portilta portille, sis. kuntosalin.",
+                "Sarjakortin ensilataus 6 €, voimassa 2 vuotta.",
+                "Alle 9-vuotiaalla oltava 16 vuotta täyttänyt valvoja."
               ]
             }
           ]
@@ -86264,6 +87232,166 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "fi-vanai-bastu-hameenlinna",
+      "name": "Vanai Bistro & Bastu",
+      "municipality": "Hämeenlinna",
+      "municipalityCode": "109",
+      "operator": "Vanai Bistro & Bastu",
+      "directory": "",
+      "sections": [
+        {
+          "id": "fi-vanai-bastu-hameenlinna",
+          "name": "Vanai Bistro & Bastu",
+          "website": "https://vanai.fi/sauna-ja-poreet/",
+          "environment": "mixed",
+          "reservationOnly": true,
+          "address": "Mensanaukio 4, 13200 Hämeenlinna",
+          "location": [
+            61.0013085,
+            24.4739337
+          ],
+          "hours": [],
+          "holidays": [],
+          "exceptions": [],
+          "notices": [],
+          "pools": [],
+          "amenities": {
+            "sauna": {
+              "available": true,
+              "source": {
+                "url": "https://vanai.fi/sauna-ja-poreet/",
+                "checkedAt": "2026-12-12T20:55:00.000Z"
+              }
+            },
+            "hotTub": {
+              "available": true,
+              "source": {
+                "url": "https://vanai.fi/sauna-ja-poreet/",
+                "checkedAt": "2026-12-12T20:55:00.000Z"
+              },
+              "note": "Terassin ulkoporeamme vain yksityispaketeissa; yleisillä saunavuoroilla poreamme ei ole käytettävissä."
+            },
+            "gym": {
+              "available": null
+            },
+            "classes": {
+              "available": null
+            },
+            "cafe": {
+              "available": true,
+              "source": {
+                "url": "https://vanai.fi/sauna-ja-poreet/",
+                "checkedAt": "2026-12-12T20:55:00.000Z"
+              },
+              "note": "Bistro/ravintola samassa rakennuksessa; sauna on anniskelualuetta."
+            },
+            "accessible": {
+              "available": null,
+              "note": "Ravintolaan esteetön sisäänkäynti; saunan esteettömyyttä ei ole julkaistu."
+            },
+            "relaxArea": {
+              "available": false,
+              "source": {
+                "url": "https://vanai.fi/sauna-ja-poreet/",
+                "checkedAt": "2026-12-12T20:55:00.000Z"
+              },
+              "note": "Erillistä oleskelutilaa ei saunarakennuksessa ole."
+            },
+            "divingTower": {
+              "available": null
+            },
+            "babysim": {
+              "available": null
+            }
+          },
+          "schedules": [],
+          "booking": [
+            {
+              "title": "Saunapaketit ja yhteystiedot",
+              "url": "https://vanai.fi/aukioloajat-yhteystiedot/"
+            }
+          ],
+          "sources": {
+            "hours": {
+              "url": "https://vanai.fi/saunaetiketti-yleinen/",
+              "checkedAt": "2026-12-12T20:55:00.000Z"
+            },
+            "facts": {
+              "url": "https://vanai.fi/sauna-ja-poreet/",
+              "checkedAt": "2026-12-12T20:55:00.000Z"
+            }
+          },
+          "visit": {
+            "notes": [
+              "Yleisiä saunavuoroja järjestetään (miesten ja naisten yhteinen vuoro, avain ravintolan tiskiltä), mutta niiden aikoja ja hintoja ei ole julkaistu ylläpitäjän sivuilla — tarkista Vanailta. Yleisvuorolla terassin poreamme ei ole käytössä.",
+              "Yksityispaketit varataan tarjouspyynnöllä. Ravintola on suljettu 20.12.2026–12.1.2027 yksityistilaisuuksia lukuun ottamatta (uudenvuodenaattona avoinna klo 16–22); saunavuorojen poikkeuksia ei ole julkaistu."
+            ],
+            "links": [
+              {
+                "title": "Sauna ja poreet",
+                "url": "https://vanai.fi/sauna-ja-poreet/"
+              },
+              {
+                "title": "Yleiset saunavuorot — saunaetiketti",
+                "url": "https://vanai.fi/saunaetiketti-yleinen/"
+              },
+              {
+                "title": "Aukioloajat ja yhteystiedot",
+                "url": "https://vanai.fi/aukioloajat-yhteystiedot/"
+              }
+            ]
+          },
+          "photos": [
+            {
+              "url": "https://vanai.fi/wp-content/uploads/2025/09/Vanai-ulkokuva-3-1500x1000.jpg",
+              "source": "https://vanai.fi/",
+              "publisher": "Vanai",
+              "caption": "Vanai Bistro & Bastu i Tavastehus, exteriör och terrass",
+              "cover": true
+            },
+            {
+              "url": "https://vanai.fi/wp-content/uploads/2024/04/Aleksi-Kaskela-Serentokuvaaja-56-1000x1500.jpg",
+              "source": "https://vanai.fi/sauna-ja-poreet/",
+              "publisher": "Vanai",
+              "caption": "Vanai Bistro & Bastu i Tavastehus, bastun"
+            }
+          ],
+          "admission": [
+            {
+              "url": "https://vanai.fi/sauna-ja-poreet/",
+              "checkedAt": "2026-12-12T20:55:00.000Z",
+              "title": "Sauna & Poreet Hetki (yksityinen)",
+              "prices": [
+                "350 € / 2 tuntia, max. 15 henkilöä"
+              ],
+              "terms": [
+                "Sisältää puukiukaalla lämmitetyn saunan, ulkoporeammeen ja saunaterassin yksityiskäytön.",
+                "Lisätunti 100 €/tunti, kabinetti 100 €/varaus, pyyhevuokra 5 €, Mensan saunamenu 23 €/hlö (minimiveloitus 10 henkilöä).",
+                "Yleisten saunavuorojen hintaa ei ole julkaistu."
+              ]
+            },
+            {
+              "url": "https://vanai.fi/sauna-ja-poreet/",
+              "checkedAt": "2026-12-12T20:55:00.000Z",
+              "title": "Sauna & Poreet Vanain tapaan (yksityinen)",
+              "prices": [
+                "595 € / 3 tuntia, max. 15 henkilöä"
+              ],
+              "terms": [
+                "Sisältää saunan, ulkoporeammeen, saunaterassin ja yksityiskäytön sekä pyyhkeet ja saunajuomat (kivennäisvesi 15 kpl, olut/lonkero/siideri 30 kpl)."
+              ]
+            }
+          ],
+          "contact": {
+            "phone": "+358 50 556 2265",
+            "email": "myynti@vanai.fi",
+            "phoneSource": "https://vanai.fi/aukioloajat-yhteystiedot/",
+            "emailSource": "https://vanai.fi/aukioloajat-yhteystiedot/"
+          }
         }
       ]
     },
@@ -87468,6 +88596,12 @@
               "publisher": "ylojarvenavantouimarit.fi",
               "caption": "Exteriör",
               "cover": true
+            },
+            {
+              "url": "https://www.ylojarvenavantouimarit.fi/wp-content/uploads/2024/03/veittijarvi_avanto-1024x768.jpg",
+              "source": "https://www.ylojarvenavantouimarit.fi/",
+              "publisher": "ylojarvenavantouimarit.fi",
+              "caption": "Vak"
             }
           ],
           "admission": [
@@ -88251,7 +89385,13 @@
               "url": "https://kajaani.fi/wp-content/uploads/2020/10/91b1ec92-p75b8384.jpg",
               "source": "https://kajaani.fi/kulttuuri-ja-liikunta/vesiliikuntakeskus-kaukavesi/",
               "publisher": "Kajaani",
-              "caption": "Exteriör",
+              "caption": "Exteriör"
+            },
+            {
+              "url": "https://kajaani.fi/wp-content/uploads/2023/12/a6c32b3f-kaukavesi-1-1600x1200.jpg",
+              "source": "https://kajaani.fi/tiedotteet/erityisuimarannekkeen-myontamisperusteet-uudistuvat-1-1-2024-alkaen/",
+              "publisher": "Kajaani",
+              "caption": "Simhallen Kaukavesi i Kajana, stora bassängen",
               "cover": true
             }
           ],
@@ -89072,7 +90212,13 @@
               "url": "https://veteli.fi/wp-content/uploads/2021/02/Vetelin-liikuntakeskus-375x375.jpg",
               "source": "https://veteli.fi/vapaa-aika-ja-matkailu/liikuntakeskus/",
               "publisher": "Veteli",
-              "caption": "Exteriör",
+              "caption": "Exteriör"
+            },
+            {
+              "url": "https://veteli.fi/wp-content/uploads/2024/08/Uimahalli-iso-allas-scaled.jpg",
+              "source": "https://veteli.fi/ajankohtaista/uimahallin-liikuntakeskuksen-aukeaminen-viivastyy/",
+              "publisher": "Veteli",
+              "caption": "Simhallen i Veteli, stora bassängen",
               "cover": true
             }
           ],
@@ -89108,7 +90254,7 @@
       "name": "Veteraanitalon uima-allas",
       "municipality": "Hyvinkää",
       "municipalityCode": "106",
-      "operator": "",
+      "operator": "Hyvinkään Veteraanitalosäätiö",
       "directory": "https://api.lipas.fi/v1/sports-places/?typeCodes=3120",
       "sections": [
         {
@@ -89126,7 +90272,13 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Lämminvesiallas",
+              "kind": "leisure",
+              "note": "Lämpötilaa ja mittoja ei ole julkaistu."
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": true,
@@ -89209,8 +90361,10 @@
             ]
           },
           "contact": {
-            "phone": "0207751410",
-            "phoneSource": "https://api.lipas.fi/v1/sports-places/602169"
+            "phone": "044 775 7410",
+            "phoneSource": "https://veteraanitalo.fi/tilat/",
+            "email": "veteraanitalo@veteraanitalo.fi",
+            "emailSource": "https://veteraanitalo.fi/tilat/"
           },
           "photos": [
             {
@@ -89219,6 +90373,22 @@
               "publisher": "veteraanitalo.fi",
               "caption": "Simbassäng",
               "cover": true
+            }
+          ],
+          "admission": [
+            {
+              "checkedAt": "2026-12-12T21:05:00.000Z",
+              "url": "https://veteraanitalo.fi/hinnasto/",
+              "title": "Allasosaston ryhmävuorot (1.7.2026 alkaen)",
+              "prices": [
+                "Yksi sauna ma–to 75 €/1,5 h, 100 €/2 h",
+                "Molemmat saunat ma–to 100 €/1,5 h, 135 €/2 h",
+                "Yksi sauna pe–su 90 €/1,5 h, 120 €/2 h",
+                "Molemmat saunat pe–su 120 €/1,5 h, 160 €/2 h"
+              ],
+              "terms": [
+                "Yksi ryhmä kerrallaan; varaus neuvonnasta puh. 044 775 7410. Ei yleisiä uintivuoroja."
+              ]
             }
           ]
         }
@@ -90445,7 +91615,12 @@
               }
             },
             "hotTub": {
-              "available": null
+              "available": false,
+              "source": {
+                "url": "https://www.viikinsaari.fi/rantasauna",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              },
+              "note": "Kylpytynnyri (palju) käytössä vain tilaussaunassa, ei yleisövuorolla."
             },
             "gym": {
               "available": null
@@ -90463,10 +91638,19 @@
               "available": null
             },
             "accessible": {
-              "available": null
+              "available": false,
+              "source": {
+                "url": "https://www.viikinsaari.fi/rantasauna",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              },
+              "note": "Saunarakennukseen terassilta kaksi rappua, ei luiskaa; kynnys 5 cm."
             },
             "relaxArea": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.viikinsaari.fi/saunanvuokraaminen",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -90483,7 +91667,8 @@
           },
           "visit": {
             "notes": [
-              "Yleinen saunavuoro. Tarkista vuorot, hinnat ja mahdollinen varaus ylläpitäjältä."
+              "Yleinen saunavuoro. Tarkista vuorot, hinnat ja mahdollinen varaus ylläpitäjältä.",
+              "Puulämmitteinen sauna, noin 30 hlöä; uinti Pyhäjärveen laiturilta. Yleisövuorot kesäkaudella; kauden 2027 ajat julkaisematta."
             ],
             "links": [
               {
@@ -90499,6 +91684,12 @@
               "publisher": "viikinsaari.fi",
               "caption": "Exteriör",
               "cover": true
+            },
+            {
+              "url": "https://static.wixstatic.com/media/c78a51_7e3105f5f7ba4ffdab4b0ba2cf103a41~mv2.jpg/v1/fill/w_1200,h_800,al_c,q_90,enc_jpg/IMG_7581.jpg",
+              "source": "https://www.viikinsaari.fi/saunanvuokraaminen",
+              "publisher": "viikinsaari.fi",
+              "caption": "Badtunna"
             }
           ],
           "admission": [
@@ -90515,9 +91706,29 @@
                 "Yleisösauna avoinna 17.8.–6.9.2026; tarkista hinnat ennen kesäkautta 2027.",
                 "Saunamaksu ei sisällä laivamatkaa."
               ]
+            },
+            {
+              "checkedAt": "2026-12-12T21:05:00.000Z",
+              "url": "https://www.viikinsaari.fi/saunanvuokraaminen",
+              "title": "Tilaussauna (2026)",
+              "prices": [
+                "Ma–to 300 €/2 h (+150 €/h)",
+                "Pe–su ja pyhät 400 €/2 h (+200 €/h), min. 2 h",
+                "Palju +150/200 €",
+                "Pyyhkeet 6 €/kpl, pesuaineet 25 €/ryhmä"
+              ],
+              "terms": [
+                "Halvat tunnit 22.6.–31.7. ma–pe 12–15, la–su 12–14: 60 €/h. Hinnat sis. alv 25,5 %."
+              ]
             }
           ],
-          "address": "Viikinsaari, Tampere"
+          "address": "Viikinsaari, Tampere",
+          "contact": {
+            "phone": "010 422 5600",
+            "phoneSource": "https://www.viikinsaari.fi/rantasauna",
+            "email": "asiakaspalvelu@hopealinjat.fi",
+            "emailSource": "https://www.viikinsaari.fi/rantasauna"
+          }
         }
       ]
     },
@@ -91415,7 +92626,11 @@
               "note": "Saunamaksu ja tilaussauna hinnastossa."
             },
             "hotTub": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.pudasjarvi.fi/puikkari/puikkarin-tilat/",
+                "checkedAt": "2026-12-12T21:37:00.000Z"
+              }
             },
             "gym": {
               "available": true,
@@ -92353,7 +93568,13 @@
               "url": "https://kauhajoki.fi/wp-content/uploads/2022/09/Virkku-pihaa-1152x1536.jpg",
               "source": "https://kauhajoki.fi/hyvinvointi-ja-vapaa-aika/liikuntapalvelut/virkistysuimala-urheilutalo-virkku/",
               "publisher": "Kauhajoen kaupunki",
-              "caption": "Exteriör",
+              "caption": "Exteriör"
+            },
+            {
+              "url": "https://kauhajoki.fi/wp-content/uploads/2022/04/784_uimahalli_0074-scaled-e1649766750741.jpg",
+              "source": "https://kauhajoki.fi/hyvinvointi-ja-vapaa-aika/liikuntapalvelut/virkistysuimala-urheilutalo-virkku/",
+              "publisher": "Kauhajoen kaupunki",
+              "caption": "Virkistysuimala Virkku i Kauhajoki, stora bassängen",
               "cover": true
             }
           ]
@@ -93526,7 +94747,13 @@
               "url": "https://uusikaupunki.fi/sites/default/files/2025-02/Wintteri_edusta.jpg",
               "source": "https://uusikaupunki.fi/fi/uimahalli?p=liikunta",
               "publisher": "Uusikaupunki",
-              "caption": "Exteriör",
+              "caption": "Exteriör"
+            },
+            {
+              "url": "https://uusikaupunki.fi/sites/default/files/2025-01/Rata-allas.jpg",
+              "source": "https://uusikaupunki.fi/fi/uimahalli?p=liikunta",
+              "publisher": "Uusikaupunki",
+              "caption": "Simhallen i Nystad, motionsbassängen",
               "cover": true
             }
           ],
@@ -95695,7 +96922,82 @@
           "reservationOnly": true,
           "hours": [],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-13",
+              "to": "2026-12-13",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 960,
+                  "end": 1170
+                }
+              ]
+            },
+            {
+              "from": "2026-12-20",
+              "to": "2026-12-20",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 900,
+                  "end": 1020
+                },
+                {
+                  "start": 1050,
+                  "end": 1170
+                }
+              ]
+            },
+            {
+              "from": "2026-12-22",
+              "to": "2026-12-22",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 900,
+                  "end": 1020
+                },
+                {
+                  "start": 1050,
+                  "end": 1170
+                }
+              ]
+            },
+            {
+              "from": "2026-12-27",
+              "to": "2026-12-27",
+              "kind": "swim",
+              "intervals": [
+                {
+                  "start": 900,
+                  "end": 1020
+                },
+                {
+                  "start": 1050,
+                  "end": 1170
+                }
+              ]
+            },
+            {
+              "from": "2026-12-31",
+              "to": "2026-12-31",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-01",
+              "to": "2027-01-01",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-06",
+              "to": "2027-01-06",
+              "kind": "swim",
+              "unconfirmed": true
+            }
+          ],
           "notices": [],
           "pools": [],
           "amenities": {
@@ -95752,7 +97054,8 @@
             "notes": [
               "Rauhallinen yleinen vuoro lämpenee ympäri vuoden pari kertaa kuussa; päivämäärät operaattorin sivulla. Paikka varataan ja maksetaan etukäteen, saunojamäärä rajattu.",
               "Yhteinen vuoro kaikille, erilliset pukuhuoneet. Uima-asu pakollinen.",
-              "Hintaan sisältyy nuotiokahvi tai tee; välipaloja ja juomia myynnissä paikan päällä."
+              "Hintaan sisältyy nuotiokahvi tai tee; välipaloja ja juomia myynnissä paikan päällä.",
+              "Savusauna, noin 20 hlöä. Yleiset vuorot pari kertaa kuussa ympäri vuoden; joulukuun vuorot 13.12. 16–19.30, 20. ja 22.12. 15–17 + 17.30–19.30 (Joulupuuro), 27.12. 15–17 + 17.30–19.30."
             ],
             "links": [
               {
@@ -95783,7 +97086,13 @@
                 "Liput ostetaan etukäteen Menokoneen lipunmyynnistä."
               ]
             }
-          ]
+          ],
+          "contact": {
+            "phone": "+358 50 3394 885",
+            "phoneSource": "https://www.niemikapee.fi/saunat/yleinen-saunavuoro/",
+            "email": "kapee@niemikapee.fi",
+            "emailSource": "https://www.niemikapee.fi/saunat/yleinen-saunavuoro/"
+          }
         }
       ]
     },
@@ -96314,7 +97623,14 @@
           "reservationOnly": true,
           "hours": [],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-12",
+              "to": "2027-04-30",
+              "kind": "swim",
+              "intervals": []
+            }
+          ],
           "notices": [],
           "pools": [],
           "amenities": {
@@ -96347,7 +97663,12 @@
               "available": null
             },
             "relaxArea": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.kaunissaarenravintola.fi/uusi-sivu",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              },
+              "note": "Takkahuone ja terassi pöytineen ja penkkeineen."
             }
           },
           "schedules": [],
@@ -96367,7 +97688,8 @@
               ],
               "terms": [
                 "Vain oma vuoro, varattavissa yksityiskäyttöön kaikkina ravintolan aukiolopäivinä; varaus aukeaa 2 viikkoa etukäteen.",
-                "Ravintola & Retkikeskus suljettu talvikaudeksi, avaa jälleen toukokuussa 2027."
+                "Ravintola & Retkikeskus suljettu talvikaudeksi, avaa jälleen toukokuussa 2027.",
+                "Hintaan sisältyvät valmiiksi lämmitetty sauna, padassa lämmitetty vesi, laudeliinat ja polttopuut. Takassa vain makkaran grillaus."
               ]
             }
           ],
@@ -96383,7 +97705,8 @@
           },
           "visit": {
             "notes": [
-              "Kaunissaaren Perhesauna vierasvenesataman lähellä (noin 800 m ravintolalta, noin 5–6 henkilöä), vain varauksella."
+              "Kaunissaaren Perhesauna vierasvenesataman lähellä (noin 800 m ravintolalta, noin 5–6 henkilöä), vain varauksella.",
+              "Ravintola & Retkikeskus ja saunat suljettu talvikaudeksi; avaamme jälleen toukokuussa 2027 (tarkka päivä julkaisematta). Perhesauna vain yksityisvuorolla ravintolan aukiolopäivinä."
             ],
             "links": [
               {
@@ -96401,7 +97724,11 @@
               "caption": "Bastu",
               "cover": true
             }
-          ]
+          ],
+          "contact": {
+            "email": "info@kaunissaarenravintola.fi",
+            "emailSource": "https://www.kaunissaarenravintola.fi/uusi-sivu"
+          }
         }
       ]
     },
@@ -96569,7 +97896,11 @@
               "available": null
             },
             "relaxArea": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://ekvas.fi/saunat/",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -96601,7 +97932,8 @@
           },
           "visit": {
             "notes": [
-              "Muukonsaaren (Lappeenranta/Joutseno) puulämmitteinen sauna, tilaa hyvin kymmenelle; saunanlaiturilta pääsee uimaan Saimaaseen. Vain vuokrauksella."
+              "Muukonsaaren (Lappeenranta/Joutseno) puulämmitteinen sauna, tilaa hyvin kymmenelle; saunanlaiturilta pääsee uimaan Saimaaseen. Vain vuokrauksella.",
+              "Vuokraus laskutetaan jälkikäteen. Omatoiminen lämmitys; maksut kattavat retkisatamien polttopuuhuollon."
             ],
             "links": [
               {
@@ -96672,7 +98004,11 @@
               "available": null
             },
             "relaxArea": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://ekvas.fi/saunat/",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              }
             }
           },
           "schedules": [],
@@ -96704,7 +98040,8 @@
           },
           "visit": {
             "notes": [
-              "Haapasaaren sauna ja tupa (Imatra), tilaa sujuvasti ainakin kuudelle, kaksi erillistä pukutilaa. Vain vuokrauksella."
+              "Haapasaaren sauna ja tupa (Imatra), tilaa sujuvasti ainakin kuudelle, kaksi erillistä pukutilaa. Vain vuokrauksella.",
+              "Vuokraus laskutetaan jälkikäteen. Omatoiminen lämmitys; maksut kattavat retkisatamien polttopuuhuollon."
             ],
             "links": [
               {
@@ -103382,7 +104719,14 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "Utomhus bubbelpool",
+              "kind": "hotTub",
+              "restricted": true,
+              "note": "Bokas separat, 155 €/2 h."
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": true,
@@ -103392,7 +104736,12 @@
               }
             },
             "hotTub": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://motelmarine.fi/bastu-aktiviteter/",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              },
+              "note": "Utomhus bubbelpool bokas separat för privat bruk (155 €/2 h); ingår inte i bastubokningen."
             },
             "gym": {
               "available": null
@@ -103447,7 +104796,8 @@
           },
           "visit": {
             "notes": [
-              "Motellin sauna (n. 10 hlö) myös ulkopuolisille vieraille varattavissa vastaanotosta; ulkoporeallas erikseen varattava (yksityiskäyttö)."
+              "Motellin sauna (n. 10 hlö) myös ulkopuolisille vieraille varattavissa vastaanotosta; ulkoporeallas erikseen varattava (yksityiskäyttö).",
+              "Ingen fast allmän bastutid — bastun bokas per timme i receptionen. Receptionens/dörrarnas öppettider är inte bastutider."
             ],
             "links": [
               {
@@ -106463,7 +107813,8 @@
             "notes": [
               "Perinteikäs sauna Satamon päälaiturin lähellä, omatoiminen lämmitys. Ensimmäinen saunoja lämmittää saunan.",
               "Yleiset vuorot klo 18–22 (naiset 18–20, miehet 20–22). Viikonpäiviä/kautta ei ole julkaistu — tarkista ylläpitäjältä.",
-              "Sijainti on saaren/sataman piste, ei operaattorin julkaisema tarkka koordinaatti."
+              "Sijainti on saaren/sataman piste, ei operaattorin julkaisema tarkka koordinaatti.",
+              "Omatoiminen lämmitys: ensimmäinen saunoja lämmittää, pilko puita seuraavalle ja täytä vesiastiat. Maksut kattavat retkisatamien polttopuuhuollon."
             ],
             "links": [
               {
@@ -106495,7 +107846,11 @@
               ]
             }
           ],
-          "address": "Satamosaari, Lappeenranta"
+          "address": "Satamosaari, Lappeenranta",
+          "contact": {
+            "email": "virkistysaluesaatio@ekvas.fi",
+            "emailSource": "https://ekvas.fi/saunat/"
+          }
         }
       ]
     },
@@ -107396,7 +108751,11 @@
               "available": false
             },
             "relaxArea": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.elonkierto.fi/savusauna-2/",
+                "checkedAt": "2026-12-12T21:38:00.000Z"
+              }
             },
             "babysim": {
               "available": null
@@ -107421,7 +108780,8 @@
             "notes": [
               "Perinteikäs savusauna jokivarressa; avoimia savusaunailtoja ilmoitettuina päivinä (esim. ti 15.12. klo 17 alkaen joulusauna). Lauteille mahtuu 10, ei erillisiä pukutiloja, ei sähköä/juoksevaa vettä, ei esteetön.",
               "Tarkista seuraavat illat operaattorin sivulta.",
-              "Alueella laavu makkaranpaistoon ja laituri, josta voi pulahtaa Loimijokeen. Saunan pihapiirissä kuivakäymälä, parkkipaikan tuntumassa vesivessat."
+              "Alueella laavu makkaranpaistoon ja laituri, josta voi pulahtaa Loimijokeen. Saunan pihapiirissä kuivakäymälä, parkkipaikan tuntumassa vesivessat.",
+              "Joulusauna ti 15.12.2026 klo 17 alkaen (päättymisaikaa ei ilmoitettu)."
             ],
             "links": [
               {
@@ -108359,7 +109719,7 @@
         {
           "id": "fi-veikkolan-kylasauna-kirkkonummi",
           "name": "Veikkolan Kyläsauna",
-          "website": "https://tilapankki.fi/wp-content/uploads/2025/10/Tilan-kayttoohjeet.pdf",
+          "website": "https://tilapankki.fi/tuote/veikkolan-kylasauna/",
           "environment": "mixed",
           "reservationOnly": true,
           "hours": [],
@@ -108388,7 +109748,12 @@
               "available": null
             },
             "accessible": {
-              "available": null
+              "available": false,
+              "source": {
+                "url": "https://tilapankki.fi/tuote/veikkolan-kylasauna/",
+                "checkedAt": "2026-12-12T20:55:00.000Z"
+              },
+              "note": "Ei esteetön."
             },
             "relaxArea": {
               "available": null
@@ -108401,24 +109766,34 @@
             }
           },
           "schedules": [],
-          "booking": [],
+          "booking": [
+            {
+              "title": "Tilapankki — Veikkolan Kyläsauna",
+              "url": "https://tilapankki.fi/tuote/veikkolan-kylasauna/"
+            }
+          ],
           "sources": {
             "hours": {
               "url": "https://tilapankki.fi/wp-content/uploads/2025/10/Tilan-kayttoohjeet.pdf",
               "checkedAt": "2026-12-12T05:35:00.000Z"
             },
             "facts": {
-              "url": "https://tilapankki.fi/wp-content/uploads/2025/10/Tilan-kayttoohjeet.pdf",
-              "checkedAt": "2026-12-12T05:35:00.000Z"
+              "url": "https://tilapankki.fi/tuote/veikkolan-kylasauna/",
+              "checkedAt": "2026-12-12T20:55:00.000Z"
             }
           },
           "visit": {
             "notes": [
-              "Bookable village sauna at Lamminjärvi beach, self-heated; winter ice swimming from its own or the adjacent pier. No public turns evidenced; rental price not yet verified."
+              "Sauna on ollut pois käytöstä remontin vuoksi 30.11.2026 saakka (Tilapankki, tarkistettu 12.12.2026). Uudelleenavausta ei ole vahvistettu — tarkista tilanne varauskalenterista tai yhteyshenkilöltä ennen käyntiä.",
+              "Varattava kyläsauna Lamminjärven uimarannalla, itse lämmitettävä puusauna; talvella avantouintimahdollisuus. Kantovesi järvestä, peseytyminen vadeista, ei suihkua. Yleisiä vuoroja ei ole todettu."
             ],
             "links": [
               {
-                "title": "Official source",
+                "title": "Tilapankki — Veikkolan Kyläsauna",
+                "url": "https://tilapankki.fi/tuote/veikkolan-kylasauna/"
+              },
+              {
+                "title": "Tilan käyttöohjeet (PDF)",
                 "url": "https://tilapankki.fi/wp-content/uploads/2025/10/Tilan-kayttoohjeet.pdf"
               }
             ]
@@ -108432,7 +109807,13 @@
               "url": "https://www.veikkola.info/wp-content/uploads/2023/04/Kylasauna.jpg"
             }
           ],
-          "address": "Hyvänmielentie 5, 02880 Kirkkonummi"
+          "address": "Hyvänmielentie 5, 02880 Kirkkonummi",
+          "contact": {
+            "phone": "+358 40 589 0360",
+            "email": "veikkola@gmail.com",
+            "phoneSource": "https://tilapankki.fi/tuote/veikkolan-kylasauna/",
+            "emailSource": "https://tilapankki.fi/tuote/veikkolan-kylasauna/"
+          }
         }
       ]
     },
@@ -108501,7 +109882,8 @@
           },
           "visit": {
             "notes": [
-              "Winter open-air swimming sauna run by Merikarvian Lukko ry, Thursdays and Sundays 17–19 in winter; season dates not stated on the current municipal page."
+              "Winter open-air swimming sauna run by Merikarvian Lukko ry, Thursdays and Sundays 17–19 in winter; season dates not stated on the current municipal page.",
+              "Avantosauna to + su 17–19 talvikaudella (Merikarvian Lukko ry); kauden alku- ja loppupäiviä ei ole julkaistu, eikä 24.12./31.12.2026 vuoroja ole vahvistettu. Yhteystiedot ovat Merry Camping -leirintäalueen."
             ],
             "links": [
               {
@@ -108544,7 +109926,13 @@
           "location": [
             61.8480652,
             21.4690751
-          ]
+          ],
+          "contact": {
+            "phone": "0400 719 589",
+            "phoneSource": "https://shop.merrycamping.fi/fi_FI/saunat",
+            "email": "info@merrycamping.fi",
+            "emailSource": "https://shop.merrycamping.fi/fi_FI/saunat"
+          }
         }
       ]
     },
@@ -108561,9 +109949,50 @@
           "name": "Valkjärven talviuinti",
           "website": "https://www.suomi.fi/palvelut/palvelupiste/valkjarven-talviuinti-hausjarven-kunta/6268aed0-8112-4c02-a66f-842369c0aaaf",
           "environment": "mixed",
-          "hours": [],
+          "hours": [
+            {
+              "kind": "swim",
+              "label": "Sauna",
+              "week": [
+                [
+                  {
+                    "start": 900,
+                    "end": 1140
+                  }
+                ],
+                [],
+                [],
+                [],
+                [],
+                [],
+                []
+              ],
+              "notes": [
+                "Kausi syyskuusta toukokuuhun; tarkkoja kauden alku- ja loppupäiviä ei ole julkaistu."
+              ],
+              "source": {
+                "url": "https://www.suomi.fi/palvelut/palvelupiste/valkjarven-talviuinti-hausjarven-kunta/6268aed0-8112-4c02-a66f-842369c0aaaf",
+                "checkedAt": "2026-12-12T21:05:00.000Z"
+              },
+              "validFrom": "2026-09-01",
+              "validTo": "2027-05-31"
+            }
+          ],
           "holidays": [],
-          "exceptions": [],
+          "exceptions": [
+            {
+              "from": "2026-12-28",
+              "to": "2026-12-28",
+              "kind": "swim",
+              "unconfirmed": true
+            },
+            {
+              "from": "2027-01-04",
+              "to": "2027-01-04",
+              "kind": "swim",
+              "unconfirmed": true
+            }
+          ],
           "notices": [],
           "pools": [],
           "amenities": {
@@ -108613,12 +110042,17 @@
           },
           "visit": {
             "notes": [
-              "Municipal winter swimming with sauna Mondays 15–19; season fee 70/35 €, single-visit price not stated."
+              "Municipal winter swimming with sauna Mondays 15–19; season fee 70/35 €, single-visit price not stated.",
+              "Kausimaksun 70/35 € ryhmäjakoa ei ole nimetty lähteissä; kertamaksua ei ole julkaistu."
             ],
             "links": [
               {
                 "title": "Official source",
                 "url": "https://www.suomi.fi/palvelut/palvelupiste/valkjarven-talviuinti-hausjarven-kunta/6268aed0-8112-4c02-a66f-842369c0aaaf"
+              },
+              {
+                "title": "Hausjärven kunta — avantouinti",
+                "url": "https://www.hausjarvi.fi/vapaa-aika-ja-matkailu/ulkoilu-ja-luontokohteet/avantouinti/"
               }
             ]
           },
@@ -108642,11 +110076,17 @@
               "terms": []
             }
           ],
-          "address": "Tulikalliontie 80, Hausjärvi",
+          "address": "Tulikalliontie 80, 12100 Oitti",
           "location": [
             60.8259673,
             24.9990711
-          ]
+          ],
+          "contact": {
+            "phone": "040 330 6780",
+            "phoneSource": "https://www.hausjarvi.fi/vapaa-aika-ja-matkailu/ulkoilu-ja-luontokohteet/avantouinti/",
+            "email": "jari.kovanen@hausjarvi.fi",
+            "emailSource": "https://www.hausjarvi.fi/vapaa-aika-ja-matkailu/ulkoilu-ja-luontokohteet/avantouinti/"
+          }
         }
       ]
     },
