@@ -66,7 +66,50 @@ const babySwimmingDirectory = {
   title: "Ungbarnasund", heading: "Listi yfir starfandi ungbarnasundkennara",
 };
 
+// Class availability only. A club's training times are not public swimming hours.
+function classPage(id, website, { url, title, heading }, statement) {
+  return [id, {
+    website, url, title, heading,
+    priorUnknownSource: { classes: website },
+    proof: { classes: statement },
+  }];
+}
+
+const armann = {
+  url: "https://armenningar.is/sund/aefingatafla/",
+  title: "Æfingatafla – Glímufélagið Ármann",
+};
+const breidablik = {
+  url: "https://breidablik.is/sund/aefingatafla-sund/",
+  title: "Æfingatafla sund - Breiðablik",
+};
+
+// Ármann puts the pool heading, optional dimensions, then a table in
+// consecutive elements. Require the first swim-school row at that same pool.
+const armannSwimSchools = [
+  ["laugardalslaug", "Laugardalslaug50m · 8 brautir — Sundlaugavegur 30a", "Sundskóli3–4 ára"],
+  ["arbaejarlaug", "Árbæjarlaug25m · 6 brautir — Fylkisvegur 9", "Sundskóli 3. ára3–4 ára"],
+  ["grafarvogslaug", "Grafarvogslaug25m · 6 brautir", "Sundskóli3–4 ára"],
+  ["dalslaug", "Dalslaug", "Sundskóli3–4 ára"],
+].map(([slug, pool, group]) => classPage("is-" + slug, "https://reykjavik.is/" + slug, armann,
+  pool + "HópurAldurÞjálfariTímar" + group));
+
 export const icelandDecemberPages = [
+  ...armannSwimSchools,
+  classPage("is-sundholl-hafnarfjardar", "https://hafnarfjordur.is/sundlaug/sundholl-hafnarfjardar/", {
+    url: "https://hafnarfjordur.is/ithrottir-og-tomstundir/sundskoli-sundnamskeid/",
+    title: "Sundskóli - sundnámskeið | Hafnarfjörður", heading: "Sundskóli – sundnámskeið",
+  }, "Sundfélag Hafnarfjarðar Sundhöll - Suðurbæjarlaug - Ásvallalaug"),
+  // Each Mörgæsir children's group has a separate pool and stroke lesson.
+  classPage("is-sundlaug-kopavogs",
+    "https://www.kopavogur.is/lif-i-baenum/hreyfing-og-utivist/sundlaugar/kopavogslaug", breidablik,
+    "Mörgæsir – Kópavogslaug (2020-2019) Þriðjudagar: 16:30 – 17:10 Fimmtudagar: 16:30 – 17:10 Æfingarlaugar: Litla innilaugin Færni: Skriðsund"),
+  classPage("is-salalaug",
+    "https://www.kopavogur.is/lif-i-baenum/hreyfing-og-utivist/sundlaugar/salalaug", breidablik,
+    "Mörgæsir – Salalaug (2020-2019) Mánudagar: 16:30 – 17.10 Miðvikudagar: 16:30 – 17:10 Æfingarlaugar: Innilaug Færni: Skriðsund"),
+  classPage("is-breidholtslaug", "https://reykjavik.is/breidholtslaug", {
+    url: "https://www.syndaselur.com/", title: "Syndur sem Selur",
+  }, "Aqua Fitness Breiðholtslaug(innilaug) Leiðbeinandi"),
   ["is-krauma", {
     website: "https://www.krauma.is/",
     url: "https://www.krauma.is/en/Krauma-geothermal-baths",
