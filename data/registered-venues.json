@@ -3641,6 +3641,22 @@
   },
   {
     "id": "sydpoolen",
+    "visitPages": [
+      {
+        "url": "https://www.actic.se/hitta-gym/gym-i-sodertalje/stockholm-sodertalje-sydpoolen/bad/",
+        "title": "Säkerhetsregler på Sydpoolen",
+        "selector": ".page-component-center-bath-top h1",
+        "requiredText": "^Bada & simma på Actic Sydpoolen$",
+        "rules": [
+          {
+            "selector": ".page-component-accordion-item:has(> .page-component-accordion-header:contains('Säkerhet')) li",
+            "pattern": "^Barn under 12 år och alla icke simkunniga över 12 år måste alltid bada tillsammans med simkunnig vuxen[.]",
+            "nextLinePattern": "^Barn 0-6 år ska inte lämnas länge bort än en armlängds avstånd$",
+            "text": "Barn under 12 år badar med en simkunnig vuxen. Barn 0–6 år ska vara inom en armlängds avstånd."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://www.actic.se/hitta-gym/gym-i-sodertalje/stockholm-sodertalje-sydpoolen/cafe/",
       "keys": ["cafe"],
@@ -3688,6 +3704,16 @@
             "url": "https://www.actic.se/wp-content/uploads/2021/04/sydpoolen_aventyrsbad.jpg",
             "caption": "Äventyrsbadet på Sydpoolen",
             "preview": "https://www.actic.se/wp-content/uploads/2021/04/sydpoolen_aventyrsbad-300x169.jpg"
+          }
+        ]
+      },
+      {
+        "url": "https://www.actic.se/hitta-gym/gym-i-sodertalje/stockholm-sodertalje-sydpoolen/",
+        "publisher": "Actic",
+        "images": [
+          {
+            "url": "https://www.actic.se/wp-content/uploads/2020/12/acic_sydpoolen_cardio-kopiera.jpg",
+            "caption": "Konditionsdelen på Actic Sydpoolen"
           }
         ]
       }
@@ -4470,6 +4496,16 @@
         "url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym",
         "match": "^mutibassäng\\.webp$",
         "selector": "img"
+      },
+      {
+        "url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym/bassanger",
+        "publisher": "Sundbybergs stad",
+        "images": [
+          {
+            "url": "https://www.sundbyberg.se/images/18.4ab30ae2193deb6993a49d2f/1736778497383/273simhall-webb.webp",
+            "caption": "En grund barnbassäng i Sundbybergs simhall"
+          }
+        ]
       }
     ]
   },
@@ -8018,6 +8054,26 @@
         "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/inomhusbad.html",
         "match": "^(?:Inomhusbad_[12]|Barnpool_1|Undervisningsbassäng_1)_Webb_850_567\\.jpg$",
         "selector": "main img"
+      },
+      {
+        "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/relaxavdelning.html",
+        "publisher": "Sigtuna kommun",
+        "images": [
+          {
+            "url": "https://www.sigtuna.se/images/200.199f16a618f0f717c7a7acd/1714136264610/Relax_webbformat_Kari%20Kohvakka%202.jpg",
+            "caption": "Bastu i Midgårdsbadets relaxavdelning · Foto: Kari Kohvakka"
+          }
+        ]
+      },
+      {
+        "url": "https://www.sigtuna.se/nyheter/nyheter/allmant/2026-09-21-halva-priset-pa-relaxavdelningen.html",
+        "publisher": "Sigtuna kommun",
+        "images": [
+          {
+            "url": "https://www.sigtuna.se/images/200.6e6a0f5119e6346c03f430bb/1780384282078/Kallpoolen%20850.webp",
+            "caption": "Kallpoolen på Midgårdsbadet"
+          }
+        ]
       }
     ]
   },
@@ -22817,6 +22873,16 @@
             "caption": "Familjebadet i Lugnets badhus"
           }
         ]
+      },
+      {
+        "url": "https://www.lugnet.se/aktiviteter/bad/badhuset/om-badhuset/bassanger/tranings--och-tavlingsbassang.html",
+        "publisher": "Falu kommun",
+        "images": [
+          {
+            "url": "https://www.lugnet.se/images/18.2e1e3b301872317aae4f8f0/1680081091153/tavlingsbassangen.webp",
+            "caption": "Tävlingsbassängen i Lugnets badhus"
+          }
+        ]
       }
     ]
   },
@@ -23788,6 +23854,8 @@
   {
     "id": "hjortviken-pool-club",
     "spaAmenityPages": [
+      {"url":"https://hjortviken.se/pool-club/","keys":["cafe"],"selector":"main article#page-20 p:contains(\"Beställ mat från vår Pool Club-meny\")","evidence":{"cafe":"Beställ mat från vår Pool Club-meny och svalka dig med en sangria"}},
+      {"url":"https://hjortviken.se/pool-club/","keys":["relaxArea"],"selector":"main article#page-20 p:contains(\"Upplev Hjortvikens Pool Club\")","evidence":{"relaxArea":"^Upplev Hjortvikens Pool Club .*Njut av inomhus- och utomhuspooler, bastu och eldrelax"}},
       {
         "url": "https://hjortviken.se/pool-club/",
         "keys": [
@@ -23819,7 +23887,18 @@
         "preview": "https://hjortviken.se/_next/image/?url=https%3A%2F%2Fmedia.essgroup.se%2Fhjortviken%2Fmedia%2Fbaybay-hjortviken-poolclub-2.jpg%3F2026-10-28T10%253A40%253A28.331Z&w=640&q=75",
         "caption": "Inomhusbassängen på Hjortviken Pool Club"
       }]
-    }]
+    },
+      {
+        "url": "https://hjortviken.se/pool-club/",
+        "publisher": "Hjortviken Country Club",
+        "images": [
+          {
+            "url": "https://media.essgroup.se/hjortviken/media/baybay-hjortviken-poolclub-4.jpg",
+            "caption": "Inomhuspoolen med solsängar på Hjortviken Pool Club"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "hjortviken-pool-club-utomhus",
@@ -27052,7 +27131,18 @@
         { "url": "https://inblue.com/wp-content/uploads/2021/11/filborna2.jpg", "caption": "Bassänghallen på Filborna Arena" },
         { "url": "https://inblue.com/wp-content/uploads/2021/11/filborna4.jpeg", "caption": "Bassänghallen på Filborna Arena" }
       ]
-    }]
+    },
+      {
+        "url": "https://filbornaarena.se/oppettider",
+        "publisher": "Filborna Arena",
+        "images": [
+          {
+            "url": "https://d2rojxgsddvahi.cloudfront.net/filbornaarena.se/?key=0136246e-77d4-450c-9057-7a43e89f978a&size=600",
+            "caption": "Bassäng på Filborna Arena"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "helsingborg-simhallsbadet",
@@ -46419,6 +46509,7 @@
   {
     "id": "quality-hotel-oresund-rooftop-spa",
     "spaAmenityPages": [
+      {"url":"https://www.strawberry.se/spa/sverige/landskrona/rooftop-spa/","selector":"main p:contains('från spareceptionen')","keys":["cafe"],"evidence":{"cafe":"\\blättare tilltugg från spareceptionen\\b"}},
       {
         "url": "https://www.strawberry.se/spa/sverige/landskrona/rooftop-spa/",
         "keys": [
@@ -46489,6 +46580,20 @@
           {
             "url": "https://assets.strawberry.no/20W4DI8rgzYWrCSKfCqxr0/16:9?width=1280&format=jpg&quality=80&locale=sv",
             "caption": "Utomhuspoolen på taket vid Quality Hotel Öresund"
+          }
+        ]
+      },
+      {
+        "url": "https://www.strawberry.se/spa/sverige/landskrona/rooftop-spa/",
+        "publisher": "Strawberry",
+        "images": [
+          {
+            "url": "https://assets.strawberry.no/7E9IeFIUvHQNJV0SpoOECQ/4:3?width=1280&format=jpg&quality=80&locale=sv",
+            "caption": "Loungen och bubbelpoolen vid Rooftop Spa"
+          },
+          {
+            "url": "https://assets.strawberry.no/3AcHaO7ST5V0Y2xLtw2hqN/3:2?width=1280&format=jpg&quality=80&locale=sv",
+            "caption": "Takpoolen vid Rooftop Spa i kvällsljus"
           }
         ]
       }
@@ -49310,6 +49415,24 @@
             "caption": "Cloud Spa på Hotell Östersund"
           }
         ]
+      },
+      {
+        "url": "https://www.hotellostersund.se/spa",
+        "publisher": "Hotell Östersund",
+        "images": [
+          {
+            "url": "https://www.hotellostersund.se/__l5e/assets-v1/b525a8b4-cc67-4fc8-9ccd-c3b44154f9d6/f6717b-c9764bf2279840e0bd0f5814ba15b66b-a350c0.jpg",
+            "caption": "Jacuzzi inomhus på Cloud Spa"
+          },
+          {
+            "url": "https://www.hotellostersund.se/__l5e/assets-v1/15715db1-0205-4c71-b22a-b32570097b6e/f6717b-e90e3536b15d4e81adaeb5e4323a64d8-a036c6.jpg",
+            "caption": "Takpoolen på Cloud Spa"
+          },
+          {
+            "url": "https://www.hotellostersund.se/__l5e/assets-v1/29aea9ba-1a1f-4dbe-9c2b-2559bdfff200/f6717b-5db597191d7948b78916fc41e8fd756c-aab7c9.jpg",
+            "caption": "Loungen på Cloud Spa"
+          }
+        ]
       }
     ],
     "spaDayHours": {
@@ -49421,6 +49544,20 @@
           {
             "url": "https://bafxsbxviiqizretexrj.supabase.co/storage/v1/object/public/media/bp184861-2-dreamy.png",
             "caption": "Utomhuspoolen på VIDA Spa"
+          }
+        ]
+      },
+      {
+        "url": "https://www.sodraberget.se/spa",
+        "publisher": "Hotell Södra Berget",
+        "images": [
+          {
+            "url": "https://bafxsbxviiqizretexrj.supabase.co/storage/v1/object/public/media/wix-import/d0ad9986_f6717b_42563b54900c4dafad2d22bd7be041d0_.jpg",
+            "caption": "Inomhusbassängen på VIDA Spa"
+          },
+          {
+            "url": "https://bafxsbxviiqizretexrj.supabase.co/storage/v1/object/public/media/wix-import/064d517d_f6717b_cf53aa1fb1674299856264fbad3e63fa_.jpg",
+            "caption": "Loungen på VIDA Spa"
           }
         ]
       }
@@ -51201,6 +51338,7 @@
   {
     "id": "vimmerby-stadshotell-spa",
     "spaAmenityPages": [
+      {"url":"https://www.vimmerbystadshotell.se/spa/faq","selector":".article-dynamic-template-column:has(h2:contains(\"Finns det mat och dryck till i spat\"))","keys":["cafe"],"evidence":{"cafe":"^Ja, vi erbjuder både mat och dryck från vår spameny[.] I spat finns särskilda sittplatser för att äta och dricka[.]"}},
       {
         "url": "https://www.vimmerbystadshotell.se/spa/faq",
         "keys": [
@@ -51257,6 +51395,20 @@
           {
             "url": "https://www.vimmerbystadshotell.se/files/images/jpg/original-70D162E5-EC42-4877-A627-DD95C93CF3E1.jpg",
             "caption": "Poolrummet på Vimmerby Stadshotell Spa"
+          }
+        ]
+      },
+      {
+        "url": "https://www.vimmerbystadshotell.se/spa",
+        "publisher": "Vimmerby Stadshotell",
+        "images": [
+          {
+            "url": "https://www.vimmerbystadshotell.se/files/modules/HtmlArticle/images/processedimages/original-609E1087-90E3-4EA3-8EE7-09B97EF8ADD9-4b058d35-1c8b-4e30-9c76-b8320645071a-23ef3a54-78b3-481d-af7d-313587d13e2f.jpeg?v=20250625144556",
+            "caption": "Loungen på Vimmerby Stadshotell Spa"
+          },
+          {
+            "url": "https://www.vimmerbystadshotell.se/files/modules/HtmlArticle/images/processedimages/VIMMERBY-24-3-211-361f2230-a9b6-4b50-9229-742c85280827.jpeg?v=20250625144709",
+            "caption": "Torrbastun på Vimmerby Stadshotell Spa"
           }
         ]
       }
@@ -51763,6 +51915,16 @@
             "caption": "Utomhusbadet på Strana Ocean Spa"
           }
         ]
+      },
+      {
+        "url": "https://www.hotelstrana.com/strana-ocean-spa",
+        "publisher": "Hotel Strana",
+        "images": [
+          {
+            "url": "https://images.squarespace-cdn.com/content/v1/6792511942974c7f3b6c6137/d397a779-c392-44d2-a58e-8b5666cb45ec/Strana+aftonspa+.jpg",
+            "caption": "Loungemiljö på Strana Ocean Spa"
+          }
+        ]
       }
     ],
     "groups": [
@@ -51772,9 +51934,12 @@
       }
     ],
     "hoursUrl": "https://www.hotelstrana.com/oppettider",
+    "hoursCalendarUrl": "https://www.hotelstrana.com/dagspa",
     "spaDayHours": {
-      "match": "Spa Mån-tor",
-      "selector": "footer",
+      "match": "Spa\nMån-tor",
+      "selector": "footer #block-c3276c9b1a06a179aff0 h4:has(a[href='/strana-ocean-spa']), footer #block-8e7122438ef96a093a8e p",
+      "publicBooking": true,
+      "publicBookingProof": {"selector":"main li.list-item:has(h2:contains(\"Ocean Spa Day Entrance\")):has(a[href^=\"https://online.bookvisit.com/extras/7822d54c-e1f0-4a51-b736-48c519c0cdae?\"])","marker":"utan boende"},
       "week": [
         {
           "from": 0,
@@ -52144,6 +52309,7 @@
   {
     "id": "trosa-stadshotell-spa",
     "spaAmenityPages": [
+      {"url":"https://www.trosastadshotell.se/spa/","selector":".wysiwyg-editor:has(p:contains(\"En trappa ned finns Stadshotellets\"))","keys":["cafe","gym"],"evidence":{"cafe":"\\bI spareceptionen kan du självklart beställa allt i från smoothies, glass och snacks\\b","gym":"^Det finns ett träningsrum med löpband, crosstrainers, roddmaskin samt lättare vikter\\."}},
       {
         "url": "https://www.trosastadshotell.se/spa/",
         "keys": [
@@ -52203,6 +52369,16 @@
           {
             "url": "https://www.trosastadshotell.se/wp-content/uploads/2022/12/SpaLyx_paket-1024x336.jpg",
             "caption": "Den varma bassängen på Trosa Stadshotell"
+          }
+        ]
+      },
+      {
+        "url": "https://www.trosastadshotell.se/spa/dagspapaket/",
+        "publisher": "Trosa Stadshotell & Spa",
+        "images": [
+          {
+            "url": "https://www.trosastadshotell.se/wp-content/uploads/2022/04/varmkalla-1024x683.jpg",
+            "caption": "Varma källan på Trosa Stadshotell & Spa"
           }
         ]
       }
@@ -54053,6 +54229,16 @@
             "caption": "Inomhuspoolen på Kalk Spa"
           }
         ]
+      },
+      {
+        "url": "https://www.kalkbyfacefairy.se/",
+        "publisher": "Kalk Spa by Face Fairy",
+        "images": [
+          {
+            "url": "https://www.kalkbyfacefairy.se/bilder/bastu.webp",
+            "caption": "Bastun på Kalk Spa"
+          }
+        ]
       }
     ],
     "booking": [
@@ -54062,6 +54248,7 @@
       }
     ],
     "spaAmenityPages": [
+      {"url":"https://www.kalkbyfacefairy.se/klasser","selector":"main:has(> h1:contains(\"Klasser\"))","keys":["classes"],"evidence":{"classes":"^\\d{2}:\\d{2}(?:Mindful Movement|Sculpt and Sweat)med .{1,110} · \\d+ min · \\d+ kr(?:\\d+ platser kvar|Fullbokat)?$"}},
       {
         "url": "https://www.kalkbyfacefairy.se/boka",
         "keys": [

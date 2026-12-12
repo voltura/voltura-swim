@@ -9490,7 +9490,20 @@ function grumsHolidayHours(venue, html, today, hours) {
   return { exceptions, notices: [] };
 }
 
-function sundbybergPoolDetails($, source, today, checkedAt) {
+function clipSundbybergSchedule(section, schedule) {
+  if (!schedule.windows?.length) return schedule;
+  // The pool widgets can show a full day even during a dated facility closure.
+  const swim = section.hours.find(group => group.kind === "swim");
+  if (!swim) return schedule;
+  const { windows, from: _from, to: _to, checkedAt, ...metadata } = schedule;
+  const valid = windows.flatMap(window => hoursFor(section, swim, window.date) !== null
+    ? clipLaneWindowsToPublicHours(section, swim, [window]) : [window])
+    .sort((a, b) => a.date.localeCompare(b.date) || a.start - b.start);
+  if (!valid.length) return metadata;
+  return { ...metadata, from: valid[0].date, to: valid.at(-1).date, checkedAt, windows: valid };
+}
+
+function sundbybergPoolDetails($, section, source, today, checkedAt) {
   const pools = [], notes = [], schedules = [];
   const kinds = new Map([["Stora bassängen", "lap"], ["Multibassäng", "teaching"], ["Undervisningsbassäng", "teaching"],
     ["Barnbassäng (regnbågsbassängen)", "leisure"], ["Plaskbassängen", "leisure"]]);
@@ -9534,8 +9547,8 @@ function sundbybergPoolDetails($, source, today, checkedAt) {
     const url = new URL(source);
     if ($(widget).attr("id")) url.hash = $(widget).attr("id");
     windows.sort((a, b) => a.date.localeCompare(b.date) || a.start - b.start);
-    schedules.push({ title, url: url.href,
-      ...(windows.length && { from: windows[0].date, to: windows.at(-1).date, checkedAt, windows }) });
+    schedules.push(clipSundbybergSchedule(section, { title, url: url.href,
+      ...(windows.length && { from: windows[0].date, to: windows.at(-1).date, checkedAt, windows }) }));
   }
   if (!pools.length) throw new Error("Missing Sundbyberg pool inventory");
   return { pools, notes, schedules, amenities: [] };
@@ -18163,7 +18176,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             if (venue.id === "oxievangsbadet") return {
               pools: section.pools, amenities: [], notes: [], schedules: oxieLaneSchedule(load(html), section, url, today, stamp),
             };
-            return venue.id === "sundbybergs-simhall" ? sundbybergPoolDetails(load(html), url, today, stamp) : parsePools(section, html, factsHtml);
+            return venue.id === "sundbybergs-simhall" ? sundbybergPoolDetails(load(html), section, url, today, stamp) : parsePools(section, html, factsHtml);
           });
           if (details) {
             section.pools = details.pools;
@@ -18188,7 +18201,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
                 links: [...links.values()],
               };
             } else if (venue.format !== "harjedalenMunicipalSwim" && venue.id !== "oxievangsbadet") section.visit = prior.visit;
-            if (venue.id === "sundbybergs-simhall") section.schedules = prior.schedules;
+            if (venue.id === "sundbybergs-simhall") section.schedules = prior.schedules?.map(schedule => clipSundbybergSchedule(section, schedule));
             else if (venue.id === "oxievangsbadet") {
               const swim = section.hours.find(group => group.kind === "swim");
               section.schedules = prior.schedules.filter(schedule => schedule.url === url && schedule.to >= today)
