@@ -3,7 +3,7 @@ import { isCatalogue } from "./catalogue-schema.mjs";
 import { base } from "./html";
 import { cachedRelease, saveRelease } from "./release-cache";
 import type { Language } from "./i18n";
-import { backfillReviewedSpas } from "./model";
+import { backfillReviewedSpas, poolStatistics, validStatistics } from "./model";
 
 const pilot = activeMarket !== "se" && !publishedMarkets.includes(activeMarket);
 const local = import.meta.env.DEV || pilot;
@@ -29,7 +29,7 @@ async function active(directory = root) {
   return pointer(await response.json());
 }
 
-export async function liveListedPoolCount(market: Market) {
+async function facilityIndex(market: Market) {
   const directory = hostedRoot(market);
   const release = await active(directory);
   const response = await get(releaseDirectory(directory, release.release) + "facility-ids.v1.json");
@@ -38,13 +38,29 @@ export async function liveListedPoolCount(market: Market) {
   if (index?.version !== 1 || index.generatedAt !== release.generatedAt || !Array.isArray(index.ids) ||
     !index.ids.every((id: unknown) => typeof id === "string" && /^[a-z0-9][a-z0-9-]{0,99}$/u.test(id) &&
       (market === "se" || id.startsWith(market + "-")))) return;
-  return new Set(index.ids).size;
+  return { count: new Set(index.ids).size, statistics: index.statistics as unknown, release };
 }
-async function parseCatalogue(response: Response, p?: Pointer) {
+
+export async function liveListedPoolCount(market: Market) {
+  return (await facilityIndex(market))?.count;
+}
+
+export async function marketStatistics(market: Market) {
+  const localMarket = import.meta.env.DEV || market !== "se" && !publishedMarkets.includes(market);
+  const index = localMarket ? undefined : await facilityIndex(market);
+  if (index && validStatistics(index.statistics, index.count)) return index.statistics;
+  // Sweden and older Nordic releases only publish IDs. Read that exact release.
+  if (!localMarket && !index) throw Error("Unavailable index");
+  const directory = index ? releaseDirectory(hostedRoot(market), index.release.release)
+    : base + (market === "se" ? "data/" : "pilots/" + market + "/");
+  const { data } = await parseCatalogue(await get(directory + "catalog.v1.json"), index?.release, market);
+  return poolStatistics(data.facilities);
+}
+async function parseCatalogue(response: Response, p?: Pointer, market = activeMarket) {
   if (!response.ok) throw new Error("Unavailable catalogue");
   const data: unknown = await response.json();
-  if (!isCatalogue(data) || activeMarket !== "se" && (!("market" in data) || data.market !== activeMarket ||
-    data.facilities.some(facility => !facility.id.startsWith(activeMarket + "-"))) || p && data.generatedAt !== p.generatedAt) throw new Error("Invalid release catalogue");
+  if (!isCatalogue(data) || market !== "se" && (!("market" in data) || data.market !== market ||
+    data.facilities.some(facility => !facility.id.startsWith(market + "-"))) || p && data.generatedAt !== p.generatedAt) throw new Error("Invalid release catalogue");
   backfillReviewedSpas(data.facilities);
   return { data, release: p?.release ?? data.generatedAt };
 }

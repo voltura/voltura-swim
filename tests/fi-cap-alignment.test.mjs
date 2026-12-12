@@ -69,7 +69,7 @@ test("seed past collector cap blocks refresh instead of shortening", () => {
     ["fi-meri-porin-uimahalli", "2027-01-31", "2027-04-29"],
     ["fi-vaasan-uimahalli", "2027-01-31", "2027-05-31"],
     ["fi-hervannan-uimahalli", "2026-12-31", "2027-01-31"],
-    ["fi-orimattilan-uimahalli", "2026-12-31", "2027-01-31"],
+
   ]) {
     const route = entry(id), section = facility(id).sections[0];
     assert.equal(section.hours.map(h => h.validTo).sort().at(-1), seedMax, id);
@@ -78,6 +78,16 @@ test("seed past collector cap blocks refresh instead of shortening", () => {
     // (same kinds, exceptions retained) unblocks refresh.
     assert.equal(route.ownsPrevious(section, simulated(id, seedMax), now), true, id);
   }
+  // Orimattila only publishes a 2026 timetable. Simulate a later
+  // independently verified programme to ensure the guard still protects it.
+  const id = "fi-orimattilan-uimahalli";
+  const current = facility(id).sections[0];
+  const december = simulated(id, "2026-12-31");
+  assert.deepEqual(current.hours.map(h=>h.validTo), ["2026-12-31"]);
+  assert.equal(entry(id).ownsPrevious(current, december, now), true);
+  const extended = {...current, hours:[...current.hours,
+    {...current.hours[0], validFrom:"2027-01-01",validTo:"2027-01-31"}]};
+  assert.equal(entry(id).ownsPrevious(extended, december, now), false);
   // Pietarsaari collector is swim-only; dropping the seed entry
   // programme blocks even at full validity.
   const pietarsaari = simulated("fi-pietarsaaren-uimahalli", "2027-05-31");

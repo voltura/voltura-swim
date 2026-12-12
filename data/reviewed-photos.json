@@ -10478,6 +10478,94 @@
       "cover": true
     }
   ],
+  "no-garnes": [
+    {
+      "url": "https://www.bergen.kommune.no/api/rest/bilder/V69508058?scaleWidth=1400",
+      "source": "https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
+      "publisher": "Ola Henning Målsnes / Bergen kommune",
+      "caption": "Startpallarna och 25-metersbassängen i Garnes svømmehall",
+      "cover": true
+    }
+  ],
+  "no-smia-svommehall": [
+    {
+      "url": "https://www.indrefosen.kommune.no/handlers/bv.ashx/i4dd6fb3f-0ffa-40b3-a39e-0b1bda9fe205/w1200/q83/k2c1bf9c8f203/smia-leksvik.jpeg",
+      "source": "https://www.indrefosen.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/",
+      "publisher": "Indre Fosen kommune",
+      "caption": "Bassängen i Smia svømmehall i Leksvik",
+      "cover": true
+    }
+  ],
+  "no-oppkok-elnesvagen": [
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/67c45d84fdc6f827ed64fa1e/707ac8f0-312d-468e-8c63-330971202f5f/IMG_6568+2.jpeg",
+      "source": "https://www.oppkokbadstue.no/badstuer/elnesvagen",
+      "publisher": "OPPKOK Badstue",
+      "caption": "Bastun vid vattnet i Elnesvågen",
+      "cover": true
+    }
+  ],
+  "no-randaberghallen": [
+    {
+      "url": "https://randaberghallen.no/wp-content/uploads/2016/04/25mbasseng_web.jpg",
+      "source": "https://randaberghallen.no/publikumsbading/",
+      "publisher": "Randaberghallen",
+      "caption": "25-metersbassängen i Randaberghallen",
+      "cover": true
+    },
+    {
+      "url": "https://randaberghallen.no/wp-content/uploads/2016/04/barnebasseng_web.jpg",
+      "source": "https://randaberghallen.no/publikumsbading/",
+      "publisher": "Randaberghallen",
+      "caption": "Barnbassängen i Randaberghallen",
+      "cover": false
+    }
+  ],
+  "no-fla-svommehall": [
+    {
+      "url": "https://ik.imagekit.io/spotlio/fetch/tr:w-800/https://public-assets.spotliodata.com/9b686309-9b38-44e6-b915-05d5ad80d812.jpg",
+      "source": "https://www.turufjell.no/Svmmehall/",
+      "publisher": "Turufjell",
+      "caption": "Bassängen i Flå svømmehall vid Flå skola",
+      "cover": true
+    }
+  ],
+  "no-astveit-svommehall": [
+    {
+      "url": "https://www.astveit.no/home/images/Svommehaller/astveit/astveit01.jpg",
+      "source": "https://www.astveit.no/home/index.php/hjelp/svommehaller",
+      "publisher": "Åstveit Svømmeklubb",
+      "caption": "Entrén till Åstveithallen med Åstveit svømmehall",
+      "cover": true
+    }
+  ],
+  "no-oltedal-svommehall": [
+    {
+      "url": "https://res.cloudinary.com/ssp/image/fetch/w_1250,h_610,c_fill/https://prokomsaas.blob.core.windows.net/bookup/Private/qlelwfgzxu/Oltedal-skole-svmmehall-x_a76101.jpg",
+      "source": "https://www.gjesdal.kommune.no/bookup/#Sv%C3%B8mmehall---Oltedal___/view:item/id:1101/part:/r:2/mod:book",
+      "publisher": "Gjesdal kommune",
+      "caption": "Bassängen med stora fönster i Oltedal svømmehall",
+      "cover": true
+    }
+  ],
+  "is-bylta": [
+    {
+      "url": "https://assets.laug.is/images/bylta/main.jpg",
+      "source": "https://laug.is/laug/bylta",
+      "publisher": "Laug.is",
+      "caption": "Utomhusbadet vid Bylta i Bíldudalur",
+      "cover": true
+    }
+  ],
+  "dk-naeshoejskolens-svoemmehal": [
+    {
+      "url": "https://harlevapp.dk/wp-content/uploads/2021/10/2021-10-29_617be868bd59d_Vand.png",
+      "source": "https://harlevapp.dk/2021/10/29/den-store-aktivitetsbane-kommer-i-vandet-loerdag-den-30-10/",
+      "publisher": "HIK Svømning / HarlevApp",
+      "caption": "Harlev Svømmehal med uppblåsbar hinderbana vid ett aktivitetstillfälle",
+      "cover": true
+    }
+  ],
   "fi-alavuden-uimahalli": [
     {
       "url": "https://www.alavus.fi/media/liikuntapalvelut/kunto-lutra/cache/lutra_etul-1920x9999,q=85.jpg",
@@ -10694,22 +10782,24 @@
   "fi-lahdenperan-sauna-eurajoki": [
     {
       "url": "https://www.eurajoki.fi/wp-content/uploads/2017/01/eurajoen-kunta-lahdenperan-ulkoa-02.png",
-      "source": "https://www.eurajoki.fi/en/asuminen-ymparisto/tilapalvelut/",
+      "source": "https://www.eurajoki.fi/asuminen-ymparisto/tilapalvelut/",
       "publisher": "Eurajoen kunta",
-      "caption": "Exteriör",
-      "cover": true
+      "caption": "Lekplats vid Lahdenperä",
+      "cover": false
     },
     {
       "url": "https://www.eurajoki.fi/wp-content/uploads/2017/01/eurajoen-kunta-lahdenperan-ulkoa-03.png",
-      "source": "https://www.eurajoki.fi/en/asuminen-ymparisto/tilapalvelut/",
+      "source": "https://www.eurajoki.fi/asuminen-ymparisto/tilapalvelut/",
       "publisher": "Eurajoen kunta",
-      "caption": "Exteriör"
+      "caption": "Grillplats",
+      "cover": false
     },
     {
       "url": "https://www.eurajoki.fi/wp-content/uploads/2017/01/eurajoen-kunta-lahdenperan-tilat.png",
-      "source": "https://www.eurajoki.fi/en/asuminen-ymparisto/tilapalvelut/",
+      "source": "https://www.eurajoki.fi/asuminen-ymparisto/tilapalvelut/",
       "publisher": "Eurajoen kunta",
-      "caption": "Bastu"
+      "caption": "Bastu",
+      "cover": true
     }
   ],
   "fi-laihian-uimahalli": [
@@ -10909,8 +10999,8 @@
   ],
   "fi-rantalan-sauna-lempaala": [
     {
-      "url": "https://www.lempaala.fi/wp-content/uploads/2021/12/rantalansauna_rakennus2-681x454.png",
-      "source": "https://www.lempaala.fi/hyvinvointi-ja-vapaa-aika/liikunta-ja-ulkoilu/liikuntapaikat/ulkoliikunta-ja-ulkoilu/uimarannat-saunat-ja-talviuinti/rantalan-sauna-ja-avanto/",
+      "url": "https://www.lempaala.fi/wp-content/uploads/2018/10/Sauna-681x383.jpg",
+      "source": "https://www.lempaala.fi/hyvinvointi-ja-vapaa-aika/tilat-ja-alueet/vuokrattavat-tilat/saunat/lempoisten-uimala/rantalan-sauna/",
       "publisher": "Lempäälän kunta",
       "caption": "Bastu",
       "cover": true
@@ -11008,7 +11098,7 @@
       "url": "https://tykkimaensauna.fi/wp-content/uploads/2026/03/7-Aamuaurinko-17.10.2025-3-scaled.jpg",
       "source": "https://tykkimaensauna.fi/",
       "publisher": "Tykkimäen Sauna",
-      "caption": "Bastu",
+      "caption": "Vy över Tykkimäki vid sjön",
       "cover": true
     }
   ],
@@ -11663,94 +11753,6 @@
       "publisher": "Koveron Nuorisoseura ry",
       "caption": "Lavarna i avantosaunan Löyly",
       "cover": false
-    }
-  ],
-  "no-garnes": [
-    {
-      "url": "https://www.bergen.kommune.no/api/rest/bilder/V69508058?scaleWidth=1400",
-      "source": "https://www.bergen.kommune.no/innbyggerhjelpen/kultur-idrett-og-fritid/idrett/idrettsanlegg/apningstider-svommehaller",
-      "publisher": "Ola Henning Målsnes / Bergen kommune",
-      "caption": "Startpallarna och 25-metersbassängen i Garnes svømmehall",
-      "cover": true
-    }
-  ],
-  "no-smia-svommehall": [
-    {
-      "url": "https://www.indrefosen.kommune.no/handlers/bv.ashx/i4dd6fb3f-0ffa-40b3-a39e-0b1bda9fe205/w1200/q83/k2c1bf9c8f203/smia-leksvik.jpeg",
-      "source": "https://www.indrefosen.kommune.no/tjenester/kultur-idrett-og-fritid/idrett/svommehaller/",
-      "publisher": "Indre Fosen kommune",
-      "caption": "Bassängen i Smia svømmehall i Leksvik",
-      "cover": true
-    }
-  ],
-  "no-oppkok-elnesvagen": [
-    {
-      "url": "https://images.squarespace-cdn.com/content/v1/67c45d84fdc6f827ed64fa1e/707ac8f0-312d-468e-8c63-330971202f5f/IMG_6568+2.jpeg",
-      "source": "https://www.oppkokbadstue.no/badstuer/elnesvagen",
-      "publisher": "OPPKOK Badstue",
-      "caption": "Bastun vid vattnet i Elnesvågen",
-      "cover": true
-    }
-  ],
-  "no-randaberghallen": [
-    {
-      "url": "https://randaberghallen.no/wp-content/uploads/2016/04/25mbasseng_web.jpg",
-      "source": "https://randaberghallen.no/publikumsbading/",
-      "publisher": "Randaberghallen",
-      "caption": "25-metersbassängen i Randaberghallen",
-      "cover": true
-    },
-    {
-      "url": "https://randaberghallen.no/wp-content/uploads/2016/04/barnebasseng_web.jpg",
-      "source": "https://randaberghallen.no/publikumsbading/",
-      "publisher": "Randaberghallen",
-      "caption": "Barnbassängen i Randaberghallen",
-      "cover": false
-    }
-  ],
-  "no-fla-svommehall": [
-    {
-      "url": "https://ik.imagekit.io/spotlio/fetch/tr:w-800/https://public-assets.spotliodata.com/9b686309-9b38-44e6-b915-05d5ad80d812.jpg",
-      "source": "https://www.turufjell.no/Svmmehall/",
-      "publisher": "Turufjell",
-      "caption": "Bassängen i Flå svømmehall vid Flå skola",
-      "cover": true
-    }
-  ],
-  "no-astveit-svommehall": [
-    {
-      "url": "https://www.astveit.no/home/images/Svommehaller/astveit/astveit01.jpg",
-      "source": "https://www.astveit.no/home/index.php/hjelp/svommehaller",
-      "publisher": "Åstveit Svømmeklubb",
-      "caption": "Entrén till Åstveithallen med Åstveit svømmehall",
-      "cover": true
-    }
-  ],
-  "no-oltedal-svommehall": [
-    {
-      "url": "https://res.cloudinary.com/ssp/image/fetch/w_1250,h_610,c_fill/https://prokomsaas.blob.core.windows.net/bookup/Private/qlelwfgzxu/Oltedal-skole-svmmehall-x_a76101.jpg",
-      "source": "https://www.gjesdal.kommune.no/bookup/#Sv%C3%B8mmehall---Oltedal___/view:item/id:1101/part:/r:2/mod:book",
-      "publisher": "Gjesdal kommune",
-      "caption": "Bassängen med stora fönster i Oltedal svømmehall",
-      "cover": true
-    }
-  ],
-  "is-bylta": [
-    {
-      "url": "https://assets.laug.is/images/bylta/main.jpg",
-      "source": "https://laug.is/laug/bylta",
-      "publisher": "Laug.is",
-      "caption": "Utomhusbadet vid Bylta i Bíldudalur",
-      "cover": true
-    }
-  ],
-  "dk-naeshoejskolens-svoemmehal": [
-    {
-      "url": "https://harlevapp.dk/wp-content/uploads/2021/10/2021-10-29_617be868bd59d_Vand.png",
-      "source": "https://harlevapp.dk/2021/10/29/den-store-aktivitetsbane-kommer-i-vandet-loerdag-den-30-10/",
-      "publisher": "HIK Svømning / HarlevApp",
-      "caption": "Harlev Svømmehal med uppblåsbar hinderbana vid ett aktivitetstillfälle",
-      "cover": true
     }
   ]
 }

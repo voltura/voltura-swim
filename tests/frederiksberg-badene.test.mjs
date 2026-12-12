@@ -37,19 +37,25 @@ const seed = async () => {
   assert.equal(c.facilities.length, 2);
   return c;
 };
+const cafeUrl = "https://frederiksbergbadene.frederiksberg.dk/flintholm-svoemmehal/cafeer";
+const cafeHtml = "<title>Caféer</title><h1>Caféer</h1><p>Flintholm Svømmehal har tre caféer med et bredt udvalg af sund mad</p>";
+const babyUrl = "https://frederiksbergbadene.frederiksberg.dk/baby-og-holdsvoemning";
+const babyHtml = "<title>Baby- og holdsvømning</title><h1>Baby- og holdsvømning</h1>";
 const feed = body => new Response(body, { headers: { "content-type": "text/html" } });
 const get = (snapshot, name) => snapshot.facilities.find(f => f.id === "dk-" + name + "-svoemmehal");
 const run = (snapshot, changes = {}) => refreshNordicCatalogue(snapshot, { now, report() {},
   fetchImpl: async url => feed(url === frederiksbergHoursUrl ? normal : holiday), ...changes });
 const window = (s, i, day) => hoursFor(s, s.hours[i], day);
 
-test("Frederiksberg Badene update all four exact sections with two shared requests and preserve ticket scope", async () => {
+test("Frederiksberg Badene update all four exact sections with two shared hours requests and separate baby-swim and café requests and preserve ticket scope", async () => {
   const fetched = [];
   const updated = await run(await seed(), { fetchImpl: async url => {
     fetched.push(url);
+    if (url === cafeUrl) return feed(cafeHtml);
+    if (url === babyUrl) return feed(babyHtml);
     return feed(url === frederiksbergHoursUrl ? normal : holiday);
   } });
-  assert.deepEqual(fetched, [frederiksbergHoursUrl, frederiksbergHolidayUrl]);
+  assert.deepEqual(fetched, [babyUrl, cafeUrl, frederiksbergHoursUrl, frederiksbergHolidayUrl]);
   const [pool, spa] = get(updated, "frederiksberg").sections;
   const [flin, flinSpa] = get(updated, "flintholm").sections;
   for (const section of [pool, spa, flin, flinSpa]) {
@@ -72,6 +78,8 @@ test("Frederiksberg Badene update all four exact sections with two shared reques
   assert.deepEqual(window(spa, 0, "2027-01-01"), []);
   for (const day of ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01"]) assert.deepEqual(window(flin, 0, day), []);
   assert.deepEqual(window(flin, 0, "2026-12-28"), [{ start: 480, end: 1080 }]);
+  assert.equal(flin.amenities.cafe.available, true);
+  assert.equal(flin.amenities.cafe.source.url, cafeUrl);
   assert.equal(flin.hours[0].poolName, "25 m bassin");
   assert.equal(flin.hours[0].poolLength, 25);
   assert.equal(flin.hours.length, 1);
@@ -94,10 +102,10 @@ test("Frederiksberg Badene keeps last-good data after required page failure and 
   assert.equal(get(changed, "frederiksberg").sections[1].sources.hours.checkedAt, later.toISOString());
   assert.deepEqual(await run(before, { now: later, fetchImpl: async url => url === frederiksbergHoursUrl ?
     feed(normal.replace(dates, dates + "-draft")) : feed(holiday) }), before);
-  let fetches = 0;
-  assert.deepEqual(await run(before, { now: new Date("2027-01-17T23:00:00Z"), fetchImpl: async () => {
-    fetches++;
-    return feed(normal);
+  const fetches = [];
+  assert.deepEqual(await run(before, { now: new Date("2027-01-17T23:00:00Z"), fetchImpl: async url => {
+    fetches.push(url);
+    return new Response("Not found", { status: 404 });
   } }), before);
-  assert.equal(fetches, 0);
+  assert.deepEqual(fetches, [babyUrl, cafeUrl]);
 });

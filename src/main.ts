@@ -1,3 +1,4 @@
+import { statisticsView, showStatistics, isStatistics } from "./nordic-statistics";
 import "./style.css";
 import { activeMarket, availableMarkets, isMarket, isMarketChooser, localizedMarketName, publishedMarkets, marketChooser, marketFlag, marketHome, marketInfo, marketLanguage, marketRoute, markets, preferredMarket, saveMarketPreference } from "./markets";
 import { locateMarket, marketChooserView, updateMarketCounts, updateMarketLocationStatus, type MarketLocationStatus } from "./market-chooser";
@@ -454,7 +455,7 @@ function shell(content: string) {
     </div>
   </div></header>
   <main id="main" class="page" tabindex="-1">${content}</main>
-  <footer class="footer"><div>${chooser ? "" : `<a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a><a href="${coveragePath("statistics")}">${tHtml("poolStatistics")}</a>`}${translatedLink}<a href="https://voltura.se/" target="_blank" rel="noopener">Voltura.se</a><a href="https://ko-fi.com/voltura" target="_blank" rel="noopener">Ko-fi</a>${chooser ? "" : `<button type="button" class="text-button" data-action="report">${tHtml("reportMissing")}</button>`}${privacyLink()}</div>
+  <footer class="footer"><div>${chooser ? (isStatistics() ? "" : `<a data-chooser-view href="${marketChooser()}&amp;view=statistics">${tHtml("poolStatistics")}</a>`) : `<a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a><a href="${coveragePath("statistics")}">${tHtml("poolStatistics")}</a>`}${translatedLink}<a href="https://voltura.se/" target="_blank" rel="noopener">Voltura.se</a><a href="https://ko-fi.com/voltura" target="_blank" rel="noopener">Ko-fi</a>${chooser ? "" : `<button type="button" class="text-button" data-action="report">${tHtml("reportMissing")}</button>`}${privacyLink()}</div>
     ${chooser || isArmsCreditsPage() ? "" : `<p id="catalogue-age">${e(catalogueAge())}</p>`}
     ${isInstalled() ? "" : `<button class="text-button" data-action="install">${tHtml("install")}</button>`}</footer>
   <div role="status" class="toast"></div>`;
@@ -729,6 +730,13 @@ function render({ restoreSearchFocus = true } = {}) {
     return;
   }
   if (isMarketChooser()) {
+    if (isStatistics()) {
+      document.title = `${t("poolStatistics")} · Voltura Swim`;
+      root.innerHTML = shell(statisticsView(locale));
+      void showStatistics(root.querySelector<HTMLElement>("#nordic-results")!, locale);
+      scheduleScrollUpdate();
+      return;
+    }
     document.title = `${t("chooseMarket")} · Voltura Swim`;
     root.innerHTML = shell(marketChooserView(locale));
     updateMarketCounts(root, locale);
@@ -2509,6 +2517,8 @@ document.addEventListener("click", event => {
     if (chooserView.href !== location.href) {
       history.pushState(history.state, "", chooserView.href);
       render({ restoreSearchFocus: false });
+      window.scrollTo(0, 0);
+      if (isStatistics()) root.querySelector<HTMLElement>("#statistics-heading")?.focus({ preventScroll: true });
       root.querySelector<HTMLElement>('a[data-chooser-view][aria-current="page"]')?.focus({ preventScroll: true });
     }
     return;

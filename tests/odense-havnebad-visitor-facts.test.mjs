@@ -52,11 +52,18 @@ test("Odense Havnebad visitor facts survive publisher refresh without bypassing 
   old.visit = { notes: [], links: [] };
   delete old.sources.visit;
   delete old.sources.poolMeasurements;
-  let requests = 0;
-  const refreshed = await refreshNordicCatalogue(existing, { now, reviewedSeed: seed, fetchImpl: async () => { requests++; } });
-  assert.equal(requests, 0);
+  const requests = [];
+  const refreshed = await refreshNordicCatalogue(existing, {
+    now, reviewedSeed: seed, report: assert.fail,
+    fetchImpl: async requested => {
+      requests.push(requested);
+      return new Response("<title>Information om Odense Havnebad</title><h1>Odense Havnebad</h1><p>Handicapvenlig trappe</p>");
+    },
+  });
+  assert.deepEqual(requests, [url]);
   const [venue] = refreshed.facilities;
-  const reviewed = seed.facilities[0].sections[0];
+  const reviewed = structuredClone(seed.facilities[0].sections[0]);
+  reviewed.amenities.accessible = { available: true, source: { url, checkedAt: now.toISOString() } };
   assert.deepEqual(venue.sections[0], reviewed);
   checkUnconfirmed(venue);
 });

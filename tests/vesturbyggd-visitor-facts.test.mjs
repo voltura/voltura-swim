@@ -1,3 +1,4 @@
+import { applyReviewedPhotos } from "../scripts/reviewed-photos.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
@@ -12,6 +13,7 @@ const now = new Date("2026-12-11T12:00:00Z");
 const refresh = snapshot => refreshNordicCatalogue(snapshot, { reviewedSeed, now, canStartSource: () => false, report: () => {} });
 const baseline = () => {
   const snapshot = structuredClone(reviewedSeed);
+  applyReviewedPhotos(snapshot.facilities);
   const old = select(snapshot).sections[0];
   old.hours = [];
   old.sources.hours.checkedAt = "";

@@ -1,7 +1,9 @@
+import { assertNorwegianReplay } from "./helpers/norwegian-replay.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
+import { applyReviewedPhotos } from "../scripts/reviewed-photos.mjs";
 import { availability, hoursFor, plannedSwimWindows } from "../src/availability.ts";
 import { randabergTysvaerSources as src } from "../scripts/norwegian-randaberg-tysvaer.mjs";
 
@@ -16,6 +18,9 @@ const section=(catalog,id)=>facility(catalog,id).sections[0];
 function seed() {
   const x=structuredClone(local);
   x.facilities=x.facilities.filter(f=>ids.includes(f.id));
+  // Start with the independent gallery update in place so the hours
+  // replay still has to preserve every photo and the full last-good record.
+  applyReviewedPhotos(x.facilities);
   delete x.cardThumbnails;
   return x;
 }
@@ -113,7 +118,8 @@ test("opt-in exact public immutable plus all native documents and independently 
   const release=process.env.RANDABERG_TYSVAER_REPLAY_RELEASE ?? (await (await get(baseUrl+"current.v1.json")).json()).release;
   assert.match(release,/^\d{8}T\d{9}Z$/u);
   const base=await (await get(baseUrl+"releases/"+release+"/catalog.v1.json")).json();
-  assert.equal(base.facilities.length,216);
+  assertNorwegianReplay(base);
+  applyReviewedPhotos(base.facilities);
   const docs=Object.fromEntries(await Promise.all(Object.values(src).map(async url=>[url,await (await get(url)).text()])));
   const {result:first,logs}=await replay(base,at,{},docs);
   assert.deepEqual(logs.filter(log=>ids.some(id=>log.startsWith(id))),[]);

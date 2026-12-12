@@ -90,7 +90,8 @@ test("failed refresh retains last-good hours and their exact three-hour freshnes
 
 test("consecutive budget-limited runs reach new venues without changing catalogue order", async () => {
   const snapshot = JSON.parse(await readFile(new URL("../public/pilots/dk/catalog.v1.json", import.meta.url), "utf8"));
-  const ids = ["dk-durup-svoemmehal", "dk-maribo-svoemmehal", "dk-erritsoe-idraetscenter"];
+  // Each venue has exactly one source so each one-request run can finish a venue.
+  const ids = ["dk-durup-svoemmehal", "dk-ebeltoft-svoemmehal", "dk-faxe-svoemmehal"];
   snapshot.facilities = ids.map(id => snapshot.facilities.find(facility => facility.id === id));
   const attempts = [];
   let candidate = snapshot;

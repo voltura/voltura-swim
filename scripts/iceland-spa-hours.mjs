@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { lagoonFaqLines } from "./iceland-lagoon-faq.mjs";
 import {
   assertCapturedLines, checkEdition, EDITION_END, interval, pageLines, regularHours, unconfirmedExceptions,
 } from "./iceland-pool-hours-shared.mjs";
@@ -19,7 +20,7 @@ function daily(time) {
 
 export function parseHvammsvikHours(html, source, _slug, faq) {
   assertCapturedLines(pageLines(load(html)), ["Open daily from 10:30am - 8:30pm", "Last entry is at 7:00 PM."]);
-  assertCapturedLines(pageLines(load(faq ?? "")), [
+  assertCapturedLines(lagoonFaqLines(faq, "Hvammsvík"), [
     "Á veturnar (frá 21. ágúst til og með 31. maí) eru sjóböðin opin daglega frá 10:30 til 20:30 (síðasti aðgangur er klukkan 19:00). Veitingastaðurinn Stormur er opinn frá 11:30 til 19:30.",
   ]);
   return programme(source, "Opnunartími sjóbaða", daily("10:30–20:30"), unconfirmedExceptions());

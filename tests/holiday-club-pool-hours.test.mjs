@@ -78,5 +78,6 @@ test("The verified indoor leisure basin reaches the live seed without replacing 
   delete old.sources.poolMeasurements;
   const result = await refreshNordicCatalogue(prior, { reviewedSeed, canStartSource: () => false, report: () => {} });
   const s = result.facilities.find(f => f.id === "fi-katinkullan-kylpyla").sections[0];
-  assert.deepEqual(s.pools, [lap, { name: "Roomalainen allas", kind: "leisure" }]);
+  assert.deepEqual(s.pools, [lap, { name: "Roomalainen allas", kind: "leisure" },
+    { name:"Poreallas", kind:"leisure", quantity:2 }, { name:"Kylmä-kuuma-allas", kind:"leisure" }]);
 });

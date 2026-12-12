@@ -1,4 +1,5 @@
 import { load } from "cheerio";
+import { lagoonFaqLines } from "./iceland-lagoon-faq.mjs";
 import { assertCapturedLines, checkEdition, EDITION_END, interval, normalized, pageLines, regularHours } from "./iceland-pool-hours-shared.mjs";
 import { fetchNordicSource } from "./nordic-source-resilience.mjs";
 
@@ -26,7 +27,7 @@ export function parseLaugarasLagoonHours(html, faq, source) {
     "Vetraropnun 3. nóvember – 30. apríl Alla daga 10:00 – 20:30 (Síðasti aðgangur 19:00)",
     "Jólaopnun Alla daga 10:00 – 20:30 (Síðasti aðgangur 19:00) 24. desember 10:00 – 14:00 (Síðasti aðgangur 12:00) 31. desember 10:00 – 16:00 (Síðasti aðgangur 14:00)",
   ]);
-  assertCapturedLines(pageLines(load(faq)), [
+  assertCapturedLines(lagoonFaqLines(faq, "Laugarás Lagoon"), [
     "Eftir að lóninu lokar hafa gestir 30 mínútur til viðbótar til að fara í sturtu og klæða sig.",
   ]);
   return lagoonHours(source, "10:00–20:30", [["2026-12-24", "10:00–14:00"], ["2026-12-31", "10:00–16:00"]]);

@@ -1,3 +1,4 @@
+import { poolStatistics } from "../src/model.ts";
 import { monitorCandidate } from "./collection-history.mjs";
 import { collectLillestrom, lillestromInEdition, lillestromVenue } from "./norwegian-lillestrom-folkebad.mjs";
 import { applySelPools, selPoolsThrough, selPoolsUrl, selPoolsVenue } from "./norwegian-sel-pool-hours.mjs";
@@ -119,6 +120,10 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
   const frederiksbergInScope = snapshot.market === "dk" &&
     new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen" }).format(now) <= frederiksbergThrough;
   const sharedPages = new Map();
+  // Reuse a successful amenity download. A failed download still gets
+  // the timetable's regular retries and any approved browser fallback.
+  const priorPage = async url => download === sourceHtml && sharedPages.has(url)
+    ? sharedPages.get(url).catch(() => undefined) : undefined;
   const sharedDownload = (url, load = requiredPage) => {
     if (!sharedPages.has(url)) sharedPages.set(url, load(url));
     return sharedPages.get(url);
@@ -632,9 +637,10 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         // a re-render. A browser failure throws into the same
         // per-venue isolation as any other failure.
         const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
-          const extraHtml = norwegian.extraUrl ? await fetchNordicSource(norwegian.extraUrl, { fetchImpl }) : undefined;
+          const extraHtml = norwegian.extraUrl
+            ? await priorPage(norwegian.extraUrl) ?? await fetchNordicSource(norwegian.extraUrl, { fetchImpl }) : undefined;
           try {
-            const html = await fetchNordicSource(url, { fetchImpl });
+            const html = await priorPage(url) ?? await fetchNordicSource(url, { fetchImpl });
             return norwegian.parse(html, source, facility.id, extraHtml);
           } catch (error) {
             if (!norwegian.browser || !isBrowserFallbackError(error, url)) throw error;
@@ -767,7 +773,10 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
             }
             return response;
           } : fetchImpl;
-          const html = await (danish.shareEvidence && !danish42 ? danishSharedPage(url)
+          // Reuse a successful public filter download for the same timetable.
+          // Keep the stricter Danish 42 transport and normal retry path separate.
+          const evidence = danish42 ? undefined : await priorPage(url);
+          const html = evidence ?? await (danish.shareEvidence && !danish42 ? danishSharedPage(url)
             : fetchNordicSource(url, { fetchImpl: request }));
           if (danish42) assertPageVenueIdentity(html, facility, url);
           const extra = danish.extra ? await danish.extra({ fetchImpl, source, html, section, facility, sharedPage: danishSharedPage }) : undefined;
@@ -941,7 +950,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     reviewedSeed, canStartSource: () => performance.now() < sourceDeadline,
     resumeAt, onBudgetReached: id => { next = id; },
   });
-  const index = { version: 1, generatedAt: candidate.generatedAt, ids: candidate.facilities.map(({ id }) => id).sort() };
+  const index = { version: 1, generatedAt: candidate.generatedAt, statistics: poolStatistics(candidate.facilities), ids: candidate.facilities.map(({ id }) => id).sort() };
   const directory = resolve(output);
   await mkdir(directory);
   await Promise.all([

@@ -1,3 +1,4 @@
+import { applyReviewedPhotos } from "../scripts/reviewed-photos.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -9,6 +10,7 @@ const ids = ["no-algard-svommehall", "no-oltedal-svommehall"];
 const reviewed = JSON.parse(await readFile(new URL("../public/pilots/no/catalog.v1.json", import.meta.url), "utf8"));
 validateMarketCatalogue("no", reviewed, true);
 const seed = { ...reviewed, facilities: ids.map(id => reviewed.facilities.find(facility => facility.id === id)) };
+applyReviewedPhotos(seed.facilities);
 const now = new Date("2026-12-10T22:00:00Z");
 const fixture = '<main><p>Kommunen opplyser at vi ikke kan tilby videre sv&oslash;mmeaktivitet i &Aring;lg&aring;rd Sv&oslash;mmehall i 2026.</p></main>';
 const readAt = (facility, date) => availability(facility, now, true, undefined, { date, minute: 1080 }).kind;

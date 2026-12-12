@@ -135,6 +135,32 @@ function matchesReviewedIcelandDestination(adapter, facility, section, reviewedF
     adapter.destination(reviewedFacility,reviewed) && adapter.destination(facility,{...section,pools:reviewed.pools}));
 }
 
+// OPPKOK moved this venue's page. Repair its references without advancing
+// any proof timestamps or inferring opening hours from reservation slots.
+function migrateElnesvagenPage(candidate, seed, facility, section, review) {
+  const previous = "https://www.oppkokbadstue.no/elnesvagen";
+  const current = "https://www.oppkokbadstue.no/badstuer/elnesvagen";
+  const matches = (venue, entry) => venue?.id === "no-oppkok-elnesvagen" &&
+    venue.municipalityCode === "1579" && venue.operator === "OPPKOK Elnesvågen" &&
+    venue.name === venue.operator && entry.id === venue.id && entry.name === venue.name &&
+    entry.address === "6440 Elnesvågen";
+  if (seed.market !== "no" || section.website !== previous || review?.section.website !== current ||
+      !matches(facility, section) || !matches(review.facility, review.section)) return false;
+  section.website = current;
+  if (facility.directory === previous) facility.directory = current;
+  if (section.spaSource === previous) section.spaSource = current;
+  for (const link of [...(section.booking ?? []), ...(section.visit?.links ?? []),
+    section.amenities?.sauna?.source, section.sources?.facts, section.sources?.hours]) {
+    if (link?.url === previous) link.url = current;
+  }
+  const coverage = candidate.coverage?.find(entry => entry.municipalityCode === facility.municipalityCode);
+  if (coverage?.sources?.includes(previous)) {
+    coverage.sources = coverage.sources.includes(current) ? coverage.sources.filter(url => url !== previous)
+      : coverage.sources.map(url => url === previous ? current : url);
+  }
+  return true;
+}
+
 function applyReviewedSections(candidate, seed, checkedAt, report = console.warn) {
   const validReview = (source, previous) => newerSource(source, previous) &&
     (candidate.market !== "is" || Date.parse(source.checkedAt) <= Date.parse(checkedAt));
@@ -146,6 +172,8 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
     if (candidate.market === "dk" && facility.id === aarsId && !isAarsSuccessor(facility)) continue;
     const reviewedEntry = sections.get(section.id);
     const reviewed = reviewedEntry?.section;
+    if (candidate.market === "no" && facility.id === "no-oppkok-elnesvagen" &&
+      migrateElnesvagenPage(candidate, seed, facility, section, reviewedEntry)) changed = true;
     // Danish 42 identity gate: reviewed hours, facts and prices apply
     // only when the seed entry is provably this venue (name or address
     // match, no municipality conflict), not merely filed under its id.
@@ -314,11 +342,13 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
         && reviewed.sources.visit.url === "https://www.marriott.com/en-gb/hotels/hotel-information/fitness-spa-services/rekeb-the-reykjavik-edition/"
         && reviewedNotes.includes("Spa access is 4,350 ISK for hotel guests and 10,000 ISK for non-hotel guests. The spa is for guests aged 18 and over.");
       const askjaPriceReviewed = candidate.market === "is" && facility.id === "is-natura-spa" && section.id === facility.id
-        && reviewed.sources.visit.url === "https://www.islandshotel.is/is/hotelin/hotel-reykjavik-askja/reykjavik-spa-askja/"
-        && reviewedNotes.some(note => note.startsWith("Íslandshótel and the booking service list different adult prices."));
-      const gvendarlaugTuesdayReviewed = candidate.market === "is" && section.id === "is-gvendarlaug"
-        && reviewed.sources.visit.url === "https://laugarholl.is/is/sundlaug"
-        && reviewedNotes.some(note => note.includes("delays swimming-pool access until 19:00 on Tuesdays for cleaning"));
+        && facility.municipalityCode === "0000" && section.website === reviewed.website
+        && reviewed.sources.visit.url === "https://www.reykjavikspa.is/is/reykjavik-spa-askja/"
+        && reviewedNotes.includes("Reykjavík Spa Askja lists 6,900 ISK for spa admission and 3,800 ISK for hotel guests.");
+      const gvendarlaugTuesdayReviewed = candidate.market === "is" && facility.id === "is-gvendarlaug" && section.id === facility.id
+        && facility.municipalityCode === "4902" && section.website === "https://laugarholl.is/is/sundlaug"
+        && reviewed.website === section.website && reviewed.sources.visit.url === "https://www.laugarholl.is/natural-pools"
+        && reviewedNotes.includes("Laugarhóll lists different Tuesday cleaning periods on its swimming pool and natural pools pages. Check Tuesday pool access directly before travelling.");
       const geoSeaHoursReviewed = candidate.market === "is" && section.id === "is-geosea"
         && reviewed.sources.visit.url === "https://www.geosea.is/about-us/geosea"
         && reviewedNotes.some(note => note.includes("íslenska síðan opnun kl. 10:00 og enska kl. 12:00"));
@@ -364,7 +394,8 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
         !(midgardurAgeReviewed && (note === "Bóka þarf aðgang að minnsta kosti sólarhring fyrir heimsókn. Sérstakur fjölskyldutími er í boði." ||
           note === "Family hours 06:00–11:00 ages 6–12 with an adult, from 11:30 ages 14+ with an adult — the overview page says 'adults', flagging an inconsistency.")) &&
         !(editionPriceReviewed && note === "Day visitors yes: non-residents 10,000 ISK/day, residents 4,350 ISK, free with a 30+ min treatment. Age 18+.") &&
-        !(askjaPriceReviewed && note === "Admission 6,900 ISK, hotel guests 3,800 ISK; last admission 30 minutes before closing.") &&
+        !(askjaPriceReviewed && (note === "Admission 6,900 ISK, hotel guests 3,800 ISK; last admission 30 minutes before closing." ||
+          note === "Íslandshótel and the booking service list different adult prices. The hotel displays 5,900 ISK for one entry, while the booking service lists 6,900 ISK for an 80-minute visit. The hotel lists 3,800 ISK for hotel guests.")) &&
         !(gvendarlaugTuesdayReviewed && note === "Þrif á þriðjudögum — laugin opnar aftur 18-22.") &&
         !(geoSeaHoursReviewed && note === "Vetraropnun á forsíðu: mán-fim 16:00-22:00, fös-sun 12:00-22:00.") &&
         !(highlandSeasonReviewed && note === "Almennur aðgangur frá 15. júní til 30. september. Athugaðu færð og lausa tíma.") &&

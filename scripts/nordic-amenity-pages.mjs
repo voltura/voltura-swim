@@ -1,8 +1,51 @@
+import { norwegianDecemberPages } from "./norwegian-december-amenities.mjs";
+import { alandDecemberPages } from "./aland-december-amenities.mjs";
+import { icelandDecemberPages } from "./iceland-december-amenities.mjs";
+import { danishDecemberPages } from "./danish-december-amenities.mjs";
 import { load } from "cheerio";
 
 // Each rule belongs to one identified public page. A changed or absent
 // statement never turns into a negative answer or replaces contrary proof.
-const pages = new Map([
+const bolgen = "https://bolgenbad.no/";
+const nordlandsbadet = "https://bodospektrum.no/nordlandsbadet/";
+const pages = [
+  ...norwegianDecemberPages,
+  ...alandDecemberPages,
+  ...danishDecemberPages,
+  ...icelandDecemberPages,
+  ["ax-folkhalsans-allaktivitetshus", {
+    url: "https://www.folkhalsan.fi/vara-verksamhetsplatser/allaktivitetshuset-i-mariehamn",
+    title: "Allaktivitetshuset i Mariehamn", heading: "Folkhälsans allaktivitetshus i Mariehamn",
+    proof: { gym: "en terapibassäng och ett gym, dels för husets invånare, dels för att kunna utnyttjas av utomstående" },
+  }],
+  ["is-bylta", {
+    url: "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
+    title: "Bylta – Vesturbyggð", heading: "Bylta",
+    proof: { sauna: "þreksalur, heitur pottur og gufubað" },
+  }],
+  ["no-bolgen-badebyen-drobak", {
+    url: bolgen, title: "Bølgen bad & aktivitetssenter Drøbak • Helse og glede for alle | Badeland, svømmehall og trening",
+    proof: { gym: "Treningssenteret er stort, lyst og luftig!", divingTower: "8 baner og stupetårn", cafe: "Åpningstider Bølgen kafé" },
+  }],
+  ["no-bolgen-badebyen-drobak", {
+    website: bolgen, url: bolgen + "regler_retningslinjer/",
+    title: "Regler og retningslinjer for våre gjester - Bølgen bad & aktivitetssenter",
+    heading: "Regler og retningslinjer på Bølgen",
+    proof: { sauna: "boblebadet og badstuene", hotTub: "boblebadet og badstuene" },
+  }],
+  ["no-bolgen-badebyen-drobak", {
+    website: bolgen, url: bolgen + "kurs-i-vann-for-barn-2027-var/", title: "Kurs i vann for barn",
+    proof: { classes: "Kurs i vann for barn - våren 2027", babysim: "babysvømming og småbarnsvømming for barn mellom 3 måneder og 8 år" },
+  }],
+  ["no-nordlandsbadet", {
+    url: nordlandsbadet, title: "Nordlandsbadet - Bodø Spektrum", heading: "Nordlandsbadet - alltid sommer",
+    proof: { relaxArea: "Nordlandsbadet, med spa- og velværeavdeling", cafe: "Tur Kafe Spektrum",
+      babysim: "Babysvømming drop-in", classes: "Svømmekurs vår 2027" },
+  }],
+  ["no-nordlandsbadet", {
+    website: nordlandsbadet, url: nordlandsbadet + "bassengoversikt/", title: "Bassengoversikt - Bodø Spektrum",
+    heading: "Bassengoversikt", proof: { hotTub: "Boblebadet" },
+  }],
   ["no-lambertseter-bad", {
     url:"https://www.lsvk.no/publikumsbading-2/", title:"Publikum – LAMBERTSETER SVØMMEKLUBB",
     heading:"Publikumsbading", proof:{
@@ -19,27 +62,54 @@ const pages = new Map([
     title:"Sundlaug | Eyjafjarðarsveit", heading:"Íþróttamiðstöð Eyjafjarðarsveitar",
     proof:{gym:"Kort gilda fyrir sund og líkamsrækt"},
   }],
-]);
+];
 
 export function amenityPages(market, facility) {
-  const page = pages.get(facility.id);
-  if (!page || !facility.id.startsWith(market + "-") || facility.sections[0].id !== facility.id ||
-      facility.sections[0].website !== page.url) return [];
-  return [{...page,sectionId:facility.id,keys:Object.keys(page.proof)}];
+  const section = facility.sections[0];
+  if (!facility.id.startsWith(market + "-") || section.id !== facility.id) return [];
+  return pages.filter(([id, page]) => id === facility.id && section.website === (page.website ?? page.url))
+    .map(([, page]) => ({ ...page, sectionId: section.id, keys: Object.keys(page.proof) }));
 }
 
 export function applyAmenityPage(page, section, html, checkedAt) {
   const $ = load(html);
+  // Check adjacency before pruning so a hidden heading cannot shift another
+  // venue's list under the target heading.
+  const text = node => node.text().replace(/\s+/gu," ").trim();
+  const heading = page.venueListHeading && $("h4").filter((_, node) => text($(node)) === page.venueListHeading);
+  const list = heading && heading.next("ul");
+  if (heading && (heading.length !== 1 || list.length !== 1 ||
+      list.find("h1,h2,h3,h4,h5,h6,ul,ol").length)) throw Error("Amenity venue list changed");
   $("script,style,noscript,template,nav,footer,[hidden],[inert],[aria-hidden=true i]").remove();
   $("[style]").filter((_, node) => /display\s*:\s*none|visibility\s*:\s*hidden/iu.test(node.attribs.style)).remove();
-  const text = node => node.text().replace(/\s+/gu," ").trim();
   if (section.id !== page.sectionId || text($("title")) !== page.title || $("meta[http-equiv=refresh i]").length ||
       (page.heading && ($("h1").length !== 1 || text($("h1")) !== page.heading))) throw Error("Amenity page identity changed");
-  const content = text($("main").length ? $("main") : $("body"));
+  let area = $("main").length ? $("main") : $("body");
+  if (page.betweenHeadings) {
+    const [from, to] = page.betweenHeadings;
+    const find = name => area.find("h2").filter((_, node) => text($(node)) === name);
+    const start = find(from), end = find(to);
+    if (start.length !== 1 || end.length !== 1 || start.nextAll("h2").first()[0] !== end[0]) {
+      throw Error("Amenity page venue boundaries changed");
+    }
+    area = start.nextUntil("h2");
+  }
+  if (list) {
+    if (!area.find(heading).length || !area.find(list).length || !list.children("li").length ||
+        text(heading) !== page.venueListHeading) throw Error("Amenity venue list changed");
+    area = list;
+  }
+  const content = text(area);
   for (const [key,phrase] of Object.entries(page.proof)) {
     if (!content.includes(phrase)) continue;
     const old = section.amenities[key];
-    if (old?.available != null || (old?.source && old.source.url !== page.url)) continue;
+    if (old?.available != null) continue;
+    if (old?.source && old.source.url !== page.url) {
+      // Only a reviewed field and exact prior URL may replace another source's explicit unknown.
+      const prior = page.priorUnknownSource?.[key];
+      if (!prior || old.available !== null || old.source.url !== prior ||
+          !(Date.parse(old.source.checkedAt) <= Date.parse(checkedAt))) continue;
+    }
     section.amenities[key] = {available:true,source:{url:page.url,checkedAt}};
   }
 }
