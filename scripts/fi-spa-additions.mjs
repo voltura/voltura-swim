@@ -224,6 +224,19 @@ function kehraamo({ body }) {
     week: [...repeat(4, mt), day(pe), day(la), day(su)],
     exceptions: finHolidayDays.map(from => ({ from, to: from, kind: "swim", unconfirmed: true })) };
 }
+function vierumaki({ body }) {
+  // Public swim daily 10-20:30 (pools -30 min); Sat/Sun 9-10 is
+  // guest/owner-only and must stay excluded. Christmas sentence
+  // confirms 24/25/26/31.12 normal (25.12 public from 10:00);
+  // 23.12, 1.1, 6.1 unconfirmed. Sentence removal fails closed.
+  const [range, guest] = requireOne(body,
+    /Olet myös tervetullut kylpylään päiväkäynnille vaikket majoittuisikaan hotellissa\. Aukioloajat Kylpylä on avoinna joka päivä klo ([\d.–-]+)\. Lauantaisin ja sunnuntaisin kylpylä on majoittuville vieraille sekä omistajille auki myös klo ([\d.–-]+)\. Lauantaisin kylpylässä on yleensä vilkkainta klo [\d.–-]+\. Allasosasto suljetaan 30 minuuttia ennen kylpylän sulkeutumisaikaa\. Jouluna ja välipäivinä kylpylä on auki normaalien aukioloaikojen mukaan, paitsi 25\.12\.2026 majoittujille klo 9-21 ja muille vierailijoille klo 10-21\./u);
+  if (!/^9[-–]10$/u.test(guest)) throw new Error("Check Vierumäki guest-only hour");
+  return { label: "Kylpylä", validFrom: "2026-12-12", validTo: "2027-01-31",
+    week: repeat(7, range, 30),
+    exceptions: ["2026-12-23", "2027-01-01", "2027-01-06"]
+      .map(from => ({ from, to: from, kind: "swim", unconfirmed: true })) };
+}
 function rauhalahti({ body }) {
   // Public price list on the same page proves day-visitor access.
   // No cutoff/Christmas exception published; gym "+pyhäpäivinä" is
@@ -499,6 +512,9 @@ adapter("fi-kunnonlahde-uimahalli", "https://www.kunnonlahde.fi/liikunta-ja-hyvi
   adapter("fi-tampereen-kehraamon-kylpyla",
     "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/tampereen-kehraamo/kylpyla-ja-hoidot/",
     "Kylpylä Tampere | Tampereen Kehräämö | Holiday Club", "2027-01-31", kehraamo),
+adapter("fi-holiday-club-vierumaen-kylpyla",
+    "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/vierumaki/kylpyla-ja-hoidot/",
+    "Vierumäki kylpylä ja hoidot | Vierumäki | Holiday Club | Holiday Club", "2027-01-31", vierumaki),
 adapter("fi-kylpylahotelli-rauhalahti",
   "https://www.rauhalahti.fi/kylpyla/aukioloajat-hinnat-ja-allasinfo/",
   "Kylpylän aukiolot ja hinnat Kuopiossa | Rauhalahti", "2027-01-31", rauhalahti),

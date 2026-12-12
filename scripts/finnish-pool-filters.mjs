@@ -154,8 +154,10 @@ const venues = new Map([
     absent: { divingTower: /Hyppytorni \(avoinna vain koululaisuinneissa\)/u } }],
   ["fi-vuosaaren-uimahalli", { name: "Vuosaaren uimahalli", h1: "URHEILUHALLIT VUOSAARI",
     operator: "Helsinki", code: "091", url: "https://www.urheiluhallit.fi/hallit/vuosaari/", amenities: {
-    // Babysim/divingTower deliberately not wired: the monitoimiallas and
-    // towers are in the renovation-closed area (see progress file).
+    // DivingTower deliberately not wired: towers out of use until
+    // 25.1.2027 (renovation). Monitoimiallas is in use (allasalue 2):
+    // vauvauinnit Sat-Sun 8-10 (verified official 2026-12-12).
+    babysim: /la-su klo 8\.00-10\.00 \(vauvauinnit\), 32-33 °C/u,
     gym: /Vuosaaressa on kolme eri tavoin varusteltua kuntosalia/u,
     classes: /Vuosaaressa järjestetään sekä salissa pidettävää ryhmäliikuntaa että vesiliikuntaa/u,
     cafe: /Cafeteria Vuokki/u,

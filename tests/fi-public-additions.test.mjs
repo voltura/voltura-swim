@@ -506,3 +506,206 @@ test("Löyly/BASE/Merimasku sauna hours, Christmas proven only where published",
   assert.deepEqual(meri.hours[0].week[1],[{start:1080,end:1260}]);
   assert.ok(meri.exceptions.every(e=>e.unconfirmed));
 });
+
+test("Pappilanniemi Wed/Sun sauna, holidays unconfirmed, February cap",()=>{
+  const result = check("pappilanniemen","Talviuinti, Pappilanniemen avantouintipaikka - Hattula.fi",
+    "Sauna ja pukuhuoneet ovat avoinna uimareita varten keskiviikkoisin kello 17.00-21.00 ja sunnuntaisin kello 16.00-21.00, sekä satunnaisesti erikseen ilmoitettuina ajankohtina. "+
+    "Tilojen käyttö edellyttää kausimaksun (80 €) maksamista. Kausimaksu on henkilökohtainen. Saunalle on lisäksi myynnissä kertalippuja 5 € hintaan. "+
+    "Ilman sisätilojen käyttöä uimaan voi mennä milloin tahansa. Saunaa ei vuokrata yksityiskäyttöön.","17.00-21.00");
+  assert.deepEqual(result.hours[0].week[2],[{start:1020,end:1260}]);
+  assert.deepEqual(result.hours[0].week[6],[{start:960,end:1260}]);
+  assert.equal(result.hours[0].kind,"entry");
+  assert.equal(result.hours[0].validTo,"2027-02-28");
+  assert.ok(result.exceptions.every(e=>e.unconfirmed));
+  assert.deepEqual(result.exceptions.map(e=>e.from),
+    ["2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-31","2027-01-01","2027-01-06"]);
+});
+
+test("Lauteet winter week plus summer Fri-Sun, holidays unconfirmed",()=>{
+  const result = check("avantosauna","Ohjeet saunomaan tulijalle - Avantosauna Lauteet - Yleinen sauna Siilinjärvi",
+    "Kausijäsenyys on voimassa talviuintikauden ajan (syyskuu–toukokuu). Kertalippuja voi ostaa ympäri vuoden. Kertalipun hinta on 10,90€. "+
+    "Sauna on auki ja lämpimänä ti-pe klo 16-22, viikonloppuisin klo 13-22. Maanantaisin sauna on suljettu huoltoa ja yksityistilaisuuksia varten. "+
+    "Kesä-, heinä- ja elokuussa saunan yleisövuorot ovat pe-su klo 16-22. Kesällä saunaan pääsee kertamaksulla, jäsenyys ei ole voimassa kesällä. "+
+    "Aukioloaikojen ulkopuolella saunaa voi varata yksityiskäyttöön 100€/h. Kysy vapaita yksityisvuoroja info@lauteetsauna.fi","10,90€");
+  assert.deepEqual(result.hours[0].week[1],[{start:960,end:1320}]);
+  assert.deepEqual(result.hours[0].week[5],[{start:780,end:1320}]);
+  assert.equal(result.hours[0].validTo,"2027-05-31");
+  assert.deepEqual([result.hours[1].validFrom,result.hours[1].validTo],["2027-06-01","2027-08-31"]);
+  assert.deepEqual(result.hours[1].week[4],[{start:960,end:1320}]);
+  assert.deepEqual(result.hours[1].week[1],[]);
+  assert.ok(result.exceptions.every(e=>e.unconfirmed));
+  const route = publicAdditions.find(v=>v.id==="fi-avantosauna-lauteet-siilinjarvi");
+  const seed = {hours:[{...result.hours[0],validFrom:"2026-12-12",
+      notes:["Ti–pe klo 16–22, la–su klo 13–22 talviuintikaudella 1.9.–31.5. Muina aikoina yksityisvaraus. Joulunajan poikkeuksia ei ole julkaistu — tarkista 20.–22.12."],
+      source:{url:"https://lauteetsauna.fi/",checkedAt:"2026-12-12T06:32:00.000Z"}}],
+    exceptions:[{from:"2026-12-24",to:"2026-12-24",kind:"entry",unconfirmed:true},
+      {from:"2026-12-25",to:"2026-12-25",kind:"entry",unconfirmed:true},
+      {from:"2026-12-26",to:"2026-12-26",kind:"entry",unconfirmed:true},
+      {from:"2026-12-23",to:"2026-12-23",kind:"entry",unconfirmed:true},
+      {from:"2026-12-31",to:"2026-12-31",kind:"entry",unconfirmed:true},
+      {from:"2027-01-01",to:"2027-01-01",kind:"entry",unconfirmed:true},
+      {from:"2027-01-06",to:"2027-01-06",kind:"entry",unconfirmed:true}],
+    sources:{hours:{url:"https://lauteetsauna.fi/",checkedAt:"2026-12-12T06:32:00.000Z"}}};
+  assert.ok(route.ownsPrevious(seed,result,new Date("2026-12-12T12:00:00Z")));
+});
+
+test("Veteraanimaja winter and summer sauna, holidays unconfirmed",()=>{
+  const result = check("veteraanimajan","Avantouinti ja yleiset saunat | Iitin kunta",
+    "Veteraanimajan saunojen yleisövuorot ovat talviaikana (1.10.–31.5.) maanantaisin, keskiviikkoisin, torstaisin ja lauantaisin. Saunat lämpenevät klo 16–20. "+
+    "Kesäaikana (1.6.–30.9.) sauna lämpenee keskiviikkoisin klo 17–21. "+
+    "Veteraanimajalla saunomiseen yleisinä aukioloaikoina tarvitaan joko kertalippu tai avainkortti. "+
+    "Saunoja Veteraanimajalla on kaksi: isompi ja pienempi Kertamaksu 9,08","16–20");
+  assert.deepEqual(result.hours[0].week[0],[{start:960,end:1200}]);
+  assert.deepEqual(result.hours[0].week[1],[]);
+  assert.equal(result.hours[0].validTo,"2027-05-31");
+  assert.deepEqual([result.hours[1].validFrom,result.hours[1].validTo],["2027-06-01","2027-09-30"]);
+  assert.ok(result.exceptions.every(e=>e.unconfirmed));
+});
+
+test("Kontiolahti Dec-Apr plus May, http canonical, hinnasto price-pin, holidays unconfirmed",()=>{
+  // check() cannot drive this route: it synthesises an https
+  // canonical and passes no extraHtml. Blogger declares http
+  // canonicals on both pages while both are fetched over https,
+  // so the synthetic pages carry the exact http canonicals.
+  const route = publicAdditions.find(v=>v.id==="fi-kontiolahden-avantouimarit");
+  const source = {url:route.url,checkedAt};
+  const body = "Sauna on avoinna: loka-marras ja toukokuussa sauna lämmin tiistaisin, torstaisin ja lauantaisin klo 17-20 ja joulu-huhtikuussa tiistaisin ja torstaisin klo 17-20 sekä lauantaisin klo 15-20 "+
+    "Kesällä sauna lämmin tiistaisin klo 17.00-20.00. "+
+    "Saunaa voi vuokrata yksityiskäyttöön, yleisten vuorojen ulkopuolella.";
+  const page = text => '<title>Kontiolahden Avantouimarit: Yleistä</title>'+
+    '<link rel="canonical" href="http://kontiolahdenavantouimarit.blogspot.com/p/yleista.html"><main>'+text+"</main>";
+  const hinnasto = text => '<title>Kontiolahden Avantouimarit: Hinnasto</title>'+
+    '<link rel="canonical" href="http://kontiolahdenavantouimarit.blogspot.com/p/hinnasto.html"><main>'+text+"</main>";
+  const prices = "HINNASTO 1.9.2026– 31.8.2027 Yleisien vuorojen aikana vierailijan saunamaksu on 6 €. "+
+    "Lapsi 5 – 15 v aikuisen seurassa 1 €. Suihku yleisillä vuoroilla 2 €/ henkilö, myös jäsenet.";
+  const result = route.parse(page(body),source,route.id,hinnasto(prices));
+  assert.match(route.url,/^https:\/\//u);
+  assert.match(route.extraUrl,/^https:\/\//u);
+  assert.deepEqual(result.hours[0].week[1],[{start:1020,end:1200}]);
+  assert.deepEqual(result.hours[0].week[5],[{start:900,end:1200}]);
+  assert.equal(result.hours[0].kind,"entry");
+  assert.equal(result.hours[0].validTo,"2027-04-30");
+  assert.deepEqual([result.hours[1].validFrom,result.hours[1].validTo],["2027-05-01","2027-05-31"]);
+  assert.deepEqual(result.hours[1].week[5],[{start:1020,end:1200}]);
+  assert.deepEqual(result.hours[1].week[0],[]);
+  assert.ok(result.exceptions.every(e=>e.unconfirmed));
+  assert.deepEqual(result.exceptions.map(e=>e.from),
+    ["2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-31","2027-01-01","2027-01-06"]);
+  // check()-equivalent guards: self-owns, foreign exception rejected,
+  // identity/review/edition throws.
+  assert.ok(route.ownsPrevious({...result,sources:{hours:source}},result,new Date(checkedAt)));
+  assert.ok(!route.ownsPrevious({...result,sources:{hours:source},
+    exceptions:[{kind:"swim",from:"2026-12-14",to:"2026-12-14",intervals:[]}]},result,new Date(checkedAt)));
+  // https canonical is NOT accepted: the relaxation is the exact
+  // http form of the fetched https URL, never either-scheme.
+  assert.throws(()=>route.parse(page(body).replace("http://","https://"),source,route.id,hinnasto(prices)),/identity/);
+  assert.throws(()=>route.parse(page(body),source,route.id,hinnasto(prices).replace("http://","https://")),/identity/);
+  assert.throws(()=>route.parse(page(body).replace("kontiolahdenavantouimarit","wrong.example"),source,route.id,hinnasto(prices)),/identity/);
+  assert.throws(()=>route.parse(page(body.replace("lauantaisin klo 15-20","lauantaisin klo 16-20")),source,route.id,hinnasto(prices)),/review/);
+  assert.throws(()=>route.parse(page(body+" Joulusauna 24.12."),source,route.id,hinnasto(prices)),/review/);
+  assert.throws(()=>route.parse(page(body+" Suljettu 24.12."),source,route.id,hinnasto(prices)),/review/);
+  assert.throws(()=>route.parse(page(body),source,route.id,hinnasto(prices.replace("on 6 €","on 7 €"))),/hinnasto/);
+  assert.throws(()=>route.parse(page(body),source,route.id),/page missing/);
+  assert.throws(()=>route.parse(page(body),{...source,checkedAt:route.through+"T22:00:00Z"},route.id,hinnasto(prices)),/edition/);
+  // Seed agreement: Visit PDF source + seed note + Feb cap routes
+  // and owns; a foreign hours source does not route.
+  const pdf = "https://visitkontiolahti.fi/wp-content/uploads/2026/04/Kontiolahti-matkailuesite-sahkoinen-1.pdf#page=4";
+  const seed = {id:route.id,hours:[{...result.hours[0],validFrom:"2026-12-07",validTo:"2027-02-28",
+      notes:["Sauna lämmin joulu–huhtikuussa ti ja to klo 17–20, la klo 15–20 (Visit Kontiolahti -esite); tarkkaa kauden päättymispäivää ei ole julkaistu — tarkista tammikuussa."],
+      source:{url:pdf,checkedAt:"2026-12-12T10:27:00.000Z"}}],
+    exceptions:result.exceptions,
+    sources:{hours:{url:pdf,checkedAt:"2026-12-12T05:03:00.000Z"}}};
+  assert.ok(route.matches({sections:[seed]},seed));
+  assert.ok(!route.matches({sections:[seed]},
+    {...seed,sources:{hours:{url:"https://example.com/",checkedAt:seed.sources.hours.checkedAt}}}));
+  assert.ok(route.ownsPrevious(seed,result,new Date("2026-12-12T12:00:00Z")));
+});
+
+test("Kyrö, Rukatonttu and Heinola public shifts keep programme-day holidays unconfirmed",()=>{
+  const kyro = check("kyron","Talviuintipaikat | Pöytyän kunta",
+    "Avannot ja talviuintipaikat Pöytyällä kylmän veden aikaan Vapaaehtoisten ylläpitämä Kyrön maauimala Tiistaisin ja perjantaisin klo 17.30-21.00 Ollilantie 12, 21800 Kyrö Kyrön Seudun Kyläyhdistys",
+    "Tiistaisin");
+  assert.deepEqual(kyro.hours[0].week.flat(),[{start:1050,end:1260},{start:1050,end:1260}]);
+  assert.equal(kyro.hours[0].validTo,"2027-02-28");
+  assert.deepEqual(kyro.exceptions.map(e=>e.from),["2026-12-25","2027-01-01"]);
+  // Rukatonttu now dually anchored: homepage + /sauna/ extraUrl.
+  const rukaRoute = publicAdditions.find(v=>v.id==="fi-rukatonttu-kuusamo");
+  const rukaSource = {url:rukaRoute.url,checkedAt};
+  const rukaHome = '<title>Hotelli-ravintola Rukatonttu – Hotelli-ravintola, saunat+avanto sekä AuroraHut-igluveneet Talvijärven rannalla. Lämpimästi tervetuloa!</title>'+
+    '<link rel="canonical" href="'+rukaRoute.url+'"><main>Yleinen sauna vuoro kaikille joka päivä 17-21:00, 18€. Oma pyyhe mukaan! Ravintola Joka päivä klo 17-21 Joulupukki Uskotko joulupukkiin vasta kun näet?</main>';
+  const rukaSauna = text => '<title>Sauna – Hotelli-ravintola Rukatonttu</title>'+
+    '<link rel="canonical" href="'+rukaRoute.extraUrl+'"><main>'+text+'</main>';
+  const ruka = rukaRoute.parse(rukaHome,rukaSource,rukaRoute.id,
+    rukaSauna("Yleinen saunavuoro kaikille joka päivä klo 17-21:00, 18€/hlö. Oma pyyhe mukaan!"));
+  assert.ok(rukaRoute.ownsPrevious({...ruka,sources:{hours:rukaSource}},ruka,new Date(checkedAt)));
+  assert.throws(()=>rukaRoute.parse(rukaHome,rukaSource,rukaRoute.id,
+    rukaSauna("Yleinen saunavuoro kaikille joka päivä klo 17-21:00, 20€/hlö. Oma pyyhe mukaan!")),/sauna page/);
+  assert.throws(()=>rukaRoute.parse(rukaHome,rukaSource,rukaRoute.id),/page missing/);
+  assert.throws(()=>rukaRoute.parse(rukaHome,{...rukaSource,checkedAt:rukaRoute.through+"T22:00:00Z"},rukaRoute.id,
+    rukaSauna("Yleinen saunavuoro kaikille joka päivä klo 17-21:00, 18€/hlö. Oma pyyhe mukaan!")),/edition/);
+  assert.equal(ruka.hours[0].week.flat().length,7);
+  assert.deepEqual(ruka.exceptions.map(e=>e.from),
+    ["2026-12-24","2026-12-25","2026-12-26","2027-01-01","2027-01-06"]);
+  const heinola = check("kylpylanrannan","Kylpylänrannan sauna | Heinola",
+    "Saunan aukioloajat Palvelemme Marraskuusta alkaen: Ke naisten sauna klo 18-21 To, Pe,La, Su sekasauna klo 18-21 Lipunmyynti 19:30 saakka Aikuiset 12 € JOULUN SAUNAT www.saunat.fi varaa ajoissa",
+    "naisten");
+  assert.deepEqual(heinola.hours[0].week.map(d=>d.length),[0,0,1,1,1,1,1]);
+  assert.deepEqual(heinola.exceptions.map(e=>e.from),
+    ["2026-12-24","2026-12-25","2026-12-26","2027-01-01","2027-01-06"]);
+  for(const v of [ruka,heinola]) assert.equal(v.hours[0].validTo,"2027-01-06");
+});
+
+test("Niihama and Radalla public shifts keep programme-day holidays unconfirmed",()=>{
+  const niihama = check("niihaman",
+    "Sauna Niihaman Ulkoilumajalla | Yksityinen saunavuoro ja yleinen saunavuoro Tampereella",
+    "Yleinen saunavuoro Sauna on avoinna yleiseen käyttöön tiistaisin, keskiviikkoisin ja torstaisin klo 16–19. Yleisen saunavuoron hinta on 8 € / saunoja. Ei ennakkovarausta, tule paikalle!",
+    "tiistaisin");
+  assert.deepEqual(niihama.hours[0].week.map(d=>d.length),[0,1,1,1,0,0,0]);
+  assert.deepEqual(niihama.hours[0].week.flat(),[{start:960,end:1140},{start:960,end:1140},{start:960,end:1140}]);
+  assert.equal(niihama.hours[0].validTo,"2027-02-28");
+  assert.deepEqual(niihama.exceptions.map(e=>e.from),["2026-12-24","2027-01-06"]);
+  // Radalla: dated Friday list on /info/aukioloajat/ (extraUrl, no
+  // canonical) ends 18.12.2026, so validity caps there fail-closed
+  // if the list rolls forward; 26.12 brunch sauna is note-only.
+  const route = publicAdditions.find(v=>v.id==="fi-rantasauna-iitti");
+  const source = {url:route.url,checkedAt};
+  const body = "Yleiset saunavuorot lautta-, ja rantasaunoilla perjantaisin klo 16-21. Saunominen lauttasaunassa, avanto lauttasaunalla, pukuhuoneet, suihkut ja WC:t rantasaunalla. Saunaliput Aikuinen / 10€ 6-12v / 5€";
+  const page = canonical => '<title>Rantasauna | Radalla Resort</title><link rel="canonical" href="'+canonical+'"><main>'+body+'</main>';
+  const dated = "Tulevat avoimet vuorot Kaikki avoimet vuorot klo 16–21. Perjantaisin11.9. ja 18.9. 2.10., 9.10., 23.10. ja 30.10. 6.11., 13.11., 20.11. ja 27.11. 18.12. Keskiviikkoisin14.10. ja 21.10. "+
+    "Aamusaunat brunssien yhteydessä klo 8–12. La 26.12.Tapaninpäivän brunssi ja aamusaunat";
+  const extra = text => '<title>Aukioloajat ja aikataulut 2026 | Radalla Resort</title><main>'+text+'</main>';
+  const radalla = route.parse(page("/saunat/rantasauna/"),source,route.id,extra(dated));
+  assert.deepEqual(radalla.hours[0].week.map(d=>d.length),[0,0,0,0,1,0,0]);
+  assert.equal(radalla.hours[0].validTo,"2026-12-18");
+  assert.deepEqual(radalla.exceptions.map(e=>e.from),["2026-12-25","2027-01-01"]);
+  assert.ok(radalla.exceptions.every(e=>e.unconfirmed));
+  assert.ok(route.ownsPrevious({...radalla,sources:{hours:source}},radalla,new Date(checkedAt)));
+  // The operator declares a root-relative canonical; it resolves to
+  // the exact fetched URL, a foreign relative path fails identity.
+  assert.throws(()=>route.parse(page("/saunat/lauttasauna/"),source,route.id,extra(dated)),/identity/);
+  // A rolled-forward dated list (new Friday) fails closed.
+  assert.throws(()=>route.parse(page("/saunat/rantasauna/"),source,route.id,
+    extra(dated.replace("18.12. Keskiviikkoisin","18.12. ja 8.1. Keskiviikkoisin"))),/dated list/);
+  assert.throws(()=>route.parse(page("/saunat/rantasauna/"),source,route.id),/page missing/);
+  assert.throws(()=>route.parse(page("/saunat/rantasauna/"),
+    {...source,checkedAt:route.through+"T22:00:00Z"},route.id,extra(dated)),/edition/);
+});
+
+test("Katismaa clock programme and Christmas, New Year unconfirmed",()=>{
+  const result = check("katismaan","Aukioloajat - Katismaan Saari",
+    "Sauna: Ma Suljettu Ti 16-21 Ke 16-21 To 16-21 Pe 16-21:30 La AAMUSAUNA 8-12 // 14-21:30 Su 14-21 Ti – su kaksi sekasaunaa kuumana. "+
+    "24.12. Aattosauna & puuro klo 7-12 (ilta suljettu) 25.12. Suljettu 26.12. 14-22 (huom. ei aamiaista) 27.12.-30.12. Auki normaaliin tapaan Uudenvuoden aukioloajat päivittyy myöhemmin.",
+    "AAMUSAUNA");
+  assert.deepEqual(result.hours[0].week.map(d=>d.length),[0,1,1,1,1,2,1]);
+  assert.deepEqual(result.hours[0].week[5],[{start:480,end:720},{start:840,end:1290}]);
+  assert.equal(result.hours[0].kind,"entry");
+  assert.equal(result.hours[0].validTo,"2027-02-28");
+  const byDate = Object.fromEntries(result.exceptions.map(e=>[e.from,e]));
+  assert.deepEqual(byDate["2026-12-24"].intervals,[{start:420,end:720}]);
+  assert.deepEqual(byDate["2026-12-25"].intervals,[]);
+  assert.deepEqual(byDate["2026-12-26"].intervals,[{start:840,end:1320}]);
+  for (const date of ["2026-12-31","2027-01-01","2027-01-06"])
+    assert.equal(byDate[date].unconfirmed,true);
+  assert.equal(byDate["2026-12-23"],undefined);
+  assert.equal(byDate["2026-12-27"],undefined);
+});

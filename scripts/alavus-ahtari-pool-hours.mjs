@@ -101,7 +101,8 @@ const facts=[
   },
   {id:"fi-loiske-ahtari",name:"Loiske Ähtäri",city:"Ähtäri",code:"989",lipas:613252,url:loiske,
    addresses:["Karhunkierros 147, 63920 Inha","Karhunkierros 147, 63920 Ähtäri"],point:[62.53463301617198,24.183429641695103],
-   topology:[["Pääallas",25,"lap"],["Allas 2",7],["Allas 3",4.4]],week:weekdayLoiske,dates:loiskeDays,visitUrl:loiske,
+   // Cold pool has no published length; undefined length is its topology.
+   topology:[["Pääallas",25,"lap"],["Allas 2",7],["Allas 3",4.4],["Kylmävesiallas",undefined]],week:weekdayLoiske,dates:loiskeDays,visitUrl:loiske,
    general:[
     "Aamu-uinti keskiviikkoisin ja perjantaisin: kassan ollessa kiinni käy sarja- tai vuosilippu, tai aulan MobilePaylla maksettava kertalippu.",
     "Tavanomainen lipunmyynti sulkeutuu tuntia ja allastilat 30 minuuttia ennen hallin sulkemista. Uintikäynti pukeutumisineen kestää enintään kaksi tuntia. Yleistä viimeistä sisäänpääsyaikaa ei ole ilmoitettu.",

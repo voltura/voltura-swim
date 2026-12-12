@@ -16,7 +16,7 @@ const collect = (snapshot, reviewedSeed) => refreshNordicCatalogue(snapshot, { n
   report: () => {},
 });
 
-test("Kehräämö visitor facts carry to live without creating a swim timetable", async () => {
+test("Kehräämö visitor facts carry to live with the seeded swim timetable", async () => {
   const reviewed = await fixture();
   const prior = structuredClone(reviewed);
   const old = prior.facilities[0].sections[0];
@@ -26,7 +26,9 @@ test("Kehräämö visitor facts carry to live without creating a swim timetable"
   old.amenities.hotTub = { available: null };
   delete old.amenities.accessible;
   const next = (await collect(prior, reviewed)).facilities[0].sections[0];
-  assert.deepEqual(next.hours, []);
+  assert.deepEqual(next.hours, before.hours);
+  assert.equal(next.hours[0].week[0][0].start, 840);
+  assert.equal(next.hours[0].week[5][0].start, 600);
   assert.deepEqual(next.exceptions, before.exceptions);
   assert.ok(next.exceptions.every(e=>e.unconfirmed && !e.intervals));
   assert.deepEqual(next.holidays, []);
@@ -39,7 +41,7 @@ test("Kehräämö visitor facts carry to live without creating a swim timetable"
   assert.ok(next.visit.notes.includes("Previous visitor note."));
   assert.ok(next.visit.notes.some(note => /Pääaltaaseen pääsee luiskaa pitkin/u.test(note)));
   assert.ok(next.visit.notes.some(note => /Poikkeuspäivien aukioloja.*ei ole vahvistettu/u.test(note)));
-  assert.ok(next.visit.notes.some(note => /Ma–to 14–21, pe 12–21, la 10–21, su 10–19/u.test(note)));
+  assert.ok(next.visit.notes.some(note => /Päiväkäynti ei edellytä majoitusta/u.test(note)));
 });
 
 test("Kehräämö static facts preserve independently refreshed schedules and newer evidence", async () => {
@@ -47,7 +49,7 @@ test("Kehräämö static facts preserve independently refreshed schedules and ne
   const prior = structuredClone(reviewed);
   const section = prior.facilities[0].sections[0];
   section.hours = [{ label: "Existing swim programme", kind: "swim", notes: [],
-    week: Array(7).fill([{ start: 720, end: 840 }]), source: { url: section.website, checkedAt: now.toISOString() } }];
+    week: Array(7).fill([{ start: 720, end: 840 }]), source: { url: section.website, checkedAt: "2026-12-12T14:00:00.000Z" } }];
   section.sources.hours = section.hours[0].source;
   section.amenities.accessible = { available: false, source: { url: section.website, checkedAt: now.toISOString() } };
   const actual = (await collect(prior, reviewed)).facilities[0].sections[0];

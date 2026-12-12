@@ -139,7 +139,10 @@
       "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Borgholms_kallbadhus.jpg/960px-Borgholms_kallbadhus.jpg",
       "source": "https://commons.wikimedia.org/wiki/File:Borgholms_kallbadhus.jpg",
       "publisher": "I99pema / Wikimedia Commons",
-      "license": {"name":"CC BY-SA 4.0","url":"https://creativecommons.org/licenses/by-sa/4.0/"},
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
       "caption": "Borgholms kallbadhus och gångbryggan i dagsljus",
       "cover": false
     }
@@ -250,7 +253,10 @@
       "preview": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/F%C3%A4rjestadens_tingshus.jpg/960px-F%C3%A4rjestadens_tingshus.jpg",
       "source": "https://commons.wikimedia.org/wiki/File:F%C3%A4rjestadens_tingshus.jpg",
       "publisher": "Kalmar läns museum / DigitaltMuseum",
-      "license": {"name":"CC0 1.0","url":"https://creativecommons.org/publicdomain/zero/1.0/"},
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
       "caption": "Tingshuset i Färjestaden år 1920. Byggnaden inrymmer i dag Hotel Skansens inomhuspool.",
       "cover": false
     }
@@ -3087,6 +3093,24 @@
       "source": "https://www.jarvisydan.com/jarvikylpyla-day-spa/",
       "publisher": "jarvisydan.com",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.jarvisydan.com/wp-content/gallery/spa/Ulkoaltaat2_P.jpg",
+      "source": "https://www.jarvisydan.com/jarvikylpyla-day-spa/",
+      "publisher": "jarvisydan.com",
+      "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://www.jarvisydan.com/wp-content/gallery/spa/Poreamme-2_P.jpg",
+      "source": "https://www.jarvisydan.com/jarvikylpyla-day-spa/",
+      "publisher": "jarvisydan.com",
+      "caption": "Bubbelbad"
+    },
+    {
+      "url": "https://www.jarvisydan.com/wp-content/gallery/spa/SaunaP.jpg",
+      "source": "https://www.jarvisydan.com/jarvikylpyla-day-spa/",
+      "publisher": "jarvisydan.com",
+      "caption": "Bastu"
     }
   ],
   "fi-base-eat-heat-kuusamo": [
@@ -3135,6 +3159,24 @@
       "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/tampereen-kehraamo/kylpyla-ja-hoidot/",
       "publisher": "holidayclubresorts.com",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.holidayclubresorts.com/globalassets/brand-update-tampere/kylpyla/dsc04403.jpg?width=1400&quality=80",
+      "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/tampereen-kehraamo/kylpyla-ja-hoidot/",
+      "publisher": "holidayclubresorts.com",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.holidayclubresorts.com/globalassets/brand-update-tampere/kylpyla/dsc04650.jpg?width=1400&quality=80",
+      "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/tampereen-kehraamo/kylpyla-ja-hoidot/",
+      "publisher": "holidayclubresorts.com",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.holidayclubresorts.com/globalassets/brand-update-tampere/kylpyla/tampereen-kehraamo_kylpyla_2025_13_1500x1000.jpg?width=1400&quality=80",
+      "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/tampereen-kehraamo/kylpyla-ja-hoidot/",
+      "publisher": "holidayclubresorts.com",
+      "caption": "Bubbelbad"
     }
   ],
   "fi-tikkurilan-uimahalli": [
@@ -3208,6 +3250,18 @@
       "source": "https://kunnonpaikka.com/",
       "publisher": "kunnonpaikka.com",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://kunnonpaikka.com/wp-content/uploads/2022/06/Kylpyla_Kunnonpaikka_allas.jpg",
+      "source": "https://kunnonpaikka.com/majoitu-ja-rentoudu/kylpyla/",
+      "publisher": "kunnonpaikka.com",
+      "caption": "Bubbelbad"
+    },
+    {
+      "url": "https://kunnonpaikka.com/wp-content/uploads/2022/06/Naiset-saunoo_3.jpg",
+      "source": "https://kunnonpaikka.com/majoitu-ja-rentoudu/kylpyla/",
+      "publisher": "kunnonpaikka.com",
+      "caption": "Bastu"
     }
   ],
   "fi-nivalan-uimahalli-uikko": [
@@ -3360,6 +3414,24 @@
       "source": "https://www.flamingospa.fi/en/home-2/sauna-and-treatment-world-for-adults/",
       "publisher": "flamingospa.fi",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://evermade-flamingospa-fi.s3.eu-central-1.amazonaws.com/wp-content/uploads/2019/12/28151205/flamingo_spa_033-800x533.jpg",
+      "source": "https://www.flamingospa.fi/en/home-2/sauna-and-treatment-world-for-adults/",
+      "publisher": "flamingospa.fi",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://evermade-flamingospa-fi.s3.eu-central-1.amazonaws.com/wp-content/uploads/2021/08/12104202/flamingo_spa_040-800x533.jpg",
+      "source": "https://www.flamingospa.fi/en/home-2/sauna-and-treatment-world-for-adults/",
+      "publisher": "flamingospa.fi",
+      "caption": "Bastu"
+    },
+    {
+      "url": "https://evermade-flamingospa-fi.s3.eu-central-1.amazonaws.com/wp-content/uploads/2021/05/28151020/flamingo_spa_023-800x533.jpg",
+      "source": "https://www.flamingospa.fi/en/home-2/sauna-and-treatment-world-for-adults/",
+      "publisher": "flamingospa.fi",
+      "caption": "Kallbassäng"
     }
   ],
   "fi-holiday-club-caribian-kylpyla": [
@@ -3368,11 +3440,41 @@
       "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/turun-caribia/kylpyla-ja-hoidot/",
       "publisher": "holidayclubresorts.com",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.holidayclubresorts.com/globalassets/brand-update-caribia/kylpyla/hc_caribia_kylpyla_yleiskuva_04_tbwa-retouched_01_2023.jpg?width=1400&quality=80",
+      "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/turun-caribia/kylpyla-ja-hoidot/",
+      "publisher": "holidayclubresorts.com",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.holidayclubresorts.com/globalassets/brand-update-caribia/kylpyla/hc_caribia_kylpyla_tilaussauna_02_tbwa-retouched_01_20232.jpg?width=1400&quality=80",
+      "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/turun-caribia/kylpyla-ja-hoidot/",
+      "publisher": "holidayclubresorts.com",
+      "caption": "Bastu för privat bokning"
     }
   ],
   "fi-kuusamon-tropiikin-kylpyla": [
     {
       "url": "https://www.holidayclubresorts.com/globalassets/brand-update-kuusamon-tropiikki-2023/hero/rukakuusamo_holiday_club_mikkosantasalo-7-1.jpg?width=1400&quality=80",
+      "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/kuusamon-tropiikki/kylpyla-ja-hoidot/",
+      "publisher": "holidayclubresorts.com",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.holidayclubresorts.com/contentassets/3ab3cc07e65049dc8d21055ea439344e/rukakuusamo_holiday_club_mikkosantasalo-5.jpg?width=1400&quality=80",
+      "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/kuusamon-tropiikki/kylpyla-ja-hoidot/",
+      "publisher": "holidayclubresorts.com",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.holidayclubresorts.com/contentassets/3ab3cc07e65049dc8d21055ea439344e/rukakuusamo_holiday_club_mikkosantasalo-8.jpg?width=1400&quality=80",
+      "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/kuusamon-tropiikki/kylpyla-ja-hoidot/",
+      "publisher": "holidayclubresorts.com",
+      "caption": "Relaxavdelning"
+    },
+    {
+      "url": "https://www.holidayclubresorts.com/contentassets/3ab3cc07e65049dc8d21055ea439344e/rukakuusamo_holiday_club_mikkosantasalo-4.jpg?width=1400&quality=80",
       "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/kuusamon-tropiikki/kylpyla-ja-hoidot/",
       "publisher": "holidayclubresorts.com",
       "caption": "Simbassäng"
@@ -3384,6 +3486,24 @@
       "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
       "publisher": "holidayclubresorts.com",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.holidayclubresorts.com/globalassets/brand-update-saimaa/kylpyla-ja-hoidot/hc_saimaa_sauna_1_0922.jpg?width=1400&quality=80",
+      "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
+      "publisher": "holidayclubresorts.com",
+      "caption": "Bastu"
+    },
+    {
+      "url": "https://www.holidayclubresorts.com/globalassets/brand-update-saimaa/kylpyla-ja-hoidot/hc_saimaa_ulkoallas_0922.jpg?width=1400&quality=80",
+      "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
+      "publisher": "holidayclubresorts.com",
+      "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://www.holidayclubresorts.com/globalassets/brand-update-saimaa/kylpyla-ja-hoidot/hc-spa-3_1500x1000.jpg?width=1400&quality=80",
+      "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/saimaan-rauha/kylpyla-ja-hoidot/",
+      "publisher": "holidayclubresorts.com",
+      "caption": "Simbassäng"
     }
   ],
   "fi-tanhuvaara-sport-spa": [
@@ -3392,6 +3512,24 @@
       "source": "https://tanhuvaara.fi/sport-spa/",
       "publisher": "tanhuvaara.fi",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://tanhuvaara.fi/wp-content/uploads/2024/12/sport-spa-hieronta-suihku-1024x683.jpg",
+      "source": "https://tanhuvaara.fi/sport-spa/",
+      "publisher": "tanhuvaara.fi",
+      "caption": "Spaavdelning"
+    },
+    {
+      "url": "https://tanhuvaara.fi/wp-content/uploads/2024/12/spa-tunnelma-valaistus-1024x672.jpg",
+      "source": "https://tanhuvaara.fi/sport-spa/",
+      "publisher": "tanhuvaara.fi",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://tanhuvaara.fi/wp-content/uploads/2024/12/sport-spa-liukumaki-nainen-683x1024.jpg",
+      "source": "https://tanhuvaara.fi/sport-spa/",
+      "publisher": "tanhuvaara.fi",
+      "caption": "Vattenrutschbana"
     }
   ],
   "fi-luumaen-palvelukeskuksen-allasosasto": [
@@ -3556,6 +3694,24 @@
       "source": "https://www.naantalispa.fi/kylpylan-altaat/",
       "publisher": "naantalispa.fi",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.naantalispa.fi/wp-content/uploads/2018/12/pools-naantalis-spa-hotel-3-976x640.jpg",
+      "source": "https://www.naantalispa.fi/kylpylan-altaat/",
+      "publisher": "naantalispa.fi",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.naantalispa.fi/wp-content/uploads/2026/03/saunat-bg-2-976x640.jpg",
+      "source": "https://www.naantalispa.fi/kylpylan-altaat/",
+      "publisher": "naantalispa.fi",
+      "caption": "Bastu"
+    },
+    {
+      "url": "https://www.naantalispa.fi/wp-content/uploads/2018/12/pools-naantalis-spa-hotel-2-976x640.jpg",
+      "source": "https://www.naantalispa.fi/kylpylan-altaat/",
+      "publisher": "naantalispa.fi",
+      "caption": "Utomhuspool"
     }
   ],
   "fi-suonenjoen-uimahalli": [
@@ -3584,6 +3740,13 @@
   ],
   "fi-porin-keskustan-uimahalli": [
     {
+      "url": "https://www.pori.fi/app/uploads/sites/2/2022/11/pori_uimahalli_2.jpg",
+      "source": "https://www.pori.fi/uutinen/uimakilpailut-rajoittavat-keskustan-uimahallin-ison-altaan-kayttoa-torstaina/08/12/2026/",
+      "publisher": "Pori",
+      "caption": "Simhallen i centrala Björneborg, stora bassängen",
+      "cover": true
+    },
+    {
       "url": "https://www.pori.fi/app/uploads/sites/2/2022/08/keskustan_uimahalli11_juliakeinanen-1920x1280.jpg",
       "source": "https://www.pori.fi/vapaa-aika/liikunta/liikuntapaikat/uimahallit-ja-rannat/keskustan-uimahalli/",
       "publisher": "Pori",
@@ -3592,6 +3755,13 @@
   ],
   "fi-linnanmaan-uimahalli": [
     {
+      "url": "https://www.ouka.fi/sites/default/files/styles/scaled_l/public/2025-01/Linnanmaa4_0.jpg?itok=YZyYhPRp",
+      "source": "https://www.ouka.fi/uimahallit/linnanmaan-uimahalli",
+      "publisher": "Oulu",
+      "caption": "Simhallen i Linnanmaa, motionsbassängen",
+      "cover": true
+    },
+    {
       "url": "https://www.ouka.fi/sites/default/files/styles/scaled_l/public/2025-07/Linnanmaan%20uimahalli%20paakuva%20pieni_0.jpg?itok=rU9y9EG2",
       "source": "https://www.ouka.fi/uimahallit/linnanmaan-uimahalli",
       "publisher": "Oulu",
@@ -3599,6 +3769,13 @@
     }
   ],
   "fi-tuusulan-uimahalli": [
+    {
+      "url": "https://tuusula.fi/wp-content/uploads/2026/05/13052026_Uimahalli_Timo_Nurmi-41-1600x1067.jpg",
+      "source": "https://tuusula.fi/etusivu/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/",
+      "publisher": "Timo Nurmi / Tuusula",
+      "caption": "Simhallen i Tusby, bassängavdelningen",
+      "cover": true
+    },
     {
       "url": "https://tuusula.fi/wp-content/uploads/2024/11/15052024_Unelmien_liikuntapaiva_2024_Timo_Nurmi-6-1600x1067.jpg",
       "source": "https://tuusula.fi/etusivu/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/",
@@ -3620,6 +3797,12 @@
       "source": "https://www.jarvenpaa.fi/vapaa-aika-ja-harrastaminen/liikunta-ja-ulkoilu/liikunta-ja-ulkoilupaikat/uimahalli",
       "publisher": "Järvenpää",
       "caption": "Exteriör"
+    },
+    {
+      "url": "https://www.jarvenpaa.fi/files/a16d004eecb5570e494d40cd463a86411023ed2d/img-20230529-124330-1024x759.jpg",
+      "source": "https://www.jarvenpaa.fi/vapaa-aika-ja-harrastaminen/liikunta-ja-ulkoilu/liikunta-ja-ulkoilupaikat/uimahalli",
+      "publisher": "Järvenpää",
+      "caption": "Allasosasto"
     }
   ],
   "fi-kiilopaan-savusauna-inari": [
@@ -3930,6 +4113,24 @@
       "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/katinkulta/",
       "publisher": "holidayclubresorts.com",
       "caption": "Bubbelbad"
+    },
+    {
+      "url": "https://www.holidayclubresorts.com/globalassets/brand-update-katinkulta/kylpyla/hc_katinkulta_kylpyla-saunamaailma_tbwa_043_9_2022.jpg?width=1400&quality=80",
+      "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/katinkulta/kylpyla-ja-hoidot/",
+      "publisher": "holidayclubresorts.com",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.holidayclubresorts.com/globalassets/brand-update-katinkulta/kylpyla/hc_katinkulta_kylpyla_savusauna_sisalta_tbwa_045_9_2022.jpg?width=1400&quality=80",
+      "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/katinkulta/kylpyla-ja-hoidot/",
+      "publisher": "holidayclubresorts.com",
+      "caption": "Rökbastu"
+    },
+    {
+      "url": "https://www.holidayclubresorts.com/globalassets/brand-update-katinkulta/kylpyla/hc_katinkulta_kylpyla_tbwa_046_9_2022.jpg?width=1400&quality=80",
+      "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/katinkulta/kylpyla-ja-hoidot/",
+      "publisher": "holidayclubresorts.com",
+      "caption": "Utomhuspool"
     }
   ],
   "fi-keurusselan-kylpyla": [
@@ -3946,6 +4147,24 @@
       "source": "https://peurunka.fi/",
       "publisher": "peurunka.fi",
       "caption": "Bubbelbad"
+    },
+    {
+      "url": "https://peurunka.fi/wp-content/uploads/2024/05/Peurunka-uusi-kylpyla-20246.jpg",
+      "source": "https://peurunka.fi/kylpyla/",
+      "publisher": "peurunka.fi",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://peurunka.fi/wp-content/uploads/2024/02/Peurunka-sauna-kylpyla.jpg",
+      "source": "https://peurunka.fi/kylpyla/",
+      "publisher": "peurunka.fi",
+      "caption": "Bastu"
+    },
+    {
+      "url": "https://peurunka.fi/wp-content/uploads/2024/01/Peurunka-infrapunasauna-2-1.jpg",
+      "source": "https://peurunka.fi/kylpyla/",
+      "publisher": "peurunka.fi",
+      "caption": "Bastu"
     }
   ],
   "fi-rantasauna-lohja": [
@@ -4110,10 +4329,11 @@
   ],
   "fi-forum-sauna-turku": [
     {
-      "url": "https://forumsauna.fi/wp-content/uploads/2025/02/sauna-accessories-detail-bucket-birch-broom-spoon-2024-10-31-00-40-58-utc-scaled.jpg",
+      "url": "https://forumsauna.fi/wp-content/uploads/2025/02/header-11-1920x9999q85.jpg",
       "source": "https://forumsauna.fi/",
       "publisher": "forumsauna.fi",
-      "caption": "Bastu"
+      "caption": "Duschrum",
+      "cover": true
     }
   ],
   "fi-loylykontti-espoo": [
@@ -4156,15 +4376,15 @@
       "caption": "Badbrygga"
     }
   ],
-  "fi-palojarven-sauna-vihti": [
-    {
-      "url": "https://www.vihti.fi/wp-content/uploads/2023/09/enajarvi-ojakkala-25.1.2023-e1698380726811-412x380.jpg",
-      "source": "https://www.vihti.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilatjapaikat/talviliikunta-alueet/talviuinti/",
-      "publisher": "vihti.fi",
-      "caption": "Badbrygga"
-    }
-  ],
+  "fi-palojarven-sauna-vihti": [],
   "fi-kankaanpaan-uimahalli": [
+    {
+      "url": "https://www.kankaanpaa.fi/wp-content/uploads/2019/11/uimahallin_iso_allas.jpg",
+      "source": "https://www.kankaanpaa.fi/kulttuuri-liikunta-ja-nuoriso/liikunta/uimahalli/",
+      "publisher": "Kankaanpää",
+      "caption": "Simhallen i Kankaanpää, stora bassängen",
+      "cover": true
+    },
     {
       "url": "https://www.kankaanpaa.fi/wp-content/uploads/2019/10/Info_ja_sis%C3%A4%C3%A4nk%C3%A4yntiportit.jpg",
       "source": "https://www.kankaanpaa.fi/kulttuuri-liikunta-ja-nuoriso/liikunta/uimahalli/",
@@ -4173,6 +4393,13 @@
     }
   ],
   "fi-harjavallan-uimahalli": [
+    {
+      "url": "https://www.harjavalta.fi/wp-content/uploads/2025/09/HLU-Iso-allas-valvoja-kopista-kuva-syvan-paahan-1536x1024.jpeg",
+      "source": "https://www.harjavalta.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-uimahalli/",
+      "publisher": "Harjavalta",
+      "caption": "Simhallen i Harjavalta, stora bassängen",
+      "cover": true
+    },
     {
       "url": "https://www.harjavalta.fi/wp-content/uploads/2025/09/HLU-Lippunmyynti-tiskista-valokuva-480x320.jpeg",
       "source": "https://www.harjavalta.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-uimahalli/",
@@ -5023,6 +5250,12 @@
       "source": "https://www.sokoshotels.fi/hotellit/nurmes/break-sokos-hotel-bomba/kylpyla",
       "publisher": "sokoshotels.fi",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://cdn.s-cloud.fi/v1/assets/dam-id/5aWkxgSkaxf8s0f0tWrESw.webp",
+      "source": "https://www.sokoshotels.fi/fi/tarjoukset/47-kylpylapaketti-bomballa",
+      "publisher": "sokoshotels.fi",
+      "caption": "Simbassäng"
     }
   ],
   "fi-rajamaen-uimahalli": [
@@ -5147,6 +5380,12 @@
       "source": "https://katismaansaari.fi/sauna/",
       "publisher": "katismaansaari.fi",
       "caption": "Badbrygga"
+    },
+    {
+      "url": "https://katismaansaari.fi/wp-content/uploads/2026/04/hyppytorni-ja-ravintola-scaled.jpeg",
+      "source": "https://katismaansaari.fi/yhteystiedot/",
+      "publisher": "katismaansaari.fi",
+      "caption": "Hyppytorni ja ravintola"
     }
   ],
   "fi-kruunupuiston-kylpyla": [
@@ -5810,12 +6049,6 @@
   ],
   "fi-himoisten-rantasauna-vehmaa": [
     {
-      "url": "https://www.vehmaa.fi/client/vehmaa/userfiles/hietajarvi-vedesta-kuvattuna-.jpeg",
-      "source": "https://www.vehmaa.fi/hyvinvointi-ja-vapaa-aika/saunat-ja-uimarannat/",
-      "publisher": "vehmaa.fi",
-      "caption": "Exteriör"
-    },
-    {
       "url": "https://www.vehmaa.fi/client/vehmaa/userfiles/himoisten-sauna-5.jpeg",
       "source": "https://www.vehmaa.fi/hyvinvointi-ja-vapaa-aika/saunat-ja-uimarannat/",
       "publisher": "vehmaa.fi",
@@ -6237,6 +6470,12 @@
       "source": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntapaikat/uimahallit/hameenlinnan-uimahalli/",
       "publisher": "Hämeenlinna",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.hameenlinna.fi/wp-content/uploads/2026/08/2026-8-11-Uimahalli-3-1280x853.jpg",
+      "source": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntapaikat/uimahallit/hameenlinnan-uimahalli/",
+      "publisher": "Hämeenlinna",
+      "caption": "Hämeenlinnan uimahallin hyppytorni ja -allas"
     }
   ],
   "fi-ilmajoen-uimahalli": [
@@ -6479,6 +6718,12 @@
       "source": "https://www.ahvenisto.fi/fi/maauimala",
       "publisher": "Hämeenlinna",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://www.hameenlinna.fi/wp-content/uploads/2026/08/2023-6-8-Ahveniston-maauimala-2-1280x853.jpg",
+      "source": "https://www.hameenlinna.fi/en/leisure-and-tourism/exercise/swimming/ahvenisto-outdoor-swimming-pool/",
+      "publisher": "Hämeenlinna",
+      "caption": "Ahveniston maauimala, hyppytorni ja katsomo"
     }
   ],
   "fi-narvijoen-maauimala": [
@@ -6546,6 +6791,13 @@
     }
   ],
   "fi-laitilan-uimahalli": [
+    {
+      "url": "https://www.laitila.fi/wp-content/uploads/2026/08/IMG_7008-1536x1152.jpeg",
+      "source": "https://www.laitila.fi/kulttuuri-ja-vapaa-aika/liikunta/sisaliikuntatilat/uimahalli/",
+      "publisher": "Laitila",
+      "caption": "Simhallen i Laitila",
+      "cover": true
+    },
     {
       "url": "https://www.laitila.fi/wp-content/uploads/2023/12/Uimahalli_sisaankaynti.jpg",
       "source": "https://www.laitila.fi/kulttuuri-ja-vapaa-aika/liikunta/sisaliikuntatilat/uimahalli/",
@@ -7217,6 +7469,18 @@
       "source": "https://www.vesileppis.fi/palvelut/kylpyla/",
       "publisher": "Leppävirta",
       "caption": "Lekbassäng"
+    },
+    {
+      "url": "https://www.vesileppis.fi/app/uploads/2026/09/altaat_laajasti_web1080-1024x551.jpg",
+      "source": "https://www.vesileppis.fi/palvelut/kylpyla/",
+      "publisher": "Leppävirta",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.vesileppis.fi/app/uploads/2026/09/Pore-jakylmaallas_web1080-683x1024.jpg",
+      "source": "https://www.vesileppis.fi/palvelut/kylpyla/",
+      "publisher": "Leppävirta",
+      "caption": "Bubbelbad"
     }
   ],
   "is-krauma": [
@@ -8049,6 +8313,24 @@
       "source": "https://tahkospa.fi/en/spa/",
       "publisher": "tahkospa.fi",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://tahkospa.fi/wp-content/uploads/2026/03/TahkoSpaHotel_29-1-2026-19-scaled.jpg",
+      "source": "https://tahkospa.fi/allasosasto/",
+      "publisher": "tahkospa.fi",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://tahkospa.fi/wp-content/uploads/2026/03/TahkoSpaHotel_29-1-2026-25-scaled.jpg",
+      "source": "https://tahkospa.fi/allasosasto/",
+      "publisher": "tahkospa.fi",
+      "caption": "Bubbelbad"
+    },
+    {
+      "url": "https://tahkospa.fi/wp-content/uploads/2020/01/Tahko_Spa_Hotel_KOKOUS_33-1024x683.jpg",
+      "source": "https://tahkospa.fi/allasosasto/",
+      "publisher": "tahkospa.fi",
+      "caption": "Bastu för privat bokning"
     }
   ],
   "fi-sysman-uimahalli": [
@@ -8129,6 +8411,18 @@
       "source": "https://serena.fi/attraction/saunaosasto/saunat/",
       "publisher": "serena.fi",
       "caption": "Bastu"
+    },
+    {
+      "url": "https://serena.fi/wp-content/uploads/2024/12/Aaltoallas.webp",
+      "source": "https://serena.fi/attraction/sisavesipuisto/aaltoallas/",
+      "publisher": "serena.fi",
+      "caption": "Simbassäng"
+    },
+    {
+      "url": "https://serena.fi/wp-content/uploads/2024/12/Porealtaat.webp",
+      "source": "https://serena.fi/attraction/sisavesipuisto/porealtaat/",
+      "publisher": "serena.fi",
+      "caption": "Bubbelbad"
     }
   ],
   "fi-rauman-maauimala-makis": [
@@ -10213,10 +10507,10 @@
   ],
   "fi-saaronniemen-saukkojen-sauna-turku": [
     {
-      "url": "https://www.turku.fi/sites/default/files/styles/og_image/public/image/talviuinti_saaronniemi_netti_0.jpg?h=4f9a2e3e&itok=VpTCu-gO",
-      "source": "https://www.turku.fi/toimipaikat/saaronniemen-talviuinti",
-      "publisher": "turku.fi",
-      "caption": "Badbrygga"
+      "url": "https://saaronniemensaukot.fi/wordpress/wp-content/uploads/2023/05/cropped-20230507_135317_done.jpg",
+      "source": "https://saaronniemensaukot.fi/",
+      "publisher": "saaronniemensaukot.fi",
+      "caption": "Exteriör"
     }
   ],
   "no-austratt-svommehall": [
@@ -11180,6 +11474,12 @@
       "publisher": "Original Sokos Hotel Kimmel",
       "caption": "Relaxavdelning",
       "cover": true
+    },
+    {
+      "url": "https://cdn.s-cloud.fi/v1/assets/dam-id/0OxrW4J2qH4AY5mgevSNwn.webp",
+      "source": "https://www.sokoshotels.fi/fi/tarjoukset/43-kimmelin-kylpylapaketti",
+      "publisher": "Original Sokos Hotel Kimmel",
+      "caption": "Duschar"
     }
   ],
   "fi-kitinvaparin-uimahalli": [
@@ -11220,6 +11520,13 @@
   ],
   "fi-lahdenperan-sauna-eurajoki": [
     {
+      "url": "https://visiteurajoki.fi/wp-content/uploads/2023/03/Lahdenpera-1-1-scaled.jpg",
+      "source": "https://visiteurajoki.fi/kohde/lahdenpera/",
+      "publisher": "Visit Eurajoki",
+      "caption": "Lahdenperän virkistysalue ilmasta",
+      "cover": true
+    },
+    {
       "url": "https://www.eurajoki.fi/wp-content/uploads/2017/01/eurajoen-kunta-lahdenperan-ulkoa-02.png",
       "source": "https://www.eurajoki.fi/asuminen-ymparisto/tilapalvelut/",
       "publisher": "Eurajoen kunta",
@@ -11237,8 +11544,8 @@
       "url": "https://www.eurajoki.fi/wp-content/uploads/2017/01/eurajoen-kunta-lahdenperan-tilat.png",
       "source": "https://www.eurajoki.fi/asuminen-ymparisto/tilapalvelut/",
       "publisher": "Eurajoen kunta",
-      "caption": "Bastu",
-      "cover": true
+      "caption": "Samlingsrum (takkahuone)",
+      "cover": false
     }
   ],
   "fi-laihian-uimahalli": [
@@ -11438,11 +11745,18 @@
   ],
   "fi-rantalan-sauna-lempaala": [
     {
+      "url": "https://www.lempaala.fi/wp-content/uploads/2018/10/Rakennus-takaa2-681x383.jpg",
+      "source": "https://www.lempaala.fi/hyvinvointi-ja-vapaa-aika/tilat-ja-alueet/vuokrattavat-tilat/saunat/lempoisten-uimala/rantalan-sauna/",
+      "publisher": "Lempäälän kunta",
+      "caption": "Exteriör",
+      "cover": true
+    },
+    {
       "url": "https://www.lempaala.fi/wp-content/uploads/2018/10/Sauna-681x383.jpg",
       "source": "https://www.lempaala.fi/hyvinvointi-ja-vapaa-aika/tilat-ja-alueet/vuokrattavat-tilat/saunat/lempoisten-uimala/rantalan-sauna/",
       "publisher": "Lempäälän kunta",
       "caption": "Bastu",
-      "cover": true
+      "cover": false
     }
   ],
   "fi-roiske-arctic-sauna-retreat-rovaniemi": [
@@ -11645,11 +11959,17 @@
   ],
   "fi-sauna-hermanni-helsinki": [
     {
+      "url": "https://71ec4cce2f.clvaw-cdnwnd.com/326916b610cc2a4e6c1d3a4113e07f47/200000024-15e5315e55/the_feels_1800.jpeg?ph=71ec4cce2f",
+      "source": "https://www.saunahermanni.fi/",
+      "publisher": "Sauna Hermanni",
+      "caption": "Bastun på Sauna Hermanni",
+      "cover": true
+    },
+    {
       "url": "https://71ec4cce2f.clvaw-cdnwnd.com/326916b610cc2a4e6c1d3a4113e07f47/200000032-ede50ede52/tuoli_900.jpeg?ph=71ec4cce2f",
       "source": "https://www.saunahermanni.fi/",
       "publisher": "Sauna Hermanni",
-      "caption": "Omklädningsrum",
-      "cover": true
+      "caption": "Omklädningsrum"
     }
   ],
   "fi-kinkamon-pirtin-savusauna-keuruu": [
@@ -12562,6 +12882,188 @@
         "url": "https://hotellhavsbaden.se/mediabank"
       },
       "cover": false
+    }
+  ],
+  "fi-fressi-clubhouse-uima-allas": [
+    {
+      "url": "https://www.fressi.fi/wp-content/uploads/bb-plugin/cache/fressi_clubhouse_allas-circle.jpg",
+      "source": "https://www.fressi.fi/palvelut/saunat-ja-uima-altaat/",
+      "publisher": "Fressi",
+      "caption": "Simbassäng",
+      "cover": true
+    }
+  ],
+  "fi-norrvallan-uimahalli": [
+    {
+      "url": "https://www.nordicrakennus.fi/wp-content/uploads/2025/02/norrvalla_simhall_01.jpg",
+      "source": "https://www.nordicrakennus.fi/2025/02/22/folkhalsan-norrvallan-uusi-uimahalli-voyri/",
+      "publisher": "Nordic Rakennus",
+      "caption": "Simbassäng",
+      "cover": true
+    }
+  ],
+  "fi-tohlopin-tynnyrisauna-tampere": [
+    {
+      "url": "https://visittampere.fi/wp-content/uploads/2025/10/Visit_Tampere_Tohlopin_tynnyrisauna_Tohloppi_sauna_Winter_Talvi_2020_Laura_Vanzo-39-1.jpg",
+      "source": "https://visittampere.fi/artikkelit/tampereen-kuumimmat-yleiset-saunat",
+      "publisher": "Laura Vanzo / Visit Tampere",
+      "caption": "Bastu",
+      "cover": true
+    }
+  ],
+  "fi-kakola-spa": [
+    {
+      "url": "https://elamys-group2.imgix.net/sites/3/sites/book_turku/2024/07/322A4225-scaled.jpg",
+      "source": "https://bookturku.fi/aktiviteetti/irtiotto-arjesta-kakolan-kylpylassa/",
+      "publisher": "Visit Turku & Archipelago",
+      "caption": "Simbassäng",
+      "cover": true
+    }
+  ],
+  "fi-apparan-rantasauna-hameenlinna": [
+    {
+      "url": "https://cdn.prod.website-files.com/6952d5859244939dba658251/6957a1a2f066353664f70018_apparan-rantasauna%20(2).avif",
+      "source": "https://www.appara.fi/ahveniston-rantasauna",
+      "publisher": "Apparan Elämyskeskus Oy",
+      "caption": "Fasad",
+      "cover": true
+    }
+  ],
+  "fi-halkoniemen-sauna-nokia": [
+    {
+      "url": "https://visitnokia.fi/wp-content/uploads/sites/3/2025/08/Halkoniemen-sauna.jpg",
+      "source": "https://visitnokia.fi/kohteet/halkoniemen-sauna/",
+      "publisher": "Visit Nokia",
+      "caption": "Entré",
+      "cover": true
+    },
+    {
+      "url": "https://visitnokia.fi/wp-content/uploads/sites/3/2025/08/halkonimen-sauna.jpg",
+      "source": "https://visitnokia.fi/kohteet/halkoniemen-sauna/",
+      "publisher": "Visit Nokia",
+      "caption": "Utomhusbad"
+    }
+  ],
+  "fi-elonkierron-savusauna-jokioinen": [
+    {
+      "url": "https://www.elonkierto.fi/wp-content/uploads/2024/07/DJI_0753.jpg",
+      "source": "https://www.elonkierto.fi/savusauna-2/",
+      "publisher": "Elonkierto",
+      "caption": "Bastu",
+      "cover": true
+    }
+  ],
+  "fi-tommolansalmen-rantasauna-mantyharju": [
+    {
+      "url": "https://www.tommolansalmi.fi/vanha_sivusto/images/photoalbum_photos/sauna/IMG_0839_600x900px.jpg",
+      "source": "https://www.tommolansalmi.fi/vanha_sivusto/traditional_sauna_en.html",
+      "publisher": "Lomakeskus Tommolansalmi Oy",
+      "caption": "Bastu",
+      "cover": true
+    }
+  ],
+  "fi-kalettoman-talviuintipaikka-virrat": [
+    {
+      "url": "https://www.virrat.fi/client/virrat/userfiles/0011312761816.jpg",
+      "source": "https://www.virrat.fi/english/activities/hiking-and-nature-trails/off-road-trails/?accordionid=81",
+      "publisher": "Virtain kaupunki",
+      "caption": "Utomhusbad",
+      "cover": true
+    }
+  ],
+  "fi-inra-majan-sauna-hausjarvi": [
+    {
+      "url": "https://www.rinva.fi/@Bin/200168/Avanto.jpeg",
+      "source": "https://www.rinva.fi/inra-maja/kuvia/",
+      "publisher": "Riihimäen Seudun Invalidit ry",
+      "caption": "Avanto"
+    }
+  ],
+  "fi-panoraamasauna-kolari": [
+    {
+      "url": "https://www.ronola.fi/wp-content/uploads/2024/12/Ronolan-savottasauna-talvi-scaled.jpg",
+      "source": "https://www.ronola.fi/",
+      "publisher": "Rönölä",
+      "caption": "Bastu",
+      "cover": true
+    }
+  ],
+  "fi-tommolansalmen-sahkorantasauna-mantyharju": [
+    {
+      "url": "https://www.tommolansalmi.fi/vanha_sivusto/images/photoalbum_photos/sauna/_MG_1984_600x900px.jpg",
+      "source": "https://www.tommolansalmi.fi/vanha_sivusto/sauna_en.html",
+      "publisher": "Lomakeskus Tommolansalmi Oy",
+      "caption": "Bastu",
+      "cover": true
+    }
+  ],
+  "fi-kopparon-saunat-raasepori": [
+    {
+      "url": "https://kopparo.fi/wp-content/uploads/2026/01/sauna.jpg",
+      "source": "https://kopparo.fi/kuvagalleria/",
+      "publisher": "Tammisaaren Kopparö Oy",
+      "caption": "Bastu",
+      "cover": true
+    }
+  ],
+  "fi-holiday-club-vierumaen-kylpyla": [
+    {
+      "url": "https://www.holidayclubresorts.com/globalassets/brand-update-vierumaki/kylpyla-ja-hoidot/4w5a4120.jpg",
+      "source": "https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/vierumaki/kylpyla-ja-hoidot/",
+      "publisher": "holidayclubresorts.com",
+      "caption": "Simbassäng",
+      "cover": true
+    }
+  ],
+  "fi-huovinrinteen-uimahalli": [
+    {
+      "url": "https://www.senaatti.fi/app/uploads/2025/11/7067a07e-ee77-4816-a9e5-48fa6323a030-w_1024_h_680.jpg",
+      "source": "https://www.senaatti.fi/ajankohtaista/uutiset/sakylan-varuskunnan-kuntotalo-peruskorjataan/",
+      "publisher": "Senaatti-kiinteistöt / Puolustusvoimat",
+      "caption": "Säkylän varuskunnan kuntotalon sisäänkäynti",
+      "cover": true
+    }
+  ],
+  "fi-ykslammin-talviuimapaikka-hausjarvi": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Ryttyl%C3%A4_Ykslammen_ranta.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ryttyl%C3%A4_Ykslammen_ranta.jpg",
+      "publisher": "Janne Pelkonen / Wikimedia Commons, CC BY-SA 3.0",
+      "caption": "Ryttylän Ykslammen ranta",
+      "cover": true
+    }
+  ],
+  "fi-helsingin-suomalaisen-yhteiskoulun-uimahalli": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/SYK.jpg/960px-SYK.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:SYK.jpg",
+      "publisher": "Hezzu / Wikimedia Commons, CC BY-SA 4.0",
+      "caption": "Skolbyggnaden där simhallen ligger",
+      "cover": true
+    }
+  ],
+  "fi-klipunkarin-sauna-kustavi": [
+    {
+      "url": "https://visitkustavi.fi/wp-content/uploads/2020/08/IMG_20190513_170641-scaled.jpg",
+      "source": "https://visitkustavi.fi/kohde/klipunkarin-sauna/",
+      "publisher": "Visit Kustavi",
+      "caption": "Bastubyggnaden vid Klipunkari strand",
+      "cover": true
+    },
+    {
+      "url": "https://visitkustavi.fi/wp-content/uploads/2020/08/IMG_20200813_155631-scaled.jpg",
+      "source": "https://visitkustavi.fi/kohde/klipunkarin-sauna/",
+      "publisher": "Visit Kustavi",
+      "caption": "Samlingsrummet i bastustugan"
+    }
+  ],
+  "fi-konneveden-terapia-allas": [
+    {
+      "url": "https://varaus.asio.fi/kokvar/tilakuvat/konnevesi/241014164501_img20241014wa0009.jpg",
+      "source": "https://varaus.asio.fi/onlinekalenteri/konnevesi/guest.php?kt=tila&laji=Liikunta&sijainti=%2A&ctila=126",
+      "publisher": "Konneveden kunta",
+      "caption": "Terapibassängen i Konnevesi servicecenter på Maijankuja 2",
+      "cover": true
     }
   ]
 }

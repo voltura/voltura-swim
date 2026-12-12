@@ -29,7 +29,7 @@ test("Outdoor facts retain reviewed details without asserting availability after
   assert.match(k.visit.notes.join(" "),/Lastenaltaaseen ei ole esteetöntä pääsyä/u);
   assert.equal(k.amenities.cafe.available,true);
   assert.equal(k.amenities.divingTower.available,true);
-  assert.equal(k.amenities.gym.available,null);
+  assert.equal(k.amenities.gym.available,true);
   assert.match(u.visit.notes.join(" "),/50 metrin pääallas.*allashissillä.*Erillistä esteetöntä pukutilaa ei ole/u);
   assert.match(u.visit.notes.join(" "),/tavoite on avata Uimastadion 9\.5\.2027, mutta avauspäivää ei ole vahvistettu/u);
   assert.equal(u.amenities.gym.available,true);

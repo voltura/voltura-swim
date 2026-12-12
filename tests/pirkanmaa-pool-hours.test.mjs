@@ -172,6 +172,6 @@ test("Exceptions-only seed beyond the edition still blocks Pirkanmaa replacement
     assert.ok(section.exceptions.some(e=>e.from==="2027-01-05"&&e.kind===kind&&e.unconfirmed),kind);
   const valkeSection=find(bootstrapped,valke.id).sections[0];
   assert.equal(valkeSection.hours.length,2);
-  for(const kind of ["swim","entry"])
-    assert.ok(valkeSection.exceptions.some(e=>e.from==="2027-01-05"&&e.kind===kind&&e.unconfirmed),kind);
+  // 5.1 eve follows normal schedules per the anchored holiday rule.
+  assert.ok(!valkeSection.exceptions.some(e=>e.from==="2027-01-05"));
 });

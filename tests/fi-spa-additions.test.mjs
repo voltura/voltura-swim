@@ -445,3 +445,15 @@ test("Järvisydän relaxArea is anchored on the Finnish spa page, earlier proof 
   applySpaFilters(rule, section, html(rule, body), "2026-12-12T12:00:00Z");
   assert.equal(section.amenities.relaxArea.source.checkedAt, checkedAt);
 });
+
+test("Vierumäki public swim excludes guest-only weekend hour",()=>{
+  const body = "Olet myös tervetullut kylpylään päiväkäynnille vaikket majoittuisikaan hotellissa. Aukioloajat Kylpylä on avoinna joka päivä klo 10–21. Lauantaisin ja sunnuntaisin kylpylä on majoittuville vieraille sekä omistajille auki myös klo 9–10. Lauantaisin kylpylässä on yleensä vilkkainta klo 12–16. Allasosasto suljetaan 30 minuuttia ennen kylpylän sulkeutumisaikaa. Jouluna ja välipäivinä kylpylä on auki normaalien aukioloaikojen mukaan, paitsi 25.12.2026 majoittujille klo 9-21 ja muille vierailijoille klo 10-21.";
+  const route = spaAdditions.find(v=>v.id==="fi-holiday-club-vierumaen-kylpyla");
+  const html = '<title>Vierumäki kylpylä ja hoidot | Vierumäki | Holiday Club | Holiday Club</title><link rel="canonical" href="'+route.url+'"><main>'+body+'</main>';
+  const parsed = route.parse(html,{url:route.url,checkedAt:"2026-12-12T12:00:00Z"},route.id);
+  assert.deepEqual(parsed.hours[0].week,Array(7).fill([{start:600,end:1230}]));
+  assert.deepEqual(parsed.exceptions.map(e=>e.from),["2026-12-23","2027-01-01","2027-01-06"]);
+  assert.ok(parsed.exceptions.every(e=>e.unconfirmed));
+  assert.throws(()=>route.parse(html.replace("klo 9–10","klo 8–10"),{url:route.url,checkedAt:"2026-12-12T12:00:00Z"},route.id),/guest-only|Changed/);
+  assert.throws(()=>route.parse(html.replace("Jouluna ja välipäivinä","Jouluna"),{url:route.url,checkedAt:"2026-12-12T12:00:00Z"},route.id),/Changed/);
+});
