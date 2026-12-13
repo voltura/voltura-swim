@@ -683,6 +683,24 @@
   },
   {
     "id": "duveholmshallens-simhall",
+    "visitPages": [
+      {
+        "url": "https://www.katrineholm.se/kommun-och-politik/sa-arbetar-kommunen/tillganglighet.html#h-Duveholmshallen",
+        "title": "Tillgänglighet på Duveholmshallen",
+        "selector": ".sv-text-portlet-content:has(> #h-Duveholmshallen) > h3, .sv-text-portlet-content:has(> #h-Duveholmshallen) > p, .sv-text-portlet-content:has(> #h-Duveholmshallen) > ul > li",
+        "requiredText": "^Duveholmshallen$",
+        "rules": [
+          {
+            "pattern": "^Särskild handikappentré[.] Du hittar entrén knappt 10 meter till höger om huvudingången[.]$",
+            "text": "Tillgänglig entré finns knappt tio meter till höger om huvudingången."
+          },
+          {
+            "pattern": "^I simhallen har vi flexibla omklädningsrum[.].*Det flexibla omklädningsrummet måste du förboka innan ditt besök[.]",
+            "text": "Ett enskilt omklädningsrum kan användas med ledsagare. Förboka rummet via receptionen."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://www.katrineholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/sportcentrum-anlaggningar-och-hallar/simhallen.html",
       "keys": ["cafe"],
@@ -30108,6 +30126,7 @@
     "contactSelector": "main .sg-hittaplatser__contact-unit dd:has(> a[href^='mailto:'])",
     "contactSourceOnly": true,
     "reservationOnly": true,
+    "amenities": ["sauna"],
     "district": "Styrsö",
     "address": "Svante Orells Väg 14",
     "location": [
@@ -30124,11 +30143,12 @@
     ],
     "visit": {
       "notes": [
-        "Simhallen hyrs ut efter förbokning. Den är stängd under juni, juli och augusti."
+        "Simhallen hyrs ut efter förbokning. Den är stängd under juni, juli och augusti.",
+        "Göteborgs Stads inventering visar bastu vid omklädningen. Ingen separat offentlig bastutid är publicerad."
       ],
       "links": [
         {
-          "title": "Tillgänglighet på Styrsö simhall",
+          "title": "Bastu och tillgänglighet på Styrsö simhall",
           "url": "https://www.t-d.se/sv/TD3/Avtal/Goteborgs-stad/Styrso-simhall/"
         }
       ]
@@ -37040,6 +37060,7 @@
     "operator": "Västerviks kommun",
     "municipalityCode": "0883",
     "format": "vastervikSwim",
+    "hoursCalendarUrl": "https://www.vastervik.se/Uppleva-och-gora/Ung-i-kommunen/lovaktiviteter/jullov-i-simhallen/",
     "url": "https://www.vastervik.se/simhall",
     "hoursUrl": "https://www.vastervik.se/Uppleva-och-gora/Idrott-motion-och-friluftsliv/Simhall-badhus/oppettider2/",
     "factsUrl": "https://www.vastervik.se/Uppleva-och-gora/Idrott-motion-och-friluftsliv/Simhall-badhus/bassanger-och-vattenrutschbana/",

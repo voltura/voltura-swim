@@ -2474,7 +2474,7 @@ function parseSummerHalf($, venue, source, today) {
     text: "Stängt för säsongen", url: source.url } };
 }
 
-function parseVastervikSwim($, _venue, source, today) {
+function parseVastervikSwim($, venue, source, today, holidayPage, previousSection) {
   const main = $("main");
   const rows = lines($, main.find("p,li"));
   // The deviations heading is an h2, so it is not among the p/li rows —
@@ -2562,7 +2562,49 @@ function parseVastervikSwim($, _venue, source, today) {
     if (date < validFrom || date > validTo || holidayDatesSeen.has(date)) continue;
     for (const group of [swim, entry]) exceptions.push({ from: date, to: date, label: group.label, kind: group.kind, unconfirmed: true });
   }
-  return { hours: [swim, entry], exceptions };
+  const supplemental = [];
+  const confirmedDates = new Set();
+  if (holidayPage && heading(holidayPage, "^Bada i Västerviks simhall$").length) {
+    const holidayReview = [...new Set(lines(holidayPage, holidayPage("main p, main span")))]
+      .flatMap(row => row.match(/^Sidan senast granskad den (\d{1,2} \p{L}+ 20\d{2})$/iu)?.[1] ?? []);
+    const edition = holidayReview.length === 1 && dateOf(holidayReview[0], today);
+    if (edition && edition <= today && Number(edition.slice(0, 4)) === seasonYear && edition.slice(5, 7) === "12") {
+      const expectedWeek = new Map();
+      for (const month of ["December", "Januari"]) {
+        for (const row of lines(holidayPage, heading(holidayPage, "^" + month + "$").next("ul").children("li"))) {
+          const m = /^([\p{L}]+) (\d{1,2}) (december|januari) klockan (\d{1,2}[.:]\d{2})\s*[–-]\s*(\d{1,2}[.:]\d{2})$/iu.exec(row);
+          if (!m || m[3].toLowerCase() !== month.toLowerCase()) continue;
+          const date = dateOf(m[2] + " " + m[3], today, seasonYear + Number(month === "Januari"));
+          const windows = clockRanges(m[4] + "–" + m[5]);
+          if (!date || date < today || date < seasonYear + "-12-19" || date > (seasonYear + 1) + "-01-12" ||
+              weekdays[weekday(date)] !== m[1].toLowerCase() || windows?.length !== 1 ||
+              exceptions.some(row => row.from === date)) continue;
+          const ordinary = swim.week[weekday(date)];
+          if (ordinary.some(w => w.restricted)) continue;
+          if (expectedWeek.has(date)) { expectedWeek.set(date, null);continue; }
+          expectedWeek.set(date, windows);
+        }
+      }
+      for (const [date, windows] of expectedWeek) {
+        const ordinary = swim.week[weekday(date)];
+        if (!windows) continue;
+        confirmedDates.add(date);
+        if (JSON.stringify(windows) === JSON.stringify(ordinary)) continue;
+        addOverride(exceptions, swim, date, windows);
+        addOverride(exceptions, entry, date, lastEntry(windows));
+        supplemental.push({ from: date, to: date, text: "Avvikande öppettider enligt jullovsschemat.", url: venue.hoursCalendarUrl });
+      }
+    }
+  }
+  if (previousSection && venue.hoursCalendarUrl) {
+    const retained = previousSection.notices?.filter(note => note.url === venue.hoursCalendarUrl &&
+      note.from === note.to && note.from >= today && !confirmedDates.has(note.from) && !exceptions.some(row => row.from === note.from)) ?? [];
+    for (const note of retained) {
+      exceptions.push(...previousSection.exceptions.filter(row => row.from === note.from && row.to === note.to));
+      supplemental.push(note);
+    }
+  }
+  return { hours: [swim, entry], exceptions, notices: supplemental };
 }
 
 function parseVastervikResort($, _venue, source, today) {
@@ -9404,6 +9446,22 @@ function sigtunaFritidscenterHours($, swim, source, today) {
 }
 
 function parseWeekSpans($, venue, source, today) {
+  const venueAge = venue.id === "midgardsbadet" && lines($, $("main p")).map(row =>
+    /^\*?Endast vuxna från (\d{1,2}) år på anläggningen på onsdagar och fredagar klockan (\d{1,2}[.:]\d{2}\s*[–-]\s*\d{1,2}[.:]\d{2})[.]$/iu.exec(row)).find(Boolean);
+  const ageWindow = venueAge && clockRanges(venueAge[2])?.[0];
+  const applyVenueAge = (windows, day) => {
+    if (!ageWindow || (day !== 2 && day !== 4)) return windows;
+    return windows?.flatMap(window => {
+      const start = Math.max(window.start, ageWindow.start), end = Math.min(window.end, ageWindow.end);
+      if (start >= end) return [window];
+      const note = [window.note, "Från " + venueAge[1] + " år"].filter(Boolean).join("; ");
+      return [
+        ...(window.start < start ? [{ ...window, end: start }] : []),
+        { ...window, start, end, restricted: true, note },
+        ...(window.end > end ? [{ ...window, start: end }] : []),
+      ];
+    }) ?? windows;
+  };
   const hours = venue.groups.map(spec => {
     const rows = tableRows($, weekSpanTable($, spec)).slice(1).map(([label, range = ""]) =>
       label.replace(/\btill\b/iu, "–").replaceAll("*", "") + " " + range);
@@ -9411,7 +9469,7 @@ function parseWeekSpans($, venue, source, today) {
     if (spec.sparse && (!week.some(day => day?.length) || rows.some(row => !parseWeek([row]).some(day => day !== null)))) {
       throw new Error("Incomplete public timetable for " + spec.label);
     }
-    const group = makeGroup(spec, week.map(day => restrictPoolWindows(spec.sparse ? day ?? [] : day, spec.restriction)), source);
+    const group = makeGroup(spec, week.map((day, i) => applyVenueAge(restrictPoolWindows(spec.sparse ? day ?? [] : day, spec.restriction), i)), source);
     group.notes.push(...spec.notes ?? []);
     return group;
   });
