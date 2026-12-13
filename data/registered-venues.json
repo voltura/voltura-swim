@@ -40719,6 +40719,7 @@
   {
     "id": "vaggabadet",
     "visitPages": [
+      {"url":"https://vaggabadet.karlshamn.se/aktiviteter/bad-motionssim/priser-bad/","title":"Väggabadets tillägg för relax och vattenpass","selector":"main article.main-article > .the_content_div > p","requiredText":"^Här hittar du prislista för bad 31 augusti[-–]31 december 2026[.]$","validTo":"2026-12-31","rules":[{"pattern":"^Relax 40 kr$","text":"Relax kostar 40 kr extra enligt taxan som gäller till 31 december 2026."},{"pattern":"Entréavgift, årskort eller Actic-medlemskap samt 10 kronor/gång tillkommer för alla våra vattenpass[.]","text":"Vattenpass kostar 10 kr extra med badentré, årskort eller Actic-medlemskap enligt taxan som gäller till 31 december 2026."}]},
       {
         "url": "https://vaggabadet.karlshamn.se/bra-att-veta/tillganglighet/",
         "title": "Tillgänglighet på anläggningen",
