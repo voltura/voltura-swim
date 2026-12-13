@@ -692,7 +692,6 @@ export async function refreshStockholmHolidayActivities(section, previous, fetch
 }
 
 export async function refreshStockholmFacilityAmenities(section, previous, fetchOfficial, trySource, checkedAt) {
-  await refreshStockholmHolidayActivities(section, previous, fetchOfficial, trySource, checkedAt);
   if (section.id === "nytorpsbadet" && !section.amenities.cafe) {
     const kiosk = await trySource(nytorpsbadetPark, async () => {
       const $ = load(await fetchOfficial(nytorpsbadetPark));

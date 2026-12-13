@@ -64,7 +64,7 @@ test("The optional VANN and Smögen gallery views cannot replace existing card c
 
 
 test("Andrum removes only the disputed outdoor temperature and retains an agreed marked value through outages", async () => {
-  const id = "akersberg-andrum-spa", v = select(id), main = v.url, sister = v.factsUrl;
+  const id = "akersberg-andrum-spa", v = select(id), main = v.url;
   const site = (url, t) => wrap(url, '<main><div data-id="cf424cd"><p>Inomhuspool 35°</p><p>Utomhuspool ' + t + '°</p></div></main>');
   const make = () => ({ id, pools: structuredClone(v.pools), visit: { notes: [], links: [] } });
   const a = make(), [inside, outside] = a.pools;
