@@ -1064,7 +1064,9 @@ test("Harads requests its event calendar from the start of the current Stockholm
   const section = await read("");
   assert.deepEqual(hoursFor(section, section.hours[0], date), [{ start: 1020, end: 1170 }]);
   assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-04"), []);
-  assert.deepEqual(hoursFor(section, section.hours[0], monday),
+  assert.deepEqual(hoursFor(section, section.hours[0], monday), []);
+  assert.equal(section.hours[1].label, "Motionssim");
+  assert.deepEqual(hoursFor(section, section.hours[1], monday),
     [{ start: 540, end: 600, restricted: true, note: "Motionssim för personer över 18 år" }]);
   assert.equal(hoursFor(section, section.hours[0], "2026-12-08"), null);
   const incomplete = await read(article("Badhuset har öppet", "2026-12-04"));

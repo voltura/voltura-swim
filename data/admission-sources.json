@@ -1442,7 +1442,15 @@
   "fellingsbrobadet": [
     {
       "url": "https://www.visitlindesberg.se/se--gora/natur-och-friluftsliv/badplatser/fellingsbrobadet",
-      "title": "Priser och badentré"
+      "title": "Badentré 2026",
+      "selector": "ul:has(> li:contains(\"Barn upp till 7 år\")):has(> li:contains(\"Vuxna\"))",
+      "match": "Ungdom 8 - 18 år och pensionärer",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^(?:Barn upp till 7 år|Ungdom 8|Vuxna\\b)",
+      "requiredPriceRows": 3,
+      "validFrom": "2026-03-31",
+      "validTo": "2026-12-31"
     }
   ],
   "filborna-arena": [
@@ -4680,7 +4688,15 @@
   "rorholmsbadet": [
     {
       "url": "https://www.rorholmsbadet.se/services/pool/",
-      "title": "Dagspass och badentré"
+      "title": "Dagspass och badentré",
+      "selector": "p:contains(\"Priser dagspass\")",
+      "match": "Priser dagspass:",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^•\\s*(?:13\\+ år: \\d+ kr|Familj, 4 personer: \\d+ kr)$",
+      "requiredPriceRows": 2,
+      "retainLastGoodOnFailure": true
     }
   ],
   "rosengardsbadet": [
@@ -4871,7 +4887,14 @@
   "segevangsbadet": [
     {
       "url": "https://www.skran.se/sida/?ID=281670",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "table:has(td:contains(\"Vuxen (18 o äldre)\"))",
+      "match": "Vuxen (18 o äldre)",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^(?:Vuxen \\(18 o äldre\\)|Ungdom 12[-–]17 år|Barn 4[-–]11 år) [-–] \\d+ kr$",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
     }
   ],
   "sigtuna-fritidscenter": [
@@ -5020,6 +5043,18 @@
       "priceRows": "^Entr[éè] (?:Vuxen|Rabatterad|Ungdom|Barn)"
     }
   ],
+  "skonhetsfabriken-the-treat": [
+    {
+      "url": "https://skonhetsfabriken.se/spa",
+      "title": "Spaentré utan paket",
+      "heading": "Priser",
+      "rows": "h3",
+      "prices": true,
+      "priceRows": "^(?:Måndag-Torsdag|Fredag-Söndag)",
+      "requiredPriceRows": 2,
+      "retainLastGoodOnFailure": true
+    }
+  ],
   "skonviks-varmbad": [
     {
       "url": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/skonviks-varmbad/",
@@ -5138,6 +5173,19 @@
       "rows": "tr",
       "validFrom": "2025-07-01",
       "priceRows": "^(?:Barn|Ungdom|Student|Vuxen|Senior|Sjuk)\\b"
+    }
+  ],
+  "sonjas-camping-pool": [
+    {
+      "url": "https://sonjascamping.se/pool/",
+      "title": "Badentré 2026",
+      "heading": "Prislista",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^(?:Familj 2 vuxna \\+ max 3 barn per dag|1 vuxen person per dag|1 barn per dag under 15 år) - \\d+:-$",
+      "requiredPriceRows": 3,
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
     }
   ],
   "sorredsbadet": [
@@ -5578,7 +5626,15 @@
   "tangabadet": [
     {
       "url": "https://www.tangahed.se/aktiviteter/pool/",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "p:contains(\"Entrén kostar\")",
+      "match": "bosatta i Vårgårda kommun",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^Entrén kostar \\d+\\s*kr/person",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true
     }
   ],
   "tanumstrand-spa-horisont": [
@@ -5813,6 +5869,20 @@
       "url": "https://ostragoinge.se/download/18.2341b7fc19bdfb93f8d80ad/1768999606242/KFS%2060%20-%20Taxa%20f%C3%B6r%20lokalhyra%20entr%C3%A9%20och%20aktivitet%20i%20kommunens%20idrotts-%20och%20fritidsanl%C3%A4ggningar%20-%20r%C3%A4tt%20version.pdf#page=2",
       "title": "Priser och badentré",
       "format": "pdf"
+    }
+  ],
+  "vattenlekpark-grodis": [
+    {
+      "url": "https://www.bjorkbacken.se/sv/vattenlekpark-grodis-i-vimmerby",
+      "title": "Heldagsbad 2026",
+      "selector": "main p:has(strong:contains(\"Heldagsbad\"))",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Under 2 år:|2 år och uppåt:|Pensionär:|4–5 personer:)",
+      "requiredPriceRows": 4,
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
     }
   ],
   "willow-noory-spa": [
