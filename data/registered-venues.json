@@ -4651,7 +4651,18 @@
   },
   {
     "id": "gustavsbergsbadet",
-    "visitPages": [
+    "visitPages": [{
+      "url": "https://www.varmdo.se/gustavsbergsbadet/oppettider.4.4e920ca319618e167edfb9a.html",
+      "title": "Relaxens avvikande tider den 18 december",
+      "validTo": "2026-12-18",
+      "rules": [
+        {
+          "selector": "li:contains('18/12 - Relaxavdelningen öppen'),p:contains('18/12 - Relaxavdelningen öppen')",
+          "pattern": "^18/12\\s*[–-]\\s*Relaxavdelningen öppen 06:15\\s*[–-]\\s*17:00$",
+          "text": "18 december: Relaxavdelningen är öppen 06.15–17.00. Detta gäller inte simhallens övriga avdelningar."
+        }
+      ]
+    },
       {
         "url": "https://www.varmdo.se/gustavsbergsbadet/badalek.4.4e920ca319618e167edfc3f.html",
         "title": "Besöksregler för äventyrsbadet",
@@ -13480,7 +13491,17 @@
         ]
       }
     ],
-    "visitPages": [
+    "visitPages": [{
+      "url": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet/infor-ditt-besok/fragor-och-svar",
+      "title": "Hela badet stormar i 25-metersbassängen",
+      "rules": [
+        {
+          "selector": "p:contains('Då tar vi bort alla linor')",
+          "pattern": "^På helger och lov har vi något vi kallar för.*klockan 12-15 i 25-metersbassängen[.] Då tar vi bort alla linor.*i mån av plats[.]$",
+          "text": "På helger och lov tas alla banlinor bort i 25-metersbassängen kl. 12–15 för lek. Motionssimning sker då i mån av plats utan egen bana."
+        }
+      ]
+    },
       {
         "url": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet/infor-ditt-besok",
         "title": "Säkerhetsregler på Lundbybadet",
@@ -23550,7 +23571,19 @@
   },
   {
     "id": "vattenpalatset-vanersborg",
-    "visitPages": [
+    "visitPages": [{
+      "url": "https://vanersborg.se/uppleva-och-gora/vattenpalatset/startsida/om-vattenpalatset",
+      "title": "Vattenrutschkanor på Vattenpalatset",
+      "selector": "main h1, h1:contains('Vattenpalatset')",
+      "requiredText": "(?:Fakta om |Om )?Vattenpalatset",
+      "rules": [
+        {
+          "selector": "ul:has(li:contains('Vattenrutschkanor')):has(li:contains(Vattenpist)) > li",
+          "pattern": "^Vattenrutschkanor$",
+          "text": "Vattenpalatset har vattenrutschkanor och en separat vattenpist."
+        }
+      ]
+    },
       {
         "url": "https://nordicwellness.se/klubbar/gym-i-vanersborg/vanersborg-vanerparken/",
         "title": "Separat gym",
