@@ -23519,18 +23519,6 @@
   },
   {
     "id": "eksjo-simhall",
-    "amenitiesPages": [
-      {
-        "url": "https://eksjo.se/kultur-och-fritid/idrott-och-motion/simhall",
-        "selector": "main p:contains('kommer babysim att återgå')",
-        "keys": [
-          "babysim"
-        ],
-        "evidence": {
-          "babysim": "^Från och med hösten 2025 kommer babysim att återgå till Eksjö Sim- och livräddningssällskap"
-        }
-      }
-    ],
     "visitPages": [
       {
         "url": "https://eksjo.se/kultur-och-fritid/idrott-och-motion/simhall",
@@ -25661,16 +25649,6 @@
       }]
     }],
     "amenitiesPages": [
-      {
-        "url": "https://vetlanda.se/kampanjsida/bad--gym/bada/simskola/anmalan-och-tider-for-babysim-och-simskola",
-        "selector": "#h-Vetlanda + table td p:contains('Babysim 3-6 månader')",
-        "keys": [
-          "babysim"
-        ],
-        "evidence": {
-          "babysim": "^Babysim (?:3-6|7-12) månader"
-        }
-      },
       {
       "url": "https://vetlanda.se/kampanjsida/bad--gym/vara-anlaggningar/vetlanda-badhus",
       "keys": ["relaxArea", "cafe"],
@@ -36544,16 +36522,6 @@
   {
     "id": "familjebadet-savsjo",
     "amenitiesPages": [
-      {
-        "url": "https://savsjo.se/kultur-och-fritid/familjebadet/simkurser/babysim.html",
-        "selector": "main h1:contains('Babysim')",
-        "keys": [
-          "babysim"
-        ],
-        "evidence": {
-          "babysim": "^Babysim$"
-        }
-      },
       {
         "url": "https://savsjo.se/kultur-och-fritid/familjebadet/relaxbad.html",
         "keys": ["relaxArea", "hotTub"],
