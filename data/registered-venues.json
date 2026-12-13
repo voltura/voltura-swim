@@ -20477,6 +20477,34 @@
     "visitPages": [
       {
         "url": "https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter/utbud/simhall",
+        "title": "Bassängdjup och besöksregler på Örnahallen",
+        "selector": "html:has(head link[rel=canonical][href='https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter/utbud/simhall']) main h1",
+        "requiredText": "^Simhall$",
+        "rules": [
+          {
+            "selector": "#svid12_2bdce350187f95311abd07 p",
+            "pattern": "^Den stora simbassängen .*25 meter lång med ett maxdjup om 3,4 meter\\.$",
+            "text": "Stora bassängen är som djupast 3,4 meter."
+          },
+          {
+            "selector": "#svid12_5a2a35a4188b9e66871a8315 p",
+            "pattern": "^Den lilla simbassängen .*maxdjupet är 0,7 meter\\.$",
+            "text": "Lilla bassängen är som djupast 0,7 meter."
+          },
+          {
+            "selector": "#svid12_2bdce350187f95311abd37 li",
+            "pattern": "^Till skåpen används eget hänglås\\. Hänglås finns att köpa i receptionen\\.$",
+            "text": "Ta med hänglås till skåpet eller köp ett i receptionen."
+          },
+          {
+            "selector": "#svid12_2bdce350187f95311abd37 li",
+            "pattern": "^Barn som använder blöja ska ha babysimbyxa som går att dra åt eller badblöja för att få bada\\.$",
+            "text": "Barn som använder blöja behöver åtdragbar babysimbyxa eller badblöja."
+          }
+        ]
+      },
+      {
+        "url": "https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter/utbud/simhall",
         "title": "Tillgänglighet på Örnahallens simhall",
         "rules": [
           {
@@ -39333,6 +39361,24 @@
     "id": "holjebadet",
     "visitPages": [
       {
+        "url": "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet/trivselregler",
+        "title": "Entré och vuxenansvar i Holjebadet",
+        "selector": "html:has(head link[rel=canonical][href='/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet/trivselregler']) main h1",
+        "requiredText": "^Trivselregler$",
+        "rules": [
+          {
+            "selector": "#svid12_40e6d5df184b9175cb16306 p",
+            "pattern": "^Inträde betalas av alla som vistas i utrymmena\\.",
+            "text": "Alla som vistas i simhallen betalar entré, även åskådare."
+          },
+          {
+            "selector": "#svid12_40e6d5df184b9175cb16306 p",
+            "pattern": "\\bVi har en gräns på max 3 barn per simkunnig badande vuxen\\.",
+            "text": "Högst tre barn per simkunnig vuxen som badar med barnen."
+          }
+        ]
+      },
+      {
         "url": "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet/priser",
         "title": "Tillägg för infraröd bastu",
         "selector": "main h1",
@@ -40034,7 +40080,30 @@
       "keys": ["cafe"],
       "evidence": { "cafe": "^Poolcaféet ligger precis i anslutning till Parkenbadet\\." }
     },
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://parkenzoo.se/infor-besoket/fragor-svar/",
+        "title": "Parkering och servicehundar vid Parkenbadet",
+        "selector": "html:has(head link[rel=canonical][href='https://parkenzoo.se/infor-besoket/fragor-svar/']) h1",
+        "requiredText": "^Frågor & Svar$",
+        "rules": [
+          {
+            "selector": "p:contains('ta med oss hunden'):contains('Parkenbadet')",
+            "pattern": "^Nej, det är dessvärre inte tillåtet att ha med sig något husdjur till Parken Zoo, varken till djurparken, nöjesparken eller Parkenbadet\\.$",
+            "text": "Husdjur är inte tillåtna på Parkenbadet."
+          },
+          {
+            "selector": "p:contains('Servicehundar i arbete')",
+            "pattern": "^Servicehundar i arbete är välkomna\\.",
+            "text": "Parken Zoo välkomnar servicehundar i arbete."
+          },
+          {
+            "selector": "p:contains('Aimo Park'):contains('köpcentret intill')",
+            "pattern": "\\bAimo Park: en vid huvudentrén \\(med begränsat antal platser\\) och en större vid badet\\..*köpcentret intill har egna parkeringar med egna parkeringsregler\\.$",
+            "text": "Den större av Parken Zoos två parkeringar ligger vid badet. Köpcentrets parkering har egna regler."
+          }
+        ]
+      },{
       "url": "https://parkenzoo.se/infor-besoket/fragor-svar/",
       "title": "Parkbiljett och bad",
       "selector": "p:contains(\"Vad ingår i en dagsentré?\")",
