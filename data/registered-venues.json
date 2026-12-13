@@ -40096,6 +40096,7 @@
   {
     "id": "vasterviks-simhall",
     "visitPages": [
+      {"url":"https://www.vastervik.se/Uppleva-och-gora/Idrott-motion-och-friluftsliv/Simhall-badhus/Prislista/","title":"Separat relaxentré i Västerviks simhall","rules":[{"selector":"main .editor-content p, main .editor-content li, main .editor-content tr","pattern":"^Relaxavdelningen\\s*\\(Från 18 år\\)\\s*85 kronor[.]?$","text":"Separat relaxentré: 85 kr, från 18 år."}]},
       {
         "url": "https://www.vastervik.se/Uppleva-och-gora/Idrott-motion-och-friluftsliv/Simhall-badhus/trivselregler/",
         "title": "Trivsel och säkerhet i Västerviks simhall",
@@ -40109,7 +40110,9 @@
             "selector": "main li:contains('Barn som inte kan simma får aldrig')",
             "pattern": "^Barn som inte kan simma får aldrig vistas i någon bassäng utan att du som vuxen badar",
             "text": "Barn som inte kan simma ska ha en vuxen med sig i vattnet."
-          }
+          },
+          {"selector":"main .editor-content li","pattern":"^Blöjbarn ska använda tättslutande badbyxa och badblöja[.]","text":"Barn som använder blöja ska ha tättslutande badbyxa och badblöja."},
+          {"selector":"main .editor-content li","pattern":"^I simhallen finns flytredskap att låna\\b","text":"Simhallen lånar ut flytredskap. Barn behöver fortfarande hållas under uppsikt."}
         ]
       },
       {
@@ -40143,7 +40146,8 @@
           "heading": "Lilla Viken",
           "pattern": "^Lilla Viken passar de allra yngsta barnen upp till sex år som vill leka, plaska och bada\\.",
           "text": "Lilla Viken är ett lekbad för barn upp till sex år."
-        }
+        },
+          {"heading":"Vattenrutschbana","pattern":"Vår supersnabba vattenrutschbanan är hela 55 meter.*Barn under 7 år är välkomna att åka tillsammans med en vuxen[.]","text":"Vattenrutschbanan är 55 meter lång. Barn under sju år åker med en vuxen."}
       ]
     }],
     "poolTemperatures": {
