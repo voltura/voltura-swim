@@ -13348,5 +13348,18 @@
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       }
     }
+  ],
+  "orno-batvarvs-bastu": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Orn%C3%B6_b%C3%A5tvarv_bastu_20260628_36.jpg/960px-Orn%C3%B6_b%C3%A5tvarv_bastu_20260628_36.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Orn%C3%B6_b%C3%A5tvarv_bastu_20260628_36.jpg",
+      "publisher": "Salgo60 / Wikimedia Commons",
+      "caption": "Ornö båtvarvs flytande bastu i Brunnsviken",
+      "cover": true,
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    }
   ]
 }

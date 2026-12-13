@@ -62546,5 +62546,47 @@
       ]
     },
     "photoSources": []
+  },
+  {
+    "id": "orno-batvarvs-bastu",
+    "name": "Ornö Båtvarvs bastu",
+    "operator": "Ornö Båtvarv",
+    "municipalityCode": "0136",
+    "format": "factsOnly",
+    "requiredSourceHeading": "Ornö",
+    "requiredText": "där det finns små campingstugor, gästhamn, en Microbutik och ett litet café. Dessutom finns bastu och cyklar att hyra.",
+    "url": "https://www.stockholmarchipelagotrail.com/sv/section/etapp-orno/",
+    "factsUrl": "https://orno.se/service-upplevelser/service/",
+    "district": "Ornö",
+    "address": "Brunnsviken vid Lättinge, Ornö",
+    "location": [
+      59.0351018,
+      18.3741679
+    ],
+    "environment": "indoor",
+    "pools": [],
+    "amenities": [
+      "sauna"
+    ],
+    "visit": {
+      "notes": [
+        "Bastun vid Ornö Båtvarv kan hyras av besökare. Fråga båtvarvet om pris, tider och bokning."
+      ],
+      "links": [
+        {
+          "title": "Kontakta Ornö Båtvarv",
+          "url": "https://www.ornobatvarv.se/gasthamn/"
+        },
+        {
+          "title": "Se läget på Stockholm Archipelago Trails karta",
+          "url": "https://map.stockholmarchipelagotrail.com/en?id=sat:poi:gmwge"
+        },
+        {
+          "title": "Ornö Skärgård om båtvarvets service",
+          "url": "https://orno.se/service-upplevelser/service/"
+        }
+      ]
+    },
+    "photoSources": []
   }
 ]

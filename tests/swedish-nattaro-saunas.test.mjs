@@ -70,3 +70,26 @@ test("Landsort large sauna price is for the private group, not the small sauna o
   assert.equal(facilityThumbnails(first).get(id)?.url,reviewed[id][0].url);
   assert.equal(gallery(first[0])[0].source,reviewed[id][0].source);
 });
+
+test("Ornö boatyard sauna uses visitor hire evidence, not the harbour's hours", async () => {
+  const id = "orno-batvarvs-bastu", venue = venues.find(v=>v.id===id);
+  const html = `<head><link rel="canonical" href="${venue.url}"></head><main><h1>Ornö</h1>
+   <p>Längst in i Brunnsviken, i närheten av Lättinge finns Ornö Båtvarv ${venue.requiredText}</p></main>`;
+  const evaluate = async (reader,prior=[]) => (await importRegistered(
+    reader,safe,{facilities:structuredClone(prior)},"2026-12-13T04:30:01Z","2026-12-13",
+  )).filter(f=>f.id===id);
+  const first = await evaluate(async url=>url===venue.url?html:unavailable());
+  assert.equal(first.length,1);
+  const section=first[0].sections[0];
+  assert(section.amenities.sauna.available);
+  assert.deepEqual(section.hours,[]);
+  assert.equal(section.closure,undefined);
+  assert.equal(section.reservationOnly,undefined);
+  assert(section.visit.notes.some(n=>n.includes("kan hyras av besökare")));
+  assert.deepEqual(await evaluate(async url=>url===venue.url?html.replace(venue.url,"https://example.test/"):unavailable()),[]);
+  assert.deepEqual(await evaluate(unavailable,first),first);
+  assert.deepEqual(missingVenuePhotos([],first,reviewed),[]);
+  applyReviewedPhotos(first,reviewed);
+  assert.equal(facilityThumbnails(first).get(id)?.url,reviewed[id][0].url);
+  assert.equal(gallery(first[0])[0].source,reviewed[id][0].source);
+});
