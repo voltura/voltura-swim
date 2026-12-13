@@ -49027,7 +49027,8 @@
       {
         "name": "Liten sittpool utomhus",
         "kind": "leisure"
-      }
+      },
+      { "name": "Bubbelpool", "kind": "leisure" }
     ],
     "amenities": [
       "sauna",
@@ -49065,6 +49066,17 @@
             "caption": "Inomhusbadet på Söderköpings Brunn"
           }
         ]
+      },
+      {
+        "url": "https://sbrunn.se/spa/",
+        "publisher": "Söderköpings Brunn",
+        "images": [
+          {
+            "url": "https://sbrunn.se/wp-content/uploads/2022/07/Bastu-1.jpg",
+            "preview": "https://sbrunn.se/wp-content/uploads/2022/07/Bastu-1-400x217.jpg",
+            "caption": "Bastu på Söderköpings Brunn"
+          }
+        ]
       }
     ],
     "spaDayHours": {
@@ -49090,6 +49102,25 @@
       }
     ],
     "visitPages": [
+      {
+        "url": "https://sbrunn.se/spa/",
+        "title": "Tillgång för dagbesökare",
+        "selector": "h1",
+        "requiredText": "^Spa & wellness$",
+        "rules": [
+          {
+            "selector": "main p:contains('Ej boende')",
+            "lineCount": 2,
+            "pattern": "^Ej boende Ingår: entré samt lån av handduk, kimono och tofflor[.]$",
+            "text": "Spaentré utan övernattning inkluderar handduk, kimono och tofflor."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Barn mellan 5-12 år välkomna alla dagar mellan kl 08:00-16:00[.]$",
+            "text": "Barn 5–12 år välkomnas kl. 08.00–16.00 inom spats ordinarie öppettider."
+          }
+        ]
+      },
       {
         "url": "https://sbrunn.se/spa/",
         "title": "Åldersgräns för spa",
@@ -57672,6 +57703,20 @@
     "id": "vann-spa",
     "visitPages": [
       {
+        "url": "https://www.vann.se/spa/pooler/",
+        "title": "Separat sommarentré till utomhuspoolen",
+        "selector": "h1",
+        "requiredText": "^Pooler$",
+        "rules": [
+          {
+            "selector": ".wpb_wrapper p",
+            "lineCount": 3,
+          "pattern": "^Öppen sommartid juni-augusti[.]\\s+Önskar man endast besöka utomhuspoolen kostar det 149 kr för vuxen och 79 kr för barn[.] Gäller i mån av plats[.]$",
+            "text": "Publicerad sommarentré till stora utomhuspoolen: 149 kr för vuxna och 79 kr för barn, juni–augusti i mån av plats. Gäller enbart utomhuspoolen."
+          }
+        ]
+      },
+      {
         "url": "https://www.vann.se/spa/dagspa/aftonlyx/",
         "title": "Aftonlyx: kvällspaket",
         "selector": "html:has(head link[rel=canonical][href=\"https://www.vann.se/spa/dagspa/aftonlyx/\"]) .wpb_wrapper p:contains(\"Charkbricka\")",
@@ -57754,7 +57799,12 @@
         "kind": "leisure"
       },
       {"name":"Varma utomhuskällor","kind":"leisure","quantity":2},
-      {"name":"Plaskpool vid sommarbadet","kind":"leisure"}
+      {"name":"Plaskpool vid sommarbadet","kind":"leisure"},
+      { "name": "Skogspoolen", "kind": "leisure" },
+      { "name": "Blompoolen", "kind": "leisure" },
+      { "name": "Djävulens gryta", "kind": "leisure" },
+      { "name": "Ispoolen", "kind": "leisure" },
+      { "name": "Himmelspoolen", "kind": "leisure" }
     ],
     "amenities": [
       "relaxArea"
@@ -57784,6 +57834,16 @@
           {
             "url": "https://www.vann.se/wp-content/uploads/2019/04/Natur.jpg",
             "caption": "Utomhuspoolen med utsikt mot Gullmarsfjorden"
+          }
+        ]
+      },
+      {
+        "url": "https://www.vann.se/spa/",
+        "publisher": "VANN Spa Hotell & Konferens",
+        "images": [
+          {
+            "url": "https://www.vann.se/wp-content/uploads/2019/04/spa-1200x800-_MG_3553.jpg",
+            "caption": "Inomhuspoolen på VANN Spa"
           }
         ]
       }
@@ -62504,6 +62564,23 @@
   },
   {
     "id": "badhotellet-tranas-spa",
+    "visitPages": [
+      {
+        "url": "https://badhotellet.com/dagspapaket/",
+        "title": "Jullovsdagsspa för barn och familjer",
+        "selector": "html:has(head meta[property='article:modified_time'][content^='2026-12-']) main h2",
+        "requiredText": "^Dagspa för barn under lovet$",
+        "validTo": "2026-12-29",
+        "rules": [
+          {
+            "selector": "main .wp-block-media-text__content:has(h2:contains('Dagspa för barn under lovet')) p",
+            "lineCount": 8,
+            "pattern": "^29 december 695 kr/vuxen 400 kr/barn [(]3-14 år[)] Dagspa Inklusive Badhotellets Sparitual 895 kr/vuxen 595 kr/barn [(]8-14 år[)] Tider Dagspa kl[.] 12-16$",
+            "text": "Förbokat familjedagspa 29 december 2026 kl. 12.00–16.00. Ordinarie lovpaket: 695 kr per vuxen och 400 kr per barn 3–14 år. Paket med sparitual säljs separat."
+          }
+        ]
+      }
+    ],
     "poolTemperatures": {
       "url": "https://badhotellet.com/mer-om-vart-spa/",
       "selector": "html:has(head link[rel=canonical][href=\"https://badhotellet.com/mer-om-vart-spa/\"]) main .wp-block-cover__inner-container p > strong:contains(\"gradiga pool\")",
@@ -63415,6 +63492,21 @@
       "valueOnly": true
     },
     "visitPages": [
+      {
+        "url": "https://akersberg.se/andrum/spa-basturitualer/",
+        "title": "Aufgussafton våren 2027",
+        "selector": "main [data-id='d99d839'] p",
+        "requiredText": "^Under våren 2027 bjuder vi in till tre exklusiva söndagskvällar[.]",
+        "validTo": "2027-04-04",
+        "rules": [
+          {
+            "selector": "main [data-id='27088b1'] a.elementor-toggle-title, main [data-id='61cb08a'] p",
+            "lineCount": 5,
+            "pattern": "^31 januari: Tema - Stillhet 28 februari: Tema - Sång 4 april: Tema - Grönskande kraft Tid: 16[.]00-18[.]30 Pris: 395kr/person & tillfälle$",
+            "text": "Förbokad Aufgussafton 31 januari, 28 februari och 4 april 2027, kl. 16.00–18.30. 395 kr per person och tillfälle. Detta är ett separat bastuprogram."
+          }
+        ]
+      },
       {
         "url": "https://akersberg.se/kontakt/",
         "title": "Vad som ingår vid spabesöket",
