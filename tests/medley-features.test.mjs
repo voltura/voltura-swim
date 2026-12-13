@@ -460,3 +460,36 @@ test("Harjagersbadet reports only the exact relax and family-area closure", () =
   assert.equal(result.hours[0].week[1][0].start, 540);
   assert.equal(medleyHours(load(html.replace('/harjagersbadet/', '/annan-anlaggning/')), holidaySite, date, checkedAt).notices.length, 0);
 });
+
+
+test("Hjortensbergsbadet keeps the relax cold pool and staff-assisted water entry separate", async () => {
+  const homepage = "https://www.medley.se/hjortensbergsbadet/";
+  const access = homepage + "tillgaenglighetsinformation/";
+  const names = Array.from({ length: 12 }, (_, i) => "fixture-" + i);
+  const directory = '<div class="region"><h4>Stor-Stockholm</h4>' + names.map(id => '<a href="/' + id + '/">' + id + '</a>').join("") + '</div><div class="region"><h4>Övriga Sverige</h4><a href="/hjortensbergsbadet/">Hjortensbergsbadet</a></div>';
+  const swim = '<h4>Till badhuset</h4><ul><li><p>Vid behov finns vår höj/sänkbara stol för dig som behöver assistans ner i bassäng. Be personalen om hjälp.</p></li>' +
+    '<li><p>I vår relax har vi bubbelpool, bastu,fuktbastu och kallpool med 13 grader i.</p></li></ul>';
+  const changing = '<h4>Till omklädningsrummen</h4><p>kombi-omklädningsrummet utrustat med dusch, skåp, duschstol, toalett</p>';
+  const refresh = async (guide, previous) => {
+    const {venues} = await importMedley(async url => {
+      if (url.endsWith("/vara-anlaggningar/")) return directory;
+      if (url === homepage) return site([], homepage);
+      if (url === homepage + "oppettider/") return week;
+      if (url === access && guide !== undefined) return '<link rel="canonical" href="' + access + '"><main><h1>Tillgänglighetsinformation Hjortensbergsbadet</h1>' + guide + '</main>';
+      throw new Error("Source unavailable");
+    }, async (_label, run) => { try { return await run(); } catch { return undefined; } }, previous, previous ? date + "T13:00Z" : checkedAt, date);
+    return venues.find(x => x.id === "medley-hjortensbergsbadet");
+  };
+  const initial = await refresh(changing + swim);
+  const section = initial.sections[0];
+  const cold = section.pools.find(x => x.name === "Kallpool i relaxavdelningen");
+  assert.deepEqual(cold, {name:"Kallpool i relaxavdelningen",kind:"leisure",temperature:[13,13],temperatureSource:{url:access,checkedAt}});
+  assert.equal(section.amenities.accessible.available,true);
+  assert(section.visit.notes.some(x => x.includes("höj- och sänkbara stolen")));
+  assert(!section.pools.some(p => p !== cold && p.temperature?.includes(13)));
+  const previous = { facilities: [initial] };
+  assert.deepEqual((await refresh(undefined, previous)).sections[0].pools.find(x => x.name === cold.name), cold);
+  assert.deepEqual((await refresh(changing, previous)).sections[0].pools.find(x => x.name === cold.name), cold);
+  const updated = (await refresh(changing + swim.replace("13 grader","14 grader"), previous)).sections[0];
+  assert.deepEqual(updated.pools.filter(x => x.name === cold.name).map(pool => pool.temperature), [[14,14]]);
+});

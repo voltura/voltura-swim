@@ -103,6 +103,12 @@ const poolAccessibility = {
     title: "Tillgänglighetsinformation Hjortensbergsbadet",
     pattern: /kombi-omklädningsrummet utrustat med dusch, skåp, duschstol, toalett/iu,
     summary: "Kombi-omklädningsrummet har dusch, duschstol och toalett för besökare som behöver assistans eller avskild dusch.",
+    visitorDetails: [{
+      heading: "Till badhuset",
+      pattern: /^Vid behov finns vår höj\/sänkbara stol för dig som behöver assistans ner i bassäng[.] Be personalen om hjälp[.]$/u,
+      summary: "Be personalen om hjälp med den höj- och sänkbara stolen för att komma ner i vattnet.",
+    }],
+    relaxColdPool: true,
   },
   jarfallabadet: {
     title: "Tillgänglighetsinformation Järfällabadet",
@@ -1281,7 +1287,7 @@ async function collectMyrsjoOpening(section, today, fetchOfficial, trySource) {
   });
 }
 
-function readMedleyAccessibilityGuide(url, { title, heading, pattern, checks = [{ heading, pattern }], summary, changingRoom, visitorDetails = [], outdoorSummary }, fetchOfficial, trySource) {
+function readMedleyAccessibilityGuide(url, { title, heading, pattern, checks = [{ heading, pattern }], summary, changingRoom, visitorDetails = [], outdoorSummary, relaxColdPool }, fetchOfficial, trySource) {
   return trySource(url, async () => {
     const page = load(await fetchOfficial(url));
     if (page("link[rel=canonical]").attr("href") !== url || normal(page("main h1").text()).toLocaleLowerCase("sv") !== title.toLocaleLowerCase("sv")) {
@@ -1295,7 +1301,11 @@ function readMedleyAccessibilityGuide(url, { title, heading, pattern, checks = [
     const changing = changingRoom?.pattern.test(changingLines.join(" ")) ? changingRoom.summary : "";
     const details = confirmed || changing ? visitorDetails.flatMap(({ heading, pattern, summary }) =>
       facilityPageText(page, heading).some(line => pattern.test(line)) ? [summary] : []) : [];
+    const cold = relaxColdPool ? [...new Set(facilityPageText(page, "Till badhuset"))].flatMap(line =>
+      /^I vår relax har vi bubbelpool, bastu,? ?fuktbastu och kallpool med (\d{1,2}) grader i[.]$/iu.exec(line)?.[1] ?? []) : [];
+    const coldTemperature = cold.length === 1 && Number(cold[0]) > 0 && Number(cold[0]) < 30 ? Number(cold[0]) : undefined;
     return {
+      coldTemperature,
       description: [confirmed && summary, changing, ...details].filter(Boolean).join(" "),
       outdoor: outdoorSummary && { description: confirmed ? outdoorSummary : "" },
     };
@@ -1315,6 +1325,18 @@ async function collectMedleyPoolAccessibility(venue, sections, previous, sourceU
     return;
   }
   applyAccessibilityGuide(section, prior, url, checkedAt, guide);
+  if (source.relaxColdPool) {
+    const name = "Kallpool i relaxavdelningen";
+    const backedBySource = pool => pool.name === name && pool.temperatureSource?.url === url;
+    const known = section.pools.findIndex(backedBySource);
+    const other = section.pools.some(pool => !backedBySource(pool) && /kallpool/i.test(pool.name));
+    const last = prior?.pools?.find(backedBySource);
+    const confirmed = guide?.coldTemperature;
+    const pool = confirmed && !other ? { name, kind: "leisure", temperature: [confirmed, confirmed], temperatureSource: { url, checkedAt } } : undefined;
+    if (known >= 0 && pool) section.pools[known] = pool;
+    else if (known < 0 && !other && (pool ?? last)) section.pools.push(pool ?? last);
+    if (section.poolCount !== undefined) section.poolCount = Math.max(section.poolCount, section.pools.length);
+  }
   if (outdoor && source.outdoorSummary) applyAccessibilityGuide(outdoor, priorOutdoor, url, checkedAt, guide?.outdoor);
 }
 
