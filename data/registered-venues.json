@@ -31289,6 +31289,18 @@
   },
   {
     "id": "brickebackens-bad",
+    "amenitiesPages": [
+      {
+        "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/eyrabadet.html",
+        "selector": "main .or-sibling-pages a[href=\"/kultur--fritid/fritid--aktiviteter/badanlaggningar/brickebackens-bad.html\"] > p",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Här finns bad, bollhall, solarium, Actic gym och café[.]$"
+        }
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/brickebackens-bad.html",
       "keys": ["sauna", "gym", "classes"],
@@ -41769,6 +41781,16 @@
     "amenitiesPage": { "url": "https://vara.se/varabadhus/varabadhus/varabadhus.1304.html", "accessibilityGuide": { "pattern": "^Portabel lift finns till flertalet pooler\\. Detta kräver att badgästen har en medföljande ledsagare/assistent\\b" } },
     "amenitiesPages": [
       {
+        "url": "https://vara.se/varabadhus/simskola/simskolavarabadhus.1311.html",
+        "heading": "Babysim",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Babysim är för barn yngre än två år som badar tillsammans med en vuxen[.]"
+        }
+      },
+      {
         "url": "https://vara.se/varabadhus/motionssimochvattengymnastik/gym.1316.html",
         "keys": ["gym"],
         "evidence": {"gym": "^Actic driver det moderna gymmet i Vara badhus\\."}
@@ -41892,6 +41914,18 @@
     "directory": "https://vara.se/varabadhus/varabadhus.1186.html",
     "format": "datedLimeparkCalendar",
     "id": "nastegardsbadet",
+    "amenitiesPages": [
+      {
+        "url": "https://vara.se/varabadhus/matochdryck.1236.html",
+        "heading": "Mat och dryck på Nästegårdsbadet",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "Vi säljer också dryck, glass och godis[.]"
+        }
+      }
+    ],
     "poolTemperatures": {
       "url": "https://vara.se/varabadhus/varabadhus/nastegardsbadet.1305.html",
       "prefixes": {
@@ -61645,13 +61679,13 @@
     "id": "hagabadet-drottningtorget",
     "spaAmenityPages": [
       {
-        "url": "https://www.hagabadet.se/hagabadets-oaser/hagabadet-drottningtorget/",
-        "selector": "main .wp-block-mild-wrapper-link-block:has(> h3:contains('Spa-bar'))",
+        "url": "https://www.hagabadet.se/utbud/spa/spa-drottningtorget/",
+        "selector": "main p:contains(\"smoothie\"):contains(\"lounge\")",
         "keys": [
           "cafe"
         ],
         "evidence": {
-          "cafe": "Är du sugen på en härlig smoothie eller något annat läskande finns det i vår lounge\\."
+          "cafe": "Är du sugen på en härlig smoothie eller något annat läskande finns det i vår lounge[.]"
         }
       },
       {
