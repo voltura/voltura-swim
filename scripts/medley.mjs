@@ -1499,6 +1499,43 @@ async function collectRamdalenVisitorAccess(venue, section, prior, fetchOfficial
   if (!section.visit.links.some(link => link.url === url)) section.visit.links.push({ title: "Tillgänglighet på Ramdalens Sportcenter", url });
 }
 
+async function collectHarjagersbadetMultibassanger(venue, section, prior, facts, fetchOfficial, trySource) {
+  const url = venue.url + "tillganglighetsinformation/";
+  const names = ["Multibassäng 1", "Multibassäng 2"];
+  const note = "Multibassäng 1 och 2 har lyftplattformar. Be personalen om hjälp.";
+  const title = "Multibassänger och tillgänglighet på Harjagersbadet";
+  const evidence = await trySource(url, async () => {
+    const page = load(await fetchOfficial(url));
+    if (page("link[rel=canonical]").attr("href") !== url ||
+      normal(page("main h1").text()) !== "Tillgänglighetsinformation Harjagersbadet") throw new Error("Unrecognized Harjagersbadet guide");
+    const lines = visitorInfoLines(page);
+    return {
+      inventory: lines.some(line => /^Bassängerna består av 25 m bassäng, Multibassäng 1 och 2, bubbelpool samt barnpoolområde\b/iu.test(line)),
+      lift: lines.some(line => /^Direkt via FLEX, når du Multibassäng 1 som är utrustad med lyftplan .*Även 25 m bassängen och Multibassäng 2 har lyftplan[.]$/iu.test(line)),
+    };
+  });
+  const sourcedBefore = prior?.visit?.links.some(link => link.title === title && link.url === url);
+  const retained = !evidence && sourcedBefore;
+  if (evidence && !evidence.inventory && !facts && sourcedBefore) {
+    // When the ordinary facts page is unavailable, the caller copies prior pools. A successful
+    // authoritative guide can retract only these two identifiable guide-only inventory items.
+    section.pools = section.pools.filter(pool => !names.includes(pool.name) || Object.keys(pool).length !== 1);
+    if (section.poolCount !== undefined) section.poolCount = section.pools.length;
+  }
+  const existing = section.pools.some(pool => /\bmultibassäng/iu.test(pool.name));
+  if (!existing) {
+    const pools = evidence?.inventory ? names.map(name => ({ name }))
+      : retained ? prior.pools.filter(pool => names.includes(pool.name)).map(pool => ({ ...pool })) : [];
+    section.pools.push(...pools);
+    if (section.poolCount !== undefined) section.poolCount = Math.max(section.poolCount, section.pools.length);
+  }
+  if ((evidence?.inventory && evidence.lift) || (retained && prior.visit.notes.includes(note))) section.visit.notes.push(note);
+  if (evidence?.inventory || retained) {
+    // This link also identifies the source of the two structured inventory entries on a subsequent outage.
+    section.visit.links.push({ title, url });
+  }
+}
+
 export async function importMedley(fetchOfficial, trySource, previous, stamp, today) {
   const old = new Map((previous?.facilities ?? []).filter(facility => facility.operator === "Medley" && !municipalSwimming.has(facility.id.replace(/^medley-/u, ""))).map(facility => [facility.id, facility]));
   const [roster, sitemap] = await Promise.all([
@@ -1555,6 +1592,9 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
             section.visit.notes.push(admission);
             if (!section.visit.links.some(link => link.url === url)) section.visit.links.push({ title: "Inför ditt besök", url });
           }
+        }
+        if (venue.id === "harjagersbadet") {
+          await collectHarjagersbadetMultibassanger(venue, updated.sections[0], prior?.sections[0], facts, fetchOfficial, trySource);
         }
         if (venue.id === "ramdalens-sportcenter") {
           await collectRamdalenVisitorAccess(venue, updated.sections[0], prior?.sections[0], fetchOfficial, trySource);

@@ -621,3 +621,34 @@ test("Safiren confirms lane allocation separately from physical lanes and keeps 
   assert.deepEqual(outage.hours, section.hours);
   assert.deepEqual(wrong.hours, section.hours);
 });
+
+test("Harjagersbadet collects two named multipools but never publishes them as public swim sessions", async () => {
+  const home = "https://www.medley.se/harjagersbadet/", access = home + "tillganglighetsinformation/";
+  const ids = Array.from({ length: 12 }, (_, i) => "fixture-" + i);
+  const roster = '<div class="region"><h4>Stor-Stockholm</h4>' + ids.map(id => '<a href="/' + id + '/">' + id + '</a>').join("")
+    + '</div><div class="region"><h4>Övriga Sverige</h4><a href="/harjagersbadet/">Harjagersbadet</a></div>';
+  const list = "Bassängerna består av 25 m bassäng, Multibassäng 1 och 2, bubbelpool samt barnpoolområde med attraktioner och rutschkanor";
+  const lifts = "Direkt via FLEX, når du Multibassäng 1 som är utrustad med lyftplan för att man via särskild rullstol kan ta sig ner i bassängerna. "
+    + "Du behöver säga till om assistans från personalen för att nyttja dessa lyftplan. Även 25 m bassängen och Multibassäng 2 har lyftplan.";
+  const refresh = (mode, previous) => importMedley(async url => {
+    if (url.endsWith("/vara-anlaggningar/")) return roster;
+    if (url === home) return site([], home);
+    if (url === home + "oppettider/") return week;
+    if (url === access && mode !== "down") return '<link rel="canonical" href="' + (mode === "wrong" ? home : access)
+      + '"><main><h1>Tillgänglighetsinformation Harjagersbadet</h1><p>' + (mode === "changed" ? "Övriga bassänger." : list) + "</p><p>" + lifts + "</p></main>";
+    throw new Error("Source unavailable");
+  }, async (url, run) => {
+    if (url.includes("/fixture-")) return;
+    try { return await run(); } catch { return undefined; }
+  }, previous, checkedAt, date);
+  const original = await refresh("valid");
+  const section = original.venues[0].sections[0];
+  const picks = v => v.venues[0].sections[0].pools.filter(pool => /^Multibassäng/u.test(pool.name));
+  const previous = { facilities: original.venues };
+  assert.deepEqual(picks(original), [{ name: "Multibassäng 1" }, { name: "Multibassäng 2" }]);
+  assert.deepEqual(picks(await refresh("wrong")), []);
+  assert.deepEqual(picks(await refresh("changed", previous)), []);
+  assert.deepEqual(picks(await refresh("down", previous)), picks(original));
+  assert.deepEqual(section.hours, (await refresh("wrong")).venues[0].sections[0].hours);
+  assert.ok(!section.hours.some(group => /^Multibassäng/u.test(group.label)));
+});
