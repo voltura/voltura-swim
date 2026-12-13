@@ -6698,5 +6698,28 @@
       "prices": true,
       "lineBreakRows": true
     }
+  ],
+  "viitalize-spa-ulriksdal": [
+    {
+      "url": "https://www.viitalize.se/",
+      "title": "Priser för Spa & Gym Entré",
+      "selector": "html:has(head link[rel=canonical][href=\"https://www.viitalize.se/\"]) .uvc-heading:has(> .uvc-main-heading > h2:contains(\"Opening Hours and Prices\")) > .uvc-sub-heading",
+      "match": "Priser för Spa & Gym Entré",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^(?:Måndag[\\s–-]+Torsdag|Fredag[\\s–-]+Söndag) \\d+ sek$"
+    }
+  ],
+  "jarvsobaden-spa": [
+    {
+      "url": "https://www.jarvsobaden.se/spa/",
+      "title": "Dagspa för icke boende",
+      "prices": true,
+      "selector": "[data-id=\"dec99e3\"]",
+      "match": "Spapaket för icke boende",
+      "rows": "h4,p",
+      "priceRows": "^Spapaket för icke boende: \\d+:-$",
+      "terms": "^Vänligen ring eller mejla oss för att boka vårt spa[.]$"
+    }
   ]
 }

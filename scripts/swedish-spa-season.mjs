@@ -426,7 +426,7 @@ function parseVanaSpa($, venue, source, today, _supportingPage, previousSection)
     { hours: [borlangeDaySpa($, venue, source, group) ?? group], exceptions };
 }
 
-function parseElementsGoteborg($, venue, source, today, faq) {
+function parseElementsGoteborg($, venue, source, today, faq, prior) {
   if (!faq || !lines(faq, faq("main p")).some(row => /Vi tar emot dropin i mån av plats/iu.test(row))) {
     throw new Error("Missing Elements Göteborg drop-in terms");
   }
@@ -440,23 +440,36 @@ function parseElementsGoteborg($, venue, source, today, faq) {
   if (!week.some(day => day.length)) throw new Error("Missing Elements Göteborg spa hours");
   const group = makeGroup(venue.groups[0], week, source);
   const exceptions = [];
-  const closed = rows.map(row => row.match(/Stängt (\d{1,2})-(\d{1,2}) (\p{L}+)/u)).find(Boolean);
-  if (closed) {
-    const from = dateOf(closed[1] + " " + closed[3], today);
-    const to = dateOf(closed[2] + " " + closed[3], today);
-    if (!from || !to) throw new Error("Invalid Elements Göteborg holiday closure");
-    for (let date = from; date <= to; date = addDays(date, 1)) addOverride(exceptions, group, date, []);
-  }
-  const altered = rows.map(row => row.match(/^(\p{L}+) (\d{1,2})\/(\d{1,2}): Öppet (\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/u)).find(Boolean);
-  if (altered) {
-    const date = dateOf(altered[2] + "/" + altered[3], today);
-    const intervals = clockRanges(altered[4]);
-    if (!date || !intervals?.length || weekday(date) !== weekdays.indexOf(altered[1].toLowerCase())) {
-      throw new Error("Invalid Elements Göteborg holiday hours");
+  const closureRows = rows.filter(row => /\bStängt \d{1,2}-\d{1,2} \p{L}+/u.test(row));
+  const changedRows = rows.filter(row => /^\p{L}+ \d{1,2}\/\d{1,2}:/u.test(row));
+  if (closureRows.length || changedRows.length) {
+    const metadata = $('meta[property="article:modified_time"]');
+    const published = metadata.length === 1 && metadata.attr("content")?.match(/^(20\d{2})-12-(\d{2})T/u);
+    if (!published || closureRows.length > 1 || changedRows.length > 1 ||
+      $('link[rel="canonical"]').attr("href") !== source.url || source.url !== "https://elementsspa.co/goteborg/besok/" ||
+      published[0].slice(0, 10) > today) throw Error("Missing Elements Göteborg holiday edition");
+    const closed = closureRows[0]?.match(/^(?:OBS! )?Stängt (\d{1,2})-(\d{1,2}) december[.]?$/u);
+    if (closureRows.length) {
+      const from = closed && dateOf(closed[1] + "/12", today, published[1]);
+      const to = closed && dateOf(closed[2] + "/12", today, published[1]);
+      if (!from || !to || from > to || Number(closed[1]) < 20 || Number(closed[2]) - Number(closed[1]) > 7 ||
+        Number(closed[1]) < Number(published[2])) throw Error("Invalid Elements Göteborg holiday closure");
+      for (let date = from; date <= to; date = addDays(date, 1)) if (date >= today) addOverride(exceptions, group, date, []);
     }
-    addOverride(exceptions, group, date, intervals);
+    if (changedRows.length) {
+      const altered = changedRows[0].match(/^(\p{L}+) ([1-7])\/1: Öppet (\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})[.]?$/u);
+      const date = altered && dateOf(altered[2] + "/1", today, Number(published[1]) + 1);
+      const intervals = altered && clockRanges(altered[3]);
+      if (!date || !intervals?.length || weekday(date) !== weekdays.indexOf(altered[1].toLowerCase())) {
+        throw Error("Invalid Elements Göteborg holiday hours");
+      }
+      if (date >= today) addOverride(exceptions, group, date, intervals);
+    }
   }
-// NOTE (2026-12-10, held): the seed keeps reservationOnly for these
+  if (prior?.exceptions.some(row => row.from >= today && !exceptions.some(item => item.from === row.from))) {
+    throw Error("Missing previously verified Elements Göteborg holiday override");
+  }
+  // NOTE (2026-12-10, held): the seed keeps reservationOnly for these
   // bookable day spas, as do the already-wired Sense Spa and Wellbox.
   // Dropping the flag is a product decision for Joakim; flip it by
   // removing reservationOnly from the seed entries and returning

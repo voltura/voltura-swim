@@ -194,7 +194,8 @@ test("Batch D: Vana Spa parser fails closed without an hours block", async () =>
 
 test("Batch D: Elements Spa Göteborg reads spa hours with the drop-in FAQ", async () => {
   const venue = await batchDVenue("elements-spa-karlatornet");
-  const html = `<main><link rel="canonical" href="https://elementsspa.co/goteborg/besok/">` +
+  const html = `<meta property="article:modified_time" content="2026-12-04T09:43:42+00:00">` +
+    `<main><link rel="canonical" href="https://elementsspa.co/goteborg/besok/">` +
     `<p>När du inte bor på hotellet eller i Karlatornet kan du boka spaentré.</p>` +
     `<h2>Öppettider</h2><p>Måndag: Endast på förfrågan</p><p>Tisdag-torsdag: 13.30-20.30</p>` +
     `<p>Fredag-lördag: 10.30-21.30</p><p>Söndag: 11.00-18.00</p>` +
@@ -213,6 +214,12 @@ test("Batch D: Elements Spa Göteborg reads spa hours with the drop-in FAQ", asy
   assert.deepEqual(hoursFor(section, group, "2026-12-24"), []);
   assert.deepEqual(hoursFor(section, group, "2026-12-25"), []);
   assert.deepEqual(hoursFor(section, group, "2027-01-01"), [{ start: 690, end: 1110 }]);
+  const later = parseRegistered(venue, html, undefined, "2027-12-13", "2027-12-13T04:30:00Z",
+    undefined, section, faq).sections[0];
+  assert.deepEqual(later.exceptions, []);
+  assert.deepEqual(later.hours[0].week, group.week);
+  assert.throws(() => parseRegistered(venue, html.replace("article:modified_time", "wrong-date"), undefined, batchDToday,
+    batchDCheckedAt, undefined, section, faq), /Missing Elements Göteborg holiday edition/u);
 });
 
 test("Batch D: Rooftop Spa Landskrona does not publish an unqualified Strawberry facility envelope", async () => {

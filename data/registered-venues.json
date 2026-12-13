@@ -40073,6 +40073,19 @@
     "directory": "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar",
     "reservationOnly": true,
     "id": "tibro-badhus",
+    "amenitiesPages": [
+      {
+        "url": "https://www.tibro.se/Kultur-fritid-och-idrott/Simskolor1/",
+        "selector": "main .article-editor p:contains(\"Simskolan kommer bedrivas i badhuset\")",
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "^Simskolan kommer bedrivas i badhuset med start vecka 11 och avslut vecka 21 med uppehåll vid påsk \\(2027\\)$"
+        },
+        "validTo": "2027-05-30"
+      }
+    ],
     "name": "Tibro badhus",
     "format": "factsOnly",
     "url": "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar/badhuset/",
@@ -50174,6 +50187,16 @@
     "id": "elements-spa-karlatornet",
     "spaAmenityPages": [
       {
+        "url": "https://clarionhotelkarlatornet.try.be/items/69b7ea9974cf764d43059c3f/yoga",
+        "selector": "html:has(head link[rel=\"canonical\"][href=\"https://clarionhotelkarlatornet.try.be/items/69b7ea9974cf764d43059c3f/yoga\"]):has(body h1:contains(\"Yoga\")) .prose p",
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "^Elements Spa is offering two yogaclasses on fridays, starting the 17th of april[.]$"
+        }
+      },
+      {
         "url": "https://elementsspa.co/goteborg/faq/",
         "keys": [
           "sauna",
@@ -59298,6 +59321,20 @@
       ]
     },
     "spaAmenityPages": [
+      {
+        "url": "https://www.viitalize.se/",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.viitalize.se/\"]) .uvc-heading:has(> .uvc-main-heading > h2:contains(\"Opening Hours and Prices\")) > .uvc-sub-heading:has(> p:contains(\"I din Spa & Gym entré ingår\"))",
+        "keys": [
+          "cafe",
+          "babysim"
+        ],
+        "evidence": {
+          "cafe": "^Vi bjuder alltid på kaffe, te, vatten och frukt[.]?$"
+        },
+        "unavailableEvidence": {
+          "babysim": "^Vi älskar barn men vi har 16-årsgräns för spa och gym och välkomnar barn i åldrarna 3[–-]15 år lördagar och söndagar 09[.]00[–-]11[.]00[.]?$"
+        }
+      },
       {
         "url": "https://www.viitalize.se/",
         "keys": [
