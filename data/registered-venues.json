@@ -8430,6 +8430,31 @@
   },
   {
     "id": "amals-simhall",
+    "visitPages": [
+      {
+        "url": "https://amal.se/uppleva-och-gora/idrott-friluftsliv-och-lek/simhall/om-anlaggningen",
+        "title": "Rutschkanor och bastur",
+        "selector": "main h2, main p",
+        "requiredText": "^Leklandskapet Inkariket$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "Bassängen går från 70 cm på grundaste delen till 90 cm på den djupaste delen[.] Bassängen har en mindre rutschkana[.]",
+            "text": "Undervisningsbassängen har en mindre rutschkana."
+          },
+          {
+            "selector": "main p",
+            "pattern": "Torrbastu finns både på herr- och damsidan, och vid varmbassängen där den är gemensam",
+            "text": "Torrbastu finns i omklädningsrummen och en gemensam torrbastu vid varmbassängen."
+          },
+          {
+            "selector": "main p",
+            "pattern": "Ångbastun hittar du i hörnet på kortsidan av 25-metersbassängen",
+            "text": "Ångbastun ligger vid 25-metersbassängens kortsida."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://amal.se/uppleva-och-gora/idrott-friluftsliv-och-lek/simhall/mat-och-dryck",
       "keys": ["cafe"],
@@ -8458,6 +8483,7 @@
       {
         "name": "25-metersbassäng",
         "length": 25,
+        "depth": [1, 1.8],
         "temperature": [
           28,
           28
@@ -8466,6 +8492,7 @@
       },
       {
         "name": "Undervisningsbassäng",
+        "depth": [0.7, 0.9],
         "temperature": [
           30,
           30
