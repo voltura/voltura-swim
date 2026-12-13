@@ -1,3 +1,4 @@
+import { collectTinnerbacksbadetVisitorRules } from "./tinnerbacksbadet-visitor-rules.mjs";
 import { collectTinnerbacksbadetMeet } from "./tinnerbacksbadet-meet.mjs";
 import { collectTinnerbacksbadetChristmas } from "./tinnerbacksbadet-christmas.mjs";
 import { logarangsWinterHours } from "./logarangs-winter-hours.mjs";
@@ -1524,6 +1525,7 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
         }
         if (venue.id === "tinnerbacksbadet") {
           await collectTinnerbacksbadetMeet(updated.sections[0], prior?.sections[0], today, fetchOfficial, trySource);
+          await collectTinnerbacksbadetVisitorRules(updated.sections[0], prior?.sections[0], today, fetchOfficial, trySource);
           await collectTinnerbacksbadetChristmas(updated.sections[0], prior?.sections[0], today, {
             opening: hours, sitemap, fetchOfficial, trySource,
           });
