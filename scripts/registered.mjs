@@ -19453,8 +19453,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     }
   }
   if (venue.id === "sundbybergs-simhall") {
-    const cafeUrl = published("link[rel=canonical]").attr("href");
-    if (heading(published, "^Kaféet och receptionens öppettider$").length && cafeUrl === source.url) {
+    if (heading(published, "^Kaféet och receptionens öppettider$").length) {
       section.amenities.cafe = { available: true, source };
     } else if (previousSection?.amenities.cafe) {
       section.amenities.cafe = previousSection.amenities.cafe;
