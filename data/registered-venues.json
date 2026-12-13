@@ -5078,6 +5078,16 @@
   },
   {
     "id": "mala-simhall",
+    "amenitiesPages": [{
+      "url": "https://www.mala.se/media/gbgfozlb/nyhetsbrev-februari.pdf#page=4",
+      "pdfPage": 4,
+      "keys": [
+        "sauna"
+      ],
+      "evidence": {
+        "sauna": "Renoveringen av simhallens omklädningsrum och bastu är nu färdigställd"
+      }
+    }],
     "name": "Malå simhall",
     "operator": "Malå kommun",
     "municipalityCode": "2418",
@@ -8690,9 +8700,20 @@
   },
   {
     "id": "vita-sandars-poolbad",
+    "visitPages": [{
+      "url": "https://vitasandarscamping.se/aktiviteter/poolomrade/",
+      "title": "Dagbesök vid Vita Sandars pool",
+      "selector": "p:contains(\"Entré till poolområdet kostar\")",
+      "rules": [
+        {
+          "pattern": "gå in och ut som man vill under hela dagen \\(barn 0[–-]3 år går in gratis\\)",
+          "text": "Dagsbiljetten gäller hela dagen med återinträde. Barn 0–3 år går in gratis."
+        }
+      ]
+    }],
     "amenitiesPages": [
       {
-        "url": "https://vitasandarscamping.se/aktiviteter-pa-anlaggningen-och-i-dalsland/poolomrade/",
+        "url": "https://vitasandarscamping.se/aktiviteter/poolomrade/",
         "keys": ["cafe"],
         "evidence": {"cafe": "I direkt anslutning till poolområdet ligger också uteserveringen"}
       }
@@ -8702,7 +8723,7 @@
     "operator": "Vita Sandars Camping AB",
     "format": "datedVitaSandarsPool",
     "environment": "outdoor",
-    "url": "https://vitasandarscamping.se/aktiviteter-pa-anlaggningen-och-i-dalsland/poolomrade/",
+    "url": "https://vitasandarscamping.se/aktiviteter/poolomrade/",
     "hoursUrl": "https://vitasandarscamping.se/camping-med-pool/",
     "directory": "https://mellerud.se/uppleva-och-gora/bad-och-simhall/",
     "factsSelector": "main h1",
@@ -8739,7 +8760,7 @@
     },
     "photoSources": [
       {
-        "url": "https://vitasandarscamping.se/aktiviteter-pa-anlaggningen-och-i-dalsland/poolomrade/",
+        "url": "https://vitasandarscamping.se/aktiviteter/poolomrade/",
         "images": [
           {
             "url": "/wp-content/uploads/2020/03/MG_1057.jpg",

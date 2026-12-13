@@ -7180,5 +7180,16 @@
       "requiredPriceRows": 3,
       "validTo": "2026-12-31"
     }
+  ],
+  "vita-sandars-poolbad": [
+    {
+      "url": "https://vitasandarscamping.se/aktiviteter/",
+      "title": "Dagsentré till poolen",
+      "selector": "article:has(h3.card__title:contains(\"Poolområde\"))",
+      "rows": "p.card__drive",
+      "prices": true,
+      "priceRows": "^Entré [0-9]+ kr per person och dag$",
+      "requiredPriceRows": 1
+    }
   ]
 }
