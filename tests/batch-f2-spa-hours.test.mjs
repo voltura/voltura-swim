@@ -354,7 +354,10 @@ test("Frösö Park uses public spa hours and the single verified Christmas editi
   assert.deepEqual(after.exceptions,[]);
   const broken=html.replace("Nyårsafton</td>","Kontakta oss</td>");
   assert.deepEqual(read("froso-park-spa",broken).exceptions,[]);
-  assert.deepEqual(parseRegistered(v,broken,undefined,today,stamp,undefined,section).sections[0].exceptions,section.exceptions);
+  const retained = parseRegistered(v,broken,undefined,today,"2026-12-10T09:00:00.000Z",undefined,section).sections[0];
+  assert.deepEqual(retained.exceptions,section.exceptions);
+  assert.deepEqual(retained.sources.hours,section.sources.hours);
+  assert.deepEqual(retained.hours,section.hours);
   assert(!read("froso-park-spa",html.replace("2026-12-10T10:00","2025-12-10T10:00")).exceptions.length);
   assert(!section.exceptions.some(e=>e.intervals.some(w=>w.publicBookable)));
 });

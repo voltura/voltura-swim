@@ -48,7 +48,10 @@ export function parseFrosoSpa($, venue, source, today, _supportingPage, prior) {
       exceptions.push({from:day,to:day,label:group.label,kind:group.kind,intervals:range});
     }
   } else if (today<=holidayTo && prior?.sources?.hours?.url===source.url) {
-    exceptions.push(...(prior.exceptions??[]).filter(e=>e.from===e.to&&e.from>=holidayFrom&&e.to<=holidayTo&&e.to>=today&&e.label===group.label));
+    const retained=(prior.exceptions??[]).filter(e=>e.from===e.to&&e.from>=holidayFrom&&e.to<=holidayTo&&e.to>=today&&e.label===group.label);
+    // Overrides inherit the programme's timestamp. A normal table cannot
+    // verify holiday rows that the same response no longer contains.
+    if (retained.length) return {hours:prior.hours, hoursSource:prior.sources.hours, exceptions:retained, reservationOnly:true};
   }
   // These are access envelopes for a separately booked visit. They
   // are not individual selectable start times or guaranteed capacity.
