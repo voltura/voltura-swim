@@ -13233,6 +13233,19 @@
             "text": "Stora bassängen är 16,6 × 10 m och upp till 3 m djup."
           }
         ]
+      },
+      {
+        "title": "Kassans och bassängernas stängning i Norsjö",
+        "selector": "h1",
+        "requiredText": "^Simhallens öppettider$",
+        "rules": [
+          {
+            "selector": "article p",
+            "pattern": "^Observera! Bassäng, gym, kassa och barnpool stänger 30 minuter före stängning[.]",
+            "text": "Bassäng, barnpool, gym och kassa stänger 30 minuter före byggnadens stängning."
+          }
+        ],
+        "url": "https://norsjo.se/kultur-fritid/norsjoarena/simhall/simhallens-oppettider/"
       }
     ],
     "name": "Norsjö simhall",
@@ -15852,7 +15865,26 @@
           "text": "Relaxen har normalt 18-årsgräns. Barn får vara där med en vuxen på onsdagar 11–17 och lördagar 10–14."
         }
       ]
-    }],
+    },
+      {
+        "title": "Rehabtider för vuxna i Forshallens multibassäng",
+        "selector": "h1",
+        "requiredText": "^Aktiviteter och kurser$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^På onsdagar kl 11[.]30-12[.]30 samt torsdagar 14[.]00-15[.]00 har vi bokat upp vår nya höj- och sänkbara bassäng.*18-års gräns[.] Inga intyg krävs[.] Ordinarie badavgift gäller[.]$",
+            "text": "Multibassängen är avsatt för rehabträning onsdagar kl. 11.30–12.30 och torsdagar kl. 14.00–15.00, för vuxna från 18 år. Inget intyg krävs och ordinarie badavgift gäller."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Obs! Ingen Rehabtid under skolloven v7, v 12, v24-25, v44, v52, v53$",
+            "text": "Rehabtiden har uppehåll vecka 7, 12, 24–25, 44, 52 och 53."
+          }
+        ],
+        "url": "https://www.tidaholm.se/upplevaochgora/badhusetforshallen/aktiviteterochkurser.1166.html"
+      }
+    ],
     "name": "Badhuset Forshallen",
     "municipalityCode": "1498",
     "operator": "Tidaholms kommun",
@@ -18851,6 +18883,59 @@
   },
   {
     "id": "lagedammsbadet",
+    "visitPages": [
+      {
+        "title": "Simkunnighet och bassängdjup i Hörby",
+        "selector": "h1",
+        "requiredText": "^Trivselregler & Våra bassänger$",
+        "rules": [
+          {
+            "selector": "article p",
+            "pattern": "^För att bada ensam ska barnet fyllt minst 12år och vara simkunnig[.]",
+            "text": "Barn måste ha fyllt 12 år och vara simkunniga för att bada utan vuxet sällskap."
+          },
+          {
+            "selector": "article p",
+            "pattern": "^Vår övningsbassäng har en sluttande botten från 0cm och ner till ett maxdjup på 1[.]10m[.]",
+            "text": "Övningsbassängen är 10 × 7 m och sluttar från 0 till 1,10 m."
+          },
+          {
+            "selector": "article p",
+            "pattern": "^Under inomhussäsongen erbjuder vi motionssimning där bassängen rymmer sex banor[.] Det finns alltid minst två banor för motionssimning",
+            "text": "Under inomhussäsongen avsätts minst två banor för motionssim."
+          },
+          {
+            "selector": "article p",
+            "pattern": "Till våra skåp behöver du hänglås",
+            "text": "Ta med hänglås till klädskåpet eller köp ett i receptionen."
+          }
+        ],
+        "url": "https://www.horby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/horby-sportcenter/lagedammsbadet/vara-trivselregler/"
+      },
+      {
+        "title": "Bastustugan och den separata kallbassängen i Hörby",
+        "selector": "h1",
+        "requiredText": "^Relax$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Välkommen till bastustugan! Vi har nu möjlighet att erbjuda er bastubad i vår bastustuga med tillhörande kallbassäng[.]$",
+            "text": "Bastustugan har en separat kallbassäng, inte en del av utomhusbadets 50-metersbassäng."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Obs! Ute på området och i bastustugan är det 18års gräns[.]$",
+            "text": "Bastustugan och området runt den har 18-årsgräns."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Basta [(]öppen bastu[)] i bastustugan 50:-/person, gäller ej relaxkväll$",
+            "text": "Öppen bastu i bastustugan kostar 50 kr per person. Det priset gäller inte relaxkväll."
+          }
+        ],
+        "url": "https://www.horby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/horby-sportcenter/lagedammsbadet/bastustugan/"
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.horby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/horby-sportcenter/lagedammsbadet/cafebadtillbehor/",
@@ -18967,6 +19052,21 @@
   },
   {
     "id": "lagedammsbadet-utomhus",
+    "visitPages": [
+      {
+        "title": "Motionsbanor på Lågedammsbadets utebad",
+        "selector": "h1",
+        "requiredText": "^Trivselregler & Våra bassänger$",
+        "rules": [
+          {
+            "selector": "article p",
+            "pattern": "^Under utomhussäsongen erbjuder vi motionssimning utomhus där bassängen rymmer åtta banor[.] Det finns alltid minst två banor för motionssimning under sommaren[.]$",
+            "text": "Minst två av 50-metersbassängens åtta banor avsätts för motionssim under sommaren."
+          }
+        ],
+        "url": "https://www.horby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/horby-sportcenter/lagedammsbadet/vara-trivselregler/"
+      }
+    ],
     "outdoorSummerOnly": "Vi har bassänger inomhus och sommartid även utomhus.",
     "facilityId": "lagedammsbadet",
     "name": "50-metersbassängen utomhus",
@@ -27531,6 +27631,44 @@
   },
   {
     "id": "astols-barnbad",
+    "visitPages": [
+      {
+        "title": "Badregler vid Åstols barnbad",
+        "selector": "h1",
+        "requiredText": "^Välkommen till Åstols badplats$",
+        "rules": [
+          {
+            "selector": "li",
+            "pattern": "^Rör inte det gula röret[.] Vattnet åker ut och orsakar ett starkt sug och är förenat med fara[.]",
+            "text": "Rör inte det gula utloppsröret. Det har starkt sug när vattnet töms."
+          },
+          {
+            "selector": "li",
+            "pattern": "^Hundar får gärna vistas på Åstol men inte på badplatsen[.]$",
+            "text": "Hundar får inte vistas på badplatsen."
+          }
+        ],
+        "url": "https://astol.se/valkommen-till-astols-badplats/"
+      },
+      {
+        "title": "Omklädning och toalett vid Åstols barnbad",
+        "selector": "h2:contains('Om Åstols badplats')",
+        "requiredText": "^Om Åstols badplats$",
+        "rules": [
+          {
+            "selector": "main p:contains('Badplatsens barn-bad')",
+            "pattern": "^Nybyggt omklädningsrum i anslutning till badet[.]",
+            "text": "Omklädningsrum finns intill badet."
+          },
+          {
+            "selector": "main p:contains('Åstols badplats har ett barnbad')",
+            "pattern": "^Åstols badplats har ett barnbad.*Toalett finns i anslutning till badplatsen och vid småbåtshamnen[.]$",
+            "text": "Toalett finns vid badplatsen och vid småbåtshamnen."
+          }
+        ],
+        "url": "https://www.tjorn.se/kultur-fritid-och-turism/natur-och-friluftsliv/bada/badplatser"
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.tjorn.se/kultur-fritid-och-turism/natur-och-friluftsliv/bada/badplatser",
       "heading": "Om Åstols badplats",
