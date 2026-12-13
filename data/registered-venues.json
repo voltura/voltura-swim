@@ -4018,6 +4018,7 @@
   },
   {
     "id": "osmo-simhall",
+    "factsSelector": ".af-pageWidth:has(.pagecontent #h-Sakerhetsinformation):has(#h-Simhallensreception)",
     "amenitiesPage": {
       "url": "https://nynashamn.se/uppleva/se--gora/osmo-simhall",
       "keys": ["sauna"],
