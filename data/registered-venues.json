@@ -23725,6 +23725,21 @@
   },
   {
     "id": "holjesbadet",
+    "visitPages": [{
+      "url": "https://www.visitvarmland.com/torsby/aktiviteter/bada/holjesbadet/",
+      "title": "Badregler vid Höljesbadet",
+      "selector": ".a-tab__content:contains(\"I Höljes finns ett tempererat utomhusbad\")",
+      "rules": [
+        {
+          "pattern": "Inga badvakter finns så allt bad sker på egen risk\\.",
+          "text": "Badet är obevakat."
+        },
+        {
+          "pattern": "Barn under 7 år får bada endast i vuxens sällskap\\.",
+          "text": "Barn under 7 år får bara bada med en vuxen."
+        }
+      ]
+    }],
     "amenitiesPage": {
       "url": "https://www.visitvarmland.com/torsby/aktiviteter/bada/holjesbadet/",
       "selector": ".a-tab__content:contains('I Höljes finns ett tempererat utomhusbad')",
@@ -24498,6 +24513,21 @@
   },
   {
     "id": "ursands-poolomrade",
+    "visitPages": [{
+      "url": "https://www.ursand.se/pooler",
+      "title": "Vem betalar inträde på Ursand?",
+      "selector": "p:contains(\"Poolinträdet ingår inte\")",
+      "rules": [
+        {
+          "pattern": "Alla besökare som önskar gå in på poolområdet måste betala inträde, oavsett om man ska bada eller inte\\..*Barn under 3 år går in gratis i samband med en betalande vuxen\\.",
+          "text": "Även den som inte badar betalar inträde. Barn under 3 år går in gratis med en betalande vuxen."
+        },
+        {
+          "pattern": "Poolinträdet ingår inte i bokningen av stuga eller campingtomt.*reducerat pris om du visar upp ditt servicekort eller stugnyckel\\.",
+          "text": "Poolinträde ingår inte i boendet. Visa servicekort eller stugnyckel för rabatt."
+        }
+      ]
+    }],
     "amenitiesPage": {
       "url": "https://www.ursand.se/pooler",
       "keys": ["cafe"],
@@ -35277,6 +35307,17 @@
   },
   {
     "id": "dafto-resort-poolomrade",
+    "visitPages": [{
+      "url": "https://www.dafto.se/gora/poolomrade",
+      "title": "Vattentemperatur i poolområdet",
+      "selector": "p:contains(\"förväntas hålla ca 25 grader\")",
+      "rules": [
+        {
+          "pattern": "Poolen är uppvärmd och förväntas hålla ca 25 grader, beroende på väder och vind kan temperaturen variera\\.",
+          "text": "Den uppvärmda poolen är omkring 25 °C. Temperaturen varierar med vädret."
+        }
+      ]
+    }],
     "amenitiesPage": {
       "url": "https://www.dafto.se/gora/poolomrade",
       "keys": ["cafe"],
@@ -45403,6 +45444,18 @@
   },
   {
     "id": "hede-camping-utomhusbad",
+    "visitPages": [{
+      "url": "https://www.hedecamping.com/priser_",
+      "title": "Planerad öppning för poolområdet",
+      "selector": "p:contains(\"öppnar åter i mitten av juni 2027\")",
+      "validTo": "2027-06-30",
+      "rules": [
+        {
+          "pattern": "^öppnar åter i mitten av juni 2027$",
+          "text": "Poolområdet planerar att öppna i mitten av juni 2027. Exakt datum är inte publicerat."
+        }
+      ]
+    }],
     "amenitiesPages": [
       {
         "url": "https://camping.se/sv/campingar/4034/Hede-Camping",
