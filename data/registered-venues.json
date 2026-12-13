@@ -46342,6 +46342,30 @@
   },
   {
     "id": "hagastrand-spa",
+    "visitPages": [
+      {
+        "url": "https://www.hagastrand.se/spa/dagspa",
+        "title": "Mobilfritt spa",
+        "rules": [
+          {
+            "selector": "p:contains(\"Spat är mobilfritt.\")",
+            "pattern": "(?:^|[.] )Spat är mobilfritt[.]$",
+            "text": "Spat är mobilfritt."
+          }
+        ]
+      },
+      {
+        "url": "https://www.hagastrand.se/en/spa/movement",
+        "title": "Boka yoga separat",
+        "rules": [
+          {
+            "selector": "h6:contains(\"Yoga classes must be booked separately\")",
+            "pattern": "^Yoga classes must be booked separately and are not included in the day spa admission fee[.]$",
+            "text": "Yoga bokas separat och ingår inte i dagspaentrén."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://www.hagastrand.se/spa/social-wellness",
