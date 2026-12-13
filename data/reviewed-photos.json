@@ -14656,5 +14656,63 @@
       },
       "cover": false
     }
+  ],
+  "arholma-osterhamn-bastu": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Arholma_sauna_04.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Arholma_sauna_04.jpg/330px-Arholma_sauna_04.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Arholma_sauna_04.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Salgo60",
+      "caption": "Österhamnsbastun på Arholma från utsidan.",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": true
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Arholma_bastu_2026_juni.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Arholma_bastu_2026_juni.jpg/330px-Arholma_bastu_2026_juni.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Arholma_bastu_2026_juni.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Salgo60",
+      "caption": "Bastulaven och aggregatet i Österhamnsbastun på Arholma.",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": false
+    }
+  ],
+  "grinda-kallvikens-bastu": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/SAT_Grinda_20250825_vandring_dokumentera_15.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/SAT_Grinda_20250825_vandring_dokumentera_15.jpg/330px-SAT_Grinda_20250825_vandring_dokumentera_15.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:SAT_Grinda_20250825_vandring_dokumentera_15.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Salgo60",
+      "caption": "Källvikens bastu med ramp till entrén på Grinda.",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": true
+    }
+  ],
+  "norra-svartso-bastu": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/SAT_Svarts%C3%B6_20250811_vandring_03.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/SAT_Svarts%C3%B6_20250811_vandring_03.jpg/330px-SAT_Svarts%C3%B6_20250811_vandring_03.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:SAT_Svarts%C3%B6_20250811_vandring_03.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Salgo60",
+      "caption": "Norra Svartsös bastu vid vattnet.",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": true
+    }
   ]
 }

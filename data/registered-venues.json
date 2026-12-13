@@ -74885,5 +74885,131 @@
       "sauna"
     ],
     "photoSources": []
+  },
+  {
+    "id": "arholma-osterhamn-bastu",
+    "name": "Österhamnsbastun på Arholma",
+    "operator": "Bull-August gård",
+    "municipalityCode": "0188",
+    "format": "factsOnly",
+    "requiredText": "Ni bokar och betalar bastun online via länken nedan.",
+    "url": "https://bullaugust.com/bastu/",
+    "address": "Österhamn, Arholma",
+    "district": "Arholma",
+    "location": [
+      59.842269,
+      19.119981
+    ],
+    "environment": "indoor",
+    "pools": [],
+    "amenities": [
+      "sauna"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka och betala för Österhamnsbastun",
+        "url": "https://bullaugustbastu.bokamera.se/"
+      }
+    ],
+    "contact": {
+      "phone": "+46 738 566 050",
+      "email": "kontakt@bullaugust.com"
+    },
+    "visit": {
+      "notes": [
+        "Vedeldad bastu som bokas för det egna sällskapet. Sällskapet eldar själva; det tar cirka 45 minuter att värma upp bastun.",
+        "Ved och vatten för bastuaggregatet finns på plats. Ingen dusch. Havsdopp vid stranden."
+      ],
+      "links": [
+        {
+          "title": "Österhamnsbastun och Arholma Nords bastu",
+          "url": "https://www.arholma.nu/se-uppleva/badplatser"
+        }
+      ]
+    }
+  },
+  {
+    "id": "grinda-kallvikens-bastu",
+    "name": "Källvikens bastu på Grinda",
+    "operator": "Grinda Wärdshus",
+    "municipalityCode": "0120",
+    "format": "factsOnly",
+    "requiredText": "Bastu / Sauna Källviken",
+    "url": "https://grinda.se/aktiviteter/",
+    "address": "Källviken, Grinda",
+    "district": "Grinda",
+    "location": [
+      59.412475,
+      18.556806
+    ],
+    "environment": "indoor",
+    "pools": [],
+    "amenities": [
+      "sauna"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Sök bastutider och boka",
+        "url": "https://boka.grinda.se/extras?channelid=02cad1e8-0238-4bb7-9085-1ad9ff9c27ec&langid=1"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Källvikens bastu hyrs privat och är en annan bastu än den vid Sea Lodge."
+      ],
+      "links": []
+    },
+    "visitPages": [
+      {
+        "url": "https://grinda.se/aktiviteter/",
+        "title": "Aktuellt hyrespris för Källvikens bastu",
+        "selector": "h2",
+        "requiredText": "^Hyra Bastu / Renting Sauna$",
+        "rules": [
+          {
+            "selector": ".pricemenu--item-row:has(.pricemenu-text:contains('Bastu / Sauna Källviken 1 tim / hour 1-4 pers.')) > .col-md-2",
+            "pattern": "^500\\s+kr$",
+            "text": "Källvikens bastu kostar 500 kr för ett sällskap på 1–4 personer i en timme."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "norra-svartso-bastu",
+    "name": "Norra Svartsös bastu",
+    "operator": "Svartsö Skärgårdshotell & Vandrarhem",
+    "municipalityCode": "0120",
+    "format": "factsOnly",
+    "requiredText": "Du behöver inte vara gäst hos oss för att boka bastun.",
+    "url": "https://www.svartsonorra.se/boka-var-bastu/",
+    "address": "Norra Svartsö ångbåtsbrygga, Svartsö",
+    "district": "Svartsö",
+    "location": [
+      59.458275,
+      18.676403
+    ],
+    "environment": "indoor",
+    "pools": [],
+    "amenities": [
+      "sauna"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka bastu på Norra Svartsö",
+        "url": "https://www.svartsonorra.se/boka-var-bastu/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Eluppvärmd bastu för högst tio personer. Den kan bokas utan att bo på hotellet.",
+        "Omklädningsdel, dusch och wc finns i förrummet. Havsbadet ligger cirka 10 meter bort.",
+        "Fri avbokning minst 24 timmar före bokad tid."
+      ],
+      "links": []
+    }
   }
 ]
