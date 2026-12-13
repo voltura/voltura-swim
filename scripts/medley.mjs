@@ -1474,6 +1474,31 @@ async function collectMedleyPoolAccessibility(venue, sections, previous, sourceU
   if (outdoor && source.outdoorSummary) applyAccessibilityGuide(outdoor, priorOutdoor, url, checkedAt, guide?.outdoor);
 }
 
+const ramdalenVisitorAccess = [
+  [/På Ramdalens sportcenter har vi handikappsparkering ca 30 meter från huvudentrén och hiss upp till entrén[.]/iu,
+    "Tillgänglig parkering finns cirka 30 meter från huvudentrén. Hiss finns upp till entrén."],
+  [/^Vi har handikapps toalett vid receptionen och i samtliga omklädningsrum[.]$/iu,
+    "Tillgängliga toaletter finns vid receptionen och i alla omklädningsrum."],
+  [/romerska avdelningen för allmänheten och har öppet för personer med särskilda behov som möjligtvis har en assistent av motsatt kön som hjälper dem[.]/iu,
+    "Romerska avdelningen har särskilda tider för personer med särskilda behov, även med assistent av annat kön. Se anläggningens aktuella information."],
+];
+async function collectRamdalenVisitorAccess(venue, section, prior, fetchOfficial, trySource) {
+  const url = venue.url + "tillgaenglighetsinformation/";
+  const observed = await trySource(url, async () => {
+    const page = load(await fetchOfficial(url));
+    if (page("link[rel=canonical]").attr("href") !== url ||
+      normal(page("main h1").text()) !== "Tillgänglighetsinformation Ramdalens Sportcenter") throw new Error("Unrecognized Ramdalen guide");
+    const lines = facilityPageText(page, "Tillgänglighetsinformation");
+    return ramdalenVisitorAccess.filter(([pattern]) => lines.some(line => pattern.test(line))).map(([, note]) => note);
+  });
+  const targets = new Set(ramdalenVisitorAccess.map(([, note]) => note));
+  const retained = prior?.visit?.links.some(link => link.url === url) ? prior.visit.notes.filter(note => targets.has(note)) : [];
+  const notes = observed ?? retained;
+  if (!notes.length) return;
+  section.visit.notes.push(...notes.filter(note => !section.visit.notes.includes(note)));
+  if (!section.visit.links.some(link => link.url === url)) section.visit.links.push({ title: "Tillgänglighet på Ramdalens Sportcenter", url });
+}
+
 export async function importMedley(fetchOfficial, trySource, previous, stamp, today) {
   const old = new Map((previous?.facilities ?? []).filter(facility => facility.operator === "Medley" && !municipalSwimming.has(facility.id.replace(/^medley-/u, ""))).map(facility => [facility.id, facility]));
   const [roster, sitemap] = await Promise.all([
@@ -1530,6 +1555,9 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
             section.visit.notes.push(admission);
             if (!section.visit.links.some(link => link.url === url)) section.visit.links.push({ title: "Inför ditt besök", url });
           }
+        }
+        if (venue.id === "ramdalens-sportcenter") {
+          await collectRamdalenVisitorAccess(venue, updated.sections[0], prior?.sections[0], fetchOfficial, trySource);
         }
         if (venue.id === "solskiftesbadet") {
           const section = updated.sections[0];
