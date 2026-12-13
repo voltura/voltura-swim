@@ -25918,6 +25918,12 @@
   },
   {
     "id": "arjangs-bad-och-friskvardscenter",
+    "poolTemperatures": {
+      "url": "https://www.arjang.se/kommunalservice/startsida/upplevaochgora/arjangsbadochfriskvardscenter/bassangomradet.8640.html",
+      "heading": "Jacuzzi",
+      "prefixes": { "Jacuzzi": "Temp: +" },
+      "valueOnly": true
+    },
     "amenitiesPages": [
       {
         "url": "https://www.arjang.se/kommunalservice/startsida/upplevaochgora/arjangsbadochfriskvardscenter/tillganglighet.8643.html",
@@ -25938,7 +25944,8 @@
     "pools": [
       { "name": "Stora bassängen", "kind": "lap", "length": 25, "temperature": [28, 28] },
       { "name": "Leklandet", "kind": "leisure", "temperature": [34, 34] },
-      { "name": "Multibassängen", "kind": "teaching", "length": 10, "temperature": [33, 33] }
+      { "name": "Multibassängen", "kind": "teaching", "length": 10, "temperature": [33, 33] },
+      { "name": "Jacuzzi", "kind": "leisure" }
     ],
     "amenities": ["sauna", "hotTub", "gym", "classes"],
     "photoSources": [
