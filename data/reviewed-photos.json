@@ -14714,5 +14714,20 @@
       },
       "cover": true
     }
+  ],
+  "aktiv-skargard-uto-bastu-badtunna": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Aktiv_Sk%C3%A4rg%C3%A5rd_Ut%C3%B6_%282%29.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Aktiv_Sk%C3%A4rg%C3%A5rd_Ut%C3%B6_%282%29.jpg/330px-Aktiv_Sk%C3%A4rg%C3%A5rd_Ut%C3%B6_%282%29.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Aktiv_Sk%C3%A4rg%C3%A5rd_Ut%C3%B6_(2).jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Salgo60",
+      "caption": "Vedeldad badtunna hos Aktiv Skärgård på Utö.",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": true
+    }
   ]
 }

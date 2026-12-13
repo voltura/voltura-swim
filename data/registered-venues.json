@@ -75079,5 +75079,66 @@
       ],
       "links": []
     }
+  },
+  {
+    "id": "aktiv-skargard-uto-bastu-badtunna",
+    "name": "Aktiv Skärgård – bastu och badtunna på Utö",
+    "operator": "Aktiv Skärgård",
+    "municipalityCode": "0136",
+    "format": "factsOnly",
+    "requiredText": "Vi har fyra badtunnor och bastu precis vid inloppet till Utö.",
+    "url": "https://www.aktivskargard.se/nya-aktiviteter/bastu-och-badtunna/",
+    "district": "Utö",
+    "address": "Gruvbryggan, Utö",
+    "location": [
+      58.970178,
+      18.327767
+    ],
+    "environment": "outdoor",
+    "pools": [
+      {
+        "name": "Vedeldade badtunnor",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "hotTub",
+      "sauna",
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Skicka bokningsförfrågan för bastu och badtunna",
+        "url": "https://www.aktivskargard.se/nya-aktiviteter/bastu-och-badtunna/"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Anläggningen värmer bastun och badtunnorna före besöket. Ombyte, dusch och toalett finns på plats."
+      ],
+      "links": [
+        {
+          "title": "Så hittar du till Aktiv Skärgård vid Gruvbryggan",
+          "url": "https://www.aktivskargard.se/stugor-glamping/"
+        }
+      ]
+    },
+    "visitPages": [
+      {
+        "url": "https://www.aktivskargard.se/nya-aktiviteter/bastu-och-badtunna/",
+        "title": "Pris och villkor för bastu och badtunna",
+        "selector": "h1",
+        "requiredText": "^Bastu & badtunna$",
+        "rules": [
+          {
+            "selector": "p:contains('Antal deltagare')",
+            "lineCount": 5,
+            "pattern": "^Pris: 2950:-/badtunna och 100:-/pers för bastu\\s+Antal deltagare: 10[-–]80 st\\s+Tidsåtgång: 2 h$",
+            "text": "För grupp om 10–80 personer och två timmar kostar varje badtunna 2 950 kr, plus 100 kr per person för bastu i paketet. Ingen separat bastuentré anges."
+          }
+        ]
+      }
+    ]
   }
 ]
