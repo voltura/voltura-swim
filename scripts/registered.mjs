@@ -11273,6 +11273,7 @@ function parsePublishedWeeks($, venue, source, today) {
   const title = heading($, "^Motionssim$");
   const rows = lines($, title.nextUntil("h1,h2,h3,h4", "p,div"));
   const schedules = new Map();
+  const twoCenterLaneWeeks = new Set();
   let week;
   for (const row of rows) {
     const number = row.match(/^v(?:ecka|\.)\s*(\d{1,2})$/iu);
@@ -11280,6 +11281,8 @@ function parsePublishedWeeks($, venue, source, today) {
       week = Number(number[1]);
       if (week < 1 || week > 53 || schedules.has(week)) throw new Error("Invalid published week: " + row);
       schedules.set(week, []);
+    } else if (week && venue.id === "sorredsbadet" && /^\*\s*2 mittbanor$/iu.test(row)) {
+      twoCenterLaneWeeks.add(week);
     } else if (week && weekdayStart.test(row)) {
       schedules.get(week).push(row);
     }
@@ -11294,7 +11297,22 @@ function parsePublishedWeeks($, venue, source, today) {
     const published = schedules.get(number);
     if (!published) continue;
     if (!published.length || published.some(row => !clockRanges(row))) throw new Error("Invalid public swimming hours for week " + number);
-    parseWeek(published).forEach((value, day) => addOverride(exceptions, group, addDays(first, day), value ?? []));
+    const daily = parseWeek(published);
+    if (twoCenterLaneWeeks.has(number)) {
+      for (const row of published) {
+        const annotation = row.match(/\s*\(\s*(\d{1,2}(?:[.:]\d{2})?\s*[-–]\s*\d{1,2}(?:[.:]\d{2})?)\s*\*\)$/u);
+        if (!annotation) continue;
+        const day = weekdays.indexOf(row.match(weekdayStart)?.[0].toLocaleLowerCase("sv"));
+        if (day < 0) continue;
+        const regular = parseWeek([row.slice(0, annotation.index)])[day];
+        const extra = clockRanges(fullClock(annotation[1]));
+        if (!regular?.length || extra?.length !== 1 || regular.at(-1).end > extra[0].start) {
+          throw new Error("Conflicting Sörredsbadet two-lane hours");
+        }
+        daily[day] = [...regular, { ...extra[0], note: "Två mittbanor" }];
+      }
+    }
+    daily.forEach((value, day) => addOverride(exceptions, group, addDays(first, day), value ?? []));
   }
   if (!exceptions.some(entry => entry.to >= today)) throw new Error("No current published swimming weeks");
   return { hours: [group], exceptions };
