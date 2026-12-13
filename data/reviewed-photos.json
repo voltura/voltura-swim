@@ -13218,5 +13218,19 @@
       },
       "cover": false
     }
+  ],
+  "palsjobaden": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/P%C3%A5lsj%C3%B6baden_i_Helsingborg.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:P%C3%A5lsj%C3%B6baden_i_Helsingborg.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Menthos",
+      "caption": "Pålsjöbadens kallbadhus sett från stranden.",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": true
+    }
   ]
 }

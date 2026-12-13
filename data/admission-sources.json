@@ -6667,5 +6667,16 @@
       "lineBreakRows": true,
       "terms": "^Dagspa och (?:lunch|3-rätters middag|4-rätters middag|eftermiddagsbjudning) \\d{3,4},-/p \\("
     }
+  ],
+  "palsjobaden": [
+    {
+      "url": "https://helsingborg.se/uppleva-och-gora/kallbadhus/palsjobaden/",
+      "title": "Dagskort och entréregler",
+      "heading": "Priser",
+      "priceRows": "^Dagskort:",
+      "prices": true,
+      "lineBreakRows": true,
+      "terms": "^Barn under (?:13|16) år"
+    }
   ]
 }

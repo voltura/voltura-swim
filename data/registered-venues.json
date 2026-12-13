@@ -61217,5 +61217,71 @@
         ]
       }
     ]
+  },
+  {
+    "id": "palsjobaden",
+    "name": "Pålsjöbaden",
+    "operator": "Helsingborgs stad",
+    "municipalityCode": "1283",
+    "format": "palsjobaden",
+    "url": "https://helsingborg.se/uppleva-och-gora/kallbadhus/palsjobaden/",
+    "directory": "https://helsingborg.se/uppleva-och-gora/anlaggningar-och-sporthallar/badhus-och-bassangbad/",
+    "environment": "outdoor",
+    "district": "Pålsjö",
+    "address": "Drottninggatan 151",
+    "location": [
+      56.0643442,
+      12.6764819
+    ],
+    "groups": [
+      {
+        "label": "Havsbad och bastu",
+        "kind": "swim"
+      }
+    ],
+    "pools": [],
+    "photoSources": [],
+    "contact": {
+      "phone": "042-10 61 96"
+    },
+    "amenitiesPages": [
+      {
+        "url": "https://helsingborg.se/uppleva-och-gora/kallbadhus/palsjobaden/",
+        "keys": [
+          "sauna",
+          "cafe"
+        ],
+        "evidence": {
+          "sauna": "På Pålsjöbaden finns skilda nakenbad och både fukt- och torrbastu[.]",
+          "cafe": "Badet rymmer också ett inglasat café i mitten av badhuset[.]"
+        }
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://helsingborg.se/uppleva-och-gora/kallbadhus/palsjobaden/",
+        "title": "Badregler och entré på Pålsjöbaden",
+        "selector": "main h1, main p",
+        "requiredText": "^Pålsjöbaden$",
+        "rules": [
+          {
+            "pattern": "^Pålsjöbaden ligger längs strandpromenaden.*skilda nakenbad och både fukt- och torrbastu[.]",
+            "text": "Separata nakenbad med badstegar till havet, fuktbastu och torrbastu."
+          },
+          {
+            "pattern": "^Barn under 16 år är välkomna i sällskap av vuxen[.]$",
+            "text": "Barn under 16 år behöver vara i sällskap av en vuxen."
+          },
+          {
+            "pattern": "^Barn under 13 år går in gratis tillsammans med förälder[.]$",
+            "text": "Barn under 13 år har fri entré tillsammans med förälder."
+          },
+          {
+            "pattern": "Vid dessa tillfällen kan män och kvinnor basta tillsammans om de kommer i sällskap[.]",
+            "text": "Torsdagens mixbastu kl. 18–20 är för blandade sällskap. Det är inte ordinarie badtid."
+          }
+        ]
+      }
+    ]
   }
 ]
