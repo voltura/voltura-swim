@@ -1,32 +1,46 @@
-import { normal, parseWeek } from "./stockholm.mjs";
+import { normal } from "./stockholm.mjs";
+import { clockRanges } from "./swedish-timetable.mjs";
 
-// Loka Brunn, Vattensalongen (lokabrunn.se/vart-spa/).
-// The published reception hours are not the swim hours: the page states that
-// the pool area closes 30 minutes before the spa reception, so every swim
-// window ends 30 minutes before the published reception closing time.
-function textLines($, selector) {
-  return $(selector).toArray().flatMap(element => {
-    const copy = $(element).clone();
-    copy.find("br").replaceWith("\n");
-    copy.find("p,li,h2,h3").each((_, child) => { $(child).prepend("\n"); $(child).append("\n"); });
-    return copy.text().split("\n").map(normal).filter(Boolean);
-  });
-}
+const sourceUrl = "https://lokabrunn.se/allman-gastinformation/";
+const rowsByDay = [
+  [/^måndag\s/iu, [0]],
+  [/^tisdag\s*[-–]\s*torsdag\s/iu, [1, 2, 3]],
+  [/^fredagar?\s*[-–]\s*lördagar?\s/iu, [4, 5]],
+  [/^söndagar?\s/iu, [6]],
+];
+const close = /^\(poolområdet stängs 30 minuter innan spareceptionen\)[.]?$/iu;
+const clocks = /^\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2}$/u;
 
-const receptionRow = /^(?:måndag|tisdag\s*[–-]\s*torsdag|fredag\s*[–-]\s*lördag|söndag)\s+\d{1,2}[.:]\d{2}\s*[–-]\s*\d{1,2}[.:]\d{2}$/iu;
-
+// The lounge and the spa reception publish different clocks. Use only the
+// reception block, then subtract the published pool cutoff once. Visitor
+// admission still depends on the package or session they have booked.
 export function parseLokaBrunn($, venue, source) {
-  const rows = textLines($, $("body"));
-  if (!rows.some(row => /poolområdet stängs 30 minuter innan spareceptionen/iu.test(row))) {
-    throw new Error("Missing Loka Brunn pool closing note");
+  const canonicals = $("link[rel=canonical]");
+  if (source.url !== sourceUrl || canonicals.length !== 1 || canonicals.attr("href") !== sourceUrl) {
+    throw new Error("Wrong Loka Brunn spa reception source");
   }
-  const published = rows.filter(row => receptionRow.test(row));
-  if (published.length !== 4) throw new Error("Missing Loka Brunn public swimming hours");
-  const week = parseWeek(published);
-  if (week.some(day => day === null) || !week.some(day => day.length)) {
-    throw new Error("Missing Loka Brunn public swimming hours");
+  const header = $("article p").filter((_, node) => /^Spareceptionens öppettider:$/iu.test(normal($(node).text())));
+  const block = header.next("p");
+  if (header.length !== 1 || block.length !== 1 ||
+      !/^Vattensalongen$/iu.test(normal(header.prevAll("h2").first().text()))) {
+    throw new Error("Missing Loka Brunn spa reception block");
+  }
+  const copy = block.clone();
+  copy.find("br").replaceWith("\n");
+  const rows = copy.text().split("\n").map(normal).filter(Boolean);
+  if (rows.filter(row => close.test(row)).length !== 1) throw new Error("Missing Loka Brunn pool closing note");
+  if (rows.length !== 5) throw new Error("Missing Loka Brunn pool hours");
+  const week = Array.from({length: 7}, () => []);
+  for (const [prefix, days] of rowsByDay) {
+    const matches = rows.filter(row => prefix.test(row));
+    const clock = matches.length === 1 && matches[0].replace(prefix, "");
+    const range = clock && clocks.test(clock) && clockRanges(clock);
+    if (!range || range.length !== 1 || range[0].start >= range[0].end - 30) {
+      throw new Error("Missing or conflicting Loka Brunn spa reception hours");
+    }
+    const {start, end} = range[0];
+    for (const day of days) week[day] = [{start, end:end - 30}];
   }
   const spec = venue.groups[0];
-  return { hours: [{ label: spec.label, kind: spec.kind,
-    week: week.map(day => (day ?? []).map(window => ({ ...window, end: window.end - 30 }))), source, notes: [] }] };
+  return { hours: [{ label: spec.label, kind: spec.kind, week, source, notes: [] }] };
 }

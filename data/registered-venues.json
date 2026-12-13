@@ -51074,7 +51074,7 @@
     "operator": "Loka Brunn",
     "municipalityCode": "1863",
     "url": "https://lokabrunn.se/vart-spa/",
-    "hoursUrl": "https://lokabrunn.se/vart-spa/",
+    "hoursUrl": "https://lokabrunn.se/allman-gastinformation/",
     "requiredText": "Ingen måltid ingår",
     "environment": "mixed",
     "address": "Loka Brunn",
@@ -67620,14 +67620,57 @@
         "pattern": "^Måndag[–-]torsdag: 495[–-]595:-\\s+Fredag[–-]söndag samt lov- och helgdagar: 595[–-]695:-$",
         "text": "Bara Vara (fyra timmar på Asia Spa): annonserat prisintervall 495–595 kr måndag–torsdag, 595–695 kr fredag–söndag samt lov- och helgdagar."
       }]
-    }],
-    "poolTemperatures": {
-      "url": "https://varbergsstadshotell.com/asia-spa/bad-bastu/",
-      "selector": "main .wp-block-group:has(>h3:contains('Skön massage i vår Vitalitypool')) > p",
-      "prefixes": {
-        "Vitalitypool": "I vitalitypoolen får hela kroppen skön massage i"
-      }
     },
+      {
+        "url": "https://varbergsstadshotell.com/asia-spa/bad-bastu/",
+        "title": "Kallkar i Bastuoasen",
+        "selector": "main h1",
+        "requiredText": "^Bad & bastu$",
+        "rules": [
+          {
+            "selector": "main .wp-block-group:has(>h3:contains('Kallkar')) > p",
+            "pattern": "^Om du vågar kan du bada i vårt kallkar som är ca 10[-–]12 grader[.]",
+            "text": "Kallkaret i Bastuoasen håller cirka 10–12 °C. Takets kallbadstunna är ett annat bad."
+          }
+        ]
+      },
+      {
+        "url": "https://varbergsstadshotell.com/asia-spa/spa-med-barn/",
+        "title": "Familjespa på särskilda lovdagar",
+        "selector": "main h1",
+        "requiredText": "^Spa med barn$",
+        "rules": [
+          {
+            "selector": "main p:contains('Följande gäller under barnveckorna:') + ul > li",
+            "pattern": "^Barn är välkomna på Asia Spa kl[.] 08[.]00[-–]13[.]00[.]$",
+            "text": "Under utvalda lovdagar tar Asia Spa emot barn kl. 08.00–13.00."
+          },
+          {
+            "selector": "main p:contains('Följande gäller under barnveckorna:') + ul > li",
+            "pattern": "^Barnet ska vara helt blöjfritt och kunna bada i vanliga badkläder [(]ej badblöja[)][.]$",
+            "text": "På familjespa ska barn vara blöjfria och bära vanliga badkläder."
+          }
+        ]
+      }
+    ],
+    "poolTemperatures": [
+      {
+        "url": "https://varbergsstadshotell.com/asia-spa/bad-bastu/",
+        "selector": "main .wp-block-group:has(>h3:contains('Skön massage i vår Vitalitypool')) > p",
+        "prefixes": {
+          "Vitalitypool": "I vitalitypoolen får hela kroppen skön massage i"
+        }
+      },
+      {
+        "url": "https://varbergsstadshotell.com/asia-spa/bad-bastu/",
+        "selector": "main .wp-block-group:has(>h3:contains('Kallkar')) > p",
+        "valueOnly": true,
+        "valueBefore": ". Att växla",
+        "prefixes": {
+          "Kallkar i Bastuoas": "Om du vågar kan du bada i vårt kallkar som är ca "
+        }
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://varbergsstadshotell.com/erbjudanden/dagspa/",
@@ -67691,7 +67734,7 @@
         "name": "Japanska varma källor",
         "kind": "leisure"
       },
-      { "name": "Kallkar i Bastuoas", "kind": "leisure", "depth": [1.2, 1.2], "temperatureApproximate": 8 },
+      { "name": "Kallkar i Bastuoas", "kind": "leisure", "depth": [1.2, 1.2] },
       { "name": "Kallbadstunna på takterrassen", "kind": "leisure" }
     ],
     "amenities": [
@@ -71594,6 +71637,14 @@
       {
         "name": "Utomhuspool",
         "kind": "leisure"
+      },
+      {
+        "name": "Inomhusjacuzzi",
+        "kind": "leisure"
+      },
+      {
+        "name": "Separat utomhuspool sommartid",
+        "kind": "leisure"
       }
     ],
     "amenities": [
@@ -71661,7 +71712,35 @@
           {
             "selector": "p:contains('Vår utomhuspool är öppen på kvällstid')",
             "pattern": "^Vår utomhuspool är öppen på kvällstid, under sommaren är den öppen mellan 16:00\\s*[–-]\\s*21:00 och under vintern 17:00\\s*[–-]\\s*21:00[.]$",
-            "text": "Den varma utomhuspoolen har öppet 16.00–21.00 sommartid och 17.00–21.00 vintertid."
+            "text": "Den varma utomhuspoolen anges som öppen 16.00–21.00 sommartid. Kontrollera vintertiderna i bokningen eftersom operatörens sidor anger olika tider."
+          }
+        ]
+      },
+      {
+        "url": "https://smygehushavsbad.se/spa-relax/",
+        "title": "Smygehus Havsbads bassänger",
+        "rules": [
+          {
+            "selector": "p:contains('Inomhus väntar vår swimmingpool')",
+            "pattern": "^Inomhus väntar vår swimmingpool.*Intill hittar du jacuzzin där varmt, mjukt bubblande vatten",
+            "text": "Inomhus finns en simpool och en separat jacuzzi."
+          },
+          {
+            "selector": "p:contains('Under sommaren finns även vår sommarpool utomhus')",
+            "pattern": "^Under sommaren finns även vår sommarpool utomhus, där barn har tillgång dagligen mellan 09[.]00 och 18[.]00[.]$",
+            "text": "Den separata sommarpoolen är tillgänglig för barn kl. 09–18 under sommaren."
+          }
+        ]
+      },
+      {
+        "url": "https://smygehushavsbad.se/paket/bara-spa/",
+        "title": "Bara spa: lån och pass",
+        "rules": [
+          {
+            "selector": "p:contains('Lån av badrockar')",
+            "pattern": "Lån av badrockar, badtofflor och badlakan\\s*✅\\s*Tillgång till gym$",
+            "text": "I det bokade Bara spa-passet ingår gym och lån av badrock, tofflor och badlakan.",
+            "lineCount": 2
           }
         ]
       }
