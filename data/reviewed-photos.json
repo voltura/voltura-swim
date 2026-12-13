@@ -13322,5 +13322,18 @@
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       }
     }
+  ],
+  "landsort-norrhamn-bastu": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Landsort_Norrhamn_sauna_20260707_57.jpg/960px-Landsort_Norrhamn_sauna_20260707_57.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Landsort_Norrhamn_sauna_20260707_57.jpg",
+      "publisher": "Salgo60 / Wikimedia Commons",
+      "caption": "Stora bastun vid Norrhamn på Landsort",
+      "cover": true,
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    }
   ]
 }

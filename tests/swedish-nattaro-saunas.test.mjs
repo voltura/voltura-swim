@@ -43,3 +43,30 @@ test("Nåttarö sauna venues remain distinct, bookable and individually pictured
   }
   assert.notEqual(covers.get(ids[0])?.url, covers.get(ids[1])?.url);
 });
+
+test("Landsort large sauna price is for the private group, not the small sauna or lodging", async () => {
+  const id = "landsort-norrhamn-bastu", venue = venues.find(v=>v.id===id);
+  const a = venue.url, b = venue.visitPages[0].url;
+  const source = `<main><p>${venue.requiredText}.</p></main>`;
+  const tariff = '<h2>Priser för bastu</h2><div class="wsite-section-content"><div class="paragraph">' +
+    '<strong>Lilla bastun (1-5 gäster)</strong><br>För övriga gäster: 500 SEK för 1,5 timme<br><br>' +
+    '<strong>Stora bastun (1-12 gäster)</strong><br><span>För stuggäster: 400 SEK för 2 timmar</span><br>' +
+    '<span>För övriga gäster: 600 SEK för 2 timmar</span></div></div>';
+  const fetch = async url => url===a ? source : url===b ? tariff : unavailable();
+  const evaluate = async (reader,prior=[]) => (await importRegistered(
+    reader,safe,{facilities:structuredClone(prior)},"2026-12-13T04:30:01Z","2026-12-13",
+  )).filter(f=>f.id===id);
+  const first = await evaluate(fetch);
+  assert.equal(first.length,1);
+  const section=first[0].sections[0];
+  assert(section.amenities.sauna.available && section.reservationOnly);
+  assert.equal(section.admission,undefined);
+  assert.deepEqual(section.hours,[]);
+  assert(section.visit.notes.some(n=>n.includes("600 kr för hela bastun")));
+  assert(!section.visit.notes.some(n=>n.includes("500")||n.includes("400")));
+  assert.deepEqual(await evaluate(unavailable,first),first);
+  assert.deepEqual(missingVenuePhotos([],first,reviewed),[]);
+  applyReviewedPhotos(first,reviewed);
+  assert.equal(facilityThumbnails(first).get(id)?.url,reviewed[id][0].url);
+  assert.equal(gallery(first[0])[0].source,reviewed[id][0].source);
+});

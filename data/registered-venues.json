@@ -62281,5 +62281,66 @@
       ]
     },
     "photoSources": []
+  },
+  {
+    "id": "landsort-norrhamn-bastu",
+    "name": "Stora bastun vid Norrhamn",
+    "operator": "Landsorts Stuguthyrning",
+    "municipalityCode": "0192",
+    "format": "factsOnly",
+    "requiredText": "charmig rund lite större bastu (1-12 gäster)",
+    "url": "https://www.landsortsstuguthyrning.se/bastu.html",
+    "district": "Landsort",
+    "address": "Norrhamn, Landsort",
+    "location": [
+      58.76832,
+      17.858356
+    ],
+    "environment": "indoor",
+    "pools": [],
+    "amenities": [
+      "sauna"
+    ],
+    "reservationOnly": true,
+    "contact": {
+      "phone": "0709 562 561"
+    },
+    "booking": [
+      {
+        "title": "Kontakta Landsorts Stuguthyrning för bastubokning",
+        "url": "https://www.landsortsstuguthyrning.se/kontakt.html"
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.landsortsstuguthyrning.se/priser.html",
+        "title": "Hyra av Stora bastun",
+        "selector": "h2",
+        "requiredText": "^Priser för bastu$",
+        "rules": [
+          {
+            "selector": "div.wsite-section-content div.paragraph:has(>strong:contains(\"Stora bastun (1-12 gäster)\"))",
+            "pattern": "^För övriga gäster: 600 SEK för 2 timmar$",
+            "text": "Stora bastun kan bokas utan stugboende. Hyran är 600 kr för hela bastun i två timmar, för upp till 12 personer."
+          }
+        ]
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Hyr den stora runda bastun vid Norrhamn för det egna sällskapet. Kontakta uthyraren för lediga tider."
+      ],
+      "links": [
+        {
+          "title": "Bastur på Landsort",
+          "url": "https://www.landsortsstuguthyrning.se/bastu.html"
+        },
+        {
+          "title": "Se läget på Stockholm Archipelago Trails karta",
+          "url": "https://map.stockholmarchipelagotrail.com/en?id=sat:poi:r3kj5"
+        }
+      ]
+    },
+    "photoSources": []
   }
 ]
