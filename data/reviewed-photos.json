@@ -13657,5 +13657,19 @@
       },
       "cover": true
     }
+  ],
+  "valbergs-simhall": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/V%C3%A5lbergsbadhus.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:V%C3%A5lbergsbadhus.JPG",
+      "publisher": "Janee / Wikimedia Commons",
+      "credit": "Janee",
+      "caption": "Exteriör av Vålbergs sim- och sporthall (2015)",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
   ]
 }
