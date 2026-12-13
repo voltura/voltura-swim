@@ -1,4 +1,8 @@
 {
+  "medley-sollentuna-sim-och-sporthall": {
+    "url": "https://www.medley.se/sollentuna-sim-och-sporthall/babysimskola/",
+    "evidence": "Simskola för baby Sollentuna Simhall.{0,2200}Babysimskola 3 månader\\s*[-–]\\s*11 månader.{0,160}Babysimskola\\s*[-–]\\s*steg 1"
+  },
   "furuboda-simhall": {"url":"https://vattenharmoni.web.sportadmin.se/sida/?ID=463390", "evidence":"Tisdag\\s*13:00-13:30\\s*Babysim\\s*Furuboda"},
   "hammarbadet": {
     "url": "https://goteborg.se/wps/portal/enheter/hammarbadet/bada/simskola-och-simundervisning",
