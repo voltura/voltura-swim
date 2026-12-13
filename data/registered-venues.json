@@ -6518,6 +6518,30 @@
             "text": "Babybassängen i Öjeby ligger intill stora bassängen."
           }
         ]
+      },
+      {
+        "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/oppettider-ojeby-simhall/bad/",
+        "title": "Simlinor och varmvattenpass i Öjeby",
+        "selector": "main h1",
+        "requiredText": "^Bad$",
+        "rules": [
+          {
+            "selector": "main p:contains('Lunchsim (inga simlinor)')",
+            "pattern": "^11[.]00[-–]11[.]50 Lunchsim [(]inga simlinor[)]$",
+            "text": "Vid lunchsimmet i stora bassängen används inga simlinor."
+          },
+          {
+            "selector": "main p:contains('färre simlinor pga vattengympa')",
+            "pattern": "^15[-–]20[.]30 Simma [(]från 19[.]45 är det färre simlinor pga vattengympa[)]$",
+            "text": "Tisdag efter kl. 19.45 finns färre banor i stora bassängen på grund av vattengympa."
+          },
+          {
+            "selector": "main p:has(> strong:contains('Träna'))",
+            "lineCount": 2,
+            "pattern": "^Alla som har behov av att träna/bada i varmt vatten är välkomna[.] Ingen remiss behövs[.]$",
+            "text": "Varmvattenpasset Träna kräver ingen remiss."
+          }
+        ]
       }
     ],
     "poolDetailsFormat": "pitea",
@@ -6746,7 +6770,21 @@
         "pattern": "^Nej\\. Endast brukaren betalar\\. Assistenter följer med gratis\\.$",
         "text": "Medföljande assistenter går in gratis. Brukaren betalar entré."
       }]
-    }],
+    },
+      {
+        "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/hortlax-simhall/oppettider-hortlax-simhall/",
+        "title": "Skillnaden mellan Simma och Leka i Hortlax",
+        "selector": "main h1",
+        "requiredText": "^Öppettider Hortlax simhall$",
+        "rules": [
+          {
+            "selector": "main p:has(> strong:contains('Simma'))",
+            "pattern": "^Träningstid endast för att simma, ingen lek i bassängen är tillåten[.]$",
+            "text": "De pass som heter Simma är endast för simning, inte lek."
+          }
+        ]
+      }
+    ],
     "poolDetailsFormat": "pitea",
     "poolPanel": "Hortlax bassäng",
     "amenitiesPages": [
