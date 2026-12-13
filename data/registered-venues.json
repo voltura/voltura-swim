@@ -58241,6 +58241,26 @@
   },
   {
     "id": "elements-spa-karlatornet",
+    "visitPages": [
+      {
+        "url": "https://elementsspa.co/goteborg/faq/",
+        "title": "Betalning och ombyte på Elements Spa",
+        "selector": "html:has(head link[rel=canonical][href='https://elementsspa.co/goteborg/faq/']) main h1",
+        "requiredText": "^Frågor och svar$",
+        "rules": [
+          {
+            "selector": "main p:contains('ombytt och klar innan din sluttid')",
+            "pattern": "^Spatiden är 2 timmar, vilket innebär att du har tillgång till spa och omklädningsrum under denna tid[.] Du måste vara ombytt och klar innan din sluttid[.]$",
+            "text": "Ombyte ingår i de två timmarna. Var ombytt innan din spatid tar slut."
+          },
+          {
+            "selector": "main p:contains('kontantfritt hotell och spa')",
+            "pattern": "^Nej, vi är ett kontantfritt hotell och spa[.]$",
+            "text": "Spaet är kontantfritt."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://clarionhotelkarlatornet.try.be/items/69b7ea9974cf764d43059c3f/yoga",
@@ -70297,6 +70317,19 @@
   {
     "id": "strannegarden-pool",
     "visitPages": [
+      {
+        "url": "https://neuro.se/forening/foereningar-a-oe/goeteborg/d-j-strannegaarden/vem-kan-boka/",
+        "title": "Egen hjälp vid bokat besök",
+        "selector": "main h1",
+        "requiredText": "^Vem kan boka$",
+        "rules": [
+          {
+            "selector": "main .generic-text p:contains('hjälp med personlig hygien')",
+            "pattern": "Har du behov av extra hjälp såsom ta på stödstrumpor, ge mediciner, hjälp med personlig hygien så behöver du se till så att du har någon med dig som hjälper till med det[.]$",
+            "text": "Om du behöver personlig hjälp under ett bokat besök, till exempel med mediciner eller hygien, behöver du ta med någon som hjälper dig."
+          }
+        ]
+      },
       {
         "url": "https://neuro.se/forening/foereningar-a-oe/goeteborg/d-j-strannegaarden/kontakta-oss/",
         "title": "Bokningskontakt till Strannegården",
