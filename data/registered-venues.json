@@ -32963,6 +32963,8 @@
       {
         "name": "Bassäng",
         "length": 12,
+        "width": 8,
+        "depth": [0.7, 1.15],
         "kind": "leisure"
       }
     ],
@@ -39550,6 +39552,22 @@
       "evidence": { "cafe": "ett café där besökarna kan köpa enklare tilltugg" }
     }],
     "visitPages": [
+      {
+        "url": "https://www.alvsbyn.se/uppleva-och-gora/idrott-och-motion/alvsbyns-sportcenter/simhall/simhallsregler/",
+        "title": "Simprov och uthyrning på Älvsbyns sportcenter",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^För att barn ska få bada själv i vår anläggning ska ett simprov avläggas, barnet ska, i en följd, simma 200 meter bröstsim varav 50 meter ryggsim .* kalenderåret ha fyllt/fylla 12 år[.]$",
+            "text": "Barn får bada själva från det år de fyller 12 efter godkänt simprov på 200 meter, varav 50 meter ryggsim."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Badshorts och baddräkt finns för uthyrning i kassan för 50 ?kr/plagg och även uthyrning av handduk för 50 ?kr/st[.]",
+            "text": "Det kostar 50 kr per plagg eller handduk att hyra i kassan."
+          }
+        ]
+      },
       {
         "url": "https://www.alvsbyn.se/uppleva-och-gora/idrott-och-motion/alvsbyns-sportcenter/simhall/bilder-fran-simhallen/",
         "title": "Tillgängligt omklädningsrum på Älvsbyns sportcenter",
