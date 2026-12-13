@@ -288,7 +288,9 @@
       "title": "Priser och badentré",
       "prices": true,
       "caption": "Priser för bad och bastu",
-      "priceColumn": "Vuxen",
+      "priceColumns": ["Vuxen", "Student /pensionär", "Ungdom (8-17)", "Barn 4-7", "Barn 0-3"],
+      "requiredPriceRows": 5,
+      "retainLastGoodOnFailure": true,
       "priceRows": "^Enkelbiljett"
     }
   ],
@@ -793,7 +795,9 @@
       "title": "Priser och badentré",
       "prices": true,
       "caption": "Priser för bad och bastu",
-      "priceColumn": "Vuxen",
+      "priceColumns": ["Vuxen", "Student /pensionär", "Ungdom (8-17)", "Barn 4-7", "Barn 0-3"],
+      "requiredPriceRows": 5,
+      "retainLastGoodOnFailure": true,
       "priceRows": "^Enkelbiljett"
     }
   ],

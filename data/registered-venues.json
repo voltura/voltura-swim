@@ -43478,6 +43478,24 @@
   {
     "id": "bollnas-simhall",
     "visitPages": [
+      {
+        "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/bollnas-simhall",
+        "title": "Fri entré för de minsta med betalande vuxen",
+        "selector": "main h1",
+        "requiredText": "^Bollnäs simhall$",
+        "rules": [
+          {
+            "selector": "main p:contains('Barn 0-3 år badar gratis')",
+            "pattern": "^Barn 0-3 år badar gratis i betalande, badande vuxens sällskap$",
+            "text": "Barn 0–3 år badar gratis tillsammans med en betalande vuxen som också badar."
+          },
+          {
+            "selector": "main tr:has(td:contains('Onsdag')) p:contains('Ej motionsbana')",
+            "pattern": "^Ej motionsbana 16[.]00-19[.]00$",
+            "text": "I ordinarie schema finns ingen motionsbana på onsdagar kl. 16.00–19.00. Övrigt bad påverkas inte av banregeln."
+          }
+        ]
+      },
       {"url":"https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar","title":"Badregler för Bollnäs kommuns simhallar","selector":"main li","rules":[{"pattern":"Spädbarn använder tättslutande badbyxor eller badblöja[.]","text":"Spädbarn behöver tättslutande badbyxor eller badblöja."},{"pattern":"Badkläder är inte tillåtet i bastun[.] Använd en handduk att sitta på","text":"Använd inte badkläder i bastun. Sitt på en handduk."},{"pattern":"Du är välkommen att ta med eget fika eller mat att äta på anvisad plats","text":"Eget fika och mat får ätas på anvisad plats."}]},
       {"url":"https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/bollnas-simhall","title":"Bassänger och familjebad i Bollnäs simhall","selector":"main p","rules":[{"pattern":"25-metersbassäng med en 3- och 1-meters svikt och en 12,5 meter lång, grund barnbassäng med rutschkana","text":"Barnbassängen har rutschkana. 25-metersbassängen har enmeters- och tremeterssvikt."}]}
     ],
@@ -43568,6 +43586,19 @@
   {
     "id": "arbra-simhall",
     "visitPages": [
+      {
+        "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/arbra-simhall",
+        "title": "Fri entré för de minsta med betalande vuxen",
+        "selector": "main h1",
+        "requiredText": "^Arbrå simhall$",
+        "rules": [
+          {
+            "selector": "main p:contains('Barn 0-3 år badar gratis')",
+            "pattern": "^Barn 0-3 år badar gratis i betalande, badande vuxens sällskap$",
+            "text": "Barn 0–3 år badar gratis tillsammans med en betalande vuxen som också badar."
+          }
+        ]
+      },
       {"url":"https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar","title":"Badregler för Bollnäs kommuns simhallar","selector":"main li","rules":[{"pattern":"Spädbarn använder tättslutande badbyxor eller badblöja[.]","text":"Spädbarn behöver tättslutande badbyxor eller badblöja."},{"pattern":"Badkläder är inte tillåtet i bastun[.] Använd en handduk att sitta på","text":"Använd inte badkläder i bastun. Sitt på en handduk."},{"pattern":"Du är välkommen att ta med eget fika eller mat att äta på anvisad plats","text":"Eget fika och mat får ätas på anvisad plats."}]}
     ],
     "name": "Arbrå simhall",
