@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { availability } from "../src/availability.ts";
 import {
   collectVillaForestaSpa, parseVillaForestaSpaSessions, villaForestaSpaCanonical as retail,
   villaForestaSpaFaq as faqUrl, villaForestaSpaProduct as productUrl,
@@ -49,6 +50,17 @@ test("Villa Foresta keeps booking-only hours on outage and does not invent holid
   assert.equal(a.sources.hours.url, productUrl);
   assert(a.exceptions.some(x => x.from === "2026-12-24" && x.unconfirmed));
   assert.equal(a.admission, undefined);
+  assert.equal(a.hours[0].weeklyBookingSlots, true);
+  const monday = structuredClone(config);
+  for (const [i, start] of ["10.00-13.00", "16.00-19.00", "19.00-22.00"].entries()) {
+    monday.connectedAddOns.push({ addOnId: ["c3768085-4e98-4353-ab64-f1f8238a7f75","c3768085-4e98-4353-ab64-f1f8238a7f76","c3768085-4e98-4353-ab64-f1f8238a7f77"][i],
+      addOnType: "Spa", name: "Dagspa " + start, description: "Mån-Tors " + start });
+  }
+  const adjacent = make();
+  await collectVillaForestaSpa(adjacent, undefined, async u => u === faqUrl ? faq : vendor(monday), soft, "2026-12-14T08:30:00Z", "2026-12-14");
+  const status = availability({ id: adjacent.id, sections: [adjacent] }, new Date("2026-12-14T09:00:00Z"), true);
+  assert.equal(status.kind, "booking");
+  assert.deepEqual(status.bookingSlots.map(x => [x.start, x.end]), [[600,780],[780,960],[960,1140],[1140,1320]]);
   const b = make();
   await collectVillaForestaSpa(b, a, async () => { throw Error("offline"); }, soft, "2026-12-13T11:00:00Z", today);
   assert.deepEqual(b, a);

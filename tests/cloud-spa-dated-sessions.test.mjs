@@ -31,7 +31,7 @@ test("Cloud Spa intersects only the exact dated adult product with the published
   assert.equal(cloudPublicSlotPage(official.replace("Cloud Spa", "Another venue")), null);
 });
 
-test("Cloud Spa asks only seven dates, records a dated pass, and does not roll forward during failures", async () => {
+test("Cloud Spa checks today and up to seven future dates, records a dated pass, and does not roll forward during failures", async () => {
   const section = () => ({ id: "hotell-ostersund-cloud-spa", hours: [], pools: [],
     sources: { hours: { url: cloudSpaPublicPage, checkedAt: "" } } });
   const a = section(), calls = [];
@@ -41,7 +41,8 @@ test("Cloud Spa asks only seven dates, records a dated pass, and does not roll f
     if (u.endsWith(date)) return buyer();
     return "<title>no dated receipt</title>";
   }, soft, checked, day);
-  assert.equal(calls.length, 8);
+  assert.equal(calls.length, 9);
+  assert(calls.some(url => url.endsWith("?date=" + day)));
   assert.equal(a.hours.length, 1);
   assert.equal(a.hours[0].validFrom, date);
   assert.equal(a.hours[0].validTo, date);
@@ -53,4 +54,9 @@ test("Cloud Spa asks only seven dates, records a dated pass, and does not roll f
   const c = section();
   await collectCloudSpaDatedSessions(c, a, down, soft, "2026-12-20T11:00:00Z", "2026-12-20");
   assert.deepEqual(c.hours, []);
+  const changed = section();
+  await collectCloudSpaDatedSessions(changed, a, async url => url === cloudSpaPublicPage ? official.replace("12 – 16",
+    "13 – 17").replace("20 – 22", "20 – 21").replace("sista slottiden 20 – 23", "sista slottiden 20 – 21") : "<title>no dated receipt</title>",
+  soft, "2026-12-19T10:00:00Z", "2026-12-19");
+  assert.deepEqual(changed.hours, []);
 });

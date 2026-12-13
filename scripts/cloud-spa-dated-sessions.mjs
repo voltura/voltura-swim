@@ -36,6 +36,9 @@ export function cloudPublicSlotPage(html) {
   return { options, friday: Boolean(friday), weekendRate: price ? Number.parseInt(price, 10) : null, jacuzzi };
 }
 
+const publishedSlots = (menu, date) => [4, 5].includes(weekday(date)) && menu.friday
+  ? menu.options.map(x => x.start === 1200 ? { ...x, end: 1380 } : x) : menu.options;
+
 export function parseCloudDatedProduct(html, today, date, menu) {
   if (typeof html !== "string" || html.length > 500000) return null;
   const $ = load(html);
@@ -58,7 +61,7 @@ export function parseCloudDatedProduct(html, today, date, menu) {
   if (adult.length !== 1 || !proper(adult[0], expected) || !Array.isArray(adult[0].DeliveryHours) ||
       adult[0].DeliveryHours.length > 12) return null;
   const intervals = [];
-  const eligible = weekend && menu.friday ? menu.options.map(x => x.start === 1200 ? { ...x, end: 1380 } : x) : menu.options;
+  const eligible = publishedSlots(menu, date);
   for (const window of adult[0].DeliveryHours) {
     if (window.WareNumber !== sku || window.RuleType !== 28) return null;
     const start = clockStamp.exec(window.From ?? ""), end = clockStamp.exec(window.To ?? "");
@@ -86,12 +89,21 @@ export async function collectCloudSpaDatedSessions(section, prior, fetchOfficial
   if (section.id !== facility) return;
   const menu = await trySource(cloudSpaPublicPage, async () => cloudPublicSlotPage(await fetchOfficial(cloudSpaPublicPage)));
   const old = prior?.hours?.filter(ownGroup) ?? [];
-  const retained = menu !== null ? old.filter(x => x.validFrom === today) : [];
-  const dates = Array.from({ length: 7 }, (_, index) => addDays(today, index + 1));
+  const dates = Array.from({ length: 8 }, (_, index) => addDays(today, index));
   const results = menu ? await Promise.all(dates.map(async date => [date, await trySource(product(date), async () =>
     parseCloudDatedProduct(await fetchOfficial(product(date)), today, date, menu))])) : [];
+  const todayData = results[0]?.[1];
+  const retained = menu === null || todayData ? [] : old.filter(x => x.validFrom === today).flatMap(group => {
+    if (menu === undefined) return [group];
+    const day = weekday(today), allowed = publishedSlots(menu, today);
+    const intervals = (group.week[day] ?? []).filter(window =>
+      allowed.some(slot => slot.start === window.start && slot.end === window.end));
+    const week = emptyWeek();
+    week[day] = intervals;
+    return intervals.length ? [{ ...group, week }] : [];
+  });
   const own = results.flatMap(([date, data]) => {
-    if (data === undefined) return old.filter(item => item.validFrom === date);
+    if (data === undefined) return date === today ? [] : old.filter(item => item.validFrom === date);
     if (!data?.intervals.length) return [];
     const week = emptyWeek();
     week[weekday(date)] = data.intervals;
@@ -99,7 +111,7 @@ export async function collectCloudSpaDatedSessions(section, prior, fetchOfficial
       validFrom: date, validTo: date, facilityOnly: true, bookingSlots: true }];
   });
   section.hours = section.hours.filter(item => !ownGroup(item));
-  const verified = [...retained, ...own, ...(menu === undefined ? old.filter(x => dates.includes(x.validFrom)) : [])];
+  const verified = [...retained, ...own, ...(menu === undefined ? old.filter(x => x.validFrom !== today && dates.includes(x.validFrom)) : [])];
   section.hours.push(...verified);
   if (verified.length) section.sources.hours = {
     url: cloudSpaPublicPage, checkedAt: verified.map(x => x.source.checkedAt).sort().at(-1),
