@@ -473,6 +473,18 @@
         "url": "https://creativecommons.org/licenses/by-sa/3.0/"
       },
       "cover": false
+    },
+    {
+      "url": "https://media1.orebrokompaniet.se/2023/09/Orebro_Gustavsvik_Lostcity_lek-scaled.jpg",
+      "source": "https://www.orebrokompaniet.se/portfolio/fotografier/",
+      "publisher": "Örebrokompaniet",
+      "credit": "Gustavsvik",
+      "caption": "Vattenrutschkanor och hängbro i Lost City på Gustavsvik",
+      "cover": false,
+      "license": {
+        "name": "Fri användning med bildkredit",
+        "url": "https://www.orebrokompaniet.se/portfolio/fotografier/"
+      }
     }
   ],
   "hagabadet-haga": [
