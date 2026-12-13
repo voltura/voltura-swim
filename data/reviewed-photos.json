@@ -13799,5 +13799,19 @@
       },
       "cover": false
     }
+  ],
+  "hannabadet": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Hannabadet_i_Markaryd.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Hannabadet_i_Markaryd.jpg",
+      "publisher": "Nasko / Wikimedia Commons",
+      "credit": "Nasko",
+      "caption": "Hannabadet i Markaryd sett utifrån",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
   ]
 }
