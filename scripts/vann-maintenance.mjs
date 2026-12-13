@@ -29,7 +29,9 @@ export function vannMaintenance(html, today) {
 
 export async function collectVannMaintenance(section, prior, today, fetchOfficial, trySource) {
   const result = await trySource(vannTerms, async () => vannMaintenance(await fetchOfficial(vannTerms), today));
-  const last = prior?.notices?.find(n => n.url === vannTerms && n.text.startsWith(noticePrefix) && n.to && n.to >= today);
+  const owned = n => n.url === vannTerms && n.text?.startsWith(noticePrefix);
+  const last = (prior?.notices ?? section.notices).find(n => owned(n) && n.to && n.to >= today);
+  section.notices = section.notices.filter(n => !owned(n));
   const retained = result === undefined ? last : result;
   if (retained) section.notices.push(retained);
 }

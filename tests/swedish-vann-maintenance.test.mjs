@@ -26,3 +26,18 @@ test("VANN verifies the December maintenance edition without closing outdoor fac
   await collectVannMaintenance(later, previous, "2026-12-23", unavailable, safe);
   assert.deepEqual(later.notices, []);
 });
+
+test("VANN repeated outages neither duplicate active notices nor retain expired ones", async () => {
+  const unrelated = { url: vannTerms, text: "Other visitor notice" };
+  const existing = vannMaintenance(proof, "2026-12-13");
+  const section = { notices: [existing, unrelated, existing], hours: [], reservationOnly: true };
+  const unavailable = async () => { throw Error("HTTP 503"); };
+  for (const date of ["2026-12-15", "2026-12-22"]) {
+    await collectVannMaintenance(section, section, date, unavailable, safe);
+    assert.deepEqual(section.notices, [unrelated, existing]);
+  }
+  await collectVannMaintenance(section, section, "2026-12-23", unavailable, safe);
+  assert.deepEqual(section.notices, [unrelated]);
+  assert.deepEqual(section.hours, []);
+  assert.equal(section.reservationOnly, true);
+});
