@@ -13463,5 +13463,20 @@
         "url": "https://creativecommons.org/licenses/by-sa/3.0/"
       }
     }
+  ],
+  "umelagun": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Nydalasj%C3%B6n_-_Umelagun_01.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Nydalasj%C3%B6n_-_Umelagun_01.jpg/960px-Nydalasj%C3%B6n_-_Umelagun_01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Nydalasj%C3%B6n_-_Umelagun_01.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Fredriklarssonphotography",
+      "caption": "Umelagun vid Nydalasjön, 2015",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
   ]
 }

@@ -31233,17 +31233,6 @@
         "cafe": "I kiosken säljer vi\\b[^.]+\\bkaffe\\b"
       }
     }],
-    "visitPages": [{
-      "url": "https://www.umea.se/savarsimhall",
-      "title": "Bubbelpoolen på Sävar simhall",
-      "selector": "main h1",
-      "requiredText": "^Sävar simhall$",
-      "rules": [{
-        "selector": "main p:contains('håller minst 30 grader')",
-        "pattern": "bubbel(?:\\u00ad)?poolen cirka 38 grader",
-        "text": "Bubbelpoolen håller cirka 38 °C."
-      }]
-    }],
     "umeaKompiskortName": "Sävar simhall",
     "name": "Sävar simhall",
     "format": "sitevisionPoolWeek",
@@ -31263,6 +31252,10 @@
       },
       {
         "name": "Plaskbassängen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Bubbelpoolen",
         "kind": "leisure"
       }
     ],
@@ -31299,7 +31292,17 @@
           }
         ]
       }
-    ]
+    ],
+    "poolTemperatures": {
+      "url": "https://www.umea.se/savarsimhall",
+      "selector": "main p:contains(\"plaskbassängen håller minst 30 grader\")",
+      "valueOnly": true,
+      "prefixes": {
+        "Bubbelpoolen": "Bassängen på 16 meter och plaskbassängen håller minst 30 grader och bubbel­poolen cirka "
+      },
+      "splitSentences": true,
+      "approximate": true
+    }
   },
   {
     "id": "sorsele-simhall",
@@ -31604,11 +31607,16 @@
     "pools": [
       {
         "name": "Motionsbassäng",
-        "length": 16,
-        "kind": "lap"
+        "length": 16.7,
+        "kind": "lap",
+        "depth": [0.9, 1.8]
       },
       {
         "name": "Barnbassäng",
+        "kind": "leisure"
+      },
+      {
+        "name": "Bubbelpool",
         "kind": "leisure"
       }
     ],
@@ -31620,7 +31628,13 @@
     ],
     "closedPattern": "Vallabadet är stängt för renovering",
     "closureText": "Stängt för renovering. Preliminär öppning i mars eller april 2027.",
-    "closureUnavailableAmenities": ["sauna", "hotTub", "gym", "classes", "cafe"],
+    "closureUnavailableAmenities": [
+      "sauna",
+      "hotTub",
+      "gym",
+      "classes",
+      "cafe"
+    ],
     "visit": {
       "notes": [
         "Anläggningen har också en 25-metersbassäng utomhus under sommarsäsongen."
@@ -31642,7 +31656,23 @@
           }
         ]
       }
-    ]
+    ],
+    "poolTemperatures": {
+      "url": "https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/vallabadethornefors/bassanger.4.27a2de8b172da059ace1b68.html",
+      "selector": "main p",
+      "valueOnly": true,
+      "prefixes": {
+        "Motionsbassäng": "Temperatur ",
+        "Barnbassäng": "Temperatur ",
+        "Bubbelpool": "Temperatur "
+      },
+      "splitSentences": true,
+      "selectors": {
+        "Motionsbassäng": "main li:contains('16,7 meter lång')",
+        "Barnbassäng": "main li:contains('en mindre bassäng/leklandskap')",
+        "Bubbelpool": "main li:contains('Bubbelpool. Temperatur')"
+      }
+    }
   },
   {
     "municipalityCode": "2480",
