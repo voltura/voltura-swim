@@ -48516,6 +48516,20 @@
             "caption": "Bad i Warmbadhuset"
           }
         ]
+      },
+      {
+        "url": "https://slottsholmen.com/spa/",
+        "publisher": "Slottsholmen",
+        "images": [
+          {
+            "url": "https://slottsholmen.com/wp-content/uploads/2025/06/half-img-slottsholmen-46-448x388.webp",
+            "caption": "Cederbastun i Warmbadhuset"
+          },
+          {
+            "url": "https://slottsholmen.com/wp-content/uploads/2025/06/half-img-slottsholmen-47-448x388.webp",
+            "caption": "Ångbastun i Warmbadhuset"
+          }
+        ]
       }
     ],
     "spaDayHours": {
@@ -52192,6 +52206,37 @@
   },
   {
     "id": "hotel-tylosand-spa",
+    "visitPages": [
+      {
+        "url": "https://www.tylosand.se/jul/mellandagspa",
+        "title": "Mellandagsspa med lunch",
+        "selector": "main h1",
+        "requiredText": "^Mellandagsspa$",
+        "validTo": "2027-01-07",
+        "rules": [
+          {
+            "selector": "main li:contains('Fri tillgång till The Spa'), main p:contains('PRIS:'), main p:contains('Paketet går att boka')",
+            "lineCount": 3,
+            "pattern": "^Fri tillgång till The Spa, gym och träningspass kl[.] 09[–-]13 PRIS: 995 kr Paketet går att boka 26[–-]30 december och 2[–-]7 januari[.]$",
+            "text": "Mellandagsspa med lunch kostar 995 kr och ger tillgång till spat kl. 09.00–13.00. Paketet gäller de erbjudna datumen 26–30 december och 2–7 januari."
+          }
+        ]
+      },
+      {
+        "url": "https://www.tylosand.se/spa-traning/spa/morgonspa",
+        "title": "Morgonspa med frukost",
+        "selector": "main h1",
+        "requiredText": "^MORGONSPA - HELLO SUNSHINE$",
+        "rules": [
+          {
+            "selector": "main p:contains('Pris: 650'), main p:contains('Paketet går att boka måndag-torsdag')",
+            "lineCount": 2,
+            "pattern": "^Pris: 650 kr/person Paketet går att boka måndag-torsdag med tillgång till spa mellan klockan 9-13[.]$",
+            "text": "Morgonspa med frukost kostar 650 kr, med tillgång till spa måndag–torsdag kl. 09.00–13.00 när paketet erbjuds."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://www.tylosand.se/spa-traning/spa/om-the-spa",
@@ -52678,6 +52723,32 @@
   },
   {
     "id": "grand-hotel-nordic-spa",
+    "visitPages": [
+      {
+        "url": "https://grandhotel.se/spa-fitness/dagspa",
+        "title": "Nordiska badet de luxe",
+        "selector": "main h2",
+        "requiredText": "^SPAENTRÉ: NORDISKA BADET DE LUXE$",
+        "rules": [
+          {
+            "selector": "main p:contains('750 kr som tillägg till behandling')",
+            "pattern": "^Pris: 2 250 kr eller 750 kr som tillägg till behandling$",
+            "text": "Nordiska badet de luxe kostar 2 250 kr som egen spaentré. Priset 750 kr gäller bara som tillägg till behandling."
+          }
+        ]
+      },
+      {
+        "url": "https://grandhotel.se/spa/besok-nordic-spa-fitness",
+        "title": "Badkläder på Nordic Spa",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Hos oss ingår det handdukar, badrockar och tofflor, men ta med egna badkläder[.]$",
+            "text": "Handduk, badrock och tofflor ingår. Ta med egna badkläder."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://grandhotel.se/spa/besok-nordic-spa-fitness",
@@ -54377,6 +54448,24 @@
     "id": "farna-herrgard-spa",
     "visitPages": [
       {
+        "url": "https://farnaherrgard.se/spa/",
+        "title": "Räcken vid poolerna och väg till spa",
+        "selector": "main h1",
+        "requiredText": "^Spa$",
+        "rules": [
+          {
+            "selector": "main .accordion-item p",
+            "pattern": "^Både den inomhus- och utomhuspoolen är utrustade med räcken för att underlätta i- och urstigning[.]$",
+            "text": "Både inomhus- och utomhuspoolen har räcken vid i- och urstigning."
+          },
+          {
+            "selector": "main .accordion-item p",
+            "pattern": "^För gäster som använder rullstol eller permobil kan vägen via yogarummet vara utmanande[.] Underlaget består av löst grus",
+            "text": "Vägen via yogarummet har löst grus och kan vara svår med rullstol eller permobil."
+          }
+        ]
+      },
+      {
         "url": "https://farnaherrgard.se/behandlingar/barn-pa-spa/",
         "title": "Barntider och barnpriser",
         "selector": "main h1",
@@ -54514,6 +54603,17 @@
             "url": "https://farnaherrgard.se/wp-content/uploads/2023/01/spa-header-1.webp",
             "preview": "https://farnaherrgard.se/wp-content/uploads/2023/01/spa-header-1-768x512.webp",
             "caption": "Den varma utomhuspoolen på Färna Herrgård & Spa"
+          }
+        ]
+      },
+      {
+        "url": "https://farnaherrgard.se/spa/",
+        "publisher": "Färna Herrgård & Spa",
+        "images": [
+          {
+            "url": "https://farnaherrgard.se/wp-content/uploads/2023/01/bastu.webp",
+            "preview": "https://farnaherrgard.se/wp-content/uploads/2023/01/bastu-768x512.webp",
+            "caption": "Bastu på Färna Herrgård & Spa"
           }
         ]
       }
