@@ -54413,7 +54413,18 @@
   },
   {
     "id": "marstrands-havshotell-kontrasternas-spa",
-    "visitPages": [
+    "visitPages": [{
+      "url": "https://marstrands.se/kontrasternas-spa",
+      "title": "Varma badtunnor utomhus",
+      "rules": [
+        {
+          "selector": "h3:contains(Utomhustunnor),p:contains('Varmt vatten möter frisk havsluft')",
+          "lineCount": 2,
+          "pattern": "^Utomhustunnor Värm dig under bar himmel[.] Varmt vatten möter frisk havsluft[.]$",
+          "text": "Kontrasternas Spa har varma badtunnor utomhus. Mareldspoolen ligger inomhus."
+        }
+      ]
+    },
       {
         "url": "https://marstrands.se/vanliga-fragor/dagspa",
         "title": "Praktisk information om dagspa",
@@ -55675,6 +55686,22 @@
         ]
       }
     ],
+    "visitPages": [{
+      "url": "https://hallstaberget.se/spa/",
+      "title": "Spaentré utan övernattning",
+      "rules": [
+        {
+          "selector": "p:contains('Entrépriset är')",
+          "pattern": "^Entrépriset är 495:- om man inte bor på hotellet[.] Hyrning av badrock och handduk ingår[.]$",
+          "text": "Spaentré för gäster utan övernattning kostar 495 kr. Badrock och handduk ingår."
+        },
+        {
+          "selector": "p:contains('Gratis entré')",
+          "pattern": "^Viktig information[.] Barn 0[–-]3 år: Gratis entré[.] Ordinarie pris: Gäller från 4 år och uppåt \\(barn endast i målsmans sällskap\\)[.]$",
+          "text": "Barn 0–3 år går in gratis. Från 4 år betalas ordinarie pris; barn behöver sällskap av målsman."
+        }
+      ]
+    }],
     "name": "Hallstaberget Spa & Relax",
     "operator": "Hotell Hallstaberget",
     "municipalityCode": "2283",
@@ -59745,6 +59772,17 @@
         ]
       }
     ],
+    "visitPages": [{
+      "url": "https://www.trosastadshotell.se/spa/dagspapaket/",
+      "title": "Åldersgräns i relax och gym",
+      "rules": [
+        {
+          "selector": "p:contains('Åldersgräns i sparelaxen')",
+          "pattern": "^Åldersgräns i sparelaxen och i träningsrummet är 18 år eller 15 år fyllda i målsmans sällskap[.]$",
+          "text": "Åldersgränsen i sparelaxen och träningsrummet är 18 år, eller 15 år med målsman."
+        }
+      ]
+    }],
     "name": "Trosa Stadshotell & Spa",
     "operator": "Trosa Stadshotell & Spa",
     "municipalityCode": "0488",
