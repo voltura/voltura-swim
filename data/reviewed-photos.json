@@ -379,6 +379,30 @@
       "source": "https://commons.wikimedia.org/wiki/File:GIH-badet,_2016_04.JPG",
       "publisher": "I99pema / Wikimedia Commons, CC BY-SA 4.0",
       "caption": "Motionsbassängen i GIH-badet, 2016"
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/GIH-badet.jpg/960px-GIH-badet.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:GIH-badet.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "I99pema",
+      "caption": "GIH-badet utifrån, vid Gymnastik- och idrottshögskolan (2013).",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/GIH-badet%2C_2016_01.JPG/960px-GIH-badet%2C_2016_01.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:GIH-badet,_2016_01.JPG",
+      "publisher": "Wikimedia Commons",
+      "credit": "I99pema",
+      "caption": "Motionsbassängen i GIH-badet, mot fönsterväggen och läktaren (2016).",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "gustavsvik": [
@@ -1160,6 +1184,18 @@
       "source": "https://commons.wikimedia.org/wiki/File:Simstadion_Varberg.jpg",
       "publisher": "Hövding / Wikimedia Commons",
       "caption": "Simstadions utomhusbassänger med havet i bakgrunden (arkivbild från 2009)",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Varbergs_Simstadion.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Varbergs_Simstadion.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Björn Haglund",
+      "caption": "Varbergs simstadion sett från Rantzauklippan, med havet i bakgrunden (arkivbild).",
       "license": {
         "name": "CC BY-SA 3.0",
         "url": "https://creativecommons.org/licenses/by-sa/3.0/"
