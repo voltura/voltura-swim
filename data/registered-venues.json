@@ -60888,6 +60888,19 @@
     ],
     "visitPages": [
       {
+        "url": "https://hotelskansen.se/kontakta-oss/oppettider/",
+        "title": "Kallbadhusets öppettider",
+        "selector": "main h3",
+        "requiredText": "^KALLBADHUSET$",
+        "rules": [
+          {
+            "selector": "main h3:has(> strong:contains('KALLBADHUSET')) + p",
+            "pattern": "^Externa gäster måndag[–-]fredag 07[.]00[–-]16[.]00 samt lördag[–-]söndag 10[.]00[–-]16[.]00 i mån av plats$",
+            "text": "Kallbadhusets ordinarie tider för externa gäster: måndag–fredag 07.00–16.00 och lördag–söndag 10.00–16.00, i mån av plats. Kontrollera avvikelser i hotellets öppettider."
+          }
+        ]
+      },
+      {
         "url": "https://hotelskansen.se/spa/kallbadhuset/",
         "title": "Separat entré till Kallbadhuset",
         "rules": [
