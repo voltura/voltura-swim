@@ -48261,6 +48261,10 @@
       {
         "name": "Bubbelpooler",
         "kind": "leisure"
+      },
+      {
+        "name": "Kallbad (entréplan)",
+        "kind": "leisure"
       }
     ],
     "amenities": [
@@ -62327,7 +62331,9 @@
       {
         "url": "https://smygehushavsbad.se/nyheter/ny-snacksmeny/",
         "selector": "p:contains('Beställ enkelt i matsalen, baren eller i spabaren')",
-        "keys": ["cafe"],
+        "keys": [
+          "cafe"
+        ],
         "evidence": {
           "cafe": "^Beställ enkelt i matsalen, baren eller i spabaren [–-] varje dag från kl[.] 14[.]00[.]$"
         }
@@ -62335,7 +62341,9 @@
       {
         "url": "https://smygehushavsbad.se/wellness2/gym/",
         "selector": "p:contains('ej när det är vattengympa')",
-        "keys": ["classes"],
+        "keys": [
+          "classes"
+        ],
         "evidence": {
           "classes": "ej när det är vattengympa, tisdag och torsdag fm"
         }
@@ -62387,7 +62395,7 @@
     "visit": {
       "notes": [
         "Bara spa är ett förbokningsbart fyratimmarspass från 15 år. Aktuella starttider och pris visas i bokningen.",
-        "Den varma utomhuspoolen har kvällsöppet. Kontrollera aktuella tider med hotellet. En pool kan vara abonnerad vissa förmiddagar.",
+        "En pool kan vara abonnerad vissa förmiddagar.",
         "I januari 2027 visar bokningskalendern 350 kr på flera vardagar och söndagar samt 450 kr på flera lördagar. Priset gäller det valda datumet."
       ],
       "links": [
@@ -62420,6 +62428,19 @@
           {
             "url": "https://smygehushavsbad.se/wp-content/uploads/2025/07/Jacuzzin-2-768x1024.jpg",
             "caption": "Jacuzzin på Smygehus Havsbad"
+          }
+        ]
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://smygehushavsbad.se/aktuellt/fragor-svar/",
+        "title": "Utomhuspoolen på Smygehus Havsbad",
+        "rules": [
+          {
+            "selector": "p:contains('Vår utomhuspool är öppen på kvällstid')",
+            "pattern": "^Vår utomhuspool är öppen på kvällstid, under sommaren är den öppen mellan 16:00\\s*[–-]\\s*21:00 och under vintern 17:00\\s*[–-]\\s*21:00[.]$",
+            "text": "Den varma utomhuspoolen har öppet 16.00–21.00 sommartid och 17.00–21.00 vintertid."
           }
         ]
       }
