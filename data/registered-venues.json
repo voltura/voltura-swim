@@ -28837,6 +28837,26 @@
   },
   {
     "id": "billesholms-simhall",
+    "visitPages": [
+      {
+        "url": "https://www.bjuv.se/kultur-och-fritid/sim--och-badanlaggningar/simhallen-i-billesholm/trivselregler.html",
+        "title": "Trivselregler",
+        "rules": [
+          {
+            "pattern": "^Barn får gå in själva när de är 12 år om barnet är simkunnigt 200 meter[.] Annars måste barnet ha en simkunnig vuxen med sig hela tiden[.]",
+            "text": "Barn från 12 år får bada själva om de kan simma 200 meter. Annars behövs en simkunnig vuxen."
+          },
+          {
+            "pattern": "^Njut gärna av bastun men med handduk och utan badkläder[.]$",
+            "text": "Använd handduk, inte badkläder, i bastun."
+          },
+          {
+            "pattern": "^Alla besökare som är 5 år eller äldre ska betala entréavgift[.] Kan du visa intyg på att du är personlig assistent eller ledsagare behöver du inte betala entréavgift[.]$",
+            "text": "Entréavgift från 5 år. Personlig assistent eller ledsagare med intyg går in gratis."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.bjuv.se/kultur-och-fritid/sim--och-badanlaggningar/simhallen-i-billesholm/trivselregler.html",
@@ -29918,6 +29938,29 @@
   },
   {
     "id": "kosta-bad-och-camping",
+    "visitPages": [
+      {
+        "url": "https://destinationkosta.se/sv/KostaBadCamping",
+        "title": "Servering",
+        "rules": [
+          {
+            "selector": "p:contains(\"På området finns servering och en badbassäng\")",
+            "pattern": "På området finns servering och en badbassäng med tempererat vatten",
+            "text": "Servering finns på området."
+          }
+        ]
+      },
+      {
+        "url": "https://kostabadcamping.se/pool",
+        "title": "Bassängens djup",
+        "rules": [
+          {
+            "pattern": "^Poolen är 25 meter lång och 4 meter [dl]jup på det djupaste stället, som grundast är poolen 0,7 meter djup[.]",
+            "text": "Bassängen är 25 meter lång och 0,7–4 meter djup."
+          }
+        ]
+      }
+    ],
     "name": "Kosta Bad & Camping",
     "municipalityCode": "0761",
     "operator": "Kosta Lodge",
@@ -31288,7 +31331,24 @@
         "Barnbassäng": "Barnbassängen är 12 m"
       }
     },
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/eyrabadet.html",
+        "title": "Simkunnighet och tillsyn",
+        "rules": [
+          {
+            "heading": "Ordningsregler",
+            "pattern": "^Barn utan vuxet sällskap ska ha fyllt 12 år och kunna simma 200 meter med godkänt simsätt[.]",
+            "text": "För att bada utan vuxet sällskap ska barn ha fyllt 12 år och kunna simma 200 meter. Simtest kan göras på plats."
+          },
+          {
+            "heading": "Ordningsregler",
+            "pattern": "^Barn under 12 år får endast besöka badet i vuxet sällskap[.].*Medföljande vuxen, som ska vara minst 18 år och simkunnig,.*Max fyra barn per vuxen[.]$",
+            "text": "Barn under 12 år behöver en simkunnig vuxen som fyllt 18 år. Max fyra barn per vuxen."
+          }
+        ]
+      },
+      {
       "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/eyrabadet.html",
       "title": "Hänglås i omklädningsrummen",
       "rules": [
@@ -31379,6 +31439,24 @@
   },
   {
     "id": "hagabadet-orebro",
+    "visitPages": [
+      {
+        "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/hagabadet.html",
+        "title": "Simkunnighet och tillsyn",
+        "rules": [
+          {
+            "heading": "Ordningsregler",
+            "pattern": "^Barn utan vuxet sällskap ska ha fyllt 12 år och kunna simma 200 meter med godkänt simsätt[.]",
+            "text": "För att bada utan vuxet sällskap ska barn ha fyllt 12 år och kunna simma 200 meter. Simtest kan göras på plats."
+          },
+          {
+            "heading": "Ordningsregler",
+            "pattern": "^Barn under 12 år får endast besöka badet i vuxet sällskap[.].*Medföljande vuxen, som ska vara minst 18 år och simkunnig,.*Max fyra barn per vuxen[.]$",
+            "text": "Barn under 12 år behöver en simkunnig vuxen som fyllt 18 år. Max fyra barn per vuxen."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/hagabadet.html",
       "keys": ["cafe", "sauna", "hotTub", "classes", "babysim"],
@@ -31461,6 +31539,24 @@
   },
   {
     "id": "brickebackens-bad",
+    "visitPages": [
+      {
+        "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/brickebackens-bad.html",
+        "title": "Simkunnighet och tillsyn",
+        "rules": [
+          {
+            "heading": "Ordningsregler",
+            "pattern": "^Barn utan vuxet sällskap ska ha fyllt 12 år och kunna simma 200 meter med godkänt simsätt[.]",
+            "text": "För att bada utan vuxet sällskap ska barn ha fyllt 12 år och kunna simma 200 meter. Simtest kan göras på plats."
+          },
+          {
+            "heading": "Ordningsregler",
+            "pattern": "^Barn under 12 år får endast besöka badet i vuxet sällskap[.].*Medföljande vuxen, som ska vara minst 18 år och simkunnig,.*Max fyra barn per vuxen[.]$",
+            "text": "Barn under 12 år behöver en simkunnig vuxen som fyllt 18 år. Max fyra barn per vuxen."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/eyrabadet.html",
