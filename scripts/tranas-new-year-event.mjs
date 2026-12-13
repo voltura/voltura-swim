@@ -22,10 +22,11 @@ export function parseTranasNewYearEvent(html) {
 
 export async function collectTranasNewYearEvent(section, prior, today, fetchOfficial, trySource) {
   const matches = notice => notice.url === tranasNewYearEvent && notice.from === exactDate;
+  const retained = prior?.notices.find(matches);
   section.notices = section.notices.filter(notice => !matches(notice));
   if (today > exactDate) return;
   const outcome = await trySource(tranasNewYearEvent, async () => parseTranasNewYearEvent(
     await fetchOfficial(tranasNewYearEvent, "text", {redirect:"error"})));
-  const notice = outcome === undefined ? prior?.notices.find(matches) : outcome;
+  const notice = outcome === undefined ? retained : outcome;
   if (notice) section.notices.push(notice);
 }

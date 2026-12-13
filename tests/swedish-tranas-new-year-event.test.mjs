@@ -28,3 +28,15 @@ test("Tranås New Year's Eve exercise is a dated notice, never a normal swim or 
  await collectTranasNewYearEvent(section,prior,"2027-01-01",get,safe);
  assert.deepEqual(section.notices,[]);
 });
+
+test("Tranås complete outage retains same-object fallback only through December 31", async () => {
+ const notice = parseTranasNewYearEvent(html);
+ const section = { hours: [{ label: "Motionssim" }], notices: [notice] };
+ const offline = async () => { throw Error("HTTP 503"); };
+ await collectTranasNewYearEvent(section, section, "2026-12-31", offline, safe);
+ assert.deepEqual(section.notices, [notice]);
+ assert.deepEqual(section.hours, [{ label: "Motionssim" }]);
+ await collectTranasNewYearEvent(section, section, "2027-01-01", offline, safe);
+ assert.deepEqual(section.notices, []);
+ assert.deepEqual(section.hours, [{ label: "Motionssim" }]);
+});
