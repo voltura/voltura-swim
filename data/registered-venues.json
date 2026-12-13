@@ -2999,6 +2999,18 @@
   },
   {
     "id": "folkhalsocentrum-laholm",
+    "amenitiesPages": [
+      {
+        "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall",
+        "selector": "main li:contains(\"Babysim är en verksamhet\")",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Babysim är en verksamhet för barn upp till 2 år som bedrivs av utbildad instruktör i minst 32 gradigt vatten[.]$"
+        }
+      }
+    ],
     "visitPages": [{
       "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall",
       "title": "Badregler på Folkhälsocentrum",
@@ -7178,7 +7190,18 @@
         { "title": "Vattenfys och bokning", "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/vattenfys/" }
       ]
     },
-    "amenitiesPages": [{
+    "amenitiesPages": [
+      {
+        "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/babysim-pa-norrtalje-badhus/",
+        "heading": "Babysim på Norrtälje badhus",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^I Norrtälje badhus erbjuds babysim[.] Så bokar du[.]$"
+        }
+      },
+      {
       "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/vattenfys/",
       "keys": ["classes"],
       "evidence": { "classes": "^Klassisk vattengympa$" }
@@ -7269,6 +7292,16 @@
       ]
     },
     "amenitiesPages": [
+      {
+        "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/babysim-pa-rimbo-badhus/",
+        "heading": "Babysim på Rimbo badhus",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^På Rimbo badhus kan du gå på babysim med ditt barn[.]$"
+        }
+      },
       {
         "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/oppettider-rimbo-badhus/",
         "keys": ["sauna"],
@@ -19529,7 +19562,18 @@
   },
   {
     "id": "sjobo-simanlaggning",
-    "amenitiesPages": [{
+    "amenitiesPages": [
+      {
+        "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/sjobo-simanlaggning/bad-och-aktiviteter/babysim.html",
+        "heading": "Babysim",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Babysim är instruktörsledd undervisning för barn mellan tre månader upp till två år, i sällskap med vuxen[.]"
+        }
+      },
+      {
       "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/sjobo-simanlaggning.html",
       "keys": ["relaxArea"],
       "evidence": { "relaxArea": "relaxavdelning med bastu och bubbelpool" }
@@ -31587,6 +31631,16 @@
     },
     "amenitiesPages": [
       {
+        "url": "https://www.falkoping.se/odenbadet/lar-dig-simma/babysim-och-minisim",
+        "heading": "Babysim från 4 månader",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Babysim finns i tre olika steg[.]"
+        }
+      },
+      {
         "url": "https://www.falkoping.se/odenbadet/traning-och-motionssim",
         "heading": "Motionssim",
         "keys": [
@@ -31687,6 +31741,18 @@
   },
   {
     "id": "odenbadet-utebad",
+    "amenitiesPages": [
+      {
+        "url": "https://www.falkoping.se/odenbadet/utebad-pa-odenbadet",
+        "heading": "Mat och fika på utebadet",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^I utebadets kiosk finns:$"
+        }
+      }
+    ],
     "facilityId": "odenbadet",
     "name": "Odenbadets utebad",
     "operator": "Falköpings kommun",
