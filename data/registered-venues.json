@@ -9198,6 +9198,19 @@
     ],
     "visitPages": [
       {
+        "url": "https://essunga.se/uppleva--gora/nossebro-bad-och-camping/bad.html",
+        "title": "Besök bara bastun",
+        "selector": "h2",
+        "requiredText": "^Nossebrobadet$",
+        "rules": [
+          {
+            "selector": "p:contains('Bara bada bastu')",
+            "pattern": "^Och visst kan du \"Bara bada bastu\" hos oss! Här finns både herr- och dambastu som alltid är igång[.]$",
+            "text": "Du kan besöka bastun utan att bada. Det finns separata herr- och dambastur."
+          }
+        ]
+      },
+      {
         "url": "https://essunga.se/uppleva--gora/nossebro-bad-och-camping.html",
         "title": "Regler för badgäster",
         "selector": "main h1",
@@ -51900,6 +51913,58 @@
   {
     "id": "marholmen-spa",
     "visitPages": [
+      {
+        "url": "https://marholmen.se/om-marholmen/information-hotell/",
+        "title": "Spaentré vid hotellvistelse",
+        "selector": "html:has(head link[rel=canonical][href='https://marholmen.se/om-marholmen/information-hotell/']) button",
+        "requiredText": "^Ingår spa- eller badentré när jag bor på Marholmen[?]$",
+        "rules": [
+          {
+            "selector": ".accordion-body p",
+            "pattern": "^Om du har bokat ett hotellrum med frukost ingår inte spaentré, utan då behöver du boka till det separat i receptionen[.]",
+            "text": "Spaentré ingår inte i rum med frukost. Boka till spa i receptionen om det inte redan ingår i ditt paket."
+          }
+        ]
+      },
+      {
+        "url": "https://marholmen.se/om-marholmen/oppetider/",
+        "title": "Boka separat spaentré",
+        "selector": "html:has(head link[rel=canonical][href='https://marholmen.se/om-marholmen/oppetider/']) h1",
+        "requiredText": "^Vi har öppet för dig alla dagar året runt!$",
+        "rules": [
+          {
+            "selector": "p",
+            "pattern": "^Spa- och badpaket med övernattning kan bokas online medan spaentré, badentré eller dagspapaket bokas på tel[.] 0771-16 17 00 eller via mejl till reception@marholmen[.]se[.]$",
+            "text": "Fristående spaentré bokas via telefon eller mejl till receptionen. Be receptionen bekräfta tider och priser."
+          }
+        ]
+      },
+      {
+        "url": "https://marholmen.se/om-marholmen/faq/",
+        "title": "Tillgänglighet på spa",
+        "selector": "html:has(head link[rel=canonical][href='https://marholmen.se/om-marholmen/faq/']) .accordion-body p",
+        "requiredText": "^Självklart! Vår huvudbyggnad, restaurang och konferensrum är lättillgängliga",
+        "rules": [
+          {
+            "selector": ".accordion-body p",
+            "pattern": "Vill du besöka vårt spa och är rullstolsburen, vänligen boka direkt med oss i receptionen så vi kan berätta vad du kan nyttja där utifrån just ditt rörelsehinder[.]$",
+            "text": "Du som använder rullstol kan boka direkt med receptionen för att få veta vilka delar av spaanläggningen du kan använda."
+          }
+        ]
+      },
+      {
+        "url": "https://guests.marholmen.se/sv/visit_packages/RHH2D34QS0KS",
+        "title": "Dagspa med brunch",
+        "selector": "h2",
+        "requiredText": "^Dagspa & brunch$",
+        "rules": [
+          {
+            "selector": "li",
+            "pattern": "^Spaentré i 3 timmar [(]välj tid i nästa steg[)]$",
+            "text": "Marholmens dagspapaket med brunch inkluderar tre timmar i spa. Välj tid vid bokningen."
+          }
+        ]
+      },
       {
         "url": "https://marholmen.se/julfirande/",
         "title": "Marholmens julprogram 2026",
