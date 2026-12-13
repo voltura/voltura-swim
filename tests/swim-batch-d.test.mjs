@@ -128,7 +128,7 @@ test("Batch D: Vana Spa Borlänge reads seven-day booking slots, not the buildin
   const [group] = section.hours;
   const slots = [[390, 540], [540, 690], [720, 870], [870, 990], [1020, 1170], [1170, 1320]]
     .map(([start, end]) => ({ start, end, restricted: true, publicBookable: true }));
-  assert(section.reservationOnly && group.bookingSlots);
+  assert(section.reservationOnly && group.weeklyBookingSlots);
   for (const date of ["2026-12-14", "2026-12-11", "2026-12-20"]) {
     assert.deepEqual(hoursFor(section, group, date), slots);
   }

@@ -50,7 +50,7 @@ export function borlangeDaySpa($, venue, source, group) {
     throw new Error("Borlänge slots overlap or fall outside the spa opening hours");
   }
   return {
-    ...group, facilityOnly: true, bookingSlots: true,
+    ...group, facilityOnly: true, weeklyBookingSlots: true,
     week: group.week.map(() => slots.map(interval => ({ ...interval, restricted: true, publicBookable: true }))),
   };
 }
