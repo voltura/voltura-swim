@@ -33999,6 +33999,31 @@
         ],
         "publisher": "AB Kristianstadsbyggen"
       }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.abk.se/hyresgast/formaner-och-aktiviteter/gamlegardsbadet---gratis-for-alla",
+        "title": "Omklädning och badregler på Gamlegårdsbadet",
+        "selector": "html:has(head link[rel=canonical][href='/hyresgast/formaner-och-aktiviteter/gamlegardsbadet---gratis-for-alla']) h1",
+        "requiredText": "^Gamlegårdsbadet - gratis för alla$",
+        "rules": [
+          {
+            "selector": ".sv-text-portlet-content p:contains('omklädningsrum')",
+            "pattern": "\\bomklädningsrum med dushmöjlighet och toalett\\.$",
+            "text": "Omklädningsrum med dusch och toalett finns."
+          },
+          {
+            "selector": "ul:has(> li:contains('Dykförbud i hela bassängen')) > li",
+            "pattern": "^Barn badar i vuxet sällskap$",
+            "text": "Barn badar i vuxet sällskap."
+          },
+          {
+            "selector": "ul:has(> li:contains('Barn badar i vuxet sällskap')) > li",
+            "pattern": "^Dykförbud i hela bassängen$",
+            "text": "Det är dykförbud i hela bassängen."
+          }
+        ]
+      }
     ]
   },
   {
