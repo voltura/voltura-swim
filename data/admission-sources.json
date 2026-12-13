@@ -5376,6 +5376,8 @@
       "rows": "li",
       "lineBreakRows": true,
       "prices": true,
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true,
       "priceRows": "^(?:Måndag[ -]+torsdag|Fredag[ -]+lördag|Söndag):\\s*\\d+ kr\\s*/\\s*person$"
     }
   ],

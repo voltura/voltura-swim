@@ -166,6 +166,9 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
   } else if (!rule.advertisedAt) {
     values = htmlAdmission(await fetchOfficial(rule.url), rule, today);
   }
+  if (active && rule.requiredPriceRows && values.prices.length !== rule.requiredPriceRows) {
+    throw Error("Missing complete verified admission prices");
+  }
   const scope = rule.caption ?? rule.heading;
   return { title: rule.title, url: rule.url, checkedAt: stamp,
     ...(scope && values.prices.length && { scope }), ...values };
@@ -182,6 +185,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
       const current = await trySource(`${facility.name} admission · ${rule.advertisedAt ?? rule.url}`, () => verifiedAdmission(rule, fetchOfficial, stamp, today));
       if (current !== undefined) return current;
       const previous = previousSections.get(section.id)?.admission?.find(source => source.url === rule.url);
+      if (rule.retainLastGoodOnFailure && previous?.prices.length === rule.requiredPriceRows) return previous;
       return previous && { ...previous, title: rule.title, prices: [], terms: [] };
     }));
     section.admission = checked.some(Boolean) ? checked.filter(Boolean) : undefined;
