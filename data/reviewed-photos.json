@@ -2823,7 +2823,7 @@
   ],
   "fi-hollolan-uimahalli": [
     {
-      "url": "https://hollola.fi/wp-content/uploads/2026/01/Hollolan-uimahalli-allas-768x512.jpg",
+      "url": "https://hollola.fi/wp-content/uploads/2026/01/Hollolan-uimahalli-allas.jpg",
       "source": "https://hollola.fi/vapaa-aika/liikunta/uimahalli/",
       "publisher": "Hollola",
       "caption": "Simbassäng"
@@ -2831,10 +2831,18 @@
   ],
   "fi-kilon-uimahalli": [
     {
-      "url": "https://images.squarespace-cdn.com/content/v1/604207bf69b9ec5adb5c0ac3/de2540af-d287-4b5f-9447-f93c569d2879/kilon-uimahalli-aula-ja-allasnakyma.jpg",
+      "url": "https://images.squarespace-cdn.com/content/v1/604207bf69b9ec5adb5c0ac3/5181b943-d7f8-4830-845b-2ef9da526a73/kilon-uimahalli-uima-allas.jpg",
       "source": "https://www.fitpit.fi/fi/kilon-uimahalli",
       "publisher": "FitPit Oy",
-      "caption": "Simbassäng"
+      "caption": "Simbassängen i Kilon uimahalli, Esbo",
+      "cover": true
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/604207bf69b9ec5adb5c0ac3/7f816c77-5daa-4f56-bc91-c3a4d40041f6/kilon-uimahalli-allas-ja-radat.jpg",
+      "source": "https://www.fitpit.fi/fi/kilon-uimahalli",
+      "publisher": "FitPit Oy",
+      "caption": "Simbanor i Kilon uimahalli, Esbo",
+      "cover": false
     }
   ],
   "fi-meri-porin-uimahalli": [
@@ -2847,7 +2855,7 @@
   ],
   "fi-korson-uimahalli": [
     {
-      "url": "https://www.vantaa.fi/sites/default/files/styles/16_9_xl/public/image/Vantaan%20kaupunki%20Korson%20Uimahalli-2.jpg?h=fcf25457&itok=L2jsuwzD",
+      "url": "https://www.vantaa.fi/sites/default/files/image/Vantaan%20kaupunki%20Korson%20Uimahalli-2.jpg",
       "source": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/korson-uimahalli",
       "publisher": "Vantaa",
       "caption": "Simbassäng"
@@ -2866,7 +2874,8 @@
       "url": "https://www.vantaa.fi/sites/default/files/styles/embed_large/public/image/Martinlaakso-uimahalli-vesijuoksu-opaskyltti-JT-3997.JPG?itok=iyiLKg7b",
       "source": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/martinlaakson-uimahalli",
       "publisher": "Vantaa",
-      "caption": "Simbassäng"
+      "caption": "Simbassäng",
+      "cover": true
     },
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Martinlaakson_uimahalli_ja_kuntosali.jpg",
@@ -2883,15 +2892,27 @@
   ],
   "fi-raatin-uimahalli": [
     {
-      "url": "https://www.ouka.fi/sites/default/files/styles/scaled_l/public/2024-06/raatti%20kuntoallas%20k%C3%A4sitelty.jpg?itok=DPcUTzM5",
+      "url": "https://www.ouka.fi/sites/default/files/2024-06/raatti%20kuntoallas%20k%C3%A4sitelty.jpg",
       "source": "https://www.ouka.fi/uimahallit/raatin-uimahalli",
       "publisher": "Oulu",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.ouka.fi/sites/default/files/2024-06/raatti%20syv%C3%A4%20allas%20k%C3%A4sitelty.jpg",
+      "source": "https://www.ouka.fi/uimahallit/raatin-uimahalli",
+      "publisher": "Oulu",
+      "caption": "Djupbassängen i Raatin uimahalli, Oulu"
+    },
+    {
+      "url": "https://www.ouka.fi/sites/default/files/2023-07/20200623_130849_VERKKOON%20%281%29.jpg",
+      "source": "https://www.ouka.fi/uimahallit/raatin-uimahalli",
+      "publisher": "Oulu",
+      "caption": "Exteriör, Raatin uimahalli, Oulu"
     }
   ],
   "fi-kauniaisten-uimahalli": [
     {
-      "url": "https://www.kauniainen.fi/wp-content/uploads/2021/09/Kauniaisten-uimahalli-918x480.jpg",
+      "url": "https://www.kauniainen.fi/wp-content/uploads/2021/09/Kauniaisten-uimahalli-2048x1367.jpg",
       "source": "https://www.kauniainen.fi/kulttuuri-ja-vapaa-aika/liikunta/uimahalli/",
       "publisher": "Kauniainen",
       "caption": "Simbassäng"
@@ -2899,7 +2920,7 @@
   ],
   "fi-outokummun-uimahalli": [
     {
-      "url": "https://www.outokummunkaupunki.fi/wp-content/uploads/2024/04/Uimahalli_03-768x473.jpg",
+      "url": "https://www.outokummunkaupunki.fi/wp-content/uploads/2024/04/Uimahalli_03.jpg",
       "source": "https://www.outokummunkaupunki.fi/kulttuuri-ja-vapaa-aika/liikuntapalvelut/uimahalli/",
       "publisher": "Outokumpu",
       "caption": "Simbassäng"
@@ -3081,10 +3102,22 @@
   ],
   "fi-holiday-club-salla": [
     {
-      "url": "https://www.holidayclubresorts.com/globalassets/brand-update-loma-asuntokohteet/hero-kuvat/salla_hero_mobile.jpg?width=1400&quality=80",
+      "url": "https://www.holidayclubresorts.com/globalassets/brand-update-loma-asuntokohteet/salla/kylpyla-salla/salla-spa___.jpg",
       "source": "https://www.holidayclubresorts.com/fi/loma-asunnot/salla/kylpyla/",
       "publisher": "holidayclubresorts.com",
-      "caption": "Simbassäng"
+      "caption": "Simbassängen i Holiday Club Salla, Salla"
+    },
+    {
+      "url": "https://www.holidayclubresorts.com/globalassets/brand-update-loma-asuntokohteet/salla/kylpyla-salla/holiday-club-salla_n5a5451.jpg",
+      "source": "https://www.holidayclubresorts.com/fi/loma-asunnot/salla/kylpyla/",
+      "publisher": "holidayclubresorts.com",
+      "caption": "Bubbelpool i Holiday Club Salla, Salla"
+    },
+    {
+      "url": "https://www.holidayclubresorts.com/globalassets/brand-update-loma-asuntokohteet/salla/kylpyla-salla/view-from-salla-spa.jpg",
+      "source": "https://www.holidayclubresorts.com/fi/loma-asunnot/salla/kylpyla/",
+      "publisher": "holidayclubresorts.com",
+      "caption": "Viloplatser vid bassängen, Holiday Club Salla, Salla"
     }
   ],
   "fi-jarvisydamen-jarvikylpyla": [
@@ -3115,18 +3148,37 @@
   ],
   "fi-base-eat-heat-kuusamo": [
     {
-      "url": "https://static.wixstatic.com/media/a173fe_82293d63cd5f4dbdb1cc80dba2ac9b54~mv2.jpg/v1/crop/x_0,y_46,w_1920,h_851/fill/w_1920,h_851,al_c,q_85,enc_avif,quality_auto/pools%20BASE_edited.jpg",
+      "url": "https://static.wixstatic.com/media/a173fe_82293d63cd5f4dbdb1cc80dba2ac9b54~mv2.jpg",
       "source": "https://www.baseeatheat.fi/sauna-x-heat",
       "publisher": "baseeatheat.fi",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/a173fe_c84f9ca9832b476698f991ff58cae1f0~mv2.png",
+      "source": "https://www.baseeatheat.fi/sauna-x-heat",
+      "publisher": "baseeatheat.fi",
+      "caption": "Bastu, BASE Eat & Heat, Kuusamo",
+      "cover": false
     }
   ],
   "fi-haukiputaan-uimahalli-vesi-jatuli": [
     {
-      "url": "https://www.ouka.fi/sites/default/files/styles/scaled_l/public/2024-06/p%C3%A4%C3%A4allasjatuli.JPG?itok=FAiItII0",
+      "url": "https://www.ouka.fi/sites/default/files/2024-06/p%C3%A4%C3%A4allasjatuli.JPG",
       "source": "https://www.ouka.fi/uimahallit/uimahalli-vesi-jatuli",
       "publisher": "Oulu",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.ouka.fi/sites/default/files/2024-06/monitoimiallasjatuli.JPG",
+      "source": "https://www.ouka.fi/uimahallit/uimahalli-vesi-jatuli",
+      "publisher": "Oulu",
+      "caption": "Multifunktionsbassäng, Vesi-Jatuli, Oulu"
+    },
+    {
+      "url": "https://www.ouka.fi/sites/default/files/2023-07/Vesi%20Jatuli%20puu_VERKKOON.jpg",
+      "source": "https://www.ouka.fi/uimahallit/uimahalli-vesi-jatuli",
+      "publisher": "Oulu",
+      "caption": "Exteriör, Vesi-Jatuli, Oulu"
     }
   ],
   "fi-monitoimikeskus-virtaalan-uima-allas": [
@@ -3135,6 +3187,13 @@
       "source": "https://www.ristijarvi.fi/matkailu-ja-vapaa-aika/retkeily-hiihto-ja-maastopyoraily/monitoimikeskus-virtaala",
       "publisher": "Satu Matilainen",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.ristijarvi.fi/media/vapaa_aika_kuvat/cache/v_virtaala_ulkoa-669x443,q=85,e=jpeg.jpg",
+      "source": "https://www.ristijarvi.fi/matkailu-ja-vapaa-aika/retkeily-hiihto-ja-maastopyoraily/monitoimikeskus-virtaala.html",
+      "publisher": "Ristijärven kunta",
+      "caption": "Monitoimikeskus Virtaala i Ristijärvi",
+      "cover": false
     }
   ],
   "fi-nokian-kylpylahotelli-eden": [
@@ -3181,7 +3240,7 @@
   ],
   "fi-tikkurilan-uimahalli": [
     {
-      "url": "https://www.vantaa.fi/sites/default/files/styles/16_9_xl/public/image/TL_Tikkurilanuimahalli_630.jpg?h=9b8bd6ff&itok=X17aeo8N",
+      "url": "https://www.vantaa.fi/sites/default/files/image/TL_Tikkurilanuimahalli_630.jpg",
       "source": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/tikkurilan-uimahalli",
       "publisher": "Vantaa",
       "caption": "Simbassäng"
@@ -3238,10 +3297,17 @@
   ],
   "fi-kangasalan-uimahalli-kuohu": [
     {
-      "url": "https://kangasalanuimahalli.fi/wp-content/uploads/2019/06/kuntouintiallas-0251-kuohu-400x267.jpg",
+      "url": "https://kangasalanuimahalli.fi/wp-content/uploads/2019/06/kuntouintiallas-0251-kuohu.jpg",
       "source": "https://kangasalanuimahalli.fi/",
       "publisher": "Kangasala",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://kangasalanuimahalli.fi/wp-content/uploads/2019/06/vesiputousallas-0276-kuohu-1024x683.jpg",
+      "source": "https://kangasalanuimahalli.fi/",
+      "publisher": "Kangasala",
+      "caption": "Monitoimiallas i Kangasalan uimahalli Kuohu",
+      "cover": false
     }
   ],
   "fi-kylpylahotelli-kunnonpaikka": [
@@ -3269,7 +3335,22 @@
       "url": "https://liikunta.nivala.fi/wp-content/uploads/2021/06/uikko_25m_allas.jpg",
       "source": "https://liikunta.nivala.fi/liikuntakeskus-uikko/uimala/",
       "publisher": "Nivala",
-      "caption": "Simbassäng"
+      "caption": "Simbassäng",
+      "cover": true
+    },
+    {
+      "url": "https://liikunta.nivala.fi/wp-content/uploads/2021/06/uikko_terapia_allas.jpg",
+      "source": "https://liikunta.nivala.fi/liikuntakeskus-uikko/uimala/",
+      "publisher": "Nivala",
+      "caption": "Terapibassängen i Nivalan uimahalli Uikko",
+      "cover": false
+    },
+    {
+      "url": "https://liikunta.nivala.fi/wp-content/uploads/2021/06/uikko_vesiliukumaki.jpg",
+      "source": "https://liikunta.nivala.fi/liikuntakeskus-uikko/uimala/",
+      "publisher": "Nivala",
+      "caption": "Vattenrutschkanan i Nivalan uimahalli Uikko",
+      "cover": false
     }
   ],
   "fi-kihnion-terapia-allas": [
@@ -3542,18 +3623,47 @@
   ],
   "fi-rauman-uimahalli": [
     {
-      "url": "https://www.rauma.fi/wp-content/uploads/2025/02/paaallas-2-770x513.jpg",
+      "url": "https://www.rauma.fi/wp-content/uploads/2025/02/paaallas-2-1536x1024.jpg",
       "source": "https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/karin-kampuksen-uimahalli/",
       "publisher": "Rauma",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.rauma.fi/wp-content/uploads/2025/02/hyppytasot-ja-hyppyallas-1536x1024.jpg",
+      "source": "https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/karin-kampuksen-uimahalli/",
+      "publisher": "Rauma",
+      "caption": "Hyppyallas i Rauman uimahalli",
+      "cover": false
+    },
+    {
+      "url": "https://www.rauma.fi/wp-content/uploads/2025/02/monitoimiallas-1536x1024.jpg",
+      "source": "https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/karin-kampuksen-uimahalli/",
+      "publisher": "Rauma",
+      "caption": "Monitoimiallas i Rauman uimahalli",
+      "cover": false
+    },
+    {
+      "url": "https://www.rauma.fi/wp-content/uploads/2025/02/poreallas-1536x1024.jpg",
+      "source": "https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/karin-kampuksen-uimahalli/",
+      "publisher": "Rauma",
+      "caption": "Poreallas i Rauman uimahalli",
+      "cover": false
     }
   ],
   "fi-uimahalli-lahde": [
     {
-      "url": "https://www.oulainen.fi/sites/oulainen.fi/files/Monitoimiallas%20jumppa.jpg",
+      "url": "https://www.oulainen.fi/sites/oulainen.fi/files/Ulkokuva.jpg",
       "source": "https://www.oulainen.fi/uimahalli-lahde",
       "publisher": "Oulainen",
-      "caption": "Simbassäng"
+      "caption": "Exteriör, Uimahalli Lähde, Oulainen",
+      "cover": true
+    },
+    {
+      "url": "https://www.oulainen.fi/sites/oulainen.fi/files/Lastenallas.JPG",
+      "source": "https://www.oulainen.fi/uimahalli-lahde",
+      "publisher": "Oulainen",
+      "caption": "Lastenallas i Uimahalli Lähde, Oulainen",
+      "cover": false
     }
   ],
   "fi-valkealatalon-uimahalli": [
@@ -3566,18 +3676,34 @@
   ],
   "fi-vesimaailma-louhi": [
     {
-      "url": "https://vesimaailmalouhi.fi/wp-content/uploads/2026/11/Louhi_JukkaSalminen-9974-lisaa-pienennetty-480x320.jpg",
-      "source": "https://vesimaailmalouhi.fi/",
-      "publisher": "Lempäälä",
-      "caption": "Simbassäng"
+      "url": "https://vesimaailmalouhi.fi/wp-content/uploads/2025/02/animaatio-1-1280x854.jpg",
+      "source": "https://vesimaailmalouhi.fi/en/premises/",
+      "publisher": "Vesimaailma Louhi",
+      "caption": "Simbassäng i Vesimaailma Louhi, Lempäälä",
+      "cover": true
+    },
+    {
+      "url": "https://vesimaailmalouhi.fi/wp-content/uploads/2025/02/monitoimiallas-1280x800.jpg",
+      "source": "https://vesimaailmalouhi.fi/en/premises/",
+      "publisher": "Vesimaailma Louhi",
+      "caption": "Monitoimiallas i Vesimaailma Louhi, Lempäälä",
+      "cover": false
+    },
+    {
+      "url": "https://vesimaailmalouhi.fi/wp-content/uploads/2025/02/panoraamasauna-1280x800.jpg",
+      "source": "https://vesimaailmalouhi.fi/en/premises/",
+      "publisher": "Vesimaailma Louhi",
+      "caption": "Bastu i Vesimaailma Louhi, Lempäälä",
+      "cover": false
     }
   ],
   "fi-viihdeuimala-rantakeidas": [
     {
-      "url": "https://rantakeidas.fi/wp-content/uploads/elementor/thumbs/little-girl-slides-in-aquapark-on-a-slide-e1610303316427-p166tnbfxyda6ro0gravildd4xgsctetwzri5vnlug.jpg",
-      "source": "https://rantakeidas.fi/",
+      "url": "https://mikkeli.fi/wp-content/uploads/2024/01/20230807_111042-scaled.jpg",
+      "source": "https://mikkeli.fi/kulttuuri-ja-vapaa-aika/liikunta-2/sisaliikunta/viihdeuimala-rantakeidas/",
       "publisher": "Mikkeli",
-      "caption": "Simbassäng"
+      "caption": "Simbassäng i Viihdeuimala Rantakeidas, Mikkeli",
+      "cover": true
     }
   ],
   "fi-virkistysuimala-vesikko": [
@@ -3590,10 +3716,11 @@
   ],
   "fi-kemin-uimahalli": [
     {
-      "url": "https://www.kemi.fi/wp-content/uploads/2019/11/Uimahalli1-975x650.jpg",
-      "source": "https://www.kemi.fi/vapaa-aika-ja-kulttuuri/liikunta-ja-luonto/uimahalli/",
-      "publisher": "Kemi",
-      "caption": "Simbassäng"
+      "url": "https://visitkemi.fi/wp-content/uploads/bis-images/6551/uimahalli-toinen-840x560-f50_50.jpg",
+      "source": "https://visitkemi.fi/en/kohde/swimming-hall/",
+      "publisher": "Visit Kemi",
+      "caption": "Simbassäng i Kemin uimahalli",
+      "cover": true
     }
   ],
   "fi-kokemaen-uimahalli": [
@@ -3602,14 +3729,29 @@
       "source": "https://kokemaki.fi/vapaa-aika/uimahalli/",
       "publisher": "Kokemäki",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://kokemaki.fi/wp-content/uploads/2025/09/kuva-kynttilauinti.jpg",
+      "source": "https://kokemaki.fi/vapaa-aika/uimahalli/",
+      "publisher": "Kokemäki",
+      "caption": "Kynttiläuinti i Kokemäen uimahalli",
+      "cover": false
     }
   ],
   "fi-siuntion-uimahalli": [
     {
-      "url": "https://www.siuntio.fi/wp-content/uploads/2023/08/Vesiliikunta-allas-2-1160x774.jpg",
+      "url": "https://www.siuntio.fi/wp-content/uploads/2023/08/Vesiliikunta-allas-2-1720x1147.jpg",
       "source": "https://www.siuntio.fi/vapaa-aika-ja-liikunta/liikunta-ja-ulkoilu/uimahalli/",
       "publisher": "Siuntio",
-      "caption": "Simbassäng"
+      "caption": "Simbassäng",
+      "cover": true
+    },
+    {
+      "url": "https://www.siuntio.fi/wp-content/uploads/2023/07/Uimahalli_ala-allas2-1720x1146.jpg",
+      "source": "https://www.siuntio.fi/vapaa-aika-ja-liikunta/liikunta-ja-ulkoilu/uimahalli/",
+      "publisher": "Siuntio",
+      "caption": "Simbassängen i Siuntion uimahalli, Sjundeå",
+      "cover": false
     }
   ],
   "fi-holiday-club-saariselan-kylpyla": [
@@ -3633,7 +3775,8 @@
       "url": "https://fontanella.fi/wp-content/uploads/2025/09/fontanella-21.jpg",
       "source": "https://fontanella.fi/",
       "publisher": "Siilinjärvi",
-      "caption": "Simbassäng"
+      "caption": "Simbassäng",
+      "cover": true
     },
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Siilinj%C3%A4rven_uimala-kylpyl%C3%A4_(14678636480).jpg",
@@ -3654,6 +3797,27 @@
       "source": "https://www.huittinen.fi/vapaa-aika/liikuntapalvelut/uimahalli/",
       "publisher": "Huittinen",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.huittinen.fi/wp-content/uploads/2025/01/Huittinen-uimahalli-tereapiaallas-800x533.jpg",
+      "source": "https://www.huittinen.fi/vapaa-aika/liikuntapalvelut/uimahalli/",
+      "publisher": "Huittinen",
+      "caption": "Terapia-allas i Huittisten uimahalli",
+      "cover": false
+    },
+    {
+      "url": "https://www.huittinen.fi/wp-content/uploads/2025/01/Huittinen-uimahalli-lastenallas-800x533.jpg",
+      "source": "https://www.huittinen.fi/vapaa-aika/liikuntapalvelut/uimahalli/",
+      "publisher": "Huittinen",
+      "caption": "Lastenallas i Huittisten uimahalli",
+      "cover": false
+    },
+    {
+      "url": "https://www.huittinen.fi/wp-content/uploads/2025/01/Huittinen-Uimahalli-kahluuallas-800x533.jpg",
+      "source": "https://www.huittinen.fi/vapaa-aika/liikuntapalvelut/uimahalli/",
+      "publisher": "Huittinen",
+      "caption": "Kahluuallas i Huittisten uimahalli",
+      "cover": false
     }
   ],
   "fi-ivalon-uimahalli": [
@@ -3666,10 +3830,11 @@
   ],
   "fi-jamsan-uimahalli-koskikara": [
     {
-      "url": "https://jamsa.fi/wp-content/uploads/sites/2/2022/04/uimarit.jpg",
-      "source": "https://jamsa.fi/ajankohtaista/tiedotteet/uimahalli-avoinna-myos-paasiaisena/",
+      "url": "https://jamsa.fi/wp-content/uploads/sites/2/2022/04/uimahalli-sisalta-1024x682.jpg",
+      "source": "https://jamsa.fi/vapaa-aika/liikunta-ja-ulkoilu/uimahalli-koskikara/",
       "publisher": "Jämsä",
-      "caption": "Simbassäng"
+      "caption": "Simbassäng i Jämsän uimahalli Koskikara",
+      "cover": true
     }
   ],
   "fi-lammin-uimahalli": [
@@ -3678,14 +3843,28 @@
       "source": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/",
       "publisher": "Hämeenlinna",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.hameenlinna.fi/wp-content/uploads/2026/08/lammin-uimahalli.jpg",
+      "source": "https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntapaikat/uimahallit/lammin-uimahalli/",
+      "publisher": "Hämeenlinna",
+      "caption": "Simbassäng i Lammin uimahalli",
+      "cover": true
     }
   ],
   "fi-loimaan-virkistysuimala-vesihovi": [
     {
-      "url": "https://www.vesihovi.fi/wp-content/uploads/sites/3/2024/01/vesihovi-sisakuva-418x238.jpg",
+      "url": "https://www.vesihovi.fi/wp-content/uploads/sites/3/2024/01/vesihovi-sisakuva.jpg",
       "source": "https://www.vesihovi.fi/",
       "publisher": "Loimaa",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.vesihovi.fi/wp-content/uploads/sites/3/2024/02/vesihovi-virkistysalue-korjattu-valotus-1536x1152.jpg",
+      "source": "https://www.vesihovi.fi/altaat-ja-kuntosalit/altaat/",
+      "publisher": "Loimaa",
+      "caption": "Monitoimiallas i Loimaan virkistysuimala Vesihovi",
+      "cover": false
     }
   ],
   "fi-naantalin-kylpyla": [
@@ -3716,10 +3895,39 @@
   ],
   "fi-suonenjoen-uimahalli": [
     {
+      "url": "https://suonenjoki.fi/wp-content/uploads/2023/08/51816282939_c8e75a590b_k.jpg",
+      "source": "https://suonenjoki.fi/vapaa-aika/liikunta/lintharjun-liikuntakeskus/uimahalli/",
+      "publisher": "Suonenjoen kaupunki",
+      "caption": "Simbassängen i Suonenjoen uimahalli",
+      "cover": true
+    },
+    {
+      "url": "https://suonenjoki.fi/wp-content/uploads/2026/07/uimahalli_002.jpg",
+      "source": "https://suonenjoki.fi/vapaa-aika/liikunta/lintharjun-liikuntakeskus/uimahalli/",
+      "publisher": "Suonenjoki",
+      "caption": "Simbassängen i Suonenjoen uimahalli",
+      "cover": false
+    },
+    {
       "url": "https://suonenjoki.fi/wp-content/uploads/2023/08/51816651925_efc07756a5_k.jpg",
       "source": "https://suonenjoki.fi/vapaa-aika/liikunta/lintharjun-liikuntakeskus/uimahalli/",
       "publisher": "Suonenjoki",
-      "caption": "Simbassäng"
+      "caption": "Simbassäng",
+      "cover": false
+    },
+    {
+      "url": "https://suonenjoki.fi/wp-content/uploads/2022/01/Uimahalli-1.jpg",
+      "source": "https://suonenjoki.fi/vapaa-aika/liikunta/lintharjun-liikuntakeskus/uimahalli/",
+      "publisher": "Suonenjoki",
+      "caption": "Bassängerna i Suonenjoen uimahalli",
+      "cover": false
+    },
+    {
+      "url": "https://suonenjoki.fi/wp-content/uploads/2023/08/51814979917_eed049a20b_k.jpg",
+      "source": "https://suonenjoki.fi/vapaa-aika/liikunta/lintharjun-liikuntakeskus/uimahalli/",
+      "publisher": "Suonenjoki",
+      "caption": "Barnbassängen i Suonenjoen uimahalli",
+      "cover": false
     }
   ],
   "fi-varkauden-uimahalli-ilopisara": [
@@ -3848,6 +4056,20 @@
       "source": "https://saunat.fi/lippu/solvallan-rantasaunat/",
       "publisher": "Folkhälsan Solvalla",
       "caption": "Exteriör"
+    },
+    {
+      "url": "https://www.visitespoo.fi/sites/default/files/datahub-images/278d9d90-f7f3-11ee-95fa-33f7dd2e7fc6.jpeg",
+      "source": "https://www.visitespoo.fi/tuotteet/solvallan-rantasaunat-nuuksiossa",
+      "publisher": "Visit Espoo",
+      "caption": "Exteriör, Solvallan rantasaunat, Espoo",
+      "cover": false
+    },
+    {
+      "url": "https://www.visitespoo.fi/sites/default/files/datahub-images/278e60e0-f7f3-11ee-95fa-33f7dd2e7fc6.jpeg",
+      "source": "https://www.visitespoo.fi/tuotteet/solvallan-rantasaunat-nuuksiossa",
+      "publisher": "Visit Espoo",
+      "caption": "Badbrygga vid Solvallan rantasaunat, Espoo",
+      "cover": false
     }
   ],
   "fi-aurajarvi-sastamala": [
@@ -3946,12 +4168,15 @@
       "publisher": "ekvas.fi",
       "caption": "Exteriör",
       "cover": true
-    },
+    }
+  ],
+  "fi-satamosaaren-laiturin-sauna-lappeenranta": [
     {
       "url": "https://ekvas.fi/wp-content/uploads/2026/04/satamosaari-ho-4.jpeg",
       "source": "https://ekvas.fi/saunat/",
       "publisher": "ekvas.fi",
-      "caption": "Exteriör"
+      "caption": "Exteriör",
+      "cover": true
     }
   ],
   "fi-savusauna-alavieska": [
@@ -4104,10 +4329,39 @@
   ],
   "fi-otanmaen-maauimala": [
     {
+      "url": "https://kajaani.fi/wp-content/uploads/2021/05/3425ae83-img_20200703_140847-1920x1705.jpg",
+      "source": "https://kajaani.fi/kulttuuri-ja-liikunta/liikunta/ulkoliikuntapaikat/otanmaen-maauimala/",
+      "publisher": "Kajaanin kaupunki",
+      "caption": "Utomhuspoolen i Otanmäen maauimala, Kajana",
+      "cover": true
+    },
+    {
+      "url": "https://kajaani.fi/wp-content/uploads/2021/05/35089828-otanmaki-3.jpg",
+      "source": "https://kajaani.fi/kulttuuri-ja-liikunta/liikunta/ulkoliikuntapaikat/otanmaen-maauimala/",
+      "publisher": "Kajaani",
+      "caption": "Utomhuspoolen vid Otanmäen maauimala, Kajana",
+      "cover": false
+    },
+    {
       "url": "https://kajaani.fi/wp-content/uploads/2020/10/ff849c97-otanmaki-4-scaled.jpg",
       "source": "https://kajaani.fi/kulttuuri-ja-liikunta/liikunta/ulkoliikuntapaikat/otanmaen-maauimala/",
       "publisher": "Kajaani",
-      "caption": "Utomhuspool"
+      "caption": "Utomhuspool",
+      "cover": false
+    },
+    {
+      "url": "https://kajaani.fi/wp-content/uploads/2020/10/2fa2d0a5-otanmaki-5-scaled.jpg",
+      "source": "https://kajaani.fi/kulttuuri-ja-liikunta/liikunta/ulkoliikuntapaikat/otanmaen-maauimala/",
+      "publisher": "Kajaani",
+      "caption": "Otanmäen maauimala i Kajana",
+      "cover": false
+    },
+    {
+      "url": "https://kajaani.fi/wp-content/uploads/2020/12/a22c725b-taajamakuvat-oki-maauimalan-terassi-1920x1440.jpg",
+      "source": "https://kajaani.fi/kulttuuri-ja-liikunta/liikunta/ulkoliikuntapaikat/otanmaen-maauimala/",
+      "publisher": "Kajaanin kaupunki",
+      "caption": "Terrassen vid Otanmäen maauimala, Kajana",
+      "cover": false
     }
   ],
   "fi-tampereen-maauimala": [
@@ -4115,7 +4369,8 @@
       "url": "https://www.tampere.fi/sites/default/files/styles/hero_short_large_image_style/public/2025-06/Visit_Tampere_Maauimala_outdoor_swimming_pool_drone_view_Laura_Vanzo.jpg?h=569c5deb&itok=6BZQZMiD",
       "source": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tampereen-maauimala",
       "publisher": "Tampere",
-      "caption": "Utomhuspool"
+      "caption": "Utomhuspool",
+      "cover": true
     },
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Kalevan_maauimala_3.jpg",
@@ -4132,7 +4387,7 @@
   ],
   "fi-monninkylan-maauimala": [
     {
-      "url": "https://askola.fi/wp-content/uploads/maauimala2023-scaled-e1709638331676-300x260.jpg",
+      "url": "https://askola.fi/wp-content/uploads/maauimala2023-scaled-e1709638331676.jpg",
       "source": "https://askola.fi/vapaa-aika-ja-kulttuuri/liikunta/maauimala/",
       "publisher": "Askola",
       "caption": "Utomhuspool"
@@ -4344,7 +4599,8 @@
       "url": "https://cdn.prod.website-files.com/64635bd73c547e7eabe3cd83/64720189e59c74968702ccee_loyly-helsinki.webp",
       "source": "https://www.loylyhelsinki.fi/yleinensauna",
       "publisher": "loylyhelsinki.fi",
-      "caption": "Bastu"
+      "caption": "Bastu",
+      "cover": true
     },
     {
       "url": "https://cdn.prod.website-files.com/64635bd73c547e7eabe3cd83/647201896573641a5de52141_yleinen-sauna-helsinki.webp",
@@ -4373,26 +4629,113 @@
   ],
   "fi-saunaravintola-kuuma-tampere": [
     {
+      "url": "https://www.saunaravintolakuuma.fi/wp-content/uploads/2023/09/image00039-e1695121313893.jpeg",
+      "source": "https://www.saunaravintolakuuma.fi/saunat/",
+      "publisher": "Saunaravintola Kuuma",
+      "caption": "Bastun i Saunaravintola Kuuma i Tammerfors",
+      "cover": true
+    },
+    {
+      "url": "https://www.saunaravintolakuuma.fi/wp-content/uploads/2025/08/Kuuma-saunat-6-scaled.jpg",
+      "source": "https://www.saunaravintolakuuma.fi/saunat/",
+      "publisher": "saunaravintolakuuma.fi",
+      "caption": "Bastun i Saunaravintola Kuuma, Tammerfors",
+      "cover": false
+    },
+    {
       "url": "https://www.saunaravintolakuuma.fi/wp-content/uploads/2025/08/Saunaravintola-Kuuma-Tampere-53-min-scaled.jpg",
       "source": "https://www.saunaravintolakuuma.fi/saunat/",
       "publisher": "saunaravintolakuuma.fi",
-      "caption": "Bastu"
+      "caption": "Bastu",
+      "cover": false
+    },
+    {
+      "url": "https://www.saunaravintolakuuma.fi/wp-content/uploads/2025/08/Kuuma-saunat-21-scaled.jpg",
+      "source": "https://www.saunaravintolakuuma.fi/saunat/",
+      "publisher": "saunaravintolakuuma.fi",
+      "caption": "Terrassen vid Saunaravintola Kuuma, Tammerfors",
+      "cover": false
+    },
+    {
+      "url": "https://www.saunaravintolakuuma.fi/wp-content/uploads/2025/05/Saunaravintola-Kuuma-9.jpg",
+      "source": "https://www.saunaravintolakuuma.fi/saunat/",
+      "publisher": "saunaravintolakuuma.fi",
+      "caption": "Bastu med utsikt över vattnet i Saunaravintola Kuuma, Tammerfors",
+      "cover": false
+    },
+    {
+      "url": "https://www.saunaravintolakuuma.fi/wp-content/uploads/2026/04/Kuuma-ulkokuva.png",
+      "source": "https://www.saunaravintolakuuma.fi/etusivu/kuuma-ulkokuva/",
+      "publisher": "Saunaravintola Kuuma",
+      "caption": "Saunaravintola Kuuma och flytterrassen i Tammerfors",
+      "cover": false
+    },
+    {
+      "url": "https://www.saunaravintolakuuma.fi/wp-content/uploads/2025/08/Saunaravintola-Kuuma-Tampere-67-min-scaled.jpg",
+      "source": "https://www.saunaravintolakuuma.fi/saunat/",
+      "publisher": "Saunaravintola Kuuma",
+      "caption": "Terrassen vid Saunaravintola Kuuma i Tammerfors",
+      "cover": false
     }
   ],
   "fi-teivaan-hehku-lahti": [
     {
-      "url": "https://teivaanhehku.fi/wp-content/uploads/2025/04/saunavuokraus-lahti-teivaan-hehku.jpg",
+      "url": "https://teivaanhehku.fi/wp-content/uploads/2025/02/saunatilat-lahti-teivaan-hehku.jpg",
+      "source": "https://teivaanhehku.fi/",
+      "publisher": "Teivaan Hehku",
+      "caption": "Bastun i Teivaan Hehku i Lahtis med sjöutsikt",
+      "cover": true
+    },
+    {
+      "url": "https://teivaanhehku.fi/wp-content/uploads/2025/11/IMG_2749-scaled.jpeg",
       "source": "https://teivaanhehku.fi/",
       "publisher": "teivaanhehku.fi",
-      "caption": "Bastu"
+      "caption": "Badtunnan vid Teivaan Hehku, Lahtis",
+      "cover": false
+    },
+    {
+      "url": "https://teivaanhehku.fi/wp-content/uploads/2025/09/sauna-lounge-lahdessa-w.jpg",
+      "source": "https://teivaanhehku.fi/",
+      "publisher": "teivaanhehku.fi",
+      "caption": "Loungen vid Teivaan Hehku, Lahtis",
+      "cover": false
+    },
+    {
+      "url": "https://teivaanhehku.fi/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-07-at-13.04.28.jpeg",
+      "source": "https://teivaanhehku.fi/",
+      "publisher": "teivaanhehku.fi",
+      "caption": "Teivaan Hehku i Lahtis på vintern",
+      "cover": false
+    },
+    {
+      "url": "https://teivaanhehku.fi/wp-content/uploads/2025/02/Saunavuokrausta-lahti.jpg",
+      "source": "https://teivaanhehku.fi/",
+      "publisher": "Teivaan Hehku",
+      "caption": "Bastulaven i Teivaan Hehku i Lahtis",
+      "cover": false
     }
   ],
   "fi-aulanko-ulkoilumajan-sauna": [
     {
-      "url": "https://cdn.johku.com/nature360finland/files/97/w412-h733-s/avif/unisex-saunavuoro.avif",
+      "url": "https://cdn.johku.com/nature360finland/largefiles/201/jpg/201-Tavastia%20KK-11.jpg",
       "source": "https://nature360finland.johku.com/fi_FI/aulangon-ulkoilumajan-sauna/unisex-saunavuoro",
       "publisher": "nature360finland.johku.com",
-      "caption": "Bastu"
+      "caption": "Bastu, Aulangon ulkoilumajan sauna, Hämeenlinna",
+      "cover": true
+    },
+    {
+      "url": "https://cdn.johku.com/nature360finland/largefiles/42/jpg/42-Tavastia%20KK-10.jpg",
+      "source": "https://nature360finland.johku.com/fi_FI/aulangon-ulkoilumajan-sauna/unisex-saunavuoro",
+      "publisher": "nature360finland.johku.com",
+      "caption": "Bastu, Aulangon ulkoilumajan sauna, Hämeenlinna",
+      "cover": false
+    },
+    {
+      "url": "https://cdn.johku.com/nature360finland/largefiles/199/jpg/199-20260505_113048.jpg",
+      "source": "https://nature360finland.johku.com/fi_FI/aulangon-ulkoilumajan-sauna/unisex-saunavuoro",
+      "publisher": "nature360finland.johku.com",
+      "caption": "Exteriör, Aulangon ulkoilumajan sauna, Hämeenlinna",
+      "cover": false
     }
   ],
   "fi-pitkajarven-sauna-kokemaki": [
@@ -4405,10 +4748,22 @@
   ],
   "fi-santasportin-kylpyla": [
     {
-      "url": "https://santasport.fi/wp-content/uploads/2022/08/kylpyla051920x960acfcropped-aspect-ratio-x.jpg",
-      "source": "https://santasport.fi/vapaa-aika/kylpyla/",
+      "url": "https://santasport.fi/wp-content/uploads/2019/12/kylpylisoallas1920x960acfcropped-2.jpg",
+      "source": "https://santasport.fi/en/leisure-and-well-being/spa/",
       "publisher": "santasport.fi",
-      "caption": "Bastu"
+      "caption": "Simbassängen i Santasports kylpylä, Rovaniemi"
+    },
+    {
+      "url": "https://santasport.fi/wp-content/uploads/2019/12/kylpylporeallas1920x960acfcropped.jpg",
+      "source": "https://santasport.fi/en/leisure-and-well-being/spa/",
+      "publisher": "santasport.fi",
+      "caption": "Bubbelpool, Santasports kylpylä, Rovaniemi"
+    },
+    {
+      "url": "https://santasport.fi/wp-content/uploads/2023/04/dsc03346.jpg",
+      "source": "https://santasport.fi/en/leisure-and-well-being/spa/",
+      "publisher": "santasport.fi",
+      "caption": "Undervisningsbassäng med rutschkana, Santasports kylpylä, Rovaniemi"
     }
   ],
   "fi-forum-sauna-turku": [
@@ -4418,30 +4773,53 @@
       "publisher": "forumsauna.fi",
       "caption": "Duschrum",
       "cover": true
+    },
+    {
+      "url": "https://forumsauna.fi/wp-content/uploads/2025/02/07fd911b-cae0-4b0f-b0a1-af625b8c1598-1.jpeg",
+      "source": "https://forumsauna.fi/kuvagalleria/",
+      "publisher": "forumsauna.fi",
+      "caption": "Exteriör, Forum Sauna, Turku"
     }
   ],
   "fi-loylykontti-espoo": [
     {
-      "url": "https://www.loylykontti.fi/images/share/kivenlahti-share-29472d6774.jpg",
-      "source": "https://www.loylykontti.fi/fi/saunas/espoo/kivenlahti",
-      "publisher": "loylykontti.fi",
-      "caption": "Bastu"
+      "url": "https://www.loylykontti.fi/images/locations/kivenlahti/kivenlahti-ikkuna-2026-ef5740aaf0.jpg",
+      "source": "https://www.loylykontti.fi/en/saunas/espoo/kivenlahti",
+      "publisher": "Löylykontti",
+      "caption": "Bastun och panoramafönstret mot havet i Löylykontti Kivenlahti, Esbo",
+      "cover": true
     }
   ],
   "fi-loylykontti-laaksolahti": [
     {
-      "url": "https://www.loylykontti.fi/images/share/laaksolahti-share-29d8e76760.jpg",
+      "url": "https://www.loylykontti.fi/images/loylykontti-laaksolahti-ikkuna.jpg",
       "source": "https://www.loylykontti.fi/fi/saunas/espoo/laaksolahti",
       "publisher": "Löylykontti",
-      "caption": "Bastu"
+      "caption": "Bastu",
+      "cover": true
+    },
+    {
+      "url": "https://www.loylykontti.fi/images/locations/laaksolahti/laaksolahti-area-drone-top-258009068c.jpg",
+      "source": "https://www.loylykontti.fi/fi/saunas/espoo/laaksolahti",
+      "publisher": "Löylykontti",
+      "caption": "Löylykontti Laaksolahti i Esbo från luften",
+      "cover": false
     }
   ],
   "fi-loylykontti-matinkyla-espoo": [
     {
-      "url": "https://www.loylykontti.fi/images/share/matinkyla-share-cfedea4297.jpg",
+      "url": "https://www.loylykontti.fi/images/matinkyla-panoraama.jpg",
       "source": "https://www.loylykontti.fi/fi/saunas/espoo/matinkyla",
       "publisher": "loylykontti.fi",
-      "caption": "Bastu"
+      "caption": "Bastu",
+      "cover": true
+    },
+    {
+      "url": "https://www.loylykontti.fi/images/locations/matinkyla/matinkyla-terassi-edesta-1ceb299ccd.jpg",
+      "source": "https://www.loylykontti.fi/fi/saunas/espoo/matinkyla",
+      "publisher": "Löylykontti",
+      "caption": "Löylykontti Matinkylä i Esbo",
+      "cover": false
     }
   ],
   "fi-sataman-viilu-sauna-jyvaskyla": [
@@ -4461,7 +4839,21 @@
       "cover": true
     }
   ],
-  "fi-palojarven-sauna-vihti": [],
+  "fi-palojarven-sauna-vihti": [
+    {
+      "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjw8fQEZ_9iCk2kneYq4hzQmAsxZgijDEXiD2M3jWHrW5QgC2r0GbOYOoSz0wZ0bsQ6FXkpoXxma5VTIpX7I2twrQN3smb-st3z3QwhhWu3n5aZfkPzVidkPVXQJPs38Ypov-KnHed7hyRm/s1600/DSC07689.JPG",
+      "source": "https://saunakansalainen.blogspot.com/2013/12/vihti-palojarvi-saunailoa.html",
+      "publisher": "Minna Väisänen / Lauteilta ja laitureilta",
+      "caption": "Bastubyggnaderna vid Palojärvi",
+      "cover": true
+    },
+    {
+      "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEihMwM6mBCXuI39VjZvVkU2vaPKNEI3lO0SgQYv4O0hpd5p_n6k5H0CVzjukolTscJNPS70xwD1mrHE5LFQ3OkMjOF1bPST0cxs-T-rYwxvuQN5C1pqQlRyvOgEJqcO4dPIe_0QcX-HJrbi/s1600/DSC07695.JPG",
+      "source": "https://saunakansalainen.blogspot.com/2013/12/vihti-palojarvi-saunailoa.html",
+      "publisher": "Minna Väisänen / Lauteilta ja laitureilta",
+      "caption": "Badbryggan vid Palojärvi"
+    }
+  ],
   "fi-kankaanpaan-uimahalli": [
     {
       "url": "https://www.kankaanpaa.fi/wp-content/uploads/2019/11/uimahallin_iso_allas.jpg",
@@ -5243,10 +5635,17 @@
   ],
   "fi-lippumaen-uimahalli": [
     {
-      "url": "https://www.kuopio.fi/uploads/2023/03/lippumaen-uimahalli3-320x240.jpg",
+      "url": "https://www.kuopio.fi/uploads/2023/03/lippumaen-uimahalli3.jpg",
       "source": "https://www.kuopio.fi/kohteet/lippumaen-uimahalli/",
       "publisher": "Kuopio",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.kuopio.fi/uploads/2023/03/lippumaen-uimahalli4.jpg",
+      "source": "https://www.kuopio.fi/kohteet/lippumaen-uimahalli/",
+      "publisher": "Kuopio",
+      "caption": "Opetus- ja lastenallas i Lippumäen uimahalli, Kuopio",
+      "cover": false
     }
   ],
   "fi-tropiclandia": [
@@ -5267,10 +5666,11 @@
   ],
   "fi-kirkkonummen-uimahalli": [
     {
-      "url": "https://kirkkonummi.fi/wp-content/uploads/files/59646653c91058c94600100a/isoallas2017-e1741679648388.jpg",
+      "url": "https://kirkkonummi.fi/wp-content/uploads/2023/09/Kirkkonummen-uimahalli-755x566-1.jpeg",
       "source": "https://kirkkonummi.fi/uimahalli/",
       "publisher": "Kirkkonummi",
-      "caption": "Simbassäng"
+      "caption": "Kirkkonummen uimahalli i Kyrkslätt",
+      "cover": true
     }
   ],
   "fi-loviisan-esplanadin-uimahalli": [
@@ -5345,10 +5745,18 @@
   ],
   "fi-rajamaen-uimahalli": [
     {
-      "url": "https://www.rajamaen-uh.fi/wp-content/uploads/2023/01/yksityistunnit.jpg",
-      "source": "https://www.rajamaen-uh.fi/",
+      "url": "https://www.rajamaen-uh.fi/wp-content/uploads/2023/03/rajamaen-uimahalli.jpg",
+      "source": "https://www.rajamaen-uh.fi/altaat/",
       "publisher": "rajamaen-uh.fi",
-      "caption": "Simbassäng"
+      "caption": "Rajamäen uimahalli i Nurmijärvi",
+      "cover": true
+    },
+    {
+      "url": "https://www.rajamaen-uh.fi/wp-content/uploads/2023/01/lastenallas.jpg",
+      "source": "https://www.rajamaen-uh.fi/altaat/",
+      "publisher": "rajamaen-uh.fi",
+      "caption": "Barnbassängen i Rajamäen uimahalli, Nurmijärvi",
+      "cover": false
     }
   ],
   "fi-hype-sky-pool": [
@@ -5357,6 +5765,18 @@
       "source": "https://hypeareena.fi/fi/hype-sun-deck/hype-sky-pool",
       "publisher": "Hybridiarena Hype",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/7minzrmg/production/3a6cc849f8f4fbef80a11758995992f08b54d15e-4284x4284.jpg",
+      "source": "https://hypeareena.fi/fi/hype-sun-deck/hype-sky-pool",
+      "publisher": "Hybridiarena Hype",
+      "caption": "Hype Sky Pool på kvällen, Espoo"
+    },
+    {
+      "url": "https://cdn.sanity.io/images/7minzrmg/production/b3734d04df91841e60561f4bd09cb10bb71fc34d-4202x4202.jpg",
+      "source": "https://hypeareena.fi/fi/hype-sun-deck/hype-sky-pool",
+      "publisher": "Hybridiarena Hype",
+      "caption": "Bastu vid Hype Sky Pool, Espoo"
     }
   ],
   "fi-turun-jukupark": [
@@ -5436,10 +5856,16 @@
   ],
   "fi-kesan-sauna-oulu": [
     {
-      "url": "https://i0.wp.com/kesansauna.fi/wp-content/uploads/2021/04/OI000250-scaled.jpg?resize=2048%2C1536&ssl=1",
+      "url": "https://kesansauna.fi/wp-content/uploads/2021/04/OI000250-scaled.jpg",
       "source": "https://kesansauna.fi/",
       "publisher": "kesansauna.fi",
       "caption": "Exteriör"
+    },
+    {
+      "url": "https://kesansauna.fi/wp-content/uploads/2021/05/3cf47612-0ea6-4da0-9e68-593e2cca6fdf.jpg",
+      "source": "https://kesansauna.fi/",
+      "publisher": "kesansauna.fi",
+      "caption": "Kesän sauna i skymning, Oulu"
     }
   ],
   "fi-kuusijarven-saunat-vantaa": [
@@ -5447,7 +5873,8 @@
       "url": "https://images.squarespace-cdn.com/content/v1/64759af04a46e1271e91bce3/779f3fc1-8586-4027-96ab-0290d9391020/IMG_6812_.jpg",
       "source": "https://www.cafekuusijarvi.fi/saunat",
       "publisher": "cafekuusijarvi.fi",
-      "caption": "Exteriör"
+      "caption": "Exteriör",
+      "cover": true
     },
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Wood_stove_of_smoke_sauna_of_Kuusij%C3%A4rvi%2C_Kuninkaanm%C3%A4ki%2C_Vantaa%2C_Finland%2C_2023_April_-_2.jpg",
@@ -5464,7 +5891,7 @@
   ],
   "fi-sauna-vitoren-parainen": [
     {
-      "url": "https://impro.usercontent.one/appid/oneComWsb/domain/vitoren.com/media/vitoren.com/onewebmedia/DSC_0678.JPG?etag=W%2F%22b4f1ed-6586eeeb%22&sourceContentType=image%2Fjpeg&ignoreAspectRatio&resize=1226%2B817&extract=0%2B0%2B1200%2B817&quality=85",
+      "url": "https://impro.usercontent.one/appid/oneComWsb/domain/vitoren.com/media/vitoren.com/onewebmedia/DSC_0678.JPG",
       "source": "https://vitoren.com/",
       "publisher": "vitoren.com",
       "caption": "Exteriör"
@@ -5509,10 +5936,22 @@
   ],
   "fi-kruunupuiston-kylpyla": [
     {
-      "url": "https://www.kruunupuisto.fi/wp-content/uploads/2023/05/Kruunupuisto2023-05-03_kylpyla-0139-1024x683.jpg",
+      "url": "https://www.kruunupuisto.fi/wp-content/uploads/2023/06/Spa-3-scaled.jpg",
       "source": "https://www.kruunupuisto.fi/kruunupuisto-spa/",
       "publisher": "kruunupuisto.fi",
-      "caption": "Bastu"
+      "caption": "Simbassängen i Kruunupuiston kylpylä, Savonlinna"
+    },
+    {
+      "url": "https://www.kruunupuisto.fi/wp-content/uploads/2023/06/Spa-1-1024x609.jpeg",
+      "source": "https://www.kruunupuisto.fi/kruunupuisto-spa/",
+      "publisher": "kruunupuisto.fi",
+      "caption": "Bassäng i Kruunupuiston kylpylä, Savonlinna"
+    },
+    {
+      "url": "https://www.kruunupuisto.fi/wp-content/uploads/2021/02/kruunupuisto_inkeritalo_sauna-1-scaled-1.jpg",
+      "source": "https://www.kruunupuisto.fi/vapaa-aika/saunat/",
+      "publisher": "kruunupuisto.fi",
+      "caption": "Bastu, Kruunupuiston kylpylä, Savonlinna"
     }
   ],
   "fi-rukatonttu-kuusamo": [
@@ -5525,10 +5964,18 @@
   ],
   "fi-suolijarven-sauna-tampere": [
     {
-      "url": "https://juttusauna.fi/wp-content/uploads/2018/10/DSC02220-1024x768.jpg",
+      "url": "https://juttusauna.fi/wp-content/uploads/2018/10/DSC02220.jpg",
       "source": "https://juttusauna.fi/suolijarven-sauna/",
       "publisher": "juttusauna.fi",
-      "caption": "Bastu"
+      "caption": "Bastu",
+      "cover": true
+    },
+    {
+      "url": "https://juttusauna.fi/wp-content/uploads/2018/10/DSC02424-e1539016963420.jpg",
+      "source": "https://juttusauna.fi/suolijarven-sauna/",
+      "publisher": "juttusauna.fi",
+      "caption": "Bryggan vid Suolijärven sauna, Tammerfors",
+      "cover": false
     }
   ],
   "fi-regatta-spa": [
@@ -5785,7 +6232,7 @@
   ],
   "fi-tapiolan-uimahalli": [
     {
-      "url": "https://admin.espoo.fi/sites/default/files/styles/scaled_medium/public/2025-04/Tapiola%2C%20uimahalli-29.jpg?itok=Y7zeVR42",
+      "url": "https://admin.espoo.fi/sites/default/files/2025-04/Tapiola%2C%20uimahalli-29.jpg",
       "source": "https://www.espoo.fi/fi/uutiset/2025/06/tapiolan-uimahallin-peruskorjaus-ja-laajennusurakka-on-alkanut",
       "publisher": "Espoo",
       "caption": "Exteriör"
@@ -6047,6 +6494,27 @@
       "source": "https://www.riihimaki.fi/ela-ja-voi-hyvin/liikunta/sisaliikuntapaikat/uimahalli/",
       "publisher": "Riihimäki",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.riihimaki.fi/uploads/2025/01/5c517f75-riihimaen-uimahalli-suoristettu-1024x767.jpg",
+      "source": "https://www.riihimaki.fi/ela-ja-voi-hyvin/liikunta/sisaliikuntapaikat/uimahalli/",
+      "publisher": "Riihimäki",
+      "caption": "Simbassäng i Riihimäen uimahalli",
+      "cover": true
+    },
+    {
+      "url": "https://www.riihimaki.fi/uploads/2025/02/15d6e064-riihimaen-uimahalli-lasten-kahluuallas-tammi-2025-markus-rantsi.jpg",
+      "source": "https://www.riihimaki.fi/ela-ja-voi-hyvin/liikunta/sisaliikuntapaikat/uimahalli/",
+      "publisher": "Riihimäki (kuva: Markus Rantsi)",
+      "caption": "Lasten kahluuallas i Riihimäen uimahalli",
+      "cover": false
+    },
+    {
+      "url": "https://www.riihimaki.fi/uploads/2025/02/8ff7b14e-uimahalli_056_poreallas-1920x1281.jpg",
+      "source": "https://www.riihimaki.fi/ela-ja-voi-hyvin/liikunta/sisaliikuntapaikat/uimahalli/",
+      "publisher": "Riihimäki",
+      "caption": "Poreallas i Riihimäen uimahalli",
+      "cover": false
     }
   ],
   "fi-kuntolaakson-uimahalli": [
@@ -6087,10 +6555,18 @@
   ],
   "fi-haikon-kylpyla": [
     {
-      "url": "https://www.haikko.fi/_next/image?url=https%3A%2F%2Fa.storyblok.com%2Ff%2F279002%2F5000x3333%2Fa1f6aec02e%2Fmanor-spa-hotel-haikko-women-at-the-spa-2.jpg%2Fm%2Ffilters%3Abrightness(-12)&w=1080&q=75",
+      "url": "https://a.storyblok.com/f/279002/6016x4016/d6bb8799d5/manor-spa-hotel-haikko-spa-pool-9.jpg",
       "source": "https://www.haikko.fi/fi/hotelli-ja-spa/kylpyla",
       "publisher": "haikko.fi",
-      "caption": "Simbassäng"
+      "caption": "Simbassäng i Haikon kylpylä, Porvoo",
+      "cover": true
+    },
+    {
+      "url": "https://a.storyblok.com/f/279002/1830x1220/d47438b3fb/manor-spa-hotel-haikko-spa-jacuzzi-muokattu.jpg",
+      "source": "https://www.haikko.fi/fi/hotelli-ja-spa/kylpyla",
+      "publisher": "haikko.fi",
+      "caption": "Bubbelpool i Haikon kylpylä, Porvoo",
+      "cover": false
     }
   ],
   "fi-kotkan-uimala-katariina": [
@@ -6111,7 +6587,7 @@
   ],
   "fi-ratevan-allasosasto": [
     {
-      "url": "https://www.rateva.fi/gallery_gen/db1aac1271ae9ca55d32872e77491e40_fit.jpg?ts=1796635040",
+      "url": "https://www.rateva.fi/gallery_gen/db1aac1271ae9ca55d32872e77491e40_fit.jpg",
       "source": "https://www.rateva.fi/Allasosasto-k%C3%A4yt%C3%B6ss%C3%A4/",
       "publisher": "Palveluyhdistys Rateva",
       "caption": "Simbassäng"
@@ -6119,10 +6595,24 @@
   ],
   "fi-virkistyskylpyla-kiannon-kuohut": [
     {
-      "url": "https://suomussalmi.fi/media/sivistyspalvelut/kylpyla/kuvat/altaat_panoraama_netti.jpg?v=tzoFBC5a0hP0tiixZuIgzgU8UkSO1Lci6BPJBAon134&autoorient=true&width=1920&height=384&rmode=crop&format=webp&quality=80&rxy=0.5,0.5&token=DI%2Fi1dtxVcBJm8iHQbwQueC%2Bmca6Q3loyRW2atjirv4%3D",
+      "url": "https://suomussalmi.fi/media/sivistyspalvelut/kylpyla/kuvat/altaat_pienennetty.jpg",
+      "source": "https://suomussalmi.fi/fi/kulttuuri-vapaa-aika-ja-nuoret/kylpyla-kiannon-kuohut/aukioloajat",
+      "publisher": "Suomussalmi",
+      "caption": "Simbassäng i Virkistyskylpylä Kiannon Kuohut, Suomussalmi",
+      "cover": true
+    },
+    {
+      "url": "https://suomussalmi.fi/media/sivistyspalvelut/kylpyla/kuvat/altaat_panoraama_netti.jpg",
       "source": "https://suomussalmi.fi/fi/kulttuuri-vapaa-aika-ja-nuoret/kylpyla-kiannon-kuohut",
       "publisher": "Suomussalmi",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://suomussalmi.fi/media/sivistyspalvelut/kylpyla/kuvat/allasosasto_3_netti.jpg",
+      "source": "https://suomussalmi.fi/fi/kulttuuri-vapaa-aika-ja-nuoret/kylpyla-kiannon-kuohut/aukioloajat",
+      "publisher": "Suomussalmi",
+      "caption": "Bubbelpool i Virkistyskylpylä Kiannon Kuohut, Suomussalmi",
+      "cover": false
     }
   ],
   "fi-samppalinnan-maauimala": [
@@ -6144,26 +6634,57 @@
   ],
   "fi-riihimaen-maauimala": [
     {
-      "url": "https://www.riihimaki.fi/uploads/2025/03/393b551c-riihimaen_maauimala_khaapanen_0745-1024x768.jpg",
+      "url": "https://www.riihimaki.fi/uploads/2025/03/393b551c-riihimaen_maauimala_khaapanen_0745.jpg",
       "source": "https://www.riihimaki.fi/ela-ja-voi-hyvin/liikunta/ulkoliikuntapaikat/maauimala/",
-      "publisher": "Riihimäki",
-      "caption": "Utomhuspool"
+      "publisher": "Riihimäen kaupunki / K. Haapanen",
+      "caption": "Riihimäen maauimala utomhusbad från luften",
+      "cover": true
+    },
+    {
+      "url": "https://www.riihimaki.fi/uploads/2024/05/e84e1021-maauimala-20.5.2024-kuva-markus-rantsi.jpeg",
+      "source": "https://www.riihimaki.fi/ela-ja-voi-hyvin/liikunta/ulkoliikuntapaikat/maauimala/",
+      "publisher": "Riihimäki / Kuva: Markus Rantsi",
+      "caption": "Utomhuspoolen vid Riihimäen maauimala",
+      "cover": false
+    },
+    {
+      "url": "https://www.riihimaki.fi/uploads/2026/06/ab0bc57d-riihimaen-maauimala-toukokuu-2026-kimmo-haapanen-web.jpg",
+      "source": "https://www.riihimaki.fi/ela-ja-voi-hyvin/liikunta/ulkoliikuntapaikat/maauimala/",
+      "publisher": "Riihimäki / Kuva: Kimmo Haapanen",
+      "caption": "Riihimäen maauimala i Riihimäki från luften",
+      "cover": false
     }
   ],
   "fi-saaristokylpyla-kasnas": [
     {
-      "url": "https://www.kasnas.com/images/gallery/badhusets_cafe/Kasnas%2024-142-rodiseochnatte.jpg",
+      "url": "https://www.kasnas.com/images/gallery/innebad/2_Innebad.jpg",
       "source": "https://www.kasnas.com/fi/spa/kylpylae",
       "publisher": "kasnas.com",
-      "caption": "Utomhuspool"
+      "caption": "Simbassängen i Saaristokylpylä Kasnäs, Kimitoön",
+      "cover": true
+    },
+    {
+      "url": "https://www.kasnas.com/images/gallery/innebad/3_Innebad.jpg",
+      "source": "https://www.kasnas.com/fi/spa/kylpylae",
+      "publisher": "kasnas.com",
+      "caption": "Bubbelpoolen i Saaristokylpylä Kasnäs, Kimitoön",
+      "cover": false
+    },
+    {
+      "url": "https://kasnas.com/images/gallery/utebad/Baddag%20utebad%201500.jpg",
+      "source": "https://www.kasnas.com/",
+      "publisher": "kasnas.com",
+      "caption": "Utomhuspoolen vid Saaristokylpylä Kasnäs, Kimitoön",
+      "cover": false
     }
   ],
   "fi-pirttikylan-maauimala": [
     {
-      "url": "https://www.narpes.fi/wp-content/uploads/2022/11/bassangen-Portom-1024x768.jpg",
+      "url": "https://www.narpes.fi/wp-content/uploads/2022/11/bassangen-Portom.jpg",
       "source": "https://www.narpes.fi/kultur-fritid-och-unga/idrott/portom-utomhusbassang/",
       "publisher": "narpes.fi",
-      "caption": "Utomhuspool"
+      "caption": "Utomhuspool",
+      "cover": true
     }
   ],
   "fi-himoisten-rantasauna-vehmaa": [
@@ -6244,18 +6765,31 @@
   ],
   "fi-sinetan-saunahuone-rovaniemi": [
     {
-      "url": "https://impro.usercontent.one/appid/oneComWsb/domain/saunahuone.fi/media/saunahuone.fi/onewebmedia/IMG_20240317_154141.jpg?etag=%221ad1e2-679381c7%22&sourceContentType=image%2Fjpeg&ignoreAspectRatio&resize=420%2B315&extract=0%2B34%2B420%2B280&quality=85",
+      "url": "https://impro.usercontent.one/appid/oneComWsb/domain/saunahuone.fi/media/saunahuone.fi/onewebmedia/IMG_20240317_154141.jpg",
       "source": "https://saunahuone.fi/aloitussivu/sauna-1",
       "publisher": "saunahuone.fi",
       "caption": "Bastu"
+    },
+    {
+      "url": "https://impro.usercontent.one/appid/oneComWsb/domain/saunahuone.fi/media/saunahuone.fi/onewebmedia/IMG_20240315_214017.jpg",
+      "source": "https://saunahuone.fi/aloitussivu/sauna-1",
+      "publisher": "saunahuone.fi",
+      "caption": "Utomhusbassäng vid Sinetän Saunahuone, Rovaniemi"
+    },
+    {
+      "url": "https://impro.usercontent.one/appid/oneComWsb/domain/saunahuone.fi/media/saunahuone.fi/onewebmedia/IMG_20240317_155258.jpg",
+      "source": "https://saunahuone.fi/aloitussivu/sauna-1",
+      "publisher": "saunahuone.fi",
+      "caption": "Exteriör och bassäng, Sinetän Saunahuone, Rovaniemi"
     }
   ],
   "fi-rauhaniemen-kansankylpyla-tampere": [
     {
-      "url": "https://visittampere.fi/wp-content/uploads/2026/03/In_Rauhaniemi_Sauna_Visit_Tampere_Laura_Vanzo-15-1280x1280.jpg.webp",
+      "url": "https://visittampere.fi/wp-content/uploads/2026/02/7b957e40-aab5-11ec-90ae-933aece5fd99-Rauhaniemi20sauna20-20summer20-20Laura20Vanzo-5.jpg",
       "source": "https://visittampere.fi/artikkelit/tampereen-kuumimmat-yleiset-saunat/",
-      "publisher": "visittampere.fi",
-      "caption": "Bastu"
+      "publisher": "Visit Tampere / Laura Vanzo",
+      "caption": "Rauhaniemen kansankylpylä, Tampere",
+      "cover": true
     }
   ],
   "fi-keuruun-uimahalli": [
@@ -6264,22 +6798,31 @@
       "source": "https://keuruu.fi/vapaa-aika-ja-matkailu/uimahalli/",
       "publisher": "Keuruu",
       "caption": "Bastu"
+    },
+    {
+      "url": "https://keuruu.fi/wp-content/uploads/2025/06/IMG_3684-920x575.jpg",
+      "source": "https://keuruu.fi/vapaa-aika-ja-matkailu/uimahalli/",
+      "publisher": "Keuruu",
+      "caption": "Exteriör, Keuruun uimahalli",
+      "cover": true
     }
   ],
   "fi-sipoonjoen-perinnesauna-sipoo": [
     {
-      "url": "https://saunotus.fi/img/rituaali-640.avif",
-      "source": "https://saunotus.fi/",
+      "url": "https://saunotus.fi/img/ovi-kaiverrus-1920.webp",
+      "source": "https://saunotus.fi/hoidot-rituaalit/",
       "publisher": "saunotus.fi",
-      "caption": "Bastu"
+      "caption": "Den snidade bastudörren vid Sipoonjoen perinnesauna i Sibbo",
+      "cover": true
     }
   ],
   "fi-arajarven-sauna-akaa": [
     {
-      "url": "https://static.wixstatic.com/media/bf45d2_37ddd3a2fff4403a933cc5cc35fd8497~mv2.png/v1/crop/x_0,y_34,w_1390,h_1264/fill/w_310,h_282,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Arajarvi-Sauna-Pojat.png",
+      "url": "https://static.wixstatic.com/media/bf45d2_cbf2063eb3494a2e88e28c14bd3da128~mv2.png",
       "source": "https://www.vaaramaa.com/",
-      "publisher": "vaaramaa.com",
-      "caption": "Bastu"
+      "publisher": "Vaara & Maa",
+      "caption": "Avanto vid Arajärven sauna, Akaa",
+      "cover": true
     }
   ],
   "fi-paasauna-ahtari": [
@@ -6601,6 +7144,13 @@
       "source": "https://www.aanekoski.fi/kulttuuri-ja-liikunta/sisaliikunta/uimahalli-vesivelho-aanekoski",
       "publisher": "Äänekoski",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.aanekoski.fi/kulttuuri-ja-liikunta/sisaliikunta/uimahalli-vesivelho-aanekoski/uimahalli3nettiin.jpg",
+      "source": "https://www.aanekoski.fi/kulttuuri-ja-liikunta/sisaliikunta/uimahalli-vesivelho-aanekoski",
+      "publisher": "Äänekoski",
+      "caption": "Lastenaltaat ja vesihirviö i Äänekosken uimahalli VesiVelho",
+      "cover": false
     }
   ],
   "fi-hameenlinnan-uimahalli": [
@@ -6653,22 +7203,50 @@
       "source": "https://karkola.fi/vapaa-aika/liikunta/uimahalli/",
       "publisher": "Kärkölä",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://karkola.fi/wp-content/uploads/karkola-cms5-files/kuvat/uimahalli1.jpg",
+      "source": "https://karkola.fi/vapaa-aika/liikunta/uimahalli/",
+      "publisher": "Kärkölä",
+      "caption": "Simbassäng i Kärkölän uimahalli",
+      "cover": true
     }
   ],
   "fi-kempeleen-uimahalli-zimmari": [
     {
-      "url": "https://kempele.fi/wp-content/uploads/2026/01/zimmari-vesiurheilu-546x307.webp",
+      "url": "https://kempele.fi/wp-content/uploads/2026/01/zimmari-vesiurheilu-2048x1152.webp",
       "source": "https://kempele.fi/virkistysuimala-zimmari/",
       "publisher": "Kempele",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://kempele.fi/wp-content/uploads/2026/01/zimmari-kroko-1133x850.webp",
+      "source": "https://kempele.fi/virkistysuimala-zimmari/",
+      "publisher": "Kempele",
+      "caption": "Lastenallas i Virkistysuimala Zimmari, Kempele",
+      "cover": false
+    },
+    {
+      "url": "https://kempele.fi/wp-content/uploads/2026/06/esterata-zimmari2-1133x689.webp",
+      "source": "https://kempele.fi/virkistysuimala-zimmari/",
+      "publisher": "Kempele",
+      "caption": "Esterata i Virkistysuimala Zimmari, Kempele",
+      "cover": false
     }
   ],
   "fi-kristiinankaupungin-uimahalli": [
     {
-      "url": "https://www.kristinestad.fi/assets/Uploads/_resampled/FillWyI2MDAiLCIzMTUiXQ/Motionbassangen1.png",
+      "url": "https://www.kristinestad.fi/assets/Uploads/Motionbassangen1.png",
       "source": "https://www.kristinestad.fi/vapaa-aika/liikunta-ja-urheilu/uimahalli/",
       "publisher": "Kristiinankaupunki",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.kristinestad.fi/assets/Uploads/20240304-141540.jpg",
+      "source": "https://www.kristinestad.fi/fritid/idrott-och-motion/simhallen/",
+      "publisher": "Kristiinankaupunki",
+      "caption": "Simbassängen i Kristinestads simhall",
+      "cover": false
     }
   ],
   "fi-kuhmon-uimahalli": [
@@ -6677,6 +7255,13 @@
       "source": "https://www.kuhmo.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat/uimahalli/",
       "publisher": "Kuhmo",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.kuhmo.fi/wp-content/uploads/DSC05821-1024x683.jpg",
+      "source": "https://www.kuhmo.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntapaikat/uimahalli/",
+      "publisher": "Kuhmo",
+      "caption": "Lilla bassängen i Kuhmon uimahalli",
+      "cover": false
     }
   ],
   "fi-kuntokeidas-vesipekka": [
@@ -6697,10 +7282,32 @@
   ],
   "fi-loiske-ahtari": [
     {
+      "url": "https://studiopuisto.fi/wp-content/uploads/Spa_and_Wellness_Loiske-3.jpg",
+      "source": "https://studiopuisto.fi/work/loiske/",
+      "publisher": "Studio Puisto",
+      "caption": "Simbassängen i Loiske, Ähtäri",
+      "cover": true
+    },
+    {
       "url": "https://www.ahtari.fi/templates/ahtari2018/images/Uusi_uimahalli_kuva2.jpg",
       "source": "https://www.ahtari.fi/index.php/vapaa-aika-ja-liikunta/liikunta-ja-ulkoilu/uimahalli-loiske",
       "publisher": "Ähtäri",
-      "caption": "Simbassäng"
+      "caption": "Simbassäng",
+      "cover": false
+    },
+    {
+      "url": "https://studiopuisto.fi/wp-content/uploads/Spa_and_Wellness_Loiske-1.jpg",
+      "source": "https://studiopuisto.fi/work/loiske/",
+      "publisher": "Studio Puisto",
+      "caption": "Loiske simhall i Ähtäri",
+      "cover": false
+    },
+    {
+      "url": "https://studiopuisto.fi/wp-content/uploads/Spa_and_Wellness_Loiske-4.jpg",
+      "source": "https://studiopuisto.fi/work/loiske/",
+      "publisher": "Studio Puisto",
+      "caption": "Terapibassängen i Loiske, Ähtäri",
+      "cover": false
     }
   ],
   "fi-mantan-uimahalli": [
@@ -6749,6 +7356,13 @@
       "source": "https://orivesi.fi/asukkaalle/liikunta/uimahalli/",
       "publisher": "Orivesi",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://orivesi.fi/wp-content/uploads/2024/09/Oriveden-uudistettu-uimahalli-2025-Jenni-Koponen-3-1536x1024.png",
+      "source": "https://orivesi.fi/asukkaalle/liikunta/uimahalli/",
+      "publisher": "Orivesi (kuva: Jenni Koponen)",
+      "caption": "Bastu i Oriveden uimahalli",
+      "cover": false
     }
   ],
   "fi-padasjoen-uimahalli-jokihelmi": [
@@ -6756,7 +7370,15 @@
       "url": "https://www.padasjoki.fi/media/20231006_084216-scaled.jpg",
       "source": "https://www.padasjoki.fi/hyvinvointi-ja-kulttuuri/vapaa-aika-ja-liikunta/uimahalli-jokihelmi",
       "publisher": "Padasjoki",
-      "caption": "Simbassäng"
+      "caption": "Simbassäng",
+      "cover": true
+    },
+    {
+      "url": "https://www.padasjoki.fi/media/20231006_084228-scaled.jpg",
+      "source": "https://www.padasjoki.fi/hyvinvointi-ja-kulttuuri/vapaa-aika-ja-liikunta/uimahalli-jokihelmi",
+      "publisher": "Padasjoki",
+      "caption": "Bassängen i Padasjoen uimahalli Jokihelmi",
+      "cover": false
     }
   ],
   "fi-pietarsaaren-uimahalli": [
@@ -6780,7 +7402,8 @@
       "url": "https://www.porvoo.fi/app/uploads/2021/09/IMG_6954-2-2048x1366.jpg",
       "source": "https://www.porvoo.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/porvoon-uimahalli/",
       "publisher": "Porvoo",
-      "caption": "Simbassäng"
+      "caption": "Simbassäng",
+      "cover": true
     },
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Porvoo_swimhall.jpeg",
@@ -6797,10 +7420,22 @@
   ],
   "fi-raision-uintikeskus-ulpukka": [
     {
-      "url": "https://raisio.fi/sites/default/files/styles/large_cropped/public/media/image/uintikeskus-ulpukka-22.jpg?h=c825ea74&itok=RCxUAzsJ",
+      "url": "https://raisio.fi/sites/default/files/media/image/Ulpukka%20ja%20kuntosalit%20netti.jpg",
       "source": "https://raisio.fi/fi/ulpukka",
       "publisher": "Raisio",
-      "caption": "Simbassäng"
+      "caption": "Simbassängen i Uintikeskus Ulpukka, Raisio"
+    },
+    {
+      "url": "https://raisio.fi/sites/default/files/media/image/uintikeskus-ulpukka-8.jpg",
+      "source": "https://raisio.fi/fi/ulpukka",
+      "publisher": "Raisio",
+      "caption": "Äventyrsbassäng med bro, Uintikeskus Ulpukka, Raisio"
+    },
+    {
+      "url": "https://raisio.fi/sites/default/files/media/image/Ulpukka%20netti%20%283%29.jpg",
+      "source": "https://raisio.fi/fi/ulpukka",
+      "publisher": "Raisio",
+      "caption": "Exteriör, Uintikeskus Ulpukka, Raisio"
     }
   ],
   "fi-rautalammin-uimahalli": [
@@ -6813,10 +7448,11 @@
   ],
   "fi-suolahden-uimahalli": [
     {
-      "url": "https://www.aanekoski.fi/kulttuuri-ja-liikunta/sisaliikunta/uimahalli-suolahti/Koululaisuimareita_koeuinnilla_Suolahden_peruskorjatussa_uimahallissa.jpg",
-      "source": "https://www.aanekoski.fi/kulttuuri-ja-liikunta/sisaliikunta/uimahalli-suolahti",
+      "url": "https://www.aanekoski.fi/uutiset/upea-uudistettu-suolahden-uimahalli-avataan-elokuussa/SHL_Uimahalli_nettiin.jpg",
+      "source": "https://www.aanekoski.fi/uutiset/upea-uudistettu-suolahden-uimahalli-avataan-elokuussa/",
       "publisher": "Äänekoski",
-      "caption": "Simbassäng"
+      "caption": "Simbassäng i Suolahden uimahalli",
+      "cover": true
     }
   ],
   "fi-tervakosken-uimahalli": [
@@ -6825,6 +7461,20 @@
       "source": "https://www.janakkala.fi/yhteystiedot/tervakosken-uimahalli/",
       "publisher": "Janakkala",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.janakkala.fi/wp-content/uploads/2024/11/img-20241106-wa0003.jpg",
+      "source": "https://www.janakkala.fi/vapaa-aika-ja-matkailu/liikunta/tervakosken-uimahalli/",
+      "publisher": "Janakkala",
+      "caption": "Simbassäng i Tervakosken uimahalli",
+      "cover": true
+    },
+    {
+      "url": "https://www.janakkala.fi/wp-content/uploads/2024/11/img-20241106-wa0002.jpg",
+      "source": "https://www.janakkala.fi/vapaa-aika-ja-matkailu/liikunta/tervakosken-uimahalli/",
+      "publisher": "Janakkala",
+      "caption": "Lasten altaan liukumäki i Tervakosken uimahalli",
+      "cover": false
     }
   ],
   "fi-ulvilan-uimahalli": [
@@ -6832,7 +7482,22 @@
       "url": "https://www.ulvila.fi/wp-content/uploads/2019/11/IMG-20191108-WA0022-1.jpg",
       "source": "https://www.ulvila.fi/palvelut-ja-asuminen/vapaa-aikapalvelut/liikuntapalvelut/kaskelotti/",
       "publisher": "Ulvila",
-      "caption": "Simbassäng"
+      "caption": "Simbassäng",
+      "cover": true
+    },
+    {
+      "url": "https://www.ulvila.fi/wp-content/uploads/2019/11/IMG-20191108-WA0014.jpg",
+      "source": "https://www.ulvila.fi/palvelut-ja-asuminen/vapaa-aikapalvelut/liikuntapalvelut/kaskelotti/",
+      "publisher": "Ulvila",
+      "caption": "Simbassängen i Ulvilan uimahalli (Kaskelotti)",
+      "cover": false
+    },
+    {
+      "url": "https://www.ulvila.fi/wp-content/uploads/2024/01/P1010637-2048x1536.jpg",
+      "source": "https://www.ulvila.fi/palvelut-ja-asuminen/vapaa-aikapalvelut/liikuntapalvelut/kaskelotti/",
+      "publisher": "Ulvila",
+      "caption": "Kaskelotti, Ulvilan vapaa-ajan keskus i Ulvila",
+      "cover": false
     }
   ],
   "fi-vuokatin-uimahalli": [
@@ -6845,10 +7510,32 @@
   ],
   "fi-ylojarven-urheilutalon-uimahalli": [
     {
-      "url": "https://www.ylojarvi.fi/wp-content/uploads/files/5f58ba30475a6c2f6fc7402f/Yl_j_rven-uimahalli2019-5-1024x683.jpg",
+      "url": "https://www.ylojarvi.fi/wp-content/uploads/files/5fa1070a475a6c37ad149fcf/Monitoimiallas-scaled.jpg",
       "source": "https://www.ylojarvi.fi/urheilutalo-uimahalli/",
       "publisher": "Ylöjärvi",
-      "caption": "Simbassäng"
+      "caption": "Multibassängen i Ylöjärven urheilutalon uimahalli",
+      "cover": true
+    },
+    {
+      "url": "https://www.ylojarvi.fi/wp-content/uploads/files/5f316348475a6c58fa981a43/Yl_j_rven_urheilutalo_2020-scaled.jpg",
+      "source": "https://www.ylojarvi.fi/urheilutalo-uimahalli/",
+      "publisher": "Ylöjärven kaupunki",
+      "caption": "Ylöjärven urheilutalo idrottshus",
+      "cover": false
+    },
+    {
+      "url": "https://www.ylojarvi.fi/wp-content/uploads/files/5fa1070a475a6c37ad149fc3/Kuntoallas-scaled.jpg",
+      "source": "https://www.ylojarvi.fi/urheilutalo-uimahalli/",
+      "publisher": "Ylöjärvi",
+      "caption": "Simbassängen i Ylöjärven urheilutalon uimahalli",
+      "cover": false
+    },
+    {
+      "url": "https://www.ylojarvi.fi/wp-content/uploads/files/5fa1070a475a6c37ad149fcb/lasten_opetusallas-scaled.jpg",
+      "source": "https://www.ylojarvi.fi/urheilutalo-uimahalli/",
+      "publisher": "Ylöjärvi",
+      "caption": "Undervisningsbassängen i Ylöjärven urheilutalon uimahalli",
+      "cover": false
     }
   ],
   "fi-ahveniston-maauimala": [
@@ -6867,10 +7554,22 @@
   ],
   "fi-narvijoen-maauimala": [
     {
-      "url": "https://fd8eaab8a7.clvaw-cdnwnd.com/78d4ac8eeff1b0884b2a008826d41c50/200000157-d2929d292c/20230607_131708.webp?ph=fd8eaab8a7",
+      "url": "https://fd8eaab8a7.clvaw-cdnwnd.com/78d4ac8eeff1b0884b2a008826d41c50/200000157-d2929d292c/20230607_131708.webp",
       "source": "https://www.narvijoki.com/en/vapaa-ajanalue/",
       "publisher": "narvijoki.com",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://fd8eaab8a7.clvaw-cdnwnd.com/78d4ac8eeff1b0884b2a008826d41c50/200000569-3046730469/354653115_792546205721248_1751586009385433168_n-7.jpeg",
+      "source": "https://www.narvijoki.com/",
+      "publisher": "narvijoki.com",
+      "caption": "Bastubyggnad vid Närvijoen maauimala, Kurikka"
+    },
+    {
+      "url": "https://fd8eaab8a7.clvaw-cdnwnd.com/78d4ac8eeff1b0884b2a008826d41c50/200000704-7ac227ac25/502341679_18051622982589686_8335090032535720239_n.jpeg",
+      "source": "https://www.narvijoki.com/",
+      "publisher": "narvijoki.com",
+      "caption": "Exteriör, Närvijoen maauimala, Kurikka"
     }
   ],
   "fi-sarvijoen-maauimala": [
@@ -6971,6 +7670,13 @@
       "source": "https://saarijarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/aarresaari/",
       "publisher": "Saarijärvi",
       "caption": "Bubbelbad"
+    },
+    {
+      "url": "https://www.visitsaarijarvi.fi/wp-content/uploads/2020/03/Aarresaari-poreamme-1-scaled.jpg",
+      "source": "https://www.visitsaarijarvi.fi/en-what-to-do/en-uimahalli-kuntokeskus-aarresaari/",
+      "publisher": "Visit Saarijärvi",
+      "caption": "Poreallas och kylmäallas i Aarresaari, Saarijärvi",
+      "cover": false
     }
   ],
   "dk-water-wellness-randers": [
@@ -7404,23 +8110,44 @@
   ],
   "fi-hervannan-uimahalli": [
     {
-      "url": "https://www.tampere.fi/sites/default/files/styles/image_gallery_thumbnail_image_style/public/2022-04/hervannanuimahalliallaspaadysta.jpg?itok=yhW66n9L",
+      "url": "https://www.tampere.fi/sites/default/files/2022-04/hervannanuimahalliallaspaadysta.jpg",
       "source": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/hervannan-uimahalli",
       "publisher": "Tampere",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.tampere.fi/sites/default/files/2024-10/Hervannanuimahallin-iso-allas.2500px.jpg",
+      "source": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/hervannan-uimahalli",
+      "publisher": "Tampere",
+      "caption": "Simbassäng i Hervannan uimahalli, Tampere",
+      "cover": false
+    },
+    {
+      "url": "https://www.tampere.fi/sites/default/files/2023-09/Hervannanuimahalli%20ulkokuvapuu.2300.jpg",
+      "source": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/hervannan-uimahalli",
+      "publisher": "Tampere",
+      "caption": "Exteriör, Hervannan uimahalli, Tampere",
+      "cover": false
     }
   ],
   "fi-kumpeli-spa": [
     {
-      "url": "https://visitlahti.fi/wp-content/uploads/2020/10/DSC_1666-546x546.jpg",
+      "url": "https://visitlahti.fi/wp-content/uploads/2020/10/DSC_1666.jpg",
       "source": "https://visitlahti.fi/etusivu/ravintolat/maukkaita-tarinoita/kumpeli-spa/",
       "publisher": "visitlahti.fi",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://visitlahti.fi/wp-content/uploads/2020/10/DSC_1671.jpg",
+      "source": "https://visitlahti.fi/etusivu/ravintolat/maukkaita-tarinoita/kumpeli-spa/",
+      "publisher": "visitlahti.fi",
+      "caption": "Bubbelpool i Kumpeli Spa, Heinola",
+      "cover": false
     }
   ],
   "fi-ametistikylpyla": [
     {
-      "url": "https://www.luosto.fi/sites/luosto/files/styles/large/public/media/image/2022-12/ametistikylpyl%C3%A4.jpg?itok=B8kaZJEN",
+      "url": "https://www.luosto.fi/sites/luosto/files/media/image/2022-12/ametistikylpyl%C3%A4.jpg",
       "source": "https://www.luosto.fi/fi/ametistikylpyla",
       "publisher": "luosto.fi",
       "caption": "Simbassäng"
@@ -7453,23 +8180,45 @@
   ],
   "fi-pajulahden-uimahalli": [
     {
-      "url": "https://www.kolmekampusta.fi/sites/default/files/styles/16_7_1300x580_focal_point_webp/public/2025-06/pajulahti_uimahalli.jpg.webp?h=ada05aa9&itok=4RC4VeRo",
+      "url": "https://www.kolmekampusta.fi/sites/default/files/2025-06/pajulahti_uimahalli.jpg",
       "source": "https://www.kolmekampusta.fi/fi/meista/tilat/pajulahden-uimahalli",
       "publisher": "kolmekampusta.fi",
       "caption": "Simbassäng"
+    },
+    {
+      "url": "https://www.kolmekampusta.fi/sites/default/files/2025-11/pajulahti_uimahalli_4113.jpg",
+      "source": "https://www.kolmekampusta.fi/fi/meista/tilat/pajulahden-uimahalli",
+      "publisher": "Kolme Kampusta / Pajulahti",
+      "caption": "Pyöreä allas i Pajulahden uimahalli",
+      "cover": false
     }
   ],
   "fi-paimion-uimahalli-solina": [
     {
-      "url": "https://www.paimio.fi/uploads/2023/12/fdb467bc-allaskuva-1024x771.jpg",
+      "url": "https://www.paimio.fi/uploads/2023/12/fdb467bc-allaskuva.jpg",
+      "source": "https://www.paimio.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/uimahalli-solina/",
+      "publisher": "Paimion kaupunki",
+      "caption": "Simbassängen i Paimion uimahalli Solina",
+      "cover": true
+    },
+    {
+      "url": "https://www.paimio.fi/uploads/2023/12/5c8d2b3b-kylmaallas-rotated-e1702535436343-1600x1850.jpg",
       "source": "https://www.paimio.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/uimahalli-solina/",
       "publisher": "Paimio",
-      "caption": "Simbassäng"
+      "caption": "Kallbassängen i Paimion uimahalli Solina",
+      "cover": false
+    },
+    {
+      "url": "https://www.paimio.fi/uploads/2023/12/5c8d2b3b-kylmaallas-rotated-e1702535436343-1920x2220.jpg",
+      "source": "https://www.paimio.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-ulkoilu/uimahalli-solina/",
+      "publisher": "Paimion kaupunki",
+      "caption": "Kallbassängen i Paimion uimahalli Solina",
+      "cover": false
     }
   ],
   "fi-savitaipaleen-uimahalli": [
     {
-      "url": "https://www.savitaipale.fi/media/kuvia/img_2272.png?v=Ryy911FmLHAmzpeHWRPNiNMJFV0edOhZV_88D3q0Krs&width=680&height=510&rmode=crop&quality=80&rxy=0.5,0.5&token=WlT94ILVsjgaQMz1%2BC3DEoJulIE5sUpFvf7AU%2BSaFLY%3D",
+      "url": "https://www.savitaipale.fi/media/kuvia/img_2272.png",
       "source": "https://www.savitaipale.fi/uimahalli",
       "publisher": "Savitaipale",
       "caption": "Simbassäng"
@@ -7545,7 +8294,7 @@
   ],
   "fi-kontiolahden-avantouimarit": [
     {
-      "url": "https://www.visitkontiolahti.fi/wp-content/uploads/2024/01/PLAY_Kontiolahti_Blogi_Avanto_Sauna_Kontiolahden_Avantouimarit_IMG_3344_s-1024x768.jpg",
+      "url": "https://www.visitkontiolahti.fi/wp-content/uploads/2024/01/PLAY_Kontiolahti_Blogi_Avanto_Sauna_Kontiolahden_Avantouimarit_IMG_3344_s.jpg",
       "source": "https://www.visitkontiolahti.fi/avantouinti-ihastuttaa-ja-pistaa-veret-kiertamaan/",
       "publisher": "Kontiolahden Avantouimarit ry",
       "caption": "Exteriör"
@@ -7561,10 +8310,22 @@
   ],
   "fi-olkkolan-rantasauna-savitaipale": [
     {
-      "url": "https://olkkolanhovi.fi/wp-content/uploads/2022/11/olkkolanhovi-sauna-960x707.jpg",
+      "url": "https://olkkolanhovi.fi/wp-content/uploads/2022/11/olkkolanhovi-sauna.jpg",
       "source": "https://olkkolanhovi.fi/en/saunas-activities/",
       "publisher": "olkkolanhovi.fi",
       "caption": "Exteriör"
+    },
+    {
+      "url": "https://olkkolanhovi.fi/wp-content/uploads/2025/11/Savusaunassa-vaaka5-1.jpg",
+      "source": "https://olkkolanhovi.fi/en/saunas-activities/",
+      "publisher": "olkkolanhovi.fi",
+      "caption": "Rökbastu, Olkkolan rantasauna, Savitaipale"
+    },
+    {
+      "url": "https://olkkolanhovi.fi/wp-content/uploads/2025/11/Savusauna-ulkopuoli-maisemakuva-vaaka.jpg",
+      "source": "https://olkkolanhovi.fi/en/saunas-activities/",
+      "publisher": "olkkolanhovi.fi",
+      "caption": "Strandbastu vid sjön, Olkkolan rantasauna, Savitaipale"
     }
   ],
   "fi-rajaportin-sauna-tampere": [
@@ -7585,7 +8346,7 @@
   ],
   "fi-niemenkylan-maauimala": [
     {
-      "url": "https://visitkurikka.fi/wp-content/uploads/2021/06/Niemenkylan-maauimala-1-768x768.jpg",
+      "url": "https://visitkurikka.fi/wp-content/uploads/2021/06/Niemenkylan-maauimala-1.jpg",
       "source": "https://visitkurikka.fi/aktiviteetit-ja-elamykset/niemenkylan-maauimala/",
       "publisher": "visitkurikka.fi",
       "caption": "Utomhuspool"
@@ -7605,6 +8366,12 @@
       "source": "https://www.levi.fi/en/services/water-world-levi/",
       "publisher": "levi.fi",
       "caption": "Utomhuspool"
+    },
+    {
+      "url": "https://www.levihotelspa.fi/wp-content/uploads/2026/09/hero-outside-1.jpg",
+      "source": "https://www.levihotelspa.fi",
+      "publisher": "levihotelspa.fi",
+      "caption": "Exteriör, Levi Hotel Spa, Kittilä"
     }
   ],
   "fi-kumpulan-maauimala": [
@@ -8390,7 +9157,8 @@
       "url": "https://www.tampere.fi/sites/default/files/styles/hero_short_large_image_style/public/2022-10/uintikeskus%20allasp%C3%A4%C3%A4ty.jpg?h=c1866092&itok=raKeAO-a",
       "source": "https://www.tampere.fi/liikunta/liikuntapaikat/uimahallit-ja-maauimala/tampereen-uintikeskus",
       "publisher": "Tampere",
-      "caption": "Simbassäng"
+      "caption": "Simbassäng",
+      "cover": true
     },
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Tampereen_uintikeskus_uudisosa.jpg",
@@ -8418,7 +9186,8 @@
       "url": "https://www.tampere.fi/sites/default/files/styles/image_gallery_thumbnail_image_style/public/2023-09/tesoman_iso_allas_2300.jpg?itok=8_5tY95u",
       "source": "https://www.tampere.fi/en/sports-and-exercise/sports-and-exercise-facilities/swimming-pools-and-outdoor-swimming-pool/tesoma-swimming-pool",
       "publisher": "Tampere",
-      "caption": "Simbassäng"
+      "caption": "Simbassäng",
+      "cover": true
     },
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Tesoman_uimahalli_01.jpg",
@@ -8435,7 +9204,7 @@
   ],
   "fi-kampin-liikuntakeskuksen-uima-allas": [
     {
-      "url": "https://liikunta.content.api.hel.fi/uploads/sites/2/2022/01/2bd76c7a-kampin_liikuntakeskuksen_uima-allas_2015_kuva_nina_kaverinen_9-1024x683.jpg",
+      "url": "https://liikunta.content.api.hel.fi/uploads/sites/2/2022/01/2bd76c7a-kampin_liikuntakeskuksen_uima-allas_2015_kuva_nina_kaverinen_9.jpg",
       "source": "https://liikunta.hel.fi/fi/venues/tprek:45928",
       "publisher": "liikunta.hel.fi",
       "caption": "Simbassäng"
@@ -8451,10 +9220,39 @@
   ],
   "fi-uintikeskus-vesiveijari": [
     {
-      "url": "https://www.kokkola.fi/app/uploads/2021/01/20190330-dsc_2354-1024x683.jpg",
+      "url": "https://www.kokkola.fi/app/uploads/2021/01/20190330-dsc_2354-scaled.jpg",
       "source": "https://www.kokkola.fi/vapaa-aika/liikunta/uintikeskus-vesiveijari/altaat/",
       "publisher": "Kokkola",
-      "caption": "Simbassäng"
+      "caption": "Simbassäng",
+      "cover": true
+    },
+    {
+      "url": "https://www.kokkola.fi/app/uploads/2021/01/589d4b69-vesiveijari.jpg",
+      "source": "https://www.kokkola.fi/vapaa-aika/liikunta/uintikeskus-vesiveijari/altaat/",
+      "publisher": "Kokkola",
+      "caption": "Simbassängen i Uintikeskus VesiVeijari, Karleby",
+      "cover": false
+    },
+    {
+      "url": "https://www.kokkola.fi/app/uploads/2021/01/9c76e6db-vesiveijari3.jpg",
+      "source": "https://www.kokkola.fi/vapaa-aika/liikunta/uintikeskus-vesiveijari/altaat/",
+      "publisher": "Kokkola",
+      "caption": "Hopptornet och bassängen i Uintikeskus VesiVeijari, Karleby",
+      "cover": false
+    },
+    {
+      "url": "https://www.kokkola.fi/app/uploads/2021/01/20190330-dsc_2218-1920x1280.jpg",
+      "source": "https://www.kokkola.fi/vapaa-aika/liikunta/uintikeskus-vesiveijari/altaat/",
+      "publisher": "Kokkolan kaupunki",
+      "caption": "Bassänghallen i Uintikeskus VesiVeijari i Karleby",
+      "cover": false
+    },
+    {
+      "url": "https://www.kokkola.fi/app/uploads/2021/01/20190330-dsc_2263-1920x1280.jpg",
+      "source": "https://www.kokkola.fi/vapaa-aika/liikunta/uintikeskus-vesiveijari/altaat/",
+      "publisher": "Kokkolan kaupunki",
+      "caption": "Terapibassängen i Uintikeskus VesiVeijari i Karleby",
+      "cover": false
     }
   ],
   "fi-vesiliikuntakeskus-aaltoalvari": [
@@ -8517,10 +9315,11 @@
   ],
   "fi-valkeakosken-uimahalli": [
     {
-      "url": "https://www.valkeakoski.fi/uploads/2019/09/bad64a0a-valkeakosken_uimahalli_2850x1900-1024x683.jpg",
-      "source": "https://www.valkeakoski.fi/kulttuuri-ja-liikunta/liikunta/liikuntapaikat/uimahalli/",
-      "publisher": "Valkeakoski",
-      "caption": "Simbassäng"
+      "url": "https://www.valkeakoski.fi/uploads/sites/1/2026/11/4b66fec4-kynttilauinti1-1920x1440.jpg",
+      "source": "https://www.valkeakoski.fi/tapahtumat/joulun-kynttilauinnit/",
+      "publisher": "Valkeakosken kaupunki",
+      "caption": "Simbassängen i Valkeakosken uimahalli vid ljussimning",
+      "cover": true
     }
   ],
   "fi-nastolan-uimahalli": [
@@ -8533,15 +9332,44 @@
   ],
   "fi-virkistysuimala-neidonkeidas": [
     {
-      "url": "https://www.lohja.fi/wp-content/uploads/2018/03/IMG_7756-1024x683.jpg",
-      "source": "https://www.lohja.fi/kulttuuri-vapaa-aika-liikunta/liikunta/virkistysuimalaneidonkeidas/",
-      "publisher": "Lohja",
-      "caption": "Simbassäng"
+      "url": "https://www.neidonkeidas.fi/wp-content/uploads/sites/6/2018/07/DSC_2186.jpg",
+      "source": "https://www.neidonkeidas.fi/neidonkeidas-2/allasosasto/",
+      "publisher": "Neidonkeidas / Lohjan Liikuntakeskus Oy",
+      "caption": "Simbassängen i Virkistysuimala Neidonkeidas i Lojo",
+      "cover": true
+    },
+    {
+      "url": "https://www.neidonkeidas.fi/wp-content/uploads/sites/6/2018/07/DSC_2196_muokattu.jpg",
+      "source": "https://www.neidonkeidas.fi/neidonkeidas-2/allasosasto/",
+      "publisher": "Neidonkeidas / Lohjan Liikuntakeskus Oy",
+      "caption": "Terapibassängen i Virkistysuimala Neidonkeidas i Lojo",
+      "cover": false
+    },
+    {
+      "url": "https://www.neidonkeidas.fi/wp-content/uploads/sites/6/2023/10/img_0239.jpg",
+      "source": "https://www.neidonkeidas.fi/neidonkeidas-2/allasosasto/",
+      "publisher": "Neidonkeidas / Lohjan Liikuntakeskus Oy",
+      "caption": "Barnbassängen i Virkistysuimala Neidonkeidas i Lojo",
+      "cover": false
+    },
+    {
+      "url": "https://www.neidonkeidas.fi/wp-content/uploads/sites/6/2018/07/DSC_2174_muokattu.jpg",
+      "source": "https://www.neidonkeidas.fi/neidonkeidas-2/allasosasto/",
+      "publisher": "Neidonkeidas / Lohjan Liikuntakeskus Oy",
+      "caption": "Djupbassängen i Virkistysuimala Neidonkeidas i Lojo",
+      "cover": false
+    },
+    {
+      "url": "https://www.neidonkeidas.fi/wp-content/uploads/sites/6/2018/07/DSC_2197_nettiin.jpg",
+      "source": "https://www.neidonkeidas.fi/",
+      "publisher": "Virkistysuimala Neidonkeidas",
+      "caption": "Simbassängen i Virkistysuimala Neidonkeidas, Lojo",
+      "cover": false
     }
   ],
   "fi-kemijarven-uimahalli-poukama": [
     {
-      "url": "https://kemijarvi.fi/wp-content/uploads/2025/03/IMG202210210923592-1-398x530.jpg",
+      "url": "https://kemijarvi.fi/wp-content/uploads/2025/03/IMG202210210923592-1-scaled.jpg",
       "source": "https://kemijarvi.fi/vapaa-aika-ja-matkailu/kemijarven-liikuntapalvelut/kylpyla-uimahalli-poukama/",
       "publisher": "Kemijärvi",
       "caption": "Simbassäng"
@@ -8557,18 +9385,33 @@
   ],
   "fi-olosauna": [
     {
-      "url": "https://www.olosauna.fi/wp-content/uploads/2025/12/olosauna_fullsize_bw-12-400x284.jpg",
+      "url": "https://www.olosauna.fi/wp-content/uploads/2025/12/olosauna_fullsize_bw-12.jpg",
       "source": "https://www.olosauna.fi/olosauna-kuvina/",
       "publisher": "olosauna.fi",
       "caption": "Bastu"
+    },
+    {
+      "url": "https://www.olosauna.fi/wp-content/uploads/2025/12/olosauna_fullsize_bw-01.jpg",
+      "source": "https://www.olosauna.fi/olosauna-kuvina/",
+      "publisher": "olosauna.fi",
+      "caption": "Bastu, Olosauna",
+      "cover": false
     }
   ],
   "fi-jyvaskylan-saunakyla": [
     {
-      "url": "https://visithimosjamsa.fi/wp-content/uploads/2026/01/Sauna_Village_JWF_25_print-720x480.jpg",
+      "url": "https://visithimosjamsa.fi/wp-content/uploads/2026/01/8_-2048x1151.jpg",
       "source": "https://visithimosjamsa.fi/saunakyla/",
-      "publisher": "visithimosjamsa.fi",
-      "caption": "Bastu"
+      "publisher": "Visit Himos-Jämsä",
+      "caption": "Ilmakuva, Jyväskylän Saunakylä",
+      "cover": true
+    },
+    {
+      "url": "https://visithimosjamsa.fi/wp-content/uploads/2026/01/DSC_1467-2048x1422.jpg",
+      "source": "https://visithimosjamsa.fi/saunakyla/",
+      "publisher": "Visit Himos-Jämsä",
+      "caption": "Bastu i Jyväskylän Saunakylä",
+      "cover": false
     }
   ],
   "fi-vesipuisto-serena": [
@@ -8593,10 +9436,10 @@
   ],
   "fi-rauman-maauimala-makis": [
     {
-      "url": "https://www.visitrauma.fi/wp-content/uploads/sites/2/2024/05/maauimala__makis_-928x575.jpg",
-      "source": "https://www.visitrauma.fi/kayntikohteet/makis/",
+      "url": "https://raumanmakis.fi/wp-content/uploads/2021/05/skaalattu-2.jpg",
+      "source": "https://raumanmakis.fi/",
       "publisher": "Rauman maauimala Makis",
-      "caption": "Utomhuspool"
+      "caption": "Utomhusbassängen i Rauman maauimala Makis, Rauma"
     }
   ],
   "fi-sulvan-maauimala": [
@@ -8609,10 +9452,17 @@
   ],
   "fi-kauhtuan-sauna-hameenkyro": [
     {
-      "url": "https://visithameenkyro.fi/site/assets/files/2732/kauhtua.376x0.jpg",
+      "url": "https://visithameenkyro.fi/site/assets/files/2732/kauhtua.jpg",
       "source": "https://visithameenkyro.fi/ulkoilu-ja-liikunta/saunat/kauhtuan-sauna/",
       "publisher": "visithameenkyro.fi",
       "caption": "Exteriör"
+    },
+    {
+      "url": "https://hameenkyrontalviuimarit.fi/site/gallery/5/1_1.jpg",
+      "source": "https://hameenkyrontalviuimarit.fi/",
+      "publisher": "Hämeenkyrön Talviuimarit ry",
+      "caption": "Badbrygga vid Kauhtuan sauna, Hämeenkyrö",
+      "cover": false
     }
   ],
   "fi-varvojarven-uimarannan-sauna-ja-kokoustila-salo": [
@@ -8637,6 +9487,18 @@
       "source": "https://visittampere.fi/en/destination/niihaman-ulkoilumajas-sauna/",
       "publisher": "visittampere.fi",
       "caption": "Exteriör"
+    },
+    {
+      "url": "https://cadd2de77d.clvaw-cdnwnd.com/12dcbf33ab39543a5883c675e43086fe/200000058-909ac909af/WhatsApp%20Image%202023-06-05%20at%2015.12.14-9.jpeg",
+      "source": "https://www.niihamanulkoilumaja.fi/sauna/",
+      "publisher": "Niihaman Ulkoilumaja",
+      "caption": "Bryggan vid Niihaman sauna, Tampere"
+    },
+    {
+      "url": "https://cadd2de77d.clvaw-cdnwnd.com/12dcbf33ab39543a5883c675e43086fe/200000046-a433aa433d/WhatsApp%20Image%202023-10-30%20at%2015.34.01%20%282%29-6.jpeg",
+      "source": "https://www.niihamanulkoilumaja.fi/sauna/",
+      "publisher": "Niihaman Ulkoilumaja",
+      "caption": "Vinterbad vid Niihaman sauna, Tampere"
     }
   ],
   "fi-noitajarven-rantasauna-rauma": [
@@ -8644,7 +9506,8 @@
       "url": "https://www.visitrauma.fi/wp-content/uploads/sites/2/2024/06/noitajarvi_rantasauna.jpg",
       "source": "https://www.visitrauma.fi/en/destinations/rauma-city-lakeside-seaside-saunas/",
       "publisher": "visitrauma.fi",
-      "caption": "Exteriör"
+      "caption": "Exteriör",
+      "cover": true
     },
     {
       "url": "https://www.rauma.fi/wp-content/uploads/2024/06/noitajarven-ranta-3-928x575.jpg",
@@ -8671,18 +9534,32 @@
   ],
   "fi-kaenkosken-sauna": [
     {
-      "url": "https://www.parkanonurheilijat.fi/kunto/wp-content/uploads/sites/5/2015/04/PC240126.jpg",
-      "source": "https://www.parkanonurheilijat.fi/kunto/avantouinti/",
+      "url": "https://www.parkanonurheilijat.fi/kunto/wp-content/uploads/sites/5/2015/04/DSC_0165.jpg",
+      "source": "https://www.parkanonurheilijat.fi/kunto/galleria/",
       "publisher": "Parkanon Urheilijat",
-      "caption": "Badbrygga"
+      "caption": "Käenkosken sauna i Parkano",
+      "cover": true
+    },
+    {
+      "url": "https://www.parkanonurheilijat.fi/kunto/wp-content/uploads/sites/5/2015/04/DSC_0133.jpg",
+      "source": "https://www.parkanonurheilijat.fi/kunto/galleria/",
+      "publisher": "Parkanon Urheilijat",
+      "caption": "Bastubyggnaden vid Käenkosken sauna, Parkano",
+      "cover": false
     }
   ],
   "fi-caf-laiturin-sauna-kotka": [
     {
-      "url": "https://www.visitkotkahamina.fi/app/uploads/2021/12/c6f0c40e-julia-kivela-owned-3419-wl-019c0ad5-c8d8-4ff6-b8e8-f800d197daf7-medium-1024x682.jpg",
+      "url": "https://www.visitkotkahamina.fi/app/uploads/2021/12/c6f0c40e-julia-kivela-owned-3419-wl-019c0ad5-c8d8-4ff6-b8e8-f800d197daf7-medium.jpg",
       "source": "https://www.visitkotkahamina.fi/en/places/marina-cafe-laituri/",
       "publisher": "visitkotkahamina.fi",
       "caption": "Badbrygga"
+    },
+    {
+      "url": "https://www.visitkotkahamina.fi/app/uploads/2020/11/89ea8f2b-img_5647-scaled.jpg",
+      "source": "https://www.visitkotkahamina.fi/en/places/marina-cafe-laituri/",
+      "publisher": "visitkotkahamina.fi",
+      "caption": "Marina Cafe Laituri i skymning, Kotka"
     }
   ],
   "is-sundlaugin-hofsosi": [
@@ -9435,6 +10312,13 @@
   ],
   "fi-verkkorannan-rantasauna-eurajoki": [
     {
+      "url": "https://luviantalviuimarit.fi/wp-content/uploads/2020/12/20200807_160217-1024x576.jpg",
+      "source": "https://luviantalviuimarit.fi/verkkorannan-rantasauna/",
+      "publisher": "luviantalviuimarit.fi",
+      "caption": "Bastu, Verkkorannan rantasauna, Eurajoki",
+      "cover": true
+    },
+    {
       "url": "https://luviantalviuimarit.fi/wp-content/uploads/2020/12/hankekuva.jpg",
       "source": "https://luviantalviuimarit.fi/verkkorannan-rantasauna/",
       "publisher": "luviantalviuimarit.fi",
@@ -9465,10 +10349,16 @@
   ],
   "fi-lylyn-pisara": [
     {
-      "url": "https://www.toholamminkehitys.fi/wp-content/uploads/2016/09/lontoosta-1024x678.jpg",
-      "source": "https://www.toholamminkehitys.fi/lylyn-pisaran-uimahalli-palvellut-jo-kymmenen-vuotta/",
-      "publisher": "toholamminkehitys.fi",
-      "caption": "Simbassäng"
+      "url": "https://lylynpisara.fi/wp-content/uploads/front_0530pp.jpg",
+      "source": "https://lylynpisara.fi/",
+      "publisher": "lylynpisara.fi",
+      "caption": "Simbassängen i Lylyn Pisara, Toholampi"
+    },
+    {
+      "url": "https://lylynpisara.fi/wp-content/uploads/Front_0502.jpg",
+      "source": "https://lylynpisara.fi/uimahalli-toholampi/",
+      "publisher": "lylynpisara.fi",
+      "caption": "Terapibassäng i Lylyn Pisara, Toholampi"
     }
   ],
   "fi-majvik-pools-sauna": [
@@ -9487,15 +10377,30 @@
   ],
   "fi-xo-center-spa": [
     {
+      "url": "https://tekova.fi/wp-content/uploads/2025/10/xo-center-kerava-liikuntahalli-ulkokuva3.jpg",
+      "source": "https://tekova.fi/referenssit/xo-training-center-kerava/",
+      "publisher": "tekova.fi",
+      "caption": "XO Center i Kervo",
+      "cover": true
+    },
+    {
       "url": "https://tekova.fi/wp-content/uploads/2025/10/xo-center-kerava-liikuntahalli-ulkokuva6.jpg.webp",
       "source": "https://tekova.fi/referenssit/xo-training-center-kerava/",
       "publisher": "tekova.fi",
-      "caption": "Exteriör"
+      "caption": "Exteriör",
+      "cover": false
+    },
+    {
+      "url": "https://xocenter.fi/wp-content/uploads/2026/09/8.4.24_XO082SP-2048x1365.webp",
+      "source": "https://xocenter.fi/palvelut/spa/",
+      "publisher": "XO Center",
+      "caption": "Spabadet i XO Center Spa, Kervo",
+      "cover": false
     }
   ],
   "fi-eloranta-eura": [
     {
-      "url": "https://www.visitpyhajarviseutu.fi/wp-content/uploads/elorannan-sauna-1600x530.jpg",
+      "url": "https://www.visitpyhajarviseutu.fi/wp-content/uploads/elorannan-sauna.jpg",
       "source": "https://www.visitpyhajarviseutu.fi/company/elorannan-sauna/",
       "publisher": "visitpyhajarviseutu.fi",
       "caption": "Exteriör"
@@ -9953,7 +10858,8 @@
       "url": "https://www.rauma.fi/wp-content/uploads/2024/06/tenhonperan-sauna-928x575.jpg",
       "source": "https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilat-ja-paikat/uimapaikat-ja-rantasaunat/",
       "publisher": "rauma.fi",
-      "caption": "Exteriör"
+      "caption": "Exteriör",
+      "cover": true
     },
     {
       "url": "https://www.rauma.fi/wp-content/uploads/2024/06/tenhonperan-sauna5-928x575.jpg",
@@ -9985,18 +10891,27 @@
   ],
   "fi-lehtimaen-opiston-uimahalli": [
     {
-      "url": "https://www.lehtimaenopisto.fi/images/kuvapankki/maxi/kelan-kurssit-ja-terapia-9_64.jpeg",
-      "source": "https://www.lehtimaenopisto.fi/palvelut/",
+      "url": "https://www.lehtimaenopisto.fi/content/img/header/lehtimaen-opisto-ulkokuva.jpg",
+      "source": "https://www.lehtimaenopisto.fi/",
       "publisher": "Lehtimäen Opisto",
-      "caption": "Simbassäng"
+      "caption": "Lehtimäen Opisto i Alajärvi",
+      "cover": true
     }
   ],
   "fi-leivonmaen-uimahalli": [
     {
+      "url": "https://www.joutsa.fi/joutsa/wp-content/uploads/2019/12/uimahalli.jpg",
+      "source": "https://www.joutsa.fi/vapaa-aika/liikuntapaikat/",
+      "publisher": "Joutsa",
+      "caption": "Simbassängen i Leivonmäen uimahalli, Joutsa",
+      "cover": true
+    },
+    {
       "url": "https://www.joutsa.fi/joutsa/wp-content/uploads/2021/06/5-uimahalli-paakuva.png",
       "source": "https://www.joutsa.fi/vapaa-aika/liikuntapaikat/",
       "publisher": "Joutsa",
-      "caption": "Simbassäng"
+      "caption": "Simbassäng",
+      "cover": false
     }
   ],
   "fi-lauttasaaren-uimahalli-lauttasaaren-yhteiskoulu": [
@@ -10597,10 +11512,10 @@
   ],
   "fi-naisvuoren-uimahalli": [
     {
-      "url": "https://cdn-datahub.visitfinland.com/images/b71a5030-8351-11f0-bb95-59fb21061ddd.jpeg?s=1920",
-      "source": "https://www.visitmikkeli.fi/palvelut/naisvuoren-uimahalli",
-      "publisher": "visitmikkeli.fi",
-      "caption": "Simbassäng"
+      "url": "https://mikkeli.fi/wp-content/uploads/2019/08/Naisvuori2019_kuva_PihlaLiukkonen_Kontrastia-30.jpg",
+      "source": "https://mikkeli.fi/kulttuuri-ja-vapaa-aika/liikunta-2/sisaliikunta/naisvuoren-uimahalli/",
+      "publisher": "Mikkeli / Pihla Liukkonen, Kontrastia",
+      "caption": "Simbassängen i Naisvuoren uimahalli, Mikkeli"
     }
   ],
   "fi-olarin-uimahalli": [
@@ -10613,23 +11528,41 @@
   ],
   "fi-ruissalon-kylpyla": [
     {
-      "url": "https://elamys-group2.imgix.net/sites/3/sites/book_turku/2025/11/ruissalon-kylpyla-kylpyla-10-1.jpg?auto=compress%2Cformat&ixlib=php-3.3.1&s=34279871466375f6b3422e5a81a150fc",
-      "source": "https://bookturku.fi/external_packages/ruissalo-spa-getaway-rentoudu-ruissalon-syleilyssa/",
-      "publisher": "bookturku.fi",
-      "caption": "Simbassäng"
+      "url": "https://ruissalospa.fi/wp-content/uploads/2019/06/ruissalospa-hotel-pools-4.jpg",
+      "source": "https://ruissalospa.fi/en/spa-pools-and-saunas/",
+      "publisher": "ruissalospa.fi",
+      "caption": "Simbassängen i Ruissalon kylpylä, Turku"
+    },
+    {
+      "url": "https://ruissalospa.fi/wp-content/uploads/2019/06/ruissalospa-hotel-pools-3.jpg",
+      "source": "https://ruissalospa.fi/en/spa-pools-and-saunas/",
+      "publisher": "ruissalospa.fi",
+      "caption": "Simbassäng på kvällen, Ruissalon kylpylä, Turku"
+    },
+    {
+      "url": "https://ruissalospa.fi/wp-content/uploads/2019/06/ruissalospa-hotel-pools-5.jpg",
+      "source": "https://ruissalospa.fi/en/spa-pools-and-saunas/",
+      "publisher": "ruissalospa.fi",
+      "caption": "Bubbelpool i Ruissalon kylpylä, Turku"
     }
   ],
   "fi-virkistysuimala-puikkari": [
     {
-      "url": "https://kuvat.kaleva.media/images/v1/kalevacdn/UoaSGBkap2ajJ6qpir5FyWO0LmvRTsZLUcacuOTlAqbGPUaCcX7ml_fH9VYqG8_X5J1MY31ozazuCwTQFwuejXsgg3--Qdc-uhwq5VMgZVq7sCh9exykl_71YmRPdRS3JQ4XuLA9sWCw3ZcUam9p3A.jpg?format=jpeg&quality=80&width=1290",
-      "source": "https://www.iijokiseutu.fi/pudasjarven-virkistysuimala-puikkari-ja-kuntosali/3564631",
-      "publisher": "iijokiseutu.fi",
-      "caption": "Simbassäng"
+      "url": "https://www.pudasjarvi.fi/wp-content/uploads/puikkari-ilmasta.webp",
+      "source": "https://www.pudasjarvi.fi/puikkari/",
+      "publisher": "Pudasjärvi",
+      "caption": "Exteriör, Virkistysuimala Puikkari, Pudasjärvi"
+    },
+    {
+      "url": "https://www.pudasjarvi.fi/wp-content/uploads/puikkari-sisaankaynti.webp",
+      "source": "https://www.pudasjarvi.fi/puikkari/",
+      "publisher": "Pudasjärvi",
+      "caption": "Entrén till Virkistysuimala Puikkari, Pudasjärvi"
     }
   ],
   "fi-bodom-bar-sauna": [
     {
-      "url": "https://images.ctfassets.net/4zjnzn055a4v/7zpHPI8S1e5ncn6URoc34I/d8becc6c926939634bf84cfa70333a0d/Bodom_Bar_PR_Image_2.jpg?fm=jpg&w=1200",
+      "url": "https://images.ctfassets.net/4zjnzn055a4v/7zpHPI8S1e5ncn6URoc34I/d8becc6c926939634bf84cfa70333a0d/Bodom_Bar_PR_Image_2.jpg",
       "source": "https://www.genelec.com/-/press/finland-s-revered-death-metal-scene-honoured-by-genelec-at-new-espoo-bar",
       "publisher": "genelec.com",
       "caption": "Exteriör"
@@ -10640,7 +11573,8 @@
       "url": "https://www.rauma.fi/wp-content/uploads/2024/05/lillonkarin-saunarakennus-928x575.jpg",
       "source": "https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilat-ja-paikat/uimapaikat-ja-rantasaunat/",
       "publisher": "Rauman kaupunki",
-      "caption": "Lillonkarin saunarakennus"
+      "caption": "Lillonkarin saunarakennus",
+      "cover": true
     },
     {
       "url": "https://www.rauma.fi/wp-content/uploads/2024/06/lillonkari_piha-alue-774x575.jpg",
@@ -11379,8 +12313,21 @@
       "url": "https://ekvas.fi/wp-content/uploads/2026/04/hietasaaren-saunatalkoot-2025-12.jpg",
       "source": "https://ekvas.fi/saunat/",
       "publisher": "ekvas.fi",
-      "caption": "Exteriör",
-      "cover": true
+      "caption": "Exteriör"
+    },
+    {
+      "url": "https://cdn.johku.com/ekvas/largefiles/76/jpg/76-Hietasaari%20saunanlaituriHO25%20(1).jpg",
+      "source": "https://ekvas.johku.com/fi_FI/hietasaari/hietasaaren-sauna",
+      "publisher": "ekvas.fi",
+      "caption": "Badbrygga vid Hietasaaren sauna, Taipalsaari",
+      "cover": false
+    },
+    {
+      "url": "https://cdn.johku.com/ekvas/largefiles/78/jpg/78-Hietasaari_0925_HO%20(6).jpg",
+      "source": "https://ekvas.johku.com/fi_FI/hietasaari/hietasaaren-sauna",
+      "publisher": "ekvas.fi",
+      "caption": "Badtunna vid Hietasaaren sauna, Taipalsaari",
+      "cover": false
     }
   ],
   "no-garnes": [
@@ -11512,8 +12459,21 @@
       "url": "https://saunat-images.s3.eu-central-1.amazonaws.com/places/22/s/2969/villa-furuvik-rantasauna_1785238085.jpg",
       "source": "https://saunat.fi/en/places/villa-Furuvik-rantasauna",
       "publisher": "Saunat.fi / Furuvik",
-      "caption": "Bastu",
-      "cover": true
+      "caption": "Bastu"
+    },
+    {
+      "url": "https://villafuruvik.fi/wp-content/uploads/2024/09/FURUVIK_ELOKUU2024-23-2-2048x1323.jpeg",
+      "source": "https://villafuruvik.fi/",
+      "publisher": "Villa Furuvik",
+      "caption": "Furuvikin rantasauna, Helsinki",
+      "cover": false
+    },
+    {
+      "url": "https://villafuruvik.fi/wp-content/uploads/2023/06/FURUVIK_1-38.jpg",
+      "source": "https://villafuruvik.fi/furuvikin-rantasauna/",
+      "publisher": "Villa Furuvik",
+      "caption": "Exteriör, Furuvikin rantasauna, Helsinki",
+      "cover": false
     }
   ],
   "fi-haapasaaren-sauna-imatra": [
@@ -11551,11 +12511,32 @@
   ],
   "fi-havukkalammen-kylasauna-kontiolahti": [
     {
+      "url": "https://www.selkie.fi/wp-content/uploads/2026/05/DSCN7229_rajattu_1000px.jpg",
+      "source": "https://www.selkie.fi/selkien-kylayhdistys/dscn7229_rajattu_1000px/",
+      "publisher": "Selkien kyläyhdistys ry",
+      "caption": "Havukkalammen kyläsauna och badplats i Kontiolahti",
+      "cover": true
+    },
+    {
+      "url": "https://www.selkie.fi/wp-content/uploads/2021/05/IMG_20210418_131906_resized_20210507_053401042.jpg",
+      "source": "https://www.selkie.fi/kylasauna/",
+      "publisher": "Selkien kyläyhdistys ry",
+      "caption": "Bastun i Havukkalammen kyläsauna, Kontiolahti",
+      "cover": false
+    },
+    {
       "url": "https://www.selkie.fi/wp-content/uploads/2023/05/Havukkalammensauna.jpg",
       "source": "https://www.selkie.fi/",
       "publisher": "Selkien kyläyhdistys ry",
       "caption": "Bastu",
-      "cover": true
+      "cover": false
+    },
+    {
+      "url": "https://www.selkie.fi/wp-content/uploads/2021/05/IMG_20210418_132630_resized_20210507_053356483.jpg",
+      "source": "https://www.selkie.fi/kylasauna/",
+      "publisher": "Selkien kyläyhdistys ry",
+      "caption": "Havukkalammen kyläsauna i Kontiolahti",
+      "cover": false
     }
   ],
   "fi-hickaro-resort-kokkola": [
@@ -11596,29 +12577,89 @@
   ],
   "fi-juurikkasaari-jyvaskyla": [
     {
+      "url": "https://www.juurikkasaari.fi/wp-content/uploads/IMG_9636.jpg",
+      "source": "https://www.juurikkasaari.fi/saunat-ja-aktiviteetit/saunamaailma-talvi/",
+      "publisher": "Juurikkasaari",
+      "caption": "Bastu, Juurikkasaari, Jyväskylä",
+      "cover": true
+    },
+    {
       "url": "https://www.juurikkasaari.fi/wp-content/uploads/IMG_9527-1365x1365.jpg",
       "source": "https://www.juurikkasaari.fi/palvelut/saunat/",
       "publisher": "Juurikkasaari",
-      "caption": "Bastu",
-      "cover": true
+      "caption": "Bastu"
+    },
+    {
+      "url": "https://www.juurikkasaari.fi/wp-content/uploads/IMG_9502-2.jpg",
+      "source": "https://www.juurikkasaari.fi/saunat-ja-aktiviteetit/saunamaailma-talvi/",
+      "publisher": "Juurikkasaari",
+      "caption": "Bastu, Juurikkasaari, Jyväskylä",
+      "cover": false
+    },
+    {
+      "url": "https://www.juurikkasaari.fi/wp-content/uploads/IMG_2243.jpg",
+      "source": "https://www.juurikkasaari.fi/saunat-ja-aktiviteetit/saunamaailma-talvi/",
+      "publisher": "Juurikkasaari",
+      "caption": "Avanto vid Juurikkasaari, Jyväskylä",
+      "cover": false
     }
   ],
   "fi-kannonnokan-sauna-porvoo": [
     {
-      "url": "https://www.kannonnokka.fi/wp-content/uploads/2023/02/IMG18-1-1024x687.jpg",
+      "url": "https://www.kannonnokka.fi/wp-content/uploads/2023/02/IMG18-1.jpg",
       "source": "https://www.kannonnokka.fi/aktiviteetit/",
       "publisher": "Kannonnokka",
-      "caption": "Bastu",
+      "caption": "Kannonnokan sauna och badtunna i Borgå",
       "cover": true
+    },
+    {
+      "url": "https://www.kannonnokka.fi/wp-content/uploads/2023/02/kannonnokka_kalliosauna.jpg",
+      "source": "https://www.kannonnokka.fi/aktiviteetit/",
+      "publisher": "Kannonnokka",
+      "caption": "Klippbastun vid Kannonnokan sauna i Borgå",
+      "cover": false
+    },
+    {
+      "url": "https://www.kannonnokka.fi/wp-content/uploads/2023/02/kannonnokka_sauna-1.jpg",
+      "source": "https://www.kannonnokka.fi/aktiviteetit/",
+      "publisher": "Kannonnokka",
+      "caption": "Bastuinteriör i Kannonnokan sauna i Borgå",
+      "cover": false
+    },
+    {
+      "url": "https://www.kannonnokka.fi/wp-content/uploads/2023/02/IMG23.jpg",
+      "source": "https://www.kannonnokka.fi/yleiset-saunavuorot/",
+      "publisher": "Kannonnokka",
+      "caption": "Kallionkolo-bastun i Kannonnokan sauna, Borgå",
+      "cover": false
+    },
+    {
+      "url": "https://www.kannonnokka.fi/wp-content/uploads/2023/02/IMG2.jpg",
+      "source": "https://www.kannonnokka.fi/yleiset-saunavuorot/",
+      "publisher": "Kannonnokka",
+      "caption": "Bastun i Kannonnokan sauna, Borgå",
+      "cover": false
     }
   ],
   "fi-kaukajarven-sauna-tampere": [
     {
-      "url": "https://911e55aaba.clvaw-cdnwnd.com/581fbf56ffad59abdf259947884f8e66/200000281-2b1a42b1a5/1000034994-8.jpeg?ph=911e55aaba",
+      "url": "https://911e55aaba.clvaw-cdnwnd.com/581fbf56ffad59abdf259947884f8e66/200000281-2b1a42b1a5/1000034994-8.jpeg",
       "source": "https://www.kaukajarvensauna.fi/",
       "publisher": "Kaukajärven sauna / Uinti Tampere ry",
       "caption": "Bastu",
       "cover": true
+    },
+    {
+      "url": "https://911e55aaba.clvaw-cdnwnd.com/581fbf56ffad59abdf259947884f8e66/200000136-5220552207/image-crop-200000047-5.webp",
+      "source": "https://www.kaukajarvensauna.fi/tietoa-meista/",
+      "publisher": "Kaukajärven sauna / Uinti Tampere ry",
+      "caption": "Vinterbad vid Kaukajärven sauna, Tampere"
+    },
+    {
+      "url": "https://911e55aaba.clvaw-cdnwnd.com/581fbf56ffad59abdf259947884f8e66/200000268-59e1b59e1d/thumbnail_1000035772.webp",
+      "source": "https://www.kaukajarvensauna.fi/sauna-tilan-vuokraus/",
+      "publisher": "Kaukajärven sauna / Uinti Tampere ry",
+      "caption": "Terrassen vid Kaukajärven sauna, Tampere"
     }
   ],
   "fi-kaunissaaren-niemen-sauna-helsinki": [
@@ -11626,8 +12667,21 @@
       "url": "https://asiakas.kotisivukone.com/files/kaunissaarenravintola.kotisivukone.com/NIEMENSAUNA.jpg",
       "source": "https://www.kaunissaarenravintola.fi/uusi-sivu",
       "publisher": "Kaunissaaren ravintola",
-      "caption": "Bastu",
-      "cover": true
+      "caption": "Bastu"
+    },
+    {
+      "url": "https://www.kaunissaarenravintola.fi/files/kaunissaarenravintola.kotisivukone.com/niemensauna_sauna.jpg",
+      "source": "https://www.kaunissaarenravintola.fi/uusi-sivu",
+      "publisher": "Kaunissaaren ravintola",
+      "caption": "Bastu, Niemen sauna, Helsinki",
+      "cover": false
+    },
+    {
+      "url": "https://www.kaunissaarenravintola.fi/files/kaunissaarenravintola.kotisivukone.com/niemensauna_piha.jpg",
+      "source": "https://www.kaunissaarenravintola.fi/uusi-sivu",
+      "publisher": "Kaunissaaren ravintola",
+      "caption": "Terrass vid Niemen sauna, Helsinki",
+      "cover": false
     }
   ],
   "fi-kaunissaaren-perhesauna-helsinki": [
@@ -11656,16 +12710,22 @@
   ],
   "fi-kitinvaparin-uimahalli": [
     {
-      "url": "https://kannus.fi/wp-content/uploads/2024/01/IMG-20230201-WA0000-1024x768.jpg",
+      "url": "https://kannus.fi/wp-content/uploads/2024/01/IMG-20230201-WA0000.jpg",
       "source": "https://kannus.fi/vapaa-aika/liikunta/kitinvapari/uimahalli/",
       "publisher": "Kannuksen kaupunki",
       "caption": "Simbassäng",
       "cover": true
+    },
+    {
+      "url": "https://kannus.fi/wp-content/uploads/2023/10/20231011_112904-1024x768.jpg",
+      "source": "https://kannus.fi/vapaa-aika/liikunta/kitinvapari/saunakabinetti-tilaussauna/",
+      "publisher": "Kannuksen kaupunki",
+      "caption": "Bastu, KitinVaparin uimahalli, Kannus"
     }
   ],
   "fi-kuusamon-uimahalli": [
     {
-      "url": "https://www.kuusamo.fi/uploads/2020/12/2020/12/2f170ff9-uimahalli-1024x505.jpg",
+      "url": "https://www.kuusamo.fi/uploads/2020/12/2020/12/2f170ff9-uimahalli-1600x788.jpg",
       "source": "https://www.kuusamo.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntakeskus/uimahalli/",
       "publisher": "Kuusamon kaupunki",
       "caption": "Simbassäng",
@@ -11674,11 +12734,24 @@
   ],
   "fi-kylpylanrannan-sauna-heinola": [
     {
-      "url": "https://www.rantakylpyla.fi/uploads/hcF9o6pI/640x640_640x640/rantakylpylansauna3__msi___jpeg.webp",
+      "url": "https://www.rantakylpyla.fi/uploads/hcF9o6pI/767x0_2560x0/rantakylpylansauna3__msi___jpeg.webp",
       "source": "https://www.rantakylpyla.fi/sauna",
       "publisher": "Kylpylänrannan rantakylpylä",
-      "caption": "Bastu",
-      "cover": true
+      "caption": "Bastu"
+    },
+    {
+      "url": "https://www.rantakylpyla.fi/uploads/IjFRYaxB/767x0_2560x0/rantakylpylansauna7__msi___jpeg.webp",
+      "source": "https://www.rantakylpyla.fi/sauna",
+      "publisher": "Kylpylänrannan rantakylpylä",
+      "caption": "Bastu, Kylpylänrannan sauna, Heinola",
+      "cover": false
+    },
+    {
+      "url": "https://www.rantakylpyla.fi/uploads/OLvdjODz/767x0_2560x0/rantakylpylansauna2__msi___jpeg.webp",
+      "source": "https://www.rantakylpyla.fi/sauna",
+      "publisher": "Kylpylänrannan rantakylpylä",
+      "caption": "Badbrygga vid Kylpylänrannan sauna, Heinola",
+      "cover": false
     }
   ],
   "fi-kyron-maauimala": [
@@ -11736,15 +12809,28 @@
       "publisher": "Forssan kaupunki",
       "caption": "Bastu",
       "cover": true
+    },
+    {
+      "url": "https://www.forssa.fi/client/forssa/userfiles/lamminrannan-saunarakennus.png",
+      "source": "https://www.forssa.fi/uutiset/?newsid=3457&newstitle=Lamminrannan+saunan+avajaiset+sunnuntaina+30.11.2025",
+      "publisher": "Forssan kaupunki",
+      "caption": "Lamminrannan sauna i Forssa",
+      "cover": false
+    },
+    {
+      "url": "https://www.forssa.fi/client/forssa/userfiles/lamminrannan-saunan-lauteet-ja-kiuas.png",
+      "source": "https://www.forssa.fi/en/asuminen-ja-ymparisto/tekniset-palvelut/kadut-ja-puistot/puistot-ja-yleiset-alueet/lamminrannan-sauna/",
+      "publisher": "Forssan kaupunki",
+      "caption": "Bastulavarna i Lamminrannan sauna, Forssa",
+      "cover": false
     }
   ],
   "fi-lampila-jyvaskyla": [
     {
-      "url": "https://saunalampila.fi/cdn/shop/files/sauna-jyvaskyla-lampila_6035.jpg?v=1771548327&width=3840",
+      "url": "https://saunalampila.fi/cdn/shop/files/sauna-lampila-saunat-syksy-aukioloajat.jpg?v=1794829491",
       "source": "https://saunalampila.fi/",
       "publisher": "Sauna Lampila",
-      "caption": "Bastu",
-      "cover": true
+      "caption": "Exteriör, Lampila, Jyväskylä"
     }
   ],
   "fi-lappeenrannan-uimahalli": [
@@ -11767,11 +12853,39 @@
   ],
   "fi-lempee-sauna-lempaala": [
     {
+      "url": "https://lempeesauna.fi/app/uploads/2026/07/ulkokuva-lempee-sauna.jpg",
+      "source": "https://lempeesauna.fi/etusivu/ulkokuva-lempee-sauna/",
+      "publisher": "Lempee Sauna",
+      "caption": "Lempee Sauna i Lempäälä i skymningen",
+      "cover": true
+    },
+    {
+      "url": "https://lempeesauna.fi/app/uploads/2026/08/IMG_0532.jpg",
+      "source": "https://lempeesauna.fi/sauna/",
+      "publisher": "Lempee Sauna",
+      "caption": "Lempee Sauna i Lempäälä i skymningen",
+      "cover": false
+    },
+    {
       "url": "https://lempeesauna.fi/app/uploads/2026/08/20260803_231129-scaled.jpg",
       "source": "https://lempeesauna.fi/",
       "publisher": "Lempee Sauna",
       "caption": "Bastu",
-      "cover": true
+      "cover": false
+    },
+    {
+      "url": "https://lempeesauna.fi/app/uploads/2026/08/IMG_0506.jpg",
+      "source": "https://lempeesauna.fi/sauna/",
+      "publisher": "Lempee Sauna",
+      "caption": "Terrassen vid Lempee Sauna, Lempäälä",
+      "cover": false
+    },
+    {
+      "url": "https://lempeesauna.fi/app/uploads/2026/11/LEMPEE-SAUNA-STAY-5-scaled.jpg",
+      "source": "https://lempeesauna.fi/sauna/",
+      "publisher": "Lempee Sauna",
+      "caption": "Bastun vid Lempee Sauna i Lempäälä",
+      "cover": false
     }
   ],
   "fi-loylykontti-sornainen-helsinki": [
@@ -11806,8 +12920,14 @@
       "url": "https://mallassauna.fi/wp-content/smush-webp/2024/06/Mallassauan-sauna01-1113x1440.jpg.webp",
       "source": "https://mallassauna.fi/",
       "publisher": "Ravintola Mallassauna",
-      "caption": "Bastu",
-      "cover": true
+      "caption": "Bastu"
+    },
+    {
+      "url": "https://mallassauna.fi/wp-content/smush-webp/2024/06/Mallassauna-sauna02.jpg.webp",
+      "source": "https://mallassauna.fi/",
+      "publisher": "Ravintola Mallassauna",
+      "caption": "Bastu, Mallassauna, Oulu",
+      "cover": false
     }
   ],
   "fi-motell-marinen-sauna-raasepori": [
@@ -11817,6 +12937,13 @@
       "publisher": "Motel Marine",
       "caption": "Bastu",
       "cover": true
+    },
+    {
+      "url": "https://motelmarine.fi/wp-content/uploads/2022/09/paket-bastu.jpg",
+      "source": "https://motelmarine.fi/hem/paket-bastu/",
+      "publisher": "Motel Marine",
+      "caption": "Badtunnan vid Motel Marine i Raseborg",
+      "cover": false
     }
   ],
   "fi-mukkulan-kartanon-rantasaunat": [
@@ -11839,11 +12966,25 @@
   ],
   "fi-myllysaaren-sauna-lappeenranta": [
     {
+      "url": "https://livelife.fi/wp-content/uploads/2024/01/IMG-4326-scaled.jpg",
+      "source": "https://livelife.fi/sauna-avanto/",
+      "publisher": "Live Life / Myllysaaren sauna",
+      "caption": "Myllysaaren sauna i Villmanstrand",
+      "cover": true
+    },
+    {
       "url": "https://livelife.fi/wp-content/uploads/2024/12/AVANTO1.jpg",
       "source": "https://livelife.fi/sauna-avanto/",
       "publisher": "Live Life / Myllysaaren sauna",
       "caption": "Vinterbad",
-      "cover": true
+      "cover": false
+    },
+    {
+      "url": "https://livelife.fi/wp-content/uploads/2024/01/IMG-4335-scaled.jpg",
+      "source": "https://livelife.fi/sauna-avanto/",
+      "publisher": "Live Life / Myllysaaren sauna",
+      "caption": "Bastun i Myllysaaren sauna, Villmanstrand",
+      "cover": false
     }
   ],
   "fi-nakkilan-verstaan-avantosauna": [
@@ -11853,6 +12994,27 @@
       "publisher": "Nakkilan Verstas",
       "caption": "Bastu",
       "cover": true
+    },
+    {
+      "url": "https://static.wixstatic.com/media/d5e5bc_40dc1cb0c50041b78c257d278e459700~mv2.jpg",
+      "source": "https://www.nakkilanverstas.fi/savusauna",
+      "publisher": "Nakkilan Verstas",
+      "caption": "Nakkilan Verstaan avantosauna i Nakkila",
+      "cover": false
+    },
+    {
+      "url": "https://static.wixstatic.com/media/d5e5bc_12910f22ddd2424587cd1fd246b28d1c~mv2.jpg",
+      "source": "https://www.nakkilanverstas.fi/savusauna",
+      "publisher": "Nakkilan Verstas",
+      "caption": "Isvaken vid Nakkilan Verstaan avantosauna, Nakkila",
+      "cover": false
+    },
+    {
+      "url": "https://static.wixstatic.com/media/d5e5bc_fa4e5e7f434b495bb10fbb4d0621858e~mv2.jpg",
+      "source": "https://www.nakkilanverstas.fi/savusauna",
+      "publisher": "Nakkilan Verstas",
+      "caption": "Bryggan vid Nakkilan Verstaan avantosauna i Nakkila",
+      "cover": false
     }
   ],
   "fi-neva-lylyn-sauna-karvia": [
@@ -11866,20 +13028,33 @@
   ],
   "fi-ouluntullin-avantosaunat": [
     {
-      "url": "https://primary.jwwb.nl/public/w/t/b/temp-cxgwalauaqdsqvbtecwa/varaussauna-high.png?enable-io=true&enable=upscale&crop=1.3333%3A1&width=800",
+      "url": "https://primary.jwwb.nl/public/w/t/b/temp-cxgwalauaqdsqvbtecwa/varaussauna-high.png",
       "source": "https://www.montunsaunacafe.fi/",
       "publisher": "Montun Sauna & Cafe",
       "caption": "Bastu",
       "cover": true
+    },
+    {
+      "url": "https://primary.jwwb.nl/public/w/t/b/temp-cxgwalauaqdsqvbtecwa/8a9a8060_visit_oulu_pohjolan_rengastie_talvi_2025_deed_creative_hi-res-high.jpg",
+      "source": "https://www.montunsaunacafe.fi/varaussaunan-ajanvaraus",
+      "publisher": "Montun Sauna & Cafe",
+      "caption": "Bastu, Ouluntullin Avantosaunat, Kempele"
     }
   ],
   "fi-pereensaaren-sauna-pirkkala": [
     {
-      "url": "https://pereensaarensauna.fi/wp-content/uploads/2023/12/IMG_0067-e1702288473460-1024x631.jpg",
+      "url": "https://pereensaarensauna.fi/wp-content/uploads/2026/01/IMG_0033-2048x1365.jpg",
       "source": "https://pereensaarensauna.fi/",
       "publisher": "Pereensaaren sauna",
-      "caption": "Bastu",
+      "caption": "Bastun i Pereensaaren sauna i Birkala med sjöutsikt",
       "cover": true
+    },
+    {
+      "url": "https://pereensaarensauna.fi/wp-content/uploads/2023/12/IMG_0067-e1702288473460.jpg",
+      "source": "https://pereensaarensauna.fi/",
+      "publisher": "Pereensaaren sauna",
+      "caption": "Pereensaaren sauna i Birkala på kvällen",
+      "cover": false
     }
   ],
   "fi-pihlajasaaren-rantasauna-helsinki": [
@@ -11942,11 +13117,32 @@
   ],
   "fi-rovaniemi-sauna-world": [
     {
-      "url": "https://laplandwinterpark.com/wp-content/uploads/2026/04/rovaniemi-sauna-world-9788396.jpg.webp",
+      "url": "https://laplandwinterpark.com/wp-content/uploads/2026/11/laplandwinterpark-sauna-.jpg",
       "source": "https://laplandwinterpark.com/experiences/rovaniemi-sauna-world/",
       "publisher": "Lapland Winter Park",
-      "caption": "Bastu",
+      "caption": "Bastun i Rovaniemi Sauna World",
       "cover": true
+    },
+    {
+      "url": "https://laplandwinterpark.com/wp-content/uploads/2026/05/rovaniemi-sauna-world-7117487.jpg",
+      "source": "https://laplandwinterpark.com/experiences/rovaniemi-sauna-world/",
+      "publisher": "Lapland Winter Park",
+      "caption": "Bastu med panoramafönster i Rovaniemi Sauna World",
+      "cover": false
+    },
+    {
+      "url": "https://laplandwinterpark.com/wp-content/uploads/2026/11/LWP-11-2026-136-1.jpg",
+      "source": "https://laplandwinterpark.com/experiences/rovaniemi-sauna-world/",
+      "publisher": "Lapland Winter Park",
+      "caption": "Rovaniemi Sauna World i Rovaniemi på kvällen",
+      "cover": false
+    },
+    {
+      "url": "https://laplandwinterpark.com/wp-content/uploads/2026/11/LWP-11-2026-137-1.jpg",
+      "source": "https://laplandwinterpark.com/experiences/rovaniemi-sauna-world/",
+      "publisher": "Lapland Winter Park",
+      "caption": "Bastuinteriör i Rovaniemi Sauna World",
+      "cover": false
     }
   ],
   "fi-saunakeidas-joensuu": [
@@ -11960,11 +13156,25 @@
   ],
   "fi-saunaravintola-kaihu-mikkeli": [
     {
-      "url": "https://mikkelipuisto.fi/wp-content/uploads/2025/06/Kaihu_kesa_web.jpg",
+      "url": "https://mikkelipuisto.fi/wp-content/uploads/2025/06/IMG_3736-2-scaled.jpg",
       "source": "https://mikkelipuisto.fi/saunaravintola-kaihu/",
       "publisher": "Mikkelipuisto / Saunaravintola Kaihu",
       "caption": "Basturestaurang",
       "cover": true
+    },
+    {
+      "url": "https://mikkelipuisto.fi/wp-content/uploads/2024/12/kaihu_web1a.jpg",
+      "source": "https://mikkelipuisto.fi/saunaravintola-kaihu/",
+      "publisher": "Mikkelipuisto / Saunaravintola Kaihu",
+      "caption": "Bastun i Saunaravintola Kaihu, S:t Michel",
+      "cover": false
+    },
+    {
+      "url": "https://mikkelipuisto.fi/wp-content/uploads/2024/12/kaihu_web3a.jpg",
+      "source": "https://mikkelipuisto.fi/saunaravintola-kaihu/",
+      "publisher": "Mikkelipuisto / Saunaravintola Kaihu",
+      "caption": "Terrassen och kallpoolen vid Saunaravintola Kaihu, S:t Michel",
+      "cover": false
     }
   ],
   "fi-siilashallin-uimahalli": [
@@ -12002,11 +13212,18 @@
   ],
   "fi-tahmelan-huvilan-sauna-tampere": [
     {
-      "url": "https://www.tahmelanhuvila.fi/wp-content/uploads/2022/09/etusivu_sauna_button.jpg.webp",
+      "url": "https://www.tahmelanhuvila.fi/wp-content/uploads/2025/06/rantaportin_sauna_resize.jpg",
       "source": "https://www.tahmelanhuvila.fi/sauna/",
       "publisher": "Tahmelan Huvila",
-      "caption": "Bastu",
+      "caption": "Tahmelan Huvilan sauna i Tammerfors",
       "cover": true
+    },
+    {
+      "url": "https://www.tahmelanhuvila.fi/wp-content/uploads/2025/06/Huvilan_sisasauna_resize.jpg",
+      "source": "https://www.tahmelanhuvila.fi/sauna/",
+      "publisher": "Tahmelan Huvila",
+      "caption": "Bastun i Tahmelan Huvila, Tammerfors",
+      "cover": false
     }
   ],
   "fi-toijalan-sataman-sauna-akaa": [
@@ -12032,13 +13249,26 @@
       "url": "https://metsaterapiakeskus.fi/wp-content/uploads/2025/05/Saunat-864x1024.jpg",
       "source": "https://metsaterapiakeskus.fi/ukonlinna/ukonlinnan-saunakyla/",
       "publisher": "Metsäterapiakeskus Ukonlinna",
-      "caption": "Bastu",
-      "cover": true
+      "caption": "Bastu"
+    },
+    {
+      "url": "https://metsaterapiakeskus.fi/wp-content/uploads/2026/11/IMG_3144-772x1024.jpg",
+      "source": "https://metsaterapiakeskus.fi/ukonlinna/ukonlinnan-saunakyla/",
+      "publisher": "Metsäterapiakeskus Ukonlinna",
+      "caption": "Badbrygga vid Ukonlinnan saunakylä, Imatra",
+      "cover": false
+    },
+    {
+      "url": "https://metsaterapiakeskus.fi/wp-content/uploads/2026/04/563439130_18055396517537251_759364271775483824_n.jpg",
+      "source": "https://metsaterapiakeskus.fi/ukonlinna/ukonlinnan-saunakyla/",
+      "publisher": "Metsäterapiakeskus Ukonlinna",
+      "caption": "Strand vid Ukonlinnan saunakylä, Imatra",
+      "cover": false
     }
   ],
   "fi-urheilupuiston-uimahalli": [
     {
-      "url": "https://www.kouvola.fi/wp-content/uploads/2021/04/Urheilupuiston-uimahalli-760x420.jpg",
+      "url": "https://www.kouvola.fi/wp-content/uploads/2021/04/Urheilupuiston-uimahalli.jpg",
       "source": "https://www.kouvola.fi/ajankohtaiset/vapaaaika/liikunta/kuntalaisille-suunnattu-verkkokysely-uuden-virkistysuimahallin-toiminnoista-avautuu-perjantaina/",
       "publisher": "Kouvolan kaupunki",
       "caption": "Simbassäng",
@@ -12101,8 +13331,21 @@
       "url": "https://saunat-images.s3.eu-central-1.amazonaws.com/places/34/s/426/Villa-Wuorio-Rantasauna_1625221724.jpeg",
       "source": "https://saunat.fi/public-sauna-shifts",
       "publisher": "Saunat.fi / Villa Wuorio",
-      "caption": "Bastu",
-      "cover": true
+      "caption": "Bastu"
+    },
+    {
+      "url": "https://saarenoma.fi/villawuorio/wp-content/uploads/2021/07/203338205_115022894142060_8376700332184606720_n-scaled.jpg",
+      "source": "https://saarenoma.fi/villawuorio/sauna/",
+      "publisher": "Villa Wuorio",
+      "caption": "Exteriör, Villa Wuorion rantasauna, Helsinki",
+      "cover": false
+    },
+    {
+      "url": "https://saarenoma.fi/villawuorio/wp-content/uploads/2021/07/182060534_320226242989698_5744596565718190549_n-1-scaled.jpg",
+      "source": "https://saarenoma.fi/villawuorio/sauna/",
+      "publisher": "Villa Wuorio",
+      "caption": "Terrass vid Villa Wuorion rantasauna, Helsinki",
+      "cover": false
     }
   ],
   "fi-virkistysuimala-virkku": [
@@ -12152,11 +13395,25 @@
   ],
   "fi-kinkamon-pirtin-savusauna-keuruu": [
     {
-      "url": "https://cdn.johku.com/kinkamonpirtti/largefiles/132-Savusauna%20ulkoa%20p.jpg",
+      "url": "https://cdn.johku.com/kinkamonpirtti/largefiles/406/jpg/406.jpg",
       "source": "https://kinkamonpirtti.fi/en_US/smoke-sauna-shift",
       "publisher": "Kinkamon Pirtti",
       "caption": "Rökbastu",
       "cover": true
+    },
+    {
+      "url": "https://cdn.johku.com/kinkamonpirtti/largefiles/377/jpg/377-savusauna%20rannasta%20susanna%207.jpg",
+      "source": "https://kinkamonpirtti.fi/en_US/smoke-sauna-shift",
+      "publisher": "Kinkamon Pirtti / Susanna",
+      "caption": "Kinkamon pirtin savusauna i Keuruu på kvällen",
+      "cover": false
+    },
+    {
+      "url": "https://cdn.johku.com/kinkamonpirtti/largefiles/365/jpg/365-20180120_110349.jpg",
+      "source": "https://kinkamonpirtti.fi/en_US/smoke-sauna-shift",
+      "publisher": "Kinkamon Pirtti",
+      "caption": "Kinkamon pirtin savusauna i Keuruu på vintern",
+      "cover": false
     }
   ],
   "fi-lykynlammen-saunamaailma-kontiolahti": [
@@ -12166,6 +13423,27 @@
       "publisher": "Lykynlampi / Karoliina Gavrilov",
       "caption": "Bastu",
       "cover": true
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/68dfeff6ea12536a5434c14e/9a827255-b00f-4a34-9d25-a0a2c8648ba7/DSC06923.jpg?format=1500w",
+      "source": "https://www.lykynlampi.fi/",
+      "publisher": "Lykynlampi",
+      "caption": "Lykynlammen saunamaailma i Kontiolahti på vintern",
+      "cover": false
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/68dfeff6ea12536a5434c14e/621b91ae-4968-462d-aaf9-158b0d62e2fa/DSC07116.jpg?format=1500w",
+      "source": "https://www.lykynlampi.fi/",
+      "publisher": "Lykynlampi",
+      "caption": "Isvaken vid Lykynlammen saunamaailma, Kontiolahti",
+      "cover": false
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/68dfeff6ea12536a5434c14e/a11e3563-607c-45b5-a1a0-2777eb11bf09/20260302-DSC06793.jpg?format=1500w",
+      "source": "https://www.lykynlampi.fi/",
+      "publisher": "Lykynlampi",
+      "caption": "Bastun i Lykynlammen saunamaailma, Kontiolahti",
+      "cover": false
     }
   ],
   "fi-tuusniemen-uimalan-avantosauna": [
@@ -12175,6 +13453,13 @@
       "publisher": "Tuusniemen kunta / Susanna Iivonen",
       "caption": "Bastu",
       "cover": true
+    },
+    {
+      "url": "https://www.tuusniemi.fi/wp-content/uploads/sites/2/2026/10/Avantouinti-askelmat-Susanna-Iivonen.jpg",
+      "source": "https://www.tuusniemi.fi/avantouinnit-alkavat/",
+      "publisher": "Tuusniemen kunta / Susanna Iivonen",
+      "caption": "Trappan ner i vaken vid Tuusniemen uimala",
+      "cover": false
     }
   ],
   "fi-urpolan-kartano-viikinkisauna-humppila": [
@@ -12287,20 +13572,39 @@
   ],
   "fi-vainolanniemen-sauna-kuopio": [
     {
-      "url": "https://a4f05cae29.clvaw-cdnwnd.com/c1aabccd9e7dd182151b47218d443e05/200000016-6c1246c126/IMG_8935.jpg?ph=a4f05cae29",
-      "source": "https://www.kuopiontalviuimarit.com/hinnat/maksu/",
+      "url": "https://a4f05cae29.clvaw-cdnwnd.com/c1aabccd9e7dd182151b47218d443e05/200000012-8d00c8d00f/tempImageZwoC0u.png",
+      "source": "https://www.kuopiontalviuimarit.com/",
       "publisher": "Kuopion Talviuimarit ry",
-      "caption": "Bastu",
-      "cover": true
+      "caption": "Trappan ner till sjön vid Väinölänniemen sauna, Kuopio"
+    },
+    {
+      "url": "https://a4f05cae29.clvaw-cdnwnd.com/c1aabccd9e7dd182151b47218d443e05/200000013-2b09b2b09d/tempImagesGUW8p.png",
+      "source": "https://www.kuopiontalviuimarit.com/",
+      "publisher": "Kuopion Talviuimarit ry",
+      "caption": "Stranden vid Väinölänniemen sauna på vintern, Kuopio"
     }
   ],
   "fi-lahden-nosturi": [
+    {
+      "url": "https://www.ravintolanosturi.fi/wp-content/uploads/2023/12/sauna_venue.jpg",
+      "source": "https://www.ravintolanosturi.fi/nosturin-saunat-ja-kylmauinti/",
+      "publisher": "Ravintola Nosturi",
+      "caption": "Nosturin saunat och vinterbadplatsen i Lahtis",
+      "cover": true
+    },
     {
       "url": "https://www.ravintolanosturi.fi/wp-content/uploads/2025/03/DSC07010-scaled.jpg",
       "source": "https://www.ravintolanosturi.fi/nosturin-saunat-ja-kylmauinti/",
       "publisher": "Ravintola Nosturi",
       "caption": "Vinterbad",
-      "cover": true
+      "cover": false
+    },
+    {
+      "url": "https://www.ravintolanosturi.fi/wp-content/uploads/2023/12/tentsauna.jpg",
+      "source": "https://www.ravintolanosturi.fi/nosturin-saunat-ja-kylmauinti/",
+      "publisher": "Ravintola Nosturi",
+      "caption": "Telttasauna vid Lahden Nosturi, Lahtis",
+      "cover": false
     }
   ],
   "fi-dyynin-sauna-hanko": [
@@ -12308,17 +13612,37 @@
       "url": "https://images.squarespace-cdn.com/content/v1/67d0319e13a68b7ca4a98003/a7e73282-fd85-4f55-a0fa-b682e9c356a7/WhatsApp+Image+2026-04-27+at+21.51.10.jpeg",
       "source": "https://www.dyynihanko.fi/sauna",
       "publisher": "Dyyni Hanko",
-      "caption": "Bastu",
-      "cover": true
+      "caption": "Bastu"
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/67d0319e13a68b7ca4a98003/dec5310c-ec4b-4bd1-a6e3-ee454dfa9db9/DSC03985.JPG",
+      "source": "https://www.dyynihanko.fi/visit-dyyni",
+      "publisher": "Dyyni Hanko",
+      "caption": "Terrass vid Dyynin sauna, Hanko",
+      "cover": false
     }
   ],
   "fi-jarvela-lieto": [
     {
-      "url": "https://irp.cdn-website.com/1dcbcd5a/dms3rep/multi/opt/littoisten+vuokrasauna-1920w.jpg",
-      "source": "https://www.jarvela.fi/j%C3%A4rvel%C3%A4-in-english",
+      "url": "https://irp.cdn-website.com/1dcbcd5a/dms3rep/multi/opt/Mita+yleinen+sauna+Turussa+maksaa-2880w.webp",
+      "source": "https://www.jarvela.fi/sauna-turku",
       "publisher": "Järvelä",
-      "caption": "Vinterbad",
+      "caption": "Bastun vid Järvelä i Lundo",
       "cover": true
+    },
+    {
+      "url": "https://irp.cdn-website.com/1dcbcd5a/dms3rep/multi/opt/j%C3%A4rvel%C3%A4n+avantosauna-1a54bc35-2880w.jpg",
+      "source": "https://www.jarvela.fi/avantouintiturku",
+      "publisher": "Järvelä",
+      "caption": "Bastun i Järvelä, Lundo",
+      "cover": false
+    },
+    {
+      "url": "https://irp.cdn-website.com/1dcbcd5a/dms3rep/multi/opt/j%C3%A4rvel%C3%A4n+kylm%C3%A4allas-2880w.jpg",
+      "source": "https://www.jarvela.fi/avantouintiturku",
+      "publisher": "Järvelä",
+      "caption": "Kallpoolen vid Järvelä i Lundo",
+      "cover": false
     }
   ],
   "fi-syvajarven-talviuintipaikka-kirkkonummi": [
@@ -12346,6 +13670,13 @@
       "publisher": "Hollolan kunta",
       "caption": "Bastu",
       "cover": true
+    },
+    {
+      "url": "https://hollola.fi/wp-content/uploads/2023/12/Tila-rantasauna-kuisti-laituri-Hameenkoski.jpg",
+      "source": "https://hollola.fi/blog/palvelupaikka/tila-hameenkosken-rantasauna-ja-takkatupa/",
+      "publisher": "Hollolan kunta",
+      "caption": "Verandan och bryggan vid Rantasauna i Hollola",
+      "cover": false
     }
   ],
   "fi-kirikeskuksen-avantosauna-posio": [
@@ -12359,11 +13690,32 @@
   ],
   "fi-satamakonttorin-sauna-kemi": [
     {
+      "url": "https://satamakonttori.com/wp-content/uploads/2025/12/4-scaled.jpeg",
+      "source": "https://satamakonttori.com/in-english/",
+      "publisher": "Satamakonttori",
+      "caption": "Terrassen vid Satamakonttorin sauna, Kemi",
+      "cover": true
+    },
+    {
       "url": "https://satamakonttori.com/wp-content/uploads/2023/10/Saunan_avaus_aamuisin-scaled.jpg",
       "source": "https://satamakonttori.com/in-english/",
       "publisher": "Satamakonttori",
       "caption": "Terrass",
-      "cover": true
+      "cover": false
+    },
+    {
+      "url": "https://satamakonttori.com/wp-content/uploads/2023/10/IMG_5185-scaled.jpg",
+      "source": "https://satamakonttori.com/in-english/",
+      "publisher": "Satamakonttori",
+      "caption": "Bastun i Satamakonttorin sauna, Kemi",
+      "cover": false
+    },
+    {
+      "url": "https://satamakonttori.com/wp-content/uploads/2023/10/Saunan_kesA%C2%A4ilta-scaled.jpg",
+      "source": "https://satamakonttori.com/in-english/",
+      "publisher": "Satamakonttori",
+      "caption": "Satamakonttorin sauna i Kemi",
+      "cover": false
     }
   ],
   "fi-ukkohallan-saunamaailma-hyrynsalmi": [
@@ -12380,16 +13732,22 @@
       "url": "https://www.rayskala.fi/files/avanto-5-small.jpg",
       "source": "https://www.rayskala.fi/palvelut/talviuinti-avantouinti/",
       "publisher": "Räyskälä",
-      "caption": "Vinterbad",
-      "cover": true
+      "caption": "Vinterbad"
+    },
+    {
+      "url": "https://www.rayskala.fi/files/talviuinti.jpg",
+      "source": "https://www.rayskala.fi/palvelut/talviuinti-avantouinti/",
+      "publisher": "Räyskälä",
+      "caption": "Vinterbad vid Räyskälän avantouintisauna, Loppi",
+      "cover": false
     }
   ],
   "fi-falkinkosken-sauna-nousiainen": [
     {
-      "url": "https://nousiainen.fi/wp-content/uploads/2025/06/Falkinkoski-2.jpg",
-      "source": "https://nousiainen.fi/tiedote/kylmauintikauden-aloitus-falkinkoskella-ma-21-9/",
+      "url": "https://nousiainen.fi/wp-content/uploads/2024/11/Falkinkosken-avanto-vaakakuva.jpg",
+      "source": "https://nousiainen.fi/asuminen-ja-ymparisto/ymparisto/nousiaisten-kunnan-ilmastosuunnitelma/falkinkosken-avanto-vaakakuva/",
       "publisher": "Nousiaisten kunta",
-      "caption": "Bastu",
+      "caption": "Vinterbadplatsen vid Falkinkosken sauna i Nousiainen",
       "cover": true
     }
   ],
@@ -12418,6 +13776,20 @@
       "publisher": "Veikkolan Kyläyhdistys",
       "source": "https://www.veikkola.info/",
       "url": "https://www.veikkola.info/wp-content/uploads/2023/04/Kylasauna.jpg"
+    },
+    {
+      "url": "https://tilapankki.fi/wp-content/uploads/2022/08/IMG_20220522_124515-rotated.jpg",
+      "source": "https://tilapankki.fi/tuote/veikkolan-kylasauna/",
+      "publisher": "tilapankki.fi / Veikkolan Kyläyhdistys",
+      "caption": "Bastulavarna i Veikkolan Kyläsauna, Kyrkslätt",
+      "cover": false
+    },
+    {
+      "url": "https://tilapankki.fi/wp-content/uploads/2022/08/IMG_20220906_174317-scaled.jpg",
+      "source": "https://tilapankki.fi/tuote/veikkolan-kylasauna/",
+      "publisher": "tilapankki.fi / Veikkolan Kyläyhdistys",
+      "caption": "Bastun i Veikkolan Kyläsauna, Kyrkslätt",
+      "cover": false
     }
   ],
   "fi-vesaniemen-avantosauna-kangasala": [
@@ -12435,7 +13807,7 @@
       "cover": true,
       "publisher": "Vörå kommun / Visit Vörå",
       "source": "https://www.vora.fi/en/visitvora/activities/saunas",
-      "url": "https://www.vora.fi/assets/Sidor/1/418/hellnas-bastu-2__ScaleHeightWzYzMF0_CropPositionWzg0MCw2MzAsMCwiNi40OTc0JSJd.webp"
+      "url": "https://www.vora.fi/assets/Sidor/1/418/hellnas-bastu-2__ScaleHeightWzE0NDBd_CropPositionWzE5MjAsMTQ0MCwwLCI2LjQ5NzQlIl0.webp"
     }
   ],
   "fi-kuusjoen-sauna-salo": [
@@ -12524,11 +13896,11 @@
   ],
   "fi-ritavalkean-talviuintipaikka-pello": [
     {
-      "caption": "Vinterbad",
-      "cover": true,
+      "url": "https://www.pello.fi/media/forms/cache/208-cd7a0-750x9999,q=85.jpg",
+      "source": "https://www.pello.fi/ajankohtaista/tapahtumat/kynttilaavanto-f0-9f-95-af-ef-b8-8f.html",
       "publisher": "Pellon kunta",
-      "source": "https://www.pello.fi/kulttuuri-ja-vapaa-aika/liikuntapaikat/talviuinti.html",
-      "url": "https://www.pello.fi/media/kuvat/uutiset/avanto.jpg"
+      "caption": "Isvaken vid Ritavalkean talviuintipaikka, Pello",
+      "cover": true
     }
   ],
   "fi-tupaswillan-savusauna-laukaa": [
@@ -12567,11 +13939,18 @@
   ],
   "fi-saunakeskus-lempea-sulkava": [
     {
+      "url": "https://www.tiittalankartano.fi/wp-content/uploads/2026/06/saunakeskuslempea.jpg",
+      "source": "https://tiittalankartano.fi/saunakeskus-lempea",
+      "publisher": "Tiittalan kartano / Saunakeskus Lempeä",
+      "caption": "Bastun i Saunakeskus Lempeä, Sulkava",
+      "cover": true
+    },
+    {
       "url": "https://www.tiittalankartano.fi/wp-content/uploads/2026/07/saunan-terassi.jpg",
       "source": "https://tiittalankartano.fi/saunakeskus-lempea",
       "publisher": "Tiittalan kartano / Saunakeskus Lempeä",
       "caption": "Bastuterrass",
-      "cover": true
+      "cover": false
     }
   ],
   "fi-taivalkosken-uimahalli": [
@@ -12590,6 +13969,13 @@
       "publisher": "Parikkalan kunta",
       "caption": "Bastu",
       "cover": true
+    },
+    {
+      "url": "https://varaus.asio.fi/kokvar/tilakuvat/parikkala/241031144454_prakennus.jpg",
+      "source": "https://varaus.asio.fi/onlinekalenteri/parikkala/guest.php?kt=tila%2C572&laji=Kerho-+ja+juhlatilat&sijainti=HE&ctila=95",
+      "publisher": "Parikkalan kunta",
+      "caption": "Huvudbyggnaden vid Helenansaari i Parikkala",
+      "cover": false
     }
   ],
   "fi-onkkaalan-rantasauna-palkane": [
@@ -13103,8 +14489,14 @@
       "url": "https://cdn.prod.website-files.com/6952d5859244939dba658251/6957a1a2f066353664f70018_apparan-rantasauna%20(2).avif",
       "source": "https://www.appara.fi/ahveniston-rantasauna",
       "publisher": "Apparan Elämyskeskus Oy",
-      "caption": "Fasad",
-      "cover": true
+      "caption": "Fasad"
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6952d5859244939dba658251/6952d617153d0ccc1ba0bd08_appara-avanto.avif",
+      "source": "https://www.appara.fi/ahveniston-rantasauna",
+      "publisher": "Apparan Elämyskeskus Oy",
+      "caption": "Vinterbad vid Apparan rantasauna, Hämeenlinna",
+      "cover": false
     }
   ],
   "fi-halkoniemen-sauna-nokia": [
@@ -13136,8 +14528,21 @@
       "url": "https://www.tommolansalmi.fi/vanha_sivusto/images/photoalbum_photos/sauna/IMG_0839_600x900px.jpg",
       "source": "https://www.tommolansalmi.fi/vanha_sivusto/traditional_sauna_en.html",
       "publisher": "Lomakeskus Tommolansalmi Oy",
-      "caption": "Bastu",
-      "cover": true
+      "caption": "Bastu"
+    },
+    {
+      "url": "https://www.tommolansalmi.fi/vanha_sivusto/images/photoalbum_photos/sauna/_MG_0416_600x900px.jpg",
+      "source": "https://www.tommolansalmi.fi/vanha_sivusto/traditional_sauna_en.html",
+      "publisher": "Lomakeskus Tommolansalmi Oy",
+      "caption": "Bastu, Tommolansalmen puulämmitteinen rantasauna, Mäntyharju",
+      "cover": false
+    },
+    {
+      "url": "https://www.tommolansalmi.fi/vanha_sivusto/images/photoalbum_photos/sauna/IMG_0833_600x900px.jpg",
+      "source": "https://www.tommolansalmi.fi/vanha_sivusto/traditional_sauna_en.html",
+      "publisher": "Lomakeskus Tommolansalmi Oy",
+      "caption": "Exteriör, Tommolansalmen puulämmitteinen rantasauna, Mäntyharju",
+      "cover": false
     }
   ],
   "fi-kalettoman-talviuintipaikka-virrat": [
@@ -13171,8 +14576,21 @@
       "url": "https://www.tommolansalmi.fi/vanha_sivusto/images/photoalbum_photos/sauna/_MG_1984_600x900px.jpg",
       "source": "https://www.tommolansalmi.fi/vanha_sivusto/sauna_en.html",
       "publisher": "Lomakeskus Tommolansalmi Oy",
-      "caption": "Bastu",
-      "cover": true
+      "caption": "Bastu"
+    },
+    {
+      "url": "https://www.tommolansalmi.fi/vanha_sivusto/images/photoalbum_photos/sauna/_MG_1834_600x900px.jpg",
+      "source": "https://www.tommolansalmi.fi/vanha_sivusto/sauna_en.html",
+      "publisher": "Lomakeskus Tommolansalmi Oy",
+      "caption": "Bastu, Tommolansalmen sähkölämmitteinen rantasauna, Mäntyharju",
+      "cover": false
+    },
+    {
+      "url": "https://www.tommolansalmi.fi/vanha_sivusto/images/photoalbum_photos/sauna/_MG_2726_600x900px.jpg",
+      "source": "https://www.tommolansalmi.fi/vanha_sivusto/sauna_en.html",
+      "publisher": "Lomakeskus Tommolansalmi Oy",
+      "caption": "Exteriör, Tommolansalmen sähkölämmitteinen rantasauna, Mäntyharju",
+      "cover": false
     }
   ],
   "fi-kopparon-saunat-raasepori": [
@@ -13266,6 +14684,552 @@
       "source": "https://vanai.fi/sauna-ja-poreet/",
       "publisher": "Vanai",
       "caption": "Vanai Bistro & Bastu i Tavastehus, bastun"
+    }
+  ],
+  "fi-vihkosaaren-talviuintipaikka": [
+    {
+      "url": "https://ii.fi/sites/ii.fi/files/TIEDOSTOT/ASUMINEN_YMPARISTO/vihkosaaren%20uimala.jpg",
+      "source": "https://ii.fi/liikunta-leikkipaikat-ja-luontokohteet",
+      "publisher": "Iin kunta",
+      "caption": "Vihkosaari badplats i Ii",
+      "cover": true
+    }
+  ],
+  "fi-hietamaan-talviuintipaikka": [
+    {
+      "url": "https://www.siikajoki.fi/sites/siikajoki.fi/files/artikkelikuvia/hieta3.jpg",
+      "source": "https://www.siikajoki.fi/hietamaan-vapaa-aikakeskus-0",
+      "publisher": "Siikajoen kunta",
+      "caption": "Bryggan vid Hietamaa friluftsområde i Siikajoki",
+      "cover": true
+    },
+    {
+      "url": "https://www.siikajoki.fi/sites/siikajoki.fi/files/Sis%C3%A4lt%C3%B6kuvat/Hietamaan%20vapaa-aikakeskus/Hietamaa_pukukopit.jpg",
+      "source": "https://www.siikajoki.fi/hietamaan-vapaa-aikakeskus",
+      "publisher": "Siikajoen kunta",
+      "caption": "Omklädningshytterna vid Hietamaa friluftsområde i Siikajoki",
+      "cover": false
+    }
+  ],
+  "fi-paljakka-saunapiha": [
+    {
+      "url": "https://paljakka.fi/wp-content/uploads/2022/08/Saunapiha-02.jpg",
+      "source": "https://paljakka.fi/en/company/sauna-garden/",
+      "publisher": "Paljakka",
+      "caption": "Bryggan vid Paljakka Saunapiha i Puolanka",
+      "cover": true
+    }
+  ],
+  "fi-sotkamon-talviuintipaikka": [
+    {
+      "url": "https://www.sotkamo.fi/wp-content/uploads/2026/09/talviuintipaikka-uusi-laituri-7-940x528.jpeg",
+      "source": "https://www.sotkamo.fi/vapaa-aika-ja-liikunta/liikuntapalvelut/liikuntapaikat/talviuintipaikka/",
+      "publisher": "Sotkamon kunta",
+      "caption": "Sotkamo vinterbadplats nya brygga och bastubyggnad",
+      "cover": true
+    },
+    {
+      "caption": "Sotkamo vinterbadplats nya brygga",
+      "cover": false,
+      "publisher": "Sotkamon kunta",
+      "source": "https://www.sotkamo.fi/vapaa-aika-ja-liikunta/liikuntapalvelut/liikuntapaikat/talviuintipaikka/",
+      "url": "https://www.sotkamo.fi/wp-content/uploads/2026/09/talviuintipaikka-uusi-laituri-7.jpeg"
+    },
+    {
+      "url": "https://www.sotkamo.fi/wp-content/uploads/2025/09/whatsapp-image-2025-09-26-at-08.30.17-1.jpeg",
+      "source": "https://www.sotkamo.fi/uutiset/sotkamon-kunnan-uusi-talviuintipaikka-avautuu-1-10/",
+      "publisher": "Sotkamon kunta",
+      "caption": "Bryggan vid Sotkamon talviuintipaikka",
+      "cover": false
+    }
+  ],
+  "fi-ruuhijarven-talviuintipaikka": [
+    {
+      "caption": "Ruuhijärven sauna Sallassa",
+      "cover": true,
+      "publisher": "Sallan Latu ja Polku ry",
+      "source": "https://sallanlatujapolku.fi/avantouinti",
+      "url": "https://sallanlatujapolku.fi/wp-content/uploads/2025/03/sauna-ulkoa-1.jpg"
+    },
+    {
+      "url": "https://sallanlatujapolku.fi/wp-content/uploads/2025/01/IMG20250106122353-scaled-e1743323538984.jpg",
+      "source": "https://sallanlatujapolku.fi/avantouinti",
+      "publisher": "Sallan Latu ja Polku ry",
+      "caption": "Bastu, Ruuhijärven talviuintipaikka, Salla"
+    }
+  ],
+  "fi-kumpulan-talviuintipaikka": [
+    {
+      "url": "https://pihtipudas.fi/wp-content/uploads/2023/12/IMG_7140-768x1024.jpg",
+      "source": "https://pihtipudas.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/avantouinti/",
+      "publisher": "Pihtiputaan kunta",
+      "caption": "Kumpula strandbastu i Pihtipudas"
+    },
+    {
+      "url": "https://pihtipudas.fi/wp-content/uploads/2023/12/IMG_7108-scaled.jpg",
+      "source": "https://pihtipudas.fi/vapaa-aika-ja-hyvinvointi/liikunta-ja-ulkoilu/avantouinti/",
+      "publisher": "Pihtiputaan kunta",
+      "caption": "Omklädningsrum, Kumpula strandbastu, Pihtipudas"
+    }
+  ],
+  "fi-liipolanjarven-talviuintipaikka": [
+    {
+      "url": "https://koski.fi/wp-content/uploads/2020/05/Kunnan-uimaranta.png",
+      "source": "https://koski.fi/kunnan-uimaranta-ja-sauna/",
+      "publisher": "Kosken Tl kunta",
+      "caption": "Kommunens badplats och bastu vid Liipolanjärvi i Koski Tl"
+    }
+  ],
+  "fi-petajaveden-talviuintipaikka": [
+    {
+      "url": "https://www.petajavedenseurayhtyma.fi/wp-content/uploads/2023/01/PS-Yhtyma09.jpg",
+      "source": "https://www.petajavedenseurayhtyma.fi/",
+      "publisher": "Petäjäveden Seurayhtymä",
+      "caption": "Petäjävesi vinterbadplats vid kyrkbyns badplats"
+    },
+    {
+      "url": "https://www.petajavedenseurayhtyma.fi/wp-content/uploads/2023/01/PS-Yhtyma05.jpg",
+      "source": "https://www.petajavedenseurayhtyma.fi/",
+      "publisher": "Petäjäveden Seurayhtymä",
+      "caption": "Vinterbadplats, Petäjävesi"
+    },
+    {
+      "url": "https://www.petajavedenseurayhtyma.fi/wp-content/uploads/2023/01/PS-Yhtyma12.jpg",
+      "source": "https://www.petajavedenseurayhtyma.fi/",
+      "publisher": "Petäjäveden Seurayhtymä",
+      "caption": "Bastubyggnad, Petäjävesi vinterbadplats"
+    },
+    {
+      "url": "https://www.petajavedenseurayhtyma.fi/wp-content/uploads/2023/01/PS-Yhtyma18.jpg",
+      "source": "https://www.petajavedenseurayhtyma.fi/",
+      "publisher": "Petäjäveden Seurayhtymä",
+      "caption": "Omklädningsrum, Petäjävesi vinterbadplats"
+    }
+  ],
+  "fi-sahanlammen-talviuintipaikka": [
+    {
+      "url": "https://www.seinajoki.fi/wp-content/uploads/2025/09/avanto-3-2025.jpg",
+      "source": "https://www.seinajoki.fi/avantouintikausi-on-alkanut-sahanlammella/",
+      "publisher": "Seinäjoen kaupunki",
+      "caption": "Sahanlampi vinterbadplats omklädningsstuga i Seinäjoki"
+    }
+  ],
+  "fi-maskun-jaakarhut": [
+    {
+      "url": "https://www.maskunjaakarhut.fi/wp-content/uploads/2026/10/Karry2.jpg",
+      "source": "https://www.maskunjaakarhut.fi/",
+      "publisher": "Maskun Jääkarhut ry",
+      "caption": "Maskun Jääkarhut vinterbadbastu i Masku"
+    },
+    {
+      "url": "https://www.maskunjaakarhut.fi/wp-content/uploads/2026/10/Sumuinen_lammikko.jpg",
+      "source": "https://www.maskunjaakarhut.fi/",
+      "publisher": "Maskun Jääkarhut ry",
+      "caption": "Brygga vid Maskun Jääkarhut, Masku"
+    }
+  ],
+  "fi-mustajarven-rantasauna": [
+    {
+      "url": "https://www.laitila.fi/wp-content/uploads/2025/10/Yleiskuva-laiturilta-edited-1.jpg",
+      "source": "https://www.laitila.fi/kulttuuri-ja-vapaa-aika/liikunta/uimarannat/",
+      "publisher": "Laitilan kaupunki",
+      "caption": "Mustajärven rantasauna i Laitila",
+      "cover": true
+    },
+    {
+      "url": "https://www.laitila.fi/wp-content/uploads/2025/10/Sauna-1.jpg",
+      "source": "https://www.laitila.fi/kulttuuri-ja-vapaa-aika/liikunta/uimarannat/",
+      "publisher": "Laitilan kaupunki",
+      "caption": "Bastun vid Mustajärvi, Laitila",
+      "cover": false
+    },
+    {
+      "url": "https://www.laitila.fi/wp-content/uploads/2025/10/Luiska-veteen-2.jpg",
+      "source": "https://www.laitila.fi/kulttuuri-ja-vapaa-aika/liikunta/uimarannat/",
+      "publisher": "Laitilan kaupunki",
+      "caption": "Rampen ner i vattnet vid Mustajärven rantasauna, Laitila",
+      "cover": false
+    }
+  ],
+  "fi-herralan-kylasauna": [
+    {
+      "url": "https://kylmarinki.weebly.com/uploads/1/1/9/5/119561797/published/wp-20180121-19-25-17-panorama.jpg",
+      "source": "https://kylmarinki.weebly.com/",
+      "publisher": "Kylmärinki / Ilmajoen Omakotiyhdistys",
+      "caption": "Herrala bybastu i Ilmajoki på vintern"
+    },
+    {
+      "url": "https://kylmarinki.weebly.com/uploads/1/1/9/5/119561797/published/img-20190120-194451.jpg",
+      "source": "https://kylmarinki.weebly.com/",
+      "publisher": "Kylmärinki / Ilmajoen Omakotiyhdistys",
+      "caption": "Herrala bybastu i Ilmajoki"
+    }
+  ],
+  "fi-veneskosken-avantosauna": [
+    {
+      "url": "https://veneskoski.fi/wp-content/uploads/sites/1142/2023/09/louhos-e1695123246861.png",
+      "source": "https://veneskoski.fi/avantosauna/",
+      "publisher": "Veneskoski-Viitala-seura ry",
+      "caption": "Veneskoski vinterbadplats i Seinäjoki"
+    }
+  ],
+  "fi-toivakan-avantouintipaikka": [
+    {
+      "url": "https://www.toivakka.fi/wp-content/uploads/2019/05/Ranta2.jpg",
+      "source": "https://www.toivakka.fi/vapaa-aika-ja-kulttuuri/vapaa-aika/keskustan-liikuntapaikat/uimaranta/",
+      "publisher": "Toivakan kunta",
+      "caption": "Badstranden vid Saarinen i Toivakka",
+      "cover": true
+    }
+  ],
+  "fi-vaasan-sisasataman-avantouintipaikka": [
+    {
+      "url": "https://www.vaasa.fi/wp-content/uploads/2026/03/0k0a1673-photo_christoffer_bjorklund-1920x1281.jpg",
+      "source": "https://www.vaasa.fi/en/outdoors-and-nature/sea-and-shores/the-winter-swimming-area-in-vaasas-inner-harbour/",
+      "publisher": "Vaasan kaupunki / Christoffer Björklund",
+      "caption": "Vinterbadplatsen i Inre hamnen i Vasa"
+    }
+  ],
+  "fi-sotkun-talviuintipaikka": [
+    {
+      "url": "https://vierema.fi/wp-content/uploads/2023/11/avanto.jpeg",
+      "source": "https://vierema.fi/vapaa-aika-ja-hyvinvointi/liikunta/liikuntapaikat/",
+      "publisher": "Vieremän kunta",
+      "caption": "Sotku vinterbadplats i Vieremä"
+    }
+  ],
+  "fi-vesannon-talviuintipaikka": [
+    {
+      "url": "https://vesanto.fi/wp-content/uploads/2025/01/avantouintikuva.jpg",
+      "source": "https://vesanto.fi/hyvinvointi/liikunta-ja-ulkoilu/puistot-ja-uimarannat/talviuintipaikka/",
+      "publisher": "Vesannon kunta",
+      "caption": "Vesanto vinterbadplats vid kyrkbyns badplats"
+    },
+    {
+      "url": "https://vesanto.fi/wp-content/uploads/2025/12/20251110_143351-scaled.jpg",
+      "source": "https://vesanto.fi/hyvinvointi/liikunta-ja-ulkoilu/puistot-ja-uimarannat/talviuintipaikka/",
+      "publisher": "Vesannon kunta",
+      "caption": "Bryggan vid Kirkonkylän talviuintipaikka i Vesanto",
+      "cover": false
+    }
+  ],
+  "fi-keitelen-avantouintipaikka": [
+    {
+      "url": "https://keitele.fi/wp-content/uploads/2025/10/Sauna-ja-avantouintipaikka-lokakuun-auringossa_4.jpg",
+      "source": "https://keitele.fi/hyvinvointi-ja-vapaa-aika/liikunta/liiku-ulkona/avantouinti/",
+      "publisher": "Keiteleen kunta",
+      "caption": "Keitele vinterbadplats"
+    }
+  ],
+  "fi-kallijarven-avantouintipaikka": [
+    {
+      "url": "https://www.keminmaa.fi/wp-content/uploads/2026/07/kallijarvi-2.jpg",
+      "source": "https://www.keminmaa.fi/vapaa-aika/liikunta-ja-luonto/uinti/avantouinti/",
+      "publisher": "Keminmaan kunta",
+      "caption": "Kallijärvi vinterbadplats i Keminmaa"
+    }
+  ],
+  "fi-ojutjarven-avantouintipaikka": [
+    {
+      "url": "https://kauhava.fi/wp-content/uploads/2025/08/Ojutjarvi_juhannus2023.jpg",
+      "source": "https://kauhava.fi/vapaa_aika/liikunta/liikuntapaikat/avantouinti/",
+      "publisher": "Kauhavan kaupunki",
+      "caption": "Ojutjärvi vinterbadplats i Kauhava"
+    }
+  ],
+  "fi-hietajarven-rantasauna": [
+    {
+      "url": "https://www.vehmaa.fi/client/vehmaa/userfiles/hietajarvi-vedesta-kuvattuna-.jpeg",
+      "source": "https://www.vehmaa.fi/hyvinvointi-ja-vapaa-aika/saunat-ja-uimarannat/",
+      "publisher": "Vehmaan kunta",
+      "caption": "Hietajärvi strandbastu i Vehmaa"
+    }
+  ],
+  "fi-storsvikin-talviuintipaikka": [
+    {
+      "url": "https://www.siuntio.fi/wp-content/uploads/2026/10/avantouintikoppi.jpg",
+      "source": "https://www.siuntio.fi/2026/10/28/talviuimareiden-pukukoppi-on-avattu-storsvikissa/",
+      "publisher": "Siuntion kunta",
+      "caption": "Störsvik vinterbadplats i Sjundeå"
+    }
+  ],
+  "fi-soitunlahden-talviuintipaikka": [
+    {
+      "url": "https://suonenjoenlatu.fi/wp-content/uploads/sites/44/2020/02/DSC00278.jpg",
+      "source": "https://suonenjoenlatu.fi/toiminta/avantouinti/",
+      "publisher": "Suonenjoen Latu ry",
+      "caption": "Soitunlahti vinterbadplats i Suonenjoki"
+    }
+  ],
+  "fi-cafe-kaijan-sauna": [
+    {
+      "url": "https://static.wixstatic.com/media/0856f8_33e531fbe9a5456081888fad44f74f~mv2.jpg",
+      "source": "https://www.visithailuoto.fi/en/saunat",
+      "publisher": "Visit Hailuoto",
+      "caption": "Bastuns träbänkar och bastuhink",
+      "cover": true
+    }
+  ],
+  "fi-viola-kodin-uima-allas": [
+    {
+      "url": "https://tatu.fi/wp-content/uploads/2025/11/WhatsApp-Image-2025-11-05-at-14.24.55-e1762345785658.jpeg",
+      "source": "https://tatu.fi/uintipaikat/",
+      "publisher": "TaTU Tampere",
+      "caption": "Entréskylten Viola-Koti och simklubbens maskot",
+      "cover": true
+    }
+  ],
+  "fi-isonkyron-uimahalli": [
+    {
+      "url": "https://img.yle-cdn.fi/image/upload/c_crop,f_auto,h_628,w_1200/13-8713001",
+      "source": "https://yle.fi/a/3-8712907",
+      "publisher": "Mirva Ekman / Yle",
+      "caption": "Simbassängen i Uimahalli Pärske i Isokyrö (arkivbild 2016)",
+      "cover": true
+    }
+  ],
+  "fi-kiikoisten-rantasauna-sastamala": [
+    {
+      "url": "https://alueviesti.fi/files/2023/07/IMG_0986-2-758x505.jpg",
+      "source": "https://alueviesti.fi/2023/07/28/sastamalan-kaupungin-tilakeskuksen-vastine-kiikoisten-rantasaunaa-koskevaan-artikkeliin/",
+      "publisher": "Alueviesti",
+      "caption": "Bryggan och stranden vid Kiikoisten rantasauna",
+      "cover": true
+    }
+  ],
+  "fi-kiuruveden-uimahalli": [
+    {
+      "url": "https://www.lts.fi/media/kuvat/blogien-kuvat/lts_blogikuvat/cache/kiuruveden_uimahalli-1200x630.png",
+      "source": "https://www.lts.fi/liikunta-tiede/artikkelit/uimahallit-muuttuneet-ylpeydenaiheesta-rasitteeksi.html",
+      "publisher": "Jouko Kokkonen / Liikunta & Tiede",
+      "caption": "Ledd vattengympa i Kiuruveden uimahalli, februari 2024",
+      "cover": true
+    }
+  ],
+  "fi-lamminjarven-talviuintipaikka-kirkkonummi": [
+    {
+      "url": "https://www.hagerlund.net/sites/default/files/images/uimarannat/Kirkkonummi/Lamminjarvi/lamminjarven-uimaranta_5.jpg",
+      "source": "https://www.hagerlund.net/fi/node/3036",
+      "publisher": "Tony Hagerlund",
+      "caption": "Bryggan vid Lamminjärvi badstrand i Veikkola sommartid",
+      "cover": true
+    },
+    {
+      "url": "https://www.hagerlund.net/sites/default/files/images/uimarannat/Kirkkonummi/Lamminjarvi/lamminjarven-uimaranta_3.jpg",
+      "source": "https://www.hagerlund.net/fi/node/3036",
+      "publisher": "Tony Hagerlund",
+      "caption": "Bastubyggnaden vid Lamminjärvi badstrand"
+    }
+  ],
+  "fi-tarvolan-talviuintipaikka": [
+    {
+      "url": "https://lappajarvi.fi/wp-content/uploads/2021/02/Tarvolan-avanto.jpg",
+      "source": "https://lappajarvi.fi/kulttuuri-ja-vapaa-aika/liikunta/",
+      "publisher": "Lappajärven kunta",
+      "caption": "Tarvola vinterbadplats i Lappajärvi",
+      "cover": true
+    },
+    {
+      "url": "https://lappajarvi.fi/wp-content/uploads/2020/10/uimaranta-tarvolanranta.jpeg",
+      "source": "https://lappajarvi.fi/uimaranta-tarvolanranta/",
+      "publisher": "Lappajärven kunta",
+      "caption": "Tarvolanranta badstrand i Lappajärvi",
+      "cover": false
+    }
+  ],
+  "fi-kolpan-talviuintipaikka": [
+    {
+      "url": "https://joroinen.fi/wp-content/uploads/kolpan_uimaranta1.jpg",
+      "source": "https://www.joroinen.fi/en/leisure-and-culture/sports-facilities/outdoor-sports-facilities/",
+      "publisher": "Joroisten kunta",
+      "caption": "Kolppa badplats i Joroinen",
+      "cover": true
+    },
+    {
+      "url": "https://www.hagerlund.net/sites/default/files/images/uimarannat/Joroinen/Kolppa/kolpan_uimaranta_joroinen_6.jpg",
+      "source": "https://www.hagerlund.net/fi/node/3250",
+      "publisher": "Tony Hagerlund",
+      "caption": "Kolppa badplats brygga i Joroinen",
+      "cover": false
+    }
+  ],
+  "fi-veeranrannan-avantouintisauna": [
+    {
+      "url": "https://puumala.fi/wp-content/uploads/2026/08/avantosaunat.jpeg",
+      "source": "https://puumala.fi/avantouintisaunat/",
+      "publisher": "Puumalan kunta",
+      "caption": "Veeranranta vinterbadplats i Puumala",
+      "cover": true
+    }
+  ],
+  "fi-vinnurvan-avantouintipaikka": [
+    {
+      "url": "https://nivalanseurakunta.fi/wp-content/uploads/sites/25/2026/08/vinnurva-lipulla-1400x787.jpg",
+      "source": "https://nivalanseurakunta.fi/etusivu/tietoa-meista/seurakunnan-tilat/280-2/",
+      "publisher": "Nivalan seurakunta",
+      "caption": "Vinnurva vinterbadplats byggnad i Nivala",
+      "cover": true
+    },
+    {
+      "url": "https://nivalanseurakunta.fi/wp-content/uploads/sites/25/2026/08/vinnurva-laituri.jpeg",
+      "source": "https://nivalanseurakunta.fi/etusivu/tietoa-meista/seurakunnan-tilat/280-2/",
+      "publisher": "Nivalan seurakunta",
+      "caption": "Vinnurva vinterbadplats brygga i Nivala",
+      "cover": false
+    },
+    {
+      "url": "https://nivalanseurakunta.fi/wp-content/uploads/sites/25/2026/08/Vinnurvan-uusi-kiuas.jpg",
+      "source": "https://nivalanseurakunta.fi/etusivu/tietoa-meista/seurakunnan-tilat/280-2/",
+      "publisher": "Nivalan seurakunta",
+      "caption": "Bastuaggregatet i Vinnurva, Nivala",
+      "cover": false
+    }
+  ],
+  "fi-hayrylan-avantouintipaikka": [
+    {
+      "caption": "Häyrylänranta hamn och badplats i Konnevesi",
+      "publisher": "Konneveden kunta",
+      "source": "https://konnevesi.fi/onnea-etela-konneveden-kansallispuisto-upeista-jarvimaisemistaan-tunnettu-kansallispuisto-taytti-kymmenen-vuotta/",
+      "url": "https://konnevesi.fi/wp-content/uploads/2024/08/DJI_0020.jpg",
+      "cover": true
+    }
+  ],
+  "fi-kalikan-talviuintipaikka": [
+    {
+      "url": "https://www.ylane.fi/wp-content/uploads/2020/02/kalikka.jpg",
+      "source": "https://www.ylane.fi/kalikka-2/",
+      "publisher": "Yläneen kyläyhdistys ry",
+      "caption": "Kalikka badplats och Haukimökki i Yläne, Pöytyä",
+      "cover": true
+    }
+  ],
+  "fi-kakarlammen-talviuintipaikka": [
+    {
+      "url": "https://cdn.johku.com/poytyankunta/largefiles/9/jpg/9.jpg",
+      "source": "https://poytyankunta.johku.com/fi_FI/kakarlampi/kakarlammen-saunatupa",
+      "publisher": "Pöytyän kunta",
+      "caption": "Kakarlampi bastustuga i Mellilä, Pöytyä",
+      "cover": true
+    },
+    {
+      "url": "https://cdn.johku.com/poytyankunta/largefiles/31/jpg/31-Kakarlampi%202.jpg",
+      "source": "https://poytyankunta.johku.com/fi_FI/kakarlampi/kakarlammen-saunatupa",
+      "publisher": "Pöytyän kunta",
+      "caption": "Bryggan vid Kakarlampi i Pöytyä",
+      "cover": false
+    },
+    {
+      "url": "https://cdn.johku.com/poytyankunta/largefiles/10/jpg/10-Kakarlammen%20tupa%20s.jpg",
+      "source": "https://poytyankunta.johku.com/fi_FI/kakarlampi/kakarlammen-saunatupa",
+      "publisher": "Pöytyän kunta",
+      "caption": "Stugan vid Kakarlampi bastustuga i Pöytyä",
+      "cover": false
+    }
+  ],
+  "fi-valasrannan-talviuintipaikka": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Valasranta_1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Valasranta_1.jpg",
+      "publisher": "Htm, Wikimedia Commons, CC BY-SA 3.0",
+      "caption": "Valasranta danspaviljong i Yläne, Pöytyä",
+      "cover": true
+    }
+  ],
+  "fi-sysman-leirintaalueen-talviuintipaikka": [
+    {
+      "url": "https://sysma.fi/wp-content/uploads/files/5a2e854fc910581e6b000533/avantouintipaikka.jpg",
+      "source": "https://sysma.fi/avantouinti/",
+      "publisher": "Sysmän kunta",
+      "caption": "Sysmä camping vinterbadplats vid bastustranden",
+      "cover": true
+    }
+  ],
+  "fi-tervon-avantouintipaikka": [
+    {
+      "url": "https://www.pohjois-savo.fi/media/7-viestinta/uutiset/2026/tervonvierasvenesatama600x338px.jpg",
+      "source": "https://www.pohjois-savo.fi/viestinta/uutiset/2026/08/lekunniemen-vierasvenesatama-uudistuu-tervossa.html",
+      "publisher": "Pohjois-Savon liitto / Kuva: Tervon kunta",
+      "caption": "Lekunniemi gästhamn i Tervo, där vinterbadplatsen ligger"
+    }
+  ],
+  "fi-harkon-sauna-tohmajarvi": [
+    {
+      "url": "https://cdn.saunaatlas.com/a7678ba6-2705-4018-8270-e98e1a85343eM.jpg",
+      "source": "https://saunaatlas.com/location/267fceb5-c024-4af1-9201-5124c5ae3ea8",
+      "publisher": "Tony Stepanow / SaunaAtlas",
+      "caption": "Harkon Saunan bastu vid Harkkolampi i Värtsilä"
+    }
+  ],
+  "fi-juuan-talviuimarit-laivaranta-juuka": [
+    {
+      "url": "https://www.juuka.fi/wp-content/uploads/2026/06/Retulahden-satama.jpg",
+      "source": "https://www.juuka.fi/asuminen-ja-ymparisto/yleiset-alueet/satamat-ja-rantautumispaikat/",
+      "publisher": "Juuan kunta",
+      "caption": "Retulahden hamn i Juuka, där Laivarantas vinterbastu ligger",
+      "cover": true
+    }
+  ],
+  "fi-black-sauna-kempele": [
+    {
+      "url": "https://blacksauna.fi/wp-content/uploads/2023/05/black_sauna_2.jpg",
+      "source": "https://blacksauna.fi/puusauna",
+      "publisher": "Black Sauna",
+      "caption": "Terrassen med bubbelbad vid Black Sauna i Kempele",
+      "cover": true
+    }
+  ],
+  "fi-honkalinna-sauna-vuokatti": [
+    {
+      "url": "https://vuokatti.fi/wp-content/uploads/2022/07/IMG_1667.jpg",
+      "source": "https://dev.arcticlakeland.com/tuote/honkalinna-panoramasauna/",
+      "publisher": "Vuokatti",
+      "caption": "Honkalinnas panoramabastu i Vuokatti med utsikt över Nuasjärvi",
+      "cover": true
+    }
+  ],
+  "fi-hotel-kalevala": [
+    {
+      "url": "https://visitkuhmo.fi/wp-content/uploads/2025/03/HotelliKalevala_ulkoporeamme_talvi-scaled.jpg",
+      "source": "https://visitkuhmo.fi/en/winter-weekly-program2026/",
+      "publisher": "Visit Kuhmo",
+      "caption": "Utomhusbubbelbadet vid Hotel Kalevala i Kuhmo på vintern",
+      "cover": true
+    }
+  ],
+  "fi-saariselan-sauna": [
+    {
+      "url": "https://3efa8cf074.clvaw-cdnwnd.com/95907b044271236e1ca02ad04e9fd0e6/200000444-18f4018f42/700/Sauna-9.jpeg?ph=3efa8cf074",
+      "source": "https://www.saariselkavillas.fi/saariselansauna/",
+      "publisher": "Saariselkä Villas",
+      "caption": "Saariselän Sauna på Kaunispääs sluttning i Saariselkä",
+      "cover": true
+    }
+  ],
+  "fi-arctic-forest-spa-rovaniemi": [
+    {
+      "url": "https://invisibleforestlodge.com/img/blue-lagoon-winter-pool.webp",
+      "source": "https://invisibleforestlodge.com/invisible-spa",
+      "publisher": "Invisible Forest Lodge",
+      "caption": "Blue Lagoon-utomhuspoolen vid Arctic Forest Spa i Rovaniemi på vintern",
+      "cover": true
+    }
+  ],
+  "fi-metsakylpyla-lahde-tahko": [
+    {
+      "url": "https://www.panoramahotel.fi/app/uploads/2024/08/DSC02716-1.jpg",
+      "source": "https://www.panoramahotel.fi/metsakylpyla/",
+      "publisher": "Panorama Landscape Hotel",
+      "caption": "Latvasaunan rakennus talvella Metsäkylpylä Lähteessä Tahkolla",
+      "cover": true
+    }
+  ],
+  "fi-valkealatalon-rantasauna": [
+    {
+      "url": "https://www.kouvola.fi/wp-content/uploads/2019/01/20180808_085952.jpg",
+      "source": "https://www.kouvola.fi/vapaa-aika/liikunta/liikuntapaikat/ulkoliikunta/uimarannat-ja-talviuintipaikat/",
+      "publisher": "Kouvolan kaupunki",
+      "caption": "Stigen till Likolampis vinterbadplats och strandbastu i Valkeala, Kouvola",
+      "cover": true
     }
   ]
 }
