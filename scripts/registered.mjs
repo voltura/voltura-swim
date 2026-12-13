@@ -1441,18 +1441,34 @@ function parseSundsvallAccordions($, venue, source, today) {
   const regularRows = sundsvallRows($, accordion(regular));
   const week = emptyWeek();
   const groups = new Set(venue.swimHeadings ?? []);
+  const smallLabel = "Lilla bassängen";
+  const smallBasin = venue.id === "njurundahallen" && venue.pools?.find(pool => pool.name === smallLabel);
+  const smallWeek = emptyWeek();
+  let smallHeadings = 0, smallRows = 0, inSmall = false;
   let swimming = !groups.size;
   for (const row of regularRows) {
     const day = weekdays.indexOf(row.title.toLowerCase());
     if (groups.size && row.level === "h3") swimming = groups.has(row.title);
+    if (smallBasin && row.level === "h3") {
+      inSmall = row.title === smallLabel;
+      if (inSmall) smallHeadings++;
+    }
     if (swimming && day >= 0) {
       const windows = sundsvallWindows(row.lines);
       if (windows === null) throw new Error("Unrecognized Sundsvall regular swim hours: " + row.title + " " + row.lines.join(" / "));
       week[day] = week[day] === null ? windows : combineSwimWindows([...week[day], ...windows]);
+      if (inSmall) {
+        smallRows++;
+        smallWeek[day] = windows;
+      }
     }
   }
   const group = { ...makeGroup({ label: "Simhall", kind: "swim" }, week, source), validFrom, validTo };
+  const small = smallHeadings === 1 && smallRows === 7 && smallWeek.every(windows => windows !== null)
+    ? { ...makeGroup({ label: smallLabel, kind: "swim", poolName: smallLabel, poolKind: smallBasin.kind,
+      poolLength: smallBasin.length }, smallWeek, source), validFrom, validTo } : null;
   const overrides = new Map();
+  const specialDates = new Set();
   const startYear = Number(validFrom.slice(0, 4));
   const endYear = Number(validTo.slice(0, 4));
   const namedDate = (title, year) => holidayDates(year)[title.toLowerCase()
@@ -1460,7 +1476,9 @@ function parseSundsvallAccordions($, venue, source, today) {
     .replace(/^1(?::a)? maj$/u, "första maj").replace(/^kristi himmels?färds?\s*(?:dag)?$/u, "kristi himmelsfärd")
     .replace(/^nationaldagen.*$/u, "nationaldagen")];
   const apply = (date, windows) => {
-    if (date && date >= validFrom && date <= validTo && windows !== null) overrides.set(date, windows);
+    if (!date || date < validFrom || date > validTo) return;
+    specialDates.add(date);
+    if (windows !== null) overrides.set(date, windows);
   };
   for (const { title, lines: times } of sundsvallRows($, accordion(heading($, "^Öppettider helgdagar$")))) {
     const windows = sundsvallWindows(times);
@@ -1490,6 +1508,11 @@ function parseSundsvallAccordions($, venue, source, today) {
   });
   const exceptions = [];
   for (const [date, windows] of overrides) addOverride(exceptions, group, date, windows);
+  if (small) for (const date of specialDates) {
+    // Holiday hours refer to the facility, not either named basin, unless all swimming is closed.
+    if (overrides.get(date)?.length === 0) addOverride(exceptions, small, date, []);
+    else exceptions.push({ from: date, to: date, label: small.label, kind: small.kind, unconfirmed: true });
+  }
   const priceBlock = accordion(heading($, "^Priser$"));
   const prices = sundsvallRows($, priceBlock);
   const pool = prices.findIndex(row => /^bad$/iu.test(row.title));
@@ -1503,7 +1526,7 @@ function parseSundsvallAccordions($, venue, source, today) {
     notes: [...notes, ...(venue.visit?.notes ?? [])],
     links: [{ title: "Priser och badregler", url: source.url }, ...(venue.visit?.links ?? [])],
   } : venue.visit;
-  return { hours: [group], exceptions, notices, visit };
+  return { hours: small ? [group, small] : [group], exceptions, notices, visit };
 }
 
 function parseStodeSummer($, venue, source, today) {
