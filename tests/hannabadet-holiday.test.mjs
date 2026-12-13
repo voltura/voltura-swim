@@ -20,3 +20,29 @@ test("Hannabadet can refresh without prior links or poster data", async () => {
   await collectHannabadetHoliday(section, { visit: { notes: ["Äldre upplysning."] } }, undefined, "2026-12-13", failure, failure);
   assert.deepEqual(section, expected);
 });
+
+const img = "https://www.markaryd.se/images/200.473ad08f1a22b6cf1446485d/1796718449105/Badtider%20jul26.jpeg";
+const src = "https://www.markaryd.se/sidor/uppleva-och-gora/bad/hannabadet.html";
+const linked = '<link rel="canonical" href="'+src+'"><main><h1>Hannabadet</h1><img src="'+img+'">'+
+  '<p>Tisdagar och torsdagar endast vuxna efter 18.00</p><p>Vattengympa tisdagar 18.30-19.30 i båda bassängerna</p>'+
+  '<p>Simskola onsdagar 16-18 i båda bassängerna</p></main>';
+const trySource = async (_url, work) => { try { return await work(); } catch { return undefined; } };
+const fetchChangedPoster = async () => new Uint8Array([0]);
+const fixture = stamp => ({
+  hours:[{label:"Bassäng",kind:"swim",source:{url:src,checkedAt:stamp}}],
+  exceptions:[],sources:{hours:{url:src,checkedAt:stamp}},
+});
+test("Hannabadet does not advertise ordinary public hours over an unreadable linked holiday edition", async () => {
+  const section=fixture("2026-12-13T10:00:00Z");
+  await collectHannabadetHoliday(section,undefined,linked,"2026-12-13",fetchChangedPoster,trySource);
+  assert.deepEqual(section.exceptions,[{from:"2026-12-21",to:"2027-01-06",kind:"swim",label:"Bassäng",unconfirmed:true}]);
+});
+test("Hannabadet retains the programme and section stamps on poster failures", async () => {
+  const previous=fixture("2026-12-12T10:00:00Z"), section=fixture("2026-12-13T10:00:00Z");
+  previous.exceptions=hannabadetHolidayExceptions();
+  previous.visit={notes:[],links:[{title:"Jul- och nyårstider",url:img}]};
+  await collectHannabadetHoliday(section,previous,linked,"2026-12-13",fetchChangedPoster,trySource);
+  assert.deepEqual(section.exceptions,previous.exceptions);
+  assert.equal(section.hours[0].source.checkedAt,previous.hours[0].source.checkedAt);
+  assert.equal(section.sources.hours.checkedAt,previous.sources.hours.checkedAt);
+});

@@ -20,8 +20,7 @@ const days = {
   "2027-01-03": [[660,960]],
 };
 
-export function hannabadetHolidayEvidence(html) {
-  const $ = load(html);
+function referencedPoster($) {
   const title = normal($("main h1").text());
   const canonical = $("link[rel=canonical]").attr("href");
   if (title !== "Hannabadet" || !canonical || new URL(canonical, page).href !== page ||
@@ -29,6 +28,12 @@ export function hannabadetHolidayEvidence(html) {
       $("main img[src]").filter((_, x) => URL.canParse($(x).attr("src"), page) && new URL($(x).attr("src"), page).href === image).length !== 1) {
     throw Error("Missing exact Hannabadet holiday poster");
   }
+  return image;
+}
+
+export function hannabadetHolidayEvidence(html) {
+  const $ = load(html);
+  referencedPoster($);
   const lines = $("main p").toArray().map(x => normal($(x).text()));
   for (const required of [/^Tisdagar och torsdagar endast vuxna efter 18[.:]00$/iu,
     /^Vattengympa tisdagar 18[.:]30[-–]19[.:]30 i båda bassängerna$/iu,
@@ -49,18 +54,30 @@ export function hannabadetHolidayExceptions() {
 
 export async function collectHannabadetHoliday(section, previous, html, today, fetchOfficial, trySource) {
   if (today > to || today < "2026-12-08" || !section.hours.some(g=>g.kind===kind && g.label===label)) return;
-  const recognised = await trySource(image, async () => {
-    const bytes = await fetchOfficial(hannabadetHolidayEvidence(html ?? await fetchOfficial(page)), "bytes");
+  const officialHtml = html ?? await trySource(page, () => fetchOfficial(page));
+  const reference = officialHtml && await trySource(page, () => referencedPoster(load(officialHtml)));
+  const recognised = reference && await trySource(image, async () => {
+    const bytes = await fetchOfficial(hannabadetHolidayEvidence(officialHtml), "bytes");
     if (createHash("sha256").update(bytes).digest("hex") !== hash) throw Error("Edited Hannabadet holiday poster");
     return true;
   });
   const retained = previous?.visit?.links?.some(link=>link.url===image && link.title===title);
   const exact = hannabadetHolidayExceptions();
   const prior = retained ? (previous.exceptions ?? []).filter(x=>x.kind===kind && x.label===label && x.from>=from && x.to<=to) : [];
-  if (!recognised && !prior.length) return;
-  const overrides = (recognised ? exact : prior).filter(x=>x.to>=today);
+  if (!recognised && !prior.length && !reference) return;
+  const published = recognised ? exact : prior.length ? prior : [{from,to,label,kind,unconfirmed:true}];
+  const overrides = published.filter(x=>x.to>=today);
   section.exceptions = [...section.exceptions.filter(x=>!overrides.some(y=>x.kind===y.kind && x.label===y.label && x.from===y.from && x.to===y.to)), ...overrides];
-  if (!recognised && previous?.sources.hours) section.sources.hours = previous.sources.hours;
+  if (!recognised && !prior.length) return;
+  if (!recognised) {
+    const previousSource = previous?.sources?.hours;
+    if (previousSource) section.sources.hours = previousSource;
+    const previousGroup = previous?.hours?.find(g=>g.kind===kind && g.label===label);
+    for (const group of section.hours.filter(g=>g.kind===kind && g.label===label)) {
+      if (previousGroup?.source) group.source = previousGroup.source;
+      else if (previousSource) group.source = previousSource;
+    }
+  }
   const { notes=[], links=[] } = section.visit ?? {};
   section.visit = { notes:[...new Set([...notes,notice])], links:[...links.filter(l=>l.url!==image),{url:image,title}] };
 }
