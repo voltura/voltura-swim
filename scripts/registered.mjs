@@ -77,7 +77,7 @@ import { collectOresundSpaVisit } from "./oresund-spa-visit.mjs";
 import { parseFrosoSpa } from "./froso-spa-holiday.mjs";
 import { parseSkutbergetSauna } from "./skutberget-sauna-hours.mjs";
 import { nayaWinter } from "./naya-winter-access.mjs";
-import { brosarpHoliday } from "./brosarp-holiday.mjs";
+import { brosarpFamilySpa, brosarpHoliday } from "./brosarp-holiday.mjs";
 import { namdoSeason } from "./namdo-sauna-season.mjs";
 import { upperHouseMaintenance } from "./upper-house-maintenance.mjs";
 import { gallivareHoliday } from "./gallivare-holiday-hours.mjs";
@@ -18882,6 +18882,11 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     // Weekend product options overlap. Do not mark the weekend closed
     // or combine discrete choices into one continuous booking window.
     Object.assign(timetable, brosarpHoliday(supportingPage, today, previousSection), { datedOnly: true });
+    const family = brosarpFamilySpa(published, source, today);
+    if (family.group) {
+      timetable.hours = [...(timetable.hours ?? []), family.group];
+      timetable.exceptions = [...(timetable.exceptions ?? []), ...family.exceptions];
+    }
   }
   if (venue.id === "namdo-langvik-bastu" && !missingOptionalHours) {
     timetable.closure = namdoSeason(published, source, today);

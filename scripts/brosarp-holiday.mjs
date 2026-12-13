@@ -1,5 +1,5 @@
 import { normal } from "./stockholm.mjs";
-import { lines } from "./swedish-timetable.mjs";
+import { addOverride, clockRanges, emptyWeek, lines, makeGroup } from "./swedish-timetable.mjs";
 
 const url = "https://www.gastis.se/kontakt-oppettider";
 const prefix = "Spaet har avvikande tider efter jul.";
@@ -22,4 +22,30 @@ export function brosarpHoliday($, today, prior) {
     ...(today <= closure.to && (verified || prior?.closure?.url===url) && {closure}),
     notices:[notice], exceptions,
   };
+}
+
+export function brosarpFamilySpa($, source, today) {
+  const end = "2027-01-05";
+  if (today > end || $('link[rel="canonical"]').attr("href") !== source.url ||
+      source.url !== "https://www.gastis.se/spa") return {};
+  const root = $("#comp-lcjp0zns");
+  if (root.length !== 1) return {};
+  const rows = lines($, root.find("p")).map(row => normal(row.replace(/\u200b/gu, ""))).filter(Boolean);
+  const title = rows.indexOf("JULLOVSPA"), when = rows.indexOf("jullovet; 4 & 5 januari 2027");
+  const entry = rows.indexOf("ENTRÉ TILL SPA"), start = rows.indexOf("Fyra tider att välja mellan:");
+  if (!(title >= 0 && title < when && when < entry && entry < start)) return {};
+  const slot = /^\d{2}:\d{2}\s*[-–]\s*\d{2}:\d{2}$/u;
+  const raw = rows.slice(start + 1, start + 5);
+  if (raw.length !== 4 || raw.some(row => !slot.test(row)) ||
+      !/^Barn 4-11 år - \d+\s?kr$/u.test(rows[start + 5] ?? "") ||
+      !/^Barn över 11 år och vuxna - \d+\s?kr$/u.test(rows[start + 6] ?? "")) return {};
+  const windows = raw.map(row => clockRanges(row)?.[0]);
+  if (windows.some((value, i) => !value || i > 0 && windows[i - 1].start >= value.start)) return {};
+  const group = { ...makeGroup({ label: "Jullovsspa", kind: "swim" }, emptyWeek(), source),
+    validFrom: "2027-01-04", validTo: end, bookingSlots: true };
+  group.notes.push("Bokningsalternativ från 4 år. Se bokningen för lediga platser.");
+  const intervals = windows.map(value => ({ ...value, restricted: true, publicBookable: true }));
+  const exceptions = [];
+  for (const date of [group.validFrom, group.validTo]) addOverride(exceptions, group, date, intervals);
+  return { group, exceptions };
 }
