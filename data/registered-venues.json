@@ -11717,6 +11717,31 @@
   },
   {
     "id": "aspenbadet",
+    "visitPages": [
+      {
+        "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/aspenbadet.html",
+        "title": "Bassängernas djup på Aspenbadet",
+        "selector": "main h1",
+        "requiredText": "^Aspenbadet$",
+        "rules": [
+          {
+            "selector": "main li:contains('Simbassäng 25 m, djup')",
+            "pattern": "^Simbassäng 25 m, djup 1,2\\s*[-–]\\s*2 m, markerade banor för motionssim och fritt bad[.]$",
+            "text": "25-metersbassängen är 1,2–2 m djup och har markerade banor."
+          },
+          {
+            "selector": "main li:contains('Barnbassäng, 6*7 m')",
+            "pattern": "^Barnbassäng, 6[*]7 m, 80 cm djup[.]$",
+            "text": "Barnbassängen är 6 × 7 m och 80 cm djup."
+          },
+          {
+            "selector": "main li:contains('Småbarnsbassäng, 6*7 m')",
+            "pattern": "^Småbarnsbassäng, 6[*]7 m, 0[-–]30 cm djup[.]$",
+            "text": "Den separata småbarnsbassängen är 6 × 7 m och 0–30 cm djup."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/aspenbadet.html",
@@ -11872,6 +11897,26 @@
   },
   {
     "id": "vendelbadet-utomhus",
+    "visitPages": [
+      {
+        "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/vendelbadet.html",
+        "title": "Bassänger och hopptorn vid utebadet",
+        "selector": "main h1",
+        "requiredText": "^Vendelbadet$",
+        "rules": [
+          {
+            "selector": "main:has(li:contains('Simbassäng 50 m, markerade banor')) li:contains('Hopptorn 3 m')",
+            "pattern": "^Hopptorn 3 m$",
+            "text": "50-metersbassängen utomhus har markerade banor. Utebadets hopptorn är 3 m högt."
+          },
+          {
+            "selector": "main li:contains('Småbarnsbassäng 12 m diameter')",
+            "pattern": "^Småbarnsbassäng 12 m diameter$",
+            "text": "Småbarnsbassängen utomhus är 12 m i diameter."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/vendelbadet.html",
       "selector": ".pagecontent p:contains('I entrén till badet finns en kiosk')",
@@ -11928,6 +11973,21 @@
   },
   {
     "id": "bjorkangsbadet",
+    "visitPages": [
+      {
+        "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/bjorkangsbadet.html",
+        "title": "Trappa ned i bassängen",
+        "selector": "main h1",
+        "requiredText": "^Björkängsbadet$",
+        "rules": [
+          {
+            "selector": "main p:contains('tillgänglighetsanpassad trappa')",
+            "pattern": "^Simbassängen är 12[*]6 m och har en tillgänglighetsanpassad trappa[.]$",
+            "text": "Bassängen är 12 × 6 m och har en tillgänglighetsanpassad trappa."
+          }
+        ]
+      }
+    ],
     "name": "Björkängsbadet",
     "operator": "Tierps kommun",
     "municipalityCode": "0360",
@@ -64519,6 +64579,19 @@
           {
             "pattern": "^Ja[.] Sommarens pass på trädäcket är öppna både för hotellets gäster och för besökare[.]$",
             "text": "Sommarens yogapass på trädäcket är öppna även för dagsbesökare. Se operatörens program för aktuella datum."
+          }
+        ]
+      },
+      {
+        "url": "https://www.nayaretreat.se/spa-pa-oland/",
+        "title": "Åldersregel i Nayas relax",
+        "selector": "html:has(head link[rel=canonical][href='https://www.nayaretreat.se/spa-pa-oland/']) h1",
+        "requiredText": "^Spa under bar himmel[.]$",
+        "rules": [
+          {
+            "selector": "p:contains('Barn under 16 år är välkomna')",
+            "pattern": "^Relaxen är en lugn plats[.] Barn under 16 år är välkomna i sällskap med en vuxen[.]$",
+            "text": "Barn under 16 år behöver vara i vuxens sällskap i relaxen."
           }
         ]
       }
