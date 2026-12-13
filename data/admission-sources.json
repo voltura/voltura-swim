@@ -4628,6 +4628,17 @@
       "selector": ".sv-text-portlet-content:has(> #h-Enkelbiljett-0)",
       "heading": "Enkelbiljett",
       "rows": "li"
+    },
+    {
+      "url": "https://enkoping.se/underwebbar/pepparrotsbadet/biljetter-och-priser.html#h-Enkelbiljett-1",
+      "title": "Separat relaxentré – 2026",
+      "prices": true,
+      "selector": ".sv-text-portlet-content:has(> #h-Enkelbiljett-1)",
+      "rows": "#h-Enkelbiljett-1 + ul > li",
+      "priceRows": "^(?:(?:Barn 4[–-]11 år|Ungdom 12[–-]17 år) i vuxens sällskap|Från 18 år|Pensionär och personer med funktionsnedsättning):",
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true,
+      "validTo": "2026-12-31"
     }
   ],
   "pilangsbadet": [

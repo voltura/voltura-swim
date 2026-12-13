@@ -132,6 +132,17 @@
     }],
     "visitPages": [
       {
+        "url": "https://karlstad.se/sundstabadet/bada/upplevelsebad",
+        "title": "Utomhuspoolen i upplevelsebadet",
+        "rules": [
+          {
+            "heading": "Utomhuspool med strömvirvel",
+            "pattern": "Vattnet håller cirka 30 grader[.]",
+            "text": "Utomhuspoolen i upplevelsebadet har en strömvirvel och håller cirka 30 °C."
+          }
+        ]
+      },
+      {
         "url": "https://karlstad.se/sundstabadet/nyheter/nyheter/2026-11-23-jullov-pa-sundstabadet",
         "title": "Lovspa för familjer",
         "validTo": "2026-12-30",
@@ -9833,6 +9844,17 @@
     "visitPages": [
       {
         "url": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/hemsebadet",
+        "title": "Hänglås till skåpen",
+        "rules": [
+          {
+            "selector": "p, li",
+            "pattern": "^För att låsa våra klädskåp behöver du ett hänglås[.] Du kan ta med ditt eget eller köpa ett i entrén[.]$",
+            "text": "Ta med hänglås till skåpen eller köp ett i entrén."
+          }
+        ]
+      },
+      {
+        "url": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/hemsebadet",
         "title": "För dig som besöker badet",
         "selector": "main h1",
         "requiredText": "^Hemsebadet$",
@@ -9903,6 +9925,22 @@
   {
     "id": "solbergabadet",
     "visitPages": [
+      {
+        "url": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/solbergabadet",
+        "title": "Hänglås till skåpen",
+        "rules": [
+          {
+            "selector": "p, li",
+            "pattern": "^För att låsa våra förvaringsskåp behöver du ett hänglås[.] Du kan ta med ditt eget eller köpa ett i receptionen[.]$",
+            "text": "Ta med hänglås till skåpen eller köp ett i receptionen."
+          },
+          {
+            "selector": "p, li",
+            "pattern": "^Barn under 2 år badar gratis[.]$",
+            "text": "Barn under två år badar gratis."
+          }
+        ]
+      },
       {
         "url": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/solbergabadet",
         "title": "För dig som besöker badet",
@@ -10265,6 +10303,22 @@
     "amenities": ["sauna", "hotTub", "gym", "classes"],
     "schedule": "https://enkoping.se/underwebbar/pepparrotsbadet/bad-och-event/tider-for-traning-och-motion.html",
     "visitPages": [
+      {
+        "url": "https://enkoping.se/underwebbar/pepparrotsbadet/bad-och-event/bassanger.html",
+        "title": "Hoppbassängen och rehabbassängen",
+        "rules": [
+          {
+            "selector": "main .sv-text-portlet-content:has(> #h-Hoppbassangen) p",
+            "pattern": "Där kan du hoppa ner i vattnet från tre och fem meter[.].*Hoppbassängen är 3,8 meter djup[.]",
+            "text": "Hoppbassängen är 3,8 meter djup. Hopptornet har nivåer på 3 och 5 meter. Det finns också en trampolin."
+          },
+          {
+            "selector": "main .sv-text-portlet-content:has(> #h-Rehabbassang) p",
+            "pattern": "Bassängen har en höj- och sänkbar botten[.] Maxdjup är 2,1 meter[.]",
+            "text": "Rehabbassängen har höj- och sänkbar botten och är högst 2,1 meter djup."
+          }
+        ]
+      },
       {
         "url": "https://enkoping.se/underwebbar/upplev-enkoping/ung-i-enkoping/lov-i-enkoping/tipsa-lovaktiviteter/lista-lov/familjemys-i-relaxen.html",
         "title": "Familjemys i relaxen på Pepparrotsbadet",
@@ -44014,6 +44068,47 @@
       }
     ],
     "visitPages": [
+      {
+        "url": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/aquarena-hallasen.html",
+        "title": "Badregler och hopptorn på Aquarena Hällåsen",
+        "rules": [
+          {
+            "heading": "Relaxavdelningen",
+            "pattern": "Här finns ångbastu och sittgrupper[.] 18 år eller sällskap av målsman[.]",
+            "text": "Relaxavdelningen har ångbastu och sittgrupper. Du behöver vara 18 år eller ha sällskap av målsman."
+          },
+          {
+            "heading": "Hoppdelen",
+            "pattern": "\\bHopptorn 5 meter Trampolin 1 och 3 meter\\b",
+            "text": "Hoppdelen har ett hopptorn på 5 meter och trampoliner på 1 och 3 meter."
+          },
+          {
+            "heading": "Lås in dina personliga saker",
+            "pattern": "Ta med ett eget lås till klädskåpen eller köp hos oss för 40 kr[.].*10 kr i pant",
+            "text": "Ta med hänglås eller köp ett för 40 kr. Mindre värdeskåp kan lånas mot 10 kr i pant."
+          },
+          {
+            "heading": "Följ våra trivselregler",
+            "pattern": "^Barn under 10 år [-–] oavsett simkunnighet [-–] måste alltid bada med en simkunnig vuxen[.]$",
+            "text": "Barn under 10 år ska bada med en simkunnig vuxen även om de själva kan simma."
+          },
+          {
+            "heading": "Följ våra trivselregler",
+            "pattern": "^Blöjbarn ska ha särskilt avsedda badblöja/badbyxa i bassängen[.]$",
+            "text": "Barn som bär blöja ska använda badblöja eller särskild badbyxa i bassängen."
+          },
+          {
+            "heading": "Egen medhavd mat och dryck:",
+            "pattern": "^Det är inte tillåtet att äta medhavd mat/fika i café [-–] men i simhallen är det tillåtet[.] OBS! Inget glas och porslin får tas med in i simhallen[.]$",
+            "text": "Medhavd mat får ätas i simhallen men inte i caféet. Ta inte med glas eller porslin."
+          },
+          {
+            "heading": "Vattenträning och vattengympa",
+            "pattern": "\\bPris 35 kr [+] badavgift[.]",
+            "text": "Vattengympa kostar 35 kr per pass utöver badentrén."
+          }
+        ]
+      },
       {
         "url": "https://caspersfysio.se/",
         "title": "Caspers gym vid Aquarena",
