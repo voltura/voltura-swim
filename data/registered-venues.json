@@ -27994,6 +27994,43 @@
   },
   {
     "id": "sydpoolen-saxnas",
+    "amenitiesPage": {
+      "url": "https://kcsaxnas.se/sydpoolen/bastu",
+      "keys": ["sauna"],
+      "evidence": { "sauna": "Vid stranden hittar du vår vedeldade bastu" }
+    },
+    "amenitiesPages": [{
+      "url": "https://kcsaxnas.se/sydpoolen/oppettider",
+      "selector": "p:contains('Under sommarsäsongen håller vår poolbar')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Under sommarsäsongen håller vår poolbar öppet varje dag.*dryck, glass eller något att äta mellan svalkande dopp" }
+    },
+      {
+        "url": "https://kcsaxnas.se/traning",
+        "selector": "p:contains(\"Vår vattengympa hålls vid poolområdet\")",
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "^Vår vattengympa hålls vid poolområdet och är ett uppskattat inslag under sommaren[.]"
+        }
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://kcsaxnas.se/sydpoolen/bastu",
+        "title": "Separat bastupris och bokning",
+        "selector": "h1",
+        "requiredText": "^Bastu$",
+        "rules": [
+          {
+            "selector": "p:contains(200 kr/timme)",
+            "pattern": "200\\s*kr\\s*/\\s*timme",
+            "text": "Bastun kostar 200 kr per timme och bokas och betalas i receptionen."
+          }
+        ]
+      }
+    ],
     "name": "Sydpoolen Saxnäs",
     "municipalityCode": "0840",
     "operator": "KronoCamping Saxnäs",
