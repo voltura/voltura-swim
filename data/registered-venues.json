@@ -60766,7 +60766,11 @@
         "kind": "leisure"
       },
       {
-        "name": "Utomhuspool",
+        "name": "Proseccopooler, utomhus",
+        "kind": "leisure"
+      },
+      {
+        "name": "Varma källor, utomhus",
         "kind": "leisure"
       }
     ],
@@ -61377,6 +61381,14 @@
       },
       {
         "name": "Utomhuspooler",
+        "kind": "leisure"
+      },
+      {
+        "name": "Det Grunda, varmpool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Det Djupa, varmpool",
         "kind": "leisure"
       }
     ],
