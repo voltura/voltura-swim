@@ -17858,9 +17858,27 @@ function parseVingakerSwim($, venue, source, today) {
   return { hours: [makeGroup(venue.groups[0], week, source)] };
 }
 
-function parseFagerstaHours($, _venue, source) {
-  const table = $("main table").filter((_, node) => $(node).find("tr").first().children().toArray()
+export function parseFagerstaHours($, _venue, source, today) {
+  const fall = $("main h2, main h3").filter((_, node) => /^Höstens öppettider från /iu.test(normal($(node).text())));
+  const candidate = $("main table").filter((_, node) => $(node).find("tr").first().children().toArray()
     .some(cell => /^Simhallen$/iu.test(normal($(cell).text())))).first();
+  const table = fall.length ? fall.next("table") : candidate;
+  let validity = {};
+  if (fall.length) {
+    const dateText = /^Höstens öppettider från (\d{1,2} \p{L}+)(?: (20\d{2}))?$/iu.exec(normal(fall.text()));
+    const published = $("meta[name='rek:moddate']").attr("content")?.slice(0, 10);
+    const season = $("main h2, main h3").toArray().flatMap(node =>
+      /^Vattengympa hösten (20\d{2})$/iu.exec(normal($(node).text()))?.slice(1) ?? []);
+    const year = dateText?.[2] ?? (season.length === 1 ? season[0] : undefined);
+    const from = year && dateText && /^20\d{2}-\d{2}-\d{2}$/u.test(published ?? "") &&
+      Number(published.slice(0, 4)) >= Number(year) && dateOf(dateText[1], published, Number(year));
+    if (fall.length !== 1 || table.length !== 1 || !from || from < year + "-08-01" || from > year + "-12-31") {
+      throw new Error("Unclear Fagerstahallen autumn swimming edition");
+    }
+    const to = year + "-12-31"; // Coverage bound, not a claim that the pool closes.
+    if (today > to) return { hours: [], autumnEditionExpired: true };
+    validity = { validFrom: from, validTo: to };
+  }
   const swimColumn = table.find("tr").first().children().toArray()
     .findIndex(cell => /^Simhallen$/iu.test(normal($(cell).text())));
   if (swimColumn < 1) throw new Error("Missing Fagerstahallen swim column");
@@ -17883,7 +17901,7 @@ function parseFagerstaHours($, _venue, source) {
   return { hours: [
     makeGroup({ label: "Allmänt bad", kind: "swim" }, regular, source),
     makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, lap, source),
-  ] };
+  ].map(group => ({ ...group, ...validity })) };
 }
 
 function parseBergPoolHours($, venue, source, today) {
@@ -19487,7 +19505,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     text: "Stängt för säsongen", url: hoursUrl,
   } : undefined);
   const seasonal = ["summer", "seasonNotice", "factsOnly", "wineryHotelGuestPool", "ursandSeason", "jokkmokkSummer", "overkalixSummer", "arildSummer", "lyckseleKristineberg", "kalarneTerms", "ratansSeason", "oasenKungsholmen", "sturebadetDayPass", "almungeEvents", "alvstrandenNewYear", "clarionOstersundTickets", "kalkSpaPublicBookings", "aquaBarnFamily"].includes(venue.format);
-  const scheduleMayBeUnpublished = ["raaKallbadhus", "stromstadKallbadhus"].includes(venue.format) || (venue.id === halmstadSimhallsbadetId && today >= halmstadClosureFrom) || Boolean(venue.spaDayHours?.reviewedThrough) || venue.format === "datedCampRipanSpa"
+  const scheduleMayBeUnpublished = ["raaKallbadhus", "stromstadKallbadhus"].includes(venue.format) || (venue.format === "fagerstaWeek" && timetable.autumnEditionExpired === true) || (venue.id === halmstadSimhallsbadetId && today >= halmstadClosureFrom) || Boolean(venue.spaDayHours?.reviewedThrough) || venue.format === "datedCampRipanSpa"
     || ["datedHjortvikenPass", "datedPiteOutdoor", "datedMarieviksbadet", "vastervikResort", "solvikenPool", "blackstadPool", "summerHalf", "datedBergsjoSwim", "datedHasselaSwim", "datedHasselabadetSummer", "datedVargardaWeek", "datedTangaSeason", "datedNossebroHours", "datedVitaSandarsPool", "hindasgardenHours", "datedStodeSummer", "datedObbolabadet", "datedSkultunabadet", "datedDrottninghogsbadet", "datedOrmobadet", "datedRiksgransenWinter", "datedVisbySummerPools", "datedDayVisitorPool"].includes(venue.format);
   if (((seasonal || scheduleMayBeUnpublished) && !hours.length || missingOptionalHours) && !closure) source.checkedAt = "";
   const datedOnly = venue.format.startsWith("dated") || scheduleMayBeUnpublished || timetable.datedOnly === true;
