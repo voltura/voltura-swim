@@ -5634,6 +5634,9 @@ function parsePajalaWeeks($, venue, source, today) {
   const updated = dateOf(normal($(".last-update-date").text()), today);
   if (!updated) throw new Error("Missing Pajala schedule publication date");
   const year = Number(updated.slice(0, 4));
+  const winterYear = updated.slice(5) < "08-01" ? year - 1 : year;
+  const previousWinterEnd = year + "-01-09";
+  const archive = winterYear < year && today > previousWinterEnd;
   const hours = venue.groups.map(group => makeGroup(group, emptyWeek(), source));
   const [general, lapOnly] = hours;
   const exceptions = [];
@@ -5665,14 +5668,17 @@ function parsePajalaWeeks($, venue, source, today) {
       if (/bad\s+allmänhet/iu.test(cells.eq(1).text())) {
         title = label;
         if (/^Öppettider jul$/iu.test(title)) {
-          if (holidayHeader || updated.slice(5) < "08-01") throw new Error("Ambiguous Pajala Christmas edition");
+          if (archive) { title = undefined; continue; }
+          if (holidayHeader || winterYear < year && !updated.startsWith(year + "-01-")) {
+            throw new Error("Ambiguous Pajala Christmas edition");
+          }
           holidayHeader = true;
         }
         continue;
       }
       if (/^Öppettider jul$/iu.test(title ?? "")) {
         const match = label.match(/^(måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag|julafton)\s+(\d{1,2})\/(12|1)$/iu);
-        const date = match && dateOf(match[2] + "/" + match[3], today, year + Number(match[3] === "1"));
+        const date = match && dateOf(match[2] + "/" + match[3], today, winterYear + Number(match[3] === "1"));
         const weekday = date && weekdays[(new Date(date).getUTCDay() + 6) % 7];
         if (!date || dates.has(date) || (match[1].toLowerCase() === "julafton" ? !date.endsWith("-12-24") : match[1].toLowerCase() !== weekday)) {
           throw new Error("Unrecognized Pajala holiday date: " + label);
@@ -5716,7 +5722,7 @@ function parsePajalaWeeks($, venue, source, today) {
   }
   if (standing && general.week.includes(null)) throw new Error("Incomplete Pajala standing timetable");
   if (holidayHeader && !dates.size) throw new Error("Missing Pajala Christmas hours");
-  if (standing && year === 2026 && updated.slice(5) >= "08-01") {
+  if (standing && winterYear === 2026 && !archive) {
     // The reviewed autumn 2026 edition advertises a Dec 21–Jan 9 holiday table.
     // Omitted dates may be closed or unpublished; ordinary hours do not prove either.
     for (let date = "2026-12-21"; date <= "2027-01-09"; date = addDays(date, 1)) {

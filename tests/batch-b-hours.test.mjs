@@ -52,6 +52,14 @@ test("Pajala parses the standing weekly table and the dated Christmas table", ()
   const inline = page.replace(/<\/tbody><\/table><table><thead>(<tr>[\s\S]*?<\/tr>)<\/thead><tbody>/u, "$1");
   const actualShape = parse(venue("pajala-badhus"), inline, "2026-12-10");
   assert.deepEqual(actualShape.exceptions, section.exceptions);
+  const janReviewed = inline.replace("18 nov. 2026", "8 jan. 2027");
+  const early = parse(venue("pajala-badhus"), janReviewed, "2027-01-08");
+  assert.deepEqual(early.exceptions, section.exceptions);
+  const mid = parse(venue("pajala-badhus"), janReviewed, "2027-01-10");
+  assert.deepEqual(mid.exceptions, []);
+  const after = parse(venue("pajala-badhus"), janReviewed, "2027-02-01");
+  assert.deepEqual(weekOf(after, "Allmänbad"), weekOf(section, "Allmänbad"));
+  assert.deepEqual(after.exceptions, []);
   const rollover = parse(venue("pajala-badhus"), inline, "2028-01-02");
   assert.deepEqual(rollover.exceptions, section.exceptions);
   const partial = inline.replace(row(["Julafton 24/12", "Motionssim och bad 10.00-13.00"]), "");
