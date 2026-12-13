@@ -35,10 +35,12 @@ test("The Lamp Spa publishes spareception 08:00-20:00 every day", () => {
   assert.deepEqual(weekOf(section)[3], [{ start: 480, end: 1200 }]);
 });
 
-test("Hotell Havsbaden publishes spa 09:00-24:00 every day (midnight close)", () => {
-  const section = read("hotell-havsbaden-grisslehamn", `<p>Spa varje dag Måndag–Söndag 09.00–00.00</p>`);
-  assert.deepEqual(weekOf(section)[0], [{ start: 540, end: 1440 }]);
-  assert.deepEqual(weekOf(section)[6], [{ start: 540, end: 1440 }]);
+test("Hotell Havsbaden publishes booked day spa 09:00-24:00 every day (midnight close)", () => {
+  const section = read("hotell-havsbaden-grisslehamn", `<div><b>Boka Dagspa heldag på Hotell Havsbaden. 09.00 - 00.00</b></div>`);
+  const bookedDay = [{ start: 540, end: 1440, restricted: true, publicBookable: true }];
+  assert.deepEqual(weekOf(section)[0], bookedDay);
+  assert.deepEqual(weekOf(section)[6], bookedDay);
+  assert.equal(section.reservationOnly, true);
 });
 
 test("Marholmen opens 09-21 every day except Tuesdays from 12", () => {
