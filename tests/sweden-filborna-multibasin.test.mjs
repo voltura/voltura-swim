@@ -76,4 +76,3 @@ test("Filborna rejects unknown audience or wrong source identity without changin
   const [other] = parse(ambiguous, { ...venue, id: "another-venue" }).sections;
   assert.equal(other.hours.filter(group => group.label.startsWith("Multibassäng,")).length, 1);
 });
-

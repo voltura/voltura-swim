@@ -63,4 +63,3 @@ test("Mårtenslund first source outage cannot restore obsolete public hours or e
   assert.equal(removeObsoleteMartenslundHours(valid), valid);
   assert.equal(availability(fallback, now, true, undefined, position).kind, "unconfirmed");
 });
-

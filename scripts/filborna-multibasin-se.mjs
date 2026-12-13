@@ -25,4 +25,3 @@ export function filbornaMultibasinGroups(venue, spec, regular, source) {
     makeGroup({ label, kind: "swim", poolKind: "leisure", poolLength: 12.5, poolName: "Multibassängen" },
       byAudience.map(day => day[index]), source));
 }
-
