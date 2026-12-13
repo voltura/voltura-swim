@@ -25330,6 +25330,21 @@
   },
   {
     "id": "idre-fjalls-utomhusbad",
+    "visitPages": [{
+      "url": "https://www.idrefjall.se/semester-i-fjallen/aktivitetsomradet/",
+      "title": "Bassängdjup och entré på Idre Fjäll",
+      "selector": ".ec-text-and-image-text-content p",
+      "rules": [
+        {
+          "pattern": "barnavdelning som är 50 centimeter djup och en djupare del på 2,20 meter",
+          "text": "Barnavdelningen är 0,50 m djup och den djupare delen 2,20 m."
+        },
+        {
+          "pattern": "Barn under 12 år måste alltid ha en betalande vuxen som badar med dem",
+          "text": "Barn under 12 år behöver en betalande vuxen som badar med dem."
+        }
+      ]
+    }],
     "amenitiesPages": [
       {
         "url": "https://www.idrefjall.se/semester-i-fjallen/aktivitetsomradet/",
@@ -43570,6 +43585,28 @@
   },
   {
     "id": "dorotea-simhall",
+    "amenitiesPages": [{
+      "url": "https://www.dorotea.se/uppleva-och-gora/aktiviteter-anlaggningar-och-oppettider/grupptraningar/",
+      "selector": "p:contains(\"Vattengympa\"):contains(\"Simhallen\")",
+      "keys": [
+        "classes"
+      ],
+      "evidence": {
+        "classes": "Vattengympa\\*, Simhallen"
+      },
+      "validTo": "2026-12-31"
+    }],
+    "visitPages": [{
+      "url": "https://www.dorotea.se/uppleva-och-gora/aktiviteter-anlaggningar-och-oppettider/simhall/sakerhet/",
+      "title": "Badregler i Dorotea simhall",
+      "selector": "p",
+      "rules": [
+        {
+          "pattern": "barn under 12 år ska vara i simkunnig vuxens sällskap",
+          "text": "Barn under 12 år och den som inte är simkunnig behöver en simkunnig vuxen."
+        }
+      ]
+    }],
     "name": "Dorotea simhall",
     "operator": "Dorotea kommun",
     "municipalityCode": "2425",
