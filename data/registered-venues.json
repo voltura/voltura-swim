@@ -41606,6 +41606,9 @@
   },
   {
     "id": "toftabadet",
+    "visitPages": [
+      {"url":"https://www.engelholm.se/uppleva-och-gora/bad/inomhusbad-och-vejbybadet.html#svid10_26a3fd58195b8a67f171daf","title":"Aromabastu och betalning på Toftabadet","selector":"main #svid10_26a3fd58195b8a67f171daf p","rules":[{"pattern":"På torsdagar är det även arombastu från klockan 17:00","text":"Aromabastu på ordinarie torsdagar från kl. 17.00."},{"pattern":"Tänk på att båda baden är kontantfria, däremot går det bra att betala med kort eller Swish","text":"Toftabadet är kontantfritt. Betala med kort eller Swish."}]}
+    ],
     "amenitiesPage": {
       "url": "https://www.engelholm.se/uppleva-och-gora/bad/inomhusbad-och-vejbybadet.html#svid12_319a24a118cefac2cd54ca2",
       "keys": ["cafe"],
