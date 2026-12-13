@@ -1493,6 +1493,10 @@
       "title": "Tillgänglighet i Njurundahallen",
       "rules": [{
         "heading": "Tillgänglighet och trivselregler",
+        "pattern": "^Handikapparkering direkt i anslutning till entré, 3 platser[.]$",
+        "text": "Tre tillgängliga parkeringsplatser finns direkt vid entrén."
+      }, {
+        "heading": "Tillgänglighet och trivselregler",
         "pattern": "^Hiss mellan 3 våningsplan\\.$",
         "text": "Huset har hiss mellan de tre våningsplanen."
       }, {
@@ -2745,6 +2749,24 @@
       }
     },
     "visitPages": [
+      {
+        "url": "https://himlabadet.se/oppettider/",
+        "title": "Sista insläpp och omklädningsrum",
+        "selector": "html:has(head link[rel=canonical][href=\"https://himlabadet.se/oppettider/\"]) h1",
+        "requiredText": "^Öppettider$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Receptionen stänger för insläpp 30 min före bassängerna stänger[.]$",
+            "text": "Sista insläpp i receptionen är 30 minuter före bassängernas stängning."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Dusch och omklädningsrum stänger 30 min efter bassängerna stänger[.]$",
+            "text": "Duschar och omklädningsrum stänger 30 minuter efter bassängerna."
+          }
+        ]
+      },
       {
         "url": "https://himlabadet.se/priser/",
         "title": "Villkor för relaxens lågpris",
@@ -31580,6 +31602,17 @@
   {
     "id": "virda-bad-och-sportcenter",
     "amenitiesPages": [
+      {
+        "url": "https://www.alvesta.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/virda-bad-och-sportcenter-2/",
+        "selector": "main .advgb-accordion-item:has(h3:contains(\"Babysim\"))",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "20 januari är första tillfället för babysim[.] Biljetterna släpps en vecka innan"
+        },
+        "validTo": "2027-01-20"
+      },
       {
         "url": "https://www.alvesta.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/virda-bad-och-sportcenter/",
         "keys": ["cafe"],
