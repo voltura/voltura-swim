@@ -7101,5 +7101,20 @@
       "requiredPriceRows": 4,
       "validTo": "2026-12-31"
     }
+  ],
+  "solviken-gamleby": [
+    {
+      "url": "https://www.campa.se/kustcamp-gamleby/solviken/",
+      "title": "Priser och badentré",
+      "selector": "p:has(strong):contains(\"Fri entré för barn under 90\")",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^Inträde \\d+\\s*kr\\s*/\\s*person$",
+      "requiredPriceRows": 1,
+      "terms": "^Fri entré för barn under 90\\s*cm$",
+      "validFrom": "2027-04-30",
+      "validTo": "2027-12-31"
+    }
   ]
 }

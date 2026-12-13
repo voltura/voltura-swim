@@ -39602,6 +39602,16 @@
   },
   {
     "id": "solviken-gamleby",
+    "amenitiesPage": {
+      "url": "https://www.campa.se/kustcamp-gamleby/solviken/",
+      "selector": "p:contains(\"På området finns även reception, butik, café\")",
+      "keys": [
+        "cafe"
+      ],
+      "evidence": {
+        "cafe": "^På området finns även reception, butik, café, bar och restaurang\\."
+      }
+    },
     "name": "Solviken",
     "operator": "KustCamp Gamleby",
     "municipalityCode": "0883",
