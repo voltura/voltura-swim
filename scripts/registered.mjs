@@ -1047,7 +1047,7 @@ function parseHedensBy($, _venue, source, today) {
   return { hours: [group], exceptions, closure, notices: breaks.filter(period => period.from > today), reservationOnly, booking };
 }
 
-function parsePartilleBjorndammen($, _venue, source, today) {
+function parsePartilleBjorndammen($, _venue, source, today, _supportingPage, previousSection) {
   const block = expression => $("accordion-block").filter((_, node) => expression.test($(node).attr("title") ?? ""));
   const sessions = widget => {
     const days = [];
@@ -1075,10 +1075,19 @@ function parsePartilleBjorndammen($, _venue, source, today) {
     { field: "entry", label: "Insläpp", kind: "entry" },
   ];
   const ordinary = block(/^Ordinarie öppettider/iu).first();
+  const startRows = lines($, ordinary.children("p")).filter(row => /^Öppettiderna gäller från och med\b/iu.test(row));
+  const startDate = startRows[0]?.match(/^Öppettiderna gäller från och med den (\d{1,2}\s+\p{L}+\s+20\d{2})\.$/iu);
+  const validFrom = startDate && dateOf(startDate[1], today);
+  const missingPreviousBoundary = !validFrom && previousSection?.hours.some(group => group.source.url === source.url
+    && group.validFrom && group.validFrom > today && specs.some(spec => spec.label === group.label));
+  if (startRows.length > 1 || (startRows.length && !validFrom) || missingPreviousBoundary) {
+    throw new Error("Missing or conflicting Björndammens ordinary timetable start date");
+  }
   const standard = sessions(ordinary);
   const groups = specs.map(spec => {
     const week = weekdays.map(day => standard.find(session => session.heading.toLowerCase().startsWith(day))?.[spec.field] ?? []);
-    return makeGroup(spec, week, source);
+    const group = makeGroup(spec, week, source);
+    return validFrom ? { ...group, validFrom } : group;
   });
   const holidayNames = holidayDates(2000);
   const aliases = { "trettondedag jul": "trettondagen", långfredag: "långfredagen",
