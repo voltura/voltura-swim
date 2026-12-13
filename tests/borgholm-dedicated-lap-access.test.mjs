@@ -20,3 +20,10 @@ test("Borgholm restricts dedicated lap swim without restricting the two public l
   assert.deepEqual(hoursFor(section,section.hours[0],"2026-12-23"),[{start:660,end:960}]);
   assert.throws(()=>read(page.replace("Endast för dig över 16 år!",""),section),/Ambiguous Borgholm/);
 });
+
+test("Borgholm named New Year's Day closure stays in the January following its December edition",()=>{
+  const jan=page.replaceAll("<td>23/12</td>","<td>Nyårsdagen</td>").replace("11:00–16:00</td>","Stängt</td>");
+  const section=read(jan);
+  assert(section.exceptions.some(x=>x.from==="2027-01-01" && x.label==="Bad och lek" && x.intervals.length===0));
+  assert(!section.exceptions.some(x=>x.from==="2026-01-01"));
+});
