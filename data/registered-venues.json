@@ -11264,6 +11264,24 @@
     }],
     "visitPages": [
       {
+        "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/fragor-och-svar/",
+        "title": "Kontantfri kassa och badblöjor",
+        "selector": "main h1",
+        "requiredText": "^Frågor och svar – Uppsala simarena$",
+        "rules": [
+          {
+            "selector": "main h4:contains('Kan jag köpa biljett och betala på plats?') + p",
+            "pattern": "^Det finns en kontantfri kassa i simarenan där du kan betala entré och köpa årskort eller klippkort för 10 besök[.]$",
+            "text": "Kassan på Uppsala simarena är kontantfri."
+          },
+          {
+            "selector": "main h4:contains('Vilka ska använda badblöja?') + p",
+            "pattern": "^Den som (?:använder|behöver) blöja ska alltid använda badblöja och badbyxa eller badkläder vid bad[.] Detta gäller både barn och vuxna[.] Badblöjan ska vara avsedd för bad och användas tillsammans med badbyxa eller badkläder som håller badblöjan på plats[.]",
+            "text": "Både vuxna och barn som behöver blöja ska använda badblöja med badkläder som håller den på plats."
+          }
+        ]
+      },
+      {
         "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/trivsel--och-ordningsregler/",
         "title": "Ålder för att bada utan en vuxen",
         "rules": [
@@ -16481,6 +16499,45 @@
   {
     "id": "midnattssolsbadet",
     "visitPages": [
+      {
+        "url": "https://kiruna.se/midnattssolsbadet/startsida/relax/spabad.html",
+        "title": "Varmbassänger i relaxen",
+        "selector": "main h1",
+        "requiredText": "^Spabad$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^I relaxavdelningen finns det två större varmpooler, en kallkälla och tre mindre varmkällor för dig att njuta i[.]",
+            "text": "I relaxavdelningen finns två större varmpooler och tre mindre varmkällor."
+          }
+        ]
+      },
+      {
+        "url": "https://kiruna.se/midnattssolsbadet/startsida/bad/bassanger.html",
+        "title": "Familjebadets grunda del",
+        "selector": "main h1",
+        "requiredText": "^Bassänger$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "För de minsta finns det ett område som är mellan 8[-–]35\\s*cm djup[.]",
+            "text": "Familjebadets del för de minsta är 8–35 cm djup."
+          }
+        ]
+      },
+      {
+        "url": "https://kiruna.se/midnattssolsbadet/startsida/bad/trivselregler.html",
+        "title": "Badblöja för små barn",
+        "selector": "main h1",
+        "requiredText": "^Trivselregler$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Alla barn under tre år ska använda badblöja eller baby-badbyxa som sitter åt,",
+            "text": "Barn under 3 år ska använda badblöja eller tätt sittande babybadbyxa."
+          }
+        ]
+      },
       {
         "url": "https://kiruna.se/midnattssolsbadet/startsida/bad/omkladningsrum.html",
         "title": "Tillgängliga duschar och flexomklädningsrum",
@@ -43051,6 +43108,19 @@
     "id": "vaggabadet",
     "visitPages": [
       {
+        "url": "https://vaggabadet.karlshamn.se/om-oss/",
+        "title": "Ångbastu inomhus",
+        "selector": "html:has(head link[rel=canonical][href='https://vaggabadet.karlshamn.se/om-oss/']) p:contains('Inomhusdelen består')",
+        "requiredText": "^Inomhusdelen består av en 25 meters bassäng",
+        "rules": [
+          {
+            "selector": "p:contains('Inomhusdelen består')",
+            "pattern": "I anläggningen finns det också ett Actic gym, bastu, ångbastu och kafé",
+            "text": "Inomhusdelen har både bastu och ångbastu."
+          }
+        ]
+      },
+      {
         "url": "https://vaggabadet.karlshamn.se/simskola/babysim/",
         "title": "Babysimavgift och separat badentré",
         "selector": "main article.main-article > .the_content_div > p",
@@ -43291,7 +43361,7 @@
       },
       {
         "name": "Hoppbassäng",
-        "kind": "leisure"
+        "kind": "diving"
       },
       {
         "name": "Undervisningsbassäng",
@@ -48348,7 +48418,25 @@
   },
   {
     "id": "svegsbadet",
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/svegsbadet.html",
+        "title": "Bubbelpool och trampolin",
+        "selector": "main h1",
+        "requiredText": "^Svegsbadet$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Svegsbadet har 25-metersbassäng med fem banor, äventyrsdel med klättervägg och vattenfall, vattenrutschkana, område för barnlek, bubbelpool och kafeteria",
+            "text": "Svegsbadet har en separat bubbelpool."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Endast en person åt gången får befinna sig på trampolinen[.]$",
+            "text": "Högst en person åt gången får använda trampolinen."
+          }
+        ]
+      },{
       "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/svegsbadet.html",
       "title": "Äventyrsdelen på Svegsbadet",
       "rules": [
@@ -48446,6 +48534,10 @@
       },
       {
         "name": "Barnpoolen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Bubbelpoolen",
         "kind": "leisure"
       }
     ],
@@ -48545,6 +48637,19 @@
     "visitPages": [
       {
         "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/simhall-lillhardal.html",
+        "title": "Betalning i simhallen",
+        "selector": "main h1",
+        "requiredText": "^Simhallen i Lillhärdal$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Simhallen ligger vid skolan i Lillhärdal[.] Betala med Swish eller kontanter[.]$",
+            "text": "Du kan betala med Swish eller kontanter."
+          }
+        ]
+      },
+      {
+        "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/simhall-lillhardal.html",
         "title": "Ordningsregler och säkerhetsföreskrifter",
         "selector": "main h1",
         "requiredText": "^Simhallen i Lillhärdal$",
@@ -48596,6 +48701,19 @@
   {
     "id": "ytterhogdals-simhall",
     "visitPages": [
+      {
+        "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/simhallen-i-ytterhogdal.html",
+        "title": "Betalning i simhallen",
+        "selector": "main h1",
+        "requiredText": "^Simhallen i Ytterhogdal$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Simhallen ligger vid skolan i Ytterhogdal[.] Betala med Swish eller kontanter[.]$",
+            "text": "Du kan betala med Swish eller kontanter."
+          }
+        ]
+      },
       {
         "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/simhallen-i-ytterhogdal.html",
         "title": "Ordningsregler och säkerhetsföreskrifter",
@@ -62954,6 +63072,27 @@
   {
     "id": "farjestaden-hotel-skansen-spa",
     "visitPages": [
+      {
+        "url": "https://www.hotelskansen.com/paket/lille-julafton/",
+        "title": "Två separata spapaket den 23 december 2026",
+        "selector": "html:has(head link[rel=canonical][href='https://www.hotelskansen.com/paket/lille-julafton/']):has(head meta[property='article:modified_time'][content^='2026-11-27']) div.text:has(> h1:contains('Lille-julafton')) > p",
+        "requiredText": "^Upplev den 23 december på bästa sätt hos oss på Hotel Skansen i Färjestaden, Öland",
+        "validTo": "2026-12-23",
+        "rules": [
+          {
+            "selector": "div.text:has(> h1:contains('Lille-julafton')) ul li:contains('kl. 09.00-14.00'),div.text:has(> h1:contains('Lille-julafton')) > p:contains('Pris: 470:-/person')",
+            "lineCount": 2,
+            "pattern": "^Tillgång till vår relaxavdelning kl[.] 09[.]00[-–]14[.]00 Pris: 470:-/person$",
+            "text": "Den 23 december erbjuds ett förmiddagspaket med frukost och relax kl. 09.00–14.00 för 470 kr per person."
+          },
+          {
+            "selector": "div.text:has(> h1:contains('Lille-julafton')) ul li:contains('kl. 14.00-19.00'),div.text:has(> h1:contains('Lille-julafton')) > p:contains('Pris: 725:-/person')",
+            "lineCount": 2,
+            "pattern": "^Tillgång till vår relaxavdelning kl[.] 14[.]00[-–]19[.]00 Pris: 725:-/person$",
+            "text": "Den 23 december erbjuds ett kvällspaket med tvårätters middag och relax kl. 14.00–19.00 för 725 kr per person."
+          }
+        ]
+      },
       {"url":"https://www.hotelskansen.com/spa/dagspa/","title":"Tid för ordinarie dagspa","rules":[{"pattern":"ingen tidsbegränsning","text":"Ordinarie dagspaentré har ingen fast tidsgräns under dagens öppettider."}],"selector":"div.text > p, div.faq-content p"},
       {"url":"https://www.hotelskansen.com/paket/nyarsdoppet/","title":"Nyårsdoppet 1 januari 2027","selector":"div.text:has(> h1:contains(Nyårsdoppet)):has(> p:contains(den 1 januari)) > p:contains(minnesvärd start)","requiredText":"start på 2027","linkedFrom":"https://www.hotelskansen.com/paketkategori/en-dag/","validTo":"2027-01-01","rules":[{"selector":"div.text > ul > li:contains('Tillgång till vår relaxavdelning'),div.text > p:contains('Pris: 299')","lineCount":2,"pattern":"^Tillgång till vår relaxavdelning kl[.] 11[.]00[-–]14[.]30 +Pris: 299:-/person","text":"Nyårsdoppet är ett separat bokningsbart paket den 1 januari 2027, 299 kr per person. Relax kl. 11.00–14.30, med valfritt havsdopp kl. 11.00."}]},
       {
@@ -64109,6 +64248,20 @@
       }
     ],
     "visitPages": [
+      {
+        "url": "https://hotelskansen.se/kontakta-oss/oppettider/",
+        "title": "Separata barntider för hotellgäster i Båstad",
+        "selector": "html:has(head link[rel=canonical][href='https://hotelskansen.se/kontakta-oss/oppettider/']):has(head meta[property='article:modified_time'][content^='2026-12-10']) main h1",
+        "requiredText": "^Öppettider$",
+        "validTo": "2027-01-31",
+        "rules": [
+          {
+            "selector": "main p:contains('Åldersgräns & barntider på nedre spa') em",
+            "pattern": "^[(]nya tider fr[.]o[.]m[.] 4/1: 07[.]00[-–]09[.]00 och 19[.]00[-–]21[.]00[)]$",
+            "text": "Från 4 januari är barntiderna för boende hotellgäster i nedre spa 07.00–09.00 och 19.00–21.00. Åldersgränsen för daggäster ändras inte."
+          }
+        ]
+      },
       {
         "url": "https://hotelskansen.se/spa/rooftop/",
         "title": "Mått och separat jacuzzi på Rooftop",
