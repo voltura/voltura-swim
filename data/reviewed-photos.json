@@ -13422,6 +13422,18 @@
         "url": "https://creativecommons.org/licenses/by/4.0/"
       },
       "cover": false
+    },
+    {
+      "url": "https://badplats.nu/images/upload/2309281851_himmelstalundsbadet.jpg",
+      "source": "https://badplats.nu/norrkoping/himmelstalundsbadet/",
+      "publisher": "badplats.nu",
+      "credit": "badplats.nu",
+      "caption": "Bassängområdet på Himmelstalundsbadet.",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "palsjobaden": [
@@ -13770,6 +13782,20 @@
       "license": {
         "name": "CC BY-SA 3.0",
         "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
+  "inre-hamnens-bassangbad": [
+    {
+      "url": "https://badplats.nu/images/upload/2407161917_img_20240716_151125.jpg",
+      "source": "https://badplats.nu/norrkoping/strandbadet-inre-hamnen/",
+      "publisher": "badplats.nu",
+      "credit": "badplats.nu",
+      "caption": "Badbassängerna och bryggan i Inre hamnen.",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
       "cover": false
     }
