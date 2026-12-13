@@ -39926,6 +39926,32 @@
     "id": "lidkopings-badhus",
     "visitPages": [
       {
+        "url": "https://lidkoping.se/kultur-och-fritid/badhus/om-badhuset",
+        "title": "Lekutrustning på Lidköpings badhus",
+        "selector": "h1",
+        "requiredText": "^Om badhuset i Lidköping$",
+        "rules": [
+          {
+            "selector": ".sv-text-portlet-content p",
+            "pattern": "klättervägg och den populära rutschbanan bläckfisken",
+            "text": "Badhuset har klättervägg och rutschbanan Bläckfisken."
+          }
+        ]
+      },
+      {
+        "url": "https://lidkoping.se/kultur-och-fritid/badhus/oppettider",
+        "title": "Undervisningsbassängen vid simskola",
+        "selector": "h1",
+        "requiredText": "^Öppettider i badhuset$",
+        "rules": [
+          {
+            "selector": ".sv-text-portlet-content li",
+            "pattern": "^Undervisningsbassängen hålls stängd för allmänheten på grund av simskola tisdagar 16:15[-–]18:30[.]$",
+            "text": "Undervisningsbassängen är stängd för allmänheten under simskolan tisdagar 16.15–18.30."
+          }
+        ]
+      },
+      {
         "url": "https://lidkoping.se/kultur-och-fritid/badhus/priser-pa-badhuset",
         "title": "Betalning på badhuset",
         "rules": [
@@ -40000,13 +40026,13 @@
     ],
     "pools": [
       {
-        "name": "Motionsbassäng",
+        "name": "Motionsbassäng", "width": 14,
         "kind": "lap",
         "length": 25,
         "lanes": 7
       },
       {
-        "name": "Varmvattenbassäng",
+        "name": "Varmvattenbassäng", "width": 6,
         "kind": "teaching",
         "length": 14,
         "temperature": [
@@ -40068,6 +40094,19 @@
       }
     },
     "visitPages": [
+      {
+        "url": "https://lidkoping.se/kultur-och-fritid/badhus/framnasbadet",
+        "title": "Hopptorn på Framnäsbadet",
+        "selector": "h1",
+        "requiredText": "^Framnäs utomhusbad$",
+        "rules": [
+          {
+            "selector": ".sv-text-portlet-content p",
+            "pattern": "hopptorn \\(3, 5 och 10 meter och svikt\\)",
+            "text": "Framnäsbadet har hopptorn på 3, 5 och 10 meter samt svikt."
+          }
+        ]
+      },
       {
         "url": "https://lidkoping.se/kultur-och-fritid/fritid-och-aktiviteter/framnas-utomhusbad",
         "title": "Entré och badregler på Framnäsbadet",
@@ -40145,7 +40184,7 @@
         ]
       },
       {
-        "name": "Undervisningsbassäng",
+        "name": "Undervisningsbassäng", "width": 6,
         "kind": "teaching",
         "length": 20,
         "temperature": [
