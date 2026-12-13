@@ -46313,6 +46313,28 @@
   },
   {
     "id": "vana-spa-vasastan",
+    "visitPages": [
+      {
+        "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-vasastan/",
+        "title": "Ordinarie barntider och entré",
+        "selector": "main #spaSectionThree .accordion-block__text",
+        "requiredText": "^Barn från 3 år är välkomna i spaet tillsammans med en vuxen:",
+        "rules": [
+          {
+            "selector": "main #spaSectionThree .accordion-block__text p:contains(\"Vardagar\"):contains(\"Skollov\")",
+            "lineCount": 3,
+            "pattern": "^Vardagar kl[.] 09[.]00[–-]10[.]00 Helger kl[.] 08[.]00[–-]09[.]00 Skollov",
+            "text": "Ordinarie barntider: vardagar 09.00–10.00 och helger 08.00–09.00. Kontrollera särskilda tider under skollov."
+          },
+          {
+            "selector": "main #spaSectionThree .accordion-block__text p:contains(\"Barntider pris\")",
+            "lineCount": 3,
+            "pattern": "^Barntider pris Barn upp till 12 år: gratis \\(max 2 barn per vuxen\\) Vuxen: 395 SEK \\(1 h\\)",
+            "text": "Ordinarie barnspa: 395 kr per vuxen; upp till två barn som är högst 12 år ingår per vuxen."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-vasastan/",
@@ -46592,6 +46614,21 @@
   },
   {
     "id": "vana-spa-eskilstuna",
+    "visitPages": [
+      {
+        "url": "https://www.elite.se/vana-spa/eskilstuna/vana-spa-eskilstuna/",
+        "title": "Vad som ingår i spaentrén",
+        "selector": "main h1",
+        "requiredText": "^Vana Spa i Eskilstuna$",
+        "rules": [
+          {
+            "selector": ".spa-service-block__info:has(> h3:contains(\"Spaentré\")) > p.spa-service-block__desc",
+            "pattern": "vår uppvärmda pool, ång- eller torrbastu, ett uppfriskande kallbad samt sköna vilobäddar",
+            "text": "Ordinarie spaentré omfattar uppvärmd pool och separat kallbad."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.elite.se/contentassets/6b1fe1e99c694a3b807346d3745103b3/vana-spa-meny.pdf#page=2",
@@ -46860,7 +46897,33 @@
   },
   {
     "id": "vana-spa-kiruna",
+    "visitPages": [
+      {
+        "url": "https://www.elite.se/vana-spa/kiruna/vana-spa-i-kiruna/",
+        "title": "Barnspa och barntimme",
+        "selector": "main h1",
+        "requiredText": "^Vana Spa i Kiruna$",
+        "rules": [
+          {
+            "selector": "main h4:contains(\"Pris spaentré barntimme\") + p",
+            "lineCount": 2,
+            "pattern": "^195 SEK/barn Bokas via: kiruna@vana[.]se$",
+            "text": "Barnspa kostar 195 kr per barn och bokas via kiruna@vana.se."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
+      {
+        "url": "https://www.elite.se/vana-spa/kiruna/vana-spa-i-kiruna/",
+        "selector": "main:has(.spa-page__amenities .icon-text-block__text:contains(\"Bar\")) #spaSectionOne .featured-content-block__text > p:contains(\"en uppfriskande drink\")",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "På utomhusterrassen kan du njuta av frisk luft medan du sippar på en uppfriskande drink[.]"
+        }
+      },
       {
         "url": "https://www.elite.se/vana-spa/kiruna/vana-spa-i-kiruna/",
         "keys": [

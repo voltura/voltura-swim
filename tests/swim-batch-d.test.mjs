@@ -161,15 +161,26 @@ test("Batch D: Vana Spa Eskilstuna reads the comma-separated line and holiday ex
     undefined, prior), /Missing previously confirmed Vana Spa exception/u);
 });
 
-test("Batch D: Vana Spa Kiruna reads split weekday and weekend hours", async () => {
+test("Batch D: Vana Spa Kiruna keeps advertised sessions and family policy separate", async () => {
   const venue = await batchDVenue("vana-spa-kiruna");
   const html = vanaPage(venue, "Vana Spa i Kiruna",
-    `<p>Ladda batterierna i vår uppvärmda pool</p>` +
-    `<h2>Öppettider</h2><p>Måndag-fredag: 14.30-22.00<br>Lördag-söndag: 09.00-22.00</p>`);
-  const section = parseRegistered(venue, html, undefined, batchDToday, batchDCheckedAt).sections[0];
+    `<p>Ladda batterierna i vår uppvärmda pool</p><button>Boka spaentré</button>` +
+    `<div id="spaSectionFour"><div class="editorial-card"><div class="inner">` +
+    `<h3>Öppettider</h3><p>Måndag-fredag: 14.30-22.00<br>Lördag-söndag: 09.00-22.00</p>` +
+    `<h4>Slottider 2-2,5 h</h4><p>Måndag–fredag<br>14.30–16.30 | 17.00–19.30 | 19.30–22.00</p>` +
+    `<p>Lördag–söndag<br>09.00–11.30 | 12.00–14.30 | 14.30–16.30 | 17.00–19.30 | 19.30–22.00</p>` +
+    `<p>Åldersgräns från 16 år i sällskap av vuxen.</p><h4>Barnspa</h4><p>Lördag–söndag: 09.00–11.30</p></div></div></div>`);
+  const read = page => parseRegistered(venue, page, undefined, batchDToday, batchDCheckedAt).sections[0];
+  const section = read(html);
   const [group] = section.hours;
-  assert.deepEqual(hoursFor(section, group, "2026-12-14"), [{ start: 870, end: 1320 }]);
-  assert.deepEqual(hoursFor(section, group, "2026-12-19"), [{ start: 540, end: 1320 }]);
+  assert.equal(section.reservationOnly, true);
+  assert.equal(group.weeklyBookingSlots, true);
+  assert.deepEqual(group.week[0].map(({ start, end }) => [start, end]), [[870, 990], [1020, 1170], [1170, 1320]]);
+  assert.equal(group.week[5].length, 5);
+  assert.ok(group.week.flat().every(slot => slot.restricted && slot.publicBookable));
+  assert.deepEqual(group.notes, ["Barnspa bokas separat lördag och söndag 09:00–11:30."]);
+  assert.throws(() => read(html.replace("Boka spaentré", "Boka middag")), /booking timetable/u);
+  assert.throws(() => read(html.replace("17.00–19.30", "16.00–18.30")), /published spa day/u);
 });
 
 test("Batch D: Vana Spa Snäckviken splits overnight Friday and Saturday hours", async () => {

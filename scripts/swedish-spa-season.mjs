@@ -1,5 +1,6 @@
 import { skellefteaDaySpa } from "./vana-skelleftea-day-spa.mjs";
 import { borlangeDaySpa } from "./vana-borlange-day-spa.mjs";
+import { kirunaDaySpa } from "./vana-kiruna-day-spa.mjs";
 import { normal, parseWeek } from "./stockholm.mjs";
 import { addDays, holidayDates, weekday } from "../src/availability.ts";
 import { bookingHidden, weekdays, minutes, clockRanges, dateOf, lines, heading, addOverride, publicHolidays, emptyWeek, makeGroup, poolHoursWithin, fullClock, isoWeekStart, eslovClock } from "./swedish-timetable.mjs";
@@ -423,7 +424,7 @@ function parseVanaSpa($, venue, source, today, _supportingPage, previousSection)
   // and the spa page invites walk-ins ("Kom förbi för en avkopplande
   // spadag"). No live slot inventory is published on those pages.
   return skellefteaDaySpa($, venue, source, today, previousSection, group, exceptions) ??
-    { hours: [borlangeDaySpa($, venue, source, group) ?? group], exceptions };
+    { hours: [borlangeDaySpa($, venue, source, group) ?? kirunaDaySpa($, venue, source, group) ?? group], exceptions };
 }
 
 function parseElementsGoteborg($, venue, source, today, faq, prior) {
