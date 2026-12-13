@@ -28747,6 +28747,29 @@
   },
   {
     "id": "hammarhallens-simhall",
+    "visitPages": [
+      {
+        "url": "https://webb.nordmaling.se/aktiv/idrott-motion-och-friluftsliv/idrottsanlaggningar-och-hallar/hammarhallen-sim--och-sporthall",
+        "title": "Säkerhet och skåp i Hammarhallen",
+        "rules": [
+          {
+            "selector": "main li:contains('skåp som låses med hänglås')",
+            "pattern": "I omklädningsrummen har vi skåp som låses med hänglås[.]",
+            "text": "Skåpen i omklädningsrummet låses med hänglås."
+          },
+          {
+            "selector": "main li:contains('Barn under 9 år måste alltid')",
+            "pattern": "^Barn under 9 år måste alltid, oavsett simkunnighet, ha sällskap av en simkunnig vuxen[.]$",
+            "text": "Barn under 9 år behöver alltid ha en simkunnig vuxen med sig."
+          },
+          {
+            "selector": "main li:contains('För att bada utan vuxen ska man vara 9 år')",
+            "pattern": "För att bada utan vuxen ska man vara 9 år eller gå i årskurs 3, samt vara simkunnig[.]",
+            "text": "Se Hammarhallens simkunnighetskrav innan ett barn badar utan vuxen."
+          }
+        ]
+      }
+    ],
     "name": "Hammarhallens simhall",
     "operator": "Nordmalings kommun",
     "municipalityCode": "2401",
@@ -61884,6 +61907,7 @@
       }
     ],
     "spaDayHours": {
+      "reviewedThrough": "2026-12-31",
       "match": "Öppettider för daggäster:",
       "seasons": [
         {
