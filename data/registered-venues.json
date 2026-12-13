@@ -4842,6 +4842,19 @@
           }
         ]
       }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-gym",
+        "title": "Anpassad parkering vid Sundbybergs simhall",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^parkeringsplats för personer med nedsatt rörelseförmåga$",
+            "text": "Anpassad parkering för personer med nedsatt rörelseförmåga finns."
+          }
+        ]
+      }
     ]
   },
   {
@@ -16259,7 +16272,20 @@
         "preview": "https://www.trelleborg.se/app/uploads/2020/05/anderslovsfriluftsbadovanweb-768x512.jpg",
         "caption": "Anderslövs friluftsbad sett ovanifrån"
       }]
-    }]
+    }],
+    "visitPages": [
+      {
+        "url": "https://www.trelleborg.se/uppleva-gora/idrott-motion-och-friluftsliv/simhallar-badhus/anderslovs-friluftsbad/",
+        "title": "Tillgänglighet på Anderslövs friluftsbad",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Friluftsbadet är tillgänglighetsanpassat med ramp ner i 25-metersbassängen, två tillgänglighetsanpassade omklädningsrum, badrullstol, plattor runt bassängerna och handikapparkeringsplatser[.]$",
+            "text": "Ramp ner i 25-metersbassängen, badrullstol och två tillgänglighetsanpassade omklädningsrum finns."
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "arcusbadet",
@@ -45926,7 +45952,19 @@
         "label": "Spa"
       }
     ],
-    "hoursUrl": "https://marholmen.se/marholmen-spa/"
+    "hoursUrl": "https://marholmen.se/marholmen-spa/",
+    "amenitiesPages": [
+      {
+        "url": "https://marholmen.se/marholmen-spa/spa-forhallningsregler/",
+        "selector": ".content-block-container li:contains('Mat och dryck från spamenyn')",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Mat och dryck från spamenyn kan åtnjutas vid ett av borden i spat dock ej i poolerna, bastun, fotbaden, solrummet eller IR-stolarna[.]$"
+        }
+      }
+    ]
   },
   {
     "id": "sankt-jorgen-park-spa",
@@ -62814,6 +62852,14 @@
     "amenitiesPages": [
       {
         "url": "https://helsingborg.se/uppleva-och-gora/kallbadhus/palsjobaden/",
+        "selector": "main .c-accordion__item__content p:contains('utan att passera trappsteg')",
+        "accessibilityGuide": {
+          "pattern": "^Du kan ta dig runt i våra lokaler utan att passera trappsteg eller andra hinder[.]",
+          "summary": "Stegfritt inne i badhuset."
+        }
+      },
+      {
+        "url": "https://helsingborg.se/uppleva-och-gora/kallbadhus/palsjobaden/",
         "keys": [
           "sauna",
           "cafe"
@@ -62825,6 +62871,17 @@
       }
     ],
     "visitPages": [
+      {
+        "url": "https://helsingborg.se/uppleva-och-gora/kallbadhus/palsjobaden/",
+        "title": "Tillgänglighet från omklädningsrum till havsbad",
+        "rules": [
+          {
+            "selector": "main .c-accordion__item__content p",
+            "pattern": "^När du tar dig från våra omklädningsrum till bryggan kan framkomligheten vara svår[.].*Vi kan inte erbjuda besöksduschrullstol eller lyftanordning för att komma i och ur vattnet[.]$",
+            "text": "Vägen till badbryggan kan vara svår att ta sig fram på. Det finns ingen vattenlift eller duschrullstol."
+          }
+        ]
+      },
       {
         "url": "https://helsingborg.se/uppleva-och-gora/kallbadhus/palsjobaden/",
         "title": "Badregler och entré på Pålsjöbaden",

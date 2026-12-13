@@ -78,7 +78,7 @@ test("Sundbyberg pool widgets cannot advertise play through a dated swim closure
     "<div><header><h2>" + title + "</h2></header>" + (i === 0 ? swim : openingSlot("Tisdag 15 december", "06.30-20.30")) + "</div>").join("");
   const poolSlot = (day, title) => '<li class="date"><span class="date-text">' + day
     + '</span><div class="right"><div class="times"><span>' + title + '</span><span class="date-time">Klockan 06.30-20.30</span></div></div></li>';
-  const pools = '<main><h2>Undervisningsbassäng</h2><p>Bassängen är 17 meter lång.</p>'
+  const pools = '<main><h2>Undervisningsbassäng</h2><p>Bassängen är 17 meter lång.</p><ul><li>Djup 70–90 centimeter.</li></ul>'
     + '<div class="sv-se-soleil-openingHours-week" id="lek"><h2>Lek i undervisningsbassängen</h2><ul>'
     + poolSlot("Tisdag 15 december", "Lek") + poolSlot("Onsdag 16 december", "Ingen lek")
     + poolSlot("Torsdag 17 december", "Lek") + "</ul></div></main>";
@@ -88,6 +88,7 @@ test("Sundbyberg pool widgets cannot advertise play through a dated swim closure
   const rows = new Map([[home, "<main>Simhall och gym</main>"], [home + "/oppettider", "<main>" + configHours + "</main>"], [home + "/bassanger", pools]]);
   const facilities = await run(async url => rows.get(url) ?? "", undefined, stamp);
   const section = facilities.find(facility => facility.id === "sundbybergs-simhall").sections[0];
+  assert.deepEqual(section.pools.find(p => p.name === "Undervisningsbassäng").depth, [0.7, 0.9]);
   const windows = section.schedules[0].windows.map(({ date, start, end, activities }) => [date, start, end, activities[0]]);
   assert.deepEqual(windows, [
     ["2026-12-15", 390, 930, "Lek"], ["2026-12-16", 390, 720, "Ingen lek"],

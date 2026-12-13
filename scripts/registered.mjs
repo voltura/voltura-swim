@@ -9874,8 +9874,14 @@ function sundbybergPoolDetails($, section, source, today, checkedAt) {
     const peak = seasonal?.match(/upp till (\d{1,2}(?:,\d+)?) (?:varmt )?grader/iu);
     const min = water && Number(water[1].replace(",", "."));
     const max = peak ? Number(peak[1].replace(",", ".")) : min;
+    const measured = rows.map(row => row.match(/^Djup (\d{2,3})\s*[-–]\s*(\d{2,3}) centimeter[.]?$/iu)).filter(Boolean);
+    const depth = measured.length === 1 ? measured[0].slice(1).map(cm => Number(cm) / 100) : undefined;
     pools.push({ name: title, kind, ...(length && { length: Number(length[1]) }),
-      ...(min > 0 && max >= min && max <= 45 && { temperature: [min, max] }) });
+      ...(min > 0 && max >= min && max <= 45 && { temperature: [min, max] }),
+      ...(depth && depth[0] > 0 && depth[0] <= depth[1] && depth[1] <= 5 && { depth }) });
+    if (title === "Multibassäng" && rows.some(row => /^Golvet kan höjas och sänkas, så djupet varierar[.]$/iu.test(row))) {
+      notes.push("Multibassängen har höj- och sänkbart golv.");
+    }
     if (seasonal) notes.push(title + " – " + seasonal);
     if (title === "Barnbassäng (regnbågsbassängen)" && rows.some(row => /under våra ordinarie öppettider/iu.test(row))
       && rows.some(row => /med medföljande vuxen/iu.test(row))) {
@@ -18734,7 +18740,8 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           }
           if (accessibilityGuide || reviewedMap?.accessibility) applyAccessibilityGuide(section, prior, url, stamp, confirmed?.guide);
         }
-        if (venue.id === "grand-hotel-nordic-spa") {
+        // Date-only booking rows require a dedicated card and Hours view before activation.
+        if (venue.id === "grand-hotel-nordic-spa" && venue.grandHotelDatedSpaPreview === true) {
           await collectGrandDaySpa(section, prior, today, stamp, fetchOfficial, trySource);
         }
         if (venue.id === "sydpoolen") {

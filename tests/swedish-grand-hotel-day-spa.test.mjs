@@ -57,3 +57,21 @@ test("Grand Hôtel date rollover: refuse redirects and preserve exact failed dat
   assert.ok(updated.hours.every(h=>h.facilityOnly && h.validFrom===h.validTo));
   assert.equal(updated.reservationOnly,true);
 });
+
+test("Grand Hôtel date-only prototype cannot change current visitor display before rollout", async()=>{
+  const { importRegistered } = await import("../scripts/registered.mjs");
+  const url="https://grandhotel.se/spa-fitness/dagspa";
+  const opening='<main><h1>Dagspa</h1><h2>SPAENTRÉ: NORDISKA BADET DE LUXE</h2></main>';
+  let bookedProductQueries=0;
+  const get=async u=>{
+    if(u.startsWith(grandDaySpaProduct)){bookedProductQueries++;return html("08:00","11:00");}
+    if(u.startsWith("https://grandhotel.se/"))return opening;
+    throw Error("offline");
+  };
+  const subset=async (u,f)=> u==="Grand Hôtel Nordic Spa & Fitness"||u.startsWith("https://grandhotel.se/")||u.startsWith(grandDaySpaProduct)?safe(u,f):undefined;
+  const facilities=await importRegistered(get,subset,{facilities:[]},original,today);
+  const section=facilities.find(f=>f.id==="grand-hotel-nordic-spa").sections[0];
+  assert.equal(bookedProductQueries,0);
+  assert.deepEqual(section.hours,[]);
+  assert.equal(section.reservationOnly,true);
+});
