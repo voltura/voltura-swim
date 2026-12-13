@@ -1458,7 +1458,7 @@ test("Huddingehallen refreshes the basin list separately from opening hours", as
   const parse = (page, stamp, prior) => parseRegistered(venue, opening, page, "2026-12-03", stamp, undefined, prior).sections[0];
   const first = parse(facts, "2026-12-03T08:00:00Z");
   assert.deepEqual(first.pools, [{ name: "25-metersbassäng", kind: "lap", length: 25, lanes: 8, temperature: [27, 27] },
-    { name: "Hoppbassäng", kind: "diving", temperature: [27, 27] }, { name: "Bubbelpool", kind: "leisure", temperature: [37, 37] }]);
+    { name: "Hoppbassäng", kind: "diving", temperature: [27, 27], depth: [3.5, 3.5] }, { name: "Bubbelpool", kind: "leisure", temperature: [37, 37] }]);
   assert.equal(first.amenities.hotTub.available, true);
   assert.equal(first.amenities.divingTower, undefined);
   assert.ok(first.visit.notes.some(note => /16 år/u.test(note)));
