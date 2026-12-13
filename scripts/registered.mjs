@@ -18271,7 +18271,7 @@ function vadstenaChristmas($, source, today, hours, prior) {
   if (today > end || $('link[rel="canonical"]').attr("href") !== source.url ||
       source.url !== "https://www.vadstena.se/kultur-fritid/sportanlaggningar/simhall/") return {};
   const head = $("h2").filter((_, node) => /^Avvikande öppettider 17\/12\s*[-–]\s*12\/1$/u.test(normal($(node).text())));
-  const updated = $("time[datetime]").filter((_, el) => /^Senast uppdaterad:/u.test(normal($(el).parent().text()))).attr("datetime");
+  const updated = $("time[datetime]").filter((_, el) => normal($(el).parent().text()).startsWith("Senast uppdaterad:")).attr("datetime");
   if (head.length !== 1 || !/^2026-12-\d{2}T/u.test(updated ?? "")) {
     if (prior?.hours?.some(group => group.label === "Jullovsbad" && group.validTo === end)) {
       throw new Error("Missing previously verified Vadstena Christmas timetable");

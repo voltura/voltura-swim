@@ -1531,9 +1531,20 @@
     "location": [62.4994, 16.170494],
     "contact": { "phone": "0691-25 07 91" },
     "pools": [
-      { "name": "Simbassängen", "kind": "lap", "length": 25 },
-      { "name": "Småbarnspoolerna", "kind": "leisure" },
-      { "name": "Varmpoolen", "kind": "leisure" }
+      {
+        "name": "Simbassängen",
+        "kind": "lap",
+        "length": 25,
+        "width": 8
+      },
+      {
+        "name": "Småbarnspoolerna",
+        "kind": "leisure"
+      },
+      {
+        "name": "Varmpoolen",
+        "kind": "leisure"
+      }
     ],
     "amenities": ["sauna", "gym"],
     "visit": {
@@ -5721,7 +5732,14 @@
       {
         "name": "25 m",
         "length": 25,
-        "kind": "lap"
+        "kind": "lap",
+        "width": 10
+      },
+      {
+        "name": "Barnbassängen med plaskdel",
+        "kind": "leisure",
+        "length": 13,
+        "width": 7
       }
     ],
     "amenities": [
@@ -7652,6 +7670,17 @@
   },
   {
     "id": "robertsfors-badhus",
+    "visitPages": [{
+      "url": "https://www.robertsfors.se/upplevaochgora/idrottmotionochfriluftsliv/idrottsanlaggningar/badhus.868.html",
+      "title": "Badhusets bassäng",
+      "selector": "main p, main li",
+      "rules": [
+        {
+          "pattern": "2[,.]40\\s*(?:meter|m\\b)",
+          "text": "Bassängen har en höj- och sänkbar botten på ena halvan, ned till 2,40 m."
+        }
+      ]
+    }],
     "closureUnavailableAmenities": ["classes", "cafe", "accessible"],
     "amenitiesPages": [
       {
@@ -7678,7 +7707,8 @@
       {
         "name": "Simbassäng",
         "kind": "lap",
-        "length": 16.5
+        "length": 16.5,
+        "width": 8
       }
     ],
     "amenities": [
@@ -18159,7 +18189,16 @@
         "Barnbassäng": "Det finns en 25-meters simbassäng och en 25-meters barnbassäng"
       }
     },
-    "amenitiesPages": [
+    "amenitiesPages": [{
+      "url": "https://atransturist.se/gora/bad/",
+      "selector": "p:contains(\"anordnar årligen simskola under sommaren\")",
+      "keys": [
+        "classes"
+      ],
+      "evidence": {
+        "classes": "Ätrans Turist & Fritid anordnar årligen simskola under sommaren för barn från 6 år"
+      }
+    },
       {
         "url": "https://atransturist.se/gora/bad/",
         "keys": ["sauna", "cafe"],
@@ -21375,6 +21414,17 @@
   },
   {
     "id": "skultunabadet",
+    "visitPages": [{
+      "url": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/skultunabadet.html",
+      "title": "Besöksregler på utebadet",
+      "selector": "main p, main li",
+      "rules": [
+        {
+          "pattern": "(?:inga|inte) badvakter",
+          "text": "Badet är obevakat. Badvärdarna hjälper besökare men är inte badvakter."
+        }
+      ]
+    }],
     "visit": {
       "notes": [
         "Simbassängen är 25 × 12,5 meter och 1,2–1,8 meter djup.",
@@ -22184,7 +22234,8 @@
         "temperature": [
           28,
           28
-        ]
+        ],
+        "width": 5
       },
       {
         "name": "Barnbassängen",
@@ -23122,7 +23173,12 @@
           29,
           29
         ],
-        "kind": "lap"
+        "kind": "lap",
+        "width": 7,
+        "depth": [
+          0.7,
+          1.4
+        ]
       }
     ],
     "amenities": [
@@ -44684,7 +44740,8 @@
       {
         "name": "Motionsbassäng",
         "kind": "lap",
-        "length": 25
+        "length": 25,
+        "width": 8
       }
     ],
     "photoSources": [
@@ -54864,6 +54921,16 @@
   },
   {
     "id": "steam-hotel-voltage-lounge",
+    "amenitiesPages": [{
+      "url": "https://www.steamhotel.se/voltage-lounge-spa/",
+      "selector": ".awb-imageframe-caption p:contains(\"I pool cluben serveras\")",
+      "keys": [
+        "cafe"
+      ],
+      "evidence": {
+        "cafe": "I pool cluben serveras fräscha rätter, snacks och något litet att dela"
+      }
+    }],
     "spaAmenityPages": [
       {
         "url": "https://www.steamhotel.se/voltage-lounge-spa/",
@@ -57738,6 +57805,14 @@
       },
       {
         "name": "Mineralpool",
+        "kind": "leisure",
+        "temperature": [
+          35,
+          35
+        ]
+      },
+      {
+        "name": "Ytterligare utomhuspool",
         "kind": "leisure"
       }
     ],
@@ -59373,6 +59448,16 @@
   },
   {
     "id": "stufvenas-gastgifveri-spa",
+    "amenitiesPages": [{
+      "url": "https://www.stufvenas.se/spa/babysim/",
+      "selector": "p:contains(\"Vi erbjuder babysim/simskola för barn från fyra månader\")",
+      "keys": [
+        "classes"
+      ],
+      "evidence": {
+        "classes": "Vi erbjuder babysim/simskola för barn från fyra månader och uppåt med våra utbildade instruktörer"
+      }
+    }],
     "spaAmenityPages": [
       {
         "url": "https://www.stufvenas.se/spa/",
@@ -59410,7 +59495,11 @@
     ],
     "pools": [
       {
-        "name": "Uppvärmd pool",
+        "name": "Uppvärmd inomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Uppvärmd utomhuspool",
         "kind": "leisure"
       }
     ],
@@ -62881,6 +62970,11 @@
         "temperature": [
           32,
           32
+        ],
+        "width": 6,
+        "depth": [
+          1.3,
+          1.3
         ]
       },
       {
@@ -62890,6 +62984,11 @@
         "temperature": [
           32,
           32
+        ],
+        "width": 4,
+        "depth": [
+          1.2,
+          1.45
         ]
       }
     ],
