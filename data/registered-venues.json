@@ -19433,6 +19433,24 @@
   },
   {
     "id": "kristiansborgsbadet",
+    "visitPages": [
+      {
+        "url": "https://www.actic.se/hitta-gym/gym-i-vasteras/vasteras-kristiansborgsbadet/bad/",
+        "title": "Badregler på Kristiansborgsbadet",
+        "rules": [
+          {
+            "selector": ".page-component-accordion-item-content li",
+            "pattern": "^Åldersgräns på 16 år samt krav på simkunnighet för att nyttja badet \\(simkunnig anses den vara som kan simma 200 meter\\)$",
+            "text": "För vanligt bad behöver du vara minst 16 år och kunna simma 200 meter."
+          },
+          {
+            "selector": ".page-component-accordion-item-content li",
+            "pattern": "^Badet är obevakat och ingen badvärd finns i simhallen$",
+            "text": "Badet är obevakat och det finns ingen badvärd i simhallen."
+          }
+        ]
+      }
+    ],
     "acticLaneCalendar": {
       "url": "https://www.actic.se/hitta-gym/gym-i-vasteras/vasteras-kristiansborgsbadet/",
       "center": 32,
