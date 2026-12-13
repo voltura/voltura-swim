@@ -61604,6 +61604,33 @@
   },
   {
     "id": "kiviks-hotell-spa",
+    "visitPages": [
+      {
+        "url": "https://kivikshotell.se/poolaktiviteter/",
+        "title": "Aquakurser våren 2027",
+        "selector": "html:has(head link[rel=canonical][href=\"https://kivikshotell.se/poolaktiviteter/\"]) [data-id='7a8193a'] p",
+        "requiredText": "^Terminsstart januari 2027:$",
+        "validTo": "2027-05-07",
+        "rules": [
+          {
+            "pattern": "^Pris: 2 550 kr, 15 ggr$",
+            "text": "Aquakurserna för vårterminen 2027 kostar 2 550 kr för 15 gånger. Se kurssidan för tider och lediga platser."
+          }
+        ]
+      },
+      {
+        "url": "https://kivikshotell.se/familjespat/",
+        "title": "Familjespa och lovspa",
+        "selector": "html:has(head link[rel=canonical][href=\"https://kivikshotell.se/familjespat/\"]) [data-id='616eb6b2'] p",
+        "requiredText": "^[(]Från 6 år, behandlingar från 8 år[)]$",
+        "rules": [
+          {
+            "pattern": "^Tillgång till Spa 13:00-16:00$",
+            "text": "På annonserade familje- och lovspadagar välkomnas barn från 6 år. Tillgång till poolområdet kl. 13.00–16.00. Se operatörens program för datum."
+          }
+        ]
+      }
+    ],
     "name": "Kiviks Hotell Spa",
     "hotel": "Kiviks Hotell",
     "operator": "Kiviks Hotell",
@@ -61661,6 +61688,16 @@
       "relaxArea"
     ],
     "spaAmenityPages": [
+      {
+        "url": "https://kivikshotell.se/poolaktiviteter/",
+        "selector": "html:has(head link[rel=canonical][href=\"https://kivikshotell.se/poolaktiviteter/\"]) [data-id='7a8193a'] p",
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "Aquaträningen på Kiviks Hotell är en modern form av vattengympa"
+        }
+      },
       {
         "url": "https://kivikshotell.se/gym/",
         "keys": ["gym"],
