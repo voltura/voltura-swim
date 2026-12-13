@@ -54139,6 +54139,17 @@
   {
     "id": "copperhill-level-spa",
     "visitPages": [
+      {
+        "url": "https://www.copperhill.se/spa/spabehandlingar/",
+        "title": "Vad som ingår i en spabehandling",
+        "rules": [
+          {
+            "selector": "p:contains('När du bokar en spabehandling ingår spaentré')",
+            "pattern": "^När du bokar en spabehandling ingår spaentré en timme före och en timme efter din behandling, samt lån av badrock, handduk, tofflor och tillgång till gymmet[.]$",
+            "text": "Behandlingen inkluderar spaentré en timme före och en timme efter, lån av badrock, handduk och tofflor samt tillgång till gymmet."
+          }
+        ]
+      },
   {
         "url": "https://copperhill.try.be/offerings/categories/68edf6f40912bba08b034b28/spa-entrance",
         "linkedFrom": "https://www.copperhill.se/spa/dagspa-spapaket/",
