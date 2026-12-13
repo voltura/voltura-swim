@@ -274,12 +274,13 @@ test("Starby publishes Sun-Mon 09-19, Tue-Thu 12-19, Fri-Sat 09-21 from the FAQ"
   assert.deepEqual(weekOf(section)[6], [{ start: 540, end: 1140 }]);
 });
 
-test("Hooks publishes the day-guest window 09:00-20:00 (staffed reception hours)", () => {
-  const html = `<p>Hooks Herrgård Spa &amp; Fitness har öppet kl. 7.00-20.00, spareceptionen är bemannad `
-    + `9.00-20.00 (till kl 23.00 vid kvällsspa).</p>`;
-  const section = read("hooks-herrgard-spa", html);
-  assert.deepEqual(weekOf(section)[0], [{ start: 540, end: 1200 }]);
-  assert.deepEqual(weekOf(section)[6], [{ start: 540, end: 1200 }]);
+test("Hooks does not publish staffed reception hours as public spa sessions", () => {
+  const opening = "<main><h1>Dagspa</h1><p>Spaupplevelse över dagen</p></main>";
+  const reception = "<main><p>Hooks Herrgård Spa &amp; Fitness har öppet kl. 7.00-20.00, spareceptionen är bemannad 9.00-20.00.</p></main>";
+  const section = read("hooks-herrgard-spa", opening, reception);
+  assert.deepEqual(section.hours, []);
+  assert(section.reservationOnly);
+  assert(section.booking.length > 0);
 });
 
 test("Fågelbro publishes separate prebooked sessions for non-hotel guests", () => {
