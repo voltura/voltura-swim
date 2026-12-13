@@ -14108,5 +14108,27 @@
       },
       "cover": true
     }
+  ],
+  "emmaboda-simhall": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Emmaboda_Bad_och_tr%C3%A4ningscenter_01.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Emmaboda_Bad_och_tr%C3%A4ningscenter_01.jpg/330px-Emmaboda_Bad_och_tr%C3%A4ningscenter_01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Emmaboda_Bad_och_tr%C3%A4ningscenter_01.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Bernt Fransson",
+      "caption": "Entrén till Emmaboda bad- och träningscenter, februari 2019.",
+      "license": {"name": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"},
+      "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Emmaboda_Bad_och_tr%C3%A4ningscenter_02.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Emmaboda_Bad_och_tr%C3%A4ningscenter_02.jpg/330px-Emmaboda_Bad_och_tr%C3%A4ningscenter_02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Emmaboda_Bad_och_tr%C3%A4ningscenter_02.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Bernt Fransson",
+      "caption": "Emmaboda bad- och träningscenter sett från sidan, februari 2019.",
+      "license": {"name": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"},
+      "cover": false
+    }
   ]
 }
