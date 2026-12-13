@@ -11306,6 +11306,31 @@
           "caption": "Bad vid Motala simhall"
         }]
       }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.motala.se/uppleva-och-gora/motala-simhall/relaxen/",
+        "title": "Privat bokning av Relaxen i Motala simhall",
+        "selector": "main h1",
+        "requiredText": "^Relaxen i simhallen$",
+        "rules": [
+          {
+            "selector": "main .block-textblock-inner:has(> h2:contains('Hyr Relaxen')) > p:contains('Maximalt antal deltagare')",
+            "pattern": "^På söndagar är Relaxen öppen endast för bokningar\\..*från 10 år i målsmans sällskap\\. Maximalt antal deltagare är 20 personer\\.$",
+            "text": "Söndagar är Relaxen endast öppen för privat bokning, högst 20 deltagare. För barnkalas gäller från 10 år i målsmans sällskap."
+          },
+          {
+            "selector": "main .block-textblock-inner:has(> h2:contains('Hyr Relaxen')) > p:has(a[href='mailto:simhallen@motala.se']):contains('655 kronor per timme')",
+          "pattern": "^Tid: klockan 10[.]00-14[.]00, gästerna ska ha lämnat lokalen klockan 14[.]00$",
+            "text": "Ordinarie söndagsuthyrning 10.00–14.00 kostar 655 kr per timme. Gästerna ska ha lämnat Relaxen kl. 14.00."
+          },
+          {
+            "selector": "main .block-textblock-inner:has(> h2:contains('Hyr Relaxen')) > p:contains('köpa till entrébiljett')",
+            "pattern": "^Observera att du måste köpa till entrébiljett till simhallen om ni i samband med kalaset vill bada i stora eller lilla bassängen\\.$",
+            "text": "Bad i stora eller lilla bassängen vid kalas kräver separat badentré."
+          }
+        ]
+      }
     ]
   },
   {
