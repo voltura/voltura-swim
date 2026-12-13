@@ -38163,6 +38163,27 @@
   },
   {
     "id": "lidhults-simhall",
+    "visitPages": [
+      {
+        "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/boka-scen-arena-och-sporthallar",
+        "title": "Privat hyra i Lidhult",
+        "rules": [
+          {
+            "selector": "#svid12_bc9d2d719b8dbf40db561c p",
+            "pattern": "^Lidhults simhall är bokningsbar alla dagar i veckan[.] Vid bokning lördag eller söndag skall bokning ske senast på torsdagen",
+            "text": "Privat hyra kan bokas alla dagar. Helgbokning måste göras senast samma torsdag."
+          },
+          {
+            "selector": "#svid12_bc9d2d719b8dbf40db561c p",
+            "pattern": "^Privatperson folkbokförd i Ljungby kommun.{0,70} Privatperson: 250 kr.{0,100} Privatperson folkbokförd i annan kommun än Ljungby.{0,110} Privatperson: 500 kr",
+            "text": "Privat hyra för privatpersoner kostar 250 kr för Ljungbybor och 500 kr för övriga. Det är inte priset för badentré.",
+            "lineCount": 8
+          }
+        ],
+        "selector": "main h2:contains(\"Hyra Lidhults simhall\")",
+        "requiredText": "^Hyra Lidhults simhall$"
+      }
+    ],
     "name": "Lidhults simhall",
     "municipalityCode": "0781",
     "operator": "Ljungby kommun",
@@ -38200,6 +38221,27 @@
   },
   {
     "id": "ryssby-simhall",
+    "visitPages": [
+      {
+        "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/boka-scen-arena-och-sporthallar",
+        "title": "Privat hyra i Ryssby",
+        "rules": [
+          {
+            "selector": "#svid12_bc9d2d719b8dbf40db561d p",
+            "pattern": "^Ryssbys simhall är bokningsbar måndag[-–]fredag[.] Under skolans tider är bokningen starkt begränsad[.]",
+            "text": "Privat hyra kan bokas måndag–fredag, med begränsningar under skoltid."
+          },
+          {
+            "selector": "#svid12_bc9d2d719b8dbf40db561d p",
+            "pattern": "^Privatperson folkbokförd i Ljungby kommun.{0,70} Privatperson: 250 kr.{0,100} Privatperson folkbokförd i annan kommun än Ljungby.{0,110} Privatperson: 500 kr",
+            "text": "Privat hyra för privatpersoner kostar 250 kr för Ljungbybor och 500 kr för övriga. Det är inte priset för badentré.",
+            "lineCount": 8
+          }
+        ],
+        "selector": "main h2:contains(\"Hyra Ryssbys simhall\")",
+        "requiredText": "^Hyra Ryssbys simhall$"
+      }
+    ],
     "name": "Ryssby simhall",
     "municipalityCode": "0781",
     "operator": "Ljungby kommun",
@@ -38612,7 +38654,24 @@
   },
   {
     "id": "vasterviks-simhall",
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://www.vastervik.se/Uppleva-och-gora/Idrott-motion-och-friluftsliv/Simhall-badhus/trivselregler/",
+        "title": "Trivsel och säkerhet i Västerviks simhall",
+        "rules": [
+          {
+            "selector": "main li:contains('för detta behöver du ett hänglås')",
+            "pattern": "^Lås in dina värdesaker i ett skåp, för detta behöver du ett hänglås[.] Hänglås finns att köpa i kassan[.]$",
+            "text": "Ta med hänglås till skåpet eller köp ett i kassan."
+          },
+          {
+            "selector": "main li:contains('Barn som inte kan simma får aldrig')",
+            "pattern": "^Barn som inte kan simma får aldrig vistas i någon bassäng utan att du som vuxen badar",
+            "text": "Barn som inte kan simma ska ha en vuxen med sig i vattnet."
+          }
+        ]
+      },
+      {
       "url": "https://www.vastervik.se/Uppleva-och-gora/Idrott-motion-och-friluftsliv/Simhall-badhus/trivselregler/",
       "title": "Entréregler för Västerviks simhall",
       "rules": [{
@@ -43990,6 +44049,22 @@
   {
     "id": "hede-simhall",
     "visitPages": [
+      {
+        "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/simhallen-i-hede.html",
+        "title": "Så betalar du och badar själv i Hede",
+        "rules": [
+          {
+            "selector": "main p:contains('Betala med Swish eller kontanter')",
+            "pattern": "^Simhallen ligger vid skolan i Hede[.] Betala med Swish eller kontanter[.]$",
+            "text": "Betala med Swish eller kontanter."
+          },
+          {
+            "selector": "main p:contains('Åldersgräns för barn som besöker badhuset ensamma')",
+            "pattern": "Åldersgräns för barn som besöker badhuset ensamma [(]utan simkunnig vuxen[)] är 12 år[.] Barnet ska ha gått ut årskurs 5 och vara godkänd i simtestet på minst 150 meter bröstsim och 50 meter ryggsim i följd[.]",
+            "text": "Barn som badar utan simkunnig vuxen måste vara minst 12 år, ha gått ut årskurs 5 och ha klarat simtestet: 150 meter bröstsim och 50 meter ryggsim i följd."
+          }
+        ]
+      },
       {
         "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/simhallen-i-hede.html",
         "title": "Ordningsregler och säkerhetsföreskrifter",
