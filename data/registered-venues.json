@@ -10647,6 +10647,17 @@
   },
   {
     "id": "nassjo-simhall",
+    "amenitiesPages": [{
+      "url": "https://nassjo.se/uppleva-och-gora/evenemang/evenemang/2026-11-26-lovaktivitet-bada-i-nassjo-simhall-23-december-9-januari.html",
+      "selector": "p:contains(\"Rutschkanan och 3:ans hopptorn kommer vara öppen\")",
+      "keys": [
+        "divingTower"
+      ],
+      "validTo": "2027-01-09",
+      "evidence": {
+        "divingTower": "Rutschkanan och 3:ans hopptorn kommer vara öppen"
+      }
+    }],
     "reviewedLapPoolLaneCounts": {
       "Stora bassängen": {
         "lanes": 6,
@@ -10694,7 +10705,18 @@
         ]
       }
     ],
-    "visitPages": [
+    "visitPages": [{
+      "url": "https://nassjo.se/uppleva-och-gora/evenemang/evenemang/2026-11-26-lovaktivitet-bada-i-nassjo-simhall-23-december-9-januari.html",
+      "title": "Lek och hopptorn under jullovet",
+      "selector": "p:contains(\"Rutschkanan och 3:ans hopptorn kommer vara öppen\")",
+      "validTo": "2027-01-09",
+      "rules": [
+        {
+          "pattern": "Rutschkanan och 3:ans hopptorn kommer vara öppen.*5:ans hopptorn och trampolinen öppnas när det finns möjlighet",
+          "text": "Under jullovets annonserade badtider: rutschkanan och 3-metershopptornet är öppna. 5-metershopptornet och trampolinen öppnar när det finns plats."
+        }
+      ]
+    },
       {
         "url": "https://nassjo.se/kultur-och-fritid/fritid/simhall/friskvardsaktiviteter.html",
         "title": "Relax och bubbelpool på Nässjö simhall",
@@ -48683,7 +48705,17 @@
   },
   {
     "id": "marholmen-spa",
-    "visitPages": [
+    "visitPages": [{
+      "url": "https://marholmen.se/om-marholmen/oppetider/",
+      "title": "Betalning på Marholmen",
+      "selector": "p:contains(\"Marholmen är helt kontantfritt\")",
+      "rules": [
+        {
+          "pattern": "^Marholmen är helt kontantfritt.*Vi tar emot kredit- eller betalkort och förskottsbetalning",
+          "text": "Marholmen tar inte kontanter. Betala med kort eller i förväg."
+        }
+      ]
+    },
       {
         "url": "https://guests.marholmen.se/package_categories/R9SDB042JT8H",
         "title": "Marholmens spa och måltid för två",
@@ -55238,6 +55270,20 @@
   },
   {
     "id": "satra-brunn-spa",
+    "visitPages": [{
+      "url": "https://satrabrunn.se/spa/spa-over-dagen/",
+      "title": "Förbokad spaentré utan paket",
+      "selector": "h2",
+      "requiredText": "^Spaentré\\s+295 kr/pers$",
+      "rules": [
+        {
+          "selector": "p:contains(\"Onsdag, Torsdag och Fredag\")",
+          "pattern": "^Onsdag, Torsdag och Fredag 13[.]00-20[.]00\\s+Söndagar 13[.]00-17[.]00$",
+          "lineCount": 2,
+          "text": "Förbokad spaentré: ons–fre 13.00–20.00 och sön 13.00–17.00, 295 kr. Det är inte allmänbadet."
+        }
+      ]
+    }],
     "spaAmenityPages": [
       {
         "url": "https://satrabrunn.se/spa/",
@@ -56906,6 +56952,14 @@
     "pools": [
       {
         "name": "Mareldspoolen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Meditationspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Bubbelpool",
         "kind": "leisure"
       }
     ],
