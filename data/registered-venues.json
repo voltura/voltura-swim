@@ -52327,6 +52327,32 @@
           "sauna",
           "gym"
         ]
+      },
+      {
+        "url": "https://www.steamhotel.se/voltage-lounge-spa/",
+        "selector": "p:contains('I pool cluben serveras fräscha rätter')",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "I pool cluben serveras fräscha rätter, snacks och något litet att dela"
+        }
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://booking.steamhotel.se/sv/extras/776a16c5-fc9b-4e14-82ab-b205ba4210bb",
+        "title": "Tillfällig ändring av inomhuspoolen",
+        "selector": "h1",
+        "requiredText": "^Voltage Lounge Pool Club [–-] Dagsentré exkl[.] gym$",
+        "validTo": "2026-12-14",
+        "rules": [
+          {
+            "selector": "p:contains('Inomhuspoolen på våning 7 är abonnerad den 14/12')",
+            "pattern": "^\\(Inomhuspoolen på våning 7 är abonnerad den 14/12 mellan 19:45[–-]22:30, fler pooler finns en våning ner\\)$",
+            "text": "14 december: Inomhuspoolen på våning 7 är abonnerad 19.45–22.30. Poolerna en våning ner berörs inte."
+          }
+        ]
       }
     ],
     "name": "The Steam Hotel – Voltage Lounge Pool Club",
