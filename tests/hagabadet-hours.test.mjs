@@ -44,10 +44,10 @@ test("Hagabadet keeps the specific booked venue, holiday dates and New Year clos
   assert(group.facilityOnly && !group.bookingSlots);
   assert.equal(parsed.exceptions.length,12);
   const section = { ...parsed, reservationOnly:true, notices:[], sources:{hours:source} };
-  assert.deepEqual(hoursFor(section,group,"2026-12-22"),[{start:420,end:1320}]);
+  assert.deepEqual(hoursFor(section,group,"2026-12-22"),[{start:420,end:1320,restricted:true,publicBookable:true}]);
   assert.deepEqual(hoursFor(section,group,"2027-01-01"),[]);
   assert.equal(parsed.closure.from, "2027-01-01");
-  assert.deepEqual(hoursFor(section,group,"2026-12-27"),[{start:600,end:1080}]);
+  assert.deepEqual(hoursFor(section,group,"2026-12-27"),[{start:600,end:1080,restricted:true,publicBookable:true}]);
   const future = parse(html,faq,"2027-01-24");
   assert.equal(future.exceptions.length,0);
   assert.equal(future.closure,undefined);

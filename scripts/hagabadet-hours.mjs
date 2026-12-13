@@ -30,7 +30,7 @@ const canonical = ($, url) => $('link[rel="canonical"]').length === 1 && $('link
 const hidden = "[hidden],[aria-hidden=true i],[inert],template,noscript";
 const rowClocks = value => {
   if (!clock.test(value)) throw new Error("Unrecognized Hagabadet clocks");
-  return clockRanges(value);
+  return clockRanges(value).map(interval => ({ ...interval, restricted: true, publicBookable: true }));
 };
 
 export function hagabadetHours($, venue, source, today, faq) {

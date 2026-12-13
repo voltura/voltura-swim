@@ -47866,6 +47866,31 @@
   },
   {
     "id": "paloma-pool-club-spa",
+    "visitPages": [
+      {
+        "url": "https://www.thedockhotel.se/paket/morning-getaway",
+        "title": "Morning Getaway med hotellfrukost",
+        "selector": ".container---main h1",
+        "requiredText": "^Morning Getaway$",
+        "rules": [{
+          "selector": ".container---main .accordion-content li",
+          "lineCount": 2,
+          "pattern": "^Hotellfrukost Spaentré mellan 10:00[–-]13:00$",
+          "text": "Morning Getaway inkluderar hotellfrukost och spaentré kl. 10.00–13.00. Kontrollera lediga tider vid bokning."
+        }]
+      },
+      {
+        "url": "https://www.thedockhotel.se/paket/day-spa",
+        "title": "Villkor för dagspa",
+        "selector": ".container---main h1",
+        "requiredText": "^Day Spa$",
+        "rules": [{
+          "selector": ".container---main .article p",
+          "pattern": "^Spaentrén inkluderar tillgång till hela spaområdet samt badrock, handduk och tofflor[.]",
+          "text": "Badrock, handduk och tofflor ingår i dagspaentrén."
+        }]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://www.thedockhotel.se/spa",
@@ -48003,6 +48028,18 @@
   {
     "id": "the-wellbox-linkoping",
     "visitPages": [
+      {
+        "url": "https://qualityhotelthebox.try.be/items/67d9769eecf134ad040fd6e2/50-mandagar-tisdagar",
+        "linkedFrom": "https://qualityhotelthebox.try.be/",
+        "title": "Rabatterad entré måndag och tisdag",
+        "selector": "h1",
+        "requiredText": "^50% Måndagar & Tisdagar$",
+        "rules": [{
+          "selector": "body:has(.prose p:contains('50% på entré till The Wellbox måndagar & tisdagar för externa gäster.')):has(span:contains('Lasts 2 hours')) span.text-xl.font-medium.text-gray-800",
+          "pattern": "^SEK 173[.]00$",
+          "text": "Måndags- och tisdagserbjudande för externa gäster: 173 kr för två timmar. Förbokas; kontrollera lediga tider."
+        }]
+      },
       {
         "url": "https://qualityhotelthebox.try.be/items/66e7ec44093ec7303a086063/spa-lunch",
         "title": "Spa & Lunch: tillgång till gym",
@@ -52024,6 +52061,32 @@
   },
   {
     "id": "mossebergs-kurort-spa",
+    "visitPages": [
+      {
+        "url": "https://mossebergskurort.se/spa/oppettider",
+        "title": "Mössebergs pooler",
+        "selector": "main h1",
+        "requiredText": "^KLIV IN I VÅR LUGNA VÄRLD$",
+        "rules": [{
+          "selector": "main p:has(>strong:contains('Pooler:'))",
+          "lineCount": 4,
+          "pattern": "^Det Grunda, varmpool Det Djupa, varmpool Bergskällorna, varma utomhuskällor Stora Blå[*], varmvattenbassäng$",
+          "text": "Utöver Stora Blå finns varmpoolerna Det Grunda och Det Djupa samt varma utomhuskällor i Bergskällorna."
+        }]
+      },
+      {
+        "url": "https://mossebergskurort.se/spa/friskvard",
+        "title": "Klippkort för spa och gym",
+        "selector": "main h1",
+        "requiredText": "^Så fungerar ditt friskvårdsbidrag$",
+        "rules": [{
+          "selector": "main p:has(>strong:contains('10 entréer till gym och spa')), main p:has(>strong:contains('10 entréer till gym och spa')) + p",
+          "lineCount": 3,
+          "pattern": "^10 entréer till gym och spa Pris: 3 000 kr Klippkortet är personligt och gäller måndag till torsdag i 12 månader från inköpsdatum[.]$",
+          "text": "Personligt klippkort med tio spa- och gymbesök kostar 3 000 kr, gäller måndag–torsdag i tolv månader."
+        }]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://mossebergskurort.se/spa/oppettider",
@@ -54327,6 +54390,28 @@
     "id": "strand-oland-the-treat-club",
     "visitPages": [
       {
+        "url": "https://strandoland.se/restauranter/poolbaren-the-treat-club/",
+        "title": "Poolbarens öppettider",
+        "selector": "h2",
+        "requiredText": "^The Treat Bar$",
+        "rules": [{
+          "selector": ".elementor-element-1c0d7c91:has(p:contains('För att besöka The Treat Bar behöver du ha bokad entré')) > p",
+          "pattern": "^Öppet varje dag 12[.]00[–-]22[.]00$",
+          "text": "Poolbaren The Treat Bar har öppet 12.00–22.00 för gäster med bokad entré till Club & Garden."
+        }]
+      },
+      {
+        "url": "https://strandoland.se/om-oss/fragor-och-svar/",
+        "title": "Bokningsvillkor för The Treat",
+        "selector": "h1",
+        "requiredText": "^Frågor och svar$",
+        "rules": [{
+          "selector": "main p",
+          "pattern": "The Treat Spa och The Treat Journey ingår inte automatiskt i entrén till Club & Garden, utan bokas separat[.]",
+          "text": "The Treat Spa och The Treat Journey bokas separat från Club & Garden."
+        }]
+      },
+      {
         "url": "https://strandoland.se/spa-wellness/",
         "title": "Club & Garden: separata badpass",
         "selector": "main h2",
@@ -55275,6 +55360,17 @@
             "text": "Dagspa med lunch ger två timmar i spaet inom kl. 09.00–12.00. Kontrollera exakt starttid vid bokning."
           }
         ]
+      },
+      {
+        "url": "https://www.skytteholm.se/nordic-spa-skytteholm/dagspa-frukost/",
+        "title": "Förbokat dagspa med frukost",
+        "selector": "main h1",
+        "requiredText": "^Dagspa med frukost vid Mälaren$",
+        "rules": [{
+          "selector": "main ul.check > li",
+          "pattern": "^2 timmar entré till Nordic Spa mellan kl[.] 09[.]00[–-]12[.]00$",
+          "text": "Dagspa med frukost ger två timmar i spaet inom kl. 09.00–12.00. Kontrollera exakt starttid vid bokning."
+        }]
       }
     ]
   },
@@ -55360,7 +55456,24 @@
   },
   {
     "id": "starby-spa",
+    "visitPages": [{
+      "url": "https://starbyhotell.se/spainformation/",
+      "title": "Tillgång till gym",
+      "selector": "main .pp-sub-heading > h2:contains('Finns det gym på Starby Spa?') + p",
+      "rules": [{
+        "pattern": "Tillgång till gym ingår även i vissa dagspapaket[.]",
+        "text": "Gym ingår i vissa dagspapaket. Kontrollera vad som ingår i din bokning."
+      }]
+    }],
     "spaAmenityPages": [
+      {
+        "url": "https://starbyhotell.se/spainformation/",
+        "selector": "main .pp-sub-heading > h2:contains('Finns det gym på Starby Spa?') + p",
+        "keys": ["gym"],
+        "evidence": {
+          "gym": "^Ja[.] Boende hotellgäster har tillgång till gymmet när spat är bemannat[.] Tillgång till gym ingår även i vissa dagspapaket[.] Kontrollera vad som gäller för din bokning[.]$"
+        }
+      },
       {
         "url": "https://starbyhotell.se/spa/",
         "keys": [
