@@ -40,6 +40,7 @@ import { parsePalsjobaden } from "./palsjobaden.mjs";
 import { parseBastadKallbadhuset } from "./bastad-kallbadhuset.mjs";
 import { farnaDaySpa } from "./farna-day-spa.mjs";
 import { alvsbynWinterScope, appendAlvsbynWinter } from "./alvsbyn-winter.mjs";
+import { piteaDayNotices, piteaDayNoticesUrl } from "./pitea-day-notices.mjs";
 import { sodertornClosedHolidays, varbyHoursDetails, varbyPoolDetails, varbyReception } from "./varby.mjs";
 import { collectActicLaneCalendar, collectMorbybadetCalendar, collectSydpoolenDetails } from "./sydpoolen.mjs";
 import { fetchHjortvikenPass, parseHjortvikenPass } from "./hjortviken.mjs";
@@ -18039,6 +18040,11 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     const result = upperHouseMaintenance(published, source, today, previousSection, timetable.hours?.[0]);
     timetable.exceptions = [...(timetable.exceptions ?? []), ...result.exceptions];
     timetable.notices = [...(timetable.notices ?? []), ...result.notices];
+  }
+  if (venue.format === "piteaIndoor" && venue.hoursCalendarUrl === piteaDayNoticesUrl) {
+    const updates = piteaDayNotices(venue, hoursCalendar, today, timetable.hours ?? [], previousSection);
+    timetable.exceptions = [...(timetable.exceptions ?? []), ...updates.exceptions];
+    timetable.notices = [...(timetable.notices ?? []), ...updates.notices];
   }
   if (venue.format === "kristianstadBadrike" && venue.hoursCalendarUrl) {
     applyBadrikeWarmPoolHours(venue, supportingPage, timetable, previousSection, checkedAt);

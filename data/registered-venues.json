@@ -5393,6 +5393,7 @@
   },
   {
     "id": "ojeby-simhall",
+    "hoursCalendarUrl": "https://www.pitea.se/bad/",
     "visitPages": [
       {
         "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/fragor-och-svar/",
@@ -5609,6 +5610,7 @@
   },
   {
     "id": "hortlax-simhall",
+    "hoursCalendarUrl": "https://www.pitea.se/bad/",
     "visitPages": [{
       "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/hortlax-simhall/fragor-och-svar/",
       "title": "Entré för medföljande assistent",
