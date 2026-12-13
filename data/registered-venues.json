@@ -31696,6 +31696,43 @@
   },
   {
     "id": "bjuvs-friluftsbad",
+    "amenitiesPage": {
+      "url": "https://www.bjuv.se/om-bjuv.se/nyhetsarkiv/artiklar/2022-04-01-hogre-staket-runt-friluftsbadet-ska-oka-sakerheten.html",
+      "selector": "main li:contains('omklädningsrum, duschrum, bastu, toaletter och en kiosk')",
+      "keys": [
+        "sauna",
+        "cafe"
+      ],
+      "evidence": {
+        "sauna": "^omklädningsrum, duschrum, bastu, toaletter och en kiosk$",
+        "cafe": "^omklädningsrum, duschrum, bastu, toaletter och en kiosk$"
+      }
+    },
+    "visitPages": [
+      {
+        "url": "https://www.bjuv.se/om-bjuv.se/nyhetsarkiv/artiklar/2022-04-01-hogre-staket-runt-friluftsbadet-ska-oka-sakerheten.html",
+        "title": "Bassängmått och faciliteter i Bjuv",
+        "selector": "main h2",
+        "requiredText": "^Fakta om friluftsbadet i Bjuv$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^en stor simbassäng, 17,5 x 50 meter, 1,30[-–]1,80 meter djup$",
+            "text": "Simbassängen är 50 × 17,5 m och 1,30–1,80 m djup."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^en undervisningsbassäng på 6 x 17,5 meter med ett djup på 80 centimeter$",
+            "text": "Undervisningsbassängen är 17,5 × 6 m och 0,80 m djup."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^en rund barnbassäng, 10 meter i diameter och 15 centimeter djup[.]$",
+            "text": "Den runda barnbassängen är 10 m i diameter och 0,15 m djup."
+          }
+        ]
+      }
+    ],
     "location": [
       56.08637,
       12.9102
@@ -56308,6 +56345,19 @@
             "text": "Dagspa heldag kostar 799 kr per person och inkluderar frukost och lunch."
           }
         ]
+      },
+      {
+        "url": "https://selmaspa.se/barn-pa-spa/",
+        "title": "Aktuella familjetider på Selma Spa",
+        "selector": "main h1",
+        "requiredText": "^Familjeperioder$",
+        "rules": [
+          {
+            "selector": "main h3:contains('Familjeperioder')",
+            "pattern": "^Familjeperioder 20\\d{2}$",
+            "text": "Selma Spa publicerar särskilda tider för familjer. Se kalendern för aktuella datum och villkor."
+          }
+        ]
       }
     ],
     "spaAmenityPages": [
@@ -62495,6 +62545,16 @@
   },
   {
     "id": "arken-art-garden-spa",
+    "poolTemperatures": [
+      {
+        "url": "https://arkenhotel.com/art-garden-spa/bad-bastu/",
+        "selector": "main .wp-block-group:has(>h3:contains('Kallkar')) > p",
+        "valueOnly": true,
+        "prefixes": {
+          "Kallkar": "Temperatur ca "
+        }
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://arkenhotel.com/erbjudanden/njuta-halvdag/",
@@ -62703,6 +62763,20 @@
             "selector": "main .wp-block-group:has(>h3:contains(\"Kallkar\")) > p",
             "pattern": "^Temperatur ca 4[–-]7 grader$",
             "text": "Kallkaret håller cirka 4–7 °C."
+          }
+        ]
+      },
+      {
+        "url": "https://arkenhotel.com/erbjudanden/late-night-spa/",
+        "title": "Late Night Spa – separat övernattningspaket",
+        "selector": "main h1",
+        "requiredText": "^Late Night Spa$",
+        "rules": [
+          {
+            "selector": "main li:contains('Tillgång till Art Garden Spa från kl. 19.00 till kl. 24.00 på ankomstdagen'), main li:contains('En övernattning och vår stora frukostbuffé'), main li:contains('En 2-rätters middag på restaurang Flora')",
+            "lineCount": 3,
+            "pattern": "(?=.*Tillgång till Art Garden Spa från kl[.] 19[.]00 till kl[.] 24[.]00 på ankomstdagen)(?=.*En övernattning och vår stora frukostbuffé)(?=.*En 2-rätters middag på restaurang Flora)",
+            "text": "Det separata paketet Late Night Spa med middag och övernattning ger tillgång till spaet kl. 19.00–24.00 på ankomstdagen."
           }
         ]
       }
