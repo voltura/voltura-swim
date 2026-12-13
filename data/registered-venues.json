@@ -12403,6 +12403,7 @@
   },
   {
     "id": "vendelbadet-utomhus",
+    "accessibilityGuideOnly": true,
     "visitPages": [
       {
         "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/vendelbadet.html",
