@@ -13173,6 +13173,32 @@
     ],
     "visitPages": [
       {
+        "url": "https://www.sommarland.se/attraktioner/piraton",
+        "title": "Barnens äventyrsbad Piratön",
+        "selector": "main h1",
+        "requiredText": "^Piratön$",
+        "rules": [
+          {
+            "selector": "main h1:contains(Piratön) + .preamble",
+            "pattern": "100 kvadratmeter stora äventyrsbad",
+            "text": "Piratön är ett äventyrsbad på 100 kvadratmeter."
+          }
+        ]
+      },
+      {
+        "url": "https://www.sommarland.se/attraktioner/ovre-sagopool",
+        "title": "Djup i Övre Sagopool",
+        "selector": "main h1",
+        "requiredText": "^Övre Sagopool$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "som djupast 3,5 meter",
+            "text": "Övre Sagopool är som djupast 3,5 meter."
+          }
+        ]
+      },
+      {
         "url": "https://faq.sommarland.se/article/2456-nar-stanger-parken",
         "title": "När stänger vattenparken?",
         "selector": "#fullArticle > p",
@@ -25101,6 +25127,19 @@
     ],
     "poolTemperatures": {"url":"https://www.djupadalsbadet.se/bad/aventyrsbadet.html","selector":"main p:contains('bubbelpoolen håller')","splitSentences":true,"valueOnly":true,"prefixes":{"Bubbelpool i äventyrsbadet":"I barnplasken ligger temperaturen på 34 grader och bubbelpoolen håller "}},
     "visitPages": [
+      {
+        "url": "https://www.djupadalsbadet.se/bad/undervisningsbassangen.html",
+        "title": "Djupvatten i undervisningsbassängen",
+        "selector": "main h1",
+        "requiredText": "^Undervisningsbassängen$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "Undervisningsbassängen har 1,30 m djup, ej lutad botten",
+            "text": "Undervisningsbassängen har plant golv på 1,30 meters djup under djupvattenpass."
+          }
+        ]
+      },
       {
         "url": "https://www.djupadalsbadet.se/relaxen.html",
         "title": "Relaxen: bokning och vad som ingår",
@@ -45043,6 +45082,38 @@
       }
     ],
     "visitPages": [
+      {
+        "url": "https://www.svenskalag.se/soderhamnsbabysim/sida/72333/pris",
+        "title": "Kursavgifter för baby- och minisim",
+        "selector": "#contentContainer h1",
+        "requiredText": "^Pris$",
+        "rules": [
+          {
+            "selector": ".template-text p",
+            "pattern": "^Baby- och minisim: 800:-, 8 veckor$",
+            "text": "Avgiften för åtta veckors baby- eller minisim är 800 kr."
+          },
+          {
+            "selector": ".template-text p",
+            "pattern": "^Rabbaterad syskonavgift baby- och minisim: 500:-, 8 veckor$",
+            "text": "Syskonavgiften för åtta veckor är 500 kr."
+          },
+          {
+            "selector": ".template-text p",
+            "pattern": "^Familjemedlemskap: 200:- per kalenderår$",
+            "text": "Familjemedlemskap kostar 200 kr per kalenderår."
+          }
+        ]
+      },
+      {
+        "url": "https://www.svenskalag.se/soderhamnsbabysim/formular/anmalan-till-valen/10018",
+        "title": "Anmälan till Valens kö för anpassat sim",
+        "selector": "h1:contains(Anmälan till Valen)",
+        "requiredText": "^Anmälan till Valen$",
+        "rules": [
+          { "pattern": "^Anmälan till Valen$", "text": "För barn som behöver anpassat sim finns en separat kö till gruppen Valen." }
+        ]
+      },
       {
         "url": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/idrottsanlaggningar/ljusne-idrottshall.html",
         "title": "Delade omklädningsrum vid Ljusnebadet",
