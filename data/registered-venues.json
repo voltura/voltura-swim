@@ -8347,6 +8347,36 @@
   },
   {
     "id": "lycksele-simhall",
+    "visitPages": [
+      {
+        "title": "Bassängdjup i Lycksele simhall",
+        "selector": "div.paragraph:has(strong:contains('Stora bassängen'))",
+        "requiredText": "Stora bassängen",
+        "rules": [
+          {
+            "selector": "div.paragraph:has(strong:contains('Stora bassängen'))",
+            "pattern": "Djup: 1 meter - 1,8 meter",
+            "text": "Stora bassängen är 1,0–1,8 m djup och 16,6 m bred."
+          },
+          {
+            "selector": "div.paragraph:has(strong:contains('Mellanbassängen'))",
+            "pattern": "Djup: 0,6 meter - 0,9 meter",
+            "text": "Mellanbassängen är 0,6–0,9 m djup."
+          },
+          {
+            "selector": "div.paragraph:has(strong:contains('Barnbassängen'))",
+            "pattern": "Djup: 30 centimeter",
+            "text": "Barnbassängen är 0,30 m djup."
+          },
+          {
+            "selector": "div.paragraph:has(strong:contains('Bubbelpoolen'))",
+            "pattern": "Djup: 0,8 meter",
+            "text": "Bubbelpoolen är 0,80 m djup."
+          }
+        ],
+        "url": "https://www.lyckselesimhall.se/bassaumlnger.html"
+      }
+    ],
     "poolTemperatures": {
       "url": "https://www.lyckselesimhall.se/bassaumlnger.html",
       "selectors": {
@@ -8603,6 +8633,41 @@
   },
   {
     "id": "ansia-badpark",
+    "visitPages": [
+      {
+        "title": "Bassängdjup och motionssim på Ansia",
+        "selector": "div.paragraph:has(strong:contains('Tårtan'))",
+        "requiredText": "Tårtan",
+        "rules": [
+          {
+            "selector": "div.paragraph:has(strong:contains('Tårtan'))",
+            "pattern": "Djup: 30 [–-] 90 cm",
+            "text": "Tårtan är 0,30–0,90 m djup."
+          },
+          {
+            "selector": "div.paragraph:has(strong:contains('Champagnepoolen'))",
+            "pattern": "Djup: 90 cm",
+            "text": "Champagnepoolen är 0,90 m djup."
+          },
+          {
+            "selector": "div.paragraph:has(strong:contains('Vågbassängen'))",
+            "pattern": "Djup: 0 [–-] 160 cm",
+            "text": "Vågbassängen är 0–1,60 m djup."
+          },
+          {
+            "selector": "div.paragraph:has(strong:contains('Barnbassängen'))",
+            "pattern": "Djup: 0 [–-] 30 cm",
+            "text": "Barnbassängen är 0–0,30 m djup."
+          },
+          {
+            "selector": "div.paragraph:has(strong:contains('Motionsbassängen'))",
+            "pattern": "Bassängen är reserverad för motionssim de två första timmarna på dagen[.]",
+            "text": "Motionsbassängen är reserverad för motionssim de första två timmarna efter öppning."
+          }
+        ],
+        "url": "https://www.ansiabadpark.se/attraktioner.html"
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://www.ansiabadpark.se/bra-att-veta-foumlre-ditt-besoumlk.html",
       "selector": ".paragraph:contains(\"I omklädningsrummen finns dusch och bastu.\")",
@@ -11386,7 +11451,34 @@
         "pattern": "under lördagens pooldisco har vi två banor för motionssim\\.",
         "text": "Under lördagens pooldisco finns två banor för motionssim."
       }]
-    }],
+    },
+      {
+        "title": "Badblöja och bubbelbädd på Gottsundabadet",
+        "selector": "h1",
+        "requiredText": "^Bad$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "Barn som använder blöja måste ha en badblöja på sig",
+            "text": "Barn som använder blöja måste ha badblöja."
+          }
+        ],
+        "url": "https://gottsundabadet.se/bad/simhall/"
+      },
+      {
+        "title": "Bubbelbädd under vuxenkvällen",
+        "selector": "p:contains('en bubbelbädd som värmer skönt')",
+        "requiredText": "Den nya bassängen har varmare vatten och en bubbelbädd",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^På fredagar 18[.]00-21[.]00.*Den nya bassängen har varmare vatten och en bubbelbädd",
+            "text": "I den varmare bassängen finns en bubbelbädd som nämns i programmet för vuxenkvällen."
+          }
+        ],
+        "url": "https://gottsundabadet.se/bad/aktiviteter/vuxenkvall/"
+      }
+    ],
     "amenitiesPage": {
       "url": "https://gottsundabadet.se/bad/kiosk/",
       "keys": ["cafe"],
@@ -15344,6 +15436,21 @@
   },
   {
     "id": "svedala-friluftsbad",
+    "visitPages": [
+      {
+        "title": "Besöksregler på Svedala friluftsbad",
+        "selector": "h1",
+        "requiredText": "^Regler på Svedala friluftsbad$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Barn under 12 år, och inte simkunniga ungdomar upp till 18 år, ska alltid ha följe av simkunnig betalande vuxen[.]$",
+            "text": "Barn under 12 år och ungdomar upp till 18 år som inte kan simma behöver ha med en simkunnig, betalande vuxen."
+          }
+        ],
+        "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/svedala-friluftsbad/regler-svedala-friluftsbad/"
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/svedala-friluftsbad/",
       "accessibilityGuide": {
@@ -15446,6 +15553,21 @@
   },
   {
     "id": "bara-badsjo",
+    "visitPages": [
+      {
+        "title": "Besöksregler på Bara badsjö",
+        "selector": "h1",
+        "requiredText": "^Regler på Bara badsjö$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Barn under 12 år, och inte simkunniga ungdomar upp till 18 år, ska alltid ha följe av simkunnig betalande vuxen[.]$",
+            "text": "Barn under 12 år och ungdomar upp till 18 år som inte kan simma behöver ha med en simkunnig, betalande vuxen."
+          }
+        ],
+        "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/bara-badsjo/regler-bara-badsjo/"
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/bara-badsjo/",
       "accessibilityGuide": {
@@ -16139,6 +16261,24 @@
             "text": "Mellanbassängen och Trollgölen på Hagadal håller cirka 32–33 °C."
           }
         ]
+      },
+      {
+        "title": "Barns badsäkerhet på Hagadal",
+        "selector": "h1",
+        "requiredText": "^Simhallens öppettider$",
+        "rules": [
+          {
+            "selector": "article p",
+            "pattern": "För att ensam få besöka simhallen behöver du vara 12 år[*] och kunna simma minst 200 meter.*Om barnet inte kan simma 25 meter måste den vuxna bada och vara tillsammans med barnet",
+            "text": "Barn behöver en simkunnig medföljande vuxen från 18 år, om de inte uppfyller kraven för att bada själva. Om barnet inte kan simma 25 m måste den vuxna bada tillsammans med barnet."
+          },
+          {
+            "selector": "article p",
+            "pattern": "^[*]gäller från 1 januari det år du fyller 12 år$",
+            "text": "Barn som kan simma minst 200 m får bada själva från 1 januari det år de fyller 12."
+          }
+        ],
+        "url": "https://www.hultsfred.se/artikel/simhallens-oppettider/"
       }
     ],
     "poolTemperatures": [
@@ -19988,6 +20128,19 @@
             "text": "En plats i bubbelpoolen kostar 10 kr för 15 minuter. Badentrén betalas separat."
           }
         ]
+      },
+      {
+        "title": "Lekdel och klättervägg på Klitterbadet",
+        "selector": "h1",
+        "requiredText": "^Badfakta$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "I bassängens lek- och speldel kan du bland annat klättra på klätterväggen",
+            "text": "50-metersbassängen har en klättervägg i lekdelen."
+          }
+        ],
+        "url": "https://klitterbadet.se/bada/badfakta"
       }
     ],
     "amenitiesPages": [{
@@ -20067,6 +20220,32 @@
             "text": "Barn under 6 år får bara bada tillsammans med en vuxen."
           }
         ]
+      },
+      {
+        "title": "Badregler för barn på Vessigebrobadet",
+        "selector": "h1",
+        "requiredText": "^Vessigebrobadet$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Barn 12 år och äldre som kan simma 200 meter får vara själva på badet[.]$",
+            "text": "Barn som fyllt 12 år får bada utan vuxet sällskap om de kan simma 200 m."
+          }
+        ],
+        "url": "https://klitterbadet.se/om-vara-bad/vessigebrobadet"
+      },
+      {
+        "title": "Soluppvärmda bassänger på Vessigebrobadet",
+        "selector": "h1",
+        "requiredText": "^Vessigebrobadet$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "Alla bassänger värms upp med solenergi[.]",
+            "text": "Alla tre bassänger värms med solenergi."
+          }
+        ],
+        "url": "https://falkenberg.se/se-gora/aktiviteter/bada-simma/badanlaggningar/vessigebrobadet/"
       }
     ],
     "contactUrl": "https://klitterbadet.se/om-vara-bad/vessigebrobadet",
@@ -20319,6 +20498,35 @@
   },
   {
     "id": "brahogsbadet",
+    "visitPages": [
+      {
+        "title": "Simbassängens måndagsbanor på Bråhögsbadet",
+        "selector": "h1",
+        "requiredText": "^Öppettider$",
+        "rules": [
+          {
+            "selector": ".c-card__body h3:contains(\"Måndag\") + p:contains(\"Simhall: 12-14.30.\"):contains(\"Äventyrsbassängen och undervisningsbassängen är stängda\")",
+            "pattern": "^Med 4 banor tillgängliga för allmänheten[.]$",
+            "text": "Ordinarie måndagar kl. 12.00–14.30 finns fyra banor för allmänheten. Undervisnings- och äventyrsbassängerna är då stängda."
+          }
+        ],
+        "url": "https://brahogsbadet.staffanstorp.se/oppettider/",
+        "validTo": "2027-05-16"
+      },
+      {
+        "title": "Mått för Bråhögsbadets undervisningsbassäng",
+        "selector": "h1",
+        "requiredText": "^Inomhusbadet$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Undervisningsbassäng 12,5 gånger 6,25 meter, djup 0,75 meter[.]$",
+            "text": "Undervisningsbassängen är 12,5 × 6,25 m och 0,75 m djup."
+          }
+        ],
+        "url": "https://brahogsbadet.staffanstorp.se/om-brahogsbadet/inomhusbadet/"
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://brahogsbadet.staffanstorp.se/om-brahogsbadet/inomhusbadet/",
@@ -20724,6 +20932,19 @@
             "text": "Vattengymnastiken börjar normalt kl. 19.30 på onsdagar. Under passet finns inga motionsbanor lediga. Kontrollera aktuella tider före besöket."
           }
         ]
+      },
+      {
+        "title": "Motionsbanor när simklubben tränar",
+        "selector": "h1",
+        "requiredText": "^Bassänger, bubbelpool och bastu$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "Simklubben har verksamhet som vanligt vilket betyder att det endast finns två banor tillgänliga för allmänheten[.]",
+            "text": "När simklubben har verksamhet finns två banor för allmänheten av bassängens sex fysiska banor."
+          }
+        ],
+        "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/vanningen/bassanger-bubbelpool-och-bastu"
       }
     ],
     "poolTemperatures": {
@@ -25991,6 +26212,24 @@
             "text": "Stora bassängen är 25 × 12 meter."
           }
         ]
+      },
+      {
+        "title": "Badregler och skåp i Skönvikshallen",
+        "selector": "h1",
+        "requiredText": "^Simhall och bastu$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Åldersgräns utan vuxens sällskap är 10 år samt att man ska kunna simma 200 meter varav 50 meter på rygg[.]$",
+            "text": "Barn från 10 år får bada utan vuxen om de kan simma 200 m, varav 50 m på rygg."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Hänglås behövs för att låsa klädskåpen, ta med eget eller köp i kassan[.]",
+            "text": "Ta med hänglås till klädskåpet eller köp ett i kassan."
+          }
+        ],
+        "url": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/simhall-och-bastu/"
       }
     ],
     "amenitiesPages": [{
@@ -26073,6 +26312,19 @@
             "text": "Babybad är för föräldrar med barn upp till två år. Badvärd finns på plats, men ingen instruktör."
           }
         ]
+      },
+      {
+        "title": "Bokad egenträning i Skönviks varmbad",
+        "selector": "h1",
+        "requiredText": "^Vattenträning$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Pris: 76 kronor per bokad timme$",
+            "text": "Egenträning i varmbadet kostar 76 kr per bokad timme."
+          }
+        ],
+        "url": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/vattentraning/"
       }
     ],
     "name": "Skönviks varmbad",
@@ -39237,6 +39489,31 @@
   },
   {
     "id": "stromstads-badanstalt",
+    "visitPages": [
+      {
+        "title": "Badblöja och föreningens banor i Strömstads simhall",
+        "selector": "h1",
+        "requiredText": "^Simhall$",
+        "rules": [
+          {
+            "selector": ".wpb_text_column p",
+            "pattern": "^OBS! Badblöja eller specialanpassad badbyxa är obligatoriskt för små barn!$",
+            "text": "Små barn måste använda badblöja eller specialanpassad badbyxa."
+          },
+          {
+            "selector": ".wpb_text_column p",
+            "pattern": "^Måndag: 2 banor 06[.]00 [–-] 08[.]00$",
+            "text": "Simföreningen disponerar två banor måndagar kl. 06.00–08.00, inte hela bassängen."
+          },
+          {
+            "selector": ".wpb_text_column p",
+            "pattern": "^Onsdag: 2 banor 06[.]00 [–-] 08[.]00$",
+            "text": "Simföreningen disponerar två banor onsdagar kl. 06.00–08.00, inte hela bassängen."
+          }
+        ],
+        "url": "https://www.stromstad-bad.se/simhall/"
+      }
+    ],
     "name": "Strömstads Badanstalt",
     "municipalityCode": "1486",
     "operator": "Strömstads Badanstalt",
@@ -39261,6 +39538,26 @@
   },
   {
     "id": "stromstads-rehabbassang",
+    "visitPages": [
+      {
+        "title": "Djup och utrustning i Strömstads rehabbassäng",
+        "selector": "h1",
+        "requiredText": "^Rehabbassäng$",
+        "rules": [
+          {
+            "selector": ".page_container_inner p",
+            "pattern": "^Bassängen mäter 15 x 6,20 meter och 1,15 m djup [+] en träningsränna på 1,35 m",
+            "text": "Rehabbassängen är 15 × 6,20 m och 1,15 m djup. Träningsrännan är 1,35 m djup."
+          },
+          {
+            "selector": ".page_container_inner p",
+            "pattern": "^Ställbar undervattenstråle för vattenmassage[.]",
+            "text": "Rehabbassängen har en ställbar undervattenstråle för vattenmassage."
+          }
+        ],
+        "url": "https://www.stromstad-bad.se/rehabbassang/"
+      }
+    ],
     "name": "Strömstads rehabbassäng",
     "municipalityCode": "1486",
     "operator": "Strömstads Badanstalt",
@@ -45453,7 +45750,20 @@
           }
         ]
       },
-      {"url":"https://www.engelholm.se/uppleva-och-gora/bad/inomhusbad-och-vejbybadet.html#svid10_26a3fd58195b8a67f171daf","title":"Aromabastu och betalning på Toftabadet","selector":"main #svid10_26a3fd58195b8a67f171daf p","rules":[{"pattern":"På torsdagar är det även arombastu från klockan 17:00","text":"Aromabastu på ordinarie torsdagar från kl. 17.00."},{"pattern":"Tänk på att båda baden är kontantfria, däremot går det bra att betala med kort eller Swish","text":"Toftabadet är kontantfritt. Betala med kort eller Swish."}]}
+      {"url":"https://www.engelholm.se/uppleva-och-gora/bad/inomhusbad-och-vejbybadet.html#svid10_26a3fd58195b8a67f171daf","title":"Aromabastu och betalning på Toftabadet","selector":"main #svid10_26a3fd58195b8a67f171daf p","rules":[{"pattern":"På torsdagar är det även arombastu från klockan 17:00","text":"Aromabastu på ordinarie torsdagar från kl. 17.00."},{"pattern":"Tänk på att båda baden är kontantfria, däremot går det bra att betala med kort eller Swish","text":"Toftabadet är kontantfritt. Betala med kort eller Swish."}]},
+      {
+        "title": "Motionssim under Toftabadets simskola",
+        "selector": "h3:contains('Simskola under terminerna')",
+        "requiredText": "^Simskola under terminerna$",
+        "rules": [
+          {
+            "selector": "p",
+            "pattern": "^På tisdagar, onsdagar och torsdagar mellan 15:00 och 16:05 pågår vår simskola och då är det bara motionssim som gäller[.] På skolloven har vi paus i simskolan och då finns inga begränsningar[.]$",
+            "text": "Under terminen är kl. 15.00–16.05 tisdag–torsdag endast för motionssim på grund av simskolan. Den begränsningen gäller inte under skollov."
+          }
+        ],
+        "url": "https://www.engelholm.se/uppleva-och-gora/bad/inomhusbad-och-vejbybadet.html#svid10_26a3fd58195b8a67f171daf"
+      }
     ],
     "amenitiesPage": {
       "url": "https://www.engelholm.se/uppleva-och-gora/bad/inomhusbad-och-vejbybadet.html#svid12_319a24a118cefac2cd54ca2",
