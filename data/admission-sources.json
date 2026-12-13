@@ -2157,6 +2157,20 @@
   ],
   "himlabadet": [
     {
+      "url": "https://himlabadet.se/priser/",
+      "title": "Separat engångsentré till relaxen (18+)",
+      "selector": "html:has(head link[rel=canonical][href=\"https://himlabadet.se/priser/\"]) #relaxinklventyrsbadutebadampmotionssim table",
+      "rows": "tr",
+      "priceColumns": [
+        "Ordinarie pris",
+        "lågpris: mån-fre före kl. 14****"
+      ],
+      "prices": true,
+      "priceRows": "^Engångsentré .+ [–-] [0-9]+ kr$",
+      "requiredPriceRows": 2,
+      "retainLastGoodOnFailure": true
+    },
+    {
       "url": "https://himlabadet.se/priser/#ventyrsbadinklutebadampmotionssim",
       "title": "Entré för äventyrsbad",
       "prices": true,

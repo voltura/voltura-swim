@@ -430,6 +430,17 @@
   ],
   "himlabadet": [
     {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Himlabadet_2.jpg/960px-Himlabadet_2.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Himlabadet_2.jpg",
+      "publisher": "Listz3 / Wikimedia Commons",
+      "caption": "Himlabadets entré och skylt från förplatsen",
+      "cover": false,
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Himlabadet_entre.jpg/960px-Himlabadet_entre.jpg",
       "source": "https://commons.wikimedia.org/wiki/File:Himlabadet_entre.jpg",
       "publisher": "Listz3 / Wikimedia Commons, CC0",

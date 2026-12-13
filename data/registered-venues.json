@@ -1235,6 +1235,24 @@
     ],
     "visitPages": [
       {
+        "url": "https://njurundasim.web.sportadmin.se/sida/?ID=181568",
+        "title": "Njurunda Simsällskap om bassängernas djup",
+        "selector": "html:has(head link[rel=canonical][href=\"https://njurundasim.web.sportadmin.se/sida/?ID=181568\"]) .sa-paragraph__body p",
+        "requiredText": "^Bassänger:$",
+        "rules": [
+          {
+            "selector": ".sa-paragraph__body p",
+            "pattern": "^Undervisningbassängen - vattendjup 70cm till 90cm[)]?$",
+            "text": "Undervisningsbassängen är 70–90 cm djup enligt Njurunda Simsällskap."
+          },
+          {
+            "selector": ".sa-paragraph__body p",
+            "pattern": "^Stora bassängen - vattendjup 110cm till 418cm [(]med plattformar på grunda 60cm till 90cm[)]$",
+            "text": "Stora bassängen är 110–418 cm djup enligt Njurunda Simsällskap. Tillfälliga undervisningsplattformar har andra djup."
+          }
+        ]
+      },
+      {
         "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/njurundahallen",
         "title": "Relaxentré på Njurundahallen",
         "selector": "main h1, main p, main li",
@@ -1491,6 +1509,39 @@
   },
   {
     "id": "stodehuset",
+    "visitPages": [
+      {
+        "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset",
+        "title": "Tillgänglighetsutrustning på Stödehuset",
+        "selector": "html:has(head link[rel=canonical][href=\"https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset\"]) main h1",
+        "requiredText": "^Stödehuset$",
+        "rules": [
+          {
+            "selector": ".sv-text-portlet-content:has(p:contains(\"Alla är välkomna till Stödehuset\")) ul > li",
+            "pattern": "^Handikapplyft$",
+            "text": "Kommunen anger att det finns en handikapplyft på Stödehuset. Typ och placering anges inte."
+          }
+        ]
+      },
+      {
+        "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset",
+        "title": "Badet för dig själv",
+        "selector": "html:has(head link[rel=canonical][href=\"https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset\"]) #h-Badetfordigsjalv",
+        "requiredText": "^Badet för dig själv$",
+        "rules": [
+          {
+            "selector": "#h-Badetfordigsjalv ~ ul > li",
+            "pattern": "^650 kronor per timme inomhus under vintersäsong[.]$",
+            "text": "Privat hyra av inomhusbadet under vintersäsongen: 650 kr per timme."
+          },
+          {
+            "selector": "#h-Badetfordigsjalv ~ ul > li",
+            "pattern": "^750 kronor per timme utomhus under sommarsäsong[.]$",
+            "text": "Privat hyra av utomhusbadet under sommarsäsongen: 750 kr per timme."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset",
@@ -2354,6 +2405,38 @@
       }
     },
     "visitPages": [
+      {
+        "url": "https://himlabadet.se/priser/",
+        "title": "Villkor för relaxens lågpris",
+        "selector": "html:has(head link[rel=canonical][href=\"https://himlabadet.se/priser/\"]) #relaxinklventyrsbadutebadampmotionssim",
+        "requiredText": "mån-fre före kl[.] 14",
+        "rules": [
+          {
+            "selector": "#relaxinklventyrsbadutebadampmotionssim p",
+            "pattern": "[*][*][*][*] utgång före kl[.] 16[.]00[.] Gäller ej på helgdagar[.]",
+            "text": "Relaxens lågpris gäller vardagar med entré före 14.00 och utgång före 16.00. Gäller inte helgdagar."
+          }
+        ]
+      },
+      {
+        "url": "https://himlabadet.se/oppettider/",
+        "title": "Relaxen och multibassängen",
+        "selector": "html:has(head link[rel=canonical][href=\"https://himlabadet.se/oppettider/\"]) h1",
+        "requiredText": "^Öppettider$",
+        "rules": [
+          {
+            "selector": "#multibassngen",
+            "pattern": "under vinterhalvåret.*Vattendjup 75[–-]100 cm[.]",
+            "text": "Vid helgbad under vinterhalvåret är multibassängen 75–100 cm djup."
+          },
+          {
+            "selector": "#relaxen tr",
+            "lineCount": 18,
+            "pattern": "^Måndag [–-] onsdag\\s*10[.]00 [–-] 20[.]00\\s+Torsdag\\s*10[.]00 [–-] 22[.]00\\s+Fredag\\s*10[.]00 [–-] 22[.]00\\s+Lördag\\s*10[.]00 [–-] 20[.]00\\s+Söndag\\s*10[.]00 [–-] 18[.]00$",
+            "text": "Relaxens ordinarie tider: mån–ons och lör 10.00–20.00, tors–fre 10.00–22.00, sön 10.00–18.00. Se öppettidssidan för avvikelser."
+          }
+        ]
+      },
       {
         "url": "https://himlabadet.se/relax/",
         "title": "Entré till relaxen",
