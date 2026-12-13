@@ -29603,6 +29603,17 @@
   },
   {
     "id": "gustavsvik",
+    "visitPages": [{
+      "url": "https://gustavsvik.se/avvikelser/",
+      "title": "Gustavsviks återöppning",
+      "selector": "h1",
+      "requiredText": "^Information till våra gäster$",
+      "rules": [{
+        "selector": "p:contains('Ett mer exakt öppningsdatum meddelas längre fram')",
+        "pattern": "^Vi planerar att öppna igen i början av 2027[.] Ett mer exakt öppningsdatum meddelas längre fram[.]",
+        "text": "Lost City, motionsbadet och Relaxen är stängda för underhåll. De planeras öppna i början av 2027, men något datum är inte fastställt."
+      }]
+    }],
     "amenitiesPages": [
       {
         "url": "https://gustavsvik.se/faq/",
@@ -44619,6 +44630,22 @@
     "id": "hagastrand-spa",
     "spaAmenityPages": [
       {
+        "url": "https://www.hagastrand.se/spa/social-wellness",
+        "selector": "p:contains('Det här är en plats att landa mellan spats olika upplevelser')",
+        "keys": ["cafe"],
+        "evidence": {
+          "cafe": "^Det här är en plats att landa mellan spats olika upplevelser, med tid att äta något lätt"
+        }
+      },
+      {
+        "url": "https://www.hagastrand.se/en/spa/movement",
+        "selector": "p:contains('During our guided yoga sessions')",
+        "keys": ["classes"],
+        "evidence": {
+          "classes": "During our guided yoga sessions, we combine gentle movements, stretching, and mindful breathing"
+        }
+      },
+      {
         "url": "https://www.hagastrand.se/spa/dagspa",
         "keys": [
           "sauna",
@@ -47705,6 +47732,13 @@
   {
     "id": "selma-spa-sunne",
     "spaAmenityPages": [
+      {
+        "url": "https://selmaspa.se/selma-spa-restaurang-och-bar/spabar-och-poolbar/",
+        "keys": ["cafe"],
+        "evidence": {
+          "cafe": "I sortimentet finner du härliga maträtter, smoothies"
+        }
+      },
       {
         "url": "https://selmaspa.se/spa-i-varmland/vara-pooler-bastur/",
         "keys": [
@@ -51218,7 +51252,10 @@
     "requiredText": "DAY LIGHT",
     "environment": "indoor",
     "district": "Norrköping",
-    "address": "Hospitalsgatan 5",
+    "address": "Trädgårdsgatan 8",
+    "contact": {"email":"spa@thelamphotel.se"},
+    "contactUrl": "https://www.thelamphotel.se/kontakt",
+    "contactSelector": "main a[href='mailto:spa@thelamphotel.se']",
     "location": [
       58.5908294,
       16.1872052
@@ -60258,6 +60295,24 @@
   },
   {
     "id": "smygehus-havsbad-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://smygehushavsbad.se/nyheter/ny-snacksmeny/",
+        "selector": "p:contains('Beställ enkelt i matsalen, baren eller i spabaren')",
+        "keys": ["cafe"],
+        "evidence": {
+          "cafe": "^Beställ enkelt i matsalen, baren eller i spabaren [–-] varje dag från kl[.] 14[.]00[.]$"
+        }
+      },
+      {
+        "url": "https://smygehushavsbad.se/wellness2/gym/",
+        "selector": "p:contains('ej när det är vattengympa')",
+        "keys": ["classes"],
+        "evidence": {
+          "classes": "ej när det är vattengympa, tisdag och torsdag fm"
+        }
+      }
+    ],
     "name": "Smygehus Havsbad – Spa & Relax",
     "hotel": "Smygehus Havsbad",
     "operator": "Smygehus Havsbad",
