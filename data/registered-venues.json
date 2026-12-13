@@ -26184,6 +26184,12 @@
   },
   {
     "id": "lugnets-badhus",
+    "amenitiesPage": {
+      "url": "https://www.lugnet.se/aktiviteter/relax.html",
+      "selector": "main p",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "^Varmt välkomna till vår fantastiska relax belägen i nya badhusets övre del[.]$" }
+    },
     "visitPages": [
       {
         "url": "https://www.lugnet.se/aktiviteter/bad/badhuset/om-badhuset/bassanger/tranings--och-tavlingsbassang.html",
@@ -26653,7 +26659,7 @@
       }
     ],
     "visitPages": [{
-      "url": "https://www.falun.se/gora--uppleva/motionsanlaggningar/bad-och-simanlaggningar.html",
+      "url": "https://www.falun.se/gora--uppleva/idrott-motion-och-friluftsliv/anlaggningar-hallar-lokaler-och-planer/bad-och-simanlaggningar.html",
       "title": "Bassängmått på Bjursåsbadet",
       "rules": [{
         "heading": "Bjursåsbadet",
@@ -26664,10 +26670,10 @@
     "name": "Bjursåsbadet",
     "municipalityCode": "2080",
     "operator": "Falu kommun",
-    "directory": "https://www.falun.se/gora--uppleva/motionsanlaggningar/bad-och-simanlaggningar.html",
+    "directory": "https://www.falun.se/gora--uppleva/idrott-motion-och-friluftsliv/anlaggningar-hallar-lokaler-och-planer/bad-och-simanlaggningar.html",
     "format": "bjursasWeek",
-    "url": "https://www.falun.se/gora--uppleva/motionsanlaggningar/bad-och-simanlaggningar.html#h-Bjursasbadet",
-    "hoursUrl": "https://www.falun.se/gora--uppleva/motionsanlaggningar/bad-och-simanlaggningar.html",
+    "url": "https://www.falun.se/gora--uppleva/idrott-motion-och-friluftsliv/anlaggningar-hallar-lokaler-och-planer/bad-och-simanlaggningar.html#h-Bjursasbadet",
+    "hoursUrl": "https://www.falun.se/gora--uppleva/idrott-motion-och-friluftsliv/anlaggningar-hallar-lokaler-och-planer/bad-och-simanlaggningar.html",
     "exceptionsUrl": "https://www.falun.se/utbildning--barnomsorg/lov-och-ledigheter.html",
     "address": "Skolgränd 3",
     "district": "Bjursås",
@@ -26693,7 +26699,7 @@
       "links": [
         {
           "title": "Priser och privatbokning",
-          "url": "https://www.falun.se/gora--uppleva/motionsanlaggningar/bad-och-simanlaggningar.html#h-Bjursasbadet"
+          "url": "https://www.falun.se/gora--uppleva/idrott-motion-och-friluftsliv/anlaggningar-hallar-lokaler-och-planer/bad-och-simanlaggningar.html#h-Bjursasbadet"
         }
       ]
     }

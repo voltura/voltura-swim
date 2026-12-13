@@ -1440,6 +1440,22 @@
       "source": "https://commons.wikimedia.org/wiki/File:Vattenpalatset,_V%C3%A4nersborg.jpg",
       "publisher": "Johan Jönsson (Julle) / Wikimedia Commons, CC BY-SA 3.0",
       "caption": "Entrén till Vattenpalatset i Vänersborg, 2011"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Vattenrutschkana_Vattenpalatset_i_V%C3%A4nersborg.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Vattenrutschkana_Vattenpalatset_i_V%C3%A4nersborg.jpg",
+      "publisher": "Johan Jönsson (Julle) / Wikimedia Commons",
+      "caption": "Rutschkanans utomhusdel på Vattenpalatset i Vänersborg, 2016",
+      "license": {"name": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"},
+      "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Vattenrutschkanor%2C_Vattenpalatset.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Vattenrutschkanor,_Vattenpalatset.jpg",
+      "publisher": "Johan Jönsson (Julle) / Wikimedia Commons",
+      "caption": "Närbild av Vattenpalatsets utvändiga rutschkanor, 2016",
+      "license": {"name": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"},
+      "cover": false
     }
   ],
   "vattnets-hus-angelholm": [
