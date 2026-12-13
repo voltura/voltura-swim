@@ -5389,6 +5389,26 @@
   },
   {
     "id": "fittjabadet",
+    "visitPages": [
+      {
+        "title": "Bassängdjup på Fittjabadet",
+        "selector": "main li:contains('Stora bassängen är 25 meters lång')",
+        "requiredText": "Stora bassängen är 25 meters lång",
+        "rules": [
+          {
+            "selector": "main li:contains(\"Stora bassängen\")",
+            "pattern": "Djupet är 1,1(?: meter respektive | [-–] )1,6 meter[.]$",
+            "text": "Stora bassängen är 1,10–1,60 m djup."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Lilla bassängen är 60[–-]90 cm[.] djup[.]$",
+            "text": "Lilla bassängen är 0,60–0,90 m djup."
+          }
+        ],
+        "url": "https://www.botkyrka.se/uppleva-och-gora/simhallar/fittjabadet/simhall"
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.botkyrka.se/uppleva-och-gora/simhallar",
@@ -5454,6 +5474,26 @@
   },
   {
     "id": "storvretsbadet",
+    "visitPages": [
+      {
+        "title": "Bassängdjup på Storvretsbadet",
+        "selector": "main li:contains('Stora bassängen är 25 meters lång')",
+        "requiredText": "Stora bassängen är 25 meters lång",
+        "rules": [
+          {
+            "selector": "main li:contains(\"Stora bassängen\")",
+            "pattern": "Djupet är 1,1(?: meter respektive | [-–] )1,6 meter[.]$",
+            "text": "Stora bassängen är 1,10–1,60 m djup."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Lilla bassängen är 60[–-]90 cm[.] djup[.]$",
+            "text": "Lilla bassängen är 0,60–0,90 m djup."
+          }
+        ],
+        "url": "https://www.botkyrka.se/uppleva-och-gora/simhallar/storvretsbadet/simhall"
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://www.botkyrka.se/uppleva-och-gora/simhallar",
       "selector": "main #svid12_6b34e32e1975d5b0a3bed2d p",
@@ -6983,6 +7023,31 @@
   },
   {
     "id": "pite-havsbad",
+    "visitPages": [
+      {
+        "title": "Badregler på Pite Havsbads äventyrsbad",
+        "selector": "main li:contains('Barn som vill bada utan målsmans närvaro')",
+        "requiredText": "Barn som vill bada utan målsmans närvaro",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Barn som vill bada utan målsmans närvaro ska ha fyllt 13 år och vara simkunniga.*Barn under 13 år samt ej simkunniga under 18 år måste ha en simkunnig vuxen [(]över 18 år[)] med sig[.]",
+            "text": "Barn behöver vara minst 13 år och kunna simma för att bada själva. Barn under 13 år och icke simkunniga under 18 behöver ha med en simkunnig vuxen över 18 år."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Alkoholhaltiga drycker samt egen matsäck får ej medföras i lokalen[.]",
+            "text": "Egen matsäck får inte tas med in i äventyrsbadet."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Till skåpen använder man eget hänglås, hänglås finns att köpa i receptionen[.]$",
+            "text": "Ta med hänglås till klädskåpet eller köp ett i receptionen."
+          }
+        ],
+        "url": "https://pitehavsbad.se/se-gora/aventyrsbadet/ordningsregler/"
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://pitehavsbad.se/tillganglighet/",
       "accessibilityGuide": { "pattern": "^Äventyrsbadet ligger i markplan och kan lätt nås med rullstol\\..*Det finns en stol i lyftarm för komma ned i bassängen samt i en av bubbelpoolerna\\." }
@@ -15945,11 +16010,39 @@
             "text": "Under ordinarie helger är varmvattenbassängen öppen för alla på lördagar och efter 12.45 på söndagar. Kontrollera tider inför lov och röda dagar."
           }
         ]
+      },
+      {
+        "title": "Lundbybadets separata relax",
+        "selector": "h1",
+        "requiredText": "^Bad och anläggning$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "Njut av bubbelbad, kallbad eller ång- och torrbastu[.] Åldersgräns 18 år[.]$",
+            "text": "Relaxavdelningen har bubbelbad, kallbad, ångbastu och torrbastu. Åldersgränsen är 18 år."
+          }
+        ],
+        "url": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet/bad-och-anlaggning"
       }
     ]
   },
   {
     "id": "lundbybadet-mjolby-utomhus",
+    "visitPages": [
+      {
+        "title": "Utomhusbadets motionsbanor",
+        "selector": "h1",
+        "requiredText": "^Utomhusbad$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Det finns alltid bana avsedd för motionssim under våra öppettider[.] Tisdagar och torsdagar 6[.]30-10 är det bara motionssim på alla banor[.]",
+            "text": "Under utesäsongen avsätts minst en bana för motionssim. Tisdag och torsdag kl. 06.30–10.00 används alla banor för motionssim."
+          }
+        ],
+        "url": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet/utomhusbad"
+      }
+    ],
     "facilityId": "lundbybadet-mjolby",
     "name": "Lundbybadet utomhusbad",
     "municipalityCode": "0586",
@@ -25707,6 +25800,31 @@
   },
   {
     "id": "allehallen",
+    "visitPages": [
+      {
+        "title": "Alléhallens motionsbanor och bassängdjup",
+        "selector": "h1",
+        "requiredText": "^Badet$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Det finns alltid 2 banor för motionssim[.]$",
+            "text": "Två banor i stora bassängen avsätts för motionssim."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^1,1 - 3,7 meter djup[.]$",
+            "text": "Stora bassängen är 1,1–3,7 m djup."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^80 centimeter djup när allmänheten badar[.]$",
+            "text": "Undervisningsbassängen är 0,80 m djup under allmänhetens bad."
+          }
+        ],
+        "url": "https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym/badet.html"
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://www.hallsberg.se/kultur-och-fritid/allehallens-simhall-och-gym/badet.html",
       "keys": ["cafe"],
@@ -28041,6 +28159,44 @@
   },
   {
     "id": "metropoolen",
+    "visitPages": [
+      {
+        "title": "Regler och klädskåp på Metropoolen",
+        "selector": "h1",
+        "requiredText": "^Metropoolen$",
+        "rules": [
+          {
+            "selector": "main li,.page-content-main li",
+            "pattern": "^Barn under 10 år och icke simkunniga [(]oavsett ålder[)] måste ha en badande simkunnig vuxen [(]över 18 år[)] med sig[.]$",
+            "text": "Barn under 10 år och den som inte kan simma behöver ha med en simkunnig vuxen över 18 år som också badar."
+          },
+          {
+            "selector": "main li,.page-content-main li",
+            "pattern": "^Alla besökare betalar entréavgift till badet, även ni som inte badar utan bara följer med som sällskap[.]$",
+            "text": "Även besökare som inte badar betalar entré."
+          },
+          {
+            "selector": "main li,.page-content-main li",
+            "pattern": "^Du behöver ett hänglås till skåpet[.] Ta med ett eget eller köp på badet[.]$",
+            "text": "Ta med hänglås till klädskåpet eller köp ett på badet."
+          }
+        ],
+        "url": "https://www.avesta.se/gora-och-uppleva/metropoolen/"
+      },
+      {
+        "title": "Mat och fika på Metropoolen",
+        "selector": "h1",
+        "requiredText": "^Café$",
+        "rules": [
+          {
+            "selector": "p",
+            "pattern": "^Du kan ta med dig egen mat.*glas och porslinsförbud.*mikrovågsungnar",
+            "text": "Egen mat är tillåten, med tillgång till mikrovågsugn. Glas och porslin får inte tas med i simhallen."
+          }
+        ],
+        "url": "https://www.avesta.se/gora-och-uppleva/metropoolen/cafe/"
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.avesta.se/gora-och-uppleva/metropoolen/cafe/",
       "selector": "main p",
@@ -31089,7 +31245,44 @@
           "text": "Ångbastun är öppen, men har begränsad temperatur på grund av tekniska problem."
         }
       ]
-    }],
+    },
+      {
+        "title": "Temperatur och djup vid Ystad Arena Bad",
+        "selector": "h1",
+        "requiredText": "^Om Ystad Arena Bad$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "Den grunda delen är 1,2–1,6 meter djup, och den djupa delen är 3,8 meter djup[.]",
+            "text": "Motionsbassängens grunda del är 1,2–1,6 m djup; den djupa delen är 3,8 m."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^När multibassängen är öppen för allmänheten är djupet alltid inställt på 75 cm[.]",
+            "text": "Multibassängen är 0,75 m djup under allmänhetens bad."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^en 36-gradig varmbassäng med undervattensstrålar, för avkoppling[.]$",
+            "text": "Familjebadet har en separat varmbassäng på 36 °C med undervattensstrålar."
+          }
+        ],
+        "url": "https://ystad.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bad/ystad-arena-bad/om-ystad-arena-bad"
+      },
+      {
+        "title": "Drop-in och bokning för Ystads familjebad",
+        "selector": "h1",
+        "requiredText": "^Boka plats i familjebadet$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^På de fasta badpassen har vi även drop in biljetter till försäljning i receptionen[.] Risk finns att det är fullbokat",
+            "text": "Drop-in-biljetter säljs även till fasta pass, i mån av plats. Förboka under helger och lov för garanterad plats."
+          }
+        ],
+        "url": "https://ystad.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bad/ystad-arena-bad/forbokning/boka-plats-i-familjebadet"
+      }
+    ],
     "name": "Ystad Arena Bad",
     "operator": "Ystads kommun",
     "municipalityCode": "1286",
@@ -31153,6 +31346,19 @@
             "text": "Omklädningsrummen är öppna 30 minuter efter att bassängerna stänger."
           }
         ]
+      },
+      {
+        "title": "Mat, fika och kiosken på Nybrostrandsbadet",
+        "selector": "h1",
+        "requiredText": "^Nybrostrandsbadet$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "Det går också bra att ta med sig egen fika eller mat in på området[.] Alkohol är inte tillåtet[.]",
+            "text": "Egen mat och fika är tillåten på området, men inte alkohol."
+          }
+        ],
+        "url": "https://ystad.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bad/nybrostrandsbadet"
       }
     ],
     "amenitiesPages": [
@@ -37422,7 +37628,21 @@
         "pattern": "^På entréplan finns receptionen,.*\\bHansson & Hammar\\b",
         "text": "Hansson & Hammar finns på entréplan på IKSU sport."
       }]
-    }],
+    },
+      {
+        "title": "Nordsjöns bassängdjup på IKSU sport",
+        "selector": "h1",
+        "requiredText": "^Simning$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Bassängen Nordsjön på IKSU sport är.*Djupet är 1,15 meter på den grundaste delen och 2 meter på den djupaste delen[.]$",
+            "text": "Nordsjön är 1,15–2,00 m djup."
+          }
+        ],
+        "url": "https://www.iksu.se/utbud/simning/"
+      }
+    ],
     "poolTemperatures": {
       "url": "https://www.iksu.se/utbud/simning/",
       "prefixes": {
@@ -37493,6 +37713,26 @@
       "classes"
     ],
     "id": "iksu-spa",
+    "visitPages": [
+      {
+        "title": "Baltiska havets mått och varma källor på IKSU spa",
+        "selector": "h1",
+        "requiredText": "^Bad och varma källor$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Baltiska havet är 14 x 10 m.*Djupet är 1,30 meter på den grundaste delen och 1,70 meter på den djupaste[.]$",
+            "text": "Baltiska havet är 14 × 10 m och 1,30–1,70 m djupt."
+          },
+          {
+            "selector": "main p",
+            "pattern": "Du hittar också två varma källor i anläggningen, varav en utomhus[.]",
+            "text": "IKSU spa har två separata varma källor, varav en utomhus."
+          }
+        ],
+        "url": "https://www.iksu.se/utbud/bad-och-varma-kaellor/"
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://www.iksu.se/anlaggningar/iksu-spa",
@@ -38607,6 +38847,21 @@
   },
   {
     "id": "ekbacksbadet",
+    "visitPages": [
+      {
+        "title": "Simkunnighet och tillsyn på Ekbacksbadet",
+        "selector": "li:contains('kunna simma 200 meter för att få simma ensam')",
+        "requiredText": "kunna simma 200 meter för att få simma ensam",
+        "rules": [
+          {
+            "selector": "li",
+            "pattern": "^Man ska vara 10 år och kunna simma 200 meter för att få simma ensam[.]$",
+            "text": "För att bada utan vuxet sällskap behöver barnet ha fyllt 10 år och kunna simma 200 m."
+          }
+        ],
+        "url": "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/om-badet.html"
+      }
+    ],
     "contactUrl": "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/oppettider.html",
     "contactSelector": ".pagecontent .contact-card-wrapper:has(.contact-card-name:contains('Ekbacksbadet'))",
     "amenitiesPages": [{
@@ -42935,6 +43190,19 @@
             "text": "Undervisningsbassängen på utebadet är 20 × 6 meter."
           }
         ]
+      },
+      {
+        "title": "Flytvästar på Framnäsbadet",
+        "selector": "h1",
+        "requiredText": "^Framnäs utomhusbad$",
+        "rules": [
+          {
+            "selector": ".sv-text-portlet-content p:contains(\"Flytvästar finns att låna\")",
+            "pattern": "^Flytvästar finns att låna under Framnäsbadets öppettider[.]$",
+            "text": "Flytvästar finns att låna under utomhusbadets öppettider."
+          }
+        ],
+        "url": "https://lidkoping.se/kultur-och-fritid/fritid-och-aktiviteter/framnas-utomhusbad"
       }
     ],
     "poolTemperatures": {
