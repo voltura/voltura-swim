@@ -45505,7 +45505,24 @@
   },
   {
     "id": "garden-spa-ronneby-brunn",
-    "visitPages": [
+    "visitPages": [{
+      "url": "https://ronnebybrunn.se/garden-spa/spa-2/entre-oppettider/",
+      "title": "Spaentré utan hotellövernattning",
+      "selector": ".elementor-widget-wrap:has(h2:contains(Spaentré)),.elementor-widget-wrap:has(h3:contains(Spaentré))",
+      "requiredText": "Spaentré\\(\\*Nytt pris 1/1 2027\\)",
+      "rules": [
+        {
+          "selector": ".elementor-element-f1fdc14 ul:has(li:contains('Fre-Sön: 450kr')):has(li:contains('475 kr')) > li:contains('Mån-Tors: 275kr')",
+          "pattern": "^Mån-Tors: 275kr\\s*[–-]\\s*ingår handduk \\(\\*295 kr\\)$",
+          "text": "Spaentré för vuxen utan övernattning: till 31 december 2026 kostar mån–tors 275 kr och fre–sön 450 kr. Från 1 januari 2027 kostar det 295 respektive 475 kr."
+        },
+        {
+          "selector": "p:contains('gäller helgpris på entré till spa'),li:contains('gäller helgpris på entré till spa')",
+          "pattern": "Observera att under röda dagar/ högtidsdagar gäller helgpris på entré till spa[.]",
+          "text": "Röda dagar och högtidsdagar har helgpris för spaentré."
+        }
+      ]
+    },
       {
         "url": "https://ronnebybrunn.se/garden-spa/spa-2/entre-oppettider/",
         "title": "Badtunnor i spaträdgården",
