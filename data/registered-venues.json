@@ -24715,7 +24715,16 @@
   },
   {
     "id": "stora-bla-tanumstrand",
-    "amenitiesPages": [
+    "amenitiesPages": [{
+      "url": "https://tanumstrand.se/attgora/trana-pa-egen-hand/",
+      "selector": ".elementor-widget-text-editor:has(p:contains(\"entrén till familjebadet Stora Blå\")):has(li:contains(\"har köpt entré till bad/SPA\"))",
+      "keys": [
+        "gym"
+      ],
+      "evidence": {
+        "gym": "Vårt hotellgym finner du till vänster om entrén till familjebadet Stora Blå\\."
+      }
+    },
       {
         "url": "https://tanumstrand.se/storabla/",
         "keys": [
@@ -38125,6 +38134,15 @@
       }
     },
     "amenitiesPages": [{
+      "url": "https://lidkoping.se/lidkoping-vaxer/start/projekt/projekt/framnas-strandpromenad",
+      "selector": "p:contains(\"Kiosk finns också vid Framnäsbadet\")",
+      "keys": [
+        "cafe"
+      ],
+      "evidence": {
+        "cafe": "^Kiosk finns också vid Framnäsbadet\\b"
+      }
+    },{
       "url": "https://lidkoping.se/kultur-och-fritid/badhus/framnasbadet",
       "keys": ["divingTower", "sauna"],
       "evidence": {

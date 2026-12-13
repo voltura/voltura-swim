@@ -7076,5 +7076,30 @@
       "requiredPriceRows": 6,
       "validTo": "2026-12-31"
     }
+  ],
+  "pite-havsbad-utomhuspool": [
+    {
+      "url": "https://pitehavsbad.se/aktiviteter/utomhuspool/",
+      "title": "Priser och badentré",
+      "heading": "Priser",
+      "prices": true,
+      "priceRows": "^\\d+ kr för (?:barn|vuxna)$",
+      "terms": "^Utomhuspoolen ingår i entrébandet\\.$",
+      "requiredPriceRows": 2,
+      "retainLastGoodOnFailure": true
+    }
+  ],
+  "framnasbadet": [
+    {
+      "url": "https://lidkoping.se/kultur-och-fritid/fritid-och-aktiviteter/framnas-utomhusbad",
+      "title": "Priser och badentré",
+      "prices": true,
+      "selector": "#svid12_991a3e31808d91d909c532",
+      "rows": "p:nth-of-type(-n+5)",
+      "lineBreakRows": true,
+      "priceRows": "^(?:Vuxna från 20 år |Ungdomar 10-19 år |Barn 3-9 år |Barn 0[–-]2 år )(?:\\d+:-|Gratis)$",
+      "requiredPriceRows": 4,
+      "validTo": "2026-12-31"
+    }
   ]
 }
