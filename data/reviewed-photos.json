@@ -13841,5 +13841,33 @@
       "cover": false,
       "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Vejbybadet_07_juli_2022.jpg/960px-Vejbybadet_07_juli_2022.jpg"
     }
+  ],
+  "pirate-island-oland": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/%C3%96lands_Djur_%5E_N%C3%B6jespark-Pirate_Island_-_panoramio.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:%C3%96lands_Djur_%5E_N%C3%B6jespark-Pirate_Island_-_panoramio.jpg",
+      "publisher": "Jacek Lesniowski / Wikimedia Commons",
+      "credit": "Jacek Lesniowski",
+      "caption": "Bassäng och rutschkanor på Pirate Island, historiskt foto från 2008",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
+  "bastad-hotel-skansen-spa": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Hotel_Skansen_i_B%C3%A5stad_%284518116381%29.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Hotel_Skansen_i_B%C3%A5stad_%284518116381%29.jpg",
+      "publisher": "Håkan Dahlström / Wikimedia Commons",
+      "credit": "Håkan Dahlström",
+      "caption": "Hotel Skansens exteriör i Båstad, historiskt foto från 2010",
+      "license": {
+        "name": "CC BY 2.0",
+        "url": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "cover": false
+    }
   ]
 }
