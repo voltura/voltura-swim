@@ -52529,6 +52529,16 @@
             "selector": "main .teknik-fakta .wp-block-media-text__content:has(> p.upper:contains(\"Sunday Daytime\")) .wp-block-column:has(>h3:contains(\"Tillgång Spa\")) > p",
             "pattern": "^Söndag 09:00\\s*[–-]\\s*15:00$",
             "text": "Sunday Daytime: på utvalda spahelger kl. 09.00–15.00 med frukost."
+          },
+          {
+            "selector": "main .teknik-fakta .wp-block-media-text__content:has(> p.upper:contains(\"SATURDAY EVENING\")) .wp-block-column:has(>h3:contains(\"Pris\")) > p",
+            "pattern": "^1495:-/person$",
+            "text": "Saturday Evening: 1 495 kr per person inklusive middag."
+          },
+          {
+            "selector": "main .teknik-fakta .wp-block-media-text__content:has(> p.upper:contains(\"Sunday Daytime\")) .wp-block-column:has(>h3:contains(\"Pris\")) > p",
+            "pattern": "^795:-/person$",
+            "text": "Sunday Daytime: 795 kr per person inklusive frukostbuffé."
           }
         ]
       }
@@ -52537,7 +52547,9 @@
       {
         "url": "https://novapark.se/water-lounge/",
         "selector": "main p:contains('barnfri spaavdelning')",
-        "keys": ["babysim"],
+        "keys": [
+          "babysim"
+        ],
         "unavailableEvidence": {
           "babysim": "^Ja, Water Lounge på Nova Park har en åldersgräns på 18 år och är en barnfri spaavdelning[.] Åldersgränsen gäller alla spapaket, inklusive After Work Spa, Sunday Daytime, Saturday Evening samt samtliga weekendpaket[.]$"
         }
@@ -52586,7 +52598,12 @@
     "amenities": [
       "relaxArea"
     ],
-    "groups": [{"label": "After Work Spa", "kind": "swim"}],
+    "groups": [
+      {
+        "label": "After Work Spa",
+        "kind": "swim"
+      }
+    ],
     "spaDayHours": {
       "match": "Tillgång Spa",
       "selector": "main:has(a[href*=\"5d25c8e2-cd31-46dd-8a86-defd2fdb4030\"][href*=\"92a692a7-8acf-47b9-bead-38ba31cd3fb3\"]) .teknik-fakta .wp-block-column:has(>h3:contains(\"Tillgång Spa\"))",
@@ -54220,7 +54237,8 @@
     "pools": [
       {
         "name": "Utomhuspooler",
-        "kind": "leisure"
+        "kind": "leisure",
+        "quantity": 2
       }
     ],
     "amenities": [
@@ -54299,7 +54317,35 @@
           "pattern": "l.rdag.s.ndag kl\\.\\s*(\\d{1,2}[–-]\\d{1,2})"
         }
       ]
-    }
+    },
+    "visitPages": [
+      {
+        "url": "https://arkenhotel.com/erbjudanden/njuta-halvdag/",
+        "title": "Förbokad halvdag på Art Garden Spa",
+        "selector": "main h1",
+        "requiredText": "^Njuta halvdag$",
+        "rules": [
+          {
+            "selector": "main p, main strong",
+            "pattern": "^Pris från 495:-$",
+            "text": "Förbokad halvdag (4 timmar): från 495 kr per person."
+          }
+        ]
+      },
+      {
+        "url": "https://arkenhotel.com/art-garden-spa/bad-bastu/",
+        "title": "Bassänger och bastu på Art Garden Spa",
+        "selector": "main h1",
+        "requiredText": "^Bad & bastu$",
+        "rules": [
+          {
+            "selector": "main .wp-block-group:has(>h3:contains(\"Kallkar\")) > p",
+            "pattern": "^Temperatur ca 4[–-]7 grader$",
+            "text": "Kallkaret håller cirka 4–7 °C."
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "dalecarlia-spa",
@@ -56764,8 +56810,14 @@
     "spaAmenityPages": [
       {
         "url": "https://www.thelodge.se/svenska/honulelespa/dagspa-skane/",
-        "keys": ["sauna", "gym", "cafe"],
-        "evidence": {"cafe": "I Honulele Spa finns också ett spacafé med bar där du kan köpa"}
+        "keys": [
+          "sauna",
+          "gym",
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "I Honulele Spa finns också ett spacafé med bar där du kan köpa"
+        }
       }
     ],
     "name": "Honulele Spa – The Lodge",
@@ -56840,6 +56892,34 @@
           {
             "pattern": "^På julafton den 24 december håller vi stängt\\. På nyårsafton den 31 december har Honulele Spa öppet för alla kl\\. 14[–-]20, och i övrigt välkomnar vi bara våra hotellgäster\\.$",
             "text": "Stängt den 24 december 2026. På nyårsafton annonserar hotellet spabesök för alla kl. 14–20; se bokningen för lediga pass."
+          }
+        ]
+      },
+      {
+        "url": "https://www.thelodge.se/svenska/honulelespa/aloha-spa-ritual/",
+        "title": "Honulele Aloha Spa Ritual",
+        "selector": "h1",
+        "requiredText": "^Aloha Spa Ritual$",
+        "rules": [
+          {
+            "selector": ".entry-content p",
+            "pattern": "medan lagunen bjuder på stillhet i 38-gradigt vatten",
+            "text": "Lagunen i den separat bokade Aloha Spa Ritual håller 38 °C."
+          }
+        ]
+      },
+      {
+        "url": "https://www.thelodge.se/svenska/honulelespa/faq/",
+        "title": "Besöksregler för Honulele Spa",
+        "selector": ".entry-content p",
+        "rules": [
+          {
+            "pattern": "^Vi har 12 årsgräns på vårt Spa[.] Både för spaentre och behandlingar[.] På loven erbjuder vi på utvalda datum barn/familjespa för barn från 10 år[.]",
+            "text": "Åldersgräns 12 år; familjespa från 10 år på utvalda lovdatum."
+          },
+          {
+            "pattern": "Burkini är tillåtet, i övrigt är inga kläder förutom badkläder",
+            "text": "Badkläder krävs; burkini är tillåten."
           }
         ]
       }

@@ -12779,6 +12779,32 @@
         "url": "https://www.djuronaset.com/press/"
       },
       "cover": false
+    },
+    {
+      "url": "https://www.djuronaset.com/wp-content/uploads/2024/12/fotbad.jpg",
+      "preview": "https://www.djuronaset.com/wp-content/uploads/2024/12/fotbad-358x269.jpg",
+      "source": "https://www.djuronaset.com/bildgalleri/#bildgalleri-spa",
+      "publisher": "Djurönäset",
+      "credit": "Djurönäset",
+      "caption": "Fotbad i Djurönäsets skärgårdsspa",
+      "license": {
+        "name": "Pressbild med fotokredit",
+        "url": "https://www.djuronaset.com/press/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://www.djuronaset.com/wp-content/uploads/2024/10/djuronasetspabastu11428x800.jpg",
+      "preview": "https://www.djuronaset.com/wp-content/uploads/2024/10/djuronasetspabastu11428x800-358x201.jpg",
+      "source": "https://www.djuronaset.com/bildgalleri/#bildgalleri-spa",
+      "publisher": "Djurönäset",
+      "credit": "Djurönäset",
+      "caption": "Bastu i Djurönäsets bastulandskap",
+      "license": {
+        "name": "Pressbild med fotokredit",
+        "url": "https://www.djuronaset.com/press/"
+      },
+      "cover": false
     }
   ],
   "the-lamp-spa": [
