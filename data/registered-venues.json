@@ -49067,6 +49067,8 @@
       {
         "name": "25-metersbassängen",
         "length": 25,
+        "width": 5.5,
+        "depth": [0.9, 1.4],
         "lanes": 4,
         "kind": "lap"
       }
