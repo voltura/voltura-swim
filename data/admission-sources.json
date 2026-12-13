@@ -3543,6 +3543,28 @@
       "selector": ".sv-text-portlet-content:has(> #h-Engangsentre-2)",
       "rows": "#h-Engangsentre-2 ~ p:not(#h-Klippkort12ganger-1 ~ p)",
       "priceRows": "^(?:Barn|Vuxen|Pensionär)"
+    },
+    {
+      "url": "https://www.maserhallen.se/simhall-simskola-och-rehabilitering-multibassang/multibassang/allmanhetens-bad-och-familjebad#h-AllmanhetensbadochFamiljebad",
+      "title": "Multibassängen – ordinarie badentré",
+      "prices": true,
+      "selector": ".sv-text-portlet-content:has(> p:contains(\"Allmänhetens bad i Multibassängen ordinarie pris.\"))",
+      "match": "Allmänhetens bad i Multibassängen ordinarie pris.",
+      "rows": "p:contains(\"Allmänhetens bad i Multibassängen ordinarie pris.\") ~ p",
+      "priceRows": "^(?:Vuxen|Barn/ungdom|Pensionär) ",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
+    },
+    {
+      "url": "https://www.maserhallen.se/infor-besoket/priser#h-Engangsentre-1",
+      "title": "Relaxavdelningen – separat entré",
+      "prices": true,
+      "selector": ".sv-text-portlet-content:has(> #h-Engangsentre-1)",
+      "match": "I entrén ingår tillgång till relax",
+      "rows": "#h-Engangsentre-1 ~ p:not(#h-Klippkort12ganger-0 ~ p)",
+      "priceRows": "^(?:Vuxen|Barn)",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
     }
   ],
   "medley-abybadet": [
