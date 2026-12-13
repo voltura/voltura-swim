@@ -20324,6 +20324,17 @@
   },
   {
     "id": "nora-simhall",
+    "visitPages": [{
+      "url": "https://www.nora.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallen/",
+      "title": "Betalning i simhallen",
+      "rules": [
+        {
+          "selector": "h3:contains('Badhuset är kontantfritt')",
+          "pattern": "^Badhuset är kontantfritt och tar emot betalning med kort eller swish[.]$",
+          "text": "Simhallen är kontantfri. Betala med kort eller Swish."
+        }
+      ]
+    }],
     "name": "Nora simhall",
     "municipalityCode": "1884",
     "operator": "Nora kommun",
@@ -62761,7 +62772,19 @@
   },
   {
     "id": "kiviks-hotell-spa",
-    "visitPages": [
+    "visitPages": [{
+      "url": "https://kivikshotell.se/dagspa-upplevelser/",
+      "title": "Privat bubbelbad i Copper Cave",
+      "selector": "p:contains('Nu kan du boka vår Copper Cave')",
+      "requiredText": "^Nu kan du boka vår Copper Cave! Detta är vårt privata mysiga bad som du kan hyra per timma[.]",
+      "rules": [
+        {
+          "selector": "p:contains('695 kr för en timme'),li:contains('695 kr för en timme')",
+          "pattern": "^695 kr för en timme$",
+          "text": "Copper Cave kan hyras som privat bubbelbad för 695 kr per timme. Det är en separat bokning, inte vanlig spaentré."
+        }
+      ]
+    },
       {
         "url": "https://kivikshotell.se/poolaktiviteter/",
         "title": "Aquakurser våren 2027",
