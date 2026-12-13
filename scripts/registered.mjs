@@ -12776,6 +12776,8 @@ function parseKorsavad($, _venue, source, today) {
       if (date && intervals) addHours(date, intervals);
     }
   }
+  const ordinaryExceptionCount = exceptions.length;
+  const winterEndYears = new Set();
   const schoolHolidays = $("main h2,main h3").filter((_, node) =>
     /^Ändrade öppettider.*(?:lov|vecka)/iu.test(normal($(node).text()))).toArray();
   for (const title of schoolHolidays) {
@@ -12788,15 +12790,24 @@ function parseKorsavad($, _venue, source, today) {
       const fixed = row.match(/^\d{1,2}(?: \p{L}+|\/\d{1,2})/u)?.[0];
       const date = fixed && dateOf(fixed, today, year);
       const intervals = clockRanges(row);
-      if (date && intervals) addHours(date, intervals);
+      if (date && intervals) {
+        addHours(date, intervals);
+        if (year && /jullov/iu.test(normal($(title).text()))) {
+          if (date.slice(5, 7) === "12") winterEndYears.add(year + 1);
+          if (date.slice(5, 7) === "01") winterEndYears.add(year);
+        }
+      }
     }
   }
   const springEnd = normal(heading($, "^Stänger").text()).match(/^Stänger (\d{1,2} \p{L}+) för säsongen/iu)?.[1];
+  let seasonEnd;
   if (springEnd) {
-    const seasonEnd = dateOf(springEnd, today);
+    if (winterEndYears.size > 1) throw new Error("Conflicting Korsavad winter editions");
+    seasonEnd = dateOf(springEnd, today, [...winterEndYears][0]);
+    if (!seasonEnd) throw new Error("Unclear Korsavad season end");
     hours.forEach(group => { group.validTo = seasonEnd; });
   }
-  return { hours, exceptions };
+  return { hours, exceptions: exceptions.filter((rule, index) => !seasonEnd || index >= ordinaryExceptionCount || rule.from <= seasonEnd) };
 }
 
 function parseSanktOlofSummer($, _venue, source, today) {
