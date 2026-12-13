@@ -50320,6 +50320,23 @@
             "pattern": "^Tid: Fredagar & lördagar kl[.] 18[.]30–22[.]00 Pris: 695 kr per person$",
             "text": "Kvällspa: ordinarie fre–lör 18.30–22.00, 695 kr per person. Förbokas; se operatörens vinteruppehåll och undantag.",
             "lineCount": 2
+          },
+          {
+            "selector": "main .text:has(> h3:contains(Sköna Söndag)) > p",
+            "pattern": "^Bokningsbart: Söndagar 09[.]00[–-]14[.]00$",
+            "text": "Sköna Söndag är ett separat förbokningsbart paket kl. 09.00–14.00 med spaentré, sparitual och spasmörgås."
+          }
+        ]
+      },
+      {
+        "url": "https://farnaherrgard.se/spa/dagspa/#text-583507682",
+        "title": "Extra Kvällspa i december",
+        "validTo": "2026-12-29",
+        "rules": [
+          {
+            "selector": "main .text:has(> h3:contains(Kvällspa)) div:contains('Men passa på att boka våra extra Kvällspa')",
+            "pattern": "^Obs! Kvällspa tar en liten vinterpaus mellan 20 november och 8 januari[.] Men passa på att boka våra extra Kvällspa-kvällar den 28 och 29 december! Från den 8 januari är Kvällspa bokningsbart igen som vanligt[.]$",
+            "text": "Operatören annonserar extra Kvällspa den 28 och 29 december. Förbokas; kontrollera plats och starttid med Färna."
           }
         ]
       }
