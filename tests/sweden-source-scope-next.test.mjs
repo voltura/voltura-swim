@@ -100,3 +100,21 @@ test("Varberg spa access does not infer a pool lift from hotel lifts", async () 
   assert.ok(yes.visit.notes[0].includes("Hiss går från duschplanet till bassängplanet."));
   assert.equal((await run(scoped.replace("Our spa is wheelchair accessible", "Our hotel reception is wheelchair accessible"))).amenities.accessible, undefined);
 });
+
+test("Vimmerby accepts the official adjacent CMS timetable without converting it into walk-up hours", () => {
+  const v = venues.find(v => v.id === "vimmerby-stadshotell-spa");
+  const block = content => '<div class="mb_contentitem_container"><div class="article-dynamic-template-content">' + content + "</div></div>";
+  const label = "<p><span>VÅRA ÖPPETTIDER</span></p>";
+  const table = "<p><strong>MÅNDAG - ONSDAG</strong><br>16:30 - 19:30</p>" +
+    "<p><strong>TORSDAG - FREDAG</strong> 16:30 - 19:30</p><p><strong>LÖRDAG</strong> 16:30 - 19.30</p>" +
+    "<p><strong>SÖNDAG</strong></p><p>12.45 - 15:45</p>";
+  const parse = html => parseRegistered(v, html, undefined, "2026-12-13", stamp).sections[0];
+  const title = '<title>Dagspa – Vimmerby Stadshotell Spa</title>';
+  const decoy = '<main><p>SÖNDAG 06.00 - 22.00</p></main>';
+  const correct = '<div class="contentSection">' + block(label) + block(table) + '</div>';
+  const s = parse(title + decoy + correct);
+  assert.equal(s.reservationOnly, true);
+  assert.deepEqual(s.hours[0].week[6], [{ start: 765, end: 945 }]);
+  assert.throws(() => parse(title + '<div class="contentSection">' + block(label) + block("<p>Unrelated clocks</p>") + block(table) + '</div>'), /Missing unique Vimmerby/u);
+  assert.throws(() => parse(title + correct + correct), /Missing unique Vimmerby/u);
+});

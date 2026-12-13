@@ -195,9 +195,13 @@ test("VIDA Spa publishes Mon-Thu 11-22, Fri-Sat 11-23, Sun 11-17 plus Christmas 
   ]);
 });
 
-test("Selma Spa publishes Spalounge 07:00-21:30 every day", () => {
-  const section = read("selma-spa-sunne", `<p>Öppettider Spalounge: Alla dagar 07:00 – 21:30</p>`);
-  assert.deepEqual(weekOf(section)[4], [{ start: 420, end: 1290 }]);
+test("Selma Spa lounge hours do not establish public swimming", () => {
+  const lounge = "<p>Öppettider Spalounge: Alla dagar 07:00 – 21:30</p>";
+  assert.throws(() => read("selma-spa-sunne", lounge), /Unrecognized public admission page/u);
+  const section = read("selma-spa-sunne", "<h1>Dagspa heldag</h1>" + lounge);
+  assert.equal(section.reservationOnly, true);
+  assert.equal(section.hours.length, 0);
+  assert.deepEqual(section.pools.find(pool => pool.name === "Bubbelpool"), { name: "Bubbelpool", kind: "leisure" });
 });
 
 test("Söderköpings Brunn publishes Mon-Sat 08:00-21:30, Sun 08:00-14:30", () => {

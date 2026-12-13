@@ -1222,11 +1222,13 @@
       },
       {
         "url": "https://www.naturkartan.se/sv/vasternorrlands-lan/njurundahallen-bad-och-idrottshall",
-        "selector": "main p",
+        "selector": "body:has(h1[itemprop=\"name\"]:contains(\"Njurundahallen - Bad och idrottshall\")):has(.guide-card--title[href=\"/sv/sundsvall\"]) #site-page-description [itemprop=\"description\"] p",
         "keys": [
-          "divingTower"
+          "divingTower",
+          "cafe"
         ],
         "evidence": {
+          "cafe": "Barnbassäng, bastu, relax, gym, spinning, idrottshallar och café\\.$",
           "divingTower": "25 m bassäng med hopptorn 3 meter och 5 meter samt svikt 1 meter\\."
         }
       }
@@ -16631,12 +16633,24 @@
             "text": "Bubbelpoolen bokas separat i 15 minuter, upp till fem personer per pass. Hela bubbelpoolen går också att boka."
           }
         ]
+      },
+      {
+        "url": "https://klitterbadet.se/bokning-och-priser/priser",
+        "title": "Pris per bubbelpoolspass",
+        "rules": [
+          {
+            "selector": "#sektion_bad li.el-item:has(.el-title:contains('Bubbelpool')) :is(.el-title, .el-meta, .el-content p strong)",
+            "lineCount": 3,
+            "pattern": "^Bubbelpool \\(tidsbokning 15 min\\) 10 kr$",
+            "text": "En plats i bubbelpoolen kostar 10 kr för 15 minuter. Badentrén betalas separat."
+          }
+        ]
       }
     ],
     "amenitiesPages": [{
       "url": "https://klitterbadet.se/bada/badfakta",
-      "keys": ["cafe"],
-      "evidence": { "cafe": "Du bokar din plats via receptionen eller cafét" }
+      "keys": ["cafe", "babysim"],
+      "evidence": { "cafe": "Du bokar din plats via receptionen eller cafét", "babysim": "^Falkenbergs Simklubb använder bassängen för babysim och småbarnssim\\.$" }
     }, {
       "url": "https://klitterbadet.se/om-vara-bad/klitterbadet",
       "accessibilityGuide": { "pattern": "^Hissar finns för att komma i och ur bassängerna samt ramp för att komma in och ut ur ångbastun\\." }
@@ -48141,6 +48155,26 @@
   },
   {
     "id": "selma-spa-sunne",
+    "visitPages": [
+      {
+        "url": "https://selmaspa.se/paket/dagspa-heldag/",
+        "title": "Dagspa heldag – paket för vuxna",
+        "selector": "main h1",
+        "requiredText": "^Dagspa heldag$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Tillgång till vårt spa- och träningsområde 09:00\\s*[-–]\\s*15:00\\.$",
+            "text": "Dagspa heldag ger tillgång till spa och träningsområde kl. 09.00–15.00, enligt villkoren för paketet."
+          },
+          {
+            "selector": "main h5",
+            "pattern": "^799 SEK per person$",
+            "text": "Dagspa heldag kostar 799 kr per person och inkluderar frukost och lunch."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://selmaspa.se/selma-spa-restaurang-och-bar/spabar-och-poolbar/",
@@ -48175,7 +48209,7 @@
     "name": "Selma Spa",
     "operator": "Selma Spa",
     "municipalityCode": "1766",
-    "format": "spaDayHours",
+    "format": "factsOnly",
     "url": "https://selmaspa.se/dagspa-selma-spa-sunne/",
     "factsUrl": "https://selmaspa.se/spa-i-varmland/vara-pooler-bastur/",
     "requiredText": "Dagspa heldag",
@@ -48198,7 +48232,8 @@
       {
         "name": "Varma källan",
         "kind": "leisure"
-      }
+      },
+      { "name": "Bubbelpool", "kind": "leisure" }
     ],
     "amenities": [
       "sauna",
@@ -48249,18 +48284,7 @@
         ]
       }
     ],
-    "hoursUrl": "https://selmaspa.se/oppettider",
-    "spaDayHours": {
-      "selector": "p",
-      "match": "Öppettider Spalounge",
-      "week": [
-        {
-          "from": 0,
-          "to": 6,
-          "pattern": "Öppettider Spalounge:\\s*Alla dagar\\s*(\\d{1,2}:\\d{2}\\s*[–-]\\s*\\d{1,2}:\\d{2})"
-        }
-      ]
-    },
+
     "groups": [
       {
         "label": "Spa",
@@ -56688,7 +56712,36 @@
   },
   {
     "id": "vimmerby-stadshotell-spa",
+    "visitPages": [
+      {
+        "url": "https://www.vimmerbystadshotell.se/spa/faq",
+        "title": "Åldersgränser och drop-in på spaet",
+        "rules": [
+          {
+            "selector": ".article-dynamic-template-column:has(h2:contains('Ingår spa i hotellvistelsen')) p",
+            "pattern": "Vi erbjuder också drop\\s*-\\s*in pris i mån (?:utav|av) plats, söndag till torsdag under (?:ordinarie|ordianrie) öppettider \\(ej röda dagar, sommartid eller vid event\\)\\..*två timmars spaupplevelse",
+            "text": "Enligt informationen för hotellgäster finns två timmars drop-in i mån av plats söndag–torsdag under ordinarie öppettider, utom röda dagar, sommar eller evenemang. Drop-in går inte att förboka."
+          },
+          {
+            "selector": ".article-dynamic-template-column:has(h2:contains('Vad är åldersgränsen i spa')) p",
+            "lineCount": 2,
+            "pattern": "Spat har en åldersgräns på 18 år\\. I målsmans sällskap är ungdomar från 13 år välkomna.*På måndagar sänker vi åldersgränsen till 6 år i målsmans sällskap.*Barnen måste vara blöjfria\\.",
+            "text": "Spaet har 18-årsgräns. I målsmans sällskap är gränsen 13 år, och på måndagar 6 år. Barn behöver vara blöjfria."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
+      {
+        "url": "https://www.vimmerbystadshotell.se/spa/faq",
+        "selector": ".article-dynamic-template-column:has(h2:contains('Vad är åldersgränsen i spa'))",
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "^På måndagar sänker vi åldersgränsen till 6 år i målsmans sällskap.*Barnen måste vara blöjfria\\.$"
+        }
+      },
       {"url":"https://www.vimmerbystadshotell.se/spa/faq","selector":".article-dynamic-template-column:has(h2:contains(\"Finns det mat och dryck till i spat\"))","keys":["cafe"],"evidence":{"cafe":"^Ja, vi erbjuder både mat och dryck från vår spameny[.] I spat finns särskilda sittplatser för att äta och dricka[.]"}},
       {
         "url": "https://www.vimmerbystadshotell.se/spa/faq",
@@ -56772,7 +56825,7 @@
       }
     ],
     "spaDayHours": {
-      "selector": "main",
+      "selector": ".contentSection > .mb_contentitem_container:not([hidden],[aria-hidden=true i]):has(.article-dynamic-template-content > p > span:contains('VÅRA ÖPPETTIDER')), .contentSection > .mb_contentitem_container:not([hidden],[aria-hidden=true i]):has(.article-dynamic-template-content > p > span:contains('VÅRA ÖPPETTIDER')) + .mb_contentitem_container:not([hidden],[aria-hidden=true i]):has(.article-dynamic-template-content strong:contains('MÅNDAG - ONSDAG'))",
       "week": [
         {
           "from": 0,
@@ -58393,6 +58446,16 @@
   {
     "id": "hagabadet-drottningtorget",
     "spaAmenityPages": [
+      {
+        "url": "https://www.hagabadet.se/hagabadets-oaser/hagabadet-drottningtorget/",
+        "selector": "main .wp-block-mild-wrapper-link-block:has(> h3:contains('Spa-bar'))",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "Är du sugen på en härlig smoothie eller något annat läskande finns det i vår lounge\\."
+        }
+      },
       {
         "url": "https://www.hagabadet.se/utbud/spa/spa-drottningtorget/",
         "keys": [

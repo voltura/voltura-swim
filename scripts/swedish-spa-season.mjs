@@ -2,7 +2,7 @@ import { skellefteaDaySpa } from "./vana-skelleftea-day-spa.mjs";
 import { borlangeDaySpa } from "./vana-borlange-day-spa.mjs";
 import { normal, parseWeek } from "./stockholm.mjs";
 import { addDays, holidayDates, weekday } from "../src/availability.ts";
-import { weekdays, minutes, clockRanges, dateOf, lines, heading, addOverride, publicHolidays, emptyWeek, makeGroup, poolHoursWithin, fullClock, isoWeekStart, eslovClock } from "./swedish-timetable.mjs";
+import { bookingHidden, weekdays, minutes, clockRanges, dateOf, lines, heading, addOverride, publicHolidays, emptyWeek, makeGroup, poolHoursWithin, fullClock, isoWeekStart, eslovClock } from "./swedish-timetable.mjs";
 
 function parseSeason($, venue, source, today) {
   const text = normal($("main").text() || $("body").text());
@@ -162,9 +162,14 @@ function parseSpaDayHours($, venue, source, today, accessPage) {
   }
   const { selector, week: regularWeek, dated = [], seasons, match, walkInPattern, holidayCap, reviewedThrough, additionalProgramme } = venue.spaDayHours;
   if (reviewedThrough && today > reviewedThrough) return {};
-  const region = $(selector);
-  const visible = venue.id === "kosta-boda-art-hotel-spa"
-    ? region.clone().find("script,style,template,noscript,[hidden],[aria-hidden=true i]").remove().end() : region;
+  const vimmerby = venue.id === "vimmerby-stadshotell-spa";
+  const region = vimmerby ? $(selector).filter((_, node) => !$(node).closest(bookingHidden).length) : $(selector);
+  if (vimmerby && (region.length !== 2 || region.first().next()[0] !== region.last()[0] ||
+      !/Vimmerby Stadshotell Spa$/iu.test(normal($("title").text())))) {
+    throw new Error("Missing unique Vimmerby day-spa timetable");
+  }
+  const visible = vimmerby || venue.id === "kosta-boda-art-hotel-spa"
+    ? region.clone().find(vimmerby ? bookingHidden : "script,style,template,noscript,[hidden],[aria-hidden=true i]").remove().end() : region;
   const rows = lines($, visible);
   const text = rows.join("\n");
   if (match && !text.includes(match)) {
