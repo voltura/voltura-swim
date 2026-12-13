@@ -26685,7 +26685,26 @@
         "pattern": "^Barn under 12 år måste, oavsett simkunnighet, alltid ha sällskap av ombytt, simkunnig vuxen\\.$",
         "text": "Barn under 12 år behöver sällskap av en simkunnig vuxen i badkläder."
       }]
-    }],
+    },
+      {
+        "title": "Säkerhetsregler i vattnet",
+        "selector": "h1",
+        "requiredText": "^Himmel\\u00ad?sta\\u00ad?lunds\\u00ad?badet$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Alla icke simkunniga över 12 år ska medföljas av ansvarig simkunnig vuxen[.]$",
+            "text": "Den som är över 12 år och inte kan simma ska ha med en ansvarig simkunnig vuxen."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Barn 0-6 år ska aldrig lämnas längre bort än en armlängds avstånd i vattnet[.]$",
+            "text": "Barn upp till 6 år ska vara inom en armlängds avstånd i vattnet."
+          }
+        ],
+        "url": "https://norrkoping.se/se-och-gora/fritid-och-aktiviteter/simhallar-och-utomhusbassanger/himmelstalundsbadet"
+      }
+    ],
     "name": "Himmelstalundsbadet",
     "municipalityCode": "0581",
     "operator": "Norrköpings kommun",
@@ -29295,6 +29314,29 @@
           }
         ],
         "url": "https://sandviken.se/kulturochfritid/idrotttraningochbad/parkbadet/prislistaforparkbadet.448.html"
+      },
+      {
+        "title": "Övnings- och hoppbassängen på Parkbadet",
+        "selector": "h1",
+        "requiredText": "^Simbassäng, hoppbassäng och övningsbassäng$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Fredagar från klockan 15$",
+            "text": "Övningsbassängen öppnar för allmänheten kl. 15.00 på ordinarie fredagar."
+          },
+          {
+            "selector": "main h3",
+            "pattern": "^Träningsbad i övningsbassängen - onsdagar 18:15-19:00$",
+            "text": "Övningsbassängens träningsbad är onsdagar kl. 18.15–19.00."
+          },
+          {
+            "selector": "main p",
+            "pattern": "I hoppbassängen finns även en klättervägg[.]",
+            "text": "Hoppbassängen har en klättervägg."
+          }
+        ],
+        "url": "https://sandviken.se/kulturochfritid/badplatserochbassangbad/parkbadet/simhallbassangerochaventyr.9330.html"
       }
     ]
   },
@@ -32657,6 +32699,47 @@
             "text": "Familjerelax 5 januari 2027: förköp krävs, inte drop-in."
           }
         ]
+      },
+      {
+        "title": "Särskilda bassängtider på Kristianstads Badrike",
+        "selector": "h1",
+        "requiredText": "^Öppettider, priser, bokning$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "Hoppbassängen stänger klockan 19[.]30 på måndagar och kl[.] ?19[.]00 på tisdagar[.]",
+            "text": "Hoppbassängen stänger kl. 19.30 på ordinarie måndagar och kl. 19.00 på ordinarie tisdagar."
+          }
+        ],
+        "url": "https://www.kristianstad.se/kristianstadsbadrike/oppettiderpriserbokning.4869.html"
+      },
+      {
+        "title": "Kallbad, varmbad och Kneippbad endast på Relax",
+        "selector": "h1",
+        "requiredText": "^Relax$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Kallbad [–-] Kallt vatten att svalka sig i efter ett varmt bastubad[.]$",
+            "text": "Relaxavdelningen har ett separat kallbad."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Varmbad inomhus [–-] Varm, stilla bassäng[.]$",
+            "text": "På Relax finns en separat varm inomhusbassäng."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Varmbad utomhus [–-] Under bar himmel[.]$",
+            "text": "På Relax finns en separat varm utomhusbassäng."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Kneippbad [–-] Gå genom växelvis varmt och kallt vatten",
+            "text": "Relaxens Kneippbad är en gång med växelvis varmt och kallt vatten."
+          }
+        ],
+        "url": "https://www.kristianstad.se/kristianstadsbadrike/kopplaav/relax.4856.html"
       }
     ],
     "amenitiesPage": {
@@ -34530,7 +34613,26 @@
         "pattern": "^Hannabadet är kontantfritt\\.$",
         "text": "Hannabadet är kontantfritt."
       }]
-    }],
+    },
+      {
+        "title": "Klädskåp och entré på Hannabadet",
+        "selector": "h1",
+        "requiredText": "^Hannabadet$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Medtag eget hänglås[.]$",
+            "text": "Ta med eget hänglås till klädskåpet."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Alla betalar inträde och byter om, även de som inte badar[.]$",
+            "text": "Även besökare som inte badar betalar entré och byter om."
+          }
+        ],
+        "url": "https://www.markaryd.se/sidor/uppleva-och-gora/bad/hannabadet.html"
+      }
+    ],
     "name": "Hannabadet",
     "municipalityCode": "0767",
     "operator": "Markaryds kommun",
@@ -34558,6 +34660,21 @@
   },
   {
     "id": "stromsnasbadet",
+    "visitPages": [
+      {
+        "title": "Bassängdjup på Strömsnäsbadet",
+        "selector": "h1",
+        "requiredText": "^Strömsnäsbadet(?: stänger för säsongen den .+)?$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Mindre bassäng med ett djup på 80 cm$",
+            "text": "Den mindre bassängen är 0,80 m djup."
+          }
+        ],
+        "url": "https://www.markaryd.se/sidor/uppleva-och-gora/bad/stromsnasbadet.html"
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://www.markaryd.se/download/18.a378cbf1a0fb93f1f1217bb/1791271241807/Nyhetsbrev%20augusti%202026%20-%20Str%C3%B6msn%C3%A4sbrukTraryd%202030.pdf#page=1",
       "accessibilityGuide": {
@@ -49101,6 +49218,31 @@
   },
   {
     "id": "skantzobadet",
+    "visitPages": [
+      {
+        "title": "Motionsbana, familjepooler och hopp på Skantzöbadet",
+        "selector": "p:contains('Vår stora bassäng är 50 meter lång')",
+        "requiredText": "Vår stora bassäng är 50 meter lång",
+        "rules": [
+          {
+            "selector": "p",
+            "pattern": "Vår stora bassäng är 50 meter lång och har alltid en avgränsande bana för motionsimmning[.]",
+            "text": "I 50-metersbassängen finns en avgränsad bana för motionssim."
+          },
+          {
+            "selector": "p",
+            "pattern": "hopptorn på 3 och 5 meter samt en svikt från ca 1 meter[.]",
+            "text": "Stora bassängen har hopptorn på 3 och 5 m samt en svikt på cirka 1 m."
+          },
+          {
+            "selector": "p",
+            "pattern": "\"mitt i mellan\" bassängen som är ca 60 cm djup och \"plask poolen\" för de allra minsta[.]",
+            "text": "Mellanbassängen är cirka 0,60 m djup. Det finns också en separat plaskbassäng."
+          }
+        ],
+        "url": "https://visithallstahammar.se/se-och-gora/missa-inte/skantzobadet"
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://skantzocamping.se/skantzobadet",
@@ -69864,6 +70006,26 @@
   },
   {
     "id": "inre-hamnens-bassangbad",
+    "visitPages": [
+      {
+        "title": "Separat bastubokning i Inre hamnen",
+        "selector": "p:contains('Gemensam bastu med andra gäster')",
+        "requiredText": "Gemensam bastu med andra gäster",
+        "rules": [
+          {
+            "selector": "p",
+            "pattern": "Pris: 170 kr per person för 1,5 timme[.]",
+            "text": "Den gemensamma bastun bokas separat och kostar 170 kr per person för 90 minuter."
+          },
+          {
+            "selector": "p",
+            "pattern": "Pris: 4 500 kr för 1,5 timme[.]",
+            "text": "Privat bastubokning kostar 4 500 kr för 90 minuter för upp till 30 personer."
+          }
+        ],
+        "url": "https://klatterhallen.com/bastu/"
+      }
+    ],
     "name": "Inre hamnens bassängbad",
     "operator": "Norrköpings kommun",
     "municipalityCode": "0581",
