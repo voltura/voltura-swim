@@ -1839,6 +1839,19 @@
         "Från 18 år"
       ],
       "priceRows": "^Entrébiljett (?:i kassan|webbköp), 1 besök "
+    },
+    {
+      "url": "https://www.varmdo.se/gustavsbergsbadet/kortpriser.4.4e920ca319618e167edfc01.html#h-Forentrealladagarochoppettider",
+      "title": "Relaxentré för vuxen utan årskort",
+      "selector": "#svid12_11357332199c9013caa3724",
+      "rows": "tr",
+      "match": "Relaxavdelning, 1 besök",
+      "prices": true,
+      "priceColumn": "Från 18 år",
+      "priceRows": "^Utan årskort\\b",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true,
+      "validTo": "2027-01-10"
     }
   ],
   "gustavsvik": [
@@ -5506,6 +5519,30 @@
     {
       "url": "https://nybro.se/uppleva-gora/idrott-motion/sport-och-fritidsanlaggningar/badanlaggningar/varmvattenbassang/",
       "title": "Bokning och taxor för varmvattenbassängen"
+    },
+    {
+      "url": "https://nybro.se/wp-content/uploads/2025/12/Taxa-for-kommunala-sport-och-fritidsanlaggningar-i-Nybro-kommun-2026.pdf#page=6",
+      "title": "2026 års hyrestaxa – hela bassängen (kr per timme/tillfälle)",
+      "format": "pdf",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31",
+      "advertisedAt": "https://nybro.se/kommun-politik/ekonomi-budget/taxor-avgifter/",
+      "heading": "Strandvägens varmvattenbassäng – hyra av hela bassängen",
+      "pdfTable": {
+        "page": 6,
+        "start": "Strandvägens varmvattenbassäng",
+        "end": "Övrigt",
+        "labels": "^(Förening|Privatperson eller företag|Kund från annan kommun)$",
+        "labelX": [
+          65,
+          70
+        ],
+        "amountX": [
+          547,
+          550
+        ],
+        "count": 3
+      }
     }
   ],
   "streteredsbadet": [
