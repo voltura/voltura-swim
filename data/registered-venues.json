@@ -67205,6 +67205,20 @@
     "id": "akersberg-andrum-spa",
     "visitPages": [
       {
+        "url": "https://akersberg.se/cancer-spa-en-formiddag-i-stillhet-25-februari/",
+        "title": "Avvikelse den 16 december på Andrum Spa",
+        "selector": "html:has(head link[rel=canonical][href='https://akersberg.se/cancer-spa-en-formiddag-i-stillhet-25-februari/']):has([data-id='574fa22'] p:contains('Datum 2026: 23 september, 21 oktober, 25 november, 16 december')):has([data-id='0a9e767'] p:contains('kl. 9-11.30.')) h2",
+        "requiredText": "^En förmiddag i stillhet [–-] för dig som är under cancervård$",
+        "validTo": "2026-12-16",
+        "rules": [
+          {
+            "selector": "[data-id='f9cb098'] p:contains('spaet helt stängt för andra besökare')",
+            "pattern": "^Under denna vistelse är spaet helt stängt för andra besökare och öppet endast för dig, anhörig eller assistent[.]$",
+            "text": "Den 16 december 2026 kl. 09.00–11.30 är spaet stängt för övriga besökare på grund av ett särskilt arrangemang."
+          }
+        ]
+      },
+      {
         "url": "https://akersberg.se/andrum/spa-basturitualer/",
         "title": "Aufgussafton våren 2027",
         "selector": "main [data-id='d99d839'] p",
