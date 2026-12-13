@@ -2046,7 +2046,39 @@
   },
   {
     "id": "solleftea-aquarena",
+    "amenitiesPage": {
+      "url": "https://www.solleftea.se/solleftea-aquarena/bad",
+      "heading": "Aquarenas Simskolor",
+      "keys": ["babysim"],
+      "evidence": { "babysim": "^Babysim och simskolor[.]$" }
+    },
     "visitPages": [
+      {
+        "url": "https://www.solleftea.se/solleftea-aquarena/bad",
+        "title": "Badregler på Sollefteå Aquarena",
+        "rules": [
+          {
+            "heading": "Ordningsregler bad",
+            "pattern": "^Från det året du fyller 12 år har du möjlighet att komma till anläggningen själv om du är simkunnig[.]$",
+            "text": "Simkunniga barn får komma själva från året de fyller 12."
+          },
+          {
+            "heading": "Ordningsregler bad",
+            "pattern": "^Från det året du fyller 10 år är du välkommen att göra simprov [(]grönt kort[)] för att komma själv utan vuxen[.]$",
+            "text": "Barn kan få bada själva från året de fyller 10 efter godkänt simprov för grönt kort."
+          },
+          {
+            "heading": "Ordningsregler bad",
+            "pattern": "^Badblöja samt badbyxa är obligatoriskt på barn 0[–-]2 år[.]$",
+            "text": "Barn 0–2 år behöver både badblöja och badbyxa."
+          },
+          {
+            "heading": "Ordningsregler bad",
+            "pattern": "^Eget fika får endast förtäras vid borden vid stora bassängen[.]$",
+            "text": "Medhavd fika får bara ätas vid borden vid stora bassängen."
+          }
+        ]
+      },
       {
         "url": "https://www.solleftea.se/solleftea-aquarena/bad",
         "title": "Rehabbassängens aktiviteter",
@@ -2111,9 +2143,9 @@
       { "label": "Insläpp", "kind": "entry" }
     ],
     "pools": [
-      { "name": "Motionsbassängen", "length": 50, "lanes": 8, "kind": "lap" },
-      { "name": "Lekbassäng", "length": 16, "kind": "leisure" },
-      { "name": "Plaskbassäng", "kind": "leisure" }
+      { "name": "Motionsbassängen", "length": 50, "width": 21, "lanes": 8, "depth": [1.2, 1.9], "kind": "lap" },
+      { "name": "Lekbassäng", "length": 16, "width": 8, "depth": [0.6, 0.9], "kind": "leisure" },
+      { "name": "Plaskbassäng", "depth": [0.15, 0.35], "kind": "leisure" }
     ],
     "photoSources": [{ "url": "https://www.solleftea.se/uppleva--gora/fritid/bad", "images": [
       { "url": "/images/18.499760a71853e28aa2ad47d/1623043859624/bass%C3%A4ng%20ris%C3%B6n.jpg", "preview": "https://www.solleftea.se/images/18.499760a71853e28aa2ad47d/1623043859624/x480p/bass%C3%A4ng%20ris%C3%B6n.jpg", "caption": "Risöbadet" }
