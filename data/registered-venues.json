@@ -33571,6 +33571,25 @@
       "keys": ["relaxArea"],
       "evidence": { "relaxArea": "^Boka en stund att bara vara[.] Bada i den varma och sköna bassängen, bubbla i bubbelpoolen och basta[.]" }
     }],
+    "visitPages": [
+      {
+        "url": "https://www.hydrotrim.nu/relaxen",
+        "title": "Hydrotrim – Relaxen och Duorelax",
+        "rules": [
+          {
+            "selector": "p:contains('Ni kommer helt själva kunna slappna av i badet')",
+            "pattern": "^Duorelax för 2 personer i 1 timme och 30 minuter[.] Ni kommer helt själva kunna slappna av i badet, bubbelpoolen och bastun[.] Vi bjuder även på fruktfat[.]$",
+            "text": "Duorelax är en privat bokning för två personer i 90 minuter med bassäng, bubbelpool och bastu."
+          },
+          {
+            "selector": "[id=\"1669361572\"] h3, [id=\"1669361572\"] p, [id=\"1669361572\"] [data-auto=\"button-text\"]",
+            "lineCount": 3,
+            "pattern": "^DUORELAX Duorelax för 2 personer i 1 timme och 30 minuter[.] 1000:-$",
+            "text": "Hydrotrim anger 1 000 kr totalt för Duorelax för två. Det är inte ett pris för drop-in-bad."
+          }
+        ]
+      }
+    ],
     "name": "Hydrotrim",
     "format": "datedImageSchedule",
     "url": "https://www.hydrotrim.nu/drop-in-bad",

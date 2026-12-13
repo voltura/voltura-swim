@@ -19071,6 +19071,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         await collectCloudSpaDayVisit(facility.sections[0], previousSection, fetchOfficial, trySource, stamp, today);
       }
       if (facility?.sections[0]?.id === "hydrotrim-eskilstuna") {
+        if (!verified && venue.visitPages) {
+          await refreshRegisteredVisitPages(facility.sections[0], previousSection, venue.visitPages, fetchOfficial, trySource, today);
+        }
         await collectHydrotrimDropInPrice(facility.sections[0], previousSection, fetchOfficial, trySource);
       }
       results[index] = facility;
