@@ -38080,7 +38080,25 @@
   {
     "id": "stadsparksbadet",
     "hoursCalendarUrl": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/stadsparksbadet/schemaundervisningsbassangv2833.4.2e63e6881969f7c3e771fa1d.html",
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/stadsparksbadet/priserstadsparksbadet.4.3a190f22158fdcf7b0c8fbe6.html",
+        "title": "Badregler för barn på Stadsparksbadet",
+        "selector": "main h1",
+        "requiredText": "^Priser Stadsparksbadet$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Blöjbarn behöver ha rätt blöja i vattnet, det går att köpa på plats hos oss[.]$",
+            "text": "Barn som använder blöja behöver badblöja. Den kan köpas på plats."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Du måste ha fyllt 12 år och vara simkunnig för att få gå in och bada utan vuxens sällskap[.]$",
+            "text": "För att bada utan en vuxen måste barnet ha fyllt 12 år och kunna simma."
+          }
+        ]
+      },{
       "url": "https://www.boras.se/upplevaochgora/foljamedkortet/hargallerfoljamedkortet.4.5f3353511626c7722b5adf8a.html",
       "title": "Följa med-kortet på Borås badhus",
       "selector": "main .sv-text-portlet-content:has(li:contains('Du som har ett \"Följa med kort\" betalar entré.')):has(li:contains('Visa \"Följa med kortet\" så får din medföljande vän gå in gratis.')) h2:contains(\"Badhus\") + ul > li",
@@ -38231,7 +38249,51 @@
         }
       }
     },
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/trivselregler.4.3a190f22158fdcf7b0c93bfb.html",
+        "title": "Badregler och bastu på Borås Simarena",
+        "selector": "main h1",
+        "requiredText": "^Trivselregler$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Barn som inte är simkunniga och barn under 12 år måste ha med sig en vuxen [(]minst 18 år[)] som badar tillsammans med dem[.]",
+            "text": "Barn under 12 år och barn som inte kan simma ska bada tillsammans med en vuxen som fyllt 18 år."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Använd inte badkläder i bastun och sitt på en handduk[.]$",
+            "text": "I bastun ska du sitta på handduk och inte använda badkläder."
+          }
+        ]
+      },
+      {
+        "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/priserborassimarena.4.4594961516078acac0223863.html",
+        "title": "Hänglås på Borås Simarena",
+        "selector": "main h1",
+        "requiredText": "^Priser Borås Simarena$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Till omklädningsskåpen behöver du ha med dig hänglås [(]ca 30 mm[)] ?[.]",
+            "text": "Omklädningsskåpen behöver hänglås på cirka 30 mm."
+          }
+        ]
+      },
+      {
+        "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/senior.4.2d58374716d61f9a5cf91c20.html",
+        "title": "Bastutyper på Borås Simarena",
+        "selector": "main h1",
+        "requiredText": "^Senior$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^I duschrummen finns förutom duschar även klassisk bastu och ångbastu[.]$",
+            "text": "Vid duschrummen finns vanlig bastu och ångbastu."
+          }
+        ]
+      },{
       "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/oppettiderborassimarena.4.3a190f22158fdcf7b0c92642.html",
       "title": "Motionssim på Borås Simarena",
       "selector": "main li",
@@ -60791,7 +60853,7 @@
     "requiredText": "Njuta halvdag",
     "environment": "mixed",
     "district": "Göteborg",
-    "address": "Nordatlanten 100",
+    "address": "Oljevägen 100",
     "location": [
       57.696275,
       11.8276158
@@ -60883,6 +60945,30 @@
       ]
     },
     "visitPages": [
+      {
+        "url": "https://arkenhotel.com/om-oss/hitta-hit/",
+        "title": "Operatörens adress och vägbeskrivning",
+        "selector": "main h1",
+        "requiredText": "^vägbeskrivning och parkering$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Arken Hotel & Art Garden Spa, Oljevägen 100, 418 34 Göteborg",
+            "text": "Besöksadressen är Oljevägen 100, Göteborg."
+          }
+        ]
+      },
+      {
+        "url": "https://arkenhotel.com/om-oss/faq/",
+        "title": "Betalning i Arken Art Garden Spa",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Vi tar emot kontanter i hotellreceptionen[.] Däremot är vår restaurang och spa helt kontantfria[.]",
+            "text": "Spa och restaurang är kontantfria. Hotellreceptionens betalningsvillkor är separata."
+          }
+        ]
+      },
       {
         "url": "https://arkenhotel.com/art-garden-spa/bad-bastu/",
         "title": "Olika bad vid Arken Art Garden Spa",
