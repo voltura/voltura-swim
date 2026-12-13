@@ -8141,6 +8141,35 @@
     ],
     "visitPages": [
       {
+        "url": "https://essunga.se/uppleva--gora/nossebro-bad-och-camping.html",
+        "title": "Regler för badgäster",
+        "selector": "main h1",
+        "requiredText": "^Nossebro bad och camping$",
+        "rules": [
+          {
+            "selector": "main p:contains('krav på simkunnighet')",
+            "pattern": "^Nossebro Bad och Camping har en ålders gräns på 12 år samt krav på simkunnighet för att få bada själv[.]$",
+            "text": "För att bada utan vuxens sällskap måste du vara minst 12 år och simkunnig."
+          },
+          {
+            "selector": "main li:contains('skärm-/fotoförbud')",
+            "pattern": "^Observera att det råder skärm-/fotoförbud inne på hela Nossebrobadets anläggningsdel[.]",
+            "text": "Skärmar och fotografering är inte tillåtna i badanläggningen."
+          }
+        ]
+      },
+      {
+        "url": "https://essunga.se/uppleva--gora/nossebro-bad-och-camping/bad.html",
+        "title": "Inomhusbassängen",
+        "rules": [
+          {
+            "selector": "main p:contains('höj- och sänkbar botten')",
+            "pattern": "den mindre uppvärmda inomhuspoolen på 12,5 meter med höj- och sänkbar botten",
+            "text": "Inomhusbassängen på 12,5 meter har höj- och sänkbar botten."
+          }
+        ]
+      },
+      {
         "url": "https://essunga.se/uppleva--gora/nossebro-bad-och-camping/bad/hyr-simhallen.html",
         "title": "Hyr simhallen i Nossebro",
         "selector": "main h1",
