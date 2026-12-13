@@ -26184,12 +26184,6 @@
   },
   {
     "id": "lugnets-badhus",
-    "amenitiesPage": {
-      "url": "https://www.lugnet.se/aktiviteter/relax.html",
-      "selector": "main p",
-      "keys": ["relaxArea"],
-      "evidence": { "relaxArea": "^Varmt välkomna till vår fantastiska relax belägen i nya badhusets övre del[.]$" }
-    },
     "visitPages": [
       {
         "url": "https://www.lugnet.se/aktiviteter/bad/badhuset/om-badhuset/bassanger/tranings--och-tavlingsbassang.html",
@@ -26322,6 +26316,12 @@
       }
     ],
     "amenitiesPages": [
+      {
+        "url": "https://www.lugnet.se/aktiviteter/relax.html",
+        "selector": "main p",
+        "keys": ["relaxArea"],
+        "evidence": { "relaxArea": "^Varmt välkomna till vår fantastiska relax belägen i nya badhusets övre del[.]$" }
+      },
       {
         "url": "https://www.lugnet.se/aktiviteter/bad/badhuset/babysim-och-simkurser.html",
         "selector": "main p:contains(\"Vi har babysim, simskola för barn och vuxna\")",
