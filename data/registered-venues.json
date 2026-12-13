@@ -664,6 +664,20 @@
   },
   {
     "id": "spangbergshallen-bad",
+    "visitPages": [{
+      "url": "https://www.filipstad.se/simhall#h-Vattengympavarterminen2027",
+      "title": "Vårens drop-in-vattengympa",
+      "selector": "#h-Vattengympavarterminen2027 ~ p:contains('Vattengympa soft morgon är ett låg-')",
+      "requiredText": "^Vattengympa soft morgon är ett låg- till medelintensivt pass.*Endast drop-in!",
+      "validTo": "2027-06-30",
+      "rules": [
+        {
+          "selector": "#h-Vattengympavarterminen2027 ~ p:contains('Nyhet! Vattengympa soft morgon')",
+          "pattern": "^Nyhet! Vattengympa soft morgon, måndagar 06[.]45-07[.]30, start 11/1$",
+          "text": "Vårterminen 2027: Från 11 januari annonseras vattengympa 06.45–07.30 på måndagar. Endast drop-in till passet, inte ordinarie badtid."
+        }
+      ]
+    }],
     "name": "Spångbergshallen Bad",
     "municipalityCode": "1782",
     "operator": "Filipstads kommun",
@@ -8608,6 +8622,18 @@
     "municipalityCode": "0191",
     "operator": "Sigtuna kommun",
     "id": "midgardsbadet",
+    "visitPages": [{
+      "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/oppettider-for-midgardsbadet.html#h-Vedeldadbastu",
+      "title": "Separata tider för Midgårdsbadets bastu",
+      "rules": [
+        {
+          "selector": ".sv-text-portlet:has(h2#h-Vedeldadbastu) + .sv-text-portlet p,.sv-text-portlet:has(h2#h-Vedeldadbastu) + .sv-text-portlet h3",
+          "lineCount": 2,
+          "pattern": "^Onsdag och fredag 17[.]00-20[.]00$",
+          "text": "Vedeldad bastu har ordinarie öppettider onsdag och fredag 17.00–20.00. Kontrollera avvikelser vid helgdagar."
+        }
+      ]
+    }],
     "poolTemperatures": {
       "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/bra-att-veta-infor-besoket/karta-over-midgardsbadet.html",
       "valueOnly": true,
@@ -21900,6 +21926,17 @@
   },
   {
     "id": "gullmarsborgs-simhall",
+    "visitPages": [{
+      "url": "https://lysekil.se/uppleva-och-gora/gullmarsborgs-sim--och-ishall",
+      "title": "Kontantfri entré på Gullmarsborg",
+      "rules": [
+        {
+          "selector": "p:contains('Gullmarsborg helt kontantfria')",
+          "pattern": "^Från och med 1 januari 2023 är Gullmarsborg helt kontantfria[.] Betalning sker via kontokort, Swish eller Epassi[.]$",
+          "text": "Gullmarsborg är kontantfritt. Betala med kort, Swish eller Epassi."
+        }
+      ]
+    }],
     "name": "Gullmarsborgs simhall",
     "municipalityCode": "1484",
     "operator": "Lysekils kommun",
