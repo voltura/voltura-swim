@@ -12,7 +12,7 @@ import { kalixHoliday } from "./kalix-holiday-hours.mjs";
 import { sysslebacksHoliday } from "./sysslebacks-holiday.mjs";
 import { osterasChristmas } from "./osteras-christmas.mjs";
 import { weekdays, weekdayStart, months, bookingHidden, minutes, clockRanges, dateOf, lines, heading, addOverride, combineSwimWindows, weeklyCell, publicHolidays, emptyWeek, makeGroup, poolHoursWithin, fullClock, isoWeekStart, eslovClock } from "./swedish-timetable.mjs";
-import { parseSeason, parseSatraBrunnSwim, parseSpaDayHours, parseMoraHotelSpa, parseHallstabergetSpa, parseStrawberrySpaHours, parseArlandaPool, parseElementsSundsvall, parseSanktJorgenPoolClub, parseVanaSpa, parseElementsGoteborg, parseHotelSkansenSpa, parseElementsUmea, parseElementsStockholm, parseRonnebyGardenSpa } from "./swedish-spa-season.mjs";
+import { parseSeason, parseSatraBrunnSwim, parseSpaDayHours, martenslundPensionerId, removeObsoleteMartenslundHours, parseMoraHotelSpa, parseHallstabergetSpa, parseStrawberrySpaHours, parseArlandaPool, parseElementsSundsvall, parseSanktJorgenPoolClub, parseVanaSpa, parseElementsGoteborg, parseHotelSkansenSpa, parseElementsUmea, parseElementsStockholm, parseRonnebyGardenSpa } from "./swedish-spa-season.mjs";
 import { listedAdmission, municipalExceptions, rimboHolidayNotice, rimboRestrictedHolidayNotice } from "./municipal-exceptions.mjs";
 import { createHash } from "node:crypto";
 import { registeredSources } from "./registered-sources.mjs";
@@ -20690,6 +20690,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           sources: { ...previous.sources, hours: { ...previous.sources.hours, checkedAt: "" } },
         }] };
       }
+      if (!verified && venue.id === martenslundPensionerId) fallback = removeObsoleteMartenslundHours(fallback);
       let facility = verified ?? fallback;
       if (facility && venue.id === "kallan-hotell-spa") {
         const section = facility.sections[0];

@@ -156,13 +156,49 @@ function hasKostaFullDayBooking($, venue, source, channel) {
     new URL(href, kostaBookingChannel).href === kostaHeldagProduct;
 }
 
+export const martenslundPensionerId = "piggelins-martenslund";
+const martenslundPensionerUrl = "https://www.piggelins.se/bad-for-pensionarer/";
+const pensionerLabel = "Pensionärsbad";
+const pensionerAudience = "Endast pensionärer bosatta i Lunds kommun.";
+const pensionerNotice = "Operatören uppger att pensionärsbadet är julstängt men anger inget bekräftat återöppningsdatum.";
+
+const pensionerInterval = interval => ({ ...interval, restricted: true, note: pensionerAudience });
+
+export function removeObsoleteMartenslundHours(fallback) {
+  if (!fallback) return fallback;
+  const [section] = fallback.sections;
+  if (section.id !== martenslundPensionerId || section.sources.hours.url !== martenslundPensionerUrl) return fallback;
+  const legacy = intervals => (intervals ?? []).some(interval => !interval.restricted || interval.publicBookable);
+  const old = group => group.kind === "swim" && group.label === pensionerLabel;
+  const hours = section.hours.filter(group => !old(group) || !group.week.some(legacy));
+  const exceptions = section.exceptions.filter(item => !old(item) || !legacy(item.intervals));
+  if (hours.length === section.hours.length && exceptions.length === section.exceptions.length) return fallback;
+  return { ...fallback, sections: [{ ...section, hours, exceptions,
+    sources: hours.length ? section.sources : { ...section.sources, hours: { ...section.sources.hours, checkedAt: "" } },
+  }] };
+}
+
 function parseSpaDayHours($, venue, source, today, accessPage) {
   if (venue.id === "kosta-boda-art-hotel-spa" && venue.spaDayHours.publicBooking &&
     !hasKostaFullDayBooking($, venue, source, accessPage)) {
     throw new Error("Missing Kosta Boda full-day public booking offer");
   }
   const { selector, week: regularWeek, dated = [], seasons, match, walkInPattern, holidayCap, reviewedThrough, additionalProgramme } = venue.spaDayHours;
+  const martenslund = venue.id === martenslundPensionerId;
   if (reviewedThrough && today > reviewedThrough) return {};
+  if (martenslund) {
+    const visibleParagraphs = $("p").filter((_, node) => !$(node).closest(bookingHidden).length);
+    const rows = lines($, visibleParagraphs);
+    const audience = /^För dig som är pensionär boende i Lunds kommun finns det möjlighet att bada i vår varmvattenbassäng på Mårtenslunds äldreboende[.]$/iu;
+    if (source.url !== martenslundPensionerUrl || $('link[rel="canonical"]').attr("href") !== martenslundPensionerUrl ||
+        normal($("h1").first().text()) !== "Bad för pensionärer i Lund" || !rows.some(row => audience.test(row)) ||
+        venue.groups.length !== 1 || venue.groups[0].label !== pensionerLabel || venue.groups[0].kind !== "swim") {
+      throw new Error("Missing exact Mårtenslund pensioner swimming evidence");
+    }
+    if (rows.some(row => /^Badet har nu julstängt\b/iu.test(row))) {
+      return { notices: [{ text: pensionerNotice, url: source.url }] };
+    }
+  }
   const vimmerby = venue.id === "vimmerby-stadshotell-spa";
   const region = vimmerby ? $(selector).filter((_, node) => !$(node).closest(bookingHidden).length) : $(selector);
   if (vimmerby && (region.length !== 2 || region.first().next()[0] !== region.last()[0] ||
@@ -264,6 +300,10 @@ function parseSpaDayHours($, venue, source, today, accessPage) {
       }
     }
     for (const exception of exceptions) exception.intervals = booked(exception.intervals);
+  }
+  if (martenslund) {
+    for (const group of hours) group.week = group.week.map(day => day?.map(pensionerInterval) ?? null);
+    for (const item of exceptions) item.intervals = item.intervals.map(pensionerInterval);
   }
   return { hours, exceptions, holidays, reservationOnly };
 }
