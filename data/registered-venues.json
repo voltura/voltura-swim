@@ -9661,6 +9661,29 @@
       ]
     }],
     "visitPages": [
+      {
+        "url": "https://www.kungalv.se/kultur--fritid/bada/utebadet/",
+        "title": "Bassängdjup och betalning",
+        "selector": "h1",
+        "requiredText": "^Utebadet i Kungälv$",
+        "rules": [
+          {
+            "selector": "#maincontent h2:contains('På Utebadet finns:') + ul > li",
+            "pattern": "^Stora bassängen är 120\\s*[-–]\\s*190 centimeter djup[.]?$",
+            "text": "50-metersbassängen är 120–190 cm djup."
+          },
+          {
+            "selector": "#maincontent h2:contains('På Utebadet finns:') + ul > li",
+            "pattern": "^Lekbassängen är 25\\s*[-–]\\s*30 centimeter djup[.]$",
+            "text": "Lekbassängen är 25–30 cm djup."
+          },
+          {
+            "selector": "#maincontent p",
+            "pattern": "^Vi tar endast emot kortbetalning eller Swish[.]$",
+            "text": "Betala med kort eller Swish."
+          }
+        ]
+      },
   {
         "url": "https://www.kungalv.se/kultur--fritid/bada/utebadet/",
         "title": "Besöksregler på Utebadet",
@@ -17234,6 +17257,19 @@
   {
     "id": "ugglebadet-utomhus",
     "visitPages": [
+      {
+        "url": "https://www.ugglebadet.se/bad/",
+        "title": "Hopphöjder utomhus",
+        "selector": "h1",
+        "requiredText": "^Bad$",
+        "rules": [
+          {
+            "selector": ".et_pb_text_inner p:contains('1m, 3m och 5m hopp')",
+            "pattern": "^Flera bassänger\\s*1m, 3m och 5m hopp$|^1m, 3m och 5m hopp$",
+            "text": "Utomhusbadet har hoppmöjligheter från 1, 3 och 5 meter."
+          }
+        ]
+      },
       {
         "url": "https://www.ugglebadet.se/utomhusbad/",
         "title": "Rutschkanor utomhus",
@@ -37616,6 +37652,38 @@
     }],
     "visitPages": [
       {
+        "url": "https://www.hydrotrim.nu/drop-in-bad",
+        "title": "Vuxenbad på Hydrotrim",
+        "selector": "html:has(head link[rel=canonical][href='https://www.hydrotrim.nu/drop-in-bad']) h1",
+        "requiredText": "^Drop-in bad$",
+        "rules": [
+          {
+            "selector": "span:contains('Vuxenbad innebär bad för alla över 15 år')",
+            "pattern": "Vuxenbad innebär bad för alla över 15 år[.] Passar perfekt om du har ett träningsprogram att utföra i vatten eller om du bara vill koppla av, bubbla eller basta en stund[.]",
+            "text": "Vid vuxenbad för personer över 15 år finns möjlighet att bada, bubbla och basta."
+          }
+        ]
+      },
+      {
+        "url": "https://irp.cdn-website.com/76b6b044/files/uploaded/Babysimsinformation-2025-01-19.pdf",
+        "linkedFrom": "https://www.hydrotrim.nu/babysim",
+        "pdfPage": 1,
+        "title": "Babysim – information för kursdeltagare",
+        "requiredText": "^Babysimsinformation$",
+        "rules": [
+          {
+            "lineCount": 2,
+            "pattern": "^Barnet måste ha en bra babysimbadbyxa som går att dra åt runt mage och ben så den håller tätt[.] Man använder inga badblöjor i$",
+            "text": "På babysim behöver barnet tätt sittande babysimbadbyxor. Badblöjor används inte."
+          },
+          {
+            "lineCount": 2,
+            "pattern": "^Det går bra att vara ensam med barnet, eller högst 2 vuxna med barnet i vattnet[.]",
+            "text": "På babysim får högst två vuxna vara med barnet i vattnet."
+          }
+        ]
+      },
+      {
         "url": "https://www.hydrotrim.nu/barnkalas",
         "title": "Bassäng och bubbelpool på Hydrotrim",
         "selector": "h1",
@@ -37624,7 +37692,7 @@
           {
             "selector": "li, p",
             "pattern": "^[-–] Bad i bubbelpool och bassäng$",
-            "text": "Hydrotrim har en separat bubbelpool. Operatören bekräftar den för bokade kalas och relaxbesök; tillgång vid ordinarie drop-in är inte verifierad."
+            "text": "Hydrotrim har en separat bubbelpool. Den ingår vid bokade kalas och relaxbesök."
           }
         ]
       },
@@ -60576,7 +60644,20 @@
   },
   {
     "id": "marstrands-havshotell-kontrasternas-spa",
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://marstrands.se/vanliga-fragor",
+        "title": "Åldersgräns för lovspa",
+        "selector": "li:has(button[aria-controls='Besökavårtspa']) p",
+        "requiredText": "^Besöka vårt spa$",
+        "rules": [
+          {
+            "selector": "li:has(button[aria-controls='Besökavårtspa']) p",
+            "pattern": "^För att besöka vårt spa gäller en åldersgräns på 12 år[.] Under utvalda perioder, så som lov, är barn från 4 år välkomna i målsmans sällskap[.]$",
+            "text": "Under vissa lovperioder får barn från 4 år besöka spa med en vårdnadshavare. Ordinarie åldersgräns är 12 år."
+          }
+        ]
+      },{
       "url": "https://marstrands.se/kontrasternas-spa",
       "title": "Varma badtunnor utomhus",
       "rules": [
@@ -60644,6 +60725,16 @@
       }
     ],
     "spaAmenityPages": [
+      {
+        "url": "https://marstrands.se/spa",
+        "keys": [
+          "relaxArea"
+        ],
+        "selector": "html:has(head link[rel=canonical][href='https://marstrands.se/spa']) p:contains('I höstrummet kopplar du av och bara är')",
+        "evidence": {
+          "relaxArea": "^I höstrummet kopplar du av och bara är[.]?$"
+        }
+      },
       {
         "url": "https://marstrands.se/kontrasternas-spa",
         "keys": [
@@ -61962,6 +62053,19 @@
       }
     ],
     "visitPages": [
+      {
+        "url": "https://hallstaberget.se/faq/",
+        "title": "Bassängliftar på Hallstaberget",
+        "selector": "html:has(head link[rel=canonical][href='https://hallstaberget.se/faq/']) .jet-toggle__label-text",
+        "requiredText": "^Hur är hotellet funktionsanpassat[?]$",
+        "rules": [
+          {
+            "selector": ".jet-accordion__item:has(.jet-toggle__label-text:contains('Hur är hotellet funktionsanpassat?')) .jet-toggle__content-inner p",
+            "pattern": "(?:^|[.] )det finns ingen lift till någon av poolerna[.]$",
+            "text": "Ingen av spaets bassänger har lift ner i vattnet."
+          }
+        ]
+      },
       {
         "url": "https://hallstaberget.se/faq/",
         "title": "Betalning och särskilda spaområden",
