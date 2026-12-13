@@ -1574,13 +1574,14 @@ function parseValberg($, _venue, source, today) {
     }
     week[index] = row.lines.flatMap(text => text.split(/(?<=bad|sim\*)\s*(?=\d{1,2}[.:])/iu)).flatMap(value => {
       const text = value.replace(/−/gu, "–");
-      if (/pensionärsbad/iu.test(text)) return [];
-      return (clockRanges(text) ?? []).map(window => /barnbad/iu.test(text) ? { ...window, note: "Barnbad" } : window);
+      const retired = /\bpensionärsbad\b/iu.test(text);
+      return (clockRanges(text) ?? []).map(window => retired ? { ...window, note: "Pensionärsbad", restricted: true }
+        : /barnbad/iu.test(text) ? { ...window, note: "Barnbad" } : window);
     });
   }
   const swim = makeGroup({ label: "Simhall", kind: "swim" }, week, source);
   const entry = makeGroup({ label: "Insläpp", kind: "entry" }, week.map(windows =>
-    windows.map(({ start, end }) => ({ start, end: Math.min(end, latest) })).filter(window => window.end > window.start)), source);
+    windows.map(({ start, end, restricted }) => ({ start, end: Math.min(end, latest), ...(restricted && { restricted }) })).filter(window => window.end > window.start)), source);
   const hours = [swim, entry];
   const exceptions = [];
   const special = sundsvallRows($, karlstadAccordion($, "^Avvikande öppettider simhallen$"));
