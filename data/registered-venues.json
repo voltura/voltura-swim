@@ -20375,7 +20375,10 @@
       "suffix": "\\s+Längd:",
       "prefixes": {"Lilla bassängen": "Temperatur:"}
     },
-    "visitPages": [{"url":"https://www.stenungsund.se/arenan/stenungsund-arena/simhall/vara-bassanger","title":"Bassängmått på Stenungsund Arena","selector":"main p, main li, main td, article p","rules":[{"pattern":"Djup: Botten är höj- och sänkbar, djupet kan därför variera[.] Standard djup är 100 cm","text":"Lilla bassängen har höj- och sänkbar botten. Standarddjupet är 100 cm."}]}],
+    "visitPages": [
+      {"url":"https://www.stenungsund.se/arenan/stenungsund-arena/simhall/vara-bassanger","title":"Bastur och barnbad på Stenungsund Arena","selector":"main p","rules":[{"pattern":"I bassängområdet finns en gemensam ångbastu som håller 45 grader","text":"Ångbastun i bassängområdet håller 45 °C."},{"pattern":"finns torrbastu där temperaturen håller cirka 78 grader men kan variera","text":"Torrbastun vid omklädningsrummen håller cirka 78 °C, men temperaturen kan variera."},{"pattern":"Plaskpoolen är avsedd för barn upp till 4 år","text":"Plaskpoolen är avsedd för barn upp till fyra år."}]},
+      {"url":"https://www.stenungsund.se/arenan/stenungsund-arena/simhall/priser-och-villkor","title":"Omklädningsskåp på Stenungsund Arena","selector":"main li","rules":[{"pattern":"Armbandet används också för att låsa klädskåpet","text":"Lås klädskåpet med armbandet."}]},
+      {"url":"https://www.stenungsund.se/arenan/stenungsund-arena/simhall/vara-bassanger","title":"Bassängmått på Stenungsund Arena","selector":"main p, main li, main td, article p","rules":[{"pattern":"Djup: Botten är höj- och sänkbar, djupet kan därför variera[.] Standard djup är 100 cm","text":"Lilla bassängen har höj- och sänkbar botten. Standarddjupet är 100 cm."}]}],
     "amenitiesPages": [{
       "url": "https://www.stenungsund.se/arenan/stenungsund-arena/om-stenungsund-arena/oppettider-stenungsund-arena",
       "keys": ["cafe"],
@@ -22578,6 +22581,9 @@
   },
   {
     "id": "malenbadet",
+    "visitPages": [
+      {"url":"https://www.bastad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/malenbadet.html","title":"Bassänglift och motionsbanor på Malenbadet","selector":"main p, main li","rules":[{"pattern":"^Lift till bassängen för personer med funktionsnedsättning[.]$","text":"Malenbadet har bassänglift. Badet anger inte vilken bassäng liften hör till."},{"pattern":"totalt åtta banor varav två för motionssim och en bana för dig som vill simma snabbt","text":"Under badets öppna säsong är två av åtta banor avsedda för motionssim och en för snabbsim."}]}
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.bastad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/malenbadet.html",
