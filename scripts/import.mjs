@@ -8,7 +8,7 @@ import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, o
   indoorRoster, outdoorRoster, parseSection, parseOutdoorStatus, outdoorLandingClosure, applyOutdoorDirectoryClosure,
   parseIndoorStatus, indoorNotices, applyIndoorStatus,
   parseSummerWaterConfidence, summerWaterConfidence,
-  applyEriksdalLaneInventory, refreshEriksdalAdventure, refreshStockholmFacilityAmenities, refreshStockholmHolidayActivities, refreshStockholmOutdoorAccess,
+  applyEriksdalLaneInventory, refreshEriksdalAdventure, refreshStockholmFacilityAmenities, refreshStockholmOutdoorAccess,
   refreshStockholmRenovation, refreshStockholmSupportAdmission } from "./stockholm.mjs";
 import { refreshHogdalenDiving } from "./stockholm-hogdalen-diving.mjs";
 import { parseDivingPdf, parseLanePdf } from "./lanes.mjs";
@@ -294,7 +294,6 @@ for (let index = 0; index < inputs.length; index += 5) {
       }
     }
     await refreshStockholmFacilityAmenities(updated, prior, fetchOfficial, trySource, stamp);
-    await refreshStockholmHolidayActivities(updated, prior, fetchOfficial, trySource, stamp);
     await refreshHogdalenDiving(updated, prior, fetchOfficial, trySource, today);
     await refreshStockholmRenovation(updated, prior, fetchOfficial, trySource, stamp);
     if (item.directory === outdoorDirectory) {

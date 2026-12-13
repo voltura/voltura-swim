@@ -674,7 +674,7 @@ export async function refreshStockholmHolidayActivities(section, previous, fetch
   const retained = (section.notices ?? []).filter(notice => !owned.has(notice.url));
   const notices = await Promise.all(sources.map(async ([day, slug, heading, clock, address, text]) => {
     const date = "2026-12-" + day, url = cityHolidayBase + slug + "/";
-    if (date < today) return null;
+    if (date < today || date > addDays(today, 16)) return null;
     const verified = await trySource(url, async () => {
       const $ = load(await fetchOfficial(url));
       const rows = $("main p.m-none").toArray().map(node => normal($(node).text()));
@@ -692,6 +692,7 @@ export async function refreshStockholmHolidayActivities(section, previous, fetch
 }
 
 export async function refreshStockholmFacilityAmenities(section, previous, fetchOfficial, trySource, checkedAt) {
+  await refreshStockholmHolidayActivities(section, previous, fetchOfficial, trySource, checkedAt);
   if (section.id === "nytorpsbadet" && !section.amenities.cafe) {
     const kiosk = await trySource(nytorpsbadetPark, async () => {
       const $ = load(await fetchOfficial(nytorpsbadetPark));
