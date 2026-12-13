@@ -88,6 +88,7 @@ import { gallivareHoliday } from "./gallivare-holiday-hours.mjs";
 import { collectVannMaintenance } from "./vann-maintenance.mjs";
 import { collectHannabadetHoliday } from "./hannabadet-holiday.mjs";
 import { collectFlenHolidayHours } from "./flen-holiday-hours.mjs";
+import { mergeSundbybergHolidayRows } from "./sundbyberg-holiday-hours.mjs";
 import { parseHoglandPackages } from "./hogland-wellness.mjs";
 import { collectAlftaClosure } from "./alfta-public-closure.mjs";
 import { collectGullringenHoliday, fetchGullringenOpening, gullringenReviewedOrdinary, gullringenOrdinaryResume } from "./gullringen-holiday-edition.mjs";
@@ -19434,7 +19435,13 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     }
   }
   if (venue.id === "sundbybergs-simhall") {
-    if (heading(published, "^Kaféet och receptionens öppettider$").length) section.amenities.cafe = { available: true };
+    const cafeUrl = published("link[rel=canonical]").attr("href");
+    if (heading(published, "^Kaféet och receptionens öppettider$").length && cafeUrl === source.url) {
+      section.amenities.cafe = { available: true, source };
+    } else if (previousSection?.amenities.cafe) {
+      section.amenities.cafe = previousSection.amenities.cafe;
+    }
+    mergeSundbybergHolidayRows(published, section, previousSection, source, today);
     if (descriptions.some(line => /det finns både torr-\s*och våtbastu/iu.test(line))) section.amenities.sauna = { available: true };
     else if (!facts && previousSection?.amenities.sauna) section.amenities.sauna = previousSection.amenities.sauna;
     if (descriptions.some(line => /entré och entréhall tillgänglig för rullstol/iu.test(line))) section.amenities.accessible = { available: true };
