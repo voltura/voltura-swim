@@ -32354,7 +32354,10 @@
   },
   {
     "id": "gustavsvik",
-    "visitPages": [{
+    "visitPages": [
+      {"url":"https://gustavsvik.se/faq/","title":"Barnpooler i Gustavsviks Lost City","selector":".gvik-faq-answer p","rules":[{"pattern":"^Ja, vi har två mindre barnpooler med \\w+ rutschkanor i liten storlek","text":"Lost City har två mindre barnpooler och små vattenrutschkanor."}]},
+      {"url":"https://gustavsvik.se/motionsbad/","title":"Ordinarie motionssim på Gustavsvik","selector":"p","rules":[{"pattern":"Det finns alltid minst två längder för motionssim för allmänheten samt vanligtvis en snabbana","text":"När motionsbadet är öppet finns minst två banor för allmänhetens motionssim och vanligtvis en snabbana."}]},
+      {
       "url": "https://gustavsvik.se/avvikelser/",
       "title": "Gustavsviks återöppning",
       "selector": "h1",
@@ -32432,6 +32435,9 @@
   },
   {
     "id": "gustavsvik-sommarbadet",
+    "visitPages": [
+      {"url":"https://gustavsvik.se/camping/utebad/","title":"Bassänger och familjerutschbana i Sommarbadet","selector":"section p","rules":[{"pattern":"Här finns det två utomhuspooler, en vattenlekbassäng för de mindre barnen.*vattenrutschbanan Familyslide","text":"Sommarbadet har två utomhuspooler, en vattenlekbassäng för små barn och familjerutschbanan Familyslide."}]}
+    ],
     "amenitiesPage": {
       "url": "https://gustavsvik.se/camping/utebad/",
       "selector": "section p:contains('stora sommarservering, Surf inn')",
