@@ -55,7 +55,6 @@ import { hagabadetHours } from "./hagabadet-hours.mjs";
 import { collectKalkPublicBookings } from "./kalk-spa-booking.mjs";
 import { collectOresundSpaVisit } from "./oresund-spa-visit.mjs";
 import { collectGullringenHoliday } from "./gullringen-holiday-edition.mjs";
-import { cloudSpaSourceReader, collectCloudPoolFacts } from "./cloud-spa-pool-facts.mjs";
 import { parseAquaFamily } from "./swedish-family-booking.mjs";
 import { senseSpaVisit } from "./swedish-sense-prices.mjs";
 import { parseMossbyPasses } from "./swedish-mossbylund-passes.mjs";
@@ -18734,10 +18733,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       if (facility && venue.spaAmenityPages?.length) {
         const section = facility.sections[0];
-        const cloud = venue.id === "hotell-ostersund-cloud-spa";
-        const read = cloud ? cloudSpaSourceReader(fetchOfficial) : fetchOfficial;
-        if (cloud) await collectCloudPoolFacts(section, previousSection, read, trySource, stamp);
-        const amenities = await refreshSpaAmenities(section, previousSection, venue, read, trySource, stamp);
+        const amenities = await refreshSpaAmenities(section, previousSection, venue, fetchOfficial, trySource, stamp);
         facility = { ...facility, sections: [{ ...section, amenities }] };
       }
       results[index] = facility;
