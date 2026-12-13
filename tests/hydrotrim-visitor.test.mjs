@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { collectHydrotrimDropInPrice, hydrotrimDropInUrl, parseHydrotrimDropInPrice } from "../scripts/hydrotrim-visitor.mjs";
+import { collectHydrotrimDropInPrice, hydrotrimDropInUrl, parseHydrotrimDropInPrice, parseHydrotrimDropInRates } from "../scripts/hydrotrim-visitor.mjs";
 
 const rows = [
   { questionTitle: "<p>Vuxen per gång – 110 :-</p>" },
@@ -12,13 +12,42 @@ const page = (encoded = widget(), url = hydrotrimDropInUrl) =>
   '<title>Hydrotrim - Drop-in bad</title><link rel="canonical" href="' + url + '">' +
   '<div id="1348429657" data-widget-id="809fb63aa91c4048bb0d7fa8314f0817" data-widget-config="' + encoded + '"></div>';
 
-test("Hydrotrim's official widget only proves the adult single drop-in price", () => {
+test("Hydrotrim rejects the wrong widget and does not infer a single visit from a generic label", () => {
   assert.equal(parseHydrotrimDropInPrice(page()), 110);
+  assert.equal(parseHydrotrimDropInRates(page()).child, undefined);
+  assert.equal(parseHydrotrimDropInRates(page()).sauna, undefined);
   assert.throws(() => parseHydrotrimDropInPrice(page(widget(rows, "private-hire"))), /Wrong Hydrotrim admission/u);
   assert.throws(() => parseHydrotrimDropInPrice(page(widget(rows.slice(1)))), /Ambiguous/u);
   assert.throws(() => parseHydrotrimDropInPrice(page(widget([...rows, { questionTitle: "Vuxen per gång – 140 :-" }]))), /Ambiguous/u);
   assert.throws(() => parseHydrotrimDropInPrice(page("encoded_invalid_message")), /Missing exact/u);
   assert.throws(() => parseHydrotrimDropInPrice(page(widget(), "https://www.hydrotrim.nu/relaxen")), /Wrong Hydrotrim/u);
+});
+
+test("Hydrotrim keeps child and sauna-only rates separate, and preserves them on a source outage", async () => {
+  const full = [...rows, ...[
+    "Barn under 15 år per gång – 80 :-",
+    "Barn under 2 år per gång – Gratis",
+    "Endast bastu per gång – 70 :-",
+    "Bastu 10 tillfällen – 600 :-",
+  ].map(questionTitle => ({ questionTitle }))];
+  assert.deepEqual(parseHydrotrimDropInRates(page(widget(full))), { adult: 110, child: 80, infant: 0, sauna: 70 });
+  const duplicate = [...full, { questionTitle: "Barn under 15 år per gång – 90 :-" }];
+  assert.equal(parseHydrotrimDropInRates(page(widget(duplicate))).child, undefined);
+  const quiet = async (_label, fn) => { try { return await fn(); } catch { return undefined; } };
+  const section = { id: "hydrotrim-eskilstuna", hours: [{ validTo: "2026-12-13" }] };
+  await collectHydrotrimDropInPrice(section, undefined, async () => page(widget(full)), quiet);
+  assert.deepEqual(section.visit.notes, [
+    "Publicerat pris för drop-in-bad, vuxen: 110 kr per besök.",
+    "Drop-in-bad för barn under 15 år: 80 kr per besök.",
+    "Drop-in-bad för barn under 2 år: gratis.",
+    "Enbart bastu: 70 kr per besök.",
+  ]);
+  const next = structuredClone(section);
+  await collectHydrotrimDropInPrice(next, section, async () => { throw Error("offline"); }, quiet);
+  assert.deepEqual(next, section);
+  await collectHydrotrimDropInPrice(next, section, async () => page(), quiet);
+  assert.deepEqual(next.visit.notes, [section.visit.notes[0]]);
+  assert.equal(next.hours[0].validTo, "2026-12-13");
 });
 
 test("Hydrotrim price notes do not extend the expired water timetable", async () => {

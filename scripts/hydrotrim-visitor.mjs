@@ -5,8 +5,12 @@ export const hydrotrimDropInUrl = "https://www.hydrotrim.nu/drop-in-bad";
 const venueId = "hydrotrim-eskilstuna";
 const title = "Hydrotrim – pris för drop-in-bad";
 const notePrefix = "Publicerat pris för drop-in-bad, vuxen:";
+const childPrefix = "Drop-in-bad för barn under 15 år:";
+const infantPrefix = "Drop-in-bad för barn under 2 år:";
+const saunaPrefix = "Enbart bastu:";
+const prefixes = [notePrefix, childPrefix, infantPrefix, saunaPrefix];
 
-export function parseHydrotrimDropInPrice(html) {
+export function parseHydrotrimDropInRates(html) {
   if (typeof html !== "string" || html.length > 500_000) throw Error("Invalid Hydrotrim price page");
   const $ = load(html);
   if ($('link[rel="canonical"]').attr("href") !== hydrotrimDropInUrl ||
@@ -23,24 +27,46 @@ export function parseHydrotrimDropInPrice(html) {
   if (data.uniqueID !== "drop-in-bad" || !Array.isArray(data.faqList) || data.faqList.length > 30) {
     throw Error("Wrong Hydrotrim admission widget");
   }
-  const prices = data.faqList.map(item => typeof item?.questionTitle === "string" ? normal(load(item.questionTitle).text()) : "")
-    .filter(row => /^Vuxen per gång\b/iu.test(row));
-  const price = prices.length === 1 && Number(prices[0].match(/^Vuxen per gång\s*[-–]\s*(\d{2,3})\s*(?:kr|:-)\s*$/iu)?.[1]);
-  if (!Number.isInteger(price) || price < 10 || price > 999) throw Error("Ambiguous Hydrotrim adult single-visit price");
-  return price;
+  const rows = data.faqList.map(item => typeof item?.questionTitle === "string" ? normal(load(item.questionTitle).text()) : "");
+  const single = (label, free = false) => {
+    const matches = rows.filter(row => row.toLocaleLowerCase("sv").startsWith(label.toLocaleLowerCase("sv")));
+    if (matches.length !== 1) return;
+    const amount = matches[0].slice(label.length).trim();
+    if (free && /^[-–]\s*Gratis$/iu.test(amount)) return 0;
+    const price = Number(amount.match(/^[-–]\s*(\d{2,3})\s*(?:kr|:-)$/iu)?.[1]);
+    if (Number.isInteger(price) && price >= 10 && price <= 999) return price;
+  };
+  const adult = single("Vuxen per gång");
+  if (adult === undefined) throw Error("Ambiguous Hydrotrim adult single-visit price");
+  return {
+    adult,
+    child: single("Barn under 15 år per gång"),
+    infant: single("Barn under 2 år per gång", true),
+    sauna: single("Endast bastu per gång"),
+  };
+}
+
+export function parseHydrotrimDropInPrice(html) {
+  return parseHydrotrimDropInRates(html).adult;
 }
 
 export async function collectHydrotrimDropInPrice(section, previous, fetchOfficial, trySource) {
   if (section.id !== venueId) return;
-  const price = await trySource(hydrotrimDropInUrl, async () => parseHydrotrimDropInPrice(await fetchOfficial(hydrotrimDropInUrl)));
+  const prices = await trySource(hydrotrimDropInUrl, async () => parseHydrotrimDropInRates(await fetchOfficial(hydrotrimDropInUrl)));
   const visit = section.visit ?? { notes: [], links: [] };
+  const owned = note => prefixes.some(prefix => note.startsWith(prefix));
   const last = previous?.visit?.links.some(link => link.url === hydrotrimDropInUrl)
-    && previous.visit.notes.find(note => note.startsWith(notePrefix));
-  const note = price ? notePrefix + " " + price + " kr per besök." : last;
-  const notes = visit.notes.filter(text => !text.startsWith(notePrefix));
+    ? previous.visit.notes.filter(owned) : [];
+  const format = (prefix, amount) => amount === undefined ? [] :
+    [prefix + (amount === 0 ? " gratis." : " " + amount + " kr per besök.")];
+  const current = prices ? [
+    ...format(notePrefix, prices.adult), ...format(childPrefix, prices.child),
+    ...format(infantPrefix, prices.infant), ...format(saunaPrefix, prices.sauna),
+  ] : last;
+  const notes = visit.notes.filter(text => !owned(text));
   const links = [...visit.links];
-  if (note) {
-    notes.push(note);
+  if (current.length) {
+    notes.push(...current);
     if (!links.some(link => link.url === hydrotrimDropInUrl)) links.push({ title, url: hydrotrimDropInUrl });
   }
   if (section.visit || notes.length || links.length) section.visit = { notes, links };
