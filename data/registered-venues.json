@@ -38507,10 +38507,79 @@
         "Bubbelpool": "vår bubbelpool håller "
       }
     },
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://nybrosimhall.se/infor-besoket/trivselregler/",
+        "title": "Besöksinformation och tillgänglighet",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Barn får gå in själva det året de fyller 12 år om barnet är simkunnigt \\(200m\\) annars måste barnet ha en badande \\(betalande\\) simkunnig vuxen person \\(minst 18 år\\) med sig hela tiden\\.",
+            "text": "Från året barnet fyller 12 får det gå in själv om det kan simma 200 meter. Annars behövs en simkunnig, badande och betalande vuxen på minst 18 år hela tiden."
+          }
+        ]
+      },
+      {
+        "url": "https://nybrosimhall.se/priser/",
+        "title": "Besöksinformation och tillgänglighet",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "Observera att vi är en helt kontantfri anläggning\\. Vi accepterar endast betalkort, Swish och E-passi som betalsätt\\.$",
+            "text": "Simhallen är kontantfri och tar betalkort, Swish och E-passi."
+          },
+          {
+            "heading": "Simhallens priser",
+            "pattern": "^Observera att vi tar betalt för samtliga kunder som går in i simhallen, även om man inte ska bada\\.$",
+            "nextLinePattern": "^\\(Gäller ej föräldrar och syskon som ska följa med vid simskolor\\.\\)$",
+            "text": "Alla som går in betalar, även utan att bada. Föräldrar och syskon som följer med till simskolan är undantagna."
+          }
+        ]
+      },
+      {
+        "url": "https://nybrosimhall.se/infor-besoket/boka-badpass/",
+        "title": "Besöksinformation och tillgänglighet",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Du som har Årskort, 10-kort eller Actic-kort behöver inte boka badpass\\.$",
+            "text": "Årskort, tiokort och Actic-kort kräver ingen förbokning av badpass."
+          }
+        ]
+      },{
       "url": "https://nybrosimhall.se/infor-besoket/service-for-personer-med-funktionsnedsattning/",
       "title": "Duschstol och bassänglift på Nybro simhall",
-      "rules": [{
+      "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^I anslutning till entrén som har automatiska dörröppnare finns det möjlighet att angöra för färdtjänst\\.$",
+            "text": "Färdtjänst kan stanna vid entrén, som har automatiska dörröppnare."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Handikapparkering finns i anslutning till Nybro simhall på enskild parkeringsplats\\.$",
+            "text": "Tillgänglig parkering finns vid simhallen."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Ledstråk saknas men det är färgskillnader på golv och väggar\\.$",
+            "text": "Ledstråk saknas, men golv och väggar har olika färger."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Skyltar med blindskrift finns\\.?$",
+            "text": "Det finns skyltar med blindskrift."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Hörslinga finns i receptionen\\.$",
+            "text": "Det finns hörslinga i receptionen."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^I anläggningen finns dörröppnare till omklädningsrum, duschrum, bubbelpool och automatisk dörröppnare till undervisningsbassäng och Smålandet\\.$",
+            "text": "Det finns automatiska dörröppnare till undervisningsbassängen och Smålandet."
+          },{
         "pattern": "^Kontakta alltid bad- eller receptionspersonalen om du vill använda duschstol eller lift till våra bassänger\\.$",
         "text": "Kontakta bad- eller receptionspersonalen om du behöver duschstol eller bassänglift."
       }]
