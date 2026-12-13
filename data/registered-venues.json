@@ -14031,13 +14031,6 @@
   },
   {
     "id": "lundbybadet-mjolby",
-    "poolTemperatures": {
-      "url": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet/utomhusbad",
-      "prefixes": {
-        "Äventyrsbassängen": "Välkommen till vårt utomhusbad som är vackert beläget intill Svartån!",
-        "Barnpoolen": "Välkommen till vårt utomhusbad som är vackert beläget intill Svartån!"
-      }
-    },
     "amenitiesPage": { "url": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet/bad-och-anlaggning", "keys": ["cafe", "relaxArea"] },
     "amenitiesPages": [{
       "url": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet/infor-ditt-besok/tillganglighet-pa-lundbybadet",
@@ -24239,6 +24232,16 @@
   },
   {
     "id": "astols-barnbad",
+    "amenitiesPage": {
+      "url": "https://www.tjorn.se/kultur-fritid-och-turism/natur-och-friluftsliv/bada/badplatser",
+      "heading": "Om Åstols badplats",
+      "keys": [
+        "accessible"
+      ],
+      "unavailableEvidence": {
+        "accessible": "^Badplatsen är inte tillgänglighetsanpassad\\.$"
+      }
+    },
     "name": "Åstols barnbad",
     "municipalityCode": "1419",
     "operator": "Åstols Samhällsförening",
