@@ -20630,7 +20630,11 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             ...await collectOasenMemberSchedule(hoursCalendar, prior, today, stamp, fetchOfficial, trySource)];
         }
         if (venue.visitPages) {
-          await refreshRegisteredVisitPages(facility.sections[0], prior, venue.visitPages, fetchOfficial, trySource, today);
+          // Reuse the exact Ersbodabadet booking page already verified for its swim hours.
+          const visitReader = venue.id === "ersbodabadet" && hours === ersbodabadetHoursUrl && typeof openingHtml === "string"
+            ? (url, ...args) => url === ersbodabadetHoursUrl ? openingHtml : fetchOfficial(url, ...args)
+            : fetchOfficial;
+          await refreshRegisteredVisitPages(facility.sections[0], prior, venue.visitPages, visitReader, trySource, today);
         }
         if (venue.umeaKompiskortName) {
           await refreshRegisteredVisitPages(facility.sections[0], prior, [{

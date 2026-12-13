@@ -35695,6 +35695,26 @@
     "municipalityCode": "2480",
     "operator": "Umeå Simsällskap",
     "id": "ersbodabadet",
+    "visitPages": [
+      {
+        "url": "https://ersbodabadet.valei.com/",
+        "title": "Badentré och besökstider",
+        "selector": "div:has(> h2:contains('Ersbodabadet, Umeå simsällskap')) > h2",
+        "requiredText": "^Välkommen till Ersbodabadet, Umeå simsällskap[.]$",
+        "rules": [
+          {
+            "selector": "div:has(> h2:contains('Ersbodabadet, Umeå simsällskap')) > p:has(> strong:contains('Priser')) + ul > li > p",
+            "pattern": "^Vuxna [(]18 år och uppåt[)]: 85 kr$",
+            "text": "Badentré för vuxna från 18 år: 85 kr."
+          },
+          {
+            "selector": "div:has(> h2:contains('Ersbodabadet, Umeå simsällskap')) > p:has(> strong:contains('Priser')) + ul > li > p",
+            "pattern": "^Barn och ungdomar [(]under 18 år[)]: 45 kr$",
+            "text": "Badentré för barn och ungdomar under 18 år: 45 kr."
+          }
+        ]
+      }
+    ],
     "poolTemperatures": {
       "prefixes": {
         "Bassängen": "Bassängen är 12.5 x 5 m med höj- och sänkbart golv (0-160 cm). Intill bassängen finns också en barnbassäng som heter ”Lilla Havet” med rutschkana och leksaker för det minsta barnen. Bassängerna håller",
@@ -51288,6 +51308,35 @@
     },
     "visitPages": [
       {
+        "url": "https://yasuragi.se/spapaket-dag-och-kvall/vila-12-timmar",
+        "linkedFrom": "https://yasuragi.se/spapaket-dag-kvall",
+        "title": "VILA – vinterns 12-timmarspaket",
+        "selector": "html:has(head link[rel=canonical][href='https://yasuragi.se/spapaket-dag-och-kvall/vila-12-timmar']) h1",
+        "requiredText": "^VILA [|] 12 TIMMAR$",
+        "rules": [
+          {
+            "selector": "main li:contains('TID:')",
+            "pattern": "^TID: 10:00[-–]22:00$",
+            "text": "VILA är ett separat vinterpaket med spa 10:00–22:00. Se bokningen för datum."
+          },
+          {
+            "selector": "main p:contains('Incheckning:')",
+            "pattern": "^Incheckning: 10:00 [-–] 12:00$",
+            "text": "För VILA-paketet är incheckningen 10:00–12:00."
+          },
+          {
+            "selector": "main li:contains('Lunch i nya restaurang Ikinoma')",
+            "pattern": "^Lunch i nya restaurang Ikinoma$",
+            "text": "Lunch på Ikinoma ingår i VILA-paketet."
+          },
+          {
+            "selector": "main p:contains('Pris från:')",
+            "pattern": "^Pris från: 1 ?290 kr per person$",
+            "text": "VILA-paketet kostar från 1 290 kr per person."
+          }
+        ]
+      },
+      {
         "url": "https://yasuragi.se/om-yasuragi/aldersgrans/",
         "title": "Yasuragis åldersgräns",
         "rules": [
@@ -56143,6 +56192,19 @@
       }
     },
     "visitPages": [
+      {
+        "url": "https://www.skepparholmen.se/offers/spa-pass/",
+        "title": "Angivna starttider för Spa Pass",
+        "selector": "html:has(head link[rel=canonical][href='https://www.skepparholmen.se/offers/spa-pass/']):has(a[href*='standaloneAddonPackageId=ac33bae3-d359-491b-853f-3a7bb1b5b9e5']) h3",
+        "requiredText": "^Spa Pass$",
+        "rules": [
+          {
+            "selector": "li:contains('Tillgång till hela spaområdet')",
+            "pattern": "^Tillgång till hela spaområdet från 09:00 [–-] 12:00, 13:00 [–-] 16:00, 16:30 [–-] 19:00 eller 20:00 [–-] 23:00\\b",
+            "text": "Spa Pass erbjuds i fyra pass: 09:00–12:00, 13:00–16:00, 16:30–19:00 eller 20:00–23:00. Se bokningen för vilka pass som går att boka valt datum."
+          }
+        ]
+      },
       {
         "url": "https://www.skepparholmen.se/offers/christmas-lunch-spa/",
         "title": "Julbordslunch och spa på julafton",
