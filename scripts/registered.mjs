@@ -11341,6 +11341,31 @@ function parseNorsjoHours($, venue, source) {
   return { hours, exceptions, visit };
 }
 
+// Bureå publishes the age-restricted children's pool in either calendar column.
+function bureaCalendarWindows(time, info) {
+  const pattern = /^Barn(?:bassängen|poolen)(?:\s*:\s*|\s+)(.+)$/iu;
+  const entries = time.split(/,\s*(?=[a-zåäö])/iu);
+  const children = entries.filter(entry => pattern.test(entry)).map(entry => entry.match(pattern)[1]);
+  const fromInfo = info.match(pattern)?.[1];
+  if (fromInfo) children.push(fromInfo);
+  const childWindows = children.map(entry => {
+    if (!/^\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2}$/u.test(entry)) {
+      throw new Error("Unclear Bureå children's pool timing");
+    }
+    const value = clockRanges(entry);
+    if (value?.length !== 1) throw new Error("Invalid Bureå children's pool clock");
+    return value;
+  });
+  if (childWindows.some(value => JSON.stringify(value) !== JSON.stringify(childWindows[0]))) {
+    throw new Error("Conflicting Bureå children's pool times");
+  }
+  const ordinary = entries.filter(entry => !pattern.test(entry));
+  if (ordinary.some(entry => /\bBarn(?:bassäng\p{L}*|pool\p{L}*)\b/iu.test(entry))) {
+    throw new Error("Unclear Bureå children's pool scope");
+  }
+  return { ordinary, children: childWindows[0] };
+}
+
 function parseSitevisionCalendar($, venue, source, today) {
   const items = $("main script[type='application/json'][data-id^='app_data_']").toArray().flatMap(node => {
     const data = JSON.parse($(node).text());
@@ -11366,7 +11391,10 @@ function parseSitevisionCalendar($, venue, source, today) {
       const writtenDay = weekdays.indexOf(row.date.toLowerCase().match(weekdayStart)?.[0]);
       if (writtenDay !== (new Date(date).getUTCDay() + 6) % 7) throw new Error("Calendar weekday and date disagree: " + row.date);
       if (closedDates && /^stängt för säsongen[.!]?$/iu.test(normal(row.time) || normal(row.info ?? ""))) closedDates.add(date);
-      const ranges = normal(row.time).split(/,\s*(?=[a-zåäö])/iu).filter(text => !/^(?:dusch|bastu|vattenträning)/iu.test(text));
+      const burea = venue.id === "burea-badhus" && childPool
+        ? bureaCalendarWindows(normal(row.time), normal(row.info ?? "")) : undefined;
+      const ranges = (burea?.ordinary ?? normal(row.time).split(/,\s*(?=[a-zåäö])/iu))
+        .filter(text => !/^(?:dusch|bastu|vattenträning)/iu.test(text));
       const intervals = ranges.length ? clockRanges(ranges.join(", ")) : [];
       const closed = /^(?:[-–—]\s*$|endast (?:för )?bokade grupper\b)/iu.test(normal(row.time)) ||
         (!normal(row.time) && /^stängt för säsongen\b/iu.test(normal(row.info ?? "")));
@@ -11379,8 +11407,8 @@ function parseSitevisionCalendar($, venue, source, today) {
         .filter(interval => interval.end > interval.start);
       addOverride(exceptions, group, date, windows);
       if (childPool) {
-        const detail = normal(row.info ?? "").match(/^Barnbassängen:\s*(.+)$/iu)?.[1];
-        if (detail) addOverride(exceptions, childPool, date, restrictPoolWindows(clockRanges(detail), spec.childPoolRestriction));
+        const detail = burea ? burea.children : clockRanges(normal(row.info ?? "").match(/^Barnbassängen:\s*(.+)$/iu)?.[1] ?? "");
+        if (detail?.length) addOverride(exceptions, childPool, date, restrictPoolWindows(detail, spec.childPoolRestriction));
         else if (closed || /^stängt[.!]?$/iu.test(normal(row.time))) addOverride(exceptions, childPool, date, []);
       }
     }
