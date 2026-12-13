@@ -9119,6 +9119,42 @@ function huddingeSwimAdmission(hours, exceptions, rows) {
   ];
 }
 
+function metropoolenChristmas($, source, today, swim) {
+  const section = $('.faq[aria-label="Information"] .collapsible-header').filter((_, x) =>
+    normal($(x).text()) === "Avvikande öppettider jul och nyår");
+  if (!section.length) return [];
+  const edition = normal($("body").text()).match(/Senast granskad\s+\d{1,2}\s+december\s+(20\d{2})\b/iu);
+  // Avesta serves www requests directly, while canonical links omit www.
+  const link = $('link[rel=canonical]').attr("href");
+  const actual = link && new URL(link, source.url);
+  const target = new URL(source.url);
+  if (!edition || !actual || actual.protocol!=="https:" || actual.hostname!=="avesta.se" ||
+      actual.pathname!==target.pathname || section.length!==1) throw Error("Unverified Metropoolen holiday edition");
+  const year=Number(edition[1]);
+  if (today>(year+1)+"-01-06") return [];
+  const tables=section.next(".collapsible-body").find("table");
+  const rows=tableRows($,tables);
+  if (tables.length!==1 || rows.length!==7 || rows[0][0]!=="Övriga dagar är det öppet som vanligt") {
+    throw Error("Incomplete Metropoolen holiday timetable");
+  }
+  const exceptions=[], dates=new Set();
+  for (const [label,text] of rows.slice(1)) {
+    const m=label.match(/^(\d{1,2})\/(12|1)$/u);
+    const date=m && dateOf(label,today,m[2]==="12"?year:year+1);
+    const expected=new Set([year+"-12-23",year+"-12-24",year+"-12-25",year+"-12-31",(year+1)+"-01-01",(year+1)+"-01-06"]);
+    if (!expected.has(date) || dates.has(date)) throw Error("Ambiguous Metropoolen holiday date");
+    dates.add(date);
+    const windows=text && clockRanges(text);
+    if (!windows || windows.length>1) throw Error("Ambiguous Metropoolen holiday hours");
+    if (!windows.length) addOverride(exceptions,{},date,[]);
+    else {
+      addOverride(exceptions,swim,date,windows);
+      exceptions.push({from:date,to:date,label:"Undervisningsbassängen",kind:"swim",unconfirmed:true});
+    }
+  }
+  return exceptions;
+}
+
 function parseAvestaPool($, venue, source, today) {
   const content = $(".page-content-main").first();
   const expected = venue.groups.length === 1 ? weekdays : weekdays.slice(0, 5);
@@ -9141,6 +9177,7 @@ function parseAvestaPool($, venue, source, today) {
   });
   const notices = [];
   const exceptions = [];
+  if (venue.id === "metropoolen") exceptions.push(...metropoolenChristmas($, source, today, hours[0]));
   if (venue.id === "horndals-badhus") {
     const holidayTable = content.find("h2,h3,h4").filter((_, node) =>
       /^Öppettider jul och nyår\.?$/iu.test(normal($(node).text()))).first().next("table");

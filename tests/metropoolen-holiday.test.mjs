@@ -1,0 +1,25 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {hoursFor} from "../src/availability.ts";
+import {parseRegistered} from "../scripts/registered.mjs";
+import venues from "../data/registered-venues.json" with {type:"json"};
+const venue=venues.find(v=>v.id==="metropoolen");
+const days=["Måndag","Tisdag","Onsdag","Torsdag","Fredag","Lördag","Söndag"];
+const tr=(a,b)=>"<tr><td>"+a+"</td><td>"+b+"</td></tr>";
+const rows=[["Övriga dagar är det öppet som vanligt",""],["23/12","10:00-17:00"],["24/12","06:00-09:00"],
+  ["25/12","Stängt"],["31/12","Stängt"],["1/1","Stängt"],["6/1","10:00-17:00"]];
+const page='<link rel="canonical" href="https://avesta.se/gora-och-uppleva/metropoolen/">'+
+  '<main class="page-content-main"><table>'+days.map(x=>tr(x,"09:00-21:00")).join("")+'</table>'+
+  '<div class="faq" aria-label="Information"><h2 class="collapsible-header">Avvikande öppettider jul och nyår</h2>'+
+  '<div class="collapsible-body"><table>'+rows.map(r=>tr(...r)).join("")+'</table></div></div>'+
+  '<p>Senast granskad 11 december 2026.</p></main>';
+const run=(html,d)=>parseRegistered(venue,html,html,d,d+"T09:00:00Z").sections[0];
+test("Metropoolen honours dated facility swimming without promoting teaching-pool opening",()=>{
+  const section=run(page,"2026-12-13");
+  assert.equal(section.exceptions.length,9);
+  assert.deepEqual(hoursFor(section,section.hours[0],"2026-12-24"),[{start:360,end:540}]);
+  assert.deepEqual(hoursFor(section,section.hours[0],"2026-12-25"),[]);
+  assert.equal(hoursFor(section,{...section.hours[0],label:"Undervisningsbassängen"},"2026-12-24"),null);
+  assert.equal(run(page,"2027-01-07").exceptions.length,0);
+  assert.throws(()=>run(page.replace("31/12","30/12"),"2026-12-13"),/Ambiguous/);
+});
