@@ -2646,6 +2646,48 @@
     ],
     "visitPages": [
       {
+        "url": "https://paradisetornskoldsvik.se/aventyrsbad",
+        "title": "Karta och besöksregler för äventyrsbadet",
+        "selector": "main h1",
+        "requiredText": "^äventyrsbadet väntar på dig$",
+        "rules": [
+          {
+            "selector": "main a[href*=Paradiset-alladelar]",
+            "pattern": "^Förstora bilden$",
+            "text": "På operatörens karta är Plaskpool och Lilla Söderhavet två separata barnbassänger i äventyrsbadet."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^[-–] BADBLÖJOR[.] Blöjbarnen använder badblöjor, det finns att köpa i receptionen",
+            "text": "Barn som använder blöja måste ha badblöja. Badblöjor säljs i receptionen."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Nej vi lånar inte ut armpuffar[.]$",
+            "text": "Äventyrsbadet lånar inte ut armpuffar."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Rutchkanor nås via trappor$",
+            "text": "Rutschkanorna i äventyrsbadet nås via trappor."
+          }
+        ]
+      },
+      {
+        "url": "https://paradisetornskoldsvik.se/om-oss/oppettider-och-priser",
+        "title": "Separat motionssimtariff på Paradiset",
+        "selector": "main h2#h-Motionssim",
+        "requiredText": "^Motionssim$",
+        "rules": [
+          {
+            "selector": "main .sv-row:has(h2#h-Motionssim) .sv-collapsible-content:has(>h3#h-Fredag-1) table:eq(1) tr",
+            "pattern": "^Vuxen/Barn 3[-–]65 år125:- Senior [(]65[+] år[)]100:- Barn [(]0[-–]2 år[)].*0:-$",
+            "lineCount": 3,
+            "text": "Fredagens separata motionssimtariff: 125 kr ordinarie, 100 kr senior enligt operatören och gratis för barn 0–2 år."
+          }
+        ]
+      },
+      {
         "url": "https://paradisetornskoldsvik.se/om-oss/oppettider-och-priser",
         "title": "Separata spatider och sista insläpp",
         "selector": "main h2#h-Spa",
@@ -2835,7 +2877,9 @@
         "kind": "leisure"
       },
       {"name":"Infinitypool i Spa","kind":"leisure","restricted":true},
-      {"name":"Saltgrotta i Spa","kind":"leisure","restricted":true}
+      {"name":"Saltgrotta i Spa","kind":"leisure","restricted":true},
+      {"name":"Plaskpool","kind":"leisure"},
+      {"name":"Lilla Söderhavet","kind":"leisure"}
     ],
     "amenities": [
       "sauna",
@@ -37010,6 +37054,19 @@
     }],
     "visitPages": [
       {
+        "url": "https://www.hydrotrim.nu/barnkalas",
+        "title": "Bassäng och bubbelpool på Hydrotrim",
+        "selector": "h1",
+        "requiredText": "^Barnkalas$",
+        "rules": [
+          {
+            "selector": "li, p",
+            "pattern": "^[-–] Bad i bubbelpool och bassäng$",
+            "text": "Hydrotrim har en separat bubbelpool. Operatören bekräftar den för bokade kalas och relaxbesök; tillgång vid ordinarie drop-in är inte verifierad."
+          }
+        ]
+      },
+      {
         "url": "https://www.hydrotrim.nu/relaxen",
         "title": "Hydrotrim – Relaxen och Duorelax",
         "rules": [
@@ -37047,7 +37104,8 @@
       {
         "name": "Varmvattenbassäng",
         "kind": "leisure"
-      }
+      },
+      {"name":"Bubbelpool i relaxen","kind":"leisure","restricted":true}
     ],
     "amenities": [
       "sauna",
