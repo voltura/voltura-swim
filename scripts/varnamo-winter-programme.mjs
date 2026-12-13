@@ -1,5 +1,5 @@
 import { load } from "cheerio";
-import { addDays } from "../src/availability.ts";
+import { addDays, hoursFor } from "../src/availability.ts";
 import { normal } from "./stockholm.mjs";
 import { clockRanges, lines } from "./swedish-timetable.mjs";
 
@@ -123,4 +123,40 @@ export async function collectVarnamoWinter(section, prior, openingHtml, config, 
     .filter(period => !period.restricted).map(({ start, end }) => ({ date: row.date, start, end, publicLanes: null, activities: ["Bastu"] })));
   section.schedules = section.schedules.filter(item => !isSchedule(item));
   if (sauna.length) section.schedules.push({ title: saunaTitle, url: config.url, from: config.from, to: config.to, checkedAt: stamp, windows: sauna });
+}
+
+export async function collectVarnamoGirlsSwim(section, prior, openingHtml, event, today, fetchOfficial, trySource) {
+  const { date, url } = event;
+  if (date < today || addDays(today, 14) < date || section.closure &&
+    (section.closure.from ?? date) <= date && (section.closure.to ?? date) >= date) return;
+  const notice = "Tjejtid kl. 12.00–16.00 i simhallen och bastun.";
+  const page = load(openingHtml ?? "");
+  const linked = page("a[href]").toArray().some(node =>
+    URL.canParse(page(node).attr("href"), section.sources.hours.url) &&
+    new URL(page(node).attr("href"), section.sources.hours.url).href === url);
+  const known = prior?.notices?.some(item => item.from === date && item.to === date && item.url === url && item.text === notice);
+  const confirmed = linked && await trySource(url, async () => {
+    const $ = load(await fetchOfficial(url));
+    if ($("h1").length !== 1 || normal($("h1").text()) !== "Tjejtid i simhallen och motionscentret") throw Error("Unrecognized Värnamo girls' swim event");
+    return $("p.sv-font-nyheter-ingress").toArray().some(node =>
+      /^Lördag 19 december kl[.] 12[.]00[-–]16[.]00 erbjuder vi en tjejtid i simhallen, bastun och motionscentret[.]$/iu.test(normal($(node).text())));
+  });
+  if (!confirmed && (confirmed === false || !known)) return;
+  const start = 720, end = 960;
+  for (const group of section.hours.filter(hour => hour.kind === "swim" || hour.kind === "entry")) {
+    const windows = hoursFor(section, group, date);
+    if (!windows?.some(window => window.start < end && window.end > start)) continue;
+    const intervals = windows.flatMap(window => {
+      if (window.end <= start || window.start >= end || window.restricted) return [window];
+      return [
+        { ...window, end: Math.min(start, window.end) },
+        { ...window, start: Math.max(start, window.start), end: Math.min(end, window.end), note: "Tjejtid", restricted: true },
+        { ...window, start: Math.max(end, window.start) },
+      ].filter(item => item.start < item.end);
+    });
+    section.exceptions = section.exceptions.filter(item => !(item.from === date && item.to === date && item.label === group.label && item.kind === group.kind));
+    section.exceptions.push({ from: date, to: date, label: group.label, kind: group.kind, intervals });
+  }
+  section.notices = section.notices.filter(item => item.url !== url || item.from !== date).concat([{ from: date, to: date, url, text: notice }]);
+  if (!confirmed && prior?.sources?.hours) section.sources.hours = prior.sources.hours;
 }

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { addDays, hoursFor } from "../src/availability.ts";
-import { collectVarnamoWinter, parseVarnamoWinterProgramme } from "../scripts/varnamo-winter-programme.mjs";
+import { collectVarnamoGirlsSwim, collectVarnamoWinter, parseVarnamoWinterProgramme } from "../scripts/varnamo-winter-programme.mjs";
 
 const origin = "https://kommun.varnamo.se";
 const route = "/miniwebbar/varnamo-simhall/nyhetsarkiv/nyhetsarkiv/2026-12-11-jullovsprogram.html";
@@ -69,4 +69,22 @@ test("Värnamo reads the whole exact winter edition, distinct staffed entry and 
     async () => { called = true; return html; }, runner);
   assert.equal(called, false);
   assert.equal(wrong.exceptions.length, 0);
+});
+
+test("Värnamo restricts only the advertised girls’ session", async () => {
+  const section = initial();
+  const date = "2026-12-19";
+  const url = origin + "/miniwebbar/varnamo-simhall/nyhetsarkiv/nyhetsarkiv/2026-12-05-tjejtid-i-simhallen-och-motionscentret.html";
+  const link = '<a href="' + url + '">Tjejtid</a>';
+  const page = '<h1>Tjejtid i simhallen och motionscentret</h1><p class="sv-font-nyheter-ingress">' +
+    'Lördag 19 december kl. 12.00-16.00 erbjuder vi en tjejtid i simhallen, bastun och motionscentret.</p>';
+  await collectVarnamoGirlsSwim(section, undefined, link, { date, url }, current, async () => page, runner);
+  assert.deepEqual(hoursFor(section, section.hours[0], date), [
+    { start: 480, end: 720 }, { start: 720, end: 960, note: "Tjejtid", restricted: true }, { start: 960, end: 1000 },
+  ]);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-20"), [{ start: 480, end: 1000 }]);
+  assert.equal(section.notices[0].url, url);
+  const mismatch = initial();
+  await collectVarnamoGirlsSwim(mismatch, undefined, link, { date, url }, current, async () => page.replace("19 december", "20 december"), runner);
+  assert.equal(mismatch.exceptions.length, 0);
 });

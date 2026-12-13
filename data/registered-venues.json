@@ -26986,6 +26986,10 @@
   },
   {
     "id": "varnamo-simhall",
+    "varnamoGirlsSwim": {
+      "date": "2026-12-19",
+      "url": "https://kommun.varnamo.se/miniwebbar/varnamo-simhall/nyhetsarkiv/nyhetsarkiv/2026-12-05-tjejtid-i-simhallen-och-motionscentret.html"
+    },
     "varnamoWinter": {
       "from": "2026-12-21",
       "to": "2027-01-06",
@@ -27012,6 +27016,19 @@
     },
       {"url":"https://kommun.varnamo.se/miniwebbar/varnamo-simhall/nyhetsarkiv/nyhetsarkiv/2026-11-26-nya-medlemskap-fran-1-januari-2027.html","title":"Nya regler för passageband i Värnamo","selector":"p","requiredText":"Från om med 1 jauari 2027 behöver du inte betala någon depositionsavgift för passagebandet","rules":[{"pattern":"Från om med 1 jauari 2027 behöver du inte betala någon depositionsavgift för passagebandet","text":"Från 1 januari 2027 tar simhallen ingen deposition för passageband."}]},
       {"url":"https://kommun.varnamo.se/miniwebbar/varnamo-simhall/nyhetsarkiv/nyhetsarkiv/2026-11-26-nya-medlemskap-fran-1-januari-2027.html","title":"Återbetalning av deposition i Värnamo","selector":"p","validTo":"2026-12-27","rules":[{"pattern":"senast söndag 27 december 2026.*besöka receptionen i Värnamo simhall för att få din återbetalning","text":"Betald banddeposition kan återfås i receptionen senast 27 december 2026."}]}
+    ],
+    "amenitiesPages": [
+      {
+        "url": "https://kommun.varnamo.se/miniwebbar/varnamo-simhall/simhall/simundervisning.html",
+        "selector": ".vmo-accordion:contains(\"Babysim\") + .sv-layout",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "4 februari [–-] 22 april[.]"
+        },
+        "validTo": "2027-04-22"
+      }
     ],
     "amenitiesPage": {
       "url": "https://kommun.varnamo.se/miniwebbar/varnamo-simhall/tillganglighet-i-simhallen.html",
@@ -27041,7 +27058,7 @@
       { "heading": "Plaskbassängen", "label": "Plaskbassängen", "kind": "swim", "poolKind": "leisure" }
     ],
     "pools": [
-      { "name": "Stora bassängen", "length": 25, "temperature": [28, 28], "kind": "lap" },
+      { "name": "Stora bassängen", "length": 25, "width": 10, "temperature": [28, 28], "kind": "lap" },
       { "name": "Mellanbassängen", "temperature": [34, 34], "kind": "teaching" },
       { "name": "Safarifloden", "temperature": [34, 34], "kind": "leisure" }
     ],
