@@ -131,6 +131,7 @@
       "approximate": true
     }],
     "visitPages": [
+      {"url":"https://karlstad.se/sundstabadet/sa-funkar-det-hos-oss","title":"Omklädning och barnbad på Sundstabadet","selector":"main p, main li","rules":[{"pattern":"^Hänglås behövs inte[.] Du använder ditt armband till att låsa skåpet[.]$","text":"Lås skåpet med armbandet. Hänglås behövs inte."},{"pattern":"^Barn med badblöja ska bära badkläder över, för att hålla blöjan på plats[.]$","text":"Barn med badblöja ska bära badkläder över blöjan."}]},
       {
         "url": "https://karlstad.se/sundstabadet/oppettider",
         "title": "NJUTA:s öppettid 23 december",
@@ -329,7 +330,9 @@
         "classes": "^I Vålbergs simhall kan du motionssimma i 25-metersbassängen eller delta i den populära vattengymnastiken\\."
       }
     },
-    "visitPages": [{
+    "visitPages": [
+      {"url":"https://karlstad.se/uppleva-och-gora/idrott/badhus-och-utomhusbassang#h-Valbergssimhall","title":"Förvaring och barnbad i Vålbergs simhall","selector":"main p, main li","rules":[{"pattern":"Det finns värdeskåp i entrén vid receptionen[.] Du ber om en nyckel av personalen i receptionen[.] Det finns inga skåp i omklädningsrummen[.]","text":"Be receptionen om nyckel till värdeskåpet i entrén. Det finns inga skåp i omklädningsrummen."},{"pattern":"^Max 3 barn per vuxen[.]$","text":"Högst tre barn per vuxen."},{"pattern":"^Barn upp till två år ska alltid ha en badblöja under sina badkläder[.]$","text":"Barn upp till två år ska ha badblöja under badkläderna."}]},
+      {
       "url": "https://karlstad.se/uppleva-och-gora/idrott/badhus-och-utomhusbassang#h-Valbergssimhall",
       "title": "Vålbergs simhalls entrévillkor",
       "rules": [{
