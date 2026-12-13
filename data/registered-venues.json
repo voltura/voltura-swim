@@ -16678,6 +16678,30 @@
     "id": "ugglebadet",
     "visitPages": [
       {
+        "url": "https://www.ugglebadet.se/bad/",
+        "title": "Rutschkana inomhus",
+        "selector": "h1",
+        "requiredText": "^Bad$",
+        "rules": [
+          {
+            "selector": "p:contains(vårt inomhusbad)",
+            "pattern": "inomhusbad med flera uppvärmda bassänger.{0,150}Här finns också en vattenrutschkana",
+            "text": "Det finns en vattenrutschkana i inomhusbadet."
+          }
+        ]
+      },
+      {
+        "url": "https://www.ugglebadet.se/trivselregler/",
+        "title": "En passage per entrébiljett",
+        "selector": "p:contains(Entrén gäller för en passage)",
+        "rules": [
+          {
+            "pattern": "Entrén gäller för en passage[.]",
+            "text": "Entrébiljetten gäller för en passage."
+          }
+        ]
+      },
+      {
         "url": "https://www.ugglebadet.se/trivselregler/",
         "title": "Trivselregler på Ugglebadet",
         "requiredText": "^Ugglebadet är en plats för alla[.]",
@@ -16819,6 +16843,19 @@
   {
     "id": "ugglebadet-utomhus",
     "visitPages": [
+      {
+        "url": "https://www.ugglebadet.se/utomhusbad/",
+        "title": "Rutschkanor utomhus",
+        "selector": "h1",
+        "requiredText": "^Utomhusbad$",
+        "rules": [
+          {
+            "selector": "p:contains(Vårt utomhusbad)",
+            "pattern": "Vårt utomhusbad har en 50-meters bassäng.{0,100}dubbla rutschkanor",
+            "text": "Utomhusbadet har två rutschkanor."
+          }
+        ]
+      },
       {
         "url": "https://www.ugglebadet.se/trivselregler/",
         "title": "Trivselregler på Ugglebadet",

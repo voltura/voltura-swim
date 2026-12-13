@@ -15765,16 +15765,20 @@ function parseUgglebadetIndoor($, _venue, source, today) {
       name === "trettondagen" && value === "trettondedagen"))
     .map(name => ({ name, kind: "closed" }));
   const exceptions = [];
+  const modified = $("meta[property='article:modified_time']").attr("content")?.slice(0, 10);
   const shortFriday = text.match(/utom (?:vecka )?([\d,\s ochvecka]+)\s+klockan\s+(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/iu);
-  if (shortFriday) {
+  // The week numbers are an autumn-edition note, not a rule for every
+  // calendar year. A January refresh must not create next autumn's dates.
+  const autumnEdition = modified?.match(/^(20\d{2})-(?:08|09|10|11|12)-\d{2}$/u);
+  if (shortFriday && autumnEdition) {
     for (const week of shortFriday[1].match(/\d+/gu) ?? []) {
-      const date = addDays(isoWeekStart(Number(today.slice(0, 4)), Number(week)), 4);
+      if (Number(week) < 33 || Number(week) > 53) continue;
+      const date = addDays(isoWeekStart(Number(autumnEdition[1]), Number(week)), 4);
       if (date < today) continue;
       addOverride(exceptions, groups[1], date, clockRanges(shortFriday[2]));
     }
   }
 
-  const modified = $("meta[property='article:modified_time']").attr("content")?.slice(0, 10);
   const christmas = $("#main-content p").filter((_, node) => /^ÖPPETTIDER JUL OCH NYÅR$/iu.test(normal($(node).text()))).first();
   if (modified && christmas.length) {
     const year = Number(modified.slice(0, 4));
