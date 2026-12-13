@@ -50005,7 +50005,8 @@
       {
         "name": "Inomhuspool",
         "kind": "leisure"
-      }
+      },
+      {"name":"Hydromassagebad","kind":"leisure"}
     ],
     "amenities": [
       "sauna",
@@ -50107,7 +50108,8 @@
         "name": "Uppvärmda utomhuspooler",
         "quantity": 2,
         "kind": "leisure"
-      }
+      },
+      {"name":"Kallkälla","kind":"leisure"}
     ],
     "amenities": [
       "sauna",
@@ -50194,7 +50196,8 @@
       {
         "name": "Varm inomhuspool",
         "kind": "leisure"
-      }
+      },
+      {"name":"Kallbad","kind":"leisure","quantity":2}
     ],
     "amenities": [
       "sauna",
@@ -50305,7 +50308,8 @@
       {
         "name": "Uppvärmd inomhuspool",
         "kind": "leisure"
-      }
+      },
+      {"name":"Kallbad","kind":"leisure"}
     ],
     "amenities": [
       "sauna",
@@ -58361,7 +58365,8 @@
         ]
       }
     ],
-    "visitPages": [{
+    "visitPages": [
+      {"url":"https://hallstaberget.se/faq/","title":"Barnens tider på spa","rules":[{"selector":"p:contains('Fredagar och lördagar är barn')","pattern":"Fredagar och lördagar är barn mellan 0[–-]15 år välkomna i målsmans sällskap, mellan 08[.]00[–-]17[.]00[.]$","text":"Fredag och lördag: barn 0–15 år får besöka spaet kl. 08.00–17.00 i sällskap med målsman."}]},{
       "url": "https://hallstaberget.se/spa/",
       "title": "Spaentré utan övernattning",
       "rules": [
@@ -58395,7 +58400,10 @@
       {
         "name": "Simbassäng",
         "kind": "leisure"
-      }
+      },
+      {"name":"Spabad","kind":"leisure","quantity":3},
+      {"name":"Uppvärmt spabad utomhus","kind":"leisure"},
+      {"name":"Kallbad","kind":"leisure"}
     ],
     "amenities": [
       "relaxArea"
