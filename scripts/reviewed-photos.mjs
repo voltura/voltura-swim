@@ -30,9 +30,28 @@ function correctRaumaSaunaPhoto(facility, section, photos, additions) {
   });
 }
 
+// Covers rejected in Leo's 2026-12-13 PR #148 provenance review: the exact
+// files do not appear on their claimed source pages, so they must not return
+// from a published baseline on refresh. Pinned to section id + exact URL.
+const rejectedCoverUrls = new Map([
+  ["fi-saariselan-sauna", "https://3efa8cf074.clvaw-cdnwnd.com/95907b044271236e1ca02ad04e9fd0e6/200000444-18f4018f42/700/Sauna-9.jpeg?ph=3efa8cf074"],
+  ["fi-kalikan-talviuintipaikka", "https://www.ylane.fi/wp-content/uploads/2020/02/kalikka.jpg"],
+  ["fi-kallijarven-avantouintipaikka", "https://www.keminmaa.fi/wp-content/uploads/2026/07/kallijarvi-2.jpg"],
+  ["fi-ojutjarven-avantouintipaikka", "https://kauhava.fi/wp-content/uploads/2025/08/Ojutjarvi_juhannus2023.jpg"],
+]);
+
+function stripRejectedCover(section, photos) {
+  const rejected = rejectedCoverUrls.get(section.id);
+  if (!rejected || !photos.some(photo => photo.url === rejected)) return photos;
+  return photos.filter(photo => photo.url !== rejected);
+}
+
 export function applyReviewedPhotos(facilities, sources = reviewedPhotos, destinationPolicy = () => "normal") {
   let changed = 0;
   for (const facility of facilities) for (const section of facility.sections) {
+    const baselinePhotos = section.photos ?? [];
+    const stripped = stripRejectedCover(section, baselinePhotos);
+    if (stripped !== baselinePhotos) { section.photos = stripped; changed++; }
     const additions = sources[section.id];
     if (!Array.isArray(additions) || !additions.length) continue;
 
