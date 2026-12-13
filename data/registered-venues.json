@@ -1349,6 +1349,20 @@
   },
   {
     "id": "karlsrobadet-utomhusbad",
+    "visitPages": [
+      {
+        "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/utomhusbad/",
+        "title": "Återöppning av Karlsrobadets utomhusbassänger",
+        "selector": "html:has(head link[rel=canonical][href='https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/utomhusbad/']) .c-notice__message",
+        "requiredText": "^Karlsrobadets utomhusbassänger har stängt för säsongen[.] Välkomna tillbaka sommaren 2027!$",
+        "rules": [
+          {
+            "pattern": "^Karlsrobadets utomhusbassänger har stängt för säsongen[.] Välkomna tillbaka sommaren 2027!$",
+            "text": "Utomhusbassängerna är stängda för säsongen. Kommunen anger sommaren 2027 utan exakt öppningsdatum."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/utomhusbad/",
@@ -1416,6 +1430,26 @@
   },
   {
     "id": "marieholmsbadet",
+    "visitPages": [
+      {
+        "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/marieholmsbadet/",
+        "title": "Poolens stege, hopptorn och regler för barn",
+        "selector": "main h1",
+        "requiredText": "^Marieholmsbadet$",
+        "rules": [
+          {
+            "selector": "main p:contains('Till bassängen med hopptorn finns ingen trappa ner')",
+            "pattern": "ett hopptorn som är 3 och 5 meter[.] Till bassängen med hopptorn finns ingen trappa ner utan bara en stege[.]$",
+            "text": "25-metersbassängen har hopptorn på 3 och 5 m. Bassängen nås via stege, inte trappa."
+          },
+          {
+            "selector": "main p:contains('måste vara fyllda 11 år samt vara simkunnigt')",
+            "pattern": "^Barn som ska besöka Marieholmsbadet utan vuxet sällskap måste vara fyllda 11 år samt vara simkunnigt[.] Som simkunnigt räknas barnet om hen kan simma 200 meter, varav 50 meter på rygg[.]$",
+            "text": "För att bada utan vuxen måste barn ha fyllt 11 år och kunna simma 200 m, varav 50 m på rygg."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/marieholmsbadet/",
@@ -57917,6 +57951,37 @@
             "text": "Dagspa för barn 6–12 år på helg och lov: fyra timmar för 265 kr; vuxen följer med."
           }
         ]
+      },
+      {
+        "url": "https://www.frosoparkhotel.se/tillganglighet/",
+        "title": "Dörrbredder och sittbänk i Frösö Park Spa",
+        "selector": "html:has(head link[rel=canonical][href='https://www.frosoparkhotel.se/tillganglighet/']) h1",
+        "requiredText": "^TILLGÄNGLIGHET$",
+        "rules": [
+          {
+            "selector": "p:contains('Alla dörrar på spa är minimum 83 cm breda')",
+            "pattern": "Alla dörrar på spa är minimum 83 cm breda",
+            "text": "Dörrarna i spaet är minst 83 cm breda."
+          },
+          {
+            "selector": "p:contains('Utomhuspoolen är 120 cm djup med sittbänk')",
+            "pattern": "Utomhuspoolen är 120 cm djup med sittbänk",
+            "text": "Utomhuspoolen har sittbänk. Hjälp för att komma ner i vattnet är inte beskriven."
+          }
+        ]
+      },
+      {
+        "url": "https://www.frosoparkhotel.se/spa/fornimmelser/",
+        "title": "Hiss till spaets andra våning",
+        "selector": "html:has(head link[rel=canonical][href='https://www.frosoparkhotel.se/spa/fornimmelser/']) h1",
+        "requiredText": "^FÖRNIMMELSER AV JÄMTLAND$",
+        "rules": [
+          {
+            "selector": "p:contains('hissen upp till våning två för att komma till spaytan')",
+            "pattern": "Ta trappan eller hissen upp till våning två för att komma till spaytan",
+            "text": "Det finns hiss till spaavdelningen på våning två."
+          }
+        ]
       }
     ],
     "spaAmenityPages": [
@@ -60617,7 +60682,7 @@
     "requiredSourceHeading": "Koppla avpå en After work",
     "url": "https://novapark.se/water-lounge/",
     "requiredText": "Tillgång Spa",
-    "environment": "indoor",
+    "environment": "mixed",
     "district": "Knivsta",
     "address": "Gredelbyleden",
     "location": [
@@ -60628,7 +60693,9 @@
       {
         "name": "Inomhuspool",
         "kind": "leisure"
-      }
+      },
+      {"name":"Inomhusjacuzzi","kind":"leisure"},
+      {"name":"Utomhusjacuzzi","kind":"leisure"}
     ],
     "amenities": [
       "relaxArea"
