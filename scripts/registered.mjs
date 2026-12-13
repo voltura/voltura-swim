@@ -12822,13 +12822,18 @@ function parseArjang($, _venue, source) {
   return { hours: [makeGroup({ label: "Simhall", kind: "swim" }, week, source)] };
 }
 
+function horbyHolidayStatusRequired(today) {
+  const month=today.slice(5,7), day=today.slice(8);
+  return month==="12" && day>="14" || month==="01" && day<="15";
+}
+
 function horbyChristmas(venue, html, today, hours) {
+  if (today.slice(5,7)!=="12" && !horbyHolidayStatusRequired(today)) return {exceptions:[],notices:[]};
   const $=load(html);
   if (!heading($,"^Jullov$").length || $('link[rel=canonical]').attr("href")!==venue.exceptionsUrl) throw Error("Unrecognized Hörby holiday source");
-  const edition=$('meta[name=moddate]').attr("content")?.match(/^(20\d{2})-12-\d{2}$/u);
-  if (!edition) throw Error("Missing Hörby holiday edition");
-  const year=Number(edition[1]);
-  if (today>(year+1)+"-01-15") return {exceptions:[],notices:[]};
+  const edition=$('meta[name=moddate]').attr("content")?.match(/^(20\d{2})-(12|01)-\d{2}$/u);
+  const year=Number(today.slice(0,4))-(today.slice(5,7)==="01"?1:0);
+  if (!edition || Number(edition[1])-(edition[2]==="01"?1:0)!==year) throw Error("Missing Hörby holiday edition");
   const groups=hours.filter(x=>x.kind==="swim" && ["Allmänt bad","Motionssim"].includes(x.label));
   if (groups.length!==2) throw Error("Unexpected Hörby public swim programmes");
   const tables=$("main table").toArray();
@@ -18753,7 +18758,8 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
         [key, { available: venue.amenities?.includes(key) || offers[key]?.available || key === "gym" && hours.some(group => group.kind === "gym") ? true : null }])),
       ...Object.fromEntries(visitorAmenityKeys.filter(key => venue.amenities?.includes(key)).map(key => [key, { available: true }])),
     },
-    statusRequired: venue.format === orkelljungaFormat ? orkelljungaHolidayRelevant(today)
+    statusRequired: venue.format === "horbyIndoor" ? horbyHolidayStatusRequired(today)
+      : venue.format === orkelljungaFormat ? orkelljungaHolidayRelevant(today)
       : Boolean(venue.exceptionsUrl) && !["datedArenaSkovde", "tanumHorisontHours"].includes(venue.format),
     ...((timetable.reservationOnly ?? venue.reservationOnly) && { reservationOnly: true }),
     ...(venue.memberSwimming && { memberSwimming: true }),

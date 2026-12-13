@@ -27,3 +27,13 @@ test("Hörby imports exact Christmas weeks and leaves lap sessions unknown on pu
   assert.equal(run(cal,"2027-01-16").exceptions.length,0);
   assert.throws(()=>run(cal.replace("Onsdag 23/12","Onsdag 22/12"),"2026-12-13"),/Ambiguous Hörby/);
 });
+
+test("Hörby accepts a corroborated January holiday edition without requiring it year-round",()=>{
+  const jan=cal.replace("2026-12-10","2027-01-04");
+  const early=run(jan,"2027-01-04");
+  assert.equal(early.statusRequired,true);
+  assert.deepEqual(hoursFor(early,early.hours[0],"2027-01-06"),[{start:660,end:1005}]);
+  const after=run(jan.replace("Jullov","Sportlov"),"2027-02-01");
+  assert.equal(after.statusRequired,false);
+  assert.equal(after.exceptions.length,0);
+});
