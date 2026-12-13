@@ -752,6 +752,19 @@
       }
     }
   ],
+  "parkbadet-kronan": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/ParkbadetKronoparken2.JPG/960px-ParkbadetKronoparken2.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:ParkbadetKronoparken2.JPG",
+      "publisher": "Janee / Wikimedia Commons",
+      "caption": "Entrébyggnaden vid Parkbadet Kronan, 2015",
+      "cover": false,
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    }
+  ],
   "lundbybadet": [
     {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Lundbybadet_2016_004.jpg/960px-Lundbybadet_2016_004.jpg",
