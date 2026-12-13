@@ -13603,7 +13603,25 @@ function osbyPublishedDate(row, today) {
     .sort((a, b) => Math.abs(Date.parse(a) - Date.parse(today)) - Math.abs(Date.parse(b) - Date.parse(today)))[0];
 }
 
-function parseOsbySwimmingTabs($, _venue, source, today) {
+function osbyMorningWater(venue, page) {
+  if (!page) throw Error("Missing "+venue.name+" morning swim water cutoff");
+  const url=venue.hoursCalendarUrl, canonical=page('link[rel=canonical]').attr("href");
+  if (!canonical || new URL(canonical,url).href!==url || normal(page("main h1").first().text())!=="Aktiviteter i "+venue.name) {
+    throw Error("Unrecognized Osby morning swimming source");
+  }
+  const hits=facilityPageText(page,"Morgonsim").flatMap(row=>{
+    const about=row.match(/\bpå (måndagar|tisdagar|onsdagar|torsdagar|fredagar|lördagar|söndagar) och (måndagar|tisdagar|onsdagar|torsdagar|fredagar|lördagar|söndagar) mellan (\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2}) \(bassängen stänger (\d{1,2})[.:](\d{2})\)/iu);
+    if (!about) return [];
+    const interval=clockRanges(about[3])?.[0], end=minutes(about[4],about[5]);
+    if (!interval || !(interval.start<end && end<=interval.end)) return [];
+    return [{...interval,waterEnd:end,days:about.slice(1,3).map(x=>weekdays.indexOf(x.toLowerCase().slice(0,-2)))}];
+  });
+  if (hits.length!==1 || hits[0].days.some(x=>x<0)) throw Error("Ambiguous Osby morning swim water cutoff");
+  return hits[0];
+}
+
+function parseOsbySwimmingTabs($, venue, source, today, activities) {
+  const morning = venue.hoursCalendarUrl && osbyMorningWater(venue, activities);
   const panes = $("main .sv-tab-pane");
   const regular = panes.filter((_, pane) => /Detta är våra ordinarie öppettider/iu.test($(pane).text())).first();
   const ordinary = lines($, regular.find("p"));
@@ -13625,9 +13643,10 @@ function parseOsbySwimmingTabs($, _venue, source, today) {
   }
   if (byDay.filter(rows => rows.length).length < 3) throw new Error("Incomplete Osby swimming timetable");
 
-  const windows = rows => {
+  const windows = (rows, weekdayIndex) => {
     const leisure = [];
     const lap = [];
+    const facilityLap = [];
     for (const row of rows) {
       const startOfRow = row.match(/^\d{1,2}[.:]\d{2}\s*[-–—]\s*\d{1,2}[.:]\d{2}/u)?.[0];
       const interval = clockRanges(startOfRow ?? "")?.[0];
@@ -13642,10 +13661,13 @@ function parseOsbySwimmingTabs($, _venue, source, today) {
         ].filter(slot => slot.start < slot.end) : [interval]));
       } else if (/morgonsim|motionssim|motion och rehab/iu.test(row)) {
         const note = row.match(/pensionärsbad\/motionssim|motion och rehab/iu)?.[0];
-        lap.push({ ...interval, ...(note && { note }) });
+        facilityLap.push(interval);
+        const ended = morning && /morgonsim/iu.test(row) && morning.days.includes(weekdayIndex) &&
+          interval.start===morning.start && interval.end===morning.end;
+        lap.push({ ...interval, ...(ended && {end:morning.waterEnd}), ...(note && { note }) });
       }
     }
-    const gate = combineSwimWindows([...leisure, ...lap]).map(({ start, end }) => ({ start, end: end - Number(lead) * 60 }))
+    const gate = combineSwimWindows([...leisure, ...facilityLap]).map(({ start, end }) => ({ start, end: end - Number(lead) * 60 }))
       .filter(interval => interval.start < interval.end);
     return [leisure, lap, gate];
   };
@@ -13681,7 +13703,7 @@ function parseOsbySwimmingTabs($, _venue, source, today) {
     }
     for (const [date, schedule] of dated) {
       if (!schedule.closed && !schedule.rows.length) continue;
-      windows(schedule.rows).forEach((intervals, index) => addOverride(exceptions, hours[index], date, intervals));
+      windows(schedule.rows, weekday(date)).forEach((intervals, index) => addOverride(exceptions, hours[index], date, intervals));
     }
   }
   for (const row of lines($, panes.not(regular).find("p"))) {
