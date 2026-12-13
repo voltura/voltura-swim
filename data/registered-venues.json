@@ -11172,6 +11172,43 @@
     }],
     "visitPages": [
       {
+        "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/trivsel--och-ordningsregler/",
+        "title": "Ålder för att bada utan en vuxen",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Barn utan vuxen måste ha fyllt tolv år, kunna simma minst 200 meter och förstå säkerhetsregler[.]$",
+            "text": "Barn utan vuxen måste ha fyllt 12 år, kunna simma minst 200 m och förstå säkerhetsreglerna."
+          }
+        ]
+      },
+      {
+        "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/fragor-och-svar/",
+        "title": "Barn, ombyte och bastu på Uppsala simarena",
+        "rules": [
+          {
+            "selector": "main h4:contains(\"Hur många barn får en vuxen ha ansvar för\") + p",
+            "pattern": "^Max tre barn under 12 år per vuxen[.]$",
+            "text": "En vuxen får ansvara för högst tre barn under 12 år."
+          },
+          {
+            "selector": "main h4:contains(\"Var kan barnvagnar parkeras och låsas fast\") + p",
+            "pattern": "^Det finns en barnvagnsparkering på entréplan, rakt fram och till vänster om hissen[.] Där går det också att låsa fast vagnen[.] Ta med ett eget lås[.]$",
+            "text": "Barnvagnar kan låsas fast vid barnvagnsparkeringen på entréplan. Ta med eget lås."
+          },
+          {
+            "selector": "main h4:contains(\"Finns det bastu\") + p",
+            "pattern": "^Ja, det finns en gemensam bastu där du har badkläder på dig[.] Bastun ligger intill 50-metersbassängen[.]$",
+            "text": "Den gemensamma bastun ligger vid 50-metersbassängen och används med badkläder."
+          },
+          {
+            "selector": "main h4:contains(\"Finns det babystolar\") + p",
+            "pattern": "^Ja, det finns babystolar i omklädningsrummen[.]$",
+            "text": "Det finns babystolar i omklädningsrummen."
+          }
+        ]
+      },
+      {
         "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/badbiljetter-och-priser/",
         "title": "Köp badbiljetter",
         "selector": "main h2",
@@ -52493,6 +52530,20 @@
     "visitPages": [
       {
         "url": "https://www.elite.se/vana-spa/sodertalje/vana-spa-snackviken/",
+        "title": "Bokat kvällsspa med middag i Snäckviken",
+        "selector": "main h1",
+        "requiredText": "^Vana Spa i Snäckviken$",
+        "rules": [
+          {
+            "selector": "main #spaSectionOne .spa-service-block[id=\"568545\"] .spa-service-block__info",
+            "pattern": "Dinner Spa Night.*restaurang Cielo kl 17:30.*Spaentré till Vana Spa Snäckviken.*19:00 [-–] 21:45.*fr[.] 995 SEK",
+            "lineCount": 32,
+            "text": "Dinner Spa Night kostar från 995 kr, med middag kl. 17.30 och spa kl. 19.00–21.45. Detta är ett separat bokningspaket."
+          }
+        ]
+      },
+      {
+        "url": "https://www.elite.se/vana-spa/sodertalje/vana-spa-snackviken/",
         "title": "Publicerade bokningspass för dagspa i Snäckviken",
         "selector": "main h1",
         "requiredText": "^Vana Spa i Snäckviken$",
@@ -52721,6 +52772,20 @@
     "visitPages": [
       {
         "url": "https://www.elite.se/vana-spa/eskilstuna/vana-spa-eskilstuna/",
+        "title": "Separat frukostspa i Eskilstuna",
+        "selector": "main h1",
+        "requiredText": "^Vana Spa i Eskilstuna$",
+        "rules": [
+          {
+            "selector": "main .spa-service-block[id=\"842284\"] .spa-service-block__info",
+            "pattern": "Frukost och Spa.*njuta vidare på spa 9[.]00[-–]11[.]30.*fr[.] 350 SEK",
+            "lineCount": 24,
+            "text": "Frukost- och spapaketet kostar från 350 kr. Paketet anger spatid kl. 09.00–11.30; kontrollera bokningsdag."
+          }
+        ]
+      },
+      {
+        "url": "https://www.elite.se/vana-spa/eskilstuna/vana-spa-eskilstuna/",
         "title": "Vad som ingår i spaentrén",
         "selector": "main h1",
         "requiredText": "^Vana Spa i Eskilstuna$",
@@ -52865,6 +52930,26 @@
   {
     "id": "vana-spa-karlstad",
     "visitPages": [
+      {
+        "url": "https://www.elite.se/vana-spa/karlstad/vana-spa-karlstad/",
+        "title": "Separata spa- och måltidspaket i Karlstad",
+        "selector": "main h1",
+        "requiredText": "^Vana Spa i Karlstad$",
+        "rules": [
+          {
+            "selector": "main .spa-service-block[id=\"162497\"] .spa-service-block__info",
+            "pattern": "Lunch och Spa.*Checka in på spa 11[.]30[-–]14[.]00.*Paketet finns tillgängligt måndagar till fredagar[.].*fr[.] 595 SEK",
+            "lineCount": 24,
+            "text": "Det särskilda lunch- och spapaketet kostar från 595 kr och annonseras måndag–fredag med incheckning kl. 11.30–14.00."
+          },
+          {
+            "selector": "main .spa-service-block[id=\"161751\"] .spa-service-block__info",
+            "pattern": "Frukost och Spa.*njuta vidare på spa 9[.]00[-–]11[.]30.*fr[.] 550 SEK",
+            "lineCount": 24,
+            "text": "Frukost- och spapaketet kostar från 550 kr. Paketet anger spatid kl. 09.00–11.30; kontrollera bokningsdag."
+          }
+        ]
+      },
       {
         "url": "https://www.elite.se/restauranger/karlstad/rooftop-by-vana/",
         "title": "Rooftop by Vana – tillträde",
@@ -64329,6 +64414,34 @@
   {
     "id": "badhotellet-tranas-spa",
     "visitPages": [
+      {
+        "url": "https://badhotellet.com/dagspapaket/",
+        "title": "Pensionärsspa enbart på tisdagar",
+        "selector": "main h2:contains(\"Pensionärstisdag\")",
+        "requiredText": "^Pensionärstisdag$",
+        "rules": [
+          {
+            "selector": "main .wp-block-media-text__content:has(>h2:contains(\"Pensionärstisdag\")) p",
+            "pattern": "^Tisdag kl[.] 14[.]00[-–]17[.]00 Pris 550 kr/person$",
+            "lineCount": 2,
+            "text": "Det separata pensionärsspaet erbjuds tisdag kl. 14.00–17.00 för 550 kr per person. Förbokning krävs."
+          }
+        ]
+      },
+      {
+        "url": "https://badhotellet.com/mer-om-vart-spa/",
+        "title": "Privat bokning av badtunnor och bastu",
+        "selector": "main h1:contains(\"Badtunnor\")",
+        "requiredText": "^Badtunnor$",
+        "rules": [
+          {
+            "selector": "main .wp-block-media-text__content:has(>h1:contains(\"Badtunnor\")) > p",
+            "pattern": "^Pris 495 kr/person för 3 timmar [(]minimum 10 personer[)] Bokningsbart sönd[-–]torsd eller fredag och lördag efter kl 20[.]00$",
+            "lineCount": 2,
+            "text": "Badtunnor och bastu kan bokas privat i tre timmar för 495 kr per person, minst tio personer. Det är inte ordinarie spaentré."
+          }
+        ]
+      },
       {
         "url": "https://badhotellet.com/dagspapaket/",
         "title": "Jullovsdagsspa för barn och familjer",
