@@ -16832,6 +16832,15 @@ function parseLangbrohallen($, _venue, source, today) {
 
 function parseLangbrohallenOpenHouse($, source, today) {
   const programme = heading($, "^Veckoprogram för Öppet hus$").closest("section");
+  if (!programme.length &&
+      source.url === "https://alvsjoaiksimning.se/oppet-hus" &&
+      $('link[rel="canonical"]').attr("href") === "/oppet-hus" &&
+      normal($("main h1").text()) === "Öppet hus – simma, lek och träna i Långbrohallen" &&
+      lines($, $("main section p")).some(text => /öppet hus kostar inget och ingen föranmälan behövs[.]$/iu.test(text))) {
+    // The operator currently shows a programme description without a dated term or week list.
+    // Keep eligible last-good dates, but do not claim new Fridays or treat a removed term as a transport failure.
+    return undefined;
+  }
   const intro = lines($, programme.prev("section"));
   const term = intro.find(row => /^Tider gäller (?:vår|höst)terminen 20\d{2}\.$/iu.test(row));
   const year = Number(term?.match(/20\d{2}/u)?.[0]);

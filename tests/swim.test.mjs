@@ -799,6 +799,13 @@ test("Långbrohallen keeps dated youth open house separate from general public s
   assert.equal(retry.hours[0].source.checkedAt, "2026-12-04T08:30:00Z");
   assert.deepEqual(retry.hours[1].source, youth.source);
   assert.deepEqual(hoursFor(retry, retry.hours[1], "2026-12-18"), youthWindow);
+  const undated = '<link rel="canonical" href="/oppet-hus"><main><section>' +
+    '<h1>Öppet hus – simma, lek och träna i Långbrohallen</h1><p>Öppet hus kostar inget och ingen föranmälan behövs.</p>' +
+    '<p>Fredagar kl. 17.00–18.00</p></section></main>';
+  const carried = (await run("2026-12-14", { facilities }, undated))[0].sections[0];
+  assert.deepEqual(carried.hours[1].source, youth.source);
+  assert.deepEqual(hoursFor(carried, carried.hours[1], "2026-12-25"), []);
+  assert.equal((await run("2026-12-19", { facilities }, undated))[0].sections[0].hours.length, 1);
   assert.equal((await run("2026-12-19", { facilities }))[0].sections[0].hours.length, 1);
 });
 

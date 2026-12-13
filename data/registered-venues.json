@@ -3390,7 +3390,17 @@
   },
   {
     "id": "langbrohallen",
-    "visitPages": [
+    "visitPages": [{
+      "url": "https://alvsjoaiksimning.se/langbrohallen",
+      "title": "Bassängdjup där simskolan håller till",
+      "rules": [
+        {
+          "selector": "dt:contains('Djup där simskolan håller till') + dd",
+          "pattern": "^Grundaste delen är 90 cm[.]",
+          "text": "Den grundaste delen där simskolan håller till är 90 cm djup."
+        }
+      ]
+    },
       {
         "url": "https://www.langbrohallen.se/",
         "title": "Allmänhetens badtider och bastu",
@@ -38519,6 +38529,21 @@
   {
     "id": "vattenpalatset-monsteras",
     "visitPages": [{
+      "url": "https://vattenpalatset.monsteras.se/aventyrsbad-och-motionssim/relax/",
+      "title": "Separat entré till relaxavdelningen",
+      "rules": [
+        {
+          "selector": "li:contains('endast relax'),p:contains('endast relax')",
+          "pattern": "^Vuxen: 45 kronor, endast relax 88 kronor$",
+          "text": "Relaxentré för vuxen kostar 88 kr, eller 45 kr som tillägg till en badbiljett."
+        },
+        {
+          "selector": "p:contains('Vattenpalatsets relaxavdelning består')",
+          "pattern": "^Vattenpalatsets relaxavdelning består av bubbelpool, bastu, kallpool och fotbad[.]",
+          "text": "Relaxavdelningen har bubbelpool, bastu, kallpool och fotbad."
+        }
+      ]
+    }, {
       "url": "https://vattenpalatset.monsteras.se/aventyrsbad-och-motionssim/bra-att-veta-nar-du-besoker-oss/",
       "title": "Badregler på Vattenpalatset Mönsterås",
       "rules": [{
@@ -57573,6 +57598,19 @@
   },
   {
     "id": "bastad-kallbadhuset",
+    "visitPages": [{
+      "url": "https://hotelskansen.se/spa/dagspa/",
+      "title": "Förbokningsbart kalldopp med frukost",
+      "selector": "h3:contains(Kalldopp med frukost)",
+      "requiredText": "^Kalldopp med frukost$",
+      "rules": [
+        {
+          "selector": "div.flexible-text:has(> .ec-m-headline > h3:contains(Kalldopp med frukost)):has(p:contains('Paketet erbjuds ej helgdagar')) li:contains('07.00–09.00')",
+          "pattern": "^Entré till Kallbadhuset \\(07[.]00[–-]09[.]00\\)$",
+          "text": "Kalldopp med frukost är ett separat bokningspaket: kallbadhuset kl. 07.00–09.00 på vardagar utom helgdagar. Vanlig kallbadsentré är drop-in."
+        }
+      ]
+    }],
     "name": "Kallbadhuset i Båstad",
     "operator": "Hotel Skansen",
     "municipalityCode": "1278",
