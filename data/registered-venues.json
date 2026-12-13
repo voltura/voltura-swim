@@ -64161,6 +64161,7 @@
   {
     "id": "the-winery-hotel-rooftop-pool",
     "visitPages": [
+      {"url":"https://www.thewineryhotel.se/erbjudanden/winery-daycation","title":"Winery Daycation med takpool","selector":"h1","requiredText":"Winery Daycation$","rules":[{"selector":"h2:contains(\"Ingår i paketet\") + ul > li","pattern":"^Tillgång till takterrass, rooftop pool och gym$","text":"Winery Daycation inkluderar ett dagrum, takpool och hotellets gym. Se bokningen för tillgängliga datum; paketet är inte drop-in."}]},
       {
         "url": "https://www.thewineryhotel.se/besok/pool",
         "title": "Barnregler för hotellgäster",
