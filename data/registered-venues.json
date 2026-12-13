@@ -48116,17 +48116,43 @@
   },
   {
     "id": "vattenhuset-vasastan",
-    "visitPages": [{
-      "url": "https://vattenhuset.com/priser-villkor",
-      "title": "Privat bassänghyra, inte badentré",
-      "rules": [
-        {
-          "selector": "p:contains('Östermalm och Norrtull, Sickla Hammarby och Älvsjö:') + p + p + p + p:contains('Bassänghyra/h')",
-          "pattern": "^Bassänghyra/h 1850kr 6% moms vid träning och 25% för fritid[.]$",
-          "text": "Privat bassänghyra: 1 850 kr per timme enligt Vattenhuset. Angiven moms är 6 % för träning och 25 % för fritid. Det är inte en badbiljett."
-        }
-      ]
-    },
+    "visitPages": [
+      {
+        "url": "https://vattenhuset.com/vanliga-fragor-svar",
+        "title": "Vattenhusets öppna badtider",
+        "selector": ".column .content .dropdown-wrapper:has(> .button-dropdown:contains(\"Kan man bada efter lektionen är slut eller medans syskon väntar?\")) .dropdown-padding",
+        "requiredText": "^Nej, Vi har enbart kurser hos oss och inga öppna badtider[.]$",
+        "rules": [
+          {
+            "pattern": "^Nej, Vi har enbart kurser hos oss och inga öppna badtider[.]$",
+            "text": "Vattenhuset har inga öppna badtider. Kurser och eventuell privat bassänghyra är separata."
+          }
+        ]
+      },
+      {
+        "url": "https://vattenhuset.com/andra-aktiviteter/badkalas",
+        "title": "Bokning och pris för privat badkalas",
+        "selector": "h1",
+        "requiredText": "^Badkalas$",
+        "rules": [
+          {
+            "selector": ".column .content > p:contains(\"Älvsjö, Hammarby och Norrtull kostar\")",
+            "pattern": "^Älvsjö, Hammarby och Norrtull kostar 3600kr, Tyresö och Solna kostar 3100kr för 2h och Södertälje-2650kr[.]$",
+            "text": "Ett privat badkalas kostar 3 600 kr för två timmar. Det är inte en vanlig badentré."
+          }
+        ]
+      },
+      {
+        "url": "https://vattenhuset.com/priser-villkor",
+        "title": "Privat bassänghyra, inte badentré",
+        "rules": [
+          {
+            "selector": "p:contains('Östermalm och Norrtull, Sickla Hammarby och Älvsjö:') + p + p + p + p:contains('Bassänghyra/h')",
+            "pattern": "^Bassänghyra/h 1850kr 6% moms vid träning och 25% för fritid[.]$",
+            "text": "Privat bassänghyra: 1 850 kr per timme enligt Vattenhuset. Angiven moms är 6 % för träning och 25 % för fritid. Det är inte en badbiljett."
+          }
+        ]
+      },
       {
         "url": "https://vattenhuset.com/priser-villkor",
         "title": "Priser för vattengymnastik",
@@ -48137,6 +48163,17 @@
             "selector": "p:has(> strong:contains('Vattengymnastiken kostar på våra anläggningar')) + ul > li",
             "pattern": "^Drop in 220kr i Sickla, Älvsjö, Östermalm, Vasastan, Hammarby[.]$",
             "text": "Drop-in vattengymnastik kostar 220 kr per pass. Det är inte entré till bad."
+          }
+        ]
+      },
+      {
+        "url": "https://vattenhuset.com/vara-anlaggningar/vasastan",
+        "title": "Praktisk information om besöket",
+        "rules": [
+          {
+            "selector": ".column .content > p:has(> strong:contains(\"Mat & amningsrum\"))",
+            "pattern": "^Här finns det mat och amningsrum med mikrovågsugn",
+            "text": "Det finns ett mat- och amningsrum med mikrovågsugn."
           }
         ]
       }
@@ -48208,17 +48245,43 @@
   },
   {
     "id": "vattenhuset-hammarby-sjostad",
-    "visitPages": [{
-      "url": "https://vattenhuset.com/priser-villkor",
-      "title": "Privat bassänghyra, inte badentré",
-      "rules": [
-        {
-          "selector": "p:contains('Östermalm och Norrtull, Sickla Hammarby och Älvsjö:') + p + p + p + p:contains('Bassänghyra/h')",
-          "pattern": "^Bassänghyra/h 1850kr 6% moms vid träning och 25% för fritid[.]$",
-          "text": "Privat bassänghyra: 1 850 kr per timme enligt Vattenhuset. Angiven moms är 6 % för träning och 25 % för fritid. Det är inte en badbiljett."
-        }
-      ]
-    },
+    "visitPages": [
+      {
+        "url": "https://vattenhuset.com/vanliga-fragor-svar",
+        "title": "Vattenhusets öppna badtider",
+        "selector": ".column .content .dropdown-wrapper:has(> .button-dropdown:contains(\"Kan man bada efter lektionen är slut eller medans syskon väntar?\")) .dropdown-padding",
+        "requiredText": "^Nej, Vi har enbart kurser hos oss och inga öppna badtider[.]$",
+        "rules": [
+          {
+            "pattern": "^Nej, Vi har enbart kurser hos oss och inga öppna badtider[.]$",
+            "text": "Vattenhuset har inga öppna badtider. Kurser och eventuell privat bassänghyra är separata."
+          }
+        ]
+      },
+      {
+        "url": "https://vattenhuset.com/andra-aktiviteter/badkalas",
+        "title": "Bokning och pris för privat badkalas",
+        "selector": "h1",
+        "requiredText": "^Badkalas$",
+        "rules": [
+          {
+            "selector": ".column .content > p:contains(\"Älvsjö, Hammarby och Norrtull kostar\")",
+            "pattern": "^Älvsjö, Hammarby och Norrtull kostar 3600kr, Tyresö och Solna kostar 3100kr för 2h och Södertälje-2650kr[.]$",
+            "text": "Ett privat badkalas kostar 3 600 kr för två timmar. Det är inte en vanlig badentré."
+          }
+        ]
+      },
+      {
+        "url": "https://vattenhuset.com/priser-villkor",
+        "title": "Privat bassänghyra, inte badentré",
+        "rules": [
+          {
+            "selector": "p:contains('Östermalm och Norrtull, Sickla Hammarby och Älvsjö:') + p + p + p + p:contains('Bassänghyra/h')",
+            "pattern": "^Bassänghyra/h 1850kr 6% moms vid träning och 25% för fritid[.]$",
+            "text": "Privat bassänghyra: 1 850 kr per timme enligt Vattenhuset. Angiven moms är 6 % för träning och 25 % för fritid. Det är inte en badbiljett."
+          }
+        ]
+      },
       {
         "url": "https://vattenhuset.com/priser-villkor",
         "title": "Priser för vattengymnastik",
@@ -48229,6 +48292,17 @@
             "selector": "p:has(> strong:contains('Vattengymnastiken kostar på våra anläggningar')) + ul > li",
             "pattern": "^Drop in 220kr i Sickla, Älvsjö, Östermalm, Vasastan, Hammarby[.]$",
             "text": "Drop-in vattengymnastik kostar 220 kr per pass. Det är inte entré till bad."
+          }
+        ]
+      },
+      {
+        "url": "https://vattenhuset.com/vara-anlaggningar/hammarby-sjostad",
+        "title": "Praktisk information om besöket",
+        "rules": [
+          {
+            "selector": ".column .content > p:has(> strong:contains(\"Barnvagnsparkering\"))",
+            "pattern": "^Finns vägg i vägg med entrén ner till bassänglokalen i ett eget rum[.] Medtag eget lås till er vagn[.]$",
+            "text": "Barnvagnar parkeras i ett separat rum vid entrén till bassänglokalen. Ta med eget barnvagnslås."
           }
         ]
       }
@@ -48300,17 +48374,43 @@
   },
   {
     "id": "vattenhuset-alvsjo",
-    "visitPages": [{
-      "url": "https://vattenhuset.com/priser-villkor",
-      "title": "Privat bassänghyra, inte badentré",
-      "rules": [
-        {
-          "selector": "p:contains('Östermalm och Norrtull, Sickla Hammarby och Älvsjö:') + p + p + p + p:contains('Bassänghyra/h')",
-          "pattern": "^Bassänghyra/h 1850kr 6% moms vid träning och 25% för fritid[.]$",
-          "text": "Privat bassänghyra: 1 850 kr per timme enligt Vattenhuset. Angiven moms är 6 % för träning och 25 % för fritid. Det är inte en badbiljett."
-        }
-      ]
-    },
+    "visitPages": [
+      {
+        "url": "https://vattenhuset.com/vanliga-fragor-svar",
+        "title": "Vattenhusets öppna badtider",
+        "selector": ".column .content .dropdown-wrapper:has(> .button-dropdown:contains(\"Kan man bada efter lektionen är slut eller medans syskon väntar?\")) .dropdown-padding",
+        "requiredText": "^Nej, Vi har enbart kurser hos oss och inga öppna badtider[.]$",
+        "rules": [
+          {
+            "pattern": "^Nej, Vi har enbart kurser hos oss och inga öppna badtider[.]$",
+            "text": "Vattenhuset har inga öppna badtider. Kurser och eventuell privat bassänghyra är separata."
+          }
+        ]
+      },
+      {
+        "url": "https://vattenhuset.com/andra-aktiviteter/badkalas",
+        "title": "Bokning och pris för privat badkalas",
+        "selector": "h1",
+        "requiredText": "^Badkalas$",
+        "rules": [
+          {
+            "selector": ".column .content > p:contains(\"Älvsjö, Hammarby och Norrtull kostar\")",
+            "pattern": "^Älvsjö, Hammarby och Norrtull kostar 3600kr, Tyresö och Solna kostar 3100kr för 2h och Södertälje-2650kr[.]$",
+            "text": "Ett privat badkalas kostar 3 600 kr för två timmar. Det är inte en vanlig badentré."
+          }
+        ]
+      },
+      {
+        "url": "https://vattenhuset.com/priser-villkor",
+        "title": "Privat bassänghyra, inte badentré",
+        "rules": [
+          {
+            "selector": "p:contains('Östermalm och Norrtull, Sickla Hammarby och Älvsjö:') + p + p + p + p:contains('Bassänghyra/h')",
+            "pattern": "^Bassänghyra/h 1850kr 6% moms vid träning och 25% för fritid[.]$",
+            "text": "Privat bassänghyra: 1 850 kr per timme enligt Vattenhuset. Angiven moms är 6 % för träning och 25 % för fritid. Det är inte en badbiljett."
+          }
+        ]
+      },
       {
         "url": "https://vattenhuset.com/priser-villkor",
         "title": "Priser för vattengymnastik",
@@ -48321,6 +48421,17 @@
             "selector": "p:has(> strong:contains('Vattengymnastiken kostar på våra anläggningar')) + ul > li",
             "pattern": "^Drop in 220kr i Sickla, Älvsjö, Östermalm, Vasastan, Hammarby[.]$",
             "text": "Drop-in vattengymnastik kostar 220 kr per pass. Det är inte entré till bad."
+          }
+        ]
+      },
+      {
+        "url": "https://vattenhuset.com/vara-anlaggningar/alvsjo",
+        "title": "Praktisk information om besöket",
+        "rules": [
+          {
+            "selector": ".column .content > p:has(> strong:contains(\"Barnvagnsparkering\"))",
+            "pattern": "^Finns precis utanför huvudentrén under tak[.]$",
+            "text": "Barnvagnsparkering finns under tak utanför huvudentrén."
           }
         ]
       }
@@ -48401,17 +48512,30 @@
   },
   {
     "id": "vattenhuset-ostermalm",
-    "visitPages": [{
-      "url": "https://vattenhuset.com/priser-villkor",
-      "title": "Privat bassänghyra, inte badentré",
-      "rules": [
-        {
-          "selector": "p:contains('Östermalm och Norrtull, Sickla Hammarby och Älvsjö:') + p + p + p + p:contains('Bassänghyra/h')",
-          "pattern": "^Bassänghyra/h 1850kr 6% moms vid träning och 25% för fritid[.]$",
-          "text": "Privat bassänghyra: 1 850 kr per timme enligt Vattenhuset. Angiven moms är 6 % för träning och 25 % för fritid. Det är inte en badbiljett."
-        }
-      ]
-    },
+    "visitPages": [
+      {
+        "url": "https://vattenhuset.com/vanliga-fragor-svar",
+        "title": "Vattenhusets öppna badtider",
+        "selector": ".column .content .dropdown-wrapper:has(> .button-dropdown:contains(\"Kan man bada efter lektionen är slut eller medans syskon väntar?\")) .dropdown-padding",
+        "requiredText": "^Nej, Vi har enbart kurser hos oss och inga öppna badtider[.]$",
+        "rules": [
+          {
+            "pattern": "^Nej, Vi har enbart kurser hos oss och inga öppna badtider[.]$",
+            "text": "Vattenhuset har inga öppna badtider. Kurser och eventuell privat bassänghyra är separata."
+          }
+        ]
+      },
+      {
+        "url": "https://vattenhuset.com/priser-villkor",
+        "title": "Privat bassänghyra, inte badentré",
+        "rules": [
+          {
+            "selector": "p:contains('Östermalm och Norrtull, Sickla Hammarby och Älvsjö:') + p + p + p + p:contains('Bassänghyra/h')",
+            "pattern": "^Bassänghyra/h 1850kr 6% moms vid träning och 25% för fritid[.]$",
+            "text": "Privat bassänghyra: 1 850 kr per timme enligt Vattenhuset. Angiven moms är 6 % för träning och 25 % för fritid. Det är inte en badbiljett."
+          }
+        ]
+      },
       {
         "url": "https://vattenhuset.com/priser-villkor",
         "title": "Priser för vattengymnastik",
@@ -48422,6 +48546,17 @@
             "selector": "p:has(> strong:contains('Vattengymnastiken kostar på våra anläggningar')) + ul > li",
             "pattern": "^Drop in 220kr i Sickla, Älvsjö, Östermalm, Vasastan, Hammarby[.]$",
             "text": "Drop-in vattengymnastik kostar 220 kr per pass. Det är inte entré till bad."
+          }
+        ]
+      },
+      {
+        "url": "https://vattenhuset.com/priser-villkor",
+        "title": "Separat gymkort på Östermalm",
+        "rules": [
+          {
+            "selector": ".column .content > p:has(>strong):contains(\"Gym Östermalm:\") + p",
+            "pattern": "^Gym årskort 4500kr tillgång måndag till söndag 06[.]00-22[.]00[.] [(]endast gym och 12 månaderskort[.][)]$",
+            "text": "Årskortet för gymmet kostar 4 500 kr och gäller gym måndag–söndag kl. 06.00–22.00. Det gäller inte bad."
           }
         ]
       }
@@ -48512,6 +48647,31 @@
     "id": "vattenhuset-bergshamra",
     "visitPages": [
       {
+        "url": "https://vattenhuset.com/vanliga-fragor-svar",
+        "title": "Vattenhusets öppna badtider",
+        "selector": ".column .content .dropdown-wrapper:has(> .button-dropdown:contains(\"Kan man bada efter lektionen är slut eller medans syskon väntar?\")) .dropdown-padding",
+        "requiredText": "^Nej, Vi har enbart kurser hos oss och inga öppna badtider[.]$",
+        "rules": [
+          {
+            "pattern": "^Nej, Vi har enbart kurser hos oss och inga öppna badtider[.]$",
+            "text": "Vattenhuset har inga öppna badtider. Kurser och eventuell privat bassänghyra är separata."
+          }
+        ]
+      },
+      {
+        "url": "https://vattenhuset.com/andra-aktiviteter/badkalas",
+        "title": "Bokning och pris för privat badkalas",
+        "selector": "h1",
+        "requiredText": "^Badkalas$",
+        "rules": [
+          {
+            "selector": ".column .content > p:contains(\"Älvsjö, Hammarby och Norrtull kostar\")",
+            "pattern": "^Älvsjö, Hammarby och Norrtull kostar 3600kr, Tyresö och Solna kostar 3100kr för 2h och Södertälje-2650kr[.]$",
+            "text": "Ett privat badkalas kostar 3 100 kr för två timmar. Det är inte en vanlig badentré."
+          }
+        ]
+      },
+      {
         "url": "https://vattenhuset.com/priser-villkor",
         "title": "Priser för vattengymnastik",
         "selector": "h1",
@@ -48521,6 +48681,28 @@
             "selector": "p:has(> strong:contains('Vattengymnastiken kostar på våra anläggningar')) + ul > li",
             "pattern": "^Drop in 180kr i Solna, Södertälje och Tyresö[.]$",
             "text": "Drop-in vattengymnastik kostar 180 kr per pass. Det är inte entré till bad."
+          }
+        ]
+      },
+      {
+        "url": "https://vattenhuset.com/vara-anlaggningar/solnabergshamra",
+        "title": "Praktisk information om besöket",
+        "rules": [
+          {
+            "selector": ".column .content > p:has(> strong:contains(\"Omklädningsrum\"))",
+            "pattern": "^Vi har 4 omklädningsrum[.] Ett för herrar, två för damer och ett gemensamt[.]",
+            "text": "Det finns fyra omklädningsrum: ett herrrum, två damrum och ett gemensamt rum."
+          }
+        ]
+      },
+      {
+        "url": "https://vattenhuset.com/priser-villkor",
+        "title": "Privat hyra per timme",
+        "rules": [
+          {
+            "selector": ".column .content > p:has(>strong):contains(\"Solna och Tyresö:\") + p + p + p + p:contains(\"Bassänghyra/h\")",
+            "pattern": "^Bassänghyra/h 1650kr 6% moms vid träning och 25% för fritid[.]$",
+            "text": "Operatörens angivna timtaxa för privat bassänghyra är 1 650 kr. Moms och bokningsvillkor beror på användningen."
           }
         ]
       }
@@ -48603,6 +48785,31 @@
     "id": "vattenhuset-tyreso",
     "visitPages": [
       {
+        "url": "https://vattenhuset.com/vanliga-fragor-svar",
+        "title": "Vattenhusets öppna badtider",
+        "selector": ".column .content .dropdown-wrapper:has(> .button-dropdown:contains(\"Kan man bada efter lektionen är slut eller medans syskon väntar?\")) .dropdown-padding",
+        "requiredText": "^Nej, Vi har enbart kurser hos oss och inga öppna badtider[.]$",
+        "rules": [
+          {
+            "pattern": "^Nej, Vi har enbart kurser hos oss och inga öppna badtider[.]$",
+            "text": "Vattenhuset har inga öppna badtider. Kurser och eventuell privat bassänghyra är separata."
+          }
+        ]
+      },
+      {
+        "url": "https://vattenhuset.com/andra-aktiviteter/badkalas",
+        "title": "Bokning och pris för privat badkalas",
+        "selector": "h1",
+        "requiredText": "^Badkalas$",
+        "rules": [
+          {
+            "selector": ".column .content > p:contains(\"Älvsjö, Hammarby och Norrtull kostar\")",
+            "pattern": "^Älvsjö, Hammarby och Norrtull kostar 3600kr, Tyresö och Solna kostar 3100kr för 2h och Södertälje-2650kr[.]$",
+            "text": "Ett privat badkalas kostar 3 100 kr för två timmar. Det är inte en vanlig badentré."
+          }
+        ]
+      },
+      {
         "url": "https://vattenhuset.com/priser-villkor",
         "title": "Priser för vattengymnastik",
         "selector": "h1",
@@ -48612,6 +48819,17 @@
             "selector": "p:has(> strong:contains('Vattengymnastiken kostar på våra anläggningar')) + ul > li",
             "pattern": "^Drop in 180kr i Solna, Södertälje och Tyresö[.]$",
             "text": "Drop-in vattengymnastik kostar 180 kr per pass. Det är inte entré till bad."
+          }
+        ]
+      },
+      {
+        "url": "https://vattenhuset.com/priser-villkor",
+        "title": "Privat hyra per timme",
+        "rules": [
+          {
+            "selector": ".column .content > p:has(>strong):contains(\"Solna och Tyresö:\") + p + p + p + p:contains(\"Bassänghyra/h\")",
+            "pattern": "^Bassänghyra/h 1650kr 6% moms vid träning och 25% för fritid[.]$",
+            "text": "Operatörens angivna timtaxa för privat bassänghyra är 1 650 kr. Moms och bokningsvillkor beror på användningen."
           }
         ]
       }
@@ -48698,6 +48916,31 @@
     "id": "vattenhuset-saltskog",
     "visitPages": [
       {
+        "url": "https://vattenhuset.com/vanliga-fragor-svar",
+        "title": "Vattenhusets öppna badtider",
+        "selector": ".column .content .dropdown-wrapper:has(> .button-dropdown:contains(\"Kan man bada efter lektionen är slut eller medans syskon väntar?\")) .dropdown-padding",
+        "requiredText": "^Nej, Vi har enbart kurser hos oss och inga öppna badtider[.]$",
+        "rules": [
+          {
+            "pattern": "^Nej, Vi har enbart kurser hos oss och inga öppna badtider[.]$",
+            "text": "Vattenhuset har inga öppna badtider. Kurser och eventuell privat bassänghyra är separata."
+          }
+        ]
+      },
+      {
+        "url": "https://vattenhuset.com/andra-aktiviteter/badkalas",
+        "title": "Bokning och pris för privat badkalas",
+        "selector": "h1",
+        "requiredText": "^Badkalas$",
+        "rules": [
+          {
+            "selector": ".column .content > p:contains(\"Älvsjö, Hammarby och Norrtull kostar\")",
+            "pattern": "^Älvsjö, Hammarby och Norrtull kostar 3600kr, Tyresö och Solna kostar 3100kr för 2h och Södertälje-2650kr[.]$",
+            "text": "Ett privat badkalas kostar 2 650 kr för två timmar. Det är inte en vanlig badentré."
+          }
+        ]
+      },
+      {
         "url": "https://vattenhuset.com/priser-villkor",
         "title": "Priser för vattengymnastik",
         "selector": "h1",
@@ -48707,6 +48950,17 @@
             "selector": "p:has(> strong:contains('Vattengymnastiken kostar på våra anläggningar')) + ul > li",
             "pattern": "^Drop in 180kr i Solna, Södertälje och Tyresö[.]$",
             "text": "Drop-in vattengymnastik kostar 180 kr per pass. Det är inte entré till bad."
+          }
+        ]
+      },
+      {
+        "url": "https://vattenhuset.com/priser-villkor",
+        "title": "Privat hyra per timme",
+        "rules": [
+          {
+            "selector": ".column .content > p:has(>strong):contains(\"Södertälje:\") + p + p + p + p:contains(\"Bassänghyra/h\")",
+            "pattern": "^Bassänghyra/h 1550kr 6% moms vid träning och 25% för fritid[.]$",
+            "text": "Operatörens angivna timtaxa för privat bassänghyra är 1 550 kr. Moms och bokningsvillkor beror på användningen."
           }
         ]
       }
@@ -48785,6 +49039,18 @@
   {
     "id": "vattenhuset-sickla",
     "visitPages": [
+      {
+        "url": "https://vattenhuset.com/vanliga-fragor-svar",
+        "title": "Vattenhusets öppna badtider",
+        "selector": ".column .content .dropdown-wrapper:has(> .button-dropdown:contains(\"Kan man bada efter lektionen är slut eller medans syskon väntar?\")) .dropdown-padding",
+        "requiredText": "^Nej, Vi har enbart kurser hos oss och inga öppna badtider[.]$",
+        "rules": [
+          {
+            "pattern": "^Nej, Vi har enbart kurser hos oss och inga öppna badtider[.]$",
+            "text": "Vattenhuset har inga öppna badtider. Kurser och eventuell privat bassänghyra är separata."
+          }
+        ]
+      },
       {
         "url": "https://vattenhuset.com/priser-villkor",
         "title": "Priser för vattengymnastik",
@@ -52117,6 +52383,26 @@
     "visitPages": [
       {
         "url": "https://www.elite.se/vana-spa/sodertalje/vana-spa-snackviken/",
+        "title": "Publicerade bokningspass för dagspa i Snäckviken",
+        "selector": "main h1",
+        "requiredText": "^Vana Spa i Snäckviken$",
+        "rules": [
+          {
+            "selector": "main #spaSectionFour .accordion-block__text:has(>h4:contains(\"Slottider\")) > p",
+            "pattern": "^10[.]00[-–]12[.]45, 13[.]00[-–]15[.]45, 16[.]00[-–]18[.]45, 19[.]00[-–]21[.]45, 22[.]00[-–]01[.]00$",
+            "nextLinePattern": "^Åldersgräns 16 år[.]$",
+            "text": "Spaet listar bokningspass kl. 10.00–12.45, 13.00–15.45, 16.00–18.45, 19.00–21.45 och 22.00–01.00. Kontrollera vilka datum och pass som går att boka."
+          },
+          {
+            "selector": "main #spaSectionFour .accordion-block__text:has(>h4:contains(\"Barn och ungdomar\")) > p",
+            "pattern": "barn och ungdomar 0[-–]15 år som bor på hotellet tillsammans med medföljande vuxen.*Måndag[-–]torsdag: 13[.]00[-–]14[.]30 Lördag[-–]söndag: 08[.]30[-–]10[.]00",
+            "lineCount": 3,
+            "text": "Barnspa för hotellgäster med barn 0–15 år: måndag–torsdag kl. 13.00–14.30 och lördag–söndag kl. 08.30–10.00, med medföljande vuxen."
+          }
+        ]
+      },
+      {
+        "url": "https://www.elite.se/vana-spa/sodertalje/vana-spa-snackviken/",
         "title": "Barnspa för hotellgäster i Snäckviken",
         "selector": "main #spaSectionFour .accordion-block__text:has(>h4:contains(\"Barn och ungdomar\")) p",
         "requiredText": "barn och ungdomar 0[-–]15 år som bor på hotellet tillsammans med medföljande vuxen",
@@ -55048,6 +55334,35 @@
   },
   {
     "id": "the-nest-downtown-camper",
+    "visitPages": [
+      {
+        "url": "https://www.scandichotels.com/sv/hotell/downtown-camper-by-scandic",
+        "title": "Takpoolens mått på Downtown Camper",
+        "selector": "main h1",
+        "requiredText": "^Downtown Camper by Scandic$",
+        "rules": [
+          {
+            "selector": "main details:has(>summary:contains(\"Utomhuspool\")) li",
+            "pattern": "^Poolens längd: 12[.,]4 m Poolens bredd: 2[.,]1 m Poolens djup: 0[.,]8 m$",
+            "lineCount": 3,
+            "text": "Takpoolen är 12,4 m lång, 2,1 m bred och 0,8 m djup."
+          }
+        ]
+      },
+      {
+        "url": "https://www.scandichotels.com/sv/hotell/downtown-camper-by-scandic",
+        "title": "Bastun på Downtown Camper",
+        "selector": "main h1",
+        "requiredText": "^Downtown Camper by Scandic$",
+        "rules": [
+          {
+            "selector": "main li:contains(\"Könsneutral bastu\")",
+            "pattern": "^Könsneutral bastu$",
+            "text": "Bastun är könsneutral."
+          }
+        ]
+      }
+    ],
     "hotel": "Downtown Camper by Scandic",
     "name": "The Nest – Downtown Camper",
     "operator": "Scandic Hotels",
@@ -67664,6 +67979,19 @@
   },
   {
     "id": "scandic-karlskrona-wellness",
+    "visitPages": [
+      {
+        "url": "https://www.scandichotels.com/sv/hotels/scandic-karlskrona/wellness",
+        "title": "Dusch och ombyte före wellnessbesöket",
+        "rules": [
+          {
+            "selector": "main p:contains(\"Låsbara rum med dusch\")",
+            "pattern": "Låsbara rum med dusch finns innan man går in i Wellnessområdet[.]$",
+            "text": "Låsbara rum med dusch finns före ingången till wellnessområdet."
+          }
+        ]
+      }
+    ],
     "name": "Scandic Karlskrona Wellness",
     "hotel": "Scandic Karlskrona",
     "operator": "Scandic Hotels",
