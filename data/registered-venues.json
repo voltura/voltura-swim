@@ -30751,7 +30751,39 @@
   },
   {
     "id": "mariestads-badhus",
-    "amenitiesPages": [{
+    "visitPages": [
+      {
+        "url": "https://mariestad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-mariestads-kommun/badhuset/om-badhuset",
+        "title": "Bassängmått och portabel lift i Mariestad",
+        "selector": "main h1",
+        "requiredText": "^Om badhuset$",
+        "rules": [
+          {
+            "selector": "main p:contains('Den stora bassängen är 25 meter')",
+            "pattern": "^Den stora bassängen är 25 meter lång, 90 centimeter till 4 meter djup, 8 meter bred",
+            "text": "Stora bassängen är 25 × 8 m och 0,90–4 m djup."
+          },
+          {
+            "selector": "main p:contains('Mellanbassängen kan regleras')",
+            "pattern": "^Mellanbassängen kan regleras från 0[-–]180 centimeter djup.*När djupet är 130 centimeter får enbart besökare över 18 år vistas i bassängen[.]$",
+            "text": "Mellanbassängen har ställbart djup, 0–1,80 m. Vid inställningen 1,30 m gäller bad för besökare över 18 år."
+          },
+          {
+            "selector": "main li:contains('Vid storabassängen och mellanbassängen')",
+            "pattern": "^Vid storabassängen och mellanbassängen finns det möjlighet att använda portabel lift som finns att låna.*ner i vattnet[.]$",
+            "text": "En portabel lift för att komma ner i vattnet finns att låna för stora bassängen och mellanbassängen."
+          }
+        ]
+      }
+    ],
+    "amenitiesPages": [
+      {
+        "url": "https://mariestad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-mariestads-kommun/badhuset/om-badhuset",
+        "accessibilityGuide": {
+          "pattern": "Vid storabassängen och mellanbassängen finns det möjlighet att använda portabel lift som finns att låna[^.]+ner i vattnet[.]",
+          "summary": "En portabel lift för att komma ner i vattnet finns att låna för stora bassängen och mellanbassängen."
+        }
+      },{
       "url": "https://mariestad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-mariestads-kommun/badhuset/oppettider-och-priser-badhuset",
       "keys": ["divingTower"],
       "evidence": { "divingTower": "^Lördag:\\s*.*\\d{1,2}[.:]\\d{2}:\\s*Lek och hopptorn\\b" }
@@ -30822,6 +30854,21 @@
   },
   {
     "id": "ekuddens-utebassanger",
+    "visitPages": [
+      {
+        "url": "https://mariestad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-mariestads-kommun/ekuddens-utebassanger/om-ekuddens-utebassanger",
+        "title": "Undervisnings- och plaskbassänger på Ekudden",
+        "selector": "main h1",
+        "requiredText": "^Om Ekuddens utebassänger$",
+        "rules": [
+          {
+            "selector": "main p:contains('Undervisningsbassängen är 70 centimeter djup')",
+            "pattern": "Undervisningsbassängen är 70 centimeter djup.*plaskbassäng som är 30 centimeter djup[.] Plaskbassängen har möjlighet till solskydd[.]$",
+            "text": "Undervisningsbassängen är 70 cm djup och plaskbassängen 30 cm. Plaskbassängen har möjlighet till solskydd."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://mariestad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-mariestads-kommun/ekuddens-utebassanger/om-ekuddens-utebassanger",
@@ -52165,6 +52212,32 @@
   },
   {
     "id": "melonenbadet",
+    "visitPages": [
+      {
+        "url": "https://gotlandshem.se/kontakt/sa-funkar-det/for-dig-som-ar-hyresgast/vara-badpooler/",
+        "title": "Visa hyresavtal för fri entré",
+        "selector": "main h1",
+        "requiredText": "^Våra badpooler$",
+        "rules": [
+          {
+            "selector": "main p:contains('uppvisande av hyresavtal')",
+            "pattern": "^Här badar alla Gotlandshems hyresgäster gratis mot uppvisande av hyresavtal[.] Det mest praktiska är att du loggar in på Mina sidor i mobilen och visar ditt hyresavtal i entrén till badet[.]$",
+            "text": "Gotlandshems hyresgäster går in gratis mot uppvisat hyresavtal, till exempel i Mina sidor."
+          }
+        ]
+      },
+      {
+        "url": "https://www.wisbysim.se/start/?ID=551593",
+        "title": "Sommarsimskola på de två utomhusbaden",
+        "rules": [
+          {
+            "selector": "p:contains('fortsättningskurser')",
+            "pattern": "^Det finns både nybörjarkurser och fortsättningskurser[.] Simskola hålls i utomhuspoolerna Melonenbadet och Terra Novabadet[.]$",
+            "text": "Wisby Simsällskap håller sommarsimskola för både nybörjare och fortsättare. Det är en separat kurs."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.wisbysim.se/sida/?ID=551593",
@@ -52226,6 +52299,32 @@
   },
   {
     "id": "terra-novabadet",
+    "visitPages": [
+      {
+        "url": "https://gotlandshem.se/kontakt/sa-funkar-det/for-dig-som-ar-hyresgast/vara-badpooler/",
+        "title": "Visa hyresavtal för fri entré",
+        "selector": "main h1",
+        "requiredText": "^Våra badpooler$",
+        "rules": [
+          {
+            "selector": "main p:contains('uppvisande av hyresavtal')",
+            "pattern": "^Här badar alla Gotlandshems hyresgäster gratis mot uppvisande av hyresavtal[.] Det mest praktiska är att du loggar in på Mina sidor i mobilen och visar ditt hyresavtal i entrén till badet[.]$",
+            "text": "Gotlandshems hyresgäster går in gratis mot uppvisat hyresavtal, till exempel i Mina sidor."
+          }
+        ]
+      },
+      {
+        "url": "https://www.wisbysim.se/start/?ID=551593",
+        "title": "Sommarsimskola på de två utomhusbaden",
+        "rules": [
+          {
+            "selector": "p:contains('fortsättningskurser')",
+            "pattern": "^Det finns både nybörjarkurser och fortsättningskurser[.] Simskola hålls i utomhuspoolerna Melonenbadet och Terra Novabadet[.]$",
+            "text": "Wisby Simsällskap håller sommarsimskola för både nybörjare och fortsättare. Det är en separat kurs."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.wisbysim.se/sida/?ID=551593",
