@@ -44954,7 +44954,26 @@
   },
   {
     "id": "sankt-jorgen-park-spa",
+    "visitPages": [{
+      "url": "https://www.sanktjorgenpark.se/paket/day-bliss",
+      "title": "Pris för paketet Day Bliss",
+      "selector": "main h1",
+      "requiredText": "^Day Bliss$",
+      "rules": [{
+        "selector": "main span.label",
+        "pattern": "^Fr 750 sek/gäst$",
+        "text": "Dagspapaketet Day Bliss med Pool Club, sparitual och frukost eller lunch annonseras från 750 kr per gäst. Slutpris och tider visas vid bokning."
+      }]
+    }],
     "spaAmenityPages": [
+      {
+        "url": "https://www.sanktjorgenpark.se/paket/pool-club-daypass",
+        "selector": "main p:contains('I Garden Café kan du handla mat och dryck')",
+        "keys": ["cafe"],
+        "evidence": {
+          "cafe": "^Ja! I Garden Café kan du handla mat och dryck att njuta av i våra poolområden[.] På sommaren öppnar även poolbaren[.]$"
+        }
+      },
       {
         "url": "https://www.sanktjorgenpark.se/paket/day-bliss",
         "keys": [
@@ -51443,6 +51462,11 @@
             "selector": ".wpb_wrapper:has(>h3:contains(\"En plats för avkoppling och harmoni\")) > p",
             "pattern": "^[–-] Utomhuspool som är 38 grader varm under vintern och något svalare under sommaren$",
             "text": "Utomhuspoolen håller 38 °C på vintern och är något svalare på sommaren."
+          },
+          {
+            "selector": ".wpb_wrapper:has(>h3:contains('En plats för avkoppling och harmoni')) > p",
+            "pattern": "ingår lån av tofflor, morgonrock i frotté och handduk",
+            "text": "Tofflor, morgonrock och handduk ingår i spabesöket."
           }
         ]
       },
@@ -51458,6 +51482,17 @@
             "text": "Paketet Dagspa & frukost anger spatid 09.00–10.30. Se bokningen för tillgängliga datum."
           }
         ]
+      },
+      {
+        "url": "https://www.lovik.se/erbjudanden/dagspa/",
+        "title": "Pris för dagspa med frukost",
+        "selector": "h1",
+        "requiredText": "^Dagspa på Villa Lovik$",
+        "rules": [{
+          "selector": ".wpb_wrapper > h3",
+          "pattern": "^Dagspa med frukost från 295 kr/person$",
+          "text": "Dagspa med frukost från 295 kr per person. Kontrollera datum och slutpris vid bokning."
+        }]
       }
     ],
     "spaAmenityPages": [
@@ -53290,6 +53325,7 @@
     ],
     "spaDayHours": {
       "selector": "[data-id=\"2b1ed72c\"]",
+      "publicBooking": true,
       "week": [
         {
           "from": 0,
@@ -53317,7 +53353,7 @@
           "pattern": "^Söndag\\s*:?\\s*(\\d{1,2}[.:]\\d{2}\\s*(?:[-–]|till)\\s*\\d{1,2}[.:]\\d{2})"
         }
       ],
-      "match": "Öppettider:"
+      "match": "Förbokning krävs"
     },
     "groups": [
       {
@@ -53334,6 +53370,35 @@
             "selector": "[data-id=\"2b1ed72c\"] p",
             "pattern": "^Observera även att vi har begränsad tillgänglighet till hjälpmedel vid funktionsvariationer[.]$",
             "text": "Spaet har begränsad tillgång till hjälpmedel. Kontakta anläggningen inför ditt besök om du behöver hjälpmedel."
+          }
+        ]
+      },
+      {
+        "url": "https://orbaden.se/spa/spapaket/dagspa/",
+        "title": "Priser och badvillkor på Orbaden",
+        "selector": "[data-id='28bfb4f1'] h2, [data-id='28bfb4f1'] h3",
+        "requiredText": "^ENKEL SPAENTRÉ$",
+        "rules": [
+          {
+            "selector": "[data-id='28bfb4f1'] [data-id='2bfbdfa'] p",
+            "lineCount": 2,
+            "pattern": "^PRIS VARDAG: 495 SEK PRIS HELG: 595 SEK$",
+            "text": "Enkel spaentré kostar 495 kr på vardagar och 595 kr på helger."
+          },
+          {
+            "selector": "[data-id='28bfb4f1'] [data-id='6496a067'] p",
+            "pattern": "^Barn tom 13 år 250 SEK [(]gäller under särskilda barntider[)]$",
+            "text": "Enkel spaentré för barn till och med 13 år kostar 250 kr under särskilda barntider."
+          },
+          {
+            "selector": "[data-id='2b1ed72c'] p",
+            "pattern": "^Vid -15°C eller kraftig blåst stängs våra utepooler[.]$",
+            "text": "Utepoolerna stängs vid −15 °C eller kraftig blåst."
+          },
+          {
+            "selector": "[data-id='249c9011'] p",
+            "pattern": "Flyt i vår 35-gradiga mineralsaltpool",
+            "text": "Mineralsaltpoolen håller 35 °C."
           }
         ]
       }
@@ -56486,8 +56551,14 @@
       }
     ],
     "hoursUrl": "https://nynashavsbad.se/sv/oppettider",
+    "hoursCalendarUrl": "https://nynashavsbad.se/sv/spa-bad",
     "spaDayHours": {
       "match": "Havsbadet",
+      "publicBooking": true,
+      "publicBookingProof": {
+        "selector": "main a[href='https://snh-bookyourstay.bookyourstay.eu/booking/11639/seating']",
+        "marker": "Boka dagspa"
+      },
       "selector": "p",
       "week": [
         {
@@ -56849,6 +56920,29 @@
   },
   {
     "id": "hotel-1622-spa",
+    "visitPages": [{
+      "url": "https://www.hotel1622.se/sv/dagspa",
+      "title": "Priser för dagspa med måltid",
+      "selector": "h1",
+      "requiredText": "SPA från morgon till kväll",
+      "rules": [
+        {
+          "selector": ".articleTemplate_BlockContent > p",
+          "pattern": "^Morgonstund har guld i mund!.*[(]fr[.] 700 SEK[)][.]$",
+          "text": "Dagspa med frukost från 700 kr. Kontrollera lediga tider och slutpris för ditt datum."
+        },
+        {
+          "selector": ".articleTemplate_BlockContent > p",
+          "pattern": "^För dig som bara vill komma och njuta i vårt spa.*[(]fr[.] 700 SEK[)][.]$",
+          "text": "Dagspa med lunch från 700 kr. Kontrollera lediga tider och slutpris för ditt datum."
+        },
+        {
+          "selector": ".articleTemplate_BlockContent > p",
+          "pattern": "^Njut av en eftermiddag med vattnets helande kraft.*[(]fr[.] 1150 SEK[)][.]$",
+          "text": "Dagspa med trerättersmiddag från 1 150 kr."
+        }
+      ]
+    }],
     "spaAmenityPages": [
       {
         "url": "https://www.hotel1622.se/sv/spa",
@@ -56951,7 +57045,27 @@
   },
   {
     "id": "akersberg-andrum-spa",
+    "visitPages": [{
+      "url": "https://akersberg.se/andrum/",
+      "title": "Bokningsvillkor för Andrum Spa",
+      "selector": "main h1",
+      "requiredText": "^Tid för stillhet$",
+      "rules": [{
+        "selector": "main [data-id='544791ad'] p",
+        "lineCount": 2,
+        "pattern": "^Slottiden kl[.] 15-19 prioriteras till konferensgäster, lediga platser släpps i mån av plats[.] 4h spa ingår alltid, i den tiden ska man även göra sig iordning och duscha[.]",
+        "text": "Spaentrén gäller fyra timmar, inklusive tid för ombyte och dusch. Slottiden 15.00–19.00 prioriteras för konferensgäster; övriga kan boka i mån av plats."
+      }]
+    }],
     "spaAmenityPages": [
+      {
+        "url": "https://akersberg.se/mat-dryck/bistron/",
+        "selector": "main p:contains('Mat och alkohol serveras från')",
+        "keys": ["cafe"],
+        "evidence": {
+          "cafe": "^Mat och alkohol serveras från 11:00 på Andrum Spa$"
+        }
+      },
       {
         "url": "https://akersberg.se/spa-skane/",
         "keys": [

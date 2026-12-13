@@ -216,6 +216,22 @@ function parseSpaDayHours($, venue, source, today, accessPage) {
     if (reviewedThrough && !intervals) throw new Error("Missing reviewed spa exception on " + from);
     if (intervals) exceptions.push({ from, to, label: spec.label, kind: spec.kind, intervals });
   }
+  if (venue.id === "nynas-havsbad-spa" && today <= "2027-04-11") {
+    // The operator's December edition specifies these Sundays but does
+    // not print a year. They align with 2027, never a rolling season rule.
+    const url = "https://nynashavsbad.se/sv/oppettider";
+    const title = $("main h4").filter((_, x) => normal($(x).text()) === "ÖPPETTIDER");
+    const seasonalSunday = /^Perioden 17 januari\s*[-–]\s*11 april stänger Receptionen och Havsbadet 16 på söndagar och restaurangen stänger kl 12 på söndagen[.]$/u;
+    if (source.url !== url || $('link[rel="canonical"]').attr("href") !== url || title.length !== 1 ||
+        lines($, $("main .cms-text-content > p")).filter(row => seasonalSunday.test(row)).length !== 1) {
+      throw new Error("Missing the reviewed Nynäs Havsbad Sunday edition");
+    }
+    const sunday = hours[0].week[6];
+    if (sunday?.length !== 1 || sunday[0].start >= 960) throw new Error("Unrecognized Nynäs Havsbad Sunday hours");
+    for (let date = "2027-01-17"; date <= "2027-04-11"; date = addDays(date, 7)) {
+      if (date >= today) addOverride(exceptions, hours[0], date, [{ ...sunday[0], end: Math.min(sunday[0].end, 960) }]);
+    }
+  }
   const proof = venue.spaDayHours.publicBookingProof;
   if (proof && (!accessPage || accessPage("link[rel=canonical]").attr("href") !== venue.hoursCalendarUrl ||
     !lines(accessPage, accessPage(proof.selector)).some(row => row.includes(proof.marker)))) {

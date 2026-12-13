@@ -71,12 +71,25 @@ test("Blommenhof does not apply hotel guest hours to public day spa", () => {
 });
 
 test("Nynäs Havsbad publishes Mon-Thu 13-20, Fri 09-20, Sat 09-22, Sun 09-20", () => {
-  const html = `<p>Havsbadet</p><p>Mån–tor: 13–20</p><p>Fre: 9–20</p><p>Lördag: 9–22</p><p>Söndag: 9–20</p>`;
-  const section = read("nynas-havsbad-spa", html);
-  assert.deepEqual(weekOf(section)[0], [{ start: 780, end: 1200 }]);
-  assert.deepEqual(weekOf(section)[4], [{ start: 540, end: 1200 }]);
-  assert.deepEqual(weekOf(section)[5], [{ start: 540, end: 1320 }]);
-  assert.deepEqual(weekOf(section)[6], [{ start: 540, end: 1200 }]);
+  const html = `<link rel="canonical" href="https://nynashavsbad.se/sv/oppettider"><main><h4>ÖPPETTIDER</h4>`
+    + `<p>Havsbadet</p><p>Mån–tor: 13–20</p><p>Fre: 9–20</p><p>Lördag: 9–22</p><p>Söndag: 9–20</p>`
+    + `<div class="cms-text-content"><p>Perioden 17 januari- 11 april stänger Receptionen och Havsbadet 16 på söndagar och restaurangen stänger kl 12 på söndagen.</p></div></main>`;
+  const access = `<link rel="canonical" href="https://nynashavsbad.se/sv/spa-bad"><main>`
+    + `<a href="https://snh-bookyourstay.bookyourstay.eu/booking/11639/seating">Boka dagspa</a></main>`;
+  const venue = byId("nynas-havsbad-spa");
+  const parse = (page,time=today) => parseRegistered(venue, page, undefined, time, stamp, undefined, undefined, access).sections[0];
+  const section = parse(html);
+  const booked = (start,end) => [{start,end,restricted:true,publicBookable:true}];
+  assert.deepEqual(weekOf(section)[0], booked(780,1200));
+  assert.deepEqual(weekOf(section)[4], booked(540,1200));
+  assert.deepEqual(weekOf(section)[5], booked(540,1320));
+  assert.deepEqual(weekOf(section)[6], booked(540,1200));
+  assert.equal(section.exceptions.length,13);
+  assert.deepEqual(section.exceptions[0].intervals,booked(540,960));
+  assert.equal(section.exceptions[0].from,"2027-01-17");
+  assert.equal(section.exceptions.at(-1).to,"2027-04-11");
+  assert.equal(parse(html,"2027-04-12").exceptions.length,0);
+  assert.throws(()=>parse(html.replace("11 april","18 april")),/Nynäs Havsbad Sunday edition/u);
 });
 
 test("Strana Ocean Spa publishes the footer hours Mon-Thu 11-18, Fri 11-21, Sat 09-21, Sun 09-18", () => {
