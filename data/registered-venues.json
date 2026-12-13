@@ -65531,6 +65531,31 @@
   },
   {
     "id": "borgholms-kallbadhus",
+    "visitPages": [
+      {
+        "url": "https://www.borgholm.se/boka-sport-fritid/",
+        "title": "Praktiskt vid bastubokning och kallbad",
+        "selector": ".pinboard-section:has(>h2:contains(\"Boka Kallbadhuset\")) > h2",
+        "requiredText": "^Boka Kallbadhuset$",
+        "rules": [
+          {
+            "selector": ".pinboard-section:has(>h2:contains(\"Boka Kallbadhuset\")) li",
+            "pattern": "Bastun är inte uppvärmd utan du startar den och det tar cirka 30 minuter för den att bli varm",
+            "text": "Bastun är kall när du kommer. Starta den själv och räkna med omkring 30 minuters uppvärmning."
+          },
+          {
+            "selector": ".pinboard-section:has(>h2:contains(\"Boka Kallbadhuset\")) li",
+            "pattern": "Du kan göra en direktbokning, men det kan dröja cirka 15 minuter innan pinkoden fungerar i kortläsaren",
+            "text": "Efter direktbokning kan bastuns kod ta omkring 15 minuter att aktiveras."
+          },
+          {
+            "selector": ".pinboard-section:has(>h2:contains(\"Boka Kallbadhuset\")) p",
+            "pattern": "Det finns toalett och sommartid även dusch utomhus",
+            "text": "Det finns toalett och en utomhusdusch som är öppen sommartid."
+          }
+        ]
+      }
+    ],
     "name": "Borgholms kallbadhus",
     "operator": "Borgholms kommun",
     "municipalityCode": "0885",
