@@ -264,7 +264,18 @@
         "text": "Aktivitetsbassängen har höj- och sänkbar botten och är 90–120 centimeter djup."
       }]
     }],
-    "amenitiesPages": [{
+    "amenitiesPages": [
+      {
+        "url": "https://karlstad.se/sundstabadet/kurser",
+        "heading": "Babysim Nivå 1 (3-5 månader)",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Babysim sker med utbildad babysiminstruktör i Aktivitetsbassängen där vattnet är behagliga 32[–-]33 grader och djupet cirka 120 cm[.]$"
+        }
+      },
+      {
       "url": "https://karlstad.se/sundstabadet/bada/motionssim",
       "keys": ["classes"],
       "evidence": { "classes": "^Det är i Aktivitetsbassängen vi arrangerar våra vattenträningspass\\b" }
@@ -5734,6 +5745,16 @@
     "poolPanel": "Öjebyns bassänger",
     "amenitiesPages": [
       {
+        "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/",
+        "selector": "main p:contains('Babysim genomförs under sakkunnig ledning')",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Babysim genomförs under sakkunnig ledning men på föräldrarnas ansvar i varmtvatten, vid Hortlax och Öjeby Simhall[.]"
+        }
+      },
+      {
         "url": "https://www.pitea.se/invanare/Fritid-kultur/pitea-simhallar/ojeby-simhall/cafe-och-shop/",
         "keys": ["cafe"],
         "evidence": {"cafe": "^I Öjebyns café finns dricka, kaffe, glass\\b"}
@@ -5929,7 +5950,18 @@
     }],
     "poolDetailsFormat": "pitea",
     "poolPanel": "Hortlax bassäng",
-    "amenitiesPages": [{
+    "amenitiesPages": [
+      {
+        "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/hortlax-simhall/",
+        "selector": "main p:contains('Babysim genomförs under sakkunnig ledning')",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Babysim genomförs under sakkunnig ledning men på föräldrarnas ansvar i varmtvatten, vid Hortlax och Öjeby Simhall[.]"
+        }
+      },
+      {
       "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/hortlax-simhall/",
       "keys": ["cafe"],
       "selector": ".panel:has(a:contains('Hortlax Café och shop')) .panel-body",
@@ -14879,6 +14911,18 @@
   },
   {
     "id": "sjoparksbadet",
+    "amenitiesPages": [
+      {
+        "url": "https://gallivare.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-och-badhus/simskolor-sjoparksbadet",
+        "heading": "Simskolor Sjöparksbadet",
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "^Hos oss på Sjöparksbadet har vi olika typer av simskolor[.]"
+        }
+      }
+    ],
     "name": "Sjöparksbadet",
     "municipalityCode": "2523",
     "operator": "Gällivare kommun",
@@ -28336,6 +28380,20 @@
   },
   {
     "id": "trollabadet",
+    "amenitiesPages": [
+      {
+        "url": "https://www.glimakra.org/trollabadet/",
+        "selector": "ws-text:has(> h1:contains(\"Trollabadet\")) > blockquote:first-of-type",
+        "keys": [
+          "cafe",
+          "divingTower"
+        ],
+        "evidence": {
+          "cafe": "^Sommaröppet friluftsbad med 3 uppvärmda pooler, hopptor[mn], kiosk,",
+          "divingTower": "^Sommaröppet friluftsbad med 3 uppvärmda pooler, hopptor[mn], kiosk,"
+        }
+      }
+    ],
     "name": "Trollabadet",
     "operator": "Östra Göinge kommun",
     "municipalityCode": "1256",
@@ -41368,6 +41426,18 @@
   },
   {
     "id": "bollnas-simhall",
+    "amenitiesPages": [
+      {
+        "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/sporthallar/bollnas-sporthall",
+        "heading": "Bollnäs sporthall",
+        "keys": [
+          "gym"
+        ],
+        "evidence": {
+          "gym": "\\bUtöver detta finns ett fullt utrustat gym med gruppträningssalar[.]$"
+        }
+      }
+    ],
     "amenitiesPage": {
       "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar",
       "keys": ["relaxArea"],
