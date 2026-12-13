@@ -21238,6 +21238,17 @@
     "id": "hammenhogsbadet",
     "visitPages": [
       {
+        "url": "https://www.simrishamn.se/nyheter/nyhetsarkiv/2026-07-01-hammenhogsbadet-haller-stangt-sommaren-2026",
+        "title": "Kommunens besked om stängningen sommaren 2026",
+        "rules": [
+          {
+            "selector": "main h1",
+            "pattern": "^Hammenhögsbadet håller stängt sommaren 2026$",
+            "text": "Hammenhögsbadet öppnade inte under sommaren 2026 på grund av bassängskador och vattenbrist. Det beskedet gäller bara sommaren 2026."
+          }
+        ]
+      },
+      {
         "url": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad",
         "title": "Bassänger på Hammenhögsbadet",
         "selector": "main h1",
@@ -21252,17 +21263,6 @@
             "selector": "#svid12_3712e684197a1f99fdd14859 li:contains('två trampoliner')",
             "pattern": "^En 25-meter lång utomhusbassäng med två trampoliner samt en separat undervisningsdel[.]$",
             "text": "25-metersbassängen har två trampoliner. Undervisningsdelen är separat."
-          }
-        ]
-      },
-      {
-        "url": "https://www.simrishamn.se/nyheter/nyhetsarkiv/2026-07-01-hammenhogsbadet-haller-stangt-sommaren-2026",
-        "title": "Kommunens besked om stängningen sommaren 2026",
-        "rules": [
-          {
-            "selector": "main h1",
-            "pattern": "^Hammenhögsbadet håller stängt sommaren 2026$",
-            "text": "Hammenhögsbadet öppnade inte under sommaren 2026 på grund av bassängskador och vattenbrist. Det beskedet gäller bara sommaren 2026."
           }
         ]
       }
@@ -66256,6 +66256,24 @@
     "visitPages": [
       {
         "url": "https://www.vimmerbystadshotell.se/spa/faq",
+        "title": "Betalning och träning för dagspagäster",
+        "selector": "h1",
+        "requiredText": "Vanliga frågor & svar om Vimmerby Stadshotell Spa",
+        "rules": [
+          {
+            "selector": "span:contains('Betalning av dagspa sker vid ankomst')",
+            "pattern": "^Betalning av dagspa sker vid ankomst och vi accepterar kort och Swish[.]",
+            "text": "Dagspa betalas vid ankomst med kort eller Swish."
+          },
+          {
+            "selector": "span:contains('ett lokalt gym som ligger 150 meter från hotellet')",
+            "pattern": "^Ja! I alla våra spapaket ingår inträde till Träningshuset, ett lokalt gym som ligger 150 meter från hotellet[.]$",
+            "text": "Spapaketen inkluderar inträde till Träningshuset, cirka 150 meter från hotellet."
+          }
+        ]
+      },
+      {
+        "url": "https://www.vimmerbystadshotell.se/spa/faq",
         "title": "Åldersgränser och drop-in på spaet",
         "rules": [
           {
@@ -66308,9 +66326,11 @@
     ],
     "pools": [
       {
-        "name": "Inomhuspool",
+        "name": "Stilla inomhuspool",
         "kind": "leisure"
-      }
+      },
+      {"name":"Bubbelpool","kind":"leisure"},
+      {"name":"Iskallbad","kind":"leisure"}
     ],
     "amenities": [
       "relaxArea"
@@ -66395,6 +66415,19 @@
   {
     "id": "badhotellet-tranas-spa",
     "visitPages": [
+      {
+        "url": "https://badhotellet.com/valkommen-till-badhotellet/",
+        "title": "Åldersgräns och tider för badtunnorna",
+        "selector": "html:has(head link[rel=canonical][href='https://badhotellet.com/valkommen-till-badhotellet/']) p:contains('samtliga ytor och pooler')",
+        "requiredText": "^I vårt SPA har vi 15-års gräns[.]",
+        "rules": [
+          {
+            "selector": "p:contains('samtliga ytor och pooler')",
+            "pattern": "^I vårt SPA har vi 15-års gräns[.] Detta gäller samtliga ytor och pooler[.] [(]undantag under utvalda datum på lov[)]$",
+            "text": "Ordinarie åldersgräns i spaets alla pooler och ytor är 15 år. Utvalda lovdatum har egna villkor."
+          }
+        ]
+      },
       {
         "url": "https://badhotellet.com/dagspapaket/",
         "title": "Pensionärsspa enbart på tisdagar",
