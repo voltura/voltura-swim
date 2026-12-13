@@ -13361,5 +13361,32 @@
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       }
     }
+  ],
+  "varbergs-kusthotell-spa": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Varbergs_kusthotell_2018.jpg/960px-Varbergs_kusthotell_2018.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Varbergs_kusthotell_2018.jpg",
+      "publisher": "Greger Ravik / Wikimedia Commons",
+      "caption": "Varbergs Kusthotell sett från strandpromenaden (2018)",
+      "cover": false,
+      "license": {
+        "name": "CC BY 2.0",
+        "url": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    }
+  ],
+  "badhotellet-tranas-spa": [
+    {
+      "url": "https://live.staticflickr.com/65535/52377184027_de011f1530_b.jpg",
+      "preview": "https://live.staticflickr.com/65535/52377184027_de011f1530_n.jpg",
+      "source": "https://www.flickr.com/photos/tranasbildarkiv/52377184027",
+      "publisher": "Tranås Bildarkiv",
+      "caption": "Badhotellet i Tranås, historisk exteriör (odaterad)",
+      "cover": false,
+      "license": {
+        "name": "Public Domain Mark 1.0",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    }
   ]
 }

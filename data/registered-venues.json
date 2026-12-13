@@ -47812,7 +47812,8 @@
     "pools": [
       {
         "name": "Tre uppvärmda utomhusbad",
-        "kind": "leisure"
+        "kind": "leisure",
+        "quantity": 3
       }
     ],
     "amenities": [
