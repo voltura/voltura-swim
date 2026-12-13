@@ -1181,6 +1181,16 @@
     "format": "karlsrobadet",
     "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/",
     "hoursUrl": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/oppettider/",
+    "poolTemperatures": {
+      "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/aventyrsbadet/",
+      "selector": "main li",
+      "approximate": true,
+      "splitSentences": true,
+      "prefixes": {
+        "Bubbelpoolerna": "Bubbelpoolerna: ca",
+        "Äventyrsbadet": "Äventyrsbadet: ca"
+      }
+    },
     "pools": [
       {
         "name": "25-metersbassängen",
@@ -1211,6 +1221,10 @@
           34,
           34
         ]
+      },
+      {
+        "name": "Bubbelpoolerna",
+        "kind": "leisure"
       }
     ],
     "amenities": [
@@ -12395,11 +12409,13 @@
     "pools": [
       {
         "name": "Stora bassängen",
-        "kind": "leisure"
+        "kind": "leisure",
+        "length": 16
       },
       {
         "name": "Barnbassäng",
-        "kind": "leisure"
+        "kind": "leisure",
+        "length": 8
       }
     ],
     "visit": {
@@ -28863,7 +28879,22 @@
     "directory": "https://www.bjuv.se/kultur-och-fritid/sim--och-badanlaggningar.html",
     "address": "Bangatan 14",
     "district": "Bjuv",
-    "pools": [{ "name": "Utomhusbassäng" }],
+    "pools": [
+      {
+        "name": "Simbassäng",
+        "kind": "lap",
+        "length": 50
+      },
+      {
+        "name": "Undervisningsbassäng",
+        "kind": "teaching",
+        "length": 17.5
+      },
+      {
+        "name": "Barnbassäng",
+        "kind": "leisure"
+      }
+    ],
     "closedPattern": "Friluftsbadet har stängt för säsongen",
     "photoSources": [{
       "url": "https://www.bjuv.se/om-bjuv.se/nyhetsarkiv/artiklar/2022-04-01-hogre-staket-runt-friluftsbadet-ska-oka-sakerheten.html",
@@ -31242,6 +31273,10 @@
       {
         "name": "Barnbassäng",
         "length": 12,
+        "kind": "leisure"
+      },
+      {
+        "name": "Bubbelpool",
         "kind": "leisure"
       }
     ],
