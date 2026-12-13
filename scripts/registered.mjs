@@ -12973,7 +12973,49 @@ function parsePoolHoursByHeading($, venue, source, today) {
   return { hours, exceptions };
 }
 
-function parseArjang($, _venue, source) {
+function arjangChristmas($, source, today, group, prior) {
+  if (today > "2027-01-06") return [];
+  const title = "#svid12_1f815e8318fa417be2bfc16";
+  const marker = $(title + " strong").filter((_, x) => normal($(x).text()) === "Julens öppetider:");
+  if (!marker.length) {
+    if (prior?.exceptions?.some(row => row.from >= today && row.from >= "2026-12-23" &&
+        row.to <= "2027-01-06" && row.label === group.label)) throw new Error("Missing Årjäng Christmas timetable");
+    return [];
+  }
+  const canonical = $('link[rel="canonical"]').attr("href");
+  const edition = $("time[datetime]").toArray().map(x => $(x).attr("datetime")).filter(x => /^2026-12-\d{2}$|^2027-01-0[1-6]$/u.test(x));
+  if (!canonical || new URL(canonical, source.url).href !== source.url || marker.length !== 1 || edition.length !== 1) {
+    throw new Error("Missing exact Årjäng Christmas edition");
+  }
+  const block = marker.closest(title).next("#svid12_584571dc19d04972768608b");
+  const rows = lines($, block.find("> .sv-text-portlet-content > p.font-normal"));
+  const exceptions = [];
+  let last = "";
+  for (const row of rows) {
+    const [, d, m, raw] = /^(\d{1,2})\/(12|1):\s+(.+)$/u.exec(row) ?? [];
+    const date = d && dateOf(d + "/" + m, today, m === "12" ? 2026 : 2027);
+    if (!date || date < "2026-12-23" || date > "2027-01-06" || date <= last) throw new Error("Invalid Årjäng Christmas date");
+    last = date;
+    const value = /^stängt$/iu.test(raw) ? "" : raw;
+    const partPattern = /(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})\s*\((Alla badar|Morgonsim|Funktionsvarierad, rehabträning, pensionär)\)/giu;
+    const parts = [...value.matchAll(partPattern)];
+    if (value.replace(partPattern, "").trim()) throw new Error("Unrecognized Årjäng holiday access rules");
+    const intervals = parts.map(([, clocks, audience]) => {
+      const window = clockRanges(clocks);
+      if (window?.length !== 1) throw new Error("Invalid Årjäng Christmas swim window");
+      if (audience.toLowerCase() === "alla badar") return window[0];
+      return { ...window[0], note: audience, ...(audience.toLowerCase().startsWith("funktionsvarierad") && { restricted: true }) };
+    });
+    if (intervals.some((interval, i) => i && intervals[i - 1].end > interval.start)) throw new Error("Overlapping Årjäng holiday intervals");
+    addOverride(exceptions, group, date, intervals);
+  }
+  if (exceptions.length !== 13 || exceptions[0].from !== "2026-12-23" || last !== "2027-01-06") {
+    throw new Error("Incomplete Årjäng Christmas timetable");
+  }
+  return exceptions;
+}
+
+function parseArjang($, _venue, source, today, _supporting, previous) {
   const week = emptyWeek();
   let day = -1;
   for (const row of lines($, $("main"))) {
@@ -12991,7 +13033,8 @@ function parseArjang($, _venue, source) {
   }
   if (week.slice(0, 6).some(value => value === null)) throw new Error("Incomplete Årjäng swimming schedule");
   week[6] ??= [];
-  return { hours: [makeGroup({ label: "Simhall", kind: "swim" }, week, source)] };
+  const group = makeGroup({ label: "Simhall", kind: "swim" }, week, source);
+  return { hours: [group], exceptions: arjangChristmas($, source, today, group, previous) };
 }
 
 function horbyHolidayStatusRequired(today) {
