@@ -1221,6 +1221,21 @@ function parseGavleOpeningLists($, venue, source, today) {
     }
     return group;
   });
+  if (venue.id === "fjarran-hojderbadet-utomhus") {
+    const edition = lines($, $("main p, main span")).map(row => row.match(/^Uppdaterades:\s+\d{1,2} \p{L}+ (20\d{2})$/u)?.[1]).find(Boolean);
+    const season = lines($, $("main li")).find(row => row.startsWith("Utomhusbadet har öppet "));
+    const match = season?.match(/^Utomhusbadet har öppet (\p{L}+) (\d{1,2} \p{L}+)\s*[-–]\s*(\p{L}+) (\d{1,2} \p{L}+)[.]?$/u);
+    const from = edition && match && dateOf(match[2], today, Number(edition));
+    const to = edition && match && dateOf(match[4], today, Number(edition));
+    if (!from || !to || to <= from || to > addDays(from, 160) || weekdays[weekday(from)] !== match[1] ||
+        weekdays[weekday(to)] !== match[3] || hours.length !== 1) throw new Error("Missing dated Fjärran outdoor season");
+    hours[0].validFrom = from;
+    hours[0].validTo = to;
+    const closed = today > to && heading($, "^Utomhusbad\\s*[-–]\\s*Stängt!?$").length &&
+      hours[0].week.every(day => day?.length === 0);
+    return { hours, exceptions: exceptions.filter(item => item.from >= from && item.to <= to),
+      ...(closed && { closure: { from: addDays(to, 1), url: source.url, text: "Stängt för säsongen" } }) };
+  }
   return { hours, exceptions };
 }
 
