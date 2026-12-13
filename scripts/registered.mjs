@@ -3760,7 +3760,8 @@ function parseFramnasbadet($, _venue, source, today) {
 }
 
 function retainSwedishChristmas(exceptions, prior, source, today, firstDay, hours) {
-  if (exceptions.length || prior?.sources?.hours?.url !== source.url) return { exceptions };
+  const sourceHold=exceptions.length===1 && exceptions[0].unconfirmed && !exceptions[0].label && !exceptions[0].kind;
+  if (exceptions.length && !sourceHold || prior?.sources?.hours?.url !== source.url) return { exceptions };
   const month=today.slice(5,7);
   const year=Number(today.slice(0,4))-(month==="01"?1:0);
   const from=year+"-12-"+firstDay, to=(year+1)+"-01-06";
@@ -3772,6 +3773,10 @@ function retainSwedishChristmas(exceptions, prior, source, today, firstDay, hour
     group.source=old?.source ?? prior.sources.hours;
   }
   return {exceptions:retained,hoursSource:prior.sources.hours};
+}
+
+function januaryChristmasHold(today) {
+  return [{from:today,to:today.slice(0,4)+"-01-06",unconfirmed:true}];
 }
 
 function isChristmasPublicationWindow(today) {
@@ -3786,7 +3791,7 @@ function mariestadsChristmas($, today, hours) {
   if (!button.length) return [];
   const id = button.attr("aria-controls");
   const edition = normal($("body").text()).match(/Uppdaterad:\s*\d{1,2}\s+december\s+(20\d{2})\b/iu);
-  if (!edition && today.slice(5,7)==="01") return [];
+  if (!edition && today.slice(5,7)==="01") return januaryChristmasHold(today);
   if (button.length !== 1 || !/^[a-z0-9_]+$/iu.test(id ?? "") || !edition) throw Error("Missing Mariestad holiday edition");
   const year = Number(edition[1]);
   if (today > (year + 1) + "-01-06") return [];
@@ -9147,7 +9152,7 @@ function metropoolenChristmas($, source, today, swim) {
     normal($(x).text()) === "Avvikande öppettider jul och nyår");
   if (!section.length) return [];
   const edition = normal($("body").text()).match(/Senast granskad\s+\d{1,2}\s+december\s+(20\d{2})\b/iu);
-  if (!edition && today.slice(5,7)==="01") return [];
+  if (!edition && today.slice(5,7)==="01") return januaryChristmasHold(today);
   // Avesta serves www requests directly, while canonical links omit www.
   const link = $('link[rel=canonical]').attr("href");
   const actual = link && new URL(link, source.url);
@@ -9168,7 +9173,8 @@ function metropoolenChristmas($, source, today, swim) {
     const expected=new Set([year+"-12-23",year+"-12-24",year+"-12-25",year+"-12-31",(year+1)+"-01-01",(year+1)+"-01-06"]);
     if (!expected.has(date) || dates.has(date)) throw Error("Ambiguous Metropoolen holiday date");
     dates.add(date);
-    const windows=text && clockRanges(text);
+    if (!/^(?:stängt|\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})$/iu.test(text ?? "")) throw Error("Ambiguous Metropoolen holiday hours");
+    const windows=clockRanges(text);
     if (!windows || windows.length>1) throw Error("Ambiguous Metropoolen holiday hours");
     if (!windows.length) addOverride(exceptions,{},date,[]);
     else {
@@ -9604,7 +9610,7 @@ function vellingeIngelstadChristmas($, source, today, swim) {
   if (!heading.length) return [];
   const updated = $("main time[datetime]").first().attr("datetime")?.slice(0, 10);
   const edition = updated?.match(/^(20\d{2})-12-\d{2}$/u);
-  if (!edition && today.slice(5,7)==="01") return [];
+  if (!edition && today.slice(5,7)==="01") return januaryChristmasHold(today);
   const canon = $('link[rel=canonical]').attr("href");
   if (!edition || !canon || new URL(canon, source.url).href !== source.url ||
       heading.length !== 1 || block.length !== 1) throw Error("Unverified Västra Ingelstad holiday edition");

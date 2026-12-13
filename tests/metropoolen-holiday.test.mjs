@@ -33,3 +33,16 @@ test("Retain exact holiday rows and their timestamps on disappearance",()=>{
   assert.deepEqual(hoursFor(retained,retained.hours[0],"2027-01-01"),[]);
   assert.equal(run(missing,"2027-01-07",prior).exceptions.length,0);
 });
+
+test("A January CMS update cannot certify regular holiday hours on cold starts",()=>{
+  const html=page.replace("11 december 2026","1 januari 2027");
+  const noPrior=run(html,"2027-01-01");
+  assert.equal(hoursFor(noPrior,noPrior.hours[0],"2027-01-01"),null);
+  const prior=run(page,"2026-12-13");
+  const restored=run(html,"2027-01-01",prior);
+  assert.deepEqual(hoursFor(restored,restored.hours[0],"2027-01-01"),[]);
+});
+
+test("Metropoolen does not recast a group-only interval as public swim",()=>{
+  assert.throws(()=>run(page.replace("06:00-09:00","06:00-09:00 (skolbad)"),"2026-12-13"),/Ambiguous Metropoolen holiday hours/);
+});

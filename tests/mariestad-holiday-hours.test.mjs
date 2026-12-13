@@ -37,3 +37,12 @@ test("Retain exact holiday rows and their timestamps on disappearance",()=>{
   assert.deepEqual(hoursFor(retained,retained.hours[0],"2026-12-27"),[]);
   assert.equal(parse(missing,"2027-01-07",prior).exceptions.length,0);
 });
+
+test("A January CMS update cannot certify regular holiday hours on cold starts",()=>{
+  const html=page.replace("11 december 2026","1 januari 2027");
+  const noPrior=parse(html,"2027-01-01");
+  assert.equal(hoursFor(noPrior,noPrior.hours[0],"2027-01-01"),null);
+  const prior=parse(page,"2026-12-13");
+  const restored=parse(html,"2027-01-01",prior);
+  assert.deepEqual(hoursFor(restored,restored.hours[0],"2027-01-01"),[]);
+});
