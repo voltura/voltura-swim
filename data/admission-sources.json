@@ -1149,7 +1149,20 @@
         "Pris",
         "Lågpris"
       ],
-      "priceRows": "^Vuxen 18[+](?:$|\\s|[–-])",
+      "priceRows": "^(?:Vuxen 18[+](?:$|\\s|[–-])|Barn [03]-[0-9]+ år.*Familjedag)",
+      "requiredPriceRows": 5,
+      "retainLastGoodOnFailure": true
+    }
+  ],
+  "djupadalsbadet-utomhus": [
+    {
+      "url": "https://www.djupadalsbadet.se/priser-och-oppettider/aventyr-motion--utomhusbad.html#h-EngangsentreUtomhusbad",
+      "title": "Entré för utomhusbad",
+      "prices": true,
+      "heading": "Engångsentré Utomhusbad",
+      "rows": "tr",
+      "priceColumn": "Pris",
+      "priceRows": "^(?:Barn|Vuxen)",
       "requiredPriceRows": 3,
       "retainLastGoodOnFailure": true
     }
