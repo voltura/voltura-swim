@@ -4,6 +4,7 @@ import { load } from "cheerio";
 import { extractText } from "unpdf";
 import { addDays, publicHoursFor, weekday } from "../src/availability.ts";
 import { collectSoraPoolTemperatures, hasNamedTemperatureSource, refreshMedleyPoolTemperatures } from "./medley-pool-temperatures.mjs";
+import { collectMunktellScopedFacts } from "./munktell-scoped-facts.mjs";
 import { collectMedleyLanes, solnaMaintenancePool } from "./medley-lanes.mjs";
 import { collectFamilyPoolTemperatures } from "./medley-family-temperatures.mjs";
 import { appendStockholmMedleyPoolNotes, applyStockholmMedleyPoolLengths, collectStockholmMedleyPoolFacts, retainStockholmMedleyPoolNotes } from "./medley-stockholm-pool-facts.mjs";
@@ -1440,6 +1441,10 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
           if (pools.length === 1 && !pools[0].lanes) Object.assign(pools[0], reviewed50mLanes[venue.id]);
         }
         await collectMedleyLanes(updated.sections[0], prior?.sections[0], home, fetchOfficial, trySource, stamp, today);
+        if (venue.id === "munktellbadet") {
+          await collectMunktellScopedFacts(updated.sections[0], prior?.sections[0],
+            (url) => url === factsUrl && facts ? facts : fetchOfficial(url), trySource, stamp);
+        }
         if (venue.id === "tinnerbacksbadet") {
           await collectTinnerbacksbadetMeet(updated.sections[0], prior?.sections[0], today, fetchOfficial, trySource);
         }
