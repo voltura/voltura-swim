@@ -7,6 +7,9 @@ const base = "https://www.medley.se/munktellbadet/";
 const relaxUrl = base + "relax/";
 const barnUrl = base + "bad/";
 const kidsUrl = base + "infor-besoket/";
+const accessUrl = base + "tillganglighetsinformation-munktellbadet/";
+const widthTitle = "Mått på 50-metersbassängen";
+const accessTitle = "Skyltning och toaletter på Munktellbadet";
 const spaName = "Varma källan i River Relax";
 const visitNote = "Barn 0–3 år behöver godkända tättslutande badblöjbyxor. Engångsblöja är inte tillåten.";
 
@@ -25,13 +28,16 @@ function scopedParagraphs(html, url, title, heading) {
 }
 
 export async function collectMunktellScopedFacts(section, previous, fetchOfficial, trySource, stamp) {
-  const [spa, barn, kids] = await Promise.all([
+  const [spa, barn, kids, lap, access] = await Promise.all([
     trySource(relaxUrl, async () => scopedParagraphs(await fetchOfficial(relaxUrl), relaxUrl, "Relax på Munktellbadet", "Varma källan")
       ?.flatMap(row => /River Relax som sedan leder dig ner i vår (\d{2}) grader varma källa[.]/iu.exec(row)?.slice(1) ?? [])),
     trySource(barnUrl, async () => scopedParagraphs(await fetchOfficial(barnUrl), barnUrl, "Bad & upplevelser i Eskilstuna", "Barnplask")
       ?.flatMap(row => /Bassängen har med sin sluttande botten ett djup på 0[–-](0[,.]\d+) meter/iu.exec(row)?.slice(1) ?? [])),
     trySource(kidsUrl, async () => scopedParagraphs(await fetchOfficial(kidsUrl), kidsUrl, "Inför besöket på Munktellbadet")
       ?.some(row => /^Barn \(0[-–]3 år\) måste ha godkända badblöjbyxor på sig som slute[rt] tätt vid midja och ben \(engångsblöja är inte tillåtet\)[.]/iu.test(row))),
+    trySource(barnUrl, async () => scopedParagraphs(await fetchOfficial(barnUrl), barnUrl, "Bad & upplevelser i Eskilstuna")
+      ?.some(row => /\bEn delbar 50\s*[x×]\s*25 m bassäng\b/iu.test(row))),
+    trySource(accessUrl, async () => scopedParagraphs(await fetchOfficial(accessUrl), accessUrl, "Tillgänglighetsinformation Munktellbadet")),
   ]);
   const oldSpa = previous?.pools?.find(pool => pool.name === spaName && pool.temperatureSource?.url === relaxUrl);
   const oldBarn = previous?.pools?.find(pool => pool.name === "Barnplask");
@@ -56,6 +62,26 @@ export async function collectMunktellScopedFacts(section, previous, fetchOfficia
   section.visit ??= { notes: [], links: [] };
   const notes = section.visit.notes.filter(note => note !== visitNote);
   const links = section.visit.links;
+  const oldProof = (url, title) => previous?.visit?.links.some(link => link.url === url && link.title === title);
+  const oldLap = previous?.pools?.filter(pool => pool.kind === "lap" && pool.length === 50) ?? [];
+  const mainPool = section.pools.filter(pool => pool.kind === "lap" && pool.length === 50);
+  if (mainPool.length === 1 && (lap === true || lap === undefined && oldProof(barnUrl, widthTitle) &&
+      oldLap.length === 1 && oldLap[0].width === 25)) {
+    mainPool[0].width = 25;
+    if (!links.some(link => link.url === barnUrl && link.title === widthTitle)) links.push({ url: barnUrl, title: widthTitle });
+  }
+  const accessFacts = [
+    ["Skyltarna till omklädningsrummen har punktskrift.", /^Skyltarna till omklädningsrummet har punktskrift[.]$/iu],
+    ["Tillgängliga toaletter i dam- och herrduscharna har skötbord.", /^Varje RWC i herr-, damduschavdelning är utrustade med skötbord[.]$/iu],
+    ["Det finns tillgänglig toalett vid receptionen.", /^En servering finns i anslutning till reception, samt WC och RWC[.]$/iu],
+  ];
+  for (const [note, pattern] of accessFacts) {
+    const retained = access === undefined && previous?.visit?.notes.includes(note) && oldProof(accessUrl, accessTitle);
+    if ((retained || access?.some(row => pattern.test(row))) && !notes.includes(note)) notes.push(note);
+  }
+  if (accessFacts.some(([note]) => notes.includes(note)) && !links.some(link => link.url === accessUrl && link.title === accessTitle)) {
+    links.push({ url: accessUrl, title: accessTitle });
+  }
   if (newPool && !links.some(x => x.url === relaxUrl)) links.push({ url: relaxUrl, title: "Varma källan i River Relax" });
   if (named.length === 1 && (verifiedDepth || oldDepth) &&
       !links.some(x => x.url === barnUrl && x.title === "Barnplaskets bassängdjup")) {

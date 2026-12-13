@@ -61,3 +61,17 @@ test("Munktell keeps River Relax full- and self-service calendars separate from 
   assert.deepEqual(retained.schedules.map(x => x.checkedAt), [stamp, stamp]);
   assert.ok(retained.schedules.every(x => x.windows.every(w => w.date < date)));
 });
+
+test("Munktell verifies main pool width and accessible visitor equipment independently", async () => {
+  const place = () => ({ ...target(), pools: [{ name: "50 m", kind: "lap", length: 50, lanes: 10 }] });
+  const source = { ...pages,
+    "bad/": page("bad/", "Bad &amp; upplevelser i Eskilstuna", "Simhallen", "Vi har 4 bassänger. En delbar 50x25 m bassäng och två multibassänger med höj- och sänkbar botten."),
+    "tillganglighetsinformation-munktellbadet/": page("tillganglighetsinformation-munktellbadet/", "Tillgänglighetsinformation Munktellbadet", "Till omklädningsrummen", "Skyltarna till omklädningsrummet har punktskrift.") };
+  const verified = place(), retained = place();
+  await collectMunktellScopedFacts(verified, null, async url => source[url.slice(base.length)], use, stamp);
+  assert.deepEqual(verified.pools[0], { name: "50 m", kind: "lap", length: 50, lanes: 10, width: 25 });
+  assert(verified.visit.notes.some(note => note.includes("punktskrift")));
+  await collectMunktellScopedFacts(retained, verified, () => { throw Error("offline"); }, use, "2026-12-14T14:00:00Z");
+  assert.equal(retained.pools[0].width, 25);
+  assert(retained.visit.notes.some(note => note.includes("punktskrift")));
+});
