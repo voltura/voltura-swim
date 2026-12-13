@@ -1,3 +1,4 @@
+import { load } from "cheerio";
 import { normal } from "./stockholm.mjs";
 import { clockRanges, lines, weekdays } from "./swedish-timetable.mjs";
 import { weekday } from "../src/availability.ts";
@@ -14,6 +15,8 @@ const date = (key, year) => {
 };
 const holidayPrefix = "Motionssimning i stora bassängen";
 const legacyHolidayPrefix = "Endast motionssimning i stora bassängen";
+const epiphanyPage = "https://gallivare.se/arkiv/evenemang/2026/2026-12-23-jul-och-nyarsoppet-pa-sjoparksbadet";
+const epiphanyDate = "2027-01-06";
 
 function publishedHoliday($, source, today) {
   const canonical = $('link[rel="canonical"]');
@@ -67,4 +70,30 @@ export function gallivareHoliday($, source, today, prior, hours) {
       text: `${holidayPrefix} kl. ${laps.slice(1).map(time => time.replace(",", ".")).join("–")}.` });
   }
   return { exceptions, notices };
+}
+
+export function gallivareEpiphanyHours(html) {
+  const $ = load(html);
+  const canonical = $("link[rel=canonical]").attr("href");
+  const page = normal($("main").text());
+  if (!canonical || new URL(canonical, epiphanyPage).href !== epiphanyPage ||
+      normal($("main h1").text()) !== "Jul och nyårsöppet på Sjöparksbadet" ||
+      !/23 dec 2026\s*[-‐–]\s*till\s+6 jan 2027/iu.test(page) ||
+      !/Hellebergsvägen\s+2/u.test(page)) throw new Error("Unrecognized Sjöparksbadet holiday event");
+  const exact = lines($, $("main li")).filter(line => /^Trettondag(?:safton|en) 6\/1\b/u.test(line));
+  const intervals = exact.length === 1 && clockRanges(exact[0].replace(/(\d),(\d{2})/gu, "$1:$2"));
+  if (intervals?.length !== 1) throw new Error("Missing exact Sjöparksbadet January 6 hours");
+  return intervals;
+}
+
+export async function collectGallivareEpiphany(section, prior, today, stamp, fetchOfficial, trySource) {
+  if (today < "2026-12-01" || today > epiphanyDate || !section.hours.some(group => group.kind === "swim" && group.label === "Bad")) return;
+  const checked = await trySource(epiphanyPage, async () => gallivareEpiphanyHours(await fetchOfficial(epiphanyPage)));
+  const previous = prior?.sources.status;
+  const isExact = value => value.from === epiphanyDate && value.to === epiphanyDate && value.kind === "swim" && value.label === "Bad";
+  const held = previous?.url === epiphanyPage && previous.checkedAt && prior.exceptions.find(isExact);
+  if (!checked && !held) return;
+  section.exceptions = [...section.exceptions.filter(value => !isExact(value)),
+    checked ? { from: epiphanyDate, to: epiphanyDate, label: "Bad", kind: "swim", intervals: checked } : held];
+  section.sources.status = checked ? { url: epiphanyPage, checkedAt: stamp } : previous;
 }

@@ -15290,6 +15290,12 @@
     "id": "sjoparksbadet",
     "amenitiesPages": [
       {
+        "url": "https://gallivare.se/arkiv/evenemang/2026/2026-12-23-jul-och-nyarsoppet-pa-sjoparksbadet",
+        "selector": "main p:contains('I receptionen finns möjlighet att köpa enklare fika')",
+        "keys": ["cafe"],
+        "evidence": { "cafe": "I receptionen finns möjlighet att köpa enklare fika och dryck[.]$" }
+      },
+      {
         "url": "https://gallivare.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar-och-badhus/simskolor-sjoparksbadet",
         "heading": "Simskolor Sjöparksbadet",
         "keys": [

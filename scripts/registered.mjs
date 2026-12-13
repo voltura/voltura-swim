@@ -84,7 +84,7 @@ import { nayaWinter } from "./naya-winter-access.mjs";
 import { brosarpFamilySpa, brosarpHoliday } from "./brosarp-holiday.mjs";
 import { namdoSeason } from "./namdo-sauna-season.mjs";
 import { upperHouseMaintenance } from "./upper-house-maintenance.mjs";
-import { gallivareHoliday } from "./gallivare-holiday-hours.mjs";
+import { collectGallivareEpiphany, gallivareHoliday } from "./gallivare-holiday-hours.mjs";
 import { collectVannMaintenance } from "./vann-maintenance.mjs";
 import { collectHannabadetHoliday } from "./hannabadet-holiday.mjs";
 import { collectFlenHolidayHours } from "./flen-holiday-hours.mjs";
@@ -20315,6 +20315,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       if (facility && venue.id === "flens-simhall") {
         await collectFlenHolidayHours(facility.sections[0], previousSection, supplementalOpeningPage, today, stamp, fetchOfficial, trySource);
+      }
+      if (facility && venue.id === "sjoparksbadet") {
+        await collectGallivareEpiphany(facility.sections[0], previousSection, today, stamp, fetchOfficial, trySource);
       }
       if (facility && venue.id === "alfta-sim-och-sporthall") {
         await collectAlftaClosure(facility.sections[0], previousSection, today, stamp, fetchOfficial, trySource);
