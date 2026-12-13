@@ -8904,6 +8904,59 @@ function parseBjurholmHours($, _venue, source) {
   return { hours, holidays };
 }
 
+function bjurholmChristmas(venue, html, today, hours) {
+  const $ = load(html);
+  const title = "Simhallens öppettider under jul och nyår";
+  const edition = $("main time.lp-pubdate[datetime]").first().attr("datetime")?.slice(0, 10);
+  const table = $("main table").filter((_, node) => normal($(node).children("caption").text()) === title);
+  if (!heading($, "^" + title + "$").length || table.length !== 1 ||
+      !/^20\d{2}-12-\d{2}$/u.test(edition ?? "") || !Number.isFinite(Date.parse(edition)) || edition > today) {
+    throw new Error("Unrecognized Bjurholm Christmas edition");
+  }
+  const editionYear = Number(edition.slice(0, 4));
+  if (today > (editionYear + 1) + "-01-10") return { exceptions: [], notices: [] };
+  const dateRows = new Map();
+  let date;
+  for (const row of table.find("tr").toArray()) {
+    const cells = $(row).children("th,td");
+    if (cells.length !== 2) throw new Error("Incomplete Bjurholm Christmas row");
+    const first = normal(cells.eq(0).text());
+    const named = first.match(/^(\p{L}+)\s+(\d{1,2})\/(12|1)$/u);
+    if (named) {
+      date = dateOf(first, edition, editionYear + (named[3] === "1" ? 1 : 0));
+      const actual = date && weekdays[(new Date(date).getUTCDay() + 6) % 7];
+      if (!date || actual !== named[1].toLowerCase() || date <= edition || dateRows.has(date) ||
+          !/^Öppet$/u.test(normal(cells.eq(1).text()))) throw new Error("Invalid Bjurholm Christmas date");
+      dateRows.set(date, hours.map(() => []));
+      continue;
+    }
+    const slots = dateRows.get(date);
+    const names = lines($, cells.eq(0));
+    const clocks = lines($, cells.eq(1));
+    if (!slots || !names.length || names.length !== clocks.length) throw new Error("Unpaired Bjurholm Christmas hours");
+    for (const [index, name] of names.entries()) {
+      const group = /^(?:Familjebad|Nyårsbad\b|Julbad\b)/u.test(name) ? 0
+        : name === "Motionssim" ? 1 : name === "Babybad" ? 2 : -1;
+      const interval = clockRanges(clocks[index]);
+      if (group < 0 || interval?.length !== 1) throw new Error("Unrecognized Bjurholm Christmas session");
+      if (group === 2 || name !== hours[group].label) Object.assign(interval[0], { note: name, ...(group === 2 && { restricted: true }) });
+      slots[group].push(interval[0]);
+    }
+  }
+  if (dateRows.size < 2 || [...dateRows.values()].some(slots => !slots.some(group => group.length))) {
+    throw new Error("Missing Bjurholm Christmas sessions");
+  }
+  const exceptions = [];
+  for (const [day, slots] of dateRows) {
+    for (const [index, group] of hours.entries()) {
+      const intervals = slots[index].sort((a, b) => a.start - b.start);
+      if (intervals.some((time, i) => i > 0 && intervals[i - 1].end > time.start)) throw new Error("Overlapping Bjurholm Christmas sessions");
+      addOverride(exceptions, group, day, intervals);
+    }
+  }
+  return { exceptions, notices: [] };
+}
+
 function parseGotlandCalendar($, venue, source, today) {
   const states = new Map($("script").toArray().flatMap(node =>
     [...$(node).text().matchAll(/registerInitialState\('([^']+)',\s*(\{"openHours":.*?)\);/gsu)]
@@ -19347,7 +19400,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     },
     statusRequired: venue.format === "horbyIndoor" ? horbyHolidayStatusRequired(today)
       : venue.format === orkelljungaFormat ? orkelljungaHolidayRelevant(today)
-      : Boolean(venue.exceptionsUrl) && !["datedArenaSkovde", "tanumHorisontHours", "datedUlricehamnSimhall"].includes(venue.format),
+      : Boolean(venue.exceptionsUrl) && !["datedArenaSkovde", "tanumHorisontHours", "datedUlricehamnSimhall", "bjurholmHours"].includes(venue.format),
     ...((timetable.reservationOnly ?? venue.reservationOnly) && { reservationOnly: true }),
     ...(venue.memberSwimming && { memberSwimming: true }),
     schedules: timetable.schedules ?? (venue.schedule ? [{ title: "Bassängschema", url: new URL(venue.schedule, venue.url).href }] : []),
@@ -19445,6 +19498,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
 }
 
 function registeredExceptions(venue, html, today, hours, admissionLead, checkedAt, opening) {
+  if (venue.format === "bjurholmHours" && hours.length) return bjurholmChristmas(venue, html, today, hours);
   if (venue.id === "navet-umea") return navetWinterHours(venue, html, today, hours, opening);
   if (venue.format === "radahallenWeek") return radahallenHolidayHours(html, today, hours);
   if (venue.format === "borgholmHours") return borgholmNotices(venue, html);
