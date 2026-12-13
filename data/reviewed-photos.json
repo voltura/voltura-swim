@@ -739,12 +739,36 @@
       "caption": "Motionsbassängen i Ljungby simhall"
     }
   ],
+  "hammarbadet": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Hammarbadet.jpg/960px-Hammarbadet.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Hammarbadet.jpg",
+      "publisher": "Bulver / Wikimedia Commons",
+      "caption": "Hammarbadets exteriör i Hammarkullen, 2013",
+      "cover": false,
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    }
+  ],
   "lundbybadet": [
     {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Lundbybadet_2016_004.jpg/960px-Lundbybadet_2016_004.jpg",
       "source": "https://commons.wikimedia.org/wiki/File:Lundbybadet_2016_004.jpg",
       "publisher": "Averater / Wikimedia Commons, CC BY 4.0",
       "caption": "Lundbybadets exteriör på Hisingen, 2016"
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lundbybadet_2016_003.jpg/960px-Lundbybadet_2016_003.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Lundbybadet_2016_003.jpg",
+      "publisher": "Averater / Wikimedia Commons",
+      "caption": "Lundbybadet på Hisingen sett från sidan, 2016",
+      "cover": false,
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
     }
   ],
   "lundbybadet-utomhus": [
