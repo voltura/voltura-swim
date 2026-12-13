@@ -1,4 +1,5 @@
 import { skellefteaDaySpa } from "./vana-skelleftea-day-spa.mjs";
+import { borlangeDaySpa } from "./vana-borlange-day-spa.mjs";
 import { normal, parseWeek } from "./stockholm.mjs";
 import { addDays, holidayDates, weekday } from "../src/availability.ts";
 import { weekdays, minutes, clockRanges, dateOf, lines, heading, addOverride, publicHolidays, emptyWeek, makeGroup, poolHoursWithin, fullClock, isoWeekStart, eslovClock } from "./swedish-timetable.mjs";
@@ -215,6 +216,22 @@ function parseSpaDayHours($, venue, source, today, accessPage) {
     if (reviewedThrough && !intervals) throw new Error("Missing reviewed spa exception on " + from);
     if (intervals) exceptions.push({ from, to, label: spec.label, kind: spec.kind, intervals });
   }
+  if (venue.id === "nynas-havsbad-spa" && today <= "2027-04-11") {
+    // The operator's December edition specifies these Sundays but does
+    // not print a year. They align with 2027, never a rolling season rule.
+    const url = "https://nynashavsbad.se/sv/oppettider";
+    const title = $("main h4").filter((_, x) => normal($(x).text()) === "ÖPPETTIDER");
+    const seasonalSunday = /^Perioden 17 januari\s*[-–]\s*11 april stänger Receptionen och Havsbadet 16 på söndagar och restaurangen stänger kl 12 på söndagen[.]$/u;
+    if (source.url !== url || $('link[rel="canonical"]').attr("href") !== url || title.length !== 1 ||
+        lines($, $("main .cms-text-content > p")).filter(row => seasonalSunday.test(row)).length !== 1) {
+      throw new Error("Missing the reviewed Nynäs Havsbad Sunday edition");
+    }
+    const sunday = hours[0].week[6];
+    if (sunday?.length !== 1 || sunday[0].start >= 960) throw new Error("Unrecognized Nynäs Havsbad Sunday hours");
+    for (let date = "2027-01-17"; date <= "2027-04-11"; date = addDays(date, 7)) {
+      if (date >= today) addOverride(exceptions, hours[0], date, [{ ...sunday[0], end: Math.min(sunday[0].end, 960) }]);
+    }
+  }
   const proof = venue.spaDayHours.publicBookingProof;
   if (proof && (!accessPage || accessPage("link[rel=canonical]").attr("href") !== venue.hoursCalendarUrl ||
     !lines(accessPage, accessPage(proof.selector)).some(row => row.includes(proof.marker)))) {
@@ -228,7 +245,16 @@ function parseSpaDayHours($, venue, source, today, accessPage) {
   if (venue.spaDayHours.publicBooking) {
     if (!venue.reservationOnly || walkInPattern || !match) throw new Error("Missing guarded public booking policy");
     const booked = intervals => intervals?.map(interval => ({ ...interval, restricted: true, publicBookable: true })) ?? null;
-    for (const group of hours) group.week = group.week.map(booked);
+    for (const group of hours) {
+      group.week = group.week.map(booked);
+      if (venue.id === "smadalaro-gard-spa") {
+        if (group.week.some((day, weekday) => day?.length !== (weekday === 5 ? 1 : 4) ||
+          day.some((slot, i) => slot.end - slot.start !== 180 || i > 0 && day[i - 1].end > slot.start))) {
+          throw new Error("Unrecognized Smådalarö public spa slots");
+        }
+        group.bookingSlots = true;
+      }
+    }
     for (const exception of exceptions) exception.intervals = booked(exception.intervals);
   }
   return { hours, exceptions, holidays, reservationOnly };
@@ -391,7 +417,8 @@ function parseVanaSpa($, venue, source, today, _supportingPage, previousSection)
   // spabesök eller behandling." (pre-booking recommended, not required),
   // and the spa page invites walk-ins ("Kom förbi för en avkopplande
   // spadag"). No live slot inventory is published on those pages.
-  return skellefteaDaySpa($, venue, source, today, previousSection, group, exceptions) ?? { hours: [group], exceptions };
+  return skellefteaDaySpa($, venue, source, today, previousSection, group, exceptions) ??
+    { hours: [borlangeDaySpa($, venue, source, group) ?? group], exceptions };
 }
 
 function parseElementsGoteborg($, venue, source, today, faq) {

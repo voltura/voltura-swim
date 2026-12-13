@@ -827,6 +827,43 @@ function outdoorPoolDepthNotes(facts, pools, id) {
   });
 }
 
+const cityIndoorDepths = {
+  "forsgrenska-badet": ["Forsgrénska badet", [
+    ["25-metersbassängen", /^En 25-metersbassäng, djup ([0-9,]+) meter[–-]([0-9,]+) meter[.]/iu],
+  ]],
+  "husbybadet": ["Husbybadet", [
+    ["25-metersbassängen", /^25-metersbassäng[.] Djup ([0-9,]+)[–-]([0-9,]+) meter, temperatur/iu],
+    ["Undervisningsbassängen", /^Undervisningsbassäng[.] Djup ([0-9,]+)[–-]([0-9,]+) meter, temperatur/iu],
+  ]],
+  "hogdalens-simhall": ["Högdalens simhall", [
+    ["25-metersbassängen", /^25-metersbassäng ([0-9,]+)[–-]([0-9,]+) meter djup,/iu],
+    ["Undervisningsbassängen", /^Undervisningsbassäng ([0-9,]+)[–-]([0-9,]+) meter djup,/iu],
+    ["Småbarnsäventyret", /^Litet småbarnsäventyr för små barn, ([0-9,]+) meter djup,/iu],
+  ]],
+  "skarholmens-simhall": ["Skärholmens simhall", [
+    ["25-metersbassängen", /^25-metersbassäng[.] Djup ([0-9,]+)[–-]([0-9,]+) meter, temperatur/iu],
+    ["Undervisningsbassängen", /^Undervisningsbassäng[.] Djup ([0-9,]+) meter, temperatur/iu],
+    ["Plaskdammen", /^Plaskdamm[.] Djup ([0-9,]+) meter, temperatur/iu],
+  ]],
+};
+
+export function cityIndoorDepthNotes(item, title, facts) {
+  const match = cityIndoorDepths[item.id];
+  if (!match || item.environment !== "indoor" || title !== match[0] ||
+      item.url !== city + "/trana-gymma-simma/" + item.id + "/") return [];
+  return match[1].flatMap(([name, pattern]) => {
+    const values = new Set(facts.flatMap(line => {
+      const row = pattern.exec(line);
+      if (!row) return [];
+      const [, low, high = low] = row;
+      const a = Number(low.replace(",", ".")), b = Number(high.replace(",", "."));
+      if (!Number.isFinite(a) || !Number.isFinite(b) || a <= 0 || a > b || b > 10) return [];
+      return [a === b ? low : low + "–" + high];
+    }));
+    return values.size === 1 ? [name + ": " + [...values][0] + " m djup."] : [];
+  });
+}
+
 function akeshovVisitorDetails(item, facts, ordinary) {
   if (item.id !== "akeshovs-simhall" || item.environment !== "indoor" ||
     item.url !== city + "/trana-gymma-simma/akeshovs-simhall/") return [];
@@ -1275,7 +1312,7 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     closure, notices, pools, poolCount: count ? numbers[count[1].toLowerCase()] ?? Number(count[1]) : pools.length ? pools.reduce((total, pool) => total + (pool.quantity ?? 1), 0) : undefined,
     amenities, schedules, booking, photos: uniquePhotos,
     visit: { notes: [...new Set([...visitOffers, ...poolDetailNotes, ...accessEquipment, ...accessibleToilets, ...assistanceDogRules, ...generalVisitNotes,
-      ...outdoorDepths, ...localDetails,
+      ...outdoorDepths, ...localDetails, ...cityIndoorDepthNotes(item, heading, facilityPageText($, "Fakta om anläggningen")),
       ...(divingEquipment ? [eriksdalDivingEquipmentNote] : [])])], links: visitLinks },
     sources: { hours: source, facts: projectLink ? { ...source, referenceDate: pageUpdateDate($) } : source,
       ...(detail ? { details: fieldSource(extras.poolsUrl, checkedAt) } : {}) },

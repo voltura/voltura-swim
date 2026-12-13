@@ -10,6 +10,7 @@ import { city, indoorDirectory, outdoorDirectory, indoorStatus, outdoorStatus, o
   parseSummerWaterConfidence, summerWaterConfidence,
   applyEriksdalLaneInventory, refreshEriksdalAdventure, refreshStockholmFacilityAmenities, refreshStockholmOutdoorAccess,
   refreshStockholmRenovation, refreshStockholmSupportAdmission } from "./stockholm.mjs";
+import { refreshHogdalenDiving } from "./stockholm-hogdalen-diving.mjs";
 import { parseDivingPdf, parseLanePdf } from "./lanes.mjs";
 import { assertOpeningHoursCoverage, isCatalogSnapshot, openingHoursChecked } from "./catalog-snapshot.mjs";
 import { bookVisitHost, fetchSourceResponse, readSourceResponse, retryAfterMilliseconds,
@@ -18,6 +19,7 @@ import { sollefteaBrowserSource } from "./solleftea-browser-source.mjs";
 import { salaBrowserSource } from "./sala-browser-source.mjs";
 import { karlskronaBrowserSource } from "./karlskrona-browser-source.mjs";
 import { aminneBrowserSource } from "./aminne-browser-source.mjs";
+import { recoverSodraKajen403 } from "./sodra-kajen-source.mjs";
 import { readSourceHandoff } from "../deploy/lenovo-refresh/source-handoff.mjs";
 import { importMedley, medleyDirectory } from "./medley.mjs";
 import geography from "../data/sweden-geography.json" with { type: "json" };
@@ -161,6 +163,8 @@ async function downloadOfficial(url, format, init, bookVisit) {
         nextBookVisitRequest = Date.now() + bookVisitRequestSpacing;
       }
       const response = await fetchSourceResponse(url, { ...options, signal: AbortSignal.timeout(16_000) });
+      const recovery = await recoverSodraKajen403(url, response, format, options);
+      if (recovery !== undefined) return recovery;
       if (!response.ok) {
         await response.body?.cancel();
         const retryAfter = retryAfterMilliseconds(response.headers.get("retry-after"));
@@ -289,6 +293,7 @@ for (let index = 0; index < inputs.length; index += 5) {
       }
     }
     await refreshStockholmFacilityAmenities(updated, prior, fetchOfficial, trySource, stamp);
+    await refreshHogdalenDiving(updated, prior, fetchOfficial, trySource, today);
     await refreshStockholmRenovation(updated, prior, fetchOfficial, trySource, stamp);
     if (item.directory === outdoorDirectory) {
       const previousSeasonalClosure = !outdoorLanding && prior?.closure?.url === outdoorDirectory ? prior.closure.text : undefined;
