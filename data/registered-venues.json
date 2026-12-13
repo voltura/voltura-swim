@@ -33769,8 +33769,9 @@
     "contactSelector": ".pagecontent .contact-card-wrapper:has(.contact-card-name:contains('Ekbacksbadet'))",
     "amenitiesPages": [{
       "url": "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/om-badet.html",
-      "keys": ["divingTower", "hotTub"],
-      "evidence": { "divingTower": "Hoppbassäng med ett fem meter högt hopptorn", "hotTub": "^(?<count>\\d+) bubbelpooler som håller \\d+ grader\\.$" }
+      "heading": "Inomhusbadet",
+      "keys": ["relaxArea", "hotTub"],
+      "evidence": { "relaxArea": "^Dessutom finns torrbastu, ångbastu och relaxavdelning[.]", "hotTub": "^(?<count>\\d+) bubbelpooler som håller \\d+ grader\\.$" }
     }, {
       "url": "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/kiosk-och-badshop.html",
       "keys": ["cafe"],
@@ -33856,6 +33857,19 @@
   },
   {
     "id": "ekbacksbadet-utebad",
+    "amenityFactsHeading": "Utomhusbadet",
+    "amenitiesPages": [
+      {
+        "url": "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/om-badet.html",
+        "heading": "Utomhusbadet",
+        "keys": [
+          "divingTower"
+        ],
+        "evidence": {
+          "divingTower": "^Hoppbassäng med ett fem meter högt hopptorn och sviktar på en respektive tre meter[.]$"
+        }
+      }
+    ],
     "facilityId": "ekbacksbadet",
     "name": "Ekbacksbadet utomhus",
     "municipalityCode": "1984",

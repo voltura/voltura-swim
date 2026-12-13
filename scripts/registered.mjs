@@ -18614,6 +18614,19 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       const venue = venues[index];
       const amenityPages = [...(venue.amenitiesPage ? [venue.amenitiesPage] : []), ...(venue.amenitiesPages ?? [])];
       let fallback = old.get(venue.id);
+      if (fallback?.sections.length === 1 && ["ekbacksbadet", "ekbacksbadet-utebad"].includes(venue.id)) {
+        const [section] = fallback.sections;
+        const oldScope = "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/om-badet.html";
+        const key = venue.id === "ekbacksbadet" && section.amenities.divingTower?.source?.url === oldScope
+          ? "divingTower"
+          : venue.id === "ekbacksbadet-utebad" && section.amenities.relaxArea?.available === true && !section.amenities.relaxArea.source
+            ? "relaxArea" : null;
+        if (key && section.id === venue.id) {
+          const amenities = { ...section.amenities };
+          delete amenities[key];
+          fallback = { ...fallback, sections: [{ ...section, amenities }] };
+        }
+      }
       if (venue.id === "hooks-herrgard-spa" && fallback?.sections.length === 1) {
         const [section] = fallback.sections;
         const [oldSpa] = section.hours;
