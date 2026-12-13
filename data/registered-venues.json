@@ -22175,6 +22175,42 @@
     "id": "leksandshallen",
     "visitPages": [
       {
+        "url": "https://leksand.se/uppleva-och-gora/leksandshallen/simhall",
+        "title": "Simträning och simkunnighet",
+        "selector": "main h1",
+        "requiredText": "^Simhall$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Måndagar och onsdagar mellan klockan 17[.]00[-–]19[.]00 är det simträning i stora bassängen vilket medför att det blir färre banor lediga för både lek och motionssimning samt att trampolinen stängs av[.]$",
+            "text": "I ordinarie schema är det färre banor och stängd trampolin i stora bassängen måndag och onsdag kl. 17.00–19.00."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Att vara simkunnig innebär att du ska kunna simma 200 meter varav 50 meter ryggsim[.]$",
+            "text": "Simkunnig innebär 200 meter simning, varav 50 meter ryggsim."
+          }
+        ]
+      },
+      {
+        "url": "https://leksand.se/uppleva-och-gora/leksandshallen/relaxavdelning",
+        "title": "Besökstid och bastur i relaxavdelningen",
+        "selector": "main h1",
+        "requiredText": "^Relaxavdelning$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "\\bDin vistelsetid på relaxavdelningen är max tre timmar[.]$",
+            "text": "Besöket i relaxavdelningen är högst tre timmar."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Torr- och ångbastu är gemensam för herrar och damer[.]$",
+            "text": "Torrbastu och ångbastu i relaxen är gemensamma."
+          }
+        ]
+      },
+      {
         "url": "https://leksand.se/uppleva-och-gora/leksandshallen/relaxavdelning",
         "title": "Separat entré till relaxavdelningen",
         "rules": [
@@ -35521,6 +35557,33 @@
   {
     "id": "holjebadet",
     "visitPages": [
+      {
+        "url": "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet/priser",
+        "title": "Tillägg för infraröd bastu",
+        "selector": "main h1",
+        "requiredText": "^Priser$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Tilläggsbiljett IR-bastu\\s*[-–]\\s*55 kr$",
+            "text": "Infraröd bastu kostar 55 kr utöver badentrén för besökare utan Premiumkort eller allklippkort."
+          }
+        ]
+      },
+      {
+        "url": "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet",
+        "title": "Separat omklädningsrum",
+        "selector": "main h1",
+        "requiredText": "^Holjebadet$",
+        "rules": [
+          {
+            "selector": "main p",
+            "lineCount": 2,
+          "pattern": "^Har du behov av ett separat omklädningsrum\\? Då är du välkommen till receptionen så visar vi dig var det finns[.]",
+            "text": "Fråga receptionen om du behöver ett separat omklädningsrum."
+          }
+        ]
+      },
       {
         "url": "https://www.visitblekinge.se/gratis-bad-pa-holjebadet",
         "title": "Gratis jullovsbad för barn och ungdomar",
@@ -65817,6 +65880,19 @@
     ],
     "visitPages": [
       {
+        "url": "https://www.kalkbyfacefairy.se/om-oss",
+        "title": "Bastur på Kalk Spa",
+        "selector": "main h1",
+        "requiredText": "^Ett hav av lugn, byggt med omsorg$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "\\bDen stora inomhuspoolen, ångbastun och aromaterapibastun står redo,",
+            "text": "Det finns både ångbastu och aromaterapibastu."
+          }
+        ]
+      },
+      {
         "url": "https://www.kalkbyfacefairy.se/kontakt",
         "title": "Inför ditt besök på Kalk",
         "rules": [
@@ -65828,7 +65904,7 @@
           {
             "selector": "main section:has(>h2:contains('Bra att veta')) li",
             "pattern": "^Handdukar och badrock ingår[.]$",
-            "text": "Handdukar ingår."
+            "text": "Handduk och badrock ingår."
           },
           {
             "selector": "main section:has(>h2:contains('Bra att veta')) li",
