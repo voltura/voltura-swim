@@ -11185,6 +11185,11 @@
       ]
     },
     "amenitiesPages": [{
+      "url": "https://goteborg.se/wps/portal/enheter/angered-arena/bada/simskola-och-simundervisning",
+      "keys": ["babysim"],
+      "selector": "html:has(head title:contains(\"Simskola och simundervisning - Angered Arena - Göteborgs Stad\")) main .c-text--intro",
+      "evidence": { "babysim": "(?:^|[.] )I Angered Arenas simhall finns möjlighet att gå på simskola för barn och vuxna, babysim och simträning\\b" }
+    }, {
       "url": "https://goteborg.se/wps/portal/enheter/angered-arena/trana/grupptraning/vara-pass-och-schema",
       "keys": ["classes"],
       "evidence": { "classes": "^Vattengympa Bas$" }
@@ -11268,6 +11273,11 @@
   {
     "id": "askims-simhall",
     "amenitiesPages": [{
+      "url": "https://goteborg.se/wps/portal/enheter/askims-simhall/bada/simskola-och-simundervisning",
+      "keys": ["babysim"],
+      "selector": "html:has(head title:contains(\"Simskola och simundervisning - Askims simhall - Göteborgs Stad\")) main .c-text--intro",
+      "evidence": { "babysim": "(?:^|[.] )I Askims simhall finns möjlighet att gå på simskola för barn och vuxna, babysim och simträning\\b" }
+    }, {
       "url": "https://goteborg.se/wps/portal/enheter/askims-simhall/trana/grupptraning/vara-pass",
       "keys": ["classes"],
       "evidence": { "classes": "^Vattenfys$" }
@@ -11354,9 +11364,9 @@
     },
     "amenitiesPages": [{
       "url": "https://goteborg.se/wps/portal/enheter/karra-simhall/bada/simskola-och-simundervisning",
-      "keys": ["classes"],
-      "selector": "main .c-text--intro",
-      "evidence": { "classes": "\\bHär i simhallen finns simskola för barn och vuxna\\b" }
+      "keys": ["classes", "babysim"],
+      "selector": "html:has(head title:contains(\"Simskola och simundervisning - Kärra simhall - Göteborgs Stad\")) main .c-text--intro",
+      "evidence": { "classes": "\\bHär i simhallen finns simskola för barn och vuxna\\b", "babysim": "(?:^|[.] )Här i simhallen finns simskola för barn och vuxna, babysim och annan simträning\\b" }
     }, {
       "url": "https://goteborg.se/wps/portal/enheter/karra-simhall/infor-ditt-besok/omkladning-och-bastu",
       "keys": ["sauna"],
@@ -11847,6 +11857,11 @@
       "evidence": { "sauna": "^Lundbybadet\\b.*\\bomklädningsrum och bastur\\." }
     },
     "amenitiesPages": [{
+      "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/bada/simskola-och-simundervisning",
+      "keys": ["babysim"],
+      "selector": "html:has(head title:contains(\"Simskola och simundervisning - Lundbybadet - Göteborgs Stad\")) main .c-text--intro",
+      "evidence": { "babysim": "(?:^|[.] )Här i simhallen finns möjlighet att gå på simskola för barn och vuxna, babysim och simträning\\b" }
+    }, {
       "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/trana/grupptraning/vara-pass-och-schema",
       "keys": ["classes"],
       "evidence": { "classes": "^Vattenfys$" }
@@ -30029,9 +30044,9 @@
       "keys": ["cafe"]
     }, {
       "url": "https://goteborg.se/wps/portal/enheter/hammarbadet/bada/simskola-och-simundervisning",
-      "keys": ["classes"],
-      "selector": "main .c-text--intro",
-      "evidence": { "classes": "\\bHär i simhallen finns möjlighet att gå på simskola för barn och vuxna\\b" }
+      "keys": ["classes", "babysim"],
+      "selector": "html:has(head title:contains(\"Simskola och simundervisning - Hammarbadet - Göteborgs Stad\")) main .c-text--intro",
+      "evidence": { "classes": "\\bHär i simhallen finns möjlighet att gå på simskola för barn och vuxna\\b", "babysim": "(?:^|[.] )Här i simhallen finns möjlighet att gå på simskola för barn och vuxna, babysim och simträning\\b" }
     }, {
       "url": "https://goteborg.se/wps/portal/enheter/hammarbadet/infor-ditt-besok/omkladning-och-bastu",
       "keys": ["sauna"],
