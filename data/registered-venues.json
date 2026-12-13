@@ -1609,6 +1609,24 @@
     ],
     "visitPages": [
       {
+        "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/njurundahallen",
+        "title": "Klädskåp och familjerelax i Njurundahallen",
+        "selector": "main h1",
+        "requiredText": "^Njurundahallen$",
+        "rules": [
+          {
+            "selector": "main ul:has(li:contains('ta med eget hänglås')) li:contains('köp till hänglås')",
+            "pattern": "^Klädskåp, [(]köp till hänglås[)]: 60 kronor$",
+            "text": "Klädskåp är gratis med eget hänglås. Hänglås kan köpas för 60 kr."
+          },
+          {
+            "selector": "#svid12_235b114b198e57425bc65200:has(p:contains('minst en vuxen ska finnas')) ul:has(li:contains('Vuxen från 15 år: 80 kronor.')) li",
+            "pattern": "^Barn: 30 kronor[.]$",
+            "text": "Söndagens familjerelax inklusive bad kostar 80 kr från 15 år och 30 kr för barn. Minst en vuxen ska följa med."
+          }
+        ]
+      },
+      {
         "url": "https://njurundasim.web.sportadmin.se/sida/?ID=181568",
         "title": "Njurunda Simsällskap om bassängernas djup",
         "selector": "html:has(head link[rel=canonical][href=\"https://njurundasim.web.sportadmin.se/sida/?ID=181568\"]) .sa-paragraph__body p",
@@ -1959,6 +1977,20 @@
   {
     "id": "stodehuset",
     "visitPages": [
+      {
+        "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset",
+        "title": "Avgiftsfritt bad för pensionärer under säsongen",
+        "selector": "main h1",
+        "requiredText": "^Stödehuset$",
+        "validTo": "2027-04-30",
+        "rules": [
+          {
+            "selector": "#svid12_235b114b198e57425bc5ca85:has(h4:contains('Måndag') + ul li:contains('klockan 15.00–16.00 Gratis Pensionärsbad 65+ 1 oktober 2026–30 april 2027.')):has(h4:contains('Onsdag') + ul li:contains('klockan 15.00–16.00 Gratis Pensionärsbad 65+ 1 oktober 2026–30 april 2027.')) li",
+            "pattern": "^klockan 15[.]00–16[.]00 Gratis Pensionärsbad 65\\+ 1 oktober 2026–30 april 2027[.]$",
+            "text": "Bad för dig som är 65 år eller äldre är gratis måndagar och onsdagar kl. 15.00–16.00 till och med 30 april 2027."
+          }
+        ]
+      },
       {
         "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset",
         "title": "Tillgänglighetsutrustning på Stödehuset",
@@ -35308,7 +35340,35 @@
         }
       }
     ],
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://www.actic.se/hitta-gym/gym-i-vaxjo/vaxjo-simhall/bad/",
+        "title": "Besöksregler i Växjö simhall",
+        "selector": "main h1",
+        "requiredText": "^Bada & simma på Actic Växjö Simhall$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Du behöver eget hänglås med dig för att låsa$",
+            "text": "Ta med eget hänglås till klädskåpet."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Barn under 12 år och alla icke simkunniga över 12 år måste alltid bada tillsammans med simkunnig vuxen[.] [(]simkunnig anses den som kan simma 200 meter[)]$",
+            "text": "Barn under 12 år och personer som inte kan simma 200 meter ska bada med en simkunnig vuxen."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Alla besökare betalar entréavgift, oavsett om du ska bada eller enbart följa med som sällskap$",
+            "text": "Även den som bara följer med betalar entré."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Babysimsbadbyxa som sitter tätt runt både ben och mage är obligatoriskt för barn upp till 3 år[.] Notera att användningen av engångsbadblöjor inte är tillåten i vattnet[.]$",
+            "text": "Barn upp till 3 år ska ha tätt sittande babysimsbadbyxa. Engångsbadblöjor får inte användas i vattnet."
+          }
+        ]
+      },{
       "url": "https://www.actic.se/hitta-gym/gym-i-vaxjo/vaxjo-simhall/simskola/",
       "title": "Actics simkurser i Växjö",
       "rules": [{
