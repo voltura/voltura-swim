@@ -24099,6 +24099,26 @@
           }
         ]
       }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.rockhammar.nu/index.php?option=com_content&view=article&id=12&Itemid=122",
+        "title": "Rockhammarsbadets bassänger och säkerhet",
+        "selector": "h2",
+        "requiredText": "^Badet - Allmän info$",
+        "rules": [
+          {
+            "selector": "p",
+            "pattern": "^Det finns inte badvakter[.] Föräldrar ansvarar för sina barn[.]$",
+            "text": "Badet har inga badvakter. Föräldrar ansvarar för sina barn."
+          },
+          {
+            "selector": "p",
+            "pattern": "Här finns omklädningsrum för både damer och herrar med duschar och toaletter[.]",
+            "text": "Badet har omklädningsrum med duschar och toaletter."
+          }
+        ]
+      }
     ]
   },
   {
@@ -44981,6 +45001,22 @@
             "url": "https://www.campa.se/kustcamp-gamleby/wp-content/uploads/sites/2/2026/10/solviken_2026-19-scaled.jpg",
             "preview": "https://www.campa.se/kustcamp-gamleby/wp-content/uploads/sites/2/2026/10/solviken_2026-19-300x200.jpg",
             "caption": "Poolområdet"
+          }
+        ]
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.campa.se/kustcamp-gamleby/solviken/",
+        "title": "Badentré och flerdagarskort på Solviken",
+        "selector": "main h1",
+        "requiredText": "^Solviken$",
+        "rules": [
+          {
+            "selector": "main p:contains('dagarsentré')",
+            "lineCount": 3,
+            "pattern": "^2 dagarsentré 145\\s*kr/person\\s+10-kort 800\\s*kr$",
+            "text": "Under badsäsongen listar Solviken tvådagarsentré för 145 kr per person och 10-kort för 800 kr."
           }
         ]
       }
