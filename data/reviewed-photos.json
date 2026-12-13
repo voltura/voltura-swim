@@ -441,6 +441,18 @@
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
       "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Hagabadet_-_KMB_-_16001000010845.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Hagabadet_-_KMB_-_16001000010845.jpg",
+      "publisher": "Pål-Nils Nilsson / Riksantikvarieämbetet",
+      "credit": "Pål-Nils Nilsson",
+      "caption": "Historisk vy av Hagabadet från Södra Allégatan (odaterad)",
+      "license": {
+        "name": "CC BY 2.5",
+        "url": "https://creativecommons.org/licenses/by/2.5/"
+      },
+      "cover": false
     }
   ],
   "halleviksbadet": [
@@ -814,6 +826,18 @@
       "source": "https://commons.wikimedia.org/wiki/File:N%C3%A4steg%C3%A5rdsbadet_2_20161203.jpg",
       "publisher": "Joel Grafström / Wikimedia Commons, CC BY-SA 4.0",
       "caption": "Motionsbassängen i Nästegårdsbadet, 2016"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/N%C3%A4steg%C3%A5rdsbadet_1_20161203.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:N%C3%A4steg%C3%A5rdsbadet_1_20161203.jpg",
+      "publisher": "Joel Grafström / Wikimedia Commons",
+      "credit": "Joel Grafström",
+      "caption": "Simbassängen i Nästegårdsbadet, vy mot norr (2016)",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "nolhaga-parkbad": [
@@ -13732,6 +13756,34 @@
       "license": {
         "name": "CC BY-SA 4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "arena-skovde": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Arena_Sk%C3%B6vde.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Arena_Sk%C3%B6vde.jpg",
+      "publisher": "Jan Ainali / Wikimedia Commons",
+      "credit": "Jan Ainali",
+      "caption": "Arena Skövde utifrån, maj 2009",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
+  "karlskrona-varmbadhus": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Varmbadhuset_Karlskrona.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Varmbadhuset_Karlskrona.JPG",
+      "publisher": "Boatbuilder / Wikimedia Commons",
+      "credit": "Boatbuilder",
+      "caption": "Karlskrona varmbadhus utifrån, september 2010",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
       },
       "cover": false
     }
