@@ -20,6 +20,7 @@ import { collectValhallaCompetition } from "./valhalla-juldopp.mjs";
 import { interbookPoolContact, pdfReceptionContact, receptionContact } from "./registered-contact.mjs";
 import { medleyHours } from "./medley.mjs";
 import { extractText } from "unpdf";
+import { fetchCampRipanHours, parseCampRipanSpaHours } from "./camp-ripan-spa-hours.mjs";
 import geography from "../data/sweden-geography.json" with { type: "json" };
 import venues from "../data/registered-venues.json" with { type: "json" };
 import { addDays, holidayDates, hoursFor, localClock, weekday } from "../src/availability.ts";
@@ -17859,6 +17860,7 @@ const parsers = {
   elementsGoteborg: parseElementsGoteborg,
   hotelSkansenSpa: parseHotelSkansenSpa,
   raaKallbadhus: parseRaaKallbadhus,
+  datedCampRipanSpa: parseCampRipanSpaHours,
   palsjobaden: parsePalsjobaden,
   bastadKallbadhuset: parseBastadKallbadhuset,
   ronnebyGardenSpa: parseRonnebyGardenSpa,
@@ -17953,7 +17955,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const hoursUrl = new URL(venue.hoursUrl ?? venue.url, venue.url).href;
   const factsUrl = new URL(venue.factsUrl ?? venue.url, venue.url).href;
   const source = { url: hoursUrl, checkedAt };
-  const published = ["datedLimeparkCalendar", "datedServiceGuide", "datedFalkenbergCalendar", "datedPirateIslandCalendar"].includes(venue.format) ? opening : load(opening);
+  const published = ["datedLimeparkCalendar", "datedServiceGuide", "datedFalkenbergCalendar", "datedPirateIslandCalendar", "datedCampRipanSpa"].includes(venue.format) ? opening : load(opening);
   const decodedFactsPage = facts ? load(facts) : undefined;
   const parsedFactsPage = venue.format === "klippanHours" && !isKlippanHolidayPage(decodedFactsPage, factsUrl)
     ? undefined : decodedFactsPage;
@@ -18020,7 +18022,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     text: "Stängt för säsongen", url: hoursUrl,
   } : undefined);
   const seasonal = ["summer", "seasonNotice", "factsOnly", "wineryHotelGuestPool", "ursandSeason", "jokkmokkSummer", "overkalixSummer", "arildSummer", "lyckseleKristineberg", "kalarneTerms", "ratansSeason", "oasenKungsholmen", "sturebadetDayPass", "almungeEvents", "alvstrandenNewYear", "clarionOstersundTickets", "kalkSpaPublicBookings", "aquaBarnFamily"].includes(venue.format);
-  const scheduleMayBeUnpublished = venue.format === "raaKallbadhus" || (venue.id === halmstadSimhallsbadetId && today >= halmstadClosureFrom) || Boolean(venue.spaDayHours?.reviewedThrough)
+  const scheduleMayBeUnpublished = venue.format === "raaKallbadhus" || (venue.id === halmstadSimhallsbadetId && today >= halmstadClosureFrom) || Boolean(venue.spaDayHours?.reviewedThrough) || venue.format === "datedCampRipanSpa"
     || ["datedHjortvikenPass", "datedPiteOutdoor", "datedMarieviksbadet", "vastervikResort", "solvikenPool", "blackstadPool", "summerHalf", "datedBergsjoSwim", "datedHasselaSwim", "datedHasselabadetSummer", "datedVargardaWeek", "datedTangaSeason", "datedNossebroHours", "datedVitaSandarsPool", "hindasgardenHours", "datedStodeSummer", "datedObbolabadet", "datedSkultunabadet", "datedDrottninghogsbadet", "datedVisbySummerPools", "datedDayVisitorPool"].includes(venue.format);
   if (((seasonal || scheduleMayBeUnpublished) && !hours.length || missingOptionalHours) && !closure) source.checkedAt = "";
   const datedOnly = venue.format.startsWith("dated") || scheduleMayBeUnpublished || timetable.datedOnly === true;
@@ -18452,6 +18454,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const limepark = venue.format === "datedLimeparkCalendar";
         const opening = venue.format === "ersbodabadet" && hours === ersbodabadetHoursUrl ? fetchErsbodabadetHours()
           : venue.format === "datedHjortvikenPass" ? fetchHjortvikenPass(hours, today, fetchOfficial)
+          : venue.format === "datedCampRipanSpa" ? fetchCampRipanHours(hours, today, fetchOfficial)
           : serviceGuide ? fetchServiceGuide(venue, today, fetchOfficial)
           : limepark ? fetchLimeparkCalendar(venue, hours, today, fetchOfficial, previousSection)
           : venue.format === "datedFalkenbergCalendar" ? fetchFalkenbergCalendar(venue.calendarUrl, today, fetchOfficial)
