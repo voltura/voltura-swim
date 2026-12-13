@@ -42,6 +42,7 @@ import { farnaDaySpa } from "./farna-day-spa.mjs";
 import { alvsbynWinterScope, appendAlvsbynWinter } from "./alvsbyn-winter.mjs";
 import { piteaDayNotices, piteaDayNoticesUrl } from "./pitea-day-notices.mjs";
 import { collectGrandDaySpa } from "./grand-hotel-se-day-spa.mjs";
+import { borasTeachingHoliday, borasTeachingSchedule } from "./boras-teaching-holiday.mjs";
 import { sodertornClosedHolidays, varbyHoursDetails, varbyPoolDetails, varbyReception } from "./varby.mjs";
 import { collectActicLaneCalendar, collectMorbybadetCalendar, collectSydpoolenDetails } from "./sydpoolen.mjs";
 import { fetchHjortvikenPass, parseHjortvikenPass } from "./hjortviken.mjs";
@@ -18150,6 +18151,10 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
         : specialHours ? { status: { url: venue.exceptionsUrl, checkedAt } } : previousStatus ? { status: previousStatus } : {}) },
     ...(visit && { visit: { notes: visit.notes ?? [], links: visit.links ?? [] } }),
   };
+  if (venue.id === "stadsparksbadet" && venue.hoursCalendarUrl === borasTeachingSchedule) {
+    const schedule = borasTeachingHoliday(hoursCalendar, previousSection, today, checkedAt);
+    if (schedule) section.schedules = [...section.schedules.filter(item => item.url !== schedule.url), schedule];
+  }
   if (venue.id === "sturebadet") Object.assign(section.amenities, timetable.sturebadetOffers);
   if (venue.id === "rimbo-badhus" && lines(published, published("main li")).some(line =>
     /^Vi har alltid en bana reserverad för motionssim[.]?$/iu.test(line))) {
