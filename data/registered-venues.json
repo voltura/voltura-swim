@@ -2093,6 +2093,21 @@
   },
   {
     "id": "bjorna-simhall",
+    "visitPages": [
+      {
+        "url": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+        "title": "Betala för badbesöket",
+        "selector": "main h1",
+        "requiredText": "^Bada och simma$",
+        "rules": [
+          {
+            "selector": "main p:contains('Badkort per tillfälle köper du via Swish')",
+            "pattern": "^Badkort per tillfälle köper du via Swish [0-9 ]+ samma dag som du ska bada[.] Markera din betalning med simhallens namn[.] Terminskort köper du via e-tjänst[.]$",
+            "text": "Köp engångsentrén via Swish samma dag som du ska bada. Ange simhallens namn i betalningen. Terminskort köps via kommunens e-tjänst."
+          }
+        ]
+      }
+    ],
     "name": "Björna simhall",
     "municipalityCode": "2284",
     "operator": "Örnsköldsviks kommun",
@@ -2121,6 +2136,21 @@
   },
   {
     "id": "bredbyns-simhall",
+    "visitPages": [
+      {
+        "url": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+        "title": "Betala för badbesöket",
+        "selector": "main h1",
+        "requiredText": "^Bada och simma$",
+        "rules": [
+          {
+            "selector": "main p:contains('Badkort per tillfälle köper du via Swish')",
+            "pattern": "^Badkort per tillfälle köper du via Swish [0-9 ]+ samma dag som du ska bada[.] Markera din betalning med simhallens namn[.] Terminskort köper du via e-tjänst[.]$",
+            "text": "Köp engångsentrén via Swish samma dag som du ska bada. Ange simhallens namn i betalningen. Terminskort köps via kommunens e-tjänst."
+          }
+        ]
+      }
+    ],
     "name": "Bredbyns simhall",
     "municipalityCode": "2284",
     "operator": "Örnsköldsviks kommun",
@@ -2153,6 +2183,21 @@
   },
   {
     "id": "husums-simhall",
+    "visitPages": [
+      {
+        "url": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+        "title": "Betala för badbesöket",
+        "selector": "main h1",
+        "requiredText": "^Bada och simma$",
+        "rules": [
+          {
+            "selector": "main p:contains('Badkort per tillfälle köper du via Swish')",
+            "pattern": "^Badkort per tillfälle köper du via Swish [0-9 ]+ samma dag som du ska bada[.] Markera din betalning med simhallens namn[.] Terminskort köper du via e-tjänst[.]$",
+            "text": "Köp engångsentrén via Swish samma dag som du ska bada. Ange simhallens namn i betalningen. Terminskort köps via kommunens e-tjänst."
+          }
+        ]
+      }
+    ],
     "name": "Husums simhall",
     "municipalityCode": "2284",
     "operator": "Örnsköldsviks kommun",
@@ -2190,6 +2235,21 @@
   },
   {
     "id": "kopmanholmens-simhall",
+    "visitPages": [
+      {
+        "url": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+        "title": "Betala för badbesöket",
+        "selector": "main h1",
+        "requiredText": "^Bada och simma$",
+        "rules": [
+          {
+            "selector": "main p:contains('Badkort per tillfälle köper du via Swish')",
+            "pattern": "^Badkort per tillfälle köper du via Swish [0-9 ]+ samma dag som du ska bada[.] Markera din betalning med simhallens namn[.] Terminskort köper du via e-tjänst[.]$",
+            "text": "Köp engångsentrén via Swish samma dag som du ska bada. Ange simhallens namn i betalningen. Terminskort köps via kommunens e-tjänst."
+          }
+        ]
+      }
+    ],
     "name": "Köpmanholmens simhall",
     "municipalityCode": "2284",
     "operator": "Örnsköldsviks kommun",
