@@ -37646,6 +37646,29 @@
       }
     },
     "visitPages": [{
+  "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/alidebergsbadet.4.3cc917c815870110c12a29da.html",
+  "title": "Simkunnighet och tillsyn",
+  "selector": "main h1",
+  "requiredText": "^Alidebergsbadet$",
+  "rules": [
+    {
+      "selector": "main p",
+      "pattern": "Barn under 12 år ska ha badande vuxen i sällskap inne på våra badanläggningar[.] Du måste fyllt 12 år och vara simkunnig",
+      "text": "Barn under 12 år ska ha med en vuxen som badar. Den som badar utan vuxet sällskap måste ha fyllt 12 år och vara simkunnig."
+    }
+  ]
+},{
+  "url": "https://www.boras.com/upplevelser/alidebergsbadet/",
+  "title": "Rutschkana i plaskbassängen",
+  "selector": "p:contains(Alidebergsbadet är ett uppvärmt utomhusbad)",
+  "requiredText": "^Alidebergsbadet är ett uppvärmt utomhusbad",
+  "rules": [
+    {
+      "pattern": "lek- och plaskbassäng med rutschkana",
+      "text": "Lek- och plaskbassängen har en rutschkana för små barn."
+    }
+  ]
+},{
       "url": "https://www.boras.se/upplevaochgora/foljamedkortet/hargallerfoljamedkortet.4.5f3353511626c7722b5adf8a.html",
       "title": "Följa med-kortet på Borås badhus",
       "selector": "main .sv-text-portlet-content:has(li:contains('Du som har ett \"Följa med kort\" betalar entré.')):has(li:contains('Visa \"Följa med kortet\" så får din medföljande vän gå in gratis.')) h2:contains(\"Badhus\") + ul > li",
@@ -39492,6 +39515,20 @@
   },
   {
     "id": "landbadet-uddevalla",
+    "visitPages": [
+      {
+        "url": "https://www.uddevalla.se/download/18.41021bd81a04241005f6093/1788504836960/Kultur%20och%20fritidsn%C3%A4mndens%20kallelse%2010%20september%202026.pdf#page=33",
+        "pdfPage": 33,
+        "title": "Kommunens bedömning av Landbadets bassänger",
+        "rules": [
+          {
+            "lineCount": 2,
+            "pattern": "bassänger som är uppvärm-\\s+da, vilket i dagsläget saknas vid Landbadet[.]",
+            "text": "Uddevalla kommuns lokalbehovsanalys i september 2026 anger att bassängerna inte är uppvärmda."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://www.uddevallahem.se/artikel/sommarsimskola",
       "selector": "p:contains(\"simskola på Landbadet\")",
