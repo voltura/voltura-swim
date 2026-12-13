@@ -52030,25 +52030,26 @@
         ]
       }
     ],
-    "hoursUrl": "https://boka.billingehus.com/package/package-details/stora-spaupplevelsen",
+    "hoursUrl": "https://billingehus.com/erbjudanden/bara-vara/",
     "spaDayHours": {
-      "selector": "p",
-      "match": "Öppettider Elevation Spa",
+      "selector": "main .accordion-content-wrapper > p",
+      "match": "När du bokar och väljer COMPLETE får du tillgång till både Earth Spa och Elevation Spa.",
+      "publicBooking": true,
       "week": [
         {
           "from": 0,
           "to": 0,
-          "pattern": "Öppettider Elevation Spa\\s*Mån\\s*(\\d{1,2}\\s*[–-]\\s*\\d{1,2})"
+          "pattern": "Elevation Spa har öppet:\\s*Måndag kl[.]\\s*(\\d{1,2}[–-]\\d{1,2})"
         },
         {
           "from": 1,
           "to": 4,
-          "pattern": "Öppettider Elevation Spa[\\s\\S]*?Tis[–-]Fre\\s*(\\d{1,2}\\s*[–-]\\s*\\d{1,2})"
+          "pattern": "Elevation Spa har öppet:\\s*Måndag kl[.]\\s*\\d{1,2}[–-]\\d{1,2}\\s*Tisdag[–-]fredag kl[.]\\s*(\\d{1,2}[–-]\\d{1,2})"
         },
         {
           "from": 5,
           "to": 6,
-          "pattern": "Öppettider Elevation Spa[\\s\\S]*?Lör[–-]Sön\\s*(\\d{1,2}\\s*[–-]\\s*\\d{1,2})"
+          "pattern": "Elevation Spa har öppet:\\s*Måndag kl[.]\\s*\\d{1,2}[–-]\\d{1,2}\\s*Tisdag[–-]fredag kl[.]\\s*\\d{1,2}[–-]\\d{1,2}\\s*Lördag[–-]söndag kl[.]\\s*(\\d{1,2}[–-]\\d{1,2})"
         }
       ]
     },
@@ -54072,6 +54073,11 @@
   },
   {
     "id": "hestraviken-riverside-spa",
+    "hoursCalendarUrl": "https://www.hestraviken.se/en/riverside-spa-smaland-isaberg/day-spa/",
+    "poolTemperatures": {
+      "selector": "div.fade-in-out.has-large-font-size > p",
+      "allPoolsPrefix": "I Riverside Spa väntar tre härliga utomhuspooler, alla med en temperatur på"
+    },
     "spaAmenityPages": [
       {
         "url": "https://www.hestraviken.se/spa-isaberg-smaland/",
@@ -54111,6 +54117,10 @@
       },
       {
         "name": "Varm utomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Rund massagepool",
         "kind": "leisure"
       }
     ],
@@ -54154,6 +54164,11 @@
     ],
     "spaDayHours": {
       "match": "Riverside Spa har öppet mellan klockan 09.00-20.00",
+      "publicBooking": true,
+      "publicBookingProof": {
+        "selector": "p",
+        "marker": "In the online booking, you can easily view available dates and times."
+      },
       "selector": "body",
       "week": [
         {
@@ -56287,7 +56302,8 @@
       }
     ],
     "spaDayHours": {
-      "match": "Öppettider SPA",
+      "match": "Vi tar endast emot förbokade spabesök och erbjuder inte drop-in.",
+      "publicBooking": true,
       "selector": "body",
       "week": [
         {

@@ -129,13 +129,16 @@ test("Mossbylund does not promote hotel spa hours to public day-pass hours", () 
   assert.throws(() => read("mossbylund-spa", hotel), /Unverified Mossbylund public spa windows/u);
 });
 
-test("Billingehus publishes Elevation Spa Mon 09-20, Tue-Fri 14-20, Sat-Sun 09-20", () => {
-  const html = `<p>Öppettider Earth Spa</p><p>Mån–Tis 08–20 | Ons-Fre 08–21 | Lör–Sön 08–20</p>`
-    + `<p>Öppettider Elevation Spa</p><p>Mån 09–20 | Tis–Fre 14–20 | Lör–Sön 09–20</p>`;
+test("Billingehus publishes Elevation Spa hours for the COMPLETE day-spa package", () => {
+  const html = `<main><div class="accordion-content-wrapper"><p>Earth Spa har öppet:<br>Måndag kl. 08–20</p>`
+    + `<p>När du bokar och väljer COMPLETE får du tillgång till både Earth Spa och Elevation Spa.</p>`
+    + `<p>Elevation Spa har öppet:<br>Måndag kl. 09–20<br>Tisdag–fredag kl. 14–20<br>Lördag–söndag kl. 09–20</p></div></main>`;
   const section = read("billingehus-elevation-spa", html);
-  assert.deepEqual(weekOf(section)[0], [{ start: 540, end: 1200 }]);
-  assert.deepEqual(weekOf(section)[1], [{ start: 840, end: 1200 }]);
-  assert.deepEqual(weekOf(section)[5], [{ start: 540, end: 1200 }]);
+  const booked = start => [{ start, end: 1200, restricted: true, publicBookable: true }];
+  assert.deepEqual(weekOf(section)[0], booked(540));
+  assert.deepEqual(weekOf(section)[1], booked(840));
+  assert.deepEqual(weekOf(section)[5], booked(540));
+  assert.throws(() => read("billingehus-elevation-spa", html.replace("När du bokar och väljer COMPLETE får du tillgång till både Earth Spa och Elevation Spa.", "")), /Unrecognized published spa timetable/u);
 });
 
 test("Hagastrand publishes the four entry slots as 10:00-22:00 every day", () => {

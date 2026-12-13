@@ -744,6 +744,19 @@
         "url": "https://creativecommons.org/licenses/by-sa/3.0/"
       },
       "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Utomhuspool_i_vinkel%2C_Havspaviljongen.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Utomhuspool_i_vinkel%2C_Havspaviljongen.jpg/330px-Utomhuspool_i_vinkel%2C_Havspaviljongen.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Utomhuspool_i_vinkel,_Havspaviljongen.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Kimi93",
+      "caption": "Utomhuspoolen vid Havspaviljongen, med fyren i bakgrunden",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "cover": false
     }
   ],
   "paradiset-ornskoldsvik": [
