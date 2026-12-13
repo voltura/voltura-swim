@@ -11,7 +11,7 @@ const visitNote = "Barn 0–3 år behöver godkända tättslutande badblöjbyxor
 function scopedParagraphs(html, url, title, heading) {
   const page = load(html);
   if (page('link[rel="canonical"]').attr("href") !== url || normal(page("main h1").text()) !== title) {
-    throw new Error("Unrecognized Munktellbadet facility page");
+    return undefined;
   }
   let parent = page("main");
   if (heading) {
@@ -25,11 +25,11 @@ function scopedParagraphs(html, url, title, heading) {
 export async function collectMunktellScopedFacts(section, previous, fetchOfficial, trySource, stamp) {
   const [spa, barn, kids] = await Promise.all([
     trySource(relaxUrl, async () => scopedParagraphs(await fetchOfficial(relaxUrl), relaxUrl, "Relax på Munktellbadet", "Varma källan")
-      .flatMap(row => /River Relax som sedan leder dig ner i vår (\d{2}) grader varma källa[.]/iu.exec(row)?.slice(1) ?? [])),
+      ?.flatMap(row => /River Relax som sedan leder dig ner i vår (\d{2}) grader varma källa[.]/iu.exec(row)?.slice(1) ?? [])),
     trySource(barnUrl, async () => scopedParagraphs(await fetchOfficial(barnUrl), barnUrl, "Bad & upplevelser i Eskilstuna", "Barnplask")
-      .flatMap(row => /Bassängen har med sin sluttande botten ett djup på 0[–-](0[,.]\d+) meter/iu.exec(row)?.slice(1) ?? [])),
+      ?.flatMap(row => /Bassängen har med sin sluttande botten ett djup på 0[–-](0[,.]\d+) meter/iu.exec(row)?.slice(1) ?? [])),
     trySource(kidsUrl, async () => scopedParagraphs(await fetchOfficial(kidsUrl), kidsUrl, "Inför besöket på Munktellbadet")
-      .some(row => /^Barn \(0[-–]3 år\) måste ha godkända badblöjbyxor på sig som slute[rt] tätt vid midja och ben \(engångsblöja är inte tillåtet\)[.]/iu.test(row))),
+      ?.some(row => /^Barn \(0[-–]3 år\) måste ha godkända badblöjbyxor på sig som slute[rt] tätt vid midja och ben \(engångsblöja är inte tillåtet\)[.]/iu.test(row))),
   ]);
   const oldSpa = previous?.pools?.find(pool => pool.name === spaName && pool.temperatureSource?.url === relaxUrl);
   const oldBarn = previous?.pools?.find(pool => pool.name === "Barnplask");
