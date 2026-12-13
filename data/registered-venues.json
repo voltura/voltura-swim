@@ -12771,6 +12771,17 @@
     "operator": "Malmö stad",
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
     "id": "oxievangsbadet",
+    "poolTemperatures": {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Besok-Oxievangsbadet/Vattenkvalitet-och-miljo.html",
+      "selectors": {
+        "25 m": "main p:contains(\"Badtemperaturen i stora bassängen är\")"
+      },
+      "prefixes": {
+        "25 m": "Badtemperaturen i stora bassängen är "
+      },
+      "valueBefore": " och ",
+      "valueOnly": true
+    },
     "visitPages": [
       {
         "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Besok-Oxievangsbadet/Badets-olika-delar.html",
