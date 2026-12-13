@@ -27,3 +27,8 @@ test("Borgholm named New Year's Day closure stays in the January following its D
   assert(section.exceptions.some(x=>x.from==="2027-01-01" && x.label==="Bad och lek" && x.intervals.length===0));
   assert(!section.exceptions.some(x=>x.from==="2026-01-01"));
 });
+
+test("Borgholm rejects contradictory duplicate holiday rows before classifying age access",()=>{
+  const conflict=page.replace("<td>11:00–16:00</td></tr></table>","<td>11:00–16:00</td></tr><tr><td>23/12</td><td>Stängt</td></tr></table>");
+  assert.throws(()=>read(conflict),/Conflicting Borgholm/);
+});

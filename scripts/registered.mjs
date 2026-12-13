@@ -2969,6 +2969,11 @@ function parseBorgholmHours($, venue, source, today, _support, previous) {
       const date = dateOf(label, today) ?? holidayDates(Number(today.slice(0, 4)) + Number(january))[label];
       const intervals = clockRanges(lines($, cells.last()).join(" "));
       if (!date || !intervals) throw new Error("Unrecognized Borgholm special opening hours");
+      const duplicate=exceptions.find(item=>item.from===date && item.label===schedule.label && item.kind===schedule.kind);
+      if (duplicate) {
+        if (JSON.stringify(duplicate.intervals)!==JSON.stringify(intervals)) throw Error("Conflicting Borgholm special opening hours");
+        return;
+      }
       addOverride(exceptions, schedule, date, intervals);
     });
     return schedule;
