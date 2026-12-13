@@ -32114,6 +32114,17 @@
     "visitPages": [
       {
         "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/eyrabadet.html",
+        "title": "Tillgängligt duschrum",
+        "rules": [
+          {
+            "heading": "Tillgänglig anläggning",
+            "pattern": "^Hos oss finns separat duschrum för brukare och ledsagare med duschvagn och duschstol[.]",
+            "text": "Det finns ett separat duschrum med duschvagn och duschstol för besökare och ledsagare."
+          }
+        ]
+      },
+      {
+        "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/eyrabadet.html",
         "title": "Simkunnighet och tillsyn",
         "rules": [
           {
