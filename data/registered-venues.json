@@ -26032,7 +26032,19 @@
         "poolKind": "lap"
       }
     ],
+    "poolTemperatures": [
+      {
+        "url": "https://www.sunnesommarland.se/attraktioner/",
+        "selector": "li.attraction-cards-block__item:has(h3.attraction-cards-block__item__title:contains('Varma källor')) .attraction-cards-block__item__content",
+        "valueOnly": true,
+        "valueBefore": " och hit",
+        "prefixes": {
+          "Varma källor": "I de varma källorna är vattnet "
+        }
+      }
+    ],
     "pools": [
+      {"name":"Varma källor","kind":"leisure"},
       {
         "name": "Utomhusbassänger",
         "kind": "leisure"
