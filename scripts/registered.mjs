@@ -32,6 +32,7 @@ import { norrtaljePoolDetails } from "./norrtalje-pools.mjs";
 import { collectLarslundaCompetition } from "./larslunda-holiday.mjs";
 import { salaWinterMondays } from "./sala-winter-holidays.mjs";
 import { ljungbyWinterEdition } from "./ljungby-winter-edition.mjs";
+import { kopingChristmas } from "./koping-christmas.mjs";
 import { parseRaaKallbadhus } from "./raa-kallbadhus.mjs";
 import { parsePalsjobaden } from "./palsjobaden.mjs";
 import { parseBastadKallbadhuset } from "./bastad-kallbadhuset.mjs";
@@ -7282,7 +7283,7 @@ function kopingAdjustedHours(intervals, lead) {
     .filter(interval => interval.end > interval.start);
 }
 
-function parseKopingIndoor($, venue, source) {
+function parseKopingIndoor($, venue, source, today) {
   const malma = venue.format === "kopingMalma";
   const table = $("table").toArray().map(node => tableRows($, node))
     .find(([header]) => header.some(cell => (malma ? /^Morgon\/kvällssim/iu : /^Innebadet$/iu).test(cell)));
@@ -7327,6 +7328,8 @@ function parseKopingIndoor($, venue, source) {
     ? publicHolidays.map(name => ({ name, kind: "closed" })) : [];
   const exceptions = [];
   const pageDate = $("time[datetime]").first().attr("datetime")?.slice(0, 10);
+  const christmas = kopingChristmas($, venue, source, today, hours, pageDate);
+  if (christmas) return { hours, exceptions: christmas, holidays };
   if (!/^\d{4}-\d{2}-\d{2}$/u.test(pageDate ?? "") || !Number.isFinite(Date.parse(pageDate))) {
     return { hours, exceptions, holidays };
   }
