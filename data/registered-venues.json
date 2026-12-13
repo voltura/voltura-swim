@@ -12621,6 +12621,22 @@
     "operator": "Malmö stad",
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
     "id": "hylliebadet",
+    "poolTemperatures": {
+      "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Besoka-Hylliebadet/Badets-olika-delar.html",
+      "selectors": {
+        "Simmet": "main #h-MerinformationomSimmet + ul > li:contains('Vattentemperatur:')",
+        "Familjedelen Bubblan": "main #h-MerinformationomBubblan + ul > li:contains('Vattentemperatur:')",
+        "Flötet": "main #h-MerinformationomFlotet + ul > li:contains('Vattentemperatur:')",
+        "Vågen": "main #h-MerinformationomVagen + ul > li:contains('Vattentemperatur:')"
+      },
+      "prefixes": {
+        "Simmet": "Vattentemperatur: ",
+        "Familjedelen Bubblan": "Vattentemperatur: ",
+        "Flötet": "Vattentemperatur: ",
+        "Vågen": "Vattentemperatur: "
+      },
+      "valueOnly": true
+    },
     "reviewedLapPoolLaneCounts": {
       "Simmet": {
         "lanes": 8,
