@@ -6212,7 +6212,7 @@ function parseKrokomCalendar($, venue, source, today) {
   return { hours: [group], exceptions };
 }
 
-function parseAreMunicipal($, _venue, source) {
+function parseAreMunicipal($, venue, source) {
   const table = $("main table").filter((_, node) => /^badtider på /iu.test(normal($(node).text()))).first();
   const week = Array.from({ length: 7 }, () => []);
   for (const row of table.find("tr")) {
@@ -6222,7 +6222,8 @@ function parseAreMunicipal($, _venue, source) {
     week[day] = lines($, cells.eq(1)).flatMap(value => {
       const note = value.split(/\s+[–—]\s+/u)[1];
       return (clockRanges(value) ?? []).map(interval => note ? {
-        ...interval, note, ...(/funktionshindrade|röda korset/iu.test(note) ? { restricted: true } : {}),
+        ...interval, note, ...(/funktionshindrade|röda korset/iu.test(note) ||
+          venue.id === "morsils-badhus" && /^simkunniga barn[.]?$/iu.test(note) ? { restricted: true } : {}),
       } : interval);
     });
   }
@@ -18223,7 +18224,7 @@ function parseBergPoolHours($, venue, source, today) {
       if (!adults || adults.start < main.start || adults.end !== main.end) throw new Error("Invalid Bergs kommun adult lap session");
       week[activeDay] = [
         ...(adults.start > main.start ? [{ start: main.start, end: adults.start }] : []),
-        { ...adults, note: "Motionssim för vuxna" },
+        { ...adults, note: "Motionssim för vuxna", restricted: true },
       ];
     }
   }
@@ -18267,7 +18268,7 @@ function parseBergPoolHours($, venue, source, today) {
         const adultHours = laps && toTimes(laps[1]);
         if (!date || publicHours?.length !== 1 || adultHours?.length !== 1 || publicHours[0].end > adultHours[0].start ||
             exceptions.some(rule => rule.from === date)) throw new Error("Unclear Myrviken Christmas split");
-        addOverride(exceptions,pool,date,[...publicHours,...adultHours.map(window=>({...window,note:"Motionssim för vuxna"}))]);
+        addOverride(exceptions,pool,date,[...publicHours,...adultHours.map(window=>({...window,note:"Motionssim för vuxna",restricted:true}))]);
       }
     }
   }

@@ -22,6 +22,12 @@ test("Berg keeps dated Friday and Christmas exceptions within the exact venue an
  assert.deepEqual(windows(m,"2026-12-15"),[[960,1080],[1080,1200]]);
  assert.deepEqual(windows(s,"2026-12-21"),[]);
  assert.deepEqual(windows(s,"2027-01-11"),[[1020,1140],[1140,1200]]);
+ for (const [section,date] of [[m,"2026-12-28"],[m,"2027-01-04"],[m,"2026-12-15"],[s,"2027-01-11"]]) {
+  const [ordinary,adult]=hoursFor(section,section.hours[0],date);
+  assert.notEqual(ordinary.restricted,true);
+  assert.equal(adult.restricted,true);
+  assert.equal(adult.note,"Motionssim för vuxna");
+ }
  assert(!m.exceptions.some(r=>r.from==="2027-12-28"));
  assert.throws(()=>parse("svenstaviks-simhall",html.replace("21/12 - 10/1","21/12 - 20/1x")),/Unclear Svenstavik/);
 });
