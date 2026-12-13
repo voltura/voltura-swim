@@ -38657,7 +38657,8 @@
             "selector": "p.sv-font-ingress",
             "pattern": "^Badhuset är kontantfritt[.] Swish och kontokort gäller[.]",
             "text": "Badhuset är kontantfritt. Betala med Swish eller kontokort."
-          }
+          },
+          {"selector":"p.sv-font-ingress","pattern":"Hänglås 50 kronor och pollett 20 kronor[.]","text":"I kassan kostar ett hänglås 50 kr och en skåppollett 20 kr."}
         ]
       },
       {
@@ -38667,7 +38668,8 @@
           {
             "pattern": "^Barn under 10 år ska av säkerhetsskäl ha sällskap av en badande vuxen\\. Detta gäller alla oavsett ålder som inte kan simma \\(200 meter, varav 50 meter på rygg\\)\\.",
             "text": "Barn under 10 år och den som inte kan simma 200 meter, varav 50 meter på rygg, behöver sällskap av en vuxen i vattnet."
-          }
+          },
+          {"selector":"li","pattern":"Eget hänglås fungerar med","text":"Eget hänglås fungerar till omklädningsskåpen."}
         ]
       },
       {
@@ -38801,7 +38803,8 @@
           {
             "pattern": "^Samtliga besökare erlägger entréavgift i enlighet med gällande prislista\\. Även besökare som inte avser att bada betalar entréavgift\\.$",
             "text": "Även medföljande som inte badar betalar entré."
-          }
+          },
+          {"selector":"p.normal","pattern":"^Framnäsbadet är kontantfritt\\s*[-–]\\s*vi tar kort och swish[.]?$","text":"Framnäsbadet är kontantfritt. Betala med kort eller Swish."}
         ]
       },
       {
