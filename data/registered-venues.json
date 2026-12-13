@@ -30392,6 +30392,17 @@
         "Barnbassäng": "Barnbassängen är 12 m"
       }
     },
+    "visitPages": [{
+      "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/eyrabadet.html",
+      "title": "Hänglås i omklädningsrummen",
+      "rules": [
+        {
+          "selector": "p:contains('Till skåpen i omklädningsrummen behöver man hänglås')",
+          "pattern": "^Till skåpen i omklädningsrummen behöver man hänglås, det finns att köpa för 50 kronor eller att hyra för 10 kronor plus pant i receptionen[.]$",
+          "text": "Ta med hänglås till skåpet. I receptionen kan du köpa ett för 50 kr eller hyra för 10 kr plus pant."
+        }
+      ]
+    }],
     "name": "Eyrabadet",
     "municipalityCode": "1880",
     "operator": "Örebro kommun",
@@ -63749,7 +63760,17 @@
   },
   {
     "id": "skutbergets-motionscentral-bastu",
-    "visitPages": [
+    "visitPages": [{
+      "url": "https://skutbergetsmotionscentral.se/om-oss/",
+      "title": "Betalning på motionscentralen",
+      "rules": [
+        {
+          "selector": "p:contains('vi tar endast kort eller swish')",
+          "pattern": "\\(OBS: vi tar endast kort eller swish\\)$",
+          "text": "Motionscentralen tar bara kort eller Swish."
+        }
+      ]
+    },
       {
         "url": "https://karlstad.se/visit-karlstad/tips-och-inspiration/skutberget---en-vacker-plats-vid-vanerns-strand",
         "title": "Offentlig entré till bastu, dusch och omklädning",
