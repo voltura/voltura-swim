@@ -34627,6 +34627,24 @@
     "visitPages": [
       {
         "url": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar?id=5048",
+        "title": "Säkerhetsutrustning och simskola",
+        "selector": "main h1",
+        "requiredText": "^Styrsö simhall$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Hjärtstartare finns i simhallen[.]?$",
+            "text": "Det finns en hjärtstartare i simhallen."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Simskola anordnas av SLS [(]Svenska livräddningssällskapet[)][.]?$",
+            "text": "Svenska Livräddningssällskapet anordnar simskola. Det är inte ett öppet badpass."
+          }
+        ]
+      },
+      {
+        "url": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar?id=5048",
         "title": "Hyra och regler på Styrsö simhall",
         "selector": "main h1",
         "requiredText": "^Styrsö simhall$",
@@ -53818,6 +53836,16 @@
   },
   {
     "id": "vana-spa-karlstad",
+    "poolTemperatures": {
+      "url": "https://www.elite.se/hotell/karlstad/elite-stadshotellet-karlstad/",
+      "selector": "html:has(head link[rel=canonical][href='https://www.elite.se/hotell/karlstad/elite-stadshotellet-karlstad/']) main .hotel-service-block__content-text p:contains('takterrass med pool uppvärmd')",
+      "prefixes": {
+        "Takpool utomhus": "Vi erbjuder alla övernattande hotellgäster fri entré till vår takterrass med pool uppvärmd till "
+      },
+      "valueOnly": true,
+      "splitLineBreaks": true,
+      "splitSentences": true
+    },
     "visitPages": [
       {
         "url": "https://www.elite.se/vana-spa/karlstad/vana-spa-karlstad/",
@@ -53926,7 +53954,7 @@
     "directory": "https://www.elite.se/vana-spa/",
     "requiredSourceHeading": "Vana Spa i Karlstad",
     "requiredText": "pool, hamam, ång- och torrbastu",
-    "environment": "indoor",
+    "environment": "mixed",
     "district": "Karlstad",
     "address": "Kungsgatan 22",
     "location": [
@@ -53937,6 +53965,10 @@
     "pools": [
       {
         "name": "Inomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Takpool utomhus",
         "kind": "leisure"
       }
     ],
