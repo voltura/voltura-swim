@@ -51553,6 +51553,21 @@
   },
   {
     "id": "vana-spa-saltsjoqvarn",
+    "visitPages": [
+      {
+        "url": "https://www.elite.se/vana-spa/barn-spa/",
+        "title": "Barnspa för hotellgäster",
+        "selector": "main .featured-content-block__content:has(>h3:contains(\"Vana Spa Saltsjöqvarn\")) > h3",
+        "requiredText": "^Vana Spa Saltsjöqvarn$",
+        "rules": [
+          {
+            "selector": "main .featured-content-block__content:has(>h3:contains(\"Vana Spa Saltsjöqvarn\")) p.elementToProof",
+            "pattern": "295 SEK/vuxen för hotellgäster, barn gratis",
+            "text": "Vid barnspa för hotellgäster kostar vuxenentrén 295 kr och barn går in gratis."
+          }
+        ]
+      }
+    ],
     "poolTemperatures": {
       "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/medlemskap/",
       "selector": "main p:has(> strong:contains(Vattengymnastik))",
@@ -51783,6 +51798,24 @@
   },
   {
     "id": "vana-spa-snackviken",
+    "visitPages": [
+      {
+        "url": "https://www.elite.se/vana-spa/sodertalje/vana-spa-snackviken/",
+        "title": "Barnspa för hotellgäster i Snäckviken",
+        "selector": "main #spaSectionFour .accordion-block__text:has(>h4:contains(\"Barn och ungdomar\")) p",
+        "requiredText": "barn och ungdomar 0[-–]15 år som bor på hotellet tillsammans med medföljande vuxen",
+        "rules": [
+          {
+            "pattern": "Pris: 195 SEK/person[.] Priset gäller både barn och medföljande vuxen under dessa tider[.]",
+            "text": "Barnspa för hotellgäster kostar 195 kr per barn och medföljande vuxen."
+          },
+          {
+            "pattern": "^Barn måste vara blöjfria för att få vistas i våra pooler[.]",
+            "text": "Barn behöver vara blöjfria för att använda poolerna."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.elite.se/globalassets/images/hotell/sodertalje/ad-astra-by-elite/menyer/vana-spa-meny.pdf#page=1",
