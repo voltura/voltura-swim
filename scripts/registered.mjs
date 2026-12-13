@@ -1723,7 +1723,7 @@ function borasSpecialHours(venue, html, today, hours) {
   return { exceptions, notices };
 }
 
-function parseMarkKaskad($, _venue, source) {
+function parseMarkKaskad($, _venue, source, today, _supportingPage, previousSection) {
   const content = $(".pagecontent");
   const table = content.find("table").first();
   const week = emptyWeek();
@@ -1747,7 +1747,30 @@ function parseMarkKaskad($, _venue, source) {
     }) : intervals;
   }
   const group = makeGroup({ label: "Simhall", kind: "swim" }, week, source);
-  return { hours: [group] };
+  const holiday = facilityPageText($, "Öppettider under jul-, nyårs- och trettondagshelgerna");
+  const exceptions = [];
+  if (holiday.length) {
+    const span = holiday.map(line => line.match(/^(\d{1,2}) december\s*[-–]\s*(\d{1,2}) januari (20\d{2}) har Kaskad öppet klockan ([\d.:]+\s*[-–]\s*[\d.:]+) varje dag förutom på julafton och juldagen samt nyårsafton och nyårsdagen, då det är stängt[.]/iu)).filter(Boolean);
+    const resume = holiday.map(line => line.match(/^Från och med (\d{1,2}) januari (20\d{2}) gäller våra ordinarie öppettider[.]$/iu)).filter(Boolean);
+    if (span.length !== 1 || resume.length !== 1) throw new Error("Missing Kaskad dated holiday schedule");
+    const [, december, january, endYear, clocks] = span[0];
+    const from = dateOf(december + " december", today, Number(endYear) - 1);
+    const to = dateOf(january + " januari", today, Number(endYear));
+    const next = dateOf(resume[0][1] + " januari " + resume[0][2], today);
+    const offered = clockRanges(clocks);
+    if (!from || !to || to > addDays(from, 31) || next !== addDays(to, 1) || offered?.length !== 1 || offered[0].end - offered[0].start <= lead) {
+      throw new Error("Conflicting Kaskad holiday timetable");
+    }
+    const closed = new Set([Number(endYear) - 1 + "-12-24", Number(endYear) - 1 + "-12-25",
+      Number(endYear) - 1 + "-12-31", endYear + "-01-01"]);
+    if ([...closed].some(date => date < from || date > to)) throw new Error("Kaskad holiday closures outside edition");
+    for (let date = from; date <= to; date = addDays(date, 1)) {
+      addOverride(exceptions, group, date, closed.has(date) ? [] : borasAdjustIntervals(offered, lead));
+    }
+  } else if (previousSection?.exceptions.some(rule => rule.label === group.label && rule.kind === group.kind && rule.to >= today)) {
+    throw new Error("Previously published Kaskad holiday schedule missing");
+  }
+  return { hours: [group], exceptions };
 }
 
 function parseOsmo($, source, today) {
