@@ -10961,6 +10961,32 @@
     }],
     "visitPages": [
       {
+        "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/badbiljetter-och-priser/",
+        "title": "Köp badbiljetter",
+        "selector": "main h2",
+        "requiredText": "^Köp badbiljetter$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "Tills vidare kan du endast köpa biljetter på plats[.] Inpassering sker med QR-kod[.]",
+            "text": "Badbiljetter köps tills vidare på plats. Inpassering sker med QR-kod."
+          }
+        ]
+      },
+      {
+        "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/hoppbassang/",
+        "title": "Sviktar och plattformar vid hoppbassängen",
+        "selector": "main h1",
+        "requiredText": "^Hoppbassäng$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "Här finns svikter på 1 och 3 meter och plattform på 1, 3 och 5 meter[.]",
+            "text": "Hoppbassängen har sviktar på 1 och 3 meter och plattformar på 1, 3 och 5 meter."
+          }
+        ]
+      },
+      {
         "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/virtuell-vattentraning/",
         "title": "Virtuell vattenträning",
         "selector": "main h1",
