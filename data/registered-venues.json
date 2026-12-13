@@ -60883,6 +60883,39 @@
     ],
     "visitPages": [
       {
+        "url": "https://hotelskansen.se/spa/kallbadhuset/",
+        "title": "Separat entré till Kallbadhuset",
+        "rules": [
+          {
+            "selector": "main p:has(> strong:contains('Pris för externa gäster'))",
+            "lineCount": 3,
+            "pattern": "^Vuxen 130 kr [(]mån[–-]tor[)]\\s+Vuxen 175 kr [(]fre[–-]sön samt röda dagar[)]$",
+            "text": "Separat entré till Kallbadhuset kostar 130 kr måndag–torsdag och 175 kr fredag–söndag och röda dagar."
+          },
+          {
+            "selector": "main p:has(> strong:contains('Pris för externa gäster'))",
+            "pattern": "^Barn under 13 år 70 kr [(]endast onsdagar[)]$",
+            "text": "Barn under 13 år får besöka Kallbadhuset på onsdagar med vuxen. Barnentrén kostar 70 kr."
+          },
+          {
+            "selector": "main p",
+            "pattern": "Tyvärr går det inte att förboka plats.*Hotellets gäster har företräde till Kallbadhuset och externa gäster är varmt välkomna i mån av plats[.]",
+            "text": "Kallbadhuset kan inte förbokas. Hotellgäster har företräde; övriga går in i mån av plats."
+          }
+        ]
+      },
+      {
+        "url": "https://hotelskansen.se/spa/rooftop/",
+        "title": "Hiss till Rooftop",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Du kommer hit via hissen i spareceptionen[.] Vi hälsar dig varmt välkommen upp till våning 4[.]$",
+            "text": "Hissen från spareceptionen går till Rooftop på våning 4."
+          }
+        ]
+      },
+      {
         "url": "https://hotelskansen.se/spa/traning-och-gym/",
         "title": "Medlemskap och träningspass",
         "rules": [
