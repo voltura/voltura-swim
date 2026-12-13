@@ -54,3 +54,9 @@ test("Göteborg sauna rejects function substitution and invalid dates, retaining
   assert.deepEqual(after.schedules, before.schedules);
   assert.deepEqual(after.visit, before.visit);
 });
+
+test("Göteborg sauna safely preserves a legacy section when the optional source fails", async () => {
+  const legacy = { hours: structuredClone(swim), exceptions: [] };
+  await collectGoteborgSauna(legacy, undefined, id, today, stamp, async () => { throw Error("offline"); }, trySource);
+  assert.deepEqual(legacy, { hours: swim, exceptions: [] });
+});

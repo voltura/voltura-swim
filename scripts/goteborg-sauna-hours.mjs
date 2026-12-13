@@ -82,12 +82,13 @@ export async function collectGoteborgSauna(section, previous, id, today, stamp, 
     return readCalendar(await fetchOfficial(service + "calendar?" + query, "json"), today);
   });
   const closureNote = text => text.startsWith(closedPrefix);
-  section.schedules = section.schedules.filter(item => item.title !== title || item.url !== url);
-  if (section.visit) section.visit.notes = section.visit.notes.filter(note => !closureNote(note));
+  if (!result && !priorEntry && !section.schedules) return;
+  section.schedules = (section.schedules ?? []).filter(item => item.title !== title || item.url !== url);
+  if (section.visit) section.visit.notes = (section.visit.notes ?? []).filter(note => !closureNote(note));
   if (!result && priorEntry) {
     section.schedules.push(priorEntry);
     section.visit ??= { notes: [], links: [] };
-    section.visit.notes.push(...previous.visit?.notes.filter(closureNote) ?? []);
+    section.visit.notes.push(...previous.visit?.notes?.filter(closureNote) ?? []);
     return;
   }
   if (!result) return;
