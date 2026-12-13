@@ -2144,7 +2144,15 @@
   "hede-camping-utomhusbad": [
     {
       "url": "https://www.hedecamping.com/priser_",
-      "title": "Priser och badentré"
+      "title": "Dagbiljetter för bad och vattenrutsch",
+      "selector": "[class*=\"contentContainer\"]:has(> p:contains(\"Bad & Vattenrutsch priser\"))",
+      "match": "Bad & Vattenrutsch priser",
+      "rows": "p",
+      "audienceHeading": "[data-no-admission-audience-heading]",
+      "audienceLine": "^(?:(?:Vuxen|Barn)\\s+\\d.*år|Familj max \\d vuxna)",
+      "prices": true,
+      "priceRows": "^(?:(?:Vuxen|Barn).* – \\d+\\s*kr\\/dag|Barn 0 [-–] 6 år – Gratis)$",
+      "requiredPriceRows": 3
     }
   ],
   "hede-simhall": [
@@ -7139,6 +7147,18 @@
       "terms": "^Fri entré för barn under 90\\s*cm$",
       "validFrom": "2027-04-30",
       "validTo": "2027-12-31"
+    }
+  ],
+  "arilds-utebassang": [
+    {
+      "url": "https://arild.se/bassangen/",
+      "title": "Dagsbiljett",
+      "heading": "Priser",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^Dagsbiljett +[0-9]+:-/",
+      "requiredPriceRows": 1
     }
   ]
 }

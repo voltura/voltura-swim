@@ -22591,6 +22591,16 @@
   },
   {
     "id": "arilds-utebassang",
+    "amenitiesPages": [{
+      "url": "https://arild.se/bassangen/",
+      "selector": "p:contains(\"ombesörjs varje år av Arilds Byalag\")",
+      "keys": [
+        "classes"
+      ],
+      "evidence": {
+        "classes": "ombesörjs varje år av Arilds Byalag.*led(?:ning|s).*Helsingborgs Simsällskap"
+      }
+    }],
     "name": "Arilds utebassäng",
     "operator": "Arilds Byalag",
     "municipalityCode": "1284",
@@ -44821,6 +44831,16 @@
   },
   {
     "id": "soderkopings-friluftsbad",
+    "amenitiesPages": [{
+      "url": "https://www.naturkartan.se/sv/ostergotlands-lan/friluftsbadet-i-soderkoping",
+      "selector": "p:contains(\"besöka kiosken som finns på området\")",
+      "keys": [
+        "cafe"
+      ],
+      "evidence": {
+        "cafe": "besöka kiosken som finns på området\\."
+      }
+    }],
     "name": "Söderköpings friluftsbad",
     "municipalityCode": "0582",
     "operator": "Söderköpings kommun",
