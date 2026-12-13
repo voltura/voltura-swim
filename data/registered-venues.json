@@ -33312,7 +33312,15 @@
         "name": "Bassäng",
         "kind": "lap",
         "length": 16.6,
-        "temperature": [29, 29]
+        "temperature": [
+          29,
+          29
+        ],
+        "width": 6.7,
+        "depth": [
+          0.97,
+          1.59
+        ]
       }
     ],
     "amenities": [
@@ -39263,7 +39271,17 @@
         "unavailableEvidence": {"cafe": "Det finns ingen försäljning men du kan ta med egen fika att äta på anvisad plats inne i badet\\."}
       }
     ],
-    "visitPages": [
+    "visitPages": [{
+      "url": "https://www.ljungby.se/kommun-och-politik/kommunens-organisation/kommunala-rad/tillganglighetsradet/minnesanteckningar-260924",
+      "title": "Bassänglyft och tillgänglig dusch",
+      "selector": "p:contains(\"En mobil bassänglift finns i drift\")",
+      "rules": [
+        {
+          "pattern": "En mobil bassänglift finns i drift både inomhus.*I simhallen finns en RWC.dusch med duschbrits och en takskenelift som är i drift",
+          "text": "Simhallen har en mobil bassänglift och en tillgänglig dusch med duschbrits och takskenelift."
+        }
+      ]
+    },
       {
         "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/ljungby-simhall-och-aventyrsbad",
         "title": "Hoppbassäng och relaxsim i Ljungby",
@@ -60408,7 +60426,20 @@
         "kind": "leisure"
       },
       {
-        "name": "Utomhuspool",
+        "name": "Isländska källor utomhus",
+        "kind": "leisure"
+      },
+      {
+        "name": "Kallpool inomhus",
+        "kind": "leisure"
+      },
+      {
+        "name": "Varma källor inomhus",
+        "kind": "leisure",
+        "quantity": 3
+      },
+      {
+        "name": "Massagepool utomhus",
         "kind": "leisure"
       }
     ],
@@ -60936,6 +60967,15 @@
     "pools": [
       {
         "name": "Uppvärmd utomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Varma källor utomhus",
+        "kind": "leisure",
+        "quantity": 3
+      },
+      {
+        "name": "Kallbad",
         "kind": "leisure"
       }
     ],
