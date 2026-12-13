@@ -53372,6 +53372,37 @@
   },
   {
     "id": "jacyz-pachanga-pool-club",
+    "amenitiesPages": [
+      {
+        "url": "https://booking.jacyzhotel.com/sv/extras/6284b530-e785-4dab-a132-881302f71faa",
+        "selector": "html:has(head link[rel=canonical][href=\"https://booking.jacyzhotel.com/sv/extras/6284b530-e785-4dab-a132-881302f71faa\"]) div[class~=\"bv:flex-1\"]:has(>h1:contains(\"ENTRÉ POOL CLUB & SPA\"))",
+        "keys": [
+          "gym"
+        ],
+        "evidence": {
+          "gym": "(?:^|[.!?])\\s*Tillgång till gym[.]"
+        }
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://booking.jacyzhotel.com/sv/extras/6284b530-e785-4dab-a132-881302f71faa",
+        "title": "Entré till Pachanga Pool Club & Spa",
+        "selector": "html:has(head link[rel=canonical][href=\"https://booking.jacyzhotel.com/sv/extras/6284b530-e785-4dab-a132-881302f71faa\"]) div[class~=\"bv:flex-1\"]:has(>h1:contains(\"ENTRÉ POOL CLUB & SPA\")) > h1",
+        "requiredText": "^ENTRÉ POOL CLUB & SPA\\s*[–-]\\s*från 195\\s*kr$",
+        "rules": [
+          {
+            "pattern": "^ENTRÉ POOL CLUB & SPA\\s*[–-]\\s*från 195\\s*kr$",
+            "text": "Pool Club & Spa annonseras från 195 kr. Se valt datum och pass för aktuellt pris."
+          },
+          {
+            "selector": "html:has(head link[rel=canonical][href=\"https://booking.jacyzhotel.com/sv/extras/6284b530-e785-4dab-a132-881302f71faa\"]) div[class~=\"bv:flex-1\"]:has(>h1:contains(\"ENTRÉ POOL CLUB & SPA\"))",
+            "pattern": "(?:^|[.!?])\\s*Tillgång till gym[.]",
+            "text": "Gym ingår när du bokar Pool Club & Spa."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://jacyzhotel.com/pachanga/",
