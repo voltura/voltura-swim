@@ -66456,6 +66456,36 @@
     ]
   },
   {
+    "id": "kallis-helsingborg",
+    "name": "Kallis",
+    "operator": "Helsingborgs stad",
+    "municipalityCode": "1283",
+    "format": "kallisHelsingborg",
+    "url": "https://helsingborg.se/uppleva-och-gora/kallbadhus/kallis-helsingborgs-kallbadhus/",
+    "directory": "https://helsingborg.se/uppleva-och-gora/kallbadhus/",
+    "address": "Gröningen Norra 1",
+    "district": "Gröningen",
+    "location": [56.0553779, 12.6812546],
+    "environment": "outdoor",
+    "pools": [],
+    "amenities": ["sauna"],
+    "photoSources": [],
+    "contact": {"phone": "042-10 61 95"},
+    "visit": {
+      "notes": ["Havsbad i Öresund och torrbastu. Kallis har separata nakenbad. Barn under 16 år behöver vara i sällskap av en vuxen."],
+      "links": [{"title": "Badregler och dagskort", "url": "https://helsingborg.se/uppleva-och-gora/kallbadhus/kallis-helsingborgs-kallbadhus/"}]
+    },
+    "visitPages": [{
+      "url": "https://helsingborg.se/uppleva-och-gora/kallbadhus/kallis-helsingborgs-kallbadhus/",
+      "title": "Tyst bastu på Kallis",
+      "rules": [{
+        "selector": "main p:contains('udda veckor samma tid är det på Kallis')",
+        "pattern": "På söndagar jämna veckor mellan 16[.]00-18[.]00 är det på Pålsjöbaden och udda veckor samma tid är det på Kallis[.]",
+        "text": "Tyst bastu och tyst anläggning på Kallis, söndag kl. 16–18 under udda veckor."
+      }]
+    }]
+  },
+  {
     "id": "palsjobaden",
     "name": "Pålsjöbaden",
     "operator": "Helsingborgs stad",

@@ -50,6 +50,7 @@ import { collectJornLucia } from "./jorn-lucia-event.mjs";
 import { collectYstadLucia } from "./ystad-lucia-event.mjs";
 import { tierpChristmas } from "./tierp-christmas.mjs";
 import { parsePalsjobaden } from "./palsjobaden.mjs";
+import { parseKallis } from "./kallis-helsingborg.mjs";
 import { parseBastadKallbadhuset } from "./bastad-kallbadhuset.mjs";
 import { farnaDaySpa } from "./farna-day-spa.mjs";
 import { alvsbynWinterScope, appendAlvsbynWinter } from "./alvsbyn-winter.mjs";
@@ -19176,6 +19177,7 @@ const parsers = {
   datedCampRipanSpa: parseCampRipanSpaHours,
   skansenOlandRelax: parseSkansenOlandRelax,
   palsjobaden: parsePalsjobaden,
+  kallisHelsingborg: parseKallis,
   bastadKallbadhuset: parseBastadKallbadhuset,
   ronnebyGardenSpa: parseRonnebyGardenSpa,
   datedVisbySummerPools: parseVisbySummerPools,

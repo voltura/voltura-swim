@@ -1324,6 +1324,16 @@
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
       "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Subdstabadet4.JPG",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Subdstabadet4.JPG/960px-Subdstabadet4.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Subdstabadet4.JPG",
+      "publisher": "Wikimedia Commons",
+      "credit": "Janee",
+      "caption": "Sundstabadet från gångvägen, med vattenrutschkanorna till höger (2015).",
+      "license": {"name": "CC BY-SA 3.0", "url": "https://creativecommons.org/licenses/by-sa/3.0/"},
+      "cover": false
     }
   ],
   "the-winery-hotel-rooftop-pool": [
@@ -14106,6 +14116,17 @@
         "name": "CC BY-SA 3.0",
         "url": "https://creativecommons.org/licenses/by-sa/3.0/"
       },
+      "cover": true
+    }
+  ],
+  "kallis-helsingborg": [
+    {
+      "url": "https://www.allabadplatser.se/images/937_kallbadhuset_32790_wm_700px.jpg",
+      "source": "https://www.allabadplatser.se/a/skane-lan/helsingborg/kallbadhuset/937/",
+      "publisher": "Allabadplatser.se",
+      "credit": "Guillaume Baviere",
+      "caption": "Trädäcket vid Kallis med utsikt över Öresund.",
+      "license": {"name": "CC BY 2.0", "url": "https://creativecommons.org/licenses/by/2.0/"},
       "cover": true
     }
   ],
