@@ -6678,5 +6678,15 @@
       "lineBreakRows": true,
       "terms": "^Barn under (?:13|16) år"
     }
+  ],
+  "raa-kallbadhus": [
+    {
+      "url": "https://raabadarna.se/",
+      "title": "Havsbad och bastu: priser för icke-medlemmar",
+      "heading": "Öppettider på kallbadhuset",
+      "priceRows": "^(?:Vuxen|Ungdom)",
+      "prices": true,
+      "lineBreakRows": true
+    }
   ]
 }

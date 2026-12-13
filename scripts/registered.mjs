@@ -32,6 +32,7 @@ import { norrtaljePoolDetails } from "./norrtalje-pools.mjs";
 import { collectLarslundaCompetition } from "./larslunda-holiday.mjs";
 import { salaWinterMondays } from "./sala-winter-holidays.mjs";
 import { ljungbyWinterEdition } from "./ljungby-winter-edition.mjs";
+import { parseRaaKallbadhus } from "./raa-kallbadhus.mjs";
 import { parsePalsjobaden } from "./palsjobaden.mjs";
 import { parseBastadKallbadhuset } from "./bastad-kallbadhuset.mjs";
 import { farnaDaySpa } from "./farna-day-spa.mjs";
@@ -17759,6 +17760,7 @@ const parsers = {
   vanaSpa: parseVanaSpa,
   elementsGoteborg: parseElementsGoteborg,
   hotelSkansenSpa: parseHotelSkansenSpa,
+  raaKallbadhus: parseRaaKallbadhus,
   palsjobaden: parsePalsjobaden,
   bastadKallbadhuset: parseBastadKallbadhuset,
   ronnebyGardenSpa: parseRonnebyGardenSpa,

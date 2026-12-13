@@ -13232,5 +13232,19 @@
       },
       "cover": true
     }
+  ],
+  "raa-kallbadhus": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Helsingborg%2C_R%C3%A5%C3%A5_kallbadhus.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Helsingborg,_R%C3%A5%C3%A5_kallbadhus.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Kigsz",
+      "caption": "Råå Kallbadhus sett från land.",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": true
+    }
   ]
 }

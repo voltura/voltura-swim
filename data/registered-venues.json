@@ -61283,5 +61283,73 @@
         ]
       }
     ]
+  },
+  {
+    "id": "raa-kallbadhus",
+    "name": "Råå Kallbadhus",
+    "operator": "Rååbadarna",
+    "municipalityCode": "1283",
+    "format": "raaKallbadhus",
+    "url": "https://raabadarna.se/",
+    "directory": "https://helsingborg.se/uppleva-och-gora/kallbadhus/raabaden-2/",
+    "environment": "outdoor",
+    "district": "Råå",
+    "address": "Batteritorget 1",
+    "location": [
+      55.9961347,
+      12.7399637
+    ],
+    "groups": [
+      {
+        "label": "Bastu",
+        "kind": "swim"
+      }
+    ],
+    "pools": [],
+    "photoSources": [],
+    "contact": {
+      "phone": "0723 23 00 84"
+    },
+    "amenitiesPages": [
+      {
+        "url": "https://helsingborg.se/uppleva-och-gora/kallbadhus/raabaden-2/",
+        "keys": [
+          "sauna"
+        ],
+        "evidence": {
+          "sauna": "Det är ett kallbadhus med bastu och drivs av föreningen Rååbadarna på uppdrag av Helsingborgs stad[.]"
+        }
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://helsingborg.se/uppleva-och-gora/kallbadhus/raabaden-2/",
+        "title": "Tillträde för gäster",
+        "selector": "main h1, main p",
+        "requiredText": "^Rååbaden$",
+        "rules": [
+          {
+            "pattern": "Du är alltid välkommen att prova på några gånger, men för att bada regelbundet ska du vara medlem.*Som hitrest gäst under en vecka eller två är du givetvis välkommen till bad och bastu utan att vara medlem[.]",
+            "text": "Icke-medlemmar får prova på några gånger, och tillresta gäster får bada och basta under besöket. Den som vill bada regelbundet behöver vara medlem."
+          }
+        ]
+      },
+      {
+        "url": "https://raabadarna.se/",
+        "title": "Havsbad och betalning",
+        "selector": "main h1, main p",
+        "requiredText": "^Välkommen till Råå Kallbadhus$",
+        "rules": [
+          {
+            "pattern": "^Havsbad från kl[.] 09$",
+            "text": "Havsbad från kl. 09.00 enligt operatören. Tiderna ovan gäller bastun."
+          },
+          {
+            "pattern": "För icke-medlemmar finns möjlighet att köpa ett entrékort vid ingången.*bastuanläggningarna gäller separat avgift.*endast hanterar elektroniska betalningar[.]",
+            "text": "Icke-medlemmar köper entré på plats. Bastu har separat avgift. Endast elektronisk betalning."
+          }
+        ]
+      }
+    ]
   }
 ]
