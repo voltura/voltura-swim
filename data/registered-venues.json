@@ -13745,6 +13745,16 @@
   },
   {
     "id": "svedala-friluftsbad",
+    "amenitiesPages": [{
+      "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/sommarsimskola/",
+      "selector": "main",
+      "keys": [
+        "classes"
+      ],
+      "evidence": {
+        "classes": "^Simskolan vänder sig till barn från 5 år och äldre\\. Vi har simundervisning på både Svedala Friluftsbad och Bara badsjö och undervisningen sker på sommaren\\."
+      }
+    }],
     "poolDetailsFormat": "svedalaOutdoor",
     "poolTemperatures": {
       "heading": "Vattentemperatur",
@@ -13830,6 +13840,16 @@
   },
   {
     "id": "bara-badsjo",
+    "amenitiesPages": [{
+      "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/sommarsimskola/",
+      "selector": "main",
+      "keys": [
+        "classes"
+      ],
+      "evidence": {
+        "classes": "^Simskolan vänder sig till barn från 5 år och äldre\\. Vi har simundervisning på både Svedala Friluftsbad och Bara badsjö och undervisningen sker på sommaren\\."
+      }
+    }],
     "poolDetailsFormat": "svedalaOutdoor",
     "poolTemperatures": {
       "heading": "Vattentemperatur",
@@ -31136,6 +31156,13 @@
   {
     "id": "stromsnasbadet",
     "amenitiesPages": [{
+      "url": "https://www.markaryd.se/download/18.a378cbf1a0fb93f1f1217bb/1791271241807/Nyhetsbrev%20augusti%202026%20-%20Str%C3%B6msn%C3%A4sbrukTraryd%202030.pdf#page=1",
+      "accessibilityGuide": {
+        "pdfPage": 1,
+        "pattern": "Hela Strömsnäsbadet är tillgänglighetsanpassat",
+        "summary": "Hela Strömsnäsbadet är tillgänglighetsanpassat."
+      }
+    }, {
       "url": "https://www.markaryd.se/sidor/uppleva-och-gora/bad/stromsnasbadet.html",
       "keys": ["cafe"],
       "evidence": { "cafe": "^Vid badet finns en kiosk som säljer glass, dryck\\b" }
