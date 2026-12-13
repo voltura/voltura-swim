@@ -208,6 +208,24 @@ export async function collectStockholmMedleyPoolFacts(venue, section, prior, fet
     if (!section.pools.some(pool => pool.kind === "leisure")) section.pools.push({ name: "Småbarnspool", kind: "leisure" });
     section.poolCount = 3;
     section.sources.details = source;
+    const teachingName = /^undervisningsbassäng(?:en)?$/iu;
+    const pool = findPool(section.pools, "teaching", teachingName);
+    if (!pool || (pool.temperature !== undefined || pool.temperatureApproximate !== undefined) && pool.temperatureSource?.url !== schoolUrl) return;
+    const application = await officialLines(schoolUrl, "Om simhallarna", fetchOfficial, trySource);
+    const previous = findPool(prior?.pools ?? [], "teaching", teachingName);
+    const currentTemperature = application && distinct(application
+      .filter(line => /^Näckenbadet ligger vid Saltsjöbadens Idrottsplats, Neglingevägen 2 i Saltsjöbaden[.]/iu.test(line))
+      .map(line => Number(/Temperaturen i undervisningsbassängen är (\d+(?:[,.]\d+)?)\s*°C(?:[.]|$)/iu.exec(line)?.[1]?.replace(",", "."))));
+    if (currentTemperature && currentTemperature >= 15 && currentTemperature <= 38) {
+      pool.temperature = [currentTemperature, currentTemperature];
+      pool.temperatureSource = { url: schoolUrl, checkedAt };
+    } else if (application === undefined && previous?.temperatureSource?.url === schoolUrl && previous.temperature) {
+      pool.temperature = previous.temperature;
+      pool.temperatureSource = previous.temperatureSource;
+    } else if (pool.temperatureSource?.url === schoolUrl) {
+      delete pool.temperature;
+      delete pool.temperatureSource;
+    }
   }
   if (venue.id === "solskiftesbadet") {
     const name = /^varmbassäng(?:en)?$/iu;
