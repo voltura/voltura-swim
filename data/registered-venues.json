@@ -44842,6 +44842,16 @@
   },
   {
     "id": "gusums-simhall",
+    "amenitiesPages": [{
+      "url": "https://www.naturkartan.se/sv/ostergotlands-lan/gusums-simhall",
+      "selector": "body:has(h1:contains(\"Gusums simhall\")) li:has(> svg[aria-label=\"Bastu\"])",
+      "keys": [
+        "sauna"
+      ],
+      "evidence": {
+        "sauna": "^Bastu$"
+      }
+    }],
     "name": "Gusums simhall",
     "municipalityCode": "0563",
     "operator": "Valdemarsviks kommun",

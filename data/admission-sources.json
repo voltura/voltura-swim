@@ -5005,8 +5005,16 @@
   ],
   "skrea-camping-pool": [
     {
-      "url": "https://www.skreacamping.se/Erbjudande/poolen",
-      "title": "Priser och badentré"
+      "url": "https://www.skreacamping.se/Braattveta",
+      "title": "Dagsentré till poolen",
+      "selector": "p:contains(\"Dagsentré:\"):contains(\"Säsongsband:\")",
+      "match": "Alla som vistas inom poolområdet måste ha ett giltigt poolband.",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^Dagsentré:\\s*\\d+\\s*kr per person och dag$",
+      "terms": "^Alla som vistas",
+      "requiredPriceRows": 1
     }
   ],
   "skultunabadet": [
@@ -7159,6 +7167,18 @@
       "prices": true,
       "priceRows": "^Dagsbiljett +[0-9]+:-/",
       "requiredPriceRows": 1
+    }
+  ],
+  "falsterbo-utomhuspool": [
+    {
+      "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/falsterbo-utomhuspool",
+      "title": "Badentré",
+      "selector": "table:has(tr:contains(\"Vuxen (18+)\"))",
+      "rows": "tr",
+      "priceColumn": "Entré",
+      "prices": true,
+      "requiredPriceRows": 3,
+      "validTo": "2026-12-31"
     }
   ]
 }
