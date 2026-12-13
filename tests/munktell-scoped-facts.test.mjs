@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { collectMunktellScopedFacts } from "../scripts/munktell-scoped-facts.mjs";
+import { collectMunktellRiverHours, collectMunktellScopedFacts } from "../scripts/munktell-scoped-facts.mjs";
 
 const base = "https://www.medley.se/munktellbadet/";
 const stamp = "2026-12-13T14:00:00Z";
@@ -35,4 +35,29 @@ test("Munktell retains reviewed family evidence on outage but does not publish a
   assert.deepEqual(carried, previous);
   await collectMunktellScopedFacts(wrong, null, async url => pages[url.slice(base.length)].replace("Varma källan", "Hotellpool"), use, stamp);
   assert.equal(wrong.pools.length, 2);
+});
+
+test("Munktell keeps River Relax full- and self-service calendars separate from public swimming", () => {
+  const section = { ...target(), schedules: [] };
+  const names = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"];
+  const service = label => "<tr><td>" + label + "</td>" + names.map(() =>
+    '<td><time datetime="10:00">10:00</time>–<time datetime="13:00">13:00</time></td>').join("") + "</tr>";
+  const holiday = (label, hours) => '<div class="info-box"><h4>' + label + '</h4><div class="price-item">' +
+    '<span class="price-label">Juldagen (25 Dec)</span><span class="price-value">' + hours + '</span></div></div>';
+  const full = "River Relax FullService", self = "River Relax SelfService";
+  const opening = '<link rel="canonical" href="' + base + 'oppettider/"><main><h1>Öppettider på Munktellbadet</h1>' +
+    "<table><thead><tr><th></th>" + names.map(x => "<th>" + x + "</th>").join("") + "</tr></thead><tbody>" +
+    service(full) + service(self) + "</tbody></table>" + holiday(full, "13:00-18:00") + holiday(self, "Stängt") + "</main>";
+  const today = "2026-12-13", date = "2026-12-25";
+  const toDate = x => x === "Juldagen (25 Dec)" ? date : undefined;
+  collectMunktellRiverHours(section, undefined, opening, stamp, today, toDate);
+  assert.deepEqual(section.hours, []);
+  assert.equal(section.schedules.length, 2);
+  assert.deepEqual(section.schedules[0].windows.filter(w => w.date === date).map(w => [w.start, w.end]), [[780, 1080]]);
+  assert.ok(section.schedules[1].windows.every(w => w.date !== date));
+  const retained = { ...target(), schedules: [], closure: { from: date } };
+  collectMunktellRiverHours(retained, section, opening.replace("Munktellbadet</h1>", "annat bad</h1>"),
+    "2026-12-13T15:00:00Z", today, toDate);
+  assert.deepEqual(retained.schedules.map(x => x.checkedAt), [stamp, stamp]);
+  assert.ok(retained.schedules.every(x => x.windows.every(w => w.date < date)));
 });
