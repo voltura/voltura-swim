@@ -35086,6 +35086,26 @@
   },
   {
     "id": "flobybadet",
+    "visitPages": [
+      {
+        "url": "https://www.falkoping.se/odenbadet/flobybadet",
+        "title": "Badregler och betalning på Flobybadet",
+        "selector": "main h1",
+        "requiredText": "^Flobybadet$",
+        "rules": [
+          {
+            "selector": "main p:contains('Simkunniga barn får bada utan vuxens sällskap')",
+            "pattern": "^Barn som inte är simkunniga behöver bada tillsammans med en badande vuxen över 18 år[.] Simkunniga barn får bada utan vuxens sällskap från och med det år de fyller 12 år[.] Med simkunnig menas att kunna simma 200 meter, varav 50 meter på rygg[.]$",
+            "text": "Simkunniga barn får bada själva från året de fyller 12. Barn som inte kan simma behöver bada med en vuxen. Simkunnig innebär 200 m, varav 50 m på rygg."
+          },
+          {
+            "selector": "main p:contains('Badet är kontantfritt')",
+            "pattern": "^Badet är kontantfritt och betalning sker med kort eller Swish[.]$",
+            "text": "Betala med kort eller Swish. Kontanter tas inte emot."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.falkoping.se/odenbadet/flobybadet",
@@ -35135,6 +35155,26 @@
   },
   {
     "id": "stenstorpsbadet",
+    "visitPages": [
+      {
+        "url": "https://www.falkoping.se/odenbadet/stenstorpsbadet",
+        "title": "Badregler och betalning på Stenstorpsbadet",
+        "selector": "main h1",
+        "requiredText": "^Stenstorpsbadet$",
+        "rules": [
+          {
+            "selector": "main p:contains('Simkunniga barn får bada utan vuxens sällskap')",
+            "pattern": "^Barn som inte är simkunniga behöver bada tillsammans med en badande vuxen över 18 år[.] Simkunniga barn får bada utan vuxens sällskap från och med det år de fyller 12 år[.] Med simkunnig menas att kunna simma 200 meter, varav 50 meter på rygg[.]$",
+            "text": "Simkunniga barn får bada själva från året de fyller 12. Barn som inte kan simma behöver bada med en vuxen. Simkunnig innebär 200 m, varav 50 m på rygg."
+          },
+          {
+            "selector": "main p:contains('Badet är kontantfritt')",
+            "pattern": "^Badet är kontantfritt och betalning sker med kort eller Swish[.]$",
+            "text": "Betala med kort eller Swish. Kontanter tas inte emot."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.falkoping.se/odenbadet/stenstorpsbadet",
@@ -65724,6 +65764,28 @@
   },
   {
     "id": "johannesbergs-slott-spa",
+    "visitPages": [
+      {
+        "url": "https://www.johannesbergsslott.se/vanligafragor.html",
+        "title": "Åldersgränser och entré för hotellgäster",
+        "selector": "head title",
+        "requiredText": "^Vanliga frågor om vårt Spa - JOHANNESBERGS SLOTT$",
+        "rules": [
+          {
+            "selector": "div.paragraph:contains('Barn som är vattenvana')",
+            "lineCount": 3,
+            "pattern": "^Åldersgräns Barn som är vattenvana är välkomna till vårt Spa 9[.]00[-–]14[.]30 tisdag[-–]lördag, under förälders ansvar[.] Småbarn ska ha badblöja med dragsko i midja och ben[.] Övriga tider gäller 16 års gräns[.]$",
+            "text": "Vattenvana barn får bada med förälder tisdag–lördag kl. 09.00–14.30. Småbarn ska ha badblöja med dragsko. I övrigt är åldersgränsen 16 år; enskilda paket kan ha andra villkor."
+          },
+          {
+            "selector": "div.paragraph:contains('avgift för tillgång 250 kr')",
+            "lineCount": 2,
+            "pattern": "^Vid bokning av boende direkt via oss ingår priset för entré Vid bokning av boende via en externa bokningssida tillkommer en avgift för tillgång 250 kr/ person$",
+            "text": "Spaentré ingår när boendet bokas direkt hos slottet. Vid bokning av boende via en extern sida kostar entrén 250 kr per person."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://www.johannesbergsslott.se/spa.html",
