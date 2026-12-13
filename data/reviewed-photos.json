@@ -1112,6 +1112,19 @@
       "source": "https://commons.wikimedia.org/wiki/File:Solbergabadet_March_2024_03.jpg",
       "publisher": "ArildV / Wikimedia Commons, CC BY-SA 4.0",
       "caption": "Entrén till Solbergabadet i Visby, 2024"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Solbergabadet_March_2024_01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Solbergabadet_March_2024_01.jpg",
+      "publisher": "ArildV / Wikimedia Commons",
+      "credit": "ArildV",
+      "caption": "Solbergabadets exteriör i Visby, mars 2024",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false,
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Solbergabadet_March_2024_01.jpg/960px-Solbergabadet_March_2024_01.jpg"
     }
   ],
   "medley-simstadion": [
@@ -13812,6 +13825,21 @@
         "url": "https://creativecommons.org/licenses/by-sa/3.0/"
       },
       "cover": false
+    }
+  ],
+  "vejbybadet": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Vejbybadet_07_juli_2022.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Vejbybadet_07_juli_2022.jpg",
+      "publisher": "David Castor / Wikimedia Commons",
+      "credit": "David Castor",
+      "caption": "Vejbybadets bassänger från luften sommaren 2022, före renoveringen",
+      "license": {
+        "name": "CC0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": false,
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Vejbybadet_07_juli_2022.jpg/960px-Vejbybadet_07_juli_2022.jpg"
     }
   ]
 }
