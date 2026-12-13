@@ -894,7 +894,8 @@
       { "name": "Hoppbassängen", "kind": "leisure" },
       { "name": "Bubbelpoolen", "kind": "leisure" },
       { "name": "Undervisningsbassängen", "kind": "teaching" },
-      { "name": "Äventyrsbad med barnlagun", "kind": "leisure" }
+      { "name": "Äventyrsbad", "kind": "leisure" },
+      { "name": "Barnlagunen", "kind": "leisure", "depth": [0.28, 0.28] }
     ],
     "photoSources": [
       {
@@ -20345,6 +20346,14 @@
   },
   {
     "id": "stenungsund-arena",
+    "poolTemperatureMinimums": {
+      "url": "https://www.stenungsund.se/arenan/stenungsund-arena/simhall/vara-bassanger",
+      "heading": "Lilla bassängen",
+      "minimumLabel": "eller varmare",
+      "statement": "^Temperatur:",
+      "suffix": "\\s+Längd:",
+      "prefixes": {"Lilla bassängen": "Temperatur:"}
+    },
     "visitPages": [{"url":"https://www.stenungsund.se/arenan/stenungsund-arena/simhall/vara-bassanger","title":"Bassängmått på Stenungsund Arena","selector":"main p, main li, main td, article p","rules":[{"pattern":"Djup: Botten är höj- och sänkbar, djupet kan därför variera[.] Standard djup är 100 cm","text":"Lilla bassängen har höj- och sänkbar botten. Standarddjupet är 100 cm."}]}],
     "amenitiesPages": [{
       "url": "https://www.stenungsund.se/arenan/stenungsund-arena/om-stenungsund-arena/oppettider-stenungsund-arena",
@@ -20385,6 +20394,8 @@
         "name": "Stora bassängen",
         "kind": "lap",
         "length": 25,
+        "width": 20,
+        "depth": [1.2, 1.8],
         "temperature": [
           27,
           27
@@ -20394,7 +20405,8 @@
       {
         "name": "Lilla bassängen",
         "kind": "teaching",
-        "length": 12.5
+        "length": 12.5,
+        "width": 6
       },
       {
         "name": "Varmbassängen",
@@ -20408,6 +20420,7 @@
       {
         "name": "Plaskpoolen",
         "kind": "leisure",
+        "depth": [0.17, 0.17],
         "temperature": [
           32,
           32
@@ -58907,6 +58920,10 @@
         "name": "Varma utomhuspooler",
         "kind": "leisure",
         "quantity": 3
+      },
+      {
+        "name": "Kallvattenpool utomhus",
+        "kind": "leisure"
       }
     ],
     "amenities": [
@@ -65649,10 +65666,16 @@
         "name": "Inomhuspool",
         "kind": "leisure",
         "length": 12,
+        "width": 4,
+        "depth": [1.55, 1.55],
         "temperature": [
           28,
           30
         ]
+      },
+      {
+        "name": "Jacuzzi",
+        "kind": "leisure"
       }
     ],
     "amenities": [

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { load } from "cheerio";
-import { hagabadetPoolDetails, himlabadetOutdoorDetails, piteaPoolDetails, refreshNamedPoolLaneCounts, refreshNamedPoolTemperatureMinimums, refreshNamedPoolTemperatures, svedalaOutdoorPoolDetails } from "../scripts/registered-pool-details.mjs";
+import { hagabadetPoolDetails, himlabadetOutdoorDetails, huddingePoolDetails, piteaPoolDetails, refreshNamedPoolLaneCounts, refreshNamedPoolTemperatureMinimums, refreshNamedPoolTemperatures, svedalaOutdoorPoolDetails } from "../scripts/registered-pool-details.mjs";
 import { importRegistered, parseRegistered } from "../scripts/registered.mjs";
 import venues from "../data/registered-venues.json" with { type: "json" };
 
@@ -31,6 +31,31 @@ test("Storsjöbadet attributes relax temperatures only to separately ticketed po
     ["Stilla pool inomhus i Relaxen", [37, 37], true],
   ]);
   assert.ok(section.pools.slice(-3).every(pool => pool.temperatureSource === source));
+});
+
+test("Stenungsund keeps the named teaching pool minimum without borrowing the paddling-pool reading", () => {
+  const venue = venues.find(v => v.id === "stenungsund-arena");
+  const source = { url: venue.poolTemperatureMinimums.url, checkedAt: "2026-12-13T13:06:00Z" };
+  const section = { pools: venue.pools.map(pool => ({ ...pool })) };
+  const html = "<main><h2>Lilla bassängen</h2><p>Temperatur: 32 grader eller varmare Längd: 12,5 meter</p>"
+    + "<h2>Plaskpoolen</h2><p>Temperatur: 32 grader Djup: 17 centimeter</p></main>";
+  refreshNamedPoolTemperatureMinimums(section, undefined, venue.poolTemperatureMinimums, html, source);
+  const small = section.pools.find(pool => pool.name === "Lilla bassängen");
+  assert.equal(small.temperatureMinimum, 32);
+  assert.equal(small.temperature, undefined);
+  assert.equal(small.temperatureMinimumSource, source);
+  assert.equal(section.pools.find(pool => pool.name === "Plaskpoolen")?.temperatureMinimum, undefined);
+});
+
+test("Huddinge keeps actual basin depths scoped to the named pools", () => {
+  const html = load("<main><h2>Våra bassänger</h2><ul>"
+    + "<li>25-metersbassäng: åtta banor, 27 grader, djup mellan 130 cm - 150 cm.</li>"
+    + "<li>Hoppbassäng: 27 grader, 3,5 meter djup. Där finns en enmeterssvikt.</li>"
+    + "<li>Djungellandet: 32 grader.</li></ul></main>");
+  const { pools } = huddingePoolDetails(html);
+  assert.deepEqual(pools.map(p => [p.name, p.depth]), [
+    ["25-metersbassäng", [1.3, 1.5]], ["Hoppbassäng", [3.5, 3.5]], ["Djungellandet", undefined],
+  ]);
 });
 
 test("Fyrishov keeps the closure indefinite and reports the operator's reopening estimate", async () => {
