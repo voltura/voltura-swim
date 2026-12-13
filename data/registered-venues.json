@@ -35693,7 +35693,42 @@
         "pattern": "^I upplevelsebadet finns det en ramp med ledstänger som gör det lättare att ta sig ner i bassängen\\.",
         "text": "Upplevelsebadet har en ramp med ledstänger ner i bassängen."
       }]
-    }],
+    },
+      {
+        "url": "https://navet.umea.se/sidor/infordittbesok/tillganglighet.4.cfe8cf1192b3eb72212a4a7.html",
+        "title": "Pluppbassängens trappa och tillgänglighet för åskådare",
+        "rules": [
+          {
+            "heading": "Bassängerna",
+            "pattern": "Även Pluppbassängen har en trappa med ledstänger för att underlätta för besökare med rörelsenedsättningar[.]$",
+            "text": "Pluppbassängen har trappa med ledstänger."
+          },
+          {
+            "heading": "Rullstolar och barnvagnar",
+            "pattern": "Det finns även laddplats för elrullstolar[.]$",
+            "text": "Laddplats för elrullstol finns vid entrén."
+          },
+          {
+            "selector": "p:contains('Hiss mellan entréplan och läktaren finns')",
+            "pattern": "^På läktaren som ligger på plan 1 vid kortsidan av 50-metersbassängen finns platser som är särskilt anpassade för rullstolsanvändare[.] Hiss mellan entréplan och läktaren finns vid bassängens kortsida[.]$",
+            "text": "Det finns rullstolsplatser på läktaren vid 50-metersbassängens kortsida, med hiss från entréplanet."
+          }
+        ]
+      },
+      {
+        "url": "https://www.umea.se/upplevaochgora/evenemang/arrangeraevenemang/lokalerinomhus/navetbadhus.4.39959517ddadc65082873.html",
+        "title": "Tävlingsbassängens bredd och reglerbara botten",
+        "selector": "main h1",
+        "requiredText": "^Navet, badhus$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^50 meter tävlingsklassad bassäng, 50 gånger 25 meter, 1,8 meter djup med delvis reglerbar botten[.]",
+            "text": "Tävlingsbassängen är 50 × 25 m och har delvis reglerbar botten."
+          }
+        ]
+      }
+    ],
     "poolTemperatures": {
       "url": "https://navet.umea.se/sidor/infordittbesok/fragorochsvar.4.cfe8cf1192b3eb72212a1ed.html",
       "valueOnly": true,
@@ -35999,6 +36034,26 @@
     "operator": "Umeå kommun",
     "directory": "https://www.umea.se/bad",
     "id": "obbolabadet",
+    "visitPages": [
+      {
+        "url": "https://www.umea.se/obbolabadet",
+        "title": "Badregler för barn på Obbolabadet",
+        "selector": "main h1",
+        "requiredText": "^Obbolabadet$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Den som är under 18 år och inte är simkunnig måste ha med sig en vårdnadshavare eller annan vuxen som kan ansvara för dennes säkerhet[.]$",
+            "text": "Den som är under 18 år och inte kan simma behöver ha med sig en ansvarig vuxen."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Icke simkunniga barn ska alltid ha en vuxen med sig i bassängen[.] Det är inte tillräckligt att ansvarig står vid bassängkanten utan ska befinna sig i vattnet tillsammans med barnet[.]$",
+            "text": "En vuxen ska vara med i vattnet med barn som inte kan simma. Det räcker inte att stå vid kanten."
+          }
+        ]
+      }
+    ],
     "umeaKompiskortName": "Obbolabadet",
     "amenitiesPage": {
       "url": "https://www.umea.se/obbolabadet",
