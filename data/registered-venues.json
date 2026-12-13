@@ -31058,6 +31058,43 @@
   },
   {
     "id": "odenbadet",
+    "poolTemperatures": {
+      "url": "https://www.falkoping.se/odenbadet/traning-och-motionssim",
+      "headings": {
+        "Motionsbassäng": "Motionssim",
+        "Varmvattenbassäng": "Rehab"
+      },
+      "prefixes": {
+        "Motionsbassäng": "Vattentemperaturen är cirka ",
+        "Varmvattenbassäng": "Vattentemperaturen är cirka "
+      },
+      "approximate": true
+    },
+    "amenitiesPages": [
+      {
+        "url": "https://www.falkoping.se/odenbadet/traning-och-motionssim",
+        "heading": "Motionssim",
+        "keys": [
+          "divingTower"
+        ],
+        "evidence": {
+          "divingTower": "^Det finns hopptorn på 1 och 3 meter[.]$"
+        }
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.falkoping.se/odenbadet/traning-och-motionssim",
+        "title": "Hopptorn i den stora motionsbassängen",
+        "rules": [
+          {
+            "heading": "Motionssim",
+            "pattern": "^Det finns hopptorn på 1 och 3 meter[.]$",
+            "text": "25-metersbassängen inomhus har hopptorn på 1 och 3 meter."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.falkoping.se/odenbadet/kontakta-odenbadet",
       "accessibilityGuide": {
