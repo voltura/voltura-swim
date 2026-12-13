@@ -16082,6 +16082,21 @@
         "rules": [
           {
             "selector": "main p",
+            "pattern": "2 sviktar på 1 respektive 3 meter och 2 trampoliner på 3 respektive 5 meter",
+            "text": "Hopp- och lekbassängen har sviktar på 1 och 3 meter och fasta hopphöjder på 3 och 5 meter."
+          },
+          {
+            "selector": "main p",
+            "pattern": "För att åka i vågmaskinen måste du vara 6 år eller äldre",
+            "text": "Åldersgränsen för vågmaskinen är 6 år."
+          },
+          {
+            "selector": "main p",
+            "pattern": "8 år eller äldre för den utan åkring[.] För rutschkanan med åkring är åldersgränsen 5 år eller äldre i vuxens sällskap",
+            "text": "Rutschkanan utan åkring har 8-årsgräns. Rutschkanan med åkring har 5-årsgräns och kräver vuxet sällskap."
+          },
+          {
+            "selector": "main p",
             "pattern": "^Bredvid hopp- och lekbassängen finns det en multibassäng med höj-och sänkbar botten, djupet kan vi anpassa från 0-2m efter behov[.].*som lekbassäng och då på cirka 80 cm djup[.]$",
             "text": "Multibassäng 1 har ställbart djup 0–2 m, cirka 0,8 m vid lekbad."
           }
@@ -16137,13 +16152,13 @@
     ],
     "pools": [
       {
-        "name": "Motionsbassängen",
+        "name": "Motionsbassängen", "width": 20, "depth": [1.2, 2],
         "length": 25,
         "lanes": 8,
         "kind": "lap"
       },
       {
-        "name": "Hopp- och lekbassängen",
+        "name": "Hopp- och lekbassängen", "depth": [1.2, 4.45],
         "length": 25,
         "kind": "diving"
       },
