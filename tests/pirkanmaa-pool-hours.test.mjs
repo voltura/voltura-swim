@@ -135,8 +135,9 @@ test("Only exact Pirkanmaa destinations and the owned programme may be replaced"
     }
     const guarded=await collect(independentlyClosed,later);
     // Filter collectors may advance amenities (Nokian classes, wired
-    // 2026-12-12); the guarded hours programme must stay untouched.
-    const stripAmenities=f=>({...f,sections:f.sections.map(({amenities:_amenities,...section})=>section)});
+    // 2026-12-12) and the reviewed-photo collector may append gallery
+    // photos; the guarded hours programme must stay untouched.
+    const stripAmenities=f=>({...f,sections:f.sections.map(({amenities:_amenities,photos:_photos,...section})=>section)});
     assert.deepEqual(stripAmenities(find(guarded,target.id)),stripAmenities(closed));
     assert.deepEqual(plan(find(guarded,target.id),date,900,0,30,later),[]);
     assert.equal(find(guarded,sibling.id).sections[0].sources.hours.checkedAt,later.toISOString());
@@ -158,15 +159,21 @@ test("Only exact Pirkanmaa destinations and the owned programme may be replaced"
 
 test("Exceptions-only seed beyond the edition still blocks Pirkanmaa replacement",async()=>{
   const changed=structuredClone(base), target=find(changed,nokia.id), s=target.sections[0];
-  assert.deepEqual(s.hours,[]);
+  // The seed now carries a weekly programme; construct the
+  // exceptions-only state (Christmas rows seeded standalone, proof
+  // 2026-12-12T09:27Z) this guard exists for.
+  s.hours=[];
+  s.sources.hours={url:nokia.url,checkedAt:"2026-12-12T09:27:00.000Z"};
+  delete s.sources.hoursSupplement;
   s.exceptions.push({from:"2027-03-01",to:"2027-03-01",kind:"swim",intervals:[]});
   const refused=await collect(changed,new Date(now.getTime()+60000));
   assert.deepEqual(find(refused,nokia.id).sections[0].hours,[]);
   assert.equal(find(refused,nokia.id).sections[0].sources.hours.checkedAt,s.sources.hours.checkedAt);
-  // And the plain seeded state does bootstrap into the full programme,
+  // And the plain seeded state does refresh into the full programme,
   // keeping Nokia 5.1 unconfirmed in both kinds.
   const bootstrapped=await collect(base,new Date(now.getTime()+60000));
   const section=find(bootstrapped,nokia.id).sections[0];
+  assert.equal(section.sources.hours.checkedAt,new Date(now.getTime()+60000).toISOString());
   assert.equal(section.hours.length,2);
   for(const kind of ["swim","entry"])
     assert.ok(section.exceptions.some(e=>e.from==="2027-01-05"&&e.kind===kind&&e.unconfirmed),kind);

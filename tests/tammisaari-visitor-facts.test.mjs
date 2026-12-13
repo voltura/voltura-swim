@@ -32,8 +32,13 @@ test("Tammisaari swim and entry programmes match the official page", () => {
   assert.deepEqual(ex["2027-01-06:entry"], [{ start: 660, end: 1020 }]);
   for (const key of ["sauna", "hotTub", "classes", "accessible"])
     assert.equal(s.amenities[key].available, true, key);
+  // Ball-hall gym in the same complex, single ticket at the swim-hall
+  // cashier (official Raseborg article); the note keeps that scope explicit
+  // instead of claiming the swim ticket includes the gym.
+  assert.equal(s.amenities.gym.available, true, "gym");
+  assert.match(s.amenities.gym.note, /samassa kompleksissa; kertalippu uimahallin kassalta/u);
   assert.ok(s.admission[0].prices.includes("Aikuinen 6,50 €"));
-  for (const key of ["gym", "babysim", "divingTower", "cafe", "relaxArea"])
+  for (const key of ["babysim", "divingTower", "cafe", "relaxArea"])
     assert.equal(s.amenities[key].available, null, key);
 });
 

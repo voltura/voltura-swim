@@ -122,7 +122,7 @@ function migrateTommolansalmi(candidate, seed) {
   if (current?.sections.length !== 1 || reviewed?.sections.length !== 2) return false;
   const digest = value => createHash("sha256").update(JSON.stringify(value)).digest("hex");
   if (digest(current) !== "02937af5a7e775dda88ba8c0a5cc9b2a91ba90764646bed22e10fe7e956d1459" ||
-      digest(reviewed) !== "4df7ceccd5b1801be72f7220f1e94cef0512a6d325888a162aaaebcec736c67e") return false;
+      digest(reviewed) !== "286fb92277d93c1dabc43cba47af2cfb30fdcf4bd8a02882c96fddeddf60ac4b") return false;
   validateMarketCatalogue("fi", seed, true);
   current.sections = structuredClone(reviewed.sections);
   return true;
@@ -347,7 +347,25 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
       facility.operator === "Käringsund Resort & Conference" && facility.municipalityCode === "043" &&
       section.address === "Käringsundsvägen 194, 22270 Eckerö" && section.environment === "outdoor" &&
       section.reservationOnly === true && section.website === "https://www.karingsund.ax/aktiviteter/bastu-bad-chillax";
-    if (reviewed?.visit && (!karingsundSeasonReview || karingsundDestination &&
+    const alandSite = candidate.market === "ax" && facility.id === section.id &&
+      reviewedEntry?.facility.id === facility.id && reviewedEntry.facility.operator === facility.operator &&
+      reviewedEntry.facility.municipalityCode === facility.municipalityCode &&
+      reviewed.website === section.website && reviewed.address === section.address &&
+      reviewed.environment === section.environment;
+    // Private hire is independent of public swim times and cannot replace an existing tariff.
+    if (alandSite && section.reservationOnly && reviewed.reservationOnly &&
+        (karingsundDestination || section.id === "ax-folkhalsans-allaktivitetshus") &&
+        section.admission === undefined && reviewed.admission?.length &&
+        reviewed.admission.every(offer => Date.parse(offer.checkedAt) <= Date.parse(checkedAt) &&
+          (offer.url === section.website || section.visit?.links?.some(link => link.url === offer.url)))) {
+      section.admission = structuredClone(reviewed.admission);
+      changed = true;
+    }
+    const eckeroReview = candidate.market === "ax" && section.id === "ax-eckero-camping-stugor";
+    const allowEckero = !eckeroReview || (alandSite &&
+      Date.parse(reviewed.sources?.visit?.checkedAt) <= Date.parse(checkedAt) &&
+      section.amenities.accessible?.available !== false);
+    if (reviewed?.visit && allowEckero && (!karingsundSeasonReview || karingsundDestination &&
       Date.parse(reviewed.sources.visit.checkedAt) <= Date.parse(checkedAt)) && allowLahtiReview(reviewed.sources?.visit) && allowVantaaReview(reviewed.sources?.visit) &&
       allowHelsinkiOutdoorReview(reviewed.sources?.visit) && allowTurkuReview(reviewed.sources?.visit) &&
       allowNordreFolloVisitorReview(candidate.market, facility, section, reviewed.sources?.visit, checkedAt) &&
@@ -484,6 +502,10 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
     if (retireLandalBookingPlaceholder(candidate.market, facility, section, reviewed, checkedAt)) changed = true;
     if (correctSondervigBookingLink(candidate.market, facility, section, reviewed, checkedAt)) changed = true;
     for (const [key, amenity] of Object.entries(reviewed?.amenities ?? {})) {
+      if ((candidate.market === "ax" && section.id === "ax-mariebad" && key === "babysim" ||
+           eckeroReview && key === "accessible") &&
+          (!alandSite || section.amenities[key]?.available != null ||
+            !(Date.parse(amenity.source?.checkedAt) <= Date.parse(checkedAt)))) continue;
       if (!allowLahtiReview(amenity.source) || !allowVantaaReview(amenity.source) ||
         !allowHelsinkiOutdoorReview(amenity.source) || !allowTurkuReview(amenity.source) ||
         !allowNordreFolloVisitorReview(candidate.market, facility, section, amenity.source, checkedAt) ||

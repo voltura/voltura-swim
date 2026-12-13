@@ -79,7 +79,7 @@ test("a 1 m springboard is not a diving tower and newer foreign proof is kept", 
 test("only the wired municipal halls match, with catalogue identity intact", () => {
   const wired = catalogue.facilities.filter(facility =>
     finnishPoolFilterSource("fi", facility, facility.sections[0]));
-  assert.equal(wired.length, 391); // +2 Lenkkisauna/Vanai routes 2026-12-12
+  assert.equal(wired.length, 394); // +2 Vesihelmi/Herrala, +1 Olari gym route, operator pins follow catalogue 2026-12-13
   assert.equal(finnishPoolFilterSource("dk", wired[0], wired[0].sections[0]), undefined);
 });
 

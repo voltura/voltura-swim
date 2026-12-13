@@ -61,8 +61,8 @@ test("current immutable FI, five authorities, scoped dates, independent sources 
   assert.deepEqual(windows(a,"2026-12-31"),ranges([390,990]));
   assert.deepEqual(windows(a,"2027-01-06"),ranges([780,1230]));
   assert.deepEqual(windows(a,"2027-01-07"),ranges([390,510],[750,1230]));
-  assert.deepEqual(windows(a,"2027-01-11"),ranges([780,1230]));
-  assert.deepEqual(windows(a,"2027-01-12"),ranges([390,510],[780,1230]));
+  assert.equal(windows(a,"2027-01-11"),null); // swim programme unpublished from 11.1, not a copied week
+  assert.equal(windows(a,"2027-01-12"),null);
   assert.match(b.admission[0].prices[0],/6,50/u);
   assert.deepEqual(windows(b,"2026-12-19"),ranges([600,1230]));
   assert.deepEqual(windows(b,"2026-12-26"),ranges([480,1230]));
@@ -72,7 +72,7 @@ test("current immutable FI, five authorities, scoped dates, independent sources 
   assert.deepEqual(windows(b,"2027-01-25"),ranges([375,1230]));
   assert.deepEqual(windows(b,"2027-01-30"),ranges([480,1230]));
   assert.deepEqual(windows(b,"2027-02-20"),ranges([480,1230]));
-  assert.equal(windows(b,"2026-12-23"),null); // unconfirmed, not normal Wednesday
+  assert.deepEqual(windows(b,"2026-12-23"),ranges([375,1230])); // confirmed normal Wednesday
   assert.deepEqual(windows(b,"2027-03-26"),[]);
   for(const day of ["2027-03-27","2027-03-28","2027-03-29"]) assert.deepEqual(windows(b,day),ranges([480,1230]),day);
   assert.equal(windows(b,"2027-03-30"),null);
@@ -160,7 +160,7 @@ test("exact coordinator seed is owned; migration loses no Easter/23.12/validity/
     const swim=parsed.exceptions.filter(e=>e.kind==="swim");
     for(const row of seed.exceptions){
       for(let day=row.from;day<=row.to;day=new Date(Date.parse(day)+864e5).toISOString().slice(0,10)){
-        const got=swim.find(e=>e.from===day);
+        const got=swim.find(e=>e.from<=day&&day<=e.to);
         assert.ok(got,entry.id+" missing "+day);
         assert.equal(Boolean(got.unconfirmed),Boolean(row.unconfirmed),entry.id+" "+day);
         if(!row.unconfirmed) assert.deepEqual(got.intervals,row.intervals,entry.id+" "+day);
@@ -170,32 +170,33 @@ test("exact coordinator seed is owned; migration loses no Easter/23.12/validity/
     assert.deepEqual(parsed.hours.filter(h=>h.kind==="swim").map(h=>h.label),
       seed.hours.map(h=>h.label),entry.id+" labels");
   }
-  // Siltamäki: correct 7.1 row in migration output, and the seed is owned
-  // both as-is and with that exact row appended (seed-fix either order).
+  // Siltamäki: correct 7.1 row in migration output; no swim programme
+  // after 10.1 (only gym hours are published from 11.1), that range
+  // unconfirmed exactly as in the seed.
   const siltSeed=section(catalogue,silt);
   const siltParsed=urheiluhallitScopedProgramme(silt.id,{url:silt.url,checkedAt:now.toISOString()});
   assert.deepEqual(siltParsed.exceptions.filter(e=>e.from==="2027-01-07"&&e.kind==="swim"),
     [{from:"2027-01-07",to:"2027-01-07",kind:"swim",intervals:ranges([390,510],[750,1230])}]);
+  assert.equal(siltParsed.hours.filter(h=>h.kind==="swim").at(-1).validTo,"2027-01-10");
+  assert.deepEqual(siltParsed.exceptions.filter(e=>e.kind==="swim"&&e.from>="2027-01-11"),
+    [{from:"2027-01-11",to:"2027-01-31",kind:"swim",unconfirmed:true}]);
   assert.match(siltParsed.hours.filter(h=>h.kind==="swim").at(-1).notes.join(" "),/ei ole erikseen julkaistu/u);
-  const fixed=structuredClone(siltSeed);
-  if(!fixed.exceptions.some(e=>e.from==="2027-01-07"))
-    fixed.exceptions.push({from:"2027-01-07",to:"2027-01-07",kind:"swim",intervals:ranges([390,510],[750,1230])});
-  assert.equal(silt.ownsPrevious(fixed,siltParsed,now),true,"siltamaki seed-fix shape");
-  const wrongFix=structuredClone(fixed);
-  wrongFix.exceptions.at(-1).intervals=ranges([390,660],[750,1230]);
+  const wrongFix=structuredClone(siltSeed);
+  wrongFix.exceptions.find(e=>e.from==="2027-01-07").intervals=ranges([390,660],[750,1230]);
   assert.equal(silt.ownsPrevious(wrongFix,siltParsed,now),false,"siltamaki wrong 7.1 row");
-  // Vuosaari: 23.12 unconfirmed and Easter preserved in output windows.
+  // Vuosaari: 23.12 confirmed normal Wednesday and Easter preserved.
   const vuoParsed=urheiluhallitScopedProgramme(vuo.id,{url:vuo.url,checkedAt:now.toISOString()});
   const vuoSection={...section(catalogue,vuo),hours:vuoParsed.hours,exceptions:vuoParsed.exceptions};
-  assert.equal(windows(vuoSection,"2026-12-23"),null);
+  assert.deepEqual(windows(vuoSection,"2026-12-23"),ranges([375,1230]));
   assert.deepEqual(windows(vuoSection,"2027-03-26"),[]);
   for(const day of ["2027-03-27","2027-03-28","2027-03-29"])
     assert.deepEqual(windows(vuoSection,day),ranges([480,1230]),day);
   assert.equal(windows(vuoSection,"2027-03-30"),null);
   assert.match(vuoParsed.hours.filter(h=>h.kind==="swim")[0].notes.join(" "),/joulusaunaa 24\.12\.2026/u);
   // Previous collector output (plain label, Vuosaari to 19.2, no
-  // 23.12/Easter rows, labelled swim exceptions) is still owned, and
-  // Christmas closures apply under the new programme labels.
+  // 23.12/Easter rows, Siltamäki copied 11.–31.1 programme, labelled
+  // swim exceptions) is still owned, and Christmas closures apply
+  // under the new programme labels.
   for(const entry of adapters){
     const seed=section(catalogue,entry);
     const parsed=urheiluhallitScopedProgramme(entry.id,{url:entry.url,checkedAt:now.toISOString()});
@@ -204,9 +205,12 @@ test("exact coordinator seed is owned; migration loses no Easter/23.12/validity/
       hours:parsed.hours.map(h=>({...h,source:{url:entry.url,checkedAt:stamp},
         ...(h.kind==="swim"?{label:"Yleisuinti",notes:[h.notes[0]],
           ...(entry===vuo&&h.validFrom==="2027-01-25"?{validTo:"2027-02-19"}:{})}:{})})),
-      exceptions:parsed.exceptions.filter(e=>e.from!=="2026-12-23"&&e.from<"2027-03-26")
+      exceptions:parsed.exceptions.filter(e=>e.from!=="2026-12-23"&&e.from<(entry===silt?"2027-01-11":"2027-03-26"))
         .map(e=>e.kind==="swim"?{...e,label:"Yleisuinti"}:e),
       sources:{...seed.sources,hours:{url:entry.url,checkedAt:stamp}}};
+    if(entry===silt) previous.hours.push(
+      {...previous.hours[0],validFrom:"2027-01-11",validTo:"2027-01-31"},
+      {...previous.hours[1],validFrom:"2027-01-11",validTo:"2027-01-31"});
     delete previous.sources.hoursSupplement;
     assert.equal(entry.ownsPrevious(previous,parsed,now),true,entry.id+" previous collector");
     const migrated={...seed,hours:parsed.hours,exceptions:parsed.exceptions};
@@ -215,4 +219,5 @@ test("exact coordinator seed is owned; migration loses no Easter/23.12/validity/
   }
   const siltMigrated={...siltSeed,hours:siltParsed.hours,exceptions:siltParsed.exceptions};
   assert.deepEqual(windows(siltMigrated,"2027-01-07"),ranges([390,510],[750,1230]));
+  assert.equal(windows(siltMigrated,"2027-01-15"),null);
 });

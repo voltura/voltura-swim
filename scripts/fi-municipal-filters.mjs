@@ -9,6 +9,12 @@
 // (pace-sali is not a conventional kuntosali); Mynämäki page h1 is a bare
 // &nbsp;, so its canonical URL is the identity anchor.
 export const municipalFilters = [
+  // Olari pool closed, gym in use at same address (a59, RAW replay pending).
+  ["fi-olarin-uimahalli", { name:"Olarin uimahalli", operator:"Espoo", code:"049",
+    website:"https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit",
+    h1:"Olarin kuntosali",
+    url:"https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/kuntosalit/olarin-kuntosali",
+    amenities:{ gym:/Henkilökunta huolehtii opastuksesta ja auttaa kuntosalikävijöitä/u } }],
   ["fi-harjavallan-uimahalli", {
     name: "Harjavallan uimahalli", operator: "Harjavalta", code: "079", h1: "Liikunta- ja uimahalli",
     url: "https://www.harjavalta.fi/kulttuuri-ja-vapaa-aika/liikunta-ja-uimahalli/",
@@ -34,6 +40,7 @@ export const municipalFilters = [
       classes: /Uima-altaalla on järjestettyä vesiumppaa, vauvauintia ja uimakouluja/u,
       gym: /Kuntosalilla on ohjattuja ryhmiä/u,
       cafe: /Virtaalassa on kahvio, joka on avoinna Virtaalan aukioloaikoina/u,
+      relaxArea: /Uima-allas eli terapia-allas/u,
     },
   }],
   ["fi-haapaveden-uimahalli", {
@@ -383,6 +390,9 @@ export const municipalFilters = [
       { h1: "Vauva- ja perheuinnit",
         url: "https://sport.pieksamaki.fi/liikuntapaikat/uimahalli/palvelut/kurssimuotoiset-ryhmat/vauva-ja-perheuinnit/",
         amenities: { babysim: /aloittavan vauvan tulee olla iältään vähintään 3 kuukautta/u } },
+      { h1: "Järjestyssäännöt",
+        url: "https://sport.pieksamaki.fi/liikuntapaikat/uimahalli/ohjeet/jarjestyssaannot/",
+        amenities: { sauna: /Saunominen on suoritettava ilman uima-asua/u } },
     ],
     // Only coffee/snack vending machines — cafe is false, never true.
     absent: { cafe: /Uimahallilla on asiakkaiden käytössä kahvi- sekä välipala-automaatti\./u },
@@ -500,7 +510,12 @@ export const municipalFilters = [
       // Accessible proof is on the shared Tampere page; seed keeps it.
       divingTower: /10 metrin hyppytaso/u,
       cafe: /Maauimalassa toimii Kahvila Kaleva/u,
+      relaxArea: /iso nurmialue, jolla voi esimerkiksi ottaa aurinkoa ja syödä eväitä/u,
     },
+    extraSources: [{ h1: "The Outdoor Swimming Pool opens on Friday 8 May 2026",
+      url: "https://www.tampere.fi/en/current/2026/05/08/outdoor-swimming-pool-opens-on-friday-8-may-2026",
+      amenities: { classes: [/the Outdoor Swimming Pool organises swimming lessons for children for a fee/u,
+        /The Outdoor Swimming Pool swimming school lessons will be held right at the start of summer from 1 June to 12 June/u] } }],
   }],
   // Pohjois-Pohjanmaa verified live 2026-12-12 (raw h1/canonical/anchors).
   // Haapajärvi/Lähde canonical metadata uses http on the HTTPS response
@@ -548,7 +563,7 @@ export const municipalFilters = [
     operator: "Nivala", code: "535",
     url: "https://liikunta.nivala.fi/liikuntakeskus-uikko/uimala/",
     amenities: {
-      // Inva-/perhesauna is bookable special/family use only; sauna held.
+      sauna: /Inva-\/perhesauna/u,
       gym: /kuntosalin käyttöoikeus 24\/7/u,
       cafe: /Uikossa on Uikko Café ja keilahalli/u,
       classes: /Altaassa järjestetään vesijumppia/u,
@@ -621,6 +636,9 @@ export const municipalFilters = [
       { h1: "Swimming Pool",
         url: "https://www.kemi.fi/en/leisure-and-culture/exercise-and-nature/swimming-pool/",
         amenities: { cafe: /There is also a cafeteria in the swimming pool/u } },
+      { h1: "Vauva- ja perheuinti",
+        url: "https://www.suomi.fi/palvelut/vauva-ja-perheuinti-kemin-kaupunki/a3732c30-f08f-4375-81fb-ce698e50e77f",
+        amenities: { babysim: /Ohjattua vauva- ja tenavauintia järjestetään Kemin uimahallin/u } },
     ],
   }],
   ["fi-tornion-uimahalli-kylpyla", {
@@ -670,6 +688,9 @@ export const municipalFilters = [
       { headings: ["Vauva- ja naperouinti", ""],
         url: "https://www.kokkola.fi/vapaa-aika/liikunta/uintikeskus-vesiveijari/ohjattu-vesiliikunta/vauva-ja-perheuinti/",
         amenities: { babysim: /Vauvauinti järjestetään lauantaisin/u } },
+      { headings: [], // Cafe Eden page has no h1; canonical pins identity (verified 2026-12-13).
+        url: "https://www.cafe-eden.fi/",
+        amenities: { cafe: /Lounaskahvila Cafe Eden toimii Kokkolassa Uintikeskus VesiVeijarin tiloissa/u } },
     ],
   }],
   ["fi-pietarsaaren-uimahalli", {
@@ -721,6 +742,7 @@ export const municipalFilters = [
         url: "https://www.suomi.fi/palvelut/palvelupiste/uimahalli-laihian-kunta/379f79ff-dbff-4a5b-bd05-01a01cd6c2e2",
         amenities: {
           hotTub: /Ison altaan yhteydessä on puolipyöreä poreallas/u,
+          relaxArea: /puolipyöreä poreallas sekä niskahierontasuihku/u,
           accessible: /Liikuntarajoitteisten uimareiden kulkua altaalle on helpotettu tuolihissillä/u } },
     ],
   }],
@@ -821,6 +843,7 @@ export const municipalFilters = [
     name: "Heinolan uimahalli", operator: "Heinola", code: "111", h1: "Uimahalli",
     url: "https://www.heinola.fi/hyvinvointi-ja-vapaa-aika/liikunta-ja-ulkoilu/uimahalli/",
     amenities: {
+      sauna: /Tilaussauna vuokrattavissa pienille ryhmille\./u,
       hotTub: /Kupla \(poreallas\)/u,
       gym: /Kuntosalilla laitteet ovat helppokäyttöisiä/u,
       classes: /Yleiset vesijumppavuorot/u,
@@ -897,6 +920,12 @@ export const municipalFilters = [
       sauna: /miesten ja naisten sauna- ja pukuhuonetilat/u,
       gym: /Leivonmäen kuntosali/u,
     },
+    extraSources: [
+      { h1: "Vapaa-aikatoimen liikuntaryhmät",
+        url: "https://www.joutsa.fi/vapaa-aika/vapaa-aikatoimen-liikuntaryhmat/",
+        amenities: { classes: [/Leivonmäen uimahalli ja vesiliikuntaryhmät/u,
+          /Vesijumppa, eläkeläiset klo 9:45-10:30/u] } },
+    ],
   }],
   // Pohjois-Savo verified live 2026-12-12 (raw h1/canonical/anchors).
   ["fi-saukko-iisalmen-uimahalli", {
@@ -911,6 +940,7 @@ export const municipalFilters = [
       babysim: /Uimahalli Saukossa järjestetään vauvauinteja/u,
       divingTower: /3 metrin hyppytorni/u,
       accessible: /Jumppa-altaaseen pääsee allasnostimella/u,
+      relaxArea: /Altaassa on porehierontapenkki, kaksi pohja-seinäporetta ja kolme niskahierontasuihkua/u,
     },
   }],
   ["fi-suonenjoen-uimahalli", {
@@ -983,6 +1013,7 @@ export const municipalFilters = [
       babysim: /Vauva- ja perheuinnit/u,
       accessible: /esteetön erillispukuhuone/u,
       divingTower: /5 metrin hyppykoroke/u,
+      relaxArea: /KylmävesiallasLämpötila: 4-8 °C/u,
     },
     extraSources: [
       { h1: "Wintterin uimahalli",
@@ -1034,6 +1065,7 @@ export const municipalFilters = [
       gym: /Kuntosali avoinna uimahallin aukioloaikoina\./u,
       classes: /Uimahallissa on vesijumppanäyttö/u,
       accessible: /Uimahalli on liikuntaesteetön\./u,
+      relaxArea: /Niskahierontasuihku ja porealue/u,
     },
   }],
   ["fi-lappeenrannan-uimahalli", {
@@ -1154,7 +1186,7 @@ export const municipalFilters = [
    url:"https://www.vora.fi/fi/palvelut/liikunta-ja-urheilu/norrvallan-uimahalli/",
    amenities:{gym:/Uimahallin yhteydessä sijaitsee Norrvallan kuntosali/u,
     sauna:/Peseydy ennen ja jälkeen saunan/u},
-   extraSources:[{h1:"Norrvallan uimahalli - Vöyrin kunta - Suomi.fi",
+   extraSources:[{h1:"Norrvallan uimahalli",
      url:"https://www.suomi.fi/palvelut/palvelupiste/norrvallan-uimahalli-voyrin-kunta/eb2a63ee-e42b-4a45-b7fc-78652fd5e162",
      amenities:{relaxArea:/Viileämmistä pulahduksista nauttiville on myös kylmäallas/u}}]}],
   ["fi-kristiinankaupungin-uimahalli",{name:"Kristiinankaupungin uimahalli",h1:"Simhallen",
@@ -1177,10 +1209,12 @@ export const municipalFilters = [
  amenities:{sauna:/Kolme erillistä sauna-osastoa tarjoavat/u,
   cafe:/voit nauttia uinnin jälkeen kahvion tuotteista/u,
   classes:/uimahallissa on vesijumppanäyttö/u,
-  relaxArea:/rentoudu terapia-altaan poreissa/u}}],
-// hotTub HOLD: "terapia-altaan poreissa" ≠ poreallas. gym HOLD: only
-// "liikuntahallin tarjoamat kuntoilu- ja liikuntapalvelut" (vague).
-// babysim HOLD: dated 28.–29.11.2026 event, past.
+  relaxArea:/rentoudu terapia-altaan poreissa/u},
+ extraSources:[{h1:"Ilmajoki-halli",
+  url:"https://ilmajoki.fi/harrasta-ja-viihdy/liikunta/ilmajoki-halli/",
+  amenities:{gym:/kunto- ja voimailusali/u}}]}],
+// hotTub HOLD: "terapia-altaan poreissa" ≠ poreallas.
+// babysim seed-only: dated 28.–29.11.2026 SUH weekend event, no anchor.
 ["fi-teuvan-uimahalli",{name:"Teuvan uimahalli",h1:"Uimahalli ja kuntosali",
  operator:"Teuva",code:"846",
  website:"https://api.lipas.fi/v1/sports-places/505981",
@@ -1206,7 +1240,9 @@ export const municipalFilters = [
 // 31 °C. hotTub HOLD (2 porepistettä). sauna unknown — no official
 // mention on main/allastietoa/palvelut (palvelut = virtuaalivesijumppa).
 // Prices seed: adult 8,00 €, child 4–16 4,00 €, <4 free (main page).
-["fi-eskolan-maauimala", { name:"Eskolan maauimala", operator:"", code:"217",
+// sauna=true seed-only 2026-12-12: city hinnasto PDF järjestyssäännöt
+// "Käytäthän saunassa laudeliinaa/peflettiä." alajarvi.fi/wp-content/uploads/Valmis-hinnasto-1.1.2026.pdf
+["fi-eskolan-maauimala", { name:"Eskolan maauimala", operator:"Kannuksen kaupunki", code:"217",
   environment:"outdoor", h1:"Uima\u00adpai\u00adkat",
   website:"https://kannus.fi/vapaa-aika/liikunta/liikuntapaikat-ja-tilat/",
   url:"https://kannus.fi/asuminen-ja-ymparisto/kadut-tiet-ja-yleiset-alueet/uimapaikat/",
@@ -1250,6 +1286,7 @@ export const municipalFilters = [
   websites: ["https://www.karkola.fi/vapaa-aika/liikunta/uimahalli"],
   url: "https://karkola.fi/vapaa-aika/liikunta/uimahalli/",
   amenities: {
+    sauna: /kertakäyttöisen pefletin voi ostaa uimahallilta hintaan 0,50 €\/kpl/u,
     gym: /Kuntohuoneen käyttö sisältyy uimahallin pääsymaksuun/u,
     classes: /järjestetään viikoittain erilaisia vesivoimisteluryhmiä/u,
     babysim: /Lauantaisin altaiden vesi on vauvauintien jälkeen/u } }],
@@ -1261,6 +1298,7 @@ export const municipalFilters = [
     cafe: /Uima\u00ad?hal\u00ad?lin kahvio/u,
     gym: /uima\u00ad?hal\u00ad?lin ja kunto\u00ad?sa\u00ad?lin lipun\u00ad?myyn\u00ad?nistä/u,
     classes: /Virtu\u00ad?aa\u00ad?li\u00ad?nen vesijump\u00ad?pa\u00ad?laite/u,
+    sauna: /estee\u00ad?tön erityis\u00ad?pu\u00ad?ku\u00ad?tila ja terapia\u00ad?sauna/u,
     accessible: /estee\u00ad?tön erityis\u00ad?pu\u00ad?ku\u00ad?tila ja terapia\u00ad?sauna/u },
   absent: { babysim: /Vauvauin\u00ad?tia ei järjes\u00ad?tetä toistai\u00ad?seksi/u } }],
 ["fi-mantan-uimahalli", { name: "Mäntän uimahalli", h1: "Uimahalli", operator: "Mänttä-Vilppula", code: "508",
@@ -1347,7 +1385,12 @@ export const municipalFilters = [
         accessible:/Pukuhuoneissa \(sekä miesten että naisten\) on käytössä myös inva-pukuhuoneet/u,
         divingTower:/ponnahduslaudat 1 metrissä ja 3 metrissä sekä hyppytaso 5 metrissä/u,
         classes:/virtuaalivesijumppa-TV, josta asiakas voi valita itselleen vesijumppia/u,
-        relaxArea:/Viihdealtaassa voit rentoutua/u } }]}],
+        relaxArea:/Viihdealtaassa voit rentoutua/u } },
+     // Salon uimahalli is the city's only indoor hall; city baby/family
+     // swimming programme page does not name the venue.
+     { h1:"Lasten ja perheiden liikuntatoiminta",
+       url:"https://salo.fi/vapaa-aika-ja-matkailu/liikunta/ohjattuliikunta/lasten-ja-perheiden-liikuntatoiminta/",
+       amenities:{ babysim:[/Vauva- ja perheuinnit/u,/jakso 1: viikot 2–10/u] } }]}],
 
   ["fi-ilomantsin-uimahalli", { name:"Ilomantsin uimahalli", operator:"Ilomantsi", code:"146", h1:"Uimahalli",
     website:"https://api.lipas.fi/v1/sports-places/505817",
@@ -1528,7 +1571,7 @@ export const municipalFilters = [
     ],
   }],
   // Puikkari/PikkuSaimaa/Ulvila verified raw official 2026-12-12 (worker-e r37).
-  // Puikkari sauna held (tilaussauna only); PikkuSaimaa accessible held
+  // Puikkari sauna public (rules page, verified 2026-12-12); PikkuSaimaa accessible held
   // (invasauna+hissi, no pool lift stated); classes anchor on the virtual
   // screen, not the dated autumn vesijumppa line.
   ["fi-virkistysuimala-puikkari", { name:"Virkistysuimala Puikkari", operator:"Pudasjärvi", code:"615",
@@ -1538,9 +1581,12 @@ export const municipalFilters = [
                 cafe:/käytettävissäsi ovat kahvio, neuvottelutilat ja kuntosali/u },
     extraSources:[
       { h1:"Puikkarin tilat", url:"https://www.pudasjarvi.fi/puikkari/puikkarin-tilat/",
-        amenities:{ hotTub:/KylmäallasPoreallasMonitoimiallas/u } },
+        amenities:{ hotTub:/KylmäallasPoreallasMonitoimiallas/u,
+                    relaxArea:/KylmäallasPoreallasMonitoimiallas/u } },
       { h1:"Puikkarin hinnasto", url:"https://www.pudasjarvi.fi/puikkari/puikkarin-hinnasto/",
-        amenities:{ babysim:/Vauvauinti6,50/u, classes:/Vesijumpan ohjausmaksu \/ hlö/u } } ] }],
+        amenities:{ babysim:/Vauvauinti6,50/u, classes:/Vesijumpan ohjausmaksu \/ hlö/u } },
+      { h1:"Puikkarin ohjeita ja sääntöjä", url:"https://www.pudasjarvi.fi/puikkari/puikkarin-ohjeita-ja-saantoja/",
+        amenities:{ sauna:/Uintiaika uimahallissa on peseytymisineen ja saunomisineen 2 tuntia/u } } ] }],
   ["fi-uimahalli-pikkusaimaa", { name:"Uimahalli PikkuSaimaa", operator:"Savonlinna", code:"740",
     headings:["Uimahalli","Uimahalli PikkuSaimaa",""],
     website:"https://api.lipas.fi/v1/sports-places/505964",
@@ -1572,8 +1618,9 @@ export const municipalFilters = [
     amenities:{ classes:/Ylitornion uimahallilla on mahdollisuus osallistua vesijumppaan/u } },
     // Pool closed for renovation 1.6.2026-Aug 2027 (municipal page); sauna
     // describes the venue, closure notice governs access.
-    { h1:"Kuntotalo – Ylitornio", url:"https://ylitornio.fi/vapaa-aika/liikunta/kuntotalo/",
-      amenities:{ sauna:/Saunassa tulee käyttää laudeliinaa/u } }] }],
+    { h1:"Kuntotalo", headings:["Kuntotalo","Kuntotalo"], url:"https://ylitornio.fi/vapaa-aika/liikunta/kuntotalo/",
+      amenities:{ sauna:/Saunassa tulee käyttää laudeliinaa/u,
+                  relaxArea:/altaassa on viisi hierovaa laitetta/u } }] }],
   ["fi-rantakylan-uimahalli", { name:"Rantakylän uimahalli", operator:"Joensuu", code:"167", h1:"Rantakylän uimahalli",
   url:"https://www.joensuu.fi/vapaa-aika/liikunta-ja-ulkoilupaikat/rantakylan-uimahalli/",
   amenities:{ sauna:/Saunoihin pääsee suihkutuolilla/u,
@@ -1594,7 +1641,10 @@ export const municipalFilters = [
   absent:{ divingTower:/Uimahypyt eivät ole sallittuja kuntouintialtaaseen/u },
   extraSources:[{ h1:"Resortin täydeltä tekemistä Katinkullassa",
     url:"https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/katinkulta/tekemista/",
-    amenities:{ gym:/Modernilla kuntosalilla treenaat/u } }] }],
+    amenities:{ gym:/Modernilla kuntosalilla treenaat/u } },
+   { headings:["Information about Holiday Club Katinkulta"],
+     url:"https://www.holidayclubresorts.com/en/hotels-resorts/katinkulta/good-to-know/",
+     amenities:{}, absent:{ accessible:/the spa is not accessible/u } }] }],
   // Salla/Santasport/Lammi verified raw official 2026-12-12 (worker-e r39).
   ["fi-holiday-club-salla", { name:"Holiday Club Salla", operator:"", code:"732", h1:"Sallan kylpylä",
   url:"https://www.holidayclubresorts.com/fi/loma-asunnot/salla/kylpyla/",
@@ -1623,17 +1673,18 @@ export const municipalFilters = [
   // Löyly/BASE verified raw official 2026-12-12 (worker-e r40). Löyly
   // Sunday yoga held: classes filter is water/group exercise at pool,
   // yoga scope undecided. Merimasku cafe held: seasonal, closed to spring.
-  ["fi-loyly-helsinki", { name:"Löyly", operator:"", code:"091", h1:"Yleinen sauna",
+  ["fi-loyly-helsinki", { name:"Löyly", operator:"Löyly", operatorAlias:"", code:"091", h1:"Yleinen sauna",
   url:"https://www.loylyhelsinki.fi/yleinensauna",
   amenities:{ sauna:/savusaunan että perinteisen puusaunan/u,
               relaxArea:/saunat ja oleskelutilat ovat yhteiset/u },
   extraSources:[{ h1:"Kahvila", url:"https://www.loylyhelsinki.fi/kahvila",
     amenities:{ cafe:/Kahvila palvelee Löylyn ravintolasalissa/u } }] }],
-  ["fi-base-eat-heat-kuusamo", { name:"BASE Eat & Heat", operator:"", code:"305", headings:[],
+  ["fi-base-eat-heat-kuusamo", { name:"BASE Eat & Heat", operator:"BASE Eat & Heat", operatorAlias:"", code:"305", headings:[],
   url:"https://www.baseeatheat.fi/sauna-x-heat",
   amenities:{ sauna:/Sauna on avoinna päivittäin klo 12–22/u,
               cafe:/BASEn lounge-baari tarjoilee virkistävät juomat/u,
-              relaxArea:/sauna, altaat ja lounge ovat yhteiskäytössä/u } }],
+              relaxArea:/sauna, altaat ja lounge ovat yhteiskäytössä/u },
+  absent:{ babysim:/Muina aikoina yli 6-vuotiaat ovat tervetulleita saunomaan huoltajan seurassa/u } }],
   // Allas/Forum/Bodom verified raw official 2026-12-12 (worker-e r41).
   // Forum main page carries injected spam paragraph; anchors avoid it.
   ["fi-allas-pool", { name:"Allas Pool", operator:"", code:"091", environment:"outdoor",
@@ -1664,7 +1715,8 @@ export const municipalFilters = [
   url:"https://kajaani.fi/kulttuuri-ja-liikunta/liikunta/ulkoliikuntapaikat/otanmaen-maauimala/",
   amenities:{ sauna:/päivittäin lämpiävät saunat/u,
               gym:/Maauimalan yhteydessä toimii myös kuntosali/u,
-              classes:/Ohjattua vesijumppaa uintilipun/u } }],
+              classes:/Ohjattua vesijumppaa uintilipun/u,
+              relaxArea:/useampi terassi palvelee niin auringonpalvojia/u } }],
 ["fi-loiske-ahtari", { name:"Loiske Ähtäri", operator:"Ähtäri", code:"989", headings:["",""],
   url:"https://www.ahtari.fi/index.php/vapaa-aika-ja-liikunta/liikunta-ja-ulkoilu/uimahalli-loiske",
   website:"https://api.lipas.fi/v1/sports-places/613252",
@@ -1681,7 +1733,10 @@ export const municipalFilters = [
   // the indoor hall — not section proof for the outdoor pool. Removed
   // 2026-12-12; cafe/divingTower are maauimala-page facts.
   amenities:{ cafe:/Kassa ja kahvio avoinna/u,
-              divingTower:/hyppytorni 10 m/u } }],
+              divingTower:/hyppytorni 10 m/u },
+  extraSources:[{ headings:[],
+    url:"https://www.riihimaki.fi/asukaslehti/10-saunaa-ja-yhdeksan-muuta-faktaa-riihimaen-uimahallista/",
+    amenities:{ sauna:/maauimalan saunassa löylyä heitetään perinteiseen tapaan/u } }] }],
   // Eura verified raw official 2026-12-12 (worker-e r44). Forever Töölö
   // (members-only) and Fressi Clubhouse (pool unproven) held.
 ["fi-euran-uimahalli", { name:"Euran uimahalli", operator:"Eura", code:"050", h1:"UIMAHALLI",
@@ -1692,7 +1747,9 @@ export const municipalFilters = [
     { h1:"URHEILU\u00adTALON KAHVILA", url:"https://www.euranurheilutalo.fi/kahvila",
       amenities:{ cafe:/Kahvila uimahallin pääaulassa/u } },
     { h1:"VOIMAILUSALI & KUNTOSALI", url:"https://www.euranurheilutalo.fi/kuntosali/esittely",
-      amenities:{ gym:/Urheilutalon kuntoilusaleissa on laadukkaat ja monipuoliset laitteet/u } } ] }],
+      amenities:{ gym:/Urheilutalon kuntoilusaleissa on laadukkaat ja monipuoliset laitteet/u } },
+    { h1:"JUHLAT / KOKOUKSET", url:"https://www.euranurheilutalo.fi/kokoustila",
+      amenities:{ sauna:[/Kokoustila \+ tilaussauna/u,/40 € \/ 2 h/u] } } ] }],
   // Helsinki Itäkeskus/Jakomäki/Pirkkola verified official 2026-12-12 (worker-e r45).
 ["fi-itakeskuksen-uimahalli", { name:"Itäkeskuksen uimahalli", operator:"Helsinki", code:"091",
   website:"https://palvelukartta.hel.fi/fi/unit/41835",
@@ -1767,24 +1824,27 @@ export const municipalFilters = [
   url:"https://lapinlahdenlahde.fi/sauna/",
   amenities:{ sauna:/Kaupungin vanhin yleinen sauna/u,
               cafe:/Maksut Kahvila Lähteen kassaan kahvilan aukioloaikoina/u } }],
-["fi-caf-laiturin-sauna-kotka", { name:"Café Laiturin sauna", operator:"", code:"285",
+["fi-caf-laiturin-sauna-kotka", { name:"Marina Cafe Laituri", operator:"Perheyhtiö JP Laine", code:"285",
   headings:["Kylmävesiuinti","HUOM!","Hinnasto","Myynnissä myös sarjalippuja","Aikataulut"],
   url:"https://marinacafelaituri.fi/kylmavesiuinti/",
   amenities:{ sauna:/saunat ovat sekasaunoja/u,
               cafe:/Vuoro maksetaan kahvilan kassalle/u } }],
   // Marine/Kiilopaa/Rukatonttu verified raw official 2026-12-12 (worker-e r49).
-["fi-marine-sauna-rauma", { name:"Marine Sauna", operator:"", code:"684",
+["fi-marine-sauna-rauma", { name:"Marine Sauna", operator:"Satakunnan Marinekeskus", operatorAlias:"", code:"684",
   h1:"Satakunnan Marinekeskus",
   url:"https://www.satamarine.fi/kahvila/",
   amenities:{ sauna:/Sauna ja kahvilamme palvelee ympäri vuoden/u,
               cafe:/MARINE CAFE Sympaattisesta, upeat merimaisemat tarjoavasta kahvilasta/u,
               hotTub:/Pe 6 – 11 ja 15 – 22 \+ palju 15-22/u } }],
-["fi-kiilopaan-savusauna-inari", { name:"Kiilopään savusauna", operator:"", code:"148",
+["fi-kiilopaan-savusauna-inari", { name:"Kiilopään savusauna", operator:"Suomen Latu ry", code:"148",
   h1:"Kuurakaltio Saunamaailma",
   url:"https://www.kiilopaa.fi/kuurakaltio-savusauna-ja-uintipaikka",
   amenities:{ sauna:/Saunamaailman yleisövuoroilla savusauna ja puusaunat ovat avoinna/u,
               cafe:/Kammi ravintolamme on avoinna klo 21 asti/u,
-              relaxArea:/Saunajuomia voit nauttia savusaunan terassilla/u } }],
+              relaxArea:/Saunajuomia voit nauttia savusaunan terassilla/u },
+ extraSources:[{h1:"Minimarket & Gym - Suomen Latu Kiilopää",
+  url:"https://www.kiilopaa.fi/en/minimarket-gym",
+  amenities:{gym:/purchase a single visit to the gym/u}}]}],
 ["fi-rukatonttu-kuusamo", { name:"Rukatonttu", operator:"Hotelli-ravintola Rukatonttu", operatorAlias:"", code:"305", headings:[],
   // Public sauna/cafe proof lives on the homepage (raw-verified
   // 2026-12-12; /sauna/ now dually publishes the public shift,
@@ -1802,8 +1862,13 @@ export const municipalFilters = [
   allowReservationOnly:true, // public turns proven r50
   amenities:{ sauna:/Lonnan saaren yleinen sauna/u,
               cafe:/herkutteluhetki Lonnan ravintolassa/u,
-              relaxArea:/suuri yhteinen vilvoitteluterassi/u } }],
-["fi-koivurannan-saunalautta-oulu", { name:"Koivurannan saunalautta", operator:"", code:"564",
+              relaxArea:/suuri yhteinen vilvoitteluterassi/u },
+  extraSources:[
+    { h1:"Onko Lonnassa esteettömät kulkuyhteydet?",
+      url:"https://www.lonna.fi/onko-lonnassa-esteettomat-kulkuyhteydet/",
+      amenities:{},
+      absent:{ accessible:/Peseytymistilaan pääsee esteettömästi, mutta itse parvelle nouseminen edellyttää yhdeksän portaan kiipeämistä/u } }] }],
+["fi-koivurannan-saunalautta-oulu", { name:"Koivurannan saunalautta", operator:"KS-Lautta Oy", operatorAlias:"", code:"564",
   h1:"Näe, koe & nauti",
   url:"https://koivurannansaunalautta.fi/",
   allowReservationOnly:true, // public turns proven r50
@@ -1838,14 +1903,16 @@ export const municipalFilters = [
   amenities:{ sauna:/Savusaunassa on lisäksi yleisövuorot kaksi kertaa viikossa/u,
               relaxArea:/iso katettu terassi, jossa kelpaa viilentyä saunakertojen välissä/u } }],
   // Viikinsaari/Panoraama/Loylykontti Matinkyla verified raw official 2026-12-12 (worker-e r52; Panoraama yoga classes held, Loyly precedent).
-["fi-viikinsaaren-rantasauna-tampere", { name:"Viikinsaaren rantasauna", operator:"", code:"837",
+["fi-viikinsaaren-rantasauna-tampere", { name:"Viikinsaaren rantasauna", operator:"Suomen Hopealinja Oy", code:"837",
   h1:"Viikinsaaren rantasauna",
   url:"https://www.viikinsaari.fi/rantasauna",
   amenities:{ sauna:/Viikinsaaren saunan yleisövuoroilla/u },
   absent:{ hotTub:/Kylpytynnyri käytössä vain tilaussaunassa/u,
            accessible:/Saunarakennukseen on terassilta kaksi rappua, ei luiskaa/u },
   extraSources:[{ headings:[], url:"https://www.viikinsaari.fi/saunanvuokraaminen",
-    amenities:{ relaxArea:/Ulkona on oleskelutilaa terassilla/u } }] }],
+    amenities:{ relaxArea:/Ulkona on oleskelutilaa terassilla/u } },
+   { h1:"Viikinsaari regular service", url:"https://www.hopealinjat.fi/en/palvelut/viikinsaari-regular-service/",
+     amenities:{ cafe:/a kiosk and a summer café also serve visitors/u } }] }],
 ["fi-panoraamasauna-kolari", { name:"Rönölän savotta- ja savusauna", operator:"Rönölä", code:"273",
   h1:"Rönölä",
   url:"https://www.ronola.fi/",
@@ -1878,7 +1945,7 @@ export const municipalFilters = [
 ["fi-lillonkarin-rantasauna-rauma", { name:"Lillonkarin rantasauna", operator:"", code:"684",
   h1:"Uimapaikat ja rantasaunat",
   url:"https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilat-ja-paikat/uimapaikat-ja-rantasaunat/",
-  amenities:{ sauna:[/Lillonkarin rantasauna sijaitsee Unajassa/u,/Yleisövuorot kesä–elokuussa : Tiistai ja torstai klo 18–21 ja sunnuntai klo 16–20\. Maksuton\./u],
+  amenities:{ sauna:[/Lillonkarin rantasauna sijaitsee Unajassa/u,/Yleisövuorot kesä–elokuussa:Tiistai ja torstai klo 18–21 ja sunnuntai klo 16–20\. Maksuton\./u],
               relaxArea:/Varustelu: takkahuone 25 m² pukuhuoneet puulämmitteinen kiuas takka sähköliesi grillikatos/u } }],
 ["fi-sannan-sauna-helsinki", { name:"Sannan sauna", operator:"Vuosaari-Seura ry", operatorAlias:"", code:"091",
   h1:"Sannan sauna",
@@ -1893,7 +1960,7 @@ export const municipalFilters = [
               cafe:/tilaamalla herkulliset tarjoilut suoraan ravintolastamme/u,
               relaxArea:/viihtyisät oleskelutilat ja terassit järvinäköalalla/u } }],
   // Kairosmaja/Sotainvalidien/Pikisaari verified raw official 2026-12-12 (worker-e r55).
-["fi-kairosmaja-sauna-pelkosenniemi", { name:"Kairosmaja Sauna", operator:"", code:"583",
+["fi-kairosmaja-sauna-pelkosenniemi", { name:"Kairosmaja Sauna", operator:"Kansan Raamattuseura", operatorAlias:"", code:"583",
   h1:"Rantasauna Pyhällä – Kairosmaja",
   url:"https://kansanraamattuseura.fi/lomakeskukset/kairosmaja/rantasauna/",
   amenities:{ sauna:/Yleisövuorot joulukuussa: ti, ke, to ja la 17–19/u,
@@ -1916,7 +1983,8 @@ export const municipalFilters = [
     website:"https://nousiainen.fi/tiedote/kylmauintikauden-aloitus-falkinkoskella-ma-21-9/",
     url:"https://www.suomi.fi/palvelut/vesiliikunta-nousiaisten-kunta/e7b2ad0d-248f-4a46-b6f5-c966a692d532",
     amenities:{ sauna:/Falkinkoskella on sauna, kirkasvetinen lampi, laiturit, hyppytorni ja grilli/u,
-                divingTower:/Falkinkoskella on sauna, kirkasvetinen lampi, laiturit, hyppytorni ja grilli/u } }],
+                divingTower:/Falkinkoskella on sauna, kirkasvetinen lampi, laiturit, hyppytorni ja grilli/u,
+                relaxArea:/Falkinkoskella on sauna, kirkasvetinen lampi, laiturit, hyppytorni ja grilli/u } }],
   ["fi-nummilammen-sauna-rusko", { name:"Nummilammen sauna", operator:"Ruskon kunta", code:"704",
     environment:"mixed", allowReservationOnly:true,
     h1:"Nummilammen sauna on käytettävissä, talviuinnin järjestämistä selvitetään",
@@ -1934,7 +2002,11 @@ export const municipalFilters = [
   url:"https://www.sahanlahtiresort.fi/aktiviteetit/saunapaeivaet",
   amenities:{ sauna:/Lauantaisauna sisältyy majoituksen hintaan, muille hinta on 8 €\/hlö/u,
               hotTub:[/Koko Kansan Saunapäivinä lämmitetään useampi sauna, kylpytynnyri höyryää/u,
-                      /Niskalammen sauna ovat kaikki käytössä samalla saunarannekkeella/u] } }],
+                      /Niskalammen sauna ovat kaikki käytössä samalla saunarannekkeella/u] },
+  extraSources:[{h1:"Landscape Restaurant Koskivahti",
+    url:"https://www.sahanlahtiresort.fi/en/restaurants/landscape-restaurant-koskivahti",
+    amenities:{cafe:[/The Koskivahti restaurant in the main building at Sahanlahti serves its guests/u,
+      /to all customers on Saturdays and Sundays during the fall/u]}}] }],
 ["fi-noitajarven-rantasauna-rauma", { name:"Noitajärven rantasauna", operator:"", code:"684",
   h1:"Uimapaikat ja rantasaunat",
   url:"https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilat-ja-paikat/uimapaikat-ja-rantasaunat/",
@@ -1949,7 +2021,7 @@ export const municipalFilters = [
   amenities:{ sauna:/Sauna on lämmin yleisille vuoroille viikonloppuisin/u,
               cafe:/Ulkoilumajan kahvila palvelee myös yleisten saunavuorojen ajan/u } }],
   // Kotiharju/Hannukuru/Kiulu verified raw official 2026-12-12 (worker-e r57).
-["fi-kotiharjun-sauna-helsinki", { name:"Kotiharjun sauna", operator:"", code:"091", headings:[],
+["fi-kotiharjun-sauna-helsinki", { name:"Kotiharjun sauna", operator:"Kotiharjun Sauna Oy", operatorAlias:"", code:"091", headings:[],
   url:"https://www.kotiharjunsauna.fi/",
   amenities:{ sauna:/Miesten ja naisten saunat ovat perinteisiä yleisiä saunoja/u,
               cafe:/Kassalta voi vuokrata pyyhkeen ja ostaa saunavihdan, virvokkeita ja pientä purtavaa/u,
@@ -1979,7 +2051,7 @@ export const municipalFilters = [
   amenities:{ sauna:/Saman katon alta löydät hotellimajoituksen, kylpylän ja saunat, ravintolan/u,
               cafe:/Saman katon alta löydät hotellimajoituksen, kylpylän ja saunat, ravintolan/u,
               gym:/Ryhmäliikunta, HYROX ja kuntosali tarjoavat treeniä/u },
-  extraSources:[{ h1:"Kylpylä Kunnonpaikka Kuopion kupeessa, Siilinjärvellä",
+  extraSources:[{ h1:"Kylpylä KunnonpaikkaKuopion kupeessa, Siilinjärvellä",
     url:"https://kunnonpaikka.com/majoitu-ja-rentoudu/kylpyla/",
     amenities:{ hotTub:/Porealtaan rauhoittava vesi rentouttaa koko kehon ja mielen/u,
                 relaxArea:/Porealtaan rauhoittava vesi rentouttaa koko kehon ja mielen/u,
@@ -2133,4 +2205,10 @@ export const municipalFilters = [
    extraSources:[{h1:"Ohjatut liikuntaryhmät",
      url:"https://www.hameenlinna.fi/vapaa-aika-ja-matkailu/liikunta/hameenlinnan-liikuntahallit-oy/liikuntapalvelut/ohjatut-ryhmat/",
      amenities:{classes:/Eläkeikäisten vesijumpparyhmiä järjestetään Hämeenlinnan uimahallissa/u}}]}],
+  // Vesihelmi relaxArea verified official 2026-12-13 (worker a45);
+  // closed for renovation since 11.5.2025, re-verify terapia-allas at reopening.
+  ["fi-viihdeuimala-vesihelmi",{name:"Viihdeuimala Vesihelmi",operator:"Forssa",code:"061",
+   h1:"Viihdeuimala Vesihelmi",website:"https://www.vesihelmi.fi/",
+   url:"https://www.forssa.fi/vapaa-aika-ja-matkailu/viihdeuimala-vesihelmi-1102245898/",
+   amenities:{relaxArea:/liukumäet, aaltoallas, porealtaat, 25 metrin 6-ratainen kuntouintiallas ja lämmin terapia-allas/u}}],
 ];

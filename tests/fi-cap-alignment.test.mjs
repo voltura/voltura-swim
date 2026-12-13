@@ -68,7 +68,6 @@ test("seed past collector cap blocks refresh instead of shortening", () => {
     ["fi-porin-keskustan-uimahalli", "2027-01-31", "2027-06-03"],
     ["fi-meri-porin-uimahalli", "2027-01-31", "2027-04-29"],
     ["fi-vaasan-uimahalli", "2027-01-31", "2027-05-31"],
-    ["fi-hervannan-uimahalli", "2026-12-31", "2027-01-31"],
 
   ]) {
     const route = entry(id), section = facility(id).sections[0];

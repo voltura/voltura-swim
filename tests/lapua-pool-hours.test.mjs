@@ -7,7 +7,9 @@ import { finnishPools } from "../scripts/finnish-pool-hours-registry.mjs";
 import { lapuaPools } from "../scripts/lapua-pool-hours.mjs";
 
 const [la] = lapuaPools;
-const at = new Date("2026-12-12T03:30:00Z");
+// After the seeded programme proof (2026-12-12T22:38Z): a collector
+// replay must be fresher than the seed proof it replaces.
+const at = new Date("2026-12-13T03:30:00Z");
 const stamp = {url:la.url,checkedAt:at.toISOString()};
 const venue = `<link rel="canonical" href="https://lapua.fi/kulttuuri-vapaa-aika-ja-matkailu/liikuntapalvelut/virkistysuimala-sateenkaari/">
 <header><h1>Virkistysuimala Sateenkaari</h1></header><main><div class="reader-column">
@@ -108,7 +110,7 @@ test("Collector keeps Lapua last good and timestamp on a competing notice",async
   const base=await run(seed,at,venue);
   assert.equal(base.facilities[0].sections[0].sources.hours.checkedAt,at.toISOString());
   assert.equal(base.facilities[0].sections[0].amenities.divingTower.available,true);
-  const after=await run(base,new Date("2026-12-13T03:30:00Z"),
+  const after=await run(base,new Date("2026-12-14T03:30:00Z"),
     venue.replace("Meidät löytää","<p>24.12. uimahalli avautuu klo 12.</p>Meidät löytää"));
   assert.deepEqual(after.facilities[0].sections[0],base.facilities[0].sections[0]);
 });

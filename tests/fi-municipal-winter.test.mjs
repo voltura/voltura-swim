@@ -72,8 +72,9 @@ test("municipal winter routes keep the entire section on conflicting notices or 
   const kept=(await run(snapshot)).facilities;
   // Hours keep last-good on conflict/failure; the Kauniainen filter
   // collector (classes/accessible, wired 2026-12-12) may still advance
-  // amenities from the same page, so compare everything except amenities.
-  const strip=facilities=>facilities.map(f=>({...f,sections:f.sections.map(({amenities:_amenities,...section})=>section)}));
+  // amenities from the same page, and the reviewed-photo collector may
+  // append gallery photos, so compare everything except those.
+  const strip=facilities=>facilities.map(f=>({...f,sections:f.sections.map(({amenities:_amenities,photos:_photos,...section})=>section)}));
   assert.deepEqual(strip(kept),strip(snapshot.facilities));
   assert.equal(kept[0].sections[0].amenities.classes.available,true);
   assert.equal(kept[0].sections[0].amenities.accessible.available,true);

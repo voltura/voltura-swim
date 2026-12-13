@@ -43,8 +43,15 @@ test("Rauma four-venue gallery repair corrects only the misassigned cover and ap
   const updated = await replay(input);
   const after = ids.map(id => get(updated, id).photos);
   assert.deepEqual(after.map(photos => photos.length), [2,2,2,3]);
-  assert.deepEqual(after[1].slice(0, before[1].length), before[1]);
-  assert.deepEqual(after[3].slice(0, before[3].length), before[3]);
+  // Existing views are preserved exactly, except that the reviewed
+  // cover:true designation restores the first view as the sole cover where
+  // the FI seed integration stripped every cover flag to false.
+  const withCover = photos => photos.map((photo, index) =>
+    index === 0 ? { ...photo, cover: true } : photo);
+  assert.deepEqual(after[1].slice(0, before[1].length), withCover(before[1]));
+  assert.deepEqual(after[3].slice(0, before[3].length), withCover(before[3]));
+  for (const photos of after)
+    assert.equal(photos.filter(photo => photo.cover).length, 1);
   assert.deepEqual(after[2].map(p => [p.url, Boolean(p.cover)]), [
     [correct,true], ["https://www.rauma.fi/wp-content/uploads/2024/06/pitkajarvi-laituri-928x575.jpg",false],
   ]);
