@@ -6009,7 +6009,12 @@
   "varnamobadet": [
     {
       "url": "https://varnamobadet.se/priser/",
-      "title": "Entrépriser för utebadet"
+      "title": "Entrépriser för utebadet",
+      "selector": ".entry-content .wp-block-group:has(>h2:contains(\"Entrépriser\"))",
+      "rows": ".wp-block-group:has(>h3)",
+      "prices": true,
+      "requiredPriceRows": 3,
+      "priceRows": "^\\d+ kr (?:Barn/ungdom|Vuxen|Pensionär)\\b"
     }
   ],
   "vastertorps-simhall": [

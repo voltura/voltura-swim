@@ -23444,7 +23444,30 @@
   },
   {
     "id": "eksjo-simhall",
+    "amenitiesPages": [
+      {
+        "url": "https://eksjo.se/kultur-och-fritid/idrott-och-motion/simhall",
+        "selector": "main p:contains('kommer babysim att återgå')",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Från och med hösten 2025 kommer babysim att återgå till Eksjö Sim- och livräddningssällskap"
+        }
+      }
+    ],
     "visitPages": [
+      {
+        "url": "https://eksjo.se/kultur-och-fritid/idrott-och-motion/simhall",
+        "title": "Biljettvillkor för Eksjö simhall",
+        "rules": [
+          {
+            "selector": "main p, main li",
+            "pattern": "^Din entrébiljett är giltig för 3 timmars badtid[.]$",
+            "text": "Ordinarie badentré gäller i tre timmar."
+          }
+        ]
+      },
       {
         "url": "https://eksjo.se/kultur-och-fritid/idrott-och-motion/simhall",
         "title": "Motionssim och familjebad i Eksjö simhall",
@@ -25540,7 +25563,19 @@
   },
   {
     "id": "vetlanda-badhus",
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://vetlanda.se/uppleva-och-gora/aktorer/vetlanda-badhus",
+        "title": "Vetlanda badhus på kommunens webbplats",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^I Vetlanda badhus finns en 16-metersbassäng och en rehabbassäng med måtten 9,5 x 4 meter[.]",
+            "text": "Rehabbassängen är 9,5 × 4 meter."
+          }
+        ]
+      },
+      {
       "requiredText": "^Med pluspolarkortet .*Pluspolaren följer med utan att betala entréavgift .* medan du själv betalar ordinarie pris\\.",
       "url": "https://vetlanda.se/kultur-och-fritid/evenemang/pluspolare",
       "title": "Pluspolarkortet i Vetlanda",
@@ -25550,7 +25585,18 @@
         "text": "Med Pluspolarkortet går en stödperson in gratis. Kortinnehavaren betalar ordinarie entré."
       }]
     }],
-    "amenitiesPages": [{
+    "amenitiesPages": [
+      {
+        "url": "https://vetlanda.se/kampanjsida/bad--gym/bada/simskola/anmalan-och-tider-for-babysim-och-simskola",
+        "selector": "#h-Vetlanda + table td p:contains('Babysim 3-6 månader')",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Babysim (?:3-6|7-12) månader"
+        }
+      },
+      {
       "url": "https://vetlanda.se/kampanjsida/bad--gym/vara-anlaggningar/vetlanda-badhus",
       "keys": ["relaxArea", "cafe"],
       "evidence": { "relaxArea": "en hel relaxavdelning för dig", "cafe": "ta en enklare fika i caféet i receptionen\\b" }
@@ -36393,6 +36439,16 @@
     "id": "familjebadet-savsjo",
     "amenitiesPages": [
       {
+        "url": "https://savsjo.se/kultur-och-fritid/familjebadet/simkurser/babysim.html",
+        "selector": "main h1:contains('Babysim')",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Babysim$"
+        }
+      },
+      {
         "url": "https://savsjo.se/kultur-och-fritid/familjebadet/relaxbad.html",
         "keys": ["relaxArea", "hotTub"],
         "evidence": {"relaxArea": "^I vår relaxdel, som är en öppen del av simhallen, finns en bubbelpool", "hotTub": "^I vår relaxdel, som är en öppen del av simhallen, finns en bubbelpool"}
@@ -36411,7 +36467,35 @@
         "summary": "Personalen hjälper till att flytta den mobila liften, som kan användas i alla bassänger och bubbelpoolen."
       }
     },
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://www.savsjo.se/kultur-och-fritid/familjebadet/om-familjebadet/tillganglighet.html",
+        "title": "Tillgängliga utrymmen på Familjebadet",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "Vi har ett separat omklädningsrum för brukare och assistenter[.]",
+            "text": "Separat omklädningsrum finns för brukare och assistenter."
+          },
+          {
+            "selector": "main p, main li",
+            "pattern": "^Duschstolar, skötbord och lift finns i omklädningsrummet[.]$",
+            "text": "Omklädningsrummet har duschstolar och lift."
+          }
+        ]
+      },
+      {
+        "url": "https://savsjo.se/kultur-och-fritid/familjebadet/relaxbad.html",
+        "title": "Särskild relaxentré på Familjebadet",
+        "rules": [
+          {
+            "heading": "Tider, priser och bokning",
+            "pattern": "^160 kronor \\(ingår inte i årskort vuxen\\)$",
+            "text": "Det särskilda relaxbadet på fredagar kostar 160 kr och ingår inte i vuxnas årskort."
+          }
+        ]
+      },
+      {
       "url": "https://savsjo.se/kultur-och-fritid/familjebadet/motionssim.html",
       "title": "Motionssim på Familjebadet",
       "rules": [{
@@ -36579,6 +36663,17 @@
       "evidence": { "cafe": "ett café där besökarna kan köpa enklare tilltugg" }
     }],
     "visitPages": [
+      {
+        "url": "https://www.alvsbyn.se/uppleva-och-gora/idrott-och-motion/alvsbyns-sportcenter/simhall/bilder-fran-simhallen/",
+        "title": "Tillgängligt omklädningsrum på Älvsbyns sportcenter",
+        "rules": [
+          {
+            "selector": "main p, main figcaption",
+            "pattern": "^Funktionshinderanpassat omklädningsrum i anslutning till varmvattenbassängen[.]",
+            "text": "Tillgänglighetsanpassat omklädningsrum finns i anslutning till varmvattenbassängen."
+          }
+        ]
+      },
       {
         "url": "https://www.alvsbyn.se/uppleva-och-gora/idrott-och-motion/alvsbyns-sportcenter/simhall/oppettider-simhall/",
         "title": "Simhallens dusch- och omklädningstider",
@@ -39333,6 +39428,16 @@
     "amenitiesPages": [
       {
         "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Hudik-bad--relax.html",
+        "selector": "main h2#h-Relaxavdelning + p",
+        "keys": [
+          "relaxArea"
+        ],
+        "evidence": {
+          "relaxArea": "^På vår fina relaxavdelning får du tid att varva ner"
+        }
+      },
+      {
+        "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Hudik-bad--relax.html",
         "keys": [
           "cafe"
         ],
@@ -39410,6 +39515,17 @@
       }
     },
     "visitPages": [
+      {
+        "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Hudik-bad--relax.html",
+        "title": "Bokning av tillgängligt omklädningsrum",
+        "rules": [
+          {
+            "selector": "main .sv-collapsible-content p",
+            "pattern": "^Vid särskilda behov kan det mindre omklädningsrummet bokas via telefon eller direkt i kassan[.]",
+            "text": "Det mindre omklädningsrummet kan bokas per tillfälle via telefon eller i kassan."
+          }
+        ]
+      },
       {
         "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Hudik-bad--relax.html",
         "title": "Bassängfakta för Hudik bad & relax",
