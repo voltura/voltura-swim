@@ -95,6 +95,7 @@ import { collectStorsjohallenBreaks } from "./storsjohallen-school-hours.mjs";
 import { collectHakkasSauna } from "./hakkas-closure-sauna.mjs";
 import { collectVilanWarmHours } from "./vilan-warm-water.mjs";
 import { collectLeksandRelaxDetails } from "./leksand-relax-hours.mjs";
+import { collectMaserhallenRelaxDetails } from "./maserhallen-relax-hours.mjs";
 import { applyAvestaTeachingBooking } from "./avesta-teaching-bookings.mjs";
 import { parseHoglandPackages } from "./hogland-wellness.mjs";
 import { collectAlftaClosure } from "./alfta-public-closure.mjs";
@@ -20410,6 +20411,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       if (facility && venue.id === "arvika-simhall") {
         await collectArvikaComboAge(facility.sections[0], previousSection, today, fetchOfficial, trySource);
+      }
+      if (facility && venue.id === "maserhallen") {
+        await collectMaserhallenRelaxDetails(facility.sections[0], previousSection, today, stamp, fetchOfficial, trySource);
       }
       if (facility && venue.id === "leksandshallen") {
         await collectLeksandRelaxDetails(facility.sections[0], previousSection, today, stamp, fetchOfficial, trySource);
