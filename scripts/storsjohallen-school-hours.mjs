@@ -89,4 +89,3 @@ export async function collectStorsjohallenBreaks(section, previous, html, today,
     other.from <= row.from && other.to >= row.to)));
   if (rows.length) section.sources.status = school ? { url: storsjohallenSchoolCalendar, checkedAt: stamp } : prior;
 }
-

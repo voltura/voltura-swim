@@ -132,4 +132,3 @@ test("Näckenbadet refreshes only the uniquely named municipal teaching pool tem
   assert.deepEqual(old.pools[1], first.pools[1]);
   assert.equal((await refresh([other, exact, exact.replace("27,5", "29")], first, checkedAt)).pools[1].temperature, undefined);
 });
-

@@ -32,4 +32,3 @@ export async function collectHakkasSauna(section, previous, today, stamp, fetchO
   if (!section.visit.notes.includes(note)) section.visit.notes.push(note);
   if (!section.visit.links.some(link => link.url === hakkasClosureSource)) section.visit.links.push({ title, url: hakkasClosureSource });
 }
-

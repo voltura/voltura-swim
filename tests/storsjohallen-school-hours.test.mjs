@@ -49,4 +49,3 @@ test("Storsjöhallen retains dated evidence without restamping on bad sources", 
   assert.equal(wrongVenue.exceptions.length, 0);
   assert.throws(() => storsjohallenBreaks(calendar.replace("2027-01-08</p></main>", "2027-01-09</p></main>"), date), /Conflicting/u);
 });
-

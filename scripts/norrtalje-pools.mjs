@@ -63,7 +63,12 @@ export function norrtaljePoolDetails(section, html, landingHtml) {
   } else {
     const rows = content("Bassängerna").find("li").toArray().map(n => normal($(n).text()));
     const main = rows.find(text => /metersbassäng med/iu.test(text));
-    if (main) pools.push({ name: "Huvudbassäng", kind: "lap", ...measurements(main), ...measurements(rows.find(text => /^Badtemperatur/iu.test(text)) ?? "") });
+    if (main) {
+      const spec = section.id === "hallstavik-badhus" && /^(\d{1,2})-metersbassäng med \d+ banor, (\d{1,2}(?:[,.]\d+)?) meter bred[.]?$/iu.exec(main);
+      const width = spec && Number(spec[2].replace(",", "."));
+      pools.push({ name: "Huvudbassäng", kind: "lap", ...measurements(main), ...measurements(rows.find(text => /^Badtemperatur/iu.test(text)) ?? ""),
+        ...(width > 0 && width < Number(spec[1]) && { width }) });
+    }
     if (rows.some(text => /mindre barnpool/iu.test(text))) pools.push({ name: "Barnpool", kind: "leisure" });
     notes.push(...rows.filter(text => /sitter ihop med huvudbassängen/iu.test(text)));
   }

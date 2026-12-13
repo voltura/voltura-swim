@@ -25,4 +25,3 @@ test("Mora applies 16+ only inside the stated interval, including dated reopenin
   assert.deepEqual(dates("Simhall", date), [{ start: 600, end: 900, note: "Simhallen firar 50 år!" }]);
   assert.deepEqual(dates("Insläpp", date), [{ start: 600, end: 870 }]);
 });
-

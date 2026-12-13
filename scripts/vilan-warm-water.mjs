@@ -78,4 +78,3 @@ export async function collectVilanWarmHours(section, previous, today, stamp, fet
   section.schedules.push({ title: "Varmbassängens tider", url: vilanWarmExport, checkedAt,
     from: windows[0].date, to: windows.at(-1).date, windows });
 }
-

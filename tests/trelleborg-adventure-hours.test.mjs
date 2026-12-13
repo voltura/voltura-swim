@@ -33,4 +33,3 @@ test("Trelleborg rejects conflicting adults-only clocks and does not infer a fam
   const family = parse(html.replace("En vuxen på tre barn/ungdomar gäller", "Se villkor för familjekväll")).hours.find(h => h.label === "Äventyrsbad");
   assert.deepEqual(family.week[4], [{ start: 720, end: 1140 }]);
 });
-

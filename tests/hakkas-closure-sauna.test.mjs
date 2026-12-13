@@ -34,4 +34,3 @@ test("Hakkas retains the correct source stamp during an outage, not after a cont
   assert.deepEqual(current.closure.unavailableAmenities, ["sauna", "gym"]);
   assert.equal(sectionAmenity(current, "sauna", today).available, false);
 });
-

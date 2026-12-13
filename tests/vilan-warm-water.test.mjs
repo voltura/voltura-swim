@@ -61,4 +61,3 @@ test("Vilanbadet rejects foreign facilities, wrong dates and ambiguous access; o
   await collectVilanWarmHours(unlinked, prior, date, stamp, async () => official.replace("exportservice.", "www."), use);
   assert.equal(unlinked.schedules.length, 0);
 });
-
