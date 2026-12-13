@@ -20,9 +20,15 @@ export function ulricehamnChristmas($, supplemental, expected, today) {
   const announced = $("#h-Oppettider31augustitill31maj + div .sv-text-portlet-content > p:first-child")
     .filter((_, x) => normal($(x).children("strong").text()) === "OBS! Avvikande öppettider 20 december 2026 till 8 januari 2027");
   const source = announced.find("a[href]").toArray().some(x => new URL($(x).attr("href"), url).href === url);
-  if (!source || published($) !== "10 December 2026" && published($) !== "10 december 2026" ||
+  const currentEdition = page => {
+    const text = published(page);
+    if (!/^\d{1,2} (?:december 2026|januari 2027)$/iu.test(text)) return false;
+    const revised = dateOf(text, today);
+    return revised >= "2026-12-10" && revised <= today;
+  };
+  if (!source || !currentEdition($) ||
       !supplemental || supplemental('link[rel="canonical"]').attr("href") !== url ||
-      published(supplemental).toLowerCase() !== "10 december 2026") throw Error("Missing authoritative Ulricehamn Christmas calendar");
+      !currentEdition(supplemental)) throw Error("Missing authoritative Ulricehamn Christmas calendar");
   const block = supplemental("#svid12_396dbfaa1a23a75bd84df4af > .sv-text-portlet-content");
   if (block.length !== 1 || block.children("#h-Simochsporthallen").length !== 1) throw Error("Missing Ulricehamn simhall holiday block");
   const summary = lines(supplemental, block.children("#h-Simochsporthallen").next("p")).join(" ");
@@ -78,7 +84,7 @@ export function ulricehamnWinterEvent(venue, page, today, timetable, prior) {
   const row = timetable.exceptions.find(x => x.from === date && x.to === date && x.kind === "swim" && x.unconfirmed);
   if (!row) return;
   const noteText = "Vinterglöd: gratis badbiljett delas ut på plats till ett badpass. Funkisöppet 09:00–10:00.";
-  if (!page) {
+  const retain = () => {
     const saved = prior?.notices?.find(n => n.url === url && n.from === date && n.to === date && n.text === noteText);
     const backed = saved && prior.exceptions?.find(x => x.from === date && x.to === date && x.kind === "swim" &&
       x.label === row.label && x.intervals?.length === 4 && x.intervals[0].note === "Funkisöppet");
@@ -87,12 +93,13 @@ export function ulricehamnWinterEvent(venue, page, today, timetable, prior) {
       row.intervals = backed.intervals;
       timetable.notices = [...(timetable.notices ?? []), saved];
     }
-    return;
-  }
-  if (page('link[rel="canonical"]').attr("href") !== url ||
-      !page("h1").toArray().some(x => normal(page(x).text()) === "Vinterglöd - en aktivitetsdag för alla")) return;
+  };
+  if (!page || page('link[rel="canonical"]').attr("href") !== url) return retain();
+  const cancelled = /^Vinterglöd(?: i simhallen)? är inställt\b/iu;
+  if (lines(page, page("h1, main p, main li")).some(text => cancelled.test(text))) return;
+  if (!page("h1").toArray().some(x => normal(page(x).text()) === "Vinterglöd - en aktivitetsdag för alla")) return retain();
   const title = page("#svid12_7c01cd571a1f88e234e9c94f h3#h-Simochsporthallenklockan101530");
-  if (title.length !== 1) return;
+  if (title.length !== 1) return retain();
   const linesAt = lines(page, title.next("p"));
   const qualified = linesAt.find(x => /^• Funkisöppet i simhallen mellan 9[-–]10, därefter öppet för allmänheten$/u.test(x));
   const slots = linesAt.map(x => /^• Gratis bad i simhallen, badbiljetter delas ut på plats till tre olika pass, klockan ([\d., –-]+ och [\d. –-]+)$/u.exec(x)?.[1]).filter(Boolean);

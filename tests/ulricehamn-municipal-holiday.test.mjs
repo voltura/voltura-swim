@@ -35,6 +35,8 @@ test("Ulricehamn's published Christmas calendar separates water, age and last en
   assert.equal(x.get("2027-01-05")[0][0].end, 480);
   assert.equal(run(calendar, "2027-01-09").size, 0);
   assert.throws(() => run(calendar.replace("10 december 2026", "10 december 2025")), /calendar/);
+  assert.deepEqual(run(calendar.replace("10 december 2026", "12 december 2026")), x);
+  assert.throws(() => run(calendar.replace("10 december 2026", "14 december 2026")), /calendar/);
 });
 
 test("Ulricehamn's Vinterglöd has three public onsite-ticket slots and one separate Funkis slot", () => {
@@ -58,6 +60,12 @@ test("Ulricehamn's Vinterglöd has three public onsite-ticket slots and one sepa
   ulricehamnWinterEvent(id, undefined, date, unavailable, result);
   assert.deepEqual(unavailable, result);
   const different = make();
-  ulricehamnWinterEvent(id, load(event.replace("delas ut på plats", "säljs i förväg")), date, different);
+  ulricehamnWinterEvent(id, load(event.replace("delas ut på plats", "säljs i förväg")), date, different, result);
   assert.equal(different.exceptions[1].unconfirmed, true);
+  const missing = make();
+  ulricehamnWinterEvent(id, load(event.replace("svid12_7c01cd571a1f88e234e9c94f", "unknown")), date, missing, result);
+  assert.deepEqual(missing, result);
+  const cancelled = make();
+  ulricehamnWinterEvent(id, load(event.replace("Vinterglöd - en aktivitetsdag för alla", "Vinterglöd är inställt")), date, cancelled, result);
+  assert.equal(cancelled.exceptions[1].unconfirmed, true);
 });
