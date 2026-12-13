@@ -41,6 +41,7 @@ import { ljungbyWinterEdition } from "./ljungby-winter-edition.mjs";
 import { kopingChristmas } from "./koping-christmas.mjs";
 import { parseRaaKallbadhus } from "./raa-kallbadhus.mjs";
 import { parseStromstadKallbadhus } from "./stromstad-kallbadhus.mjs";
+import { collectPiggelinsMartenslundClasses } from "./piggelins-martenslund-classes.mjs";
 import { parsePalsjobaden } from "./palsjobaden.mjs";
 import { parseBastadKallbadhuset } from "./bastad-kallbadhuset.mjs";
 import { farnaDaySpa } from "./farna-day-spa.mjs";
@@ -19000,6 +19001,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
               if (previous?.available && !current?.available) section.amenities[key] = previous;
             }
           }
+        }
+        if (venue.id === "piggelins-martenslund") {
+          await collectPiggelinsMartenslundClasses(facility.sections[0], prior, fetchOfficial, trySource, stamp, today);
         }
         if (venue.swimSchool) {
           await collectActicPoolTemperature(venue, facility.sections[0], prior, fetchOfficial, trySource, stamp);
