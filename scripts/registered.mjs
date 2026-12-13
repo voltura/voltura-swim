@@ -1224,6 +1224,27 @@ function parseHalmstadArena($, _venue, source, today) {
     for (const group of hours) addOverride(exceptions, group, date, sessions ?? group.week[weekday]);
     addOverride(exceptions, entry, date, sessions ? admission(sessions) : entry.week[weekday]);
   }
+  // This separately posted booking is for a single Sunday, not recurring holiday hours.
+  const bookingDate = "2026-12-20";
+  const bookingPattern = /^Badet stä(?:ng|n)er kl[.] ([0-9]{1,2})[:.]([0-9]{2}) på söndag den 20 december$/iu;
+  const booking = $("main h2, main h3").filter((_, node) => bookingPattern.test(normal($(node).text()))).first();
+  const announcement = normal(booking.next("p").text());
+  if (today <= bookingDate && booking.length &&
+      /tidigare för allmänheten på söndag den 20 december eftersom att anläggningen är abb?onerad av SK Laxen[.]?$/iu.test(announcement)) {
+    const [, h, m] = bookingPattern.exec(normal(booking.text()));
+    const end = minutes(h, m);
+    if (+h > 23 || +m > 59 || end <= lead) throw new Error("Invalid Halmstad Arena event cutoff");
+    for (const [service, cutoff] of [...hours.map(group => [group, end]), [entry, end - lead]]) {
+      const explicit = exceptions.find(override => override.from === bookingDate && override.label === service.label &&
+        override.kind === service.kind);
+      const base = explicit?.intervals ?? service.week[weekday(bookingDate)];
+      if (!base) throw new Error("Missing Halmstad Arena schedule before event cutoff");
+      const clipped = base.map(window => ({ ...window, end: Math.min(window.end, cutoff) }))
+        .filter(window => window.start < window.end);
+      if (explicit) explicit.intervals = clipped;
+      else addOverride(exceptions, service, bookingDate, clipped);
+    }
+  }
   return { hours: [...hours, entry], exceptions };
 }
 
@@ -1498,8 +1519,12 @@ function parseBorasWeek($, venue, source, today) {
     const text = season ? "Stängt för säsongen. Öppnar i " + season[1] + "." : "Stängt för renovering fram till " + renovation[1] + ".";
     return { closure: { text, url: source.url } };
   }
+  const holidayHeader = content.find("p").filter((_, node) =>
+    /^Öppettider under jul och nyår\s*:?$/iu.test(normal($(node).text()))).first();
+  const holidayList = venue.id === "sandaredsbadet" ? holidayHeader.next("ul") : $();
+  const ordinaryItems = content.find("li").not(holidayList.find("li"));
   const week = emptyWeek();
-  for (const row of lines($, content.find("li"))) {
+  for (const row of lines($, ordinaryItems)) {
     const match = row.match(borasWeekday);
     if (!match) continue;
     const day = weekdays.findIndex(weekday => weekday.startsWith(match[1].toLowerCase()));
@@ -1523,7 +1548,7 @@ function parseBorasWeek($, venue, source, today) {
     ? [group, makeGroup(entry, week.map(windows => windows && borasAdjustIntervals(windows, entryLead)), source)]
     : [group];
   const exceptions = [];
-  for (const row of lines($, content.find("li"))) {
+  for (const row of lines($, ordinaryItems)) {
     const date = dateOf(row, today);
     if (!date || !/är badet stängt/iu.test(row)) continue;
     const closures = clockRanges(row);
@@ -1540,14 +1565,13 @@ function parseBorasWeek($, venue, source, today) {
       addOverride(exceptions, service, date, open);
     }
   }
-  const holidayHeader = content.find("p").filter((_, node) =>
-    /^Öppettider under jul och nyår$/iu.test(normal($(node).text()))).first();
   const updated = lines($, $("p")).find(line => /^Senast ändrad: \d{1,2} \p{L}+, 20\d{2}$/iu.test(line));
   const edition = updated && dateOf(updated.replace(",", ""), today);
   if (holidayHeader.length && edition) {
     const december = Number(edition.slice(0, 4)) - (edition.slice(5, 7) === "01" ? 1 : 0);
     const holidayHours = new Map();
-    for (const row of lines($, holidayHeader.nextUntil("ul,table,h2,h3", "p"))) {
+    const holidayRows = holidayList.length ? holidayList.children("li") : holidayHeader.nextUntil("ul,table,h2,h3", "p");
+    for (const row of lines($, holidayRows)) {
       const named = /^(nyårsafton|nyårsdagen)\s+stängt\.?$/iu.exec(row)?.[1].toLowerCase();
       const numeric = row.match(/\b(\d{1,2})\/(12|1)\b/u);
       const date = named ? (named === "nyårsafton" ? december + "-12-31" : (december + 1) + "-01-01")
