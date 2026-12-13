@@ -3449,6 +3449,24 @@
   },
   {
     "id": "actic-friskvagen-varberg",
+    "visitPages": [
+      {
+        "url": "https://www.actic.se/hitta-gym/gym-i-varberg/varberg-friskvagen/bad/",
+        "title": "Badbyxor och simkunnighet på Friskvågen",
+        "rules": [
+          {
+            "selector": "li",
+            "pattern": "^Babysimsbadbyxa som sitter tätt runt både ben och mage är obligatoriskt för barn upp till 3 år[.] Notera att användningen av engångsbadblöjor inte är tillåten i vattnet[.]$",
+            "text": "Barn upp till 3 år behöver tätsittande babysimbadbyxor. Engångsbadblöjor är inte tillåtna i vattnet."
+          },
+          {
+            "selector": "p",
+            "pattern": "^Alla som inte är simkunniga ska bada tillsammans med en simkunnig vuxen, oavsett ålder[.] Som simkunnig räknas den som kan simma 200 meter[.]$",
+            "text": "Den som inte kan simma 200 meter ska bada med en simkunnig vuxen, oavsett ålder."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://varbergsfastighets.se/fastigheter/fastighetsbestand/varmbadhuset",
       "accessibilityGuide": {
@@ -7189,6 +7207,26 @@
   },
   {
     "id": "stuguns-inomhusbad",
+    "visitPages": [
+      {
+        "url": "https://www.ragunda.se/upplevaochgora/badplatserochinomhusbad.1371.html",
+        "title": "Badregler och trampolin i Stugun",
+        "selector": "h2",
+        "requiredText": "^Inomhusbadet i Stugun$",
+        "rules": [
+          {
+            "selector": "p:contains('Barn under 12 år samt barn som inte är simkunniga')",
+            "pattern": "^Barn under 12 år samt barn som inte är simkunniga får aldrig vistas i bassängen utan att simkunnig ansvarig vuxen badar tillsammans med barnen[.] Dessa barn ska ha målsman eller annan vuxen [(]minst 18 år[)] i omedelbar närhet i vattnet[.]$",
+            "text": "Barn under 12 år och barn som inte kan simma ska bada med en simkunnig vuxen från 18 år som är nära dem i vattnet."
+          },
+          {
+            "selector": "li:contains('Trampolinen får endast användas')",
+            "pattern": "^Trampolinen får endast användas av personer som kan simma på djupt vatten[.]$",
+            "text": "Trampolinen får användas av den som kan simma på djupt vatten."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://www.ragunda.se/upplevaochgora/badplatserochinomhusbad.1371.html",
       "keys": ["sauna"],
@@ -50988,6 +51026,16 @@
     "id": "loka-brunn-vattensalongen",
     "amenitiesPages": [
       {
+        "url": "https://lokabrunn.se/vart-spa/",
+        "selector": "article .wp-block-column:has(>h2:contains('Vår spa lounge')) > p",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "Vår meny bjuder på noggrant utvalda läckerheter, perfekta för en stunds njutning[.] Dela en smakrik charkbricka, unna dig en lättare rätt"
+        }
+      },
+      {
         "url": "https://lokabrunn.se/event/sun-moon-yoga-5/",
         "validTo": "2027-05-30",
         "keys": [
@@ -55453,6 +55501,19 @@
             "text": "Morgonspa med frukost kostar 650 kr, med tillgång till spa måndag–torsdag kl. 09.00–13.00 när paketet erbjuds."
           }
         ]
+      },
+      {
+        "url": "https://www.tylosand.se/paket-nojen/jullov",
+        "title": "Två bubbelpooler på entréplan",
+        "selector": "h1",
+        "requiredText": "^Jullov på Hotel Tylösand$",
+        "rules": [
+          {
+            "selector": "p:contains('På entréplan finns vår stora pool')",
+            "pattern": "På entréplan finns vår stora pool, swim-in-bio, två bubbelpooler, kallbad och bastu[.]",
+            "text": "På entréplan finns två bubbelpooler och ett separat kallbad."
+          }
+        ]
       }
     ],
     "spaAmenityPages": [
@@ -55511,6 +55572,7 @@
       },
       {
         "name": "Bubbelpooler",
+        "quantity": 2,
         "kind": "leisure"
       },
       {
@@ -55974,6 +56036,17 @@
             "selector": "main p",
             "pattern": "^Hos oss ingår det handdukar, badrockar och tofflor, men ta med egna badkläder[.]$",
             "text": "Handduk, badrock och tofflor ingår. Ta med egna badkläder."
+          }
+        ]
+      },
+      {
+        "url": "https://grandhotel.se/spa/besok-nordic-spa-fitness",
+        "title": "Mobil- och datoranvändning på Nordic Spa",
+        "rules": [
+          {
+            "selector": "p",
+            "pattern": "^För mobilsamtal hänvisar vi till medlemsentrén[.] I övrigt är anläggningen helt fri från dator- och mobilanvändande[.]$",
+            "text": "Mobil och dator används inte inne på spaet. Ta samtal vid medlemsentrén."
           }
         ]
       }
