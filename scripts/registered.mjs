@@ -90,6 +90,7 @@ import { collectHannabadetHoliday } from "./hannabadet-holiday.mjs";
 import { collectFlenHolidayHours } from "./flen-holiday-hours.mjs";
 import { mergeSundbybergHolidayRows } from "./sundbyberg-holiday-hours.mjs";
 import { collectSavarSchoolBreaks } from "./savar-school-holiday-hours.mjs";
+import { applyAvestaTeachingBooking } from "./avesta-teaching-bookings.mjs";
 import { parseHoglandPackages } from "./hogland-wellness.mjs";
 import { collectAlftaClosure } from "./alfta-public-closure.mjs";
 import { collectGullringenHoliday, fetchGullringenOpening, gullringenReviewedOrdinary, gullringenOrdinaryResume } from "./gullringen-holiday-edition.mjs";
@@ -19984,6 +19985,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           if (pool) {
             const section = facility.sections[0];
             section.hours.push(pool);
+            if (venue.id === "metropoolen") applyAvestaTeachingBooking(load(openingHtml), section, prior, today);
             if (venue.format === "vellingeHours") {
               const label = venue.groups[0].label;
               section.exceptions.push(...section.exceptions.filter(override => override.label === label).map(({ from, to }) =>
