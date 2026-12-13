@@ -278,6 +278,19 @@
       },
       "caption": "Borgholms kallbadhus sett från vattnet",
       "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Borgholms_kallbadhus_01.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Borgholms_kallbadhus_01.jpg/960px-Borgholms_kallbadhus_01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Borgholms_kallbadhus_01.jpg",
+      "publisher": "Wikimedia Commons",
+      "caption": "Gångbryggan fram till Borgholms kallbadhus, juni 2017",
+      "credit": "Sinikka Halme",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "breviksbadet": [
