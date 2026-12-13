@@ -19739,6 +19739,16 @@
         "requiredText": "^Välkommen till Varvets Bad & Lounge i Ellös!$",
         "rules": [
           {
+            "selector": "li > p",
+            "pattern": "^För hygienens skull ber vi att blöjbarn använder blöjbadbyxa i bassängen\\.",
+            "text": "Barn som använder blöja ska ha badblöjbyxa i bassängen."
+          },
+          {
+            "selector": "li",
+            "pattern": "^Glas/porslin får inte medtagas\\.$",
+            "text": "Ta inte med glas eller porslin till badet."
+          },
+          {
             "selector": "div:has(>h1:contains(\"Välkommen till Varvets Bad & Lounge i Ellös!\")) > p.mobile-oversized:contains(\"skön loungeyta\")",
             "pattern": "Här väntar en stor, inbjudande simbassäng, ångbastu, finsk bastu och infrabastu, en uppfriskande kallbadstunna samt en skön loungeyta",
             "text": "Kallbadstunna finns vid simbassängen."
@@ -67492,7 +67502,12 @@
         "title": "Pris för privat bassänghyra",
         "selector": "main h1",
         "requiredText": "^Vår härliga bassäng - Linnéabassängen$",
-        "rules": [{
+        "rules": [
+          {
+            "selector": "main .field--name-field-text p",
+            "pattern": "^För våra aktiva simmare är priset för en timmes uthyrning 1\\s?349 kr exkl\\. moms \\(6%\\)\\.$",
+            "text": "Linnéas aktiva simmare kan hyra hela bassängen för 1 349 kr per timme exklusive 6 % moms. Det är inte en entréavgift."
+          },{
           "selector": "main .field--name-field-text p",
           "pattern": "Vid enstaka timmar kostar bassängen 1995 kr exkl[.] moms [(]6%[)] per timme[.] Vid bokning av minst 15 tillfällen av samma tid och olika veckor är priset 1349 kr exkl[.] moms [(]6%[)] per timme.*omklädningsrum",
           "text": "Bassänghyra: 1 995 kr per timme exklusive moms (6 %). Minst 15 bokningar av samma veckotid: 1 349 kr per timme exklusive moms (6 %). Omklädning ingår i bokningstiden."
@@ -67516,6 +67531,11 @@
         "selector": "main .entry-content strong",
         "requiredText": "^Tillgänglighet$",
         "rules": [
+          {
+            "selector": "main .entry-content p:has(> strong:contains(\"Omklädning och duschar\"))",
+            "pattern": "Inga hänglås eller nycklar används\\. Särskilda babybadkar kan man använda för att med en handdusch duscha sitt lilla barn\\.",
+            "text": "Omklädningsrummen har digitala skåp utan hänglås eller nyckel. Babybadkar och handdusch finns."
+          },
           {
             "selector": "main .entry-content p:has(> strong:contains(\"Kaffe och mikrovågsugnar\"))",
             "pattern": "^I entréhallen finns en kaffemaskin som du betalar med kort i[.]",
