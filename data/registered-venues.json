@@ -1570,6 +1570,9 @@
   },
   {
     "id": "njurundahallen",
+    "contactUrl": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/njurundahallen#contact",
+    "contactSelector": "#contact .sundsvall-main__contact-person-info:has(>h3:contains('Njurundahallen'))",
+    "contactSourceOnly": true,
     "reviewedLapPoolLaneCounts": {
       "Stora bassängen": {
         "lanes": 6,
