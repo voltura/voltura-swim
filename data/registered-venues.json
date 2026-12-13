@@ -36027,6 +36027,37 @@
   {
     "id": "gustavsvik",
     "visitPages": [
+      {
+        "url": "https://gustavsvik.se/relaxen/",
+        "title": "Bastur och bubbelpool i Gustavsviks relaxavdelning",
+        "selector": "h1",
+        "requiredText": "^Relaxen$",
+        "rules": [
+          {
+            "selector": "p:contains('ång- och torrbastun')",
+            "pattern": "\\bbubbelpoolen, ång- och torrbastun\\b",
+            "text": "Ångbastu, torrbastu och bubbelpool hör till Relaxen och kan användas när den är öppen."
+          }
+        ]
+      },
+      {
+        "url": "https://gustavsvik.se/in-english/",
+        "title": "Lost Citys vågbassäng och Relaxens åldersgräns",
+        "selector": "h1",
+        "requiredText": "^The adventure starts here$",
+        "rules": [
+          {
+            "selector": ".erbjudande:has(:header:contains('Lost City')) p",
+            "pattern": "^Chart your course to the Lost City,.*\\bwave pool\\b",
+            "text": "Lost City har en vågbassäng. Se den aktuella stängningsinformationen innan besök."
+          },
+          {
+            "selector": "p:contains('Observe that the age limit to enter the Relax facility')",
+            "pattern": "\\bObserve that the age limit to enter the Relax facility is 18 years old[.]",
+            "text": "När Relaxen är öppen är åldersgränsen 18 år."
+          }
+        ]
+      },
       {"url":"https://gustavsvik.se/faq/","title":"Barnpooler i Gustavsviks Lost City","selector":".gvik-faq-answer p","rules":[{"pattern":"^Ja, vi har två mindre barnpooler med \\w+ rutschkanor i liten storlek","text":"Lost City har två mindre barnpooler och små vattenrutschkanor."}]},
       {"url":"https://gustavsvik.se/motionsbad/","title":"Ordinarie motionssim på Gustavsvik","selector":"p","rules":[{"pattern":"Det finns alltid minst två längder för motionssim för allmänheten samt vanligtvis en snabbana","text":"När motionsbadet är öppet finns minst två banor för allmänhetens motionssim och vanligtvis en snabbana."}]},
       {
