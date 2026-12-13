@@ -34,7 +34,7 @@ export function kalixHoliday($, url, today, prior) {
     const windows = clockRanges(matches[0][1]);
     if (windows?.length !== 1) return fail();
     const dates = matches[0][2].split(/,\s*|\s+och\s+/u).map(text =>
-      dateOf(text, start, / januari$/u.test(text) ? 2027 : 2026));
+      dateOf(text, start, text.endsWith(" januari") ? 2027 : 2026));
     if (!dates.length || new Set(dates).size !== dates.length || dates.some(date => !date || date < start || date > end)) return fail();
     for (const date of dates) laps.set(date, [...(laps.get(date) ?? []), { ...windows[0], note: activity }]);
   }
