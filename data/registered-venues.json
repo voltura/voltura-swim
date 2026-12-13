@@ -31292,7 +31292,7 @@
     "amenitiesPages": [
       {
         "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/eyrabadet.html",
-        "selector": "main .or-sibling-pages a[href=\"/kultur--fritid/fritid--aktiviteter/badanlaggningar/brickebackens-bad.html\"] > p",
+        "selector": "main .or-sibling-pages a[href=\"/kultur--fritid/fritid--aktiviteter/badanlaggningar/brickebackens-bad.html\"] > p:contains(\"Actic gym och café\")",
         "keys": [
           "cafe"
         ],
