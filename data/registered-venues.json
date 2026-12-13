@@ -393,6 +393,18 @@
   },
   {
     "id": "adalshallen-simhall",
+    "amenitiesPages": [
+      {
+        "url": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/adalshallen/babysimskola.html",
+        "heading": "Babysimskola",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Babysim bedrivs i Ådalshallens undervisningsbassäng som vid våra träffar mäter 34 °C[.]"
+        }
+      }
+    ],
     "name": "Ådalshallen simhall",
     "municipalityCode": "2282",
     "operator": "Kramfors kommun",
@@ -10640,6 +10652,18 @@
   },
   {
     "id": "vendelbadet",
+    "amenitiesPages": [
+      {
+        "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/delade-sidor/simskola-och-kurser/babysim.html",
+        "heading": "Babysim",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Plats: Vendelbadet Vecka"
+        }
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/vendelbadet.html",
       "selector": ".pagecontent p:contains('I entrén till badet finns en kiosk')",
@@ -34289,6 +34313,16 @@
     "id": "ronneby-simhall",
     "amenitiesPages": [
       {
+        "url": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar/hydrohex-vattentraning.html",
+        "heading": "Hydrohex vattenträning",
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "^Hydrohex är en ny typ av virtuell vattenträning där klasser visas på en skärm från sidan av bassängen[.]"
+        }
+      },
+      {
         "url": "https://www.friskis.com/sv-se/ronneby/schema",
         "validTo": "2026-12-20",
         "keys": ["classes"],
@@ -34398,7 +34432,18 @@
   },
   {
     "id": "brunnsbadet",
-    "amenitiesPages": [{
+    "amenitiesPages": [
+      {
+        "url": "https://www.ronneby.se/sidowebbplatser/ronneby-brunnsbad/infor-besoket/vanliga-fragor.html",
+        "selector": "main p:contains(\"vår brunnskiosk\")",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^För dig som hellre vill köpa något på plats finns även vår brunnskiosk som serverar lättare mat, snacks och glass[.]$"
+        }
+      },
+      {
       "url": "https://www.ronneby.se/sidowebbplatser/ronneby-brunnsbad/infor-besoket/vanliga-fragor.html",
       "accessibilityGuide": {
         "heading": "Finns det tillgång till stollift eller rullstol för badet?",
@@ -35766,6 +35811,16 @@
       }
     },
     "amenitiesPages": [
+      {
+        "url": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badhuset-kaskad/oppettider-badhuset-kaskad",
+        "selector": "main p:contains(\"Vattenbubblan\"):contains(\"babysim\")",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "Vattenbubblan\\s*\\(babysim, crawlkurs, simskola och vattengympa\\)"
+        }
+      },
       {
         "url": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badhuset-kaskad/badkalas",
         "keys": ["cafe"],
