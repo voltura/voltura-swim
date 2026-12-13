@@ -56686,7 +56686,7 @@
     "name": "Hooks Herrgård Spa",
     "operator": "Hooks Herrgård",
     "municipalityCode": "0665",
-    "format": "spaDayHours",
+    "format": "factsOnly",
     "url": "https://www.hooksherrgard.se/spa/dagspa/",
     "factsUrl": "https://www.hooksherrgard.se/spa/vart-spa/",
     "requiredText": "Spaupplevelse över dagen",
@@ -56697,11 +56697,40 @@
       57.539348,
       14.271154
     ],
+    "visitPages": [
+      {
+        "url": "https://boka.hooksherrgard.se/se/extras?category=17a5372a-9eac-4de2-a7e1-242803995dd9",
+        "title": "Bokningsbara dagspapass",
+        "rules": [
+          {
+            "selector": "h2:contains('Spaentré')",
+            "pattern": "^Spaentré (?:9[-–]12|10[-–]13|14[-–]17|17[-–]20|20[-–]23)$",
+            "text": "Spaentré förbokas i separata pass. Välj datum för aktuella tider och priser."
+          }
+        ]
+      }
+    ],
     "pools": [
       {
         "name": "Inomhusbassäng",
         "kind": "lap",
         "length": 20
+      },
+      {
+        "name": "Kallpool inomhus",
+        "kind": "leisure"
+      },
+      {
+        "name": "Varm källa inomhus",
+        "kind": "leisure"
+      },
+      {
+        "name": "Varm källa utomhus vid Hokasjön",
+        "kind": "leisure"
+      },
+      {
+        "name": "Varm hydromassagepool utomhus under tak",
+        "kind": "leisure"
       }
     ],
     "amenities": [
@@ -56736,18 +56765,6 @@
         ]
       }
     ],
-    "hoursUrl": "https://www.hooksherrgard.se/spa/vart-spa/",
-    "spaDayHours": {
-      "selector": "p",
-      "match": "har öppet kl.",
-      "week": [
-        {
-          "from": 0,
-          "to": 6,
-          "pattern": "spareceptionen är bemannad\\s*(\\d{1,2}[.:]\\d{2}\\s*[-–]\\s*\\d{1,2}[.:]\\d{2})"
-        }
-      ]
-    },
     "groups": [
       {
         "label": "Spa",

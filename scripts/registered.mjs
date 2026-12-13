@@ -18587,6 +18587,20 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       const venue = venues[index];
       const amenityPages = [...(venue.amenitiesPage ? [venue.amenitiesPage] : []), ...(venue.amenitiesPages ?? [])];
       let fallback = old.get(venue.id);
+      if (venue.id === "hooks-herrgard-spa" && fallback?.sections.length === 1) {
+        const [section] = fallback.sections;
+        const [oldSpa] = section.hours;
+        const receptionUrl = "https://www.hooksherrgard.se/spa/vart-spa/";
+        if (section.id === venue.id && section.hours.length === 1 && section.sources.hours.url === receptionUrl &&
+            oldSpa.label === "Spa" && oldSpa.kind === "swim" && oldSpa.source.url === receptionUrl &&
+            oldSpa.week.length === 7 && oldSpa.week.every(day => day?.length === 1 &&
+              day[0].start === 540 && day[0].end === 1200 && Object.keys(day[0]).length === 2)) {
+          // The old recognized text said staffed spa reception, not access to a bookable spa visit.
+          fallback = { ...fallback, sections: [{ ...section, hours: [], sources: {
+            ...section.sources, hours: { url: venue.url, checkedAt: "" },
+          } }] };
+        }
+      }
       if (venue.format === "badhotelletDaySpa") fallback = forgetBadhotelletGuestHours(fallback, venue);
       if (venue.format === "elisefarmDaySpa") fallback = forgetElisefarmPropertyHours(fallback, venue);
       const expiredAmenityPages = amenityPages.filter(page => page.validTo && page.validTo < today);
