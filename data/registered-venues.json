@@ -295,6 +295,16 @@
         "heading": "Vålbergs simhall",
         "selector": "p.normal",
         "accessibilityGuide": {"pattern": "Simhallen är även anpassad för personer med funktionsnedsättning\\.", "summary": "Det finns hiss till simhallen och tillgänglig toalett. Strokeförbundet uppger att simhallen också har bassänglift. Ledsagare och assistenter betalar enligt prislistan."}
+      },
+      {
+        "url": "https://karlstad.se/uppleva-och-gora/idrott/idrottsanlaggningar-och-hallar/valbergs-sporthall",
+        "heading": "Vålbergs sporthall",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^I byggnaden finns kiosk/café\\.$"
+        }
       }
     ],
     "amenitiesPage": {
@@ -35113,7 +35123,8 @@
       {
         "name": "Undervisningsbassäng",
         "kind": "teaching"
-      }
+      },
+      { "name": "Kallbad", "kind": "leisure" }
     ],
     "amenitiesPages": [
       {
