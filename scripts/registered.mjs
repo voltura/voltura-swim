@@ -3007,7 +3007,14 @@ function parseSalaSwim($, venue, source, today, calendar, previous) {
         const intervals = closed.has(name) ? [] : holidayHours;
         addOverride(exceptions, hours[0], date, intervals);
         addOverride(exceptions, hours[2], date, intervals.map(interval => ({ ...interval, end: interval.end - lead })));
-        if (closed.has(name)) addOverride(exceptions, hours[1], date, []);
+        const regularTeaching = teaching[weekday(date)];
+        if (regularTeaching !== null) {
+          const bounded = intervals.flatMap(open => regularTeaching.flatMap(period => {
+            const start = Math.max(open.start, period.start), end = Math.min(open.end, period.end);
+            return start < end ? [{ ...period, start, end }] : [];
+          }));
+          addOverride(exceptions, hours[1], date, bounded);
+        } else if (closed.has(name)) addOverride(exceptions, hours[1], date, []);
       }
     }
   }

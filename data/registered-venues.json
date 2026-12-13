@@ -14856,6 +14856,16 @@
     "id": "larkans-familjebad",
     "amenitiesPages": [
       {
+        "url": "https://www.sala.se/info/14135",
+        "selector": ".StepperContent p:contains(\"Vi erbjuder babysim/minisim\")",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Vi erbjuder babysim/minisim, simskolor för barn i åldern 4[–-]8 år"
+        }
+      },
+      {
         "url": "https://salass.web.sportadmin.se/",
         "selector": ".sa-paragraph__body:has(p:contains('Lärkans familjebad'))",
         "keys": ["classes"],
