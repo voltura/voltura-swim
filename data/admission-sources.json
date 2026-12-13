@@ -6802,5 +6802,17 @@
       "requiredPriceRows": 2,
       "retainLastGoodOnFailure": true
     }
+  ],
+  "naya-retreat-spa": [
+    {
+      "url": "https://www.nayaretreat.se/spa-pa-oland/",
+      "title": "Förmiddagsrelax för daggäster",
+      "selector": "html:has(head link[rel=canonical][href=\"https://www.nayaretreat.se/spa-pa-oland/\"]):has(main #sa-bokar-du div:has(>span > b:contains(\"Bor du inte här?\")) .n7-muted:contains(\"Dagsbesök på morgonpasset, i mån av plats. Samma pris som för boende.\")) main #priser .n7-prices > div:has(b:contains(\"Relax morgon\"))",
+      "rows": "div > span:nth-child(2)",
+      "prices": true,
+      "priceRows": "^[0-9]+ kr per person$",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true
+    }
   ]
 }

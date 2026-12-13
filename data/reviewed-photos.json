@@ -13388,5 +13388,18 @@
         "url": "https://creativecommons.org/publicdomain/mark/1.0/"
       }
     }
+  ],
+  "naya-retreat-spa": [
+    {
+      "url": "https://www.nayaretreat.se/wp-content/uploads/2025/08/spabad-oland.webp",
+      "source": "https://www.nayaretreat.se/press/",
+      "publisher": "Naya Retreat & Hotell",
+      "caption": "Jacuzzin utomhus på Naya Retreat & Hotell",
+      "cover": false,
+      "license": {
+        "name": "Redaktionell användning om Naya med fotokredit",
+        "url": "https://www.nayaretreat.se/press/"
+      }
+    }
   ]
 }

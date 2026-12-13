@@ -55943,6 +55943,16 @@
   },
   {
     "id": "naya-retreat-spa",
+    "hoursCalendarUrl": "https://www.nayaretreat.se/om-naya/",
+    "poolTemperatures": {
+      "url": "https://www.nayaretreat.se/spa-pa-oland/",
+      "selector": "html:has(head link[rel=canonical][href=\"https://www.nayaretreat.se/spa-pa-oland/\"]) main p:contains(\"Jacuzzin håller\")",
+      "splitSentences": true,
+      "prefixes": {
+        "Uppvärmd utomhuspool": "Poolen håller ",
+        "Jacuzzi utomhus": "Jacuzzin håller "
+      }
+    },
     "visitPages": [{
       "url": "https://www.nayaretreat.se/spa-pa-oland/",
       "title": "Förmiddagsrelax för daggäster",
@@ -55965,6 +55975,26 @@
       }]
     }],
     "spaAmenityPages": [
+      {
+        "url": "https://www.nayaretreat.se/spa-pa-oland/",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.nayaretreat.se/spa-pa-oland/\"]) main p:contains(\"inte anpassad för rullstol eller rullator\")",
+        "keys": [
+          "accessible"
+        ],
+        "unavailableEvidence": {
+          "accessible": "^Nej, relaxen är tyvärr inte anpassad för rullstol eller rullator[.]"
+        }
+      },
+      {
+        "url": "https://www.nayaretreat.se/om-naya/",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.nayaretreat.se/om-naya/\"]) main details:has(>summary:contains(\"Har Naya restaurang?\")) > p",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "bordsgäster är välkomna[.]"
+        }
+      },
       {
         "url": "https://www.nayaretreat.se/yoga-pa-oland/",
         "selector": "main #fragor details:has(>summary:contains('Kan jag komma på yoga utan att bo på hotellet?')) > p",
@@ -56002,6 +56032,10 @@
           26,
           26
         ]
+      },
+      {
+        "name": "Jacuzzi utomhus",
+        "kind": "leisure"
       }
     ],
     "amenities": [
