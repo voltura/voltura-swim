@@ -20657,6 +20657,20 @@
   },
   {
     "id": "skurups-friluftsbad",
+    "visitPages": [
+      {
+        "url": "https://www.vattnetshusskurup.se/",
+        "title": "Friluftsbadets säsongsöppning",
+        "selector": "html:has(head link[rel=canonical][href='https://vattnetshusskurup.se/']) h3",
+        "requiredText": "^Badet öppnar åter våren 2027$",
+        "rules": [
+          {
+            "pattern": "^Badet öppnar åter våren 2027$",
+            "text": "Friluftsbadet öppnar enligt operatören igen våren 2027. Exakt öppningsdatum är inte publicerat."
+          }
+        ]
+      }
+    ],
     "name": "Skurups friluftsbad",
     "municipalityCode": "1264",
     "operator": "Kunskapsporten AB",
@@ -28953,6 +28967,21 @@
   },
   {
     "id": "pilangsbadet",
+    "visitPages": [
+      {
+        "url": "https://pilangen.se/om-oss/",
+        "title": "Regler för barn som badar själva",
+        "selector": "html:has(head link[rel=canonical][href='https://pilangen.se/om-oss/']) h1",
+        "requiredText": "^Pilängen Sportcenter$",
+        "rules": [
+          {
+            "selector": "li:contains('För att simma utan vuxen')",
+            "pattern": "^För att simma utan vuxen måste barnet ha fyllt 12\\s*år och vara simkunnig[.]$",
+            "text": "Barn som badar utan vuxen måste ha fyllt 12 år och vara simkunniga."
+          }
+        ]
+      }
+    ],
     "name": "Pilängsbadet",
     "operator": "Kunskapsporten AB",
     "municipalityCode": "1262",
@@ -44431,6 +44460,26 @@
   },
   {
     "id": "vattnets-hus-angelholm",
+    "visitPages": [
+      {
+        "url": "https://vattnetshusangelholm.se/om-oss/s-kerhet",
+        "title": "Badregler och ombyteshjälpmedel i Ängelholm",
+        "selector": "html:has(head link[rel=canonical][href='https://vattnetshusangelholm.se/om-oss/s-kerhet']) h1",
+        "requiredText": "^Regler & säkerhet$",
+        "rules": [
+          {
+            "selector": "p:contains('dusch och omkl. brits och duschrullstolar')",
+            "pattern": "I anslutning till de här tre omklädningsrummen finns ett förråd innehållande bland annat dusch och omkl[.] brits och duschrullstolar för både barn och vuxna[.]$",
+            "text": "Vid de tre tillgängliga omklädningsrummen finns dusch- och omklädningsbrits samt duschrullstolar för barn och vuxna."
+          },
+          {
+            "selector": "p:contains('Max 5 barn per vuxen')",
+            "pattern": "Barn under 12 år skall ALLTID ha sällskap av en ombytt vuxen som ansvarar för barnet[.] Max 5 barn per vuxen[.] Detsamma gäller alla, oavsett ålder, som inte kan simma[.] Simkunnighet är 200 meter varav 50 meter på rygg[.]",
+            "text": "Barn under 12 år och alla som inte är simkunniga behöver en ombytt vuxen. Högst fem barn per vuxen. Simkunnig innebär 200 m, varav 50 m på rygg."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://vattnetshusangelholm.se/bad/",
       "keys": ["hotTub", "divingTower"],
@@ -65491,6 +65540,24 @@
   {
     "id": "starby-spa",
     "visitPages": [
+      {
+        "url": "https://starbyhotell.se/spainformation/",
+        "title": "Åldersgränser i Starby Spa",
+        "selector": "html:has(head link[rel=canonical][href='https://starbyhotell.se/spainformation/']) h1",
+        "requiredText": "^Spainformation\\s*&\\s*förhållningsregler$",
+        "rules": [
+          {
+            "selector": "p:contains('Barn mellan 3 och 13 år är välkomna')",
+            "pattern": "^Barn mellan 3 och 13 år är välkomna i poolområdet klockan 09[.]00 till 12[.]00 i sällskap med målsman[.] Barnet behöver vara blöjfritt[.] Barn i denna ålder får inte vistas i avslappningsdelen, behandlingsrummen, gymmet eller eldrummet[.]$",
+            "text": "Blöjfria barn 3–13 år får bada med målsman kl. 09.00–12.00 när spaet är öppet. Familjetiden gäller bara poolområdet."
+          },
+          {
+            "selector": "p:contains('Ungdomar mellan 14 och 17 år')",
+            "pattern": "^Ungdomar mellan 14 och 17 år är välkomna tillsammans med målsman under alla öppna dagar och betalar fullpris[.]",
+            "text": "Ungdomar 14–17 år får besöka spaet med målsman på öppna dagar och betalar fullt pris."
+          }
+        ]
+      },
       {
         "url": "https://starbyhotell.se/spa/",
         "title": "Pooler och utomhuskällor",
