@@ -16728,6 +16728,17 @@
     "id": "gammelstads-badhus",
     "visitPages": [
       {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad.html",
+        "title": "Hyr badkläder på Luleås badhus",
+        "rules": [
+          {
+            "selector": "main p, main li",
+            "pattern": "^Uthyrningsbadkläder [–-] badbyxor, baddräkter, burkini och handduk [–-] finns att hyra på varje badhus[.]$",
+            "text": "Badbyxor, baddräkt, burkini och handduk finns att hyra."
+          }
+        ]
+      },
+      {
         "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/gammelstads-badhus.html",
         "title": "Omklädning och lift på Gammelstads badhus",
         "rules": [
@@ -16896,7 +16907,50 @@
         }
       }
     },
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad.html",
+        "title": "Hyr badkläder på Luleås badhus",
+        "rules": [
+          {
+            "selector": "main p, main li",
+            "pattern": "^Uthyrningsbadkläder [–-] badbyxor, baddräkter, burkini och handduk [–-] finns att hyra på varje badhus[.]$",
+            "text": "Badbyxor, baddräkt, burkini och handduk finns att hyra."
+          }
+        ]
+      },
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/pontusbadet.html",
+        "title": "Hänglås och sitthytt",
+        "selector": "main h1",
+        "requiredText": "^Pontusbadet$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Ta med eget hänglås eller köp ett av oss för 55 kronor[.]",
+            "text": "Ta med eget hänglås eller köp ett för 55 kr."
+          },
+          {
+            "selector": "main p",
+            "pattern": "Du kan också köpa tillgång till en sitthytt i omklädningsrummet[.] Priset är 23 kronor per gång[.]$",
+            "text": "En sitthytt i omklädningsrummet kostar 23 kr per besök."
+          }
+        ]
+      },
+      {
+        "url": "https://visitlulea.se/destinationer/pontusbadet/",
+        "title": "Ångbastu vid barnbassängen",
+        "selector": "h1",
+        "requiredText": "^Pontusbadet$",
+        "rules": [
+          {
+            "selector": "p",
+            "pattern": "^Gemensam ångbastu i anslutning till barnbassängen[.]",
+            "text": "En gemensam ångbastu ligger vid barnbassängen."
+          }
+        ]
+      },
+      {
       "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/pontusbadet.html",
       "title": "Omklädning och bassänghjälp på Pontusbadet",
       "rules": [{
@@ -17018,6 +17072,30 @@
       }
     },
     "visitPages": [
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad.html",
+        "title": "Hyr badkläder på Luleås badhus",
+        "rules": [
+          {
+            "selector": "main p, main li",
+            "pattern": "^Uthyrningsbadkläder [–-] badbyxor, baddräkter, burkini och handduk [–-] finns att hyra på varje badhus[.]$",
+            "text": "Badbyxor, baddräkt, burkini och handduk finns att hyra."
+          }
+        ]
+      },
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/hertso-badhus.html",
+        "title": "Hänglås på Hertsö badhus",
+        "selector": "main h1",
+        "requiredText": "^Hertsö badhus$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Ta med eget hänglås eller köp ett av oss för 55 kronor[.]",
+            "text": "Ta med eget hänglås eller köp ett för 55 kr."
+          }
+        ]
+      },
       {
         "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/hertso-badhus.html",
         "title": "Omklädning på Hertsö badhus",
@@ -17399,6 +17477,17 @@
       }
     },
     "visitPages": [
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad.html",
+        "title": "Hyr badkläder på Luleås badhus",
+        "rules": [
+          {
+            "selector": "main p, main li",
+            "pattern": "^Uthyrningsbadkläder [–-] badbyxor, baddräkter, burkini och handduk [–-] finns att hyra på varje badhus[.]$",
+            "text": "Badbyxor, baddräkt, burkini och handduk finns att hyra."
+          }
+        ]
+      },
       {
         "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/ranea-badhus.html",
         "title": "Omklädning och bassänghjälp på Råneå badhus",
@@ -45272,6 +45361,8 @@
       {
         "name": "Simbassäng",
         "length": 17,
+        "width": 10,
+        "depth": [0.9, 1.6],
         "kind": "lap"
       }
     ],
@@ -45302,6 +45393,24 @@
       }
     ],
     "visitPages": [
+      {
+        "url": "https://nordanstig.se/startsida/sidor/uppleva-och-gora/bad/bergsjo-simhall.html",
+        "title": "Badregler för barn",
+        "selector": "main h1",
+        "requiredText": "^Bergsjö simhall$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Barn upp till 5 år eller kortare än 1 meter får endast bada i sällskap med en simkunnig vuxen i vattnet[.] För att bada utan medföljande vuxen ska du vara minst 12 år och simkunnig[.]",
+            "text": "Barn upp till fem år eller under en meter behöver en simkunnig vuxen i vattnet. För att bada utan vuxen måste du vara minst 12 år och simkunnig."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^För att räknas som simkunnig ska du kunna simma 200 meter, varav 50 meter på rygg[.]$",
+            "text": "Simkunnig innebär här 200 meter, varav 50 meter på rygg."
+          }
+        ]
+      },
       {
         "url": "https://nordanstig.se/startsida/sidor/uppleva-och-gora/bad/bergsjo-simhall.html",
         "title": "Betalning och skåp i Bergsjö simhall",
