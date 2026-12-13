@@ -16028,6 +16028,12 @@
   },
   {
     "id": "lundbybadet-mjolby-utomhus",
+    "amenitiesPage": {
+      "url": "https://www.mjolby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/lundbybadet/utomhusbad",
+      "selector": "main li:contains('Kiosk finns på utebadet')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Kiosk finns på utebadet som har öppet under dagtid från vecka 26[.]" }
+    },
     "visitPages": [
       {
         "title": "Utomhusbadets motionsbanor",
@@ -37645,6 +37651,7 @@
     ],
     "poolTemperatures": {
       "url": "https://www.iksu.se/utbud/simning/",
+      "approximate": true,
       "prefixes": {
         "Nordsjön": "Bassängen Nordsjön på IKSU sport är",
         "Bottenviken": "I Bottenviken genomförs våra Aquapass och simskola"
@@ -37751,10 +37758,13 @@
       "accessibilityGuide": { "pattern": "(?<description>I våra tillgänglighetsanpassade omklädningsrum finns duschstolar[^.]+\\.|Våra omklädningsrum för dig med allergier och rörelsenedsättning finns placerad på plan \\d+\\. I receptionen får du access hit med ett plastkort som du lånar under ditt dagsbesök\\.)" }
     }],
     "poolTemperatures": {
-      "url": "https://www.iksu.se/utbud/simning/",
+      "url": "https://www.iksu.se/utbud/bad-och-varma-kaellor/",
+      "selector": "main li:contains('Baltiska havet är 14 x 10 m')",
       "prefixes": {
-        "Baltiska havet": "Baltiska havet på IKSU spa är"
-      }
+        "Baltiska havet": "Baltiska havet är 14 x 10 m och har en varierande vattentemperatur på "
+      },
+      "valueOnly": true,
+      "valueBefore": ". Djupet"
     },
     "contactUrl": "https://www.iksu.se/om-iksu/kontakta-iksu/",
     "contactSelector": ".rich-text p:contains(\"IKSU spa:\") + p",
@@ -37773,7 +37783,9 @@
         "name": "Baltiska havet",
         "length": 14,
         "kind": "leisure"
-      }
+      },
+      { "name": "Varm källa inomhus", "kind": "leisure" },
+      { "name": "Varm källa utomhus", "kind": "leisure" }
     ],
     "visit": {
       "notes": [
