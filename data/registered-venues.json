@@ -8828,7 +8828,30 @@
     "municipalityCode": "0191",
     "operator": "Sigtuna kommun",
     "id": "midgardsbadet",
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/priser-pa-midgardsbadet.html",
+        "title": "Ledsagare och personlig assistent",
+        "rules": [
+          {
+            "selector": "main p.normal",
+            "pattern": "^Ledsagare och personlig assistent behöver uppvisa ledsagarbevis för att gå in utan kostnad[.]$",
+            "text": "Ledsagare och personlig assistent går in gratis mot ledsagarbevis."
+          }
+        ]
+      },
+      {
+        "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/relaxavdelning.html",
+        "title": "Relaxens öppettider på måndagar",
+        "rules": [
+          {
+            "selector": "main h2#h-Oppettider + p.normal",
+            "pattern": "^Relaxavdelningen har öppet samma tider som den stora bassängen, förutom på måndagar då relaxavdelningen öppnar först klockan 10[.]$",
+            "text": "Relaxavdelningen öppnar kl. 10 på måndagar. Bassängens ordinarie öppettider är separata."
+          }
+        ]
+      },
+      {
       "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/oppettider-for-midgardsbadet.html#h-Vedeldadbastu",
       "title": "Separata tider för Midgårdsbadets bastu",
       "rules": [
@@ -9007,6 +9030,19 @@
     "municipalityCode": "0191",
     "operator": "Sigtuna kommun",
     "id": "sigtuna-fritidscenter",
+    "visitPages": [
+      {
+        "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/sigtuna-fritidscenter/priser.html",
+        "title": "Ledsagare och personlig assistent",
+        "rules": [
+          {
+            "selector": "main p.normal",
+            "pattern": "^Ledsagare och personlig assistent behöver uppvisa ledsagarbevis för att gå in utan kostnad[.]$",
+            "text": "Ledsagare och personlig assistent går in gratis mot ledsagarbevis."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://www.destinationsigtuna.se/sv/verksamheter/sigtuna-fritidscenter/",
       "keys": ["cafe"],
@@ -42753,7 +42789,41 @@
   },
   {
     "id": "hoforshallens-simhall",
+    "visitPages": [
+      {
+        "url": "https://hofors.se/kultur--fritid/idrottsanlaggningar/hoforshallen-simhall/reception-cafe.html",
+        "title": "Betalning i Hoforshallen",
+        "rules": [
+          {
+            "selector": "main p:contains('Anläggningen är kontantfri')",
+            "pattern": "^Anläggningen är kontantfri[.] Kort & Swish gäller[.]$",
+            "text": "Betala med kort eller Swish."
+          }
+        ]
+      },
+      {
+        "url": "https://www.hofors.se/kultur--fritid/idrottsanlaggningar/hoforshallen-simhall/rehabbassang.html",
+        "title": "Rehabbassäng i Hoforshallen",
+        "rules": [
+          {
+            "selector": "main p:contains('I rehabbassängen är det 34 grader')",
+            "pattern": "^I rehabbassängen är det 34 grader & vi har olika alternativ för människor med funktionshinder att ta sig ner & upp ur bassängen[.]$",
+            "text": "Rehabbassängen är 34 °C och har anpassad i- och urstigning. Kontrollera tillgång med Hoforshallen."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
+      {
+        "url": "https://hofors.se/kultur--fritid/idrottsanlaggningar/hoforshallen-simhall/reception-cafe.html",
+        "selector": "main p:contains('våran reception samt cafè')",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^I Hoforshallens entrè hittar ni våran reception samt cafè[.]"
+        }
+      },
       {
         "url": "https://www.hofors.se/kultur--fritid/idrottsanlaggningar/hoforshallen-simhall/rehabbassang.html",
         "keys": ["classes"],
