@@ -132,9 +132,15 @@ test("Borgholm kallbadhus turns the day-card window into a daily bookable progra
   assert.equal(section.hours.length, 1);
   assert.equal(section.hours[0].label, "Dagskort");
   assert.deepEqual(section.hours[0].week, Array.from({ length: 7 }, () => [
-    { start: 300, end: 1380, restricted: true, note: "Förbokning krävs" },
+    { start: 300, end: 1380, restricted: true, publicBookable: true, note: "Förbokning krävs" },
   ]));
   assert.equal(section.reservationOnly, true);
+  const members = parse(entry, page.replace("Under Sök/Boka kan du också söka enstaka eller återkommande tider.",
+    "Dagskort är endast för medlemmar."), "2026-12-10");
+  assert.equal(members.hours[0].week[0][0].publicBookable, undefined);
+  const missingPurchase = parse(entry, page.replace("Köp ett dagskort via vår bokningstjänst och få en kod för inpassage.",
+    "Kontakta föreningen om dagskort."), "2026-12-10");
+  assert.equal(missingPurchase.hours[0].week[0][0].publicBookable, undefined);
 });
 
 test("Bäckefors keeps the published bookable week and Christmas closures", () => {

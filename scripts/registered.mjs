@@ -3110,17 +3110,25 @@ function borgholmNotices(venue, html) {
   return { notices, exceptions: [] };
 }
 
-function parseBorgholmKallbadhus($, _venue, source) {
+function parseBorgholmKallbadhus($, venue, source) {
   // Borgholm publishes no fixed timetable for the kallbadhus: a day card
   // bought in the municipal booking service lets the visitor pick any time
   // inside the published window on the chosen day. Emit that window as a
   // daily booking-restricted programme, the same shape as Bäckefors'
   // bookable programme. The sauna is booked separately and is not swim hours.
   const section = heading($, "^Dagskort$").nextUntil("h1,h2,h3,h4");
-  const windows = lines($, section).flatMap(row => clockRanges(row) ?? []);
+  const rows = lines($, section);
+  const windows = rows.flatMap(row => clockRanges(row) ?? []);
   if (windows.length !== 1) throw new Error("Missing Borgholm kallbadhus day-card window");
   const [window] = windows;
-  const week = weekdays.map(() => [{ ...window, restricted: true, note: "Förbokning krävs" }]);
+  // The chosen-day pass is an offer to any visitor, not free walk-up entry
+  // or proof that a separate sauna booking has room on a particular date.
+  const publicBookable = venue.id === "borgholms-kallbadhus" &&
+    source.url === "https://www.borgholm.se/boka-sport-fritid/" &&
+    rows.some(row => /^Köp ett dagskort via vår bokningstjänst och få en kod för inpassage[.]$/iu.test(row)) &&
+    rows.some(row => /^Du bokar genom att logga in och välja ett dagskort[.] I kalendern väljer du vilken dag du vill att dagskortet ska gälla[.] Du kan ange tid \d{2}:\d{2}\s*[-–]\s*\d{2}:\d{2}, eller den tid du vill vara där[.]$/iu.test(row)) &&
+    !rows.some(row => /(?:endast|bara) (?:för )?medlemmar|kräver medlemskap/iu.test(row));
+  const week = weekdays.map(() => [{ ...window, restricted: true, ...(publicBookable && { publicBookable }), note: "Förbokning krävs" }]);
   return { hours: [makeGroup({ label: "Dagskort", kind: "swim" }, week, source)] };
 }
 
