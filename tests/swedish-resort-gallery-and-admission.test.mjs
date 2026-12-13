@@ -6,6 +6,7 @@ import admission from "../data/admission-sources.json" with { type: "json" };
 import { applyReviewedPhotos } from "../scripts/reviewed-photos.mjs";
 import { refreshAdmission } from "../scripts/admission.mjs";
 import { refreshSpaAmenities } from "../scripts/visitor-amenities.mjs";
+import { collectAndrumOutdoorTemperature } from "../scripts/akersberg-spa.mjs";
 import { refreshNamedPoolTemperatures } from "../scripts/registered-pool-details.mjs";
 import { facilityThumbnails, gallery } from "../src/photos.ts";
 
@@ -36,10 +37,9 @@ test("Smögen publishes two bare-admission tiers but not robe fees or yoga packa
   assert.deepEqual(holder.hours, []);
 });
 
-test("VANN, Andrum and Ritualspa temperatures stay with the named water features", () => {
+test("VANN and Ritualspa temperatures stay with the named water features", () => {
   const fixtures = new Map([
     ["vann-spa", ['<div class="wpb_wrapper"><p>Här njuter du oavsett årstid av vackra vyer, salta vindar. Sitt i 39 gradiga källor medans snöflingorna virvlar ner.</p></div>', "Varma utomhuskällor", 39]],
-    ["akersberg-andrum-spa", ['<div class="elementor-widget-text-editor"><p>Inomhuspool 35°</p><p>Utomhuspool 37°</p></div>', "Uppvärmd utomhuspool", 37]],
     ["sankt-jorgen-park-spa", ['<main><ul><li><p>14° isvak</p></li></ul></main>', "Isvak i ritualspaet", 14]],
   ]);
   for (const [id, [html, name, temperature]] of fixtures) {
@@ -60,4 +60,31 @@ test("The optional VANN and Smögen gallery views cannot replace existing card c
     assert.equal(gallery(f).length, f.id === "vann-spa" ? 3 : 2);
     assert.ok(gallery(f).slice(1).every(p => p.cover === false && p.license.name.startsWith("CC BY-SA") && p.publisher.includes("Wikimedia Commons")));
   }
+});
+
+
+test("Andrum removes only the disputed outdoor temperature and retains an agreed marked value through outages", async () => {
+  const id = "akersberg-andrum-spa", v = select(id), main = v.url, sister = v.factsUrl;
+  const site = (url, t) => wrap(url, '<main><div data-id="cf424cd"><p>Inomhuspool 35°</p><p>Utomhuspool ' + t + '°</p></div></main>');
+  const make = () => ({ id, pools: structuredClone(v.pools), visit: { notes: [], links: [] } });
+  const a = make(), [inside, outside] = a.pools;
+  outside.temperature = [37, 37];
+  outside.temperatureSource = { url: main, checkedAt: stamp };
+  await collectAndrumOutdoorTemperature(a, undefined, async u => site(u, u === main ? 37 : 35), safe, stamp);
+  assert.deepEqual(inside.temperature, [35, 35]);
+  assert.equal(outside.temperature, undefined);
+  assert.match(a.visit.notes[0], /olika temperaturer/u);
+  const b = make();
+  await collectAndrumOutdoorTemperature(b, a, offline, safe, next);
+  assert.deepEqual(b.visit, a.visit);
+  const c = make();
+  await collectAndrumOutdoorTemperature(c, b, async u => site(u, 36), safe, stamp);
+  assert.deepEqual(c.pools[1].temperature, [36, 36]);
+  assert.deepEqual(c.visit.notes, []);
+  const d = make();
+  await collectAndrumOutdoorTemperature(d, c, offline, safe, next);
+  assert.deepEqual(d.pools[1], c.pools[1]);
+  const e = make();
+  await collectAndrumOutdoorTemperature(e, c, async u => u === main ? site(u, 37) : offline(), safe, next);
+  assert.equal(e.pools[1].temperature, undefined);
 });

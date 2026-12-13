@@ -78,7 +78,7 @@ import { parseStorhognaSwim } from "./storhogna-public-passes.mjs";
 import { collectAlmungeEvents } from "./almunge-naturist-events.mjs";
 import { parseMarholmenSpa } from "./marholmen-spa.mjs";
 import { parseLokaBrunn } from "./loka-brunn.mjs";
-import { parseAkersbergSpa } from "./akersberg-spa.mjs";
+import { collectAndrumOutdoorTemperature, parseAkersbergSpa } from "./akersberg-spa.mjs";
 import { parseFalkenbergStrandbad } from "./falkenberg-strandbad.mjs";
 import { parseElleryBeachHouse } from "./ellery-beach-house.mjs";
 import { alvstrandenNewYearClosure, collectOstersundTickets } from "./swedish-spa-public-events.mjs";
@@ -20817,6 +20817,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       if (venue.id === "duva-pool-motion" && facility?.sections[0]) {
         await collectDuvaFamilySwim(facility.sections[0], previousSection, fetchOfficial, trySource, stamp, today);
+      }
+      if (facility?.sections[0]?.id === "akersberg-andrum-spa") {
+        await collectAndrumOutdoorTemperature(facility.sections[0], previousSection, fetchOfficial, trySource, stamp);
       }
       if (facility?.sections[0]?.id === "varbergs-kallbadhus") {
         if (!verified && venue.visitPages) {

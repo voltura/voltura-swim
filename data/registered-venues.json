@@ -65363,14 +65363,6 @@
   },
   {
     "id": "akersberg-andrum-spa",
-    "poolTemperatures": {
-      "url": "https://akersberg.se/andrum/",
-      "selector": "html:has(head link[rel=canonical][href=\"https://akersberg.se/andrum/\"]) .elementor-widget-text-editor p:contains(\"Utomhuspool\")",
-      "prefixes": {
-        "Uppvärmd utomhuspool": "Utomhuspool "
-      },
-      "valueOnly": true
-    },
     "visitPages": [
       {
         "url": "https://akersberg.se/andrum/spa-basturitualer/",
