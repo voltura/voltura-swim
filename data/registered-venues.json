@@ -39963,17 +39963,43 @@
   },
   {
     "id": "badhuset-kaskad",
+    "visitPages": [
+      {
+        "url": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badhuset-kaskad/bassanger-pa-kaskad",
+        "title": "Terapibassänger och bubbelpool på Kaskad",
+        "rules": [
+          {
+            "selector": "main #h-Terapibassangen + p",
+            "pattern": "Den är 12,5 meter lång och 5,5 meter bred",
+            "text": "Den äldre terapibassängen är 12,5 × 5,5 m och har särskilda tider för allmänheten."
+          },
+          {
+            "selector": "main #h-Bubbelpoolen + p",
+            "pattern": "^Bubbelpoolen har åtta platser och bubblar i tiominutersintervaller[.]",
+            "text": "Bubbelpoolen har åtta platser och körs i tiominutersintervaller."
+          }
+        ]
+      }
+    ],
     "poolTemperatures": {
       "url": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badhuset-kaskad/bassanger-pa-kaskad",
       "headings": {
         "Motionsbassäng": "25-metersbassängen",
-        "Nya 25-metersbassängen (främst bokade aktiviteter)": "Nya 25-metersbassängen"
+        "Nya 25-metersbassängen (främst bokade aktiviteter)": "Nya 25-metersbassängen",
+        "Lekbassäng": "Lekbassängen",
+        "Terapibassängen": "Terapibassängen",
+        "Nya terapibassängen": "Nya terapibassängen",
+        "Bubbelpoolen": "Bubbelpoolen"
       },
       "splitSentences": true,
       "approximate": true,
       "prefixes": {
         "Motionsbassäng": "Det är cirka ",
-        "Nya 25-metersbassängen (främst bokade aktiviteter)": "Temperaturen i bassängen är cirka "
+        "Nya 25-metersbassängen (främst bokade aktiviteter)": "Temperaturen i bassängen är cirka ",
+        "Lekbassäng": "Det är runt ",
+        "Terapibassängen": "Det är cirka ",
+        "Nya terapibassängen": "Vattentemperaturen är cirka ",
+        "Bubbelpoolen": "Temperaturen i bassängen är cirka "
       }
     },
     "amenitiesPages": [
@@ -40036,9 +40062,17 @@
         "kind": "leisure"
       },
       {
-        "name": "Terapibassänger",
+        "name": "Terapibassängen",
         "kind": "teaching",
-        "quantity": 2
+        "length": 12.5
+      },
+      {
+        "name": "Nya terapibassängen",
+        "kind": "teaching"
+      },
+      {
+        "name": "Bubbelpoolen",
+        "kind": "leisure"
       }
     ],
     "amenities": [
@@ -40073,6 +40107,24 @@
   },
   {
     "id": "backagardsbadet",
+    "visitPages": [
+      {
+        "url": "https://www.mark.se/uppleva-och-gora/bad-idrott-och-friluftsliv/badplatser-och-utomhusbassanger",
+        "title": "Bassängdjup och toalett på Backagårdsbadet",
+        "rules": [
+          {
+            "selector": "main p:contains('Backagårdsbadets bassäng är 25 meter lång')",
+            "pattern": "Backagårdsbadets bassäng är 25 meter lång och 1,70 meter där bassängen är som djupast[.]",
+            "text": "25-metersbassängen är högst 1,70 m djup."
+          },
+          {
+            "selector": "main p:contains('Backagårdsbadets bassäng är 25 meter lång')",
+            "pattern": "Det finns två toaletter, varav en är rullstolsanpassad, samt en utomhusdusch[.]$",
+            "text": "En av toaletterna är rullstolsanpassad. Uppgift om hjälp ner i vattnet saknas."
+          }
+        ]
+      }
+    ],
     "name": "Backagårdsbadet",
     "municipalityCode": "1463",
     "operator": "Marks kommun",
