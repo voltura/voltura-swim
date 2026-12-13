@@ -30847,6 +30847,35 @@
     "visitPages": [
       {
         "url": "https://gullringenssimhall.eu/priser",
+        "title": "Separat pris för solarium",
+        "selector": "p:contains(Solarium)",
+        "rules": [
+          {
+            "lineCount": 3,
+            "pattern": "Solarium\\s*15 min 50 kr/pollett\\s*Åldersgräns 18 år",
+            "text": "Solariet kostar 50 kr för 15 minuter och har 18-årsgräns."
+          }
+        ]
+      },
+      {
+        "url": "https://gullringenssimhall.eu/simskola",
+        "title": "Söndagssimskola våren 2027",
+        "selector": "p",
+        "requiredText": "^Vårens söndagssimskola börjar den 31/1\\s*[-–]\\s*27 och slutar den 28/3\\s*[-–]\\s*27$",
+        "validTo": "2027-03-28",
+        "rules": [
+          {
+            "pattern": "^Kostnaden är 1150 kr för 9 söndagar utan uppehåll",
+            "text": "Söndagssimskolan 31 januari–28 mars 2027 omfattar nio anmälda tillfällen och kostar 1 150 kr."
+          },
+          {
+            "pattern": "^Åldersgräns för söndagssimskolan är 6 år",
+            "text": "Åldersgränsen för söndagssimskolan är 6 år."
+          }
+        ]
+      },
+      {
+        "url": "https://gullringenssimhall.eu/priser",
         "title": "Separata priser för bastu och vattengympa",
         "selector": "h2",
         "requiredText": "^Välkomna till Gullringens Simhall$",
