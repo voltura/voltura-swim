@@ -1,4 +1,13 @@
 {
+  "sturebadet": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Sturebadet02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sturebadet02.jpg",
+      "publisher": "Esquilo / Wikimedia Commons, CC BY-SA 3.0",
+      "caption": "Bassänghallen på Sturebadet i Stockholm, 2014",
+      "cover": false
+    }
+  ],
   "copperhill-level-spa": [
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Copperhill_kv%C3%A4ll.jpg",
@@ -363,6 +372,13 @@
       "source": "https://gustavsvik.se/besok-lost-city/",
       "publisher": "Gustavsvik",
       "caption": "Äventyrsbadet Lost City på Gustavsvik"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Gustavsviks_upplevelsebad_01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Gustavsviks_upplevelsebad_01.jpg",
+      "publisher": "Calle Eklund/V-wolf / Wikimedia Commons, CC BY-SA 3.0",
+      "caption": "Arkivfoto av Gustavsviks upplevelsebad i Örebro, juni 2010",
+      "cover": false
     }
   ],
   "hagabadet-haga": [
