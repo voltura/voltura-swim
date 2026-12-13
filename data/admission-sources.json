@@ -2290,6 +2290,17 @@
       "heading": "Priser för äventyrsbadet",
       "priceColumn": "Ordinarie pris",
       "priceRows": "^(?:\\d|Vuxen|Ungdom|Barn)"
+    },
+    {
+      "url": "https://lund.se/hogevall/oppettider-priser-och-kontakt/priser-pa-hogevall#h-Priserformotionssimning",
+      "title": "Priser för motionssimning",
+      "prices": true,
+      "heading": "Priser för motionssimning",
+      "priceColumn": "Vuxen, 18 år och äldre",
+      "labelColumn": "Korttyp",
+      "priceRows": "^Enkelbiljett, (?:vardag|helg)\\b",
+      "requiredPriceRows": 2,
+      "retainLastGoodOnFailure": true
     }
   ],
   "hoglundabadet": [
