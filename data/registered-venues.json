@@ -39594,6 +39594,16 @@
   },
   {
     "id": "streteredsbadet",
+    "poolTemperatures": {
+      "url": "https://www.molndal.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/simhallar-och-badhus/streteredsbadet/om-streteredsbadet",
+      "selector": "main p:contains('Bubbelpoolen är')",
+      "splitSentences": true,
+      "valueOnly": true,
+      "valueBefore": " varm.",
+      "prefixes": {
+        "Bubbelpool": "Bubbelpoolen är "
+      }
+    },
     "name": "Streteredsbadet",
     "municipalityCode": "1481",
     "operator": "Mölndals stad",
@@ -39621,7 +39631,8 @@
           33
         ],
         "kind": "teaching"
-      }
+      },
+      { "name": "Bubbelpool", "kind": "leisure" }
     ],
     "amenities": [
       "hotTub",
