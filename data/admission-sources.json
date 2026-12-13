@@ -5478,7 +5478,12 @@
   "toftabadet": [
     {
       "url": "https://www.engelholm.se/uppleva-och-gora/bad/inomhusbad-och-vejbybadet.html#svid10_26a3fd58195b8a67f171daf",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "#svid12_26a3fd58195b8a67f171db1 h3#h-Entrepriser-0 + ul",
+      "rows": "li",
+      "prices": true,
+      "requiredPriceRows": 4,
+      "priceRows": "^\\d+:-\\s+(?:Vuxen|Ungdom|Barn)\\b"
     }
   ],
   "toftagarden-pool": [
@@ -6172,7 +6177,12 @@
   "vejbybadet": [
     {
       "url": "https://www.engelholm.se/uppleva-och-gora/bad/inomhusbad-och-vejbybadet.html#svid10_26a3fd58195b8a67f171ee1",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "#svid12_26a3fd58195b8a67f17382d h3#h-Entrepriser + ul",
+      "rows": "li",
+      "prices": true,
+      "requiredPriceRows": 4,
+      "priceRows": "^\\d+:-\\s+(?:Vuxen|Ungdom|Barn)\\b"
     }
   ],
   "vendelbadet": [

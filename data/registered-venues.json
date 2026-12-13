@@ -9982,6 +9982,24 @@
           }
         ]
       }
+    ],
+    "visitPages": [
+      {
+        "url": "https://nassjo.se/kultur-och-fritid/fritid/simhall/friskvardsaktiviteter.html",
+        "title": "Relax och bubbelpool på Nässjö simhall",
+        "rules": [
+          {
+            "selector": "main h2#h-Relaxavdelningochbubbelpool + p",
+            "pattern": "^Kostnad: 30 kr per person$",
+            "text": "Relaxavdelningen och bubbelpoolen kostar 30 kr per person."
+          },
+          {
+            "selector": "main p, main li",
+            "pattern": "^Åldersgräns: Från 4 år och uppåt$",
+            "text": "Åldersgräns från 4 år i relaxavdelningen."
+          }
+        ]
+      }
     ]
   },
   {
@@ -25171,6 +25189,16 @@
     "id": "parkbadet-sandviken",
     "amenitiesPages": [
       {
+        "url": "https://sandviken.se/kulturochfritid/idrotttraningochbad/parkbadet/matochfika.9324.html",
+        "selector": "main h1:contains('caféet är fortsatt stängt')",
+        "keys": [
+          "cafe"
+        ],
+        "unavailableEvidence": {
+          "cafe": "^Mat och fika\\s*[-–]\\s*caféet är fortsatt stängt$"
+        }
+      },
+      {
         "url": "https://sandviken.se/kulturochfritid/badplatserochbassangbad/parkbadet/simhallbassangerochaventyr.9330.html",
         "keys": ["divingTower"],
         "evidence": {"divingTower": "Trampoliner på \\d+ och \\d+ meters höjd samt ett \\d+ meters hopptorn"}
@@ -25210,6 +25238,29 @@
       {
         "url": "https://sandviken.se/kommunochpolitik/nyheter/nyhetstart/parkbadetsaventyrsbadkommerinteattoppnaigen.41693.html",
         "images": [{ "url": "/images/200.30d8279d1a12f76bbae87e/1791960165211/Parkbadet.webp", "caption": "Parkbadet utifrån" }]
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://sandviken.se/kulturochfritid/badplatserochbassangbad/parkbadet/simhallbassangerochaventyr.9330.html",
+        "title": "Bassänger och besökstider på Parkbadet",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "Djupet i bassängen varierar mellan 1,1[–-]1,6 m[.]$",
+            "text": "Simbassängen är 1,1–1,6 meter djup."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Trampoliner på 1 och 3 meters höjd samt ett 5 meters hopptorn[.]",
+            "text": "Hoppbassängen har sviktar på 1 och 3 meter och ett hopptorn på 5 meter."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Lördag och söndag mellan klockan 11[–-]17$",
+            "text": "Övningsbassängens ordinarie allmänbad på lördagar och söndagar är 11.00–17.00."
+          }
+        ]
       }
     ]
   },

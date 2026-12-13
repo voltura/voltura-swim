@@ -11638,6 +11638,13 @@ function parseAngelholmMunicipal($, venue, source, today) {
   const cap = (windows, minutes) => windows.map(interval => ({ ...interval, end: interval.end - minutes })).filter(window => window.end > window.start);
   const swim = makeGroup({ label: "Bassäng", kind: "swim", poolKind: "lap", poolLength: 25 }, week.map(day => cap(day, swimLead)), source);
   const entry = makeGroup({ label: "Insläpp", kind: "entry" }, week.map(day => cap(day, entryLead)), source);
+  if (venue.id === "toftabadet" && rows.some(row => /^\*?På torsdagar från 17:00 är det bara öppet för motionssim och åldersgräns 18 år[.]$/iu.test(row))) {
+    const thursday = 3, start = 17 * 60;
+    swim.week[thursday] = swim.week[thursday].flatMap(window => [
+      ...(window.start < start ? [{ ...window, end: Math.min(start, window.end) }] : []),
+      ...(window.end > start ? [{ ...window, start: Math.max(start, window.start), restricted: true, note: "Motionssim, 18-årsgräns" }] : []),
+    ]);
+  }
   if (venue.environment === "outdoor") {
     const season = rows.map(row => row.match(/öppet för sommarsäsongen (\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+)(?: (20\d{2}))?/iu)).find(Boolean);
     if (!season) throw new Error("Missing Vejbybadet published summer dates");
