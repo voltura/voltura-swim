@@ -5039,13 +5039,17 @@ test("Örnsköldsvik refreshes verified pool measurements and splits municipal s
   assert.deepEqual(section.hours.filter(group => group.validTo === "2026-12-18").map(group => [group.label, ...group.week.flat()]), [
     ["Familjebad", { start: 1020, end: 1080 }], ["Allmänt bad", { start: 1080, end: 1200 }], ["Motionssim", { start: 1080, end: 1170 }],
   ]);
-  assert.deepEqual(section.pools, [{ name: "Simbassäng", kind: "lap", length: 16.3, lanes: 4 }]);
+  assert.deepEqual(section.pools, [{ name: "Simbassäng", kind: "lap", length: 16.3, width: 6, lanes: 4 }]);
   assert.deepEqual(section.amenities.sauna, { available: true, count: 2 });
   assert.equal(section.contact.phone, "0660-88 114");
   assert.equal(section.booking[0].url, "https://www.ornskoldsvik.se/boka");
   const retry = (await run({ ...record, objectName: "Björna Simhall" }, { facilities }, "2026-12-03T09:00:00Z"))[0].sections[0];
   assert.deepEqual(retry.pools, section.pools);
   assert.deepEqual(retry.sources.details, { url: endpoint, checkedAt: stamp });
+  const conflicting = (await run({ ...record, generalInformation: record.generalInformation + "<br>Storlek 8 x 25 m" },
+    { facilities }, "2026-12-03T09:30:00Z"))[0].sections[0];
+  assert.deepEqual(conflicting.pools, section.pools);
+  assert.deepEqual(conflicting.sources.details, { url: endpoint, checkedAt: stamp });
   const listed = (await run({ ...record, generalInformation: "<h5>Köpmanholmens simhall</h5>Banor Omklädningsrum Dusch Bastu<br>" },
     { facilities }, stamp))[0].sections[0];
   assert.deepEqual(listed.pools, []);

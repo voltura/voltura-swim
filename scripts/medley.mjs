@@ -115,6 +115,11 @@ const poolAccessibility = {
     heading: "Till bassängrummet",
     pattern: /Multibassäng 1 som är utrustad med lyftplan för att man via särskild rullstol.*säga till om assistans från personalen.*Även 50 m bassängen har lyftplan\./iu,
     summary: "Multibassäng 1 och 50-metersbassängen har lyftplattformar ner i vattnet. Be personalen om hjälp. Multibassäng 1 nås från flexomklädningsrummet och lyftplattformen används med en särskild rullstol.",
+    changingRoom: {
+      heading: "Till omklädningsrummen",
+      pattern: /FLEX-omklädningsrummen (?:är )?utrustade med hytter där en har lyftanordning[.] Duschbrits finns i FLEX[.]/iu,
+      summary: "En hytt i FLEX-omklädningsrummet har lyftanordning och där finns också duschbrits.",
+    },
   },
   logarangsbadet: {
     url: medley + "/logarangsbadet/tillganglighetsinformation/",
