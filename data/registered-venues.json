@@ -11942,6 +11942,96 @@
     ]
   },
   {
+    "id": "lundbybadet-utomhus",
+    "facilityId": "lundbybadet",
+    "name": "Lundbybadets utomhusbad",
+    "municipalityCode": "1480",
+    "operator": "Göteborgs Stad",
+    "format": "factsOnly",
+    "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/bada/utomhusbadet",
+    "directory": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/badplatser/hitta-badplatser-utomhusbad?id=7267",
+    "requiredText": "Här hittar du Lundbybadets öppettider",
+    "environment": "outdoor",
+    "district": "Lundby",
+    "address": "Lantmannagatan 5",
+    "location": [
+      57.71914697,
+      11.92769911
+    ],
+    "pools": [
+      {
+        "name": "50-metersbassängen",
+        "length": 50,
+        "kind": "lap"
+      },
+      {
+        "name": "Plaskbassängen",
+        "kind": "leisure"
+      }
+    ],
+    "booking": [
+      {
+        "title": "Förboka utebad",
+        "url": "https://goteborg.goactivebooking.com/entry-categories/28"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Utebadet har egen entré strax intill huvudentrén. På vardagsmorgnar och kvällar finns också drop-in som betalas på plats. Övriga besök kan förbokas.",
+        "50-metersbassängen är 16 meter bred och 1,2–1,9 meter djup. Plaskbassängen har 6,5 meters diameter och 30 cm djup."
+      ],
+      "links": [
+        {
+          "title": "Utebadets säsong, entré och bassänger",
+          "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/bada/utomhusbadet"
+        }
+      ]
+    },
+    "poolTemperatures": [
+      {
+        "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/bada/utomhusbadet",
+        "selector": "html:has(head title:contains(\"Utomhusbadet - Lundbybadet - Göteborgs Stad\")) main h3:contains(\"50-metersbassängen\") + p",
+        "prefixes": {
+          "50-metersbassängen": "Temperatur: Beroende på väder och vind varierar temperaturen mellan "
+        },
+        "suffixes": {
+          "50-metersbassängen": " grader"
+        },
+        "valueOnly": true,
+        "splitLineBreaks": true
+      },
+      {
+        "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/bada/utomhusbadet",
+        "selector": "html:has(head title:contains(\"Utomhusbadet - Lundbybadet - Göteborgs Stad\")) main h3:contains(\"Plaskbassängen\") + p",
+        "prefixes": {
+          "Plaskbassängen": "Temperatur: Cirka "
+        },
+        "suffixes": {
+          "Plaskbassängen": " grader"
+        },
+        "valueOnly": true,
+        "approximate": true,
+        "splitLineBreaks": true
+      }
+    ],
+    "amenitiesPages": [
+      {
+        "url": "https://goteborg.se/wps/portal/enheter/lundbybadet/bada/utomhusbadet",
+        "selector": "html:has(head title:contains(\"Utomhusbadet - Lundbybadet - Göteborgs Stad\")) main ul > li:contains(\"köpa fika från kaféet\")",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^köpa fika från kaféet$"
+        }
+      }
+    ],
+    "photoSources": [],
+    "hoursUrl": "https://goteborg.se/wps/portal/enheter/lundbybadet/oppettider",
+    "closedSelector": "html:has(head title:contains(\"Öppettider - Lundbybadet - Göteborgs Stad\")) main h2:contains(\"Utomhusbadet\") + p",
+    "closedPattern": "^Utomhusbadet är stängt för säsongen[.]$"
+  },
+  {
     "id": "frolundabadet",
     "amenitiesPages": [{
       "url": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar?id=456",

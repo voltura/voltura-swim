@@ -602,6 +602,19 @@
       "caption": "Lundbybadets exteriör på Hisingen, 2016"
     }
   ],
+  "lundbybadet-utomhus": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Lundbybadet_2016_002.jpg/960px-Lundbybadet_2016_002.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Lundbybadet_2016_002.jpg",
+      "publisher": "Averater / Wikimedia Commons",
+      "caption": "Lundbybadets utomhusbad på Hisingen, fotograferat utifrån 2016",
+      "cover": true,
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
   "marholmen-spa": [
     {
       "url": "https://marholmen.se/wp-content/uploads/2026/08/Marholmen_Spa_Fotbad-800x800.jpg",
