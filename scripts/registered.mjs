@@ -1758,7 +1758,8 @@ function parseBorasWeek($, venue, source, today) {
         if (venue.id !== "sandaredsbadet") return interval;
         const hour = Math.floor(interval.end / 60);
         const end = (hour < 10 ? "0?" : "") + hour + "[.:]" + String(interval.end % 60).padStart(2, "0");
-        const note = row.match(new RegExp("\\b" + end + "\\s*\\((morgonsim|motionskväll)\\)", "iu"))?.[1];
+        const match = row.match(new RegExp("\\b" + end + "\\s*(?:\\((morgonsim|motionskväll)\\)|\\b(morgonsim|motionskväll)(?=\\s*[,.;]|$))", "iu"));
+        const note = match?.[1] ?? match?.[2];
         return note ? { ...interval, note: note.toLowerCase() === "morgonsim"
           ? "Morgonsim, endast motionssim" : "Motionskväll" } : interval;
       }));
