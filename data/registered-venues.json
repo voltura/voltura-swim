@@ -9287,6 +9287,40 @@
   },
   {
     "id": "hemsebadet",
+    "visitPages": [
+      {
+        "url": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/hemsebadet",
+        "title": "För dig som besöker badet",
+        "selector": "main h1",
+        "requiredText": "^Hemsebadet$",
+        "rules": [
+          {
+            "selector": "main li:contains('Barn måste antingen ha med sig en vuxen')",
+            "pattern": "^Barn måste antingen ha med sig en vuxen eller vara tio år eller äldre och vara simkunniga [(]kunna simma minst 200 meter[)][.]$",
+            "text": "Barn som badar utan vuxen måste vara minst 10 år och kunna simma 200 meter."
+          },
+          {
+            "selector": "main p:contains('Vid stängning av badet stänger bassängen och kassan')",
+            "pattern": "Vid stängning av badet stänger bassängen och kassan och därefter har du 30 minuter på dig att duscha och lämna anläggningen[.]$",
+            "text": "Bassängen och kassan stänger vid angiven stängningstid. Därefter har du 30 minuter att duscha och lämna badet."
+          }
+        ]
+      },
+      {
+        "url": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/lana-badkort",
+        "title": "Låna familjebadkort på biblioteket",
+        "selector": "main h1",
+        "requiredText": "^Låna badkort$",
+        "rules": [
+          {
+            "selector": "main p:contains('Ett familjekort som ger fri entré'), main p:contains('Ett familjekort som ger fri entré') + ul > li",
+            "lineCount": 3,
+            "pattern": "^Ett familjekort som ger fri entré till Solbergabadet, Hemsebadet och Kustparksbadet för: 2 vuxna[.] Upp till 4 barn/ungdomar under 18 år[.]$",
+            "text": "Med bibliotekets familjebadkort kan två vuxna och upp till fyra barn under 18 år bada gratis. Se bibliotekets lånevillkor."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/hemsebadet",
       "keys": ["hotTub"],
@@ -9325,6 +9359,40 @@
   },
   {
     "id": "solbergabadet",
+    "visitPages": [
+      {
+        "url": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/solbergabadet",
+        "title": "För dig som besöker badet",
+        "selector": "main h1",
+        "requiredText": "^Solbergabadet$",
+        "rules": [
+          {
+            "selector": "main li:contains('Barn måste antingen ha med sig en vuxen')",
+            "pattern": "^Barn måste antingen ha med sig en vuxen eller vara tio år eller äldre och vara simkunniga [(]kunna simma minst 200 meter[)][.]$",
+            "text": "Barn som badar utan vuxen måste vara minst 10 år och kunna simma 200 meter."
+          },
+          {
+            "selector": "main p:contains('Vid stängning av badet stänger bassängen och kassan')",
+            "pattern": "Vid stängning av badet stänger bassängen och kassan och därefter har du 30 minuter på dig att duscha och lämna anläggningen[.]$",
+            "text": "Bassängen och kassan stänger vid angiven stängningstid. Därefter har du 30 minuter att duscha och lämna badet."
+          }
+        ]
+      },
+      {
+        "url": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/lana-badkort",
+        "title": "Låna familjebadkort på biblioteket",
+        "selector": "main h1",
+        "requiredText": "^Låna badkort$",
+        "rules": [
+          {
+            "selector": "main p:contains('Ett familjekort som ger fri entré'), main p:contains('Ett familjekort som ger fri entré') + ul > li",
+            "lineCount": 3,
+            "pattern": "^Ett familjekort som ger fri entré till Solbergabadet, Hemsebadet och Kustparksbadet för: 2 vuxna[.] Upp till 4 barn/ungdomar under 18 år[.]$",
+            "text": "Med bibliotekets familjebadkort kan två vuxna och upp till fyra barn under 18 år bada gratis. Se bibliotekets lånevillkor."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/solbergabadet",
       "keys": ["classes"],
