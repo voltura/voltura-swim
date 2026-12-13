@@ -37226,7 +37226,9 @@
         "Undervisningsbassängen": "Undervisningsbassäng ",
         "Äventyrsbassängen": "Äventyrsbassäng ",
         "Barnlandskapet": "Barnlandskap ",
-        "Bubbelpool vid äventyrsbadet": "Bubbelpool nere "
+        "Bubbelpool vid äventyrsbadet": "Bubbelpool nere ",
+        "Bubbelpool utomhus i Relaxen": "Bubbelpool ute relax ",
+        "Stilla pool inomhus i Relaxen": "Stilla pool inne relax "
       }
     },
     "name": "Storsjöbadet",
@@ -37264,6 +37266,16 @@
       {
         "name": "Bubbelpool vid äventyrsbadet",
         "kind": "leisure"
+      },
+      {
+        "name": "Bubbelpool utomhus i Relaxen",
+        "kind": "leisure",
+        "restricted": true
+      },
+      {
+        "name": "Stilla pool inomhus i Relaxen",
+        "kind": "leisure",
+        "restricted": true
       }
     ],
     "groups": [

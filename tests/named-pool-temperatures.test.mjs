@@ -17,6 +17,22 @@ test("Gottsundabadet attributes the three published water temperatures to the id
   assert.ok(section.pools.every(pool => pool.temperatureSource === source));
 });
 
+test("Storsjöbadet attributes relax temperatures only to separately ticketed pools", () => {
+  const venue = venues.find(v => v.id === "storsjobadet");
+  const source = { url: venue.poolTemperatures.url, checkedAt: "2026-12-13T12:15:00Z" };
+  const section = { pools: venue.pools.map(pool => ({ ...pool })) };
+  const html = '<div class="elementor-widget-theme-post-content"><p>Motionsbassäng 27°</p>'
+    + '<p>Bubbelpool nere 32°</p><p>Bubbelpool ute relax 32°</p><p>Stilla pool inne relax 37°</p></div>'
+    + '<aside><p>Stilla pool inne relax 42°</p></aside>';
+  refreshNamedPoolTemperatures(section, undefined, venue.poolTemperatures, html, source);
+  assert.deepEqual(section.pools.slice(-3).map(pool => [pool.name, pool.temperature, pool.restricted ?? false]), [
+    ["Bubbelpool vid äventyrsbadet", [32, 32], false],
+    ["Bubbelpool utomhus i Relaxen", [32, 32], true],
+    ["Stilla pool inomhus i Relaxen", [37, 37], true],
+  ]);
+  assert.ok(section.pools.slice(-3).every(pool => pool.temperatureSource === source));
+});
+
 test("Fyrishov keeps the closure indefinite and reports the operator's reopening estimate", async () => {
   const venue = venues.find(v => v.id === "fyrishov");
   const projectUrl = "https://fyrishov.se/bad/";
