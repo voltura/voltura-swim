@@ -12822,6 +12822,46 @@ function parseArjang($, _venue, source) {
   return { hours: [makeGroup({ label: "Simhall", kind: "swim" }, week, source)] };
 }
 
+function horbyChristmas(venue, html, today, hours) {
+  const $=load(html);
+  if (!heading($,"^Jullov$").length || $('link[rel=canonical]').attr("href")!==venue.exceptionsUrl) throw Error("Unrecognized Hörby holiday source");
+  const edition=$('meta[name=moddate]').attr("content")?.match(/^(20\d{2})-12-\d{2}$/u);
+  if (!edition) throw Error("Missing Hörby holiday edition");
+  const year=Number(edition[1]);
+  if (today>(year+1)+"-01-15") return {exceptions:[],notices:[]};
+  const groups=hours.filter(x=>x.kind==="swim" && ["Allmänt bad","Motionssim"].includes(x.label));
+  if (groups.length!==2) throw Error("Unexpected Hörby public swim programmes");
+  const tables=$("main table").toArray();
+  if (tables.length!==3) throw Error("Incomplete Hörby holiday edition");
+  const exceptions=[];
+  let first;
+  for (const [index,table] of tables.entries()) {
+    const n=Number(normal($(table).parent().prev().text()).match(/^Vecka (\d{1,2})$/iu)?.[1]);
+    const start=isoWeekStart(n===1?year+1:year,n);
+    if (!start || !Number.isInteger(n) || first && start!==addDays(first,7*index) ||
+        !first && (start<year+"-12-14" || start>year+"-12-28")) throw Error("Invalid Hörby holiday week");
+    first??=start;
+    const [header,...rows]=tableRows($,$(table));
+    if (header?.[1]!=="Öppettider Allmänt bad" || rows.length!==7) throw Error("Invalid Hörby public swim holiday table");
+    for (const [day,[label,value]] of rows.entries()) {
+      const date=addDays(start,day);
+      const explicit=label.match(/\b(\d{1,2})\/(\d{1,2})/u);
+      if (label.match(weekdayStart)?.[1].toLowerCase()!==weekdays[day] ||
+          explicit && (Number(explicit[1])!==Number(date.slice(8)) || Number(explicit[2])!==Number(date.slice(5,7))) ||
+          !/^(?:stängt|\d{1,2}:\d{2}\s*[-–]\s*\d{1,2}:\d{2})$/iu.test(value ?? "")) throw Error("Ambiguous Hörby holiday row");
+      const times=clockRanges(value);
+      if (!times || times.length>1) throw Error("Invalid Hörby holiday clock");
+      if (date<today) continue;
+      if (!times.length) addOverride(exceptions,{},date,[]);
+      else {
+        addOverride(exceptions,groups.find(x=>x.label==="Allmänt bad"),date,times);
+        exceptions.push({from:date,to:date,label:"Motionssim",kind:"swim",unconfirmed:true});
+      }
+    }
+  }
+  return {exceptions,notices:[{from:first,to:addDays(first,20),url:venue.exceptionsUrl,text:"Jullovets öppettider för allmänt bad gäller. Tider för motionssim framgår inte av lovschemat."}]};
+}
+
 function parseHorbyIndoor($, _venue, source) {
   const table = $("main table").filter((_, node) => /Öppettider Allmänt Bad/iu.test($(node).text())).first();
   const ordinaryWeek = emptyWeek();
@@ -18820,6 +18860,7 @@ function registeredExceptions(venue, html, today, hours, admissionLead, checkedA
   if (venue.format === "grumsWeek") return grumsHolidayHours(venue, html, today, hours);
   if (venue.format === "noraHours") return noraSchoolHolidays(html, today, hours);
   if (venue.format === "abybadetMolndal") return abybadetNotices(venue, html, today, hours);
+  if (venue.format === "horbyIndoor") return horbyChristmas(venue, html, today, hours);
   if (venue.format === "arjeplogWeek") return arjeplogClosureNews(venue, html, today, hours);
   if (venue.format === "kumlaIndoor") return kumlaHolidayHours(html, today, hours);
   if (venue.format === "balstaHours") return balstaClosureNews(html, venue.exceptionsUrl, today, hours);
