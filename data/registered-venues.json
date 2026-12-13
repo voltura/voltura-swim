@@ -37979,6 +37979,17 @@
   },
   {
     "id": "landbadet-uddevalla",
+    "amenitiesPages": [{
+      "url": "https://www.uddevallahem.se/artikel/sommarsimskola",
+      "selector": "p:contains(\"simskola på Landbadet\")",
+      "keys": [
+        "classes"
+      ],
+      "evidence": {
+        "classes": "kommer det att vara simskola på Landbadet"
+      },
+      "validTo": "2026-12-31"
+    }],
     "amenitiesPage": {
       "url": "https://www.uddevalla.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/landbadet.html",
       "keys": ["cafe"],
@@ -39698,6 +39709,27 @@
   },
   {
     "id": "vastervik-resort-upplevelsebad",
+    "amenitiesPages": [{
+      "url": "https://www.vastervik.com/produkt/vastervik-resort-upplevelsebadet-relax/",
+      "selector": "p:contains(\"finns relaxflygeln\")",
+      "keys": [
+        "sauna",
+        "relaxArea"
+      ],
+      "evidence": {
+        "sauna": "finns relaxflygeln med sitt romerska spa, turkiska Hamam, jacuzzis och flera olika bastutyper",
+        "relaxArea": "finns relaxflygeln med sitt romerska spa, turkiska Hamam, jacuzzis och flera olika bastutyper"
+      }
+    },{
+      "url": "https://vastervikresort.se/upplev/bada/upplevelsebad-med-lysseklubben/",
+      "selector": "p:contains(\"alla delar av upplevelsebadet\")",
+      "keys": [
+        "hotTub"
+      ],
+      "evidence": {
+        "hotTub": "upplevelsebadet med vattenrutschbanor, bubbelpool och strömkanal"
+      }
+    }],
     "amenitiesPage": {
       "url": "https://vastervikresort.se/ata/",
       "selector": ".vt_card__content__top:contains('Upplevelsebadets glass'):contains('intill stora badplatsen och Upplevelsebadet')",

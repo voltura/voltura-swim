@@ -4863,7 +4863,14 @@
   "sikfors-utomhuspool": [
     {
       "url": "https://www.destinationsikfors.se/aktiviteter-i-pitea-sikfors-norrbotten/pool/",
-      "title": "Badentré och besöksregler"
+      "title": "Fri badentré",
+      "selector": ".wpb_wrapper:has(> p:contains(\"Det är gratis att bada hos oss.\"))",
+      "match": "tempererade utomhuspool",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Det är gratis att bada hos oss\\.",
+      "terms": "^(?:Toalett finns|OBS! Duscharna|Husdjur är inte tillåtna|Välkommen att bada)",
+      "requiredPriceRows": 1
     }
   ],
   "siljansnas-hotell-pool": [
@@ -7232,6 +7239,30 @@
       "prices": true,
       "priceRows": "^Pris: \\d+:- per person$",
       "requiredPriceRows": 1
+    }
+  ],
+  "torsebrobadet": [
+    {
+      "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/torsebrobadet.4930.html",
+      "title": "Dagsentré (2026)",
+      "selector": "table:has(tr:contains(\"Barn 0–17 år\"))",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^(?:Vuxen|Barn 0[–-]17 år)\\b",
+      "requiredPriceRows": 2,
+      "validTo": "2026-12-31"
+    }
+  ],
+  "landbadet-uddevalla": [
+    {
+      "url": "https://www.uddevallasim.se/sida/?ID=498060",
+      "title": "Dagsentré (2026)",
+      "selector": ".sa-paragraph__body:has(div:contains(\"Dagsentré för vuxen\"))",
+      "rows": ".sa-paragraph__body > div",
+      "prices": true,
+      "priceRows": "^Dagsentré för (?:vuxen|barn)",
+      "validTo": "2026-12-31",
+      "requiredPriceRows": 2
     }
   ]
 }
