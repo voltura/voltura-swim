@@ -37220,7 +37220,42 @@
         "pattern": "^Den största bassängen är 25 meter med 6 alternativt 8 banor\\.",
         "text": "Stora bassängen kan delas in i 6 eller 8 banor på 25 meter."
       }]
-    }],
+    },
+      {
+        "url": "https://koping.se/kultur-fritid--natur/simma-och-bada/kopings-bad--sport/varje-dag-i-badhuset/bassanger-och-vattenrutchkanor.html",
+        "title": "Bassängdjup vid allmänhetens bad",
+        "selector": "h1",
+        "requiredText": "^Bassänger och vattenrutchkanor$",
+        "rules": [
+          {
+            "heading": "Stora bassängen",
+            "pattern": "Djup 1,20[-–]3,80 m[.]",
+            "text": "Stora bassängen är 1,20–3,80 m djup."
+          },
+          {
+            "selector": "p",
+            "pattern": "^En undervisningsbassäng med höj- och sänkbar botten och lyft[.] Inställd på 90 cm djup vid allmänhetens bad[.]",
+            "text": "Undervisningsbassängens höj- och sänkbara botten ställs på 90 cm vid allmänhetens bad."
+          },
+          {
+            "selector": "p",
+            "pattern": "^Vi har en lek- och plaskbassäng för de minsta barnen.*Djup 0[-–]30 cm[.]",
+            "text": "Lek- och plaskbassängen är 0–30 cm djup."
+          }
+        ]
+      },
+      {
+        "url": "https://koping.se/kultur-fritid--natur/simma-och-bada/kopings-bad--sport/infor-ditt-besok-hos-oss/priser.html",
+        "title": "Villkor för röd avgång",
+        "rules": [
+          {
+            "selector": "p",
+            "pattern": "Röd avgång gäller måndag till torsdag med inpassering före klockan 14[.]00[.] Dessa priser gäller ej helg- och lovdagar[.]$",
+            "text": "Den rabatterade röda avgången för ordinarie bad gäller vid inpassering före kl. 14 måndag–torsdag, utom helg- och lovdagar."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://koping.se/kultur-fritid--natur/simma-och-bada/kopings-bad--sport/vi-erbjuder-dig-aktiviteter/babysim.html",
@@ -37407,6 +37442,26 @@
   },
   {
     "id": "malmabadet",
+    "visitPages": [
+      {
+        "url": "https://koping.se/kultur-fritid--natur/simma-och-bada/malmabadet/simma-och-lek-hos-oss/bassang-och-omkladning.html",
+        "title": "Malmabadets bassäng och värdeskåp",
+        "selector": "h1",
+        "requiredText": "^Bassäng och omklädning$",
+        "rules": [
+          {
+            "selector": "p",
+            "pattern": "^Här finns en bassäng på 25 x 8 meter, med en sluttande .strand. med en liten rutschbana för barnen[.]",
+            "text": "Bassängen är 25 × 8 m. I ena änden finns sluttande botten och en liten rutschbana för barn."
+          },
+          {
+            "selector": "p",
+            "pattern": "^Det finns möjlighet att använda värdeskåp inne i simhallen [-–] hänglås går att köpa i receptionen eller ta med sig eget[.]$",
+            "text": "Ta med hänglås till värdeskåpet eller köp ett i receptionen."
+          }
+        ]
+      }
+    ],
     "poolTemperatureMinimums": {
       "url": "https://koping.se/kultur-fritid--natur/simma-och-bada/malmabadet/simma-och-lek-hos-oss/bassang-och-omkladning.html",
       "selector": ".sv-text-portlet p:contains('Här finns en bassäng på 25 x 8 meter')",
@@ -51047,6 +51102,57 @@
           {
             "pattern": "\\bvår kallpool[.]",
             "text": "Vattensalongen har en kallpool."
+          }
+        ]
+      },
+      {
+        "url": "https://lokabrunn.se/vart-spa/",
+        "title": "Spalounge utan krav på spaentré",
+        "rules": [
+          {
+            "selector": "article h2:contains('Vår spa lounge') + p",
+            "pattern": "^Välkommen till vår mysiga spa lounge.*oavsett om du har spaentré eller inte[.]",
+            "text": "Spaloungen serverar dryck och enklare mat och är öppen även utan spaentré."
+          }
+        ]
+      },
+      {
+        "url": "https://lokabrunn.se/allman-gastinformation/",
+        "title": "Lån och betalning på Loka Brunn",
+        "rules": [
+          {
+            "selector": "article p",
+            "pattern": "I spareceptionen får du låna handduk, badrock samt nyckelkort till skåpen[.]$",
+            "text": "Handduk, badrock och nyckelkort till skåpet lånas i spareceptionen."
+          },
+          {
+            "selector": "article p",
+            "pattern": "^Hos oss kan du betala med kort och Swish[.]\\s*Vi är ett kontantfritt hotell[.]",
+            "text": "Loka Brunn är kontantfritt och tar kort och Swish."
+          }
+        ]
+      },
+      {
+        "url": "https://boka.lokabrunn.se/sv/extras/f2f9e931-7ed3-4bae-8f5d-f263f1a6024c",
+        "title": "Bokad förmiddagsentré i Vattensalongen",
+        "selector": "h1",
+        "requiredText": "^Entré till spa 8[-–]12[.]00$",
+        "rules": [
+          {
+            "pattern": "^Entré till spa 8[-–]12[.]00$",
+            "text": "Separat förmiddagsentré till spa gäller kl. 08.00–12.00 på bokningsbara datum."
+          }
+        ]
+      },
+      {
+        "url": "https://boka.lokabrunn.se/sv/extras/d120b6d4-9f33-48f7-b17f-6e60d68eeb32",
+        "title": "Bokad eftermiddagsentré i Vattensalongen",
+        "selector": "h1",
+        "requiredText": "^Entré till spa 12[.]30[-–]16[.]00$",
+        "rules": [
+          {
+            "pattern": "^Entré till spa 12[.]30[-–]16[.]00$",
+            "text": "Separat eftermiddagsentré till spa gäller kl. 12.30–16.00 på bokningsbara datum."
           }
         ]
       }
@@ -65750,6 +65856,17 @@
           {
             "pattern": "Burkini är tillåtet, i övrigt är inga kläder förutom badkläder",
             "text": "Badkläder krävs; burkini är tillåten."
+          }
+        ]
+      },
+      {
+        "url": "https://www.thelodge.se/svenska/honulelespa/dagspa-skane/",
+        "title": "Avlämning nära Honulele Spa",
+        "rules": [
+          {
+            "selector": "p:contains('Det går att köra upp och lämna av passagerare')",
+            "pattern": "Parkeringen är precis nedanför.*The Lodge och Honulele Spa[.] Det går att köra upp och lämna av passagerare som inte har möjlighet att ta sig upp för egen hand, och sedan köra ner och parkera igen[.]",
+            "text": "Parkeringen ligger nedanför backen. Den som har svårt att ta sig upp kan bli avsläppt närmare spaet innan föraren parkerar."
           }
         ]
       }
