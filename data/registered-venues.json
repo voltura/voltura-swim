@@ -56,6 +56,8 @@
   },
   {
     "id": "klaralvsbadet",
+    "visitPages": [{"url":"https://www.forshaga.se/upplevaochgora/idrottmotionochfriluftsliv/klaralvsbadet/motioneralekochrelaxapaklaralvsbadet.4.1a345d4018bcc05b9a9213c4.html","title":"Bassänger och lyft på Klarälvsbadet","selector":"main p","rules":[{"pattern":"Som hjälpmedel finns en mobil lyft som kan nyttjas vid bubbelpoolen","text":"En mobil lift finns för bubbelpoolen utomhus."},{"pattern":"djupet på grundaste delen är 1,20 meter.*3,84 meters","text":"Stora bassängen är 1,20–3,84 meter djup och har enmeterssvikt och tremetershopptorn."}]}],
+    "poolTemperatures": {"url":"https://www.forshaga.se/upplevaochgora/idrottmotionochfriluftsliv/klaralvsbadet/motioneralekochrelaxapaklaralvsbadet.4.1a345d4018bcc05b9a9213c4.html","selector":"p:contains(\"vattentemperaturen ligger kring\")","splitSentences":true,"valueOnly":true,"approximate":true,"prefixes":{"Bubbelpool utomhus":"Bubbelpoolen har plats för cirka 8 personer och vattentemperaturen ligger kring "}},
     "amenitiesPages": [{
       "url": "https://www.forshaga.se/upplevaochgora/idrottmotionochfriluftsliv/klaralvsbadet.4.2125f62918bcc1d23309fa6.html",
       "keys": ["cafe"],
@@ -77,6 +79,7 @@
     "location": [59.61185, 13.469697],
     "contact": { "phone": "0552-446 70", "email": "klaralvsbadet@forshaga.se" },
     "pools": [
+      {"name":"Bubbelpool utomhus","kind":"leisure"},
       { "name": "Stora bassängen", "kind": "lap", "length": 25, "lanes": 6, "temperature": [28, 28] },
       { "name": "Multibassängen", "kind": "teaching", "length": 12.5, "temperature": [32, 33] },
       { "name": "Lekrummets bassäng", "kind": "leisure", "temperature": [34, 34] }
@@ -5551,7 +5554,9 @@
         "pattern": "^Tranås simhall$",
         "text": "Med Pluspolarkortet går en stödperson in gratis. Kortinnehavaren betalar ordinarie entré."
       }]
-    }],
+    },
+      {"url":"https://tranas.se/uppleva-och-gora/idrott-och-anlaggningar/simhallen/information-om-tranas-simhall/","title":"Flexen i Tranås simhall","selector":"p:contains(\"kallat Flexen\")","rules":[{"pattern":"tillgänglighetsanpassat omklädningsrum kallat Flexen.*duschbrits, lift.*anpassad wc","text":"Flexen är ett enskilt omklädningsrum med duschbrits, lift och tillgänglig toalett."}]}
+    ],
     "amenitiesPage": {
       "url": "https://tranas.se/uppleva-och-gora/idrott-och-anlaggningar/simhallen/trivselregler-i-simhallen/",
       "keys": ["cafe"],
@@ -5585,6 +5590,7 @@
       { "heading": "^Seniorbad$", "label": "Seniorbad", "kind": "swim", "restricted": true }
     ],
     "pools": [
+      {"name":"Bubbelpool","kind":"leisure"},
       { "name": "Stora bassängen", "length": 25, "kind": "lap" },
       { "name": "Undervisningsbassängen", "length": 12.5, "kind": "teaching" },
       { "name": "Plaskdammen", "kind": "leisure" }

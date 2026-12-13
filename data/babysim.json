@@ -718,5 +718,10 @@
     "url": "https://amal.se/uppleva-och-gora/idrott-friluftsliv-och-lek/simhall/babysim--simskola",
     "evidence": "Babysim vt-27",
     "validTo": "2027-04-04"
+  },
+  "tranas-simhall": {
+    "url": "https://tranas.se/uppleva-och-gora/idrott-och-anlaggningar/simhallen/simskola/",
+    "evidence": "Anmälan Babysim måndagar",
+    "validTo": "2027-03-21"
   }
 }
