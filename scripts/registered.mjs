@@ -16986,7 +16986,7 @@ function parseVirdaHours($, _venue, source, today) {
   const year = Number(today.slice(0, 4));
   const holidayNames = Object.keys(holidayDates(year));
   for (const name of holidayNames) {
-    const officialName = name === "kristi himmelsfärd" ? "kristi himmelsfärdsdag" : name;
+    const officialName = name === "kristi himmelsfärd" ? "kristi himmels?färdsdag" : name;
     const mentioned = text => new RegExp("(?<!\\p{L})" + officialName + "(?!\\p{L})", "iu").test(text ?? "");
     if (mentioned(closed)) holidays.push({ name, kind: "closed" });
     if (!mentioned(opened)) continue;
@@ -18171,8 +18171,13 @@ function parseGnestaSwim($, venue, source) {
   const sessions = weekdays.map((_, day) => gnestaSwimSessions(days.get(day)));
   if (sessions.some(([, lap]) => !lap.length)) throw new Error("Incomplete Gnesta swimming week");
   const closed = normal($("main li").text()).toLowerCase();
+  const holidayHeading = $("main h3").filter((_, node) => /^Stängda dagar$/iu.test(normal($(node).text())));
+  const declaredNationalDay = holidayHeading.length === 1 &&
+    holidayHeading.closest(".sv-text-portlet").next(".sv-text-portlet").find("li").toArray().some(node =>
+      /^Sveriges nationaldag\s*\(6 juni\)$/iu.test(normal($(node).text())));
   const holidays = ["julafton", "juldagen", "annandag jul", "nyårsafton", "nyårsdagen", "långfredagen", "påskafton", "påskdagen",
-    "annandag påsk", "nationaldagen", "midsommarafton", "midsommardagen"].filter(name => closed.includes(name) || name === "långfredagen" && closed.includes("långfredag"))
+    "annandag påsk", "nationaldagen", "midsommarafton", "midsommardagen"].filter(name => closed.includes(name) || name === "långfredagen" && closed.includes("långfredag")
+      || name === "nationaldagen" && declaredNationalDay)
     .map(name => ({ name, kind: "closed" }));
   return { hours: venue.groups.map((group, index) => makeGroup(group, sessions.map(day => day[index]), source)), holidays };
 }
