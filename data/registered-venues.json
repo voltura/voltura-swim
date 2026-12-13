@@ -1392,8 +1392,8 @@
     "district": "Alnö",
     "location": [62.426107, 17.419467],
     "pools": [
-      { "name": "Motionsbassäng", "length": 25, "kind": "lap" },
-      { "name": "Äventyrsplask", "kind": "leisure" }
+      { "name": "Motionsbassäng", "length": 25, "width": 12.5, "depth": [0.9, 1.8], "kind": "lap" },
+      { "name": "Äventyrsplask", "depth": [0.2, 0.4], "kind": "leisure" }
     ],
     "visit": {
       "notes": [
@@ -1987,7 +1987,7 @@
     "address": "Stödevägen 4, 860 13 Stöde",
     "location": [62.415697, 16.571512],
     "pools": [
-      { "name": "Utomhusbassäng", "length": 25, "kind": "lap" },
+      { "name": "Utomhusbassäng", "length": 25, "width": 12.5, "kind": "lap" },
       { "name": "Plaskbassäng", "kind": "leisure" }
     ],
     "visit": {
@@ -34984,7 +34984,8 @@
     "pools": [
       { "name": "25-metersbassäng", "kind": "lap", "length": 25, "lanes": 6 },
       { "name": "Lekland", "kind": "leisure" },
-      { "name": "Varmvattenbassäng", "kind": "teaching", "temperature": [34, 34] }
+      { "name": "Varmvattenbassäng", "kind": "teaching", "temperature": [34, 34] },
+      { "name": "Massagepool i relaxavdelningen", "kind": "leisure" }
     ],
     "amenities": ["sauna", "hotTub", "gym", "classes"],
     "photoSources": [
@@ -42736,6 +42737,7 @@
         "name": "Stora bassängen",
         "kind": "lap",
         "length": 16.67,
+        "width": 8.5,
         "depth": [
           1.2,
           3.4
@@ -42745,6 +42747,7 @@
         "name": "Barnbassängen",
         "kind": "teaching",
         "length": 7,
+        "width": 4.6,
         "temperature": [
           32,
           33
@@ -43643,9 +43646,9 @@
       { "label": "Entré", "kind": "entry" }
     ],
     "pools": [
-      { "name": "Stora bassängen", "kind": "lap", "length": 25, "lanes": 8, "temperature": [28, 28] },
-      { "name": "Undervisningsbassängen", "kind": "teaching", "length": 12, "temperature": [28, 35] },
-      { "name": "Varmvattenbassängen", "kind": "teaching", "length": 12, "temperature": [28, 35] },
+      { "name": "Stora bassängen", "kind": "lap", "length": 25, "width": 20.5, "depth": [1.2, 3.5], "lanes": 8, "temperature": [28, 28] },
+      { "name": "Undervisningsbassängen", "kind": "teaching", "length": 12, "width": 6, "depth": [0, 1.6], "temperature": [28, 35] },
+      { "name": "Varmvattenbassängen", "kind": "teaching", "length": 12, "width": 6, "depth": [0, 1.6], "temperature": [28, 35] },
       { "name": "Karamellstranden", "kind": "leisure" }
     ],
     "photoSources": [{
