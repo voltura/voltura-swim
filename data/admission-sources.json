@@ -5173,7 +5173,12 @@
   "smadalaro-gard-spa": [
     {
       "url": "https://www.smadalarogard.se/spa/dagspa/",
-      "title": "Priser och dagspaentré"
+      "title": "Dagspa för externa gäster – 3 timmar eller 90 minuter",
+      "prices": true,
+      "selector": ".content-block__inner:has(h2:contains(\"Dagspa - kortare besök\"))",
+      "rows": "p",
+      "priceRows": "^Extern gäst:",
+      "requiredPriceRows": 2
     },
     {
       "url": "https://sabis.goactivebooking.com/service-categories/15",
@@ -7461,6 +7466,29 @@
       "rows": "p",
       "prices": true,
       "priceRows": "^Vi välkomnar naturligtvis även dagsgäster,",
+      "requiredPriceRows": 1
+    }
+  ],
+  "dalecarlia-spa": [
+    {
+      "url": "https://www.dalecarlia.se/dagspa-behandlingar/",
+      "title": "Dagspa och drop-in – frånpriser",
+      "prices": true,
+      "selector": ".trybe-package-content:has(>h3:contains(\"Dagspa Söndag-Fredag\")),.trybe-package-content:has(>h3:contains(\"Dagspa Lördag\")),.trybe-package-content:has(>h3:contains(\"Drop in i mån av plats\"))",
+      "rows": "p.trybe-package-price",
+      "audienceHeading": "h3.trybe-package-title",
+      "requiredPriceRows": 3
+    }
+  ],
+  "kosta-boda-art-hotel-spa": [
+    {
+      "url": "https://kostabodaarthotel.se/dagsspa/",
+      "title": "Spaentré barn och ungdom",
+      "prices": true,
+      "selector": "p:contains(\"Spaentré barn/ungdom upp till 13 år\")",
+      "rows": "p",
+      "lineBreakRows": true,
+      "priceRows": "^Spaentré barn/ungdom upp till 13 år:",
       "requiredPriceRows": 1
     }
   ]

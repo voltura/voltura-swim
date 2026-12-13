@@ -13980,5 +13980,33 @@
       },
       "cover": false
     }
+  ],
+  "sandhamn-seglarhotell-spa": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Sandhamn_Seglarhotellet_%283%29.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sandhamn_Seglarhotellet_(3).jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Salgo60",
+      "caption": "Bastuflotte vid Sandhamn Seglarhotell, april 2025.",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": false
+    }
+  ],
+  "kokpunkten": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Kokpunkten_01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Kokpunkten_01.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Dependability",
+      "caption": "Kokpunkten Actionbad i Västerås gamla ångkraftverk, 2017.",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
   ]
 }

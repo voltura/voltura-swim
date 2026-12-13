@@ -22686,6 +22686,7 @@
   },
   {
     "id": "kokpunkten",
+    "visitPages": [{"url":"https://kokpunkten.se/infor-besoket/tillganglighet/","title":"Tillgänglighet på Kokpunkten","selector":"main p","rules":[{"pattern":"Handikapparkering finns i direkt anslutning till entrén.*Två stycken direkt intill entrén samt fyra stycken platser på stora parkeringen","text":"Två tillgängliga parkeringsplatser vid entrén och fyra på den asfalterade stora parkeringen."},{"pattern":"Ledsagare går in gratis mot uppvisande av ledsagar/assistansintyg","text":"Ledsagare går in gratis med ledsagar- eller assistansintyg. Vid förköp köper bara badgästen biljett."}]}],
     "poolTemperatures": {
       "url": "https://kokpunkten.se/foretag/abonnera-actionbadet/",
       "selector": ".wpb_wrapper p:contains('upplevelsepoolen')",
@@ -22726,6 +22727,7 @@
     "location": [59.6069999, 16.5668166],
     "amenities": ["hotTub"],
     "pools": [
+      {"name":"Bubbelpool på plan 4","kind":"leisure"},
       { "name": "Upplevelsepoolen", "kind": "leisure" },
       { "name": "Barnlandet", "kind": "leisure" }
     ],
@@ -42678,6 +42680,7 @@
   },
   {
     "id": "grums-bad-och-sport",
+    "visitPages": [{"url":"https://www.grums.se/upplevagora/badochsporthall/oppettiderbad.5807.html","title":"Bassängspecifika tider på Grums bad","selector":"main li, main p","rules":[{"pattern":"16[.]00\\s*[–-]\\s*18[.]45 bad stora bassängen","text":"Onsdag: stora bassängen 16:00–18:45 under ordinarie schema."},{"pattern":"16[.]00\\s*[–-]\\s*19[.]30 bad lilla bassängen","text":"Onsdag: lilla bassängen 16:00–19:30 under ordinarie schema."},{"pattern":"babybad 0-2 år, enbart lilla bassängen","text":"Måndagens babybad gäller endast lilla bassängen."}]}],
     "name": "Grums bad och sport",
     "municipalityCode": "1764",
     "operator": "Grums kommun",
@@ -55450,12 +55453,16 @@
       },
       {
         "name": "Varm källa inomhus",
-        "kind": "leisure"
+        "kind": "leisure",
+        "temperature": [39,39],
+        "temperatureSource": {"url":"https://www.klosterhotel.se/klosterhotellets-spa/","checkedAt":"2026-12-13T11:29:00Z"}
       },
       {
         "name": "Varma källor utomhus",
         "quantity": 2,
-        "kind": "leisure"
+        "kind": "leisure",
+        "temperature": [38,39],
+        "temperatureSource": {"url":"https://www.klosterhotel.se/klosterhotellets-spa/","checkedAt":"2026-12-13T11:29:00Z"}
       },
       {
         "name": "Kallbad med källvatten",
@@ -57665,6 +57672,7 @@
   },
   {
     "id": "dalecarlia-spa",
+    "visitPages": [{"url":"https://www.dalecarlia.se/besoksinformation/","title":"Familjespa under jullovet 2026","selector":"details:has(summary:contains(\"Skollov 2026\")) p","rules":[{"pattern":"23/12\\s*[–-]\\s*5/1: Mån-sön 09[.]00\\s*[–-]\\s*14[.]00","text":"Familjespa under jullovet 23 december–5 januari: 09:00–14:00. Tiderna gäller familjebesök, inte alla dagspaprodukter."}],"validTo":"2027-01-05"}],
     "spaAmenityPages": [
       {
         "url": "https://www.dalecarlia.se/dagspa-behandlingar/",
@@ -57696,6 +57704,9 @@
       14.9909468
     ],
     "pools": [
+      {"name":"Stilla varm källa utomhus","kind":"leisure"},
+      {"name":"Bubbelpooler inomhus","kind":"leisure","quantity":2},
+      {"name":"Twinmassagepool utomhus","kind":"leisure"},
       {
         "name": "Inomhuspool för simning",
         "kind": "leisure"
@@ -65785,6 +65796,7 @@
       17.618708
     ],
     "pools": [
+      {"name":"Jacuzzi","kind":"leisure","quantity":2},
       {
         "name": "Inomhuspool",
         "kind": "leisure"
