@@ -385,16 +385,16 @@ test("Kivik preserves morning swim separately from the two day-spa passes", () =
     /Missing published spa opening hours/u);
 });
 
-test("Brösarp publishes entry Mon-Thu and Fri only, no weekend entry", () => {
+test("Brösarp classifies verified weekday entry as bookable without declaring weekends closed", () => {
   const html = `<div id="comp-lcjo8gpc"><p>MÅNDAG-FREDAG</p><p>ENTRÉ TILL SPA</p>`
     + `<p>Entré till spa med lån av badrock, handduk och tofflor</p><p>Måndag - torsdag</p>`
     + `<p>12:00-15:00 - 395 kr</p><p>16:00-19:00 - 450 kr</p></div>`
     + `<div id="comp-lcjopl4u"><p>Fredagar</p><p>12:00-15:00 - 475 kr</p><p>16:00-19:00 - 525 kr</p></div>`;
   const section = read("brosarps-gastgifveri-spa", html);
-  assert.deepEqual(weekOf(section)[0], [{ start: 720, end: 900 }, { start: 960, end: 1140 }]);
-  assert.deepEqual(weekOf(section)[4], [{ start: 720, end: 900 }, { start: 960, end: 1140 }]);
-  assert.deepEqual(weekOf(section)[5], []);
-  assert.deepEqual(weekOf(section)[6], []);
+  assert.deepEqual(weekOf(section)[0], [{ start: 720, end: 900, restricted: true, publicBookable: true }, { start: 960, end: 1140, restricted: true, publicBookable: true }]);
+  assert.deepEqual(weekOf(section)[4], [{ start: 720, end: 900, restricted: true, publicBookable: true }, { start: 960, end: 1140, restricted: true, publicBookable: true }]);
+  assert.deepEqual(weekOf(section)[5], null);
+  assert.deepEqual(weekOf(section)[6], null);
   const old = JSON.parse(JSON.stringify(byId("brosarps-gastgifveri-spa")));
   old.spaDayHours = { selector: "#comp-lcjo8gpc, #comp-lcjopl4u", week: [
     { from: 0, to: 3, pattern: "^Måndag [–-] torsdag\\s+([0-9:–-]+) [–-] \\d+ kr\\s+([0-9:–-]+) [–-] \\d+ kr" },
