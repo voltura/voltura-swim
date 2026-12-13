@@ -21616,7 +21616,8 @@
         {
           "pattern": "(?:inga|inte) badvakter",
           "text": "Badet är obevakat. Badvärdarna hjälper besökare men är inte badvakter."
-        }
+        },
+        {"pattern":"På badområdet finns förutom bassängerna även en tillgänglighetsanpassad lekpark med sandlåda, gungställning och karusell","text":"På badområdet finns en tillgänglighetsanpassad lekpark med sandlåda, gungställning och karusell."}
       ]
     }],
     "visit": {
@@ -21657,20 +21658,26 @@
       {
         "name": "25 m",
         "length": 25,
-        "kind": "lap"
+        "kind": "lap",
+        "width": 12.5,
+        "depth": [1.2,1.8]
       },
       {
         "name": "Undervisningsbassäng",
         "kind": "teaching",
+        "width": 5,
+        "depth": [0.6,0.6],
         "length": 12.5
       },
       {
         "name": "Plaskbassäng",
-        "kind": "leisure"
+        "kind": "leisure",
+        "depth": [0.1,0.4]
       },
       {
         "name": "Hoppbassäng",
-        "kind": "diving"
+        "kind": "diving",
+        "depth": [3.8,3.8]
       }
     ],
     "photoSources": [
