@@ -59,6 +59,7 @@ import { alvstrandenNewYearClosure, collectOstersundTickets } from "./swedish-sp
 import { hagabadetHours } from "./hagabadet-hours.mjs";
 import { collectKalkPublicBookings } from "./kalk-spa-booking.mjs";
 import { collectOresundSpaVisit } from "./oresund-spa-visit.mjs";
+import { parseSkutbergetSauna } from "./skutberget-sauna-hours.mjs";
 import { nayaWinter } from "./naya-winter-access.mjs";
 import { brosarpHoliday } from "./brosarp-holiday.mjs";
 import { namdoSeason } from "./namdo-sauna-season.mjs";
@@ -17899,6 +17900,7 @@ const parsers = {
   badhotelletDaySpa: parseBadhotelletDaySpa,
   sanktJorgenPoolClub: parseSanktJorgenPoolClub,
   strawberrySpaHours: parseStrawberrySpaHours,
+  skutbergetSauna: parseSkutbergetSauna,
   factsOnly: parseSeason,
   alvstrandenNewYear: alvstrandenNewYearClosure,
   hagabadetHours,

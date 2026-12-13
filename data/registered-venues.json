@@ -62700,5 +62700,60 @@
       ]
     },
     "photoSources": []
+  },
+  {
+    "id": "skutbergets-motionscentral-bastu",
+    "name": "Bastu på Skutbergets motionscentral",
+    "operator": "IF Göta Karlstad",
+    "municipalityCode": "1780",
+    "format": "skutbergetSauna",
+    "requiredSourceHeading": "Motionscentralens öppettider",
+    "url": "https://skutbergetsmotionscentral.se/oppettider/",
+    "factsUrl": "https://skutbergetsmotionscentral.se/om-oss/",
+    "district": "Karlstad",
+    "address": "Skutbergsvägen, Karlstad",
+    "location": [
+      59.3730656,
+      13.3971474
+    ],
+    "environment": "indoor",
+    "pools": [],
+    "amenities": [
+      "sauna"
+    ],
+    "amenitiesPages": [
+      {
+        "url": "https://skutbergetsmotionscentral.se/om-oss/",
+        "selector": "html:has(head link[rel=canonical][href=\"https://skutbergetsmotionscentral.se/om-oss/\"]) .page-content p:contains(\"I Motionscentralen finns också ett café\")",
+        "keys": [
+          "cafe",
+          "accessible"
+        ],
+        "evidence": {
+          "cafe": "I Motionscentralen finns också ett café[.]",
+          "accessible": "^Motionscentralen är tillgänglighetsanpassad och är den perfekta platsen"
+        }
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Bastun ligger vid friluftsområdet och är öppen för besökare. Bastuaggregaten stängs av 30 minuter före stängning."
+      ],
+      "links": [
+        {
+          "title": "Motionscentralens aktuella bastutider",
+          "url": "https://skutbergetsmotionscentral.se/oppettider/"
+        },
+        {
+          "title": "Besöksinformation och café",
+          "url": "https://skutbergetsmotionscentral.se/om-oss/"
+        },
+        {
+          "title": "Karlstads kommun om motionscentralen",
+          "url": "https://karlstad.se/nyheter/startsida/2025-02-07-if-gota-tar-over-driften-av-motionscentralen-i-maj"
+        }
+      ]
+    },
+    "photoSources": []
   }
 ]

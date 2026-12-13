@@ -13401,5 +13401,29 @@
         "url": "https://www.nayaretreat.se/press/"
       }
     }
+  ],
+  "skutbergets-motionscentral-bastu": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Skutbergets_relax1.JPG/960px-Skutbergets_relax1.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Skutbergets_relax1.JPG",
+      "publisher": "Janee / Wikimedia Commons",
+      "caption": "Skutbergets motionscentral från norr (2014)",
+      "cover": true,
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Skutbergets_relax2.JPG/960px-Skutbergets_relax2.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Skutbergets_relax2.JPG",
+      "publisher": "Janee / Wikimedia Commons",
+      "caption": "Skutbergets motionscentral från söder (2014)",
+      "cover": false,
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    }
   ]
 }
