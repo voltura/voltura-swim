@@ -329,11 +329,15 @@ test("Johannesberg reads the Öppettider paragraph, not the booking paragraph", 
   assert.deepEqual(weekOf(section)[6], [{ start: 540, end: 720 }]);
 });
 
-test("Corallen reads 11:00-23:00 even with leading text on the line", () => {
+test("Corallen reads 11:00-23:00 as booking-only with explicit external guest proof", () => {
   const html = `<p>Pool Club 495 kr <em>Öppettider: 11:00–23:00</em><br>`
-    + `Barn badar med målsman fram till 20.00. Därefter gäller 18-årsgräns.</p>`;
+    + `Barn badar med målsman fram till 20.00. Därefter gäller 18-årsgräns.</p>`
+    + `<div class="article-dynamic-template-content"><p><strong>Bor du inte på hotellet?</strong><br>`
+    + `Då kan ni boka in några timmar i vår Pool Club.</p></div>`;
   const section = read("hotel-corallen-pool-club", html);
-  assert.deepEqual(weekOf(section)[3], [{ start: 660, end: 1380 }]);
+  assert(section.reservationOnly);
+  assert.deepEqual(weekOf(section)[3], [{ start: 660, end: 1380, restricted: true, publicBookable: true }]);
+  assert.throws(() => read("hotel-corallen-pool-club", html.replace("Då kan ni boka in några timmar i vår Pool Club.", "")), /Unrecognized published spa timetable/u);
 });
 
 test("Högbo reads the single-line FAQ answer Mon-Thu 10-20, Fri-Sat 09-23, Sun 09-20", () => {
