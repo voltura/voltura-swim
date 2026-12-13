@@ -7711,5 +7711,17 @@
       "requiredPriceRows": 2,
       "terms": "^Barn [(]0-11 år[)] gratis|Barn och ungdomar är välkomna i sällskap med vuxen"
     }
+  ],
+  "skjulstabastun": [
+    {
+      "url": "https://skjulstabastun.se/",
+      "title": "Enstaka bastubesök",
+      "prices": true,
+      "selector": ".info-card:has(> .info-label:contains('Entrépris'))",
+      "rows": ".info-card",
+      "priceRows": "^Entrépris [1-9]\\d{0,3} kr$",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true
+    }
   ]
 }

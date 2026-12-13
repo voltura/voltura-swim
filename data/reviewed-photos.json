@@ -14398,5 +14398,20 @@
       "license": {"name": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"},
       "cover": false
     }
+  ],
+  "skjulstabastun": [
+    {
+      "url": "https://etunavykort.se/images/skjulstastugan_2022_600.jpg",
+      "preview": "https://etunavykort.se/images/skjulstastugan_2022_300.jpg",
+      "source": "https://etunavykort.se/forr_och_nu_2022_07.htm",
+      "publisher": "Eskilstuna Vykortsförening",
+      "credit": "Ann-Britt Torsek",
+      "caption": "Skjulstabastun vid Eskilstunaån, 2022 · Foto: Ann-Britt Torsek",
+      "license": {
+        "name": "Användning med källangivelse",
+        "url": "https://etunavykort.se/forr_och_nu_2022_07.htm"
+      },
+      "cover": true
+    }
   ]
 }

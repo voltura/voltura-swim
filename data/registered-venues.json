@@ -68424,5 +68424,54 @@
       ],
       "links": []
     }
+  },
+  {
+    "id": "skjulstabastun",
+    "name": "Skjulstabastun",
+    "operator": "Andelsföreningen Gymnasternas sportstuga",
+    "municipalityCode": "0484",
+    "format": "skjulstabastun",
+    "url": "https://skjulstabastun.se/",
+    "directory": "https://visiteskilstuna.se/se--gora/aktiviteter--idrott/bad-badplatser--simning/skjulstabastun",
+    "requiredText": "Sista insläpp en timma före stängning",
+    "address": "Skjulsta Kvarnväg",
+    "district": "Skjulsta",
+    "location": [
+      59.339799,
+      16.488599
+    ],
+    "environment": "outdoor",
+    "pools": [],
+    "amenities": [
+      "sauna"
+    ],
+    "contact": {
+      "email": "bokning@skjulstabastun.se"
+    },
+    "visit": {
+      "notes": [
+        "Två bastur med egen brygga för bad i Eskilstunaån. Betala med Swish eller jämna kontanter.",
+        "Damer och herrar badar i separata bastur vid ordinarie öppettider. Sista söndagen i månaden är det mixbastu med badkläder."
+      ],
+      "links": [
+        {
+          "title": "Öppettider, priser och regler",
+          "url": "https://skjulstabastun.se/"
+        }
+      ]
+    },
+    "photoSources": [
+      {
+        "url": "https://etunavykort.se/forr_och_nu_2022_07.htm",
+        "publisher": "Eskilstuna Vykortsförening",
+        "images": [
+          {
+            "url": "https://etunavykort.se/images/skjulstastugan_2022_600.jpg",
+            "preview": "https://etunavykort.se/images/skjulstastugan_2022_300.jpg",
+            "caption": "Skjulstabastun vid Eskilstunaån, 2022 · Foto: Ann-Britt Torsek"
+          }
+        ]
+      }
+    ]
   }
 ]

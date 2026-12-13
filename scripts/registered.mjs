@@ -20,6 +20,7 @@ import { forgetMaryhillPropertyHours, parseMaryhillDayPass } from "./maryhill-da
 import { collectOasenMemberSchedule } from "./oasen-kungsholmen-member-schedule.mjs";
 import { collectDuvaFamilySwim } from "./swedish-duva-family-swim.mjs";
 import { collectHagastrandBookings } from "./swedish-hagastrand-bookings.mjs";
+import { parseSkjulstabastun } from "./swedish-skjulstabastun.mjs";
 import { load } from "cheerio";
 import { collectGoteborgAccessibility, goteborgContact, goteborgPoolDetails } from "./goteborg-pools.mjs";
 import { applyAccessibilityGuide, sitevisionAccessibility } from "./municipal-accessibility.mjs";
@@ -19270,6 +19271,7 @@ const parsers = {
   lysekilPublicSauna,
   ulricehamnPublicSauna,
   sibbarpsPublicSauna,
+  skjulstabastun: parseSkjulstabastun,
   rimnersbadetHours: parseRimnersbadet,
   datedLandbadet: parseLandbadet,
   datedHafstenPool: parseHafstenPool,
