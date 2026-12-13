@@ -1048,6 +1048,21 @@
     {
       "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen.html",
       "title": "Priser och sommarkort för utebadet"
+    },
+    {
+      "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen.html",
+      "title": "Sommarkort för utebadet",
+      "prices": true,
+      "caption": "Sommarkort utebadet",
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen/Taxor-och-avgifter-for-badhusen-2027.html",
+      "title": "Sommarkort för utebadet från januari 2027",
+      "prices": true,
+      "caption": "Sommarkort utebadet",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
     }
   ],
   "djupadalsbadet": [
@@ -2455,6 +2470,21 @@
       "title": "Priser och badentré från januari 2027",
       "prices": true,
       "caption": "Badentré",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
+    },
+    {
+      "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen.html",
+      "title": "Badentré med relax",
+      "prices": true,
+      "caption": "Badentré med relax",
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen/Taxor-och-avgifter-for-badhusen-2027.html",
+      "title": "Badentré med relax från januari 2027",
+      "prices": true,
+      "caption": "Badentré med relax",
       "validFrom": "2027-01-01",
       "validTo": "2027-12-31"
     }
