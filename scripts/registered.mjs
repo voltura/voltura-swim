@@ -18265,7 +18265,57 @@ function parseBoxholmSwim($, venue, source, today, holidayHtml) {
   return { hours, exceptions };
 }
 
-function parseVadstenaSwim($, venue, source, today) {
+
+function vadstenaChristmas($, source, today, hours, prior) {
+  const end = "2027-01-12";
+  if (today > end || $('link[rel="canonical"]').attr("href") !== source.url ||
+      source.url !== "https://www.vadstena.se/kultur-fritid/sportanlaggningar/simhall/") return {};
+  const head = $("h2").filter((_, node) => /^Avvikande öppettider 17\/12\s*[-–]\s*12\/1$/u.test(normal($(node).text())));
+  const updated = $("time[datetime]").filter((_, el) => /^Senast uppdaterad:/u.test(normal($(el).parent().text()))).attr("datetime");
+  if (head.length !== 1 || !/^2026-12-\d{2}T/u.test(updated ?? "")) {
+    if (prior?.hours?.some(group => group.label === "Jullovsbad" && group.validTo === end)) {
+      throw new Error("Missing previously verified Vadstena Christmas timetable");
+    }
+    return {};
+  }
+  const texts = lines($, head.parent().next(".c-card__body").find("p,li"));
+  const start = texts.indexOf("Badtider under jullovet");
+  const policy = texts.find(x => /^Obs! Kassan stänger \d+ minuter före avslutad badtid/u.test(x));
+  const lead = Number(policy?.match(/Kassan stänger (\d+) minuter/u)?.[1]);
+  if (start < 0 || !Number.isSafeInteger(lead) || lead < 1 || lead > 60) throw new Error("Missing Vadstena Christmas admission cutoff");
+  const days = new Map(), aliases = { Julafton: "2026-12-24", Juldagen: "2026-12-25",
+    Annandagen: "2026-12-26", Nyårsafton: "2026-12-31", Nyårsdagen: "2027-01-01", Trettondagen: "2027-01-06" };
+  for (const row of texts.slice(start + 1, texts.indexOf(policy))) {
+    const m = row.match(/^(\p{L}+)\s+(\d{1,2})\/(12|1)\s+(.+)$/u);
+    const named = row.match(/^(\p{L}+)\s+(.+)$/u);
+    const d = m ? (m[3] === "12" ? "2026-12-" : "2027-01-") + m[2].padStart(2, "0") : aliases[named?.[1]];
+    const expected = m && weekdays[weekday(d)];
+    const slots = (m?.[4] ?? named?.[2]) && clockRanges(m?.[4] ?? named[2]);
+    if (!d || d < "2026-12-17" || d > end || (m && expected !== m[1].toLocaleLowerCase("sv")) ||
+        days.has(d) || !Array.isArray(slots) || slots.length > 1 || slots.some(x => x.end - x.start <= lead)) {
+      throw new Error("Unrecognized Vadstena Christmas slot");
+    }
+    days.set(d, slots);
+  }
+  // The official edition does not list Sundays. Require all other dates.
+  for (let d = "2026-12-17"; d <= end; d = addDays(d, 1)) {
+    if (weekday(d) !== 6 && !days.has(d)) throw new Error("Incomplete Vadstena Christmas timetable");
+  }
+  const group = { ...makeGroup({ label: "Jullovsbad", kind: "swim" }, emptyWeek(), source),
+    validFrom: "2026-12-17", validTo: end };
+  group.notes.push("Jullovstabellen anger inte separata tider för motionssim, lek eller undervisning.");
+  const exceptions = [];
+  for (const [d, slots] of days) {
+    for (const old of hours) {
+      if (old.kind === "entry") addOverride(exceptions, old, d, slots.map(x => ({ start: x.start, end: x.end - lead })));
+      else if (!slots.length) addOverride(exceptions, old, d, []);
+      else exceptions.push({ from:d, to:d, kind:old.kind, label:old.label, unconfirmed:true });
+    }
+    addOverride(exceptions, group, d, slots);
+  }
+  return { group, exceptions };
+}
+function parseVadstenaSwim($, venue, source, today, _companion, prior) {
   const rows = lines($, $("h5,p,li"));
   const start = rows.findIndex(row => /^Ordinarie badtider$/iu.test(row));
   const end = rows.findIndex((row, i) => i > start && /Kassan stänger \d+ minuter/iu.test(row));
@@ -18302,7 +18352,8 @@ function parseVadstenaSwim($, venue, source, today) {
       }
     }
   }
-  return { hours, exceptions };
+  const holiday = vadstenaChristmas($, source, today, hours, prior);
+  return holiday.group ? { hours: [...hours, holiday.group], exceptions: [...exceptions, ...holiday.exceptions], datedOnly: true } : { hours, exceptions };
 }
 
 function parseGusumSwim($, venue, source, today) {
