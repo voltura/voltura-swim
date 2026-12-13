@@ -2545,6 +2545,10 @@
         "kind": "entry"
       }
     ],
+    "poolTemperatures": [
+      {"url":"https://paradisetornskoldsvik.se/spa/aktiviteter/infinity","selector":"main p:contains('Njut av')","splitSentences":true,"valueOnly":true,"valueBefore":" varmt vatten","prefixes":{"Infinitypool i Spa":"Njut av "}},
+      {"url":"https://paradisetornskoldsvik.se/spa/aktiviteter/saltgrotta","selector":"main p:contains('Det salta vattnet håller cirka')","splitSentences":true,"valueOnly":true,"valueBefore":" och kan hjälpa","approximate":true,"prefixes":{"Saltgrotta i Spa":"Det salta vattnet håller cirka "}}
+    ],
     "pools": [
       {
         "name": "Motionsbassängen",
@@ -2554,7 +2558,9 @@
       {
         "name": "Äventyrsbadet",
         "kind": "leisure"
-      }
+      },
+      {"name":"Infinitypool i Spa","kind":"leisure","restricted":true},
+      {"name":"Saltgrotta i Spa","kind":"leisure","restricted":true}
     ],
     "amenities": [
       "sauna",
