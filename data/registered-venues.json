@@ -30194,6 +30194,18 @@
   },
   {
     "id": "harslovsbadet",
+    "amenitiesPages": [
+      {
+        "url": "https://www.landskronasimsallskap.nu/simskola/bl-ckfisken",
+        "heading": "Simmärken",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Simmärken kan köpas i kiosken i den Tillfälliga Simhallen samt på Citadellbadet och Härslövsbadet[.]$"
+        }
+      }
+    ],
     "name": "Härslövsbadet",
     "municipalityCode": "1282",
     "operator": "Landskrona Simsällskap",
