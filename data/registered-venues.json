@@ -25613,7 +25613,16 @@
   },
   {
     "id": "arabadet-lima",
-    "amenitiesPages": [
+    "amenitiesPages": [{
+      "url": "https://www.limaskog.com/arabadet-2/",
+      "selector": "p:contains(\"utegymmet har genomförts\")",
+      "keys": [
+        "gym"
+      ],
+      "evidence": {
+        "gym": "^Projektet ställplatser och utegymmet har genomförts med ekonomiskt stöd från Leader!$"
+      }
+    },
       {
         "url": "https://malung-salen.se/kultur-och-fritid/badplatser",
         "heading": "Äråbadet",
@@ -29729,6 +29738,16 @@
   },
   {
     "id": "huarodsbadet",
+    "amenitiesPages": [{
+      "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/huarodsbadet.4928.html",
+      "heading": "Simskola",
+      "keys": [
+        "classes"
+      ],
+      "evidence": {
+        "classes": "bokas hos simföreningen KSLS"
+      }
+    }],
     "name": "Huarödsbadet",
     "municipalityCode": "1290",
     "operator": "Huaröds byalag",
@@ -64112,6 +64131,16 @@
   },
   {
     "id": "slite-strand-resort-pool",
+    "amenitiesPages": [{
+      "url": "https://www.slitestrand.se/aeta/slite-strandbar/",
+      "selector": "p:contains(\"uppvärmd pool\"):contains(\"beachbar\")",
+      "keys": [
+        "cafe"
+      ],
+      "evidence": {
+        "cafe": "uppvärmd pool, solsängar, badbrygga, bastu och beachbar"
+      }
+    }],
     "name": "Poolen på Strandbaren – Slite Strand Resort",
     "operator": "Slite Strand Resort",
     "municipalityCode": "0980",
@@ -64235,7 +64264,16 @@
         ]
       }
     ],
-    "amenitiesPages": [
+    "amenitiesPages": [{
+      "url": "https://barnensgard.se/om-barnensgard/mat-och-fika/",
+      "selector": "p:contains(\"vår mysiga glasskiosk\")",
+      "keys": [
+        "cafe"
+      ],
+      "evidence": {
+        "cafe": "^Välkommen till Pigan, vår mysiga glasskiosk"
+      }
+    },
       {
         "url": "https://barnensgard.se/om-barnensgard/mat-och-fika/",
         "selector": "main .m33-hero-text > p:contains('både restaurang och glasskiosk')",

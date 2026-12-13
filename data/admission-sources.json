@@ -997,8 +997,15 @@
   ],
   "cape-east-utomhuspool": [
     {
-      "url": "https://capeeast.se/sv/activities/",
-      "title": "Priser och badentré"
+      "url": "https://capeeast.se/sv/oppettider/",
+      "title": "Priser och badentré för utomhuspoolen",
+      "selector": "p:contains(\"Vuxna (exkl. lån av handduk)\")",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Vuxna|Barn 7-14 år) \\(exkl\\. lån av handduk\\): [0-9]+ SEK$",
+      "requiredPriceRows": 2,
+      "validTo": "2026-12-31"
     }
   ],
   "carlia-spa-club-lagoon": [
@@ -2479,7 +2486,17 @@
   "huarodsbadet": [
     {
       "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/huarodsbadet.4928.html",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "heading": "Entréavgift",
+      "match": "Huaröds friluftsbad driftas av Huaröds byalag.",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Grupp: \\d+ kronor,|Vuxen: \\d+ kronor,|Ungdom: \\d+ kronor,)",
+      "requiredPriceRows": 3,
+      "terms": "^(?:Betalas med Swish|Samtliga besökare betalar entré|Kommunens säsongskort|Alla barn som ej fyllt 7 år badar fritt)",
+      "validFrom": "2026-04-20",
+      "validTo": "2026-12-31"
     }
   ],
   "huddingehallen": [
