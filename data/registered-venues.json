@@ -12025,6 +12025,18 @@
     "id": "norsjo-simhall",
     "visitPages": [
       {
+        "url": "https://norsjo.se/kultur-fritid/norsjoarena/simhall/simhallens-oppettider/",
+        "title": "Julkul på Norsjö simhall",
+        "validTo": "2026-12-23",
+        "rules": [
+          {
+            "selector": "main p:has(> strong:contains('Onsdag 23/12'))",
+            "pattern": "^09[.]00[-–]15[.]00 Julkul[.] Tomten besöker oss klockan 10[.]00 och 13[.]00[.]?$",
+            "text": "Julkul onsdag 23 december 09.00–15.00, med tomtebesök kl. 10.00 och 13.00. Se simhallens schema för badtider."
+          }
+        ]
+      },
+      {
         "url": "https://norsjo.se/kultur-fritid/norsjoarena/simhall/",
         "title": "Bassängens mått",
         "selector": "main h1",
@@ -14351,7 +14363,44 @@
         "Multibassäng": "Den höj- och sänkbara bassängen håller"
       }
     },
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://www.tidaholm.se/upplevaochgora/badhusetforshallen/oppettiderochpriser.1165.html",
+        "title": "Banor och besöksregler på Forshallen",
+        "rules": [
+          {
+            "heading": "Öppettider",
+            "pattern": "^Fredag: 7-19[.]30 [(]Morgonsim i 25:an mellan 7-9, Lekbro 16-19, 2 banor motionssim under tiden lekbron är ute[)]$",
+            "text": "När lekbron är ute ordinarie fredagar 16–19 finns två motionsbanor kvar."
+          },
+          {
+            "heading": "Öppettider",
+            "pattern": "^Lördag: 10-14 [(]Lekbro 10[.]30-12[.]30, 2 banor motionssim under tiden lekbron är ute[)]$",
+            "text": "När lekbron är ute ordinarie lördagar 10.30–12.30 finns två motionsbanor kvar."
+          },
+          {
+            "heading": "Praktisk information",
+            "pattern": "^Du behöver en tio-krona till skåpet i omklädningsrummet, som du sedan får tillbaka när du låser upp[.]",
+            "text": "Klädskåpet kräver en 10-krona som du får tillbaka när du låser upp."
+          },
+          {
+            "heading": "Trivselregler",
+            "pattern": "^Alla besökare ska betala entréavgift oavsett om man ska bada eller inte[.]",
+            "text": "Även besökare som inte badar betalar entré."
+          },
+          {
+            "heading": "Trivselregler",
+            "pattern": "^Det är obligatoriskt för små barn upp till och med två år att använda babysimbyxa eller badblöja[.]",
+            "text": "Barn upp till och med två år behöver babysimbyxa eller badblöja."
+          },
+          {
+            "heading": "Badhuset Forshallens regler",
+            "pattern": "^För ledsagare/assistenter fordras giltigt intyg för fri entré tillsammans med brukare[.]$",
+            "text": "Ledsagare och assistenter går in gratis med giltigt intyg tillsammans med brukaren."
+          }
+        ]
+      },
+    {
       "url": "https://www.tidaholm.se/upplevaochgora/badhusetforshallen/relaxavdelning.1168.html",
       "title": "Åldersgräns och familjetider i relaxen",
       "selector": "p:contains('Relaxavdelningen har en åldersgräns på 18 år')",
@@ -49298,7 +49347,19 @@
   },
   {
     "id": "marholmen-spa",
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://marholmen.se/marholmen-spa/vara-behandlingar/",
+        "title": "Behandling och separat spaentré",
+        "rules": [
+          {
+            "selector": "p:contains('entré till Marholmen Spa inte ingår')",
+            "pattern": "^Observera att entré till Marholmen Spa inte ingår när du bokar en spabehandling[.]",
+            "text": "Spaentré ingår inte när du bokar en behandling. Boka entrén separat."
+          }
+        ]
+      },
+    {
       "url": "https://marholmen.se/om-marholmen/oppetider/",
       "title": "Betalning på Marholmen",
       "selector": "p:contains(\"Marholmen är helt kontantfritt\")",
@@ -58750,6 +58811,22 @@
       }
     ],
     "visitPages": [
+      {
+        "url": "https://hallstaberget.se/spa/",
+        "title": "Förbokning och plats i spaet",
+        "rules": [
+          {
+            "selector": "strong",
+            "pattern": "^Bad/Sauna SPA/Relax öppet alla dagar 08[.]00[–-]22[.]00[.] Behöver inte bokas[.]$",
+            "text": "Spaet behöver inte förbokas."
+          },
+          {
+            "selector": "p",
+            "pattern": "^På fredagar och lördagar prioriterar vi våra hotellgäster i spaet[.] Övriga gäster är varmt välkomna i mån av plats[.]$",
+            "text": "Fredag och lördag prioriteras hotellgäster. Övriga gäster kommer in i mån av plats."
+          }
+        ]
+      },
       {"url":"https://hallstaberget.se/faq/","title":"Barnens tider på spa","rules":[{"selector":"p:contains('Fredagar och lördagar är barn')","pattern":"Fredagar och lördagar är barn mellan 0[–-]15 år välkomna i målsmans sällskap, mellan 08[.]00[–-]17[.]00[.]$","text":"Fredag och lördag: barn 0–15 år får besöka spaet kl. 08.00–17.00 i sällskap med målsman."}]},{
       "url": "https://hallstaberget.se/spa/",
       "title": "Spaentré utan övernattning",
