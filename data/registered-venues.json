@@ -20564,6 +20564,16 @@
   },
   {
     "id": "toreboda-camping-bad",
+    "amenitiesPages": [{
+      "url": "https://www.torebodacamping.se/",
+      "selector": "p:contains(\"I receptionsbyggnaden erbjuder vi både grillkök och fik\")",
+      "keys": [
+        "cafe"
+      ],
+      "evidence": {
+        "cafe": "^I receptionsbyggnaden erbjuder vi både grillkök och fik\\."
+      }
+    }],
     "name": "Töreboda Camping & Bad",
     "municipalityCode": "1473",
     "operator": "Töreboda Camping & Bad",
@@ -25690,6 +25700,16 @@
   },
   {
     "id": "tjarnhedsbadet",
+    "amenitiesPages": [{
+      "url": "https://malung-salen.se/kultur-och-fritid/badplatser",
+      "heading": "Tjärnhedsbadet",
+      "keys": [
+        "gym"
+      ],
+      "evidence": {
+        "gym": "I anslutning till badet finns fotbollsplan, utegym och hinderbanor"
+      }
+    }],
     "name": "Tjärnhedsbadet",
     "operator": "Transtrands Besparingsskog",
     "municipalityCode": "2023",

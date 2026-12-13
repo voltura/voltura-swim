@@ -4861,7 +4861,14 @@
   "siljansnas-hotell-pool": [
     {
       "url": "https://siljansnashotell.se/om-oss/",
-      "title": "Dagspass för pool och gym"
+      "title": "Dagspass för pool och gym",
+      "selector": "p:contains(\"Dagspass pool / gym\")",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^Dagspass pool / gym \\d+:-$",
+      "requiredPriceRows": 1,
+      "validTo": "2026-12-31"
     }
   ],
   "simhallsbadet-malmo": [
