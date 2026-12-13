@@ -2075,7 +2075,7 @@ function parseBollnasSwim($, venue, source, today) {
       const intervals = clockRanges(row);
       if (!intervals) continue;
       if (town && /\*{2}/u.test(row) && /endast bastu/iu.test(notes)) continue;
-      const lapOnly = /\bmotionssim\b/iu.test(row) || /\*(?!\*)$/u.test(row) && /motionssim/iu.test(notes);
+      const lapOnly = /\bmotionssim\b/iu.test(row) || /(?<!\*)\*$/u.test(row) && /motionssim/iu.test(notes);
       if (lapOnly) laps.push(...intervals.map(interval => ({ ...interval,
         ...(/18 år/iu.test(notes) && { restricted: true, note: "Motionssim, 18-årsgräns" }) })));
       else publicSwim.push(...intervals);
@@ -2225,7 +2225,7 @@ function hudikChristmas(venue, html, today, hours) {
       if (/morgon-?sim|motionssim/iu.test(row)) laps.push(interval);
       else if (/kvinnobad/iu.test(row)) publicSwim.push({ ...interval, restricted: true, note: "Kvinnobad" });
       else if (/\bbad\b|disco|bassäng/iu.test(row) && !/bläckfisken|extrainsatt/iu.test(row) ||
-        /^klockan\s+\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2}$/iu.test(row)) publicSwim.push(interval);
+        /^(?:klockan|julöppet)\s+\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2}$/iu.test(row)) publicSwim.push(interval);
     }
     const explicit = publicSwim.length || laps.length || /stängt|extrainsatt vattengymnastik/iu.test(normal(block.text()));
     if (!explicit) continue;
