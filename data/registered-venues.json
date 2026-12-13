@@ -13173,6 +13173,17 @@
     ],
     "visitPages": [
       {
+        "url": "https://faq.sommarland.se/article/2456-nar-stanger-parken",
+        "title": "När stänger vattenparken?",
+        "selector": "#fullArticle > p",
+        "rules": [
+          {
+            "pattern": "Vattenparken stänger en timme tidigare än resten av parken",
+            "text": "Vattenparken stänger en timme före resten av Skara Sommarland på öppna dagar. Se parkens kalender för datum."
+          }
+        ]
+      },
+      {
         "url": "https://assets.ctfassets.net/49ktgogijq8a/6XOnBLivuDCaytkNEzh8ic/dbf7e54282ae4da3f39c41ac79f05693/da279085-fedb-4531-9f76-4c738bfdf8f8.pdf#page=1",
         "linkedFrom": "https://www.sommarland.se/tillganglighet",
         "pdfPage": 1,
@@ -44927,6 +44938,16 @@
         "evidence": {
           "classes": "^Vattengympa för gravida i Ljusne\\.?$"
         }
+      },
+      {
+        "url": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/idrottsanlaggningar/ljusne-idrottshall.html",
+        "selector": "p:contains(\"2 omklädningsrum har bastu\")",
+        "keys": [
+          "sauna"
+        ],
+        "evidence": {
+          "sauna": "2 omklädningsrum har bastu[.]"
+        }
       }
     ],
     "name": "Ljusne inomhusbad",
@@ -44951,7 +44972,8 @@
       {
         "name": "Varmvattenbassäng",
         "kind": "teaching",
-        "length": 12.5
+        "length": 12.5,
+        "width": 5
       }
     ],
     "visit": {
@@ -44983,6 +45005,22 @@
       }
     ],
     "visitPages": [
+      {
+        "url": "https://www.soderhamn.se/sidor/uppleva-och-gora/hallar-och-idrottsanlaggningar/idrottsanlaggningar/ljusne-idrottshall.html",
+        "title": "Delade omklädningsrum vid Ljusnebadet",
+        "selector": "p:contains(\"2 omklädningsrum har bastu\"),p:contains(\"Omklädningsrum och duschar delas med Ljusne badhus\")",
+        "requiredText": "^Omklädningsrum och duschar delas med Ljusne badhus[.]$",
+        "rules": [
+          {
+            "pattern": "^2 omklädningsrum har bastu[.]$",
+            "text": "Två av de delade omklädningsrummen har bastu."
+          },
+          {
+            "pattern": "^2 enskilda omklädningsrum med dusch och toalett finns",
+            "text": "Vid entrén finns två enskilda omklädningsrum med egen dusch och toalett."
+          }
+        ]
+      },
       {
         "url": "https://www.svenskalag.se/soderhamnsbabysim",
         "title": "Hyra och priser",
@@ -58967,6 +59005,19 @@
     "id": "kusthotellet-styrso-havskuren",
     "visitPages": [
       {
+        "url": "https://booking.kusthotelletstyrso.se/sv/extras/8b24211c-ff73-4b74-8458-e26225de09e4",
+        "title": "Vad som ingår i Havskuren Dagspa",
+        "selector": "h1",
+        "requiredText": "^Havskuren\\s*[-–]\\s*Dagspa$",
+        "rules": [
+          {
+            "selector": "div:has(>h1:contains(\"Havskuren - Dagspa\")):contains(\"dopp i kallpoolen\")",
+            "pattern": "dopp i kallpoolen",
+            "text": "Dagspa omfattar även ett kallbad i kallpoolen efter torr- eller ångbastu."
+          }
+        ]
+      },
+      {
         "url": "https://kusthotelletstyrso.se/havskuren-spa/",
         "title": "Pooler och besöksinformation",
         "selector": "h1",
@@ -59023,6 +59074,14 @@
       {
         "title": "Dagspa och entré",
         "url": "https://booking.kusthotelletstyrso.se/sv/extras/8b24211c-ff73-4b74-8458-e26225de09e4"
+      },
+      {
+        "title": "Boka morgonspa",
+        "url": "https://booking.kusthotelletstyrso.se/sv/extras/277353f1-1ce8-4c2a-9041-7352da095cbe"
+      },
+      {
+        "title": "Boka kvällsspa",
+        "url": "https://booking.kusthotelletstyrso.se/sv/extras/704d80f1-4b81-4a95-b587-0d68f6613f9c"
       }
     ],
     "visit": {

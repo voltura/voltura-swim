@@ -1315,6 +1315,19 @@
         "url": "https://commons.wikimedia.org/wiki/Template:PD-self"
       },
       "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Skara_Sommarland_-_20240727_-_19.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Skara_Sommarland_-_20240727_-_19.jpg/960px-Skara_Sommarland_-_20240727_-_19.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Skara_Sommarland_-_20240727_-_19.jpg",
+      "publisher": "Wikimedia Commons",
+      "caption": "Sagopoolerna på Skara Sommarland, juli 2024",
+      "credit": "AleWi",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "solbergabadet": [
@@ -14412,6 +14425,21 @@
         "url": "https://etunavykort.se/forr_och_nu_2022_07.htm"
       },
       "cover": true
+    }
+  ],
+  "gasthamnspoolen-ulvohamn": [
+    {
+      "url": "https://www.ulvon.info/media/e2f5fca99fcc27e9-Gasthamn_och_pool.jpg",
+      "preview": "https://www.ulvon.info/media/e2f5fca99fcc27e9-Gasthamn_och_pool.jpg.v2.w640.e2f5fca99fcc27e9.webp",
+      "source": "https://www.ulvon.info/fakta-om-ulvon/pressbilder/",
+      "publisher": "Ulvön / ulvon.info",
+      "caption": "Gästhamnspoolen och båthamnen vid Ulvö Hotell",
+      "credit": "Foto: www.ulvon.info",
+      "license": {
+        "name": "Pressbild med källangivelse",
+        "url": "https://www.ulvon.info/fakta-om-ulvon/pressbilder/"
+      },
+      "cover": false
     }
   ]
 }
