@@ -7078,6 +7078,29 @@
   },
   {
     "id": "norrtalje-badhus",
+    "visitPages": [
+      {
+        "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/fakta-norrtalje-badhus/",
+        "title": "Bassängfakta på Norrtälje badhus",
+        "rules": [
+          {
+            "selector": "main .richtext p:contains('höj- och sänkbar botten')",
+            "pattern": "^Vår undervisningsbassäng är 10 x 6 meter och har höj- och sänkbar botten[.]",
+            "text": "Undervisningsbassängen är 10 × 6 meter och har höj- och sänkbar botten."
+          },
+          {
+            "selector": "main .richtext p:contains('58 kvadratmeter')",
+            "pattern": "^Vår rekreationsbassäng i badhusets familjedel.{0,150}Vattenytan är 58 kvadratmeter och bassängen är 1,20 meter djup[.]$",
+            "text": "Familjedelens rekreationsbassäng är 58 m² och 1,20 meter djup."
+          },
+          {
+            "selector": "main .richtext p:contains('plats för cirka sex personer')",
+            "pattern": "^Bubbelpoolen i badhusets familjedel har plats för cirka sex personer[.]",
+            "text": "Bubbelpoolen i familjedelen har plats för cirka sex personer."
+          }
+        ]
+      }
+    ],
     "pools": [
       {
         "name": "Stora bassängen",
@@ -7177,6 +7200,19 @@
   },
   {
     "id": "rimbo-badhus",
+    "visitPages": [
+      {
+        "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/fakta-om-rimbo-badhus/",
+        "title": "Matsäck på Rimbo badhus",
+        "rules": [
+          {
+            "selector": "main .richtext p:contains('egen matsäck')",
+            "pattern": "^I anslutning till bassängerna finns ett café med ett enklare sortiment[.] Du är också välkommen att ha med din egen matsäck[.]$",
+            "text": "Du får ta med egen matsäck."
+          }
+        ]
+      }
+    ],
     "visit": {
       "notes": [
         "Bastu ingår i badentrén.",
@@ -17440,6 +17476,33 @@
     "id": "klitterbadet",
     "visitPages": [
       {
+        "url": "https://klitterbadet.se/bada/badfakta",
+        "title": "Aktivitetsbassängen på Klitterbadet",
+        "rules": [
+          {
+            "selector": "main p:contains('Aktivitetsbassängen innehåller sötvatten')",
+            "pattern": "Bassängen är 12 x 8 meter och har en höj- och sänkbar botten[.]",
+            "text": "Aktivitetsbassängen är 12 × 8 meter och har höj- och sänkbar botten."
+          },
+          {
+            "selector": "main li:contains('Barn under 16 år måste vara i sällskap')",
+            "pattern": "^Barn under 16 år måste vara i sällskap med vuxen eller målsman[.]$",
+            "text": "I aktivitetsbassängen behöver barn under 16 år ha en vuxen eller målsman med sig under de allmänna tiderna."
+          }
+        ]
+      },
+      {
+        "url": "https://klitterbadet.se/om-vara-bad/klitterbadet",
+        "title": "Tillgängliga hjälpmedel vid Klitterbadet",
+        "rules": [
+          {
+            "selector": "main p:contains('Önskas duschrullstol')",
+            "pattern": "^Önskas duschrullstol hämtar personalen detta till er[.]$",
+            "text": "Be personalen om en duschrullstol."
+          }
+        ]
+      },
+      {
         "url": "https://klitterbadet.se/relaxa/bastu-och-bubbelpool",
         "title": "Bastu och bubbelpool på Klitterbadet",
         "requiredText": "^Bastu och bubbelpool$",
@@ -17528,6 +17591,24 @@
   },
   {
     "id": "vessigebrobadet",
+    "visitPages": [
+      {
+        "url": "https://klitterbadet.se/om-vara-bad/vessigebrobadet",
+        "title": "Betalning och barn på badet",
+        "rules": [
+          {
+            "selector": "main p:contains('Kort eller Swish')",
+            "pattern": "^Betalning: Kort eller Swish [–-] inga kontanter[.]$",
+            "text": "Betala med kort eller Swish. Badet är kontantfritt."
+          },
+          {
+            "selector": "main li:contains('Barn under 6 år ska alltid bada')",
+            "pattern": "^Barn under 6 år ska alltid bada tillsammans med en vuxen[.]$",
+            "text": "Barn under 6 år får bara bada tillsammans med en vuxen."
+          }
+        ]
+      }
+    ],
     "contactUrl": "https://klitterbadet.se/om-vara-bad/vessigebrobadet",
     "contactSelector": "p:contains('Vessigebrobadet:')",
     "name": "Vessigebrobadet",
@@ -35058,7 +35139,24 @@
   },
   {
     "id": "sandaredsbadet",
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/sandaredsbadet/oppettidersandaredsbadet.4.3a190f22158fdcf7b0c93996.html",
+        "title": "Morgonsim och omklädning",
+        "rules": [
+          {
+            "selector": "main p:contains('30 minuter efter att bassängen stängts')",
+            "pattern": "^Omklädningsrummen är öppna i 30 minuter efter att bassängen stängts[.]$",
+            "text": "Omklädningsrummen är öppna 30 minuter efter att bassängen stängts."
+          },
+          {
+            "selector": "main li:contains('ingen lek i stora bassängen')",
+            "pattern": "^Vid morgonsim är det bara motionssim, ingen lek i stora bassängen[.]$",
+            "text": "I stora bassängen är morgonsim avsett för motionssim, inte lek."
+          }
+        ]
+      },
+      {
       "url": "https://www.boras.se/upplevaochgora/foljamedkortet/hargallerfoljamedkortet.4.5f3353511626c7722b5adf8a.html",
       "title": "Följa med-kortet på Borås badhus",
       "selector": "main .sv-text-portlet-content:has(li:contains('Du som har ett \"Följa med kort\" betalar entré.')):has(li:contains('Visa \"Följa med kortet\" så får din medföljande vän gå in gratis.')) h2:contains(\"Badhus\") + ul > li",
