@@ -5049,6 +5049,24 @@
   },
   {
     "id": "first-camp-sommarvik-utomhusbad",
+    "visitPages": [{
+      "url": "https://firstcamp.se/destinationer/sommarvik-arjang/pool",
+      "title": "Bassängdjup på Sommarvik",
+      "selector": "h1",
+      "requiredText": "^Poolområde med sjöutsikt på Sommarvik - Årjäng$",
+      "rules": [
+        {
+          "selector": "p:contains('Två av dom är cirka 120 cm djupa')",
+          "pattern": "Två av dom är cirka 120 cm djupa, varav en är en 25 meter lång infinitypool.*skjutbart glastak",
+          "text": "De två större poolerna är cirka 1,2 meter djupa. Infinitypoolen är 25 meter lång och har skjutbart glastak."
+        },
+        {
+          "selector": "p:contains('cirka 20 cm djup')",
+          "pattern": "cirka 20 cm djup",
+          "text": "Barnpoolen är cirka 20 centimeter djup."
+        }
+      ]
+    }],
     "amenitiesPages": [{
       "url": "https://firstcamp.se/destinationer/sommarvik-arjang/restaurang",
       "keys": ["cafe"],
@@ -22203,6 +22221,18 @@
     ],
     "visitPages": [
       {
+        "url": "https://www.sunnesommarland.se/oppettider-och-priser/",
+        "title": "Endagsbiljett sommaren 2027",
+        "selector": "main h1",
+        "requiredText": "^Våra öppettider och priser 2027$",
+        "rules": [{
+          "selector": "main .column:has(>h4:contains('ENTRÉ 1 DAG')) > p:first-of-type",
+          "lineCount": 5,
+          "pattern": "^Vuxna och barn över en meter: 385 kr\\s+Under 1 meter: Gratis\\s+Senior: 235 kr$",
+          "text": "Sommarland 2027, endagsbiljett: vuxna och barn över en meter 385 kr, barn under en meter gratis, seniorer 235 kr."
+        }]
+      },
+      {
         "url": "https://www.sunnesommarland.se/infor-besoket/",
         "title": "Entré för rullstolsburna och ledsagare",
         "rules": [
@@ -23409,6 +23439,17 @@
   },
   {
     "id": "first-camp-orsa-utomhusbad",
+    "visitPages": [{
+      "url": "https://firstcamp.se/destinationer/orsa-dalarna/aktiviteter",
+      "title": "Bassängdjup på Orsa Camping",
+      "selector": "h1",
+      "requiredText": "^Fartfyllt året runt i Orsa$",
+      "rules": [{
+        "selector": "li:has(h3:contains('Pool')) p:contains('djupet varierar')",
+        "pattern": "^Den största bassängen är totalt 50 meter lång och djupet varierar från 1,5 meter till 2 meter[.] Mellanbassängen är 17 meter lång och har ett djup på 0,6 meter[.]$",
+        "text": "50-metersbassängen är 1,5–2 meter djup. Mellanbassängen är 17 meter lång och 0,6 meter djup."
+      }]
+    }],
     "amenitiesPages": [{
       "url": "https://firstcamp.se/destinationer/orsa-dalarna/restaurang",
       "keys": ["cafe"],
@@ -26868,6 +26909,17 @@
   },
   {
     "id": "rostanga-friluftsbad",
+    "visitPages": [{
+      "url": "https://firstcamp.se/destinationer/rostanga-soderasen/aktiviteter",
+      "title": "Åldersregel på Röstånga Friluftsbad",
+      "selector": "h1",
+      "requiredText": "^Naturälskare, se hit!$",
+      "rules": [{
+        "selector": "li:has(h3:contains('Pool')) p",
+        "pattern": "För att bada utan vuxens sällskap ska barn ha fyllt 14 år och vara simkunniga[.]$",
+        "text": "För att bada utan en vuxen måste barn ha fyllt 14 år och vara simkunniga."
+      }]
+    }],
     "name": "Röstånga friluftsbad",
     "operator": "First Camp",
     "municipalityCode": "1214",
