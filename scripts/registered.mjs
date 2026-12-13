@@ -41,6 +41,7 @@ import { botkyrkaPoolDetails, collectActicPoolTemperature, ekeroPoolDetails, hag
 import { norrtaljePoolDetails } from "./norrtalje-pools.mjs";
 import { collectLarslundaCompetition } from "./larslunda-holiday.mjs";
 import { salaWinterMondays } from "./sala-winter-holidays.mjs";
+import { collectVarnamoWinter } from "./varnamo-winter-programme.mjs";
 import { ljungbyWinterEdition } from "./ljungby-winter-edition.mjs";
 import { kopingChristmas } from "./koping-christmas.mjs";
 import { parseRaaKallbadhus } from "./raa-kallbadhus.mjs";
@@ -20249,6 +20250,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           throw new Error(`${sources}: ${error.message}`, { cause: error });
         }
         const section = facility.sections[0];
+        if (venue.varnamoWinter) await collectVarnamoWinter(section, prior, openingHtml, venue.varnamoWinter, today, stamp, fetchOfficial, trySource);
         if (venue.id === ornahallenId) {
           await refreshOrnahallenChristmas(section, prior, openingHtml, fetchOfficial, trySource, stamp, today);
         }
