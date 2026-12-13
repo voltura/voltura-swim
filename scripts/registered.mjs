@@ -59,7 +59,7 @@ import { alvstrandenNewYearClosure, collectOstersundTickets } from "./swedish-sp
 import { hagabadetHours } from "./hagabadet-hours.mjs";
 import { collectKalkPublicBookings } from "./kalk-spa-booking.mjs";
 import { collectOresundSpaVisit } from "./oresund-spa-visit.mjs";
-import { collectGullringenHoliday } from "./gullringen-holiday-edition.mjs";
+import { collectGullringenHoliday, fetchGullringenOpening, gullringenReviewedOrdinary, gullringenOrdinaryResume } from "./gullringen-holiday-edition.mjs";
 import { cloudSpaSourceReader, collectCloudPoolFacts } from "./cloud-spa-pool-facts.mjs";
 import { collectCloudSpaDayVisit } from "./cloud-spa-day-visit.mjs";
 import { collectHydrotrimDropInPrice } from "./hydrotrim-visitor.mjs";
@@ -8173,12 +8173,14 @@ function parseBotkyrka($, source, today) {
 function parseGullringen($, _venue, source) {
   const headingPattern = /^Öppettider\s+(20\d{2})\s+(?:(f\.?\s*o\.?\s*m\.?)\s*)?(?:vecka\s*|v\.?\s*)(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?$/iu;
   const titles = $("p,h2,h3,h4").toArray().filter(node => headingPattern.test(normal($(node).text())));
+  const ordinary = titles.length ? undefined : gullringenReviewedOrdinary($, source.url);
+  if (ordinary) titles.push(ordinary);
   const weekdayNames = /^(månd|tisd|onsd|torsd|fred|lörd|sönd)(?:ag)?\.?\s+/iu;
   const weekdayIndex = ["månd", "tisd", "onsd", "torsd", "fred", "lörd", "sönd"];
   const hours = [];
   const exceptions = [];
   for (const title of titles) {
-    const [, yearText, ongoing, firstWeek, lastWeek = firstWeek] = normal($(title).text()).match(headingPattern);
+    const [, yearText, ongoing, firstWeek, lastWeek = firstWeek] = normal($(title).text()).match(headingPattern) ?? ["", "2027", "f.o.m.", "3"];
     const year = Number(yearText);
     if (Number(firstWeek) < 1 || Number(lastWeek) > 53 || Number(firstWeek) > Number(lastWeek)) {
       throw new Error("Invalid Gullringen schedule weeks");
@@ -8211,7 +8213,7 @@ function parseGullringen($, _venue, source) {
         ({ ...interval, end: Math.min(interval.end, closingTime) })).filter(({ start, end }) => start < end);
     });
     const group = makeGroup({ label: "Simhall", kind: "swim" }, week, source);
-    const from = isoWeekStart(year, Number(firstWeek));
+    const from = title === ordinary ? gullringenOrdinaryResume : isoWeekStart(year, Number(firstWeek));
     if (ongoing) {
       hours.push({ ...group, validFrom: from, validTo: year + "-12-31" });
       continue;
@@ -18457,6 +18459,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const limepark = venue.format === "datedLimeparkCalendar";
         const opening = venue.format === "ersbodabadet" && hours === ersbodabadetHoursUrl ? fetchErsbodabadetHours()
           : venue.format === "datedHjortvikenPass" ? fetchHjortvikenPass(hours, today, fetchOfficial)
+          : venue.format === "datedGullringen" ? fetchGullringenOpening(hours, fetchOfficial)
           : venue.format === "datedCampRipanSpa" ? fetchCampRipanHours(hours, today, fetchOfficial)
           : serviceGuide ? fetchServiceGuide(venue, today, fetchOfficial)
           : limepark ? fetchLimeparkCalendar(venue, hours, today, fetchOfficial, previousSection)
