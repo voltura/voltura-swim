@@ -4933,7 +4933,9 @@
       "valueOnly": true,
       "valueBefore": " och ~ ",
       "prefixes": { "Undervisningsbassängen": "Den är 10x6 meter stor med en vattentemperatur på " }
-    }],
+    },
+      {"url":"https://www.varmdo.se/gustavsbergsbadet/relaxharmoni.4.4e920ca319618e167edfc95.html","selector":"p:contains(\"Bubbelpool:\")","splitLineBreaks":true,"prefixes":{"Bubbelpool i Relaxen":"Bubbelpool:"}}
+    ],
     "poolLaneCounts": {
       "url": "https://docs.google.com/spreadsheets/d/1UFRQQRbcO0rVXEvb93pXrqU3WzUZHy1rKFOvoB_NX3s/gviz/tq?tqx=out:html&headers=0",
       "selector": "table td",
@@ -5012,7 +5014,7 @@
         "name": "Varm bubbelpool",
         "kind": "leisure"
       },
-      {"name":"Bubbelpool i Relaxen","kind":"leisure","restricted":true,"temperature":[35,38],"temperatureSource":{"url":"https://www.varmdo.se/gustavsbergsbadet/relaxharmoni.4.4e920ca319618e167edfc95.html","checkedAt":"2026-12-13T12:06:00Z"}},
+      {"name":"Bubbelpool i Relaxen","kind":"leisure","restricted":true},
       {"name":"Kallpool utomhus i Relaxen","kind":"leisure","restricted":true}
     ],
     "visit": {

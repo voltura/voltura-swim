@@ -392,9 +392,14 @@ test("Gustavsbergsbadet distinguishes approximate water temperature, named range
   const hotTub = section.pools.find(pool => pool.name === "Varm bubbelpool");
   assert.deepEqual(mainPool, { ...venue.pools[0], temperatureApproximate: 27, temperatureSource: lapSource });
   assert.deepEqual(hotTub, { name: "Varm bubbelpool", kind: "leisure", temperature: [35, 37], temperatureSource: adventureSource });
-  assert.deepEqual(section.pools.map(pool => pool.temperature), [undefined, [31, 33], [28, 30], [30, 32], [35, 37]]);
-  assert.ok(section.pools.slice(1).every(pool => pool.temperatureSource.url === adventureSource.url));
+  assert.deepEqual(section.pools.map(pool => pool.temperature), [undefined, [31, 33], [28, 30], [30, 32], [35, 37], undefined, undefined]);
+  assert.ok(section.pools.slice(1, 5).every(pool => pool.temperatureSource.url === adventureSource.url));
 
+  const source = { url: venue.poolTemperatures[3].url, checkedAt };
+  const relax = { pools: venue.pools };
+  refreshNamedPoolTemperatures(relax, undefined, venue.poolTemperatures[3], "<p>Bubbelpool: 35-38°C i vattnet<br>Kallpool utomhus: beroende av väder</p>", source);
+  assert.deepEqual(relax.pools.find(x => x.name === "Bubbelpool i Relaxen").temperature, [35, 38]);
+  assert.ok(relax.pools.filter(x => x.name !== "Bubbelpool i Relaxen").every(x => x.temperature === undefined));
   const prior = { pools: section.pools };
   const later = "2026-12-04T20:20:00Z";
   const outage = { pools: venue.pools };
