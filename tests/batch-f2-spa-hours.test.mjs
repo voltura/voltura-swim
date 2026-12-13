@@ -341,14 +341,14 @@ test("Warmbadhuset publishes Tue-Thu 13:00-20:30, Fri-Sat 09:00-20:30, Sun 09:00
   assert.deepEqual(weekOf(section)[6], [{ start: 540, end: 990 }]);
 });
 
-test("Cloud Spa publishes Mon 09-22, Tue 10-22, Wed-Thu 09-22, Fri-Sat 09-24, Sun 09-20", () => {
-  const html = `<p>Vi har öppet: Måndag 09:00 – 22:00; Tisdag 10:00 – 22:00; Onsdag – torsdag 09:00 – 22:00; `
-    + `Fredag – lördag 09:00 – 00:00; Söndag 09:00 – 20:00</p>`;
-  const section = read("hotell-ostersund-cloud-spa", html);
-  assert.deepEqual(weekOf(section)[0], [{ start: 540, end: 1320 }]);
-  assert.deepEqual(weekOf(section)[1], [{ start: 600, end: 1320 }]);
-  assert.deepEqual(weekOf(section)[4], [{ start: 540, end: 1440 }]);
-  assert.deepEqual(weekOf(section)[6], [{ start: 540, end: 1200 }]);
+test("Cloud Spa identifies the exact facility page without promoting general access clocks to swim sessions", () => {
+  const opening = "<p>Vi har öppet: Måndag 09:00 – 22:00; Tisdag 10:00 – 22:00; Onsdag – torsdag 09:00 – 22:00; " +
+    "Fredag – lördag 09:00 – 00:00; Söndag 09:00 – 20:00</p>";
+  const source = '<link rel="canonical" href="https://www.hotellostersund.se/spa"><h1>Cloud Spa</h1>' + opening;
+  assert.throws(() => read("hotell-ostersund-cloud-spa", opening), /Unrecognized facility page/u);
+  const section = read("hotell-ostersund-cloud-spa", source);
+  assert.deepEqual(section.hours, []);
+  assert.equal(section.reservationOnly, true);
 });
 
 test("Frösö Park uses public spa hours and the single verified Christmas edition, not booked start times", () => {
