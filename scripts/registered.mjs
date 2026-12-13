@@ -60,6 +60,7 @@ import { collectOresundSpaVisit } from "./oresund-spa-visit.mjs";
 import { collectGullringenHoliday } from "./gullringen-holiday-edition.mjs";
 import { cloudSpaSourceReader, collectCloudPoolFacts } from "./cloud-spa-pool-facts.mjs";
 import { collectCloudSpaDayVisit } from "./cloud-spa-day-visit.mjs";
+import { collectHydrotrimDropInPrice } from "./hydrotrim-visitor.mjs";
 import { collectHogevallHolidayDiving } from "./hogevall-holiday-diving.mjs";
 import { parseAquaFamily } from "./swedish-family-booking.mjs";
 import { senseSpaVisit } from "./swedish-sense-prices.mjs";
@@ -18922,6 +18923,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       if (facility?.sections[0]?.id === "hotell-ostersund-cloud-spa") {
         await collectCloudSpaDayVisit(facility.sections[0], previousSection, fetchOfficial, trySource, stamp, today);
+      }
+      if (facility?.sections[0]?.id === "hydrotrim-eskilstuna") {
+        await collectHydrotrimDropInPrice(facility.sections[0], previousSection, fetchOfficial, trySource);
       }
       results[index] = facility;
       if (facility && venue.photoSources) {
