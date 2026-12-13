@@ -66995,5 +66995,33 @@
         }
       ]
     }
+  },
+  {
+    "id": "sibbarps-kallbadhus",
+    "name": "Sibbarps Kallbadhus",
+    "operator": "Sibbarps Kallbadhus",
+    "municipalityCode": "1280",
+    "format": "sibbarpsPublicSauna",
+    "url": "https://www.sibbarpkallbadhus.se/ppettider-priser",
+    "address": "Strandgatan 85",
+    "district": "Limhamn",
+    "location": [
+      55.5771,
+      12.91098
+    ],
+    "environment": "outdoor",
+    "pools": [],
+    "amenities": [
+      "sauna",
+      "cafe"
+    ],
+    "photoSources": [],
+    "visit": {
+      "notes": [
+        "Havsbad och bastu. Barn och ungdomar upp till 17 år behöver vuxet sällskap.",
+        "Fredag 17:00–20:00 är det mix med badkläder. Andra måndagen varje månad är hela anläggningen mixad."
+      ],
+      "links": []
+    }
   }
 ]

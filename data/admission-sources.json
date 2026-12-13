@@ -7514,5 +7514,18 @@
       "priceRows": "^Vuxna och barn över 12 år",
       "requiredPriceRows": 1
     }
+  ],
+  "sibbarps-kallbadhus": [
+    {
+      "url": "https://www.sibbarpkallbadhus.se/ppettider-priser",
+      "title": "Engångsentré till kallbad och bastu",
+      "selector": ".sqs-html-content:has(>p:contains(\"Vuxen\")):has(>p:contains(\"Ungdom (12-17 år)\"))",
+      "rows": "p",
+      "audienceHeading": "p:contains(\"Vuxen\"),p:contains(\"Ungdom (12-17 år)\")",
+      "prices": true,
+      "priceRows": "^(?:Vuxen|Ungdom.*) – Engångsbesök",
+      "requiredPriceRows": 2,
+      "terms": "^Barn [(]0-11 år[)] gratis|Barn och ungdomar är välkomna i sällskap med vuxen"
+    }
   ]
 }

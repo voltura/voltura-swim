@@ -14077,5 +14077,20 @@
       },
       "cover": false
     }
+  ],
+  "sibbarps-kallbadhus": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Sibbarps_badhus%2C_mars_2015.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Sibbarps_badhus%2C_mars_2015.jpg/960px-Sibbarps_badhus%2C_mars_2015.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sibbarps_badhus,_mars_2015.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Jorchr",
+      "caption": "Sibbarps kallbadhus sett från Öresund, mars 2015.",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": true
+    }
   ]
 }
