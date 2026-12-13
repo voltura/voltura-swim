@@ -118,6 +118,7 @@ export function sameHoursProgramme(left: Hours, right: Hours) {
   return Boolean(left.validFrom && left.validTo && right.validFrom && right.validTo
     && left.label === right.label && left.kind === right.kind && left.source.url === right.source.url
     && left.facilityOnly === right.facilityOnly && left.bookingSlots === right.bookingSlots
+    && left.weeklyBookingSlots === right.weeklyBookingSlots
     && left.poolKind === right.poolKind && left.poolLength === right.poolLength && left.poolName === right.poolName);
 }
 
@@ -360,7 +361,7 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
         const gateEnd = Math.min(...section.hours.filter(entry => entry.kind === "entry")
           .flatMap(entry => hoursFor(section, entry, day) ?? [])
           .filter(gate => gate.start < interval.end && gate.end > interval.start).map(gate => gate.end));
-        return { ...interval, ...(group.bookingSlots && { separate: true as const }),
+        return { ...interval, ...((group.bookingSlots || group.weeklyBookingSlots) && { separate: true as const }),
           ...(gateEnd !== Infinity && gateEnd < interval.end && { gateEnd }) };
       }))));
   const entryUnknown = (section: Section, day: string, checkedAt?: Date) => section.hours
@@ -405,7 +406,7 @@ export function availability(facility: Facility, now: Date, online: boolean, sec
     .filter(group => group.kind === "swim" && includeHours(section, group))
     .flatMap(group => (hoursFor(section, group, date) ?? [])
       .filter(interval => section.reservationOnly ? generallyBookable(interval) : !interval.restricted)
-      .map(interval => group.bookingSlots ? { ...interval, separate: true as const } : interval))));
+      .map(interval => (group.bookingSlots || group.weeklyBookingSlots) ? { ...interval, separate: true as const } : interval))));
   const bookingStatus = (day: string, window: TimedBooking, windows: TimedBooking[]): Availability => {
     const status: Availability = { kind: "booking", start: window.start, end: window.end, date: day, today: intervals(today) };
     if (windows.some(value => value.separate)) status.bookingSlots = intervals(windows);

@@ -252,7 +252,7 @@ function parseSpaDayHours($, venue, source, today, accessPage) {
           day.some((slot, i) => slot.end - slot.start !== 180 || i > 0 && day[i - 1].end > slot.start))) {
           throw new Error("Unrecognized Smådalarö public spa slots");
         }
-        group.bookingSlots = true;
+        group.weeklyBookingSlots = true;
       }
     }
     for (const exception of exceptions) exception.intervals = booked(exception.intervals);
