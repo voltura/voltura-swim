@@ -12407,6 +12407,24 @@
     "operator": "Lunds kommun",
     "directory": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
     "id": "hogevall",
+    "visitPages": [{
+      "url": "https://lund.se/hogevall/sa-funkar-det-pa-hogevall/tillganglighet-for-alla",
+      "title": "Tillgänglighet på Högevall",
+      "selector": "h1#h-TillganglighetforallapaHogevall",
+      "requiredText": "^Tillgänglighet för alla på Högevall$",
+      "rules": [
+        {
+          "selector": "h2#h-Rullstolarochliftar ~ p:contains('portabel lift')",
+          "pattern": "portabel lift.*plattform i vår kombibassäng.*90 centimeter.*receptionen",
+          "text": "Bassänglift finns. Kombibassängens plattform kan sänkas 90 cm med våtrullstol. Be receptionen om hjälp."
+        },
+        {
+          "selector": "h2#h-Omkladningsrum + p",
+          "pattern": "handikappanpassade enskilda omklädningsrum för en person med assistent",
+          "text": "Enskilda tillgängliga omklädningsrum finns för en besökare och assistent."
+        }
+      ]
+    }],
     "amenitiesPages": [{
       "url": "https://www.parasportlund.se/bad-och-vattengympa/",
       "keys": ["classes"],
@@ -13130,6 +13148,18 @@
   },
   {
     "id": "kallbybadet",
+    "visitPages": [{
+      "url": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
+      "title": "Bassängdjup på Källbybadet",
+      "selector": "div#Kallby + div.sv-text-portlet-content > p",
+      "requiredText": "^Källbybadet är ett friluftsbad med fyra bassänger",
+      "rules": [{
+        "selector": "h3#h-Bassangmatt-1 + ul > li",
+        "lineCount": 4,
+        "pattern": "^50-metersbassäng[.] Djup 110–180 cm[.] Hoppbassäng[.] Djup 400 cm[.] Undervisningsbassängen[.] Djup 60–80 cm[.] Plasken[.] Djup 30 cm[.]$",
+        "text": "Bassängdjup: 50-metersbassängen 1,10–1,80 m, hoppbassängen 4 m, undervisningsbassängen 0,60–0,80 m och plaskbassängen 0,30 m."
+      }]
+    }],
     "contactHeading": "Kontakta Källbybadet",
     "poolDetailsFormat": "lundOutdoor",
     "municipalityCode": "1281",
@@ -14405,7 +14435,8 @@
             "text": "Barnvagnsparkering finns innanför entrén."
           }
         ]
-      },
+      }
+,
       {
         "url": "https://www.ugglebadet.se/oppettider/",
         "title": "Hinderbana under jullovet",
@@ -14792,6 +14823,17 @@
           {
             "pattern": "Alla som vistas i simhallen behöver betala inträde, oavsett om du badar eller bara följer med\\.",
             "text": "Även medföljande som inte badar betalar entré."
+          },
+          {
+            "selector": "main li:contains('Max tre barn under 12 år per vuxen')",
+            "pattern": "^Max tre barn under 12 år per vuxen$",
+            "text": "En vuxen får ansvara för högst tre barn under 12 år."
+          },
+          {
+            "selector": "main p:contains('Endast lämna eller hämta barn')",
+            "lineCount": 2,
+            "pattern": "Endast lämna eller hämta barn:\\s*→ Då behöver du inte byta om eller betala inträde[.]",
+            "text": "Den som enbart lämnar eller hämtar barn behöver inte byta om eller betala entré."
           }
         ]
       },
@@ -14944,6 +14986,17 @@
       "rules": [{
         "pattern": "Alla som vistas i simhallen behöver betala inträde, oavsett om du badar eller bara följer med\\.",
         "text": "Även medföljande som inte badar betalar entré."
+      },
+      {
+        "selector": "main li:contains('Max tre barn under 12 år per vuxen')",
+        "pattern": "^Max tre barn under 12 år per vuxen$",
+        "text": "En vuxen får ansvara för högst tre barn under 12 år."
+      },
+      {
+        "selector": "main p:contains('Endast lämna eller hämta barn')",
+        "lineCount": 2,
+        "pattern": "Endast lämna eller hämta barn:\\s*→ Då behöver du inte byta om eller betala inträde[.]",
+        "text": "Den som enbart lämnar eller hämtar barn behöver inte byta om eller betala entré."
       }]
     }, {
       "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/babysim.html",
@@ -15056,6 +15109,17 @@
           {
             "pattern": "Alla som vistas i simhallen behöver betala inträde, oavsett om du badar eller bara följer med\\.",
             "text": "Även medföljande som inte badar betalar entré."
+          },
+          {
+            "selector": "main li:contains('Max tre barn under 12 år per vuxen')",
+            "pattern": "^Max tre barn under 12 år per vuxen$",
+            "text": "En vuxen får ansvara för högst tre barn under 12 år."
+          },
+          {
+            "selector": "main p:contains('Endast lämna eller hämta barn')",
+            "lineCount": 2,
+            "pattern": "Endast lämna eller hämta barn:\\s*→ Då behöver du inte byta om eller betala inträde[.]",
+            "text": "Den som enbart lämnar eller hämtar barn behöver inte byta om eller betala entré."
           }
         ]
       },
@@ -15425,6 +15489,17 @@
           {
             "pattern": "Alla som vistas i simhallen behöver betala inträde, oavsett om du badar eller bara följer med\\.",
             "text": "Även medföljande som inte badar betalar entré."
+          },
+          {
+            "selector": "main li:contains('Max tre barn under 12 år per vuxen')",
+            "pattern": "^Max tre barn under 12 år per vuxen$",
+            "text": "En vuxen får ansvara för högst tre barn under 12 år."
+          },
+          {
+            "selector": "main p:contains('Endast lämna eller hämta barn')",
+            "lineCount": 2,
+            "pattern": "Endast lämna eller hämta barn:\\s*→ Då behöver du inte byta om eller betala inträde[.]",
+            "text": "Den som enbart lämnar eller hämtar barn behöver inte byta om eller betala entré."
           }
         ]
       },
@@ -27147,6 +27222,42 @@
   },
   {
     "id": "gullringens-simhall",
+    "visitPages": [
+      {
+        "url": "https://gullringenssimhall.eu/priser",
+        "title": "Separata priser för bastu och vattengympa",
+        "selector": "h2",
+        "requiredText": "^Välkomna till Gullringens Simhall$",
+        "rules": [
+          {
+            "selector": "p:contains('Bastu och dusch')",
+            "pattern": "^Bastu och dusch 50 kr$",
+            "text": "Bastu och dusch kostar 50 kr, separat från badentrén."
+          },
+          {
+            "selector": "p:contains('IR-bastu 70 kr')",
+            "pattern": "IR-bastu 70 kr$",
+            "text": "IR-bastu kostar 70 kr."
+          },
+          {
+            "selector": "p:contains('Vattengympa 75 kr')",
+            "pattern": "^Vattengympa 75 kr$",
+            "text": "Ett vattengympapass kostar 75 kr."
+          }
+        ]
+      },
+      {
+        "url": "https://gullringenssimhall.eu/gym",
+        "title": "Åldersgräns i träningsrummet",
+        "selector": "h2",
+        "requiredText": "^Välkomna till Gullringens Simhall$",
+        "rules": [{
+          "selector": "p:contains('Träningsrum från 15 år')",
+          "pattern": "^Träningsrum från 15 år$",
+          "text": "Träningsrummet är öppet från 15 års ålder."
+        }]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://gullringenssimhall.eu/kafeteria",
       "keys": ["cafe"],
@@ -30612,6 +30723,26 @@
     "operator": "Umeå kommun",
     "directory": "https://www.umea.se/bad",
     "id": "savar-simhall",
+    "amenitiesPages": [{
+      "url": "https://www.umea.se/savarsimhall",
+      "selector": "main p:contains('dam- och herrbastu')",
+      "keys": ["sauna","cafe"],
+      "evidence": {
+        "sauna": "I omklädningsrummen finns dam- och herrbastu[.]",
+        "cafe": "I kiosken säljer vi\\b[^.]+\\bkaffe\\b"
+      }
+    }],
+    "visitPages": [{
+      "url": "https://www.umea.se/savarsimhall",
+      "title": "Bubbelpoolen på Sävar simhall",
+      "selector": "main h1",
+      "requiredText": "^Sävar simhall$",
+      "rules": [{
+        "selector": "main p:contains('håller minst 30 grader')",
+        "pattern": "bubbel(?:\\u00ad)?poolen cirka 38 grader",
+        "text": "Bubbelpoolen håller cirka 38 °C."
+      }]
+    }],
     "umeaKompiskortName": "Sävar simhall",
     "name": "Sävar simhall",
     "format": "sitevisionPoolWeek",
@@ -31250,6 +31381,18 @@
     "id": "rosenlundsbadet",
     "pluspolareName": "Rosenlundsbadet",
     "visitPages": [{
+      "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/rosenlundsbadet/relax-och-behandling",
+      "title": "Rosenlundsbadet: bassänger i relaxen",
+      "selector": "main h1, main li",
+      "requiredText": "^Relax och behandling$",
+      "rules": [{
+        "pattern": "^Relaxbassäng [(]35° C[)]$",
+        "text": "Den separat tillgängliga relaxavdelningen har en 35 °C relaxbassäng."
+      }, {
+        "pattern": "^Massagepool$",
+        "text": "Relaxavdelningen har även en separat massagepool."
+      }]
+    }, {
       "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/rosenlundsbadet/besoka-rosenlundsbadet/tillganglighet-besoka-badhuset-med-funktionsnedsattning",
       "title": "Hjälp med bassänglift på Rosenlundsbadet",
       "rules": [
@@ -31574,11 +31717,13 @@
       },
       {
         "name": "Barnbassäng",
-        "kind": "teaching"
+        "kind": "teaching",
+        "length": 8
       },
       {
         "name": "Plaskbassäng",
-        "kind": "leisure"
+        "kind": "leisure",
+        "length": 3
       }
     ],
     "groups": [
@@ -31723,6 +31868,10 @@
       },
       {
         "name": "Plaskbassäng",
+        "kind": "leisure"
+      },
+      {
+        "name": "Nedslagsbassäng för vattenrutschkana",
         "kind": "leisure"
       }
     ],

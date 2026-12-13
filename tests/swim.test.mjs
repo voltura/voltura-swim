@@ -265,7 +265,7 @@ test("reviewed spa amenities can come from individual captions", async () => {
     <figure><figcaption>Som gäst på Asia Spa har du tillgång till sköna <a>yogaklasser och träningspass</a>.</figcaption></figure>
     <figure><figcaption><strong>Gym</strong> – vill du träna mer finns även ett gym i anslutning till Asia Spa.</figcaption></figure>
   </main>`;
-  const pages = venue.spaAmenityPages.filter(page => page.selector);
+  const pages = venue.spaAmenityPages.filter(page => page.selector && page.keys.some(key => key === "classes" || key === "gym"));
   const [section] = facility(venue.id).sections;
   const stamp = "2026-12-06T09:30:00Z";
   const amenities = await refreshSpaAmenities(section, section, { ...venue, spaAmenityPages: pages },

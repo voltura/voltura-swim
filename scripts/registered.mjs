@@ -56,6 +56,7 @@ import { collectKalkPublicBookings } from "./kalk-spa-booking.mjs";
 import { collectOresundSpaVisit } from "./oresund-spa-visit.mjs";
 import { collectGullringenHoliday } from "./gullringen-holiday-edition.mjs";
 import { cloudSpaSourceReader, collectCloudPoolFacts } from "./cloud-spa-pool-facts.mjs";
+import { collectHogevallHolidayDiving } from "./hogevall-holiday-diving.mjs";
 import { parseAquaFamily } from "./swedish-family-booking.mjs";
 import { senseSpaVisit } from "./swedish-sense-prices.mjs";
 import { parseMossbyPasses } from "./swedish-mossbylund-passes.mjs";
@@ -18670,7 +18671,13 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         await collectOresundSpaVisit(facility.sections[0], previousSection, fetchOfficial, trySource);
       }
       if (facility && venue.id === "gullringens-simhall") {
+        if (!verified && venue.visitPages) {
+          await refreshRegisteredVisitPages(facility.sections[0], previousSection, venue.visitPages, fetchOfficial, trySource, today);
+        }
         await collectGullringenHoliday(facility.sections[0], previousSection, today, stamp, fetchOfficial, trySource);
+      }
+      if (facility && venue.id === "hogevall") {
+        await collectHogevallHolidayDiving(facility.sections[0], previousSection, today, fetchOfficial, trySource);
       }
       if (facility && venue.format === "almungeEvents") {
         const [section] = facility.sections;
