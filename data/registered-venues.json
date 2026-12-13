@@ -61274,6 +61274,47 @@
             "text": "Västkustlyx bokas separat: spa 11.00–14.30 eller 14.00–17.30 med räkmacka."
           }
         ]
+      },
+      {
+        "url": "https://www.vann.se/spa/dagspa/morgonspa/",
+        "title": "Bokat Morgonspa med lunch",
+        "selector": "html:has(head link[rel=canonical][href='https://www.vann.se/spa/dagspa/morgonspa/']):has(p:contains('PRIS VARDAG 845 KR PER PERSON')):has(p:contains('PRIS HELG 945 KR PER PERSON')) h1",
+        "requiredText": "^Morgonspa$",
+        "rules": [
+          {
+            "selector": "p:contains('Spa från kl. 9.00'):contains('Lunch kl. 12.30')",
+            "lineCount": 3,
+            "pattern": "^Spa från kl[.] 9[.]00\\s+Lunch kl[.] 12[.]30$",
+            "text": "Morgonspa bokas separat: spa från kl. 09.00, lunch kl. 12.30. 845 kr vardag och 945 kr helg."
+          }
+        ]
+      },
+      {
+        "url": "https://www.vann.se/spa/dagspa/lunchspa/",
+        "title": "Bokat Lunchspa med lunch",
+        "selector": "html:has(head link[rel=canonical][href='https://www.vann.se/spa/dagspa/lunchspa/']):has(p:contains('PRIS VARDAG: 795 KR PER PERSON')):has(p:contains('PRIS HELG: 895 KR PER PERSON')) h1",
+        "requiredText": "^Lunchspa$",
+        "rules": [
+          {
+            "selector": "p:contains('Spa från kl. 10.30'):contains('Lunch kl. 13.30')",
+            "lineCount": 3,
+            "pattern": "^Spa från kl[.] 10[.]30\\s+Lunch kl[.] 13[.]30$",
+            "text": "Lunchspa bokas separat: spa från kl. 10.30, lunch kl. 13.30. 795 kr vardag och 895 kr helg."
+          }
+        ]
+      },
+      {
+        "url": "https://www.vann.se/spa/pooler/",
+        "title": "Djup och plaskpool vid sommarbadet",
+        "selector": "html:has(head link[rel=canonical][href='https://www.vann.se/spa/pooler/']) h1",
+        "requiredText": "^Pooler$",
+        "rules": [
+          {
+            "selector": "p:contains('På Gullmarsterassen'):contains('Poolen är 120 cm djup')",
+            "pattern": "Poolen är 120 cm djup och bredvid finns även en liten plaskpool för de allra minsta[.]$",
+            "text": "Stora utomhuspoolen är 120 cm djup. Bredvid finns en separat plaskpool för små barn."
+          }
+        ]
       }
     ],
     "poolTemperatures": {
@@ -70900,6 +70941,20 @@
           {
             "pattern": "^Tillgång till Spa 13:00-16:00$",
             "text": "På annonserade familje- och lovspadagar välkomnas barn från 6 år. Tillgång till poolområdet kl. 13.00–16.00. Se operatörens program för datum."
+          }
+        ]
+      },
+      {
+        "url": "https://kivikshotell.se/dagspa-upplevelser/",
+        "title": "Förmiddagsdoppet på Kiviks Hotell",
+        "selector": "html:has(head link[rel=canonical][href='https://kivikshotell.se/dagspa-upplevelser/']) h2",
+        "requiredText": "^Förmiddagsdoppet$",
+        "rules": [
+          {
+            "selector": "p:contains('Förmiddagsdoppet söndag-torsdag')",
+            "lineCount": 3,
+            "pattern": "^Förmiddagsdoppet söndag[-–]torsdag 9[.]00[-–]12[.]00 Pris 150 kr/person[.] Tillgång till pool och jacuzzi[.] Bokas tidigast en vecka i förväg[.]$",
+            "text": "Förmiddagsdoppet med pool och jacuzzi: söndag–torsdag kl. 09.00–12.00, 150 kr per person. Bokas tidigast en vecka i förväg."
           }
         ]
       }
