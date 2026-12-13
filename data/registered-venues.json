@@ -42118,7 +42118,7 @@
     "url": "https://vaggabadet.karlshamn.se/om-oss/",
     "pools": [
       {
-        "name": "Motionsbassäng",
+        "name": "Motionsbassäng", "width": 25,
         "kind": "lap",
         "length": 50,
         "lanes": 10,
@@ -43584,6 +43584,30 @@
     "visitPages": [
       {
         "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Iggesunds-badhus.html",
+        "title": "Aquatrack våren 2027",
+        "selector": "main h2,main h3",
+        "requiredText": "^Aquatrack på Iggesunds badhus$",
+        "validTo": "2027-04-04",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^12, 13 och 14 mars 2027$",
+            "text": "Aquatrack ligger i bassängen 12–14 mars 2027. Se badhusets tider inför besöket."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^2, 3 och 4 april 2027$",
+            "text": "Aquatrack ligger i bassängen 2–4 april 2027. Se badhusets tider inför besöket."
+          },
+          {
+            "selector": "main p",
+            "pattern": "Du måste vara minst 6 år och simkunnig för att leka på Aquatracken",
+            "text": "Aquatrack är för simkunniga från 6 år."
+          }
+        ]
+      },
+      {
+        "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Iggesunds-badhus.html",
         "title": "Pågående simträning på tisdagar",
         "selector": "main tr:has(td:contains('Tisdag')) td",
         "requiredText": "^14[-–]19[.]00[*]$",
@@ -43702,7 +43726,7 @@
     },
     "pools": [
       {
-        "name": "Stora bassängen",
+        "name": "Stora bassängen", "width": 12.5,
         "kind": "lap",
         "length": 25,
         "depth": [
@@ -43711,7 +43735,7 @@
         ]
       },
       {
-        "name": "Barnbassängen",
+        "name": "Barnbassängen", "width": 5,
         "kind": "teaching",
         "length": 10,
         "depth": [
