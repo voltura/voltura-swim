@@ -5392,6 +5392,51 @@ function parseArjeplogWeek($, venue, source, today) {
       hours.forEach((group, index) => addOverride(exceptions, group, date, intervals[index]));
     }
   }
+  const christmas = sections.flatMap(node => {
+    const title = normal($(node).children().first().text());
+    const edition = title.match(/^Öppettider badhus\s*[-–]\s*jul och nyår (20\d{2})\s*[-–]\s*(20\d{2})$/iu);
+    return edition ? [{ node, fromYear:Number(edition[1]), toYear:Number(edition[2]) }] : [];
+  }).filter(({fromYear,toYear}) => fromYear + "-12-01" <= addDays(today,60) && toYear + "-01-31" >= addDays(today,-31));
+  if (christmas.length > 1) throw new Error("Conflicting Arjeplog Christmas editions");
+  if (christmas.length === 1) {
+    const {node,fromYear,toYear} = christmas[0];
+    if (toYear !== fromYear + 1) throw new Error("Invalid Arjeplog Christmas years");
+    const holiday = $(node).find(".accordion-item__content p").toArray().map(p => lines($, p));
+    const categories = [
+      { title:/^Motionssim$/iu,index:0 },
+      { title:/^Barnbad \(över 10 år\)$/iu,index:1,note:"Barnbad (över 10 år)" },
+      { title:/^Allmänt bad$/iu,index:1 },
+    ];
+    const dated = new Map();
+    for (const {title,index,note} of categories) {
+      const matched = holiday.filter(([heading]) => title.test(heading ?? ""));
+      if (matched.length !== 1 || matched[0].length < 2) throw new Error("Missing Arjeplog Christmas swim programme");
+      const seen = new Set();
+      for (const row of matched[0].slice(1)) {
+        const fields = row.match(/^(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\s+(dec|jan)\s+(20\d{2})\s+[-–]\s+(.+)$/iu);
+        if (!fields) throw new Error("Unclear Arjeplog Christmas date or time");
+        const [,start,end,month,writtenYear,clocks] = fields;
+        const year = month.toLowerCase() === "dec" ? fromYear : toYear;
+        const from = dateOf(start + " " + month,today,year), to = dateOf((end ?? start) + " " + month,today,year);
+        const window = clockRanges(clocks);
+        if (Number(writtenYear) !== year || !from || !to || to < from || window?.length !== 1) throw new Error("Invalid Arjeplog Christmas row");
+        for (let date=from;date<=to;date=addDays(date,1)) {
+          if (seen.has(date)) throw new Error("Duplicate Arjeplog Christmas swim date");
+          seen.add(date);
+          const slots=dated.get(date) ?? hours.map(()=>[]);
+          slots[index].push({...window[0],...(note && {note,restricted:true})});
+          dated.set(date,slots);
+        }
+      }
+    }
+    for (const [date,slots] of dated) {
+      hours.forEach((group,index)=>{
+        if (!slots[index].length) return; // A missing programme is not evidence that it is closed.
+        if (exceptions.some(rule=>rule.from===date&&rule.kind===group.kind&&rule.label===group.label)) throw new Error("Overlapping Arjeplog swim editions");
+        addOverride(exceptions,group,date,slots[index]);
+      });
+    }
+  }
   return { hours, exceptions };
 }
 
