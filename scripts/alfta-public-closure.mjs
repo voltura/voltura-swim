@@ -15,7 +15,7 @@ export function reviewedAlftaClosure(text) {
   return { from: "2026-09-01", to: through, text: "Stängt för allmänheten.", url: decisionPage };
 }
 
-export async function collectAlftaClosure(section, previous, today, fetchOfficial, trySource) {
+export async function collectAlftaClosure(section, previous, today, stamp, fetchOfficial, trySource) {
   if (today < "2026-11-26" || today > through) return;
   const decision = await trySource(alftaClosureDecision, async () => {
     const bytes = await fetchOfficial(alftaClosureDecision, "bytes");
@@ -24,5 +24,10 @@ export async function collectAlftaClosure(section, previous, today, fetchOfficia
   });
   const retained = previous?.closure?.url === decisionPage && previous.closure.to === through ? previous.closure : undefined;
   const closure = decision ?? retained;
-  if (closure && (!section.closure || section.closure.to && section.closure.to <= closure.to)) section.closure = closure;
+  if (closure && (!section.closure || section.closure.to && section.closure.to <= closure.to)) {
+    section.closure = closure;
+    section.sources ??= {};
+    if (decision) section.sources.status = { url: decisionPage, checkedAt: stamp };
+    else if (previous?.sources?.status?.url === decisionPage) section.sources.status = previous.sources.status;
+  }
 }

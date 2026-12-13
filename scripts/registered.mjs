@@ -19419,7 +19419,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         await collectHannabadetHoliday(facility.sections[0], previousSection, openingHtml, today, fetchOfficial, trySource);
       }
       if (facility && venue.id === "alfta-sim-och-sporthall") {
-        await collectAlftaClosure(facility.sections[0], previousSection, today, fetchOfficial, trySource);
+        await collectAlftaClosure(facility.sections[0], previousSection, today, stamp, fetchOfficial, trySource);
       }
       if (facility && venue.id === "gullringens-simhall") {
         if (!verified && venue.visitPages) {

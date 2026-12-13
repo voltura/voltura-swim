@@ -12,11 +12,13 @@ test("Alfta uses the adopted January closure, not the April proposal", () => {
 
 test("Alfta retains verified decision through its exact end date on a source outage", async () => {
   const previous = { closure: { from: "2026-09-01", to: "2027-01-31", url: alftaClosureDecision + "#page=8" } };
+  previous.sources = { status: { url: previous.closure.url, checkedAt: "2026-12-12T10:00:00Z" } };
   const failed = async () => undefined;
   const section = {};
-  await collectAlftaClosure(section, previous, "2027-01-31", failed, failed);
+  await collectAlftaClosure(section, previous, "2027-01-31", "2026-12-13T10:00:00Z", failed, failed);
   assert.deepEqual(section.closure, previous.closure);
+  assert.deepEqual(section.sources.status, previous.sources.status);
   const next = {};
-  await collectAlftaClosure(next, previous, "2027-02-01", failed, failed);
+  await collectAlftaClosure(next, previous, "2027-02-01", "2026-12-13T10:00:00Z", failed, failed);
   assert.equal(next.closure, undefined);
 });
