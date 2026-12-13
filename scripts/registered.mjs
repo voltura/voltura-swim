@@ -42,6 +42,7 @@ import { kopingChristmas } from "./koping-christmas.mjs";
 import { parseRaaKallbadhus } from "./raa-kallbadhus.mjs";
 import { parseStromstadKallbadhus } from "./stromstad-kallbadhus.mjs";
 import { collectPiggelinsMartenslundClasses } from "./piggelins-martenslund-classes.mjs";
+import { collectJornLucia } from "./jorn-lucia-event.mjs";
 import { parsePalsjobaden } from "./palsjobaden.mjs";
 import { parseBastadKallbadhuset } from "./bastad-kallbadhuset.mjs";
 import { farnaDaySpa } from "./farna-day-spa.mjs";
@@ -19014,6 +19015,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
               if (previous?.available && !current?.available) section.amenities[key] = previous;
             }
           }
+        }
+        if (venue.id === "jorns-badhus") {
+          await collectJornLucia(facility.sections[0], prior, today, fetchOfficial, trySource);
         }
         if (venue.id === "piggelins-martenslund") {
           await collectPiggelinsMartenslundClasses(facility.sections[0], prior, fetchOfficial, trySource, stamp, today);
