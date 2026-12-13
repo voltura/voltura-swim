@@ -114,16 +114,24 @@ test("Batch D: Vana Spa Skellefteå applies the Christmas Eve closure", async ()
   assert.deepEqual(hoursFor(section, group, "2026-12-24"), []);
 });
 
-test("Batch D: Vana Spa Borlänge reads seven-day hours", async () => {
+test("Batch D: Vana Spa Borlänge reads seven-day booking slots, not the building envelope", async () => {
   const venue = await batchDVenue("vana-spa-borlange");
   const html = vanaPage(venue, "Vana Spa i Borlänge",
     `<p>en varm pool och två kallbad</p>` +
-    `<h2>Öppettider</h2><p>Måndag-söndag: 06.30-22.00</p>`);
+    `<h2>Öppettider</h2><p>Måndag-söndag: 06.30-22.00</p>` +
+    `<button id="button-78268-top-cta">Boka dagsspa</button>` +
+    `<div id="spaSectionFour"><div class="accordion-block__text"><h5>Spatider med 18-årsgräns</h5>` +
+    `<p>Slottider: 06.30-09.00 och 19.30-22.00</p><h5>Spatider för både barn &amp; vuxna</h5>` +
+    `<p>Måndag-söndag: 09.00-19.30<br>Slottider: 09.00-11.30, 12.00-14.30, 14.30-16.30 och 17.00-19.30</p>` +
+    `<h5>Öppettider gym</h5><p>Måndag-söndag: 05.00-23.00</p></div></div>`);
   const section = parseRegistered(venue, html, undefined, batchDToday, batchDCheckedAt).sections[0];
   const [group] = section.hours;
-  assert.deepEqual(hoursFor(section, group, "2026-12-14"), [{ start: 390, end: 1320 }]);
-  assert.deepEqual(hoursFor(section, group, "2026-12-11"), [{ start: 390, end: 1320 }]);
-  assert.deepEqual(hoursFor(section, group, "2026-12-20"), [{ start: 390, end: 1320 }]);
+  const slots = [[390, 540], [540, 690], [720, 870], [870, 990], [1020, 1170], [1170, 1320]]
+    .map(([start, end]) => ({ start, end, restricted: true, publicBookable: true }));
+  assert(section.reservationOnly && group.bookingSlots);
+  for (const date of ["2026-12-14", "2026-12-11", "2026-12-20"]) {
+    assert.deepEqual(hoursFor(section, group, date), slots);
+  }
 });
 
 test("Batch D: Vana Spa Eskilstuna reads the comma-separated line and holiday exceptions", async () => {
@@ -207,17 +215,13 @@ test("Batch D: Elements Spa Göteborg reads spa hours with the drop-in FAQ", asy
   assert.deepEqual(hoursFor(section, group, "2027-01-01"), [{ start: 690, end: 1110 }]);
 });
 
-test("Batch D: Rooftop Spa Landskrona reads the Strawberry hours list", async () => {
+test("Batch D: Rooftop Spa Landskrona does not publish an unqualified Strawberry facility envelope", async () => {
   const venue = await batchDVenue("quality-hotel-oresund-rooftop-spa");
   const html = `<main><p>Oavsett om du bokar dagsspa eller bor på hotellet.</p>` +
     `<div><h2>Öppettider</h2></div><ul class="facility-list">` +
     `<li><p>Måndag-torsdag 08.00-20.00</p></li><li><p>Fredag 08.00-22.00</p></li>` +
     `<li><p>Lördag 09.00-22.00</p></li><li><p>Söndag 09.00-18.00</p></li></ul></main>`;
   const section = parseRegistered(venue, html, undefined, batchDToday, batchDCheckedAt).sections[0];
-  const [group] = section.hours;
-  assert.equal(section.reservationOnly, true); // held: flag kept pending Joakim's decision, see parsers
-  assert.deepEqual(hoursFor(section, group, "2026-12-14"), [{ start: 480, end: 1200 }]);
-  assert.deepEqual(hoursFor(section, group, "2026-12-11"), [{ start: 480, end: 1320 }]);
-  assert.deepEqual(hoursFor(section, group, "2026-12-19"), [{ start: 540, end: 1320 }]);
-  assert.deepEqual(hoursFor(section, group, "2026-12-20"), [{ start: 540, end: 1080 }]);
+  assert.equal(section.reservationOnly, true);
+  assert.deepEqual(section.hours, []);
 });

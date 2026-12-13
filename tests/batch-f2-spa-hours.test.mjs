@@ -71,12 +71,25 @@ test("Blommenhof does not apply hotel guest hours to public day spa", () => {
 });
 
 test("Nynäs Havsbad publishes Mon-Thu 13-20, Fri 09-20, Sat 09-22, Sun 09-20", () => {
-  const html = `<p>Havsbadet</p><p>Mån–tor: 13–20</p><p>Fre: 9–20</p><p>Lördag: 9–22</p><p>Söndag: 9–20</p>`;
-  const section = read("nynas-havsbad-spa", html);
-  assert.deepEqual(weekOf(section)[0], [{ start: 780, end: 1200 }]);
-  assert.deepEqual(weekOf(section)[4], [{ start: 540, end: 1200 }]);
-  assert.deepEqual(weekOf(section)[5], [{ start: 540, end: 1320 }]);
-  assert.deepEqual(weekOf(section)[6], [{ start: 540, end: 1200 }]);
+  const html = `<link rel="canonical" href="https://nynashavsbad.se/sv/oppettider"><main><h4>ÖPPETTIDER</h4>`
+    + `<p>Havsbadet</p><p>Mån–tor: 13–20</p><p>Fre: 9–20</p><p>Lördag: 9–22</p><p>Söndag: 9–20</p>`
+    + `<div class="cms-text-content"><p>Perioden 17 januari- 11 april stänger Receptionen och Havsbadet 16 på söndagar och restaurangen stänger kl 12 på söndagen.</p></div></main>`;
+  const access = `<link rel="canonical" href="https://nynashavsbad.se/sv/spa-bad"><main>`
+    + `<a href="https://snh-bookyourstay.bookyourstay.eu/booking/11639/seating">Boka dagspa</a></main>`;
+  const venue = byId("nynas-havsbad-spa");
+  const parse = (page,time=today) => parseRegistered(venue, page, undefined, time, stamp, undefined, undefined, access).sections[0];
+  const section = parse(html);
+  const booked = (start,end) => [{start,end,restricted:true,publicBookable:true}];
+  assert.deepEqual(weekOf(section)[0], booked(780,1200));
+  assert.deepEqual(weekOf(section)[4], booked(540,1200));
+  assert.deepEqual(weekOf(section)[5], booked(540,1320));
+  assert.deepEqual(weekOf(section)[6], booked(540,1200));
+  assert.equal(section.exceptions.length,13);
+  assert.deepEqual(section.exceptions[0].intervals,booked(540,960));
+  assert.equal(section.exceptions[0].from,"2027-01-17");
+  assert.equal(section.exceptions.at(-1).to,"2027-04-11");
+  assert.equal(parse(html,"2027-04-12").exceptions.length,0);
+  assert.throws(()=>parse(html.replace("11 april","18 april")),/Nynäs Havsbad Sunday edition/u);
 });
 
 test("Strana Ocean Spa publishes the footer hours Mon-Thu 11-18, Fri 11-21, Sat 09-21, Sun 09-18", () => {
@@ -129,13 +142,16 @@ test("Mossbylund does not promote hotel spa hours to public day-pass hours", () 
   assert.throws(() => read("mossbylund-spa", hotel), /Unverified Mossbylund public spa windows/u);
 });
 
-test("Billingehus publishes Elevation Spa Mon 09-20, Tue-Fri 14-20, Sat-Sun 09-20", () => {
-  const html = `<p>Öppettider Earth Spa</p><p>Mån–Tis 08–20 | Ons-Fre 08–21 | Lör–Sön 08–20</p>`
-    + `<p>Öppettider Elevation Spa</p><p>Mån 09–20 | Tis–Fre 14–20 | Lör–Sön 09–20</p>`;
+test("Billingehus publishes Elevation Spa hours for the COMPLETE day-spa package", () => {
+  const html = `<main><div class="accordion-content-wrapper"><p>Earth Spa har öppet:<br>Måndag kl. 08–20</p>`
+    + `<p>När du bokar och väljer COMPLETE får du tillgång till både Earth Spa och Elevation Spa.</p>`
+    + `<p>Elevation Spa har öppet:<br>Måndag kl. 09–20<br>Tisdag–fredag kl. 14–20<br>Lördag–söndag kl. 09–20</p></div></main>`;
   const section = read("billingehus-elevation-spa", html);
-  assert.deepEqual(weekOf(section)[0], [{ start: 540, end: 1200 }]);
-  assert.deepEqual(weekOf(section)[1], [{ start: 840, end: 1200 }]);
-  assert.deepEqual(weekOf(section)[5], [{ start: 540, end: 1200 }]);
+  const booked = start => [{ start, end: 1200, restricted: true, publicBookable: true }];
+  assert.deepEqual(weekOf(section)[0], booked(540));
+  assert.deepEqual(weekOf(section)[1], booked(840));
+  assert.deepEqual(weekOf(section)[5], booked(540));
+  assert.throws(() => read("billingehus-elevation-spa", html.replace("När du bokar och väljer COMPLETE får du tillgång till både Earth Spa och Elevation Spa.", "")), /Unrecognized published spa timetable/u);
 });
 
 test("Hagastrand publishes the four entry slots as 10:00-22:00 every day", () => {
@@ -329,11 +345,15 @@ test("Johannesberg reads the Öppettider paragraph, not the booking paragraph", 
   assert.deepEqual(weekOf(section)[6], [{ start: 540, end: 720 }]);
 });
 
-test("Corallen reads 11:00-23:00 even with leading text on the line", () => {
+test("Corallen reads 11:00-23:00 as booking-only with explicit external guest proof", () => {
   const html = `<p>Pool Club 495 kr <em>Öppettider: 11:00–23:00</em><br>`
-    + `Barn badar med målsman fram till 20.00. Därefter gäller 18-årsgräns.</p>`;
+    + `Barn badar med målsman fram till 20.00. Därefter gäller 18-årsgräns.</p>`
+    + `<div class="article-dynamic-template-content"><p><strong>Bor du inte på hotellet?</strong><br>`
+    + `Då kan ni boka in några timmar i vår Pool Club.</p></div>`;
   const section = read("hotel-corallen-pool-club", html);
-  assert.deepEqual(weekOf(section)[3], [{ start: 660, end: 1380 }]);
+  assert(section.reservationOnly);
+  assert.deepEqual(weekOf(section)[3], [{ start: 660, end: 1380, restricted: true, publicBookable: true }]);
+  assert.throws(() => read("hotel-corallen-pool-club", html.replace("Då kan ni boka in några timmar i vår Pool Club.", "")), /Unrecognized published spa timetable/u);
 });
 
 test("Högbo reads the single-line FAQ answer Mon-Thu 10-20, Fri-Sat 09-23, Sun 09-20", () => {

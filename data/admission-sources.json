@@ -1,4 +1,15 @@
 {
+  "bastad-kallbadhuset": [
+    {
+      "url": "https://hotelskansen.se/spa/kallbadhuset/",
+      "title": "Entré för externa gäster",
+      "prices": true,
+      "selector": "main p:has(> strong:contains(Pris för externa gäster))",
+      "rows": "p",
+      "lineBreakRows": true,
+      "priceRows": "^(?:Vuxen .+ kr [(](?:mån[-–]tor|fre[-–]sön samt röda dagar)[)]|Barn under 13 år .+ kr [(]endast onsdagar[)])$"
+    }
+  ],
   "abborrtrask-utebad": [
     {
       "url": "https://www.visitarvidsjaur.se/se-g%C3%B6ra",
@@ -674,6 +685,12 @@
       "prices": true,
       "caption": "Prislista allmänhets bad",
       "priceColumn": "Tillfälle"
+    },
+    {
+      "url": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+      "caption": "Prislista allmänhets bad",
+      "title": "Familjebiljett för allmänhetens bad",
+      "terms": "^Familj - Gäller max 2 vuxna och 3 egna barn – [0-9 ]+ kr$"
     }
   ],
   "bjorndammens-simhall": [
@@ -758,6 +775,7 @@
       "match": "Kallbadhuset",
       "prices": true,
       "priceRows": "^Dagskort –",
+      "terms": "^(?:Hyra av bastu per timme|Årskort|Familjekort)",
       "validTo": "2026-12-31"
     }
   ],
@@ -794,6 +812,12 @@
       "prices": true,
       "caption": "Prislista allmänhets bad",
       "priceColumn": "Tillfälle"
+    },
+    {
+      "url": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+      "caption": "Prislista allmänhets bad",
+      "title": "Familjebiljett för allmänhetens bad",
+      "terms": "^Familj - Gäller max 2 vuxna och 3 egna barn – [0-9 ]+ kr$"
     }
   ],
   "brickebackens-bad": [
@@ -1418,6 +1442,26 @@
       "title": "Priser och badentré",
       "heading": "Badavgift",
       "prices": true
+    },
+    {
+      "url": "https://www.tidaholm.se/upplevaochgora/badhusetforshallen/oppettiderochpriser.1165.html#h-Badmotion",
+      "title": "Vuxenentré för bad och motion",
+      "heading": "Bad + motion",
+      "prices": true,
+      "priceRows": "^Vuxen "
+    },
+    {
+      "url": "https://www.tidaholm.se/upplevaochgora/badhusetforshallen/oppettiderochpriser.1165.html#h-Badmotionrelax",
+      "title": "Vuxenentré för bad, motion och relax",
+      "heading": "Bad+ motion + relax",
+      "prices": true,
+      "priceRows": "^Vuxen "
+    },
+    {
+      "url": "https://www.tidaholm.se/upplevaochgora/badhusetforshallen/oppettiderochpriser.1165.html#h-Kortdepositionfordagsbeokare",
+      "title": "Separat kortdeposition",
+      "heading": "Kortdeposition för dagsbeökare",
+      "terms": "^50 kr$"
     }
   ],
   "forshedabadet": [
@@ -2376,6 +2420,12 @@
       "prices": true,
       "caption": "Prislista allmänhets bad",
       "priceColumn": "Tillfälle"
+    },
+    {
+      "url": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+      "caption": "Prislista allmänhets bad",
+      "title": "Familjebiljett för allmänhetens bad",
+      "terms": "^Familj - Gäller max 2 vuxna och 3 egna barn – [0-9 ]+ kr$"
     }
   ],
   "hylliebadet": [
@@ -2682,6 +2732,12 @@
       "prices": true,
       "caption": "Prislista allmänhets bad",
       "priceColumn": "Tillfälle"
+    },
+    {
+      "url": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+      "caption": "Prislista allmänhets bad",
+      "title": "Familjebiljett för allmänhetens bad",
+      "terms": "^Familj - Gäller max 2 vuxna och 3 egna barn – [0-9 ]+ kr$"
     }
   ],
   "korsavads-simhall": [
@@ -3291,6 +3347,20 @@
       "prices": true,
       "format": "medley",
       "heading": "BadEntré alla tider"
+    },
+    {
+      "url": "https://www.medley.se/centralbadet/priser/",
+      "title": "Vardagsbad före 15, ej lov, helger eller sommar",
+      "prices": true,
+      "format": "medley",
+      "heading": "Bad vard. före kl 15 (Gäller ej lov/helger/sommar)"
+    },
+    {
+      "url": "https://www.medley.se/centralbadet/priser/",
+      "title": "Träning, bad och relax",
+      "prices": true,
+      "format": "medley",
+      "heading": "Träning inkl. bad"
     }
   ],
   "medley-fjaras-simhall": [
@@ -4569,13 +4639,13 @@
   "scandic-sodra-kajen-wellness": [
     {
       "url": "https://www.scandichotels.com/sv/hotell/scandic-sodra-kajen/wellness",
-      "title": "Wellnessentré för icke boende",
+      "title": "Wellnessentré",
       "selector": "main",
       "match": "Uppe på Scandic Södra Kajens wellness",
       "rows": "li",
       "audienceHeading": "p:contains(\"Pris för boende gäster\"),p:contains(\"Pris för övriga gäster\")",
       "prices": true,
-      "priceRows": "^Pris för övriga gäster [–-] \\d+ kr$"
+      "priceRows": "^Pris för (?:boende|övriga) gäster [–-] \\d+ kr(?: \\(mån[-–]tor 25% rabatt för Scandic Friends\\))?$"
     }
   ],
   "season-spa-ekero": [
@@ -5630,6 +5700,9 @@
       "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/valbobadet/valbobadet-oppettider/",
       "title": "Priser och badentré",
       "heading": "Priser",
+      "priceColumn": "Pris dagsbiljett",
+      "labelColumn": "Ålder",
+      "priceRows": "^(?:Barn|Ungdom|Vuxen|Studerande|Pensionär)",
       "prices": true
     }
   ],
@@ -6593,6 +6666,35 @@
       "rows": "p",
       "lineBreakRows": true,
       "terms": "^Dagspa och (?:lunch|3-rätters middag|4-rätters middag|eftermiddagsbjudning) \\d{3,4},-/p \\("
+    }
+  ],
+  "palsjobaden": [
+    {
+      "url": "https://helsingborg.se/uppleva-och-gora/kallbadhus/palsjobaden/",
+      "title": "Dagskort och entréregler",
+      "heading": "Priser",
+      "priceRows": "^Dagskort:",
+      "prices": true,
+      "lineBreakRows": true,
+      "terms": "^Barn under (?:13|16) år"
+    }
+  ],
+  "raa-kallbadhus": [
+    {
+      "url": "https://raabadarna.se/",
+      "title": "Havsbad för icke-medlemmar",
+      "heading": "Öppettider på kallbadhuset",
+      "priceRows": "^(?:Vuxen|Ungdom 12-15 år) [0-9]+:-$",
+      "prices": true,
+      "lineBreakRows": true
+    },
+    {
+      "url": "https://raabadarna.se/",
+      "title": "Bastuavgift för icke-medlemmar",
+      "heading": "Öppettider på kallbadhuset",
+      "priceRows": "^Ungdom och vuxen [0-9]+:-$",
+      "prices": true,
+      "lineBreakRows": true
     }
   ]
 }
