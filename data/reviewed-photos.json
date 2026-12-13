@@ -13307,6 +13307,19 @@
         "url": "https://creativecommons.org/licenses/by-sa/3.0/"
       },
       "cover": true
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/P%C3%A5lsj%C3%B6baden.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/P%C3%A5lsj%C3%B6baden.jpg/960px-P%C3%A5lsj%C3%B6baden.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:P%C3%A5lsj%C3%B6baden.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Jsdo1980",
+      "caption": "Pålsjöbaden i Helsingborg, 2009",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
     }
   ],
   "raa-kallbadhus": [
@@ -13501,6 +13514,35 @@
       "license": {
         "name": "CC BY-SA 4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "boras-simarena": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Bor%C3%A5s_Simarena_2018-08-04.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Bor%C3%A5s_Simarena_2018-08-04.jpg/960px-Bor%C3%A5s_Simarena_2018-08-04.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bor%C3%A5s_Simarena_2018-08-04.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Machatjkala",
+      "caption": "Borås Simarena, exteriör 2018",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "anderslovs-friluftsbad": [
+    {
+      "url": "https://www.trelleborg.se/app/uploads/2022/06/bad1-768x576.jpg",
+      "source": "https://www.trelleborg.se/nyheter/snart-oppnar-friluftsbadet-i-anderslov/",
+      "publisher": "Trelleborgs kommun",
+      "credit": "Trelleborgs kommun",
+      "caption": "Bassängen vid Anderslövs friluftsbad",
+      "license": {
+        "name": "CC BY-SA (kommunens webbplats)",
+        "url": "https://www.trelleborg.se/om-webbplatsen/creative-commons/"
       },
       "cover": false
     }
