@@ -1680,6 +1680,30 @@
     "visitPages": [
       {
         "url": "https://www.timra.se/simhall",
+        "title": "Flexrum och badregler i Timrå simhall",
+        "selector": "h1",
+        "requiredText": "^Timrå simhall$",
+        "rules": [
+          {
+            "selector": "h2#h-Flexavdelningen4rum + ul li",
+            "pattern": "^Du har ett eget låsbart duschrum [-–] där duschar du och byter om$",
+            "text": "Flexavdelningen har fyra låsbara enskilda rum för dusch och ombyte."
+          },
+          {
+            "selector": ".sv-collapsible-content:has(>h2#h-Ordningsregler) li",
+            "pattern": "^Barn som ej är simkunniga [(]50 m simning samt hopp från kanten[)] måste ha en simkunnig vuxen med sig i vattnet[.].* Barn som badar själv måste vara 10[ ]?år och simkunniga[.]$",
+            "lineCount": 2,
+            "text": "Barn måste vara minst 10 år och kunna simma 50 m och hoppa från kanten för att bada utan vuxen."
+          },
+          {
+            "selector": ".sv-collapsible-content:has(>h2#h-Ordningsregler) li",
+            "pattern": "^Barnvagnar tar för mycket plats i badet och behöver lämnas i barnvagnsparkeringen vid receptionen, av utrymningsskäl[.]$",
+            "text": "Barnvagnar lämnas vid receptionens barnvagnsparkering."
+          }
+        ]
+      },
+      {
+        "url": "https://www.timra.se/simhall",
         "title": "Tillträde till relaxen",
         "selector": "h1",
         "requiredText": "^Timrå simhall$",
