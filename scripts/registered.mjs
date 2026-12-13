@@ -51,6 +51,7 @@ import { parseAkersbergSpa } from "./akersberg-spa.mjs";
 import { parseFalkenbergStrandbad } from "./falkenberg-strandbad.mjs";
 import { parseElleryBeachHouse } from "./ellery-beach-house.mjs";
 import { alvstrandenNewYearClosure, collectOstersundTickets } from "./swedish-spa-public-events.mjs";
+import { hagabadetHours } from "./hagabadet-hours.mjs";
 import { parseAquaFamily } from "./swedish-family-booking.mjs";
 import { senseSpaVisit } from "./swedish-sense-prices.mjs";
 import { parseMossbyPasses } from "./swedish-mossbylund-passes.mjs";
@@ -17691,6 +17692,7 @@ const parsers = {
   strawberrySpaHours: parseStrawberrySpaHours,
   factsOnly: parseSeason,
   alvstrandenNewYear: alvstrandenNewYearClosure,
+  hagabadetHours,
   clarionOstersundTickets: parseSeason,
   aquaBarnFamily: parseAquaFamily,
   mossbyPasses: parseMossbyPasses,

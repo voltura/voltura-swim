@@ -43403,7 +43403,8 @@
         }
       ]
     },
-    "format": "factsOnly",
+    "format": "hagabadetHours",
+    "hoursCalendarUrl": "https://www.hagabadet.se/tjanster/purespa-entre/",
     "reservationOnly": true,
     "booking": [
       {
@@ -57384,7 +57385,8 @@
       57.709154,
       11.927058
     ],
-    "format": "alvstrandenNewYear",
+    "format": "hagabadetHours",
+    "hoursCalendarUrl": "https://www.hagabadet.se/tjanster/purespa-entre/",
     "url": "https://www.hagabadet.se/utbud/spa/spa-alvstranden/",
     "requiredText": "Ta några simtag i den större poolen",
     "reservationOnly": true,
@@ -57453,7 +57455,8 @@
       57.70694,
       11.97202
     ],
-    "format": "factsOnly",
+    "format": "hagabadetHours",
+    "hoursCalendarUrl": "https://www.hagabadet.se/tjanster/purespa-entre/",
     "url": "https://www.hagabadet.se/utbud/spa/spa-drottningtorget/",
     "requiredText": "större pool med massagestrålar",
     "reservationOnly": true,
