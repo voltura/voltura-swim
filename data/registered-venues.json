@@ -9757,6 +9757,21 @@
           }
         ]
       }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.vastsverige.com/essunga-nossebro/essunga/nossebrobad-camping/?site=78884",
+        "title": "Bassänger och vattenrutschbana i Nossebro utebad",
+        "selector": "html:has(head link[rel=canonical][href='https://www.vastsverige.com/essunga-nossebro/essunga/nossebrobad-camping/']) h1",
+        "requiredText": "^Nossebro bad och camping$",
+        "rules": [
+          {
+            "selector": "main .html-editor p:contains('tempererad utomhuspool')",
+            "pattern": "Här finns en 25 meters tempererad utomhuspool med en vattenrutschbana samt en intilliggande barnbassäng,",
+            "text": "Utomhusbadet har en tempererad 25-metersbassäng med vattenrutschbana och en separat intilliggande barnbassäng."
+          }
+        ]
+      }
     ]
   },
   {
