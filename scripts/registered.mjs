@@ -16884,9 +16884,21 @@ function parseBergPoolHours($, venue, source, today) {
   const week = weekdays.map(() => []);
   let activeDay = -1;
   let validFrom;
+  const datedWeekRows = [];
   for (const row of cells.flatMap(cell => lines($, cell))) {
     if (/^extra insatt öppettid t\.o\.m\./iu.test(row)) break;
     const day = weekdays.indexOf(row.match(weekdayStart)?.[0].toLowerCase());
+    const dated = row.match(/^\p{L}+\s+(\d{1,2}\/\d{1,2})\s+kl[.]/iu);
+    if (day >= 0 && dated) {
+      const date = dateOf(dated[1], published);
+      const times = toTimes(row);
+      if (!date) throw new Error("Unclear dated Berg swim session");
+      if (Math.abs(Date.parse(date) - Date.parse(published)) > 45 * 86400000) { activeDay = -1; continue; }
+      if ((new Date(date).getUTCDay() + 6) % 7 !== day || times?.length !== 1) throw new Error("Unclear dated Berg swim session");
+      datedWeekRows.push({date,times});
+      activeDay = -1;
+      continue;
+    }
     if (day >= 0) {
       const times = toTimes(row);
       if (!times?.length) throw new Error("Invalid Bergs kommun pool hours");
@@ -16910,7 +16922,45 @@ function parseBergPoolHours($, venue, source, today) {
   const status = statusHeading.closest("table");
   const notes = lines($, status).filter(line => !/^(?:Avvikande öppettider|Inget avvikande just nu)$/iu.test(line));
   const notices = notes.map(text => ({ text, url: source.url }));
-  return { hours: [{ ...pool, ...(validFrom && { validFrom }) }], notices };
+  const exceptions = [];
+  for (const {date,times} of datedWeekRows) addOverride(exceptions, pool, date, times);
+  const christmasHeading = $("main table th p").filter((_, node) => normal($(node).text()) === "Avvikande öppettider");
+  const christmas = lines($, christmasHeading.closest("table").find("td"));
+  const anchors = christmas.findIndex(row => /^Jullovet[.]?$/iu.test(row));
+  if (anchors >= 0) {
+    const stamp = $("meta").filter((_, node) => $(node).attr("name") === "rek:moddate").attr("content")?.slice(0, 10);
+    if (christmasHeading.length !== 1 || !stamp || !Number.isFinite(Date.parse(stamp))) throw new Error("Unclear Berg Christmas edition");
+    // The operator publishes these month/day rows in the December or January edition.
+    const month = Number(stamp.slice(5, 7));
+    if (month !== 12 && month !== 1) return { hours: [{ ...pool, ...(validFrom && { validFrom }) }], notices, exceptions };
+    const decemberYear = Number(stamp.slice(0, 4)) - Number(month === 1);
+    const winterDate = row => {
+      const part = row.match(/^(\d{1,2})\/(12|1)$/u);
+      if (part) return dateOf(row, today, decemberYear + Number(part[2] === "1"));
+    };
+    if (venue.id === "svenstaviks-simhall") {
+      const scoped = christmas.slice(anchors + 1).filter(row => /^Svenstaviks simhall:\s*Stängt\b/iu.test(row));
+      const dates = scoped[0]?.match(/^Svenstaviks simhall:\s*Stängt (\d{1,2}\/12)\s*[-–]\s*(\d{1,2}\/1)[.]?$/iu);
+      const from = dates && winterDate(dates[1]), to = dates && winterDate(dates[2]);
+      if (scoped.length !== 1 || !from || !to || to > addDays(from, 31)) throw new Error("Unclear Svenstavik Christmas closure");
+      for (let date=from;date<=to;date=addDays(date,1)) addOverride(exceptions,pool,date,[]);
+    } else if (venue.id === "myrvikens-simhall") {
+      const scoped = christmas.slice(christmas.findIndex(row => /^Myrvikens simhall:$/iu.test(row)) + 1);
+      if (!christmas.some(row => /^Myrvikens simhall:$/iu.test(row))) throw new Error("Missing Myrviken Christmas sessions");
+      for (let i=0;i<scoped.length;i++) {
+        const match = scoped[i].match(/^(\d{1,2}\/(?:12|1)):\s*kl[.] (.+?) bad för alla[.]?$/iu);
+        if (!match) continue;
+        const laps = scoped[i+1]?.match(/^kl[.] (.+?) motionssim för vuxna[.]?$/iu);
+        const date = winterDate(match[1]);
+        const publicHours = toTimes(match[2]);
+        const adultHours = laps && toTimes(laps[1]);
+        if (!date || publicHours?.length !== 1 || adultHours?.length !== 1 || publicHours[0].end > adultHours[0].start ||
+            exceptions.some(rule => rule.from === date)) throw new Error("Unclear Myrviken Christmas split");
+        addOverride(exceptions,pool,date,[...publicHours,...adultHours.map(window=>({...window,note:"Motionssim för vuxna"}))]);
+      }
+    }
+  }
+  return { hours: [{ ...pool, ...(validFrom && { validFrom }) }], notices, exceptions };
 }
 
 function parseRatansSeason($, venue, source, today) {
