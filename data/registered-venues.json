@@ -21038,6 +21038,9 @@
   },
   {
     "id": "tumlaren",
+    "visitPages": [{"url":"https://www.sotenas.se/tumlaren/ovrigt/oppettider","title":"Varmvattenbassängens söndagstider","rules":[{"pattern":"Varmvattenbassängen är stängd för allmänheten 10[-–]15:30","text":"Söndagar 10:00–15:30 är varmvattenbassängen stängd för allmänheten. Övriga bassänger följer sina egna öppettider."}]},{"url":"https://www.sotenas.se/tumlaren/bassangbad/rehabbassang","title":"Ramp till rehabbassängen","rules":[{"pattern":"Vänligen gå i försiktigt via trappan eller rampen","text":"Rehabbassängen har ramp och trappa. Kontrollera tillgången innan du köper biljett."}]},{"url":"https://www.sotenas.se/tumlaren/bassangbad","title":"Familjebad och bubbelpool","rules":[{"pattern":"klättervägg, vattenleksaker och rutschkana","text":"I badet finns klättervägg, vattenleksaker och rutschkana."}]}],
+    "poolTemperatures": {"url":"https://www.sotenas.se/tumlaren/bassangbad","heading":"Bubbelpool","approximate":true,"prefixes":{"Bubbelpool":"Intill den stora bassängen finns vår bubbelpool med plats för åtta personer och en temperatur på cirka "}},
+    "amenitiesPages": [{"url":"https://www.sotenas.se/tumlaren/cafe","keys":["cafe"],"evidence":{"cafe":"Välkommen till vårt mysiga café på Tumlaren"}}],
     "name": "Tumlaren",
     "municipalityCode": "1427",
     "operator": "Sotenäs kommun",
@@ -21056,6 +21059,7 @@
       "email": "info@tumlaren.sotenas.se"
     },
     "pools": [
+      {"name":"Bubbelpool","kind":"leisure"},
       {
         "name": "Stora bassängen",
         "length": 25,
