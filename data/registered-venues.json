@@ -25984,6 +25984,20 @@
       "keys": ["cafe"],
       "evidence": { "cafe": "Välkommen till vårt café\\. Här serverar vi" }
     }],
+    "visitPages": [{
+      "url": "https://karlskoga.se/uppleva--gora/strandbadet/strandbadets-oppettider.html#h-Extraoppettiderforbarnmedsarskildabehov",
+      "title": "Lugnare bad i Djungelbadet",
+      "selector": "#h-Extraoppettiderforbarnmedsarskildabehov ~ p:contains('Strandbadet erbjuder tid för barn med särskilda behov')",
+      "requiredText": "^Strandbadet erbjuder tid för barn med särskilda behov i Djungelbadet[.].*tillsammans med föräldrar.*bokning sker via Strandbadets reception eller via telefon[.]$",
+      "rules": [
+        {
+          "selector": "#h-Extraoppettiderforbarnmedsarskildabehov + table tbody td p",
+          "lineCount": 2,
+          "pattern": "^v[.]41- tillsvidare: Måndag 15[.]30\\s*[–-]\\s*17[.]30$",
+          "text": "Djungelbadet har ett lugnare bad på måndagar 15.30–17.30 för barn med särskilda behov tillsammans med förälder. Begränsat antal platser; boka via receptionen eller per telefon. Kontrollera lovdagar med badet."
+        }
+      ]
+    }],
     "name": "Strandbadet",
     "municipalityCode": "1883",
     "operator": "Karlskoga kommun",
