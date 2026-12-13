@@ -7,6 +7,7 @@ import { applyReviewedPhotos } from "../scripts/reviewed-photos.mjs";
 import { refreshAdmission } from "../scripts/admission.mjs";
 import { facilityThumbnails, gallery } from "../src/photos.ts";
 import { availability } from "../src/availability.ts";
+import { isCatalogue } from "../src/catalogue-schema.mjs";
 import { registerHooks } from "node:module";
 import registry from "../data/registered-venues.json" with { type: "json" };
 import admission from "../data/admission-sources.json" with { type: "json" };
@@ -38,9 +39,9 @@ const build = (opening, guest, prior, at = stamp) => parseRegistered(venue, open
 test("Gräsgårds publishes two non-overlapping Saturday sauna sessions only with explicit casual-guest access", () => {
   const facility = build(homepage, proof);
   const section = facility.sections[0];
-  assert.deepEqual(section.hours.map(group => [group.label, group.facilityOnly, group.week[5]]), [
-    ["Bastu – damer", true, [{ start: 870, end: 1020 }]],
-    ["Bastu – herrar", true, [{ start: 1020, end: 1170 }]],
+  assert.deepEqual(section.hours.map(group => [group.label, group.kind, group.week[5]]), [
+    ["Bastu – damer", "entry", [{ start: 870, end: 1020 }]],
+    ["Bastu – herrar", "entry", [{ start: 1020, end: 1170 }]],
   ]);
   assert(section.hours.every(group => group.week.every((day, i) => i === 5 || day.length === 0)));
   assert.match(section.visit.notes.join(" "), /en gång per år/);
@@ -78,6 +79,7 @@ test("Gräsgårds uses only the casual-guest fare plus an exact credited gallery
   assert.equal(photo.publisher, "Gräsgård / Wikimedia Commons");
   assert.equal(photo.license.name, "CC BY-SA 4.0");
   assert.equal(facilityThumbnails([f]).get(id).url, photo.url);
+  assert(isCatalogue({ version: 1, generatedAt: stamp, directories: [], facilities: [f] }));
   const previous = new Map([[id, structuredClone(section)]]);
   for (const html of [proof.replace(grasgardsGuestUrl, "https://example.com/"), fees(admissionRows), proof.replace("betalar 100 kr", "betalar 120 kr")]) {
     await refreshAdmission([f], admission, previous, async () => html, async (_key, run) => {

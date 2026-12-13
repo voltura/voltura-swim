@@ -27,7 +27,7 @@ export function grasgardsBastuHours($, venue, source, _today, guest, previous) {
   if (spans.some(span => span?.length !== 1) || spans[0][0].end > spans[1][0].start) return blank;
   if (!guest) {
     // A temporary read error may retain only previously verified, unchanged public slots.
-    const priorHours = previous?.hours.filter(group => group.source.url === source.url && group.kind === "entry" && group.facilityOnly);
+    const priorHours = previous?.hours.filter(group => group.source.url === source.url && group.kind === "entry");
     if (previous?.id === id && priorHours?.length === 2 && previous.visit?.notes.includes(guestAccess) &&
         priorHours.every((group, i) => group.label === "Bastu – " + audiences[i].toLocaleLowerCase("sv") &&
           JSON.stringify(group.week[5]) === JSON.stringify(spans[i]))) {
@@ -43,8 +43,7 @@ export function grasgardsBastuHours($, venue, source, _today, guest, previous) {
   // The exact session doors are verified sauna admission, not swimming or a pooled window.
   const groups = audiences.map((audience, i) => {
     const week = Array.from({ length: 7 }, (_, day) => day === 5 ? spans[i] : []);
-    return { ...makeGroup({ label: "Bastu – " + audience.toLocaleLowerCase("sv"), kind: "entry" }, week, source),
-      facilityOnly: true };
+    return makeGroup({ label: "Bastu – " + audience.toLocaleLowerCase("sv"), kind: "entry" }, week, source);
   });
   return { hours: groups, visit: { notes: [guestAccess], links: [guestLink] } };
 }
