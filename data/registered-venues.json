@@ -40897,6 +40897,35 @@
     ],
     "visitPages": [
       {
+        "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Iggesunds-badhus.html",
+        "title": "Pågående simträning på tisdagar",
+        "selector": "main tr:has(td:contains('Tisdag')) td",
+        "requiredText": "^14[-–]19[.]00[*]$",
+        "rules": [
+          {
+            "selector": "main p:contains('Del av stora bassängen avstängd för simträning')",
+            "pattern": "^[*] Del av stora bassängen avstängd för simträning 17[.]30[-–]19(?:[*]|[.]|$)",
+            "text": "På tisdagar kl. 17.30–19 används en del av stora bassängen för simträning."
+          }
+        ]
+      },
+      {
+        "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Iggesunds-badhus.html",
+        "title": "Bassäng och omklädningsrum i Iggesund",
+        "rules": [
+          {
+            "selector": "main li:contains('1 meter svikt')",
+            "pattern": "^en 1 meter svikt$",
+            "text": "Det finns svikt på 1 meter."
+          },
+          {
+            "selector": "main p:contains('de mindre omklädningsrummen bokas')",
+            "pattern": "^Vid särskilda behov kan de mindre omklädningsrummen bokas via telefon eller direkt i kassan[.] Rummen kan endast bokas för ett tillfälle i taget[.]",
+            "text": "Vid särskilda behov kan du boka ett mindre omklädningsrum via telefon eller i kassan, ett tillfälle i taget."
+          }
+        ]
+      },
+      {
         "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen.html",
         "title": "Badkort vid badentré",
         "selector": "main p:contains('För att bada på våra badhus behöver du ett badkort')",
