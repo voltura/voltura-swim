@@ -14777,7 +14777,7 @@ function parseRibersborgBath($, venue, source, today, calendar) {
   return { hours, exceptions };
 }
 
-function parseSturebadetDayPass($, venue, source) {
+function parseSturebadetDayPass($, venue, source, _today, _supporting, previousSection) {
   const marker = "window.HOMEPAGE_CONFIG = ";
   const scripts = $("script").toArray().map(node => $(node).html()?.trim()).filter(value => value?.startsWith(marker));
   if (scripts.length !== 1) throw new Error("Missing published Sturebadet page data");
@@ -14818,11 +14818,19 @@ function parseSturebadetDayPass($, venue, source) {
     /^På plan 3 hittar du Sturebadets sociala nav med utsikt över den ikoniska bassängen[.]/u.test(line)) &&
     dining.paragraphs.find('a[href="https://sturebadet.se/restaurangen"]').length === 1;
   const temperature = Number(measurements[2]);
+  const spaName = "Hydromassagepool";
+  const hydro = fragments.flatMap(page => page("h3").filter((_, node) => normal(page(node).text()) === "Hydromassage").toArray()
+    .map(node => lines(page, page(node).nextUntil("h1,h2,h3", "p"))
+      .flatMap(row => /^Glid ner i det (\d{2})-gradiga vattnet och låt de välgörande jetstrålarna\b/iu.exec(row)?.[1] ?? [])));
+  const degrees = hydro.length === 1 && hydro[0].length === 1 ? Number(hydro[0][0]) : NaN;
+  const previous = previousSection?.pools?.find(pool => pool.name === spaName && pool.temperatureSource?.url === source.url);
+  const hydromassage = degrees > 15 && degrees <= 45
+    ? { name: spaName, kind: "leisure", temperature: [degrees, degrees], temperatureSource: { ...source } } : previous;
   const sturebadetOffers = Object.fromEntries(Object.entries({ cafe, classes }).filter(([, available]) => available)
     .map(([key]) => [key, { available: true, source: { ...source } }]));
   return { reservationOnly: true, booking: venue.booking, sturebadetOffers,
     pools: [{ name: "Simbassäng", kind: "leisure", length: Number(measurements[1].replace(",", ".")),
-      temperature: [temperature, temperature], temperatureSource: { ...source } }] };
+      temperature: [temperature, temperature], temperatureSource: { ...source } }, ...(hydromassage ? [hydromassage] : [])] };
 }
 
 function parseOasenKungsholmen($, venue, source, _today, schedulePage) {

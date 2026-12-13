@@ -159,3 +159,19 @@ test("Sturebadet needs separately scoped restaurant and class evidence on the ex
   assert.notEqual(wrong.amenities.classes?.available,true);
   assert.throws(()=>parse(venue,make(restaurant,training,"Medlemskap"),date),/Missing Sturebadet day pass/);
 });
+
+
+test("Sturebadet keeps exact hydromassage water temperature separate from its main swimming pool", () => {
+  const venue=find("sturebadet"), route=new URL(venue.url).pathname, date="2026-12-13";
+  const page=(heading, reading) => '<script>window.HOMEPAGE_CONFIG = '+JSON.stringify({config:{routes:[{props:{path:route,name:"Sturebadsdag",config:[
+    {html:"<h2>Bassängbad</h2><p>14 meter långa bassäng med en temperatur på 29 grader</p><p>din bokade tid</p>"},
+    {html:'<h3>'+heading+'</h3><p></p><p>Glid ner i det '+reading+'-gradiga vattnet och låt de välgörande jetstrålarna massera kroppen.</p>'},
+  ]}}]}})+';</script>';
+  const current=parse(venue,page("Hydromassage",38),date);
+  assert.deepEqual(current.pools.map(p=>[p.name,p.temperature]),[["Simbassäng",[29,29]],["Hydromassagepool",[38,38]]]);
+  assert.equal(current.pools[1].temperatureSource.url,venue.url);
+  assert.deepEqual(current.hours,[]);
+  assert.equal(current.reservationOnly,true);
+  assert.equal(parse(venue,page("Bastu",38),date).pools.length,1);
+  assert.equal(parse(venue,page("Hydromassage",78),date).pools.length,1);
+});
