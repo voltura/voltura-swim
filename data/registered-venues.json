@@ -13636,6 +13636,33 @@
   },
   {
     "id": "hagfors-badhus",
+    "amenitiesPages": [
+      {
+        "url": "https://www.visitvarmland.com/hagfors/aktiviteter/hagforsbadet/",
+        "selector": "p:contains('Badhuset med det lilla extra')",
+        "keys": [
+          "cafe",
+          "divingTower"
+        ],
+        "evidence": {
+          "cafe": "omklädningsrum, café[.]",
+          "divingTower": "äventyrsbad, hopptorn, bubbelpool"
+        }
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.hagfors.se/uppleva-och-gora/bad-simhall-och-strand/hagfors-badhus---oppettider-och-priser",
+        "title": "Vattenrutschkana på Hagfors badhus",
+        "rules": [
+          {
+            "selector": "p:contains('åka vattenrutschbana')",
+            "pattern": "^Här kan du till exempel simma, åka vattenrutschbana, slappna av i bastun eller i bubbelpoolen[.]",
+            "text": "Hagfors badhus har en vattenrutschkana."
+          }
+        ]
+      }
+    ],
     "name": "Hagfors badhus",
     "municipalityCode": "1783",
     "operator": "Gräsbergs fastigheter",
@@ -22700,6 +22727,20 @@
   },
   {
     "id": "torsbybadet",
+    "visitPages": [
+      {
+        "url": "https://torsby.se/upplevagora/idrottmotionochfriluftsliv/simhallarbadhus/torsbybadet.4.5e596bbf19ed4536d5e488a5.html",
+        "title": "Separat bokning av TorsbyBadets relax",
+        "rules": [
+          {
+            "selector": "tr:has(td:contains('Relaxavdelningen under öppettid, 1 timme')) > td",
+            "lineCount": 2,
+            "pattern": "^Relaxavdelningen under öppettid, 1 timme 600 kr \\+ badavgift$",
+            "text": "Relaxen kan bokas separat under öppettid för 600 kr per timme plus badavgift. Vanligt bad har separat entré."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://torsby.se/upplevagora/idrottmotionochfriluftsliv/simhallarbadhus/torsbybadet.4.5e596bbf19ed4536d5e488a5.html",
@@ -22737,6 +22778,26 @@
   },
   {
     "id": "sysslebacksbadet",
+    "visitPages": [
+      {
+        "url": "https://torsby.se/upplevagora/idrottmotionochfriluftsliv/simhallarbadhus/sysslebacksbadet.4.108f9ad3156b3ea512042593.html",
+        "title": "Bubbelpool och relax vid Sysslebäcksbadet",
+        "rules": [
+          {
+            "selector": "tr:has(td:contains('Relaxavdelning, drop in')) > td",
+            "lineCount": 2,
+            "pattern": "^Relaxavdelning, drop in, 10 minuter, \\(när badet är öppet för allmänheten\\) Entréavgift simhallen \\+ 20 kr/person$",
+            "text": "Relaxens bubbelpool har 10 minuters drop-in under allmänt bad. Badentré plus 20 kr per person."
+          },
+          {
+            "selector": "tr:has(td:contains('300 kr/2 timmar')) > td",
+            "lineCount": 2,
+            "pattern": "^Relaxavdelningen \\(när badet inte är öppet för allmänheten\\) 300 kr/2 timmar$",
+            "text": "Privat relaxbokning utanför allmänt bad: 300 kr för två timmar."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://torsby.se/upplevagora/idrottmotionochfriluftsliv/simhallarbadhus/sysslebacksbadet.4.108f9ad3156b3ea512042593.html",
       "keys": ["cafe"],
