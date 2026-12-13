@@ -344,6 +344,17 @@ export function refreshNamedPoolTemperatures(section, prior, config, html, sourc
     if (!config.approximate) return temperature;
     return temperature && temperature[0] === temperature[1] ? temperature[0] : undefined;
   }, "temperatureSource");
+  if (config.approximate && config.replaceEqualParsedExact) {
+    // At these reviewed sources the generic parser could turn "cirka" into an exact singleton.
+    // Replace only equal values confirmed by this current scoped reading.
+    section.pools = section.pools.map(pool => {
+      if (pool.temperatureApproximate === undefined || pool.temperatureSource?.url !== source.url ||
+          pool.temperatureSource.checkedAt !== source.checkedAt || pool.temperature?.length !== 2 ||
+          !pool.temperature.every(value => value === pool.temperatureApproximate)) return pool;
+      const { temperature: _overprecise, ...rest } = pool;
+      return rest;
+    });
+  }
 }
 
 export function refreshNamedPoolTemperatureMinimums(section, prior, config, html, source) {

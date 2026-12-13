@@ -728,3 +728,16 @@ test("Karlskrona and Rödeby keep the municipal measurements with the named indo
   assert.ok(outdoorPool.visit.notes.includes("Utomhusbassängen är 0,90–3,40 meter djup."));
   assert.equal(outdoorPool.closure.text, "Stängt för säsongen");
 });
+
+
+test("Only a confirmed scoped approximate temperature supersedes the same parsed exact value",()=>{
+  const url="https://example.test/timetable", source={url,checkedAt:"2026-12-13T08:25:00Z"};
+  const balls={pools:[{name:"Bassäng A",temperature:[27,27]},{name:"Bassäng B",temperature:[28,28]},{name:"Obekräftad",temperature:[29,29]}]};
+  const config={approximate:true,replaceEqualParsedExact:true,prefixes:{"Bassäng A":"Bassäng A:","Bassäng B":"Bassäng B:"},valueOnly:true};
+  const page="<main><p>Bassäng A: 27 grader</p><p>Bassäng B: 27 grader</p></main>";
+  refreshNamedPoolTemperatures(balls,undefined,config,page,source);
+  assert.equal(balls.pools[0].temperature,undefined);
+  assert.equal(balls.pools[0].temperatureApproximate,27);
+  assert.deepEqual(balls.pools[1].temperature,[28,28]);
+  assert.deepEqual(balls.pools[2].temperature,[29,29]);
+});

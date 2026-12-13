@@ -7763,7 +7763,7 @@
       "keys": ["classes"],
       "evidence": { "classes": "^Under veckorna .+ har vi pass:" }
     }],
-    "poolTemperatures": {"allPoolsPrefix": "Utomhusbadet i Hallstavik är öppet under sommaren och passar både barn och vuxna"},
+    "poolTemperatures": {"approximate": true, "replaceEqualParsedExact": true, "allPoolsPrefix": "Utomhusbadet i Hallstavik är öppet under sommaren och passar både barn och vuxna"},
     "supplementalPoolsUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-utomhusbad/fakta-om-hallstavik-utomhusbad/",
     "name": "Hallstavik utomhusbad",
     "municipalityCode": "0188",
@@ -42749,6 +42749,8 @@
   {
     "id": "bergsjo-simhall",
     "poolTemperatures": {
+      "approximate": true,
+      "replaceEqualParsedExact": true,
       "prefixes": {
         "Simbassäng": "Bassängen i simhallen är"
       }
