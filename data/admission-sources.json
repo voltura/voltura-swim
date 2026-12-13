@@ -163,7 +163,16 @@
   "alundabadet": [
     {
       "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/alundabadet/",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "prices": true,
+      "selector": "#middle-main table:has(tr:first-child > :is(th,td):contains(\"Pensionär/3-20 år\"))",
+      "rows": "tr",
+      "priceColumns": [
+        "Vuxen",
+        "Pensionär/3-20 år"
+      ],
+      "priceRows": "^Bad/ ggr",
+      "validTo": "2026-12-31"
     }
   ],
   "alvdalens-simhall": [
@@ -1912,7 +1921,7 @@
       "title": "Priser och badentré",
       "prices": true,
       "caption": "Priser för enkelbad",
-      "priceRows": "^(?:Vuxen|Pensionär|Barn|[12] vuxna?)"
+      "priceRows": "^(?:Vuxen|Pensionär|Barn|[12] vux(?:en|na))"
     }
   ],
   "hallstavik-utomhusbad": [
@@ -2846,7 +2855,7 @@
       "prices": true,
       "heading": "Priser Korsavads simhall",
       "priceColumn": "Entré",
-      "priceRows": "^(?:Barn|Vuxen|Pensionär|Student)"
+      "priceRows": "^(?:Barn|Vuxen|Pensionär|Student|Senior)"
     }
   ],
   "kosta-lodge-poolomrade": [
