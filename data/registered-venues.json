@@ -28366,6 +28366,19 @@
   },
   {
     "id": "orkelljunga-simhall",
+    "visitPages": [
+      {
+        "url": "https://www.simmotionbowling.se/simhall-2/",
+        "title": "Barn och simkunnighet på badet",
+        "rules": [
+          {
+            "selector": "p:contains('simkunnighet under 50 meter')",
+            "pattern": "För allas trivsel och säkerhet vill vi att barn under 7 år eller med simkunnighet under 50 meter ska vara i sällskap med ansvarande förälder eller vuxen[.]",
+            "text": "Barn under 7 år eller barn som inte kan simma 50 meter ska ha en ansvarig vuxen med sig."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.simmotionbowling.se/simhall-2/",
@@ -33592,7 +33605,35 @@
   },
   {
     "id": "holjebadet",
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet/trivselregler",
+        "title": "Trivselregler på Holjebadet",
+        "rules": [
+          {
+            "selector": "main p:contains('Barn under 12 år får inte bada i någon bassäng')",
+            "pattern": "^Barn under 12 år får inte bada i någon bassäng utan att ansvarig vuxen badar tillsammans med barnen [(]oavsett simkunnighet[)][.]",
+            "text": "Barn under 12 år måste bada med en ansvarig vuxen, oavsett simkunnighet."
+          },
+          {
+            "selector": "main p:contains('sjöstjärnan samt delfinen')",
+            "pattern": "^I omklädningsrummen sjöstjärnan samt delfinen behövs hänglås för att låsa skåpen[.]$",
+            "text": "Ta med hänglås till skåpen i Sjöstjärnan och Delfinen."
+          }
+        ]
+      },
+      {
+        "url": "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet/oppettider",
+        "title": "Efter badets stängning",
+        "rules": [
+          {
+            "selector": "main li:contains('Omklädningsrummen stänger 30 minuter efter badets öppettider')",
+            "pattern": "^Duscharna stänger 15 minuter efter badets öppettider[.] Omklädningsrummen stänger 30 minuter efter badets öppettider[.]$",
+            "text": "Duscharna stänger 15 minuter efter badet och omklädningsrummen efter 30 minuter."
+          }
+        ]
+      },
+      {
       "requiredText": "^Kompiskortet innebär att den som har kortet betalar som vanligt, men kompisen som följer med får fri entré och deltar utan kostnad\\.",
       "url": "https://olofstrom.se/uppleva-och-gora/fritid-for-alla/kompiskortet",
       "title": "Kompiskortet i Olofström",
@@ -42818,6 +42859,22 @@
       }
     ],
     "visitPages": [
+      {
+        "url": "https://nordanstig.se/startsida/sidor/uppleva-och-gora/bad/bergsjo-simhall.html",
+        "title": "Betalning och skåp i Bergsjö simhall",
+        "rules": [
+          {
+            "selector": "main p:contains('Enkel entré betalas enbart')",
+            "pattern": "^Enkel entré betalas enbart med Swish till badvärden[.]",
+            "text": "Betala engångsentrén på plats med Swish. Kortbetalning på plats finns inte."
+          },
+          {
+            "selector": "main p:contains('mindre värdeskåp')",
+            "pattern": "^Det finns mindre värdeskåp i simhallen, som du låser med eget hänglås[.] Om du inte har ett eget hänglås finns det att köpa av badvärden[.]$",
+            "text": "Ta med hänglås till värdeskåpet eller köp ett av badvärden."
+          }
+        ]
+      },
       {
         "url": "https://nordanstig.se/startsida/sidor/uppleva-och-gora/bad/bergsjo-simhall.html",
         "title": "Bassängmått och betalning",
@@ -62681,6 +62738,27 @@
       }
     ],
     "visitPages": [
+      {
+        "url": "https://www.kalkbyfacefairy.se/kontakt",
+        "title": "Inför ditt besök på Kalk",
+        "rules": [
+          {
+            "selector": "main section:has(>h2:contains('Bra att veta')) li",
+            "pattern": "^Kom gärna 15 minuter innan din tid[.]$",
+            "text": "Kom gärna 15 minuter före din bokade tid."
+          },
+          {
+            "selector": "main section:has(>h2:contains('Bra att veta')) li",
+            "pattern": "^Handdukar och badrock ingår[.]$",
+            "text": "Handdukar ingår."
+          },
+          {
+            "selector": "main section:has(>h2:contains('Bra att veta')) li",
+            "pattern": "^Fri avbokning fram till 24 timmar innan[.]$",
+            "text": "Fri avbokning fram till 24 timmar före besöket."
+          }
+        ]
+      },
       {
         "url": "https://www.kalkbyfacefairy.se/boka",
         "title": "Förbokad spaentré",
