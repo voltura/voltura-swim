@@ -8349,12 +8349,15 @@
     "id": "lycksele-simhall",
     "poolTemperatures": {
       "url": "https://www.lyckselesimhall.se/bassaumlnger.html",
-      "selector": ".paragraph:has(strong:contains(\"Bubbelpoolen\"))",
+      "selectors": {
+        "Stora bassängen": ".paragraph:has(strong:contains(\"Stora bassängen\"))",
+        "Mellanbassängen": ".paragraph:has(strong:contains(\"Mellanbassängen\"))",
+        "Barnbassängen": ".paragraph:has(strong:contains(\"Barnbassängen\"))",
+        "Bubbelpoolen": ".paragraph:has(strong:contains(\"Bubbelpoolen\"))"
+      },
       "splitLineBreaks": true,
       "valueOnly": true,
-      "prefixes": {
-        "Bubbelpoolen": "Temperatur:"
-      }
+      "allPoolsPrefix": "Temperatur:"
     },
     "amenitiesPage": {
       "url": "https://www.lyckselesimhall.se/tillgaumlnglighet.html",
@@ -15340,6 +15343,13 @@
   {
     "id": "svedala-friluftsbad",
     "amenitiesPages": [{
+      "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/svedala-friluftsbad/",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet",
+        "pattern": "tillgänglig(?:a toaletter| toalett), ramp för att ta sig ner i bassängerna och möjlighet att låna duschstol",
+        "summary": "Bassängramp och tillgänglig toalett finns. Duschstol kan lånas."
+      }
+    }, {
       "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/sommarsimskola/",
       "selector": "main",
       "keys": [
@@ -15435,6 +15445,13 @@
   {
     "id": "bara-badsjo",
     "amenitiesPages": [{
+      "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/bara-badsjo/",
+      "accessibilityGuide": {
+        "heading": "Tillgänglighet",
+        "pattern": "tillgänglig(?:a toaletter| toalett), ramp för att ta sig ner i bassängerna och möjlighet att låna duschstol",
+        "summary": "Bassängramp och tillgänglig toalett finns. Duschstol kan lånas."
+      }
+    }, {
       "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/sommarsimskola/",
       "selector": "main",
       "keys": [
@@ -26673,6 +26690,16 @@
   },
   {
     "id": "himmelstalundsbadet",
+    "amenitiesPage": {
+      "url": "https://norrkoping.se/se-och-gora/fritid-och-aktiviteter/simhallar-och-utomhusbassanger/himmelstalundsbadet",
+      "selector": "main li:contains('Här finns även ett kafé')",
+      "keys": [
+        "cafe"
+      ],
+      "evidence": {
+        "cafe": "^Här finns även ett kafé med glass och enklare matservering[.]$"
+      }
+    },
     "visitPages": [{
       "url": "https://norrkoping.se/se-och-gora/fritid-och-aktiviteter/simhallar-och-utomhusbassanger/himmelstalundsbadet",
       "title": "Parkering och badregler på Himmelstalundsbadet",
@@ -26692,12 +26719,12 @@
         "requiredText": "^Himmel\\u00ad?sta\\u00ad?lunds\\u00ad?badet$",
         "rules": [
           {
-            "selector": "main li",
+            "selector": "main li:contains('Här finns även ett kafé')",
             "pattern": "^Alla icke simkunniga över 12 år ska medföljas av ansvarig simkunnig vuxen[.]$",
             "text": "Den som är över 12 år och inte kan simma ska ha med en ansvarig simkunnig vuxen."
           },
           {
-            "selector": "main li",
+            "selector": "main li:contains('Här finns även ett kafé')",
             "pattern": "^Barn 0-6 år ska aldrig lämnas längre bort än en armlängds avstånd i vattnet[.]$",
             "text": "Barn upp till 6 år ska vara inom en armlängds avstånd i vattnet."
           }
