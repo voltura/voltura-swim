@@ -46741,6 +46741,18 @@
   },
   {
     "id": "melonenbadet",
+    "amenitiesPages": [
+      {
+        "url": "https://www.wisbysim.se/sida/?ID=551593",
+        "selector": ".sa-paragraph__body p:contains(\"Melonenbadet\"):contains(\"fortsättningskurser\")",
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "Simskola hålls i utomhuspoolerna Melonenbadet och Terra Novabadet[.]"
+        }
+      }
+    ],
     "name": "Melonenbadet",
     "operator": "Wisby Simsällskap",
     "municipalityCode": "0980",
@@ -46790,6 +46802,18 @@
   },
   {
     "id": "terra-novabadet",
+    "amenitiesPages": [
+      {
+        "url": "https://www.wisbysim.se/sida/?ID=551593",
+        "selector": ".sa-paragraph__body p:contains(\"Melonenbadet\"):contains(\"fortsättningskurser\")",
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "Simskola hålls i utomhuspoolerna Melonenbadet och Terra Novabadet[.]"
+        }
+      }
+    ],
     "name": "Terra Novabadet",
     "operator": "Wisby Simsällskap",
     "municipalityCode": "0980",
