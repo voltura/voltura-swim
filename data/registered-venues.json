@@ -23725,6 +23725,31 @@
             "selector": "main li",
             "pattern": "^Ungdomar från 12 år som besöker oss utan sällskap av vuxen måste kunna simma minst 200 meter[.]$",
             "text": "Besökare från 12 år som kommer utan vuxen måste kunna simma minst 200 meter."
+          },
+          {
+            "selector": "main h3:contains('Stora poolen') + ul li:first-child",
+            "pattern": "^180[–-]130 cm djup, 32 grader[.]$",
+            "text": "Stora poolen är 1,30–1,80 meter djup."
+          },
+          {
+            "selector": "main h3:contains('Rundbassäng') + ul li:first-child",
+            "pattern": "^130 cm djup, 32 grader[.]$",
+            "text": "Rundbassängen är 1,30 meter djup."
+          },
+          {
+            "selector": "main h3:contains('Utomhuspool') + ul li:first-child",
+            "pattern": "^130 cm djup, 37 grader[.]$",
+            "text": "Utomhuspoolen är 1,30 meter djup."
+          },
+          {
+            "selector": "main h3:contains('Djup barnpool') + ul li:first-child",
+            "pattern": "^80 cm djup, 32 grader[.]$",
+            "text": "Djupa barnpoolen är 80 centimeter djup."
+          },
+          {
+            "selector": "main h3:contains('Grund barnpool') + ul li:first-child",
+            "pattern": "^15 cm djup, 32 grader[.]$",
+            "text": "Grunda barnpoolen är 15 centimeter djup."
           }
         ]
       }
@@ -46347,6 +46372,35 @@
   {
     "id": "falkenberg-strandbad",
     "visitPages": [
+      {
+        "url": "https://www.strandbaden.se/boka-varen/",
+        "title": "Utomhuspoolens temperatur",
+        "selector": "main h1",
+        "requiredText": "^Boka Våren vid Havet$",
+        "rules": [{
+          "selector": "main p",
+          "pattern": "utomhuspool uppvärmd till 33°C, klädd i grön mosaic",
+          "text": "En av utomhuspoolerna (grön mosaik) anges vara uppvärmd till 33 °C."
+        }]
+      },
+      {
+        "url": "https://www.strandbaden.se/pool-club-spa/day-retreat/",
+        "title": "Dagspa: paket och månadskort",
+        "selector": "main h1",
+        "requiredText": "^Dagspa i Falkenberg$",
+        "rules": [
+          {
+            "selector": "main .fusion-builder-row-inner:has(h4:contains('Månadskort på Morning Retreat'))",
+            "pattern": "Månadskort: 545 kr\\s*/\\s*30 dagar[.]?\\s*Köp i receptionen",
+            "text": "Månadskort för Morning Retreat: 545 kr per 30 dagar, köps i receptionen."
+          },
+          {
+            "selector": "main .fusion-builder-row-inner:has(h4:contains('Whole Day Retreat & Ivory Ritual'))",
+            "pattern": "Tid: 10:00\\s*[-–]\\s*16:00",
+            "text": "Whole Day Retreat & Ivory Ritual: bokningspaket kl. 10.00–16.00. Kontrollera lediga tider."
+          }
+        ]
+      },
       {
         "url": "https://booking.strandbaden.se/sv/extras/ce28ff6e-b410-44d5-8947-f49caae5c38e",
         "linkedFrom": "https://booking.strandbaden.se/sv/standalone-extras",
