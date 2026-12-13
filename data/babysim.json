@@ -253,7 +253,7 @@
   },
   "halsans-hus-aseda": {
     "url": "https://halsans-hus.com/babysim",
-    "evidence": "anmälan till höstterminens babysim"
+    "evidence": "Babysim & Småbarnsim[\\s\\S]{0,1350}kl[.] 11[.]45 3-5 månader"
   },
   "halmstad-arena-bad": {
     "url": "https://www.halmstadarena.se/bad/simskola-for-barn-och-vuxna.html",
