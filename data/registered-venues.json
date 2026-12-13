@@ -56372,7 +56372,7 @@
           {
             "selector": "main div:has(>h3:contains(\"Pris och öppettider\")) p",
             "pattern": "^Pris: 125\\s*kr/person och timme [(]195\\s*kr för gäster utanför hotellet[)]$",
-            "text": "Poolentré för gäster utan övernattning kostar 195 kr per person och timme."
+            "text": "Poolentré för gäster utan övernattning kostar 195 kr per person och timme. För hotellgäster kostar den 125 kr per person och timme och ingår inte i rumspriset."
           },
           {
             "selector": "main div:has(>h3:contains(\"Pris och öppettider\")) p",
@@ -58446,9 +58446,9 @@
       ]
     },
       {
-        "url": "https://marstrands.se/vanliga-fragor/dagspa",
+        "url": "https://marstrands.se/vanliga-fragor",
         "title": "Praktisk information om dagspa",
-        "selector": "h1, h1 + div > p",
+        "selector": "main [id=\"Att besöka spa hos oss\"] li:has(> button[aria-controls=\"Dagspa\"]) p",
         "requiredText": "^Dagspa$",
         "rules": [
           {
