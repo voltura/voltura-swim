@@ -3315,7 +3315,7 @@
   },
   {
     "id": "veddige-simhall",
-    "visitPages": [{"url":"https://varberg.se/bygga-bo-och-miljo/samhallsutveckling/byggprojekt/fritid-och-lekplatser/veddige-simhall-och-vidhogehallen","title":"Renovering av Veddige simhall","selector":"main h1","requiredText":"^Veddige simhall och Vidhögehallen$","rules":[{"selector":"main p:contains(efter årsskiftet 2027/2028)","pattern":"^Ambitionen är att byggprojekt står klart i december 2027 och att badet kan öppna efter årsskiftet 2027/2028[.]$","text":"Kommunen siktar på att renoveringen blir klar i december 2027 och att badet kan öppna efter årsskiftet 2027/2028. Inget öppningsdatum är bekräftat."}]}],
+    "visitPages": [{"url":"https://varberg.se/bygga-bo-och-miljo/samhallsutveckling/byggprojekt/fritid-och-lekplatser/veddige-simhall-och-vidhogehallen","title":"Renovering av Veddige simhall","selector":"main h1","requiredText":"^Veddige simhall och Vidhögehallen$","rules":[{"selector":"main p:contains(efter årsskiftet 2027/2028)","pattern":"^Ambitionen är att byggprojekt står klart i december 2027 och att badet kan öppna efter årsskiftet 2027/2028[.]$","text":"Kommunen siktar på att renoveringen blir klar i december 2027 och att badet kan öppna efter årsskiftet 2027/2028. Inget öppningsdatum är bekräftat."}]},{"url":"https://varbergsfastighets.se/byggprojekt/pagaende-byggprojekt/veddige-simhall-vidhogehallen","title":"Planerad tillgänglighet vid Veddige simhall","selector":"h1","requiredText":"^Veddige simhall/Vidhögehallen$","rules":[{"selector":"li","pattern":"^Kaklad 25-metersbassäng med bassänglift för ökad tillgänglighet[.]$","text":"I ombyggnaden planeras bassänglift vid 25-metersbassängen. Simhallen är fortfarande stängd."},{"selector":"li","pattern":"1 assisterat omklädningsrum och 1 flexomklädningsrum[.]$","text":"I projektet ingår ett assisterat omklädningsrum och ett flexomklädningsrum. De är planerade, inte öppna i dag."}]}],
     "name": "Veddige simhall",
     "operator": "Varbergs kommun",
     "municipalityCode": "1383",
@@ -50782,6 +50782,20 @@
     "id": "marholmen-spa",
     "visitPages": [
       {
+        "url": "https://marholmen.se/julfirande/",
+        "title": "Marholmens julprogram 2026",
+        "selector": "h3",
+        "requiredText": "^Preliminärt julprogram för julfirande på Marholmen 2026$",
+        "validTo": "2026-12-25",
+        "rules": [
+          {
+            "selector": "p",
+            "pattern": "^På julafton och juldagen mellan kl[.] 9[-–]10 är barn från 5 år välkomna till Marholmen Spa i vuxens sällskap[.]$",
+            "text": "I boendepaketets julprogram 2026 får barn från 5 år besöka spa med en vuxen kl. 09.00–10.00 den 24 och 25 december. Detta är inte en öppettid för fristående dagspa."
+          }
+        ]
+      },
+      {
         "url": "https://marholmen.se/marholmen-spa/vara-behandlingar/",
         "title": "Behandling och separat spaentré",
         "rules": [
@@ -58124,6 +58138,34 @@
       }
     ],
     "visitPages": [
+      {
+        "url": "https://www.blommenhof.se/julfirande-2026.html",
+        "title": "Julafton på Blommenhof 2026",
+        "selector": "h1",
+        "requiredText": "^Julfirande på Blommenhof Hotell$",
+        "validTo": "2026-12-24",
+        "rules": [
+          {
+            "selector": "div.paragraph",
+            "pattern": "Vi tar endast emot övernattande gäster på julafton[.]?$",
+            "text": "På julafton den 24 december 2026 tar Blommenhof bara emot övernattande gäster. Dagspa är inte tillgängligt för externa besökare den dagen."
+          }
+        ]
+      },
+      {
+        "url": "https://www.blommenhof.se/spaw---mysig-aw-i-skogen-ro.html",
+        "title": "Afterworkspa på Skogens Ro",
+        "selector": "h1",
+        "requiredText": "^SPAW$",
+        "rules": [
+          {
+            "selector": "div.paragraph:contains(Bokningsbara tider i SKOGENS RO)",
+            "pattern": "^Paket[ ]*590[ ]*kr/pers[.].*Entré till Skogens ro.*Ett glas bubbel.*Charkbricka.*18[.]00[-–]20[.]00 [(]18 årsgräns[)].*20[.]00[-–]22[.]00 [(]18 år[s]?gräns[)]",
+            "lineCount": 12,
+            "text": "Afterworkspapaketet kostar 590 kr per person med charkbricka och dryck. De annonserade bokningspassen är kl. 18.00–20.00 och 20.00–22.00, båda från 18 år. Kontrollera lediga datum med hotellet."
+          }
+        ]
+      },
       {
         "url": "https://www.blommenhof.se/med-en-kansla-av-spa-430414-972518.html",
         "title": "Frukostspa och eftermiddagsspa",
