@@ -2333,7 +2333,19 @@
         "accessibilityGuide": {"pattern": "Lyft ner i bassängen \\(max 125 kg\\)", "summary": "Simhallen har bassänglift (max 125 kg) och tillgängligt omklädningsrum. Äventyrsbadets vatten nås via trappor."}
       }
     ],
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://www.ornskoldsvik.se/omsorg-och-stod/funktionsvariation/kompiskortet/se-var-du-kan-anvanda-kompiskortet",
+        "title": "Kompiskortet på Paradiset",
+        "rules": [
+          {
+            "heading": "Paradiset",
+            "pattern": "^Erbjudande: Ta med en kompis vid köp av entré till Spa och upplevelsebad[.] Gäller ej förköp och paket[.]$",
+            "text": "Med Kompiskortet kan du ta med en kompis när du köper entré till spa eller upplevelsebad. Gäller inte förköp eller paket."
+          }
+        ]
+      },
+    {
       "url": "https://paradisetornskoldsvik.se/om-oss/mat--dryck",
       "title": "Mat och fika på äventyrsbadet",
       "selector": "main p:contains('Som gäst på äventyrsbadet')",
@@ -12390,6 +12402,26 @@
       {
         "url": "https://www.karlsborg.se/kultur--fritid/arena-moliden/besok-arenan/",
         "accessibilityGuide": {"pattern": "I simhallen finns hjälpmedel för att underlätta i och ur bassängen, till exempel en lift\\.", "summary": "Simhallen har bassänglift. Arena Moliden har även anpassade omklädningsrum, toaletter och entréer."}
+      },
+      {
+        "url": "https://karlsborg.se/kultur--fritid/arena-moliden/molidens-sim-anlaggning/regler-for-simhallen/",
+        "heading": "Fika",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Ta gärna med egen fikakorg .* Det finns även en kiosk tillgänglig i simhallen\\.$"
+        }
+      },
+      {
+        "url": "https://www.karlsborg.se/kultur--fritid/arena-moliden/styrketraning/",
+        "heading": "Styrketräning",
+        "keys": [
+          "gym"
+        ],
+        "evidence": {
+          "gym": "^Gymmet på Moliden drivs av Karlsborgs Lyftarklubb\\.$"
+        }
       }
     ],
     "name": "Simhall Arena Moliden",
