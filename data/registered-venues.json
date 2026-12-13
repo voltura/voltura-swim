@@ -45643,6 +45643,11 @@
     ],
     "directory": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar.html",
     "format": "datedRamundbergetSwim",
+    "ramundbergetPublicBooking": true,
+    "booking": [{
+      "title": "Boka poolen via Fjällgårdens reception",
+      "url": "https://www.ramundberget.se/sv/boende/ramundbergets-fjallgard/pool-gym-och-bastu"
+    }],
     "amenities": [
       "sauna",
       "gym"
@@ -45652,7 +45657,9 @@
       {
         "name": "Simbassängen",
         "kind": "lap",
-        "length": 15
+        "length": 15,
+        "width": 5,
+        "depth": [1, 1.8]
       }
     ],
     "contact": {
@@ -45660,7 +45667,7 @@
     },
     "visit": {
       "notes": [
-        "Poolentré kan bokas i receptionen även av dagsgäster. Under högsäsong kan tillgången vara begränsad på eftermiddag och kväll."
+        "Boka poolentré i Fjällgårdens reception före besöket. Det gäller både hotell- och dagsgäster. Under högsäsong kan tillgången vara begränsad på eftermiddag och kväll."
       ]
     },
     "photoSources": [
@@ -51012,7 +51019,7 @@
     "requiredSourceHeading": "Renovering 2026",
     "closedPattern": "Pooler, bastur och gym håller stängt",
     "closureText": "Stängt för renovering",
-    "closureUnavailableAmenities": ["sauna", "hotTub", "relaxArea"],
+    "closureUnavailableAmenities": ["sauna", "hotTub", "relaxArea", "gym"],
     "district": "Norrmalm",
     "address": "Drottninggatan 88 ög",
     "location": [

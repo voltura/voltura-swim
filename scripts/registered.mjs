@@ -15698,7 +15698,7 @@ function parseHarjedalenMunicipal($, venue, source, today) {
   return { hours, exceptions, closure, visit };
 }
 
-function parseRamundbergetSwim($, _venue, source, today) {
+function parseRamundbergetSwim($, venue, source, today) {
   const title = $("h2").filter((_, node) => /^pool, gym\s*&\s*bastu$/iu.test(normal($(node).text()))).first();
   const scope = title.next("div");
   const season = lines($, scope.find("p")).map(row => row.match(/^gäller\s+(\d{1,2}\s+\p{L}+\.?\s+20\d{2})\s*[–-]\s*(\d{1,2}\s+\p{L}+\.?\s+20\d{2})$/iu)).find(Boolean);
@@ -15715,7 +15715,14 @@ function parseRamundbergetSwim($, _venue, source, today) {
     throw new Error("Incomplete Ramundberget pool season");
   }
   const closure = today < validFrom ? { from: today, to: addDays(validFrom, -1), text: "Stängt fram till publicerad säsongsöppning", url: source.url } : undefined;
-  const group = makeGroup({ label: "Poolentré", kind: "swim", poolLength: 15 }, week, source);
+  const booking = venue.ramundbergetPublicBooking;
+  if (booking) {
+    const proof = lines($, $("main p")).some(text =>
+      /Tidsbokning gäller för både hotellgäster och övriga besökare och görs i receptionen på Hotell Fjällgården/iu.test(text));
+    if (!proof) throw new Error("Missing verified Ramundberget public booking terms");
+  }
+  const verified = booking ? week.map(day => day.map(interval => ({ ...interval, restricted: true, publicBookable: true }))) : week;
+  const group = makeGroup({ label: "Poolentré", kind: "swim", poolLength: 15 }, verified, source);
   const exceptions = [];
   for (const row of rows) {
     if (!/stängt/iu.test(row)) continue;
@@ -15724,7 +15731,7 @@ function parseRamundbergetSwim($, _venue, source, today) {
       if (date && validFrom <= date && date <= validTo) addOverride(exceptions, group, date, []);
     }
   }
-  return { hours: [{ ...group, validFrom, validTo }], exceptions, closure };
+  return { hours: [{ ...group, validFrom, validTo }], exceptions, closure, ...(booking && { reservationOnly: true }) };
 }
 
 function parseVattufjall($, _venue, source, today) {

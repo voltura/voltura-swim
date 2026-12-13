@@ -4306,6 +4306,19 @@
       "title": "Fullständig badprislista"
     }
   ],
+  "orkelljunga-simhall": [
+    {
+      "url": "https://www.simmotionbowling.se/simhall-2/",
+      "title": "Badentré 2026",
+      "selector": "html:has(p:contains(\"Våra priser Bad\"):contains(\"2026\")) table:has(td:contains(\"Vuxen 16 år\")):has(td:contains(\"Pensionär fyllt 65 år\"))",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^(?:Vuxen 16 år|Pensionär fyllt 65 år|Barn 1-15 år|Barn under 1 år)",
+      "requiredPriceRows": 4,
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    }
+  ],
   "ormobadet": [
     {
       "url": "https://www.laget.se/KongaSK/Page/259486",
@@ -4627,7 +4640,13 @@
   "ramundbergets-fjallgard-pool": [
     {
       "url": "https://www.ramundberget.se/sv/boende/ramundbergets-fjallgard/pool-gym-och-bastu",
-      "title": "Priser och badentré"
+      "title": "Kombinerad entré till pool och gym",
+      "selector": "main:has(p:contains(\"Pris entré pool och gym\"))",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^(?:Vuxen|Barn) \\d+ SEK$",
+      "requiredPriceRows": 2,
+      "retainLastGoodOnFailure": true
     }
   ],
   "ranea-badhus": [
@@ -6637,7 +6656,14 @@
   "vindelns-simhall": [
     {
       "url": "https://www.vindeln.se/uppleva-och-gora/idrottsanlaggningar/simhall",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "main p:contains(\"Ungdom 1-15 år\"):contains(\"Pensionär\")",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Ungdom 1-15 år|Vuxna|Pensionär): \\d+ (?:kr|kronor)[.]?$",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
     }
   ],
   "vingakersbadet": [
