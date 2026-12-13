@@ -59,6 +59,7 @@ import { alvstrandenNewYearClosure, collectOstersundTickets } from "./swedish-sp
 import { hagabadetHours } from "./hagabadet-hours.mjs";
 import { collectKalkPublicBookings } from "./kalk-spa-booking.mjs";
 import { collectOresundSpaVisit } from "./oresund-spa-visit.mjs";
+import { gallivareHoliday } from "./gallivare-holiday-hours.mjs";
 import { collectVannMaintenance } from "./vann-maintenance.mjs";
 import { collectGullringenHoliday, fetchGullringenOpening, gullringenReviewedOrdinary, gullringenOrdinaryResume } from "./gullringen-holiday-edition.mjs";
 import { cloudSpaSourceReader, collectCloudPoolFacts } from "./cloud-spa-pool-facts.mjs";
@@ -3042,7 +3043,7 @@ function parseOskarshamnSwim($, _venue, source, today) {
   return { hours, exceptions, notices };
 }
 
-function parseGallivareSwim($, venue, source, today) {
+function parseGallivareSwim($, venue, source, today, _supportingPage, prior) {
   const normalizeTimes = text => text.replace(/(\d),(\d{2})/gu, "$1:$2");
   if (venue.id === "hakkas-simhall") {
     const block = $("#h-Hakkassimhall").closest(".sv-text-portlet").nextAll(".sv-text-portlet");
@@ -3069,7 +3070,9 @@ function parseGallivareSwim($, venue, source, today) {
     ].filter(interval => interval.start < interval.end)), week[index]);
     addOverride(exceptions, hours, date, changes?.length ? windows : []);
   }
-  return { hours: [hours], exceptions };
+  const holiday = gallivareHoliday($, source, today, prior, hours);
+  return { hours: [hours], exceptions: [...exceptions.filter(old => !holiday.exceptions.some(current => current.from === old.from)), ...holiday.exceptions],
+    notices: holiday.notices };
 }
 
 function kirunaSwimWindows(opening, activity, listsSessions) {
