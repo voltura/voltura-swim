@@ -54,9 +54,9 @@ export async function collectHannabadetHoliday(section, previous, html, today, f
     if (createHash("sha256").update(bytes).digest("hex") !== hash) throw Error("Edited Hannabadet holiday poster");
     return true;
   });
-  const retained = previous?.visit?.links.some(link=>link.url===image && link.title===title);
+  const retained = previous?.visit?.links?.some(link=>link.url===image && link.title===title);
   const exact = hannabadetHolidayExceptions();
-  const prior = retained ? previous.exceptions.filter(x=>x.kind===kind && x.label===label && x.from>=from && x.to<=to) : [];
+  const prior = retained ? (previous.exceptions ?? []).filter(x=>x.kind===kind && x.label===label && x.from>=from && x.to<=to) : [];
   if (!recognised && !prior.length) return;
   const overrides = (recognised ? exact : prior).filter(x=>x.to>=today);
   section.exceptions = [...section.exceptions.filter(x=>!overrides.some(y=>x.kind===y.kind && x.label===y.label && x.from===y.from && x.to===y.to)), ...overrides];

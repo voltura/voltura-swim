@@ -25,7 +25,8 @@ export async function collectAlftaClosure(section, previous, today, stamp, fetch
   const retained = previous?.closure?.url === decisionPage && previous.closure.to === through ? previous.closure : undefined;
   const closure = decision ?? retained;
   if (closure && (!section.closure || section.closure.to && section.closure.to <= closure.to)) {
-    section.closure = closure;
+    const unavailableAmenities = section.closure?.unavailableAmenities ?? previous?.closure?.unavailableAmenities ?? ["sauna","accessible"];
+    section.closure = { ...closure, unavailableAmenities };
     section.sources ??= {};
     if (decision) section.sources.status = { url: decisionPage, checkedAt: stamp };
     else if (previous?.sources?.status?.url === decisionPage) section.sources.status = previous.sources.status;

@@ -16,7 +16,7 @@ test("Alfta retains verified decision through its exact end date on a source out
   const failed = async () => undefined;
   const section = {};
   await collectAlftaClosure(section, previous, "2027-01-31", "2026-12-13T10:00:00Z", failed, failed);
-  assert.deepEqual(section.closure, previous.closure);
+  assert.deepEqual(section.closure, {...previous.closure, unavailableAmenities:["sauna","accessible"]});
   assert.deepEqual(section.sources.status, previous.sources.status);
   const next = {};
   await collectAlftaClosure(next, previous, "2027-02-01", "2026-12-13T10:00:00Z", failed, failed);
