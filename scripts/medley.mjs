@@ -1268,7 +1268,7 @@ async function collectHuvudstabadetRamp(section, prior, fetchOfficial, trySource
   section.visit.links.push({ title: "Solna stads årsredovisning 2020", url: source.url });
 }
 
-async function collectMyrsjoOpening(section, today, fetchOfficial, trySource) {
+async function collectMyrsjoOpening(section, prior, today, fetchOfficial, trySource) {
   const to = "2027-02-28";
   if (today > to) return;
   const url = section.website + "vinterkampanj/";
@@ -1285,6 +1285,16 @@ async function collectMyrsjoOpening(section, today, fetchOfficial, trySource) {
     url,
     to,
   });
+  // An announced opening month proves that the venue is not open yet, not
+  // that it opens on the first of that month. Expire the closure before it.
+  const closedThrough = "2027-01-31";
+  if (today <= closedThrough && notice) {
+    if (announced) section.closure = { to: closedThrough, url, text: "Badhuset har inte öppnat än." };
+    else if (announced === undefined && prior?.closure?.url === url && prior.closure.to === closedThrough &&
+        prior.closure.text === "Badhuset har inte öppnat än.") {
+      section.closure = prior.closure;
+    }
+  }
 }
 
 function readMedleyAccessibilityGuide(url, { title, heading, pattern, checks = [{ heading, pattern }], summary, changingRoom, visitorDetails = [], outdoorSummary, relaxColdPool }, fetchOfficial, trySource) {
@@ -1380,7 +1390,7 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
           collectNackenbadetProjectAmenities(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp),
         ]);
         if (venue.id === "myrsjo-badhus" && updated.upcoming) {
-          await collectMyrsjoOpening(updated.sections[0], today, fetchOfficial, trySource);
+          await collectMyrsjoOpening(updated.sections[0], prior?.sections[0], today, fetchOfficial, trySource);
         }
         if (venue.id === "taby-simhall") {
           const section = updated.sections[0];
