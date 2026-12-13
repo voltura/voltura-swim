@@ -1931,12 +1931,11 @@
     {
       "url": "https://sites.google.com/site/graesgaardsbastu/medlem-badavgift-staed",
       "title": "Badavgift för tillfällig gäst",
-      "selector": "section p:contains('Tillfällig gäst'):contains('ett besök per år')",
+      "selector": "html:has(head meta[property='og:url'][content='https://sites.google.com/site/graesgaardsbastu/medlem-badavgift-staed']):has(section h1:contains('Medlemskap, badavgifter & städning')):has(section p:contains('Tillfälliga gäster betalar 100 kr för ett bastubad')) section p:contains('Tillfällig gäst 100 kr'):contains('ett besök per år')",
       "rows": "p",
       "prices": true,
       "priceRows": "^Tillfällig gäst \\d+ kr [(]ett besök per år, vid fler besök krävs medlemskap[)]$",
-      "requiredPriceRows": 1,
-      "retainLastGoodOnFailure": true
+      "requiredPriceRows": 1
     }
   ],
   "gusums-simhall": [
@@ -4679,7 +4678,7 @@
       "validTo": "2026-12-31"
     },
     {
-      "url": "https://motenmedborgarportal.malmo.se/welcome-sv/namnder-styrelser/fritidsnamnden/mote-2026-11-24/agenda/prislista-2027-efter-aupdf?downloadMode=open#page=10",
+      "url": "https://motenmedborgarportal.malmo.se/welcome-sv/namnder-styrelser/fritidsnamnden/mote-2026-11-24/agenda/prislista-2027-efter-aupdf?downloadMode=download#page=10",
       "title": "Malmö stads badtaxa från januari 2027",
       "advertisedAt": "https://motenmedborgarportal.malmo.se/committees/fritidsnamnden/mote-2026-11-24",
       "format": "pdf",
