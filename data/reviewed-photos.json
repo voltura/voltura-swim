@@ -1312,6 +1312,18 @@
       },
       "cover": false,
       "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Solbergabadet_March_2024_01.jpg/960px-Solbergabadet_March_2024_01.jpg"
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Solbergabadet_March_2024_02.jpg/960px-Solbergabadet_March_2024_02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Solbergabadet_March_2024_02.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "ArildV",
+      "caption": "Solbergabadets sidofasad i Visby, mars 2024",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "medley-simstadion": [
@@ -13442,6 +13454,20 @@
       "publisher": "Wikimedia Commons",
       "credit": "Holger.Ellgaard",
       "caption": "Flygeln Natt & Dag där Haga Slotts spa ligger (exteriör, 2018)",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "hemsebadet": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Badhuset_i_Hemse.jpg/960px-Badhuset_i_Hemse.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Badhuset_i_Hemse.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "VisbyStar",
+      "caption": "Hemsebadet sett från gräsmattan",
       "license": {
         "name": "CC BY-SA 4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"
