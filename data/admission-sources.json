@@ -1028,7 +1028,12 @@
   "byske-utebad": [
     {
       "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/tempererade-utebad/byske-utebad",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "caption": "Priser biljetter",
+      "rows": "tbody > tr",
+      "prices": true,
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
     }
   ],
   "camp-ripan-aurora-spa": [
