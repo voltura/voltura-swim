@@ -35069,6 +35069,16 @@
       "evidence": { "cafe": "^Poolcaféet ligger precis i anslutning till Parkenbadet\\." }
     },
     "visitPages": [{
+      "url": "https://parkenzoo.se/infor-besoket/fragor-svar/",
+      "title": "Parkbiljett och bad",
+      "selector": "p:contains(\"Vad ingår i en dagsentré?\")",
+      "rules": [
+        {
+          "pattern": "Hos oss ingår allt i entrén.*Parkenbadet.*Det gäller både dagsbiljetter och säsongskort, under respektive upplevelses öppettider",
+          "text": "Parkenbadet ingår i parkens dagsbiljett och säsongskort när badet är öppet."
+        }
+      ]
+    },{
       "url": "https://parkenzoo.se/poolcafeet/",
       "title": "Poolcaféets meny och öppettider",
       "selector": ".text-image__item__content > p",
