@@ -12141,6 +12141,24 @@
     "id": "aspenbadet",
     "visitPages": [
       {
+        "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/delade-sidor/trivselregler.html",
+        "title": "Trivselregler för Tierps simhallar",
+        "selector": "main h1",
+        "requiredText": "^Trivselregler$",
+        "rules": [
+          {
+            "selector": "main:has(li:contains('Simkunnighet* är ett krav för barn som vistas i badhuset utan vuxen')) p",
+            "pattern": "För att räknas som simkunnig ska du: kunna falla i vattnet, få huvudet under ytan, ta dig upp till ytan och simma 200 meter i en följd på djupt vatten, varav 50 meter på rygg[.]$",
+            "text": "Barn som badar utan vuxen ska kunna simma 200 meter i djupt vatten, varav 50 meter på rygg."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Egen matsäck är tillåten[.] Använd inte glas och porslin[.] Det är inte tillåtet att äta i duschen eller bastun[.]$",
+            "text": "Egen matsäck är tillåten, men inte glas eller porslin. Det är inte tillåtet att äta i duschen eller bastun."
+          }
+        ]
+      },
+      {
         "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/aspenbadet.html",
         "title": "Bassängernas djup på Aspenbadet",
         "selector": "main h1",
@@ -12315,6 +12333,26 @@
           }
         ]
       }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/delade-sidor/trivselregler.html",
+        "title": "Trivselregler för Tierps simhallar",
+        "selector": "main h1",
+        "requiredText": "^Trivselregler$",
+        "rules": [
+          {
+            "selector": "main:has(li:contains('Simkunnighet* är ett krav för barn som vistas i badhuset utan vuxen')) p",
+            "pattern": "För att räknas som simkunnig ska du: kunna falla i vattnet, få huvudet under ytan, ta dig upp till ytan och simma 200 meter i en följd på djupt vatten, varav 50 meter på rygg[.]$",
+            "text": "Barn som badar utan vuxen ska kunna simma 200 meter i djupt vatten, varav 50 meter på rygg."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Egen matsäck är tillåten[.] Använd inte glas och porslin[.] Det är inte tillåtet att äta i duschen eller bastun[.]$",
+            "text": "Egen matsäck är tillåten, men inte glas eller porslin. Det är inte tillåtet att äta i duschen eller bastun."
+          }
+        ]
+      }
     ]
   },
   {
@@ -12396,6 +12434,24 @@
   {
     "id": "bjorkangsbadet",
     "visitPages": [
+      {
+        "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/delade-sidor/trivselregler.html",
+        "title": "Trivselregler för Tierps simhallar",
+        "selector": "main h1",
+        "requiredText": "^Trivselregler$",
+        "rules": [
+          {
+            "selector": "main:has(li:contains('Simkunnighet* är ett krav för barn som vistas i badhuset utan vuxen')) p",
+            "pattern": "För att räknas som simkunnig ska du: kunna falla i vattnet, få huvudet under ytan, ta dig upp till ytan och simma 200 meter i en följd på djupt vatten, varav 50 meter på rygg[.]$",
+            "text": "Barn som badar utan vuxen ska kunna simma 200 meter i djupt vatten, varav 50 meter på rygg."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Egen matsäck är tillåten[.] Använd inte glas och porslin[.] Det är inte tillåtet att äta i duschen eller bastun[.]$",
+            "text": "Egen matsäck är tillåten, men inte glas eller porslin. Det är inte tillåtet att äta i duschen eller bastun."
+          }
+        ]
+      },
       {
         "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/bjorkangsbadet.html",
         "title": "Trappa ned i bassängen",
