@@ -58078,6 +58078,12 @@
   },
   {
     "id": "riksgransen-spa",
+    "amenitiesPage": {
+      "url": "https://riksgransen.se/aktivitet/yoga-45-min/",
+      "selector": "p:contains('Mötesplats: Riksgränsen Spa & Sauna')",
+      "keys": ["classes"],
+      "evidence": { "classes": "Mötesplats: Riksgränsen Spa & Sauna" }
+    },
     "spaAmenityPages": [
       {
         "url": "https://riksgransen.se/utbud-upplevelser/aktiviteter-aventyr/spa-wellness/",
@@ -58092,12 +58098,11 @@
     "operator": "Lapland Resorts",
     "hotel": "Hotell Riksgränsen",
     "municipalityCode": "2584",
-    "format": "factsOnly",
+    "format": "datedRiksgransenWinter",
     "url": "https://riksgransen.se/utbud-upplevelser/aktiviteter-aventyr/spa-wellness/",
     "hoursUrl": "https://riksgransen.se/om-oss/oppettider-vintersasong/",
     "factsUrl": "https://riksgransen.se/om-oss/oppettider-vintersasong/",
     "requiredText": "Riksgränsen Spa & Sauna",
-    "seasonPattern": "Vintersäsongen (?=20\\d{2},\\s*(\\d{1,2}\\s+\\p{L}+)\\s*[–-]\\s*(\\d{1,2}\\s+\\p{L}+))(20\\d{2})",
     "environment": "indoor",
     "district": "Riksgränsen",
     "address": "Riksgränsvägen 15",
@@ -58109,7 +58114,8 @@
       {
         "name": "Inomhuspool",
         "kind": "leisure"
-      }
+      },
+      { "name": "Bubbelpool", "kind": "leisure" }
     ],
     "amenities": [
       "relaxArea"

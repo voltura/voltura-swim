@@ -15219,6 +15219,50 @@ function parseDatedImageSchedule($, venue, source) {
   return { hours: [{ ...group, validFrom: from, validTo: to }] };
 }
 
+function parseRiksgransenWinter($, _venue, source, today) {
+  const title = normal($("h1").first().text());
+  const edition = title.match(/^Vintersäsongen (20\d{2}),\s*(\d{1,2}\s+\p{L}+)\s*[-–]\s*(\d{1,2}\s+\p{L}+)[.]?$/iu);
+  if (!edition || $("link[rel=canonical]").attr("href") !== source.url) {
+    throw new Error("Missing verified Riksgränsen winter edition");
+  }
+  const [, year, first, last] = edition;
+  const from = dateOf(first, today, Number(year)), to = dateOf(last, today, Number(year));
+  if (!from || !to || from > to || from.slice(0, 4) !== year || to.slice(0, 4) !== year) {
+    throw new Error("Invalid Riksgränsen season dates");
+  }
+  const table = $("table").filter((_, node) => normal($(node).children("caption").text()) === "Riksgränsen Spa & Sauna");
+  if (table.length !== 1) throw new Error("Missing exact Riksgränsen Spa & Sauna table");
+  const values = new Map(), expected = new Set(["SPA", "Barn-SPA"]);
+  let mobileLabel;
+  for (const row of table.find("tr").toArray()) {
+    const cells = $(row).children("th,td").toArray().map(node => normal($(node).text()));
+    if (cells.length === 1 && expected.has(cells[0])) { mobileLabel = cells[0]; continue; }
+    const [label, days, time] = cells.length === 2 ? [mobileLabel, ...cells] : cells;
+    mobileLabel = undefined;
+    if (!expected.has(label) || !days || !time || cells.length > 3) throw new Error("Unrecognized Riksgränsen spa row");
+    const intervals = clockRanges(time);
+    if (intervals?.length !== 1 || (label === "SPA" ? !/^alla dagar$/iu.test(days) : !/^onsdag\s*(?:&|och)\s*fredag$/iu.test(days))) {
+      throw new Error("Invalid Riksgränsen spa schedule");
+    }
+    const old = values.get(label);
+    if (old && JSON.stringify(old) !== JSON.stringify(intervals)) throw new Error("Conflicting Riksgränsen spa hours");
+    values.set(label, intervals);
+  }
+  if (values.size !== 2) throw new Error("Incomplete Riksgränsen spa schedule");
+  if (today > to) return { datedOnly: true };
+  const adult = values.get("SPA"), child = values.get("Barn-SPA")[0];
+  if (!adult.some(({ start, end }) => start <= child.start && child.end <= end)) {
+    throw new Error("Riksgränsen children’s spa is outside spa opening hours");
+  }
+  const group = { ...makeGroup({ label: "Spa", kind: "swim" }, Array.from({ length: 7 }, () => adult), source),
+    validFrom: from, validTo: to };
+  const clock = n => String(Math.floor(n / 60)).padStart(2, "0") + ":" + String(n % 60).padStart(2, "0");
+  group.notes.push("Barnspa med vuxen: onsdag och fredag " + clock(child.start) + "–" + clock(child.end) + ".");
+  return { hours: [group], ...(today < from && { closure: {
+    to: addDays(from, -1), text: "Stängt fram till vintersäsongen", url: source.url,
+  } }) };
+}
+
 function parseOrmobadet($, _venue, source, today) {
   const rows = lines($, $(".box").filter((_, node) =>
     normal($(node).children(".box__heading").text()) === "Örmobadet").children(".customContent"));
@@ -18650,6 +18694,7 @@ const parsers = {
   datedBreviksbadet: parseBreviksbadet,
   seasonNotice: parseSeason,
   datedOrmobadet: parseOrmobadet,
+  datedRiksgransenWinter: parseRiksgransenWinter,
   osterasbadet: parseOsterasbadet,
   ersbodabadet: parseErsbodabadet,
   furubodaPublicSwim: parseFurubodaPublicSwim,
@@ -18859,7 +18904,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   } : undefined);
   const seasonal = ["summer", "seasonNotice", "factsOnly", "wineryHotelGuestPool", "ursandSeason", "jokkmokkSummer", "overkalixSummer", "arildSummer", "lyckseleKristineberg", "kalarneTerms", "ratansSeason", "oasenKungsholmen", "sturebadetDayPass", "almungeEvents", "alvstrandenNewYear", "clarionOstersundTickets", "kalkSpaPublicBookings", "aquaBarnFamily"].includes(venue.format);
   const scheduleMayBeUnpublished = ["raaKallbadhus", "stromstadKallbadhus"].includes(venue.format) || (venue.id === halmstadSimhallsbadetId && today >= halmstadClosureFrom) || Boolean(venue.spaDayHours?.reviewedThrough) || venue.format === "datedCampRipanSpa"
-    || ["datedHjortvikenPass", "datedPiteOutdoor", "datedMarieviksbadet", "vastervikResort", "solvikenPool", "blackstadPool", "summerHalf", "datedBergsjoSwim", "datedHasselaSwim", "datedHasselabadetSummer", "datedVargardaWeek", "datedTangaSeason", "datedNossebroHours", "datedVitaSandarsPool", "hindasgardenHours", "datedStodeSummer", "datedObbolabadet", "datedSkultunabadet", "datedDrottninghogsbadet", "datedOrmobadet", "datedVisbySummerPools", "datedDayVisitorPool"].includes(venue.format);
+    || ["datedHjortvikenPass", "datedPiteOutdoor", "datedMarieviksbadet", "vastervikResort", "solvikenPool", "blackstadPool", "summerHalf", "datedBergsjoSwim", "datedHasselaSwim", "datedHasselabadetSummer", "datedVargardaWeek", "datedTangaSeason", "datedNossebroHours", "datedVitaSandarsPool", "hindasgardenHours", "datedStodeSummer", "datedObbolabadet", "datedSkultunabadet", "datedDrottninghogsbadet", "datedOrmobadet", "datedRiksgransenWinter", "datedVisbySummerPools", "datedDayVisitorPool"].includes(venue.format);
   if (((seasonal || scheduleMayBeUnpublished) && !hours.length || missingOptionalHours) && !closure) source.checkedAt = "";
   const datedOnly = venue.format.startsWith("dated") || scheduleMayBeUnpublished || timetable.datedOnly === true;
   if (!seasonal && !scheduleMayBeUnpublished && !missingOptionalHours && !closure && (!hours.some(group => group.kind === "swim") ||
