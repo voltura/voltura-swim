@@ -681,6 +681,16 @@
       "title": "Priser och badentré",
       "selector": "#svid12_72fb9ff01729beee42415a30",
       "prices": true
+    },
+    {
+      "url": "https://www.bjuv.se/kultur-och-fritid/sim--och-badanlaggningar/entreavgifter-och-kort.html#svid12_72fb9ff01729beee42415a36",
+      "title": "Årskort för simhall och friluftsbad",
+      "selector": "#svid12_72fb9ff01729beee42415a36",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^(?:Barn och unga|Vuxen|Pensionär)\\b",
+      "terms": "^\\*Årskortet är giltigt för bad på både Friluftsbadet i Bjuv och Simhallen i Billesholm[.]$",
+      "requiredPriceRows": 3
     }
   ],
   "bjorkangsbadet": [
@@ -741,6 +751,16 @@
     {
       "url": "https://www.bjuv.se/kultur-och-fritid/sim--och-badanlaggningar/entreavgifter-och-kort.html",
       "title": "Årskort och badvillkor"
+    },
+    {
+      "url": "https://www.bjuv.se/kultur-och-fritid/sim--och-badanlaggningar/entreavgifter-och-kort.html#svid12_72fb9ff01729beee42415a36",
+      "title": "Årskort för simhall och friluftsbad",
+      "selector": "#svid12_72fb9ff01729beee42415a36",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^(?:Barn och unga|Vuxen|Pensionär)\\b",
+      "terms": "^\\*Årskortet är giltigt för bad på både Friluftsbadet i Bjuv och Simhallen i Billesholm[.]$",
+      "requiredPriceRows": 3
     }
   ],
   "bolidens-badhus": [
@@ -6357,6 +6377,23 @@
       "caption": "Priser entré endagars",
       "rows": "tr",
       "priceRows": "^(?:[0-9]|Vuxen|Pensionär|Familj)"
+    },
+    {
+      "url": "https://www.skara.se/vilansfritidsomrade/badhus/priser.1401.html",
+      "title": "Bastu Aufguss",
+      "prices": true,
+      "caption": "Priser entré endagars",
+      "rows": "tr",
+      "priceRows": "^Aufguss"
+    },
+    {
+      "url": "https://www.skara.se/vilansfritidsomrade/nyheter/nyhetsarkiv/jullovpavilanbadet.4602.html",
+      "title": "Jullovets entréerbjudande",
+      "selector": "main",
+      "rows": "p",
+      "terms": "^Alla barn och ungdomar mellan 3 och 15 år får halva priset på engångsentrén under hela jullovet[.]$",
+      "validFrom": "2026-12-23",
+      "validTo": "2027-01-10"
     }
   ],
   "vilanbadet-utomhusbad": [
@@ -6983,6 +7020,30 @@
       "lineBreakRows": true,
       "priceRows": "^(?:Entré: \\d+ kronor\\.|Barn under 7 år och i målsmans sällskap: gratis$)",
       "terms": "^Max 200 personer på badet samtidigt\\.$",
+      "validTo": "2026-12-31",
+      "requiredPriceRows": 2
+    }
+  ],
+  "melonenbadet": [
+    {
+      "url": "https://www.wisbysim.se/sida/?ID=517699",
+      "title": "Dagsbiljett (2026)",
+      "selector": ".sa-start-columns__main:has(h2:contains(\"Öppettider 2026\")) .sa-paragraph__body table:has(td:contains(\"Endagsbiljett\"))",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^Endagsbiljett",
+      "validTo": "2026-12-31",
+      "requiredPriceRows": 2
+    }
+  ],
+  "terra-novabadet": [
+    {
+      "url": "https://www.wisbysim.se/sida/?ID=517699",
+      "title": "Dagsbiljett (2026)",
+      "selector": ".sa-start-columns__main:has(h2:contains(\"Öppettider 2026\")) .sa-paragraph__body table:has(td:contains(\"Endagsbiljett\"))",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^Endagsbiljett",
       "validTo": "2026-12-31",
       "requiredPriceRows": 2
     }
