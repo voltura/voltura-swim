@@ -4777,6 +4777,12 @@
     "id": "fittjabadet",
     "amenitiesPages": [
       {
+        "url": "https://www.botkyrka.se/uppleva-och-gora/simhallar",
+        "selector": "main #svid12_6b34e32e1975d5b0a3bed33 p",
+        "keys": ["cafe"],
+        "evidence": { "cafe": "gym, gruppträning, massage och en liten cafeteria[.]$" }
+      },
+      {
         "url": "https://www.botkyrka.se/nyhetsarkiv/nyhetsarkiv/2025-08-19-fittjabadet-upprustat---kom-pa-invigning-25-augusti",
         "selector": "li:contains('Lokalerna har anpassats')",
         "accessibilityGuide": {"pattern": "Lokalerna har anpassats för att bli tillgängliga för personer med funktionsnedsättning\\.", "summary": "Kommunen uppger att lokalerna tillgänglighetsanpassades när simhallen renoverades 2025."}
@@ -4835,6 +4841,11 @@
   {
     "id": "storvretsbadet",
     "amenitiesPages": [{
+      "url": "https://www.botkyrka.se/uppleva-och-gora/simhallar",
+      "selector": "main #svid12_6b34e32e1975d5b0a3bed2d p",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "gym, gruppträning, massage och en liten cafeteria[.]$" }
+    }, {
       "url": "https://www.botkyrka.se/uppleva-och-gora/simhallar/storvretsbadet",
       "keys": ["sauna"],
       "evidence": { "sauna": "kommer personalen att stänga av bastun" }
@@ -24792,8 +24803,11 @@
     "id": "kvidinge-friluftsbad",
     "amenitiesPage": {
       "url": "https://astorp.se/uppleva-och-gora/idrott-motion-och-friluftsliv/kvidinge-friluftsbad.html",
-      "keys": ["cafe"],
-      "evidence": { "cafe": "^På badet finns även en kiosk med enklare försäljning\\." }
+      "keys": ["cafe", "gym"],
+      "evidence": {
+        "cafe": "^På badet finns även en kiosk med enklare försäljning\\.",
+        "gym": "^Aktiviteter som erbjuds är .* boulebana och ett utegym[.]"
+      }
     },
     "name": "Kvidinge friluftsbad",
     "operator": "Åstorps kommun",
@@ -25289,6 +25303,12 @@
   },
   {
     "id": "metropoolen",
+    "amenitiesPage": {
+      "url": "https://www.avesta.se/gora-och-uppleva/metropoolen/cafe/",
+      "selector": "main p",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^Metropoolen Avesta har ett café med en del i bassänglandskapet och den andra delen vid receptionen[.]$" }
+    },
     "name": "Metropoolen",
     "operator": "Avesta kommun",
     "municipalityCode": "2084",
@@ -27032,6 +27052,14 @@
   },
   {
     "id": "lillhagsbadet",
+    "amenitiesPage": {
+      "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/lillhagsbadet/",
+      "selector": "main p",
+      "accessibilityGuide": {
+        "pattern": "en mindre inomhuspool som är tillgänglighetsanpassad för personer med olika funktionsnedsättningar[.] Vattennivån i bassängen är höj- och sänkbar och i byggnaden finns två liftbord mellan våningsplanen[.]",
+        "summary": "Bassängens vattennivå kan höjas och sänkas. Två liftbord hjälper besökare mellan byggnadens våningsplan."
+      }
+    },
     "contactUrl": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/lillhagsbadet/",
     "contactSelector": ".gk-item-place-container:has(.place-address:contains('Depkens väg 23'))",
     "visitPages": [{
@@ -39604,6 +39632,11 @@
   },
   {
     "id": "kronoskogsbadet",
+    "amenitiesPages": [{
+      "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhusbassanger#h-KronoskogsbadetLjungby",
+      "keys": ["divingTower"],
+      "evidence": { "divingTower": "Här finns även ett hopptorn med 3 olika höjder" }
+    }],
     "amenitiesPage": {
       "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhusbassanger#h-TillganglighetenpaKronoskogsbadetforbattras",
       "accessibilityGuide": {
