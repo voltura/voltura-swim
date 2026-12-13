@@ -1384,6 +1384,22 @@
       "selector": "table:has(tr:contains('ENKEL ENTRÉ'))"
     }
   ],
+  "eriksdalsbadets-utomhusbassanger": [
+    {
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "title": "Sommarkort, 24 maj–29 augusti 2027",
+      "selector": ".section:has(> h2:contains('Sommarkort')):has(> p:contains('24 maj–29 augusti 2027')) .wide-table:has(> h3:contains('Sommarkort för alla våra utomhusbad'))",
+      "match": "Det här sommarkortet gäller på Eriksdalsbadets utebassäng, Järvabadet, Kampementsbadet, Nälstabadet och Vanadisbadet.",
+      "heading": "Sommarkort för alla våra utomhusbad",
+      "rows": "tr",
+      "priceColumn": "Pris",
+      "priceRows": "^(?:Vuxna(?:, reducerat pris)?|Barn och ungdom 4–19 år) –",
+      "prices": true,
+      "validFrom": "2027-05-24",
+      "validTo": "2027-08-29",
+      "requiredPriceRows": 3
+    }
+  ],
   "eriksdalsbadet": [
     {
       "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
@@ -1744,6 +1760,20 @@
       "title": "Priser och badentré",
       "prices": true,
       "caption": "Övriga simhallar och utomhusbassänger"
+    },
+    {
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "title": "Sommarkort, 24 maj–29 augusti 2027",
+      "selector": ".section:has(> h2:contains('Sommarkort')):has(> p:contains('24 maj–29 augusti 2027')) .wide-table:has(> h3:contains('Sommarkort för alla våra utomhusbad'))",
+      "match": "Det här sommarkortet gäller på Eriksdalsbadets utebassäng, Järvabadet, Kampementsbadet, Nälstabadet och Vanadisbadet.",
+      "heading": "Sommarkort för alla våra utomhusbad",
+      "rows": "tr",
+      "priceColumn": "Pris",
+      "priceRows": "^(?:Vuxna(?:, reducerat pris)?|Barn och ungdom 4–19 år) –",
+      "prices": true,
+      "validFrom": "2027-05-24",
+      "validTo": "2027-08-29",
+      "requiredPriceRows": 3
     }
   ],
   "gimo-simhall": [
@@ -2776,6 +2806,20 @@
     {
       "url": "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/jarvabadet/",
       "title": "Priser och badentré"
+    },
+    {
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "title": "Sommarkort, 24 maj–29 augusti 2027",
+      "selector": ".section:has(> h2:contains('Sommarkort')):has(> p:contains('24 maj–29 augusti 2027')) .wide-table:has(> h3:contains('Sommarkort för alla våra utomhusbad'))",
+      "match": "Det här sommarkortet gäller på Eriksdalsbadets utebassäng, Järvabadet, Kampementsbadet, Nälstabadet och Vanadisbadet.",
+      "heading": "Sommarkort för alla våra utomhusbad",
+      "rows": "tr",
+      "priceColumn": "Pris",
+      "priceRows": "^(?:Vuxna(?:, reducerat pris)?|Barn och ungdom 4–19 år) –",
+      "prices": true,
+      "validFrom": "2027-05-24",
+      "validTo": "2027-08-29",
+      "requiredPriceRows": 3
     }
   ],
   "johannesbergs-slott-spa": [
@@ -2876,6 +2920,20 @@
     {
       "url": "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/kampementsbadet/",
       "title": "Priser och badentré"
+    },
+    {
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "title": "Sommarkort, 24 maj–29 augusti 2027",
+      "selector": ".section:has(> h2:contains('Sommarkort')):has(> p:contains('24 maj–29 augusti 2027')) .wide-table:has(> h3:contains('Sommarkort för alla våra utomhusbad'))",
+      "match": "Det här sommarkortet gäller på Eriksdalsbadets utebassäng, Järvabadet, Kampementsbadet, Nälstabadet och Vanadisbadet.",
+      "heading": "Sommarkort för alla våra utomhusbad",
+      "rows": "tr",
+      "priceColumn": "Pris",
+      "priceRows": "^(?:Vuxna(?:, reducerat pris)?|Barn och ungdom 4–19 år) –",
+      "prices": true,
+      "validFrom": "2027-05-24",
+      "validTo": "2027-08-29",
+      "requiredPriceRows": 3
     }
   ],
   "kangos-utebad": [
@@ -6503,6 +6561,20 @@
     {
       "url": "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/vanadisbadet/",
       "title": "Priser och badentré"
+    },
+    {
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "title": "Sommarkort, 24 maj–29 augusti 2027",
+      "selector": ".section:has(> h2:contains('Sommarkort')):has(> p:contains('24 maj–29 augusti 2027')) .wide-table:has(> h3:contains('Sommarkort för alla våra utomhusbad'))",
+      "match": "Det här sommarkortet gäller på Eriksdalsbadets utebassäng, Järvabadet, Kampementsbadet, Nälstabadet och Vanadisbadet.",
+      "heading": "Sommarkort för alla våra utomhusbad",
+      "rows": "tr",
+      "priceColumn": "Pris",
+      "priceRows": "^(?:Vuxna(?:, reducerat pris)?|Barn och ungdom 4–19 år) –",
+      "prices": true,
+      "validFrom": "2027-05-24",
+      "validTo": "2027-08-29",
+      "requiredPriceRows": 3
     }
   ],
   "vannasbadet": [

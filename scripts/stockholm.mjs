@@ -1216,6 +1216,22 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   }
   if (cityCafe) visitOffers.push(`${cityCafe} finns i anläggningen.`);
   const visitNotes = item.environment === "outdoor" ? outdoorSwimmingGuidance($, item.id) : [];
+  const outdoorVenueUrl = city + "/hitta-utomhusbassang/utomhusbassang/" + item.id;
+  const exactOutdoorPage = item.environment === "outdoor" && item.url === outdoorVenueUrl + "/" &&
+    ["", "/"].some(suffix => $("head link[rel=canonical]").attr("href") === outdoorVenueUrl + suffix);
+  if (exactOutdoorPage) {
+    if (item.id === "nytorpsbadet" && facts.includes("Endast utedusch.")) visitNotes.push("Det finns bara utomhusduschar.");
+    if (item.id === "jarvabadet") {
+      if (facts.includes("Grillplats")) visitNotes.push("Det finns grillplats.");
+      if (visitorInfo.some(line => /^Det är inte tillåtet att fotografera eller filma utan tillstånd[.]?$/iu.test(line))) {
+        visitNotes.push("Fotografering och filmning kräver tillstånd.");
+      }
+    }
+    if (item.id === "vanadisbadet" || item.id === "kampementsbadet") {
+      if (practicalRules.includes("Grillning på området är inte tillåtet.")) visitNotes.push("Grillning är inte tillåten.");
+      if (practicalRules.includes("Fotografering är inte tillåtet.")) visitNotes.push("Fotografering är inte tillåten.");
+    }
+  }
   if (nalstaMotion) visitNotes.push(nalstaMotion);
   if (item.id === "stora-skondals-bassangbad" && item.environment === "outdoor") {
     const outdoorGym = visitorGuidance.find(line => /^I anslutning till badet finns även ett anpassat utegym och motionsspår\.$/iu.test(line));
