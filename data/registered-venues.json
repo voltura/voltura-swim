@@ -47005,6 +47005,17 @@
     ],
     "visitPages": [
       {
+        "url": "https://www.svenskalag.se/soderhamnsbabysim/sida/72345/fragor-och-svar",
+        "title": "Besöksinformation och tillgänglighet",
+        "rules": [
+          {
+            "selector": ".template-text p",
+            "pattern": "Vi rekommenderar därför babysimbadbyxor utan plasthölje, den ska sitta åt runt benen och magen\\.",
+            "text": "Vid babysim rekommenderar arrangören tätsittande babysimbadbyxor. När barnet är blöjfritt går vanliga badkläder bra."
+          }
+        ]
+      },
+      {
         "url": "https://www.svenskalag.se/soderhamnsbabysim/sida/72333/pris",
         "title": "Kursavgifter för baby- och minisim",
         "selector": "#contentContainer h1",
@@ -47047,7 +47058,8 @@
             "text": "Två av de delade omklädningsrummen har bastu."
           },
           {
-            "pattern": "^2 enskilda omklädningsrum med dusch och toalett finns",
+            "selector": "p:contains('2 enskilda omklädningsrum med dusch och toalett finns')",
+          "pattern": "^2 enskilda omklädningsrum med dusch och toalett finns",
             "text": "Vid entrén finns två enskilda omklädningsrum med egen dusch och toalett."
           }
         ]
