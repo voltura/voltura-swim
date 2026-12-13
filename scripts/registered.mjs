@@ -13495,12 +13495,17 @@ function parseArildSummer($, venue, source, today) {
 }
 
 function parseMolleSummer($, _venue, source, today) {
-  const published = lines($, $("main li")).find(line => /^Bassängen som enbart är för barn/iu.test(line));
-  const season = published?.match(/öppen alla dagar mellan klockan\s+(\d{1,2})\s*[-–]\s*(\d{1,2})\s+från den\s+(\d{1,2} \p{L}+)\s+(?:och|till)\s+(\d{1,2} \p{L}+)/iu);
+  const values=facilityPageText($,"Solviken i Mölle");
+  const entries=values.filter(line=>/^Bassängen som enbart är för barn/iu.test(line));
+  const published=entries.length===1 && entries[0];
+  const season = published && published.match(/öppen alla dagar mellan klockan\s+(\d{1,2})\s*[-–]\s*(\d{1,2})\s+från den\s+(\d{1,2} \p{L}+)\s+(?:och|till)\s+(\d{1,2} \p{L}+)(?:\s+(20\d{2}))?(?=[.,]|$)/iu);
   if (!season) throw new Error("Missing Solviken’s published summer swimming hours");
-  const [, startHour, endHour, first, last] = season;
-  const intervals = clockRanges(`${startHour}.00–${endHour}.00`);
-  const year = Number(today.slice(0, 4));
+  const [, startHour, endHour, first, last, explicitYear] = season;
+  const reviewed = $("time[datetime]").length===1 && $("time[datetime]").attr("datetime")==="2026-07-14" &&
+    startHour==="10" && endHour==="20" && first==="13 juni" && last==="15 augusti";
+  if (!explicitYear && !reviewed) throw Error("Unverified Solviken swimming season year");
+  const year=Number(explicitYear ?? "2026");
+  const intervals = clockRanges(startHour+".00–"+endHour+".00").map(window=>({...window,restricted:true,note:"Bassängen är avsedd för barn."}));
   return publishedSummer([{ from: dateOf(first, today, year), to: dateOf(last, today, year), week: Array(7).fill(intervals) }],
     year, today, source);
 }
