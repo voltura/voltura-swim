@@ -1613,6 +1613,25 @@
     "visitPages": [
       {
         "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/njurundahallen",
+        "title": "Ordinarie motionssim och lek i stora bassängen",
+        "selector": "main button",
+        "requiredText": "^Ordinarie öppettider 24 augusti 2026–11 juni 2027$",
+        "validTo": "2027-06-11",
+        "rules": [
+          {
+            "selector": "#svid12_235b114b198e57425bc64ae3:has(#h-Lordag + ul li:contains('klockan 11.00–12.30 motionssim')):has(#h-Sondag + ul li:contains('klockan 10.00–12.30 motionssim')) #h-Lordag + ul li",
+            "pattern": "^klockan 11[.]00–12[.]30 motionssim$",
+            "text": "Enligt ordinarie schema i stora bassängen: motionssim lördagar 11.00–12.30 och söndagar 10.00–12.30. Lov och helgdagar kan ha annat schema."
+          },
+          {
+            "selector": "#svid12_235b114b198e57425bc64ae3 #h-Fredag + ul li",
+            "pattern": "^klockan 17[.]00–19[.]00 Begränsad Hopp och lek[.]$",
+            "text": "Enligt ordinarie schema är det begränsat hopp och lek i stora bassängen på fredagar kl. 17.00–19.00."
+          }
+        ]
+      },
+      {
+        "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/njurundahallen",
         "title": "Klädskåp och familjerelax i Njurundahallen",
         "selector": "main h1",
         "requiredText": "^Njurundahallen$",
@@ -1980,6 +1999,30 @@
   {
     "id": "stodehuset",
     "visitPages": [
+      {
+        "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset",
+        "title": "Ordinarie tider för motionssim i Stödehuset",
+        "selector": "main button",
+        "requiredText": "^Ordinarie öppettider 24 augusti 2026–31 maj 2027$",
+        "validTo": "2027-05-31",
+        "rules": [
+          {
+            "selector": "#svid12_235b114b198e57425bc5ca85:has(#h-Mandag + ul li:contains('klockan 7:00–9:00 Motionssim')):has(#h-Onsdag + ul li:contains('klockan 7:00–9:00 Motionssim')):has(#h-Fredag + ul li:contains('klockan 7:00–9:00 Motionssim')) #h-Mandag + ul li",
+            "pattern": "^klockan 7:00–9:00 Motionssim$",
+            "text": "Enligt ordinarie schema är det motionssim måndagar, onsdagar och fredagar kl. 07.00–09.00. Lov och helgdagar kan ha annat schema."
+          },
+          {
+            "selector": "#svid12_235b114b198e57425bc5ca85 #h-Onsdag + ul li",
+            "pattern": "^klockan 18:00–19:30 Motionssim[.]$",
+            "text": "Enligt ordinarie schema är det också motionssim onsdag kväll kl. 18.00–19.30."
+          },
+          {
+            "selector": "#svid12_235b114b198e57425bc5ca85 #h-Sondag + ul li",
+            "pattern": "^klockan 9[.]00–11[.]00: Motionssim$",
+            "text": "Enligt ordinarie schema är det motionssim söndagar kl. 09.00–11.00."
+          }
+        ]
+      },
       {
         "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/stodehuset",
         "title": "Avgiftsfritt bad för pensionärer under säsongen",
