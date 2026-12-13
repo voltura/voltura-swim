@@ -2909,7 +2909,47 @@ function parseSalaSwim($, venue, source, today, calendar, previous) {
   return { hours, exceptions, ...(winter?.retained && previous?.sources.hours && { hoursSource: previous.sources.hours }) };
 }
 
-function parseBorgholmHours($, venue, source, today) {
+function borgholmLapAccess(windows, publicBath) {
+  if (windows === null) return null;
+  return windows.flatMap(window=>{
+    const clips=[...(publicBath??[])].flatMap(({start,end})=>[start,end]).filter(t=>t>window.start && t<window.end);
+    const turns=[...new Set([window.start,...clips,window.end])].sort((a,b)=>a-b);
+    return turns.slice(0,-1).map((start,index)=>{
+      const end=turns[index+1];
+      const isPublic=publicBath?.some(x=>x.start<=start && x.end>=end);
+      return {...window,start,end,...(!isPublic && {restricted:true,note:"Endast för dig över 16 år"})};
+    });
+  });
+}
+
+function applyBorgholmLapAccess($, hours, exceptions, previous) {
+  const policies=lines($,$("main p,.wp-site-blocks p"));
+  const age=policies.some(text=>/Motionssimmet är öppet enligt informationen nedan.*Endast för dig över 16 år[!.]?$/iu.test(text));
+  const shared=policies.some(text=>/^När det är bad & lek är det enbart två banor öppen för motionssim[.]$/iu.test(text));
+  const bath=hours.find(g=>g.label==="Bad och lek"), lap=hours.find(g=>g.label==="Motionssim");
+  if (!age && !shared) {
+    if (previous?.hours?.some(g=>g.label==="Motionssim" && g.week.some(w=>w?.some(x=>x.restricted)))) {
+      throw Error("Missing previously verified Borgholm age gate");
+    }
+    return;
+  }
+  if (!age || !shared || !bath || !lap) throw Error("Ambiguous Borgholm pool access rules");
+  const ordinaryLap=lap.week;
+  const dates=new Set(exceptions.filter(x=>[lap.label,bath.label].includes(x.label)).map(x=>x.from));
+  for (const date of dates) {
+    const currentLap=exceptions.find(x=>x.label===lap.label && x.from===date);
+    const currentBath=exceptions.find(x=>x.label===bath.label && x.from===date);
+    const i=weekday(date);
+    const windows=currentLap?.intervals ?? ordinaryLap[i];
+    const accessible=currentBath?.intervals ?? bath.week[i];
+    const revised=borgholmLapAccess(windows,accessible);
+    if (currentLap) currentLap.intervals=revised;
+    else if (revised!==null) addOverride(exceptions,lap,date,revised);
+  }
+  lap.week=ordinaryLap.map((windows,day)=>borgholmLapAccess(windows,bath.week[day]));
+}
+
+function parseBorgholmHours($, venue, source, today, _support, previous) {
   const exceptions = [];
   const hours = venue.groups.map(group => {
     const tables = $("h3").filter((_, node) => normal($(node).text()) === group.heading).first()
@@ -2932,6 +2972,7 @@ function parseBorgholmHours($, venue, source, today) {
     });
     return schedule;
   });
+  if (venue.id==="borgholms-badhus") applyBorgholmLapAccess($,hours,exceptions,previous);
   return { hours, exceptions };
 }
 
