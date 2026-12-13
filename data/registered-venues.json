@@ -20483,6 +20483,10 @@
   },
   {
     "id": "fagerstahallen",
+    "visitPages": [
+      {"url":"https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/tillganglighet","title":"Tillgängliga omklädningsrum och ledsagare i Fagerstahallen","selector":"main p","rules":[{"pattern":"Vi har två enskilda omklädningsrum som är tillgänglighetsanpassade och utrustade med duschrullstolar","text":"Fagerstahallen har två enskilda tillgängliga omklädningsrum med duschrullstolar."},{"pattern":"För privatpersoner kan rummen bokas max en vecka framåt.*Bokning sker alltid genom Fagerstahallens reception","text":"Enskilda tillgängliga omklädningsrum bokas högst en vecka i förväg via receptionen."},{"pattern":"Medföljande ledsagare eller assistenter till en person med behov går in utan kostnad","text":"En medföljande ledsagare eller assistent går in utan kostnad."}]},
+      {"url":"https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/simhall#h-Inomhusbadet","title":"Knattelandet i Fagerstahallen","selector":"main p","rules":[{"pattern":"Vår plaskbassäng som vi även kallar för Knattelandet.*Här finns två mindre rutschkanor samt krokodilfigurer som sprutar vatten","text":"Knattelandets plaskbassäng har två små rutschkanor och sprutande krokodilfigurer."}]}
+    ],
     "amenitiesPages": [
       {
         "url": "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/sportcafeet",
@@ -20594,6 +20598,9 @@
   },
   {
     "id": "fagerstahallen-utebad",
+    "visitPages": [
+      {"url":"https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/simhall#h-Utomhusbadet","title":"Bassängdjup och hopp på Fagerstahallens utebad","selector":"main p","rules":[{"pattern":"Vår största bassäng är lämplig för lek, motion och simundervisning[.] Bassängen har ett djup som varierar mellan 1,2[-–]1,8 meter","text":"Utebadets 50-metersbassäng är 1,2–1,8 m djup."},{"pattern":"Bassängen har 1- och 3-meterssvikter samt ett hopptorn på 5 meter","text":"Utebadets hoppbassäng har enmeters- och tremeterssvikt samt femmetershopptorn."}]}
+    ],
     "amenitiesPages": [
       {
         "url": "https://fagersta.se/uppleva--gora/idrottshallar-lokaler-och-anlaggningar/fagerstahallen/sportcafeet",
