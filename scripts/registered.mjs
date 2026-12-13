@@ -6052,7 +6052,7 @@ function parseHolidayClubAre($, _venue, source) {
   return { hours };
 }
 
-function parseKockumSwim($, _venue, source, today) {
+function parseKockumSwim($, venue, source, today, calendar, previous) {
   const openingHeading = heading($, "^Öppettider kommande sju dagar$");
   const aquaHeading = heading($, "^Tider vattengympa$");
   const schedule = title => tableRows($, title.closest(".rc__main").find("table").first())
@@ -6084,7 +6084,28 @@ function parseKockumSwim($, _venue, source, today) {
     addOverride(exceptions, entry, date, available(30));
     addOverride(exceptions, swim, date, available(0));
   }
-  return { hours: [entry, swim], exceptions };
+  const notices = [];
+  const calendarUrl = "https://kockumfritid.se/information/infor-ditt-besok/";
+  if (venue.hoursCalendarUrl === calendarUrl && today <= "2026-12-31") {
+    const dates = [["Julafton", "2026-12-24"], ["Juldagen", "2026-12-25"], ["Nyårsafton", "2026-12-31"]];
+    const announcement = "Anläggningen är stängd.";
+    const edition = calendar && calendar('.et_pb_text_inner > h1').filter((_, x) => normal(calendar(x).text()) === "2026");
+    const valid = calendar && calendar('link[rel="canonical"]').attr("href") === calendarUrl && edition.length === 1;
+    const rows = valid ? lines(calendar, edition.parent()) : [];
+    for (const [label, date] of dates) {
+      if (date < today) continue;
+      const row = rows.some(value => value === label + " Stängt");
+      const retained = !calendar && previous?.notices?.some(x => x.url === calendarUrl && x.from === date && x.to === date && x.text === announcement);
+      if (!row && !retained) continue;
+      for (const scope of [entry, swim]) {
+        const prior = exceptions.find(x => x.label === scope.label && x.kind === scope.kind && x.from === date);
+        if (prior) prior.intervals = [];
+        else addOverride(exceptions, scope, date, []);
+      }
+      notices.push({ from: date, to: date, url: calendarUrl, text: announcement });
+    }
+  }
+  return { hours: [entry, swim], exceptions, notices };
 }
 
 function parseAquasundOpenSwim($, _venue, source) {

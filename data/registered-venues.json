@@ -17601,6 +17601,7 @@
     "operator": "Kockum Fritid",
     "directory": "https://malmo.se/Malmonyckeln/Simning-och-ishall.html",
     "id": "kockum-fritid-simhall",
+    "hoursCalendarUrl": "https://kockumfritid.se/information/infor-ditt-besok/",
     "name": "Kockum Fritid simhall",
     "format": "datedKockumSwim",
     "url": "https://kockumfritid.se/aktiviteter/simhall/",
