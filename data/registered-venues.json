@@ -2461,7 +2461,11 @@
             "text": "Spaavdelningen har egen entrébiljett som också ger tillträde till äventyrsbadet och simhallen under deras öppettider."
           },
           {"selector":"main #svid12_3ad16b21a01f618d7413cc p","pattern":"Efter kl[.]? 09[.:]30 stänger vi dagens biljettbokning, övriga biljetter säljer vi på drop-in i mån av plats[.]","text":"Webbokning för dagens äventyrsbad stänger kl. 09.30. Därefter gäller drop-in i mån av plats."},
-          {"selector":"main #svid12_3ad16b21a01f618d7413e0 p","pattern":"Efter kl[.]? 09[.:]30 stänger vi dagens biljettbokning, övriga biljetter säljer vi på drop-in i mån av plats[.]","text":"Webbokning för dagens spabesök stänger kl. 09.30. Därefter gäller drop-in i mån av plats."}
+          {"selector":"main #svid12_3ad16b21a01f618d7413e0 p","pattern":"Efter kl[.]? 09[.:]30 stänger vi dagens biljettbokning, övriga biljetter säljer vi på drop-in i mån av plats[.]","text":"Webbokning för dagens spabesök stänger kl. 09.30. Därefter gäller drop-in i mån av plats."},
+          {"selector":"main .sv-row:has(h2#h-Spa) .sv-collapsible-content:has(>h3#h-MandagTorsdag-0) table tr:has(>th[scope=col]:contains('Vuxen')):first-child","pattern":"^Vuxen \\(18[-–]65 år\\)[.]+\\s*\\d{2}[.:]\\d{2}\\s*[-–]\\s*\\d{2}[.:]\\d{2}\\s*375:-$","text":"Ordinarie spaentré måndag–torsdag: 375 kr för 18–65 år."},
+          {"selector":"main .sv-row:has(h2#h-Spa) .sv-collapsible-content:has(>h3#h-Fredag-0) table tr:has(>th[scope=col]:contains('Vuxen')):first-child","pattern":"^Vuxen 18[+]\\s*[.]+\\s*\\d{2}[.:]\\d{2}\\s*[-–]\\s*\\d{2}[.:]\\d{2}\\s*475:-$","text":"Ordinarie spaentré fredag: 475 kr från 18 år."},
+          {"selector":"main .sv-row:has(h2#h-Spa) .sv-collapsible-content:has(>h3#h-Lordag) table tr:has(>th[scope=col]:contains('Vuxen')):first-child","pattern":"^Vuxen 18[+]\\s*[.]+\\s*\\d{2}[.:]\\d{2}\\s*[-–]\\s*\\d{2}[.:]\\d{2}\\s*475:-$","text":"Ordinarie spaentré lördag: 475 kr från 18 år."},
+          {"selector":"main .sv-row:has(h2#h-Spa) .sv-collapsible-content:has(>h3#h-Sondag) table tr:has(>th[scope=col]:contains('Vuxen')):first-child","pattern":"^Vuxen 18[+]\\s*[.]+\\s*\\d{2}[.:]\\d{2}\\s*[-–]\\s*\\d{2}[.:]\\d{2}\\s*375:-$","text":"Ordinarie spaentré söndag: 375 kr från 18 år."}
         ]
       },
       {
