@@ -766,7 +766,20 @@
   },
   {
     "id": "duveholmshallens-simhall",
-    "visitPages": [
+    "visitPages": [{
+      "url": "https://www.katrineholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/sportcentrum-anlaggningar-och-hallar/simhallen.html#h-Lillaundervisningsbassangen",
+      "title": "Lilla undervisningsbassängens simskola",
+      "selector": "#h-Lillaundervisningsbassangen + p",
+      "requiredText": "^Den lilla undervisningsbassängen används för simskola under dessa tider[.] Övrig tid och på lovdagar är den tillgänglig för allmänheten[.]$",
+      "rules": [
+        {
+          "selector": "#h-Lillaundervisningsbassangen + p + ul > li",
+          "lineCount": 4,
+          "pattern": "^Tisdagar klockan 08[.]30-17 Onsdagar klockan 08[.]30-17 Torsdagar klockan 08[.]30-19 Fredagar klockan 08[.]30-14$",
+          "text": "Lilla undervisningsbassängen är reserverad för simskola tisdag och onsdag 08.30–17.00, torsdag 08.30–19.00 och fredag 08.30–14.00. Övrig tid och under skollov får allmänheten använda den när simhallen är öppen."
+        }
+      ]
+    },
       {
         "url": "https://www.katrineholm.se/kommun-och-politik/sa-arbetar-kommunen/tillganglighet.html#h-Duveholmshallen",
         "title": "Tillgänglighet på Duveholmshallen",
@@ -4448,6 +4461,22 @@
       }
     ],
     "poolDetailsFormat": "ekero",
+    "visitPages": [{
+      "url": "https://www.ekero.se/uppleva-gora/badhuset/oppettider-i-ekero-badhuset",
+      "title": "Bassängstädning i Ekerö badhus",
+      "rules": [
+        {
+          "selector": "#h-Stadningibadhuset ~ p:contains('Multi- och undervisningsbassängen städas')",
+          "pattern": "^Multi- och undervisningsbassängen städas på måndagar mellan klockan 06[.]00\\s*[–-]\\s*08[.]30 och är då stängda för besökare[.]?$",
+          "text": "Multi- och undervisningsbassängen är stängd för städning på måndagar 06.00–08.30. Det gäller inte övriga bassänger."
+        },
+        {
+          "selector": "#h-Stadningibadhuset ~ p:contains('Flexomklädningsrummen städas')",
+          "pattern": "^Flexomklädningsrummen städas varje tisdag och är öppet men med begränsad tillgång[.]$",
+          "text": "Flexomklädningsrummen är öppna med begränsad tillgång på tisdagar när de städas."
+        }
+      ]
+    }],
     "name": "Ekerö badhus",
     "municipalityCode": "0125",
     "operator": "Ekerö kommun",
