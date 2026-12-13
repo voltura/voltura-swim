@@ -40613,6 +40613,19 @@
     },
     "visitPages": [
       {
+        "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen.html",
+        "title": "Badkort vid badentré",
+        "selector": "main p:contains('För att bada på våra badhus behöver du ett badkort')",
+        "requiredText": "^För att bada på våra badhus behöver du ett badkort[.] För dig som inte har ett badkort att ladda tillkommer en avgift för ett kort[.]",
+        "rules": [
+          {
+            "selector": "main table:has(caption:contains('Avgift Badkort')) tr",
+            "pattern": "^Badkort i plast [(]nytt[)]\\s*50 kronor$",
+            "text": "Badkort krävs. Om du inte redan har ett kort kostar ett nytt 50 kr, utöver badentrén."
+          }
+        ]
+      },
+      {
         "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Delsbo-simhall.html",
         "title": "Bassängfakta för Delsbo simhall",
         "rules": [
@@ -40810,6 +40823,19 @@
     },
     "visitPages": [
       {
+        "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen.html",
+        "title": "Badkort vid badentré",
+        "selector": "main p:contains('För att bada på våra badhus behöver du ett badkort')",
+        "requiredText": "^För att bada på våra badhus behöver du ett badkort[.] För dig som inte har ett badkort att ladda tillkommer en avgift för ett kort[.]",
+        "rules": [
+          {
+            "selector": "main table:has(caption:contains('Avgift Badkort')) tr",
+            "pattern": "^Badkort i plast [(]nytt[)]\\s*50 kronor$",
+            "text": "Badkort krävs. Om du inte redan har ett kort kostar ett nytt 50 kr, utöver badentrén."
+          }
+        ]
+      },
+      {
         "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Hudik-bad--relax.html",
         "title": "Bokning av tillgängligt omklädningsrum",
         "rules": [
@@ -40870,6 +40896,19 @@
       }
     ],
     "visitPages": [
+      {
+        "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen.html",
+        "title": "Badkort vid badentré",
+        "selector": "main p:contains('För att bada på våra badhus behöver du ett badkort')",
+        "requiredText": "^För att bada på våra badhus behöver du ett badkort[.] För dig som inte har ett badkort att ladda tillkommer en avgift för ett kort[.]",
+        "rules": [
+          {
+            "selector": "main table:has(caption:contains('Avgift Badkort')) tr",
+            "pattern": "^Badkort i plast [(]nytt[)]\\s*50 kronor$",
+            "text": "Badkort krävs. Om du inte redan har ett kort kostar ett nytt 50 kr, utöver badentrén."
+          }
+        ]
+      },
       {
         "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Iggesunds-badhus.html",
         "title": "Ordinarie öppettider för Iggesunds badhus",

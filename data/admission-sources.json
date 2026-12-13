@@ -1031,7 +1031,16 @@
       "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen.html",
       "title": "Priser och badentré",
       "prices": true,
-      "caption": "Badentré"
+      "caption": "Badentré",
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen/Taxor-och-avgifter-for-badhusen-2027.html",
+      "title": "Priser och badentré från januari 2027",
+      "prices": true,
+      "caption": "Badentré",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
     }
   ],
   "delsbo-utebad": [
@@ -2437,7 +2446,16 @@
       "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen.html",
       "title": "Priser och badentré",
       "prices": true,
-      "caption": "Badentré"
+      "caption": "Badentré",
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen/Taxor-och-avgifter-for-badhusen-2027.html",
+      "title": "Priser och badentré från januari 2027",
+      "prices": true,
+      "caption": "Badentré",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
     }
   ],
   "husbybadet": [
@@ -2487,7 +2505,16 @@
       "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen.html",
       "title": "Priser och badentré",
       "prices": true,
-      "caption": "Badentré"
+      "caption": "Badentré",
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen/Taxor-och-avgifter-for-badhusen-2027.html",
+      "title": "Priser och badentré från januari 2027",
+      "prices": true,
+      "caption": "Badentré",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
     }
   ],
   "iksu-spa": [
@@ -4872,7 +4899,15 @@
   "skultunabadet": [
     {
       "url": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/skultunabadet.html",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré 2026",
+      "selector": "main .sv-text-portlet-content:has(h3#h-Entreavgifter)",
+      "heading": "Entréavgifter",
+      "editionHeading": "^Öppettider (20\\d{2})$",
+      "rows": "li,p",
+      "prices": true,
+      "validTo": "2026-12-31",
+      "priceRows": "^(?:0\\s*-\\s*4 år: gratis|5 år och uppåt: \\d+ kronor(?: \\(10-kort kostar \\d+ kr\\))?)$",
+      "terms": "^(?:Vi tar Swish och kort men inte kontanter|Åldersgränsen för badet är 12 år utan sällskap av vuxen\\.)$"
     }
   ],
   "skytteholm-nordic-spa": [
