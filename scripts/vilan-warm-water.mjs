@@ -1,7 +1,7 @@
 import { load } from "cheerio";
 import { addDays, noticeApplies, weekday } from "../src/availability.ts";
 import { normal } from "./stockholm.mjs";
-import { emptyWeek, makeGroup, poolHoursWithin } from "./swedish-timetable.mjs";
+import { poolHoursWithin } from "./swedish-timetable.mjs";
 
 export const vilanWarmLink = "https://www.skara.se/vilansfritidsomrade/badhus/allmanhetenstidivarmbassangen.1403.html";
 export const vilanWarmExport = "https://exportservice.actorsmartbook.se/ExportGridStyle.aspx?com=2aace880-3ada-4894-9a54-a77c6e6f2258&con=f5fb74e3-9e35-487e-a902-2dd153762c5b";
@@ -56,22 +56,26 @@ export async function collectVilanWarmHours(section, previous, today, stamp, fet
     return $("main a[href]").toArray().some(node => $(node).attr("href") === vilanWarmExport);
   });
   const found = current === true ? await trySource(vilanWarmExport, async () => parseVilanWarmExport(await fetchOfficial(vilanWarmExport))) : undefined;
-  const old = previous?.hours.find(g => g.label === label && g.kind === "swim" && g.source?.url === vilanWarmExport);
+  const old = previous?.schedules.find(schedule => schedule.url === vilanWarmExport && schedule.checkedAt);
+  section.schedules = section.schedules.filter(schedule => schedule.url !== vilanWarmExport);
   if (current === false || !found && !old) return;
-  const candidates = found ?? new Map(previous.exceptions.filter(e => e.label === label && e.kind === "swim" && e.from === e.to)
-    .map(e => [e.from, e.intervals ?? []]));
-  const source = found ? { url: vilanWarmExport, checkedAt: stamp } : old.source;
-  const through = addDays(today, 30), notes = [];
+  const candidates = found ?? new Map();
+  if (!found) for (const window of old.windows ?? []) {
+    const { date, start, end, activities } = window;
+    candidates.set(date, [...candidates.get(date) ?? [], { start, end, note: activities[0] }]);
+  }
+  const checkedAt = found ? stamp : old.checkedAt;
+  const through = addDays(today, 30), windows = [];
   for (const [date, intervals] of [...candidates].sort(([a], [b]) => a.localeCompare(b))) {
     if (date < today || date > through || section.closure && noticeApplies(section.closure, date)) continue;
     const base = section.exceptions.filter(e => e.label === primary && e.kind === "swim" && e.from === date && e.to === date);
     if (base.length !== 1 || !base[0].intervals?.length || base[0].unconfirmed) continue;
     const bounded = poolHoursWithin(intervals, base[0].intervals).sort((a, b) => a.start - b.start);
-    if (bounded.length) notes.push({ from: date, to: date, label, kind: "swim", intervals: bounded });
+    windows.push(...bounded.map(({ start, end, note }) => ({ date, start, end, publicLanes: null, activities: note ? [note] : [] })));
   }
-  if (!notes.length) return;
-  const group = makeGroup({ label, kind: "swim", poolKind: "teaching", poolName: label }, emptyWeek(), source);
-  section.hours = [...section.hours.filter(item => item.label !== label || item.kind !== "swim"), group];
-  section.exceptions = [...section.exceptions.filter(item => item.label !== label || item.kind !== "swim"), ...notes];
+  if (!windows.length) return;
+  // This supplementary programme can help visitors plan a session, but cannot open the venue or certify a walk-up gate.
+  section.schedules.push({ title: "Varmbassängens tider", url: vilanWarmExport, checkedAt,
+    from: windows[0].date, to: windows.at(-1).date, windows });
 }
 

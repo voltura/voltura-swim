@@ -21,7 +21,7 @@ const fixture = () => ({ id: "vilanbadet", sources: { hours: source }, pools: [{
   exceptions: [
     { from: "2026-12-15", to: "2026-12-15", label: primary, kind: "swim", intervals: [{ start: 390, end: 1200 }] },
     { from: "2026-12-24", to: "2026-12-24", label: primary, kind: "swim", intervals: [] },
-  ], holidays: [], notices: [] });
+  ], holidays: [], notices: [], schedules: [] });
 const use = async (url, fn) => { assert.ok([vilanWarmLink, vilanWarmExport].includes(url)); try { return await fn(); } catch { return undefined; } };
 const fetcher = async url => url === vilanWarmLink ? official : grid;
 
@@ -29,15 +29,19 @@ test("Vilanbadet retains distinct depths and restrictions without opening the wh
   const section = fixture();
   const ordinary = { id: section.id, sections: [structuredClone(section)] };
   await collectVilanWarmHours(section, undefined, date, stamp, fetcher, use);
-  const scope = section.hours.find(g => g.label === "Varmbassäng");
-  const extra = section.exceptions.filter(e => e.label === "Varmbassäng");
-  assert.equal(scope?.poolName, "Varmbassäng");
-  assert.deepEqual(scope.source, { url: vilanWarmExport, checkedAt: stamp });
-  assert.equal(extra.length, 1);
-  assert.deepEqual(extra[0].intervals.map(w => [w.start, w.end, w.restricted === true]), [[390, 540, false], [540, 1065, false],
-    [1065, 1095, true], [1095, 1200, true]]);
-  assert.ok(extra[0].intervals[0].note.endsWith("130 cm"));
-  assert.ok(extra[0].intervals[1].note.endsWith("80 cm"));
+  const [scope] = section.schedules;
+  assert.equal(section.hours.length, 1);
+  assert.deepEqual({ url: scope.url, checkedAt: scope.checkedAt }, { url: vilanWarmExport, checkedAt: stamp });
+  assert.equal(scope.from, "2026-12-15");
+  assert.equal(scope.to, "2026-12-15");
+  assert.deepEqual(scope.windows.map(w => [w.date, w.start, w.end, w.publicLanes]), [
+    ["2026-12-15", 390, 540, null], ["2026-12-15", 540, 1065, null],
+    ["2026-12-15", 1065, 1095, null], ["2026-12-15", 1095, 1200, null],
+  ]);
+  assert.ok(scope.windows[0].activities[0].endsWith("130 cm"));
+  assert.ok(scope.windows[1].activities[0].endsWith("80 cm"));
+  assert.ok(scope.windows[2].activities[0].includes("ledsagare"));
+  assert.ok(scope.windows[3].activities[0].includes("från 16 år"));
   const at = { date: "2026-12-15", minute: 1170 };
   assert.deepEqual(availability({ id: section.id, sections: [section] }, new Date(stamp), true, [section], at),
     availability(ordinary, new Date(stamp), true, ordinary.sections, at));
@@ -52,9 +56,9 @@ test("Vilanbadet rejects foreign facilities, wrong dates and ambiguous access; o
   const fail = fixture();
   await collectVilanWarmHours(fail, prior, "2026-12-14", "2026-12-14T12:00:00Z",
     async url => { if (url === vilanWarmExport) throw Error("offline"); return official; }, use);
-  assert.deepEqual(fail.hours[1]?.source, prior.hours[1].source);
+  assert.deepEqual(fail.schedules[0], prior.schedules[0]);
   const unlinked = fixture();
   await collectVilanWarmHours(unlinked, prior, date, stamp, async () => official.replace("exportservice.", "www."), use);
-  assert.equal(unlinked.hours.length, 1);
+  assert.equal(unlinked.schedules.length, 0);
 });
 
