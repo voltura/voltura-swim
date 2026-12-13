@@ -68617,6 +68617,11 @@
         "requiredText": "^ROOFTOP POOL$",
         "rules": [
           {
+            "selector": "h3:contains(\"Finns det handdukar och badrock?\") + p",
+            "pattern": "^På hotellrummet finns poolhanddukar under sommarhalvåret\\. I samtliga av våra rum finns det även badrock.*För övriga gäster går det bra att låna badtoffla i receptionen eller på vån 6, utanför rooftop\\.$",
+            "text": "Alla hotellrum har badrock och under sommarhalvåret finns poolhanddukar på rummet. Badtofflor finns i Superior- och Deluxerum eller att låna i receptionen och på våning 6."
+          },
+          {
             "selector": "h3:contains(\"Får barn vistas i poolen?\") + p",
             "pattern": "Barn är välkomna att bada i poolen varje dag fram till kl[.] 12[.]00[.] Därefter gäller 16-årsgräns[.]$",
             "text": "För hotellgäster gäller normalt 16-årsgräns i poolen efter kl. 12.00."
