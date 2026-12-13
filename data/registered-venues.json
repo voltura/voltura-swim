@@ -32051,6 +32051,24 @@
     "id": "halsans-hus-aseda",
     "visitPages": [
       {
+        "url": "https://halsans-hus.com/simhall",
+        "title": "Simkunnighet och tillsyn på Hälsans Hus i Åseda",
+        "selector": "html:has(meta[property='og:title'][content='Simhall']) h2",
+        "requiredText": "^Vår simhall$",
+        "rules": [
+          {
+            "selector": "p:contains('Simkunnigt barn (200m)')",
+            "pattern": "^\\*Simkunnigt barn \\(200m\\), under 12 år bevakas av ansvarig, simkunnig vuxen\\.$",
+            "text": "Simkunniga barn under 12 år ska hållas under uppsikt av en simkunnig vuxen. Här räknas 200 meters simning som simkunnighet."
+          },
+          {
+            "selector": "p:contains('livräddningsutbildad personal'):contains('aktiv badvaktning')",
+            "pattern": "^Dock är badanläggningen helt utan aktiv badvaktning[.]$",
+            "text": "Personalen är livräddningsutbildad, men simhallen har ingen aktiv badbevakning."
+          }
+        ]
+      },
+      {
         "url": "https://halsans-hus.com/vattengympa",
         "title": "Vattenträning i Hälsans Hus rehabbassäng",
         "rules": [
