@@ -452,27 +452,26 @@
       }
     },
     {
-      "url": "https://arjeplog.se/wp-content/uploads/se/2026/11/nya-taxor-fran-2027-01-01.pdf#page=1",
-      "title": "Ändrade badavgifter från 2027",
+      "url": "https://arjeplog.se/wp-content/uploads/se/2026/12/taxor-2027-sammanstallning-alla-faststallda.pdf#page=11",
+      "title": "Badentré och avgifter 2027",
       "prices": true,
       "advertisedAt": "https://arjeplog.se/kommun-och-politik/ekonomi-och-budget/taxor-och-avgifter/",
       "format": "pdf",
       "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
       "pdfTable": {
-        "page": 1,
-        "start": "Avdelning: Utbildning- och kultur",
-        "end": "Avdelning: Samhällsbyggnad",
+        "page": 11,
         "labelX": [
-          49,
-          56
+          125,
+          128
         ],
         "amountX": [
-          435,
-          450
+          518,
+          521
         ],
-        "count": 1,
-        "labels": "^Pensionärer bad, studerande - per gång$",
-        "context": "^Kultur och Fritid$"
+        "count": 3,
+        "labels": "^(?:(?:Vuxna|Barn), per gång|Pensionärer, studerande - per gång)$",
+        "context": "^Simhall$"
       }
     }
   ],
@@ -4734,7 +4733,7 @@
       "prices": true,
       "caption": "Engångsentré bad",
       "rows": "tr",
-      "priceRows": "^(?:Barn|Ungdom|Vuxen|Pensionär|Familj)\\b"
+      "priceRows": "^(?:Barn|Ungdom|Vuxen|Pensionär|Familj|Minifamilj)\\b"
     }
   ],
   "pepparrotsbadet": [
