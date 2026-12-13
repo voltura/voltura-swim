@@ -8260,6 +8260,21 @@
         "title": "Separat gym",
         "selector": "#utbud li",
         "rules": [{"pattern": "^Gym$", "text": "Gymmet drivs separat. Egen gymentré eller medlemskap krävs."}]
+      },
+      {
+        "url": "https://vargarda.se/fritid-natur-och-kultur/simhall---badet/om-badet-simhallen.html",
+        "title": "Bassäng och sista insläpp i Vårgårda",
+        "selector": "main p, main li, main td, article p",
+        "rules": [
+          {
+            "pattern": "16,5 meter lång, 8 meter bred och som djupast 1,40 meter",
+            "text": "Stora bassängen är 16,5 × 8 meter och som djupast 1,40 meter."
+          },
+          {
+            "pattern": "Kassan stänger 60 minuter före, och bassängen stänger 30 minuter före simhallens stängningstid",
+            "text": "Kassan stänger 60 minuter före simhallen. Bassängen stänger 30 minuter före simhallen."
+          }
+        ]
       }
     ],
     "amenitiesPages": [
@@ -9589,6 +9604,7 @@
   },
   {
     "id": "sports-club-vallentuna",
+    "visitPages": [{"url":"https://sportsclubvallentuna.se/vart-utbud/simhall/","title":"Bassänger på Sports Club Vallentuna","selector":"main p, main li, main td, article p","rules":[{"pattern":"Stora bassängen:.*25×12,5 meter.*120[-–]180cm djup","text":"Stora bassängen är 25 × 12,5 meter och 1,2–1,8 meter djup."},{"pattern":"Lilla bassängen:.*12×6 meter.*130[-–]150cm djup","text":"Lilla bassängen är 12 × 6 meter och 1,3–1,5 meter djup."},{"pattern":"Bubbelpoolen: För max 9 personer","text":"Bubbelpoolen rymmer högst nio personer."}]}],
     "amenitiesPage": {
       "url": "https://sportsclubvallentuna.se/om-oss/",
       "keys": ["sauna"],
@@ -15058,7 +15074,19 @@
           "text": "Träningsbassängen på Arena Oskarshamn har reglerbart djup från 0 till 1,8 meter."
         }
       ]
-    }],
+    },
+      {
+        "url": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/entrebokning-helg/",
+        "title": "Frivilligt förköp på Arena Oskarshamn",
+        "selector": "main p, main li, main td, article p",
+        "rules": [
+          {
+            "pattern": "Du kan köpa din entrébiljett när du kommer till simhallen",
+            "text": "Förbokning är frivillig. Du kan också köpa entré på plats."
+          }
+        ]
+      }
+    ],
     "contactUrl": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/",
     "contactSelector": ".main-contact-body p:has(a[href*=\"simhallen@\"])",
     "name": "Arena Oskarshamn simhall",
@@ -17927,6 +17955,17 @@
             "text": "Säg till i receptionen om du behöver det särskilda omklädningsrummet. Där finns en enskild dusch och förvaringsskåp."
           }
         ]
+      },
+      {
+        "url": "https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter/utbud/simhall",
+        "title": "Bassänger och besöksregler på Örnahallen",
+        "selector": "main p, main li, main td, article p",
+        "rules": [
+          {
+            "pattern": "200 meter varav 50 meter på rygg",
+            "text": "För att bada utan vuxen ska du kunna simma 200 meter, varav 50 meter på rygg, och uppfylla simhallens åldersregel."
+          }
+        ]
       }
     ],
     "amenitiesPage": {
@@ -20264,6 +20303,7 @@
   },
   {
     "id": "stenungsund-arena",
+    "visitPages": [{"url":"https://www.stenungsund.se/arenan/stenungsund-arena/simhall/vara-bassanger","title":"Bassängmått på Stenungsund Arena","selector":"main p, main li, main td, article p","rules":[{"pattern":"Djup: Botten är höj- och sänkbar, djupet kan därför variera[.] Standard djup är 100 cm","text":"Lilla bassängen har höj- och sänkbar botten. Standarddjupet är 100 cm."}]}],
     "amenitiesPages": [{
       "url": "https://www.stenungsund.se/arenan/stenungsund-arena/om-stenungsund-arena/oppettider-stenungsund-arena",
       "keys": ["cafe"],
@@ -20587,6 +20627,7 @@
   },
   {
     "id": "tranemo-simhall",
+    "visitPages": [{"url":"https://tranemo.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallen","title":"Besöksregler i Tranemo simhall","selector":"main p, main li, main td, article p","rules":[{"pattern":"Barn och ungdomar under 18 år som ej är i sällskap med vuxen ska vara uppe ur bassängerna minst 30 minuter innan stängning","text":"Besökare under 18 år utan vuxen ska gå upp ur bassängerna minst 30 minuter före stängning."}]}],
     "amenitiesPage": {
       "url": "https://tranemo.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallen",
       "keys": ["cafe"],
@@ -24983,6 +25024,7 @@
   },
   {
     "id": "bromolla-simhall",
+    "visitPages": [{"url":"https://www.bromolla.se/uppleva-och-gora/fritid/simhallen/bassang-och-bastu/","title":"Bassänger och bastu i Bromölla","selector":"main p, main li, main td, article p","rules":[{"pattern":"Tre banor är reserverade för motionssimning utom på fredagar","text":"Under ordinarie schema är tre banor reserverade för motionssim utom på fredagar. Lovschemat kan avvika."},{"pattern":"6 meter lång vattenrutschbana.*Djupet varierar mellan 20 och 90 cm","text":"Barnäventyret har en sex meter lång rutschkana och är 20–90 cm djupt."}]}],
     "amenitiesPages": [
       {
         "url": "https://www.bromolla.se/uppleva-och-gora/fritid/simhallen/",
@@ -44025,6 +44067,7 @@
   },
   {
     "id": "freja-bad-gym",
+    "visitPages": [{"url":"https://www.gnesta.se/kulturfritid/frejabadgym/varabassanger.4.461d20c314f87f52c96894.html","title":"Bassängdjup på Freja Bad & Gym","selector":"main p, main li, main td, article p","rules":[{"pattern":"För de minsta barnen [(]0[–-]4 år[)].*Maxdjup: 32 cm","text":"Barnbadet för 0–4 år är högst 32 cm djupt."},{"pattern":"stora motionsbassäng är mellan 1,3 och 2,1 meter djup","text":"Motionsbassängen är 1,3–2,1 meter djup."},{"pattern":"Djupet kan justeras mellan 0 och 160 cm[.] Plattform för bassängrullstol finns","text":"Undervisningsbassängen har ställbart djup 0–160 cm och plattform för bassängrullstol."}]}],
     "amenitiesPages": [
       {
         "url": "https://www.gnesta.se/kulturfritid/frejabadgym/shopochcafe.4.13b5260615878b2eccc5bc79.html",
@@ -60031,6 +60074,25 @@
             "selector": ".entry-content p, .entry-content li, main p, main li",
             "pattern": "^Åldersgräns 15 år[.]?$",
             "text": "Dagspa har 15-årsgräns."
+          }
+        ]
+      },
+      {
+        "url": "https://spa.hogbygard.se/bra-att-veta/",
+        "title": "Åldersgräns och resa till Högby spa",
+        "selector": "main p, main li, main td, article p",
+        "rules": [
+          {
+            "pattern": "Vi har en åldersgräns i spat på 15 år",
+            "text": "Spa från 15 år."
+          },
+          {
+            "pattern": "Under juli och augusti är åldersgränsen 12 år",
+            "text": "Under juli och augusti gäller 12-årsgräns."
+          },
+          {
+            "pattern": "Busshållplatsen heter Högbylyckan",
+            "text": "Busshållplats Högbylyckan ligger cirka 300 meter bort."
           }
         ]
       }

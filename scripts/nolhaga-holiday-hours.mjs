@@ -85,7 +85,7 @@ function scopedWindows(rows) {
 
 export function nolhagaChristmas($, source, today, hours, prior) {
   if (today > last) return [];
-  const title = $("h2").filter((_, x) => /^Öppettider jul \(/u.test(normal($(x).text())));
+  const title = $("h2").filter((_, x) => normal($(x).text()).startsWith("Öppettider jul ("));
   if (!title.length) {
     if (prior?.exceptions?.some(row => row.from >= today && row.from >= first && row.to <= last && row.label === "Mjörn")) {
       throw Error("Missing Nolhaga Christmas timetable");
