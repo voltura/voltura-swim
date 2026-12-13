@@ -17,6 +17,7 @@ export const huovinrinneClosureText =
   "jäivät tauolle 14.12.2025 alkaen; peruskorjauksen arvioidaan valmistuvan " +
   "vuoden 2027 aikana, mutta tarkkaa avauspäivää ei ole vahvistettu.";
 const tourismHost = "retkikohteet.fi";
+const formerSessionNote = "Yleisövuoroja järjestetään ajoittain. Tarkista vuorot ja kulkuohjeet ennen käyntiä.";
 const genericNote = /tarkista ennen käyntiä/iu;
 
 export function huovinrinnePoolUrl(id) {
@@ -64,7 +65,7 @@ export function huovinrinneVisitor(section, source) {
       visit: {
         notes: [
           ...new Set([
-            ...(section.visit?.notes ?? []).filter(note => !genericNote.test(note) &&
+            ...(section.visit?.notes ?? []).filter(note => note !== formerSessionNote && !genericNote.test(note) &&
               !note.includes(tourismHost)),
             huovinrinneClosureText,
           ]),

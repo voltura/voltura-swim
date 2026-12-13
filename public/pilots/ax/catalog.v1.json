@@ -617,6 +617,13 @@
                 "url": "https://www.mariehamn.ax/idrott-och-fritid/mariebad/relaxavdelning",
                 "checkedAt": "2026-12-07T14:42:13.411Z"
               }
+            },
+            "babysim": {
+              "available": true,
+              "source": {
+                "url": "https://www.mariehamn.ax/sites/default/files/attachments/guidedocument/folder-mariebad_web.pdf#page=2",
+                "checkedAt": "2026-12-12T22:14:19.476Z"
+              }
             }
           },
           "sources": {
@@ -1300,6 +1307,32 @@
               "caption": "Vattenrutschbana",
               "cover": false
             }
+          ],
+          "admission": [
+            {
+              "url": "https://folkhalsan.timeworks.fi/shop/sv/products/1",
+              "checkedAt": "2026-12-12T22:14:19.476Z",
+              "title": "Hyra av terapibassängen",
+              "scope": "Bokning av hela bassängen",
+              "prices": [
+                "Standardpris: 59 €."
+              ],
+              "terms": [
+                "Kontrollera passets längd och pris vid bokning."
+              ]
+            },
+            {
+              "url": "https://www.folkhalsan.fi/boka/fodelsedagskalas-och-fest-for-barn",
+              "checkedAt": "2026-12-12T22:14:19.476Z",
+              "title": "Kalassim för barn",
+              "scope": "Kalaspaket, två timmar",
+              "prices": [
+                "75 € för en timme i bassängen och en timme i dagcentret och kabinettet."
+              ],
+              "terms": [
+                "Bokas via receptionen."
+              ]
+            }
           ]
         }
       ]
@@ -1890,6 +1923,22 @@
               "caption": "Utomhuspool",
               "cover": true
             }
+          ],
+          "admission": [
+            {
+              "url": "https://www.karingsund.ax/aktiviteter/bastu-bad-chillax",
+              "checkedAt": "2026-12-12T22:14:19.476Z",
+              "title": "Strandbastu med vedeldad badtunna",
+              "scope": "Privat gruppbokning, två timmar",
+              "prices": [
+                "En bastu och en badtunna (cirka 15 personer): 358 €, därefter 50 € per timme.",
+                "Två bastur och två badtunnor: 560 €, därefter 100 € per timme.",
+                "Två bastur och tre badtunnor: 665 €, därefter 100 € per timme."
+              ],
+              "terms": [
+                "Priserna gäller gruppbokningen och avser inte entré till utomhuspoolerna."
+              ]
+            }
           ]
         }
       ]
@@ -2121,6 +2170,10 @@
             "details": {
               "url": "https://www.pincamp.com/campings/eckero-camping-stugor",
               "checkedAt": "2026-12-11T09:26:50.784Z"
+            },
+            "visit": {
+              "url": "https://www.eckerocamping.ax/aktiviteter-aventyrsgolf-discgolf/",
+              "checkedAt": "2026-12-12T22:24:17.974Z"
             }
           },
           "address": "Skaguddsvägen 24, 22270 Eckerö",
@@ -2169,7 +2222,11 @@
               }
             },
             "accessible": {
-              "available": null
+              "available": true,
+              "source": {
+                "url": "https://www.eckerocamping.ax/camping-husbil-husvagn-talt-med-el-eller-utan-servicehus/",
+                "checkedAt": "2026-12-12T22:15:56.380Z"
+              }
             },
             "relaxArea": {
               "available": null
@@ -2185,7 +2242,9 @@
             "notes": [
               "Här finns två badtunnor utomhus, en vid campingen och en i stugbyn. Båda kan bokas som fristående aktiviteter.",
               "Badtunnorna och elbasturna bokas separat. Välj ett tillgängligt tvåtimmarspass i bokningen.",
-              "Skag Restaurang finns på området. Kontrollera restaurangens öppettider inför besöket."
+              "Skag Restaurang finns på området. Kontrollera restaurangens öppettider inför besöket.",
+              "Campingens servicehus har en tillgänglig toalett och dusch. Kontrollera med campingen om du kan använda servicehuset vid dagsbesök och hur du tar dig i och ur badtunnan.",
+              "Både campingens och stugbyns badtunnor har bokningspass 12.00–14.00, 14.15–16.15, 16.30–18.30, 18.45–20.45 och 21.00–23.00. Kontrollera lediga datum i bokningen och boka minst fyra timmar i förväg."
             ],
             "links": [
               {
@@ -2199,6 +2258,10 @@
               {
                 "title": "Skag Restaurang",
                 "url": "https://www.eckerocamping.ax/restaurang/"
+              },
+              {
+                "url": "https://www.eckerocamping.ax/camping-husbil-husvagn-talt-med-el-eller-utan-servicehus/",
+                "title": "Tillgänglighet i campingens servicehus"
               }
             ]
           },
