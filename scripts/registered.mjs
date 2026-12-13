@@ -9579,10 +9579,11 @@ function parseAvestaTeachingPool($, source) {
   return group;
 }
 
-function moraSwimWindows(text, note) {
+function moraSwimWindows(text, note, assessMoraAge = false) {
   const windows = clockRanges(text);
   if (!windows || !note) return windows;
   const restriction = clockRanges(note)?.[0];
+  const restricted = assessMoraAge && /(?:^|[\s,])åldersgräns\s+16 år(?:$|[\s.,;])/iu.test(note);
   if (!restriction) return windows.map(window => ({ ...window, note }));
   return windows.flatMap(window => {
     const start = Math.max(window.start, restriction.start);
@@ -9590,7 +9591,7 @@ function moraSwimWindows(text, note) {
     if (start >= end) return [window];
     return [
       ...(window.start < start ? [{ start: window.start, end: start }] : []),
-      { start, end, note },
+      { start, end, note, ...(restricted && { restricted: true }) },
       ...(end < window.end ? [{ start: end, end: window.end }] : []),
     ];
   });
@@ -9603,7 +9604,7 @@ function parseMoraSwim($, venue, source, today, calendar) {
     const noteStart = "beskrivning " + day + ":";
     const text = regular.find(row => row.toLowerCase().startsWith(start));
     const note = regular.find(row => row.toLowerCase().startsWith(noteStart));
-    return text ? moraSwimWindows(text.slice(start.length), note?.slice(noteStart.length).trim()) : null;
+    return text ? moraSwimWindows(text.slice(start.length), note?.slice(noteStart.length).trim(), true) : null;
   });
   if (week.some(value => value === null)) throw new Error("Missing Mora pool weekdays");
   const gate = windows => combineSwimWindows(windows.map(({ start, end }) => ({ start, end })))
@@ -9619,7 +9620,7 @@ function parseMoraSwim($, venue, source, today, calendar) {
     if (!days.length) throw new Error("Missing Mora pool calendar");
     for (const [, when, text, note] of days) {
       const date = dateOf(when, today);
-      const windows = moraSwimWindows(text ?? "", note);
+      const windows = moraSwimWindows(text ?? "", note, true);
       if (!date || windows === null) throw new Error("Invalid Mora pool calendar row");
       addOverride(exceptions, swim, date, windows);
       addOverride(exceptions, entry, date, gate(windows));
