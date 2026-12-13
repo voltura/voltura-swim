@@ -67499,9 +67499,37 @@
     "id": "barnens-gard-vattenland",
     "visitPages": [
       {
+        "url": "https://barnensgard.se/om-barnensgard/vattenlandet/",
+        "title": "Rutschbanor i vattenlandet",
+        "selector": "main h1",
+        "requiredText": "^Vattenland i Karlskrona$",
+        "rules": [
+          {
+            "selector": "main h3:contains(Tjurfallet) + p",
+            "pattern": "120 meter långa vattenrutschbana",
+            "text": "Tjurfallet är en 120 meter lång rutschbana med badring."
+          },
+          {
+            "selector": "main h3:contains(Masken) + p",
+            "pattern": "^Masken är en slingrande vattenrutschbana på 25 meter",
+            "text": "Masken är en 25 meter lång rutschbana för yngre barn."
+          }
+        ]
+      },
+      {
         "url": "https://barnensgard.se/vi-tipsar/planera-ditt-besok/",
         "title": "Badregler för vattenlandet",
         "rules": [
+          {
+            "selector": "#f44-bad .f44-answer p",
+            "pattern": "barn som använder blöja ska bära en badblöja avsedd för bad",
+            "text": "Barn som använder blöja behöver badblöja i vattenlandet."
+          },
+          {
+            "selector": "#f44-bad .f44-answer p",
+            "pattern": "värdeskåp finns att låna utan kostnad i mån av tillgång[.] Ta gärna med eget hänglås",
+            "text": "Värdeskåp kan lånas gratis om de finns lediga. Ta gärna med eget hänglås."
+          },
           {
             "selector": "#f44-bad .f44-answer p",
             "pattern": "^För att besöka vattenlandet utan ansvarig vuxen måste barnet ha fyllt 13 år och vara väl simkunnigt\\.$",
