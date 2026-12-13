@@ -4911,7 +4911,8 @@
             "text": "Äventyrsbadets bubbelpool har treårsgräns."
           }
         ]
-      }
+      },
+      {"url":"https://www.varmdo.se/gustavsbergsbadet/relaxharmoni.4.4e920ca319618e167edfc95.html","title":"Bassänger och villkor i Gustavsbergsbadets relax","selector":"main p, main li","rules":[{"pattern":"I relaxen finns bubbelpool, stor torrbastu, ångbastu, uteplats med kalldusch, solstolar och kallpool","text":"Relaxen har separat bubbelpool, utomhuskallpool, torrbastu och ångbastu."},{"pattern":"Köper du biljett till relaxavdelningen ingår också bad, simning och gym under dina 3 timmar","text":"En relaxbiljett inkluderar bad, simning och gym under tre timmar."}]}
     ],
     "poolTemperatures": [{
       "url": "https://www.varmdo.se/gustavsbergsbadet/simmatrana.4.4e920ca319618e167edfcd6.html",
@@ -5010,7 +5011,9 @@
       {
         "name": "Varm bubbelpool",
         "kind": "leisure"
-      }
+      },
+      {"name":"Bubbelpool i Relaxen","kind":"leisure","restricted":true,"temperature":[35,38],"temperatureSource":{"url":"https://www.varmdo.se/gustavsbergsbadet/relaxharmoni.4.4e920ca319618e167edfc95.html","checkedAt":"2026-12-13T12:06:00Z"}},
+      {"name":"Kallpool utomhus i Relaxen","kind":"leisure","restricted":true}
     ],
     "visit": {
       "notes": [
@@ -21315,6 +21318,7 @@
   },
   {
     "id": "energikallan",
+    "visitPages": [{"url":"https://www.visitlindesberg.se/badhuset-energikallan/bad/bassanger","title":"Separat relaxentré på Energikällan","selector":"main p","rules":[{"pattern":"Entré till relaxen köps separat i receptionen[.] Relaxen är öppen för drop-in eller bokningar","text":"Relaxen har separat entré. Drop-in eller bokning är möjlig."},{"pattern":"Vi har åldersgräns på 16 år men varje tisdag och söndag är relaxen öppen för barn tillsammans med vuxen","text":"Relaxen har 16-årsgräns. Tisdagar och söndagar får barn följa med en vuxen."}]}],
     "amenitiesPages": [
       {
         "url": "https://www.visitlindesberg.se/badhuset-energikallan/sakerhet--trivsel/tillganglighet",
@@ -21331,7 +21335,9 @@
       "url": "https://www.visitlindesberg.se/badhuset-energikallan/bad/bassanger",
       "keys": ["divingTower"],
       "evidence": { "divingTower": "Här finns ett tre meter högt hopptorn och en svikt\\." }
-    }],
+    },
+      {"url":"https://www.visitlindesberg.se/badhuset-energikallan/bad/bassanger","keys":["relaxArea"],"evidence":{"relaxArea":"Här finns två bubbelpooler, torrbastu, ångbastu och caldarium"}}
+    ],
     "name": "Badhuset Energikällan",
     "municipalityCode": "1885",
     "operator": "Besök Linde AB",
@@ -21373,7 +21379,8 @@
       {
         "name": "Babypool",
         "kind": "leisure"
-      }
+      },
+      {"name":"Bubbelpooler i relaxavdelningen","kind":"leisure","quantity":2,"restricted":true}
     ],
     "schedule": "https://exportservice.actorsmartbook.se/ExportResourceCalendarWeek.aspx?con=4695f95b-3b04-4f82-b7ff-d1dd24485a08&com=847e7e49-9414-4dc9-ae61-1ca08daf0a93",
     "photoSources": [
