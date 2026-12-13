@@ -17016,29 +17016,42 @@ function parseStugunTerms($, _venue, source, today) {
     if (!from || !to || from > to) throw new Error("Invalid Stugun season dates");
     return [{ from, to, year }];
   });
-  const start = day => heading($, "^" + day + "$").closest(".sv-text-portlet");
   const sessionRows = day => {
-    const section = start(day);
-    return lines($, section.add(section.nextUntil(".sv-text-portlet:has(h2,h3)")).find("p,li"));
+    const siblings = heading($, "^" + day + "$").nextUntil("h2,h3,h4,h5");
+    return lines($, siblings.filter("p,li").add(siblings.find("p,li")));
   };
   const adultDay = sessionRows("Onsdagar");
   const familyDay = sessionRows("Torsdagar");
-  const adultSwim = adultDay.flatMap(row => {
-    const times = clockRanges(row);
-    if (!times?.length) return [];
-    const note = /vuxensim/iu.test(row) ? "Vuxensim och motionssim" : "Bad för simkunniga barn och ungdomar";
-    return times.map(interval => ({ ...interval, note }));
-  });
-  const family = familyDay.find(row => /familjebad/iu.test(row));
-  const familyTime = family && clockRanges(family)?.[0];
-  const familyEnd = family?.match(/fram till (\d{1,2})[.:](\d{2})/iu);
-  const cash = list => list.map(row => row.match(/Kassan stänger klockan (\d{1,2})[.:](\d{2})/iu)).find(Boolean);
+  const oneRow = (rows, pattern) => {
+    const matches = rows.filter(row => pattern.test(row));
+    return matches.length === 1 ? matches[0] : undefined;
+  };
+  const oneWindow = row => {
+    const ranges = row && clockRanges(row);
+    return ranges?.length === 1 ? ranges[0] : undefined;
+  };
+  const lap = oneWindow(oneRow(adultDay, /vuxensim\s*\/\s*motionssim$/iu));
+  const young = oneWindow(oneRow(adultDay, /bad för simkunniga barn\s*\/\s*ungdomar$/iu));
+  const family = oneRow(familyDay, /familjebad fram till \d{1,2}[.:]\d{2}$/iu);
+  const familyTime = oneWindow(family);
+  const familyEnd = family?.match(/fram till (\d{1,2})[.:](\d{2})$/iu);
+  const cashier = /^Kassan stänger klockan (\d{1,2})[.:](\d{2})[.]?$/iu;
+  const cash = list => oneRow(list, cashier)?.match(cashier);
   const adultCash = cash(adultDay);
   const familyCash = cash(familyDay);
-  if (!terms.length || !familyTime || !familyEnd || !adultSwim.length || !adultCash || !familyCash) {
-    throw new Error("Incomplete Stugun public swimming or term schedule");
+  const closing = familyEnd && minutes(familyEnd[1], familyEnd[2]);
+  const adultEntryEnd = adultCash && minutes(adultCash[1], adultCash[2]);
+  const familyEntryEnd = familyCash && minutes(familyCash[1], familyCash[2]);
+  if (!terms.length || !familyTime || !closing || !lap || !young || lap.end > young.start ||
+      !(lap.start < adultEntryEnd && adultEntryEnd <= young.end) ||
+      !(familyTime.start < familyEntryEnd && familyEntryEnd <= closing && closing <= familyTime.end)) {
+    throw new Error("Incomplete Stugun weekday admission or term schedule");
   }
-  const familySwim = [{ ...familyTime, end: minutes(familyEnd[1], familyEnd[2]), note: "Familjebad och en bana för motionssim" }];
+  const adultSwim = [
+    { ...lap, note: "Vuxensim och motionssim" },
+    { ...young, note: "Bad för simkunniga barn och ungdomar" },
+  ];
+  const familySwim = [{ ...familyTime, end: closing, note: "Familjebad och en bana för motionssim" }];
   const swimming = makeGroup({ label: "Bassäng", kind: "swim", poolKind: "lap", poolLength: 16.5 }, emptyWeek(), source);
   const admission = makeGroup({ label: "Insläpp", kind: "entry" }, emptyWeek(), source);
   const closed = rows.find(row => /^Badet är stängt/iu.test(row)) ?? "";
@@ -17059,9 +17072,9 @@ function parseStugunTerms($, _venue, source, today) {
         continue;
       }
       const windows = day === 3 ? adultSwim : familySwim;
-      const cutoff = day === 3 ? adultCash : familyCash;
+      const cutoff = day === 3 ? adultEntryEnd : familyEntryEnd;
       addOverride(exceptions, swimming, date, windows);
-      addOverride(exceptions, admission, date, [{ start: windows[0].start, end: minutes(cutoff[1], cutoff[2]) }]);
+      addOverride(exceptions, admission, date, [{ start: windows[0].start, end: cutoff }]);
     }
   }
   return { hours, exceptions };
