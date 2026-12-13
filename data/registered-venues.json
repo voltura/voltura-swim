@@ -61763,6 +61763,17 @@
     "id": "kusthotellet-styrso-havskuren",
     "visitPages": [
       {
+        "url": "https://kusthotelletstyrso.se/fragor-och-svar/",
+        "title": "Besöksinformation och tillgänglighet",
+        "rules": [
+          {
+            "selector": "p",
+            "pattern": "Under sommarsäsongen har vi utvalda tider där barn är välkomna i poolen\\s*\\(från 3 år\\) alltid i vuxets sällskap, bokas i samband som vid bokningstillfälle eller på plats\\. Vänligen notera att det här är ett tillval\\.$",
+            "text": "På vissa sommarsessioner kan barn från 3 år bada med en vuxen. Tiderna bokas som ett tillval."
+          }
+        ]
+      },
+      {
         "url": "https://booking.kusthotelletstyrso.se/sv/extras/8b24211c-ff73-4b74-8458-e26225de09e4",
         "title": "Vad som ingår i Havskuren Dagspa",
         "selector": "h1",
