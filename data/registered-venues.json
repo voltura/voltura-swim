@@ -15966,6 +15966,8 @@
             "pattern": "Är du 10 år och simkunnig \\(simma 200 meter, varav 50 i ryggläge efter hopp på djupt vatten\\) är du välkommen utan föräldrars sällskap",
             "text": "Bada utan förälder från 10 år om du kan simma 200 meter, varav 50 på rygg efter hopp på djupt vatten."
           },
+          {"selector":".entry-content .et_pb_text_inner > p","pattern":"Egen matsäck äter du vid borden, fikande gäster har företräde till borden[.]","text":"Medhavd matsäck äts vid borden. Cafégäster har företräde."},
+          {"selector":".entry-content .et_pb_text_inner > p","pattern":"Icke simkunniga ska ha målsman eller annan vuxen \\(18 år\\) i omedelbar närhet i vattnet","text":"Den som inte kan simma ska ha en vårdnadshavare eller annan vuxen från 18 år alldeles intill i vattnet."},
           {
             "selector": ".entry-content .et_pb_text_inner > p",
             "pattern": "Ledsagare eller assistent som medföljer brukare in i anläggningen har fri entréavgift mot uppvisande av intyg[.]",
