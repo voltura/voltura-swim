@@ -25763,13 +25763,15 @@
   },
   {
     "id": "malung-salens-simhall",
+    "visitPages": [{"url":"https://malung-salen.se/kultur-och-fritid/simhallen","title":"Relaxen i Malung","selector":"main p","rules":[{"pattern":"Entrépris är 160 kr [(]reducerat[*] pris 110 kr[)]","text":"Relaxen har separat entré, 160 kr ordinarie och 110 kr reducerat."},{"pattern":"På söndagar har vi familjedag i relaxen och då är alla barn välkomna i vuxet sällskap","text":"Söndagens familjedag i Relaxen är öppen för barn i vuxet sällskap."}]}],
     "amenitiesPages": [
       {
         "url": "https://malung-salen.se/kultur-och-fritid/simhallen",
         "keys": ["cafe"],
         "evidence": {"cafe": "Café och reception"},
         "accessibilityGuide": {"pattern": "Flexomklädningsrum där man kan duscha enskilt samt med assistent för funktionsvariationer", "summary": "Det finns ett flexomklädningsrum där man kan duscha avskilt och ta hjälp av en assistent."}
-      }
+      },
+      {"url":"https://malung-salen.se/kultur-och-fritid/simhallen","keys":["hotTub","relaxArea"],"evidence":{"hotTub":"Här finns bubbelpool, kallpool, bastu och lounge","relaxArea":"Välkommen till en lugn och avkopplande stund i vår relaxavdelning"}}
     ],
     "name": "Malung-Sälens simhall",
     "operator": "Malung-Sälens kommun",
@@ -25783,6 +25785,8 @@
     "contact": { "phone": "0280-181 66", "email": "simhallen@malung-salen.se" },
     "amenities": ["sauna", "classes"],
     "pools": [
+      {"name":"Kallpool i Relaxen","kind":"leisure","restricted":true},
+      {"name":"Bubbelpool i Relaxen","kind":"leisure","restricted":true},
       { "name": "25-metersbassängen", "kind": "lap", "length": 25, "lanes": 8 },
       { "name": "Multibassängen", "kind": "teaching", "length": 12 },
       { "name": "Barnlandskapet", "kind": "leisure" }
@@ -26775,9 +26779,12 @@
         "text": "Du som omfattas av LSS har fri entré till simhallen och bastun."
       }, {
         "pattern": "^Besök receptionen för ett gratis engångsinträde .* Du behöver visa upp ditt LSS beslut i receptionen vid besöket\\.$",
-        "text": "Visa ditt LSS-beslut i receptionen för fri engångsentré eller ett årskort med 100 kr i deposition för passagebandet."
+        "text": "Visa ditt LSS-beslut i receptionen för fri engångsentré eller för att ordna årskort."
       }]
-    }],
+    },
+      {"url":"https://kommun.varnamo.se/miniwebbar/varnamo-simhall/nyhetsarkiv/nyhetsarkiv/2026-11-26-nya-medlemskap-fran-1-januari-2027.html","title":"Nya regler för passageband i Värnamo","selector":"p","requiredText":"Från om med 1 jauari 2027 behöver du inte betala någon depositionsavgift för passagebandet","rules":[{"pattern":"Från om med 1 jauari 2027 behöver du inte betala någon depositionsavgift för passagebandet","text":"Från 1 januari 2027 tar simhallen ingen deposition för passageband."}]},
+      {"url":"https://kommun.varnamo.se/miniwebbar/varnamo-simhall/nyhetsarkiv/nyhetsarkiv/2026-11-26-nya-medlemskap-fran-1-januari-2027.html","title":"Återbetalning av deposition i Värnamo","selector":"p","validTo":"2026-12-27","rules":[{"pattern":"senast söndag 27 december 2026.*besöka receptionen i Värnamo simhall för att få din återbetalning","text":"Betald banddeposition kan återfås i receptionen senast 27 december 2026."}]}
+    ],
     "amenitiesPage": {
       "url": "https://kommun.varnamo.se/miniwebbar/varnamo-simhall/tillganglighet-i-simhallen.html",
       "accessibilityGuide": {
