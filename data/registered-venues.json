@@ -2652,6 +2652,11 @@
         "requiredText": "^Spa$",
         "rules": [
           {
+            "selector": "main *:contains(\"Tider och priser gäller från 1 September\")",
+            "pattern": "^Tider och priser gäller från 1 september\\s*[-–]\\s*31 maj$",
+            "text": "Publicerade ordinarie spatider gäller 1 september–31 maj."
+          },
+          {
             "selector": "main .sv-row:has(h2#h-Spa) .sv-collapsible-content:has(h3#h-MandagTorsdag-0) table tr:has(th:contains(\"Sista insläpp kl 19.00\")) > th:nth-child(2)",
             "pattern": "^13[.]00\\s*[-–]\\s*20[.]00$",
             "text": "Spa måndag–torsdag: 13.00–20.00. Sista insläpp kl. 19.00."
