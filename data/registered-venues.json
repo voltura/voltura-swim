@@ -20193,6 +20193,11 @@
         "requiredText": "^Bassängen på Hedens by$",
         "rules": [
           {
+            "selector": "main li",
+            "pattern": "^Dusch och bad endast i vuxet sällskap\\.$",
+            "text": "Dusch och bad får bara ske i vuxet sällskap."
+          },
+          {
             "selector": "main #h-Simhallellerbadhus + p",
             "lineCount": 2,
             "pattern": "^Bassängens mått: 6 m x 12 m Bassängens djup: 1,20 m till 1,50 m$",
@@ -71234,6 +71239,51 @@
       }
     ],
     "visitPages": [
+      {
+        "url": "https://raabadarna.se/hyra-bastun/",
+        "title": "Besöksinformation och tillgänglighet",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Det kostar 2[ ]000 kronor att hyra dambastun eller herrbastun.*För medlemmar ges 400 kronor i rabatt vid uthyrning\\.",
+            "text": "Privat hyra av en bastu kostar 2 000 kr. Medlemmar får 400 kr rabatt.",
+            "lineCount": 2
+          },
+          {
+            "selector": "main h3",
+            "pattern": "^Bastun hyrs INTE ut på midsommarafton och nyårsafton!$",
+            "text": "Privat bastuhyra erbjuds inte på midsommarafton eller nyårsafton. Det gäller inte ordinarie öppettider."
+          }
+        ]
+      },
+      {
+        "url": "https://raabadarna.se/avgifter/",
+        "title": "Besöksinformation och tillgänglighet",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Observera att även om du inte bastar men vill ha tillgång till bastubyggnaderna för t ex kaffekokning, toalettbesök eller varmdusch måste du betala bastuavgift\\.$",
+            "text": "Bastuavgift krävs även för den som bara vill använda toaletten, varmduschen eller koka kaffe i bastubyggnaden."
+          },
+          {
+            "heading": "Kontantfritt",
+            "lineCount": 2,
+            "pattern": "Vi hanterar inte kontanter som betalning\\. Det går däremot att betala med Swish\\s*och de mest förekommande betalkorten\\.",
+            "text": "Kallbadhuset är kontantfritt och tar Swish och vanliga betalkort."
+          }
+        ]
+      },
+      {
+        "url": "https://raabadarna.se/oppettider/",
+        "title": "Besöksinformation och tillgänglighet",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Vid bastubad ta med två handdukar/badlakan\\. En handduk att sitta på och ett badlakan att torka dig med\\.$",
+            "text": "Ta med två handdukar till bastun: en att sitta på och en att torka dig med."
+          }
+        ]
+      },
       {
         "url": "https://helsingborg.se/uppleva-och-gora/kallbadhus/raabaden-2/",
         "title": "Tillträde för gäster",
