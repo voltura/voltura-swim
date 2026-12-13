@@ -43,6 +43,7 @@ import { alvsbynWinterScope, appendAlvsbynWinter } from "./alvsbyn-winter.mjs";
 import { piteaDayNotices, piteaDayNoticesUrl } from "./pitea-day-notices.mjs";
 import { collectGrandDaySpa } from "./grand-hotel-se-day-spa.mjs";
 import { borasTeachingHoliday, borasTeachingSchedule } from "./boras-teaching-holiday.mjs";
+import { collectTranasNewYearEvent } from "./tranas-new-year-event.mjs";
 import { sodertornClosedHolidays, varbyHoursDetails, varbyPoolDetails, varbyReception } from "./varby.mjs";
 import { collectActicLaneCalendar, collectMorbybadetCalendar, collectSydpoolenDetails } from "./sydpoolen.mjs";
 import { fetchHjortvikenPass, parseHjortvikenPass } from "./hjortviken.mjs";
@@ -18987,6 +18988,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const [section] = facility.sections;
         const amended = await collectAlvhogsborgFamilyRelax(section, previousSection, today, fetchOfficial, trySource);
         facility = { ...facility, sections: [amended] };
+      }
+      if (facility && venue.id === "tranas-simhall") {
+        await collectTranasNewYearEvent(facility.sections[0], previousSection, today, fetchOfficial, trySource);
       }
       if (facility && venue.id === "rimbo-badhus" && venue.restrictedHolidayEvent?.date >= today) {
         const event = venue.restrictedHolidayEvent;
