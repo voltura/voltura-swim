@@ -2339,7 +2339,13 @@
             "text": "Spaets infinitypool och utepool stängs när utomhustemperaturen går under −12 °C."
           },
           {
-            "pattern": "18-årsgräns i spaavdelningen",
+            "selector": "main p:contains('Varmpool, saltgrotta och infinitypool')",
+            "pattern": "^Varmpool, saltgrotta och infinitypool",
+            "text": "Spaavdelningen har en varmpool, en infinitypool och en separat utepool. Spaentré krävs."
+          },
+          {
+            "selector": "main p:contains(\"Åldersgränsen är 18 år\")",
+            "pattern": "^[-–]ÅLDERSGRÄNS[.] Åldersgränsen är 18 år",
             "text": "Spaavdelningen har 18-årsgräns utanför Familjemys."
           },
           {
