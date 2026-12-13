@@ -13071,6 +13071,26 @@
   },
   {
     "id": "askims-simhall",
+    "visitPages": [
+      {
+        "url": "https://goteborg.se/wps/portal/enheter/askims-simhall/infor-ditt-besok/sa-funkar-det-hos-oss",
+        "title": "Ledsagare och tillgänglighet vid Askims simhall",
+        "selector": "head title",
+        "requiredText": "^Så funkar det hos oss [-–] Askims simhall [-–] Göteborgs Stad$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Två ledsagare/personliga assistenter får följa med in i anläggningen gratis[.] De måste ha fyllt 18 år[.]$",
+            "text": "Två ledsagare eller personliga assistenter får följa med gratis. De måste ha fyllt 18 år."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Det finns fyra handikapparkeringsplatser utanför entrén[.]$",
+            "text": "Fyra tillgängliga parkeringsplatser finns utanför entrén."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://goteborg.se/wps/portal/enheter/askims-simhall/bada/simskola-och-simundervisning",
       "keys": ["babysim"],
@@ -13152,6 +13172,26 @@
   },
   {
     "id": "karra-simhall",
+    "visitPages": [
+      {
+        "url": "https://goteborg.se/wps/portal/enheter/karra-simhall/infor-ditt-besok/sa-funkar-det-hos-oss",
+        "title": "Ledsagare och tillgänglighet vid Kärra simhall",
+        "selector": "head title",
+        "requiredText": "^Så funkar det hos oss [-–] Kärra simhall [-–] Göteborgs Stad$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Två ledsagare eller personliga assistenter får följa med in i anläggningen gratis[.] Ledsagarna eller de personliga assistenterna måste ha fyllt 18 år[.]$",
+            "text": "Två ledsagare eller personliga assistenter får följa med gratis. De måste ha fyllt 18 år."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Det finns en handikapparkering cirka 16 meter från entrén[.]$",
+            "text": "Tillgänglig parkering finns cirka 16 m från entrén."
+          }
+        ]
+      }
+    ],
     "visit": {
       "notes": [],
       "links": [
@@ -13929,6 +13969,19 @@
   },
   {
     "id": "frolundabadet",
+    "visitPages": [
+      {
+        "url": "https://goteborg.se/wps/portal/start/goteborg-vaxer/hitta-projekt/stadsomrade-sydvast/frolunda---hogsbo/frolundabadet-ombyggnad",
+        "title": "Planerad undervisningsbassäng vid Frölundabadet",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "En 400 kvadratmeter stor utbyggnad ska innehålla en ny undervisningsbassäng med höj- och sänkbar botten[.].*omklädningsrummen bli fler, och anpassas till dagens tillgänglighetskrav[.]",
+            "text": "Renoveringsplanen omfattar en ny undervisningsbassäng med höj- och sänkbar botten och fler tillgängliga omklädningsrum. Funktionen är inte öppen i dag."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar?id=456",
       "keys": ["sauna"],
@@ -33936,6 +33989,26 @@
     "operator": "Göteborgs Stad",
     "directory": "https://goteborg.se/wps/portal/start/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/bad--och-simhallar/hitta-bad--och-simhallar/%21ut/p/z1/jczNCoJAFIbhSzo_M8zR5aBULsqkJJ1NDDiGYBZULrr6pL3i2X3wPgccVOAGP3Y3_-4eg--nXTtzzSwnpDUxYZyi0Tlaw0qJEFz-wZ4TQzvkfJvEGzRYpEVxFMRcgVvjceYsrvMLgVt-X09eZv2B4QQO3Oj7T8iaF9RGt5FSQZrIt74VFaaOiAWe97Ksvmf7A_mf3dM%21/",
     "id": "hammarbadet",
+    "visitPages": [
+      {
+        "url": "https://goteborg.se/wps/portal/enheter/hammarbadet/infor-ditt-besok/sa-funkar-det-hos-oss",
+        "title": "Ledsagare och tillgänglighet vid Hammarbadet",
+        "selector": "head title",
+        "requiredText": "^Så funkar det hos oss [-–] Hammarbadet [-–] Göteborgs Stad$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Två ledsagare/personliga assistenter får följa med in i anläggningen gratis[.] De måste ha fyllt 18 år[.]$",
+            "text": "Två ledsagare eller personliga assistenter får följa med gratis. De måste ha fyllt 18 år."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Det finns en hiss upp till gymmet[.] Hissen är låst och det behövs en nyckel för att köra den[.] Säg till personalen i receptionen om du behöver använda hissen[.]$",
+            "text": "Gymmet nås med nyckelstyrd hiss. Be receptionen om hjälp."
+          }
+        ]
+      }
+    ],
     "contactUrl": "https://goteborg.se/wps/portal/enheter/hammarbadet/kontakt",
     "amenitiesPages": [{
       "url": "https://goteborg.se/wps/portal/enheter/hammarbadet/infor-ditt-besok/sa-funkar-det-hos-oss",
@@ -51009,6 +51082,21 @@
   },
   {
     "id": "spangabadet",
+    "visitPages": [
+      {
+        "url": "https://www.kappis.se/om-foreningen/simhallar/",
+        "title": "Spångabadets tillträde enligt simklubben",
+        "selector": "h2",
+        "requiredText": "^Spångabadet$",
+        "rules": [
+          {
+            "selector": "h2:contains(\"Spångabadet\") + p",
+            "pattern": "^I Spångabadet finns en 25-metersbassäng med fyra banor[.].*Spångabadet är inte öppet för allmänheten[.]$",
+            "text": "Spångabadet har inga öppna badtider för allmänheten. Skolbad, föreningsträning och anmälda kurser är separata."
+          }
+        ]
+      }
+    ],
     "name": "Spångabadet",
     "operator": "Stockholms stad",
     "municipalityCode": "0180",
@@ -66306,6 +66394,54 @@
   },
   {
     "id": "hamnbadet-jubileumsparken",
+    "visitPages": [
+      {
+        "url": "https://goteborg.se/wps/portal/enheter/jubileumsparken/aktiviteter-i-parken/basta",
+        "title": "Gratis bastupass i Jubileumsparken",
+        "selector": "main h1",
+        "requiredText": "^Basta$",
+        "rules": [
+          {
+            "selector": "main h2:contains(\"Boka ett bastupass\") + p",
+            "pattern": "Det finns både uppdelade och mixade pass[.] I bastun finns plats för 25 personer[.].*Under sommarsäsongen gäller drop-in i bastun[.]$",
+            "text": "Bastun har plats för 25 personer och både uppdelade och mixade pass. Under sommarsäsongen gäller drop-in."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Det är inte tillåtet att basta naken, sitt alltid på sitthandduk[.]$",
+            "text": "Bastun används med badkläder och sitthandduk."
+          }
+        ]
+      },
+      {
+        "url": "https://goteborg.se/wps/portal/kalendarium/kalendarium-start?activityId=a145a5e3-dab6-43e2-9213-4a7a64e952c8",
+        "title": "Drop-in-bastu julafton 2026",
+        "selector": "main h1",
+        "requiredText": "^Julafton i Jubileumsparken$",
+        "validTo": "2026-12-24",
+        "rules": [
+          {
+            "selector": "main .rc-rich-text p",
+            "pattern": "^Torsdag 24 december JULAFTON 10[.]00[-–]14[.]00 Vi har bad och bastu [(]drop-in[)] öppet[.]",
+            "lineCount": 2,
+            "text": "Bastun har drop-in på julafton den 24 december 2026 kl. 10.00–14.00. Det är ett särskilt julpass."
+          }
+        ]
+      },
+      {
+        "url": "https://goeteborgs-stad.mynewsdesk.com/pressreleases/invigning-av-bastun-i-jubileumsparken-20-augusti-3337500",
+        "title": "Hiss till basturummet i Jubileumsparken",
+        "selector": "h1",
+        "requiredText": "^Invigning av bastun i Jubileumsparken 20 augusti$",
+        "rules": [
+          {
+            "selector": "article p",
+            "pattern": "För att den ska vara tillgänglig för alla finns en hiss upp till basturummet[.]",
+            "text": "Det finns hiss upp till basturummet. Det är inte en uppgift om lift ner i badbassängerna."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://goteborg.se/wps/portal/enheter/jubileumsparken/planera-ditt-besok/toaletter-och-omkladningsrum",
       "heading": "Toaletter och omklädningsrum",

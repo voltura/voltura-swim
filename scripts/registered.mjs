@@ -51,6 +51,7 @@ import { kopingChristmas } from "./koping-christmas.mjs";
 import { parseRaaKallbadhus } from "./raa-kallbadhus.mjs";
 import { parseStromstadKallbadhus } from "./stromstad-kallbadhus.mjs";
 import { collectVarbergColdBath } from "./varberg-kallbadhus.mjs";
+import { collectJubileumsparkenSauna } from "./jubileumsparken-sauna.mjs";
 import { collectPiggelinsMartenslundClasses } from "./piggelins-martenslund-classes.mjs";
 import { collectJornLucia } from "./jorn-lucia-event.mjs";
 import { collectYstadLucia } from "./ystad-lucia-event.mjs";
@@ -20216,7 +20217,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const { closure: _closure, ...section } = fallback.sections[0];
         fallback = { ...fallback, sections: [section] };
       }
-      if (fallback && ["karlsrobadet", "skepparholmen-nacka-spa", "brosarps-gastgifveri-spa", "froso-park-spa", "sundstabadet", "pepparrotsbadet", "steam-hotel-voltage-lounge", "farna-herrgard-spa", "hallstavik-badhus", "gustavsbergsbadet", "blommenhof-skogens-ro", "marholmen-spa"].includes(venue.id)) {
+      if (fallback && ["karlsrobadet", "skepparholmen-nacka-spa", "brosarps-gastgifveri-spa", "froso-park-spa", "sundstabadet", "pepparrotsbadet", "steam-hotel-voltage-lounge", "farna-herrgard-spa", "hallstavik-badhus", "gustavsbergsbadet", "blommenhof-skogens-ro", "marholmen-spa", "hamnbadet-jubileumsparken"].includes(venue.id)) {
         const section = fallback.sections[0];
         const expired = venue.visitPages?.filter(page => page.validTo && page.validTo < today) ?? [];
         if (section.visit && expired.length) {
@@ -20817,6 +20818,12 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       if (venue.id === "duva-pool-motion" && facility?.sections[0]) {
         await collectDuvaFamilySwim(facility.sections[0], previousSection, fetchOfficial, trySource, stamp, today);
+      }
+      if (facility?.sections[0]?.id === "hamnbadet-jubileumsparken") {
+        if (!verified && venue.visitPages) {
+          await refreshRegisteredVisitPages(facility.sections[0], previousSection, venue.visitPages, fetchOfficial, trySource, today);
+        }
+        await collectJubileumsparkenSauna(facility.sections[0], previousSection, fetchOfficial, trySource, today);
       }
       if (facility?.sections[0]?.id === "akersberg-andrum-spa") {
         await collectAndrumOutdoorTemperature(facility.sections[0], previousSection, fetchOfficial, trySource, stamp);
