@@ -3719,6 +3719,22 @@
       "prices": true
     }
   ],
+  "midgardsbadet-utebad": [
+    {
+      "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/priser-pa-midgardsbadet.html",
+      "title": "Publicerad badtaxa för inne- och utebad",
+      "prices": true,
+      "heading": "Bad",
+      "rows": "tr,p",
+      "priceColumns": [
+        "Reducerat pris*",
+        "Vuxen",
+        "Familj**"
+      ],
+      "priceRows": "^Enkelbiljett \\(",
+      "terms": "^\\*\\*?(?:Gäller barn|Biljetter och kort för familj)"
+    }
+  ],
   "midgardsbadet": [
     {
       "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/priser-pa-midgardsbadet.html",
