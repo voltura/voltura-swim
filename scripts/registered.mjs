@@ -13135,7 +13135,66 @@ function parseGoingeSummer($, venue, source, today, facts) {
   return { hours: [makeGroup({ label: "Bassäng", kind: "swim" }, emptyWeek(), source)], closure };
 }
 
-function parseBromollaHours($, _venue, source) {
+function bromollaChristmas($, source, today, general, lap, lapClosed, previous) {
+  if (today > "2027-01-08") return [];
+  const title = $("#content article .content-text > h2").filter((_, x) => normal($(x).text()) === "Julens öppettider");
+  if (!title.length) {
+    if (previous?.exceptions?.some(row => row.from >= today && row.from >= "2026-12-23" && row.to <= "2027-01-08" && row.label === "Allmänbad")) {
+      throw new Error("Missing Bromölla Christmas timetable");
+    }
+    return [];
+  }
+  const year = /Sidan senast uppdaterad:\s*den\s+\d{1,2}\s+(?:december\s+2026|januari\s+2027)\b/iu;
+  const ownerUrl = "https://www.bromolla.se/simhallen/";
+  if (source.url !== ownerUrl || $('link[rel="canonical"]').attr("href") !== "https://www.bromolla.se/uppleva-och-gora/fritid/simhallen/" ||
+      title.length !== 1 || !year.test(normal($("body").text()))) {
+    throw new Error("Missing Bromölla Christmas edition for 2026–27");
+  }
+  const first = title.next("p");
+  const second = first.next("p");
+  const legend = normal(second.next("p").text());
+  if (!/Fetmarkerad text = Hinderbana i vattnet.*inga motionsbanor/iu.test(legend)) {
+    throw new Error("Missing Bromölla obstacle-course timetable legend");
+  }
+  const dated = first.add(second).clone();
+  dated.find("strong").each((_, node) => {
+    const x = $(node);
+    x.replaceWith(" [[" + normal(x.text()) + "]] ");
+  });
+  const days = new Map();
+  for (const row of lines($, dated)) {
+    const match = /^(\d{1,2})\/(12|1)\s+(.+)$/u.exec(row);
+    if (!match) throw new Error("Unrecognized Bromölla Christmas timetable row");
+    const [, day, month, raw] = match;
+    const date = `${month === "12" ? "2026" : "2027"}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
+    if (date < "2026-12-23" || date > "2027-01-08" || days.has(date)) throw new Error("Invalid Bromölla Christmas timetable date");
+    const adult = /\(eftermiddagstid från (\d+) år\)$/iu.exec(raw);
+    if (adult && Number(adult[1]) !== 16) throw new Error("Unexpected Bromölla adult-swim age");
+    const ranges = /^stängt$/iu.test(raw) ? [] : raw.replace(/\s*\(eftermiddagstid från \d+ år\)$/iu, "").split(/[,]|\boch\b/iu);
+    const all = [], lanes = [];
+    for (const range of ranges) {
+      const obstacle = /^\s*\[\[([^\]]+)\]\]\s*$/u.exec(range);
+      const span = clockRanges(fullClock(normal(obstacle?.[1] ?? range)));
+      if (span?.length !== 1 || all.at(-1)?.end > span[0].start) throw new Error("Invalid Bromölla Christmas swim window");
+      const interval = adult && span[0].start >= 12 * 60 ? { ...span[0], restricted: true, note: "16-årsgräns" } : span[0];
+      all.push(obstacle ? { ...interval, note: "Hinderbana" } : interval);
+      if (!lapClosed && !obstacle) lanes.push(interval);
+    }
+    if (adult && !all.some(x => x.restricted)) throw new Error("Missing scoped Bromölla adult-swim window");
+    days.set(date, { all, lanes });
+  }
+  if (days.size !== 15 || !days.has("2026-12-23") || !days.has("2027-01-08")) {
+    throw new Error("Incomplete Bromölla Christmas timetable");
+  }
+  const exceptions = [];
+  for (const [date, { all, lanes }] of days) {
+    addOverride(exceptions, general, date, all);
+    addOverride(exceptions, lap, date, lanes);
+  }
+  return exceptions;
+}
+
+function parseBromollaHours($, _venue, source, today, _supporting, previous) {
   const title = $("#content article p").filter((_, node) => /^Öppettider simhallen$/iu.test(normal($(node).text()))).first();
   const week = emptyWeek();
   const lapWeek = emptyWeek();
@@ -13169,12 +13228,13 @@ function parseBromollaHours($, _venue, source) {
     /det finns ingen möjlighet att boka plats i bassängen/iu.test(line))) {
     notices.push({ text: "Insläppet till lilla bassängen kan begränsas om den blir full. Det går inte att boka plats.", url: source.url, ongoing: true });
   }
+  const general = makeGroup({ label: "Allmänbad", kind: "swim", poolKind: "leisure" }, week, source);
+  const lap = makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, lapWeek, source);
   return {
-    hours: [
-      makeGroup({ label: "Allmänbad", kind: "swim", poolKind: "leisure" }, week, source),
-      makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, lapWeek, source),
+    hours: [general, lap,
       ...(gymWeek.every(value => value !== null) ? [makeGroup({ label: "Styrketräning", kind: "gym" }, gymWeek, source)] : []),
     ],
+    exceptions: bromollaChristmas($, source, today, general, lap, lapClosed, previous),
     notices,
   };
 }
