@@ -30,7 +30,7 @@ test("Lysekil lists only public named sauna sessions, never private member booki
   const run = html => lysekilPublicSauna(load(html), {}, ly, "2026-12-13");
   const groups = run(lyFixture).hours;
   assert.equal(groups.length, 3);
-  assert.deepEqual(groups.find(x => x.label === "Herrbastu").week[1], [{ start: 840, end: 960, restricted: true }]);
+  assert.deepEqual(groups.find(x => x.label === "Herrbastu").week[1], [{ start: 840, end: 960, note: "Herrbastu" }]);
   assert.deepEqual(groups.find(x => x.label === "Mixbastu").week[0], [{ start: 1080, end: 1200 }]);
   assert.ok(groups.every(x => x.week.flat().every(slot => slot.end <= 1200)));
   assert.throws(() => run(lyFixture.replace("Icke-medlemmar kan prova", "Endast medlemmar får")));

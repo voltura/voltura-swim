@@ -17513,7 +17513,11 @@ function parseKatrineholmSwim($, venue, source, today) {
       const date = holidayDates(year)[holiday];
       const intervals = clockRanges(row);
       if (!date || intervals === null) continue;
-      for (const group of hours) addOverride(exceptions, group, date, group.kind === "entry" ? intervals : poolHours(intervals));
+      // The holiday table lists water hours, not the staffed cashier window.
+      for (const group of hours) {
+        if (group.kind === "entry" && intervals.length) exceptions.push({ from: date, to: date, label: group.label, kind: group.kind, unconfirmed: true });
+        else addOverride(exceptions, group, date, intervals);
+      }
     }
   }
   return { hours, exceptions };

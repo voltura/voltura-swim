@@ -1198,7 +1198,8 @@
       "title": "Priser och badentré",
       "prices": true,
       "heading": "Ordinarie prislista simhallen",
-      "priceColumn": "Vuxna",
+      "priceColumns": ["Barn 0-7 år","Ungdom 8-17 år","Vuxna"],
+      "requiredPriceRows": 3,
       "priceRows": "^Entré, dagbiljett",
       "validTo": "2026-12-31"
     }

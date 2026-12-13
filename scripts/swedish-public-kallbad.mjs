@@ -39,7 +39,9 @@ export function lysekilPublicSauna($, _venue, source, today) {
       if (window?.length !== 1 || window[0].start < last) throw Error("Unrecognized or overlapping Lysekil sauna hours");
       last = window[0].end;
       if (match[1] === "Städtid") continue;
-      week.get(match[1])[day].push({ ...window[0], ...(match[1] !== "Mix" && { restricted: true }) });
+      // Each audience has its own public drop-in programme. Do not treat it
+      // as a members-only or booked session; keep the audience visible.
+      week.get(match[1])[day].push({ ...window[0], ...(match[1] !== "Mix" && { note: labels.get(match[1]) }) });
       count++;
     }
     if (!count) throw Error("Missing Lysekil public sauna hours");
