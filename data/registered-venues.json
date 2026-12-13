@@ -50010,7 +50010,53 @@
   },
   {
     "id": "froso-park-spa",
+    "poolTemperatures": {
+      "url": "https://www.frosoparkhotel.se/spa/fornimmelser/",
+      "selector": "html:has(head link[rel=canonical][href=\"https://www.frosoparkhotel.se/spa/fornimmelser/\"]) main b",
+      "prefixes": {
+        "Tjärnen (inomhuspool)": "Pool inomhus ",
+        "Sjön (utomhuspool)": "Pool utomhus ",
+        "Vaken (kallbad)": "Kallbad "
+      },
+      "valueBefore": " /",
+      "valueOnly": true
+    },
     "visitPages": [
+      {
+        "url": "https://www.frosoparkhotel.se/spa/fornimmelser/",
+        "title": "Bassängernas djup",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.frosoparkhotel.se/spa/fornimmelser/\"]) main b",
+        "requiredText": "^Pool inomhus",
+        "rules": [
+          {
+            "pattern": "^Pool inomhus [0-9]+°C / 55 cm djup$",
+            "text": "Inomhuspoolen Tjärnen är 55 cm djup."
+          },
+          {
+            "pattern": "^Pool utomhus [0-9]+°C / 120 cm djup$",
+            "text": "Utomhuspoolen Sjön är 120 cm djup."
+          },
+          {
+            "pattern": "^Kallbad [0-9]+°C / 120 cm djup/ Tid minst 1 min$",
+            "text": "Kallbadet Vaken är 120 cm djupt."
+          }
+        ]
+      },
+      {
+        "url": "https://www.frosoparkhotel.se/spa/",
+        "title": "Spa under jul och nyår",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.frosoparkhotel.se/spa/\"]) .sidebar__inner__content details > summary > strong",
+        "requiredText": "^JUL & NYÅR 21 dec [–-] 10 jan$",
+        "validTo": "2027-01-10",
+        "rules": [
+          {
+            "selector": "html:has(head meta[property=\"article:modified_time\"][content^=\"2026-12-10T\"]) .sidebar__inner__content details:has(>summary >strong:contains(\"JUL & NYÅR 21 dec\")) table:first-of-type > tbody > tr",
+            "lineCount": 3,
+            "pattern": "^Sön[–-]tor\\s*09[.]00 [–-] 21[.]00\\s*// 465 kr$",
+            "text": "Julperioden 21 december–10 januari kostar ordinarie dagspa 465 kr per vuxen. Tider bokas i förväg."
+          }
+        ]
+      },
       {
         "url": "https://frosoparkhotel.try.be/items/67b841c0a71bfaaa1506ef47/dagspa",
         "linkedFrom": "https://frosoparkhotel.try.be/offerings/categories/68edf4c90f5127f1e205fd96/spaentr%C3%A9",
@@ -50056,6 +50102,16 @@
     ],
     "spaAmenityPages": [
       {
+        "url": "https://www.frosoparkhotel.se/faq/",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.frosoparkhotel.se/faq/\"]) main p:has(>strong:contains(\"Finns det någon åldersgräns i Frösö Park Spa?\"))",
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "^Finns det någon åldersgräns i Frösö Park Spa[?] [|] Ja, åldersgräns från (?:[4-9]|1[0-9]) år,"
+        }
+      },
+      {
         "url": "https://www.frosoparkhotel.se/spa/",
         "selector": "main p:contains('Mat i spa finns att beställa')",
         "keys": ["cafe"],
@@ -50083,7 +50139,7 @@
     "name": "Frösö Park Spa",
     "operator": "Frösö Park Hotel",
     "municipalityCode": "2380",
-    "format": "spaDayHours",
+    "format": "frosoPublicSpa",
     "url": "https://www.frosoparkhotel.se/spa/",
     "factsUrl": "https://www.frosoparkhotel.se/spa/fornimmelser/",
     "requiredText": "alltid förboka dagspa",
@@ -50165,35 +50221,6 @@
         ]
       }
     ],
-    "hoursUrl": "https://www.frosoparkhotel.se/hotellinfo/",
-    "spaDayHours": {
-      "selector": "body",
-      "match": "ORDINARIE ÖPPETTIDER",
-      "seasons": [
-        {
-          "from": "01-01",
-          "to": "12-31",
-          "heading": "ORDINARIE ÖPPETTIDER",
-          "week": [
-            {
-              "from": 0,
-              "to": 3,
-              "pattern": "Måndag [–-] torsdag\\s+(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})"
-            },
-            {
-              "from": 4,
-              "to": 5,
-              "pattern": "Fredag [–-] lördag\\s+(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})"
-            },
-            {
-              "from": 6,
-              "to": 6,
-              "pattern": "Söndag\\s+(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})"
-            }
-          ]
-        }
-      ]
-    },
     "groups": [
       {
         "label": "Spa",

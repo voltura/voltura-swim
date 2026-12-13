@@ -328,16 +328,35 @@ test("Cloud Spa publishes Mon 09-22, Tue 10-22, Wed-Thu 09-22, Fri-Sat 09-24, Su
   assert.deepEqual(weekOf(section)[6], [{ start: 540, end: 1200 }]);
 });
 
-test("Frösö Park publishes spa Mon-Thu 15-21, Fri-Sat 09-22, Sun 09-19 from /hotellinfo/", () => {
-  const html = `<body><h2>RESTAURANG ÖPPETTIDER</h2><p>Måndag – torsdag 17.30 – 21.00</p>`
-    + `<h2>SPA ÖPPETTIDER &amp; PRISER</h2><p>ORDINARIE ÖPPETTIDER</p>`
-    + `<p>Måndag – torsdag 15.00 – 21.00</p><p>Fredag – lördag 09.00 – 22.00</p><p>Söndag 09.00 – 19.00</p>`
-    + `<p>PRISER</p><p>BARN | 6-12 år i vuxens sällskap</p><p>Måndag – torsdag 15.00 – 17.00</p>`
-    + `<p>Fredag – lördag 09.00 – 13.00</p><p>Söndag 09.00 – 13.00</p></body>`;
-  const section = read("froso-park-spa", html);
-  assert.deepEqual(weekOf(section)[0], [{ start: 900, end: 1260 }]);
-  assert.deepEqual(weekOf(section)[4], [{ start: 540, end: 1320 }]);
-  assert.deepEqual(weekOf(section)[6], [{ start: 540, end: 1140 }]);
+test("Frösö Park uses public spa hours and the single verified Christmas edition, not booked start times", () => {
+  const ordinary = "<div><strong>ORDINARIE ÖPPETTIDER</strong> (4 timmar)</div><table>" +
+    "<tr><td>Mån-tor</td><td>15.00–21.00</td><td>// 365 kr</td></tr>" +
+    "<tr><td>Fre-lör</td><td>09.00–22.00</td><td>// 465 kr</td></tr>" +
+    "<tr><td>Söndag</td><td>09.00–19.00</td><td>// 365 kr</td></tr></table>";
+  const holiday = "<div><details><summary><strong>JUL &amp; NYÅR 21 dec – 10 jan</strong></summary><table>" +
+    "<tr><td>Sön–tor</td><td>09.00 – 21.00</td><td>// 465 kr</td></tr>" +
+    "<tr><td>Fre – lör</td><td>09.00 – 22.00</td><td>// 465 kr</td></tr>" +
+    "<tr><td>Nyårsafton</td><td>09.00 – 19.00</td><td>// 465 kr</td></tr></table></details></div>";
+  const start = '<link rel="canonical" href="https://www.frosoparkhotel.se/spa/">' +
+    '<meta property="article:modified_time" content="2026-12-10T10:00:00Z">' +
+    '<main><p>Vi ber dig alltid förboka dagspa.</p><div class="sidebar__inner__content">';
+  const html = start + ordinary + holiday + "</div></main>";
+  const section = read("froso-park-spa",html);
+  assert.deepEqual(weekOf(section)[0],[{start:900,end:1260}]);
+  assert.deepEqual(weekOf(section)[4],[{start:540,end:1320}]);
+  assert.deepEqual(weekOf(section)[6],[{start:540,end:1140}]);
+  assert(section.reservationOnly && section.hours[0].facilityOnly);
+  assert.equal(section.exceptions.length,21);
+  const dec31=section.exceptions.find(e=>e.from==="2026-12-31").intervals;
+  assert.deepEqual(dec31,[{start:540,end:1140}]);
+  const v=byId("froso-park-spa");
+  const after = parseRegistered(v,html,undefined,"2027-01-11",stamp).sections[0];
+  assert.deepEqual(after.exceptions,[]);
+  const broken=html.replace("Nyårsafton</td>","Kontakta oss</td>");
+  assert.deepEqual(read("froso-park-spa",broken).exceptions,[]);
+  assert.deepEqual(parseRegistered(v,broken,undefined,today,stamp,undefined,section).sections[0].exceptions,section.exceptions);
+  assert(!read("froso-park-spa",html.replace("2026-12-10T10:00","2025-12-10T10:00")).exceptions.length);
+  assert(!section.exceptions.some(e=>e.intervals.some(w=>w.publicBookable)));
 });
 
 test("Johannesberg reads the Öppettider paragraph, not the booking paragraph", () => {

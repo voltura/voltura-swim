@@ -59,6 +59,7 @@ import { alvstrandenNewYearClosure, collectOstersundTickets } from "./swedish-sp
 import { hagabadetHours } from "./hagabadet-hours.mjs";
 import { collectKalkPublicBookings } from "./kalk-spa-booking.mjs";
 import { collectOresundSpaVisit } from "./oresund-spa-visit.mjs";
+import { parseFrosoSpa } from "./froso-spa-holiday.mjs";
 import { parseSkutbergetSauna } from "./skutberget-sauna-hours.mjs";
 import { nayaWinter } from "./naya-winter-access.mjs";
 import { brosarpHoliday } from "./brosarp-holiday.mjs";
@@ -17900,6 +17901,7 @@ const parsers = {
   badhotelletDaySpa: parseBadhotelletDaySpa,
   sanktJorgenPoolClub: parseSanktJorgenPoolClub,
   strawberrySpaHours: parseStrawberrySpaHours,
+  frosoPublicSpa: parseFrosoSpa,
   skutbergetSauna: parseSkutbergetSauna,
   factsOnly: parseSeason,
   alvstrandenNewYear: alvstrandenNewYearClosure,
@@ -18483,7 +18485,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const { closure: _closure, ...section } = fallback.sections[0];
         fallback = { ...fallback, sections: [section] };
       }
-      if (fallback && ["karlsrobadet", "skepparholmen-nacka-spa", "brosarps-gastgifveri-spa"].includes(venue.id)) {
+      if (fallback && ["karlsrobadet", "skepparholmen-nacka-spa", "brosarps-gastgifveri-spa", "froso-park-spa"].includes(venue.id)) {
         const section = fallback.sections[0];
         const expired = venue.visitPages?.filter(page => page.validTo && page.validTo < today) ?? [];
         if (section.visit && expired.length) {
