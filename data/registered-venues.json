@@ -27902,6 +27902,7 @@
     "operator": "SkiStar",
     "municipalityCode": "2023",
     "format": "datedExperiumPools",
+    "environment": "mixed",
     "url": "https://www.skistar.com/sv/experium/aventyrsbad-surf/aventyrsbad/",
     "hoursUrl": "https://www.skistar.com/sv/experium/oppettider-experium/",
     "directory": "https://www.skistar.com/sv/experium/aventyrsbad-surf/",
@@ -50946,7 +50947,8 @@
       {
         "name": "Utomhuspool",
         "kind": "leisure"
-      }
+      },
+      { "name": "Bubbelpool", "kind": "leisure" }
     ],
     "amenities": [
       "sauna",
