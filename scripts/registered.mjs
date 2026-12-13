@@ -82,6 +82,7 @@ import { namdoSeason } from "./namdo-sauna-season.mjs";
 import { upperHouseMaintenance } from "./upper-house-maintenance.mjs";
 import { gallivareHoliday } from "./gallivare-holiday-hours.mjs";
 import { collectVannMaintenance } from "./vann-maintenance.mjs";
+import { collectAlftaClosure } from "./alfta-public-closure.mjs";
 import { collectGullringenHoliday, fetchGullringenOpening, gullringenReviewedOrdinary, gullringenOrdinaryResume } from "./gullringen-holiday-edition.mjs";
 import { cloudSpaSourceReader, collectCloudPoolFacts } from "./cloud-spa-pool-facts.mjs";
 import { collectCloudSpaDayVisit } from "./cloud-spa-day-visit.mjs";
@@ -19412,6 +19413,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       if (!verified && facility && venue.id === "farna-herrgard-spa" && venue.visitPages) {
         await refreshRegisteredVisitPages(facility.sections[0], previousSection, venue.visitPages, fetchOfficial, trySource, today);
+      }
+      if (facility && venue.id === "alfta-sim-och-sporthall") {
+        await collectAlftaClosure(facility.sections[0], previousSection, today, fetchOfficial, trySource);
       }
       if (facility && venue.id === "gullringens-simhall") {
         if (!verified && venue.visitPages) {
