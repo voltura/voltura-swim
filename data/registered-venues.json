@@ -62850,6 +62850,21 @@
   },
   {
     "id": "skutbergets-motionscentral-bastu",
+    "visitPages": [
+      {
+        "url": "https://karlstad.se/visit-karlstad/tips-och-inspiration/skutberget---en-vacker-plats-vid-vanerns-strand",
+        "title": "Offentlig entré till bastu, dusch och omklädning",
+        "selector": "html:has(head link[rel=canonical][href=\"/visit-karlstad/tips-och-inspiration/skutberget---en-vacker-plats-vid-vanerns-strand\"]) h1",
+        "requiredText": "^Skutberget .+ en vacker plats vid Vänerns strand$",
+        "rules": [
+          {
+            "selector": "html:has(head link[rel=canonical][href=\"/visit-karlstad/tips-och-inspiration/skutberget---en-vacker-plats-vid-vanerns-strand\"]) .sv-text-portlet-content p:contains(\"motionscentralen med omklädningsrum, dusch och bastu\")",
+            "pattern": "^I hjärtat av Skutberget ligger motionscentralen med omklädningsrum, dusch och bastu[.] Anläggningen är öppen för alla och kostar 20 kronor per person att nyttja[.]",
+            "text": "Bastu, dusch och omklädning kostar 20 kr per person enligt Karlstads kommun."
+          }
+        ]
+      }
+    ],
     "name": "Bastu på Skutbergets motionscentral",
     "operator": "IF Göta Karlstad",
     "municipalityCode": "1780",
@@ -62858,7 +62873,7 @@
     "url": "https://skutbergetsmotionscentral.se/oppettider/",
     "factsUrl": "https://skutbergetsmotionscentral.se/om-oss/",
     "district": "Karlstad",
-    "address": "Skutbergsvägen, Karlstad",
+    "address": "Skutbergsvägen 141, Karlstad",
     "location": [
       59.3730656,
       13.3971474
