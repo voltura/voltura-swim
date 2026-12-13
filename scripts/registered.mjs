@@ -13536,6 +13536,7 @@ function parseSjoboIndoor($, venue, source, today, winter) {
       const holidaySource = { ...source, url: venue.factsUrl };
       const holiday = makeGroup({ label: "Lovbad", kind: "swim" }, weekdays.map(() => []), holidaySource);
       hours.push(holiday);
+      const dates = new Set();
       for (const row of winterTable.find("tr").toArray()) {
         for (const line of lines(winter, winter(row).children("td").eq(1))) {
           const label = line.match(/^(\d{1,2})\/(\d{1,2})/u);
@@ -13543,9 +13544,23 @@ function parseSjoboIndoor($, venue, source, today, winter) {
           const date = dateOf(label[0], today, winterYear + Number(label[2] === "1"));
           const ranges = clockRanges(line);
           if (!date || !ranges) continue;
+          dates.add(date);
           addOverride(exceptions, holiday, date, sjoboTrim(ranges, swimEnd));
           for (const group of hours.slice(0, -1)) addOverride(exceptions, group, date,
             group.kind === "entry" ? sjoboTrim(ranges, admission) : []);
+        }
+      }
+      // The exact published Monday closure has no date in its row. Bound it to the dated Christmas edition.
+      const [header, ...rows] = tableRows(winter, winterTable);
+      const monday = rows.filter(row => row[0]?.toLowerCase() === "måndag");
+      const [from, to] = [...dates].sort().filter((_, index) => index === 0 || index === dates.size - 1);
+      if (header?.join("|") === "Dag|Öppettider|Aktiviteter" && monday.length === 1 &&
+          monday[0].join("|") === "Måndag|Stängt|Stängt" && from?.startsWith(winterYear + "-12-") &&
+          to?.startsWith((winterYear + 1) + "-01-") && to <= addDays(from, 31)) {
+        for (let date = from; date <= to; date = addDays(date, 1)) {
+          if (new Date(date + "T00:00:00Z").getUTCDay() === 1 && !dates.has(date)) {
+            hours.forEach(group => addOverride(exceptions, group, date, []));
+          }
         }
       }
     }
