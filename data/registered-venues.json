@@ -70893,6 +70893,32 @@
   },
   {
     "id": "piggelins-ronnen",
+    "poolTemperatures": {
+      "url": "https://www.piggelins.se/uthyrning-malmo/",
+      "selector": "body:has(h3:contains(\"Rönnen\")) p:contains(\"Vattentemperaturen ligger kring\")",
+      "prefixes": {
+        "Varmvattenbassäng": "Vattentemperaturen ligger kring "
+      },
+      "splitSentences": true,
+      "valueOnly": true,
+      "approximate": true,
+      "replaceEqualParsedExact": true
+    },
+    "visitPages": [
+      {
+        "url": "https://www.piggelins.se/uthyrning-malmo/",
+        "title": "Praktisk information om privata badkalas på Rönnen",
+        "selector": "h3",
+        "requiredText": "^Rönnen, Malmö$",
+        "rules": [
+          {
+            "selector": "article p, main p",
+            "pattern": "Ni får tillgång till lokalen en halvtimme innan kalaset börjar.*en halvtimme efter för att städa och plocka undan[.] Ni tar själva med er det ni vill äta på kalaset[.]$",
+            "text": "Vid privata badkalas får man använda lokalen 30 minuter före och efter badet. Simredskap och leksaker finns att låna; mat tar man med själv."
+          }
+        ]
+      }
+    ],
     "name": "Rönnens varmbassäng – Piggelins barnsim",
     "operator": "Piggelins barnsim",
     "municipalityCode": "1280",
@@ -70909,11 +70935,7 @@
       {
         "name": "Varmvattenbassäng",
         "kind": "teaching",
-        "length": 7,
-        "temperature": [
-          34,
-          34
-        ]
+        "length": 7
       }
     ],
     "reservationOnly": true,
