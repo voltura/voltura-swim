@@ -13259,5 +13259,42 @@
       },
       "cover": true
     }
+  ],
+  "smogens-hafvsbad": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Sm%C3%B6gens_Hafvsbad_001,_2018.jpg/960px-Sm%C3%B6gens_Hafvsbad_001,_2018.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sm%C3%B6gens_Hafvsbad_001,_2018.jpg",
+      "publisher": "Kuriosatempel / Wikimedia Commons",
+      "caption": "Entrébyggnaden på Smögens Hafvsbad (2018)",
+      "cover": false,
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    }
+  ],
+  "vann-spa": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/VANN_Spa_Hotell_och_Konferens.JPG/960px-VANN_Spa_Hotell_och_Konferens.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:VANN_Spa_Hotell_och_Konferens.JPG",
+      "publisher": "EMEkblom / Wikimedia Commons",
+      "caption": "Entrén till VANN Spa Hotell & Konferens (2013)",
+      "cover": false,
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/VANN_Spa_Hotell_och_Konferens,_Strandbastu.JPG/960px-VANN_Spa_Hotell_och_Konferens,_Strandbastu.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:VANN_Spa_Hotell_och_Konferens,_Strandbastu.JPG",
+      "publisher": "EMEkblom / Wikimedia Commons",
+      "caption": "VANN:s strandbastu vid Färlevfjorden (arkivbild från 2013)",
+      "cover": false,
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    }
   ]
 }

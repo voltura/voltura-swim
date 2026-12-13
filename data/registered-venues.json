@@ -19703,7 +19703,32 @@
   },
   {
     "id": "smogens-hafvsbad",
+    "visitPages": [
+      {
+        "url": "https://www.smogenshafvsbad.se/spa/babyspa/",
+        "title": "Boka babyspa",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.smogenshafvsbad.se/spa/babyspa/\"]) h2",
+        "requiredText": "^Babyspa på Smögens Hafvsbad$",
+        "rules": [
+          {
+            "selector": ".wpb_wrapper p:contains(\"Under onsdagar välkomnar vi våra allra minsta gäster till spa\")",
+            "pattern": "^Under onsdagar välkomnar vi våra allra minsta gäster till spa[.]",
+            "text": "Babyspa för en vuxen med bebis bokas separat på onsdagar; kontrollera säsongens datum."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
+      {
+        "url": "https://www.smogenshafvsbad.se/spa/aktiviteter/",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.smogenshafvsbad.se/spa/aktiviteter/\"]) .wpb_wrapper p:contains(\"yoga/pilates\")",
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "yoga/pilates för en kostnad av [0-9]+:- per tillfälle[.]"
+        }
+      },
       {
         "url": "https://www.smogenshafvsbad.se/spa/",
         "keys": [
@@ -45510,7 +45535,43 @@
   },
   {
     "id": "sankt-jorgen-park-spa",
-    "visitPages": [{
+    "poolTemperatures": {
+      "url": "https://www.sanktjorgenpark.se/spa/sparitual",
+      "selector": "html:has(head link[rel=canonical][href=\"https://www.sanktjorgenpark.se/spa/sparitual\"]) main li > p:contains(\"isvak\")",
+      "suffixes": {
+        "Isvak i ritualspaet": " isvak"
+      },
+      "valueBefore": " isvak",
+      "valueOnly": true
+    },
+    "visitPages": [
+      {
+        "url": "https://www.sanktjorgenpark.se/paket/pool-club-daypass",
+        "title": "Pool Club Daypass",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.sanktjorgenpark.se/paket/pool-club-daypass\"]) main h1",
+        "requiredText": "^Pool Club Daypass$",
+        "rules": [
+          {
+            "selector": "main span.label",
+            "pattern": "^Fr 195 sek/gäst$",
+            "text": "Sommarens Pool Club Daypass annonseras från 195 kr per gäst, utan sparitual."
+          }
+        ]
+      },
+      {
+        "url": "https://www.sanktjorgenpark.se/paket/spa-ritual",
+        "title": "Sparitual",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.sanktjorgenpark.se/paket/spa-ritual\"]) main h1",
+        "requiredText": "^Sparitual$",
+        "rules": [
+          {
+            "selector": "main span.label",
+            "pattern": "^Fr 600 sek/gäst$",
+            "text": "Sparitual med Pool Club annonseras från 600 kr per gäst, utan måltid."
+          }
+        ]
+      },
+      {
       "url": "https://www.sanktjorgenpark.se/paket/day-bliss",
       "title": "Pris för paketet Day Bliss",
       "selector": "main h1",
@@ -45570,7 +45631,8 @@
       {
         "name": "Utomhuspool (sommartid)",
         "kind": "leisure"
-      }
+      },
+      {"name":"Isvak i ritualspaet","kind":"leisure"}
     ],
     "amenities": [
       "sauna",
@@ -52820,7 +52882,51 @@
   },
   {
     "id": "vann-spa",
+    "visitPages": [
+      {
+        "url": "https://www.vann.se/spa/dagspa/aftonlyx/",
+        "title": "Aftonlyx: kvällspaket",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.vann.se/spa/dagspa/aftonlyx/\"]) .wpb_wrapper p:contains(\"Charkbricka\")",
+        "requiredText": "^Spa kl[.] 18[.]00 [–-] 20[.]30$",
+        "rules": [
+          {
+            "pattern": "^Spa kl[.] 18[.]00 [–-] 20[.]30$",
+            "text": "Kvällspaketet Aftonlyx har spatid 18.00–20.30 med charkbricka; bokas separat."
+          }
+        ]
+      },
+      {
+        "url": "https://www.vann.se/spa/dagspa/vaskustlyx/",
+        "title": "Västkustlyx: dagspapaket",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.vann.se/spa/dagspa/vaskustlyx/\"]) p:contains(\"Klassisk västkusträkmacka\")",
+        "requiredText": "Klassisk västkusträkmacka serveras",
+        "rules": [
+          {
+            "selector": ".wpb_wrapper p:contains(\"Klassisk västkusträkmacka\")",
+            "pattern": "^Spa kl[.] 11[.]00 [–-] 14[.]30 eller kl[.] 14[.]00 [–-] 17[.]30$",
+            "text": "Västkustlyx bokas separat: spa 11.00–14.30 eller 14.00–17.30 med räkmacka."
+          }
+        ]
+      }
+    ],
+    "poolTemperatures": {
+      "url": "https://www.vann.se/spa/pooler/",
+      "selector": "html:has(head link[rel=canonical][href=\"https://www.vann.se/spa/pooler/\"]) .wpb_wrapper p:contains(\"gradiga källor\")",
+      "prefixes": {
+        "Varma utomhuskällor": "Här njuter du oavsett årstid av vackra vyer, salta vindar."
+      }
+    },
     "spaAmenityPages": [
+      {
+        "url": "https://www.vann.se/spa/dagspa/vaskustlyx/",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.vann.se/spa/dagspa/vaskustlyx/\"]) .wpb_wrapper p:contains(\"Klassisk västkusträkmacka\")",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "Klassisk västkusträkmacka serveras från kl[.] 12[.]00 och hämtas ut i baren när det passar dig"
+        }
+      },
       {
         "url": "https://www.vann.se/spa/bastu/",
         "keys": ["sauna"]
@@ -52858,7 +52964,9 @@
       {
         "name": "Stora utomhuspoolen",
         "kind": "leisure"
-      }
+      },
+      {"name":"Varma utomhuskällor","kind":"leisure","quantity":2},
+      {"name":"Plaskpool vid sommarbadet","kind":"leisure"}
     ],
     "amenities": [
       "relaxArea"
@@ -58048,6 +58156,14 @@
   },
   {
     "id": "akersberg-andrum-spa",
+    "poolTemperatures": {
+      "url": "https://akersberg.se/andrum/",
+      "selector": "html:has(head link[rel=canonical][href=\"https://akersberg.se/andrum/\"]) .elementor-widget-text-editor p:contains(\"Utomhuspool\")",
+      "prefixes": {
+        "Uppvärmd utomhuspool": "Utomhuspool "
+      },
+      "valueOnly": true
+    },
     "visitPages": [{
       "url": "https://akersberg.se/andrum/",
       "title": "Bokningsvillkor för Andrum Spa",
@@ -58119,6 +58235,8 @@
     ],
     "reservationOnly": true,
     "booking": [
+      { "title": "Boka fyra timmars spaentré", "url": "https://online.bookvisit.com/extras/bf639c29-d63b-48b8-b9b4-722a704745b1?category=82ac4649-1c8b-49e6-bd0d-a72978d5345c&channelid=dbde46fd-837d-49a2-b199-4a4816ccdd4e" },
+
       {
         "title": "Boka dagspa",
         "url": "https://akersberg.se/andrum/"

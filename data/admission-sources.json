@@ -6742,5 +6742,18 @@
       "requiredPriceRows": 4,
       "retainLastGoodOnFailure": true
     }
+  ],
+  "smogens-hafvsbad": [
+    {
+      "url": "https://www.smogenshafvsbad.se/spa/dagspa/",
+      "title": "Spaentré utan övernattning",
+      "selector": "html:has(head link[rel=canonical][href=\"https://www.smogenshafvsbad.se/spa/dagspa/\"]) .wpb_wrapper p:contains(\"Det går även att boka enbart entré till spa\")",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Det går även att boka enbart entré till spa måndag-torsdag [0-9]+:-,|fredag-söndag \\(samt röd dag \\+ dag innan helgdag\\) [0-9]+:-)$",
+      "requiredPriceRows": 2,
+      "retainLastGoodOnFailure": true
+    }
   ]
 }
