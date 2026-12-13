@@ -4365,6 +4365,24 @@
     "contactUrl": "https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/",
     "contactSelector": ".page-component-center-info-contact",
     "visitPages": [
+      {
+        "url": "https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/bad/",
+        "title": "Badkläder för små barn och hänglås",
+        "selector": ".page-component-center-bath-top h1",
+        "requiredText": "^Bada & simma på Actic Mörbybadet$",
+        "rules": [
+          {
+            "selector": "main li, main p",
+            "pattern": "^Du behöver eget hänglås med dig för att låsa$",
+            "text": "Ta med eget hänglås till klädskåpet."
+          },
+          {
+            "selector": "main li, main p",
+            "pattern": "^Babysimsbadbyxa som sitter tätt runt både ben och mage är obligatoriskt för barn upp till 3 år[.] Notera att användningen av engångsbadblöjor inte är tillåten i vattnet[.]$",
+            "text": "Barn upp till 3 år behöver täta badbyxor. Engångsbadblöjor är inte tillåtna i vattnet."
+          }
+        ]
+      },
       {"url":"https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/bad/","title":"Säkerhetsregler på Mörbybadet","selector":".page-component-center-bath-top h1","requiredText":"^Bada & simma på Actic Mörbybadet$","rules":[{"selector":".page-component-accordion-item:has(> .page-component-accordion-header:contains('Säkerhet')) li","pattern":"^Barn under 12 år och alla icke simkunniga över 12 år måste alltid bada tillsammans med simkunnig vuxen[.] \\(simkunnig anses den som kan simma 200 meter\\)$","nextLinePattern":"^Barn 0-6 år ska inte lämnas länge bort än en armlängds avstånd$","text":"Barn under 12 år och besökare som inte kan simma 200 m behöver en simkunnig vuxen. Barn 0–6 år ska vara inom en armlängds avstånd."}]},{
       "url": "https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/bad/",
       "title": "Rutschbanor och lek på Mörbybadet",
@@ -5862,6 +5880,26 @@
   },
   {
     "id": "kvarnparksbadet",
+    "visitPages": [
+      {
+        "url": "https://www.kvarnparksbadet.org/?page_id=25",
+        "title": "Provbad och gästbiljett",
+        "selector": "h1",
+        "requiredText": "^Bli medlem!$",
+        "rules": [
+          {
+            "selector": "#content p:has(> strong:contains('Provbad'))",
+            "pattern": "^Provbad:\\s*100\\s*kr[.] Besökande som ej är medlem på badet kan lösa provbadsbiljett[.] Dessa kostar 100\\s*kr/person[,]",
+            "text": "Prislistan anger 100 kr per person för provbad utan medlemskap."
+          },
+          {
+            "selector": "#content p:has(> strong:contains('Gästbiljett'))",
+            "pattern": "^Gästbiljett:\\s*90\\s*kr[.] Innehavare sommarkort kan ta med en gäst som då löser gästbiljett för 90\\s*kr[.]$",
+            "text": "Gästbiljetten på 90 kr gäller en gäst tillsammans med en sommarkortsinnehavare."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.kvarnparksbadet.org/?page_id=250",
@@ -5890,7 +5928,8 @@
         "name": "25 m",
         "length": 25,
         "kind": "lap",
-        "width": 10
+        "width": 10,
+        "depth": [1.1, 1.9]
       },
       {
         "name": "Barnbassängen med plaskdel",
@@ -10069,6 +10108,20 @@
   {
     "id": "solbergabadet",
     "visitPages": [
+      {
+        "url": "https://gotland.se/arkiv/drift--och-servicemeddelanden/arkiv/2026-03-23-trafikanpassningar-vid-bygget-av-nya-solbergabadet",
+        "title": "Väg till det befintliga badhuset under bygget",
+        "selector": "main h1",
+        "requiredText": "^Trafikanpassningar vid bygget av nya Solbergabadet$",
+        "rules": [
+          {
+            "selector": "main li:contains('befintliga badhuset'), main li:contains('inte möjligt att gå eller cykla vidare direkt')",
+            "lineCount": 2,
+            "pattern": "^Det är fortsatt möjligt att ta sig till det befintliga badhuset från Skolportsgatan[.] Det är inte möjligt att gå eller cykla vidare direkt mot Östra Hansegatan[.] Följ istället Skolportsgatan och Solbergagatan till Östra Hansegatan[.]$",
+            "text": "Under bygget når du nuvarande badhus från Skolportsgatan. Gående och cyklister mot Östra Hansegatan leds via Solbergagatan."
+          }
+        ]
+      },
       {
         "url": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/solbergabadet",
         "title": "Hänglås till skåpen",
