@@ -6135,6 +6135,42 @@
       "priceRows": "^(?:Vuxen|Ungdom|Pensionär)"
     }
   ],
+  "karlskrona-simhall": [
+    {
+      "url": "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/priser/",
+      "title": "Badentré",
+      "heading": "Bad i simhallen",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^(?:Vuxen: |Barn mellan 0 och 3 år: Gratis|Barn och ungdomar 4\\s*[-–]\\s*20 år: |Studerande med studerandelegitimation/pensionär: )",
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
+    }
+  ],
+  "rodeby-simhall": [
+    {
+      "url": "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/priser/",
+      "title": "Badentré",
+      "heading": "Bad",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^(?:Vuxen: |Barn mellan 0 och 3 år: Gratis|Barn och ungdomar 4\\s*[-–]\\s*20 år: |Studerande med studerandelegitimation/pensionär: )",
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
+    }
+  ],
+  "rodeby-utebad": [
+    {
+      "url": "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/priser/",
+      "title": "Badentré",
+      "heading": "Bad",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^(?:Vuxen: |Barn mellan 0 och 3 år: Gratis|Barn och ungdomar 4\\s*[-–]\\s*20 år: |Studerande med studerandelegitimation/pensionär: )",
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
+    }
+  ],
   "vaggabadet": [
     {
       "url": "https://vaggabadet.karlshamn.se/aktiviteter/bad-motionssim/priser-bad/",
