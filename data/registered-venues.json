@@ -34011,6 +34011,12 @@
         "title": "Hydrotrim – Relaxen och Duorelax",
         "rules": [
           {
+            "selector": "#relaxen-dummy > .woc-faq-accordion-dummy-content:nth-child(1) p",
+            "lineCount": 4,
+            "pattern": "^Bad, bubbel och bastu med fruktfat i 2 timmar[.] .*Betalar för minst 7 personer[.]$",
+            "text": "Privat helgbad bokas för två timmar och debiteras för minst sju personer. Det är inte drop-in-bad."
+          },
+          {
             "selector": "p:contains('Ni kommer helt själva kunna slappna av i badet')",
             "pattern": "^Duorelax för 2 personer i 1 timme och 30 minuter[.] Ni kommer helt själva kunna slappna av i badet, bubbelpoolen och bastun[.] Vi bjuder även på fruktfat[.]$",
             "text": "Duorelax är en privat bokning för två personer i 90 minuter med bassäng, bubbelpool och bastu."
