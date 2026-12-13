@@ -48970,12 +48970,63 @@
     "id": "larslunda-simhall",
     "amenitiesPages": [
       {
+        "url": "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/larslunda-simhall",
+        "selector": "#svid12_63c2878d19c47c88a1435b16:has(a[href='https://larslunda-simhall.goactivebooking.com/']) p",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Larslunda simhall erbjuder babysimkurser\\. Dessa går att boka i GoActive, antingen via deras app eller på webbsidan\\.$"
+        }
+      },
+      {
         "url": "https://www.strangnas.se/download/18.117b7dc619735fd73661c027/1749113881048/N%C3%A4ra%20%26%20nu_nr1%202025_webb.pdf#page=5",
         "accessibilityGuide": {"pattern": "får låna en badrullstol i simhallen, den kan sedan hissas ned i de fasta liftarna\\.", "summary": "Kommunen beskriver badrullstol och fasta bassängliftar samt anpassade omklädningsrum och duschar. Simhallen öppnade för allmänheten i augusti 2025.", "pdfPage":5}
       }
     ],
     "amenitiesPage": { "url": "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/larslunda-simhall/oppettider-i-larslunda-simhall", "keys": ["cafe"] },
     "visitPages": [
+      {
+        "url": "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/larslunda-simhall",
+        "title": "Babysim i Larslunda simhall",
+        "selector": "html:has(head link[rel=canonical][href='/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/larslunda-simhall']) h1",
+        "requiredText": "^Larslunda simhall$",
+        "rules": [
+          {
+            "selector": "#svid12_63c2878d19c47c88a1435b16:has(a[href='https://larslunda-simhall.goactivebooking.com/']) li",
+            "pattern": "^Kursen kostar 1 290 kronor per barn som deltar\\.$",
+            "text": "Babysimkurs kostar 1 290 kr per barn och bokas i GoActive."
+          },
+          {
+            "selector": "#svid12_63c2878d19c47c88a1435b16 li",
+            "pattern": "^Kurserna hålls i Rehabbassängen och vattentemperaturen är 34 grader\\.$",
+            "text": "Babysimkursen hålls i rehabbassängen vid 34 °C under kurstillfället."
+          }
+        ]
+      },
+      {
+        "url": "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/larslunda-simhall/oppettider-i-larslunda-simhall",
+        "title": "Crawlbana och hinderbana i Larslunda simhall",
+        "selector": "html:has(head link[rel=canonical][href='/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/larslunda-simhall/oppettider-i-larslunda-simhall']) h1",
+        "requiredText": "^Öppettider i Larslunda simhall$",
+        "rules": [
+          {
+            "selector": "#svid12_63c2878d19c47c88a1435b4d table:has(th:contains('Hinderbana')) tr:has(>td:contains('Fredag')) td:last-child",
+            "pattern": "^14-19$",
+            "text": "Enligt ordinarie schema är hinderbanan framme fredagar kl. 14.00–19.00."
+          },
+          {
+            "selector": "#svid12_63c2878d19c47c88a1435b4d table:has(th:contains('Hinderbana')) tr:has(>td:contains('Lördag')) td:last-child",
+            "pattern": "^12-15$",
+            "text": "Enligt ordinarie schema är hinderbanan framme lördagar kl. 12.00–15.00."
+          },
+          {
+            "selector": "#svid12_4b93e0081a0ad9ba6d94451e table:has(th:contains('Crawlbana')) tr:has(>td:contains('Måndag')) td:last-child",
+            "pattern": "^06\\.00-16\\.00, 18:30-20\\.30$",
+            "text": "Crawlbanan har ett eget schema, med uppehåll måndagar kl. 16.00–18.30. Se tider för alla dagar hos simhallen."
+          }
+        ]
+      },
       {
         "url": "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/larslunda-simhall/bassanger-i-larslunda-simhall",
         "title": "Bassänger i Larslunda simhall",
