@@ -5721,6 +5721,16 @@
   },
   {
     "id": "hoglundabadet",
+    "amenitiesPages": [{
+      "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/simskola/",
+      "selector": "main p:contains(\"sommartid på Höglundabadet\")",
+      "keys": [
+        "classes"
+      ],
+      "evidence": {
+        "classes": "Olika kurser startar flera gånger per termin i Torvalla simhall och sommartid på Höglundabadet\\."
+      }
+    }],
     "amenitiesPage": {
       "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/hoglundabadet/",
       "keys": ["cafe"],
@@ -7687,7 +7697,16 @@
   },
   {
     "id": "ansia-badpark",
-    "amenitiesPages": [
+    "amenitiesPages": [{
+      "url": "https://www.ansiabadpark.se/bra-att-veta-foumlre-ditt-besoumlk.html",
+      "selector": ".paragraph:contains(\"I omklädningsrummen finns dusch och bastu.\")",
+      "keys": [
+        "sauna"
+      ],
+      "evidence": {
+        "sauna": "I omklädningsrummen finns dusch och bastu\\."
+      }
+    },
       {
         "url": "https://www.ansiabadpark.se/servering.html",
         "selector": ".paragraph:contains('På Ansia Badpark finns en servering')",

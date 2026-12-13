@@ -2360,7 +2360,12 @@
   "hoglundabadet": [
     {
       "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/hoglundabadet/",
-      "title": "Fri entré och badinformation"
+      "title": "Fri entré och badinformation",
+      "heading": "Om Höglundabadet",
+      "prices": true,
+      "priceRows": "^Pris: Gratis\\.$",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true
     }
   ],
   "holiday-club-are": [
