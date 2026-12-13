@@ -30173,6 +30173,24 @@
   },
   {
     "id": "nybrostrandsbadet",
+    "visitPages": [
+      {
+        "url": "https://ystad.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bad/nybrostrandsbadet",
+        "title": "Besöksinformation och tillgänglighet",
+        "rules": [
+          {
+            "heading": "Om badet",
+            "pattern": "25-metersbassäng med 1 meters- och 3 meters-trampolin",
+            "text": "25-metersbassängen har sviktbrädor på 1 och 3 meter."
+          },
+          {
+            "heading": "Om badet",
+            "pattern": "^De angivna tiderna är öppettider i bassängerna\\. Omklädningsrummen är öppna i ytterligare 30 minuter för dusch och ombyte\\.$",
+            "text": "Omklädningsrummen är öppna 30 minuter efter att bassängerna stänger."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://ystad.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bad/nybrostrandsbadet",
@@ -31802,6 +31820,26 @@
         "url": "https://www.kristianstad.se/kristianstadsbadrike/infordittbesok.44692.html",
         "title": "Tillgänglighet och entré på Badriket",
         "rules": [
+          {
+            "heading": "Rullstol",
+            "pattern": "^Rullstolen går att ta med in omklädningsrummet där du på avsedd yta kan parkera rullstolen och byta till badstol eller brits\\. Vi har hjulskydd att låna ut, 24[–-]26 tum\\.$",
+            "text": "Omklädningsrummet har plats för att byta från rullstol till badstol eller brits. Hjulskydd i storlek 24–26 tum finns att låna."
+          },
+          {
+            "heading": "Hiss istället för trappor",
+            "pattern": "^Vi har hiss upp till rutschbana, hopptorn och relax, vilket också är de enda ställena det finns trappsteg\\.$",
+            "text": "Det finns hiss upp till rutschbanan, hopptornet och relaxavdelningen."
+          },
+          {
+            "heading": "Synnedsättning",
+            "pattern": "Vi har skyltar med blindskrift och där behov finns är färgsättningen kontrasterande\\.$",
+            "text": "Det finns skyltar med blindskrift och kontrastfärger där det behövs."
+          },
+          {
+            "heading": "Teleslinga",
+            "pattern": "^Teleslinga finns i receptionen\\.$",
+            "text": "Det finns teleslinga i receptionen."
+          },
           {
             "heading": "Ledsagare",
             "pattern": "^Ledsagare i tjänst till person med funktionsnedsättning går in fritt på Badriket\\. Ledsagaren visar upp intyg i receptionen\\. Ledsagaren ska vara ombytt till badkläder för att få vistas i bassängområdena\\.$",
@@ -46150,6 +46188,38 @@
   },
   {
     "id": "guldkroksbadet",
+    "visitPages": [
+      {
+        "url": "https://hjo.se/Kultur_turism_fritid/friluftsliv-och-motion/guldkroksbadet2/",
+        "title": "Besöksinformation och tillgänglighet",
+        "rules": [
+          {
+            "heading": "Bassängerna",
+            "pattern": "^Badet har en 50-metersbassäng som på den djupaste delen är 2 meter och på den grunda delen cirka 1,5 meter\\.",
+            "text": "50-metersbassängen är cirka 1,5–2 meter djup."
+          },
+          {
+            "heading": "För ett trivsamt och säkert bad",
+            "pattern": "^Barn under 12 år får inte bada utan vuxet simkunnigt sällskap\\.?$",
+            "text": "Barn under 12 år behöver sällskap av en simkunnig vuxen."
+          },
+          {
+            "heading": "För ett trivsamt och säkert bad",
+            "pattern": "^Uppstigning ur samtliga pooler sker 30 minuter innan stängning\\.?$",
+            "text": "Alla bassänger ska lämnas 30 minuter före stängning."
+          },
+          {
+            "pattern": "^Det finns en lift som kan användas för att komma ned i bassängen\\. Runt bassängen och ner till stranden finns stenplattor\\. På stranden finns en ramp ner i Vättern\\.",
+            "text": "Det finns en lift för att komma ner i bassängen. Rampen vid stranden går i stället ner i Vättern."
+          },
+          {
+            "heading": "Omklädning och toaletter",
+            "pattern": "Det finns även en tillgänglighetsanpassad toalett och där inne finns också ett skötbord\\.",
+            "text": "Det finns en tillgänglig toalett med skötbord."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://hjo.se/Kultur_turism_fritid/friluftsliv-och-motion/guldkroksbadet2/",
