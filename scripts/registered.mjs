@@ -6191,6 +6191,21 @@ function parseKrokomCalendar($, venue, source, today) {
   if (!exceptions.some(item => item.intervals.length)) {
     throw new Error("Unpublished or all-closed Krokom public swimming calendar");
   }
+  const activity = $("main p").toArray().some(node =>
+    /^När det är öppet på badhuset gäller allmänbad mellan klockan 17[.]30[-–]19[.]30 och motionssim från klockan 19[.]30[.]$/iu.test(normal($(node).text())));
+  // Apply the shared published split only to the two exact public calendars
+  // with the reviewed 17:30–21:00 edition. A differing event is kept intact.
+  if (activity && ["krokoms-badhus", "ange-badhus"].includes(venue.id) &&
+      exceptions.every(row => !row.intervals.length ||
+        row.intervals.length === 1 && row.intervals[0].start === 1050 && row.intervals[0].end === 1260)) {
+    const groups = [{ label: "Allmänbad", start: 1050, end: 1170 },
+      { label: "Motionssim", start: 1170, end: 1260 }];
+    return {
+      hours: groups.map(row => makeGroup({ label: row.label, kind: "swim" }, emptyWeek(), source)),
+      exceptions: exceptions.flatMap(row => groups.map(({ label, start, end }) =>
+        ({ ...row, label, intervals: row.intervals.length ? [{ start, end }] : [] }))),
+    };
+  }
   return { hours: [group], exceptions };
 }
 

@@ -29,3 +29,19 @@ test("Krokom's unpublished all-closed widget cannot borrow the adjacent Änge sc
 test("Krokom's calendar rejects a dated row outside the requested month", () => {
   assert.throws(() => read(krokom, month(krokom, [13], 12)), /Incomplete Krokom calendar entry/u);
 });
+
+test("Krokom and Änge split only the exact published public programme and never fill unpublished dates", () => {
+  const format = "<p>När det är öppet på badhuset gäller allmänbad mellan klockan 17.30-19.30 och motionssim från klockan 19.30.</p>";
+  for (const venue of [krokom, ange]) {
+    const published = format + month(venue, [13]);
+    const exact = read(venue, published).sections[0];
+    const day = date => exact.exceptions.filter(x => x.from === date);
+    assert.deepEqual(exact.hours.map(x => x.label), ["Allmänbad", "Motionssim"]);
+    assert.deepEqual(day("2027-01-13").map(({ label, intervals }) => [label, intervals]),
+      [["Allmänbad", [{ start: 1050, end: 1170 }]], ["Motionssim", [{ start: 1170, end: 1260 }]]]);
+    assert(day("2027-01-14").every(x => x.intervals.length === 0));
+    const unusual = published.replace("17.30–21.00", "17.30–20.00");
+    assert.deepEqual(read(venue, unusual).sections[0].hours.map(x => x.label), ["Allmänbad och motionssim"]);
+    assert.throws(() => read(venue, format + month(venue)), /Unpublished or all-closed Krokom/u);
+  }
+});
