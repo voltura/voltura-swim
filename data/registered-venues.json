@@ -45232,6 +45232,22 @@
         "name": "Varma utomhuskällor",
         "kind": "leisure",
         "temperatureApproximate": 39
+      },
+      {
+        "name": "Kalla källan inomhus",
+        "kind": "leisure"
+      },
+      {
+        "name": "Kallbadet vid utebastun",
+        "kind": "leisure"
+      },
+      {
+        "name": "Kolsyrebadet",
+        "kind": "leisure"
+      },
+      {
+        "name": "Bergrumsbadet",
+        "kind": "leisure"
       }
     ],
     "amenities": [
@@ -45302,7 +45318,84 @@
         }
       ]
     },
-    "hoursCalendarUrl": "https://yasuragi.se/spapaket-dag-och-kvall/dagpaket"
+    "hoursCalendarUrl": "https://yasuragi.se/spapaket-dag-och-kvall/dagpaket",
+    "poolTemperatures": {
+      "url": "https://yasuragi.se/japanska-badet/vara-bad-och-kallor",
+      "splitSentences": true,
+      "valueOnly": true,
+      "valueBefore": " precis intill",
+      "selectors": {
+        "Kalla källan inomhus": "main p:contains(\"kalla källa inomhus\")",
+        "Kallbadet vid utebastun": "main p:contains(\"kallbad på 12 grader\")",
+        "Kolsyrebadet": "main p:contains(\"små bubblor som simulerar kolsyra\")",
+        "Bergrumsbadet": "main p:contains(\"mäktiga berget\")"
+      },
+      "prefixes": {
+        "Kalla källan inomhus": "Vattentemperatur ",
+        "Kallbadet vid utebastun": "Upplev kontrasten mellan hetta och svalka i vår utebastu med utsikt över tallarna och Saltsjön, med ett uppfriskande kallbad på ",
+        "Kolsyrebadet": "Vattentemperatur ",
+        "Bergrumsbadet": "Vattentemperatur "
+      }
+    },
+    "visitPages": [
+      {
+        "url": "https://yasuragi.se/om-yasuragi/aldersgrans/",
+        "title": "Yasuragis åldersgräns",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Ordinarie åldersgräns är 18 år \\(16 år i målsmans sällskap\\)[.]$",
+            "text": "Åldersgräns 18 år, eller 16 år i målsmans sällskap."
+          }
+        ]
+      },
+      {
+        "url": "https://yasuragi.se/om-yasuragi/aldersgrans/",
+        "title": "Yasuragis åldersgräns på jullovet 2026–2027",
+        "selector": "main p",
+        "requiredText": "^Under följande datum har vi åldersgräns 13 år:$",
+        "validTo": "2027-01-10",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Jullov 18/12\\s*[-–]\\s*10/1-2027 \\(Gäller ej Nyårsafton 31/12\\)$",
+            "text": "13-årsgräns under jullovet 18 december 2026–10 januari 2027, utom på nyårsafton."
+          }
+        ]
+      },
+      {
+        "url": "https://yasuragi.se/spapaket-dag-och-kvall/morgonbad",
+        "title": "Morgonbad med frukost",
+        "rules": [
+          {
+            "selector": "main h2, main h3, main p",
+            "pattern": "^MORGONBAD 08[.]00\\s*[-–]\\s*12[.]00$",
+            "text": "Förbokat morgonbad med frukost: kl. 08.00–12.00."
+          },
+          {
+            "selector": "main p, main span, main div[class*=price]",
+            "pattern": "^Pris från: 690 kr per person$",
+            "text": "Morgonbad med frukost från 690 kr per person."
+          }
+        ]
+      },
+      {
+        "url": "https://yasuragi.se/spapaket-dag-och-kvall/vinterkvall",
+        "title": "Vinterkväll med middag",
+        "rules": [
+          {
+            "selector": "main h2, main h3, main p, main li",
+            "pattern": "^Kvällspaket 17[.]30\\s*[-–]\\s*22[.]30$",
+            "text": "Förbokad Vinterkväll med middag: kl. 17.30–22.30."
+          },
+          {
+            "selector": "main p, main span, main div[class*=price]",
+            "pattern": "^Pris från: 990 kr per person$",
+            "text": "Vinterkväll med middag från 990 kr per person."
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "almunge-simhall",
