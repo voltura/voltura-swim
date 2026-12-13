@@ -132,6 +132,69 @@
     }],
     "visitPages": [
       {
+        "url": "https://karlstad.se/sundstabadet/sa-funkar-det-hos-oss",
+        "title": "Badregler och enskild omklädning",
+        "selector": "main h1",
+        "requiredText": "^Så funkar det hos oss$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Barn under 12 år ska alltid, av säkerhetsskäl, ha sällskap i vattnet av en simkunnig, ombytt vuxen som ansvarar för barnet[.] Detsamma gäller alla, oavsett ålder, som inte kan simma[.]",
+            "text": "Barn under 12 år och den som inte kan simma behöver ha en ombytt, simkunnig vuxen med sig i vattnet."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^En vuxen simkunnig får som mest ha med sig/ansvara för 3 barn under 12 år[.] Är barnen äldre men inte simkunniga gäller samma sak[.]$",
+            "text": "En simkunnig vuxen får ansvara för upp till tre barn under 12 år eller äldre barn som inte kan simma."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Rekommenderad åldersgräns i omklädningsrummen är 7 år, men det är upp till den vuxne att besluta utifrån sin situation[.] Det finns även möjlighet",
+            "text": "Sundstabadet rekommenderar sju år som åldersgräns i omklädningsrummen. Ett enskilt omklädningsrum kan bokas i mån av plats."
+          }
+        ]
+      },
+      {
+        "url": "https://karlstad.se/sundstabadet/sa-funkar-det-hos-oss/poolklar",
+        "title": "Enskild omklädning med hjälpmedel",
+        "selector": "main h1",
+        "requiredText": "^Poolklar på Sundstabadet$",
+        "rules": [
+          {
+            "selector": "main li",
+            "lineCount": 2,
+          "pattern": "^Enskilda omklädningsrum med möjlighet att nyttja hjälpmedel finns att tillgå[.] Bokning krävs, kontakta Sundstabadets reception",
+            "text": "Enskilt omklädningsrum med hjälpmedel kan bokas genom receptionen."
+          }
+        ]
+      },
+      {
+        "url": "https://karlstad.se/sundstabadet/mat-och-dryck-pa-sundstabadet",
+        "title": "Egen matsäck i Badgallerian",
+        "selector": "main h1",
+        "requiredText": "^Mat och dryck på Sundstabadet$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Självklart är du välkommen att ha med dig egen mat eller fika när du besöker Sundstabadet[.] I Badgallerian [(]inne i badanläggningen, direkt i anslutning till de stora omklädningsrummen[)] finns bord och stolar ämnade för medhavd mat eller fika[.]",
+            "text": "Egen mat och fika får ätas i Badgallerian vid de stora omklädningsrummen."
+          }
+        ]
+      },
+      {
+        "url": "https://karlstad.se/sundstabadet/priser",
+        "title": "Kontantfri entré",
+        "selector": "main h1",
+        "requiredText": "^Priser på Sundstabadet$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Du kan betala med kort, Swish och presentkort[.] Vi tar inte kontanter[.]$",
+            "text": "Betala med kort, Swish eller presentkort. Kontanter tas inte emot."
+          }
+        ]
+      },
+      {
         "url": "https://karlstad.se/sundstabadet/bada/upplevelsebad",
         "title": "Utomhuspoolen i upplevelsebadet",
         "rules": [
@@ -12189,6 +12252,34 @@
   {
     "id": "norsjo-simhall",
     "visitPages": [
+      {
+        "url": "https://norsjo.se/kultur-fritid/norsjoarena/simhall/",
+        "title": "Uthyrning och simkunnighet",
+        "selector": "main h1",
+        "requiredText": "^Norsjö simhall$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Hyra badlakan: 40[:-]+$",
+            "text": "Badlakan kan hyras för 40 kr."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Hyra badkläder: 40[.:-]+$",
+            "text": "Badkläder kan hyras för 40 kr."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Hyra liten handduk: 30[:-]+$",
+            "text": "En liten handduk kan hyras för 30 kr."
+          },
+          {
+            "selector": "main p",
+            "pattern": "För att besöka simhallen själv ska du klara av att simma 25 meter[.] [(]Djupkort[)]$",
+            "text": "För att simma utan sällskap behöver du kunna simma 25 meter (djupkort)."
+          }
+        ]
+      },
       {
         "url": "https://norsjo.se/kultur-fritid/norsjoarena/simhall/simhallens-oppettider/",
         "title": "Julkul på Norsjö simhall",
@@ -49350,6 +49441,8 @@
         "name": "Bassäng",
         "kind": "teaching",
         "length": 12,
+        "width": 5.5,
+        "depth": [0.7, 1.7],
         "temperature": [
           28,
           32
@@ -63321,7 +63414,21 @@
       },
       "valueOnly": true
     },
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://akersberg.se/kontakt/",
+        "title": "Vad som ingår vid spabesöket",
+        "selector": "main h1",
+        "requiredText": "^Kontakt$",
+        "rules": [
+          {
+            "selector": "main [data-id='ac3860e'] p",
+            "pattern": "^När du besöker vårt spa så ingår utlåning av en handduk, badrock samt tofflor i din vistelse[.]$",
+            "text": "Vid spabesök ingår handduk, badrock och tofflor."
+          }
+        ]
+      },
+      {
       "url": "https://akersberg.se/bokningsvillkor/",
       "title": "Ordinarie åldersgräns i Andrum Spa",
       "rules": [
@@ -63343,6 +63450,14 @@
         "text": "Spaentrén gäller fyra timmar, inklusive tid för ombyte och dusch. Slottiden 15.00–19.00 prioriteras för konferensgäster; övriga kan boka i mån av plats."
       }]
     }],
+    "amenitiesPage": {
+      "url": "https://akersberg.se/andrum/",
+      "selector": "main [data-id='0930766'] p",
+      "accessibilityGuide": {
+        "pattern": "Vår spaavdelning är fullt tillgänglig med hiss ner till behandlings- och relaxytorna[.] För dig som behöver extra stöd finns både lift och duschstol att låna[.]$",
+        "summary": "Hiss går till behandlings- och relaxytorna. Lift och duschstol finns att låna."
+      }
+    },
     "spaAmenityPages": [
       {
         "url": "https://akersberg.se/mat-dryck/bistron/",
