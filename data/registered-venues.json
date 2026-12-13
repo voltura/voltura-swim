@@ -21018,6 +21018,18 @@
   },
   {
     "id": "nora-simhall",
+    "amenitiesPages": [{
+      "url": "https://www.bergslagen.se/se--gora/nora---filtrering/nora-simhall.html",
+      "selector": "p:contains(\"Här finns även bastu och mindre cafeteria\")",
+      "keys": [
+        "sauna",
+        "cafe"
+      ],
+      "evidence": {
+        "sauna": "Här finns även bastu och mindre cafeteria\\.",
+        "cafe": "Här finns även bastu och mindre cafeteria\\."
+      }
+    }],
     "visitPages": [{
       "url": "https://www.nora.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallen/",
       "title": "Betalning i simhallen",
@@ -29798,6 +29810,16 @@
   },
   {
     "id": "gamlegardsbadet",
+    "amenitiesPages": [{
+      "url": "https://www.abk.se/hyresgast/formaner-och-aktiviteter/gamlegardsbadet---gratis-for-alla",
+      "selector": "li:contains(\"Sommarsimskola\")",
+      "keys": [
+        "classes"
+      ],
+      "evidence": {
+        "classes": "^Sommarsimskola$"
+      }
+    }],
     "amenitiesPage": {
       "url": "https://www.abk.se/hyresgast/formaner-och-aktiviteter/gamlegardsbadet---gratis-for-alla",
       "keys": ["cafe"],
