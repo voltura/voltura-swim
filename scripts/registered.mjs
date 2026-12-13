@@ -7451,6 +7451,43 @@ function parseMullsjoHours($, _venue, source, today) {
   return { hours: [swim, entry], holidays, exceptions };
 }
 
+function trelleborgAdventureWindows(rows, header, day, ranges) {
+  const ordinary = combineSwimWindows(rows.filter(row => /^(?:Äventyrsbadet|hopp och lek)/iu.test(row))
+    .flatMap(row => ranges(row) ?? []));
+  const adventure = rows.filter(row => /^Äventyrsbadet\b/iu.test(row));
+  if (day === 2) {
+    const suffix = adventure.map(row => /^(Äventyrsbadet klockan .+?)\s*\(efter klockan (\d{1,2}) endast för vuxna från (\d{1,2}) år\)[.]?$/iu.exec(row)).filter(Boolean);
+    const dateScope = /^Onsdag, öppet klockan.+\(vuxenkväll efter klockan (\d{1,2})\)$/iu.exec(header);
+    const witnessed = rows.filter(row => /^Vuxenkväll efter klockan \d{1,2}[.]?$/iu.test(row));
+    if (suffix.length || dateScope || witnessed.length) {
+      const ages = suffix.length === 1 && Number(suffix[0][3]);
+      const gate = suffix.length === 1 && Number(suffix[0][2]) * 60;
+      const lead = suffix.length === 1 ? ranges(suffix[0][1]) : null;
+      const facility = ranges(header);
+      if (!dateScope || witnessed.length !== 1 || ages !== 18 || gate !== Number(dateScope[1]) * 60 ||
+        !witnessed.some(row => row.match(/\d+/u)?.[0] === dateScope[1]) || lead?.length !== 1 ||
+        lead[0].end !== gate || facility?.length !== 1 || facility[0].start > lead[0].start || facility[0].end <= gate) {
+        throw new Error("Missing or conflicting Trelleborg adults-only adventure session");
+      }
+      return [
+        ...ordinary.map(window => ({ ...window, end: Math.min(gate, window.end) })).filter(window => window.end > window.start),
+        { start: gate, end: facility[0].end, restricted: true, note: "Vuxenkväll från 18 år" },
+      ];
+    }
+  }
+  if (day === 4) {
+    const suffix = adventure.filter(row => /\(efter klockan 17 familjekväll, endast barn och ungdomar i vuxens sällskap[.] En vuxen på tre barn\/ungdomar gäller\)[.]?$/iu.test(row));
+    if (suffix.length === 1 && rows.some(row => /^Familjekväll efter klockan 17[.]?$/iu.test(row))) {
+      const gate = 17 * 60;
+      return ordinary.flatMap(window => [
+        { ...window, end: Math.min(window.end, gate) },
+        { ...window, start: Math.max(window.start, gate), note: "Familjekväll. Barn och ungdomar måste ha en vuxen med sig, högst tre per vuxen." },
+      ].filter(part => part.end > part.start));
+    }
+  }
+  return ordinary;
+}
+
 function parseTrelleborgBadhus($, _venue, source, today) {
   const region = heading($, "^Ordinarie öppettider").closest(".c-card");
   if (!region.length) throw new Error("Missing Trelleborg badhus timetable");
@@ -7467,10 +7504,10 @@ function parseTrelleborgBadhus($, _venue, source, today) {
     const morning = rows.filter(row => /^morgonbad\b/iu.test(row)).flatMap(row => ranges(row) ?? []);
     const lap = rows.filter(row => /^(?:motionssim|klockan .* i (?:gamla|nya) 25:an)/iu.test(row))
       .flatMap(row => ranges(row) ?? []);
-    const leisure = rows.filter(row => /^(?:äventyrsbadet|hopp och lek)/iu.test(row)).flatMap(row => ranges(row) ?? []);
+    const leisure = trelleborgAdventureWindows(rows, header, day, ranges);
     const warm = rows.filter(row => /^\d[.:]\d{1,2} meter klockan/iu.test(row)).flatMap(row => ranges(row) ?? []);
     lapWeek[day] = combineSwimWindows([...morning, ...lap]);
-    leisureWeek[day] = combineSwimWindows(leisure);
+    leisureWeek[day] = leisure;
     warmWeek[day] = combineSwimWindows(warm);
     entryWeek[day] = [...morning, ...windows].map(window => ({ ...window, end: window.end - 60 }))
       .filter(window => window.start < window.end);
