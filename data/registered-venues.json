@@ -37152,6 +37152,69 @@
     }
   },
   {
+    "id": "varbergs-kallbadhus",
+    "name": "Kallbadhuset i Varberg",
+    "municipalityCode": "1383",
+    "operator": "Kallbadhuset i Varberg",
+    "format": "factsOnly",
+    "url": "https://varbergsfastighets.se/fastigheter/fastighetsbestand/kallbadhuset",
+    "requiredText": "Kallbadhuset i Varberg",
+    "address": "Otto Torells gata 7",
+    "district": "Varberg",
+    "location": [
+      57.1087685,
+      12.2411379
+    ],
+    "environment": "mixed",
+    "pools": [],
+    "amenitiesPages": [
+      {
+        "url": "https://varbergsfastighets.se/fastigheter/fastighetsbestand/kallbadhuset",
+        "selector": "main p:contains(\"Förutom bastu och kalla havsbad\")",
+        "keys": [
+          "sauna"
+        ],
+        "evidence": {
+          "sauna": "Förutom bastu och kalla havsbad"
+        }
+      },
+      {
+        "url": "https://varbergsfastighets.se/byggprojekt/pagaende-byggprojekt/renovering-och-underhall---kallbadhuset",
+        "selector": "main p:contains(\"köket i cafét\")",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "köket i cafét"
+        }
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://varbergsfastighets.se/fastigheter/fastighetsbestand/kallbadhuset",
+        "title": "Tillgänglighet vid Kallbadhuset",
+        "selector": "main h1",
+        "requiredText": "^Kallbadhuset$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Anpassade parkeringsplatser vid Tullhusets baksida, ramp till brygga samt HWC[.]$",
+            "text": "Anpassad parkering finns bakom Tullhuset. Det finns ramp till bryggan och tillgänglig toalett. Rampen är inte en uppgift om tillträde ner i havet."
+          }
+        ]
+      }
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Underhåll och operatörsbyte 2027",
+          "url": "https://varbergsfastighets.se/byggprojekt/pagaende-byggprojekt/renovering-och-underhall---kallbadhuset"
+        }
+      ]
+    }
+  },
+  {
     "id": "stromstads-kallbadhus",
     "name": "Strömstads Kallbadhus",
     "municipalityCode": "1486",

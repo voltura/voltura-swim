@@ -50,6 +50,7 @@ import { ljungbyWinterEdition } from "./ljungby-winter-edition.mjs";
 import { kopingChristmas } from "./koping-christmas.mjs";
 import { parseRaaKallbadhus } from "./raa-kallbadhus.mjs";
 import { parseStromstadKallbadhus } from "./stromstad-kallbadhus.mjs";
+import { collectVarbergColdBath } from "./varberg-kallbadhus.mjs";
 import { collectPiggelinsMartenslundClasses } from "./piggelins-martenslund-classes.mjs";
 import { collectJornLucia } from "./jorn-lucia-event.mjs";
 import { collectYstadLucia } from "./ystad-lucia-event.mjs";
@@ -20809,6 +20810,12 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       if (venue.id === "duva-pool-motion" && facility?.sections[0]) {
         await collectDuvaFamilySwim(facility.sections[0], previousSection, fetchOfficial, trySource, stamp, today);
+      }
+      if (facility?.sections[0]?.id === "varbergs-kallbadhus") {
+        if (!verified && venue.visitPages) {
+          await refreshRegisteredVisitPages(facility.sections[0], previousSection, venue.visitPages, fetchOfficial, trySource, today);
+        }
+        await collectVarbergColdBath(facility.sections[0], previousSection, fetchOfficial, trySource, stamp, today);
       }
       results[index] = facility;
       if (facility && venue.photoSources) {
