@@ -586,6 +586,18 @@
       "source": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Iggesunds-badhus.html",
       "publisher": "Hudiksvalls kommun",
       "caption": "Motionsbassängen i Iggesunds badhus"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Iggesund_2018-07-01_image08.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Iggesund_2018-07-01_image08.jpg",
+      "publisher": "Håkan Skogsjö / Wikimedia Commons",
+      "credit": "Håkan Skogsjö",
+      "caption": "Iggesunds badhus sett från torget, juli 2018",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "kampementsbadet": [
@@ -1237,6 +1249,18 @@
       "source": "https://commons.wikimedia.org/wiki/File:Subdstabadet3.JPG",
       "publisher": "Janee / Wikimedia Commons, CC BY-SA 3.0",
       "caption": "Sundstabadets huvudentré och glasfasad, 2015"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Sundstabadet%2C_Karlstad.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Sundstabadet%2C_Karlstad.JPG",
+      "publisher": "I99pema / Wikimedia Commons",
+      "credit": "I99pema",
+      "caption": "Sundstabadets entré, april 2015",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "the-winery-hotel-rooftop-pool": [
@@ -13680,6 +13704,34 @@
       "license": {
         "name": "CC BY-SA 3.0",
         "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
+  "odenbadet": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Odenbadet_Falk%C3%B6ping_0231.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Odenbadet_Falk%C3%B6ping_0231.jpg",
+      "publisher": "Nasko / Wikimedia Commons",
+      "credit": "Nasko",
+      "caption": "Odenbadet och utomhusbassängen från ovan, juni 2020",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "adalshallen-simhall": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/%C3%85dalshallen_01.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:%C3%85dalshallen_01.JPG",
+      "publisher": "Hans Lindqvist / Wikimedia Commons",
+      "credit": "Hans Lindqvist",
+      "caption": "Ådalshallen sedd från norr (2014)",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
       "cover": false
     }
