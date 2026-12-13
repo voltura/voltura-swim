@@ -897,6 +897,32 @@ test("Bosön requires pool-specific confirmation before displaying training hall
   assert.equal(hoursFor(later, later.hours[0], "2037-12-04"), null);
 });
 
+test("Bosön keeps the verified same-day pool interval on an early rollover without restamping it", async () => {
+  const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = venues.find(v => v.id === "bosons-simbassang");
+  const source = venue.hoursUrl;
+  const page = body => '<meta property="article:modified_time" content="2026-12-13T18:31:19+01:00"><link rel="canonical" href="' +
+    source + '"><main><div><h3>Öppettider</h3><p>Måndag-Fredag 07.00-21.30</p><p>Lördag-Söndag 08:00-21:00</p>' +
+    body + "</div></main>";
+  const day = "2026-12-13", old = day + "T17:38:00Z", current = day + "T18:38:00Z";
+  const first = parseRegistered(venue, page("<p>Söndag 13/12 poolen ledig hela dagen!</p>"), null, day, old).sections[0];
+  const next = page("<p>Måndag 14/12 poolen är bokad:</p><p>Inga bokade tider 🙂</p>");
+  const parsed = (html, stamp = current, prior = first) => parseRegistered(venue, html, null, day, stamp, undefined, prior).sections[0];
+  const carried = parsed(next);
+  assert.equal(carried.hours.length, 2);
+  assert.deepEqual(hoursFor(carried, carried.hours[1], day), [{ start: 480, end: 1260 }]);
+  assert.equal(carried.hours[1].source.checkedAt, old);
+  assert.equal(carried.hours[0].source.checkedAt, current);
+  assert.deepEqual(hoursFor(carried, carried.hours[0], "2026-12-14"), [{ start: 420, end: 1290 }]);
+  const later = parsed(next, day + "T19:31:00Z", carried);
+  assert.equal(later.hours[1].source.checkedAt, old);
+  for (const html of [next.replace(source, "https://example.test/"), next.replace("</div>", "<p>Söndag 13/12 poolen är stängd</p></div>"),
+    next.replace("</div>", "<p>Söndag 13/12 poolen osäker</p></div>"), next.replace("</div>", "<p>Poolen är stängd för underhåll.</p></div>")]) {
+    assert.equal(parsed(html).hours.length, 1);
+  }
+  assert.equal(parsed(next, day + "T20:01:00Z").hours.length, 1);
+});
+
 test("Alfta public-swim closure expires after the published months", async () => {
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const venue = venues.find(entry => entry.id === "alfta-sim-och-sporthall");

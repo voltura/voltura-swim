@@ -35,7 +35,7 @@ import { fetchCampRipanHours, parseCampRipanSpaHours } from "./camp-ripan-spa-ho
 import { parseSkansenOlandRelax } from "./skansen-oland-relax.mjs";
 import geography from "../data/sweden-geography.json" with { type: "json" };
 import venues from "../data/registered-venues.json" with { type: "json" };
-import { addDays, holidayDates, hoursFor, localClock, weekday } from "../src/availability.ts";
+import { addDays, fresh, holidayDates, hoursFor, localClock, weekday } from "../src/availability.ts";
 import { visitorAmenityKeys } from "../src/model.ts";
 import { addLinkedVisitorAmenities, facilityPageText, publishedFacilityOffers, refreshSpaAmenities, reviewedAmenityOffers, visitorAmenities, visitorInfoLines } from "./visitor-amenities.mjs";
 import { advertisedPreview, normal, parseContact, parseWeek, sourceAddress } from "./stockholm.mjs";
@@ -16439,7 +16439,7 @@ function parseVilhelminaHours($, _venue, source) {
   return { hours };
 }
 
-function parseBosonPool($, _venue, source, today) {
+function parseBosonPool($, _venue, source, today, _supporting, previous) {
   const panel = $("h3").filter((_, node) => normal($(node).text()) === "Öppettider").first().parent();
   const rows = lines($, panel.children("p"));
   const week = parseWeek(rows);
@@ -16473,6 +16473,36 @@ function parseBosonPool($, _venue, source, today) {
       ].filter(({ start, end }) => start < end)), regular);
       addOverride(exceptions, group, date, publicTimes);
     }
+  }
+  // The provider can replace the last same-day detail with the next date
+  // before the current evening ends. Keep the specifically verified pool
+  // opening for today only, never restore it from facility hours alone.
+  const instant = new Date(source.checkedAt);
+  const local = localClock(instant);
+  const exact = "https://www.boson.se/traning-och-tester/traning/gym/";
+  const priorGroups = (previous?.id === "bosons-simbassang" ? previous.hours : []).filter(item =>
+    item.label === group.label && item.kind === "swim" && item.poolLength === 16 &&
+    item.source?.url === exact && fresh(item.source, instant) &&
+    localClock(new Date(item.source.checkedAt)).date === today);
+  const announcedToday = rows.some(row => {
+    const dated = row.match(/^\p{L}+\s+(\d{1,2}\/\d{1,2})(?:\s|$)/u);
+    return dated && dateOf(dated[1], updated) === today;
+  });
+  const uncertain = rows.some(row => /(?:poolen|bassängen).*(?:stäng|avstäng|inställ|driftstör)/iu.test(row) &&
+    !row.match(/^(\p{L}+)\s+(\d{1,2}\/\d{1,2})\s+/iu));
+  const proved = priorGroups.map(item => ({ item, intervals: hoursFor(previous, item, today) }))
+    .filter(x => x.intervals?.length);
+  const inherited = proved.length === 1 ? proved[0] : null;
+  if (source.url === exact && $('link[rel="canonical"]').attr("href") === exact &&
+      local.date === today && !announcedToday && !uncertain && inherited &&
+      !previous?.closure && !previous?.reservationOnly &&
+      exceptions.some(x => x.from === addDays(today, 1) && x.intervals.length) &&
+      inherited.intervals.some(x => x.end > local.minute) &&
+      inherited.intervals.every(x => !x.restricted && week[weekday(today)].some(span => x.start >= span.start && x.end <= span.end))) {
+    const carriedWeek = emptyWeek();
+    carriedWeek[weekday(today)] = inherited.intervals;
+    return { hours: [group, { ...group, source: inherited.item.source, week: carriedWeek,
+      validFrom: today, validTo: today }], exceptions };
   }
   return { hours: [group], exceptions };
 }
