@@ -33999,6 +33999,63 @@
     }
   },
   {
+    "id": "stromstads-kallbadhus",
+    "name": "Strömstads Kallbadhus",
+    "municipalityCode": "1486",
+    "operator": "Strömstads Badanstalt",
+    "format": "stromstadKallbadhus",
+    "url": "https://www.stromstad-bad.se/kallbadhus/",
+    "directory": "https://www.stromstadslokaler.se/omrade/kallbadhuset-2/",
+    "address": "Laholmen",
+    "district": "Strömstad",
+    "location": [
+      58.93749,
+      11.16608
+    ],
+    "environment": "outdoor",
+    "groups": [
+      {
+        "label": "Sommarbad",
+        "kind": "entry"
+      },
+      {
+        "label": "Vinterbad med bastu",
+        "kind": "entry"
+      }
+    ],
+    "pools": [],
+    "amenitiesPages": [
+      {
+        "url": "https://www.stromstad-bad.se/kallbadhus/",
+        "selector": ".q_elements_item_content:has(h3:contains('Vinterbad med bastu')) p:contains('Bastu med salta bad!')",
+        "keys": [
+          "sauna"
+        ],
+        "evidence": {
+          "sauna": "^Bastu med salta bad!$"
+        }
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.stromstad-bad.se/kallbadhus/",
+        "title": "Bad och bastu vid Laholmen",
+        "rules": [
+          {
+            "selector": ".q_elements_item_content:has(h3:contains('Vinterbad med bastu')) p",
+            "pattern": "^Pris: 60 kr / Alt[.] årskort 1200 kr$",
+            "text": "Vinterbad med bastu kostar 60 kr per besök (årskort 1 200 kr)."
+          },
+          {
+            "selector": ".q_elements_item_content:has(h3:contains('Sommarbad')) p",
+            "pattern": "^Fri entré!$",
+            "text": "Fri entré till badet juni–augusti."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "stromstads-badanstalt",
     "name": "Strömstads Badanstalt",
     "municipalityCode": "1486",

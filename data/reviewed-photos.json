@@ -13643,5 +13643,19 @@
       },
       "cover": true
     }
+  ],
+  "stromstads-kallbadhus": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Str%C3%B6mstads_kallbadhus%2C_november_2017.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Str%C3%B6mstads_kallbadhus,_november_2017.jpg",
+      "publisher": "Modestus~svwiki / Wikimedia Commons",
+      "credit": "Modestus~svwiki",
+      "caption": "Strömstads kallbadhus vid Laholmen, november 2017",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": true
+    }
   ]
 }
