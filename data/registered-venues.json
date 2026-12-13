@@ -55434,7 +55434,17 @@
         "cafe": "bar i loungen där drycker och snacks serveras dagligen, och mellan kl[.]12[.]00-17[.]00 serveras lättare rätter[.]"
       }
     }],
-    "visitPages": [
+    "visitPages": [{
+      "url": "https://akerblads.se/spa/spa-paket-utan-logi/",
+      "title": "Utomhuskällans vädergräns",
+      "rules": [
+        {
+          "selector": "p:contains('Önskar ni besöka vårt SPA')",
+          "pattern": "varm utomhuskälla \\(Ej öppen vid -15°C eller kallare\\)",
+          "text": "Den varma utomhuskällan är inte öppen när lufttemperaturen är −15 °C eller lägre. Det gäller inte resten av spaet."
+        }
+      ]
+    },
       {
         "url": "https://akerblads.se/spa/",
         "title": "Bassänger i spaet",
@@ -58550,7 +58560,17 @@
       ],
       "match": "Öppettider:"
     },
-    "visitPages": [
+    "visitPages": [{
+      "url": "https://astadvingard.se/sinnenas-spa/dagspa/",
+      "title": "Källdammen ingår i dagspa",
+      "rules": [
+        {
+          "selector": "p:contains('källdammen som följer årstidens temperatur')",
+          "pattern": "^Under ett dagspa-besök får du tillgång till hela Sinnenas Spa med olika bastumiljöer, källdammen som följer årstidens temperatur",
+          "text": "Kallbad i källdammen ingår med bokad dagspaentré. Vattentemperaturen följer årstiden."
+        }
+      ]
+    },
       {
         "url": "https://astadvingard.se/sinnenas-spa/dagspa/",
         "title": "Åldersgräns för dagspa",
