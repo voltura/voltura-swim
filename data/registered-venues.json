@@ -43822,7 +43822,7 @@
           }
         ]
       },
-      {"url":"https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar","title":"Badregler för Bollnäs kommuns simhallar","selector":"main li","rules":[{"pattern":"Spädbarn använder tättslutande badbyxor eller badblöja[.]","text":"Spädbarn behöver tättslutande badbyxor eller badblöja."},{"pattern":"Badkläder är inte tillåtet i bastun[.] Använd en handduk att sitta på","text":"Använd inte badkläder i bastun. Sitt på en handduk."},{"pattern":"Du är välkommen att ta med eget fika eller mat att äta på anvisad plats","text":"Eget fika och mat får ätas på anvisad plats."}]},
+      {"url":"https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar","title":"Badregler för Bollnäs kommuns simhallar","selector":"main li","rules":[{"pattern":"Spädbarn använder tättslutande badbyxor eller badblöja[.]","text":"Spädbarn behöver tättslutande badbyxor eller badblöja."},{"pattern":"Badkläder är inte tillåtet i bastun[.] Använd en handduk att sitta på","text":"Använd inte badkläder i bastun. Sitt på en handduk."},{"pattern":"Du är välkommen att ta med eget fika eller mat att äta på anvisad plats","text":"Eget fika och mat får ätas på anvisad plats."},{"pattern":"Max antal medföljande icke simkunniga barn och unga under 18 år är tre \\(3\\) per badande, simkunnig vuxen över 18 år","text":"En simkunnig och badande vuxen över 18 år får följa med högst tre barn eller ungdomar under 18 år som inte kan simma."},{"pattern":"Barn över 9 år som kan simma 200 meter samt läsa och förstå skyltar och säkerhetsinstruktioner","text":"Barn över 9 år får bada utan vuxen om de kan simma 200 meter och förstå skyltar och säkerhetsinstruktioner. Simtest kan krävas."}]},
       {"url":"https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/bollnas-simhall","title":"Bassänger och familjebad i Bollnäs simhall","selector":"main p","rules":[{"pattern":"25-metersbassäng med en 3- och 1-meters svikt och en 12,5 meter lång, grund barnbassäng med rutschkana","text":"Barnbassängen har rutschkana. 25-metersbassängen har enmeters- och tremeterssvikt."}]}
     ],
     "amenitiesPages": [
@@ -43914,6 +43914,19 @@
     "visitPages": [
       {
         "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/arbra-simhall",
+        "title": "Aktiviteter i lilla bassängen",
+        "selector": "main p",
+        "requiredText": "Aktiviteter v[.]\\s*6[–-]17 med undantag för sportlov och påsklov",
+        "rules": [
+          {
+            "selector": "main tr:has(td:contains(Torsdag)) td",
+            "pattern": "Lilla bassängen stängd 14[.]30[-–]18[.]40",
+            "text": "Under aktivitetsveckorna 6–17 är lilla bassängen stängd torsdagar 14.30–18.40, utom under sportlov och påsklov."
+          }
+        ]
+      },
+      {
+        "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/arbra-simhall",
         "title": "Fri entré för de minsta med betalande vuxen",
         "selector": "main h1",
         "requiredText": "^Arbrå simhall$",
@@ -43925,7 +43938,7 @@
           }
         ]
       },
-      {"url":"https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar","title":"Badregler för Bollnäs kommuns simhallar","selector":"main li","rules":[{"pattern":"Spädbarn använder tättslutande badbyxor eller badblöja[.]","text":"Spädbarn behöver tättslutande badbyxor eller badblöja."},{"pattern":"Badkläder är inte tillåtet i bastun[.] Använd en handduk att sitta på","text":"Använd inte badkläder i bastun. Sitt på en handduk."},{"pattern":"Du är välkommen att ta med eget fika eller mat att äta på anvisad plats","text":"Eget fika och mat får ätas på anvisad plats."}]}
+      {"url":"https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar","title":"Badregler för Bollnäs kommuns simhallar","selector":"main li","rules":[{"pattern":"Spädbarn använder tättslutande badbyxor eller badblöja[.]","text":"Spädbarn behöver tättslutande badbyxor eller badblöja."},{"pattern":"Badkläder är inte tillåtet i bastun[.] Använd en handduk att sitta på","text":"Använd inte badkläder i bastun. Sitt på en handduk."},{"pattern":"Du är välkommen att ta med eget fika eller mat att äta på anvisad plats","text":"Eget fika och mat får ätas på anvisad plats."},{"pattern":"Max antal medföljande icke simkunniga barn och unga under 18 år är tre \\(3\\) per badande, simkunnig vuxen över 18 år","text":"En simkunnig och badande vuxen över 18 år får följa med högst tre barn eller ungdomar under 18 år som inte kan simma."},{"pattern":"Barn över 9 år som kan simma 200 meter samt läsa och förstå skyltar och säkerhetsinstruktioner","text":"Barn över 9 år får bada utan vuxen om de kan simma 200 meter och förstå skyltar och säkerhetsinstruktioner. Simtest kan krävas."}]}
     ],
     "name": "Arbrå simhall",
     "operator": "Bollnäs kommun",
@@ -44005,6 +44018,26 @@
   },
   {
     "id": "kilafors-simhall",
+    "visitPages": [
+      {
+        "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/kilafors-simhall",
+        "title": "Bastuns öppettider, simhallen är stängd",
+        "selector": "main h2#h-Bastunoppen, main h2#h-Oppettiderbastu",
+        "requiredText": "^Bastun öppen$",
+        "rules": [
+          {
+            "selector": "main #svid12_657a7c4219ed4412bae6eb48 table tbody tr:has(td:contains(Måndag))",
+            "pattern": "Måndag\\s*[-–]\\s*fredag\\s*16[.]00[-–]19[.]30",
+            "text": "Bastuns ordinarie vardagstider är 16.00–19.30. Se separata helgtider; simhallen är stängd."
+          },
+          {
+            "selector": "main #svid12_657a7c4219ed4412bae6eb48 table tbody tr:has(td:contains(Lördag))",
+            "pattern": "Lördag\\s*10[.]00[-–]13[.]00",
+            "text": "Bastuns ordinarie lördagstid är 10.00–13.00. Se separata helgtider."
+          }
+        ]
+      }
+    ],
     "name": "Kilafors simhall",
     "operator": "Bollnäs kommun",
     "municipalityCode": "2183",
