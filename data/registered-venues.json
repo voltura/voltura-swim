@@ -9040,8 +9040,8 @@
       "selector": "main p",
       "validTo": "2027-08-31",
       "rules": [{
-        "pattern": "Säby sim- och sporthall öppnar för allmänheten, men planen är våren/sommaren 2027\\.$",
-        "text": "Salems kommun planerar att öppna badet igen våren eller sommaren 2027."
+        "pattern": "Den preliminära bedömningen är att Säby sim- och sporthall ska stå färdig sommaren 2027[.]$",
+        "text": "Salems kommun bedömer preliminärt att renoveringen blir klar sommaren 2027. Inget öppningsdatum är beslutat."
       }]
     }],
     "name": "Säby sim- och sporthall",
@@ -14124,6 +14124,18 @@
       }
     },
     "visitPages": [{
+      "url": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/relaxavdelning/",
+      "title": "Vedeldad bastu på Arena Oskarshamn",
+      "selector": "p:contains('Under vinterhalvåret kan du njuta')",
+      "requiredText": "^Under vinterhalvåret kan du njuta av vår vedeldade bastu[.]",
+      "rules": [
+        {
+          "selector": "table:has(th:contains(Vedbastu)):has(td:nth-child(3):contains('Måndag 16.00-20.00')):has(td:nth-child(3):contains('Tisdag 07.00-11.00')):has(td:nth-child(3):contains('Onsdag 16.00-20.00')):has(td:nth-child(3):contains('Fredag 14.00-18.00')) th:contains(Vedbastu)",
+          "pattern": "^Vedbastu$",
+          "text": "Vedbastu under vinterhalvåret: måndag 16.00–20.00, tisdag 07.00–11.00, onsdag 16.00–20.00 och fredag 14.00–18.00. Tiderna gäller bastun, inte bassängerna."
+        }
+      ]
+    }, {
       "url": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/motionssim/",
       "title": "Motionssim på Arena Oskarshamn",
       "rules": [{
