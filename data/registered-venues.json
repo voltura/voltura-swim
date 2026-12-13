@@ -20951,7 +20951,30 @@
       "keys": ["classes"],
       "evidence": { "classes": "kör vi igång med vattengympa på Korsavad" }
     }],
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/korsavads-simhall",
+        "title": "Besöksregler och banor vid vattengympa",
+        "selector": "main h1",
+        "requiredText": "^Korsavads simhall$",
+        "rules": [
+          {
+            "selector": "main p:contains('vi tar emot både kort och Swish')",
+            "pattern": "Våra bad och dess kiosker är kontantfria men vi tar emot både kort och Swish[.]$",
+            "text": "Betala med kort eller Swish. Kontanter tas inte emot."
+          },
+          {
+            "selector": "main li:contains('över 12 år och simkunnig')",
+            "pattern": "^För att barn ska få bada utan vuxen/förälders tillsyn på våra bad krävs att barnet är över 12 år och simkunnig [(]kan simma minst 200 m[)][.]",
+            "text": "För att bada utan vuxen måste barn vara äldre än 12 år och kunna simma minst 200 m."
+          },
+          {
+            "selector": "main p:contains('två banor i bassängen reserverade för vattengympan')",
+            "pattern": "^Ingen föranmälan krävs och deltagande ingår i ordinarie entréavgift[.] Under passen är två banor i bassängen reserverade för vattengympan[.]",
+            "text": "Vattengympan ingår i entrén, utan föranmälan. Två banor är reserverade för vattengympan under passen."
+          }
+        ]
+      },{
       "url": "https://www.korpen.se/korpensimrishamn/aktiviteter/vattengympa/",
       "title": "Korpen Simrishamns vattengympa",
       "rules": [{
@@ -21128,6 +21151,26 @@
   },
   {
     "id": "tobisviksbadet",
+    "visitPages": [
+      {
+        "url": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad",
+        "title": "Vattentemperatur och hopp i Tobisviksbadet",
+        "selector": "main h1",
+        "requiredText": "^Friluftsbad$",
+        "rules": [
+          {
+            "selector": "#svid12_46efd5d5196c8e877443a167 li:contains('värms upp till 22 grader')",
+            "pattern": "^Poolerna värms upp till 22 grader, men påverkas av lufttemperatur över dygnet, väder och vind[.]",
+            "text": "När badet är öppet värms bassängerna till omkring 22 °C. Vädret påverkar temperaturen."
+          },
+          {
+            "selector": "#svid12_46efd5d5196c8e877443a167 li:contains('trampolin med enmeterssvikt')",
+            "pattern": "^En 50-meter lång tävlingsbassäng utrustad med en ny tre meter hög hopp-plattform, trampolin med enmeterssvikt,",
+            "text": "50-metersbassängen har en 3-metersplattform och en svikt på 1 meter."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad",
@@ -21194,6 +21237,24 @@
   {
     "id": "hammenhogsbadet",
     "visitPages": [
+      {
+        "url": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/friluftsbad",
+        "title": "Bassänger på Hammenhögsbadet",
+        "selector": "main h1",
+        "requiredText": "^Friluftsbad$",
+        "rules": [
+          {
+            "selector": "#svid12_3712e684197a1f99fdd14859 li:contains('värms upp till 28 grader')",
+            "pattern": "^Poolerna värms upp till 28 grader, men påverkas av lufttemperatur över dygnet, väder och vind[.]",
+            "text": "När badet är öppet värms bassängerna till omkring 28 °C. Vädret påverkar temperaturen."
+          },
+          {
+            "selector": "#svid12_3712e684197a1f99fdd14859 li:contains('två trampoliner')",
+            "pattern": "^En 25-meter lång utomhusbassäng med två trampoliner samt en separat undervisningsdel[.]$",
+            "text": "25-metersbassängen har två trampoliner. Undervisningsdelen är separat."
+          }
+        ]
+      },
       {
         "url": "https://www.simrishamn.se/nyheter/nyhetsarkiv/2026-07-01-hammenhogsbadet-haller-stangt-sommaren-2026",
         "title": "Kommunens besked om stängningen sommaren 2026",
@@ -51807,6 +51868,24 @@
       }
     ],
     "visitPages": [
+      {
+        "url": "https://sbrunn.se/spa/",
+        "title": "Träning och familjetider",
+        "selector": "html:has(head link[rel=canonical][href='https://sbrunn.se/spa/']) h1",
+        "requiredText": "^Spa & wellness$",
+        "rules": [
+          {
+            "selector": "main .fusion-panel:has(h4:contains('Träning')) p:contains('motioncykel')",
+            "pattern": "^Vi har motionsredskap som våra gäster kan använda under sin vistelse hos oss[.] Det finns ett löpband, en motioncykel, en crosstrainer, fitnessboll samt matta[.] Redskapen finns vid spaavdelningen i plan 2",
+            "text": "På plan 2 finns motionsredskap vid spaet. Fråga vid bokning om de ingår i ditt pass."
+          },
+          {
+            "selector": "main:has(p:contains('Söndagar: 08:00-14:30')) p:contains('Barn mellan 5-12 år välkomna')",
+            "pattern": "^Barn mellan 5-12 år välkomna alla dagar mellan kl 08:00-16:00[.]",
+            "text": "Barn 5–12 år är välkomna kl. 08.00–16.00 när spaet är öppet. På söndagar stänger spaet kl. 14.30."
+          }
+        ]
+      },
       {
         "url": "https://sbrunn.se/spa/",
         "title": "Tillgång för dagbesökare",
