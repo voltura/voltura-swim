@@ -60,7 +60,6 @@ test("Grand Hôtel date rollover: refuse redirects and preserve exact failed dat
 
 test("Grand Hôtel date-only prototype cannot change current visitor display before rollout", async()=>{
   const { importRegistered } = await import("../scripts/registered.mjs");
-  const url="https://grandhotel.se/spa-fitness/dagspa";
   const opening='<main><h1>Dagspa</h1><h2>SPAENTRÉ: NORDISKA BADET DE LUXE</h2></main>';
   let bookedProductQueries=0;
   const get=async u=>{
