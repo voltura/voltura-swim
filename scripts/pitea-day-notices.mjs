@@ -7,14 +7,22 @@ export const piteaDayNoticesUrl = "https://www.pitea.se/bad/";
 
 // The landing page's short notices have different scope from the holiday table:
 // Hortlax explicitly closes the pool; Öjebyn describes reception and a named session.
-export function piteaDayNotices(venue, html, today, hours, prior) {
+const lunchCancelled = /[.] Lunchsim utgår[.]$/iu;
+const lapLabel = "Stora bassängen";
+
+export function piteaDayNotices(venue, html, today, hours, prior, otherExceptions = []) {
   const name = { "hortlax-simhall": "Hortlax simhall", "ojeby-simhall": "Öjeby simhall" }[venue.id];
   if (!name) return { exceptions: [], notices: [] };
+  const sameGroup = (x, group) => x.kind === group.kind && x.label === group.label;
+  const conflicts = (group, date) => otherExceptions.some(x => sameGroup(x, group) && x.from <= date && date <= x.to);
   const retain = () => {
     const notices = (prior?.notices ?? []).filter(n => n.url === piteaDayNoticesUrl && n.from === n.to && n.to >= today);
-    return { notices, exceptions: name === "Hortlax simhall" ? (prior?.exceptions ?? [])
-      .filter(x => x.from === x.to && x.kind === "swim" && Array.isArray(x.intervals) && !x.intervals.length &&
-        notices.some(n => n.from === x.from)) : [] };
+    return { notices, exceptions: (prior?.exceptions ?? [])
+      .filter(x => x.from === x.to && x.kind === "swim" && Array.isArray(x.intervals) && !conflicts(x, x.from) &&
+        notices.some(n => n.from === x.from && (
+          name === "Hortlax simhall" ? !x.intervals.length :
+            x.label === lapLabel && lunchCancelled.test(n.text) && !!x.intervals.length &&
+              x.intervals.every(w => w.note !== "Lunchsim")))) };
   };
   if (!html) return retain();
 
@@ -49,6 +57,15 @@ export function piteaDayNotices(venue, html, today, hours, prior) {
     if (wholePool) {
       for (const group of hours) if (group.kind === "swim" && date >= group.validFrom && date <= group.validTo &&
           !exceptions.some(x => x.from === date && x.label === group.label)) addOverride(exceptions, group, date, []);
+    } else if (lunchCancelled.test(raw)) {
+      // The named cancellation is not a closure of the reception hours or any other basin.
+      const current = hours.filter(group => group.kind === "swim" && group.label === lapLabel &&
+        date >= group.validFrom && date <= group.validTo);
+      if (current.length !== 1 || conflicts(current[0], date) ||
+          exceptions.some(x => x.from === date && sameGroup(x, current[0]))) continue;
+      const windows = current[0].week?.[weekday(date)] ?? [];
+      const remaining = windows.filter(w => w.note !== "Lunchsim");
+      if (windows.length - remaining.length === 1 && remaining.length) addOverride(exceptions, current[0], date, remaining);
     }
   }
   return { exceptions, notices };

@@ -21,3 +21,19 @@ test("Piteå planning closures use the matching venue and never turn a reception
   assert.deepEqual(piteaDayNotices(venue, fixture, "2026-12-15", groups, full), { exceptions: [], notices: [] });
   assert.deepEqual(piteaDayNotices(venue, fixture.replace("Måndag 14/12 är", "Tisdag 14/12 är"), today, groups).exceptions, []);
 });
+
+test("Öjeby cancels only one explicitly identified lunch swim, independent of reception and other basins", () => {
+  const tuesday = [{ start:480,end:510 }, { start:660,end:710,note:"Lunchsim" }, { start:900,end:1230 }];
+  const regular = { ...groups[0], label:"Stora bassängen", week:[[], tuesday, [], [], [], [], []] };
+  const warm = { ...groups[0], label:"Varmbadet", week:[[], [{start:960,end:1170}], [], [], [], [], []] };
+  const ojeby = { id:"ojeby-simhall" };
+  const exact = piteaDayNotices(ojeby, fixture, today, [regular, warm]);
+  const expected = {from:"2026-12-15", to:"2026-12-15", kind:"swim", label:regular.label, intervals:[tuesday[0], tuesday[2]]};
+  assert.deepEqual(exact.exceptions, [expected]);
+  assert.deepEqual(piteaDayNotices(ojeby, null, today, [regular,warm], exact), exact);
+  assert.deepEqual(piteaDayNotices(ojeby, null, "2026-12-16", [regular,warm], exact).exceptions, []);
+  assert.deepEqual(piteaDayNotices(ojeby, fixture.replace(" Lunchsim utgår.", ""), today, [regular,warm]).exceptions, []);
+  assert.deepEqual(piteaDayNotices(ojeby, fixture, today, [regular,warm], undefined, [{...expected,intervals:[]}]).exceptions, []);
+  const unlabeled = {...regular,week:[[],tuesday.map(({start,end})=>({start,end})),[],[],[],[],[]]};
+  assert.deepEqual(piteaDayNotices(ojeby, fixture, today, [unlabeled,warm]).exceptions, []);
+});

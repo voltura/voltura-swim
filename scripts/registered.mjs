@@ -11776,8 +11776,9 @@ function piteaWindows(row, cutoff, includeActivity = false) {
   const ranges = clean.matchAll(/\b(\d{1,2})(?:[.:](\d{2}))?\s*[-–]\s*(\d{1,2})(?:[.:](\d{2}))?\b([^\d]*)/gu);
   return Array.from(ranges, ([, a, b, c, d, suffix]) => {
     const start = suffix.includes("*") ? Math.max(cutoff ?? 0, minutes(a, b)) : minutes(a, b);
-    const activity = includeActivity && suffix.trim().match(/^(Simma|Träna|Leka|Hinderbad)\b/iu)?.[0].toLowerCase();
-    const note = { simma: "Motionssim", träna: "Träning i varmvattenbassängen", leka: "Lekbad", hinderbad: "Hinderbad" }[activity];
+    const labels = includeActivity === "lunch" ? /^Lunchsim\b/iu : /^(Simma|Träna|Leka|Hinderbad)\b/iu;
+    const activity = includeActivity && suffix.trim().match(labels)?.[0].toLowerCase();
+    const note = { simma: "Motionssim", träna: "Träning i varmvattenbassängen", leka: "Lekbad", hinderbad: "Hinderbad", lunchsim: "Lunchsim" }[activity];
     return { start, end: minutes(c, d), ...(note && { note }) };
   }).filter(({ start, end }) => start < end && end <= 1440);
 }
@@ -11797,7 +11798,7 @@ function parsePiteaIndoor($, venue, source, today) {
         for (const index of active) week[index] = [];
       }
       if (active.length && /^\d{1,2}(?:[.:]\d{2})?\s*[-–]/u.test(row)) {
-        const windows = piteaWindows(row, venue.membersOnlyBefore);
+        const windows = piteaWindows(row, venue.membersOnlyBefore, venue.id === "ojeby-simhall" && spec.calendarName === "ÖJEBYN" ? "lunch" : false);
         for (const index of active) week[index].push(...windows);
       }
     }
@@ -18154,7 +18155,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     timetable.notices = [...(timetable.notices ?? []), ...result.notices];
   }
   if (venue.format === "piteaIndoor" && venue.hoursCalendarUrl === piteaDayNoticesUrl) {
-    const updates = piteaDayNotices(venue, hoursCalendar, today, timetable.hours ?? [], previousSection);
+    const updates = piteaDayNotices(venue, hoursCalendar, today, timetable.hours ?? [], previousSection, timetable.exceptions);
     timetable.exceptions = [...(timetable.exceptions ?? []), ...updates.exceptions];
     timetable.notices = [...(timetable.notices ?? []), ...updates.notices];
   }
