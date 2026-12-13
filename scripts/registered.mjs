@@ -3120,32 +3120,49 @@ function parseArenaAlvhogsborg($, venue, source, today) {
   return { hours, exceptions };
 }
 
-function parseArenaSkovde($, venue, source, today, renovation) {
+function parseArenaSkovde($, venue, source, today, renovation, previousSection) {
   const [spec] = venue.groups;
   const group = makeGroup(spec, emptyWeek(), source);
   const notices = [];
-  let closure;
+  const priorClosure = previousSection?.closure?.url === venue.exceptionsUrl ? previousSection.closure : undefined;
+  let closure = priorClosure;
+  if (!renovation && priorClosure) notices.push(...(previousSection.notices ?? []).filter(notice =>
+    notice.url === venue.exceptionsUrl && (!notice.to || notice.to >= today)));
   if (renovation) {
     const project = load(renovation);
-    const article = lines(project, project("main p"));
+    const article = lines(project, project("main h2, main h3, main p"));
     const dates = article.findIndex(row => /^Viktiga datum:/iu.test(row));
-    const milestones = article.slice(dates + 1);
+    const milestones = dates < 0 ? [] : article.slice(dates + 1);
     const starts = milestones.find(row => /fas 1 inleds/iu.test(row));
     const closes = milestones.find(row => /hela Arena Skövde Bad stänger för renovering/iu.test(row));
     const reopens = milestones.find(row => spec.poolKind === "lap"
       ? /motionsbassängen beräknas kunna öppna/iu.test(row)
       : /anläggningen, förutom motionsbassäng, beräknas kunna öppna/iu.test(row));
-    const from = closes && dateOf(closes, today);
-    const openingMonth = reopens && dateOf("1 " + reopens, today);
-    if (from && openingMonth && from < openingMonth && today < openingMonth) {
-      closure = { from, to: addDays(openingMonth, -1), text: "Stängt för renovering", url: venue.exceptionsUrl };
+    const datedClosure = closes?.match(/^(\d{1,2} \p{L}+ 20\d{2}): Hela Arena Skövde Bad stänger för renovering[.]?$/iu);
+    const datedEstimate = reopens?.match(/^(\p{L}+ 20\d{2}): /u);
+    const from = datedClosure && dateOf(datedClosure[1], today);
+    const openingMonth = datedEstimate && dateOf("1 " + datedEstimate[1], today);
+    if (from && openingMonth && from < openingMonth) {
+      const precise = article.find(row => spec.poolKind === "lap"
+        ? /^Arbetet med motionsbassängen beräknas pågå till slutet av /iu.test(row)
+        : /^Hela anläggningen, med undantag för motionsbassängen, beräknas kunna öppna igen i mitten av /iu.test(row));
+      const estimate = precise?.match(/(?:mitten av|slutet av) (\p{L}+ 20\d{2})[.]/iu);
+      const month = datedEstimate[1].toLocaleLowerCase("sv");
+      const timing = estimate?.[1].toLocaleLowerCase("sv") === month
+        ? (spec.poolKind === "lap" ? "slutet av " : "mitten av ") + month : month;
+      // The renovation milestone is not a reopening date. Keep the closure open-ended
+      // until the operator explicitly publishes a replacement.
+      closure = { from, text: "Stängt för renovering. Preliminär öppning: " + timing + ".", url: venue.exceptionsUrl };
       const renovationStart = starts && dateOf(starts, today);
       if (venue.id === "arena-skovde" && renovationStart) {
         notices.push({ from: renovationStart, to: addDays(from, -1), text: "Renovering påverkar delar av upplevelsebadet", url: venue.exceptionsUrl });
       }
     }
-    if (closure && today >= closure.from) return { hours: [group], closure, notices };
+    if (!(from && openingMonth && from < openingMonth) && priorClosure) {
+      throw new Error("Unrecognized Arena Skövde renovation update");
+    }
   }
+  if (closure && today >= closure.from && (!closure.to || today <= closure.to)) return { hours: [group], closure, notices };
   const rows = heading($, "^Öppettider$").next("ol.week-list").children("li.week-day-list");
   const exceptions = [];
   let previous;
@@ -3156,6 +3173,7 @@ function parseArenaSkovde($, venue, source, today, renovation) {
       throw new Error("Broken Arena Skövde calendar dates");
     }
     previous = date;
+    if (closure?.from && date >= closure.from && (!closure.to || date <= closure.to)) continue;
     const cell = $(row).find(".time");
     const ranges = cell.children("span").toArray().map(node => normal($(node).text())).join(" ");
     const windows = clockRanges(ranges || normal(cell.text()));
