@@ -61322,8 +61322,8 @@
     ],
     "groups": [
       {
-        "label": "Bastu",
-        "kind": "swim"
+        "label": "Insläpp till bastun",
+        "kind": "entry"
       }
     ],
     "pools": [],
@@ -61363,7 +61363,7 @@
         "rules": [
           {
             "pattern": "^Havsbad från kl[.] 09$",
-            "text": "Havsbad från kl. 09.00 enligt operatören. Tiderna ovan gäller bastun."
+            "text": "Havsbad från kl. 09.00 enligt operatören. Publicerade bastutider gäller tillträde till bastubyggnaden, inte havsbadet."
           },
           {
             "pattern": "För icke-medlemmar finns möjlighet att köpa ett entrékort vid ingången.*bastuanläggningarna gäller separat avgift.*endast hanterar elektroniska betalningar[.]",

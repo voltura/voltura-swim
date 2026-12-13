@@ -32,6 +32,12 @@ test("Arena Skövde honors its exact closure without converting a renovation est
     const outage = parseRegistered(venue, calendar, undefined, today, mark, undefined, section).sections[0];
     assert.deepEqual(outage.closure, section.closure);
     assert.deepEqual(outage.sources.status, section.sources.status);
+    const legacy = { ...section, closure: { ...section.closure,
+      text: "Stängt för renovering", to: venue.groups[0].poolKind === "lap" ? "2028-09-30" : "2027-10-31" } };
+    const oldOutage = parseRegistered(venue, "", undefined, afterEstimate, afterEstimate + "T02:25Z",
+      undefined, legacy).sections[0];
+    assert.equal(oldOutage.closure.to, undefined);
+    assert.deepEqual(oldOutage.sources.status, section.sources.status);
     assert.throws(() => parseRegistered(venue, calendar, undefined, today, mark,
       "<main><p>Arena Skövde</p></main>", section), /renovation update/iu);
   }

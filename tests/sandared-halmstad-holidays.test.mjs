@@ -13,11 +13,12 @@ const days = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "S�
 test("Sandared keeps the holiday list separate from regular hours and won't guess a misprinted date", () => {
   const opening = "<main><div class='pagecontent'><ul>" + days.map(d => "<li>" + d + ": 14.00-18.00</li>").join("") +
     "</ul><p>Öppettider under jul och nyår:</p><ul>" +
-    "<li>Tisdag 22/12 kl. 11.00-20.00</li><li>Onsdag 23/11 kl. 06.00-13.30</li>" +
+    "<li>Måndag 21/12 kl. 06.00-09.00 (morgonsim) och 09.00-13.30 (lovöppet)</li><li>Tisdag 22/12 kl. 11.00-20.00</li><li>Onsdag 23/11 kl. 06.00-13.30</li>" +
     "<li>Julafton 24/12 Stängt</li><li>Nyårsafton Stängt</li><li>Nyårsdagen Stängt</li>" +
     "<li>Lördag 2/1 kl. 8.00-12.30</li></ul></div><p>Senast ändrad: 10 december, 2026</p></main>";
   const s = parseRegistered(byId("sandaredsbadet"), opening, undefined, day, mark).sections[0];
   assert.deepEqual(on(s, "2026-12-15"), [window(840, 1080)]);
+  assert.equal(on(s, "2026-12-21")[0][0].note, "Morgonsim, endast motionssim");
   assert.deepEqual(on(s, "2026-12-22"), [window(660, 1200)]);
   assert.deepEqual(on(s, "2026-12-23"), [null]);
   assert.deepEqual(on(s, "2026-12-24"), [[]]);

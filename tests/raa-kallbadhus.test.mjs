@@ -19,7 +19,8 @@ const parse = (html, date = today, prior) => parseRegistered(venue, html, undefi
 test("Råå publishes only scope-confirmed sauna hours with no invented sea swimming timetable", () => {
   const section = parse(page()), [sauna] = section.hours;
   assert.equal(section.hours.length, 1);
-  assert.equal(sauna.label, "Bastu");
+  assert.equal(sauna.label, "Insläpp till bastun");
+  assert.equal(sauna.kind, "entry");
   assert.equal(section.pools.length, 0);
   assert.deepEqual(hoursFor(section, sauna, "2026-12-21"), []);
   assert.deepEqual(hoursFor(section, sauna, "2026-12-22"), [{ start: 780, end: 1200 }]);

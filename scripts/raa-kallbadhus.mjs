@@ -39,7 +39,8 @@ export function parseRaaKallbadhus($, venue, source, today, _supporting, previou
     }
   }
   if (week.includes(null)) throw new Error("Incomplete Råå sauna week");
-  const sauna = makeGroup({ label: venue.groups[0].label, kind: "swim" }, week, source);
+  // These are access times for the sauna building, not a swimming timetable.
+  const sauna = makeGroup({ label: venue.groups[0].label, kind: "entry" }, week, source);
   const exceptions = [];
   const holiday = content.find("h2").filter((_, node) => /^Öppettider vid jul och nyår\b/iu.test($(node).text().trim()));
   if (holiday.length) {

@@ -28,6 +28,9 @@ test("Gottsundabadet uses the verified public-holiday clock without changing eve
     /conflicting public holiday/iu);
   assert.throws(() => parseRegistered(byId("gottsundabadet"), gottsunda(undefined, undefined, "Lördag och söndag"), undefined, day, stamp),
     /missing source-backed public holiday/iu);
+  const partial = gottsunda().replace(/<h2>Avvikelser från ovanstående tider[^]*?(?=<\/main>)/u, "");
+  assert.throws(() => parseRegistered(byId("gottsundabadet"), partial, undefined, day, stamp, undefined, section),
+    /missing previously verified/iu);
 });
 
 const scheduleTable = (headers, rows) => `<table><thead><tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${
@@ -49,4 +52,7 @@ test("Örebro Hagabadet reads the combined holiday swim/reception column, separa
   assert.equal(stale.exceptions.length, 0);
   const wrongDay = parseRegistered(venue, haga(undefined, "Fredag 24 december"), undefined, day, stamp).sections[0];
   assert.equal(wrongDay.exceptions.some(row => row.from === "2026-12-24"), false);
+  const partial = haga().replace(/<tr><td>Lördag 2 januari<\/td>[^]*?<\/tr>/u, "");
+  assert.throws(() => parseRegistered(venue, partial, undefined, day, stamp, undefined, section),
+    /previously published pool hours/iu);
 });

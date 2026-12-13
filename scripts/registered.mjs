@@ -1581,7 +1581,14 @@ function parseBorasWeek($, venue, source, today) {
       const day = row.match(weekdayStart)?.[0].toLowerCase();
       if (!date || (day && day !== weekdays[weekday(date)])) continue;
       const intervals = clockRanges(row);
-      if (intervals !== null) holidayHours.set(date, intervals);
+      if (intervals !== null) holidayHours.set(date, intervals.map(interval => {
+        if (venue.id !== "sandaredsbadet") return interval;
+        const hour = Math.floor(interval.end / 60);
+        const end = (hour < 10 ? "0?" : "") + hour + "[.:]" + String(interval.end % 60).padStart(2, "0");
+        const note = row.match(new RegExp("\\b" + end + "\\s*\\((morgonsim|motionskväll)\\)", "iu"))?.[1];
+        return note ? { ...interval, note: note.toLowerCase() === "morgonsim"
+          ? "Morgonsim, endast motionssim" : "Motionskväll" } : interval;
+      }));
     }
     const dates = [...holidayHours.keys()].sort();
     const [first] = dates;
@@ -3193,7 +3200,10 @@ function parseArenaSkovde($, venue, source, today, renovation, previousSection) 
   const group = makeGroup(spec, emptyWeek(), source);
   const notices = [];
   const priorClosure = previousSection?.closure?.url === venue.exceptionsUrl ? previousSection.closure : undefined;
-  let closure = priorClosure;
+  const legacyTo = spec.poolKind === "lap" ? "2028-09-30" : "2027-10-31";
+  const legacy = priorClosure?.from === "2027-02-22" && priorClosure.to === legacyTo &&
+    priorClosure.text === "Stängt för renovering";
+  let closure = legacy ? { from: priorClosure.from, text: priorClosure.text, url: priorClosure.url } : priorClosure;
   if (!renovation && priorClosure) notices.push(...(previousSection.notices ?? []).filter(notice =>
     notice.url === venue.exceptionsUrl && (!notice.to || notice.to >= today)));
   if (renovation) {
@@ -6249,10 +6259,10 @@ function parsePoolScheduleTable($, venue, source, today, _supportingPage, previo
   const rowsOf = table => tableRows($, table).slice(1);
   const isPlainDay = label => weekdays.indexOf(normal(label ?? "").toLowerCase()) >= 0;
   const edition = venue.datedTableModifiedMeta && $("meta[name='" + venue.datedTableModifiedMeta + "']").attr("content")?.slice(0, 10);
-  const datedLabel = (label, combined) => {
+  const datedLabel = label => {
     const match = normal(label ?? "").match(/^(\p{L}+)\s+(\d{1,2})\s+(\p{L}+)/u);
     if (!match) return;
-    if (!combined) return dateOf(`${match[2]} ${match[3]}`, today);
+    if (!venue.datedTableModifiedMeta) return dateOf(`${match[2]} ${match[3]}`, today);
     if (!/^20\d{2}-\d{2}-\d{2}$/u.test(edition ?? "") || edition > today || !Number.isFinite(Date.parse(edition))) return;
     const date = dateOf(`${match[2]} ${match[3]}`, edition);
     if (!date || Math.abs(Date.parse(date) - Date.parse(edition)) > 90 * 86400000 ||
@@ -6284,9 +6294,9 @@ function parsePoolScheduleTable($, venue, source, today, _supportingPage, previo
   const holidays = venue.closesPublicHolidays && /stängt på helgdagar/iu.test($("main").text())
     ? publicHolidays.map(name => ({ name, kind: "closed" })) : [];
   const exceptions = [];
-  const priorClosures = previousSection?.sources?.hours?.url === source.url
+  const priorPublished = previousSection?.sources?.hours?.url === source.url
     ? previousSection.exceptions.filter(override => override.from === override.to && override.from >= today &&
-      Array.isArray(override.intervals) && !override.intervals.length &&
+      Array.isArray(override.intervals) && (venue.datedTableModifiedMeta || !override.intervals.length) &&
       hours.some(group => group.kind === override.kind && group.label === override.label)) : [];
   for (const table of tables) {
     if (table === ordinary) continue;
@@ -6294,7 +6304,7 @@ function parsePoolScheduleTable($, venue, source, today, _supportingPage, previo
     const combined = venue.datedTableModifiedMeta && datedHeader.includes("Simhall och reception");
     $(table).find("tbody tr").each((_, row) => {
       const cells = $(row).children("th,td");
-      const date = datedLabel(cells.first().text(), combined);
+      const date = datedLabel(cells.first().text());
       if (!date || date < today) return;
       for (const [index, spec] of venue.groups.entries()) {
         const column = datedHeader.findIndex(name => new RegExp((combined && spec.datedColumn) || spec.column, "iu").test(name));
@@ -6312,9 +6322,10 @@ function parsePoolScheduleTable($, venue, source, today, _supportingPage, previo
   // A partial 200 must not make a previously verified holiday closure
   // disappear under freshly stamped ordinary hours. A complete replacement
   // for the same date/programme can explicitly revise it.
-  if (priorClosures.some(prior => !exceptions.some(next => next.from === prior.from &&
+  if (priorPublished.some(prior => !exceptions.some(next => next.from === prior.from &&
       next.kind === prior.kind && next.label === prior.label && !next.unconfirmed))) {
-    throw new Error("Unconfirmed replacement for previously published pool closure");
+    throw new Error(venue.datedTableModifiedMeta ? "Unconfirmed replacement for previously published pool hours"
+      : "Unconfirmed replacement for previously published pool closure");
   }
   return { hours, holidays, exceptions };
 }
@@ -13136,7 +13147,7 @@ function parseOsbySwimmingTabs($, _venue, source, today) {
   return { hours, exceptions };
 }
 
-function parseFacilityHoursList($, venue, source) {
+function parseFacilityHoursList($, venue, source, _today, _page, previousSection) {
   const rows = title => heading($, title).next("ul").children("li").toArray().map(node =>
     $(node).children("div").toArray().map(cell => normal($(cell).text())));
   const weekendHoliday = /^Lör- sön- och helgdag$/iu;
@@ -13159,6 +13170,12 @@ function parseFacilityHoursList($, venue, source) {
     return /^Stängt$/iu.test(time) ? [{ name, kind: "closed" }] : [];
   });
   if (venue.weekendPublicHolidays) {
+    const socialHolidays = ["valborgsmässoafton", "midsommarafton", "julafton", "nyårsafton"];
+    const previous = previousSection?.sources?.hours?.url === source.url ? previousSection.holidays ?? [] : [];
+    if (previous.some(rule => socialHolidays.includes(rule.name.toLowerCase()) &&
+      !holidays.some(current => current.name.toLowerCase() === rule.name.toLowerCase()))) {
+      throw new Error("Missing previously verified Gottsundabadet holiday exceptions");
+    }
     const [{ start, end }] = publicWindows;
     if (publicWindows.some(window => window.start !== start || window.end !== end) ||
         hours.some(group => group.week.some(day => day?.length !== 1 || day[0].start > start || day[0].end < end))) {
@@ -17980,7 +17997,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     text: "Stängt för säsongen", url: hoursUrl,
   } : undefined);
   const seasonal = ["summer", "seasonNotice", "factsOnly", "wineryHotelGuestPool", "ursandSeason", "jokkmokkSummer", "overkalixSummer", "arildSummer", "lyckseleKristineberg", "kalarneTerms", "ratansSeason", "oasenKungsholmen", "sturebadetDayPass", "almungeEvents", "alvstrandenNewYear", "clarionOstersundTickets", "kalkSpaPublicBookings", "aquaBarnFamily"].includes(venue.format);
-  const scheduleMayBeUnpublished = (venue.id === halmstadSimhallsbadetId && today >= halmstadClosureFrom) || Boolean(venue.spaDayHours?.reviewedThrough)
+  const scheduleMayBeUnpublished = venue.format === "raaKallbadhus" || (venue.id === halmstadSimhallsbadetId && today >= halmstadClosureFrom) || Boolean(venue.spaDayHours?.reviewedThrough)
     || ["datedHjortvikenPass", "datedPiteOutdoor", "datedMarieviksbadet", "vastervikResort", "solvikenPool", "blackstadPool", "summerHalf", "datedBergsjoSwim", "datedHasselaSwim", "datedHasselabadetSummer", "datedVargardaWeek", "datedTangaSeason", "datedNossebroHours", "datedVitaSandarsPool", "hindasgardenHours", "datedStodeSummer", "datedObbolabadet", "datedSkultunabadet", "datedDrottninghogsbadet", "datedVisbySummerPools", "datedDayVisitorPool"].includes(venue.format);
   if (((seasonal || scheduleMayBeUnpublished) && !hours.length || missingOptionalHours) && !closure) source.checkedAt = "";
   const datedOnly = venue.format.startsWith("dated") || scheduleMayBeUnpublished || timetable.datedOnly === true;

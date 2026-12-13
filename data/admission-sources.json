@@ -6682,9 +6682,17 @@
   "raa-kallbadhus": [
     {
       "url": "https://raabadarna.se/",
-      "title": "Havsbad och bastu: priser för icke-medlemmar",
+      "title": "Havsbad för icke-medlemmar",
       "heading": "Öppettider på kallbadhuset",
-      "priceRows": "^(?:Vuxen|Ungdom)",
+      "priceRows": "^(?:Vuxen|Ungdom 12-15 år) [0-9]+:-$",
+      "prices": true,
+      "lineBreakRows": true
+    },
+    {
+      "url": "https://raabadarna.se/",
+      "title": "Bastuavgift för icke-medlemmar",
+      "heading": "Öppettider på kallbadhuset",
+      "priceRows": "^Ungdom och vuxen [0-9]+:-$",
       "prices": true,
       "lineBreakRows": true
     }
