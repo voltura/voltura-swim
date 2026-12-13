@@ -3481,6 +3481,58 @@ function parseArenaAlvhogsborg($, venue, source, today) {
   return { hours, exceptions };
 }
 
+function arenaSkovdeDatedWindows($, today, closed = () => false) {
+  const rows = heading($, "^Öppettider$").next("ol.week-list").children("li.week-day-list");
+  const dated = [];
+  let previous;
+  for (const row of rows.toArray()) {
+    const date = dateOf(normal($(row).find(".short-date").text()), today);
+    const day = weekdays.indexOf(normal($(row).find(".day").text()).toLowerCase());
+    if (!date || day !== (new Date(date).getUTCDay() + 6) % 7 || previous && date !== addDays(previous, 1)) {
+      throw new Error("Broken Arena Skövde calendar dates");
+    }
+    previous = date;
+    if (closed(date)) continue;
+    const cell = $(row).find(".time");
+    const ranges = cell.children("span").toArray().map(node => normal($(node).text())).join(" ");
+    const windows = clockRanges(ranges || normal(cell.text()));
+    if (windows === null) throw new Error("Missing Arena Skövde calendar hours on " + date);
+    dated.push({ date, windows });
+  }
+  if (!dated.some(entry => entry.date === today)) throw new Error("Missing current Arena Skövde calendar");
+  return dated;
+}
+
+const arenaSkovdeAquaUrl = "https://www.arenaskovde.se/aqua-vitalis/";
+const arenaSkovdeAquaTitle = "Aqua Vitalis: öppettider";
+const arenaSkovdeAquaTicket = "https://arenaskovde.actorsmartbook.se/?cg=2";
+
+export async function collectArenaSkovdeAquaSchedule(section, prior, today, checkedAt, fetchOfficial, trySource) {
+  const matches = item => item.title === arenaSkovdeAquaTitle && item.url === arenaSkovdeAquaUrl;
+  section.schedules = section.schedules.filter(item => !matches(item));
+  const inside = date => !section.closure || (section.closure.from ?? date) > date || (section.closure.to ?? date) < date;
+  if (!inside(today)) return;
+  const lastGood = prior?.schedules?.find(item => matches(item) && item.to >= today);
+  const dated = await trySource(arenaSkovdeAquaUrl, async () => {
+    const $ = load(await fetchOfficial(arenaSkovdeAquaUrl));
+    const links = $("main a[href]").toArray().filter(link => $(link).attr("href") === arenaSkovdeAquaTicket &&
+      normal($(link).text()) === "Köp entré Aqua Vitalis" && !$(link).closest("[hidden], [aria-hidden=true]").length);
+    if (links.length !== 1) throw new Error("Unrecognized Aqua Vitalis calendar identity");
+    const to = addDays(today, 28);
+    return arenaSkovdeDatedWindows($, today, date => !inside(date)).filter(row => row.date >= today && row.date <= to);
+  });
+  const retained = lastGood?.windows?.filter(window => window.date >= today && inside(window.date));
+  if (!dated) {
+    if (retained?.length) section.schedules.push({ ...lastGood, windows: retained });
+    return;
+  }
+  const windows = dated.flatMap(row => row.windows.map(({ start, end }) =>
+    ({ date: row.date, start, end, publicLanes: null, activities: ["Aqua Vitalis"] })));
+  const last = dated.at(-1)?.date;
+  if (windows.length && last) section.schedules.push({ title: arenaSkovdeAquaTitle, url: arenaSkovdeAquaUrl,
+    from: today, to: last, checkedAt, windows });
+}
+
 function parseArenaSkovde($, venue, source, today, renovation, previousSection) {
   const [spec] = venue.groups;
   const group = makeGroup(spec, emptyWeek(), source);
@@ -3527,24 +3579,9 @@ function parseArenaSkovde($, venue, source, today, renovation, previousSection) 
     }
   }
   if (closure && today >= closure.from && (!closure.to || today <= closure.to)) return { hours: [group], closure, notices };
-  const rows = heading($, "^Öppettider$").next("ol.week-list").children("li.week-day-list");
   const exceptions = [];
-  let previous;
-  for (const row of rows.toArray()) {
-    const date = dateOf(normal($(row).find(".short-date").text()), today);
-    const day = weekdays.indexOf(normal($(row).find(".day").text()).toLowerCase());
-    if (!date || day !== (new Date(date).getUTCDay() + 6) % 7 || previous && date !== addDays(previous, 1)) {
-      throw new Error("Broken Arena Skövde calendar dates");
-    }
-    previous = date;
-    if (closure?.from && date >= closure.from && (!closure.to || date <= closure.to)) continue;
-    const cell = $(row).find(".time");
-    const ranges = cell.children("span").toArray().map(node => normal($(node).text())).join(" ");
-    const windows = clockRanges(ranges || normal(cell.text()));
-    if (windows === null) throw new Error("Missing Arena Skövde calendar hours on " + date);
-    addOverride(exceptions, group, date, windows);
-  }
-  if (!exceptions.some(entry => entry.from === today)) throw new Error("Missing current Arena Skövde calendar");
+  const closed = date => closure?.from && date >= closure.from && (!closure.to || date <= closure.to);
+  for (const { date, windows } of arenaSkovdeDatedWindows($, today, closed)) addOverride(exceptions, group, date, windows);
   const schedules = spec.poolKind === "lap"
     ? arenaSkovdeLaneNotices($, venue, source, today, { exceptions, closure, holidays: [] }, group) : [];
   return { hours: [group], exceptions, closure, notices, schedules };
@@ -20410,6 +20447,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         if (venue.acticLaneCalendar && (venue.id !== grosvadId || !section.closure)) {
           await collectActicLaneCalendar(facility.sections[0], prior, venue.acticLaneCalendar, today, stamp, fetchOfficial, trySource);
         }
+        if (venue.id === "arena-skovde") await collectArenaSkovdeAquaSchedule(section, prior, today, stamp, fetchOfficial, trySource);
         if (venue.id === "valhallabadet") await collectValhallaCompetition(section, prior, fetchOfficial, trySource, stamp, today);
         if (venue.format === "valhallaHours" && venue.schedule) {
           await collectValhallaLanes(facility.sections[0], prior, venue, fetchOfficial, trySource, stamp, today);

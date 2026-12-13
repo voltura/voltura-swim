@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import venues from "../data/registered-venues.json" with { type: "json" };
 import { hoursFor } from "../src/availability.ts";
-import { parseRegistered } from "../scripts/registered.mjs";
+import { collectArenaSkovdeAquaSchedule, parseRegistered } from "../scripts/registered.mjs";
 
 const parts = venues.filter(venue => venue.format === "datedArenaSkovde");
 const project = "<main><p>Viktiga datum:</p><p>2 november 2026: Fas 1 inleds<br>" +
@@ -41,4 +41,48 @@ test("Arena Skövde honors its exact closure without converting a renovation est
     assert.throws(() => parseRegistered(venue, calendar, undefined, today, mark,
       "<main><p>Arena Skövde</p></main>", section), /renovation update/iu);
   }
+});
+
+test("Aqua Vitalis keeps its own dated sessions out of public swimming hours", async () => {
+  const url = "https://www.arenaskovde.se/aqua-vitalis/";
+  const link = '<a href="https://arenaskovde.actorsmartbook.se/?cg=2">Köp entré Aqua Vitalis</a>';
+  const swimHours = [{ label: "Upplevelsebad", week: Array(7).fill([]) }];
+  const stamp = "2026-12-24T05:30:00Z";
+  const date = "2026-12-24";
+  const html = '<main>' + link + '<h2>Öppettider</h2><ol class="week-list">' +
+    row("torsdag", "24 december").replace("09:00-17:00", "08:00-12:00") +
+    row("fredag", "25 december").replace("09:00-17:00", "12:00-18:00") +
+    row("lördag", "26 december").replace("09:00-17:00", "<span>10:00-14:00</span><span>15:00-19:00</span>") +
+    "</ol></main>";
+  const attempt = async (label, read) => {
+    assert.equal(label, url);
+    try { return await read(); } catch { return undefined; }
+  };
+  const make = () => ({ hours: swimHours, schedules: [{ title: "Ordinarie källänk", url: "https://www.arenaskovde.se/" }] });
+  const clean = make();
+  await collectArenaSkovdeAquaSchedule(clean, undefined, date, stamp, async address => {
+    assert.equal(address, url);
+    return html;
+  }, attempt);
+  assert.equal(clean.hours, swimHours);
+  assert.equal(clean.schedules[0].title, "Ordinarie källänk");
+  const extra = clean.schedules[1];
+  assert.equal(extra.checkedAt, stamp);
+  assert.deepEqual(extra.windows.map(({ date, start, end, publicLanes }) => [date, start, end, publicLanes]), [
+    ["2026-12-24", 480, 720, null], ["2026-12-25", 720, 1080, null],
+    ["2026-12-26", 600, 840, null], ["2026-12-26", 900, 1140, null],
+  ]);
+  const wrongPage = make();
+  await collectArenaSkovdeAquaSchedule(wrongPage, undefined, date, stamp, async () => html.replace(link, ""), attempt);
+  assert.equal(wrongPage.schedules.length, 1);
+  const outage = { ...make(), closure: { from: "2026-12-26" } };
+  await collectArenaSkovdeAquaSchedule(outage, clean, date, "2026-12-24T06:00:00Z",
+    async () => { throw Error("Source unavailable"); }, attempt);
+  assert.equal(outage.schedules[1].checkedAt, stamp);
+  assert.deepEqual(outage.schedules[1].windows.map(window => window.date), [date, "2026-12-25"]);
+  const closed = { ...make(), closure: { from: date } };
+  let fetched = false;
+  await collectArenaSkovdeAquaSchedule(closed, clean, date, stamp, async () => { fetched = true; return html; }, attempt);
+  assert.equal(fetched, false);
+  assert.equal(closed.schedules.length, 1);
 });
