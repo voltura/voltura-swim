@@ -61,6 +61,13 @@
         "url": "https://creativecommons.org/licenses/by-sa/3.0/"
       },
       "cover": false
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Gustavsviks_utomhusbad_01.jpg/960px-Gustavsviks_utomhusbad_01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Gustavsviks_utomhusbad_01.jpg",
+      "publisher": "Calle Eklund/V-wolf / Wikimedia Commons, CC BY-SA 3.0",
+      "caption": "Arkivfoto av Gustavsviks utomhusbad, juni 2010",
+      "cover": false
     }
   ],
   "akeshovs-simhall": [
@@ -378,6 +385,20 @@
       "source": "https://commons.wikimedia.org/wiki/File:Gustavsviks_upplevelsebad_01.jpg",
       "publisher": "Calle Eklund/V-wolf / Wikimedia Commons, CC BY-SA 3.0",
       "caption": "Arkivfoto av Gustavsviks upplevelsebad i Örebro, juni 2010",
+      "cover": false
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Gustavsviks_upplevelsebad_02.jpg/960px-Gustavsviks_upplevelsebad_02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Gustavsviks_upplevelsebad_02.jpg",
+      "publisher": "Calle Eklund/V-wolf / Wikimedia Commons, CC BY-SA 3.0",
+      "caption": "Arkivfoto från Gustavsviks upplevelsebad, juni 2010",
+      "cover": false
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Gustavsviks_upplevelsebad_03.jpg/960px-Gustavsviks_upplevelsebad_03.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Gustavsviks_upplevelsebad_03.jpg",
+      "publisher": "Calle Eklund/V-wolf / Wikimedia Commons, CC BY-SA 3.0",
+      "caption": "Arkivfoto från Gustavsviks upplevelsebad, juni 2010",
       "cover": false
     }
   ],
