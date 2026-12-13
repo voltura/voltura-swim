@@ -4171,6 +4171,19 @@
       "priceRows": "^(?:Familj|Minifamilj|Bad)\\b"
     }
   ],
+  "norrstrandspoolen": [
+    {
+      "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/norrstrands-pool--camping/priser/",
+      "title": "Badentré för sommarsäsongen 2026",
+      "prices": true,
+      "selector": "#mainbody > p:has(>br):contains('Badpriser'):contains('Entré vuxen')",
+      "rows": "p",
+      "lineBreakRows": true,
+      "requiredPriceRows": 3,
+      "priceRows": "^(?:Entré vuxen|Entré ungdom|Barn)",
+      "validTo": "2026-12-31"
+    }
+  ],
   "norrtalje-badhus": [
     {
       "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/",

@@ -15024,6 +15024,18 @@
     "id": "arena-oskarshamn-simhall",
     "amenitiesPages": [
       {
+        "url": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/relaxavdelning/",
+        "selector": "main p:contains('vår relaxavdelning')",
+        "keys": ["relaxArea"],
+        "evidence": { "relaxArea": "koppla av i vår relaxavdelning[.] Här kan du njuta av bastu, bubbelpool och vår unika solstrand" }
+      },
+      {
+        "url": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/",
+        "selector": "main p:contains('köpa godis, dricka och kaffe')",
+        "keys": ["cafe"],
+        "evidence": { "cafe": "kan du köpa godis, dricka och kaffe hos oss[.]" }
+      },
+      {
         "url": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/simskola/",
         "selector": "p:contains('Babysim är en stund för dig och ditt barn')",
         "keys": [
@@ -15126,7 +15138,8 @@
       { "name": "Barnlagunen", "kind": "leisure" },
       { "name": "Strandbassängen", "kind": "leisure" },
       { "name": "Spacebowlbassängen", "kind": "leisure" },
-      { "name": "Träningsbassängen", "kind": "teaching" }
+      { "name": "Träningsbassängen", "kind": "teaching" },
+      { "name": "Bubbelpoolen i relaxavdelningen", "kind": "leisure" }
     ],
     "amenities": ["sauna", "hotTub", "gym", "classes"],
     "schedule": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/vara-bassanger/",
@@ -33610,6 +33623,15 @@
     "visitPages": [
       {
         "url": "https://www.umea.se/sida/storsjohallen/bada.4.f60a3e617a56bfaa633154.html",
+        "title": "Bubbelpoolen på Storsjöhallen",
+        "rules": [{
+          "selector": "h2:contains('problem med vår bubbelpool')",
+          "pattern": "^Vi har för närvarande problem med vår bubbelpool[.]$",
+          "text": "Operatören meddelar att bubbelpoolen för närvarande har driftproblem."
+        }]
+      },
+      {
+        "url": "https://www.umea.se/sida/storsjohallen/bada.4.f60a3e617a56bfaa633154.html",
         "title": "Vedeldad bastu utomhus",
         "rules": [
           {
@@ -33659,6 +33681,10 @@
       },
       {
         "name": "Djungelpool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Bubbelpoolen",
         "kind": "leisure"
       }
     ],
