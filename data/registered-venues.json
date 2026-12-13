@@ -67124,6 +67124,11 @@
         "rules": [
           {
             "selector": ".wp-block-paragraph",
+            "pattern": "Ni får låna skön badrock, handduk & tofflor\\.",
+            "text": "Badrock, handduk och tofflor finns att låna för det privata spapaketet för två."
+          },
+          {
+            "selector": ".wp-block-paragraph",
             "pattern": "(?:^|\\s)Checka in[.] Kom 10 min innan bokad tid[.](?=\\s|$)",
             "text": "Kom tio minuter före den bokade tiden."
           }
