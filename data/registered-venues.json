@@ -51882,6 +51882,51 @@
   },
   {
     "id": "vadstena-klosterspa",
+    "poolTemperatures": {
+      "url": "https://www.klosterhotel.se/klosterhotellets-spa/",
+      "selector": "html:has(head link[rel=canonical][href=\"https://www.klosterhotel.se/klosterhotellets-spa/\"]) main .module-371422 li",
+      "prefixes": {
+        "Varm källa inomhus": "Varm källa inomhus, ",
+        "Varma källor utomhus": "Två varma källor utomhus i atriumgården, "
+      }
+    },
+    "visitPages": [
+      {
+        "url": "https://www.klosterhotel.se/klosterhotellets-spa/",
+        "title": "Tider och drop-in på KlosterSPA",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.klosterhotel.se/klosterhotellets-spa/\"]) main .module-371501 p",
+        "requiredText": "drop-in samma dag, i mån av plats",
+        "rules": [
+          {
+            "pattern": "drop-in samma dag, i mån av plats",
+            "text": "Drop-in samma dag i mån av plats. Förboka om du vill säkra en viss tid."
+          }
+        ]
+      },
+      {
+        "url": "https://www.klosterhotel.se/klosterhotellets-spa/dagspa/",
+        "title": "Dagspa utan övernattning",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.klosterhotel.se/klosterhotellets-spa/dagspa/\"]) main h1",
+        "requiredText": "Dagspa",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Måndag eftermiddag 695 kr, tisdag till torsdag 995 kr$",
+            "text": "Dagspa måndag eftermiddag 695 kr. Tisdag–torsdag 995 kr."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Heldagsspa från 1 195 kr$",
+            "text": "Heldagsspa annonseras från 1 195 kr."
+          },
+          {
+            "selector": "main .module-368219 p > strong",
+            "pattern": "^795 kr$",
+            "text": "Kvällsspa på fredagar och lördagar 795 kr."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://www.klosterhotel.se/klosterhotellets-spa/",
@@ -51901,7 +51946,7 @@
     "format": "spaDayHours",
     "url": "https://www.klosterhotel.se/klosterhotellets-spa/",
     "requiredText": "Dagspa",
-    "environment": "indoor",
+    "environment": "mixed",
     "district": "Vadstena",
     "address": "Lasarettsgatan 5",
     "location": [
@@ -51917,6 +51962,19 @@
           29,
           29
         ]
+      },
+      {
+        "name": "Varm källa inomhus",
+        "kind": "leisure"
+      },
+      {
+        "name": "Varma källor utomhus",
+        "quantity": 2,
+        "kind": "leisure"
+      },
+      {
+        "name": "Kallbad med källvatten",
+        "kind": "leisure"
       }
     ],
     "amenities": [
