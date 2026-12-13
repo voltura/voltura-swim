@@ -52,6 +52,7 @@ import { parseRaaKallbadhus } from "./raa-kallbadhus.mjs";
 import { parseStromstadKallbadhus } from "./stromstad-kallbadhus.mjs";
 import { collectVarbergColdBath } from "./varberg-kallbadhus.mjs";
 import { collectJubileumsparkenSauna } from "./jubileumsparken-sauna.mjs";
+import { collectVillaForestaSpa } from "./villa-foresta-spa.mjs";
 import { collectPiggelinsMartenslundClasses } from "./piggelins-martenslund-classes.mjs";
 import { collectJornLucia } from "./jorn-lucia-event.mjs";
 import { collectYstadLucia } from "./ystad-lucia-event.mjs";
@@ -20824,6 +20825,12 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           await refreshRegisteredVisitPages(facility.sections[0], previousSection, venue.visitPages, fetchOfficial, trySource, today);
         }
         await collectJubileumsparkenSauna(facility.sections[0], previousSection, fetchOfficial, trySource, today);
+      }
+      if (facility?.sections[0]?.id === "villa-foresta-acqua-di-foresta") {
+        if (!verified && venue.visitPages) {
+          await refreshRegisteredVisitPages(facility.sections[0], previousSection, venue.visitPages, fetchOfficial, trySource, today);
+        }
+        await collectVillaForestaSpa(facility.sections[0], previousSection, fetchOfficial, trySource, stamp, today);
       }
       if (facility?.sections[0]?.id === "akersberg-andrum-spa") {
         await collectAndrumOutdoorTemperature(facility.sections[0], previousSection, fetchOfficial, trySource, stamp);

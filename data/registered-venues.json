@@ -59327,6 +59327,9 @@
   },
   {
     "id": "villa-foresta-acqua-di-foresta",
+    "contactUrl": "https://villaforesta.se/kontakt",
+    "contactSelector": "main .block-module--text p:has(a[href=\"tel:+46850612840\"]):has(a[href=\"mailto:spa@villaforesta.se\"])",
+    "contactSourceOnly": true,
     "spaAmenityPages": [
       {
         "url": "https://villaforesta.se/faq",
@@ -59381,7 +59384,8 @@
       "relaxArea"
     ],
     "reservationOnly": true,
-    "booking": [{ "title": "Boka dagspa", "url": "https://boka.villaforesta.se/sv/extras/66279cfa-785f-4e8f-831a-0f4a1b2fbde6" },
+    "booking": [
+      { "title": "Boka tre timmars spaentré", "url": "https://boka.villaforesta.se/sv/extras/66279cfa-785f-4e8f-831a-0f4a1b2fbde6?channelid=a2c31f9c-7d97-482b-a720-a9cd92e99f24&category=10021c54-a904-45c0-a9b1-df98904c9f73" },{ "title": "Boka dagspa", "url": "https://boka.villaforesta.se/sv/extras/66279cfa-785f-4e8f-831a-0f4a1b2fbde6" },
       {
         "title": "Dagspa och entré",
         "url": "https://villaforesta.se/faq"
@@ -59421,6 +59425,22 @@
       }
     ],
     "visitPages": [
+      {
+        "url": "https://villaforesta.se/faq",
+        "title": "Vad som ingår i Acqua di Forestas dagspa",
+        "rules": [
+          {
+            "selector": "main .faq-item:has(> button:contains(\"Kan jag boka spaentré utan att bo på hotellet?\")) .faq-inner p",
+            "pattern": "I entrén ingår badrock, handduk och tofflor[.]",
+            "text": "Vid dagspa ingår badrock, handduk och tofflor."
+          },
+          {
+            "selector": "main .faq-item:has(> button:contains(\"Ingår spaentré om jag endast bokar en behandling?\")) .faq-inner p",
+            "pattern": "^Nej, spaentrén ingår inte när du bokar enbart en behandling[.]",
+            "text": "Vid en separat behandling ingår inte spaentré."
+          }
+        ]
+      },
       {
         "url": "https://villaforesta.se/",
         "title": "Dagspa och pris",
@@ -63264,7 +63284,19 @@
   },
   {
     "id": "bastad-kallbadhuset",
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://hotelskansen.se/kontakta-oss/oppettider/",
+        "title": "Barn och åldersgräns i Båstads kallbadhus",
+        "rules": [
+          {
+            "selector": "main p:contains(\"Åldersgräns & barntider på kallbadhuset\")",
+            "pattern": "^Åldersgräns & barntider på kallbadhuset:[ ]+13 år i sällskap av vuxen, förutom onsdagar då barn under 13 är välkomna i sällskap med vuxen[.]$",
+            "lineCount": 3,
+            "text": "Kallbadhuset tar emot från 13 år med vuxen. Yngre barn är välkomna med vuxen på onsdagar."
+          }
+        ]
+      },{
       "url": "https://hotelskansen.se/spa/dagspa/",
       "title": "Förbokningsbart kalldopp med frukost",
       "selector": "h3:contains(Kalldopp med frukost)",
@@ -63351,7 +63383,7 @@
   },
   {
     "id": "bastad-hotel-skansen-spa",
-    "poolTemperatures": {
+    "poolTemperatures": [{
       "url": "https://hotelskansen.se/spa/",
       "heading": "SPA",
       "valueOnly": true,
@@ -63360,6 +63392,16 @@
         "Japansk stilla inomhuspool": "Japansk stilla pool "
       }
     },
+    {
+      "url": "https://hotelskansen.se/spa/rooftop/",
+      "selector": "div.flexible-text:has(> .ec-m-headline > h3:contains(OM ROOFTOP)) p",
+      "prefixes": {
+        "Jacuzzi på Rooftop": "• Jacuzzibad utomhus, "
+      },
+      "splitLineBreaks": true,
+      "valueBefore": " året runt",
+      "valueOnly": true
+    }],
     "spaAmenityPages": [
       {
         "url": "https://hotelskansen.se/en/spa/",
@@ -63389,6 +63431,51 @@
       }
     ],
     "visitPages": [
+      {
+        "url": "https://hotelskansen.se/spa/rooftop/",
+        "title": "Mått och separat jacuzzi på Rooftop",
+        "selector": "main h1",
+        "requiredText": "^Spapaket med rooftop spa$",
+        "rules": [
+          {
+            "selector": "div.flexible-text:has(> .ec-m-headline > h3:contains(OM ROOFTOP)) p",
+            "pattern": "^• Infinitypool utomhus 14[×x]3 m, 38°C året runt$",
+            "text": "Horisontpoolen på Rooftop är 14 × 3 m."
+          }
+        ]
+      },
+      {
+        "url": "https://hotelskansen.se/spa/dagspa/",
+        "title": "Separat Evening Spa-paket i Båstad",
+        "selector": "div.flexible-text:has(> .ec-m-headline > h3:contains(Evening Spa)) h3",
+        "requiredText": "^Evening Spa$",
+        "rules": [
+          {
+            "selector": "div.flexible-text:has(> .ec-m-headline > h3:contains(Evening Spa)) li, div.flexible-text:has(> .ec-m-headline > h3:contains(Evening Spa)) p",
+            "pattern": "^Entré till spa [(]18[.]00[-–]22[.]00[)] Entré till rooftop [(]18[.]00[-–]22[.]00[)].*Incheckning i spareceptionen 17[.]45[-–]18[.]30 PRIS[ ]+Måndag[-–]torsdag från 399 kr$",
+            "lineCount": 7,
+            "text": "Evening Spa kostar från 399 kr måndag–torsdag och ger bokad entré till nedre spa och Rooftop kl. 18.00–22.00. Kallbadhuset ingår inte i det här paketet."
+          }
+        ]
+      },
+      {
+        "url": "https://hotelskansen.se/kontakta-oss/oppettider/",
+        "title": "Olika åldersgränser för spa och Rooftop i Båstad",
+        "rules": [
+          {
+            "selector": "main p:contains(\"Åldersgräns & barntider på nedre spa\")",
+            "pattern": "^Åldersgräns & barntider på nedre spa:[ ]+13 år i sällskap av vuxen, förutom .* då boende barn är välkomna att bada i sällskap med vuxen$",
+            "lineCount": 3,
+            "text": "Nedre spa har 13-årsgräns i sällskap av vuxen. Särskilda tider för yngre barn gäller endast boende hotellgäster."
+          },
+          {
+            "selector": "main p:contains(\"Åldersgräns Rooftop\")",
+            "pattern": "^Åldersgräns Rooftop:[ ]+16 år i målsmans sällskap, på alla tider$",
+            "lineCount": 3,
+            "text": "Rooftop har 16-årsgräns i målsmans sällskap."
+          }
+        ]
+      },
       {
         "url": "https://hotelskansen.se/spa/rooftop/",
         "title": "Hiss till Rooftop",
@@ -63447,7 +63534,8 @@
           38,
           38
         ]
-      }
+      },
+      { "name": "Jacuzzi på Rooftop", "kind": "leisure" }
     ],
     "amenities": [
       "relaxArea"
