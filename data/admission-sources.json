@@ -1897,6 +1897,18 @@
       "title": "Priser och badentré"
     }
   ],
+  "grasgards-bastu": [
+    {
+      "url": "https://sites.google.com/site/graesgaardsbastu/medlem-badavgift-staed",
+      "title": "Badavgift för tillfällig gäst",
+      "selector": "section p:contains('Tillfällig gäst'):contains('ett besök per år')",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Tillfällig gäst \\d+ kr [(]ett besök per år, vid fler besök krävs medlemskap[)]$",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true
+    }
+  ],
   "gusums-simhall": [
     {
       "url": "https://www.valdemarsvik.se/kommun/kultur-fritid/sport-idrottsanlaggningar/simhall/",

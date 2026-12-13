@@ -13916,6 +13916,19 @@
       }
     }
   ],
+  "grasgards-bastu": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Gr%C3%A4sg%C3%A5rds_bastu.jpg/960px-Gr%C3%A4sg%C3%A5rds_bastu.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Gr%C3%A4sg%C3%A5rds_bastu.jpg",
+      "publisher": "Gräsgård / Wikimedia Commons",
+      "caption": "Entrén till Gräsgårds bastu på södra Öland",
+      "cover": true,
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    }
+  ],
   "namdo-langvik-bastu": [
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Bastu_N%C3%A4md%C3%B6_L%C3%A5ngvik.jpg/960px-Bastu_N%C3%A4md%C3%B6_L%C3%A5ngvik.jpg",
@@ -13923,6 +13936,17 @@
       "publisher": "Salgo60 / Wikimedia Commons",
       "caption": "Entrén till bastun i Långvik på Nämdö",
       "cover": true,
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Bastu_N%C3%A4md%C3%B6_2026_aug.jpg/960px-Bastu_N%C3%A4md%C3%B6_2026_aug.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bastu_N%C3%A4md%C3%B6_2026_aug.jpg",
+      "publisher": "Salgo60 / Wikimedia Commons",
+      "caption": "Strandkanten nedanför bastun i Långvik på Nämdö",
+      "cover": false,
       "license": {
         "name": "CC0 1.0",
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"

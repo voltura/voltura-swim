@@ -93,6 +93,7 @@ import { parseSkutbergetSauna } from "./skutberget-sauna-hours.mjs";
 import { nayaWinter } from "./naya-winter-access.mjs";
 import { brosarpFamilySpa, brosarpHoliday } from "./brosarp-holiday.mjs";
 import { namdoSeason } from "./namdo-sauna-season.mjs";
+import { grasgardsBastuHours } from "./grasgards-bastu.mjs";
 import { upperHouseMaintenance } from "./upper-house-maintenance.mjs";
 import { collectGallivareEpiphany, gallivareHoliday } from "./gallivare-holiday-hours.mjs";
 import { collectVannMaintenance } from "./vann-maintenance.mjs";
@@ -19551,6 +19552,7 @@ const parsers = {
   frosoPublicSpa: parseFrosoSpa,
   skutbergetSauna: parseSkutbergetSauna,
   factsOnly: parseSeason,
+  grasgardsBastuHours,
   alvstrandenNewYear: alvstrandenNewYearClosure,
   hagabadetHours,
   clarionOstersundTickets: parseSeason,
@@ -19737,7 +19739,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     from: today, to: month === 3 && nextWeek.slice(5) > "03-31" ? today.slice(0, 4) + "-03-31" : nextWeek,
     text: "Stängt för säsongen", url: hoursUrl,
   } : undefined);
-  const seasonal = ["summer", "seasonNotice", "factsOnly", "wineryHotelGuestPool", "ursandSeason", "jokkmokkSummer", "overkalixSummer", "arildSummer", "lyckseleKristineberg", "kalarneTerms", "ratansSeason", "oasenKungsholmen", "sturebadetDayPass", "almungeEvents", "alvstrandenNewYear", "clarionOstersundTickets", "kalkSpaPublicBookings", "aquaBarnFamily"].includes(venue.format);
+  const seasonal = ["summer", "seasonNotice", "factsOnly", "wineryHotelGuestPool", "ursandSeason", "jokkmokkSummer", "overkalixSummer", "arildSummer", "lyckseleKristineberg", "kalarneTerms", "ratansSeason", "oasenKungsholmen", "sturebadetDayPass", "almungeEvents", "alvstrandenNewYear", "grasgardsBastuHours", "clarionOstersundTickets", "kalkSpaPublicBookings", "aquaBarnFamily"].includes(venue.format);
   const scheduleMayBeUnpublished = ["raaKallbadhus", "stromstadKallbadhus"].includes(venue.format) || (venue.format === "fagerstaWeek" && timetable.autumnEditionExpired === true) || (venue.id === halmstadSimhallsbadetId && today >= halmstadClosureFrom) || Boolean(venue.spaDayHours?.reviewedThrough) || venue.format === "datedCampRipanSpa"
     || ["datedHjortvikenPass", "datedPiteOutdoor", "datedMarieviksbadet", "vastervikResort", "solvikenPool", "blackstadPool", "summerHalf", "datedBergsjoSwim", "datedHasselaSwim", "datedHasselabadetSummer", "datedVargardaWeek", "datedTangaSeason", "datedNossebroHours", "datedVitaSandarsPool", "hindasgardenHours", "datedStodeSummer", "datedObbolabadet", "datedSkultunabadet", "datedDrottninghogsbadet", "datedOrmobadet", "datedRiksgransenWinter", "datedVisbySummerPools", "datedDayVisitorPool"].includes(venue.format);
   if (((seasonal || scheduleMayBeUnpublished) && !hours.length || missingOptionalHours) && !closure) source.checkedAt = "";

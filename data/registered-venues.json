@@ -71277,5 +71277,26 @@
         ]
       }
     ]
+  },
+  {
+    "id": "grasgards-bastu",
+    "name": "Gräsgårds bastu",
+    "municipalityCode": "0840",
+    "operator": "Föreningen Gräsgårds Bastu",
+    "format": "grasgardsBastuHours",
+    "url": "https://sites.google.com/site/graesgaardsbastu",
+    "hoursCalendarUrl": "https://sites.google.com/site/graesgaardsbastu/medlem-badavgift-staed",
+    "address": "Gräsgård, Mörbylånga",
+    "district": "Gräsgård",
+    "location": [
+      56.31136,
+      16.51093
+    ],
+    "environment": "indoor",
+    "pools": [],
+    "amenities": [
+      "sauna"
+    ],
+    "photoSources": []
   }
 ]
