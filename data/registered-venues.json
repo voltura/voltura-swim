@@ -12231,14 +12231,25 @@
         }
       }
     ],
-    "poolTemperatures": {
-      "url": "https://www.skara.se/vilansfritidsomrade/badhus/ombadhusetochutomhusbadet.1404.html",
-      "splitSentences": true,
-      "prefixes": {
-        "Motionsbassäng": "Inomhus finns en motionsbassäng på 25 meter",
-        "Varmbassäng": "Varmbassängen håller"
+    "poolTemperatures": [
+      {
+        "url": "https://www.skara.se/vilansfritidsomrade/badhus/ombadhusetochutomhusbadet.1404.html",
+        "splitSentences": true,
+        "prefixes": {
+          "Motionsbassäng": "Inomhus finns en motionsbassäng på 25 meter",
+          "Varmbassäng": "Varmbassängen håller"
+        }
+      },
+      {
+        "url": "https://www.skara.se/vilansfritidsomrade/badhus/ombadhusetochutomhusbadet.1404.html",
+        "headings": {
+          "Bubbelpooler": "Varmt och bubbligt"
+        },
+        "prefixes": {
+          "Bubbelpooler": "I anslutning till motionsbassängen och vattenrutschkanan finns två bubbelpooler med en temperatur på"
+        }
       }
-    },
+    ],
     "amenitiesPage": { "url": "https://www.skara.se/vilansfritidsomrade/badhus/ombadhusetochutomhusbadet.1404.html", "keys": ["relaxArea"], "accessibilityGuide": { "pattern": "^Varmbassängen håller behagliga \\d+ grader och har höj- och sänkbar botten samt handikapplift\\." } },
     "name": "Vilanbadet",
     "format": "datedLimeparkCalendar",
@@ -12264,6 +12275,11 @@
       {
         "name": "Barnbassäng",
         "kind": "leisure"
+      },
+      {
+        "name": "Bubbelpooler",
+        "kind": "leisure",
+        "quantity": 2
       }
     ],
     "amenities": [
@@ -41913,6 +41929,23 @@
         "poolKind": "leisure"
       }
     ],
+    "poolTemperatures": {
+      "url": "https://vara.se/varabadhus/varabadhus/varabadhus/upplevelsebadet.1309.html",
+      "approximate": true,
+      "splitSentences": true,
+      "headings": {
+        "Upplevelsebad": "Upplevelsebadet",
+        "Barnbassänger": "Barnpooler",
+        "Klätterbassängen": "Klättervägg",
+        "Massagepoolen": "Massagepoolen"
+      },
+      "prefixes": {
+        "Upplevelsebad": "Upplevelsebadet håller en temperatur kring",
+        "Barnbassänger": "Vattnet håller cirka",
+        "Klätterbassängen": "Bassängen är cirka",
+        "Massagepoolen": "Vattnet håller cirka"
+      }
+    },
     "pools": [
       {
         "name": "Motionsbassäng",
@@ -41934,19 +41967,19 @@
       },
       {
         "name": "Upplevelsebad",
-        "temperature": [
-          31,
-          31
-        ],
         "kind": "leisure"
       },
       {
         "name": "Barnbassänger",
         "quantity": 3,
-        "temperature": [
-          31,
-          31
-        ],
+        "kind": "leisure"
+      },
+      {
+        "name": "Klätterbassängen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Massagepoolen",
         "kind": "leisure"
       }
     ],
