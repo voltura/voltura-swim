@@ -8541,7 +8541,7 @@ function parseVetlandaHours($, venue, source, today) {
       : Object.hasOwn(holidayDates(year + 1), name) ? holidayDates(year + 1)[name] : undefined;
   };
   const winterWeeks = [];
-  const datedOverrides = (rows, weekStart) => {
+  const datedOverrides = (rows, weekStart, decemberYear) => {
     if (winter && weekStart) {
       if (rows.length !== 6) throw new Error("Incomplete Vetlanda Christmas week");
       winterWeeks.push(weekStart);
@@ -8551,10 +8551,13 @@ function parseVetlandaHours($, venue, source, today) {
       const day = weekdays.indexOf(label?.toLowerCase());
       const name = row.split(/:/u)[0].toLowerCase().replace(/^annandagen$/u, "annandag jul");
       const expected = winter && weekStart && addDays(weekStart, index);
-      const named = !label && (expected ? holidayDates(Number(expected.slice(0, 4)))[name] : namedDay(name));
+      const winterNamed = decemberYear && holidayDates(decemberYear)[name];
+      const named = !label && (expected ? holidayDates(Number(expected.slice(0, 4)))[name]
+        : decemberYear ? winterNamed?.slice(5, 7) === "01" ? holidayDates(decemberYear + 1)[name] : winterNamed
+        : namedDay(name));
       const dated = row.match(/^(\d{1,2})\s+(\p{L}+)/u);
       const date = day >= 0 && weekStart ? addDays(weekStart, day)
-        : named ?? (dated ? dateOf(dated[0], today, year + Number(/^januari/iu.test(dated[2]) ? 1 : 0)) : undefined);
+        : named ?? (dated ? dateOf(dated[0], today, (decemberYear || year) + Number(/^januari/iu.test(dated[2]))) : undefined);
       if (winter && expected && date !== expected) throw new Error("Changed Vetlanda Christmas dates");
       if (!date || date < first || date > last) continue;
       const windows = intervals(row.slice((label ?? row.split(/:/u)[0]).length).replace(/^:\s*/u, ""));
@@ -8583,7 +8586,11 @@ function parseVetlandaHours($, venue, source, today) {
   if (winter && (winterWeeks.length !== 3 || winterWeeks[1] !== addDays(winterWeeks[0], 7) ||
       winterWeeks[2] !== addDays(winterWeeks[0], 14))) throw new Error("Incomplete Vetlanda Christmas timetable");
   for (const title of h4s.filter((_, node) => /^Särskilda öppettider över jul och nyår$/iu.test(normal($(node).text()))).toArray()) {
-    datedOverrides(lines($, $(title).nextUntil("h4", "ul")), undefined);
+    const edition = venue.id === "myresjo-simhall" ? $("time[datetime]").toArray()
+      .map(node => $(node).attr("datetime")?.match(/^(20\d{2})-(11|12|01)-\d{2}T/u)).filter(Boolean) : [];
+    if (venue.id === "myresjo-simhall" && edition.length !== 1) throw new Error("Missing Myresjö Christmas edition date");
+    const yearOfDecember = edition.length === 1 ? Number(edition[0][1]) - Number(edition[0][2] === "01") : undefined;
+    datedOverrides(lines($, $(title).nextUntil("h4", "ul")), undefined, yearOfDecember);
   }
   for (const row of Array.isArray(calendar) ? calendar : []) {
     if (!/^\d{4}-\d{2}-\d{2}$/u.test(row.date) || row.date < first || row.date > last) continue;
