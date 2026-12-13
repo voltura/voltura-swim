@@ -828,6 +828,17 @@ function outdoorPoolDepthNotes(facts, pools, id) {
 }
 
 const cityIndoorDepths = {
+  "farsta-simhall": ["Farsta simhall", [
+    ["25-metersbassängen", /^25-metersbassäng[.] Djup ([0-9,]+)[–-]([0-9,]+) meter[.] Temperatur/iu],
+    ["Undervisningsbassängen", /^Undervisningsbassäng[.] Djup ([0-9,]+)[–-]([0-9,]+) meter[.] Temperatur/iu],
+  ]],
+  "tensta-simhall": ["Tensta simhall", [
+    ["25-metersbassängen", /^25-metersbassäng[.] Djup ([0-9,]+)[–-]([0-9,]+) meter, temperatur/iu],
+    ["Undervisningsbassängen", /^Undervisningsbassäng[.] Djup ([0-9,]+)[–-]([0-9,]+) meter, temperatur/iu],
+  ]],
+  sandsborgsbadet: ["Sandsborgsbadet", [
+    ["25-metersbassängen", /^25-metersbassäng[.] Djup ([0-9,]+)[–-]([0-9,]+) meter, temperatur/iu],
+  ]],
   "forsgrenska-badet": ["Forsgrénska badet", [
     ["25-metersbassängen", /^En 25-metersbassäng, djup ([0-9,]+) meter[–-]([0-9,]+) meter[.]/iu],
   ]],
@@ -991,6 +1002,13 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   }) : [];
   const poolDetails = poolSections.map(({ title, contents }) => normal(title + ". " + contents.text()));
   const pools = parsePools([...facts, ...poolDetails]);
+  const whirlpoolSite = { "farsta-simhall": "Farsta simhall", "skarholmens-simhall": "Skärholmens simhall" }[item.id];
+  if (whirlpoolSite && heading === whirlpoolSite && item.environment === "indoor" &&
+      item.url === city + "/trana-gymma-simma/" + item.id + "/" &&
+      facts.some(line => /^Bubbelpool[.]$/iu.test(line)) &&
+      !pools.some(pool => /^bubbelpool\b/iu.test(pool.name))) {
+    pools.push({ name: "Bubbelpool", kind: "leisure" });
+  }
   if (item.id === "eriksdalsbadets-utomhusbassanger") {
     const lap = pools.find(pool => pool.length === 50 && /\bmotionssim\b/iu.test(pool.name));
     if (lap) lap.kind = "lap";
@@ -1313,6 +1331,10 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     amenities, schedules, booking, photos: uniquePhotos,
     visit: { notes: [...new Set([...visitOffers, ...poolDetailNotes, ...accessEquipment, ...accessibleToilets, ...assistanceDogRules, ...generalVisitNotes,
       ...outdoorDepths, ...localDetails, ...cityIndoorDepthNotes(item, heading, facilityPageText($, "Fakta om anläggningen")),
+      ...(item.id === "vallingby-simhall" && item.environment === "indoor" &&
+        item.url === city + "/trana-gymma-simma/vallingby-simhall/" && closure &&
+        lead.some(line => /^Vällingby sim- och idrottshall har stängt för en stor renovering[.] Vi räknar med att öppna igen i augusti 2028[.]/u.test(line))
+        ? ["Anläggningens sida anger augusti 2028 som preliminär öppning. Något öppningsdatum är inte bekräftat."] : []),
       ...(divingEquipment ? [eriksdalDivingEquipmentNote] : [])])], links: visitLinks },
     sources: { hours: source, facts: projectLink ? { ...source, referenceDate: pageUpdateDate($) } : source,
       ...(detail ? { details: fieldSource(extras.poolsUrl, checkedAt) } : {}) },
