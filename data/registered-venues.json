@@ -14538,6 +14538,21 @@
   },
   {
     "id": "kaitumbadet",
+    "visitPages": [
+      {
+        "url": "https://www.jokkmokk.se/kultur-och-fritid/boka-idrotts-och-fritidsanlaeggningar/",
+        "title": "Kaitumbadets veckoschema",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.jokkmokk.se/kultur-och-fritid/boka-idrotts-och-fritidsanlaeggningar/\"]) main .accordion__panel:has(h3:contains(\"Kaitum bassäng\")) h3",
+        "requiredText": "^Kaitum bassäng",
+        "rules": [
+          {
+            "selector": "html:has(head link[rel=canonical][href=\"https://www.jokkmokk.se/kultur-och-fritid/boka-idrotts-och-fritidsanlaeggningar/\"]) main .accordion__panel:has(h3:contains(\"Kaitum bassäng\")) a[href^=\"/media/\"][href*=\"kaitum-v-\"]",
+            "pattern": "^V[.] *[0-9]{1,2}$",
+            "text": "Öppna Kaitum bassäng på kommunens bokningssida för att se veckoschemat. Ledig tid bekräftas av kommunen vid bokning."
+          }
+        ]
+      }
+    ],
     "name": "Kaitumbadet",
     "municipalityCode": "2510",
     "operator": "Jokkmokks kommun",
@@ -45725,6 +45740,34 @@
   },
   {
     "id": "kosta-boda-art-hotel-spa",
+    "visitPages": [
+      {
+        "url": "https://kostabodaarthotel.se/dagsspa/",
+        "title": "Publicerade frånpriser för dagspa",
+        "selector": "html:has(head link[rel=canonical][href=\"https://kostabodaarthotel.se/dagsspa/\"]) main h1",
+        "requiredText": "^Dagspa i Småland på Kosta Boda Art Hotel$",
+        "rules": [
+          {
+            "selector": "html:has(head link[rel=canonical][href=\"https://kostabodaarthotel.se/dagsspa/\"]) main p",
+            "lineCount": 6,
+            "pattern": "^(?:Förmiddags-spa\\s+)?Måndag till fredag\\s+Förmiddag kl 8[.]00 [–-] 15[.]00 [–-] från 395 kr\\s+Lördag till söndag\\s+Förmiddag kl 8[.]00 [–-] 15[.]00 [–-] från 595 kr$",
+            "text": "Förmiddagsspa: från 395 kr måndag–fredag, 595 kr lördag–söndag."
+          },
+          {
+            "selector": "html:has(head link[rel=canonical][href=\"https://kostabodaarthotel.se/dagsspa/\"]) main p",
+            "lineCount": 8,
+            "pattern": "^(?:Eftermiddags-spa\\s+)?Söndag till torsdag\\s+Eftermiddag kl 15[.]00 [–-] 21[.]00 [–-] från 495 kr\\s+Fredag till lördag\\s+Eftermiddag kl 15[.]00 [–-] 21[.]00 [–-] från 695 kr$",
+            "text": "Eftermiddagsspa: från 495 kr söndag–torsdag, 695 kr fredag–lördag."
+          },
+          {
+            "selector": "html:has(head link[rel=canonical][href=\"https://kostabodaarthotel.se/dagsspa/\"]) main p",
+            "lineCount": 6,
+            "pattern": "^(?:Heldag\\s+)?Måndag till torsdag\\s+Heldag kl 8[.]00 [–-] 21[.]00 [–-] från 695 kr\\s+Fredag till söndag\\s+Heldag kl 8[.]00 [–-] 21[.]00 [–-] från 995 kr$",
+            "text": "Heldagsspa: från 695 kr måndag–torsdag, 995 kr fredag–söndag."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://kostabodaarthotel.se/dagsspa/",
