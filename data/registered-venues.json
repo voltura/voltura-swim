@@ -19279,6 +19279,8 @@
       {
         "name": "Varmvattenbassäng",
         "length": 12,
+        "width": 6,
+        "depth": [1.2, 1.5],
         "temperature": [
           32,
           34
@@ -19287,6 +19289,24 @@
       }
     ],
     "visitPages": [
+      {
+        "url": "https://www.ockero.se/download/18.51aed01719b2bd0b4e965b4f/1767097013972/Taxa%20f%C3%B6r%20uthyrning%20av%20kommunala%20lokaler%202026.pdf#page=8",
+        "title": "Avgift för egen bokning och terminsplats",
+        "pdfPage": 8,
+        "linkedFrom": "https://www.ockero.se/kommun-och-politik/kommunfakta",
+        "rules": [
+          {
+            "lineCount": 3,
+            "pattern": "^Bassäng Tillfälle Övriga [(]privata, företag m[.]fl[.][)] /timme Hedens by 16 personer 650$",
+            "text": "En enstaka bokning av hela bassängen kostar 650 kr per timme för privatpersoner, företag och övriga föreningar enligt kommunens taxa."
+          },
+          {
+            "lineCount": 3,
+            "pattern": "^Bassäng Termin Privatperson i egentränargrupp Hedens by 16 personer 950$",
+            "text": "En terminsplats i en egentränargrupp kostar 950 kr. Det är inte en drop-in-biljett."
+          }
+        ]
+      },
       {
         "url": "https://www.ockero.se/fritid-och-kultur/idrott-motion-och-friluftsliv/idrottsanlaggningar/bassangen-pa-hedens-by",
         "title": "Terminstider, avgifter och badregler",
