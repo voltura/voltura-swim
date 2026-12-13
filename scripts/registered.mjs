@@ -13722,7 +13722,49 @@ function parseOsbySwimmingTabs($, venue, source, today, activities) {
   return { hours, exceptions };
 }
 
-function parseFacilityHoursList($, venue, source, _today, _page, previousSection) {
+function gottsundaRegularSwim($, source, today, hours, holidays, publicHours, previous) {
+  const ordinary=facilityPageText($,"Simhall");
+  const detailed=facilityPageText($,"Aktiviteter i simhallen");
+  const lapLabels=ordinary.filter(line=>/endast motionssim/iu.test(line));
+  const fridayLabels=detailed.filter(line=>/^Vuxenkväll fredag/iu.test(line));
+  if (!lapLabels.length && !fridayLabels.length) {
+    if (previous?.hours?.some(g=>g.label==="Motionssim" && g.kind==="swim" && g.source?.url===source.url)) {
+      throw Error("Missing previously verified Gottsundabadet evening restrictions");
+    }
+    return [];
+  }
+  const lap=lapLabels.length===1 && lapLabels[0].match(/^Måndag\s*[-–]\s*fredag \(endast motionssim (\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})\)/iu);
+  const friday=fridayLabels.length===1 && fridayLabels[0].match(/^Vuxenkväll fredag, åldersgräns (\d{1,2}) år\. (\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})$/iu);
+  const lapHours=lap && clockRanges(lap[1])?.[0], fridayHours=friday && clockRanges(friday[2])?.[0];
+  const base=hours.find(g=>g.kind==="swim" && g.label==="Simhall");
+  if (!lapHours || !fridayHours || !base || fridayHours.end!==lapHours.end || fridayHours.start>lapHours.start ||
+      base.week.slice(0,5).some(day=>day?.length!==1 || day[0].start>=fridayHours.start || day[0].end!==lapHours.end)) {
+    throw Error("Ambiguous Gottsundabadet lap or age-gated evening schedule");
+  }
+  const evenings=Array.from({length:7},()=>[]);
+  for (let d=0;d<5;d++) {
+    evenings[d]=[d===4 ? {...fridayHours,restricted:true,note:friday[1]+"-årsgräns"} : {...lapHours,note:"Endast motionssim"}];
+    base.week[d]=[{...base.week[d][0],end:evenings[d][0].start}];
+  }
+  const specialised=makeGroup({label:"Motionssim",kind:"swim",poolKind:"lap",poolLength:25},evenings,source);
+  hours.push(specialised);
+  const exceptions=[];
+  for (const year of [Number(today.slice(0,4)),Number(today.slice(0,4))+1]) {
+    const dates=holidayDates(year);
+    for (const name of publicHolidays) {
+      const date=dates[name];
+      if (!date || date<today || weekday(date)>=5) continue;
+      const specific=holidays.find(rule=>rule.name.toLowerCase()===name);
+      if (specific?.kind==="closed") continue;
+      const end=Math.min(publicHours.end,specific?.end??publicHours.end);
+      if (end>publicHours.start) addOverride(exceptions,base,date,[{start:publicHours.start,end}]);
+      addOverride(exceptions,specialised,date,[]);
+    }
+  }
+  return exceptions;
+}
+
+function parseFacilityHoursList($, venue, source, today, _page, previousSection) {
   const rows = title => heading($, title).next("ul").children("li").toArray().map(node =>
     $(node).children("div").toArray().map(cell => normal($(cell).text())));
   const weekendHoliday = /^Lör- sön- och helgdag$/iu;
@@ -13760,7 +13802,9 @@ function parseFacilityHoursList($, venue, source, _today, _page, previousSection
       if (!holidays.some(rule => rule.name.toLowerCase() === name)) holidays.push({ name, kind: "cap", start, end });
     }
   }
-  return { hours, holidays };
+  const exceptions = venue.id==="gottsundabadet" && venue.weekendPublicHolidays
+    ? gottsundaRegularSwim($, source, today, hours, holidays, publicWindows[0], previousSection) : [];
+  return { hours, holidays, exceptions };
 }
 
 function parseÖsterlenbadet($, _venue, source, today) {
