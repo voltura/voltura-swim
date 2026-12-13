@@ -10760,22 +10760,47 @@ function parsePirateIslandCalendar(calendar, _venue, source, today) {
   return { hours: [group], exceptions, closure };
 }
 
-async function fetchMotalaCalendar(venue, url, fetchOfficial) {
+export async function fetchMotalaCalendar(venue, url, fetchOfficial) {
+  const page = URL.parse(url);
+  if (page?.origin !== "https://www.motala.se") throw Error("Unexpected Motala calendar host");
   const $ = load(await fetchOfficial(url));
+  const names = new Map([
+    ["Lilla bassängen", "Simhallen lilla bassängen"],
+    ["Motionssim", "Simhallen motionssim"],
+    ["Lek i stora bassängen", "Simhallen lek i stora bassängen"],
+  ]);
   await Promise.all(venue.groups.map(async spec => {
     const widget = motalaWidget($, spec);
-    const link = widget.find("a[rel='next']").attr("href");
-    if (!link || !link.startsWith("/ajax/mk_opening_hours/")) return;
-    const next = await fetchOfficial(new URL(link, url).href).catch(() => undefined);
-    if (!next) return;
-    const $next = load(next);
-    widget.find(".mabel-bhi-businesshours-inline").append($next(".mbhi-row:has(.mabel-bhi-day)").toArray()
-      .map(row => $next(row).prop("outerHTML")).join(""));
+    const into = widget.find(".mabel-bhi-businesshours-inline").first();
+    const name = names.get(spec.label);
+    if (!name || !into.length) throw Error("Unrecognized Motala pool widget");
+    const pageFor = (href, offset) => {
+      if (!href?.startsWith("/ajax/mk_opening_hours/")) return;
+      const candidate = URL.parse(href, url);
+      if (!candidate || candidate.origin !== page.origin || candidate.search || candidate.hash ||
+          decodeURIComponent(candidate.pathname) !== "/ajax/mk_opening_hours/" + name + "/" + offset) return;
+      return candidate.href;
+    };
+    let next = widget.find("a[rel='next']").attr("href");
+    for (let offset = 1; offset <= 4 && next; offset++) {
+      const expected = pageFor(next, offset);
+      if (!expected) { widget.attr("data-motala-partial", "true"); break; }
+      const payload = await fetchOfficial(expected).catch(() => undefined);
+      if (!payload) { widget.attr("data-motala-partial", "true"); break; }
+      const $next = load(payload);
+      const rows = $next(".mbhi-row:has(.mabel-bhi-day)").toArray();
+      if (rows.length !== 7 || !rows.every(row => $next(row).children("div").length === 2)) {
+        widget.attr("data-motala-partial", "true");
+        break;
+      }
+      into.append(rows.map(row => $next(row).prop("outerHTML")).join(""));
+      next = $next("a[rel='next']").attr("href");
+    }
   }));
   return $.html();
 }
 
-function parseMotalaCalendar($, venue, source, today) {
+function parseMotalaCalendar($, venue, source, today, _supporting, previous) {
   const lead = Number(normal($("main li").text()).match(/stänger\s+(\d{1,2})\s+minuter före badtidens slut/iu)?.[1]);
   if (!Number.isFinite(lead)) throw new Error("Missing Motala cashier cutoff");
   const schedules = venue.groups.map(spec => {
@@ -10786,7 +10811,7 @@ function parseMotalaCalendar($, venue, source, today) {
       const date = dateOf(label, today);
       const intervals = clockRanges(normal($(row).children("div").eq(1).text()));
       if (!date || intervals === null || label.toLowerCase().split(" ")[0] !== weekdays[(new Date(date).getUTCDay() + 6) % 7]) continue;
-      if (date >= today && date <= addDays(today, 13)) days.set(date, intervals);
+      if (date >= today && date <= addDays(today, 34)) days.set(date, intervals);
     }
     return days;
   });
@@ -10801,6 +10826,10 @@ function parseMotalaCalendar($, venue, source, today) {
     const admission = combineSwimWindows(windows.flat()).map(window => ({ ...window, end: window.end - lead }))
       .filter(window => window.end > window.start);
     addOverride(exceptions, entry, date, admission);
+  }
+  if ($("[data-motala-partial=true]").length && previous?.sources.hours.url === source.url &&
+      previous.exceptions?.some(row => row.from >= today && !exceptions.some(x => x.from === row.from && x.label === row.label))) {
+    throw Error("A Motala calendar page failed; retain the last verified calendar");
   }
   return { hours: [...hours, entry], exceptions };
 }
