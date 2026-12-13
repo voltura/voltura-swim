@@ -50984,9 +50984,41 @@
     ],
     "visitPages": [
       {
+        "url": "https://slottsholmen.com/oppettider-info/",
+        "title": "Besöksinformation och tillgänglighet",
+        "rules": [
+          {
+            "selector": ".gtm-faq__item:has(h3:contains(\"Vad kostar inträde till Warmbadhuset som hotellgäst?\")) p",
+            "pattern": "^375 SEK$",
+            "text": "Spaentré för Slottsholmens hotellgäster kostar 375 kr."
+          }
+        ]
+      },
+      {
         "url": "https://slottsholmen.com/spa/",
         "title": "Poolen i Warmbadhuset",
         "rules": [
+          {
+            "selector": "div:has(>h2:contains(\"Friskvårdsbidrag via Epassi\")) > p",
+            "pattern": "Epassi gäller endast för Spaentré ordinarie öppettider\\. Det kan inte användas som betalning för andra paket\\.",
+            "text": "Epassi gäller bara ordinarie spaentré, inte andra paket."
+          },
+          {
+            "selector": "div:has(>h2:contains(\"Friskvårdsbidrag via Epassi\")) > p",
+            "pattern": "Fasta priser gäller: 625 kr/person på lördagar och 525 kr/person söndag till fredag\\.",
+            "text": "Med Epassi kostar ordinarie spaentré 625 kr på lördagar och 525 kr söndag till fredag."
+          },
+          {
+            "selector": "div:has(>h2:contains(\"Friskvårdsbidrag via Epassi\")) > p",
+            "pattern": "Vid betalning via Epassi är biljetten giltig i 15 minuter\\. Därför behöver köpet göras på plats i receptionen i samband med ditt bokade spabesök\\.",
+            "text": "Betala med Epassi i receptionen vid ditt bokade spabesök. Biljetten gäller i 15 minuter efter betalning."
+          },
+          {
+            "selector": "section:has(h2:contains(\"Barnkalas i Warmbadhuset\")) p",
+            "pattern": "^Pris: 495 kr/barn \\(från 5 år\\) .* Antal barn: 5[–-]10 per kalas$",
+            "text": "Det privata barnkalaset är för 5–10 barn från 5 år och kostar 495 kr per barn.",
+            "lineCount": 3
+          },
           {
             "selector": "h4:contains(\"Swimmingpool\") + p",
             "pattern": "Poolen håller en behaglig temperatur på 27[–-]28 °C och har ett djup på 1,35 meter[.]",
@@ -60046,6 +60078,27 @@
       }
     ],
     "visitPages": [
+      {
+        "url": "https://www.blommenhof.se/infordinviselse.html",
+        "title": "Besöksinformation och tillgänglighet",
+        "rules": [
+          {
+            "selector": "#wsite-content div.paragraph:has(li:contains('Dessa priser gäller endast för våra övernattande gäster')) li",
+            "pattern": "^Vuxen: 200 kr \\(inkl\\. 2 timmar, lån av morgonrock & tofflor\\)$",
+            "text": "För övernattande hotellgäster kostar två timmars spa 200 kr per vuxen. Morgonrock och tofflor ingår som lån."
+          },
+          {
+            "selector": "#wsite-content div.paragraph:has(li:contains('Dessa priser gäller endast för våra övernattande gäster')) li",
+            "pattern": "^\\u200B?Barn 0[–-]18 år: 50 kr \\(inkl\\. 2 timmar, lån av handduk [–-] endast i vuxens sällskap\\)$",
+            "text": "För övernattande hotellgäster kostar två timmar 50 kr per barn i vuxens sällskap. Handduk ingår som lån."
+          },
+          {
+            "selector": "#wsite-content div.paragraph:has(li:contains('Dessa priser gäller endast för våra övernattande gäster')) li",
+            "pattern": "^Kvällstid från kl\\. 18.00 är det 18-årsgräns",
+            "text": "För hotellgäster gäller 18-årsgräns i relaxen från kl. 18.00."
+          }
+        ]
+      },
       {
         "url": "https://www.blommenhof.se/julfirande-2026.html",
         "title": "Julafton på Blommenhof 2026",
