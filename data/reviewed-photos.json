@@ -13884,5 +13884,20 @@
       },
       "cover": true
     }
+  ],
+  "hotel-strana-ocean-spa": [
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/6792511942974c7f3b6c6137/8607042c-4c14-4521-b5fa-a2f4fad4e5d3/strana-ocan-spa-202501-055.jpg",
+      "source": "https://www.hotelstrana.com/pressmaterial",
+      "publisher": "Hotel Strana",
+      "credit": "Hotel Strana",
+      "caption": "En gäst kopplar av i en träklädd miljö på Strana Ocean Spa.",
+      "license": {
+        "name": "Hotel Stranas villkor för pressbilder",
+        "url": "https://www.hotelstrana.com/pressmaterial"
+      },
+      "cover": false,
+      "preview": "https://images.squarespace-cdn.com/content/v1/6792511942974c7f3b6c6137/8607042c-4c14-4521-b5fa-a2f4fad4e5d3/strana-ocan-spa-202501-055.jpg?format=1000w"
+    }
   ]
 }
