@@ -19848,7 +19848,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   if (venue.format === "ronnebyTable" && venue.hoursCalendarUrl) {
     applyRonnebyAdmission(venue, supportingPage, timetable, previousSection, checkedAt);
   }
-  if (venue.format === "lyckseleKristineberg" && !hoursCalendar && !timetable.closure
+  if (venue.format === "lyckseleKristineberg" && !timetable.hoursSource && !timetable.closure
     && previousSection?.sources.hours.url === venue.hoursCalendarUrl) {
     const dated = previousSection.exceptions.filter(override => override.to >= today);
     if (dated.length) Object.assign(timetable, {

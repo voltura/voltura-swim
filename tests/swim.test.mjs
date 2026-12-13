@@ -4104,7 +4104,20 @@ test("Kristineberg reads only dated pool times credited to its operator", async 
   assert.equal(publicHoursFor(section, section.hours[0], "2026-12-07"), null);
   assert.deepEqual(parse(undefined, "2026-12-04", section, "2026-12-04T08:00:00Z").sources.hours, section.sources.hours);
   assert.deepEqual(parse(undefined, "2026-12-07", section).hours, []);
-  assert.deepEqual(parse(listing, "2026-12-04", section).hours, []);
+  // A 200 response after midnight can still describe yesterday. Reject its relative
+  // dates, keep only the unexpired exact rows, and do not advance their stamp.
+  const nextStamp = "2026-12-04T08:00:00Z";
+  const rejected = parse(listing, "2026-12-04", section, nextStamp);
+  assert.deepEqual(rejected.sources.hours, section.sources.hours);
+  assert.deepEqual(rejected.exceptions.map(row => row.from), ["2026-12-04", "2026-12-05", "2026-12-06"]);
+  assert.deepEqual(publicHoursFor(rejected, rejected.hours[0], "2026-12-04"), [{ start: 1020, end: 1200 }]);
+  assert.equal(publicHoursFor(rejected, rejected.hours[0], "2026-12-07"), null);
+  const updated = listing.replace("Söndag 6/12", "Måndag 7/12").replace("Lördag 5/12", "Söndag 6/12")
+    .replace('<h3>Idag</h3><span class="time">Stängt</span>', '<h3>Idag</h3><span class="time">16:00-20:00</span>');
+  const refreshed = parse(updated, "2026-12-04", section, nextStamp);
+  assert.equal(refreshed.sources.hours.checkedAt, nextStamp);
+  assert.deepEqual(publicHoursFor(refreshed, refreshed.hours[0], "2026-12-04"), [{ start: 960, end: 1200 }]);
+  assert.deepEqual(publicHoursFor(refreshed, refreshed.hours[0], "2026-12-07"), []);
   assert.deepEqual(parse(listing.replace("av Kristinebergs badhus", "av Activated"), "2026-12-03").hours, []);
 });
 
