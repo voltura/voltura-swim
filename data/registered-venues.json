@@ -52796,6 +52796,32 @@
     ],
     "visitPages": [
       {
+        "url": "https://upperhouse.se/erbjudanden/dagspa/",
+        "title": "Dagspa (2 timmar)",
+        "selector": "html:has(head link[rel=canonical][href=\"https://upperhouse.se/erbjudanden/dagspa/\"]) main h1",
+        "requiredText": "^Dagspa$",
+        "rules": [
+          {
+            "selector": "html:has(head link[rel=canonical][href=\"https://upperhouse.se/erbjudanden/dagspa/\"]) main p > strong",
+            "pattern": "^Söndag-torsdag från 395:-/person$",
+            "text": "Dagspa i två timmar söndag–torsdag från 395 kr per person. Kontrollera lediga tider och aktuellt pris i bokningen."
+          }
+        ]
+      },
+      {
+        "url": "https://upperhouse.se/erbjudanden/kvallsspa/",
+        "title": "Kvällsspa (2 timmar)",
+        "selector": "html:has(head link[rel=canonical][href=\"https://upperhouse.se/erbjudanden/kvallsspa/\"]) main h1",
+        "requiredText": "^Kvällsspa$",
+        "rules": [
+          {
+            "selector": "html:has(head link[rel=canonical][href=\"https://upperhouse.se/erbjudanden/kvallsspa/\"]) main p > strong",
+            "pattern": "^Söndag-torsdag från 495:-/person$",
+            "text": "Kvällsspa i två timmar söndag–torsdag från 495 kr per person. Kontrollera lediga tider och aktuellt pris i bokningen."
+          }
+        ]
+      },
+      {
         "url": "https://upperhouse.se/spa/oppettider/",
         "title": "Spaets öppettider",
         "selector": "main h1",
