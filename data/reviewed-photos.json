@@ -13178,6 +13178,18 @@
         "url": "https://press.yasuragi.se/presskits/6733/yasuragi-photographs-for-our-guests-and-press-to-share"
       },
       "cover": false
+    },
+    {
+      "url": "https://cdn.filestackcontent.com/auto_image/xPlhmu3DSCy0KK2Dqduv",
+      "source": "https://press.yasuragi.se/media/40788/cold-bath-and-sauna-at-yasuragi",
+      "publisher": "Yasuragi Press",
+      "credit": "Yasuragi Press",
+      "caption": "Kallbadet vid bastun på Yasuragi.",
+      "license": {
+        "name": "Yasuragi Press – Media use",
+        "url": "https://press.yasuragi.se/media/40788/cold-bath-and-sauna-at-yasuragi"
+      },
+      "cover": false
     }
   ],
   "granso-slott-spa": [
@@ -13950,6 +13962,21 @@
       "license": {
         "name": "CC BY-SA 3.0",
         "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
+  "guldkroksbadet": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Guldkrokens_bad_.01.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Guldkrokens_bad_.01.jpg/960px-Guldkrokens_bad_.01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Guldkrokens_bad_.01.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Bengt Oberger",
+      "caption": "Guldkroksbadets bassänger vid Hjo hamn (2021).",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
       "cover": false
     }
