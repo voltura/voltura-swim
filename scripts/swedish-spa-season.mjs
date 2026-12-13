@@ -556,10 +556,17 @@ function parseHotelSkansenSpa($, venue, source, today, _special, prior) {
     }
     const { from, to, shut, reopen } = lower;
     if (to < today) return { hours, exceptions: [] };
+    // The operator announces exact boundaries for both public spa areas.
+    // Intersect these with the separately published external-guest timetable.
+    // This does not certify capacity or any of the hotel's later hours.
+    const minute = value => minutes(...value.split(":"));
+    const only = (group, date, floor, ceiling) => (group.week[weekday(date)] ?? [])
+      .map(window => ({ ...window, start: Math.max(window.start, floor), end: Math.min(window.end, ceiling) }))
+      .filter(window => window.start < window.end);
     const exceptions = hours.flatMap(group => [
-      { from, to: from, label: group.label, kind: group.kind, unconfirmed: true },
+      { from, to: from, label: group.label, kind: group.kind, intervals: only(group, from, 0, minute(shut)) },
       { from: addDays(from, 1), to: addDays(to, -1), label: group.label, kind: group.kind, intervals: [] },
-      { from: to, to, label: group.label, kind: group.kind, unconfirmed: true },
+      { from: to, to, label: group.label, kind: group.kind, intervals: only(group, to, minute(reopen), 1440) },
     ]);
     const day = date => Number(date.slice(-2));
     return { hours, exceptions, notices: [{ from, to, url: source.url,

@@ -189,10 +189,10 @@ test("Hotel Skansen's current Christmas notice closes only its spa pools and pre
   assert.deepEqual(section.hours.map(group => group.label), ["Nedre spa", "Rooftop"]);
   assert.deepEqual([...new Set(section.exceptions.map(item => item.label))], ["Nedre spa", "Rooftop"]);
   for (const group of section.hours) {
-    assert.equal(hoursFor(section, group, "2026-12-13"), null);
+    assert.deepEqual(hoursFor(section, group, "2026-12-13"), [{ start: 540, end: 720 }]);
     assert.deepEqual(hoursFor(section, group, "2026-12-14"), []);
     assert.deepEqual(hoursFor(section, group, "2026-12-18"), []);
-    assert.equal(hoursFor(section, group, "2026-12-19"), null);
+    assert.deepEqual(hoursFor(section, group, "2026-12-19"), [{ start: 720, end: 1140 }]);
     assert.deepEqual(hoursFor(section, group, "2026-12-20"), [{ start: 540, end: 1140 }]);
   }
   assert.match(section.notices[0].text, /13 december kl\. 12:00, öppnar igen 19 december kl\. 12:00/);
