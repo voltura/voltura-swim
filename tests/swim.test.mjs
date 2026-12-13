@@ -5223,11 +5223,12 @@ test("Norrtälje municipal holiday hours preserve pool closing and last admissio
   const table = (caption, labels, week) => `<table><caption>${caption}</caption>
     <tr><th>Dag</th>${labels.map(label => `<th>${label}</th>`).join("")}</tr>
     ${week.map((row, day) => `<tr><th>${weekday[day]}</th>${row.map(time => `<td>${time}</td>`).join("")}</tr>`).join("")}</table>`;
-  const holiday = (december, extra = "") => `<main><h1>Avvikande öppettider</h1><h2>Jul och Nyår</h2><ul>
+  const holiday = (december, extra = "", january = "") => `<main><h1>Avvikande öppettider</h1><h2>Jul och Nyår</h2><ul>
     <li>Onsdag 23 december: ${december}</li>
     ${extra}
     <li>Fredag 25 december: stängt</li>
     <li>Tisdag 5 januari: badhuset stänger klockan 18.00. Kassan stänger klockan 17.30.</li>
+    ${january}
     <li>Meröppet utgår hela perioden</li>
     </ul></main>`;
   const close = "Vuxensim utgår, badhuset stänger klockan 18.00. Kassan stänger klockan 17.30.";
@@ -5242,9 +5243,11 @@ test("Norrtälje municipal holiday hours preserve pool closing and last admissio
     { id: "hallstavik-badhus",
       opening: table("Ordinarie öppettider", ["Öppettider"], [
         ["Stängt"], ["06.00–10.30 13.00–19.00"], ["13.00–18.00 18.00–20.30 motionssim från 16 år"],
-        ["11.45–13.00 Meröppet* 13.00–19.00"], ["06.00–11.30 13.00–19.30"], ["10.00–16.00"], ["10.00–16.00"],
+        ["11.45–13.00 Meröppet* 13.00–19.00"], ["06.00–11.30 13.00–19.30"], ["08.00–10.00 Meröppet* 10.00–16.00"], ["10.00–16.00"],
       ]) + "<p>Reception och café stänger 30 minuter innan simhallen stänger.</p>",
-      exceptions: holiday("10.00–18.00 " + close, "<li>Torsdag 7 januari: 10.001–9.00</li>"),
+      exceptions: holiday("10.00–18.00 " + close, "",
+        "<li>Torsdag 7 januari: 10.001–9.00</li><li>Söndag 10 januari: 10.00–16.00</li>")
+        .replace("<h2>Jul och Nyår</h2>", "<p>Jul och Nyår</p>"),
       morningEnd: 630, unknownDate: "2027-01-07" },
   ];
   for (const { id, opening, exceptions, morningEnd, unknownDate } of fixtures) {
@@ -5270,6 +5273,13 @@ test("Norrtälje municipal holiday hours preserve pool closing and last admissio
     assert.deepEqual(hoursFor(section, swim, "2026-12-25"), []);
     assert.deepEqual(hoursFor(section, entry, "2026-12-25"), []);
     assert.equal(publicHoursFor(section, swim, unknownDate), null);
+    if (id === "hallstavik-badhus") {
+      for (const date of ["2027-01-02", "2027-01-09"]) {
+        assert.deepEqual(hoursFor(section, swim, date), [{ start: 600, end: 960 }]);
+        assert.deepEqual(hoursFor(section, entry, date), [{ start: 600, end: 930 }]);
+      }
+      assert.ok(hoursFor(section, swim, "2027-01-16").some(window => window.restricted));
+    }
     assert.equal(availability(facility, new Date("2026-12-03T19:00Z"), true, [section],
       { date: "2026-12-23", minute: 1020 }).lastEntry, true);
     if (venue.holidayEvent) {
