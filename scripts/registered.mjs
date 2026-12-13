@@ -4,6 +4,7 @@ import { orkelljungaFormat, orkelljungaHolidayRelevant, parseOrkelljungaPool, re
 import { arvidsjaurHoliday } from "./arvidsjaur-holiday.mjs";
 import { almhultNextWeek } from "./almhult-limepark.mjs";
 import { torvallaHoursUrl, torvallaWinterHours } from "./torvalla-winter-hours.mjs";
+import { kalixHoliday } from "./kalix-holiday-hours.mjs";
 import { sysslebacksHoliday } from "./sysslebacks-holiday.mjs";
 import { osterasChristmas } from "./osteras-christmas.mjs";
 import { weekdays, weekdayStart, months, bookingHidden, minutes, clockRanges, dateOf, lines, heading, addOverride, combineSwimWindows, weeklyCell, publicHolidays, emptyWeek, makeGroup, poolHoursWithin, fullClock, isoWeekStart, eslovClock } from "./swedish-timetable.mjs";
@@ -11452,7 +11453,7 @@ function parseNordmalingHours($, venue, source, today) {
   return { hours, visit };
 }
 
-function parseKalixSportCity($, venue, source, _today, facts) {
+function parseKalixSportCity($, venue, source, today, facts, prior) {
   const tables = $("main table").toArray().map(table => tableRows($, table));
   const swimRows = tables.find(rows => rows[0]?.[1] === "Allmänhet");
   const gymRows = tables.find(rows => rows[0]?.[1] === "Öppet");
@@ -11482,7 +11483,15 @@ function parseKalixSportCity($, venue, source, _today, facts) {
   }
   const notices = lines($, $("main h2,main h3,main h4,main p")).filter(row => /rutschkanan.*stängd/iu.test(row))
     .map(row => ({ text: row, url: source.url, ongoing: true }));
-  return { hours, notices };
+  const exceptions = [];
+  for (const { date, pool, lap, gym: fitness } of kalixHoliday($, source.url, today, prior)) {
+    addOverride(exceptions, hours[0], date, pool);
+    addOverride(exceptions, hours[1], date, lap);
+    addOverride(exceptions, hours[2], date, fitness);
+    const baby = hours.find(group => group.label === "Babybad");
+    if (baby) exceptions.push({ from: date, to: date, label: baby.label, kind: baby.kind, unconfirmed: true });
+  }
+  return { hours, notices, exceptions };
 }
 
 function parseStorviksbadet($, _venue, source, today) {
