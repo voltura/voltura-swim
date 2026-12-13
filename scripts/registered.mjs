@@ -8467,6 +8467,53 @@ function lugnetSchedule($) {
   return JSON.parse(script.slice(script.indexOf("{"), script.lastIndexOf("}") + 1)).landingPages;
 }
 
+const lugnetRelaxHoursUrl = "https://www.lugnet.se/om-lugnet/oppettider.html";
+const lugnetRelaxScheduleTitle = "Relax: öppettider";
+
+export function lugnetRelaxSchedule($, section, prior, today, checkedAt) {
+  const match = item => item.title === lugnetRelaxScheduleTitle && item.url === lugnetRelaxHoursUrl;
+  const lastGood = prior?.schedules?.find(item => match(item) && item.to >= today);
+  const closed = date => (section.closure && (section.closure.from ?? date) <= date && (section.closure.to ?? date) >= date)
+    || section.exceptions.some(x => !x.label && !x.kind && !x.unconfirmed && x.intervals?.length === 0 && x.from <= date && x.to >= date);
+  section.schedules = section.schedules.filter(item => !match(item));
+  try {
+    const canonical = $('link[rel="canonical"]').attr("href");
+    if (!canonical || new URL(canonical, lugnetRelaxHoursUrl).href !== lugnetRelaxHoursUrl || normal($("main h1").text()) !== "Öppettider") {
+      throw new Error("Unrecognized Lugnet calendar identity");
+    }
+    const rows = lugnetSchedule($).filter(x => x.title === "Relax");
+    const area = rows[0], end = area?.openingHoursValidTo?.slice(0, 10);
+    if (rows.length !== 1 || area.URI !== "/aktiviteter/relax.html" || area.weekdays?.length !== 7 ||
+        !Array.isArray(area.daysOff) || !/^20\d{2}-\d{2}-\d{2}$/u.test(end ?? "") || !Number.isFinite(Date.parse(end))) {
+      throw new Error("Missing separately published Lugnet Relax hours");
+    }
+    if (today > end) return;
+    const week = [...area.weekdays.slice(1), area.weekdays[0]].map(text => clockRanges(normal(text ?? "")));
+    if (week.some(value => value === null)) throw new Error("Invalid Lugnet Relax week");
+    const to = [end, addDays(today, 14)].sort()[0];
+    const overrides = new Map();
+    for (const { date, time } of area.daysOff) {
+      if (!/^20\d{2}-\d{2}-\d{2}$/u.test(date) || !Number.isFinite(Date.parse(date)) ||
+          new Date(date).toISOString().slice(0, 10) !== date) throw new Error("Invalid Lugnet Relax date");
+      if (date < today || date > to) continue;
+      const periods = clockRanges(normal(time ?? ""));
+      if (!periods || overrides.has(date)) throw new Error("Conflicting Lugnet Relax dates");
+      overrides.set(date, periods);
+    }
+    const windows = [];
+    for (let date = today; date <= to; date = addDays(date, 1)) {
+      if (closed(date)) continue;
+      for (const { start, end } of (overrides.get(date) ?? week[weekday(date)])) {
+        windows.push({ date, start, end, publicLanes: null, activities: ["Relax"] });
+      }
+    }
+    if (windows.length) section.schedules.push({ title: lugnetRelaxScheduleTitle, url: lugnetRelaxHoursUrl, checkedAt, from: today, to, windows });
+  } catch {
+    const windows = lastGood?.windows?.filter(window => !closed(window.date));
+    if (windows?.length) section.schedules.push({ ...lastGood, windows });
+  }
+}
+
 function parseLugnet($, venue, source, today) {
   const published = lugnetSchedule($);
   const exceptions = [];
@@ -19647,6 +19694,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     section.notices.push(...previousSection.notices.filter(notice =>
       notice.url !== previousSection.sources.hours.url && !freshNotices.has(noticeKey(notice))));
   }
+  if (venue.id === "lugnets-badhus") lugnetRelaxSchedule(published, section, previousSection, today, checkedAt);
   if (venue.format === "luleaIndoor" || venue.municipalityCode === "2482" && venue.format === "datedSitevision") {
     applyAccessibilityGuide(section, previousSection, factsUrl, checkedAt, parsedFactsPage && sitevisionAccessibility(parsedFactsPage, venue.name));
   } else if (venue.operator === "Vattenhuset") {
