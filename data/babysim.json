@@ -706,5 +706,10 @@
   "varby-simhall": {
     "url": "https://monasimskola.com/platser/simskola-stockholm/varby-simhall/",
     "evidence": "Vi har babysim i undervisningsbassängen"
+  },
+  "bralandabadet": {
+    "url": "https://www.bralandacamping.se/simskola.htm",
+    "evidence": "Babysim\\s+3\\s*m.n\\s*[-–]\\s*2\\s*.r",
+    "validTo": "2026-12-31"
   }
 }

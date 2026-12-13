@@ -7264,5 +7264,16 @@
       "validTo": "2026-12-31",
       "requiredPriceRows": 2
     }
+  ],
+  "hafstens-poolomrade": [
+    {
+      "url": "https://hafsten.se/faciliteter/poolomrade",
+      "title": "Dagsentré för gäster utifrån",
+      "selector": "p:contains(\"Vi välkomnar naturligtvis även dagsgäster\")",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Vi välkomnar naturligtvis även dagsgäster,",
+      "requiredPriceRows": 1
+    }
   ]
 }

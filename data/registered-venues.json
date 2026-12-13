@@ -19025,6 +19025,17 @@
     "directory": "https://www.linkoping.se/uppleva-och-gora/idrott-motion-och-bad/simhallar-och-bad.html",
     "environment": "outdoor",
     "id": "himnabadet",
+    "amenitiesPages": [{
+      "url": "https://himnabadet.se/simskola/",
+      "selector": "p:contains(\"Simskolan går i tre perioder\")",
+      "keys": [
+        "classes"
+      ],
+      "evidence": {
+        "classes": "Simskolan går i tre perioder\\."
+      },
+      "validTo": "2026-12-31"
+    }],
     "amenitiesPage": {
       "url": "https://himnabadet.se/",
       "keys": ["cafe"],
@@ -61266,6 +61277,25 @@
   },
   {
     "id": "hotel-strana-ocean-spa",
+    "visitPages": [{
+      "url": "https://www.hotelstrana.com/faq",
+      "title": "Åldersgränser och parkering vid Ocean Spa",
+      "selector": "main .sqs-html-content p",
+      "rules": [
+        {
+          "pattern": "Barn som är 12 år eller äldre är välkomna i målsmans sällskap kl 9\\.00\\s*[-–]\\s*12\\.00",
+          "text": "Ordinarie åldersgräns är 18 år. Barn från 12 år får bada kl. 09–12 med målsman."
+        },
+        {
+          "pattern": "Under sportlov, påsklov, höstlov och jullov är barn från 6 år välkomna i målsmans sällskap",
+          "text": "På skollov välkomnas barn från 6 år med målsman. Kontrollera tiderna i bokningen."
+        },
+        {
+          "pattern": "Övriga gäster får 2 timmar gratis via Parksterappen, därefter debiteras parkering från timme 3",
+          "text": "Dagbesökare får två timmars fri parkering via Parkster. Registrera bilen vid ankomst."
+        }
+      ]
+    }],
     "spaAmenityPages": [
       {
         "url": "https://www.hotelstrana.com/strana-ocean-spa",
@@ -61306,7 +61336,7 @@
     ],
     "visit": {
       "notes": [
-        "Boka Ocean Spa Day Entrance för ett besök utan övernattning. Spaet har 18-årsgräns."
+        "Boka Ocean Spa Day Entrance för ett besök utan övernattning."
       ],
       "links": [
         {
