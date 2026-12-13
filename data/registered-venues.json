@@ -8418,7 +8418,17 @@
         "caption": "Oasen sim- och ishall"
       }]
     }],
-    "visitPages": [
+    "visitPages": [{
+      "url": "https://www.kungalv.se/kultur--fritid/idrottsanlaggningar/oasen-sim-och-ishall/",
+      "title": "Badets omklädningsrum",
+      "rules": [
+        {
+          "selector": "p:contains('Omklädningsrummen stänger 20 minuter')",
+          "pattern": "Omklädningsrummen stänger 20 minuter efter att badet stänger[.]",
+          "text": "Omklädningsrummen stänger 20 minuter efter att badet stänger."
+        }
+      ]
+    },
       {
         "url": "https://www.kungalv.se/kultur--fritid/idrottsanlaggningar/oasen-sim-och-ishall/infor-ditt-besok/",
         "title": "Inför ditt besök på Oasen",
@@ -26788,6 +26798,17 @@
         "pattern": "Lyftplan i motions- och multibassängen kan sänka ner och hissa upp rullstolsburna besökare\\..{0,30}En portabel lift med fast stol.{0,150}Specialanpassade omklädningsrum med skötbädd i duschen",
         "summary": "Det finns lyftplan i motionsbassängen och multibassängen. En portabel lift med fast stol hjälper besökare i och ur bassängerna. Det finns avskilda, anpassade omklädningsrum."
       }
+    }],
+    "visitPages": [{
+      "url": "https://ystad.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bad/ystad-arena-bad/oppettider-ystad-arena-bad",
+      "title": "Aktuell information om ångbastun",
+      "rules": [
+        {
+          "selector": "p:contains('Ångbastun är öppen'),li:contains('Ångbastun är öppen')",
+          "pattern": "^Ångbastun är öppen, men har begränsad temperatur på grund av tekniska problem[.]$",
+          "text": "Ångbastun är öppen, men har begränsad temperatur på grund av tekniska problem."
+        }
+      ]
     }],
     "name": "Ystad Arena Bad",
     "operator": "Ystads kommun",
