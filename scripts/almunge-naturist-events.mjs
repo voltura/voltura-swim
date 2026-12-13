@@ -63,6 +63,8 @@ function localTime(value, date, minute) {
 
 export function almungeClubAdmission(html) {
   const $ = load(html);
+  const urls = $("meta[property='og:url']");
+  if (urls.length !== 1 || urls.attr("content") !== club || normal($("title").text()) !== "Nakenkultur - Arrangemang") return null;
   const scopes = visible($, "p:has(> span:contains('Nakenbad i Almunge simhall')):has(> span:contains('Badavgiften är'))");
   if (scopes.length !== 1) return null;
   const lines = $(scopes[0]).children("span").toArray().map(node => normal($(node).text())).filter(Boolean);

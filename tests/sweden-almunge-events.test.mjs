@@ -64,7 +64,7 @@ test("Almunge keeps private hire, last verified public dates, and original times
 
 
 const club = "https://www.nakenkultur.se/arrangemang";
-const clubHtml = '<p><span>Nakenbad i Almunge simhall 2026/2027</span><span>Almunge simhall</span>' +
+const clubHtml = '<title>Nakenkultur - Arrangemang</title><meta property="og:url" content="'+club+'"><p><span>Nakenbad i Almunge simhall 2026/2027</span><span>Almunge simhall</span>' +
   '<span>söndagarna 6 december 2026 och 17 januari, 7 februari, 7 mars och 11 april 2027, kl 11- 13.</span>' +
   '<span>Badavgiften är 120 kr för vuxna, gratis för barn och ungdomar upp till 20 års ålder.</span></p>';
 
