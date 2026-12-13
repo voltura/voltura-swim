@@ -50,3 +50,26 @@ test("Ästad minimum age and Riviera resort restaurant do not change public swim
   assert.equal(section.amenities.hotTub, undefined);
   assert.deepEqual(section.hours, []);
 });
+
+test("Pajala and Kangos import standalone admission only and keep the last complete tariff", async () => {
+  const pajala = "pajala-badhus", kangos = "kangos-utebad";
+  const a = rules[pajala][0].url, b = rules[kangos][0].url;
+  const tariff = ['<table class="table table-bordered"><tr><th>Ålder</th><th>Enkel</th><th>10-kort</th><th></th><th>12 mån</th></tr>',
+    ...[["Barn under 7 år",25],["Ungdom",35],["Vuxen",45],["Pensionär",35]].map(([label, amount]) =>
+      `<tr><td>${label}</td><td>${amount} kr</td><td>300 kr</td><td></td><td>2050 kr</td></tr>`),
+    "</table>"].join("");
+  const pool = "<ul><li>Dagkort ungdom t.o.m 16 år 30:-</li><li>Dagkort vuxen 50:-</li><li>Säsongskort vuxen 400:-</li></ul>" +
+    "<ul><li>Bastu vuxen 150:-</li></ul>";
+  const sections = [pajala, kangos].map(id => ({ id }));
+  const facilities = sections.map(section => ({ name:section.id, sections:[section] }));
+  const get = async url => url === a ? page(a, tariff) : page(b, pool);
+  await refreshAdmission(facilities, rules, new Map(), get, safe, now, today);
+  assert.deepEqual(sections[0].admission[0].prices, ["Barn under 7 år (Enkel) – 25 kr", "Ungdom (Enkel) – 35 kr",
+    "Vuxen (Enkel) – 45 kr", "Pensionär (Enkel) – 35 kr"]);
+  assert.deepEqual(sections[1].admission[0].prices, ["Dagkort ungdom t.o.m 16 år 30:-", "Dagkort vuxen 50:-"]);
+  const previous = new Map(sections.map(section => [section.id, structuredClone(section)]));
+  const changed = async url => url === a ? page(a, tariff.replace("<td>45 kr</td>", "<td>Se receptionen</td>"))
+    : page("https://example.test/", pool);
+  await refreshAdmission(facilities, rules, previous, changed, safe, later, today);
+  assert.deepEqual(sections, [...previous.values()]);
+});

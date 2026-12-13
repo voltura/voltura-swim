@@ -2599,7 +2599,13 @@
   "kangos-utebad": [
     {
       "url": "https://kangos.com/uddens-camping.html",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "html:has(head link[rel=canonical][href=\"https://kangos.com/uddens-camping.html\"]) ul:has(>li:contains(\"Dagkort vuxen\"))",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^Dagkort (?:ungdom t[.]o[.]m 16 år|vuxen) [0-9]+:-$",
+      "requiredPriceRows": 2,
+      "retainLastGoodOnFailure": true
     }
   ],
   "kantarellbadet": [
@@ -4254,7 +4260,15 @@
   "pajala-badhus": [
     {
       "url": "https://www.pajala.se/fritid-och-kultur/idrott-och-motion/pajala-badhus/",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "html:has(head link[rel=canonical][href=\"https://www.pajala.se/fritid-och-kultur/idrott-och-motion/pajala-badhus/\"]) table.table.table-bordered:has(th:contains(Enkel))",
+      "rows": "tr",
+      "priceColumn": "Enkel",
+      "labelColumn": "Ålder",
+      "prices": true,
+      "priceRows": "^(?:Barn under 7 år|Ungdom|Vuxen|Pensionär) [(]Enkel[)] [–-] [0-9]+ kr$",
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
     }
   ],
   "paradiset-ornskoldsvik": [
