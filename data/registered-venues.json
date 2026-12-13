@@ -46319,8 +46319,18 @@
       "heading": "Varmvattenbassänger",
       "prefixes": { "Varmvattenbassänger": "Temperatur:" },
       "valueOnly": true
+    }, {
+      "url": "https://www.molndal.se/abybadet/att-gora/bad-bastu-och-motionssim/bastu-och-bubbelpool",
+      "selector": "main p:contains('Temperatur bubbelpool:')",
+      "prefixes": { "Bubbelpool utomhus (relax 18+)": "Temperatur bubbelpool:" },
+      "valueOnly": true
     }],
     "amenitiesPages": [{
+      "url": "https://www.molndal.se/abybadet",
+      "selector": "main p:contains('simträning, sportdykning, babysim')",
+      "keys": ["babysim"],
+      "evidence": { "babysim": "^Simskola, vattengympa, simträning, sportdykning, babysim med mera[.] Här finns aktiviteter för alla[.]$" }
+    }, {
       "url": "https://www.molndal.se/abybadet/oppettider/alla-oppettider",
       "keys": ["relaxArea"],
       "evidence": { "relaxArea": "I relaxavdelningen vid 50-metersbassängen finns tre slags öppettider" }
@@ -46379,7 +46389,8 @@
         "name": "Varmvattenbassänger",
         "quantity": 2,
         "kind": "teaching"
-      }
+      },
+      { "name": "Bubbelpool utomhus (relax 18+)", "kind": "leisure", "restricted": true }
     ],
     "amenities": [
       "sauna",
@@ -46416,6 +46427,12 @@
   },
   {
     "id": "streteredsbadet",
+    "amenitiesPage": {
+      "url": "https://www.molndal.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/simhallar-och-badhus/streteredsbadet/babysim-och-simskola-streteredsbadet",
+      "selector": "main p:contains('På Streteredsbadet erbjuder vi')",
+      "keys": ["babysim"],
+      "evidence": { "babysim": "^På Streteredsbadet erbjuder vi allt från babysim till simskola[.]$" }
+    },
     "poolTemperatures": {
       "url": "https://www.molndal.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/simhallar-och-badhus/streteredsbadet/om-streteredsbadet",
       "selector": "main p:contains('Bubbelpoolen är')",
