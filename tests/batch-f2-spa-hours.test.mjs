@@ -313,6 +313,14 @@ test("Warmbadhuset publishes Tue-Thu 13:00-20:30, Fri-Sat 09:00-20:30, Sun 09:00
     </table>
     <p>Observera att ändringar kan förekomma. Se avvikande öppettider.</p></body>`;
   const section = read("warmbadhuset-vastervik", html);
+  const venue = byId("warmbadhuset-vastervik");
+  for (const date of ["2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-04"]) {
+    const active = parseRegistered(venue, html, undefined, date, date + "T08:00:00Z").sections[0].hours[0];
+    assert.equal(active.validFrom, date.slice(0,4) + "-01-01");
+    assert.equal(active.validTo, date.slice(0,4) + "-12-31");
+    assert.deepEqual(active.week, section.hours[0].week, "no additional holiday or booking inference");
+    assert(!active.week.flat().some(interval => interval?.publicBookable));
+  }
   assert.deepEqual(weekOf(section)[0], []);
   assert.deepEqual(weekOf(section)[1], [{ start: 780, end: 1230 }]);
   assert.deepEqual(weekOf(section)[4], [{ start: 540, end: 1230 }]);

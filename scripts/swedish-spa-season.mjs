@@ -195,14 +195,16 @@ function parseSpaDayHours($, venue, source, today, accessPage) {
   let hours;
   if (seasons) {
     const weekStart = addDays(today, -weekday(today));
-    const year = Number(weekStart.slice(0, 4));
+    // Warmbadhuset publishes one evergreen annual programme, not an edition tied to Monday.
+    const seasonAnchor = venue.id === "warmbadhuset-vastervik" ? today : weekStart;
+    const year = Number(seasonAnchor.slice(0, 4));
     const headings = seasons.map(season => ({ ...season, index: rows.findIndex(row => row.includes(season.heading)) }))
       .filter(season => season.index >= 0).sort((a, b) => a.index - b.index);
     hours = headings.flatMap(({ from, to, week, index, closedUnlistedDays }, position) => {
       const endYearOffset = Number(to < from);
       const { validFrom, validTo } = [year - 1, year, year + 1]
         .map(startYear => ({ validFrom: `${startYear}-${from}`, validTo: `${startYear + endYearOffset}-${to}` }))
-        .find(period => period.validTo >= weekStart);
+        .find(period => period.validTo >= seasonAnchor);
       if (reviewedThrough && validTo > reviewedThrough) return [];
       const published = rows.slice(index + 1, headings[position + 1]?.index).join("\n");
       return [{ ...readWeek(week, published, closedUnlistedDays), validFrom, validTo }];

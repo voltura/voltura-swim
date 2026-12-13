@@ -84,7 +84,9 @@ test("Söderköping nonresident tariffs and basin temperatures stay separate fro
   await refreshAdmission(facilities,rules,new Map(),async()=>html,safe,now,today);
   assert.deepEqual(section.admission[0].prices,["ERBJUDANDE: Måndag–Torsdag: 350 kr/person mellan kl. 08:00-15:00. Övrig tid 450 kr/person.","Fredag–Söndag: 550 kr/person"]);
   refreshNamedPoolTemperatures(section,undefined,v.poolTemperatures,html,{url:rule.url,checkedAt:now});
-  assert.deepEqual(section.pools.map(p=>p.temperature),[[28,28],undefined,[35,35]]);
+  assert.deepEqual(section.pools.map(p=>[p.name,p.temperature]),[
+    ["Stor utomhuspool",[28,28]],["Sittpool",undefined],["Liten sittpool utomhus",[35,35]],["Bubbelpool",undefined],
+  ]);
   const prior=structuredClone(section);
   await refreshAdmission(facilities,rules,new Map([[id,prior]]),async()=>{throw Error("HTTP 503");},safe,later,today);
   assert.deepEqual(section.admission,prior.admission);
