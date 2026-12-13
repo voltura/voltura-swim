@@ -2646,6 +2646,56 @@
     ],
     "visitPages": [
       {
+        "url": "https://paradisetornskoldsvik.se/om-oss/oppettider-och-priser",
+        "title": "Separata spatider och sista insläpp",
+        "selector": "main h2#h-Spa",
+        "requiredText": "^Spa$",
+        "rules": [
+          {
+            "selector": "main .sv-row:has(h2#h-Spa) .sv-collapsible-content:has(h3#h-MandagTorsdag-0) table tr:has(th:contains(\"Sista insläpp kl 19.00\")) > th:nth-child(2)",
+            "pattern": "^13[.]00\\s*[-–]\\s*20[.]00$",
+            "text": "Spa måndag–torsdag: 13.00–20.00. Sista insläpp kl. 19.00."
+          },
+          {
+            "selector": "main .sv-row:has(h2#h-Spa) .sv-collapsible-content:has(h3#h-Fredag-0) table tr:has(th:contains(\"Sista insläpp kl 19.00\")) > th:nth-child(2)",
+            "pattern": "^10[.]00\\s*[-–]\\s*21[.]00$",
+            "text": "Spa fredag: 10.00–21.00. Sista insläpp kl. 19.00."
+          },
+          {
+            "selector": "main .sv-row:has(h2#h-Spa) .sv-collapsible-content:has(h3#h-Lordag) table tr:has(th:contains(\"Sista insläpp kl 17.00\")) > th:nth-child(2)",
+            "pattern": "^10[.]00\\s*[-–]\\s*20[.]00$",
+            "text": "Spa lördag: 10.00–20.00. Sista insläpp kl. 17.00."
+          },
+          {
+            "selector": "main .sv-row:has(h2#h-Spa) .sv-collapsible-content:has(h3#h-Sondag) table tr:has(th:contains(\"Sista insläpp kl 17.00\")) > th:nth-child(2)",
+            "pattern": "^10[.]00\\s*[-–]\\s*18[.]00$",
+            "text": "Spa söndag: 10.00–18.00. Sista insläpp kl. 17.00."
+          }
+        ]
+      },
+      {
+        "url": "https://paradisetornskoldsvik.se/om-oss/oppettider-och-priser",
+        "title": "Betalning på Paradiset",
+        "selector": "main p",
+        "rules": [
+          {
+            "pattern": "^Vi tar emot kort eller Swish, inte kontanter[.]$",
+            "text": "Betala med kort eller Swish. Kontanter tas inte emot."
+          }
+        ]
+      },
+      {
+        "url": "https://paradisetornskoldsvik.se/traning",
+        "title": "Motionssim utan bokning",
+        "selector": "main p",
+        "rules": [
+          {
+            "pattern": "^Nej, du behöver inte förboka motionssim[.]$",
+            "text": "Motionssim behöver inte förbokas."
+          }
+        ]
+      },
+      {
         "url": "https://www.ornskoldsvik.se/omsorg-och-stod/funktionsvariation/kompiskortet/se-var-du-kan-anvanda-kompiskortet",
         "title": "Kompiskortet på Paradiset",
         "rules": [
