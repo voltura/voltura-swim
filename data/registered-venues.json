@@ -34918,6 +34918,19 @@
     "id": "holjebadet",
     "visitPages": [
       {
+        "url": "https://www.visitblekinge.se/gratis-bad-pa-holjebadet",
+        "title": "Gratis jullovsbad för barn och ungdomar",
+        "selector": "main h1, main p, main span",
+        "requiredText": "^Under vecka 52 är det gratis bad för alla barn och ungdomar på Holjebadet!$",
+        "validTo": "2026-12-27",
+        "rules": [{
+          "selector": "main div:has(> br):contains('Bianca Gustafsson'):contains('Måndag 21/12')",
+          "lineCount": 9,
+          "pattern": "^Måndag 21/12 11[-–]19\\s+Tisdag 22/12 11[-–]19\\s+Onsdag 23/12 11[-–]15\\s+Lördag 26/12 11[-–]15\\s+Söndag 27/12 11[-–]15$",
+          "text": "Barn och ungdomar badar gratis under de annonserade lovpassen 21–23 och 26–27 december 2026."
+        }]
+      },
+      {
         "url": "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet/trivselregler",
         "title": "Trivselregler på Holjebadet",
         "rules": [
