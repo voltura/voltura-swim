@@ -8648,7 +8648,9 @@
       {
         "name": "Barnbassängen",
         "kind": "leisure"
-      }
+      },
+      { "name": "Tårtan", "kind": "leisure" },
+      { "name": "Champagnepoolen", "kind": "leisure" }
     ],
     "contact": {
       "phone": "+4695016644"
@@ -49304,15 +49306,17 @@
       ]
     },
     "pools": [
-      {
-        "name": "Utomhusbassänger",
-        "kind": "leisure",
-        "temperature": [
-          25,
-          26
-        ]
-      }
+      { "name": "Stora bassängen", "kind": "lap", "length": 50 },
+      { "name": "Mellanbassängen", "kind": "leisure" },
+      { "name": "Plaskpoolen", "kind": "leisure" }
     ],
+    "poolTemperatures": {
+      "selector": "main p:contains('säsongsöppet friluftsbad med tre pooler')",
+      "splitOn": "tre pooler (",
+      "allPoolsPrefix": "ca ",
+      "valueOnly": true,
+      "valueBefore": ")"
+    },
     "photoSources": [
       {
         "url": "https://skantzocamping.se/skantzobadet",
