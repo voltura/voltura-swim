@@ -15332,6 +15332,14 @@ function parseLaholmIndoor($, _venue, source, today) {
   if (season) {
     const start = dateOf(season[1], today);
     const end = dateOf(season[2], today);
+    if (!start || !end || end < start) throw new Error("Invalid Laholm holiday edition");
+    const poolBoundary = normal(laholmTable($, /^Bassänger$/iu).prev("p").text());
+    const until = poolBoundary.match(/^Till och med (\d{1,2} \p{L}+)(?: (20\d{2}))?\.$/iu);
+    if (/^Till och med\b/iu.test(poolBoundary)) {
+      const date = until && dateOf(until[1], today, Number(until[2] ?? start.slice(0, 4)));
+      if (!date || date !== addDays(start, -1)) throw new Error("Unverified Laholm ordinary pool end date");
+      for (const group of hours.filter(group => group.kind === "swim")) group.validTo = date;
+    }
     holidayTable.find("tr").each((_, node) => {
       const cells = $(node).children("td");
       const label = normal(cells.first().text());
