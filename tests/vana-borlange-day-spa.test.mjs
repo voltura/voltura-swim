@@ -23,7 +23,7 @@ const parse = (html, venue = { id, reservationOnly: true }) => borlangeDaySpa(lo
 
 test("Borlänge advertises six bookable spa sessions independently of gym and walk-up hours", () => {
   const parsed = parse(fixture);
-  assert(parsed.bookingSlots && parsed.facilityOnly);
+  assert(parsed.weeklyBookingSlots && parsed.facilityOnly);
   assert.equal(parsed.week.length, 7);
   const expected = [[390, 540], [540, 690], [720, 870], [870, 990], [1020, 1170], [1170, 1320]];
   for (const day of parsed.week) {

@@ -24,6 +24,8 @@ export type Hours = {
   facilityOnly?: true;
   /** Separate fixed bookings, not one continuous admission window. */
   bookingSlots?: true;
+  // Recurring published session boundaries, independent of dated availability.
+  weeklyBookingSlots?: true;
   entryBeforeSwim?: true;
   closedOnEvenWeekday?: number;
   week: (Interval[] | null)[];
