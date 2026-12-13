@@ -44081,10 +44081,19 @@
     "photoSources": [
       {
         "url": "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar/badhuset/",
+        "publisher": "Tibro kommun",
         "images": [
           {
             "url": "/contentassets/ecaa0417b4c648b9ae8f760a949aabfd/badhuset_240313_linneagardberg.jpg",
-            "caption": "16-metersbassängen i Tibro badhus"
+            "caption": "16-metersbassängen i Tibro badhus · Foto: Linnea Gardberg"
+          },
+          {
+            "url": "https://www.tibro.se/contentassets/8aa5cbb4fde449ce80cd172bc46d5be0/badrenovering_09_20190510_christinafroh.jpg",
+            "caption": "Bastun i Tibro badhus · Foto: Christina Froh"
+          },
+          {
+            "url": "https://www.tibro.se/contentassets/ef62de3dff6e48bc859704c56f06a545/badrenovering_08_20190510_christinafroh.jpg",
+            "caption": "Duscharna i Tibro badhus · Foto: Christina Froh"
           }
         ]
       }
@@ -47874,6 +47883,10 @@
       ],
       "links": [
         {
+          "title": "Boka eftermiddagens dagspa utan övernattning",
+          "url": "https://bokning.djuronaset.com/se/extras/31959b68-d315-4eea-a210-e693a1076798?category=Boka+utan+%C3%B6vernattning"
+        },
+        {
           "title": "Spa, bassänger och bastu",
           "url": "https://www.djuronaset.com/spa/"
         },
@@ -47914,6 +47927,17 @@
           {
             "url": "https://www.djuronaset.com/wp-content/uploads/2025/01/djuronasetinfinitypoollow-9.jpg",
             "caption": "Djurönäsets utomhuspool med utsikt över skärgården"
+          }
+        ]
+      },
+      {
+        "url": "https://www.djuronaset.com/bildgalleri/#bildgalleri-spa",
+        "publisher": "Djurönäset",
+        "images": [
+          {
+            "url": "https://www.djuronaset.com/wp-content/uploads/2024/12/fotbad.jpg",
+            "preview": "https://www.djuronaset.com/wp-content/uploads/2024/12/fotbad-358x269.jpg",
+            "caption": "Fotbadet i Djurönäsets skärgårdsspa"
           }
         ]
       }
@@ -53901,6 +53925,21 @@
   },
   {
     "id": "hogberga-gard-havsspa",
+    "visitPages": [
+      {
+        "url": "https://hogberga.se/weekend-stockholm/havsspa/",
+        "title": "Vägen till infraröda bastun",
+        "selector": "h1",
+        "requiredText": "^Havs-SPA & livsnjutning 15 minuter från Stockholm[.]$",
+        "rules": [
+          {
+            "selector": "p",
+            "pattern": "\\bden infraröda bastun som ligger 14 trappsteg ner från den varma källan[.]$",
+            "text": "Den infraröda bastun ligger 14 trappsteg nedanför den varma källan."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://hogberga.se/weekend-stockholm/havsspa/",
@@ -53992,10 +54031,19 @@
       },
       {
         "url": "https://hogberga.se/weekend-stockholm/havsspa/",
+        "publisher": "Högberga Gård",
         "images": [
           {
             "url": "https://hogberga.se/wp-content/uploads/2022/12/SPA-jacuzzi.jpg",
             "caption": "Jacuzzin i Högberga Havs-SPA"
+          },
+          {
+            "url": "https://hogberga.se/wp-content/uploads/2024/05/infrarodbastu_havet-1-1024x682.jpg",
+            "caption": "Infraröd bastu vid havet på Högberga Havs-SPA"
+          },
+          {
+            "url": "https://hogberga.se/wp-content/uploads/2023/05/relax-spa-1024x605.jpg",
+            "caption": "Relaxavdelningen på Högberga Havs-SPA"
           }
         ]
       }
@@ -58378,7 +58426,8 @@
           37,
           37
         ]
-      }
+      },
+      { "name": "Diamantpoolen", "kind": "leisure" }
     ],
     "amenities": [
       "relaxArea"
