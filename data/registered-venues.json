@@ -4010,6 +4010,17 @@
     }],
     "contactUrl": "https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/",
     "contactSelector": ".page-component-center-info-contact",
+    "visitPages": [{
+      "url": "https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/bad/",
+      "title": "Rutschbanor och lek på Mörbybadet",
+      "rules": [
+        {
+          "selector": "p:contains('Actic Mörbybadet i Danderyd erbjuder')",
+          "pattern": "^Actic Mörbybadet i Danderyd erbjuder.*barnpool, två rutschbanor och lekland[.]",
+          "text": "Mörbybadet har två rutschbanor och ett lekland."
+        }
+      ]
+    }],
     "name": "Mörbybadet",
     "municipalityCode": "0162",
     "operator": "Actic",
@@ -43167,7 +43178,17 @@
   },
   {
     "id": "svegsbadet",
-    "visitPages": [
+    "visitPages": [{
+      "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/svegsbadet.html",
+      "title": "Äventyrsdelen på Svegsbadet",
+      "rules": [
+        {
+          "selector": "p:contains('Svegsbadet har 25-metersbassäng')",
+          "pattern": "^Svegsbadet har 25-metersbassäng med fem banor, äventyrsdel med klättervägg och vattenfall, vattenrutschkana, område för barnlek",
+          "text": "Äventyrsdelen har klättervägg, vattenfall, vattenrutschkana och barnlek."
+        }
+      ]
+    },
       {
         "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/svegsbadet.html",
         "title": "Bastusittning och privat bad",
@@ -48049,7 +48070,17 @@
   },
   {
     "id": "falkenberg-strandbad",
-    "visitPages": [
+    "visitPages": [{
+      "url": "https://www.strandbaden.se/pool-club-spa/",
+      "title": "Pool Club med barn",
+      "rules": [
+        {
+          "selector": "p:contains('Barn under 13-år är välkomna')",
+          "pattern": "(?:^|[.] )Barn under 13-år är välkomna att vara med i pool club mellan 9[.]00-10[.]00 varje dag[.]$",
+          "text": "Barn under 13 år får vara i Pool Club kl. 09.00–10.00 under sitt bokade besök. Övriga ålders- och poolregler finns hos Strandbaden."
+        }
+      ]
+    },
       {
         "url": "https://www.strandbaden.se/boka-varen/",
         "title": "Utomhuspoolens temperatur",
