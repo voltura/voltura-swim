@@ -34435,6 +34435,14 @@
     "amenitiesPages": [
       {
         "url": "https://www.ronneby.se/sidowebbplatser/ronneby-brunnsbad/infor-besoket/vanliga-fragor.html",
+        "accessibilityGuide": {
+          "heading": "Finns det tillgång till stollift eller rullstol för badet?",
+          "pattern": "Ja, vi erbjuder rullstol för att underlätta badet för våra besökare med särskilda behov\\. Kontakta oss gärna i förväg för att säkerställa att utrustningen är tillgänglig vid ert besök\\.",
+          "summary": "Rullstol finns för badbesök. Kontakta badet i förväg för att kontrollera tillgången."
+        }
+      },
+      {
+        "url": "https://www.ronneby.se/sidowebbplatser/ronneby-brunnsbad/infor-besoket/vanliga-fragor.html",
         "selector": "main p:contains(\"vår brunnskiosk\")",
         "keys": [
           "cafe"
@@ -34442,15 +34450,8 @@
         "evidence": {
           "cafe": "^För dig som hellre vill köpa något på plats finns även vår brunnskiosk som serverar lättare mat, snacks och glass[.]$"
         }
-      },
-      {
-      "url": "https://www.ronneby.se/sidowebbplatser/ronneby-brunnsbad/infor-besoket/vanliga-fragor.html",
-      "accessibilityGuide": {
-        "heading": "Finns det tillgång till stollift eller rullstol för badet?",
-        "pattern": "Ja, vi erbjuder rullstol för att underlätta badet för våra besökare med särskilda behov\\. Kontakta oss gärna i förväg för att säkerställa att utrustningen är tillgänglig vid ert besök\\.",
-        "summary": "Rullstol finns för badbesök. Kontakta badet i förväg för att kontrollera tillgången."
       }
-    }],
+    ],
     "visitPages": [
       {
         "url": "https://www.ronneby.se/omsorg--hjalp/sarskilt-stod/funktionsnedsattning/kompiskortet.html",
