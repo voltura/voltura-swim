@@ -32030,6 +32030,19 @@
     "operator": "Umeå kommun",
     "directory": "https://www.umea.se/bad",
     "id": "storsjohallen-aquarena",
+    "visitPages": [
+      {
+        "url": "https://www.umea.se/sida/storsjohallen/bada.4.f60a3e617a56bfaa633154.html",
+        "title": "Vedeldad bastu utomhus",
+        "rules": [
+          {
+            "selector": "main p:contains(\"vedeldad bastu ute på vår altan\")",
+            "pattern": "Vi har också en vedeldad bastu ute på vår altan \\(lördagar\\) mellan oktober och april[.] Köldgräns vid -10 grader[.]",
+            "text": "Den vedeldade utebastun öppnar på lördagar oktober–april. Köldgräns −10 °C."
+          }
+        ]
+      }
+    ],
     "umeaKompiskortName": "Storsjöhallen",
     "amenitiesPages": [{
       "url": "https://www.umea.se/web/storsjohallen/oppettiderpriser.4.f60a3e617a56bfaa633180.html",
