@@ -56063,27 +56063,19 @@
         "Jacuzzi utomhus": "Jacuzzin håller "
       }
     },
-    "visitPages": [{
-      "url": "https://www.nayaretreat.se/spa-pa-oland/",
-      "title": "Förmiddagsrelax för daggäster",
-      "selector": "main #sa-bokar-du div:has(>span > b:contains('Bor du inte här?')) .n7-muted",
-      "requiredText": "^Dagsbesök på morgonpasset, i mån av plats[.] Samma pris som för boende[.]$",
-      "rules": [{
-        "selector": "main #priser .n7-prices > div:has(b:contains('Relax morgon'))",
-        "lineCount": 2,
-        "pattern": "Relax morgon Kl 10[–-]14.*395 kr per person",
-        "text": "Förmiddagspass för externa daggäster kl. 10.00–14.00 kostar 395 kr per person. Fråga i förväg; endast i mån av plats när hotellet är öppet."
-      }]
-    },
-    {
-      "url": "https://www.nayaretreat.se/yoga-pa-oland/",
-      "title": "Yoga för dagsbesökare",
-      "selector": "main #fragor details:has(>summary:contains('Kan jag komma på yoga utan att bo på hotellet?')) > p",
-      "rules": [{
-        "pattern": "^Ja[.] Sommarens pass på trädäcket är öppna både för hotellets gäster och för besökare[.]$",
-        "text": "Sommarens yogapass på trädäcket är öppna även för dagsbesökare. Se operatörens program för aktuella datum."
-      }]
-    }],
+    "visitPages": [
+      {
+        "url": "https://www.nayaretreat.se/yoga-pa-oland/",
+        "title": "Yoga för dagsbesökare",
+        "selector": "main #fragor details:has(>summary:contains('Kan jag komma på yoga utan att bo på hotellet?')) > p",
+        "rules": [
+          {
+            "pattern": "^Ja[.] Sommarens pass på trädäcket är öppna både för hotellets gäster och för besökare[.]$",
+            "text": "Sommarens yogapass på trädäcket är öppna även för dagsbesökare. Se operatörens program för aktuella datum."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://www.nayaretreat.se/spa-pa-oland/",
