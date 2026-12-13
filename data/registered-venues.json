@@ -9984,6 +9984,11 @@
             "selector": "p, li",
             "pattern": "^För att låsa våra klädskåp behöver du ett hänglås[.] Du kan ta med ditt eget eller köpa ett i entrén[.]$",
             "text": "Ta med hänglås till skåpen eller köp ett i entrén."
+          },
+          {
+            "selector": "main p, main li",
+            "pattern": "^Barn under 1 år badar gratis[.]$",
+            "text": "Barn under ett år badar gratis."
           }
         ]
       },
@@ -10024,6 +10029,11 @@
       "url": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/hemsebadet",
       "keys": ["hotTub"],
       "evidence": { "hotTub": "^Bubbelpoolen:\\s*\\d+\\s*kr/timme" }
+    }, {
+      "url": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/hemsebadet",
+      "selector": "main p:contains('Hemsebadet erbjuder två olika varianter av babysim:')",
+      "keys": ["babysim"],
+      "evidence": { "babysim": "^Hemsebadet erbjuder två olika varianter av babysim:$" }
     }],
     "name": "Hemsebadet",
     "operator": "Region Gotland",
@@ -10129,7 +10139,7 @@
     "groups": [
       { "calendar": "12.2a31ecad18df246f1198c7af", "label": "Simhall", "kind": "swim", "poolKind": "lap", "poolLength": 25 }
     ],
-    "pools": [{ "name": "Motionsbassäng med hopptorn", "length": 25, "kind": "lap", "temperature": [28, 28] }],
+    "pools": [{ "name": "Motionsbassäng med hopptorn", "length": 25, "width": 10, "depth": [1, 4.2], "kind": "lap", "temperature": [28, 28] }],
     "amenities": ["sauna"],
     "visit": {
       "notes": [],
