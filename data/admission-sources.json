@@ -7047,5 +7047,29 @@
       "validTo": "2026-12-31",
       "requiredPriceRows": 2
     }
+  ],
+  "lugnets-utebad": [
+    {
+      "url": "https://www.lugnet.se/aktiviteter/bad/utebad.html#h-Prisengangsbiljettendastutebad",
+      "heading": "Pris engångsbiljett endast utebad",
+      "title": "Utebad, enkelbiljett (2026)",
+      "rows": "li,p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Vuxen|Ungdom|Pensionär|Student|Barn)",
+      "requiredPriceRows": 6,
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://www.lugnet.se/aktiviteter/bad/utebad.html#h-Prisengangsbiljettutebadochinnebad",
+      "heading": "Pris engångsbiljett utebad och innebad",
+      "title": "Utebad och innebad, enkelbiljett (2026)",
+      "rows": "li,p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Vuxen|Ungdom|Pensionär|Student|Barn)",
+      "requiredPriceRows": 6,
+      "validTo": "2026-12-31"
+    }
   ]
 }
