@@ -63687,5 +63687,65 @@
       ]
     },
     "photoSources": []
+  },
+  {
+    "id": "hertig-karls-bad-sodertuna-slott",
+    "name": "Hertig Karls bad på Södertuna Slott",
+    "hotel": "Södertuna Slott",
+    "operator": "Södertuna Slott",
+    "municipalityCode": "0461",
+    "format": "factsOnly",
+    "url": "https://www.sodertuna.se/se-och-gora/hertig-karls-bad/",
+    "requiredSourceHeading": "Hertig Karls bad",
+    "requiredText": "Ett besök i Hertig Karls bad behöver förbokas",
+    "address": "Södertuna Slott, 646 91 Gnesta",
+    "district": "Gnesta",
+    "location": [
+      59.0684952,
+      17.3051784
+    ],
+    "environment": "indoor",
+    "pools": [
+      {
+        "name": "Inomhuspool",
+        "kind": "leisure"
+      }
+    ],
+    "reservationOnly": true,
+    "contact": {
+      "phone": "+46 158 705 00"
+    },
+    "amenitiesPage": {
+      "url": "https://www.sodertuna.se/se-och-gora/hertig-karls-bad/",
+      "selector": "main p:contains('Ta en paus i Hertig Karls bad')",
+      "keys": [
+        "sauna",
+        "relaxArea",
+        "cafe"
+      ],
+      "evidence": {
+        "sauna": "koppla av i bastun",
+        "relaxArea": "I relaxen finns även biljard och dart",
+        "cafe": "något uppfriskande från poolbaren"
+      }
+    },
+    "visit": {
+      "notes": [
+        "Förbokas för två timmar. Barn är välkomna med målsman. Badvakter finns inte."
+      ],
+      "links": [
+        {
+          "title": "Badentré och kontakt för förbokning",
+          "url": "https://www.sodertuna.se/se-och-gora/hertig-karls-bad/"
+        }
+      ]
+    },
+    "booking": [
+      {
+        "title": "Badets information och kontakt",
+        "url": "https://www.sodertuna.se/se-och-gora/hertig-karls-bad/"
+      }
+    ],
+    "photoSources": []
   }
 ]

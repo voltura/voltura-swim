@@ -3,8 +3,12 @@
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Sturebadet02.jpg",
       "source": "https://commons.wikimedia.org/wiki/File:Sturebadet02.jpg",
-      "publisher": "Esquilo / Wikimedia Commons, CC BY-SA 3.0",
+      "publisher": "Esquilo / Wikimedia Commons",
       "caption": "Bassänghallen på Sturebadet i Stockholm, 2014",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
       "cover": false
     }
   ],
@@ -65,8 +69,12 @@
     {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Gustavsviks_utomhusbad_01.jpg/960px-Gustavsviks_utomhusbad_01.jpg",
       "source": "https://commons.wikimedia.org/wiki/File:Gustavsviks_utomhusbad_01.jpg",
-      "publisher": "Calle Eklund/V-wolf / Wikimedia Commons, CC BY-SA 3.0",
+      "publisher": "Calle Eklund/V-wolf / Wikimedia Commons",
       "caption": "Arkivfoto av Gustavsviks utomhusbad, juni 2010",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
       "cover": false
     }
   ],
@@ -383,22 +391,34 @@
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Gustavsviks_upplevelsebad_01.jpg",
       "source": "https://commons.wikimedia.org/wiki/File:Gustavsviks_upplevelsebad_01.jpg",
-      "publisher": "Calle Eklund/V-wolf / Wikimedia Commons, CC BY-SA 3.0",
+      "publisher": "Calle Eklund/V-wolf / Wikimedia Commons",
       "caption": "Arkivfoto av Gustavsviks upplevelsebad i Örebro, juni 2010",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
       "cover": false
     },
     {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Gustavsviks_upplevelsebad_02.jpg/960px-Gustavsviks_upplevelsebad_02.jpg",
       "source": "https://commons.wikimedia.org/wiki/File:Gustavsviks_upplevelsebad_02.jpg",
-      "publisher": "Calle Eklund/V-wolf / Wikimedia Commons, CC BY-SA 3.0",
+      "publisher": "Calle Eklund/V-wolf / Wikimedia Commons",
       "caption": "Arkivfoto från Gustavsviks upplevelsebad, juni 2010",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
       "cover": false
     },
     {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Gustavsviks_upplevelsebad_03.jpg/960px-Gustavsviks_upplevelsebad_03.jpg",
       "source": "https://commons.wikimedia.org/wiki/File:Gustavsviks_upplevelsebad_03.jpg",
-      "publisher": "Calle Eklund/V-wolf / Wikimedia Commons, CC BY-SA 3.0",
+      "publisher": "Calle Eklund/V-wolf / Wikimedia Commons",
       "caption": "Arkivfoto från Gustavsviks upplevelsebad, juni 2010",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
       "cover": false
     }
   ],
@@ -13597,6 +13617,19 @@
         "url": "https://creativecommons.org/licenses/by/3.0/"
       },
       "cover": false
+    }
+  ],
+  "hertig-karls-bad-sodertuna-slott": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/S%C3%B6dertuna_slott,_pool,_mars_2022.jpg/960px-S%C3%B6dertuna_slott,_pool,_mars_2022.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:S%C3%B6dertuna_slott,_pool,_mars_2022.jpg",
+      "publisher": "Holger.Ellgaard / Wikimedia Commons",
+      "caption": "Pool- och konferensbyggnaden vid Södertuna Slott, mars 2022",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": true
     }
   ]
 }

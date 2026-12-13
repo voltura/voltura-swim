@@ -6868,5 +6868,18 @@
       "requiredPriceRows": 3,
       "retainLastGoodOnFailure": true
     }
+  ],
+  "hertig-karls-bad-sodertuna-slott": [
+    {
+      "url": "https://www.sodertuna.se/se-och-gora/hertig-karls-bad/",
+      "title": "Förbokad badentré för två timmar",
+      "selector": "main p:contains('behöver förbokas')",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^Ett besök i Hertig Karls bad behöver förbokas[.] Entrén kostar \\d+ SEK per person och vistelsetiden är två timmar[.]$",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true
+    }
   ]
 }
