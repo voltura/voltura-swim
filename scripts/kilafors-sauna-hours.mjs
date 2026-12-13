@@ -86,4 +86,3 @@ export async function collectKilaforsSauna(section, previous, today, stamp, fetc
     section.visit.notes.push(closedPrefix + " " + closed.join(", ") + ".");
   }
 }
-
