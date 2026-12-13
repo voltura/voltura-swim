@@ -38721,6 +38721,10 @@
           32,
           32
         ]
+      },
+      {
+        "name": "Bubbelpoolen",
+        "kind": "leisure"
       }
     ],
     "photoSources": [
@@ -51274,6 +51278,10 @@
     "pools": [
       {
         "name": "Uppvärmd utomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Kallbad",
         "kind": "leisure"
       }
     ],
