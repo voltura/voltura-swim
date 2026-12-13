@@ -3,6 +3,7 @@ import { ornahallenId, refreshOrnahallenChristmas } from "./ornahallen-christmas
 import { orkelljungaFormat, orkelljungaHolidayRelevant, parseOrkelljungaPool, retainedOrkelljungaHoliday } from "./orkelljunga-terms.mjs";
 import { arvidsjaurHoliday } from "./arvidsjaur-holiday.mjs";
 import { almhultNextWeek } from "./almhult-limepark.mjs";
+import { sysslebacksHoliday } from "./sysslebacks-holiday.mjs";
 import { osterasChristmas } from "./osteras-christmas.mjs";
 import { weekdays, weekdayStart, months, bookingHidden, minutes, clockRanges, dateOf, lines, heading, addOverride, combineSwimWindows, weeklyCell, publicHolidays, emptyWeek, makeGroup, poolHoursWithin, fullClock, isoWeekStart, eslovClock } from "./swedish-timetable.mjs";
 import { parseSeason, parseSatraBrunnSwim, parseSpaDayHours, parseMoraHotelSpa, parseHallstabergetSpa, parseStrawberrySpaHours, parseArlandaPool, parseElementsSundsvall, parseSanktJorgenPoolClub, parseVanaSpa, parseElementsGoteborg, parseHotelSkansenSpa, parseElementsUmea, parseElementsStockholm, parseRonnebyGardenSpa } from "./swedish-spa-season.mjs";
@@ -16256,7 +16257,7 @@ function parseTorsbyIndoor($, venue, source, today) {
   return { hours };
 }
 
-function parseSysslebacksHours($, venue, source) {
+function parseSysslebacksHours($, venue, source, today) {
   const table = $("main table").first();
   const text = lines($, $("main p, main li")).join(" ");
   const poolLead = Number(text.match(/Bassängerna stänger (\d+) minuter innan anläggningen stänger/iu)?.[1]);
@@ -16278,10 +16279,16 @@ function parseSysslebacksHours($, venue, source) {
     }
   }
   const [publicSwim, lap] = venue.groups;
-  return {
-    hours: [makeGroup(publicSwim, week, source), makeGroup(lap,
-      lapWeek.map((windows, day) => [...windows, ...(week[day] ?? [])]), source)],
-  };
+  const hours = [makeGroup(publicSwim, week, source), makeGroup(lap,
+    lapWeek.map((windows, day) => [...windows, ...(week[day] ?? [])]), source)];
+  const exceptions = [], notices = [];
+  for (const { date, intervals, mys } of sysslebacksHoliday($, today, poolLead)) {
+    if (date < today) continue;
+    for (const group of hours) addOverride(exceptions, group, date, intervals);
+    if (mys) notices.push({ from: date, to: date, url: source.url,
+      text: "Mys-sim från 18 år kl. 15.00–16.00. Ordinarie allmänt bad börjar kl. 16.00." });
+  }
+  return { hours, exceptions, notices };
 }
 
 function parseSaffleHours($, venue, source, today) {
