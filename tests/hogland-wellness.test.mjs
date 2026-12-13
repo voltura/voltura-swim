@@ -36,3 +36,8 @@ test("Hotell Högland fails closed on a crossed booking ID or missing non-lodgin
   assert.equal(parse(frame+lunch+deluxe+sunday).sections[0].hours.length,3);
   assert.throws(()=>parse(frame+part.replace('class="e-con"','hidden class="e-con"')),/No public Hotell Högland/);
 });
+
+test("Hotell Högland rejects wellness inclusion hidden in a different package",()=>{
+  const misleading=page.replaceAll("<li>Entré till Wellnessavdelningen</li>","<li>Lunch</li><li hidden>Entré till Wellnessavdelningen</li>");
+  assert.throws(()=>parse(misleading),/Unverified Hotell Högland package/);
+});

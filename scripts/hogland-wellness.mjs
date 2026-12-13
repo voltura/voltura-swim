@@ -24,7 +24,8 @@ export function parseHoglandPackages($, venue, source) {
     const found=$("h2").filter((_,x)=>!$(x).closest(bookingHidden).length && normal($(x).text())===heading);
     if (!found.length) continue;
     const block=found.closest(".e-con");
-    const hasWellness=lines($,block.find("li")).some(x=>x==="Entré till Wellnessavdelningen");
+    const hasWellness=lines($,block.find("li").filter((_, x)=>!$(x).closest(bookingHidden).length))
+      .some(x=>x==="Entré till Wellnessavdelningen");
     const offers=block.find("a[href]").toArray().filter(x=>{
       if ($(x).closest(bookingHidden).length || normal($(x).text())!=="BOKA "+heading) return false;
       const link=$(x).attr("href");
