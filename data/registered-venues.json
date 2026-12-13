@@ -127,7 +127,54 @@
       "valueOnly": true,
       "approximate": true
     }],
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://karlstad.se/sundstabadet/oppettider",
+        "title": "NJUTA:s öppettid 23 december",
+        "validTo": "2026-12-23",
+        "rules": [
+          {
+            "selector": ".ks-accordion:has(h3.ks-accordion__header:contains('NJUTA - relaxavdelning')) p, .ks-accordion:has(h3.ks-accordion__header:contains('NJUTA - relaxavdelning')) li",
+            "pattern": "^2026-12-23 STÄNGT$",
+            "text": "Relaxen NJUTA är stängd 23 december 2026; övriga avdelningar har egna tider."
+          }
+        ]
+      },
+      {
+        "url": "https://karlstad.se/sundstabadet/oppettider",
+        "title": "NJUTA:s öppettid på nyårsafton",
+        "validTo": "2026-12-31",
+        "rules": [
+          {
+            "selector": ".ks-accordion:has(h3.ks-accordion__header:contains('NJUTA - relaxavdelning')) p, .ks-accordion:has(h3.ks-accordion__header:contains('NJUTA - relaxavdelning')) li",
+            "pattern": "^2026-12-31 10[.]00-15[.]00$",
+            "text": "Relaxen NJUTA har öppet 10.00–15.00 på nyårsafton 2026."
+          }
+        ]
+      },
+      {
+        "url": "https://karlstad.se/sundstabadet/njuta",
+        "title": "Drop-in och badpass till NJUTA",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "Det finns fyrtio bokningsbara platser till varje block[.] Om inte dessa platser blir fullbokade släpps resterande platser som dropin[.]",
+            "text": "NJUTA har separata badpass. Förköp är möjligt; obokade platser släpps för drop-in."
+          }
+        ]
+      },
+      {
+        "url": "https://karlstad.se/sundstabadet/priser",
+        "title": "Entré till Sundstabadets relax NJUTA",
+        "rules": [
+          {
+            "selector": "main p, main li",
+            "pattern": "^NJUTA:\\s*360 kronor \\(förköp\\)\\s*350 kronor \\(drop-in\\)$",
+            "text": "NJUTA: 360 kr vid förköp, 350 kr för drop-in i mån av plats."
+          }
+        ]
+      },
+      {
       "url": "https://karlstad.se/sundstabadet/bada/motionssim",
       "title": "Motionssim på Sundstabadet",
       "rules": [{

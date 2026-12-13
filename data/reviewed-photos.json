@@ -13546,5 +13546,20 @@
       },
       "cover": false
     }
+  ],
+  "ystad-arena-bad": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Nya_Badhuset_i_-_Ystad-2015.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Nya_Badhuset_i_-_Ystad-2015.jpg/960px-Nya_Badhuset_i_-_Ystad-2015.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Nya_Badhuset_i_-_Ystad-2015.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Foto: Jonn Leffmann",
+      "caption": "Ystad Arena badhus, exteriör 2015",
+      "license": {
+        "name": "CC BY 3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "cover": false
+    }
   ]
 }

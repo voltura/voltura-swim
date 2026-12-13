@@ -1626,7 +1626,8 @@
       "selector": "#svid12_6c7bb61c1851412f92b30a7a",
       "priceColumn": "Pris",
       "rows": "tr",
-      "prices": true
+      "prices": true,
+      "priceRows": "^(?:Barn|Ungdom|Vuxen|Pen(?:s)?ionärer)\\s+\\("
     }
   ],
   "glommerstrask-utebad": [
@@ -2341,7 +2342,8 @@
       "selector": "#svid12_6c7bb61c1851412f92b30a7a",
       "priceColumn": "Pris",
       "rows": "tr",
-      "prices": true
+      "prices": true,
+      "priceRows": "^(?:Barn|Ungdom|Vuxen|Pen(?:s)?ionärer)\\s+\\("
     }
   ],
   "hortlax-simhall": [
