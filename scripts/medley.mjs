@@ -209,6 +209,17 @@ const poolAccessibility = {
     title: "Tillgänglighetsinformation Solskiftesbadet",
     pattern: /Solskiftesbadet är endast öppet i samband med bokade aktiviteter\..*En lyft finns för att ta sig i och ur bassängerna, samt en stolslyft till stora bassängen\./iu,
     summary: "Badet är öppet vid bokade aktiviteter. Det finns en lift för att komma i och ur bassängerna och en stollift vid 12-metersbassängen.",
+    visitorDetails: [
+      { heading: "Parkering", pattern: /^Det finns 2 st parkeringsplatser för rörelsehindrade på gatan utanför entrén[.]$/u,
+        summary: "Två tillgängliga parkeringsplatser finns på gatan utanför entrén." },
+      { heading: "Entré, omklädningsrum, sittplatser, toaletter", pattern: /\bRWC finns i entrén[.](?: |$)/u,
+        summary: "Tillgänglig toalett finns i entrén." },
+      { heading: "Entré, omklädningsrum, sittplatser, toaletter",
+        pattern: /^Omklädningsrummen är utrustade med bänkar, lyftar och duschbritsar[.] Här finns även duschstolar som kan tas med in till duschrum och simhall[.]$/u,
+        summary: "Omklädningsrummen har bänkar, lyftar och duschbritsar. Flyttbara duschstolar finns." },
+      { heading: "Simhallen", pattern: /\bHär finns en 12-metersbassäng vars djup är mellan 90 cm till 1,5 m[.]/u,
+        summary: "12-metersbassängen är 0,9–1,5 m djup." },
+    ],
   },
   "sora-simhall": {
     url: medley + "/sora-simhall/tillganglighetsinformation-sora-simhall/",
@@ -1146,7 +1157,10 @@ async function collectReviewedAmenities(venue, updated, prior, fetchOfficial, tr
       const heading = page("main h2").filter((_, node) => normal(page(node).text()) === question);
       return heading.length === 1 ? normal(heading.next("p").text()) : "";
     };
+    const plannedFeatures = updated.upcoming ? facilityPageText(page, "Badhuset i siffror") : [];
     return {
+      plannedMulti: plannedFeatures.includes("1 multibassäng med höj- och sänkbar botten."),
+      plannedFlex: plannedFeatures.includes("5 omklädningsrum (herr/dam/flex/2 gruppomklädningsrum)."),
       cafe: /^Ja, det kommer att finnas café med sittplatser i receptionen på övre plan samt för badande gäster i familjebadet\.$/iu
         .test(answer("Kommer det finnas servering/café?")) ? true : undefined,
       divingTower: /^Nej\.$/iu.test(answer("Kommer badet att ha ett hopptorn?")) ? false : undefined,
@@ -1156,7 +1170,20 @@ async function collectReviewedAmenities(venue, updated, prior, fetchOfficial, tr
           .test(line)) ? true : undefined,
     };
   });
-  const { amenities } = updated.sections[0];
+  const { amenities, visit } = updated.sections[0];
+  if (myrsjo && updated.upcoming && visit) {
+    const notes = [
+      ["plannedMulti", "Nacka kommun planerar en multibassäng med höj- och sänkbar botten."],
+      ["plannedFlex", "Planen har fem omklädningsrum, inklusive ett flexrum och två grupprum."],
+    ];
+    const previous = prior?.visit?.links.some(link => link.url === url);
+    const extra = notes.filter(([field, note]) => reviewed?.[field] ||
+      reviewed === undefined && previous && prior.visit.notes.includes(note)).map(([, note]) => note);
+    if (extra.length) {
+      visit.notes.push(...extra.filter(note => !visit.notes.includes(note)));
+      if (!visit.links.some(link => link.url === url)) visit.links.push({ title: "Planerade bassänger och omklädningsrum", url });
+    }
+  }
   for (const key of fields) {
     if (amenities[key]?.available != null) continue;
     const available = reviewed?.[key];
