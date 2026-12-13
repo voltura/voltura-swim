@@ -6337,6 +6337,32 @@
     "hoursCalendarUrl": "https://www.pitea.se/bad/",
     "visitPages": [
       {
+        "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/ojebyns-bassanger/",
+        "title": "Varmvattenbassängens tillgänglighet",
+        "selector": "main h1",
+        "requiredText": "^Öjebyns bassänger$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Varmbassäng som är handdikappanpassad[.]$",
+            "text": "Kommunen beskriver varmvattenbassängen som tillgänglighetsanpassad. Den anger inte hur man tar sig ner i vattnet."
+          }
+        ]
+      },
+      {
+        "url": "https://www.pitea.se/invanare/fritid-kultur/fritid-och-natur/idrottsanlaggningar-och-lokaler/lokaler/lokaler-for-uthyrning/ojebyn---sim--och-sporthall/",
+        "title": "Tillgänglig entré",
+        "selector": "main h1",
+        "requiredText": "^Öjebyn - Sim- och sporthall$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Entré med handikapphiss och dörröppnare$",
+            "text": "Entrén har tillgänglighetshiss och dörröppnare."
+          }
+        ]
+      },
+      {
         "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/fragor-och-svar/",
         "title": "Entré för medföljande assistent",
         "rules": [
@@ -33673,6 +33699,29 @@
     "visitPages": [
       {
         "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/eyrabadet.html",
+        "title": "Bad och bassängernas djup",
+        "selector": "main h1",
+        "requiredText": "^Eyrabadet$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^25 meters-bassäng .* Vattendjupet är 120 cm i ena änden och 160 cm i andra[.]",
+            "text": "25-metersbassängen är 120–160 cm djup."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Barnbassängen är 12 m .* Vattendjupet är 70 cm i ena änden och 90 cm i andra[.]",
+            "text": "Barnbassängen är 70–90 cm djup."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Entréavgift till badet gäller även om du inte ska bada[.]$",
+            "text": "Du betalar entré även om du följer med utan att bada."
+          }
+        ]
+      },
+      {
+        "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/eyrabadet.html",
         "title": "Tillgängligt duschrum",
         "rules": [
           {
@@ -33792,6 +33841,34 @@
     "visitPages": [
       {
         "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/hagabadet.html",
+        "title": "Simhall och bassänger",
+        "selector": "main h1",
+        "requiredText": "^Hagabadet$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^25 meters-bassäng .* Vattendjupet är 90 cm i ena änden och 160 cm i andra[.]$",
+            "text": "25-metersbassängen är 90–160 cm djup."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Plaskbassäng .* vattendjup på 20 cm[.]$",
+            "text": "Plaskbassängen är 20 cm djup."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Entréavgift till badet gäller även om du inte ska bada[.] Minst en badande simkunnig vuxen per fyra barn[.]$",
+            "text": "Du betalar entré även om du följer med utan att bada."
+          },
+          {
+            "selector": "main p:contains('Enbart 1 bana öppen')",
+            "pattern": "^\\* Enbart 1 bana öppen för motionssim i stora bassängen[.]$",
+            "text": "När simhallens ordinarie schema markerar skolsim med en stjärna är en bana i stora bassängen öppen för motionssim."
+          }
+        ]
+      },
+      {
+        "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/hagabadet.html",
         "title": "Simkunnighet och tillsyn",
         "rules": [
           {
@@ -33890,6 +33967,34 @@
   {
     "id": "brickebackens-bad",
     "visitPages": [
+      {
+        "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/brickebackens-bad.html",
+        "title": "Motionssim och bassänger",
+        "selector": "main h1",
+        "requiredText": "^Brickebackens bad$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Stora bassängen är 16 meter lång .* Vattendjupet är 90 cm i ena änden och 160 cm i andra[.]",
+            "text": "16-metersbassängen är 90–160 cm djup."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Det finns även en mindre barnbassäng .* Vattendjupet är 30 cm och temperaturen är 30 grader[.]$",
+            "text": "Barnbassängen är 30 cm djup."
+          },
+          {
+            "selector": "main p:contains('Halva bassäng motionssim')",
+            "pattern": "^\\* Halva bassäng motionssim$",
+            "text": "I det ordinarie schemat betyder en stjärna vid simhallens tider att halva bassängen används för motionssim."
+          },
+          {
+            "selector": "main p:contains('Vattenträning 19.15-20.00')",
+            "pattern": "^\\*\\* Vattenträning 19[.]15[-–]20[.]00, 1 bana motionssim$",
+            "text": "I det ordinarie schemat betyder två stjärnor vid simhallens tider att en motionssimbana är öppen under vattenträningen."
+          }
+        ]
+      },
       {
         "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/brickebackens-bad.html",
         "title": "Simkunnighet och tillsyn",
