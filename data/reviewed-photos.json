@@ -13474,6 +13474,18 @@
         "url": "https://creativecommons.org/licenses/by-sa/3.0/"
       },
       "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Helsingborg_2013-03-10_%288680282698%29.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Helsingborg_2013-03-10_(8680282698).jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Guillaume Baviere",
+      "caption": "Pålsjöbadens kallbadhus från strandpromenaden en vinterkväll (2013).",
+      "license": {
+        "name": "CC BY 2.0",
+        "url": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "cover": false
     }
   ],
   "raa-kallbadhus": [
@@ -13898,6 +13910,20 @@
       },
       "cover": false,
       "preview": "https://images.squarespace-cdn.com/content/v1/6792511942974c7f3b6c6137/8607042c-4c14-4521-b5fa-a2f4fad4e5d3/strana-ocan-spa-202501-055.jpg?format=1000w"
+    }
+  ],
+  "vannasbadet": [
+    {
+      "url": "https://www.visitvannas.se/sites/cb_vannas/files/DSCF0466.jpg",
+      "source": "https://www.visitvannas.se/sv/bildbank-fritid-friluftsliv",
+      "publisher": "Visit Vännäs",
+      "credit": "Visit Vännäs",
+      "caption": "Familj på picknick vid Vännäsbadet.",
+      "license": {
+        "name": "Visit Vännäs fria bildbank för besöksinformation",
+        "url": "https://www.visitvannas.se/sv/bildbank"
+      },
+      "cover": false
     }
   ]
 }

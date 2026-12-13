@@ -9097,7 +9097,8 @@ function parseStorumanHours($, _venue, source, today) {
       week[day] = columns.flatMap(column => {
         const intervals = weeklyCell(cells[column - 1]);
         if (intervals === null) throw new Error("Invalid Storuman swimming times");
-        return intervals.map(interval => note ? { ...interval, note } : interval);
+        return intervals.map(interval => note ? { ...interval, note,
+          ...(spec.label === "Småbarnssim" ? { restricted: true } : {}) } : interval);
       }).sort((a, b) => a.start - b.start);
     }
     return makeGroup(spec, week, source);

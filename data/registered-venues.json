@@ -800,7 +800,12 @@
       {
         "name": "Simbassängen",
         "kind": "lap",
-        "length": 12
+        "length": 12,
+        "width": 6,
+        "depth": [
+          0.8,
+          1.34
+        ]
       }
     ],
     "visit": {
@@ -2596,16 +2601,30 @@
       {
         "name": "Stora bassängen",
         "length": 25,
-        "kind": "lap"
+        "kind": "lap",
+        "width": 12.5,
+        "depth": [
+          2,
+          2
+        ]
       },
       {
         "name": "Mellanbassängen",
         "length": 12.5,
-        "kind": "leisure"
+        "kind": "leisure",
+        "width": 7.5,
+        "depth": [
+          0.8,
+          0.8
+        ]
       },
       {
         "name": "Plaskpool",
-        "kind": "leisure"
+        "kind": "leisure",
+        "depth": [
+          0.3,
+          0.3
+        ]
       }
     ],
     "amenities": [
@@ -5049,11 +5068,22 @@
       {
         "name": "Motionsbassäng",
         "kind": "lap",
-        "length": 16
+        "length": 16,
+        "width": 10,
+        "depth": [
+          1,
+          3
+        ]
       },
       {
         "name": "Terapibassäng",
-        "kind": "teaching"
+        "kind": "teaching",
+        "length": 7,
+        "width": 4,
+        "depth": [
+          1,
+          1.5
+        ]
       }
     ],
     "amenities": [
@@ -20609,7 +20639,12 @@
           27.5,
           27.5
         ],
-        "kind": "lap"
+        "kind": "lap",
+        "width": 8,
+        "depth": [
+          0.9,
+          3
+        ]
       },
       {
         "name": "Lilla bassängen",
@@ -20617,7 +20652,11 @@
           27.5,
           27.5
         ],
-        "kind": "teaching"
+        "kind": "teaching",
+        "depth": [
+          0.7,
+          0.7
+        ]
       }
     ],
     "amenities": [
@@ -24973,6 +25012,21 @@
   },
   {
     "id": "vilhelmina-simhall",
+    "visitPages": [{
+      "url": "https://www.vilhelmina.se/uppleva-och-gora/simhallen/",
+      "title": "Motionsbanor och betalning",
+      "selector": "main p",
+      "rules": [
+        {
+          "pattern": "^Alla dagar har vi en eller två banor reserverade för motionssim[.]$",
+          "text": "En eller två banor är reserverade för motionssim under öppettid."
+        },
+        {
+          "pattern": "Vi tar numera endast kortbetalning[.]",
+          "text": "I simhallen kan du bara betala med kort."
+        }
+      ]
+    }],
     "contactUrl": "https://regionvasterbotten.se/VLL/Filer/Aktivitetslista%20f%C3%B6r%20S%C3%B6dra%20Lappland%20v%C3%A5ren%202026.pdf#page=10",
     "contactPdf": {
       "page": 10,
@@ -24999,6 +25053,7 @@
       },
       {
         "name": "Varmvattenbassäng",
+        "depth": [1.3, 1.3],
         "kind": "teaching"
       },
       {
@@ -25242,7 +25297,19 @@
     "district": "Orsa",
     "location": [61.126742, 14.624586],
     "amenities": ["sauna"],
-    "pools": [{ "name": "Simbassängen", "kind": "lap", "length": 16.67, "lanes": 3, "temperature": [29, 29] }],
+    "pools": [
+      {
+        "name": "Simbassängen",
+        "kind": "lap",
+        "length": 16.67,
+        "lanes": 3,
+        "temperature": [
+          29,
+          29
+        ],
+        "width": 6.5
+      }
+    ],
     "visit": {
       "notes": ["Simhallen är kontantfri.", "Bassängen är 0,9–1,4 meter djup."],
       "links": [{ "title": "Badentré och öppettider", "url": "https://www.orsa.se/uppleva-och-gora/idrott-motion-och-aktiviteter/simhallar-badhus.html" }]
@@ -44284,6 +44351,16 @@
   },
   {
     "id": "hassela-badpalatset",
+    "amenitiesPages": [{
+      "url": "https://hasselaski.se/badpalatset/",
+      "selector": "p:contains(\"Inomhus finns sköna relaxplatser\")",
+      "keys": [
+        "relaxArea"
+      ],
+      "evidence": {
+        "relaxArea": "Inomhus finns sköna relaxplatser intill den mysiga bassängen"
+      }
+    }],
     "spaAmenityPages": [
       {
         "url": "https://hasselaski.se/badpalatset/",
@@ -45195,8 +45272,16 @@
       {
         "name": "Varmvattenbassäng",
         "length": 10,
-        "temperature": [34.5, 34.5],
-        "kind": "teaching"
+        "temperature": [
+          34.5,
+          34.5
+        ],
+        "kind": "teaching",
+        "width": 6,
+        "depth": [
+          1,
+          1.5
+        ]
       }
     ],
     "visit": {
@@ -46505,11 +46590,15 @@
     "pools": [
       {
         "name": "Stora bassängen",
-        "temperatureApproximate": 28
+        "temperatureApproximate": 28,
+        "length": 12.5,
+        "width": 8
       },
       {
         "name": "Lilla bassängen",
-        "temperatureApproximate": 33
+        "temperatureApproximate": 33,
+        "length": 4,
+        "width": 8
       }
     ],
     "amenities": [
@@ -63395,6 +63484,18 @@
   },
   {
     "id": "voco-stockholm-kista-spa",
+    "amenitiesPages": [{
+      "url": "https://www.stockholmkista.com/spas/spa-visit",
+      "selector": "ul:has(> li:contains(\"Gym access included as part of your spa experience\"))",
+      "keys": [
+        "sauna",
+        "gym"
+      ],
+      "evidence": {
+        "sauna": "Steam sauna and dry sauna",
+        "gym": "Gym access included as part of your spa experience"
+      }
+    }],
     "name": "voco Stockholm – Kista Spa",
     "operator": "voco Stockholm – Kista",
     "municipalityCode": "0180",
@@ -63608,6 +63709,117 @@
   },
   {
     "id": "kust-hotell-spa",
+    "visitPages": [{
+      "url": "https://www.hotellkust.se/spa/oppettider/",
+      "title": "Familjetid 23/12",
+      "selector": ".sidebar-item:has(> h3:contains(\"Jullov – Utökade familjetider\")) > .sidebar-item-text > p",
+      "validTo": "2026-12-23",
+      "rules": [
+        {
+          "pattern": "^Onsdag 23/12 kl 10\\.00-19\\.00$",
+          "text": "Utökad familjetid 23/12: 10:00–19:00."
+        }
+      ]
+    }, {
+      "url": "https://www.hotellkust.se/spa/oppettider/",
+      "title": "Familjetid 27/12",
+      "selector": ".sidebar-item:has(> h3:contains(\"Jullov – Utökade familjetider\")) > .sidebar-item-text > p",
+      "validTo": "2026-12-27",
+      "rules": [
+        {
+          "pattern": "^Söndag 27/12 kl 09\\.00-19\\.00$",
+          "text": "Utökad familjetid 27/12: 09:00–19:00."
+        }
+      ]
+    }, {
+      "url": "https://www.hotellkust.se/spa/oppettider/",
+      "title": "Familjetid 29/12",
+      "selector": ".sidebar-item:has(> h3:contains(\"Jullov – Utökade familjetider\")) > .sidebar-item-text > p",
+      "validTo": "2026-12-29",
+      "rules": [
+        {
+          "pattern": "^Tisdag 29/12 kl 10\\.00-19\\.00$",
+          "text": "Utökad familjetid 29/12: 10:00–19:00."
+        }
+      ]
+    }, {
+      "url": "https://www.hotellkust.se/spa/oppettider/",
+      "title": "Familjetid 30/12",
+      "selector": ".sidebar-item:has(> h3:contains(\"Jullov – Utökade familjetider\")) > .sidebar-item-text > p",
+      "validTo": "2026-12-30",
+      "rules": [
+        {
+          "pattern": "^Onsdag 30/12 kl 10\\.00-19\\.00$",
+          "text": "Utökad familjetid 30/12: 10:00–19:00."
+        }
+      ]
+    }, {
+      "url": "https://www.hotellkust.se/spa/oppettider/",
+      "title": "Familjetid 3/1",
+      "selector": ".sidebar-item:has(> h3:contains(\"Jullov – Utökade familjetider\")) > .sidebar-item-text > p",
+      "validTo": "2027-01-03",
+      "rules": [
+        {
+          "pattern": "^Söndag 3/1 kl 09\\.00-19\\.00$",
+          "text": "Utökad familjetid 3/1: 09:00–19:00."
+        }
+      ]
+    }, {
+      "url": "https://www.hotellkust.se/spa/oppettider/",
+      "title": "Familjetid 5/1",
+      "selector": ".sidebar-item:has(> h3:contains(\"Jullov – Utökade familjetider\")) > .sidebar-item-text > p",
+      "validTo": "2027-01-05",
+      "rules": [
+        {
+          "pattern": "^Tisdag 5/1 kl 10\\.00-19\\.00$",
+          "text": "Utökad familjetid 5/1: 10:00–19:00."
+        }
+      ]
+    }, {
+      "url": "https://www.hotellkust.se/spa/oppettider/",
+      "title": "Familjetid 6/1",
+      "selector": ".sidebar-item:has(> h3:contains(\"Jullov – Utökade familjetider\")) > .sidebar-item-text > p",
+      "validTo": "2027-01-06",
+      "rules": [
+        {
+          "pattern": "^Onsdag 6/1 kl 10\\.00-19\\.00$",
+          "text": "Utökad familjetid 6/1: 10:00–19:00."
+        }
+      ]
+    }, {
+      "url": "https://www.hotellkust.se/spa/oppettider/",
+      "title": "Familjetid 7/1",
+      "selector": ".sidebar-item:has(> h3:contains(\"Jullov – Utökade familjetider\")) > .sidebar-item-text > p",
+      "validTo": "2027-01-07",
+      "rules": [
+        {
+          "pattern": "^Torsdag 7/1 kl 10\\.00-19\\.00$",
+          "text": "Utökad familjetid 7/1: 10:00–19:00."
+        }
+      ]
+    }, {
+      "url": "https://www.hotellkust.se/spa/oppettider/",
+      "title": "Familjetid 10/1",
+      "selector": ".sidebar-item:has(> h3:contains(\"Jullov – Utökade familjetider\")) > .sidebar-item-text > p",
+      "validTo": "2027-01-10",
+      "rules": [
+        {
+          "pattern": "^Söndag 10/1 kl 09\\.00-19\\.00$",
+          "text": "Utökad familjetid 10/1: 09:00–19:00."
+        }
+      ]
+    }, {
+      "url": "https://www.hotellkust.se/spa/oppettider/",
+      "title": "Familjetid 12/1",
+      "selector": ".sidebar-item:has(> h3:contains(\"Jullov – Utökade familjetider\")) > .sidebar-item-text > p",
+      "validTo": "2027-01-12",
+      "rules": [
+        {
+          "pattern": "^Tisdag 12/1 kl 10\\.00-19\\.00$",
+          "text": "Utökad familjetid 12/1: 10:00–19:00."
+        }
+      ]
+    }],
     "name": "KUST Hotell & Spa",
     "operator": "KUST Hotell & Spa",
     "municipalityCode": "2581",
