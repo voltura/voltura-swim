@@ -3533,6 +3533,76 @@ export async function collectArenaSkovdeAquaSchedule(section, prior, today, chec
     from: today, to: last, checkedAt, windows });
 }
 
+const sundstaNjutaOpeningUrl = "https://karlstad.se/sundstabadet/oppettider";
+const sundstaNjutaBookingUrl = "https://karlstad.se/sundstabadet/njuta/boka-njuta";
+const sundstaNjutaTitle = "NJUTA: öppettider för relaxen";
+
+export async function collectSundstaNjutaSchedule(section, prior, today, checkedAt, fetchOfficial, trySource) {
+  const match = item => item.title === sundstaNjutaTitle && item.url === sundstaNjutaOpeningUrl;
+  section.schedules = section.schedules.filter(item => !match(item));
+  const inside = date => !section.closure || (section.closure.from ?? date) > date || (section.closure.to ?? date) < date;
+  if (!inside(today)) return;
+  const to = addDays(today, 28);
+  const old = prior?.schedules?.find(item => match(item) && item.to >= today);
+  const [regular, holidays] = await Promise.all([
+    trySource(sundstaNjutaBookingUrl, async () => {
+      const $ = load(await fetchOfficial(sundstaNjutaBookingUrl));
+      if (normal($("main h2#h-BokningsbaratiderNJUTA").text()) !== "Bokningsbara tider NJUTA") throw Error("Unrecognized NJUTA booking page");
+      const labels = ["Mandag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lordag", "Sondag"];
+      return labels.map((key, index) => {
+        const part = $("main h3#h-" + key);
+        if (part.length !== 1 || normal(part.text()).toLocaleLowerCase("sv") !== weekdays[index]) throw Error("Missing NJUTA weekday");
+        const slots = part.next("ul").children("li").toArray().map(node => {
+          const time = normal($(node).text()).match(/^Block [1-9]: (\d{1,2}[.:]\d{2} *[-–] *\d{1,2}[.:]\d{2})$/iu);
+          const range = time && clockRanges(time[1]);
+          if (range?.length !== 1) throw Error("Unrecognized NJUTA booking block");
+          return range[0];
+        });
+        if (!slots.length || slots.some((slot, i) => i > 0 && slot.start < slots[i - 1].end)) throw Error("Invalid NJUTA booking blocks");
+        return slots;
+      });
+    }),
+    trySource(sundstaNjutaOpeningUrl, async () => {
+      const $ = load(await fetchOfficial(sundstaNjutaOpeningUrl));
+      const button = $("main button#accordion-header-NJUTArelaxavdelning");
+      if (button.length !== 1 || normal(button.text()) !== "NJUTA - relaxavdelning") throw Error("Unrecognized NJUTA hours section");
+      const specific = button.closest(".ks-accordion").find(".sv-decoration-content").first();
+      const holiday = specific.find("h3#h-Avvikandeoppettider-0");
+      if (holiday.length === 0) return new Map();
+      const paragraph = holiday.next("p.normal").clone();
+      if (holiday.length !== 1 || !paragraph.length) throw Error("Missing NJUTA holiday dates");
+      paragraph.find("br").replaceWith("\n");
+      const dates = new Map();
+      for (const line of paragraph.text().split("\n").map(normal).filter(Boolean)) {
+        const found = line.match(/^(20\d{2}-\d{2}-\d{2}) (.+)$/u);
+        const date = found?.[1], time = found?.[2];
+        if (!date || !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date || dates.has(date)) {
+          throw Error("Unrecognized NJUTA holiday date");
+        }
+        // A two-block outer timetable is not one bookable block or proof of the split.
+        const clocks = /\([2-9] block\)$/iu.test(time) ? [] : clockRanges(time);
+        if (clocks === null) throw Error("Unrecognized NJUTA holiday hours");
+        dates.set(date, clocks);
+      }
+      if (!dates.size) throw Error("Empty NJUTA holiday timetable");
+      return dates;
+    }),
+  ]);
+  if (!regular || !holidays) {
+    const windows = old?.windows?.filter(window => window.date >= today && inside(window.date));
+    if (windows?.length) section.schedules.push({ ...old, windows });
+    return;
+  }
+  const windows = [];
+  for (let date = today; date <= to; date = addDays(date, 1)) {
+    if (!inside(date)) continue;
+    for (const { start, end } of (holidays.get(date) ?? regular[weekday(date)])) {
+      windows.push({ date, start, end, publicLanes: null, activities: ["NJUTA"] });
+    }
+  }
+  if (windows.length) section.schedules.push({ title: sundstaNjutaTitle, url: sundstaNjutaOpeningUrl, checkedAt, from: today, to, windows });
+}
+
 function parseArenaSkovde($, venue, source, today, renovation, previousSection) {
   const [spec] = venue.groups;
   const group = makeGroup(spec, emptyWeek(), source);
@@ -20448,6 +20518,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           await collectActicLaneCalendar(facility.sections[0], prior, venue.acticLaneCalendar, today, stamp, fetchOfficial, trySource);
         }
         if (venue.id === "arena-skovde") await collectArenaSkovdeAquaSchedule(section, prior, today, stamp, fetchOfficial, trySource);
+        if (venue.id === "sundstabadet") await collectSundstaNjutaSchedule(section, prior, today, stamp, fetchOfficial, trySource);
         if (venue.id === "valhallabadet") await collectValhallaCompetition(section, prior, fetchOfficial, trySource, stamp, today);
         if (venue.format === "valhallaHours" && venue.schedule) {
           await collectValhallaLanes(facility.sections[0], prior, venue, fetchOfficial, trySource, stamp, today);

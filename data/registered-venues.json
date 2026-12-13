@@ -131,6 +131,21 @@
       "approximate": true
     }],
     "visitPages": [
+      {
+        "url": "https://karlstad.se/sundstabadet/nyheter/nyheter/2026-11-23-jullov-pa-sundstabadet",
+        "title": "Lovspa för familjer",
+        "validTo": "2026-12-30",
+        "selector": "main h3#h-Lovspa",
+        "requiredText": "^Lovspa$",
+        "rules": [
+          {
+            "selector": "main h3#h-Lovspa + p, main h3#h-Lovspa + p + p",
+            "lineCount": 2,
+            "pattern": "En köpt plats ger 2 personer inträde [(]1 vuxen [+] 1 barn[)][.] Plats: NJUTA, måndag t o m onsdag 28[–-]30 december, kl[.] ?12[.]00[-–]15[.]30[.]",
+            "text": "NJUTA:s pass kl. 12.00–15.30 den 28–30 december är Lovspa. En biljett gäller en vuxen och ett barn."
+          }
+        ]
+      },
       {"url":"https://karlstad.se/sundstabadet/sa-funkar-det-hos-oss","title":"Omklädning och barnbad på Sundstabadet","selector":"main p, main li","rules":[{"pattern":"^Hänglås behövs inte[.] Du använder ditt armband till att låsa skåpet[.]$","text":"Lås skåpet med armbandet. Hänglås behövs inte."},{"pattern":"^Barn med badblöja ska bära badkläder över, för att hålla blöjan på plats[.]$","text":"Barn med badblöja ska bära badkläder över blöjan."}]},
       {
         "url": "https://karlstad.se/sundstabadet/oppettider",
