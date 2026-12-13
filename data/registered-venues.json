@@ -24386,6 +24386,12 @@
   },
   {
     "id": "djupadalsbadet",
+    "poolTemperatures": {"url":"https://www.djupadalsbadet.se/bad/aventyrsbadet.html","selector":"main p:contains('bubbelpoolen håller')","splitSentences":true,"valueOnly":true,"prefixes":{"Bubbelpool i äventyrsbadet":"I barnplasken ligger temperaturen på 34 grader och bubbelpoolen håller "}},
+    "visitPages": [
+      {"url":"https://www.djupadalsbadet.se/priser-och-oppettider/relax.html","title":"Villkor för Djupadalsbadets relaxentré","selector":"main p, main li","rules":[{"pattern":"Lågpris gäller måndag till fredag före kl[.] 14[.]00 \\(gäller EJ på röda dagar eller skollov\\)","text":"Relaxens lågpris gäller måndag–fredag före kl. 14.00, utom röda dagar och skollov."}]},
+      {"url":"https://www.djupadalsbadet.se/bad/aventyrsbadet.html","title":"Bassängdjup i Djupadalsbadets äventyrsbad","selector":"main p","rules":[{"pattern":"Barnplasken med ett djup på 30 centimeter.*den 3,6 meter djupa dykpoolen","text":"Barnplasken är 0,30 m djup och dykbassängen är 3,60 m djup."}]},
+      {"url":"https://www.djupadalsbadet.se/bra-att-veta/tillganglighet-pa-anlaggningen.html","title":"Tillgänglighet på Djupadalsbadet","selector":"main #svid12_55fe42bc17408be74e21235c li","rules":[{"pattern":"^Du som är rullstolsburen kan ta dig fram i anläggningen, förutom på läktaren","text":"Anläggningen är framkomlig med rullstol, utom på läktaren."},{"pattern":"^Det finns blindskrift som komplement till annan skyltning i anläggningen","text":"Skyltningen kompletteras med punktskrift."},{"pattern":"^Det finns hiss att tillgå som rullstolsburna får plats i","text":"Det finns hiss med plats för rullstol."}]}
+    ],
     "amenitiesPage": {
       "url": "https://www.djupadalsbadet.se/bad/undervisningsbassangen.html",
       "accessibilityGuide": {
@@ -24461,7 +24467,8 @@
           28,
           28
         ]
-      }
+      },
+      {"name":"Bubbelpool i äventyrsbadet","kind":"leisure"}
     ],
     "groups": [
       {

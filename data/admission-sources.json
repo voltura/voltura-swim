@@ -1138,6 +1138,20 @@
       "rows": "tr",
       "priceColumn": "Pris",
       "priceRows": "^(?:Barn|Vuxen)"
+    },
+    {
+      "url": "https://www.djupadalsbadet.se/priser-och-oppettider/relax.html",
+      "title": "Separat relaxentré",
+      "heading": "Engångsentré",
+      "prices": true,
+      "rows": "tr",
+      "priceColumns": [
+        "Pris",
+        "Lågpris"
+      ],
+      "priceRows": "^Vuxen 18[+](?:$|\\s|[–-])",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
     }
   ],
   "djuronaset": [
