@@ -499,3 +499,64 @@ test("Hjortensbergsbadet keeps the relax cold pool and staff-assisted water entr
   const updated = (await refresh(changing + swim.replace("13 grader","14 grader"), previous)).sections[0];
   assert.deepEqual(updated.pools.filter(x => x.name === cold.name).map(pool => pool.temperature), [[14,14]]);
 });
+
+test("Medley keeps changing-room evidence local and separates the rules for prebooked Solskiftesbadet sessions", async () => {
+  const base = "https://www.medley.se/";
+  const ids = ["lidingo-simhall", "nacka-simhall", "sora-simhall", "solskiftesbadet"];
+  const [lido, nacka, sora, sol] = ids;
+  const titles = ["Lidingö Simhall", "Nacka simhall", "Söra Simhall"];
+  const pages = Object.fromEntries(ids.slice(0, 3).map(id => [id, base + id + "/tillganglighetsinformation"
+    + (id === sora ? "-sora-simhall/" : "/")]));
+  const ticket = base + sol + "/oppet-bad/";
+  const roster = '<div class="region"><h4>Stor-Stockholm</h4>'
+    + [...ids, ...Array.from({ length: 8 }, (_, i) => "spare-" + i)]
+      .map(id => '<a href="/' + id + '/">' + id + '</a>').join("") + '</div>';
+  const main = (url, heading, body) => '<link rel="canonical" href="' + url + '"><main><h1>' + heading + '</h1>' + body + '</main>';
+  const a = '<h3>Till omklädningsrummen</h3><p>Kombi-omklädningsrummen utrustade med hytter där två har lyftanordning. Rullstolar för våt miljö och duschbrits finns i Kombi.</p>'
+    + "<p>Samtliga omklädningsrum är utrustade med skötbord</p><h3>Till bassängrummet</h3><p>Vid barnpoolområdet finns en gemensam bastu</p>"
+    + "<p>Direkt via KOMBI, når du Multibassängen som är utrustad med lyftplan för att man via särskild rullstol kan ta sig ner i bassängerna. Du behöver säga till om assistans från personalen.</p>";
+  const b = "<h3>Bassängerna</h3><p>Det finns en mobil lift från bassängkanten ner till bassängen.</p>"
+    + "<h3>Omklädningsrum, toaletter och duschar</h3><p>Automatiska dörröppnare till omklädningsrummen och ut till simhallen.</p>"
+    + "<p>RWC finns på duschavdelningen i herrarnas- och damernas omklädningsrum och även skötbord.</p>"
+    + "<p>I anläggningen finns ett specialomklädningsrum. De kan exempelvis användas av personer som har en ledsagare av motsatt kön. Det finns dock ingen dusch eller toalett där.</p>";
+  const c = "<h3>Inne i badhuset</h3><p>Receptionen ligger en trappa upp och nås via trappor eller hiss i entréplan.</p>"
+    + "<h3>Till omklädningsrummen</h3><p>En duschstol finns i anslutning till herrarnas duschrum."
+    + " I anslutning till herr- och damomklädningsrum finns duschrum och bastu. Skötbord finns på WC i både herr- och damomklädningsrum.</p>"
+    + "<p>Barnstolar finns i anslutning till duschrummen.</p>";
+  const open = '<medley-product-search enable-event-search="true" event-search-name="*öppet*"></medley-product-search>'
+    + "<p>Tiderna är öppna för allmänheten och bokas och betalas för varje tillfälle.</p>";
+  const terms = "<p>Barn är välkomna, en vuxen per barn.</p><p>Aktiviteten ligger utanför vårt ordinarie utbud, och därför gäller kostnaden för öppet bad även dig som har medlemskap hos oss. Även ledsagare behöver betala för badet.</p>";
+  const sources = new Map([
+    ...[a, b, c].map((body, i) => [pages[ids[i]], main(pages[ids[i]], "Tillgänglighetsinformation " + titles[i], body)]),
+    [ticket, main(ticket, "Öppet bad", open + terms)],
+  ]);
+  const run = async (previous, replace = new Map()) => {
+    const { venues } = await importMedley(async url => {
+      if (url === base + "vara-anlaggningar/") return roster;
+      if (url === base + "sitemap-0.xml") return "<urlset>" + [...sources.keys()].map(url => "<url><loc>" + url + "</loc></url>").join("") + "</urlset>";
+      const html = replace.has(url) ? replace.get(url) : sources.get(url);
+      if (typeof html === "string") return html;
+      if (ids.some(id => url === base + id + "/")) return site([], url);
+      if (ids.some(id => url === base + id + "/oppettider/")) return week;
+      throw new Error("Unconfigured source");
+    }, async (url, read) => { if (!url.includes("spare-")) try { return await read(); } catch { return undefined; } },
+    previous && { facilities: [...previous.values()] }, previous ? date + "T13:00Z" : checkedAt, date);
+    return new Map(venues.map(v => [v.id, v]));
+  };
+  const sec = (venues, id) => venues.get("medley-" + id).sections[0];
+  const notes = (venues, id) => sec(venues, id).visit.notes.join(" ");
+  const notices = (venues, id) => sec(venues, id).notices.map(x => x.text).join(" ");
+  const now = await run();
+  assert.match(notes(now, lido), /två hytter med lyftanordning.*gemensam bastu/);
+  assert.match(notes(now, nacka), /ingen dusch eller toalett.*automatiska dörröppnare.*tillgänglig toalett/);
+  assert.match(notes(now, sora), /Skötbord.*Barnstolar.*bastu/);
+  assert.match(notices(now, sol), /varje barn ha en vuxen.*medlemmar och ledsagare betalar/);
+  assert.doesNotMatch(notices(now, sora), /medlemmar och ledsagare/);
+  const outage = await run(now, new Map([[pages[nacka], null], [ticket, null]]));
+  assert.equal(notes(outage, nacka), notes(now, nacka));
+  assert.equal(notices(outage, sol), notices(now, sol));
+  const next = await run(now, new Map([[pages[nacka], main(pages[nacka], "Tillgänglighetsinformation Nacka simhall", b.replace("Omklädningsrum, toaletter och duschar", "Gymmet"))], [ticket, main(ticket, "Öppet bad", open + "<p>Barn är välkomna.</p>")]]));
+  assert.doesNotMatch(notes(next, nacka), /separata omklädningsrummet|automatiska dörröppnare/);
+  assert.match(notes(next, nacka), /mobil bassänglift/);
+  assert.doesNotMatch(notices(next, sol), /vuxen med sig|medlemmar och ledsagare/);
+});

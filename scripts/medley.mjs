@@ -139,6 +139,17 @@ const poolAccessibility = {
     heading: "Till bassängrummet",
     pattern: /Direkt via KOMBI, når du Multibassängen som är utrustad med lyftplan för att man via särskild rullstol.*säga till om assistans från personalen/iu,
     summary: "Från kombiomklädningsrummet kommer du till multibassängens lyftplattform. Plattformen används med en särskild rullstol. Be personalen om hjälp.",
+    changingRoom: {
+      heading: "Till omklädningsrummen",
+      pattern: /kombi-omklädningsrummen utrustade med hytter där två har lyftanordning[.] Rullstolar för våt miljö och duschbrits finns i Kombi[.]/iu,
+      summary: "Kombi har två hytter med lyftanordning, rullstolar för våt miljö och en duschbrits.",
+    },
+    visitorDetails: [
+      { heading: "Till omklädningsrummen", pattern: /^Samtliga omklädningsrum är utrustade med skötbord[.]?$/iu,
+        summary: "Alla omklädningsrum har skötbord." },
+      { heading: "Till bassängrummet", pattern: /^Vid barnpoolområdet finns en gemensam bastu[.]?$/iu,
+        summary: "Vid barnpoolen finns en gemensam bastu." },
+    ],
   },
   "ljungsbro-fritidscenter": {
     url: medley + "/ljungsbro-fritidscenter/tillganglighetsinformation/",
@@ -164,6 +175,17 @@ const poolAccessibility = {
     heading: "Bassängerna",
     pattern: /Det finns en mobil lift från bassängkanten ner till bassängen\./iu,
     summary: "En mobil bassänglift går från bassängkanten ner i vattnet.",
+    changingRoom: {
+      heading: "Omklädningsrum, toaletter och duschar",
+      pattern: /(?:^| )I anläggningen finns ett specialomklädningsrum[.] De kan exempelvis användas av personer som har en ledsagare av motsatt kön[.] Det finns dock ingen dusch eller toalett där[.]/iu,
+      summary: "Det separata omklädningsrummet kan användas med en ledsagare av annat kön. Det har ingen dusch eller toalett.",
+    },
+    visitorDetails: [
+      { heading: "Omklädningsrum, toaletter och duschar", pattern: /^Automatiska dörröppnare till omklädningsrummen och ut till simhallen[.]$/iu,
+        summary: "Det finns automatiska dörröppnare till omklädningsrummen och simhallen." },
+      { heading: "Omklädningsrum, toaletter och duschar", pattern: /^RWC finns på duschavdelningen i herrarnas- och damernas omklädningsrum och även skötbord[.]$/iu,
+        summary: "Både herrarnas och damernas duschavdelning har tillgänglig toalett och skötbord." },
+    ],
   },
   nackenbadet: {
     url: medley + "/nackenbadet/tillganglighetsinformation-nacka-simhall/",
@@ -236,6 +258,12 @@ const poolAccessibility = {
         summary: "Det finns en tillgänglig toalett vid receptionen." },
       { heading: "Till omklädningsrummen", pattern: /^I omklädningsrummen finns skåp, och även hytter för dig som behöver byta om enskilt[.](?: |$)/u,
         summary: "Det finns hytter för enskilt ombyte." },
+      { heading: "Till omklädningsrummen", pattern: /Skötbord finns på WC i både herr- och damomklädningsrum[.]$/iu,
+        summary: "Skötbord finns på toaletten i både herrarnas och damernas omklädningsrum." },
+      { heading: "Till omklädningsrummen", pattern: /^Barnstolar finns i anslutning till duschrummen[.]/iu,
+        summary: "Barnstolar finns vid duschrummen." },
+      { heading: "Till omklädningsrummen", pattern: /I anslutning till herr- och damomklädningsrum finns duschrum och bastu[.]/iu,
+        summary: "Det finns bastu vid både herrarnas och damernas omklädningsrum." },
     ],
   },
   "taby-simhall": {
@@ -796,6 +824,12 @@ async function collectMedleyOpenSwim(venue, section, previous, fetchOfficial, tr
     if (venue.id === "solskiftesbadet") {
       const price = lines.find(line => /^\d{2,4} kronor per bad\/person \(2 timmar\)\./iu.test(line));
       if (price) section.notices.push({ text: price.match(/^\d{2,4} kronor per bad\/person \(2 timmar\)\./iu)[0], url });
+      if (lines.some(line => /^Barn är välkomna, en vuxen per barn[.]/iu.test(line))) {
+        section.notices.push({ text: "Vid öppet bad ska varje barn ha en vuxen med sig.", url });
+      }
+      if (lines.some(line => /^Aktiviteten ligger utanför vårt ordinarie utbud, och därför gäller kostnaden för öppet bad även dig som har medlemskap hos oss[.] Även ledsagare behöver betala för badet[.]$/iu.test(line))) {
+        section.notices.push({ text: "Även medlemmar och ledsagare betalar för öppet bad.", url });
+      }
     }
   } else if (!page && previous?.sources.booking?.url === url) {
     section.sources.booking = previous.sources.booking;
