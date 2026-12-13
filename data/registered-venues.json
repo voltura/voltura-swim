@@ -14076,6 +14076,18 @@
   },
   {
     "id": "arena-oskarshamn-simhall",
+    "amenitiesPages": [
+      {
+        "url": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/simskola/",
+        "selector": "p:contains('Babysim är en stund för dig och ditt barn')",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Babysim är en stund för dig och ditt barn att tillsammans upptäcka vattnet genom lek, sång och övningar[.]$"
+        }
+      }
+    ],
     "poolTemperatures": {
       "url": "https://www.oskarshamn.se/kultur-och-fritid/idrott-och-fritid/arena-oskarshamn/simhall/vara-bassanger/",
       "heading": "Träningsbassängen",
