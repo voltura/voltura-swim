@@ -2672,7 +2672,33 @@
       "prices": true,
       "heading": "Pris per person",
       "priceColumn": "Vuxen 18 +",
-      "priceRows": "^Bad"
+      "priceRows": "^Bad",
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://motenmedborgarportal.malmo.se/welcome-sv/namnder-styrelser/fritidsnamnden/mote-2026-11-24/agenda/prislista-2027-efter-aupdf?downloadMode=open#page=9",
+      "title": "Malmö stads badtaxa från januari 2027",
+      "advertisedAt": "https://motenmedborgarportal.malmo.se/committees/fritidsnamnden/mote-2026-11-24",
+      "format": "pdf",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 1,
+      "heading": "Ordinarie badentré för vuxen 18+",
+      "pdfTable": {
+        "page": 9,
+        "start": "Hylliebadet",
+        "end": "Bad gruppentré",
+        "labelX": [
+          111,
+          113
+        ],
+        "amountX": [
+          266,
+          269
+        ],
+        "labels": "^Entréavgift bad$",
+        "count": 1
+      }
     }
   ],
   "idre-simhall": [
@@ -4579,7 +4605,33 @@
         "Barn 4–11",
         "Barn 0–3"
       ],
-      "priceRows": "^Bad\\b"
+      "priceRows": "^Bad\\b",
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://motenmedborgarportal.malmo.se/welcome-sv/namnder-styrelser/fritidsnamnden/mote-2026-11-24/agenda/prislista-2027-efter-aupdf?downloadMode=open#page=10",
+      "title": "Malmö stads badtaxa från januari 2027",
+      "advertisedAt": "https://motenmedborgarportal.malmo.se/committees/fritidsnamnden/mote-2026-11-24",
+      "format": "pdf",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 1,
+      "heading": "Ordinarie badentré för vuxen 18+",
+      "pdfTable": {
+        "page": 10,
+        "start": "Oxievångsbadet",
+        "end": "Gruppentré bad",
+        "labelX": [
+          111,
+          113
+        ],
+        "amountX": [
+          298,
+          301
+        ],
+        "labels": "^Bad$",
+        "count": 1
+      }
     }
   ],
   "pajala-badhus": [
