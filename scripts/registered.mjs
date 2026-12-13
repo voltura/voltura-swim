@@ -59,6 +59,7 @@ import { alvstrandenNewYearClosure, collectOstersundTickets } from "./swedish-sp
 import { hagabadetHours } from "./hagabadet-hours.mjs";
 import { collectKalkPublicBookings } from "./kalk-spa-booking.mjs";
 import { collectOresundSpaVisit } from "./oresund-spa-visit.mjs";
+import { collectVannMaintenance } from "./vann-maintenance.mjs";
 import { collectGullringenHoliday, fetchGullringenOpening, gullringenReviewedOrdinary, gullringenOrdinaryResume } from "./gullringen-holiday-edition.mjs";
 import { cloudSpaSourceReader, collectCloudPoolFacts } from "./cloud-spa-pool-facts.mjs";
 import { collectCloudSpaDayVisit } from "./cloud-spa-day-visit.mjs";
@@ -18858,6 +18859,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           await refreshRegisteredVisitPages(facility.sections[0], previousSection, venue.visitPages, fetchOfficial, trySource, today);
         }
         await collectGullringenHoliday(facility.sections[0], previousSection, today, stamp, fetchOfficial, trySource);
+      }
+      if (facility && venue.id === "vann-spa") {
+        await collectVannMaintenance(facility.sections[0], previousSection, today, fetchOfficial, trySource);
       }
       if (facility && venue.id === "hogevall") {
         await collectHogevallHolidayDiving(facility.sections[0], previousSection, today, fetchOfficial, trySource);
