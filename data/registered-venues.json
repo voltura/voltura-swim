@@ -63714,7 +63714,8 @@
       {
         "name": "Inomhuspool",
         "kind": "leisure"
-      }
+      },
+      { "name": "Bubbelpool", "kind": "leisure" }
     ],
     "amenities": [
       "relaxArea"
