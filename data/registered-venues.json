@@ -14468,6 +14468,24 @@
     },
     "visitPages": [
       {
+        "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Besok-Oxievangsbadet/Nar-du-kommer-hit.html",
+        "title": "Betalning och hänglås",
+        "selector": "main h1",
+        "requiredText": "^När du kommer hit$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Ta med eget hänglås till skåp/värdeskåp eller köp ett i receptionen[.]$",
+            "text": "Ta med eget hänglås eller köp ett i receptionen."
+          },
+          {
+            "selector": "main p:contains('När du kommer till Oxievångsbadet')",
+            "pattern": "^När du kommer till Oxievångsbadet .* endast kan betala med kort eller swish hos oss[.]$",
+            "text": "Betala badentrén med kort eller Swish."
+          }
+        ]
+      },
+      {
         "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Besok-Oxievangsbadet/Badets-olika-delar.html",
         "title": "Badets olika delar",
         "selector": "main h1",
@@ -18829,6 +18847,29 @@
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
     "id": "simhallsbadet-malmo",
     "visitPages": [
+      {
+        "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Simhallsbadet.html",
+        "title": "Hänglås, månadskort och utpassering",
+        "selector": "main h1",
+        "requiredText": "^Simhallsbadet$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Ta med ett eget hänglås till ditt skåp i omklädningsrummen[.] Vi säljer inga hänglås på plats[.]$",
+            "text": "Ta med eget hänglås. Det säljs inte på plats."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Du kan endast köpa månadskortet på plats i receptionen[.] Vi tar emot Swish och kontanter[.]$",
+            "text": "Månadskortet köps i receptionen med Swish eller kontanter."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Klockan 13[.]00 ska alla besökare vara uppe ur bassängen[.] Klockan 13[.]30 stänger vi anläggningen för dagen och då behöver man ha lämnat anläggningen[.]$",
+            "text": "På ordinarie motionssimdagar ska du vara uppe ur bassängen kl. 13.00 och ha lämnat byggnaden senast kl. 13.30."
+          }
+        ]
+      },
       {
         "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Simhallsbadet/Bassanger.html",
         "title": "Bassänger och mått",
