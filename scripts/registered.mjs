@@ -2649,8 +2649,8 @@ function parseVaggaIndoor($, venue, source, today, calendar, prior) {
   const hours = schedules.map(spec => {
     const title = heading($, "^" + spec.title + "$");
     const week = emptyWeek();
-    for (const node of title.nextUntil("h2,h3", "p").toArray()) {
-      const row = lines($, node);
+    const rows = title.nextUntil("h2,h3", "p").toArray().map(node => lines($, node));
+    for (const row of rows) {
       const day = weekdays.indexOf(row[0]?.match(weekdayStart)?.[0].toLowerCase());
       if (day < 0) continue;
       if (spec.activity) {
@@ -2662,6 +2662,18 @@ function parseVaggaIndoor($, venue, source, today, calendar, prior) {
       }
     }
     if (week.includes(null)) throw new Error("Incomplete Väggabadet timetable: " + spec.title);
+    if (spec.label === "Motionssim" && edition[1].toLowerCase() === "hösten" &&
+        rows.filter(row => /^Tisdag\s+\*$/iu.test(row[0] ?? "")).length === 1) {
+      const printed = rows.flat().filter(line => /^\*\s+1 bana öppen\s+\d{2}[.:]\d{2}\s*[-–]\s*\d{2}[.:]\d{2}$/iu.test(line));
+      const range = printed.length === 1 ? clockRanges(printed[0])?.[0] : undefined;
+      if (range && week[1].filter(w => w.start <= range.start && w.end >= range.end).length === 1) {
+        week[1] = week[1].flatMap(w => w.start > range.start || w.end < range.end ? [w] : [
+          ...(range.start > w.start ? [{ ...w, end: range.start }] : []),
+          { ...range, note: "En bana öppen för motionssim" },
+          ...(range.end < w.end ? [{ ...w, start: range.end }] : []),
+        ]);
+      }
+    }
     return { ...makeGroup(spec, week, source), ...validity };
   });
   const holidayTitle = heading($, "^Avvikande tider$");
