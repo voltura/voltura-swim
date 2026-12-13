@@ -45398,7 +45398,44 @@
   },
   {
     "id": "smadalaro-gard-spa",
+    "hoursUrl": "https://www.smadalarogard.se/spa/",
+    "hoursCalendarUrl": "https://www.smadalarogard.se/spa/dagspa/",
+    "groups": [{"kind":"swim","label":"Spa"}],
+    "spaDayHours": {
+      "selector": ".highlight-block__content:has(h2:contains('Öppettider & kontakt för vårt spa'))",
+      "match": "Öppettider & kontakt för vårt spa",
+      "publicBooking": true,
+      "publicBookingProof": {
+        "selector": "main p",
+        "marker": "Hos oss på Smådalarö Gård Spa behöver du inte vara en övernattande gäst"
+      },
+      "week": [
+        {
+          "from": 0,
+          "to": 4,
+          "pattern": "^Entré till spa bokas med slottider om tre timmar:\\n(\\d{1,2}[.:]\\d{2}[-–]\\d{1,2}[.:]\\d{2})\\n(\\d{1,2}[.:]\\d{2}[-–]\\d{1,2}[.:]\\d{2})\\n(\\d{1,2}[.:]\\d{2}[-–]\\d{1,2}[.:]\\d{2})\\n(\\d{1,2}[.:]\\d{2}[-–]\\d{1,2}[.:]\\d{2})\\n\\*På lördagar kan daggäster endast boka \\1, övriga tider är reserverade för våra hotellgäster\\.$"
+        },
+        {
+          "from": 5,
+          "to": 5,
+          "pattern": "^Entré till spa bokas med slottider om tre timmar:\\n(\\d{1,2}[.:]\\d{2}[-–]\\d{1,2}[.:]\\d{2})\\n\\d{1,2}[.:]\\d{2}[-–]\\d{1,2}[.:]\\d{2}\\n\\d{1,2}[.:]\\d{2}[-–]\\d{1,2}[.:]\\d{2}\\n\\d{1,2}[.:]\\d{2}[-–]\\d{1,2}[.:]\\d{2}\\n\\*På lördagar kan daggäster endast boka \\1, övriga tider är reserverade för våra hotellgäster\\.$"
+        },
+        {
+          "from": 6,
+          "to": 6,
+          "pattern": "^Entré till spa bokas med slottider om tre timmar:\\n(\\d{1,2}[.:]\\d{2}[-–]\\d{1,2}[.:]\\d{2})\\n(\\d{1,2}[.:]\\d{2}[-–]\\d{1,2}[.:]\\d{2})\\n(\\d{1,2}[.:]\\d{2}[-–]\\d{1,2}[.:]\\d{2})\\n(\\d{1,2}[.:]\\d{2}[-–]\\d{1,2}[.:]\\d{2})\\n\\*På lördagar kan daggäster endast boka \\1, övriga tider är reserverade för våra hotellgäster\\.$"
+        }
+      ]
+    },
     "spaAmenityPages": [
+      {
+        "url": "https://www.smadalarogard.se/spa/dagspa/",
+        "selector": "main p:has(a[href='https://sabis.goactivebooking.com/service-categories/19'])",
+        "keys": ["classes"],
+        "evidence": {
+          "classes": "boka in dig på vår söndagsyoga[.]$"
+        }
+      },
       {
         "url": "https://www.smadalarogard.se/spa/dagspa/",
         "keys": ["hotTub"],
@@ -45417,11 +45454,11 @@
     "name": "Smådalarö Gård Spa",
     "operator": "Smådalarö Gård",
     "municipalityCode": "0136",
-    "format": "factsOnly",
+    "format": "spaDayHours",
     "url": "https://www.smadalarogard.se/spa/dagspa/",
     "factsUrl": "https://www.smadalarogard.se/spa/",
     "contactUrl": "https://www.smadalarogard.se/hotellet/kontakt-hitta-hit/",
-    "requiredSourceHeading": "Dagspa i Stockholms skärgård",
+    "requiredSourceHeading": "Spa i Stockholms Skärgård",
     "requiredText": "Hos oss på Smådalarö Gård Spa behöver du inte vara en övernattande gäst",
     "environment": "mixed",
     "address": "Smådalarövägen 100",
@@ -49019,7 +49056,59 @@
   },
   {
     "id": "froso-park-spa",
+    "visitPages": [
+      {
+        "url": "https://frosoparkhotel.try.be/items/67b841c0a71bfaaa1506ef47/dagspa",
+        "linkedFrom": "https://frosoparkhotel.try.be/offerings/categories/68edf4c90f5127f1e205fd96/spaentr%C3%A9",
+        "title": "Ordinarie dagspa",
+        "selector": "h1",
+        "requiredText": "^Dagspa$",
+        "rules": [
+          {
+            "selector": "body:has(span:contains(\"Lasts 4 hours\")) span.text-xl.font-medium.text-gray-800",
+            "pattern": "^SEK 365[.]00$",
+            "text": "Dagspa för gäster från 13 år: fyra timmar från 365 kr. Kontrollera lediga tider och slutpris."
+          }
+        ]
+      },
+      {
+        "url": "https://frosoparkhotel.try.be/items/69ce59b9c4d131b1e3057e0c/dagspa-barn-6-12-ar",
+        "linkedFrom": "https://frosoparkhotel.try.be/offerings/categories/68edf4c90f5127f1e205fd96/spaentr%C3%A9",
+        "title": "Dagspa för barn",
+        "selector": "h1",
+        "requiredText": "^Dagspa [|] Barn 6-12 år$",
+        "rules": [
+          {
+            "selector": "body:has(span:contains(\"Lasts 2 hours\")) span.text-xl.font-medium.text-gray-800",
+            "pattern": "^SEK 225[.]00$",
+            "text": "Dagspa för barn 6–12 år: två timmar för 225 kr; vuxen följer med."
+          }
+        ]
+      },
+      {
+        "url": "https://frosoparkhotel.try.be/items/69ce5a69bb0602097408fd56/dagspa-helg-lov-barn-6-12-ar",
+        "linkedFrom": "https://frosoparkhotel.try.be/offerings/categories/68edf4c90f5127f1e205fd96/spaentr%C3%A9",
+        "title": "Dagspa för barn på helg och lov",
+        "selector": "h1",
+        "requiredText": "^Dagspa Helg & Lov [|] Barn 6-12 år$",
+        "rules": [
+          {
+            "selector": "body:has(span:contains(\"Lasts 4 hours\")) span.text-xl.font-medium.text-gray-800",
+            "pattern": "^SEK 265[.]00$",
+            "text": "Dagspa för barn 6–12 år på helg och lov: fyra timmar för 265 kr; vuxen följer med."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
+      {
+        "url": "https://www.frosoparkhotel.se/spa/",
+        "selector": "main p:contains('Mat i spa finns att beställa')",
+        "keys": ["cafe"],
+        "evidence": {
+          "cafe": "^Mat i spa finns att beställa från Restaurang Frösö Parks spameny[.]"
+        }
+      },
       {
         "url": "https://www.frosoparkhotel.se/spa/fornimmelser/",
         "keys": [
@@ -51353,6 +51442,14 @@
       }
     ],
     "spaAmenityPages": [
+      {
+        "url": "https://novapark.se/water-lounge/",
+        "selector": "main p:contains('barnfri spaavdelning')",
+        "keys": ["babysim"],
+        "unavailableEvidence": {
+          "babysim": "^Ja, Water Lounge på Nova Park har en åldersgräns på 18 år och är en barnfri spaavdelning[.] Åldersgränsen gäller alla spapaket, inklusive After Work Spa, Sunday Daytime, Saturday Evening samt samtliga weekendpaket[.]$"
+        }
+      },
       {
         "url": "https://novapark.se/hotellparm/",
         "selector": "#rank-math-faq .rank-math-list-item:has(>h3:contains(\"WATER LOUNGE\")) .rank-math-answer p",

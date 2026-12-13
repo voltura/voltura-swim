@@ -245,7 +245,16 @@ function parseSpaDayHours($, venue, source, today, accessPage) {
   if (venue.spaDayHours.publicBooking) {
     if (!venue.reservationOnly || walkInPattern || !match) throw new Error("Missing guarded public booking policy");
     const booked = intervals => intervals?.map(interval => ({ ...interval, restricted: true, publicBookable: true })) ?? null;
-    for (const group of hours) group.week = group.week.map(booked);
+    for (const group of hours) {
+      group.week = group.week.map(booked);
+      if (venue.id === "smadalaro-gard-spa") {
+        if (group.week.some((day, weekday) => day?.length !== (weekday === 5 ? 1 : 4) ||
+          day.some((slot, i) => slot.end - slot.start !== 180 || i > 0 && day[i - 1].end > slot.start))) {
+          throw new Error("Unrecognized Smådalarö public spa slots");
+        }
+        group.bookingSlots = true;
+      }
+    }
     for (const exception of exceptions) exception.intervals = booked(exception.intervals);
   }
   return { hours, exceptions, holidays, reservationOnly };

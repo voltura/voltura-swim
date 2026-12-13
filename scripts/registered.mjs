@@ -54,6 +54,7 @@ import { alvstrandenNewYearClosure, collectOstersundTickets } from "./swedish-sp
 import { hagabadetHours } from "./hagabadet-hours.mjs";
 import { collectKalkPublicBookings } from "./kalk-spa-booking.mjs";
 import { collectOresundSpaVisit } from "./oresund-spa-visit.mjs";
+import { collectGullringenHoliday } from "./gullringen-holiday-edition.mjs";
 import { parseAquaFamily } from "./swedish-family-booking.mjs";
 import { senseSpaVisit } from "./swedish-sense-prices.mjs";
 import { parseMossbyPasses } from "./swedish-mossbylund-passes.mjs";
@@ -18666,6 +18667,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       if (facility && venue.id === "quality-hotel-oresund-rooftop-spa") {
         await collectOresundSpaVisit(facility.sections[0], previousSection, fetchOfficial, trySource);
+      }
+      if (facility && venue.id === "gullringens-simhall") {
+        await collectGullringenHoliday(facility.sections[0], previousSection, today, stamp, fetchOfficial, trySource);
       }
       if (facility && venue.format === "almungeEvents") {
         const [section] = facility.sections;
