@@ -34024,7 +34024,8 @@
     "pools": [
       { "name": "25-metersbassäng", "kind": "lap", "length": 25, "temperature": [27, 27] },
       { "name": "Barnbassäng", "kind": "leisure" },
-      { "name": "Varmbassänger", "kind": "teaching", "quantity": 2, "temperature": [34, 34] }
+      { "name": "Varmbassänger", "kind": "teaching", "quantity": 2, "temperature": [34, 34] },
+      { "name": "Bubbelpool", "kind": "leisure", "temperature": [38, 38] }
     ],
     "amenities": ["sauna", "hotTub", "classes"],
     "photoSources": [{
