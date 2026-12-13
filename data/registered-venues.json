@@ -53011,6 +53011,42 @@
   },
   {
     "id": "akerblads-spa",
+    "amenitiesPages": [{
+      "url": "https://akerblads.se/static/acd1e7905764afc6b34dcd2590674cff/Rumsmapp-2026.pdf#page=3",
+      "pdfPage": 3,
+      "keys": ["cafe"],
+      "evidence": {
+        "cafe": "bar i loungen där drycker och snacks serveras dagligen, och mellan kl[.]12[.]00-17[.]00 serveras lättare rätter[.]"
+      }
+    }],
+    "visitPages": [{
+      "url": "https://akerblads.se/spa/spa-paket-utan-logi/",
+      "title": "Pris för spaentré utan logi",
+      "selector": "main h1",
+      "requiredText": "^Spa-paket utan logi$",
+      "rules": [
+        {
+          "selector": "main h3:contains('Entré till Spa') + p + p + ul > li",
+          "pattern": "^måndag-fredag 295-/person$",
+          "text": "Spaentré utan logi måndag–fredag: 295 kr per person."
+        },
+        {
+          "selector": "main h3:contains('Entré till Spa') + p + p + ul > li",
+          "pattern": "^lördag & söndag 495:-/person$",
+          "text": "Spaentré utan logi lördag och söndag: 495 kr per person."
+        },
+        {
+          "selector": "main h3:contains('Entré till Spa') + p + p + ul > li",
+          "pattern": "^röda dagar 495:-/person$",
+          "text": "Spaentré utan logi på röda dagar: 495 kr per person."
+        },
+        {
+          "selector": "main h3:contains('Entré till Spa') + p + p + ul > li",
+          "pattern": "^150:-/barn upp till 15år[.]$",
+          "text": "Spaentré för barn upp till 15 år: 150 kr."
+        }
+      ]
+    }],
     "spaAmenityPages": [
       {
         "url": "https://akerblads.se/spa/spa-paket-utan-logi/",
@@ -60117,6 +60153,14 @@
   },
   {
     "id": "hotel-corallen-pool-club",
+    "spaAmenityPages": [{
+      "url": "https://www.hotelcorallen.se/relax-lk",
+      "selector": ".article-dynamic-template-content > p:contains('dryck och enklare snacks')",
+      "keys": ["cafe"],
+      "evidence": {
+        "cafe": "^I anslutning till vår relax i Oskarshamn finns även lounge och bar där du kan beställa dryck och enklare snacks[.]"
+      }
+    }],
     "name": "Hotel Corallen – Pool Club",
     "hotel": "Hotel Corallen",
     "operator": "Hotel Corallen",
@@ -60129,7 +60173,9 @@
       }
     ],
     "spaDayHours": {
-      "selector": "p:has(em:contains('Öppettider:'))",
+      "selector": "p:has(em:contains('Öppettider:')), .article-dynamic-template-content > p:has(> strong:contains('Bor du inte på hotellet?'))",
+      "match": "Då kan ni boka in några timmar i vår Pool Club.",
+      "publicBooking": true,
       "week": [
         {
           "from": 0,
