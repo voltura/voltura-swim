@@ -3347,6 +3347,20 @@
       "prices": true,
       "format": "medley",
       "heading": "BadEntré alla tider"
+    },
+    {
+      "url": "https://www.medley.se/centralbadet/priser/",
+      "title": "Vardagsbad före 15, ej lov, helger eller sommar",
+      "prices": true,
+      "format": "medley",
+      "heading": "Bad vard. före kl 15 (Gäller ej lov/helger/sommar)"
+    },
+    {
+      "url": "https://www.medley.se/centralbadet/priser/",
+      "title": "Träning, bad och relax",
+      "prices": true,
+      "format": "medley",
+      "heading": "Träning inkl. bad"
     }
   ],
   "medley-fjaras-simhall": [
@@ -5686,6 +5700,9 @@
       "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/valbobadet/valbobadet-oppettider/",
       "title": "Priser och badentré",
       "heading": "Priser",
+      "priceColumn": "Pris dagsbiljett",
+      "labelColumn": "Ålder",
+      "priceRows": "^(?:Barn|Ungdom|Vuxen|Studerande|Pensionär)",
       "prices": true
     }
   ],

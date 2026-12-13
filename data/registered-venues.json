@@ -1213,7 +1213,19 @@
         }
       }
     ],
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/njurundahallen",
+        "title": "Relaxentré på Njurundahallen",
+        "selector": "main h1, main p, main li",
+        "requiredText": "^Njurundahallen$",
+        "rules": [
+          {
+            "pattern": "^Relax inklusive bad: 80 kronor[.]$",
+            "text": "Relax inklusive bad kostar 80 kr. Ordinarie badentré säljs separat."
+          }
+        ]
+      },{
       "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/njurundahallen",
       "title": "Tillgänglighet i Njurundahallen",
       "rules": [{
@@ -2322,6 +2334,18 @@
       }
     },
     "visitPages": [
+      {
+        "url": "https://himlabadet.se/relax/",
+        "title": "Entré till relaxen",
+        "selector": "main h1, main h2, main h3, main p",
+        "requiredText": "^Boka Relax$",
+        "rules": [
+          {
+            "pattern": "^Kom spontant eller boka ditt besök[.] För att vara säker på att få plats rekommenderar vi att du bokar din plats via vårt bokningsformulär[.]$",
+            "text": "Du kan besöka relaxen utan bokning i mån av plats. Förbokning rekommenderas."
+          }
+        ]
+      },
       {
         "url": "https://himlabadet.se/om-oss/tillganglighet/",
         "title": "Tillgänglighet på Himlabadet",
@@ -9325,7 +9349,19 @@
     },
     "name": "Gottsundabadet",
     "operator": "Uppsala kommun arenor och fastigheter AB",
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://gottsundabadet.se/bad/priser/",
+        "title": "Barn och säkerhet på Gottsundabadet",
+        "selector": "main h1, main p, main li",
+        "requiredText": "^Bad$",
+        "rules": [
+          {
+            "pattern": "^Barn och ungdomar utan sällskap av vuxen medföljare ska ha fyllt 12 år, kunna simma samt kunna tillgodogöra sig gällande säkerhetsinstruktioner[.].*Max 3 barn under 12 år per vuxen medföljande tillåts[.].*Även icke badande betalar entréavgift[.]",
+            "text": "Barn från 12 år får bada själva om de kan simma och förstå säkerhetsreglerna. Annars krävs en ombytt, simkunnig vuxen (18+) under hela besöket, högst tre barn under 12 år per vuxen. Även den som inte badar betalar entré."
+          }
+        ]
+      },{
       "url": "https://gottsundabadet.se/bad/",
       "title": "Inför ditt besök",
       "rules": [{
@@ -16956,6 +16992,20 @@
   },
   {
     "id": "fyrishov",
+    "visitPages": [
+      {
+        "url": "https://fyrishov.se/infor-besoket/oppettider/",
+        "title": "Badkort under renoveringen",
+        "selector": "main h1, main p, main li",
+        "requiredText": "^Kunder med giltiga kort på Fyrishov har möjlighet att använda sitt kort på både Gottsundabadet och Uppsala simarena under kortets giltighetstid[.]",
+        "rules": [
+          {
+            "pattern": "^Kunder med giltiga kort på Fyrishov har möjlighet att använda sitt kort på både Gottsundabadet och Uppsala simarena under kortets giltighetstid[.]",
+            "text": "Giltiga Fyrishovkort kan användas på Gottsundabadet och Uppsala simarena under kortets giltighetstid. Uppsala simarena har begränsade öppettider för allmänheten."
+          }
+        ]
+      }
+    ],
     "photoSources": [
       {
         "url": "https://fyrishov.se/bad/",
@@ -25802,7 +25852,19 @@
         }
       }
     },
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://www.skovde.se/uppleva-gora/fritidsaktiviteter/billingebadet",
+        "title": "Publicerade sommarpriser",
+        "selector": "main h1, main p, main li",
+        "requiredText": "^Billingebadet$",
+        "rules": [
+          {
+            "pattern": "^12 år och uppåt: 60 kronor$",
+            "text": "Sidan anger 60 kr per besök från 12 år. Kontrollera priset inför den nya sommarsäsongen."
+          }
+        ]
+      },{
       "url": "https://www.skovde.se/uppleva-gora/fritidsaktiviteter/billingebadet",
       "title": "Entré och badregler på Billingebadet",
       "rules": [{
@@ -35264,6 +35326,18 @@
       }
     },
     "visitPages": [
+      {
+        "url": "https://rimnersbadet.se/rimnersbadet/torrbastu-och-omkladning.html",
+        "title": "Torrbastu och omklädning",
+        "selector": "main h1, main p, main li",
+        "requiredText": "^Torrbastu och omklädning$",
+        "rules": [
+          {
+            "pattern": "^Bastu finns i anslutning till omklädningsrummen dam, herr, B och C[.] Bastun är en torrbastu och håller ca 85 grader[.]$",
+            "text": "Omklädningsrummen dam, herr, B och C har torrbastu (cirka 85 °C)."
+          }
+        ]
+      },
       {
         "url": "https://rimnersbadet.se/aktiviteter.html",
         "title": "Vattengymnastik på Rimnersbadet",
