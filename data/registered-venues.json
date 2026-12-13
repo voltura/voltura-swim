@@ -13375,6 +13375,20 @@
         "Multibassäng": "Den höj- och sänkbara bassängen håller"
       }
     },
+    "visitPages": [{
+      "url": "https://www.tidaholm.se/upplevaochgora/badhusetforshallen/relaxavdelning.1168.html",
+      "title": "Åldersgräns och familjetider i relaxen",
+      "selector": "p:contains('Relaxavdelningen har en åldersgräns på 18 år')",
+      "requiredText": "^Relaxavdelningen har en åldersgräns på 18 år[.] På onsdagar och lördagar är det tillåtet för barn under 18 år att vara i relaxen tillsammans med vuxen[.]$",
+      "rules": [
+        {
+          "selector": "p:contains('Onsdag* kl. 11-17'),p:contains('Lördag* kl. 10-14'),li:contains('Onsdag* kl. 11-17'),li:contains('Lördag* kl. 10-14'),td:contains('Onsdag* kl. 11-17'),td:contains('Lördag* kl. 10-14')",
+          "lineCount": 2,
+          "pattern": "^Onsdag\\* kl[.] 11-17 Lördag\\* kl[.] 10-14$",
+          "text": "Relaxen har normalt 18-årsgräns. Barn får vara där med en vuxen på onsdagar 11–17 och lördagar 10–14."
+        }
+      ]
+    }],
     "name": "Badhuset Forshallen",
     "municipalityCode": "1498",
     "operator": "Tidaholms kommun",
@@ -59700,6 +59714,16 @@
       "valueOnly": true
     },
     "visitPages": [{
+      "url": "https://akersberg.se/bokningsvillkor/",
+      "title": "Ordinarie åldersgräns i Andrum Spa",
+      "rules": [
+        {
+          "selector": "p:contains('åldersgränsen för besök i Andrum Spa')",
+          "pattern": "^18 år är åldersgränsen för besök i Andrum Spa, medan den är 14 år i målsmans sällskap[.]",
+          "text": "Ordinarie åldersgräns på Andrum Spa är 18 år, eller 14 år med målsman. Se särskilda tider om du bokar ett barnpass."
+        }
+      ]
+    }, {
       "url": "https://akersberg.se/andrum/",
       "title": "Bokningsvillkor för Andrum Spa",
       "selector": "main h1",
