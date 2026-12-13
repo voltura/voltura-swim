@@ -89,6 +89,7 @@ import { collectVannMaintenance } from "./vann-maintenance.mjs";
 import { collectHannabadetHoliday } from "./hannabadet-holiday.mjs";
 import { collectFlenHolidayHours } from "./flen-holiday-hours.mjs";
 import { mergeSundbybergHolidayRows } from "./sundbyberg-holiday-hours.mjs";
+import { collectSavarSchoolBreaks } from "./savar-school-holiday-hours.mjs";
 import { parseHoglandPackages } from "./hogland-wellness.mjs";
 import { collectAlftaClosure } from "./alfta-public-closure.mjs";
 import { collectGullringenHoliday, fetchGullringenOpening, gullringenReviewedOrdinary, gullringenOrdinaryResume } from "./gullringen-holiday-edition.mjs";
@@ -19930,7 +19931,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             return parsed;
           }) : undefined]);
         if (venue.format === "almungeEvents") almungeIndex = hoursCalendar ?? null;
-        if (venue.id === "hannabadet" || venue.id === "flens-simhall") supplementalOpeningPage = openingHtml;
+        if (["hannabadet", "flens-simhall", "savar-simhall"].includes(venue.id)) supplementalOpeningPage = openingHtml;
         const prior = fallback?.sections[0];
         const previouslyFetchedHours = prior?.sources.hours?.url === hours && prior.sources.hours.checkedAt;
         if (!openingHtml && venue.hoursOptional && prior?.hours.length
@@ -20317,6 +20318,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       if (facility && venue.id === "sjoparksbadet") {
         await collectGallivareEpiphany(facility.sections[0], previousSection, today, stamp, fetchOfficial, trySource);
+      }
+      if (facility && venue.id === "savar-simhall") {
+        await collectSavarSchoolBreaks(facility.sections[0], previousSection, supplementalOpeningPage, today, stamp, fetchOfficial, trySource);
       }
       if (facility && venue.id === "alfta-sim-och-sporthall") {
         await collectAlftaClosure(facility.sections[0], previousSection, today, stamp, fetchOfficial, trySource);
