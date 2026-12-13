@@ -36251,6 +36251,30 @@
   },
   {
     "id": "halleviksbadet",
+    "visitPages": [
+      {
+        "url": "https://solvesborg.se/uppleva-och-gora/friluftsliv/badplatser/utomhusbassanger.html",
+        "title": "Värdeskåp och hänglås",
+        "selector": ".pagecontent p",
+        "rules": [
+          {
+            "pattern": "Det finns värdeskåp i omklädningsrummen, dock måste du ha med ett eget hänglås[.]",
+            "text": "Det finns värdeskåp i omklädningsrummen. Ta med eget hänglås."
+          }
+        ]
+      },
+      {
+        "url": "https://www.halleviksbadet.se/",
+        "title": "Rutschbana för små barn",
+        "selector": "li",
+        "rules": [
+          {
+            "pattern": "^1 vattenrutschbana för små barn$",
+            "text": "Det finns en separat vattenrutschbana för små barn."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://solvesborg.se/uppleva-och-gora/friluftsliv/badplatser/utomhusbassanger.html",
       "selector": ".pagecontent p:contains('Här finns också stora ytor att leka på')",
@@ -36270,8 +36294,8 @@
     "location": [56.012377, 14.7135306],
     "contact": { "phone": "0456-572 50", "email": "info@halleviksbadet.se" },
     "pools": [
-      { "name": "50-metersbassäng", "kind": "lap", "length": 50, "temperature": [26, 26] },
-      { "name": "Mellanbassäng", "kind": "leisure", "temperature": [26, 26] },
+      { "name": "50-metersbassäng", "width": 17.5, "kind": "lap", "length": 50, "temperature": [26, 26] },
+      { "name": "Mellanbassäng", "depth": [0.8, 0.8], "kind": "leisure", "temperature": [26, 26] },
       { "name": "Plaskbassäng", "kind": "leisure", "temperature": [26, 26] }
     ],
     "amenities": ["sauna"],
