@@ -1519,8 +1519,9 @@ async function collectHarjagersbadetMultibassanger(venue, section, prior, facts,
   if (evidence && !evidence.inventory && !facts && sourcedBefore) {
     // When the ordinary facts page is unavailable, the caller copies prior pools. A successful
     // authoritative guide can retract only these two identifiable guide-only inventory items.
+    const before = section.pools.length;
     section.pools = section.pools.filter(pool => !names.includes(pool.name) || Object.keys(pool).length !== 1);
-    if (section.poolCount !== undefined) section.poolCount = section.pools.length;
+    if (section.poolCount !== undefined) section.poolCount = Math.max(section.pools.length, section.poolCount - (before - section.pools.length));
   }
   const existing = section.pools.some(pool => /\bmultibassäng/iu.test(pool.name));
   if (!existing) {

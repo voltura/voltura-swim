@@ -643,12 +643,12 @@ test("Harjagersbadet collects two named multipools but never publishes them as p
   }, previous, checkedAt, date);
   const original = await refresh("valid");
   const section = original.venues[0].sections[0];
-  const picks = v => v.venues[0].sections[0].pools.filter(pool => /^Multibassäng/u.test(pool.name));
+  const picks = v => v.venues[0].sections[0].pools.filter(pool => pool.name.startsWith("Multibassäng"));
   const previous = { facilities: original.venues };
   assert.deepEqual(picks(original), [{ name: "Multibassäng 1" }, { name: "Multibassäng 2" }]);
   assert.deepEqual(picks(await refresh("wrong")), []);
   assert.deepEqual(picks(await refresh("changed", previous)), []);
   assert.deepEqual(picks(await refresh("down", previous)), picks(original));
   assert.deepEqual(section.hours, (await refresh("wrong")).venues[0].sections[0].hours);
-  assert.ok(!section.hours.some(group => /^Multibassäng/u.test(group.label)));
+  assert.ok(!section.hours.some(group => group.label.startsWith("Multibassäng")));
 });
