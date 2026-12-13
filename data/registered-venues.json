@@ -6341,6 +6341,16 @@
         "title": "Entré för medföljande assistent",
         "rules": [
           {
+            "heading": "När kan barn börja bada själv utan vuxen?",
+            "pattern": "^Barn under 10 år samt icke simkunniga oavsett ålder måste alltid ha sällskap av en vuxen person[.] För att barn ska få bada själv i simhallarna ska de klara ett simprov[.] Barnet ska, i en följd, simma 100 meter bröstsim och 50 meter ryggsim utan att påvisa allt för stor trötthet[.] Barnet ska även under det pågående kalenderåret ha fyllt eller fyller 10 år[.]$",
+            "text": "Barn får bada utan vuxen från kalenderåret de fyller 10 om de klarar 100 m bröstsim och 50 m ryggsim i följd. Icke simkunniga ska ha en vuxen med sig oavsett ålder."
+          },
+          {
+            "heading": "Varför kan jag inte betala med kontanter?",
+            "pattern": "^Av bland annat säkerhetsskäl är alla simhallar i Piteå kommun kontantfria[.] Det går bra att betala med swish eller med kort, eller köpa entrébiljett/årskort direkt via vår webshop[.]$",
+            "text": "Betala med Swish, kort eller i webbutiken. Kontanter tas inte emot."
+          },
+          {
             "heading": "Måste jag som medföljande assistent betala inträde?",
             "pattern": "^Nej\\. Endast brukaren betalar\\. Assistenter följer med gratis\\.$",
             "text": "Medföljande assistenter går in gratis. Brukaren betalar entré."
@@ -6497,7 +6507,17 @@
     "visitPages": [{
       "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/munksunds-simhall/fragor-och-svar/",
       "title": "Entré för medföljande assistent",
-      "rules": [{
+      "rules": [
+          {
+            "heading": "När kan barn börja bada själv utan vuxen?",
+            "pattern": "^Barn under 10 år samt icke simkunniga oavsett ålder måste alltid ha sällskap av en vuxen person[.] För att barn ska få bada själv i simhallarna ska de klara ett simprov[.] Barnet ska, i en följd, simma 100 meter bröstsim och 50 meter ryggsim utan att påvisa allt för stor trötthet[.] Barnet ska även under det pågående kalenderåret ha fyllt eller fyller 10 år[.]$",
+            "text": "Barn får bada utan vuxen från kalenderåret de fyller 10 om de klarar 100 m bröstsim och 50 m ryggsim i följd. Icke simkunniga ska ha en vuxen med sig oavsett ålder."
+          },
+          {
+            "heading": "Varför kan jag inte betala med kontanter?",
+            "pattern": "^Av bland annat säkerhetsskäl är alla simhallar i Piteå kommun kontantfria[.] Det går bra att betala med swish eller med kort, eller köpa entrébiljett/årskort direkt via vår webshop[.]$",
+            "text": "Betala med Swish, kort eller i webbutiken. Kontanter tas inte emot."
+          },{
         "heading": "Måste jag som medföljande assistent betala inträde?",
         "pattern": "^Nej\\. Endast brukaren betalar\\. Assistenter följer med gratis\\.$",
         "text": "Medföljande assistenter går in gratis. Brukaren betalar entré."
@@ -6565,7 +6585,17 @@
     "visitPages": [{
       "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/hortlax-simhall/fragor-och-svar/",
       "title": "Entré för medföljande assistent",
-      "rules": [{
+      "rules": [
+          {
+            "heading": "När kan barn börja bada själv utan vuxen?",
+            "pattern": "^Barn under 10 år samt icke simkunniga oavsett ålder måste alltid ha sällskap av en vuxen person[.] För att barn ska få bada själv i simhallarna ska de klara ett simprov[.] Barnet ska, i en följd, simma 100 meter bröstsim och 50 meter ryggsim utan att påvisa allt för stor trötthet[.] Barnet ska även under det pågående kalenderåret ha fyllt eller fyller 10 år[.]$",
+            "text": "Barn får bada utan vuxen från kalenderåret de fyller 10 om de klarar 100 m bröstsim och 50 m ryggsim i följd. Icke simkunniga ska ha en vuxen med sig oavsett ålder."
+          },
+          {
+            "heading": "Varför kan jag inte betala med kontanter?",
+            "pattern": "^Av bland annat säkerhetsskäl är alla simhallar i Piteå kommun kontantfria[.] Det går bra att betala med swish eller med kort, eller köpa entrébiljett/årskort direkt via vår webshop[.]$",
+            "text": "Betala med Swish, kort eller i webbutiken. Kontanter tas inte emot."
+          },{
         "heading": "Måste jag som medföljande assistent betala inträde?",
         "pattern": "^Nej\\. Endast brukaren betalar\\. Assistenter följer med gratis\\.$",
         "text": "Medföljande assistenter går in gratis. Brukaren betalar entré."
