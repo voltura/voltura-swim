@@ -16423,6 +16423,37 @@
   },
   {
     "id": "ostra-simhall-jokkmokk",
+    "visitPages": [
+      {
+        "url": "https://www.jokkmokk.se/kultur-och-fritid/boka-idrotts-och-fritidsanlaeggningar/",
+        "title": "Hyr Östra simhall",
+        "selector": "main .text-block p:has(> strong:contains(\"Priser Östra sport- och simhall\"))",
+        "requiredText": "^Priser Östra sport- och simhall$",
+        "rules": [
+          {
+            "selector": "main .text-block p:has(> strong:contains(\"Priser Östra sport- och simhall\")) + ul li",
+            "pattern": "^Övriga ideella föreningar och privatpersoner 200 kr/timme$",
+            "text": "Privatpersoner och övriga ideella föreningar kan hyra hela Östra simhall för 200 kr per timme."
+          },
+          {
+            "selector": "main p:contains(\"För att hyra simhallen på Östra\")",
+            "pattern": "För att hyra simhallen på Östra krävs det att en ansvarig ledare har gått en livräddningskurs",
+            "text": "Vid hyra av Östra simhall krävs en ansvarig ledare som har gått en livräddningskurs."
+          }
+        ]
+      },
+      {
+        "url": "https://www.jokkmokk.se/kultur-och-fritid/allmaent-bad-oestra-simhall/",
+        "title": "Årskort för allmänt bad",
+        "selector": "main p",
+        "rules": [
+          {
+            "pattern": "Årskort för vuxen kan köpas för 800 kronor[.] Årskort säljs vid infocenter/kommunhusets reception",
+            "text": "Årskort för vuxna kostar 800 kr och köps på kommunens infocenter."
+          }
+        ]
+      }
+    ],
     "name": "Östra simhall",
     "municipalityCode": "2510",
     "operator": "Jokkmokks kommun",
@@ -60152,6 +60183,24 @@
     ],
     "visitPages": [
       {
+        "url": "https://hallstaberget.se/faq/",
+        "title": "Betalning och särskilda spaområden",
+        "selector": ".jet-toggle__label-text",
+        "requiredText": "^Tar ni emot kontanter\\?$",
+        "rules": [
+          {
+            "selector": ".jet-accordion__item:has(.jet-toggle__label-text:contains(\"Tar ni emot kontanter?\")) .jet-toggle__content-inner p",
+            "pattern": "^Nej, vi är ett kontantfritt hotell[.]$",
+            "text": "Hotellet är kontantfritt."
+          },
+          {
+            "selector": ".jet-accordion__item:has(.jet-toggle__label-text:contains(\"Vad är er Spa & Relax?\")) .jet-toggle__content-inner p",
+            "pattern": "spaupplevelse ingår även Zaltarium, upplevelseduschar och infrabastu",
+            "text": "I spaet finns Zaltarium, upplevelseduschar och infrabastu."
+          }
+        ]
+      },
+      {
         "url": "https://hallstaberget.se/spa/",
         "title": "Förbokning och plats i spaet",
         "rules": [
@@ -67182,6 +67231,19 @@
   },
   {
     "id": "camp-ripan-aurora-spa",
+    "visitPages": [
+      {
+        "url": "https://ripan.se/boende/hotellstuga-handikappanpassad/",
+        "title": "Bastutyper på Aurora Spa",
+        "selector": "main .entry-content p:contains(\"Upplevelsen på Aurora Spa består\")",
+        "rules": [
+          {
+            "pattern": "aromabastu.*mineralbastu.*ångbastu",
+            "text": "Aurora Spa har aromabastu, mineralbastu och ångbastu."
+          }
+        ]
+      }
+    ],
     "name": "Aurora Spa – Camp Ripan",
     "hotel": "Camp Ripan",
     "operator": "Camp Ripan",
