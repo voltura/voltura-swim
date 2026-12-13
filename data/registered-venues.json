@@ -34276,6 +34276,16 @@
   },
   {
     "id": "hagabadet-orebro",
+    "poolTemperatures": {
+      "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/hagabadet.html",
+      "selector": "html:has(head link[rel=canonical][href='https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/hagabadet.html']) main li",
+      "valueOnly": true,
+      "valueBefore": " och vattendjup",
+      "approximate": true,
+      "prefixes": {
+        "Plaskbassäng": "Plaskbassäng med temperatur på cirka "
+      }
+    },
     "visitPages": [
       {
         "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/hagabadet.html",
