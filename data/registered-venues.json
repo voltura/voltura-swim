@@ -15056,6 +15056,60 @@
     "visitPages": [
       {
         "url": "https://www.tidaholm.se/upplevaochgora/badhusetforshallen/oppettiderochpriser.1165.html",
+        "title": "Paus för privat uthyrning under 2027",
+        "validTo": "2027-12-31",
+        "rules": [
+          {
+            "heading": "Uthyrning",
+            "pattern": "^All uthyrning av badhuset är pausad tillsvidare under 2027$",
+            "text": "Privat uthyrning av Forshallen är pausad tills vidare under 2027. Det gäller inte ordinarie allmänbad."
+          }
+        ]
+      },
+      {
+        "url": "https://www.tidaholm.se/upplevaochgora/badhusetforshallen/oppettiderochpriser.1165.html",
+        "title": "Badregler och enskild omklädning i Forshallen",
+        "rules": [
+          {
+            "heading": "Trivselregler",
+            "pattern": "^Barn under 12 år måste, oavsett simkunnighet [-–] av säkerhetsskäl [-–] ha sällskap av en ombytt vuxen som ansvarar för barnet[.] Detsamma gäller alla, oavsett ålder, som inte kan simma[.] Simkunnighet är 200 meter, varav 50 meter på rygg[.]$",
+            "text": "Barn under 12 år och den som inte är simkunnig ska ha sällskap av en ombytt vuxen. Simkunnighet är 200 m, varav 50 m på rygg."
+          },
+          {
+            "heading": "Badhuset Forshallens regler",
+            "pattern": "^Ej simkunniga barn/barn under 10 år måste ha badande, simkunnig vuxen i sällskap[.]$",
+            "text": "Barn under 10 år och barn som inte kan simma ska ha en simkunnig vuxen med sig i vattnet."
+          },
+          {
+            "heading": "Trivselregler",
+            "pattern": "Det finns även ett anpassat omklädningsrum där möjlighet finns att byta om avskiljt[.]$",
+            "text": "Det finns ett anpassat omklädningsrum för enskilt ombyte."
+          }
+        ]
+      },
+      {
+        "url": "https://www.tidaholm.se/upplevaochgora/badhusetforshallen/aktiviteterochkurser.1166.html",
+        "title": "Förbokade simkurser våren 2027",
+        "selector": "main h1",
+        "requiredText": "^Aktiviteter och kurser$",
+        "validTo": "2027-02-01",
+        "rules": [
+          {
+            "selector": "main .sv-text-portlet:has(> .sv-text-portlet-content > p:contains(\"Babysim VT2027\")) + .sv-text-portlet p",
+            "pattern": "^Kursstart v4 2027 Anmälan från 4/1 kl 12 via Rbok.* 7 tillfällen, 900 kr$",
+            "lineCount": 5,
+            "text": "Vårens babysim startar vecka 4 2027 och kostar 900 kr för sju gånger. Anmälan öppnar den 4 januari kl. 12.00."
+          },
+          {
+            "selector": "main .sv-text-portlet:has(> .sv-text-portlet-content > p:contains(\"Simskola VT2027\")) + .sv-text-portlet p",
+            "pattern": "^Varmt välkomna till vårens simskolor[.] Kursstart v4 Pris: 800kr Anmälan från 4/1 kl 12 via Rbok",
+            "lineCount": 3,
+            "text": "Vårens simskola startar vecka 4 2027 och kostar 800 kr. Anmälan öppnar den 4 januari kl. 12.00."
+          }
+        ]
+      },
+      {
+        "url": "https://www.tidaholm.se/upplevaochgora/badhusetforshallen/oppettiderochpriser.1165.html",
         "title": "Banor och besöksregler på Forshallen",
         "rules": [
           {
@@ -15135,7 +15189,8 @@
       {
         "name": "Barnbassäng",
         "kind": "leisure"
-      }
+      },
+      {"name":"Bubbelpool i relaxen","kind":"leisure"}
     ],
     "amenities": [
       "sauna",
@@ -60746,7 +60801,9 @@
         "name": "Utomhuspooler",
         "kind": "leisure",
         "quantity": 2
-      }
+      },
+      {"name":"Bubbelpool","kind":"leisure"},
+      {"name":"Kallkar","kind":"leisure"}
     ],
     "amenities": [
       "relaxArea"
@@ -60826,6 +60883,40 @@
       ]
     },
     "visitPages": [
+      {
+        "url": "https://arkenhotel.com/art-garden-spa/bad-bastu/",
+        "title": "Olika bad vid Arken Art Garden Spa",
+        "rules": [
+          {
+            "selector": "main .wp-block-group:has(>h3:contains(\"bubbelpool\")) > p",
+            "pattern": "^Här finns även en bubbelpool där du kan njuta",
+            "text": "Det finns en separat bubbelpool."
+          }
+        ]
+      },
+      {
+        "url": "https://arkenhotel.com/erbjudanden/njuta-halvdag/",
+        "title": "Särskilda familjetider på Arken",
+        "rules": [
+          {
+            "selector": "main h3:has(> button:contains(\"Får barn följa med till Art Garden Spa?\")) + .wp-block-accordion__item-content p",
+            "pattern": "^På Art Garden Spa har vi 15-årsgräns med undantag för sommaren och utvalda dagar under barnens skollov[.] Då är blöjfria barn i målsmans sällskap välkomna mellan kl[.] 08[.]00 och 13[.]30[.]$",
+            "text": "Vanlig spaentré har 15-årsgräns. På särskilda familjedagar under sommaren och skollov får blöjfria barn komma med målsman kl. 08.00–13.30."
+          }
+        ]
+      },
+      {
+        "url": "https://arkenhotel.com/erbjudanden/familjespa-halvdag/",
+        "title": "Familjespa med lunch på Arken",
+        "selector": "main h3",
+        "requiredText": "^från 675:-/VUXEN & 395:-/BARN$",
+        "rules": [
+          {
+            "pattern": "^från 675:-/VUXEN & 395:-/BARN$",
+            "text": "Familjespa med lunch är ett separat bokningspaket, från 675 kr för vuxen och 395 kr för barn."
+          }
+        ]
+      },
       {
         "url": "https://arkenhotel.com/erbjudanden/njuta-halvdag/",
         "title": "Förbokad halvdag på Art Garden Spa",
