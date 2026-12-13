@@ -3759,6 +3759,59 @@ function parseFramnasbadet($, _venue, source, today) {
   return { hours: groups.map(([group]) => group), exceptions, closure: schedule.closure };
 }
 
+function mariestadsChristmas($, today, hours) {
+  const button = $("a[data-env-collapse][aria-controls]").filter((_, x) =>
+    normal($(x).text()) === "Öppettider under jul och nyår");
+  if (!button.length) return [];
+  const id = button.attr("aria-controls");
+  const edition = normal($("body").text()).match(/Uppdaterad:\s*\d{1,2}\s+december\s+(20\d{2})\b/iu);
+  if (button.length !== 1 || !/^[a-z0-9_]+$/iu.test(id ?? "") || !edition) throw Error("Missing Mariestad holiday edition");
+  const year = Number(edition[1]);
+  if (today > (year + 1) + "-01-06") return [];
+  const rows = $("#" + id).find(".sv-text-portlet-content > ul > li");
+  const exceptions = [], dates = new Set();
+  for (const x of rows.toArray()) {
+    const row = $(x);
+    const head = normal(row.clone().children("ul").remove().end().text());
+    const m = head.match(/^(\p{L}+)\s+(\d{1,2})\s+(december|januari):\s*(.*)$/iu);
+    if (!m) throw Error("Unrecognized Mariestad holiday date");
+    const [,day,number,month,status] = m;
+    const date = dateOf(number + " " + month, today, month.toLowerCase() === "januari" ? year + 1 : year);
+    if (!date || dates.has(date) || weekdays[weekday(date)] !== day.toLowerCase()) throw Error("Ambiguous Mariestad holiday date");
+    dates.add(date);
+    const schedule = row.children("ul").children("li").toArray().map(a=>normal($(a).text()));
+    if (/^stängt\.?$/iu.test(status) && !schedule.length) {
+      addOverride(exceptions,{},date,[]);
+      continue;
+    }
+    if (/^ordinarie öppettider\.?$/iu.test(status) && !schedule.length) continue;
+    if (status || schedule.length !== 3) throw Error("Missing Mariestad programme specific holiday hours");
+    const block = prefix => {
+      const match = schedule.filter(line=>line.startsWith(prefix + ": "));
+      if (match.length !== 1) throw Error("Unrecognized Mariestad holiday programme");
+      const items = match[0].slice(prefix.length + 2).split(/(?<=\.)\s+(?=\d{1,2}[.:]\d{2}\s*[-–])/u);
+      return items.map(item=>{
+        const windows = clockRanges(item.replace(/\.$/u,""));
+        if (windows?.length !== 1) throw Error("Ambiguous Mariestad programme window");
+        const note=item.replace(/^\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2}\s*/u,"").replace(/\.$/u,"");
+        const restricted=/vuxen|130 (?:centimeter|cm)/iu.test(note);
+        return {...windows[0],...(note&&{note}),...(restricted&&{restricted})};
+      });
+    };
+    const main=block("Stora bassängen"), middle=block("Mellanbassängen"), gym=block("Gym");
+    for (const [label,windows] of [
+      ["Motionssim",main.filter(x=>/motionssim/iu.test(x.note))],
+      ["Bad och lek",main.filter(x=>/lek/iu.test(x.note))],
+      ["Mellanbassäng",middle],["Gym",gym],
+    ]) addOverride(exceptions,hours.find(h=>h.label===label),date,windows);
+    exceptions.push({from:date,to:date,label:"Plaskbassäng",kind:"swim",unconfirmed:true});
+  }
+  for (let date=year+"-12-22"; date<=(year+1)+"-01-06"; date=addDays(date,1)) {
+    if (!dates.has(date)) throw Error("Incomplete Mariestad holiday edition");
+  }
+  return exceptions;
+}
+
 function parseMariestadsBadhus($, _venue, source, today) {
   const content = label => {
     const accordion = $("a[aria-controls]").filter((_, node) => normal($(node).text()) === label).first();
@@ -3796,7 +3849,7 @@ function parseMariestadsBadhus($, _venue, source, today) {
   const summer = /under sommarmånaderna juni, juli och augusti är badhuset och gymmet stängt/iu.test(text);
   const year = Number(today.slice(0, 4)) + (today.slice(5, 7) >= "09" ? 1 : 0);
   const closure = summer ? { from: year + "-06-01", to: year + "-08-31", text: "Stängt för säsongen", url: source.url } : undefined;
-  return { hours, holidays, closure };
+  return { hours, holidays, closure, exceptions: mariestadsChristmas($, today, hours) };
 }
 
 function parseEkudden($, _venue, source, today) {
