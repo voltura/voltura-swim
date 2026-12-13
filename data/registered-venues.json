@@ -12306,6 +12306,24 @@
     "visitPages": [
       {
         "url": "https://norsjo.se/kultur-fritid/norsjoarena/simhall/",
+        "title": "Separat pris för vattengympa och kombibiljett",
+        "selector": "main h1",
+        "requiredText": "^Norsjö simhall$",
+        "rules": [
+          {
+            "selector": "main h2:contains(Vattengymnastik) + p",
+            "pattern": "^Vuxen: 60[:-]+$",
+            "text": "Ett vattengymnastikpass kostar 60 kr för vuxen."
+          },
+          {
+            "selector": "main h2:contains(Styrketräning + bad) + p",
+            "pattern": "^Vuxen: 100[.:-]+$",
+            "text": "Kombibiljett för styrketräning och bad kostar 100 kr för vuxen."
+          }
+        ]
+      },
+      {
+        "url": "https://norsjo.se/kultur-fritid/norsjoarena/simhall/",
         "title": "Uthyrning och simkunnighet",
         "selector": "main h1",
         "requiredText": "^Norsjö simhall$",
@@ -16305,6 +16323,21 @@
   },
   {
     "id": "vittangi-simhall",
+    "visitPages": [
+      {
+        "url": "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar/vittangi-simhall.html",
+        "title": "Ålder för att bada utan vuxet sällskap",
+        "selector": "main h1",
+        "requiredText": "^Vittangi simhall$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "Är du 10 år och äldre samt simkunnig kan du bada utan vuxet sällskap[.] Barn under 10 år och barn som ej är simkunnig skall ha en vuxen med sig[.]",
+            "text": "För att bada utan vuxen måste barnet vara minst 10 år och simkunnigt."
+          }
+        ]
+      }
+    ],
     "name": "Vittangi simhall",
     "municipalityCode": "2584",
     "operator": "Kiruna kommun",
@@ -23533,6 +23566,20 @@
   },
   {
     "id": "follinge-badhus",
+    "visitPages": [
+      {
+        "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html",
+        "title": "Föllinge kvällsbad: preliminär öppning",
+        "selector": "main p",
+        "requiredText": "Kvällsbadet beräknas öppna igen under januari 2027",
+        "rules": [
+          {
+            "pattern": "^Kvällsbadet beräknas öppna igen under januari 2027[.]$",
+            "text": "Kommunen räknar med att kvällsbadet i Föllinge öppnar igen i januari 2027. Datum är inte bekräftat."
+          }
+        ]
+      }
+    ],
     "name": "Föllinge badhus",
     "operator": "Krokoms kommun",
     "municipalityCode": "2309",
