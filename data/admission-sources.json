@@ -770,6 +770,7 @@
       "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/priserborassimarena.4.4594961516078acac0223863.html",
       "title": "Priser och badentré",
       "prices": true,
+      "validTo": "2026-12-31",
       "caption": "Ordinarie priser",
       "priceColumn": "Engångsbiljett"
     }
