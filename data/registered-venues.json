@@ -36910,16 +36910,6 @@
     },
     "amenitiesPages": [
       {
-        "url": "https://lidkoping.se/kultur-och-fritid/badhus/kurser-och-aktiviteter",
-        "selector": "h2.subheading:contains('Babysim - Drop in') + p.normal",
-        "keys": [
-          "babysim"
-        ],
-        "evidence": {
-          "babysim": "^Småbarn och föräldrar får öva tillsammans i vattnet tillsammans med en instruktör[.] Babysim ger vattenvana"
-        }
-      },
-      {
         "url": "https://lidkoping.se/kultur-och-fritid/badhus/oppettider",
         "keys": ["cafe"],
         "evidence": {"cafe": "I badhusets café kan du bland annat köpa"},
