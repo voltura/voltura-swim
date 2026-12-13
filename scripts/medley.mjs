@@ -1152,6 +1152,35 @@ async function collectReviewedAmenities(venue, updated, prior, fetchOfficial, tr
   }
 }
 
+const jarfallabadetBabyUrl = medley + "/jarfallabadet/babysimskola/";
+
+export function jarfallabadetBabyCourse(html) {
+  const page = load(html);
+  const title = page("h1");
+  const lesson = page(".tab-panel[data-title='Babysimskola - steg 1']");
+  const bookable = lesson.find("medley-product-search[enable-event-search=true][event-search-name='*babysimskola steg 1*']");
+  return page("link[rel=canonical]").attr("href") === jarfallabadetBabyUrl &&
+    title.length === 1 && normal(title.text()) === "Simskola för baby Järfällabadet" &&
+    lesson.length === 1 && bookable.length === 1 && /Från ca 3[-–]11 månader, med läkt navel[.]/iu.test(normal(lesson.text()));
+}
+
+async function collectJarfallabadetBabyCourse(section, prior, fetchOfficial, trySource, checkedAt) {
+  const verified = await trySource(jarfallabadetBabyUrl, async () => {
+    if (!jarfallabadetBabyCourse(await fetchOfficial(jarfallabadetBabyUrl))) {
+      throw new Error("Unrecognized Järfällabadet baby swimming course");
+    }
+    return true;
+  });
+  if (verified) {
+    section.amenities.babysim = { available: true, source: { url: jarfallabadetBabyUrl, checkedAt } };
+    if (!section.visit.links.some(link => link.url === jarfallabadetBabyUrl)) {
+      section.visit.links.push({ title: "Babysimskola på Järfällabadet", url: jarfallabadetBabyUrl });
+    }
+  } else if (prior?.amenities.babysim?.source?.url === jarfallabadetBabyUrl) {
+    section.amenities.babysim = prior.amenities.babysim;
+  }
+}
+
 async function collectNackenbadetSauna(section, prior, fetchOfficial, trySource, checkedAt) {
   const url = nackenbadetMunicipalPage;
   const current = await trySource(url, async () => {
@@ -1356,6 +1385,7 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
             delete section.amenities.babysim;
           }
         }
+        if (venue.id === "jarfallabadet") await collectJarfallabadetBabyCourse(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
         if (venue.id === "myrsjo-badhus" || venue.id === "sora-simhall") {
           await collectReviewedAmenities(venue, updated, prior?.sections[0], fetchOfficial, trySource, stamp);
         }
