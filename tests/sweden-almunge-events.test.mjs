@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { almungeEventIndex, almungeEvent, collectAlmungeEvents } from "../scripts/almunge-naturist-events.mjs";
+import { almungeEventIndex, almungeEvent, almungeClubAdmission, collectAlmungeEvents } from "../scripts/almunge-naturist-events.mjs";
 
 const domain = "https://www.naturism.se";
 const path = "/event/almunge-simhall/";
@@ -60,4 +60,28 @@ test("Almunge keeps private hire, last verified public dates, and original times
   assert.equal(expired.reservationOnly, true);
   assert.deepEqual(expired.hours, []);
   assert.deepEqual(expired.notices, []);
+});
+
+
+const club = "https://www.nakenkultur.se/arrangemang";
+const clubHtml = '<p><span>Nakenbad i Almunge simhall 2026/2027</span><span>Almunge simhall</span>' +
+  '<span>söndagarna 6 december 2026 och 17 januari, 7 februari, 7 mars och 11 april 2027, kl 11- 13.</span>' +
+  '<span>Badavgiften är 120 kr för vuxna, gratis för barn och ungdomar upp till 20 års ålder.</span></p>';
+
+test("Almunge labels the organizer and federation price disagreement without changing public hours", async () => {
+  const organizer = almungeClubAdmission(clubHtml);
+  assert(organizer.dates.includes(date));
+  assert.equal(organizer.price, 120);
+  assert.equal(almungeClubAdmission(clubHtml + clubHtml), null);
+  const read = async u => u === club ? clubHtml : u === series ? index : event();
+  const first = await collectAlmungeEvents(info, undefined, today, stamp, read, trySource);
+  assert.match(first.notices[0].text, /Föreningen anger 120 kr.*evenemangssidan anger 100 kr.*Kontrollera priset/u);
+  assert.equal(first.visit.links[0].url, club);
+  const outage = await collectAlmungeEvents(info, first, today, stamp,
+    async u => { if (u === club) throw Error("offline"); return read(u); }, trySource);
+  assert.deepEqual(outage, first);
+  const otherSlot = await collectAlmungeEvents(info, first, today, stamp,
+    async u => u === club ? clubHtml.replace("kl 11- 13", "kl 12- 14") : read(u), trySource);
+  assert.doesNotMatch(otherSlot.notices[0].text, /120 kr/u);
+  assert.deepEqual(first.hours, otherSlot.hours);
 });
