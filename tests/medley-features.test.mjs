@@ -560,3 +560,27 @@ test("Medley keeps changing-room evidence local and separates the rules for preb
   assert.match(notes(next, nacka), /mobil bassänglift/);
   assert.doesNotMatch(notices(next, sol), /vuxen med sig|medlemmar och ledsagare/);
 });
+
+test("Medley keeps Friday lap and play notes scoped to the exact venue, source and row", () => {
+  const cases = [
+    ["ljungsbro-fritidscenter", "Simhall", "06:30", "19:30", "Endast motionssim från 17:00", /endast motionssim/u],
+    ["fjaras-simhall", "Motionssimbanor, lekbanor &amp; plaskbassäng", "11:00", "19:00", "Kl 17-19 har vi lekkväll i hela bassängen!", /avsedd för lek/u],
+  ];
+  for (const [id, label, start, end, extra, expected] of cases) {
+    const url = "https://www.medley.se/" + id + "/";
+    const venue = { id, url, environment: "indoor" };
+    const cells = Array.from({ length: 7 }, (_, index) =>
+      '<td><time datetime="' + start + '"></time><time datetime="' + end + '"></time>' +
+      (index === 4 ? '<small class="oh-info">' + extra + "</small>" : "") + "</td>");
+    const source = '<link rel="canonical" href="' + url + 'oppettider/">';
+    const content = "<main><table><tbody><tr><td>" + label + "</td>" + cells.join("") + "</tr></tbody></table></main>";
+    const run = text => medleyHours(load(text), venue, "2026-12-14", checkedAt).hours.find(g => g.kind === "swim");
+    const verified = run(source + content);
+    assert.ok(verified.notes.some(note => expected.test(note)));
+    const wrongSource = run(source.replace(id, "wrong-sibling") + content);
+    const wrongDay = run(source + content.replace('<small class="oh-info">', '<small hidden class="oh-info">'));
+    assert.ok(!wrongSource.notes.some(note => expected.test(note)));
+    assert.ok(!wrongDay.notes.some(note => expected.test(note)));
+    assert.deepEqual(verified.week, wrongSource.week);
+  }
+});

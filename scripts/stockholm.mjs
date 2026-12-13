@@ -1232,6 +1232,12 @@ export function parseSection(html, item, checkedAt, extras = {}) {
       if (practicalRules.includes("Fotografering är inte tillåtet.")) visitNotes.push("Fotografering är inte tillåten.");
     }
   }
+  const exactIndoorPage = item.environment === "indoor" &&
+    $("head link[rel=canonical]").attr("href") === item.url;
+  if (exactIndoorPage && item.id === "skarholmens-simhall" && main.find("li").toArray().some(node =>
+    /^25-metersbassäng[.] Djup 0,9[–-]1,8 meter, temperatur 27 grader [(]29 grader på torsdagar[)][.]$/iu.test(normal($(node).text())))) {
+    visitNotes.push("25-metersbassängen håller 27 °C utom på torsdagar, då den håller 29 °C.");
+  }
   if (nalstaMotion) visitNotes.push(nalstaMotion);
   if (item.id === "stora-skondals-bassangbad" && item.environment === "outdoor") {
     const outdoorGym = visitorGuidance.find(line => /^I anslutning till badet finns även ett anpassat utegym och motionsspår\.$/iu.test(line));
@@ -1351,6 +1357,11 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   const maintenance = item.id === theatre && links.find(link => link.url === eriksdalMaintenance);
   if (maintenance) visitLinks.push(maintenance);
   if (womensBooking) visitLinks.push(womensBooking);
+  if (exactIndoorPage && item.id === "vallingby-simhall" && closure &&
+      main.find("p").toArray().some(node => /^Vi har istället öppnat Nälstabadet för allmänheten[.]/iu.test(normal($(node).text())))) {
+    const alternate = links.find(link => link.url === city + "/trana-gymma-simma/nalstabadet/");
+    if (alternate) visitLinks.push({ title: "Bad under renoveringen: Nälstabadet", url: alternate.url });
+  }
   const projectUrl = renovationProjects[item.id];
   const projectLink = closure && links.find(link => link.url === projectUrl);
   if (projectLink) {

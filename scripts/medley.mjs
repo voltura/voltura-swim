@@ -482,6 +482,20 @@ export function medleyHours($, venue, today, checkedAt) {
       : /undervisningsbassäng|multibassäng/iu.test(label) ? "teaching"
         : play || /äventyrs|familjebad|aktivitetsbad/iu.test(label) ? "leisure" : undefined;
     const notes = restricted ? [label] : [];
+    if ($("link[rel=canonical]").attr("href") === source.url && kind === "swim") {
+      const fridayInfo = $(cells[5]).find("small.oh-info").toArray().filter(node =>
+        !$(node).closest("[hidden],[aria-hidden='true'],[inert]").length).map(node => normal($(node).text()));
+      if (venue.id === "ljungsbro-fritidscenter" && label === "Simhall" &&
+          fridayInfo.some(text => /^Endast motionssim från 17:00$/iu.test(text)) &&
+          week[4]?.some(interval => interval.start < 1020 && interval.end > 1020)) {
+        notes.push("Fredagar från kl. 17.00 är det endast motionssim.");
+      }
+      if (venue.id === "fjaras-simhall" && label === "Motionssimbanor, lekbanor & plaskbassäng" &&
+          fridayInfo.some(text => /^Kl 17[-–]19 har vi lekkväll i hela bassängen!$/iu.test(text)) &&
+          week[4]?.some(interval => interval.start <= 1020 && interval.end === 1140)) {
+        notes.push("Fredagar kl. 17.00–19.00 är hela bassängen avsedd för lek.");
+      }
+    }
     if (play || venue.id === "tyreso-aquarena" && label === "Simhall") {
       notes.push(...(info.get(label) ?? []).filter(line => /endast öppet för simning|åldersgräns/iu.test(line)));
     }
