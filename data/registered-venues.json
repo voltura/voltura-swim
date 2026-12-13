@@ -39034,11 +39034,6 @@
         "url": "https://www.kalix.se/Uppleva/Strandangsbadet/Strandangsbadet/",
         "keys": ["sauna", "accessible"],
         "evidence": {"accessible": "Strandängsbadet är tillgänglighetsanpassat"}
-      },
-      {
-        "url": "https://www.kalix.se/Uppleva/SportCity/",
-        "keys": ["relaxArea"],
-        "evidence": {"relaxArea": "möjlighet till både avkoppling i vår relaxavdelning och träning"}
       }
     ],
     "visitPages": [

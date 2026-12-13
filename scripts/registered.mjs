@@ -19353,6 +19353,15 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       const venue = venues[index];
       const amenityPages = [...(venue.amenitiesPage ? [venue.amenitiesPage] : []), ...(venue.amenitiesPages ?? [])];
       let fallback = old.get(venue.id);
+      if (venue.id === "strandangsbadet" && fallback?.sections.length === 1) {
+        const [section] = fallback.sections;
+        if (section.id === venue.id && section.amenities.relaxArea?.source?.url === "https://www.kalix.se/Uppleva/SportCity/") {
+          // Keep the outdoor site's own sauna, lift and café. The indoor
+          // SportCity page never proved a relax area at this pool.
+          const { relaxArea: _unrelated, ...amenities } = section.amenities;
+          fallback = { ...fallback, sections: [{ ...section, amenities }] };
+        }
+      }
       if (fallback?.sections.length === 1 && ["ekbacksbadet", "ekbacksbadet-utebad"].includes(venue.id)) {
         const [section] = fallback.sections;
         const oldScope = "https://arboga.se/uppleva-och-gora/simma-och-bada/ekbacksbadet/om-badet.html";

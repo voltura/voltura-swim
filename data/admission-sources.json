@@ -2748,12 +2748,14 @@
   ],
   "kallan-hotell-spa": [
     {
-      "url": "https://kallanhotel.com/relax",
-      "title": "Priser och badentré",
-      "prices": true,
-      "heading": "VÅR RELAXAVDELNING",
+      "url": "https://www.kallan-hotell.se/spa-relax/",
+      "title": "Förbokad dagspaentré från angivet pris",
+      "selector": "p:contains(\"Daggäster välkomnas vid förbokning\"):contains(\"Öppettider för daggäster\")",
       "rows": "p",
-      "priceRows": "^Daggäster är välkomna"
+      "prices": true,
+      "priceRows": "^Daggäster välkomnas vid förbokning.*Pris från \\d+\\s*kr/person",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true
     }
   ],
   "kallbybadet": [
@@ -5432,6 +5434,20 @@
     {
       "url": "https://www.kalix.se/Uppleva/Strandangsbadet/Strandangsbadet/",
       "title": "Badkort och villkor för tillträde"
+    },
+    {
+      "url": "https://www.kalix.se/Uppleva/Friluftsliv-motion-och-idrott/Idrottsanlaggningar-och-bad/Avgifter/",
+      "title": "Dagkort 2026 – Strandängsbadet",
+      "selector": "[id=\"coll-SÄB\"] p:contains(\"Dagkort\")",
+      "rows": "p",
+      "lineBreakRows": true,
+      "audienceHeading": "strong",
+      "audienceLine": "^(?:Barn/ungdom 7-19 år|Vuxna|Pensionärer):$",
+      "prices": true,
+      "priceRows": "^(?:Barn/ungdom 7-19 år|Vuxna|Pensionärer):\\s*[-–]\\s*Dagkort\\s*[-–]\\s*\\d+ kronor[.]$",
+      "requiredPriceRows": 3,
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
     }
   ],
   "strandbadet-karlskoga": [
