@@ -65232,6 +65232,11 @@
       {
         "name": "Kallvattenbassäng",
         "kind": "leisure"
+      },
+      {
+        "name": "Bubbelpooler",
+        "kind": "leisure",
+        "quantity": 2
       }
     ],
     "reservationOnly": true,
