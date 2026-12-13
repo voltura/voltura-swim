@@ -7173,6 +7173,26 @@
         ],
         "publisher": "Mötesplats Oviken"
       }
+    ],
+    "visitPages": [
+      {
+        "url": "https://berg.se/uppleva-och-gora/friluftsliv-och-natur/simhallar",
+        "title": "Bassängdjup och besöksregler",
+        "selector": "main h2",
+        "requiredText": "^Myrvikens simhall - Mötesplats Oviken$",
+        "rules": [
+          {
+            "heading": "Myrvikens simhall - Mötesplats Oviken",
+            "pattern": "^90[-–]300 centimeter djup[.] 16 meter lång[.] Max 35 badande i bassängen samtidigt[.]$",
+            "text": "Bassängen är 16 meter lång och 0,9–3 meter djup. Högst 35 personer får bada samtidigt."
+          },
+          {
+            "heading": "Myrvikens simhall - Mötesplats Oviken",
+            "pattern": "^Ingen fikaförsäljning men det finns område i simhallen med bord och stolar för medhavd mat[.] Kaffe och té finns att köpa[.]$",
+            "text": "Det finns bord för medhavd mat. Kaffe och te säljs, men inte mat."
+          }
+        ]
+      }
     ]
   },
   {
@@ -7217,6 +7237,26 @@
           }
         ],
         "publisher": "Svenstaviks simhall"
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://berg.se/uppleva-och-gora/friluftsliv-och-natur/simhallar",
+        "title": "Bassängdjup och besöksregler",
+        "selector": "main h2",
+        "requiredText": "^Svenstaviks simhall$",
+        "rules": [
+          {
+            "heading": "Svenstaviks simhall",
+            "pattern": "^80[-–]180 centimeter djup[.] 16 meter lång[.] Max 30 badande i bassängen samtidigt[.]$",
+            "text": "Bassängen är 16 meter lång och 0,8–1,8 meter djup. Högst 30 personer får bada samtidigt."
+          },
+          {
+            "heading": "Svenstaviks simhall",
+            "pattern": "^Ingen fikaförsäljning men det finns område i simhallen med bord och stolar för medhavd mat[.] Kaffe och té finns att köpa[.]$",
+            "text": "Det finns bord för medhavd mat. Kaffe och te säljs, men inte mat."
+          }
+        ]
       }
     ]
   },
@@ -36985,7 +37025,20 @@
       "keys": ["cafe"],
       "evidence": { "cafe": "en våt del som du kan gå till direkt från bassängerna\\." }
     }],
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://navet.umea.se/",
+        "title": "Aktuellt om Navets relax",
+        "selector": "h1",
+        "requiredText": "^Badupplevelsen i centrum$",
+        "rules": [
+          {
+            "selector": ".sol-deviation p.sv-font-ingress",
+            "pattern": "^Ångbastun i Relaxavdelningen är ur funktion[.] Vi arbetar på att lösa problemet[.]$",
+            "text": "Ångbastun i relaxavdelningen är tillfälligt ur funktion."
+          }
+        ]
+      },{
       "url": "https://navet.umea.se/sidor/infordittbesok/tillganglighet.4.cfe8cf1192b3eb72212a4a7.html",
       "title": "Tillgänglighet på Navet",
       "rules": [{
@@ -37265,7 +37318,22 @@
       },
       "splitSentences": true,
       "approximate": true
-    }
+    },
+    "visitPages": [
+      {
+        "url": "https://www.umea.se/savarsimhall",
+        "title": "Aktuellt om Sävar simhalls gym",
+        "selector": "main h1",
+        "requiredText": "^Sävar simhall$",
+        "rules": [
+          {
+            "selector": "main p:contains('Gymmet på övre plan är öppet')",
+            "pattern": "^Gymmet på övre plan är öppet men källarplanet [(]både gymmets källarplan och studion[)] är (?:fortfarande )?avstängt på grund av arbete med att förbättra utrymningsvägarna[.]",
+            "text": "Övre gymplanet är öppet. Källarplanet och studion är avstängda medan utrymningsvägarna förbättras."
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "sorsele-simhall",
