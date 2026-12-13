@@ -45,6 +45,7 @@ import { collectGrandDaySpa } from "./grand-hotel-se-day-spa.mjs";
 import { borasTeachingHoliday, borasTeachingSchedule } from "./boras-teaching-holiday.mjs";
 import { collectTranasNewYearEvent } from "./tranas-new-year-event.mjs";
 import { angeredFamilyPolicyUrl, applyAngeredFamilyRule } from "./angered-se-family-rule.mjs";
+import { pepparrotsRehabSchedule, pepparrotsRehabUrl } from "./pepparrotsbadet-rehab-se.mjs";
 import { sodertornClosedHolidays, varbyHoursDetails, varbyPoolDetails, varbyReception } from "./varby.mjs";
 import { collectActicLaneCalendar, collectMorbybadetCalendar, collectSydpoolenDetails } from "./sydpoolen.mjs";
 import { fetchHjortvikenPass, parseHjortvikenPass } from "./hjortviken.mjs";
@@ -18994,6 +18995,13 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const [section] = facility.sections;
         const body = await trySource(angeredFamilyPolicyUrl, () => fetchOfficial(angeredFamilyPolicyUrl));
         section.exceptions = applyAngeredFamilyRule(section.exceptions, body, previousSection);
+      }
+      if (facility && venue.id === "pepparrotsbadet") {
+        const [section] = facility.sections;
+        const html = await trySource(pepparrotsRehabUrl, () => fetchOfficial(pepparrotsRehabUrl));
+        const published = pepparrotsRehabSchedule(html, previousSection, today, stamp);
+        section.schedules = section.schedules.filter(item => item.url !== pepparrotsRehabUrl);
+        if (published) section.schedules.push(published);
       }
       if (facility && venue.id === "tranas-simhall") {
         await collectTranasNewYearEvent(facility.sections[0], previousSection, today, fetchOfficial, trySource);
