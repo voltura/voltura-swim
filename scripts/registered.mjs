@@ -1507,21 +1507,47 @@ function parseSundstabadet($, _venue, source) {
   return { hours: [swim, adventure], exceptions };
 }
 
-function parseSundstaActivity($, _venue, source, today) {
-  const [regular, ...departures] = $("table").toArray();
-  const week = parseWeek(tableRows($, regular).map(([day, time]) => day + " " + time));
-  const group = makeGroup({ label: "Aktivitetsbassängen", kind: "swim", poolKind: "teaching" }, week, source);
-  const exceptions = [];
-  for (const table of departures) {
-    for (const [label, time] of tableRows($, table)) {
-      const date = dateOf(label, today);
-      if (!date) continue;
-      const day = weekdays.indexOf(label.match(weekdayStart)?.[0].toLowerCase());
-      if (day >= 0 && day !== (new Date(date).getUTCDay() + 6) % 7) continue;
-      addOverride(exceptions, group, date, clockRanges(time ?? ""));
-    }
+function parseSundstaActivity($, _venue, source) {
+  const identity = "https://karlstad.se/sundstabadet/oppettider/aktivitetsbassangen";
+  if (source.url !== identity || $("main h1").length !== 1 || normal($("main h1").text()) !== "Aktivitetsbassängen" ||
+      new URL($("link[rel=canonical]").attr("href") ?? "", identity).href !== identity) {
+    throw new Error("Unrecognized Sundstabadet activity pool page");
   }
-  return { hours: [group], exceptions };
+  const captions = $("main table caption").toArray();
+  const matchCaption = pattern => captions.flatMap(node => {
+    const match = pattern.exec(normal($(node).text()));
+    return match ? [{ table: $(node).closest("table"), match }] : [];
+  });
+  const autumn = matchCaption(/^Tillgängliga tider för allmänheten hösten (20\d{2})$/iu);
+  const christmas = matchCaption(/^Tillgängliga tider för allmänheten jullov (\d{1,2} december) t o m (\d{1,2} januari)$/iu);
+  const datedPage = lines($, $("main p")).flatMap(line => /^Sidan uppdaterad:\s*(20\d{2}-\d{2}-\d{2})$/iu.exec(line)?.[1] ?? []);
+  if (autumn.length !== 1 || christmas.length !== 1 || datedPage.length !== 1 ||
+      !datedPage[0].startsWith(autumn[0].match[1]+"-") || !Number.isFinite(Date.parse(datedPage[0]))) {
+    throw new Error("Unrecognized Sundstabadet activity pool edition");
+  }
+  const year=Number(autumn[0].match[1]), anchor=datedPage[0];
+  const first=dateOf(christmas[0].match[1], anchor, year), last=dateOf(christmas[0].match[2], anchor, year+1);
+  if (!first || !last || anchor >= first || addDays(anchor, 100) < first || addDays(first, 31) < last) {
+    throw new Error("Invalid Sundstabadet activity pool edition bounds");
+  }
+  const week = parseWeek(tableRows($, autumn[0].table).map(([day, time]) => day + " " + time));
+  if (week.some(value => value === null)) throw new Error("Incomplete Sundstabadet autumn activity week");
+  const group = {...makeGroup({ label:"Aktivitetsbassängen", kind:"swim", poolKind:"teaching" }, week, source),
+    validFrom:anchor, validTo:last};
+  const exceptions = [];
+  let expected=first;
+  for (const [label, time] of tableRows($, christmas[0].table)) {
+    const day = weekdays.indexOf(label.match(weekdayStart)?.[0].toLowerCase());
+    const date = dateOf(label, anchor, Number(expected.slice(0,4)));
+    const windows = clockRanges(time ?? "");
+    if (date !== expected || date > last || day !== weekday(date) || windows === null) {
+      throw new Error("Missing or conflicting Sundstabadet Christmas activity date");
+    }
+    addOverride(exceptions, group, date, windows);
+    expected=addDays(expected,1);
+  }
+  if (expected !== addDays(last,1)) throw new Error("Incomplete Sundstabadet Christmas activity schedule");
+  return { hours:[group], exceptions };
 }
 
 const borasWeekday = /^(mån(?:dag)?|tis(?:dag)?|ons(?:dag)?|tor(?:sdag)?|fre(?:dag)?|lör(?:dag)?|sön(?:dag)?)(?:\s*:\s*|\s+)(?:kl\.?\s*)?(.+)$/iu;
@@ -18599,6 +18625,23 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           fallback = { ...fallback, sections: [{ ...section, hours: [], sources: {
             ...section.sources, hours: { url: venue.url, checkedAt: "" },
           } }] };
+        }
+      }
+      if (venue.id === "sundstabadet-aktivitetsbassangen" && fallback?.sections.length === 1) {
+        const [section] = fallback.sections;
+        const [pool] = section.hours;
+        const verifiedEditionUrl = "https://karlstad.se/sundstabadet/oppettider/aktivitetsbassangen";
+        if (section.id === venue.id && section.hours.length === 1 && pool.label === "Aktivitetsbassängen" &&
+            pool.kind === "swim" && !pool.validTo && pool.source.url === verifiedEditionUrl) {
+          const supplied = new Set(section.exceptions.filter(x => x.label === pool.label && x.kind === pool.kind &&
+            x.from === x.to && Array.isArray(x.intervals)).map(x => x.from));
+          const edition = Array.from({length:24}, (_, i) => addDays("2026-12-18",i));
+          if (edition.every(date => supplied.has(date))) {
+            // The old release carried the dated rows but never bounded its autumn week.
+            fallback = { ...fallback, sections: [{ ...section,
+              hours: [{ ...pool, validFrom: "2026-12-01", validTo: "2027-01-10" }],
+            }] };
+          }
         }
       }
       if (venue.format === "badhotelletDaySpa") fallback = forgetBadhotelletGuestHours(fallback, venue);
