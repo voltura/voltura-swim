@@ -32403,6 +32403,22 @@
     "id": "osterlenbadet",
     "amenitiesPages": [{
       "url": "https://tomelilla.se/upplevaochgora/badochsimskola/osterlenbadet/utbud/bassangerochanlaggningar.1165.html",
+      "selector": "html:has(head link[rel=canonical][href='https://tomelilla.se/upplevaochgora/badochsimskola/osterlenbadet/utbud/bassangerbasturochsolrum.1165.html']) #h-Kombibassang + p",
+      "accessibilityGuide": {
+        "pattern": "Kombibassängen har en höj- och sänkbar botten och är utrustad med en bred trappa alternativt ett lyftplan[.]",
+        "summary": "Kombibassängen har bred trappa och lyftplan. Uppgiften gäller kombibassängen."
+      }
+    }, {
+      "url": "https://tomelilla.se/upplevaochgora/badochsimskola/osterlenbadet/cafe.1163.html",
+      "selector": "html:has(head link[rel=canonical][href='https://tomelilla.se/upplevaochgora/badochsimskola/osterlenbadet/cafe.1163.html']) #svid12_110defe1188bd8d55c03c702 p",
+      "keys": [
+        "cafe"
+      ],
+      "evidence": {
+        "cafe": "^I caféet säljer vi enklare mat och dryck[.]"
+      }
+    }, {
+      "url": "https://tomelilla.se/upplevaochgora/badochsimskola/osterlenbadet/utbud/bassangerochanlaggningar.1165.html",
       "keys": ["divingTower", "relaxArea"],
       "evidence": {
         "divingTower": "eller ett hopptorn \\(3 meter högt\\)",
