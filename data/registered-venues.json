@@ -49995,7 +49995,7 @@
     "name": "Quality Hotel Öresund – Rooftop Spa",
     "operator": "Quality Hotel Öresund",
     "municipalityCode": "1282",
-    "format": "strawberrySpaHours",
+    "format": "factsOnly",
     "url": "https://www.strawberry.se/spa/sverige/landskrona/rooftop-spa/",
     "requiredText": "Oavsett om du bokar dagsspa",
     "district": "Landskrona",
@@ -54702,7 +54702,36 @@
   },
   {
     "id": "naya-retreat-spa",
+    "visitPages": [{
+      "url": "https://www.nayaretreat.se/spa-pa-oland/",
+      "title": "Förmiddagsrelax för daggäster",
+      "selector": "main #sa-bokar-du div:has(>span > b:contains('Bor du inte här?')) .n7-muted",
+      "requiredText": "^Dagsbesök på morgonpasset, i mån av plats[.] Samma pris som för boende[.]$",
+      "rules": [{
+        "selector": "main #priser .n7-prices > div:has(b:contains('Relax morgon'))",
+        "lineCount": 2,
+        "pattern": "Relax morgon Kl 10[–-]14.*395 kr per person",
+        "text": "Förmiddagspass för externa daggäster kl. 10.00–14.00 kostar 395 kr per person. Fråga i förväg; endast i mån av plats när hotellet är öppet."
+      }]
+    },
+    {
+      "url": "https://www.nayaretreat.se/yoga-pa-oland/",
+      "title": "Yoga för dagsbesökare",
+      "selector": "main #fragor details:has(>summary:contains('Kan jag komma på yoga utan att bo på hotellet?')) > p",
+      "rules": [{
+        "pattern": "^Ja[.] Sommarens pass på trädäcket är öppna både för hotellets gäster och för besökare[.]$",
+        "text": "Sommarens yogapass på trädäcket är öppna även för dagsbesökare. Se operatörens program för aktuella datum."
+      }]
+    }],
     "spaAmenityPages": [
+      {
+        "url": "https://www.nayaretreat.se/yoga-pa-oland/",
+        "selector": "main #fragor details:has(>summary:contains('Kan jag komma på yoga utan att bo på hotellet?')) > p",
+        "keys": ["classes"],
+        "evidence": {
+          "classes": "^Ja[.] Sommarens pass på trädäcket är öppna både för hotellets gäster och för besökare[.]$"
+        }
+      },
       {
         "url": "https://www.nayaretreat.se/spa-pa-oland/",
         "keys": [
@@ -56805,7 +56834,34 @@
   },
   {
     "id": "varbergs-stadshotell-asia-spa",
+    "visitPages": [{
+      "url": "https://varbergsstadshotell.com/erbjudanden/bara-vara-dagspa/",
+      "title": "Dagspapaketet Bara Vara",
+      "selector": "main h1",
+      "requiredText": "^Bara Vara$",
+      "rules": [{
+        "selector": "main .wp-block-group:has(>h2:contains('En avkopplande halvdag på asia spa')):has(>ul > li:contains('Fyra timmar på Asia Spa')) >p:contains('Måndag–torsdag: 495–595')",
+        "lineCount": 2,
+        "pattern": "^Måndag[–-]torsdag: 495[–-]595:-\\s+Fredag[–-]söndag samt lov- och helgdagar: 595[–-]695:-$",
+        "text": "Bara Vara (fyra timmar på Asia Spa): annonserat prisintervall 495–595 kr måndag–torsdag, 595–695 kr fredag–söndag samt lov- och helgdagar."
+      }]
+    }],
+    "poolTemperatures": {
+      "url": "https://varbergsstadshotell.com/asia-spa/bad-bastu/",
+      "selector": "main .wp-block-group:has(>h3:contains('Skön massage i vår Vitalitypool')) > p",
+      "prefixes": {
+        "Vitalitypool": "I vitalitypoolen får hela kroppen skön massage i"
+      }
+    },
     "spaAmenityPages": [
+      {
+        "url": "https://varbergsstadshotell.com/erbjudanden/dagspa/",
+        "selector": "main .wp-block-accordion__item:has(h3:contains('Finns det något att äta och dricka på Asia Spa?')) .accordion-content-wrapper > p",
+        "keys": ["cafe"],
+        "evidence": {
+          "cafe": "^Bar Sora har öppet alla dagar från kl[.] 15[.]00[.] Där hittar du något lättare att äta och gott att dricka[.]$"
+        }
+      },
       {
         "url": "https://varbergsstadshotell.com/en/asia-spa/bath-sauna/",
         "keys": [
@@ -56840,7 +56896,7 @@
     "url": "https://varbergsstadshotell.com/erbjudanden/dagspa/",
     "factsUrl": "https://varbergsstadshotell.com/en/asia-spa/bath-sauna/",
     "requiredText": "Dagspa i Varberg",
-    "environment": "outdoor",
+    "environment": "mixed",
     "district": "Varberg",
     "address": "Kungsgatan 24",
     "location": [
@@ -56850,6 +56906,14 @@
     "pools": [
       {
         "name": "Uppvärmd takpool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Vitalitypool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Japanska varma källor",
         "kind": "leisure"
       }
     ],
@@ -58951,6 +59015,17 @@
   },
   {
     "id": "haga-slott-spa",
+    "visitPages": [{
+      "url": "https://hagaslott.se/dagspa-nara-stockholm/",
+      "title": "Omklädning i spaflygeln",
+      "selector": "h1",
+      "requiredText": "^Dagspa nära Stockholm – Haga Slott$",
+      "rules": [{
+        "selector": "p:contains('Spat ligger i flygeln Natt & Dag')",
+        "pattern": "^Spat ligger i flygeln Natt & Dag och har uppvärmd pool med sittplatser,.*omklädningsrum med låsbara skåp[.]$",
+        "text": "Omklädningsrummen i spaflygeln Natt & Dag har låsbara skåp."
+      }]
+    }],
     "name": "Haga Slott Spa",
     "operator": "Haga Slott",
     "municipalityCode": "0381",

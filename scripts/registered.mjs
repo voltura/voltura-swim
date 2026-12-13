@@ -53,6 +53,7 @@ import { parseElleryBeachHouse } from "./ellery-beach-house.mjs";
 import { alvstrandenNewYearClosure, collectOstersundTickets } from "./swedish-spa-public-events.mjs";
 import { hagabadetHours } from "./hagabadet-hours.mjs";
 import { collectKalkPublicBookings } from "./kalk-spa-booking.mjs";
+import { collectOresundSpaVisit } from "./oresund-spa-visit.mjs";
 import { parseAquaFamily } from "./swedish-family-booking.mjs";
 import { senseSpaVisit } from "./swedish-sense-prices.mjs";
 import { parseMossbyPasses } from "./swedish-mossbylund-passes.mjs";
@@ -18662,6 +18663,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const [section] = facility.sections;
         const amended = await collectKalkPublicBookings(section, previousSection, today, stamp, fetchOfficial, trySource);
         facility = { ...facility, sections: [amended] };
+      }
+      if (facility && venue.id === "quality-hotel-oresund-rooftop-spa") {
+        await collectOresundSpaVisit(facility.sections[0], previousSection, fetchOfficial, trySource);
       }
       if (facility && venue.format === "almungeEvents") {
         const [section] = facility.sections;
