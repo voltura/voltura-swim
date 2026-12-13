@@ -1,3 +1,4 @@
+import { ludvikaChristmas } from "./ludvika-holiday-hours.mjs";
 import { ulricehamnChristmas, ulricehamnWinterEvent } from "./ulricehamn-christmas.mjs";
 import { lysekilPublicSauna, ulricehamnPublicSauna, sibbarpsPublicSauna } from "./swedish-public-kallbad.mjs";
 import { nolhagaChristmas } from "./nolhaga-holiday-hours.mjs";
@@ -19236,6 +19237,11 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
       : venue.format === "tanumHorisontHours"
         ? tanumHorisontHours(published, venue, source, today, supportingPage, specialHours)
         : parsers[venue.format](published, venue, source, today, supportingPage, previousSection));
+  if (venue.id === "ludvikabadet" && !missingOptionalHours) {
+    const dated = ludvikaChristmas(published, source, today, timetable.hours, previousSection);
+    timetable.exceptions = [...(timetable.exceptions ?? []), ...dated.exceptions];
+    timetable.notices = [...(timetable.notices ?? []), ...dated.notices];
+  }
   if (venue.format === "datedUlricehamnSimhall") {
     ulricehamnWinterEvent(venue, specialHours && load(specialHours), today, timetable, previousSection);
   }
