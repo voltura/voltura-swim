@@ -21867,7 +21867,45 @@
       "notes": [
         "Motionssim före ordinarie öppning är för medlemmar."
       ]
-    }
+    },
+    "visitPages": [
+      {
+        "url": "https://www.valkebobadet.se/Information/S%C3%A4kerhetsregler",
+        "title": "Säkerhetsregler på Valkebobadet",
+        "selector": "html:has(#vb_content_main article > ol) head title",
+        "requiredText": "^Valkebobadet$",
+        "rules": [
+          {
+            "selector": "#vb_content_main article > ol > li",
+            "pattern": "^Barn under 12 år och alla icke simkunniga över 12 år måste alltid bada tillsammans med simkunnig vuxen \\(gäller ej barn i simskola\\)[.]$",
+            "text": "Barn under 12 år och icke simkunniga över 12 år badar med en simkunnig vuxen. Regeln gäller inte i simskolan."
+          },
+          {
+            "selector": "#vb_content_main article > ol > li",
+            "pattern": "^Barn över 12 år ska kunna simma 200 meter för att få besöka badet utan ansvarig vuxen[.]$",
+            "text": "Barn över 12 år måste kunna simma 200 meter för att besöka badet utan ansvarig vuxen."
+          },
+          {
+            "selector": "#vb_content_main article > ol > li",
+            "pattern": "^Barn 0-6 år ska vara inom en armlängds avstånd[.]$",
+            "text": "Barn 0–6 år ska hållas inom en armlängd."
+          }
+        ]
+      },
+      {
+        "url": "https://www.valkebobadet.se/Information/Badet",
+        "title": "Besöksinformation för Valkebobadet",
+        "selector": "html:has(head title:contains('Valkebobadet')) .breadcrumbs_item.current",
+        "requiredText": "^Om anläggningen$",
+        "rules": [
+          {
+            "selector": "#vb_content_main article > ul.trx_addons_list_square > li",
+            "pattern": "^Har du riktigt små barn behöver de skugga ibland[.] Vi lånar ut solparasoll utan kostnad till dig som badar hos oss[.]$",
+            "text": "Badgäster kan låna solparasoll utan kostnad."
+          }
+        ]
+      }
+    ]
   },
   {
     "municipalityCode": "0580",
@@ -21940,7 +21978,22 @@
           "url": "https://himnabadet.se/oppettider/"
         }
       ]
-    }
+    },
+    "visitPages": [
+      {
+        "url": "https://himnabadet.se/om-himnabadet/",
+        "title": "Simkunnighet och barnbassänger på Himnabadet",
+        "selector": "html:has(head link[rel=canonical][href='https://himnabadet.se/om-himnabadet/']) main > h1",
+        "requiredText": "^Om Himnabadet$",
+        "rules": [
+          {
+            "selector": "main > p",
+            "pattern": "^Himnabadet består av 3 bassänger, en 50-meters bassäng för badande som kan simma 25 meter, en mellanbassäng för icke simkunniga barn och en plaskdamm för de minsta[.]$",
+            "text": "För att bada i 50-metersbassängen måste du kunna simma 25 meter. Det finns en mellanbassäng för barn som inte kan simma och en plaskdamm för de minsta."
+          }
+        ]
+      }
+    ]
   },
   {
     "municipalityCode": "0580",
@@ -44484,7 +44537,25 @@
         "unavailableEvidence": {"cafe": "Det finns ingen försäljning men du kan ta med egen fika att äta på anvisad plats inne i badet\\."}
       }
     ],
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/ljungby-simhall-och-aventyrsbad",
+        "title": "Klädskåp och pensionärsbad i Ljungby simhall",
+        "selector": "html:has(head link[rel=canonical][href='https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/ljungby-simhall-och-aventyrsbad']) main h1",
+        "requiredText": "^Ljungby simhall och äventyrsbad$",
+        "rules": [
+          {
+            "selector": "main #svid12_7852058518f0f742abb9f80 p",
+            "pattern": "^Måndag-fredag kl[.] 8-14 badar alla pensionärer som är folkbokförda i Ljungby kommun gratis[.]$",
+            "text": "Pensionärer folkbokförda i Ljungby kommun badar gratis vardagar kl. 08.00–14.00, när badet är öppet."
+          },
+          {
+            "selector": "main p:contains('ett armband som du lånar av oss i receptionen')",
+            "pattern": "^Du kan smidigt låsa in dina värdesaker i skåpen i omklädningsrummen med hjälp att ett armband som du lånar av oss i receptionen[.]$",
+            "text": "Låna ett armband i receptionen för att låsa klädskåpet."
+          }
+        ]
+      },{
       "url": "https://www.ljungby.se/kommun-och-politik/kommunens-organisation/kommunala-rad/tillganglighetsradet/minnesanteckningar-260924",
       "title": "Bassänglyft och tillgänglig dusch",
       "selector": "p:contains(\"En mobil bassänglift finns i drift\")",
