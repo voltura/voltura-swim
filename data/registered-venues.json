@@ -52964,6 +52964,92 @@
     "id": "selma-spa-sunne",
     "visitPages": [
       {
+        "url": "https://selmaspa.se/paket/dagspa-med-frukost/",
+        "title": "Selma Spa: paket med frukost",
+        "selector": "main h1",
+        "requiredText": "^Dagspa med frukost$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Tillgång till vårt spa- och träningsområde 09:00[-–]13:00[.]?$",
+            "text": "Paketet med frukost har spatid 09.00–13.00 på de datum som går att boka."
+          },
+          {
+            "selector": "main h5",
+            "pattern": "^549 SEK per person$",
+            "text": "Paketet med frukost kostar 549 kr per person."
+          }
+        ]
+      },
+      {
+        "url": "https://selmaspa.se/paket/dagspa-med-lunch/",
+        "title": "Selma Spa: paket med lunch",
+        "selector": "main h1",
+        "requiredText": "^Dagspa med lunch$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Tillgång till vårt tränings- och spaområde 11:00[-–]15:00[.]?$",
+            "text": "Paketet med lunch har spatid 11.00–15.00 på de datum som går att boka."
+          },
+          {
+            "selector": "main h5",
+            "pattern": "^599 SEK per person$",
+            "text": "Paketet med lunch kostar 599 kr per person."
+          }
+        ]
+      },
+      {
+        "url": "https://selmaspa.se/paket/dagspa-med-middag/",
+        "title": "Selma Spa: paket med middag",
+        "selector": "main h1",
+        "requiredText": "^Dagspa med middag$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Tillgång till vårt spa- och träningsområde 17:30[-–]19:30[.]?$",
+            "text": "Paketet med middag har spatid 17.30–19.30 på de datum som går att boka."
+          },
+          {
+            "selector": "main h5",
+            "pattern": "^849 SEK per person$",
+            "text": "Paketet med middag kostar 849 kr per person."
+          }
+        ]
+      },
+      {
+        "url": "https://selmaspa.se/paket/dagspa-med-behandling/",
+        "title": "Selma Spa: paket med behandling",
+        "selector": "main h1",
+        "requiredText": "^Spa & behandling$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Tillgång till vårt spa- och träningsområde 11:00[-–]15:00[.]?$",
+            "text": "Paketet med behandling har spatid 11.00–15.00 på de datum som går att boka."
+          },
+          {
+            "selector": "main h5",
+            "pattern": "^Från 1095 SEK per person$",
+            "text": "Paketet med behandling kostar från 1095 kr per person."
+          }
+        ]
+      },
+      {
+        "url": "https://selmaspa.se/spa-i-varmland/vara-pooler-bastur/",
+        "title": "Fyra bastutyper på Selma Spa",
+        "selector": "main h1",
+        "requiredText": "^Selma Spa pooler & bastur$",
+        "rules": [
+          {
+            "selector": "main h1:contains('Örtbastu'), main h1:contains('Ångbastu'), main h1:contains('Torrbastu'), main h1:contains('IR-bastu')",
+            "lineCount": 4,
+            "pattern": "^Örtbastu Ångbastu Torrbastu IR-bastu$",
+            "text": "Selma Spa har örtbastu, ångbastu, torrbastu och IR-bastu."
+          }
+        ]
+      },
+      {
         "url": "https://selmaspa.se/paket/dagspa-heldag/",
         "title": "Dagspa heldag – paket för vuxna",
         "selector": "main h1",
