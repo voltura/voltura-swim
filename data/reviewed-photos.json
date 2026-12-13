@@ -13335,5 +13335,18 @@
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       }
     }
+  ],
+  "namdo-langvik-bastu": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Bastu_N%C3%A4md%C3%B6_L%C3%A5ngvik.jpg/960px-Bastu_N%C3%A4md%C3%B6_L%C3%A5ngvik.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bastu_N%C3%A4md%C3%B6_L%C3%A5ngvik.jpg",
+      "publisher": "Salgo60 / Wikimedia Commons",
+      "caption": "Entrén till bastun i Långvik på Nämdö",
+      "cover": true,
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    }
   ]
 }

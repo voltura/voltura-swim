@@ -59,6 +59,7 @@ import { alvstrandenNewYearClosure, collectOstersundTickets } from "./swedish-sp
 import { hagabadetHours } from "./hagabadet-hours.mjs";
 import { collectKalkPublicBookings } from "./kalk-spa-booking.mjs";
 import { collectOresundSpaVisit } from "./oresund-spa-visit.mjs";
+import { namdoSeason } from "./namdo-sauna-season.mjs";
 import { upperHouseMaintenance } from "./upper-house-maintenance.mjs";
 import { gallivareHoliday } from "./gallivare-holiday-hours.mjs";
 import { collectVannMaintenance } from "./vann-maintenance.mjs";
@@ -18001,6 +18002,9 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
       : venue.format === "tanumHorisontHours"
         ? tanumHorisontHours(published, venue, source, today, supportingPage, specialHours)
         : parsers[venue.format](published, venue, source, today, supportingPage, previousSection));
+  if (venue.id === "namdo-langvik-bastu" && !missingOptionalHours) {
+    timetable.closure = namdoSeason(published, source, today);
+  }
   if (venue.id === "upper-house-spa" && !missingOptionalHours) {
     const result = upperHouseMaintenance(published, source, today, previousSection, timetable.hours?.[0]);
     timetable.exceptions = [...(timetable.exceptions ?? []), ...result.exceptions];

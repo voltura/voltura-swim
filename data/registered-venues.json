@@ -62442,5 +62442,58 @@
       ]
     },
     "photoSources": []
+  },
+  {
+    "id": "namdo-langvik-bastu",
+    "name": "Långviks bastu på Nämdö",
+    "operator": "Skärgårdsstiftelsen",
+    "municipalityCode": "0120",
+    "format": "factsOnly",
+    "requiredText": "på Nämdö finns Skärgårdsstiftelsens bastur som är öppna för allmänheten",
+    "url": "https://skargardsstiftelsen.se/var-verksamhet/tillganglig-skargard/bastu/",
+    "district": "Nämdö",
+    "address": "Långvik, Nämdö",
+    "location": [
+      59.2019515,
+      18.7122416
+    ],
+    "environment": "indoor",
+    "pools": [],
+    "amenities": [
+      "sauna"
+    ],
+    "visitPages": [
+      {
+        "url": "https://skargardsstiftelsen.se/var-verksamhet/tillganglig-skargard/bastu/",
+        "title": "Så fungerar besöket",
+        "selector": "html:has(head link[rel=canonical][href=\"https://skargardsstiftelsen.se/var-verksamhet/tillganglig-skargard/bastu/\"]) main .article__richtext li",
+        "requiredText": "Alla Skärgårdsstiftelsens bastur är bokningsfria!",
+        "rules": [
+          {
+            "selector": "html:has(head link[rel=canonical][href=\"https://skargardsstiftelsen.se/var-verksamhet/tillganglig-skargard/bastu/\"]) main .article__richtext li:has(>strong:contains(\"Hur bokar jag?\"))",
+            "pattern": "^Alla Skärgårdsstiftelsens bastur är bokningsfria! Först till kvarn gäller[.]$",
+            "text": "Ingen bokning. Först till kvarn gäller."
+          },
+          {
+            "selector": "html:has(head link[rel=canonical][href=\"https://skargardsstiftelsen.se/var-verksamhet/tillganglig-skargard/bastu/\"]) main .article__richtext li:has(>strong:contains(\"eldningsförbud\"))",
+            "pattern": "^När eldningsförbud råder är vedeldade bastur stängda[.]$",
+            "text": "Bastun är stängd vid eldningsförbud."
+          }
+        ]
+      }
+    ],
+    "visit": {
+      "links": [
+        {
+          "title": "Skärgårdsstiftelsens bastur och besöksregler",
+          "url": "https://skargardsstiftelsen.se/var-verksamhet/tillganglig-skargard/bastu/"
+        },
+        {
+          "title": "Se läget på Stockholm Archipelago Trails karta",
+          "url": "https://map.stockholmarchipelagotrail.com/en?id=sat:poi:8n3kf"
+        }
+      ]
+    },
+    "photoSources": []
   }
 ]

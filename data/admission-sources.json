@@ -6769,5 +6769,18 @@
       "requiredPriceRows": 2,
       "retainLastGoodOnFailure": true
     }
+  ],
+  "namdo-langvik-bastu": [
+    {
+      "url": "https://skargardsstiftelsen.se/var-verksamhet/tillganglig-skargard/bastu/",
+      "title": "Avgift för bastubesök",
+      "selector": "html:has(head link[rel=canonical][href=\"https://skargardsstiftelsen.se/var-verksamhet/tillganglig-skargard/bastu/\"]) main .article__richtext li:has(>strong:contains(\"Vad kostar det?\"))",
+      "rows": "li",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^[0-9]+ kr/vuxen, betalas med Swish[.]$",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true
+    }
   ]
 }
