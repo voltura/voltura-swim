@@ -13,7 +13,7 @@ const page='<link rel="canonical" href="https://avesta.se/gora-och-uppleva/metro
   '<div class="faq" aria-label="Information"><h2 class="collapsible-header">Avvikande öppettider jul och nyår</h2>'+
   '<div class="collapsible-body"><table>'+rows.map(r=>tr(...r)).join("")+'</table></div></div>'+
   '<p>Senast granskad 11 december 2026.</p></main>';
-const run=(html,d)=>parseRegistered(venue,html,html,d,d+"T09:00:00Z").sections[0];
+const run=(html,d,prior)=>parseRegistered(venue,html,html,d,d+"T09:00:00Z",undefined,prior).sections[0];
 test("Metropoolen honours dated facility swimming without promoting teaching-pool opening",()=>{
   const section=run(page,"2026-12-13");
   assert.equal(section.exceptions.length,9);
@@ -22,4 +22,14 @@ test("Metropoolen honours dated facility swimming without promoting teaching-poo
   assert.equal(hoursFor(section,{...section.hours[0],label:"Undervisningsbassängen"},"2026-12-24"),null);
   assert.equal(run(page,"2027-01-07").exceptions.length,0);
   assert.throws(()=>run(page.replace("31/12","30/12"),"2026-12-13"),/Ambiguous/);
+});
+
+test("Retain exact holiday rows and their timestamps on disappearance",()=>{
+  const prior=run(page,"2026-12-13");
+  const missing=page.replace("Avvikande öppettider jul och nyår","Archived");
+  const retained=run(missing,"2027-01-01",prior);
+  assert.deepEqual(retained.exceptions,prior.exceptions);
+  assert.equal(retained.sources.hours.checkedAt,prior.sources.hours.checkedAt);
+  assert.deepEqual(hoursFor(retained,retained.hours[0],"2027-01-01"),[]);
+  assert.equal(run(missing,"2027-01-07",prior).exceptions.length,0);
 });

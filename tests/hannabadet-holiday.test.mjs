@@ -40,6 +40,7 @@ test("Hannabadet does not advertise ordinary public hours over an unreadable lin
 test("Hannabadet retains the programme and section stamps on poster failures", async () => {
   const previous=fixture("2026-12-12T10:00:00Z"), section=fixture("2026-12-13T10:00:00Z");
   previous.exceptions=hannabadetHolidayExceptions();
+  section.exceptions=[{from:"2026-12-21",to:"2027-01-06",kind:"swim",label:"Bassäng",unconfirmed:true}];
   previous.visit={notes:[],links:[{title:"Jul- och nyårstider",url:img}]};
   await collectHannabadetHoliday(section,previous,linked,"2026-12-13",fetchChangedPoster,trySource);
   assert.deepEqual(section.exceptions,previous.exceptions);

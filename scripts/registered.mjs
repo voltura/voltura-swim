@@ -3759,12 +3759,34 @@ function parseFramnasbadet($, _venue, source, today) {
   return { hours: groups.map(([group]) => group), exceptions, closure: schedule.closure };
 }
 
+function retainSwedishChristmas(exceptions, prior, source, today, firstDay, hours) {
+  if (exceptions.length || prior?.sources?.hours?.url !== source.url) return { exceptions };
+  const month=today.slice(5,7);
+  const year=Number(today.slice(0,4))-(month==="01"?1:0);
+  const from=year+"-12-"+firstDay, to=(year+1)+"-01-06";
+  if ((month!=="12" && month!=="01") || today>to) return { exceptions };
+  const retained=(prior.exceptions ?? []).filter(x=>x.from>=from && x.to<=to && x.from===x.to);
+  if (!retained.length) return { exceptions };
+  for (const group of hours) {
+    const old=prior.hours?.find(x=>x.label===group.label && x.kind===group.kind && x.source?.url===source.url);
+    group.source=old?.source ?? prior.sources.hours;
+  }
+  return {exceptions:retained,hoursSource:prior.sources.hours};
+}
+
+function isChristmasPublicationWindow(today) {
+  const month=today.slice(5,7);
+  return month==="12" || month==="01" && today.slice(8)<="06";
+}
+
 function mariestadsChristmas($, today, hours) {
+  if (!isChristmasPublicationWindow(today)) return [];
   const button = $("a[data-env-collapse][aria-controls]").filter((_, x) =>
     normal($(x).text()) === "Öppettider under jul och nyår");
   if (!button.length) return [];
   const id = button.attr("aria-controls");
   const edition = normal($("body").text()).match(/Uppdaterad:\s*\d{1,2}\s+december\s+(20\d{2})\b/iu);
+  if (!edition && today.slice(5,7)==="01") return [];
   if (button.length !== 1 || !/^[a-z0-9_]+$/iu.test(id ?? "") || !edition) throw Error("Missing Mariestad holiday edition");
   const year = Number(edition[1]);
   if (today > (year + 1) + "-01-06") return [];
@@ -3812,7 +3834,7 @@ function mariestadsChristmas($, today, hours) {
   return exceptions;
 }
 
-function parseMariestadsBadhus($, _venue, source, today) {
+function parseMariestadsBadhus($, _venue, source, today, _support, previous) {
   const content = label => {
     const accordion = $("a[aria-controls]").filter((_, node) => normal($(node).text()) === label).first();
     const id = accordion.attr("aria-controls");
@@ -3849,7 +3871,7 @@ function parseMariestadsBadhus($, _venue, source, today) {
   const summer = /under sommarmånaderna juni, juli och augusti är badhuset och gymmet stängt/iu.test(text);
   const year = Number(today.slice(0, 4)) + (today.slice(5, 7) >= "09" ? 1 : 0);
   const closure = summer ? { from: year + "-06-01", to: year + "-08-31", text: "Stängt för säsongen", url: source.url } : undefined;
-  return { hours, holidays, closure, exceptions: mariestadsChristmas($, today, hours) };
+  return { hours, holidays, closure, ...retainSwedishChristmas(mariestadsChristmas($, today, hours), previous, source, today, "22", hours) };
 }
 
 function parseEkudden($, _venue, source, today) {
@@ -9120,10 +9142,12 @@ function huddingeSwimAdmission(hours, exceptions, rows) {
 }
 
 function metropoolenChristmas($, source, today, swim) {
+  if (!isChristmasPublicationWindow(today)) return [];
   const section = $('.faq[aria-label="Information"] .collapsible-header').filter((_, x) =>
     normal($(x).text()) === "Avvikande öppettider jul och nyår");
   if (!section.length) return [];
   const edition = normal($("body").text()).match(/Senast granskad\s+\d{1,2}\s+december\s+(20\d{2})\b/iu);
+  if (!edition && today.slice(5,7)==="01") return [];
   // Avesta serves www requests directly, while canonical links omit www.
   const link = $('link[rel=canonical]').attr("href");
   const actual = link && new URL(link, source.url);
@@ -9155,7 +9179,7 @@ function metropoolenChristmas($, source, today, swim) {
   return exceptions;
 }
 
-function parseAvestaPool($, venue, source, today) {
+function parseAvestaPool($, venue, source, today, _support, previous) {
   const content = $(".page-content-main").first();
   const expected = venue.groups.length === 1 ? weekdays : weekdays.slice(0, 5);
   const rows = content.find("table").toArray().map(table => tableRows($, $(table))
@@ -9177,7 +9201,9 @@ function parseAvestaPool($, venue, source, today) {
   });
   const notices = [];
   const exceptions = [];
-  if (venue.id === "metropoolen") exceptions.push(...metropoolenChristmas($, source, today, hours[0]));
+  if (venue.id === "metropoolen") {
+    return {hours, notices, ...retainSwedishChristmas(metropoolenChristmas($, source, today, hours[0]), previous, source, today, "23", hours)};
+  }
   if (venue.id === "horndals-badhus") {
     const holidayTable = content.find("h2,h3,h4").filter((_, node) =>
       /^Öppettider jul och nyår\.?$/iu.test(normal($(node).text()))).first().next("table");
@@ -9571,12 +9597,14 @@ function parseNybrostrand($, _venue, source, today) {
 }
 
 function vellingeIngelstadChristmas($, source, today, swim) {
+  if (!isChristmasPublicationWindow(today)) return [];
   const block = $("main .sv-text-portlet-content").filter((_, x) =>
     $(x).children("h2").toArray().some(y => normal($(y).text()) === "Aktuellt på badhuset"));
   const heading = block.children("p").filter((_, x) => normal($(x).text()) === "Öppettider i jul");
   if (!heading.length) return [];
   const updated = $("main time[datetime]").first().attr("datetime")?.slice(0, 10);
   const edition = updated?.match(/^(20\d{2})-12-\d{2}$/u);
+  if (!edition && today.slice(5,7)==="01") return [];
   const canon = $('link[rel=canonical]').attr("href");
   if (!edition || !canon || new URL(canon, source.url).href !== source.url ||
       heading.length !== 1 || block.length !== 1) throw Error("Unverified Västra Ingelstad holiday edition");
@@ -9602,7 +9630,7 @@ function vellingeIngelstadChristmas($, source, today, swim) {
   return exceptions;
 }
 
-function parseVellingeHours($, venue, source, today) {
+function parseVellingeHours($, venue, source, today, _support, previous) {
   const tables = $("main table");
   const swimWeek = emptyWeek();
   const entryWeek = emptyWeek();
@@ -9639,7 +9667,7 @@ function parseVellingeHours($, venue, source, today) {
   const swim = makeGroup(swimming, swimWeek, source);
   if (!venue.entrySchedule) {
     const exceptions = venue.id === "badhuset-vastra-ingelstad" ? vellingeIngelstadChristmas($, source, today, swim) : [];
-    return { hours: [swim], exceptions };
+    return { hours: [swim], ...retainSwedishChristmas(exceptions, previous, source, today, "24", [swim]) };
   }
 
   const entry = makeGroup({ label: "Kassan", kind: "entry" }, entryWeek, source);

@@ -67,7 +67,11 @@ export async function collectHannabadetHoliday(section, previous, html, today, f
   if (!recognised && !prior.length && !reference) return;
   const published = recognised ? exact : prior.length ? prior : [{from,to,label,kind,unconfirmed:true}];
   const overrides = published.filter(x=>x.to>=today);
-  section.exceptions = [...section.exceptions.filter(x=>!overrides.some(y=>x.kind===y.kind && x.label===y.label && x.from===y.from && x.to===y.to)), ...overrides];
+  section.exceptions = [...section.exceptions.filter(x=>{
+    if (x.kind!==kind || x.label!==label) return true;
+    if ((recognised || prior.length) && x.unconfirmed && x.from===from && x.to===to) return false;
+    return !overrides.some(y=>x.from===y.from && x.to===y.to);
+  }), ...overrides];
   if (!recognised && !prior.length) return;
   if (!recognised) {
     const previousSource = previous?.sources?.hours;
