@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { registerHooks } from "node:module";
 import { addDays, availability, hoursFor, plannedSwimWindows, weekday } from "../src/availability.ts";
 import { parseRegistered } from "../scripts/registered.mjs";
 import { load } from "cheerio";
@@ -20,7 +21,7 @@ const cell = (section, label, date) => hoursFor(section, section.hours.find(grou
 const tbl = (rows, open = "<table>", wrap = x => x) => open + rows.map(row =>
   "<tr>" + row.map(value => "<td>" + wrap(value) + "</td>").join("") + "</tr>").join("") + "</table>";
 
-function orkelljunga(venue) {
+function orkelljunga(venue, play = false) {
   const ordinary = canonical(venue.hoursUrl.replace("www.", "")) +
     "<h3>Öppettider Simhall</h3><h3>17 augusti - 19 december</h3>" +
     tbl(dates.slice(0, 6).map(day => [day, day === "Lördag" ? "10-15" : "16-20"]), "<table>", value => "<p>" + value + "</p>") +
@@ -29,9 +30,9 @@ function orkelljunga(venue) {
   const specials = canonical(venue.exceptionsUrl.replace("www.", "")) +
     "<h1>Öppettider Jul &amp; Nyår 2026/2027</h1><h1>Simhall/Bowling/Sol/Gym (utan tagg)</h1><h1>21 dec - 9 jan</h1>" +
     "<h3>21-26 dec</h3><h3>vecka 52</h3>" + table([["Måndag","16-19"],["Tisdag","16-19"],["Ons-lör","Stängt God jul!"]]) +
-    "<h3>28 dec-2 jan</h3><h3>vecka 53</h3>" + table([["Mån-ons","10-19"],["Tors-fre","Stängt Gott nytt år"],["Lördag","10-15"]]) +
+    "<h3>28 dec-2 jan</h3><h3>vecka 53</h3>" + table([...(play ? [["Mån","10-19 Lekbad m Bläckis och endast motionssim efter kl 16"],["Tis-ons","10-19 Lekbad m Bläckis till kl 15,30"]] : [["Mån-ons","10-19"]]), ["Tors-fre","Stängt Gott nytt år"],["Lördag",play ? "10-15 Lekbad m Bläckis till kl 14,30" : "10-15"]]) +
     "<h3>4 jan-9 jan</h3><h3>vecka 1</h3>" + table([["Måndag","10-19"],["Tis-ons","Stängt"],["Tors-fre","10-19"],["Lördag","10-15"]]) +
-    "<h2>Happenings Jullov</h2><p>Lovbiljett till och med 10 januari</p>" + table([["Söndag","08-20"]]);
+    "<h2>Happenings Jullov</h2><p>Lovbiljett till och med 10 januari</p>" + (play ? "<p>Bada med Bläckis under jullovet mellan kl 10-15,30, (lördagar mellan kl 10-14,30). Vi har lek i hela bassängen, trevlig musik och tävlingar!</p>" : "") + table([["Söndag","08-20"]]);
   return { ordinary,specials };
 }
 
@@ -67,6 +68,44 @@ test("Örkelljunga pins its undated term and never treats omitted holiday Sunday
   assert.notEqual(cell(next,"Bassäng","2027-01-11"),null);
   assert.equal(next.statusRequired,false);
   assert.throws(()=>parse(venue,ordinary.replace("17 augusti","18 augusti"),"2027-01-11"), /Unverified Örkelljunga timetable year/);
+});
+
+test("Örkelljunga keeps family play open without advertising 25 m lap sessions", async () => {
+  const venue = find("orkelljunga-simhall"), { ordinary, specials } = orkelljunga(venue, true);
+  const hook = registerHooks({ resolve: (specifier, context, next) => next(
+    context.parentURL?.includes("/src/") && /^\.\/[a-z-]+$/u.test(specifier) ? specifier + ".ts" : specifier, context) });
+  let directory;
+  try { directory = await import("../src/directory.ts"); } finally { hook.deregister(); }
+  const { findFacilities, initialFilters } = directory;
+  const facility = date => parseRegistered(venue, ordinary, ordinary, date, stamp(date), specials);
+  const plan = (date, minute, length, value = facility(date), clock = stamp(date)) => findFacilities(
+    [value], { ...initialFilters(), length, plan: { date, minute, duration: 20, length } }, "availability", undefined, new Date(clock), true);
+  const dec28 = facility("2026-12-28");
+  const section = dec28.sections[0];
+  const general = section.hours.find(group => group.facilityOnly);
+  const lap = section.hours.find(group => group.poolLength === 25);
+  assert.notEqual(general.label, lap.label);
+  assert.equal(plan("2026-12-28", 660, 0).length, 1);
+  assert.equal(plan("2026-12-28", 660, 25).length, 0);
+  assert.equal(plan("2026-12-28", 945, 25).length, 0);
+  assert.equal(plan("2026-12-28", 960, 25).length, 1);
+  assert.equal(plan("2026-12-29", 1000, 0).length, 1);
+  assert.equal(plan("2026-12-29", 1000, 25).length, 0);
+  assert.equal(plan("2026-12-22", 975, 25).length, 1);
+  assert.equal(plan("2027-01-02", 660, 0).length, 1);
+  assert.equal(plan("2027-01-02", 660, 25).length, 0);
+  assert.equal(plan("2027-01-02", 870, 0).length, 0);
+  assert.deepEqual(hoursFor(section, general, "2026-12-25"), []);
+  assert.deepEqual(hoursFor(section, lap, "2026-12-25"), []);
+  for (const date of ["2026-12-27", "2027-01-03", "2027-01-10"]) {
+    assert.equal(hoursFor(section, general, date), null);
+    assert.equal(hoursFor(section, lap, date), null);
+    assert.equal(plan(date, 660, 0).length, 0);
+  }
+  const outage = parseRegistered(venue, ordinary, ordinary, "2026-12-28", "2026-12-28T15:00:00+01:00", "", section);
+  assert.equal(outage.sections[0].sources.status.checkedAt, section.sources.status.checkedAt);
+  assert.deepEqual(outage.sections[0].exceptions, section.exceptions);
+  assert.equal(plan("2026-12-28", 960, 25, outage, "2026-12-28T15:00:00+01:00").length, 0);
 });
 
 function hagadal(venue) {
