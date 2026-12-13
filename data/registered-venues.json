@@ -43730,7 +43730,17 @@
   },
   {
     "id": "vattenhuset-vasastan",
-    "visitPages": [
+    "visitPages": [{
+      "url": "https://vattenhuset.com/priser-villkor",
+      "title": "Privat bassänghyra, inte badentré",
+      "rules": [
+        {
+          "selector": "p:contains('Östermalm och Norrtull, Sickla Hammarby och Älvsjö:') + p + p + p + p:contains('Bassänghyra/h')",
+          "pattern": "^Bassänghyra/h 1850kr 6% moms vid träning och 25% för fritid[.]$",
+          "text": "Privat bassänghyra: 1 850 kr per timme enligt Vattenhuset. Angiven moms är 6 % för träning och 25 % för fritid. Det är inte en badbiljett."
+        }
+      ]
+    },
       {
         "url": "https://vattenhuset.com/priser-villkor",
         "title": "Priser för vattengymnastik",
@@ -43812,7 +43822,17 @@
   },
   {
     "id": "vattenhuset-hammarby-sjostad",
-    "visitPages": [
+    "visitPages": [{
+      "url": "https://vattenhuset.com/priser-villkor",
+      "title": "Privat bassänghyra, inte badentré",
+      "rules": [
+        {
+          "selector": "p:contains('Östermalm och Norrtull, Sickla Hammarby och Älvsjö:') + p + p + p + p:contains('Bassänghyra/h')",
+          "pattern": "^Bassänghyra/h 1850kr 6% moms vid träning och 25% för fritid[.]$",
+          "text": "Privat bassänghyra: 1 850 kr per timme enligt Vattenhuset. Angiven moms är 6 % för träning och 25 % för fritid. Det är inte en badbiljett."
+        }
+      ]
+    },
       {
         "url": "https://vattenhuset.com/priser-villkor",
         "title": "Priser för vattengymnastik",
@@ -43894,7 +43914,17 @@
   },
   {
     "id": "vattenhuset-alvsjo",
-    "visitPages": [
+    "visitPages": [{
+      "url": "https://vattenhuset.com/priser-villkor",
+      "title": "Privat bassänghyra, inte badentré",
+      "rules": [
+        {
+          "selector": "p:contains('Östermalm och Norrtull, Sickla Hammarby och Älvsjö:') + p + p + p + p:contains('Bassänghyra/h')",
+          "pattern": "^Bassänghyra/h 1850kr 6% moms vid träning och 25% för fritid[.]$",
+          "text": "Privat bassänghyra: 1 850 kr per timme enligt Vattenhuset. Angiven moms är 6 % för träning och 25 % för fritid. Det är inte en badbiljett."
+        }
+      ]
+    },
       {
         "url": "https://vattenhuset.com/priser-villkor",
         "title": "Priser för vattengymnastik",
@@ -43985,7 +44015,17 @@
   },
   {
     "id": "vattenhuset-ostermalm",
-    "visitPages": [
+    "visitPages": [{
+      "url": "https://vattenhuset.com/priser-villkor",
+      "title": "Privat bassänghyra, inte badentré",
+      "rules": [
+        {
+          "selector": "p:contains('Östermalm och Norrtull, Sickla Hammarby och Älvsjö:') + p + p + p + p:contains('Bassänghyra/h')",
+          "pattern": "^Bassänghyra/h 1850kr 6% moms vid träning och 25% för fritid[.]$",
+          "text": "Privat bassänghyra: 1 850 kr per timme enligt Vattenhuset. Angiven moms är 6 % för träning och 25 % för fritid. Det är inte en badbiljett."
+        }
+      ]
+    },
       {
         "url": "https://vattenhuset.com/priser-villkor",
         "title": "Priser för vattengymnastik",
