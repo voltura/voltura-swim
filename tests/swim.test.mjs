@@ -6552,7 +6552,7 @@ test("Sorsele applies holiday swimming sessions and public closures across New Y
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const venue = venues.find(item => item.id === "sorsele-simhall");
   const days = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
-  const regular = days.map(day => "<tr><td>" + day + "</td><td>14.00-18.00</td><td>11.30-12.00</td><td>Stängt</td></tr>").join("");
+  const regular = days.map(day => "<tr><td>" + (day === "Lördag" ? day + " (jämna veckor)" : day) + "</td><td>14.00-18.00</td><td>11.30-12.00</td><td>Stängt</td></tr>").join("");
   const html = "<main><table><tr><th>Dag</th><th>Allmänt bad</th><th>Motionssim</th><th>Minibad</th></tr>" + regular + "</table></main>";
   const holiday = '<main><article id="main-content"><h1>Avvikande öppettider</h1>' +
     "<p>Sorsele Simhall:s öppettider under jullovet 2026-2027</p><p>Tisdag 22/12</p>" +
@@ -6569,10 +6569,13 @@ test("Sorsele applies holiday swimming sessions and public closures across New Y
   assert.deepEqual(hoursFor(section, family, "2026-12-22"), [{ start: 600, end: 780 }, { start: 1080, end: 1215 }]);
   assert.deepEqual(hoursFor(section, small, "2026-12-22"), []);
   assert.deepEqual(hoursFor(section, family, "2026-12-26"), []);
+  assert.equal(section.exceptions.filter(item => item.label === family.label && item.from === "2026-12-26").length, 1);
   assert.deepEqual(hoursFor(section, family, "2027-01-01"), []);
   assert.deepEqual(hoursFor(section, family, "2027-01-07"), [{ start: 600, end: 765 }]);
   const outage = parseRegistered(venue, html, undefined, "2026-12-06", "2026-12-06T09:30Z", undefined, section).sections[0];
   assert.deepEqual(outage.sources.status, section.sources.status);
+  assert.equal(outage.exceptions.filter(item => item.label === family.label && item.from === "2026-12-26").length, 1);
+  assert.deepEqual(hoursFor(outage, outage.hours[0], "2026-12-26"), []);
   assert.deepEqual(hoursFor(outage, outage.hours[0], "2027-01-01"), []);
 });
 

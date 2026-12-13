@@ -4993,7 +4993,7 @@ function parseHallsbergIndoor($, _venue, source, today) {
     const cap = (spans, from, to) => spans.map(span => ({ ...span, start: Math.max(span.start, from), end: Math.min(span.end, to) }))
       .filter(span => span.start < span.end);
     const update = spans => {
-      if (/\bstängt?\b|\bstängd\b/iu.test(special)) {
+      if (/\bstäng(?:t|d|da)\b/iu.test(special)) {
         return windows?.length ? [...cap(spans, 0, windows[0].start), ...cap(spans, windows[0].end, 1440)] : [];
       }
       if (windows?.length) return windows;
@@ -19388,9 +19388,12 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     ...(venue.visit?.notes ?? []), ...(venue.visit?.links ?? []).map(link => link.title),
     ...(venue.pools ?? []).map(pool => pool.name),
   ]);
+  const overrideKey = ({ from, to, kind, label }) => JSON.stringify([from, to, kind, label]);
+  const holidayScopes = venue.format === "sorseleHours" && new Set(irregular.exceptions.map(overrideKey));
+  const regularExceptions = holidayScopes ? exceptions.filter(override => !holidayScopes.has(overrideKey(override))) : exceptions;
   const section = {
     id: venue.id, name: venue.name, environment: venue.environment ?? "indoor", website: venue.url,
-    district: venue.district, ...factsData, hours: [...hours, ...(irregular.hours ?? [])], exceptions: venue.format === "noraHours" ? [...irregular.exceptions, ...exceptions] : [...exceptions, ...irregular.exceptions],
+    district: venue.district, ...factsData, hours: [...hours, ...(irregular.hours ?? [])], exceptions: venue.format === "noraHours" ? [...irregular.exceptions, ...regularExceptions] : [...regularExceptions, ...irregular.exceptions],
     closure: closure && venue.closureUnavailableAmenities ? { ...closure, unavailableAmenities: venue.closureUnavailableAmenities } : closure,
     holidays,
     notices: [...notices, ...irregular.notices], pools: timetable.pools ?? venue.pools ?? [],
@@ -19486,9 +19489,13 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
       section.hours.push(...previousSection.hours.filter(group => group.source.url === previousStatus.url));
     }
     // Older catalogues store both sources together, so prefer a newly verified override for the same scope.
-    const overrideKey = ({ from, to, kind, label }) => JSON.stringify([from, to, kind, label]);
-    const freshOverrides = new Set(section.exceptions.map(overrideKey));
-    section.exceptions = [...previousSection.exceptions.filter(override => !freshOverrides.has(overrideKey(override))), ...section.exceptions];
+    if (venue.format === "sorseleHours") {
+      const lastGood = new Map(previousSection.exceptions.filter(override => override.to >= today).map(override => [overrideKey(override), override]));
+      section.exceptions = [...section.exceptions.filter(override => !lastGood.has(overrideKey(override))), ...lastGood.values()];
+    } else {
+      const freshOverrides = new Set(section.exceptions.map(overrideKey));
+      section.exceptions = [...previousSection.exceptions.filter(override => !freshOverrides.has(overrideKey(override))), ...section.exceptions];
+    }
     const noticeKey = ({ from, to, url, text }) => JSON.stringify([from, to, url, text]);
     const freshNotices = new Set(section.notices.map(noticeKey));
     section.notices.push(...previousSection.notices.filter(notice =>
