@@ -25766,6 +25766,16 @@
     ],
     "amenitiesPages": [
       {
+        "url": "https://www.lugnet.se/aktiviteter/bad/badhuset/babysim-och-simkurser.html",
+        "selector": "main p:contains(\"Vi har babysim, simskola för barn och vuxna\")",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Vi har babysim, simskola för barn och vuxna[.]"
+        }
+      },
+      {
         "url": "https://www.lugnet.se/aktiviteter/bad/badhuset/badhuscafeet.html",
         "keys": [
           "cafe"
@@ -30254,6 +30264,26 @@
   {
     "id": "osterasbadet",
     "amenitiesPages": [
+      {
+        "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/relax",
+        "selector": "main p:contains(\"den bubblande jacuzzin\")",
+        "keys": [
+          "hotTub"
+        ],
+        "evidence": {
+          "hotTub": "hämta energi i den bubblande jacuzzin[.]"
+        }
+      },
+      {
+        "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/vattenaktiviteter/babysim-och-minisim",
+        "selector": "main p:contains(\"Babysim är en lekfull\")",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Babysim är en lekfull och trygg stund"
+        }
+      },
       {
         "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/bad/motionsbassangen",
         "keys": ["divingTower"],
