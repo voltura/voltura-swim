@@ -13773,19 +13773,5 @@
       },
       "cover": false
     }
-  ],
-  "karlskrona-varmbadhus": [
-    {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Varmbadhuset_Karlskrona.JPG",
-      "source": "https://commons.wikimedia.org/wiki/File:Varmbadhuset_Karlskrona.JPG",
-      "publisher": "Boatbuilder / Wikimedia Commons",
-      "credit": "Boatbuilder",
-      "caption": "Karlskrona varmbadhus utifrån, september 2010",
-      "license": {
-        "name": "CC BY-SA 3.0",
-        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
-      },
-      "cover": false
-    }
   ]
 }
