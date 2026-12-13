@@ -14090,6 +14090,30 @@
         "url": "https://creativecommons.org/licenses/by/4.0/"
       },
       "cover": true
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/2024-07-29_3811_Kallbadhuset_i_Varberg.jpg/960px-2024-07-29_3811_Kallbadhuset_i_Varberg.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:2024-07-29_3811_Kallbadhuset_i_Varberg.jpg",
+      "caption": "Gångbron till entrén på Kallbadhuset i Varberg",
+      "publisher": "G och J / Wikimedia Commons",
+      "credit": "G och J",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/2024-07-29_3803_Kallbadhuset_i_Varberg.jpg/960px-2024-07-29_3803_Kallbadhuset_i_Varberg.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:2024-07-29_3803_Kallbadhuset_i_Varberg.jpg",
+      "caption": "Kallbadhuset i Varberg sett från havet",
+      "publisher": "G och J / Wikimedia Commons",
+      "credit": "G och J",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "cover": false
     }
   ],
   "stromstads-kallbadhus": [
@@ -14328,6 +14352,19 @@
       "publisher": "Wikimedia Commons",
       "credit": "Dependability",
       "caption": "Kokpunkten Actionbad i Västerås gamla ångkraftverk, 2017.",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Kokpunkten_02.jpg",
+      "preview": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Kokpunkten_02.jpg/960px-Kokpunkten_02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Kokpunkten_02.jpg",
+      "publisher": "Dependability / Wikimedia Commons",
+      "credit": "Dependability",
+      "caption": "Kokpunkten Actionbad från gångstråket vid Västerås gamla ångkraftverk, 2017",
       "license": {
         "name": "CC BY-SA 4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"

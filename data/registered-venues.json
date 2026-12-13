@@ -24236,7 +24236,61 @@
   },
   {
     "id": "kokpunkten",
-    "visitPages": [{"url":"https://kokpunkten.se/infor-besoket/tillganglighet/","title":"Tillgänglighet på Kokpunkten","selector":"main p","rules":[{"pattern":"Handikapparkering finns i direkt anslutning till entrén.*Två stycken direkt intill entrén samt fyra stycken platser på stora parkeringen","text":"Två tillgängliga parkeringsplatser vid entrén och fyra på den asfalterade stora parkeringen."},{"pattern":"Ledsagare går in gratis mot uppvisande av ledsagar/assistansintyg","text":"Ledsagare går in gratis med ledsagar- eller assistansintyg. Vid förköp köper bara badgästen biljett."}]}],
+    "visitPages": [
+      {
+        "url": "https://kokpunkten.se/infor-besoket/sakerhet/",
+        "title": "Barn och simkunnighet på Kokpunkten",
+        "selector": "main h1",
+        "requiredText": "^Säkerhet på Kokpunkten$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Barn och ungdomar 0[-–]11 år får bara besöka oss i sällskap av betalande och badande myndig person[.]",
+            "text": "Barn till och med 11 år måste ha sällskap av en betalande vuxen som också badar."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Barn under 8 år eller som inte är simkunniga får inte bada i någon bassäng utan sällskap av badande vuxen[.]$",
+            "text": "Barn under 8 år och barn som inte kan simma behöver ha en badande vuxen med sig i varje bassäng."
+          }
+        ]
+      },
+      {
+        "url": "https://kokpunkten.se/attraktioner/barnlandet/",
+        "title": "Barnlandets rekommenderade ålder",
+        "selector": "main h1",
+        "requiredText": "^Barnlandet$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Rekommenderad ålder: 2[-–]6 år$",
+            "text": "Barnlandet rekommenderas för barn från 2 till 6 år."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Ingår i inträdet$",
+            "text": "Barnlandet ingår i inträdet."
+          }
+        ]
+      },
+      {
+        "url": "https://kokpunkten.se/priser-och-biljetter/",
+        "title": "Biljettvillkor och prisskillnad på Kokpunkten",
+        "selector": "main h1",
+        "requiredText": "^Priser & Biljetter$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Alla besökare behöver en inträdesbiljett, oavsett om du ska bada eller håller dig på torra land[.]$",
+            "text": "Alla besökare behöver biljett, även den som inte badar."
+          },
+          {
+            "selector": "main p",
+            "pattern": "Observera att drop in-biljetter som köps på plats kostar 50:- mer än webb-biljetter[.]$",
+            "text": "En drop-in-biljett som köps på plats kostar 50 kr mer än webbiljetten. Grundpriset varierar med besöksdag."
+          }
+        ]
+      },{"url":"https://kokpunkten.se/infor-besoket/tillganglighet/","title":"Tillgänglighet på Kokpunkten","selector":"main p","rules":[{"pattern":"Handikapparkering finns i direkt anslutning till entrén.*Två stycken direkt intill entrén samt fyra stycken platser på stora parkeringen","text":"Två tillgängliga parkeringsplatser vid entrén och fyra på den asfalterade stora parkeringen."},{"pattern":"Ledsagare går in gratis mot uppvisande av ledsagar/assistansintyg","text":"Ledsagare går in gratis med ledsagar- eller assistansintyg. Vid förköp köper bara badgästen biljett."}]}],
     "poolTemperatures": {
       "url": "https://kokpunkten.se/foretag/abonnera-actionbadet/",
       "selector": ".wpb_wrapper p:contains('upplevelsepoolen')",
@@ -39888,6 +39942,70 @@
     },
     "visitPages": [
       {
+        "url": "https://arenaalvhogsborg.se/bad/badsakerhet-riktlinjer/",
+        "title": "Barn och badkläder på Arena Älvhögsborg",
+        "selector": "main h1",
+        "requiredText": "^badsäkerhet$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Blöjbarn ska ha särskild babybadbyxa/simbyxa [(]ej badblöja[)][.]$",
+            "text": "Barn som använder blöja ska ha särskild babybadbyxa eller simbyxa. Badblöja är inte tillåten här."
+          },
+          {
+            "heading": "Barn under 6 år",
+            "pattern": "^Ansvarig vuxen ombytt till badkläder ska vara med i vattnet hela tiden med en armslängd avstånd från barnet[.]$",
+            "text": "En ombytt vuxen behöver vara i vattnet inom en armlängd från barn under 6 år."
+          },
+          {
+            "heading": "Barn under 12 år",
+            "pattern": "^Av säkerhetsskäl tillåter vi max 3 barn/vuxen vid besök i vårt bad[.]$",
+            "text": "Högst tre barn per vuxen i badet."
+          }
+        ]
+      },
+      {
+        "url": "https://arenaalvhogsborg.se/artikel/mer-tid-att-relaxa-i-mellandagarna/",
+        "title": "Relaxens särskilda öppettider under mellandagarna",
+        "selector": "html:has(head meta[property=\"article:published_time\"][content^=\"2026-12-01\"]) h1",
+        "requiredText": "^Mer tid att relaxa i mellandagarna$",
+        "validTo": "2026-12-29",
+        "rules": [
+          {
+            "selector": "p",
+            "pattern": "^Söndag 27 december 10[.]00[-–]18[.]00(?: |$)",
+            "lineCount": 2,
+            "text": "Storgatans relax har förlängt öppet söndag 27 december 2026 kl. 10.00–18.00. Det gäller inte simhallens öppettider."
+          },
+          {
+            "selector": "p",
+            "pattern": "^Måndag 28 december 10[.]00[-–]21[.]00(?: |$)",
+            "lineCount": 2,
+            "text": "Storgatans relax har förlängt öppet måndag 28 december 2026 kl. 10.00–21.00. Det gäller inte simhallens öppettider."
+          },
+          {
+            "selector": "p",
+            "pattern": "^Tisdag 29 december 10[.]00[-–]21[.]00(?: |$)",
+            "lineCount": 2,
+            "text": "Storgatans relax har förlängt öppet tisdag 29 december 2026 kl. 10.00–21.00. Det gäller inte simhallens öppettider."
+          }
+        ]
+      },
+      {
+        "url": "https://arenaalvhogsborg.se/nyhet/bastu-i-gymrelaxen/",
+        "title": "Omklädningsrummens bastur på julafton 2026",
+        "selector": "time",
+        "requiredText": "^9 december, 2026$",
+        "validTo": "2026-12-24",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^På grund av underhåll kommer både herr- och dambastun på Storgatan att hålla stängt över julafton i badet[.]$",
+            "text": "Herr- och dambastun i badets omklädningsrum på Storgatan är stängda på julafton 2026 för underhåll."
+          }
+        ]
+      },
+      {
         "url": "https://arenaalvhogsborg.se/bad/",
         "title": "Åldersgränser på Arena Älvhögsborg",
         "rules": [
@@ -40116,6 +40234,19 @@
       "approximate": true
     },
     "visitPages": [
+      {
+        "url": "https://arenaalvhogsborg.se/bad/utomhusbad/",
+        "title": "Hopphöjder i Arena Älvhögsborgs utebad",
+        "selector": "main h1",
+        "requiredText": "^uteBad$",
+        "rules": [
+          {
+            "heading": "uppvärmda bassänger",
+            "pattern": "^En hoppbassäng med plattformar på 10 m, 7,5 m, 5 m och 3 m[.] Det finns även en 1 m svikt[.]$",
+            "text": "Hoppbassängen har plattformar på 3, 5, 7,5 och 10 m samt en 1-meterssvikt."
+          }
+        ]
+      },
       {
         "url": "https://arenaalvhogsborg.se/bad/utomhusbad/",
         "title": "Bassänger och djup",
@@ -61645,11 +61776,11 @@
     "name": "Cloud Spa – Hotell Östersund",
     "operator": "Hotell Östersund",
     "municipalityCode": "2380",
-    "format": "spaDayHours",
+    "format": "factsOnly",
     "url": "https://www.hotellostersund.se/spa",
     "hoursUrl": "https://www.hotellostersund.se/spa",
-    "requiredText": "DAGSPA | CLOUD SPA",
-    "environment": "outdoor",
+    "requiredSourceHeading": "Cloud Spa",
+    "environment": "mixed",
     "district": "Östersund",
     "address": "Kyrkgatan 70",
     "location": [
@@ -61713,43 +61844,6 @@
             "caption": "Loungen på Cloud Spa"
           }
         ]
-      }
-    ],
-    "spaDayHours": {
-      "selector": "p",
-      "match": "Vi har öppet:",
-      "week": [
-        {
-          "from": 0,
-          "to": 0,
-          "pattern": "Måndag\\s+(\\d{1,2}:\\d{2}\\s*[–-]\\s*\\d{1,2}:\\d{2})"
-        },
-        {
-          "from": 1,
-          "to": 1,
-          "pattern": "Tisdag\\s+(\\d{1,2}:\\d{2}\\s*[–-]\\s*\\d{1,2}:\\d{2})"
-        },
-        {
-          "from": 2,
-          "to": 3,
-          "pattern": "Onsdag [–-] torsdag\\s+(\\d{1,2}:\\d{2}\\s*[–-]\\s*\\d{1,2}:\\d{2})"
-        },
-        {
-          "from": 4,
-          "to": 5,
-          "pattern": "Fredag [–-] lördag\\s+(\\d{1,2}:\\d{2}\\s*[–-]\\s*\\d{1,2}:\\d{2})"
-        },
-        {
-          "from": 6,
-          "to": 6,
-          "pattern": "Söndag\\s+(\\d{1,2}:\\d{2}\\s*[–-]\\s*\\d{1,2}:\\d{2})"
-        }
-      ]
-    },
-    "groups": [
-      {
-        "label": "Spa",
-        "kind": "swim"
       }
     ]
   },

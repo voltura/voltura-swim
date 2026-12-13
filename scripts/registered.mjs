@@ -53,6 +53,7 @@ import { parseStromstadKallbadhus } from "./stromstad-kallbadhus.mjs";
 import { collectVarbergColdBath } from "./varberg-kallbadhus.mjs";
 import { collectJubileumsparkenSauna } from "./jubileumsparken-sauna.mjs";
 import { collectVillaForestaSpa } from "./villa-foresta-spa.mjs";
+import { collectCloudSpaDatedSessions } from "./cloud-spa-dated-sessions.mjs";
 import { collectPiggelinsMartenslundClasses } from "./piggelins-martenslund-classes.mjs";
 import { collectJornLucia } from "./jorn-lucia-event.mjs";
 import { collectYstadLucia } from "./ystad-lucia-event.mjs";
@@ -20089,6 +20090,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
     while (next < venues.length) {
       const index = next++;
       const venue = venues[index];
+      const cloudRead = venue.id === "hotell-ostersund-cloud-spa" ? cloudSpaSourceReader(fetchOfficial) : null;
       const amenityPages = [...(venue.amenitiesPage ? [venue.amenitiesPage] : []), ...(venue.amenitiesPages ?? [])];
       let fallback = old.get(venue.id);
       if (venue.id === "strandangsbadet" && fallback?.sections.length === 1) {
@@ -20218,7 +20220,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const { closure: _closure, ...section } = fallback.sections[0];
         fallback = { ...fallback, sections: [section] };
       }
-      if (fallback && ["karlsrobadet", "skepparholmen-nacka-spa", "brosarps-gastgifveri-spa", "froso-park-spa", "sundstabadet", "pepparrotsbadet", "steam-hotel-voltage-lounge", "farna-herrgard-spa", "hallstavik-badhus", "gustavsbergsbadet", "blommenhof-skogens-ro", "marholmen-spa", "hamnbadet-jubileumsparken", "forshallen"].includes(venue.id)) {
+      if (fallback && ["karlsrobadet", "skepparholmen-nacka-spa", "brosarps-gastgifveri-spa", "froso-park-spa", "sundstabadet", "pepparrotsbadet", "steam-hotel-voltage-lounge", "farna-herrgard-spa", "hallstavik-badhus", "gustavsbergsbadet", "blommenhof-skogens-ro", "marholmen-spa", "hamnbadet-jubileumsparken", "forshallen", "arena-alvhogsborg"].includes(venue.id)) {
         const section = fallback.sections[0];
         const expired = venue.visitPages?.filter(page => page.validTo && page.validTo < today) ?? [];
         if (section.visit && expired.length) {
@@ -20246,7 +20248,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const { hours, facts } = registeredSources(venue);
         const serviceGuide = venue.format === "datedServiceGuide";
         const limepark = venue.format === "datedLimeparkCalendar";
-        const opening = venue.format === "ersbodabadet" && hours === ersbodabadetHoursUrl ? fetchErsbodabadetHours()
+        const opening = cloudRead ? cloudRead(hours) : venue.format === "ersbodabadet" && hours === ersbodabadetHoursUrl ? fetchErsbodabadetHours()
           : venue.format === "datedHjortvikenPass" ? fetchHjortvikenPass(hours, today, fetchOfficial)
           : venue.format === "datedGullringen" ? fetchGullringenOpening(hours, fetchOfficial)
           : venue.format === "datedCampRipanSpa" ? fetchCampRipanHours(hours, today, fetchOfficial)
@@ -20800,8 +20802,11 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       if (facility && venue.spaAmenityPages?.length) {
         const section = facility.sections[0];
         const cloud = venue.id === "hotell-ostersund-cloud-spa";
-        const read = cloud ? cloudSpaSourceReader(fetchOfficial) : fetchOfficial;
-        if (cloud) await collectCloudPoolFacts(section, previousSection, read, trySource, stamp);
+        const read = cloudRead ?? fetchOfficial;
+        if (cloud) {
+          await collectCloudPoolFacts(section, previousSection, read, trySource, stamp);
+          await collectCloudSpaDatedSessions(section, previousSection, read, trySource, stamp, today);
+        }
         const amenities = await refreshSpaAmenities(section, previousSection, venue, read, trySource, stamp);
         facility = { ...facility, sections: [{ ...section, amenities }] };
       }

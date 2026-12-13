@@ -121,7 +121,7 @@ export async function collectVillaForestaSpa(section, previous, fetchOfficial, t
     trySource(url, () => fetchOfficial(url))));
   const live = faq !== undefined && sales !== undefined;
   const week = live ? parseVillaForestaSpaSessions(faq, sales) : null;
-  const group = week ? makeGroup({ label: name, kind: "swim" }, week, { url: villaForestaSpaProduct, checkedAt })
+  const group = week ? { ...makeGroup({ label: name, kind: "swim" }, week, { url: villaForestaSpaProduct, checkedAt }), weeklyBookingSlots: true }
     : !live ? previous?.hours?.find(ownedHours) : null;
   section.hours = section.hours.filter(group => !ownedHours(group));
   section.exceptions = section.exceptions.filter(item => !ownedOverride(item));
