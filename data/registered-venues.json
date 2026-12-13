@@ -27800,6 +27800,21 @@
         "rules": [
           {
             "selector": "main li",
+            "pattern": "^Mobil-, kamera- och skärmförbud inne i äventyrsbadet\\. Detta för ett säkrare bad\\.$",
+            "text": "Mobiler, kameror och skärmar får inte användas inne i äventyrsbadet."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Våra yngsta badgäster använder ALLTID badblöja \\(erhålls gratis i entrén\\)\\.$",
+            "text": "De yngsta badgästerna behöver badblöja, som kan hämtas gratis vid entrén."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Förtäring av medhavd dryck eller mat är ej tillåtet\\. Vi hänvisar till Poolcaféet\\.$",
+            "text": "Medhavd mat och dryck får inte förtäras i äventyrsbadet."
+          },
+          {
+            "selector": "main li",
             "pattern": "^Bada och åk vattenrutschbanor så mycket du vill under tre timmar[.]$",
             "text": "En ordinarie biljett till äventyrsbadet gäller i tre timmar."
           },
@@ -46039,6 +46054,23 @@
     "directory": "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar",
     "reservationOnly": true,
     "id": "tibro-badhus",
+    "visitPages": [
+      {
+        "url": "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar/badhuset/",
+        "title": "Besöksinformation och tillgänglighet",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Hjärtstartare finns i anslutning till denna lokal\\. Till vänster om huvudentrén\\.$",
+            "text": "Hjärtstartaren finns till vänster om huvudentrén."
+          },
+          {
+            "pattern": "Det är ej tillåtet att ta med andra badleksaker än de som finns i badhuset\\.$",
+            "text": "Medhavda badleksaker är inte tillåtna."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.tibro.se/Kultur-fritid-och-idrott/Simskolor1/",
@@ -46125,6 +46157,19 @@
     "directory": "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar",
     "reservationOnly": true,
     "id": "tibro-varmbadhus",
+    "visitPages": [
+      {
+        "url": "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar/varmbadhuset/",
+        "title": "Besöksinformation och tillgänglighet",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^I badhuset finns även en musikanläggning och viss utrustning i form av träningsredskap, leksaker och flytkuddar\\.$",
+            "text": "Det finns musikanläggning, träningsredskap, leksaker och flytkuddar."
+          }
+        ]
+      }
+    ],
     "name": "Varmbadhuset i Tibro",
     "format": "datedTibroWarm",
     "url": "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar/varmbadhuset/",
