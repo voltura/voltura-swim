@@ -13315,6 +13315,16 @@ function parseÖsterlenbadet($, _venue, source, today) {
     }
     return season;
   });
+  if (/^20\d{2}-\d{2}-\d{2}$/u.test(published ?? "")) {
+    for (const row of lines($, $("main p, main li"))) {
+      const match = row.match(/^(?:\*{1,4}\s*)?Kombibassängen är stängd hela dagen (måndagen|tisdagen|onsdagen|torsdagen|fredagen|lördagen|söndagen) den (\d{1,2}\/\d{1,2}(?:\/20\d{2})?)[.]$/iu);
+      if (!match) continue;
+      const date = dateOf(match[2], published);
+      if (date && date >= published && date >= today && date <= addDays(published,45) &&
+          weekdays[weekday(date)] + "en" === match[1].toLowerCase() &&
+          !exceptions.some(item => item.label === hours[1].label && item.from === date)) addOverride(exceptions, hours[1], date, []);
+    }
+  }
   return { hours, exceptions, closure: closure || undefined };
 }
 
