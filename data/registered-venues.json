@@ -42693,6 +42693,10 @@
   },
   {
     "id": "bollnas-simhall",
+    "visitPages": [
+      {"url":"https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar","title":"Badregler för Bollnäs kommuns simhallar","selector":"main li","rules":[{"pattern":"Spädbarn använder tättslutande badbyxor eller badblöja[.]","text":"Spädbarn behöver tättslutande badbyxor eller badblöja."},{"pattern":"Badkläder är inte tillåtet i bastun[.] Använd en handduk att sitta på","text":"Använd inte badkläder i bastun. Sitt på en handduk."},{"pattern":"Du är välkommen att ta med eget fika eller mat att äta på anvisad plats","text":"Eget fika och mat får ätas på anvisad plats."}]},
+      {"url":"https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/bollnas-simhall","title":"Bassänger och familjebad i Bollnäs simhall","selector":"main p","rules":[{"pattern":"25-metersbassäng med en 3- och 1-meters svikt och en 12,5 meter lång, grund barnbassäng med rutschkana","text":"Barnbassängen har rutschkana. 25-metersbassängen har enmeters- och tremeterssvikt."}]}
+    ],
     "amenitiesPages": [
       {
         "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/sporthallar/bollnas-sporthall",
@@ -42779,6 +42783,9 @@
   },
   {
     "id": "arbra-simhall",
+    "visitPages": [
+      {"url":"https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar","title":"Badregler för Bollnäs kommuns simhallar","selector":"main li","rules":[{"pattern":"Spädbarn använder tättslutande badbyxor eller badblöja[.]","text":"Spädbarn behöver tättslutande badbyxor eller badblöja."},{"pattern":"Badkläder är inte tillåtet i bastun[.] Använd en handduk att sitta på","text":"Använd inte badkläder i bastun. Sitt på en handduk."},{"pattern":"Du är välkommen att ta med eget fika eller mat att äta på anvisad plats","text":"Eget fika och mat får ätas på anvisad plats."}]}
+    ],
     "name": "Arbrå simhall",
     "operator": "Bollnäs kommun",
     "municipalityCode": "2183",
