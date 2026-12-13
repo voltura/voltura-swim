@@ -3149,6 +3149,8 @@
       "lineBreakRows": true,
       "match": "PRISLISTA BAD:",
       "validTo": "2026-12-18",
+      "prices": true,
+      "priceRows": "^(?:Vuxen:|Pensionär:|Ungdom: upp till 18 år samt studerande:) Terminskort \\d+ kr eller \\d+ kr /gång$",
       "terms": "^(?:Vuxen:|Pensionär:|Ungdom: upp till 18 år samt studerande:) Terminskort \\d+ kr eller \\d+ kr /gång$"
     }
   ],

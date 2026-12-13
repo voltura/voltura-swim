@@ -22628,6 +22628,7 @@
   },
   {
     "id": "krokoms-badhus",
+    "visitPages": [{"url":"https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html","title":"Regler för att bada utan vuxen","selector":"main h1","requiredText":"^Allmänbad$","rules":[{"selector":"main p, main li","pattern":"^Från och med det år man fyller 10 år och är simkunnig \\(kunna simma 200 meter\\) får man bada själv[.]$","text":"Barn får bada själva från det år de fyller 10, om de kan simma 200 m."}]}],
     "amenitiesPage": { "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/idrottsanlaggningar-och-hallar/krokom.html", "accessibilityGuide": { "heading": "Fakta badhus", "pattern": "^Handikappanpassad med ramp och lift\\. Det finns även hiss i samband med entrén\\." } },
     "name": "Krokoms badhus",
     "operator": "Krokoms kommun",
@@ -22651,7 +22652,7 @@
       {
         "name": "Simbassängen",
         "kind": "lap",
-        "length": 16.67
+        "length": 16.67, "width": 8.33, "depth": [0.75,3.1]
       }
     ],
     "visit": {
@@ -22673,6 +22674,7 @@
   },
   {
     "id": "ange-badhus",
+    "visitPages": [{"url":"https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html","title":"Regler för att bada utan vuxen","selector":"main h1","requiredText":"^Allmänbad$","rules":[{"selector":"main p, main li","pattern":"^Från och med det år man fyller 10 år och är simkunnig \\(kunna simma 200 meter\\) får man bada själv[.]$","text":"Barn får bada själva från det år de fyller 10, om de kan simma 200 m."}]}],
     "name": "Änge badhus",
     "operator": "Krokoms kommun",
     "municipalityCode": "2309",
@@ -22695,7 +22697,7 @@
       {
         "name": "Simbassängen",
         "kind": "lap",
-        "length": 16.67
+        "length": 16.67, "width": 6.25, "depth": [0.75,2]
       }
     ],
     "visit": {
@@ -22741,7 +22743,7 @@
       {
         "name": "Simbassängen",
         "kind": "lap",
-        "length": 16.67
+        "length": 16.67, "width": 6.25, "depth": [1,1.8]
       }
     ],
     "photoSources": [
