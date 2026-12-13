@@ -24438,8 +24438,14 @@
     "id": "vivallabadet",
     "amenitiesPage": {
       "url": "https://www.obo.se/ar-hyresgast/boendeinformation/sommarbad-och-vattenlek/",
-      "keys": ["cafe"],
-      "evidence": { "cafe": "^På våra utomhusbad i Varberga och Vivalla finns tempererade utomhusbassänger, barnpooler och kiosk\\." }
+      "keys": [
+        "cafe",
+        "classes"
+      ],
+      "evidence": {
+        "cafe": "^På våra utomhusbad i Varberga och Vivalla finns tempererade utomhusbassänger, barnpooler och kiosk\\.",
+        "classes": "^På våra utomhusbad i Varberga och Vivalla finns tempererade utomhusbassänger, barnpooler och kiosk[.] Under sommaren erbjuds bland annat motionssim, sommaraktiviteter för hela familjen, simskola med mera"
+      }
     },
     "contactUrl": "https://www.ledateamet.se/17/3/vivallabadet/",
     "contactSelector": ".cards-wrapper:has(.card-body p:contains('@'))",
@@ -24475,8 +24481,14 @@
     "id": "voxbadet",
     "amenitiesPage": {
       "url": "https://www.obo.se/ar-hyresgast/boendeinformation/sommarbad-och-vattenlek/",
-      "keys": ["cafe"],
-      "evidence": { "cafe": "^På våra utomhusbad i Varberga och Vivalla finns tempererade utomhusbassänger, barnpooler och kiosk\\." }
+      "keys": [
+        "cafe",
+        "classes"
+      ],
+      "evidence": {
+        "cafe": "^På våra utomhusbad i Varberga och Vivalla finns tempererade utomhusbassänger, barnpooler och kiosk\\.",
+        "classes": "^På våra utomhusbad i Varberga och Vivalla finns tempererade utomhusbassänger, barnpooler och kiosk[.] Under sommaren erbjuds bland annat motionssim, sommaraktiviteter för hela familjen, simskola med mera"
+      }
     },
     "contactUrl": "https://www.ledateamet.se/17/4/voxbadet/",
     "contactSelector": ".cards-wrapper:has(.card-body p:contains('@'))",
