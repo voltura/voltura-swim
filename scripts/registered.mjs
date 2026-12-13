@@ -1648,12 +1648,27 @@ function borasSpecialHours(venue, html, today, hours) {
   }
   const year = Number($("p").toArray().map(node => normal($(node).text()))
     .find(text => text.startsWith("Senast ändrad:"))?.match(/\b20\d{2}\b/u)?.[0]);
+  const simarena = venue.id === "boras-simarena";
+  const publication = simarena && Array.from(new Set($("p").toArray().map(node => normal($(node).text()))
+    .flatMap(text => text.match(/^Senast ändrad:\s*(\d{1,2} \p{L}+),? (20\d{2})$/iu)?.slice(1).join(" ") ?? [])));
+  const edition = publication?.length === 1 && dateOf(publication[0], today);
+  if (simarena && !edition) throw new Error("Missing Borås Simarena holiday publication date");
   for (const row of tableRows($, content.find("table"))) {
-    const [label, , activity, schedule] = row;
-    if (!label || !schedule) continue;
+    const [label, day, activity, schedule] = row;
+    if (!label || !schedule || /^datum$/iu.test(label)) continue;
     const dates = label.match(/^(\d{1,2})\s*[-–]\s*(\d{1,2})\s+([\p{L}]+)$/u);
-    const from = dateOf(dates ? dates[1] + " " + dates[3] : label, today, year);
-    const to = dates ? dateOf(dates[2] + " " + dates[3], today, year) : from;
+    let from = dateOf(dates ? dates[1] + " " + dates[3] : label, today, year);
+    let to = dates ? dateOf(dates[2] + " " + dates[3], today, year) : from;
+    if (simarena) {
+      const matchedDay = weekdays.indexOf((day ?? "").toLowerCase());
+      if (matchedDay < 0 || !/^\d{1,2}\/\d{1,2}(?:\/20\d{2})?$/u.test(label)) {
+        throw new Error("Unrecognized Borås Simarena holiday date or weekday");
+      }
+      const dates = [...new Set([year - 1, year, year + 1].map(y => dateOf(label, edition, y)).filter(date =>
+        date && date >= addDays(edition, -45) && date <= addDays(edition, 120) && weekday(date) === matchedDay))];
+      if (dates.length !== 1) throw new Error("Conflicting Borås Simarena holiday date and weekday");
+      from = to = dates[0];
+    }
     const windows = clockRanges(schedule);
     if (from && to && windows !== null) apply(from, to, windows, activity);
   }
