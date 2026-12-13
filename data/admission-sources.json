@@ -1429,6 +1429,26 @@
       "title": "Priser och badentré",
       "heading": "Badavgift",
       "prices": true
+    },
+    {
+      "url": "https://www.tidaholm.se/upplevaochgora/badhusetforshallen/oppettiderochpriser.1165.html#h-Badmotion",
+      "title": "Vuxenentré för bad och motion",
+      "heading": "Bad + motion",
+      "prices": true,
+      "priceRows": "^Vuxen "
+    },
+    {
+      "url": "https://www.tidaholm.se/upplevaochgora/badhusetforshallen/oppettiderochpriser.1165.html#h-Badmotionrelax",
+      "title": "Vuxenentré för bad, motion och relax",
+      "heading": "Bad+ motion + relax",
+      "prices": true,
+      "priceRows": "^Vuxen "
+    },
+    {
+      "url": "https://www.tidaholm.se/upplevaochgora/badhusetforshallen/oppettiderochpriser.1165.html#h-Kortdepositionfordagsbeokare",
+      "title": "Separat kortdeposition",
+      "heading": "Kortdeposition för dagsbeökare",
+      "terms": "^50 kr$"
     }
   ],
   "forshedabadet": [

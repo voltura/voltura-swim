@@ -45491,6 +45491,15 @@
   },
   {
     "id": "vana-spa-saltsjoqvarn",
+    "poolTemperatures": {
+      "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/medlemskap/",
+      "selector": "main p:has(> strong:contains(Vattengymnastik))",
+      "prefixes": {
+        "Inomhuspool": "Träna med vattnet som träningspartner i vår "
+      },
+      "splitLineBreaks": true,
+      "splitSentences": true
+    },
     "amenitiesPages": [
       {
         "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/medlemskap/",
@@ -46173,6 +46182,10 @@
     "factsSelector": "#spaSectionFour",
     "pools": [
       {
+        "name": "Infinitypool utomhus",
+        "kind": "leisure"
+      },
+      {
         "name": "Uppvärmd inomhuspool",
         "kind": "leisure"
       }
@@ -46198,6 +46211,7 @@
         "Åldersgränsen är 16 år i vuxens sällskap. Barnspa bokas separat."
       ],
       "links": [
+        { "title": "Inomhus- och utomhuspoolerna vid Vana Spa", "url": "https://www.elite.se/hotell/kiruna/elite-hotel-frost/" },
         {
           "title": "Spats öppettider och besöksvillkor",
           "url": "https://www.elite.se/vana-spa/kiruna/vana-spa-i-kiruna/#spaSectionFour"
