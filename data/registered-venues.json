@@ -45545,6 +45545,24 @@
             "text": "Delsbo simhalls stora bassäng är 25 × 12,5 meter och 1–1,4 meter djup."
           }
         ]
+      },
+      {
+        "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Delsbo-simhall.html",
+        "title": "Låna armpuffar och ta med fika i Delsbo",
+        "selector": "main h1",
+        "requiredText": "^Delsbo simhall$",
+        "rules": [
+          {
+            "heading": "Bada med barn",
+            "pattern": "^Det finns armpuffar att låna till ditt barn på alla badhus[.]$",
+            "text": "Armpuffar finns att låna till barn."
+          },
+          {
+            "heading": "Fika",
+            "pattern": "^Du kan också ta med egen fika och äta i simhallen[.]$",
+            "text": "Egen fika får tas med och ätas i simhallen."
+          }
+        ]
       }
     ]
   },
@@ -45911,6 +45929,42 @@
           {
             "pattern": "^Lilla bassängen på Iggesunds badhus är stängd tills vidare$",
             "text": "Barnbassängen i Iggesund är stängd tills vidare medan kommunen utreder skador."
+          }
+        ]
+      },
+      {
+        "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Iggesunds-badhus.html",
+        "title": "Låna armpuffar och ta med fika i Iggesund",
+        "selector": "main h1",
+        "requiredText": "^Iggesunds badhus$",
+        "rules": [
+          {
+            "heading": "Bada med barn",
+            "pattern": "^Det finns armpuffar att låna till ditt barn på alla badhus[.]$",
+            "text": "Armpuffar finns att låna till barn."
+          },
+          {
+            "heading": "Fika",
+            "pattern": "^Du kan också ta med egen fika och äta i simhallen[.]$",
+            "text": "Egen fika får tas med och ätas i simhallen."
+          },
+          {
+            "heading": "Bubbelpool i Iggesunds badhus",
+            "pattern": "^Barn under två år bör inte bada bubbelpool[.]$",
+            "text": "Badhuset avråder från bubbelpool för barn under två år."
+          }
+        ]
+      },
+      {
+        "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Iggesunds-badhus.html",
+        "title": "Driftinformation för damernas bastu i Iggesund",
+        "selector": "main h2#h-Damernasbastutrasig",
+        "requiredText": "^Damernas bastu trasig$",
+        "rules": [
+          {
+            "selector": "main h2#h-Damernasbastutrasig",
+            "pattern": "^Damernas bastu trasig$",
+            "text": "Damernas bastu är ur funktion. Ingen tid för återöppning anges."
           }
         ]
       }
