@@ -23795,7 +23795,36 @@
   },
   {
     "id": "krokoms-badhus",
-    "visitPages": [{"url":"https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html","title":"Regler för att bada utan vuxen","selector":"main h1","requiredText":"^Allmänbad$","rules":[{"selector":"main p, main li","pattern":"^Från och med det år man fyller 10 år och är simkunnig \\(kunna simma 200 meter\\) får man bada själv[.]$","text":"Barn får bada själva från det år de fyller 10, om de kan simma 200 m."}]}],
+    "visitPages": [
+      {
+        "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html",
+        "title": "Regler för kvällsbad",
+        "selector": "main h1",
+        "requiredText": "^Allmänbad$",
+        "rules": [
+          {
+            "selector": "main h2#h-Trivselreglerforkvallsbadet + ul > li",
+            "pattern": "^Maximalt antal badande i poolen är 30 personer[.]",
+            "text": "Vid det kommunala kvällsbadet får högst 30 personer bada samtidigt."
+          },
+          {
+            "selector": "main h2#h-Trivselreglerforkvallsbadet + ul > li",
+            "pattern": "^Åtsittande babybadbyxa eller simblöja är obligatoriskt för barn med blöja[.]$",
+            "text": "Barn som använder blöja måste ha åtsittande babybadbyxa eller simblöja."
+          }
+        ]
+      },
+      {
+        "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/idrottsanlaggningar-och-hallar/krokom.html",
+        "title": "Privat bokning före helg",
+        "rules": [
+          {
+            "selector": "h3#h-Faktabadhus ~ p",
+            "pattern": "^Notera: Badhuset är inte bokningsbart lördagar och söndagar eftersom vattenprover inte kan kontrolleras under helger[.]$",
+            "text": "Privat bokning är inte möjlig på lördagar eller söndagar. Uppgiften gäller inte schemalagt allmänbad."
+          }
+        ]
+      },{"url":"https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html","title":"Regler för att bada utan vuxen","selector":"main h1","requiredText":"^Allmänbad$","rules":[{"selector":"main p, main li","pattern":"^Från och med det år man fyller 10 år och är simkunnig \\(kunna simma 200 meter\\) får man bada själv[.]$","text":"Barn får bada själva från det år de fyller 10, om de kan simma 200 m."}]}],
     "amenitiesPage": { "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/idrottsanlaggningar-och-hallar/krokom.html", "accessibilityGuide": { "heading": "Fakta badhus", "pattern": "^Handikappanpassad med ramp och lift\\. Det finns även hiss i samband med entrén\\." } },
     "name": "Krokoms badhus",
     "operator": "Krokoms kommun",
@@ -23841,7 +23870,50 @@
   },
   {
     "id": "ange-badhus",
-    "visitPages": [{"url":"https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html","title":"Regler för att bada utan vuxen","selector":"main h1","requiredText":"^Allmänbad$","rules":[{"selector":"main p, main li","pattern":"^Från och med det år man fyller 10 år och är simkunnig \\(kunna simma 200 meter\\) får man bada själv[.]$","text":"Barn får bada själva från det år de fyller 10, om de kan simma 200 m."}]}],
+    "visitPages": [
+      {
+        "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html",
+        "title": "Regler för kvällsbad",
+        "selector": "main h1",
+        "requiredText": "^Allmänbad$",
+        "rules": [
+          {
+            "selector": "main h2#h-Trivselreglerforkvallsbadet + ul > li",
+            "pattern": "^Maximalt antal badande i poolen är 30 personer[.]",
+            "text": "Vid det kommunala kvällsbadet får högst 30 personer bada samtidigt."
+          },
+          {
+            "selector": "main h2#h-Trivselreglerforkvallsbadet + ul > li",
+            "pattern": "^Åtsittande babybadbyxa eller simblöja är obligatoriskt för barn med blöja[.]$",
+            "text": "Barn som använder blöja måste ha åtsittande babybadbyxa eller simblöja."
+          }
+        ]
+      },
+      {
+        "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/idrottsanlaggningar-och-hallar/ange.html",
+        "title": "Privat bokning före helg",
+        "rules": [
+          {
+            "selector": "h3#h-Faktabadhus ~ p",
+            "pattern": "^Notera: Badhuset är inte bokningsbart lördagar och söndagar eftersom vattenprover inte kan kontrolleras under helger[.]$",
+            "text": "Privat bokning är inte möjlig på lördagar eller söndagar. Uppgiften gäller inte schemalagt allmänbad."
+          }
+        ]
+      },
+      {
+        "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/simskola.html",
+        "title": "Kommunens simskola 2027",
+        "selector": "main h1",
+        "requiredText": "^Simskola 2027$",
+        "validTo": "2027-08-31",
+        "rules": [
+          {
+            "selector": "main a[href]",
+            "pattern": "^Anmälan till simskola i Alsen & Änge Länk till annan webbplats, öppnas i nytt fönster[.]$",
+            "text": "Kommunen annonserar simskola i Alsen och Änge sommaren 2027. Föranmälan krävs; kurstiderna är inte öppna badtider."
+          }
+        ]
+      },{"url":"https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html","title":"Regler för att bada utan vuxen","selector":"main h1","requiredText":"^Allmänbad$","rules":[{"selector":"main p, main li","pattern":"^Från och med det år man fyller 10 år och är simkunnig \\(kunna simma 200 meter\\) får man bada själv[.]$","text":"Barn får bada själva från det år de fyller 10, om de kan simma 200 m."}]}],
     "name": "Änge badhus",
     "operator": "Krokoms kommun",
     "municipalityCode": "2309",
@@ -23887,6 +23959,17 @@
   {
     "id": "follinge-badhus",
     "visitPages": [
+      {
+        "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/idrottsanlaggningar-och-hallar/follinge.html",
+        "title": "Privat bokning före helg",
+        "rules": [
+          {
+            "selector": "h3#h-Faktabadhus ~ p",
+            "pattern": "^Notera: Badhuset är inte bokningsbart lördagar och söndagar eftersom vattenprover inte kan kontrolleras under helger[.]$",
+            "text": "Privat bokning är inte möjlig på lördagar eller söndagar. Uppgiften gäller inte schemalagt allmänbad."
+          }
+        ]
+      },
       {
         "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/allmanbad.html",
         "title": "Föllinge kvällsbad: preliminär öppning",
@@ -23941,6 +24024,33 @@
   },
   {
     "id": "alsens-badhus",
+    "visitPages": [
+      {
+        "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/boka-lokal.html",
+        "title": "Kommunal timtaxa för privat bassänghyra",
+        "rules": [
+          {
+            "selector": "main h2#h-Vadkostardetatthyrahallellerbadhus + table:has(caption:contains(Hyrestaxa privatperson)) tr:has(>td:first-child:contains(Bad)) > td:nth-child(2)",
+            "pattern": "^150 kronor$",
+            "text": "Kommunens timtaxa för privatpersoners bassänghyra är 150 kr; det är inte ett pris för en vanlig badentré."
+          }
+        ]
+      },
+      {
+        "url": "https://krokom.se/kultur-och-fritid/idrott-och-motion/simma-och-bada/simskola.html",
+        "title": "Kommunens simskola 2027",
+        "selector": "main h1",
+        "requiredText": "^Simskola 2027$",
+        "validTo": "2027-08-31",
+        "rules": [
+          {
+            "selector": "main a[href]",
+            "pattern": "^Anmälan till simskola i Alsen & Änge Länk till annan webbplats, öppnas i nytt fönster[.]$",
+            "text": "Kommunen annonserar simskola i Alsen och Änge sommaren 2027. Föranmälan krävs; kurstiderna är inte öppna badtider."
+          }
+        ]
+      }
+    ],
     "name": "Alsens badhus",
     "operator": "Krokoms kommun",
     "municipalityCode": "2309",

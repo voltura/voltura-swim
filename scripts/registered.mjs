@@ -6173,12 +6173,19 @@ function parseKrokomCalendar($, venue, source, today) {
     const row = $(element);
     const date = dateOf(row.find(".lp-hours__list-item__date").text(), today, year);
     const intervals = clockRanges(normal(row.find(".lp-hours__openhours").text()));
-    if (!date || intervals === null) throw new Error("Incomplete Krokom calendar entry");
+    if (!date || !date.startsWith(today.slice(0, 7) + "-") || intervals === null) {
+      throw new Error("Incomplete Krokom calendar entry");
+    }
     addOverride(exceptions, group, date, intervals);
   }
   const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
   if (new Set(exceptions.map(item => item.from)).size !== daysInMonth) {
     throw new Error("Incomplete Krokom public swimming calendar");
+  }
+  // The municipal widget fills explicitly requested but unpublished months with “Stängt”.
+  // Without a swimming interval this calendar alone cannot distinguish closure from missing data.
+  if (!exceptions.some(item => item.intervals.length)) {
+    throw new Error("Unpublished or all-closed Krokom public swimming calendar");
   }
   return { hours: [group], exceptions };
 }
