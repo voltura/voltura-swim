@@ -10626,7 +10626,48 @@ function parseHagfors($, _venue, source) {
   return { hours: [makeGroup({ label: "Simhall", kind: "swim" }, week, source)] };
 }
 
-function parseArbogaHours($, venue, source, today, factsPage) {
+function arbogaChristmas($, today, [swim, lap, entry], lead) {
+  if (!isChristmasPublicationWindow(today)) return [];
+  const title = heading($, "^Öppettider i Jul/Nyår$");
+  if (!title.length) return [];
+  const periodStart = Number(today.slice(0, 4)) - (today.slice(5, 7) === "01" ? 1 : 0);
+  const known = ["12-23", "12-24", "12-25", "12-26", "12-31", "01-01", "01-06"]
+    .map(day => (day.startsWith("01") ? periodStart + 1 : periodStart) + "-" + day);
+  const stamp = lines($, $("p")).find(line => /^Senast uppdaterad: \d{1,2} \p{L}+ 20\d{2}$/iu.test(line));
+  // The recurring sidebar has no edition in its title. Require the exact venue
+  // hours document's update year and seven matching weekdays, not just a month/day.
+  const sourceYear = Number(stamp?.match(/20\d{2}$/u)?.[0]);
+  const from = known[0], to = known.at(-1);
+  // A stale or incomplete sidebar cannot certify the regular week on named dates.
+  const hold = () => [{ from, to, unconfirmed: true }];
+  if (title.length !== 1 || sourceYear !== periodStart && sourceYear !== periodStart + 1) return hold();
+  const rows = lines($, title.nextUntil("h2,h3", "p"));
+  const exceptions = [];
+  const seen = new Set();
+  for (const row of rows) {
+    if (/^Övriga dagar ordinarie öppettider[.]?$/iu.test(row)) continue;
+    const match = row.match(/^(\p{L}+)\s+(\d{1,2})\s+(dec(?:ember)?|jan(?:uari)?):\s*(.+)$/iu);
+    if (!match) return hold();
+    const [, label, number, month, value] = match;
+    const monthKey = /^jan/iu.test(month) ? "01" : "12";
+    const date = known.find(d => d.slice(5) === monthKey + "-" + number.padStart(2, "0"));
+    if (!date || seen.has(date) || weekdays[weekday(date)] !== label.toLowerCase()) return hold();
+    seen.add(date);
+    const windows = clockRanges(value);
+    if (windows === null || windows.length > 1 || windows.length === 0 && !/^stängt$/iu.test(value)) return hold();
+    if (!windows.length) addOverride(exceptions, {}, date, []);
+    else {
+      const [window] = windows;
+      if (window.end - lead <= window.start) return hold();
+      addOverride(exceptions, swim, date, windows);
+      addOverride(exceptions, entry, date, [{ ...window, end: window.end - lead }]);
+      if (lap.week[weekday(date)]?.length) exceptions.push({ from: date, to: date, label: lap.label, kind: lap.kind, unconfirmed: true });
+    }
+  }
+  return seen.size === known.length ? exceptions.filter(x => x.to >= today) : hold();
+}
+
+function parseArbogaHours($, venue, source, today, factsPage, previous) {
   const title = heading($, "^Öppettider inomhusbadet$");
   const rows = lines($, title.nextUntil("h2,h3", "p"));
   const clean = row => row.replace(/,\s*/gu, " och ").replace(/:\s*/u, " ");
@@ -10657,7 +10698,8 @@ function parseArbogaHours($, venue, source, today, factsPage) {
       notices.push({ from, ongoing: true, text: updateTitle, url: new URL(poolUpdate.attr("href"), venue.url).href });
     }
   }
-  return { hours, notices };
+  const holiday = arbogaChristmas($, today, hours, lead);
+  return { hours, notices, ...retainSwedishChristmas(holiday, previous, source, today, "23", hours) };
 }
 
 function arvikaComboSchedules($, venue, source, today) {
