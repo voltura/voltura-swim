@@ -898,6 +898,19 @@
         "url": "https://creativecommons.org/licenses/by/4.0/"
       },
       "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Utsikt_fr%C3%A5n_bastu%2C_Havspaviljongen.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Utsikt_fr%C3%A5n_bastu%2C_Havspaviljongen.jpg/960px-Utsikt_fr%C3%A5n_bastu%2C_Havspaviljongen.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Utsikt_fr%C3%A5n_bastu,_Havspaviljongen.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Kimi93",
+      "caption": "Utsikten från bastun i Havspaviljongen.",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "cover": false
     }
   ],
   "paradiset-ornskoldsvik": [
@@ -13922,6 +13935,21 @@
       "license": {
         "name": "Visit Vännäs fria bildbank för besöksinformation",
         "url": "https://www.visitvannas.se/sv/bildbank"
+      },
+      "cover": false
+    }
+  ],
+  "centralbadet-stockholm": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Centralbadet_inne_2011.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Centralbadet_inne_2011.jpg/960px-Centralbadet_inne_2011.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Centralbadet_inne_2011.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Holger.Ellgaard",
+      "caption": "Salongsbadets bassäng före renoveringen (2011).",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
       },
       "cover": false
     }
