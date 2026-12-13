@@ -39,8 +39,8 @@ function readEdition(opening, article, sitemap) {
       !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/u.test(modified) ||
       modified.slice(0, 10) < first || modified.slice(0, 10) > last) return;
   const a = news("main article");
-  if (a.length !== 1 || !/^Jullov på Tinnerbäcksbadet!/u.test(text(a.find("h1").text())) ||
-      !/^2026-12-09T/u.test(a.find("time").attr("datetime") ?? news("main time").attr("datetime") ?? "") ||
+  if (a.length !== 1 || !text(a.find("h1").text()).startsWith("Jullov på Tinnerbäcksbadet!") ||
+      !(a.find("time").attr("datetime") ?? news("main time").attr("datetime") ?? "").startsWith("2026-12-09T") ||
       !a.find("h2,h3,p").toArray().some(node =>
         visible(news, node) && /^21 december\s*[-–]\s*6 januari$/iu.test(text(news(node).text())))) return;
   const panels = $("main .fact-box > div").filter((_, node) => visible($, node) &&
