@@ -12652,6 +12652,7 @@ function parseFirstCampDailyPool($, _venue, source, today) {
 
 function parseEdeforsCalendar($, _venue, source, today) {
   const group = makeGroup({ label: "Simhall", kind: "swim" }, emptyWeek(), source);
+  const lap = makeGroup({ label:"Motionssim",kind:"swim",poolKind:"lap" }, emptyWeek(), source);
   const swimTitle = /^(?:Badhuset har öppet|Motionssim)$/iu;
   const events = $("script[type='application/ld+json']").toArray().flatMap(node => {
     try {
@@ -12675,8 +12676,18 @@ function parseEdeforsCalendar($, _venue, source, today) {
     const end = minutes(ends[2], ends[3]) - Number(cutoff?.[1] ?? 0);
     if (!(start < end)) throw new Error("Invalid Edefors swimming time");
     const adultsOnly = /över 18 år/iu.test(event.description ?? "");
-    const windows = visits.get(date) ?? [];
-    windows.push({ start, end, ...(adultsOnly ? { restricted: true, note: "Motionssim för personer över 18 år" } : {}) });
+    const windows = visits.get(date) ?? {general:[],lap:[],count:0};
+    windows.count++;
+    const interval={start,end,...(adultsOnly?{restricted:true,note:"Motionssim för personer över 18 år"}:{})};
+    const publishedLap = publicSwim && [1,3].includes(weekday(date)) &&
+      event.description?.match(/Motionssim tisdag och torsdag\s+(\d{1,2})[.:](\d{2})\s*[-–]\s*(\d{1,2})[.:](\d{2})/iu);
+    if (publishedLap) {
+      const first=minutes(publishedLap[1],publishedLap[2]), last=minutes(publishedLap[3],publishedLap[4]);
+      if (!(start<first && first<last && last===end)) throw Error("Conflicting Edefors dedicated lap swim");
+      windows.general.push({...interval,end:first});
+      windows.lap.push({...interval,start:first});
+    } else if (publicSwim) windows.general.push(interval);
+    else windows.lap.push(interval);
     visits.set(date, windows);
   }
   const exceptions = [];
@@ -12688,14 +12699,17 @@ function parseEdeforsCalendar($, _venue, source, today) {
   const lastSwim = [...visits.keys()].sort().at(-1);
   // The date-filtered list covers the days up to its last listed swim. Leave later days unknown.
   if (displayedStart === today && lastSwim && displayedVisits.size === visits.size
-    && [...visits].every(([date, windows]) => displayedVisits.get(date)?.length === windows.length)) {
+    && [...visits].every(([date, windows]) => displayedVisits.get(date)?.length === windows.count)) {
     const coverageEnd = addDays(today, 30);
     for (let date = today; date < lastSwim && date <= coverageEnd; date = addDays(date, 1)) {
-      if (!visits.has(date)) addOverride(exceptions, group, date, []);
+      if (!visits.has(date)) addOverride(exceptions, {}, date, []);
     }
   }
-  for (const [date, windows] of visits) addOverride(exceptions, group, date, windows.sort((a, b) => a.start - b.start));
-  return { hours: [group], exceptions };
+  for (const [date, windows] of visits) {
+    addOverride(exceptions,group,date,windows.general.sort((a,b)=>a.start-b.start));
+    addOverride(exceptions,lap,date,windows.lap.sort((a,b)=>a.start-b.start));
+  }
+  return { hours:[group,lap],exceptions };
 }
 
 function parseNordpoolen($, _venue, source) {
