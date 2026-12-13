@@ -1570,20 +1570,20 @@ test("Norrtälje measurements belong to the named basin and exclude attractions"
   const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
   const venue = registry.find(item => item.id === "norrtalje-badhus");
   const source = `<main><h1>Fakta om Norrtälje badhus</h1>
-    <h2>Stora bassängen</h2><p>Bassängen är 25 x 20,5 meter och har åtta simbanor.</p>
+    <h2>Stora bassängen</h2><p>Bassängen är för motionssim och bad och är 25 x 20,5 meter och har åtta simbanor.</p>
     <h2>Hopplagunen</h2><p>Här finns ett hopptorn och en vattenrutschbana.</p>
     <h2>Vattenrutschbanan</h2><p>Banan är 95 meter lång.</p>
     <h2>Torrbastu</h2><p>Bastun håller 80 grader.</p>
     <h2>Varmpool</h2><p>Varmpoolen i relaxavdelningen är öppen för dig över 19 år, måndag–fredag.</p>
     <h2>Undervisningsbassäng</h2><p>Bassängen är 10 x 6 meter. Kontakta badhuset för mer information om när bassängen är ledig.</p></main>`;
   const details = norrtaljePoolDetails(venue, source);
-  assert.deepEqual(details.pools, [{ ...venue.pools[0], lanes: 8 },
+  assert.deepEqual(details.pools, [{ ...venue.pools[0], lanes: 8, width: 20.5 },
     { name: "Hopplagunen", kind: "diving" },
     { name: "Varmpool", kind: "leisure" },
     { ...venue.pools[1], length: 10, width: 6 }]);
   const current = source.replace("och har åtta simbanor.", "och har åtta simbanor. Vattnet håller 29 grader.");
   assert.deepEqual(norrtaljePoolDetails(venue, current).pools[0],
-    { name: "Stora bassängen", kind: "lap", length: 25, lanes: 8, temperature: [29, 29] });
+    { name: "Stora bassängen", kind: "lap", length: 25, lanes: 8, width: 20.5, temperature: [29, 29] });
   assert.deepEqual(details.amenities, ["sauna"]);
   assert.deepEqual(details.notes, ["Kontakta badhuset för besked om när undervisningsbassängen är ledig."]);
   const privateChanging = "På badet finns ett bokningsbart enskilt omklädningsrum med plats för cirka 3 personer. " +

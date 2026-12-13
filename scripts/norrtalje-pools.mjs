@@ -27,8 +27,8 @@ export function norrtaljePoolDetails(section, html, landingHtml) {
       const text = normal($(node).nextUntil("h2").filter("p").text());
       if (!text) continue;
       const current = measurements(text);
-      if (name === "Undervisningsbassäng") {
-        const size = text.match(/^(?:Vår undervisningsbassäng|Bassängen) är (\d{1,2})\s*[x×]\s*(\d{1,2}(?:[.,]\d+)?) meter\b/iu);
+      if (name === "Undervisningsbassäng" || name === "Stora bassängen") {
+        const size = text.match(/^(?:Vår undervisningsbassäng|Bassängen) är(?: för motionssim och bad och är)? (\d{1,2})\s*[x×]\s*(\d{1,2}(?:[.,]\d+)?) meter\b/iu);
         const width = size && Number(size[2].replace(",", "."));
         if (width > 0 && width <= current.length && Number(size[1]) === current.length) current.width = width;
       }
