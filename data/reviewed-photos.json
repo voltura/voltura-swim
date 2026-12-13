@@ -1172,6 +1172,18 @@
         "url": "https://creativecommons.org/licenses/by-sa/3.0/"
       },
       "cover": false
+    },
+    {
+      "url": "https://bildinternet.lulea.se/getWebbImage.aspx?bildnummer=1948000100104",
+      "source": "https://bildinternet.lulea.se/visaBild.aspx?bildnummer=1948000100104",
+      "publisher": "Luleå kommuns stadsarkiv",
+      "credit": "Rune Espling",
+      "caption": "Interiör i Pontusbadet i Luleå, 1957 · Foto: Rune Espling, Luleå kommuns stadsarkiv",
+      "license": {
+        "name": "Fri användning med fotograf och bildkälla",
+        "url": "https://bildinternet.lulea.se/visaBild.aspx?bildnummer=1948000100104"
+      },
+      "cover": false
     }
   ],
   "rimnersbadet": [
