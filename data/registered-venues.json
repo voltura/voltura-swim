@@ -20973,6 +20973,22 @@
     "id": "leksandshallen",
     "visitPages": [
       {
+        "url": "https://leksand.se/uppleva-och-gora/leksandshallen/relaxavdelning",
+        "title": "Separat entré till relaxavdelningen",
+        "rules": [
+          {
+            "selector": "main tr:contains('Enkelbesök')",
+            "pattern": "^Enkelbesök\\s*130 kr$",
+            "text": "Relaxavdelningen har en separat entré för vuxna på 130 kr."
+          },
+          {
+            "selector": "main p:contains('På söndagar är barn under 15 år välkomna')",
+            "pattern": "^På söndagar är barn under 15 år välkomna till relaxen i vuxens sällskap[.] Betalande vuxen kan då ta med sig barn under 15 år för 85 kronor[.] Max två barn per betalande vuxen",
+            "text": "På söndagar kostar relaxentrén 85 kr för barn under 15 år, högst två barn per betalande vuxen."
+          }
+        ]
+      },
+      {
         "url": "https://leksand.se/uppleva-och-gora/leksandshallen/simhall",
         "title": "Inför badbesöket i Leksand",
         "rules": [
@@ -40005,6 +40021,33 @@
     ],
     "visitPages": [
       {
+        "url": "https://www.klippan.se/uppleva--gora/klippans-badhus/priser-pa-klippans-badhus",
+        "title": "Hyra av handduk och köp av lås",
+        "rules": [
+          {
+            "selector": "main p:contains('Hyra av handduk')",
+            "pattern": "^Hyra av handduk, baddräkt, badbyxor, burkinis, pool Noodle: 50 kronor per del[.]",
+            "text": "Handduk kan hyras för 50 kr."
+          },
+          {
+            "selector": "main p:contains('Hyra av handduk')",
+            "pattern": "Köp av hänglås: 70 kronor[.]",
+            "text": "Hänglås kostar 70 kr."
+          }
+        ]
+      },
+      {
+        "url": "https://www.klippan.se/uppleva--gora/klippans-badhus/simhall/bastu-special",
+        "title": "Privat bastukväll på Klippans badhus",
+        "rules": [
+          {
+            "selector": "main p:contains('Bastu Special kostar')",
+            "pattern": "^Bastu Special kostar 350 kronor per person[.]",
+            "text": "Bastu Special är en privat bokning för grupper och kostar 350 kr per person."
+          }
+        ]
+      },
+      {
         "url": "https://www.klippan.se/uppleva--gora/klippans-badhus/simhall/trivselregler-i-simhallen",
         "title": "Trivselregler i simhallen",
         "rules": [
@@ -57486,6 +57529,18 @@
     "id": "brosarps-gastgifveri-spa",
     "hoursCalendarUrl": "https://www.gastis.se/kontakt-oppettider",
     "visitPages": [
+      {
+        "url": "https://www.gastis.se/spa",
+        "title": "Barn på dagspa utan hotellövernattning",
+        "rules": [
+          {
+            "selector": "p:contains('Barn mellan 4-11 år är välkomna')",
+            "pattern": "^Barn mellan 4-11 år är välkomna på följande tider:\\s*Helgfria vardagar 12[.:]00[-–]14[.:]00$",
+            "text": "Barn 4–11 år som inte bor på hotellet kan boka spa på helgfria vardagar kl. 12–14.",
+            "lineCount": 3
+          }
+        ]
+      },
       {
         "url": "https://www.gastis.se/spa",
         "title": "Spaentré utan måltid på helgen",
