@@ -1,10 +1,78 @@
 {
+  "copperhill-level-spa": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Copperhill_kv%C3%A4ll.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Copperhill_kv%C3%A4ll.jpg/960px-Copperhill_kv%C3%A4ll.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Copperhill_kv%C3%A4ll.jpg",
+      "publisher": "Skistar / Wikimedia Commons",
+      "caption": "Copperhill Mountain Lodge fotograferad utifrån i skymning, 2008 (historisk bild).",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
+  "forsgrenska-badet": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Forsgrenska_badet_Arne_Borg_1943.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Forsgrenska_badet_Arne_Borg_1943.jpg/960px-Forsgrenska_badet_Arne_Borg_1943.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Forsgrenska_badet_Arne_Borg_1943.jpg",
+      "publisher": "Studio Gullers / Stockholmskällan / Wikimedia Commons",
+      "caption": "Arne Borg visar simteknik i Forsgrénska badet, 1943 (historisk bild).",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "bastad-kallbadhuset": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Bastad_kallbadhus.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Bastad_kallbadhus.jpg/960px-Bastad_kallbadhus.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bastad_kallbadhus.jpg",
+      "publisher": "Gronbladh / Wikimedia Commons",
+      "caption": "Kallbadhuset i Båstad från land vid skymning, 2014.",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": true
+    }
+  ],
+  "gustavsvik-sommarbadet": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Gustavsviks_utomhusbad_02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Gustavsviks_utomhusbad_02.jpg",
+      "publisher": "Calle Eklund / V-wolf, Wikimedia Commons",
+      "caption": "Gustavsviks utomhusbad, juni 2010",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
   "akeshovs-simhall": [
     {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/%C3%85keshovs_sim-_och_idrotsshalls_entr%C3%A9.jpg/960px-%C3%85keshovs_sim-_och_idrotsshalls_entr%C3%A9.jpg",
       "source": "https://commons.wikimedia.org/wiki/File:%C3%85keshovs_sim-_och_idrotsshalls_entr%C3%A9.jpg",
       "publisher": "Aleksi Kinnunen / Wikimedia Commons, CC BY-SA 4.0",
       "caption": "Huvudentrén till Åkeshovs simhall efter ombyggnaden, 2018"
+    }
+  ],
+  "aquarena-soderhamn": [
+    {
+      "url": "https://media.swedenherald.com/media/2026/11/b548ed0347104b57/c4x5/w1200.webp",
+      "source": "https://swedenherald.com/travel/gavleborg/aquarena-indoor-swimming-at-hallasen-copy",
+      "publisher": "Söderhamns kommun (soderhamn.se), via Visit Swedens nationella API; beskuren av Sweden Herald",
+      "caption": "Sim- och hoppbassängen på Aquarena Hällåsen",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "cover": false
     }
   ],
   "alnobadet": [
@@ -144,6 +212,18 @@
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
       "caption": "Borgholms kallbadhus och gångbryggan i dagsljus",
+      "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Kallbadhuset%2C_Borgholm_-_20250713_-_21.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Kallbadhuset%2C_Borgholm_-_20250713_-_21.jpg/960px-Kallbadhuset%2C_Borgholm_-_20250713_-_21.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Kallbadhuset,_Borgholm_-_20250713_-_21.jpg",
+      "publisher": "AleWi / Wikimedia Commons",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "caption": "Borgholms kallbadhus sett från vattnet",
       "cover": false
     }
   ],
@@ -664,6 +744,29 @@
         "url": "https://creativecommons.org/licenses/by-sa/3.0/"
       },
       "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Utomhuspool_i_vinkel%2C_Havspaviljongen.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Utomhuspool_i_vinkel%2C_Havspaviljongen.jpg/330px-Utomhuspool_i_vinkel%2C_Havspaviljongen.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Utomhuspool_i_vinkel,_Havspaviljongen.jpg",
+      "publisher": "Kimi93 / Wikimedia Commons",
+      "credit": "Kimi93",
+      "caption": "Utomhuspoolen vid Havspaviljongen, med fyren i bakgrunden",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "paradiset-ornskoldsvik": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Paradisbadet_Ornskoldsvik.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Paradisbadet_Ornskoldsvik.jpg/960px-Paradisbadet_Ornskoldsvik.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Paradisbadet_Ornskoldsvik.jpg",
+      "publisher": "Petey21 / Wikimedia Commons, Public domain",
+      "caption": "Paradisets äventyrsbad utifrån, 2008",
+      "cover": false
     }
   ],
   "pepparrotsbadet": [
@@ -773,6 +876,13 @@
       },
       "caption": "Scandic Södra Kajen i Värtahamnen, exteriör.",
       "cover": true
+    },
+    {
+      "url": "https://img.scandichotels.com/.netlify/images?url=https://imagevault.scandichotels.com/publishedmedia/aia6vd3zj99ym2shtgl9/Scandic_S-dra_Kajen.jpg&w=1700&q=50",
+      "source": "https://www.scandichotels.com/sv/hotell/scandic-sodra-kajen/wellness",
+      "publisher": "Scandic Hotels",
+      "caption": "Relaxbadet på Scandic Södra Kajen",
+      "cover": false
     }
   ],
   "selma-spa-sunne": [
@@ -993,6 +1103,21 @@
       "source": "https://commons.wikimedia.org/wiki/File:Storvretsbadet.jpg",
       "publisher": "Udo Schröter / Wikimedia Commons, CC BY-SA 4.0",
       "caption": "Storvretsbadets fasad, 2019"
+    }
+  ],
+  "sunne-sommarland": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Sunne_sommarland_attraktion.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Sunne_sommarland_attraktion.jpg/330px-Sunne_sommarland_attraktion.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sunne_sommarland_attraktion.jpg",
+      "publisher": "Rottneros / Wikimedia Commons",
+      "credit": "Rottneros",
+      "caption": "Vattenrutschbanan Mammuten på Sunne Sommarland, 2018",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "sundstabadet": [
@@ -4164,15 +4289,6 @@
   "fi-satamosaaren-sauna-lappeenranta": [
     {
       "url": "https://ekvas.fi/wp-content/uploads/2026/04/copy-of-retkisatamat-satamosaari-16.jpg",
-      "source": "https://ekvas.fi/saunat/",
-      "publisher": "ekvas.fi",
-      "caption": "Exteriör",
-      "cover": true
-    }
-  ],
-  "fi-satamosaaren-laiturin-sauna-lappeenranta": [
-    {
-      "url": "https://ekvas.fi/wp-content/uploads/2026/04/satamosaari-ho-4.jpeg",
       "source": "https://ekvas.fi/saunat/",
       "publisher": "ekvas.fi",
       "caption": "Exteriör",
@@ -14659,6 +14775,71 @@
       "source": "https://varaus.asio.fi/onlinekalenteri/konnevesi/guest.php?kt=tila&laji=Liikunta&sijainti=%2A&ctila=126",
       "publisher": "Konneveden kunta",
       "caption": "Terapibassängen i Konnevesi servicecenter på Maijankuja 2",
+      "cover": true
+    }
+  ],
+  "himmelstalundsbadet": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Bass%C3%A4ng_p%C3%A5_himmelstalundsbadet.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Bass%C3%A4ng_p%C3%A5_himmelstalundsbadet.jpg/960px-Bass%C3%A4ng_p%C3%A5_himmelstalundsbadet.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bass%C3%A4ng_p%C3%A5_himmelstalundsbadet.jpg",
+      "publisher": "It-ape / Wikimedia Commons",
+      "credit": "It-ape",
+      "caption": "Stora bassängen på Himmelstalundsbadet.",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Himmelstalundsbadets_entr%C3%A9.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Himmelstalundsbadets_entr%C3%A9.jpg/960px-Himmelstalundsbadets_entr%C3%A9.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Himmelstalundsbadets_entr%C3%A9.jpg",
+      "publisher": "It-ape / Wikimedia Commons",
+      "credit": "It-ape",
+      "caption": "Entrén till Himmelstalundsbadet.",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "palsjobaden": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/P%C3%A5lsj%C3%B6baden_i_Helsingborg.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:P%C3%A5lsj%C3%B6baden_i_Helsingborg.jpg",
+      "publisher": "Menthos / Wikimedia Commons",
+      "credit": "Menthos",
+      "caption": "Pålsjöbadens kallbadhus sett från stranden.",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": true
+    }
+  ],
+  "raa-kallbadhus": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Helsingborg%2C_R%C3%A5%C3%A5_kallbadhus.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Helsingborg,_R%C3%A5%C3%A5_kallbadhus.jpg",
+      "publisher": "Kigsz / Wikimedia Commons",
+      "credit": "Kigsz",
+      "caption": "Råå Kallbadhus sett från land.",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": true
+    }
+  ],
+  "fi-satamosaaren-laiturin-sauna-lappeenranta": [
+    {
+      "url": "https://ekvas.fi/wp-content/uploads/2026/04/satamosaari-ho-4.jpeg",
+      "source": "https://ekvas.fi/saunat/",
+      "publisher": "ekvas.fi",
+      "caption": "Exteriör",
       "cover": true
     }
   ],

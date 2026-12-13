@@ -1,3 +1,4 @@
+import { alandFilterPages, matchesAlandSite } from "./aland-filter-pages.mjs";
 import { norwegianDecemberPages } from "./norwegian-december-amenities.mjs";
 import { alandDecemberPages } from "./aland-december-amenities.mjs";
 import { icelandDecemberPages } from "./iceland-december-amenities.mjs";
@@ -11,12 +12,13 @@ const nordlandsbadet = "https://bodospektrum.no/nordlandsbadet/";
 const pages = [
   ...norwegianDecemberPages,
   ...alandDecemberPages,
+  ...alandFilterPages,
   ...danishDecemberPages,
   ...icelandDecemberPages,
   ["ax-folkhalsans-allaktivitetshus", {
     url: "https://www.folkhalsan.fi/vara-verksamhetsplatser/allaktivitetshuset-i-mariehamn",
     title: "Allaktivitetshuset i Mariehamn", heading: "Folkhälsans allaktivitetshus i Mariehamn",
-    proof: { gym: "en terapibassäng och ett gym, dels för husets invånare, dels för att kunna utnyttjas av utomstående" },
+    proof: { cafe: "Lunchrestaurang Vreten är öppen för allmänheten.", gym: "en terapibassäng och ett gym, dels för husets invånare, dels för att kunna utnyttjas av utomstående" },
   }],
   ["is-bylta", {
     url: "https://www.vesturbyggd.is/thjonusta/heilsa-og-fristundir/ithrottamidstodvar-og-sundlaugar/bylta/",
@@ -67,6 +69,7 @@ const pages = [
 export function amenityPages(market, facility) {
   const section = facility.sections[0];
   if (!facility.id.startsWith(market + "-") || section.id !== facility.id) return [];
+  if (market === "ax" && !matchesAlandSite(facility)) return [];
   return pages.filter(([id, page]) => id === facility.id && section.website === (page.website ?? page.url))
     .map(([, page]) => ({ ...page, sectionId: section.id, keys: Object.keys(page.proof) }));
 }
@@ -102,6 +105,11 @@ export function applyAmenityPage(page, section, html, checkedAt) {
     area = list;
   }
   const content = text(area);
+  if (page.checks?.some(statement => !content.includes(statement))) throw Error("Reviewed facility details changed");
+  if (page.verifyProof) {
+    const missing = Object.entries(page.proof).filter(([, phrase]) => !content.includes(phrase));
+    if (missing.length) throw Error("Missing visible proof for " + missing.map(([key]) => key).join(", "));
+  }
   for (const [key, proof] of Object.entries(page.proof)) {
     // A negative requires its own explicit statement. Missing evidence never means "no".
     const available = typeof proof === "string";
@@ -109,6 +117,7 @@ export function applyAmenityPage(page, section, html, checkedAt) {
     if (typeof phrase !== "string" || !phrase.trim() || !content.includes(phrase)) continue;
     const old = section.amenities[key];
     if (old?.available != null) continue;
+    if (page.checkOnly?.includes(key)) continue;
     if (old?.source && old.source.url !== page.url) {
       // Only a reviewed field and exact prior URL may replace another source's explicit unknown.
       const prior = page.priorUnknownSource?.[key];
