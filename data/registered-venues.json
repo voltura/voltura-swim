@@ -876,6 +876,19 @@
     "visitPages": [
       {
         "url": "https://storfors.se/upplevaochgora/idrottsanlaggningar.787.html",
+        "title": "Vattenmotion i Storfors bassäng",
+        "selector": "html:has(head link[rel=canonical][href='https://storfors.se/upplevaochgora/idrottsanlaggningar.787.html']) h1",
+        "requiredText": "^Idrottsanläggningar$",
+        "rules": [
+          {
+            "selector": "#svid12_44707611a0ad9838c586 p",
+            "pattern": "^Vattenmotion arrangeras av Friskvården i Värmland i Storfors bassäng\\. Avgiften är 560 kronor för tolv tillfällen\\. Anmälan görs till ledaren\\b",
+            "text": "Friskvården i Värmland ordnar vattenmotion i bassängen. Tolv tillfällen kostar 560 kr, med anmälan till ledaren."
+          }
+        ]
+      },
+      {
+        "url": "https://storfors.se/upplevaochgora/idrottsanlaggningar.787.html",
         "title": "Bassängfakta och privat hyra i Storfors",
         "rules": [
           {
@@ -24534,6 +24547,19 @@
   {
     "id": "leksandshallen",
     "visitPages": [
+      {
+        "url": "https://leksand.se/uppleva-och-gora/leksandshallen/simhall",
+        "title": "Rutschbanan i Leksandshallen",
+        "selector": "html:has(head link[rel=canonical][href='/uppleva-och-gora/leksandshallen/simhall']) main h1",
+        "requiredText": "^Simhall$",
+        "rules": [
+          {
+            "selector": "#svid12_549d8cda198caf3f36f22595 p",
+            "pattern": "^I vår 25-meters bassäng finns det banor .*I anslutning till bassängen finns en rutschbana\\.$",
+            "text": "En rutschbana finns i anslutning till den stora 25-metersbassängen."
+          }
+        ]
+      },
       {
         "url": "https://leksand.se/uppleva-och-gora/leksandshallen/simhall",
         "title": "Simträning och simkunnighet",
