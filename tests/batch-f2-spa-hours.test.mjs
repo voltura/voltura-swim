@@ -395,6 +395,12 @@ test("Brösarp classifies verified weekday entry as bookable without declaring w
   assert.deepEqual(weekOf(section)[4], [{ start: 720, end: 900, restricted: true, publicBookable: true }, { start: 960, end: 1140, restricted: true, publicBookable: true }]);
   assert.deepEqual(weekOf(section)[5], null);
   assert.deepEqual(weekOf(section)[6], null);
+  for (const date of ["2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-04"]) {
+    const renewed = parseRegistered(byId("brosarps-gastgifveri-spa"), html, undefined, date, stamp).sections[0];
+    assert.deepEqual(weekOf(renewed), weekOf(section));
+    assert.equal(renewed.hours[0].validFrom, undefined);
+    assert.equal(renewed.hours[0].validTo, undefined);
+  }
   const old = JSON.parse(JSON.stringify(byId("brosarps-gastgifveri-spa")));
   old.spaDayHours = { selector: "#comp-lcjo8gpc, #comp-lcjopl4u", week: [
     { from: 0, to: 3, pattern: "^Måndag [–-] torsdag\\s+([0-9:–-]+) [–-] \\d+ kr\\s+([0-9:–-]+) [–-] \\d+ kr" },
