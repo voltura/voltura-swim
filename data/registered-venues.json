@@ -8241,6 +8241,16 @@
   },
   {
     "id": "tangabadet",
+    "amenitiesPages": [{
+      "url": "https://www.vastsverige.com/vargarda/produkter/tangabadet/",
+      "selector": "p:contains(\"I receptionen går det att köpa glass\")",
+      "keys": [
+        "cafe"
+      ],
+      "evidence": {
+        "cafe": "I receptionen går det att köpa glass, godis, dricka, kaffe"
+      }
+    }],
     "poolTemperatures": {"allPoolsPrefix": "Tångabadet är vårt utomhusbad som består av en större pool och en mindre barnpool"},
     "name": "Tångabadet",
     "municipalityCode": "1442",
@@ -18863,6 +18873,14 @@
         "name": "25 m",
         "length": 25,
         "kind": "lap"
+      },
+      {
+        "name": "Mellanbassängen",
+        "kind": "leisure"
+      },
+      {
+        "name": "Barnbassängen",
+        "kind": "leisure"
       }
     ],
     "closedPattern": "Badet är stängt för säsongen|Badsäsongen 20\\d{2} är avslutad",
@@ -20244,7 +20262,8 @@
       "heading": "Inomhusbadet",
       "prefixes": {
         "Undervisningsbassängen": "Undervisningsbassäng,",
-        "Knattelandet": "Plaskbassängen,"
+        "Knattelandet": "Plaskbassängen,",
+        "Bubbelpoolen": "Bubbelpoolen,"
       }
     },
     "name": "Fagerstahallen",
@@ -20273,14 +20292,27 @@
         "temperature": [
           28,
           28
+        ],
+        "depth": [
+          1.2,
+          3
         ]
       },
       {
         "name": "Undervisningsbassängen",
-        "kind": "teaching"
+        "kind": "teaching",
+        "length": 12.5,
+        "depth": [
+          0.8,
+          0.8
+        ]
       },
       {
         "name": "Knattelandet",
+        "kind": "leisure"
+      },
+      {
+        "name": "Bubbelpoolen",
         "kind": "leisure"
       }
     ],
@@ -21603,6 +21635,15 @@
       }
     ],
     "amenitiesPages": [{
+      "url": "https://www.gyllenehornet.se/sv/relaxavdelning",
+      "selector": "p:contains(\"crosstrainer\")",
+      "keys": [
+        "gym"
+      ],
+      "evidence": {
+        "gym": "gym.*crosstrainer"
+      }
+    },{
       "url": "https://www.gyllenehornet.se/sv/spa",
       "keys": ["relaxArea"],
       "evidence": { "relaxArea": "20 meter lång inomhuspool, bastu, relaxavdelning" }
@@ -24298,7 +24339,11 @@
           24,
           26
         ],
-        "kind": "lap"
+        "kind": "lap",
+        "depth": [
+          1.2,
+          1.8
+        ]
       }
     ],
     "amenities": [
@@ -29304,7 +29349,17 @@
     "district": "Vimmerby",
     "location": [57.6621146, 15.8771561],
     "contact": { "phone": "0492-798 90", "email": "info@bjorkbacken.se" },
-    "pools": [{ "name": "Tempererade lekbassänger", "kind": "leisure", "quantity": 4 }],
+    "pools": [
+      {
+        "name": "Tempererade lekbassänger",
+        "kind": "leisure",
+        "quantity": 4,
+        "depth": [
+          0.3,
+          1
+        ]
+      }
+    ],
     "photoSources": [{
       "url": "https://www.bjorkbacken.se/sv/vattenlekpark-grodis-i-vimmerby",
       "images": [
@@ -32679,6 +32734,16 @@
   },
   {
     "id": "segevangsbadet",
+    "amenitiesPages": [{
+      "url": "https://www.skran.se/sida/?ID=281670",
+      "selector": "p:contains(\"På Segevångsbadet erbjuder vi även simskola\")",
+      "keys": [
+        "classes"
+      ],
+      "evidence": {
+        "classes": "På Segevångsbadet erbjuder vi även simskola"
+      }
+    }],
     "poolDetailsFormat": "malmoOutdoor",
     "visitPages": [{
       "url": "https://www.skran.se/sida/?ID=281670",
@@ -45560,7 +45625,13 @@
     "pools": [
       {
         "name": "Inomhuspoolen",
-        "kind": "leisure"
+        "kind": "leisure",
+        "length": 12,
+        "width": 6.5,
+        "depth": [
+          0.88,
+          1.8
+        ]
       },
       {
         "name": "Utomhuspoolen",
@@ -48258,6 +48329,16 @@
   },
   {
     "id": "ribersborgs-kallbadhus",
+    "amenitiesPages": [{
+      "url": "https://www.ribersborgskallbadhus.se/bad",
+      "selector": "p:contains(\"vedeldade badtunnor\")",
+      "keys": [
+        "hotTub"
+      ],
+      "evidence": {
+        "hotTub": "vedeldade badtunnor"
+      }
+    }],
     "name": "Ribersborgs kallbadhus",
     "operator": "Ribersborgs Kallbadhus",
     "municipalityCode": "1280",
