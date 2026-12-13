@@ -856,6 +856,19 @@
       "prices": true
     }
   ],
+  "brahogsbadet": [
+    {
+      "url": "https://brahogsbadet.staffanstorp.se/om-brahogsbadet/priser-och-avgifter/",
+      "title": "Priser och badentré",
+      "prices": true,
+      "selector": ".c-accordion",
+      "rows": "p,li",
+      "audienceHeading": ".c-accordion__button-column, h3:contains('Familjebiljetter')",
+      "priceRows": "^(?:(?:Vuxen|Ungdom) .* – Enkel entréavgift:|Familjebiljetter – (?:En|Två) vux(?:en|na) och två ungdomar )",
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
+    }
+  ],
   "brandbergsbadet": [
     {
       "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/badplatser/",
