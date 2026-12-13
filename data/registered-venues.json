@@ -405,7 +405,25 @@
         { "url": "https://www.kramfors.se/images/18.1c52ea031a0adc190d99382/1790079768691/_M5D1596.webp", "caption": "Ådalshallens motionsbassäng" },
         { "url": "https://www.kramfors.se/images/18.1c52ea031a0adc190d9931b/1790079683740/_M5D1463.webp", "caption": "Ådalshallens bassäng med vattenlek" }
       ]
-    }]
+    }],
+    "visitPages": [
+      {
+        "url": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/adalshallen.html",
+        "title": "Simkunnighet och tillsyn",
+        "rules": [
+          {
+            "selector": "main li, main p",
+            "pattern": "^Ej simkunniga\\s*[-–]\\s*oavsett ålder\\s*[-–]\\s*ska ha uppsikt av simkunnig vuxen \\(18\\s*år\\)",
+            "text": "Den som inte kan simma behöver tillsyn av en simkunnig vuxen i badkläder."
+          },
+          {
+            "selector": "main li, main p",
+            "pattern": "För att (?:få )?bada ensam krävs.*50\\s*m(?:eter)? bröstsim (?:och|samt) 25\\s*m(?:eter)? ryggsim|För att bada själv krävs det att man kan visa upp 50\\s*m(?:eter)? bröstsim (?:och|samt) 25\\s*m(?:eter)? ryggsim",
+            "text": "Vid bad utan vuxen ska du kunna visa 50 m bröstsim och 25 m ryggsim."
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "bollstahallen-simhall",
@@ -440,7 +458,25 @@
         "preview": "https://www.kramfors.se/images/18.3ba375f169d900f30628717/1697439821631/x480p/Bollsta.webp",
         "caption": "Bollstahallen"
       }]
-    }]
+    }],
+    "visitPages": [
+      {
+        "url": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/bollstahallen.html",
+        "title": "Simkunnighet och tillsyn",
+        "rules": [
+          {
+            "selector": "main li, main p",
+            "pattern": "^Ej simkunniga\\s*[-–]\\s*oavsett ålder\\s*[-–]\\s*ska ha uppsikt av simkunnig vuxen \\(18\\s*år\\)",
+            "text": "Den som inte kan simma behöver tillsyn av en simkunnig vuxen i badkläder."
+          },
+          {
+            "selector": "main li, main p",
+            "pattern": "För att (?:få )?bada ensam krävs.*50\\s*m(?:eter)? bröstsim (?:och|samt) 25\\s*m(?:eter)? ryggsim|För att bada själv krävs det att man kan visa upp 50\\s*m(?:eter)? bröstsim (?:och|samt) 25\\s*m(?:eter)? ryggsim",
+            "text": "Vid bad utan vuxen ska du kunna visa 50 m bröstsim och 25 m ryggsim."
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "skogs-simhall",
@@ -4095,7 +4131,24 @@
         }
       }
     },
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://www.haparanda.se/fritid-och-kultur/idrott-och-motion/idrottsplatser-och-lokaler/aspenhallen/simhallen",
+        "title": "Badregler på Haparanda simhall",
+        "rules": [
+          {
+            "selector": "main li, main p",
+            "pattern": "^För att bada ensam ska man vara minst 12 år och ha simborgarmärke eller uppvisa intyg om simkunnighet från idrottslärare[.]$",
+            "text": "För att bada själv krävs minst 12 års ålder och simborgarmärke eller intyg från idrottslärare."
+          },
+          {
+            "selector": "main li, main p",
+            "pattern": "^Max badtid: 2 timmar[.]$",
+            "text": "Maximal badtid: två timmar."
+          }
+        ]
+      },
+      {
       "url": "https://www.haparanda.se/fritid-och-kultur/kultur-och-nojen/ga-gratis-med-kaikukortet",
       "requiredText": "^Aspenhallen \\(sim- och sporthall\\)$",
       "title": "Kaikukortet i Haparanda",
@@ -25970,7 +26023,45 @@
         }
       }
     },
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/infor-ditt-besok/",
+        "title": "Förflyttningshjälpmedel på Fjärran Höjderbadet",
+        "rules": [
+          {
+            "selector": "main li, main p",
+            "pattern": "^Turner \\(förflyttningshjälpmeddel\\)[.]$",
+            "text": "Turner för förflyttning finns på anläggningen."
+          }
+        ]
+      },
+      {
+        "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/vara-priser/",
+        "title": "Morgonsim och separata relaxpriser",
+        "rules": [
+          {
+            "selector": "main tr:has(td:contains('Morgonsim')) > td:nth-child(2)",
+            "pattern": "^80 kronor$",
+            "text": "Morgonsim kostar 80 kr."
+          },
+          {
+            "selector": "main p:contains('Morgonsimning gäller helgfria vardagar')",
+            "pattern": "^Morgonsimning gäller helgfria vardagar klockan 06:30[–-]10:00[.] Senast inträde klockan 08:30, därefter gäller ordinarie entrépris[.]$",
+            "text": "Morgonsim gäller helgfria vardagar kl. 06.30–10.00. Morgonpriset gäller vid inträde senast 08.30."
+          },
+          {
+            "selector": "main tr:has(td:contains('Vuxen (från 18 år)')) > td:nth-child(2)",
+            "pattern": "^255 kronor$",
+            "text": "Separat vuxenentré till relaxen (18+) kostar 255 kr."
+          },
+          {
+            "selector": "main tr:has(td:contains('Morgonrelax')) > td:nth-child(2)",
+            "pattern": "^120 kronor$",
+            "text": "Morgonrelax på torsdagar kostar 120 kr."
+          }
+        ]
+      },
+      {
       "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/bada-och-simma/motion-och-kvallssim/",
       "title": "Motionssim på Fjärran Höjderbadet",
       "rules": [{
@@ -45850,6 +45941,27 @@
   {
     "id": "marholmen-spa",
     "visitPages": [
+      {
+        "url": "https://guests.marholmen.se/package_categories/R9SDB042JT8H",
+        "title": "Marholmens spa och måltid för två",
+        "rules": [
+          {
+            "selector": ".visit-package-card-component:has(a[href$='/R9SDSCECG19J']) .card-footer .price:has(.price-prefix:contains('från')):has(.price-guest-count:contains('/ 2 gäster')) strong",
+            "pattern": "^1 188 kr$",
+            "text": "Lunch och tre timmars spa: från 1 188 kr för två."
+          },
+          {
+            "selector": ".visit-package-card-component:has(a[href$='/R9SDR5WH669F']) .card-footer .price:has(.price-prefix:contains('från')):has(.price-guest-count:contains('/ 2 gäster')) strong",
+            "pattern": "^1 206 kr$",
+            "text": "Frukost och tre timmars spa: från 1 206 kr för två."
+          },
+          {
+            "selector": ".visit-package-card-component:has(a[href$='/R9SFAS4X2GBT']) .card-footer .price:has(.price-prefix:contains('från')):has(.price-guest-count:contains('/ 2 gäster')) strong",
+            "pattern": "^2 016 kr$",
+            "text": "Middag och tre timmars spa: från 2 016 kr för två."
+          }
+        ]
+      },
       {
         "url": "https://marholmen.se/om-marholmen/faq/",
         "title": "Parkering på Marholmen",
