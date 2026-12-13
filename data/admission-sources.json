@@ -7491,5 +7491,28 @@
       "priceRows": "^Spaentré barn/ungdom upp till 13 år:",
       "requiredPriceRows": 1
     }
+  ],
+  "lysekils-kallbadhus": [
+    {
+      "url": "https://lysekilkallbadhus.se/bastu/",
+      "title": "Enstaka bastubad för icke-medlemmar",
+      "selector": ".et_pb_toggle:has(h4:contains(\"Pris för icke-medlemmar\")) .et_pb_toggle_content",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Icke-medlemmar kan prova på att bada",
+      "requiredPriceRows": 1
+    }
+  ],
+  "ulricehamns-kallbadhus": [
+    {
+      "url": "https://www.ulricehamnskallbad.se/bad/",
+      "title": "Engångsentré",
+      "selector": "p:contains(\"Vuxna och barn över 12 år\")",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^Vuxna och barn över 12 år",
+      "requiredPriceRows": 1
+    }
   ]
 }

@@ -66931,5 +66931,69 @@
         }
       ]
     }
+  },
+  {
+    "id": "lysekils-kallbadhus",
+    "photoSources": [],
+    "name": "Lysekils Kallbadhus",
+    "operator": "Kallbadhusets Vänner",
+    "municipalityCode": "1484",
+    "format": "lysekilPublicSauna",
+    "url": "https://lysekilkallbadhus.se/bastu/",
+    "address": "Carlavägen 4",
+    "district": "Lysekil",
+    "location": [
+      58.2682139,
+      11.4360711
+    ],
+    "environment": "outdoor",
+    "pools": [],
+    "amenities": [
+      "sauna"
+    ],
+    "visit": {
+      "notes": [
+        "Havsbad och torrbastu. Dam-, herr- och mixtider gäller även soldäck och badtrappor. Det är nakenbad.",
+        "Enstaka bastubad för icke-medlemmar betalas via Swish. Efter betalning får du entrékoden via e-post."
+      ],
+      "links": [
+        {
+          "title": "Betala för enstaka bastubad",
+          "url": "https://forms.moln-it.se/lysekilskallbadhus_enstaka_bastubad/"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ulricehamns-kallbadhus",
+    "photoSources": [],
+    "name": "Ulricehamns Kallbadhus",
+    "operator": "Ulricehamns Kallbadhusförening",
+    "municipalityCode": "1491",
+    "format": "ulricehamnPublicSauna",
+    "url": "https://www.ulricehamnskallbad.se/bad/",
+    "address": "Ågatan 12",
+    "district": "Ulricehamn",
+    "location": [
+      57.7963909,
+      13.4082104
+    ],
+    "environment": "outdoor",
+    "pools": [],
+    "amenities": [
+      "sauna"
+    ],
+    "visit": {
+      "notes": [
+        "Sjöbad i Åsunden. Damer och herrar har varsin avdelning för bad, bastu, dusch och omklädning.",
+        "Köp engångsentré med bankkort vid dörren. Ingen bokning krävs. Barn upp till 12 år går in gratis med vuxen."
+      ],
+      "links": [
+        {
+          "title": "Hitta hit",
+          "url": "https://www.ulricehamnskallbad.se/kontakt/"
+        }
+      ]
+    }
   }
 ]

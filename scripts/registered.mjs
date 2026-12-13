@@ -1,3 +1,4 @@
+import { lysekilPublicSauna, ulricehamnPublicSauna } from "./swedish-public-kallbad.mjs";
 import { nolhagaChristmas } from "./nolhaga-holiday-hours.mjs";
 import { hagadalChristmas, hagadalSchoolHolidayHold, retainedHagadalChristmas } from "./hagadal-christmas.mjs";
 import { ornahallenId, refreshOrnahallenChristmas } from "./ornahallen-christmas.mjs";
@@ -18783,6 +18784,8 @@ const parsers = {
   trelleborgBadhusWeek: parseTrelleborgBadhus,
   datedAnderslovSummer: parseAnderslövSummer,
   nolhagaAccordions: parseNolhagaAccordions,
+  lysekilPublicSauna,
+  ulricehamnPublicSauna,
   rimnersbadetHours: parseRimnersbadet,
   datedLandbadet: parseLandbadet,
   datedHafstenPool: parseHafstenPool,

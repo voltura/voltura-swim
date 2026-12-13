@@ -14021,5 +14021,61 @@
       },
       "cover": false
     }
+  ],
+  "lysekils-kallbadhus": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Kallbadhuset_i_Lysekil_1.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Kallbadhuset_i_Lysekil_1.jpg/330px-Kallbadhuset_i_Lysekil_1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Kallbadhuset_i_Lysekil_1.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "W.carter",
+      "caption": "Lysekils kallbadhus från vattnet, september 2015.",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": true
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Lysekils_kallbadhus.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Lysekils_kallbadhus.jpg/330px-Lysekils_kallbadhus.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Lysekils_kallbadhus.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "I99pema",
+      "caption": "Lysekils kallbadhus sett från småbåtshamnen, juli 2015.",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "ulricehamns-kallbadhus": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Ulricehamns_Kallbadhus_-_20250927_-_04.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Ulricehamns_Kallbadhus_-_20250927_-_04.jpg/330px-Ulricehamns_Kallbadhus_-_20250927_-_04.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ulricehamns_Kallbadhus_-_20250927_-_04.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "AleWi",
+      "caption": "Gångbron till Ulricehamns kallbadhus i Åsunden, september 2025.",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": true
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Ulricehamns_Kallbadhus_-_20250926_-_02.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Ulricehamns_Kallbadhus_-_20250926_-_02.jpg/330px-Ulricehamns_Kallbadhus_-_20250926_-_02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ulricehamns_Kallbadhus_-_20250926_-_02.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "AleWi",
+      "caption": "Ulricehamns kallbadhus sett över Åsunden, september 2025.",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
   ]
 }
