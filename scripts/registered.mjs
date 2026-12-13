@@ -4621,18 +4621,98 @@ function parseVallmobadetHours($, _venue, source, today) {
       combined.find(span => span.start <= window.start && span.end >= window.end).end - 30) }))
       .filter(({ start, end }) => start < end);
   };
-  const rehabOnly = windows => windows.filter(window => /rehab/iu.test(window.note));
+  const definition = heading($, /^Definitioner:?$/iu);
+  const definitions = lines($, definition.nextUntil("h2"));
+  const expectedPools = new Map([
+    ["allmänhetens bad", "öppna bassänger: stora bassängen, lilla bassängen och rehabbassängen."],
+    ["motionssim", "öppna bassänger: stora bassängen."],
+    ["rehabbad", "öppna bassänger: rehabbassängen."],
+    ["motionssim och rehabbad", "öppna bassänger: stora bassängen och rehabbassängen."],
+  ]);
+  const scope = row => row.replace(/[:.]$/u,"").toLowerCase();
+  const publishedPools = new Map();
+  let programme;
+  for (const row of definitions) {
+    if (expectedPools.has(scope(row))) programme = scope(row);
+    else if (programme && /^öppna bassänger:/iu.test(row)) {
+      if (publishedPools.has(programme)) throw new Error("Duplicate Vallmobadet pool definition");
+      publishedPools.set(programme,row.toLowerCase());
+    }
+  }
+  const scoped = [...expectedPools].every(([type,pools]) => publishedPools.get(type) === pools);
+  if (definition.length && !scoped) throw new Error("Unclear Vallmobadet pool access by programme");
+  const openToAll = window => scope(window.note) === "allmänhetens bad";
+  const rehabOnly = windows => windows.filter(window => /rehab/iu.test(window.note) || scoped && openToAll(window));
+  const mainOnly = windows => scoped ? windows.filter(window => scope(window.note) !== "rehabbad") : windows;
+  const childOnly = windows => windows.filter(openToAll);
   const swimming = makeGroup({ label: "Stora bassängen", kind: "swim", poolKind: "lap", poolLength: 16 },
-    building.map(trimPools), source);
+    building.map(day => mainOnly(trimPools(day))), source);
   const rehab = makeGroup({ label: "Rehabbassäng", kind: "swim" }, building.map(day => rehabOnly(trimPools(day))), source);
+  const child = scoped && makeGroup({ label: "Barnpool", kind: "swim", poolKind: "leisure", poolName: "Barnpool" },
+    building.map(day => childOnly(trimPools(day))), source);
+  const addProgrammes = (date, windows) => {
+    const corrected = trimPools(windows);
+    addOverride(exceptions, swimming, date, mainOnly(corrected));
+    addOverride(exceptions, rehab, date, rehabOnly(corrected));
+    if (child) addOverride(exceptions, child, date, childOnly(corrected));
+  };
   for (const { local, day, original, note } of modifications) {
     const matching = building[day].findLastIndex(window => window.note === note);
     const windows = building[day].map((window, index) => index === matching ? { ...original, note } : window);
-    const corrected = trimPools(windows);
-    addOverride(exceptions, swimming, local, corrected);
-    addOverride(exceptions, rehab, local, rehabOnly(corrected));
+    addProgrammes(local, windows);
   }
-  return { hours: [swimming, rehab], exceptions };
+  const christmas = heading($, /^Öppettider under jullovet$/iu);
+  if (christmas.length) {
+    const edition = updated && dateOf(updated, today);
+    if (!edition || !["12","01"].includes(edition.slice(5, 7)) || !scoped) throw new Error("Unclear Vallmobadet Christmas edition");
+    const decemberYear = Number(edition.slice(0, 4)) - Number(edition.slice(5, 7) === "01");
+    const dates = new Map();
+    const weeks = new Map();
+    let day, week;
+    for (const row of lines($, christmas.nextUntil("h2"))) {
+      const weekHeading = row.match(/^Vecka\s+(\d{1,2})$/iu);
+      if (weekHeading) {
+        week = Number(weekHeading[1]);
+        if (weeks.has(week)) throw new Error("Duplicate Vallmobadet Christmas week");
+        weeks.set(week,0); day = undefined; continue;
+      }
+      const label = row.match(/^(\p{L}+)\s+(\d{1,2})\/(12|1)(?:\s*\([^)]+\))?$/iu);
+      if (label) {
+        const year = decemberYear + Number(label[3] === "1");
+        const date = dateOf(label[2] + "/" + label[3],today,year);
+        const weekYear = label[3] === "1" && week >= 52 ? decemberYear : year;
+        const first = week && isoWeekStart(weekYear, week);
+        if (!date || !first || date < first || date > addDays(first,6) ||
+            dates.has(date) || weekdays[(new Date(date).getUTCDay()+6)%7] !== label[1].toLowerCase()) {
+          throw new Error("Unclear Vallmobadet Christmas date");
+        }
+        day = {windows:[],closed:false};
+        dates.set(date,day);
+        weeks.set(week,weeks.get(week)+1);
+        continue;
+      }
+      if (!day) throw new Error("Unscoped Vallmobadet Christmas hours");
+      if (/^Stängt[.]?$/iu.test(row)) {
+        if (day.closed || day.windows.length) throw new Error("Conflicting Vallmobadet closure");
+        day.closed = true;
+        continue;
+      }
+      const slot = row.match(/^(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})\s+(.+)$/u);
+      const intervals = slot && clockRanges(slot[1]);
+      if (day.closed || intervals?.length !== 1 || !expectedPools.has(scope(slot[2])) ||
+          day.windows.length && day.windows.at(-1).end > intervals[0].start) throw new Error("Unclear Vallmobadet Christmas programme");
+      day.windows.push({...intervals[0],note:slot[2]});
+    }
+    let previous;
+    for (const [date,day] of dates) {
+      if (previous && date !== addDays(previous,1) || !day.closed && !day.windows.length ||
+          exceptions.some(rule=>rule.from===date)) throw new Error("Incomplete Vallmobadet Christmas timetable");
+      addProgrammes(date,day.windows);
+      previous = date;
+    }
+    if (!dates.size || [...weeks.values()].some(count => count !== 7)) throw new Error("Incomplete Vallmobadet Christmas week");
+  }
+  return { hours: child ? [swimming,rehab,child] : [swimming,rehab], exceptions };
 }
 
 function parseHallsbergIndoor($, _venue, source, today) {
