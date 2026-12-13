@@ -36,3 +36,12 @@ test("Arvika respects the Dec 17 late opening without guessing Dec 29's malforme
   assert.equal(corrected.exceptions.filter(o => o.from === "2026-12-29")[0].intervals.at(-1).end, 1080);
   assert.throws(() => run(fixture.replace("Onsdag 23 december", "Fredag 23 december")), /weekday/);
 });
+
+test("Arvika preserves an already-started Christmas edition if its holiday section disappears", () => {
+  const before = run(fixture.replace("19.++", "18.00"));
+  const ordinaryOnly = fixture.replace(/<h2 id="h-Avvikandeoppettider">[\s\S]*?(?=<h2 id="h-Ordinarieoppettider">)/u, "");
+  const replay = day => parseRegistered(venue, ordinaryOnly, ordinaryOnly, day, day + "T10:00:00Z", undefined, before);
+  assert.throws(() => replay("2026-12-24"), /Missing Arvika Christmas timetable/u);
+  assert.throws(() => replay("2026-12-30"), /Missing Arvika Christmas timetable/u);
+  assert.doesNotThrow(() => replay("2027-01-07"));
+});

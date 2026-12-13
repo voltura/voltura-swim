@@ -38,4 +38,8 @@ test("Bjurholm imports listed dates by audience and keeps Christmas eves closed"
 test("Bjurholm rejects a torn holiday timetable instead of shifting another programme's time", () => {
   assert.throws(() => parse("2026-12-13", edition.replace("<p>12.30-14.00</p>", "")), /Unpaired Bjurholm/u);
   assert.throws(() => parse("2026-12-13", edition.replace("Måndag 4/1", "Tisdag 4/1")), /Invalid Bjurholm Christmas date/u);
+  const missingDay = "<tr><td>Måndag 28/12</td><td>Öppet</td></tr><tr><td>Familjebad</td><td>12.00-15.30</td></tr>";
+  const expanded = edition.replace("<tr><td>Måndag 4/1", missingDay + "<tr><td>Måndag 4/1");
+  const verified = parse("2026-12-13", expanded);
+  assert.throws(() => parse("2026-12-14", edition, verified), /Incomplete replacement/u);
 });

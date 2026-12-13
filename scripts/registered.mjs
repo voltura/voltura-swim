@@ -8924,7 +8924,7 @@ function parseBjurholmHours($, _venue, source) {
   return { hours, holidays };
 }
 
-function bjurholmChristmas(venue, html, today, hours) {
+function bjurholmChristmas(venue, html, today, hours, previous) {
   const $ = load(html);
   const title = "Simhallens öppettider under jul och nyår";
   const edition = $("main time.lp-pubdate[datetime]").first().attr("datetime")?.slice(0, 10);
@@ -8965,6 +8965,11 @@ function bjurholmChristmas(venue, html, today, hours) {
   }
   if (dateRows.size < 2 || [...dateRows.values()].some(slots => !slots.some(group => group.length))) {
     throw new Error("Missing Bjurholm Christmas sessions");
+  }
+  if (previous?.sources.status?.url === venue.exceptionsUrl &&
+      previous.exceptions.some(item => item.from >= today && item.from > editionYear + "-12-01" &&
+        item.to <= (editionYear + 1) + "-01-10" && !dateRows.has(item.from))) {
+    throw new Error("Incomplete replacement for previously published Bjurholm Christmas hours");
   }
   const exceptions = [];
   for (const [day, slots] of dateRows) {
@@ -10415,7 +10420,7 @@ function arvikaChristmas($, source, today, group, publicStart, previous) {
   const date = source.url === "https://www.arvika.se/upplevaochgora/idrottmotionochfriluftsliv/simhallbadhus.2692.html";
   const title = $("#svid12_14c7656a19545ea075f38960 .sv-text-portlet-content > h2#h-Avvikandeoppettider");
   if (!title.length) {
-    if (previous?.notices?.some(note => note.url === source.url && note.from >= today && note.to <= end && note.text.startsWith("Julens tider"))) {
+    if (previous?.notices?.some(note => note.url === source.url && note.to >= today && note.to <= end && note.text.startsWith("Julens tider"))) {
       throw Error("Missing Arvika Christmas timetable");
     }
     return { exceptions: [], notices: [] };
@@ -19388,7 +19393,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     throw new Error("Incomplete opening hours");
   }
   const irregular = specialHours && !["datedArenaSkovde", "brahogsbadetIndoor", "datedVictoriabadet", "orkelljungaPool", "farilaSwim", "moraSwim", "boxholmSwim", "ribersborgBath", "tanumHorisontHours", "datedUlricehamnSimhall"].includes(venue.format)
-    ? registeredExceptions(venue, specialHours, today, hours, timetable.admissionLead, checkedAt, published) : { exceptions: [], notices: [] };
+    ? registeredExceptions(venue, specialHours, today, hours, timetable.admissionLead, checkedAt, published, previousSection) : { exceptions: [], notices: [] };
   const priorStatus = previousSection?.sources.status;
   const previousStatus = priorStatus?.url === venue.exceptionsUrl ? priorStatus : undefined;
   const factsData = parsedFactsPage ? parsedFacts(parsedFactsPage, venue, factsUrl) : {
@@ -19530,8 +19535,8 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   };
 }
 
-function registeredExceptions(venue, html, today, hours, admissionLead, checkedAt, opening) {
-  if (venue.format === "bjurholmHours" && hours.length) return bjurholmChristmas(venue, html, today, hours);
+function registeredExceptions(venue, html, today, hours, admissionLead, checkedAt, opening, previous) {
+  if (venue.format === "bjurholmHours" && hours.length) return bjurholmChristmas(venue, html, today, hours, previous);
   if (venue.id === "navet-umea") return navetWinterHours(venue, html, today, hours, opening);
   if (venue.format === "radahallenWeek") return radahallenHolidayHours(html, today, hours);
   if (venue.format === "borgholmHours") return borgholmNotices(venue, html);
