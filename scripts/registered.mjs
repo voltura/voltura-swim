@@ -10334,7 +10334,68 @@ function arvikaComboSchedules($, venue, source, today) {
   return schedules;
 }
 
-function parseArvika($, venue, source, today) {
+
+function arvikaChristmas($, source, today, group, publicStart, previous) {
+  const end = "2027-01-06";
+  if (today > end) return { exceptions: [], notices: [] };
+  const date = source.url === "https://www.arvika.se/upplevaochgora/idrottmotionochfriluftsliv/simhallbadhus.2692.html";
+  const title = $("#svid12_14c7656a19545ea075f38960 .sv-text-portlet-content > h2#h-Avvikandeoppettider");
+  if (!title.length) {
+    if (previous?.notices?.some(note => note.url === source.url && note.from >= today && note.to <= end && note.text.startsWith("Julens tider"))) {
+      throw Error("Missing Arvika Christmas timetable");
+    }
+    return { exceptions: [], notices: [] };
+  }
+  const stamps = $("main time[datetime]").toArray().map(x => $(x).attr("datetime")).filter(x => /^2026-12-\d\dT/u.test(x));
+  if (!date || title.length !== 1 || stamps.length !== 1) throw Error("Unrecognized Arvika Christmas edition");
+  const early = lines($, title.next("p.normal"));
+  const grid = lines($, title.next("p.normal").next("p.normal"));
+  const notices = [], exceptions = [];
+  if (today <= "2026-12-17") {
+    const row = early.find(text => /^17 december öppnar simhallen klockan \d{1,2}[.:]\d\d[.]?$/iu.test(text));
+    const clock = row?.match(/(\d{1,2})[.:](\d\d)[.]?$/u);
+    if (!clock) throw Error("Missing Arvika delayed opening time");
+    const opens = minutes(clock[1], clock[2]);
+    const ordinary = group.week[weekday("2026-12-17")];
+    const shifted = ordinary.map(x => ({ ...x, start: Math.max(x.start, opens) })).filter(x => x.end > x.start);
+    if (!shifted.length || shifted[0].start !== opens) throw Error("Arvika delayed opening conflicts with ordinary timetable");
+    addOverride(exceptions, group, "2026-12-17", shifted);
+    notices.push({ from: "2026-12-17", to: "2026-12-17", url: source.url, text: row });
+  }
+  const dates = new Set();
+  for (const row of grid) {
+    const m = /^(\p{L}+)\s+(\d{1,2})\s+(december|januari):\s+(.+)$/iu.exec(row);
+    const named = !m && /^(Julafton|Juldagen|Annandag jul|Nyårsafton|Nyårsdagen|Trettondagsafton|Trettondagen):\s*(.+)$/iu.exec(row);
+    if (!m && !named) throw Error("Unrecognized Arvika holiday row: " + row);
+    const day = m ? dateOf(m[2] + " " + m[3], today, m[3].toLowerCase() === "januari" ? 2027 : 2026)
+      : ({ ...holidayDates(2026), ...Object.fromEntries(["nyårsdagen", "trettondagsafton", "trettondagen"]
+        .map(name => [name, holidayDates(2027)[name]])) })[named[1].toLowerCase()];
+    if (m && day && weekdays[weekday(day)] !== m[1].toLowerCase()) throw Error("Unexpected Arvika holiday weekday");
+    if (!day || day < "2026-12-23" || day > end || dates.has(day)) throw Error("Unexpected Arvika holiday date");
+    dates.add(day);
+    const value = m?.[4] ?? named[2];
+    if (/^stängt[.]?$/iu.test(value)) { addOverride(exceptions, group, day, []); continue; }
+    const malformed = /^kl(?:ockan|[.]?)\s*(\d{1,2}[.:]\d\d)\s*[-–]\s*19[.][+][+]$/iu.exec(value);
+    if (malformed && day === "2026-12-29") {
+      exceptions.push({ from: day, to: day, label: group.label, kind: group.kind, unconfirmed: true });
+      notices.push({ from: day, to: day, url: source.url, text: "Julens tider: 29 december öppnar simhallen för morgonsim " + malformed[1].replace(".", ":").padStart(5, "0") + ". Stängningstid saknas i det publicerade schemat." });
+      continue;
+    }
+    const times = clockRanges(value);
+    if (times?.length !== 1) throw Error("Invalid Arvika known holiday swimming interval");
+    const w = times[0];
+    const slots = w.start >= publicStart ? [w] : [
+      { ...w, end: Math.min(w.end, publicStart), restricted: true, note: "Morgonsim med giltigt periodkort" },
+      { ...w, start: publicStart },
+    ].filter(x => x.end > x.start);
+    addOverride(exceptions, group, day, slots);
+  }
+  if (dates.size !== 15 || !dates.has(end)) throw Error("Incomplete Arvika holiday timetable");
+  notices.push({ from: "2026-12-23", to: end, url: source.url, text: "Julens tider enligt kommunens daterade simhallsprogram." });
+  return { exceptions, notices };
+}
+
+function parseArvika($, venue, source, today, _supporting, previous) {
   const rows = lines($, $("main"));
   const schedule = rows.filter(row => weekdayStart.test(row) && /:\s*(?:klockan|kl\.?)\s*\d/iu.test(row));
   const week = parseWeek(schedule.map(row => row.replace(/:\s*(?:klockan|kl\.?)\s*/iu, ": ")));
@@ -10378,7 +10439,10 @@ function parseArvika($, venue, source, today) {
     const to = addDays(isoWeekStart(value, Number(summer[2])), 6);
     exceptions.push({ from, to, label: group.label, kind: group.kind, intervals: [] });
   }
-  return { hours: [group], holidays, exceptions, schedules: arvikaComboSchedules($, venue, source, today) };
+  const dated = arvikaChristmas($, source, today, group, publicStart, previous);
+  const replaced = new Set(dated.exceptions.map(row => row.from));
+  return { hours: [group], holidays, exceptions: [...exceptions.filter(row => row.from !== row.to || !replaced.has(row.from)), ...dated.exceptions],
+    notices: dated.notices, schedules: arvikaComboSchedules($, venue, source, today) };
 }
 
 function parseGrums($, _venue, source) {
