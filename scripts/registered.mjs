@@ -44,6 +44,7 @@ import { parseStromstadKallbadhus } from "./stromstad-kallbadhus.mjs";
 import { collectPiggelinsMartenslundClasses } from "./piggelins-martenslund-classes.mjs";
 import { collectJornLucia } from "./jorn-lucia-event.mjs";
 import { collectYstadLucia } from "./ystad-lucia-event.mjs";
+import { tierpChristmas } from "./tierp-christmas.mjs";
 import { parsePalsjobaden } from "./palsjobaden.mjs";
 import { parseBastadKallbadhuset } from "./bastad-kallbadhuset.mjs";
 import { farnaDaySpa } from "./farna-day-spa.mjs";
@@ -15479,6 +15480,7 @@ function parseTierpHours($, venue, source, today) {
     }
   }
   if (!foundTable) throw new Error("No recognized Tierp schedule found");
+  for (const [date, intervals] of tierpChristmas($, venue, today)) dated.set(date, intervals);
   const exceptions = [];
   for (const [date, intervals] of dated) addOverride(exceptions, group, date, intervals);
   const closure = lastSummerDay && today > lastSummerDay ? {
