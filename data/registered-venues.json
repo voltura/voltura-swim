@@ -11389,6 +11389,7 @@
   },
   {
     "id": "angered-arena",
+    "familyPolicyUrl": "https://goteborg.se/wps/portal/enheter/angered-arena/bada/familjebad-lordag-och-sondag",
     "visit": {
       "notes": [
         "Relaxavdelningen med bubbelpool har 18-årsgräns och separat entrépris."
@@ -56973,6 +56974,10 @@
       {
         "name": "Varm utomhuspool",
         "kind": "leisure"
+      },
+      {
+        "name": "Kalldip",
+        "kind": "leisure"
       }
     ],
     "amenities": [
@@ -57052,7 +57057,20 @@
       "prefixes": {
         "Varm inomhuspool": "* Varm stilla pool, inomhus, ca "
       }
-    }
+    },
+    "visitPages": [
+      {
+        "url": "https://spa.hogbygard.se/spa/dagspa/",
+        "title": "Åldersgräns för dagspa på Högby",
+        "rules": [
+          {
+            "selector": ".entry-content p, .entry-content li, main p, main li",
+            "pattern": "^Åldersgräns 15 år[.]?$",
+            "text": "Dagspa har 15-årsgräns."
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "bastad-kallbadhuset",
