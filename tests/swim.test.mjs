@@ -1580,7 +1580,7 @@ test("Norrtälje measurements belong to the named basin and exclude attractions"
   assert.deepEqual(details.pools, [{ ...venue.pools[0], lanes: 8 },
     { name: "Hopplagunen", kind: "diving" },
     { name: "Varmpool", kind: "leisure" },
-    { ...venue.pools[1], length: 10 }]);
+    { ...venue.pools[1], length: 10, width: 6 }]);
   const current = source.replace("och har åtta simbanor.", "och har åtta simbanor. Vattnet håller 29 grader.");
   assert.deepEqual(norrtaljePoolDetails(venue, current).pools[0],
     { name: "Stora bassängen", kind: "lap", length: 25, lanes: 8, temperature: [29, 29] });

@@ -27,6 +27,11 @@ export function norrtaljePoolDetails(section, html, landingHtml) {
       const text = normal($(node).nextUntil("h2").filter("p").text());
       if (!text) continue;
       const current = measurements(text);
+      if (name === "Undervisningsbassäng") {
+        const size = text.match(/^(?:Vår undervisningsbassäng|Bassängen) är (\d{1,2})\s*[x×]\s*(\d{1,2}(?:[.,]\d+)?) meter\b/iu);
+        const width = size && Number(size[2].replace(",", "."));
+        if (width > 0 && width <= current.length && Number(size[1]) === current.length) current.width = width;
+      }
       const reviewed = section.pools?.find(pool => pool.name === name && pool.kind === kind);
       if (!current.temperature && reviewed?.temperature) {
         current.temperature = reviewed.temperature;
@@ -57,7 +62,21 @@ export function norrtaljePoolDetails(section, html, landingHtml) {
   } else if (section.environment === "outdoor") {
     const description = normal($("main p").filter((_, n) => /Utomhusbadet i Hallstavik/iu.test($(n).text()) && /metersbassäng/iu.test($(n).text())).first().text());
     if (description) {
-      pools.push({ name: "Simbassäng", kind: "lap", ...measurements(description) });
+      const current = measurements(description);
+      if (section.id === "hallstavik-utomhusbad") {
+        const approximate = /Vattentemperaturen håller cirka (\d{1,2}(?:[.,]\d+)?) grader[.]/iu.exec(description);
+        const degrees = approximate && Number(approximate[1].replace(",", "."));
+        if (degrees > 0 && degrees <= 45) {
+          delete current.temperature;
+          current.temperatureApproximate = degrees;
+        }
+        if (/\ben småbarnsdel\b/iu.test(description)) notes.push("Utomhusbadet har en småbarnsdel.");
+        if (/\blekdel med bubblor\b/iu.test(description)) notes.push("Utomhusbadet har en lekdel med bubblor.");
+        if (/\bvattenrutschbana och hopplagun med klättervägg\b/iu.test(description)) {
+          notes.push("Utomhusbadet har vattenrutschbana och en klättervägg vid hopplagunen.");
+        }
+      }
+      pools.push({ name: "Simbassäng", kind: "lap", ...current });
       if (/hopplagun/iu.test(description)) pools.push({ name: "Hopplagun", kind: "diving" });
     }
   } else {
