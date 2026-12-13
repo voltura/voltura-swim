@@ -12,7 +12,8 @@ const date = (key, year) => {
   const [day, month] = key.split("/").map(Number);
   return `${month === 1 ? year + 1 : year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 };
-const holidayPrefix = "Endast motionssimning i stora bassängen";
+const holidayPrefix = "Motionssimning i stora bassängen";
+const legacyHolidayPrefix = "Endast motionssimning i stora bassängen";
 
 function publishedHoliday($, source, today) {
   const canonical = $('link[rel="canonical"]');
@@ -54,7 +55,8 @@ export function gallivareHoliday($, source, today, prior, hours) {
       .map(year => date(key, year))));
     return {
       exceptions: (prior.exceptions ?? []).filter(e => e.to >= today && e.from === e.to && dates.has(e.from) && e.label === hours.label && e.kind === hours.kind),
-      notices: (prior.notices ?? []).filter(n => n.to >= today && allowed.has(n.url) && n.text?.startsWith(holidayPrefix) && dates.has(n.from)),
+      notices: (prior.notices ?? []).filter(n => n.to >= today && allowed.has(n.url) && (n.text?.startsWith(holidayPrefix) || n.text?.startsWith(legacyHolidayPrefix)) && dates.has(n.from))
+        .map(n => n.text.startsWith(legacyHolidayPrefix) ? { ...n, text: holidayPrefix + n.text.slice(legacyHolidayPrefix.length) } : n),
     };
   }
   const exceptions = [], notices = [];

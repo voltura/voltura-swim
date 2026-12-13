@@ -21,7 +21,8 @@ test("Sjöparksbadet verifies the current seven dated holiday overrides but does
     ["2026-12-30",540,960],["2026-12-31",540,900],["2027-01-01",660,900],
   ]);
   assert.equal(holiday.notices.length, 2);
-  assert.match(holiday.notices[0].text, /motionssimning i stora bassängen kl[.] 8[.]00–10[.]00/u);
+  assert.doesNotMatch(holiday.notices[0].text, /endast/iu);
+  assert.match(holiday.notices[0].text, /Motionssimning i stora bassängen kl[.] 8[.]00–10[.]00/u);
   assert.deepEqual(run(html, "2027-01-02"), {exceptions:[],notices:[]});
 });
 
@@ -30,6 +31,8 @@ test("Sjöparksbadet preserves verified holiday windows when a site change break
   const incomplete = html.replace("Julafton 24/12", "Sommarlov 24/12");
   assert.deepEqual(run(incomplete), {exceptions:[],notices:[]});
   assert.deepEqual(run(incomplete, "2026-12-13", prior), {exceptions:prior.exceptions,notices:prior.notices});
+  const legacy = { ...prior, notices: prior.notices.map(n => ({ ...n, text: "Endast m" + n.text.slice(1) })) };
+  assert.deepEqual(run(incomplete, "2026-12-13", legacy).notices, prior.notices);
   assert.deepEqual(run(incomplete, "2027-01-02", prior), {exceptions:[],notices:[]});
   assert.equal(run(html.replace("2026-12-09", "2027-12-09"), "2027-12-13").exceptions.length, 0);
 });
