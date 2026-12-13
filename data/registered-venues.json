@@ -28799,6 +28799,18 @@
   },
   {
     "id": "billesholms-simhall",
+    "amenitiesPages": [
+      {
+        "url": "https://www.bjuv.se/kultur-och-fritid/sim--och-badanlaggningar/simhallen-i-billesholm/trivselregler.html",
+        "selector": "main li:contains(\"Du får äta och dricka överallt utom i bassängen och bastun\")",
+        "keys": [
+          "sauna"
+        ],
+        "evidence": {
+          "sauna": "Du får äta och dricka överallt utom i bassängen och bastun[.]$"
+        }
+      }
+    ],
     "name": "Billesholms simhall",
     "municipalityCode": "1260",
     "operator": "Bjuvs kommun",
@@ -40002,7 +40014,29 @@
   },
   {
     "id": "karlskrona-simhall",
-    "amenitiesPages": [{
+    "amenitiesPages": [
+      {
+        "url": "https://www.karlskronasimsallskap.se/simskola/privatundervisning/",
+        "selector": "#main #page-0 p:contains('Simundervisningen sker')",
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "^Simundervisningen sker på lördagar i Rödeby simhall och söndagar i Karlskrona simhall[.]$"
+        }
+      },
+      {
+        "url": "https://www.karlskronasimsallskap.se/baby-minisim/babysim/babysimgrupper/5553-babysim-12-24-manader900onsdag/",
+        "selector": "#information table td:contains('Babysim'):contains('Karlskrona Simhall')",
+        "keys": [
+          "babysim"
+        ],
+        "validTo": "2027-03-10",
+        "evidence": {
+          "babysim": "^Babysim .*Karlskrona Simhall$"
+        }
+      },
+      {
       "url": "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/priser/",
       "selector": "main details:has(>summary:contains('Bad i simhallen')) h3:contains('Dusch/bastu')",
       "keys": ["sauna"],
@@ -40195,6 +40229,18 @@
   },
   {
     "id": "rodeby-simhall",
+    "amenitiesPages": [
+      {
+        "url": "https://www.karlskronasimsallskap.se/simskola/privatundervisning/",
+        "selector": "#main #page-0 p:contains('Simundervisningen sker')",
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "^Simundervisningen sker på lördagar i Rödeby simhall och söndagar i Karlskrona simhall[.]$"
+        }
+      }
+    ],
     "poolTemperatures": {
       "url": "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/",
       "heading": "Rödeby simhall och utebad",
