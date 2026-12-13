@@ -872,7 +872,8 @@ test("Bosön requires pool-specific confirmation before displaying training hall
   const page = `<meta property="article:modified_time" content="2026-12-03T18:31:19+00:00">
     <main><div><h3>Öppettider</h3><p>Måndag-Fredag 07.00-21.30</p><p>Lördag-Söndag 08:00-21:00</p>
     <p>Fredag 4/12 poolen ledig hela dagen!</p><p>Lördag 5/12 poolen är bokad:</p><p>10:00–13:00, 14:30–16:00</p>
-    <p>Söndag 6/12 poolen är stängd</p><p>Tisdag 7/12 poolen ledig hela dagen!</p></div></main>`;
+    <p>Söndag 6/12 poolen är stängd</p><p>Tisdag 7/12 poolen ledig hela dagen!</p>
+    <p>Söndag 13/12 är poolen bokad:</p><p>Inga bokade tider 🙂</p></div></main>`;
   const parse = today => parseRegistered(venue, page, undefined, today, today + "T10:00:00Z").sections[0];
   const section = parse("2026-12-03");
   const [pool] = section.hours;
@@ -881,6 +882,10 @@ test("Bosön requires pool-specific confirmation before displaying training hall
   assert.deepEqual(hoursFor(section, pool, "2026-12-05"), [{ start: 480, end: 600 }, { start: 780, end: 870 }, { start: 960, end: 1260 }]);
   assert.deepEqual(hoursFor(section, pool, "2026-12-06"), []);
   assert.equal(hoursFor(section, pool, "2026-12-07"), null);
+  assert.deepEqual(hoursFor(section, pool, "2026-12-13"), [{ start: 480, end: 1260 }]);
+  const malformed = page.replace("Inga bokade tider 🙂", "Inga bokade tider i gymmet");
+  assert.throws(() => parseRegistered(venue, malformed, undefined, "2026-12-13", "2026-12-13T10:00:00Z"), /Invalid Bosön pool booking/u);
+  assert.deepEqual(parse("2026-12-14").exceptions, []);
   const later = parse("2037-12-03");
   assert.equal(hoursFor(later, later.hours[0], "2037-12-04"), null);
 });

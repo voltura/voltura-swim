@@ -14809,7 +14809,7 @@ function parseBosonPool($, _venue, source, today) {
   const exceptions = [];
   if (!updated || !Number.isFinite(Date.parse(updated))) return { hours: [group], exceptions };
   for (const [index, row] of rows.entries()) {
-    const listing = row.match(/^(\p{L}+)\s+(\d{1,2}\/\d{1,2})\s+poolen (?:är )?(.+)$/iu);
+    const listing = row.match(/^(\p{L}+)\s+(\d{1,2}\/\d{1,2})\s+(?:poolen (?:är )?|är poolen )(.+)$/iu);
     if (!listing) continue;
     const date = dateOf(listing[2], updated);
     if (!date || date < today || weekdays[weekday(date)] !== listing[1].toLowerCase()) continue;
@@ -14819,6 +14819,12 @@ function parseBosonPool($, _venue, source, today) {
     else if (/^stängd(?: hela dagen)?[!.]?$/iu.test(detail)) addOverride(exceptions, group, date, []);
     else if (/^bokad:/iu.test(detail)) {
       const announced = detail.replace(/^bokad:\s*/iu, "") || rows[index + 1] || "";
+      // Only a zero-booking statement directly under the dated pool row
+      // verifies the whole normal envelope for that date.
+      if (/^Inga bokade tider[.!]?(?:\s+🙂)?$/iu.test(announced)) {
+        addOverride(exceptions, group, date, regular);
+        continue;
+      }
       const blocks = clockRanges(announced.replace(/\.$/u, ""));
       if (!blocks?.length) throw new Error("Invalid Bosön pool booking");
       const publicTimes = blocks.reduce((remaining, block) => remaining.flatMap(interval => [

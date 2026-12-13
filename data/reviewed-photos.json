@@ -1,4 +1,18 @@
 {
+  "copperhill-level-spa": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Copperhill_kv%C3%A4ll.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Copperhill_kv%C3%A4ll.jpg/960px-Copperhill_kv%C3%A4ll.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Copperhill_kv%C3%A4ll.jpg",
+      "publisher": "Skistar / Wikimedia Commons",
+      "caption": "Copperhill Mountain Lodge fotograferad utifrån i skymning, 2008 (historisk bild).",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
   "forsgrenska-badet": [
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Forsgrenska_badet_Arne_Borg_1943.jpg",

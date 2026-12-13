@@ -3555,6 +3555,15 @@
   },
   {
     "id": "bosons-simbassang",
+    "poolTemperatures": {
+      "url": "https://www.boson.se/traning-och-tester/idrottsytor/pool/",
+      "selector": "main p:contains(En mindre pool som håller en temperatur om)",
+      "prefixes": {
+        "Simbassängen": "En mindre pool som håller en temperatur om "
+      },
+      "splitSentences": true,
+      "valueOnly": true
+    },
     "amenitiesPages": [
       {
         "url": "https://www.korpen.se/korpenstockholm/aktiviteter/vattentraning/",
@@ -10708,6 +10717,22 @@
   },
   {
     "id": "norsjo-simhall",
+    "visitPages": [
+      {
+        "url": "https://norsjo.se/kultur-fritid/norsjoarena/simhall/",
+        "title": "Bassängens mått",
+        "selector": "main h1",
+        "requiredText": "^Norsjö simhall$",
+        "rules": [
+          {
+            "selector": "main p:contains(På den djupa delen)",
+            "lineCount": 3,
+            "pattern": "^Bassängen är 16,6 X 10 meter[.] +På den djupa delen är det 3 meter som djupast[.]$",
+            "text": "Stora bassängen är 16,6 × 10 m och upp till 3 m djup."
+          }
+        ]
+      }
+    ],
     "name": "Norsjö simhall",
     "operator": "Norsjö kommun",
     "municipalityCode": "2417",
@@ -48940,6 +48965,26 @@
         "selector": "h1",
         "requiredText": "^Spa Entrance$",
         "rules": [
+          {
+            "selector": "a[href$=\"/external-0600-0800-adult\"]:has(.text-gray-500:contains(\"295.00\")):has(.text-gray-500:contains(\"Lasts 2 hours\")) .font-heading",
+            "pattern": "^External 06:00-08:00 \\| Adult$",
+            "text": "Förbokningsbart vuxenpass för externa gäster 06:00–08:00: från 295 kr. Se datum och slutpris vid bokning."
+          },
+          {
+            "selector": "a[href$=\"/external-0800-1000-adult\"]:has(.text-gray-500:contains(\"295.00\")):has(.text-gray-500:contains(\"Lasts 2 hours\")) .font-heading",
+            "pattern": "^External 08:00-10:00 \\| Adult$",
+            "text": "Förbokningsbart vuxenpass för externa gäster 08:00–10:00: från 295 kr. Se datum och slutpris vid bokning."
+          },
+          {
+            "selector": "a[href$=\"/external-1000-1300-adult\"]:has(.text-gray-500:contains(\"295.00\")):has(.text-gray-500:contains(\"Lasts 3 hours\")) .font-heading",
+            "pattern": "^External 10:00-13:00 \\| Adult$",
+            "text": "Förbokningsbart vuxenpass för externa gäster 10:00–13:00: från 295 kr. Se datum och slutpris vid bokning."
+          },
+          {
+            "selector": "a[href$=\"/external-1300-1500-adult\"]:has(.text-gray-500:contains(\"495.00\")):has(.text-gray-500:contains(\"Lasts 2 hours\")) .font-heading",
+            "pattern": "^External 13:00-15:00 \\| Adult$",
+            "text": "Förbokningsbart vuxenpass för externa gäster 13:00–15:00: från 495 kr. Se datum och slutpris vid bokning."
+          },
           {
             "selector": "a[href$=\"/external-1500-1700-adult\"]:has(.text-gray-500:contains(\"495.00\")) .font-heading",
             "pattern": "^External 15:00-17:00 \\| Adult$",
