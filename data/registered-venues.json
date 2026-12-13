@@ -550,6 +550,32 @@
             "text": "Vid bad utan vuxen ska du kunna visa 50 m bröstsim och 25 m ryggsim."
           }
         ]
+      },
+      {
+        "title": "Klädskåp i Ådalshallen",
+        "selector": "h1",
+        "requiredText": "^Ådalshallen$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "Vi har skåp som kräver hänglås i alla omklädningsrum[.] Ta gärna med ett eget eller köp i receptionen",
+            "text": "Ta med hänglås till klädskåpet eller köp ett i receptionen."
+          }
+        ],
+        "url": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/adalshallen.html"
+      },
+      {
+        "title": "Vattentemperatur i Ådalshallens babysim",
+        "selector": "h1",
+        "requiredText": "^Babysimskola$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "Babysim bedrivs i Ådalshallens undervisningsbassäng som vid våra träffar mäter 34 °C[.]",
+            "text": "Undervisningsbassängen håller 34 °C under babysimskolans träffar."
+          }
+        ],
+        "url": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/adalshallen/babysimskola.html"
       }
     ]
   },
@@ -17155,6 +17181,21 @@
   },
   {
     "id": "arjeplogs-simhall",
+    "visitPages": [
+      {
+        "url": "https://arjeplog.se/uppleva-och-gora/friluftsliv-och-motion/sim-och-sporthall/",
+        "title": "Bad- och bastuavgift för boende utanför Arjeplog",
+        "selector": "h1",
+        "requiredText": "^Sim- och sporthall$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Folkbokförda vuxna och barn som bor 2 mil eller längre utanför samhället får bada och basta gratis[.] Gäller inte gym[.]$",
+            "text": "Folkbokförda vuxna och barn som bor minst 2 mil utanför samhället badar och bastar gratis. Det gäller inte gym."
+          }
+        ]
+      }
+    ],
     "name": "Arjeplogs simhall",
     "municipalityCode": "2506",
     "operator": "Arjeplogs kommun",
@@ -21785,6 +21826,24 @@
             "text": "Undervisningsbassängen: 0,66–0,97 meter djup."
           }
         ]
+      },
+      {
+        "title": "Badregler och skåp i Gimo simhall",
+        "selector": "h1",
+        "requiredText": "^Gimo simhall$",
+        "rules": [
+          {
+            "selector": "li",
+            "pattern": "12 årsgräns, samt simkunnighet för badande barn utan vuxet sällskap.*200m på djupt vatten i en följd, varav 50m ryggsim med bröstbentag",
+            "text": "Barn utan vuxet sällskap måste ha fyllt 12 år och kunna simma 200 m på djupt vatten, varav 50 m ryggsim med bröstbentag."
+          },
+          {
+            "selector": "li",
+            "pattern": "Ditt klädskåp låser du med ett armband som du lånar i kassan",
+            "text": "Låna ett armband till klädskåpet i kassan."
+          }
+        ],
+        "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/gimo-simhall/"
       }
     ]
   },
@@ -21868,6 +21927,24 @@
             "text": "Undervisningsbassängen: 0,6–0,9 meter djup."
           }
         ]
+      },
+      {
+        "title": "Badregler och skåp i Österbybruks simhall",
+        "selector": "h1",
+        "requiredText": "^Österbybruks simhall$",
+        "rules": [
+          {
+            "selector": "li",
+            "pattern": "12 årsgräns, samt simkunnighet för badande barn utan vuxet sällskap.*200m på djupt vatten i en följd, varav 50m ryggsim med bröstbentag",
+            "text": "Barn utan vuxet sällskap måste ha fyllt 12 år och kunna simma 200 m på djupt vatten, varav 50 m ryggsim med bröstbentag."
+          },
+          {
+            "selector": "li",
+            "pattern": "Värdeskåp finns i korridoren, ta med eget hänglås, eller köp ett i kassan",
+            "text": "Värdeskåp finns i korridoren. Ta med hänglås eller köp ett i kassan."
+          }
+        ],
+        "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/osterbybruks-simhall/"
       }
     ]
   },
@@ -26238,6 +26315,24 @@
             "text": "Relaxen kan bokas separat under öppettid för 600 kr per timme plus badavgift. Vanligt bad har separat entré."
           }
         ]
+      },
+      {
+        "title": "Lyftutrustning och skåp i TorsbyBadet",
+        "selector": "h1",
+        "requiredText": "^TorsbyBadet$",
+        "rules": [
+          {
+            "selector": "main p:contains('Kommunen tillhandahåller lyftutrustning')",
+            "pattern": "för att möjliggöra bad.*låntagare som före användandet får skriva på ett avtal",
+            "text": "Kommunen lånar ut lyftutrustning för att komma ner i vattnet. Låntagaren ansvarar för användningen och skriver på ett avtal före badet."
+          },
+          {
+            "selector": "main p:contains('köpa hänglås')",
+            "pattern": "Du kan ta med ett eget eller köpa hänglås till skåpen i receptionen",
+            "text": "Ta med hänglås till klädskåpet eller köp ett i receptionen."
+          }
+        ],
+        "url": "https://torsby.se/upplevagora/idrottmotionochfriluftsliv/simhallarbadhus/torsbybadet.4.5e596bbf19ed4536d5e488a5.html"
       }
     ],
     "amenitiesPages": [
@@ -26295,6 +26390,19 @@
             "text": "Privat relaxbokning utanför allmänt bad: 300 kr för två timmar."
           }
         ]
+      },
+      {
+        "title": "Bassängmått och startpallar",
+        "selector": "h1",
+        "requiredText": "^Sysslebäcksbadet$",
+        "rules": [
+          {
+            "selector": "main tr:has(td:contains('20 x 8 m')) p",
+            "pattern": "^Ja, 20 x 8 m, 4 banor, startpallar$",
+            "text": "Simbassängen är 20 × 8 m och har fyra banor med startpallar."
+          }
+        ],
+        "url": "https://torsby.se/upplevagora/idrottmotionochfriluftsliv/simhallarbadhus/sysslebacksbadet.4.108f9ad3156b3ea512042593.html"
       }
     ],
     "amenitiesPages": [{
@@ -28632,6 +28740,29 @@
             "text": "Lugnets tillgänglighetssida anger 32 °C för multibassängen. Se aktuell temperatur på plats."
           }
         ]
+      },
+      {
+        "url": "https://www.lugnet.se/aktiviteter/relax/priser-.html",
+        "title": "Biljetter till Lugnets separata relax",
+        "selector": "h1",
+        "requiredText": "^Priser$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^390 kronor vuxen, senior, student, ungdom 15-17 år",
+            "text": "Separat relaxentré för gäster från 15 år: 390 kr."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^195 kronor barn 8-14 år$",
+            "text": "Vid relaxens familjedag på söndagar kostar barnbiljetten för 8–14 år 195 kr."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Relaxmorgon varje onsdag och fredag mellan klockan 07:30 - 10:00",
+            "text": "Relaxmorgon onsdag och fredag kl. 07:30–10:00. Det är en separat relaxprodukt, inte allmän badentré."
+          }
+        ]
       }
     ],
     "amenitiesPage": {
@@ -29151,6 +29282,19 @@
             "text": "Övningsbassängens ordinarie allmänbad på lördagar och söndagar är 11.00–17.00."
           }
         ]
+      },
+      {
+        "title": "Entré för sällskap på Parkbadet",
+        "selector": "h1",
+        "requiredText": "^Prislista för Parkbadet",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "Alla som besöker Parkbadet betalar entréavgift.*Det enda undantaget gäller ledsagare.*Brukaren betalar ordinarie entré",
+            "text": "Även besökare som inte badar betalar entré. Ledsagare går in gratis mot intyg eller ledsagarkort; den som får stödet betalar ordinarie entré."
+          }
+        ],
+        "url": "https://sandviken.se/kulturochfritid/idrotttraningochbad/parkbadet/prislistaforparkbadet.448.html"
       }
     ]
   },
@@ -33155,6 +33299,19 @@
             "text": "Bassängen är 25 meter lång och 0,7–4 meter djup."
           }
         ]
+      },
+      {
+        "title": "Poolentré med boende på Kosta Bad & Camping",
+        "selector": "h1",
+        "requiredText": "^POOLOMRÅDE$",
+        "rules": [
+          {
+            "selector": "p",
+            "pattern": "^Inträde till poolen är gratis för våra boende gäster[.]",
+            "text": "Poolentré ingår för gäster som bor på campingen."
+          }
+        ],
+        "url": "https://kostabadcamping.se/pool"
       }
     ],
     "name": "Kosta Bad & Camping",
@@ -33230,6 +33387,26 @@
   },
   {
     "id": "citadellbadet",
+    "visitPages": [
+      {
+        "title": "Besöksregler på Citadellbadet",
+        "selector": "h1",
+        "requiredText": "^Citadellbadet$",
+        "rules": [
+          {
+            "selector": "li",
+            "pattern": "^Är du under 10 år måste du komma tillsammans med förälder eller annan vuxen person[.]$",
+            "text": "Barn under 10 år måste ha vuxet sällskap."
+          },
+          {
+            "selector": "li",
+            "pattern": "^Är du under 18 år, men har fyllt 10 år gäller medlemskap i Badklubben som villkor för tillträde till badet om du inte har sällskap av förälder eller annan vuxen[.]$",
+            "text": "Barn och ungdomar 10–17 år som besöker badet utan vuxen behöver medlemskap i Badklubben."
+          }
+        ],
+        "url": "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/citadellbadet/"
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/citadellbadet/",
@@ -33433,6 +33610,31 @@
   },
   {
     "id": "harslovsbadet",
+    "visitPages": [
+      {
+        "title": "Besöksregler på Härslövsbadet",
+        "selector": "h1",
+        "requiredText": "^Härslövsbadet$",
+        "rules": [
+          {
+            "selector": "li",
+            "pattern": "^Är du under 10 år måste du komma tillsammans med förälder eller annan vuxen person[.]$",
+            "text": "Barn under 10 år måste ha vuxet sällskap."
+          },
+          {
+            "selector": "li",
+            "pattern": "^Är du under 18 år, men har fyllt 10 år gäller medlemskap i Badklubben som villkor för tillträde till badet om du inte har sällskap av förälder eller annan vuxen[.]$",
+            "text": "Barn och ungdomar 10–17 år som besöker badet utan vuxen behöver medlemskap i Badklubben."
+          },
+          {
+            "selector": "p",
+            "pattern": "Bastun kan nyttjas vintertid då badet är stängt[.] Det är Härslövs byaförening som sköter bastun",
+            "text": "Härslövs byaförening sköter bastun, som kan användas vintertid även när utomhusbadet är stängt."
+          }
+        ],
+        "url": "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/harslovsbadet/"
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.landskronasimsallskap.nu/simskola/bl-ckfisken",
@@ -33707,6 +33909,31 @@
   },
   {
     "id": "vinslovs-friluftsbad",
+    "visitPages": [
+      {
+        "title": "Betalning och besöksregler",
+        "selector": "h1",
+        "requiredText": "^Vinslövs friluftsbad$",
+        "rules": [
+          {
+            "selector": "li",
+            "pattern": "^Det går bara att betala med kort i entrén och kiosken!$",
+            "text": "Entrén och kiosken tar bara kort."
+          },
+          {
+            "selector": "li",
+            "pattern": "^Det är inte tillåtet att fotografera på friluftsbadet och hundar har inte tillträde till området[.]$",
+            "text": "Fotografering är inte tillåten. Hundar har inte tillträde."
+          },
+          {
+            "selector": "tr p",
+            "pattern": "^Entréavgift [(]du betalar även när du inte badar[)][*]$",
+            "text": "Även besökare som inte badar betalar entré."
+          }
+        ],
+        "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/vinslovs-friluftsbad"
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/vinslovs-friluftsbad",
