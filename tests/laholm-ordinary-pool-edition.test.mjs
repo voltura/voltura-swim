@@ -22,4 +22,3 @@ test("Laholm retains dated holiday swim but does not extend an expired ordinary 
   assert.deepEqual(hoursFor(section,gym,"2027-01-11"),[{start:480,end:1200}]);
   assert.throws(()=>parse(html.replace("20 december.","19 december.")),/ordinary pool end date/);
 });
-

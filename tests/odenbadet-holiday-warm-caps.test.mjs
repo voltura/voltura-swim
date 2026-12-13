@@ -23,4 +23,3 @@ test("Odenbadet holiday limits preserve warm-pool timetable gaps",()=>{
   }
   assert.deepEqual(hoursFor(section,warm,"2027-01-07"),regular);
 });
-

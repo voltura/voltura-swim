@@ -86,4 +86,3 @@ export function tierpChristmas($, venue, today) {
   if (expected !== addDays(to,1)) throw new Error("Incomplete Tierp Christmas dates");
   return output;
 }
-

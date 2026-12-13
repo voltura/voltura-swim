@@ -25,4 +25,3 @@ test("Berg keeps dated Friday and Christmas exceptions within the exact venue an
  assert(!m.exceptions.some(r=>r.from==="2027-12-28"));
  assert.throws(()=>parse("svenstaviks-simhall",html.replace("21/12 - 10/1","21/12 - 20/1x")),/Unclear Svenstavik/);
 });
-

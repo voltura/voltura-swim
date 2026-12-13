@@ -24,4 +24,3 @@ test("Arjeplog Christmas ranges keep lap swim, age-restricted children's swim an
   assert.deepEqual(win("2026-12-14"),[[[540,660,false]],[[900,1080,false]]]);
   assert.throws(()=>parse(html.replace("23 dec 2026 – 09.","23 dec 2027 – 09.")),/Invalid Arjeplog Christmas row/);
 });
-

@@ -37,4 +37,3 @@ test("Tierp holiday table requires a complete edition and keeps school bookings 
   assert.deepEqual(bjork.get("2027-01-07"),[]);
   assert(!bjork.has("2027-01-08"));
 });
-

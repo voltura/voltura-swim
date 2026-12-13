@@ -24,4 +24,3 @@ test("Korsavad does not extend an undated ordinary exception into a later season
     if(date==="2026-12-13")assert.deepEqual(hoursFor(s,s.hours[0],"2026-12-23"),[{start:390,end:810}]);
   }
 });
-

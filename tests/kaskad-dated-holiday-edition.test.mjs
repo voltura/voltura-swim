@@ -23,4 +23,3 @@ test("Kaskad honors explicit Christmas closures and water-out cutoff within the 
   assert.throws(()=>parse(holiday.replace("7 januari","8 januari")),/Conflicting Kaskad/);
   assert.throws(()=>parse("",section),/Previously published Kaskad/);
 });
-

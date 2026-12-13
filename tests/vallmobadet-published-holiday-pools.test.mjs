@@ -27,4 +27,3 @@ test("Vallmobadet dates follow exact pool access and the final cutoff in each co
   assert.deepEqual(windows("2026-12-28"),[[[840,1020],[1020,1080]],[[840,1020]],[[840,1020]]]);
   assert.throws(()=>parse(holiday(true)),/Incomplete Vallmobadet Christmas/);
 });
-

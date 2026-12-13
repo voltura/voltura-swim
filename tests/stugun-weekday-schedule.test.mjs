@@ -20,4 +20,3 @@ test("Stugun keeps Wednesday swim groups separate from Thursday's family hours a
  assert.throws(()=>parse(html.replace(/<li>Klockan 18:30.*?ungdomar<\/li>/u,"")),/Incomplete Stugun weekday/);
  assert.throws(()=>parse(html.replace("Kassan stänger klockan 18:30","Obekräftat")),/Incomplete Stugun weekday/);
 });
-

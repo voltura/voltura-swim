@@ -24,4 +24,3 @@ test("Only verified Mondays within the Sjöbo Christmas table are all closed",()
   assert(!parse(holiday("10.00–16.00")).exceptions.some(x=>monday.includes(x.from)));
   assert(!parse(holiday("Stängt","Kurser")).exceptions.some(x=>monday.includes(x.from)));
 });
-
