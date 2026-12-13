@@ -3501,8 +3501,15 @@ function parseOdenbadet($, _venue, source, today) {
       const dates = normal($(node).next("p").text()).toLowerCase()
         .replace("trettondedag jul", "trettondagen").replace("23 december", "dag före julafton");
       for (const name of dates.split(/,\s*/u)) {
-        for (const group of hours.filter(value => value.poolKind !== "teaching")) {
-          addOverride(exceptions, group, namedDates[name], intervals);
+        const date = namedDates[name];
+        for (const group of hours) {
+          if (group.poolKind !== "teaching") {
+            addOverride(exceptions, group, date, intervals);
+          } else if (date && intervals.length === 1) {
+            // These are the facility holiday hours, not a new warm-pool programme.
+            const { start: floor, end: cap } = intervals[0];
+            exceptions.push({ from: date, to: date, label: group.label, kind: group.kind, floor, cap });
+          }
         }
       }
     }
