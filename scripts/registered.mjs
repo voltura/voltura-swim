@@ -83,6 +83,7 @@ import { upperHouseMaintenance } from "./upper-house-maintenance.mjs";
 import { gallivareHoliday } from "./gallivare-holiday-hours.mjs";
 import { collectVannMaintenance } from "./vann-maintenance.mjs";
 import { collectHannabadetHoliday } from "./hannabadet-holiday.mjs";
+import { parseHoglandPackages } from "./hogland-wellness.mjs";
 import { collectAlftaClosure } from "./alfta-public-closure.mjs";
 import { collectGullringenHoliday, fetchGullringenOpening, gullringenReviewedOrdinary, gullringenOrdinaryResume } from "./gullringen-holiday-edition.mjs";
 import { cloudSpaSourceReader, collectCloudPoolFacts } from "./cloud-spa-pool-facts.mjs";
@@ -18660,6 +18661,7 @@ const parsers = {
   datedVisbySummerPools: parseVisbySummerPools,
   maryhillDayPass: parseMaryhillDayPass,
   spaDayHours: parseSpaDayHours,
+  hoglandDayPackages: parseHoglandPackages,
   partialWeekSpaDayHours: parsePartialSpaWeek,
   badhotelletDaySpa: parseBadhotelletDaySpa,
   sanktJorgenPoolClub: parseSanktJorgenPoolClub,

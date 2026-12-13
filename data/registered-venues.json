@@ -66107,5 +66107,59 @@
       }
     ],
     "photoSources": []
+  },
+  {
+    "id": "hotell-hogland-wellness",
+    "name": "Hotell Högland Wellness",
+    "municipalityCode": "0682",
+    "operator": "Hotell Högland",
+    "format": "hoglandDayPackages",
+    "environment": "indoor",
+    "url": "https://www.hogland.se/spa/spa-paket/",
+    "factsUrl": "https://www.hogland.se/hotell-hogland/",
+    "directory": "https://nassjo.se/uppleva-och-gora/aktivitet/hotell-hogland-wellness.html",
+    "address": "Esplanaden 4",
+    "district": "Nässjö",
+    "location": [
+      57.652444,
+      14.696102
+    ],
+    "contact": {
+      "phone": "+4638013100",
+      "email": "reception@hogland.se"
+    },
+    "pools": [
+      {
+        "name": "Bubbelpooler",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "hotTub",
+      "relaxArea"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka dagspa utan övernattning",
+        "url": "https://online.bookvisit.com/extras?channelid=edb64d60-2b50-417d-880f-7ee5236320e5"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Wellness har 18-årsgräns. Tiderna gäller bokningsbara paket, inte drop-in."
+      ],
+      "links": [
+        {
+          "title": "Wellness och tillträde",
+          "url": "https://www.hogland.se/hotell-hogland/"
+        },
+        {
+          "title": "Dagspapaket och tider",
+          "url": "https://www.hogland.se/spa/spa-paket/"
+        }
+      ]
+    }
   }
 ]

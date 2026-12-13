@@ -7191,5 +7191,47 @@
       "priceRows": "^Entré [0-9]+ kr per person och dag$",
       "requiredPriceRows": 1
     }
+  ],
+  "hotell-hogland-wellness": [
+    {
+      "url": "https://www.hogland.se/spa/spa-paket/",
+      "title": "Vardagsmys med frukost",
+      "selector": ".e-con[data-id=\"4a3a414\"]:has(h2:contains(\"VARDAGSMYS MED FRUKOST\"))",
+      "heading": "VARDAGSMYS MED FRUKOST",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^Pris: \\d+:- per person$",
+      "requiredPriceRows": 1
+    },
+    {
+      "url": "https://www.hogland.se/spa/spa-paket/",
+      "title": "Vardagsmys med lunch",
+      "selector": ".e-con[data-id=\"394de47\"]:has(h2:contains(\"VARDAGSMYS MED LUNCH\"))",
+      "heading": "VARDAGSMYS MED LUNCH",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^Pris: \\d+:- per person$",
+      "requiredPriceRows": 1
+    },
+    {
+      "url": "https://www.hogland.se/spa/spa-paket/",
+      "title": "Relax Deluxe",
+      "selector": ".e-con[data-id=\"3fbe44f\"]:has(h2:contains(\"RELAX DELUXE\"))",
+      "heading": "RELAX DELUXE",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^Pris: \\d+:- per person$",
+      "requiredPriceRows": 1
+    },
+    {
+      "url": "https://www.hogland.se/spa/spa-paket/",
+      "title": "Söndagslyx",
+      "selector": ".e-con[data-id=\"0dd7f14\"]:has(h2:contains(\"SÖNDAGSLYX\"))",
+      "heading": "SÖNDAGSLYX",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^Pris: \\d+:- per person$",
+      "requiredPriceRows": 1
+    }
   ]
 }
