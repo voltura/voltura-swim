@@ -17046,17 +17046,17 @@
     ],
     "pools": [
       {
-        "name": "Stora bassängen",
+        "name": "Stora bassängen", "width": 12.5,
         "length": 25,
         "kind": "lap"
       },
       {
-        "name": "Barnbassängen",
+        "name": "Barnbassängen", "width": 5,
         "length": 12.5,
         "kind": "leisure"
       },
       {
-        "name": "Plaskbassängen",
+        "name": "Plaskbassängen", "width": 4,
         "length": 8,
         "kind": "leisure"
       }
@@ -17088,6 +17088,24 @@
       }
     },
     "visitPages": [
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/pontusbadet.html",
+        "title": "Hopptorn och trampoliner",
+        "selector": "main h1",
+        "requiredText": "^Pontusbadet$",
+        "rules": [
+          {
+            "selector": "main .hiq-preamble",
+            "pattern": "trampolin 1 meter, trampolin 3 meter och hopptorn 5 meter",
+            "text": "Det finns trampoliner på 1 och 3 meter samt ett hopptorn på 5 meter."
+          },
+          {
+            "selector": "main p:contains(Snabbana är igång)",
+            "pattern": "Snabbana är igång måndag och onsdag kl 15[.]00[-–]16[.]30[.] Under dessa tider är inte hopptornet öppet[.]",
+            "text": "Hopptornet är stängt under snabbana måndagar och onsdagar 15.00–16.30."
+          }
+        ]
+      },
       {
         "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad.html",
         "title": "Hyr badkläder på Luleås badhus",
@@ -17431,7 +17449,7 @@
     ],
     "pools": [
       {
-        "name": "Stora bassängen",
+        "name": "Stora bassängen", "width": 12.5,
         "length": 25,
         "kind": "lap"
       },
@@ -17440,7 +17458,7 @@
         "kind": "leisure"
       },
       {
-        "name": "Multibassängen",
+        "name": "Multibassängen", "width": 5.5,
         "length": 11,
         "kind": "teaching"
       }
@@ -36582,6 +36600,11 @@
       "title": "Parkbiljett och bad",
       "selector": "p:contains(\"Vad ingår i en dagsentré?\")",
       "rules": [
+        {
+          "selector": "p:contains(\"Kan jag ta med mat och dryck till badet?\")",
+          "pattern": "^Du får gärna ta med egen mat och dryck till badet, men av hygien- och säkerhetsskäl är mat och dryck inte tillåtet vid poolerna[.]$",
+          "text": "Egen mat och dryck är tillåten på badområdet, men inte vid bassängerna."
+        },
         {
           "pattern": "Hos oss ingår allt i entrén.*Parkenbadet.*Det gäller både dagsbiljetter och säsongskort, under respektive upplevelses öppettider",
           "text": "Parkenbadet ingår i parkens dagsbiljett och säsongskort när badet är öppet."
