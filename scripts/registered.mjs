@@ -14552,12 +14552,16 @@ function gottsundaRegularSwim($, source, today, hours, holidays, publicHours, pr
     throw Error("Ambiguous Gottsundabadet lap or age-gated evening schedule");
   }
   const evenings=Array.from({length:7},()=>[]);
+  const adultsNote=friday[1]+"-årsgräns";
+  const adultEarly=fridayHours.start<lapHours.start;
   for (let d=0;d<5;d++) {
-    evenings[d]=[d===4 ? {...fridayHours,restricted:true,note:friday[1]+"-årsgräns"} : {...lapHours,note:"Endast motionssim"}];
-    base.week[d]=[{...base.week[d][0],end:evenings[d][0].start}];
+    evenings[d]=[d===4 ? {...lapHours,restricted:true,note:adultsNote+" · Endast motionssim"} : {...lapHours,note:"Endast motionssim"}];
+    base.week[d]=[{...base.week[d][0],end:d===4 ? fridayHours.start : lapHours.start}];
   }
   const specialised=makeGroup({label:"Motionssim",kind:"swim",poolKind:"lap",poolLength:25},evenings,source);
-  hours.push(specialised);
+  const adultEvening=adultEarly ? makeGroup({label:"Vuxenkväll",kind:"swim"},
+    Array.from({length:7},(_,d)=>d===4 ? [{start:fridayHours.start,end:lapHours.start,restricted:true,note:adultsNote}] : []),source) : undefined;
+  hours.push(specialised,...(adultEvening ? [adultEvening] : []));
   const exceptions=[];
   for (const year of [Number(today.slice(0,4)),Number(today.slice(0,4))+1]) {
     const dates=holidayDates(year);
@@ -14569,6 +14573,7 @@ function gottsundaRegularSwim($, source, today, hours, holidays, publicHours, pr
       const end=Math.min(publicHours.end,specific?.end??publicHours.end);
       if (end>publicHours.start) addOverride(exceptions,base,date,[{start:publicHours.start,end}]);
       addOverride(exceptions,specialised,date,[]);
+      if (adultEvening) addOverride(exceptions,adultEvening,date,[]);
     }
   }
   return exceptions;
