@@ -9480,6 +9480,38 @@ function parseNybrostrand($, _venue, source, today) {
   return publishedSummer([{ from, to, week }], year, today, source);
 }
 
+function vellingeIngelstadChristmas($, source, today, swim) {
+  const block = $("main .sv-text-portlet-content").filter((_, x) =>
+    $(x).children("h2").toArray().some(y => normal($(y).text()) === "Aktuellt på badhuset"));
+  const heading = block.children("p").filter((_, x) => normal($(x).text()) === "Öppettider i jul");
+  if (!heading.length) return [];
+  const updated = $("main time[datetime]").first().attr("datetime")?.slice(0, 10);
+  const edition = updated?.match(/^(20\d{2})-12-\d{2}$/u);
+  const canon = $('link[rel=canonical]').attr("href");
+  if (!edition || !canon || new URL(canon, source.url).href !== source.url ||
+      heading.length !== 1 || block.length !== 1) throw Error("Unverified Västra Ingelstad holiday edition");
+  const year = Number(edition[1]);
+  if (today > (year + 1) + "-01-06") return [];
+  const rows = lines($, heading.next("p"));
+  const values = rows.filter(row => !/^Övriga dagar öppet enligt ordinarie öppettider$/iu.test(row));
+  if (rows.length === values.length || values.length !== 6) throw Error("Incomplete Västra Ingelstad holiday edition");
+  const exceptions = [];
+  for (const row of values) {
+    const m = row.match(/^(\d{1,2})\/(12|1)\s+(julafton|juldagen|annandag jul|nyårsafton|nyårsdagen|trettonde dag jul)\s+(stängt|öppet kl\s+\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})$/iu);
+    if (!m) throw Error("Unrecognized Västra Ingelstad holiday row");
+    const [,day,month,holiday,status] = m;
+    const date = Number(month) === 12 ? year + "-12-" + day.padStart(2, "0") : (year + 1) + "-01-" + day.padStart(2, "0");
+    const expected = {julafton:"12-24",juldagen:"12-25","annandag jul":"12-26","nyårsafton":"12-31","nyårsdagen":"01-01","trettonde dag jul":"01-06"};
+    if (expected[holiday.toLowerCase()] !== date.slice(5) || exceptions.some(x=>x.from===date)) {
+      throw Error("Ambiguous Västra Ingelstad holiday date");
+    }
+    const intervals = clockRanges(status);
+    if (!intervals) throw Error("Invalid Västra Ingelstad holiday clock");
+    addOverride(exceptions, swim, date, intervals);
+  }
+  return exceptions;
+}
+
 function parseVellingeHours($, venue, source, today) {
   const tables = $("main table");
   const swimWeek = emptyWeek();
@@ -9515,7 +9547,10 @@ function parseVellingeHours($, venue, source, today) {
 
   const [swimming] = venue.groups;
   const swim = makeGroup(swimming, swimWeek, source);
-  if (!venue.entrySchedule) return { hours: [swim] };
+  if (!venue.entrySchedule) {
+    const exceptions = venue.id === "badhuset-vastra-ingelstad" ? vellingeIngelstadChristmas($, source, today, swim) : [];
+    return { hours: [swim], exceptions };
+  }
 
   const entry = makeGroup({ label: "Kassan", kind: "entry" }, entryWeek, source);
   const notices = [];
