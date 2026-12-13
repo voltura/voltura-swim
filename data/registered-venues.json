@@ -79,10 +79,10 @@
     "location": [59.61185, 13.469697],
     "contact": { "phone": "0552-446 70", "email": "klaralvsbadet@forshaga.se" },
     "pools": [
-      {"name":"Bubbelpool utomhus","kind":"leisure"},
       { "name": "Stora bassängen", "kind": "lap", "length": 25, "lanes": 6, "temperature": [28, 28] },
       { "name": "Multibassängen", "kind": "teaching", "length": 12.5, "temperature": [32, 33] },
-      { "name": "Lekrummets bassäng", "kind": "leisure", "temperature": [34, 34] }
+      { "name": "Lekrummets bassäng", "kind": "leisure", "temperature": [34, 34] },
+      {"name":"Bubbelpool utomhus","kind":"leisure"}
     ],
     "amenities": ["sauna", "hotTub", "classes"],
     "photoSources": [
@@ -5590,10 +5590,10 @@
       { "heading": "^Seniorbad$", "label": "Seniorbad", "kind": "swim", "restricted": true }
     ],
     "pools": [
-      {"name":"Bubbelpool","kind":"leisure"},
       { "name": "Stora bassängen", "length": 25, "kind": "lap" },
       { "name": "Undervisningsbassängen", "length": 12.5, "kind": "teaching" },
-      { "name": "Plaskdammen", "kind": "leisure" }
+      { "name": "Plaskdammen", "kind": "leisure" },
+      {"name":"Bubbelpool","kind":"leisure"}
     ],
     "amenities": ["sauna", "hotTub", "gym", "classes"],
     "visit": {

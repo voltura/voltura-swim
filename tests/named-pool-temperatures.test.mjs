@@ -288,7 +288,7 @@ test("named basin temperatures refresh for Tranås, Skepplanda and Motala", () =
       <p>Miljön är tropisk med 32 grader i luften och 30 grader i vattnet.</p>`, [undefined, [30, 30]]],
     ["tranas-simhall", `<h2>Varmare temperatur i lilla bassängen</h2>
       <p>Lilla bassängen är nu tempererad till 34,5 grader. För att besöka lilla bassängen under minibad behöver du uppfylla villkoren.</p>`,
-    [undefined, [34.5, 34.5], undefined]],
+    [undefined, [34.5, 34.5], undefined, undefined]],
     ["skepplanda-simhall", `<h2>Om Skepplanda simhall</h2>
       <p>Bassängen är 25 m lång och 10 m bred. Djupet är 90 cm. Normaltemperaturen på vattnet är 29 °C,
       men vissa perioder erbjuds varmvattenbad då temperaturen höjs till 34 °C.</p>`, [[29, 29]]],
