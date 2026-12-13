@@ -5415,6 +5415,16 @@
       }
     },
     "visitPages": [{
+      "url": "https://www.mullsjo.se/arkiv/nyhetsarkiv/nyheter/2026-09-04-snart-oppnar-simhallen-i-mullsjo-igen",
+      "title": "Tillgänglig toalett vid entrén",
+      "selector": "p.env-text-caption-01",
+      "rules": [
+        {
+          "pattern": "I entrén finns nu även bland annat en tillgänglighetsanpassad toalett[.]",
+          "text": "Det finns en tillgänglighetsanpassad toalett vid entrén."
+        }
+      ]
+    },{
       "requiredText": "^Med Pluspolarkortet .*Pluspolaren följer med utan att betala entréavgift .* medan du själv betalar ordinarie pris\\.$",
       "url": "https://www.mullsjo.se/uppleva-och-gora/pluspolare/pluspolarkortet",
       "title": "Pluspolarkortet i Mullsjö",
@@ -7850,6 +7860,17 @@
   },
   {
     "id": "hotell-lappland-pool-relax",
+    "visitPages": [{
+      "url": "https://www.hotelllappland.se/spa/pool-relax",
+      "title": "Barn i Pool & Relax",
+      "selector": "p:contains(\"Barn är välkomna fram till kl.\")",
+      "rules": [
+        {
+          "pattern": "^Barn är välkomna fram till kl[.] 20:00[.]$",
+          "text": "Barn är välkomna till kl. 20.00 i Pool & Relax."
+        }
+      ]
+    }],
     "spaAmenityPages": [
       {
         "url": "https://www.hotelllappland.se/spa/pool-relax",
@@ -7860,6 +7881,15 @@
       }
     ],
     "amenitiesPages": [{
+      "url": "https://www.hotelllappland.se/spa/pool-relax",
+      "selector": "p:contains(\"Inne i vårt pool- och relaxområde\"):contains(\"något gott från baren\")",
+      "keys": [
+        "cafe"
+      ],
+      "evidence": {
+        "cafe": "Inne i vårt pool- och relaxområde.*något gott från baren"
+      }
+    },{
       "url": "https://www.hotelllappland.se/spa/pool-relax",
       "keys": ["relaxArea"],
       "evidence": { "relaxArea": "^Inne i vårt pool- och relaxområde finner du en stor pool, jacuzzis, kallpool och bastu" }
@@ -7881,6 +7911,10 @@
     "pools": [
       {
         "name": "Inomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Kallpool",
         "kind": "leisure"
       }
     ],
@@ -22941,9 +22975,37 @@
     "contact": { "phone": "0523-61 32 11", "email": "bokning@lysekil.se" },
     "amenities": ["sauna", "gym", "classes"],
     "pools": [
-      { "name": "Stora bassängen", "kind": "lap", "length": 25, "lanes": 6, "temperature": [27.5, 27.5] },
-      { "name": "Undervisningsbassängen", "kind": "teaching", "length": 12.5, "temperature": [31.5, 31.5] },
-      { "name": "Plaskbassängen", "kind": "leisure" }
+      {
+        "name": "Stora bassängen",
+        "kind": "lap",
+        "length": 25,
+        "lanes": 6,
+        "temperature": [
+          27.5,
+          27.5
+        ],
+        "width": 12.5
+      },
+      {
+        "name": "Undervisningsbassängen",
+        "kind": "teaching",
+        "length": 12.5,
+        "temperature": [
+          31.5,
+          31.5
+        ],
+        "width": 5
+      },
+      {
+        "name": "Plaskbassängen",
+        "kind": "leisure",
+        "length": 4.2,
+        "width": 2.2,
+        "depth": [
+          0.2,
+          0.2
+        ]
+      }
     ],
     "visit": {
       "notes": ["Skolan har företräde vardagar klockan 11.00–15.30. Minst en bana är öppen för motionssim."],
