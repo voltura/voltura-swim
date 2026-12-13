@@ -4248,7 +4248,8 @@
     }],
     "contactUrl": "https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/",
     "contactSelector": ".page-component-center-info-contact",
-    "visitPages": [{
+    "visitPages": [
+      {"url":"https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/bad/","title":"Säkerhetsregler på Mörbybadet","selector":".page-component-center-bath-top h1","requiredText":"^Bada & simma på Actic Mörbybadet$","rules":[{"selector":".page-component-accordion-item:has(> .page-component-accordion-header:contains('Säkerhet')) li","pattern":"^Barn under 12 år och alla icke simkunniga över 12 år måste alltid bada tillsammans med simkunnig vuxen[.] \\(simkunnig anses den som kan simma 200 meter\\)$","nextLinePattern":"^Barn 0-6 år ska inte lämnas länge bort än en armlängds avstånd$","text":"Barn under 12 år och besökare som inte kan simma 200 m behöver en simkunnig vuxen. Barn 0–6 år ska vara inom en armlängds avstånd."}]},{
       "url": "https://www.actic.se/hitta-gym/gym-i-stockholm/morbybadet/bad/",
       "title": "Rutschbanor och lek på Mörbybadet",
       "rules": [
@@ -13729,7 +13730,9 @@
     "operator": "Lunds kommun",
     "directory": "https://lund.se/uppleva-och-gora/idrott-motion-aktiviteter/bad",
     "id": "hogevall",
-    "visitPages": [{
+    "visitPages": [
+      {"url":"https://lund.se/hogevall/oppettider-priser-och-kontakt/oppettider-pa-hogevall","title":"Familjesim på Högevall","selector":"h3#h-Familjesim","requiredText":"^Familjesim$","rules":[{"selector":"main p:contains('Bad sker i kombibassängen på lördagar')","pattern":"^Bad sker i kombibassängen på lördagar och söndagar klockan 8[–-]9[.] Samt i undervisningsbassängen på tisdagar klockan 18[–-]19[.]30[.]$","text":"Ordinarie familjesim med motionsbiljett: kombibassängen lör–sön 08.00–09.00, undervisningsbassängen tisdag 18.00–19.30."},{"selector":"main p:contains('Bad sker i undervisningsbassängen fredagar')","pattern":"^Bad sker i undervisningsbassängen fredagar klockan 16[.]30[–-]18, samt lördagar och söndagar klockan 9[–-]10[.]$","text":"Ordinarie familjesim med äventyrsbiljett: undervisningsbassängen fredag 16.30–18.00 och lör–sön 09.00–10.00. Gäller inom det köpta badpasset."}]},
+      {"url":"https://lund.se/hogevall/oppettider-priser-och-kontakt/priser-pa-hogevall","title":"Frivillig förbokning och webbavgift","selector":"main p, main li","requiredText":"På helger och lov finns det möjlighet att boka biljett upp till sju dagar i förväg","rules":[{"selector":"main p:contains('serviceavgift för varje bokning')","pattern":"^På äventyrsbadet har vi enbart engångsbiljetter[.] Det tillkommer en serviceavgift för varje bokning på 15 kr för vuxen och 10 kr för ungdom och barn[.]","text":"Förbokning till äventyrsbadet är frivillig på helger och lov, tidigast sju dagar före besöket. Bokningsavgift: 15 kr per vuxen och 10 kr per ungdom eller barn."}]},{
       "url": "https://lund.se/hogevall/sa-funkar-det-pa-hogevall/tillganglighet-for-alla",
       "title": "Tillgänglighet på Högevall",
       "selector": "h1#h-TillganglighetforallapaHogevall",
@@ -25752,6 +25755,7 @@
       ]
     }],
     "amenitiesPages": [
+      {"url":"https://www.idrefjall.se/semester-i-fjallen/aktivitetsomradet/","selector":".ec-text-and-image-text-content:has(> :header:contains(Utegym)) p","keys":["gym"],"evidence":{"gym":"^Njut av utomhusluften samtidigt som du tränar på vårt utegym[.].*Gymmet är kostnadsfritt och behöver inte bokas i förväg[.]$"}},
       {
         "url": "https://www.idrefjall.se/semester-i-fjallen/aktivitetsomradet/",
         "keys": ["cafe"],
