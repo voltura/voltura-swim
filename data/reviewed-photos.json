@@ -13296,5 +13296,31 @@
         "url": "https://creativecommons.org/licenses/by-sa/3.0/"
       }
     }
+  ],
+  "nattaro-servicehus-bastu": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/N%C3%A5ttar%C3%B6_bastu_servicehuset_20260707_55.jpg/960px-N%C3%A5ttar%C3%B6_bastu_servicehuset_20260707_55.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:N%C3%A5ttar%C3%B6_bastu_servicehuset_20260707_55.jpg",
+      "publisher": "Salgo60 / Wikimedia Commons",
+      "caption": "Nåttarö servicehusbastu – entré och altan",
+      "cover": true,
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    }
+  ],
+  "nattaro-stugby-bastu": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/N%C3%A5ttar%C3%B6_bastu_vid_stugbyn_20260707_42.jpg/960px-N%C3%A5ttar%C3%B6_bastu_vid_stugbyn_20260707_42.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:N%C3%A5ttar%C3%B6_bastu_vid_stugbyn_20260707_42.jpg",
+      "publisher": "Salgo60 / Wikimedia Commons",
+      "caption": "Nåttarö stugbybastu vid vattnet",
+      "cover": true,
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    }
   ]
 }

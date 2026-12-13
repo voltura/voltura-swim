@@ -62138,5 +62138,91 @@
         ]
       }
     ]
+  },
+  {
+    "id": "nattaro-servicehus-bastu",
+    "name": "Nåttarö servicehusbastu",
+    "operator": "Nåttarö Gård & Resort AB",
+    "municipalityCode": "0136",
+    "format": "factsOnly",
+    "requiredText": "Vår ena bastu ligger i servicehuset med närhet till gästhamnen",
+    "url": "https://nattaro.se/aktiviteter/basta-pa-var-o/",
+    "district": "Nåttarö",
+    "address": "Vid servicehuset i Nåttarö gästhamn",
+    "location": [
+      58.8812201,
+      18.1121896
+    ],
+    "environment": "indoor",
+    "pools": [],
+    "amenities": [
+      "sauna"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka bastu och se lediga tider",
+        "url": "https://online.bookvisit.com/extras?channelId=cdce2684-4f72-46e3-b2b8-e50b7a3d45cf"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Bastun bokas för ett sällskap i taget. Kontrollera lediga tider och aktuellt pris i bokningen. Badmöjlighet i havet."
+      ],
+      "links": [
+        {
+          "title": "Bastu på Nåttarö",
+          "url": "https://nattaro.se/aktiviteter/basta-pa-var-o/"
+        },
+        {
+          "title": "Se läget på Stockholm Archipelago Trails karta",
+          "url": "https://map.stockholmarchipelagotrail.com/en?id=sat:poi:9qxvg"
+        }
+      ]
+    },
+    "photoSources": []
+  },
+  {
+    "id": "nattaro-stugby-bastu",
+    "name": "Nåttarö stugbybastu",
+    "operator": "Nåttarö Gård & Resort AB",
+    "municipalityCode": "0136",
+    "format": "factsOnly",
+    "requiredText": "Vår andra bastu ligger avskilt vid stugbyn med anslutning till havet",
+    "url": "https://nattaro.se/aktiviteter/basta-pa-var-o/",
+    "district": "Nåttarö",
+    "address": "Vid stugbyn på Nåttarö",
+    "location": [
+      58.8826963,
+      18.119338
+    ],
+    "environment": "indoor",
+    "pools": [],
+    "amenities": [
+      "sauna"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka bastu och se lediga tider",
+        "url": "https://online.bookvisit.com/extras?channelId=cdce2684-4f72-46e3-b2b8-e50b7a3d45cf"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Bastun bokas för ett sällskap i taget. Kontrollera lediga tider och aktuellt pris i bokningen. Badmöjlighet i havet."
+      ],
+      "links": [
+        {
+          "title": "Bastu på Nåttarö",
+          "url": "https://nattaro.se/aktiviteter/basta-pa-var-o/"
+        },
+        {
+          "title": "Se läget på Stockholm Archipelago Trails karta",
+          "url": "https://map.stockholmarchipelagotrail.com/en?id=sat:poi:d34hq"
+        }
+      ]
+    },
+    "photoSources": []
   }
 ]
