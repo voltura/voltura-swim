@@ -14641,5 +14641,20 @@
       },
       "cover": false
     }
+  ],
+  "astols-barnbad": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Badplats_%C3%85stol_02.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Badplats_%C3%85stol_02.jpg/960px-Badplats_%C3%85stol_02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Badplats_%C3%85stol_02.jpg",
+      "publisher": "Wikimedia Commons",
+      "caption": "Gångvägen till Åstols saltvattenbassäng och rutschkana, juli 2014 (arkivbild)",
+      "credit": "Averater",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
   ]
 }
