@@ -12621,6 +12621,35 @@
     "operator": "Malmö stad",
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
     "id": "hylliebadet",
+    "visitPages": [
+      {
+        "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Besoka-Hylliebadet/Tillganglighet-pa-Hylliebadet/Hjalpmedel-pa-Hylliebadet.html",
+        "title": "Badliftar på Hylliebadet",
+        "rules": [
+          {
+            "selector": "main p:contains(\"flera olika mobila badliftar\")",
+            "pattern": "I bassängen Vågen finns en fast lyftplatta och till de andra bassängerna finns det flera olika mobila badliftar som du kan använda för att ta dig i och ur bassängerna[.] Fråga personalen på plats så hjälper de dig[.]",
+            "text": "Vågen har fast lyftplatta. Be personalen om hjälp med mobila badliftar vid de andra bassängerna."
+          }
+        ]
+      },
+      {
+        "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Besoka-Hylliebadet/Badets-olika-delar.html",
+        "title": "Bassänger i relaxavdelningen",
+        "rules": [
+          {
+            "selector": "main li:contains('En kallpool')",
+            "pattern": "^En kallpool [(]vattentemperatur: 13 grader[)]$",
+            "text": "Relaxavdelningens kallpool är 13 °C."
+          },
+          {
+            "selector": "main li:contains('Två varmpooler inomhus och utomhus')",
+            "pattern": "^Två varmpooler inomhus och utomhus [(]vattentemperatur: 38 grader[)]$",
+            "text": "Relaxavdelningen har en varmpool inne och en ute, båda 38 °C."
+          }
+        ]
+      }
+    ],
     "hoursCalendarUrl": "https://malmo.se/Uppleva-och-gora/Evenemang/Evenemang-i-Malmo/Evenemangssida.html?id=5.308d947e1a1a75d58d1156c&title=Luciafirande-p%C3%A5-Hylliebadet",
     "poolTemperatures": {
       "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Besoka-Hylliebadet/Badets-olika-delar.html",
