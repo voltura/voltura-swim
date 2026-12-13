@@ -13699,6 +13699,37 @@
     ],
     "visitPages": [
       {
+        "url": "https://www.sommarland.se/tips-information/sakerhet",
+        "title": "Besöksinformation och tillgänglighet",
+        "rules": [
+          {
+            "pattern": "Poolerna är uppvärmda till 25 grader, temperaturen kan variera beroende på väder\\.",
+            "text": "Poolerna värms till cirka 25 °C, men vattentemperaturen varierar med vädret.",
+            "selector": "main p"
+          },
+          {
+            "heading": "Badsäkerhet",
+            "pattern": "Barn under 12 år får inte bada utan vuxet simkunnigt sällskap\\. Vuxen räknas från 18 år\\.$",
+            "text": "Barn under 12 år måste bada med en simkunnig vuxen som är minst 18 år."
+          },
+          {
+            "pattern": "Simkunnig vuxen får ansvara för max 2 ej simkunniga barn samtidigt i pool\\.",
+            "text": "En simkunnig vuxen får ansvara för högst två barn som inte kan simma samtidigt i poolen.",
+            "selector": "main p"
+          },
+          {
+            "pattern": "Du måste duscha innan första doppet\\.",
+            "text": "Duscha före första doppet.",
+            "selector": "main p"
+          },
+          {
+            "heading": "Hygienregler vattenparken",
+            "pattern": "De allra yngsta skall använda badblöja\\.$",
+            "text": "De yngsta behöver använda badblöja."
+          }
+        ]
+      },
+      {
         "url": "https://www.sommarland.se/attraktioner/piraton",
         "title": "Barnens äventyrsbad Piratön",
         "selector": "main h1",
@@ -13763,6 +13794,11 @@
         "title": "Vågpoolen",
         "selector": "main p",
         "rules": [
+          {
+            "heading": "Simkrav",
+            "pattern": "^God simkunnighet krävs i den djupa delen av bassängen\\.$",
+            "text": "Den djupa delen av vågpoolen kräver god simkunnighet."
+          },
           {
             "pattern": "Vågpoolen har en 60 meter lång strandkant och en meter höga vågor",
             "text": "Vågpoolen har en 60 meter lång strandkant och upp till en meter höga vågor."
@@ -70100,6 +70136,16 @@
         "selector": "h2:contains(\"Har ni pool?\")",
         "requiredText": "^Har ni pool[?]$",
         "rules": [
+          {
+            "selector": "h2:contains(\"Kan man betala med kontanter?\") + p",
+            "pattern": "^Nej, hos oss kan du betala med kort och Swish\\. Även American Express går bra på kortsidan\\.$",
+            "text": "Toftagården är kontantfritt och tar kort (även American Express) och Swish."
+          },
+          {
+            "selector": "h2:contains(\"Parkering\") + p",
+            "pattern": "^Toftagården erbjuder gratis parkering till alla gäster\\.$",
+            "text": "Toftagården erbjuder gratis parkering för gäster."
+          },
           {
             "selector": "h2:contains(\"Har ni pool?\") + p",
             "pattern": "^Vi har en säsongsöppen pool som är 1,30\\s*m djup och alla boende gäster på Hotell Toftagården har fri tillgång till poolen[.]$",
