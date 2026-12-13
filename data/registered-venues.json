@@ -49429,6 +49429,26 @@
     },
     "visitPages": [
       {
+        "url": "https://www.skepparholmen.se/offers/christmas-lunch-spa/",
+        "title": "Julbordslunch och spa på julafton",
+        "linkedFrom": "https://www.skepparholmen.se/jul/",
+        "validTo": "2026-12-24",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.skepparholmen.se/offers/christmas-lunch-spa/\"]):has(head meta[property=\"og:updated_time\"][content^=\"2026-09-29T\"]) h3",
+        "requiredText": "^EN LUGNARE JULAFTON$",
+        "rules": [
+          {
+            "selector": "html:has(head link[rel=canonical][href=\"https://www.skepparholmen.se/offers/christmas-lunch-spa/\"]):has(head meta[property=\"og:updated_time\"][content^=\"2026-09-29T\"]) li:contains(\"Entré till spa kl.\")",
+            "pattern": "^Entré till spa kl[.] 09[.]00[–-]12[.]00 eller kl[.] 13[.]00[–-]16[.]00 med tillgång till inomhus- & utomhuspool, torrbastu, IR-bastu och relax med havsutsikt[.]$",
+            "text": "Julafton 2026: bokningsbart paket med julbordslunch och spa 09.00–12.00 eller 13.00–16.00. Kontrollera lediga platser i bokningen."
+          },
+          {
+            "selector": "html:has(head link[rel=canonical][href=\"https://www.skepparholmen.se/offers/christmas-lunch-spa/\"]):has(head meta[property=\"og:updated_time\"][content^=\"2026-09-29T\"]) li:contains(\"Vårt spa välkomnar\")",
+            "pattern": "^Vårt spa välkomnar gäster från 10 års ålder[.]$",
+            "text": "För julaftonspaketet är åldersgränsen 10 år."
+          }
+        ]
+      },
+      {
         "url": "https://www.skepparholmen.se/om-oss/fragor-svar/",
         "title": "Digitala träningspass för spagäster",
         "rules": [
