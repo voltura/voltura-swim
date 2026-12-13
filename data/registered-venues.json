@@ -61508,41 +61508,6 @@
     ],
     "visitPages": [
       {
-        "url": "https://hotelskansen.se/kontakta-oss/oppettider/",
-        "title": "Kallbadhusets öppettider",
-        "selector": "main h3",
-        "requiredText": "^KALLBADHUSET$",
-        "rules": [
-          {
-            "selector": "main h3:has(> strong:contains('KALLBADHUSET')) + p",
-            "pattern": "^Externa gäster måndag[–-]fredag 07[.]00[–-]16[.]00 samt lördag[–-]söndag 10[.]00[–-]16[.]00 i mån av plats$",
-            "text": "Kallbadhusets ordinarie tider för externa gäster: måndag–fredag 07.00–16.00 och lördag–söndag 10.00–16.00, i mån av plats. Kontrollera avvikelser i hotellets öppettider."
-          }
-        ]
-      },
-      {
-        "url": "https://hotelskansen.se/spa/kallbadhuset/",
-        "title": "Separat entré till Kallbadhuset",
-        "rules": [
-          {
-            "selector": "main p:has(> strong:contains('Pris för externa gäster'))",
-            "lineCount": 3,
-            "pattern": "^Vuxen 130 kr [(]mån[–-]tor[)]\\s+Vuxen 175 kr [(]fre[–-]sön samt röda dagar[)]$",
-            "text": "Separat entré till Kallbadhuset kostar 130 kr måndag–torsdag och 175 kr fredag–söndag och röda dagar."
-          },
-          {
-            "selector": "main p:has(> strong:contains('Pris för externa gäster'))",
-            "pattern": "^Barn under 13 år 70 kr [(]endast onsdagar[)]$",
-            "text": "Barn under 13 år får besöka Kallbadhuset på onsdagar med vuxen. Barnentrén kostar 70 kr."
-          },
-          {
-            "selector": "main p",
-            "pattern": "Tyvärr går det inte att förboka plats.*Hotellets gäster har företräde till Kallbadhuset och externa gäster är varmt välkomna i mån av plats[.]",
-            "text": "Kallbadhuset kan inte förbokas. Hotellgäster har företräde; övriga går in i mån av plats."
-          }
-        ]
-      },
-      {
         "url": "https://hotelskansen.se/spa/rooftop/",
         "title": "Hiss till Rooftop",
         "rules": [
@@ -61617,6 +61582,10 @@
         "Drop-in till spa och Rooftop säljs på plats i mån av plats."
       ],
       "links": [
+        {
+          "title": "Separat entré till Kallbadhuset",
+          "url": "https://hotelskansen.se/spa/kallbadhuset/"
+        },
         {
           "title": "Öppettider för externa gäster",
           "url": "https://hotelskansen.se/kontakta-oss/oppettider/"
