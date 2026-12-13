@@ -18535,7 +18535,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const { closure: _closure, ...section } = fallback.sections[0];
         fallback = { ...fallback, sections: [section] };
       }
-      if (fallback && ["karlsrobadet", "skepparholmen-nacka-spa", "brosarps-gastgifveri-spa", "froso-park-spa", "sundstabadet"].includes(venue.id)) {
+      if (fallback && ["karlsrobadet", "skepparholmen-nacka-spa", "brosarps-gastgifveri-spa", "froso-park-spa", "sundstabadet", "pepparrotsbadet"].includes(venue.id)) {
         const section = fallback.sections[0];
         const expired = venue.visitPages?.filter(page => page.validTo && page.validTo < today) ?? [];
         if (section.visit && expired.length) {

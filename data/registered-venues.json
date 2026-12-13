@@ -9436,7 +9436,28 @@
     ],
     "amenities": ["sauna", "hotTub", "gym", "classes"],
     "schedule": "https://enkoping.se/underwebbar/pepparrotsbadet/bad-och-event/tider-for-traning-och-motion.html",
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://enkoping.se/underwebbar/upplev-enkoping/ung-i-enkoping/lov-i-enkoping/tipsa-lovaktiviteter/lista-lov/familjemys-i-relaxen.html",
+        "title": "Familjemys i relaxen på Pepparrotsbadet",
+        "selector": "main h1, main h2",
+        "requiredText": "^Familjemys i relaxen på Pepparrotsbadet$",
+        "validTo": "2027-01-14",
+        "rules": [
+          {
+            "selector": "main:has(time[datetime='2026-12-28T09:00']):has(time[datetime='2027-01-04T09:00']):has(time[datetime='2027-01-11T09:00']) time",
+            "lineCount": 3,
+            "pattern": "^28 december[–-]30 december 2026, kl[.] 09[.]00[–-]13[.]00\\s+4 januari[–-]7 januari 2027, kl[.] 09[.]00[–-]13[.]00\\s+11 januari[–-]14 januari 2027, kl[.] 09[.]00[–-]13[.]00$",
+            "text": "Familjerelax kl. 09–13 den 28–30 december samt 4–7 och 11–14 januari."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Blöjfria barn från 4 år och uppåt är välkomna att bada i relaxen, i biljetten ingår även entré till familjebadet[.]$",
+            "text": "Familjerelaxen är för blöjfria barn från 4 år. Familjebadet ingår i biljetten."
+          }
+        ]
+      },
+      {
       "url": "https://enkoping.se/underwebbar/pepparrotsbadet/bad-och-event/bassanger/rehabbassangen.html",
       "title": "Rehabbassängens tider",
       "rules": [
