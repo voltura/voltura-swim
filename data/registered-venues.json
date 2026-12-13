@@ -51807,7 +51807,7 @@
         "rules": [
           {
             "pattern": "Pris: 195 SEK/person[.] Priset gäller både barn och medföljande vuxen under dessa tider[.]",
-            "text": "Barnspa för hotellgäster kostar 195 kr per barn och medföljande vuxen."
+            "text": "Barnspa för hotellgäster kostar 195 kr per person, både för barn och för medföljande vuxna."
           },
           {
             "pattern": "^Barn måste vara blöjfria för att få vistas i våra pooler[.]",
