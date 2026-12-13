@@ -30527,6 +30527,19 @@
     "id": "pilangsbadet",
     "visitPages": [
       {
+        "url": "https://pilangen.se/ppettider",
+        "title": "Motionssimbana i Pilängsbadet",
+        "selector": "html:has(head link[rel=canonical][href='https://pilangen.se/ppettider']) h1",
+        "requiredText": "^Öppettider$",
+        "rules": [
+          {
+            "selector": "[id='Öppettider-pilängsbadet1'] p",
+            "pattern": "^\\* En bana för motionssim 14:45-18:30 \\(endast vuxna efter 18:30$",
+            "text": "Enligt ordinarie öppettider finns en motionssimbana i stora bassängen på måndagar kl. 14.45–18.30."
+          }
+        ]
+      },
+      {
         "url": "https://pilangen.se/om-oss/",
         "title": "Regler för barn som badar själva",
         "selector": "html:has(head link[rel=canonical][href='https://pilangen.se/om-oss/']) h1",
@@ -32401,7 +32414,33 @@
       "keys": ["classes"],
       "evidence": { "classes": "^LEDARE: \\p{L}" }
     }],
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://tomelilla.se/upplevaochgora/badochsimskola/osterlenbadet/cafe.1163.html",
+        "title": "Café i Österlenbadet",
+        "selector": "html:has(head link[rel=canonical][href='https://tomelilla.se/upplevaochgora/badochsimskola/osterlenbadet/cafe.1163.html']) h1",
+        "requiredText": "^Café$",
+        "rules": [
+          {
+            "selector": "#svid12_110defe1188bd8d55c03c703 p",
+            "pattern": "Det går bra att ta med sig egen mat till caféerna \\(både den torra och den våta delen\\) men det är förbjudet att ta med sig maten in i simhallen[.]$",
+            "text": "Medhavd mat går bra i kaféets torra och våta delar, men inte inne i simhallen."
+          }
+        ]
+      },
+      {
+        "url": "https://tomelilla.se/upplevaochgora/badochsimskola/osterlenbadet/utbud/bassangerbasturochsolrum.1165.html",
+        "title": "Bubbelpool i Österlenbadets spa",
+        "selector": "html:has(head link[rel=canonical][href='https://tomelilla.se/upplevaochgora/badochsimskola/osterlenbadet/utbud/bassangerbasturochsolrum.1165.html']) h1",
+        "requiredText": "^Bassänger, bastur och solrum$",
+        "rules": [
+          {
+            "selector": "h2:contains('Bubbelpool') + p",
+            "pattern": "^Bubbelpoolen är en del av vår spa-avdelning[.] Temperaturen ligger på 38\\s*°C och på det djupaste är den 0,9 meter[.] Här finns 8 platser med massagestrålar\\b",
+            "text": "Spaavdelningens bubbelpool håller 38 °C, är som djupast 0,9 meter och har åtta platser."
+          }
+        ]
+      },{
       "url": "https://tomelillagk.web.sportadmin.se/start/?ID=609459",
       "selector": ".sa-news-feed__text p:contains('Combibassängen i simhallen')",
       "title": "Tomelilla Gymnastikklubbs vattengympa",
@@ -45827,6 +45866,20 @@
   {
     "id": "vaggabadet",
     "visitPages": [
+      {
+        "url": "https://vaggabadet.karlshamn.se/aktiviteter/avvikande-oppettider/",
+        "title": "Hinderbanan vid Väggabadets jullovsbad",
+        "selector": "html:has(head link[rel=canonical][href='https://vaggabadet.karlshamn.se/aktiviteter/avvikande-oppettider/']) #entry p",
+        "requiredText": "^Öppettider på Väggabadet 18 december 2026 till 10 januari 2027\\.$",
+        "validTo": "2027-01-10",
+        "rules": [
+          {
+            "selector": "#entry p",
+            "pattern": "^4–10 januari är hinderbanan på plats i stora bassängen\\. Övriga bassänger är öppna\\.$",
+            "text": "4–10 januari 2027 finns hinderbanan i stora bassängen enligt jullovsschemat. Övriga bassänger är öppna enligt jullovsschemat."
+          }
+        ]
+      },
       {
         "url": "https://vaggabadet.karlshamn.se/om-oss/",
         "title": "Ångbastu inomhus",
@@ -73101,6 +73154,19 @@
       }
     ],
     "visitPages": [
+      {
+        "url": "https://www.kalkbyfacefairy.se/boka",
+        "title": "Det här ingår i Kalk Spas entré",
+        "selector": "main h1",
+        "requiredText": "^Boka tid$",
+        "rules": [
+          {
+            "selector": "main button:has(h3:contains('Spa-entré')) p",
+            "pattern": "^4 timmars vistelse med pool, bastu och relax\\. Badrock och dryck ingår\\.$",
+            "text": "Dryck ingår i den förbokade fyra timmar långa spaentrén."
+          }
+        ]
+      },
       {
         "url": "https://www.kalkbyfacefairy.se/om-oss",
         "title": "Bastur på Kalk Spa",
