@@ -41,6 +41,7 @@ import { parseBastadKallbadhuset } from "./bastad-kallbadhuset.mjs";
 import { farnaDaySpa } from "./farna-day-spa.mjs";
 import { alvsbynWinterScope, appendAlvsbynWinter } from "./alvsbyn-winter.mjs";
 import { piteaDayNotices, piteaDayNoticesUrl } from "./pitea-day-notices.mjs";
+import { collectGrandDaySpa } from "./grand-hotel-se-day-spa.mjs";
 import { sodertornClosedHolidays, varbyHoursDetails, varbyPoolDetails, varbyReception } from "./varby.mjs";
 import { collectActicLaneCalendar, collectMorbybadetCalendar, collectSydpoolenDetails } from "./sydpoolen.mjs";
 import { fetchHjortvikenPass, parseHjortvikenPass } from "./hjortviken.mjs";
@@ -18717,6 +18718,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             }
           }
           if (accessibilityGuide || reviewedMap?.accessibility) applyAccessibilityGuide(section, prior, url, stamp, confirmed?.guide);
+        }
+        if (venue.id === "grand-hotel-nordic-spa") {
+          await collectGrandDaySpa(section, prior, today, stamp, fetchOfficial, trySource);
         }
         if (venue.id === "sydpoolen") {
           await collectSydpoolenDetails(facility.sections[0], prior, venue.supplementalPoolsUrl, today, stamp, fetchOfficial, trySource);
