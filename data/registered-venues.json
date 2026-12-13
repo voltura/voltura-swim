@@ -55660,12 +55660,27 @@
   },
   {
     "id": "hotell-havsbaden-grisslehamn",
+    "visitPages": [
+      {
+        "url": "https://secure.techotel.dk/Halls/HallsStart.aspx?bookmode=23&lang=sv&hotelid=98536&trackno=301",
+        "title": "Dagspa för förbokade gäster",
+        "selector": "b",
+        "requiredText": "^Boka Dagspa heldag på Hotell Havsbaden[.] (\\d{1,2}[.:]\\d{2}\\s*[-–]\\s*\\d{1,2}[.:]\\d{2})$",
+        "rules": [
+          {
+            "selector": "div:contains(\"Som dagspagäst har du även tillgång till att nyttja vårt gym.\"):not(:has(div:contains(\"Som dagspagäst har du även tillgång till att nyttja vårt gym.\")))",
+            "pattern": "Som dagspagäst har du även tillgång till att nyttja vårt gym[.]$",
+            "text": "Gym ingår för bokade dagspagäster."
+          }
+        ]
+      }
+    ],
     "name": "Hotell Havsbaden i Grisslehamn",
     "operator": "Hotell Havsbaden",
     "municipalityCode": "0188",
     "format": "spaDayHours",
     "url": "https://hotellhavsbaden.se/spa",
-    "hoursUrl": "https://hotellhavsbaden.se/spa",
+    "hoursUrl": "https://secure.techotel.dk/Halls/HallsStart.aspx?bookmode=23&lang=sv&hotelid=98536&trackno=301",
     "factsUrl": "https://www.visitstockholm.se/o/hotell-havsbaden/",
     "requiredText": "Boka Dagspa heldag på Hotell Havsbaden",
     "environment": "mixed",
@@ -55692,7 +55707,8 @@
     "amenities": [
       "sauna",
       "hotTub",
-      "relaxArea"
+      "relaxArea",
+      "gym"
     ],
     "contact": {
       "phone": "+46 175 309 30",
@@ -55734,13 +55750,14 @@
       }
     ],
     "spaDayHours": {
-      "match": "Spa varje dag",
-      "selector": "p",
+      "selector": "b:contains(\"Boka Dagspa heldag på Hotell Havsbaden.\")",
+      "match": "Boka Dagspa heldag på Hotell Havsbaden.",
+      "publicBooking": true,
       "week": [
         {
           "from": 0,
-          "pattern": "Spa varje dag\\s*Måndag[–-]Söndag\\s*(\\d{1,2}[.:]\\d{2}\\s*[–-]\\s*\\d{1,2}[.:]\\d{2})",
-          "to": 6
+          "to": 6,
+          "pattern": "^Boka Dagspa heldag på Hotell Havsbaden[.] (\\d{1,2}[.:]\\d{2}\\s*[-–]\\s*\\d{1,2}[.:]\\d{2})$"
         }
       ]
     }
