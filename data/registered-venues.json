@@ -3574,15 +3574,35 @@
         "pattern": "^Från och med det kalenderår du fyller 12 år och är simkunnig \\(kan simma 200 meter varav 50 meter på rygg\\) får du vara i anläggningen utan vårdnadshavare eller annan vuxen",
         "text": "För att bada utan vuxen ska du kunna simma 200 meter, varav 50 meter på rygg."
       }]
-    }],
+    },
+      {
+        "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall",
+        "title": "Stora bassängen och bubbelpoolen i Laholm",
+        "selector": "main h1",
+        "requiredText": "^Simhall$",
+        "rules": [
+          {
+            "selector": "main #h-Storabassangen + p",
+            "pattern": "Två banor är avsedda för motionssim[.] Bassängen är mellan 110[-–]160 centimeter djup",
+            "text": "Stora bassängen är 1,10–1,60 m djup. Två av sex banor är för motionssim."
+          },
+          {
+            "selector": "main #h-Bubbelpoolen + p",
+            "pattern": "^Bubbelpoolen har öppet för allmänheten under samma tider som badlandet[.] Vattnet är 37 grader varmt[.] Plats för sju personer[.]$",
+            "text": "Den separata bubbelpoolen rymmer sju personer och följer badlandets tider."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall",
-      "keys": ["sauna", "hotTub", "gym", "classes"],
+      "keys": ["sauna", "hotTub", "gym", "classes", "cafe"],
       "evidence": {
         "sauna": "Badhuset har bland annat fyra bassänger, bubbelpool, bastu och café\\.",
         "hotTub": "Badhuset har bland annat fyra bassänger, bubbelpool, bastu och café\\.",
         "gym": "Här finns friskvårdsgym, seniorträning och en omtyckt mindre simhall\\.",
-        "classes": "^Gruppförklaring vattengympa$"
+        "classes": "^Gruppförklaring vattengympa$",
+        "cafe": "Badhuset har bland annat fyra bassänger, bubbelpool, bastu och café[.]"
       }
     },
     "name": "Folkhälsocentrum",
@@ -3593,11 +3613,22 @@
     "address": "Bättringsvägen 4",
     "district": "Laholm",
     "location": [56.50257, 13.03822],
+    "poolTemperatures": {
+      "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall",
+      "selector": "main #h-Bubbelpoolen + p",
+      "splitSentences": true,
+      "valueBefore": " varmt",
+      "valueOnly": true,
+      "prefixes": {
+        "Bubbelpoolen": "Vattnet är "
+      }
+    },
     "pools": [
       { "name": "Stora bassängen", "length": 25, "lanes": 6, "kind": "lap", "temperature": [27, 27] },
       { "name": "Mellanbassängen", "kind": "teaching", "temperature": [32, 32] },
       { "name": "Badland", "kind": "leisure", "temperature": [34, 34] },
-      { "name": "Aktivitetsbassängen", "kind": "teaching", "temperature": [34, 34] }
+      { "name": "Aktivitetsbassängen", "kind": "teaching", "temperature": [34, 34] },
+      { "name": "Bubbelpoolen", "kind": "leisure" }
     ],
     "amenities": ["sauna", "hotTub", "gym", "classes"],
     "contact": { "phone": "+4643015300" },
@@ -3937,7 +3968,31 @@
         "pattern": "^Barn under 12 år eller icke simkunniga besökare måste ha badande vuxet sällskap\\.$",
         "text": "Barn under 12 år och besökare som inte kan simma behöver ha en vuxen med sig i vattnet."
       }]
-    }],
+    },
+      {
+        "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/simstadionbrottet.n1183.html",
+        "title": "Bassängdjup på Simstadion Brottet",
+        "selector": "main h1",
+        "requiredText": "^Simstadion Brottet$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Stora bassängen: 120[-–]180 cm$",
+            "text": "Stora bassängen är 1,20–1,80 m djup."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Mellanbassängen: 60[-–]100 cm$",
+            "text": "Mellanbassängen är 0,60–1,00 m djup."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Lilla bassängen: 10[-–]40 cm$",
+            "text": "Lilla bassängen är 0,10–0,40 m djup."
+          }
+        ]
+      }
+    ],
     "reviewedLapPoolLaneCounts": {
       "Motionsbassäng": {
         "lanes": 10,
@@ -17912,6 +17967,19 @@
             "text": "Stora bassängen i Gammelstad är 25 × 12,5 meter, barnbassängen 12,5 × 5 meter och plaskbassängen 8 × 4 meter."
           }
         ]
+      },
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/gammelstads-badhus.html",
+        "title": "Trappor med ledstänger i Gammelstad",
+        "selector": "main h1",
+        "requiredText": "^Gammelstads badhus$",
+        "rules": [
+          {
+            "selector": "main p:contains('Trappor med ledstänger ned i bassängerna')",
+            "pattern": "^Trappor med ledstänger ned i bassängerna[.] Ej stegar[.]$",
+            "text": "Bassängerna har trappor med ledstänger, inte stegar."
+          }
+        ]
       }
     ],
     "amenitiesPages": [
@@ -24172,6 +24240,26 @@
   },
   {
     "id": "morsils-badhus",
+    "visitPages": [
+      {
+        "url": "https://www.are.se/kultur-och-fritid/idrott-motion-och-friluftsliv/bada-och-simma/morsils-badhus",
+        "title": "Hjälpmedel vid bassängen och tillsyn",
+        "selector": "main h1",
+        "requiredText": "^Mörsils badhus$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "Bassängen är funktionsanpassad för rörelsehindrade med särskilda stolar och säng samt lyft för att komma i badet[.]",
+            "text": "Bassängen har särskilda stolar, säng och en lift för att komma ner i vattnet."
+          },
+          {
+            "selector": "main p",
+            "pattern": "Icke simkunniga barn och ungdomar ska alltid vistas i målsmans sällskap[.]$",
+            "text": "Barn och ungdomar som inte kan simma ska ha en vårdnadshavare med sig."
+          }
+        ]
+      }
+    ],
     "name": "Mörsils badhus",
     "municipalityCode": "2321",
     "district": "Mörsil",
@@ -36219,6 +36307,29 @@
             "selector": "main p:contains(\"vedeldad bastu ute på vår altan\")",
             "pattern": "Vi har också en vedeldad bastu ute på vår altan \\(lördagar\\) mellan oktober och april[.] Köldgräns vid -10 grader[.]",
             "text": "Den vedeldade utebastun öppnar på lördagar oktober–april. Köldgräns −10 °C."
+          }
+        ]
+      },
+      {
+        "url": "https://www.umea.se/web/storsjohallen/infordittbesok/tillganglighet.4.f60a3e617a56bfaa633332.html",
+        "title": "Ramp till bassängplan på Storsjöhallen",
+        "selector": "main h1",
+        "requiredText": "^Tillgänglighet$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Det finns ramp ner till själva etagen där bassängen är, men ingen ramp ner i badet[.]$",
+            "text": "Ramp finns ner till bassängplanet, men inte ner i vattnet."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Vid receptionen finns uttag för laddning av elrullstol[.]$",
+            "text": "Uttag för laddning av elrullstol finns vid receptionen."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Det finns en toalett med plats för rullstol [(]RWC[)] ute i badhuset[.]$",
+            "text": "En rullstolsanpassad toalett finns i badhuset."
           }
         ]
       }
