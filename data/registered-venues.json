@@ -19409,6 +19409,25 @@
   },
   {
     "id": "trelleborgs-badhus",
+    "visitPages": [
+      {
+        "url": "https://www.trelleborg.se/app/uploads/2020/06/taxa-for-avgifter-inom-kultur-och-fritidsnamndens-ansvarsomrade-2027.pdf#page=6",
+        "title": "Beslutad entré från 1 januari 2027",
+        "pdfPage": 6,
+        "validTo": "2027-12-31",
+        "requiredText": "^Tabell 4[.] Entréavgifter till badhus$",
+        "rules": [
+          {
+            "pattern": "^Enkel, vuxen [(]från 18 år[)] 70 kronor 80 kronor$",
+            "text": "Enligt kommunens beslutade taxa kostar en vuxenbiljett till badhuset 80 kr från 1 januari 2027. Kontrollera åldersgränsen med badhuset, eftersom de publicerade grupperna skiljer sig."
+          },
+          {
+            "pattern": "^Morgonbad, enkel 50 kronor 60 kronor$",
+            "text": "Morgonbad har en separat vuxenbiljett på 60 kr enligt 2027 års taxa."
+          }
+        ]
+      }
+    ],
     "poolTemperatures": {
       "url": "https://www.trelleborg.se/uppleva-gora/idrott-motion-och-friluftsliv/simhallar-badhus/badhus/infor-ditt-besok/",
       "heading": "Tillgänglighet",
@@ -19529,6 +19548,19 @@
             "selector": "main p",
             "pattern": "^Friluftsbadet är tillgänglighetsanpassat med ramp ner i 25-metersbassängen, två tillgänglighetsanpassade omklädningsrum, badrullstol, plattor runt bassängerna och handikapparkeringsplatser[.]$",
             "text": "Ramp ner i 25-metersbassängen, badrullstol och två tillgänglighetsanpassade omklädningsrum finns."
+          }
+        ]
+      },
+      {
+        "url": "https://www.trelleborg.se/app/uploads/2020/06/taxa-for-avgifter-inom-kultur-och-fritidsnamndens-ansvarsomrade-2027.pdf#page=7",
+        "title": "Beslutad entré för utesäsongen 2027",
+        "pdfPage": 7,
+        "validTo": "2027-12-31",
+        "requiredText": "^Utomhusbad Anderslöv$",
+        "rules": [
+          {
+            "pattern": "^Enkel, vuxen [(]från 18 år[)] 50 kronor 65 kronor$",
+            "text": "Kommunens beslutade taxa för 2027 anger 65 kr för en vuxenbiljett till utomhusbadet. Det är inte ett besked om årets öppningsdatum."
           }
         ]
       }

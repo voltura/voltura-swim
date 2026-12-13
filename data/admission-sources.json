@@ -6210,7 +6210,8 @@
       "rows": "p,li",
       "lineBreakRows": true,
       "audienceHeading": "h3",
-      "priceRows": "^(?:Barn|Ungdom|Vuxen|Familj|Pensionärsbad).* – Enkelbiljett:"
+      "priceRows": "^(?:Barn|Ungdom|Vuxen|Familj|Pensionärsbad).* – Enkelbiljett:",
+      "validTo": "2026-12-31"
     }
   ],
   "trollabadet": [
