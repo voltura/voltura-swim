@@ -58803,6 +58803,31 @@
   },
   {
     "id": "hogbo-brukshotell-spa",
+    "visitPages": [
+      {
+        "url": "https://www.hogbobrukshotell.se/spa",
+        "title": "Barnens bokade pass och spa-baren",
+        "selector": "main h1",
+        "requiredText": "^Upptäck Spaet$",
+        "rules": [
+          {
+            "selector": "p:contains('barn mellan 3-17 år är välkomna fram till 14:00')",
+            "pattern": "barn mellan 3[-–]17 år är välkomna fram till 14:00\\s*[–-]\\s*därefter är vår spaavdelning reserverad för vuxna",
+            "text": "Barn 3–17 år på ett tidigare bokat familjepass kan stanna till kl. 14.00. Pass från kl. 12.00 har 18-årsgräns."
+          },
+          {
+            "selector": "p:contains('spa-baren öppen även för gäster under 18 år')",
+            "pattern": "^Innan kl[.] 12:00 är spa-baren öppen även för gäster under 18 år i sällskap med vuxen[.]$",
+            "text": "Spa-baren tar emot gäster under 18 år med vuxen före kl. 12.00."
+          },
+          {
+            "selector": "p:contains('försäljning av badshorts och baddräkt')",
+            "pattern": "^Ja, vi har försäljning av badshorts och baddräkt på plats[.]?$",
+            "text": "Badshorts och baddräkt finns att köpa på plats."
+          }
+        ]
+      }
+    ],
     "name": "Högbo Brukshotell & Spa",
     "operator": "Högbo Brukshotell & Spa",
     "municipalityCode": "2181",
@@ -59611,6 +59636,21 @@
   },
   {
     "id": "himmelsby-spa",
+    "visitPages": [
+      {
+        "url": "https://boka.himmelsbyspa.se/se/extras/022e669e-e8af-43da-b16d-5c719b7969ae",
+        "title": "Tider för förbokad entré på Himmelsby",
+        "selector": "h1",
+        "requiredText": "^Entré \\| Romersk simhall, spa, gym & padel$",
+        "rules": [
+          {
+            "selector": "div:has(> strong:contains('Romersk simhall & SPA')):has(> span):contains('Entré kl.')",
+            "pattern": "^✔ Romersk simhall & SPA [–-] Entré kl[.] 10[.]00[–-]20[.]00 eller valfria 3 timmar[.]$",
+            "text": "Den förbokade heldagsentrén gäller kl. 10.00–20.00. Tretimmarsentrén bokas separat; kontrollera lediga tider."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://boka.himmelsbyspa.se/sv/extras",
@@ -62422,7 +62462,26 @@
         "cafe": "bar i loungen där drycker och snacks serveras dagligen, och mellan kl[.]12[.]00-17[.]00 serveras lättare rätter[.]"
       }
     }],
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://akerblads.se/spa/",
+        "title": "Inomhuspoolen och åldersgränser på Åkerblads",
+        "selector": "h1",
+        "requiredText": "^SPA$",
+        "rules": [
+          {
+            "selector": "li:contains('Jetstream för dig som vill simma')",
+            "pattern": "^Inomhuspool med etage och sittbänk[.] Jetstream för dig som vill simma[.]$",
+            "text": "Inomhuspoolen har etage, sittbänk och motström för simning."
+          },
+          {
+            "selector": "li:contains('Efter 16:00 råder här åldersgräns')",
+            "pattern": "^I hela poolområdet med Utomhuskällan, Inomhuspool & SPA-loungen är barn välkomna mellan kl[.]09:00[-–]16:00[.] Alla barn badar med målsmans sällskap med stillsamma aktiviteter[.]\\s+Efter 16:00 råder här åldersgräns på 15\\s*år i hela poolområdet[.]$",
+            "text": "Barn får bada med målsman kl. 09.00–16.00. Efter kl. 16.00 har poolområdet 15-årsgräns.",
+            "lineCount": 3
+          }
+        ]
+      },{
       "url": "https://akerblads.se/spa/spa-paket-utan-logi/",
       "title": "Utomhuskällans vädergräns",
       "rules": [
@@ -68668,6 +68727,21 @@
   },
   {
     "id": "viitalize-spa-ulriksdal",
+    "visitPages": [
+      {
+        "url": "https://www.viitalize.se/",
+        "title": "Avbokningsvillkor för spaentré",
+        "selector": "html:has(head link[rel=canonical][href='https://www.viitalize.se/']) h1",
+        "requiredText": "Viitalize Wellnes",
+        "rules": [
+          {
+            "selector": "p:contains('24 timmars avbokning gäller för Spa-entré')",
+            "pattern": "^24 timmars avbokning gäller för Spa-entré annars debiteras det fullt [(]samt behandlingar[)][.]?$",
+            "text": "Avboka spaentrén minst 24 timmar i förväg för att undvika full debitering."
+          }
+        ]
+      }
+    ],
     "name": "Viitalize Spa & Wellness",
     "operator": "Viitalize",
     "hotel": "AC Hotel Stockholm Ulriksdal",
