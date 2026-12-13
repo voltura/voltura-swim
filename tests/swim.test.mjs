@@ -1543,7 +1543,14 @@ test("Stockholm County named children's pools have their own closing times", asy
   assert.deepEqual(hoursFor(huddinge, jungleland, "2026-12-31"), [{ start: 390, end: 1050 }]);
   assert.deepEqual(hoursFor(huddinge, jungleland, "2027-01-07"), [{ start: 390, end: 1050 }]);
   assert.deepEqual(hoursFor(huddinge, jungleland, "2027-01-14"), []);
-  assert.equal(huddinge.hours.find(group => group.label === "Simhall").week[3][0].end, 1290);
+  const huddingeSwim = huddinge.hours.find(group => group.label === "Simhall");
+  const huddingeEntry = huddinge.hours.find(group => group.kind === "entry");
+  assert.deepEqual(huddingeSwim.week[3], [{ start: 390, end: 1050 },
+    { start: 1050, end: 1290, restricted: true, note: "Motionssim från 16 år" }]);
+  assert.deepEqual(huddingeEntry.week[3], [{ start: 420, end: 1020 },
+    { start: 1020, end: 1260, restricted: true, note: "Insläpp från 16 år" }]);
+  assert.deepEqual(publicHoursFor(huddinge, huddingeSwim, "2026-12-03").filter(window => !window.restricted),
+    [{ start: 420, end: 1020 }]);
 
   const sigtuna = parse("sigtuna-fritidscenter", `<table><tr><th>Dag</th><th>Tid</th></tr>
     <tr><td>Måndag till fredag*</td><td>06.30–08.00<br>14.00–21.30</td></tr>

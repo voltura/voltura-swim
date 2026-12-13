@@ -9353,7 +9353,23 @@ function parseWeeklyTables($, venue, source, today) {
           ...(isThursday && { cap: Math.min(override.cap ?? 1440, end) }) });
       }
     }
-    return { hours, exceptions: huddingeSwimAdmission(hours, exceptions, rows), admissionLead };
+    const datedAdmission = huddingeSwimAdmission(hours, exceptions, rows);
+    if (thursday) {
+      const [, age, entryHour, entryMinute, endHour, endMinute] = thursday;
+      const gate = hours.find(group => group.kind === "entry");
+      const water = hours.find(group => group.kind === "swim" && group.label === "Simhall");
+      const enter = minutes(entryHour, entryMinute), leave = minutes(endHour, endMinute);
+      if (gate?.week[3]?.some(interval => interval.end > enter) && water?.week[3]?.some(interval => interval.end > leave) &&
+          Number(age) > 0 && enter < leave) {
+        const byAge = (intervals, after, note) => intervals.flatMap(interval => [
+          { ...interval, end: Math.min(interval.end, after) },
+          { ...interval, start: Math.max(interval.start, after), restricted: true, note },
+        ].filter(part => part.start < part.end));
+        gate.week[3] = byAge(gate.week[3], enter, "Insläpp från " + age + " år");
+        water.week[3] = byAge(water.week[3], leave, "Motionssim från " + age + " år");
+      }
+    }
+    return { hours, exceptions: datedAdmission, admissionLead };
   }
   return { hours, exceptions, admissionLead };
 }
