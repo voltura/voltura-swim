@@ -424,7 +424,7 @@
       { "heading": "Öppettider kassan", "label": "Kassa", "kind": "entry" }
     ],
     "pools": [
-      { "name": "Motionsbassängen", "kind": "lap", "length": 25 },
+      { "name": "Motionsbassängen", "kind": "lap", "length": 25, "lanes": 6 },
       { "name": "Undervisningsbassängen", "kind": "teaching" },
       { "name": "Badlandskapet", "kind": "leisure" }
     ],
@@ -1375,6 +1375,10 @@
   },
   {
     "id": "alnobadet",
+    "visitPages": [
+      {"url":"https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/alnobadet","title":"Tillgänglig parkering","rules":[{"heading":"Tillgänglighet och trivselregler","pattern":"^Handikapparkering \\(i anslutning till entrén\\. 2 platser\\)$","text":"Två tillgängliga parkeringsplatser finns vid entrén."}]},
+      {"url":"https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/alnobadet#h-Aldersgransforbarnibadet","title":"Åldersgräns för barn i badet","rules":[{"pattern":"^Barn som är nio år eller äldre och som kan hoppa i bassängen från kanten på djupt vatten och simma 50 meter, får vistas i badanläggningen utan vuxens sällskap \\(minimiålder 18 år\\)[.]","text":"Barn från nio år får bada utan vuxen om de kan hoppa från kanten på djupt vatten och simma 50 m. Yngre barn behöver en badande vuxen inom räckhåll."}]}
+    ],
     "amenitiesPage": {
       "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badhus-simhallar/alnobadet",
       "accessibilityGuide": {
@@ -22315,7 +22319,9 @@
         "temperature": [
           28,
           28
-        ]
+        ],
+        "width": 6,
+        "depth": [0.8,3]
       }
     ],
     "contact": {
@@ -22359,7 +22365,8 @@
         "temperature": [
           31,
           31
-        ]
+        ],
+        "width": 6
       }
     ],
     "contact": {
@@ -31812,7 +31819,8 @@
         }
       }
     },
-    "visitPages": [{
+    "visitPages": [
+      {"url":"https://via.tt.se/pressmeddelande/3524010/nytt-och-renoverat-nar-lammhultsbadet-oppnar-for-sasongen?lang=sv&publisherId=3236898","title":"Hopputrustning på Lammhultsbadet","selector":"main p,article p","rules":[{"pattern":"renoverat den kommunala badanläggningen i Lammhult[.] Det innefattar .*?en ny sviktbräda på en meter och ett nytt hopptorn på tre meter","text":"Det finns en sviktbräda på en meter och ett hopptorn på tre meter."}]},{
       "url": "https://www.upplev.vaxjo.se/se--gora/inspiration-och-guider-/bad/poolbad",
       "title": "Bassänger och djup",
       "rules": [{
