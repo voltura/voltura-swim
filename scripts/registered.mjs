@@ -2819,7 +2819,7 @@ function parseHultsfredHours($, venue, source, today, educationCalendar, prior) 
     if (weekday < 0 || !clocks || /^stängt/iu.test(note ?? "")) continue;
     const windows = clockRanges(clocks);
     if (windows === null) throw new Error("Unrecognized Hultsfred swimming hours: " + clocks);
-    const restricted = /\b(?:damer|herrar|ålders?gräns|från 16 år)\b/iu.test(note ?? "");
+    const restricted = /(?<![\p{L}\p{N}])(?:damer|herrar|ålders?gräns|från\s+16\s+år)(?![\p{L}\p{N}])/iu.test(note ?? "");
     week[weekday].push(...windows.map(window => ({ ...window, ...(note && { note }), ...(restricted && { restricted }) })));
   }
   if (!week.some(day => day.length)) throw new Error("No Hultsfred swimming hours found");

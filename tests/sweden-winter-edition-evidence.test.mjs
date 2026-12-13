@@ -175,3 +175,14 @@ test("Sturebadet keeps exact hydromassage water temperature separate from its ma
   assert.equal(parse(venue,page("Bastu",38),date).pools.length,1);
   assert.equal(parse(venue,page("Hydromassage",78),date).pools.length,1);
 });
+
+test("Hagadal applies both published age-restriction spellings to the pool and entry", () => {
+  const venue = find("hagadal-simhall");
+  const page = hagadal(venue).replace("<td>Torsdag</td><td>10.00–20.00</td><td></td>",
+    "<td>Torsdag</td><td>12.00–13.00</td><td>Lunchsim åldersgräns 16 år</td></tr><tr><td></td><td>19.00–20.45</td><td>Relaxsim åldergräns 16 år</td>");
+  const result = parse(venue, page, "2026-12-17");
+  assert.deepEqual(cell(result, "Bad", "2026-12-17").map(({start,end,restricted}) => [start,end,restricted]),
+    [[720,780,true],[1140,1245,true]]);
+  assert.deepEqual(cell(result, "Insläpp", "2026-12-17").map(({start,end,restricted}) => [start,end,restricted]),
+    [[720,750,true],[1140,1215,true]]);
+});
