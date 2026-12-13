@@ -9138,6 +9138,41 @@
   },
   {
     "id": "aminne-bassang",
+    "spaAmenityPages": [
+      {
+        "url": "https://www.gotland.com/companies/aminne-kiosk/",
+        "selector": "p:contains('sommar restaurang'):contains('kiosk'):contains('pool')",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "Hos oss finner du bland annat sommar restaurang, kiosk, padelbana, pool"
+        }
+      },
+      {
+        "url": "https://www.gotland.com/activities/vedeldad-bastu/",
+        "selector": "div:has(> div.text-md:contains('Hos oss kan ni hyra vedeldad bastu'))",
+        "keys": [
+          "sauna"
+        ],
+        "evidence": {
+          "sauna": "^Hos oss kan ni hyra vedeldad bastu i närheten till havet\\."
+        }
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.gotland.com/activities/vedeldad-bastu/",
+        "title": "Separat bastuuthyrning i Åminne",
+        "rules": [
+          {
+            "selector": "div.text-md:contains('Hos oss kan ni hyra vedeldad bastu')",
+            "pattern": "^Hos oss kan ni hyra vedeldad bastu i närheten till havet\\.",
+            "text": "Den vedeldade bastun hyrs separat nära havet. Den ingår inte automatiskt i badbesöket."
+          }
+        ]
+      }
+    ],
     "name": "Åminne utomhusbassäng",
     "operator": "Åminne Fritid & Havsbad",
     "municipalityCode": "0980",
@@ -13290,6 +13325,16 @@
     "id": "hagadal-simhall",
     "amenitiesPages": [
       {
+        "url": "https://www.hultsfred.se/artikel/babysim/",
+        "selector": ".single-content h3:contains('Kursstart på Hagadal')",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Kursstart på Hagadal 20\\d{2}$"
+        }
+      },
+      {
         "url": "https://www.hultsfred.se/artikel/hagadal-sim-och-sporthall/?output=1",
         "heading": "Café",
         "keys": [
@@ -13357,7 +13402,7 @@
     "amenities": ["sauna", "gym", "classes"],
     "visit": {
       "notes": ["Lovtider kan avvika. Se Hagadals webbplats för aktuella besked."],
-      "links": [{ "title": "Badentré", "url": "https://www.hultsfred.se/artikel/simhallens-priser/" }]
+      "links": [{ "title": "Badentré", "url": "https://www.hultsfred.se/artikel/simhallens-priser/?output=1" }]
     },
     "photoSources": [{
       "images": [{
@@ -13373,6 +13418,12 @@
   },
   {
     "id": "virserums-badhus",
+    "amenitiesPages": [{
+      "url": "https://www.hultsfred.se/artikel/virserums-badhus/",
+      "selector": ".single-content p:contains('Vattenstationer i badhuset'):contains('anmälan till Virserums badhus')",
+      "keys": ["classes"],
+      "evidence": { "classes": "^Vattenstationer i badhuset sep-april" }
+    }],
     "visitPages": [
       {
         "url": "https://www.hultsfred.se/artikel/virserums-badhus/",
@@ -23091,7 +23142,20 @@
   },
   {
     "id": "eksjo-simhall",
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://eksjo.se/kultur-och-fritid/idrott-och-motion/simhall",
+        "title": "Motionssim och familjebad i Eksjö simhall",
+        "rules": [
+          {
+            "selector": ".sv-text-portlet-content:has(p > strong:contains('Ordinarie öppettider')) p.normal:contains('Familjelek i hela bassängen')",
+            "lineCount": 3,
+            "pattern": "^Söndag\\s+Klockan 11\\.00\\s*[-–]\\s*15\\.00\\s+Familjelek i hela bassängen, ej linor för motionssim i stora bassängen\\.$",
+            "text": "Söndagar kl. 11.00–15.00 är det familjelek i stora bassängen, utan banlinor för motionssim."
+          }
+        ]
+      },
+      {
       "requiredText": "^Med pluspolarkortet .*Pluspolaren kan följa med utan att betala entréavgift .* Du själv betalar ordinarie pris\\.$",
       "url": "https://eksjo.se/kultur-och-fritid/evenemang/pluspolare",
       "title": "Pluspolarkortet i Eksjö",
@@ -32212,6 +32276,15 @@
   },
   {
     "id": "malmabadet",
+    "poolTemperatureMinimums": {
+      "url": "https://koping.se/kultur-fritid--natur/simma-och-bada/malmabadet/simma-och-lek-hos-oss/bassang-och-omkladning.html",
+      "selector": ".sv-text-portlet p:contains('Här finns en bassäng på 25 x 8 meter')",
+      "splitSentences": true,
+      "prefixes": {
+        "Bassäng": "Vattentemperaturen håller sig på"
+      },
+      "statement": "^Vattentemperaturen håller sig på"
+    },
     "amenitiesPages": [{
       "url": "https://koping.se/kultur-fritid--natur/simma-och-bada/malmabadet/simma-och-lek-hos-oss/fika-och-ata.html",
       "keys": ["cafe"],
@@ -32238,11 +32311,7 @@
       {
         "name": "Bassäng",
         "kind": "lap",
-        "length": 25,
-        "temperature": [
-          28,
-          28
-        ]
+        "length": 25
       }
     ],
     "amenities": [
@@ -32715,22 +32784,40 @@
         "summary": "Rullstol finns för badbesök. Kontakta badet i förväg för att kontrollera tillgången."
       }
     }],
-    "visitPages": [{
-      "url": "https://www.ronneby.se/omsorg--hjalp/sarskilt-stod/funktionsnedsattning/kompiskortet.html",
-      "title": "Kompiskortet i Ronneby",
-      "rules": [{
-        "pattern": "^Brunnsbadet [-–] Gå två till priset av en\\.$",
-        "text": "Med Kompiskortet betalar du ordinarie badentré och en medföljande vän går in gratis."
-      }]
-    }, {
-      "url": "https://www.ronneby.se/sidowebbplatser/ronneby-brunnsbad/infor-besoket/vanliga-fragor.html",
-      "title": "Ledsagarintyg på Brunnsbadet",
-      "rules": [{
-        "heading": "Erbjuder ni gratis inträde för ledsagare?",
-        "pattern": "^Vid ledsagning köps ordinarie biljett och en barnbiljett \\(så blir de kostnadsfritt för ledsagaren\\)\\. Vid betalning i entrékassan hjälper personalen till\\. Tag med intyg från sjukvården, skola eller assistentbolag och visa upp detta i entrékassan\\.$",
-        "text": "En ledsagare går in gratis med intyg från sjukvården, skolan eller assistansbolaget. Visa intyget i entrékassan, där personalen hjälper till med biljetten."
-      }]
-    }],
+    "visitPages": [
+      {
+        "url": "https://www.ronneby.se/omsorg--hjalp/sarskilt-stod/funktionsnedsattning/kompiskortet.html",
+        "title": "Kompiskortet i Ronneby",
+        "rules": [
+          {
+            "pattern": "^Brunnsbadet [-–] Gå två till priset av en\\.$",
+            "text": "Med Kompiskortet betalar du ordinarie badentré och en medföljande vän går in gratis."
+          }
+        ]
+      },
+      {
+        "url": "https://www.ronneby.se/sidowebbplatser/ronneby-brunnsbad/infor-besoket/vanliga-fragor.html",
+        "title": "Ledsagarintyg på Brunnsbadet",
+        "rules": [
+          {
+            "heading": "Erbjuder ni gratis inträde för ledsagare?",
+            "pattern": "^Vid ledsagning köps ordinarie biljett och en barnbiljett \\(så blir de kostnadsfritt för ledsagaren\\)\\. Vid betalning i entrékassan hjälper personalen till\\. Tag med intyg från sjukvården, skola eller assistentbolag och visa upp detta i entrékassan\\.$",
+            "text": "En ledsagare går in gratis med intyg från sjukvården, skolan eller assistansbolaget. Visa intyget i entrékassan, där personalen hjälper till med biljetten."
+          }
+        ]
+      },
+      {
+        "url": "https://www.ronneby.se/sidowebbplatser/ronneby-brunnsbad/brunnsbadet.html",
+        "title": "Brunnsbadets bassänger",
+        "rules": [
+          {
+            "heading": "Småbarnsbassäng",
+            "pattern": "I den grundaste delen är det 25 cm djupt och i den djupaste 50 cm\\.",
+            "text": "Småbarnsbassängen är 25 cm som grundast och 50 cm som djupast."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.ronneby.se/download/18.52ec987319c88eb5fde40662/1772526813331/Protokoll%20teknik-%2C%20fritid-och%20kulturn%C3%A4mnden%202026-02-23%20%C2%A7%C2%A7%2039-72.pdf#page=21",
       "pdfPage": 21,
@@ -32738,7 +32825,27 @@
       "keys": ["cafe"],
       "evidence": { "cafe": "^Inne på anläggningens område finns två byggnader som är avsedda för försäljning av diverse förtäring samt uthyrning för bangolfspel\\.$" }
     },
-    "poolTemperatures": {"allPoolsPrefix": "Brunnsbadet i Ronneby innehåller en rad häftiga badattraktioner"},
+    "poolTemperatures": [
+      {
+        "selector": "main p:contains('Alla bassänger är tempererade till omkring')",
+        "splitSentences": true,
+        "approximate": true,
+        "valueOnly": true,
+        "prefixes": {
+          "Motionsbassäng": "Alla bassänger är tempererade till omkring ",
+          "Äventyrsbad och lagun": "Alla bassänger är tempererade till omkring ",
+          "Småbarnsbassäng": "Alla bassänger är tempererade till omkring "
+        }
+      },
+      {
+        "url": "https://www.ronneby.se/sidowebbplatser/ronneby-brunnsbad/infor-besoket/vanliga-fragor.html",
+        "heading": "Hur varmt är det i vattnet?",
+        "splitOn": " och ",
+        "suffixes": {
+          "Bubbelpoolen": " grader i bubbelpoolen."
+        }
+      }
+    ],
     "name": "Brunnsbadet",
     "municipalityCode": "1081",
     "operator": "Ronneby kommun",
@@ -32755,9 +32862,23 @@
     "environment": "outdoor",
     "closedPattern": "Brunnsbadet (?:är|har) stängt för säsongen",
     "pools": [
-      { "name": "Motionsbassäng", "length": 25, "temperature": [27, 27], "kind": "lap" },
-      { "name": "Äventyrsbad och lagun", "temperature": [27, 27], "kind": "leisure" },
-      { "name": "Småbarnsbassäng", "kind": "leisure" }
+      {
+        "name": "Motionsbassäng",
+        "length": 25,
+        "kind": "lap"
+      },
+      {
+        "name": "Äventyrsbad och lagun",
+        "kind": "leisure"
+      },
+      {
+        "name": "Småbarnsbassäng",
+        "kind": "leisure"
+      },
+      {
+        "name": "Bubbelpoolen",
+        "kind": "leisure"
+      }
     ],
     "amenities": ["hotTub"],
     "visit": {
@@ -42294,6 +42415,16 @@
     ],
     "amenitiesPages": [
       {
+        "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/simhallen-i-hede.html",
+        "selector": "main tr:has(td:first-child p:contains('babysim jämna veckor')) td:first-child p",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Torsdag - babysim jämna veckor \\(32 grader i vattnet\\)$"
+        }
+      },
+      {
         "url": "https://www.korpen.se/korpenhede/aktiviteter/vattentraning/",
         "validTo": "2027-03-15",
         "keys": ["classes"],
@@ -46940,6 +47071,27 @@
     "id": "ystad-saltsjobad",
     "visitPages": [
       {
+        "url": "https://booking.ysb.se/se/extras/b049c3a4-df18-4873-87be-5a4461f027ad",
+        "linkedFrom": "https://booking.ysb.se/se/standalone-extras",
+        "title": "The Creek Experience Day – boka dagspa",
+        "selector": "h1",
+        "requiredText": "^The Creek Experience Day 10:00\\s*[-–]\\s*16:00$",
+        "rules": [
+          {
+            "selector": "div:has(> h1:contains('The Creek Experience Day'))",
+            "lineCount": 12,
+            "pattern": "Lido Club & Spa kl\\. 10:00\\s*[-–]\\s*16:00\\..*Bokningsbart måndag-söndag\\.",
+            "text": "The Creek Experience Day är ett bokningsbart paket alla veckodagar, kl. 10.00–16.00. Förboka för garanterad plats."
+          },
+          {
+            "selector": "div:has(> h1:contains('The Creek Experience Day'))",
+            "lineCount": 8,
+            "pattern": "Ordinarie pris från 995 SEK/person\\..*Bowl \\(välj ditt protein på plats\\) till lunch.*Sparitualen",
+            "text": "Dagspapaketet med lunch och sparitual kostar från 995 kr per person."
+          }
+        ]
+      },
+      {
         "url": "https://booking.ysb.se/se/extras/d079c939-fa58-4635-aa27-9ec52dd3c5e0",
         "linkedFrom": "https://booking.ysb.se/se/standalone-extras",
         "title": "Day Pass Morning – tid och pris",
@@ -47232,6 +47384,16 @@
   {
     "id": "varbergs-kusthotell-spa",
     "spaAmenityPages": [
+      {
+        "url": "https://varbergskusthotell.se/om-oss-varbergs-kusthotell/praktisk-information/",
+        "selector": "li:contains('samtliga tider på dygnet')",
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "^Varbergs Kusthotells spa har en åldersgräns på 13 år, samtliga tider på dygnet\\.$"
+        }
+      },
       {
         "url": "https://varbergskusthotell.se/traning-varbergs-kusthotell/",
         "selector": "main .textandimage:has(h1:contains('TRÄNING'))",
@@ -48871,6 +49033,28 @@
   },
   {
     "id": "skepparholmen-nacka-spa",
+    "poolTemperatures": {
+      "url": "https://www.skepparholmen.se/vart-spa/",
+      "selector": ".iwoc-row .iwoc-content p",
+      "prefixes": {
+        "Inomhuspool": "Vår inomhuspool håller en behaglig temperatur på ",
+        "Utomhuspool": "Upplev våra två varma utomhuspooler, båda med en konstant temperatur på ",
+        "Andra utomhuspoolen": "Upplev våra två varma utomhuspooler, båda med en konstant temperatur på "
+      }
+    },
+    "visitPages": [
+      {
+        "url": "https://www.skepparholmen.se/om-oss/fragor-svar/",
+        "title": "Digitala träningspass för spagäster",
+        "rules": [
+          {
+            "selector": ".faq-answer:contains('digitalledda pass via Yogobe')",
+            "pattern": "vara med på våra digitalledda pass via Yogobe\\.",
+            "text": "Spagäster kan använda digitalledda träningspass via Yogobe. Fråga spareceptionen om plats."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://www.skepparholmen.se/vart-spa/",
@@ -60245,6 +60429,36 @@
   },
   {
     "id": "barnens-gard-vattenland",
+    "visitPages": [
+      {
+        "url": "https://barnensgard.se/vi-tipsar/planera-ditt-besok/",
+        "title": "Badregler för vattenlandet",
+        "rules": [
+          {
+            "selector": "#f44-bad .f44-answer p",
+            "pattern": "^För att besöka vattenlandet utan ansvarig vuxen måste barnet ha fyllt 13 år och vara väl simkunnigt\\.$",
+            "text": "Barn får besöka vattenlandet utan ansvarig vuxen först från 13 år och om de är väl simkunniga."
+          },
+          {
+            "selector": "#f44-bad .f44-answer p",
+            "pattern": "^Barn som inte är simkunniga ska ha en simkunnig vuxen inom armlängds avstånd\\.$",
+            "text": "Barn som inte kan simma behöver ha en simkunnig vuxen inom armlängds avstånd."
+          }
+        ]
+      }
+    ],
+    "amenitiesPages": [
+      {
+        "url": "https://barnensgard.se/om-barnensgard/mat-och-fika/",
+        "selector": "main .m33-hero-text > p:contains('både restaurang och glasskiosk')",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^På Karlskrona Sommarland Barnens Gård finns både restaurang och glasskiosk för hela familjen\\.$"
+        }
+      }
+    ],
     "name": "Barnens Gård – vattenlandet",
     "operator": "Karlskrona Sommarland Barnens Gård",
     "municipalityCode": "1080",

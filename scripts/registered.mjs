@@ -14835,7 +14835,25 @@ function parseHarjedalenMunicipal($, venue, source, today) {
   const opens = closureRange && dateOf(closureRange[3] + " " + closureRange[4], today);
   const closure = from && opens && from < opens ? { from, to: addDays(opens, -1), text: "Stängt för juluppehåll", url: source.url } : undefined;
   const visit = notes.length ? { ...venue.visit, notes: [...(venue.visit?.notes ?? []), ...notes] } : venue.visit;
-  return { hours: [group], exceptions, closure, visit };
+  const hours = [group];
+  const smallHallTitles = { "hede-simhall": "Simhallen i Hede", "lillhardals-simhall": "Simhallen i Lillhärdal",
+    "ytterhogdals-simhall": "Simhallen i Ytterhogdal" };
+  const canonical = $("link[rel=canonical]").attr("href");
+  const entryRules = lines($, $("main li").filter((_, node) => !$(node).closest("[hidden],[aria-hidden=true i],[inert]").length))
+    .filter(row => /^Kassan stänger \d{1,2} minuter före stängningstid\.$/iu.test(row));
+  // These halls have one public session per day. Do not infer the same cutoff for Sveg’s split or restricted sessions.
+  if (smallHallTitles[venue.id] && normal($("main h1").text()) === smallHallTitles[venue.id] &&
+    canonical && URL.canParse(canonical, source.url) && new URL(canonical, source.url).href === source.url &&
+    entryRules.length === 1 && /^Kassan stänger 20 minuter före stängningstid\.$/iu.test(entryRules[0]) &&
+    week.every(day => day.length <= 1 && day.every(window => !window.restricted && window.end - window.start > 20)) &&
+    !exceptions.some(override => override.intervals.length > 0)) {
+    const entry = makeGroup({ label: "Insläpp", kind: "entry" },
+      week.map(day => day.map(({ start, end }) => ({ start, end: end - 20 }))), source);
+    hours.push(entry);
+    const closedDates = exceptions.map(({ from }) => from);
+    for (const date of closedDates) addOverride(exceptions, entry, date, []);
+  }
+  return { hours, exceptions, closure, visit };
 }
 
 function parseRamundbergetSwim($, _venue, source, today) {

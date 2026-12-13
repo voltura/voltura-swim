@@ -1183,7 +1183,7 @@
       "url": "https://eksjo.se/kultur-och-fritid/idrott-och-motion/simhall",
       "title": "Priser och badentré",
       "prices": true,
-      "selector": "p:has(>br):contains('Bad, engångsbesök')",
+      "selector": "p.normal:has(> strong:contains('Bad, engångsbesök'))",
       "rows": "p",
       "lineBreakRows": true,
       "priceRows": "^(?:Barn|Vuxen|Pensionär)\\b"
@@ -1773,7 +1773,7 @@
   ],
   "hagadal-simhall": [
     {
-      "url": "https://www.hultsfred.se/artikel/simhallens-priser/",
+      "url": "https://www.hultsfred.se/artikel/simhallens-priser/?output=1",
       "title": "Priser och badentré",
       "prices": true,
       "selector": "details.jhse-expand",
