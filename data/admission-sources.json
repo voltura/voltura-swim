@@ -1946,7 +1946,7 @@
       "prices": true,
       "heading": "Badpriser 2026",
       "priceColumn": "Ett tillfälle",
-      "priceRows": "^(?:Barn|Vuxen|Pensionär)"
+      "priceRows": "^(?:Barn|Vuxen|Pensionär|Familj:)"
     }
   ],
   "hammenhogsbadet": [

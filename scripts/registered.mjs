@@ -11333,21 +11333,34 @@ function parseHedenasetStatus($, _venue, _source, today) {
   return latest?.closed ? { closure: { from: latest.date, text: "Tillfälligt stängt enligt kommunen", url: latest.url } } : {};
 }
 
-function parseNordmalingHours($, _venue, source) {
-  const table = $("main table").toArray().map(node => tableRows($, node))
-    .find(([header]) => header?.join("|") === "Dag|Tid|Typ av bad");
-  if (!table) throw new Error("Missing Nordmaling swimming schedule");
+function parseNordmalingHours($, venue, source, today) {
+  const edition = heading($, "^Öppettider 20\\d{2}$");
+  const year = edition.length === 1 && normal(edition.text()).match(/20\d{2}/u)?.[0];
+  const adjacent = edition.next("table");
+  const table = adjacent.length === 1 && tableRows($, adjacent[0]);
+  if (!year || !table || table[0]?.join("|") !== "Dag|Tid|Typ av bad") {
+    throw new Error("Missing uniquely dated Nordmaling swimming schedule");
+  }
   const groups = [
     { label: "Allmänhetens bad", kind: "swim" },
     { label: "Motionssim", kind: "swim", poolKind: "lap" },
   ];
   const hours = groups.map(group => makeGroup(group, emptyWeek().map(() => []), source));
-  const year = normal(heading($, "^öppettider 20\\d{2}$").text()).match(/20\d{2}/u)?.[0];
-  if (year) hours.forEach(group => { group.validTo = year + "-12-31"; });
+  const from = year + "-01-01", to = year + "-12-31";
+  hours.forEach(group => { group.validFrom = from; group.validTo = to; });
+  const classes = [];
+  const timeText = min => String(Math.floor(min / 60)).padStart(2, "0") + "." + String(min % 60).padStart(2, "0");
   let day = -1;
   for (const [label, time, activity] of table.slice(1)) {
     if (label) day = weekdays.indexOf(label.match(weekdayStart)?.[0].toLowerCase());
-    if (day < 0 || !activity || /vattengympa/iu.test(activity)) continue;
+    if (day < 0 || !activity) continue;
+    if (/vattengympa/iu.test(activity)) {
+      if (/^vattengympa\s*[-–]\s*drop[ -]in$/iu.test(activity) && from <= today && today <= to) {
+        const windows = clockRanges(time ?? "");
+        if (windows?.length === 1) classes.push(weekdays[day] + " " + timeText(windows[0].start) + "–" + timeText(windows[0].end));
+      }
+      continue;
+    }
     const type = /^allmänhetens bad/iu.test(activity) ? 0 : /^(?:morgon|motions|vuxen)sim/iu.test(activity) ? 1 : -1;
     const intervals = clockRanges(time ?? "");
     if (type < 0 || !intervals?.length) throw new Error("Unrecognized Nordmaling swimming row: " + activity);
@@ -11358,7 +11371,10 @@ function parseNordmalingHours($, _venue, source) {
     })));
   }
   if (hours[0].week.filter(day => day.length).length < 4) throw new Error("Incomplete Nordmaling swimming timetable");
-  return { hours };
+  const notes = classes.length ? ["Vattengympa med drop-in " + [...new Set(classes)].join(", ") + "."] : [];
+  const visit = notes.length ? { ...venue.visit, notes: [...(venue.visit?.notes ?? []), ...notes],
+    links: [...(venue.visit?.links ?? []), { title: "Schema för vattengympa", url: source.url }] } : venue.visit;
+  return { hours, visit };
 }
 
 function parseKalixSportCity($, venue, source, _today, facts) {
@@ -18431,6 +18447,17 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const section = fallback.sections[0];
         fallback = { ...fallback, sections: [{ ...section, visit: { ...section.visit, notes: section.visit.notes.filter(note =>
           note !== "Badet är stängt för renovering. Centralbadet räknar preliminärt med att öppna igen våren 2027.") } }] };
+      }
+      if (fallback && venue.format === "nordmalingHours" && fallback.sections[0].visit) {
+        const section = fallback.sections[0];
+        const active = section.hours.some(group => group.validTo && group.validTo >= today &&
+          (!group.validFrom || group.validFrom <= today));
+        if (!active) {
+          const visit = { ...section.visit,
+            notes: section.visit.notes.filter(note => !note.startsWith("Vattengympa med drop-in ")),
+            links: section.visit.links.filter(link => !(link.title === "Schema för vattengympa" && link.url === venue.hoursUrl)) };
+          fallback = { ...fallback, sections: [{ ...section, visit }] };
+        }
       }
       if (fallback && venue.format === orkelljungaFormat) {
         const section = fallback.sections[0];
