@@ -2749,13 +2749,9 @@
   "kallan-hotell-spa": [
     {
       "url": "https://www.kallan-hotell.se/spa-relax/",
-      "title": "Förbokad dagspaentré från angivet pris",
+      "title": "Daggäster – kontrollera aktuellt pris i bokningen",
       "selector": "p:contains(\"Daggäster välkomnas vid förbokning\"):contains(\"Öppettider för daggäster\")",
-      "rows": "p",
-      "prices": true,
-      "priceRows": "^Daggäster välkomnas vid förbokning.*Pris från \\d+\\s*kr/person",
-      "requiredPriceRows": 1,
-      "retainLastGoodOnFailure": true
+      "rows": "p"
     }
   ],
   "kallbybadet": [
