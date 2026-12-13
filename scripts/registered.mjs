@@ -2423,7 +2423,8 @@ function vaggaChristmasHours($, venue, source, today, calendar) {
       const lap = clock("Motionssim"), family = clock("Allmänt bad"), obstacle = clock("Hinderbana");
       if (!lap || !family && !obstacle) return;
       if (rows.filter(line => /\bMotionssim$/iu.test(line)).length !== 1 ||
-        rows.filter(line => /\bAllmänt bad$/iu.test(line)).length !== (family ? 1 : 0)) return;
+        rows.filter(line => /\bAllmänt bad$/iu.test(line)).length !== (family ? 1 : 0) ||
+        rows.filter(line => /\bHinderbana$/iu.test(line)).length !== (obstacle ? 1 : 0)) return;
       addOverride(exceptions, hours[0], date, [lap]);
       if (family) addOverride(exceptions, hours[1], date, [family]);
       else exceptions.push({ from: date, to: date, label: hours[1].label, kind: "swim", unconfirmed: true });

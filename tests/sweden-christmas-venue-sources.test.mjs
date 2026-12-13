@@ -135,6 +135,10 @@ test("Väggabadet distinguishes water hours, unknown admission, closures and the
   assert(section.notices.some(note => note.from === date && note.text === "Kassan stänger kl. 19:00."));
   assert(section.notices.some(note => note.from === "2027-01-05" && note.text.startsWith("Hinderbana 10:00–16:00")));
   assert(!section.hours.some(group => group.kind === "gym"));
+  const duplicate = calendar.replace("10.00-19.30 Allmänt bad", "10.00-19.30 Allmänt bad<br>11.00-13.00 Hinderbana<br>12.00-13.00 Hinderbana");
+  const duplicateFallback = parse(venue, body, date, { prior: section, calendar: duplicate }).sections[0];
+  assert.deepEqual(duplicateFallback.exceptions, section.exceptions);
+  assert.deepEqual(duplicateFallback.notices, section.notices);
   const broken = calendar.replace("Fredag 18/12", "Fredag 19/12");
   assert.equal(parse(venue, body, date, { calendar: broken }).sections[0].hours.length, 5);
   const retained = parse(venue, body, "2026-12-24", { prior: section, calendar: broken }).sections[0];
