@@ -12,6 +12,19 @@
       "retainLastGoodOnFailure": true
     }
   ],
+  "bara-badsjo": [
+    {
+      "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/bara-badsjo/avgifter-bara-badsjo/",
+      "title": "Säsongsentré 2027: Bara badsjö",
+      "heading": "Avgifter bad 2027",
+      "prices": true,
+      "rows": "li",
+      "priceRows": "^Entré (?:vuxen:|barn(?::| \\(3–17 år\\):))",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 2
+    }
+  ],
   "bastad-kallbadhuset": [
     {
       "url": "https://hotelskansen.se/spa/kallbadhuset/",
@@ -5878,6 +5891,19 @@
     {
       "url": "https://www.sunnesommarland.se/oppettider-och-priser/",
       "title": "Biljetter och priser"
+    }
+  ],
+  "svedala-friluftsbad": [
+    {
+      "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/svedala-friluftsbad/avgifter-svedala-friluftsbad/",
+      "title": "Säsongsentré 2027: Svedala friluftsbad",
+      "heading": "Avgifter bad 2027",
+      "prices": true,
+      "rows": "li",
+      "priceRows": "^Entré (?:vuxen:|barn(?::| \\(3–17 år\\):))",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 2
     }
   ],
   "svegsbadet": [
