@@ -59,6 +59,7 @@ import { alvstrandenNewYearClosure, collectOstersundTickets } from "./swedish-sp
 import { hagabadetHours } from "./hagabadet-hours.mjs";
 import { collectKalkPublicBookings } from "./kalk-spa-booking.mjs";
 import { collectOresundSpaVisit } from "./oresund-spa-visit.mjs";
+import { brosarpHoliday } from "./brosarp-holiday.mjs";
 import { namdoSeason } from "./namdo-sauna-season.mjs";
 import { upperHouseMaintenance } from "./upper-house-maintenance.mjs";
 import { gallivareHoliday } from "./gallivare-holiday-hours.mjs";
@@ -18002,6 +18003,11 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
       : venue.format === "tanumHorisontHours"
         ? tanumHorisontHours(published, venue, source, today, supportingPage, specialHours)
         : parsers[venue.format](published, venue, source, today, supportingPage, previousSection));
+  if (venue.id === "brosarps-gastgifveri-spa" && !missingOptionalHours) {
+    // Weekend product options overlap. Do not mark the weekend closed
+    // or combine discrete choices into one continuous booking window.
+    Object.assign(timetable, brosarpHoliday(supportingPage, today, previousSection), { datedOnly: true });
+  }
   if (venue.id === "namdo-langvik-bastu" && !missingOptionalHours) {
     timetable.closure = namdoSeason(published, source, today);
   }

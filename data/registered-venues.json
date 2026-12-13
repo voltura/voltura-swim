@@ -55558,6 +55558,52 @@
   },
   {
     "id": "brosarps-gastgifveri-spa",
+    "hoursCalendarUrl": "https://www.gastis.se/kontakt-oppettider",
+    "visitPages": [
+      {
+        "url": "https://www.gastis.se/spa",
+        "title": "Spaentré utan måltid på helgen",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.gastis.se/spa\"]) #comp-lcjopl4u p",
+        "requiredText": "^LÖRDAGAR & SÖNDAGAR$",
+        "rules": [
+          {
+            "pattern": "^10:00-13:00, 11:00-14:00 eller 12:00-15:00 - 495 kr$",
+            "text": "Lördag och söndag: välj 10.00–13.00, 11.00–14.00 eller 12.00–15.00, 495 kr per person."
+          },
+          {
+            "pattern": "^15:00-18:00 - 595 kr$",
+            "text": "Lördag och söndag: spaentré 15.00–18.00, 595 kr per person."
+          }
+        ]
+      },
+      {
+        "url": "https://www.gastis.se/spa",
+        "title": "Familjespa 4–5 januari 2027",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.gastis.se/spa\"]) #comp-lcjp0zns p",
+        "requiredText": "^jullovet; 4 & 5 januari 2027$",
+        "validTo": "2027-01-05",
+        "rules": [
+          {
+            "lineCount": 7,
+            "pattern": "^09:00-11:30\\s+09:30-12:00\\s+10:00-12:30\\s+10:30-13:00$",
+            "text": "Familjespa 4 och 5 januari: välj ett pass 09.00–11.30, 09.30–12.00, 10.00–12.30 eller 10.30–13.00."
+          },
+          {
+            "lineCount": 3,
+            "pattern": "^Barn 4-11 år - 225kr\\s+Barn över 11 år och vuxna - 395kr$",
+            "text": "Familjespa 4 och 5 januari kostar 225 kr för barn 4–11 år och 395 kr för äldre barn och vuxna."
+          }
+        ]
+      }
+    ],
+    "poolTemperatures": {
+      "url": "https://www.gastis.se/spa",
+      "selector": "html:has(head link[rel=canonical][href=\"https://www.gastis.se/spa\"]) #comp-laeemtri p",
+      "prefixes": {
+        "Bubbelpool inomhus": "Bubbelpool inomhus, ca "
+      },
+      "splitLineBreaks": true
+    },
     "spaAmenityPages": [
       {
         "url": "https://www.gastis.se/spa",
@@ -55573,7 +55619,7 @@
     "municipalityCode": "1270",
     "format": "spaDayHours",
     "url": "https://www.gastis.se/spa",
-    "environment": "outdoor",
+    "environment": "mixed",
     "district": "Brösarp",
     "address": "Albovägen 21",
     "location": [
@@ -55602,6 +55648,10 @@
         "kind": "leisure",
         "quantity": 2,
         "temperatureApproximate": 39
+      },
+      {
+        "name": "Bubbelpool inomhus",
+        "kind": "leisure"
       }
     ],
     "amenities": [
@@ -55618,7 +55668,7 @@
       "notes": [
         "Spaentré bokas separat. De publicerade tiderna gäller entré utan måltid. Dagspapaket har egna tider.",
         "Barn under 4 år får inte vistas i spaet. Efter kl. 14.00 är åldersgränsen 12 år. Se särskilda familjetider på spats webbplats.",
-        "Spaentré utan måltid kostar 395–450 kr måndag–torsdag och 475–525 kr fredag. Ingen spaentré lördag–söndag publicerad.",
+        "Spaentré utan måltid kostar 395–450 kr måndag–torsdag och 475–525 kr fredag.",
         "Inomhus finns en bubbelpool på cirka 37–38 °C. Badrock, handduk och tofflor ingår vid bokad spaentré."
       ],
       "links": [
@@ -55647,12 +55697,13 @@
     ],
     "spaDayHours": {
       "selector": "#comp-lcjo8gpc, #comp-lcjopl4u",
+      "match": "ENTRÉ TILL SPA",
+      "publicBooking": true,
       "seasons": [
         {
           "from": "01-01",
           "to": "12-31",
           "heading": "ENTRÉ TILL SPA",
-          "closedUnlistedDays": true,
           "week": [
             {
               "from": 0,
