@@ -4404,6 +4404,7 @@
         "url": "https://www.haparanda.se/fritid-och-kultur/idrott-och-motion/idrottsplatser-och-lokaler/aspenhallen/simhallen",
         "title": "Badregler på Haparanda simhall",
         "rules": [
+        {"selector":"main li, main p","pattern":"Endast kort- eller Swishbetalning accepteras","text":"Betala med kort eller Swish."},
           {
             "selector": "main li, main p",
             "pattern": "^För att bada ensam ska man vara minst 12 år och ha simborgarmärke eller uppvisa intyg om simkunnighet från idrottslärare[.]$",
@@ -8120,6 +8121,7 @@
       "email": "simhallen.amal@saffle.se"
     },
     "pools": [
+      {"name":"Bubbelpool","kind":"leisure","temperature":[34,34],"temperatureSource":{"url":"https://amal.se/uppleva-och-gora/idrott-friluftsliv-och-lek/simhall/om-anlaggningen","checkedAt":"2026-12-13T11:28:00Z"}},
       {
         "name": "25-metersbassäng",
         "length": 25,
@@ -31117,7 +31119,7 @@
         "heading": "Tillgänglighet på Filborna arena",
         "pattern": "Du kan duscha avskilt på vår anpassade toalett eller i badets multiomklädningsrum\\.",
         "text": "Avskild dusch finns på den anpassade toaletten och i badets multiomklädningsrum."
-      }]
+      }, {"heading":"Tillgänglighet på Filborna arena","pattern":"Anpassad parkering hittar du inom 25 meter ifrån entrén.*Entrédörren saknar automatisk dörröppnare","text":"Anpassad parkering inom 25 meter från entrén. Entrédörren saknar automatisk öppnare."}, {"heading":"Tillgänglighet på Filborna arena","pattern":"Alla våra omklädningsrum och duschrum är utan trösklar och hinder","text":"Omklädningsrum och duschar saknar trösklar."}, {"heading":"Tillgänglighet på Filborna arena","pattern":"Multibassäng finns med höj- och sänkbar botten","text":"Multibassängen har höj- och sänkbar botten."}]
     }],
     "name": "Filborna Arena",
     "municipalityCode": "1283",
