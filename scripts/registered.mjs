@@ -18,6 +18,7 @@ import { createHash } from "node:crypto";
 import { registeredSources } from "./registered-sources.mjs";
 import { forgetMaryhillPropertyHours, parseMaryhillDayPass } from "./maryhill-day-pass.mjs";
 import { collectOasenMemberSchedule } from "./oasen-kungsholmen-member-schedule.mjs";
+import { collectDuvaFamilySwim } from "./swedish-duva-family-swim.mjs";
 import { load } from "cheerio";
 import { collectGoteborgAccessibility, goteborgContact, goteborgPoolDetails } from "./goteborg-pools.mjs";
 import { applyAccessibilityGuide, sitevisionAccessibility } from "./municipal-accessibility.mjs";
@@ -20771,6 +20772,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           await refreshRegisteredVisitPages(facility.sections[0], previousSection, venue.visitPages, fetchOfficial, trySource, today);
         }
         await collectHydrotrimDropInPrice(facility.sections[0], previousSection, fetchOfficial, trySource);
+      }
+      if (venue.id === "duva-pool-motion" && facility?.sections[0]) {
+        await collectDuvaFamilySwim(facility.sections[0], previousSection, fetchOfficial, trySource, stamp, today);
       }
       results[index] = facility;
       if (facility && venue.photoSources) {
