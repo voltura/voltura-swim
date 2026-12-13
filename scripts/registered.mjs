@@ -15226,6 +15226,7 @@ function parseOrmobadet($, _venue, source, today) {
   const end = rows.findIndex((row, index) => index > start && /^Avgifter$/iu.test(row));
   if (start < 0 || end < 0) throw new Error("Missing Örmobadet summer schedule");
   const year = Number(rows[start].slice(-4));
+  if (today.slice(0, 4) !== String(year)) return { datedOnly: true };
   const calendar = new Map();
   const specificDates = [];
   let weeks = [];
@@ -15262,7 +15263,7 @@ function parseOrmobadet($, _venue, source, today) {
   const last = sorted.at(-1);
   if (!first || !last || ![...calendar.values()].some(day => day.length)) throw new Error("Empty Örmobadet summer schedule");
   if (today < first || today > last) {
-    const dates = today < first ? { to: addDays(first, -1) } : { from: addDays(last, 1) };
+    const dates = today < first ? { to: addDays(first, -1) } : { from: addDays(last, 1), to: year + "-12-31" };
     return { closure: { ...dates, text: "Stängt för säsongen", url: source.url } };
   }
   const swim = makeGroup({ label: "Bassäng", kind: "swim" }, emptyWeek(), source);
@@ -18858,7 +18859,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   } : undefined);
   const seasonal = ["summer", "seasonNotice", "factsOnly", "wineryHotelGuestPool", "ursandSeason", "jokkmokkSummer", "overkalixSummer", "arildSummer", "lyckseleKristineberg", "kalarneTerms", "ratansSeason", "oasenKungsholmen", "sturebadetDayPass", "almungeEvents", "alvstrandenNewYear", "clarionOstersundTickets", "kalkSpaPublicBookings", "aquaBarnFamily"].includes(venue.format);
   const scheduleMayBeUnpublished = ["raaKallbadhus", "stromstadKallbadhus"].includes(venue.format) || (venue.id === halmstadSimhallsbadetId && today >= halmstadClosureFrom) || Boolean(venue.spaDayHours?.reviewedThrough) || venue.format === "datedCampRipanSpa"
-    || ["datedHjortvikenPass", "datedPiteOutdoor", "datedMarieviksbadet", "vastervikResort", "solvikenPool", "blackstadPool", "summerHalf", "datedBergsjoSwim", "datedHasselaSwim", "datedHasselabadetSummer", "datedVargardaWeek", "datedTangaSeason", "datedNossebroHours", "datedVitaSandarsPool", "hindasgardenHours", "datedStodeSummer", "datedObbolabadet", "datedSkultunabadet", "datedDrottninghogsbadet", "datedVisbySummerPools", "datedDayVisitorPool"].includes(venue.format);
+    || ["datedHjortvikenPass", "datedPiteOutdoor", "datedMarieviksbadet", "vastervikResort", "solvikenPool", "blackstadPool", "summerHalf", "datedBergsjoSwim", "datedHasselaSwim", "datedHasselabadetSummer", "datedVargardaWeek", "datedTangaSeason", "datedNossebroHours", "datedVitaSandarsPool", "hindasgardenHours", "datedStodeSummer", "datedObbolabadet", "datedSkultunabadet", "datedDrottninghogsbadet", "datedOrmobadet", "datedVisbySummerPools", "datedDayVisitorPool"].includes(venue.format);
   if (((seasonal || scheduleMayBeUnpublished) && !hours.length || missingOptionalHours) && !closure) source.checkedAt = "";
   const datedOnly = venue.format.startsWith("dated") || scheduleMayBeUnpublished || timetable.datedOnly === true;
   if (!seasonal && !scheduleMayBeUnpublished && !missingOptionalHours && !closure && (!hours.some(group => group.kind === "swim") ||
@@ -19314,6 +19315,13 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       // Remove only the two obsolete, unbounded closure fingerprints. A
       // source failure must still preserve verified dated closures.
       const legacy = fallback?.sections[0]?.closure;
+      // Earlier Örmobadet editions omitted the end of their off-season closure.
+      // Bound that exact legacy record even when today’s fetch is unavailable.
+      if (venue.format === "datedOrmobadet" && legacy?.from && !legacy.to &&
+          legacy.text === "Stängt för säsongen" && legacy.url === venue.hoursUrl) {
+        const [section] = fallback.sections;
+        fallback = { ...fallback, sections: [{ ...section, closure: { ...legacy, to: legacy.from.slice(0, 4) + "-12-31" } }] };
+      }
       if (legacy && !legacy.from && !legacy.to && (
         (["frenningebadet", "ostra-farsbadet"].includes(venue.id) && legacy.url === venue.factsUrl &&
           /^Stängt för renovering\. Planerad öppning säsongen 20\d{2}\.$/u.test(legacy.text)) ||

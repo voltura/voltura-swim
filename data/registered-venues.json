@@ -6374,10 +6374,12 @@
       {
         "name": "Lilla bassängen",
         "kind": "leisure",
-        "length": 12.5
+        "length": 12.5,
+        "depth": [0.9, 0.9]
       }
     ],
     "visit": {
+      "notes": ["Barn under 10 år måste ha sällskap av en vuxen. Bad sker på egen risk."],
       "links": [
         {
           "title": "Entrépriser",
@@ -26759,7 +26761,7 @@
     "location": [56.686272, 16.481628],
     "contact": { "phone": "0485-357 00", "email": "info@kcsaxnas.se" },
     "pools": [
-      { "name": "Stora bassängen", "kind": "leisure" },
+      { "name": "Stora bassängen", "kind": "leisure", "length": 25, "width": 12, "depth": [1.4, 1.4] },
       { "name": "Barnbassäng", "kind": "leisure" }
     ],
     "photoSources": [{
@@ -26778,7 +26780,7 @@
       ]
     }],
     "visit": {
-      "notes": ["Dagsbesökare kan köpa badbiljett. Säsongens tidigaste öppning kan bero på vädret.", "Den vedeldade bastun ligger vid stranden och bokas separat i campingens reception."],
+      "notes": ["Dagsbesökare kan köpa badbiljett. Säsongens tidigaste öppning kan bero på vädret. Barnpoolen är grund och båda poolernas temperatur varierar.", "Den vedeldade bastun ligger vid stranden och bokas separat i campingens reception."],
       "links": [
         { "title": "Badentré", "url": "https://kcsaxnas.se/sydpoolen/entrpriser-sydpoolen" },
         { "title": "Bastubokning", "url": "https://kcsaxnas.se/sydpoolen/bastu" }
@@ -35656,11 +35658,11 @@
     "environment": "outdoor",
     "contact": { "phone": "0485-827 00", "email": "info@lundegard.se" },
     "pools": [
-      { "name": "Beachpoolen", "kind": "leisure", "length": 30 },
+      { "name": "Beachpoolen", "kind": "leisure", "length": 30, "width": 12.5 },
       { "name": "Barnpoolerna", "kind": "leisure", "quantity": 2 }
     ],
     "visit": {
-      "notes": ["Säsongsöppet. Dagsentré säljs för besökare även utan campingboende. Kontrollera årets säsongsdatum med Lundegård."],
+      "notes": ["Säsongsöppet. Dagsentré säljs för besökare även utan campingboende. Kontrollera årets säsongsdatum med Lundegård.", "Stora poolens ordinarie baddjup är 1,4 m med en separat grund strandkant. Barn upp till 12 år badar i målsmans sällskap. Från 12 år krävs simkunnighet för att bada på egen hand."],
       "links": [{ "title": "Poolens entré och öppettider", "url": "https://lundegard.se/aktiviteter/beachpoolen/" }]
     },
     "photoSources": [{
@@ -43757,6 +43759,13 @@
   },
   {
     "id": "vingakersbadet",
+    "visitPages": [{
+      "url": "https://vingaker.se/kultur--fritid/vingakersbadet",
+      "title": "Planerad öppning efter renoveringen",
+      "selector": "main p:contains('Öppning är planerad till början av mars 2027')",
+      "validTo": "2027-03-15",
+      "rules": [{ "pattern": "Öppning är planerad till början av mars 2027", "text": "Badhuset planerar att öppna i början av mars 2027. Exakt datum är inte bekräftat." }]
+    }],
     "closureUnavailableAmenities": ["hotTub"],
     "amenitiesPages": [{
       "url": "https://vingaker.se/kultur--fritid/vingakersbadet",
@@ -53606,6 +53615,12 @@
   },
   {
     "id": "obie-spa-goteborg",
+    "amenitiesPage": {
+      "url": "https://obiespa.se/om-oss",
+      "selector": ".block-block__inner p:contains('Vi har även en bar där man kan beställa')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "Vi har även en bar där man kan beställa allt från bowls, smoothies, pinsa-pizzor och mindre tilltugg" }
+    },
     "spaAmenityPages": [
       {
         "url": "https://obiespa.se/om-oss",

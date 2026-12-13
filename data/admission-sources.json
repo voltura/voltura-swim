@@ -830,7 +830,13 @@
   "brandbergsbadet": [
     {
       "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/badplatser/",
-      "title": "Fri entré och badinformation"
+      "title": "Fri entré och badinformation",
+      "heading": "Brandbergsbadet – utomhusbassäng",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^Pris: Gratis[.]?$",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true
     }
   ],
   "bredangsbadet": [
@@ -1148,7 +1154,16 @@
   "drottninghogsbadet": [
     {
       "url": "https://helsingborgshem.se/artikel/drottninghogsbadet",
-      "title": "Priser och badentré"
+      "title": "Badentré 2026",
+      "selector": "p:contains(\"Entréavgift (dagsbiljett)\")",
+      "match": "Entréavgift (dagsbiljett)",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Barn 3[-–]17 år|18 år och uppåt): \\d+ kronor$",
+      "requiredPriceRows": 2,
+      "validFrom": "2026-05-01",
+      "validTo": "2026-12-31"
     }
   ],
   "dufweholms-herrgard-rosenbadet": [
@@ -4255,6 +4270,21 @@
       "title": "Fullständig badprislista"
     }
   ],
+  "ormobadet": [
+    {
+      "url": "https://www.laget.se/KongaSK/Page/259486",
+      "title": "Badentré 2026",
+      "selector": ".box:has(> .box__heading:contains(\"Örmobadet\")) > .customContent",
+      "match": "Öppettider 2026",
+      "rows": ".customContent",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:0[-–]15 år Gratis|Fr[.]o[.]m[.] 16 år \\d+ kr|Säsongskort \\d+ kr)$",
+      "requiredPriceRows": 3,
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    }
+  ],
   "ornahallens-halsocenter": [
     {
       "url": "https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter/priser",
@@ -6483,7 +6513,13 @@
   "vingakersbadet": [
     {
       "url": "https://vingaker.se/kultur--fritid/vingakersbadet",
-      "title": "Priser och badentré"
+      "title": "Kommunens prislista (badet är stängt)",
+      "heading": "Dagsbiljett",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^(?:Vuxen|Ungdom|Barn|Senior)",
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
     }
   ],
   "virda-bad-och-sportcenter": [
