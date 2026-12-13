@@ -21,6 +21,7 @@ import { interbookPoolContact, pdfReceptionContact, receptionContact } from "./r
 import { medleyHours } from "./medley.mjs";
 import { extractText } from "unpdf";
 import { fetchCampRipanHours, parseCampRipanSpaHours } from "./camp-ripan-spa-hours.mjs";
+import { parseSkansenOlandRelax } from "./skansen-oland-relax.mjs";
 import geography from "../data/sweden-geography.json" with { type: "json" };
 import venues from "../data/registered-venues.json" with { type: "json" };
 import { addDays, holidayDates, hoursFor, localClock, weekday } from "../src/availability.ts";
@@ -17861,6 +17862,7 @@ const parsers = {
   hotelSkansenSpa: parseHotelSkansenSpa,
   raaKallbadhus: parseRaaKallbadhus,
   datedCampRipanSpa: parseCampRipanSpaHours,
+  skansenOlandRelax: parseSkansenOlandRelax,
   palsjobaden: parsePalsjobaden,
   bastadKallbadhuset: parseBastadKallbadhuset,
   ronnebyGardenSpa: parseRonnebyGardenSpa,
@@ -18027,7 +18029,8 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   if (((seasonal || scheduleMayBeUnpublished) && !hours.length || missingOptionalHours) && !closure) source.checkedAt = "";
   const datedOnly = venue.format.startsWith("dated") || scheduleMayBeUnpublished || timetable.datedOnly === true;
   if (!seasonal && !scheduleMayBeUnpublished && !missingOptionalHours && !closure && (!hours.some(group => group.kind === "swim") ||
-    !datedOnly && hours.some(group => group.week.some(value => value === null)))) {
+    !datedOnly && hours.some(group => !(timetable.entryHoursMayBeUnknown && group.kind === "entry") &&
+      group.week.some(value => value === null)))) {
     throw new Error("Incomplete opening hours");
   }
   const irregular = specialHours && !["datedArenaSkovde", "brahogsbadetIndoor", "datedVictoriabadet", "orkelljungaPool", "farilaSwim", "moraSwim", "boxholmSwim", "ribersborgBath", "tanumHorisontHours"].includes(venue.format)

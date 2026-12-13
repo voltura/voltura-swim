@@ -55006,7 +55006,10 @@
     "name": "Hotel Skansen Spa",
     "operator": "Hotel Skansen",
     "municipalityCode": "0840",
-    "format": "factsOnly",
+    "format": "skansenOlandRelax",
+    "hoursUrl": "https://www.hotelskansen.com/spa/oppettider-spa/",
+    "hoursCalendarUrl": "https://www.hotelskansen.com/spa/dagspa/",
+    "groups": [{ "label": "Relaxavdelning", "kind": "swim" }],
     "url": "https://www.hotelskansen.com/spa/dagspa/",
     "factsUrl": "https://www.hotelskansen.com/spa/",
     "requiredText": "Vad är dagspa?",
@@ -55039,7 +55042,7 @@
     ],
     "visit": {
       "notes": [
-        "Dagspa kan bokas utan övernattning. Utomhuspoolen hålls uppvärmd året om."
+        "Dagspa kan bokas utan övernattning. Förbokning rekommenderas. Utomhuspoolen hålls uppvärmd året om."
       ],
       "links": [
         {
