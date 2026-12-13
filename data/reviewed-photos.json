@@ -714,6 +714,18 @@
       "source": "https://commons.wikimedia.org/wiki/File:Huvudstabadet_juni_2020.jpg",
       "publisher": "Holger.Ellgaard / Wikimedia Commons, CC BY-SA 4.0",
       "caption": "Gräsytan och bassängen på Huvudstabadet, 2020"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Huvudstabadet_2008.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Huvudstabadet_2008.jpg",
+      "publisher": "Holger.Ellgaard / Wikimedia Commons",
+      "credit": "Holger.Ellgaard; färgjustering Tommy Kronkvist",
+      "caption": "50-metersbassängen på Huvudstabadet, 2008",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
     }
   ],
   "medley-munktellbadet": [
