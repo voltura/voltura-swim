@@ -3,6 +3,7 @@ import { ornahallenId, refreshOrnahallenChristmas } from "./ornahallen-christmas
 import { orkelljungaFormat, orkelljungaHolidayRelevant, parseOrkelljungaPool, retainedOrkelljungaHoliday } from "./orkelljunga-terms.mjs";
 import { arvidsjaurHoliday } from "./arvidsjaur-holiday.mjs";
 import { almhultNextWeek } from "./almhult-limepark.mjs";
+import { osterasChristmas } from "./osteras-christmas.mjs";
 import { weekdays, weekdayStart, months, bookingHidden, minutes, clockRanges, dateOf, lines, heading, addOverride, combineSwimWindows, weeklyCell, publicHolidays, emptyWeek, makeGroup, poolHoursWithin, fullClock, isoWeekStart, eslovClock } from "./swedish-timetable.mjs";
 import { parseSeason, parseSatraBrunnSwim, parseSpaDayHours, parseMoraHotelSpa, parseHallstabergetSpa, parseStrawberrySpaHours, parseArlandaPool, parseElementsSundsvall, parseSanktJorgenPoolClub, parseVanaSpa, parseElementsGoteborg, parseHotelSkansenSpa, parseElementsUmea, parseElementsStockholm, parseRonnebyGardenSpa } from "./swedish-spa-season.mjs";
 import { listedAdmission, municipalExceptions, rimboHolidayNotice, rimboRestrictedHolidayNotice } from "./municipal-exceptions.mjs";
@@ -4174,6 +4175,14 @@ function parseOsterasbadet($, venue, source, today) {
         if (earlier) exceptions.push({ ...ref, cap: minutes(earlier[1], earlier[2]) });
         else if (intervals !== null) exceptions.push({ ...ref, intervals });
       }
+    }
+    for (const { date, intervals } of osterasChristmas($, today, spec.heading)) {
+      addOverride(exceptions, group, date, intervals);
+    }
+    if (today >= "2026-12-08" && today <= "2026-12-15" &&
+        general.includes("15 december: Hela badet öppnar 14:00")) {
+      addOverride(exceptions, group, "2026-12-15",
+        poolHoursWithin(group.week[1] ?? [], [{ start: 14 * 60, end: 1440 }]));
     }
     return group;
   });
