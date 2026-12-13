@@ -9349,6 +9349,7 @@
     },
     "municipalityCode": "0380",
     "format": "facilityHoursList",
+    "weekendPublicHolidays": true,
     "url": "https://gottsundabadet.se/bad/",
     "hoursUrl": "https://gottsundabadet.se/bad/oppettider/",
     "contactUrl": "https://gottsundabadet.se/om-oss/kontakt/",
@@ -29563,12 +29564,13 @@
     "id": "hagabadet-orebro",
     "amenitiesPage": {
       "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/hagabadet.html",
-      "keys": ["cafe", "sauna", "hotTub", "classes"],
+      "keys": ["cafe", "sauna", "hotTub", "classes", "babysim"],
       "evidence": {
         "cafe": "^Hagabadet har ett café som har samma öppettider som badet",
         "sauna": "^I duschrummen finns både torr- och våtbastu\\.$",
         "hotTub": "^Bubbelpool\\.$",
-        "classes": "^Hagabadet har vattenträning följande dagar och tider:"
+        "classes": "^Hagabadet har vattenträning följande dagar och tider:",
+        "babysim": "^På Hagabadet kan vi erbjuda dig barnsimskola, babysim och minisim[.]"
       }
     },
     "amenitiesPages": [{
@@ -29581,6 +29583,7 @@
     "municipalityCode": "1880",
     "operator": "Örebro kommun",
     "format": "poolScheduleTable",
+    "datedTableModifiedMeta": "rek:moddate",
     "url": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar/hagabadet.html",
     "directory": "https://www.orebro.se/kultur--fritid/fritid--aktiviteter/badanlaggningar.html",
     "address": "Vaktelvägen 2",
@@ -29603,12 +29606,14 @@
     "groups": [
       {
         "column": "^Simhall$",
+        "datedColumn": "^Simhall och reception$",
         "label": "Simhall",
         "kind": "swim",
         "poolKind": "lap"
       },
       {
         "column": "^Reception$",
+        "datedColumn": "^Simhall och reception$",
         "label": "Reception",
         "kind": "entry"
       },

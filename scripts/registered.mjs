@@ -6155,16 +6155,26 @@ function parseGullmarsborgHours($, venue, source, today) {
 function parsePoolScheduleTable($, venue, source, today, _supportingPage, previousSection) {
   const tables = $("main table").filter((_, node) => {
     const header = tableRows($, node)[0] ?? [];
-    return header[0] === "Dag" && venue.groups.every(spec => header.some(label => new RegExp(spec.column, "iu").test(label)));
+    const dated = venue.datedTableModifiedMeta && !header.includes("Reception") && header.includes("Simhall och reception");
+    return header[0] === "Dag" && venue.groups.every(spec => header.some(label =>
+      new RegExp((dated && spec.datedColumn) || spec.column, "iu").test(label)));
   }).toArray();
   if (!tables.length) throw new Error("Missing public pool timetable");
   const rowsOf = table => tableRows($, table).slice(1);
   const isPlainDay = label => weekdays.indexOf(normal(label ?? "").toLowerCase()) >= 0;
-  const datedLabel = label => {
+  const edition = venue.datedTableModifiedMeta && $("meta[name='" + venue.datedTableModifiedMeta + "']").attr("content")?.slice(0, 10);
+  const datedLabel = (label, combined) => {
     const match = normal(label ?? "").match(/^(\p{L}+)\s+(\d{1,2})\s+(\p{L}+)/u);
-    return match ? dateOf(`${match[2]} ${match[3]}`, today) : undefined;
+    if (!match) return;
+    if (!combined) return dateOf(`${match[2]} ${match[3]}`, today);
+    if (!/^20\d{2}-\d{2}-\d{2}$/u.test(edition ?? "") || edition > today || !Number.isFinite(Date.parse(edition))) return;
+    const date = dateOf(`${match[2]} ${match[3]}`, edition);
+    if (!date || Math.abs(Date.parse(date) - Date.parse(edition)) > 90 * 86400000 ||
+        weekdays[(new Date(date).getUTCDay() + 6) % 7] !== match[1].toLowerCase()) return;
+    return date;
   };
-  const ordinary = tables.find(table => rowsOf(table).some(([label]) => isPlainDay(label))) ?? tables[0];
+  const ordinary = tables.find(table => rowsOf(table).some(([label]) => isPlainDay(label))) ?? (!venue.datedTableModifiedMeta && tables[0]);
+  if (!ordinary) throw new Error("Missing ordinary pool timetable");
   const header = tableRows($, ordinary)[0];
   const readCell = (spec, cell) => {
     const written = lines($, cell);
@@ -6195,12 +6205,13 @@ function parsePoolScheduleTable($, venue, source, today, _supportingPage, previo
   for (const table of tables) {
     if (table === ordinary) continue;
     const datedHeader = tableRows($, table)[0];
+    const combined = venue.datedTableModifiedMeta && datedHeader.includes("Simhall och reception");
     $(table).find("tbody tr").each((_, row) => {
       const cells = $(row).children("th,td");
-      const date = datedLabel(cells.first().text());
+      const date = datedLabel(cells.first().text(), combined);
       if (!date || date < today) return;
       for (const [index, spec] of venue.groups.entries()) {
-        const column = datedHeader.findIndex(name => new RegExp(spec.column, "iu").test(name));
+        const column = datedHeader.findIndex(name => new RegExp((combined && spec.datedColumn) || spec.column, "iu").test(name));
         if (column < 0) continue;
         const windows = readCell(spec, cells.eq(column));
         const group = hours[index];
@@ -13026,9 +13037,18 @@ function parseOsbySwimmingTabs($, _venue, source, today) {
 function parseFacilityHoursList($, venue, source) {
   const rows = title => heading($, title).next("ul").children("li").toArray().map(node =>
     $(node).children("div").toArray().map(cell => normal($(cell).text())));
+  const weekendHoliday = /^Lör- sön- och helgdag$/iu;
+  const publicWindows = [];
   const hours = venue.groups.map(spec => {
-    const week = parseWeek(rows(spec.heading).map(([label, range]) =>
-      label.replace(/\([^)]*\)/gu, "").replace(/^Lör- sön- och helgdag$/iu, "Lördag och söndag") + " " + range));
+    const timetable = rows(spec.heading);
+    if (venue.weekendPublicHolidays) {
+      const explicit = timetable.filter(([label]) => weekendHoliday.test(label));
+      const windows = explicit.length === 1 && clockRanges(fullClock(explicit[0][1] ?? ""));
+      if (!windows || windows.length !== 1) throw new Error("Missing source-backed public holiday clock for " + spec.label);
+      publicWindows.push(windows[0]);
+    }
+    const week = parseWeek(timetable.map(([label, range]) =>
+      label.replace(/\([^)]*\)/gu, "").replace(weekendHoliday, "Lördag och söndag") + " " + range));
     return makeGroup(spec, week, source);
   });
   const holidays = rows("^Avvikelser från ovanstående tider$").flatMap(([name, time]) => {
@@ -13036,6 +13056,16 @@ function parseFacilityHoursList($, venue, source) {
     if (cap) return [{ name, kind: "cap", end: minutes(cap[1], cap[2]) }];
     return /^Stängt$/iu.test(time) ? [{ name, kind: "closed" }] : [];
   });
+  if (venue.weekendPublicHolidays) {
+    const [{ start, end }] = publicWindows;
+    if (publicWindows.some(window => window.start !== start || window.end !== end) ||
+        hours.some(group => group.week.some(day => day?.length !== 1 || day[0].start > start || day[0].end < end))) {
+      throw new Error("Conflicting public holiday clock or no safe shared cap");
+    }
+    for (const name of publicHolidays) {
+      if (!holidays.some(rule => rule.name.toLowerCase() === name)) holidays.push({ name, kind: "cap", start, end });
+    }
+  }
   return { hours, holidays };
 }
 
