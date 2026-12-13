@@ -1741,6 +1741,19 @@ function parseOsmo($, source, today) {
     .first().attr("datetime")?.slice(0, 10);
   const hours = [group, laps];
   if (!updated || !Number.isFinite(Date.parse(updated))) return { hours, exceptions };
+  const noticeText = "På söndag 13 december är simhallen stängd med anledning av den årliga simtävlingen Ösmo Race.";
+  const raceDay = "2026-12-13";
+  const exactPath = "/uppleva/se--gora/osmo-simhall";
+  const canonical = $('link[rel="canonical"]').attr("href");
+  const notices = [];
+  if (source.url === "https://nynashamn.se" + exactPath &&
+      (canonical === exactPath || canonical === source.url) &&
+      updated >= "2026-12-06" && updated <= raceDay && today <= raceDay &&
+      $('h1').length === 1 && normal($('h1').text()) === "Ösmo simhall" &&
+      $('p').filter((_, node) => normal($(node).text()) === noticeText).length === 1) {
+    for (const program of hours) addOverride(exceptions, program, raceDay, []);
+    notices.push({ from: raceDay, to: raceDay, text: noticeText, url: source.url });
+  }
   const season = normal(holiday.text()).match(/(\d{1,2} december)\s*[-–]\s*(\d{1,2} januari)/iu);
   const decemberYear = Number(updated.slice(0, 4)) - Number(updated.slice(5, 7) === "01");
   const from = season && dateOf(season[1], updated, decemberYear);
@@ -1767,7 +1780,7 @@ function parseOsmo($, source, today) {
       addHoliday(date, times);
     }
   }
-  return { hours, exceptions };
+  return { hours, exceptions, notices };
 }
 
 function molndalWeek($, pattern, select = row => clockRanges(row)) {

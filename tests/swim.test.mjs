@@ -1339,6 +1339,23 @@ test("Ösmo holiday hours distinguish children’s play, lap lanes and weekend s
   assert.deepEqual(parse("2027-12-21").exceptions, []);
 });
 
+test("Ösmo Race closes both swimming programmes on only the verified day", async () => {
+  const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
+  const venue = registry.find(item => item.id === "osmo-simhall");
+  const page = '<link rel="canonical" href="/uppleva/se--gora/osmo-simhall"><h1>Ösmo simhall</h1>' +
+    '<p>På söndag 13 december är simhallen stängd med anledning av den årliga simtävlingen Ösmo Race.</p>' +
+    '<h3>Ordinarie öppettider</h3><p>Måndag<br>14.30-20.00 Motionssim<br>Tisdag<br>14.30-17.00 Allmänhetens bad<br>Onsdag<br>14.00-19.00 Allmänheten<br>Torsdag<br>Stängt<br>Fredag<br>13.15-18.00 Allmänheten<br>Lördag och söndag<br>11.00-15.00 Allmänheten</p>' +
+    '<p>Sidan senast ändrad: <time datetime="2026-12-09T09:23:43+01:00">2026-12-09</time></p>';
+  const parse = (html, day) => parseRegistered(venue, html, undefined, day, day + "T07:00:00Z").sections[0];
+  const closed = parse(page, "2026-12-13");
+  assert.deepEqual(closed.exceptions.map(x => [x.from, x.label, x.intervals]), [
+    ["2026-12-13", "Simhall", []], ["2026-12-13", "Motionssim", []],
+  ]);
+  assert.equal(closed.notices.some(x => x.from === "2026-12-13" && x.text.includes("Ösmo Race")), true);
+  assert.deepEqual(parse(page, "2026-12-14").exceptions, []);
+  assert.deepEqual(parse(page.replace("2026-12-09", "2025-12-09"), "2026-12-13").exceptions, []);
+});
+
 test("Sigtuna Fritidscenter limits lap lanes and applies published holiday adult evenings", async () => {
   const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
   const venue = registry.find(item => item.id === "sigtuna-fritidscenter");
