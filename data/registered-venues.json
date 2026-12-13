@@ -2738,6 +2738,31 @@
   },
   {
     "id": "mellanselsbadet",
+    "visitPages": [
+      {
+        "url": "https://mellansel.se/badet/",
+        "title": "Rutschkanor, lekpark och tillsyn",
+        "selector": "main h1",
+        "requiredText": "^Mellanselsbadet$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "Tre rutschkanor finns, en till varje pool[.] Den längsta banan är 26 meter[.]",
+            "text": "Det finns en rutschbana till varje bassäng. Den längsta är 26 meter."
+          },
+          {
+            "selector": "main p",
+            "pattern": "lekpark som är anpassad för barn i åldrarna 3\\s*[–-]\\s*12 år",
+            "text": "Lekparken vid plaskpoolen är anpassad för barn mellan 3 och 12 år."
+          },
+          {
+            "selector": "main li",
+            "pattern": "Barn under 12 år måste oavsett simkunnighet alltid ha sällskap av myndig person",
+            "text": "Barn under 12 år behöver sällskap av en vuxen, oavsett simkunnighet."
+          }
+        ]
+      }
+    ],
     "name": "Mellanselsbadet",
     "municipalityCode": "2284",
     "operator": "Mellansels IF",
@@ -27969,17 +27994,6 @@
   },
   {
     "id": "sydpoolen-saxnas",
-    "amenitiesPage": {
-      "url": "https://kcsaxnas.se/sydpoolen/bastu",
-      "keys": ["sauna"],
-      "evidence": { "sauna": "Vid stranden hittar du vår vedeldade bastu" }
-    },
-    "amenitiesPages": [{
-      "url": "https://kcsaxnas.se/sydpoolen/oppettider",
-      "selector": "p:contains('Under sommarsäsongen håller vår poolbar')",
-      "keys": ["cafe"],
-      "evidence": { "cafe": "^Under sommarsäsongen håller vår poolbar öppet varje dag.*dryck, glass eller något att äta mellan svalkande dopp" }
-    }],
     "name": "Sydpoolen Saxnäs",
     "municipalityCode": "0840",
     "operator": "KronoCamping Saxnäs",

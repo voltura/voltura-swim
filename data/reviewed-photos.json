@@ -14441,5 +14441,65 @@
       },
       "cover": false
     }
+  ],
+  "sydpoolen-saxnas": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Plov%C3%A1rna,_S%C3%A4xnas,_S%C3%B6dra_Saxn%C3%A4sv%C3%A4gen,_F%C3%A4rjestaden,_%C3%96land.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Plov%C3%A1rna,_S%C3%A4xnas,_S%C3%B6dra_Saxn%C3%A4sv%C3%A4gen,_F%C3%A4rjestaden,_%C3%96land.jpg/960px-Plov%C3%A1rna,_S%C3%A4xnas,_S%C3%B6dra_Saxn%C3%A4sv%C3%A4gen,_F%C3%A4rjestaden,_%C3%96land.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Plov%C3%A1rna,_S%C3%A4xnas,_S%C3%B6dra_Saxn%C3%A4sv%C3%A4gen,_F%C3%A4rjestaden,_%C3%96land.jpg",
+      "publisher": "Wikimedia Commons",
+      "caption": "Sydpoolen på Saxnäs, juli 2023",
+      "credit": "Fry72 (Karel Frydrýšek)",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "landbadet-uddevalla": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Landbadet%2C_Uddevalla.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Landbadet%2C_Uddevalla.jpg/960px-Landbadet%2C_Uddevalla.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Landbadet,_Uddevalla.jpg",
+      "publisher": "Wikimedia Commons",
+      "caption": "Landbadet i Uddevalla, juli 2017",
+      "credit": "Mikael Häggström",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": false
+    }
+  ],
+  "alidebergsbadet": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Alidebergsbadet_-_20250614_-_13.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Alidebergsbadet_-_20250614_-_13.jpg/960px-Alidebergsbadet_-_20250614_-_13.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Alidebergsbadet_-_20250614_-_13.jpg",
+      "publisher": "Wikimedia Commons",
+      "caption": "50-metersbassängen på Alidebergsbadet, juni 2025",
+      "credit": "AleWi",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "hagerstensbadet": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/H%C3%A4gerstensbadet.JPG",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/H%C3%A4gerstensbadet.JPG/960px-H%C3%A4gerstensbadet.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:H%C3%A4gerstensbadet.JPG",
+      "publisher": "Wikimedia Commons",
+      "caption": "Hägerstensbadets stora utomhusbassäng, juni 2010 (arkivbild)",
+      "credit": "Johan Fredriksson",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
   ]
 }
