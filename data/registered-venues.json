@@ -1669,6 +1669,42 @@
   },
   {
     "id": "timra-simhall",
+    "poolTemperatures": {
+      "url": "https://www.timra.se/simhall",
+      "selector": "p:contains(\"utbildad instruktör i lilla multibassängen\")",
+      "splitSentences": true,
+      "prefixes": {
+        "Lilla multibassängen": "Temperaturen är "
+      }
+    },
+    "visitPages": [
+      {
+        "url": "https://www.timra.se/simhall",
+        "title": "Tillträde till relaxen",
+        "selector": "h1",
+        "requiredText": "^Timrå simhall$",
+        "rules": [
+          {
+            "selector": "li",
+            "pattern": "Relax ingår i badpriset, mån\\s*[-–]\\s*fre 18 års åldersgräns, helger barn med vuxen[.]",
+            "text": "Relax ingår i badentrén. På vardagar är åldersgränsen 18 år; på helger får barn följa med en vuxen."
+          }
+        ]
+      },
+      {
+        "url": "https://www.timra.se/simhall",
+        "title": "Privat bokning av relaxen 18 december",
+        "selector": "p:contains(Relaxen bokad)",
+        "requiredText": "^18/12 Relaxen bokad kl[.]16[.]30[-–]19[.]30$",
+        "validTo": "2026-12-18",
+        "rules": [
+          {
+            "pattern": "^18/12 Relaxen bokad kl[.]16[.]30[-–]19[.]30$",
+            "text": "Relaxen är bokad den 18 december 2026 kl. 16.30–19.30. Det gäller inte simbassängerna."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.timra.se/simhall",
