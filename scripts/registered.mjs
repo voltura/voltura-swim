@@ -18202,8 +18202,11 @@ function parseEnaPoolWeek($, _venue, source) {
   if (sundayWeeks) week[6] = [];
   const group = makeGroup({ label: "Bassäng", kind: "swim", poolKind: "lap", poolLength: 25 }, week.map(toSwimming), source);
   const exceptions = [];
-  const edition = heading($, "^Veckoplanering vecka").parent();
+  const edition = heading($, "^Veckoplanering vecka").next("div");
   const editionRows = lines($, edition.find("p"));
+  const schema = editionRows.findIndex(row => /^Veckans schema:$/iu.test(row));
+  if (edition.length !== 1 || schema < 0) throw new Error("Missing Enåbadet weekly plan body");
+  const endOfSchema = editionRows.findIndex((row, index) => index > schema && /^Allmänt:/iu.test(row));
   const isoDate = label => {
     const date = editionRows.find(row => row.startsWith(label))?.match(/(20\d{2})-(\d{1,2})-(\d{1,2})/u);
     return date && [date[1], date[2].padStart(2, "0"), date[3].padStart(2, "0")].join("-");
@@ -18217,30 +18220,44 @@ function parseEnaPoolWeek($, _venue, source) {
     }
   }
   const schedule = emptyWeek();
+  const explicitPoolEnd = new Map();
   let day = -1;
-  for (const row of editionRows) {
+  for (const row of editionRows.slice(schema + 1, endOfSchema < 0 ? undefined : endOfSchema)) {
     const weekday = weekdays.indexOf(row.match(weekdayStart)?.[0].toLowerCase());
     if (weekday >= 0) {
       day = weekday;
       schedule[day] = clockRanges(row);
-    } else if (day >= 0 && /abonnerat (?:hela )?hallen|relaxkväll/iu.test(row)) {
-      const activity = clockRanges(row)?.[0];
-      if (!activity || !schedule[day]) continue;
-      schedule[day] = schedule[day].flatMap(interval => {
-        if (activity.end <= interval.start || activity.start >= interval.end) return [interval];
-        const fragments = [{ ...interval, end: activity.start }];
-        if (/relaxkväll/iu.test(row)) fragments.push({
-          start: Math.max(interval.start, activity.start), end: Math.min(interval.end, activity.end), note: "Relaxkväll, 13-årsgräns",
-        });
-        fragments.push({ ...interval, start: activity.end });
-        return fragments.filter(({ start, end }) => start < end);
-      });
     }
+    const poolEnd = /\bPoolen stänger (\d{1,2})[.:](\d{2}) idag[.]?(?:$|\s)/iu.exec(row);
+    if (day >= 0 && poolEnd && schedule[day]?.length) {
+      const reading = minutes(poolEnd[1], poolEnd[2]);
+      if (Number(poolEnd[1]) > 23 || Number(poolEnd[2]) > 59 || reading > schedule[day].at(-1).end ||
+          explicitPoolEnd.has(day) && explicitPoolEnd.get(day) !== reading) throw new Error("Conflicting Enåbadet pool closing time");
+      explicitPoolEnd.set(day, reading);
+    }
+    if (weekday >= 0 || day < 0 || !/abonnerat (?:hela )?hallen|relaxkväll/iu.test(row)) continue;
+    const activity = clockRanges(row)?.[0];
+    if (!activity || !schedule[day]) continue;
+    const relax = /^\d{1,2}[.:]\d\d\s*[-–—]\s*\d{1,2}[.:]\d\d\s+Relaxkväll\b/iu.test(row);
+    if (!relax && /relaxkväll/iu.test(row)) continue;
+    const audience = relax && /\b(?:åldersgräns från (?:och med )?)?(\d{1,2})[- ]?årsgräns\b|(?:^|[\s,])åldersgräns från (\d{1,2}) år(?:[.\s,]|$)/iu.exec(row);
+    schedule[day] = schedule[day].flatMap(interval => {
+      if (activity.end <= interval.start || activity.start >= interval.end) return [interval];
+      const fragments = [{ ...interval, end: activity.start }];
+      if (relax) fragments.push({
+        start: Math.max(interval.start, activity.start), end: Math.min(interval.end, activity.end),
+        note: audience ? "Relaxkväll, " + (audience[1] ?? audience[2]) + "-årsgräns" : "Relaxkväll",
+        ...(audience && { restricted: true }),
+      });
+      fragments.push({ ...interval, start: activity.end });
+      return fragments.filter(({ start, end }) => start < end);
+    });
   }
   for (let date = from; date <= to; date = addDays(date, 1)) {
     const intervals = schedule[(new Date(date).getUTCDay() + 6) % 7];
     if (intervals) {
-      const closing = intervals.length ? intervals.at(-1).end - 15 : 0;
+      const dateWeekday = (new Date(date).getUTCDay() + 6) % 7;
+      const closing = intervals.length ? explicitPoolEnd.get(dateWeekday) ?? intervals.at(-1).end - 15 : 0;
       const shortened = intervals.map(interval => ({ ...interval, end: Math.min(interval.end, closing) }))
         .filter(({ start, end }) => start < end);
       addOverride(exceptions, group, date, shortened);
