@@ -3390,7 +3390,18 @@
         "text": "Vårdnadshavare kan skriva under en blankett på badet utan Mobilt BankID."
       }]
     }],
-    "amenitiesPages": [{
+    "amenitiesPages": [
+      {
+        "url": "https://www.halmstadarena.se/bad/simskola-for-barn-och-vuxna.html",
+        "selector": "main p.preamble",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "Simskolor och babysim arrangeras även av Simklubben Laxen i våra lokaler[.]$"
+        }
+      },
+    {
       "url": "https://www.halmstadarena.se/bad/fakta-om-badet.html",
       "keys": ["divingTower", "gym", "hotTub"],
       "evidence": {
@@ -3488,6 +3499,10 @@
       "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/simstadionbrottet.n1183.html",
       "title": "Badregler för utebadet",
       "rules": [{
+        "selector": "main li",
+        "pattern": "^Omklädningsrum med dusch och bastu och små värdeskåp mot en avgift på 30 kronor per gång[.] Avgiften betalas i SK Laxens kiosk, med swish eller betalkort[.] Ta med eget hänglås[.]",
+        "text": "Omklädningsrum med dusch, bastu och små värdeskåp kostar 30 kr per gång. Betala med Swish eller kort i SK Laxens kiosk. Ta med hänglås."
+      }, {
         "pattern": "^Barn under 12 år eller icke simkunniga besökare måste ha badande vuxet sällskap\\.$",
         "text": "Barn under 12 år och besökare som inte kan simma behöver ha en vuxen med sig i vattnet."
       }]
@@ -3542,7 +3557,7 @@
     "amenities": ["sauna"],
     "visit": {
       "notes": [
-        "Fri entré. Omklädningsrum och bastu kan kosta extra.",
+        "Fri entré till utebadet.",
         "Vattengympa erbjuds vid enstaka tillfällen. Passen är gratis och kräver ingen bokning."
       ],
       "links": [{ "title": "Vattengympa på Simstadion Brottet", "url": "https://www.destinationhalmstad.se/uppleva/bad-och-kustliv/simstadion-brottet" }]
@@ -9409,6 +9424,28 @@
     "operator": "Sigtuna kommun",
     "id": "sigtuna-fritidscenter",
     "visitPages": [
+      {
+        "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/sigtuna-fritidscenter/oppettider.html",
+        "title": "Trampolin under simskola",
+        "rules": [
+          {
+            "selector": "main p.normal",
+            "pattern": "^[*] Ingen tillgång till trampolinen under pågående simskola på tisdagar klockan 15[.]30[–-]18[.]30[.]$",
+            "text": "Trampolinen är inte tillgänglig under ordinarie simskola på tisdagar 15.30–18.30."
+          }
+        ]
+      },
+      {
+        "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/sigtuna-fritidscenter/bra-att-veta-infor-besoket/trivselregler.html",
+        "title": "Hänglås till klädskåpen",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Klädskåpen låser du med hänglås[.] Köp lås av oss eller ta med ett eget[.]$",
+            "text": "Klädskåpen kräver hänglås. Ta med eget eller köp ett på plats."
+          }
+        ]
+      },
       {
         "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/sigtuna-fritidscenter/priser.html",
         "title": "Ledsagare och personlig assistent",
