@@ -12141,6 +12141,20 @@
     "id": "aspenbadet",
     "visitPages": [
       {
+        "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/delade-sidor/oppettider-och-priser.html",
+        "title": "Aspenbadets undervisningsbassäng den 11 januari",
+        "selector": "main:has(h2:contains('Öppettider hösten 2026')) h2",
+        "requiredText": "^Jullov, 21 december [-–] 12 januari$",
+        "validTo": "2027-01-11",
+        "rules": [
+          {
+            "selector": "main tr:has(p:contains('Måndag 11 januari')) td:nth-child(2)",
+            "pattern": "\\(Kvällssimskolan startar, undervisningsbassängen abbonerad från kl[.] 17\\)",
+            "text": "Måndag 11 januari 2027 är undervisningsbassängen reserverad för simskola från kl. 17.00. Det gäller inte hela badet."
+          }
+        ]
+      },
+      {
         "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/delade-sidor/trivselregler.html",
         "title": "Trivselregler för Tierps simhallar",
         "selector": "main h1",
@@ -12434,6 +12448,20 @@
   {
     "id": "bjorkangsbadet",
     "visitPages": [
+      {
+        "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/delade-sidor/oppettider-och-priser.html",
+        "title": "Björkängsbadets öppning efter jullovet",
+        "selector": "main:has(h2:contains('Öppettider hösten 2026')) h2",
+        "requiredText": "^Jullov, 21 december [-–] 12 januari$",
+        "validTo": "2027-01-08",
+        "rules": [
+          {
+            "selector": "main p:contains('Björkängsbadet har öppet fredag')",
+            "pattern": "^Björkängsbadet har öppet fredag 18 december kl[.].+ sedan är det julstängt och åter öppet fredagen 8 januari[.]$",
+            "text": "Björkängsbadet öppnar igen fredag 8 januari 2027. Kommunen anger inget klockslag för öppningen."
+          }
+        ]
+      },
       {
         "url": "https://www.tierp.se/underwebbar/badhus-och-utebad/delade-sidor/trivselregler.html",
         "title": "Trivselregler för Tierps simhallar",
@@ -62565,6 +62593,29 @@
     "visitPages": [
       {
         "url": "https://www.thelamphotel.se/inforvistelsen",
+        "title": "Besöksregler på The Lamp Spa",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.thelamphotel.se/inforvistelsen\"]) p:contains('The Lamp Spa består')",
+        "requiredText": "^The Lamp Spa består av 1200 kvm",
+        "rules": [
+          {
+            "selector": "p:contains('The Lamp Spa består')",
+            "pattern": "\\ben dusch före bastu och bad samt använder er sarong att sitta på i torrbastun[.]$",
+            "text": "Duscha före bad och bastu. Använd sarongen att sitta på i torrbastun."
+          },
+          {
+            "selector": "p:contains('låna badrock, sarong')",
+            "pattern": "^Ni får av oss alltid låna badrock, sarong, tofflor och handduk[.]",
+            "text": "Badrock, sarong, tofflor och handduk finns att låna."
+          },
+          {
+            "selector": "p:contains('duschade och ombytta till dess')",
+            "pattern": "^Vårt spa stänger kl[.] 20:00, och vi ber vänligen våra gäster att vara duschade och ombytta till dess,",
+            "text": "Gäster ska ha hunnit duscha och byta om före stängning kl. 20.00."
+          }
+        ]
+      },
+      {
+        "url": "https://www.thelamphotel.se/inforvistelsen",
         "title": "Entré för dagspa",
         "selector": "main p",
         "requiredText": "^Besöker du oss som dagspa gäst finner du vår entré på Trädgårdsgatan 8[.]$",
@@ -71086,6 +71137,36 @@
   {
     "id": "inre-hamnens-bassangbad",
     "visitPages": [
+      {
+        "url": "https://norrkoping.se/se-och-gora/fritid-och-aktiviteter/simhallar-och-utomhusbassanger/inre-hamnens-badplatsomrade",
+        "title": "Toalett, ombyte och badregler i Inre hamnen",
+        "selector": "main h1",
+        "requiredText": "^Inre hamnens badplatsområde$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Omklädningsmöjligheter finns ej[.]$",
+            "text": "Det finns inga omklädningsrum vid badplatsen."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Toalett finns i anslutning till den närliggande Varvsparken i den gula byggnaden, varav en är handikappanpassad[.]$",
+            "text": "En tillgänglig toalett finns i den gula byggnaden vid Varvsparken."
+          },
+          {
+            "selector": "main li",
+            "lineCount": 2,
+            "pattern": "^Barn under 12 år måste alltid ha sällskap av ombytt,\\s*simkunnig vuxen[.]$",
+            "text": "Barn under 12 år behöver sällskap av en ombytt simkunnig vuxen."
+          },
+          {
+            "selector": "main li",
+            "lineCount": 2,
+            "pattern": "^Barn mellan 0-6 år ska aldrig lämnas längre bort\\s*än en armlängds avstånd i vattnet[.]$",
+            "text": "Barn upp till 6 år ska vara inom en armlängds avstånd i vattnet."
+          }
+        ]
+      },
       {
         "title": "Separat bastubokning i Inre hamnen",
         "selector": "p:contains('Gemensam bastu med andra gäster')",
