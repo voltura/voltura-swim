@@ -1,4 +1,5 @@
 import { collectTinnerbacksbadetMeet } from "./tinnerbacksbadet-meet.mjs";
+import { collectTinnerbacksbadetChristmas } from "./tinnerbacksbadet-christmas.mjs";
 import { logarangsWinterHours } from "./logarangs-winter-hours.mjs";
 import { load } from "cheerio";
 import { extractText } from "unpdf";
@@ -1448,6 +1449,9 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
         }
         if (venue.id === "tinnerbacksbadet") {
           await collectTinnerbacksbadetMeet(updated.sections[0], prior?.sections[0], today, fetchOfficial, trySource);
+          await collectTinnerbacksbadetChristmas(updated.sections[0], prior?.sections[0], today, {
+            opening: hours, sitemap, fetchOfficial, trySource,
+          });
         }
         await collectFamilyPoolTemperatures(venue, updated.sections[0], prior?.sections[0], facts, fetchOfficial, trySource, stamp);
         if (venue.id === "sora-simhall") await collectSoraPoolTemperatures(venue, updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
