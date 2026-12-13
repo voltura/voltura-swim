@@ -7578,6 +7578,21 @@
     }],
     "amenitiesPage": { "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/fakta-om-hallstavik-badhus/", "accessibilityGuide": { "pattern": "^Med anledning av lokalernas storlek och utformning .*Det finns dock tillgång till bland annat duschrullstol och lift\\." } },
     "supplementalPoolsUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/fakta-om-hallstavik-badhus/",
+    "visitPages": [{
+      "url": "https://www.norrtalje.se/evenemang/2026/september/after-school-hallstavik-badhus/",
+      "title": "Efter skolan på Hallstavik badhus 17 december",
+      "selector": ".eventpage-dl_wrapper",
+      "requiredText": "^17 december$",
+      "validTo": "2026-12-17",
+      "rules": [
+        {
+          "selector": "p:contains('Torsdagar från klockan 14.30'),p:contains('Krav för att delta')",
+          "lineCount": 2,
+          "pattern": "^Torsdagar från klockan 14[.]30 tills bassängen stänger klockan 19[.]00[.] Ingen föranmälan krävs[.] Kostnadsfritt inträde[.] Krav för att delta: du ska ha fyllt 12 år och vara simkunnig, 200 meter[.]",
+          "text": "17 december: Kostnadsfri After school kl. 14.30–19.00 för besökare från 12 år som kan simma 200 meter. Ingen föranmälan; andra besök har ordinarie entré."
+        }
+      ]
+    }],
     "name": "Hallstavik badhus",
     "municipalityCode": "0188",
     "operator": "Norrtälje kommun",
@@ -35282,7 +35297,17 @@
         }
       }
     },
-    "visitPages": [
+    "visitPages": [{
+      "url": "https://www.storsjobadet.se/relaxa/bubbelpooler/",
+      "title": "Två separata pooler i relaxen",
+      "rules": [
+        {
+          "selector": "p:contains('Passa på att slappna av i en av våra två pooler på relaxen')",
+          "pattern": "^Passa på att slappna av i en av våra två pooler på relaxen! Utomhus kan du njuta av bubblande vatten.*medan inomhuspoolen bjuder på lugn och varm pool med stilla vatten",
+          "text": "Relaxen har en utomhusbubbelpool och en separat varm inomhuspool. De är inte äventyrsbadets bubbelpool."
+        }
+      ]
+    },
       {
         "url": "https://www.storsjobadet.se/priser-oppettider/",
         "title": "Villkor för Röd avgång",
@@ -38297,6 +38322,17 @@
       "evidence": { "cafe": "Inne på poolområdet finns en kiosk som säljer korv med bröd" }
     }],
     "poolTemperatures": { "prefixes": { "25-metersbassäng": "Poolen förväntas hålla" } },
+    "visitPages": [{
+      "url": "https://hargeresort.se/poolomrade/",
+      "title": "Bastu på Hargebadets poolområde",
+      "rules": [
+        {
+          "selector": "p:contains('gemensam ångbastu'),li:contains('gemensam ångbastu')",
+          "pattern": "gemensam ångbastu samt separata bastur för damer och herrar[.]$",
+          "text": "Poolområdet har en gemensam ångbastu och separata bastur i damernas och herrarnas omklädningsrum."
+        }
+      ]
+    }],
     "name": "Hargebadets utomhuspool",
     "municipalityCode": "1882",
     "operator": "Harge Resort AB",
