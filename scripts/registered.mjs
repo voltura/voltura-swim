@@ -3,6 +3,7 @@ import { ornahallenId, refreshOrnahallenChristmas } from "./ornahallen-christmas
 import { orkelljungaFormat, orkelljungaHolidayRelevant, parseOrkelljungaPool, retainedOrkelljungaHoliday } from "./orkelljunga-terms.mjs";
 import { arvidsjaurHoliday } from "./arvidsjaur-holiday.mjs";
 import { almhultNextWeek } from "./almhult-limepark.mjs";
+import { torvallaHoursUrl, torvallaWinterHours } from "./torvalla-winter-hours.mjs";
 import { sysslebacksHoliday } from "./sysslebacks-holiday.mjs";
 import { osterasChristmas } from "./osteras-christmas.mjs";
 import { weekdays, weekdayStart, months, bookingHidden, minutes, clockRanges, dateOf, lines, heading, addOverride, combineSwimWindows, weeklyCell, publicHolidays, emptyWeek, makeGroup, poolHoursWithin, fullClock, isoWeekStart, eslovClock } from "./swedish-timetable.mjs";
@@ -2006,7 +2007,7 @@ function abybadetNotices(venue, html, today, hours) {
   return { exceptions, notices };
 }
 
-function parseTorvalla($, source, today) {
+function parseTorvalla($, source, today, prior) {
   const groups = [
     ["^Receptionens", "Reception", "entry"],
     ["^Stora bassängens", "Stora bassängen", "swim", "lap"],
@@ -2031,7 +2032,20 @@ function parseTorvalla($, source, today) {
     }
     const group = makeGroup({ label, kind, poolKind }, week.some(value => value !== null) ? week : simple, source);
     const special = part.find("h3").filter((_, node) => /^Avvikande öppettider$/iu.test(normal($(node).text())));
-    for (const row of lines($, special.next("ul"))) {
+    const deviations = lines($, special.next("ul"));
+    if (source.url === torvallaHoursUrl && $("link[rel=canonical]").attr("href") === torvallaHoursUrl) {
+      const verified = torvallaWinterHours(deviations, label, today, updated);
+      const previouslyReviewed = prior?.sources?.hours?.url === torvallaHoursUrl &&
+        prior.exceptions?.some(e => e.label === label && e.from >= "2026-12-22" &&
+          e.from <= "2027-01-03" && e.from >= today && e.from === e.to);
+      if (!verified.length && today <= "2027-01-03" && previouslyReviewed) {
+        throw Error("Torvalla holiday edition changed before the final reviewed date");
+      }
+      for (const { date, intervals } of verified) {
+        addOverride(exceptions, group, date, intervals);
+      }
+    }
+    for (const row of deviations) {
       const notice = row.match(/^(\d{1,2} \p{L}+(?: 20\d{2})?)\s*[-–]\s*(stängt mellan|bassängen stänger)\s+(\d{1,2})[.:](\d{2})(?:\s*[-–]\s*(\d{1,2})[.:](\d{2}))?\.?$/iu);
       if (!notice || !/^\d{4}-\d{2}-\d{2}$/u.test(updated ?? "")) continue;
       const [, day, description, startHour, startMinute, endHour, endMinute] = notice;
@@ -17673,7 +17687,7 @@ const parsers = {
   abybadetMolndal: parseAbybadetMolndal,
   streteredsbadet: parseStreteredsbadet,
   tranemoSimhall: parseTranemoSimhall,
-  torvalla: (page, _venue, source, today) => parseTorvalla(page, source, today),
+  torvalla: (page, _venue, source, today, _calendar, prior) => parseTorvalla(page, source, today, prior),
   tumlaren: parseTumlaren,
   smogensHafvsbad: parseSmogensHafvsbad,
   lidkopingsBadhus: parseLidkopingsBadhus,
