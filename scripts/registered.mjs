@@ -1,3 +1,4 @@
+import { nolhagaChristmas } from "./nolhaga-holiday-hours.mjs";
 import { hagadalChristmas, hagadalSchoolHolidayHold, retainedHagadalChristmas } from "./hagadal-christmas.mjs";
 import { ornahallenId, refreshOrnahallenChristmas } from "./ornahallen-christmas.mjs";
 import { orkelljungaFormat, orkelljungaHolidayRelevant, parseOrkelljungaPool, retainedOrkelljungaHoliday } from "./orkelljunga-terms.mjs";
@@ -7625,7 +7626,7 @@ function parseHalleviksbadet($, _venue, source, today) {
   return result;
 }
 
-function parseNolhagaAccordions($, _venue, source) {
+function parseNolhagaAccordions($, _venue, source, today, _supporting, previous) {
   const entry = emptyWeek(), lap = emptyWeek(), extra = emptyWeek(), leisure = emptyWeek();
   const hoursCard = heading($, "^Öppettider$").closest(".c-card");
   const windows = row => clockRanges(fullClock(row));
@@ -7654,12 +7655,13 @@ function parseNolhagaAccordions($, _venue, source) {
       throw new Error("Missing public Nolhaga swimming hours for " + weekdays[day]);
     }
   }
-  return { hours: [
+  const hours = [
     makeGroup({ label: "Reception", kind: "entry" }, entry, source),
     makeGroup({ label: "Mjörn", kind: "swim", poolKind: "lap", poolLength: 25 }, lap, source),
     makeGroup({ label: "Färgen", kind: "swim", poolKind: "teaching", poolLength: 25 }, extra, source),
     makeGroup({ label: "Upplevelsebad", kind: "swim", poolKind: "leisure" }, leisure, source),
-  ] };
+  ];
+  return { hours, exceptions: nolhagaChristmas($, source, today, hours, previous) };
 }
 
 function parseBalstaHours($, venue, source, today) {
