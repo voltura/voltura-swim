@@ -9417,10 +9417,10 @@ function parseVenjanSwim($, _venue, source, today) {
   const swim = { ...makeGroup({ label: "Simhall", kind: "swim" }, [[], [], [], women, men, [], []], source), validFrom, validTo };
   const exceptions = [];
   const holidayCaveat = rows.some(row => /inte vid t[.]ex[.] röda dagar/iu.test(row));
-  const redDays = holidayCaveat ? [...[firstYear, firstYear + 1].flatMap(y => {
+  const redDays = holidayCaveat ? [firstYear, firstYear + 1].flatMap(y => {
     const calendar = holidayDates(y);
     return publicHolidays.map(name => calendar[name]);
-  })].filter(day => day && validFrom <= day && day <= validTo) : [];
+  }).filter(day => day && validFrom <= day && day <= validTo) : [];
   const uncertain = new Set(redDays);
   for (const month of [9, 10, 11, 12, 1, 2, 3, 4, 5]) {
     const monthStart = (month < 9 ? firstYear + 1 : firstYear) + "-" + String(month).padStart(2, "0") + "-01";
