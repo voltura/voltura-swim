@@ -53968,41 +53968,30 @@
         "cafe": "bar i loungen där drycker och snacks serveras dagligen, och mellan kl[.]12[.]00-17[.]00 serveras lättare rätter[.]"
       }
     }],
-    "visitPages": [{
-      "url": "https://akerblads.se/spa/spa-paket-utan-logi/",
-      "title": "Pris för spaentré utan logi",
-      "selector": "main h1",
-      "requiredText": "^Spa-paket utan logi$",
-      "rules": [
-        {
-          "selector": "main h3:contains('Entré till Spa') + p + p + ul > li",
-          "pattern": "^måndag-fredag 295-/person$",
-          "text": "Spaentré utan logi måndag–fredag: 295 kr per person."
-        },
-        {
-          "selector": "main h3:contains('Entré till Spa') + p + p + ul > li",
-          "pattern": "^lördag & söndag 495:-/person$",
-          "text": "Spaentré utan logi lördag och söndag: 495 kr per person."
-        },
-        {
-          "selector": "main h3:contains('Entré till Spa') + p + p + ul > li",
-          "pattern": "^röda dagar 495:-/person$",
-          "text": "Spaentré utan logi på röda dagar: 495 kr per person."
-        },
-        {
-          "selector": "main h3:contains('Entré till Spa') + p + p + ul > li",
-          "pattern": "^150:-/barn upp till 15år[.]$",
-          "text": "Spaentré för barn upp till 15 år: 150 kr."
-        }
-      ]
-    }],
-    "spaAmenityPages": [
+    "visitPages": [
       {
-        "url": "https://akerblads.se/spa/spa-paket-utan-logi/",
-        "keys": [
-          "sauna",
-          "hotTub",
-          "gym"
+        "url": "https://akerblads.se/spa/",
+        "title": "Bassänger i spaet",
+        "selector": "main p:contains(\"hydromassagepool, bastu\")",
+        "requiredText": "varm utomhuskälla, inomhuspool, hydromassagepool",
+        "rules": [
+          {
+            "pattern": "varm utomhuskälla, inomhuspool, hydromassagepool",
+            "text": "Spaet har en separat hydromassagepool."
+          }
+        ]
+      },
+      {
+        "url": "https://akerblads.se/static/acd1e7905764afc6b34dcd2590674cff/Rumsmapp-2026.pdf#page=3",
+        "title": "Utomhuspoolens temperatur",
+        "pdfPage": 3,
+        "requiredText": "utomhuskällan med 37 gradigt vatten",
+        "rules": [
+          {
+            "lineCount": 2,
+            "pattern": "utomhuskällan med 37 gradigt vatten[\\s\\S]*?Under sommartid sänker vi denna temperatur något",
+            "text": "Utomhuskällan håller normalt 37 °C. Temperaturen sänks något under sommaren."
+          }
         ]
       }
     ],
@@ -54028,7 +54017,8 @@
       {
         "name": "Uppvärmd utomhuspool",
         "kind": "leisure"
-      }
+      },
+      { "name": "Hydromassagepool", "kind": "leisure" }
     ],
     "amenities": [
       "relaxArea"
@@ -56789,6 +56779,16 @@
     "spaAmenityPages": [
       {
         "url": "https://astadvingard.se/sinnenas-spa/dagspa/",
+        "selector": "html:has(head link[rel=canonical][href=\"https://astadvingard.se/sinnenas-spa/dagspa/\"]) main#main-content #en-avkopplande-miljo .two-magic-cols__text__inner p:contains(\"13 år\")",
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "Sinnenas Spa en ålder[s]?gräns på 13 år"
+        }
+      },
+      {
+        "url": "https://astadvingard.se/sinnenas-spa/dagspa/",
         "keys": [
           "sauna",
           "gym"
@@ -56841,6 +56841,10 @@
       {
         "title": "Boka dagspa",
         "url": "https://astadvingard.se/sinnenas-spa/dagspa/"
+      },
+      {
+        "title": "Boka heldagsentré till Sinnenas Spa",
+        "url": "https://boka.astadvingard.se/sv/extras/8bd099a3-1283-4ebb-b73f-0070225e8820"
       }
     ],
     "visit": {
@@ -60890,6 +60894,20 @@
   },
   {
     "id": "strannegarden-pool",
+    "visitPages": [
+      {
+        "url": "https://neuro.se/forening/foereningar-a-oe/goeteborg/d-j-strannegaarden/kontakta-oss/",
+        "title": "Bokningskontakt till Strannegården",
+        "selector": "html:has(head link[rel=canonical][href=\"https://neuro.se/forening/foereningar-a-oe/goeteborg/d-j-strannegaarden/kontakta-oss/\"]) main p:has(a[href=\"mailto:strannegarden.gbg@neuro.se\"])",
+        "requiredText": "^Tel[.]?: 031-774 01 83 eller 031-\\s*711 38 04$",
+        "rules": [
+          {
+            "pattern": "^Tel[.]?: 031-774 01 83 eller 031-\\s*711 38 04$",
+            "text": "För frågor om förbokade dagbesök: 031-774 01 83 eller 031-711 38 04."
+          }
+        ]
+      }
+    ],
     "name": "D & J Strannegården – poolen",
     "operator": "Neuroförbundet Göteborg",
     "municipalityCode": "1384",
@@ -61255,6 +61273,28 @@
   },
   {
     "id": "hotel-riviera-strand-poolhus",
+    "poolTemperatures": {
+      "url": "https://hotelrivierastrand.se/relax-aktivitet/pool-och-relax/",
+      "selector": "main li:contains(\"Två varma japanska utomhusbad\")",
+      "prefixes": {
+        "Japanska utomhusbad": "Ca "
+      },
+      "splitSentences": true,
+      "valueOnly": true,
+      "approximate": true
+    },
+    "spaAmenityPages": [
+      {
+        "url": "https://hotelrivierastrand.se/mat-dryck/",
+        "selector": "html:has(head link[rel=canonical][href=\"https://hotelrivierastrand.se/mat-dryck/\"]) p:contains(\"dig som besöker oss enkom för en god lunch eller middag\")",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "dig som besöker oss enkom för en god lunch eller middag[.]"
+        }
+      }
+    ],
     "name": "Hotel Riviera Strand – Poolhuset",
     "hotel": "Hotel Riviera Strand",
     "operator": "Hotel Riviera Strand",
@@ -61283,6 +61323,7 @@
       },
       {
         "name": "Japanska utomhusbad",
+        "quantity": 2,
         "kind": "leisure"
       }
     ],

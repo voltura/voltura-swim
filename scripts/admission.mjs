@@ -131,7 +131,11 @@ function htmlAdmission(html, rule, today) {
       return audience ? [audience + " – " + text] : [];
     });
   }) : readRows(entries, true);
-  const prices = rule.prices ? [...new Set(priceLines.map(text => text.replace(/(\d\s+)konor\b/giu, "$1kronor")).filter(text => {
+  const normalizedPrice = text => {
+    const value = text.replace(/(\d\s+)konor\b/giu, "$1kronor");
+    return rule.swedishBarePricePerPerson ? value.replace(/(\d+)\s*-(?=\s*\/person$)/iu, "$1:-") : value;
+  };
+  const prices = rule.prices ? [...new Set(priceLines.map(normalizedPrice).filter(text => {
     if (priceRows && !priceRows.test(text)) return false;
     const amounts = [...text.matchAll(money)];
     return (amounts.length > 0 && text.replace(money, "").match(/\p{L}{2,}/u)) || (amounts.length === 0 && free.test(text));

@@ -1,0 +1,52 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import venues from "../data/registered-venues.json" with { type: "json" };
+import rules from "../data/admission-sources.json" with { type: "json" };
+import { refreshAdmission } from "../scripts/admission.mjs";
+import { refreshNamedPoolTemperatures } from "../scripts/registered-pool-details.mjs";
+import { refreshSpaAmenities } from "../scripts/visitor-amenities.mjs";
+
+const now = "2026-12-13T04:30:00Z";
+const later = "2026-12-13T05:30:00Z";
+const today = now.slice(0, 10);
+const find = id => venues.find(value => value.id === id);
+const safe = async (_label, go) => { try { return await go(); } catch { return undefined; } };
+const page = (url, body) => `<link rel="canonical" href="${url}">${body}`;
+
+test("Åkerblads normalizes the scoped weekday typo only with the full verified adult and child tariff", async () => {
+  const id = "akerblads-spa", venue = find(id), config = rules[id][0];
+  const html = `<main><h1>Spa-paket utan logi</h1><h3>Entré till Spa</h3><p>Dagspa utan logi</p><p>Priser</p>` +
+    `<ul><li>måndag-fredag 295-/person</li><li>lördag &amp; söndag 495:-/person</li>` +
+    `<li>röda dagar 495:-/person</li><li>150:-/barn upp till 15år.</li></ul>` +
+    `<h3>Dagspaket med lunch</h3><p>795 kr</p></main>`;
+  const section = { id, amenities: {} }, facilities = [{ name: id, sections: [section] }];
+  await refreshAdmission(facilities, { [id]: rules[id] }, new Map(), async () => html, safe, now, today);
+  assert.deepEqual(section.admission[0].prices, ["måndag-fredag 295:-/person", "lördag & söndag 495:-/person", "röda dagar 495:-/person", "150:-/barn upp till 15år."]);
+  const before = structuredClone(section);
+  await refreshAdmission(facilities, { [id]: rules[id] }, new Map([[id, before]]), async () => html.replace("295-/person", "Kontakta receptionen"), safe, later, today);
+  assert.deepEqual(section.admission, before.admission);
+  await refreshAdmission(facilities, { [id]: [{ ...config, swedishBarePricePerPerson: false }] }, new Map(), async () => html, safe, later, today);
+  assert.equal(section.admission, undefined);
+  assert.ok(venue.pools.some(p => p.name === "Hydromassagepool"));
+  assert.ok(!venue.visitPages.some(p => p.title === "Pris för spaentré utan logi"));
+});
+
+test("Ästad minimum age and Riviera resort restaurant do not change public swim admission", async () => {
+  const astad = find("astad-vingard-sinnenas-spa"), riviera = find("hotel-riviera-strand-poolhus");
+  const a = astad.spaAmenityPages.find(page => page.keys.includes("babysim")).url;
+  const r = riviera.spaAmenityPages.find(page => page.keys.includes("cafe")).url;
+  const ae = page(a, '<main id="main-content"><div id="en-avkopplande-miljo"><div class="two-magic-cols__text__inner"><p>Sinnenas Spa en åldergräns på 13 år.</p></div></div></main>');
+  const re = page(r, '<main><p>Varmt välkommen till dig som besöker oss enkom för en god lunch eller middag.</p></main>');
+  const seen = new Map([[a, ae], [r, re]]);
+  const read = async url => { if (!seen.has(url)) throw Error("HTTP 503"); return seen.get(url); };
+  const zero = { amenities: {}, hours: [], sources: { facts: {} } };
+  assert.equal((await refreshSpaAmenities(zero, undefined, astad, read, safe, now)).babysim.available, false);
+  assert.equal((await refreshSpaAmenities(zero, undefined, riviera, read, safe, now)).cafe.available, true);
+  const section = { ...zero, pools: structuredClone(riviera.pools) }, temp = riviera.poolTemperatures;
+  const water = '<main><ul><li>Två varma japanska utomhusbad. Ca 37 grader. Stilla vatten.</li></ul></main>';
+  refreshNamedPoolTemperatures(section, undefined, temp, water, { url: temp.url, checkedAt: now });
+  assert.equal(section.pools[1].temperatureApproximate, 37);
+  assert.equal(section.pools[1].quantity, 2);
+  assert.equal(section.amenities.hotTub, undefined);
+  assert.deepEqual(section.hours, []);
+});

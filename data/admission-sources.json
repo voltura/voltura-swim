@@ -6729,5 +6729,18 @@
       "priceRows": "^Spapaket för icke boende: \\d+:-$",
       "terms": "^Vänligen ring eller mejla oss för att boka vårt spa[.]$"
     }
+  ],
+  "akerblads-spa": [
+    {
+      "url": "https://akerblads.se/spa/spa-paket-utan-logi/",
+      "title": "Spaentré utan logi",
+      "selector": "main:has(h1:contains(\"Spa-paket utan logi\")) h3:contains(\"Entré till Spa\") + p + p + ul",
+      "rows": "li",
+      "prices": true,
+      "swedishBarePricePerPerson": true,
+      "priceRows": "^(?:måndag-fredag \\d+:-/person|lördag & söndag \\d+:-/person|röda dagar \\d+:-/person|\\d+:-/barn upp till 15år[.])$",
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
+    }
   ]
 }
