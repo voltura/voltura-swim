@@ -16,4 +16,3 @@ test("Storuman’s ages 0–5 pool session remains listed but never counts as ge
  assert.deepEqual(publicHoursFor(s,therapy,today),[{start:1080,end:1140}]);
  assert.deepEqual(publicHoursFor(s,lap,today),[{start:960,end:1140}]);
 });
-

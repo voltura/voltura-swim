@@ -13,4 +13,3 @@ test("Venjan does not present ordinary family swim or closure as confirmed on an
  assert.equal(hoursFor(s,swim,"2026-12-25"),null);
  assert.deepEqual(hoursFor(s,swim,"2026-12-18"),[{start:1020,end:1200,note:"Herrbad"}]);
 });
-

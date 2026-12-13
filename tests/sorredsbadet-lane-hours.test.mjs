@@ -16,4 +16,3 @@ test("Sörredsbadet includes public two-lane hours only when the exact week expl
  assert.equal(hoursFor(elsewhere,elsewhere.hours[0],"2026-12-21").length,1);
  assert.throws(()=>read(html.replace("(13-16*)","(12-16*)")),/Conflicting/);
 });
-

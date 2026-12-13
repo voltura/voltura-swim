@@ -29,4 +29,3 @@ test("Riksgränsen reads only its named spa table in the exact winter edition", 
   assert.throws(() => run("2026-12-13", page.replace("15:00 - 21:00", "15:00 - 20:00")), /Conflicting/);
   assert.throws(() => run("2026-12-13", page.replace("Riksgränsen Spa", "Björkliden Spa")), /Missing exact/);
 });
-

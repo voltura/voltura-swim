@@ -29,4 +29,3 @@ test("an unavailable Örmobadet source cannot revive an unbounded legacy closure
   assert.equal(result.sections[0].closure.to, "2026-12-31");
   assert.equal(result.sections[0].sources.hours.checkedAt, prior.sections[0].sources.hours.checkedAt);
 });
-

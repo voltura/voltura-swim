@@ -18,4 +18,3 @@ test("Brösarp exposes only separately bookable family slots on Jan 4 and 5",()=
  assert.deepEqual(read(html.replace("4 &amp; 5","5 &amp; 6")),{});
  assert.deepEqual(read(html.replace("09:30-12:00","09:00-12:00")),{});
 });
-
