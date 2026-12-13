@@ -37161,6 +37161,9 @@
   },
   {
     "id": "litsbadet",
+    "visitPages": [
+      {"url":"https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html#h-Litsbadet","title":"Åldersregler och bassängens stängning på Litsbadet","selector":"main #svid12_6f3d68671920a23aa0546e7 p, main #svid12_6f3d68671920a23aa0546e7 li","rules":[{"pattern":"När det är öppet för barn upp till 12 år måste barnet ha med simkunnig målsman","text":"Under pass för barn upp till 12 år ska en simkunnig målsman följa med."},{"pattern":"Måndag och torsdag klockan 18[.]30[–-]20[.]00 är det öppet för simkunniga barn som fyllt 12 år","text":"Under ordinarie måndags- och torsdagspass kl. 18.30–20.00 får simkunniga barn från 12 år bada."},{"pattern":"Bassängen stänger klockan 20[.]00, anläggningen stänger klockan 20[.]30","text":"Bassängen stänger kl. 20.00; anläggningen stänger kl. 20.30."}]}
+    ],
     "poolLaneCounts": {
       "url": "https://www.ostersund.se/uppleva-och-gora/idrott-fritid-och-friluftsliv/badhus.html",
       "prefixes": { "Simhallen": "På Litsbadet vid Treälvsskolan badar du gratis" }
@@ -37297,7 +37300,9 @@
         }
       }
     },
-    "visitPages": [{
+    "visitPages": [
+      {"url":"https://www.storsjobadet.se/om-oss/bra-att-veta/","title":"Klädskåp och familjebad på Storsjöbadet","selector":".elementor-widget-theme-post-content p","rules":[{"pattern":"Du behöver inte ta med något hänglås[.] Istället får du ett armband vid entrén som fungerar som nyckel till klädskåpet[.] Armband ingår till alla som fyllt 12 år","text":"Från 12 år får du armband till klädskåpet. Eget hänglås behövs inte."},{"pattern":"^Barnvagnar lämnas i barnvagnsparkeringen vid entrén","text":"Barnvagnar lämnas i barnvagnsparkeringen vid entrén."},{"pattern":"måste barnet bära en badblöja eller en blöjbadbyxa som sitter åt runt mage och ben","text":"Barn som inte är blöjfria behöver badblöja eller tättslutande blöjbadbyxa."}]},
+      {
       "url": "https://www.storsjobadet.se/relaxa/bubbelpooler/",
       "title": "Två separata pooler i relaxen",
       "rules": [
