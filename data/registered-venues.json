@@ -36774,6 +36774,17 @@
     "id": "lidkopings-badhus",
     "visitPages": [
       {
+        "url": "https://lidkoping.se/kultur-och-fritid/badhus/priser-pa-badhuset",
+        "title": "Betalning på badhuset",
+        "rules": [
+          {
+            "selector": "p.sv-font-ingress",
+            "pattern": "^Badhuset är kontantfritt[.] Swish och kontokort gäller[.]",
+            "text": "Badhuset är kontantfritt. Betala med Swish eller kontokort."
+          }
+        ]
+      },
+      {
         "url": "https://lidkoping.se/kultur-och-fritid/badhus/trivselregler",
         "title": "Badregler på Lidköpings badhus",
         "rules": [
@@ -36813,6 +36824,16 @@
       }
     },
     "amenitiesPages": [
+      {
+        "url": "https://lidkoping.se/kultur-och-fritid/badhus/kurser-och-aktiviteter",
+        "selector": "h2.subheading:contains('Babysim - Drop in') + p.normal",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Småbarn och föräldrar får öva tillsammans i vattnet tillsammans med en instruktör[.] Babysim ger vattenvana"
+        }
+      },
       {
         "url": "https://lidkoping.se/kultur-och-fritid/badhus/oppettider",
         "keys": ["cafe"],
