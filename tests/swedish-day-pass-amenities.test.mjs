@@ -73,3 +73,33 @@ test("Pajala and Kangos import standalone admission only and keep the last compl
   await refreshAdmission(facilities, rules, previous, changed, safe, later, today);
   assert.deepEqual(sections, [...previous.values()]);
 });
+
+test("Söderköping nonresident tariffs and basin temperatures stay separate from hotel guests and unnamed pools", async () => {
+  const id="soderkopings-brunn-spa", v=find(id), rule=rules[id][0];
+  const html = page(rule.url,'<main><div class="fusion-layout-column"><h2>Entré</h2><p><b>Boende</b></p><p>Fredag–Söndag: 350 kr/person</p></div>' +
+    '<div class="fusion-layout-column"><h2>Entré</h2><p><b>Ej boende</b></p>' +
+    '<p>ERBJUDANDE: Måndag–Torsdag: 350 kr/person mellan kl. 08:00-15:00. Övrig tid 450 kr/person.</p><p>Fredag–Söndag: 550 kr/person</p></div>' +
+    '<div class="fusion-text"><p>Vi har bubbelpool, sittpool, stor utomhuspool 28 grader, liten sittpool utomhus 35 grader, ångbastu.</p></div></main>');
+  const section={ id,pools:structuredClone(v.pools) }, facilities=[{id,name:id,sections:[section]}];
+  await refreshAdmission(facilities,rules,new Map(),async()=>html,safe,now,today);
+  assert.deepEqual(section.admission[0].prices,["ERBJUDANDE: Måndag–Torsdag: 350 kr/person mellan kl. 08:00-15:00. Övrig tid 450 kr/person.","Fredag–Söndag: 550 kr/person"]);
+  refreshNamedPoolTemperatures(section,undefined,v.poolTemperatures,html,{url:rule.url,checkedAt:now});
+  assert.deepEqual(section.pools.map(p=>p.temperature),[[28,28],undefined,[35,35]]);
+  const prior=structuredClone(section);
+  await refreshAdmission(facilities,rules,new Map([[id,prior]]),async()=>{throw Error("HTTP 503");},safe,later,today);
+  assert.deepEqual(section.admission,prior.admission);
+});
+
+test("Badhotellet bare day-spa prices do not include meal packages and the indoor temperature can refresh", async () => {
+  const id="badhotellet-tranas-spa",v=find(id),rule=rules[id][0];
+  const html=page(rule.url,'<main><div class="wp-block-media-text__content"><p><strong>Dagspa</strong></p><p>Entré till SPA<br>fredag 795 kr<br>lördag 795 kr</p>' +
+    '<p>tisdag/onsdag/torsdag 695 kr (kl- 16-19)<br>fredag 895 kr (kl. 17-20)</p>' +
+    '<a href="https://bokning.badhotellet.com/sv/extras/964ca56c-3a1c-4d62-b142-335548514040">Boka</a></div>' +
+    '<div class="wp-block-media-text__content"><p><strong>Dagspa med lunch</strong></p><p>fredag 1295 kr</p></div></main>');
+  const section={id,pools:structuredClone(v.pools)}, facilities=[{id,name:id,sections:[section]}];
+  await refreshAdmission(facilities,rules,new Map(),async()=>html,safe,now,today);
+  assert.deepEqual(section.admission[0].prices,["fredag 795 kr","lördag 795 kr","tisdag/onsdag/torsdag 695 kr (kl- 16-19)","fredag 895 kr (kl. 17-20)"]);
+  const temp=v.poolTemperatures;
+  refreshNamedPoolTemperatures(section,undefined,temp,page(temp.url,'<main><div class="wp-block-cover__inner-container"><p>Kryp ner i vår <strong>35 gradiga pool</strong>.</p></div></main>'),{url:temp.url,checkedAt:now});
+  assert.deepEqual(section.pools[0].temperature,[35,35]);
+});

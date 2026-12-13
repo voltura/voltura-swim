@@ -560,7 +560,15 @@
   "badhotellet-tranas-spa": [
     {
       "url": "https://badhotellet.com/dagspapaket/",
-      "title": "Priser och bokning för dagspa"
+      "title": "Dagspa utan måltid",
+      "selector": "html:has(head link[rel=canonical][href=\"https://badhotellet.com/dagspapaket/\"]) main .wp-block-media-text__content:has(>p:first-child >strong:contains(\"Dagspa\")):has(a[href*=\"964ca56c-3a1c-4d62-b142-335548514040\"])",
+      "match": "Entré till SPA",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:(?:fredag|lördag) [0-9]+ kr|tisdag/onsdag/torsdag [0-9]+ kr \\(kl- *[0-9]{1,2}-[0-9]{1,2}\\)|fredag [0-9]+ kr \\(kl\\. *[0-9]{1,2}-[0-9]{1,2}\\))$",
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
     }
   ],
   "badhuset-kaskad": [
@@ -6780,6 +6788,18 @@
       "prices": true,
       "priceRows": "^[0-9]+ kr/vuxen, betalas med Swish[.]$",
       "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true
+    }
+  ],
+  "soderkopings-brunn-spa": [
+    {
+      "url": "https://sbrunn.se/spa/",
+      "title": "Spaentré utan boende",
+      "selector": "html:has(head link[rel=canonical][href=\"https://sbrunn.se/spa/\"]) main .fusion-layout-column:has(h2:contains(\"Entré\")):has(p b:contains(\"Ej boende\"))",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^(?:ERBJUDANDE: Måndag[–-]Torsdag: [0-9]+ kr/person mellan kl[.] 08:00[–-]15:00[.] Övrig tid [0-9]+ kr/person[.]|Fredag[–-]Söndag: [0-9]+ kr/person)$",
+      "requiredPriceRows": 2,
       "retainLastGoodOnFailure": true
     }
   ]

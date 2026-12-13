@@ -44758,6 +44758,16 @@
   },
   {
     "id": "soderkopings-brunn-spa",
+    "poolTemperatures": {
+      "url": "https://sbrunn.se/spa/",
+      "selector": "html:has(head link[rel=canonical][href=\"https://sbrunn.se/spa/\"]) main .fusion-text p:contains(\"stor utomhuspool\")",
+      "splitOn": ", ",
+      "valueOnly": true,
+      "prefixes": {
+        "Stor utomhuspool": "stor utomhuspool ",
+        "Liten sittpool utomhus": "liten sittpool utomhus "
+      }
+    },
     "spaAmenityPages": [
       {
         "url": "https://sbrunn.se/spa/",
@@ -44805,6 +44815,10 @@
       },
       {
         "name": "Sittpool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Liten sittpool utomhus",
         "kind": "leisure"
       }
     ],
@@ -57524,6 +57538,13 @@
   },
   {
     "id": "badhotellet-tranas-spa",
+    "poolTemperatures": {
+      "url": "https://badhotellet.com/mer-om-vart-spa/",
+      "selector": "html:has(head link[rel=canonical][href=\"https://badhotellet.com/mer-om-vart-spa/\"]) main .wp-block-cover__inner-container p > strong:contains(\"gradiga pool\")",
+      "suffixes": {
+        "Uppvärmd inomhuspool": " gradiga pool"
+      }
+    },
     "spaAmenityPages": [
       {
         "url": "https://badhotellet.com/mer-om-vart-spa/",
