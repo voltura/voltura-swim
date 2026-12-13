@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import venues from "../data/registered-venues.json" with { type: "json" };
-import { parseRegistered } from "../scripts/registered.mjs";
+import { importRegistered, parseRegistered } from "../scripts/registered.mjs";
 
 // Batch F2 (2026-12-10): Sweden opening-hours coverage, long tail second half.
 // Each test feeds live-shaped fixture HTML (copied from the official source
@@ -142,16 +142,30 @@ test("Mossbylund does not promote hotel spa hours to public day-pass hours", () 
   assert.throws(() => read("mossbylund-spa", hotel), /Unverified Mossbylund public spa windows/u);
 });
 
-test("Billingehus publishes Elevation Spa hours for the COMPLETE day-spa package", () => {
+test("Billingehus keeps Elevation Spa property hours separate from four-hour COMPLETE bookings", () => {
   const html = `<main><div class="accordion-content-wrapper"><p>Earth Spa har öppet:<br>Måndag kl. 08–20</p>`
     + `<p>När du bokar och väljer COMPLETE får du tillgång till både Earth Spa och Elevation Spa.</p>`
     + `<p>Elevation Spa har öppet:<br>Måndag kl. 09–20<br>Tisdag–fredag kl. 14–20<br>Lördag–söndag kl. 09–20</p></div></main>`;
   const section = read("billingehus-elevation-spa", html);
-  const booked = start => [{ start, end: 1200, restricted: true, publicBookable: true }];
-  assert.deepEqual(weekOf(section)[0], booked(540));
-  assert.deepEqual(weekOf(section)[1], booked(840));
-  assert.deepEqual(weekOf(section)[5], booked(540));
+  assert.equal(section.reservationOnly, true);
+  const property = start => [{ start, end: 1200 }];
+  assert.deepEqual(weekOf(section)[0], property(540));
+  assert.deepEqual(weekOf(section)[1], property(840));
+  assert.deepEqual(weekOf(section)[5], property(540));
   assert.throws(() => read("billingehus-elevation-spa", html.replace("När du bokar och väljer COMPLETE får du tillgång till både Earth Spa och Elevation Spa.", "")), /Unrecognized published spa timetable/u);
+});
+
+test("Billingehus source outage cannot restore a previous property-wide booking claim", async () => {
+  const v = byId("billingehus-elevation-spa"), html = `<main><div class="accordion-content-wrapper">
+  <p>När du bokar och väljer COMPLETE får du tillgång till både Earth Spa och Elevation Spa.</p>
+  <p>Elevation Spa har öppet:<br>Måndag kl. 09–20<br>Tisdag–fredag kl. 14–20<br>Lördag–söndag kl. 09–20</p></div></main>`;
+  const old = parseRegistered({ ...v, spaDayHours: { ...v.spaDayHours, publicBooking: true } }, html, html, today, stamp);
+  assert.equal(old.sections[0].hours[0].week[0][0].publicBookable, true);
+  const use = async (_, attempt) => { try { return await attempt(); } catch { return undefined; } };
+  const result = await importRegistered(() => { throw Error("offline"); }, use, { facilities: [old] }, "2026-12-10T09:00:00Z", today);
+  const section = result.find(f => f.id === old.id).sections[0];
+  assert.deepEqual(section.hours[0].week[0], [{ start: 540, end: 1200 }]);
+  assert.equal(section.sources.hours.checkedAt, stamp);
 });
 
 test("Hagastrand publishes the four entry slots as 10:00-22:00 every day", () => {

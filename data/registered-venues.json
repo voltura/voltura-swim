@@ -21779,6 +21779,39 @@
     "visitPages": [
       {
         "url": "https://www.smogenshafvsbad.se/spa/babyspa/",
+        "title": "Sista babyspa 2026",
+        "selector": "h1",
+        "requiredText": "^Babyspa$",
+        "validTo": "2026-12-16",
+        "rules": [
+          {
+            "selector": ".wpb_wrapper p",
+            "pattern": "^Sista onsdagen 2026 är 16/12[.]",
+            "text": "Sista babyspa 2026 är onsdag 16 december. Det är ett separat bokat pass, inte ordinarie badtid."
+          }
+        ]
+      },
+      {
+        "url": "https://www.smogenshafvsbad.se/spa/dagspa/",
+        "title": "Inför spabesöket",
+        "selector": "h1",
+        "requiredText": "^Dagspa$",
+        "rules": [
+          {
+            "selector": ".wpb_wrapper p",
+            "lineCount": 3,
+          "pattern": "Lån av handduk och tofflor ingår[.]\\s+En kostnad på 50:- pp om man vill hyra morgonrock[.]",
+            "text": "Handduk och tofflor ingår i spaentrén. Morgonrock kan hyras för 50 kr per person."
+          },
+          {
+            "selector": ".wpb_wrapper p",
+            "pattern": "Helger bokas endast med kort varsel[.] Ring oss för att se tillgängligheten till spa[.]",
+            "text": "Helgers dagspa kan bokas med kort varsel och i mån av plats."
+          }
+        ]
+      },
+      {
+        "url": "https://www.smogenshafvsbad.se/spa/babyspa/",
         "title": "Boka babyspa",
         "selector": "html:has(head link[rel=canonical][href=\"https://www.smogenshafvsbad.se/spa/babyspa/\"]) h2",
         "requiredText": "^Babyspa på Smögens Hafvsbad$",
@@ -21895,6 +21928,17 @@
             "url": "https://www.smogenshafvsbad.se/wp-content/uploads/2024/03/sm_spa_innepool.jpg",
             "preview": "https://www.smogenshafvsbad.se/wp-content/uploads/2024/03/sm_spa_innepool-768x512.jpg",
             "caption": "Inomhuspoolen på Smögens Hafvsbad"
+          }
+        ]
+      },
+      {
+        "url": "https://www.smogenshafvsbad.se/spa/",
+        "publisher": "Smögens Hafvsbad",
+        "images": [
+          {
+            "url": "https://www.smogenshafvsbad.se/wp-content/uploads/2022/09/utepool-terrass.jpg",
+            "preview": "https://www.smogenshafvsbad.se/wp-content/uploads/2022/09/utepool-terrass-768x512.jpg",
+            "caption": "Utomhuspoolen på terrassen vid Smögens Hafvsbad"
           }
         ]
       }
@@ -28250,6 +28294,18 @@
       ]
     }],
     "visitPages": [
+      {
+        "url": "https://hindasgarden.se/wp-content/uploads/2026/04/nya-2026spa-meny.pdf#page=2",
+        "title": "Hyr badkläder",
+        "pdfPage": 2,
+        "linkedFrom": "https://hindasgarden.se/spa/spameny/",
+        "rules": [
+          {
+            "pattern": "^Badkläder finns att hyra[.]$",
+            "text": "Badkläder finns att hyra."
+          }
+        ]
+      },
       {
         "url": "https://hindasgarden.se/wp-content/uploads/2026/04/nya-2026spa-meny.pdf#page=2",
         "linkedFrom": "https://hindasgarden.se/spa/spameny/",
@@ -48146,7 +48202,9 @@
         "name": "Simbassäng med motström",
         "length": 12,
         "kind": "leisure"
-      }
+      },
+      { "name": "Trippelpool", "kind": "leisure" },
+      { "name": "Kallpool", "kind": "leisure" }
     ],
     "amenities": [
       "sauna",
@@ -48526,6 +48584,19 @@
     "visitPages": [
       {
         "url": "https://www.skistar.com/sv/boende/hotel-lodge/skistar-lodge-hundfjallet/frost-pool-sauna/",
+        "title": "Simkrav för barn utan vuxen",
+        "selector": "h1",
+        "requiredText": "Frost",
+        "rules": [
+          {
+            "selector": "li",
+            "pattern": "^Barn över 12 år får besöka spa-området utan vuxet sällskap, men måste kunna simma minst 200 meter[.]$",
+            "text": "Barn över 12 år som besöker spat utan vuxen måste kunna simma minst 200 meter."
+          }
+        ]
+      },
+      {
+        "url": "https://www.skistar.com/sv/boende/hotel-lodge/skistar-lodge-hundfjallet/frost-pool-sauna/",
         "selector": "main h1",
         "requiredText": "^Frost Spa$",
         "title": "Familjebesök på Frost Spa",
@@ -48604,6 +48675,17 @@
             "url": "https://www.skistar.com/globalassets/bilder-nya-skistar.com/boende/skistar-lodge/skistar-lodge-hundfjallet/frost-pool-sauna/skistar-lodge-hundfjallet-bad-spa.jpg?maxwidth=1280&quality=80",
             "caption": "Poolen på Frost Spa",
             "preview": "https://www.skistar.com/globalassets/bilder-nya-skistar.com/boende/skistar-lodge/skistar-lodge-hundfjallet/frost-pool-sauna/skistar-lodge-hundfjallet-bad-spa.jpg?maxwidth=640&quality=80"
+          }
+        ]
+      },
+      {
+        "url": "https://www.skistar.com/sv/boende/hotel-lodge/skistar-lodge-hundfjallet/frost-pool-sauna/",
+        "publisher": "SkiStar",
+        "images": [
+          {
+            "url": "https://www.skistar.com/globalassets/bilder-nya-skistar.com/boende/skistar-lodge/skistar-lodge-hundfjallet/frost-pool-sauna/sauna-experience-skistar-lodge-hundfjallet.jpg?maxwidth=1280&quality=80",
+            "preview": "https://www.skistar.com/globalassets/bilder-nya-skistar.com/boende/skistar-lodge/skistar-lodge-hundfjallet/frost-pool-sauna/sauna-experience-skistar-lodge-hundfjallet.jpg?maxwidth=640&quality=80",
+            "caption": "Bastun på Frost Spa Hundfjället"
           }
         ]
       }
@@ -53440,7 +53522,8 @@
       {
         "name": "Uppvärmd takpool",
         "kind": "leisure"
-      }
+      },
+      { "name": "Kallkar", "kind": "leisure" }
     ],
     "amenities": [
       "relaxArea",
@@ -58055,7 +58138,6 @@
     "spaDayHours": {
       "selector": "main .accordion-content-wrapper > p",
       "match": "När du bokar och väljer COMPLETE får du tillgång till både Earth Spa och Elevation Spa.",
-      "publicBooking": true,
       "week": [
         {
           "from": 0,
@@ -63375,7 +63457,9 @@
       {
         "name": "Japanska varma källor",
         "kind": "leisure"
-      }
+      },
+      { "name": "Kallkar i Bastuoas", "kind": "leisure", "depth": [1.2, 1.2], "temperatureApproximate": 8 },
+      { "name": "Kallbadstunna på takterrassen", "kind": "leisure" }
     ],
     "amenities": [
       "relaxArea"
@@ -66926,6 +67010,7 @@
       },
       {
         "name": "Jacuzzi",
+        "quantity": 2,
         "kind": "leisure"
       }
     ],

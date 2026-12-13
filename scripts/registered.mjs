@@ -20123,6 +20123,22 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         }
       }
       if (venue.format === "badhotelletDaySpa") fallback = forgetBadhotelletGuestHours(fallback, venue);
+      if (venue.id === "billingehus-elevation-spa" && fallback?.sections.length === 1) {
+        const [section] = fallback.sections;
+        const url = "https://billingehus.com/erbjudanden/bara-vara/";
+        if (section.id === venue.id && section.reservationOnly && section.sources.hours.url === url) {
+          // A previous pull may contain this site's former property-wide booking flag.
+          // Keep the published timetable and its original stamp, but not the unsupported slot claim.
+          const hours = section.hours.map(group => group.label === "Spa" && group.kind === "swim" &&
+            group.source?.url === url && !group.bookingSlots && !group.weeklyBookingSlots
+            ? { ...group, week: group.week.map(day => day?.map(interval => {
+              if (interval.publicBookable !== true) return interval;
+              const { publicBookable: _bookable, restricted: _restricted, ...window } = interval;
+              return window;
+            }) ?? null) } : group);
+          fallback = { ...fallback, sections: [{ ...section, hours }] };
+        }
+      }
       if (venue.format === "elisefarmDaySpa") fallback = forgetElisefarmPropertyHours(fallback, venue);
       const expiredAmenityPages = amenityPages.filter(page => page.validTo && page.validTo < today);
       if (fallback && expiredAmenityPages.length) {
