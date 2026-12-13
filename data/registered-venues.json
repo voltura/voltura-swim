@@ -57034,6 +57034,18 @@
     },
     "visitPages": [
       {
+        "url": "https://www.skepparholmen.se/vart-spa/",
+        "title": "Kallbad i havet",
+        "selector": "html:has(head link[rel=canonical][href='https://www.skepparholmen.se/vart-spa/']) p:contains('kallbad och isvak i havet')",
+        "requiredText": "kallbad och isvak i havet",
+        "rules": [
+          {
+            "pattern": "kallbad och isvak i havet ett stenkast från spat",
+            "text": "Kallbad och vinterisvak i havet finns nära spaet. Det är inte en extra bassäng."
+          }
+        ]
+      },
+      {
         "url": "https://www.skepparholmen.se/offers/spa-pass/",
         "title": "Angivna starttider för Spa Pass",
         "selector": "html:has(head link[rel=canonical][href='https://www.skepparholmen.se/offers/spa-pass/']):has(a[href*='standaloneAddonPackageId=ac33bae3-d359-491b-853f-3a7bb1b5b9e5']) h3",
@@ -57041,8 +57053,8 @@
         "rules": [
           {
             "selector": "li:contains('Tillgång till hela spaområdet')",
-            "pattern": "^Tillgång till hela spaområdet från 09:00 [–-] 12:00, 13:00 [–-] 16:00, 16:30 [–-] 19:00 eller 20:00 [–-] 23:00\\b",
-            "text": "Spa Pass erbjuds i fyra pass: 09:00–12:00, 13:00–16:00, 16:30–19:00 eller 20:00–23:00. Se bokningen för vilka pass som går att boka valt datum."
+            "pattern": "^Tillgång till hela spaområdet från 09:00 [–-] 12:00, 13:00 [–-] 16:00, 16:30 [–-] 19:(?:00|30) eller 20:00 [–-] 23:00\\b",
+            "text": "Spa Pass har starttider kl. 09.00, 13.00, 16.30 och 20.00. Kontrollera sluttid och lediga pass i bokningen."
           }
         ]
       },
@@ -65880,7 +65892,8 @@
           39,
           39
         ]
-      }
+      },
+      {"name":"Vinhusets utomhuspool","kind":"leisure"}
     ],
     "amenities": [
       "relaxArea"
@@ -70996,7 +71009,8 @@
         "name": "Japanska utomhusbad",
         "quantity": 2,
         "kind": "leisure"
-      }
+      },
+      {"name":"Plaskpool inomhus","kind":"leisure"}
     ],
     "amenities": [
       "gym",
