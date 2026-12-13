@@ -7585,6 +7585,42 @@
     "id": "rimbo-badhus",
     "visitPages": [
       {
+        "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/trivsel--och-sakerhetsregler-for-rimbo-badhus/",
+        "title": "Badregler och värdeskåp",
+        "selector": "main h1",
+        "requiredText": "^Trivsel- och säkerhetsregler för Rimbo badhus$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Barn som är under 12 år och/eller ej simkunniga, ska medföljas av badande eller ombytt vuxen[.]$",
+            "text": "Barn under 12 år och barn som inte kan simma behöver ha med en badande eller ombytt vuxen."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Ungdomar som besöker badet utan vuxet sällskap ska ha fyllt 12 år och kunna simma 200 meter[.]$",
+            "text": "Ungdomar som badar utan vuxen måste ha fyllt 12 år och kunna simma 200 meter."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Du ansvarar själv över dina värdesaker[.] Värdeskåp finns i simhallen, medtag eget hänglås[.]$",
+            "text": "Det finns värdeskåp i simhallen. Ta med eget hänglås."
+          }
+        ]
+      },
+      {
+        "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/fakta-om-rimbo-badhus/",
+        "title": "Motionsbana på Rimbo badhus",
+        "selector": "main h1",
+        "requiredText": "^Fakta om Rimbo badhus$",
+        "rules": [
+          {
+            "selector": "main p:contains('Minst en bana')",
+            "pattern": "\\bMinst en bana är alltid öppen för motionssimning[.]",
+            "text": "Minst en bana är avsedd för motionssim när badhuset är öppet."
+          }
+        ]
+      },
+      {
         "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/rimbo-badhus/fakta-om-rimbo-badhus/",
         "title": "Matsäck på Rimbo badhus",
         "rules": [
@@ -8149,7 +8185,31 @@
     }],
     "amenitiesPage": { "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/fakta-om-hallstavik-badhus/", "accessibilityGuide": { "pattern": "^Med anledning av lokalernas storlek och utformning .*Det finns dock tillgång till bland annat duschrullstol och lift\\." } },
     "supplementalPoolsUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/fakta-om-hallstavik-badhus/",
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-badhus/trivsel--och-sakerhetsregler-for-hallstavik-badhus/",
+        "title": "Badregler och värdeskåp",
+        "selector": "main h1",
+        "requiredText": "^Trivsel- och säkerhetsregler för Hallstavik badhus$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Barn som är under 12 år och/eller ej simkunniga, ska medföljas av badande eller ombytt vuxen[.]$",
+            "text": "Barn under 12 år och barn som inte kan simma behöver ha med en badande eller ombytt vuxen."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Ungdomar som besöker badet utan vuxet sällskap ska ha fyllt 12 år och kunna simma 200 meter[.]$",
+            "text": "Ungdomar som badar utan vuxen måste ha fyllt 12 år och kunna simma 200 meter."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Du ansvarar själv över dina värdesaker[.] Värdeskåp finns i simhallen[.]$",
+            "text": "Det finns värdeskåp i simhallen."
+          }
+        ]
+      },
+      {
       "url": "https://www.norrtalje.se/evenemang/2026/september/after-school-hallstavik-badhus/",
       "title": "Efter skolan på Hallstavik badhus 17 december",
       "selector": ".eventpage-dl_wrapper",
@@ -9296,6 +9356,24 @@
     "operator": "Sigtuna kommun",
     "id": "midgardsbadet",
     "visitPages": [
+      {
+        "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/bra-att-veta-infor-besoket/karta-over-midgardsbadet.html",
+        "title": "Tillgänglighet vid rehabbassängen",
+        "selector": "main h1",
+        "requiredText": "^Karta över Midgårdsbadet$",
+        "rules": [
+          {
+            "selector": "main h3#h-4Rehabbassang + ul li",
+            "pattern": "^Liftar och hissar finns som hjälpmedel[.]$",
+            "text": "Vid rehabbassängen finns lyft- och hisshjälpmedel."
+          },
+          {
+            "selector": "main h3#h-9Omkladningsrumrehab + p",
+            "pattern": "^Mindre omklädningsrum i anslutning till rehabbassängen[.]$",
+            "text": "Det finns ett mindre omklädningsrum intill rehabbassängen."
+          }
+        ]
+      },
       {
         "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/priser-pa-midgardsbadet.html",
         "title": "Ledsagare och personlig assistent",
