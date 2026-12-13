@@ -10471,6 +10471,31 @@ function arvikaComboSchedules($, venue, source, today) {
 }
 
 
+async function collectArvikaComboAge(section, prior, today, fetchOfficial, trySource) {
+  const relevant = section.schedules.filter(schedule => schedule.from && schedule.to && schedule.from <= today && today <= schedule.to &&
+    /^https:\/\/www\.arvika\.se\/download\/[^/]+\/\d{13}\/Badschema%20v\.\d{1,2}\.pdf$/iu.test(schedule.url));
+  if (relevant.length !== 1) return;
+  const [schedule] = relevant;
+  const week = /Badschema%20v\.(\d{1,2})\.pdf$/iu.exec(schedule.url)[1];
+  const text = "Kombibassängen vecka " + Number(week) + ": 18-årsgräns även för allmänhetens bad. Relaxområdet har också 18-årsgräns.";
+  const confirmed = await trySource(schedule.url, async () => {
+    const bytes = await fetchOfficial(schedule.url, "bytes");
+    if (new TextDecoder().decode(bytes.slice(0, 5)) !== "%PDF-") throw new Error("Expected the Arvika combination-pool PDF");
+    const { text: pages } = await extractText(bytes.slice(), { mergePages: false });
+    if (pages.length !== 1) throw new Error("Unexpected Arvika combination-pool edition");
+    const page = normal(pages[0]);
+    const edition = new RegExp("KOMBIBASSÄNGEN V[.]0?" + Number(week) + "[.]? ", "iu");
+    if (!edition.test(page)) throw new Error("Wrong Arvika combination-pool week");
+    return /ALLMÄNHET: ALLA ÄR VÄLKOMNA, OBS! 18-ÅRSGRÄNS I KOMBIBASSÄNGEN/iu.test(page)
+      && /I Relaxområdet är det 18[–-]årsgräns/iu.test(page);
+  });
+  const retained = confirmed === undefined && prior?.schedules.some(old => old.url === schedule.url && old.from === schedule.from &&
+    old.to === schedule.to) && prior.visit?.notes.includes(text);
+  if (!confirmed && !retained) return;
+  section.visit ??= { notes: [], links: [] };
+  if (!section.visit.notes.includes(text)) section.visit.notes.push(text);
+}
+
 function arvikaChristmas($, source, today, group, publicStart, previous) {
   const end = "2027-01-06";
   if (today > end) return { exceptions: [], notices: [] };
@@ -20381,6 +20406,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       if (facility && venue.id === "flens-simhall") {
         await collectFlenHolidayHours(facility.sections[0], previousSection, supplementalOpeningPage, today, stamp, fetchOfficial, trySource);
+      }
+      if (facility && venue.id === "arvika-simhall") {
+        await collectArvikaComboAge(facility.sections[0], previousSection, today, fetchOfficial, trySource);
       }
       if (facility && venue.id === "vilanbadet") {
         await collectVilanWarmHours(facility.sections[0], previousSection, today, stamp, fetchOfficial, trySource);
