@@ -52956,6 +52956,26 @@
           }
         ]
       }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.hagabadet.se/tjanster/purespa-entre/",
+        "title": "PureSpa Entré – pris och längd",
+        "selector": "html:has(.wp-block-mild-brp-service-info .card:has(p:contains('Hagabadet i Haga'))) h1",
+        "requiredText": "^PureSpa Entré$",
+        "rules": [
+          {
+            "selector": ".wp-block-mild-brp-service-info .card:has(p:contains('Hagabadet i Haga')) p",
+            "pattern": "^Ord[.] pris fr 700\\s*kr$",
+            "text": "Det förbokade dagspapaketet PureSpa Entré kostar från 700 kr."
+          },
+          {
+            "selector": ".wp-block-mild-brp-service-info .card:has(p:contains('Hagabadet i Haga')) p:has(>strong:contains('Tid:'))",
+            "pattern": "^(?:Tid: )?ca 2 timmar$",
+            "text": "PureSpa Entré gäller i cirka två timmar."
+          }
+        ]
+      }
     ]
   },
   {
@@ -60779,6 +60799,37 @@
       {
         "kind": "swim",
         "label": "Spa"
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://obiespa.try.be/items/6759824029b911b7a50b52a5/obie-spa-experience-day-spa",
+        "title": "Obie Spa Experience – pris och åldersgräns",
+        "selector": "html:has(head link[rel=canonical][href=\"https://obiespa.try.be/items/6759824029b911b7a50b52a5/obie-spa-experience-day-spa\"]) h1",
+        "requiredText": "^Obie Spa Experience - Day Spa$",
+        "rules": [
+          {
+            "selector": "div.react-availability-check[data-offering-id='6759824029b911b7a50b52a5'] div.text-gray-500.text-sm.flex-1:has(>span.block.text-xl.font-medium.text-gray-800)",
+            "lineCount": 2,
+            "pattern": "^From SEK 395[.]00$",
+            "text": "Obie Spa Experience kan bokas som dagspa från 395 kr per person."
+          },
+          {
+            "selector": ".prose li > p > strong",
+            "pattern": "^2 timmars spaentré$",
+            "text": "Dagspaentrén gäller i två timmar."
+          },
+          {
+            "selector": ".prose.prose-sm p:has(>strong:contains('Åldersgräns'))",
+            "pattern": "^Åldersgräns: 18\\s*år [(]16\\s*år i målsmanssällskap[)]$",
+            "text": "Ordinarie åldersgräns är 18 år, eller 16 år i målsmans sällskap."
+          },
+          {
+            "selector": ".prose.prose-sm p:has(>strong:contains('Åldersgräns')) > em",
+            "pattern": "^Under skollov tillåts barn från 8\\s*år de första slottiderna 10:30-12:30, 13:00-15:00 & 15:30-17:30 självklart i målsmanssällskap$",
+            "text": "Under skolloven kan barn från 8 år följa med sin målsman på utvalda tidigare dagspapass. Kontrollera lediga tider i bokningen."
+          }
+        ]
       }
     ]
   },
@@ -70445,7 +70496,27 @@
         }
       ]
     },
-    "hoursUrl": "https://www.hagabadet.se/hagabadets-oaser/hagabadet-alvstranden/"
+    "hoursUrl": "https://www.hagabadet.se/hagabadets-oaser/hagabadet-alvstranden/",
+    "visitPages": [
+      {
+        "url": "https://www.hagabadet.se/tjanster/purespa-entre/",
+        "title": "PureSpa Entré – pris och längd",
+        "selector": "html:has(.wp-block-mild-brp-service-info .card:has(p:contains('Hagabadet Älvstranden,'))) h1",
+        "requiredText": "^PureSpa Entré$",
+        "rules": [
+          {
+            "selector": ".wp-block-mild-brp-service-info .card:has(p:contains('Hagabadet Älvstranden,')) p",
+            "pattern": "^Ord[.] pris fr 700\\s*kr$",
+            "text": "Det förbokade dagspapaketet PureSpa Entré kostar från 700 kr."
+          },
+          {
+            "selector": ".wp-block-mild-brp-service-info .card:has(p:contains('Hagabadet Älvstranden,')) p:has(>strong:contains('Tid:'))",
+            "pattern": "^(?:Tid: )?ca 2 timmar$",
+            "text": "PureSpa Entré gäller i cirka två timmar."
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "hagabadet-drottningtorget",
@@ -70542,6 +70613,26 @@
           {
             "url": "https://www.hagabadet.se/wp-content/uploads/2024/11/header-rodljus-2560x1440-1-1536x864.jpg.webp",
             "caption": "Rödljusterapi på Hagabadet Drottningtorget"
+          }
+        ]
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.hagabadet.se/tjanster/purespa-entre/",
+        "title": "PureSpa Entré – pris och längd",
+        "selector": "html:has(.wp-block-mild-brp-service-info .card:has(p:contains('Hagabadet Drottningtorget,'))) h1",
+        "requiredText": "^PureSpa Entré$",
+        "rules": [
+          {
+            "selector": ".wp-block-mild-brp-service-info .card:has(p:contains('Hagabadet Drottningtorget,')) p",
+            "pattern": "^Ord[.] pris fr 700\\s*kr$",
+            "text": "Det förbokade dagspapaketet PureSpa Entré kostar från 700 kr."
+          },
+          {
+            "selector": ".wp-block-mild-brp-service-info .card:has(p:contains('Hagabadet Drottningtorget,')) p:has(>strong:contains('Tid:'))",
+            "pattern": "^(?:Tid: )?ca 2 timmar$",
+            "text": "PureSpa Entré gäller i cirka två timmar."
           }
         ]
       }
