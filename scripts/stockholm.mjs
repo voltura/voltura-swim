@@ -1320,6 +1320,15 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   };
 }
 
+// Publisher only: reviewed exact Motionera hero assets. Do not imply a
+// photographer or a reuse licence, or change which photo the card uses.
+const cityReviewedHero = {
+  "beckomberga-simhall": "beckomberga.jpg",
+  "tensta-simhall": "tensta_simhall_2.jpg",
+  "vastertorps-simhall": "vastertorps-simhall.jpg",
+  "hogdalens-simhall": "hogdalen/hogdalens-simhalls-stora-bassang.jpg",
+};
+
 function venuePhotos($, item, source) {
   return $("main img").toArray().flatMap((element, index) => {
     const src = $(element).attr("src");
@@ -1331,7 +1340,11 @@ function venuePhotos($, item, source) {
     const hero = index === 0 && /\/c2x1_|\/b16x9_|\/serviceunitspage\//u.test(url.pathname);
     if (!dedicated && !hero) return [];
     const preview = advertisedPreview($, element, url.origin);
-    return [{ url: url.href, source, caption, ...(preview ? { preview } : {}) }];
+    const reviewedHero = cityReviewedHero[item.id];
+    const publisher = hero && reviewedHero && source === city + "/trana-gymma-simma/" + item.id + "/" &&
+      url.href === city + "/optimized/c2x1_medium/siteassets/motionera-simma-och-trana/simhallar/" + reviewedHero + "?format=jpeg"
+      ? "Stockholms stad (Motionera, simma och träna)" : undefined;
+    return [{ url: url.href, source, caption, ...(preview ? { preview } : {}), ...(publisher ? { publisher } : {}) }];
   });
 }
 
