@@ -5586,19 +5586,27 @@ function parseHalledal($, venue, source, today) {
   const iso = (year, month, day) => new Date(Date.UTC(year, month, day)).toISOString().slice(0, 10);
   const closures = [year - 1, year, year + 1].map(start => ({ from: iso(start, closedMonths[0], 1),
     to: iso(start + Number(closedMonths[1] < closedMonths[0]), closedMonths[1] + 1, 0) }));
-  exceptions.push(...closures.map(period => ({ ...period, intervals: [] })));
+  const poolAndEntry = hours.filter(group => group.kind === "swim" || group.kind === "entry");
+  for (const period of closures) for (const group of poolAndEntry) {
+    exceptions.push({ ...period, kind: group.kind, label: group.label, intervals: [] });
+  }
   for (let date = addDays(today, -7); date <= addDays(today, 370); date = addDays(date, 1)) {
     if (new Date(date).getUTCDay() !== 6) continue;
     const [start, end] = saturdayMonths;
     const month = Number(date.slice(5, 7)) - 1;
     const inSeason = start <= end ? month >= start && month <= end : month >= start || month <= end;
-    if (!inSeason) exceptions.push({ from: date, to: date, intervals: [] });
+    if (!inSeason) for (const group of poolAndEntry) addOverride(exceptions, group, date, []);
   }
   const ageRule = lines($, $("main p")).find(row => /^På onsdagar efter.+endast motionssim/iu.test(row));
-  if (ageRule) swim.notes.push(ageRule);
+  const wednesday = table.find(row => /^onsdag$/iu.test(row[0]));
+  const tableAge = wednesday?.[captions]?.match(/från\s+(\d+)\s+år/iu)?.[1];
+  const noteAge = ageRule?.match(/åldersgräns\s+(\d+)\s+år/iu)?.[1];
+  if (tableAge && noteAge && tableAge !== noteAge) {
+    swim.notes.push("Onsdag kväll: endast motionssim. Kommunens tabell och besökstext anger olika åldersgränser (" + tableAge + " respektive " + noteAge + " år). Kontrollera med simhallen före besöket.");
+  } else if (ageRule) swim.notes.push(ageRule);
   const active = closures.find(period => period.from <= today && today <= period.to);
-  const closure = active && { ...active, text: "Sommarstängt", url: source.url };
-  return { hours, exceptions, closure };
+  const notices = active ? [{ ...active, text: "Badet är sommarstängt. Gymmet är öppet enligt sitt eget schema.", url: source.url }] : [];
+  return { hours, exceptions, notices };
 }
 
 function parseArjeplogWeek($, venue, source, today) {

@@ -683,7 +683,8 @@
     "location": [62.806359, 17.862409],
     "groups": [
       { "column": "bad", "label": "Bad", "kind": "swim", "poolKind": "lap", "poolLength": 16.67 },
-      { "column": "kassa", "label": "Insläpp", "kind": "entry" }
+      { "column": "kassa", "label": "Insläpp", "kind": "entry" },
+      { "column": "styrketräning", "label": "Gym", "kind": "gym" }
     ],
     "pools": [{ "name": "Simbassängen", "length": 16.67, "kind": "lap" }],
     "amenities": ["gym"],
