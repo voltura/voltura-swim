@@ -1,3 +1,4 @@
+import { ulricehamnChristmas } from "./ulricehamn-christmas.mjs";
 import { lysekilPublicSauna, ulricehamnPublicSauna, sibbarpsPublicSauna } from "./swedish-public-kallbad.mjs";
 import { nolhagaChristmas } from "./nolhaga-holiday-hours.mjs";
 import { hagadalChristmas, hagadalSchoolHolidayHold, retainedHagadalChristmas } from "./hagadal-christmas.mjs";
@@ -3531,7 +3532,7 @@ function falkopingClockText(text) {
     (_, start, startMinute, end, endMinute) => `${start}:${startMinute ?? "00"}–${end}:${endMinute ?? "00"}`);
 }
 
-function parseUlricehamnSimhall($, _venue, source, today) {
+function parseUlricehamnSimhall($, venue, source, today, calendar) {
   const winter = heading($, "^Öppettider 31 augusti till 31 maj$").parent();
   const summer = heading($, "^Öppettider 1 juni till 30 augusti$").parent();
   const hours = [
@@ -3580,6 +3581,7 @@ function parseUlricehamnSimhall($, _venue, source, today) {
     });
   if (!holidays.length) throw new Error("Missing Ulricehamn simhall public holidays");
   const exceptions = [];
+  const dated = ulricehamnChristmas($, calendar, venue.hoursCalendarUrl, today);
   for (let offset = 0; offset < 42; offset++) {
     const date = addDays(today, offset);
     const weekday = (new Date(date).getUTCDay() + 6) % 7;
@@ -3588,7 +3590,12 @@ function parseUlricehamnSimhall($, _venue, source, today) {
     const closed = holidays.some(holiday => closures[holiday.name] === date);
     const week = day < "06-01" || day >= "08-31" ? winterWeek
       : date >= summerStart && date.slice(0, 4) === summerStart?.slice(0, 4) ? summerWeek : undefined;
-    if (closed) hours.forEach(group => addOverride(exceptions, group, date, []));
+    const exact = dated.get(date);
+    if (exact) hours.forEach((group, index) => {
+      if (exact[index] === undefined) exceptions.push({ from: date, to: date, label: group.label, kind: group.kind, unconfirmed: true });
+      else addOverride(exceptions, group, date, exact[index]);
+    });
+    else if (closed) hours.forEach(group => addOverride(exceptions, group, date, []));
     else if (week) hours.forEach((group, index) => addOverride(exceptions, group, date, week[weekday][index]));
   }
   return { hours, exceptions, holidays };
