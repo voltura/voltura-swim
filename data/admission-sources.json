@@ -769,6 +769,7 @@
       "match": "Kallbadhuset",
       "prices": true,
       "priceRows": "^Dagskort –",
+      "terms": "^(?:Hyra av bastu per timme|Årskort|Familjekort)",
       "validTo": "2026-12-31"
     }
   ],

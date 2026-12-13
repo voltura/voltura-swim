@@ -32777,7 +32777,7 @@
     "url": "https://www.borgholm.se/akerbobadet/",
     "factsSelector": ".page-content",
     "directory": "https://www.borgholm.se/badhus",
-    "address": "Byrumsvägen 14",
+    "address": "Badringen 8",
     "district": "Löttorp",
     "location": [57.166479, 17.004777],
     "contact": { "phone": "0485-881 49", "email": "akerbobadet@borgholm.se" },
@@ -32809,7 +32809,7 @@
     "format": "datedAkerbobadetOutdoor",
     "url": "https://www.borgholm.se/akerbobadet/",
     "directory": "https://www.borgholm.se/badhus",
-    "address": "Byrumsvägen 14",
+    "address": "Badringen 8",
     "district": "Löttorp",
     "location": [57.16649, 17.00468],
     "environment": "outdoor",
@@ -39588,6 +39588,7 @@
     "visit": {
       "notes": [
         "Badhuset är bokningsbart 28 september 2026–1 juni 2027. Anläggningen kan hyras av privatpersoner. Bokning krävs och nyckel samt passerkort hämtas hos biblioteket.",
+        "Högst 20 badande samtidigt. Det är inte tillåtet att äta inne i badhuset.",
         "Hela badhuset kostar 315 kr per timme för privatpersoner. Bidragsberättigade föreningar i Tibro kommun betalar 105 kr per timme."
       ],
       "links": [
@@ -39647,7 +39648,8 @@
     ],
     "visit": {
       "notes": [
-        "Hela bassängen förbokas per timme via e-post eller telefon. Upp till tio badande per bokning."
+        "Hela bassängen förbokas per timme via e-post eller telefon. Upp till tio badande per bokning.",
+        "Varmbassängen är 10 × 5 meter och som djupast 1,65 meter."
       ]
     },
     "booking": [
@@ -43344,6 +43346,10 @@
     "pools": [
       {
         "name": "Ägget",
+        "kind": "leisure"
+      },
+      {
+        "name": "Curmans varma pool",
         "kind": "leisure"
       }
     ],
