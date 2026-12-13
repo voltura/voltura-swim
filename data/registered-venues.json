@@ -9021,7 +9021,18 @@
       },
       "allPoolsPrefix": "Temperatur:"
     },
-    "amenitiesPages": [{
+    "amenitiesPages": [
+      {
+        "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/simskolor-och-kurser.html",
+        "selector": "main li:contains(\"Vi erbjuder babysim torsdagar och fredagar\")",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Vi erbjuder babysim torsdagar och fredagar[.]"
+        }
+      },
+      {
       "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet.html",
       "keys": ["hotTub", "gym"],
       "evidence": {
