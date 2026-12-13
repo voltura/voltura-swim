@@ -1,3 +1,4 @@
+import { filbornaMultibasinGroups } from "./filborna-multibasin-se.mjs";
 import { ludvikaChristmas } from "./ludvika-holiday-hours.mjs";
 import { ulricehamnChristmas, ulricehamnWinterEvent } from "./ulricehamn-christmas.mjs";
 import { lysekilPublicSauna, ulricehamnPublicSauna, sibbarpsPublicSauna } from "./swedish-public-kallbad.mjs";
@@ -757,9 +758,11 @@ function parseZoeziPoolHours($, venue, source, today) {
       title = "";
     }
   }
-  const hours = venue.groups.map(spec => {
+  const hours = venue.groups.flatMap(spec => {
     const regular = records.get(spec.label);
     if (!regular) throw new Error("Missing Zoezi timetable for " + spec.label);
+    const scoped = filbornaMultibasinGroups(venue, spec, regular, source);
+    if (scoped) return scoped;
     const week = weekdays.map((_, day) => {
       const text = regular["day" + (day + 1)];
       return typeof text === "string" && text.trim() ? clockRanges(text) : null;
