@@ -645,7 +645,54 @@ export async function refreshStockholmSupportAdmission(entries, previous, fetchO
   }
 }
 
+const cityHolidayBase = city + "/aktuellt/kalendarium/2026/12/";
+const cityHolidayActivities = {
+  husbybadet: [
+    ["22", "lek-i-simhallen-for-dig-som-ar-1219-ar2", "Lek i simhallen för dig som är 12–19 år",
+      "13.00–15.30", "Husbybadet, Edvard Griegsgången 30", "Vattenlek för ungdomar 12–19 år kl. 13.00–15.30."],
+    ["23", "prova-pa-familjevattengympa", "Prova på familjevattengympa",
+      "12.15–13.00", "Husbybadet, Edvard Griegsgången 30", "Prova på familjevattengympa kl. 12.15–13.00."],
+    ["27", "prova-pa-simhopp-med-polisens-idrottsforening", "Prova på simhopp med Polisens idrottsförening",
+      "13.00–15.00", "Husbybadet, Edvard Griegsgången 30", "Prova på simhopp med instruktör kl. 13.00–15.00. Endast för simkunniga."],
+  ],
+  "gih-badet": [
+    ["26", "julmys-i-simhallen-pa-annandag-jul", "Julmys i simhallen på annandag jul",
+      "13.00–16.00", "GIH-badet, Drottning Sofias väg 20", "Julmys och vattenlek kl. 13.00–16.00."],
+  ],
+  "hogdalens-simhall": [
+    ["28", "vattenlek-i-plaskis-for-barn-05-ar2", "Vattenlek i plaskis för barn 0–5 år",
+      "10.00–10.30", "Högdalens sim- och idrottshall, Rangstaplan 2", "Vattenlek med simlärare för barn 0–5 år kl. 10.00–10.30."],
+  ],
+};
+const cityActivityDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm", dateStyle: "short" });
+
+export async function refreshStockholmHolidayActivities(section, previous, fetchOfficial, trySource, checkedAt) {
+  const sources = cityHolidayActivities[section.id];
+  if (!sources || section.environment !== "indoor") return;
+  const today = cityActivityDate.format(new Date(checkedAt));
+  const owned = new Set(sources.map(([, slug]) => cityHolidayBase + slug + "/"));
+  const retained = (section.notices ?? []).filter(notice => !owned.has(notice.url));
+  const notices = await Promise.all(sources.map(async ([day, slug, heading, clock, address, text]) => {
+    const date = "2026-12-" + day, url = cityHolidayBase + slug + "/";
+    if (date < today) return null;
+    const verified = await trySource(url, async () => {
+      const $ = load(await fetchOfficial(url));
+      const rows = $("main p.m-none").toArray().map(node => normal($(node).text()));
+      return $("link[rel=canonical]").length === 1 && $("link[rel=canonical]").attr("href") === url &&
+        $("main h1").length === 1 && normal($("main h1").text()) === heading &&
+        $("main p.m-none time[datetime='" + date + "']").length === 1 &&
+        rows.includes("Tid: " + clock) && rows.includes("Plats: " + address) &&
+        !$("main p").toArray().some(node =>
+          /^(?:obs[!.]?\s*)?(?:aktiviteten|arrangemanget|evenemanget) är inställ[dt][.!]?$/iu.test(normal($(node).text())));
+    });
+    if (verified) return { text, from: date, to: date, url };
+    return verified === undefined ? previous?.notices?.find(n => n.url === url && n.from === date && n.to === date) : null;
+  }));
+  section.notices = [...retained, ...notices.filter(Boolean)];
+}
+
 export async function refreshStockholmFacilityAmenities(section, previous, fetchOfficial, trySource, checkedAt) {
+  await refreshStockholmHolidayActivities(section, previous, fetchOfficial, trySource, checkedAt);
   if (section.id === "nytorpsbadet" && !section.amenities.cafe) {
     const kiosk = await trySource(nytorpsbadetPark, async () => {
       const $ = load(await fetchOfficial(nytorpsbadetPark));
@@ -1142,6 +1189,16 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   const assistanceDogRules = accessibility.filter(note =>
     /^Ledar- och assistanshundar är välkomna, dock inte i dusch och bassängutrymmen\.(?: Förvaring av dessa hundar är också möjlig\.)?$/iu.test(note));
   const visitOffers = groupVisitNotes($, main, item.id);
+  const practicalRules = facilityPageText($, "Bra att veta");
+  if (item.id === "husbybadet" && item.url === city + "/trana-gymma-simma/husbybadet/" &&
+      practicalRules.includes("Du kan sitta och äta eller fika egen mat inne i badet.")) {
+    visitOffers.push("Du får äta medhavd mat inne i badet.");
+  }
+  if (item.id === "hogdalens-simhall" && item.url === city + "/trana-gymma-simma/hogdalens-simhall/" &&
+      practicalRules.includes("Dusch och ombyte är tillåtet i 30 minuter efter stängningstid.")) {
+    visitOffers.push("Dusch och ombyte är tillåtna 30 minuter efter stängning; det förlänger inte badtiden.");
+  }
+
   if (item.id === theatre) {
     visitOffers.push(...accessibility.filter(note => /^Tillgänglig entré och entréhall\.?$/iu.test(note)));
     if (facilityPageText($, "Motionskurser för dig som har en funktionsnedsättning").some(line =>
