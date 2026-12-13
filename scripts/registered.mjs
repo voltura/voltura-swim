@@ -5759,6 +5759,23 @@ function parseMalmoHours($, _venue, source, today) {
 
 const simmetDivision = "Simmet är en 50-metersbassäng som tillfälligt är delad i två 25-metersdelar.";
 
+const hyllieLuciaDate = "2026-12-13";
+const hyllieLuciaEvent = "https://malmo.se/Uppleva-och-gora/Evenemang/Evenemang-i-Malmo/Evenemangssida.html?id=5.308d947e1a1a75d58d1156c&title=Luciafirande-p%C3%A5-Hylliebadet";
+const hyllieLuciaNotice = "Simmet och Vågen stänger 15.30 inför luciafirandet.";
+
+function hyllieLuciaClosureNote($, today, prior) {
+  if (today > hyllieLuciaDate) return [];
+  const fallback = () => (prior?.notices ?? []).filter(notice => notice.from === hyllieLuciaDate &&
+    notice.to === hyllieLuciaDate && notice.url === hyllieLuciaEvent && notice.text === hyllieLuciaNotice);
+  if (!$) return fallback();
+  const correctPage = $("h1").length === 1 && normal($("h1").text()) === "Luciafirande på Hylliebadet" &&
+    $("main time").length === 1 && $("main time").attr("datetime") === hyllieLuciaDate;
+  if (!correctPage) return fallback();
+  if (!lines($, $("main p")).some(text => /(?:^|[.] )Bassängerna Simmet och Vågen stänger kl[.] 15[.:]30 inför luciafirandet[.](?: |$)/u.test(text))) return fallback();
+  // There is no separate pool group in the published timetable: do not close the whole hall.
+  return [{ from: hyllieLuciaDate, to: hyllieLuciaDate, url: hyllieLuciaEvent, text: hyllieLuciaNotice }];
+}
+
 function hylliePoolDetails($, section) {
   const simmet = heading($, "^Simbassängen Simmet$").closest(".sv-text-portlet");
   const inventory = simmet.nextUntil(".sv-text-portlet:has(h2,h3)").find("li");
@@ -18163,6 +18180,9 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     const result = upperHouseMaintenance(published, source, today, previousSection, timetable.hours?.[0]);
     timetable.exceptions = [...(timetable.exceptions ?? []), ...result.exceptions];
     timetable.notices = [...(timetable.notices ?? []), ...result.notices];
+  }
+  if (venue.id === "hylliebadet" && venue.hoursCalendarUrl === hyllieLuciaEvent) {
+    timetable.notices = [...(timetable.notices ?? []), ...hyllieLuciaClosureNote(supportingPage, today, previousSection)];
   }
   if (venue.format === "piteaIndoor" && venue.hoursCalendarUrl === piteaDayNoticesUrl) {
     const updates = piteaDayNotices(venue, hoursCalendar, today, timetable.hours ?? [], previousSection, timetable.exceptions);

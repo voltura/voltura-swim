@@ -12621,6 +12621,7 @@
     "operator": "Malmö stad",
     "directory": "https://malmo.se/Uppleva-och-gora/Bada-och-simma.html",
     "id": "hylliebadet",
+    "hoursCalendarUrl": "https://malmo.se/Uppleva-och-gora/Evenemang/Evenemang-i-Malmo/Evenemangssida.html?id=5.308d947e1a1a75d58d1156c&title=Luciafirande-p%C3%A5-Hylliebadet",
     "poolTemperatures": {
       "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Besoka-Hylliebadet/Badets-olika-delar.html",
       "selectors": {
