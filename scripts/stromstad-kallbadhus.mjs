@@ -45,8 +45,12 @@ export function parseStromstadKallbadhus($, venue, source, today) {
   const summerYear=month>=9?y+1:y, winterYear=month>=6?y:y-1;
   const summerGroup=makeGroup(venue.groups[0],summerWeek,source);
   const winterGroup=makeGroup(venue.groups[1],winterWeek,source);
-  return { hours:[
-    {...summerGroup,validFrom:summerYear+"-06-01",validTo:summerYear+"-08-31"},
-    {...winterGroup,validFrom:winterYear+"-09-01",validTo:(winterYear+1)+"-05-31"}
-  ], exceptions:[] };
+  const winterHours = {...winterGroup,validFrom:winterYear+"-09-01",validTo:(winterYear+1)+"-05-31"};
+  // The recurring winter board does not publish Christmas/New Year exceptions.
+  const unverifiedHolidays = [winterYear+"-12-24", winterYear+"-12-25", winterYear+"-12-26",
+    winterYear+"-12-31", (winterYear+1)+"-01-01", (winterYear+1)+"-01-06"];
+  const exceptions = unverifiedHolidays.filter(date => date >= today).map(date => ({
+    from:date, to:date, kind:winterHours.kind, label:winterHours.label, unconfirmed:true,
+  }));
+  return { hours:[{...summerGroup,validFrom:summerYear+"-06-01",validTo:summerYear+"-08-31"},winterHours], exceptions };
 }

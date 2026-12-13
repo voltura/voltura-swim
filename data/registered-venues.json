@@ -34073,11 +34073,11 @@
     "groups": [
       {
         "label": "Sommarbad",
-        "kind": "entry"
+        "kind": "swim"
       },
       {
         "label": "Vinterbad med bastu",
-        "kind": "entry"
+        "kind": "swim"
       }
     ],
     "pools": [],
