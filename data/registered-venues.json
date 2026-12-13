@@ -2076,6 +2076,16 @@
         "title": "Spa och Familjemys",
         "rules": [
           {
+            "selector": "main p",
+            "pattern": "Medföljande personlig assistent/ledsagare har fri entré vid uppvisande av ledsagarbevis[.]",
+            "text": "På spaavdelningen får en medföljande personlig assistent eller ledsagare fri entré mot uppvisat ledsagarbevis."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^[-–]INFINITYPOOL/UTEPOOL\\s+När temperaturen går under [-−]12 grader stänger vi dessa 2 pooler",
+            "text": "Spaets infinitypool och utepool stängs när utomhustemperaturen går under −12 °C."
+          },
+          {
             "pattern": "18-årsgräns i spaavdelningen",
             "text": "Spaavdelningen har 18-årsgräns utanför Familjemys."
           },
@@ -47466,6 +47476,16 @@
             "selector": ".sp-answer > h3:contains(\"Frukost & Spa\") + p",
             "pattern": "^Frukost före ditt spabesök och spa kl[.] 10[.]00[–-]13[.]00[.] Välj datum, antal gäster och önskad frukosttid i bokningen[.]$",
             "text": "Paketet Frukost & Spa har spatid kl. 10.00–13.00. Kontrollera tillgängliga datum i bokningen."
+          },
+          {
+            "selector": ".sp-answer p",
+            "pattern": "^Fem dagspaentréer: måndag–torsdag 1 000 kr eller fredag–söndag 1 600 kr[.] Klippkortet är personligt och gäller i sex månader från köp[.]",
+            "text": "Personligt klippkort med fem dagspabesök: 1 000 kr måndag–torsdag eller 1 600 kr fredag–söndag. Gäller i sex månader."
+          },
+          {
+            "selector": ".sp-ritual-copy:has(>h3:contains('Season Sauna Ritual')) > p",
+            "pattern": "^Söndagar kl[.] 13[.]00[–-]14[.]00 ingår ritualen för spagäster[.] Privat bokning kostar 300 kr per person och behöver förbokas[.]$",
+            "text": "Season Sauna Ritual ingår för spagäster söndagar 13.00–14.00. Privat ritual förbokas separat för 300 kr per person."
           }
         ]
       },
@@ -49812,8 +49832,12 @@
       ],
       "links": [
         {
+          "title": "Villkor för vardagspass",
+          "url": "https://booking.carlia.com/extras/976ece7c-2232-4fe0-85b3-c35d212218c7?channelid=d4ef2834-3082-4790-a6ba-9b3a8c903e30&langid=1"
+        },
+        {
           "title": "Villkor för helgpass",
-          "url": "https://booking.carlia.com/extras/2cab25c4-7f83-4bea-a1e9-88517ce76903"
+          "url": "https://booking.carlia.com/extras/2cab25c4-7f83-4bea-a1e9-88517ce76903?channelid=d4ef2834-3082-4790-a6ba-9b3a8c903e30&langid=1"
         }
       ]
     },
@@ -57254,6 +57278,29 @@
       }
     ],
     "visitPages": [
+      {
+        "url": "https://linneassimskola.se/linneabassangen",
+        "title": "Pris för privat bassänghyra",
+        "selector": "main h1",
+        "requiredText": "^Vår härliga bassäng - Linnéabassängen$",
+        "rules": [{
+          "selector": "main .field--name-field-text p",
+          "pattern": "Vid enstaka timmar kostar bassängen 1995 kr exkl[.] moms [(]6%[)] per timme[.] Vid bokning av minst 15 tillfällen av samma tid och olika veckor är priset 1349 kr exkl[.] moms [(]6%[)] per timme.*omklädningsrum",
+          "text": "Bassänghyra: 1 995 kr per timme exklusive moms (6 %). Minst 15 bokningar av samma veckotid: 1 349 kr per timme exklusive moms (6 %). Omklädning ingår i bokningstiden."
+        }]
+      },
+      {
+        "url": "https://www.hydrohex.se/student",
+        "title": "Priser för bokad vattenträning",
+        "selector": "main h1",
+        "requiredText": "^Vattenträning till studentpris$",
+        "rules": [{
+          "selector": "main",
+          "lineCount": 22,
+          "pattern": "Ordinarie 399 kr.*Ordinarie 199 kr",
+          "text": "Ordinarie pris för ett bokat Hydrohex-pass: 199 kr. Månadsmedlemskap: 399 kr."
+        }]
+      },
       {
         "url": "https://linneabassangen.se/om-bassangen/",
         "title": "Besöksinformation för Linnéabassängen",

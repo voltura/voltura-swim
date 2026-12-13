@@ -685,6 +685,12 @@
       "prices": true,
       "caption": "Prislista allmänhets bad",
       "priceColumn": "Tillfälle"
+    },
+    {
+      "url": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+      "caption": "Prislista allmänhets bad",
+      "title": "Familjebiljett för allmänhetens bad",
+      "terms": "^Familj - Gäller max 2 vuxna och 3 egna barn – [0-9 ]+ kr$"
     }
   ],
   "bjorndammens-simhall": [
@@ -806,6 +812,12 @@
       "prices": true,
       "caption": "Prislista allmänhets bad",
       "priceColumn": "Tillfälle"
+    },
+    {
+      "url": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+      "caption": "Prislista allmänhets bad",
+      "title": "Familjebiljett för allmänhetens bad",
+      "terms": "^Familj - Gäller max 2 vuxna och 3 egna barn – [0-9 ]+ kr$"
     }
   ],
   "brickebackens-bad": [
@@ -2408,6 +2420,12 @@
       "prices": true,
       "caption": "Prislista allmänhets bad",
       "priceColumn": "Tillfälle"
+    },
+    {
+      "url": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+      "caption": "Prislista allmänhets bad",
+      "title": "Familjebiljett för allmänhetens bad",
+      "terms": "^Familj - Gäller max 2 vuxna och 3 egna barn – [0-9 ]+ kr$"
     }
   ],
   "hylliebadet": [
@@ -2714,6 +2732,12 @@
       "prices": true,
       "caption": "Prislista allmänhets bad",
       "priceColumn": "Tillfälle"
+    },
+    {
+      "url": "https://www.ornskoldsvik.se/fritid-och-kultur/idrott-och-motion/bada-och-simma",
+      "caption": "Prislista allmänhets bad",
+      "title": "Familjebiljett för allmänhetens bad",
+      "terms": "^Familj - Gäller max 2 vuxna och 3 egna barn – [0-9 ]+ kr$"
     }
   ],
   "korsavads-simhall": [
