@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { load } from "cheerio";
 import { addDays, weekday } from "../src/availability.ts";
 import { weekdays } from "../scripts/swedish-timetable.mjs";
-import { ulricehamnChristmas } from "../scripts/ulricehamn-christmas.mjs";
+import { ulricehamnChristmas, ulricehamnWinterEvent } from "../scripts/ulricehamn-christmas.mjs";
 
 const url = "https://www.ulricehamn.se/uppleva-och-gora/idrott-motion-och-friluftsliv/sim--och-sporthallen/jullovet";
 const date = "2026-12-13";
@@ -35,4 +35,29 @@ test("Ulricehamn's published Christmas calendar separates water, age and last en
   assert.equal(x.get("2027-01-05")[0][0].end, 480);
   assert.equal(run(calendar, "2027-01-09").size, 0);
   assert.throws(() => run(calendar.replace("10 december 2026", "10 december 2025")), /calendar/);
+});
+
+test("Ulricehamn's Vinterglöd has three public onsite-ticket slots and one separate Funkis slot", () => {
+  const eventUrl = "https://www.ulricehamn.se/arkiv/kalender/aktuella/2026-12-20-vinterglod---en-aktivitetsdag-for-alla";
+  const event = '<link rel="canonical" href="' + eventUrl + '"><h1>Vinterglöd - en aktivitetsdag för alla</h1>' +
+    '<div id="svid12_7c01cd571a1f88e234e9c94f"><h3 id="h-Simochsporthallenklockan101530">Sim- och sporthallen</h3>' +
+    '<p>• Funkisöppet i simhallen mellan 9-10, därefter öppet för allmänheten<br>' +
+    '• Gratis bad i simhallen, badbiljetter delas ut på plats till tre olika pass, klockan 10-11.30, 12-13.30 och 14-15.30</p></div>';
+  const id = { exceptionsUrl: eventUrl };
+  const make = () => ({ exceptions: [
+    { from: "2026-12-20", to: "2026-12-20", kind: "entry", label: "Insläpp", unconfirmed: true },
+    { from: "2026-12-20", to: "2026-12-20", kind: "swim", label: "Badet", unconfirmed: true },
+  ] });
+  const result = make();
+  ulricehamnWinterEvent(id, load(event), date, result);
+  assert.equal(result.exceptions[0].unconfirmed, true);
+  assert.deepEqual(result.exceptions[1].intervals.map(x => [x.start, x.end, x.restricted]),
+    [[540, 600, true], [600, 690, undefined], [720, 810, undefined], [840, 930, undefined]]);
+  assert.equal(result.notices[0].url, eventUrl);
+  const unavailable = make();
+  ulricehamnWinterEvent(id, undefined, date, unavailable, result);
+  assert.deepEqual(unavailable, result);
+  const different = make();
+  ulricehamnWinterEvent(id, load(event.replace("delas ut på plats", "säljs i förväg")), date, different);
+  assert.equal(different.exceptions[1].unconfirmed, true);
 });

@@ -70,3 +70,36 @@ export function ulricehamnChristmas($, supplemental, expected, today) {
   if (out.size !== 20 || !out.has(end)) throw Error("Incomplete Ulricehamn holiday calendar");
   return out;
 }
+
+export function ulricehamnWinterEvent(venue, page, today, timetable, prior) {
+  const date = "2026-12-20";
+  const url = "https://www.ulricehamn.se/arkiv/kalender/aktuella/2026-12-20-vinterglod---en-aktivitetsdag-for-alla";
+  if (today > date || venue.exceptionsUrl !== url) return;
+  const row = timetable.exceptions.find(x => x.from === date && x.to === date && x.kind === "swim" && x.unconfirmed);
+  if (!row) return;
+  const noteText = "Vinterglöd: gratis badbiljett delas ut på plats till ett badpass. Funkisöppet 09:00–10:00.";
+  if (!page) {
+    const saved = prior?.notices?.find(n => n.url === url && n.from === date && n.to === date && n.text === noteText);
+    const backed = saved && prior.exceptions?.find(x => x.from === date && x.to === date && x.kind === "swim" &&
+      x.label === row.label && x.intervals?.length === 4 && x.intervals[0].note === "Funkisöppet");
+    if (backed) {
+      delete row.unconfirmed;
+      row.intervals = backed.intervals;
+      timetable.notices = [...(timetable.notices ?? []), saved];
+    }
+    return;
+  }
+  if (page('link[rel="canonical"]').attr("href") !== url ||
+      !page("h1").toArray().some(x => normal(page(x).text()) === "Vinterglöd - en aktivitetsdag för alla")) return;
+  const title = page("#svid12_7c01cd571a1f88e234e9c94f h3#h-Simochsporthallenklockan101530");
+  if (title.length !== 1) return;
+  const linesAt = lines(page, title.next("p"));
+  const qualified = linesAt.find(x => /^• Funkisöppet i simhallen mellan 9[-–]10, därefter öppet för allmänheten$/u.test(x));
+  const slots = linesAt.map(x => /^• Gratis bad i simhallen, badbiljetter delas ut på plats till tre olika pass, klockan ([\d., –-]+ och [\d. –-]+)$/u.exec(x)?.[1]).filter(Boolean);
+  if (!qualified || slots.length !== 1) return;
+  const publicSwim = clockRanges(fullClock(slots[0].replace(/\s+och\s+/u, ", ")));
+  if (publicSwim?.length !== 3 || publicSwim.some((x, i) => x.start < 600 || i && publicSwim[i - 1].end >= x.start)) return;
+  delete row.unconfirmed;
+  row.intervals = [{start: 540,end: 600,restricted: true,note:"Funkisöppet"}, ...publicSwim.map(x => ({...x,note:"Gratis biljett på plats"}))];
+  timetable.notices = [...(timetable.notices ?? []), { from: date, to: date, url, text: noteText }];
+}
