@@ -37706,6 +37706,15 @@
   {
     "id": "sjuntorps-simhall",
     "amenitiesPages": [{
+      "url": "https://www.trollhattan.se/startsida/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/simhallar-badhus1/sjuntorp-simhall/baby--och-smabarnssim/",
+      "selector": "p:contains(\"tillsammans med kunnig instruktör\")",
+      "keys": [
+        "classes"
+      ],
+      "evidence": {
+        "classes": "tillsammans med kunnig instruktör.*Kursen består av 16 tillfällen"
+      }
+    },{
       "url": "https://www.trollhattan.se/startsida/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/simhallar-badhus1/sjuntorp-simhall/",
       "keys": ["hotTub", "gym"],
       "evidence": {
@@ -58902,6 +58911,18 @@
   },
   {
     "id": "hestraviken-riverside-spa",
+    "visitPages": [{
+      "url": "https://www.hestraviken.se/spa-isaberg-smaland/spa-med-barn-hestraviken-hotell-smaland/",
+      "title": "Förbokad familjespa 29 december",
+      "selector": "p:contains(\"29 december 2026 kl.\")",
+      "validTo": "2026-12-29",
+      "rules": [
+        {
+          "pattern": "^Jullov:\\s*29 december 2026 kl[.] 9[-–]12,30$",
+          "text": "Förbokad familjespa 29 december 2026 kl. 09.00–12.30. Se särskilda åldersvillkor i bokningen."
+        }
+      ]
+    }],
     "hoursCalendarUrl": "https://www.hestraviken.se/en/riverside-spa-smaland-isaberg/day-spa/",
     "poolTemperatures": {
       "selector": "div.fade-in-out.has-large-font-size > p",
@@ -65858,6 +65879,14 @@
       },
       {
         "name": "Utomhuspool med havsvatten",
+        "kind": "leisure"
+      },
+      {
+        "name": "Varmt utekar",
+        "kind": "leisure"
+      },
+      {
+        "name": "Inomhusjacuzzi",
         "kind": "leisure"
       }
     ],
