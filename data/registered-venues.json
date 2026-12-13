@@ -5160,6 +5160,34 @@
   },
   {
     "id": "torvalla-simhall",
+    "visitPages": [
+      {
+        "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/torvalla-simhall/vart-utbud/",
+        "title": "Bassängdjup och separat kallbad i Torvalla",
+        "rules": [
+          {
+            "selector": "main p:contains('I vår 25-meters bassäng')",
+            "pattern": "Bassängen är 1,1[-–]3,5 meter djup",
+            "text": "25-metersbassängen är 1,10–3,50 m djup."
+          },
+          {
+            "selector": "main p:contains('Äventyrsplasken är en storfavorit')",
+            "pattern": "Bassängen är skärgårdsinspirerad och 30[-–]45 cm djup",
+            "text": "Äventyrsplasken är 30–45 cm djup."
+          },
+          {
+            "selector": "main p:contains('Bassängen är 12 m lång, 6 m bred')",
+            "pattern": "^Bassängen är 12 m lång, 6 m bred och 70[-–]90 cm djup[.]",
+            "text": "Undervisningsbassängen är 12 × 6 m och 70–90 cm djup."
+          },
+          {
+            "selector": "main p:contains('Romerska badet är en plats för total avkoppling')",
+            "pattern": "Här finns torr- och våtbastu och en liten kallbassäng[.]",
+            "text": "Den lilla kallbassängen ingår i Romerska badet, inte i vanlig badentré."
+          }
+        ]
+      }
+    ],
     "poolLaneCounts": {
       "url": "https://www.sodertornsim.se/sida/?ID=380473",
       "heading": "Torvalla simhall",
@@ -5219,7 +5247,8 @@
         "kind": "lap"
       },
       {"name": "Äventyrsplasken", "kind": "leisure"},
-      {"name": "Undervisningsbassängen", "kind": "teaching", "length": 12}
+      {"name": "Undervisningsbassängen", "kind": "teaching", "length": 12},
+      { "name": "Kallbassäng i Romerska badet", "kind": "leisure", "restricted": true }
     ],
     "amenities": [
       "sauna",
@@ -46697,6 +46726,26 @@
     "directory": "https://vara.se/varabadhus/varabadhus.1186.html",
     "format": "datedLimeparkCalendar",
     "id": "nastegardsbadet",
+    "visitPages": [
+      {
+        "url": "https://vara.se/varabadhus/varabadhus/nastegardsbadet.1305.html",
+        "title": "Bassängmått och fika på Nästegårdsbadet",
+        "selector": "main h1",
+        "requiredText": "^Nästegårdsbadet$",
+        "rules": [
+          {
+            "selector": "main p:contains('Vi har en 16x8 meter bassäng')",
+            "pattern": "Vi har en 16x8 meter bassäng.*Botten varierar från 90 centimeter på det grundaste till 320 centimeter på det djupa[.]",
+            "text": "Bassängen är 16 × 8 m och djupet varierar mellan 0,90 och 3,20 m."
+          },
+          {
+            "selector": "main p:contains('Du får gärna ta med fika')",
+            "pattern": "^Du får gärna ta med fika eller en mindre matsäck[.]",
+            "text": "Egen fika eller en mindre matsäck får tas med."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://vara.se/varabadhus/matochdryck.1236.html",
@@ -46747,7 +46796,7 @@
     "pools": [
       {
         "name": "Motionsbassäng",
-        "length": 17,
+        "length": 16,
         "lanes": 4,
         "kind": "lap"
       }
