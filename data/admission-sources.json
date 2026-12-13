@@ -5160,7 +5160,15 @@
   "stromstad-flow-spa": [
     {
       "url": "https://stromstadspa.se/paket/dagspa",
-      "title": "Dagspa och badentré"
+      "title": "Dagspa och badentré",
+      "selector": "html:has(head link[rel=canonical][href=\"https://stromstadspa.se/paket/dagspa\"]) main section.block--section-258925",
+      "match": "Entré till Flow Spa",
+      "heading": "Dagspa",
+      "rows": "h4,p",
+      "prices": true,
+      "priceRows": "^\\d+ kr\\s*/\\s*person$",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true
     }
   ],
   "stromstads-badanstalt": [

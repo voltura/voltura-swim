@@ -50909,6 +50909,26 @@
     ],
     "spaAmenityPages": [
       {
+        "url": "https://www.hogbobrukshotell.se/paket/spaentre",
+        "selector": "html:has(head link[rel=\"canonical\"][href=\"https://www.hogbobrukshotell.se/paket/spaentre\"]) .cms-article:has(>p:contains('Dessa spatider är öppna'))",
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "Dessa spatider är öppna för alla från 3 år och uppåt:"
+        }
+      },
+      {
+        "url": "https://www.hogbobrukshotell.se/aktiviteter/gym",
+        "selector": "html:has(head link[rel=\"canonical\"][href=\"https://www.hogbobrukshotell.se/aktiviteter/gym\"]) .cms-article:has(>h1:contains('Gym')) > p:contains('som gästar Spaet')",
+        "keys": [
+          "gym"
+        ],
+        "evidence": {
+          "gym": "ger dig som boende gäst eller du som gästar Spaet möjligheten att träna under din vistelse[.]"
+        }
+      },
+      {
         "url": "https://www.hogbobrukshotell.se/spa",
         "selector": ".questions-text:has(p:contains('Tre olika bastukoncept'))",
         "keys": [
@@ -51358,7 +51378,27 @@
   },
   {
     "id": "stromstad-flow-spa",
+    "poolTemperatures": {
+      "url": "https://stromstadspa.se/sveriges-basta-spa",
+      "selector": "html:has(head link[rel=canonical][href=\"https://stromstadspa.se/sveriges-basta-spa\"]) main p:contains(\"stora poolen som håller\")",
+      "prefixes": {
+        "Stora poolen": "Känn värmen i den stora poolen som håller "
+      },
+      "valueBefore": ",",
+      "splitSentences": true,
+      "valueOnly": true
+    },
     "spaAmenityPages": [
+      {
+        "url": "https://stromstadspa.se/paket/dagspa",
+        "selector": "html:has(head link[rel=canonical][href=\"https://stromstadspa.se/paket/dagspa\"]) main section.block--section-258925 p:contains(\"vår restaurang\")",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Efter besöket i spat kan du ta en tur till Nötholmen, naturreservatet som ligger precis vid hotellet, eller besöka vår restaurang för lunch eller middag[.]$"
+        }
+      },
       {
         "url": "https://stromstadspa.se/sveriges-basta-spa",
         "keys": [
@@ -52504,6 +52544,16 @@
     "id": "villa-foresta-acqua-di-foresta",
     "spaAmenityPages": [
       {
+        "url": "https://villaforesta.se/faq",
+        "selector": "html:has(head link[rel=\"canonical\"][href=\"https://villaforesta.se/faq\"]) main .faq-item:has(> button:contains(\"Vad är åldersgränsen på Acqua di Foresta?\")) .faq-inner p",
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "^Åldersgränsen i Acqua di Foresta är 16 år, i målsmans sällskap[.]$"
+        }
+      },
+      {
         "url": "https://villaforesta.se/spa",
         "keys": ["sauna", "hotTub", "relaxArea", "accessible"],
         "evidence": {"accessible": "poolen vid terrassen är tillgänglighetsanpassad"}
@@ -52546,7 +52596,7 @@
       "relaxArea"
     ],
     "reservationOnly": true,
-    "booking": [
+    "booking": [{ "title": "Boka dagspa", "url": "https://boka.villaforesta.se/sv/extras/66279cfa-785f-4e8f-831a-0f4a1b2fbde6" },
       {
         "title": "Dagspa och entré",
         "url": "https://villaforesta.se/faq"
@@ -52586,6 +52636,18 @@
       }
     ],
     "visitPages": [
+      {
+        "url": "https://villaforesta.se/",
+        "title": "Dagspa och pris",
+        "selector": "main #button-list-134 a[title^=\"Boka dagspa från \"][href*=\"/extras/66279cfa-785f-4e8f-831a-0f4a1b2fbde6\"]",
+        "requiredText": "^Boka dagspa från [0-9 ]+ kr$",
+        "rules": [
+          {
+            "pattern": "^Boka dagspa från 495 kr$",
+            "text": "Dagspa annonseras från 495 kr. Priset beror på valt besök."
+          }
+        ]
+      },
       {
         "url": "https://villaforesta.se/faq",
         "title": "Åldersgräns för Acqua di Foresta",
@@ -56456,7 +56518,26 @@
   },
   {
     "id": "starby-spa",
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://starbyhotell.se/spa/",
+        "title": "Pooler och utomhuskällor",
+        "selector": "main h3",
+        "requiredText": "^Massagepool$",
+        "rules": [
+          {
+            "selector": "main .starby-cg__card-title:contains(\"Massagepool\") + p",
+            "pattern": "^Massagepoolen med jetstrålar tar hand om det som spänner[.]",
+            "text": "Massagepoolen har jetstrålar."
+          },
+          {
+            "selector": "main .starby-cg__card-title:contains(\"Utomhuskällor\") + p",
+            "pattern": "^Kall luft, varm källa[.]",
+            "text": "Varma utomhuskällor hör till spat."
+          }
+        ]
+      },
+      {
       "url": "https://starbyhotell.se/spainformation/",
       "title": "Tillgång till gym",
       "selector": "main .pp-sub-heading > h2:contains('Finns det gym på Starby Spa?') + p",
@@ -56466,6 +56547,26 @@
       }]
     }],
     "spaAmenityPages": [
+      {
+        "url": "https://starbyhotell.se/spainformation/",
+        "selector": "html:has(head link[rel=\"canonical\"][href=\"https://starbyhotell.se/spainformation/\"]) main .pp-sub-heading > p:contains(\"Barn under 3 år får inte vistas i poolområdet\")",
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "Barn under 3 år får inte vistas i poolområdet av säkerhetsskäl[.]"
+        }
+      },
+      {
+        "url": "https://starbyhotell.se/spainformation/",
+        "selector": "html:has(head link[rel=\"canonical\"][href=\"https://starbyhotell.se/spainformation/\"]) main .pp-sub-heading > h2:contains(\"Finns det mat och dryck på spa?\") + p",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "I spabaren kan du köpa dryck under besöket[.]"
+        }
+      },
       {
         "url": "https://starbyhotell.se/spainformation/",
         "selector": "main .pp-sub-heading > h2:contains('Finns det gym på Starby Spa?') + p",
@@ -56489,7 +56590,7 @@
     "url": "https://starbyhotell.se/dagspa/",
     "factsUrl": "https://starbyhotell.se/spa/",
     "requiredText": "Vad är ett dagspa",
-    "environment": "indoor",
+    "environment": "mixed",
     "district": "Vadstena",
     "address": "Ödeshögsvägen 2",
     "location": [
@@ -56500,7 +56601,9 @@
       {
         "name": "Inomhuspool med champagnebubblor",
         "kind": "leisure"
-      }
+      },
+      { "name": "Massagepool", "kind": "leisure" },
+      { "name": "Varma utomhuskällor", "kind": "leisure" }
     ],
     "amenities": [
       "relaxArea"
@@ -60157,7 +60260,7 @@
     "visit": {
       "notes": [
         "Dagspapaket för besökare som inte bor på hotellet kostar 395 kr och bokas via telefon eller e-post.",
-        "I dagspapaketet ingår gym, relax, torrbastu, ångbastu, jacuzzi och kallbadet i potatiskällaren. Badrock, handduk och spakit ingår. Barn är välkomna i målsmans sällskap.",
+        "I dagspapaketet ingår gym, relax, torrbastu, ångbastu, jacuzzi och kallbadet i potatiskällaren. Badrock, handduk och spakit ingår. Kontrollera åldersvillkoren för daggäster vid bokning.",
         "Den tempererade utomhuspoolen i trädgården används sommartid. Fråga hotellet vid bokning om öppetdatum, badtider och tillträde för daggäster."
       ],
       "links": [
