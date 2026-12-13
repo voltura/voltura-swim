@@ -54500,6 +54500,16 @@
       "url": "https://www.strandbaden.se/pool-club-spa/",
       "title": "Pool Club med barn",
       "rules": [
+          {
+            "selector": "main .fusion-fullwidth:has(h2:contains(\"Day pass. Full experience.\")) p",
+            "pattern": "^Badrock, handduk och tofflor ingår\\.$",
+            "text": "Badrock, handduk och tofflor ingår i dagspa."
+          },
+          {
+            "selector": "main .fusion-panel:has(h4:contains(\"Vilka tider har vi tillgång till Retreat Club?\")) .panel-body p",
+            "pattern": "^På avresedagen har man tillgång till Retreat Club mellan 9:00-11:00, önskar ni stanna längre, prata med receptionen så hjälper vi er\\.$",
+            "text": "Hotellgäster har tillgång till Retreat Club kl. 09.00–11.00 på avresedagen."
+          },
         {
           "selector": "p:contains('Barn under 13-år är välkomna')",
           "pattern": "(?:^|[.] )Barn under 13-år är välkomna att vara med i pool club mellan 9[.]00-10[.]00 varje dag[.]$",
