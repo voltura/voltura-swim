@@ -6933,5 +6933,19 @@
       "requiredPriceRows": 1,
       "retainLastGoodOnFailure": true
     }
+  ],
+  "lammhultsbadet": [
+    {
+      "url": "https://www.vaxjo.se/sidor/se-och-gora/motion-och-friluftsliv/simning-och-bad/lammhultsbadet.html",
+      "title": "Priser och badentré",
+      "heading": "Entrépris på Lammhultsbadet",
+      "prices": true,
+      "rows": "p",
+      "lineBreakRows": true,
+      "priceRows": "^(?:Entré: \\d+ kronor\\.|Barn under 7 år och i målsmans sällskap: gratis$)",
+      "terms": "^Max 200 personer på badet samtidigt\\.$",
+      "validTo": "2026-12-31",
+      "requiredPriceRows": 2
+    }
   ]
 }
