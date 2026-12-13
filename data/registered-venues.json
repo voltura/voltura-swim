@@ -11877,7 +11877,7 @@
       {
         "name": "Stora bassängen",
         "kind": "lap",
-        "length": 16.6
+        "length": 16.6, "width": 10
       },
       {
         "name": "Barnpool",
@@ -15869,12 +15869,12 @@
     "location": [66.594333, 19.895528],
     "pools": [
       { "name": "Stora utomhusbassängen", "kind": "leisure", "length": 50 },
-      { "name": "Mindre utomhusbassänger", "kind": "leisure" },
+      { "name": "Mindre utomhusbassänger", "kind": "leisure", "quantity": 2 },
       { "name": "Barnbassängen", "kind": "leisure" }
     ],
     "contact": { "phone": "0971-123 70", "email": "info@arcticcampjokkmokk.se" },
     "visit": {
-      "notes": ["Fri entré. Alla bassänger är uppvärmda. Den stora vattenrutschbanan är 65 meter lång."],
+      "notes": ["Fri entré. Alla bassänger är uppvärmda. Den stora vattenrutschbanan är 65 meter lång och har en egen landningsbassäng. Barnbassängen har en mindre rutschkana."],
       "links": [{ "title": "Aktuell information från Arctic Camp", "url": "https://arcticcampjokkmokk.se/faq/" }]
     },
     "photoSources": [{
@@ -59247,6 +59247,8 @@
   {
     "id": "farjestaden-hotel-skansen-spa",
     "visitPages": [
+      {"url":"https://www.hotelskansen.com/spa/dagspa/","title":"Tid för ordinarie dagspa","rules":[{"pattern":"ingen tidsbegränsning","text":"Ordinarie dagspaentré har ingen fast tidsgräns under dagens öppettider."}],"selector":"div.text > p, div.faq-content p"},
+      {"url":"https://www.hotelskansen.com/paket/nyarsdoppet/","title":"Nyårsdoppet 1 januari 2027","selector":"div.text:has(> h1:contains(Nyårsdoppet)):has(> p:contains(den 1 januari)) > p:contains(minnesvärd start)","requiredText":"start på 2027","linkedFrom":"https://www.hotelskansen.com/paketkategori/en-dag/","validTo":"2027-01-01","rules":[{"selector":"div.text > ul > li:contains('Tillgång till vår relaxavdelning'),div.text > p:contains('Pris: 299')","lineCount":2,"pattern":"^Tillgång till vår relaxavdelning kl[.] 11[.]00[-–]14[.]30 +Pris: 299:-/person","text":"Nyårsdoppet är ett separat bokningsbart paket den 1 januari 2027, 299 kr per person. Relax kl. 11.00–14.30, med valfritt havsdopp kl. 11.00."}]},
       {
         "url": "https://www.hotelskansen.com/spa/oppettider-spa/",
         "title": "Barntider på relaxen",
