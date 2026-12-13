@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { collectGrandDaySpa, grandDaySpaProduct, parseGrandDaySpaSlots } from "../scripts/grand-hotel-se-day-spa.mjs";
-import { hoursFor } from "../src/availability.ts";
+import { availability, hoursFor, sameHoursProgramme } from "../src/availability.ts";
 const today="2026-12-29", original="2026-12-29T06:00:00Z", second="2026-12-29T06:30:00Z";
 const empty="<p>Unfortunately there are no available appointments within the selected time range. Please select another day!</p>";
 const wrong="<p>No availability data.</p>";
@@ -44,8 +44,11 @@ test("Grand Hôtel date rollover: refuse redirects and preserve exact failed dat
   const first=base(); await collectGrandDaySpa(first,undefined,today,original,data(),safe);
   assert.deepEqual([...new Set(keys)],["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-04","2027-01-05"]);
   assert.equal(first.sources.hours.url,grandDaySpaProduct);
+  assert(first.hours.every(g=>sameHoursProgramme(g,first.hours[0])));
+  const status=availability({sections:[first]},new Date(original),true);
+  assert.deepEqual([status.kind,status.date,status.bookingSlots],["booking","2026-12-30",[{start:480,end:660}]]);
   assert.deepEqual(first.hours.map(x=>x.validFrom),["2026-12-30","2027-01-02","2027-01-03"]);
-  assert.deepEqual(hoursFor(first,first.hours[0],"2026-12-30"),[{start:480,end:660}]);
+  assert.deepEqual(hoursFor(first,first.hours[0],"2026-12-30"),[{start:480,end:660,restricted:true,publicBookable:true}]);
   assert.equal(hoursFor(first,first.hours[0],"2027-01-06"),null);
   const updated=base(); await collectGrandDaySpa(updated,first,today,second,data({
     "2026-12-30":"503","2027-01-02":empty,"2027-01-03":html("15:00","18:00")

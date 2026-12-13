@@ -56,12 +56,12 @@ export async function collectGrandDaySpa(section, prior, today, stamp, fetchOffi
       const url = requestFor(date);
       const current = await trySource(url, async () => parseGrandDaySpaSlots(await fetchOfficial(url,"text",{redirect:"error"})));
       if (!current) return prior?.hours.find(h => h.label === label && h.kind === "swim" &&
-        h.validFrom === date && h.validTo === date && h.source.url === url);
+        h.validFrom === date && h.validTo === date && h.bookingSlots === true && h.source.url === grandDaySpaProduct);
       if (!current.length) return undefined;
-      const week = Array.from({ length: 7 }, () => []);
-      week[weekday(date)] = current;
-      return {...makeGroup({ label, kind:"swim" }, week, {url, checkedAt:stamp}),
-        facilityOnly:true, validFrom:date, validTo:date};
+      const week = Array(7).fill(null);
+      week[weekday(date)] = current.map(interval => ({...interval, restricted:true, publicBookable:true}));
+      return {...makeGroup({ label, kind:"swim" }, week, {url:grandDaySpaProduct, checkedAt:stamp}),
+        facilityOnly:true, bookingSlots:true, validFrom:date, validTo:date};
     }));
     groups.push(...batch.filter(Boolean));
   }
