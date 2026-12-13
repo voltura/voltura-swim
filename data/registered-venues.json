@@ -55205,6 +55205,17 @@
     ],
     "visitPages": [
       {
+        "url": "https://boka.varbergskusthotell.se/sv/extras/d0a39ee1-19f8-4eff-bf9e-ab58f6784169",
+        "title": "Besöksinformation och tillgänglighet",
+        "rules": [
+          {
+            "pattern": "På ett dagspa får du tillgång till hela vårt spa.*varma och kalla dopp, fotbad, tre nya utomhusbad.*Lån av badrock, handduk och tofflor ingår[.]$",
+            "text": "För bokat dagspa ingår fotbad samt lån av badrock, handduk och tofflor.",
+            "selector": "div:has(>h1:contains(\"Dagspa\"))"
+          }
+        ]
+      },
+      {
         "url": "https://varbergskusthotell.se/spa-varberg/",
         "title": "Inomhuspool och ombyggnad",
         "validTo": "2026-12-31",
@@ -63941,6 +63952,28 @@
   {
     "id": "strand-oland-the-treat-club",
     "visitPages": [
+      {
+        "url": "https://strandoland.se/spa-wellness/the-treat-garden/",
+        "title": "Besöksinformation och tillgänglighet",
+        "rules": [
+          {
+            "selector": ".elementor-widget-text-editor p",
+            "pattern": "Här fortsätter upplevelsen utomhus med pool, varma källor, vattenspeglar och loungeytor i Borgholms hamn på Öland\\.$",
+            "text": "I The Treat Garden finns utomhuspool, varma källor och loungeytor."
+          }
+        ]
+      },
+      {
+        "url": "https://strandoland.se/spa-wellness/the-treat-club/",
+        "title": "Besöksinformation och tillgänglighet",
+        "rules": [
+          {
+            "selector": ".elementor-widget-text-editor p",
+            "pattern": "^I The Treat Club finns pool, bastu, kallbad, duschar och fotbad, tillsammans med loungeytor och solsängar för den som hellre stannar kvar mellan doppen\\.",
+            "text": "The Treat Club har kallbad, duschar och fotbad utöver pool och bastu."
+          }
+        ]
+      },
       {
         "url": "https://strandoland.se/restauranter/poolbaren-the-treat-club/",
         "title": "Poolbarens öppettider",
