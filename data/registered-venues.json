@@ -50331,6 +50331,19 @@
   },
   {
     "id": "selma-city-spa-stockholm",
+    "visitPages": [
+      {
+        "url": "https://stockholm.selmacityspa.se/faq",
+        "title": "Vattentemperatur i takpoolen",
+        "rules": [
+          {
+            "selector": "div[itemprop='text'] > p:contains('Sommartid, ca. 28-35 grader.')",
+            "pattern": "^Poolen är uppvärmd året om[.] Sommartid, ca[.] 28[-–]35 grader[.] Vintertid 35[-–]38 grader[.]$",
+            "text": "Takpoolen är cirka 28–35 °C på sommaren och 35–38 °C på vintern."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://stockholm.selmacityspa.se/gym",
