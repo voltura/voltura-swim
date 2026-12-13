@@ -99,6 +99,7 @@ import { collectMaserhallenRelaxDetails } from "./maserhallen-relax-hours.mjs";
 import { collectEnaMunicipalPools } from "./ena-municipal-pools.mjs";
 import { collectLudvikaRelax } from "./ludvika-relax-hours.mjs";
 import { collectKilaforsSauna } from "./kilafors-sauna-hours.mjs";
+import { collectGoteborgSauna, goteborgSaunaSource } from "./goteborg-sauna-hours.mjs";
 import { applyAvestaTeachingBooking } from "./avesta-teaching-bookings.mjs";
 import { parseHoglandPackages } from "./hogland-wellness.mjs";
 import { collectAlftaClosure } from "./alfta-public-closure.mjs";
@@ -20455,6 +20456,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       if (facility && venue.id === "kilafors-simhall") {
         await collectKilaforsSauna(facility.sections[0], previousSection, today, stamp, fetchOfficial, trySource);
+      }
+      if (facility && goteborgSaunaSource(venue.id)) {
+        await collectGoteborgSauna(facility.sections[0], previousSection, venue.id, today, stamp, fetchOfficial, trySource);
       }
       if (facility && venue.id === "enabadet-rattvik") {
         await collectEnaMunicipalPools(facility.sections[0], previousSection, stamp, fetchOfficial, trySource);
