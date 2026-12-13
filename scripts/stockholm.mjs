@@ -1238,6 +1238,22 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     /^25-metersbassäng[.] Djup 0,9[–-]1,8 meter, temperatur 27 grader [(]29 grader på torsdagar[)][.]$/iu.test(normal($(node).text())))) {
     visitNotes.push("25-metersbassängen håller 27 °C utom på torsdagar, då den håller 29 °C.");
   }
+  if (exactIndoorPage && item.id === "vastertorps-simhall") {
+    const depths = [
+      [/^25-metersbassäng, (\d+,\d+)\s*[–-]\s*(\d+,\d+) meter djup[.] Temperatur \d+ grader[.]$/iu, "25-metersbassängen"],
+      [/^Undervisningsbassäng, (\d+,\d+)\s*[–-]\s*(\d+,\d+) meter djup[.] Temperatur \d+ grader[.]$/iu, "Undervisningsbassängen"],
+    ];
+    for (const [pattern, name] of depths) {
+      const matches = visitorInfo.map(line => pattern.exec(line)).filter(Boolean);
+      if (matches.length === 1 && Number(matches[0][1].replace(",", ".")) <= Number(matches[0][2].replace(",", "."))) {
+        visitNotes.push(name + " är " + matches[0][1] + "–" + matches[0][2] + " meter djup.");
+      }
+    }
+    if (visitorInfo.some(line => /^Torrbastu[.]?$/iu.test(line))) visitNotes.push("Det finns torrbastu.");
+    if (visitorInfo.some(line => /^På tisdagar 17[.]00–19[.]00 och torsdagar 17[.]00–21[.]00 finns bara tre simbanor för motionssimning och ingen plats för lek[.] Observera också att hela bassängen är upptagen under en period de dagarna[.]$/iu.test(line))) {
+      visitNotes.push("Tisdag kl. 17.00–19.00 och torsdag kl. 17.00–21.00 är det bara motionssim i de öppna delarna. Under en del av tiden är hela bassängen bokad.");
+    }
+  }
   if (nalstaMotion) visitNotes.push(nalstaMotion);
   if (item.id === "stora-skondals-bassangbad" && item.environment === "outdoor") {
     const outdoorGym = visitorGuidance.find(line => /^I anslutning till badet finns även ett anpassat utegym och motionsspår\.$/iu.test(line));
