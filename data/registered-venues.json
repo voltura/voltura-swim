@@ -40059,10 +40059,14 @@
       "classes"
     ],
     "visit": {
-      "notes": [
+      "notes": ["Kommunens tillgänglighetsinventering i april 2026 anger automatiska entrédörrar utan nivåskillnad. De fria dörrbredderna är 160 respektive 166 cm.",
         "Badhuset stänger under sommaren när Framnäsbadet tar över. Kontrollera säsongens datum på den officiella webbplatsen."
       ],
       "links": [
+        {
+          "title": "Kommunens entrébeskrivning",
+          "url": "https://www.t-d.se/sv/TD4/Avtal/Lidkopings-kommun/Lidkopings-Badhus/"
+        },
         {
           "title": "Badentré och biljettpriser",
           "url": "https://lidkoping.se/kultur-och-fritid/badhus/priser-pa-badhuset"
@@ -40198,8 +40202,12 @@
       }
     ],
     "visit": {
-      "notes": [],
+      "notes": ["Kommunens tillgänglighetsinventering i juni 2026 anger trappsteg ner i den inventerade bassängen och ingen bassänglift där."],
       "links": [
+        {
+          "title": "Kommunens tillgänglighetsinventering",
+          "url": "https://www.t-d.se/sv/TD4/Avtal/Lidkopings-kommun/Framnas-utomhusbad/"
+        },
         {
           "title": "Badentré och biljettpriser",
           "url": "https://lidkoping.se/kultur-och-fritid/badhus/priser-pa-badhuset"
@@ -52183,7 +52191,18 @@
     "name": "Vana Spa Karlstad",
     "operator": "Vana Spa by Elite Hotels",
     "municipalityCode": "1780",
-    "format": "factsOnly",
+    "format": "spaDayHours",
+    "groups": [{ "label": "Spa", "kind": "swim" }],
+    "spaDayHours": {
+      "selector": "main:has(h1:contains(\"Vana Spa i Karlstad\")) #spaSectionFour .accordion-block__text:has(>h4:contains(\"Öppettider\")) > p",
+      "week": [
+        {
+          "from": 0,
+          "to": 6,
+          "pattern": "^Måndag\\s*[-–]\\s*söndag\\s+(\\d{1,2}[.:]\\d{2}\\s*[-–]\\s*\\d{1,2}[.:]\\d{2})$"
+        }
+      ]
+    },
     "url": "https://www.elite.se/vana-spa/karlstad/vana-spa-karlstad/",
     "directory": "https://www.elite.se/vana-spa/",
     "requiredSourceHeading": "Vana Spa i Karlstad",
