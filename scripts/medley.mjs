@@ -162,6 +162,23 @@ const poolAccessibility = {
     ],
     summary: "25-metersbassängen har en anpassad badstege. Tillgänglig toalett finns vid omklädningsrummen. Dörröppnaren sitter till höger om entrén.",
   },
+  safiren: {
+    url: medley + "/safiren/tillganglighetsinformation/",
+    title: "Tillgänglighetsinformation Safiren",
+    pattern: /Vid behov finns vår höj\/sänkbara stol för dig som behöver assistans ner i bassäng\. Be personalen om hjälp\./iu,
+    summary: "Be personalen om hjälp med den höj- och sänkbara stolen för att komma ner i en bassäng.",
+    changingRoom: {
+      pattern: /kombi-omklädningsrummet utrustat med dusch, skåp, duschstol, toalett/iu,
+      summary: "Kombi-omklädningsrummet har dusch, duschstol och toalett.",
+    },
+    visitorDetails: [
+      { pattern: /^Handikappsparkering i nära anslutning till entrén$/iu, summary: "Tillgänglig parkering finns nära entrén." },
+      { pattern: /^Dörröppnare tillgängliga för entrédörren in\/ut$/iu, summary: "Entrédörren har dörröppnare." },
+      { pattern: /kombi har egen entre på baksidan[.]$/iu, summary: "Kombi-omklädningsrummet har egen entré på baksidan." },
+      { pattern: /^Drift via kombi-omklädningsrummet når du motionsbassängen, Rehabpool och undervisningen[.]$/iu,
+        summary: "Från kombi-omklädningsrummet når du motionsbassängen, rehabpoolen och undervisningsbassängen." },
+    ],
+  },
   munktellbadet: {
     url: medley + "/munktellbadet/tillganglighetsinformation-munktellbadet/",
     title: "Tillgänglighetsinformation Munktellbadet",
@@ -1024,6 +1041,29 @@ function collectFacilityFeatures(section, $, checkedAt, lines) {
   }
 }
 
+const safirenPoolDetails = [
+  [/\b25-metersbassäng med fyra banor\. Två banor är alltid tillgängliga för motionssim och två banor till lek\./iu,
+    "25-metersbassängens fyra banor fördelas normalt på två för motionssim och två för lek."],
+  [/\bI undervisningsbassängen, som är 12x5 meter, .*den djupaste delen är 90 centimeter\b/iu,
+    "Undervisningsbassängen är 12 × 5 meter och som djupast 90 cm."],
+  [/\bvarmpool .*den håller sköna 34 grader och är cirka 5x5 meter\./iu,
+    "Varmpoolen är cirka 5 × 5 meter."],
+];
+function appendSafirenPoolDetails(venue, page, visit, prior) {
+  if (venue.id !== "safiren") return;
+  const url = poolFactsUrl(venue);
+  const title = page && page("main h1");
+  const valid = title?.length === 1 && normal(title.text()) === "Bad & upplevelser i Vagnhärad"
+    && page("link[rel=canonical]").attr("href") === url;
+  const evidence = valid ? visitorInfoLines(page) : [];
+  const previous = !page && prior?.links.some(link => link.url === url) ? prior.notes : [];
+  const notes = safirenPoolDetails.filter(([pattern, note]) => previous.includes(note) || evidence.some(line => pattern.test(line)))
+    .map(([, note]) => note);
+  if (!notes.length) return;
+  visit.notes.push(...notes.filter(note => !visit.notes.includes(note)));
+  if (!visit.links.some(link => link.url === url)) visit.links.push({ title: "Bassängerna på Safiren", url });
+}
+
 export function parseMedley(venue, home, opening, swimming, today, checkedAt, contactHtml, outdoorHtml, priorOutdoor) {
   const $ = load(home), hoursPage = load(opening);
   const factsPage = load(swimming ?? "");
@@ -1107,6 +1147,7 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
       .filter(link => new URL(link.url).pathname.startsWith("/" + venue.id + "/")).map(link => [link.url, link])).values()].slice(0, 5),
   };
   appendStockholmMedleyPoolNotes(venue, factsPage, visit);
+  appendSafirenPoolDetails(venue, factsPage, visit);
   const id = "medley-" + venue.id;
   const district = normal(jsonLd.address.addressLocality ?? "").replace(/,\s*Sverige$/iu, "");
   const officialContact = contactHtml ? load(contactHtml) : null;
@@ -1393,7 +1434,7 @@ function readMedleyAccessibilityGuide(url, { title, heading, pattern, checks = [
     const changingLines = changingRoom?.heading ? facilityPageText(page, changingRoom.heading) : visitorInfoLines(page);
     const changing = changingRoom?.pattern.test(changingLines.join(" ")) ? changingRoom.summary : "";
     const details = confirmed || changing ? visitorDetails.flatMap(({ heading, pattern, summary }) =>
-      facilityPageText(page, heading).some(line => pattern.test(line)) ? [summary] : []) : [];
+      (heading ? facilityPageText(page, heading) : visitorInfoLines(page)).some(line => pattern.test(line)) ? [summary] : []) : [];
     const cold = relaxColdPool ? [...new Set(facilityPageText(page, "Till badhuset"))].flatMap(line =>
       /^I vår relax har vi bubbelpool, bastu,? ?fuktbastu och kallpool med (\d{1,2}) grader i[.]$/iu.exec(line)?.[1] ?? []) : [];
     const coldTemperature = cold.length === 1 && Number(cold[0]) > 0 && Number(cold[0]) < 30 ? Number(cold[0]) : undefined;
@@ -1467,7 +1508,10 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
           ...(venue.id === "centralbadet" && prior.sections[0].photos?.length ? { photos: prior.sections[0].photos } : {}),
           sources: { ...updated.sections[0].sources, facts: prior.sections[0].sources.facts },
         });
-        if (!facts) retainStockholmMedleyPoolNotes(venue, updated.sections[0].visit, prior?.sections[0].visit);
+        if (!facts) {
+          retainStockholmMedleyPoolNotes(venue, updated.sections[0].visit, prior?.sections[0].visit);
+          appendSafirenPoolDetails(venue, undefined, updated.sections[0].visit, prior?.sections[0].visit);
+        }
         if (venue.id === "nackenbadet") await Promise.all([
           collectNackenbadetSauna(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp),
           collectNackenbadetProjectAmenities(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp),

@@ -584,3 +584,40 @@ test("Medley keeps Friday lap and play notes scoped to the exact venue, source a
     assert.deepEqual(verified.week, wrongSource.week);
   }
 });
+
+test("Safiren confirms lane allocation separately from physical lanes and keeps verified details on source outage", async () => {
+  const home = "https://www.medley.se/safiren/", facts = home + "bad/", access = home + "tillganglighetsinformation/";
+  const ids = Array.from({ length: 12 }, (_, i) => "fixture-" + i);
+  const roster = '<div class="region"><h4>Stor-Stockholm</h4>' + ids.map(id => '<a href="/' + id + '/">' + id + '</a>').join("")
+    + '</div><div class="region"><h4>Övriga Sverige</h4><a href="/safiren/">Safiren</a></div>';
+  const swim = '<main><h1>Bad &amp; upplevelser i Vagnhärad</h1><p>Familjevänliga Safiren finns en 25-metersbassäng med fyra banor. '
+    + 'Två banor är alltid tillgängliga för motionssim och två banor till lek. Vi har även en varmpool för dig som gillar lite varmare temperaturer, '
+    + 'den håller sköna 34 grader och är cirka 5x5 meter. I undervisningsbassängen, som är 12x5 meter, håller vi simskola, den djupaste delen är 90 centimeter.</p></main>';
+  const guide = '<main><h1>Tillgänglighetsinformation Safiren</h1><ul><li>Handikappsparkering i nära anslutning till entrén</li>'
+    + '<li>Dörröppnare tillgängliga för entrédörren in/ut</li><li>Vid behov finns vår höj/sänkbara stol för dig som behöver assistans ner i bassäng. '
+    + 'Be personalen om hjälp.</li></ul></main>';
+  const replay = (mode, previous) => importMedley(async url => {
+    if (url.endsWith("/vara-anlaggningar/")) return roster;
+    if (url === home) return site([], home);
+    if (url === home + "oppettider/") return week;
+    if (mode !== "down" && (url === facts || url === access)) {
+      return '<link rel="canonical" href="' + (mode === "wrong" ? "https://www.medley.se/sibling/" : url) + '">' + (url === facts ? swim : guide);
+    }
+    throw new Error("Source unavailable");
+  }, async (url, run) => {
+    if (url.includes("/fixture-")) return;
+    try { return await run(); } catch { return undefined; }
+  }, previous, checkedAt, date);
+  const original = await replay("valid");
+  const section = original.venues[0].sections[0];
+  const wrong = (await replay("wrong")).venues[0].sections[0];
+  const outage = (await replay("down", { facilities: original.venues })).venues[0].sections[0];
+  for (const fragment of ["två för motionssim", "som djupast 90 cm", "cirka 5 × 5", "parkering finns nära", "Entrédörren har dörröppnare"]) {
+    assert.ok(section.visit.notes.some(note => note.includes(fragment)), fragment);
+    assert.ok(!wrong.visit.notes.some(note => note.includes(fragment)), fragment);
+    assert.ok(outage.visit.notes.some(note => note.includes(fragment)), fragment);
+  }
+  assert.deepEqual(outage.amenities.accessible, section.amenities.accessible);
+  assert.deepEqual(outage.hours, section.hours);
+  assert.deepEqual(wrong.hours, section.hours);
+});
