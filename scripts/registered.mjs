@@ -9805,11 +9805,11 @@ function parseAvestaTeachingPool($, source) {
   return group;
 }
 
-function moraSwimWindows(text, note, assessMoraAge = false) {
+function moraSwimWindows(text, note, assessMoraAge = false, restrictEditionNote = false) {
   const windows = clockRanges(text);
   if (!windows || !note) return windows;
   const restriction = clockRanges(note)?.[0];
-  const restricted = assessMoraAge && /(?:^|[\s,])åldersgräns\s+16 år(?:$|[\s.,;])/iu.test(note);
+  const restricted = restrictEditionNote || assessMoraAge && /(?:^|[\s,])åldersgräns\s+16 år(?:$|[\s.,;])/iu.test(note);
   if (!restriction) return windows.map(window => ({ ...window, note }));
   return windows.flatMap(window => {
     const start = Math.max(window.start, restriction.start);
@@ -9907,12 +9907,13 @@ function parseSitevisionSwimCalendar($, venue, source, today) {
     if (!date || windows === null) throw new Error("Invalid public pool calendar row");
     const labels = note?.split(/,\s*/u) ?? [];
     if (windows.length < 2 || labels.length !== windows.length) {
-      addOverride(exceptions, swim, date, moraSwimWindows(text, note));
+      addOverride(exceptions, swim, date, moraSwimWindows(text, note, false, venue.id === "idre-simhall" && /^Vuxensim\s+\d/iu.test(note ?? "")));
       continue;
     }
     addOverride(exceptions, swim, date, windows.map((window, index) => {
       const label = labels[index].replace(/^vuxen-$/iu, "Vuxenbad").replace(/^pensionär-$/iu, "Pensionärsbad");
-      return label ? { ...window, note: label } : window;
+      const adultsOnly = venue.id === "idre-simhall" && /^Vuxensim$/iu.test(label);
+      return label ? { ...window, note: label, ...(adultsOnly && { restricted: true }) } : window;
     }));
   }
   return { hours: [swim], exceptions };
@@ -17704,6 +17705,13 @@ function parseTorsbyIndoor($, venue, source, today) {
 }
 
 function parseSysslebacksHours($, venue, source, today) {
+  const edition = heading($, "^Ordinarie öppettider");
+  const editionLabel = normal(edition.text());
+  const datedEdition = editionLabel.match(/^Ordinarie öppettider (20\d{2}), från (\d{1,2} \p{L}+)$/iu);
+  // An explicitly dated timetable must not become an evergreen schedule.
+  const validFrom = datedEdition && dateOf(datedEdition[2], today, datedEdition[1]);
+  if (/\b20\d{2}\b/u.test(editionLabel) && !validFrom) throw new Error("Unrecognized Sysslebäcksbadet regular edition");
+  const period = validFrom ? { validFrom, validTo: datedEdition[1] + "-12-31" } : {};
   const table = $("main table").first();
   const text = lines($, $("main p, main li")).join(" ");
   const poolLead = Number(text.match(/Bassängerna stänger (\d+) minuter innan anläggningen stänger/iu)?.[1]);
@@ -17725,8 +17733,8 @@ function parseSysslebacksHours($, venue, source, today) {
     }
   }
   const [publicSwim, lap] = venue.groups;
-  const hours = [makeGroup(publicSwim, week, source), makeGroup(lap,
-    lapWeek.map((windows, day) => [...windows, ...(week[day] ?? [])]), source)];
+  const hours = [{ ...makeGroup(publicSwim, week, source), ...period }, { ...makeGroup(lap,
+    lapWeek.map((windows, day) => [...windows, ...(week[day] ?? [])]), source), ...period }];
   const exceptions = [], notices = [];
   for (const { date, intervals, mys } of sysslebacksHoliday($, today, poolLead)) {
     if (date < today) continue;
