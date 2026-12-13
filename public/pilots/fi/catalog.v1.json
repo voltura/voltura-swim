@@ -138361,15 +138361,15 @@
           "photos": [
             {
               "caption": "Herrala bybastu i Ilmajoki på vintern",
-              "publisher": "Kylmärinki / Ilmajoen Omakotiyhdistys",
-              "source": "https://kylmarinki.weebly.com/",
+              "publisher": "Kylmärinki / Avantouintikerho Kyläsaunan Kylmärinki",
+              "source": "https://kylmarinki.weebly.com/kylasauna.html",
               "url": "https://kylmarinki.weebly.com/uploads/1/1/9/5/119561797/published/wp-20180121-19-25-17-panorama.jpg",
               "cover": true
             },
             {
               "caption": "Herrala bybastu i Ilmajoki",
-              "publisher": "Kylmärinki / Ilmajoen Omakotiyhdistys",
-              "source": "https://kylmarinki.weebly.com/",
+              "publisher": "Kylmärinki / Avantouintikerho Kyläsaunan Kylmärinki",
+              "source": "https://kylmarinki.weebly.com/kylasauna.html",
               "url": "https://kylmarinki.weebly.com/uploads/1/1/9/5/119561797/published/img-20190120-194451.jpg",
               "cover": false
             }
@@ -139167,10 +139167,10 @@
           },
           "photos": [
             {
-              "url": "https://www.keminmaa.fi/wp-content/uploads/2026/07/kallijarvi-2.jpg",
+              "url": "https://www.keminmaa.fi/wp-content/uploads/2022/12/Avanto_2.jpg",
               "source": "https://www.keminmaa.fi/vapaa-aika/liikunta-ja-luonto/uinti/avantouinti/",
-              "publisher": "Keminmaan kunta",
-              "caption": "Kallijärvi vinterbadplats i Keminmaa",
+              "publisher": "Nina Susi / Keminmaan kunta",
+              "caption": "Kallijärven avantouintipaikka i Keminmaa",
               "cover": true
             }
           ],
@@ -139301,15 +139301,7 @@
               }
             ]
           },
-          "photos": [
-            {
-              "url": "https://kauhava.fi/wp-content/uploads/2025/08/Ojutjarvi_juhannus2023.jpg",
-              "source": "https://kauhava.fi/vapaa_aika/liikunta/liikuntapaikat/avantouinti/",
-              "publisher": "Kauhavan kaupunki",
-              "caption": "Ojutjärvi vinterbadplats i Kauhava",
-              "cover": true
-            }
-          ],
+          "photos": [],
           "admission": [
             {
               "url": "https://kauhava.fi/vapaa_aika/liikunta/liikuntapaikat/avantouinti/",
@@ -140420,10 +140412,10 @@
           },
           "photos": [
             {
-              "url": "https://www.ylane.fi/wp-content/uploads/2020/02/kalikka.jpg",
-              "source": "https://www.ylane.fi/kalikka-2/",
-              "publisher": "Yläneen kyläyhdistys ry",
-              "caption": "Kalikka badplats och Haukimökki i Yläne, Pöytyä",
+              "url": "https://cdn.johku.com/poytyankunta/files/8/w748-h474-s/webp/kalikan-haukimokki.webp",
+              "source": "https://poytyankunta.johku.com/fi_FI/kalikka/kalikan-hauki-mokki",
+              "publisher": "Pöytyän kunta",
+              "caption": "Haukimökki vid Kalikka badplats i Yläne",
               "cover": true
             }
           ],
@@ -141848,10 +141840,10 @@
           },
           "photos": [
             {
-              "url": "https://3efa8cf074.clvaw-cdnwnd.com/95907b044271236e1ca02ad04e9fd0e6/200000444-18f4018f42/700/Sauna-9.jpeg?ph=3efa8cf074",
+              "url": "https://3efa8cf074.clvaw-cdnwnd.com/95907b044271236e1ca02ad04e9fd0e6/200000692-ef901ef90d/700/saariselan-sauna-rakennus-kesa-8.jpeg?ph=3efa8cf074",
               "source": "https://www.saariselkavillas.fi/saariselansauna/",
               "publisher": "Saariselkä Villas",
-              "caption": "Saariselän Sauna på Kaunispääs sluttning i Saariselkä",
+              "caption": "Saariselän Sauna på sommaren",
               "cover": true
             }
           ],
