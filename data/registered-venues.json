@@ -24957,6 +24957,18 @@
   },
   {
     "id": "alvdalens-simhall",
+    "amenitiesPages": [
+      {
+        "url": "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar/alvdalens-simhall.html",
+        "selector": "main p:contains('Höstens Babysim')",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Höstens Babysim pågår nu och anmälan är stängd[.]$"
+        }
+      }
+    ],
     "poolLaneCounts": {
       "url": "https://olka.se/traningslager/simning/sverige/alvdalen/",
       "selector": ".accommodation-training p",
@@ -24977,7 +24989,8 @@
     "pools": [
       { "name": "Stora bassängen", "kind": "lap", "length": 50, "temperature": [27, 27] },
       { "name": "Undervisningsbassängen", "kind": "teaching", "temperature": [30, 30] },
-      { "name": "Barnbassängen", "kind": "leisure", "temperature": [30, 30] }
+      { "name": "Barnbassängen", "kind": "leisure", "temperature": [30, 30] },
+      { "name": "Bubbelpool", "kind": "leisure" }
     ],
     "visit": {
       "notes": ["Simhallen har en 60 meter lång vattenrutschbana. Ta med hänglås till klädskåpet."],
@@ -24993,6 +25006,19 @@
   },
   {
     "id": "idre-simhall",
+    "visitPages": [
+      {
+        "url": "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar/idre-simhall.html",
+        "title": "Bassängmått",
+        "rules": [
+          {
+            "selector": "#svid12_464f1e6517dc281eb123741d p",
+            "pattern": "^Bassängen är 16 (?:m|meter) lång, 8 meter bred[.] Den är 80 centimeter djup på den grunda delen och 160 centimeter djup på den djupa delen[.]",
+            "text": "Bassängen är 16 × 8 meter och djupet varierar mellan 0,80 och 1,60 meter."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.visitdalarna.se/gora/aktiviteter/idre-simhall",
@@ -25064,6 +25090,19 @@
   },
   {
     "id": "sarna-simhall",
+    "visitPages": [
+      {
+        "url": "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar/sarna-simhall.html",
+        "title": "Bassängmått",
+        "rules": [
+          {
+            "selector": "#svid12_166aa05167c62dff5df0c3f p",
+            "pattern": "^Bassängen är 16 (?:m|meter) lång, 8 meter bred[.] Den är 80 centimeter djup på den grunda delen och 160 centimeter djup på den djupa delen[.]",
+            "text": "Bassängen är 16 × 8 meter och djupet varierar mellan 0,80 och 1,60 meter."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar/sarna-simhall.html",
