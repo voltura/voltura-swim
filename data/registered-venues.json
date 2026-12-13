@@ -56295,6 +56295,17 @@
     "id": "paloma-pool-club-spa",
     "visitPages": [
       {
+        "url": "https://www.mynewsdesk.com/se/winn-hotel-group/pressreleases/nu-slaar-portarna-upp-till-paloma-pool-club-och-spa-paa-the-dock-hotel-med-champagnepool-och-internationell-pool-club-kaensla-3457459",
+        "title": "Inomhuspool och upplevelseduschar",
+        "selector": "main h1",
+        "requiredText": "^Nu slår portarna upp till Paloma Pool Club & Spa på The Dock Hotel",
+        "rules": [{
+          "selector": "main .panel__text p",
+          "pattern": "På entréplanet finns den stora uppvärmda poolen, bastuupplevelser, upplevelseduschar, behandlingsavdelningen",
+          "text": "På entréplanet finns en uppvärmd inomhuspool, upplevelseduschar och en separat behandlingsavdelning."
+        }]
+      },
+      {
         "url": "https://www.thedockhotel.se/paket/morning-getaway",
         "title": "Morning Getaway med hotellfrukost",
         "selector": ".container---main h1",
@@ -56463,9 +56474,9 @@
         "selector": "h1",
         "requiredText": "^50% Måndagar & Tisdagar$",
         "rules": [{
-          "selector": "body:has(.prose p:contains('50% på entré till The Wellbox måndagar & tisdagar för externa gäster.')):has(span:contains('Lasts 2 hours')) span.text-xl.font-medium.text-gray-800",
+          "selector": "body:has(.prose p:contains('50% på entré till The Wellbox måndagar & tisdagar för externa gäster.')):has(span:contains('Lasts 2 hours')) div.text-gray-500:contains('From') > span.text-xl.font-medium.text-gray-800",
           "pattern": "^SEK 173[.]00$",
-          "text": "Måndags- och tisdagserbjudande för externa gäster: 173 kr för två timmar. Förbokas; kontrollera lediga tider."
+          "text": "Måndags- och tisdagserbjudande för externa gäster: från 173 kr för två timmar. Förbokas; kontrollera lediga tider."
         }]
       },
       {
