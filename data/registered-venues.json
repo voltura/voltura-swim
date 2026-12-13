@@ -18787,6 +18787,21 @@
   },
   {
     "id": "osby-simhall",
+    "visitPages": [
+      {
+        "url": "https://www.osby.se/se--gora/motionsanlaggningar/motionsanlaggningar/2017-11-01-osby-simhall.html",
+        "title": "Svikt i Osby simhall",
+        "selector": "main h1",
+        "requiredText": "^Osby simhall$",
+        "rules": [
+          {
+            "selector": "main p:contains('en svikt på 1 meter')",
+            "pattern": "^Simhallen har en 25 meters bassäng med 6 banor och en svikt på 1 meter[.]",
+            "text": "25-metersbassängen har en svikt på 1 m."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.osby.se/se--gora/motionsanlaggningar/motionsanlaggningar/2017-11-01-osby-simhall.html",
@@ -18851,6 +18866,26 @@
   },
   {
     "id": "lonsboda-simhall",
+    "visitPages": [
+      {
+        "url": "https://www.osby.se/se--gora/motionsanlaggningar/motionsanlaggningar/2017-11-01-lonsboda-simhall.html",
+        "title": "Sviktar och återbetalningsbart skåpmynt",
+        "selector": "main h1",
+        "requiredText": "^Lönsboda simhall$",
+        "rules": [
+          {
+            "selector": "main p:contains('I 25 metersbassängen med 6 banor')",
+            "pattern": "I 25 metersbassängen med 6 banor har vi även 1 m och 3 m sviktar",
+            "text": "25-metersbassängen har sviktar på 1 och 3 m."
+          },
+          {
+            "selector": "main p:contains('peng som du får tillbaka')",
+            "pattern": "^I omklädningsrummen har vi klädskåp som låses med en 10 krona, peng som du får tillbaka när du öppnar klädskåpet igen[.]$",
+            "text": "Ha med en tiokrona till klädskåpet. Du får tillbaka myntet när du öppnar skåpet."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://www.osby.se/se--gora/motionsanlaggningar/motionsanlaggningar/2017-11-01-lonsboda-simhall.html",
@@ -18875,6 +18910,16 @@
       "phone": "0479-52 84 78",
       "email": "simhall.orkened@osby.se"
     },
+    "poolTemperatureMinimums": {
+      "url": "https://www.osby.se/se--gora/motionsanlaggningar/motionsanlaggningar/2017-11-01-lonsboda-simhall.html",
+      "selector": "main p:contains('I undervisningsbassängen är det alltid minst')",
+      "splitSentences": true,
+      "prefixes": {
+        "Undervisningsbassängen": "I undervisningsbassängen är det alltid"
+      },
+      "statement": "^I undervisningsbassängen är det alltid",
+      "suffix": " varmt[.]?$"
+    },
     "pools": [
       {
         "name": "25-metersbassängen",
@@ -18888,10 +18933,6 @@
       },
       {
         "name": "Undervisningsbassängen",
-        "temperature": [
-          33,
-          33
-        ],
         "kind": "teaching"
       }
     ],
