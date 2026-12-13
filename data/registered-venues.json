@@ -55755,6 +55755,16 @@
         "requiredText": "^Season Spa$",
         "rules": [
           {
+            "selector": ".sp-answer > p",
+            "pattern": "^Parkering finns mot avgift via EasyPark\\. Buss 303 stannar vid Jungfrusunds Varv, en kort promenad från hotellet\\.",
+            "text": "Parkering betalas via EasyPark. Buss 303 stannar vid Jungfrusunds Varv, en kort promenad från hotellet."
+          },
+          {
+            "selector": "p.sp-note",
+            "pattern": "^En timmes spa före behandlingen ingår\\. Behandlingar erbjuds från 16 år\\. Vill du stanna längre kan du lägga till en dagspaentré\\.$",
+            "text": "En timmes spa före behandlingen ingår. Behandlingar erbjuds från 16 år. Lägg till dagspaentré om du vill stanna längre."
+          },
+          {
             "selector": ".sp-answer > h3:contains(\"Dagspa för dig som är 65+\") + p",
             "pattern": "^Måndag[–-]torsdag kl[.] 08[.]00[–-]11[.]00 eller 11[.]00[–-]14[.]00: dagspa, kaffe och fika för 195 kr per person[.] Ta med giltig legitimation[.]$",
             "text": "Dagspa för 65+: måndag–torsdag 08.00–11.00 eller 11.00–14.00, 195 kr med fika. Giltig legitimation krävs."
@@ -58492,6 +58502,11 @@
         "selector": "h1",
         "requiredText": "^Escape, Explore, Enjoy$",
         "rules": [
+          {
+            "selector": ".cms-text-content:has(>h2:contains(\"Bastu\")) > p",
+            "pattern": "^Vår spa club har torrbastu, ångbastu och IR-bastu\\.",
+            "text": "Spa Club Lagoon har torrbastu, ångbastu och infrabastu."
+          },
           {
             "selector": ".cms-text-content:has(>h2:contains(\"Relax Room\")) > p",
             "pattern": "^I vårt relax room kan du boka in dig för en yogasession på morgonen[.] Yoga läggs till som ett tillval i din paketbokning[.]",
