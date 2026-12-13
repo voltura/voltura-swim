@@ -1,4 +1,19 @@
 {
+  "maserhallen": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Maserhallen_Aqua_Nova_fr%C3%A5n_ovan.JPG",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Maserhallen_Aqua_Nova_fr%C3%A5n_ovan.JPG/960px-Maserhallen_Aqua_Nova_fr%C3%A5n_ovan.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Maserhallen_Aqua_Nova_fr%C3%A5n_ovan.JPG",
+      "publisher": "Wikimedia Commons",
+      "credit": "Calle Eklund / V-wolf",
+      "caption": "Maserhallen och Aqua Nova med vattenrutschkanorna, sett ovanifrån (2012).",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
   "sturebadet": [
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Sturebadet02.jpg",
