@@ -3812,7 +3812,8 @@
     "visit": {
       "notes": [
         "Enstaka bad betalas med Swish på plats. Du kan byta om och duscha cirka 15 minuter före angiven simtid.",
-        "Bastun är tillgänglig efter allmänhetens badtid."
+        "Bastun är tillgänglig efter allmänhetens badtid.",
+        "Simbassängen är 25 meter lång och 5,5 meter bred."
       ],
       "links": [
         {
@@ -3822,6 +3823,10 @@
         {
           "title": "Älvsjö AIK:s öppna simning för barn och ungdomar",
           "url": "https://alvsjoaiksimning.se/oppet-hus"
+        },
+        {
+          "title": "Bassängmått hos Monas simskola",
+          "url": "https://monasimskola.com/platser/simskola-stockholm/langbrohallen/"
         }
       ]
     },
