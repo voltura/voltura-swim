@@ -22,6 +22,9 @@ test("Flen chooses the exact same-origin winter issue and reads the named pool e
   assert.deepEqual(parsed.dates.get("2027-01-06"), []);
   assert.equal(parsed.dates.has("2026-12-26"), false);
   assert.throws(() => flenHolidayDates([lines.slice(0, 3).join("\n")], 2026), /Incomplete/u);
+  const partial = lines.map(line => line.startsWith("5 januari") ? "5 januari (trettondagsafton): avvikande tider" : line);
+  assert.throws(() => flenHolidayDates([partial.join("\n")], 2026), /Unrecognized dated/u);
+  assert.throws(() => flenHolidayDates([lines.slice(0, 5).join("\n")], 2026), /Incomplete/u);
 });
 
 test("Flen keeps the current winter edition and timestamp on archive failure without leaking them into next winter", async () => {

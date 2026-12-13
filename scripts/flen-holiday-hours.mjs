@@ -36,7 +36,12 @@ export function flenHolidayDates(pages, year) {
   const dates = new Map();
   for (const line of lines) {
     const parts = line.match(/^([^:]+):\s*[.\s]*(kl[.]?\s+.+|stängt)$/iu);
-    if (!parts) break;
+    if (!parts) {
+      if (/^(?:\d{1,2}\s+(?:december|januari)|Julafton\b|Nyårsafton\b)/iu.test(line)) {
+        throw new Error("Unrecognized dated Flens holiday row");
+      }
+      break;
+    }
     const label = parts[1].toLowerCase();
     const intervals = clockRanges(parts[2]);
     if (!intervals || intervals.length > 1) throw new Error("Ambiguous Flens holiday time");
@@ -49,7 +54,9 @@ export function flenHolidayDates(pages, year) {
       dates.set(day, intervals);
     }
   }
-  if (dates.size < 5 || ![...dates.values()].some(intervals => intervals.length)) throw new Error("Incomplete Flens holiday schedule");
+  if (dates.size < 5 || !dates.has((year + 1) + "-01-06") || ![...dates.values()].some(intervals => intervals.length)) {
+    throw new Error("Incomplete Flens holiday schedule");
+  }
   return { page, dates };
 }
 
@@ -62,11 +69,21 @@ export async function collectFlenHolidayHours(section, previous, html, today, st
   const opening = html && load(html);
   const text = opening && normal(opening("main").text());
   const lead = Number(text && text.match(/Kassan stänger alltid (\d{1,2}) min innan badtidens slut/iu)?.[1]);
+  const prior = previous?.sources.status;
+  const keepsCurrentEdition = prior?.url && URL.canParse(prior.url) &&
+    documentUrl(prior.url.split("#")[0]) && prior.url.includes("Glimten") &&
+    prior.checkedAt >= year + "-11-20" && prior.checkedAt <= (year + 1) + "-01-10T23:59:59Z";
+  const from = year + "-12-15", to = (year + 1) + "-01-10";
+  const groupLabels = new Set([leisure.label, lap.label, entry.label]);
+  const retained = keepsCurrentEdition && previous.exceptions.filter(x => x.from >= from && x.to <= to && groupLabels.has(x.label));
   const exact = lead > 0 && await trySource(archive, async () => {
     const pdf = flenHolidayDocument(await fetchOfficial(archive), year);
     const bytes = await fetchOfficial(pdf, "bytes");
     const { text } = await extractText(bytes.slice());
     const { page, dates } = flenHolidayDates(text, year);
+    if (retained && retained.some(row => row.from >= today && !dates.has(row.from))) {
+      throw new Error("Incomplete replacement for previously published Flens holiday hours");
+    }
     const url = pdf + "#page=" + page;
     const exceptions = [];
     for (const [day, intervals] of dates) {
@@ -78,13 +95,6 @@ export async function collectFlenHolidayHours(section, previous, html, today, st
     }
     return { exceptions, source: { url, checkedAt: stamp } };
   });
-  const prior = previous?.sources.status;
-  const keepsCurrentEdition = prior?.url && URL.canParse(prior.url) &&
-    documentUrl(prior.url.split("#")[0]) && prior.url.includes("Glimten") &&
-    prior.checkedAt >= year + "-11-20" && prior.checkedAt <= (year + 1) + "-01-10T23:59:59Z";
-  const from = year + "-12-15", to = (year + 1) + "-01-10";
-  const groupLabels = new Set([leisure.label, lap.label, entry.label]);
-  const retained = keepsCurrentEdition && previous.exceptions.filter(x => x.from >= from && x.to <= to && groupLabels.has(x.label));
   const selected = exact || (retained?.length ? { exceptions: retained, source: prior } : undefined);
   if (!selected) return;
   const keys = new Set(selected.exceptions.map(x => JSON.stringify([x.from, x.to, x.kind, x.label])));
