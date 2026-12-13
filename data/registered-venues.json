@@ -1111,7 +1111,28 @@
     "contactUrl": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/kompiskortet/",
     "contactSelector": ".c-accordion__item__content:has(p:contains('Receptionen på Karlsrobadet'))",
     "amenitiesPage": { "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/sakerhet-och-trivselregler/", "keys": ["accessible"] },
-    "amenitiesPages": [{
+    "amenitiesPages": [
+      {
+        "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/simskolor/",
+        "selector": "main li:contains(\"Vid bokning av simskoleplats eller babysim\")",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Vid bokning av simskoleplats eller babysim via internet"
+        }
+      },
+      {
+        "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/aventyrsbadet/",
+        "selector": "main li:contains(\"Bubbelpoolerna:\")",
+        "keys": [
+          "hotTub"
+        ],
+        "evidence": {
+          "hotTub": "^Bubbelpoolerna: ca 38 grader$"
+        }
+      },
+      {
       "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/karlsrobadet/oppettider/",
       "keys": ["divingTower", "cafe"],
       "evidence": { "divingTower": "\\(\\**Hopptornet \\d{1,2}" },
@@ -1279,6 +1300,18 @@
   },
   {
     "id": "marieholmsbadet",
+    "amenitiesPages": [
+      {
+        "url": "https://eslov.se/uppleva-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/marieholmsbadet/",
+        "selector": "main p:contains(\"I kassan kan du köpa\")",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "I kassan kan du köpa glass, smågodis och dricka[.]$"
+        }
+      }
+    ],
     "name": "Marieholmsbadet",
     "municipalityCode": "1285",
     "operator": "Eslövs kommun",
@@ -12176,6 +12209,28 @@
       "email": "badhuset@skara.se"
     },
     "id": "vilanbadet",
+    "amenitiesPages": [
+      {
+        "url": "https://www.skara.se/vilansfritidsomrade/nyheter/nyhetsarkiv/forandringarisimskolaninforvaren2027.4470.html",
+        "heading": "Babysim",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "^Från och med våren 2027 kommer babysim att erbjudas på torsdagar:"
+        }
+      },
+      {
+        "url": "https://www.skara.se/vilansfritidsomrade/badhus/ombadhusetochutomhusbadet.1404.html",
+        "heading": "Badhuscafé",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Vilans egna badhuscafé erbjuder lättare mat, fika och dryck[.]"
+        }
+      }
+    ],
     "poolTemperatures": {
       "url": "https://www.skara.se/vilansfritidsomrade/badhus/ombadhusetochutomhusbadet.1404.html",
       "splitSentences": true,
@@ -33729,6 +33784,16 @@
     }],
     "amenitiesPages": [
       {
+        "url": "https://koping.se/kultur-fritid--natur/simma-och-bada/kopings-bad--sport/vi-erbjuder-dig-aktiviteter/babysim.html",
+        "selector": ".sv-text-portlet p:contains(\"öka vattensäkerheten genom vårat babysim\")",
+        "keys": [
+          "babysim"
+        ],
+        "evidence": {
+          "babysim": "Vi på Köpings bad & sport vill främja barnets vattenvana och öka vattensäkerheten genom vårat babysim[.]"
+        }
+      },
+      {
         "url": "https://koping.se/kultur-fritid--natur/simma-och-bada/kopings-bad--sport/infor-ditt-besok-hos-oss/oppettider.html",
         "keys": ["cafe", "relaxArea", "divingTower"],
         "evidence": {"cafe": "Du är även välkommen till vårt café", "relaxArea": "Bassängerna och relaxen stänger", "divingTower": "^Hopptornets öppettider:$"}
@@ -33834,6 +33899,18 @@
   },
   {
     "id": "kopings-bad-och-sport-utebad",
+    "amenitiesPages": [
+      {
+        "url": "https://koping.se/kultur-fritid--natur/simma-och-bada/kopings-bad--sport/varje-dag-i-badhuset/utebadet-sommartid.html",
+        "selector": ".sv-text-portlet p:contains(\"I kiosken utomhus kan du köpa fika och glass\")",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^I kiosken utomhus kan du köpa fika och glass[.] .*Kiosken utomhus är öppen vid behov[.]"
+        }
+      }
+    ],
     "facilityId": "kopings-bad-och-sport",
     "name": "Utebadet",
     "municipalityCode": "1983",
