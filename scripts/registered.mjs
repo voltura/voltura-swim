@@ -9416,12 +9416,19 @@ function parseVenjanSwim($, _venue, source, today) {
   const validTo = firstYear + 1 + "-05-31";
   const swim = { ...makeGroup({ label: "Simhall", kind: "swim" }, [[], [], [], women, men, [], []], source), validFrom, validTo };
   const exceptions = [];
+  const holidayCaveat = rows.some(row => /inte vid t[.]ex[.] röda dagar/iu.test(row));
+  const redDays = holidayCaveat ? [...[firstYear, firstYear + 1].flatMap(y => {
+    const calendar = holidayDates(y);
+    return publicHolidays.map(name => calendar[name]);
+  })].filter(day => day && validFrom <= day && day <= validTo) : [];
+  const uncertain = new Set(redDays);
   for (const month of [9, 10, 11, 12, 1, 2, 3, 4, 5]) {
     const monthStart = (month < 9 ? firstYear + 1 : firstYear) + "-" + String(month).padStart(2, "0") + "-01";
     const day = addDays(monthStart, (6 - new Date(monthStart).getUTCDay() + 7) % 7);
-    addOverride(exceptions, swim, day, family);
+    if (!uncertain.has(day)) addOverride(exceptions, swim, day, family);
   }
-  const holidays = publicHolidays.map(name => ({ name, kind: "closed" }));
+  for (const day of uncertain) exceptions.push({ from: day, to: day, kind: swim.kind, label: swim.label, unconfirmed: true });
+  const holidays = holidayCaveat ? [] : publicHolidays.map(name => ({ name, kind: "closed" }));
   return { hours: [swim], exceptions, holidays };
 }
 

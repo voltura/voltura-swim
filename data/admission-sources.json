@@ -1,4 +1,17 @@
 {
+  "aquasund-malmo": [
+    {
+      "url": "https://aquasund.se/aktiviteter/oppet-bad/",
+      "title": "Entré för fredagens öppna bad",
+      "selector": "html:has(p:contains(\"Öppet för alla som vill!\")) p:contains(\"vuxen (från 15 år)\"):contains(\"kr barn\")",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^\\d+ kr (?:vuxen \\(från 15 år\\)|barn)$",
+      "requiredPriceRows": 2,
+      "retainLastGoodOnFailure": true
+    }
+  ],
   "bastad-kallbadhuset": [
     {
       "url": "https://hotelskansen.se/spa/kallbadhuset/",
@@ -1678,6 +1691,19 @@
       "title": "Priser och badentré",
       "prices": true,
       "caption": "Övriga simhallar och utomhusbassänger"
+    }
+  ],
+  "mora-hotell-spa": [
+    {
+      "url": "https://morahotell.se/produkt-kategori/spa/#fragor-svar",
+      "title": "Spaentré utan hotellövernattning",
+      "selector": "p:has(strong:contains(\"Kan jag gå på spa om jag inte bor på hotellet?\"))",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "Kostnaden är \\d+ kr/person",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true
     }
   ],
   "nalstabadet": [
@@ -6075,7 +6101,14 @@
   "valkebobadet": [
     {
       "url": "https://www.valkebobadet.se/Priser",
-      "title": "Priser för badentré och medlemskap"
+      "title": "Badentré 2026",
+      "selector": "html:has(.breadcrumbs_item.current:contains(\"Priser 2026\")) .sc_price_item:has(h6:contains(\"Entré\"))",
+      "rows": ".sc_price_item_info",
+      "prices": true,
+      "priceRows": "^Entré (?:vuxen|barn/ungdom|senior)",
+      "requiredPriceRows": 3,
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
     }
   ],
   "vallabadet": [
@@ -6198,7 +6231,15 @@
   "vannasbadet": [
     {
       "url": "https://www.visitvannas.se/sv/oppettider-priser-vannasbadet",
-      "title": "Priser och förköp av badentré"
+      "title": "Dagsentré 2026",
+      "selector": "html:has(h1:contains(\"Priser entré 2026\")) .cms-text-content:has(> h2:contains(\"Dagsentré\"))",
+      "heading": "Dagsentré",
+      "rows": "p:nth-of-type(-n+6)",
+      "prices": true,
+      "priceRows": "^(?:0[-–]4 år Gratis|5[-–]17 år \\d+ sek|Vuxen \\d+ sek|Familj \\(2 vuxna \\+ 3 barn\\) \\d+ sek|Senior \\(65\\+\\) \\d+ sek)$",
+      "requiredPriceRows": 5,
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
     }
   ],
   "vanningen": [
@@ -6289,13 +6330,16 @@
   ],
   "varnamobadet": [
     {
-      "url": "https://varnamobadet.se/priser/",
-      "title": "Entrépriser för utebadet",
-      "selector": ".entry-content .wp-block-group:has(>h2:contains(\"Entrépriser\"))",
-      "rows": ".wp-block-group:has(>h3)",
+      "url": "https://www.varnamoss.se/sida/?ID=216204",
+      "title": "Entrépriser för utebadet (2026)",
+      "selector": ".sa-paragraph__body:has(> div:contains(\"Assistent/ledsagare: gratis\"))",
+      "rows": ".sa-paragraph__body > div:nth-child(-n+7)",
       "prices": true,
-      "requiredPriceRows": 3,
-      "priceRows": "^\\d+ kr (?:Barn/ungdom|Vuxen|Pensionär)\\b"
+      "requiredPriceRows": 5,
+      "priceRows": "^(?:Vuxen|Barn|Pensionär|Assistent/ledsagare)",
+      "terms": "^Funktionshindrad",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
     }
   ],
   "vastertorps-simhall": [

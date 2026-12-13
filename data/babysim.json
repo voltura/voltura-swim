@@ -1,4 +1,5 @@
 {
+  "furuboda-simhall": {"url":"https://vattenharmoni.web.sportadmin.se/sida/?ID=463390", "evidence":"Tisdag\\s*13:00-13:30\\s*Babysim\\s*Furuboda"},
   "hammarbadet": {
     "url": "https://goteborg.se/wps/portal/enheter/hammarbadet/bada/simskola-och-simundervisning",
     "evidence": "Här i simhallen finns möjlighet att gå på simskola för barn och vuxna, babysim och simträning[.]"
@@ -10,6 +11,7 @@
   "medley-goco": {"url":"https://www.medley.se/goco/simskola-simkurser/","medleyBusinessUnitId":17026},
   "midgardsbadet": {"url":"https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/simskolor-och-kurser.html","validTo":"2027-04-11","evidence":"Vi erbjuder babysim torsdagar och fredagar\\."},
   "vadstena-simhall": {"url":"https://www.vadstena.se/kultur-fritid/sportanlaggningar/simhall/","evidence":"Barngrupper.{0,150}Babysim, minisim.{0,100}1 barn \\+ 1 vuxen"},
+  "valhallabadet-varmbadet": {"url":"https://aquabarn.se/project/valhallabadet/", "evidence":"På Valhallabadet har vi endast babysim"},
   "vilanbadet": {"url":"https://www.skara.se/vilansfritidsomrade/nyheter/nyhetsarkiv/anmalantillvarterminenssimskolor.4569.html","validTo":"2027-06-30","evidence":"Babysim kommer från våren 2027 att genomföras på torsdagar"},
   "bassangen-pa-hedens-by": {"url":"https://boka.aquabarn.se/bokning/kurstyper/1","validTo":"2027-03-07","evidence":"Babysim Familj - Steg 1.{0,400}Hönö Hedens by HÖNÖ - Varmbassäng.{0,250}24 januari[–-]7 mars 2027"},
   "osmo-simhall": {"url":"https://www.osmosim.se/vara-aktiviteter/babysim/babysim-1/220-babysim/","validTo":"2026-12-19","evidence":"Babysim, lördag 09:00 - 09:30 Ösmo Simhall"},
