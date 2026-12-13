@@ -37694,7 +37694,42 @@
       "allPoolsPrefix": "Temperatur: ",
       "valueOnly": true
     },
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://vattnetshuskalmar.se/om-oss/regler-s-kerhet",
+        "title": "Åldersgräns på spa",
+        "selector": "h2",
+        "requiredText": "^Regler Spa$",
+        "rules": [
+          {
+            "selector": "li",
+            "pattern": "^Åldersgräns 16 år i målsmans sällskap i annat fall 18 år$",
+            "text": "I spat gäller 18-årsgräns, eller 16 år i målsmans sällskap."
+          }
+        ]
+      },
+      {
+        "url": "https://vattnetshuskalmar.se/simhall/",
+        "title": "Motionssim och hopptorn",
+        "rules": [
+          {
+            "selector": "p",
+            "pattern": "^Vi kan endast garantera 50 meter vid morgonsimmet mellan kl 06[-–]08[.]$",
+            "text": "50-meterslängd garanteras bara vid morgonsim 06.00–08.00 när simhallen är öppen."
+          },
+          {
+            "selector": "p",
+            "pattern": "^Hopptornet hittar ni med avsats på 3 och 5 meter[.] Sviktar på 1 och 3 meter[.]$",
+            "text": "Hopptornet har avsatser på 3 och 5 meter samt sviktar på 1 och 3 meter."
+          },
+          {
+            "selector": "p",
+            "pattern": "^Vi ansvar ej för värdesaker[.] Ta med eget hänglås eller köp i receptionen[.]$",
+            "text": "Ta med eget hänglås eller köp ett i receptionen."
+          }
+        ]
+      },
+    {
       "url": "https://vattnetshuskalmar.se/simhall/",
       "title": "Bassänger och djup",
       "rules": [{
@@ -37717,9 +37752,6 @@
       "rules": [{
         "pattern": "^Ni tar er till spaavdelningen via utomhusingången\\.",
         "text": "Spat har egen entré utifrån."
-      }, {
-        "pattern": "^Åldersgräns 16 år$",
-        "text": "Åldersgränsen för spat är 16 år."
       }]
     }, {
       "url": "https://www.vattnetshuskalmar.se/om-oss/regler-s-kerhet",
@@ -37843,7 +37875,19 @@
       "allPoolsPrefix": "Temperatur: ",
       "valueOnly": true
     },
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://vattnetshuskalmar.se/simhall/",
+        "title": "Aktivitetspoolen i Vattenlandet",
+        "rules": [
+          {
+            "selector": "div[class*='contentContainer']:has(> p:contains('Aktivitetspool')) > p",
+            "pattern": "^Pool med vågboll, ström, klättervägg, bubblor mm[.]$",
+            "text": "Aktivitetspoolen har vågboll, ström, klättervägg och bubblor."
+          }
+        ]
+      },
+    {
       "url": "https://www.vattnetshuskalmar.se/om-oss/regler-s-kerhet",
       "title": "Tillgänglighet och entré på Vattnets Hus Kalmar",
       "rules": [{
