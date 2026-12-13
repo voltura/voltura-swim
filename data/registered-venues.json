@@ -57149,6 +57149,19 @@
     "id": "hogberga-gard-havsspa",
     "visitPages": [
       {
+        "url": "https://boka.hogberga.se/extras/db836928-23d2-4a35-afd7-47f80b8cde5f?channelid=a9fab1a0-7065-4b22-b722-fa42a73a1217",
+        "title": "Villkor för fristående dagspa",
+        "selector": "h1",
+        "requiredText": "^Dag-SPA$",
+        "rules": [
+          {
+            "selector": "p:contains('Vi håller öppet för Dag-SPA')",
+            "pattern": "^Vi håller öppet för Dag-SPA mellan kl 10[-–]13 eller kl 11[-–]14[.] Lån av badrock, tofflor och handduk ingår[.]$",
+            "text": "Fristående dagspa bokas kl. 10.00–13.00 eller 11.00–14.00 när pass finns. Lån av badrock, tofflor och handduk ingår."
+          }
+        ]
+      },
+      {
         "url": "https://hogberga.se/weekend-stockholm/havsspa/",
         "title": "Vägen till infraröda bastun",
         "selector": "h1",
@@ -60348,6 +60361,29 @@
   {
     "id": "villa-lovik-spa",
     "visitPages": [
+      {
+        "url": "https://www.lovik.se/att-gora/",
+        "title": "Bastu, gym och badbrygga vid Villa Lovik",
+        "selector": "h1",
+        "requiredText": "^Att göra runt Villa Lovik$",
+        "rules": [
+          {
+            "selector": "p:contains('I vårt spa intill poolen')",
+            "pattern": "^I vårt spa intill poolen finns en bastu med plats för upp till 16 personer[.]$",
+            "text": "Bastun intill poolen rymmer upp till 16 personer."
+          },
+          {
+            "selector": "p:contains('Intill vårt spa finns ett gym')",
+            "pattern": "^Intill vårt spa finns ett gym med löpband, utvalda maskiner och fria vikter[.]$",
+            "text": "Det finns ett gym intill spaet. Tillgång med enbart dagspa är inte angiven."
+          },
+          {
+            "selector": "p:contains('vår brygga med badstege')",
+            "pattern": "^Precis nedanför oss finns vår brygga med badstege och intill ligger en liten sandstrand[.]$",
+            "text": "Nedanför Villa Lovik finns badbrygga med stege och en liten sandstrand."
+          }
+        ]
+      },
       {
         "url": "https://www.lovik.se/spa/",
         "title": "Villa Loviks pool och spaentré",
@@ -65194,6 +65230,42 @@
       }
     ],
     "visitPages": [
+      {
+        "url": "https://www.skytteholm.se/nordic-spa-skytteholm/bastupaviljongen/",
+        "title": "Bastupaviljongen vid Mälaren",
+        "selector": "h1",
+        "requiredText": "^Bastupaviljong vid Mälaren$",
+        "rules": [
+          {
+            "selector": "main p:contains('två varma badtunnor')",
+            "pattern": "Från altanen utanför leder en badstege rakt ner i Mälaren[.] Här finns även två varma badtunnor[.]$",
+            "text": "Vid bastupaviljongen finns två varma badtunnor och en badstege ner i Mälaren."
+          },
+          {
+            "selector": "main p:contains('Den stora bastun är gemensam')",
+            "pattern": "^Den stora bastun är gemensam, men för den som önskar mer avskildhet finns en mindre bastu i damernas omklädningsrum[.]$",
+            "text": "Den stora bastun är gemensam. En mindre bastu finns i damernas omklädningsrum."
+          }
+        ]
+      },
+      {
+        "url": "https://www.skytteholm.se/nordic-spa-skytteholm/",
+        "title": "Åldersgränser på Nordic Spa",
+        "selector": "h1",
+        "requiredText": "^Nordic Spa$",
+        "rules": [
+          {
+            "selector": "main p:contains('gäller 13 års åldersgräns')",
+            "pattern": "^I bastu, pool och på Nordic Spa gäller 13 års åldersgräns[.]$",
+            "text": "Ordinarie åldersgräns på Nordic Spa är 13 år."
+          },
+          {
+            "selector": "main p:contains('välkomnar vi barn från 5 år')",
+            "pattern": "^Under vissa skollov och under sommaren välkomnar vi barn från 5 år i våra uppvärmda pooler under särskilda tider[.]$",
+            "text": "Under vissa skollov och sommarpass är barn från 5 år välkomna i de uppvärmda poolerna. Kontrollera passet vid bokning."
+          }
+        ]
+      },
       {
         "url": "https://www.skytteholm.se/nordic-spa-skytteholm/dagspa-lunch/",
         "title": "Förbokat dagspa med lunch",
