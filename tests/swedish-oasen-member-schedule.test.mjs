@@ -67,3 +67,15 @@ test("Oasen rejects unverified edition links, expires prior schedules, and honor
   assert.deepEqual(await collectOasenMemberSchedule(wrongOrigin,undefined,"2026-12-12",stamp,offline,safe),[]);
   assert.deepEqual(await collectOasenMemberSchedule(wrongOrigin,last,"2026-12-12",stamp,offline,safe),[old]);
 });
+
+test("Oasen recovers two exact Jan 2 member windows only with the whole-pool legend", () => {
+  const page = fixture().concat(
+    item("* Under dessa tider är HELA poolen bokad för vattenträning alt simskola",80,72),
+    item("alt familjesim (motionssim utgår).",80,60),
+  );
+  const actual = parseOasenWeekItems(page,edition);
+  assert.deepEqual(actual.windows.filter(row=>row.date==="2027-01-02").map(row=>[row.start,row.end,row.publicLanes,row.activities[0]]),
+    [[540,730,null,"Motionssim med medlemskap"],[780,1050,null,"Motionssim med medlemskap"]]);
+  assert.deepEqual(actual.closed,["2027-01-01"]);
+  assert.ok(!parseOasenWeekItems(page.filter(row=>!row.text.includes("motionssim utgår")),edition).windows.some(row=>row.date==="2027-01-02"));
+});

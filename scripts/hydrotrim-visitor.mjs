@@ -8,7 +8,13 @@ const notePrefix = "Publicerat pris för drop-in-bad, vuxen:";
 const childPrefix = "Drop-in-bad för barn under 15 år:";
 const infantPrefix = "Drop-in-bad för barn under 2 år:";
 const saunaPrefix = "Enbart bastu:";
-const prefixes = [notePrefix, childPrefix, infantPrefix, saunaPrefix];
+const passes = [
+  ["Drop-in klippkort vuxen 10 badtillfällen", "Badkort för vuxen, 10 besök:", 750],
+  ["Halvårskort (Gå så mycket du vill)", "Halvårskort för bad:", 1000],
+  ["Helårskort (Gå så mycket du vill)", "Helårskort för bad:", 1000],
+  ["Bastu 10 tillfällen", "Bastukort, 10 besök:", 400],
+];
+const prefixes = [notePrefix, childPrefix, infantPrefix, saunaPrefix, ...passes.map(([, prefix]) => prefix)];
 
 export function parseHydrotrimDropInRates(html) {
   if (typeof html !== "string" || html.length > 500_000) throw Error("Invalid Hydrotrim price page");
@@ -28,13 +34,13 @@ export function parseHydrotrimDropInRates(html) {
     throw Error("Wrong Hydrotrim admission widget");
   }
   const rows = data.faqList.map(item => typeof item?.questionTitle === "string" ? normal(load(item.questionTitle).text()) : "");
-  const single = (label, free = false) => {
+  const single = (label, free = false, min = 10, max = 999) => {
     const matches = rows.filter(row => row.toLocaleLowerCase("sv").startsWith(label.toLocaleLowerCase("sv")));
     if (matches.length !== 1) return;
-    const amount = matches[0].slice(label.length).trim();
+    const amount = matches[0].slice(label.length).replace(/\u00ad/gu, "").trim();
     if (free && /^[-–]\s*Gratis$/iu.test(amount)) return 0;
-    const price = Number(amount.match(/^[-–]\s*(\d{2,3})\s*(?:kr|:-)$/iu)?.[1]);
-    if (Number.isInteger(price) && price >= 10 && price <= 999) return price;
+    const price = Number(amount.match(/^[-–]\s*(\d{2,4})\s*(?:kr|:-)$/iu)?.[1]);
+    if (Number.isInteger(price) && price >= min && price <= max) return price;
   };
   const adult = single("Vuxen per gång");
   if (adult === undefined) throw Error("Ambiguous Hydrotrim adult single-visit price");
@@ -43,6 +49,10 @@ export function parseHydrotrimDropInRates(html) {
     child: single("Barn under 15 år per gång"),
     infant: single("Barn under 2 år per gång", true),
     sauna: single("Endast bastu per gång"),
+    ...Object.fromEntries(passes.flatMap(([label, prefix, minimum]) => {
+      const amount = single(label, false, minimum, 9999);
+      return amount === undefined ? [] : [[prefix, amount]];
+    })),
   };
 }
 
@@ -62,6 +72,7 @@ export async function collectHydrotrimDropInPrice(section, previous, fetchOffici
   const current = prices ? [
     ...format(notePrefix, prices.adult), ...format(childPrefix, prices.child),
     ...format(infantPrefix, prices.infant), ...format(saunaPrefix, prices.sauna),
+    ...passes.flatMap(([, prefix]) => prices[prefix] === undefined ? [] : [prefix + " " + prices[prefix] + " kr."]),
   ] : last;
   const notes = visit.notes.filter(text => !owned(text));
   const links = [...visit.links];

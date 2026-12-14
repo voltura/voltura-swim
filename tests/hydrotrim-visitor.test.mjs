@@ -30,9 +30,12 @@ test("Hydrotrim keeps child and sauna-only rates separate, and preserves them on
     "Endast bastu per gång – 70 :-",
     "Bastu 10 tillfällen – 600 :-",
   ].map(questionTitle => ({ questionTitle }))];
-  assert.deepEqual(parseHydrotrimDropInRates(page(widget(full))), { adult: 110, child: 80, infant: 0, sauna: 70 });
+  assert.deepEqual(parseHydrotrimDropInRates(page(widget(full))), { adult: 110, child: 80, infant: 0, sauna: 70, "Bastukort, 10 besök:": 600 });
   const duplicate = [...full, { questionTitle: "Barn under 15 år per gång – 90 :-" }];
   assert.equal(parseHydrotrimDropInRates(page(widget(duplicate))).child, undefined);
+  const bundle = parseHydrotrimDropInRates(page(widget([...full, { questionTitle: "Drop-in klippkort vuxen 10 badtillfällen – 1000 :-" },
+    { questionTitle: "Halvårskort (Gå så mycket du vill) – 1800 :-" }, { questionTitle: "Helårskort (Gå så mycket du vill) – 2800 :\u00ad-" }])));
+  assert.deepEqual([bundle["Badkort för vuxen, 10 besök:"], bundle["Halvårskort för bad:"], bundle["Helårskort för bad:"], bundle["Bastukort, 10 besök:"]], [1000,1800,2800,600]);
   const quiet = async (_label, fn) => { try { return await fn(); } catch { return undefined; } };
   const section = { id: "hydrotrim-eskilstuna", hours: [{ validTo: "2026-12-13" }] };
   await collectHydrotrimDropInPrice(section, undefined, async () => page(widget(full)), quiet);
@@ -41,6 +44,7 @@ test("Hydrotrim keeps child and sauna-only rates separate, and preserves them on
     "Drop-in-bad för barn under 15 år: 80 kr per besök.",
     "Drop-in-bad för barn under 2 år: gratis.",
     "Enbart bastu: 70 kr per besök.",
+    "Bastukort, 10 besök: 600 kr.",
   ]);
   const next = structuredClone(section);
   await collectHydrotrimDropInPrice(next, section, async () => { throw Error("offline"); }, quiet);

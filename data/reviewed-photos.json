@@ -1,4 +1,19 @@
 {
+  "segevangsbadet": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Segev%C3%A5ngsbadet_Malm%C3%B6.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Segev%C3%A5ngsbadet_Malm%C3%B6.jpg/960px-Segev%C3%A5ngsbadet_Malm%C3%B6.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Segev%C3%A5ngsbadet_Malm%C3%B6.jpg",
+      "publisher": "Jorchr / Wikimedia Commons",
+      "credit": "Jorchr",
+      "caption": "Lekytan och bassängerna på Segevångsbadet, april 2017",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
   "ribersborgs-kallbadhus": [
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Ribersborgs_kallbadhus_fr%C3%A5n_luften.jpg",

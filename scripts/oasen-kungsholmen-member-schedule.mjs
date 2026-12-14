@@ -70,6 +70,8 @@ export function parseOasenWeekItems(items, edition) {
     body[matches[0]].push(item);
   }
   const windows = [], closed = [];
+  const wholePool = items.some(item => item.text === "* Under dessa tider är HELA poolen bokad för vattenträning alt simskola")
+    && items.some(item => item.y <= tail[0].y + 2 && /motionssim utgår/iu.test(item.text));
   for (const [i, items] of body.entries()) {
     const date = dates[i];
     const rows = groupRows(items);
@@ -86,6 +88,21 @@ export function parseOasenWeekItems(items, edition) {
       const gap = rows[j].y - rows[j + 1].y;
       if (!interval || gap < 10 || gap > 16 || !activities.test(activity)) throw new Error("Unknown or orphaned Oasen activity");
       pairs.push({ ...interval, activity });
+    }
+    const exact = (pair, start, end, activity) => pair.start === start && pair.end === end && pair.activity === activity;
+    const add = (start, end) => windows.push({ date, start, end, publicLanes: null, activities: ["Motionssim med medlemskap"] });
+    // The operator identifies * as whole-pool activity. Recover only the separately
+    // reviewed non-conflicting intervals on these known editions.
+    if (wholePool && ["2026-12-15", "2026-12-22", "2026-12-29"].includes(date) &&
+      pairs.filter(row => row.start < 595 && row.end > 390).length === 2 &&
+      pairs.some(row => exact(row, 390, 595, "Motionssim")) && pairs.some(row => exact(row, 570, 615, "Vattengympa*"))) {
+      add(390, 570);
+    }
+    if (wholePool && date === "2027-01-02" && pairs.length === 3 &&
+      exact(pairs[0], 540, 1050, "Motionssim") && exact(pairs[1], 730, 775, "Vattengympa*") &&
+      exact(pairs[2], 780, 1050, "Motionssim")) {
+      add(540, 730);
+      add(780, 1050);
     }
     for (const pair of pairs) {
       if (pair.activity !== "Motionssim" || pairs.some(other => other !== pair && other.start < pair.end && pair.start < other.end)) continue;

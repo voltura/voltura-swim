@@ -18415,6 +18415,29 @@ function parseLangbrohallen($, _venue, source, today) {
   return { hours: [pool], exceptions };
 }
 
+function datedLangbrohallenOpenHouse(groups, candidates, today, keepPast = false) {
+  const label = "Öppet hus för barn och unga";
+  const exceptions = [];
+  const hours = [];
+  const dates = new Set();
+  for (const row of candidates) {
+    if (row.label !== label || row.kind !== "swim" || row.from !== row.to || !keepPast && row.to < today ||
+      !row.intervals?.length || row.intervals.some(interval => !interval.restricted || interval.publicBookable)) continue;
+    const template = groups.find(group => group.label === label && group.kind === "swim" &&
+      group.validFrom === row.from && group.validTo === row.to) ?? groups.find(group =>
+      group.label === label && group.kind === "swim" && !group.validFrom && !group.validTo);
+    if (!template || dates.has(row.from)) continue;
+    const week = weekdays.map(() => []);
+    week[(new Date(row.from).getUTCDay() + 6) % 7] = row.intervals;
+    // The undated empty week inherited today into a stale restricted programme.
+    // Keep an exact restricted event on its date without implying other public swim.
+    hours.push({ ...template, validFrom: row.from, validTo: row.to, week });
+    exceptions.push(row);
+    dates.add(row.from);
+  }
+  return { hours, exceptions };
+}
+
 function parseLangbrohallenOpenHouse($, source, today) {
   const programme = heading($, "^Veckoprogram för Öppet hus$").closest("section");
   if (!programme.length &&
@@ -18453,7 +18476,7 @@ function parseLangbrohallenOpenHouse($, source, today) {
     if (/inställt|stängt|uppehåll|provträning vuxen/iu.test(activity)) continue;
     addOverride(exceptions, swim, addDays(isoWeekStart(year, week), 4), [interval]);
   }
-  return exceptions.some(({ to }) => to >= today) ? { hours: [swim], exceptions } : { hours: [], exceptions: [] };
+  return exceptions.some(({ to }) => to >= today) ? datedLangbrohallenOpenHouse([swim], exceptions, today, true) : { hours: [], exceptions: [] };
 }
 
 function parseStugunTerms($, _venue, source, today) {
@@ -20522,12 +20545,10 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             section.hours.push(...openHouse.hours);
             section.exceptions.push(...openHouse.exceptions);
           } else {
-            const priorGroup = prior?.hours.find(group => group.source.url === url);
-            const priorDates = priorGroup && prior.exceptions.filter(override => override.label === priorGroup.label && override.kind === priorGroup.kind);
-            if (priorDates?.some(({ to }) => to >= today)) {
-              section.hours.push(priorGroup);
-              section.exceptions.push(...priorDates);
-            }
+            const previous = datedLangbrohallenOpenHouse(prior?.hours.filter(group => group.source.url === url) ?? [],
+              prior?.exceptions ?? [], today);
+            section.hours.push(...previous.hours);
+            section.exceptions.push(...previous.exceptions);
           }
         }
         if (venue.referralHoursUrl) {

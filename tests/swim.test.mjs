@@ -759,7 +759,7 @@ test("Långbrohallen keeps dated youth open house separate from general public s
   const { default: venues } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const venue = venues.find(entry => entry.id === "langbrohallen");
   const opening = `<div class="entry-content"><p>Öppettider simhallen allmänhetens bad:</p>
-    <p>HT 2026 25/8-18/12</p><p>Fre:15:00-16:00</p><p>Tider gäller för tillgången till poolen.</p></div>`;
+    <p>HT 2026 25/8-18/12</p><p>Tis:07:00-08:00</p><p>Fre:15:00-16:00</p><p>Tider gäller för tillgången till poolen.</p></div>`;
   const club = `<main><section><p>Alla barn och ungdomar upp till 20 år är välkomna.</p>
     <p>Fredagar kl. 17.00–18.00</p><p>Gratis, ingen anmälan</p><p>Tider gäller höstterminen 2026.</p></section>
     <section><h2>Veckoprogram för Öppet hus</h2>
@@ -787,12 +787,12 @@ test("Långbrohallen keeps dated youth open house separate from general public s
   assert.deepEqual(youth.source, { url: venue.clubHoursUrl, checkedAt: "2026-12-03T08:30:00Z" });
   assert.deepEqual(hoursFor(section, publicSwim, "2026-12-18"), [{ start: 900, end: 960 }]);
   const youthWindow = [{ start: 1020, end: 1080, restricted: true, note: "Gratis för barn och unga upp till 20 år. Ingen föranmälan." }];
-  assert.deepEqual(hoursFor(section, youth, "2026-10-02"), []);
+  assert.deepEqual(hoursFor(section, youth, "2026-10-02"), null);
   assert.deepEqual(hoursFor(section, youth, "2026-10-30"), youthWindow);
-  assert.deepEqual(hoursFor(section, youth, "2026-12-04"), []);
+  assert.deepEqual(hoursFor(section, youth, "2026-12-04"), null);
   assert.deepEqual(hoursFor(section, youth, "2026-12-18"), youthWindow);
-  assert.deepEqual(hoursFor(section, youth, "2026-12-25"), []);
-  assert.deepEqual(hoursFor(section, youth, "2027-01-01"), []);
+  assert.deepEqual(hoursFor(section, youth, "2026-12-25"), null);
+  assert.deepEqual(hoursFor(section, youth, "2027-01-01"), null);
   assert.notEqual(availability(facilities[0], new Date("2026-12-18T16:30:00Z"), true, [section],
     { date: "2026-12-18", minute: 1050 }).kind, "open");
   const retry = (await run("2026-12-04", { facilities }, "<main>Simskola</main>"))[0].sections[0];
@@ -804,7 +804,11 @@ test("Långbrohallen keeps dated youth open house separate from general public s
     '<p>Fredagar kl. 17.00–18.00</p></section></main>';
   const carried = (await run("2026-12-14", { facilities }, undated))[0].sections[0];
   assert.deepEqual(carried.hours[1].source, youth.source);
-  assert.deepEqual(hoursFor(carried, carried.hours[1], "2026-12-25"), []);
+  const publicOpening = availability({ ...facilities[0], sections: [carried] }, new Date("2026-12-14T08:30:00Z"), true);
+  assert.equal(publicOpening.kind, "opens");
+  assert.equal(publicOpening.date, "2026-12-15");
+  assert.equal(publicOpening.start, 420);
+  assert.equal(hoursFor(carried, carried.hours[1], "2026-12-25"), null);
   assert.equal((await run("2026-12-19", { facilities }, undated))[0].sections[0].hours.length, 1);
   assert.equal((await run("2026-12-19", { facilities }))[0].sections[0].hours.length, 1);
 });
