@@ -604,16 +604,28 @@ function jokkmokkBookingNotices(venue, html, today, hours) {
   return { exceptions, notices };
 }
 
-function parseJokkmokkSummer($, venue, source, today) {
+const arcticCampHome = "https://arcticcampjokkmokk.se/";
+function lastArcticCampClosure(prior, today) {
+  return prior?.closure?.url === arcticCampHome && prior.closure.from === today && prior.closure.to === today
+    && prior.sources.hours.url === arcticCampHome && prior.sources.hours.checkedAt
+    ? { closure: prior.closure, hoursSource: prior.sources.hours } : {};
+}
+function parseJokkmokkSummer($, venue, source, today, home, prior) {
   const rows = lines($, ($("main").length ? $("main") : $("body")).find("p"));
   const range = rows.find(row => /^Öppet\s+kl\./iu.test(row));
   const [window] = clockRanges(range ?? "") ?? [];
   if (!window || !rows.some(row => /fri entré till utebadet/iu.test(row))) throw new Error("Missing Arctic Camp pool hours");
   const time = value => String(Math.floor(value / 60)).padStart(2, "0") + ":" + String(value % 60).padStart(2, "0");
   const visit = { ...venue.visit, notes: [`Badet är öppet ${time(window.start)}–${time(window.end)} under högsäsong. Kontrollera säsongsdatumen före besöket.`, ...(venue.visit?.notes ?? [])] };
-  const year = Number(today.slice(0, 4));
-  if (today < year + "-05-01") return { visit, closure: { from: year + "-01-01", to: year + "-04-30", text: "Stängt för säsongen", url: source.url } };
-  if (today > year + "-09-30") return { visit, closure: { from: year + "-10-01", to: year + 1 + "-04-30", text: "Stängt för säsongen", url: source.url } };
+  // Summer clock copy does not establish a season date. Keep the explicit
+  // closure scoped to the current checked day, not the next spring.
+  const closed = home && home("link[rel=canonical]").attr("href") === arcticCampHome
+    && home("title").first().text().includes("Arctic Camp Jokkmokk")
+    && lines(home, home("main p, body p").filter((_, node) => !home(node).closest(bookingHidden).length))
+      .some(row => /^Utebadet: Stängd för säsongen$/iu.test(row));
+  if (closed) return { visit, closure: { from: today, to: today, text: "Stängt för säsongen", url: arcticCampHome },
+    hoursSource: { url: arcticCampHome, checkedAt: source.checkedAt } };
+  if (!home) return { visit, ...lastArcticCampClosure(prior, today) };
   return { visit };
 }
 
@@ -20907,6 +20919,15 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         if (!retainedSafetyClosure) fallback = { ...fallback, sections: [{ ...previous, hours: [], exceptions: [], holidays: [],
           sources: { ...previous.sources, hours: { ...previous.sources.hours, checkedAt: "" } },
         }] };
+      }
+      if (!verified && venue.id === "arctic-camp-utebad" && fallback) {
+        const [section] = fallback.sections;
+        if (section.closure && !lastArcticCampClosure(section, today).closure) {
+          const { closure: _, ...retained } = section;
+          fallback = { ...fallback, sections: [{ ...retained,
+            sources: { ...section.sources, hours: { ...section.sources.hours, checkedAt: "" } },
+          }] };
+        }
       }
       if (!verified && venue.id === martenslundPensionerId) fallback = removeObsoleteMartenslundHours(fallback);
       let facility = verified ?? fallback;

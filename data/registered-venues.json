@@ -18341,6 +18341,7 @@
   },
   {
     "id": "arctic-camp-utebad",
+    "hoursCalendarUrl": "https://arcticcampjokkmokk.se/",
     "amenitiesPages": [
       {
         "url": "https://arcticcampjokkmokk.se/faq/",
@@ -18372,7 +18373,7 @@
     "contact": { "phone": "0971-123 70", "email": "info@arcticcampjokkmokk.se" },
     "visit": {
       "notes": ["Fri entré. Alla bassänger är uppvärmda. Den stora vattenrutschbanan är 65 meter lång och har en egen landningsbassäng. Barnbassängen har en mindre rutschkana."],
-      "links": [{ "title": "Aktuell information från Arctic Camp", "url": "https://arcticcampjokkmokk.se/faq/" }]
+      "links": [{ "title": "Aktuell information från Arctic Camp", "url": "https://arcticcampjokkmokk.se/" }]
     },
     "photoSources": [{
       "url": "https://www.jokkmokk.se/uppleva-och-goera/besoeksmaal/utomhusbad-arctic-camp/",
