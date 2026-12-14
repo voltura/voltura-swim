@@ -115,12 +115,51 @@ function applyLogarangenDimensions(section, current, prior, url) {
   section.visit.links.push({ title: familyDimensionsLink, url });
 }
 
+const jarfallabadetMeasurementsTitle = "Bassängmått hos Järfällabadet";
+const jarfallabadetMeasurementNotes = [
+  "50-metersbassängen är 25 meter bred och 1,20–3,80 meter djup.",
+  "Multibassängen har ett angivet djup på 0–2 meter.",
+  "Barnplasket är 0–40 centimeter djupt.",
+];
+
+function jarfallabadetFamilyMeasurements($) {
+  const title = $("main h1");
+  const heading = $("main article h3").filter((_, node) => normal($(node).text()) === "Bassänger för lek och motion");
+  const box = $("main article .fact-box");
+  if (title.length !== 1 || normal(title.text()) !== "Familjebad i Järfälla" || heading.length !== 1 ||
+      box.length !== 1 || normal(box.find("h4").text()) !== "Fakta") return;
+  const description = normal(heading.next("p").text());
+  const rows = box.find("li").toArray().map(node => normal($(node).text()));
+  const oneRow = (prefix, expected) => {
+    const matches = rows.filter(row => row.startsWith(prefix));
+    return matches.length === 1 && matches[0] === expected;
+  };
+  if (!description.startsWith("Den största simbassängen har olympiska mått, dvs 50x25 meter,") ||
+      !oneRow("Vattendjup", "Vattendjup 1.20-3.80 i stora bassängen") ||
+      !oneRow("Multibassäng", "Multibassäng 0-2 m djup") ||
+      !oneRow("Barnplask", "Barnplask, djup 0-40 cm")) return;
+  return jarfallabadetMeasurementNotes;
+}
+
+function applyJarfallabadetMeasurements(section, notes, prior, url, checkedAt) {
+  const source = notes ? { url, checkedAt } : prior?.sources.poolMeasurements;
+  if (source?.url !== url) return;
+  const available = notes ?? prior.visit?.notes.filter(note => jarfallabadetMeasurementNotes.includes(note)) ?? [];
+  if (!available.length) return;
+  section.sources.poolMeasurements = source;
+  section.visit ??= { notes: [], links: [] };
+  for (const note of available) if (!section.visit.notes.includes(note)) section.visit.notes.push(note);
+  if (!section.visit.links.some(link => link.url === url && link.title === jarfallabadetMeasurementsTitle)) {
+    section.visit.links.push({ title: jarfallabadetMeasurementsTitle, url });
+  }
+}
+
 export async function collectFamilyPoolTemperatures(venue, section, prior, facts, fetchOfficial, trySource, checkedAt) {
   if (!reviewedFamilyPages.has(venue.id)) return;
   const url = venue.url + (venue.id === "sollentuna-sim-och-sporthall" ? "familjebad/" : "bad/familjebad/");
   if (!facts) {
     if (prior?.sources.details?.url === url) section.sources.details = prior.sources.details;
-    if (venue.id !== "taby-simhall" && venue.id !== "logarangsbadet") return;
+    if (!["taby-simhall", "logarangsbadet", "jarfallabadet"].includes(venue.id)) return;
   }
   const current = facts && await trySource(url, async () => {
     const $ = load(await fetchOfficial(url));
@@ -129,6 +168,7 @@ export async function collectFamilyPoolTemperatures(venue, section, prior, facts
       readings: familyPoolTemperatures($).map(pool => ({ ...pool, temperatureSource: { url, checkedAt } })),
       depths: venue.id === "taby-simhall" ? tabyFamilyDepths($) : [],
       dimensions: venue.id === "logarangsbadet" ? logarangenFamilyDimensions($) : undefined,
+      jarfallabadetMeasurements: venue.id === "jarfallabadet" ? jarfallabadetFamilyMeasurements($) : undefined,
     };
   });
   if (venue.id === "taby-simhall") {
@@ -139,6 +179,9 @@ export async function collectFamilyPoolTemperatures(venue, section, prior, facts
       section.visit.notes.push(...depths);
       section.visit.links.push({ title: familyDepthLink, url });
     }
+  }
+  if (venue.id === "jarfallabadet") {
+    applyJarfallabadetMeasurements(section, current?.jarfallabadetMeasurements, prior, url, checkedAt);
   }
   if (venue.id === "logarangsbadet" && !facts) applyLogarangenDimensions(section, undefined, prior, url);
   if (!facts) return;

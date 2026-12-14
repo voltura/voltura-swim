@@ -78,3 +78,30 @@ test("Lögarängsbadet applies each indoor measurement to its named pool", async
   assert.deepEqual(await refresh("", first), first);
   assert.equal((await refresh(page("<p>Temperaturen är 33 grader.</p>").replace(url, familyUrl), first)).visit, undefined);
 });
+test("Järfällabadet verifies exact pool measurements without changing opening hours", async () => {
+  const local = { id: "jarfallabadet", url: "https://www.medley.se/jarfallabadet/" };
+  const familyUrl = local.url + "bad/familjebad/";
+  const contents = '<h1>Familjebad i Järfälla</h1><h3>Bassänger för lek och motion</h3>' +
+    '<p>Den största simbassängen har olympiska mått, dvs 50x25 meter, och har plats för motionssim.</p>' +
+    '<div class="fact-box"><h4>Fakta</h4><ul><li>Vattendjup 1.20-3.80 i stora bassängen</li>' +
+    '<li>Multibassäng 0-2 m djup</li><li>Barnplask, djup 0-40 cm</li></ul></div>';
+  const html = page(contents).replace(url, familyUrl);
+  const hours = [{ label: "Motionssim", week: [] }];
+  const refresh = async (input, prior, overview = "<main/>", checkedAt = stamp) => {
+    const updated = { ...section(), hours };
+    await collectFamilyPoolTemperatures(local, updated, prior, overview, fetch(input), trySource, checkedAt);
+    assert.deepEqual(updated.hours, hours);
+    return updated;
+  };
+  const reviewed = await refresh(html);
+  assert.equal(reviewed.visit.notes.length, 3);
+  assert.deepEqual(reviewed.sources.poolMeasurements, { url: familyUrl, checkedAt: stamp });
+  assert.equal(reviewed.visit.links[0].url, familyUrl);
+  const later = "2026-12-03T13:00:00Z";
+  assert.deepEqual(await refresh("", reviewed, "<main/>", later), reviewed);
+  assert.deepEqual(await refresh(html, reviewed, null, later), reviewed);
+  const conflict = html.replace("</ul>", "<li>Vattendjup 1.10-3.00 i stora bassängen</li></ul>");
+  assert.deepEqual(await refresh(conflict, reviewed, "<main/>", later), reviewed);
+  assert.equal((await refresh(conflict)).visit, undefined);
+  assert.equal((await refresh(html.replace("Familjebad i Järfälla", "Familjebad i Täby"))).visit, undefined);
+});

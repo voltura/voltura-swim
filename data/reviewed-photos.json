@@ -1,4 +1,18 @@
 {
+  "medley-jarfallabadet": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Jarfallabadet.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Jarfallabadet.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Medleyjarfallabadet",
+      "caption": "50-metersbassängen på Järfällabadet (foto uppladdat 2019)",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "cover": false
+    }
+  ],
   "strand-hotel-visby-relax": [
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Visby_-_KMB_-_16001000153286.jpg",

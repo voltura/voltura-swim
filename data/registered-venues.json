@@ -139,6 +139,21 @@
         "rules": [
           {
             "selector": "main li",
+            "pattern": "^Bastu finns i omklädningsrummen och ingår i entréavgiften[.]$",
+            "text": "Bastun i omklädningsrummen ingår i badentrén (BADA)."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Åldersgränsen i rutschbanorna är 7 år[.]$",
+            "text": "De stora rutschbanorna Stora blå och Svarta fallet har sju års åldersgräns."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Utomhuspoolen [(]uteströmmen[)] i Upplevelsebadet stängs när utetemperaturen sjunker till minus 12 grader eller lägre[.]",
+            "text": "Uteströmmen i Upplevelsebadet stängs vid −12 °C eller kallare utomhus."
+          },
+          {
+            "selector": "main li",
             "pattern": "^Barn under 12 år ska alltid, av säkerhetsskäl, ha sällskap i vattnet av en simkunnig, ombytt vuxen som ansvarar för barnet[.] Detsamma gäller alla, oavsett ålder, som inte kan simma[.]",
             "text": "Barn under 12 år och den som inte kan simma behöver ha en ombytt, simkunnig vuxen med sig i vattnet."
           },
@@ -31749,6 +31764,42 @@
     },
     "visitPages": [
       {
+        "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/bada-och-simma/familjebad-och-simhall/",
+        "title": "Utomhuspool från familjebadet",
+        "selector": "main h1",
+        "requiredText": "^Familjebad och simhall$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Vill du känna frisk luft[?] Simma ut direkt till vår utomhuspool som är öppen året runt[.]$",
+            "text": "Från familjebadet kan du simma ut till en utomhuspool som är öppen året runt."
+          }
+        ]
+      },
+      {
+        "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/bada-och-simma/badregler-hygien-och-badsakerhet/",
+        "title": "Badregler och simkunnighet",
+        "selector": "main h1",
+        "requiredText": "^Badregler, hygien och badsäkerhet$",
+        "rules": [
+          {
+            "selector": "main li",
+            "pattern": "^Barn som badar utan vuxen ska vara minst 12 år och kunna simma 200 meter, varav 50 meter på rygg[.]$",
+            "text": "För att bada utan vuxen ska barn ha fyllt 12 år och kunna simma 200 meter, varav 50 meter på rygg."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^Barn under 12 år ska alltid bada tillsammans med en simkunnig vuxen[.]$",
+            "text": "Barn under 12 år ska bada tillsammans med en simkunnig vuxen."
+          },
+          {
+            "selector": "main li",
+            "pattern": "^En vuxen får ta med max tre barn under 12 år[.]$",
+            "text": "En vuxen får ta med högst tre barn under 12 år."
+          }
+        ]
+      },
+      {
         "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/infor-ditt-besok/",
         "title": "Förflyttningshjälpmedel på Fjärran Höjderbadet",
         "rules": [
@@ -32834,7 +32885,19 @@
         "classes": "^Vattengymnastik \\(Valbo gymnastikförening\\)\\.$"
       }
     }],
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/valbobadet/bada/",
+        "title": "Motionsbana på Valbobadet",
+        "rules": [
+          {
+            "heading": "Om bassängen",
+            "pattern": "^Bana för motionssim[.]$",
+            "text": "I inomhusbassängen finns en motionsbana."
+          }
+        ]
+      },
+    {
       "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/fjarran-hojderbadet/bada-och-simma/babysim/",
       "title": "Babysim på Valbobadet",
       "requiredText": "^Valbobadet$",
@@ -33548,6 +33611,24 @@
   },
   {
     "id": "valbobadet-utomhus",
+    "visitPages": [
+      {
+        "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/valbobadet/valkommen-till-valbobadets-utomhusbad/",
+        "title": "Hopptorn och trampolin utomhus",
+        "rules": [
+          {
+            "heading": "Det här finns på utomhusbadet",
+            "pattern": "^Hopptorn 10 meter[.]?$",
+            "text": "Utomhusbadets hopptorn är 10 meter."
+          },
+          {
+            "heading": "Det här finns på utomhusbadet",
+            "pattern": "^Trampolin 1 meter[.]?$",
+            "text": "Utomhusbadet har en enmeters trampolin."
+          }
+        ]
+      }
+    ],
     "facilityId": "valbobadet",
     "amenitiesPages": [{
       "url": "https://www.gavle.se/kultur-och-fritid/natur-och-friluftsliv/bad-i-gavle/valbobadet/valkommen-till-valbobadets-utomhusbad/",
@@ -46551,6 +46632,17 @@
   {
     "id": "vaggabadet",
     "visitPages": [
+      {
+        "url": "https://vaggabadet.karlshamn.se/om-oss/",
+        "title": "Vattenrutschbana inomhus",
+        "rules": [
+          {
+            "selector": "html:has(head link[rel=canonical][href='https://vaggabadet.karlshamn.se/om-oss/']) p:contains('Inomhusdelen består')",
+            "pattern": "samt en vattenrutschbana [(]27 grader[)] och plaskpool [(]34 grader[)] för bus och lek[.]",
+            "text": "Den 27-gradiga vattenrutschbanan finns inomhus."
+          }
+        ]
+      },
       {
         "url": "https://vaggabadet.karlshamn.se/simskola/simskola/",
         "title": "Simskola på Väggabadet våren 2027",
