@@ -56,7 +56,7 @@ import { collectVarbergColdBath } from "./varberg-kallbadhus.mjs";
 import { collectJubileumsparkenSauna } from "./jubileumsparken-sauna.mjs";
 import { collectVillaForestaSpa } from "./villa-foresta-spa.mjs";
 import { collectCloudSpaDatedSessions } from "./cloud-spa-dated-sessions.mjs";
-import { collectPiggelinsMartenslundClasses } from "./piggelins-martenslund-classes.mjs";
+import { collectPiggelinsClasses, piggelinsCourseIndex } from "./piggelins-martenslund-classes.mjs";
 import { collectJornLucia } from "./jorn-lucia-event.mjs";
 import { collectYstadLucia } from "./ystad-lucia-event.mjs";
 import { tierpChristmas } from "./tierp-christmas.mjs";
@@ -20299,6 +20299,10 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
     [section.id, { ...facility, sections: [section] }])));
   const results = [];
   let next = 0;
+  let piggelinsIndexRead;
+  const fetchPiggelins = (url, ...args) => url === piggelinsCourseIndex
+    ? piggelinsIndexRead ??= Promise.resolve().then(() => fetchOfficial(url, ...args))
+    : fetchOfficial(url, ...args);
   // The shared importer still caps concurrent requests to each source host.
   await Promise.all(Array.from({ length: Math.min(venues.length, 16) }, async () => {
     while (next < venues.length) {
@@ -20778,9 +20782,6 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         if (venue.id === "jorns-badhus") {
           await collectJornLucia(facility.sections[0], prior, today, fetchOfficial, trySource);
         }
-        if (venue.id === "piggelins-martenslund") {
-          await collectPiggelinsMartenslundClasses(facility.sections[0], prior, fetchOfficial, trySource, stamp, today);
-        }
         if (venue.swimSchool) {
           await collectActicPoolTemperature(venue, facility.sections[0], prior, fetchOfficial, trySource, stamp);
         }
@@ -20885,6 +20886,21 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       if (!verified && venue.id === martenslundPensionerId) fallback = removeObsoleteMartenslundHours(fallback);
       let facility = verified ?? fallback;
+      if (facility && venue.id === "tibro-varmbadhus") {
+        const [section] = facility.sections;
+        const staleAddress = section.address === "Gymnasiegatan 29";
+        const stalePin = section.location?.[0] === 58.418293 && section.location?.[1] === 14.168235;
+        if (staleAddress || stalePin) facility = { ...facility, sections: [{ ...section,
+          ...(staleAddress && { address: venue.address }),
+          ...(stalePin && { location: [...venue.location] }),
+        }] };
+      }
+      if (facility && ["piggelins-martenslund", "piggelins-ronnen"].includes(venue.id)) {
+        const [prior] = facility.sections;
+        const section = { ...prior, amenities: { ...prior.amenities } };
+        await collectPiggelinsClasses(section, previousSection ?? prior, fetchPiggelins, trySource, stamp, today);
+        facility = { ...facility, sections: [section] };
+      }
       if (facility && venue.id === "hogby-spa") {
         const section = { ...facility.sections[0] };
         const schedule = await collectHogbyPackageWindows(hogbyOperatorPage, previousSection ?? fallback?.sections[0],

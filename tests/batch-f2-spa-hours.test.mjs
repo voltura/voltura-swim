@@ -122,7 +122,7 @@ test("Jörns badhus publishes public swimming Mon, Tue and Fri 15-19 only", () =
   assert.equal(section.reservationOnly, undefined);
 });
 
-test("Färna keeps confirmed prebooked weekdays and withholds conflicting Sunday times", () => {
+test("Färna keeps confirmed prebooked weekdays and only the Sunday product within visitor hours", () => {
   const id = "farna-herrgard-spa";
   const venue = byId(id);
   const html = '<link rel="canonical" href="' + venue.url + '"><main><h1>Våra Dagspa</h1><div class="col-inner">' +
@@ -137,7 +137,7 @@ test("Färna keeps confirmed prebooked weekdays and withholds conflicting Sunday
   assert.deepEqual(weekOf(section)[0], [pm]);
   assert.deepEqual(weekOf(section)[1], [am, pm]);
   assert.deepEqual(weekOf(section)[5], [am, pm]);
-  assert.equal(weekOf(section)[6], null);
+  assert.deepEqual(weekOf(section)[6], [am]);
 });
 
 test("Mossbylund does not promote hotel spa hours to public day-pass hours", () => {

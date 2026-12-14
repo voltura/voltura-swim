@@ -5000,6 +5000,16 @@
         "requiredText": "^Bada & simma på Actic Sydpoolen$",
         "rules": [
           {
+            "selector": ".page-component-accordion-item:has(> .page-component-accordion-header:contains('Trivsel')) li",
+            "pattern": "^Foto, film och skärmförbud råder[.]?$",
+            "text": "Fotografering, filmning och skärmar är inte tillåtna."
+          },
+          {
+            "selector": ".site-content > p",
+            "pattern": "Vi är en kontantfri anläggning[.]$",
+            "text": "Sydpoolen är kontantfri."
+          },
+          {
             "selector": ".page-component-accordion-item:has(> .page-component-accordion-header:contains('Säkerhet')) li",
             "pattern": "^Barn under 12 år och alla icke simkunniga över 12 år måste alltid bada tillsammans med simkunnig vuxen[.]",
             "nextLinePattern": "^Barn 0-6 år ska inte lämnas länge bort än en armlängds avstånd$",
@@ -9706,6 +9716,18 @@
         "requiredText": "^Nossebrobadet$",
         "rules": [
           {
+            "selector": "#svid12_47bbbcb31960f46508d16e61 p.brodtext",
+            "pattern": "^10-kort vuxen 560 kr Årskort vuxen 2010 kr$",
+            "lineCount": 2,
+            "text": "Vuxen: 10 bad för 560 kr eller årskort för 2 010 kr."
+          },
+          {
+            "selector": "#svid12_47bbbcb31960f46508d16e61 p.brodtext",
+            "pattern": "^10 kort senior 380 kr Årskort senior 1330 kr$",
+            "lineCount": 2,
+            "text": "Senior: 10 bad för 380 kr eller årskort för 1 330 kr."
+          },
+          {
             "selector": "#svid12_47bbbcb31960f46508d16e61 p",
             "pattern": "^Årskort ger tilträde till alla våra aktiviteter samt utomhusbadet[.]$",
             "text": "Årskortet gäller även utomhusbadet."
@@ -9744,6 +9766,11 @@
         "selector": "main h1",
         "requiredText": "^Nossebro bad och camping$",
         "rules": [
+          {
+            "selector": "#svid12_1e2459fd17983160aba11816 p",
+            "pattern": "^Vi är en kontantfri anläggning[.] Vi tar emot betalningar via kontokort eller swish[.]$",
+            "text": "Kontantfritt. Betala med kort eller Swish."
+          },
           {
             "selector": "main p:contains('krav på simkunnighet')",
             "pattern": "^Nossebro Bad och Camping har en ålders gräns på 12 år samt krav på simkunnighet för att få bada själv[.]$",
@@ -9784,11 +9811,43 @@
             "text": "Privat hyra av inomhusbadet: 550 kr för hela bokningen."
           }
         ]
+      },
+      {
+        "url": "https://essunga.se/uppleva--gora/nossebro-bad-och-camping/simskola-babysim-och-minisim.html",
+        "title": "Nossebrobadets simkurser våren 2027",
+        "validTo": "2027-04-25",
+        "rules": [
+          {
+            "selector": "#svid12_5b86a7be19754b6e60c19890 p.brodtext strong",
+            "pattern": "^Anmälan till simskola, minisim, babysim öppnar 11/12 kl 09[.]00[.] Simskola startar vecka 3-16 uppehåll vecka 7[.] Minisim och babysim vecka 3-11 uppehåll veckan 7[.]$",
+            "text": "Våren 2027: simskola vecka 3–16, babysim och minisim vecka 3–11. Uppehåll vecka 7. Kurser bokas separat."
+          }
+        ]
+      },
+      {
+        "url": "https://sjalvservice.essunga.se/oversikt/overview/192",
+        "title": "Nossebrobadets kursavgifter",
+        "selector": "#FlowBrowser p",
+        "requiredText": "^Nossebro Bad och Camping$",
+        "rules": [
+          {
+            "pattern": "^Varje lektion är 30 minuter lång.*Babysim/Minisim kostar 840 kronor och Simskolan kostar 1070 kronor[.]$",
+            "text": "Babysim och minisim kostar 840 kr per kurs; simskola kostar 1 070 kr. Lektionerna är 30 minuter."
+          }
+        ]
       }
     ]
   },
   {
     "id": "nossebrobadet-utebad",
+    "amenitiesPages": [
+      {
+        "url": "https://essunga.se/om-webbplatsen/nyhetsarkiv/nyhetsarkiv/2026-08-18-nossebros-utebad-firar-50-ar.html",
+        "selector": "main:has(img[src*='/1787062046277/Utomhusbass%C3%A4ng%20Nossebro%20bad%20och%20camping']) h1",
+        "keys": ["divingTower"],
+        "evidence": {"divingTower": "^Nossebros utebad firar 50 år$"}
+      }
+    ],
     "facilityId": "nossebrobadet",
     "name": "Nossebrobadets utebad",
     "municipalityCode": "1445",
@@ -18538,6 +18597,32 @@
   },
   {
     "id": "pajala-badhus",
+    "visitPages": [
+      {
+        "url": "https://www.pajala.se/fritid-och-kultur/idrott-och-motion/pajala-badhus/",
+        "title": "Caféets öppettider på Pajala badhus",
+        "rules": [
+          {
+            "selector": "main table.table.table-bordered thead th p",
+            "pattern": "^Öppettider bad allmänhet, caféet öppet 1 h längre$",
+            "text": "Caféet stänger en timme efter badets ordinarie öppettider."
+          }
+        ]
+      },
+      {
+        "url": "https://www.pajala.se/fritid-och-kultur/idrott-och-motion/sportoteket/",
+        "title": "Sportoteket på Pajala badhus",
+        "selector": "main h1.article-heading",
+        "requiredText": "^Sportoteket$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Du hittar oss på Badhuset, Medborgarvägen 4, 984 31 Pajala$",
+            "text": "Sportoteket ligger i badhuset. Se kommunen för villkor och tider för att låna utrustning."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://www.pajala.se/fritid-och-kultur/idrott-och-motion/pajala-badhus/",
       "keys": ["cafe"],
@@ -18697,6 +18782,17 @@
   {
     "id": "gammelstads-badhus",
     "visitPages": [
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/gammelstads-badhus.html",
+        "title": "Duschar och omklädning efter bad på Gammelstad",
+        "rules": [
+          {
+            "selector": "#svid12_100e4e318779d10e048aaf p",
+            "pattern": "Duschrummen stänger 10 minuter efter badtidens slut[.] Omklädningsrummen stänger 30 minuter efter badtidens slut[.]",
+            "text": "Duscharna stänger 10 minuter efter badtidens slut; omklädningsrummen stänger efter 30 minuter."
+          }
+        ]
+      },
       {
         "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad.html",
         "title": "Hyr badkläder på Luleås badhus",
@@ -19073,6 +19169,17 @@
       }
     },
     "visitPages": [
+      {
+        "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/hertso-badhus.html",
+        "title": "Duschar och omklädning efter bad på Hertsö",
+        "rules": [
+          {
+            "selector": "#svid12_483f5e28198ebe8b9d689b p",
+            "pattern": "Duschrummen stänger 10 minuter efter badtidens slut[.] Omklädningsrummen stänger 30 minuter efter badtidens slut[.]",
+            "text": "Duscharna stänger 10 minuter efter badtidens slut; omklädningsrummen stänger efter 30 minuter."
+          }
+        ]
+      },
       {
         "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad.html",
         "title": "Hyr badkläder på Luleås badhus",
@@ -19893,6 +20000,21 @@
   },
   {
     "id": "ranepoolen",
+    "visitPages": [
+      {
+        "url": "https://visitlulea.se/sv/destinationer/ranepoolen/",
+        "title": "Bassängmått och lek vid Rånepoolen",
+        "selector": "main h1",
+        "requiredText": "^Rånepoolen$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "bassäng 25m x 10m, rutschbana, barnpool [(]0 till 0,4 m djup[)]",
+            "text": "Stora bassängen mäter 25 × 10 m. Barnpoolen är upp till 0,4 m djup. Det finns en vattenrutschbana."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/utomhusbad/ranepoolen.html",
       "selector": "main p.hiq-preamble",
@@ -26987,6 +27109,47 @@
     "visitPages": [
       {
         "url": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/simhall-och-bastu/",
+        "title": "Badprogram och badkort i Skönvikshallen",
+        "selector": "main h1",
+        "requiredText": "^Simhall och bastu$",
+        "rules": [
+          {
+            "selector": "main h2:contains('Öppettider bad') + ul li",
+            "pattern": "^Onsdag kl[.] 19[.]00–20[.]00, mjuksim, simning med lugn musik och dämpad belysning i stora bassängen$",
+            "text": "Onsdag 19.00–20.00: mjuksim med lugn musik och dämpad belysning i stora bassängen."
+          },
+          {
+            "selector": "main h2:contains('Öppettider bad') + ul li",
+            "pattern": "^Torsdag kl[.] 15[.]00–20[.]00 [(]bassängen delas med simträning kl[.] 17[.]15–18[.]45[)]$",
+            "text": "Torsdag 17.15–18.45 delas bassängen med simträning."
+          },
+          {
+            "selector": "main h2:contains('Vuxna') + ul li",
+            "pattern": "^10-kort: 586 kronor Halvårskort: 1 465 kronor.*Årskort: 2 116 kronor",
+            "lineCount": 3,
+            "text": "Vuxenkort: 10 bad för 586 kr, halvårskort 1 465 kr eller årskort 2 116 kr. Bassängen är sommarstängd från midsommar till skolstart."
+          },
+          {
+            "selector": "main h2:contains('Vuxna') + ul li",
+            "pattern": "^Bastu: 54 kronor$",
+            "text": "Enbart bastu kostar 54 kr."
+          }
+        ]
+      },
+      {
+        "url": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/vattentraning/",
+        "title": "Avgifter för gruppträning i vatten",
+        "rules": [
+          {
+            "selector": "main h2:contains('Priser gruppträning') + ul li",
+            "pattern": "^Pris per pass: 98 kronor Pris 10-kort: 868 kronor$",
+            "lineCount": 2,
+            "text": "Ledarledd vattenträning i simhallen och varmbadet: 98 kr per pass eller 868 kr för 10 pass."
+          }
+        ]
+      },
+      {
+        "url": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/simhall-och-bastu/",
         "title": "Bassängmått",
         "selector": "main h1",
         "requiredText": "^Simhall och bastu$",
@@ -29756,6 +29919,14 @@
   },
   {
     "id": "hagabadet-yttermalung",
+    "amenitiesPages": [
+      {
+        "url": "https://www.yttermalungscamping.nl/sv/",
+        "selector": ".tl-body:has(>h3:contains('Bad och glass')) > p",
+        "keys": ["cafe"],
+        "evidence": {"cafe": "^Svalka dig i den uppvärmda poolen[.] I kiosken köper du en glass eller en lätt lunch[.]$"}
+      }
+    ],
     "name": "Hagabadet",
     "operator": "Yttermalungs IK",
     "municipalityCode": "2023",
@@ -30935,6 +31106,32 @@
   },
   {
     "id": "pirate-island-oland",
+    "amenitiesPages": [
+      {
+        "url": "https://olandsdjurpark.com/praktisk-information/",
+        "selector": "main section.module--standard .container:has(>h2:contains('Mat')) > ul > li",
+        "keys": ["cafe"],
+        "evidence": {"cafe": "^Pirate – Fastfood$"}
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://olandsdjurpark.com/praktisk-information/",
+        "title": "Badregler och service på Pirate Island",
+        "rules": [
+          {
+            "selector": "main section.module--standard .container:has(>h3:contains('Vattenland')) > ul ul > li",
+            "pattern": "^Poolen är uppvärmd och brukar ligga mellan 22-24 grader, men temperaturen kan variera beroende på väder[.]$",
+            "text": "Operatören anger normalt cirka 22–24 °C i poolen, beroende på väder."
+          },
+          {
+            "selector": "main p",
+            "pattern": "uppe vid vattenlandet 10kr per gång",
+            "text": "Förvaringsskåp vid vattenlandet kostar 10 kr per gång."
+          }
+        ]
+      }
+    ],
     "name": "Pirate Island Vattenland",
     "municipalityCode": "0840",
     "operator": "Ölands Djur & Nöjespark",
@@ -34422,6 +34619,7 @@
     "amenitiesPages": [{
       "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/huarodsbadet.4928.html",
       "heading": "Simskola",
+      "validTo": "2026-08-23",
       "keys": [
         "classes"
       ],
@@ -46115,6 +46313,36 @@
     "id": "vaggabadet",
     "visitPages": [
       {
+        "url": "https://vaggabadet.karlshamn.se/simskola/simskola/",
+        "title": "Simskola på Väggabadet våren 2027",
+        "selector": ".the_content_div > p",
+        "requiredText": "^Vecka 2-10 med uppehåll vecka 8[.]$",
+        "validTo": "2027-03-14",
+        "rules": [
+          {
+            "pattern": "^8 tillfällen för 560 kronor[.]$",
+            "text": "Vårens simskola 2027 går vecka 2–10, med uppehåll vecka 8. Åtta tillfällen kostar 560 kr."
+          }
+        ]
+      },
+      {
+        "url": "https://vaggabadet.karlshamn.se/aktiviteter/bad-motionssim/priser-bad/",
+        "title": "Klippkort och halvårskort på Väggabadet",
+        "validTo": "2026-12-31",
+        "rules": [
+          {
+            "selector": ".the_content_div h2:contains('6 månaders kort') + p",
+            "pattern": "^Vuxen [(]18[+] år[)] [–-] 1 200 kr$",
+            "text": "Vuxnas personliga halvårskort kostar 1 200 kr enligt 2026 års prislista."
+          },
+          {
+            "selector": ".the_content_div h2:contains('12-kort') + p",
+            "pattern": "^Vuxna [(]18[+] år[)] [–-] 800 kr$",
+            "text": "Vuxnas 12-kort kostar 800 kr enligt 2026 års prislista."
+          }
+        ]
+      },
+      {
         "url": "https://vaggabadet.karlshamn.se/aktiviteter/avvikande-oppettider/",
         "title": "Hinderbanan vid Väggabadets jullovsbad",
         "selector": "html:has(head link[rel=canonical][href='https://vaggabadet.karlshamn.se/aktiviteter/avvikande-oppettider/']) #entry p",
@@ -49035,6 +49263,33 @@
     "id": "tibro-badhus",
     "visitPages": [
       {
+        "url": "https://www.tibro.se/Kultur-fritid-och-idrott/ungitibro/lovaktiviteter/",
+        "title": "Anmälda lovaktiviteter på Tibro badhus",
+        "selector": "main .article-editor p",
+        "requiredText": "^JULLOVSPROGRAM 2026/2027$",
+        "validTo": "2027-01-05",
+        "rules": [
+          {
+            "selector": "main .article-editor p:contains('Badhuset Tibro')",
+            "pattern": "^När: tisdag 29/12 kl: 15:00-16:30 Var: Badhuset Tibro Ålder: åk 7-år 4 gymnasiet$",
+            "lineCount": 3,
+            "text": "Anpassad lovaktivitet den 29 december 15.00–16.30 för årskurs 7 till och med gymnasiets år 4. Inte allmän badtid."
+          },
+          {
+            "selector": "main .article-editor p:contains('Badhuset Tibro')",
+            "pattern": "^När: måndag 4/1 kl: 14:00-16:00 Var: Badhuset Tibro Ålder: åk 4-6 Anmälan: Anmäl till fritidsledare [(]begränsat antal platser[)]$",
+            "lineCount": 4,
+            "text": "Lovbad den 4 januari 14.00–16.00 för årskurs 4–6. Anmälan till fritidsledare; begränsat med platser."
+          },
+          {
+            "selector": "main .article-editor p:contains('Badhuset Tibro')",
+            "pattern": "^När: tisdag 5/1 kl: 14:00-16:00 Var: Badhuset Tibro Ålder: åk 7-9 Anmälan: Anmäl till fritidsledare [(]begränsat antal platser[)]$",
+            "lineCount": 4,
+            "text": "Lovbad den 5 januari 14.00–16.00 för årskurs 7–9. Anmälan till fritidsledare; begränsat med platser."
+          }
+        ]
+      },
+      {
         "url": "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar/badhuset/",
         "title": "Besöksinformation och tillgänglighet",
         "rules": [
@@ -49138,6 +49393,18 @@
     "id": "tibro-varmbadhus",
     "visitPages": [
       {
+        "url": "https://www.sjojungfrunssimskola.se/kurs/babysim/",
+        "title": "Babysim i Varmbadhuset",
+        "validTo": "2027-04-22",
+        "rules": [
+          {
+            "heading": "Tibro- varmbadhuset",
+            "pattern": "(?:Nybörjare|Fortsättning 1) 7 tillfällen 1700kr",
+            "text": "Babysim i Varmbadhuset kostar 1 700 kr för sju lektioner. Bokas separat hos simskolan."
+          }
+        ]
+      },
+      {
         "url": "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar/varmbadhuset/",
         "title": "Besöksinformation och tillgänglighet",
         "rules": [
@@ -49152,11 +49419,11 @@
     "name": "Varmbadhuset i Tibro",
     "format": "datedTibroWarm",
     "url": "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar/varmbadhuset/",
-    "address": "Gymnasiegatan 29",
+    "address": "Fredsgatan 38",
     "district": "Tibro",
     "location": [
-      58.418293,
-      14.168235
+      58.4260,
+      14.1672
     ],
     "contact": {
       "phone": "0504-18138",
@@ -49176,7 +49443,18 @@
     "visit": {
       "notes": [
         "Hela bassängen förbokas per timme via e-post eller telefon. Upp till tio badande per bokning.",
-        "Varmbassängen är 10 × 5 meter och som djupast 1,65 meter."
+        "Varmbassängen är 10 × 5 meter och som djupast 1,65 meter.",
+        "Varmbadhuset ligger vid Allégården. Kartnålen visar anläggningen, inte den exakta bassängentrén."
+      ],
+      "links": [
+        {
+          "title": "Vägbeskrivning till Allégården",
+          "url": "https://www.tibro.se/kommun-och-politik/om-tibro/Vagbeskrivningar/allegardens-aldreboende/"
+        },
+        {
+          "title": "Besöksadress till varmbassängen",
+          "url": "https://www.sjojungfrunssimskola.se/bassanger/"
+        }
       ]
     },
     "booking": [
@@ -55737,6 +56015,11 @@
         "title": "Vanliga frågor om Marholmen Spa",
         "rules": [
           {
+            "selector": "html:has(head link[rel=canonical][href='https://marholmen.se/marholmen-spa/']) .content-block-container:has(h3:contains('Fakta, frågor & svar om Marholmen Spa')) > p",
+            "pattern": "(?:^|\\s)I spaentrén ingår alla aktiviteter, inklusive vår infinitypool, IR-stolar, fotbad, torrbastu, ångbastu, bubbelpool och vårt solrum med ljusterapi,",
+            "text": "Spaentrén inkluderar utomhuspoolen, bubbelpool, torrbastu, ångbastu, fotbad, IR-stolar och solrum med ljusterapi."
+          },
+          {
             "selector": ".content-block-container:has(h3:contains('Fakta, frågor & svar om Marholmen Spa')) > p",
             "pattern": "^Vad händer om jag vill avboka[?]\\s+Meddela oss via mejl till reception@marholmen[.]se senast 24 timmar innan din bokade tid .* annars debiteras fullt pris[.] Gäller både spaentré och spabehandlingar[.]",
             "text": "Avboka spaentrén via e-post minst 24 timmar före besöket. Senare avbokning debiteras fullt; grupper följer bokningsvillkoren.",
@@ -56609,6 +56892,19 @@
     "id": "vana-spa-saltsjoqvarn",
     "visitPages": [
       {
+        "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/",
+        "title": "Servering på Vana Spa Saltsjöqvarn",
+        "selector": "main h1",
+        "requiredText": "^Vana Spa Saltsjöqvarn$",
+        "rules": [
+          {
+            "selector": "#spaSectionOne .featured-content-block__text > p",
+            "pattern": "snacks och dryck direkt till din plats via QR-kod",
+            "text": "Beställ snacks och dryck till din plats i spat via QR-kod."
+          }
+        ]
+      },
+      {
         "url": "https://www.elite.se/vana-spa/barn-spa/",
         "title": "Barnspa för hotellgäster",
         "selector": "main .featured-content-block__content:has(>h3:contains(\"Vana Spa Saltsjöqvarn\")) > h3",
@@ -56672,6 +56968,10 @@
       {
         "name": "Inomhuspool",
         "kind": "leisure"
+      },
+      {
+        "name": "Kallbad",
+        "kind": "leisure"
       }
     ],
     "amenities": [
@@ -56707,6 +57007,10 @@
           "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/medlemskap/"
         },
         {
+          "title": "Kallbad och spafaciliteter",
+          "url": "https://www.elite.se/en/vana-spa/stockholm/vana-spa-saltsjoqvarn/"
+        },
+        {
           "title": "Spats öppettider och besöksvillkor",
           "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/#spaSectionFour"
         },
@@ -56739,6 +57043,19 @@
   {
     "id": "vana-spa-vasastan",
     "visitPages": [
+      {
+        "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-vasastan/",
+        "title": "Barntider på skollov i Vasastan",
+        "selector": "#spaSectionThree .accordion-block__text > p",
+        "requiredText": "^Skollov kl[.] 08[.]00–10[.]00$",
+        "rules": [
+          {
+            "pattern": "^Barn upp till 12 år: gratis [(]max 2 barn per vuxen[)] Vuxen: 395 SEK [(]1 h[)] Under skollov: 495 SEK [(]2 h[)]$",
+            "lineCount": 3,
+            "text": "På skollov är barntiden 08.00–10.00. Vuxen betalar 495 kr för två timmar; upp till två barn till och med 12 år per vuxen går in gratis."
+          }
+        ]
+      },
       {
         "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-vasastan/",
         "title": "Ordinarie barntider och entré",
@@ -56853,6 +57170,26 @@
   {
     "id": "vana-spa-snackviken",
     "visitPages": [
+      {
+        "url": "https://www.elite.se/vana-spa/sodertalje/vana-spa-snackviken/",
+        "title": "Bokade spapaket med pizza eller lunch i Snäckviken",
+        "selector": "main h1",
+        "requiredText": "^Vana Spa i Snäckviken$",
+        "rules": [
+          {
+            "selector": "main .spa-service-block[id='536699'] .spa-service-block__info",
+            "pattern": "^After Spa med Pizza.*ingår valfri pizza från vår spameny[.].*180\\s+Min\\s+fr[.]\\s+690\\s+SEK",
+            "lineCount": 24,
+            "text": "After Spa med Pizza: tre timmar i spa med pizza från 690 kr."
+          },
+          {
+            "selector": "main .spa-service-block[id='536702'] .spa-service-block__info",
+            "pattern": "^Lazy Lunch Spa.*beställ en god lunch från vår spameny.*180\\s+Min\\s+fr[.]\\s+690\\s+SEK",
+            "lineCount": 24,
+            "text": "Lazy Lunch Spa: tre timmar i spa från 690 kr. Operatören anger att lunch beställs från spamenyn."
+          }
+        ]
+      },
       {
         "url": "https://www.elite.se/vana-spa/sodertalje/vana-spa-snackviken/",
         "title": "Bokat kvällsspa med middag i Snäckviken",
@@ -57553,6 +57890,20 @@
   },
   {
     "id": "vana-spa-skelleftea",
+    "visitPages": [
+      {
+        "url": "https://www.elite.se/vana-spa/skelleftea/vana-spa-skelleftea/",
+        "title": "Helgpriser och extra kvällsspa i Skellefteå",
+        "validTo": "2027-01-02",
+        "rules": [
+          {
+            "selector": "#spaSectionFour .accordion-block__text",
+            "pattern": "^25-26 /12 samt 31/12-1/1 är entrépriset 550kr$",
+            "text": "Spaentrén kostar 550 kr den 25–26 december samt 31 december–1 januari."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {"url":"https://www.elite.se/contentassets/85c1d4a44387477a8d0e1b11c085fd96/vana-menu-260901.pdf","pdfPage":1,"keys":["cafe"],"evidence":{"cafe":"CAESARSALLAD[\\s\\S]+KRÄFTSALLAD"}}
     ],
@@ -60534,6 +60885,17 @@
         "requiredText": "^Våra Dagspa$",
         "rules": [
           {
+            "selector": "main .text:has(>h3:contains('Sköna Söndag')) > p",
+            "pattern": "^Bokningsbart: Söndagar 09[.]00-14[.]00 835 kr/person$",
+            "lineCount": 2,
+            "text": "Sköna Söndag kostar 835 kr per person."
+          },
+          {
+            "selector": "main h4:contains('Spasviten är tillfälligt stängd')",
+            "pattern": "^Viktig information Spasviten är tillfälligt stängd$",
+            "text": "Den privata spasviten är tillfälligt stängd för renovering."
+          },
+          {
             "selector": "main .text:has(> h3:contains(Kvällspa)) > p",
             "pattern": "^Tid: Fredagar & lördagar kl[.] 18[.]30–22[.]00 Pris: 695 kr per person$",
             "text": "Kvällspa: ordinarie fre–lör 18.30–22.00, 695 kr per person. Förbokas; se operatörens vinteruppehåll och undantag.",
@@ -60550,6 +60912,21 @@
             "selector": "main .text:has(> h3:contains(Kvällspa)) div:contains('Men passa på att boka våra extra Kvällspa')",
             "pattern": "^Obs! Kvällspa tar en liten vinterpaus mellan 20 november och 8 januari[.] Men passa på att boka våra extra Kvällspa-kvällar den 28 och 29 december! Från den 8 januari är Kvällspa bokningsbart igen som vanligt[.]$",
             "text": "Operatören annonserar extra Kvällspa den 28 och 29 december. Förbokas; kontrollera plats och starttid med Färna."
+          }
+        ]
+      },
+      {
+        "url": "https://farnaherrgard.se/aktiviteter/traningskort/",
+        "title": "Klippkort och årskort på Färna Spa",
+        "selector": "html:has(head link[rel=canonical][href='https://farnaherrgard.se/aktiviteter/traningskort/']) main h4",
+        "rules": [
+          {
+            "pattern": "^Dagspa [(]spaentré[)] 10-kort 2 250 kr$",
+            "text": "Klippkort för dagspa: 10 besök för 2 250 kr."
+          },
+          {
+            "pattern": "^Årskort på Färna Spa 3 495 kr$",
+            "text": "Årskort för Färna Spa: 3 495 kr. Kontrollera vilka dagar som ingår."
           }
         ]
       }
@@ -63883,11 +64260,27 @@
     "id": "lejondals-slott-spa",
     "visitPages": [
       {
+        "url": "https://lejondalsslott.se/erbjudanden/dagspa",
+        "title": "Vad som ingår i dagspa på Lejondals Slott",
+        "rules": [
+          {
+            "selector": "main .block--section-53259 p",
+            "pattern": "^Dagspa är bokningsbart med Afternoon Tea på lördagar och slottsfrukost på söndagar[.] I priset ingår lån av morgonrock och tofflor[.]$",
+            "text": "Lån av morgonrock och tofflor ingår i dagspapaketet."
+          }
+        ]
+      },
+      {
         "url": "https://lejondalsslott.se/om-oss",
         "title": "Åldersgräns i pool och relax",
         "selector": "main h1",
         "requiredText": "^om oss$",
         "rules": [
+          {
+            "selector": "main .block--text-431 p:contains('Tar ni emot kontanter?')",
+            "pattern": "^Svar: Nej vi tar endast emot betalning med kort[.]$",
+            "text": "Lejondals Slott tar endast emot kortbetalning."
+          },
           {
             "selector": "main .block--text-431 p:contains(\"Får barn vara i ert spa?\")",
             "pattern": "^Svar: Vi har 16-årsgräns i vår pool- och relaxavdelning[.]",
@@ -73831,6 +74224,21 @@
   },
   {
     "id": "slite-strand-resort-pool",
+    "visitPages": [
+      {
+        "url": "https://www.slitestrand.se/aktiviteter/poolen-paa-strandbaren/",
+        "title": "Solsängsbokning och hotellvillkor vid Strandbaren",
+        "selector": "main article h1",
+        "requiredText": "^Poolen på strandbaren$",
+        "rules": [
+          {
+            "selector": "main article > p",
+            "pattern": "För våra boendegäster ingår första timmen vid bokning samma dag i receptionen[.]$",
+            "text": "För boendegäster ingår första timmen vid bokning samma dag i receptionen. Detta gäller inte fristående daggäster."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://www.slitestrand.se/aeta/slite-strandbar/",
       "selector": "p:contains(\"uppvärmd pool\"):contains(\"beachbar\")",

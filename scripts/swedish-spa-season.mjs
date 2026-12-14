@@ -6,6 +6,11 @@ import { addDays, holidayDates, weekday } from "../src/availability.ts";
 import { bookingHidden, weekdays, minutes, clockRanges, dateOf, lines, heading, addOverride, publicHolidays, emptyWeek, makeGroup, poolHoursWithin, fullClock, isoWeekStart, eslovClock } from "./swedish-timetable.mjs";
 
 function parseSeason($, venue, source, today) {
+  if (venue.id === "cape-east-utomhuspool") {
+    // Elementor retains the old standalone pool offer in an all-device
+    // hidden template. It must not refresh either public access or closure.
+    $(".elementor-hidden-desktop.elementor-hidden-tablet.elementor-hidden-mobile,[hidden],[aria-hidden=true i],[inert],template,noscript").remove();
+  }
   const text = normal($("main").text() || $("body").text());
   if (venue.requiredText && !text.includes(venue.requiredText)) throw new Error("Unrecognized public admission page");
   if (venue.summerHoursPattern) {

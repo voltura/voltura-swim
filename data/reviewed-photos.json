@@ -1,4 +1,19 @@
 {
+  "sydpoolen": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Sydpoolen,_S%C3%B6dert%C3%A4lje,_2017a.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Sydpoolen,_S%C3%B6dert%C3%A4lje,_2017a.jpg/960px-Sydpoolen,_S%C3%B6dert%C3%A4lje,_2017a.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sydpoolen,_S%C3%B6dert%C3%A4lje,_2017a.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Holger.Ellgaard",
+      "caption": "Sydpoolens fasad och entré i Södertälje, juni 2017",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
   "segevangsbadet": [
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Segev%C3%A5ngsbadet_Malm%C3%B6.jpg",
@@ -1265,6 +1280,30 @@
       "license": {
         "name": "Fri användning med fotograf och bildkälla",
         "url": "https://bildinternet.lulea.se/visaBild.aspx?bildnummer=1948000100104"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://bildinternet.lulea.se/getWebbImage.aspx?bildnummer=1948000100359",
+      "source": "https://bildinternet.lulea.se/visaBild.aspx?bildnummer=1948000100359",
+      "publisher": "Luleå kommuns stadsarkiv",
+      "credit": "Rune Espling",
+      "caption": "Bassängen och hopptornet på Pontusbadet, maj 1957 · Foto: Rune Espling, Luleå kommuns stadsarkiv",
+      "license": {
+        "name": "Fri användning med fotograf och bildkälla",
+        "url": "https://bildinternet.lulea.se/visaBild.aspx?bildnummer=1948000100359"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://bildinternet.lulea.se/getWebbImage.aspx?bildnummer=1948000100354",
+      "source": "https://bildinternet.lulea.se/visaBild.aspx?bildnummer=1948000100354",
+      "publisher": "Luleå kommuns stadsarkiv",
+      "credit": "Rune Espling",
+      "caption": "Pontusbadets glasfasad, maj 1957 · Foto: Rune Espling, Luleå kommuns stadsarkiv",
+      "license": {
+        "name": "Fri användning med fotograf och bildkälla",
+        "url": "https://bildinternet.lulea.se/visaBild.aspx?bildnummer=1948000100354"
       },
       "cover": false
     }
@@ -14382,6 +14421,19 @@
       "publisher": "Jacek Lesniowski / Wikimedia Commons",
       "credit": "Jacek Lesniowski",
       "caption": "Bassäng och rutschkanor på Pirate Island, historiskt foto från 2008",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/%C3%96lands_Djur_%26_N%C3%B6jesparks_Vattenland_-_panoramio.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/%C3%96lands_Djur_%26_N%C3%B6jesparks_Vattenland_-_panoramio.jpg/960px-%C3%96lands_Djur_%26_N%C3%B6jesparks_Vattenland_-_panoramio.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:%C3%96lands_Djur_%26_N%C3%B6jesparks_Vattenland_-_panoramio.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Jacek Lesniowski",
+      "caption": "Bassänger och vattenrutschkanor på Pirate Island, historiskt foto från juli 2008",
       "license": {
         "name": "CC BY-SA 3.0",
         "url": "https://creativecommons.org/licenses/by-sa/3.0/"

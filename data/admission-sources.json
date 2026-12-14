@@ -1098,7 +1098,7 @@
     {
       "url": "https://capeeast.se/sv/oppettider/",
       "title": "Priser och badentré för utomhuspoolen",
-      "selector": "p:contains(\"Vuxna (exkl. lån av handduk)\")",
+      "selector": "p:contains(\"Vuxna (exkl. lån av handduk)\"):not(.elementor-hidden-desktop.elementor-hidden-tablet.elementor-hidden-mobile, .elementor-hidden-desktop.elementor-hidden-tablet.elementor-hidden-mobile *, [hidden], [hidden] *, [aria-hidden=true i], [aria-hidden=true i] *, [inert], [inert] *, template *, noscript *)",
       "rows": "p",
       "lineBreakRows": true,
       "prices": true,
@@ -4851,6 +4851,18 @@
       "prices": true,
       "priceRows": "^(?:Barn under 7 år|Ungdom|Vuxen|Pensionär) [(]Enkel[)] [–-] [0-9]+ kr$",
       "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
+    },
+    {
+      "url": "https://www.pajala.se/fritid-och-kultur/idrott-och-motion/pajala-badhus/#article",
+      "title": "Badkort på Pajala badhus",
+      "selector": "html:has(head link[rel=canonical][href=\"https://www.pajala.se/fritid-och-kultur/idrott-och-motion/pajala-badhus/\"]) #article table.table.table-bordered:has(th:contains(Enkel))",
+      "rows": "tr",
+      "priceColumns": ["10-kort", "12 mån"],
+      "labelColumn": "Ålder",
+      "prices": true,
+      "priceRows": "^(?:Barn under 7 år|Ungdom|Vuxen|Pensionär) [(](?:10-kort|12 mån)[)] [–-] [0-9]+ kr$",
+      "requiredPriceRows": 7,
       "retainLastGoodOnFailure": true
     }
   ],
