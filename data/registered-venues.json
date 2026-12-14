@@ -18281,6 +18281,19 @@
     "visitPages": [
       {
         "url": "https://www.jokkmokk.se/kultur-och-fritid/boka-idrotts-och-fritidsanlaeggningar/",
+        "title": "Privat hyra av Kaitumbadet",
+        "selector": "main h1",
+        "requiredText": "^Boka idrotts- och fritidsanläggningar$",
+        "rules": [
+          {
+            "selector": "main p:contains(\"Priser Kaitumbadet\") + ul > li",
+            "pattern": "^Övriga ideella föreningar och privatpersoner 200 kr/timme$",
+            "text": "Privatpersoner kan boka hela Kaitumbadets bassäng för 200 kr per timme. Det är inte ett pris för en enskild badentré."
+          }
+        ]
+      },
+      {
+        "url": "https://www.jokkmokk.se/kultur-och-fritid/boka-idrotts-och-fritidsanlaeggningar/",
         "title": "Kaitumbadets veckoschema",
         "selector": "html:has(head link[rel=canonical][href=\"https://www.jokkmokk.se/kultur-och-fritid/boka-idrotts-och-fritidsanlaeggningar/\"]) main .accordion__panel:has(h3:contains(\"Kaitum bassäng\")) h3",
         "requiredText": "^Kaitum bassäng",
@@ -18340,7 +18353,7 @@
         }
       }
     ],
-    "poolTemperatures": {"allPoolsPrefix": "Alla pooler är uppvärmda och håller normalt omkring"},
+    "poolTemperatures": {"approximate": true, "replaceEqualParsedExact": true, "allPoolsPrefix": "Alla pooler är uppvärmda och håller normalt omkring"},
     "name": "Arctic Camp utebad",
     "municipalityCode": "2510",
     "operator": "Jokkmokks kommun",
