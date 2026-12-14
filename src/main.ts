@@ -140,7 +140,7 @@ let restoreFocus: HTMLElement | null = null;
 let returnScroll = 0, returnId = "";
 let returnListPosition: ExpandedListState | undefined;
 let returnMap: { viewport: ReturnType<SwimMap["viewport"]>; filterKey: string; section?: string } | undefined;
-let modal: "settings" | "language" | "directory-picker" | "privacy" | "settings-privacy" | "settings-credits" | "photo" | "directions" | "update" | "report" | "filter-help" | "spa-visit-info" | "" = "";
+let modal: "settings" | "language" | "directory-picker" | "privacy" | "settings-privacy" | "settings-credits" | "photo" | "directions" | "update" | "report" | "filter-help" | "spa-visit-info" | "directory-info" | "" = "";
 let waitingUpdate: ServiceWorker | undefined;
 let deferredUpdate: ServiceWorker | undefined;
 let checkingForAppUpdate = false;
@@ -623,7 +623,14 @@ function catalogueView(activeView = view, sampleCard?: string) {
   const example = sampleCard !== undefined;
   const hasDaySpas = activeMarket === "se" || Boolean(catalogue && spaFacilities(catalogue.facilities).length);
   return `<div class="directory">
-    <div class="title"><h1 id="directory-heading" tabindex="-1">${tHtml("heading")}</h1><p>${e(catalogueIntro(locale, activeMarket))}</p></div>
+    <div class="title"><div class="directory-heading-line">
+      <h1 id="directory-heading" tabindex="-1">${tHtml("heading")}</h1>
+      <button type="button" class="icon-button spa-visit-info" data-action="directory-info"
+        aria-haspopup="dialog" aria-label="${tHtml("showMore")}">${icon("info", 20)}</button>
+    </div>
+    <p class="coverage-note"><a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a>
+      ${hasDaySpas ? ` <span aria-hidden="true">·</span> <a href="${pagePath(spaPagePath())}">${e(spaGuideText(locale).title)}</a>` : ""}</p>
+    ${featuredCityNavigation(t("location"))}</div>
     <div class="offline" role="status"${navigator.onLine ? " hidden" : ""}>${icon("info", 18)} ${tHtml("offline")}</div>
     <div class="search">${icon("search", 25)}<input type="search" autocapitalize="off" autocomplete="off" id="query" placeholder="${tHtml("search")}" aria-label="${tHtml("search")}" value="${example ? "" : e(filters.query)}">
       <button type="button" class="icon-button search-clear" data-action="clear-search" aria-label="${tHtml("clearSearch")}"${example || !filters.query ? " hidden" : ""}>${icon("close", 19)}</button>
@@ -645,9 +652,6 @@ function catalogueView(activeView = view, sampleCard?: string) {
     <p id="ratings-state" class="muted" role="status" hidden></p>
     ${example ? "" : backToTopButton(t("backToTop"), "floating")}
     <div id="results">${example ? `<div class="cards${settings.compact ? " compact-list" : ""}">${sampleCard}</div>` : ""}</div>
-    <div class="directory-guides"><p class="coverage-note"><a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a>
-      ${hasDaySpas ? ` <span aria-hidden="true">·</span> <a href="${pagePath(spaPagePath())}">${e(spaGuideText(locale).title)}</a>` : ""}</p>
-    ${featuredCityNavigation(t("location"))}</div>
   </div>`;
 }
 
@@ -1874,7 +1878,11 @@ async function checkUpdates() {
 }
 
 function languageChoiceLabel(language: LanguagePreference) {
-  if (language === "auto") return `${icon("globe", 18)}<span>${tHtml("automatic")} (${e(locale.toUpperCase())})</span>`;
+  if (language === "auto") {
+    const automatic = resolveLanguage("auto", navigator.languages);
+    const label = t("automatic");
+    return `${icon("globe", 18)}<span>Auto${label === "Auto" ? "" : ` · ${e(label)}`} (${e(automatic.toUpperCase())})</span>`;
+  }
   return `<img class="language-flag" src="${base}flags/${languageFlags[language]}.svg" width="24" height="18" alt=""><span lang="${e(language)}">${e(languages[language])}</span>`;
 }
 
@@ -2616,9 +2624,11 @@ document.addEventListener("click", event => {
     modalContent("filter-help", t("filterHelpTitle"), `<p id="filter-help-body">${body}</p>`);
     dialog.setAttribute("aria-describedby", "filter-help-body");
   }
-  if (action === "spa-visit-info") {
-    modalContent("spa-visit-info", t("beforeYouGo"), `<p id="spa-visit-advice">${e(spaGuideText(locale).visitAdvice)}</p>`);
-    dialog.setAttribute("aria-describedby", "spa-visit-advice");
+  if (action === "spa-visit-info" || action === "directory-info") {
+    const directory = action === "directory-info";
+    const text = directory ? catalogueIntro(locale, activeMarket) : spaGuideText(locale).visitAdvice;
+    modalContent(action, t(directory ? "heading" : "beforeYouGo"), `<p id="guide-info">${e(text)}</p>`);
+    dialog.setAttribute("aria-describedby", "guide-info");
     restoreFocus = clicked;
   }
   if (action === "filter-results") {
@@ -2951,8 +2961,8 @@ dialog.addEventListener("close", () => {
     restoreFocus = root.querySelector<HTMLElement>('[data-action="filter-help"]:not([hidden] *)')
       ?? root.querySelector<HTMLElement>('[data-action="filters"]');
   }
-  if (modal === "spa-visit-info" && !restoreFocus?.isConnected) {
-    restoreFocus = root.querySelector<HTMLElement>('[data-action="spa-visit-info"]');
+  if ((modal === "spa-visit-info" || modal === "directory-info") && !restoreFocus?.isConnected) {
+    restoreFocus = root.querySelector<HTMLElement>(`[data-action="${modal}"]`);
   }
   if (modal === "report" && !restoreFocus?.isConnected && restoreFocus?.dataset.recoveryFocus === "report") {
     restoreFocus = root.querySelector<HTMLElement>('[data-recovery-focus="report"]') ?? root.querySelector<HTMLElement>("#result-count");

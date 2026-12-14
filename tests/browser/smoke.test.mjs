@@ -1167,6 +1167,10 @@ test("the header picker applies and persists all 16 interface languages", async 
   const locales = ["en", "da", "de", "es", "fr", "is", "it", "ja", "nl", "nb", "pl", "fi", "pt-BR", "pt-PT", "sv", "zh-TW"];
   for (const locale of locales) {
     await globe.click();
+    const auto = await dialog.locator('[data-language="auto"]').innerText();
+    assert.match(auto, /^Auto(?: · .+)? \(EN\)$/);
+    assert.equal(await dialog.locator('[data-language="en"]').innerText(), "English");
+    if (await page.locator("html").getAttribute("lang") === "de") assert.equal(auto, "Auto · Automatisch (EN)");
     assert.deepEqual(await dialog.locator("button[data-language]").evaluateAll(
       buttons => buttons.map(button => button.dataset.language)), ["auto", ...locales]);
     await dialog.locator(`[data-language="${locale}"]`).click();
@@ -1176,6 +1180,9 @@ test("the header picker applies and persists all 16 interface languages", async 
     await page.locator("#directory-heading").waitFor();
     assert.equal(await page.locator("html").getAttribute("lang"), locale);
   }
+  await globe.click();
+  await dialog.locator('[data-language="auto"]').click();
+  await page.waitForFunction(() => document.documentElement.lang === "en");
 });
 
 test("ratings and reports handle failed responses and successful retries", async t => {

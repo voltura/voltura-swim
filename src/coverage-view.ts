@@ -1,7 +1,7 @@
 import { poolStatistics, sumCounts } from "./model.ts";
 import { activeMarket } from "./markets.ts";
 import { localClock } from "./availability";
-import { countyForMunicipality, counties, countyName, municipalities, municipalityForPath, municipalityPagePath } from "./geography";
+import { cities, countyForMunicipality, counties, countyName, municipalities, municipalityForPath, municipalityPagePath } from "./geography";
 import { municipalityGuideTitle, onlyListedAreasLabel, spaCountLabel, spaGuideText } from "./guide-copy";
 import { countyMap } from "./county-map";
 import { coverageRow, listedPoolCountLabel } from "./coverage-list";
@@ -76,8 +76,8 @@ export function coveragePath(page: "counties" | "statistics", county = "") {
 }
 
 export function featuredCityNavigation(label: string) {
-  const links = featuredNordicCities(activeMarket)
-    .map(city => `<a href="${e(pagePath(city.path))}">${e(city.name)}</a>`);
+  const featured = activeMarket === "se" ? cities : featuredNordicCities(activeMarket);
+  const links = featured.map(city => `<a href="${e(pagePath(municipalityPagePath(city.code)))}">${e(city.name)}</a>`);
   return links.length
     ? `<nav class="coverage-note" aria-label="${e(label)}">${links.join(' <span aria-hidden="true">·</span> ')}</nav>`
     : "";

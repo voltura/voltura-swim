@@ -240,7 +240,9 @@ select { max-width:100%; padding:8px 10px; background:var(--surface); color:var(
 .directory-picker-trigger > span { min-width:0; overflow-wrap:anywhere; white-space:normal; }
 .directory-picker-trigger > svg { flex:none; color:var(--accent-strong); }
 .geography-fields .button { align-self:end; justify-self:start; }
-.title p.coverage-note { font-size:0.875rem; margin-top:5px; }
+.directory-heading-line { display:flex; align-items:center; gap:4px; }
+.title .coverage-note { font-size:0.875rem; }
+.title p.coverage-note { margin-top:5px; }
 .coverage-note a { display:inline-block; padding-block:5px; }
 .coverage-nav { display:flex; flex-wrap:wrap; gap:0 20px; margin-bottom:12px; }
 .coverage-nav a { display:inline-flex; align-items:center; min-height:44px; font-weight:650; }
@@ -787,7 +789,6 @@ details > summary { cursor:pointer; font-weight:720; padding:9px 0; }
 .available-mark { color:var(--open-ink); display:inline-flex; vertical-align:middle; }
 .settings-fields [name="preference-ui-weight"] { font-weight:700; }
 .settings-fields [name="preference-ui-weight"]:has(option[value="light"]:checked) { font-weight:400; }
-.directory-guides { margin-top:1rem; font-size:.95rem; }
 .button.filter-results { position:sticky; bottom:max(10px, env(safe-area-inset-bottom)); z-index:2;
   margin:12px auto 0; display:flex; background:var(--accent-strong); color:var(--on-accent); border-radius:24px; }
 #extra-filters :is(input, select, button) { scroll-margin-bottom:75px; }
@@ -799,7 +800,7 @@ details > summary { cursor:pointer; font-weight:720; padding:9px 0; }
   .page:has(> .directory, > .detail) { padding-top:10px; }
   .directory .title { margin-bottom:10px; }
   .directory .title h1 { font-size:1.42rem; }
-  .directory .title p, .directory .result-bar label > span {
+  .directory .result-bar label > span {
     position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
   }
   .directory .controls { margin-top:8px; gap:6px; }
