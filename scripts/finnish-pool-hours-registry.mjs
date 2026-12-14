@@ -100,7 +100,7 @@ import {
   tropiclandiaPoolUrl, tropiclandiaExtraUrl, parseTropiclandiaPool,
   siilashalliPoolUrl, parseSiilashalliPool,
   karkolaPoolUrl, parseKarkolaPool, lieksaPoolUrl, lieksaChristmasUrl, parseLieksaPool,
-  tervakoskiPoolUrl, parseTervakoskiPool, manttaPoolUrl, parseManttaPool,
+  manttaPoolUrl, parseManttaPool,
   vuokattiPoolUrl, vuokattiHallUrl, parseVuokattiPool,
   kaarinaPoolUrl, kaarinaExceptionsUrl, parseKaarinaPool,
   kangasalaPoolUrl, parseKangasalaPool,
@@ -216,6 +216,7 @@ import {
 } from "./finnish-pool-hours-kotka-tammisaari.mjs";
 import { huovinrinnePool } from "./fi-huovinrinne-closure.mjs";
 import { renovationClosurePools } from "./fi-renovation-closures.mjs";
+import { tervakoskiPool } from "./fi-tervakoski-closure.mjs";
 
 export const finnishPools = [
   ...municipalRefreshPools,
@@ -319,7 +320,6 @@ single("fi-virkistysuimala-neidonkeidas", neidonkeidasPoolUrl("fi-virkistysuimal
   single("fi-siilashallin-uimahalli", siilashalliPoolUrl("fi-siilashallin-uimahalli"), parseSiilashalliPool),
   single("fi-karkolan-uimahalli", karkolaPoolUrl("fi-karkolan-uimahalli"), parseKarkolaPool),
   extra("fi-lieksan-uimahalli", lieksaPoolUrl("fi-lieksan-uimahalli"), lieksaChristmasUrl, parseLieksaPool),
-  single("fi-tervakosken-uimahalli", tervakoskiPoolUrl("fi-tervakosken-uimahalli"), parseTervakoskiPool),
   single("fi-mantan-uimahalli", manttaPoolUrl("fi-mantan-uimahalli"), parseManttaPool),
   extra("fi-vuokatin-uimahalli", vuokattiPoolUrl("fi-vuokatin-uimahalli"), vuokattiHallUrl, parseVuokattiPool),
   extra("fi-kaarinan-uimahalli", kaarinaPoolUrl("fi-kaarinan-uimahalli"), kaarinaExceptionsUrl, parseKaarinaPool),
@@ -360,6 +360,10 @@ single("fi-virkistysuimala-neidonkeidas", neidonkeidasPoolUrl("fi-virkistysuimal
   // 14.12.2025 (Senaatti owner notice); closed programme + visitor
   // scrub so the Retkikohteet tourist URL never returns on refresh.
   huovinrinnePool,
+  // Tervakoski: closed 13.11.2026 until further notice (Janakkala news;
+  // structural cracks). The hall page still prints the season timetable,
+  // so the closure notice governs, never the printed hours.
+  tervakoskiPool,
   // Keuruu + Simmari: renovation-closed pools (closed swim programme +
   // closure record, Huovinrinne pattern); gym/sauna-evening/card-desk
   // services are never encoded as swim hours.

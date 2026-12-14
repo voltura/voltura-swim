@@ -158,11 +158,16 @@ const la = {
     if(!section.hours.length && !section.exceptions.length && !section.sources.hours.checkedAt && !section.sources.hoursSupplement) return true;
     const proofs=[section.sources.hours,section.sources.hoursSupplement,...section.hours.map(h=>h.source)];
     const semantic=hours=>hours.map(h=>({...h,source:{...h.source,checkedAt:""}}));
+    // Exception order carries no meaning: the seed stores them
+    // chronologically (entry before swim), the parser emits closures then
+    // short days. Require the exact multiset so a reordered seed does not
+    // freeze refresh, while any added/removed/changed row still fails.
+    const exceptionSet=entries=>entries.map(entry=>JSON.stringify(entry)).sort();
     return !proofs.some(proof=>Date.parse(proof?.checkedAt)>now.getTime()) &&
       section.sources.hours.url===lapua &&
       section.sources.hoursSupplement?.url===parsed.hoursSupplement?.url &&
       isDeepStrictEqual(semantic(section.hours),semantic(parsed.hours)) &&
-      isDeepStrictEqual(section.exceptions,parsed.exceptions);
+      isDeepStrictEqual(exceptionSet(section.exceptions),exceptionSet(parsed.exceptions));
   },
   // parse() has already bound the amenity/price paragraphs verbatim when
   // the collector calls visitor(), so the overlay cannot outlive its proof.

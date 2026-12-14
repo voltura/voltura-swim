@@ -16,7 +16,10 @@ export function isKouvolaVisitorDestination(market, facility, section) {
   const [name, address, smallerPools] = identity;
   if (market !== "fi" || facility.id !== section.id || facility.name !== name || section.name !== name ||
     facility.operator !== "Kouvola" || facility.municipality !== "Kouvola" || facility.municipalityCode !== "286" ||
-    facility.sections.length !== 1 || section.address !== address || section.environment !== "indoor" ||
+    !(facility.sections.length === 1 ||
+      (section.id === "fi-valkealatalon-uimahalli" &&
+        facility.sections.map(entry => entry.id).join() === "fi-valkealatalon-uimahalli,fi-valkealatalon-rantasauna")) ||
+    section.address !== address || section.environment !== "indoor" ||
     !(section.website === venueUrl(section.id) || section.id === "fi-inkeroisten-uimahalli" && section.website === base)) return false;
 
   // Existing named legacy pool slots, not temperature or freshness; do not attach old visitor notes to a replacement basin.

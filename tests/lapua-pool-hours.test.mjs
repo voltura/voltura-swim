@@ -7,7 +7,9 @@ import { finnishPools } from "../scripts/finnish-pool-hours-registry.mjs";
 import { lapuaPools } from "../scripts/lapua-pool-hours.mjs";
 
 const [la] = lapuaPools;
-const at = new Date("2026-12-12T03:30:00Z");
+// After the seeded programme proof (2026-12-13T12:00Z): a collector
+// replay must be fresher than the seed proof it replaces.
+const at = new Date("2026-12-13T13:00:00Z");
 const stamp = {url:la.url,checkedAt:at.toISOString()};
 const venue = `<link rel="canonical" href="https://lapua.fi/kulttuuri-vapaa-aika-ja-matkailu/liikuntapalvelut/virkistysuimala-sateenkaari/">
 <header><h1>Virkistysuimala Sateenkaari</h1></header><main><div class="reader-column">
@@ -93,8 +95,13 @@ test("Lapua visitor overlay and admission follow the bound paragraphs",async()=>
   assert.equal(la.matches(facility,facility.sections[0]),true);
   const {fields}=la.visitor(facility.sections[0],stamp);
   assert.deepEqual(Object.entries(fields.amenities).filter(([,a])=>a.available===true).map(([k])=>k).sort(),
-    ["classes","divingTower","gym","hotTub","relaxArea","sauna"]);
-  assert.ok(Object.values(fields.amenities).filter(a=>a.available===true).every(a=>a.source.url===la.url));
+    ["babysim","classes","divingTower","gym","hotTub","relaxArea","sauna"]);
+  assert.ok(Object.entries(fields.amenities).filter(([k,a])=>k!=="babysim"&&a.available===true)
+    .every(([,a])=>a.source.url===la.url));
+  // Babysim is a preserved seed fact from suomi.fi, not bound-paragraph evidence.
+  assert.deepEqual(fields.amenities.babysim,{available:true,source:{
+    url:"https://www.suomi.fi/palvelut/palvelupiste/lapuan-uimahalli-lapuan-kaupunki",
+    checkedAt:"2026-12-13T12:00:00.000Z"}});
   // Seed admission is richer than the bound-paragraph offer; visitor must not overwrite it.
   assert.equal(fields.admission,undefined);
   assert.ok(facility.sections[0].admission[0].prices.includes("Aikuiset 6,50 €"));
@@ -108,7 +115,7 @@ test("Collector keeps Lapua last good and timestamp on a competing notice",async
   const base=await run(seed,at,venue);
   assert.equal(base.facilities[0].sections[0].sources.hours.checkedAt,at.toISOString());
   assert.equal(base.facilities[0].sections[0].amenities.divingTower.available,true);
-  const after=await run(base,new Date("2026-12-13T03:30:00Z"),
+  const after=await run(base,new Date("2026-12-14T03:30:00Z"),
     venue.replace("Meidät löytää","<p>24.12. uimahalli avautuu klo 12.</p>Meidät löytää"));
   assert.deepEqual(after.facilities[0].sections[0],base.facilities[0].sections[0]);
 });

@@ -89,7 +89,7 @@ const venues = new Map([
     accessible: /siirrettävä allasnosturi/u } }],
   ["fi-haukiputaan-uimahalli-vesi-jatuli", { name: "Haukiputaan uimahalli Vesi-Jatuli", h1: "Uimahalli Vesi-Jatuli",
     operator: "Oulu", code: "564", url: oulu("uimahalli-vesi-jatuli"), amenities: {
-    // No sauna proof: official page names only höyrysaunat (steam) + tilaussaunaosasto.
+    sauna: /Uimahallissa on höyrysaunat, tilaussaunaosasto/u,
     babysim: /vauvauinnin aikana/u,
     accessible: [/invanostin/u, /invalidiluiska/u],
     relaxArea: /monitoimiallas, jossa on vesihieronta- ja niskasuihkut, vesiporepenkki ja invanostin/u } }],
@@ -348,9 +348,9 @@ export function finnishPoolFilterSource(market, facility, section) {
 export function finnishPoolFilterSources(market, facility, section) {
   const venue = finnishPoolFilterSource(market, facility, section);
   if (!venue?.extraSources) return [];
-  const { extraSources, headings: _headings, canonical: _canonical, absent: _absent, ...base } = venue;
+  const { extraSources, headings: _headings, canonical: _canonical, absent: _absent, amenities: _amenities, ...base } = venue;
   return extraSources.map(extra => {
-    const descriptor = { ...base, ...extra, absent: extra.absent ?? {}, sectionId: section.id };
+    const descriptor = { ...base, amenities: {}, ...extra, absent: extra.absent ?? {}, sectionId: section.id };
     descriptor.keys = Object.keys({ ...descriptor.amenities, ...descriptor.absent });
     return descriptor;
   });

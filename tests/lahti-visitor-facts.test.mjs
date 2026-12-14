@@ -32,7 +32,7 @@ test("Lahti visitor notes and exact venue links preserve holiday, pool, photo an
     for (const key of ["hours","holidays","exceptions","schedules","pools","poolCount","photos","admission","environment","closure","booking"])
       assert.deepEqual(b[key], a[key], id+":"+key);
     assert.deepEqual(b.sources.hours,a.sources.hours);
-    assert.equal(b.visit.notes.length,4); // existing note preserved + 3 reviewed
+    assert.equal(b.visit.notes.length,5); // existing note preserved + 4 reviewed
     assert.ok(b.visit.links.some(l => l.url === b.sources.visit.url));
     assert.ok(b.visit.links.some(l => l.url.includes("/kuntosalit/")));
   }
@@ -93,7 +93,7 @@ test("reviewed Kylmävesiallas dual-accepts old and new basin inventories, other
   }
   const fresh = await collect(old);
   for (const id of ["fi-kivimaan-uimahalli","fi-nastolan-uimahalli"])
-    assert.equal(byId(fresh,id).sections[0].visit.notes.length,4,id);
+    assert.equal(byId(fresh,id).sections[0].visit.notes.length,5,id);
   // An unreviewed extra basin is a different inventory: nothing applies.
   const wrong = before();
   byId(wrong,ids[0]).sections[0].pools.push({name:"Kylmävesiallas",temperature:[9,9]});

@@ -16,7 +16,9 @@ function pirkanmaaDestination(facility,section) {
   if(!identity) return false;
   const [name,city,code,address,lipas,position,official]=identity;
   const directory="https://api.lipas.fi/v1/sports-places/"+lipas;
-  const basins=section.pools.filter(pool=>pool.name==="Pääallas");
+  // Nokia's lap pool was renamed Pääallas -> Kuntoallas in the reviewed
+  // pool inventory (official page, 2026-12-12); accept both names.
+  const basins=section.pools.filter(pool=>pool.name==="Pääallas"||pool.name==="Kuntoallas");
   return facility.sections.length===1 && facility.name===name && facility.operator===city &&
     facility.municipality===city && facility.municipalityCode===code && section.name===name &&
     section.id===facility.id && section.environment==="indoor" && section.address===address &&

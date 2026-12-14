@@ -36,7 +36,7 @@ test("Kouvola reviewed facts preserve pool records, holiday hours, source timest
     assert.deepEqual(next.sources.hours,prev.sources.hours);
     assert.deepEqual(next.sources.poolMeasurements,prev.sources.poolMeasurements);
     assert.equal(next.sources.visit.checkedAt,proof);
-    assert.equal(next.visit.notes.length,5);
+    assert.equal(next.visit.notes.length,id === selected[2] ? 6 : 7); // existing + reviewed notes
     assert.ok(next.visit.notes.includes("Vanha kävijätieto."));
     assert.ok(next.visit.links.some(x => x.url.endsWith(`${id.slice(3)}/`)));
     assert.ok(next.visit.links.some(x => x.url.endsWith("/uimahallien-hinnasto/")));
@@ -46,6 +46,7 @@ test("Kouvola reviewed facts preserve pool records, holiday hours, source timest
   assert.equal(read(out,selected[0]).amenities.hotTub.available,true);
   assert.match(read(out,selected[1]).visit.notes.join(" "), /pääaltaassa.*allashissi/u);
   assert.match(read(out,selected[1]).visit.notes.join(" "), /22 € hallimaksun lisäksi/u);
+  assert.match(read(out,selected[1]).visit.notes.join(" "), /sulkeutuu uuden Urheilupuiston uimahallin avautuessa/u);
   const val = read(out,selected[2]);
   assert.equal(val.amenities.sauna.available,true);
   assert.equal(val.amenities.hotTub.available,null);

@@ -122,25 +122,44 @@ function migrateTommolansalmi(candidate, seed) {
   if (current?.sections.length !== 1 || reviewed?.sections.length !== 2) return false;
   const digest = value => createHash("sha256").update(JSON.stringify(value)).digest("hex");
   if (digest(current) !== "02937af5a7e775dda88ba8c0a5cc9b2a91ba90764646bed22e10fe7e956d1459" ||
-      digest(reviewed) !== "4df7ceccd5b1801be72f7220f1e94cef0512a6d325888a162aaaebcec736c67e") return false;
+      digest(reviewed) !== "e95a3ec0e919a5700be1de6e79acf7805ea456c683f942f4a02bcc6390505a34") return false;
   validateMarketCatalogue("fi", seed, true);
   current.sections = structuredClone(reviewed.sections);
   return true;
+}
+
+// Attach the reviewed lakeside sauna without replacing any live hall evidence.
+function valkealaSauna(candidate, seed) {
+  if (candidate.market !== "fi" || seed.market !== "fi") return;
+  const id = "fi-valkealatalon-uimahalli";
+  const current = candidate.facilities.find(f => f.id === id);
+  const reviewed = seed.facilities.find(f => f.id === id);
+  if (current?.sections.length !== 1 || reviewed?.sections.length !== 2 ||
+      current.municipalityCode !== "286" || reviewed.municipalityCode !== "286") return;
+  const [hall, sauna] = reviewed.sections;
+  if (sauna.id !== "fi-valkealatalon-rantasauna" ||
+      createHash("sha256").update(JSON.stringify(sauna)).digest("hex") !==
+      "8e83163246755fe3019918d637fdacdad238619fe4828a660b5571d878753406" ||
+      ![current.sections[0], hall].every(s => s.id === id && s.website === sauna.website &&
+        s.address === sauna.address)) return;
+  return { current, sauna };
 }
 
 function addReviewedVenues(candidate, seed) {
   const split = migrateTommolansalmi(candidate, seed);
   const active = new Map(candidate.facilities.map(facility => [facility.id, facility]));
   const additions = seed.facilities.filter(facility => !active.has(facility.id));
-  if (!additions.length) return split;
+  const addition = valkealaSauna(candidate, seed);
+  if (!additions.length && !addition) return split;
   const reviewedExisting = seed.facilities.filter(facility => active.has(facility.id));
   if (reviewedExisting.length !== active.size || reviewedExisting.some(reviewed => {
     const facility = active.get(reviewed.id);
     return reviewed.municipalityCode !== facility.municipalityCode ||
-      reviewed.sections.length !== facility.sections.length ||
+      reviewed.sections.length !== facility.sections.length + (addition?.current === facility ? 1 : 0) ||
       facility.sections.some(section => !reviewed.sections.some(entry => entry.id === section.id));
   })) throw new Error("Changes to existing Nordic venue identities or sections require a reseed");
   validateMarketCatalogue(candidate.market, seed, true);
+  if (addition) addition.current.sections.push(structuredClone(addition.sauna));
   candidate.facilities.push(...additions);
   candidate.coverage = seed.coverage;
   return true;
