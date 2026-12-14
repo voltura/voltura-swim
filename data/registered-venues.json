@@ -11218,6 +11218,8 @@
         "selector": "main h1",
         "requiredText": "^Solbergabadet$",
         "rules": [
+          {"selector": "main p.font-description:contains('Solbergabadet i Visby')", "pattern": "^Solbergabadet i Visby har en bassäng som är 25 gånger 10 meter och håller en temperatur på 28 grader[.] Djupet varierar från 1 meter till 4,2 meter[.]", "text": "Bassängen är 25 × 10 m och 1–4,2 m djup."},
+          {"selector": "main #svid12_2a31ecad18df246f1198c999 p:has(> strong:contains('Allmänbad'))", "pattern": "^Allmänbad innebär två banor avsedda för motionssim och de tre resterande banorna är för bad och lek[.]$", "text": "Under allmänbadet är två banor för motionssim och tre för lek."},
           {
             "selector": "main li:contains('Barn måste antingen ha med sig en vuxen')",
             "pattern": "^Barn måste antingen ha med sig en vuxen eller vara tio år eller äldre och vara simkunniga [(]kunna simma minst 200 meter[)][.]$",
@@ -29520,6 +29522,8 @@
       "title": "Bassängdjup och entré på Idre Fjäll",
       "selector": ".ec-text-and-image-text-content p",
       "rules": [
+        {"pattern": "Barn under 8 år badar gratis men behöver också boka entré[.]", "text": "Barn under åtta år badar gratis men behöver boka entré."},
+        {"pattern": "Dagskort köps på plats från 65 kronor[.]", "text": "Dagskort från 65 kr."},
         {
           "pattern": "barnavdelning som är 50 centimeter djup och en djupare del på 2,20 meter",
           "text": "Barnavdelningen är 0,50 m djup och den djupare delen 2,20 m."
@@ -75205,13 +75209,18 @@
     "id": "hotel-riviera-strand-poolhus",
     "poolTemperatures": {
       "url": "https://hotelrivierastrand.se/relax-aktivitet/pool-och-relax/",
-      "selector": "main li:contains(\"Två varma japanska utomhusbad\")",
+      "selectors": {
+        "Inomhuspool": "main li:has(> strong:contains('Inomhuspool med bubbelhörna'))",
+        "Japanska utomhusbad": "main li:has(> strong:contains('Två varma japanska utomhusbad'))"
+      },
       "prefixes": {
+        "Inomhuspool": "Poolen är ca 20×8 meter och håller ca ",
         "Japanska utomhusbad": "Ca "
       },
       "splitSentences": true,
       "valueOnly": true,
-      "approximate": true
+      "approximate": true,
+      "replaceEqualParsedExact": true
     },
     "spaAmenityPages": [
       {
@@ -75245,11 +75254,7 @@
       {
         "name": "Inomhuspool",
         "kind": "leisure",
-        "length": 20,
-        "temperature": [
-          31,
-          31
-        ]
+        "length": 20
       },
       {
         "name": "Japanska utomhusbad",
