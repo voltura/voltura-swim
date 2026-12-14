@@ -2341,6 +2341,36 @@
         "Knatte 3-6 år"
       ],
       "priceRows": "^1 dag \\("
+    },
+    {
+      "url": "https://hasselaski.se/badpalatset/#:~:text=5-8%20dagar",
+      "title": "Vinter 2026–27: badpass för flera dagar",
+      "prices": true,
+      "selector": "table:has(tr:first-child :contains('Badpass'))",
+      "rows": "tr",
+      "priceColumns": [
+        "Vuxen fr.o.m. 18 år",
+        "Ungdom 7-17 år",
+        "Knatte 3-6 år"
+      ],
+      "priceRows": "^(?:[234] dag|5-8 dagar) \\(",
+      "requiredPriceRows": 12,
+      "retainLastGoodOnFailure": true
+    },
+    {
+      "url": "https://hasselaski.se/badpalatset/#:~:text=S%C3%A4song",
+      "title": "Vinter 2026–27: badpass för säsongen",
+      "prices": true,
+      "selector": "table:has(tr:first-child :contains('Badpass'))",
+      "rows": "tr",
+      "priceColumns": [
+        "Vuxen fr.o.m. 18 år",
+        "Ungdom 7-17 år",
+        "Knatte 3-6 år"
+      ],
+      "priceRows": "^Säsong \\(",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
     }
   ],
   "heby-arena": [

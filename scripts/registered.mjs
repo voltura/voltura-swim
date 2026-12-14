@@ -19054,7 +19054,16 @@ function parseHasselaSwim($, venue, source, today, seasonPage) {
   const opening = [...publishedDays].sort()[0];
   const closure = premiere && opening > today && opening <= addDays(today, 14)
     ? { from: today, to: addDays(opening, -1), text: "Stängt fram till badpremiären", url: source.url } : undefined;
-  return { hours, exceptions, closure };
+  const ranges = [];
+  for (const date of [...new Set(exceptions.filter(row => row.kind === "swim").map(row => row.from))].sort()) {
+    const previous = ranges.at(-1);
+    if (previous && addDays(previous.validTo, 1) === date) previous.validTo = date;
+    else ranges.push({ validFrom: date, validTo: date });
+  }
+  // Each operator table advertises specific dates, not an ordinary week.
+  // A later verified weekend can be offered without extrapolating across gaps.
+  const dated = ranges.flatMap(period => hours.map(group => ({ ...group, ...period })));
+  return { hours: dated.length ? dated : hours, exceptions, closure };
 }
 
 function parseHasselabadetSummer($, venue, source, today) {

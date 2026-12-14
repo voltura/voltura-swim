@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { availability, hoursFor } from "../src/availability.ts";
 import venues from "../data/registered-venues.json" with { type: "json" };
 import { importRegistered, parseRegistered } from "../scripts/registered.mjs";
 
@@ -514,5 +515,16 @@ test("Hassela publishes weeks 49, 50 and the new week 51 table", () => {
     section.exceptions.filter(item => item.label === "Inomhusbad").map(item => [item.from, item.intervals[0].end]),
     [["2026-12-04", 1080], ["2026-12-11", 1080], ["2026-12-05", 900], ["2026-12-06", 900],
       ["2026-12-12", 1080], ["2026-12-13", 900], ["2026-12-19", 900], ["2026-12-20", 900]]);
+  const now = new Date("2026-12-14T08:00:00Z");
+  const next = parseRegistered(byId("hassela-badpalatset"), hours, facts, "2026-12-14", now.toISOString());
+  const state = availability(next, now, true);
+  assert.equal(state.kind, "opens");
+  assert.equal(state.date, "2026-12-19");
+  assert.equal(state.start, 660);
+  const water = next.sections[0].hours.find(group => group.kind === "swim" && group.validFrom === "2026-12-19");
+  assert.equal(water.validTo, "2026-12-20");
+  assert.deepEqual(hoursFor(next.sections[0], water, "2026-12-19"), [{ start: 660, end: 900 }]);
+  assert.equal(hoursFor(next.sections[0], water, "2026-12-18"), null);
+  assert.equal(hoursFor(next.sections[0], water, "2027-01-02"), null);
   assert.equal(section.closure, undefined);
 });

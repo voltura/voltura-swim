@@ -50755,7 +50755,8 @@
       "keys": ["cafe"],
       "evidence": { "cafe": "^I poolbaren serveras bland annat godis, glass samt enklare tilltugg" }
     },
-    "visitPages": [{
+    "visitPages": [
+      {"url":"https://hasselaski.se/badpalatset/","title":"Kallpool på Badpalatset","selector":"main h5:contains(utbud) + ul > li","rules":[{"pattern":"^Kallpool utomhus$","text":"Badpalatset har en kallpool utomhus. Kontrollera öppettider för utomhusbadet."}]},{
       "url": "https://hasselaski.se/badpalatset/",
       "title": "Badpass och priser",
       "selector": "main p:has(a[href$='/poolbaren/'])",
@@ -55148,6 +55149,7 @@
   {
     "id": "almunge-simhall",
     "visitPages": [
+      {"url":"https://teresia.se/","title":"Teresia Simskola: vårkurs 2027","selector":"html:has(head link[rel=canonical][href=\"https://teresia.se/\"]) .et_pb_text_inner > h3:contains(\"Schema Almunge våren 2027\")","requiredText":"^Schema Almunge våren 2027$","validTo":"2027-05-03","rules":[{"selector":".et_pb_text_inner:has(> h1:contains(\"Våren 2027 Simskola Almunge\")) > h1, .et_pb_text_inner:has(> h1:contains(\"Våren 2027 Simskola Almunge\")) > p","lineCount":6,"pattern":"^Våren 2027 Simskola Almunge Start: Måndag 18 januari Lov: v 8 och 9 samt v 13\\s+Avslutning: Måndag 3 maj Pris: 1900[:-]+$","text":"Teresia Simskolas förbokade vårkurs i Almunge pågår på måndagar 18 januari–3 maj, med uppehåll vecka 8, 9 och 13. Kursen kostar 1 900 kr."}]},
       {
         "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/almunge-simhall/",
         "title": "Bassängmått och kapacitet",
@@ -55181,6 +55183,7 @@
       }
     ],
     "amenitiesPages": [
+      {"url":"https://teresia.se/","validTo":"2027-05-03","selector":"html:has(head link[rel=canonical][href=\"https://teresia.se/\"]) .et_pb_text_inner > h3:contains(\"Schema Almunge våren 2027\")","keys":["classes"],"evidence":{"classes":"^Schema Almunge våren 2027$"}},
       {
         "url": "https://klangssimochaquateknik.se/",
         "validTo": "2027-04-25",
