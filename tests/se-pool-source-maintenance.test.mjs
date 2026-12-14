@@ -106,3 +106,13 @@ test("Nässjö tower evidence is regular facility information, not holiday openi
   assert.deepEqual(parse("<main><h1>Besöka simhallen</h1>" + content + "</main>"), { divingTower: { available: true } });
   assert.deepEqual(parse("<main><h1>En annan anläggning</h1>" + content + "</main>"), {});
 });
+
+test("Utö counts operator-confirmed wooden tubs without adding public hours", () => {
+  const venue = venues.find(v => v.id === "aktiv-skargard-uto-bastu-badtunna");
+  const html = "<main><h1>Bastu &amp; badtunna</h1><p>" + venue.requiredText + "</p></main>";
+  const { sections:[section] } = parseRegistered(venue,html,html,day,stamp);
+  assert.deepEqual(section.pools.map(pool => pool.quantity),[4]);
+  assert.equal(section.reservationOnly,true);
+  assert.deepEqual(section.hours,[]);
+  assert.throws(() => parseRegistered(venue,html.replace("fyra","tre"),html.replace("fyra","tre"),day,stamp));
+});

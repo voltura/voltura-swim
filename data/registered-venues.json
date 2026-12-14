@@ -65580,6 +65580,21 @@
   },
   {
     "id": "billingehus-elevation-spa",
+    "visitPages": [
+      {
+        "url": "https://billingehus.com/spa-halsa/elevation-spa/",
+        "title": "Utomhusbad på Elevation Spa",
+        "selector": "html:has(head link[rel=canonical][href=\"https://billingehus.com/spa-halsa/elevation-spa/\"]) h1",
+        "requiredText": "^Elevation Spa$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^På Elevation Spa finns två utomhusbad, där temperaturen skiftar efter säsong[.] Upplev den livgivande kontrasten mellan ett värmande bad och ett svalare dopp,",
+            "text": "Av de två utomhusbaden är det ena varmare och det andra svalare. Temperaturen varierar med säsongen."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://billingehus.com/spa-halsa/elevation-spa/",
@@ -77372,7 +77387,8 @@
     "pools": [
       {
         "name": "Vedeldade badtunnor",
-        "kind": "leisure"
+        "kind": "leisure",
+        "quantity": 4
       }
     ],
     "amenities": [
