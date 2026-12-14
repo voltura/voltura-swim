@@ -4121,6 +4121,53 @@ test("Kristineberg reads only dated pool times credited to its operator", async 
   assert.deepEqual(parse(listing.replace("av Kristinebergs badhus", "av Activated"), "2026-12-03").hours, []);
 });
 
+test("Lillpite expires a dated summer closure without guessing a reopening", async () => {
+  const { default: registered } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const venue = registered.find(v => v.id === "lillpitepoolen");
+  const page = (year, url = venue.url, decision = "Lillpitepoolen har stängt för säsongen") =>
+    '<link rel="canonical" href="' + url + '"><main><h1>Bra att veta</h1><p>Lillpitepoolen</p><p>' + decision +
+    " " + year + "</p><p>Legdgårdens Café Selma har stängt för säsongen</p></main>";
+  const parse = (html, date) => parseRegistered(venue, html, html, date, date + "T12:00Z");
+  const old = parse(page(2026), "2026-12-14");
+  assert.equal(old.sections[0].closure.to, "2026-12-31");
+  assert.deepEqual(old.sections[0].hours, []);
+  const next = parse(page(2026), "2027-01-03").sections[0];
+  assert.equal(next.closure, undefined);
+  assert.equal(next.sources.hours.checkedAt, "");
+  assert.deepEqual(next.hours, []);
+  assert.equal(parse(page(2026, "https://www.lillpite.se/other/"), "2026-12-14").sections[0].closure, undefined);
+  assert.equal(parse(page(2027), "2027-09-10").sections[0].closure.to, "2027-12-31");
+  const legacy = structuredClone(old);
+  delete legacy.sections[0].closure.to;
+  const outage = await importRegistered(async () => { throw new Error("offline"); }, async () => undefined,
+    { facilities: [legacy] }, "2027-01-03T12:00Z", "2027-01-03");
+  const preserved = outage.find(facility => facility.id === venue.id).sections[0];
+  assert.equal(preserved.closure, undefined);
+  assert.equal(preserved.sources.hours.checkedAt, "");
+  assert.deepEqual(preserved.pools, legacy.sections[0].pools);
+});
+
+test("Kristineberg keeps verified dated water aerobics separate from public swimming", async () => {
+  const { default: registered } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  const v = registered.find(venue => venue.id === "kristinebergs-simhall");
+  const page = "<h1>Kristinebergs simhall</h1><p>Verksamheten är öppen mellan september och maj.</p>";
+  const entries = [
+    ["Idag", "13:00-20:00", "(Gym 10-20, Vattengympa 12.00)"], ["Imorgon", "Stängt", ""],
+    ["Onsdag 16/12", "13:00-20:00", "(Gym 10-20)"], ["Torsdag 17/12", "Stängt", ""],
+  ];
+  const widget = '<h1>Kristinebergs badhus</h1><a href="tel:095320510">Telefon</a><div class="data"><div class="days">' +
+    entries.map(([name,time,comment],i) => '<div class="day day-' + i + '"><h3>' + name + '</h3><span class="time">' + time +
+      '</span><span class="comment">' + comment + '</span></div>').join("") +
+    '</div><div class="updated">Öppettiderna är uppdaterade 5/10 kl. 08:43 av Kristinebergs badhus</div></div>';
+  const apply = (calendar, date, prior) => parseRegistered(v, page, page, date, date + "T12:00Z", undefined, prior, calendar).sections[0];
+  const a = apply(widget, "2026-12-14");
+  const source = v.hoursCalendarUrl;
+  assert.ok(a.notices.some(n => n.url === source && n.from === "2026-12-14" && n.to === "2026-12-14" && n.text === "Vattengympa kl. 12.00."));
+  assert.deepEqual(publicHoursFor(a, a.hours[0], "2026-12-14"), [{start: 780, end: 1200}]);
+  assert.ok(!apply(widget.replace("Torsdag 17/12", "Onsdag 16/12"), "2026-12-14").notices.some(n => n.url === source));
+  assert.ok(!apply(null, "2026-12-15", a).notices.some(n => n.url === source));
+});
+
 test("Medley's national directory includes reviewed pools and skips gyms and municipally run pools", () => {
   const links = Array.from({ length: 12 }, (_, index) => '<a href="/stockholm-' + index + '">Test pool</a>').join("");
   const directory = '<div class="region"><h4>Stor-Stockholm</h4>' + links + '</div>' +

@@ -17309,6 +17309,7 @@ function parseKristinebergSeason($, venue, source, today, calendar) {
   const hoursSource = { url: venue.hoursCalendarUrl, checkedAt: source.checkedAt };
   const swim = makeGroup({ label: "Allmänt bad", kind: "swim" }, emptyWeek(), hoursSource);
   const exceptions = [];
+  const notices = [];
   for (const [index, node] of days.entries()) {
     const date = addDays(today, index);
     const expected = index === 0 ? "idag" : index === 1 ? "imorgon"
@@ -17317,8 +17318,14 @@ function parseKristinebergSeason($, venue, source, today, calendar) {
     const range = normal(calendar(node).children(".time").text());
     if (!calendar(node).hasClass("day-" + index) || label !== expected || !/^(?:stängt|\d{1,2}:\d{2}\s*[-–]\s*\d{1,2}:\d{2})$/iu.test(range)) return {};
     addOverride(exceptions, swim, date, clockRanges(range));
+    const activities = normal(calendar(node).children(".comment").text()).replace(/^\(|\)$/gu, "").split(/\s*,\s*/u);
+    const classes = activities.map(entry => /^Vattengympa\s+(\d{1,2})[.:](\d{2})$/iu.exec(entry)).filter(Boolean);
+    if (classes.length === 1 && Number(classes[0][1]) < 24 && Number(classes[0][2]) < 60) {
+      const [, hour, minute] = classes[0];
+      notices.push({ from: date, to: date, url: venue.hoursCalendarUrl, text: "Vattengympa kl. " + hour.padStart(2, "0") + "." + minute + "." });
+    }
   }
-  return { hours: [swim], exceptions, hoursSource };
+  return { hours: [swim], exceptions, hoursSource, notices };
 }
 
 function parseKalarneTerms($, venue, _source, today, school, prior) {
@@ -19853,7 +19860,17 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     const dated = previousSection.exceptions.filter(override => override.to >= today);
     if (dated.length) Object.assign(timetable, {
       hours: previousSection.hours, exceptions: dated, hoursSource: previousSection.sources.hours,
+      notices: (previousSection.notices ?? []).filter(notice => notice.from === notice.to && notice.to >= today &&
+        notice.url === venue.hoursCalendarUrl && /^Vattengympa kl[.] \d{2}[.]\d{2}[.]$/u.test(notice.text)),
     });
+  }
+  if (venue.id === "lillpitepoolen" && timetable.closure) {
+    const labels = published("link[rel=canonical]");
+    const years = published("p").toArray().flatMap(node =>
+      /^Lillpitepoolen har stängt för säsongen (20\d{2})[.]?$/iu.exec(normal(published(node).text()))?.[1] ?? []);
+    if (labels.length === 1 && labels.attr("href") === venue.url && years.length === 1 && years[0] === today.slice(0, 4)) {
+      timetable.closure = { ...timetable.closure, to: years[0] + "-12-31" };
+    } else delete timetable.closure;
   }
   if (venue.id === "uppsala-simarena") uppsalaPoloNotice(timetable, supportingPage, previousSection, today);
   if (venue.id === "rosenlundsbadet") rosenlundCompetition(published, source, timetable, today);
@@ -20365,6 +20382,19 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const { status: _status, ...sources } = section.sources;
         fallback = { ...fallback, sections: [{ ...section, exceptions, statusRequired: orkelljungaHolidayRelevant(today), sources: { ...sources,
           ...(statusSource && { status: statusSource }) } }] };
+      }
+      if (fallback && venue.id === "lillpitepoolen") {
+        const [section] = fallback.sections;
+        const old = section.closure;
+        if (old?.url === venue.url && (!old.to || old.to < today)) {
+          const { closure: _closure, ...facts } = section;
+          fallback = { ...fallback, sections: [{
+            ...facts,
+            ...(old.to === undefined && today <= "2026-12-31" ? { closure: { ...old, to: "2026-12-31" } } : {
+              sources: { ...section.sources, hours: { ...section.sources.hours, checkedAt: "" } },
+            }),
+          }] };
+        }
       }
       // Remove only the two obsolete, unbounded closure fingerprints. A
       // source failure must still preserve verified dated closures.
