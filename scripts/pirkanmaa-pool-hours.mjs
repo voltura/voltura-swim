@@ -47,6 +47,15 @@ function pirkanmaaCanReplace(section,parsed,source) {
       (!extra || (parsed.hoursSupplement && extra.url===parsed.hoursSupplement.url)) &&
       section.exceptions.every(e=>(e.kind==="swim"||e.kind==="entry") &&
         e.from>=from && e.to<=through)) return true;
+  // Same exceptions-only seed, but the prior hours proof is still the
+  // empty LIPAS placeholder while the section website already points at
+  // this official page (Orivesi Christmas seed, 2026-12-14). Destination
+  // identity is exact-checked separately; no programme exists to protect.
+  if (!section.hours.length && prior?.checkedAt==="" &&
+      prior.url?.startsWith("https://api.lipas.fi/") &&
+      section.website===source.url && !extra &&
+      section.exceptions.every(e=>(e.kind==="swim"||e.kind==="entry") &&
+        e.from>=from && e.to<=through)) return true;
   if (prior?.url!==source.url || !Number.isFinite(Date.parse(prior.checkedAt)) ||
       Date.parse(prior.checkedAt)>=Date.parse(source.checkedAt)) return false;
   if (Boolean(extra)!==Boolean(parsed.hoursSupplement) ||

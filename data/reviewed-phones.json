@@ -606,5 +606,59 @@
       "phone": "0910-73 55 00",
       "source": "https://skellefteacamping.se/skelleftea/en/skelleftea-camping/about-us/opening-hours"
     }
+  },
+  "fi-ulvilan-uimahalli": {
+    "fi-ulvilan-uimahalli": {
+      "phone": "0400 134524",
+      "source": "https://www.ulvila.fi/palvelut-ja-asuminen/vapaa-aikapalvelut/liikuntapalvelut/kaskelotti/"
+    }
+  },
+  "fi-holiday-club-caribian-kylpyla": {
+    "fi-holiday-club-caribian-kylpyla": {
+      "phone": "0300 870 929",
+      "source": "https://www.holidayclubresorts.com/en/hotels-resorts/turun-caribia/good-to-know/"
+    }
+  },
+  "fi-katinkullan-kylpyla": {
+    "fi-katinkullan-kylpyla": {
+      "phone": "0300 870 979",
+      "source": "https://www.holidayclubresorts.com/en/hotels-resorts/katinkulta/good-to-know/"
+    }
+  },
+  "fi-kuortaneen-uintikeskus-oy": {
+    "fi-kuortaneen-uintikeskus-oy": {
+      "phone": "06 5166 111",
+      "source": "https://www.kuortane.com/uintikeskus.html"
+    }
+  },
+  "fi-kylpyla-sanifani": {
+    "fi-kylpyla-sanifani": {
+      "phone": "044 728 5921",
+      "source": "https://sanifani.fi/aukioloajat-ja-hinnasto/"
+    }
+  },
+  "fi-kylpylahotelli-kunnonpaikka": {
+    "fi-kylpylahotelli-kunnonpaikka": {
+      "phone": "010 208 7275",
+      "source": "https://kunnonpaikka.com/"
+    }
+  },
+  "fi-kylpylahotelli-rauhalahti": {
+    "fi-kylpylahotelli-rauhalahti": {
+      "phone": "030 608 3180",
+      "source": "https://www.rauhalahti.fi/kylpyla/aukioloajat-hinnat-ja-allasinfo/"
+    }
+  },
+  "fi-lylyn-pisara": {
+    "fi-lylyn-pisara": {
+      "phone": "044 562 3170",
+      "source": "https://lylynpisara.fi/uimahalli-toholampi/"
+    }
+  },
+  "fi-scandic-aulangon-kylpyla": {
+    "fi-scandic-aulangon-kylpyla": {
+      "phone": "03 0606 2588",
+      "source": "https://www.scandichotels.com/fi/hotellit/scandic-aulanko/kylpyla"
+    }
   }
 }
