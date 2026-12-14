@@ -17,7 +17,8 @@ const closure = "Observera att hoppbassängen är stängd tills vidare på grund
 const malmoBody = `<main><h1>Bassänger</h1><h2>50-metersbassäng</h2><ul><li>Vattentemperatur: 26–27 grader.</li></ul><p>På Simhallsbadet finns det en 50-metersbassäng, en undervisningsbassäng och en hoppbassäng.</p>
 <h2>Undervisningsbassäng</h2><ul><li>Storlek: 12,45 x 10 meter.</li><li>Djup: 0,9 meter.</li><li>Vattentemperatur: 29–30 grader.</li></ul>
 <h2>Hoppbassäng</h2><p>${closure}</p><ul><li>Storlek: 11,8 x 13,5 meter.</li><li>Djup: 4,3 meter.</li><li>Vattentemperatur: 26,5–27,5 grader.</li></ul></main>`;
-const opt = [oxie, malmo].map(v => v.visitPages[0]);
+const opt = [oxie.visitPages.find(page => page.title === "Badets olika delar"),
+  malmo.visitPages.find(page => page.title === "Bassänger och mått")];
 const day = "2026-12-11";
 const now = new Date(day + "T10:00:00Z");
 const get = (snapshot, id) => snapshot.facilities.find(f => f.id === id).sections[0];

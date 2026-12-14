@@ -14,7 +14,7 @@ function listedMemberHours(window) {
   return /meröppet/iu.test(window.note ?? "");
 }
 
-function listedExceptions(html, url, today, hours, admissionLead, cancelRimboHolidayMembers = false) {
+function listedExceptions(html, url, today, hours, admissionLead, holidayMemberVenue) {
   const $ = load(html);
   const notices = [];
   const exceptions = [];
@@ -76,10 +76,11 @@ function listedExceptions(html, url, today, hours, admissionLead, cancelRimboHol
     }
     if (!intervals && !close && !gate && !first) notices.push({ text: line, url, from: date, to: date });
   }
-  // Rimbo explicitly suspends its pass-holder swim throughout the listed
-  // Christmas period, including dates that do not have their own override.
-  if (cancelRimboHolidayMembers) {
-    const christmas = $("main h2").filter((_, node) => /^jul och nyår$/iu.test(normal($(node).text())));
+  // The explicitly cancelled pass-holder swim is independent from public hours.
+  // Some ordinarily affected weekdays do not have their own holiday row.
+  if (holidayMemberVenue) {
+    const selector = holidayMemberVenue === "hallstavik-badhus" ? "main h2, main p" : "main h2";
+    const christmas = $(selector).filter((_, node) => /^jul och nyår$/iu.test(normal($(node).text())));
     const rows = christmas.length === 1 ? christmas.next("ul").children("li").toArray().map(node => normal($(node).text())) : [];
     if (rows.some(row => /^meröppet utgår hela perioden[.]?$/iu.test(row))) {
       const dates = rows.filter(row => weekdayStart.test(row)).map(row => {
@@ -89,7 +90,7 @@ function listedExceptions(html, url, today, hours, admissionLead, cancelRimboHol
       const from = dates[0], to = dates.at(-1);
       if (!from || !to || from.slice(5, 7) !== "12" || to.slice(5, 7) !== "01" || Number(to.slice(0, 4)) !== Number(from.slice(0, 4)) + 1
         || to > addDays(from, 31) || dates.some((date, index) => !date || index > 0 && date <= dates[index - 1])) {
-        throw new Error("Unrecognized Rimbo Christmas Meröppet period");
+        throw new Error("Unrecognized municipal Christmas Meröppet period");
       }
       for (let date = today > from ? today : from; date <= to; date = addDays(date, 1)) {
         for (const group of swimming) {
@@ -168,5 +169,6 @@ export function municipalExceptions(venue, html, today, hours, admissionLead) {
     html = $.html();
   } else recognized = /avvikande\s+öppettider/iu.test(html);
   if (!recognized) throw new Error("Unrecognized exception schedule");
-  return listedExceptions(html, venue.exceptionsUrl, today, hours, admissionLead, venue.id === "rimbo-badhus");
+  return listedExceptions(html, venue.exceptionsUrl, today, hours, admissionLead,
+    norrtalje && ["rimbo-badhus", "hallstavik-badhus"].includes(venue.id) ? venue.id : undefined);
 }

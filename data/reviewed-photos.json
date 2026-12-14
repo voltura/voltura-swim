@@ -1,4 +1,216 @@
 {
+  "finnhamns-bastu": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Finnhamns_bastu.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Finnhamns_bastu.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Salgo60",
+      "caption": "Bastun vid stranden på Finnhamn",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": true
+    }
+  ],
+  "ingmarso-bastubad": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Ingmars%C3%B6_G%C3%A4sthamn_20260715_07.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ingmars%C3%B6_G%C3%A4sthamn_20260715_07.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Salgo60",
+      "caption": "Servicehuset med bastun vid Ingmarsö gästhamn, juli 2026",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": true
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Ingmars%C3%B6_G%C3%A4sthamn_bastun_20260715_09.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ingmars%C3%B6_G%C3%A4sthamn_bastun_20260715_09.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Salgo60",
+      "caption": "Dörren till bastun från omklädningsrummet i Ingmarsö gästhamn, juli 2026",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": false
+    }
+  ],
+  "medley-jarfallabadet": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Jarfallabadet.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Jarfallabadet.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Medleyjarfallabadet",
+      "caption": "50-metersbassängen på Järfällabadet (foto uppladdat 2019)",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "strand-hotel-visby-relax": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Visby_-_KMB_-_16001000153286.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Visby_-_KMB_-_16001000153286.jpg",
+      "publisher": "Wikimedia Commons / Riksantikvarieämbetet",
+      "credit": "Bengt A Lundberg / Riksantikvarieämbetet",
+      "caption": "Strand Hotels fasad med hotellskylten vid Strandgatan i Visby, 2008 (utsida)",
+      "license": {
+        "name": "CC BY 2.5",
+        "url": "https://creativecommons.org/licenses/by/2.5/"
+      },
+      "cover": true
+    }
+  ],
+  "kosta-boda-art-hotel-spa": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/010KOSTA_BODA_ART_HOTEL.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:010KOSTA_BODA_ART_HOTEL.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Bernt Fransson, Lindås",
+      "caption": "Kosta Boda Art Hotels fasad med vägvisning till spaet, juni 2014",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
+  "ystad-saltsjobad": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Hotell_Saltsj%C3%B6baden,_Ystad.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Hotell_Saltsj%C3%B6baden,_Ystad.jpg/960px-Hotell_Saltsj%C3%B6baden,_Ystad.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Hotell_Saltsj%C3%B6baden,_Ystad.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Jorchr",
+      "caption": "Ystad Saltsjöbads fasad och tillbyggnad, mars 2014",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
+  "sydpoolen": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Sydpoolen,_S%C3%B6dert%C3%A4lje,_2017a.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Sydpoolen,_S%C3%B6dert%C3%A4lje,_2017a.jpg/960px-Sydpoolen,_S%C3%B6dert%C3%A4lje,_2017a.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sydpoolen,_S%C3%B6dert%C3%A4lje,_2017a.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Holger.Ellgaard",
+      "caption": "Sydpoolens fasad och entré i Södertälje, juni 2017",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "segevangsbadet": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Segev%C3%A5ngsbadet_Malm%C3%B6.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Segev%C3%A5ngsbadet_Malm%C3%B6.jpg/960px-Segev%C3%A5ngsbadet_Malm%C3%B6.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Segev%C3%A5ngsbadet_Malm%C3%B6.jpg",
+      "publisher": "Jorchr / Wikimedia Commons",
+      "credit": "Jorchr",
+      "caption": "Lekytan och bassängerna på Segevångsbadet, april 2017",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
+  "ribersborgs-kallbadhus": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Ribersborgs_kallbadhus_fr%C3%A5n_luften.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ribersborgs_kallbadhus_fr%C3%A5n_luften.jpg",
+      "publisher": "L.G.foto / Wikimedia Commons",
+      "credit": "L.G.foto",
+      "caption": "Flygfoto över Ribersborgs kallbadhus och badbryggan, augusti 2009",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false,
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Ribersborgs_kallbadhus_fr%C3%A5n_luften.jpg/960px-Ribersborgs_kallbadhus_fr%C3%A5n_luften.jpg"
+    }
+  ],
+  "simhallsbadet-malmo": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Simhallsbadet,_Malm%C3%B6.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Simhallsbadet,_Malm%C3%B6.jpg",
+      "publisher": "Jorchr / Wikimedia Commons",
+      "credit": "Jorchr",
+      "caption": "Simhallsbadets fasad i Malmö, augusti 2016",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
+  "valbobadet-utomhus": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Valbo_-_KMB_-_16001000417424.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Valbo_-_KMB_-_16001000417424.jpg",
+      "publisher": "Erik Claesson / Riksantikvarieämbetet",
+      "credit": "Erik Claesson / Riksantikvarieämbetet",
+      "caption": "Historiskt flygfoto över Valbobadets utomhusbassäng och Sofiedalsskolan, 1970",
+      "license": {
+        "name": "CC BY 2.5",
+        "url": "https://creativecommons.org/licenses/by/2.5/"
+      },
+      "cover": false
+    }
+  ],
+  "medley-sollentuna-sim-och-sporthall": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Sollentuna_sim-_och_sporthall_2014b.jpg/960px-Sollentuna_sim-_och_sporthall_2014b.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sollentuna_sim-_och_sporthall_2014b.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Holger.Ellgaard",
+      "caption": "Glasfasaden på Sollentuna sim- och sporthall före renoveringen (2014).",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
+  "maserhallen": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Maserhallen_Aqua_Nova_fr%C3%A5n_ovan.JPG",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Maserhallen_Aqua_Nova_fr%C3%A5n_ovan.JPG/960px-Maserhallen_Aqua_Nova_fr%C3%A5n_ovan.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Maserhallen_Aqua_Nova_fr%C3%A5n_ovan.JPG",
+      "publisher": "Wikimedia Commons",
+      "credit": "Calle Eklund / V-wolf",
+      "caption": "Maserhallen och Aqua Nova med vattenrutschkanorna, sett ovanifrån (2012).",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
+  "sturebadet": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Sturebadet02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sturebadet02.jpg",
+      "publisher": "Esquilo / Wikimedia Commons",
+      "caption": "Bassänghallen på Sturebadet i Stockholm, 2014",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
   "copperhill-level-spa": [
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Copperhill_kv%C3%A4ll.jpg",
@@ -47,6 +259,17 @@
       "source": "https://commons.wikimedia.org/wiki/File:Gustavsviks_utomhusbad_02.jpg",
       "publisher": "Calle Eklund / V-wolf, Wikimedia Commons",
       "caption": "Gustavsviks utomhusbad, juni 2010",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Gustavsviks_utomhusbad_01.jpg/960px-Gustavsviks_utomhusbad_01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Gustavsviks_utomhusbad_01.jpg",
+      "publisher": "Calle Eklund/V-wolf / Wikimedia Commons",
+      "caption": "Arkivfoto av Gustavsviks utomhusbad, juni 2010",
       "license": {
         "name": "CC BY-SA 3.0",
         "url": "https://creativecommons.org/licenses/by-sa/3.0/"
@@ -225,6 +448,19 @@
       },
       "caption": "Borgholms kallbadhus sett från vattnet",
       "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Borgholms_kallbadhus_01.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Borgholms_kallbadhus_01.jpg/960px-Borgholms_kallbadhus_01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Borgholms_kallbadhus_01.jpg",
+      "publisher": "Wikimedia Commons",
+      "caption": "Gångbryggan fram till Borgholms kallbadhus, juni 2017",
+      "credit": "Sinikka Halme",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "breviksbadet": [
@@ -355,6 +591,30 @@
       "source": "https://commons.wikimedia.org/wiki/File:GIH-badet,_2016_04.JPG",
       "publisher": "I99pema / Wikimedia Commons, CC BY-SA 4.0",
       "caption": "Motionsbassängen i GIH-badet, 2016"
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/GIH-badet.jpg/960px-GIH-badet.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:GIH-badet.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "I99pema",
+      "caption": "GIH-badet utifrån, vid Gymnastik- och idrottshögskolan (2013).",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/GIH-badet%2C_2016_01.JPG/960px-GIH-badet%2C_2016_01.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:GIH-badet,_2016_01.JPG",
+      "publisher": "Wikimedia Commons",
+      "credit": "I99pema",
+      "caption": "Motionsbassängen i GIH-badet, mot fönsterväggen och läktaren (2016).",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "gustavsvik": [
@@ -363,6 +623,51 @@
       "source": "https://gustavsvik.se/besok-lost-city/",
       "publisher": "Gustavsvik",
       "caption": "Äventyrsbadet Lost City på Gustavsvik"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Gustavsviks_upplevelsebad_01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Gustavsviks_upplevelsebad_01.jpg",
+      "publisher": "Calle Eklund/V-wolf / Wikimedia Commons",
+      "caption": "Arkivfoto av Gustavsviks upplevelsebad i Örebro, juni 2010",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Gustavsviks_upplevelsebad_02.jpg/960px-Gustavsviks_upplevelsebad_02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Gustavsviks_upplevelsebad_02.jpg",
+      "publisher": "Calle Eklund/V-wolf / Wikimedia Commons",
+      "caption": "Arkivfoto från Gustavsviks upplevelsebad, juni 2010",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Gustavsviks_upplevelsebad_03.jpg/960px-Gustavsviks_upplevelsebad_03.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Gustavsviks_upplevelsebad_03.jpg",
+      "publisher": "Calle Eklund/V-wolf / Wikimedia Commons",
+      "caption": "Arkivfoto från Gustavsviks upplevelsebad, juni 2010",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://media1.orebrokompaniet.se/2023/09/Orebro_Gustavsvik_Lostcity_lek-scaled.jpg",
+      "source": "https://www.orebrokompaniet.se/portfolio/fotografier/",
+      "publisher": "Örebrokompaniet",
+      "credit": "Gustavsvik",
+      "caption": "Vattenrutschkanor och hängbro i Lost City på Gustavsvik",
+      "cover": false,
+      "license": {
+        "name": "Fri användning med bildkredit",
+        "url": "https://www.orebrokompaniet.se/portfolio/fotografier/"
+      }
     }
   ],
   "hagabadet-haga": [
@@ -382,6 +687,18 @@
       "license": {
         "name": "CC BY-SA 4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Hagabadet_-_KMB_-_16001000010845.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Hagabadet_-_KMB_-_16001000010845.jpg",
+      "publisher": "Pål-Nils Nilsson / Riksantikvarieämbetet",
+      "credit": "Pål-Nils Nilsson",
+      "caption": "Historisk vy av Hagabadet från Södra Allégatan (odaterad)",
+      "license": {
+        "name": "CC BY 2.5",
+        "url": "https://creativecommons.org/licenses/by/2.5/"
       },
       "cover": false
     }
@@ -429,6 +746,17 @@
     }
   ],
   "himlabadet": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Himlabadet_2.jpg/960px-Himlabadet_2.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Himlabadet_2.jpg",
+      "publisher": "Listz3 / Wikimedia Commons",
+      "caption": "Himlabadets entré och skylt från förplatsen",
+      "cover": false,
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
     {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Himlabadet_entre.jpg/960px-Himlabadet_entre.jpg",
       "source": "https://commons.wikimedia.org/wiki/File:Himlabadet_entre.jpg",
@@ -498,6 +826,18 @@
       "source": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Besoka-Hylliebadet/Badets-olika-delar.html",
       "publisher": "Malmö stad",
       "caption": "Relaxpoolen på Hylliebadet"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Hylliebadet,_Malm%C3%B6,_augusti_2015.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Hylliebadet,_Malm%C3%B6,_augusti_2015.jpg",
+      "publisher": "Jorchr / Wikimedia Commons",
+      "credit": "Jorchr",
+      "caption": "Hylliebadets fasad sedd från gatan, augusti 2015",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
     }
   ],
   "iggesunds-badhus": [
@@ -518,6 +858,18 @@
       "source": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Iggesunds-badhus.html",
       "publisher": "Hudiksvalls kommun",
       "caption": "Motionsbassängen i Iggesunds badhus"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Iggesund_2018-07-01_image08.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Iggesund_2018-07-01_image08.jpg",
+      "publisher": "Håkan Skogsjö / Wikimedia Commons",
+      "credit": "Håkan Skogsjö",
+      "caption": "Iggesunds badhus sett från torget, juli 2018",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "kampementsbadet": [
@@ -594,12 +946,88 @@
       "caption": "Motionsbassängen i Ljungby simhall"
     }
   ],
+  "hammarbadet": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Hammarbadet.jpg/960px-Hammarbadet.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Hammarbadet.jpg",
+      "publisher": "Bulver / Wikimedia Commons",
+      "caption": "Hammarbadets exteriör i Hammarkullen, 2013",
+      "cover": false,
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    }
+  ],
+  "parkbadet-kronan": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/ParkbadetKronoparken2.JPG/960px-ParkbadetKronoparken2.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:ParkbadetKronoparken2.JPG",
+      "publisher": "Janee / Wikimedia Commons",
+      "caption": "Entrébyggnaden vid Parkbadet Kronan, 2015",
+      "cover": false,
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    }
+  ],
+  "malenbadet": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Army_Reserve_Staff_Sgt_Devin_Crawford_dives_into_a_pool_%287876455%29.jpg/960px-Army_Reserve_Staff_Sgt_Devin_Crawford_dives_into_a_pool_%287876455%29.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Army_Reserve_Staff_Sgt_Devin_Crawford_dives_into_a_pool_(7876455).jpg",
+      "publisher": "Christopher Jackson / U.S. Army Reserve, via Wikimedia Commons",
+      "caption": "Malenbadets 50-metersbassäng under ett simevenemang, 2023",
+      "cover": false,
+      "license": {
+        "name": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Army_Reserve_Staff_Sgt_Devin_Crawford_dives_into_a_pool_(7876455).jpg#Licensing"
+      }
+    }
+  ],
+  "karlskrona-varmbadhus": [
+    {
+      "url": "https://www.visitkarlskrona.se/sites/cb_visitkarlskrona/files/styles/slide_large/http/images.citybreak.com/1438971.jpeg.webp?itok=XCToCjxe",
+      "preview": "https://www.visitkarlskrona.se/sites/cb_visitkarlskrona/files/styles/cbis_product_large/http/images.citybreak.com/1438971.jpeg.webp?itok=CLUJKZFe",
+      "source": "https://commons.wikimedia.org/wiki/File:Varmbadhuset_Karlskrona.JPG",
+      "publisher": "Boatbuilder / Wikimedia Commons (beskuren av Visit Karlskrona)",
+      "caption": "Karlskrona varmbadhus, exteriör (2010)",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    }
+  ],
   "lundbybadet": [
     {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Lundbybadet_2016_004.jpg/960px-Lundbybadet_2016_004.jpg",
       "source": "https://commons.wikimedia.org/wiki/File:Lundbybadet_2016_004.jpg",
       "publisher": "Averater / Wikimedia Commons, CC BY 4.0",
       "caption": "Lundbybadets exteriör på Hisingen, 2016"
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lundbybadet_2016_003.jpg/960px-Lundbybadet_2016_003.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Lundbybadet_2016_003.jpg",
+      "publisher": "Averater / Wikimedia Commons",
+      "caption": "Lundbybadet på Hisingen sett från sidan, 2016",
+      "cover": false,
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "lundbybadet-utomhus": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Lundbybadet_2016_002.jpg/960px-Lundbybadet_2016_002.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Lundbybadet_2016_002.jpg",
+      "publisher": "Averater / Wikimedia Commons",
+      "caption": "Lundbybadets utomhusbad på Hisingen, fotograferat utifrån 2016",
+      "cover": true,
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
     }
   ],
   "marholmen-spa": [
@@ -633,6 +1061,18 @@
       "source": "https://commons.wikimedia.org/wiki/File:Huvudstabadet_juni_2020.jpg",
       "publisher": "Holger.Ellgaard / Wikimedia Commons, CC BY-SA 4.0",
       "caption": "Gräsytan och bassängen på Huvudstabadet, 2020"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Huvudstabadet_2008.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Huvudstabadet_2008.jpg",
+      "publisher": "Holger.Ellgaard / Wikimedia Commons",
+      "credit": "Holger.Ellgaard; färgjustering Tommy Kronkvist",
+      "caption": "50-metersbassängen på Huvudstabadet, 2008",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
     }
   ],
   "medley-munktellbadet": [
@@ -653,6 +1093,51 @@
       "source": "https://www.mynewsdesk.com/se/liljewall-arkitekter/images/munktellbadet-relaxavdelning-571108",
       "publisher": "Bjarni Ingvason / Liljewall, CC BY",
       "caption": "Relaxavdelningen på Munktellbadet, 2016"
+    },
+    {
+      "url": "https://mnd-assets.mynewsdesk.com/image/upload/c_limit,f_jpeg,q_auto:good,w_1200/doncgb1lwqdcdxeqazy3",
+      "source": "https://www.mynewsdesk.com/se/liljewall-arkitekter/images/munktellbadet-bassaeng-med-skiftande-rgb-ljus-571109",
+      "publisher": "Bjarni Ingvason / Liljewall",
+      "caption": "Bassäng med blå belysning på Munktellbadet, 2016",
+      "cover": false,
+      "license": {
+        "name": "CC BY",
+        "url": "https://www.mynewsdesk.com/se/liljewall-arkitekter/images/munktellbadet-bassaeng-med-skiftande-rgb-ljus-571109"
+      }
+    },
+    {
+      "url": "https://mnd-assets.mynewsdesk.com/image/upload/c_limit,f_jpeg,q_auto:good,w_1200/wko7l0byvsq1hmxvzfod",
+      "source": "https://www.mynewsdesk.com/se/liljewall-arkitekter/images/munktellbadet-badbiograf-571112",
+      "publisher": "Bjarni Ingvason / Liljewall",
+      "caption": "Badbiografen på Munktellbadet, 2016",
+      "cover": false,
+      "license": {
+        "name": "CC BY",
+        "url": "https://www.mynewsdesk.com/se/liljewall-arkitekter/images/munktellbadet-badbiograf-571112"
+      }
+    },
+    {
+      "url": "https://mnd-assets.mynewsdesk.com/image/upload/c_limit,f_jpeg,q_auto:good,w_1200/tsgrebkrm3owfbqddpga",
+      "source": "https://www.mynewsdesk.com/se/liljewall-arkitekter/images/munktellbadet-i-eskilstuna-exterioer-571107",
+      "publisher": "Bjarni Ingvason / Liljewall",
+      "caption": "Munktellbadet från andra sidan vattnet, 2016",
+      "cover": false,
+      "license": {
+        "name": "CC BY",
+        "url": "https://www.mynewsdesk.com/se/liljewall-arkitekter/images/munktellbadet-i-eskilstuna-exterioer-571107"
+      }
+    },
+    {
+      "url": "https://mnd-assets.mynewsdesk.com/image/upload/c_limit,f_jpeg,q_auto:good,w_1200/hfkgfrbx7ajkoz8kyeqp",
+      "source": "https://www.mynewsdesk.com/se/liljewall-arkitekter/images/munktellbadet-interioer-571113",
+      "publisher": "Liljewall / Mynewsdesk",
+      "credit": "Bjarni Ingvasson",
+      "caption": "Vattenrutschkanan och bassängen på Munktellbadet, 2016",
+      "cover": false,
+      "license": {
+        "name": "Creative Commons erkännande",
+        "url": "https://www.mynewsdesk.com/se/liljewall-arkitekter/images/munktellbadet-interioer-571113"
+      }
     }
   ],
   "medley-sora-simhall": [
@@ -709,6 +1194,18 @@
       "source": "https://commons.wikimedia.org/wiki/File:N%C3%A4steg%C3%A5rdsbadet_2_20161203.jpg",
       "publisher": "Joel Grafström / Wikimedia Commons, CC BY-SA 4.0",
       "caption": "Motionsbassängen i Nästegårdsbadet, 2016"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/N%C3%A4steg%C3%A5rdsbadet_1_20161203.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:N%C3%A4steg%C3%A5rdsbadet_1_20161203.jpg",
+      "publisher": "Joel Grafström / Wikimedia Commons",
+      "credit": "Joel Grafström",
+      "caption": "Simbassängen i Nästegårdsbadet, vy mot norr (2016)",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "nolhaga-parkbad": [
@@ -717,6 +1214,19 @@
       "source": "https://www.alingsas.se/uppleva-och-gora/nolhaga-parkbad/",
       "publisher": "Alingsås kommun",
       "caption": "Poolen i Nolhaga Parkbads relaxavdelning"
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Nolhaga_Parkbad.png/1280px-Nolhaga_Parkbad.png",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Nolhaga_Parkbad.png/330px-Nolhaga_Parkbad.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Nolhaga_Parkbad.png",
+      "publisher": "Wikimedia Commons",
+      "credit": "B****n",
+      "caption": "25-metersbassängen Mjörn i Nolhaga Parkbad, november 2020.",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "nynas-havsbad-spa": [
@@ -752,6 +1262,31 @@
       "publisher": "Kimi93 / Wikimedia Commons",
       "credit": "Kimi93",
       "caption": "Utomhuspoolen vid Havspaviljongen, med fyren i bakgrunden",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Brygga_med_stege%2C_Havspaviljongen.jpg/960px-Brygga_med_stege%2C_Havspaviljongen.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Brygga_med_stege,_Havspaviljongen.jpg",
+      "publisher": "Kimi93 / Wikimedia Commons",
+      "credit": "Kimi93",
+      "caption": "Badbryggan med stege vid Havspaviljongen",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Utsikt_fr%C3%A5n_bastu%2C_Havspaviljongen.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Utsikt_fr%C3%A5n_bastu%2C_Havspaviljongen.jpg/960px-Utsikt_fr%C3%A5n_bastu%2C_Havspaviljongen.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Utsikt_fr%C3%A5n_bastu,_Havspaviljongen.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Kimi93",
+      "caption": "Utsikten från bastun i Havspaviljongen.",
       "license": {
         "name": "CC BY 4.0",
         "url": "https://creativecommons.org/licenses/by/4.0/"
@@ -830,6 +1365,42 @@
       "license": {
         "name": "CC BY-SA 3.0",
         "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://bildinternet.lulea.se/getWebbImage.aspx?bildnummer=1948000100104",
+      "source": "https://bildinternet.lulea.se/visaBild.aspx?bildnummer=1948000100104",
+      "publisher": "Luleå kommuns stadsarkiv",
+      "credit": "Rune Espling",
+      "caption": "Interiör i Pontusbadet i Luleå, 1957 · Foto: Rune Espling, Luleå kommuns stadsarkiv",
+      "license": {
+        "name": "Fri användning med fotograf och bildkälla",
+        "url": "https://bildinternet.lulea.se/visaBild.aspx?bildnummer=1948000100104"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://bildinternet.lulea.se/getWebbImage.aspx?bildnummer=1948000100359",
+      "source": "https://bildinternet.lulea.se/visaBild.aspx?bildnummer=1948000100359",
+      "publisher": "Luleå kommuns stadsarkiv",
+      "credit": "Rune Espling",
+      "caption": "Bassängen och hopptornet på Pontusbadet, maj 1957 · Foto: Rune Espling, Luleå kommuns stadsarkiv",
+      "license": {
+        "name": "Fri användning med fotograf och bildkälla",
+        "url": "https://bildinternet.lulea.se/visaBild.aspx?bildnummer=1948000100359"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://bildinternet.lulea.se/getWebbImage.aspx?bildnummer=1948000100354",
+      "source": "https://bildinternet.lulea.se/visaBild.aspx?bildnummer=1948000100354",
+      "publisher": "Luleå kommuns stadsarkiv",
+      "credit": "Rune Espling",
+      "caption": "Pontusbadets glasfasad, maj 1957 · Foto: Rune Espling, Luleå kommuns stadsarkiv",
+      "license": {
+        "name": "Fri användning med fotograf och bildkälla",
+        "url": "https://bildinternet.lulea.se/visaBild.aspx?bildnummer=1948000100354"
       },
       "cover": false
     }
@@ -963,6 +1534,32 @@
         "url": "https://commons.wikimedia.org/wiki/Template:PD-self"
       },
       "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Skara_Sommarland_-_20240727_-_19.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Skara_Sommarland_-_20240727_-_19.jpg/960px-Skara_Sommarland_-_20240727_-_19.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Skara_Sommarland_-_20240727_-_19.jpg",
+      "publisher": "Wikimedia Commons",
+      "caption": "Sagopoolerna på Skara Sommarland, juli 2024",
+      "credit": "AleWi",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Skara_Sommarland_-_20240727_-_15.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Skara_Sommarland_-_20240727_-_15.jpg/960px-Skara_Sommarland_-_20240727_-_15.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Skara_Sommarland_-_20240727_-_15.jpg",
+      "publisher": "AleWi / Wikimedia Commons",
+      "credit": "AleWi",
+      "caption": "Piratön på Skara Sommarland, juli 2024",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "solbergabadet": [
@@ -971,6 +1568,31 @@
       "source": "https://commons.wikimedia.org/wiki/File:Solbergabadet_March_2024_03.jpg",
       "publisher": "ArildV / Wikimedia Commons, CC BY-SA 4.0",
       "caption": "Entrén till Solbergabadet i Visby, 2024"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Solbergabadet_March_2024_01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Solbergabadet_March_2024_01.jpg",
+      "publisher": "ArildV / Wikimedia Commons",
+      "credit": "ArildV",
+      "caption": "Solbergabadets exteriör i Visby, mars 2024",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false,
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Solbergabadet_March_2024_01.jpg/960px-Solbergabadet_March_2024_01.jpg"
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Solbergabadet_March_2024_02.jpg/960px-Solbergabadet_March_2024_02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Solbergabadet_March_2024_02.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "ArildV",
+      "caption": "Solbergabadets sidofasad i Visby, mars 2024",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "medley-simstadion": [
@@ -980,6 +1602,18 @@
       "source": "https://commons.wikimedia.org/wiki/File:Simstadion_Varberg.jpg",
       "publisher": "Hövding / Wikimedia Commons",
       "caption": "Simstadions utomhusbassänger med havet i bakgrunden (arkivbild från 2009)",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Varbergs_Simstadion.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Varbergs_Simstadion.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Björn Haglund",
+      "caption": "Varbergs simstadion sett från Rantzauklippan, med havet i bakgrunden (arkivbild).",
       "license": {
         "name": "CC BY-SA 3.0",
         "url": "https://creativecommons.org/licenses/by-sa/3.0/"
@@ -1132,6 +1766,28 @@
       "source": "https://commons.wikimedia.org/wiki/File:Subdstabadet3.JPG",
       "publisher": "Janee / Wikimedia Commons, CC BY-SA 3.0",
       "caption": "Sundstabadets huvudentré och glasfasad, 2015"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Sundstabadet%2C_Karlstad.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Sundstabadet%2C_Karlstad.JPG",
+      "publisher": "I99pema / Wikimedia Commons",
+      "credit": "I99pema",
+      "caption": "Sundstabadets entré, april 2015",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Subdstabadet4.JPG",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Subdstabadet4.JPG/960px-Subdstabadet4.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Subdstabadet4.JPG",
+      "publisher": "Wikimedia Commons",
+      "credit": "Janee",
+      "caption": "Sundstabadet från gångvägen, med vattenrutschkanorna till höger (2015).",
+      "license": {"name": "CC BY-SA 3.0", "url": "https://creativecommons.org/licenses/by-sa/3.0/"},
+      "cover": false
     }
   ],
   "the-winery-hotel-rooftop-pool": [
@@ -1234,6 +1890,30 @@
       "source": "https://commons.wikimedia.org/wiki/File:V%C3%A4stertorps_sim-_och_idrottshall_2016a.jpg",
       "publisher": "Holger.Ellgaard / Wikimedia Commons, CC BY-SA 4.0",
       "caption": "Entrén till Västertorps sim- och idrottshall, 2016"
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/V%C3%A4stertorps_sim-_och_idrottshall_2016b.jpg/960px-V%C3%A4stertorps_sim-_och_idrottshall_2016b.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:V%C3%A4stertorps_sim-_och_idrottshall_2016b.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Holger.Ellgaard",
+      "caption": "Entréhallen i Västertorps sim- och idrottshall, 2016",
+      "cover": false,
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/V%C3%A4stertorps_sim-_och_idrottshall_2016e.jpg/960px-V%C3%A4stertorps_sim-_och_idrottshall_2016e.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:V%C3%A4stertorps_sim-_och_idrottshall_2016e.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Holger.Ellgaard",
+      "caption": "Hopptornet på Västertorps simhall, 2016",
+      "cover": false,
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
     }
   ],
   "vattenpalatset-vanersborg": [
@@ -1248,6 +1928,22 @@
       "source": "https://commons.wikimedia.org/wiki/File:Vattenpalatset,_V%C3%A4nersborg.jpg",
       "publisher": "Johan Jönsson (Julle) / Wikimedia Commons, CC BY-SA 3.0",
       "caption": "Entrén till Vattenpalatset i Vänersborg, 2011"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Vattenrutschkana_Vattenpalatset_i_V%C3%A4nersborg.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Vattenrutschkana_Vattenpalatset_i_V%C3%A4nersborg.jpg",
+      "publisher": "Johan Jönsson (Julle) / Wikimedia Commons",
+      "caption": "Rutschkanans utomhusdel på Vattenpalatset i Vänersborg, 2016",
+      "license": {"name": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"},
+      "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Vattenrutschkanor%2C_Vattenpalatset.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Vattenrutschkanor,_Vattenpalatset.jpg",
+      "publisher": "Johan Jönsson (Julle) / Wikimedia Commons",
+      "caption": "Närbild av Vattenpalatsets utvändiga rutschkanor, 2016",
+      "license": {"name": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"},
+      "cover": false
     }
   ],
   "vattnets-hus-angelholm": [
@@ -12727,6 +13423,19 @@
         "url": "https://commons.wikimedia.org/wiki/Template:PD-self"
       },
       "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/M%C3%B6ssebergs_kurort_Falk%C3%B6ping_V%C3%A4sterg%C3%B6tland_Sweden_2.JPG",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/M%C3%B6ssebergs_kurort_Falk%C3%B6ping_V%C3%A4sterg%C3%B6tland_Sweden_2.JPG/960px-M%C3%B6ssebergs_kurort_Falk%C3%B6ping_V%C3%A4sterg%C3%B6tland_Sweden_2.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:M%C3%B6ssebergs_kurort_Falk%C3%B6ping_V%C3%A4sterg%C3%B6tland_Sweden_2.JPG",
+      "publisher": "Wikimedia Commons",
+      "caption": "Mössebergs kurort i Falköping, terrassen vid tornet (2010)",
+      "credit": "Nasko",
+      "license": {
+        "name": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/Template:PD-self"
+      },
+      "cover": false
     }
   ],
   "djuronaset": [
@@ -12750,6 +13459,32 @@
       "publisher": "Djurönäset",
       "credit": "Djurönäset",
       "caption": "Relax vid bastulandskapet på Djurönäset",
+      "license": {
+        "name": "Pressbild med fotokredit",
+        "url": "https://www.djuronaset.com/press/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://www.djuronaset.com/wp-content/uploads/2024/12/fotbad.jpg",
+      "preview": "https://www.djuronaset.com/wp-content/uploads/2024/12/fotbad-358x269.jpg",
+      "source": "https://www.djuronaset.com/bildgalleri/#bildgalleri-spa",
+      "publisher": "Djurönäset",
+      "credit": "Djurönäset",
+      "caption": "Fotbad i Djurönäsets skärgårdsspa",
+      "license": {
+        "name": "Pressbild med fotokredit",
+        "url": "https://www.djuronaset.com/press/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://www.djuronaset.com/wp-content/uploads/2024/10/djuronasetspabastu11428x800.jpg",
+      "preview": "https://www.djuronaset.com/wp-content/uploads/2024/10/djuronasetspabastu11428x800-358x201.jpg",
+      "source": "https://www.djuronaset.com/bildgalleri/#bildgalleri-spa",
+      "publisher": "Djurönäset",
+      "credit": "Djurönäset",
+      "caption": "Bastu i Djurönäsets bastulandskap",
       "license": {
         "name": "Pressbild med fotokredit",
         "url": "https://www.djuronaset.com/press/"
@@ -12818,6 +13553,19 @@
       "source": "https://commons.wikimedia.org/wiki/File:Sauna,_Clarion_Hotel_Karlatornet,_Elements_Spa_-_20250330_-_15.jpg",
       "publisher": "Wikimedia Commons",
       "caption": "Bastun på Elements Spa i Karlatornet (2025)",
+      "credit": "AleWi",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Clarion_Hotel_Karlatornet_-_20250329_-_02.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Clarion_Hotel_Karlatornet_-_20250329_-_02.jpg/960px-Clarion_Hotel_Karlatornet_-_20250329_-_02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Clarion_Hotel_Karlatornet_-_20250329_-_02.jpg",
+      "publisher": "Wikimedia Commons",
+      "caption": "Entrén till Clarion Hotel Karlatornet, där Elements Spa ligger (2025)",
       "credit": "AleWi",
       "license": {
         "name": "CC BY-SA 4.0",
@@ -12947,6 +13695,44 @@
         "url": "https://press.yasuragi.se/presskits/6733/yasuragi-photographs-for-our-guests-and-press-to-share"
       },
       "cover": false
+    },
+    {
+      "url": "https://cdn.filestackcontent.com/CnMJilNjRc6ohRSr4E5c",
+      "preview": "https://cdn.filestackcontent.com/auto_image/qCFBOdz2SkqR9SA79EWr",
+      "source": "https://press.yasuragi.se/presskits/6733/yasuragi-photographs-for-our-guests-and-press-to-share",
+      "publisher": "Yasuragi",
+      "credit": "Markus Crépin",
+      "caption": "Japanska badet på Yasuragi, inomhusbassängen mellan betongväggarna",
+      "license": {
+        "name": "Pressbild för redaktionell användning",
+        "url": "https://press.yasuragi.se/presskits/6733/yasuragi-photographs-for-our-guests-and-press-to-share"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://cdn.filestackcontent.com/3Tbp7zT9KgHL7XHbKTAw",
+      "preview": "https://cdn.filestackcontent.com/auto_image/qEkqe5ZcQuIO9aE4s3kQ",
+      "source": "https://press.yasuragi.se/presskits/6733/yasuragi-photographs-for-our-guests-and-press-to-share",
+      "publisher": "Yasuragi",
+      "credit": "Markus Crépin",
+      "caption": "Japanska badet på Yasuragi, vy längs inomhusbassängen från vattennivå",
+      "license": {
+        "name": "Pressbild för redaktionell användning",
+        "url": "https://press.yasuragi.se/presskits/6733/yasuragi-photographs-for-our-guests-and-press-to-share"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://cdn.filestackcontent.com/auto_image/xPlhmu3DSCy0KK2Dqduv",
+      "source": "https://press.yasuragi.se/media/40788/cold-bath-and-sauna-at-yasuragi",
+      "publisher": "Yasuragi Press",
+      "credit": "Yasuragi Press",
+      "caption": "Kallbadet vid bastun på Yasuragi.",
+      "license": {
+        "name": "Yasuragi Press – Media use",
+        "url": "https://press.yasuragi.se/media/40788/cold-bath-and-sauna-at-yasuragi"
+      },
+      "cover": false
     }
   ],
   "granso-slott-spa": [
@@ -12987,6 +13773,20 @@
       "publisher": "Wikimedia Commons",
       "credit": "Holger.Ellgaard",
       "caption": "Flygeln Natt & Dag där Haga Slotts spa ligger (exteriör, 2018)",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "hemsebadet": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Badhuset_i_Hemse.jpg/960px-Badhuset_i_Hemse.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Badhuset_i_Hemse.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "VisbyStar",
+      "caption": "Hemsebadet sett från gräsmattan",
       "license": {
         "name": "CC BY-SA 4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"
@@ -13217,6 +14017,18 @@
         "url": "https://creativecommons.org/licenses/by/4.0/"
       },
       "cover": false
+    },
+    {
+      "url": "https://badplats.nu/images/upload/2309281851_himmelstalundsbadet.jpg",
+      "source": "https://badplats.nu/norrkoping/himmelstalundsbadet/",
+      "publisher": "badplats.nu",
+      "credit": "badplats.nu",
+      "caption": "Bassängområdet på Himmelstalundsbadet.",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
     }
   ],
   "palsjobaden": [
@@ -13231,11 +14043,37 @@
         "url": "https://creativecommons.org/licenses/by-sa/3.0/"
       },
       "cover": true
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/P%C3%A5lsj%C3%B6baden.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/P%C3%A5lsj%C3%B6baden.jpg/960px-P%C3%A5lsj%C3%B6baden.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:P%C3%A5lsj%C3%B6baden.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Jsdo1980",
+      "caption": "Pålsjöbaden i Helsingborg, 2009",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Helsingborg_2013-03-10_%288680282698%29.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Helsingborg_2013-03-10_(8680282698).jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Guillaume Baviere",
+      "caption": "Pålsjöbadens kallbadhus från strandpromenaden en vinterkväll (2013).",
+      "license": {
+        "name": "CC BY 2.0",
+        "url": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "cover": false
     }
   ],
   "raa-kallbadhus": [
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Helsingborg%2C_R%C3%A5%C3%A5_kallbadhus.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Helsingborg%2C_R%C3%A5%C3%A5_kallbadhus.jpg/960px-Helsingborg%2C_R%C3%A5%C3%A5_kallbadhus.jpg",
       "source": "https://commons.wikimedia.org/wiki/File:Helsingborg,_R%C3%A5%C3%A5_kallbadhus.jpg",
       "publisher": "Kigsz / Wikimedia Commons",
       "credit": "Kigsz",
@@ -13243,6 +14081,870 @@
       "license": {
         "name": "CC BY-SA 4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": true
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/R%C3%A5%C3%A5_kallbad.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/R%C3%A5%C3%A5_kallbad.jpg/960px-R%C3%A5%C3%A5_kallbad.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:R%C3%A5%C3%A5_kallbad.jpg",
+      "publisher": "Nalle&Lisa / Wikimedia Commons",
+      "credit": "Nalle&Lisa",
+      "caption": "Entrén till Råå Kallbadhus (2021).",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "smogens-hafvsbad": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Sm%C3%B6gens_Hafvsbad_001,_2018.jpg/960px-Sm%C3%B6gens_Hafvsbad_001,_2018.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sm%C3%B6gens_Hafvsbad_001,_2018.jpg",
+      "publisher": "Kuriosatempel / Wikimedia Commons",
+      "caption": "Entrébyggnaden på Smögens Hafvsbad (2018)",
+      "cover": false,
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    }
+  ],
+  "vann-spa": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/VANN_Spa_Hotell_och_Konferens.JPG/960px-VANN_Spa_Hotell_och_Konferens.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:VANN_Spa_Hotell_och_Konferens.JPG",
+      "publisher": "EMEkblom / Wikimedia Commons",
+      "caption": "Entrén till VANN Spa Hotell & Konferens (2013)",
+      "cover": false,
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/VANN_Spa_Hotell_och_Konferens,_Strandbastu.JPG/960px-VANN_Spa_Hotell_och_Konferens,_Strandbastu.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:VANN_Spa_Hotell_och_Konferens,_Strandbastu.JPG",
+      "publisher": "EMEkblom / Wikimedia Commons",
+      "caption": "VANN:s strandbastu vid Färlevfjorden (arkivbild från 2013)",
+      "cover": false,
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    }
+  ],
+  "nattaro-servicehus-bastu": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/N%C3%A5ttar%C3%B6_bastu_servicehuset_20260707_55.jpg/960px-N%C3%A5ttar%C3%B6_bastu_servicehuset_20260707_55.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:N%C3%A5ttar%C3%B6_bastu_servicehuset_20260707_55.jpg",
+      "publisher": "Salgo60 / Wikimedia Commons",
+      "caption": "Nåttarö servicehusbastu – entré och altan",
+      "cover": true,
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    }
+  ],
+  "nattaro-stugby-bastu": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/N%C3%A5ttar%C3%B6_bastu_vid_stugbyn_20260707_42.jpg/960px-N%C3%A5ttar%C3%B6_bastu_vid_stugbyn_20260707_42.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:N%C3%A5ttar%C3%B6_bastu_vid_stugbyn_20260707_42.jpg",
+      "publisher": "Salgo60 / Wikimedia Commons",
+      "caption": "Nåttarö stugbybastu vid vattnet",
+      "cover": true,
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    }
+  ],
+  "landsort-norrhamn-bastu": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Landsort_Norrhamn_sauna_20260707_57.jpg/960px-Landsort_Norrhamn_sauna_20260707_57.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Landsort_Norrhamn_sauna_20260707_57.jpg",
+      "publisher": "Salgo60 / Wikimedia Commons",
+      "caption": "Stora bastun vid Norrhamn på Landsort",
+      "cover": true,
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    }
+  ],
+  "grasgards-bastu": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Gr%C3%A4sg%C3%A5rds_bastu.jpg/960px-Gr%C3%A4sg%C3%A5rds_bastu.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Gr%C3%A4sg%C3%A5rds_bastu.jpg",
+      "publisher": "Gräsgård / Wikimedia Commons",
+      "caption": "Entrén till Gräsgårds bastu på södra Öland",
+      "cover": true,
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    }
+  ],
+  "namdo-langvik-bastu": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Bastu_N%C3%A4md%C3%B6_L%C3%A5ngvik.jpg/960px-Bastu_N%C3%A4md%C3%B6_L%C3%A5ngvik.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bastu_N%C3%A4md%C3%B6_L%C3%A5ngvik.jpg",
+      "publisher": "Salgo60 / Wikimedia Commons",
+      "caption": "Entrén till bastun i Långvik på Nämdö",
+      "cover": true,
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Bastu_N%C3%A4md%C3%B6_2026_aug.jpg/960px-Bastu_N%C3%A4md%C3%B6_2026_aug.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bastu_N%C3%A4md%C3%B6_2026_aug.jpg",
+      "publisher": "Salgo60 / Wikimedia Commons",
+      "caption": "Strandkanten nedanför bastun i Långvik på Nämdö",
+      "cover": false,
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    }
+  ],
+  "orno-batvarvs-bastu": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Orn%C3%B6_b%C3%A5tvarv_bastu_20260628_36.jpg/960px-Orn%C3%B6_b%C3%A5tvarv_bastu_20260628_36.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Orn%C3%B6_b%C3%A5tvarv_bastu_20260628_36.jpg",
+      "publisher": "Salgo60 / Wikimedia Commons",
+      "caption": "Ornö båtvarvs flytande bastu i Brunnsviken",
+      "cover": true,
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    }
+  ],
+  "varbergs-kusthotell-spa": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Varbergs_kusthotell_2018.jpg/960px-Varbergs_kusthotell_2018.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Varbergs_kusthotell_2018.jpg",
+      "publisher": "Greger Ravik / Wikimedia Commons",
+      "caption": "Varbergs Kusthotell sett från strandpromenaden (2018)",
+      "cover": false,
+      "license": {
+        "name": "CC BY 2.0",
+        "url": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    }
+  ],
+  "badhotellet-tranas-spa": [
+    {
+      "url": "https://live.staticflickr.com/65535/52377184027_de011f1530_b.jpg",
+      "preview": "https://live.staticflickr.com/65535/52377184027_de011f1530_n.jpg",
+      "source": "https://www.flickr.com/photos/tranasbildarkiv/52377184027",
+      "publisher": "Tranås Bildarkiv",
+      "caption": "Badhotellet i Tranås, historisk exteriör (odaterad)",
+      "cover": false,
+      "license": {
+        "name": "Public Domain Mark 1.0",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    }
+  ],
+  "naya-retreat-spa": [
+    {
+      "url": "https://www.nayaretreat.se/wp-content/uploads/2025/08/spabad-oland.webp",
+      "source": "https://www.nayaretreat.se/press/",
+      "publisher": "Naya Retreat & Hotell",
+      "caption": "Jacuzzin utomhus på Naya Retreat & Hotell",
+      "cover": false,
+      "license": {
+        "name": "Redaktionell användning om Naya med fotokredit",
+        "url": "https://www.nayaretreat.se/press/"
+      }
+    }
+  ],
+  "skutbergets-motionscentral-bastu": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Skutbergets_relax1.JPG/960px-Skutbergets_relax1.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Skutbergets_relax1.JPG",
+      "publisher": "Janee / Wikimedia Commons",
+      "caption": "Skutbergets motionscentral från norr (2014)",
+      "cover": true,
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Skutbergets_relax2.JPG/960px-Skutbergets_relax2.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Skutbergets_relax2.JPG",
+      "publisher": "Janee / Wikimedia Commons",
+      "caption": "Skutbergets motionscentral från söder (2014)",
+      "cover": false,
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    }
+  ],
+  "umelagun": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Nydalasj%C3%B6n_-_Umelagun_01.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Nydalasj%C3%B6n_-_Umelagun_01.jpg/960px-Nydalasj%C3%B6n_-_Umelagun_01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Nydalasj%C3%B6n_-_Umelagun_01.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Fredriklarssonphotography",
+      "caption": "Umelagun vid Nydalasjön, 2015",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "boras-simarena": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Bor%C3%A5s_Simarena_2018-08-04.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Bor%C3%A5s_Simarena_2018-08-04.jpg/960px-Bor%C3%A5s_Simarena_2018-08-04.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bor%C3%A5s_Simarena_2018-08-04.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Machatjkala",
+      "caption": "Borås Simarena, exteriör 2018",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "anderslovs-friluftsbad": [
+    {
+      "url": "https://www.trelleborg.se/app/uploads/2022/06/bad1-768x576.jpg",
+      "source": "https://www.trelleborg.se/nyheter/snart-oppnar-friluftsbadet-i-anderslov/",
+      "publisher": "Trelleborgs kommun",
+      "credit": "Trelleborgs kommun",
+      "caption": "Bassängen vid Anderslövs friluftsbad",
+      "license": {
+        "name": "CC BY-SA (kommunens webbplats)",
+        "url": "https://www.trelleborg.se/om-webbplatsen/creative-commons/"
+      },
+      "cover": false
+    }
+  ],
+  "ystad-arena-bad": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Nya_Badhuset_i_-_Ystad-2015.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Nya_Badhuset_i_-_Ystad-2015.jpg/960px-Nya_Badhuset_i_-_Ystad-2015.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Nya_Badhuset_i_-_Ystad-2015.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Foto: Jonn Leffmann",
+      "caption": "Ystad Arena badhus, exteriör 2015",
+      "license": {
+        "name": "CC BY 3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "cover": false
+    }
+  ],
+  "hertig-karls-bad-sodertuna-slott": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/S%C3%B6dertuna_slott,_pool,_mars_2022.jpg/960px-S%C3%B6dertuna_slott,_pool,_mars_2022.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:S%C3%B6dertuna_slott,_pool,_mars_2022.jpg",
+      "publisher": "Holger.Ellgaard / Wikimedia Commons",
+      "caption": "Pool- och konferensbyggnaden vid Södertuna Slott, mars 2022",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": true
+    }
+  ],
+  "varbergs-kallbadhus": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/2024-07-29_3829_Kallbadhuset_i_Varberg.jpg/960px-2024-07-29_3829_Kallbadhuset_i_Varberg.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:2024-07-29_3829_Kallbadhuset_i_Varberg.jpg",
+      "publisher": "G och J / Wikimedia Commons",
+      "credit": "G och J",
+      "caption": "Kallbadhuset i Varberg, sett från land",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "cover": true
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/2024-07-29_3811_Kallbadhuset_i_Varberg.jpg/960px-2024-07-29_3811_Kallbadhuset_i_Varberg.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:2024-07-29_3811_Kallbadhuset_i_Varberg.jpg",
+      "caption": "Gångbron till entrén på Kallbadhuset i Varberg",
+      "publisher": "G och J / Wikimedia Commons",
+      "credit": "G och J",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/2024-07-29_3803_Kallbadhuset_i_Varberg.jpg/960px-2024-07-29_3803_Kallbadhuset_i_Varberg.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:2024-07-29_3803_Kallbadhuset_i_Varberg.jpg",
+      "caption": "Kallbadhuset i Varberg sett från havet",
+      "publisher": "G och J / Wikimedia Commons",
+      "credit": "G och J",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "stromstads-kallbadhus": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Str%C3%B6mstads_kallbadhus%2C_november_2017.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Str%C3%B6mstads_kallbadhus,_november_2017.jpg",
+      "publisher": "Modestus~svwiki / Wikimedia Commons",
+      "credit": "Modestus~svwiki",
+      "caption": "Strömstads kallbadhus vid Laholmen, november 2017",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": true
+    }
+  ],
+  "valbergs-simhall": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/V%C3%A5lbergsbadhus.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:V%C3%A5lbergsbadhus.JPG",
+      "publisher": "Janee / Wikimedia Commons",
+      "credit": "Janee",
+      "caption": "Exteriör av Vålbergs sim- och sporthall (2015)",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
+  "odenbadet": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Odenbadet_Falk%C3%B6ping_0231.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Odenbadet_Falk%C3%B6ping_0231.jpg",
+      "publisher": "Nasko / Wikimedia Commons",
+      "credit": "Nasko",
+      "caption": "Odenbadet och utomhusbassängen från ovan, juni 2020",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "adalshallen-simhall": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/%C3%85dalshallen_01.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:%C3%85dalshallen_01.JPG",
+      "publisher": "Hans Lindqvist / Wikimedia Commons",
+      "credit": "Hans Lindqvist",
+      "caption": "Ådalshallen sedd från norr (2014)",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "arena-skovde": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Arena_Sk%C3%B6vde.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Arena_Sk%C3%B6vde.jpg",
+      "publisher": "Jan Ainali / Wikimedia Commons",
+      "credit": "Jan Ainali",
+      "caption": "Arena Skövde utifrån, maj 2009",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
+  "inre-hamnens-bassangbad": [
+    {
+      "url": "https://badplats.nu/images/upload/2407161917_img_20240716_151125.jpg",
+      "source": "https://badplats.nu/norrkoping/strandbadet-inre-hamnen/",
+      "publisher": "badplats.nu",
+      "credit": "badplats.nu",
+      "caption": "Badbassängerna och bryggan i Inre hamnen.",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "hannabadet": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Hannabadet_i_Markaryd.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Hannabadet_i_Markaryd.jpg",
+      "publisher": "Nasko / Wikimedia Commons",
+      "credit": "Nasko",
+      "caption": "Hannabadet i Markaryd sett utifrån",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
+  "vejbybadet": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Vejbybadet_07_juli_2022.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Vejbybadet_07_juli_2022.jpg",
+      "publisher": "David Castor / Wikimedia Commons",
+      "credit": "David Castor",
+      "caption": "Vejbybadets bassänger från luften sommaren 2022, före renoveringen",
+      "license": {
+        "name": "CC0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": false,
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Vejbybadet_07_juli_2022.jpg/960px-Vejbybadet_07_juli_2022.jpg"
+    }
+  ],
+  "pirate-island-oland": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/%C3%96lands_Djur_%5E_N%C3%B6jespark-Pirate_Island_-_panoramio.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:%C3%96lands_Djur_%5E_N%C3%B6jespark-Pirate_Island_-_panoramio.jpg",
+      "publisher": "Jacek Lesniowski / Wikimedia Commons",
+      "credit": "Jacek Lesniowski",
+      "caption": "Bassäng och rutschkanor på Pirate Island, historiskt foto från 2008",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/%C3%96lands_Djur_%26_N%C3%B6jesparks_Vattenland_-_panoramio.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/%C3%96lands_Djur_%26_N%C3%B6jesparks_Vattenland_-_panoramio.jpg/960px-%C3%96lands_Djur_%26_N%C3%B6jesparks_Vattenland_-_panoramio.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:%C3%96lands_Djur_%26_N%C3%B6jesparks_Vattenland_-_panoramio.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Jacek Lesniowski",
+      "caption": "Bassänger och vattenrutschkanor på Pirate Island, historiskt foto från juli 2008",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
+  "bastad-hotel-skansen-spa": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Hotel_Skansen_i_B%C3%A5stad_%284518116381%29.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Hotel_Skansen_i_B%C3%A5stad_%284518116381%29.jpg",
+      "publisher": "Håkan Dahlström / Wikimedia Commons",
+      "credit": "Håkan Dahlström",
+      "caption": "Hotel Skansens exteriör i Båstad, historiskt foto från 2010",
+      "license": {
+        "name": "CC BY 2.0",
+        "url": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "cover": false
+    }
+  ],
+  "hotell-hogland-wellness": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Hotell_H%C3%B6gland%2C_N%C3%A4ssj%C3%B6_01.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Hotell_H%C3%B6gland%2C_N%C3%A4ssj%C3%B6_01.jpg/960px-Hotell_H%C3%B6gland%2C_N%C3%A4ssj%C3%B6_01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Hotell_H%C3%B6gland,_N%C3%A4ssj%C3%B6_01.jpg",
+      "publisher": "I99pema / Wikimedia Commons",
+      "credit": "I99pema",
+      "caption": "Hotell Högland i Nässjö, där wellnessavdelningen ligger (exteriör).",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": true
+    }
+  ],
+  "hotel-strana-ocean-spa": [
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/6792511942974c7f3b6c6137/8607042c-4c14-4521-b5fa-a2f4fad4e5d3/strana-ocan-spa-202501-055.jpg",
+      "source": "https://www.hotelstrana.com/pressmaterial",
+      "publisher": "Hotel Strana",
+      "credit": "Hotel Strana",
+      "caption": "En gäst kopplar av i en träklädd miljö på Strana Ocean Spa.",
+      "license": {
+        "name": "Hotel Stranas villkor för pressbilder",
+        "url": "https://www.hotelstrana.com/pressmaterial"
+      },
+      "cover": false,
+      "preview": "https://images.squarespace-cdn.com/content/v1/6792511942974c7f3b6c6137/8607042c-4c14-4521-b5fa-a2f4fad4e5d3/strana-ocan-spa-202501-055.jpg?format=1000w"
+    }
+  ],
+  "vannasbadet": [
+    {
+      "url": "https://www.visitvannas.se/sites/cb_vannas/files/DSCF0466.jpg",
+      "source": "https://www.visitvannas.se/sv/bildbank-fritid-friluftsliv",
+      "publisher": "Visit Vännäs",
+      "credit": "Visit Vännäs",
+      "caption": "Familj på picknick vid Vännäsbadet.",
+      "license": {
+        "name": "Visit Vännäs fria bildbank för besöksinformation",
+        "url": "https://www.visitvannas.se/sv/bildbank"
+      },
+      "cover": false
+    }
+  ],
+  "centralbadet-stockholm": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Centralbadet_inne_2011.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Centralbadet_inne_2011.jpg/960px-Centralbadet_inne_2011.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Centralbadet_inne_2011.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Holger.Ellgaard",
+      "caption": "Salongsbadets bassäng före renoveringen (2011).",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
+  "guldkroksbadet": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Guldkrokens_bad_.01.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Guldkrokens_bad_.01.jpg/960px-Guldkrokens_bad_.01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Guldkrokens_bad_.01.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Bengt Oberger",
+      "caption": "Guldkroksbadets bassänger vid Hjo hamn (2021).",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "sandhamn-seglarhotell-spa": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Sandhamn_Seglarhotellet_%283%29.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sandhamn_Seglarhotellet_(3).jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Salgo60",
+      "caption": "Bastuflotte vid Sandhamn Seglarhotell, april 2025.",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": false
+    }
+  ],
+  "kokpunkten": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Kokpunkten_01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Kokpunkten_01.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Dependability",
+      "caption": "Kokpunkten Actionbad i Västerås gamla ångkraftverk, 2017.",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Kokpunkten_02.jpg",
+      "preview": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Kokpunkten_02.jpg/960px-Kokpunkten_02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Kokpunkten_02.jpg",
+      "publisher": "Dependability / Wikimedia Commons",
+      "credit": "Dependability",
+      "caption": "Kokpunkten Actionbad från gångstråket vid Västerås gamla ångkraftverk, 2017",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "lysekils-kallbadhus": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Kallbadhuset_i_Lysekil_1.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Kallbadhuset_i_Lysekil_1.jpg/330px-Kallbadhuset_i_Lysekil_1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Kallbadhuset_i_Lysekil_1.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "W.carter",
+      "caption": "Lysekils kallbadhus från vattnet, september 2015.",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": true
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Lysekils_kallbadhus.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Lysekils_kallbadhus.jpg/330px-Lysekils_kallbadhus.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Lysekils_kallbadhus.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "I99pema",
+      "caption": "Lysekils kallbadhus sett från småbåtshamnen, juli 2015.",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "ulricehamns-kallbadhus": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Ulricehamns_Kallbadhus_-_20250927_-_04.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Ulricehamns_Kallbadhus_-_20250927_-_04.jpg/330px-Ulricehamns_Kallbadhus_-_20250927_-_04.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ulricehamns_Kallbadhus_-_20250927_-_04.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "AleWi",
+      "caption": "Gångbron till Ulricehamns kallbadhus i Åsunden, september 2025.",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": true
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Ulricehamns_Kallbadhus_-_20250926_-_02.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Ulricehamns_Kallbadhus_-_20250926_-_02.jpg/330px-Ulricehamns_Kallbadhus_-_20250926_-_02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ulricehamns_Kallbadhus_-_20250926_-_02.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "AleWi",
+      "caption": "Ulricehamns kallbadhus sett över Åsunden, september 2025.",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "sibbarps-kallbadhus": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Sibbarps_badhus%2C_mars_2015.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Sibbarps_badhus%2C_mars_2015.jpg/960px-Sibbarps_badhus%2C_mars_2015.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sibbarps_badhus,_mars_2015.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Jorchr",
+      "caption": "Sibbarps kallbadhus sett från Öresund, mars 2015.",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": true
+    }
+  ],
+  "kallis-helsingborg": [
+    {
+      "url": "https://www.allabadplatser.se/images/937_kallbadhuset_32790_wm_700px.jpg",
+      "source": "https://www.allabadplatser.se/a/skane-lan/helsingborg/kallbadhuset/937/",
+      "publisher": "Allabadplatser.se",
+      "credit": "Guillaume Baviere",
+      "caption": "Trädäcket vid Kallis med utsikt över Öresund.",
+      "license": {"name": "CC BY 2.0", "url": "https://creativecommons.org/licenses/by/2.0/"},
+      "cover": true
+    }
+  ],
+  "emmaboda-simhall": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Emmaboda_Bad_och_tr%C3%A4ningscenter_01.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Emmaboda_Bad_och_tr%C3%A4ningscenter_01.jpg/330px-Emmaboda_Bad_och_tr%C3%A4ningscenter_01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Emmaboda_Bad_och_tr%C3%A4ningscenter_01.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Bernt Fransson",
+      "caption": "Entrén till Emmaboda bad- och träningscenter, februari 2019.",
+      "license": {"name": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"},
+      "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Emmaboda_Bad_och_tr%C3%A4ningscenter_02.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Emmaboda_Bad_och_tr%C3%A4ningscenter_02.jpg/330px-Emmaboda_Bad_och_tr%C3%A4ningscenter_02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Emmaboda_Bad_och_tr%C3%A4ningscenter_02.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Bernt Fransson",
+      "caption": "Emmaboda bad- och träningscenter sett från sidan, februari 2019.",
+      "license": {"name": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"},
+      "cover": false
+    }
+  ],
+  "skjulstabastun": [
+    {
+      "url": "https://etunavykort.se/images/skjulstastugan_2022_600.jpg",
+      "preview": "https://etunavykort.se/images/skjulstastugan_2022_300.jpg",
+      "source": "https://etunavykort.se/forr_och_nu_2022_07.htm",
+      "publisher": "Eskilstuna Vykortsförening",
+      "credit": "Ann-Britt Torsek",
+      "caption": "Skjulstabastun vid Eskilstunaån, 2022 · Foto: Ann-Britt Torsek",
+      "license": {
+        "name": "Användning med källangivelse",
+        "url": "https://etunavykort.se/forr_och_nu_2022_07.htm"
+      },
+      "cover": true
+    }
+  ],
+  "gasthamnspoolen-ulvohamn": [
+    {
+      "url": "https://www.ulvon.info/media/e2f5fca99fcc27e9-Gasthamn_och_pool.jpg",
+      "preview": "https://www.ulvon.info/media/e2f5fca99fcc27e9-Gasthamn_och_pool.jpg.v2.w640.e2f5fca99fcc27e9.webp",
+      "source": "https://www.ulvon.info/fakta-om-ulvon/pressbilder/",
+      "publisher": "Ulvön / ulvon.info",
+      "caption": "Gästhamnspoolen och båthamnen vid Ulvö Hotell",
+      "credit": "Foto: www.ulvon.info",
+      "license": {
+        "name": "Pressbild med källangivelse",
+        "url": "https://www.ulvon.info/fakta-om-ulvon/pressbilder/"
+      },
+      "cover": false
+    }
+  ],
+  "sydpoolen-saxnas": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Plov%C3%A1rna,_S%C3%A4xnas,_S%C3%B6dra_Saxn%C3%A4sv%C3%A4gen,_F%C3%A4rjestaden,_%C3%96land.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Plov%C3%A1rna,_S%C3%A4xnas,_S%C3%B6dra_Saxn%C3%A4sv%C3%A4gen,_F%C3%A4rjestaden,_%C3%96land.jpg/960px-Plov%C3%A1rna,_S%C3%A4xnas,_S%C3%B6dra_Saxn%C3%A4sv%C3%A4gen,_F%C3%A4rjestaden,_%C3%96land.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Plov%C3%A1rna,_S%C3%A4xnas,_S%C3%B6dra_Saxn%C3%A4sv%C3%A4gen,_F%C3%A4rjestaden,_%C3%96land.jpg",
+      "publisher": "Wikimedia Commons",
+      "caption": "Sydpoolen på Saxnäs, juli 2023",
+      "credit": "Fry72 (Karel Frydrýšek)",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "landbadet-uddevalla": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Landbadet%2C_Uddevalla.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Landbadet%2C_Uddevalla.jpg/960px-Landbadet%2C_Uddevalla.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Landbadet,_Uddevalla.jpg",
+      "publisher": "Wikimedia Commons",
+      "caption": "Landbadet i Uddevalla, juli 2017",
+      "credit": "Mikael Häggström",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": false
+    }
+  ],
+  "alidebergsbadet": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Alidebergsbadet_-_20250614_-_13.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Alidebergsbadet_-_20250614_-_13.jpg/960px-Alidebergsbadet_-_20250614_-_13.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Alidebergsbadet_-_20250614_-_13.jpg",
+      "publisher": "Wikimedia Commons",
+      "caption": "50-metersbassängen på Alidebergsbadet, juni 2025",
+      "credit": "AleWi",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "hagerstensbadet": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/H%C3%A4gerstensbadet.JPG",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/H%C3%A4gerstensbadet.JPG/960px-H%C3%A4gerstensbadet.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:H%C3%A4gerstensbadet.JPG",
+      "publisher": "Wikimedia Commons",
+      "caption": "Hägerstensbadets stora utomhusbassäng, juni 2010 (arkivbild)",
+      "credit": "Johan Fredriksson",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
+  "astols-barnbad": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Badplats_%C3%85stol_02.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Badplats_%C3%85stol_02.jpg/960px-Badplats_%C3%85stol_02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Badplats_%C3%85stol_02.jpg",
+      "publisher": "Wikimedia Commons",
+      "caption": "Gångvägen till Åstols saltvattenbassäng och rutschkana, juli 2014 (arkivbild)",
+      "credit": "Averater",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
+  "arholma-osterhamn-bastu": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Arholma_sauna_04.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Arholma_sauna_04.jpg/330px-Arholma_sauna_04.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Arholma_sauna_04.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Salgo60",
+      "caption": "Österhamnsbastun på Arholma från utsidan.",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": true
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Arholma_bastu_2026_juni.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Arholma_bastu_2026_juni.jpg/330px-Arholma_bastu_2026_juni.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Arholma_bastu_2026_juni.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Salgo60",
+      "caption": "Bastulaven och aggregatet i Österhamnsbastun på Arholma.",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": false
+    }
+  ],
+  "grinda-kallvikens-bastu": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/SAT_Grinda_20250825_vandring_dokumentera_15.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/SAT_Grinda_20250825_vandring_dokumentera_15.jpg/330px-SAT_Grinda_20250825_vandring_dokumentera_15.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:SAT_Grinda_20250825_vandring_dokumentera_15.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Salgo60",
+      "caption": "Källvikens bastu med ramp till entrén på Grinda.",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": true
+    }
+  ],
+  "norra-svartso-bastu": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/SAT_Svarts%C3%B6_20250811_vandring_03.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/SAT_Svarts%C3%B6_20250811_vandring_03.jpg/330px-SAT_Svarts%C3%B6_20250811_vandring_03.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:SAT_Svarts%C3%B6_20250811_vandring_03.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Salgo60",
+      "caption": "Norra Svartsös bastu vid vattnet.",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": true
+    }
+  ],
+  "aktiv-skargard-uto-bastu-badtunna": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Aktiv_Sk%C3%A4rg%C3%A5rd_Ut%C3%B6_%282%29.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Aktiv_Sk%C3%A4rg%C3%A5rd_Ut%C3%B6_%282%29.jpg/330px-Aktiv_Sk%C3%A4rg%C3%A5rd_Ut%C3%B6_%282%29.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Aktiv_Sk%C3%A4rg%C3%A5rd_Ut%C3%B6_(2).jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Salgo60",
+      "caption": "Vedeldad badtunna hos Aktiv Skärgård på Utö.",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "cover": true
     }

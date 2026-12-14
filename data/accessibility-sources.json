@@ -263,6 +263,16 @@
     "evidence": ["inomhus en lift som sänker ner dig i grunt vatten\\. Ta med egen sele\\. Kontakta personalen så hjälper vi dig\\.", "^Vallabadet har tillgängliganpassad entré och toalett\\.$"],
     "summary": "Simbassängen inomhus har lift ner i grunt vatten. Ta med egen sele och kontakta personalen för hjälp. Det finns tillgänglighetsanpassad entré och toalett."
   },
+  "varbergs-kusthotell-spa": {
+    "url": "https://varbergskusthotell.se/en/about-us/information/",
+    "selector": ".wysiwyg p:contains('Our spa is wheelchair accessible')",
+    "evidence": [
+      "Our spa is wheelchair accessible, with handrails in the stairways of the pool area and handrails in the pools\\.",
+      "There is access to an accessible toilet in the spa corridor, and shower stools are available in the shower rooms\\.",
+      "An elevator is available from the shower level to the pool floor\\."
+    ],
+    "summary": "Spaet är rullstolstillgängligt. Ledstänger finns i bassängområdet och i poolerna. Anpassad toalett och duschstolar finns. Hiss går från duschplanet till bassängplanet."
+  },
   "vattnets-hus-angelholm": {
     "url": "https://vattnetshusangelholm.se/om-oss/s-kerhet",
     "evidence": ["tre flexibla omklädningsrum anpassade med bland annat takliftar, HWC och duschhjälpmedel", "två portabla liftar som medför att alla kan bada i alla bassänger"],
@@ -621,8 +631,14 @@
   },
   "trampoolin-parkmollan": {
     "url": "https://trampoolin.com/malmo-friskis-svettis/",
-    "evidence": ["Barkgatan 24, Malmö, en våning ner med hiss."],
-    "summary": "Bassängen nås med hiss en våning ner från Barkgatan 24."
+    "available": null,
+    "selector": "main ul.fusion-checklist-1 li p, main ul.fusion-checklist-3 > li",
+    "evidence": [
+      "^Friisgatan 45, Malmö [(]ingång för dig med barnvagn hiss en våning ner[)]$",
+      "^Barkgatan 24, Malmö, en våning ner via trappa[.]$",
+      "^Barkgatan 24, Malmö, en våning ner med hiss[.]$"
+    ],
+    "summary": "Operatören anger hiss från barnvagnsentrén på Friisgatan 45, men ger olika besked om Barkgatan 24. Kontakta anläggningen om rullstolsanpassning och vägen ner i vattnet."
   },
   "tibro-badhus": {
     "url": "https://www.tibro.se/Kultur-fritid-och-idrott/friluftsliv-och-motion/anlaggningar/badhuset/",

@@ -1,4 +1,30 @@
 {
+  "aquasund-malmo": [
+    {
+      "url": "https://aquasund.se/aktiviteter/oppet-bad/",
+      "title": "Entré för fredagens öppna bad",
+      "selector": "html:has(p:contains(\"Öppet för alla som vill!\")) p:contains(\"vuxen (från 15 år)\"):contains(\"kr barn\")",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^\\d+ kr (?:vuxen \\(från 15 år\\)|barn)$",
+      "requiredPriceRows": 2,
+      "retainLastGoodOnFailure": true
+    }
+  ],
+  "bara-badsjo": [
+    {
+      "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/bara-badsjo/avgifter-bara-badsjo/",
+      "title": "Säsongsentré 2027: Bara badsjö",
+      "heading": "Avgifter bad 2027",
+      "prices": true,
+      "rows": "li",
+      "priceRows": "^Entré (?:vuxen:|barn(?::| \\(3–17 år\\):))",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 2
+    }
+  ],
   "bastad-kallbadhuset": [
     {
       "url": "https://hotelskansen.se/spa/kallbadhuset/",
@@ -163,7 +189,16 @@
   "alundabadet": [
     {
       "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/alundabadet/",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "prices": true,
+      "selector": "#middle-main table:has(tr:first-child > :is(th,td):contains(\"Pensionär/3-20 år\"))",
+      "rows": "tr",
+      "priceColumns": [
+        "Vuxen",
+        "Pensionär/3-20 år"
+      ],
+      "priceRows": "^Bad/ ggr",
+      "validTo": "2026-12-31"
     }
   ],
   "alvdalens-simhall": [
@@ -266,7 +301,9 @@
       "title": "Priser och badentré",
       "prices": true,
       "caption": "Priser för bad och bastu",
-      "priceColumn": "Vuxen",
+      "priceColumns": ["Vuxen", "Student /pensionär", "Ungdom (8-17)", "Barn 4-7", "Barn 0-3"],
+      "requiredPriceRows": 5,
+      "retainLastGoodOnFailure": true,
       "priceRows": "^Enkelbiljett"
     }
   ],
@@ -428,27 +465,72 @@
       }
     },
     {
-      "url": "https://arjeplog.se/wp-content/uploads/se/2026/11/nya-taxor-fran-2027-01-01.pdf#page=1",
-      "title": "Ändrade badavgifter från 2027",
+      "url": "https://arjeplog.se/wp-content/uploads/se/2026/12/taxor-2027-sammanstallning-alla-faststallda.pdf#page=11",
+      "title": "Badentré och avgifter 2027",
       "prices": true,
       "advertisedAt": "https://arjeplog.se/kommun-och-politik/ekonomi-och-budget/taxor-och-avgifter/",
       "format": "pdf",
       "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
       "pdfTable": {
-        "page": 1,
-        "start": "Avdelning: Utbildning- och kultur",
-        "end": "Avdelning: Samhällsbyggnad",
+        "page": 11,
         "labelX": [
-          49,
-          56
+          125,
+          128
         ],
         "amountX": [
-          435,
-          450
+          518,
+          521
         ],
-        "count": 1,
-        "labels": "^Pensionärer bad, studerande - per gång$",
-        "context": "^Kultur och Fritid$"
+        "count": 3,
+        "labels": "^(?:(?:Vuxna|Barn), per gång|Pensionärer, studerande - per gång)$",
+        "context": "^Simhall$"
+      }
+    },
+    {
+      "url": "https://arjeplog.se/wp-content/uploads/se/2026/08/taxor-och-avgifter-2026-ver-3.pdf#page=6",
+      "title": "Vattengympa med ledare 2026",
+      "prices": true,
+      "advertisedAt": "https://arjeplog.se/kommun-och-politik/ekonomi-och-budget/taxor-och-avgifter/",
+      "format": "pdf",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31",
+      "pdfTable": {
+        "page": 6,
+        "labelX": [
+          325,
+          326
+        ],
+        "amountX": [
+          555,
+          561
+        ],
+        "labels": "^Pris (?:per tillfälle|10-kort)$",
+        "context": "^Vattengympa m ledare$",
+        "count": 2
+      }
+    },
+    {
+      "url": "https://arjeplog.se/wp-content/uploads/se/2026/12/taxor-2027-sammanstallning-alla-faststallda.pdf#page=11",
+      "title": "Vattengympa med ledare 2027",
+      "prices": true,
+      "advertisedAt": "https://arjeplog.se/kommun-och-politik/ekonomi-och-budget/taxor-och-avgifter/",
+      "format": "pdf",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "pdfTable": {
+        "page": 11,
+        "labelX": [
+          295,
+          296
+        ],
+        "amountX": [
+          515,
+          520
+        ],
+        "labels": "^Pris (?:per tillfälle|10-kort)$",
+        "context": "^Vattengympa m ledare$",
+        "count": 2
       }
     }
   ],
@@ -560,7 +642,15 @@
   "badhotellet-tranas-spa": [
     {
       "url": "https://badhotellet.com/dagspapaket/",
-      "title": "Priser och bokning för dagspa"
+      "title": "Dagspa utan måltid",
+      "selector": "html:has(head link[rel=canonical][href=\"https://badhotellet.com/dagspapaket/\"]) main .wp-block-media-text__content:has(>p:first-child >strong:contains(\"Dagspa\")):has(a[href*=\"964ca56c-3a1c-4d62-b142-335548514040\"])",
+      "match": "Entré till SPA",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:(?:fredag|lördag) [0-9]+ kr|tisdag/onsdag/torsdag [0-9]+ kr \\(kl- *[0-9]{1,2}-[0-9]{1,2}\\)|fredag [0-9]+ kr \\(kl\\. *[0-9]{1,2}-[0-9]{1,2}\\))$",
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
     }
   ],
   "badhuset-kaskad": [
@@ -656,6 +746,26 @@
       "title": "Priser och betalning för badentré",
       "prices": true,
       "selector": "table:has(tr:first-child > :matches(th,td):contains('Enkel entré'))"
+    },
+    {
+      "url": "https://nordanstig.se/startsida/sidor/uppleva-och-gora/bad/bergsjo-simhall.html#svid12_3fd03eb519319a5364483d07",
+      "title": "10-kort för bad",
+      "prices": true,
+      "selector": "#svid12_3fd03eb519319a5364483d07",
+      "rows": "tr",
+      "priceRows": "^(?:Barn/ungdom|Vuxen)",
+      "requiredPriceRows": 2,
+      "terms": "^Ett 10-kort gäller i 2 år från inköpstillfället$"
+    },
+    {
+      "url": "https://nordanstig.se/startsida/sidor/uppleva-och-gora/bad/bergsjo-simhall.html#svid12_3fd03eb519319a5364483d1e",
+      "title": "Årskort för bad",
+      "prices": true,
+      "selector": "#svid12_3fd03eb519319a5364483d1e",
+      "rows": "tr",
+      "priceRows": "^(?:Barn/ungdom|Vuxen)",
+      "requiredPriceRows": 2,
+      "terms": "^Ett årskort gäller under 365 dagar från inköpstillfället"
     }
   ],
   "billesholms-simhall": [
@@ -664,6 +774,16 @@
       "title": "Priser och badentré",
       "selector": "#svid12_72fb9ff01729beee42415a30",
       "prices": true
+    },
+    {
+      "url": "https://www.bjuv.se/kultur-och-fritid/sim--och-badanlaggningar/entreavgifter-och-kort.html#svid12_72fb9ff01729beee42415a36",
+      "title": "Årskort för simhall och friluftsbad",
+      "selector": "#svid12_72fb9ff01729beee42415a36",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^(?:Barn och unga|Vuxen|Pensionär)\\b",
+      "terms": "^\\*Årskortet är giltigt för bad på både Friluftsbadet i Bjuv och Simhallen i Billesholm[.]$",
+      "requiredPriceRows": 3
     }
   ],
   "bjorkangsbadet": [
@@ -724,6 +844,16 @@
     {
       "url": "https://www.bjuv.se/kultur-och-fritid/sim--och-badanlaggningar/entreavgifter-och-kort.html",
       "title": "Årskort och badvillkor"
+    },
+    {
+      "url": "https://www.bjuv.se/kultur-och-fritid/sim--och-badanlaggningar/entreavgifter-och-kort.html#svid12_72fb9ff01729beee42415a36",
+      "title": "Årskort för simhall och friluftsbad",
+      "selector": "#svid12_72fb9ff01729beee42415a36",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^(?:Barn och unga|Vuxen|Pensionär)\\b",
+      "terms": "^\\*Årskortet är giltigt för bad på både Friluftsbadet i Bjuv och Simhallen i Billesholm[.]$",
+      "requiredPriceRows": 3
     }
   ],
   "bolidens-badhus": [
@@ -743,7 +873,9 @@
       "title": "Priser och badentré",
       "prices": true,
       "caption": "Priser för bad och bastu",
-      "priceColumn": "Vuxen",
+      "priceColumns": ["Vuxen", "Student /pensionär", "Ungdom (8-17)", "Barn 4-7", "Barn 0-3"],
+      "requiredPriceRows": 5,
+      "retainLastGoodOnFailure": true,
       "priceRows": "^Enkelbiljett"
     }
   ],
@@ -762,6 +894,7 @@
       "url": "https://www.boras.se/upplevaochgora/simhallarochbadplatser/simhallar/borassimarena/priserborassimarena.4.4594961516078acac0223863.html",
       "title": "Priser och badentré",
       "prices": true,
+      "validTo": "2026-12-31",
       "caption": "Ordinarie priser",
       "priceColumn": "Engångsbiljett"
     }
@@ -789,10 +922,29 @@
       "prices": true
     }
   ],
+  "brahogsbadet": [
+    {
+      "url": "https://brahogsbadet.staffanstorp.se/om-brahogsbadet/priser-och-avgifter/",
+      "title": "Priser och badentré",
+      "prices": true,
+      "selector": ".c-accordion",
+      "rows": "p,li",
+      "audienceHeading": ".c-accordion__button-column, h3:contains('Familjebiljetter')",
+      "priceRows": "^(?:(?:Vuxen|Ungdom) .* – Enkel entréavgift:|Familjebiljetter – (?:En|Två) vux(?:en|na) och två ungdomar )",
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
+    }
+  ],
   "brandbergsbadet": [
     {
       "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/badplatser/",
-      "title": "Fri entré och badinformation"
+      "title": "Fri entré och badinformation",
+      "heading": "Brandbergsbadet – utomhusbassäng",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^Pris: Gratis[.]?$",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true
     }
   ],
   "bredangsbadet": [
@@ -942,7 +1094,12 @@
   "byske-utebad": [
     {
       "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/tempererade-utebad/byske-utebad",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "caption": "Priser biljetter",
+      "rows": "tbody > tr",
+      "prices": true,
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
     }
   ],
   "camp-ripan-aurora-spa": [
@@ -959,8 +1116,15 @@
   ],
   "cape-east-utomhuspool": [
     {
-      "url": "https://capeeast.se/sv/activities/",
-      "title": "Priser och badentré"
+      "url": "https://capeeast.se/sv/oppettider/",
+      "title": "Priser och badentré för utomhuspoolen",
+      "selector": "p:contains(\"Vuxna (exkl. lån av handduk)\"):not(.elementor-hidden-desktop.elementor-hidden-tablet.elementor-hidden-mobile, .elementor-hidden-desktop.elementor-hidden-tablet.elementor-hidden-mobile *, [hidden], [hidden] *, [aria-hidden=true i], [aria-hidden=true i] *, [inert], [inert] *, template *, noscript *)",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Vuxna|Barn 7-14 år) \\(exkl\\. lån av handduk\\): [0-9]+ SEK$",
+      "requiredPriceRows": 2,
+      "validTo": "2026-12-31"
     }
   ],
   "carlia-spa-club-lagoon": [
@@ -1023,13 +1187,37 @@
       "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen.html",
       "title": "Priser och badentré",
       "prices": true,
-      "caption": "Badentré"
+      "caption": "Badentré",
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen/Taxor-och-avgifter-for-badhusen-2027.html",
+      "title": "Priser och badentré från januari 2027",
+      "prices": true,
+      "caption": "Badentré",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
     }
   ],
   "delsbo-utebad": [
     {
       "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen.html",
       "title": "Priser och sommarkort för utebadet"
+    },
+    {
+      "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen.html",
+      "title": "Sommarkort för utebadet",
+      "prices": true,
+      "caption": "Sommarkort utebadet",
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen/Taxor-och-avgifter-for-badhusen-2027.html",
+      "title": "Sommarkort för utebadet från januari 2027",
+      "prices": true,
+      "caption": "Sommarkort utebadet",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
     }
   ],
   "djupadalsbadet": [
@@ -1050,6 +1238,33 @@
       "rows": "tr",
       "priceColumn": "Pris",
       "priceRows": "^(?:Barn|Vuxen)"
+    },
+    {
+      "url": "https://www.djupadalsbadet.se/priser-och-oppettider/relax.html",
+      "title": "Separat relaxentré",
+      "heading": "Engångsentré",
+      "prices": true,
+      "rows": "tr",
+      "priceColumns": [
+        "Pris",
+        "Lågpris"
+      ],
+      "priceRows": "^(?:Vuxen 18[+](?:$|\\s|[–-])|Barn [03]-[0-9]+ år.*Familjedag)",
+      "requiredPriceRows": 5,
+      "retainLastGoodOnFailure": true
+    }
+  ],
+  "djupadalsbadet-utomhus": [
+    {
+      "url": "https://www.djupadalsbadet.se/priser-och-oppettider/aventyr-motion--utomhusbad.html#h-EngangsentreUtomhusbad",
+      "title": "Entré för utomhusbad",
+      "prices": true,
+      "heading": "Engångsentré Utomhusbad",
+      "rows": "tr",
+      "priceColumn": "Pris",
+      "priceRows": "^(?:Barn|Vuxen)",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
     }
   ],
   "djuronaset": [
@@ -1079,7 +1294,16 @@
   "drottninghogsbadet": [
     {
       "url": "https://helsingborgshem.se/artikel/drottninghogsbadet",
-      "title": "Priser och badentré"
+      "title": "Badentré 2026",
+      "selector": "p:contains(\"Entréavgift (dagsbiljett)\")",
+      "match": "Entréavgift (dagsbiljett)",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Barn 3[-–]17 år|18 år och uppåt): \\d+ kronor$",
+      "requiredPriceRows": 2,
+      "validFrom": "2026-05-01",
+      "validTo": "2026-12-31"
     }
   ],
   "dufweholms-herrgard-rosenbadet": [
@@ -1101,7 +1325,8 @@
       "title": "Priser och badentré",
       "prices": true,
       "heading": "Ordinarie prislista simhallen",
-      "priceColumn": "Vuxna",
+      "priceColumns": ["Barn 0-7 år","Ungdom 8-17 år","Vuxna"],
+      "requiredPriceRows": 3,
       "priceRows": "^Entré, dagbiljett",
       "validTo": "2026-12-31"
     }
@@ -1183,7 +1408,7 @@
       "url": "https://eksjo.se/kultur-och-fritid/idrott-och-motion/simhall",
       "title": "Priser och badentré",
       "prices": true,
-      "selector": "p:has(>br):contains('Bad, engångsbesök')",
+      "selector": "p.normal:has(> strong:contains('Bad, engångsbesök'))",
       "rows": "p",
       "lineBreakRows": true,
       "priceRows": "^(?:Barn|Vuxen|Pensionär)\\b"
@@ -1253,6 +1478,22 @@
       "validTo": "2026-12-31",
       "priceRows": "^(?:Barn|Vuxna|Pensionär)\\b",
       "selector": "table:has(tr:contains('ENKEL ENTRÉ'))"
+    }
+  ],
+  "eriksdalsbadets-utomhusbassanger": [
+    {
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "title": "Sommarkort, 24 maj–29 augusti 2027",
+      "selector": ".section:has(> h2:contains('Sommarkort')):has(> p:contains('24 maj–29 augusti 2027')) .wide-table:has(> h3:contains('Sommarkort för alla våra utomhusbad'))",
+      "match": "Det här sommarkortet gäller på Eriksdalsbadets utebassäng, Järvabadet, Kampementsbadet, Nälstabadet och Vanadisbadet.",
+      "heading": "Sommarkort för alla våra utomhusbad",
+      "rows": "tr",
+      "priceColumn": "Pris",
+      "priceRows": "^(?:Vuxna(?:, reducerat pris)?|Barn och ungdom 4–19 år) –",
+      "prices": true,
+      "validFrom": "2027-05-24",
+      "validTo": "2027-08-29",
+      "requiredPriceRows": 3
     }
   ],
   "eriksdalsbadet": [
@@ -1358,7 +1599,15 @@
   "fellingsbrobadet": [
     {
       "url": "https://www.visitlindesberg.se/se--gora/natur-och-friluftsliv/badplatser/fellingsbrobadet",
-      "title": "Priser och badentré"
+      "title": "Badentré 2026",
+      "selector": "ul:has(> li:contains(\"Barn upp till 7 år\")):has(> li:contains(\"Vuxna\"))",
+      "match": "Ungdom 8 - 18 år och pensionärer",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^(?:Barn upp till 7 år|Ungdom 8|Vuxna\\b)",
+      "requiredPriceRows": 3,
+      "validFrom": "2026-03-31",
+      "validTo": "2026-12-31"
     }
   ],
   "filborna-arena": [
@@ -1588,12 +1837,39 @@
       "caption": "Övriga simhallar och utomhusbassänger"
     }
   ],
+  "mora-hotell-spa": [
+    {
+      "url": "https://morahotell.se/produkt-kategori/spa/#fragor-svar",
+      "title": "Spaentré utan hotellövernattning",
+      "selector": "p:has(strong:contains(\"Kan jag gå på spa om jag inte bor på hotellet?\"))",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "Kostnaden är \\d+ kr/person",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true
+    }
+  ],
   "nalstabadet": [
     {
       "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
       "title": "Priser och badentré",
       "prices": true,
       "caption": "Övriga simhallar och utomhusbassänger"
+    },
+    {
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "title": "Sommarkort, 24 maj–29 augusti 2027",
+      "selector": ".section:has(> h2:contains('Sommarkort')):has(> p:contains('24 maj–29 augusti 2027')) .wide-table:has(> h3:contains('Sommarkort för alla våra utomhusbad'))",
+      "match": "Det här sommarkortet gäller på Eriksdalsbadets utebassäng, Järvabadet, Kampementsbadet, Nälstabadet och Vanadisbadet.",
+      "heading": "Sommarkort för alla våra utomhusbad",
+      "rows": "tr",
+      "priceColumn": "Pris",
+      "priceRows": "^(?:Vuxna(?:, reducerat pris)?|Barn och ungdom 4–19 år) –",
+      "prices": true,
+      "validFrom": "2027-05-24",
+      "validTo": "2027-08-29",
+      "requiredPriceRows": 3
     }
   ],
   "gimo-simhall": [
@@ -1618,7 +1894,8 @@
       "selector": "#svid12_6c7bb61c1851412f92b30a7a",
       "priceColumn": "Pris",
       "rows": "tr",
-      "prices": true
+      "prices": true,
+      "priceRows": "^(?:Barn|Ungdom|Vuxen|Pen(?:s)?ionärer)\\s+\\("
     }
   ],
   "glommerstrask-utebad": [
@@ -1719,6 +1996,19 @@
         "Från 18 år"
       ],
       "priceRows": "^Entrébiljett (?:i kassan|webbköp), 1 besök "
+    },
+    {
+      "url": "https://www.varmdo.se/gustavsbergsbadet/kortpriser.4.4e920ca319618e167edfc01.html#h-Forentrealladagarochoppettider",
+      "title": "Relaxentré för vuxen utan årskort",
+      "selector": "#svid12_11357332199c9013caa3724",
+      "rows": "tr",
+      "match": "Relaxavdelning, 1 besök",
+      "prices": true,
+      "priceColumn": "Från 18 år",
+      "priceRows": "^Utan årskort\\b",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true,
+      "validTo": "2027-01-10"
     }
   ],
   "gustavsvik": [
@@ -1731,6 +2021,17 @@
     {
       "url": "https://gustavsvik.se/camping/utebad/",
       "title": "Priser och badentré"
+    }
+  ],
+  "grasgards-bastu": [
+    {
+      "url": "https://sites.google.com/site/graesgaardsbastu/medlem-badavgift-staed",
+      "title": "Badavgift för tillfällig gäst",
+      "selector": "html:has(head meta[property='og:url'][content='https://sites.google.com/site/graesgaardsbastu/medlem-badavgift-staed']):has(section h1:contains('Medlemskap, badavgifter & städning')):has(section p:contains('Tillfälliga gäster betalar 100 kr för ett bastubad')) section p:contains('Tillfällig gäst 100 kr'):contains('ett besök per år')",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Tillfällig gäst \\d+ kr [(]ett besök per år, vid fler besök krävs medlemskap[)]$",
+      "requiredPriceRows": 1
     }
   ],
   "gusums-simhall": [
@@ -1773,7 +2074,7 @@
   ],
   "hagadal-simhall": [
     {
-      "url": "https://www.hultsfred.se/artikel/simhallens-priser/",
+      "url": "https://www.hultsfred.se/artikel/simhallens-priser/?output=1",
       "title": "Priser och badentré",
       "prices": true,
       "selector": "details.jhse-expand",
@@ -1878,7 +2179,7 @@
       "title": "Priser och badentré",
       "prices": true,
       "caption": "Priser för enkelbad",
-      "priceRows": "^(?:Vuxen|Pensionär|Barn|[12] vuxna?)"
+      "priceRows": "^(?:Vuxen|Pensionär|Barn|[12] vux(?:en|na))"
     }
   ],
   "hallstavik-utomhusbad": [
@@ -1946,7 +2247,29 @@
       "prices": true,
       "heading": "Badpriser 2026",
       "priceColumn": "Ett tillfälle",
-      "priceRows": "^(?:Barn|Vuxen|Pensionär)"
+      "priceRows": "^(?:Barn|Vuxen|Pensionär|Familj:)"
+    },
+    {
+      "url": "https://www.nordmaling.se/aktiv/idrott-motion-och-friluftsliv/idrottsanlaggningar-och-hallar/hammarhallen-sim--och-sporthall/hammarhallens-simhall#h-Badpriser2026",
+      "title": "Hammarhallen: 10-kort 2026",
+      "prices": true,
+      "heading": "Badpriser 2026",
+      "selector": "#svid12_44c9d7e017c842051e0c92",
+      "priceColumn": "10-kort",
+      "priceRows": "^(?:Barn|Vuxen|Pensionär)",
+      "requiredPriceRows": 3,
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://www.nordmaling.se/aktiv/idrott-motion-och-friluftsliv/idrottsanlaggningar-och-hallar/hammarhallen-sim--och-sporthall/hammarhallens-simhall#svid12_44c9d7e017c842051e0c92",
+      "title": "Hammarhallen: terminskort 2026",
+      "prices": true,
+      "heading": "Badpriser 2026",
+      "selector": "#svid12_44c9d7e017c842051e0c92",
+      "priceColumn": "Terminskort",
+      "priceRows": "^(?:Barn|Vuxen|Pensionär|Familj:)",
+      "requiredPriceRows": 4,
+      "validTo": "2026-12-31"
     }
   ],
   "hammenhogsbadet": [
@@ -1975,7 +2298,27 @@
     {
       "url": "https://ostragoinge.se/download/18.2341b7fc19bdfb93f8d80ad/1768999606242/KFS%2060%20-%20Taxa%20f%C3%B6r%20lokalhyra%20entr%C3%A9%20och%20aktivitet%20i%20kommunens%20idrotts-%20och%20fritidsanl%C3%A4ggningar%20-%20r%C3%A4tt%20version.pdf#page=2",
       "title": "Priser och badentré",
-      "format": "pdf"
+      "format": "pdf",
+      "prices": true,
+      "caption": "Dagsbiljett för vuxna (18+)",
+      "validFrom": "2026-01-01",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true,
+      "pdfTable": {
+        "page": 2,
+        "start": "Entré, friluftsbad",
+        "end": "Entré, inomhusbad",
+        "labelX": [
+          73,
+          75
+        ],
+        "amountX": [
+          357,
+          358
+        ],
+        "count": 1,
+        "labels": "^Dagsbiljett$"
+      }
     }
   ],
   "hannabadet": [
@@ -2060,6 +2403,36 @@
         "Knatte 3-6 år"
       ],
       "priceRows": "^1 dag \\("
+    },
+    {
+      "url": "https://hasselaski.se/badpalatset/#:~:text=5-8%20dagar",
+      "title": "Vinter 2026–27: badpass för flera dagar",
+      "prices": true,
+      "selector": "table:has(tr:first-child :contains('Badpass'))",
+      "rows": "tr",
+      "priceColumns": [
+        "Vuxen fr.o.m. 18 år",
+        "Ungdom 7-17 år",
+        "Knatte 3-6 år"
+      ],
+      "priceRows": "^(?:[234] dag|5-8 dagar) \\(",
+      "requiredPriceRows": 12,
+      "retainLastGoodOnFailure": true
+    },
+    {
+      "url": "https://hasselaski.se/badpalatset/#:~:text=S%C3%A4song",
+      "title": "Vinter 2026–27: badpass för säsongen",
+      "prices": true,
+      "selector": "table:has(tr:first-child :contains('Badpass'))",
+      "rows": "tr",
+      "priceColumns": [
+        "Vuxen fr.o.m. 18 år",
+        "Ungdom 7-17 år",
+        "Knatte 3-6 år"
+      ],
+      "priceRows": "^Säsong \\(",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
     }
   ],
   "heby-arena": [
@@ -2074,7 +2447,15 @@
   "hede-camping-utomhusbad": [
     {
       "url": "https://www.hedecamping.com/priser_",
-      "title": "Priser och badentré"
+      "title": "Dagbiljetter för bad och vattenrutsch",
+      "selector": "[class*=\"contentContainer\"]:has(> p:contains(\"Bad & Vattenrutsch priser\"))",
+      "match": "Bad & Vattenrutsch priser",
+      "rows": "p",
+      "audienceHeading": "[data-no-admission-audience-heading]",
+      "audienceLine": "^(?:(?:Vuxen|Barn)\\s+\\d.*år|Familj max \\d vuxna)",
+      "prices": true,
+      "priceRows": "^(?:(?:Vuxen|Barn).* – \\d+\\s*kr\\/dag|Barn 0 [-–] 6 år – Gratis)$",
+      "requiredPriceRows": 3
     }
   ],
   "hede-simhall": [
@@ -2118,6 +2499,15 @@
       "title": "Priser och badentré",
       "prices": true,
       "heading": "Entréavgift"
+    },
+    {
+      "url": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/hemsebadet#h-Rabattkort",
+      "title": "Klippkort och hel-/halvårskort",
+      "prices": true,
+      "heading": "Rabattkort",
+      "priceRows": "^(?:12 bad för|Hel- eller halvårskort för)",
+      "requiredPriceRows": 5,
+      "retainLastGoodOnFailure": true
     }
   ],
   "herrljunga-sportcenter": [
@@ -2148,6 +2538,20 @@
     }
   ],
   "himlabadet": [
+    {
+      "url": "https://himlabadet.se/priser/",
+      "title": "Separat engångsentré till relaxen (18+)",
+      "selector": "html:has(head link[rel=canonical][href=\"https://himlabadet.se/priser/\"]) #relaxinklventyrsbadutebadampmotionssim table",
+      "rows": "tr",
+      "priceColumns": [
+        "Ordinarie pris",
+        "lågpris: mån-fre före kl. 14****"
+      ],
+      "prices": true,
+      "priceRows": "^Engångsentré .+ [–-] [0-9]+ kr$",
+      "requiredPriceRows": 2,
+      "retainLastGoodOnFailure": true
+    },
     {
       "url": "https://himlabadet.se/priser/#ventyrsbadinklutebadampmotionssim",
       "title": "Entré för äventyrsbad",
@@ -2267,12 +2671,28 @@
       "heading": "Priser för äventyrsbadet",
       "priceColumn": "Ordinarie pris",
       "priceRows": "^(?:\\d|Vuxen|Ungdom|Barn)"
+    },
+    {
+      "url": "https://lund.se/hogevall/oppettider-priser-och-kontakt/priser-pa-hogevall#h-Priserformotionssimning",
+      "title": "Priser för motionssimning",
+      "prices": true,
+      "heading": "Priser för motionssimning",
+      "priceColumn": "Vuxen, 18 år och äldre",
+      "labelColumn": "Korttyp",
+      "priceRows": "^Enkelbiljett, (?:vardag|helg)\\b",
+      "requiredPriceRows": 2,
+      "retainLastGoodOnFailure": true
     }
   ],
   "hoglundabadet": [
     {
       "url": "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/hoglundabadet/",
-      "title": "Fri entré och badinformation"
+      "title": "Fri entré och badinformation",
+      "heading": "Om Höglundabadet",
+      "prices": true,
+      "priceRows": "^Pris: Gratis\\.$",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true
     }
   ],
   "holiday-club-are": [
@@ -2290,7 +2710,8 @@
       "url": "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet/priser",
       "title": "Priser och badentré",
       "prices": true,
-      "heading": "Entrépriser för bad"
+      "heading": "Entrépriser för bad",
+      "validTo": "2026-12-31"
     }
   ],
   "hoors-bad-och-sportcentrum": [
@@ -2319,7 +2740,8 @@
       "selector": "#svid12_6c7bb61c1851412f92b30a7a",
       "priceColumn": "Pris",
       "rows": "tr",
-      "prices": true
+      "prices": true,
+      "priceRows": "^(?:Barn|Ungdom|Vuxen|Pen(?:s)?ionärer)\\s+\\("
     }
   ],
   "hortlax-simhall": [
@@ -2385,7 +2807,17 @@
   "huarodsbadet": [
     {
       "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/huarodsbadet.4928.html",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "heading": "Entréavgift",
+      "match": "Huaröds friluftsbad driftas av Huaröds byalag.",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Grupp: \\d+ kronor,|Vuxen: \\d+ kronor,|Ungdom: \\d+ kronor,)",
+      "requiredPriceRows": 3,
+      "terms": "^(?:Betalas med Swish|Samtliga besökare betalar entré|Kommunens säsongskort|Alla barn som ej fyllt 7 år badar fritt)",
+      "validFrom": "2026-04-20",
+      "validTo": "2026-12-31"
     }
   ],
   "huddingehallen": [
@@ -2402,7 +2834,31 @@
       "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen.html",
       "title": "Priser och badentré",
       "prices": true,
-      "caption": "Badentré"
+      "caption": "Badentré",
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen/Taxor-och-avgifter-for-badhusen-2027.html",
+      "title": "Priser och badentré från januari 2027",
+      "prices": true,
+      "caption": "Badentré",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
+    },
+    {
+      "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen.html",
+      "title": "Badentré med relax",
+      "prices": true,
+      "caption": "Badentré med relax",
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen/Taxor-och-avgifter-for-badhusen-2027.html",
+      "title": "Badentré med relax från januari 2027",
+      "prices": true,
+      "caption": "Badentré med relax",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
     }
   ],
   "husbybadet": [
@@ -2435,7 +2891,33 @@
       "prices": true,
       "heading": "Pris per person",
       "priceColumn": "Vuxen 18 +",
-      "priceRows": "^Bad"
+      "priceRows": "^Bad",
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://motenmedborgarportal.malmo.se/welcome-sv/namnder-styrelser/fritidsnamnden/mote-2026-11-24/agenda/prislista-2027-efter-aupdf?downloadMode=open#page=9",
+      "title": "Malmö stads badtaxa från januari 2027",
+      "advertisedAt": "https://motenmedborgarportal.malmo.se/committees/fritidsnamnden/mote-2026-11-24",
+      "format": "pdf",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 1,
+      "heading": "Ordinarie badentré för vuxen 18+",
+      "pdfTable": {
+        "page": 9,
+        "start": "Hylliebadet",
+        "end": "Bad gruppentré",
+        "labelX": [
+          111,
+          113
+        ],
+        "amountX": [
+          266,
+          269
+        ],
+        "labels": "^Entréavgift bad$",
+        "count": 1
+      }
     }
   ],
   "idre-simhall": [
@@ -2445,6 +2927,15 @@
       "prices": true,
       "caption": "Badpriser Idre simhall Nyhet! Köper du något av årskorten så gäller de även i Särna simhall.",
       "priceColumn": "1 gång"
+    },
+    {
+      "url": "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar/idre-simhall.html#svid12_464f1e6517dc281eb1237422",
+      "title": "Helårskort för Idre och Särna simhallar",
+      "prices": true,
+      "caption": "Badpriser Idre simhall Nyhet! Köper du något av årskorten så gäller de även i Särna simhall.",
+      "priceColumn": "Helårskort",
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
     }
   ],
   "iggesunds-badhus": [
@@ -2452,7 +2943,16 @@
       "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen.html",
       "title": "Priser och badentré",
       "prices": true,
-      "caption": "Badentré"
+      "caption": "Badentré",
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://hudiksvall.se/Sidor/Kommun-och-politik/Forfattningssamling---Styrdokument/Taxor-och-avgifter/Taxor-och-avgifter-for-badhusen/Taxor-och-avgifter-for-badhusen-2027.html",
+      "title": "Priser och badentré från januari 2027",
+      "prices": true,
+      "caption": "Badentré",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
     }
   ],
   "iksu-spa": [
@@ -2492,6 +2992,20 @@
     {
       "url": "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/jarvabadet/",
       "title": "Priser och badentré"
+    },
+    {
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "title": "Sommarkort, 24 maj–29 augusti 2027",
+      "selector": ".section:has(> h2:contains('Sommarkort')):has(> p:contains('24 maj–29 augusti 2027')) .wide-table:has(> h3:contains('Sommarkort för alla våra utomhusbad'))",
+      "match": "Det här sommarkortet gäller på Eriksdalsbadets utebassäng, Järvabadet, Kampementsbadet, Nälstabadet och Vanadisbadet.",
+      "heading": "Sommarkort för alla våra utomhusbad",
+      "rows": "tr",
+      "priceColumn": "Pris",
+      "priceRows": "^(?:Vuxna(?:, reducerat pris)?|Barn och ungdom 4–19 år) –",
+      "prices": true,
+      "validFrom": "2027-05-24",
+      "validTo": "2027-08-29",
+      "requiredPriceRows": 3
     }
   ],
   "johannesbergs-slott-spa": [
@@ -2547,12 +3061,10 @@
   ],
   "kallan-hotell-spa": [
     {
-      "url": "https://kallanhotel.com/relax",
-      "title": "Priser och badentré",
-      "prices": true,
-      "heading": "VÅR RELAXAVDELNING",
-      "rows": "p",
-      "priceRows": "^Daggäster är välkomna"
+      "url": "https://www.kallan-hotell.se/spa-relax/",
+      "title": "Daggäster – kontrollera aktuellt pris i bokningen",
+      "selector": "p:contains(\"Daggäster välkomnas vid förbokning\"):contains(\"Öppettider för daggäster\")",
+      "rows": "p"
     }
   ],
   "kallbybadet": [
@@ -2594,12 +3106,32 @@
     {
       "url": "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/kampementsbadet/",
       "title": "Priser och badentré"
+    },
+    {
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "title": "Sommarkort, 24 maj–29 augusti 2027",
+      "selector": ".section:has(> h2:contains('Sommarkort')):has(> p:contains('24 maj–29 augusti 2027')) .wide-table:has(> h3:contains('Sommarkort för alla våra utomhusbad'))",
+      "match": "Det här sommarkortet gäller på Eriksdalsbadets utebassäng, Järvabadet, Kampementsbadet, Nälstabadet och Vanadisbadet.",
+      "heading": "Sommarkort för alla våra utomhusbad",
+      "rows": "tr",
+      "priceColumn": "Pris",
+      "priceRows": "^(?:Vuxna(?:, reducerat pris)?|Barn och ungdom 4–19 år) –",
+      "prices": true,
+      "validFrom": "2027-05-24",
+      "validTo": "2027-08-29",
+      "requiredPriceRows": 3
     }
   ],
   "kangos-utebad": [
     {
       "url": "https://kangos.com/uddens-camping.html",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "html:has(head link[rel=canonical][href=\"https://kangos.com/uddens-camping.html\"]) ul:has(>li:contains(\"Dagkort vuxen\"))",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^Dagkort (?:ungdom t[.]o[.]m 16 år|vuxen) [0-9]+:-$",
+      "requiredPriceRows": 2,
+      "retainLastGoodOnFailure": true
     }
   ],
   "kantarellbadet": [
@@ -2747,7 +3279,7 @@
       "prices": true,
       "heading": "Priser Korsavads simhall",
       "priceColumn": "Entré",
-      "priceRows": "^(?:Barn|Vuxen|Pensionär|Student)"
+      "priceRows": "^(?:Barn|Vuxen|Pensionär|Student|Senior)"
     }
   ],
   "kosta-lodge-poolomrade": [
@@ -2913,6 +3445,19 @@
       "prices": true,
       "priceRows": "^Entré (?:vuxna|övriga): \\d+ kr(?: \\*)?$",
       "terms": "^\\*Gäller barn, ungdom under 18 år, studerande samt pensionärer\\.$"
+    },
+    {
+      "url": "https://www.gotlandsidrottscenter.se/tr%C3%A4na/simhallen-21361321#block_container_84075934",
+      "title": "Klippkort och hel-/halvårskort",
+      "selector": "#block_container_84075934:has(strong:contains(\"Priser\"))",
+      "match": "Välkommen till Kustparksbadet.",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Rabattkort 12 ggr:|Årskort:|Halvårskort:|Familjekort:)",
+      "terms": "^\\*Gäller barn, ungdom under 18 år, studerande samt pensionärer\\.$",
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
     }
   ],
   "lagedammsbadet": [
@@ -2943,6 +3488,8 @@
       "lineBreakRows": true,
       "match": "PRISLISTA BAD:",
       "validTo": "2026-12-18",
+      "prices": true,
+      "priceRows": "^(?:Vuxen:|Pensionär:|Ungdom: upp till 18 år samt studerande:) Terminskort \\d+ kr eller \\d+ kr /gång$",
       "terms": "^(?:Vuxen:|Pensionär:|Ungdom: upp till 18 år samt studerande:) Terminskort \\d+ kr eller \\d+ kr /gång$"
     }
   ],
@@ -2988,6 +3535,19 @@
       ],
       "priceRows": "^Enkelbesök|^Barn under 3 år går in gratis",
       "lineBreakRows": true
+    },
+    {
+      "url": "https://leksand.se/uppleva-och-gora/leksandshallen/simhall#svid12_6e3d8d3718c8ad1173724b0f",
+      "title": "Badkort och klippkort i Leksand",
+      "prices": true,
+      "selector": "#svid12_6e3d8d3718c8ad1173724b0f table:has(tr:first-child > :matches(th,td):contains('Simhall/bad'))",
+      "rows": "tr",
+      "priceColumns": [
+        "Pris vuxen",
+        "Pris 3-18 år"
+      ],
+      "priceRows": "^(?:[369] månader|1 år|Klippkort 12 gånger)\\b",
+      "requiredPriceRows": 9
     }
   ],
   "lidhults-simhall": [
@@ -3308,6 +3868,28 @@
       "selector": ".sv-text-portlet-content:has(> #h-Engangsentre-2)",
       "rows": "#h-Engangsentre-2 ~ p:not(#h-Klippkort12ganger-1 ~ p)",
       "priceRows": "^(?:Barn|Vuxen|Pensionär)"
+    },
+    {
+      "url": "https://www.maserhallen.se/simhall-simskola-och-rehabilitering-multibassang/multibassang/allmanhetens-bad-och-familjebad#h-AllmanhetensbadochFamiljebad",
+      "title": "Multibassängen – ordinarie badentré",
+      "prices": true,
+      "selector": ".sv-text-portlet-content:has(> p:contains(\"Allmänhetens bad i Multibassängen ordinarie pris.\"))",
+      "match": "Allmänhetens bad i Multibassängen ordinarie pris.",
+      "rows": "p:contains(\"Allmänhetens bad i Multibassängen ordinarie pris.\") ~ p",
+      "priceRows": "^(?:Vuxen|Barn/ungdom|Pensionär) ",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
+    },
+    {
+      "url": "https://www.maserhallen.se/infor-besoket/priser#h-Engangsentre-1",
+      "title": "Relaxavdelningen – separat entré",
+      "prices": true,
+      "selector": ".sv-text-portlet-content:has(> #h-Engangsentre-1)",
+      "match": "I entrén ingår tillgång till relax",
+      "rows": "#h-Engangsentre-1 ~ p:not(#h-Klippkort12ganger-0 ~ p)",
+      "priceRows": "^(?:Vuxen|Barn)",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
     }
   ],
   "medley-abybadet": [
@@ -3651,6 +4233,26 @@
       "prices": true
     }
   ],
+  "midgardsbadet-outdoor": [
+    {
+      "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/priser-pa-midgardsbadet.html",
+      "title": "Publicerad badtaxa för inne- och utebad",
+      "prices": true,
+      "heading": "Bad",
+      "rows": "tr,p",
+      "priceColumns": [
+        "Reducerat pris*",
+        "Vuxen",
+        "Familj**"
+      ],
+      "priceRows": "^Enkelbiljett \\(",
+      "terms": "^\\*\\*?(?:Gäller barn|Biljetter och kort för familj)",
+      "selector": "html:has(head link[rel=canonical][href='/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/priser-pa-midgardsbadet.html']) main:has(h1:contains('Priser på Midgårdsbadet'))",
+      "match": "Alla som besöker vårt inne- eller utebad måste betala entréavgift.",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
+    }
+  ],
   "midgardsbadet": [
     {
       "url": "https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/priser-pa-midgardsbadet.html",
@@ -3949,6 +4551,19 @@
       "priceRows": "^(?:Familj|Minifamilj|Bad)\\b"
     }
   ],
+  "norrstrandspoolen": [
+    {
+      "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/norrstrands-pool--camping/priser/",
+      "title": "Badentré för sommarsäsongen 2026",
+      "prices": true,
+      "selector": "#mainbody > p:has(>br):contains('Badpriser'):contains('Entré vuxen')",
+      "rows": "p",
+      "lineBreakRows": true,
+      "requiredPriceRows": 3,
+      "priceRows": "^(?:Entré vuxen|Entré ungdom|Barn)",
+      "validTo": "2026-12-31"
+    }
+  ],
   "norrtalje-badhus": [
     {
       "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/norrtalje-badhus/priser-pa-norrtalje-badhus/",
@@ -4081,6 +4696,34 @@
       "title": "Fullständig badprislista"
     }
   ],
+  "orkelljunga-simhall": [
+    {
+      "url": "https://www.simmotionbowling.se/simhall-2/",
+      "title": "Badentré 2026",
+      "selector": "html:has(p:contains(\"Våra priser Bad\"):contains(\"2026\")) table:has(td:contains(\"Vuxen 16 år\")):has(td:contains(\"Pensionär fyllt 65 år\"))",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^(?:Vuxen 16 år|Pensionär fyllt 65 år|Barn 1-15 år|Barn under 1 år)",
+      "requiredPriceRows": 4,
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    }
+  ],
+  "ormobadet": [
+    {
+      "url": "https://www.laget.se/KongaSK/Page/259486",
+      "title": "Badentré 2026",
+      "selector": ".box:has(> .box__heading:contains(\"Örmobadet\")) > .customContent",
+      "match": "Öppettider 2026",
+      "rows": ".customContent",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:0[-–]15 år Gratis|Fr[.]o[.]m[.] 16 år \\d+ kr|Säsongskort \\d+ kr)$",
+      "requiredPriceRows": 3,
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    }
+  ],
   "ornahallens-halsocenter": [
     {
       "url": "https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter/priser",
@@ -4089,6 +4732,16 @@
       "heading": "Simhall",
       "rows": "tr",
       "priceRows": "^Enkel entré (?:vuxen|\\d)"
+    },
+    {
+      "url": "https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter/priser#svid12_400db282187fe7ade1926e",
+      "title": "Simhallens 11-kort och årskort",
+      "selector": "#svid12_400db282187fe7ade1926e, #svid12_400db282187fe7ade19272",
+      "rows": "tr,p",
+      "prices": true,
+      "priceRows": "^(?:11-kort|Årskort)",
+      "requiredPriceRows": 4,
+      "terms": "^\\*\\* Årskort familj gäller för två vuxna och 3 barn[.] Eller en vuxen och fyra barn[.] Barn räknas upp till det år barnet fyller 19 år[.]$"
     }
   ],
   "orsa-simhall": [
@@ -4248,13 +4901,59 @@
         "Barn 4–11",
         "Barn 0–3"
       ],
-      "priceRows": "^Bad\\b"
+      "priceRows": "^Bad\\b",
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://motenmedborgarportal.malmo.se/welcome-sv/namnder-styrelser/fritidsnamnden/mote-2026-11-24/agenda/prislista-2027-efter-aupdf?downloadMode=download#page=10",
+      "title": "Malmö stads badtaxa från januari 2027",
+      "advertisedAt": "https://motenmedborgarportal.malmo.se/committees/fritidsnamnden/mote-2026-11-24",
+      "format": "pdf",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 1,
+      "heading": "Ordinarie badentré för vuxen 18+",
+      "pdfTable": {
+        "page": 10,
+        "start": "Oxievångsbadet",
+        "end": "Gruppentré bad",
+        "labelX": [
+          111,
+          113
+        ],
+        "amountX": [
+          298,
+          301
+        ],
+        "labels": "^Bad$",
+        "count": 1
+      }
     }
   ],
   "pajala-badhus": [
     {
       "url": "https://www.pajala.se/fritid-och-kultur/idrott-och-motion/pajala-badhus/",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "html:has(head link[rel=canonical][href=\"https://www.pajala.se/fritid-och-kultur/idrott-och-motion/pajala-badhus/\"]) table.table.table-bordered:has(th:contains(Enkel))",
+      "rows": "tr",
+      "priceColumn": "Enkel",
+      "labelColumn": "Ålder",
+      "prices": true,
+      "priceRows": "^(?:Barn under 7 år|Ungdom|Vuxen|Pensionär) [(]Enkel[)] [–-] [0-9]+ kr$",
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
+    },
+    {
+      "url": "https://www.pajala.se/fritid-och-kultur/idrott-och-motion/pajala-badhus/#article",
+      "title": "Badkort på Pajala badhus",
+      "selector": "html:has(head link[rel=canonical][href=\"https://www.pajala.se/fritid-och-kultur/idrott-och-motion/pajala-badhus/\"]) #article table.table.table-bordered:has(th:contains(Enkel))",
+      "rows": "tr",
+      "priceColumns": ["10-kort", "12 mån"],
+      "labelColumn": "Ålder",
+      "prices": true,
+      "priceRows": "^(?:Barn under 7 år|Ungdom|Vuxen|Pensionär) [(](?:10-kort|12 mån)[)] [–-] [0-9]+ kr$",
+      "requiredPriceRows": 7,
+      "retainLastGoodOnFailure": true
     }
   ],
   "paradiset-ornskoldsvik": [
@@ -4274,7 +4973,7 @@
       "prices": true,
       "caption": "Engångsentré bad",
       "rows": "tr",
-      "priceRows": "^(?:Barn|Ungdom|Vuxen|Pensionär|Familj)\\b"
+      "priceRows": "^(?:Barn|Ungdom|Vuxen|Pensionär|Familj|Minifamilj)\\b"
     }
   ],
   "pepparrotsbadet": [
@@ -4293,6 +4992,17 @@
       "selector": ".sv-text-portlet-content:has(> #h-Enkelbiljett-0)",
       "heading": "Enkelbiljett",
       "rows": "li"
+    },
+    {
+      "url": "https://enkoping.se/underwebbar/pepparrotsbadet/biljetter-och-priser.html#h-Enkelbiljett-1",
+      "title": "Separat relaxentré – 2026",
+      "prices": true,
+      "selector": ".sv-text-portlet-content:has(> #h-Enkelbiljett-1)",
+      "rows": "#h-Enkelbiljett-1 + ul > li",
+      "priceRows": "^(?:(?:Barn 4[–-]11 år|Ungdom 12[–-]17 år) i vuxens sällskap|Från 18 år|Pensionär och personer med funktionsnedsättning):",
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true,
+      "validTo": "2026-12-31"
     }
   ],
   "pilangsbadet": [
@@ -4379,7 +5089,13 @@
   "ramundbergets-fjallgard-pool": [
     {
       "url": "https://www.ramundberget.se/sv/boende/ramundbergets-fjallgard/pool-gym-och-bastu",
-      "title": "Priser och badentré"
+      "title": "Kombinerad entré till pool och gym",
+      "selector": "main:has(p:contains(\"Pris entré pool och gym\"))",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^(?:Vuxen|Barn) \\d+ SEK$",
+      "requiredPriceRows": 2,
+      "retainLastGoodOnFailure": true
     }
   ],
   "ranea-badhus": [
@@ -4468,7 +5184,15 @@
   "rorholmsbadet": [
     {
       "url": "https://www.rorholmsbadet.se/services/pool/",
-      "title": "Dagspass och badentré"
+      "title": "Dagspass och badentré",
+      "selector": "p:contains(\"Priser dagspass\")",
+      "match": "Priser dagspass:",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^•\\s*(?:13\\+ år: \\d+ kr|Familj, 4 personer: \\d+ kr)$",
+      "requiredPriceRows": 2,
+      "retainLastGoodOnFailure": true
     }
   ],
   "rosengardsbadet": [
@@ -4603,6 +5327,16 @@
       "selector": "table:has(caption:contains(Badpriser Särna simhall))",
       "rows": "tr",
       "priceColumn": "1 gång"
+    },
+    {
+      "url": "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar/sarna-simhall.html#svid12_166aa05167c62dff5df0c44",
+      "title": "Helårskort för Idre och Särna simhallar",
+      "prices": true,
+      "selector": "table:has(caption:contains(Badpriser Särna simhall))",
+      "rows": "tr",
+      "priceColumn": "Helårskort",
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
     }
   ],
   "satra-brunn-spa": [
@@ -4659,7 +5393,14 @@
   "segevangsbadet": [
     {
       "url": "https://www.skran.se/sida/?ID=281670",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "table:has(td:contains(\"Vuxen (18 o äldre)\"))",
+      "match": "Vuxen (18 o äldre)",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^(?:Vuxen \\(18 o äldre\\)|Ungdom 12[-–]17 år|Barn 4[-–]11 år) [-–] \\d+ kr$",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
     }
   ],
   "sigtuna-fritidscenter": [
@@ -4681,13 +5422,27 @@
   "sikfors-utomhuspool": [
     {
       "url": "https://www.destinationsikfors.se/aktiviteter-i-pitea-sikfors-norrbotten/pool/",
-      "title": "Badentré och besöksregler"
+      "title": "Fri badentré",
+      "selector": ".wpb_wrapper:has(> p:contains(\"Det är gratis att bada hos oss.\"))",
+      "match": "tempererade utomhuspool",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Det är gratis att bada hos oss\\.",
+      "terms": "^(?:Toalett finns|OBS! Duscharna|Husdjur är inte tillåtna|Välkommen att bada)",
+      "requiredPriceRows": 1
     }
   ],
   "siljansnas-hotell-pool": [
     {
       "url": "https://siljansnashotell.se/om-oss/",
-      "title": "Dagspass för pool och gym"
+      "title": "Dagspass för pool och gym",
+      "selector": "p:contains(\"Dagspass pool / gym\")",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^Dagspass pool / gym \\d+:-$",
+      "requiredPriceRows": 1,
+      "validTo": "2026-12-31"
     }
   ],
   "simhallsbadet-malmo": [
@@ -4794,6 +5549,18 @@
       "priceRows": "^Entr[éè] (?:Vuxen|Rabatterad|Ungdom|Barn)"
     }
   ],
+  "skonhetsfabriken-the-treat": [
+    {
+      "url": "https://skonhetsfabriken.se/spa",
+      "title": "Spaentré utan paket",
+      "heading": "Priser",
+      "rows": "h3",
+      "prices": true,
+      "priceRows": "^(?:Måndag-Torsdag|Fredag-Söndag)",
+      "requiredPriceRows": 2,
+      "retainLastGoodOnFailure": true
+    }
+  ],
   "skonviks-varmbad": [
     {
       "url": "https://sater.se/gora-uppleva/idrott-motion-bad-och-fritid/sim-och-sporthall-skonvikshallen/skonviks-varmbad/",
@@ -4816,14 +5583,30 @@
   ],
   "skrea-camping-pool": [
     {
-      "url": "https://www.skreacamping.se/Erbjudande/poolen",
-      "title": "Priser och badentré"
+      "url": "https://www.skreacamping.se/Braattveta",
+      "title": "Dagsentré till poolen",
+      "selector": "p:contains(\"Dagsentré:\"):contains(\"Säsongsband:\")",
+      "match": "Alla som vistas inom poolområdet måste ha ett giltigt poolband.",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^Dagsentré:\\s*\\d+\\s*kr per person och dag$",
+      "terms": "^Alla som vistas",
+      "requiredPriceRows": 1
     }
   ],
   "skultunabadet": [
     {
       "url": "https://www.vasteras.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad-badhus-och-simning/badanlaggningar/skultunabadet.html",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré 2026",
+      "selector": "main .sv-text-portlet-content:has(h3#h-Entreavgifter)",
+      "heading": "Entréavgifter",
+      "editionHeading": "^Öppettider (20\\d{2})$",
+      "rows": "li,p",
+      "prices": true,
+      "validTo": "2026-12-31",
+      "priceRows": "^(?:0\\s*-\\s*4 år: gratis|5 år och uppåt: \\d+ kronor(?: \\(10-kort kostar \\d+ kr\\))?)$",
+      "terms": "^(?:Vi tar Swish och kort men inte kontanter|Åldersgränsen för badet är 12 år utan sällskap av vuxen\\.)$"
     }
   ],
   "skytteholm-nordic-spa": [
@@ -4853,7 +5636,12 @@
   "smadalaro-gard-spa": [
     {
       "url": "https://www.smadalarogard.se/spa/dagspa/",
-      "title": "Priser och dagspaentré"
+      "title": "Dagspa för externa gäster – 3 timmar eller 90 minuter",
+      "prices": true,
+      "selector": ".content-block__inner:has(h2:contains(\"Dagspa - kortare besök\"))",
+      "rows": "p",
+      "priceRows": "^Extern gäst:",
+      "requiredPriceRows": 2
     },
     {
       "url": "https://sabis.goactivebooking.com/service-categories/15",
@@ -4896,6 +5684,19 @@
       "rows": "tr",
       "validFrom": "2025-07-01",
       "priceRows": "^(?:Barn|Ungdom|Student|Vuxen|Senior|Sjuk)\\b"
+    }
+  ],
+  "sonjas-camping-pool": [
+    {
+      "url": "https://sonjascamping.se/pool/",
+      "title": "Badentré 2026",
+      "heading": "Prislista",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^(?:Familj 2 vuxna \\+ max 3 barn per dag|1 vuxen person per dag|1 barn per dag under 15 år) - \\d+:-$",
+      "requiredPriceRows": 3,
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
     }
   ],
   "sorredsbadet": [
@@ -5116,6 +5917,20 @@
     {
       "url": "https://www.kalix.se/Uppleva/Strandangsbadet/Strandangsbadet/",
       "title": "Badkort och villkor för tillträde"
+    },
+    {
+      "url": "https://www.kalix.se/Uppleva/Friluftsliv-motion-och-idrott/Idrottsanlaggningar-och-bad/Avgifter/",
+      "title": "Dagkort 2026 – Strandängsbadet",
+      "selector": "[id=\"coll-SÄB\"] p:contains(\"Dagkort\")",
+      "rows": "p",
+      "lineBreakRows": true,
+      "audienceHeading": "strong",
+      "audienceLine": "^(?:Barn/ungdom 7-19 år|Vuxna|Pensionärer):$",
+      "prices": true,
+      "priceRows": "^(?:Barn/ungdom 7-19 år|Vuxna|Pensionärer):\\s*[-–]\\s*Dagkort\\s*[-–]\\s*\\d+ kronor[.]$",
+      "requiredPriceRows": 3,
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
     }
   ],
   "strandbadet-karlskoga": [
@@ -5138,6 +5953,30 @@
     {
       "url": "https://nybro.se/uppleva-gora/idrott-motion/sport-och-fritidsanlaggningar/badanlaggningar/varmvattenbassang/",
       "title": "Bokning och taxor för varmvattenbassängen"
+    },
+    {
+      "url": "https://nybro.se/wp-content/uploads/2025/12/Taxa-for-kommunala-sport-och-fritidsanlaggningar-i-Nybro-kommun-2026.pdf#page=6",
+      "title": "2026 års hyrestaxa – hela bassängen (kr per timme/tillfälle)",
+      "format": "pdf",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31",
+      "advertisedAt": "https://nybro.se/kommun-politik/ekonomi-budget/taxor-avgifter/",
+      "heading": "Strandvägens varmvattenbassäng – hyra av hela bassängen",
+      "pdfTable": {
+        "page": 6,
+        "start": "Strandvägens varmvattenbassäng",
+        "end": "Övrigt",
+        "labels": "^(Förening|Privatperson eller företag|Kund från annan kommun)$",
+        "labelX": [
+          65,
+          70
+        ],
+        "amountX": [
+          547,
+          550
+        ],
+        "count": 3
+      }
     }
   ],
   "streteredsbadet": [
@@ -5157,10 +5996,29 @@
       "title": "Priser och badentré"
     }
   ],
+  "strand-hotel-visby-relax": [
+    {
+      "url": "https://www.strandhotel.se/relax/",
+      "title": "Relaxentré utan övernattning",
+      "prices": true,
+      "selector": "html:has(head link[rel=canonical][href='https://www.strandhotel.se/relax/']) p:contains('Du som inte övernattar på hotellet')",
+      "rows": "p",
+      "priceRows": "^Du som inte övernattar på hotellet",
+      "requiredPriceRows": 1
+    }
+  ],
   "stromstad-flow-spa": [
     {
       "url": "https://stromstadspa.se/paket/dagspa",
-      "title": "Dagspa och badentré"
+      "title": "Dagspa och badentré",
+      "selector": "html:has(head link[rel=canonical][href=\"https://stromstadspa.se/paket/dagspa\"]) main section.block--section-258925",
+      "match": "Entré till Flow Spa",
+      "heading": "Dagspa",
+      "rows": "h4,p",
+      "prices": true,
+      "priceRows": "^\\d+ kr\\s*/\\s*person$",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true
     }
   ],
   "stromstads-badanstalt": [
@@ -5283,6 +6141,19 @@
       "title": "Biljetter och priser"
     }
   ],
+  "svedala-friluftsbad": [
+    {
+      "url": "https://www.svedala.se/uppleva/kultur-och-fritid/idrott-motion-och-friluftsliv/friluftsliv-och-motion/badplatser/svedala-friluftsbad/avgifter-svedala-friluftsbad/",
+      "title": "Säsongsentré 2027: Svedala friluftsbad",
+      "heading": "Avgifter bad 2027",
+      "prices": true,
+      "rows": "li",
+      "priceRows": "^Entré (?:vuxen:|barn(?::| \\(3–17 år\\):))",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 2
+    }
+  ],
   "svegsbadet": [
     {
       "url": "https://www.herjedalen.se/uppleva-och-gora/idrott-badhus-och-motion/badhus-och-simhallar/svegsbadet.html",
@@ -5312,6 +6183,16 @@
       "selector": "#priser .page-component-center-open-hours-item:has(.list-item-accordion:contains(Entréavgift))",
       "rows": ".page-component-center-open-hours-info li",
       "priceRows": "^(?:Vuxen|Barn/student|Senior|Familje?entré)"
+    },
+    {
+      "url": "https://www.actic.se/hitta-gym/gym-i-sodertalje/stockholm-sodertalje-sydpoolen/bad/#:~:text=Klippkort%2010%20g%C3%A5nger%20vuxen",
+      "title": "Klippkort för tio besök på Sydpoolen",
+      "prices": true,
+      "selector": "#priser .page-component-center-open-hours-item:has(.list-item-accordion:contains(Entréavgift))",
+      "rows": ".page-component-center-open-hours-info li",
+      "priceRows": "^Klippkort 10 gånger (?:vuxen|barn) ",
+      "requiredPriceRows": 2,
+      "retainLastGoodOnFailure": true
     }
   ],
   "sysslebacksbadet": [
@@ -5328,7 +6209,15 @@
   "tangabadet": [
     {
       "url": "https://www.tangahed.se/aktiviteter/pool/",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "p:contains(\"Entrén kostar\")",
+      "match": "bosatta i Vårgårda kommun",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^Entrén kostar \\d+\\s*kr/person",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true
     }
   ],
   "tanumstrand-spa-horisont": [
@@ -5376,6 +6265,8 @@
       "rows": "li",
       "lineBreakRows": true,
       "prices": true,
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true,
       "priceRows": "^(?:Måndag[ -]+torsdag|Fredag[ -]+lördag|Söndag):\\s*\\d+ kr\\s*/\\s*person$"
     }
   ],
@@ -5408,7 +6299,31 @@
       "selector": "table:has(th:contains(Enkel)):has(td:first-child:contains('Bad & Gym'))",
       "rows": "tbody > tr:not(tr:has(> td:first-child:contains('Bad & Gym')) ~ tr)",
       "priceColumn": "Enkel",
-      "priceRows": "^(?:Vuxen|Pensionär|Student|Ungdom|Barn)"
+      "priceRows": "^(?:Vuxen|Pensionär|Student|Ungdom|Barn)",
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://www.timra.se/download/18.7648ebea1a1f5ddcf6936c/1796242686895/Taxa%20f%C3%B6r%20fritid%20i%20Timr%C3%A5%20kommun%2C%20g%C3%A4ller%20fr%C3%A5n%202027-01-01.pdf#page=2",
+      "title": "Kommunens taxa för badentré 2027",
+      "format": "pdf",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "requiredPriceRows": 6,
+      "pdfTable": {
+        "page": 2,
+        "start": "Bad Enkel",
+        "end": "Bad 12 Klippkort",
+        "labelX": [
+          84,
+          98
+        ],
+        "amountX": [
+          306,
+          332
+        ],
+        "labels": "^(?:Vuxen 18[+]|Ungdom 12-17 år|Barn [03]-[12][12]? år|Pensionär 65[+]|Student 18[+])$",
+        "count": 6
+      }
     }
   ],
   "tobisviksbadet": [
@@ -5430,7 +6345,12 @@
   "toftabadet": [
     {
       "url": "https://www.engelholm.se/uppleva-och-gora/bad/inomhusbad-och-vejbybadet.html#svid10_26a3fd58195b8a67f171daf",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "#svid12_26a3fd58195b8a67f171db1 h3#h-Entrepriser-0 + ul",
+      "rows": "li",
+      "prices": true,
+      "requiredPriceRows": 4,
+      "priceRows": "^\\d+:-\\s+(?:Vuxen|Ungdom|Barn)\\b"
     }
   ],
   "toftagarden-pool": [
@@ -5548,14 +6468,49 @@
       "rows": "p,li",
       "lineBreakRows": true,
       "audienceHeading": "h3",
-      "priceRows": "^(?:Barn|Ungdom|Vuxen|Familj|Pensionärsbad).* – Enkelbiljett:"
+      "priceRows": "^(?:Barn|Ungdom|Vuxen|Familj|Pensionärsbad).* – Enkelbiljett:",
+      "validTo": "2026-12-31"
     }
   ],
   "trollabadet": [
     {
       "url": "https://ostragoinge.se/download/18.2341b7fc19bdfb93f8d80ad/1768999606242/KFS%2060%20-%20Taxa%20f%C3%B6r%20lokalhyra%20entr%C3%A9%20och%20aktivitet%20i%20kommunens%20idrotts-%20och%20fritidsanl%C3%A4ggningar%20-%20r%C3%A4tt%20version.pdf#page=2",
       "title": "Priser och badentré",
-      "format": "pdf"
+      "format": "pdf",
+      "prices": true,
+      "caption": "Dagsbiljett för vuxna (18+)",
+      "validFrom": "2026-01-01",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true,
+      "pdfTable": {
+        "page": 2,
+        "start": "Entré, friluftsbad",
+        "end": "Entré, inomhusbad",
+        "labelX": [
+          73,
+          75
+        ],
+        "amountX": [
+          357,
+          358
+        ],
+        "count": 1,
+        "labels": "^Dagsbiljett$"
+      }
+    }
+  ],
+  "vattenlekpark-grodis": [
+    {
+      "url": "https://www.bjorkbacken.se/sv/vattenlekpark-grodis-i-vimmerby",
+      "title": "Heldagsbad 2026",
+      "selector": "main p:has(strong:contains(\"Heldagsbad\"))",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Under 2 år:|2 år och uppåt:|Pensionär:|4–5 personer:)",
+      "requiredPriceRows": 4,
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
     }
   ],
   "willow-noory-spa": [
@@ -5655,6 +6610,42 @@
       "priceRows": "^(?:Vuxen|Ungdom|Pensionär)"
     }
   ],
+  "karlskrona-simhall": [
+    {
+      "url": "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/priser/",
+      "title": "Badentré",
+      "heading": "Bad i simhallen",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^(?:Vuxen: |Barn mellan 0 och 3 år: Gratis|Barn och ungdomar 4\\s*[-–]\\s*20 år: |Studerande med studerandelegitimation/pensionär: )",
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
+    }
+  ],
+  "rodeby-simhall": [
+    {
+      "url": "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/priser/",
+      "title": "Badentré",
+      "heading": "Bad",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^(?:Vuxen: |Barn mellan 0 och 3 år: Gratis|Barn och ungdomar 4\\s*[-–]\\s*20 år: |Studerande med studerandelegitimation/pensionär: )",
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
+    }
+  ],
+  "rodeby-utebad": [
+    {
+      "url": "https://www.karlskrona.se/kultur-fritid-och-turism/idrott-och-motion/simhallar-och-utebad/priser/",
+      "title": "Badentré",
+      "heading": "Bad",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^(?:Vuxen: |Barn mellan 0 och 3 år: Gratis|Barn och ungdomar 4\\s*[-–]\\s*20 år: |Studerande med studerandelegitimation/pensionär: )",
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
+    }
+  ],
   "vaggabadet": [
     {
       "url": "https://vaggabadet.karlshamn.se/aktiviteter/bad-motionssim/priser-bad/",
@@ -5748,7 +6739,14 @@
   "valkebobadet": [
     {
       "url": "https://www.valkebobadet.se/Priser",
-      "title": "Priser för badentré och medlemskap"
+      "title": "Badentré 2026",
+      "selector": "html:has(.breadcrumbs_item.current:contains(\"Priser 2026\")) .sc_price_item:has(h6:contains(\"Entré\"))",
+      "rows": ".sc_price_item_info",
+      "prices": true,
+      "priceRows": "^Entré (?:vuxen|barn/ungdom|senior)",
+      "requiredPriceRows": 3,
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
     }
   ],
   "vallabadet": [
@@ -5866,12 +6864,34 @@
     {
       "url": "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/vanadisbadet/",
       "title": "Priser och badentré"
+    },
+    {
+      "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
+      "title": "Sommarkort, 24 maj–29 augusti 2027",
+      "selector": ".section:has(> h2:contains('Sommarkort')):has(> p:contains('24 maj–29 augusti 2027')) .wide-table:has(> h3:contains('Sommarkort för alla våra utomhusbad'))",
+      "match": "Det här sommarkortet gäller på Eriksdalsbadets utebassäng, Järvabadet, Kampementsbadet, Nälstabadet och Vanadisbadet.",
+      "heading": "Sommarkort för alla våra utomhusbad",
+      "rows": "tr",
+      "priceColumn": "Pris",
+      "priceRows": "^(?:Vuxna(?:, reducerat pris)?|Barn och ungdom 4–19 år) –",
+      "prices": true,
+      "validFrom": "2027-05-24",
+      "validTo": "2027-08-29",
+      "requiredPriceRows": 3
     }
   ],
   "vannasbadet": [
     {
       "url": "https://www.visitvannas.se/sv/oppettider-priser-vannasbadet",
-      "title": "Priser och förköp av badentré"
+      "title": "Dagsentré 2026",
+      "selector": "html:has(h1:contains(\"Priser entré 2026\")) .cms-text-content:has(> h2:contains(\"Dagsentré\"))",
+      "heading": "Dagsentré",
+      "rows": "p:nth-of-type(-n+6)",
+      "prices": true,
+      "priceRows": "^(?:0[-–]4 år Gratis|5[-–]17 år \\d+ sek|Vuxen \\d+ sek|Familj \\(2 vuxna \\+ 3 barn\\) \\d+ sek|Senior \\(65\\+\\) \\d+ sek)$",
+      "requiredPriceRows": 5,
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
     }
   ],
   "vanningen": [
@@ -5962,8 +6982,16 @@
   ],
   "varnamobadet": [
     {
-      "url": "https://varnamobadet.se/priser/",
-      "title": "Entrépriser för utebadet"
+      "url": "https://www.varnamoss.se/sida/?ID=216204",
+      "title": "Entrépriser för utebadet (2026)",
+      "selector": ".sa-paragraph__body:has(> div:contains(\"Assistent/ledsagare: gratis\"))",
+      "rows": ".sa-paragraph__body > div:nth-child(-n+7)",
+      "prices": true,
+      "requiredPriceRows": 5,
+      "priceRows": "^(?:Vuxen|Barn|Pensionär|Assistent/ledsagare)",
+      "terms": "^Funktionshindrad",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
     }
   ],
   "vastertorps-simhall": [
@@ -6020,7 +7048,12 @@
       "url": "https://aquabarn.se/oppetbad/",
       "title": "Priser för Öppet bad",
       "heading": "Pris",
-      "prices": true
+      "prices": true,
+      "selector": ".et_pb_text_inner:has(> :header:contains(\"Pris\"))",
+      "lineBreakRows": true,
+      "requiredPriceRows": 2,
+      "priceRows": "^(?:1 vuxen \\+ 1 barn|Extra vuxen):",
+      "retainLastGoodOnFailure": true
     }
   ],
   "vattenpalatset-monsteras": [
@@ -6119,7 +7152,12 @@
   "vejbybadet": [
     {
       "url": "https://www.engelholm.se/uppleva-och-gora/bad/inomhusbad-och-vejbybadet.html#svid10_26a3fd58195b8a67f171ee1",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "#svid12_26a3fd58195b8a67f17382d h3#h-Entrepriser + ul",
+      "rows": "li",
+      "prices": true,
+      "requiredPriceRows": 4,
+      "priceRows": "^\\d+:-\\s+(?:Vuxen|Ungdom|Barn)\\b"
     }
   ],
   "vendelbadet": [
@@ -6182,6 +7220,17 @@
       "rows": "p,li",
       "lineBreakRows": true,
       "priceRows": "^(?:Barn|Vuxen|Pensionär)"
+    },
+    {
+      "url": "https://solvesborg.se/uppleva-och-gora/friluftsliv/badplatser/simhall-badhus.html#h-Priserentreavgift",
+      "title": "10-kort för Victoriabadet",
+      "prices": true,
+      "heading": "Priser, entréavgift",
+      "rows": "p,li",
+      "lineBreakRows": true,
+      "priceRows": "^10-kort (?:Barn|Vuxen|Pensionär) ",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
     }
   ],
   "vilanbadet": [
@@ -6192,6 +7241,23 @@
       "caption": "Priser entré endagars",
       "rows": "tr",
       "priceRows": "^(?:[0-9]|Vuxen|Pensionär|Familj)"
+    },
+    {
+      "url": "https://www.skara.se/vilansfritidsomrade/badhus/priser.1401.html",
+      "title": "Bastu Aufguss",
+      "prices": true,
+      "caption": "Priser entré endagars",
+      "rows": "tr",
+      "priceRows": "^Aufguss"
+    },
+    {
+      "url": "https://www.skara.se/vilansfritidsomrade/nyheter/nyhetsarkiv/jullovpavilanbadet.4602.html",
+      "title": "Jullovets entréerbjudande",
+      "selector": "main",
+      "rows": "p",
+      "terms": "^Alla barn och ungdomar mellan 3 och 15 år får halva priset på engångsentrén under hela jullovet[.]$",
+      "validFrom": "2026-12-23",
+      "validTo": "2027-01-10"
     }
   ],
   "vilanbadet-utomhusbad": [
@@ -6223,13 +7289,26 @@
   "vindelns-simhall": [
     {
       "url": "https://www.vindeln.se/uppleva-och-gora/idrottsanlaggningar/simhall",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "main p:contains(\"Ungdom 1-15 år\"):contains(\"Pensionär\")",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Ungdom 1-15 år|Vuxna|Pensionär): \\d+ (?:kr|kronor)[.]?$",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
     }
   ],
   "vingakersbadet": [
     {
       "url": "https://vingaker.se/kultur--fritid/vingakersbadet",
-      "title": "Priser och badentré"
+      "title": "Kommunens prislista (badet är stängt)",
+      "heading": "Dagsbiljett",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^(?:Vuxen|Ungdom|Barn|Senior)",
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
     }
   ],
   "virda-bad-och-sportcenter": [
@@ -6668,6 +7747,17 @@
       "terms": "^Dagspa och (?:lunch|3-rätters middag|4-rätters middag|eftermiddagsbjudning) \\d{3,4},-/p \\("
     }
   ],
+  "kallis-helsingborg": [
+    {
+      "url": "https://helsingborg.se/uppleva-och-gora/kallbadhus/kallis-helsingborgs-kallbadhus/",
+      "title": "Dagskort och entréregler",
+      "heading": "Priser",
+      "priceRows": "^Dagskort:",
+      "prices": true,
+      "lineBreakRows": true,
+      "terms": "^Barn under (?:13|16) år"
+    }
+  ],
   "palsjobaden": [
     {
       "url": "https://helsingborg.se/uppleva-och-gora/kallbadhus/palsjobaden/",
@@ -6695,6 +7785,402 @@
       "priceRows": "^Ungdom och vuxen [0-9]+:-$",
       "prices": true,
       "lineBreakRows": true
+    }
+  ],
+  "viitalize-spa-ulriksdal": [
+    {
+      "url": "https://www.viitalize.se/",
+      "title": "Priser för Spa & Gym Entré",
+      "selector": "html:has(head link[rel=canonical][href=\"https://www.viitalize.se/\"]) .uvc-heading:has(> .uvc-main-heading > h2:contains(\"Opening Hours and Prices\")) > .uvc-sub-heading",
+      "match": "Priser för Spa & Gym Entré",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^(?:Måndag[\\s–-]+Torsdag|Fredag[\\s–-]+Söndag) \\d+ sek$"
+    }
+  ],
+  "jarvsobaden-spa": [
+    {
+      "url": "https://www.jarvsobaden.se/spa/",
+      "title": "Dagspa för icke boende",
+      "prices": true,
+      "selector": "[data-id=\"dec99e3\"]",
+      "match": "Spapaket för icke boende",
+      "rows": "h4,p",
+      "priceRows": "^Spapaket för icke boende: \\d+:-$",
+      "terms": "^Vänligen ring eller mejla oss för att boka vårt spa[.]$"
+    }
+  ],
+  "akerblads-spa": [
+    {
+      "url": "https://akerblads.se/spa/spa-paket-utan-logi/",
+      "title": "Spaentré utan logi",
+      "selector": "main:has(h1:contains(\"Spa-paket utan logi\")) h3:contains(\"Entré till Spa\") + p + p + ul",
+      "rows": "li",
+      "prices": true,
+      "swedishBarePricePerPerson": true,
+      "priceRows": "^(?:måndag-fredag \\d+:-/person|lördag & söndag \\d+:-/person|röda dagar \\d+:-/person|\\d+:-/barn upp till 15år[.])$",
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
+    }
+  ],
+  "smogens-hafvsbad": [
+    {
+      "url": "https://www.smogenshafvsbad.se/spa/dagspa/",
+      "title": "Spaentré utan övernattning",
+      "selector": "html:has(head link[rel=canonical][href=\"https://www.smogenshafvsbad.se/spa/dagspa/\"]) .wpb_wrapper p:contains(\"Det går även att boka enbart entré till spa\")",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Det går även att boka enbart entré till spa måndag-torsdag [0-9]+:-,|fredag-söndag \\(samt röd dag \\+ dag innan helgdag\\) [0-9]+:-)$",
+      "requiredPriceRows": 2,
+      "retainLastGoodOnFailure": true
+    }
+  ],
+  "namdo-langvik-bastu": [
+    {
+      "url": "https://skargardsstiftelsen.se/var-verksamhet/tillganglig-skargard/bastu/",
+      "title": "Avgift för bastubesök",
+      "selector": "html:has(head link[rel=canonical][href=\"https://skargardsstiftelsen.se/var-verksamhet/tillganglig-skargard/bastu/\"]) main .article__richtext li:has(>strong:contains(\"Vad kostar det?\"))",
+      "rows": "li",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^[0-9]+ kr/vuxen, betalas med Swish[.]$",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true
+    }
+  ],
+  "soderkopings-brunn-spa": [
+    {
+      "url": "https://sbrunn.se/spa/",
+      "title": "Spaentré utan boende",
+      "selector": "html:has(head link[rel=canonical][href=\"https://sbrunn.se/spa/\"]) main .fusion-layout-column:has(h2:contains(\"Entré\")):has(p b:contains(\"Ej boende\"))",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^(?:ERBJUDANDE: Måndag[–-]Torsdag: [0-9]+ kr/person mellan kl[.] 08:00[–-]15:00[.] Övrig tid [0-9]+ kr/person[.]|Fredag[–-]Söndag: [0-9]+ kr/person)$",
+      "requiredPriceRows": 2,
+      "retainLastGoodOnFailure": true
+    }
+  ],
+  "naya-retreat-spa": [
+    {
+      "url": "https://www.nayaretreat.se/spa-pa-oland/",
+      "title": "Förmiddagsrelax för daggäster",
+      "selector": "html:has(head link[rel=canonical][href=\"https://www.nayaretreat.se/spa-pa-oland/\"]):has(main #sa-bokar-du div:has(>span > b:contains(\"Bor du inte här?\")) .n7-muted:contains(\"Dagsbesök på morgonpasset, i mån av plats. Samma pris som för boende.\")) main #priser .n7-prices > div:has(b:contains(\"Relax morgon\"))",
+      "rows": "div > span:nth-child(2)",
+      "prices": true,
+      "priceRows": "^[0-9]+ kr per person$",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true
+    }
+  ],
+  "froso-park-spa": [
+    {
+      "url": "https://www.frosoparkhotel.se/spa/",
+      "title": "Ordinarie dagspa (ej särskilda helgperioder)",
+      "selector": "html:has(head link[rel=canonical][href=\"https://www.frosoparkhotel.se/spa/\"]) .sidebar__inner__content > div:has(>strong:contains(\"ORDINARIE ÖPPETTIDER\")) + table",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^(?:Mån-tor|Fre-lör|Söndag) [–-] [0-9]{2}[.:][0-9]{2}\\s*[–-]\\s*[0-9]{2}[.:][0-9]{2} [–-] // [0-9]+ kr$",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
+    }
+  ],
+  "hertig-karls-bad-sodertuna-slott": [
+    {
+      "url": "https://www.sodertuna.se/se-och-gora/hertig-karls-bad/",
+      "title": "Förbokad badentré för två timmar",
+      "selector": "main p:contains('behöver förbokas')",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^Ett besök i Hertig Karls bad behöver förbokas[.] Entrén kostar \\d+ SEK per person och vistelsetiden är två timmar[.]$",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true
+    }
+  ],
+  "lammhultsbadet": [
+    {
+      "url": "https://www.vaxjo.se/sidor/se-och-gora/motion-och-friluftsliv/simning-och-bad/lammhultsbadet.html",
+      "title": "Priser och badentré",
+      "heading": "Entrépris på Lammhultsbadet",
+      "prices": true,
+      "rows": "p",
+      "lineBreakRows": true,
+      "priceRows": "^(?:Entré: \\d+ kronor\\.|Barn under 7 år och i målsmans sällskap: gratis$)",
+      "terms": "^Max 200 personer på badet samtidigt\\.$",
+      "validTo": "2026-12-31",
+      "requiredPriceRows": 2
+    }
+  ],
+  "melonenbadet": [
+    {
+      "url": "https://www.wisbysim.se/sida/?ID=517699",
+      "title": "Dagsbiljett (2026)",
+      "selector": ".sa-start-columns__main:has(h2:contains(\"Öppettider 2026\")) .sa-paragraph__body table:has(td:contains(\"Endagsbiljett\"))",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^Endagsbiljett",
+      "validTo": "2026-12-31",
+      "requiredPriceRows": 2
+    }
+  ],
+  "terra-novabadet": [
+    {
+      "url": "https://www.wisbysim.se/sida/?ID=517699",
+      "title": "Dagsbiljett (2026)",
+      "selector": ".sa-start-columns__main:has(h2:contains(\"Öppettider 2026\")) .sa-paragraph__body table:has(td:contains(\"Endagsbiljett\"))",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^Endagsbiljett",
+      "validTo": "2026-12-31",
+      "requiredPriceRows": 2
+    }
+  ],
+  "lugnets-utebad": [
+    {
+      "url": "https://www.lugnet.se/aktiviteter/bad/utebad.html#h-Prisengangsbiljettendastutebad",
+      "heading": "Pris engångsbiljett endast utebad",
+      "title": "Utebad, enkelbiljett (2026)",
+      "rows": "li,p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Vuxen|Ungdom|Pensionär|Student|Barn)",
+      "requiredPriceRows": 6,
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://www.lugnet.se/aktiviteter/bad/utebad.html#h-Prisengangsbiljettutebadochinnebad",
+      "heading": "Pris engångsbiljett utebad och innebad",
+      "title": "Utebad och innebad, enkelbiljett (2026)",
+      "rows": "li,p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Vuxen|Ungdom|Pensionär|Student|Barn)",
+      "requiredPriceRows": 6,
+      "validTo": "2026-12-31"
+    }
+  ],
+  "pite-havsbad-utomhuspool": [
+    {
+      "url": "https://pitehavsbad.se/aktiviteter/utomhuspool/",
+      "title": "Priser och badentré",
+      "heading": "Priser",
+      "prices": true,
+      "priceRows": "^\\d+ kr för (?:barn|vuxna)$",
+      "terms": "^Utomhuspoolen ingår i entrébandet\\.$",
+      "requiredPriceRows": 2,
+      "retainLastGoodOnFailure": true
+    }
+  ],
+  "framnasbadet": [
+    {
+      "url": "https://lidkoping.se/kultur-och-fritid/fritid-och-aktiviteter/framnas-utomhusbad",
+      "title": "Priser och badentré",
+      "prices": true,
+      "selector": "#svid12_991a3e31808d91d909c532",
+      "rows": "p:nth-of-type(-n+5)",
+      "lineBreakRows": true,
+      "priceRows": "^(?:Vuxna från 20 år |Ungdomar 10-19 år |Barn 3-9 år |Barn 0[–-]2 år )(?:\\d+:-|Gratis)$",
+      "requiredPriceRows": 4,
+      "validTo": "2026-12-31"
+    }
+  ],
+  "solviken-gamleby": [
+    {
+      "url": "https://www.campa.se/kustcamp-gamleby/solviken/",
+      "title": "Priser och badentré",
+      "selector": "p:has(strong):contains(\"Fri entré för barn under 90\")",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^Inträde \\d+\\s*kr\\s*/\\s*person$",
+      "requiredPriceRows": 1,
+      "terms": "^Fri entré för barn under 90\\s*cm$",
+      "validFrom": "2027-04-30",
+      "validTo": "2027-12-31"
+    }
+  ],
+  "arilds-utebassang": [
+    {
+      "url": "https://arild.se/bassangen/",
+      "title": "Dagsbiljett",
+      "heading": "Priser",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^Dagsbiljett +[0-9]+:-/",
+      "requiredPriceRows": 1
+    }
+  ],
+  "falsterbo-utomhuspool": [
+    {
+      "url": "https://vellinge.se/uppleva-och-gora/motionera-simma-och-trana/badhus/falsterbo-utomhuspool",
+      "title": "Badentré",
+      "selector": "table:has(tr:contains(\"Vuxen (18+)\"))",
+      "rows": "tr",
+      "priceColumn": "Entré",
+      "prices": true,
+      "requiredPriceRows": 3,
+      "validTo": "2026-12-31"
+    }
+  ],
+  "vita-sandars-poolbad": [
+    {
+      "url": "https://vitasandarscamping.se/aktiviteter/",
+      "title": "Dagsentré till poolen",
+      "selector": "article:has(h3.card__title:contains(\"Poolområde\"))",
+      "rows": "p.card__drive",
+      "prices": true,
+      "priceRows": "^Entré [0-9]+ kr per person och dag$",
+      "requiredPriceRows": 1
+    }
+  ],
+  "hotell-hogland-wellness": [
+    {
+      "url": "https://www.hogland.se/spa/spa-paket/",
+      "title": "Vardagsmys med frukost",
+      "selector": ".e-con[data-id=\"4a3a414\"]:has(h2:contains(\"VARDAGSMYS MED FRUKOST\"))",
+      "heading": "VARDAGSMYS MED FRUKOST",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^Pris: \\d+:- per person$",
+      "requiredPriceRows": 1
+    },
+    {
+      "url": "https://www.hogland.se/spa/spa-paket/",
+      "title": "Vardagsmys med lunch",
+      "selector": ".e-con[data-id=\"394de47\"]:has(h2:contains(\"VARDAGSMYS MED LUNCH\"))",
+      "heading": "VARDAGSMYS MED LUNCH",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^Pris: \\d+:- per person$",
+      "requiredPriceRows": 1
+    },
+    {
+      "url": "https://www.hogland.se/spa/spa-paket/",
+      "title": "Relax Deluxe",
+      "selector": ".e-con[data-id=\"3fbe44f\"]:has(h2:contains(\"RELAX DELUXE\"))",
+      "heading": "RELAX DELUXE",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^Pris: \\d+:- per person$",
+      "requiredPriceRows": 1
+    },
+    {
+      "url": "https://www.hogland.se/spa/spa-paket/",
+      "title": "Söndagslyx",
+      "selector": ".e-con[data-id=\"0dd7f14\"]:has(h2:contains(\"SÖNDAGSLYX\"))",
+      "heading": "SÖNDAGSLYX",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^Pris: \\d+:- per person$",
+      "requiredPriceRows": 1
+    }
+  ],
+  "torsebrobadet": [
+    {
+      "url": "https://www.kristianstad.se/upplevaochgora/badfriluftslivochmotion/friluftsbad/torsebrobadet.4930.html",
+      "title": "Dagsentré (2026)",
+      "selector": "table:has(tr:contains(\"Barn 0–17 år\"))",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^(?:Vuxen|Barn 0[–-]17 år)\\b",
+      "requiredPriceRows": 2,
+      "validTo": "2026-12-31"
+    }
+  ],
+  "landbadet-uddevalla": [
+    {
+      "url": "https://www.uddevallasim.se/sida/?ID=498060",
+      "title": "Dagsentré (2026)",
+      "selector": ".sa-paragraph__body:has(div:contains(\"Dagsentré för vuxen\"))",
+      "rows": ".sa-paragraph__body > div",
+      "prices": true,
+      "priceRows": "^Dagsentré för (?:vuxen|barn)",
+      "validTo": "2026-12-31",
+      "requiredPriceRows": 2
+    }
+  ],
+  "hafstens-poolomrade": [
+    {
+      "url": "https://hafsten.se/faciliteter/poolomrade",
+      "title": "Dagsentré för gäster utifrån",
+      "selector": "p:contains(\"Vi välkomnar naturligtvis även dagsgäster\")",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Vi välkomnar naturligtvis även dagsgäster,",
+      "requiredPriceRows": 1
+    }
+  ],
+  "dalecarlia-spa": [
+    {
+      "url": "https://www.dalecarlia.se/dagspa-behandlingar/",
+      "title": "Dagspa och drop-in – frånpriser",
+      "prices": true,
+      "selector": ".trybe-package-content:has(>h3:contains(\"Dagspa Söndag-Fredag\")),.trybe-package-content:has(>h3:contains(\"Dagspa Lördag\")),.trybe-package-content:has(>h3:contains(\"Drop in i mån av plats\"))",
+      "rows": "p.trybe-package-price",
+      "audienceHeading": "h3.trybe-package-title",
+      "requiredPriceRows": 3
+    }
+  ],
+  "kosta-boda-art-hotel-spa": [
+    {
+      "url": "https://kostabodaarthotel.se/dagsspa/",
+      "title": "Spaentré barn och ungdom",
+      "prices": true,
+      "selector": "p:contains(\"Spaentré barn/ungdom upp till 13 år\")",
+      "rows": "p",
+      "lineBreakRows": true,
+      "priceRows": "^Spaentré barn/ungdom upp till 13 år:",
+      "requiredPriceRows": 1
+    }
+  ],
+  "lysekils-kallbadhus": [
+    {
+      "url": "https://lysekilkallbadhus.se/bastu/",
+      "title": "Enstaka bastubad för icke-medlemmar",
+      "selector": ".et_pb_toggle:has(h4:contains(\"Pris för icke-medlemmar\")) .et_pb_toggle_content",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Icke-medlemmar kan prova på att bada",
+      "requiredPriceRows": 1
+    }
+  ],
+  "ulricehamns-kallbadhus": [
+    {
+      "url": "https://www.ulricehamnskallbad.se/bad/",
+      "title": "Engångsentré",
+      "selector": "p:contains(\"Vuxna och barn över 12 år\")",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^Vuxna och barn över 12 år",
+      "requiredPriceRows": 1
+    }
+  ],
+  "sibbarps-kallbadhus": [
+    {
+      "url": "https://www.sibbarpkallbadhus.se/ppettider-priser",
+      "title": "Engångsentré till kallbad och bastu",
+      "selector": ".sqs-html-content:has(>p:contains(\"Vuxen\")):has(>p:contains(\"Ungdom (12-17 år)\"))",
+      "rows": "p",
+      "audienceHeading": "p:contains(\"Vuxen\"),p:contains(\"Ungdom (12-17 år)\")",
+      "prices": true,
+      "priceRows": "^(?:Vuxen|Ungdom.*) – Engångsbesök",
+      "requiredPriceRows": 2,
+      "terms": "^Barn [(]0-11 år[)] gratis|Barn och ungdomar är välkomna i sällskap med vuxen"
+    }
+  ],
+  "skjulstabastun": [
+    {
+      "url": "https://skjulstabastun.se/",
+      "title": "Enstaka bastubesök",
+      "prices": true,
+      "selector": ".info-card:has(> .info-label:contains('Entrépris'))",
+      "rows": ".info-card",
+      "priceRows": "^Entrépris [1-9]\\d{0,3} kr$",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true
     }
   ]
 }

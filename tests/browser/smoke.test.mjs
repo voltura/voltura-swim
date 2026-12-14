@@ -371,10 +371,14 @@ test("spa guides keep their county and spa scope in both languages", async t => 
 });
 
 test("the day spas by county page uses the county rows, sorting and map", async t => {
-  const { facilities } = JSON.parse(await readFile(catalogueFile, "utf8"));
+  const data = JSON.parse(await readFile(catalogueFile, "utf8"));
+  // A deliberately empty county keeps the listed-only controls testable even after every county gets a spa.
+  const facilities = data.facilities.filter(facility => !facility.municipalityCode?.startsWith("09"));
   const stockholmSpaCount = facilities.filter(facility => facility.municipalityCode?.startsWith("01") &&
     facility.sections.some(section => section.spaSource)).length;
   const page = await openPage(t, { locale: "sv-SE", viewport: { width: 390, height: 844 } });
+  await page.route(`${dataHost}data/releases/${catalogue.release}/catalog.v1.json`,
+    route => reply(route, { ...data, facilities }));
   await page.goto(origin + "/sv/spas/");
   await page.getByRole("link", { name: "Dagspa per län", exact: true }).click();
   await page.getByRole("heading", { name: "Dagspa per län", exact: true }).waitFor();

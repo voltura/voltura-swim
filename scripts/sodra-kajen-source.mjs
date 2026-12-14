@@ -4,7 +4,10 @@ import { load } from "cheerio";
 
 export const sodraKajenWellnessUrl = "https://www.scandichotels.com/sv/hotell/scandic-sodra-kajen/wellness";
 
-async function recoverSodraKajen(run, signal) {
+export const nestWellnessEn = "https://www.scandichotels.com/en/hotels/downtown-camper-by-scandic/wellness";
+export const nestWellnessSv = "https://www.scandichotels.com/sv/hotell/downtown-camper-by-scandic/wellness";
+
+async function recoverScandicWellness(url, run, signal) {
   const args = [
     "--disable", "--fail", "--silent", "--show-error", "--max-time", "8",
     "--max-filesize", "2000000", "--proto", "=https", "--max-redirs", "0",
@@ -20,22 +23,40 @@ async function recoverSodraKajen(run, signal) {
     "-H", "Sec-Fetch-Site: none",
     "-H", "Sec-Fetch-User: ?1",
     "--write-out", "\n%{http_code}\t%{num_redirects}\t%{url_effective}\t%{content_type}",
-    sodraKajenWellnessUrl,
+    url,
   ];
   const { stdout } = await run(process.platform === "win32" ? "curl.exe" : "curl", args, {
     encoding: "utf8", maxBuffer: 2_000_000, timeout: 10_000, windowsHide: true, signal,
   });
   const split = stdout.lastIndexOf("\n");
   const [status, redirects, effective, type] = stdout.slice(split + 1).split("\t");
-  if (split < 1 || status !== "200" || redirects !== "0" || effective !== sodraKajenWellnessUrl ||
-      !/^text\/html(?:;|$)/iu.test(type)) throw Error("Södra Kajen fallback rejected response");
+  if (split < 1 || status !== "200" || redirects !== "0" || effective !== url ||
+      !/^text\/html(?:;|$)/iu.test(type)) throw Error("Scandic wellness fallback rejected response");
   const html = stdout.slice(0, split);
   const $ = load(html);
   $("script,style,noscript,template,nav,footer,[hidden],[inert],[aria-hidden=true i]").remove();
-  if ($("meta[http-equiv=refresh i]").length ||
-      $("main h1").length !== 1 || $("main h1").text().trim() !== "Wellness" ||
-      !$("main").text().replace(/\s+/gu, " ").includes("Uppe på Scandic Södra Kajens wellness")) {
-    throw Error("Södra Kajen wellness identity changed");
+  const h1 = $("main h1");
+  const body = $("main").text().replace(/\s+/gu, " ");
+  if ($("meta[http-equiv=refresh i]").length || h1.length !== 1) throw Error("Scandic wellness identity changed");
+  if (url === sodraKajenWellnessUrl) {
+    if (h1.text().trim() !== "Wellness" || !body.includes("Uppe på Scandic Södra Kajens wellness")) {
+      throw Error("Södra Kajen wellness identity changed");
+    }
+  } else {
+    const english = url === nestWellnessEn;
+    const canonical = $('link[rel="canonical"]');
+    const language = english ? {
+      name: "The Nest Wellness", slots: "Bookable slot hours", booking: "Pre-booking required (also for hotel guests)",
+      dayAccess: "visiting for the day",
+    } : {
+      name: "The Nest – en urban retreat", slots: "Bokningsbara tider", booking: "Boka i förväg (även hotellgäster).",
+    };
+    const heading = $("main h3").filter((_, node) => $(node).text().trim() === language.slots);
+    if (canonical.length !== 1 || canonical.attr("href") !== url || h1.text().trim() !== language.name ||
+      !body.includes("Downtown Camper by Scandic") || !body.includes(language.booking) ||
+      english && !body.includes(language.dayAccess) || heading.length !== 1 || heading.next("ul").children("li").length !== 3) {
+      throw Error("The Nest wellness identity changed");
+    }
   }
   return html;
 }
@@ -47,5 +68,15 @@ export async function recoverSodraKajen403(target, response, format, options, ru
       response.url !== sodraKajenWellnessUrl || response.redirected || (options.method ?? "GET") !== "GET") return undefined;
   await response.body?.cancel();
   const timeout = AbortSignal.timeout(10_000);
-  return recoverSodraKajen(run, options.signal ? AbortSignal.any([options.signal, timeout]) : timeout);
+  return recoverScandicWellness(target, run, options.signal ? AbortSignal.any([options.signal, timeout]) : timeout);
+}
+
+// The two The Nest pages are publicly readable and were verified on Lenovo
+// after direct 403. Do not retry other destinations or formats here.
+export async function recoverNest403(target, response, format, options, run = promisify(execFile)) {
+  if ((target !== nestWellnessEn && target !== nestWellnessSv) || format !== "text" || response.status !== 403 ||
+      response.url !== target || response.redirected || (options.method ?? "GET") !== "GET") return undefined;
+  await response.body?.cancel();
+  const timeout = AbortSignal.timeout(10_000);
+  return recoverScandicWellness(target, run, options.signal ? AbortSignal.any([options.signal, timeout]) : timeout);
 }

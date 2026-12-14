@@ -10,24 +10,27 @@ const stamp = "2026-12-12T11:58:46.993Z";
 const today = "2026-12-12";
 const farna = venues.find(v => v.id === "farna-herrgard-spa");
 const page = '<main><div class="col-inner"><p>Spaentré behöver alltid förbokas.</p><h4>Öppettider för spaentré</h4>' +
- '<p>Tisdag–lördag förmiddag: 09.00–12.30</p><p>Måndag–lördag eftermiddag: 12.30–16.00</p><p>Söndag: 09.00–14.00</p></div></main>';
+ '<p>Tisdag-lördag förmiddag: 09.00-12.30</p><p>Måndag-lördag eftermiddag: 12.30-16.00</p></div><p>Sköna Söndag: 09.00-14.00</p></main>';
 const offer = '<link rel="canonical" href="' + farna.hoursCalendarUrl + '"><section><div><h1>Spaentré helg</h1>' +
  '<p>Förmiddag: 09:00 – 12:30</p><p>Eftermiddag: 12:30 – 16:00 (ej söndag)</p><p>Bokningsbart: fre-sön</p></div></section>';
 const parse = (a = page, b = offer) => farnaDaySpa(load(a), farna, { url: farna.url, checkedAt: stamp }, today, b && load(b), parseSpaDayHours);
 
-test("Färna records published bookable sessions without Sunday, public-holiday or live inventory inference", () => {
+test("Färna includes the standalone Sunday morning, not Sunday afternoon or holiday inventory", () => {
   const result = parse();
   const [hours] = result.hours;
   assert.equal(result.reservationOnly, true);
   assert.equal(hours.facilityOnly, true);
   assert.equal(hours.bookingSlots, undefined);
-  assert.equal(hours.week[6], null);
   const a = { start: 540, end: 750, restricted: true, publicBookable: true };
   const b = { start: 750, end: 960, restricted: true, publicBookable: true };
-  assert.deepEqual(hours.week,[ [b], [a,b], [a,b], [a,b], [a,b], [a,b], null ]);
+  assert.deepEqual(hours.week,[ [b], [a,b], [a,b], [a,b], [a,b], [a,b], [a] ]);
+  assert.deepEqual(parse(page.replace("</div>", "<p>Söndag: 09.00-14.00</p></div>")).hours[0].week[6], [a]);
+  assert.equal(parse(page.replace("</div>", "<p>Söndag: 10.00-14.00</p></div>")).hours[0].week[6], null);
+  assert.equal(parse(page.replace("</div>", "<p>Söndag: stängt</p></div>")).hours[0].week[6], null);
   assert.ok(result.exceptions.some(r => r.from === "2026-12-25" && r.unconfirmed && r.intervals === undefined));
   assert.throws(() => parse(page, ""), /Missing Färna/u);
   assert.throws(() => parse(page, offer.replace("09:00 – 12:30", "09:00 – 13:30")), /Conflicting Färna/u);
+  assert.throws(() => parse(page, offer.replace("fre-sön", "fre-lör")), /weekend scope/u);
   assert.throws(() => parse(page.replace("Spaentré behöver alltid förbokas.", "Välkommen på drop-in.")), /Missing Färna/u);
 });
 const u = "https://gotevent.se/arenor/valhallabadet/tavlingskalender/";

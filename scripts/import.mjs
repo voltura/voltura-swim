@@ -19,7 +19,7 @@ import { sollefteaBrowserSource } from "./solleftea-browser-source.mjs";
 import { salaBrowserSource } from "./sala-browser-source.mjs";
 import { karlskronaBrowserSource } from "./karlskrona-browser-source.mjs";
 import { aminneBrowserSource } from "./aminne-browser-source.mjs";
-import { recoverSodraKajen403 } from "./sodra-kajen-source.mjs";
+import { recoverNest403, recoverSodraKajen403 } from "./sodra-kajen-source.mjs";
 import { readSourceHandoff } from "../deploy/lenovo-refresh/source-handoff.mjs";
 import { importMedley, medleyDirectory } from "./medley.mjs";
 import geography from "../data/sweden-geography.json" with { type: "json" };
@@ -163,7 +163,8 @@ async function downloadOfficial(url, format, init, bookVisit) {
         nextBookVisitRequest = Date.now() + bookVisitRequestSpacing;
       }
       const response = await fetchSourceResponse(url, { ...options, signal: AbortSignal.timeout(16_000) });
-      const recovery = await recoverSodraKajen403(url, response, format, options);
+      const recovery = await recoverSodraKajen403(url, response, format, options)
+        ?? await recoverNest403(url, response, format, options);
       if (recovery !== undefined) return recovery;
       if (!response.ok) {
         await response.body?.cancel();

@@ -3,6 +3,29 @@ import test from "node:test";
 import { parseMedley } from "../scripts/medley.mjs";
 import { collectStockholmMedleyPoolFacts, retainStockholmMedleyPoolNotes } from "../scripts/medley-stockholm-pool-facts.mjs";
 
+test("Solskiftesbadet scopes depth to the warm 12 m basin and keeps it through an outage", async () => {
+  const venue={ id:"solskiftesbadet",url:"https://www.medley.se/solskiftesbadet/" };
+  const url=venue.url+"tillganglighetsinformation-solskiftesbadet/";
+  const body=text=>'<link rel="canonical" href="'+url+'"><main><h2>Simhallen</h2><p>'+text+"</p></main>";
+  const proof="Här finns en 12-metersbassäng vars djup är mellan 90 cm till 1,5 m. I simhallen finns även en bubbelpool.";
+  const priorStamp="2026-12-14T01:28:00Z", next="2026-12-14T02:00:00Z";
+  const blank=()=>({ pools:[{kind:"teaching",name:"Varmbassängen"},{kind:"leisure",name:"Bubbelpoolen"}],
+    sources:{}, visit:{notes:[], links:[]} });
+  const safe=async(_,read)=>{try{return await read();}catch{return;}};
+  const exact=blank();
+  await collectStockholmMedleyPoolFacts(venue,exact,undefined,async()=>body(proof),safe,priorStamp);
+  assert.deepEqual(exact.visit.notes,["12-metersbassängen är 0,9–1,5 m djup."]);
+  assert.equal(exact.pools[0].length,12);
+  assert.equal(exact.pools[1].length,undefined);
+  assert.equal(exact.visit.links[0].url,url);
+  const outage=blank();
+  await collectStockholmMedleyPoolFacts(venue,outage,exact,async()=>{throw Error("offline");},safe,next);
+  assert.deepEqual(outage,exact);
+  const wrong=blank();
+  await collectStockholmMedleyPoolFacts(venue,wrong,exact,async()=>body(proof.replace("12-metersbassäng","13-metersbassäng")),safe,next);
+  assert.deepEqual(wrong.visit.notes,[]);
+});
+
 const today = "2026-12-03";
 const checkedAt = today + "T19:00:00Z";
 const home = '<script type="application/ld+json">{"geo":{"latitude":59.4,"longitude":18.1},"address":{"streetAddress":"Gatan 1"}}</script>';
@@ -104,4 +127,31 @@ test("Nacka simhall refreshes both named pool depths and retains them only durin
   const changed = await refresh("<p>Vattentemperatur 27 - 29 grader</p>", first, checkedAt);
   assert.deepEqual(changed.visit.notes, []);
   assert.equal(changed.sources.poolMeasurements, undefined);
+});
+
+test("Näckenbadet refreshes only the uniquely named municipal teaching pool temperature", async () => {
+  const nack = venue("nackenbadet");
+  const url = "https://www.nacka.se/uppleva--gora/simhallar/nackenbadet/";
+  const school = "https://www.nacka.se/uppleva--gora/simhallar/simskola_ansok/";
+  const title = "Näckenbadet ligger vid Saltsjöbadens Idrottsplats, Neglingevägen 2 i Saltsjöbaden.";
+  const exact = title + " Temperaturen i undervisningsbassängen är 27,5°C.";
+  const other = "Nacka simhall ligger vid Nacka Sportcentrum. Temperaturen i undervisningsbassängen är 31°C.";
+  const refresh = async (texts, prior, time) => {
+    const section = { sources: {}, pools: [{ name: "Motionsbassäng", kind: "lap", temperature: [28, 28] }], visit: { notes: [], links: [] } };
+    await collectStockholmMedleyPoolFacts(nack, section, prior, async request => {
+      if (request === url) return page(url, "<h2>Anläggning</h2><p>Näckenbadet har tre bassänger: en motions- och träningsbassäng, en separat undervisningsbassäng med höj- och sänkbar botten samt en småbarnspool.</p>");
+      assert.equal(request, school);
+      if (!texts) throw Error("offline");
+      return page(school, "<h2>Om simhallarna</h2>" + texts.map(text => "<p>" + text + "</p>").join(""));
+    }, async (_url, read) => { try { return await read(); } catch { return undefined; } }, time);
+    return section;
+  };
+  const first = await refresh([other, exact], undefined, checkedAt);
+  assert.deepEqual(first.pools[0].temperature, [28, 28]);
+  assert.deepEqual(first.pools[1].temperature, [27.5, 27.5]);
+  assert.deepEqual(first.pools[1].temperatureSource, { url: school, checkedAt });
+  assert.equal(first.pools[2].temperature, undefined);
+  const old = await refresh(undefined, first, today + "T20:00:00Z");
+  assert.deepEqual(old.pools[1], first.pools[1]);
+  assert.equal((await refresh([other, exact, exact.replace("27,5", "29")], first, checkedAt)).pools[1].temperature, undefined);
 });

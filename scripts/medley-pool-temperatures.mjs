@@ -49,6 +49,40 @@ function panelObservations($) {
   }).filter(Boolean);
 }
 
+function tinnerbacksbadetDistinctPools($, pools) {
+  const paragraph = (label, condition) => {
+    const heading = $("main h3").filter((_, node) => normal($(node).text()) === label);
+    if (heading.length !== 1) return;
+    return heading.next().find("p").toArray().map(node => normal($(node).text())).find(text => condition.test(text));
+  };
+  const diving = paragraph("Hopptorn & svikter", /Hopptorn finns på [\d, ]+(?:och \d{1,2})? meter[.] Djup \d{1,2}:\d{2}[.] Temperatur:/iu);
+  const depth = diving?.match(/\bDjup (\d{1,2}):(\d{2})[.]/iu);
+  const divingTemperature = diving && waterTemperature(diving + " grader");
+  if (depth && divingTemperature && Number(depth[1]) > 0) {
+    const metres = Number(depth[1]) + Number(depth[2]) / 100;
+    apply({ name: "Hoppbassängen", kind: "diving", depth: [metres, metres], temperature: divingTemperature },
+      pool => /^hoppbassäng(?:en)?$/iu.test(pool.name));
+  }
+  const whirlpool = paragraph("Bubbelpool", /^En bubbelpool i upplevelsebadet \+ fler i relaxen[.] Temperatur \d/iu);
+  const whirlpoolTemperature = whirlpool && waterTemperature(whirlpool + " grader");
+  if (whirlpoolTemperature) {
+    apply({ name: "Bubbelpool i upplevelsebadet", kind: "leisure", temperature: whirlpoolTemperature },
+      pool => /^bubbelpool (?:i|vid) upplevelsebadet$/iu.test(pool.name));
+  }
+  const leisure = paragraph("Upplevelsebad", /^Vågbassäng, strömkanal, splash, bubbelpool samt en avdelning för mindre barn[.]/iu);
+  const areas = leisure?.match(/Temperatur (\d{1,2}) grader på delen för större barn\/vuxna och (\d{1,2}) grader på delen för mindre barn/iu);
+  if (areas && areas.slice(1).every(degrees => Number(degrees) > 0 && Number(degrees) <= 45)) {
+    apply({ name: "Upplevelsebad", kind: "leisure", temperature: areas.slice(1).map(Number).sort((a, b) => a - b) },
+      pool => /^upplevelsebad(?:et)?$/iu.test(pool.name));
+  }
+
+  function apply(reading, isSamePool) {
+    const current = pools.find(isSamePool);
+    if (current) Object.assign(current, reading);
+    else pools.push(reading);
+  }
+}
+
 function proseObservations($, venue) {
   const introduction = venue.id === "safiren" ? /^Familjevänliga Safiren\b/iu : /^Nya Solna simhall\b/iu;
   const description = $("main article > p").toArray().map(node => normal($(node).text())).find(line => introduction.test(line));
@@ -105,6 +139,7 @@ export function refreshMedleyPoolTemperatures(venue, $, details) {
     else details.pools.push(reading);
   }
   refreshChildrensPool($, details.pools);
+  if (venue.id === "tinnerbacksbadet") tinnerbacksbadetDistinctPools($, details.pools);
 }
 
 const soraProfile = "https://www.farledare.se/arrangor/arrangorer-a-o/profile/camilla-vallberg-medley-se%2C626";

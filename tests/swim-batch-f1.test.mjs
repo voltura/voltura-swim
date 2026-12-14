@@ -45,19 +45,24 @@ test("Actic timetables read a closed day when the day and Stängt share no white
   assert.deepEqual(hoursFor(section, adventure, "2026-12-19"), []);
 });
 
-test("Loka Brunn swim ends 30 minutes before the published reception closing time", () => {
-  const venue = operator("loka-brunn-vattensalongen", "Loka Brunn Vattensalongen", "https://lokabrunn.se/vart-spa/",
+test("Loka Brunn swim uses spa reception, not spa-lounge clocks, and subtracts the cutoff once", () => {
+  const url = "https://lokabrunn.se/allman-gastinformation/";
+  const venue = operator("loka-brunn-vattensalongen", "Loka Brunn Vattensalongen", url,
     "lokaBrunnSpa", [{ label: "Vattensalongen", kind: "swim" }]);
-  const html = "<main><div><p><strong>Våra öppettider </strong><br>Måndag 12.00-19.00<br>Tisdag-torsdag 08.00-19.00"
-    + "<br>Fredag-lördag 08.00-19.30<br>Söndag 08.00-16.00<br><em>(poolområdet stängs 30 minuter innan spareceptionen)</em></p></div></main>";
-  const section = parseRegistered(venue, html, undefined, "2026-12-10", "2026-12-10T12:00:00Z").sections[0];
-  const [group] = section.hours;
-  assert.deepEqual(hoursFor(section, group, "2026-12-14"), [{ start: 720, end: 1110 }]);
-  assert.deepEqual(hoursFor(section, group, "2026-12-15"), [{ start: 480, end: 1110 }]);
-  assert.deepEqual(hoursFor(section, group, "2026-12-18"), [{ start: 480, end: 1140 }]);
-  assert.deepEqual(hoursFor(section, group, "2026-12-20"), [{ start: 480, end: 930 }]);
-  assert.throws(() => parseRegistered(venue, html.replace(/<em>\(poolområdet[^<]*<\/em>/u, ""),
-    undefined, "2026-12-10", "2026-12-10T12:00:00Z"), /Missing Loka Brunn pool closing note/u);
+  const html = `<link rel="canonical" href="${url}"><article><div><h2>Vår spa lounge</h2><p>Våra öppettider<br>Måndag 12.00-19.00
+  <br>Tisdag-torsdag 08.00-19.00<br>Fredag-lördag 08.00-19.30<br>Söndag 08.00-16.00</p></div>
+  <div><h2>Vattensalongen</h2><p><strong>Spareceptionens öppettider:</strong></p><p>Måndag 12.00-19.30
+  <br>Tisdag-torsdag 8.00-19.30<br>Fredagar-lördagar 8.00-20.00<br>Söndagar 8.00-16.30
+  <br><em>(poolområdet stängs 30 minuter innan spareceptionen).</em></p></div></article>`;
+  const parse = html => parseRegistered(venue, html, undefined, "2026-12-10", "2026-12-10T12:00:00Z").sections[0];
+  const section = parse(html), [group] = section.hours;
+  assert.deepEqual(hoursFor(section, group, "2026-12-14"), [{ start: 720, end: 1140 }]);
+  assert.deepEqual(hoursFor(section, group, "2026-12-15"), [{ start: 480, end: 1140 }]);
+  assert.deepEqual(hoursFor(section, group, "2026-12-18"), [{ start: 480, end: 1170 }]);
+  assert.deepEqual(hoursFor(section, group, "2026-12-20"), [{ start: 480, end: 960 }]);
+  assert.throws(() => parse(html.replace(/<em>\(poolområdet[^<]*<\/em>/u, "")), /Missing Loka Brunn pool closing note/u);
+  assert.throws(() => parse(html.replace("Vattensalongen</h2>", "Lounge</h2>")), /Missing Loka Brunn spa reception block/u);
+  assert.throws(() => parse(html.replace(url,"https://lokabrunn.se/vart-spa/")), /Wrong Loka Brunn spa reception source/u);
 });
 
 test("Åkersberg Andrum zips the weekday column with the bare hour-range column", () => {

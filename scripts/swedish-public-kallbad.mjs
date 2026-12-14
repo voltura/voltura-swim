@@ -1,0 +1,144 @@
+import { normal } from "./stockholm.mjs";
+import { holidayDates } from "../src/availability.ts";
+import { addOverride, clockRanges, fullClock, lines, makeGroup, publicHolidays, weekdays } from "./swedish-timetable.mjs";
+
+const lysekil = "https://lysekilkallbadhus.se/bastu/";
+const ulricehamn = "https://www.ulricehamnskallbad.se/bad/";
+const canonical = ($, source, url) => source.url === url && $('link[rel="canonical"]').attr("href") === url;
+const named = ($, title) => $("h4.et_pb_toggle_title").filter((_, x) => normal($(x).text()) === title)
+  .parent().children(".et_pb_toggle_content");
+
+export function lysekilPublicSauna($, _venue, source, today) {
+  const block = named($, "Bastutider");
+  const fees = named($, "Pris för icke-medlemmar");
+  const terms = lines($, named($, "Trivselregler"));
+  const body = lines($, fees).join(" ");
+  const start = "2026-04-01";
+  if (!canonical($, source, lysekil) || block.length !== 1 || fees.length !== 1 || today < start ||
+      !lines($, block).includes("Gäller från och med 1 april 2026") ||
+      !/Icke-medlemmar kan prova på att bada med eller utan bastu vid enstaka tillfällen under ordinarie öppettider/iu.test(body) ||
+      !/Efter Swish-betalning skickas koden till din e-postadress/iu.test(body) ||
+      !fees.find('a[href="https://forms.moln-it.se/lysekilskallbadhus_enstaka_bastubad/"]').length ||
+      !terms.some(row => /nakenbad|badkläder/iu.test(row))) throw Error("Missing Lysekil public nonmember hours or access terms");
+  const labels = new Map([["Dam", "Dambastu"], ["Herr", "Herrbastu"], ["Mix", "Mixbastu"]]);
+  const week = new Map([...labels.keys()].map(label => [label, weekdays.map(() => [])]));
+  const seen = new Set();
+  for (const node of block.children("p").toArray()) {
+    const row = $(node), name = normal(row.children("strong").first().text()).toLowerCase();
+    const day = weekdays.indexOf(name);
+    if (day < 0) continue;
+    if (seen.has(day)) throw Error("Duplicate Lysekil weekday");
+    seen.add(day);
+    const cloned = row.clone();
+    cloned.children("strong").remove();
+    const value = normal(cloned.text());
+    let last = 0, count = 0;
+    for (const piece of value.split(",")) {
+      const match = /^(Dam|Herr|Mix|Städtid)\s+(\d{1,2}(?:[.:]\d\d)?\s*[-–]\s*\d{1,2}(?:[.:]\d\d)?)$/u.exec(piece.trim());
+      const window = match && clockRanges(fullClock(match[2]));
+      if (window?.length !== 1 || window[0].start < last) throw Error("Unrecognized or overlapping Lysekil sauna hours");
+      last = window[0].end;
+      if (match[1] === "Städtid") continue;
+      // Each audience has its own public drop-in programme. Do not treat it
+      // as a members-only or booked session; keep the audience visible.
+      week.get(match[1])[day].push({ ...window[0], ...(match[1] !== "Mix" && { note: labels.get(match[1]) }) });
+      count++;
+    }
+    if (!count) throw Error("Missing Lysekil public sauna hours");
+  }
+  if (seen.size !== 7) throw Error("Incomplete Lysekil public sauna week");
+  return { hours: [...labels].map(([key, label]) => ({
+    ...makeGroup({ label, kind: "swim" }, week.get(key), source), validFrom: start,
+  })) };
+}
+
+export function ulricehamnPublicSauna($, _venue, source) {
+  const info = lines($, $("main p, article p"));
+  const opening = info.flatMap(row => row.match(
+    /Därför är Ulricehamns Kallbadhus öppet varje dag mellan (\d{1,2}:\d\d\s*[–-]\s*\d{1,2}:\d\d), året om [–-] utan undantag[.]$/iu)?.[1] ?? []);
+  const ranges = opening.length === 1 && clockRanges(opening[0]);
+  if (!canonical($, source, ulricehamn) || ranges?.length !== 1 ||
+      !info.some(row => /Vuxna och barn över 12 år.*kr per person/iu.test(row)) ||
+      !info.some(row => /betala med bankkort direkt vid dörren/iu.test(row))) throw Error("Missing Ulricehamn year-round public admission hours");
+  return { hours: [makeGroup({ label: "Kallbad med bastu", kind: "swim" }, weekdays.map(() => ranges), source)] };
+}
+
+export function sibbarpsPublicSauna($, _venue, source, today) {
+  const url = "https://www.sibbarpkallbadhus.se/ppettider-priser";
+  const content = title => $("main .sqs-html-content:has(>h2)").filter((_, x) =>
+    normal($(x).children("h2").text()) === title);
+  const scope = content("Öppettider");
+  const rows = lines($, scope.children("p"));
+  const winter = rows.indexOf("VINTERTID 1 OKT- 31 MARS");
+  const summer = rows.indexOf("SOMMARTID");
+  const fee = lines($, $("main .sqs-html-content").children("p")).join(" ");
+  if (!canonical($, source, url) || !$("title").text().includes("Sibbarps Kallbadhus") || scope.length !== 1 ||
+      winter !== 0 || summer !== 8 || rows[summer + 1] !== "1 APRIL -30 SEP" ||
+      !/Vuxen.{0,80}Engångsbesök.{0,40}\d+\s*(?:kr|:-)/iu.test(fee)) throw Error("Missing Sibbarps public hours or admission");
+  const parse = parts => {
+    const week = weekdays.map(() => []);
+    const seen = new Set();
+    let holiday;
+    for (const row of parts) {
+      const match = /^(.+?) kl[.]?\s*(\d{1,2}\s*[-–]\s*\d{1,2})(?:,\s*Mix(?:at)?\s+(\d{1,2}\s*[-–]\s*\d{1,2}) med badkläder)?$/iu.exec(row);
+      const slot = match && clockRanges(fullClock(match[2]));
+      if (slot?.length !== 1) throw Error("Invalid Sibbarps weekly or holiday timetable");
+      const [, day, , mix] = match;
+      if (day.toLowerCase() === "helgdagar") {
+        if (holiday || mix) throw Error("Ambiguous Sibbarps holiday timetable");
+        holiday = slot;
+        continue;
+      }
+      const blocks = day.toLowerCase().split(/\s*\/\s*/u);
+      for (const name of blocks) {
+        const index = weekdays.indexOf(name);
+        if (index < 0 || seen.has(index) || mix && index !== 4) throw Error("Invalid Sibbarps weekday");
+        seen.add(index);
+        const [{ start, end }] = slot;
+        if (!mix) {
+          week[index] = slot;
+          continue;
+        }
+        const mixed = clockRanges(fullClock(mix));
+        if (mixed?.length !== 1 || mixed[0].start < start || mixed[0].start > end || mixed[0].end < end) throw Error("Invalid Sibbarps mixed session");
+        week[index] = [{ start, end: mixed[0].start }, { ...mixed[0], note: "Mix med badkläder" }].filter(w => w.end > w.start);
+      }
+    }
+    if (seen.size !== 7 || !holiday) throw Error("Incomplete Sibbarps seasonal timetable");
+    return { week, holiday };
+  };
+
+  const season = [parse(rows.slice(1, summer)), parse(rows.slice(summer + 2))];
+  const year = Number(today.slice(0, 4));
+  const spec = { label: "Kallbad med bastu", kind: "swim" };
+  const hours = [];
+  const byDate = date => Number(date.slice(5, 7)) >= 4 && Number(date.slice(5, 7)) <= 9 ? season[1] : season[0];
+  for (const y of [year - 1, year, year + 1]) {
+    const windows = [
+      { validFrom: y + "-10-01", validTo: y + 1 + "-03-31", week: season[0].week },
+      { validFrom: y + "-04-01", validTo: y + "-09-30", week: season[1].week },
+    ];
+    for (const { validFrom, validTo, week } of windows) {
+      if (validTo >= today) hours.push({ ...makeGroup(spec, week, source), validFrom, validTo });
+    }
+  }
+  hours.sort((a, b) => a.validFrom.localeCompare(b.validFrom));
+  const closures = lines($, content("Stängdagar 2026").children("p"));
+  const byDateOverride = new Map();
+  if (today <= "2026-12-31") {
+    if (!closures.includes("Julafton") || !closures.includes("Nyårsafton - Dock öppet för event")) throw Error("Missing reviewed Sibbarps 2026 closure list");
+    for (const date of ["2026-12-24", "2026-12-31"]) if (date >= today) byDateOverride.set(date, []);
+  }
+  for (const y of [year, year + 1]) {
+    const dates = holidayDates(y);
+    for (const name of publicHolidays) {
+      const date = dates[name];
+      if (date >= today && !byDateOverride.has(date)) byDateOverride.set(date, byDate(date).holiday);
+    }
+  }
+  const exceptions = [];
+  for (const [date, intervals] of byDateOverride) addOverride(exceptions, spec, date, intervals);
+  const notices = today <= "2026-12-31" ? [{ from: "2026-12-31", to: "2026-12-31",
+    text: "Stängt för ordinarie bad på nyårsafton. Event har egna villkor.", url }] : [];
+  return { hours, exceptions, notices };
+}

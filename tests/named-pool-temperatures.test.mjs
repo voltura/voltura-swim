@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { load } from "cheerio";
-import { hagabadetPoolDetails, himlabadetOutdoorDetails, piteaPoolDetails, refreshNamedPoolLaneCounts, refreshNamedPoolTemperatureMinimums, refreshNamedPoolTemperatures, svedalaOutdoorPoolDetails } from "../scripts/registered-pool-details.mjs";
+import { hagabadetPoolDetails, himlabadetOutdoorDetails, huddingePoolDetails, piteaPoolDetails, refreshNamedPoolLaneCounts, refreshNamedPoolTemperatureMinimums, refreshNamedPoolTemperatures, svedalaOutdoorPoolDetails } from "../scripts/registered-pool-details.mjs";
 import { importRegistered, parseRegistered } from "../scripts/registered.mjs";
 import venues from "../data/registered-venues.json" with { type: "json" };
 
@@ -15,6 +15,47 @@ test("Gottsundabadet attributes the three published water temperatures to the id
   assert.deepEqual(section.pools.map(pool => [pool.name, pool.length, pool.temperature?.[0]]),
     [["25 m", 25, 28], ["Undervisningsbassäng", 10, 32], ["Träningsbassäng", 7, 32]]);
   assert.ok(section.pools.every(pool => pool.temperatureSource === source));
+});
+
+test("Storsjöbadet attributes relax temperatures only to separately ticketed pools", () => {
+  const venue = venues.find(v => v.id === "storsjobadet");
+  const source = { url: venue.poolTemperatures.url, checkedAt: "2026-12-13T12:15:00Z" };
+  const section = { pools: venue.pools.map(pool => ({ ...pool })) };
+  const html = '<div class="elementor-widget-theme-post-content"><p>Motionsbassäng 27°</p>'
+    + '<p>Bubbelpool nere 32°</p><p>Bubbelpool ute relax 32°</p><p>Stilla pool inne relax 37°</p></div>'
+    + '<aside><p>Stilla pool inne relax 42°</p></aside>';
+  refreshNamedPoolTemperatures(section, undefined, venue.poolTemperatures, html, source);
+  assert.deepEqual(section.pools.slice(-3).map(pool => [pool.name, pool.temperature, pool.restricted ?? false]), [
+    ["Bubbelpool vid äventyrsbadet", [32, 32], false],
+    ["Bubbelpool utomhus i Relaxen", [32, 32], true],
+    ["Stilla pool inomhus i Relaxen", [37, 37], true],
+  ]);
+  assert.ok(section.pools.slice(-3).every(pool => pool.temperatureSource === source));
+});
+
+test("Stenungsund keeps the named teaching pool minimum without borrowing the paddling-pool reading", () => {
+  const venue = venues.find(v => v.id === "stenungsund-arena");
+  const source = { url: venue.poolTemperatureMinimums.url, checkedAt: "2026-12-13T13:06:00Z" };
+  const section = { pools: venue.pools.map(pool => ({ ...pool })) };
+  const html = "<main><h2>Lilla bassängen</h2><p>Temperatur: 32 grader eller varmare Längd: 12,5 meter</p>"
+    + "<h2>Plaskpoolen</h2><p>Temperatur: 32 grader Djup: 17 centimeter</p></main>";
+  refreshNamedPoolTemperatureMinimums(section, undefined, venue.poolTemperatureMinimums, html, source);
+  const small = section.pools.find(pool => pool.name === "Lilla bassängen");
+  assert.equal(small.temperatureMinimum, 32);
+  assert.equal(small.temperature, undefined);
+  assert.equal(small.temperatureMinimumSource, source);
+  assert.equal(section.pools.find(pool => pool.name === "Plaskpoolen")?.temperatureMinimum, undefined);
+});
+
+test("Huddinge keeps actual basin depths scoped to the named pools", () => {
+  const html = load("<main><h2>Våra bassänger</h2><ul>"
+    + "<li>25-metersbassäng: åtta banor, 27 grader, djup mellan 130 cm - 150 cm.</li>"
+    + "<li>Hoppbassäng: 27 grader, 3,5 meter djup. Där finns en enmeterssvikt.</li>"
+    + "<li>Djungellandet: 32 grader.</li></ul></main>");
+  const { pools } = huddingePoolDetails(html);
+  assert.deepEqual(pools.map(p => [p.name, p.depth]), [
+    ["25-metersbassäng", [1.3, 1.5]], ["Hoppbassäng", [3.5, 3.5]], ["Djungellandet", undefined],
+  ]);
 });
 
 test("Fyrishov keeps the closure indefinite and reports the operator's reopening estimate", async () => {
@@ -288,7 +329,7 @@ test("named basin temperatures refresh for Tranås, Skepplanda and Motala", () =
       <p>Miljön är tropisk med 32 grader i luften och 30 grader i vattnet.</p>`, [undefined, [30, 30]]],
     ["tranas-simhall", `<h2>Varmare temperatur i lilla bassängen</h2>
       <p>Lilla bassängen är nu tempererad till 34,5 grader. För att besöka lilla bassängen under minibad behöver du uppfylla villkoren.</p>`,
-    [undefined, [34.5, 34.5], undefined]],
+    [undefined, [34.5, 34.5], undefined, undefined]],
     ["skepplanda-simhall", `<h2>Om Skepplanda simhall</h2>
       <p>Bassängen är 25 m lång och 10 m bred. Djupet är 90 cm. Normaltemperaturen på vattnet är 29 °C,
       men vissa perioder erbjuds varmvattenbad då temperaturen höjs till 34 °C.</p>`, [[29, 29]]],
@@ -392,9 +433,14 @@ test("Gustavsbergsbadet distinguishes approximate water temperature, named range
   const hotTub = section.pools.find(pool => pool.name === "Varm bubbelpool");
   assert.deepEqual(mainPool, { ...venue.pools[0], temperatureApproximate: 27, temperatureSource: lapSource });
   assert.deepEqual(hotTub, { name: "Varm bubbelpool", kind: "leisure", temperature: [35, 37], temperatureSource: adventureSource });
-  assert.deepEqual(section.pools.map(pool => pool.temperature), [undefined, [31, 33], [28, 30], [30, 32], [35, 37]]);
-  assert.ok(section.pools.slice(1).every(pool => pool.temperatureSource.url === adventureSource.url));
+  assert.deepEqual(section.pools.map(pool => pool.temperature), [undefined, [31, 33], [28, 30], [30, 32], [35, 37], undefined, undefined]);
+  assert.ok(section.pools.slice(1, 5).every(pool => pool.temperatureSource.url === adventureSource.url));
 
+  const source = { url: venue.poolTemperatures[3].url, checkedAt };
+  const relax = { pools: venue.pools };
+  refreshNamedPoolTemperatures(relax, undefined, venue.poolTemperatures[3], "<p>Bubbelpool: 35-38°C i vattnet<br>Kallpool utomhus: beroende av väder</p>", source);
+  assert.deepEqual(relax.pools.find(x => x.name === "Bubbelpool i Relaxen").temperature, [35, 38]);
+  assert.ok(relax.pools.filter(x => x.name !== "Bubbelpool i Relaxen").every(x => x.temperature === undefined));
   const prior = { pools: section.pools };
   const later = "2026-12-04T20:20:00Z";
   const outage = { pools: venue.pools };
@@ -727,4 +773,17 @@ test("Karlskrona and Rödeby keep the municipal measurements with the named indo
   assert.equal(outdoorPool.pools[0].temperatureSource?.url, indoor.url);
   assert.ok(outdoorPool.visit.notes.includes("Utomhusbassängen är 0,90–3,40 meter djup."));
   assert.equal(outdoorPool.closure.text, "Stängt för säsongen");
+});
+
+
+test("Only a confirmed scoped approximate temperature supersedes the same parsed exact value",()=>{
+  const url="https://example.test/timetable", source={url,checkedAt:"2026-12-13T08:25:00Z"};
+  const balls={pools:[{name:"Bassäng A",temperature:[27,27]},{name:"Bassäng B",temperature:[28,28]},{name:"Obekräftad",temperature:[29,29]}]};
+  const config={approximate:true,replaceEqualParsedExact:true,prefixes:{"Bassäng A":"Bassäng A:","Bassäng B":"Bassäng B:"},valueOnly:true};
+  const page="<main><p>Bassäng A: 27 grader</p><p>Bassäng B: 27 grader</p></main>";
+  refreshNamedPoolTemperatures(balls,undefined,config,page,source);
+  assert.equal(balls.pools[0].temperature,undefined);
+  assert.equal(balls.pools[0].temperatureApproximate,27);
+  assert.deepEqual(balls.pools[1].temperature,[28,28]);
+  assert.deepEqual(balls.pools[2].temperature,[29,29]);
 });

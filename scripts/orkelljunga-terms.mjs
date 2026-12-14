@@ -6,6 +6,7 @@ import { addOverride, dateOf, lines, makeGroup, minutes, weekdays } from "./swed
 
 export const orkelljungaFormat = "orkelljungaPool";
 const specs = { label: "Bassäng", kind: "swim", poolKind: "lap", poolLength: 25 };
+const leisure = { label: "Allmänt bad under jullovet", kind: "swim" };
 const edition = [
   ["21-26 dec", "vecka 52", "2026-12-21", "2026-12-26"],
   ["28 dec-2 jan", "vecka 53", "2026-12-28", "2027-01-02"],
@@ -60,7 +61,28 @@ function holidayRows(html, venue, source, today, exitLead) {
     normal($(elements[title + 1 + index]).text()) === text)) return;
   const finish = elements.findIndex((node, index) => index > title && node.name === "h2" && normal($(node).text()) === "Happenings Jullov");
   if (finish !== title + 3 + edition.length * 3) return;
+  const wholePoolPlay = $("p").toArray().filter(node => normal($(node).text()) ===
+    "Bada med Bläckis under jullovet mellan kl 10-15,30, (lördagar mellan kl 10-14,30). Vi har lek i hela bassängen, trevlig musik och tävlingar!").length === 1;
   const overrides = [];
+  const hoursByKnownScope = (date, intervals, saturday) => {
+    const [window] = intervals;
+    if (!window || !/\bLekbad m(?:ed)? Bläckis\b/iu.test(window.note ?? "")) {
+      addOverride(overrides, specs, date, intervals);
+      return;
+    }
+    const playEnd = saturday ? 870 : 930;
+    const lapStart = /\bendast motionssim efter kl\s*16$/iu.test(window.note) && window.end > 960 ? 960 : null;
+    // Once the activity appears in an exact row, the full general swim timetable
+    // remains known. Its 25 m lap status requires independent scope evidence.
+    addOverride(overrides, leisure, date, [{ ...window, end: lapStart ?? window.end }]);
+    if (lapStart !== null) {
+      addOverride(overrides, specs, date, [{ start: lapStart, end: window.end, note: "Endast motionssim." }]);
+    } else if (wholePoolPlay && window.start === 600 && window.end <= playEnd) {
+      addOverride(overrides, specs, date, []);
+    } else {
+      overrides.push({ from: date, to: date, label: specs.label, kind: specs.kind, unconfirmed: true });
+    }
+  };
   try {
     edition.forEach(([dates, weekTitle, from, to], index) => {
       const [range, heading, table] = elements.slice(title + 3 + 3 * index, title + 6 + 3 * index);
@@ -74,17 +96,22 @@ function holidayRows(html, venue, source, today, exitLead) {
       if (values.some((value, i) => (i >= offset && i <= last) !== (value !== null))) {
         throw new Error("Incomplete or out-of-period Örkelljunga holiday rows");
       }
-      for (let i = offset; i <= last; i++) addOverride(overrides, specs, addDays(from, i - offset), values[i]);
+      for (let i = offset; i <= last; i++) hoursByKnownScope(addDays(from, i - offset), values[i], i === 5);
     });
   } catch { return; }
+  const scopedDates = new Set(overrides.filter(row => row.label === leisure.label).map(row => row.from));
+  if (scopedDates.size) {
+    const closesAll = overrides.filter(row => row.label === specs.label && row.intervals?.length === 0 && !scopedDates.has(row.from));
+    for (const row of closesAll) addOverride(overrides, leisure, row.from, []);
+  }
   return { exceptions: overrides, statusSource: { url: venue.exceptionsUrl, checkedAt: source.checkedAt } };
 }
 
 // Older releases contain inferred Sunday closures. Keep only the actual dates in the reviewed bulletin.
 export function retainedOrkelljungaHoliday(venue, previous, today) {
   if (previous?.sources.status?.url !== venue.exceptionsUrl || today > edition.at(-1)[3]) return { exceptions: [] };
-  const exceptions = previous.exceptions.filter(row => row.kind === "swim" && row.label === specs.label &&
-    row.from === row.to && row.intervals && edition.some(([, , from, to]) => row.from >= from && row.to <= to));
+  const exceptions = previous.exceptions.filter(row => row.kind === "swim" && [specs.label, leisure.label].includes(row.label) &&
+    row.from === row.to && (row.intervals || row.unconfirmed) && edition.some(([, , from, to]) => row.from >= from && row.to <= to));
   return { exceptions, ...(exceptions.length > 0 && { statusSource: previous.sources.status }) };
 }
 
@@ -113,6 +140,10 @@ export function parseOrkelljungaPool($, venue, source, today, specialHours, prio
   // The exact overrides share the ordinary group. Keep that group conservative on an
   // outage: a fresh ordinary download must not certify retained holiday rows in the Planner.
   const scheduleSource = !current && holiday.statusSource ? { ...source, checkedAt: holiday.statusSource.checkedAt } : source;
-  const hours = { ...makeGroup(specs, week($, $(table), exitLead), scheduleSource), validFrom, validTo: through };
-  return { hours: [hours], hoursSource: scheduleSource, ...holiday };
+  const hours = [{ ...makeGroup(specs, week($, $(table), exitLead), scheduleSource), validFrom, validTo: through }];
+  if (holiday.statusSource && holiday.exceptions.some(row => row.label === leisure.label)) {
+    hours.push({ ...makeGroup(leisure, weekdays.map(() => null), holiday.statusSource), facilityOnly: true,
+      validFrom: edition[0][2], validTo: edition.at(-1)[3] });
+  }
+  return { hours, hoursSource: scheduleSource, ...(hours.length > 1 && { datedOnly: true }), ...holiday };
 }

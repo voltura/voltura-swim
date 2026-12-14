@@ -44,6 +44,7 @@ export function appendAlvsbynWinter($, edition, hours, exceptions, lanes, today)
       throw new Error("Conflicting Älvsbyn winter holiday day");
     }
     const daily = new Map();
+    let generalOnly = false;
     const push = (label, interval) => daily.set(label,[...(daily.get(label) ?? []),interval]);
     for (const row of rows.filter(Boolean)) {
       const match = row.match(/^(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})\s+(.+?)\.?$/iu);
@@ -53,13 +54,22 @@ export function appendAlvsbynWinter($, edition, hours, exceptions, lanes, today)
       if (/^Motionssim hel bassäng\s*&\s*rehab (?:i )?varmvattenbassäng$/iu.test(topic)) {
         push("Motionssim",{ ...interval,note:"hel bassäng" });
         push("Allmän rehab",{ ...interval,restricted:true });
-      } else if (/^(?:Bara )?Allmänbad$/iu.test(topic)) push("Allmänbad",interval);
+      } else if (/^(?:Bara )?Allmänbad$/iu.test(topic)) {
+        generalOnly ||= /^Bara Allmänbad$/iu.test(topic);
+        push("Allmänbad",interval);
+      }
       else if (/^Allmänbad\s*&\s*1 bana motionssim$/iu.test(topic)) {
         push("Allmänbad",interval);
         push("Motionssim",{ ...interval,note:"1 bana" });
       } else throw new Error("Unrecognized Älvsbyn holiday swim programme");
     }
     if (!daily.size) throw new Error("Missing Älvsbyn holiday swim programme");
+    if (generalOnly) {
+      if (daily.size !== 1) throw new Error("Conflicting Älvsbyn general-only holiday programme");
+      // Explicitly no separate lap or rehab programme. Access to other pools is not established by this wording.
+      daily.set("Motionssim", []);
+      daily.set("Allmän rehab", []);
+    }
     reviewedDates.add(date);
     if (date < today) continue;
     for (const [label, windows] of daily) {

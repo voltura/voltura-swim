@@ -135,6 +135,10 @@ test("Väggabadet distinguishes water hours, unknown admission, closures and the
   assert(section.notices.some(note => note.from === date && note.text === "Kassan stänger kl. 19:00."));
   assert(section.notices.some(note => note.from === "2027-01-05" && note.text.startsWith("Hinderbana 10:00–16:00")));
   assert(!section.hours.some(group => group.kind === "gym"));
+  const duplicate = calendar.replace("10.00-19.30 Allmänt bad", "10.00-19.30 Allmänt bad<br>11.00-13.00 Hinderbana<br>12.00-13.00 Hinderbana");
+  const duplicateFallback = parse(venue, body, date, { prior: section, calendar: duplicate }).sections[0];
+  assert.deepEqual(duplicateFallback.exceptions, section.exceptions);
+  assert.deepEqual(duplicateFallback.notices, section.notices);
   const broken = calendar.replace("Fredag 18/12", "Fredag 19/12");
   assert.equal(parse(venue, body, date, { calendar: broken }).sections[0].hours.length, 5);
   const retained = parse(venue, body, "2026-12-24", { prior: section, calendar: broken }).sections[0];
@@ -142,4 +146,18 @@ test("Väggabadet distinguishes water hours, unknown admission, closures and the
   assert.deepEqual(retained.exceptions, section.exceptions);
   assert.deepEqual(dayCells(retained, lapLabel, "2026-12-24"), []);
   assert.equal(parse(venue, body, "2027-01-11", { prior: section }).sections[0].hours.length, 5);
+});
+
+test("Väggabadet scopes the explicitly marked single lap lane to the autumn Tuesday window", () => {
+  const venue = find("vaggabadet"), { body, calendar } = vaggaPages(venue);
+  const noted = body
+    .replace("Motionssim<br>10.00–19.30 Allmänt bad</p><p>Tisdag<br>", "Motionssim<br>10.00–19.30 Allmänt bad</p><p>Tisdag *<br>")
+    .replace("<h3>Lilla bassängen</h3>", "<p>* 1 bana öppen 16:30-18:00</p><h3>Lilla bassängen</h3>");
+  const testDate = "2026-12-15";
+  const section = parse(venue, noted, testDate, { calendar }).sections[0];
+  assert.deepEqual(dayCells(section, "Motionssim", testDate), [
+    {start:375,end:990},{start:990,end:1080,note:"En bana öppen för motionssim"},{start:1080,end:1170},
+  ]);
+  assert.deepEqual(dayCells(section, "Motionssim – jul och nyår", "2026-12-22"), [{start:375,end:1170}]);
+  assert.deepEqual(dayCells(parse(venue, noted.replace("Tisdag *", "Tisdag"), testDate, { calendar }).sections[0], "Motionssim", testDate), [{start:375,end:1170}]);
 });

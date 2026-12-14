@@ -52,6 +52,14 @@ test("Pajala parses the standing weekly table and the dated Christmas table", ()
   const inline = page.replace(/<\/tbody><\/table><table><thead>(<tr>[\s\S]*?<\/tr>)<\/thead><tbody>/u, "$1");
   const actualShape = parse(venue("pajala-badhus"), inline, "2026-12-10");
   assert.deepEqual(actualShape.exceptions, section.exceptions);
+  const janReviewed = inline.replace("18 nov. 2026", "8 jan. 2027");
+  const early = parse(venue("pajala-badhus"), janReviewed, "2027-01-08");
+  assert.deepEqual(early.exceptions, section.exceptions);
+  const mid = parse(venue("pajala-badhus"), janReviewed, "2027-01-10");
+  assert.deepEqual(mid.exceptions, []);
+  const after = parse(venue("pajala-badhus"), janReviewed, "2027-02-01");
+  assert.deepEqual(weekOf(after, "Allmänbad"), weekOf(section, "Allmänbad"));
+  assert.deepEqual(after.exceptions, []);
   const rollover = parse(venue("pajala-badhus"), inline, "2028-01-02");
   assert.deepEqual(rollover.exceptions, section.exceptions);
   const partial = inline.replace(row(["Julafton 24/12", "Motionssim och bad 10.00-13.00"]), "");
@@ -124,9 +132,15 @@ test("Borgholm kallbadhus turns the day-card window into a daily bookable progra
   assert.equal(section.hours.length, 1);
   assert.equal(section.hours[0].label, "Dagskort");
   assert.deepEqual(section.hours[0].week, Array.from({ length: 7 }, () => [
-    { start: 300, end: 1380, restricted: true, note: "Förbokning krävs" },
+    { start: 300, end: 1380, restricted: true, publicBookable: true, note: "Förbokning krävs" },
   ]));
   assert.equal(section.reservationOnly, true);
+  const members = parse(entry, page.replace("Under Sök/Boka kan du också söka enstaka eller återkommande tider.",
+    "Dagskort är endast för medlemmar."), "2026-12-10");
+  assert.equal(members.hours[0].week[0][0].publicBookable, undefined);
+  const missingPurchase = parse(entry, page.replace("Köp ett dagskort via vår bokningstjänst och få en kod för inpassage.",
+    "Kontakta föreningen om dagskort."), "2026-12-10");
+  assert.equal(missingPurchase.hours[0].week[0][0].publicBookable, undefined);
 });
 
 test("Bäckefors keeps the published bookable week and Christmas closures", () => {
