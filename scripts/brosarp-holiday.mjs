@@ -41,11 +41,16 @@ export function brosarpFamilySpa($, source, today) {
       !/^Barn över 11 år och vuxna - \d+\s?kr$/u.test(rows[start + 6] ?? "")) return {};
   const windows = raw.map(row => clockRanges(row)?.[0]);
   if (windows.some((value, i) => !value || i > 0 && windows[i - 1].start >= value.start)) return {};
-  const group = { ...makeGroup({ label: "Jullovsspa", kind: "swim" }, emptyWeek(), source),
-    validFrom: "2027-01-04", validTo: end, bookingSlots: true };
-  group.notes.push("Bokningsalternativ från 4 år. Se bokningen för lediga platser.");
   const intervals = windows.map(value => ({ ...value, restricted: true, publicBookable: true }));
   const exceptions = [];
-  for (const date of [group.validFrom, group.validTo]) addOverride(exceptions, group, date, intervals);
-  return { group, exceptions };
+  // The catalogue represents overlapping booking choices as exact-date groups.
+  // Give both dates the same programme identity so the detail view groups them.
+  const groups = ["2027-01-04", end].filter(date => date >= today).map(date => {
+    const group = { ...makeGroup({ label: "Jullovsspa", kind: "swim" }, emptyWeek(), source),
+      validFrom: date, validTo: date, bookingSlots: true };
+    group.notes.push("Bokningsalternativ från 4 år. Se bokningen för lediga platser.");
+    addOverride(exceptions, group, date, intervals);
+    return group;
+  });
+  return { groups, exceptions };
 }

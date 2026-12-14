@@ -19828,8 +19828,8 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     // or combine discrete choices into one continuous booking window.
     Object.assign(timetable, brosarpHoliday(supportingPage, today, previousSection), { datedOnly: true });
     const family = brosarpFamilySpa(published, source, today);
-    if (family.group) {
-      timetable.hours = [...(timetable.hours ?? []), family.group];
+    if (family.groups?.length) {
+      timetable.hours = [...(timetable.hours ?? []), ...family.groups];
       timetable.exceptions = [...(timetable.exceptions ?? []), ...family.exceptions];
     }
   }
