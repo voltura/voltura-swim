@@ -1,3 +1,4 @@
+import { applyDecemberReview } from "./fi-december-review.mjs";
 import { refreshRisengaEvidence, risengaEvidenceId } from "./norwegian-risenga-visitor-evidence.mjs";
 import { confirmHavsviddenHours } from "./aland-havsvidden.mjs";
 import { norwegianTariffRoute, verifyNorwegianTariff } from "./norwegian-reviewed-admission.mjs";
@@ -999,6 +1000,7 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
     return exactReviewedDanish42Destination(reviewed,reviewed?.sections.find(s => s.id === section.id),facility,section)
       ? "append-only" : "skip";
   })) candidate.generatedAt = checkedAt;
+  if (applyDecemberReview(candidate, reviewedSeed, checkedAt)) candidate.generatedAt = checkedAt;
   validateMarketCatalogue(candidate.market, candidate);
   return candidate;
 }

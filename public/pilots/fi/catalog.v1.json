@@ -1928,7 +1928,7 @@
    "name":"Allas Pool",
    "municipality":"Helsinki",
    "municipalityCode":"091",
-   "operator":"",
+   "operator":"Helsinki Allas Oy",
    "directory":"https://api.lipas.fi/v1/sports-place-types/3210",
    "sections":[
     {
@@ -2351,6 +2351,12 @@
        "caption":"Allas Pool",
        "publisher":"kallerna · CC BY-SA 4.0",
        "cover":true
+      },
+      {
+       "url":"https://www.allaspool.fi/wp-content/uploads/2025/01/DSC_1444-Enhanced-NR-1-800x606.jpg",
+       "source":"https://www.allaspool.fi/en/saunas/",
+       "publisher":"Allas Pool",
+       "caption":"Allas Poolin Panorama-sauna, Helsinki"
       }
      ],
      "admission":[
@@ -2413,7 +2419,74 @@
      "spaName":"Ametistikylpylä",
      "hours":[],
      "holidays":[],
-     "exceptions":[],
+     "exceptions":[
+      {
+       "from":"2026-12-24",
+       "to":"2026-12-24",
+       "kind":"swim",
+       "intervals":[
+        {
+         "start":600,
+         "end":1260
+        }
+       ]
+      },
+      {
+       "from":"2026-12-25",
+       "to":"2026-12-25",
+       "kind":"swim",
+       "intervals":[
+        {
+         "start":600,
+         "end":1260
+        }
+       ]
+      },
+      {
+       "from":"2026-12-26",
+       "to":"2026-12-26",
+       "kind":"swim",
+       "intervals":[
+        {
+         "start":600,
+         "end":1260
+        }
+       ]
+      },
+      {
+       "from":"2026-12-31",
+       "to":"2026-12-31",
+       "kind":"swim",
+       "intervals":[
+        {
+         "start":600,
+         "end":1260
+        }
+       ]
+      },
+      {
+       "from":"2027-01-01",
+       "to":"2027-01-01",
+       "kind":"swim",
+       "intervals":[
+        {
+         "start":600,
+         "end":1260
+        }
+       ]
+      },
+      {
+       "from":"2027-01-06",
+       "to":"2027-01-06",
+       "kind":"swim",
+       "intervals":[
+        {
+         "start":600,
+         "end":1260
+        }
+       ]
+      }
+     ],
      "notices":[],
      "pools":[],
      "amenities":{
@@ -3125,7 +3198,7 @@
    "name":"Aulangon ulkoilumajan sauna",
    "municipality":"Hämeenlinna",
    "municipalityCode":"109",
-   "operator":"",
+   "operator":"Nature360",
    "directory":"https://nature360finland.johku.com/fi_FI/aulangon-ulkoilumajan-sauna/saunavuoro",
    "sections":[
     {
@@ -3133,7 +3206,7 @@
      "name":"Aulangon ulkoilumajan sauna",
      "website":"https://nature360finland.johku.com/fi_FI/aulangon-ulkoilumajan-sauna/saunavuoro",
      "environment":"indoor",
-     "address":"Aulanko, Hämeenlinna",
+     "address":"Linnanen 77, 13900 Hämeenlinna",
      "reservationOnly":true,
      "hours":[
       {
@@ -3470,7 +3543,74 @@
      ],
      "hours":[],
      "holidays":[],
-     "exceptions":[],
+     "exceptions":[
+      {
+       "from":"2026-12-24",
+       "to":"2026-12-24",
+       "kind":"entry",
+       "intervals":[
+        {
+         "start":720,
+         "end":1320
+        }
+       ]
+      },
+      {
+       "from":"2026-12-25",
+       "to":"2026-12-25",
+       "kind":"entry",
+       "intervals":[
+        {
+         "start":720,
+         "end":1320
+        }
+       ]
+      },
+      {
+       "from":"2026-12-26",
+       "to":"2026-12-26",
+       "kind":"entry",
+       "intervals":[
+        {
+         "start":720,
+         "end":1320
+        }
+       ]
+      },
+      {
+       "from":"2026-12-31",
+       "to":"2026-12-31",
+       "kind":"entry",
+       "intervals":[
+        {
+         "start":720,
+         "end":1320
+        }
+       ]
+      },
+      {
+       "from":"2027-01-01",
+       "to":"2027-01-01",
+       "kind":"entry",
+       "intervals":[
+        {
+         "start":720,
+         "end":1320
+        }
+       ]
+      },
+      {
+       "from":"2027-01-06",
+       "to":"2027-01-06",
+       "kind":"entry",
+       "intervals":[
+        {
+         "start":720,
+         "end":1320
+        }
+       ]
+      }
+     ],
      "notices":[],
      "pools":[],
      "amenities":{
@@ -3762,6 +3902,12 @@
        "publisher":"genelec.com",
        "caption":"Exteriör",
        "cover":true
+      },
+      {
+       "url":"https://finlandnaturally.com/wp-content/uploads/2024/11/BodomAnttiRastivo3.jpg",
+       "source":"https://finlandnaturally.com/finnish-culture-food-heritage/bodom-bar-sauna-a-must-visit-destination-for-fans-of-finnish-heavy-metal/",
+       "publisher":"Antti Rastivo / Bodom Bar & Sauna",
+       "caption":"Bodom Bar & Saunan löylyhuone ja kiuas, Espoo"
       }
      ],
      "admission":[
@@ -4054,8 +4200,8 @@
      "contact":{
       "phone":"010 7830 450",
       "phoneSource":"https://api.lipas.fi/v1/sports-places/505771",
-      "email":"sales.karelia@sokoshotels.fi",
-      "emailSource":"https://api.lipas.fi/v1/sports-places/505771"
+      "email":"bomba.vastaanotto@sok.fi",
+      "emailSource":"https://www.sokoshotels.fi/en/hotel-contact-information"
      },
      "photos":[
       {
@@ -13370,8 +13516,8 @@
       ]
      },
      "contact":{
-      "phone":"030 6874 000",
-      "phoneSource":"https://api.lipas.fi/v1/sports-places/505779",
+      "phone":"0300 870 929",
+      "phoneSource":"https://www.holidayclubresorts.com/en/hotels-resorts/turun-caribia/good-to-know/",
       "email":"hotellimyynti.caribia@holidayclub.fi",
       "emailSource":"https://api.lipas.fi/v1/sports-places/505779"
      },
@@ -16488,7 +16634,68 @@
      ],
      "hours":[],
      "holidays":[],
-     "exceptions":[],
+     "exceptions":[
+      {
+       "from":"2026-12-24",
+       "to":"2026-12-24",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-24",
+       "to":"2026-12-24",
+       "kind":"swim",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-25",
+       "to":"2026-12-25",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-25",
+       "to":"2026-12-25",
+       "kind":"swim",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-26",
+       "to":"2026-12-26",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-26",
+       "to":"2026-12-26",
+       "kind":"swim",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-31",
+       "to":"2026-12-31",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-31",
+       "to":"2026-12-31",
+       "kind":"swim",
+       "intervals":[]
+      },
+      {
+       "from":"2027-01-01",
+       "to":"2027-01-01",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2027-01-01",
+       "to":"2027-01-01",
+       "kind":"swim",
+       "intervals":[]
+      }
+     ],
      "notices":[],
      "pools":[
       {
@@ -16628,7 +16835,7 @@
    "name":"Ikaalisten kylpylä",
    "municipality":"Ikaalinen",
    "municipalityCode":"143",
-   "operator":"",
+   "operator":"Ikaalinen Spa Oy",
    "directory":"https://api.lipas.fi/v1/sports-place-types/3130",
    "sections":[
     {
@@ -18291,7 +18498,7 @@
    "name":"Imatran Kylpylä",
    "municipality":"Imatra",
    "municipalityCode":"153",
-   "operator":"",
+   "operator":"Imatran Kylpylä Oy",
    "directory":"https://api.lipas.fi/v1/sports-place-types/3130",
    "sections":[
     {
@@ -19878,7 +20085,8 @@
         "Avoimet vesiliikunnat 3,80 €/kerta + uimahallimaksu (ti klo 14.45–15.30 Inkeroisissa; kaudet 24.8.–4.12.2026 ja 11.1.–30.4.2027)",
         "Koulujen oppilaat luokittain 4,50 €/oppilas; päiväkotien lapset ryhmittäin 4,50 €/lapsi",
         "Uinti ja kuntosali: aikuiset 10 €, alennusryhmät 9 € (10 krt 84/65 €)",
-        "Vuokraus: uimapuku, uimahousut ja pyyheliina 5,50 €/kpl; laudeliina 1,65 €/kpl"
+        "Vuokraus: uimapuku, uimahousut ja pyyheliina 5,50 €/kpl; laudeliina 1,65 €/kpl",
+        "Kuntosali: aikuiset kertamaksu 5,50 €, 10 krt 44 €, 50 krt 201 €, vuosikortti 342 €; alennusryhmät kertamaksu 4,50 €, 10 krt 30 €, 50 krt 131 €, vuosikortti 215 €"
        ],
        "terms":[
         "Uintiaika pukeutumisineen 1,5 tuntia.",
@@ -22776,7 +22984,7 @@
    "name":"Järvisydämen Järvikylpylä",
    "municipality":"Rantasalmi",
    "municipalityCode":"681",
-   "operator":"",
+   "operator":"Järvisydän Oy",
    "directory":"https://api.lipas.fi/v1/sports-place-types/3130",
    "sections":[
     {
@@ -23458,13 +23666,23 @@
        "from":"2026-12-26",
        "to":"2026-12-26",
        "kind":"entry",
-       "unconfirmed":true
+       "intervals":[
+        {
+         "start":900,
+         "end":1260
+        }
+       ]
       },
       {
        "from":"2026-12-31",
        "to":"2026-12-31",
        "kind":"entry",
-       "unconfirmed":true
+       "intervals":[
+        {
+         "start":1020,
+         "end":1260
+        }
+       ]
       },
       {
        "from":"2027-01-01",
@@ -24937,7 +25155,7 @@
    "name":"Kampin liikuntakeskuksen uima-allas",
    "municipality":"Helsinki",
    "municipalityCode":"091",
-   "operator":"",
+   "operator":"Helsingin kaupunki",
    "directory":"https://api.lipas.fi/v1/sports-places/?typeCodes=3120",
    "sections":[
     {
@@ -27614,8 +27832,8 @@
       ]
      },
      "contact":{
-      "phone":"030 686 3000",
-      "phoneSource":"https://api.lipas.fi/v1/sports-places/505746",
+      "phone":"0300 870 979",
+      "phoneSource":"https://www.holidayclubresorts.com/en/hotels-resorts/katinkulta/good-to-know/",
       "email":"hotellimyynti.katinkulta@holidayclub.fi",
       "emailSource":"https://api.lipas.fi/v1/sports-places/505746"
      },
@@ -28920,7 +29138,7 @@
    "name":"Keinonkankaan maauimala",
    "municipality":"Siikalatva",
    "municipalityCode":"791",
-   "operator":"",
+   "operator":"Siikalatvan kunta",
    "directory":"https://api.lipas.fi/v1/sports-places/?typeCodes=3210",
    "sections":[
     {
@@ -29370,7 +29588,7 @@
         ],
         [
          {
-          "start":720,
+          "start":540,
           "end":960
          }
         ],
@@ -35667,7 +35885,7 @@
      "name":"Koli Relax Spa",
      "website":"https://kolirelaxspa.fi/aukiolo-ja-hinnat",
      "environment":"indoor",
-     "address":"Ylä-Kolintie 39, 83960 Koli",
+     "address":"Ylä-Kolintie 39, 83960 Lieksa",
      "location":[
       63.09670904334516,
       29.805202255244133
@@ -35903,8 +36121,8 @@
      "contact":{
       "phone":"020 1234 662",
       "phoneSource":"https://api.lipas.fi/v1/sports-places/609429",
-      "email":"sales.karelia@sokoshotels.fi",
-      "emailSource":"https://api.lipas.fi/v1/sports-places/609429"
+      "email":"koli.reception@sok.fi",
+      "emailSource":"https://www.sokoshotels.fi/en/hotel-contact-information"
      },
      "photos":[
       {
@@ -38494,7 +38712,7 @@
    "name":"Kruunupuiston kylpylä",
    "municipality":"Savonlinna",
    "municipalityCode":"740",
-   "operator":"",
+   "operator":"Kruunupuisto Oy",
    "directory":"https://api.lipas.fi/v1/sports-place-types/3130",
    "sections":[
     {
@@ -39338,16 +39556,40 @@
      "holidays":[],
      "exceptions":[
       {
+       "from":"2026-12-24",
+       "to":"2026-12-24",
+       "kind":"entry",
+       "unconfirmed":true
+      },
+      {
        "kind":"entry",
        "from":"2026-12-25",
        "to":"2026-12-25",
        "intervals":[]
       },
       {
+       "from":"2026-12-26",
+       "to":"2026-12-26",
+       "kind":"entry",
+       "unconfirmed":true
+      },
+      {
        "kind":"entry",
        "from":"2026-12-30",
        "to":"2026-12-31",
        "intervals":[]
+      },
+      {
+       "from":"2027-01-01",
+       "to":"2027-01-01",
+       "kind":"entry",
+       "unconfirmed":true
+      },
+      {
+       "from":"2027-01-06",
+       "to":"2027-01-06",
+       "kind":"entry",
+       "unconfirmed":true
       }
      ],
      "notices":[],
@@ -39942,7 +40184,7 @@
    "name":"Kuninkaanlähteen maauimala",
    "municipality":"Kankaanpää",
    "municipalityCode":"214",
-   "operator":"",
+   "operator":"SF-Caravan Satakunta ry",
    "directory":"https://api.lipas.fi/v1/sports-place-types/3210",
    "sections":[
     {
@@ -40105,7 +40347,7 @@
    "name":"Kunnonlähde uimahalli",
    "municipality":"Kankaanpää",
    "municipalityCode":"214",
-   "operator":"",
+   "operator":"Kankaanpään Kangaspolku Oy",
    "directory":"https://api.lipas.fi/v1/sports-place-types/3110",
    "sections":[
     {
@@ -40326,8 +40568,8 @@
      "contact":{
       "phone":"02 57 333",
       "phoneSource":"https://api.lipas.fi/v1/sports-places/505867",
-      "email":"respa@kuntke.fi",
-      "emailSource":"https://api.lipas.fi/v1/sports-places/505867"
+      "email":"respa@kunnonlahde.fi",
+      "emailSource":"https://www.kunnonlahde.fi/liikunta-ja-hyvinvointi/"
      },
      "photos":[
       {
@@ -42031,10 +42273,8 @@
       ]
      },
      "contact":{
-      "phone":"+358400814770",
-      "phoneSource":"https://api.lipas.fi/v1/sports-places/620322",
-      "email":"jaakko.niiranen@kuortane.com",
-      "emailSource":"https://api.lipas.fi/v1/sports-places/620322"
+      "phone":"06 5166 111",
+      "phoneSource":"https://www.kuortane.com/uintikeskus.html"
      },
      "photos":[
       {
@@ -43916,12 +44156,12 @@
         "Avoimet vesiliikunnat 3,80 €/kerta + uimahallimaksu (ke klo 10.15–11 Kuusankoskella; kaudet 24.8.–4.12.2026 ja 11.1.–30.4.2027)",
         "Koulujen oppilaat luokittain 4,50 €/oppilas; päiväkotien lapset ryhmittäin 4,50 €/lapsi",
         "Uinti ja kuntosali: aikuiset 10 €, alennusryhmät 9 € (10 krt 84/65 €)",
-        "Vuokraus: uimapuku, uimahousut ja pyyheliina 5,50 €/kpl; laudeliina 1,65 €/kpl"
+        "Vuokraus: uimapuku, uimahousut ja pyyheliina 5,50 €/kpl; laudeliina 1,65 €/kpl",
+        "Kuntosali: aikuiset kertamaksu 5,50 €, 10 krt 44 €, 50 krt 201 €, vuosikortti 342 €; alennusryhmät kertamaksu 4,50 €, 10 krt 30 €, 50 krt 131 €, vuosikortti 215 €"
        ],
        "terms":[
         "Uintiaika pukeutumisineen 1,5 tuntia.",
         "Asiakaskortin panttimaksu 6 €.",
-        "Maksuvälineet: käteinen, pankki-/luottokortti, Epassi, Edenred.",
         "Kassa sulkeutuu tuntia ennen, uintiaika päättyy 30 min ennen sulkemista.",
         "Maksuvälineet: käteinen, pankki-/luottokortti, E-passi, Edenred Pay ja Mastercard-pohjainen Edenred-kortti.",
         "Uimahallikortteja sekä uimahallien kuntosalikortteja voi ladata myös Kouvolan kaupungin verkkokaupassa (maksutapaa ei nimetty sivulla)."
@@ -44393,7 +44633,7 @@
    "name":"Kylpylä SaniFani",
    "municipality":"Kalajoki",
    "municipalityCode":"208",
-   "operator":"",
+   "operator":"Kalajoen Hiekkasärkät Oy",
    "directory":"https://api.lipas.fi/v1/sports-place-types/3130",
    "sections":[
     {
@@ -45050,10 +45290,10 @@
       ]
      },
      "contact":{
-      "phone":"0400 102 121",
-      "phoneSource":"https://api.lipas.fi/v1/sports-places/609447",
-      "email":"spa.kalajoki@santashotels.fi",
-      "emailSource":"https://api.lipas.fi/v1/sports-places/609447"
+      "phone":"044 728 5921",
+      "phoneSource":"https://sanifani.fi/aukioloajat-ja-hinnasto/",
+      "email":"sanifani@hiekkasarkat.fi",
+      "emailSource":"https://sanifani.fi/aukioloajat-ja-hinnasto/"
      },
      "photos":[
       {
@@ -45403,8 +45643,8 @@
      "contact":{
       "phone":"040 153 99 33",
       "phoneSource":"https://api.lipas.fi/v1/sports-places/508116",
-      "email":"laajavuori.kylpyla@scandichotels.com",
-      "emailSource":"https://api.lipas.fi/v1/sports-places/508116"
+      "email":"laajavuori@scandichotels.com",
+      "emailSource":"https://www.scandichotels.com/fi/hotellit/scandic-laajavuori"
      },
      "photos":[
       {
@@ -45807,7 +46047,7 @@
    "name":"Kylpylähotelli Kunnonpaikka",
    "municipality":"Siilinjärvi",
    "municipalityCode":"749",
-   "operator":"",
+   "operator":"Huoltoliitto ry",
    "directory":"https://api.lipas.fi/v1/sports-place-types/3130",
    "sections":[
     {
@@ -46255,8 +46495,8 @@
       ]
      },
      "contact":{
-      "phone":"044 747 6520",
-      "phoneSource":"https://api.lipas.fi/v1/sports-places/505770",
+      "phone":"010 208 7275",
+      "phoneSource":"https://kunnonpaikka.com/",
       "email":"hyvinvointi@kunnonpaikka.com",
       "emailSource":"https://api.lipas.fi/v1/sports-places/505770"
      },
@@ -46602,8 +46842,8 @@
       ]
      },
      "contact":{
-      "phone":"030 608 30",
-      "phoneSource":"https://api.lipas.fi/v1/sports-places/529314",
+      "phone":"030 608 3180",
+      "phoneSource":"https://www.rauhalahti.fi/kylpyla/aukioloajat-hinnat-ja-allasinfo/",
       "email":"myynti@rauhalahti.fi",
       "emailSource":"https://api.lipas.fi/v1/sports-places/529314"
      },
@@ -53328,7 +53568,7 @@
    "name":"Levi Hotel Spa",
    "municipality":"Kittilä",
    "municipalityCode":"261",
-   "operator":"",
+   "operator":"Levin Matkailukeskus Oy",
    "directory":"https://api.lipas.fi/v1/sports-place-types/3130",
    "sections":[
     {
@@ -53640,8 +53880,8 @@
      "contact":{
       "phone":"016 646 301",
       "phoneSource":"https://api.lipas.fi/v1/sports-places/505755",
-      "email":"spa@levihotelspa.fi",
-      "emailSource":"https://api.lipas.fi/v1/sports-places/505755"
+      "email":"sales@levihotelspa.fi",
+      "emailSource":"https://www.levihotelspa.fi"
      },
      "photos":[
       {
@@ -54027,7 +54267,7 @@
    "name":"Lillonkarin rantasauna",
    "municipality":"Rauma",
    "municipalityCode":"684",
-   "operator":"",
+   "operator":"Rauman kaupunki",
    "directory":"https://www.pulahda.fi/saunat/",
    "sections":[
     {
@@ -54158,7 +54398,7 @@
        ]
       }
      ],
-     "address":"Lillonkarintie 57a, Unaja",
+     "address":"Lillonkarintie 57 A, 26910 Unaja",
      "photos":[
       {
        "url":"https://www.rauma.fi/wp-content/uploads/2024/05/lillonkarin-saunarakennus.jpg",
@@ -54184,9 +54424,7 @@
      ],
      "contact":{
       "phone":"0400 114 332",
-      "phoneSource":"https://www.rauma.fi/palvelut/liikunta-ja-ulkoilu/uimapaikat-ja-rantasaunat/",
-      "email":"esa.kivimaki@outlook.com",
-      "emailSource":"https://www.rauma.fi/palvelut/liikunta-ja-ulkoilu/uimapaikat-ja-rantasaunat/"
+      "phoneSource":"https://www.rauma.fi/palvelut/liikunta-ja-ulkoilu/uimapaikat-ja-rantasaunat/"
      },
      "reservationOnly":false
     }
@@ -59581,7 +59819,7 @@
    "name":"Lylyn Pisara",
    "municipality":"Toholampi",
    "municipalityCode":"849",
-   "operator":"",
+   "operator":"Lylyn Pisara Oy",
    "directory":"https://api.lipas.fi/v1/sports-places/?typeCodes=3110",
    "sections":[
     {
@@ -59799,8 +60037,8 @@
       }
      ],
      "contact":{
-      "phone":"(06) 862 3161",
-      "phoneSource":"https://api.lipas.fi/v1/sports-places/505898"
+      "phone":"044 562 3170",
+      "phoneSource":"https://lylynpisara.fi/uimahalli-toholampi/"
      },
      "photos":[
       {
@@ -71986,7 +72224,7 @@
     {
      "id":"fi-oriveden-uimahalli",
      "name":"Oriveden uimahalli",
-     "website":"https://api.lipas.fi/v1/sports-places/505925",
+     "website":"https://orivesi.fi/asukkaalle/liikunta/uimahalli/",
      "environment":"indoor",
      "address":"Koulutie 3, 35300 Orivesi",
      "location":[
@@ -71995,7 +72233,80 @@
      ],
      "hours":[],
      "holidays":[],
-     "exceptions":[],
+     "exceptions":[
+      {
+       "from":"2026-12-24",
+       "to":"2026-12-24",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-24",
+       "to":"2026-12-24",
+       "kind":"swim",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-25",
+       "to":"2026-12-25",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-25",
+       "to":"2026-12-25",
+       "kind":"swim",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-26",
+       "to":"2026-12-26",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-26",
+       "to":"2026-12-26",
+       "kind":"swim",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-31",
+       "to":"2026-12-31",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-31",
+       "to":"2026-12-31",
+       "kind":"swim",
+       "intervals":[]
+      },
+      {
+       "from":"2027-01-01",
+       "to":"2027-01-01",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2027-01-01",
+       "to":"2027-01-01",
+       "kind":"swim",
+       "intervals":[]
+      },
+      {
+       "from":"2027-01-06",
+       "to":"2027-01-06",
+       "kind":"entry",
+       "unconfirmed":true
+      },
+      {
+       "from":"2027-01-06",
+       "to":"2027-01-06",
+       "kind":"swim",
+       "unconfirmed":true
+      }
+     ],
      "notices":[],
      "pools":[
       {
@@ -72879,7 +73190,49 @@
      ],
      "hours":[],
      "holidays":[],
-     "exceptions":[],
+     "exceptions":[
+      {
+       "from":"2026-12-24",
+       "to":"2026-12-24",
+       "kind":"swim",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-25",
+       "to":"2026-12-25",
+       "kind":"swim",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-26",
+       "to":"2026-12-26",
+       "kind":"swim",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-31",
+       "to":"2026-12-31",
+       "kind":"swim",
+       "intervals":[]
+      },
+      {
+       "from":"2027-01-01",
+       "to":"2027-01-01",
+       "kind":"swim",
+       "intervals":[]
+      },
+      {
+       "from":"2027-01-06",
+       "to":"2027-01-06",
+       "kind":"swim",
+       "intervals":[
+        {
+         "start":840,
+         "end":1050
+        }
+       ]
+      }
+     ],
      "notices":[],
      "pools":[
       {
@@ -73440,7 +73793,7 @@
     {
      "id":"fi-pajulahden-uimahalli",
      "name":"Pajulahden uimahalli",
-     "website":"https://pajulahti.com/wp-content/uploads/2025/01/Yleishinnasto_2025_2.pdf#page=4",
+     "website":"https://www.kolmekampusta.fi/en/leisure/activities/pajulahti-swimming-hall",
      "environment":"indoor",
      "address":"Pajulahdentie 167, 15560 Nastola",
      "location":[
@@ -78631,7 +78984,12 @@
        "from":"2026-12-26",
        "to":"2026-12-26",
        "kind":"entry",
-       "unconfirmed":true
+       "intervals":[
+        {
+         "start":630,
+         "end":1020
+        }
+       ]
       },
       {
        "from":"2026-12-26",
@@ -78648,7 +79006,12 @@
        "from":"2026-12-31",
        "to":"2026-12-31",
        "kind":"entry",
-       "unconfirmed":true
+       "intervals":[
+        {
+         "start":375,
+         "end":900
+        }
+       ]
       },
       {
        "from":"2026-12-31",
@@ -78689,7 +79052,12 @@
        "from":"2027-01-06",
        "to":"2027-01-06",
        "kind":"entry",
-       "unconfirmed":true
+       "intervals":[
+        {
+         "start":630,
+         "end":1020
+        }
+       ]
       },
       {
        "from":"2027-01-06",
@@ -80791,7 +81159,7 @@
    "name":"Rajamäen uimahalli",
    "municipality":"Nurmijärvi",
    "municipalityCode":"543",
-   "operator":"",
+   "operator":"Rajamäen Uimahalli Oy",
    "directory":"https://api.lipas.fi/v1/sports-place-types/3110",
    "sections":[
     {
@@ -89014,7 +89382,44 @@
      ],
      "hours":[],
      "holidays":[],
-     "exceptions":[],
+     "exceptions":[
+      {
+       "from":"2026-12-24",
+       "to":"2026-12-24",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-25",
+       "to":"2026-12-25",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-26",
+       "to":"2026-12-26",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-31",
+       "to":"2026-12-31",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2027-01-01",
+       "to":"2027-01-01",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2027-01-06",
+       "to":"2027-01-06",
+       "kind":"entry",
+       "intervals":[]
+      }
+     ],
      "notices":[],
      "pools":[],
      "amenities":{
@@ -91690,8 +92095,8 @@
       ]
      },
      "contact":{
-      "phone":"03 658 8188",
-      "phoneSource":"https://api.lipas.fi/v1/sports-places/505729",
+      "phone":"03 0606 2588",
+      "phoneSource":"https://www.scandichotels.com/fi/hotellit/scandic-aulanko/kylpyla",
       "email":"aulanko@scandichotels.com",
       "emailSource":"https://api.lipas.fi/v1/sports-places/505729"
      },
@@ -94929,7 +95334,44 @@
      ],
      "hours":[],
      "holidays":[],
-     "exceptions":[],
+     "exceptions":[
+      {
+       "from":"2026-12-24",
+       "to":"2026-12-24",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-25",
+       "to":"2026-12-25",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-26",
+       "to":"2026-12-26",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-31",
+       "to":"2026-12-31",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2027-01-01",
+       "to":"2027-01-01",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2027-01-06",
+       "to":"2027-01-06",
+       "kind":"entry",
+       "intervals":[]
+      }
+     ],
      "notices":[],
      "pools":[],
      "amenities":{
@@ -98689,7 +99131,80 @@
      ],
      "hours":[],
      "holidays":[],
-     "exceptions":[],
+     "exceptions":[
+      {
+       "from":"2026-12-24",
+       "to":"2026-12-24",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-24",
+       "to":"2026-12-24",
+       "kind":"swim",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-25",
+       "to":"2026-12-25",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-25",
+       "to":"2026-12-25",
+       "kind":"swim",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-26",
+       "to":"2026-12-26",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-26",
+       "to":"2026-12-26",
+       "kind":"swim",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-31",
+       "to":"2026-12-31",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-31",
+       "to":"2026-12-31",
+       "kind":"swim",
+       "intervals":[]
+      },
+      {
+       "from":"2027-01-01",
+       "to":"2027-01-01",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2027-01-01",
+       "to":"2027-01-01",
+       "kind":"swim",
+       "intervals":[]
+      },
+      {
+       "from":"2027-01-06",
+       "to":"2027-01-06",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2027-01-06",
+       "to":"2027-01-06",
+       "kind":"swim",
+       "intervals":[]
+      }
+     ],
      "notices":[],
      "pools":[
       {
@@ -107022,10 +107537,8 @@
       ]
      },
      "contact":{
-      "phone":"02 - 6774 700",
-      "phoneSource":"https://api.lipas.fi/v1/sports-places/506002",
-      "email":"etunimi.sukunimi@ulvila.fi",
-      "emailSource":"https://api.lipas.fi/v1/sports-places/506002"
+      "phone":"0400 134524",
+      "phoneSource":"https://www.ulvila.fi/palvelut-ja-asuminen/vapaa-aikapalvelut/liikuntapalvelut/kaskelotti/"
      },
      "photos":[
       {
@@ -110111,7 +110624,8 @@
         "Koulu- ja päiväkotiryhmät 4,50 €/oppilas",
         "Koulujen oppilaat luokittain 4,50 €/oppilas; päiväkotien lapset ryhmittäin 4,50 €/lapsi",
         "Uinti ja kuntosali: aikuiset 10 €, alennusryhmät 9 € (10 krt 84/65 €)",
-        "Vuokraus: uimapuku, uimahousut ja pyyheliina 5,50 €/kpl; laudeliina 1,65 €/kpl"
+        "Vuokraus: uimapuku, uimahousut ja pyyheliina 5,50 €/kpl; laudeliina 1,65 €/kpl",
+        "Kuntosali: aikuiset kertamaksu 5,50 €, 10 krt 44 €, 50 krt 201 €, vuosikortti 342 €; alennusryhmät kertamaksu 4,50 €, 10 krt 30 €, 50 krt 131 €, vuosikortti 215 €"
        ],
        "terms":[
         "Uintiaika pukeutumisineen 1,5 tuntia.",
@@ -112315,7 +112829,7 @@
        ],
        "notes":[],
        "source":{
-        "url":"https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/vesiliikuntakeskus-aaltoalvari",
+        "url":"https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/aaltoalvari",
         "checkedAt":"2026-12-12T22:46:00.000Z"
        }
       },
@@ -112368,7 +112882,7 @@
        ],
        "notes":[],
        "source":{
-        "url":"https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/vesiliikuntakeskus-aaltoalvari",
+        "url":"https://www.jyvaskyla.fi/liikunta/liikuntapaikat/uimahallit/aaltoalvari",
         "checkedAt":"2026-12-12T22:46:00.000Z"
        }
       }
@@ -115638,13 +116152,23 @@
        "from":"2027-01-01",
        "to":"2027-01-01",
        "kind":"swim",
-       "unconfirmed":true
+       "intervals":[
+        {
+         "start":600,
+         "end":1230
+        }
+       ]
       },
       {
        "from":"2027-01-06",
        "to":"2027-01-06",
        "kind":"swim",
-       "unconfirmed":true
+       "intervals":[
+        {
+         "start":600,
+         "end":1230
+        }
+       ]
       }
      ],
      "notices":[],
@@ -117772,7 +118296,44 @@
      ],
      "hours":[],
      "holidays":[],
-     "exceptions":[],
+     "exceptions":[
+      {
+       "from":"2026-12-24",
+       "to":"2026-12-24",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-25",
+       "to":"2026-12-25",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-26",
+       "to":"2026-12-26",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-31",
+       "to":"2026-12-31",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2027-01-01",
+       "to":"2027-01-01",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2027-01-06",
+       "to":"2027-01-06",
+       "kind":"entry",
+       "intervals":[]
+      }
+     ],
      "notices":[],
      "pools":[],
      "amenities":{
@@ -124606,6 +125167,12 @@
        "unconfirmed":true
       },
       {
+       "from":"2026-12-31",
+       "to":"2026-12-31",
+       "kind":"entry",
+       "unconfirmed":true
+      },
+      {
        "from":"2027-01-01",
        "to":"2027-01-01",
        "kind":"entry",
@@ -125199,7 +125766,44 @@
      "reservationOnly":true,
      "hours":[],
      "holidays":[],
-     "exceptions":[],
+     "exceptions":[
+      {
+       "from":"2026-12-24",
+       "to":"2026-12-24",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-25",
+       "to":"2026-12-25",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-26",
+       "to":"2026-12-26",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-31",
+       "to":"2026-12-31",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2027-01-01",
+       "to":"2027-01-01",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2027-01-06",
+       "to":"2027-01-06",
+       "kind":"entry",
+       "intervals":[]
+      }
+     ],
      "notices":[],
      "pools":[],
      "amenities":{
@@ -125307,7 +125911,44 @@
      "reservationOnly":true,
      "hours":[],
      "holidays":[],
-     "exceptions":[],
+     "exceptions":[
+      {
+       "from":"2026-12-24",
+       "to":"2026-12-24",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-25",
+       "to":"2026-12-25",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-26",
+       "to":"2026-12-26",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-31",
+       "to":"2026-12-31",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2027-01-01",
+       "to":"2027-01-01",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2027-01-06",
+       "to":"2027-01-06",
+       "kind":"entry",
+       "intervals":[]
+      }
+     ],
      "notices":[],
      "pools":[],
      "amenities":{
@@ -125414,7 +126055,44 @@
      "environment":"indoor",
      "hours":[],
      "holidays":[],
-     "exceptions":[],
+     "exceptions":[
+      {
+       "from":"2026-12-24",
+       "to":"2026-12-24",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-25",
+       "to":"2026-12-25",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-26",
+       "to":"2026-12-26",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-31",
+       "to":"2026-12-31",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2027-01-01",
+       "to":"2027-01-01",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2027-01-06",
+       "to":"2027-01-06",
+       "kind":"entry",
+       "intervals":[]
+      }
+     ],
      "notices":[],
      "pools":[],
      "amenities":{
@@ -129969,37 +130647,28 @@
      "holidays":[],
      "exceptions":[
       {
+       "from":"2026-12-23",
+       "to":"2026-12-23",
+       "kind":"entry",
+       "unconfirmed":true
+      },
+      {
        "from":"2026-12-24",
        "to":"2026-12-24",
        "kind":"entry",
-       "intervals":[
-        {
-         "start":720,
-         "end":1080
-        }
-       ]
+       "unconfirmed":true
       },
       {
        "from":"2026-12-25",
        "to":"2026-12-25",
        "kind":"entry",
-       "intervals":[
-        {
-         "start":720,
-         "end":1080
-        }
-       ]
+       "unconfirmed":true
       },
       {
        "from":"2026-12-26",
        "to":"2026-12-26",
        "kind":"entry",
-       "intervals":[
-        {
-         "start":600,
-         "end":1080
-        }
-       ]
+       "unconfirmed":true
       },
       {
        "from":"2026-12-31",
@@ -130016,12 +130685,6 @@
       {
        "from":"2027-01-06",
        "to":"2027-01-06",
-       "kind":"entry",
-       "unconfirmed":true
-      },
-      {
-       "from":"2026-12-23",
-       "to":"2026-12-23",
        "kind":"entry",
        "unconfirmed":true
       }
@@ -135275,10 +135938,43 @@
        ]
       },
       {
+       "from":"2026-12-25",
+       "to":"2026-12-25",
+       "kind":"entry",
+       "intervals":[
+        {
+         "start":960,
+         "end":1320
+        }
+       ]
+      },
+      {
+       "from":"2026-12-26",
+       "to":"2026-12-26",
+       "kind":"entry",
+       "intervals":[
+        {
+         "start":840,
+         "end":1320
+        }
+       ]
+      },
+      {
        "from":"2026-12-31",
        "to":"2026-12-31",
        "kind":"entry",
        "intervals":[]
+      },
+      {
+       "from":"2027-01-01",
+       "to":"2027-01-01",
+       "kind":"entry",
+       "intervals":[
+        {
+         "start":960,
+         "end":1320
+        }
+       ]
       },
       {
        "from":"2027-01-06",
@@ -137272,7 +137968,44 @@
      "address":"Kesäsiirtolantie 71, 31380 Tammela",
      "hours":[],
      "holidays":[],
-     "exceptions":[],
+     "exceptions":[
+      {
+       "from":"2026-12-24",
+       "to":"2026-12-24",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-25",
+       "to":"2026-12-25",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-26",
+       "to":"2026-12-26",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-31",
+       "to":"2026-12-31",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2027-01-01",
+       "to":"2027-01-01",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2027-01-06",
+       "to":"2027-01-06",
+       "kind":"entry",
+       "intervals":[]
+      }
+     ],
      "notices":[],
      "pools":[],
      "amenities":{
@@ -137785,6 +138518,30 @@
          "end":1260
         }
        ]
+      },
+      {
+       "from":"2026-12-24",
+       "to":"2026-12-24",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-25",
+       "to":"2026-12-25",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-26",
+       "to":"2026-12-26",
+       "kind":"entry",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-31",
+       "to":"2026-12-31",
+       "kind":"entry",
+       "intervals":[]
       }
      ],
      "notices":[],
@@ -140165,7 +140922,23 @@
       "email":"veikkola@gmail.com",
       "phoneSource":"https://tilapankki.fi/tuote/veikkolan-kylasauna/",
       "emailSource":"https://tilapankki.fi/tuote/veikkolan-kylasauna/"
-     }
+     },
+     "admission":[
+      {
+       "url":"https://tilapankki.fi/tuote/veikkolan-kylasauna/",
+       "checkedAt":"2026-12-14T06:23:00.000Z",
+       "title":"Vuokraushinnat",
+       "prices":[
+        "Vuokraus 4 h: 70 €",
+        "Yhdistyksen jäsenet 4 h: 45 €"
+       ],
+       "terms":[
+        "Varattava kyläsauna enintään 10 henkilölle; itse lämmitettävä, kantovesi järvestä, ei suihkua.",
+        "Peruutus yli 7 vrk ennen: hyvitys 90 %; yli 2 vrk ennen: hyvitys 50 %.",
+        "Sauna pois käytöstä remontin vuoksi 30.11.2026 saakka; uudelleenavausta ei ole vahvistettu sivulla."
+       ]
+      }
+     ]
     }
    ]
   },
@@ -140986,7 +141759,19 @@
       "phoneSource":"https://hollola.fi/kunta-ja-hallinto/asiointi2/tilavaraukset/",
       "email":"tilavaraukset@hollola.fi",
       "emailSource":"https://hollola.fi/kunta-ja-hallinto/asiointi2/tilavaraukset/"
-     }
+     },
+     "admission":[
+      {
+       "url":"https://hollola.fi/vapaa-aika/liikunta/uimarannat/",
+       "checkedAt":"2026-12-14T06:23:00.000Z",
+       "title":"Maksut",
+       "prices":[],
+       "terms":[
+        "Kunnan uimarannat maksutta kuntalaisten käytössä (sivu päivitetty 16.11.2026); talviuimapaikka Teuronpolku 4, 16800 Hämeenkoski.",
+        "Ei-kuntalaisten maksua ei ole julkaistu; rantasaunan vuokraushintaa ei ole julkaistu (Timmi)."
+       ]
+      }
+     ]
     }
    ]
   },
@@ -144938,7 +145723,20 @@
        "cover":false
       }
      ],
-     "admission":[],
+     "admission":[
+      {
+       "url":"https://www.uintiseura.fi/Vesaniemen-sauna/",
+       "checkedAt":"2026-12-14T06:25:00.000Z",
+       "title":"Kylmäuinti — pukusuoja",
+       "prices":[
+        "Pukusuojan käyttömaksu 30 € / kausi 1.9.–31.8."
+       ],
+       "terms":[
+        "Maksun laskuttaa Kangasalan kaupunki; avain etukäteen kaupungin vapaa-aikapalveluista, kadonneesta avaimesta vähintään 50 €.",
+        "Saunavuorojen kertamaksun ajantasaista hintaa ei ole julkaistu sivulla — ei vahvistettu."
+       ]
+      }
+     ],
      "location":[
       61.467535,
       24.0825162
@@ -146316,7 +147114,12 @@
        "available":null
       },
       "gym":{
-       "available":null
+       "available":true,
+       "source":{
+        "url":"https://www.hyvinkaa.fi/kulttuuri-ja-vapaa-aika/liikunta/virkistys-ja-ulkoilu1/uimarannat/",
+        "checkedAt":"2026-12-14T06:27:00.000Z"
+       },
+       "note":"Ulkokuntosali."
       },
       "classes":{
        "available":null
@@ -146328,13 +147131,23 @@
        "available":null
       },
       "cafe":{
-       "available":null
+       "available":true,
+       "source":{
+        "url":"https://www.hyvinkaa.fi/kulttuuri-ja-vapaa-aika/liikunta/virkistys-ja-ulkoilu1/uimarannat/",
+        "checkedAt":"2026-12-14T06:27:00.000Z"
+       },
+       "note":"Kioski."
       },
       "accessible":{
        "available":null
       },
       "relaxArea":{
-       "available":null
+       "available":true,
+       "source":{
+        "url":"https://www.hyvinkaa.fi/kulttuuri-ja-vapaa-aika/liikunta/virkistys-ja-ulkoilu1/uimarannat/",
+        "checkedAt":"2026-12-14T06:27:00.000Z"
+       },
+       "note":"Hiekkaranta ja auringonottoalue."
       }
      },
      "schedules":[],
@@ -146406,7 +147219,7 @@
    "name":"Koivusaaren maauimala",
    "municipality":"Kouvola",
    "municipalityCode":"286",
-   "operator":"",
+   "operator":"Kouvolan kaupunki",
    "directory":"https://api.lipas.fi/v1/sports-place-types/3210",
    "aliases":[
     "Myllykosken Koivusaaren maauimala"
@@ -152049,7 +152862,58 @@
       }
      ],
      "holidays":[],
-     "exceptions":[],
+     "exceptions":[
+      {
+       "from":"2026-12-24",
+       "to":"2026-12-24",
+       "kind":"swim",
+       "intervals":[]
+      },
+      {
+       "from":"2026-12-25",
+       "to":"2026-12-25",
+       "kind":"swim",
+       "intervals":[
+        {
+         "start":720,
+         "end":1200
+        }
+       ]
+      },
+      {
+       "from":"2026-12-31",
+       "to":"2026-12-31",
+       "kind":"swim",
+       "intervals":[
+        {
+         "start":720,
+         "end":1200
+        }
+       ]
+      },
+      {
+       "from":"2027-01-01",
+       "to":"2027-01-01",
+       "kind":"swim",
+       "intervals":[
+        {
+         "start":720,
+         "end":1200
+        }
+       ]
+      },
+      {
+       "from":"2027-01-06",
+       "to":"2027-01-06",
+       "kind":"swim",
+       "intervals":[
+        {
+         "start":720,
+         "end":1200
+        }
+       ]
+      }
+     ],
      "notices":[],
      "pools":[],
      "reservationOnly":true,
@@ -153007,7 +153871,12 @@
        "available":null
       },
       "relaxArea":{
-       "available":null
+       "available":true,
+       "source":{
+        "url":"https://laitakarinmerihelmi.fi/",
+        "checkedAt":"2026-12-14T06:27:00.000Z"
+       },
+       "note":"Aurinkoterassi."
       },
       "babysim":{
        "available":null
@@ -153191,7 +154060,12 @@
        "available":null
       },
       "relaxArea":{
-       "available":null
+       "available":true,
+       "source":{
+        "url":"https://saunaravintolakaarna.fi/sauna/",
+        "checkedAt":"2026-12-14T06:27:00.000Z"
+       },
+       "note":"300-paikkainen vilvoitteluterassi saunan jälkeen."
       },
       "babysim":{
        "available":null
@@ -153347,7 +154221,12 @@
        "available":null
       },
       "relaxArea":{
-       "available":null
+       "available":true,
+       "source":{
+        "url":"https://vakkasuomenlatu.suomenlatu.org/metsalehdon-sauna/",
+        "checkedAt":"2026-12-14T06:27:00.000Z"
+       },
+       "note":"Takkatupa saunarakennuksessa."
       },
       "babysim":{
        "available":null

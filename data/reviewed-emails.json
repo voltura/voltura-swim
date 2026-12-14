@@ -692,5 +692,41 @@
       "email": "info@piggelins.se",
       "source": "https://piggelins.se/wp-content/uploads/Valkomstbrev-Piggelins_barnsim.pdf"
     }
+  },
+  "fi-bomba-spa": {
+    "fi-bomba-spa": {
+      "email": "bomba.vastaanotto@sok.fi",
+      "source": "https://www.sokoshotels.fi/en/hotel-contact-information"
+    }
+  },
+  "fi-koli-relax-spa": {
+    "fi-koli-relax-spa": {
+      "email": "koli.reception@sok.fi",
+      "source": "https://www.sokoshotels.fi/en/hotel-contact-information"
+    }
+  },
+  "fi-kunnonlahde-uimahalli": {
+    "fi-kunnonlahde-uimahalli": {
+      "email": "respa@kunnonlahde.fi",
+      "source": "https://www.kunnonlahde.fi/liikunta-ja-hyvinvointi/"
+    }
+  },
+  "fi-kylpyla-sanifani": {
+    "fi-kylpyla-sanifani": {
+      "email": "sanifani@hiekkasarkat.fi",
+      "source": "https://sanifani.fi/aukioloajat-ja-hinnasto/"
+    }
+  },
+  "fi-kylpyla-scandic-laajavuori": {
+    "fi-kylpyla-scandic-laajavuori": {
+      "email": "laajavuori@scandichotels.com",
+      "source": "https://www.scandichotels.com/fi/hotellit/scandic-laajavuori"
+    }
+  },
+  "fi-levi-hotel-spa": {
+    "fi-levi-hotel-spa": {
+      "email": "sales@levihotelspa.fi",
+      "source": "https://www.levihotelspa.fi"
+    }
   }
 }

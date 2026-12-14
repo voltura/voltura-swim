@@ -788,7 +788,7 @@ export const municipalFilters = [
      { h1:"Kirkkonummen uimahalli",
        url:"https://www.suomi.fi/palvelut/palvelupiste/kirkkonummen-uimahalli-kirkkonummen-kunta/7d8d6362-71ac-4e3d-854a-50f7fcb7d5ff",
        amenities:{ sauna:/Kirkkonummen uimahallissa voit uida, käydä saunassa/u } }]}],
- ["fi-rajamaen-uimahalli",{name:"Rajamäen uimahalli",operator:"",code:"543",h1:"Altaat",
+ ["fi-rajamaen-uimahalli",{name:"Rajamäen uimahalli",operator:"Rajamäen Uimahalli Oy", operatorAlias:"",code:"543",h1:"Altaat",
    website:"https://www.rajamaen-uh.fi/",
    url:"https://www.rajamaen-uh.fi/altaat/",
    amenities:{
@@ -1251,7 +1251,7 @@ export const municipalFilters = [
   code:"545", environment:"outdoor", h1:"Pörtom utomhusbassäng",
   url:"https://www.narpes.fi/kultur-fritid-och-unga/idrott/portom-utomhusbassang/",
   amenities:{ classes:/Simskola pågår i bassängen 8\.6–23\.6/u } }],
-["fi-levi-hotel-spa", { name:"Levi Hotel Spa", operator:"", code:"261",
+["fi-levi-hotel-spa", { name:"Levi Hotel Spa", operator:"Levin Matkailukeskus Oy", operatorAlias:"", code:"261",
   h1:"Aukioloajatja hinnasto",
   website:"https://www.levihotelspa.fi",
   url:"https://www.levihotelspa.fi/aukioloajat/",
@@ -1465,7 +1465,7 @@ export const municipalFilters = [
   ["fi-oriveden-uimahalli", {
     name: "Oriveden uimahalli", operator: "Orivesi", code: "562",
     h1: "Vesielämyksiä uimahallissa",
-    website: "https://api.lipas.fi/v1/sports-places/505925",
+    website: "https://orivesi.fi/asukkaalle/liikunta/uimahalli/",
     url: "https://orivesi.fi/asukkaalle/liikunta/uimahalli/",
     amenities: {
       sauna: /pesutilat saunoineen/u,
@@ -1687,7 +1687,7 @@ export const municipalFilters = [
   absent:{ babysim:/Muina aikoina yli 6-vuotiaat ovat tervetulleita saunomaan huoltajan seurassa/u } }],
   // Allas/Forum/Bodom verified raw official 2026-12-12 (worker-e r41).
   // Forum main page carries injected spam paragraph; anchors avoid it.
-  ["fi-allas-pool", { name:"Allas Pool", operator:"", code:"091", environment:"outdoor",
+  ["fi-allas-pool", { name:"Allas Pool", operator:"Helsinki Allas Oy", operatorAlias:"", code:"091", environment:"outdoor",
   headings:["","ALLAS POOL – MERELLINEN KEIDAS KESKELLÄ KAUPUNKIA"],
   url:"https://www.allaspool.fi/", websites:["https://allaspool.fi/"],
   amenities:{ sauna:/Viisi saunaamme tarjoavat/u,
@@ -1942,7 +1942,7 @@ export const municipalFilters = [
   amenities:{ sauna:/Sauna auki tiistaisin, keskiviikkoisin ja torstaisin klo 14-20/u,
               relaxArea:/Grillikatos on nyt valmis ja kaikkien vapaassa käytössä/u } }],
   // Lillonkari/Sannan/Solvalla verified raw official 2026-12-12 (worker-e r54).
-["fi-lillonkarin-rantasauna-rauma", { name:"Lillonkarin rantasauna", operator:"", code:"684",
+["fi-lillonkarin-rantasauna-rauma", { name:"Lillonkarin rantasauna", operator:"Rauman kaupunki", operatorAlias:"", code:"684",
   h1:"Uimapaikat ja rantasaunat",
   url:"https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilat-ja-paikat/uimapaikat-ja-rantasaunat/",
   amenities:{ sauna:[/Lillonkarin rantasauna sijaitsee Unajassa/u,/Yleisövuorot kesä–elokuussa:Tiistai ja torstai klo 18–21 ja sunnuntai klo 16–20\. Maksuton\./u],
@@ -2013,7 +2013,7 @@ export const municipalFilters = [
   amenities:{ sauna:[/Noitajärven rantasauna sijaitsee Vermuntilassa/u,
                      /Yleisövuorot kesä–elokuussa:Saunat lämpiävät tiistaisin ja torstaisin klo 18–21/u],
               relaxArea:/Varustelu: mökki 36 m² kaksi puulämmitteistä saunaa \(noin 4-5 aikuista kerrallaan\/sauna\) kaksi grillikatosta/u } }],
-["fi-aulanko-ulkoilumajan-sauna", { name:"Aulangon ulkoilumajan sauna", operator:"", code:"109",
+["fi-aulanko-ulkoilumajan-sauna", { name:"Aulangon ulkoilumajan sauna", operator:"Nature360", operatorAlias:"", code:"109",
   h1:"Unisex saunavuoro", allowReservationOnly:true,
   website:"https://nature360finland.johku.com/fi_FI/aulangon-ulkoilumajan-sauna/saunavuoro",
   canonical:"https://nature360finland.johku.com/fi_FI/aulangon-ulkoilumajan-sauna/unisex-saunavuoro",
@@ -2045,7 +2045,7 @@ export const municipalFilters = [
   extraSources:[{ headings:["PALVELUT"], url:"https://talviuimarit.fi/palvelut-2/",
     amenities:{ accessible:/Kaupinojan sauna on esteettömäksi rakennettu/u,
                 relaxArea:/Vilpolasta löytyy juomavesihanat/u } }] }],
-["fi-kylpylahotelli-kunnonpaikka", { name:"Kylpylähotelli Kunnonpaikka", operator:"", code:"749",
+["fi-kylpylahotelli-kunnonpaikka", { name:"Kylpylähotelli Kunnonpaikka", operator:"Huoltoliitto ry", operatorAlias:"", code:"749",
   h1:"Kylpylähotelli Kunnonpaikka – hotelli Kuopion kupeessa",
   url:"https://kunnonpaikka.com/",
   amenities:{ sauna:/Saman katon alta löydät hotellimajoituksen, kylpylän ja saunat, ravintolan/u,
@@ -2120,7 +2120,7 @@ export const municipalFilters = [
   // Renovation closure 6/2027-8/2028 planned, poreallas to be removed.
   ["fi-kampin-liikuntakeskuksen-uima-allas", {
     allowReservationOnly: true,
-    name: "Kampin liikuntakeskuksen uima-allas", operator: "", code: "091",
+    name: "Kampin liikuntakeskuksen uima-allas", operator: "Helsingin kaupunki", operatorAlias:"", code: "091",
     h1: "Kampin liikuntakeskus / Uima-allas",
     website: "https://palvelukartta.hel.fi/fi/unit/45928",
     url: "https://www.suomi.fi/palvelut/palvelupiste/kampin-liikuntakeskus-uima-allas-helsingin-kaupunki-kulttuurin-ja-vapaa-ajan-toimiala/27921436-39de-4561-bd3d-8eebc9ea2ef1",

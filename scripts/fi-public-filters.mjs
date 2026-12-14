@@ -38,7 +38,7 @@ export const publicFilters = [
       amenities:{cafe:/Syyskaudella 2026 hallissa ravintolapalvelut puolestaan aloittaa Uimasalonki -niminen klassinen kylpyläravintola ja kahvila/u}}],
   }],
   ["fi-ikaalisten-kylpyla", {
-    name:"Ikaalisten kylpylä", operator:"", code:"143", h1:"Kylpylän lämpöön Pirkan\u00admaalla", environment:"mixed",
+    name:"Ikaalisten kylpylä", operator:"Ikaalinen Spa Oy", operatorAlias:"", code:"143", h1:"Kylpylän lämpöön Pirkan\u00admaalla", environment:"mixed",
     website:"https://ikaalinenspa.fi/", url:"https://ikaalinenspa.fi/uinti-saunat/vesitropiikki",
     amenities:{sauna:/useita saunoja/u,hotTub:/kaksi isoa poreallasta/u,
       cafe:/kaksi isoa poreallasta, liukumäki, suolasauna ja tunnelmallinen perhesauna, allasbaari/u,
@@ -122,7 +122,7 @@ export const publicFilters = [
   amenities: { sauna: /2 saunas/u, accessible: /pool lift and shower wheelchairs/u },
   extraSources: [{ h1: "Pajulahti Campus", url: "https://www.kolmekampusta.fi/en/pajulahti-campus",
     amenities: { cafe: /The café Keihäs serves Pajulahti's customers daily/u } }] }],
-  ["fi-lylyn-pisara", { name:"Lylyn Pisara", operator:"", code:"849",
+  ["fi-lylyn-pisara", { name:"Lylyn Pisara", operator:"Lylyn Pisara Oy", operatorAlias:"", code:"849",
     headings:["Uimahalli","Uimahalli"],
     url:"https://lylynpisara.fi/uimahalli-toholampi/",
     amenities:{ sauna:/pesutilojen yhteydessä lämpiävään saunaan/u,
