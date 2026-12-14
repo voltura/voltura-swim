@@ -624,6 +624,29 @@ export function medleyHours($, venue, today, checkedAt) {
       exceptions.push({ label: group.label, kind: group.kind, from: date, to: date, unconfirmed: true });
     }
   };
+  if (venue.id === "tyreso-aquarena" && exactHoursPage && source.url === medley + "/tyreso-aquarena/oppettider/") {
+    const dates = new Map([["(23 Dec)", "2026-12-23"], ["Julafton (24 Dec)", "2026-12-24"],
+      ["Juldagen (25 Dec)", "2026-12-25"], ["Annandag Jul (26 Dec)", "2026-12-26"],
+      ["Nyårsafton (31 Dec)", "2026-12-31"], ["Nyårsdagen (1 Jan)", "2027-01-01"]]);
+    const panels = $(".info-box h4").filter((_, node) => normal($(node).text()) === "Simhall" &&
+      !$(node).closest("[hidden],[aria-hidden=true i],[inert]").length && $(node).parent().find(".price-item").length);
+    if (panels.length === 1) {
+      const rowNames = panels.parent().find(".price-item .price-label").toArray().filter(node =>
+        !$(node).closest("[hidden],[aria-hidden=true i],[inert]").length).map(node => normal($(node).text()));
+      const affected = rowNames.flatMap(name => {
+        const date = dates.get(name);
+        return date && date >= today && isoDate(name, today) === date && rowNames.filter(label => label === name).length === 1
+          && exceptions.some(row => row.kind === "swim" && row.label === "Simhall" && row.from === date && row.intervals?.length)
+          ? [date] : [];
+      });
+      // A general published holiday does not prove individual play and slide hours.
+      // Prevent their ordinary slots from overruling the dated swimming timetable.
+      for (const group of hours.filter(group => group.kind === "swim" &&
+        ["Äventyrsbadet & Rutschkana", "Lek i 25m bassängen", "Lek i multibassängen"].includes(group.label))) {
+        for (const date of affected) leaveUnconfirmed(group, date);
+      }
+    }
+  }
   for (const [date, kinds] of staleFjaras) {
     for (const group of hours.filter(group => kinds.has(group.kind))) {
       const prior = exceptions.find(row => row.label === group.label && row.kind === group.kind && row.from === date);
@@ -679,6 +702,8 @@ export function medleyHours($, venue, today, checkedAt) {
       closure = { from: today, to: today, text: "Stängt för säsongen", url: source.url };
     }
   }
+  if (venue.id === "sollentuna-sim-och-sporthall" && exactHoursPage &&
+      source.url === medley + "/sollentuna-sim-och-sporthall/oppettider/") scopeSollentunaPoolWeek(hours, exceptions, source);
   logarangsWinterHours($, venue, today, hours, exceptions);
   const schedule = { hours, exceptions, holidays: [], closure };
   for (const { group, override, name, value } of holidaySwimming) {
@@ -688,6 +713,38 @@ export function medleyHours($, venue, today, checkedAt) {
   }
   return { hours, exceptions, notices, source, closure, cafeHours: amenityHours.has("cafe"),
     divingTowerHours: amenityHours.has("divingTower") };
+}
+
+function scopeSollentunaPoolWeek(hours, exceptions, source) {
+  const pool = hours.find(group => group.kind === "swim" && group.poolKind === "lap" && group.poolLength === 25
+    && group.label === "Simhallen (25 m bassäng)");
+  if (!pool) return;
+  const changes = [
+    [2, 1200, 1290, /^Onsdagar 20[.:]00 [-–] 21[.:]30 Vuxensim [(]inga barn[)]$/iu, "adult"],
+    [3, 945, 1140, /^Torsdagar 15[.:]45 [-–] 19[.:]00 Lek [(]ingen motionssim[)]$/iu, "play"],
+    [4, 900, 1080, /^Fredagar 15[.:]00 [-–] 18[.:]00 Familjebad [(]inga motionsbanor[)](?: 18[.:]00 [-–] 20[.:]30 Lek & Motionssim)?$/iu, "play"],
+    [5, 960, 1080, /^Lördagar 16[.:]00 [-–] 18[.:]00 Vuxensim [(]inga barn[)]$/iu, "adult"],
+  ];
+  const play = Array.from({ length: 7 }, () => []);
+  for (const [day, start, end, restriction, kind] of changes) {
+    if (pool.notes.filter(note => restriction.test(note)).length !== 1) continue;
+    const week = pool.week[day];
+    const fits = week?.filter(window => !window.restricted && window.start <= start && end <= window.end);
+    if (fits?.length !== 1) continue;
+    pool.week[day] = week.flatMap(window => window !== fits[0] ? [window] : [
+      ...(window.start < start ? [{ ...window, end: start }] : []),
+      ...(kind === "adult" ? [{ ...window, start, end, restricted: true, note: "Vuxensim (inga barn)" }] : []),
+      ...(end < window.end ? [{ ...window, start: end }] : []),
+    ]);
+    if (kind === "play") play[day].push({ start, end });
+  }
+  if (!play.some(day => day.length)) return;
+  const label = "Lek och familjebad";
+  hours.push({ label, kind: "swim", facilityOnly: true, week: play, notes: [], source });
+  // A named holiday pool row replaces the ordinary timetable, not just its lap portion.
+  // Do not overlay ordinary play on a date with its own published exception.
+  exceptions.push(...exceptions.filter(row => row.label === pool.label && row.kind === pool.kind)
+    .map(({ from, to }) => ({ from, to, label, kind: "swim", intervals: [] })));
 }
 
 export function medleyRoster(html) {
