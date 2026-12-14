@@ -24,21 +24,21 @@ const copy: Record<Exclude<Language, "en">, string> = {
 };
 
 const sourceControls: Record<Exclude<Language, "en">, [string, string]> = {
-  sv: ["Visa svensk källtext", "En del texter översätts automatiskt. De officiella länkarna visar den publicerade ordalydelsen."],
-  da: ["Vis svensk kildetekst", "Nogle tekster oversættes automatisk. De officielle links viser den offentliggjorte ordlyd."],
-  de: ["Schwedischen Originaltext anzeigen", "Einige Betreibertexte werden automatisch übersetzt. Die offiziellen Links zeigen den veröffentlichten Wortlaut."],
-  es: ["Mostrar el texto original en sueco", "Algunos textos se traducen automáticamente. Los enlaces oficiales muestran el texto publicado."],
-  fr: ["Afficher le texte original en suédois", "Certains textes sont traduits automatiquement. Les liens officiels donnent accès au texte publié."],
-  is: ["Sýna sænska frumtextann", "Sumir textar eru vélþýddir. Opinberu tenglarnir birta upprunalegan texta."],
-  it: ["Mostra il testo originale in svedese", "Alcuni testi sono tradotti automaticamente. I collegamenti ufficiali riportano il testo pubblicato."],
-  ja: ["スウェーデン語の原文を表示", "一部の案内は自動翻訳です。公開された原文は公式リンクで確認できます。"],
-  nl: ["Zweedse brontekst tonen", "Sommige teksten zijn automatisch vertaald. De officiële links tonen de gepubliceerde tekst."],
-  nb: ["Vis svensk kildetekst", "Noe av teksten oversettes automatisk. De offisielle lenkene viser den publiserte ordlyden."],
-  pl: ["Pokaż szwedzki tekst źródłowy", "Niektóre teksty są tłumaczone automatycznie. Oficjalne linki prowadzą do opublikowanych treści."],
-  fi: ["Näytä ruotsinkielinen lähdeteksti", "Osa teksteistä käännetään automaattisesti. Virallisista linkeistä näet julkaistun tekstin."],
-  "pt-BR": ["Mostrar texto original em sueco", "Alguns textos são traduzidos automaticamente. Os links oficiais mostram o texto publicado."],
-  "pt-PT": ["Mostrar texto original em sueco", "Alguns textos são traduzidos automaticamente. As ligações oficiais apresentam o texto publicado."],
-  "zh-TW": ["顯示瑞典文原文", "部分營運資訊採用自動翻譯。官方連結提供已發布的原文。"],
+  sv: ["Visa originaltext", "En del texter översätts automatiskt. De officiella länkarna visar den publicerade ordalydelsen."],
+  da: ["Vis originaltekst", "Nogle tekster oversættes automatisk. De officielle links viser den offentliggjorte ordlyd."],
+  de: ["Originaltext anzeigen", "Einige Betreibertexte werden automatisch übersetzt. Die offiziellen Links zeigen den veröffentlichten Wortlaut."],
+  es: ["Mostrar el texto original", "Algunos textos se traducen automáticamente. Los enlaces oficiales muestran el texto publicado."],
+  fr: ["Afficher le texte original", "Certains textes sont traduits automatiquement. Les liens officiels donnent accès au texte publié."],
+  is: ["Sýna frumtexta", "Sumir textar eru vélþýddir. Opinberu tenglarnir birta upprunalegan texta."],
+  it: ["Mostra il testo originale", "Alcuni testi sono tradotti automaticamente. I collegamenti ufficiali riportano il testo pubblicato."],
+  ja: ["原文を表示", "一部の案内は自動翻訳です。公開された原文は公式リンクで確認できます。"],
+  nl: ["Originele tekst tonen", "Sommige teksten zijn automatisch vertaald. De officiële links tonen de gepubliceerde tekst."],
+  nb: ["Vis originaltekst", "Noe av teksten oversettes automatisk. De offisielle lenkene viser den publiserte ordlyden."],
+  pl: ["Pokaż tekst źródłowy", "Niektóre teksty są tłumaczone automatycznie. Oficjalne linki prowadzą do opublikowanych treści."],
+  fi: ["Näytä alkuperäinen teksti", "Osa teksteistä käännetään automaattisesti. Virallisista linkeistä näet julkaistun tekstin."],
+  "pt-BR": ["Mostrar texto original", "Alguns textos são traduzidos automaticamente. Os links oficiais mostram o texto publicado."],
+  "pt-PT": ["Mostrar texto original", "Alguns textos são traduzidos automaticamente. As ligações oficiais apresentam o texto publicado."],
+  "zh-TW": ["顯示原文", "部分營運資訊採用自動翻譯。官方連結提供已發布的原文。"],
 };
 
 const otherNotices: Record<Exclude<Language, "en">, string> = {

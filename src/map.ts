@@ -395,7 +395,8 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
   control.addTo(map);
   return {
     update(results: DirectoryResult[], position: Point | undefined, positionLabel: string, link: (result: DirectoryResult, section: Section) => string, directions: string,
-      describe: (result: DirectoryResult, section: Section) => MarkerStatus, locating = false, framingSections?: ReadonlySet<string>) {
+      describe: (result: DirectoryResult, section: Section) => MarkerStatus, locating = false, framingSections?: ReadonlySet<string>,
+      displayName: (name: string) => string = name => name) {
       const positionChanged = Boolean(position) !== Boolean(userLocation);
       locate.disabled = locating && !position;
       if (position) {
@@ -414,13 +415,14 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
       }
       syncLocationControl();
       const items = results.flatMap(result => result.sections.flatMap(section => {
-        const { id, name, address, location } = section;
+        const { id, address, location } = section;
+        const name = displayName(section.name);
         if (!location) return [];
         const { facility } = result;
         const status = describe(result, section);
         const detailUrl = link(result, section);
         const payload = JSON.stringify([id, name, address, location, status, facility.operator, detailUrl, directions]);
-        return [{ facility, section, location, status, detailUrl, payload }];
+        return [{ facility, section: { ...section, name }, location, status, detailUrl, payload }];
       })).sort((a, b) => a.section.id.localeCompare(b.section.id));
       const framing = framingSections ? items.filter(item => framingSections.has(item.section.id)) : items;
       const framingIds = framing.map(item => item.section.id).join("|");

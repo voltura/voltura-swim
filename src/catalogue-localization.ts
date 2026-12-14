@@ -1,6 +1,7 @@
 import type { Language } from "./i18n";
 import { danishListingCopy } from "./danish-listing-copy";
 import { activeMarket, marketInfo } from "./markets";
+import { poolLabel } from "./pool-labels";
 import { reviewedSource } from "./source-reviewed";
 import { localizedSource as localizedBaseSource, sourceTextIsOriginal } from "./source-text";
 
@@ -30,4 +31,9 @@ export function localizedSource(text: string, locale: Language, reviewedOnly = f
   const phrase = phrases?.reviewedCatalogueEnglish(text);
   const translation = locale === "en" ? phrase : reviewedSource(phrase, locale);
   return translation ? { text: translation, lang: locale } : localizedBaseSource(text, locale, reviewedOnly);
+}
+
+export function localizedPoolLabel(text: string, locale: Language, reviewedOnly = false) {
+  const translated = !sourceTextIsOriginal() && poolLabel(text, locale, marketInfo.language);
+  return translated ? { text: translated, lang: locale } : localizedSource(text, locale, reviewedOnly);
 }

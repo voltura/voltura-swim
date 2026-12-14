@@ -1,3 +1,4 @@
+import { fenceKildeskovVisitorReview } from "./kildeskovshallen-visitor-facts.mjs";
 import { createHash } from "node:crypto";
 import { validateMarketCatalogue } from "./market-catalogue.mjs";
 import { icelandPools } from "./iceland-pool-hours-registry.mjs";
@@ -139,7 +140,7 @@ function valkealaSauna(candidate, seed) {
   const [hall, sauna] = reviewed.sections;
   if (sauna.id !== "fi-valkealatalon-rantasauna" ||
       createHash("sha256").update(JSON.stringify(sauna)).digest("hex") !==
-      "8e83163246755fe3019918d637fdacdad238619fe4828a660b5571d878753406" ||
+      "5f8b520fab28b655def4f3b6c1c8181ffdf2dfa3200501060949b2073ef8f0e1" ||
       ![current.sections[0], hall].every(s => s.id === id && s.website === sauna.website &&
         s.address === sauna.address)) return;
   return { current, sauna };
@@ -211,7 +212,15 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
   for (const facility of candidate.facilities) for (const section of facility.sections) {
     if (candidate.market === "dk" && facility.id === aarsId && !isAarsSuccessor(facility)) continue;
     const reviewedEntry = sections.get(section.id);
-    const reviewed = reviewedEntry?.section;
+    const reviewed = fenceKildeskovVisitorReview(candidate.market, facility, section, reviewedEntry?.section, checkedAt);
+    // Correct only the previously published continuous weekend row. Its proof date stays unchanged.
+    if (candidate.market === "fi" && section.id === "fi-valkealatalon-rantasauna" &&
+        reviewed?.hours?.length === 1 && section.sources?.hours?.checkedAt === reviewed.sources?.hours?.checkedAt &&
+        section.sources?.hours?.url === reviewed.sources?.hours?.url &&
+        createHash("sha256").update(JSON.stringify(section.hours)).digest("hex") === "c0477ecbd48d7dc2ae6738925fe54c58982aa7ad60339efbfbff1553cb7fc6e2") {
+      section.hours = structuredClone(reviewed.hours);
+      changed = true;
+    }
     if (candidate.market === "no" && facility.id === "no-oppkok-elnesvagen" &&
       migrateElnesvagenPage(candidate, seed, facility, section, reviewedEntry)) changed = true;
     // Some municipalities publish one price list for several venues. Match the

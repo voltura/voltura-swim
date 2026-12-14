@@ -1,0 +1,755 @@
+[
+  {
+    "hours": [
+      {
+        "source": {
+          "url": "https://www.urheiluhallit.fi/aukioloajat/siltamaki/",
+          "checkedAt": "2026-12-13T00:00:00.000Z"
+        },
+        "validFrom": "2026-12-11",
+        "validTo": "2026-12-20",
+        "label": "Yleisöuinti",
+        "kind": "swim",
+        "facilityOnly": true,
+        "week": [
+          [
+            {
+              "start": 780,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 390,
+              "end": 510
+            },
+            {
+              "start": 780,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 780,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 390,
+              "end": 510
+            },
+            {
+              "start": 750,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 390,
+              "end": 720
+            },
+            {
+              "start": 810,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 720,
+              "end": 1110
+            }
+          ],
+          [
+            {
+              "start": 780,
+              "end": 1230
+            }
+          ]
+        ],
+        "notes": [
+          "Uintiaika päättyy 30 minuuttia ennen hallin sulkemista. Yleistä viimeistä sisäänpääsyaikaa ei ole vahvistettu."
+        ]
+      },
+      {
+        "source": {
+          "url": "https://www.urheiluhallit.fi/aukioloajat/siltamaki/",
+          "checkedAt": "2026-12-13T00:00:00.000Z"
+        },
+        "validFrom": "2026-12-11",
+        "validTo": "2026-12-20",
+        "label": "Sisäänpääsy",
+        "kind": "entry",
+        "week": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "notes": []
+      },
+      {
+        "source": {
+          "url": "https://www.urheiluhallit.fi/aukioloajat/siltamaki/",
+          "checkedAt": "2026-12-13T00:00:00.000Z"
+        },
+        "validFrom": "2026-12-21",
+        "validTo": "2027-01-10",
+        "label": "Yleisöuinti (joululoma)",
+        "kind": "swim",
+        "facilityOnly": true,
+        "week": [
+          [
+            {
+              "start": 390,
+              "end": 510
+            },
+            {
+              "start": 780,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 390,
+              "end": 510
+            },
+            {
+              "start": 780,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 390,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 390,
+              "end": 660
+            },
+            {
+              "start": 750,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 390,
+              "end": 720
+            },
+            {
+              "start": 810,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 720,
+              "end": 1110
+            }
+          ],
+          [
+            {
+              "start": 780,
+              "end": 1230
+            }
+          ]
+        ],
+        "notes": [
+          "Uintiaika päättyy 30 minuuttia ennen hallin sulkemista. Yleistä viimeistä sisäänpääsyaikaa ei ole vahvistettu.",
+          "Joululomalla 21.12.2026–6.1.2027 ei koululaisuinteja."
+        ]
+      },
+      {
+        "source": {
+          "url": "https://www.urheiluhallit.fi/aukioloajat/siltamaki/",
+          "checkedAt": "2026-12-13T00:00:00.000Z"
+        },
+        "validFrom": "2026-12-21",
+        "validTo": "2027-01-10",
+        "label": "Sisäänpääsy",
+        "kind": "entry",
+        "week": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "notes": []
+      },
+      {
+        "source": {
+          "url": "https://www.urheiluhallit.fi/aukioloajat/siltamaki/",
+          "checkedAt": "2026-12-13T00:00:00.000Z"
+        },
+        "validFrom": "2027-01-11",
+        "validTo": "2027-01-31",
+        "label": "Yleisöuinti",
+        "kind": "swim",
+        "facilityOnly": true,
+        "week": [
+          [
+            {
+              "start": 780,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 390,
+              "end": 510
+            },
+            {
+              "start": 780,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 780,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 390,
+              "end": 510
+            },
+            {
+              "start": 750,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 390,
+              "end": 720
+            },
+            {
+              "start": 810,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 720,
+              "end": 1110
+            }
+          ],
+          [
+            {
+              "start": 780,
+              "end": 1230
+            }
+          ]
+        ],
+        "notes": [
+          "Uintiaika päättyy 30 minuuttia ennen hallin sulkemista. Yleistä viimeistä sisäänpääsyaikaa ei ole vahvistettu.",
+          "Aukiolo 11.1.2027 alkaen ei ole erikseen julkaistu (jouluohjelma 10.1. saakka) — tarkista tammikuussa."
+        ]
+      },
+      {
+        "source": {
+          "url": "https://www.urheiluhallit.fi/aukioloajat/siltamaki/",
+          "checkedAt": "2026-12-13T00:00:00.000Z"
+        },
+        "validFrom": "2027-01-11",
+        "validTo": "2027-01-31",
+        "label": "Sisäänpääsy",
+        "kind": "entry",
+        "week": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "notes": []
+      }
+    ],
+    "exceptions": [
+      {
+        "from": "2026-12-24",
+        "to": "2026-12-24",
+        "kind": "swim",
+        "intervals": []
+      },
+      {
+        "from": "2026-12-24",
+        "to": "2026-12-24",
+        "label": "Sisäänpääsy",
+        "kind": "entry",
+        "intervals": []
+      },
+      {
+        "from": "2026-12-25",
+        "to": "2026-12-25",
+        "kind": "swim",
+        "intervals": []
+      },
+      {
+        "from": "2026-12-25",
+        "to": "2026-12-25",
+        "label": "Sisäänpääsy",
+        "kind": "entry",
+        "intervals": []
+      },
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-01",
+        "kind": "swim",
+        "intervals": []
+      },
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-01",
+        "label": "Sisäänpääsy",
+        "kind": "entry",
+        "intervals": []
+      },
+      {
+        "from": "2026-12-26",
+        "to": "2026-12-26",
+        "kind": "swim",
+        "intervals": [
+          {
+            "start": 780,
+            "end": 1230
+          }
+        ]
+      },
+      {
+        "from": "2026-12-26",
+        "to": "2026-12-26",
+        "label": "Sisäänpääsy",
+        "kind": "entry",
+        "unconfirmed": true
+      },
+      {
+        "from": "2026-12-31",
+        "to": "2026-12-31",
+        "kind": "swim",
+        "intervals": [
+          {
+            "start": 390,
+            "end": 990
+          }
+        ]
+      },
+      {
+        "from": "2026-12-31",
+        "to": "2026-12-31",
+        "label": "Sisäänpääsy",
+        "kind": "entry",
+        "unconfirmed": true
+      },
+      {
+        "from": "2027-01-06",
+        "to": "2027-01-06",
+        "kind": "swim",
+        "intervals": [
+          {
+            "start": 780,
+            "end": 1230
+          }
+        ]
+      },
+      {
+        "from": "2027-01-06",
+        "to": "2027-01-06",
+        "label": "Sisäänpääsy",
+        "kind": "entry",
+        "unconfirmed": true
+      },
+      {
+        "from": "2027-01-07",
+        "to": "2027-01-07",
+        "kind": "swim",
+        "intervals": [
+          {
+            "start": 390,
+            "end": 510
+          },
+          {
+            "start": 750,
+            "end": 1230
+          }
+        ]
+      },
+      {
+        "from": "2027-01-07",
+        "to": "2027-01-07",
+        "label": "Sisäänpääsy",
+        "kind": "entry",
+        "unconfirmed": true
+      }
+    ]
+  },
+  {
+    "hours": [
+      {
+        "source": {
+          "url": "https://www.urheiluhallit.fi/aukioloajat/vuosaari/",
+          "checkedAt": "2026-12-13T00:00:00.000Z"
+        },
+        "validFrom": "2026-12-11",
+        "validTo": "2027-01-24",
+        "label": "Yleisöuinti (allasalue 2)",
+        "kind": "swim",
+        "facilityOnly": true,
+        "week": [
+          [
+            {
+              "start": 375,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 375,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 375,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 375,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 375,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 600,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 600,
+              "end": 1230
+            }
+          ]
+        ],
+        "notes": [
+          "Uimahallikohtainen sivu ilmoittaa uintiajan päättyvän 30 min ennen sulkua, yleinen poikkeuspäiväohje 15 min ennen. Tähän on merkitty aikaisempi 30 min raja; viimeistä sisäänpääsyä ei ole vahvistettu.",
+          "La–su klo 8–10 uimahalli varattu uimakouluille ja uimaseuralle; muille asiakkaille klo 10 alkaen.",
+          "Remontista johtuen Vuosaaressa ei järjestetä joulusaunaa 24.12.2026."
+        ]
+      },
+      {
+        "source": {
+          "url": "https://www.urheiluhallit.fi/aukioloajat/vuosaari/",
+          "checkedAt": "2026-12-13T00:00:00.000Z"
+        },
+        "validFrom": "2026-12-11",
+        "validTo": "2027-01-24",
+        "label": "Sisäänpääsy",
+        "kind": "entry",
+        "week": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "notes": []
+      },
+      {
+        "source": {
+          "url": "https://www.urheiluhallit.fi/aukioloajat/vuosaari/",
+          "checkedAt": "2026-12-13T00:00:00.000Z"
+        },
+        "validFrom": "2027-01-25",
+        "validTo": "2027-03-29",
+        "label": "Yleisöuinti (allasalue 1 ja 2)",
+        "kind": "swim",
+        "facilityOnly": true,
+        "week": [
+          [
+            {
+              "start": 375,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 375,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 375,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 375,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 375,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 480,
+              "end": 1230
+            }
+          ],
+          [
+            {
+              "start": 480,
+              "end": 1230
+            }
+          ]
+        ],
+        "notes": [
+          "Uimahallikohtainen sivu ilmoittaa uintiajan päättyvän 30 min ennen sulkua, yleinen poikkeuspäiväohje 15 min ennen. Tähän on merkitty aikaisempi 30 min raja; viimeistä sisäänpääsyä ei ole vahvistettu.",
+          "Allasalue 1 aukeaa 25.1.2027; hyppytorni ja virtuaalivesijumppa avataan."
+        ]
+      },
+      {
+        "source": {
+          "url": "https://www.urheiluhallit.fi/aukioloajat/vuosaari/",
+          "checkedAt": "2026-12-13T00:00:00.000Z"
+        },
+        "validFrom": "2027-01-25",
+        "validTo": "2027-03-29",
+        "label": "Sisäänpääsy",
+        "kind": "entry",
+        "week": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "notes": []
+      }
+    ],
+    "exceptions": [
+      {
+        "from": "2026-12-23",
+        "to": "2026-12-23",
+        "kind": "swim",
+        "unconfirmed": true
+      },
+      {
+        "from": "2026-12-23",
+        "to": "2026-12-23",
+        "label": "Sisäänpääsy",
+        "kind": "entry",
+        "unconfirmed": true
+      },
+      {
+        "from": "2026-12-24",
+        "to": "2026-12-24",
+        "kind": "swim",
+        "intervals": []
+      },
+      {
+        "from": "2026-12-24",
+        "to": "2026-12-24",
+        "label": "Sisäänpääsy",
+        "kind": "entry",
+        "intervals": []
+      },
+      {
+        "from": "2026-12-25",
+        "to": "2026-12-25",
+        "kind": "swim",
+        "intervals": []
+      },
+      {
+        "from": "2026-12-25",
+        "to": "2026-12-25",
+        "label": "Sisäänpääsy",
+        "kind": "entry",
+        "intervals": []
+      },
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-01",
+        "kind": "swim",
+        "intervals": []
+      },
+      {
+        "from": "2027-01-01",
+        "to": "2027-01-01",
+        "label": "Sisäänpääsy",
+        "kind": "entry",
+        "intervals": []
+      },
+      {
+        "from": "2026-12-26",
+        "to": "2026-12-26",
+        "kind": "swim",
+        "intervals": [
+          {
+            "start": 480,
+            "end": 1230
+          }
+        ]
+      },
+      {
+        "from": "2026-12-26",
+        "to": "2026-12-26",
+        "label": "Sisäänpääsy",
+        "kind": "entry",
+        "unconfirmed": true
+      },
+      {
+        "from": "2026-12-27",
+        "to": "2026-12-27",
+        "kind": "swim",
+        "intervals": [
+          {
+            "start": 480,
+            "end": 1230
+          }
+        ]
+      },
+      {
+        "from": "2026-12-27",
+        "to": "2026-12-27",
+        "label": "Sisäänpääsy",
+        "kind": "entry",
+        "unconfirmed": true
+      },
+      {
+        "from": "2026-12-31",
+        "to": "2026-12-31",
+        "kind": "swim",
+        "intervals": [
+          {
+            "start": 375,
+            "end": 990
+          }
+        ]
+      },
+      {
+        "from": "2026-12-31",
+        "to": "2026-12-31",
+        "label": "Sisäänpääsy",
+        "kind": "entry",
+        "unconfirmed": true
+      },
+      {
+        "from": "2027-01-06",
+        "to": "2027-01-06",
+        "kind": "swim",
+        "intervals": [
+          {
+            "start": 600,
+            "end": 1230
+          }
+        ]
+      },
+      {
+        "from": "2027-01-06",
+        "to": "2027-01-06",
+        "label": "Sisäänpääsy",
+        "kind": "entry",
+        "unconfirmed": true
+      },
+      {
+        "from": "2027-03-26",
+        "to": "2027-03-26",
+        "kind": "swim",
+        "intervals": []
+      },
+      {
+        "from": "2027-03-26",
+        "to": "2027-03-26",
+        "label": "Sisäänpääsy",
+        "kind": "entry",
+        "intervals": []
+      },
+      {
+        "from": "2027-03-27",
+        "to": "2027-03-27",
+        "kind": "swim",
+        "intervals": [
+          {
+            "start": 480,
+            "end": 1230
+          }
+        ]
+      },
+      {
+        "from": "2027-03-27",
+        "to": "2027-03-27",
+        "label": "Sisäänpääsy",
+        "kind": "entry",
+        "unconfirmed": true
+      },
+      {
+        "from": "2027-03-28",
+        "to": "2027-03-28",
+        "kind": "swim",
+        "intervals": [
+          {
+            "start": 480,
+            "end": 1230
+          }
+        ]
+      },
+      {
+        "from": "2027-03-28",
+        "to": "2027-03-28",
+        "label": "Sisäänpääsy",
+        "kind": "entry",
+        "unconfirmed": true
+      },
+      {
+        "from": "2027-03-29",
+        "to": "2027-03-29",
+        "kind": "swim",
+        "intervals": [
+          {
+            "start": 480,
+            "end": 1230
+          }
+        ]
+      },
+      {
+        "from": "2027-03-29",
+        "to": "2027-03-29",
+        "label": "Sisäänpääsy",
+        "kind": "entry",
+        "unconfirmed": true
+      }
+    ]
+  }
+]

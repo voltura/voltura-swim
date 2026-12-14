@@ -4928,6 +4928,15 @@
         "Kesäkauden ulkouimapaikka; sisäänpääsymaksua ei ole julkaistu kaupungin sivulla — maksuttomuutta ei ole vahvistettu."
        ]
       }
+     ],
+     "photos":[
+      {
+       "url":"https://visitkannus.fi/wp-content/uploads/2025/06/af4d1a7a-1b1c-431d-b573-fdbd524b31ea.jpg",
+       "source":"https://visitkannus.fi/aktiviteetti/uimapaikat/",
+       "publisher":"Visit Kannus",
+       "caption":"Kuvituskuva Kannuksen uimapaikkaoppaasta. Tarkkaa uimapaikkaa ei ole nimetty.",
+       "cover":false
+      }
      ]
     }
    ]
@@ -20476,7 +20485,7 @@
      ],
      "photos":[
       {
-       "url":"https://img.yle-cdn.fi/image/upload/c_crop,f_auto,h_628,w_1200/13-8713001",
+       "url":"https://img.img-cdn.yle.fi/crop_fill,w_1200,h_628/f_auto/13-3-8713001",
        "source":"https://yle.fi/a/3-8712907",
        "publisher":"Mirva Ekman / Yle",
        "caption":"Simbassängen i Uimahalli Pärske i Isokyrö (arkivbild 2016)",
@@ -29015,6 +29024,15 @@
         "Avain lunastetaan vapaa-aikatoimistolta, Sandelsintie 12.",
         "Kesäkauden pääsymaksua ei ole julkaistu virallisilla sivuilla."
        ]
+      }
+     ],
+     "photos":[
+      {
+       "url":"https://kuvat.kaleva.media/images/v1/kalevacdn/MGeP6slwAgccjb3VUn73SHlltN8aIge7k8RlUeUIOvJYdtnPYDPRvp1aVLs6XvHSAy5l-F_Aouf9S2b75P-vaPARq5RLzWmhAChWftw3V6fTXRSk4fpwpIIoHNv7xPavG3JKOVwUunwvWKIHvlzUmeYKEAZlpVHjHhy9O9-L3Q.jpg?format=jpeg&quality=75&ol=siikajokilaaksofi&width=1200&height=630&mode=crop&center-x=0.44631195068359375&center-y=0.471923828125",
+       "source":"https://www.siikajokilaakso.fi/uudistettu-rantsilan-maauimala-avattiin-nayttavast/12273009",
+       "publisher":"Siikajokilaakso",
+       "caption":"Rantsilan uudistetun maauimalan avajaiset",
+       "cover":true
       }
      ]
     }
@@ -39690,7 +39708,8 @@
        "source":"https://visitlahti.fi/etusivu/ravintolat/maukkaita-tarinoita/kumpeli-spa/",
        "publisher":"visitlahti.fi",
        "caption":"Simbassäng",
-       "cover":true
+       "cover":true,
+       "preview":"https://visitlahti.fi/wp-content/uploads/2020/10/DSC_1666-546x546.jpg"
       },
       {
        "url":"https://visitlahti.fi/wp-content/uploads/2020/10/DSC_1671.jpg",
@@ -43867,7 +43886,8 @@
        "source":"https://www.kouvola.fi/vapaa-aika/liikunta/liikuntapaikat/sisaliikunta/kouvolan-uimahallit/kuusankosken-uimahalli/",
        "publisher":"Kouvola",
        "caption":"Simbassäng",
-       "cover":true
+       "cover":true,
+       "preview":"https://www.kouvola.fi/wp-content/uploads/2022/06/Kuusankosken-uimahalli-2-768x513.jpg"
       },
       {
        "url":"https://www.kouvola.fi/wp-content/uploads/2022/06/Kuusankosken-uimahalli-2048x1367.jpg",
@@ -90542,7 +90562,8 @@
        "source":"https://vitoren.com/",
        "publisher":"vitoren.com",
        "caption":"Exteriör",
-       "cover":true
+       "cover":true,
+       "preview":"https://impro.usercontent.one/appid/oneComWsb/domain/vitoren.com/media/vitoren.com/onewebmedia/DSC_0678.JPG?etag=W%2F%22b4f1ed-6586eeeb%22&sourceContentType=image%2Fjpeg&ignoreAspectRatio&resize=1226%2B817&extract=0%2B0%2B1200%2B817&quality=85"
       }
      ],
      "admission":[
@@ -107133,7 +107154,16 @@
      "contact":{
       "phone":"040 747 7515",
       "phoneSource":"https://www.localgymsandfitness.com/FI/Harjavalta/407231579618239/Uotilant%C3%B6rm%C3%A4n-sauna"
-     }
+     },
+     "photos":[
+      {
+       "url":"https://img3.localgymsandfitness.com/408/129/1578355754081299.jpg",
+       "source":"https://www.localgymsandfitness.com/FI/Harjavalta/407231579618239/Uotilant%C3%B6rm%C3%A4n-sauna",
+       "publisher":"Uotilantörmän sauna profile via LocalGymsAndFitness",
+       "caption":"Uotilantörmän saunan piha-alue",
+       "cover":true
+      }
+     ]
     }
    ]
   },
@@ -110142,12 +110172,20 @@
         [
          {
           "start":780,
+          "end":1050
+         },
+         {
+          "start":1080,
           "end":1230
          }
         ],
         [
          {
           "start":780,
+          "end":1050
+         },
+         {
+          "start":1080,
           "end":1230
          }
         ]
@@ -113744,54 +113782,105 @@
      "hours":[
       {
        "kind":"swim",
-       "label":"Uinti",
+       "label":"Yleisöuinti",
        "week":[
         [
          {
           "start":360,
-          "end":1200
+          "end":1170
          }
         ],
         [
          {
           "start":600,
-          "end":1200
+          "end":1170
          }
         ],
         [
          {
           "start":360,
-          "end":1200
+          "end":1170
          }
         ],
         [
          {
           "start":360,
-          "end":1200
+          "end":1170
          }
         ],
         [
          {
           "start":360,
-          "end":1200
+          "end":1170
          }
         ],
         [
          {
           "start":660,
-          "end":1080
+          "end":1050
          }
         ],
         [
          {
           "start":660,
-          "end":1080
+          "end":1050
          }
         ]
        ],
-       "notes":[
-        "Aukioloajat: ma, ke, to ja pe klo 6–20, ti klo 10–20, la–su ja arkipyhinä klo 11–18."
+       "notes":[],
+       "source":{
+        "url":"https://vesimaailmalouhi.fi/",
+        "checkedAt":"2026-12-12T23:18:00.000Z"
+       }
+      },
+      {
+       "kind":"entry",
+       "label":"Lipunmyynti",
+       "week":[
+        [
+         {
+          "start":360,
+          "end":1140
+         }
+        ],
+        [
+         {
+          "start":600,
+          "end":1140
+         }
+        ],
+        [
+         {
+          "start":360,
+          "end":1140
+         }
+        ],
+        [
+         {
+          "start":360,
+          "end":1140
+         }
+        ],
+        [
+         {
+          "start":360,
+          "end":1140
+         }
+        ],
+        [
+         {
+          "start":660,
+          "end":1020
+         }
+        ],
+        [
+         {
+          "start":660,
+          "end":1020
+         }
+        ]
        ],
+       "notes":[],
        "source":{
         "url":"https://vesimaailmalouhi.fi/",
         "checkedAt":"2026-12-12T23:18:00.000Z"
@@ -115451,7 +115540,16 @@
       "phone":"0400 865544",
       "phoneSource":"https://www.alavus.fi/"
      },
-     "reservationOnly":false
+     "reservationOnly":false,
+     "photos":[
+      {
+       "url":"https://www.alavus.fi/media/alavus-visit-layout/img/luontoa-ja-hevosvoimia/cache/avantouinti-alavus_970-x-400-pix-9999x427,q=85.jpg",
+       "source":"https://www.alavus.fi/fi/vapaa-aika/liikunta/talviliikunta/avantouinti.html",
+       "publisher":"City of Alavus",
+       "caption":"Kuvituskuva Alavuden kaupungin avantouintioppaasta",
+       "cover":false
+      }
+     ]
     }
    ]
   },
@@ -122828,112 +122926,6 @@
          {
           "start":600,
           "end":945
-         }
-        ]
-       ],
-       "notes":[],
-       "source":{
-        "url":"https://www.ylojarvi.fi/urheilutalo-uimahalli/",
-        "checkedAt":"2026-12-12T22:48:00.000Z"
-       }
-      },
-      {
-       "kind":"swim",
-       "label":"Yleisöuinti",
-       "week":[
-        [
-         {
-          "start":360,
-          "end":1200
-         }
-        ],
-        [
-         {
-          "start":480,
-          "end":1200
-         }
-        ],
-        [
-         {
-          "start":360,
-          "end":1200
-         }
-        ],
-        [
-         {
-          "start":480,
-          "end":1200
-         }
-        ],
-        [
-         {
-          "start":480,
-          "end":1200
-         }
-        ],
-        [
-         {
-          "start":600,
-          "end":1110
-         }
-        ],
-        [
-         {
-          "start":600,
-          "end":1110
-         }
-        ]
-       ],
-       "notes":[],
-       "source":{
-        "url":"https://www.ylojarvi.fi/urheilutalo-uimahalli/",
-        "checkedAt":"2026-12-12T22:48:00.000Z"
-       }
-      },
-      {
-       "kind":"entry",
-       "label":"Lipunmyynti",
-       "week":[
-        [
-         {
-          "start":360,
-          "end":1170
-         }
-        ],
-        [
-         {
-          "start":480,
-          "end":1170
-         }
-        ],
-        [
-         {
-          "start":360,
-          "end":1170
-         }
-        ],
-        [
-         {
-          "start":480,
-          "end":1170
-         }
-        ],
-        [
-         {
-          "start":480,
-          "end":1170
-         }
-        ],
-        [
-         {
-          "start":600,
-          "end":1080
-         }
-        ],
-        [
-         {
-          "start":600,
-          "end":1080
          }
         ]
        ],
@@ -137340,7 +137332,15 @@
        }
       ]
      },
-     "photos":[],
+     "photos":[
+      {
+       "url":"https://www.visitforssaregion.fi/client/ffo/userfiles/ruostejarven-sauna.jpg",
+       "source":"https://www.visitforssaregion.fi/travel/see-and-experience/?targetid=740&title=Public+sauna+at+Ruostej%C3%A4rvi+Lake",
+       "publisher":"Visit Forssa Region",
+       "caption":"Ruostejärven rantasauna",
+       "cover":true
+      }
+     ],
      "admission":[
       {
        "url":"https://www.visitforssaregion.fi/travel/see-and-experience/?targetid=740&title=Public+sauna+at+Ruostej%C3%A4rvi+Lake",
@@ -138772,7 +138772,22 @@
        }
       ]
      },
-     "photos":[],
+     "photos":[
+      {
+       "url":"https://www.punkalaidun.fi/punkalaidun_netti/liitetiedostot/editori_materiaali//34307.png?name=Kiviranta",
+       "source":"https://www.punkalaidun.fi/sivu.tmpl?sivu_id=10127",
+       "publisher":"Municipality of Punkalaidun",
+       "caption":"Kivirannan uimaranta",
+       "cover":true
+      },
+      {
+       "url":"https://taikayontie.fi/wp-content/uploads/2024/11/9d6d4fb0-0603-11ef-95fa-33f7dd2e7fc6.jpeg",
+       "source":"https://taikayontie.fi/nahtavyydet/kivirannan-uimaranta-punkalaitumella/",
+       "publisher":"Taikayöntie",
+       "caption":"Kivirannan uimaranta Punkalaitumella",
+       "cover":false
+      }
+     ],
      "address":"Itäinen Rantatie 24, 31900 Punkalaidun",
      "location":[
       61.0562554,
@@ -140541,7 +140556,8 @@
        "source":"https://commons.wikimedia.org/wiki/File:Ryttyl%C3%A4_Ykslammen_ranta.jpg",
        "publisher":"Janne Pelkonen / Wikimedia Commons, CC BY-SA 3.0",
        "caption":"Ryttylän Ykslammen ranta",
-       "cover":true
+       "cover":true,
+       "preview":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Ryttyl%C3%A4_Ykslammen_ranta.jpg/960px-Ryttyl%C3%A4_Ykslammen_ranta.jpg"
       }
      ],
      "address":"Riihiviidantie 624, 12310 Ryttylä",
@@ -143683,7 +143699,15 @@
        }
       ]
      },
-     "photos":[],
+     "photos":[
+      {
+       "url":"https://visitvaala.fi/wp-content/uploads/2024/10/visit-vaala-retkeily-sarkinen.jpg",
+       "source":"https://visitvaala.fi/retkeilykohteet/saraisniemen-uimaranta-ruunutorma/",
+       "publisher":"Visit Vaala",
+       "caption":"Kuvituskuva Visit Vaalan Ruunutörmän uimarantaoppaasta",
+       "cover":false
+      }
+     ],
      "admission":[],
      "location":[
       64.4555751,
@@ -146359,7 +146383,8 @@
        "source":"https://commons.wikimedia.org/wiki/File:Hyvink%C3%A4%C3%A4n_kaupunkisillan_maauimala,_Mustam%C3%A4nnist%C3%B6.jpg",
        "publisher":"BluePuddle",
        "caption":"Utomhuspool",
-       "cover":true
+       "cover":true,
+       "preview":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Hyvink%C3%A4%C3%A4n_kaupunkisillan_maauimala%2C_Mustam%C3%A4nnist%C3%B6.jpg/960px-Hyvink%C3%A4%C3%A4n_kaupunkisillan_maauimala%2C_Mustam%C3%A4nnist%C3%B6.jpg"
       }
      ],
      "admission":[
@@ -150628,14 +150653,16 @@
        "source":"https://commons.wikimedia.org/wiki/File:Valasranta_1.jpg",
        "publisher":"Htm, Wikimedia Commons, CC BY-SA 3.0",
        "caption":"Valasranta danspaviljong i Yläne, Pöytyä",
-       "cover":true
+       "cover":true,
+       "preview":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Valasranta_1.jpg/960px-Valasranta_1.jpg"
       },
       {
        "url":"https://upload.wikimedia.org/wikipedia/commons/b/b7/Valasranta_3.jpg",
        "source":"https://commons.wikimedia.org/wiki/File:Valasranta_3.jpg",
        "publisher":"Htm, Wikimedia Commons, CC BY-SA 3.0",
        "caption":"Valasrannan ranta ja tanssipaviljonki, Pöytyä",
-       "cover":false
+       "cover":false,
+       "preview":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Valasranta_3.jpg/960px-Valasranta_3.jpg"
       }
      ],
      "admission":[

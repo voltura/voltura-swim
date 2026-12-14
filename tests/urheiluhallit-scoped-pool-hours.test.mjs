@@ -9,8 +9,6 @@ import { hoursFor, hoursInPeriod, plannedSwimWindows } from "../src/availability
 
 const [silt,vuo]=adapters;
 const tariff="https://www.urheiluhallit.fi/hinnasto/uinti/";
-const firstTime=new Date("2026-12-11T12:05:00Z");
-const nextTime=new Date("2026-12-11T12:15:00Z");
 const hall=e=>e.url.replace("/aukioloajat/","/hallit/");
 const section=(d,e)=>d.facilities.find(f=>f.id===e.id).sections[0];
 const ranges=(...x)=>x.map(([start,end])=>({start,end}));
@@ -26,6 +24,10 @@ test("current immutable FI, five authorities, scoped dates, independent sources 
   const canonical="https://voltura.se/swim/data/fi/";
   const pi=await (await fetch(canonical+"current.v1.json")).json();
   const original=await (await fetch(canonical+"releases/"+pi.release+"/catalog.v1.json")).json();
+  // The downloaded snapshot can already contain proof newer than the original fixture clock.
+  const firstTime=new Date(Math.max(Date.parse("2026-12-14T06:00:00Z"),
+    ...adapters.map(e=>Date.parse(section(original,e).sources.hours.checkedAt)||0))+1000);
+  const nextTime=new Date(firstTime.getTime()+60000);
   const urls=[...adapters.flatMap(e=>[e.url,hall(e)]),tariff];
   const pages=new Map(await Promise.all(urls.map(async url=>{
     const r=await fetch(url,{signal:AbortSignal.timeout(15000),redirect:"error"});
@@ -53,7 +55,7 @@ test("current immutable FI, five authorities, scoped dates, independent sources 
   }
   assert.match(a.admission[0].prices[0],/6,00/u);
   assert.match(a.visit.notes.join(" "),/allashissi on toistaiseksi pois käytöstä/u);
-  assert.match(a.visit.notes.join(" "),/18 vuotta täyttäneiden tapahtuma/u);
+  assert.doesNotMatch(a.visit.notes.join(" "),/12\.12\.2026 kuutamouinti/u);
   assert.deepEqual(windows(a,"2026-12-12"),ranges([720,1110]));
   for(const date of ["2026-12-21","2026-12-28","2027-01-04"]) assert.deepEqual(windows(a,date),ranges([390,510],[780,1230]));
   assert.deepEqual(windows(a,"2026-12-23"),ranges([390,1230]));
@@ -220,4 +222,31 @@ test("exact coordinator seed is owned; migration loses no Easter/23.12/validity/
   const siltMigrated={...siltSeed,hours:siltParsed.hours,exceptions:siltParsed.exceptions};
   assert.deepEqual(windows(siltMigrated,"2027-01-07"),ranges([390,510],[750,1230]));
   assert.equal(windows(siltMigrated,"2027-01-15"),null);
+});
+
+test("labelled 48fabc70 programmes migrate once without accepting a changed week",()=>{
+  const prior=JSON.parse(readFileSync(new URL("./fi14-previous.json",import.meta.url),"utf8"));
+  for (const [i,entry] of adapters.entries()) {
+    const source=prior[i].hours[0].source;
+    const parsed=urheiluhallitScopedProgramme(entry.id,source);
+    const previous={...prior[i],holidays:[],sources:{hours:source}};
+    const now=new Date("2026-12-14T06:00:00Z");
+    assert.equal(entry.ownsPrevious(previous,parsed,now),true,entry.id);
+    previous.hours[0].week[0][0].start++;
+    assert.equal(entry.ownsPrevious(previous,parsed,now),false);
+  }
+});
+
+test("Vuosaari plain-label swim and admission both expired on 19 February",()=>{
+  const source={url:vuo.url,checkedAt:"2026-12-12T11:16:43.582Z"};
+  const parsed=urheiluhallitScopedProgramme(vuo.id,source);
+  const old={sources:{hours:source},holidays:[],
+    hours:parsed.hours.map((h,i)=>({...h,...(i>=2?{validTo:"2027-02-19"}:{}),
+      ...(h.kind==="swim"?{label:"Yleisuinti",notes:h.notes.slice(0,1)}:{})})),
+    exceptions:parsed.exceptions.filter(e=>e.from>"2026-12-23"&&e.from<"2027-03-26")
+      .map(e=>e.kind==="swim"?{...e,label:"Yleisuinti"}:e)};
+  const now=new Date("2026-12-14T06:00:00Z");
+  assert.equal(vuo.ownsPrevious(old,parsed,now),true);
+  old.hours[3].validTo="2027-02-20";
+  assert.equal(vuo.ownsPrevious(old,parsed,now),false);
 });
