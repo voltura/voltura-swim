@@ -645,6 +645,25 @@
             "text": "Vid bad utan vuxen ska du kunna visa 50 m bröstsim och 25 m ryggsim."
           }
         ]
+      },
+      {
+        "url": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/bollstahallen.html",
+        "title": "Bastuns tider och åldersgräns för ensambad",
+        "selector": "main h1",
+        "requiredText": "^Bollstahallen$",
+        "rules": [
+          {
+            "selector": ".sv-text-portlet:has(#h-Oppettiderbastuochomkladning) + .sv-text-portlet tr",
+            "lineCount": 5,
+            "pattern": "^Måndag[-–]fredag\\s*10[.]00[-–]20[.]00 [(]Torsdagar öppnar bastun klockan 12[.]00[)]\\s+Lördag\\s*11[.]00[-–]15[.]00 Söndag\\s*Stängt$",
+            "text": "Bastu och omklädning: mån–ons och fre 10.00–20.00, tors 12.00–20.00, lör 11.00–15.00. Stängt sön. Simhallen har egna öppettider."
+          },
+          {
+            "selector": "main li",
+            "pattern": "För att bada själv krävs det att man kan visa upp 50 meter bröstsim och 25 meter ryggsim samt att man är över 10 år[.]",
+            "text": "För att bada utan vuxen måste du även vara över 10 år."
+          }
+        ]
       }
     ]
   },
