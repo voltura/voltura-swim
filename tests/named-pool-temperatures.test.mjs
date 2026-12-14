@@ -787,3 +787,22 @@ test("Only a confirmed scoped approximate temperature supersedes the same parsed
   assert.deepEqual(balls.pools[1].temperature,[28,28]);
   assert.deepEqual(balls.pools[2].temperature,[29,29]);
 });
+
+test("Järvsöbaden refreshes only the spring-fed cellar pool", () => {
+  const venue = venues.find(v => v.id === "jarvsobaden-spa");
+  const config = venue.poolTemperatures;
+  const source = {url:venue.url,checkedAt:"2026-12-14T05:30:00Z"};
+  const next = {...source,checkedAt:"2026-12-14T06:00:00Z"};
+  const current = {pools:venue.pools}, section = {pools:venue.pools};
+  const line = config.prefixes[venue.pools[1].name] + "4-8 grader.";
+  const page = '<html><head><link rel="canonical" href="' + source.url + '"></head><body><div data-id="4d87f0"><p>'
+    + line + '</p></div><div><p>' + line.replace("4-8","29") + '</p></div></body></html>';
+  refreshNamedPoolTemperatures(current,undefined,config,page,source);
+  assert.deepEqual(current.pools.map(p => p.temperature),[undefined,[4,8]]);
+  assert.deepEqual(current.pools[1].temperatureSource,source);
+  refreshNamedPoolTemperatures(section,current,config,undefined,next);
+  assert.deepEqual(section,current);
+  refreshNamedPoolTemperatures(section,current,config,page.replace("4d87f0","other-widget"),next);
+  assert.equal(section.pools[1].temperature,undefined);
+  assert.equal(section.pools[1].temperatureSource,undefined);
+});

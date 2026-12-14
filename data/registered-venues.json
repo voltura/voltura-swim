@@ -645,6 +645,25 @@
             "text": "Vid bad utan vuxen ska du kunna visa 50 m bröstsim och 25 m ryggsim."
           }
         ]
+      },
+      {
+        "url": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/bollstahallen.html",
+        "title": "Bastuns tider och åldersgräns för ensambad",
+        "selector": "main h1",
+        "requiredText": "^Bollstahallen$",
+        "rules": [
+          {
+            "selector": ".sv-text-portlet:has(#h-Oppettiderbastuochomkladning) + .sv-text-portlet tr",
+            "lineCount": 5,
+            "pattern": "^Måndag[-–]fredag\\s*10[.]00[-–]20[.]00 [(]Torsdagar öppnar bastun klockan 12[.]00[)]\\s+Lördag\\s*11[.]00[-–]15[.]00 Söndag\\s*Stängt$",
+            "text": "Bastu och omklädning: mån–ons och fre 10.00–20.00, tors 12.00–20.00, lör 11.00–15.00. Stängt sön. Simhallen har egna öppettider."
+          },
+          {
+            "selector": "main li",
+            "pattern": "För att bada själv krävs det att man kan visa upp 50 meter bröstsim och 25 meter ryggsim samt att man är över 10 år[.]",
+            "text": "För att bada utan vuxen måste du även vara över 10 år."
+          }
+        ]
       }
     ]
   },
@@ -2305,6 +2324,21 @@
   },
   {
     "id": "stodehuset-utebad",
+    "visitPages": [
+      {
+        "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badstrander",
+        "title": "Kiosk intill Stödehusets utebad",
+        "selector": "h2",
+        "requiredText": "^Edeforsen, Stöde$",
+        "rules": [
+          {
+            "selector": "p:contains(\"Intill badet ligger Stödehuset\")",
+            "pattern": "Intill badet ligger Stödehuset med bland annat tempererad utebassäng, kiosk, tennisbanor och Stöde camping[.]$",
+            "text": "Kommunen anger att det finns en kiosk vid Stödehuset intill utebadet."
+          }
+        ]
+      }
+    ],
     "reviewedLapPoolLaneCounts": {
       "Utomhusbassäng": {
         "lanes": 4,
@@ -6444,6 +6478,20 @@
           "text": "Barnpoolen är cirka 20 centimeter djup."
         }
       ]
+    },
+    {
+      "url": "https://firstcamp.se/destinationer/sommarvik-arjang/aktiviteter",
+      "title": "Bokningsbar vedbastu på Sommarvik",
+      "selector": "html:has(head link[rel=canonical][href=\"https://firstcamp.se/destinationer/sommarvik-arjang/aktiviteter\"]) h3:contains(\"Vedbastu\")",
+      "requiredText": "^Vedbastu$",
+      "rules": [
+        {
+          "selector": "li:has(h3:contains(\"Vedbastu\")) p",
+          "lineCount": 5,
+          "pattern": "^Nere vid sjön ligger vår vedeldade bastu med egen brygga[.].*som vintertid!\\s+Bokning\\s+(?:Bastun|Batun) är öppen för bokning under hela året[.] Välkommen in till oss i receptionen så hjälper vi dig att boka!$",
+          "text": "Campingen har en separat vedeldad bastu med egen brygga vid sjön. Den bokas via receptionen året runt. Fråga campingen vad som gäller för besökare som inte bor där."
+        }
+      ]
     }],
     "amenitiesPages": [{
       "url": "https://firstcamp.se/destinationer/sommarvik-arjang/restaurang",
@@ -6768,6 +6816,34 @@
             "lineCount": 2,
             "pattern": "^Alla som har behov av att träna/bada i varmt vatten är välkomna[.] Ingen remiss behövs[.]$",
             "text": "Varmvattenpasset Träna kräver ingen remiss."
+          }
+        ]
+      },
+      {
+        "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/",
+        "title": "Öjeby reception 14 december",
+        "validTo": "2026-12-14",
+        "selector": "main h1",
+        "requiredText": "^Öjeby Simhall$",
+        "rules": [
+          {
+            "selector": "#skiptomain li",
+            "pattern": "^Måndag 14/12 receptionen Öjeby simhall stänger 16[.]00 pga planeringdag$",
+            "text": "Receptionen stänger kl. 16.00 måndag 14 december 2026."
+          }
+        ]
+      },
+      {
+        "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/",
+        "title": "Öjeby reception 15 december",
+        "validTo": "2026-12-15",
+        "selector": "main h1",
+        "requiredText": "^Öjeby Simhall$",
+        "rules": [
+          {
+            "selector": "#skiptomain li",
+            "pattern": "^Tisdag 15/12 receptionen Öjeby simhall stäng(?:d|t) 10[.]45[-–]13[.]00[.] Lunchsim utgår[.]$",
+            "text": "Receptionen är stängd kl. 10.45–13.00 tisdag 15 december 2026."
           }
         ]
       }
@@ -8495,6 +8571,36 @@
             "text": "Du får ta med egen matsäck."
           }
         ]
+      },
+      {
+        "url": "https://www.norrtalje.se/nyheterna/2026-12/jullov-pa-rimbo-badhus2/",
+        "title": "Julaftons öppna evenemang på Rimbo badhus",
+        "validTo": "2026-12-24",
+        "selector": "main h1",
+        "requiredText": "^Jullov på Rimbo badhus$",
+        "rules": [
+          {
+            "heading": "En jul för alla – Julafton 24 december",
+            "lineCount": 3,
+            "pattern": "^Klockan 11[.]00[-–]14[.]00 .*Alla är välkomna! Vi bjuder på .*dusch, bastu och bad .*samvaro[.]$",
+            "text": "På julafton 24 december 2026 kl. 11.00–14.00 är alla välkomna till En jul för alla, med bad, dusch och bastu. Det är ett särskilt evenemang."
+          }
+        ]
+      },
+      {
+        "url": "https://www.norrtalje.se/nyheterna/2026-12/jullov-pa-rimbo-badhus2/",
+        "title": "Föranmält bad med särskilda behov i Rimbo",
+        "validTo": "2026-12-29",
+        "selector": "main h1",
+        "requiredText": "^Jullov på Rimbo badhus$",
+        "rules": [
+          {
+            "heading": "Bad för barn med särskilda behov – tisdag 29 december",
+            "lineCount": 3,
+            "pattern": "^Klockan 10[.]00[-–]12[.]00 Badhuset är reserverat för de som har svårt att komma till oss under allmänhetens tider[.] Observera att föranmälan krävs[.]$",
+            "text": "Den 29 december 2026 kl. 10.00–12.00 är badhuset reserverat för ett föranmält pass för barn med särskilda behov."
+          }
+        ]
       }
     ],
     "visit": {
@@ -9884,6 +9990,11 @@
             "selector": "main p",
             "pattern": "^Vi hyr ut söndagar klockan 11[.]00[-–]12[.]00[.]",
             "text": "Inomhusbadet kan hyras privat söndagar 11.00–12.00. Förboka via kommunens bokning."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Vi hyr ut söndagar klockan 11[.]00[-–]12[.]00[.] Ni har tillgång till simhallen cirka 10[.]45 till 12[.]15 [(]varav en timma i poolen[)][.]$",
+            "text": "Vid privat söndagshyra har ni tillgång till simhallen cirka 10.45–12.15. Tiden i bassängen är 11.00–12.00."
           },
           {
             "selector": "main p",
@@ -12337,7 +12448,17 @@
   },
   {
     "id": "nassjo-simhall",
-    "amenitiesPages": [{
+    "amenitiesPages": [
+      {
+        "url": "https://nassjo.se/kultur-och-fritid/fritid/simhall/besoka-simhallen.html",
+        "selector": "main:has(h1:contains(\"Besöka simhallen\")) p:has(>strong:contains(\"Hopptorn\"))",
+        "keys": [
+          "divingTower"
+        ],
+        "evidence": {
+          "divingTower": "^Hopptorn [-–] Utmana dig själv från 3 eller 5 meters höjd[.]$"
+        }
+      },{
       "url": "https://nassjo.se/uppleva-och-gora/evenemang/evenemang/2026-11-26-lovaktivitet-bada-i-nassjo-simhall-23-december-9-januari.html",
       "selector": "p:contains(\"Rutschkanan och 3:ans hopptorn kommer vara öppen\")",
       "keys": [
@@ -12438,6 +12559,19 @@
         "nextLinePattern": "^Gäller om du köper engångs\\s?biljetter\\.$",
         "text": "Med Kompiskortet badar din medföljande kompis gratis när du köper en engångsbiljett."
       }]
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/bolidens-badhus",
+      "title": "Hänglås och skåp på Bolidens badhus",
+      "selector": "html:has(head link[rel=canonical][href=\"/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/bolidens-badhus\"]) h1",
+      "requiredText": "^(?:Välkommen till )?Bolidens badhus$",
+      "rules": [
+        {
+          "selector": "p.font-normal:contains(\"Det behövs hänglås till alla skåp\")",
+          "pattern": "^Det behövs hänglås till alla skåp[.] Hänglås finns att köpa på plats[.]$",
+          "text": "Alla skåp kräver hänglås. Ta med eget eller köp ett på plats."
+        }
+      ]
     }],
     "name": "Bolidens badhus",
     "operator": "Skellefteå kommun",
@@ -12971,6 +13105,19 @@
         "nextLinePattern": "^Gäller om du köper engångs\\s?biljetter\\.$",
         "text": "Med Kompiskortet badar din medföljande kompis gratis när du köper en engångsbiljett."
       }]
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burea-badhus",
+      "title": "Hänglås och skåp på Bureå badhus",
+      "selector": "html:has(head link[rel=canonical][href=\"/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burea-badhus\"]) h1",
+      "requiredText": "^(?:Välkommen till )?Bureå badhus$",
+      "rules": [
+        {
+          "selector": "p.font-normal:contains(\"Det behövs hänglås till alla skåp\")",
+          "pattern": "^Det behövs hänglås till alla skåp[.] Hänglås finns att köpa på plats[.]$",
+          "text": "Alla skåp kräver hänglås. Ta med eget eller köp ett på plats."
+        }
+      ]
     }],
     "amenitiesPages": [{
       "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burea-badhus",
@@ -13059,6 +13206,24 @@
         "pattern": "^Vid allmänt bad erbjuder vi alltid 1(?:\\s*[-–]\\s*| eller )2 banor för motionssim\\.$",
         "text": "Vid allmänt bad finns en eller två banor för motionssim."
       }]
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burtrask-badhus",
+      "title": "Hänglås och skåp på Burträsk badhus",
+      "selector": "html:has(head link[rel=canonical][href=\"/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burtrask-badhus\"]) h1",
+      "requiredText": "^(?:Välkommen till )?Burträsk badhus$",
+      "rules": [
+        {
+          "selector": "p.font-normal:contains(\"Det behövs hänglås till alla skåp\")",
+          "pattern": "^Det behövs hänglås till alla skåp[.] Hänglås finns att köpa på plats[.]$",
+          "text": "Alla skåp kräver hänglås. Ta med eget eller köp ett på plats."
+        },
+        {
+          "selector": "p.font-normal:contains(\"Hänglåsen kostar 60 kronor\")",
+          "pattern": "^Hänglåsen kostar 60 kronor[.]$",
+          "text": "Ett hänglås kostar 60 kr på plats."
+        }
+      ]
     }],
     "amenitiesPages": [{
       "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burtrask-badhus",
@@ -13349,6 +13514,19 @@
         "nextLinePattern": "^Gäller om du köper engångs\\s?biljetter\\.$",
         "text": "Med Kompiskortet badar din medföljande kompis gratis när du köper en engångsbiljett."
       }]
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/byske-badhus",
+      "title": "Hänglås och skåp på Byske badhus",
+      "selector": "html:has(head link[rel=canonical][href=\"/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/byske-badhus\"]) h1",
+      "requiredText": "^(?:Välkommen till )?Byske badhus$",
+      "rules": [
+        {
+          "selector": "p.font-normal:contains(\"Det behövs hänglås till alla skåp\")",
+          "pattern": "^Det behövs hänglås till alla skåp[.] Hänglås finns att köpa på plats[.]$",
+          "text": "Alla skåp kräver hänglås. Ta med eget eller köp ett på plats."
+        }
+      ]
     }],
     "poolTemperatures": {
       "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/byske-badhus/anmal-till-simskola",
@@ -13444,6 +13622,19 @@
         "pattern": "^Multibassängen, aktivitets- och utbildningsbassäng, ofta bokad för aktiviteter som simskola och vattenträning\\. Men, när den är ledig, perfekt för lek och allmänt bad\\.$",
         "text": "Eddahallens multibassäng bokas ofta för simskola och vattenträning. När den är ledig kan den användas för lek och allmänt bad."
       }]
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/eddahallen",
+      "title": "Hänglås och skåp på Eddahallen",
+      "selector": "html:has(head link[rel=canonical][href=\"/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/eddahallen\"]) h1",
+      "requiredText": "^(?:Välkommen till )?Eddahallen$",
+      "rules": [
+        {
+          "selector": "p.font-normal:contains(\"Skåp som låses med hänglås finns i omklädningsrummen\")",
+          "pattern": "^Skåp som låses med hänglås finns i omklädningsrummen[.] Hänglås finns att köpa i shoppen vid kassan[.]$",
+          "text": "Omklädningsskåpen låses med hänglås, som säljs i shoppen vid kassan."
+        }
+      ]
     }],
     "amenitiesPages": [{
       "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/eddahallen",
@@ -13520,6 +13711,19 @@
         "nextLinePattern": "^Gäller om du köper engångs\\s?biljetter\\.$",
         "text": "Med Kompiskortet badar din medföljande kompis gratis när du köper en engångsbiljett."
       }]
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/orjanshallen",
+      "title": "Hänglås och skåp på Örjanshallen",
+      "selector": "html:has(head link[rel=canonical][href=\"/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/orjanshallen\"]) h1",
+      "requiredText": "^(?:Välkommen till )?Örjanshallen$",
+      "rules": [
+        {
+          "selector": "p.font-normal:contains(\"Skåp som låses med hänglås finns i omklädningsrummen\")",
+          "pattern": "^Skåp som låses med hänglås finns i omklädningsrummen[.] Hänglås finns att köpa i shoppen vid kassan[.] Skåpen är placerade så att de ska vara tillgängliga från en rullstol[.]$",
+          "text": "Omklädningsskåpen låses med hänglås, som säljs i shoppen vid kassan. Skåpen är placerade så att de kan nås från rullstol."
+        }
+      ]
     }],
     "poolDetailsFormat": "skelleftea",
     "name": "Örjanshallen",
@@ -14188,6 +14392,20 @@
   {
     "id": "askims-simhall",
     "visitPages": [
+      {
+        "url": "https://goteborg.se/wps/portal/enheter/askims-simhall/bada/bassanger",
+        "title": "Köregler vid Askims lilla bassäng",
+        "selector": "main h1",
+        "requiredText": "^Bassänger$",
+        "rules": [
+          {
+            "selector": "main p:contains(\"Max antal personer per timme: 30\")",
+            "lineCount": 2,
+            "pattern": "^Max antal personer per timme: 30 Maxantalet finns eftersom reningssystemet inte klarar av att rena vattnet när för många badar samtidigt[.] När det är många besökare samtidigt använder vi kösystem och du får bada i max en timme[.]$",
+            "text": "Vid många besökare används kösystem vid den lilla bassängen. Då är badtiden högst en timme."
+          }
+        ]
+      },
       {
         "url": "https://goteborg.se/wps/portal/enheter/askims-simhall/infor-ditt-besok/sa-funkar-det-hos-oss",
         "title": "Ledsagare och tillgänglighet vid Askims simhall",
@@ -18252,6 +18470,19 @@
     "visitPages": [
       {
         "url": "https://www.jokkmokk.se/kultur-och-fritid/boka-idrotts-och-fritidsanlaeggningar/",
+        "title": "Privat hyra av Kaitumbadet",
+        "selector": "main h1",
+        "requiredText": "^Boka idrotts- och fritidsanläggningar$",
+        "rules": [
+          {
+            "selector": "main p:contains(\"Priser Kaitumbadet\") + ul > li",
+            "pattern": "^Övriga ideella föreningar och privatpersoner 200 kr/timme$",
+            "text": "Privatpersoner kan boka hela Kaitumbadets bassäng för 200 kr per timme. Det är inte ett pris för en enskild badentré."
+          }
+        ]
+      },
+      {
+        "url": "https://www.jokkmokk.se/kultur-och-fritid/boka-idrotts-och-fritidsanlaeggningar/",
         "title": "Kaitumbadets veckoschema",
         "selector": "html:has(head link[rel=canonical][href=\"https://www.jokkmokk.se/kultur-och-fritid/boka-idrotts-och-fritidsanlaeggningar/\"]) main .accordion__panel:has(h3:contains(\"Kaitum bassäng\")) h3",
         "requiredText": "^Kaitum bassäng",
@@ -18299,6 +18530,7 @@
   },
   {
     "id": "arctic-camp-utebad",
+    "hoursCalendarUrl": "https://arcticcampjokkmokk.se/",
     "amenitiesPages": [
       {
         "url": "https://arcticcampjokkmokk.se/faq/",
@@ -18311,7 +18543,7 @@
         }
       }
     ],
-    "poolTemperatures": {"allPoolsPrefix": "Alla pooler är uppvärmda och håller normalt omkring"},
+    "poolTemperatures": {"approximate": true, "replaceEqualParsedExact": true, "allPoolsPrefix": "Alla pooler är uppvärmda och håller normalt omkring"},
     "name": "Arctic Camp utebad",
     "municipalityCode": "2510",
     "operator": "Jokkmokks kommun",
@@ -18330,7 +18562,7 @@
     "contact": { "phone": "0971-123 70", "email": "info@arcticcampjokkmokk.se" },
     "visit": {
       "notes": ["Fri entré. Alla bassänger är uppvärmda. Den stora vattenrutschbanan är 65 meter lång och har en egen landningsbassäng. Barnbassängen har en mindre rutschkana."],
-      "links": [{ "title": "Aktuell information från Arctic Camp", "url": "https://arcticcampjokkmokk.se/faq/" }]
+      "links": [{ "title": "Aktuell information från Arctic Camp", "url": "https://arcticcampjokkmokk.se/" }]
     },
     "photoSources": [{
       "url": "https://www.jokkmokk.se/uppleva-och-goera/besoeksmaal/utomhusbad-arctic-camp/",
@@ -22539,6 +22771,19 @@
         "pattern": "Träningspassen leds av en instruktör på en filmad skärm",
         "text": "Kommunens vattengympa på Korsavad följer förinspelade videopass."
       }]
+    },
+    {
+      "url": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/korsavads-simhall",
+      "title": "Skåp och hänglås i Korsavads simhall",
+      "selector": "main h1",
+      "requiredText": "^Korsavads simhall$",
+      "rules": [
+        {
+          "selector": "main li:contains(\"Skåpen låses med hänglås\")",
+          "pattern": "^Simhallen ansvarar inte för värdesaker[.] Skåpen låses med hänglås, som finns att köpa i receptionen[.]$",
+          "text": "Skåpen låses med hänglås. Ta med eget eller köp ett i receptionen."
+        }
+      ]
     }],
     "name": "Korsavads simhall",
     "operator": "Simrishamns kommun",
@@ -24432,6 +24677,12 @@
             "selector": ".wpb_wrapper p:contains(\"Under onsdagar välkomnar vi våra allra minsta gäster till spa\")",
             "pattern": "^Under onsdagar välkomnar vi våra allra minsta gäster till spa[.]",
             "text": "Babyspa för en vuxen med bebis bokas separat på onsdagar; kontrollera säsongens datum."
+          },
+          {
+            "selector": ".wpb_wrapper p:contains(\"Frukost och spa för en förälder och bebis\")",
+            "lineCount": 5,
+            "pattern": "Frukost och spa för en förälder och bebis:\\s*295 kr[.]\\s*Syskon 175 kr[.]",
+            "text": "Det bokade Babyspa-paketet med frukost kostar 295 kr för en förälder och bebis, samt 175 kr per syskon."
           }
         ]
       }
@@ -26596,6 +26847,17 @@
   },
   {
     "id": "solvikens-barnbassang",
+    "visitPages": [{
+      "url": "https://www.hoganas.se/besok--upplev/idrott-motion-och-friluftsliv/parker-och-lekplatser/lekplatser/molle.html",
+      "title": "Service vid Solvikens lekplats och barnbassäng",
+      "selector": "main ul:has(> li:contains(\"Adress: Norra Strandvägen i Mölle.\")) > li:contains(\"glasskiosk sommartid\")",
+      "rules": [
+        {
+          "pattern": "^Service: Toaletter, tillgänglighetsanpassade toaletter, glasskiosk sommartid och barnbassäng sommartid[.]$",
+          "text": "Vid Solvikens lekplats finns tillgänglighetsanpassade toaletter och en glasskiosk sommartid."
+        }
+      ]
+    }],
     "name": "Solvikens barnbassäng",
     "operator": "Mölle By- och Kulturförening",
     "municipalityCode": "1284",
@@ -27207,6 +27469,20 @@
             "selector": "p:contains(\"Mellan september\")",
             "pattern": "Vattentemperaturen i stora poolen\\s*&\\s*barnpoolen ligger då på 34\\+ grader[.]",
             "text": "Torsdagar september–april: minst 34 °C i stora poolen och barnpoolen."
+          }
+        ]
+      },
+      {
+        "url": "https://www.enabadet.se/oppettider/",
+        "title": "Bastuns tider på Enåbadet",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.enabadet.se/oppettider/\"]) h3:contains(\"Bastun är igång följande tider\")",
+        "requiredText": "^Bastun är igång följande tider:$",
+        "rules": [
+          {
+            "selector": "h3:contains(\"Bastun är igång följande tider\") ~ p",
+            "lineCount": 7,
+            "pattern": "^Måndag: 10:30 [-–] 17:30 Tisdag: 10:30 [-–] 19:30 Onsdag: 10:30 [-–] 19:30 Torsdag: 10:30 [-–] 19:30 Fredag: 10:30 [-–] 17:30 Lördag: 10:30 [-–] 15:30 Söndag: 10:30 [-–] 15:30$",
+            "text": "Bastuns driftstider: mån och fre 10.30–17.30, tis–tors 10.30–19.30, lör–sön 10.30–15.30. Badets egna entrétider och tillträdesregler gäller."
           }
         ]
       }
@@ -37680,6 +37956,26 @@
             "text": "25-metersbassängen inomhus har hopptorn på 1 och 3 meter."
           }
         ]
+      },
+      {
+        "url": "https://www.falkoping.se/odenbadet/oppettider-och-priser-pa-odenbadet",
+        "title": "Ordinarie öppettider för Odenbadets relax",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.falkoping.se/odenbadet/oppettider-och-priser-pa-odenbadet\"]) #h-Oppettiderrelaxavdelningen",
+        "requiredText": "^Öppettider relaxavdelningen$",
+        "rules": [
+          {
+            "selector": "#h-Oppettiderrelaxavdelningen + table tbody tr:has(td)",
+            "lineCount": 5,
+            "pattern": "^Onsdag\\s*12[-–]20 Torsdag\\s*12[-–]20 Fredag\\s*12[-–]20 Lördag\\s*10[-–]17 Söndag\\s*11[-–]17$",
+            "text": "Relaxens ordinarie tider: ons–fre 12.00–20.00, lör 10.00–17.00 och sön 11.00–17.00."
+          },
+          {
+            "selector": "#h-Oppettiderrelaxavdelningen ~ p:contains(\"Relaxen är öppen\"), #h-Oppettiderrelaxavdelningen ~ p:contains(\"tillkommer en tilläggsavgift\")",
+            "lineCount": 2,
+            "pattern": "^Relaxen är öppen för dig som är 18 eller äldre[.] För att nyttja relaxavdelningen tillkommer en tilläggsavgift.* Entré till relaxen ingår inte årskort eller i den ordinarie entréavgiften[.]$",
+            "text": "Relaxen har 18-årsgräns. Entrén betalas separat varje gång och ingår inte i ordinarie badentré eller årskort."
+          }
+        ]
       }
     ],
     "amenitiesPage": {
@@ -38277,6 +38573,19 @@
             "text": "Tävlingsbassängen är 50 × 25 m och har delvis reglerbar botten."
           }
         ]
+      },
+      {
+        "url": "https://navet.umea.se/sidor/infordittbesok/fragorochsvar.4.cfe8cf1192b3eb72212a1ed.html",
+        "title": "Lås och skåp på Navet",
+        "selector": "h2#h-Mastejaghamedmighanglastillskapet",
+        "requiredText": "^Måste jag ha med mig hänglås till skåpet[?]$",
+        "rules": [
+          {
+            "selector": "h2#h-Mastejaghamedmighanglastillskapet + p, main p",
+            "pattern": "^Nej, du låser ditt skåp elektroniskt med armbandet som du får låna när du betalar inträde[.]$",
+            "text": "Skåpet låses elektroniskt med lånearmbandet du får vid inträdet. Du behöver inget hänglås."
+          }
+        ]
       }
     ],
     "poolTemperatures": {
@@ -38664,6 +38973,21 @@
     "operator": "Umeå kommun",
     "directory": "https://www.umea.se/bad",
     "id": "umelagun",
+    "visitPages": [
+      {
+        "url": "https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/umelagun/inforbesoket.4.27a2de8b172da059ace1c76.html",
+        "title": "Värdefack på Umelagun",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/umelagun/inforbesoket.4.27a2de8b172da059ace1c76.html\"]) h1",
+        "requiredText": "^Inför besöket$",
+        "rules": [
+          {
+            "selector": "li:contains(\"Värdefack finns vid omklädningsrummen inne på Umelagun\")",
+            "pattern": "^Värdefack finns vid omklädningsrummen inne på Umelagun[.] Du kan använda ditt eget hänglås eller köpa ett i entrén[.]$",
+            "text": "Värdefacken vid omklädningsrummen låses med eget hänglås eller ett lås köpt i entrén."
+          }
+        ]
+      }
+    ],
     "umeaKompiskortName": "Umelagun",
     "amenitiesPages": [
       {
@@ -38769,6 +39093,19 @@
             "selector": "main li",
             "pattern": "^Det finns en toalett med plats för rullstol [(]RWC[)] ute i badhuset[.]$",
             "text": "En rullstolsanpassad toalett finns i badhuset."
+          }
+        ]
+      },
+      {
+        "url": "https://www.umea.se/sida/storsjohallen/infordittbesok/fragorochsvar.4.2ebd6da617dd5bf8f745130.html",
+        "title": "Lås och skåp på Storsjöhallen",
+        "selector": "h2#h-Mastejaghamedmighanglastillskapet",
+        "requiredText": "^Måste jag ha med mig hänglås till skåpet[?]$",
+        "rules": [
+          {
+            "selector": "h2#h-Mastejaghamedmighanglastillskapet + p, main p",
+            "pattern": "^Du behöver ett hänglås för att kunna låsa ditt skåp[.] Har du inte med dig ett hänglås kan du köpa ett i receptionen[.]$",
+            "text": "Ta med hänglås till skåpet eller köp ett i receptionen."
           }
         ]
       }
@@ -40828,6 +41165,21 @@
             "heading": "Erbjuder ni gratis inträde för ledsagare?",
             "pattern": "^Vid ledsagning köps ordinarie biljett och en barnbiljett \\(så blir de kostnadsfritt för ledsagaren\\)\\. Vid betalning i entrékassan hjälper personalen till\\. Tag med intyg från sjukvården, skola eller assistentbolag och visa upp detta i entrékassan\\.$",
             "text": "En ledsagare går in gratis med intyg från sjukvården, skolan eller assistansbolaget. Visa intyget i entrékassan, där personalen hjälper till med biljetten."
+          },
+          {
+            "heading": "Kan jag boka biljetter till barn under 12 år separat?",
+            "pattern": "^Nej, det går endast att boka biljetter till barn under 12 år i samband med köp av biljett till person över 18 år[.]$",
+            "text": "Barn under 12 år kan bara bokas online tillsammans med en biljett för någon över 18 år."
+          },
+          {
+            "heading": "Får hunden följa med in?",
+            "pattern": "^Nej[.] Endast servicehundar får följa med in på badet[.]$",
+            "text": "Endast servicehundar får följa med in på badet."
+          },
+          {
+            "heading": "Får man bada med badblöja?",
+            "pattern": "^Ja det är tillåtet att använda badblöja i våra bassänger[.]$",
+            "text": "Badblöja är tillåten i bassängerna."
           }
         ]
       },
@@ -41221,6 +41573,19 @@
             "text": "Anpassad parkering finns bakom Tullhuset. Det finns ramp till bryggan och tillgänglig toalett. Rampen är inte en uppgift om tillträde ner i havet."
           }
         ]
+      },
+      {
+        "url": "https://varbergsfastighets.se/byggprojekt/pagaende-byggprojekt/renovering-och-underhall---kallbadhuset",
+        "title": "Års- och klippkort vid Kallbadhusets renovering 2027",
+        "selector": "main h1",
+        "requiredText": "^Renovering och underhåll [-–] Kallbadhuset$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Vi förlänger också alla årskort och klippkort som är giltiga under renoveringen, så att de kan utnyttjas fullt ut[.]$",
+            "text": "Årskort och klippkort som är giltiga under stängningen januari–mars 2027 förlängs."
+          }
+        ]
       }
     ],
     "visit": {
@@ -41359,6 +41724,20 @@
           }
         ],
         "url": "https://www.stromstad-bad.se/rehabbassang/"
+      },
+      {
+        "url": "https://www.stromstad-bad.se/rehabbassang/",
+        "title": "Engångsentré till Strömstads rehabbassäng",
+        "selector": "h1",
+        "requiredText": "^Rehabbassäng$",
+        "rules": [
+          {
+            "selector": ".page_container_inner:has(>h3:contains(\"Välkommen till Rehabbassängen!\")) > p",
+            "lineCount": 5,
+            "pattern": "^Entrépriser: Klippkort 10 ggr: Pensionär 60 kr 450 kr Vuxen 75 kr 595 kr Ungdom 7[-–]19 år 50 kr 350 kr Barn 2[-–]6 år 40 kr 300 kr$",
+            "text": "Engångsentré till rehabbassängen: vuxen 75 kr, pensionär 60 kr, ungdom 7–19 år 50 kr och barn 2–6 år 40 kr."
+          }
+        ]
       }
     ],
     "name": "Strömstads rehabbassäng",
@@ -41383,17 +41762,42 @@
   },
   {
     "id": "dafto-resort-poolomrade",
-    "visitPages": [{
-      "url": "https://www.dafto.se/gora/poolomrade",
-      "title": "Vattentemperatur i poolområdet",
-      "selector": "p:contains(\"förväntas hålla ca 25 grader\")",
-      "rules": [
-        {
-          "pattern": "Poolen är uppvärmd och förväntas hålla ca 25 grader, beroende på väder och vind kan temperaturen variera\\.",
-          "text": "Den uppvärmda poolen är omkring 25 °C. Temperaturen varierar med vädret."
-        }
-      ]
-    }],
+    "visitPages": [
+      {
+        "url": "https://www.dafto.se/gora/poolomrade",
+        "title": "Vattentemperatur i poolområdet",
+        "selector": "p:contains(\"förväntas hålla ca 25 grader\")",
+        "rules": [
+          {
+            "pattern": "Poolen är uppvärmd och förväntas hålla ca 25 grader, beroende på väder och vind kan temperaturen variera\\.",
+            "text": "Den uppvärmda poolen är omkring 25 °C. Temperaturen varierar med vädret."
+          }
+        ]
+      },
+      {
+        "url": "https://www.dafto.se/gora/poolomrade",
+        "title": "Dagsbesök på Daftös poolområde",
+        "selector": "main p",
+        "rules": [
+          {
+            "pattern": "^Ett begränsat antal entrébiljetter finns tillgängliga för dagsbesökare[.] Biljetterna köps i receptionen [(]Förköp är ej möjligt[)][.]?$",
+            "text": "Dagsbiljetter till poolområdet kan inte förköpas."
+          }
+        ]
+      },
+      {
+        "url": "https://www.dafto.se/gora/poolomrade",
+        "title": "Daftös barnpool 2027",
+        "selector": "main p",
+        "validTo": "2027-09-05",
+        "rules": [
+          {
+            "pattern": "^Poolområdet är öppet mellan 21 maj till 5 september 2027[.] Barnpoolen öppnar i juni[.]$",
+            "text": "Barnpoolen öppnar i juni 2027. Daftö har inte angett något exakt öppningsdatum för barnpoolen."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.dafto.se/gora/poolomrade",
       "keys": ["cafe"],
@@ -54350,6 +54754,10 @@
           {
             "pattern": "\\bvår kallpool[.]",
             "text": "Vattensalongen har en kallpool."
+          },
+          {
+            "pattern": "Värmen omfamnar dig i vår ångbastu eller i någon av våra två torrbastur med olika temperaturer[.]$",
+            "text": "Vattensalongen har en ångbastu och två torrbastur med olika temperaturer."
           }
         ]
       },
@@ -60001,6 +60409,34 @@
             "text": "Selma Spa publicerar särskilda tider för familjer. Se kalendern för aktuella datum och villkor."
           }
         ]
+      },
+      {
+        "url": "https://selmaspa.se/paket/dagspa-med-frukost-familj/",
+        "title": "Selma Spa: familjepaket med frukost",
+        "selector": "html:has(head link[rel=canonical][href=\"https://selmaspa.se/paket/dagspa-med-frukost-familj/\"]) main h1",
+        "requiredText": "^Dagspa med frukost [-–] familj$",
+        "rules": [
+          {
+            "selector": "main li:contains(\"Tillgång till vårt spa- och wellnessområde\"), main li:contains(\"Bokningsbart för sällskap med barn\"), main h5:contains(\"SEK per vuxen\")",
+            "lineCount": 3,
+            "pattern": "^Tillgång till vårt spa- och wellnessområde 09:00[-–]13:00[.] Bokningsbart för sällskap med barn [(]2[-–]12 år[)][.] 549 SEK per vuxen och 349 SEK per barn$",
+            "text": "Familjedagspa med frukost: spa 09.00–13.00 på bokningsbara datum för sällskap med barn 2–12 år. 549 kr per vuxen och 349 kr per barn."
+          }
+        ]
+      },
+      {
+        "url": "https://selmaspa.se/paket/dagspa-med-lunch-familj/",
+        "title": "Selma Spa: familjepaket med lunch",
+        "selector": "html:has(head link[rel=canonical][href=\"https://selmaspa.se/paket/dagspa-med-lunch-familj/\"]) main h1",
+        "requiredText": "^Dagspa med lunch [-–] familj$",
+        "rules": [
+          {
+            "selector": "main li:contains(\"Tillgång till vårt spa- och wellnessområde\"), main li:contains(\"Bokningsbart för sällskap med barn\"), main h5:contains(\"SEK per vuxen\")",
+            "lineCount": 3,
+            "pattern": "^Tillgång till vårt spa- och wellnessområde 11:00[-–]15:00[.] Bokningsbart för sällskap med barn [(]2[-–]12 år[)][.] 599 SEK per vuxen och 399 SEK per barn$",
+            "text": "Familjedagspa med lunch: spa 11.00–15.00 på bokningsbara datum för sällskap med barn 2–12 år. 599 kr per vuxen och 399 kr per barn."
+          }
+        ]
       }
     ],
     "spaAmenityPages": [
@@ -65348,6 +65784,20 @@
             "text": "Stora utomhuspoolen är 120 cm djup. Bredvid finns en separat plaskpool för små barn."
           }
         ]
+      },
+      {
+        "url": "https://www.vann.se/allmanna-villkor/",
+        "title": "Underhåll i VANNs inomhusspa",
+        "validTo": "2026-12-22",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.vann.se/allmanna-villkor/\"]) h1",
+        "requiredText": "^Gästinformation$",
+        "rules": [
+          {
+            "selector": "#spavillkor .wpb_wrapper p:has(span[data-olk-copy-source=\"MessageBody\"])",
+            "pattern": "^Måndag 14/12 [–-] Tisdag 22/12 är spa stängt för årligt underhållsarbete[.] Våra varma utomhuspooler, VANN Trädgård samt Fjordbastun är under denna period öppna som vanligt[.]$",
+            "text": "VANNs inomhusspa är stängt för underhåll 14–22 december 2026. De varma utomhuspoolerna, VANN Trädgård och Fjordbastun är öppna som vanligt enligt hotellet. Kontrollera tillträde vid bokning."
+          }
+        ]
       }
     ],
     "poolTemperatures": {
@@ -65459,6 +65909,21 @@
   },
   {
     "id": "billingehus-elevation-spa",
+    "visitPages": [
+      {
+        "url": "https://billingehus.com/spa-halsa/elevation-spa/",
+        "title": "Utomhusbad på Elevation Spa",
+        "selector": "html:has(head link[rel=canonical][href=\"https://billingehus.com/spa-halsa/elevation-spa/\"]) h1",
+        "requiredText": "^Elevation Spa$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^På Elevation Spa finns två utomhusbad, där temperaturen skiftar efter säsong[.] Upplev den livgivande kontrasten mellan ett värmande bad och ett svalare dopp,",
+            "text": "Av de två utomhusbaden är det ena varmare och det andra svalare. Temperaturen varierar med säsongen."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://billingehus.com/spa-halsa/elevation-spa/",
@@ -66689,6 +67154,34 @@
             "lineCount": 3,
             "pattern": "(?=.*Tillgång till Art Garden Spa från kl[.] 19[.]00 till kl[.] 24[.]00 på ankomstdagen)(?=.*En övernattning och vår stora frukostbuffé)(?=.*En 2-rätters middag på restaurang Flora)",
             "text": "Det separata paketet Late Night Spa med middag och övernattning ger tillgång till spaet kl. 19.00–24.00 på ankomstdagen."
+          }
+        ]
+      },
+      {
+        "url": "https://arkenhotel.com/erbjudanden/familjespa-halvdag/",
+        "title": "Jullovets bokningsbara familjespa",
+        "selector": "html:has(head link[rel=canonical][href=\"https://arkenhotel.com/erbjudanden/familjespa-halvdag/\"]) main h1",
+        "requiredText": "^Familjespa halvdag$",
+        "validTo": "2027-01-08",
+        "rules": [
+          {
+            "selector": "main p:contains(\"Jullov:\"), main p:contains(\"Sportlov:\")",
+            "pattern": "Jullov:\\s*4[-–]8 januari 2027",
+            "text": "Familjespa med lunch annonseras för 4–8 januari 2027. Se bokningen för lediga pass."
+          }
+        ]
+      },
+      {
+        "url": "https://arkenhotel.com/erbjudanden/familjespa-halvdag/",
+        "title": "Sportlovets bokningsbara familjespa",
+        "selector": "html:has(head link[rel=canonical][href=\"https://arkenhotel.com/erbjudanden/familjespa-halvdag/\"]) main h1",
+        "requiredText": "^Familjespa halvdag$",
+        "validTo": "2027-02-19",
+        "rules": [
+          {
+            "selector": "main p:contains(\"Jullov:\"), main p:contains(\"Sportlov:\")",
+            "pattern": "Sportlov:\\s*15[-–]19 februari 2027",
+            "text": "Familjespa med lunch annonseras för 15–19 februari 2027. Se bokningen för lediga pass."
           }
         ]
       }
@@ -74257,6 +74750,13 @@
   },
   {
     "id": "jarvsobaden-spa",
+    "poolTemperatures": {
+      "selector": "html:has(head link[rel=canonical][href=\"https://www.jarvsobaden.se/spa/\"]) [data-id=\"4d87f0\"] p:contains(\"Genom potatisinkastet\")",
+      "valueOnly": true,
+      "prefixes": {
+        "Kallbassäng i potatiskällaren": "Genom potatisinkastet porlar vatten från vår egna källa i Öjeberget ned i kallbadet, med en temperatur på "
+      }
+    },
     "name": "Järvsöbaden Spa",
     "operator": "Hotell Järvsöbaden",
     "municipalityCode": "2161",
@@ -74296,11 +74796,7 @@
       },
       {
         "name": "Kallbassäng i potatiskällaren",
-        "kind": "leisure",
-        "temperature": [
-          4,
-          8
-        ]
+        "kind": "leisure"
       }
     ],
     "reservationOnly": true,
@@ -77075,6 +77571,19 @@
   },
   {
     "id": "grasgards-bastu",
+    "visitPages": [{
+      "url": "https://sites.google.com/site/graesgaardsbastu/medlem-badavgift-staed",
+      "title": "Betala för bad i Gräsgårds bastu",
+      "selector": "title",
+      "requiredText": "^Medlem, badavgift & städning$",
+      "rules": [
+        {
+          "selector": "p:contains(\"inte går att betala kontant i bastun\")",
+          "pattern": "^Medlemsavgift och badavgift betalas med swish .* eller till föreningens bankgiro: .* Observera att det inte går att betala kontant i bastun!$",
+          "text": "Betala med Swish eller bankgiro. Bastun tar inte emot kontanter."
+        }
+      ]
+    }],
     "name": "Gräsgårds bastu",
     "municipalityCode": "0840",
     "operator": "Föreningen Gräsgårds Bastu",
@@ -77238,7 +77747,8 @@
     "pools": [
       {
         "name": "Vedeldade badtunnor",
-        "kind": "leisure"
+        "kind": "leisure",
+        "quantity": 4
       }
     ],
     "amenities": [
@@ -77437,6 +77947,83 @@
             "selector": "#h-bastu + p",
             "pattern": "Den går att hyra för privat tid och för allmän tid då man delar bastun med andra som har bokat tiden, både män och kvinnor[.]",
             "text": "Enskilda platser bokas till ett gemensamt bastupass."
+          }
+        ]
+      }
+    ],
+    "photoSources": []
+  },
+  {
+    "id": "burgsviks-havsbastu",
+    "name": "Burgsviks Havsbastu",
+    "operator": "Föreningen Burgsviks Havsbastu",
+    "municipalityCode": "0980",
+    "format": "factsOnly",
+    "requiredText": "Nya allmänna bastutider gäller",
+    "url": "https://burgsvikshavsbastu.se/",
+    "directory": "https://gotland.com/bastu/",
+    "address": "Burgsviks hamn 6",
+    "district": "Burgsvik",
+    "location": [
+      57.035046,
+      18.257788
+    ],
+    "environment": "outdoor",
+    "pools": [],
+    "amenities": [
+      "sauna"
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Allmänna bastutider och entrépriser",
+          "url": "https://burgsvikshavsbastu.se/"
+        }
+      ]
+    },
+    "visitPages": [
+      {
+        "url": "https://burgsvikshavsbastu.se/",
+        "title": "Allmänna bastupass i Burgsvik",
+        "selector": "html:has(head link[rel=canonical][href=\"https://burgsvikshavsbastu.se/\"]):has(p:contains(\"Lågsäsong\")):has(p:contains(\"Högsäsong (sommar + storhelger)\")) p.mobile-undersized-upper",
+        "requiredText": "^Nya allmänna bastutider gäller från [0-9]{1,2}/[0-9]{1,2}$",
+        "rules": [
+          {
+            "pattern": "^Onsdag\\s+Söndag$",
+            "text": "Operatören publicerar allmänna bastupass på onsdagar och söndagar. Tiderna skiljer sig mellan låg- och högsäsong. Kontrollera schemat innan du åker."
+          }
+        ]
+      },
+      {
+        "url": "https://burgsvikshavsbastu.se/om-burgsviks-havsbastu-1.html",
+        "title": "Omklädning och havsbad",
+        "rules": [
+          {
+            "selector": "p:contains(\"Havsbastun har två omklädningsrum\")",
+            "pattern": "Havsbastun har två omklädningsrum, duschalkover med draperier",
+            "text": "Det finns två omklädningsrum och duschar."
+          },
+          {
+            "selector": "p:contains(\"trappa ner till vattnet\")",
+            "pattern": "Utanför finns ett soldäck och trappa ner till vattnet[.]",
+            "text": "Från soldäcket leder en trappa ner till havet."
+          }
+        ]
+      },
+      {
+        "url": "https://burgsvikshavsbastu.se/uthyrning-1.html",
+        "title": "Hyr hela havsbastun",
+        "rules": [
+          {
+            "selector": "li",
+            "pattern": "^Man kan hyra hela anläggningen under fyra timmar [(]halvdag[)][.].*För icke medlem kostar det 2000 kr[.]$",
+            "text": "Privat hyra för icke-medlemmar: 2 000 kr för fyra timmar."
+          },
+          {
+            "selector": "li",
+            "pattern": "^Det är möjligt att hyra anläggningen alla dagar förutom söndagar och onsdagar[.]$",
+            "text": "Privat hyra erbjuds inte på onsdagar eller söndagar."
           }
         ]
       }
