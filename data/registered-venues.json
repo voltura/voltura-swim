@@ -9698,6 +9698,32 @@
     "visitPages": [
       {
         "url": "https://essunga.se/uppleva--gora/nossebro-bad-och-camping/bad.html",
+        "title": "Årskort på Nossebrobadet",
+        "selector": "h2",
+        "requiredText": "^Nossebrobadet$",
+        "rules": [
+          {
+            "selector": "#svid12_47bbbcb31960f46508d16e61 p",
+            "pattern": "^Årskort ger tilträde till alla våra aktiviteter samt utomhusbadet[.]$",
+            "text": "Årskortet gäller även utomhusbadet."
+          }
+        ]
+      },
+      {
+        "url": "https://prod.e-srv.se/facilities/nossebrobadet?selectedTab=activityTab",
+        "title": "Privat bokning av Nossebrobadets simhall",
+        "selector": "#wrap-content h2",
+        "requiredText": "^Nossebro Bad$",
+        "rules": [
+          {
+            "selector": "#activities .col-sm-6:has(>h4:contains('Hyr simhallen')) > p",
+            "pattern": "^Hyr simhallen själv eller med vänner[.] .*Kostar 550 kr/timma utan ledare 800 kr med ledare[.]$",
+            "text": "Privat hyra av simhallen kostar 550 kr per timme utan ledare eller 800 kr per timme med ledare."
+          }
+        ]
+      },
+      {
+        "url": "https://essunga.se/uppleva--gora/nossebro-bad-och-camping/bad.html",
         "title": "Besök bara bastun",
         "selector": "h2",
         "requiredText": "^Nossebrobadet$",
@@ -11798,6 +11824,7 @@
   },
   {
     "id": "uppsala-simarena",
+    "accessibilityGuideOnly": true,
     "visit": {
       "notes": [
         "50-metersbassängen är 50 × 25 meter och 2 meter djup.",
@@ -11829,6 +11856,37 @@
       }
     }],
     "visitPages": [
+      {
+        "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/omkladningsrum/",
+        "title": "Hjälpmedel i Uppsala simarenas kombiomklädningsrum",
+        "selector": "html:has(head meta[property='og:url'][content='https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/omkladningsrum/']) main h1",
+        "requiredText": "^Omklädningsrum – Uppsala simarena$",
+        "rules": [
+          {
+            "heading": "Om tillgänglighet i kombinerat omklädningsrum",
+            "pattern": "^Det finns två hygienstolar med hjul som kan användas i duschen\\. Hygienstolarna kräver att en assistent hjälper brukaren\\.$",
+            "text": "Kombi-omklädningsrummet har två duschstolar med hjul som används med hjälp av en assistent."
+          },
+          {
+            "heading": "Om tillgänglighet i kombinerat omklädningsrum",
+            "pattern": "^Det finns också två rullstolar som kan användas i duschen samt för transport till och ner i bassängen\\.$",
+            "text": "Kombi-omklädningsrummet har också två rullstolar för dusch och förflyttning till och ner i bassängen."
+          }
+        ]
+      },
+      {
+        "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/tillganglighet-uppsala-arenan/",
+        "title": "Tillgänglig entré på Uppsala simarena",
+        "selector": "html:has(head meta[property='og:url'][content='https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/tillganglighet-uppsala-arenan/']) main h1",
+        "requiredText": "^Tillgänglighet – Uppsala simarena$",
+        "rules": [
+          {
+            "heading": "Entré",
+            "pattern": "^Huvudentrén har skyltning, dörröppnare och ledstråk som leder fram till receptionen[.]",
+            "text": "Huvudentrén har dörröppnare och ledstråk till receptionen."
+          }
+        ]
+      },
       {
         "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/omkladningsrum/",
         "title": "Klädskåp och ledsagarbiljett på Uppsala simarena",
@@ -17884,19 +17942,6 @@
             "text": "Simkunniga barn från 10 år får bada utan vuxet sällskap. Yngre barn och barn som inte kan simma behöver ha en vuxen med sig."
           }
         ]
-      },
-      {
-        "url": "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar/vittangi-simhall.html",
-        "title": "Ålder för att bada utan vuxet sällskap",
-        "selector": "main h1",
-        "requiredText": "^Vittangi simhall$",
-        "rules": [
-          {
-            "selector": "main li",
-            "pattern": "Är du 10 år och äldre samt simkunnig kan du bada utan vuxet sällskap[.] Barn under 10 år och barn som ej är simkunnig skall ha en vuxen med sig[.]",
-            "text": "För att bada utan vuxen måste barnet vara minst 10 år och simkunnigt."
-          }
-        ]
       }
     ],
     "name": "Vittangi simhall",
@@ -18171,6 +18216,24 @@
   {
     "id": "ugglebadet",
     "visitPages": [
+      {
+        "url": "https://www.ugglebadet.se/simskola/",
+        "title": "Simskola och separat badentré i Ugglebadet",
+        "selector": "html:has(head link[rel=canonical][href='https://www.ugglebadet.se/simskola/']) h1",
+        "requiredText": "^Simskola$",
+        "rules": [
+          {
+            "selector": "#post-30523 .et_pb_text_inner:has(> h3:contains('Simskola')) > p",
+            "pattern": "^Simskolan vänder sig till barn som fyllt 5 år eller äldre\\.$",
+            "text": "Barnens simskola är för deltagare från 5 år."
+          },
+          {
+            "selector": "#post-30523 .et_pb_text_inner > p",
+            "pattern": "Bad före och efter lektionstiden ingår inte i kursavgiften utan betalas som en vanlig badentré i receptionen[.]?$",
+            "text": "Bad före eller efter en simlektion kräver separat badentré."
+          }
+        ]
+      },
       {
         "url": "https://www.ugglebadet.se/aktiviteter/",
         "title": "Varmvattengympa och motionssim i Ugglebadet",
@@ -32499,7 +32562,7 @@
       "selector": "html:has(head link[rel=canonical][href='https://tomelilla.se/upplevaochgora/badochsimskola/osterlenbadet/utbud/bassangerbasturochsolrum.1165.html']) #h-Kombibassang + p",
       "accessibilityGuide": {
         "pattern": "Kombibassängen har en höj- och sänkbar botten och är utrustad med en bred trappa alternativt ett lyftplan[.]",
-        "summary": "Kombibassängen har bred trappa och lyftplan. Uppgiften gäller kombibassängen."
+        "summary": "Till kombibassängen finns bred trappa eller lyftplan. Uppgiften gäller kombibassängen."
       }
     }, {
       "url": "https://tomelilla.se/upplevaochgora/badochsimskola/osterlenbadet/cafe.1163.html",
