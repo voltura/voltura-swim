@@ -9887,6 +9887,11 @@
           },
           {
             "selector": "main p",
+            "pattern": "^Vi hyr ut söndagar klockan 11[.]00[-–]12[.]00[.] Ni har tillgång till simhallen cirka 10[.]45 till 12[.]15 [(]varav en timma i poolen[)][.]$",
+            "text": "Vid privat söndagshyra har ni tillgång till simhallen cirka 10.45–12.15. Tiden i bassängen är 11.00–12.00."
+          },
+          {
+            "selector": "main p",
             "pattern": "^Pris 550 kr$",
             "text": "Privat hyra av inomhusbadet: 550 kr för hela bokningen."
           }
@@ -77148,6 +77153,19 @@
   },
   {
     "id": "grasgards-bastu",
+    "visitPages": [{
+      "url": "https://sites.google.com/site/graesgaardsbastu/medlem-badavgift-staed",
+      "title": "Betala för bad i Gräsgårds bastu",
+      "selector": "title",
+      "requiredText": "^Medlem, badavgift & städning$",
+      "rules": [
+        {
+          "selector": "p:contains(\"inte går att betala kontant i bastun\")",
+          "pattern": "^Medlemsavgift och badavgift betalas med swish .* eller till föreningens bankgiro: .* Observera att det inte går att betala kontant i bastun!$",
+          "text": "Betala med Swish eller bankgiro. Bastun tar inte emot kontanter."
+        }
+      ]
+    }],
     "name": "Gräsgårds bastu",
     "municipalityCode": "0840",
     "operator": "Föreningen Gräsgårds Bastu",
