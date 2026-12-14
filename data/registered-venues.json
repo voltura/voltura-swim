@@ -13645,6 +13645,7 @@
   },
   {
     "id": "jorns-badhus",
+    "visitPages": [{"url":"https://jornsbadochsport.se/","title":"Bad- och basturegler i Jörn","rules":[{"selector":"[data-id=\"0c34bea\"] p","pattern":"^Blöjbarn ska ha blöjbadbyxa eller badblöja på sig i bassängen[.]$","text":"Barn som använder blöja ska ha badblöja eller blöjbadbyxor i bassängen."},{"selector":"[data-id=\"0c34bea\"] p","pattern":"^Medhavd mat få[rt] inte intagas i poolområdet[.]$","text":"Medhavd mat får inte ätas vid bassängen."},{"selector":"[data-id=\"869d966\"] p","pattern":"^I bastun ska du inte ha på dig badkläder[.] Vi vill också att du använder en handduk att sitta på i bastun[.]$","text":"Bada bastu utan badkläder och sitt på en handduk."}]},{"url":"https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/jorns-badhus","title":"Foajé och privat bad i Jörn","rules":[{"selector":"#svid12_6a260bec193decd14071c88b p","pattern":"^Medhavd matsäck kan ätas i foajén[.]$","text":"Medhavd matsäck får ätas i foajén."},{"selector":"#svid12_6a260bec193decd14071c890 p","pattern":"^Hyr badet för personalgruppen, kalaset, syjuntan, kvartersfesten eller annat skoj[.] Det kostar 600 kronor per timme plus 20 kronor per person[.]$","text":"Privat hyra av badet kostar 600 kr per timme plus 20 kr per person."}]}],
     "amenitiesPages": [
       {
         "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/jorns-badhus",
@@ -13730,8 +13731,9 @@
         "label": "Allmäntbad"
       }
     ],
-    "hoursUrl": "https://jorn.se/idrott",
+    "hoursUrl": "https://jorn.se/idrott/",
     "spaDayHours": {
+      "reviewedThrough": "2026-12-31",
       "match": "Allmäntbad",
       "seasons": [
         {
@@ -33762,6 +33764,7 @@
   },
   {
     "id": "hammarhallens-simhall",
+    "amenitiesPages": [{"url":"https://webb.nordmaling.se/aktiv/idrott-motion-och-friluftsliv/idrottsanlaggningar-och-hallar/hammarhallen-sim--och-sporthall","keys":["accessible"],"selector":"main #svid12_38b802619e1f0b517223c31 p:has(strong:contains(Tillgänglighet))","evidence":{"accessible":"^För dig med funktionshinder finns en lyftstol som hjälper dig ner i bassängen på den grunda delen[.] Kontakta personalen så hjälper vi dig[.]$"},"accessibilityGuide":{"pattern":"För dig med funktionshinder finns en lyftstol som hjälper dig ner i bassängen på den grunda delen[.] Kontakta personalen så hjälper vi dig[.]","summary":"Bassängen har en lyftstol ner på den grunda delen. Kontakta personalen för hjälp."}}],
     "visitPages": [
       {
         "url": "https://webb.nordmaling.se/aktiv/idrott-motion-och-friluftsliv/idrottsanlaggningar-och-hallar/hammarhallen-sim--och-sporthall",
@@ -33772,6 +33775,7 @@
             "pattern": "I omklädningsrummen har vi skåp som låses med hänglås[.]",
             "text": "Skåpen i omklädningsrummet låses med hänglås."
           },
+          {"selector":"main li:contains('skåp som låses med hänglås')","pattern":"Förvaringsskåp för värdesaker finns i kassan[.].*finns det att köpa i kassan för 40 kr[.].*Varje kväll klipps kvarvarande lås bort[.]","text":"Förvaringsskåp för värdesaker finns i kassan. Hänglås säljs för 40 kr. Lås som lämnas kvar över natten klipps bort."},
           {
             "selector": "main li:contains('Barn under 9 år måste alltid')",
             "pattern": "^Barn under 9 år måste alltid, oavsett simkunnighet, ha sällskap av en simkunnig vuxen[.]$",
@@ -40010,6 +40014,9 @@
   },
   {
     "id": "victoriabadet",
+    "amenitiesPages": [{"url":"https://valjeviken.se/victoriabadet/","keys":["babysim"],"selector":".et_pb_slide_description:has(> .et_pb_slide_title:contains(\"Babysim!\")) > .et_pb_slide_content:has(a[href=\"mailto:babysim@valjehalsan.se\"]) > p","evidence":{"babysim":"^Babysim är en fantastisk möjlighet för de minsta att börja sin resa i vattnet"}}],
+    "poolTemperatures": {"url":"https://valjeviken.se/victoriabadet/","selector":".et_pb_blurb_content:has(img[src$='/Victoriabadet-Barnpool-1.jpg']) h4","prefixes":{"Barnbassäng":"Barnbassäng, "},"valueOnly":true},
+    "visitPages": [{"url":"https://solvesborg.se/uppleva-och-gora/friluftsliv/badplatser/simhall-badhus.html","title":"Skåp i Victoriabadet","selector":"main #svid12_502ccd6c17941cd416215065 p","rules":[{"pattern":"^Skåpen i simhallens omklädningsrum går att låsa med nyckel, du behöver inga mynt för att låsa ditt skåp[.]$","text":"Skåpen låses med nyckel. Du behöver inga mynt."}]}],
     "amenitiesPage": {
       "url": "https://valjeviken.se/victoriabadet/",
       "accessibilityGuide": {

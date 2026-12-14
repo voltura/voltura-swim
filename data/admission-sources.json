@@ -6974,6 +6974,17 @@
       "rows": "p,li",
       "lineBreakRows": true,
       "priceRows": "^(?:Barn|Vuxen|Pensionär)"
+    },
+    {
+      "url": "https://solvesborg.se/uppleva-och-gora/friluftsliv/badplatser/simhall-badhus.html#h-Priserentreavgift",
+      "title": "10-kort för Victoriabadet",
+      "prices": true,
+      "heading": "Priser, entréavgift",
+      "rows": "p,li",
+      "lineBreakRows": true,
+      "priceRows": "^10-kort (?:Barn|Vuxen|Pensionär) ",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
     }
   ],
   "vilanbadet": [

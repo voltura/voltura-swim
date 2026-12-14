@@ -1,4 +1,18 @@
 {
+  "valbobadet-utomhus": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Valbo_-_KMB_-_16001000417424.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Valbo_-_KMB_-_16001000417424.jpg",
+      "publisher": "Erik Claesson / Riksantikvarieämbetet",
+      "credit": "Erik Claesson / Riksantikvarieämbetet",
+      "caption": "Historiskt flygfoto över Valbobadets utomhusbassäng och Sofiedalsskolan, 1970",
+      "license": {
+        "name": "CC BY 2.5",
+        "url": "https://creativecommons.org/licenses/by/2.5/"
+      },
+      "cover": false
+    }
+  ],
   "medley-sollentuna-sim-och-sporthall": [
     {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Sollentuna_sim-_och_sporthall_2014b.jpg/960px-Sollentuna_sim-_och_sporthall_2014b.jpg",

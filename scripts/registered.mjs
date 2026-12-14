@@ -20274,6 +20274,19 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       const cloudRead = venue.id === "hotell-ostersund-cloud-spa" ? cloudSpaSourceReader(fetchOfficial) : null;
       const amenityPages = [...(venue.amenitiesPage ? [venue.amenitiesPage] : []), ...(venue.amenitiesPages ?? [])];
       let fallback = old.get(venue.id);
+      if (venue.id === "trampoolin-parkmollan" && fallback?.sections.length === 1) {
+        const [section] = fallback.sections;
+        const priorGuide = section.amenities.accessible;
+        const outdatedNote = "Tillgänglighet – Bassängen nås med hiss en våning ner från Barkgatan 24.";
+        // The operator contradicts the old Barkgatan lift claim. Retire only that exact evidence,
+        // including on outage; other verified accessibility and all schedule data stay untouched.
+        if (section.id === venue.id && priorGuide?.available === true && priorGuide.source?.url === venue.url
+          && section.visit?.notes.includes(outdatedNote)) {
+          const { accessible: _unsupportedLift, ...amenities } = section.amenities;
+          const visit = { ...section.visit, notes: section.visit.notes.filter(note => note !== outdatedNote) };
+          fallback = { ...fallback, sections: [{ ...section, amenities, visit }] };
+        }
+      }
       if (venue.id === "strandangsbadet" && fallback?.sections.length === 1) {
         const [section] = fallback.sections;
         if (section.id === venue.id && section.amenities.relaxArea?.source?.url === "https://www.kalix.se/Uppleva/SportCity/") {
