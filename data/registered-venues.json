@@ -77364,5 +77364,77 @@
       "sauna"
     ],
     "photoSources": []
+  },
+  {
+    "id": "finnhamns-bastu",
+    "name": "Finnhamns bastu",
+    "operator": "Finnhamn",
+    "municipalityCode": "0117",
+    "district": "Finnhamn",
+    "address": "Vid stranden nära butiken på Finnhamn",
+    "location": [
+      59.483314,
+      18.823647
+    ],
+    "format": "factsOnly",
+    "url": "https://finnhamn.se/butik/boka-bastu/",
+    "directory": "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/finnhamn.html",
+    "requiredSourceHeading": "Boka bastu",
+    "requiredText": "Man kan boka bastun privat genom att boka upp samtliga 15 platser.",
+    "environment": "indoor",
+    "reservationOnly": true,
+    "reservationEvidence": {
+      "selector": "html:has(head link[rel=canonical][href='https://finnhamn.se/butik/boka-bastu/']):has(h1:contains('Boka bastu')):has(form.cart button.wc-bookings-booking-form-button) #main-content p",
+      "pattern": "^Man kan boka bastun privat genom att boka upp samtliga 15 platser[.]$",
+      "title": "Boka bastu och se lediga tider"
+    },
+    "pools": [],
+    "amenities": [
+      "sauna"
+    ],
+    "visitPages": [
+      {
+        "url": "https://finnhamn.se/butik/boka-bastu/",
+        "title": "Bokning och villkor för Finnhamns bastu",
+        "selector": "html:has(head link[rel=canonical][href='https://finnhamn.se/butik/boka-bastu/']):has(h1:contains('Boka bastu')):has(form.cart button.wc-bookings-booking-form-button) h1",
+        "requiredText": "^Boka bastu$",
+        "rules": [
+          {
+            "selector": "#main-content p",
+            "pattern": "^Man kan boka bastun privat genom att boka upp samtliga 15 platser[.]$",
+            "text": "Boka en plats eller boka alla 15 platser för att ha bastun privat."
+          },
+          {
+            "selector": "#main-content p",
+            "pattern": "^Under er bokade bastutid har ni tillgång till bastu, omklädningsrum samt verandan utanför[.]",
+            "text": "Bokningen omfattar bastu, omklädningsrum och veranda."
+          },
+          {
+            "selector": "#main-content p",
+            "pattern": "^Vid bastun går det att bada men det finns en sjövattendusch[.]$",
+            "text": "Vid bastun finns en sjövattendusch."
+          },
+          {
+            "selector": "#main-content p",
+            "pattern": "^Avbokning av er bastutid skall ske senast kl 18:00 dagen innan[.]$",
+            "text": "Avbokning behöver göras senast kl. 18.00 dagen före besöket."
+          }
+        ]
+      },
+      {
+        "url": "https://www.svenskaturistforeningen.se/boende/stf-finnhamns-vandrarhem/upplev/",
+        "title": "Gemensamma bastupass på Finnhamn",
+        "selector": "main h1",
+        "requiredText": "^STF Finnhamns Vandrarhem – Upplev mer$",
+        "rules": [
+          {
+            "selector": "#h-bastu + p",
+            "pattern": "Den går att hyra för privat tid och för allmän tid då man delar bastun med andra som har bokat tiden, både män och kvinnor[.]",
+            "text": "Enskilda platser bokas till ett gemensamt bastupass."
+          }
+        ]
+      }
+    ],
+    "photoSources": []
   }
 ]
