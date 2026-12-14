@@ -26596,6 +26596,17 @@
   },
   {
     "id": "solvikens-barnbassang",
+    "visitPages": [{
+      "url": "https://www.hoganas.se/besok--upplev/idrott-motion-och-friluftsliv/parker-och-lekplatser/lekplatser/molle.html",
+      "title": "Service vid Solvikens lekplats och barnbassäng",
+      "selector": "main ul:has(> li:contains(\"Adress: Norra Strandvägen i Mölle.\")) > li:contains(\"glasskiosk sommartid\")",
+      "rules": [
+        {
+          "pattern": "^Service: Toaletter, tillgänglighetsanpassade toaletter, glasskiosk sommartid och barnbassäng sommartid[.]$",
+          "text": "Vid Solvikens lekplats finns tillgänglighetsanpassade toaletter och en glasskiosk sommartid."
+        }
+      ]
+    }],
     "name": "Solvikens barnbassäng",
     "operator": "Mölle By- och Kulturförening",
     "municipalityCode": "1284",
