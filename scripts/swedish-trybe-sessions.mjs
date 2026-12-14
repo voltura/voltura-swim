@@ -3,6 +3,7 @@ import { addDays, localClock } from "../src/availability.ts";
 const sites = new Map([
   ["qualityhotelthebox.try.be", "9a336301-9c30-404a-9750-a8b14a29e383"],
   ["frosoparkhotel.try.be", "9b75f06e-7a06-4c22-9b4f-c9e5f940dde9"],
+  ["stenungsbaden.try.be", "9b9b9931-3221-4db5-a04c-95d58b44e0ba"],
 ]);
 const validDate = date => /^20\d{2}-\d{2}-\d{2}$/u.test(date) && Number.isFinite(Date.parse(date)) &&
   new Date(date).toISOString().slice(0,10) === date;

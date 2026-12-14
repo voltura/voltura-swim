@@ -62907,6 +62907,12 @@
     "id": "stenungsbaden-bluewater-spa",
     "spaAmenityPages": [
       {
+        "url": "https://stenungsbaden.try.be/items/662a5235fbba40f4c604ff99/spa-traning-dag-kvall",
+        "selector": ".prose p:contains('vår spa meny')",
+        "keys": ["cafe"],
+        "evidence": {"cafe":"vår spa meny med goda smoothies, sallader, snacks"}
+      },
+      {
         "url": "https://stenungsbaden.se/spa-vastkusten",
         "keys": [
           "sauna",
@@ -63439,6 +63445,12 @@
       }
     ],
     "spaAmenityPages": [
+      {
+        "url": "https://boka.himmelsbyspa.se/sv/extras/afe8ef60-daf4-46d7-aab3-1e8cc5353828",
+        "selector": "html:has(h1:contains('FamiljeMYS')) div:has(> div:has(> strong:contains('Mat & dryck')):contains('Bistro i anslutning till SPA'))",
+        "keys": ["cafe"],
+        "evidence": {"cafe":"Bistro i anslutning till SPA samt möjlighet att köpa måltider"}
+      },
       {
         "url": "https://boka.himmelsbyspa.se/sv/extras",
         "keys": [

@@ -23,6 +23,7 @@ import { applyHogbyPackageWindows, collectHogbyPackageWindows, hogbyPackagePage 
 import { collectCopperhillAdultSlots } from "./copperhill-adult-day-slots.mjs";
 import { collectWellboxAdultSlots } from "./wellbox-adult-booking-slots.mjs";
 import { collectFrosoAdultSlots } from "./froso-native-booking-slots.mjs";
+import { collectStenungsbadenSlots } from "./stenungsbaden-native-booking-slots.mjs";
 import { collectDuvaFamilySwim } from "./swedish-duva-family-swim.mjs";
 import { collectHagastrandBookings } from "./swedish-hagastrand-bookings.mjs";
 import { parseSkjulstabastun } from "./swedish-skjulstabastun.mjs";
@@ -20300,7 +20301,7 @@ async function refreshRegisteredVisitPages(section, prior, pages, fetchOfficial,
 }
 
 export async function importRegistered(fetchOfficial, trySource, previous, stamp, today, seed,
-  { readHogbyCalendar, readCopperhillInventory, readWellboxSessions, readFrosoSessions } = {}) {
+  { readHogbyCalendar, readCopperhillInventory, readWellboxSessions, readFrosoSessions, readStenungsbadenSessions } = {}) {
   // Prefer last-published evidence. The verified seed covers venues awaiting their first successful refresh.
   const old = new Map([...seed?.facilities ?? [], ...previous?.facilities ?? []].flatMap(facility => facility.sections.map(section =>
     [section.id, { ...facility, sections: [section] }])));
@@ -20938,6 +20939,12 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const [section] = facility.sections;
         const reviewed = await collectFrosoAdultSlots(section, previousSection ?? section,
           today, stamp, fetchOfficial, trySource, readFrosoSessions);
+        facility = { ...facility, sections: [reviewed] };
+      }
+      if (facility && venue.id === "stenungsbaden-bluewater-spa") {
+        const [section] = facility.sections;
+        const reviewed = await collectStenungsbadenSlots(section, previousSection ?? section,
+          today, stamp, fetchOfficial, trySource, readStenungsbadenSessions);
         facility = { ...facility, sections: [reviewed] };
       }
       if (facility && venue.id === "kallan-hotell-spa") {
