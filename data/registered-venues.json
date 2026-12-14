@@ -64543,6 +64543,58 @@
     "id": "marstrands-havshotell-kontrasternas-spa",
     "visitPages": [
       {
+        "url": "https://booking.marstrands.se/se/extras/e6a07c07-2573-4df1-9c5a-e911ad3ecfd7",
+        "linkedFrom": "https://booking.marstrands.se/se/extras",
+        "title": "Kvällsspa med chark",
+        "selector": "h1",
+        "requiredText": "^Kvällsspa med chark$",
+        "rules": [
+          {
+            "selector": "div:has(>h1:contains('Kvällsspa med chark'))",
+            "pattern": "^Kvällsspa med chark\\s*Från 795 \\| 20[.]00–22[.]00 \\| ",
+            "text": "Kvällsspa med chark: kl. 20.00–22.00, från 795 kr."
+          },
+          {
+            "selector": "div:has(>h1:contains('Kvällsspa med chark'))",
+            "pattern": "I vårt spa har vi en åldersgräns på 18 år, eller 12 år i målsmans sällskap[.]",
+            "text": "För kvällsspa med chark gäller 18 år, eller från 12 år i målsmans sällskap."
+          }
+        ]
+      },
+      {
+        "url": "https://booking.marstrands.se/se/extras/1c987e51-81f2-47b5-b15a-da6cfa9f7829",
+        "linkedFrom": "https://booking.marstrands.se/se/extras",
+        "title": "Kontrasternas Dagspa & frukostbuffé",
+        "selector": "h1",
+        "requiredText": "^Kontrasternas Dagspa & frukostbuffé$",
+        "rules": [
+          {
+            "selector": "div:has(>h1:contains('Kontrasternas Dagspa & frukostbuffé'))",
+            "pattern": "^Kontrasternas Dagspa & frukostbuffé\\s*Från 745 \\| 09[.]00–12[.]30 \\| ",
+            "text": "Dagspa med frukostbuffé: spabesök kl. 09.00–12.30, från 745 kr."
+          },
+          {
+            "selector": "div:has(>h1:contains('Kontrasternas Dagspa & frukostbuffé'))",
+            "pattern": "I vårt spa har vi en åldersgräns på 18 år, eller 12 år i målsmans sällskap[.]",
+            "text": "För dagspa med frukostbuffé gäller 18 år, eller från 12 år i målsmans sällskap."
+          }
+        ]
+      },
+      {
+        "url": "https://booking.marstrands.se/se/extras/7b69b7a9-a1dd-463d-8ebf-0dfa9655e196",
+        "linkedFrom": "https://booking.marstrands.se/se/extras",
+        "title": "Kontrasternas Dagspa & Räksmörgås",
+        "selector": "h1",
+        "requiredText": "^Kontrasternas Dagspa & Räksmörgås$",
+        "rules": [
+          {
+            "selector": "div:has(>h1:contains('Kontrasternas Dagspa & Räksmörgås'))",
+            "pattern": "^Kontrasternas Dagspa & Räksmörgås\\s*Från 795 \\| ",
+            "text": "Dagspa med räksmörgås: från 795 kr."
+          }
+        ]
+      },
+      {
         "url": "https://marstrands.se/vanliga-fragor",
         "title": "Åldersgräns för lovspa",
         "selector": "li:has(button[aria-controls='Besökavårtspa']) p",
