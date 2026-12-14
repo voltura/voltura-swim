@@ -51092,6 +51092,31 @@
   },
   {
     "id": "edsbyns-simhall",
+    "visitPages": [
+      {
+        "url": "https://www.ovanaker.se/kulturochfritid/simhallar/fragorochsvar.13169.html",
+        "title": "Badregler och kapacitet i Edsbyns simhall",
+        "selector": "html:has(head link[rel=canonical][href='/kulturochfritid/simhallar/fragorochsvar.13169.html']) h1",
+        "requiredText": "^Vanliga frågor och svar$",
+        "rules": [
+          {
+            "selector": "p:contains('Du som badande vuxen'):contains('Våra badvakter kan begära simprov')",
+            "pattern": "^Du som badande vuxen [(]över 18 år[)] får ta med dig tre icke simkunniga barn in i simhallen[.] Våra badvakter kan begära simprov vid besöket för att intyga detta[.]",
+            "text": "En badande vuxen över 18 år får ta med högst tre barn som inte kan simma. Badvakterna kan begära simprov."
+          },
+          {
+            "selector": "p:contains('I Edsbyns simhall'):contains('Max antal besökare i hela simhallen')",
+            "pattern": "I Edsbyns simhall används samma vattenreningsverk.*Max antal besökare i hela simhallen är däremot 80 för att upprätthålla en god vattenkvalitet och säkerhet[.]$",
+            "text": "Högst 80 besökare får vara i Edsbyns simhall samtidigt."
+          },
+          {
+            "selector": "p:contains('Mobiltelefonen får därför inte följa med in i simhallen')",
+            "pattern": "^Du ansvarar för säkerheten för dig och dina familjemedlemmar/vänner när du besöker våra simhallar[.] Mobiltelefonen får därför inte följa med in i simhallen",
+            "text": "Mobiltelefonen får inte tas med in i simhallen."
+          }
+        ]
+      }
+    ],
     "name": "Edsbyns simhall",
     "municipalityCode": "2121",
     "operator": "Ovanåkers kommun",
