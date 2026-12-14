@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { load } from "cheerio";
 import babysim from "../data/babysim.json" with { type: "json" };
 import venues from "../data/registered-venues.json" with { type: "json" };
 import { refreshBabysim } from "../scripts/babysim.mjs";
 import { importMedley } from "../scripts/medley.mjs";
 import { parseRegistered } from "../scripts/registered.mjs";
-import { refreshSpaAmenities } from "../scripts/visitor-amenities.mjs";
+import { refreshSpaAmenities, reviewedAmenityOffers } from "../scripts/visitor-amenities.mjs";
 import { sectionAmenity } from "../src/model.ts";
 import { applyReviewedPhotos } from "../scripts/reviewed-photos.mjs";
 
@@ -75,15 +76,33 @@ test("Fyrishov relax is unavailable only during the confirmed aquatic closure", 
   assert.notEqual(sectionAmenity(section, "gym", day).available, false);
 });
 
-test("Stockholm adventure pool image appends only to the indoor section", () => {
+test("Eriksdalsbadet keeps indoor adventure and archival outdoor gallery photos separate", () => {
   const existing = { url: "https://example.test/cover.jpg", cover: true };
   const inside = { id: "eriksdalsbadet", photos: [existing] };
   const outside = { id: "eriksdalsbadets-utomhusbassanger", photos: [existing] };
   const facility = { id: "eriksdalsbadet", sections: [inside, outside] };
-  assert.equal(applyReviewedPhotos([facility]), 1);
+  assert.equal(applyReviewedPhotos([facility]), 2);
   assert.deepEqual(inside.photos[0], existing);
   assert.match(inside.photos[1].url, /\/eriksdalaventyr\.jpg/u);
   assert.equal(inside.photos[1].cover, false);
-  assert.deepEqual(outside.photos, [existing]);
+  assert.deepEqual(outside.photos[0], existing);
+  assert.ok(outside.photos[1].url.endsWith("/Eriksdalsbadet_2008.jpg"));
+  assert.equal(outside.photos[1].cover, false);
+  assert.ok(outside.photos[1].caption.includes("2008 (arkivbild)"));
   assert.equal(applyReviewedPhotos([facility]), 0);
+});
+
+test("Nässjö tower evidence is regular facility information, not holiday opening availability", () => {
+  const venue = venues.find(v => v.id === "nassjo-simhall");
+  const proof = venue.amenitiesPages.find(p => p.url.endsWith("/besoka-simhallen.html"));
+  assert.equal(proof.validTo, undefined);
+  const content = "<p><strong>Hopptorn</strong> – Utmana dig själv från 3 eller 5 meters höjd.<br>Trampolin</p>";
+  const parse = html => {
+    const $ = load(html);
+    const scope = $(proof.selector);
+    scope.find("br").replaceWith("\n");
+    return reviewedAmenityOffers(scope.text().split("\n"), venue.name, { evidence: proof.evidence });
+  };
+  assert.deepEqual(parse("<main><h1>Besöka simhallen</h1>" + content + "</main>"), { divingTower: { available: true } });
+  assert.deepEqual(parse("<main><h1>En annan anläggning</h1>" + content + "</main>"), {});
 });

@@ -12337,7 +12337,17 @@
   },
   {
     "id": "nassjo-simhall",
-    "amenitiesPages": [{
+    "amenitiesPages": [
+      {
+        "url": "https://nassjo.se/kultur-och-fritid/fritid/simhall/besoka-simhallen.html",
+        "selector": "main:has(h1:contains(\"Besöka simhallen\")) p:has(>strong:contains(\"Hopptorn\"))",
+        "keys": [
+          "divingTower"
+        ],
+        "evidence": {
+          "divingTower": "^Hopptorn [-–] Utmana dig själv från 3 eller 5 meters höjd[.]$"
+        }
+      },{
       "url": "https://nassjo.se/uppleva-och-gora/evenemang/evenemang/2026-11-26-lovaktivitet-bada-i-nassjo-simhall-23-december-9-januari.html",
       "selector": "p:contains(\"Rutschkanan och 3:ans hopptorn kommer vara öppen\")",
       "keys": [
