@@ -301,7 +301,13 @@
       "title": "Priser och badentré",
       "prices": true,
       "caption": "Priser för bad och bastu",
-      "priceColumns": ["Vuxen", "Student /pensionär", "Ungdom (8-17)", "Barn 4-7", "Barn 0-3"],
+      "priceColumns": [
+        "Vuxen",
+        "Student /pensionär",
+        "Ungdom (8-17)",
+        "Barn 4-7",
+        "Barn 0-3"
+      ],
       "requiredPriceRows": 5,
       "retainLastGoodOnFailure": true,
       "priceRows": "^Enkelbiljett"
@@ -873,7 +879,13 @@
       "title": "Priser och badentré",
       "prices": true,
       "caption": "Priser för bad och bastu",
-      "priceColumns": ["Vuxen", "Student /pensionär", "Ungdom (8-17)", "Barn 4-7", "Barn 0-3"],
+      "priceColumns": [
+        "Vuxen",
+        "Student /pensionär",
+        "Ungdom (8-17)",
+        "Barn 4-7",
+        "Barn 0-3"
+      ],
       "requiredPriceRows": 5,
       "retainLastGoodOnFailure": true,
       "priceRows": "^Enkelbiljett"
@@ -1325,7 +1337,11 @@
       "title": "Priser och badentré",
       "prices": true,
       "heading": "Ordinarie prislista simhallen",
-      "priceColumns": ["Barn 0-7 år","Ungdom 8-17 år","Vuxna"],
+      "priceColumns": [
+        "Barn 0-7 år",
+        "Ungdom 8-17 år",
+        "Vuxna"
+      ],
       "requiredPriceRows": 3,
       "priceRows": "^Entré, dagbiljett",
       "validTo": "2026-12-31"
@@ -4948,7 +4964,10 @@
       "title": "Badkort på Pajala badhus",
       "selector": "html:has(head link[rel=canonical][href=\"https://www.pajala.se/fritid-och-kultur/idrott-och-motion/pajala-badhus/\"]) #article table.table.table-bordered:has(th:contains(Enkel))",
       "rows": "tr",
-      "priceColumns": ["10-kort", "12 mån"],
+      "priceColumns": [
+        "10-kort",
+        "12 mån"
+      ],
       "labelColumn": "Ålder",
       "prices": true,
       "priceRows": "^(?:Barn under 7 år|Ungdom|Vuxen|Pensionär) [(](?:10-kort|12 mån)[)] [–-] [0-9]+ kr$",
@@ -8216,7 +8235,7 @@
       "heading": "Engångsbiljetter",
       "rows": "li",
       "prices": true,
-      "priceRows": "^(?:Barn 0–3 år: Gratis|Barn 4–11 år:|Ungdom 12–17 år:|Vuxen:|Pensionär och personer med funktionsnedsättning:)",
+      "priceRows": "^(?:Barn 0[-–]3 år: Gratis|Barn 4[-–]11 år:|Ungdom 12[-–]17 år:|Vuxen:|Pensionär och personer med funktions\\u00ad?nedsättning:)",
       "requiredPriceRows": 5
     }
   ],
@@ -8267,17 +8286,6 @@
       "validTo": "2026-12-31"
     }
   ],
-  "virserums-badhus": [
-    {
-      "url": "https://www.hultsfred.se/files/2013/01/Taxor-2025-2026-1.pdf",
-      "title": "Priser och badentré",
-      "heading": "Virserums Badhus",
-      "prices": true,
-      "priceRows": "^Bad (?:vuxna|ungdom) \\d+ kr per gång",
-      "validFrom": "2025-01-01",
-      "validTo": "2026-12-31"
-    }
-  ],
   "orebadet": [
     {
       "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/friluftsbad/priser-och-avgifter-pa-friluftsbaden.html",
@@ -8295,8 +8303,10 @@
       "title": "Fri entré och badinformation",
       "rows": "p",
       "prices": true,
-      "priceRows": "fritt inträde",
-      "requiredPriceRows": 1
+      "priceRows": "^Furulunds\\u00ad?badet ligger centralt i Oskarström\\. Badet har uppvärmda bassänger och fritt inträde\\.$",
+      "requiredPriceRows": 1,
+      "selector": "main",
+      "match": "Furulundsbadet"
     }
   ],
   "getingebadet": [
@@ -8306,7 +8316,8 @@
       "rows": "p",
       "prices": true,
       "priceRows": "Badet som har fri entré",
-      "requiredPriceRows": 1
+      "requiredPriceRows": 1,
+      "heading": "Tillgänglighet"
     }
   ],
   "simstadion-brottet": [
@@ -8316,7 +8327,8 @@
       "rows": "p",
       "prices": true,
       "priceRows": "^Det är fritt inträde till simstadion",
-      "requiredPriceRows": 1
+      "requiredPriceRows": 1,
+      "heading": "Tillgänglighet"
     }
   ],
   "medley-huvudstabadet": [
@@ -8364,30 +8376,26 @@
     {
       "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#h-FlammabadetiKnared",
       "title": "Priser",
-      "heading": "Flammabadet 2026",
+      "heading": "Flammabadet i Knäred",
       "prices": true,
       "rows": "tr",
-      "priceColumns": [
-        "1 bad",
-        "Säsongskort"
-      ],
       "priceRows": "^(?:Barn/ungdom \\(2–19 år\\)|Vuxen|Pensionär|Familj)",
-      "requiredPriceRows": 4
+      "requiredPriceRows": 4,
+      "priceColumn": "1 bad",
+      "validTo": "2026-12-31"
     }
   ],
   "veingebadet": [
     {
       "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#h-Veingebadet",
       "title": "Priser",
-      "heading": "Veingebadet 2026",
+      "heading": "Veingebadet",
       "prices": true,
       "rows": "tr",
-      "priceColumns": [
-        "1 bad",
-        "Säsongskort"
-      ],
       "priceRows": "^(?:Barn/ungdom \\(2–19 år\\)|Vuxen|Pensionär|Familj)",
-      "requiredPriceRows": 4
+      "requiredPriceRows": 4,
+      "priceColumn": "1 bad",
+      "validTo": "2026-12-31"
     }
   ],
   "malandsbadet": [
@@ -8405,33 +8413,11 @@
     {
       "url": "https://www.svenskalag.se/ifkparyd/sida/3229/parydsbadet",
       "title": "Priser",
-      "heading": "Priser:",
+      "heading": "Besök vår pärla mitt i byn",
       "prices": true,
       "rows": "p,li",
       "priceRows": "^\\d+ kr / (?:barn|vuxen|familj)",
       "requiredPriceRows": 3
-    }
-  ],
-  "balingebadet": [
-    {
-      "url": "https://www.simkraften.se/balingebadet",
-      "title": "Priser",
-      "heading": "Priser",
-      "prices": true,
-      "rows": "p",
-      "priceRows": "Entrébiljett.*Vuxen \\(från 16år\\): 40:-",
-      "requiredPriceRows": 1
-    }
-  ],
-  "lundegards-beachpool": [
-    {
-      "url": "https://lundegard.se/aktiviteter/beachpoolen/",
-      "title": "Priser",
-      "heading": "Priser",
-      "prices": true,
-      "rows": "p",
-      "priceRows": "^Dagsentré 80 kr",
-      "requiredPriceRows": 1
     }
   ],
   "orbaden-spa": [
@@ -8441,9 +8427,10 @@
       "heading": "ENKEL SPAENTRÉ",
       "prices": true,
       "rows": "p",
-      "priceRows": "^PRIS (?:VARDAG|HELG): \\d+ SEK",
+      "priceRows": "^PRIS (?:VARDAG|HELG): \\d+ SEK$",
       "requiredPriceRows": 2,
-      "terms": "Spaentré måste förbokas."
+      "terms": "Spaentré måste förbokas.",
+      "lineBreakRows": true
     }
   ]
 }

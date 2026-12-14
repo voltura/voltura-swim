@@ -730,28 +730,23 @@
   },
   "medley-centralbadet": {
     "url": "https://www.medley.se/centralbadet/babysimskola/",
-    "evidence": "Simskola för baby Centralbadet.{0,2200}Babysimskola 3 månader\\s*[-–]\\s*11 månader"
+    "medleyBusinessUnitId": 7
   },
   "medley-skarblackabadet": {
     "url": "https://www.medley.se/skarblackabadet/babysimskola/",
-    "evidence": "Simskola för baby Skärblackabadet.{0,2200}Babysimskola 3 månader\\s*[-–]\\s*11 månader"
+    "medleyBusinessUnitId": 17174
   },
   "medley-abybadet": {
     "url": "https://www.medley.se/abybadet/babysimskola/",
-    "evidence": "Simskola för baby Åbybadet.{0,2200}Babysimskola 3 månader\\s*[-–]\\s*11 månader"
+    "medleyBusinessUnitId": 17173
   },
   "medley-fjaras-simhall": {
     "url": "https://www.medley.se/fjaras-simhall/babysimskola/",
-    "evidence": "Simskola för baby Fjärås Simhall.{0,2200}Babysimskola 3 månader\\s*[-–]\\s*11 månader"
+    "medleyBusinessUnitId": 14378
   },
   "medley-nacka-simhall": {
     "url": "https://www.medley.se/nacka-simhall/babysimskola/",
-    "evidence": "Simskola för baby Nacka simhall.{0,2200}Babysimskola 3 månader\\s*[-–]\\s*11 månader"
-  },
-  "arvika-simhall": {
-    "url": "https://www.arvika.se/nyheter/nyhetsarkiv/anmalanoppentillsimskola.8891.html",
-    "evidence": "anmäla till simskola i Arvika simhall.{0,800}Babysim 3-5 månader",
-    "validTo": "2026-12-31"
+    "medleyBusinessUnitId": 11111
   },
   "bollnas-simhall": {
     "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/bollnas-simhall",

@@ -59,7 +59,7 @@
       "source": "https://www.medley.se/jarfallabadet/",
       "publisher": "Medley",
       "caption": "50-metersbassängen på Järfällabadet",
-      "cover": true
+      "cover": false
     }
   ],
   "strand-hotel-visby-relax": [
@@ -259,7 +259,7 @@
       "source": "https://motionera.stockholm/trana-gymma-simma/forsgrenska-badet/",
       "publisher": "Stockholms stad",
       "caption": "Simbassängen i Forsgrénska badet",
-      "cover": true
+      "cover": false
     }
   ],
   "bastad-kallbadhuset": [
@@ -312,7 +312,7 @@
       "source": "https://motionera.stockholm/trana-gymma-simma/akeshovs-simhall/",
       "publisher": "Stockholms stad",
       "caption": "Äldre simbassängen i Åkeshovs simhall, med väggmålning",
-      "cover": true
+      "cover": false
     }
   ],
   "aquarena-soderhamn": [
@@ -577,7 +577,7 @@
       "source": "https://motionera.stockholm/trana-gymma-simma/eriksdalsbadet/",
       "publisher": "Stockholms stad",
       "caption": "Simhoppare vid hopptornen på Eriksdalsbadet",
-      "cover": true
+      "cover": false
     }
   ],
   "falkenberg-strandbad": [
@@ -658,7 +658,7 @@
       "source": "https://motionera.stockholm/trana-gymma-simma/gih-badet/",
       "publisher": "Stockholms stad",
       "caption": "Motionsbassängen i GIH-badet",
-      "cover": true
+      "cover": false
     }
   ],
   "gustavsvik": [
@@ -850,7 +850,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Husbybadet02.jpg",
       "publisher": "Ulkl / Wikimedia Commons, Public domain",
       "caption": "Entrén till Husbybadet, 2016",
-      "cover": true
+      "cover": false
     },
     {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Husbybadet04.jpg/960px-Husbybadet04.jpg",
@@ -1203,7 +1203,7 @@
       "source": "https://www.medley.se/munktellbadet/",
       "publisher": "Medley",
       "caption": "Simbassängen på Munktellbadet i Eskilstuna sedd ovanifrån",
-      "cover": true
+      "cover": false
     }
   ],
   "medley-sora-simhall": [
@@ -1224,7 +1224,7 @@
       "source": "https://www.medley.se/sora-simhall/",
       "publisher": "Medley",
       "caption": "Simbassängen i Söra Simhall i Åkersberga",
-      "cover": true
+      "cover": false
     }
   ],
   "medley-taby-simhall": [
@@ -1759,7 +1759,7 @@
       "source": "https://motionera.stockholm/trana-gymma-simma/tensta-simhall/",
       "publisher": "Stockholms stad",
       "caption": "Simbassängen i Tensta simhall",
-      "cover": true
+      "cover": false
     }
   ],
   "skepplanda-simhall": [
@@ -2010,7 +2010,7 @@
       "source": "https://motionera.stockholm/trana-gymma-simma/vastertorps-simhall/",
       "publisher": "Stockholms stad",
       "caption": "Stora bassängen i Västertorps simhall",
-      "cover": true
+      "cover": false
     }
   ],
   "vattenpalatset-vanersborg": [
@@ -22886,7 +22886,7 @@
       "source": "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/eriksdalsbadets-utomhusbassanger/",
       "publisher": "Stockholms stad",
       "caption": "Eriksdalsbadets utomhusbassänger med badande och solande besökare",
-      "cover": true
+      "cover": false
     }
   ],
   "jarvabadet": [
@@ -23045,7 +23045,7 @@
       "source": "https://motionera.stockholm/trana-gymma-simma/beckomberga-simhall/",
       "publisher": "Stockholms stad",
       "caption": "Simbassängen i Beckomberga simhall",
-      "cover": true
+      "cover": false
     }
   ],
   "farsta-simhall": [
@@ -23054,7 +23054,7 @@
       "source": "https://motionera.stockholm/trana-gymma-simma/farsta-simhall/",
       "publisher": "Stockholms stad",
       "caption": "Simbassängen i Farsta simhall",
-      "cover": true
+      "cover": false
     }
   ],
   "fjarran-hojderbadet-utomhus": [
@@ -23072,7 +23072,7 @@
       "source": "https://motionera.stockholm/trana-gymma-simma/hogdalens-simhall/",
       "publisher": "Stockholms stad",
       "caption": "Stora bassängen i Högdalens simhall",
-      "cover": true
+      "cover": false
     }
   ],
   "medley-abybadet": [
@@ -23081,7 +23081,7 @@
       "source": "https://www.medley.se/abybadet/",
       "publisher": "Medley",
       "caption": "Vattengympa i simbassängen på Åbybadet i Norrköping",
-      "cover": true
+      "cover": false
     }
   ],
   "medley-centralbadet-utomhusbad": [
@@ -23099,7 +23099,7 @@
       "source": "https://www.medley.se/fjaras-simhall/",
       "publisher": "Medley",
       "caption": "Simbassängen i Fjärås Simhall",
-      "cover": true
+      "cover": false
     }
   ],
   "medley-goco": [
@@ -23108,7 +23108,7 @@
       "source": "https://www.medley.se/goco/",
       "publisher": "Medley",
       "caption": "Simbassängen på GoCo Active i Mölndal",
-      "cover": true
+      "cover": false
     }
   ],
   "medley-harjagersbadet": [
@@ -23117,7 +23117,7 @@
       "source": "https://www.medley.se/harjagersbadet/",
       "publisher": "Medley",
       "caption": "Simbassängen på Harjagersbadet i Kävlinge",
-      "cover": true
+      "cover": false
     }
   ],
   "medley-hjortensbergsbadet": [
@@ -23126,7 +23126,7 @@
       "source": "https://www.medley.se/hjortensbergsbadet/",
       "publisher": "Medley",
       "caption": "Inomhusbassäng på Hjortensbergsbadet i Nyköping",
-      "cover": true
+      "cover": false
     }
   ],
   "medley-hjortensbergsbadet-utomhusbad": [
@@ -23135,7 +23135,7 @@
       "source": "https://www.medley.se/hjortensbergsbadet/utomhusbad/",
       "publisher": "Medley",
       "caption": "Utomhusbadet på Hjortensbergsbadet i Nyköping, med 50-metersbassäng och vattenrutschkana",
-      "cover": true
+      "cover": false
     }
   ],
   "medley-kungsbacka-badhus": [
@@ -23171,7 +23171,7 @@
       "source": "https://www.medley.se/logarangsbadet/",
       "publisher": "Medley",
       "caption": "Simbassäng med vattenrutschkana på Lögarängsbadet i Västerås",
-      "cover": true
+      "cover": false
     }
   ],
   "medley-logarangsbadet-utomhusbad": [
@@ -23180,7 +23180,7 @@
       "source": "https://www.medley.se/logarangsbadet/utomhusbad/",
       "publisher": "Medley",
       "caption": "Lögarängsbadets utomhusbad i Västerås",
-      "cover": true
+      "cover": false
     }
   ],
   "medley-nacka-simhall": [
@@ -23189,7 +23189,7 @@
       "source": "https://www.medley.se/nacka-simhall/",
       "publisher": "Medley",
       "caption": "Simbassängen i Nacka Simhall",
-      "cover": true
+      "cover": false
     }
   ],
   "medley-nackenbadet": [
@@ -23234,7 +23234,7 @@
       "source": "https://www.medley.se/rasslabadet/",
       "publisher": "Medley",
       "caption": "Simmare i simbassängen på Råsslabadet i Kolmården",
-      "cover": true
+      "cover": false
     }
   ],
   "medley-safiren": [
@@ -23243,7 +23243,7 @@
       "source": "https://www.medley.se/safiren/",
       "publisher": "Medley",
       "caption": "Motionsbassängen i simhallen på Safiren i Vagnhärad",
-      "cover": true
+      "cover": false
     }
   ],
   "medley-solna-simhall": [
@@ -23288,7 +23288,7 @@
       "source": "https://www.medley.se/tinnerbacksbadet/utomhusbad/",
       "publisher": "Medley",
       "caption": "Utomhusbadet på Tinnerbäcksbadet (Tinnis) i Linköping, med vattenrutschkana",
-      "cover": true
+      "cover": false
     }
   ],
   "medley-tyreso-aquarena": [
@@ -23297,7 +23297,7 @@
       "source": "https://www.medley.se/tyreso-aquarena/",
       "publisher": "Medley",
       "caption": "Simbassängen på Tyresö Aquarena",
-      "cover": true
+      "cover": false
     }
   ],
   "medley-vilundabadet": [
@@ -23306,7 +23306,7 @@
       "source": "https://www.medley.se/vilundabadet/",
       "publisher": "Medley",
       "caption": "Simbassängen på Vilundabadet i Upplands Väsby",
-      "cover": true
+      "cover": false
     }
   ],
   "nalstabadet": [
@@ -23315,7 +23315,7 @@
       "source": "https://motionera.stockholm/trana-gymma-simma/nalstabadet/",
       "publisher": "Stockholms stad",
       "caption": "Stora bassängen i Nälstabadet",
-      "cover": true
+      "cover": false
     }
   ],
   "sandsborgsbadet": [
@@ -23324,7 +23324,7 @@
       "source": "https://motionera.stockholm/trana-gymma-simma/sandsborgsbadet/",
       "publisher": "Stockholms stad",
       "caption": "Vattengympa i simbassängen på Sandsborgsbadet",
-      "cover": true
+      "cover": false
     }
   ],
   "skarholmens-simhall": [
@@ -23333,7 +23333,7 @@
       "source": "https://motionera.stockholm/trana-gymma-simma/skarholmens-simhall/",
       "publisher": "Stockholms stad",
       "caption": "Simbassängen i Skärholmens simhall",
-      "cover": true
+      "cover": false
     }
   ],
   "stora-skondals-bassangbad": [
@@ -23360,7 +23360,7 @@
       "source": "https://motionera.stockholm/trana-gymma-simma/vallingby-simhall/",
       "publisher": "Stockholms stad",
       "caption": "Vällingby simhall sedd utifrån",
-      "cover": true
+      "cover": false
     }
   ],
   "vanadisbadet": [
