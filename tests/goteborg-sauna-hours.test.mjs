@@ -60,3 +60,16 @@ test("Göteborg sauna safely preserves a legacy section when the optional source
   await collectGoteborgSauna(legacy, undefined, id, today, stamp, async () => { throw Error("offline"); }, trySource);
   assert.deepEqual(legacy, { hours: swim, exceptions: [] });
 });
+
+test("all-closed sauna dates survive repeated outages and expire without a schedule",async()=>{
+  const s=section(), closed=calendar();
+  for(const day of closed.entries) day.entries[0].visit={open:false,times:[]};
+  const offline=async()=>{throw Error("offline");};
+  await collectGoteborgSauna(s,undefined,id,today,stamp,async url=>url===source?html:closed,trySource);
+  assert.deepEqual(s.schedules,[]);
+  assert.match(s.visit.notes[0],/2026-12-27/u);
+  for(let i=0;i<2;i++) await collectGoteborgSauna(s,s,id,"2026-12-27",stamp,offline,trySource);
+  assert.deepEqual(s.visit.notes,["Bastun är stängd: 2026-12-27."]);
+  await collectGoteborgSauna(s,s,id,"2026-12-28",stamp,offline,trySource);
+  assert.deepEqual(s.visit.notes,[]);
+});

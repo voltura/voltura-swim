@@ -8,6 +8,12 @@ const talknafjordurMunicipality = "https://www.vesturbyggd.is/thjonusta/heilsa-o
 // The venue notes distinguish which facilities a wheelchair user can reach.
 // A true final field authorizes replacing an unknown from this exact website.
 const accessDirectory = [
+  // Both halls describe handrails at the water steps in their visitor notes.
+  ["is-skeidalaug", "https://laug.is/laug/skeidalaug",
+    "Skeiðalaug – Brautarholti", "Handrið er meðfram tröppunum í sundlaguina.",
+    "https://www.skeidgnup.is/is/ithrottir-og-utivist/heilsueflandi-samfelag/skeidalaug-i-brautarholti"],
+  ["is-sundholl-hafnarfjardar", "https://hafnarfjordur.is/sundlaug/sundholl-hafnarfjardar/",
+    "Sundhöll Hafnarfjarðar", "Ofan í sundlaugina og í heitu pottana eru tröpppur og er handrið við þær.", true],
   ["is-sudurbaejarlaug", "https://hafnarfjordur.is/sundlaug/sudurbaejarlaug/",
     "Suðurbæjarlaug – Hafnarfirði", "Hjólastólalyfta fyrir fatlaða er við innilaug", true],
   ["is-salalaug", "https://www.kopavogur.is/lif-i-baenum/hreyfing-og-utivist/sundlaugar/salalaug",
@@ -55,6 +61,8 @@ const accessDirectory = [
   url: "https://sjalfsbjorg.is/thekkingarmidstod/tomstundir/ithrottir/sundlaugar/",
   title: "Sundlaugar – Sjálfsbjörg",
   venueListHeading,
+  // The checked-in Skeiðalaug record still uses the municipal address.
+  alternateWebsite: id === "is-skeidalaug" ? prior : undefined,
   priorUnknownSource: prior ? { accessible: prior === true ? website : prior } : undefined,
   proof: { accessible },
 }]);
@@ -95,6 +103,28 @@ const armannSwimSchools = [
   pool + "HópurAldurÞjálfariTímar" + group));
 
 export const icelandDecemberPages = [
+  ["is-jadarsbakkalaug", {
+    website: "https://www.akranes.is/thjonusta/fristund/sundlaugar",
+    url: "https://sundlaugar.is/sundlaugasafn/jadarsbakkalaug-2/",
+    title: "Jaðarsbakkalaug, Akranesi - sundlaugar.is", heading: "Jaðarsbakkalaug, Akranesi",
+    proof: { accessible: "tveir sérklefar, sem henta meðal annars fyrir fólk í hjólastól." },
+  }],
+  ["is-klebergslaug", {
+    website: "https://reykjavik.is/klebergslaug", url: "https://reykjavik.is/adgengi-i-sundlaugum",
+    title: "Aðgengi í sundlaugum | Reykjavik", heading: "Aðgengi í sundlaugum Reykjavíkur",
+    priorUnknownSource: { accessible: "https://reykjavik.is/klebergslaug" },
+    proof: { accessible: "Klébergslaug Aðkoma: Eitt P-merkt bílastæði fyrir framan aðalinngang. Búningsaðstaða og aðstaða við sundlaug/potta/sána: Aðgengi að búningsklefum og að laugarsvæði er hindrunarlaust. Engin lyfta." },
+  }],
+  ["is-sundholl-selfoss", {
+    website: "https://www.arborg.is/ibuar/fristund-og-sundlaugar/sundlaugar/sundholl-selfoss",
+    url: "https://www.selfoss.net/sund/ungbarnasund",
+    title: "Guggusund | Ungmennafélag Selfoss", heading: "Guggusund",
+    proof: { babysim: "ungbarnasund á Selfossi síðan 1991. Kennt er innilaug Sundhallar Selfoss í upphitaðri sundlaug um 34° c. Námskeiðin eru" },
+  }],
+  classPage("is-lagafellslaug", "https://mos.is/mannlif/ithrottir-og-utivist/sundlaugar/", {
+    url: "https://afturelding.is/sund/sundskoli/",
+    title: "Fjör í vatni - sundnámskeið - Ungmennafélagið Afturelding",
+  }, "Fjör í vatni 3-4 ára með Fabio Námskeiðið er kennt á mánudögum og hægt er að velja um annað hvort 16.50-17.20 eða 17.30 -18.00. Kennt er í Lágafellslaug."),
   ...armannSwimSchools,
   classPage("is-sundholl-hafnarfjardar", "https://hafnarfjordur.is/sundlaug/sundholl-hafnarfjardar/", {
     url: "https://hafnarfjordur.is/ithrottir-og-tomstundir/sundskoli-sundnamskeid/",

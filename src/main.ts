@@ -34,7 +34,7 @@ import { longCourseOfficialLinks, stockholmLongCourseNote, stockholmLongCoursePa
 import { spaCountyForPath, spaFacilities, spaPagePath, spaRegionIndexPath } from "./spa-guides";
 import { privacyNotice } from "./privacy-copy";
 import { fetchPoolRatings, myPoolRating, savePoolRating, type PoolRatings } from "./ratings";
-import { loadCataloguePhrases, localizedSource } from "./catalogue-localization";
+import { loadCataloguePhrases, localizedPoolLabel, localizedSource } from "./catalogue-localization";
 import { refreshSourceText, toggleSourceOriginal } from "./source-text";
 import { replayTourLabel, welcomeSeenKey } from "./tour-menu";
 import { installTooltips } from "./tooltips";
@@ -1306,7 +1306,7 @@ function emptySearch(recovery: ReturnType<typeof directoryRecovery>, showUnconfi
     }
     case "unconfirmed": {
       const pools = recovery.pools.flatMap(({ facility, sections }) => sections.map(section => {
-        const label = facility.sections.length > 1 ? `${facility.name} · ${section.name}` : facility.name;
+        const label = facility.sections.length > 1 ? `${facility.name} · ${localizedPoolLabel(section.name, locale).text}` : facility.name;
         const source = href(section.sources.hours.url);
         const message = detailedTimetable(facility, [section], now, online, date) ? "timetableNoMatch" : "unconfirmed";
         return `<li><div><strong>${e(label)}</strong><span class="badge unconfirmed">${icon("info", 15)}${tHtml(message)}</span></div>
@@ -1690,7 +1690,8 @@ function fitFeatures(rows: HTMLElement[]) {
 function updateMap(active: SwimMap, results: ReturnType<typeof findFacilities>, framingSections?: ReadonlySet<string>) {
   const current = ctx();
   active.update(results, locationFix?.point, t("yourLocation"), (result, section) => facilityCardRoute(result, section).link, t("directions"),
-    (result, section) => mapAvailabilitySummary(result, section, current), locationPending, framingSections);
+    (result, section) => mapAvailabilitySummary(result, section, current), locationPending, framingSections,
+    name => localizedPoolLabel(name, locale).text);
 }
 
 function toast(key: Message) {
@@ -2031,7 +2032,7 @@ function showDirections(venue: Facility, area?: string) {
   const destinations = directionDestinations(areas);
   modalContent("directions", t("directions"), `<label class="direction-mode">${tHtml("travelMode")}<select class="select-preview" name="travel-mode"><button><selectedcontent></selectedcontent></button>${travelModeOptions(settings.travelMode)}</select></label>
     <div class="directions-options">${destinations.map(({ sections, location, address }) => {
-      const label = destinations.length === 1 && !area ? venue.name : sections.map(section => section.name).join(" / ");
+      const label = destinations.length === 1 && !area ? venue.name : sections.map(section => localizedPoolLabel(section.name, locale).text).join(" / ");
       const routeAddress = address && [address, venue.municipality].filter(Boolean).join(", ");
       return `<section><h3>${e(label)}</h3>
         ${address ? `<p>${e(address)}</p>` : ""}
@@ -2077,6 +2078,7 @@ function renderPhoto(index: number) {
   const count = dialog.querySelector<HTMLElement>(".photo-nav [role=status]");
   image.hidden = false;
   dialog.querySelector<HTMLElement>(".photo-stage .photo-error")!.hidden = true;
+  image.dataset.preview = item.preview ?? "";
   image.src = httpsUrl(item.url);
   original.href = httpsUrl(item.url);
   credit.href = httpsUrl(item.source);
@@ -2904,6 +2906,12 @@ document.addEventListener("error", event => {
   if (img.matches(".lane-art img")) {
     if (img.dataset.thumbnail) failedThumbnails.set(img.dataset.thumbnail, Date.now() + thumbnailRetryDelay);
     img.hidden = true;
+    return;
+  }
+  const preview = img.dataset.preview && httpsUrl(img.dataset.preview);
+  if (preview && preview !== "#" && preview !== img.src) {
+    delete img.dataset.preview;
+    img.src = preview;
     return;
   }
   const fallback = img.nextElementSibling;

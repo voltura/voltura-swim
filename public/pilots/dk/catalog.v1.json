@@ -28906,7 +28906,26 @@
           "holidays": [],
           "exceptions": [],
           "notices": [],
-          "pools": [],
+          "pools": [
+            {
+              "name": "25 m bassin",
+              "kind": "lap",
+              "length": 25,
+              "lanes": 6,
+              "lanesSource": {
+                "url": "https://kildeskovshallen.gentofte.dk/svoemmehal/information-om-bassinerne/",
+                "checkedAt": "2026-12-11T07:03:00.000Z"
+              }
+            },
+            {
+              "name": "Børnebassin",
+              "kind": "leisure"
+            },
+            {
+              "name": "Springbassin",
+              "kind": "diving"
+            }
+          ],
           "amenities": {
             "sauna": {
               "available": null
@@ -28935,14 +28954,42 @@
             "directory": {
               "url": "https://svomning.dk/haller/",
               "checkedAt": "2026-12-07T15:38:04.198Z"
+            },
+            "poolMeasurements": {
+              "url": "https://kildeskovshallen.gentofte.dk/svoemmehal/information-om-bassinerne/",
+              "checkedAt": "2026-12-11T07:03:00.000Z"
+            },
+            "visit": {
+              "url": "https://kildeskovshallen.gentofte.dk/om-kildeskovshallen/renovering-af-kildeskovshallen/",
+              "checkedAt": "2026-12-11T07:03:00.000Z"
             }
           },
           "visit": {
-            "notes": [],
+            "notes": [
+              "Under renoveringen er 50 m-bassinet og babybassinet lukket. Renoveringen af 50 m-hallen er planlagt til udgangen af december 2027; en genåbningsdato er ikke bekræftet. 25 m-bassinet, børnebassinet og springbassinet kan benyttes i de offentliggjorte tider.",
+              "25 m-bassinet har seks fysiske baner. Svømmehallen beskriver normalt mindst to baner til publikum; tjek den aktuelle baneoversigt, da det ikke bekræfter et bestemt antal baner på dit besøg.",
+              "Den normale handicapindgang og handicapomklædning er lukket under renoveringen. Kommunen oplyser, at gående gæster med handicapadgangskort kan bruge den almindelige herre- eller dameomklædning, hvis de kan benytte faciliteterne. Der er færre handicapparkeringspladser; de ligger langs siden mod togskinnerne."
+            ],
             "links": [
               {
                 "title": "Se åbningstider og adgang",
                 "url": "https://kildeskovshallen.gentofte.dk/"
+              },
+              {
+                "title": "Renovering og midlertidige forhold",
+                "url": "https://kildeskovshallen.gentofte.dk/om-kildeskovshallen/renovering-af-kildeskovshallen/"
+              },
+              {
+                "title": "Adgang og omklædning under renoveringen",
+                "url": "https://kildeskovshallen.gentofte.dk/svoemmehal/borger-med-handicap-under-renovering/"
+              },
+              {
+                "title": "Svømmebaneoversigten",
+                "url": "https://kildeskovshallen.gentofte.dk/svoemmehal/svoemmebaneoversigt/"
+              },
+              {
+                "title": "Information om bassinerne",
+                "url": "https://kildeskovshallen.gentofte.dk/svoemmehal/information-om-bassinerne/"
               }
             ]
           },

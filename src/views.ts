@@ -8,7 +8,7 @@ import { amenityKeys, visitorAmenityKeys, confirmedAmenitySetting, facilityAmeni
 import { facilityOperatorLogo } from "./operator-branding";
 import { formatDistance, formatLengths, type DistanceUnits } from "./preferences";
 import type { PoolRating } from "./ratings";
-import { localizedSource } from "./catalogue-localization";
+import { localizedPoolLabel, localizedSource } from "./catalogue-localization";
 import { sourceTextIsOriginal } from "./source-text";
 import { accessWording, hoursLabelNeedsReview } from "./source-policy";
 import { gallery, type Photo } from "./photos";
@@ -71,6 +71,11 @@ function sourceSpan(text: string, locale: Language, reviewedOnly = false) {
   return `<span lang="${copy.lang}">${e(copy.text)}</span>`;
 }
 
+function poolSpan(text: string, locale: Language, reviewedOnly = false) {
+  const copy = localizedPoolLabel(text, locale, reviewedOnly);
+  return `<span lang="${copy.lang}">${e(copy.text)}</span>`;
+}
+
 function intervals(entries: Interval[] | null, t: Translate, noteLocale?: Language, kind: Hours["kind"] = "swim") {
   if (!entries) return e(t(kind === "entry" ? "timetableEntryUnknown" : "unconfirmed"));
   if (!entries.length) return e(t("closed"));
@@ -87,7 +92,8 @@ function needsTimetable(status: DirectoryResult["status"]) {
 function timetableOptions(facility: Facility, sections: Section[], status: DirectoryResult["status"], ctx: ViewContext, filtered = false) {
   if (!needsTimetable(status)) return {};
   if (filtered) return { filtered, detailed: detailedTimetable(facility, sections, ctx.now, ctx.online, status.date) };
-  const timetables = statusTimetables(facility, sections, ctx.now, ctx.online);
+  const timetables = statusTimetables(facility, sections, ctx.now, ctx.online, undefined,
+    name => localizedPoolLabel(name, ctx.locale, true).text);
   return timetables.length ? { timetables } : { detailed: detailedTimetable(facility, sections, ctx.now, ctx.online) };
 }
 
@@ -241,7 +247,7 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
     summarizeWindow: !compact, card: true,
     ...timetableOptions(facility, nearest ? [nearest] : sections, entry, ctx, result.showStatusTimetables === false),
   });
-  const plannedWindow = match ? `<div class="today-line">${sourceSpan(match.hours.label, locale)}
+  const plannedWindow = match ? `<div class="today-line">${poolSpan(match.hours.label, locale)}
       <span class="interval">${time(match.start)}–${time(match.end)}</span></div>` : "";
   const memberAccess = sections.some(section => section.memberSwimming)
     ? `<span class="feature member-access">${e(t("memberSwimming"))}</span>` : "";
@@ -326,7 +332,7 @@ function weekly(section: Section, programme: Hours[], ctx: ViewContext, heading:
   const week = hours.week.map((_, index) => addDays(date, index - todayIndex));
   const notes = [...new Set(week.flatMap(day => programmeHours(programme, day).notes))];
   return `<div class="hours-group">
-    ${heading ? `<${heading}>${hours.label ? sourceSpan(hours.label, locale, hoursLabelNeedsReview(hours.label)) : e(t(hours.kind === "swim" ? "hours" : "publicHours"))}</${heading}>` : ""}
+    ${heading ? `<${heading}>${hours.label ? poolSpan(hours.label, locale, hoursLabelNeedsReview(hours.label)) : e(t(hours.kind === "swim" ? "hours" : "publicHours"))}</${heading}>` : ""}
     <dl class="hours-grid">${week.map((day, index) => {
       const dayLabel = days.format(new Date(day));
       return `<div class="${index === todayIndex ? "is-today" : ""}"><dt>${e(dayLabel)}</dt>
@@ -406,7 +412,7 @@ export function laneRows(date: string, windows: NonNullable<Section["schedules"]
 
 function sectionHeading(section: Section, facility: Facility, { t, locale }: ViewContext) {
   const name = facility.sections.some(other => other !== section && other.environment === section.environment)
-    ? sourceSpan(section.name, locale) : e(t(section.environment));
+    ? poolSpan(section.name, locale) : e(t(section.environment));
   return `<h2>${icon(section.environment)}${name}</h2>`;
 }
 
@@ -466,7 +472,7 @@ function poolDetails(section: Section, facility: Facility, ctx: ViewContext, sum
   const format = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
   return `<section class="panel"><div class="panel-title">${sectionHeading(section, facility, ctx)}
     ${badge || count ? `<div class="tags">${count}${badge}</div>` : ""}</div>
-    ${section.pools.length ? `<ul class="pool-list">${section.pools.map(pool => `<li><strong>${sourceSpan(pool.name, locale, accessWording(pool.name))}</strong>
+    ${section.pools.length ? `<ul class="pool-list">${section.pools.map(pool => `<li><strong>${poolSpan(pool.name, locale, accessWording(pool.name))}</strong>
       <div class="tags">${pool.length ? `<span class="feature length">${icon("length", 16)}${e(formatLengths([pool.length], locale, units))}</span>` : ""}
       ${pool.temperature ? `<span class="feature">${e(pool.temperature.filter((value, i, range) => i === 0 || value !== range[0]).map(value => format.format(value)).join("–"))} °C</span>`
         : pool.temperatureMinimum === undefined ? "" : `<span class="feature">≥ ${e(format.format(pool.temperatureMinimum))} °C</span>`}
@@ -530,7 +536,7 @@ function photosView(facility: Facility, ctx: ViewContext) {
   const { t, locale } = ctx;
   return `<section class="panel"><h2>${icon("photo")}${e(t("photos"))}</h2><div class="photo-grid">
     ${photos.map((photo, index) => { const copy = localizedSource(photo.caption || facility.name, locale); return `<figure><button class="photo" data-photo="${index}" lang="${copy.lang}" aria-label="${e(copy.text)}">
-      <img src="${href(photo.url)}" loading="lazy" decoding="async" alt="${e(copy.text)}" referrerpolicy="no-referrer">
+      <img src="${href(photo.url)}" data-preview="${photo.preview ? href(photo.preview) : ""}" loading="lazy" decoding="async" alt="${e(copy.text)}" referrerpolicy="no-referrer">
       <span class="photo-error" hidden>${icon("photo")}${e(t("photoError"))}</span></button>
       <figcaption>${photo.caption ? sourceSpan(photo.caption, locale) : ""}
         <a href="${href(photo.source)}" target="_blank" rel="noopener">${e(t("photoBy"))} · ${e(photo.publisher ?? facility.operator)}</a>
@@ -578,9 +584,9 @@ function visitInformation(sections: Section[], { t, locale, now }: ViewContext) 
     ${notes.length ? `<ul class="plain-notes">${notes.map(note => `<li>${sourceSpan(note, locale, true)}</li>`).join("")}</ul>` : ""}
     ${admission.size ? `<ul class="links">${[...admission.values()].map(({ source, areas, values }) => `<li>
       <a href="${href(source.url)}" target="_blank" rel="noopener">${sourceSpan(source.title, locale)}</a>
-      ${sections.length > 1 ? `<small> · ${e(new Intl.ListFormat(locale).format(areas))}</small>` : ""}
+      ${sections.length > 1 ? `<small> · ${e(new Intl.ListFormat(locale).format([...areas].map(name => localizedPoolLabel(name, locale).text)))}</small>` : ""}
       <small>${e(t("checked", { date: formattedDate(source.checkedAt, locale, { dateStyle: "medium", timeStyle: "short" }) }))}</small>
-      ${values.length ? `${source.scope ? `<div class="muted">${sourceSpan(source.scope, locale)}</div>` : ""}
+      ${values.length ? `${source.scope ? `<div class="muted">${poolSpan(source.scope, locale)}</div>` : ""}
         <ul class="plain-notes">${values.map(value => `<li>${sourceSpan(value, locale, true)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ul>` : ""}
     ${links.length ? `<ul class="links">${links.map(link => {
       const title = link.title ?? ("label" in link && typeof link.label === "string" ? link.label : link.url);
@@ -653,7 +659,7 @@ function plannedSummary(facility: Facility, areaId: string | undefined, plan: Sh
       <span class="badge ${badge}">${icon(match ? "check" : "info", 15)}${e(t(status))}</span></div>
     <dl>
       <div><dt>${e(t("arrival"))}</dt><dd>${e(formattedDate(plan.date, locale))} · ${time(plan.minute)}</dd></div>
-      ${match ? `<div><dt>${e(t("swimmingSession"))}</dt><dd>${sourceSpan(match.hours.label, locale)} · <span class="interval">${time(match.start)}–${time(match.end)}</span></dd>
+      ${match ? `<div><dt>${e(t("swimmingSession"))}</dt><dd>${poolSpan(match.hours.label, locale)} · <span class="interval">${time(match.start)}–${time(match.end)}</span></dd>
         ${match.lastEntry === undefined ? "" : `<dd class="muted">${e(t("lastEntryAt", { time: time(match.lastEntry) }))}</dd>`}</div>` : ""}
       ${plan.duration ? `<div><dt>${e(t("timeToSwim"))}</dt><dd>${e(new Intl.NumberFormat(locale, { style: "unit", unit: "minute" }).format(plan.duration))}</dd></div>` : ""}
     </dl></section>`;

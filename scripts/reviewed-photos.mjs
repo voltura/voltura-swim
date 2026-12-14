@@ -78,6 +78,13 @@ export function applyReviewedPhotos(facilities, sources = reviewedPhotos, destin
     const photos = previousPhotos.map(photo => {
       const preview = previews.get(photo.url);
       const review = licensed.get(photo.url);
+      // Yle retired this host. Its article now embeds the same photograph at a new URL.
+      if (section.id === "fi-isonkyron-uimahalli" &&
+          photo.url === "https://img.yle-cdn.fi/image/upload/c_crop,f_auto,h_628,w_1200/13-8713001" &&
+          preview === "https://img.img-cdn.yle.fi/crop_fill,w_1200,h_628/f_auto/13-3-8713001") {
+        attributionChanged = true;
+        return { ...photo, url: preview };
+      }
       const changes = {};
       if (!photo.preview && preview) changes.preview = preview;
       if (review && (photo.license?.name !== review.license.name || photo.license?.url !== review.license.url ||
@@ -97,7 +104,7 @@ export function applyReviewedPhotos(facilities, sources = reviewedPhotos, destin
       if (known.has(photo.url) || (photo.preview && known.has(photo.preview))) continue;
       known.add(photo.url);
       if (photo.preview) known.add(photo.preview);
-      extra.push({ ...photo, cover: coverEligible(photo) && !preferredCover && !photos.some(coverEligible) && !extra.some(coverEligible) });
+      extra.push({ ...photo, cover: photo.cover !== false && coverEligible(photo) && !preferredCover && !photos.some(coverEligible) && !extra.some(coverEligible) });
     }
     let updated = [...photos, ...extra];
     let coverChanged = false;

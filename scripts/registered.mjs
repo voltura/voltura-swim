@@ -2904,6 +2904,14 @@ function parseVastervikSwim($, venue, source, today, holidayPage, previousSectio
       supplemental.push(note);
     }
   }
+  // Holiday overrides have no per-row proof. Keep the oldest applicable
+  // check on both groups and the section until the supplement confirms them.
+  if (supplemental.some(note => previousSection?.notices?.includes(note))) {
+    const prior = previousSection.sources.hours;
+    if (prior.url !== source.url) throw new Error("Västervik hours source changed");
+    return { hours: [swim, entry].map(group => ({ ...group, source: prior })),
+      hoursSource: prior, exceptions, notices: supplemental };
+  }
   return { hours: [swim, entry], exceptions, notices: supplemental };
 }
 

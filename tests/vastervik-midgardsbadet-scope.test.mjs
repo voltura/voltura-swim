@@ -23,6 +23,12 @@ test("Västervik reads the exact current child-page timetable separately and pre
   assert.equal(s.notices.length,1);
   assert.deepEqual(parse(undefined,s).exceptions,s.exceptions);
   assert.deepEqual(parse(supplement("2025"),s).exceptions,s.exceptions);
+  const refresh = (previous, page) => parseRegistered(byId("vasterviks-simhall"), opening, undefined,
+    day, "2026-12-13T04:30:00Z", undefined, previous, page).sections[0];
+  const carried = refresh(refresh(s),supplement("2025"));
+  assert.deepEqual(carried.sources.hours,s.sources.hours);
+  assert.deepEqual(carried.hours.map(h=>h.source),s.hours.map(h=>h.source));
+  assert.equal(refresh(carried,supplement()).sources.hours.checkedAt,"2026-12-13T04:30:00Z");
   const old = parse(supplement("2025"));
   assert.deepEqual(hoursFor(old,old.hours[0],"2027-01-09"),[{start:540,end:930}]);
 });
