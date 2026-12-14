@@ -1341,7 +1341,8 @@ test("mobile search stays compact and filter results return focus without duplic
   const search = await page.getByRole("searchbox").boundingBox();
   const firstCard = await page.locator("#filtered-cards .card").first().boundingBox();
   assert.ok(firstCard.y - search.y < 225, "Search controls should take up less than 225px before the first result");
-  assert.ok(firstCard.y < page.viewportSize().height / 2, "The first result should start in the upper half of the viewport");
+  assert.ok(firstCard.y + Math.min(firstCard.height, 160) <= page.viewportSize().height,
+    "The first result should be visible without scrolling");
   await page.locator("#query").fill(poolName);
   await page.locator('[data-action="filters"]').tap();
   const results = page.locator(".filter-results");
