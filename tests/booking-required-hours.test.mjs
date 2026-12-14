@@ -213,8 +213,65 @@ test("details show matching last-entry, bookable and unconfirmed statuses once",
   const uncertain = publishedSpaVenue();
   uncertain.sections[0].hours = [];
   const $ = load(facilityDetail(uncertain, [uncertain], "hours", ctx, undefined, false, undefined, undefined, "/"));
-  assert.equal($(".detail-action .badge").text(), ctx.t("unconfirmed"));
+  assert.equal($(".detail-action .badge").length, 0);
+  assert.equal($("section.panel .links a").attr("href"), uncertain.sections[0].booking[0].url);
   assert.equal($("section.panel > .panel-title .badge").length, 0);
+  uncertain.sections[0].booking = [];
+  const withoutLink = load(facilityDetail(uncertain, [uncertain], "hours", ctx, undefined, false, undefined, undefined, "/"));
+  assert.equal(withoutLink(".detail-action .badge").text(), ctx.t("unconfirmed"));
+});
+
+test("Arndal Spa keeps its official hours and booking links without a missing-hours warning", async () => {
+  const dk = JSON.parse(await readFile(new URL("../public/pilots/dk/catalog.v1.json", import.meta.url), "utf8"));
+  const spa = dk.facilities.find(f => f.id === "dk-arndal-spa");
+  const ctx = viewContext("en", new Date("2026-12-14T10:00:00Z"));
+  const $ = load(facilityDetail(spa, [spa], "hours", ctx, undefined, false, undefined, undefined, "/"));
+  assert.equal($(".detail-action .badge, .panel-title .badge").length, 0);
+  assert.equal($(".hours-source a").attr("href"), "https://arndalspa.dk/");
+  assert.equal($(".links a").first().attr("href"), "https://arndalspa.dk/spa/");
+});
+
+test("KAI Wellness points to booking without a missing-hours warning or borrowed pool hours", async () => {
+  const dk = JSON.parse(await readFile(new URL("../public/pilots/dk/catalog.v1.json", import.meta.url), "utf8"));
+  const kai = dk.facilities.find(f => f.id === "dk-kai-vandkulturhuset-papiroeen");
+  const ctx = viewContext("en", new Date("2026-12-14T10:00:00Z"));
+  const $ = load(facilityDetail(kai, [kai], "hours", ctx, undefined, false, undefined, undefined, "/"));
+  const wellness = $("section.panel").has('a[href*="organizers=103829"]');
+  assert.equal(wellness.length, 1);
+  assert.ok(!wellness.text().includes(ctx.t("unconfirmed")));
+  assert.equal(wellness.find(".hours-grid, .interval").length, 0);
+});
+
+test("detail groups matching published windows once and keeps distinct hours and access separate", () => {
+  const f = publishedSpaVenue();
+  const [first] = f.sections;
+  first.name = "Indoor";
+  first.hours[0].label = "Lap pool";
+  const second = structuredClone(first);
+  second.id = "outdoor";
+  second.name = "Outdoor";
+  second.hours[0].label = "Cascade";
+  f.sections.push(second);
+  const render = () => load(facilityDetail(f, [f], "hours", { ...viewContext("en", spaTime), online: false },
+    undefined, false, undefined, undefined, "/"));
+  let $ = render();
+  const summary = $(".detail-action .programme-summary");
+  assert.equal(summary.length, 1);
+  assert.equal(summary.text().match(/06:30–22:00/g)?.length, 1);
+  assert.equal(summary.text().match(/Checked/g)?.length, 1);
+  assert.match(summary.text(), /Lap pool.*Outdoor.*Cascade/s);
+  assert.equal($(".panel-title .programme-summary").length, 0);
+  second.reservationOnly = false;
+  $ = render();
+  assert.equal($(".programme-group").length, 2);
+  assert.doesNotMatch($(".programme-summary").text(), /Entry information not available/);
+  assert.match($(".programme-group").first().text(), /Booking required/);
+  second.reservationOnly = true;
+  second.hours[0].week = Array.from({ length: 7 }, () => [{ start: 600, end: 720 }]);
+  $ = render();
+  assert.equal($(".programme-group").length, 2);
+  assert.match($(".programme-group").last().text(), /10:00–12:00/);
+  assert.doesNotMatch($(".programme-summary summary").text(), /06:30|10:00/);
 });
 
 test("fresh general spa hours are visible in Swedish and English without announcing timed access", () => {
@@ -230,7 +287,7 @@ function assertBasinScope(venue, now = spaTime) {
   section.hours[0].label = "Familjesim";
   const label = summary(original,section).label;
   assert.ok(label.includes(`Familjesim / ${basin.name} 06:30–22:00`));
-  assert.match(label,/Information om inpassering saknas/u);
+  assert.doesNotMatch(label,/Information om inpassering saknas| · $/u);
   assert.doesNotMatch(label,/Se bokning/u);
   for (const [name,mutate] of [
     ["restricted basin",s=>{s.pools[0].restricted=true;}],
@@ -442,9 +499,9 @@ test("in-window unknown gate keeps multiple named dates and windows distinct, no
   const [result]=directory({});
   assert.notEqual(result.status.kind,"open");
   const marker=mapAvailabilitySummary(result,s,viewContext("da",fixNow));
-  assert.match(marker.label,/25 m 07:00–11:00, 12:00–14:00 · Ingen oplysninger om adgang/u);
+  assert.match(marker.label,/25 m 07:00–11:00, 12:00–14:00/u);
   assert.match(marker.label,/Children's pool 10:00–13:00/u);
-  assert.doesNotMatch(marker.label,/Gym|Rehab/u);
+  assert.doesNotMatch(marker.label,/Gym|Rehab|Ingen oplysninger om adgang/u);
   assert.equal(marker.hours,"");
   assert.deepEqual(directory({open:true}),[]);
   assert.deepEqual(directory({plan:{date:fixDate,minute:540,duration:20}}),[]);
@@ -500,8 +557,8 @@ test("case 1 (round 2): an unverified arrival gate renders different wording fro
   assert.equal(status.entryUnknown, true);
   // The label itself, in both languages — the swim time is known, entry
   // at that time is not, so the wording must not promise entry.
-  assert.equal(statusText(status, viewContext("en", fixNow)), "Swimming from 10:00 — entry information not available");
-  assert.equal(statusText(status, viewContext("sv", fixNow)), "Bad från kl. 10:00 — information om inpassering saknas");
+  assert.equal(statusText(status, viewContext("en", fixNow)), "Swimming from 10:00");
+  assert.equal(statusText(status, viewContext("sv", fixNow)), "Bad från kl. 10:00");
   // The rendered card badge carries that wording, not the ordinary
   // opening countdown ("Opens in …") that would promise entry.
   const [result] = findFacilities([venue], initialFilters(), "name", undefined, fixNow, true);
@@ -900,11 +957,9 @@ test("availability wording separates no applicable data, known limited programme
     assert.ok(a.label.includes(ctx.t("timetableDetails")), locale);
     assert.match(a.label, / · /u, locale);
     assert.doesNotMatch(a.label, /06:30|22:00/u, locale);
-    assert.notEqual(ctx.t("unconfirmed"), ctx.t("timetableEntryUnknown"), locale);
-    assert.notEqual(ctx.t("timetableDetails"), ctx.t("timetableEntryUnknown"), locale);
     assert.notEqual(ctx.t("timetableNoMatch"), ctx.t("unconfirmed"), locale);
     assert.doesNotMatch(ctx.t("unconfirmed"), /unconfirmed|obekräftad/iu, locale);
-    if (locale !== "en") for (const key of ["unconfirmed","timetableEntryUnknown","timetableDetails","timetableNoMatch"]) {
+    if (locale !== "en") for (const key of ["unconfirmed","swimFrom","timetableDetails","timetableNoMatch"]) {
       assert.notEqual(ctx.t(key), translate("en", key), locale + ":" + key);
     }
   }
@@ -922,12 +977,11 @@ test("availability wording separates no applicable data, known limited programme
       kind: "unconfirmed", label: "No matching hours available", hours: "",
     });
   }
-  assert.equal(en.t("unconfirmed"), "No current hours available");
-  assert.equal(en.t("timetableEntryUnknown"), "Entry information not available");
+  assert.equal(en.t("unconfirmed"), "Hours not verified");
   const plan = { date: "2026-12-11", minute: 645, duration: 30 };
   const without = facilityDetail(unknown, [unknown], "hours", en, undefined, false, plan, undefined, "/");
   const withProgramme = facilityDetail(limited, [limited], "hours", en, undefined, false, plan, undefined, "/");
-  assert.match(without, /planned-summary[\s\S]*No current hours available/u);
+  assert.match(without, /planned-summary[\s\S]*Hours not verified/u);
   assert.match(withProgramme, /planned-summary[\s\S]*See programme details/u);
   assert.match(withProgramme, /Hotel guests only/u);
   const scopedPlan = facilityDetail(limited, [limited], "hours", en, undefined, false, { ...plan, length: 50 }, undefined, "/");

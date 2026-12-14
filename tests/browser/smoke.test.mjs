@@ -261,7 +261,7 @@ test("the Swedish phone empty search exposes official hours and preselects a kno
   assert.equal(await report.evaluate(button => button === document.activeElement), true);
 });
 
-test("empty-search recovery with no timetable says there are no current hours", async t => {
+test("empty-search recovery with no timetable says hours are not verified", async t => {
   const page = await openPage(t, { ...devices["iPhone 13"], viewport: { width: 320, height: 700 } });
   await page.clock.setFixedTime(new Date("2026-12-07T08:00:00Z"));
   await serveSearchFixture(page, section => { section.hours = []; section.exceptions = []; section.holidays = []; });
@@ -272,7 +272,7 @@ test("empty-search recovery with no timetable says there are no current hours", 
   await page.getByText("Kontrollera öppettider hos baden").tap();
   const badge = page.locator(".recovery-pools .badge.unconfirmed");
   await badge.waitFor();
-  assert.equal((await badge.textContent()).trim(), "Inga aktuella öppettider finns");
+  assert.equal((await badge.textContent()).trim(), "Öppettiderna är inte verifierade");
 });
 
 test("the mobile planner carries a localized swim duration and the exact programme through a shared link", async t => {
@@ -1323,3 +1323,24 @@ async function verifyAppUpdate(t, otherTab) {
   assert.equal(await page.getByRole("searchbox").inputValue(), poolName);
   assert.equal(await page.getByRole("button", { name: "Dark mode", exact: true }).getAttribute("aria-pressed"), "true");
 }
+
+test("mobile search stays compact and filter results return focus without duplicating the query", async t => {
+  const page = await openPage(t, { ...devices["iPhone 13"] });
+  await page.addInitScript(() => localStorage.removeItem("voltura-swim-welcome-seen"));
+  await openDirectory(page);
+  await page.evaluate(() => document.fonts.ready);
+  assert.equal(await page.locator(".welcome-tour[open]").count(), 0);
+  assert.ok((await page.locator("#filtered-cards .card").first().boundingBox()).y < 350);
+  await page.locator("#query").fill(poolName);
+  await page.locator('[data-action="filters"]').tap();
+  const results = page.locator(".filter-results");
+  assert.equal(await results.innerText(), await page.locator("#result-count").innerText());
+  await results.tap();
+  assert.equal(await page.locator("#extra-filters").isVisible(), false);
+  assert.equal(await page.evaluate(() => document.activeElement.id), "result-count");
+  assert.equal(await page.locator('[data-remove="query"]').count(), 0);
+  await page.locator("#query").fill("zzzmissingpoolzz");
+  await page.locator('.search-empty [data-action="clear-search"]').tap();
+  assert.equal(await page.locator("#query").inputValue(), "");
+  await page.locator("#filtered-cards .card").first().waitFor();
+});

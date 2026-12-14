@@ -2,6 +2,9 @@ import { fresh, hoursFor, hoursInPeriod, localClock, noticeApplies, swimProgramm
 import { swimmingLength, type Facility, type Interval, type Section } from "./model.ts";
 
 export type StatusTimetable = {
+  sectionId: string;
+  sectionLabel: string;
+  programmeLabel: string;
   scope: string;
   needsScope: boolean;
   windows: Interval[];
@@ -63,9 +66,12 @@ export function statusTimetables(facility: Facility, sections: Section[], now: D
       const windows = published.filter(interval => !interval.restricted
         && !interval.ticketSalesClosed && !interval.publicBookable && !interval.note);
       if (!windows.length) return [];
-      const scope = [...new Set([facility.sections.length > 1 ? section.name : "", group.label, basins[0]?.name].filter(Boolean).map(displayName))].join(" / ");
+      const sectionLabel = facility.sections.length > 1 && section.name !== facility.name ? displayName(section.name) : "";
+      const labels = [...new Set([group.label, basins[0]?.name].filter(Boolean).map(displayName))];
+      const scope = [...new Set([sectionLabel, ...labels].filter(Boolean))].join(" / ");
+      const programmeLabel = labels.filter(label => label !== sectionLabel).join(" / ");
       // Basin-scoped programmes are not offers of generic spa admission.
       return [{ scope, needsScope: basinScoped || Boolean(group.facilityOnly) || facility.sections.length > 1, windows, access: section.reservationOnly && !basinScoped ? "booking" as const : "unconfirmed" as const,
-        checkedAt, stale }];
+        sectionId: section.id, sectionLabel, programmeLabel, checkedAt, stale }];
     });
 }

@@ -36,7 +36,7 @@ import { privacyNotice } from "./privacy-copy";
 import { fetchPoolRatings, myPoolRating, savePoolRating, type PoolRatings } from "./ratings";
 import { loadCataloguePhrases, localizedPoolLabel, localizedSource } from "./catalogue-localization";
 import { refreshSourceText, toggleSourceOriginal } from "./source-text";
-import { replayTourLabel, welcomeSeenKey } from "./tour-menu";
+import { replayTourLabel } from "./tour-menu";
 import { installTooltips } from "./tooltips";
 import { watchForAppUpdates } from "./updates";
 import { backToTopButton, coverageLocationButton, facilityCard, facilityCardRoute, facilityDetail, formattedDate, laneRows, mapAvailabilitySummary, type DetailTab, type ViewContext } from "./views";
@@ -505,7 +505,6 @@ function openingFilterLabel(value: Filters["open"]) {
 
 function filtersForm() {
   return `<div class="extra-filters" id="extra-filters"${extraOpen ? "" : " hidden"}>
-    ${filterDisclosure()}
     <div class="field-selects">
       <label>${tHtml("environment")}<select name="environment">
       ${ordinalOptions([["", t("any")], ["indoor", t("indoor")], ["outdoor", t("outdoor")]], filters.environment)}
@@ -531,10 +530,12 @@ function filtersForm() {
       <button class="button" type="button" data-action="near-me" aria-pressed="${Boolean(filters.radius)}">${icon("nearby", 17)}${tHtml("nearMe")}</button>
       <label id="radius-field" hidden>${tHtml("radius")}<select name="radius">${ordinalOptions(radiusOptions.map(km => [km, radiusLabel(km)]), filters.radius || 50)}</select></label>
     </div></fieldset>
+    ${filterDisclosure()}
     <fieldset><legend>${tHtml("facilityAmenities")}</legend><div class="amenity-choices">
     ${amenityKeys.map(key => `<label class="choice"><input name="amenities" type="checkbox" value="${key}" ${filters.amenities.has(key) ? "checked" : ""}>${icon(key, 17)}${tHtml(key)}</label>`).join("")}
     <label class="choice"><input name="spa" type="checkbox"${filters.spa ? " checked" : ""}>${icon("relaxArea", 17)}${tHtml("spa")}</label>
     </div></fieldset>
+    <button class="button filter-results" data-action="filter-results"><span>${tHtml("jumpToResults")}</span>${icon("down", 16)}</button>
   </div>`;
 }
 
@@ -622,10 +623,7 @@ function catalogueView(activeView = view, sampleCard?: string) {
   const example = sampleCard !== undefined;
   const hasDaySpas = activeMarket === "se" || Boolean(catalogue && spaFacilities(catalogue.facilities).length);
   return `<div class="directory">
-    <div class="title"><h1 id="directory-heading" tabindex="-1">${tHtml("heading")}</h1><p>${e(catalogueIntro(locale, activeMarket))}</p>
-    <p class="coverage-note"><a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a>
-      ${hasDaySpas ? ` <span aria-hidden="true">·</span> <a href="${pagePath(spaPagePath())}">${e(spaGuideText(locale).title)}</a>` : ""}</p>
-    ${featuredCityNavigation(t("location"))}</div>
+    <div class="title"><h1 id="directory-heading" tabindex="-1">${tHtml("heading")}</h1><p>${e(catalogueIntro(locale, activeMarket))}</p></div>
     <div class="offline" role="status"${navigator.onLine ? " hidden" : ""}>${icon("info", 18)} ${tHtml("offline")}</div>
     <div class="search">${icon("search", 25)}<input type="search" autocapitalize="off" autocomplete="off" id="query" placeholder="${tHtml("search")}" aria-label="${tHtml("search")}" value="${example ? "" : e(filters.query)}">
       <button type="button" class="icon-button search-clear" data-action="clear-search" aria-label="${tHtml("clearSearch")}"${example || !filters.query ? " hidden" : ""}>${icon("close", 19)}</button>
@@ -639,7 +637,7 @@ function catalogueView(activeView = view, sampleCard?: string) {
     <div id="chips" class="chips"></div>
     <div class="result-bar"><div class="result-summary"><p id="result-count" role="status" tabindex="-1"></p>
       <button class="button nearest-sort" data-action="nearest-sort" aria-pressed="${sort === "nearest"}">${icon("nearby", 17)}${tHtml("nearest")}</button>
-    </div><label>${tHtml("sort")} <select id="sort">
+    </div><label><span>${tHtml("sort")}</span> <select id="sort">
     ${ordinalOptions([["availability", t("availability")], ["name", t("name")], ["nearest", t("nearest")],
       ["nearest-open", t("nearestOpen")], ["popular", t("popular")]], sort)}</select></label></div>
     ${example ? "" : `<div id="result-filter-note" hidden>${filterDisclosure()}</div>`}
@@ -647,6 +645,9 @@ function catalogueView(activeView = view, sampleCard?: string) {
     <p id="ratings-state" class="muted" role="status" hidden></p>
     ${example ? "" : backToTopButton(t("backToTop"), "floating")}
     <div id="results">${example ? `<div class="cards${settings.compact ? " compact-list" : ""}">${sampleCard}</div>` : ""}</div>
+    <div class="directory-guides"><p class="coverage-note"><a href="${coveragePath("counties")}">${tHtml("browseCounties")}</a>
+      ${hasDaySpas ? ` <span aria-hidden="true">·</span> <a href="${pagePath(spaPagePath())}">${e(spaGuideText(locale).title)}</a>` : ""}</p>
+    ${featuredCityNavigation(t("location"))}</div>
   </div>`;
 }
 
@@ -803,6 +804,11 @@ function render({ restoreSearchFocus = true } = {}) {
       input.setSelectionRange(selection.start, selection.end, selection.direction ?? undefined);
     }
   }
+  const selectedTab = root.querySelector<HTMLElement>('.detail-tabs [aria-pressed="true"]');
+  if (selectedTab?.parentElement) {
+    const strip = selectedTab.parentElement;
+    strip.scrollLeft = selectedTab.offsetLeft - strip.offsetLeft - (strip.clientWidth - selectedTab.offsetWidth) / 2;
+  }
   if (venue && detailTab === "map") renderDetailMap(venue);
   if (selectedFacility && hash === "#notices") requestAnimationFrame(() => root.querySelector("#notices")?.scrollIntoView());
   if (venue || (!browse || guide) && popularDirectory() || popularCoverage()) void loadRatings();
@@ -811,11 +817,8 @@ function render({ restoreSearchFocus = true } = {}) {
 
 function maybeOfferWelcome() {
   if (activeMarket !== "se") return;
-  if (tourOffered || tourOpen || dialog.open || selectedFacility || coveragePage() || location.hash === filteredResultsHash
+  if (!forceWelcome || tourOffered || tourOpen || dialog.open || selectedFacility || coveragePage() || location.hash === filteredResultsHash
     || filters.county || filters.municipality || !root.isConnected || !catalogue?.facilities.length) return;
-  try {
-    if (!forceWelcome && localStorage.getItem(welcomeSeenKey)) { tourOffered = true; return; }
-  } catch {}
   void openWelcomeTour(false);
 }
 
@@ -902,7 +905,7 @@ function detailMarkup(venue: Facility) {
     </nav>` : ""}
     <div class="cards compact-list">${nearby.map((result, index) =>
       facilityCard(result, context, thumbnails, selectedAmenities, {
-        compact: true, expanded: false, favorite: favorites.has(result.facility.id), reorderable: false, index, cardThumbnails: catalogue?.cardThumbnails, failedThumbnails,
+        nearby: true, compact: true, expanded: false, favorite: favorites.has(result.facility.id), reorderable: false, index, cardThumbnails: catalogue?.cardThumbnails, failedThumbnails,
       })).join("")}</div></section>`;
 }
 
@@ -1068,7 +1071,7 @@ function renderChips(current = filters) {
     badge.hidden = !filterCount;
     badge.textContent = filterCount ? new Intl.NumberFormat(locale).format(filterCount) : "";
   }
-  const items = Object.entries(directoryFilterLabels(current)).filter(([, label]) => label);
+  const items = Object.entries(directoryFilterLabels(current)).filter(([key, label]) => key !== "query" && label);
   chips.innerHTML = items.map(([key, label]) => {
     const isOperator = key === "operator";
     return `<button class="chip" data-remove="${key}" aria-label="${e(t("remove", { filter: label }))}"${isOperator ? ` data-tooltip="${e(label)}"` : ""}>${isOperator ? operatorLogo(label, true) : e(label)}${icon("close", 15)}</button>`;
@@ -1077,7 +1080,7 @@ function renderChips(current = filters) {
   if (focusKey) [...chips.querySelectorAll("button")].find(button =>
     (button.dataset.remove ?? button.dataset.action) === focusKey)?.focus({ preventScroll: true });
   chips.hidden = items.length === 0;
-  return items.length > 0;
+  return items.length > 0 || Boolean(current.query.trim());
 }
 
 function resultCards(results: ReturnType<typeof findFacilities>, start: number, end: number, reorderable = false,
@@ -1327,6 +1330,9 @@ function emptySearch(recovery: ReturnType<typeof directoryRecovery>, showUnconfi
       actions = `<button type="button" class="button" data-action="edit-search-filters" data-recovery-focus="filters">${icon("sliders", 17)}${tHtml("editFilters")}</button>`;
       break;
   }
+  if (recovery.kind === "coverage" && filters.query.trim()) {
+    actions = `<button class="button" data-action="clear-search">${tHtml("clearSearch")}</button>${actions}`;
+  }
   return `<div class="empty search-empty"><h2 class="empty-message">${icon("search", 22)}${tHtml(heading)}</h2>
     <div class="recovery-actions">${actions}</div></div>`;
 }
@@ -1451,6 +1457,8 @@ function renderResults(listPosition = view === "list" ? expandedListPosition() :
   const resultCount = !catalogue || waitingForLocation ? "" : guide?.spa ? spaCountLabel(locale, results.length)
     : t(results.length === 1 ? "oneResult" : "results", { count: results.length });
   if (count.textContent !== resultCount) count.textContent = resultCount;
+  const filterTotal = root.querySelector(".filter-results span");
+  if (filterTotal) filterTotal.textContent = resultCount || t("jumpToResults");
   const filtering = renderChips(guide ? { ...initialFilters(), operator: guideOperator } : filters);
   if (!catalogue) {
     target.innerHTML = `<div class="empty"><p class="empty-message" role="status">${icon(loading ? "swim" : "info", 22)}${e(t(loading ? "loading" : "failed"))}</p>${loading ? "" : `<button class="button" data-action="retry">${tHtml("retry")}</button>`}</div>`;
@@ -1863,7 +1871,7 @@ async function checkUpdates() {
 }
 
 function languageChoiceLabel(language: LanguagePreference) {
-  if (language === "auto") return `${icon("globe", 18)}<span><span lang="en">Auto</span> · ${tHtml("automatic")}</span>`;
+  if (language === "auto") return `${icon("globe", 18)}<span>${tHtml("automatic")} (${e(locale.toUpperCase())})</span>`;
   return `<img class="language-flag" src="${base}flags/${languageFlags[language]}.svg" width="24" height="18" alt=""><span lang="${e(language)}">${e(languages[language])}</span>`;
 }
 
@@ -2609,6 +2617,13 @@ document.addEventListener("click", event => {
     modalContent("spa-visit-info", t("beforeYouGo"), `<p id="spa-visit-advice">${e(spaGuideText(locale).visitAdvice)}</p>`);
     dialog.setAttribute("aria-describedby", "spa-visit-advice");
     restoreFocus = clicked;
+  }
+  if (action === "filter-results") {
+    extraOpen = false;
+    syncFilters();
+    const count = root.querySelector<HTMLElement>("#result-count");
+    count?.focus({ preventScroll: true });
+    count?.scrollIntoView({ block: "start" });
   }
   if (action === "filters") {
     extraOpen = !extraOpen;
