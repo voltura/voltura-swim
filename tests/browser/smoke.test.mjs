@@ -1337,7 +1337,12 @@ test("mobile search stays compact and filter results return focus without duplic
   await openDirectory(page);
   await page.evaluate(() => document.fonts.ready);
   assert.equal(await page.locator(".welcome-tour[open]").count(), 0);
-  assert.ok((await page.locator("#filtered-cards .card").first().boundingBox()).y < 350);
+  await page.locator(".directory .coverage-note a").first().waitFor();
+  const search = await page.getByRole("searchbox").boundingBox();
+  const firstCard = await page.locator("#filtered-cards .card").first().boundingBox();
+  assert.ok(firstCard.y - search.y < 225, "Search controls should take up less than 225px before the first result");
+  assert.ok(firstCard.y + Math.min(firstCard.height, 160) <= page.viewportSize().height,
+    "The first result should be visible without scrolling");
   await page.locator("#query").fill(poolName);
   await page.locator('[data-action="filters"]').tap();
   const results = page.locator(".filter-results");

@@ -727,5 +727,38 @@
     "url": "https://tranas.se/uppleva-och-gora/idrott-och-anlaggningar/simhallen/simskola/",
     "evidence": "Anmälan Babysim måndagar",
     "validTo": "2027-03-21"
+  },
+  "medley-centralbadet": {
+    "url": "https://www.medley.se/centralbadet/babysimskola/",
+    "medleyBusinessUnitId": 7
+  },
+  "medley-skarblackabadet": {
+    "url": "https://www.medley.se/skarblackabadet/babysimskola/",
+    "medleyBusinessUnitId": 17174
+  },
+  "medley-abybadet": {
+    "url": "https://www.medley.se/abybadet/babysimskola/",
+    "medleyBusinessUnitId": 17173
+  },
+  "medley-fjaras-simhall": {
+    "url": "https://www.medley.se/fjaras-simhall/babysimskola/",
+    "medleyBusinessUnitId": 14378
+  },
+  "medley-nacka-simhall": {
+    "url": "https://www.medley.se/nacka-simhall/babysimskola/",
+    "medleyBusinessUnitId": 11111
+  },
+  "bollnas-simhall": {
+    "url": "https://bollnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/bollnas-simhall",
+    "evidence": "Babysim 10 gånger"
+  },
+  "gammelstads-badhus": {
+    "url": "https://lulebabysim.teamdraken.se/simma-lungt/",
+    "evidence": "håller till i Gammelstads Badhus på söndagar september\\s*[-–]\\s*maj"
+  },
+  "eyrabadet": {
+    "url": "https://delfinenssimskola.se/babysim.html",
+    "evidence": "Fisken 3-11 månader babysim.{0,300}Eyrabadet tisdagar",
+    "validTo": "2026-12-31"
   }
 }

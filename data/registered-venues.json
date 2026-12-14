@@ -10879,7 +10879,16 @@
         ]
       }
     ],
-    "amenitiesPages": [{
+    "amenitiesPages": [
+        {
+          "url": "https://www.destinationsigtuna.se/sv/verksamheter/sigtuna-fritidscenter/",
+          "keys": [
+            "sauna"
+          ],
+          "evidence": {
+            "sauna": "Här finns även en barnpool, större bubbelpool samt herr- och dambastu\\."
+          }
+        },{
       "url": "https://www.destinationsigtuna.se/sv/verksamheter/sigtuna-fritidscenter/",
       "keys": ["cafe"],
       "evidence": { "cafe": "I cafét finns snacks och smörgåsar till försäljning" }
@@ -12097,7 +12106,16 @@
         { "title": "Hoppbassängen", "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/hoppbassang/" }
       ]
     },
-    "amenitiesPages": [{
+    "amenitiesPages": [
+        {
+          "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/infor-ditt-besok/",
+          "keys": [
+            "cafe"
+          ],
+          "unavailableEvidence": {
+            "cafe": "Du kan köpa enklare mat på plats via automat eller ta med egen mat och äta i cafédelen\\."
+          }
+        },{
       "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/hoppbassang/",
       "keys": ["divingTower"],
       "evidence": { "divingTower": "^Här finns svikter på \\d+ och \\d+ meter (?:och|samt) plattform på \\d+, \\d+ och \\d+ meter\\." }
@@ -41657,6 +41675,17 @@
   },
   {
     "id": "stromstads-badanstalt",
+    "amenitiesPages": [
+        {
+          "url": "https://www.stromstad-bad.se/faq/",
+          "keys": [
+            "cafe"
+          ],
+          "evidence": {
+            "cafe": "Vi säljer kaffe, the, dricka, frukt, kakor, choklad mm i receptionen\\."
+          }
+        }
+    ],
     "visitPages": [
       {
         "title": "Badblöja och föreningens banor i Strömstads simhall",
@@ -42277,6 +42306,17 @@
   },
   {
     "id": "strandvagens-varmvattenbassang",
+    "amenitiesPages": [
+        {
+          "url": "https://nybro.se/uppleva-gora/idrott-motion/sport-och-fritidsanlaggningar/badanlaggningar/varmvattenbassang/",
+          "keys": [
+            "classes"
+          ],
+          "evidence": {
+            "classes": "Skonsam träning eller vattengympa i liten grupp\\."
+          }
+        }
+    ],
     "name": "Strandvägens varmvattenbassäng",
     "municipalityCode": "0881",
     "operator": "Nybro kommun",
@@ -52558,6 +52598,17 @@
   },
   {
     "id": "vadstena-simhall",
+    "amenitiesPages": [
+        {
+          "url": "https://www.vadstena.se/den-17-oktober-oppnar-simhallen/",
+          "keys": [
+            "sauna"
+          ],
+          "evidence": {
+            "sauna": "Även bastun går att använda från och med måndag\\."
+          }
+        }
+    ],
     "name": "Vadstena simhall",
     "municipalityCode": "0584",
     "operator": "Vadstena kommun",
@@ -64934,6 +64985,17 @@
   },
   {
     "id": "nova-park-water-lounge",
+    "amenitiesPages": [
+        {
+          "url": "https://novapark.se/",
+          "keys": [
+            "sauna"
+          ],
+          "evidence": {
+            "sauna": "Här finns bland annat en sjöformad pool, jacuzzi, bastu och isbar"
+          }
+        }
+    ],
     "visitPages": [
       {
         "url": "https://novapark.se/water-lounge/for-spahelgen/spapaket/",
