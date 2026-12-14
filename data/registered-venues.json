@@ -59960,6 +59960,21 @@
           "pattern": "^Spaentrén inkluderar tillgång till hela spaområdet samt badrock, handduk och tofflor[.]",
           "text": "Badrock, handduk och tofflor ingår i dagspaentrén."
         }]
+      },
+      {
+        "url": "https://www.thedockhotel.se/paket#nyarsmiddag-jackies",
+        "linkedFrom": "https://www.thedockhotel.se/nyar-pa-the-dock-hotel",
+        "title": "Paloma på nyårsafton 2026",
+        "validTo": "2026-12-31",
+        "selector": "html[lang=sv]:has(dialog#dock-the-year-birds-eye p:contains('vi välkomnar 2027')) dialog#nyarsmiddag-jackies:has(h2:contains('Jackie’s Edition')):has(.article > p:contains('31 DECEMBER · JACKIE’S')) h2:contains('Jackie’s Edition')",
+        "requiredText": "^Nyårsmiddag\\s*[–-]\\s*Happy New Year[.] Jackie’s Edition$",
+        "rules": [
+          {
+            "selector": "html[lang=sv]:has(dialog#dock-the-year-birds-eye p:contains('vi välkomnar 2027')) dialog#nyarsmiddag-jackies:has(h2:contains('Jackie’s Edition')):has(.article > p:contains('31 DECEMBER · JACKIE’S')) .article > p:contains('Lägg till entré till Paloma Pool Club & Spa')",
+            "pattern": "^Lägg till entré till Paloma Pool Club & Spa vid bokning[.] Öppet kl[.] 12[.]00[–-]20[.]00 på nyårsafton[.]$",
+            "text": "Nyårsafton 2026: Paloma har öppet 12.00–20.00 med spaentré som tillval till Jackie’s nyårsmiddag. Fristående dagspa är inte bekräftat."
+          }
+        ]
       }
     ],
     "spaAmenityPages": [
@@ -60819,6 +60834,19 @@
     "id": "hogberga-gard-havsspa",
     "visitPages": [
       {
+        "url": "https://hogberga.se/",
+        "title": "Dagspa med helgfrukost på Högberga Gård",
+        "selector": ".wp-block-cover__inner-container:has(>h2:contains('Dag-SPA'):contains('och helgfrukost')):has(a[href*='66dad3b1-4678-454c-a9f3-ab1afd474cb3']) > .price > p",
+        "requiredText": "^625 kr pp$",
+        "rules": [
+          {
+            "selector": ".wp-block-cover__inner-container:has(>h2:contains('Dag-SPA'):contains('och helgfrukost')):has(a[href*='66dad3b1-4678-454c-a9f3-ab1afd474cb3']) > .price > p",
+            "pattern": "^625 kr pp$",
+            "text": "Dagspa med helgfrukost kostar 625 kr per person."
+          }
+        ]
+      },
+      {
         "url": "https://boka.hogberga.se/extras/db836928-23d2-4a35-afd7-47f80b8cde5f?channelid=a9fab1a0-7065-4b22-b722-fa42a73a1217",
         "title": "Villkor för fristående dagspa",
         "selector": "h1",
@@ -60837,6 +60865,7 @@
         "selector": "h1",
         "requiredText": "^Havs-SPA & livsnjutning 15 minuter från Stockholm[.]$",
         "rules": [
+          {"selector": "p.wp-block-paragraph:contains('I Paviljongen finns jacuzzi')", "pattern": "^I Paviljongen finns jacuzzi och bastu med havsutsikt, kallbad utomhus, relax, infraröd bastu samt bar[.]", "text": "Vid spaets paviljong finns kallbad utomhus."},
           {
             "selector": "p",
             "pattern": "\\bden infraröda bastun som ligger 14 trappsteg ner från den varma källan[.]$",
@@ -66034,6 +66063,10 @@
     "pools": [
       {
         "name": "Uppvärmd utomhuspool",
+        "kind": "leisure"
+      },
+      {
+        "name": "Kallpoolen i Värmekällan",
         "kind": "leisure"
       }
     ],
