@@ -6807,7 +6807,12 @@
       "url": "https://aquabarn.se/oppetbad/",
       "title": "Priser för Öppet bad",
       "heading": "Pris",
-      "prices": true
+      "prices": true,
+      "selector": ".et_pb_text_inner:has(> :header:contains(\"Pris\"))",
+      "lineBreakRows": true,
+      "requiredPriceRows": 2,
+      "priceRows": "^(?:1 vuxen \\+ 1 barn|Extra vuxen):",
+      "retainLastGoodOnFailure": true
     }
   ],
   "vattenpalatset-monsteras": [

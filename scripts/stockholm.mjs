@@ -693,6 +693,28 @@ export async function refreshStockholmHolidayActivities(section, previous, fetch
 
 export async function refreshStockholmFacilityAmenities(section, previous, fetchOfficial, trySource, checkedAt) {
   await refreshStockholmHolidayActivities(section, previous, fetchOfficial, trySource, checkedAt);
+  if (section.id === "husbybadet" && section.environment === "indoor" &&
+      section.website === city + "/trana-gymma-simma/husbybadet/" && !section.amenities.divingTower) {
+    const club = "https://www.polisensimhopp.se/start/?ID=618530";
+    const canonical = "https://polisensimhopp.web.sportadmin.se/start/?ID=618530";
+    const note = "Husbybadet har en 3-metersplattform som används vid simhopp med instruktör. Fria hopptider är inte bekräftade.";
+    const proof = await trySource(club, async () => {
+      const $ = load(await fetchOfficial(club));
+      if ($("link[rel=canonical]").attr("href") !== canonical) return false;
+      const card = $(".sa-paragraph").filter((_, node) =>
+        normal($(node).find("h2.sa-paragraph__title").text()) === "Prova på simhopp på Husbybadet!");
+      if (card.length !== 1) return false;
+      const text = normal(card.find(".sa-paragraph__body").text());
+      return text.includes("Under hösten 2026 finns vi på plats på Husbybadet.") &&
+        text.includes("Du kan hoppa från kanten, svikten och 3m plattformen!");
+    });
+    const last = previous?.amenities.divingTower;
+    if (proof || proof === undefined && last?.available === true && last.source?.url === club) {
+      section.amenities.divingTower = proof ? { available: true, source: fieldSource(club, checkedAt) } : last;
+      if (!section.visit.notes.includes(note)) section.visit.notes.push(note);
+      if (!section.visit.links.some(link => link.url === club)) section.visit.links.push({ title: "Simhopp med instruktör på Husbybadet", url: club });
+    }
+  }
   if (section.id === "nytorpsbadet" && !section.amenities.cafe) {
     const kiosk = await trySource(nytorpsbadetPark, async () => {
       const $ = load(await fetchOfficial(nytorpsbadetPark));

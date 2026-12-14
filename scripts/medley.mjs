@@ -1175,6 +1175,15 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
   if (!upcoming) {
     const facilityLines = [...visitorInfoLines($), ...visitorInfoLines(hoursPage), ...details.text];
     collectFacilityFeatures(section, $, checkedAt, facilityLines);
+    if (venue.id === "norskogsbadet" && venue.environment === "outdoor" &&
+      venue.url === medley + "/norskogsbadet/" && $("link[rel=canonical]").attr("href") === venue.url &&
+      $(".header-v2-facility-hero .feature-list li:has(> i.icon-outdoor-gym) > span[title=Utomhusgym]")
+        .toArray().some(node => normal($(node).text()) === "Utomhusgym") &&
+      !facilityLines.some(line => /^(?:utomhusgymmet|gymmet) är (?:stängt|avstängt|ur funktion)/iu.test(line))) {
+      // The physical outdoor gym is not an indoor gym or a swimming-hours programme.
+      section.amenities.gym = { available: true, source: { url: venue.url, checkedAt } };
+      section.visit.notes.push("Utomhusgym finns vid Norskogsbadet.");
+    }
     if (details.relaxHotTub && section.amenities.relaxArea?.available !== false &&
       !facilityLines.some(line => temporarilyUnavailable.exec(line)?.[1]?.toLowerCase() === "relaxavdelningen")) {
       section.amenities.relaxArea = { available: true, source: section.sources.facts };

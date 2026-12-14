@@ -60767,6 +60767,8 @@
       "valueOnly": true
     },
     "visitPages": [
+      {"url":"https://frosoparkhotel.try.be/items/67b84540597b2f997d06fd88/kvallsspa","linkedFrom":"https://frosoparkhotel.try.be/offerings/categories/68edf4c90f5127f1e205fd96/spaentr%C3%A9","title":"Kvällsspa","selector":"h1","requiredText":"^Kvällsspa$","rules":[{"selector":"body:has(span:contains(\"Lasts 2 hours\")) span.text-xl.font-medium.text-gray-800","pattern":"^SEK 295[.]00$","text":"Kvällsspa: två timmar från 295 kr. Kontrollera lediga tider och slutpris."}]},
+      {"url":"https://frosoparkhotel.try.be/items/67bd99e864ebe5b0b6085cd3/seniorfredag","linkedFrom":"https://frosoparkhotel.try.be/offerings/categories/68edf4c90f5127f1e205fd96/spaentr%C3%A9","title":"Seniorfredag","selector":"h1","requiredText":"^Seniorfredag$","rules":[{"selector":"body:has(p:contains(\"för dig som fyllt 65 år\"):contains(\"I priset ingår spaentré, frukost\"):contains(\"tillgång till gym\")) span.text-xl.font-medium.text-gray-800","pattern":"^SEK 450[.]00$","text":"Seniorfredag för gäster från 65 år: spa, frukost och gym från 450 kr."}]},
       {
         "url": "https://www.frosoparkhotel.se/spa/fornimmelser/",
         "title": "Bassängernas djup",
@@ -60799,7 +60801,8 @@
             "lineCount": 3,
             "pattern": "^Sön[–-]tor\\s*09[.]00 [–-] 21[.]00\\s*// 465 kr$",
             "text": "Julperioden 21 december–10 januari kostar ordinarie dagspa 465 kr per vuxen. Tider bokas i förväg."
-          }
+          },
+          {"selector":"html:has(head meta[property=\"article:modified_time\"][content^=\"2026-12-10T\"]) .sidebar__inner__content details:has(>summary >strong:contains(\"JUL & NYÅR 21 dec\")) > div:has(> strong:contains(\"BARN 6-12 ÅR\")) + table > tbody > tr","lineCount":3,"pattern":"^Alla dagar\\s*09[.]00 [–-] 13[.]00\\s*// 265 kr$","text":"Under julperioden 21 december–10 januari har barn 6–12 år särskilda tider 09.00–13.00 varje dag, 265 kr per barn. Förboka."}
         ]
       },
       {
@@ -71781,6 +71784,7 @@
   },
   {
     "id": "vattenkompaniet-goteborg",
+    "visitPages": [{"url":"https://aquabarn.se/oppetbad/","title":"Praktiskt inför Vattenkompaniets öppna bad","rules":[{"selector":".et_pb_text_inner:has(> :header:contains(\"Information om Vattenkompaniet\")) > p","lineCount":2,"pattern":"^Man behöver hänglås till skåpen i omklädningsrummen[.] Hänglås och armpuffar finns att köpa i receptionen på Vattenkompaniet[.]$","text":"Ta med hänglås till skåpet. Hänglås och armpuffar säljs i receptionen."},{"selector":".et_pb_text_inner:has(> :header:contains(\"Information om Vattenkompaniet\")) > p","pattern":"^Barnvagnar placeras på entréplan inne på Vattenkompaniet[.]$","text":"Barnvagnar parkeras på entréplan inne i Vattenkompaniet."},{"selector":".et_pb_text_inner:has(> :header:contains(\"Pris\")) > p","pattern":"^Alla medföljande betalar entréavgift, även om man inte badar[.]$","text":"Alla medföljande betalar entré, även de som inte badar."},{"selector":".et_pb_text_inner:has(> :header:contains(\"Pris\")) > p","pattern":"^Ni betalar i receptionen på Vattenkompaniet med kort eller swish innan badtiden börjar[.]$","text":"Betala med kort eller Swish i receptionen före badtiden."}]}],
     "name": "Vattenkompaniet",
     "operator": "Aqua Barn",
     "municipalityCode": "1480",
