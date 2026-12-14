@@ -6799,6 +6799,34 @@
             "text": "Varmvattenpasset Träna kräver ingen remiss."
           }
         ]
+      },
+      {
+        "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/",
+        "title": "Öjeby reception 14 december",
+        "validTo": "2026-12-14",
+        "selector": "main h1",
+        "requiredText": "^Öjeby Simhall$",
+        "rules": [
+          {
+            "selector": "#skiptomain li",
+            "pattern": "^Måndag 14/12 receptionen Öjeby simhall stänger 16[.]00 pga planeringdag$",
+            "text": "Receptionen stänger kl. 16.00 måndag 14 december 2026."
+          }
+        ]
+      },
+      {
+        "url": "https://www.pitea.se/invanare/fritid-kultur/pitea-simhallar/ojeby-simhall/",
+        "title": "Öjeby reception 15 december",
+        "validTo": "2026-12-15",
+        "selector": "main h1",
+        "requiredText": "^Öjeby Simhall$",
+        "rules": [
+          {
+            "selector": "#skiptomain li",
+            "pattern": "^Tisdag 15/12 receptionen Öjeby simhall stäng(?:d|t) 10[.]45[-–]13[.]00[.] Lunchsim utgår[.]$",
+            "text": "Receptionen är stängd kl. 10.45–13.00 tisdag 15 december 2026."
+          }
+        ]
       }
     ],
     "poolDetailsFormat": "pitea",
@@ -22694,6 +22722,19 @@
         "pattern": "Träningspassen leds av en instruktör på en filmad skärm",
         "text": "Kommunens vattengympa på Korsavad följer förinspelade videopass."
       }]
+    },
+    {
+      "url": "https://www.simrishamn.se/kultur/fritid-och-forening/bad/korsavads-simhall",
+      "title": "Skåp och hänglås i Korsavads simhall",
+      "selector": "main h1",
+      "requiredText": "^Korsavads simhall$",
+      "rules": [
+        {
+          "selector": "main li:contains(\"Skåpen låses med hänglås\")",
+          "pattern": "^Simhallen ansvarar inte för värdesaker[.] Skåpen låses med hänglås, som finns att köpa i receptionen[.]$",
+          "text": "Skåpen låses med hänglås. Ta med eget eller köp ett i receptionen."
+        }
+      ]
     }],
     "name": "Korsavads simhall",
     "operator": "Simrishamns kommun",
