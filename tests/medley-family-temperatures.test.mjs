@@ -89,12 +89,15 @@ test("Järfällabadet verifies exact pool measurements without changing opening 
   const hours = [{ label: "Motionssim", week: [] }];
   const refresh = async (input, prior, overview = "<main/>", checkedAt = stamp) => {
     const updated = { ...section(), hours };
+    updated.pools[0].length = 50;
     await collectFamilyPoolTemperatures(local, updated, prior, overview, fetch(input), trySource, checkedAt);
     assert.deepEqual(updated.hours, hours);
     return updated;
   };
   const reviewed = await refresh(html);
   assert.equal(reviewed.visit.notes.length, 3);
+  assert.equal(reviewed.pools[0].width, 25);
+  assert.deepEqual(reviewed.pools[0].depth, [1.2, 3.8]);
   assert.deepEqual(reviewed.sources.poolMeasurements, { url: familyUrl, checkedAt: stamp });
   assert.equal(reviewed.visit.links[0].url, familyUrl);
   const later = "2026-12-03T13:00:00Z";

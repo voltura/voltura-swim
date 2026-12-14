@@ -31336,6 +31336,24 @@
   },
   {
     "id": "furuviks-aventyrspool",
+    "visitPages": [
+      {
+        "url": "https://www.furuvik.se/parken/badet",
+        "title": "Vattenrutschbanor och badets stängning",
+        "rules": [
+          {
+            "selector": "html:has(head link[rel=canonical][href='https://www.furuvik.se/parken/badet']) main p:contains('två snabba vattenrutschbanor')",
+            "pattern": "en stor härlig pool, två snabba vattenrutschbanor, en barnpool och ett häftigt äventyrstorn[.]",
+            "text": "Äventyrsbadet har två vattenrutschbanor och en separat barnpool."
+          },
+          {
+            "selector": "html:has(head link[rel=canonical][href='https://www.furuvik.se/parken/badet']) main li:contains('vi tömmer poolen')",
+            "pattern": "^Observera att vi tömmer poolen från gäster 15 minuter innan stängning[.]$",
+            "text": "Badgäster behöver lämna vattnet 15 minuter före badets stängning."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.furuvik.se/tillganglighet",
       "accessibilityGuide": {
@@ -32894,6 +32912,11 @@
             "heading": "Om bassängen",
             "pattern": "^Bana för motionssim[.]$",
             "text": "I inomhusbassängen finns en motionsbana."
+          },
+          {
+            "selector": "main li:contains('könsneutralt')",
+            "pattern": "^Omklädningsrum [(]dam, herr och könsneutralt[)][.] Det finns basturum i varje omklädningsrum[.]$",
+            "text": "Det finns ett könsneutralt omklädningsrum med bastu."
           }
         ]
       },
@@ -77289,6 +77312,31 @@
           }
         ]
       }
+    ],
+    "photoSources": []
+  },
+  {
+    "id": "ingmarso-bastubad",
+    "name": "Ingmarsö Bastubad",
+    "operator": "Ingmarsö Gästhamn",
+    "municipalityCode": "0117",
+    "district": "Ingmarsö",
+    "address": "Ingmarsö byväg 8",
+    "location": [
+      59.4663228,
+      18.7542064
+    ],
+    "contact": {
+      "phone": "08-470 15 19"
+    },
+    "format": "ingmarsoBastubad",
+    "url": "https://ingmarsogasthamn.se/bastu/",
+    "hoursCalendarUrl": "https://www.bokadirekt.se/places/ingmarso-bastubad-38090",
+    "environment": "indoor",
+    "reservationOnly": true,
+    "pools": [],
+    "amenities": [
+      "sauna"
     ],
     "photoSources": []
   }

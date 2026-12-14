@@ -1,4 +1,5 @@
 import { collectTinnerbacksbadetVisitorRules } from "./tinnerbacksbadet-visitor-rules.mjs";
+import { collectPingvinenAccess } from "./swedish-pingvinen-access.mjs";
 import { collectTinnerbacksbadetMeet } from "./tinnerbacksbadet-meet.mjs";
 import { collectTinnerbacksbadetChristmas } from "./tinnerbacksbadet-christmas.mjs";
 import { logarangsWinterHours } from "./logarangs-winter-hours.mjs";
@@ -1710,6 +1711,9 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
           });
         }
         await collectFamilyPoolTemperatures(venue, updated.sections[0], prior?.sections[0], facts, fetchOfficial, trySource, stamp);
+        if (venue.id === "pingvinen") {
+          await collectPingvinenAccess(updated.sections[0], prior?.sections[0], hours, facts, fetchOfficial, trySource);
+        }
         if (venue.id === "sora-simhall") await collectSoraPoolTemperatures(venue, updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
         const access = officialLinks.get(venue.id);
         const reviewedAccess = Object.hasOwn(poolAccessibility, venue.id);

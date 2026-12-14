@@ -146,6 +146,11 @@ function applyJarfallabadetMeasurements(section, notes, prior, url, checkedAt) {
   if (source?.url !== url) return;
   const available = notes ?? prior.visit?.notes.filter(note => jarfallabadetMeasurementNotes.includes(note)) ?? [];
   if (!available.length) return;
+  const lap = section.pools.filter(pool => pool.kind === "lap" && pool.length === 50);
+  if (lap.length === 1) {
+    lap[0].width ??= 25;
+    lap[0].depth ??= [1.2, 3.8];
+  }
   section.sources.poolMeasurements = source;
   section.visit ??= { notes: [], links: [] };
   for (const note of available) if (!section.visit.notes.includes(note)) section.visit.notes.push(note);

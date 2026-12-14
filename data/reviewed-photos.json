@@ -1,4 +1,30 @@
 {
+  "ingmarso-bastubad": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Ingmars%C3%B6_G%C3%A4sthamn_20260715_07.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ingmars%C3%B6_G%C3%A4sthamn_20260715_07.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Salgo60",
+      "caption": "Servicehuset med bastun vid Ingmarsö gästhamn, juli 2026",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": true
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Ingmars%C3%B6_G%C3%A4sthamn_bastun_20260715_09.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ingmars%C3%B6_G%C3%A4sthamn_bastun_20260715_09.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Salgo60",
+      "caption": "Dörren till bastun från omklädningsrummet i Ingmarsö gästhamn, juli 2026",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": false
+    }
+  ],
   "medley-jarfallabadet": [
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Jarfallabadet.jpg",
