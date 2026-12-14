@@ -30421,6 +30421,34 @@
     ],
     "visitPages": [
       {
+        "url": "https://sandviken.se/kulturochfritid/idrotttraningochbad/parkbadet/infordittbesokpaparkbadet.21129.html",
+        "title": "Entré, parkering och rehabtid på Parkbadet",
+        "selector": "html:has(head link[rel=canonical][href='https://sandviken.se/kulturochfritid/idrotttraningochbad/parkbadet/infordittbesokpaparkbadet.21129.html']) h1",
+        "requiredText": "^Inför ditt besök på Parkbadet$",
+        "rules": [
+          {
+            "selector": "#svid12_37a8096316b3084215248424 p",
+            "pattern": "^I anslutning till entrén finns en ramp och dörrarna öppnas automatiskt\\.$",
+            "text": "Vid entrén finns ramp och automatiska dörrar."
+          },
+          {
+            "selector": "#svid12_37a8096316b3084215248424 p",
+            "pattern": "^Receptionsdisken är höj- och sänkbar och det finns både smalare och bredare entréspärrar för in- och utpassage\\.$",
+            "text": "Receptionsdisken är höj- och sänkbar och det finns en bredare entréspärr."
+          },
+          {
+            "selector": "#svid12_37a8096316b3084215248424 p",
+            "pattern": "^Vid Parkbadets entré finns 4 st parkeringsplatser för personer med rörelsenedsättning och särskilt parkeringstillstånd\\.$",
+            "text": "Vid entrén finns fyra parkeringsplatser för personer med särskilt parkeringstillstånd."
+          },
+          {
+            "selector": "#svid12_37a8096316b3084215248424 p",
+            "pattern": "^En kväll i veckan finns en särskild tid reserverad för personer med permanent eller tillfällig funktionsnedsättning\\. Denna tid är onsdagar kl[.] 18[.]15-19[.]00 och gäller när vi har öppet och då det inte är skollov\\. Träningstiden är dock aktuell under sommarlovet\\.$",
+            "text": "Riktat rehab-bad onsdagar kl. 18.15–19.00 är för personer med permanent eller tillfällig funktionsnedsättning. Tiden gäller när badet är öppet, även på sommarlovet men inte på övriga skollov."
+          }
+        ]
+      },
+      {
         "url": "https://sandviken.se/kulturochfritid/badplatserochbassangbad/parkbadet/simhallbassangerochaventyr.9330.html",
         "title": "Bassänger och besökstider på Parkbadet",
         "rules": [
@@ -30463,11 +30491,6 @@
             "selector": "main li",
             "pattern": "^Fredagar från klockan 15$",
             "text": "Övningsbassängen öppnar för allmänheten kl. 15.00 på ordinarie fredagar."
-          },
-          {
-            "selector": "main h3",
-            "pattern": "^Träningsbad i övningsbassängen - onsdagar 18:15-19:00$",
-            "text": "Övningsbassängens träningsbad är onsdagar kl. 18.15–19.00."
           },
           {
             "selector": "main p",
@@ -50620,6 +50643,24 @@
       }
     ],
     "visitPages": [
+      {
+        "url": "https://nordanstig.se/startsida/sidor/uppleva-och-gora/bad/bergsjo-simhall.html",
+        "title": "Bassängkapacitet och hjärtstartare i Bergsjö simhall",
+        "selector": "html:has(head link[rel=canonical][href='/startsida/sidor/uppleva-och-gora/bad/bergsjo-simhall.html']) h1",
+        "requiredText": "^Bergsjö simhall$",
+        "rules": [
+          {
+            "selector": "#svid12_3fd03eb519319a5364483d2a p",
+            "pattern": "^Hjärtstartare finns i entrén\\.$",
+            "text": "En hjärtstartare finns i entrén."
+          },
+          {
+            "selector": "#svid12_3fd03eb519319a5364483d2b li",
+            "pattern": "^Maximalt 50 personer får vistas i bassängen samtidigt\\.$",
+            "text": "Högst 50 personer får vistas i bassängen samtidigt."
+          }
+        ]
+      },
       {
         "url": "https://nordanstig.se/startsida/sidor/uppleva-och-gora/bad/bergsjo-simhall.html",
         "title": "Badregler för barn",
