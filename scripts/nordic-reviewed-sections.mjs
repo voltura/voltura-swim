@@ -1,3 +1,4 @@
+import { fenceKildeskovVisitorReview } from "./kildeskovshallen-visitor-facts.mjs";
 import { createHash } from "node:crypto";
 import { validateMarketCatalogue } from "./market-catalogue.mjs";
 import { icelandPools } from "./iceland-pool-hours-registry.mjs";
@@ -211,7 +212,7 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
   for (const facility of candidate.facilities) for (const section of facility.sections) {
     if (candidate.market === "dk" && facility.id === aarsId && !isAarsSuccessor(facility)) continue;
     const reviewedEntry = sections.get(section.id);
-    const reviewed = reviewedEntry?.section;
+    const reviewed = fenceKildeskovVisitorReview(candidate.market, facility, section, reviewedEntry?.section, checkedAt);
     // Correct only the previously published continuous weekend row. Its proof date stays unchanged.
     if (candidate.market === "fi" && section.id === "fi-valkealatalon-rantasauna" &&
         reviewed?.hours?.length === 1 && section.sources?.hours?.checkedAt === reviewed.sources?.hours?.checkedAt &&

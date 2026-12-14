@@ -3744,7 +3744,8 @@
       "source": "https://www.kouvola.fi/vapaa-aika/liikunta/liikuntapaikat/sisaliikunta/kouvolan-uimahallit/kuusankosken-uimahalli/",
       "publisher": "Kouvola",
       "caption": "Simbassäng",
-      "cover": true
+      "cover": true,
+      "preview": "https://www.kouvola.fi/wp-content/uploads/2022/06/Kuusankosken-uimahalli-2-768x513.jpg"
     },
     {
       "url": "https://www.kouvola.fi/wp-content/uploads/2022/06/Kuusankosken-uimahalli-2048x1367.jpg",
@@ -8449,7 +8450,8 @@
       "source": "https://vitoren.com/",
       "publisher": "vitoren.com",
       "caption": "Exteriör",
-      "cover": true
+      "cover": true,
+      "preview": "https://impro.usercontent.one/appid/oneComWsb/domain/vitoren.com/media/vitoren.com/onewebmedia/DSC_0678.JPG?etag=W%2F%22b4f1ed-6586eeeb%22&sourceContentType=image%2Fjpeg&ignoreAspectRatio&resize=1226%2B817&extract=0%2B0%2B1200%2B817&quality=85"
     }
   ],
   "fi-salon-uimahalli": [
@@ -11604,7 +11606,8 @@
       "source": "https://visitlahti.fi/etusivu/ravintolat/maukkaita-tarinoita/kumpeli-spa/",
       "publisher": "visitlahti.fi",
       "caption": "Simbassäng",
-      "cover": true
+      "cover": true,
+      "preview": "https://visitlahti.fi/wp-content/uploads/2020/10/DSC_1666-546x546.jpg"
     },
     {
       "url": "https://visitlahti.fi/wp-content/uploads/2020/10/DSC_1671.jpg",
@@ -22161,7 +22164,8 @@
       "source": "https://yle.fi/a/3-8712907",
       "publisher": "Mirva Ekman / Yle",
       "caption": "Simbassängen i Uimahalli Pärske i Isokyrö (arkivbild 2016)",
-      "cover": true
+      "cover": true,
+      "preview": "https://img.img-cdn.yle.fi/crop_fill,w_1200,h_628/f_auto/13-3-8713001"
     }
   ],
   "fi-kiikoisten-rantasauna-sastamala": [

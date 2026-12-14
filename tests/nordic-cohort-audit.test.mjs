@@ -41,7 +41,8 @@ test("cohorts use local dates and app windows without turning reported source le
   assert.equal(city.byState.stale_regular,1);
   assert.equal(city.repairLeads,4);
   assert.equal(city.refreshLeads,2);
-  assert.equal(a.rows.find(r=>r.facilityId==="gate").app,"unconfirmed");
+  // The card reports the next pool opening even when the arrival window is unknown.
+  assert.equal(a.rows.find(r=>r.facilityId==="gate").app,"opens");
   assert.ok(a.rows.find(r=>r.facilityId==="dated").hasThirtyMinuteEvidence);
   assert.equal(a.rows.find(r=>r.facilityId==="tenant").ownerUrl,"https://tenant.halbooking.dk/newlook?omr=3");
   assert.equal(a.cohorts.at(-1).ownerKey,"unresolved:1");

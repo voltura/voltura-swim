@@ -47,7 +47,7 @@ export function detailedTimetable(facility: Facility, sections: Section[], now: 
 }
 
 export function statusTimetables(facility: Facility, sections: Section[], now: Date, online: boolean,
-  date = localClock(now).date): StatusTimetable[] {
+  date = localClock(now).date, displayName: (name: string) => string = name => name): StatusTimetable[] {
   return programmeEvidence(facility, sections, now, online, date)
     .flatMap(({ section, group, windows: published, checkedAt, stale }) => {
       // Do not turn a school, rehabilitation, club, or members' programme into
@@ -63,7 +63,7 @@ export function statusTimetables(facility: Facility, sections: Section[], now: D
       const windows = published.filter(interval => !interval.restricted
         && !interval.ticketSalesClosed && !interval.publicBookable && !interval.note);
       if (!windows.length) return [];
-      const scope = [...new Set([facility.sections.length > 1 ? section.name : "", group.label, basins[0]?.name].filter(Boolean))].join(" / ");
+      const scope = [...new Set([facility.sections.length > 1 ? section.name : "", group.label, basins[0]?.name].filter(Boolean).map(displayName))].join(" / ");
       // Basin-scoped programmes are not offers of generic spa admission.
       return [{ scope, needsScope: basinScoped || Boolean(group.facilityOnly) || facility.sections.length > 1, windows, access: section.reservationOnly && !basinScoped ? "booking" as const : "unconfirmed" as const,
         checkedAt, stale }];

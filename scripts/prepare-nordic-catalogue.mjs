@@ -1,3 +1,4 @@
+import { refreshRisengaEvidence, risengaEvidenceId } from "./norwegian-risenga-visitor-evidence.mjs";
 import { confirmHavsviddenHours } from "./aland-havsvidden.mjs";
 import { norwegianTariffRoute, verifyNorwegianTariff } from "./norwegian-reviewed-admission.mjs";
 import { applyIcelandTariff, icelandTariff } from "./iceland-reviewed-admission.mjs";
@@ -694,9 +695,11 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
         // errors never fall back: the next edition needs a review, not
         // a re-render. A browser failure throws into the same
         // per-venue isolation as any other failure.
+        let hallPage;
         const parsed = await tryNordicSource(`${facility.name} · ${url}`, async () => {
           const extraHtml = norwegian.extraUrl
             ? await priorPage(norwegian.extraUrl) ?? await fetchNordicSource(norwegian.extraUrl, { fetchImpl }) : undefined;
+          hallPage = extraHtml;
           try {
             const html = await priorPage(url) ?? await fetchNordicSource(url, { fetchImpl });
             return norwegian.parse(html, source, facility.id, extraHtml);
@@ -708,6 +711,13 @@ export async function refreshNordicCatalogue(snapshot, { download = sourceHtml, 
           }
         }, norwegianFailures, report);
         if (parsed === undefined) continue;
+        if (hallPage && facility.id === risengaEvidenceId) {
+          try {
+            if (await refreshRisengaEvidence(section, checkedAt, fetchImpl, hallPage)) candidate.generatedAt = checkedAt;
+          } catch (error) {
+            report("Risenga visitor timetable · " + sourceDiagnostic(error.message));
+          }
+        }
         if (parsed.closure) {
           section.closure = parsed.closure;
           section.sources = { ...section.sources, status: source };

@@ -65,7 +65,7 @@ export const english = {
   lanes: "{count} lanes", schedulesMissing: "No official schedule is linked.",
   peak: "Usually busier", peakText: "{operator} reports more visits on evenings and weekends.",
   sources: "Official sources", checked: "Checked {date}", photos: "Photos", photoBy: "Photo source",
-  sourceOriginal: "Show Swedish source text",
+  sourceOriginal: "Show original text",
   sourceTranslation: "Some operator text is translated automatically. The official links have the published wording.",
   photoError: "This photo could not be loaded.", original: "Open original", previous: "Previous", next: "Next",
   fullscreenPhoto: "Open fullscreen photo", exitFullscreenPhoto: "Exit fullscreen photo",
