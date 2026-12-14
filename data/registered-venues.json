@@ -40882,6 +40882,21 @@
             "heading": "Erbjuder ni gratis inträde för ledsagare?",
             "pattern": "^Vid ledsagning köps ordinarie biljett och en barnbiljett \\(så blir de kostnadsfritt för ledsagaren\\)\\. Vid betalning i entrékassan hjälper personalen till\\. Tag med intyg från sjukvården, skola eller assistentbolag och visa upp detta i entrékassan\\.$",
             "text": "En ledsagare går in gratis med intyg från sjukvården, skolan eller assistansbolaget. Visa intyget i entrékassan, där personalen hjälper till med biljetten."
+          },
+          {
+            "heading": "Kan jag boka biljetter till barn under 12 år separat?",
+            "pattern": "^Nej, det går endast att boka biljetter till barn under 12 år i samband med köp av biljett till person över 18 år[.]$",
+            "text": "Barn under 12 år kan bara bokas online tillsammans med en biljett för någon över 18 år."
+          },
+          {
+            "heading": "Får hunden följa med in?",
+            "pattern": "^Nej[.] Endast servicehundar får följa med in på badet[.]$",
+            "text": "Endast servicehundar får följa med in på badet."
+          },
+          {
+            "heading": "Får man bada med badblöja?",
+            "pattern": "^Ja det är tillåtet att använda badblöja i våra bassänger[.]$",
+            "text": "Badblöja är tillåten i bassängerna."
           }
         ]
       },

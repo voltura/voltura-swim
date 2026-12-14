@@ -69,3 +69,40 @@ test("Ronneby uses the municipal cashier cutoff while Kallinge remains restricte
   assert.deepEqual(updated.week[4], [{ start: 900, end: 1140 }]);
   assert.equal(updated.source.checkedAt, laterCheck);
 });
+
+test("Brunnsbad FAQ does not turn online family ticketing into facility hours or a blanket booking rule", async () => {
+  const venue = venues.find(v => v.id === "brunnsbadet");
+  const { url, rules } = venue.visitPages.find(page => page.title.startsWith("Ledsagarintyg"));
+  const parts = [
+    ["Kan jag boka biljetter till barn under 12 år separat?", "Nej, det går endast att boka biljetter till barn under 12 år i samband med köp av biljett till person över 18 år."],
+    ["Får hunden följa med in?", "Nej. Endast servicehundar får följa med in på badet."],
+    ["Får man bada med badblöja?", "Ja det är tillåtet att använda badblöja i våra bassänger."],
+  ];
+  const render = headings => "<main>" + parts.map(([heading, answer]) =>
+    "<h2>" + (headings ? heading : "Annan fråga") + "</h2><p>" + answer + "</p>").join("") + "</main>";
+  const date = "2026-12-14";
+  const run = async (faq, previous) => {
+    const facilities = await importRegistered(async requested => {
+      if (requested === url && faq !== undefined) return faq;
+      if (requested === venue.hoursUrl) return "<main><p>Brunnsbadet är stängt för säsongen</p></main>";
+      if (requested === venue.url) return "<main><h1>Brunnsbadet</h1></main>";
+      throw Error("Source unavailable");
+    }, async (label, read) => {
+      if (![url, venue.hoursUrl, venue.url, venue.name].includes(label)) return;
+      try { return await read(); } catch { return undefined; }
+    }, previous, date + "T08:30:00Z", date);
+    return { facilities: facilities.filter(v => v.id === venue.id) };
+  };
+  const section = results => results.facilities[0].sections[0];
+  const found = await run(render(true));
+  const checked = section(found);
+  const outage = section(await run(undefined, found));
+  const changed = section(await run(render(false), found));
+  for (const { text } of rules.slice(1)) {
+    assert.ok(checked.visit.notes.includes(text), text);
+    assert.ok(outage.visit.notes.includes(text), text);
+    assert.ok(!changed.visit.notes.includes(text), text);
+  }
+  assert.deepEqual(outage.hours, checked.hours);
+  assert.deepEqual(changed.hours, checked.hours);
+});
