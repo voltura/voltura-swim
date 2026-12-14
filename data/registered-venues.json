@@ -65535,6 +65535,20 @@
             "text": "Stora utomhuspoolen är 120 cm djup. Bredvid finns en separat plaskpool för små barn."
           }
         ]
+      },
+      {
+        "url": "https://www.vann.se/allmanna-villkor/",
+        "title": "Underhåll i VANNs inomhusspa",
+        "validTo": "2026-12-22",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.vann.se/allmanna-villkor/\"]) h1",
+        "requiredText": "^Gästinformation$",
+        "rules": [
+          {
+            "selector": "#spavillkor .wpb_wrapper p:has(span[data-olk-copy-source=\"MessageBody\"])",
+            "pattern": "^Måndag 14/12 [–-] Tisdag 22/12 är spa stängt för årligt underhållsarbete[.] Våra varma utomhuspooler, VANN Trädgård samt Fjordbastun är under denna period öppna som vanligt[.]$",
+            "text": "VANNs inomhusspa är stängt för underhåll 14–22 december 2026. De varma utomhuspoolerna, VANN Trädgård och Fjordbastun är öppna som vanligt enligt hotellet. Kontrollera tillträde vid bokning."
+          }
+        ]
       }
     ],
     "poolTemperatures": {
