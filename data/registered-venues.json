@@ -27263,6 +27263,20 @@
             "text": "Torsdagar september–april: minst 34 °C i stora poolen och barnpoolen."
           }
         ]
+      },
+      {
+        "url": "https://www.enabadet.se/oppettider/",
+        "title": "Bastuns tider på Enåbadet",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.enabadet.se/oppettider/\"]) h3:contains(\"Bastun är igång följande tider\")",
+        "requiredText": "^Bastun är igång följande tider:$",
+        "rules": [
+          {
+            "selector": "h3:contains(\"Bastun är igång följande tider\") ~ p",
+            "lineCount": 7,
+            "pattern": "^Måndag: 10:30 [-–] 17:30 Tisdag: 10:30 [-–] 19:30 Onsdag: 10:30 [-–] 19:30 Torsdag: 10:30 [-–] 19:30 Fredag: 10:30 [-–] 17:30 Lördag: 10:30 [-–] 15:30 Söndag: 10:30 [-–] 15:30$",
+            "text": "Bastuns driftstider: mån och fre 10.30–17.30, tis–tors 10.30–19.30, lör–sön 10.30–15.30. Badets egna entrétider och tillträdesregler gäller."
+          }
+        ]
       }
     ]
   },
@@ -60120,6 +60134,34 @@
             "selector": "main h3:contains('Familjeperioder')",
             "pattern": "^Familjeperioder 20\\d{2}$",
             "text": "Selma Spa publicerar särskilda tider för familjer. Se kalendern för aktuella datum och villkor."
+          }
+        ]
+      },
+      {
+        "url": "https://selmaspa.se/paket/dagspa-med-frukost-familj/",
+        "title": "Selma Spa: familjepaket med frukost",
+        "selector": "html:has(head link[rel=canonical][href=\"https://selmaspa.se/paket/dagspa-med-frukost-familj/\"]) main h1",
+        "requiredText": "^Dagspa med frukost [-–] familj$",
+        "rules": [
+          {
+            "selector": "main li:contains(\"Tillgång till vårt spa- och wellnessområde\"), main li:contains(\"Bokningsbart för sällskap med barn\"), main h5:contains(\"SEK per vuxen\")",
+            "lineCount": 3,
+            "pattern": "^Tillgång till vårt spa- och wellnessområde 09:00[-–]13:00[.] Bokningsbart för sällskap med barn [(]2[-–]12 år[)][.] 549 SEK per vuxen och 349 SEK per barn$",
+            "text": "Familjedagspa med frukost: spa 09.00–13.00 på bokningsbara datum för sällskap med barn 2–12 år. 549 kr per vuxen och 349 kr per barn."
+          }
+        ]
+      },
+      {
+        "url": "https://selmaspa.se/paket/dagspa-med-lunch-familj/",
+        "title": "Selma Spa: familjepaket med lunch",
+        "selector": "html:has(head link[rel=canonical][href=\"https://selmaspa.se/paket/dagspa-med-lunch-familj/\"]) main h1",
+        "requiredText": "^Dagspa med lunch [-–] familj$",
+        "rules": [
+          {
+            "selector": "main li:contains(\"Tillgång till vårt spa- och wellnessområde\"), main li:contains(\"Bokningsbart för sällskap med barn\"), main h5:contains(\"SEK per vuxen\")",
+            "lineCount": 3,
+            "pattern": "^Tillgång till vårt spa- och wellnessområde 11:00[-–]15:00[.] Bokningsbart för sällskap med barn [(]2[-–]12 år[)][.] 599 SEK per vuxen och 399 SEK per barn$",
+            "text": "Familjedagspa med lunch: spa 11.00–15.00 på bokningsbara datum för sällskap med barn 2–12 år. 599 kr per vuxen och 399 kr per barn."
           }
         ]
       }
