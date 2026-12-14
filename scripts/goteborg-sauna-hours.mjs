@@ -82,13 +82,26 @@ export async function collectGoteborgSauna(section, previous, id, today, stamp, 
     return readCalendar(await fetchOfficial(service + "calendar?" + query, "json"), today);
   });
   const closureNote = text => text.startsWith(closedPrefix);
-  if (!result && !priorEntry && !section.schedules) return;
+  // An all-closed calendar has no schedule windows. Capture its dates before
+  // mutating a section that can also be the last-good input.
+  const priorNotes = previous?.visit?.notes?.filter(closureNote) ?? [];
+  const retained = priorNotes.flatMap(note => {
+    const dates = note.slice(closedPrefix.length).trim().replace(/\.$/u,"").split(", ");
+    const active = dates.filter(date => {
+      if (/^\d{4}-\d{2}-\d{2}$/u.test(date)) return date >= today && date <= addDays(today, days - 1);
+      // Older editions use day/month. Only accept dates in the current horizon.
+      return Array.from({length:days},(_,i)=>addDays(today,i)).some(d =>
+        date === Number(d.slice(8)) + "/" + Number(d.slice(5,7)));
+    });
+    return active.length ? [closedPrefix + " " + active.join(", ") + "."] : [];
+  });
+  if (!result && !priorEntry && !section.schedules && !priorNotes.length) return;
   section.schedules = (section.schedules ?? []).filter(item => item.title !== title || item.url !== url);
   if (section.visit) section.visit.notes = (section.visit.notes ?? []).filter(note => !closureNote(note));
-  if (!result && priorEntry) {
-    section.schedules.push(priorEntry);
+  if (!result && (priorEntry || retained.length)) {
+    if (priorEntry) section.schedules.push(priorEntry);
     section.visit ??= { notes: [], links: [] };
-    section.visit.notes.push(...previous.visit?.notes?.filter(closureNote) ?? []);
+    section.visit.notes.push(...retained);
     return;
   }
   if (!result) return;
@@ -97,6 +110,6 @@ export async function collectGoteborgSauna(section, previous, id, today, stamp, 
   if (result.closed.length) {
     section.visit ??= { notes: [], links: [] };
     section.visit.notes.push(closedPrefix + " " + result.closed
-      .map(date => Number(date.slice(8)) + "/" + Number(date.slice(5, 7))).join(", ") + ".");
+      .map(date => !result.windows.length ? date : Number(date.slice(8)) + "/" + Number(date.slice(5, 7))).join(", ") + ".");
   }
 }

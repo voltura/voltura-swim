@@ -910,4 +910,3 @@ export function poolLabel(name: string, locale: Language, source: Language) {
     return terms[part as keyof typeof terms][column[locale]];
   }).join(" · ");
 }
-
