@@ -57,7 +57,9 @@ const exactCredits = {
   "no-holmen-svommehall": ["Far min", "Simhallen och de gröna ytorna utanför (2022-06-21)", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
   "no-fron-badeland": ["Jan-Tore Egge", "Fron Badelands skyltade fasad vintertid (2016-03-25)", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
 };
-const markets = [["is", 3], ["fi", 8], ["dk", 3], ["no", 4]];
+// The FI seed already integrated all eight secondary images (2026-12-12), so
+// applying the reviewed photos adds none there; the other seeds have not.
+const markets = [["is", 3, 3], ["fi", 8, 0], ["dk", 3, 3], ["no", 4, 4]];
 const context = { now: new Date("2026-12-11T08:00:00Z"), online: true, units: "metric", locale: "en", t: key => key };
 function verify(catalogue) {
   const fixtures = catalogue.facilities.filter(facility => Object.hasOwn(subjects, facility.id));
@@ -73,12 +75,30 @@ function verify(catalogue) {
       const { publisher, caption, license } = target;
       assert.deepEqual([publisher, caption, license.name, license.url], exactCredits[section.id], section.id);
     } else assert.match(target.caption, /\(\d{4}-\d\d-\d\d\)$/u);
-    assert.ok(old.photos.some(photo => photo.cover), section.id);
+    // The designated cover is the reviewed cover:true photo, or the seed's
+    // existing cover where the reviewed list does not designate one. It is
+    // never the secondary licensed image. The FI seed integration stripped
+    // cover flags (all cover:false), so applying must restore exactly this
+    // cover rather than leaving the venue without a card thumbnail.
+    const primary = reviewed[section.id].find(photo => photo.cover === true) ??
+      old.photos.find(photo => photo.cover);
+    assert.ok(primary, section.id);
+    assert.notEqual(primary.url, target.url, section.id);
+    const oldPrimary = old.photos.find(photo => photo.url === primary.url);
+    assert.ok(oldPrimary, section.id);
     const expectedAdditions = Number(!old.photos.some(photo => photo.url === target.url));
-    assert.equal(applyReviewedPhotos([facility]), expectedAdditions);
+    assert.equal(applyReviewedPhotos([facility]), expectedAdditions || (oldPrimary.cover ? 0 : 1), section.id);
     additions += expectedAdditions;
-    assert.deepEqual(section.photos, expectedAdditions ? [...old.photos, target] : old.photos);
-    assert.equal(facilityThumbnails([facility]).get(section.id)?.url, facilityThumbnails([baseline[i]]).get(old.id)?.url);
+    assert.deepEqual(section.photos, [
+      ...old.photos.map(photo => photo.url === primary.url ? { ...photo, cover: true }
+        : photo.cover ? { ...photo, cover: false } : photo),
+      ...(expectedAdditions ? [target] : []),
+    ], section.id);
+    assert.deepEqual(section.photos.filter(photo => photo.cover).map(photo => photo.url),
+      [primary.url], section.id);
+    assert.ok([undefined, primary.url].includes(
+      facilityThumbnails([baseline[i]]).get(old.id)?.url), section.id);
+    assert.equal(facilityThumbnails([facility]).get(section.id)?.url, primary.url, section.id);
     assert.ok(isCatalogue({ ...catalogue, cardThumbnails: undefined, facilities: [facility] }));
     const $ = load(facilityDetail(facility, [facility], "photos", context));
     const figure = $(".photo-grid figure").filter((_, node) =>
@@ -100,9 +120,9 @@ function verify(catalogue) {
 
 test("eighteen reviewed Nordic images remain secondary and render exact linked credits", () => {
   let total = 0;
-  for (const [market, count] of markets) {
+  for (const [market, count, expectedAdditions] of markets) {
     const snapshot = JSON.parse(readFileSync(new URL("../public/pilots/" + market + "/catalog.v1.json", import.meta.url), "utf8"));
-    assert.deepEqual(verify(snapshot), { venues: count, additions: count });
+    assert.deepEqual(verify(snapshot), { venues: count, additions: expectedAdditions });
     total += count;
   }
   assert.equal(total, Object.keys(subjects).length);

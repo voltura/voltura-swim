@@ -8,7 +8,8 @@ const main = (proof, absent) => page(undefined, undefined, proof, absent);
 
 const pages = new Map([
   ["fi-xo-center-spa", [
-    main({ sauna: "höyrysauna ja perinteinen sauna", hotTub: "Spa-osastollamme on pore-ja kylmäaltaat" },
+    main({ sauna: "höyrysauna ja perinteinen sauna", hotTub: "Spa-osastollamme on pore- ja kylmäaltaat",
+      relaxArea: "pore- ja kylmäaltaat sekä höyrysauna" },
       { babysim: "Spa osasto K-18" }),
     page("https://xocenter.fi/palvelut/kuntosali/", "Kuntosali - XO Center", { gym: "Tilavalla kuntosalillamme on kokoa 323 m²" }),
     page("https://xocenter.fi/ravintola/", "Ravintola - XO Center", { cafe: "Rennossa ja viihtyisässä ravintolassamme on 90 asiakaspaikkaa." })
@@ -21,6 +22,7 @@ const pages = new Map([
     page(...flamingoSpa, { sauna: "Myös Vesipuiston sauna, altaat sekä vesiliukumäet ovat käytettävissä." }),
     page("https://www.flamingospa.fi/tutustu-kylpylaan/vesipuisto/", "Vesipuisto - Flamingo - Suomen suosituin Vesipuisto & Spa.", {
       divingTower: "hypitään hyppytornista altaaseen", hotTub: "Nauti porealtaiden kuohuista ja uiskentele lämpimissä altaissamme.",
+      relaxArea: "Rentoudu Vesipuiston porealtaissa",
       cafe: "tarjoilee allasravintola Flamingo Beach Bistro herkullisia makuja" }),
     page("https://www.flamingospa.fi/ryhmaliikunnat/", "Ryhmäliikunnat - Flamingo Spa", {
       classes: "Aamun lempeä vesijumppa järjestetään tiistaisin klo" })
@@ -44,6 +46,7 @@ const pages = new Map([
   ["fi-majvik-pools-sauna", [
     page("https://majvik.fi/en/spa/", "Majvik Pools & Sauna - Majvik", {
       sauna: "not to mention first-class sauna facilities", hotTub: "a large swimming pool, a jacuzzi and a cold pool",
+      relaxArea: "a large swimming pool, a jacuzzi and a cold pool",
       cafe: "A high-quality pool bar ensures coziness",
       classes: "You can also easily have a water gym moment in the pool" }),
     page("https://majvik.fi/en/services/", "SERVICES - Majvik", { gym: "an outdoor volleyball court, outdoor games and a gym." })
@@ -61,7 +64,7 @@ const pages = new Map([
 ["fi-kunnonlahde-uimahalli", [
   main({ sauna: "Kuntosali, sauna ja uinti nyt pakettina", hotTub: "Porealtaassa, hieronta-altaassa",
     gym: "Kuntosali on avoinna yleisölle joka päivä",
-    classes: "Virtuaalivesijumppari Ison altaan reunalla on näyttö",
+    classes: "Ohjattua liikuntaa",
     relaxArea: "Porealtaassa, hieronta-altaassa ja hierovien suihkujen alla voi rentoutua" }),
   page("https://www.kunnonlahde.fi/ravintolapalvelut/", "Ravintolapalvelut - Kunnonlähde",
     { cafe: "Kahviomme palvelee joka päivä aamusta iltaan" })
@@ -104,7 +107,7 @@ const pages = new Map([
   ]],
 ["fi-tampereen-kehraamon-kylpyla", [
   main({ sauna: "Perinteinen suomalainen sauna ja höyrysauna suihkutilojen yhteydessä",
-    hotTub: "rentoudu porealtaassa", classes: "osallistu vesijumppaan",
+    hotTub: "rentoudu porealtaassa", relaxArea: "Vesihierontapisteitä", classes: "osallistu vesijumppaan",
     babysim: "Kylpylässä järjestetään vauvauintia",
     accessible: "Pääaltaaseen on esteetön pääsy luiskaa pitkin ilman allashissiä" },
     { divingTower: "Uimahypyt eivät ole sallittuja" }),
@@ -124,7 +127,10 @@ const pages = new Map([
     { gym: "hyvin varusteltu kuntohuone" }),
   page("https://www.holidayclubresorts.com/fi/kylpylahotellit-resortit/vierumaki/ravintolat-ja-palvelut/",
     "Ravintolat ja palvelut | Vierumäki | Holiday Club | Holiday Club",
-    { cafe: "Tule nautiskelemaan vastapaahdetuista pavuista" })
+    { cafe: "Tule nautiskelemaan vastapaahdetuista pavuista" }),
+  page("https://www.holidayclubresorts.com/en/hotels-resorts/vierumaki/spa-and-treatments/",
+    "Vierumäki spa and indoor water park 2024 | Vierumäki | Holiday Club",
+    { accessible: "a portable lift can be requested from the reception" })
 ]],
 ["fi-kylpylahotelli-rauhalahti", [
   main({ classes: "Kaikille kylpylän asiakkaille avoin vesijumppa",
@@ -162,7 +168,7 @@ const pages = new Map([
       hotTub: "porealtaasta sekä lastenaltaasta",
       cafe: "Allasbaari palvelee", relaxArea: "kuntoutus-ja viihdealtaasta" }),
     page("https://tahkospa.fi/kuntosali/", "Kaikille avoin kuntosali Tahkolla",
-      { gym: "Kaikille avoin Tahko Gym" })
+      { gym: "Tahkon alueen suurin kuntosali sijaitsee Tahko Spassa" })
   ]],
 ["fi-imatran-kylpyla", [
   // r295: main page has no canonical; strict identity threw. canonicalOptional.
@@ -173,7 +179,10 @@ const pages = new Map([
        {}, { canonicalOptional: true }),
   page("https://www.imatrankylpyla.fi/ukk-faq", "Usein kysytyt kysymykset - Imatran Kylpylä",
     { gym: "kuntosali, omatoiminen Hydrohex-vesijumppa",
-      classes: "kuntosali, omatoiminen Hydrohex-vesijumppa" }, {}, { canonicalOptional: true })
+      classes: "kuntosali, omatoiminen Hydrohex-vesijumppa" }, {}, { canonicalOptional: true }),
+  page("https://en.imatrankylpyla.fi/accessibility", "Accessibility - Imatra Spa",
+    { accessible: "There is also a mobile pool hoist between the fitness pool and the Taikajoki area." },
+    {}, { canonicalOptional: true })
 ]],
 ["fi-hotelli-lahteen-kylpyla", [
   main({ sauna: "Höyrysauna Suomalainen sauna Elämyssauna",

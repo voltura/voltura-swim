@@ -709,3 +709,29 @@ test("Katismaa clock programme and Christmas, New Year unconfirmed",()=>{
   assert.equal(byDate["2026-12-23"],undefined);
   assert.equal(byDate["2026-12-27"],undefined);
 });
+
+test("Lenkkisauna gender programmes, programme-day holidays unconfirmed, April expiry",()=>{
+  const result = check("lenkkisauna","Liikuntapaikat - Asikkala",
+    "Lenkkisauna liikuntahallin alakerrassa lämpenee syys-huhtikuussa seuraavasti: Miehet: Tiistai ja torstai klo 16-21. Naiset: Keskiviikko 17-21. (Sauna kesätauolla toukokuu-elokuu) Liikuntahallin poikkeavat aukioloajat, loppuvuosi 2026",
+    "Tiistai ja torstai");
+  assert.deepEqual(result.hours.map(h=>h.label),["Miesten lenkkisauna","Naisten lenkkisauna"]);
+  assert.deepEqual(result.hours[0].week.map(d=>d.length),[0,1,0,1,0,0,0]);
+  assert.deepEqual(result.hours[0].week.flat(),[{start:960,end:1260},{start:960,end:1260}]);
+  assert.deepEqual(result.hours[1].week.map(d=>d.length),[0,0,1,0,0,0,0]);
+  assert.deepEqual(result.hours[1].week.flat(),[{start:1020,end:1260}]);
+  assert.ok(result.hours.every(h=>h.kind==="entry" && h.validTo==="2027-04-30"));
+  // 23.12 (women), 24.12 + 31.12 (men, hall closes 15:00 those
+  // days) and 6.1.2027 (women) are programme days with no
+  // sauna-specific confirmation; 25/26.12 and 1.1 have no shift.
+  assert.deepEqual(result.exceptions.map(e=>e.from),
+    ["2026-12-23","2026-12-24","2026-12-31","2027-01-06"]);
+  assert.ok(result.exceptions.every(e=>e.kind==="entry" && e.unconfirmed));
+  // A Christmas notice appearing on the page fails closed, and
+  // the synthetic post-April source date hits the edition cap
+  // (also covered generically by check()).
+  const route = publicAdditions.find(v=>v.id==="fi-lenkkisauna-asikkala");
+  const body = "Lenkkisauna liikuntahallin alakerrassa lämpenee syys-huhtikuussa seuraavasti: Miehet: Tiistai ja torstai klo 16-21. Naiset: Keskiviikko 17-21. (Sauna kesätauolla toukokuu-elokuu) Liikuntahallin poikkeavat aukioloajat, loppuvuosi 2026";
+  const page = text => '<title>Liikuntapaikat - Asikkala</title><link rel="canonical" href="'+route.url+'"><main>'+text+'</main>';
+  assert.throws(()=>route.parse(page(body+" Joulusauna peruttu."),{url:route.url,checkedAt},route.id),/review/);
+  assert.throws(()=>route.parse(page(body),{url:route.url,checkedAt:"2027-05-01T22:00:00Z"},route.id),/edition/);
+});

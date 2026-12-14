@@ -409,7 +409,7 @@ test("Pohjanmaa filters require visible evidence on the named pages",()=>{
 test("Häme filters set only anchored amenities and throw on identity change",()=>{
   const cases={
     "fi-riihimaen-uimahalli":["sauna","hotTub","gym","classes","babysim","divingTower","cafe","accessible","relaxArea"],
-    "fi-heinolan-uimahalli":["hotTub","gym","classes","cafe","accessible","relaxArea"],
+    "fi-heinolan-uimahalli":["sauna","hotTub","gym","classes","cafe","accessible","relaxArea"],
     "fi-orimattilan-uimahalli":["sauna","classes","accessible","cafe","relaxArea"],
     "fi-hollolan-uimahalli":["gym","classes","accessible","cafe"],
   };

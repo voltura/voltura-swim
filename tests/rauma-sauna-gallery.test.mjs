@@ -8,7 +8,7 @@ import reviewedPhotos from "../data/reviewed-photos.json" with { type: "json" };
 const seed = JSON.parse(readFileSync(new URL("../public/pilots/fi/catalog.v1.json", import.meta.url), "utf8"));
 const owner = "https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilat-ja-paikat/uimapaikat-ja-rantasaunat/";
 const wrong = "https://www.rauma.fi/wp-content/uploads/2024/06/mantereenpaan_sauna_rantaan.jpg";
-const correct = "https://www.rauma.fi/wp-content/uploads/2024/06/pitkajarvi-saunasivusta-928x575.jpg";
+const correct = "https://www.rauma.fi/wp-content/uploads/2024/06/pitkajarvi-saunasivusta.jpg";
 const ids = ["lillonkarin", "noitajarven", "pitkajarven", "tenhonperan"].map(name => "fi-" + name + "-rantasauna-rauma");
 const get = (snapshot, id) => snapshot.facilities.find(facility => facility.id === id).sections[0];
 const legacy = {url:wrong,source:owner,publisher:"rauma.fi",caption:"Previous assigned cover",cover:true};
@@ -42,11 +42,16 @@ test("Rauma four-venue gallery repair corrects only the misassigned cover and ap
   const before = ids.map(id => get(input, id).photos ?? []);
   const updated = await replay(input);
   const after = ids.map(id => get(updated, id).photos);
-  assert.deepEqual(after.map(photos => photos.length), [2,2,2,3]);
+  assert.deepEqual(after.map(photos => photos.length), [3,5,3,4]);
+  // Existing views are preserved exactly, including the designated cover
+  // integrated with the verified gallery frames.
   assert.deepEqual(after[1].slice(0, before[1].length), before[1]);
   assert.deepEqual(after[3].slice(0, before[3].length), before[3]);
+  for (const photos of after)
+    assert.equal(photos.filter(photo => photo.cover).length, 1);
   assert.deepEqual(after[2].map(p => [p.url, Boolean(p.cover)]), [
-    [correct,true], ["https://www.rauma.fi/wp-content/uploads/2024/06/pitkajarvi-laituri-928x575.jpg",false],
+    [correct,true], ["https://www.rauma.fi/wp-content/uploads/2024/06/pitkajarvi-laituri.jpg",false],
+    ["https://www.rauma.fi/wp-content/uploads/2024/06/pitkajarvisauna.jpg",false],
   ]);
   assert.equal(after[0].filter(p => p.cover).length, 1);
 });

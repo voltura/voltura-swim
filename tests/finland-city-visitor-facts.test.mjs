@@ -36,8 +36,22 @@ test("reviewed Finnish visitor notes and sourced amenities add no pools, hours, 
     assert.equal(added.sources.visit.checkedAt, checkedAt);
     assert.equal(added.visit.notes.length, 5);
     assert.ok(added.visit.notes.includes("Existing visitor note."));
-    for (const key of ["hours","exceptions","holidays","schedules","booking","pools","poolCount","photos","admission"]) assert.deepEqual(added[key],old[key],`${added.id}: ${key}`);
-    assert.deepEqual(added.sources.hours,old.sources.hours);
+    for (const key of ["exceptions","holidays","schedules","booking","pools","poolCount","photos","admission"]) assert.deepEqual(added[key],old[key],`${added.id}: ${key}`);
+    if (added.id === "fi-vesiliikuntakeskus-kaukavesi") {
+      // The reviewed seed now carries the verified 2026-12-12 Kaukavesi
+      // timetable (Yleisöuinti + Sisäänpääsy, validFrom 2026-08-10), newer
+      // than this fixture's placeholder hours, so refresh adopts exactly
+      // those seed hours; the visitor-facts overlay itself adds no hours.
+      const seed = read(review, i);
+      assert.deepEqual(added.hours, seed.hours, `${added.id}: hours`);
+      assert.deepEqual(added.hours.map(h => [h.kind, h.label, h.source.checkedAt]),
+        [["swim", "Yleisöuinti", "2026-12-12T22:48:00.000Z"],
+         ["entry", "Sisäänpääsy", "2026-12-12T22:48:00.000Z"]]);
+      assert.deepEqual(added.sources.hours, seed.sources.hours);
+    } else {
+      assert.deepEqual(added.hours, old.hours, `${added.id}: hours`);
+      assert.deepEqual(added.sources.hours, old.sources.hours);
+    }
     assert.deepEqual(added.sources.poolMeasurements,old.sources.poolMeasurements);
     assert.ok(added.visit.links.some(x => x.url.includes("/hinnasto")));
     assert.ok(added.visit.links.some(x => x.url.includes("/uimahallit/") || x.url.endsWith("/allastilat/")));
