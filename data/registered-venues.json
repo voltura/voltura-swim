@@ -4991,6 +4991,8 @@
       }
     ],
     "visitPages": [
+      {"url":"https://www.actic.se/hitta-gym/gym-i-sodertalje/stockholm-sodertalje-sydpoolen/bad/","title":"Klädskåp och badkläder på Sydpoolen","selector":".page-component-center-bath-top h1","requiredText":"^Bada & simma på Actic Sydpoolen$","rules":[{"selector":".page-component-accordion-item:has(> .page-component-accordion-header:contains('Säkerhet')) li","pattern":"^Du behöver eget hänglås med dig för att låsa","text":"Ta med eget hänglås."},{"selector":".page-component-accordion-item:has(> .page-component-accordion-header:contains('Trivsel')) li","pattern":"^Babysimsbadbyxa som sitter tätt runt både ben och mage är obligatoriskt för barn upp till 3 år[.] Notera att användningen av engångsbadblöjor inte är tillåten i vattnet","text":"Barn upp till tre år behöver tättslutande badbyxor. Engångsbadblöjor är inte tillåtna i vattnet."}]},
+      {"url":"https://www.actic.se/hitta-gym/gym-i-sodertalje/stockholm-sodertalje-sydpoolen/cafe/","title":"Mat i Sydpoolen","rules":[{"selector":"main p","pattern":"^Observera att medhavd mat inte är tillåten inne i badet[.]$","text":"Medhavd mat är inte tillåten inne i badet."}]},
       {
         "url": "https://www.actic.se/hitta-gym/gym-i-sodertalje/stockholm-sodertalje-sydpoolen/bad/",
         "title": "Säkerhetsregler på Sydpoolen",
@@ -10974,6 +10976,7 @@
   {
     "id": "hemsebadet",
     "visitPages": [
+      {"url":"https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/hemsebadet","title":"Barn och omklädning på Hemsebadet","rules":[{"selector":"main #svid12_49de620c18bcc06edc363cb li","pattern":"^Barn som ännu inte är torra ska använda återanvändbara babybadbyxor avsedda för badhusmiljö[.] Babybadbyxor finns att köpa i receptionen[.]$","text":"Barn som inte är torra ska ha återanvändbara babybadbyxor. De finns att köpa i receptionen."},{"selector":"main #svid12_49de620c18bcc06edc363cb li","pattern":"^Förutom våra traditionella dam- och herromklädningsrum erbjuder vi två könsneutrala omklädningsrum som också är anpassade för\\s*personer med funktionsvariationer[.]$","text":"Det finns två könsneutrala, tillgänglighetsanpassade omklädningsrum."}]},
       {
         "url": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/hemsebadet",
         "title": "Hänglås till skåpen",
@@ -11166,6 +11169,7 @@
   {
     "id": "kustparksbadet",
     "visitPages": [
+      {"url":"https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/lana-badkort","title":"Låna familjebadkort på biblioteket","selector":"main h1","requiredText":"^Låna badkort$","rules":[{"selector":"main p:contains('Ett familjekort som ger fri entré'), main p:contains('Ett familjekort som ger fri entré') + ul > li","lineCount":3,"pattern":"^Ett familjekort som ger fri entré till Solbergabadet, Hemsebadet och Kustparksbadet för: 2 vuxna[.] Upp till 4 barn/ungdomar under 18 år[.]$","text":"Med bibliotekets familjebadkort kan två vuxna och upp till fyra barn under 18 år bada gratis. Se bibliotekets lånevillkor."}]},
       {
         "url": "https://www.gotlandsidrottscenter.se/tr%C3%A4na/simhallen-21361321",
         "title": "Bassängerna på Kustparksbadet",
@@ -54024,6 +54028,9 @@
       }
     ],
     "visitPages": [
+      {"url":"https://slottsholmen.com/spa/","title":"Spaets utrustning och reception","selector":"html:has(head link[rel=canonical][href=\"https://slottsholmen.com/spa/\"]) main h1","requiredText":"^Spahotell Småland$","rules":[{"selector":"main .o-wysiwyg-content p:contains('Hos oss kan du njuta av swimmingpool')","pattern":"^Hos oss kan du njuta av swimmingpool, torrbastu, ångbastu, hamam, upplevelsedusch, saltrum, fotbad, loungeytor och en bar[.]$","text":"Spaet har hamam, upplevelsedusch, saltrum och fotbad."},{"selector":"main section:has(h2:contains('Öppettider & parkering')) p:contains('Receptionen är bemannad')","pattern":"^Receptionen är bemannad tisdag[-–]söndag 12:00[-–]18:00[.]$","text":"Spaets reception är bemannad tisdag–söndag 12.00–18.00. Besökstider bokas separat."}]},
+      {"url":"https://book.slottsholmen.com/en/extras/7a1df387-e0bf-4887-81d0-50633d8306d5","title":"Boka ordinarie spaentré","selector":"html:has(head link[rel=canonical][href=\"https://book.slottsholmen.com/en/extras/7a1df387-e0bf-4887-81d0-50633d8306d5\"]) h1","requiredText":"^Spaentré tisdag[-–]söndag$","rules":[{"selector":"html:has(head link[rel=canonical][href=\"https://book.slottsholmen.com/en/extras/7a1df387-e0bf-4887-81d0-50633d8306d5\"]) h1","pattern":"^Spaentré tisdag[-–]söndag$","text":"Se bokningen för exakt tid och pris för spaentré."}]},
+      {"url":"https://book.slottsholmen.com/en/extras/031355af-f281-4d06-9c57-3c72e065b306","title":"Boka Familjespa","selector":"html:has(head link[rel=canonical][href=\"https://book.slottsholmen.com/en/extras/031355af-f281-4d06-9c57-3c72e065b306\"]) h1","requiredText":"^Familjespa$","rules":[{"selector":"html:has(head link[rel=canonical][href=\"https://book.slottsholmen.com/en/extras/031355af-f281-4d06-9c57-3c72e065b306\"]) h1","pattern":"^Familjespa$","text":"Familjespa har separat bokning. Kontrollera lediga familjetider innan besöket."}]},
       {
         "url": "https://slottsholmen.com/oppettider-info/",
         "title": "Besöksinformation och tillgänglighet",
@@ -59469,6 +59476,7 @@
       }
     ],
     "spaAmenityPages": [
+      {"url":"https://www.mynewsdesk.com/se/winn-hotel-group/pressreleases/nu-slaar-portarna-upp-till-paloma-pool-club-och-spa-paa-the-dock-hotel-med-champagnepool-och-internationell-pool-club-kaensla-3457459","keys":["hotTub"],"selector":"html:has(head link[rel=canonical][href=\"https://www.mynewsdesk.com/se/winn-hotel-group/pressreleases/nu-slaar-portarna-upp-till-paloma-pool-club-och-spa-paa-the-dock-hotel-med-champagnepool-och-internationell-pool-club-kaensla-3457459\"]) main:has(h1.panel__title:contains(\"Nu slår portarna upp till Paloma Pool Club & Spa på The Dock Hotel\")) .panel__text p:contains(\"den så kallade champagnepoolen\")","evidence":{"hotTub":"^En av spaets mest unika upplevelser är den så kallade champagnepoolen, där tusentals små bubblor omsluter kroppen"}},
       {
         "url": "https://www.thedockhotel.se/spa",
         "selector": ".accordion-item:has(> .accordion-title .accordion-title-text:contains(\"Vad finns på Paloma Pool Club & Spa?\"))",

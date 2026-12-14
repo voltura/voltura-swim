@@ -693,7 +693,7 @@ export async function refreshStockholmHolidayActivities(section, previous, fetch
 
 export async function refreshStockholmFacilityAmenities(section, previous, fetchOfficial, trySource, checkedAt) {
   await refreshStockholmHolidayActivities(section, previous, fetchOfficial, trySource, checkedAt);
-  if (section.id === "husbybadet" && section.environment === "indoor" &&
+  if (section.id === "husbybadet" && section.name === "Husbybadet" && section.environment === "indoor" &&
       section.website === city + "/trana-gymma-simma/husbybadet/" && !section.amenities.divingTower) {
     const club = "https://www.polisensimhopp.se/start/?ID=618530";
     const canonical = "https://polisensimhopp.web.sportadmin.se/start/?ID=618530";

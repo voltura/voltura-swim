@@ -486,6 +486,52 @@
         "labels": "^(?:(?:Vuxna|Barn), per gång|Pensionärer, studerande - per gång)$",
         "context": "^Simhall$"
       }
+    },
+    {
+      "url": "https://arjeplog.se/wp-content/uploads/se/2026/08/taxor-och-avgifter-2026-ver-3.pdf#page=6",
+      "title": "Vattengympa med ledare 2026",
+      "prices": true,
+      "advertisedAt": "https://arjeplog.se/kommun-och-politik/ekonomi-och-budget/taxor-och-avgifter/",
+      "format": "pdf",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31",
+      "pdfTable": {
+        "page": 6,
+        "labelX": [
+          325,
+          326
+        ],
+        "amountX": [
+          555,
+          561
+        ],
+        "labels": "^Pris (?:per tillfälle|10-kort)$",
+        "context": "^Vattengympa m ledare$",
+        "count": 2
+      }
+    },
+    {
+      "url": "https://arjeplog.se/wp-content/uploads/se/2026/12/taxor-2027-sammanstallning-alla-faststallda.pdf#page=11",
+      "title": "Vattengympa med ledare 2027",
+      "prices": true,
+      "advertisedAt": "https://arjeplog.se/kommun-och-politik/ekonomi-och-budget/taxor-och-avgifter/",
+      "format": "pdf",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31",
+      "pdfTable": {
+        "page": 11,
+        "labelX": [
+          295,
+          296
+        ],
+        "amountX": [
+          515,
+          520
+        ],
+        "labels": "^Pris (?:per tillfälle|10-kort)$",
+        "context": "^Vattengympa m ledare$",
+        "count": 2
+      }
     }
   ],
   "arkelstorpsbadet": [
@@ -2361,6 +2407,15 @@
       "title": "Priser och badentré",
       "prices": true,
       "heading": "Entréavgift"
+    },
+    {
+      "url": "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/hemsebadet#h-Rabattkort",
+      "title": "Klippkort och hel-/halvårskort",
+      "prices": true,
+      "heading": "Rabattkort",
+      "priceRows": "^(?:12 bad för|Hel- eller halvårskort för)",
+      "requiredPriceRows": 5,
+      "retainLastGoodOnFailure": true
     }
   ],
   "herrljunga-sportcenter": [
@@ -3297,6 +3352,19 @@
       "prices": true,
       "priceRows": "^Entré (?:vuxna|övriga): \\d+ kr(?: \\*)?$",
       "terms": "^\\*Gäller barn, ungdom under 18 år, studerande samt pensionärer\\.$"
+    },
+    {
+      "url": "https://www.gotlandsidrottscenter.se/tr%C3%A4na/simhallen-21361321#block_container_84075934",
+      "title": "Klippkort och hel-/halvårskort",
+      "selector": "#block_container_84075934:has(strong:contains(\"Priser\"))",
+      "match": "Välkommen till Kustparksbadet.",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Rabattkort 12 ggr:|Årskort:|Halvårskort:|Familjekort:)",
+      "terms": "^\\*Gäller barn, ungdom under 18 år, studerande samt pensionärer\\.$",
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
     }
   ],
   "lagedammsbadet": [
@@ -5972,6 +6040,16 @@
       "selector": "#priser .page-component-center-open-hours-item:has(.list-item-accordion:contains(Entréavgift))",
       "rows": ".page-component-center-open-hours-info li",
       "priceRows": "^(?:Vuxen|Barn/student|Senior|Familje?entré)"
+    },
+    {
+      "url": "https://www.actic.se/hitta-gym/gym-i-sodertalje/stockholm-sodertalje-sydpoolen/bad/#:~:text=Klippkort%2010%20g%C3%A5nger%20vuxen",
+      "title": "Klippkort för tio besök på Sydpoolen",
+      "prices": true,
+      "selector": "#priser .page-component-center-open-hours-item:has(.list-item-accordion:contains(Entréavgift))",
+      "rows": ".page-component-center-open-hours-info li",
+      "priceRows": "^Klippkort 10 gånger (?:vuxen|barn) ",
+      "requiredPriceRows": 2,
+      "retainLastGoodOnFailure": true
     }
   ],
   "sysslebacksbadet": [

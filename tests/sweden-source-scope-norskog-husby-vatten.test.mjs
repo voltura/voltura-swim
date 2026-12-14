@@ -30,7 +30,7 @@ test("Norskog's exact outdoor gym proof never supplies swimming or indoor gym ho
 
 test("Husby physical diving proof does not create public jumping hours; only exact last-good on outage", async () => {
   const club = "https://www.polisensimhopp.se/start/?ID=618530";
-  const section = () => ({ id: "husbybadet", environment: "indoor", website: "https://motionera.stockholm/trana-gymma-simma/husbybadet/",
+  const section = () => ({ id: "husbybadet", name: "Husbybadet", environment: "indoor", website: "https://motionera.stockholm/trana-gymma-simma/husbybadet/",
     amenities: { sauna: { available: null } }, visit: { notes: [], links: [] }, notices: [], hours: [], exceptions: [] });
   const doc = '<link rel="canonical" href="https://polisensimhopp.web.sportadmin.se/start/?ID=618530">'
     + '<article class="sa-paragraph"><h2 class="sa-paragraph__title">Prova på simhopp på Husbybadet!</h2><div class="sa-paragraph__body">'

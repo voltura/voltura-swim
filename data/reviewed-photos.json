@@ -1,4 +1,33 @@
 {
+  "ribersborgs-kallbadhus": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Ribersborgs_kallbadhus_fr%C3%A5n_luften.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ribersborgs_kallbadhus_fr%C3%A5n_luften.jpg",
+      "publisher": "L.G.foto / Wikimedia Commons",
+      "credit": "L.G.foto",
+      "caption": "Flygfoto över Ribersborgs kallbadhus och badbryggan, augusti 2009",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false,
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Ribersborgs_kallbadhus_fr%C3%A5n_luften.jpg/960px-Ribersborgs_kallbadhus_fr%C3%A5n_luften.jpg"
+    }
+  ],
+  "simhallsbadet-malmo": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Simhallsbadet,_Malm%C3%B6.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Simhallsbadet,_Malm%C3%B6.jpg",
+      "publisher": "Jorchr / Wikimedia Commons",
+      "credit": "Jorchr",
+      "caption": "Simhallsbadets fasad i Malmö, augusti 2016",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
   "valbobadet-utomhus": [
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Valbo_-_KMB_-_16001000417424.jpg",
@@ -670,6 +699,18 @@
       "source": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Besoka-Hylliebadet/Badets-olika-delar.html",
       "publisher": "Malmö stad",
       "caption": "Relaxpoolen på Hylliebadet"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Hylliebadet,_Malm%C3%B6,_augusti_2015.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Hylliebadet,_Malm%C3%B6,_augusti_2015.jpg",
+      "publisher": "Jorchr / Wikimedia Commons",
+      "credit": "Jorchr",
+      "caption": "Hylliebadets fasad sedd från gatan, augusti 2015",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
     }
   ],
   "iggesunds-badhus": [
