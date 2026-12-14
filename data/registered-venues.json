@@ -6444,6 +6444,20 @@
           "text": "Barnpoolen är cirka 20 centimeter djup."
         }
       ]
+    },
+    {
+      "url": "https://firstcamp.se/destinationer/sommarvik-arjang/aktiviteter",
+      "title": "Bokningsbar vedbastu på Sommarvik",
+      "selector": "html:has(head link[rel=canonical][href=\"https://firstcamp.se/destinationer/sommarvik-arjang/aktiviteter\"]) h3:contains(\"Vedbastu\")",
+      "requiredText": "^Vedbastu$",
+      "rules": [
+        {
+          "selector": "li:has(h3:contains(\"Vedbastu\")) p",
+          "lineCount": 5,
+          "pattern": "^Nere vid sjön ligger vår vedeldade bastu med egen brygga[.].*som vintertid!\\s+Bokning\\s+(?:Bastun|Batun) är öppen för bokning under hela året[.] Välkommen in till oss i receptionen så hjälper vi dig att boka!$",
+          "text": "Campingen har en separat vedeldad bastu med egen brygga vid sjön. Den bokas via receptionen året runt. Fråga campingen vad som gäller för besökare som inte bor där."
+        }
+      ]
     }],
     "amenitiesPages": [{
       "url": "https://firstcamp.se/destinationer/sommarvik-arjang/restaurang",
@@ -54485,6 +54499,10 @@
           {
             "pattern": "\\bvår kallpool[.]",
             "text": "Vattensalongen har en kallpool."
+          },
+          {
+            "pattern": "Värmen omfamnar dig i vår ångbastu eller i någon av våra två torrbastur med olika temperaturer[.]$",
+            "text": "Vattensalongen har en ångbastu och två torrbastur med olika temperaturer."
           }
         ]
       },
@@ -74435,6 +74453,13 @@
   },
   {
     "id": "jarvsobaden-spa",
+    "poolTemperatures": {
+      "selector": "html:has(head link[rel=canonical][href=\"https://www.jarvsobaden.se/spa/\"]) [data-id=\"4d87f0\"] p:contains(\"Genom potatisinkastet\")",
+      "valueOnly": true,
+      "prefixes": {
+        "Kallbassäng i potatiskällaren": "Genom potatisinkastet porlar vatten från vår egna källa i Öjeberget ned i kallbadet, med en temperatur på "
+      }
+    },
     "name": "Järvsöbaden Spa",
     "operator": "Hotell Järvsöbaden",
     "municipalityCode": "2161",
@@ -74474,11 +74499,7 @@
       },
       {
         "name": "Kallbassäng i potatiskällaren",
-        "kind": "leisure",
-        "temperature": [
-          4,
-          8
-        ]
+        "kind": "leisure"
       }
     ],
     "reservationOnly": true,
