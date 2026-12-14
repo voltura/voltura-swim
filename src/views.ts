@@ -108,14 +108,20 @@ export function statusText(status: DirectoryResult["status"], ctx: ViewContext,
   if (upcoming) return t("comingSoon");
   if (!planned && needsTimetable(status) && timetables?.length) {
     if (card && timetables.length > 1) return t("timetableDetails");
-    return timetables.map(({ scope, needsScope, windows, access, checkedAt, stale }) => {
+    const groups = new Map<string, string[]>();
+    for (const { scope, needsScope, windows, access, checkedAt, stale } of timetables) {
       const hours = windows.map(window => `${time(window.start)}–${time(window.end)}`).join(", ");
       const label = scope && (!card || needsScope) ? `${scope} ${hours}` : hours;
-      if (card && localClock(new Date(checkedAt)).date === localClock(now).date) return label;
-      const note = card || stale ? checkedDate(checkedAt, ctx)
-        : access === "booking" ? t("bookingRequired") : "";
-      return note ? `${label} · ${note}` : label;
-    }).join(" / ");
+      const showCheck = card ? localClock(new Date(checkedAt)).date !== localClock(now).date : stale;
+      const check = showCheck ? checkedDate(checkedAt, ctx) : "";
+      const labels = groups.get(check) ?? [];
+      labels.push(!card && !stale && access === "booking" ? `${label} · ${t("bookingRequired")}` : label);
+      groups.set(check, labels);
+    }
+    return [...groups].map(([check, labels]) => {
+      const text = labels.join(" / ");
+      return check ? `${text} · ${check}` : text;
+    }).join(" | ");
   }
   if (filtered && status.kind === "unconfirmed" && detailed) return t("timetableNoMatch");
   if (!planned && needsTimetable(status) && detailed) {
@@ -157,6 +163,17 @@ export function statusText(status: DirectoryResult["status"], ctx: ViewContext,
   return t(status.kind === "unconfirmed" ? "unconfirmed" : "closed");
 }
 
+function groupByLabel<T>(items: T[], key: (item: T) => string) {
+  const groups = new Map<string, T[]>();
+  for (const item of items) {
+    const label = key(item);
+    const entries = groups.get(label) ?? [];
+    entries.push(item);
+    groups.set(label, entries);
+  }
+  return [...groups];
+}
+
 function programmeSummary(rows: StatusTimetable[], ctx: ViewContext) {
   const { t, locale } = ctx;
   const groups = new Map<string, { hours: string; note: string; accessNote: string; sections: Map<string, Set<string>> }>();
@@ -173,7 +190,8 @@ function programmeSummary(rows: StatusTimetable[], ctx: ViewContext) {
   }
   const entries = [...groups.values()];
   const shared = entries.length === 1;
-  const commonNote = entries.every(group => group.note === entries[0].note);
+  const byNote = groupByLabel(entries, group => group.note);
+  const commonNote = byNote.length === 1;
   const commonAccess = entries.every(group => group.accessNote === entries[0].accessNote);
   const list = new Intl.ListFormat(locale, { style: "short", type: "unit" });
   const note = (text: string) => text ? `<span class="programme-note">${e(text)}</span>` : "";
@@ -181,11 +199,13 @@ function programmeSummary(rows: StatusTimetable[], ctx: ViewContext) {
     <summary>${icon("clock", 17)}<span class="programme-line">${e(t("today"))}
       ${shared ? `<strong>${e(entries[0].hours)}</strong>` : ""}${commonNote ? note(entries[0].note) : ""}
       <span class="programme-link">${e(t("timetableDetails"))}</span></span>${icon("down", 15)}</summary>
-    ${entries.map(group => `<div class="programme-group">
-      ${shared ? "" : `<div class="programme-line"><strong>${e(group.hours)}</strong>${commonNote ? "" : note(group.note)}</div>`}
+    ${byNote.map(([label, items]) => `<div>
+    ${!commonNote && items.length > 1 ? `<div class="programme-footnote">${note(label)}</div>` : ""}
+    ${items.map(group => `<div class="programme-group">
+      ${shared ? "" : `<div class="programme-line"><strong>${e(group.hours)}</strong>${commonNote || items.length > 1 ? "" : note(group.note)}</div>`}
       ${[...group.sections].map(([section, labels]) => `<div>${section ? `<b>${e(section)}</b> ` : ""}${e(list.format(labels))}</div>`).join("")}
       ${commonAccess ? "" : note(group.accessNote)}
-    </div>`).join("")}
+    </div>`).join("")}</div>`).join("")}
     ${commonAccess && entries[0].accessNote ? `<div class="programme-footnote">${note(entries[0].accessNote)}</div>` : ""}
   </details>`;
 }
@@ -613,6 +633,26 @@ function photosView(facility: Facility, ctx: ViewContext) {
     </div></section>`;
 }
 
+// Keep each source's time, but print a shared calendar date only once per list.
+function checkedLinks<T>(items: T[], sourceOf: (item: T) => Source, render: (item: T, stamp: string) => string,
+  t: Translate, locale: Language) {
+  const groups = groupByLabel(items, item => {
+    const { checkedAt } = sourceOf(item);
+    return checkedAt ? localClock(new Date(checkedAt)).date : "";
+  });
+  return groups.map(([date, entries]) => {
+    const shared = date && entries.length > 1;
+    const heading = shared ? `<small>${e(t("checked", { date: formattedDate(date, locale) }))}</small>` : "";
+    const links = entries.map(item => {
+      const { checkedAt } = sourceOf(item);
+      const stamp = !checkedAt ? "" : shared ? formattedDate(checkedAt, locale, { timeStyle: "short" })
+        : t("checked", { date: formattedDate(checkedAt, locale, { dateStyle: "medium", timeStyle: "short" }) });
+      return render(item, stamp ? `<small>${e(stamp)}</small>` : "");
+    }).join("");
+    return `${heading}<ul class="links">${links}</ul>`;
+  }).join("");
+}
+
 function sources(facility: Facility, ctx: ViewContext) {
   const { t, locale } = ctx;
   const found = new Map<string, Source>();
@@ -627,10 +667,8 @@ function sources(facility: Facility, ctx: ViewContext) {
   return `<details class="panel sources"><summary class="detail-section-toggle">${e(t("sources"))}</summary>
     ${locale === marketInfo.language ? "" : `<p class="muted">${e(t("sourceTranslation"))}</p>
       <button class="button subtle" data-action="source-original" aria-pressed="${sourceTextIsOriginal()}">${e(t("sourceOriginal"))}</button>`}
-    <ul class="links">
-    ${[...found.values()].map(source => `<li><a href="${href(source.url)}" target="_blank" rel="noopener">${e(new URL(source.url).hostname + new URL(source.url).pathname)}</a>
-      ${source.checkedAt ? `<small>${e(t("checked", { date: formattedDate(source.checkedAt, locale, { dateStyle: "medium", timeStyle: "short" }) }))}</small>` : ""}</li>`).join("")}
-    </ul></details>`;
+    ${checkedLinks([...found.values()], source => source, (source, stamp) =>
+      `<li><a href="${href(source.url)}" target="_blank" rel="noopener">${e(new URL(source.url).hostname + new URL(source.url).pathname)}</a> ${stamp}</li>`, t, locale)}</details>`;
 }
 
 function visitInformation(sections: Section[], { t, locale, now }: ViewContext) {
@@ -651,12 +689,12 @@ function visitInformation(sections: Section[], { t, locale, now }: ViewContext) 
   if (!notes.length && !links.length && !admission.size) return "";
   return `<details class="panel"><summary class="detail-section-toggle">${e(t("beforeYouGo"))}</summary>
     ${notes.length ? `<ul class="plain-notes">${notes.map(note => `<li>${sourceSpan(note, locale, true)}</li>`).join("")}</ul>` : ""}
-    ${admission.size ? `<ul class="links">${[...admission.values()].map(({ source, areas, values }) => `<li>
+    ${checkedLinks([...admission.values()], item => item.source, ({ source, areas, values }, stamp) => `<li>
       <a href="${href(source.url)}" target="_blank" rel="noopener">${sourceSpan(source.title, locale)}</a>
       ${sections.length > 1 ? `<small> · ${e(new Intl.ListFormat(locale).format([...areas].map(name => localizedPoolLabel(name, locale).text)))}</small>` : ""}
-      <small>${e(t("checked", { date: formattedDate(source.checkedAt, locale, { dateStyle: "medium", timeStyle: "short" }) }))}</small>
+      ${stamp}
       ${values.length ? `${source.scope ? `<div class="muted">${poolSpan(source.scope, locale)}</div>` : ""}
-        <ul class="plain-notes">${values.map(value => `<li>${sourceSpan(value, locale, true)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ul>` : ""}
+        <ul class="plain-notes">${values.map(value => `<li>${sourceSpan(value, locale, true)}</li>`).join("")}</ul>` : ""}</li>`, t, locale)}
     ${links.length ? `<ul class="links">${links.map(link => {
       const title = link.title ?? ("label" in link && typeof link.label === "string" ? link.label : link.url);
       return `<li><a href="${href(link.url)}" target="_blank" rel="noopener">${sourceSpan(title, locale)}</a></li>`;

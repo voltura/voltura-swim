@@ -242,6 +242,19 @@ test("KAI Wellness points to booking without a missing-hours warning or borrowed
   assert.equal(wellness.find(".hours-grid, .interval").length, 0);
 });
 
+test("status labels share a local check date across programmes and retain distinct dates", () => {
+  const row = (scope, checkedAt, start) => ({
+    scope, checkedAt, stale: true, needsScope: true, access: "unconfirmed", windows: [{ start, end: 1230 }],
+  });
+  const lap = row("Lap pool", "2026-12-08T23:45:00Z", 360);
+  const teaching = row("Teaching pool", "2026-12-09T12:15:00Z", 420);
+  const earlier = row("Spa", "2026-12-08T21:15:00Z", 480);
+  const render = (timetables, locale = "en") => statusText({ kind: "unconfirmed" }, viewContext(locale, spaTime), { timetables });
+  assert.equal(render([lap, teaching]), "Lap pool 06:00–20:30 / Teaching pool 07:00–20:30 · Checked Dec 9");
+  assert.equal(render([lap, earlier, teaching]), render([lap, teaching]) + " | " + render([earlier]));
+  assert.equal(render([lap, teaching], "sv"), "Lap pool 06:00–20:30 / " + render([teaching], "sv"));
+});
+
 test("detail groups matching published windows once and keeps distinct hours and access separate", () => {
   const f = publishedSpaVenue();
   const [first] = f.sections;
@@ -272,6 +285,29 @@ test("detail groups matching published windows once and keeps distinct hours and
   assert.equal($(".programme-group").length, 2);
   assert.match($(".programme-group").last().text(), /10:00–12:00/);
   assert.doesNotMatch($(".programme-summary summary").text(), /06:30|10:00/);
+  const third = structuredClone(first);
+  third.id = "third";
+  third.name = "Third";
+  third.sources.hours.checkedAt = "2026-12-10T09:38:00Z";
+  f.sections.push(third);
+  $ = render();
+  assert.equal($(".detail-action .programme-summary").text().match(/Checked/g)?.length, 2);
+});
+
+test("source and admission lists share check dates but keep both links and times", () => {
+  const f = publishedSpaVenue();
+  f.sections[0].admission = ["09", "11"].map(hour => ({
+    url: "https://example.com/" + hour, title: "Admission " + hour, prices: [], terms: [],
+    checkedAt: "2026-12-11T" + hour + ":15:00Z",
+  }));
+  const $ = load(facilityDetail(f, [f], "hours", viewContext("sv", spaTime), undefined, false, undefined, undefined, "/"));
+  const lists = $('a[href="https://example.com/09"]').closest("ul.links");
+  assert.equal(lists.length, 2);
+  lists.each((_, list) => {
+    assert.equal($(list).prev("small").length, 1);
+    assert.match($(list).text(), /10:15.*12:15/s);
+    assert.equal($(list).find('a[href="https://example.com/11"]').length, 1);
+  });
 });
 
 test("fresh general spa hours are visible in Swedish and English without announcing timed access", () => {
