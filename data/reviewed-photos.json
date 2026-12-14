@@ -1,4 +1,19 @@
 {
+  "ystad-saltsjobad": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Hotell_Saltsj%C3%B6baden,_Ystad.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Hotell_Saltsj%C3%B6baden,_Ystad.jpg/960px-Hotell_Saltsj%C3%B6baden,_Ystad.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Hotell_Saltsj%C3%B6baden,_Ystad.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Jorchr",
+      "caption": "Ystad Saltsjöbads fasad och tillbyggnad, mars 2014",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
   "sydpoolen": [
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Sydpoolen,_S%C3%B6dert%C3%A4lje,_2017a.jpg",

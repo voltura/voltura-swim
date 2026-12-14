@@ -20,6 +20,7 @@ import { registeredSources } from "./registered-sources.mjs";
 import { forgetMaryhillPropertyHours, parseMaryhillDayPass } from "./maryhill-day-pass.mjs";
 import { collectOasenMemberSchedule } from "./oasen-kungsholmen-member-schedule.mjs";
 import { applyHogbyPackageWindows, collectHogbyPackageWindows, hogbyPackagePage } from "./hogby-day-spa-bookings.mjs";
+import { collectCopperhillAdultSlots } from "./copperhill-adult-day-slots.mjs";
 import { collectDuvaFamilySwim } from "./swedish-duva-family-swim.mjs";
 import { collectHagastrandBookings } from "./swedish-hagastrand-bookings.mjs";
 import { parseSkjulstabastun } from "./swedish-skjulstabastun.mjs";
@@ -20293,7 +20294,7 @@ async function refreshRegisteredVisitPages(section, prior, pages, fetchOfficial,
   }
 }
 
-export async function importRegistered(fetchOfficial, trySource, previous, stamp, today, seed, { readHogbyCalendar } = {}) {
+export async function importRegistered(fetchOfficial, trySource, previous, stamp, today, seed, { readHogbyCalendar, readCopperhillInventory } = {}) {
   // Prefer last-published evidence. The verified seed covers venues awaiting their first successful refresh.
   const old = new Map([...seed?.facilities ?? [], ...previous?.facilities ?? []].flatMap(facility => facility.sections.map(section =>
     [section.id, { ...facility, sections: [section] }])));
@@ -20908,6 +20909,12 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         applyHogbyPackageWindows(section, schedule);
         facility = { ...facility, sections: [section] };
       }
+      if (facility && venue.id === "copperhill-level-spa") {
+        const [section] = facility.sections;
+        const reviewed = await collectCopperhillAdultSlots(section, previousSection ?? section,
+          today, stamp, fetchOfficial, trySource, readCopperhillInventory);
+        facility = { ...facility, sections: [reviewed] };
+      }
       if (facility && venue.id === "kallan-hotell-spa") {
         const section = facility.sections[0];
         // Correct only the known obsolete address and pin, including during an outage.
@@ -20934,6 +20941,12 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       if (!verified && facility && venue.id === "farna-herrgard-spa" && venue.visitPages) {
         await refreshRegisteredVisitPages(facility.sections[0], previousSection, venue.visitPages, fetchOfficial, trySource, today);
+      }
+      if (!verified && facility && venue.id === "pirate-island-oland" && venue.visitPages) {
+        const [section] = facility.sections;
+        const reviewed = { ...section };
+        await refreshRegisteredVisitPages(reviewed, previousSection, venue.visitPages, fetchOfficial, trySource, today);
+        facility = { ...facility, sections: [reviewed] };
       }
       if (facility && venue.id === "hannabadet") {
         await collectHannabadetHoliday(facility.sections[0], previousSection, supplementalOpeningPage, today, fetchOfficial, trySource);

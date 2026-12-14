@@ -31106,10 +31106,10 @@
   },
   {
     "id": "pirate-island-oland",
-    "amenitiesPages": [
+    "spaAmenityPages": [
       {
         "url": "https://olandsdjurpark.com/praktisk-information/",
-        "selector": "main section.module--standard .container:has(>h2:contains('Mat')) > ul > li",
+        "selector": "main section.module--standard .container:has(>h2:contains('Mat')) > ul > li:contains('Pirate – Fastfood')",
         "keys": ["cafe"],
         "evidence": {"cafe": "^Pirate – Fastfood$"}
       }
@@ -58194,6 +58194,51 @@
   {
     "id": "ystad-saltsjobad",
     "visitPages": [
+      {
+        "url": "https://booking.ysb.se/se/extras/49f65ce1-423f-409e-9fa3-b3533f48529b",
+        "linkedFrom": "https://booking.ysb.se/se/standalone-extras",
+        "title": "Frukost och dagspa på Ystad Saltsjöbad",
+        "selector": "h1",
+        "requiredText": "^Day Pass & Breakfast$",
+        "rules": [
+          {
+            "selector": "div:has(>h1:contains('Day Pass & Breakfast'))",
+            "pattern": "^Ordinarie pris från 595 SEK/person[.].*Lido Club & Spa kl[.] 10:30 - 13:30.*Bokningsbart utvalda dagar",
+            "lineCount": 7,
+            "text": "Frukostpaket från 595 kr: spa 10.30–13.30 på utvalda datum."
+          }
+        ]
+      },
+      {
+        "url": "https://booking.ysb.se/se/extras/2de6b50a-5da4-405b-8600-8e1b995e555c",
+        "linkedFrom": "https://booking.ysb.se/se/standalone-extras",
+        "title": "Brunch och dagspa på Ystad Saltsjöbad",
+        "selector": "h1",
+        "requiredText": "^Day Pass & Brunch 09:00 - 12:30$",
+        "rules": [
+          {
+            "selector": "div:has(>h1:contains('Day Pass & Brunch'))",
+            "pattern": "^Ordinarie pris 825 SEK/person[.].*Lido Club & Spa klockan 09:00 -12:30.*Bokningsbart utvalda helger",
+            "lineCount": 7,
+            "text": "Brunchpaket 825 kr: spa 09.00–12.30 på utvalda helger."
+          }
+        ]
+      },
+      {
+        "url": "https://booking.ysb.se/se/extras/d4a52269-eb77-4ff5-b17b-906a508d65e5",
+        "linkedFrom": "https://booking.ysb.se/se/standalone-extras",
+        "title": "Bubbles & Bowls på Ystad Saltsjöbad",
+        "selector": "h1",
+        "requiredText": "^Pool Club Bubbles & Bowls 18:30 - 23:00$",
+        "rules": [
+          {
+            "selector": "div:has(>h1:contains('Pool Club Bubbles & Bowls'))",
+            "pattern": "^Ordinarie pris: 745 SEK /person.*18:30-19:00 till Lido Lounge.*Tillgång till Lido Club & Spa efter middagen och fram till kl 23:00",
+            "lineCount": 7,
+            "text": "Bubbles & Bowls kostar 745 kr. Middagsankomst 18.30–19.00, spa först efter middagen och fram till 23.00."
+          }
+        ]
+      },
       {
         "url": "https://www.ysb.se/en/lido-club-spa/",
         "title": "Varma bassänger på Lido Club & Spa",
