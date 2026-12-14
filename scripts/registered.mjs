@@ -21,6 +21,8 @@ import { forgetMaryhillPropertyHours, parseMaryhillDayPass } from "./maryhill-da
 import { collectOasenMemberSchedule } from "./oasen-kungsholmen-member-schedule.mjs";
 import { applyHogbyPackageWindows, collectHogbyPackageWindows, hogbyPackagePage } from "./hogby-day-spa-bookings.mjs";
 import { collectCopperhillAdultSlots } from "./copperhill-adult-day-slots.mjs";
+import { collectWellboxAdultSlots } from "./wellbox-adult-booking-slots.mjs";
+import { collectFrosoAdultSlots } from "./froso-native-booking-slots.mjs";
 import { collectDuvaFamilySwim } from "./swedish-duva-family-swim.mjs";
 import { collectHagastrandBookings } from "./swedish-hagastrand-bookings.mjs";
 import { parseSkjulstabastun } from "./swedish-skjulstabastun.mjs";
@@ -12659,7 +12661,11 @@ function parseLedaSummer($, _venue, source, today) {
   return publishedSummer(blocks, year, today, source);
 }
 
-function parseParydSummer($, _venue, source, today) {
+function parseParydSummer($, venue, source, today) {
+  // The club's undated week table was verified for the 2026 season only.
+  // In a new calendar year it is evidence of neither opening nor closure.
+  const year = venue.reviewedSeasonYear;
+  if (!Number.isInteger(year) || today.slice(0, 4) !== String(year)) return {};
   const rows = lines($, $(".template-text p"));
   const schedule = rows.flatMap((row, index) => {
     const heading = row.match(/^Öppettider v\s*([\d,\s–-]+):?$/iu);
@@ -12673,7 +12679,6 @@ function parseParydSummer($, _venue, source, today) {
   }).sort((a, b) => a.first - b.first);
   if (!schedule.length || schedule.some(block => block.first < 1 || block.last > 53 || block.last < block.first
     || !block.week.some(day => day.length))) throw new Error("Unrecognized Pårydsbadet summer schedule");
-  const year = Number(today.slice(0, 4));
   const jan4 = year + "-01-04";
   const weekOne = addDays(jan4, -(new Date(jan4).getUTCDay() + 6) % 7);
   const result = publishedSummer(schedule.map(({ first, last, week }) => ({
@@ -20294,7 +20299,8 @@ async function refreshRegisteredVisitPages(section, prior, pages, fetchOfficial,
   }
 }
 
-export async function importRegistered(fetchOfficial, trySource, previous, stamp, today, seed, { readHogbyCalendar, readCopperhillInventory } = {}) {
+export async function importRegistered(fetchOfficial, trySource, previous, stamp, today, seed,
+  { readHogbyCalendar, readCopperhillInventory, readWellboxSessions, readFrosoSessions } = {}) {
   // Prefer last-published evidence. The verified seed covers venues awaiting their first successful refresh.
   const old = new Map([...seed?.facilities ?? [], ...previous?.facilities ?? []].flatMap(facility => facility.sections.map(section =>
     [section.id, { ...facility, sections: [section] }])));
@@ -20465,7 +20471,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const { closure: _closure, ...section } = fallback.sections[0];
         fallback = { ...fallback, sections: [section] };
       }
-      if (fallback && ["karlsrobadet", "skepparholmen-nacka-spa", "brosarps-gastgifveri-spa", "froso-park-spa", "sundstabadet", "pepparrotsbadet", "steam-hotel-voltage-lounge", "farna-herrgard-spa", "hallstavik-badhus", "gustavsbergsbadet", "blommenhof-skogens-ro", "marholmen-spa", "hamnbadet-jubileumsparken", "forshallen", "arena-alvhogsborg"].includes(venue.id)) {
+      if (fallback && ["karlsrobadet", "skepparholmen-nacka-spa", "brosarps-gastgifveri-spa", "froso-park-spa", "sundstabadet", "pepparrotsbadet", "steam-hotel-voltage-lounge", "farna-herrgard-spa", "hallstavik-badhus", "hallstavik-utomhusbad", "gustavsbergsbadet", "blommenhof-skogens-ro", "marholmen-spa", "hamnbadet-jubileumsparken", "forshallen", "arena-alvhogsborg", "parydsbadet", "selma-city-spa-stockholm"].includes(venue.id)) {
         const section = fallback.sections[0];
         const expired = venue.visitPages?.filter(page => page.validTo && page.validTo < today) ?? [];
         if (section.visit && expired.length) {
@@ -20476,6 +20482,13 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             links: section.visit.links.filter(link => !links.has(link.title)),
           } }] };
         }
+      }
+      if (fallback && venue.id === "parydsbadet" && fallback.sections[0].visit) {
+        const [section] = fallback.sections;
+        const former = "Säsongsöppet. Enkel entré från 15 år 60 kr, barn 40 kr enligt IFK Påryd.";
+        fallback = { ...fallback, sections: [{ ...section, visit: { ...section.visit,
+          notes: section.visit.notes.map(note => note === former ? venue.visit.notes[0] : note),
+        } }] };
       }
       if (venue.format === "maryhillDayPass") fallback = forgetMaryhillPropertyHours(fallback, venue);
       const previousSection = fallback?.sections[0];
@@ -20913,6 +20926,18 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const [section] = facility.sections;
         const reviewed = await collectCopperhillAdultSlots(section, previousSection ?? section,
           today, stamp, fetchOfficial, trySource, readCopperhillInventory);
+        facility = { ...facility, sections: [reviewed] };
+      }
+      if (facility && venue.id === "the-wellbox-linkoping") {
+        const [section] = facility.sections;
+        const reviewed = await collectWellboxAdultSlots(section, previousSection ?? section,
+          today, stamp, fetchOfficial, trySource, readWellboxSessions);
+        facility = { ...facility, sections: [reviewed] };
+      }
+      if (facility && venue.id === "froso-park-spa") {
+        const [section] = facility.sections;
+        const reviewed = await collectFrosoAdultSlots(section, previousSection ?? section,
+          today, stamp, fetchOfficial, trySource, readFrosoSessions);
         facility = { ...facility, sections: [reviewed] };
       }
       if (facility && venue.id === "kallan-hotell-spa") {

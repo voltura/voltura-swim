@@ -3805,6 +3805,7 @@
     },
     "photoSources": [{
       "url": "https://www.flammabadetscamping.com/",
+      "publisher": "Flammabadets Camping",
       "images": [{
         "url": "https://static.wixstatic.com/media/b23556_1b084b3379f847aba65a3380a03bd23a~mv2.jpg",
         "preview": "https://static.wixstatic.com/media/b23556_1b084b3379f847aba65a3380a03bd23a~mv2.jpg/v1/fill/w_414,h_272,al_c,q_80/Swimming.jpg",
@@ -9175,8 +9176,59 @@
     "amenitiesPages": [{
       "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-utomhusbad/vattenfys-pa-hallstavik-utomhusbad/",
       "keys": ["classes"],
+      "validTo": "2026-08-23",
       "evidence": { "classes": "^Under veckorna .+ har vi pass:" }
+    },{
+      "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-utomhusbad/fakta-om-hallstavik-utomhusbad/",
+      "keys": ["classes"],
+      "evidence": { "classes": "^Välkommen att delta i våra ledarledda verksamheter under sommaren[.]$" }
     }],
+    "visitPages": [
+      {
+        "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-utomhusbad/oppettider-hallstavik-utomhusbad/",
+        "title": "Insläpp och stängning på Hallstavik utomhusbad",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Entré, kontantbetalning och matbeställningar stänger 30 minuter innan bassängen[.]$",
+            "text": "Insläpp, kontantbetalning och matbeställningar stänger 30 minuter före bassängen."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Kiosken stänger samtidigt som hela anläggningen låses, 30 minuter efter att bassängen stängt[.]$",
+            "text": "Kiosken och området stänger 30 minuter efter bassängen."
+          }
+        ]
+      },
+      {
+        "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-utomhusbad/oppettider-hallstavik-utomhusbad/",
+        "title": "Planerad säsongsöppning i Hallstavik",
+        "validTo": "2027-05-31",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Utomhusbadet har stängt för säsongen och öppnar igen i maj 2027[.]$",
+            "text": "Kommunen anger maj 2027 för nästa öppning, utan exakt datum."
+          }
+        ]
+      },
+      {
+        "url": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-utomhusbad/trivsel--och-sakerhetsregler-for-hallstavik-utomhusbad/",
+        "title": "Tillsyn och flexomklädningsrum vid utomhusbadet",
+        "rules": [
+          {
+            "selector": "main p, main li",
+            "pattern": "^Barn som är under 12 år och/eller ej simkunniga, ska medföljas av badande eller ombytt vuxen[.]$",
+            "text": "Barn under 12 år och barn som inte kan simma behöver en badande eller ombytt vuxen."
+          },
+          {
+            "selector": "main p",
+            "pattern": "^Flexen kan du boka vid ankomst[.]$",
+            "text": "Flexomklädningsrum kan bokas vid ankomst."
+          }
+        ]
+      }
+    ],
     "poolTemperatures": {"approximate": true, "replaceEqualParsedExact": true, "allPoolsPrefix": "Utomhusbadet i Hallstavik är öppet under sommaren och passar både barn och vuxna"},
     "supplementalPoolsUrl": "https://www.norrtalje.se/info/kultur-och-fritid/bad/badhus/hallstavik-utomhusbad/fakta-om-hallstavik-utomhusbad/",
     "name": "Hallstavik utomhusbad",
@@ -33789,6 +33841,34 @@
     "id": "gullringens-simhall",
     "visitPages": [
       {
+        "url": "https://gullringenssimhall.eu/priser",
+        "title": "Badkort och privat bassänghyra i Gullringen",
+        "selector": "html:has(head link[rel=canonical][href='https://gullringenssimhall.eu/priser']) p",
+        "requiredText": "^Rabatthäften 11 gånger$",
+        "rules": [
+          {
+            "selector": "div[class*='_contentContainer']:has(>p:contains('Rabatthäften 11 gånger')) > p",
+            "pattern": "^Bad vuxen 700 kr$",
+            "text": "Elva bad för vuxen kostar 700 kr."
+          },
+          {
+            "selector": "div[class*='_contentContainer']:has(>p:contains('Rabatthäften 11 gånger')) > p",
+            "pattern": "^Bad pensionär 650 kr$",
+            "text": "Elva bad för pensionär kostar 650 kr."
+          },
+          {
+            "selector": "div[class*='_contentContainer']:has(>p:contains('Rabatthäften 11 gånger')) > p",
+            "pattern": "^Bad barn 300 kr$",
+            "text": "Elva bad för barn kostar 300 kr."
+          },
+          {
+            "selector": "div[class*='_contentContainer']:has(>p:contains('Rabatthäften 11 gånger')) > p",
+            "pattern": "^Årskort pensionärer 1 600 kr [(]bad[)]$",
+            "text": "Årskort för bad för pensionärer kostar 1 600 kr."
+          }
+        ]
+      },
+      {
         "url": "https://gullringenssimhall.eu/om",
         "title": "Kassans och badets stängning i Gullringen",
         "selector": "html:has(head link[rel=canonical][href='https://gullringenssimhall.eu/om']) h2",
@@ -43283,11 +43363,13 @@
       "url": "https://www.svenskalag.se/ifkparyd/sida/3229/parydsbadet",
       "selector": "#contentContainer .section-content.published p:contains('vattengympan på onsdagar')",
       "keys": ["classes"],
+      "validTo": "2026-08-30",
       "evidence": { "classes": "^Missa inte vattengympan på onsdagar start V\\d+\\." }
     }],
     "visitPages": [{
       "url": "https://www.svenskalag.se/ifkparyd/sida/3229/parydsbadet",
       "title": "Vattengympa på Pårydsbadet",
+      "validTo": "2026-08-30",
       "selector": "#contentContainer .section-content.published p:contains('vattengympan på onsdagar')",
       "rules": [{
         "pattern": "^Missa inte vattengympan på onsdagar start V\\d+\\. Kl 18\\.30\\b",
@@ -43298,6 +43380,7 @@
     "operator": "IFK Påryd",
     "municipalityCode": "0880",
     "format": "datedParydSummer",
+    "reviewedSeasonYear": 2026,
     "environment": "outdoor",
     "url": "https://www.svenskalag.se/ifkparyd/sida/3229/parydsbadet",
     "contactUrl": "https://www.svenskalag.se/ifkparyd/sida/3229/parydsbadet",
@@ -43322,7 +43405,7 @@
     ],
     "visit": {
       "notes": [
-        "Säsongsöppet. Enkel entré från 15 år 60 kr, barn 40 kr enligt IFK Påryd.",
+        "Säsongsöppet. Sommaren 2026 kostade enkel entré från 15 år 60 kr och barnentré 40 kr. Se operatören för aktuella priser.",
         "När simskola pågår kan den grunda delen vara avstängd."
       ],
       "links": [
@@ -60221,9 +60304,33 @@
     "id": "selma-city-spa-stockholm",
     "visitPages": [
       {
+        "url": "https://stockholm.selmacityspa.se/nyarspaket",
+        "title": "Bokat nyårsspa på Selma City Spa",
+        "selector": "main h1, main h2, main h3",
+        "requiredText": "^Nyårsafton på Selma 2026$",
+        "validTo": "2027-01-01",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "Tillgång till pool & bastu fram till klockan 00:30[.]",
+            "text": "Vid kvällens separat bokade nyårsevenemang är pool och bastu öppna till 00.30."
+          }
+        ]
+      },
+      {
         "url": "https://stockholm.selmacityspa.se/faq",
         "title": "Vattentemperatur i takpoolen",
         "rules": [
+          {
+            "selector": "div[itemprop='text'] > p",
+            "pattern": "^4x11 m och 1[.]40 djup[.]$",
+            "text": "Takpoolen är 4 × 11 m och 1,4 m djup."
+          },
+          {
+            "selector": "div[itemprop='text'] > p",
+            "pattern": "^Uppvärmd utomhuspool, torrbastu, relaxrum, badrock, handduk, tofflor och tillgång till gymmet[.]$",
+            "text": "Spaentrén inkluderar tillgång till torrbastu."
+          },
           {
             "selector": "div[itemprop='text'] > p:contains('Sommartid, ca. 28-35 grader.')",
             "pattern": "^Poolen är uppvärmd året om[.] Sommartid, ca[.] 28[-–]35 grader[.] Vintertid 35[-–]38 grader[.]$",
@@ -61346,6 +61453,12 @@
         "evidence": {
           "classes": "Vi bjuder in till Wake up Yoga och frukost under helgerna\\."
         }
+      },
+      {
+        "url": "https://www.frosoparkhotel.se/traning/yoga/",
+        "selector": "html:has(head link[rel=canonical][href='https://www.frosoparkhotel.se/traning/yoga/']) main p:contains('är välkommen att delta i våra yogapass')",
+        "keys": ["classes"],
+        "evidence": {"classes":"även du som inte är hotellgäst är välkommen att delta i våra yogapass"}
       }
     ],
     "name": "Frösö Park Spa",
@@ -64653,6 +64766,11 @@
         "selector": "html:has(head link[rel=canonical][href=\"https://upperhouse.se/erbjudanden/dagspa/\"]) main h1",
         "requiredText": "^Dagspa$",
         "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Söndag-torsdag från 395:-/person Starttid bokas mellan kl 09[.]00-15[.]30[.]",
+            "text": "För dagspapaketet söndag–torsdag väljer man starttid mellan 09.00 och 15.30."
+          },
           {
             "selector": "html:has(head link[rel=canonical][href=\"https://upperhouse.se/erbjudanden/dagspa/\"]) main p > strong",
             "pattern": "^Söndag-torsdag från 395:-/person$",
@@ -69231,6 +69349,18 @@
             "selector": "main p:contains('Den stora bastun är gemensam')",
             "pattern": "^Den stora bastun är gemensam, men för den som önskar mer avskildhet finns en mindre bastu i damernas omklädningsrum[.]$",
             "text": "Den stora bastun är gemensam. En mindre bastu finns i damernas omklädningsrum."
+          }
+        ]
+      },
+      {
+        "url": "https://www.skytteholm.se/aktiviteter/bastu/",
+        "title": "Separat bastupaket på Skytteholm",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Pris: 495 kr/person Tillgänglig kl[.] 11–16$",
+            "lineCount": 2,
+            "text": "Bastu & Bärs kostar 495 kr per person och erbjuds inom 11.00–16.00. Bokas separat via e-post."
           }
         ]
       },

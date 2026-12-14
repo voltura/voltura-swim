@@ -242,6 +242,22 @@ export async function collectStockholmMedleyPoolFacts(venue, section, prior, fet
     } else if (prior?.sources.poolMeasurements?.url === url) {
       delete pool.length;
     }
+    const ownDepth = /^12-metersbassängen är \d(?:,\d+)?–\d(?:,\d+)? m djup[.]$/u;
+    const spans = lines?.flatMap(line => {
+      const match = /\bHär finns en 12-metersbassäng vars djup är mellan (\d{2,3}) cm till (\d(?:[,.]\d+)?) m[.]/iu.exec(line);
+      if (!match) return [];
+      const from = Number(match[1]) / 100, to = Number(match[2].replace(",", "."));
+      return from > 0 && from <= to && to <= 5
+        ? [`12-metersbassängen är ${String(from).replace(".", ",")}–${String(to).replace(".", ",")} m djup.`] : [];
+    });
+    const notes = [...new Set(spans ?? [])];
+    const note = notes.length === 1 ? notes[0] : lines === undefined && prior?.sources.poolMeasurements?.url === url
+      ? prior.visit?.notes.find(value => ownDepth.test(value)) : undefined;
+    if (note || section.visit?.notes.some(value => ownDepth.test(value))) {
+      const visit = section.visit ?? { notes: [], links: [] };
+      section.visit = { notes: [...visit.notes.filter(value => !ownDepth.test(value)), ...(note ? [note] : [])],
+        links: note && !visit.links.some(link => link.url === url) ? [...visit.links, { title: measurementLink, url }] : visit.links };
+    }
   }
 }
 

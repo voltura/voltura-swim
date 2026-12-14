@@ -3,6 +3,29 @@ import test from "node:test";
 import { parseMedley } from "../scripts/medley.mjs";
 import { collectStockholmMedleyPoolFacts, retainStockholmMedleyPoolNotes } from "../scripts/medley-stockholm-pool-facts.mjs";
 
+test("Solskiftesbadet scopes depth to the warm 12 m basin and keeps it through an outage", async () => {
+  const venue={ id:"solskiftesbadet",url:"https://www.medley.se/solskiftesbadet/" };
+  const url=venue.url+"tillganglighetsinformation-solskiftesbadet/";
+  const body=text=>'<link rel="canonical" href="'+url+'"><main><h2>Simhallen</h2><p>'+text+"</p></main>";
+  const proof="Här finns en 12-metersbassäng vars djup är mellan 90 cm till 1,5 m. I simhallen finns även en bubbelpool.";
+  const priorStamp="2026-12-14T01:28:00Z", next="2026-12-14T02:00:00Z";
+  const blank=()=>({ pools:[{kind:"teaching",name:"Varmbassängen"},{kind:"leisure",name:"Bubbelpoolen"}],
+    sources:{}, visit:{notes:[], links:[]} });
+  const safe=async(_,read)=>{try{return await read();}catch{return;}};
+  const exact=blank();
+  await collectStockholmMedleyPoolFacts(venue,exact,undefined,async()=>body(proof),safe,priorStamp);
+  assert.deepEqual(exact.visit.notes,["12-metersbassängen är 0,9–1,5 m djup."]);
+  assert.equal(exact.pools[0].length,12);
+  assert.equal(exact.pools[1].length,undefined);
+  assert.equal(exact.visit.links[0].url,url);
+  const outage=blank();
+  await collectStockholmMedleyPoolFacts(venue,outage,exact,async()=>{throw Error("offline");},safe,next);
+  assert.deepEqual(outage,exact);
+  const wrong=blank();
+  await collectStockholmMedleyPoolFacts(venue,wrong,exact,async()=>body(proof.replace("12-metersbassäng","13-metersbassäng")),safe,next);
+  assert.deepEqual(wrong.visit.notes,[]);
+});
+
 const today = "2026-12-03";
 const checkedAt = today + "T19:00:00Z";
 const home = '<script type="application/ld+json">{"geo":{"latitude":59.4,"longitude":18.1},"address":{"streetAddress":"Gatan 1"}}</script>';
