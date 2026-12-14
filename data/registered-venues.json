@@ -36999,7 +36999,7 @@
         ]
       },
       {"url":"https://gustavsvik.se/faq/","title":"Barnpooler i Gustavsviks Lost City","selector":".gvik-faq-answer p","rules":[{"pattern":"^Ja, vi har två mindre barnpooler med \\w+ rutschkanor i liten storlek","text":"Lost City har två mindre barnpooler och små vattenrutschkanor."}]},
-      {"url":"https://gustavsvik.se/motionsbad/","title":"Ordinarie motionssim på Gustavsvik","selector":"p","rules":[{"pattern":"Det finns alltid minst två längder för motionssim för allmänheten samt vanligtvis en snabbana","text":"När motionsbadet är öppet finns minst två banor för allmänhetens motionssim och vanligtvis en snabbana."}]},
+      {"url":"https://gustavsvik.se/motionsbad/","title":"Ordinarie motionssim på Gustavsvik","selector":"p","rules":[{"pattern":"Det finns alltid minst två längder för motionssim för allmänheten samt vanligtvis en snabbana","text":"När motionsbadet är öppet finns minst två banor för allmänhetens motionssim och vanligtvis en snabbana."},{"selector":"h3:contains('HOPPTORN OCH SVIKT') ~ p:contains('Vårt hopptorn består av fyra avsatser')","pattern":"^Vårt hopptorn består av fyra avsatser: 3, 5, 7,5 och 10 meter[.]$","text":"Motionsbadets hopptorn har avsatser på 3, 5, 7,5 och 10 meter. Se aktuell stängningsinformation före besök."}]},
       {
       "url": "https://gustavsvik.se/avvikelser/",
       "title": "Gustavsviks återöppning",
@@ -56376,6 +56376,7 @@
         "selector": "html:has(head link[rel=canonical][href=\"https://kostabodaarthotel.se/dagsspa/\"]) main h1",
         "requiredText": "^Dagspa i Småland på Kosta Boda Art Hotel$",
         "rules": [
+          {"selector": "main p:contains('Familjer med barn är välkomna att bada'):contains('Spaentré barn/ungdom')", "pattern": "^Spaentré barn/ungdom upp till 13 år: 250 kr$", "text": "Barnentré till dagspa kostar 250 kr."},
           {
             "selector": "html:has(head link[rel=canonical][href=\"https://kostabodaarthotel.se/dagsspa/\"]) main p",
             "lineCount": 6,

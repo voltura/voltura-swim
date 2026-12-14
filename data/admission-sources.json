@@ -2256,7 +2256,27 @@
     {
       "url": "https://ostragoinge.se/download/18.2341b7fc19bdfb93f8d80ad/1768999606242/KFS%2060%20-%20Taxa%20f%C3%B6r%20lokalhyra%20entr%C3%A9%20och%20aktivitet%20i%20kommunens%20idrotts-%20och%20fritidsanl%C3%A4ggningar%20-%20r%C3%A4tt%20version.pdf#page=2",
       "title": "Priser och badentré",
-      "format": "pdf"
+      "format": "pdf",
+      "prices": true,
+      "caption": "Dagsbiljett för vuxna (18+)",
+      "validFrom": "2026-01-01",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true,
+      "pdfTable": {
+        "page": 2,
+        "start": "Entré, friluftsbad",
+        "end": "Entré, inomhusbad",
+        "labelX": [
+          73,
+          75
+        ],
+        "amountX": [
+          357,
+          358
+        ],
+        "count": 1,
+        "labels": "^Dagsbiljett$"
+      }
     }
   ],
   "hannabadet": [
@@ -6375,7 +6395,27 @@
     {
       "url": "https://ostragoinge.se/download/18.2341b7fc19bdfb93f8d80ad/1768999606242/KFS%2060%20-%20Taxa%20f%C3%B6r%20lokalhyra%20entr%C3%A9%20och%20aktivitet%20i%20kommunens%20idrotts-%20och%20fritidsanl%C3%A4ggningar%20-%20r%C3%A4tt%20version.pdf#page=2",
       "title": "Priser och badentré",
-      "format": "pdf"
+      "format": "pdf",
+      "prices": true,
+      "caption": "Dagsbiljett för vuxna (18+)",
+      "validFrom": "2026-01-01",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true,
+      "pdfTable": {
+        "page": 2,
+        "start": "Entré, friluftsbad",
+        "end": "Entré, inomhusbad",
+        "labelX": [
+          73,
+          75
+        ],
+        "amountX": [
+          357,
+          358
+        ],
+        "count": 1,
+        "labels": "^Dagsbiljett$"
+      }
     }
   ],
   "vattenlekpark-grodis": [

@@ -1,4 +1,18 @@
 {
+  "kosta-boda-art-hotel-spa": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/010KOSTA_BODA_ART_HOTEL.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:010KOSTA_BODA_ART_HOTEL.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Bernt Fransson, Lindås",
+      "caption": "Kosta Boda Art Hotels fasad med vägvisning till spaet, juni 2014",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
   "ystad-saltsjobad": [
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Hotell_Saltsj%C3%B6baden,_Ystad.jpg",
