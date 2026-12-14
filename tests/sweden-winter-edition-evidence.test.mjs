@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { registerHooks } from "node:module";
 import { addDays, availability, hoursFor, plannedSwimWindows, weekday } from "../src/availability.ts";
+import { isCatalogue } from "../src/catalogue-schema.mjs";
 import { parseRegistered } from "../scripts/registered.mjs";
 import { load } from "cheerio";
 import { hagadalSchoolHolidayHold } from "../scripts/hagadal-christmas.mjs";
@@ -78,6 +79,7 @@ test("Örkelljunga keeps family play open without advertising 25 m lap sessions"
   try { directory = await import("../src/directory.ts"); } finally { hook.deregister(); }
   const { findFacilities, initialFilters } = directory;
   const facility = date => parseRegistered(venue, ordinary, ordinary, date, stamp(date), specials);
+  assert.ok(isCatalogue({ version: 1, directories: [], generatedAt: stamp("2026-12-22"), facilities: [facility("2026-12-22")] }));
   const plan = (date, minute, length, value = facility(date), clock = stamp(date)) => findFacilities(
     [value], { ...initialFilters(), length, plan: { date, minute, duration: 20, length } }, "availability", undefined, new Date(clock), true);
   const dec28 = facility("2026-12-28");

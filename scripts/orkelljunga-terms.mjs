@@ -6,7 +6,7 @@ import { addOverride, dateOf, lines, makeGroup, minutes, weekdays } from "./swed
 
 export const orkelljungaFormat = "orkelljungaPool";
 const specs = { label: "Bassäng", kind: "swim", poolKind: "lap", poolLength: 25 };
-const leisure = { label: "Allmänt bad under jullovet", kind: "swim", poolKind: "leisure" };
+const leisure = { label: "Allmänt bad under jullovet", kind: "swim" };
 const edition = [
   ["21-26 dec", "vecka 52", "2026-12-21", "2026-12-26"],
   ["28 dec-2 jan", "vecka 53", "2026-12-28", "2027-01-02"],
