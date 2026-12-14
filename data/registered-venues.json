@@ -60423,6 +60423,48 @@
     "id": "farna-herrgard-spa",
     "visitPages": [
       {
+        "url": "https://boka.farnaherrgard.se/sv/extras/6ac05f65-38c5-4211-b5a5-a3fa73ecd62d",
+        "linkedFrom": "https://boka.farnaherrgard.se/sv/extras",
+        "title": "Spaentré vardag",
+        "selector": "h1",
+        "requiredText": "^Spaentré vardag$",
+        "rules": [
+          {
+            "selector": "div:has(>h1:contains('Spaentré vardag')):contains('09:00'):contains('12:30'):contains('16:00'):contains('ej måndag förmiddag')",
+            "pattern": "^Bokningsbart:\\s*måndag efter 12:30\\s*-\\s*torsdag$",
+            "text": "Boka ordinarie vardagsentré direkt: måndag eftermiddag eller för- och eftermiddag tisdag–torsdag."
+          }
+        ]
+      },
+      {
+        "url": "https://boka.farnaherrgard.se/sv/extras/44452fa7-05fc-44f5-ae39-549738588d8e",
+        "linkedFrom": "https://boka.farnaherrgard.se/sv/extras",
+        "title": "Spaentré helg",
+        "selector": "h1",
+        "requiredText": "^Spaentré helg$",
+        "rules": [
+          {
+            "selector": "div:has(>h1:contains('Spaentré helg')):contains('09:00'):contains('12:30'):contains('16:00'):contains('ej söndag')",
+            "pattern": "^Bokningsbart:\\s*fre-sön$",
+            "text": "Boka ordinarie helgentré direkt: förmiddag fredag–söndag och eftermiddag fredag–lördag."
+          }
+        ]
+      },
+      {
+        "url": "https://boka.farnaherrgard.se/sv/extras/56bd80b8-c0fd-42e8-8ef2-24ff627c3c9e",
+        "linkedFrom": "https://boka.farnaherrgard.se/sv/extras",
+        "title": "Boka paketet Sköna Söndag",
+        "selector": "h1",
+        "requiredText": "^Sköna Söndag$",
+        "rules": [
+          {
+            "selector": "div:has(>h1:contains('Sköna Söndag')):contains('Spa-entré'):contains('Sparitual'):contains('Spasmörgås')",
+            "pattern": "^Bokningsbart:\\s*Söndagar\\s*09[.]00-14[.]00$",
+            "text": "Sköna Söndag kl. 09.00–14.00 är ett separat paket med spaentré, sparitual och spasmörgås."
+          }
+        ]
+      },
+      {
         "url": "https://farnaherrgard.se/spa/",
         "title": "Räcken vid poolerna och väg till spa",
         "selector": "main h1",
@@ -60469,11 +60511,6 @@
             "pattern": "^Tid: Fredagar & lördagar kl[.] 18[.]30–22[.]00 Pris: 695 kr per person$",
             "text": "Kvällspa: ordinarie fre–lör 18.30–22.00, 695 kr per person. Förbokas; se operatörens vinteruppehåll och undantag.",
             "lineCount": 2
-          },
-          {
-            "selector": "main .text:has(> h3:contains(Sköna Söndag)) > p",
-            "pattern": "^Bokningsbart: Söndagar 09[.]00[–-]14[.]00$",
-            "text": "Sköna Söndag är ett separat förbokningsbart paket kl. 09.00–14.00 med spaentré, sparitual och spasmörgås."
           }
         ]
       },
