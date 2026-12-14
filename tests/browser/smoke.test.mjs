@@ -1344,3 +1344,40 @@ test("mobile search stays compact and filter results return focus without duplic
   assert.equal(await page.locator("#query").inputValue(), "");
   await page.locator("#filtered-cards .card").first().waitFor();
 });
+
+test("map popups load a cover only on open and keep directions visible across sizes and image errors", async t => {
+  const page = await openPage(t);
+  const data = JSON.parse(await readFile(catalogueFile, "utf8"));
+  const venue = data.facilities.find(item => item.id === poolId);
+  const section = venue.sections[0];
+  venue.sections = [section];
+  const stem = dataHost + "data/thumbs/" + "a".repeat(64);
+  data.cardThumbnails = Object.fromEntries(section.photos.map(photo => [photo.url, stem]));
+  await page.route(dataHost + "data/releases/" + catalogue.release + "/catalog.v1.json",
+    route => reply(route, { ...data, facilities: [venue] }));
+  let requests = 0;
+  await page.route(stem + "-400.webp", route => {
+    requests++;
+    return requests === 1 ? route.fulfill({ contentType: "image/svg+xml", body: '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200"><rect width="400" height="200" fill="teal"/></svg>' }) : route.abort();
+  });
+  const marker = page.locator(".pool-marker").first();
+  const cover = page.locator(".pool-popup-cover");
+  const button = page.locator(".pool-popup .directions");
+  await page.goto(origin + "/map/");
+  await marker.waitFor();
+  assert.equal(requests, 0);
+  await marker.click();
+  await cover.waitFor();
+  await cover.evaluate(img => img.decode());
+  assert.equal(requests, 1);
+  assert.ok((await cover.boundingBox()).width > 200);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForFunction(() => document.querySelector(".pool-popup-cover")?.offsetWidth === 48);
+  await button.waitFor();
+  await page.locator(".leaflet-popup-close-button").click();
+  await page.reload();
+  await marker.click();
+  await page.waitForFunction(() => !document.querySelector(".pool-popup-cover") && document.querySelector(".pool-popup-title:not([data-cover])"));
+  assert.equal(requests, 2);
+  assert.ok(await button.isVisible());
+});

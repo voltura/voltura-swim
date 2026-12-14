@@ -39,7 +39,7 @@ import { refreshSourceText, toggleSourceOriginal } from "./source-text";
 import { replayTourLabel } from "./tour-menu";
 import { installTooltips } from "./tooltips";
 import { watchForAppUpdates } from "./updates";
-import { backToTopButton, coverageLocationButton, facilityCard, facilityCardRoute, facilityDetail, formattedDate, laneRows, mapAvailabilitySummary, type DetailTab, type ViewContext } from "./views";
+import { backToTopButton, cardThumbnail, coverageLocationButton, facilityCard, facilityCardRoute, facilityDetail, formattedDate, laneRows, mapAvailabilitySummary, type DetailTab, type ViewContext } from "./views";
 import { facilityThumbnails, gallery, type Photo } from "./photos";
 
 const travelModes = [["", "routeDefault", "directions"], ["driving", "driving", "car"], ["transit", "transit", "train"],
@@ -782,7 +782,7 @@ function render({ restoreSearchFocus = true } = {}) {
         <p class="empty" role="status">${tHtml(loading ? "loading" : fetchFailed ? "failed" : "unknownFacility")}</p>
         ${fetchFailed ? `<button class="button" data-action="retry">${tHtml("retry")}</button>` : ""}`;
   }
-  const publishedGuide = (browse === "municipality" || browse === "spa" || browse === "spa-counties" || routedPath().startsWith("counties/")) &&
+  const publishedGuide = (browse === "municipality" || browse === "spa" || browse === "spa-counties" || routedPath().startsWith("counties/") || routedPath().startsWith("regions/")) &&
     new URLSearchParams(location.search).get("view") !== "map";
   if (!catalogue && publishedContent && location.pathname === publishedPath && locale === publishedLanguage
     && (selectedFacility || publishedGuide)) {
@@ -1698,7 +1698,10 @@ function fitFeatures(rows: HTMLElement[]) {
 function updateMap(active: SwimMap, results: ReturnType<typeof findFacilities>, framingSections?: ReadonlySet<string>) {
   const current = ctx();
   active.update(results, locationFix?.point, t("yourLocation"), (result, section) => facilityCardRoute(result, section).link, t("directions"),
-    (result, section) => mapAvailabilitySummary(result, section, current), locationPending, framingSections,
+    (result, section) => ({
+      ...mapAvailabilitySummary(result, section, current),
+      cover: cardThumbnail(thumbnails.get(section.id), catalogue?.cardThumbnails, failedThumbnails, current.now),
+    }), locationPending, framingSections,
     name => localizedPoolLabel(name, locale).text);
 }
 
@@ -2911,14 +2914,14 @@ document.addEventListener("change", event => {
 
 document.addEventListener("load", event => {
   const img = event.target;
-  if (!(img instanceof HTMLImageElement) || !img.matches(".lane-art img")) return;
+  if (!(img instanceof HTMLImageElement) || !img.matches(".lane-art img, .pool-popup-cover")) return;
   img.dataset.loaded = "";
 }, true);
 
 document.addEventListener("error", event => {
   const img = event.target;
   if (!(img instanceof HTMLImageElement)) return;
-  if (img.matches(".lane-art img")) {
+  if (img.matches(".lane-art img, .pool-popup-cover")) {
     if (img.dataset.thumbnail) failedThumbnails.set(img.dataset.thumbnail, Date.now() + thumbnailRetryDelay);
     img.hidden = true;
     return;

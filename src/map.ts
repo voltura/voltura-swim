@@ -1,3 +1,4 @@
+import { httpsUrl } from "./html";
 import { marketInfo } from "./markets";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -10,7 +11,7 @@ import { facilityOperatorLogo } from "./operator-branding";
 
 export type SwimMap = ReturnType<typeof createMap>;
 
-type MarkerStatus = { kind: string; label: string; hours: string };
+type MarkerStatus = { kind: string; label: string; hours: string; cover?: { url: string; key: string } };
 type MapLocation = { section: Section; location: Point; status: MarkerStatus; detailUrl: string };
 type ClusterLocation = MapLocation & { pin: L.Marker };
 const primaryPulseDuration = 650;
@@ -193,6 +194,10 @@ function poolPopup(facility: Facility, section: Section, status: MarkerStatus, d
   detail.dataset.mapSection = section.id;
   detail.className = "pool-popup-title";
   detail.textContent = section.name;
+  if (status.cover && httpsUrl(status.cover.url) !== "#") {
+    detail.dataset.cover = status.cover.url;
+    detail.dataset.thumbnail = status.cover.key;
+  }
   popup.append(detail);
   if (facility.operator) {
     const operator = document.createElement("span");
@@ -224,6 +229,40 @@ function poolPopup(facility: Facility, section: Section, status: MarkerStatus, d
   button.append(directions);
   popup.append(button);
   return popup;
+}
+
+// Measure the actual translated text before spending the remaining map space on a photo.
+function fitPopupCover(popup: L.Popup, size: L.Point) {
+  const frame = popup.getElement();
+  const link = frame?.querySelector<HTMLAnchorElement>(".pool-popup-title[data-cover]");
+  if (!frame || !link || !link.dataset.cover) return;
+  const previous = link.querySelector<HTMLImageElement>("img");
+  const image = previous ?? document.createElement("img");
+  image.alt = "";
+  image.decoding = "async";
+  image.referrerPolicy = "no-referrer";
+  image.className = "pool-popup-cover";
+  image.dataset.thumbnail = link.dataset.thumbnail;
+  link.prepend(image);
+  const fits = () => frame.offsetHeight + 64 <= size.y && frame.offsetWidth + 32 <= size.x;
+  image.classList.toggle("landscape", size.x >= 540);
+  if (!fits()) image.classList.remove("landscape");
+  if (!fits() || (!image.classList.contains("landscape") && link.scrollWidth > link.clientWidth + 1)) {
+    image.remove();
+    if (previous) popup.update();
+    return;
+  }
+  if (!previous) {
+    image.onerror = () => {
+      image.remove();
+      delete link.dataset.cover;
+      if (frame.contains(link)) popup.update();
+    };
+    image.src = link.dataset.cover;
+  }
+  const focused = document.activeElement;
+  popup.update();
+  if (focused instanceof HTMLElement && frame.contains(focused)) focused.focus({ preventScroll: true });
 }
 
 function updatePoolMarker(point: L.Marker, popup: HTMLElement, location: Point, label: string, kind: string, priorKind: string, nearby: boolean) {
@@ -306,7 +345,12 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
     leafletAttribution.content.querySelector("a")?.setAttribute("title", controls.leafletAbout);
     map.attributionControl.setPrefix(leafletAttribution.innerHTML);
   }
+  let currentPopup: L.Popup | undefined;
+  map.on("popupclose", () => { currentPopup = undefined; });
+  map.on("resize", () => { if (currentPopup) fitPopupCover(currentPopup, map.getSize()); });
   map.on("popupopen", ({ popup }) => {
+    currentPopup = popup;
+    fitPopupCover(popup, map.getSize());
     popup.getElement()?.querySelector(".leaflet-popup-close-button")?.setAttribute("aria-label", controls.closePopup);
   });
   addFullscreenToggle(map, surface, controls.fullscreen);
@@ -443,7 +487,10 @@ export function createMap(container: HTMLElement, surface: HTMLDialogElement, on
         const nearby = Boolean(primarySectionId && section.id !== primarySectionId);
         const point = existing?.point ?? L.marker(location, { title: label, alt: label, icon: poolIcon(status.kind, nearby),
           zIndexOffset: section.id === primarySectionId ? 500 : 0 });
-        if (existing) updatePoolMarker(point, popup, location, label, status.kind, existing.kind, nearby);
+        if (existing) {
+          updatePoolMarker(point, popup, location, label, status.kind, existing.kind, nearby);
+          if (currentPopup && point.getPopup() === currentPopup) fitPopupCover(currentPopup, map.getSize());
+        }
         else {
           point.on("add", () => {
             const element = point.getElement();

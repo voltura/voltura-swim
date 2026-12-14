@@ -245,6 +245,14 @@ export function facilityCardRoute(result: DirectoryResult, section?: Section) {
   return { area, link: areaPath(facility.id, area, visit) };
 }
 
+export function cardThumbnail(photo: Photo | undefined, hostedUrls: Readonly<Record<string, string>> | undefined,
+  failed: ReadonlyMap<string, number>, now: Date) {
+  const hosted = photo && hostedUrls?.[photo.url];
+  const url = hosted ? hosted + "-400.webp" : import.meta.env?.DEV ? photo?.preview : undefined;
+  const key = hosted ?? url;
+  return url && key && (failed.get(key) ?? 0) <= now.getTime() ? { url, key } : undefined;
+}
+
 export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnails: Map<string, Photo>, selectedAmenities: ReadonlySet<AmenityKey>,
   { compact, expanded, favorite, reorderable, index, cardThumbnails, failedThumbnails, rating, matchesFilters, sources, nearby }: { nearby?: boolean; compact: boolean; expanded: boolean; favorite: boolean;
     reorderable: boolean; index: number; cardThumbnails?: Readonly<Record<string, string>>; failedThumbnails: ReadonlyMap<string, number>; rating?: PoolRating; matchesFilters?: boolean;
@@ -322,11 +330,9 @@ export function facilityCard(result: DirectoryResult, ctx: ViewContext, thumbnai
   const featureTag = (key: AmenityKey) => `<span class="feature" data-pill>${icon(key, 16)}${e(amenityLabel(key))}</span>`;
   const hoursLabel = planned ? t("plannedHours", { day: formattedDate(planned.date, locale, { day: "numeric", month: "short" }) }) : t("todayHours");
   const photo = thumbnails.get(found.id) ?? sections.map(section => thumbnails.get(section.id)).find(Boolean);
-  const hosted = photo && cardThumbnails?.[photo.url];
-  const thumbnailUrl = hosted ? hosted + "-400.webp" : import.meta.env?.DEV ? photo?.preview : undefined;
-  const thumbnailKey = hosted ?? thumbnailUrl;
-  const thumb = thumbnailUrl && thumbnailKey && (failedThumbnails.get(thumbnailKey) ?? 0) <= now.getTime()
-    ? `<img ${index < 3 ? "src" : "data-src"}="${href(thumbnailUrl)}" alt="" decoding="async" referrerpolicy="no-referrer" data-thumbnail="${href(thumbnailKey)}">`
+  const cover = cardThumbnail(photo, cardThumbnails, failedThumbnails, now);
+  const thumb = cover
+    ? `<img ${index < 3 ? "src" : "data-src"}="${href(cover.url)}" alt="" decoding="async" referrerpolicy="no-referrer" data-thumbnail="${href(cover.key)}">`
     : "";
   const cutoff = entry.end;
   const remainingHours = needsTimetable(entry) || entry.kind === "booking" ? []

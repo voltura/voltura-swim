@@ -618,6 +618,11 @@ button:is(.fullscreen-toggle, .map-location-toggle):hover { background:var(--tin
 .leaflet-shell .leaflet-tooltip-right::before { border-right-color:var(--surface); }
 .pool-popup { display:grid; justify-items:start; gap:7px; color:var(--ink); font-size:.875rem; }
 .leaflet-shell .pool-popup-title { padding-inline-end:26px; color:var(--accent-strong); font-size:1rem; font-weight:750; }
+.pool-popup-title:has(.pool-popup-cover) { display:flex; align-items:center; gap:9px; min-width:0; overflow-wrap:anywhere; }
+.pool-popup-cover { width:48px; height:48px; object-fit:cover; border-radius:7px; flex:none; }
+.leaflet-shell .pool-popup-title:has(.landscape) { display:block; width:100%; padding-inline-end:0; }
+.pool-popup-cover.landscape { display:block; max-width:none; width:calc(100% + 32px); height:112px; margin:-14px -16px 10px; border-radius:11px 11px 0 0; }
+.leaflet-shell .leaflet-popup:has(.pool-popup-cover.landscape) a.leaflet-popup-close-button { top:6px; right:6px; width:32px; height:32px; line-height:32px; color:var(--ink); background:var(--surface); border-radius:50%; }
 .leaflet-shell .pool-popup p { margin:0; color:var(--subtle); }
 .leaflet-shell .pool-popup .pool-popup-hours { font-weight:650; }
 .pool-popup .directions { margin-top:3px; }
