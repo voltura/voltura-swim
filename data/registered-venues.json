@@ -535,6 +535,7 @@
       ]
     }],
     "visitPages": [
+      {"url":"https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/adalshallen.html#h-Styrketraningen","title":"Styrketräningen på Ådalshallen","selector":"main .sv-collapsible-content:has(> #h-Styrketraningen) p, main .sv-collapsible-content:has(> #h-Styrketraningen) li","rules":[{"pattern":"^Allmänheten har möjlighet att träna under de tider föreningar inte hyr[.]$","text":"Gymmet är öppet för allmänheten när det inte är bokat av föreningar."},{"pattern":"^Träningskort utfärdas endast till personer fyllda 15 år[.]?$","text":"Träningskort för gymmet säljs från 15 års ålder."}]},
       {
         "url": "https://www.kramfors.se/se--gora/idrott-och-motion/sim--och-idrottshallar/adalshallen.html",
         "title": "Simkunnighet och tillsyn",
@@ -11066,6 +11067,7 @@
   {
     "id": "solbergabadet",
     "visitPages": [
+      {"url":"https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar/solbergabadet","title":"Barn på Solbergabadet","selector":"main #svid12_49de620c18bcc06edc3cfea li","rules":[{"pattern":"^Barn som använder blöja ska ha bra baby-badbyxor eller badblöja på sig[.]$","text":"Barn som använder blöja ska ha badblöja eller babybadbyxor."},{"pattern":"^Barn under 7 år får vistas i båda duschrummen/omklädningsrummen[.]$","text":"Barn under sju får följa med till båda dusch- och omklädningsrummen."}]},
       {
         "url": "https://gotland.se/arkiv/drift--och-servicemeddelanden/arkiv/2026-03-23-trafikanpassningar-vid-bygget-av-nya-solbergabadet",
         "title": "Väg till det befintliga badhuset under bygget",
@@ -29255,7 +29257,8 @@
             "selector": "#svid12_464f1e6517dc281eb123741d p",
             "pattern": "^Bassängen är 16 (?:m|meter) lång, 8 meter bred[.] Den är 80 centimeter djup på den grunda delen och 160 centimeter djup på den djupa delen[.]",
             "text": "Bassängen är 16 × 8 meter och djupet varierar mellan 0,80 och 1,60 meter."
-          }
+          },
+          {"selector":"#svid12_464f1e6517dc281eb123741d p","pattern":"\\bDet finns även en rutschbana för barnen[.]$","text":"Det finns en rutschbana för barn."}
         ]
       }
     ],
@@ -29355,7 +29358,8 @@
             "selector": "#svid12_166aa05167c62dff5df0c3f p",
             "pattern": "^Bassängen är 16 (?:m|meter) lång, 8 meter bred[.] Den är 80 centimeter djup på den grunda delen och 160 centimeter djup på den djupa delen[.]",
             "text": "Bassängen är 16 × 8 meter och djupet varierar mellan 0,80 och 1,60 meter."
-          }
+          },
+          {"selector":"#svid12_166aa05167c62dff5df0c3f p","pattern":"\\bDet finns även en rutschbana för barnen[.]$","text":"Det finns en rutschbana för barn."}
         ]
       }
     ],
@@ -33051,6 +33055,7 @@
   },
   {
     "id": "broby-simhall",
+    "visitPages": [{"url":"https://www.ostragoinge.se/uppleva-och-gora/idrott-och-motion/simhall-och-friluftsbad#h-Ordningsreglersimhall","title":"Ordningsregler i Broby simhall","selector":"main #svid12_418d62cd190a64149471d725 li","rules":[{"pattern":"^Allt bad sker på egen risk[.] En vuxen får ansvara för högst tre barn[.] Den vuxne måste vara simkunnig[*]$","text":"En simkunnig vuxen får ansvara för högst tre barn."},{"pattern":"^Barn som är 12 år eller äldre måste vara simkunniga för att få bada utan vuxens sällskap[*]$","text":"Barn får bada utan vuxen från 12 års ålder om de kan simma."},{"pattern":"^Ta med hänglås till skåp, simhallen ansvar inte för värdesaker, kläder och kvarglömda saker[.]$","text":"Ta med hänglås till klädskåpet."}]}],
     "name": "Broby simhall",
     "operator": "Östra Göinge kommun",
     "municipalityCode": "1256",
@@ -33172,6 +33177,7 @@
   },
   {
     "id": "hanaskogsbadet",
+    "amenitiesPages": [{"url":"https://www.ostragoinge.se/uppleva-och-gora/idrott-och-motion/simhall-och-friluftsbad","keys":["divingTower"],"selector":"main:has(#svid12_2e6195c8190a64a78d4f9dc figure img[src$=\"/Hanaskogsbadet%201.webp\"][alt*=\"anaskogsbadet en solig dag\"][alt*=\"ett hopptorn och ett hoppramparäcke\"]) #h-Simhallochfriluftsbad","evidence":{"divingTower":"^Simhall och friluftsbad$"}}],
     "name": "Hanaskogsbadet",
     "operator": "Östra Göinge kommun",
     "municipalityCode": "1256",
@@ -40128,7 +40134,8 @@
         "evidence": {"classes": "Måndag: Jympa med Annloise kl 18-19 i C-salen i Sporthallen\\."}
       }
     ],
-    "visitPages": [{
+    "visitPages": [
+      {"url":"https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar.html","title":"Simhallarnas badregler","selector":"main #h-Sakerhetochregler + ul > li","rules":[{"pattern":"^Barn under 12 år ska ha medföljande person över 18 år med sig in i simhallen[.]$","text":"Barn under 12 år måste ha sällskap av någon över 18 år."},{"pattern":"^Barn som inte kan simma ska ha medföljande person över 18 år med sig i vattnet[.]$","text":"Barn som inte kan simma måste ha någon över 18 år med sig i vattnet."},{"pattern":"^1 vuxen [(]simkunnig[)] får max ha med sig 2 barn som ej är simkunniga[.]$","text":"En simkunnig vuxen får ansvara för högst två barn som inte kan simma."},{"pattern":"^Icke simkunniga barn ska inte lämnas längre bort än armlängds avstånd[.]$","text":"Barn som inte kan simma ska vara inom armlängds avstånd."}]},{
       "url": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar/hydrohex-vattentraning.html",
       "title": "Hydrohex i Ronneby simhall",
       "rules": [{
@@ -40195,7 +40202,8 @@
     "format": "ronnebyTable",
     "poolDetailsFormat": "ronneby",
     "contactHeading": "Kallinge simhall",
-    "visitPages": [{
+    "visitPages": [
+      {"url":"https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar.html","title":"Simhallarnas badregler","selector":"main #h-Sakerhetochregler + ul > li","rules":[{"pattern":"^Barn under 12 år ska ha medföljande person över 18 år med sig in i simhallen[.]$","text":"Barn under 12 år måste ha sällskap av någon över 18 år."},{"pattern":"^Barn som inte kan simma ska ha medföljande person över 18 år med sig i vattnet[.]$","text":"Barn som inte kan simma måste ha någon över 18 år med sig i vattnet."},{"pattern":"^1 vuxen [(]simkunnig[)] får max ha med sig 2 barn som ej är simkunniga[.]$","text":"En simkunnig vuxen får ansvara för högst två barn som inte kan simma."},{"pattern":"^Icke simkunniga barn ska inte lämnas längre bort än armlängds avstånd[.]$","text":"Barn som inte kan simma ska vara inom armlängds avstånd."}]},{
       "url": "https://www.ronneby.se/uppleva--gora/idrott-motion-och-friluftsliv/idrottsanlaggningar/simhallar/priser.html",
       "title": "Priser",
       "selector": "main p",
@@ -40252,6 +40260,7 @@
       }
     ],
     "visitPages": [
+      {"url":"https://www.ronneby.se/sidowebbplatser/ronneby-brunnsbad/infor-besoket/sakerhet-policys-och-trivsel.html","title":"Brunnsbadets säkerhetsregler","selector":"main #h-Fordinochandrassakerhet + ul > li","rules":[{"pattern":"^Lämna aldrig medföljande barn utan uppsikt[.]$","text":"Lämna aldrig medföljande barn utan uppsikt."},{"pattern":"^Icke simkunniga barn ska inte lämnas längre bort än armlängds avstånd[.]$","text":"Barn som inte kan simma ska vara inom armlängds avstånd."}]},
       {
         "url": "https://www.ronneby.se/omsorg--hjalp/sarskilt-stod/funktionsnedsattning/kompiskortet.html",
         "title": "Kompiskortet i Ronneby",

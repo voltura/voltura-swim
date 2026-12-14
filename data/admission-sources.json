@@ -2779,6 +2779,15 @@
       "prices": true,
       "caption": "Badpriser Idre simhall Nyhet! Köper du något av årskorten så gäller de även i Särna simhall.",
       "priceColumn": "1 gång"
+    },
+    {
+      "url": "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar/idre-simhall.html#svid12_464f1e6517dc281eb1237422",
+      "title": "Helårskort för Idre och Särna simhallar",
+      "prices": true,
+      "caption": "Badpriser Idre simhall Nyhet! Köper du något av årskorten så gäller de även i Särna simhall.",
+      "priceColumn": "Helårskort",
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
     }
   ],
   "iggesunds-badhus": [
@@ -5118,6 +5127,16 @@
       "selector": "table:has(caption:contains(Badpriser Särna simhall))",
       "rows": "tr",
       "priceColumn": "1 gång"
+    },
+    {
+      "url": "https://www.alvdalen.se/uppleva-och-gora/hallar-lokaler-och-idrottsanlaggningar/sarna-simhall.html#svid12_166aa05167c62dff5df0c44",
+      "title": "Helårskort för Idre och Särna simhallar",
+      "prices": true,
+      "selector": "table:has(caption:contains(Badpriser Särna simhall))",
+      "rows": "tr",
+      "priceColumn": "Helårskort",
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
     }
   ],
   "satra-brunn-spa": [
