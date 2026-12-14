@@ -11830,6 +11830,37 @@
     }],
     "visitPages": [
       {
+        "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/omkladningsrum/",
+        "title": "Klädskåp och ledsagarbiljett på Uppsala simarena",
+        "selector": "main h1",
+        "requiredText": "^Omklädningsrum – Uppsala simarena$",
+        "rules": [
+          {
+            "selector": "main p:contains('ledsagarbiljett')",
+            "pattern": "^Medföljande ledsagare behöver ta med intyg för att kunna få ledsagarbiljett med fri entré\\.$",
+            "text": "Medföljande ledsagare kan få fri entré genom att visa intyg."
+          },
+          {
+            "selector": "main p:contains('Varje skåp har en egen kod')",
+            "pattern": "^Förvaringsskåp finns i alla omklädningsrum\\. Varje skåp har en egen kod som du väljer själv\\.$",
+            "text": "Klädskåpen i alla omklädningsrum låses med en kod som du väljer själv."
+          }
+        ]
+      },
+      {
+        "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/trivsel--och-ordningsregler/",
+        "title": "Vuxet sällskap på Uppsala simarena",
+        "selector": "main h1",
+        "requiredText": "^Trivsel- och ordningsregler – Uppsala simarena$",
+        "rules": [
+          {
+            "selector": "main li:contains('Barn under tolv år')",
+            "pattern": "^Barn under tolv år måste ha med sig en simkunnig vuxen \\(minst 18 år\\)\\.$",
+            "text": "Barn under 12 år behöver en simkunnig vuxen som är minst 18 år."
+          }
+        ]
+      },
+      {
         "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/fragor-och-svar/",
         "title": "Kontantfri kassa och badblöjor",
         "selector": "main h1",
@@ -17407,6 +17438,37 @@
     "id": "midnattssolsbadet",
     "visitPages": [
       {
+        "url": "https://kiruna.se/midnattssolsbadet/startsida/bad/trivselregler.html",
+        "title": "Bad- och relaxregler i Midnattssolsbadet",
+        "selector": "html:has(head link[rel=canonical][href='/midnattssolsbadet/startsida/bad/trivselregler.html']) main h1",
+        "requiredText": "^Trivselregler$",
+        "rules": [
+          {
+            "selector": "#svid12_378ecb1217ce9d33db810322 p",
+            "pattern": "^Barn och ungdomar utan sällskap av vuxen medföljare ska ha fyllt 12 år, kunna simma samt kunna tillgodogöra sig säkerhetsinstruktioner\\.[\\s\\S]*medföljande simkunnig vuxen, minst 18 år",
+            "text": "För att bada utan vuxet sällskap måste barn vara minst 12 år, simkunniga och kunna följa säkerhetsinstruktionerna. Annars behövs en simkunnig vuxen från 18 år under hela besöket."
+          },
+          {
+            "selector": "#svid12_378ecb1217ce9d33db810337 p",
+            "pattern": "^När du nyttjar någon av våra bastur i relaxavdelningen ska du sitta på handduk och ha på dig badkläder\\.$",
+            "text": "I relaxavdelningens bastur används badkläder och handduk att sitta på."
+          }
+        ]
+      },
+      {
+        "url": "https://kiruna.se/midnattssolsbadet/dolda-sidor/hitta-till-midnattssolsbadet.html",
+        "title": "Tillgänglig parkering vid Midnattssolsbadet",
+        "selector": "html:has(head link[rel=canonical][href='/midnattssolsbadet/dolda-sidor/hitta-till-midnattssolsbadet.html']) main h1",
+        "requiredText": "^Hitta till Midnattssolsbadet$",
+        "rules": [
+          {
+            "selector": "#svid12_f14c6aa19ddcc3e5ed1f163 p",
+            "pattern": "^Två stycken handikapparkeringar finns nära entrén\\.$",
+            "text": "Två tillgängliga parkeringsplatser finns nära entrén."
+          }
+        ]
+      },
+      {
         "url": "https://kiruna.se/midnattssolsbadet/startsida/relax/spabad.html",
         "title": "Varmbassänger i relaxen",
         "selector": "main h1",
@@ -17812,6 +17874,19 @@
     "visitPages": [
       {
         "url": "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar/vittangi-simhall.html",
+        "title": "Badregler i Vittangi simhall",
+        "selector": "html:has(head link[rel=canonical][href='/uppleva--gora/idrott-motion-och-friluftsliv/simhallar/vittangi-simhall.html']) main h1",
+        "requiredText": "^Vittangi simhall$",
+        "rules": [
+          {
+            "selector": "#svid12_1ec877db17a75fbe73e3954f li",
+            "pattern": "^Är du 10 år och äldre samt simkunnig kan du bada utan vuxet sällskap[.] Barn under 10 år och barn som ej är simkunnig skall ha en vuxen med sig[.]$",
+            "text": "Simkunniga barn från 10 år får bada utan vuxet sällskap. Yngre barn och barn som inte kan simma behöver ha en vuxen med sig."
+          }
+        ]
+      },
+      {
+        "url": "https://kiruna.se/uppleva--gora/idrott-motion-och-friluftsliv/simhallar/vittangi-simhall.html",
         "title": "Ålder för att bada utan vuxet sällskap",
         "selector": "main h1",
         "requiredText": "^Vittangi simhall$",
@@ -18096,6 +18171,24 @@
   {
     "id": "ugglebadet",
     "visitPages": [
+      {
+        "url": "https://www.ugglebadet.se/aktiviteter/",
+        "title": "Varmvattengympa och motionssim i Ugglebadet",
+        "selector": "html:has(head link[rel=canonical][href='https://www.ugglebadet.se/aktiviteter/']) h1",
+        "requiredText": "^Aktiviteter$",
+        "rules": [
+          {
+            "selector": "#post-30522 .et_pb_text_inner:has(> h3:contains('Träning i vatten')) > p",
+            "pattern": "^Vattnet är 34 grader och vi håller till i lilla bassängen på ett djup av 110 cm\\.$",
+            "text": "Vid varmvattengymnastik är vattnet i lilla bassängen 34 °C och djupet 1,10 meter."
+          },
+          {
+            "selector": "#post-30522 .et_pb_text_inner > p",
+            "pattern": "^Motionsimning i 25:an utan badbevakning\\.$",
+            "text": "Motionssim i 25-metersbassängen sker utan badbevakning."
+          }
+        ]
+      },
       {
         "url": "https://www.ugglebadet.se/bad/",
         "title": "Rutschkana inomhus",
