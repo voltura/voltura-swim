@@ -9,8 +9,6 @@ import { hoursFor, hoursInPeriod, plannedSwimWindows } from "../src/availability
 
 const [silt,vuo]=adapters;
 const tariff="https://www.urheiluhallit.fi/hinnasto/uinti/";
-const firstTime=new Date("2026-12-11T12:05:00Z");
-const nextTime=new Date("2026-12-11T12:15:00Z");
 const hall=e=>e.url.replace("/aukioloajat/","/hallit/");
 const section=(d,e)=>d.facilities.find(f=>f.id===e.id).sections[0];
 const ranges=(...x)=>x.map(([start,end])=>({start,end}));
@@ -26,6 +24,10 @@ test("current immutable FI, five authorities, scoped dates, independent sources 
   const canonical="https://voltura.se/swim/data/fi/";
   const pi=await (await fetch(canonical+"current.v1.json")).json();
   const original=await (await fetch(canonical+"releases/"+pi.release+"/catalog.v1.json")).json();
+  // The downloaded snapshot can already contain proof newer than the original fixture clock.
+  const firstTime=new Date(Math.max(Date.parse("2026-12-14T06:00:00Z"),
+    ...adapters.map(e=>Date.parse(section(original,e).sources.hours.checkedAt)||0))+1000);
+  const nextTime=new Date(firstTime.getTime()+60000);
   const urls=[...adapters.flatMap(e=>[e.url,hall(e)]),tariff];
   const pages=new Map(await Promise.all(urls.map(async url=>{
     const r=await fetch(url,{signal:AbortSignal.timeout(15000),redirect:"error"});
@@ -53,7 +55,7 @@ test("current immutable FI, five authorities, scoped dates, independent sources 
   }
   assert.match(a.admission[0].prices[0],/6,00/u);
   assert.match(a.visit.notes.join(" "),/allashissi on toistaiseksi pois käytöstä/u);
-  assert.match(a.visit.notes.join(" "),/18 vuotta täyttäneiden tapahtuma/u);
+  assert.doesNotMatch(a.visit.notes.join(" "),/12\.12\.2026 kuutamouinti/u);
   assert.deepEqual(windows(a,"2026-12-12"),ranges([720,1110]));
   for(const date of ["2026-12-21","2026-12-28","2027-01-04"]) assert.deepEqual(windows(a,date),ranges([390,510],[780,1230]));
   assert.deepEqual(windows(a,"2026-12-23"),ranges([390,1230]));

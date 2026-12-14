@@ -92,7 +92,7 @@ const commonDates = [[d(24),[]],[d(25),[]],[j("01"),[]]];
 const offers = [
   { id:"fi-siltamaen-uimahalli", slug:"siltamaki", name:"Siltamäen uimahalli",
     address:"Jousimiehentie 3, 00740 Helsinki", location:[60.274672404622116,24.98955800354539], lipas:505965,
-    regularProof:[4506,"SILTAMÄEN AUKIOLOAJAT","3faec25ce4ba82b480f6c8e4c79a8e1e17b3a7694b3ae55fef7f92f611725529"],
+    regularProof:[4506,"SILTAMÄEN AUKIOLOAJAT","12c6fb065ea8705ecff3222753b59817499735eacf652a383e82d0a0f4fb0b8f"],
     hallProof:[4024,"URHEILUHALLIT SILTAMÄKI","c7ded0393ce13ba2fdfb0a12f7c24a22743c1d8cbf07442b611560d86b29df57"],
     // Swim programme ends 10.1.2027: from 11.1 the operator publishes
     // only gym hours, so 11.–31.1 swim is unconfirmed, never a copied
@@ -139,7 +139,6 @@ const offers = [
       "Urheiluhallien 11.12.2026 tarkistetun tiedon mukaan allashissi on toistaiseksi pois käytöstä. Hallin yleinen allaskuvaus kertoo hissistä; varmista sen käyttötilanne ennen käyntiä.",
       "Uimahallin allasalue, pukuhuoneet ja suihkut ovat katutasossa samassa kerroksessa. Kuntosaliin ei pääse esteettä: sinne ei ole hissiä.",
       "Maanantain vauvauintien klo 8.30–13.00 aikana uimahalli on suljettu muilta asiakkailta. Yleisuintiin on merkitty vain ristiriidattomat ajat. Koululaisuinnit vaikuttavat jälleen 7.1. alkaen.",
-      "12.12.2026 kuutamouinti klo 18.30–20.00 on erillinen 18 vuotta täyttäneiden tapahtuma; isoon altaaseen vaaditaan 25 m uimataito. Ikäraja ei koske tavallista yleisuintia.",
     ],
     swimNote:"Uintiaika päättyy 30 minuuttia ennen hallin sulkemista. Yleistä viimeistä sisäänpääsyaikaa ei ole vahvistettu.",
     adult:"6,00", reduced:"3,40" },
@@ -232,7 +231,7 @@ function visitor(spec, section, source) {
   const old = section.sources.visit, seen = section.visit ?? {notes:[], links:[]};
   if (!old || old.url === source.url && Date.parse(old.checkedAt) <= Date.parse(source.checkedAt)) {
     const links = [[spec.hall,"Hallin altaat, kuvat ja esteettömyys"],[tariff,"Uinnin hinnasto"]].filter(([url]) => !seen.links.some(link => link.url === url));
-    fields.visit = {...seen, notes:[...new Set([...seen.notes,...spec.notes])], links:[...seen.links,...links.map(([url,title]) => ({url,title}))]};
+    fields.visit = {...seen, notes:[...new Set([...seen.notes.filter(note => spec.slug !== "siltamaki" || !note.startsWith("12.12.2026 kuutamouinti klo 18.30–20.00 ")),...spec.notes])], links:[...seen.links,...links.map(([url,title]) => ({url,title}))]};
     sources.visit = source;
   }
   const admission = {url:tariff,checkedAt:source.checkedAt,title:"Uinnin kertaliput",scope:"Tavallinen yleisuinti",
