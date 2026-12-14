@@ -81,14 +81,17 @@ test("Eriksdalsbadet keeps indoor adventure and archival outdoor gallery photos 
   const inside = { id: "eriksdalsbadet", photos: [existing] };
   const outside = { id: "eriksdalsbadets-utomhusbassanger", photos: [existing] };
   const facility = { id: "eriksdalsbadet", sections: [inside, outside] };
-  assert.equal(applyReviewedPhotos([facility]), 2);
-  assert.deepEqual(inside.photos[0], existing);
+  assert.equal(applyReviewedPhotos([facility]), 4);
+  assert.deepEqual(inside.photos[0], { ...existing, cover: false });
   assert.match(inside.photos[1].url, /\/eriksdalaventyr\.jpg/u);
   assert.equal(inside.photos[1].cover, false);
-  assert.deepEqual(outside.photos[0], existing);
+  assert.match(inside.photos[2].url, /\/eriksdalhopp\.jpg/u);
+  assert.equal(inside.photos[2].cover, true);
+  assert.deepEqual(outside.photos[0], { ...existing, cover: false });
   assert.ok(outside.photos[1].url.endsWith("/Eriksdalsbadet_2008.jpg"));
   assert.equal(outside.photos[1].cover, false);
   assert.ok(outside.photos[1].caption.includes("2008 (arkivbild)"));
+  assert.equal(outside.photos[2].cover, true);
   assert.equal(applyReviewedPhotos([facility]), 0);
 });
 

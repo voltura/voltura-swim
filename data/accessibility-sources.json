@@ -679,5 +679,68 @@
       "handikappsplatser"
     ],
     "summary": "Sidoentrén har ramp. Kontakta receptionen så öppnar de dörren. Det finns hiss till spaet och två tillgängliga parkeringsplatser vid sidoentrén. Badrummet i korridoren har ett handtag."
+  },
+  "valbergs-simhall": {
+    "url": "https://karlstad.se/uppleva-och-gora/idrott/badhus-och-utomhusbassang#h-Valbergssimhall",
+    "evidence": [
+      "Simhallen är även anpassad för personer med funktionsnedsättning"
+    ],
+    "summary": "Kommunen anger att simhallen är anpassad för personer med funktionsnedsättning. Ingen bassänglift namnges på sidan."
+  },
+  "ludvikabadet": {
+    "url": "https://www.ludvika.se/uppleva-och-gora/sporthallen-ludvika/vi-finns-i-sporthallen/simhall-och-familjebad",
+    "evidence": [
+      "Simhallen är utrustad med en lift som löper mellan stora bassängen och mellanbassängen"
+    ],
+    "summary": "Simhallen har en lift mellan stora bassängen och mellanbassängen."
+  },
+  "ystad-arena-bad": {
+    "url": "https://ystad.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bad/ystad-arena-bad/om-ystad-arena-bad",
+    "evidence": [
+      "Multibassängen har höj- och sänkbar botten, rullstolslift och ledad trappa",
+      "två könsneutrala omklädningsrum att använda vid funktionshinder"
+    ],
+    "summary": "Multibassängen har höj- och sänkbar botten, rullstolslift och ledad trappa. Könsneutrala omklädningsrum finns för besökare med funktionshinder."
+  },
+  "medley-tinnerbacksbadet": {
+    "url": "https://www.medley.se/tinnerbacksbadet/tillganglighetsinformation-tinnerbacksbadet/",
+    "evidence": [
+      "Vi har möjlighet att använda lift i fler av våra bassänger som underlättar när en rörelsehindrad person ska hjälpas ner i vattnet",
+      "Ett av dessa omklädningsrum är även utrustat med brits och taklift",
+      "möjlighet att låna badrullstolar"
+    ],
+    "summary": "Lift kan användas i 50-meters-, 25-meters-, undervisnings- och varmbassängen. Specialomklädningsrum med brits och taklift finns, och badrullstolar kan lånas."
+  },
+  "familjebadet-savsjo": {
+    "url": "https://savsjo.se/kultur-och-fritid/familjebadet/om-familjebadet/tillganglighet.html",
+    "evidence": [
+      "Mobil lift finns till samtliga bassänger samt bubbelpoolen",
+      "Handikapptoaletter finns i omklädningsrum, bassänghallen samt i cafét",
+      "Duschstolar, skötbord och lift finns i omklädningsrummet"
+    ],
+    "summary": "Mobil lift finns till samtliga bassänger och bubbelpoolen; personalen hjälper till med förflyttningen. Handikapptoaletter finns i omklädningsrum, bassänghall och café."
+  },
+  "gimo-simhall": {
+    "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/gimo-simhall-fakta/",
+    "evidence": [
+      "Lyftanordning ned i bassängerna för personer med rörelsehinder",
+      "Separat omkädningsrum för rörelsehindrad med assistans",
+      "RWC i omkädningsrum/simhall"
+    ],
+    "summary": "Lyftanordning finns ned i bassängerna för personer med rörelsehinder. Separat omklädningsrum för rörelsehindrad med assistans och RWC finns."
+  },
+  "lidkopings-badhus": {
+    "url": "https://lidkoping.se/kultur-och-fritid/badhus/oppettider",
+    "evidence": [
+      "Varmvattenbassängen är 6 x 14 m och är 34 grader varm och anpassad för personer med funktionsnedsättning"
+    ],
+    "summary": "Varmvattenbassängen (6 x 14 m, 34 grader) är anpassad för personer med funktionsnedsättning."
+  },
+  "arvika-simhall": {
+    "url": "https://www.arvika.se/upplevaochgora/idrottmotionochfriluftsliv/simhallbadhus.2692.html",
+    "evidence": [
+      "Simhallen har en särskild handikappanpassad avdelning med relaxrum, bastu och en uppvärmd (34 grader) kombibassäng på 6 x 12,5 meter med höj- och sänkbar botten"
+    ],
+    "summary": "Simhallen har en handikappanpassad avdelning med relaxrum, bastu och uppvärmd kombibassäng (34 grader) med höj- och sänkbar botten. Ingen bassänglift namnges på sidan."
   }
 }

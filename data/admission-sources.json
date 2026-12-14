@@ -8196,5 +8196,254 @@
       "requiredPriceRows": 3,
       "retainLastGoodOnFailure": true
     }
+  ],
+  "billingebadet": [
+    {
+      "url": "https://www.skovde.se/uppleva-gora/fritidsaktiviteter/billingebadet",
+      "title": "Priser och badentré",
+      "heading": "Priser (per besök)",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:0-2 år: gratis|3-11 år:|12 år och uppåt:)",
+      "requiredPriceRows": 3
+    }
+  ],
+  "fjardhundrabadet": [
+    {
+      "url": "https://enkoping.se/fritid-och-kultur/badhus-och-utomhusbad/fjardhundrabadet.html",
+      "title": "Priser och badentré",
+      "heading": "Engångsbiljetter",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^(?:Barn 0–3 år: Gratis|Barn 4–11 år:|Ungdom 12–17 år:|Vuxen:|Pensionär och personer med funktionsnedsättning:)",
+      "requiredPriceRows": 5
+    }
+  ],
+  "flobybadet": [
+    {
+      "url": "https://www.falkoping.se/odenbadet/flobybadet",
+      "title": "Priser och badentré",
+      "heading": "Priser entré",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^(?:Vuxen:|Barn/ungdom \\(3-17 år\\):|Familj \\(2\\+2\\):|Minifamilj)",
+      "requiredPriceRows": 4
+    }
+  ],
+  "stenstorpsbadet": [
+    {
+      "url": "https://www.falkoping.se/odenbadet/stenstorpsbadet",
+      "title": "Priser och badentré",
+      "heading": "Priser entré",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^(?:Vuxen:|Barn/ungdom \\(3-17 år\\):|Familj \\(2\\+2\\):|Minifamilj)",
+      "requiredPriceRows": 4
+    }
+  ],
+  "vislandabadet": [
+    {
+      "url": "https://www.alvesta.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhall-och-friluftsbad/vislandabadet/",
+      "title": "Priser och badentré 2026",
+      "heading": "Priser 2026",
+      "rows": "tr",
+      "prices": true,
+      "priceColumn": "Entré",
+      "priceRows": "^(?:Vuxen \\(18\\+\\)|Barn \\(4-17 år\\)|Familjebiljett|Senior)",
+      "terms": "Fri entré för barn under fyra år",
+      "validTo": "2026-12-31"
+    }
+  ],
+  "ekuddens-utebassanger": [
+    {
+      "url": "https://mariestad.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bada-i-mariestads-kommun/ekuddens-utebassanger/oppettider-och-priser-ekuddens-utebassanger",
+      "title": "Priser och badentré 2026",
+      "heading": "Priser 2026",
+      "rows": "li",
+      "prices": true,
+      "priceRows": "^(?:Vuxen:|Barn 6–17 år:|Barn 3–5 år:)",
+      "requiredPriceRows": 3,
+      "validTo": "2026-12-31"
+    }
+  ],
+  "virserums-badhus": [
+    {
+      "url": "https://www.hultsfred.se/files/2013/01/Taxor-2025-2026-1.pdf",
+      "title": "Priser och badentré",
+      "heading": "Virserums Badhus",
+      "prices": true,
+      "priceRows": "^Bad (?:vuxna|ungdom) \\d+ kr per gång",
+      "validFrom": "2025-01-01",
+      "validTo": "2026-12-31"
+    }
+  ],
+  "orebadet": [
+    {
+      "url": "https://www.sjobo.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bada-i-sjobo/friluftsbad/priser-och-avgifter-pa-friluftsbaden.html",
+      "title": "Priser och badentré",
+      "heading": "Entréavgifter till friluftsbaden i Sjöbo kommun",
+      "rows": "tr",
+      "prices": true,
+      "priceRows": "^Dagskort, (?:barn|vuxen),",
+      "requiredPriceRows": 2
+    }
+  ],
+  "furulundsbadet": [
+    {
+      "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/furulundsbadet.n1181.html",
+      "title": "Fri entré och badinformation",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "fritt inträde",
+      "requiredPriceRows": 1
+    }
+  ],
+  "getingebadet": [
+    {
+      "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/getingebadet.n1182.html",
+      "title": "Fri entré och badinformation",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "Badet som har fri entré",
+      "requiredPriceRows": 1
+    }
+  ],
+  "simstadion-brottet": [
+    {
+      "url": "https://www.halmstad.se/upplevaochgora/idrottmotionochfriluftsliv/friluftslivochmotion/badplatserstranderochaventyrsbad/tempereradeutomhusbad/simstadionbrottet.n1183.html",
+      "title": "Fri entré och badinformation",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^Det är fritt inträde till simstadion",
+      "requiredPriceRows": 1
+    }
+  ],
+  "medley-huvudstabadet": [
+    {
+      "url": "https://www.medley.se/huvudstabadet/priser/",
+      "title": "Priser och badentré",
+      "prices": true,
+      "format": "medley",
+      "heading": "BadEntré",
+      "terms": "I betalande vuxens sällskap"
+    }
+  ],
+  "medley-norskogsbadet": [
+    {
+      "url": "https://www.medley.se/norskogsbadet/priser/",
+      "title": "Priser och badentré",
+      "prices": true,
+      "format": "medley",
+      "heading": "BadEntré",
+      "terms": "I betalande vuxens sällskap"
+    }
+  ],
+  "medley-simstadion": [
+    {
+      "url": "https://www.medley.se/simstadion/priser/",
+      "title": "Priser och badentré",
+      "prices": true,
+      "format": "medley",
+      "heading": "BadEntré",
+      "terms": "I betalande vuxens sällskap"
+    }
+  ],
+  "breviksbadet": [
+    {
+      "url": "https://breviksbadet.se/",
+      "title": "Priser bad",
+      "heading": "Entré",
+      "prices": true,
+      "rows": "tr",
+      "priceRows": "^(?:Vuxen|Pensionär|Ungdom \\(7-17 år\\)|Barn \\((?:3-6|0-2) år\\)):",
+      "requiredPriceRows": 5
+    }
+  ],
+  "flammabadet": [
+    {
+      "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#h-FlammabadetiKnared",
+      "title": "Priser",
+      "heading": "Flammabadet 2026",
+      "prices": true,
+      "rows": "tr",
+      "priceColumns": [
+        "1 bad",
+        "Säsongskort"
+      ],
+      "priceRows": "^(?:Barn/ungdom \\(2–19 år\\)|Vuxen|Pensionär|Familj)",
+      "requiredPriceRows": 4
+    }
+  ],
+  "veingebadet": [
+    {
+      "url": "https://laholm.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/utomhusbad#h-Veingebadet",
+      "title": "Priser",
+      "heading": "Veingebadet 2026",
+      "prices": true,
+      "rows": "tr",
+      "priceColumns": [
+        "1 bad",
+        "Säsongskort"
+      ],
+      "priceRows": "^(?:Barn/ungdom \\(2–19 år\\)|Vuxen|Pensionär|Familj)",
+      "requiredPriceRows": 4
+    }
+  ],
+  "malandsbadet": [
+    {
+      "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhuspooler#h-Malandsbadet",
+      "title": "Badentré",
+      "heading": "Malandsbadet",
+      "prices": true,
+      "rows": "li,p",
+      "priceRows": "^(?:Barn under 4 år gratis|4–19 år|Student och pensionär|Vuxen från 20 år)",
+      "requiredPriceRows": 4
+    }
+  ],
+  "parydsbadet": [
+    {
+      "url": "https://www.svenskalag.se/ifkparyd/sida/3229/parydsbadet",
+      "title": "Priser",
+      "heading": "Priser:",
+      "prices": true,
+      "rows": "p,li",
+      "priceRows": "^\\d+ kr / (?:barn|vuxen|familj)",
+      "requiredPriceRows": 3
+    }
+  ],
+  "balingebadet": [
+    {
+      "url": "https://www.simkraften.se/balingebadet",
+      "title": "Priser",
+      "heading": "Priser",
+      "prices": true,
+      "rows": "p",
+      "priceRows": "Entrébiljett.*Vuxen \\(från 16år\\): 40:-",
+      "requiredPriceRows": 1
+    }
+  ],
+  "lundegards-beachpool": [
+    {
+      "url": "https://lundegard.se/aktiviteter/beachpoolen/",
+      "title": "Priser",
+      "heading": "Priser",
+      "prices": true,
+      "rows": "p",
+      "priceRows": "^Dagsentré 80 kr",
+      "requiredPriceRows": 1
+    }
+  ],
+  "orbaden-spa": [
+    {
+      "url": "https://orbaden.se/spa/spapaket/dagspa/",
+      "title": "Enkel spaentré",
+      "heading": "ENKEL SPAENTRÉ",
+      "prices": true,
+      "rows": "p",
+      "priceRows": "^PRIS (?:VARDAG|HELG): \\d+ SEK",
+      "requiredPriceRows": 2,
+      "terms": "Spaentré måste förbokas."
+    }
   ]
 }

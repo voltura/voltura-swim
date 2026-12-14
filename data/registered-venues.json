@@ -2515,6 +2515,17 @@
   },
   {
     "id": "ramsele-badhus",
+    "amenitiesPages": [
+        {
+          "url": "https://www.activated.se/badhus/solleftea/ramseles-badhus.html",
+          "keys": [
+            "sauna"
+          ],
+          "evidence": {
+            "sauna": "Här finns barnbassäng och bastu\\."
+          }
+        }
+    ],
     "name": "Ramsele badhus",
     "municipalityCode": "2283",
     "operator": "Sollefteå kommun",
@@ -10879,7 +10890,16 @@
         ]
       }
     ],
-    "amenitiesPages": [{
+    "amenitiesPages": [
+        {
+          "url": "https://bddf1286-c009-4b42-a591-a484f433fb09.azurewebsites.net/sv/verksamheter/sigtuna-fritidscenter/",
+          "keys": [
+            "sauna"
+          ],
+          "evidence": {
+            "sauna": "Här finns även en barnpool, större bubbelpool samt herr- och dambastu\\."
+          }
+        },{
       "url": "https://www.destinationsigtuna.se/sv/verksamheter/sigtuna-fritidscenter/",
       "keys": ["cafe"],
       "evidence": { "cafe": "I cafét finns snacks och smörgåsar till försäljning" }
@@ -11125,7 +11145,16 @@
       "keys": ["sauna"],
       "evidence": { "sauna": "^Vår simhall .* avkoppling i varmvattenbassäng, bubbelpool och bastu\\." }
     },
-    "amenitiesPages": [{
+    "amenitiesPages": [
+        {
+          "url": "https://sportsclubvallentuna.se/om-oss/",
+          "keys": [
+            "sauna"
+          ],
+          "evidence": {
+            "sauna": "avkoppling i varmvattenbassäng, bubbelpool och bastu"
+          }
+        },{
       "url": "https://sportsclubvallentuna.se/vart-utbud/grupptraning/",
       "selector": "main p:contains('Här kan du träna både vattenjympa och -cirkel.')",
       "keys": ["classes"],
@@ -12097,7 +12126,16 @@
         { "title": "Hoppbassängen", "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/hoppbassang/" }
       ]
     },
-    "amenitiesPages": [{
+    "amenitiesPages": [
+        {
+          "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/infor-ditt-besok/",
+          "keys": [
+            "cafe"
+          ],
+          "unavailableEvidence": {
+            "cafe": "Du kan köpa enklare mat på plats via automat eller ta med egen mat och äta i cafédelen\\."
+          }
+        },{
       "url": "https://www.uppsala.se/kultur-idrott-fritid/plats/simhallar-och-badhus/uppsala-simarena/hoppbassang/",
       "keys": ["divingTower"],
       "evidence": { "divingTower": "^Här finns svikter på \\d+ och \\d+ meter (?:och|samt) plattform på \\d+, \\d+ och \\d+ meter\\." }
@@ -18380,6 +18418,17 @@
   },
   {
     "id": "ostra-simhall-jokkmokk",
+    "amenitiesPages": [
+        {
+          "url": "https://www.rfsisu.se/download/18.7168332c19c47bde3ab69044/1770977742871/Jokkmokk%20VT%202026.pdf",
+          "keys": [
+            "classes"
+          ],
+          "evidence": {
+            "classes": "Vattengympa"
+          }
+        }
+    ],
     "visitPages": [
       {
         "url": "https://www.jokkmokk.se/kultur-och-fritid/allmaent-bad-oestra-simhall/",
@@ -18962,7 +19011,25 @@
         ]
       }
     ],
-    "amenitiesPages": [{
+    "amenitiesPages": [
+        {
+          "url": "https://pajalanytt.se/samhalle/pajala-badhus-centralortens-nav-for-simning-sportotek-och-en-politisk-strid-87487",
+          "keys": [
+            "sauna"
+          ],
+          "evidence": {
+            "sauna": "kompletterad av en mindre barn-/plaskbassäng, bastu och ett enklare café"
+          }
+        },
+        {
+          "url": "https://pajalanytt.se/samhalle/pajala-badhus-centralortens-nav-for-simning-sportotek-och-en-politisk-strid-87487",
+          "keys": [
+            "classes"
+          ],
+          "evidence": {
+            "classes": "där äldre stärker kroppen i vattengympan"
+          }
+        },{
       "url": "https://www.pajala.se/fritid-och-kultur/idrott-och-motion/pajala-badhus/",
       "keys": ["cafe"],
       "evidence": { "cafe": "caféet öppet 1 h längre" }
@@ -20104,6 +20171,15 @@
       }
     ],
     "amenitiesPages": [
+        {
+          "url": "https://www.badkartan.se/0482831/R%C3%A5ne%C3%A5_badhus",
+          "keys": [
+            "sauna"
+          ],
+          "evidence": {
+            "sauna": "På badhuset finns även bastu samt gym\\."
+          }
+        },
       {
         "url": "https://www.korpen.se/korpenlulea/aktiviteter/vattentraning/",
         "keys": ["classes"],
@@ -29498,6 +29574,17 @@
   },
   {
     "id": "horndals-badhus",
+    "amenitiesPages": [
+        {
+          "url": "https://www.allabadplatser.se/a/dalarnas-lan/avesta/horndals-simhall/2972/",
+          "keys": [
+            "sauna"
+          ],
+          "evidence": {
+            "sauna": "Motionsbassäng, bastu, vattengympa\\."
+          }
+        }
+    ],
     "name": "Horndals badhus",
     "operator": "Avesta kommun",
     "municipalityCode": "2084",
@@ -40436,7 +40523,16 @@
       },
       "statement": "^Vattentemperaturen håller sig på"
     },
-    "amenitiesPages": [{
+    "amenitiesPages": [
+        {
+          "url": "https://www.allabadplatser.se/a/vastmanlands-lan/koping/malmabadet-malmahallen/3032/",
+          "keys": [
+            "sauna"
+          ],
+          "evidence": {
+            "sauna": "Det finns också bastu\\."
+          }
+        },{
       "url": "https://koping.se/kultur-fritid--natur/simma-och-bada/malmabadet/simma-och-lek-hos-oss/fika-och-ata.html",
       "keys": ["cafe"],
       "evidence": { "cafe": "^Vi säljer enklare mat, fika\\b" }
@@ -41657,6 +41753,17 @@
   },
   {
     "id": "stromstads-badanstalt",
+    "amenitiesPages": [
+        {
+          "url": "https://www.stromstad-bad.se/faq/",
+          "keys": [
+            "cafe"
+          ],
+          "evidence": {
+            "cafe": "Vi säljer kaffe, the, dricka, frukt, kakor, choklad mm i receptionen\\."
+          }
+        }
+    ],
     "visitPages": [
       {
         "title": "Badblöja och föreningens banor i Strömstads simhall",
@@ -42277,6 +42384,17 @@
   },
   {
     "id": "strandvagens-varmvattenbassang",
+    "amenitiesPages": [
+        {
+          "url": "https://nybro.se/uppleva-gora/idrott-motion/sport-och-fritidsanlaggningar/badanlaggningar/varmvattenbassang/",
+          "keys": [
+            "classes"
+          ],
+          "evidence": {
+            "classes": "Skonsam träning eller vattengympa i liten grupp\\."
+          }
+        }
+    ],
     "name": "Strandvägens varmvattenbassäng",
     "municipalityCode": "0881",
     "operator": "Nybro kommun",
@@ -47499,6 +47617,15 @@
   {
     "id": "karlskrona-simhall",
     "amenitiesPages": [
+        {
+          "url": "https://www.visitkarlskrona.se/sv/karlskrona-simhall",
+          "keys": [
+            "divingTower"
+          ],
+          "evidence": {
+            "divingTower": "Hopptorn och trampolin finns\\."
+          }
+        },
       {
         "url": "https://www.karlskronasimsallskap.se/simskola/privatundervisning/",
         "selector": "#main #page-0 p:contains('Simundervisningen sker')",
@@ -52558,6 +52685,17 @@
   },
   {
     "id": "vadstena-simhall",
+    "amenitiesPages": [
+        {
+          "url": "https://www.vadstena.se/den-17-oktober-oppnar-simhallen/",
+          "keys": [
+            "sauna"
+          ],
+          "evidence": {
+            "sauna": "Även bastun går att använda från och med måndag\\."
+          }
+        }
+    ],
     "name": "Vadstena simhall",
     "municipalityCode": "0584",
     "operator": "Vadstena kommun",
@@ -52635,7 +52773,16 @@
   },
   {
     "id": "gusums-simhall",
-    "amenitiesPages": [{
+    "amenitiesPages": [
+        {
+          "url": "https://www.barnsemester.se/?Itemid=79&att=24&index.php=&option=com_attractions&view=list",
+          "keys": [
+            "classes"
+          ],
+          "evidence": {
+            "classes": "Här kan du bada, basta, motionssimma, träna vattengymnastik"
+          }
+        },{
       "url": "https://www.naturkartan.se/sv/ostergotlands-lan/gusums-simhall",
       "selector": "body:has(h1:contains(\"Gusums simhall\")) li:has(> svg[aria-label=\"Bastu\"])",
       "keys": [
@@ -56384,6 +56531,17 @@
   },
   {
     "id": "spangabadet",
+    "amenitiesPages": [
+        {
+          "url": "https://foreningsservice.stockholm/hitta-idrottsanlaggningar-som-bokas/idrottsanlaggning/spangahallen",
+          "keys": [
+            "gym"
+          ],
+          "evidence": {
+            "gym": "Motionsrum: 10 x 20 meter\\."
+          }
+        }
+    ],
     "visitPages": [
       {
         "url": "https://www.kappis.se/om-foreningen/simhallar/",
@@ -64934,6 +65092,17 @@
   },
   {
     "id": "nova-park-water-lounge",
+    "amenitiesPages": [
+        {
+          "url": "https://novapark.se/",
+          "keys": [
+            "sauna"
+          ],
+          "evidence": {
+            "sauna": "Här finns bland annat en sjöformad pool, jacuzzi, bastu och isbar"
+          }
+        }
+    ],
     "visitPages": [
       {
         "url": "https://novapark.se/water-lounge/for-spahelgen/spapaket/",
@@ -72051,6 +72220,26 @@
   },
   {
     "id": "hotel-1622-spa",
+    "amenitiesPages": [
+        {
+          "url": "https://www.hotel1622.se/sv/spa",
+          "keys": [
+            "sauna"
+          ],
+          "evidence": {
+            "sauna": "Bastur, torr-och ångbastu"
+          }
+        },
+        {
+          "url": "https://www.hotel1622.se/sv/spa",
+          "keys": [
+            "cafe"
+          ],
+          "evidence": {
+            "cafe": "Restaurang Tegel"
+          }
+        }
+    ],
     "visitPages": [{
       "url": "https://www.hotel1622.se/sv/dagspa",
       "title": "Priser för dagspa med måltid",
@@ -72737,6 +72926,17 @@
   },
   {
     "id": "linneabassangen-uppsala",
+    "amenitiesPages": [
+        {
+          "url": "https://linneabassangen.se/om-bassangen/",
+          "keys": [
+            "cafe"
+          ],
+          "unavailableEvidence": {
+            "cafe": "I entréhallen finns en kaffemaskin som du betalar med kort i\\."
+          }
+        }
+    ],
     "photoSources": [
       {
         "url": "https://linneassimskola.se/linneabassangen",
