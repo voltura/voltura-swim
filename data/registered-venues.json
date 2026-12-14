@@ -24489,6 +24489,12 @@
             "selector": ".wpb_wrapper p:contains(\"Under onsdagar välkomnar vi våra allra minsta gäster till spa\")",
             "pattern": "^Under onsdagar välkomnar vi våra allra minsta gäster till spa[.]",
             "text": "Babyspa för en vuxen med bebis bokas separat på onsdagar; kontrollera säsongens datum."
+          },
+          {
+            "selector": ".wpb_wrapper p:contains(\"Frukost och spa för en förälder och bebis\")",
+            "lineCount": 5,
+            "pattern": "Frukost och spa för en förälder och bebis:\\s*295 kr[.]\\s*Syskon 175 kr[.]",
+            "text": "Det bokade Babyspa-paketet med frukost kostar 295 kr för en förälder och bebis, samt 175 kr per syskon."
           }
         ]
       }
@@ -66885,6 +66891,34 @@
             "lineCount": 3,
             "pattern": "(?=.*Tillgång till Art Garden Spa från kl[.] 19[.]00 till kl[.] 24[.]00 på ankomstdagen)(?=.*En övernattning och vår stora frukostbuffé)(?=.*En 2-rätters middag på restaurang Flora)",
             "text": "Det separata paketet Late Night Spa med middag och övernattning ger tillgång till spaet kl. 19.00–24.00 på ankomstdagen."
+          }
+        ]
+      },
+      {
+        "url": "https://arkenhotel.com/erbjudanden/familjespa-halvdag/",
+        "title": "Jullovets bokningsbara familjespa",
+        "selector": "html:has(head link[rel=canonical][href=\"https://arkenhotel.com/erbjudanden/familjespa-halvdag/\"]) main h1",
+        "requiredText": "^Familjespa halvdag$",
+        "validTo": "2027-01-08",
+        "rules": [
+          {
+            "selector": "main p:contains(\"Jullov:\"), main p:contains(\"Sportlov:\")",
+            "pattern": "Jullov:\\s*4[-–]8 januari 2027",
+            "text": "Familjespa med lunch annonseras för 4–8 januari 2027. Se bokningen för lediga pass."
+          }
+        ]
+      },
+      {
+        "url": "https://arkenhotel.com/erbjudanden/familjespa-halvdag/",
+        "title": "Sportlovets bokningsbara familjespa",
+        "selector": "html:has(head link[rel=canonical][href=\"https://arkenhotel.com/erbjudanden/familjespa-halvdag/\"]) main h1",
+        "requiredText": "^Familjespa halvdag$",
+        "validTo": "2027-02-19",
+        "rules": [
+          {
+            "selector": "main p:contains(\"Jullov:\"), main p:contains(\"Sportlov:\")",
+            "pattern": "Sportlov:\\s*15[-–]19 februari 2027",
+            "text": "Familjespa med lunch annonseras för 15–19 februari 2027. Se bokningen för lediga pass."
           }
         ]
       }

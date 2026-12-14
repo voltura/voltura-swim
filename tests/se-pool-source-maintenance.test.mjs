@@ -5,7 +5,7 @@ import babysim from "../data/babysim.json" with { type: "json" };
 import venues from "../data/registered-venues.json" with { type: "json" };
 import { refreshBabysim } from "../scripts/babysim.mjs";
 import { importMedley } from "../scripts/medley.mjs";
-import { parseRegistered } from "../scripts/registered.mjs";
+import { importRegistered, parseRegistered } from "../scripts/registered.mjs";
 import { refreshSpaAmenities, reviewedAmenityOffers } from "../scripts/visitor-amenities.mjs";
 import { sectionAmenity } from "../src/model.ts";
 import { applyReviewedPhotos } from "../scripts/reviewed-photos.mjs";
@@ -115,4 +115,22 @@ test("Utö counts operator-confirmed wooden tubs without adding public hours", (
   assert.equal(section.reservationOnly,true);
   assert.deepEqual(section.hours,[]);
   assert.throws(() => parseRegistered(venue,html.replace("fyra","tre"),html.replace("fyra","tre"),day,stamp));
+});
+
+test("Arken expires only its passed family edition during a full source outage", async () => {
+  const id = "arken-art-garden-spa";
+  const config = venues.find(v => v.id === id);
+  const pages = config.visitPages.slice(-2);
+  const notes = pages.map(p => p.rules[0].text);
+  const h = [{label:"Spa",kind:"swim",week:Array(7).fill(null),source:{url:config.url,checkedAt:stamp}}];
+  const links = [{title:"Unchanged official booking page",url:pages[0].url}];
+  const prior = {facilities:[{id,name:config.name,sections:[{id,hours:h,amenities:{},sources:{hours:h[0].source},visit:{notes:[...notes,"Unrelated detail"],links}}]}]};
+  const run = async (date, previous) => (await importRegistered(async () => { throw Error("offline"); },
+    attempt,previous,date + "T08:30:00Z",date)).find(v => v.id === id).sections[0];
+  const during = await run("2027-01-08",prior);
+  assert.deepEqual(during.visit.notes,[...notes,"Unrelated detail"]);
+  const after = await run("2027-01-09",prior);
+  assert.deepEqual(after.visit.notes,[notes[1],"Unrelated detail"]);
+  assert.deepEqual(after.visit.links,links);
+  assert.deepEqual(after.hours,h);
 });
