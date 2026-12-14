@@ -19,6 +19,7 @@ import { createHash } from "node:crypto";
 import { registeredSources } from "./registered-sources.mjs";
 import { forgetMaryhillPropertyHours, parseMaryhillDayPass } from "./maryhill-day-pass.mjs";
 import { collectOasenMemberSchedule } from "./oasen-kungsholmen-member-schedule.mjs";
+import { applyHogbyPackageWindows, collectHogbyPackageWindows, hogbyPackagePage } from "./hogby-day-spa-bookings.mjs";
 import { collectDuvaFamilySwim } from "./swedish-duva-family-swim.mjs";
 import { collectHagastrandBookings } from "./swedish-hagastrand-bookings.mjs";
 import { parseSkjulstabastun } from "./swedish-skjulstabastun.mjs";
@@ -20292,7 +20293,7 @@ async function refreshRegisteredVisitPages(section, prior, pages, fetchOfficial,
   }
 }
 
-export async function importRegistered(fetchOfficial, trySource, previous, stamp, today, seed) {
+export async function importRegistered(fetchOfficial, trySource, previous, stamp, today, seed, { readHogbyCalendar } = {}) {
   // Prefer last-published evidence. The verified seed covers venues awaiting their first successful refresh.
   const old = new Map([...seed?.facilities ?? [], ...previous?.facilities ?? []].flatMap(facility => facility.sections.map(section =>
     [section.id, { ...facility, sections: [section] }])));
@@ -20480,6 +20481,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       let almungeIndex;
       let supplementalOpeningPage;
+      let hogbyOperatorPage;
       const verified = await trySource(venue.name, async () => {
         if (!venue.operator || !municipalityNames.has(venue.municipalityCode)) {
           throw new Error("Missing registered operator or municipality: " + venue.id);
@@ -20521,6 +20523,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
             return parsed;
           }) : undefined]);
         if (venue.format === "almungeEvents") almungeIndex = hoursCalendar ?? null;
+        if (venue.id === "hogby-spa" && hours === hogbyPackagePage) hogbyOperatorPage = openingHtml;
         if (["hannabadet", "flens-simhall", "savar-simhall", "storsjohallen-aquarena"].includes(venue.id)) supplementalOpeningPage = openingHtml;
         const prior = fallback?.sections[0];
         const previouslyFetchedHours = prior?.sources.hours?.url === hours && prior.sources.hours.checkedAt;
@@ -20882,6 +20885,13 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       if (!verified && venue.id === martenslundPensionerId) fallback = removeObsoleteMartenslundHours(fallback);
       let facility = verified ?? fallback;
+      if (facility && venue.id === "hogby-spa") {
+        const section = { ...facility.sections[0] };
+        const schedule = await collectHogbyPackageWindows(hogbyOperatorPage, previousSection ?? fallback?.sections[0],
+          today, stamp, trySource, readHogbyCalendar);
+        applyHogbyPackageWindows(section, schedule);
+        facility = { ...facility, sections: [section] };
+      }
       if (facility && venue.id === "kallan-hotell-spa") {
         const section = facility.sections[0];
         // Correct only the known obsolete address and pin, including during an outage.
