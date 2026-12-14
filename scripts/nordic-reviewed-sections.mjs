@@ -122,7 +122,7 @@ function migrateTommolansalmi(candidate, seed) {
   if (current?.sections.length !== 1 || reviewed?.sections.length !== 2) return false;
   const digest = value => createHash("sha256").update(JSON.stringify(value)).digest("hex");
   if (digest(current) !== "02937af5a7e775dda88ba8c0a5cc9b2a91ba90764646bed22e10fe7e956d1459" ||
-      digest(reviewed) !== "286fb92277d93c1dabc43cba47af2cfb30fdcf4bd8a02882c96fddeddf60ac4b") return false;
+      digest(reviewed) !== "e95a3ec0e919a5700be1de6e79acf7805ea456c683f942f4a02bcc6390505a34") return false;
   validateMarketCatalogue("fi", seed, true);
   current.sections = structuredClone(reviewed.sections);
   return true;
@@ -139,7 +139,7 @@ function valkealaSauna(candidate, seed) {
   const [hall, sauna] = reviewed.sections;
   if (sauna.id !== "fi-valkealatalon-rantasauna" ||
       createHash("sha256").update(JSON.stringify(sauna)).digest("hex") !==
-      "1768bb219babc340d5ae29ff43b14dca9eb299ddbd7a927fa14fd4d3ed5e425c" ||
+      "8e83163246755fe3019918d637fdacdad238619fe4828a660b5571d878753406" ||
       ![current.sections[0], hall].every(s => s.id === id && s.website === sauna.website &&
         s.address === sauna.address)) return;
   return { current, sauna };

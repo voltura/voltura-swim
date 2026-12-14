@@ -9,7 +9,7 @@ const coverEligible = photo => !photo.license || photo.cover !== false;
 // and to the exact old and correct image URLs; do not strip unrelated photos.
 const raumaSaunaSource = "https://www.rauma.fi/kulttuuri-ja-vapaa-aika/liikunta/liikuntatilat-ja-paikat/uimapaikat-ja-rantasaunat/";
 const wrongPitkajarviUrl = "https://www.rauma.fi/wp-content/uploads/2024/06/mantereenpaan_sauna_rantaan.jpg";
-const correctPitkajarviUrl = "https://www.rauma.fi/wp-content/uploads/2024/06/pitkajarvi-saunasivusta-928x575.jpg";
+const correctPitkajarviUrl = "https://www.rauma.fi/wp-content/uploads/2024/06/pitkajarvi-saunasivusta.jpg";
 
 function correctRaumaSaunaPhoto(facility, section, photos, additions) {
   const fix = additions.find(photo => photo.url === correctPitkajarviUrl && photo.source === raumaSaunaSource);

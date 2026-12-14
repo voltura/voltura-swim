@@ -38,7 +38,11 @@ test("Tammisaari swim and entry programmes match the official page", () => {
   assert.equal(s.amenities.gym.available, true, "gym");
   assert.match(s.amenities.gym.note, /samassa kompleksissa; kertalippu uimahallin kassalta/u);
   assert.ok(s.admission[0].prices.includes("Aikuinen 6,50 €"));
-  for (const key of ["babysim", "divingTower", "cafe", "relaxArea"])
+  assert.equal(s.amenities.relaxArea.available, true, "relaxArea");
+  assert.deepEqual(s.amenities.relaxArea.source, {
+    url: "https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/uimahalli/",
+    checkedAt: "2026-12-13T12:00:00.000Z" });
+  for (const key of ["babysim", "divingTower", "cafe"])
     assert.equal(s.amenities[key].available, null, key);
 });
 

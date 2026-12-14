@@ -645,7 +645,7 @@ export const publicFilters = [
   ["fi-juurikkasaari-jyvaskyla", { name:"Juurikkasaari", operator:"Juurikka Catering Oy", operatorAlias:"", code:"179", headings:[],
     url:"https://www.juurikkasaari.fi/saunat-ja-aktiviteetit/saunamaailma-talvi/",
     amenities:{ sauna:/Sauna lämpenee keskiviikkoisin klo 15-19/u,
-      cafe:/Saunajuomat voit lunastaa tullessasi päätalon puolelta/u,
+      cafe:/Saunajuomat voit lunastaa tullessasi päätalon puolelta/u,classes:/Saunajooga/u,
       accessible:/Aallossa on pyörätuolipaikka/u } }],
   ["fi-kankaan-sauna-jyvaskyla", { name:"Kankaan sauna", operator:"Kankaan Sauna", operatorAlias:"", code:"179", h1:"INFO",
     url:"https://kankaansauna.fi/info/",
@@ -758,7 +758,7 @@ export const publicFilters = [
      amenities:{cafe:/palkittu pizzeria, saunamaailma ja avanto/u}}]}],
   ["fi-mukkulan-kartanon-rantasaunat",{name:"Mukkulan Kartanon rantasaunat",operator:"Mukkulan Kartano",code:"398",environment:"mixed",
    headings:[],url:"https://www.mukkulankartano.fi/fi/rantasauna",
-   amenities:{sauna:/Rantasaunan yleisvuorot 10 € \/ hlö/u}}],
+   amenities:{sauna:/Rantasaunan yleisvuorot 10 € \/ hlö/u,hotTub:/lämpimässä paljussa/u,relaxArea:/kuusi pehmeää nojatuolia, joissa voi rentoutua/u}}],
   // r140/r139 2026-12-12. Keuruu/Simmari/Ivalo pools renovation-closed;
   // absent closure proofs self-clear at reopening.
   ["fi-kurikan-uimahalli-molskis",{name:"Kurikan uimahalli Molskis",operator:"Kurikka",code:"301",
@@ -988,7 +988,7 @@ export const publicFilters = [
   // Saunakeidas EN page; Eräluvat canonical pin as Hannukuru).
   // Havukkalammen seeded unwired (proof PDF-only), Paljakka held stale.
   ["fi-saunakeidas-joensuu",{name:"Saunakeidas",operator:"Saunakeidas",code:"167",environment:"mixed",allowReservationOnly:true,headings:[],
-   url:"https://www.saunakeidas.fi/en/",amenities:{sauna:/Our two spacious saunas/u}}],
+   url:"https://www.saunakeidas.fi/en/",amenities:{sauna:/Our two spacious saunas/u},absent:{divingTower:/never jump off the pier/u}}],
   ["fi-valvatin-sauna-perho",{name:"Valvatin sauna",operator:"Metsähallitus",code:"584",environment:"mixed",
    h1:"Sauna",canonical:"https://www.eraluvat.fi/areas/valvatin-saunamaksu-1284/products/sauna-61",
    url:"https://www.eraluvat.fi/kohteet/valvatin-saunamaksu-1284/tuotteet/sauna-61",
@@ -1029,7 +1029,7 @@ export const publicFilters = [
    amenities:{sauna:/Yleisösauna on avoinna klo 17–21/u},
    extraSources:[{h1:"Experiential Smoke Sauna Atmosphere in the Heart of Nature",
      url:"https://kivitasku.com/english/saunas-haikusauna/",
-     amenities:{hotTub:/eight-person hot tub/u}}]}],
+     amenities:{hotTub:/eight-person hot tub/u,relaxArea:/covered terrace where guests can cool off/u}}]}],
   ["fi-revontulen-saunamaailma-hankasalmi",{name:"Revontulen Saunamaailma",operator:"Revontuli Resort",code:"077",environment:"mixed",
    headings:[],url:"https://revontuli.fi/en/sauna-eng/",
    amenities:{sauna:/Open Sauna Night – Sauna Hopping/u,
