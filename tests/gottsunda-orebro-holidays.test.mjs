@@ -56,3 +56,22 @@ test("Örebro Hagabadet reads the combined holiday swim/reception column, separa
   assert.throws(() => parseRegistered(venue, partial, undefined, day, stamp, undefined, section),
     /previously published pool hours/iu);
 });
+
+test("Gottsundabadet scopes lap times and Friday age gates to regular evenings", () => {
+  const ordinary = gottsunda();
+  const detailed = ordinary.replace("Måndag - fredag</div>", "Måndag - fredag (endast motionssim 19.00-21.00)</div>")
+    .replace("</main>","<h2>Aktiviteter i simhallen</h2><ul><li>Vuxenkväll fredag, åldersgräns 16 år. 18.00-21.00</li></ul></main>");
+  const v=byId("gottsundabadet");
+  const section=parseRegistered(v,detailed,undefined,day,stamp).sections[0];
+  const at=(label,date)=>hoursFor(section,section.hours.find(g=>g.label===label),date);
+  assert.deepEqual(at("Simhall","2026-12-14"),interval(390,1140));
+  assert.deepEqual(at("Motionssim","2026-12-14"),[{start:1140,end:1260,note:"Endast motionssim"}]);
+  assert.deepEqual(at("Simhall","2026-12-18"),interval(390,1080));
+  assert.deepEqual(at("Vuxenkväll","2026-12-18"),[{start:1080,end:1140,restricted:true,note:"16-årsgräns"}]);
+  assert.equal(section.hours.find(g=>g.label==="Vuxenkväll").poolKind,undefined);
+  assert.deepEqual(at("Motionssim","2026-12-18"),[{start:1140,end:1260,restricted:true,note:"16-årsgräns · Endast motionssim"}]);
+  assert.deepEqual(at("Simhall","2027-01-01"),interval(480,1200));
+  assert.deepEqual(at("Motionssim","2027-01-01"),[]);
+  assert.deepEqual(at("Vuxenkväll","2027-01-01"),[]);
+  assert.throws(()=>parseRegistered(v,ordinary,undefined,day,stamp,undefined,section),/missing previously verified .* evening/iu);
+});

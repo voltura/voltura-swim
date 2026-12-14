@@ -21,6 +21,7 @@ function parse(html=fixture,today="2026-12-30") {
 test("Älvsbyn rolls dated winter swim activities across New Year without guessing sibling basin hours",()=>{
  const {exceptions,lanes}=parse();
  assert.deepEqual(exceptions.find(x=>x.from==="2026-12-31"&&x.label==="Allmänbad").intervals,[{start:480,end:780}]);
+ for (const label of ["Motionssim","Allmän rehab"]) assert.deepEqual(exceptions.find(x=>x.from==="2026-12-31"&&x.label===label).intervals,[]);
  assert.ok(exceptions.some(x=>x.from==="2027-01-01"&&x.label==="Allmän rehab"&&x.intervals[0].restricted));
  assert.ok(!exceptions.some(x=>["Barnlandet","Varmvattenbassängen"].includes(x.label)));
  assert.deepEqual(lanes.get("2027-01-02"),[{date:"2027-01-02",start:600,end:960,publicLanes:1,activities:[]}]);
@@ -29,5 +30,6 @@ test("Älvsbyn rolls dated winter swim activities across New Year without guessi
 test("Älvsbyn rejects missing days, conflicting labels and uncertain activity scope",()=>{
  assert.throws(()=>parse(fixture.replace("NYÅRSAFTON 31/12","NYÅRSAFTON 30/12")),/Conflicting/u);
  assert.throws(()=>parse(fixture.replace("Bara allmänbad","Okänt bad")),/Unrecognized/u);
+ assert.throws(()=>parse(fixture.replace("Bara allmänbad.</p>","Bara allmänbad.<br>13:00-14:00 Allmänbad &amp; 1 bana motionssim.</p>")),/Conflicting/u);
  assert.throws(()=>parse(fixture.replace("<p>NYÅRSAFTON","<p hidden>NYÅRSAFTON")),/Conflicting/u);
 });

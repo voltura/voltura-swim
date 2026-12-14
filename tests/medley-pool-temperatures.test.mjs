@@ -28,6 +28,21 @@ test("Medley reads separate basin ranges and lane counts in the shared panel wit
   assert.equal(after[0].temperature, undefined);
 });
 
+test("Tinnerbäcksbadet measures only the named indoor adventure and diving areas", () => {
+  const facts = "<h3>Hopptorn &amp; svikter</h3><div><p>Vi har två trampoliner för synkro hopp på 1 meter och 3 meter. "
+    + "Hopptorn finns på 1, 3 och 5 meter. Djup 4:00. Temperatur: 28-28,5</p></div>"
+    + "<h3>Bubbelpool</h3><div><p>En bubbelpool i upplevelsebadet + fler i relaxen. Temperatur 36</p></div>"
+    + "<h3>Upplevelsebad</h3><div><p>Vågbassäng, strömkanal, splash, bubbelpool samt en avdelning för mindre barn. "
+    + "Temperatur 30 grader på delen för större barn/vuxna och 32 grader på delen för mindre barn.</p></div>"
+    + "<h3>Utomhusbad</h3><div><p>Temperatur 25 grader.</p></div>";
+  assert.deepEqual(refresh("tinnerbacksbadet", facts), [
+    { name: "Hoppbassängen", kind: "diving", depth: [4, 4], temperature: [28, 28.5] },
+    { name: "Bubbelpool i upplevelsebadet", kind: "leisure", temperature: [36, 36] },
+    { name: "Upplevelsebad", kind: "leisure", temperature: [30, 32] },
+  ]);
+  assert.deepEqual(refresh("lidingo-simhall", facts), []);
+});
+
 test("Medley applies prose to the named basin, including a direct following description", () => {
   const solna = "<p>Nya Solna simhall. Den stora 25 metersbassängen med 12 banor som håller 27 grader. Undervisningsbassängen håller 29 grader. Vi har en multibassäng. Den är 10x5 meter och håller 33 graders värme. I barnbassängen är det 30 grader varmt.</p>";
   const pools = refresh("solna-simhall", solna);

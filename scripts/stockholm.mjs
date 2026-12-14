@@ -645,7 +645,76 @@ export async function refreshStockholmSupportAdmission(entries, previous, fetchO
   }
 }
 
+const cityHolidayBase = city + "/aktuellt/kalendarium/2026/12/";
+const cityHolidayActivities = {
+  husbybadet: [
+    ["22", "lek-i-simhallen-for-dig-som-ar-1219-ar2", "Lek i simhallen för dig som är 12–19 år",
+      "13.00–15.30", "Husbybadet, Edvard Griegsgången 30", "Vattenlek för ungdomar 12–19 år kl. 13.00–15.30."],
+    ["23", "prova-pa-familjevattengympa", "Prova på familjevattengympa",
+      "12.15–13.00", "Husbybadet, Edvard Griegsgången 30", "Prova på familjevattengympa kl. 12.15–13.00."],
+    ["27", "prova-pa-simhopp-med-polisens-idrottsforening", "Prova på simhopp med Polisens idrottsförening",
+      "13.00–15.00", "Husbybadet, Edvard Griegsgången 30", "Prova på simhopp med instruktör kl. 13.00–15.00. Endast för simkunniga."],
+  ],
+  "gih-badet": [
+    ["26", "julmys-i-simhallen-pa-annandag-jul", "Julmys i simhallen på annandag jul",
+      "13.00–16.00", "GIH-badet, Drottning Sofias väg 20", "Julmys och vattenlek kl. 13.00–16.00."],
+  ],
+  "hogdalens-simhall": [
+    ["28", "vattenlek-i-plaskis-for-barn-05-ar2", "Vattenlek i plaskis för barn 0–5 år",
+      "10.00–10.30", "Högdalens sim- och idrottshall, Rangstaplan 2", "Vattenlek med simlärare för barn 0–5 år kl. 10.00–10.30."],
+  ],
+};
+const cityActivityDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm", dateStyle: "short" });
+
+export async function refreshStockholmHolidayActivities(section, previous, fetchOfficial, trySource, checkedAt) {
+  const sources = cityHolidayActivities[section.id];
+  if (!sources || section.environment !== "indoor") return;
+  const today = cityActivityDate.format(new Date(checkedAt));
+  const owned = new Set(sources.map(([, slug]) => cityHolidayBase + slug + "/"));
+  const retained = (section.notices ?? []).filter(notice => !owned.has(notice.url));
+  const notices = await Promise.all(sources.map(async ([day, slug, heading, clock, address, text]) => {
+    const date = "2026-12-" + day, url = cityHolidayBase + slug + "/";
+    if (date < today || date > addDays(today, 16)) return null;
+    const verified = await trySource(url, async () => {
+      const $ = load(await fetchOfficial(url));
+      const rows = $("main p.m-none").toArray().map(node => normal($(node).text()));
+      return $("link[rel=canonical]").length === 1 && $("link[rel=canonical]").attr("href") === url &&
+        $("main h1").length === 1 && normal($("main h1").text()) === heading &&
+        $("main p.m-none time[datetime='" + date + "']").length === 1 &&
+        rows.includes("Tid: " + clock) && rows.includes("Plats: " + address) &&
+        !$("main p").toArray().some(node =>
+          /^(?:obs[!.]?\s*)?(?:aktiviteten|arrangemanget|evenemanget) är inställ[dt][.!]?$/iu.test(normal($(node).text())));
+    });
+    if (verified) return { text, from: date, to: date, url };
+    return verified === undefined ? previous?.notices?.find(n => n.url === url && n.from === date && n.to === date) : null;
+  }));
+  section.notices = [...retained, ...notices.filter(Boolean)];
+}
+
 export async function refreshStockholmFacilityAmenities(section, previous, fetchOfficial, trySource, checkedAt) {
+  await refreshStockholmHolidayActivities(section, previous, fetchOfficial, trySource, checkedAt);
+  if (section.id === "husbybadet" && section.name === "Husbybadet" && section.environment === "indoor" &&
+      section.website === city + "/trana-gymma-simma/husbybadet/" && !section.amenities.divingTower) {
+    const club = "https://www.polisensimhopp.se/start/?ID=618530";
+    const canonical = "https://polisensimhopp.web.sportadmin.se/start/?ID=618530";
+    const note = "Husbybadet har en 3-metersplattform som används vid simhopp med instruktör. Fria hopptider är inte bekräftade.";
+    const proof = await trySource(club, async () => {
+      const $ = load(await fetchOfficial(club));
+      if ($("link[rel=canonical]").attr("href") !== canonical) return false;
+      const card = $(".sa-paragraph").filter((_, node) =>
+        normal($(node).find("h2.sa-paragraph__title").text()) === "Prova på simhopp på Husbybadet!");
+      if (card.length !== 1) return false;
+      const text = normal(card.find(".sa-paragraph__body").text());
+      return text.includes("Under hösten 2026 finns vi på plats på Husbybadet.") &&
+        text.includes("Du kan hoppa från kanten, svikten och 3m plattformen!");
+    });
+    const last = previous?.amenities.divingTower;
+    if (proof || proof === undefined && last?.available === true && last.source?.url === club) {
+      section.amenities.divingTower = proof ? { available: true, source: fieldSource(club, checkedAt) } : last;
+      if (!section.visit.notes.includes(note)) section.visit.notes.push(note);
+      if (!section.visit.links.some(link => link.url === club)) section.visit.links.push({ title: "Simhopp med instruktör på Husbybadet", url: club });
+    }
+  }
   if (section.id === "nytorpsbadet" && !section.amenities.cafe) {
     const kiosk = await trySource(nytorpsbadetPark, async () => {
       const $ = load(await fetchOfficial(nytorpsbadetPark));
@@ -828,6 +897,17 @@ function outdoorPoolDepthNotes(facts, pools, id) {
 }
 
 const cityIndoorDepths = {
+  "farsta-simhall": ["Farsta simhall", [
+    ["25-metersbassängen", /^25-metersbassäng[.] Djup ([0-9,]+)[–-]([0-9,]+) meter[.] Temperatur/iu],
+    ["Undervisningsbassängen", /^Undervisningsbassäng[.] Djup ([0-9,]+)[–-]([0-9,]+) meter[.] Temperatur/iu],
+  ]],
+  "tensta-simhall": ["Tensta simhall", [
+    ["25-metersbassängen", /^25-metersbassäng[.] Djup ([0-9,]+)[–-]([0-9,]+) meter, temperatur/iu],
+    ["Undervisningsbassängen", /^Undervisningsbassäng[.] Djup ([0-9,]+)[–-]([0-9,]+) meter, temperatur/iu],
+  ]],
+  sandsborgsbadet: ["Sandsborgsbadet", [
+    ["25-metersbassängen", /^25-metersbassäng[.] Djup ([0-9,]+)[–-]([0-9,]+) meter, temperatur/iu],
+  ]],
   "forsgrenska-badet": ["Forsgrénska badet", [
     ["25-metersbassängen", /^En 25-metersbassäng, djup ([0-9,]+) meter[–-]([0-9,]+) meter[.]/iu],
   ]],
@@ -991,6 +1071,13 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   }) : [];
   const poolDetails = poolSections.map(({ title, contents }) => normal(title + ". " + contents.text()));
   const pools = parsePools([...facts, ...poolDetails]);
+  const whirlpoolSite = { "farsta-simhall": "Farsta simhall", "skarholmens-simhall": "Skärholmens simhall" }[item.id];
+  if (whirlpoolSite && heading === whirlpoolSite && item.environment === "indoor" &&
+      item.url === city + "/trana-gymma-simma/" + item.id + "/" &&
+      facts.some(line => /^Bubbelpool[.]$/iu.test(line)) &&
+      !pools.some(pool => /^bubbelpool\b/iu.test(pool.name))) {
+    pools.push({ name: "Bubbelpool", kind: "leisure" });
+  }
   if (item.id === "eriksdalsbadets-utomhusbassanger") {
     const lap = pools.find(pool => pool.length === 50 && /\bmotionssim\b/iu.test(pool.name));
     if (lap) lap.kind = "lap";
@@ -1124,6 +1211,16 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   const assistanceDogRules = accessibility.filter(note =>
     /^Ledar- och assistanshundar är välkomna, dock inte i dusch och bassängutrymmen\.(?: Förvaring av dessa hundar är också möjlig\.)?$/iu.test(note));
   const visitOffers = groupVisitNotes($, main, item.id);
+  const practicalRules = facilityPageText($, "Bra att veta");
+  if (item.id === "husbybadet" && item.url === city + "/trana-gymma-simma/husbybadet/" &&
+      practicalRules.includes("Du kan sitta och äta eller fika egen mat inne i badet.")) {
+    visitOffers.push("Du får äta medhavd mat inne i badet.");
+  }
+  if (item.id === "hogdalens-simhall" && item.url === city + "/trana-gymma-simma/hogdalens-simhall/" &&
+      practicalRules.includes("Dusch och ombyte är tillåtet i 30 minuter efter stängningstid.")) {
+    visitOffers.push("Dusch och ombyte är tillåtna 30 minuter efter stängning; det förlänger inte badtiden.");
+  }
+
   if (item.id === theatre) {
     visitOffers.push(...accessibility.filter(note => /^Tillgänglig entré och entréhall\.?$/iu.test(note)));
     if (facilityPageText($, "Motionskurser för dig som har en funktionsnedsättning").some(line =>
@@ -1141,6 +1238,44 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   }
   if (cityCafe) visitOffers.push(`${cityCafe} finns i anläggningen.`);
   const visitNotes = item.environment === "outdoor" ? outdoorSwimmingGuidance($, item.id) : [];
+  const outdoorVenueUrl = city + "/hitta-utomhusbassang/utomhusbassang/" + item.id;
+  const exactOutdoorPage = item.environment === "outdoor" && item.url === outdoorVenueUrl + "/" &&
+    ["", "/"].some(suffix => $("head link[rel=canonical]").attr("href") === outdoorVenueUrl + suffix);
+  if (exactOutdoorPage) {
+    if (item.id === "nytorpsbadet" && facts.includes("Endast utedusch.")) visitNotes.push("Det finns bara utomhusduschar.");
+    if (item.id === "jarvabadet") {
+      if (facts.includes("Grillplats")) visitNotes.push("Det finns grillplats.");
+      if (visitorInfo.some(line => /^Det är inte tillåtet att fotografera eller filma utan tillstånd[.]?$/iu.test(line))) {
+        visitNotes.push("Fotografering och filmning kräver tillstånd.");
+      }
+    }
+    if (item.id === "vanadisbadet" || item.id === "kampementsbadet") {
+      if (practicalRules.includes("Grillning på området är inte tillåtet.")) visitNotes.push("Grillning är inte tillåten.");
+      if (practicalRules.includes("Fotografering är inte tillåtet.")) visitNotes.push("Fotografering är inte tillåten.");
+    }
+  }
+  const exactIndoorPage = item.environment === "indoor" &&
+    $("head link[rel=canonical]").attr("href") === item.url;
+  if (exactIndoorPage && item.id === "skarholmens-simhall" && main.find("li").toArray().some(node =>
+    /^25-metersbassäng[.] Djup 0,9[–-]1,8 meter, temperatur 27 grader [(]29 grader på torsdagar[)][.]$/iu.test(normal($(node).text())))) {
+    visitNotes.push("25-metersbassängen håller 27 °C utom på torsdagar, då den håller 29 °C.");
+  }
+  if (exactIndoorPage && item.id === "vastertorps-simhall") {
+    const depths = [
+      [/^25-metersbassäng, (\d+,\d+)\s*[–-]\s*(\d+,\d+) meter djup[.] Temperatur \d+ grader[.]$/iu, "25-metersbassängen"],
+      [/^Undervisningsbassäng, (\d+,\d+)\s*[–-]\s*(\d+,\d+) meter djup[.] Temperatur \d+ grader[.]$/iu, "Undervisningsbassängen"],
+    ];
+    for (const [pattern, name] of depths) {
+      const matches = visitorInfo.map(line => pattern.exec(line)).filter(Boolean);
+      if (matches.length === 1 && Number(matches[0][1].replace(",", ".")) <= Number(matches[0][2].replace(",", "."))) {
+        visitNotes.push(name + " är " + matches[0][1] + "–" + matches[0][2] + " meter djup.");
+      }
+    }
+    if (visitorInfo.some(line => /^Torrbastu[.]?$/iu.test(line))) visitNotes.push("Det finns torrbastu.");
+    if (visitorInfo.some(line => /^På tisdagar 17[.]00–19[.]00 och torsdagar 17[.]00–21[.]00 finns bara tre simbanor för motionssimning och ingen plats för lek[.] Observera också att hela bassängen är upptagen under en period de dagarna[.]$/iu.test(line))) {
+      visitNotes.push("Tisdag kl. 17.00–19.00 och torsdag kl. 17.00–21.00 är det bara motionssim i de öppna delarna. Under en del av tiden är hela bassängen bokad.");
+    }
+  }
   if (nalstaMotion) visitNotes.push(nalstaMotion);
   if (item.id === "stora-skondals-bassangbad" && item.environment === "outdoor") {
     const outdoorGym = visitorGuidance.find(line => /^I anslutning till badet finns även ett anpassat utegym och motionsspår\.$/iu.test(line));
@@ -1260,6 +1395,11 @@ export function parseSection(html, item, checkedAt, extras = {}) {
   const maintenance = item.id === theatre && links.find(link => link.url === eriksdalMaintenance);
   if (maintenance) visitLinks.push(maintenance);
   if (womensBooking) visitLinks.push(womensBooking);
+  if (exactIndoorPage && item.id === "vallingby-simhall" && closure &&
+      main.find("p").toArray().some(node => /^Vi har istället öppnat Nälstabadet för allmänheten[.]/iu.test(normal($(node).text())))) {
+    const alternate = links.find(link => link.url === city + "/trana-gymma-simma/nalstabadet/");
+    if (alternate) visitLinks.push({ title: "Bad under renoveringen: Nälstabadet", url: alternate.url });
+  }
   const projectUrl = renovationProjects[item.id];
   const projectLink = closure && links.find(link => link.url === projectUrl);
   if (projectLink) {
@@ -1313,12 +1453,25 @@ export function parseSection(html, item, checkedAt, extras = {}) {
     amenities, schedules, booking, photos: uniquePhotos,
     visit: { notes: [...new Set([...visitOffers, ...poolDetailNotes, ...accessEquipment, ...accessibleToilets, ...assistanceDogRules, ...generalVisitNotes,
       ...outdoorDepths, ...localDetails, ...cityIndoorDepthNotes(item, heading, facilityPageText($, "Fakta om anläggningen")),
+      ...(item.id === "vallingby-simhall" && item.environment === "indoor" &&
+        item.url === city + "/trana-gymma-simma/vallingby-simhall/" && closure &&
+        lead.some(line => /^Vällingby sim- och idrottshall har stängt för en stor renovering[.] Vi räknar med att öppna igen i augusti 2028[.]/u.test(line))
+        ? ["Anläggningens sida anger augusti 2028 som preliminär öppning. Något öppningsdatum är inte bekräftat."] : []),
       ...(divingEquipment ? [eriksdalDivingEquipmentNote] : [])])], links: visitLinks },
     sources: { hours: source, facts: projectLink ? { ...source, referenceDate: pageUpdateDate($) } : source,
       ...(detail ? { details: fieldSource(extras.poolsUrl, checkedAt) } : {}) },
     outdoorStatusRequired: item.environment === "outdoor",
   };
 }
+
+// Publisher only: reviewed exact Motionera hero assets. Do not imply a
+// photographer or a reuse licence, or change which photo the card uses.
+const cityReviewedHero = {
+  "beckomberga-simhall": "beckomberga.jpg",
+  "tensta-simhall": "tensta_simhall_2.jpg",
+  "vastertorps-simhall": "vastertorps-simhall.jpg",
+  "hogdalens-simhall": "hogdalen/hogdalens-simhalls-stora-bassang.jpg",
+};
 
 function venuePhotos($, item, source) {
   return $("main img").toArray().flatMap((element, index) => {
@@ -1331,7 +1484,11 @@ function venuePhotos($, item, source) {
     const hero = index === 0 && /\/c2x1_|\/b16x9_|\/serviceunitspage\//u.test(url.pathname);
     if (!dedicated && !hero) return [];
     const preview = advertisedPreview($, element, url.origin);
-    return [{ url: url.href, source, caption, ...(preview ? { preview } : {}) }];
+    const reviewedHero = cityReviewedHero[item.id];
+    const publisher = hero && reviewedHero && source === city + "/trana-gymma-simma/" + item.id + "/" &&
+      url.href === city + "/optimized/c2x1_medium/siteassets/motionera-simma-och-trana/simhallar/" + reviewedHero + "?format=jpeg"
+      ? "Stockholms stad (Motionera, simma och träna)" : undefined;
+    return [{ url: url.href, source, caption, ...(preview ? { preview } : {}), ...(publisher ? { publisher } : {}) }];
   });
 }
 

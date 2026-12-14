@@ -1,4 +1,9 @@
 {
+  "medley-sollentuna-sim-och-sporthall": {
+    "url": "https://www.medley.se/sollentuna-sim-och-sporthall/babysimskola/",
+    "evidence": "Simskola för baby Sollentuna Simhall.{0,2200}Babysimskola 3 månader\\s*[-–]\\s*11 månader.{0,160}Babysimskola\\s*[-–]\\s*steg 1"
+  },
+  "furuboda-simhall": {"url":"https://vattenharmoni.web.sportadmin.se/sida/?ID=463390", "evidence":"Tisdag\\s*13:00-13:30\\s*Babysim\\s*Furuboda"},
   "hammarbadet": {
     "url": "https://goteborg.se/wps/portal/enheter/hammarbadet/bada/simskola-och-simundervisning",
     "evidence": "Här i simhallen finns möjlighet att gå på simskola för barn och vuxna, babysim och simträning[.]"
@@ -10,6 +15,7 @@
   "medley-goco": {"url":"https://www.medley.se/goco/simskola-simkurser/","medleyBusinessUnitId":17026},
   "midgardsbadet": {"url":"https://www.sigtuna.se/uppleva-och-gora/bada-simma-och-leka/simhallar/midgardsbadet/simskolor-och-kurser.html","validTo":"2027-04-11","evidence":"Vi erbjuder babysim torsdagar och fredagar\\."},
   "vadstena-simhall": {"url":"https://www.vadstena.se/kultur-fritid/sportanlaggningar/simhall/","evidence":"Barngrupper.{0,150}Babysim, minisim.{0,100}1 barn \\+ 1 vuxen"},
+  "valhallabadet-varmbadet": {"url":"https://aquabarn.se/project/valhallabadet/", "evidence":"På Valhallabadet har vi endast babysim"},
   "vilanbadet": {"url":"https://www.skara.se/vilansfritidsomrade/nyheter/nyhetsarkiv/anmalantillvarterminenssimskolor.4569.html","validTo":"2027-06-30","evidence":"Babysim kommer från våren 2027 att genomföras på torsdagar"},
   "bassangen-pa-hedens-by": {"url":"https://boka.aquabarn.se/bokning/kurstyper/1","validTo":"2027-03-07","evidence":"Babysim Familj - Steg 1.{0,400}Hönö Hedens by HÖNÖ - Varmbassäng.{0,250}24 januari[–-]7 mars 2027"},
   "osmo-simhall": {"url":"https://www.osmosim.se/vara-aktiviteter/babysim/babysim-1/220-babysim/","validTo":"2026-12-19","evidence":"Babysim, lördag 09:00 - 09:30 Ösmo Simhall"},
@@ -251,7 +257,7 @@
   },
   "halsans-hus-aseda": {
     "url": "https://halsans-hus.com/babysim",
-    "evidence": "anmälan till höstterminens babysim"
+    "evidence": "Babysim & Småbarnsim[\\s\\S]{0,1350}kl[.] 11[.]45 3-5 månader"
   },
   "halmstad-arena-bad": {
     "url": "https://www.halmstadarena.se/bad/simskola-for-barn-och-vuxna.html",
@@ -314,7 +320,7 @@
     "evidence": "Babysimkurser startar fyra gånger per år"
   },
   "sundbybergs-simhall": {
-    "url": "https://www.ss04.se/babysim",
+    "url": "https://www.ss04.se/babysim?lang=en",
     "evidence": "grupper.{0,100}Sundbybergs simhall"
   },
   "medley-jarfallabadet": {
@@ -354,8 +360,8 @@
     "evidence": "Vid babysim är bassängvattnet uppvärmt"
   },
   "sjuntorps-simhall": {
-    "url": "https://www.trollhattan.se/startsida/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/simhallar-badhus1/sjuntorp-simhall/",
-    "evidence": "Babysim drop-in-verksamhet"
+    "url": "https://www.trollhattan.se/startsida/uppleva-och-gora/idrott-motion-och-friluftsliv/simma-och-bada/simhallar-badhus1/sjuntorp-simhall/baby--och-smabarnssim/",
+    "evidence": "kunnig instruktör.{0,240}börja babysimma"
   },
   "arena-alvhogsborg": {
     "url": "https://www.trollhattesim.se/var-verksamhet/babysim-minisim-simlek/",
@@ -702,5 +708,24 @@
   "piggelins-martenslund": {
     "url": "https://www.piggelins.se/babysim-i-lund/",
     "evidence": "varmvattenbassäng på Mårtenslund i Lund erbjuder vi babysim"
+  },
+  "varby-simhall": {
+    "url": "https://monasimskola.com/platser/simskola-stockholm/varby-simhall/",
+    "evidence": "Vi har babysim i undervisningsbassängen"
+  },
+  "bralandabadet": {
+    "url": "https://www.bralandacamping.se/simskola.htm",
+    "evidence": "Babysim\\s+3\\s*m.n\\s*[-–]\\s*2\\s*.r",
+    "validTo": "2026-12-31"
+  },
+  "amals-simhall": {
+    "url": "https://amal.se/uppleva-och-gora/idrott-friluftsliv-och-lek/simhall/babysim--simskola",
+    "evidence": "Babysim vt-27",
+    "validTo": "2027-04-04"
+  },
+  "tranas-simhall": {
+    "url": "https://tranas.se/uppleva-och-gora/idrott-och-anlaggningar/simhallen/simskola/",
+    "evidence": "Anmälan Babysim måndagar",
+    "validTo": "2027-03-21"
   }
 }

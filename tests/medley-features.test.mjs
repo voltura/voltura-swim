@@ -268,7 +268,7 @@ test("Medley shows the Myrsjö opening estimate only before regular public swimm
   const directory = '<div class="region"><h4>Stor-Stockholm</h4>' + names.map(id => '<a href="/' + id + '/">' + id + '</a>').join("") + "</div>";
   const open = '<td><time datetime="08:00">08:00</time>–<time datetime="18:00">18:00</time></td>';
   const regular = "<table><tbody><tr><td>Simhall</td>" + open.repeat(7) + "</tr></tbody></table>";
-  const refresh = async (today, opening, edition) => {
+  const refresh = async (today, opening, edition, prior) => {
     const { venues } = await importMedley(async url => {
       if (url.endsWith("/vara-anlaggningar/")) return directory;
       if (url === myrsjo) return site([], myrsjo, "<main><h1>Snart öppnar Myrsjö badhus</h1></main>");
@@ -277,12 +277,16 @@ test("Medley shows the Myrsjö opening estimate only before regular public swimm
         + "<p>Du köper medlemskapet nu. Det börjar gälla när Myrsjö Badhus öppnar i februari.</p>"
         + "<ul><li><p>" + edition + "</p></li></ul></main>";
       throw new Error("Source unavailable");
-    }, async (_, read) => { try { return await read(); } catch { return undefined; } }, undefined, today + "T12:00Z", today);
+    }, async (_, read) => { try { return await read(); } catch { return undefined; } }, prior, today + "T12:00Z", today);
     return venues[0];
   };
   const edition = "Erbjudandet gäller 27 november 2026 till 1 februari 2027";
   const before = await refresh(date, "", edition);
   assert.equal(before.upcoming, true);
+  assert.deepEqual(before.sections[0].closure, {to:"2027-01-31",url:campaign,text:"Badhuset har inte öppnat än."});
+  const outage = await refresh(date, "", undefined, {facilities:[before]});
+  assert.deepEqual(outage.sections[0].closure,before.sections[0].closure);
+  assert.equal((await refresh("2027-02-01", "", edition)).sections[0].closure,undefined);
   assert.deepEqual(before.sections[0].hours, []);
   assert.deepEqual(before.sections[0].notices, [{
     text: "Medley planerar att öppna Myrsjö badhus i februari 2027.", url: campaign, to: "2027-02-28",
@@ -290,10 +294,12 @@ test("Medley shows the Myrsjö opening estimate only before regular public swimm
 
   for (const [today, replacement] of [[date, undefined], [date, edition.replace("2027", "2026")], ["2027-03-01", edition]]) {
     const unconfirmed = await refresh(today, "", replacement);
+    assert.equal(unconfirmed.sections[0].closure,undefined);
     assert.deepEqual(unconfirmed.sections[0].notices, [{ text: "Snart öppnar Myrsjö badhus", url: myrsjo }]);
   }
   const opened = await refresh("2027-02-26", regular, edition);
   assert.equal(opened.upcoming, undefined);
+  assert.equal(opened.sections[0].closure,undefined);
   assert.ok(opened.sections[0].hours.some(group => group.kind === "swim"));
   assert.deepEqual(opened.sections[0].notices, []);
 });
@@ -459,4 +465,190 @@ test("Harjagersbadet reports only the exact relax and family-area closure", () =
   assert.equal(result.closure, undefined);
   assert.equal(result.hours[0].week[1][0].start, 540);
   assert.equal(medleyHours(load(html.replace('/harjagersbadet/', '/annan-anlaggning/')), holidaySite, date, checkedAt).notices.length, 0);
+});
+
+
+test("Hjortensbergsbadet keeps the relax cold pool and staff-assisted water entry separate", async () => {
+  const homepage = "https://www.medley.se/hjortensbergsbadet/";
+  const access = homepage + "tillgaenglighetsinformation/";
+  const names = Array.from({ length: 12 }, (_, i) => "fixture-" + i);
+  const directory = '<div class="region"><h4>Stor-Stockholm</h4>' + names.map(id => '<a href="/' + id + '/">' + id + '</a>').join("") + '</div><div class="region"><h4>Övriga Sverige</h4><a href="/hjortensbergsbadet/">Hjortensbergsbadet</a></div>';
+  const swim = '<h4>Till badhuset</h4><ul><li><p>Vid behov finns vår höj/sänkbara stol för dig som behöver assistans ner i bassäng. Be personalen om hjälp.</p></li>' +
+    '<li><p>I vår relax har vi bubbelpool, bastu,fuktbastu och kallpool med 13 grader i.</p></li></ul>';
+  const changing = '<h4>Till omklädningsrummen</h4><p>kombi-omklädningsrummet utrustat med dusch, skåp, duschstol, toalett</p>';
+  const refresh = async (guide, previous) => {
+    const {venues} = await importMedley(async url => {
+      if (url.endsWith("/vara-anlaggningar/")) return directory;
+      if (url === homepage) return site([], homepage);
+      if (url === homepage + "oppettider/") return week;
+      if (url === access && guide !== undefined) return '<link rel="canonical" href="' + access + '"><main><h1>Tillgänglighetsinformation Hjortensbergsbadet</h1>' + guide + '</main>';
+      throw new Error("Source unavailable");
+    }, async (_label, run) => { try { return await run(); } catch { return undefined; } }, previous, previous ? date + "T13:00Z" : checkedAt, date);
+    return venues.find(x => x.id === "medley-hjortensbergsbadet");
+  };
+  const initial = await refresh(changing + swim);
+  const section = initial.sections[0];
+  const cold = section.pools.find(x => x.name === "Kallpool i relaxavdelningen");
+  assert.deepEqual(cold, {name:"Kallpool i relaxavdelningen",kind:"leisure",temperature:[13,13],temperatureSource:{url:access,checkedAt}});
+  assert.equal(section.amenities.accessible.available,true);
+  assert(section.visit.notes.some(x => x.includes("höj- och sänkbara stolen")));
+  assert(!section.pools.some(p => p !== cold && p.temperature?.includes(13)));
+  const previous = { facilities: [initial] };
+  assert.deepEqual((await refresh(undefined, previous)).sections[0].pools.find(x => x.name === cold.name), cold);
+  assert.deepEqual((await refresh(changing, previous)).sections[0].pools.find(x => x.name === cold.name), cold);
+  const updated = (await refresh(changing + swim.replace("13 grader","14 grader"), previous)).sections[0];
+  assert.deepEqual(updated.pools.filter(x => x.name === cold.name).map(pool => pool.temperature), [[14,14]]);
+});
+
+test("Medley keeps changing-room evidence local and separates the rules for prebooked Solskiftesbadet sessions", async () => {
+  const base = "https://www.medley.se/";
+  const ids = ["lidingo-simhall", "nacka-simhall", "sora-simhall", "solskiftesbadet"];
+  const [lido, nacka, sora, sol] = ids;
+  const titles = ["Lidingö Simhall", "Nacka simhall", "Söra Simhall"];
+  const pages = Object.fromEntries(ids.slice(0, 3).map(id => [id, base + id + "/tillganglighetsinformation"
+    + (id === sora ? "-sora-simhall/" : "/")]));
+  const ticket = base + sol + "/oppet-bad/";
+  const roster = '<div class="region"><h4>Stor-Stockholm</h4>'
+    + [...ids, ...Array.from({ length: 8 }, (_, i) => "spare-" + i)]
+      .map(id => '<a href="/' + id + '/">' + id + '</a>').join("") + '</div>';
+  const main = (url, heading, body) => '<link rel="canonical" href="' + url + '"><main><h1>' + heading + '</h1>' + body + '</main>';
+  const a = '<h3>Till omklädningsrummen</h3><p>Kombi-omklädningsrummen utrustade med hytter där två har lyftanordning. Rullstolar för våt miljö och duschbrits finns i Kombi.</p>'
+    + "<p>Samtliga omklädningsrum är utrustade med skötbord</p><h3>Till bassängrummet</h3><p>Vid barnpoolområdet finns en gemensam bastu</p>"
+    + "<p>Direkt via KOMBI, når du Multibassängen som är utrustad med lyftplan för att man via särskild rullstol kan ta sig ner i bassängerna. Du behöver säga till om assistans från personalen.</p>";
+  const b = "<h3>Bassängerna</h3><p>Det finns en mobil lift från bassängkanten ner till bassängen.</p>"
+    + "<h3>Omklädningsrum, toaletter och duschar</h3><p>Automatiska dörröppnare till omklädningsrummen och ut till simhallen.</p>"
+    + "<p>RWC finns på duschavdelningen i herrarnas- och damernas omklädningsrum och även skötbord.</p>"
+    + "<p>I anläggningen finns ett specialomklädningsrum. De kan exempelvis användas av personer som har en ledsagare av motsatt kön. Det finns dock ingen dusch eller toalett där.</p>";
+  const c = "<h3>Inne i badhuset</h3><p>Receptionen ligger en trappa upp och nås via trappor eller hiss i entréplan.</p>"
+    + "<h3>Till omklädningsrummen</h3><p>En duschstol finns i anslutning till herrarnas duschrum."
+    + " I anslutning till herr- och damomklädningsrum finns duschrum och bastu. Skötbord finns på WC i både herr- och damomklädningsrum.</p>"
+    + "<p>Barnstolar finns i anslutning till duschrummen.</p>";
+  const open = '<medley-product-search enable-event-search="true" event-search-name="*öppet*"></medley-product-search>'
+    + "<p>Tiderna är öppna för allmänheten och bokas och betalas för varje tillfälle.</p>";
+  const terms = "<p>Barn är välkomna, en vuxen per barn.</p><p>Aktiviteten ligger utanför vårt ordinarie utbud, och därför gäller kostnaden för öppet bad även dig som har medlemskap hos oss. Även ledsagare behöver betala för badet.</p>";
+  const sources = new Map([
+    ...[a, b, c].map((body, i) => [pages[ids[i]], main(pages[ids[i]], "Tillgänglighetsinformation " + titles[i], body)]),
+    [ticket, main(ticket, "Öppet bad", open + terms)],
+  ]);
+  const run = async (previous, replace = new Map()) => {
+    const { venues } = await importMedley(async url => {
+      if (url === base + "vara-anlaggningar/") return roster;
+      if (url === base + "sitemap-0.xml") return "<urlset>" + [...sources.keys()].map(url => "<url><loc>" + url + "</loc></url>").join("") + "</urlset>";
+      const html = replace.has(url) ? replace.get(url) : sources.get(url);
+      if (typeof html === "string") return html;
+      if (ids.some(id => url === base + id + "/")) return site([], url);
+      if (ids.some(id => url === base + id + "/oppettider/")) return week;
+      throw new Error("Unconfigured source");
+    }, async (url, read) => { if (!url.includes("spare-")) try { return await read(); } catch { return undefined; } },
+    previous && { facilities: [...previous.values()] }, previous ? date + "T13:00Z" : checkedAt, date);
+    return new Map(venues.map(v => [v.id, v]));
+  };
+  const sec = (venues, id) => venues.get("medley-" + id).sections[0];
+  const notes = (venues, id) => sec(venues, id).visit.notes.join(" ");
+  const notices = (venues, id) => sec(venues, id).notices.map(x => x.text).join(" ");
+  const now = await run();
+  assert.match(notes(now, lido), /två hytter med lyftanordning.*gemensam bastu/);
+  assert.match(notes(now, nacka), /ingen dusch eller toalett.*automatiska dörröppnare.*tillgänglig toalett/);
+  assert.match(notes(now, sora), /Skötbord.*Barnstolar.*bastu/);
+  assert.match(notices(now, sol), /varje barn ha en vuxen.*medlemmar och ledsagare betalar/);
+  assert.doesNotMatch(notices(now, sora), /medlemmar och ledsagare/);
+  const outage = await run(now, new Map([[pages[nacka], null], [ticket, null]]));
+  assert.equal(notes(outage, nacka), notes(now, nacka));
+  assert.equal(notices(outage, sol), notices(now, sol));
+  const next = await run(now, new Map([[pages[nacka], main(pages[nacka], "Tillgänglighetsinformation Nacka simhall", b.replace("Omklädningsrum, toaletter och duschar", "Gymmet"))], [ticket, main(ticket, "Öppet bad", open + "<p>Barn är välkomna.</p>")]]));
+  assert.doesNotMatch(notes(next, nacka), /separata omklädningsrummet|automatiska dörröppnare/);
+  assert.match(notes(next, nacka), /mobil bassänglift/);
+  assert.doesNotMatch(notices(next, sol), /vuxen med sig|medlemmar och ledsagare/);
+});
+
+test("Medley keeps Friday lap and play notes scoped to the exact venue, source and row", () => {
+  const cases = [
+    ["ljungsbro-fritidscenter", "Simhall", "06:30", "19:30", "Endast motionssim från 17:00", /endast motionssim/u],
+    ["fjaras-simhall", "Motionssimbanor, lekbanor &amp; plaskbassäng", "11:00", "19:00", "Kl 17-19 har vi lekkväll i hela bassängen!", /avsedd för lek/u],
+  ];
+  for (const [id, label, start, end, extra, expected] of cases) {
+    const url = "https://www.medley.se/" + id + "/";
+    const venue = { id, url, environment: "indoor" };
+    const cells = Array.from({ length: 7 }, (_, index) =>
+      '<td><time datetime="' + start + '"></time><time datetime="' + end + '"></time>' +
+      (index === 4 ? '<small class="oh-info">' + extra + "</small>" : "") + "</td>");
+    const source = '<link rel="canonical" href="' + url + 'oppettider/">';
+    const content = "<main><table><tbody><tr><td>" + label + "</td>" + cells.join("") + "</tr></tbody></table></main>";
+    const run = text => medleyHours(load(text), venue, "2026-12-14", checkedAt).hours.find(g => g.kind === "swim");
+    const verified = run(source + content);
+    assert.ok(verified.notes.some(note => expected.test(note)));
+    const wrongSource = run(source.replace(id, "wrong-sibling") + content);
+    const wrongDay = run(source + content.replace('<small class="oh-info">', '<small hidden class="oh-info">'));
+    assert.ok(!wrongSource.notes.some(note => expected.test(note)));
+    assert.ok(!wrongDay.notes.some(note => expected.test(note)));
+    assert.deepEqual(verified.week, wrongSource.week);
+  }
+});
+
+test("Safiren confirms lane allocation separately from physical lanes and keeps verified details on source outage", async () => {
+  const home = "https://www.medley.se/safiren/", facts = home + "bad/", access = home + "tillganglighetsinformation/";
+  const ids = Array.from({ length: 12 }, (_, i) => "fixture-" + i);
+  const roster = '<div class="region"><h4>Stor-Stockholm</h4>' + ids.map(id => '<a href="/' + id + '/">' + id + '</a>').join("")
+    + '</div><div class="region"><h4>Övriga Sverige</h4><a href="/safiren/">Safiren</a></div>';
+  const swim = '<main><h1>Bad &amp; upplevelser i Vagnhärad</h1><p>Familjevänliga Safiren finns en 25-metersbassäng med fyra banor. '
+    + 'Två banor är alltid tillgängliga för motionssim och två banor till lek. Vi har även en varmpool för dig som gillar lite varmare temperaturer, '
+    + 'den håller sköna 34 grader och är cirka 5x5 meter. I undervisningsbassängen, som är 12x5 meter, håller vi simskola, den djupaste delen är 90 centimeter.</p></main>';
+  const guide = '<main><h1>Tillgänglighetsinformation Safiren</h1><ul><li>Handikappsparkering i nära anslutning till entrén</li>'
+    + '<li>Dörröppnare tillgängliga för entrédörren in/ut</li><li>Vid behov finns vår höj/sänkbara stol för dig som behöver assistans ner i bassäng. '
+    + 'Be personalen om hjälp.</li></ul></main>';
+  const replay = (mode, previous) => importMedley(async url => {
+    if (url.endsWith("/vara-anlaggningar/")) return roster;
+    if (url === home) return site([], home);
+    if (url === home + "oppettider/") return week;
+    if (mode !== "down" && (url === facts || url === access)) {
+      return '<link rel="canonical" href="' + (mode === "wrong" ? "https://www.medley.se/sibling/" : url) + '">' + (url === facts ? swim : guide);
+    }
+    throw new Error("Source unavailable");
+  }, async (url, run) => {
+    if (url.includes("/fixture-")) return;
+    try { return await run(); } catch { return undefined; }
+  }, previous, checkedAt, date);
+  const original = await replay("valid");
+  const section = original.venues[0].sections[0];
+  const wrong = (await replay("wrong")).venues[0].sections[0];
+  const outage = (await replay("down", { facilities: original.venues })).venues[0].sections[0];
+  for (const fragment of ["två för motionssim", "som djupast 90 cm", "cirka 5 × 5", "parkering finns nära", "Entrédörren har dörröppnare"]) {
+    assert.ok(section.visit.notes.some(note => note.includes(fragment)), fragment);
+    assert.ok(!wrong.visit.notes.some(note => note.includes(fragment)), fragment);
+    assert.ok(outage.visit.notes.some(note => note.includes(fragment)), fragment);
+  }
+  assert.deepEqual(outage.amenities.accessible, section.amenities.accessible);
+  assert.deepEqual(outage.hours, section.hours);
+  assert.deepEqual(wrong.hours, section.hours);
+});
+
+test("Harjagersbadet collects two named multipools but never publishes them as public swim sessions", async () => {
+  const home = "https://www.medley.se/harjagersbadet/", access = home + "tillganglighetsinformation/";
+  const ids = Array.from({ length: 12 }, (_, i) => "fixture-" + i);
+  const roster = '<div class="region"><h4>Stor-Stockholm</h4>' + ids.map(id => '<a href="/' + id + '/">' + id + '</a>').join("")
+    + '</div><div class="region"><h4>Övriga Sverige</h4><a href="/harjagersbadet/">Harjagersbadet</a></div>';
+  const list = "Bassängerna består av 25 m bassäng, Multibassäng 1 och 2, bubbelpool samt barnpoolområde med attraktioner och rutschkanor";
+  const lifts = "Direkt via FLEX, når du Multibassäng 1 som är utrustad med lyftplan för att man via särskild rullstol kan ta sig ner i bassängerna. "
+    + "Du behöver säga till om assistans från personalen för att nyttja dessa lyftplan. Även 25 m bassängen och Multibassäng 2 har lyftplan.";
+  const refresh = (mode, previous) => importMedley(async url => {
+    if (url.endsWith("/vara-anlaggningar/")) return roster;
+    if (url === home) return site([], home);
+    if (url === home + "oppettider/") return week;
+    if (url === access && mode !== "down") return '<link rel="canonical" href="' + (mode === "wrong" ? home : access)
+      + '"><main><h1>Tillgänglighetsinformation Harjagersbadet</h1><p>' + (mode === "changed" ? "Övriga bassänger." : list) + "</p><p>" + lifts + "</p></main>";
+    throw new Error("Source unavailable");
+  }, async (url, run) => {
+    if (url.includes("/fixture-")) return;
+    try { return await run(); } catch { return undefined; }
+  }, previous, checkedAt, date);
+  const original = await refresh("valid");
+  const section = original.venues[0].sections[0];
+  const picks = v => v.venues[0].sections[0].pools.filter(pool => pool.name.startsWith("Multibassäng"));
+  const previous = { facilities: original.venues };
+  assert.deepEqual(picks(original), [{ name: "Multibassäng 1" }, { name: "Multibassäng 2" }]);
+  assert.deepEqual(picks(await refresh("wrong")), []);
+  assert.deepEqual(picks(await refresh("changed", previous)), []);
+  assert.deepEqual(picks(await refresh("down", previous)), picks(original));
+  assert.deepEqual(section.hours, (await refresh("wrong")).venues[0].sections[0].hours);
+  assert.ok(!section.hours.some(group => group.label.startsWith("Multibassäng")));
 });

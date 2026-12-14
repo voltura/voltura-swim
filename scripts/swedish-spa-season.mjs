@@ -1,10 +1,16 @@
 import { skellefteaDaySpa } from "./vana-skelleftea-day-spa.mjs";
 import { borlangeDaySpa } from "./vana-borlange-day-spa.mjs";
+import { kirunaDaySpa } from "./vana-kiruna-day-spa.mjs";
 import { normal, parseWeek } from "./stockholm.mjs";
 import { addDays, holidayDates, weekday } from "../src/availability.ts";
-import { weekdays, minutes, clockRanges, dateOf, lines, heading, addOverride, publicHolidays, emptyWeek, makeGroup, poolHoursWithin, fullClock, isoWeekStart, eslovClock } from "./swedish-timetable.mjs";
+import { bookingHidden, weekdays, minutes, clockRanges, dateOf, lines, heading, addOverride, publicHolidays, emptyWeek, makeGroup, poolHoursWithin, fullClock, isoWeekStart, eslovClock } from "./swedish-timetable.mjs";
 
 function parseSeason($, venue, source, today) {
+  if (venue.id === "cape-east-utomhuspool") {
+    // Elementor retains the old standalone pool offer in an all-device
+    // hidden template. It must not refresh either public access or closure.
+    $(".elementor-hidden-desktop.elementor-hidden-tablet.elementor-hidden-mobile,[hidden],[aria-hidden=true i],[inert],template,noscript").remove();
+  }
   const text = normal($("main").text() || $("body").text());
   if (venue.requiredText && !text.includes(venue.requiredText)) throw new Error("Unrecognized public admission page");
   if (venue.summerHoursPattern) {
@@ -155,16 +161,57 @@ function hasKostaFullDayBooking($, venue, source, channel) {
     new URL(href, kostaBookingChannel).href === kostaHeldagProduct;
 }
 
+export const martenslundPensionerId = "piggelins-martenslund";
+const martenslundPensionerUrl = "https://www.piggelins.se/bad-for-pensionarer/";
+const pensionerLabel = "Pensionärsbad";
+const pensionerAudience = "Endast pensionärer bosatta i Lunds kommun.";
+const pensionerNotice = "Operatören uppger att pensionärsbadet är julstängt men anger inget bekräftat återöppningsdatum.";
+
+const pensionerInterval = interval => ({ ...interval, restricted: true, note: pensionerAudience });
+
+export function removeObsoleteMartenslundHours(fallback) {
+  if (!fallback) return fallback;
+  const [section] = fallback.sections;
+  if (section.id !== martenslundPensionerId || section.sources.hours.url !== martenslundPensionerUrl) return fallback;
+  const legacy = intervals => (intervals ?? []).some(interval => !interval.restricted || interval.publicBookable);
+  const old = group => group.kind === "swim" && group.label === pensionerLabel;
+  const hours = section.hours.filter(group => !old(group) || !group.week.some(legacy));
+  const exceptions = section.exceptions.filter(item => !old(item) || !legacy(item.intervals));
+  if (hours.length === section.hours.length && exceptions.length === section.exceptions.length) return fallback;
+  return { ...fallback, sections: [{ ...section, hours, exceptions,
+    sources: hours.length ? section.sources : { ...section.sources, hours: { ...section.sources.hours, checkedAt: "" } },
+  }] };
+}
+
 function parseSpaDayHours($, venue, source, today, accessPage) {
   if (venue.id === "kosta-boda-art-hotel-spa" && venue.spaDayHours.publicBooking &&
     !hasKostaFullDayBooking($, venue, source, accessPage)) {
     throw new Error("Missing Kosta Boda full-day public booking offer");
   }
   const { selector, week: regularWeek, dated = [], seasons, match, walkInPattern, holidayCap, reviewedThrough, additionalProgramme } = venue.spaDayHours;
+  const martenslund = venue.id === martenslundPensionerId;
   if (reviewedThrough && today > reviewedThrough) return {};
-  const region = $(selector);
-  const visible = venue.id === "kosta-boda-art-hotel-spa"
-    ? region.clone().find("script,style,template,noscript,[hidden],[aria-hidden=true i]").remove().end() : region;
+  if (martenslund) {
+    const visibleParagraphs = $("p").filter((_, node) => !$(node).closest(bookingHidden).length);
+    const rows = lines($, visibleParagraphs);
+    const audience = /^För dig som är pensionär boende i Lunds kommun finns det möjlighet att bada i vår varmvattenbassäng på Mårtenslunds äldreboende[.]$/iu;
+    if (source.url !== martenslundPensionerUrl || $('link[rel="canonical"]').attr("href") !== martenslundPensionerUrl ||
+        normal($("h1").first().text()) !== "Bad för pensionärer i Lund" || !rows.some(row => audience.test(row)) ||
+        venue.groups.length !== 1 || venue.groups[0].label !== pensionerLabel || venue.groups[0].kind !== "swim") {
+      throw new Error("Missing exact Mårtenslund pensioner swimming evidence");
+    }
+    if (rows.some(row => /^Badet har nu julstängt\b/iu.test(row))) {
+      return { notices: [{ text: pensionerNotice, url: source.url }] };
+    }
+  }
+  const vimmerby = venue.id === "vimmerby-stadshotell-spa";
+  const region = vimmerby ? $(selector).filter((_, node) => !$(node).closest(bookingHidden).length) : $(selector);
+  if (vimmerby && (region.length !== 2 || region.first().next()[0] !== region.last()[0] ||
+      !/Vimmerby Stadshotell Spa$/iu.test(normal($("title").text())))) {
+    throw new Error("Missing unique Vimmerby day-spa timetable");
+  }
+  const visible = vimmerby || venue.id === "kosta-boda-art-hotel-spa"
+    ? region.clone().find(vimmerby ? bookingHidden : "script,style,template,noscript,[hidden],[aria-hidden=true i]").remove().end() : region;
   const rows = lines($, visible);
   const text = rows.join("\n");
   if (match && !text.includes(match)) {
@@ -189,14 +236,16 @@ function parseSpaDayHours($, venue, source, today, accessPage) {
   let hours;
   if (seasons) {
     const weekStart = addDays(today, -weekday(today));
-    const year = Number(weekStart.slice(0, 4));
+    // Warmbadhuset publishes one evergreen annual programme, not an edition tied to Monday.
+    const seasonAnchor = venue.id === "warmbadhuset-vastervik" ? today : weekStart;
+    const year = Number(seasonAnchor.slice(0, 4));
     const headings = seasons.map(season => ({ ...season, index: rows.findIndex(row => row.includes(season.heading)) }))
       .filter(season => season.index >= 0).sort((a, b) => a.index - b.index);
     hours = headings.flatMap(({ from, to, week, index, closedUnlistedDays }, position) => {
       const endYearOffset = Number(to < from);
       const { validFrom, validTo } = [year - 1, year, year + 1]
         .map(startYear => ({ validFrom: `${startYear}-${from}`, validTo: `${startYear + endYearOffset}-${to}` }))
-        .find(period => period.validTo >= weekStart);
+        .find(period => period.validTo >= seasonAnchor);
       if (reviewedThrough && validTo > reviewedThrough) return [];
       const published = rows.slice(index + 1, headings[position + 1]?.index).join("\n");
       return [{ ...readWeek(week, published, closedUnlistedDays), validFrom, validTo }];
@@ -256,6 +305,10 @@ function parseSpaDayHours($, venue, source, today, accessPage) {
       }
     }
     for (const exception of exceptions) exception.intervals = booked(exception.intervals);
+  }
+  if (martenslund) {
+    for (const group of hours) group.week = group.week.map(day => day?.map(pensionerInterval) ?? null);
+    for (const item of exceptions) item.intervals = item.intervals.map(pensionerInterval);
   }
   return { hours, exceptions, holidays, reservationOnly };
 }
@@ -418,10 +471,10 @@ function parseVanaSpa($, venue, source, today, _supportingPage, previousSection)
   // and the spa page invites walk-ins ("Kom förbi för en avkopplande
   // spadag"). No live slot inventory is published on those pages.
   return skellefteaDaySpa($, venue, source, today, previousSection, group, exceptions) ??
-    { hours: [borlangeDaySpa($, venue, source, group) ?? group], exceptions };
+    { hours: [borlangeDaySpa($, venue, source, group) ?? kirunaDaySpa($, venue, source, group) ?? group], exceptions };
 }
 
-function parseElementsGoteborg($, venue, source, today, faq) {
+function parseElementsGoteborg($, venue, source, today, faq, prior) {
   if (!faq || !lines(faq, faq("main p")).some(row => /Vi tar emot dropin i mån av plats/iu.test(row))) {
     throw new Error("Missing Elements Göteborg drop-in terms");
   }
@@ -435,23 +488,36 @@ function parseElementsGoteborg($, venue, source, today, faq) {
   if (!week.some(day => day.length)) throw new Error("Missing Elements Göteborg spa hours");
   const group = makeGroup(venue.groups[0], week, source);
   const exceptions = [];
-  const closed = rows.map(row => row.match(/Stängt (\d{1,2})-(\d{1,2}) (\p{L}+)/u)).find(Boolean);
-  if (closed) {
-    const from = dateOf(closed[1] + " " + closed[3], today);
-    const to = dateOf(closed[2] + " " + closed[3], today);
-    if (!from || !to) throw new Error("Invalid Elements Göteborg holiday closure");
-    for (let date = from; date <= to; date = addDays(date, 1)) addOverride(exceptions, group, date, []);
-  }
-  const altered = rows.map(row => row.match(/^(\p{L}+) (\d{1,2})\/(\d{1,2}): Öppet (\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})/u)).find(Boolean);
-  if (altered) {
-    const date = dateOf(altered[2] + "/" + altered[3], today);
-    const intervals = clockRanges(altered[4]);
-    if (!date || !intervals?.length || weekday(date) !== weekdays.indexOf(altered[1].toLowerCase())) {
-      throw new Error("Invalid Elements Göteborg holiday hours");
+  const closureRows = rows.filter(row => /\bStängt \d{1,2}-\d{1,2} \p{L}+/u.test(row));
+  const changedRows = rows.filter(row => /^\p{L}+ \d{1,2}\/\d{1,2}:/u.test(row));
+  if (closureRows.length || changedRows.length) {
+    const metadata = $('meta[property="article:modified_time"]');
+    const published = metadata.length === 1 && metadata.attr("content")?.match(/^(20\d{2})-12-(\d{2})T/u);
+    if (!published || closureRows.length > 1 || changedRows.length > 1 ||
+      $('link[rel="canonical"]').attr("href") !== source.url || source.url !== "https://elementsspa.co/goteborg/besok/" ||
+      published[0].slice(0, 10) > today) throw Error("Missing Elements Göteborg holiday edition");
+    const closed = closureRows[0]?.match(/^(?:OBS! )?Stängt (\d{1,2})-(\d{1,2}) december[.]?$/u);
+    if (closureRows.length) {
+      const from = closed && dateOf(closed[1] + "/12", today, published[1]);
+      const to = closed && dateOf(closed[2] + "/12", today, published[1]);
+      if (!from || !to || from > to || Number(closed[1]) < 20 || Number(closed[2]) - Number(closed[1]) > 7 ||
+        Number(closed[1]) < Number(published[2])) throw Error("Invalid Elements Göteborg holiday closure");
+      for (let date = from; date <= to; date = addDays(date, 1)) if (date >= today) addOverride(exceptions, group, date, []);
     }
-    addOverride(exceptions, group, date, intervals);
+    if (changedRows.length) {
+      const altered = changedRows[0].match(/^(\p{L}+) ([1-7])\/1: Öppet (\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})[.]?$/u);
+      const date = altered && dateOf(altered[2] + "/1", today, Number(published[1]) + 1);
+      const intervals = altered && clockRanges(altered[3]);
+      if (!date || !intervals?.length || weekday(date) !== weekdays.indexOf(altered[1].toLowerCase())) {
+        throw Error("Invalid Elements Göteborg holiday hours");
+      }
+      if (date >= today) addOverride(exceptions, group, date, intervals);
+    }
   }
-// NOTE (2026-12-10, held): the seed keeps reservationOnly for these
+  if (prior?.exceptions.some(row => row.from >= today && !exceptions.some(item => item.from === row.from))) {
+    throw Error("Missing previously verified Elements Göteborg holiday override");
+  }
+  // NOTE (2026-12-10, held): the seed keeps reservationOnly for these
   // bookable day spas, as do the already-wired Sense Spa and Wellbox.
   // Dropping the flag is a product decision for Joakim; flip it by
   // removing reservationOnly from the seed entries and returning
@@ -495,10 +561,17 @@ function parseHotelSkansenSpa($, venue, source, today, _special, prior) {
     }
     const { from, to, shut, reopen } = lower;
     if (to < today) return { hours, exceptions: [] };
+    // The operator announces exact boundaries for both public spa areas.
+    // Intersect these with the separately published external-guest timetable.
+    // This does not certify capacity or any of the hotel's later hours.
+    const minute = value => minutes(...value.split(":"));
+    const only = (group, date, floor, ceiling) => (group.week[weekday(date)] ?? [])
+      .map(window => ({ ...window, start: Math.max(window.start, floor), end: Math.min(window.end, ceiling) }))
+      .filter(window => window.start < window.end);
     const exceptions = hours.flatMap(group => [
-      { from, to: from, label: group.label, kind: group.kind, unconfirmed: true },
+      { from, to: from, label: group.label, kind: group.kind, intervals: only(group, from, 0, minute(shut)) },
       { from: addDays(from, 1), to: addDays(to, -1), label: group.label, kind: group.kind, intervals: [] },
-      { from: to, to, label: group.label, kind: group.kind, unconfirmed: true },
+      { from: to, to, label: group.label, kind: group.kind, intervals: only(group, to, minute(reopen), 1440) },
     ]);
     const day = date => Number(date.slice(-2));
     return { hours, exceptions, notices: [{ from, to, url: source.url,

@@ -131,7 +131,11 @@ function htmlAdmission(html, rule, today) {
       return audience ? [audience + " – " + text] : [];
     });
   }) : readRows(entries, true);
-  const prices = rule.prices ? [...new Set(priceLines.map(text => text.replace(/(\d\s+)konor\b/giu, "$1kronor")).filter(text => {
+  const normalizedPrice = text => {
+    const value = text.replace(/(\d\s+)konor\b/giu, "$1kronor");
+    return rule.swedishBarePricePerPerson ? value.replace(/(\d+)\s*-(?=\s*\/person$)/iu, "$1:-") : value;
+  };
+  const prices = rule.prices ? [...new Set(priceLines.map(normalizedPrice).filter(text => {
     if (priceRows && !priceRows.test(text)) return false;
     const amounts = [...text.matchAll(money)];
     return (amounts.length > 0 && text.replace(money, "").match(/\p{L}{2,}/u)) || (amounts.length === 0 && free.test(text));
@@ -166,6 +170,9 @@ async function verifiedAdmission(rule, fetchOfficial, stamp, today) {
   } else if (!rule.advertisedAt) {
     values = htmlAdmission(await fetchOfficial(rule.url), rule, today);
   }
+  if (active && rule.requiredPriceRows && values.prices.length !== rule.requiredPriceRows) {
+    throw Error("Missing complete verified admission prices");
+  }
   const scope = rule.caption ?? rule.heading;
   return { title: rule.title, url: rule.url, checkedAt: stamp,
     ...(scope && values.prices.length && { scope }), ...values };
@@ -182,6 +189,7 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
       const current = await trySource(`${facility.name} admission · ${rule.advertisedAt ?? rule.url}`, () => verifiedAdmission(rule, fetchOfficial, stamp, today));
       if (current !== undefined) return current;
       const previous = previousSections.get(section.id)?.admission?.find(source => source.url === rule.url);
+      if (rule.retainLastGoodOnFailure && previous?.prices.length === rule.requiredPriceRows) return previous;
       return previous && { ...previous, title: rule.title, prices: [], terms: [] };
     }));
     section.admission = checked.some(Boolean) ? checked.filter(Boolean) : undefined;

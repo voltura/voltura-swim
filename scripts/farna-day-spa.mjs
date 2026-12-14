@@ -23,6 +23,17 @@ export function farnaDaySpa($, venue, source, today, product, parse) {
       [4, 5].some(day => JSON.stringify(strip(hours.week[day])) !== JSON.stringify(confirmation)) ||
       hours.week.slice(0, 6).some((day,i) => day?.length !== (i === 0 ? 1 : 2)) ||
       hours.week[6] !== null) throw new Error("Conflicting Färna day-spa product slots");
+  // The standalone weekend product explicitly offers the morning on all
+  // three days and rules out Sunday afternoon. Do not copy the longer
+  // Sunday ritual package, even when it is advertised on the same site.
+  const mentionedSunday = lines($, box).filter(row => /^söndag(?:ar)?(?:\s|:|$)/iu.test(row));
+  const [bookedMorning] = hours.week[4];
+  const brochureSunday = mentionedSunday.length === 1 &&
+    mentionedSunday[0].match(/^söndag:\s*(\d{2}[.:]\d{2}\s*[\u002d\u2013\u2014]\s*\d{2}[.:]\d{2})$/iu);
+  const interval = brochureSunday && clockRanges(brochureSunday[1])?.[0];
+  if (!mentionedSunday.length || interval && interval.start <= bookedMorning.start && interval.end >= bookedMorning.end) {
+    hours.week[6] = [bookedMorning];
+  }
   const year = Number(today.slice(0, 4));
   for (const y of [year, year + 1]) {
     const dates = holidayDates(y);

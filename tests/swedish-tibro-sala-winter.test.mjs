@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import venues from "../data/registered-venues.json" with { type: "json" };
+import { hoursFor } from "../src/availability.ts";
 import { parseRegistered } from "../scripts/registered.mjs";
 
 const stamp = "2026-12-12T11:05:36.368Z";
@@ -42,4 +43,30 @@ test("Sala holiday Mondays require the current school edition and never spill to
   const outage = parse(undefined, valid, "2026-12-12T11:35:36.368Z");
   assert.deepEqual(holidays(outage), holidays(valid));
   assert.equal(outage.sources.hours.checkedAt, stamp);
+});
+
+test("Sala bounds teaching and last entry by the published closure and never starts school-break swim before 11", () => {
+  const venue = byId("larkans-familjebad");
+  const page = '<h1>Lärkans familjebad</h1><h2>Öppettider</h2>' +
+    '<p>Måndag:<br>06.00-08.00 Motionssim<br>Obemannad.</p>' +
+    '<p>Tisdag-Torsdag:<br>12.00-18.00</p>' +
+    '<p>Fredag:<br>06.00-08.00 Motionssim<br>Obemannad.<br>09.30-11.00 Seniorbad<br>12.00-17.00</p>' +
+    '<p>Lördag-Söndag:<br>11.00-15.00</p>' +
+    '<p>Sista insläpp sker 30 minuter före stängning.</p>' +
+    '<p>Aftnar och helgdagar:<br>Stängt på nyårsdagen, Kristi himmelsfärdsdag, midsommarafton och midsommardagen.<br>' +
+    'Övriga aftnar och helgdagar har vi öppet kl. 11.00-15.00<br>Skollov:<br>' +
+    'Vi öppnar kl. 11.00 alla dagar, även måndagar (kl. 11.00-15.00).</p>';
+  const calendar = '<h1>Läsårstider</h1><h2>Läsårstider 2026/2027</h2><h3>Grundskola</h3>' +
+    '<h4>Höstterminen 2026</h4><p>Terminslut: Fredag 18 december</p>' +
+    '<h4>Vårterminen 2027</h4><p>Terminstart: Måndag 11 januari</p>';
+  const parse = (edition, prior, at = stamp) =>
+    parseRegistered(venue, page, undefined, "2026-12-12", at, undefined, prior, edition).sections[0];
+  const section = parse(calendar);
+  const check = (day, target = section) => target.hours.map(group =>
+    hoursFor(target, group, day).map(({ start, end }) => [start, end]));
+  assert.deepEqual(check("2026-12-25"), [[[660, 900]], [[720, 900]], [[660, 870]]]);
+  assert.deepEqual(check("2027-01-01"), [[], [], []]);
+  assert.deepEqual(check("2027-01-08"), [[[660, 1020]], [[720, 1020]], [[660, 990]]]);
+  assert.equal(check("2027-01-15")[0][0][0], 360);
+  assert.deepEqual(check("2027-01-08", parse(undefined, section, "2026-12-12T12:06:00Z")), check("2027-01-08"));
 });

@@ -75,11 +75,13 @@ test("Sinnenas Spa Ästad is open daily 08:00–23:00", () => {
 });
 
 test("Vimmerby Stadshotell publishes evening day-spa hours and a Sunday midday slot", () => {
-  const page = `<main><h2>DAGSPA</h2><p>VÅRA ÖPPETTIDER</p>
-    <p><strong>MÅNDAG - ONSDAG</strong> 16:30 - 19:30, Pris: 475 kr
-    <strong>TORSDAG - FREDAG</strong> 16:30 - 19:30, Pris: 740 kr
-    <strong>LÖRDAG</strong> 16:30 - 19.30, Pris: 845 kr
-    <strong>SÖNDAG</strong> 12.45 - 15:45, Pris: 740 kr</p></main>`;
+  const cms = contents => '<div class="mb_contentitem_container"><div class="article-dynamic-template-content">' + contents + "</div></div>";
+  const page = "<title>Dagspa – Vimmerby Stadshotell Spa</title>" + '<div class="contentSection">' +
+    cms("<p><span>VÅRA ÖPPETTIDER</span></p>") +
+    cms("<p><strong>MÅNDAG - ONSDAG</strong> 16:30 - 19:30, Pris: 475 kr</p>" +
+      "<p><strong>TORSDAG - FREDAG</strong> 16:30 - 19:30, Pris: 740 kr</p>" +
+      "<p><strong>LÖRDAG</strong> 16:30 - 19.30, Pris: 845 kr</p>" +
+      "<p><strong>SÖNDAG</strong> 12.45 - 15:45, Pris: 740 kr</p>") + "</div>";
   const section = read("vimmerby-stadshotell-spa", page);
   assert.equal(section.reservationOnly, true);
   assert.deepEqual(section.hours[0].week[0], [{ start: 990, end: 1170 }]);

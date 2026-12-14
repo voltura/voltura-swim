@@ -344,11 +344,24 @@ export function refreshNamedPoolTemperatures(section, prior, config, html, sourc
     if (!config.approximate) return temperature;
     return temperature && temperature[0] === temperature[1] ? temperature[0] : undefined;
   }, "temperatureSource");
+  if (config.approximate && config.replaceEqualParsedExact) {
+    // At these reviewed sources the generic parser could turn "cirka" into an exact singleton.
+    // Replace only equal values confirmed by this current scoped reading.
+    section.pools = section.pools.map(pool => {
+      if (pool.temperatureApproximate === undefined || pool.temperatureSource?.url !== source.url ||
+          pool.temperatureSource.checkedAt !== source.checkedAt || pool.temperature?.length !== 2 ||
+          !pool.temperature.every(value => value === pool.temperatureApproximate)) return pool;
+      const { temperature: _overprecise, ...rest } = pool;
+      return rest;
+    });
+  }
 }
 
 export function refreshNamedPoolTemperatureMinimums(section, prior, config, html, source) {
   const label = config.minimumLabel === "från" ? "från" : "minst";
-  const value = String.raw`\s+${label}\s+(\d{1,2}(?:[.,]\d+)?)\s*(?:grader|°\s*C)`;
+  const value = config.minimumLabel === "eller varmare"
+    ? String.raw`\s*(\d{1,2}(?:[.,]\d+)?)\s*(?:grader|°\s*C)\s+eller varmare`
+    : String.raw`\s+${label}\s+(\d{1,2}(?:[.,]\d+)?)\s*(?:grader|°\s*C)`;
   const end = config.suffix ?? String.raw`[.!]?$`;
   const pattern = new RegExp(config.statement + value + "(?=" + end + ")", "iu");
   refreshPoolReadings(section, prior, config, html, source, "temperatureMinimum", line => {
@@ -474,7 +487,11 @@ export function huddingePoolDetails($) {
     if (!name) continue;
     const kind = /^\d{1,2}-metersbassäng$/iu.test(name) ? "lap" : kinds.get(name);
     const [measurement, ...rules] = row.split(/(?<=[.!?])\s+/u);
-    if (kind) pools.push({ name, kind, ...poolMeasurements(measurement) });
+    const cm = measurement.match(/\bdjup mellan (\d{1,3})\s*cm\s*[-–]\s*(\d{1,3})\s*cm\b/iu);
+    const metres = measurement.match(/\b(\d{1,2}(?:[.,]\d+)?) meter djup\b/iu);
+    const depth = cm && Number(cm[1]) <= Number(cm[2]) ? [Number(cm[1]) / 100, Number(cm[2]) / 100]
+      : metres ? [number(metres[1]), number(metres[1])] : undefined;
+    if (kind) pools.push({ name, kind, ...poolMeasurements(measurement), ...(depth && { depth }) });
     if (name === "25-metersbassäng") {
       const guaranteed = rules.find(rule => /^Två motionsbanor är alltid öppna för allmänheten under simhallens öppettider\.$/iu.test(rule));
       const extraCrawl = rules.find(rule => /^När det finns plats kan vi även öppna banor för crawl\.$/iu.test(rule));

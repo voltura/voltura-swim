@@ -33,7 +33,8 @@
       "https://bokning.djuronaset.com/se/standalone-extras",
       "https://www.fagelbrosateri.se/spa/besok-oss-over-dagen/",
       "https://www.fagelbrosateri.se/spa/",
-      "https://www.sandhamn.com/sv/spa"
+      "https://www.sandhamn.com/sv/spa",
+      "https://skargardsstiftelsen.se/var-verksamhet/tillganglig-skargard/bastu/"
     ]
   },
   {
@@ -89,7 +90,9 @@
       "https://www.haninge.se/uppleva-och-gora/simhallar-och-bad/badplatser/",
       "https://www.victoriahem.se/om-oss/aktuellt/valkommen-till-badet-i-brandbergen-i-sommar/",
       "https://www.smadalarogard.se/spa/dagspa/",
-      "https://www.smadalarogard.se/spa/"
+      "https://www.smadalarogard.se/spa/",
+      "https://nattaro.se/aktiviteter/basta-pa-var-o/",
+      "https://www.stockholmarchipelagotrail.com/sv/section/etapp-orno/"
     ]
   },
   {
@@ -276,7 +279,9 @@
       "http://www.nynashamn.se/",
       "https://nynashamn.se/uppleva/se--gora/osmo-simhall",
       "https://nynashavsbad.se/sv/spa-bad",
-      "https://nynashavsbad.se/sv/om-badet"
+      "https://nynashavsbad.se/sv/om-badet",
+      "https://www.landsortsstuguthyrning.se/bastu.html",
+      "https://www.landsortsstuguthyrning.se/priser.html"
     ]
   },
   {
@@ -737,6 +742,7 @@
     "status": "in review",
     "sources": [
       "https://helsingborg.se/uppleva-och-gora/anlaggningar-och-sporthallar/badhus-och-bassangbad/",
+      "https://helsingborg.se/uppleva-och-gora/kallbadhus/kallis-helsingborgs-kallbadhus/",
       "https://helsingborgshem.se/artikel/drottninghogsbadet",
       "https://www.actic.se/hitta-gym/gym-i-helsingborg/helsingborg-simhallsbadet/bad/",
       "https://filbornaarena.se/oppettider",
@@ -811,7 +817,8 @@
       "https://astadvingard.se/sinnenas-spa/dagspa/",
       "https://astadvingard.se/sinnenas-spa/",
       "https://varbergsstadshotell.com/erbjudanden/dagspa/",
-      "https://varbergsstadshotell.com/en/asia-spa/bath-sauna/"
+      "https://varbergsstadshotell.com/en/asia-spa/bath-sauna/",
+      "https://varbergsfastighets.se/fastigheter/fastighetsbestand/kallbadhuset"
     ]
   },
   {
@@ -1067,7 +1074,9 @@
       "https://karlstad.se/sundstabadet/oppettider/aktivitetsbassangen",
       "https://karlstad.se/uppleva-och-gora/friluftsliv-och-motion/badplatser/skutbergets-badplats",
       "https://www.elite.se/vana-spa/karlstad/vana-spa-karlstad/",
-      "https://hotelfratelli.se/spa/"
+      "https://hotelfratelli.se/spa/",
+      "https://skutbergetsmotionscentral.se/oppettider/",
+      "https://karlstad.se/nyheter/startsida/2025-02-07-if-gota-tar-over-driften-av-motionscentralen-i-maj"
     ]
   },
   {
@@ -1797,6 +1806,7 @@
     "municipalityCode": "0980",
     "status": "in review",
     "sources": [
+      "https://www.strandhotel.se/relax/",
       "https://gotland.se/kultur-och-fritid/idrott-motion-och-friluftsliv/simhallar",
       "https://www.gotlandsidrottscenter.se/tr%C3%A4na/simhallen-21361321",
       "https://kneippbyn.se/oppettider-priser-2027/",
@@ -2260,6 +2270,8 @@
       "https://www.stromstad.se/upplevaochgora/idrottmotionochfriluftsliv/badhus.4.b5400fe1453b28b6b71c100.html",
       "https://www.stromstad-bad.se/simhall/",
       "https://www.stromstad-bad.se/rehabbassang/",
+      "https://www.stromstad-bad.se/kallbadhus/",
+      "https://www.stromstadslokaler.se/omrade/kallbadhuset-2/",
       "https://www.stromstad.se/download/18.4ccc669119c47c5351b57c4c/1771939574072/Protokoll%20KPF%202026-02-13.pdf#page=10",
       "https://www.dafto.se/gora/poolomrade",
       "https://stromstadspa.se/paket/dagspa",
@@ -2733,7 +2745,8 @@
       "https://www.gnesta.se/kulturfritid/frejabadgym.4.461d20c314f87f52c96819.html",
       "https://www.gnesta.se/kulturfritid/frejabadgym/oppettiderbad.4.201213f618b85f09ceb5f5bd.html",
       "https://www.gnesta.se/kulturfritid/frejabadgym/oppettiderjulochnyar.4.25f14e3319a6c5fa2481e417.html",
-      "https://www.gnesta.se/kulturfritid/gnestaguiden/naturaventyr/bada/klammingsbergsbadet.4.33ae3a7178ebf1708c2f623.html"
+      "https://www.gnesta.se/kulturfritid/gnestaguiden/naturaventyr/bada/klammingsbergsbadet.4.33ae3a7178ebf1708c2f623.html",
+      "https://www.sodertuna.se/se-och-gora/hertig-karls-bad/"
     ]
   },
   {
