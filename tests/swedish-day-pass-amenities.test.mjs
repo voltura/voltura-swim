@@ -105,3 +105,19 @@ test("Badhotellet bare day-spa prices do not include meal packages and the indoo
   refreshNamedPoolTemperatures(section,undefined,temp,page(temp.url,'<main><div class="wp-block-cover__inner-container"><p>Kryp ner i vår <strong>35 gradiga pool</strong>.</p></div></main>'),{url:temp.url,checkedAt:now});
   assert.deepEqual(section.pools[0].temperature,[35,35]);
 });
+
+test("Åkerblads keeps the package amenities alongside the separate visitor and café sources", async () => {
+  const venue = find("akerblads-spa");
+  const html = page(venue.url, "<main><h1>Åkerblads Spa</h1><p>Inomhuspool, hydromassagepool, bastu och relax i spaloungen. För dig som önskar träna finns ett fullutrustat gym.</p></main>");
+  const initial = { amenities: {} };
+  const amenities = await refreshSpaAmenities(initial, undefined, venue, async url => {
+    assert.equal(url, venue.url);
+    return html;
+  }, safe, now);
+  for (const key of ["sauna", "hotTub", "gym"]) {
+    assert.equal(amenities[key]?.available, true, key);
+    assert.deepEqual(amenities[key].source, { url: venue.url, checkedAt: now });
+  }
+  const offline = await refreshSpaAmenities(initial, { amenities }, venue, async () => { throw Error("offline"); }, safe, later);
+  assert.deepEqual(offline, amenities);
+});

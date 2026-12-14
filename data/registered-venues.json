@@ -66810,6 +66810,12 @@
   },
   {
     "id": "akerblads-spa",
+    "spaAmenityPages": [
+      {
+        "url": "https://akerblads.se/spa/spa-paket-utan-logi/",
+        "keys": ["sauna", "hotTub", "gym"]
+      }
+    ],
     "amenitiesPages": [{
       "url": "https://akerblads.se/static/acd1e7905764afc6b34dcd2590674cff/Rumsmapp-2026.pdf#page=3",
       "pdfPage": 3,
