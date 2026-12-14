@@ -12467,6 +12467,19 @@
         "nextLinePattern": "^Gäller om du köper engångs\\s?biljetter\\.$",
         "text": "Med Kompiskortet badar din medföljande kompis gratis när du köper en engångsbiljett."
       }]
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/bolidens-badhus",
+      "title": "Hänglås och skåp på Bolidens badhus",
+      "selector": "html:has(head link[rel=canonical][href=\"/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/bolidens-badhus\"]) h1",
+      "requiredText": "^(?:Välkommen till )?Bolidens badhus$",
+      "rules": [
+        {
+          "selector": "p.font-normal:contains(\"Det behövs hänglås till alla skåp\")",
+          "pattern": "^Det behövs hänglås till alla skåp[.] Hänglås finns att köpa på plats[.]$",
+          "text": "Alla skåp kräver hänglås. Ta med eget eller köp ett på plats."
+        }
+      ]
     }],
     "name": "Bolidens badhus",
     "operator": "Skellefteå kommun",
@@ -13000,6 +13013,19 @@
         "nextLinePattern": "^Gäller om du köper engångs\\s?biljetter\\.$",
         "text": "Med Kompiskortet badar din medföljande kompis gratis när du köper en engångsbiljett."
       }]
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burea-badhus",
+      "title": "Hänglås och skåp på Bureå badhus",
+      "selector": "html:has(head link[rel=canonical][href=\"/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burea-badhus\"]) h1",
+      "requiredText": "^(?:Välkommen till )?Bureå badhus$",
+      "rules": [
+        {
+          "selector": "p.font-normal:contains(\"Det behövs hänglås till alla skåp\")",
+          "pattern": "^Det behövs hänglås till alla skåp[.] Hänglås finns att köpa på plats[.]$",
+          "text": "Alla skåp kräver hänglås. Ta med eget eller köp ett på plats."
+        }
+      ]
     }],
     "amenitiesPages": [{
       "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burea-badhus",
@@ -13088,6 +13114,24 @@
         "pattern": "^Vid allmänt bad erbjuder vi alltid 1(?:\\s*[-–]\\s*| eller )2 banor för motionssim\\.$",
         "text": "Vid allmänt bad finns en eller två banor för motionssim."
       }]
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burtrask-badhus",
+      "title": "Hänglås och skåp på Burträsk badhus",
+      "selector": "html:has(head link[rel=canonical][href=\"/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burtrask-badhus\"]) h1",
+      "requiredText": "^(?:Välkommen till )?Burträsk badhus$",
+      "rules": [
+        {
+          "selector": "p.font-normal:contains(\"Det behövs hänglås till alla skåp\")",
+          "pattern": "^Det behövs hänglås till alla skåp[.] Hänglås finns att köpa på plats[.]$",
+          "text": "Alla skåp kräver hänglås. Ta med eget eller köp ett på plats."
+        },
+        {
+          "selector": "p.font-normal:contains(\"Hänglåsen kostar 60 kronor\")",
+          "pattern": "^Hänglåsen kostar 60 kronor[.]$",
+          "text": "Ett hänglås kostar 60 kr på plats."
+        }
+      ]
     }],
     "amenitiesPages": [{
       "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/burtrask-badhus",
@@ -13378,6 +13422,19 @@
         "nextLinePattern": "^Gäller om du köper engångs\\s?biljetter\\.$",
         "text": "Med Kompiskortet badar din medföljande kompis gratis när du köper en engångsbiljett."
       }]
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/byske-badhus",
+      "title": "Hänglås och skåp på Byske badhus",
+      "selector": "html:has(head link[rel=canonical][href=\"/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/byske-badhus\"]) h1",
+      "requiredText": "^(?:Välkommen till )?Byske badhus$",
+      "rules": [
+        {
+          "selector": "p.font-normal:contains(\"Det behövs hänglås till alla skåp\")",
+          "pattern": "^Det behövs hänglås till alla skåp[.] Hänglås finns att köpa på plats[.]$",
+          "text": "Alla skåp kräver hänglås. Ta med eget eller köp ett på plats."
+        }
+      ]
     }],
     "poolTemperatures": {
       "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/byske-badhus/anmal-till-simskola",
@@ -13473,6 +13530,19 @@
         "pattern": "^Multibassängen, aktivitets- och utbildningsbassäng, ofta bokad för aktiviteter som simskola och vattenträning\\. Men, när den är ledig, perfekt för lek och allmänt bad\\.$",
         "text": "Eddahallens multibassäng bokas ofta för simskola och vattenträning. När den är ledig kan den användas för lek och allmänt bad."
       }]
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/eddahallen",
+      "title": "Hänglås och skåp på Eddahallen",
+      "selector": "html:has(head link[rel=canonical][href=\"/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/eddahallen\"]) h1",
+      "requiredText": "^(?:Välkommen till )?Eddahallen$",
+      "rules": [
+        {
+          "selector": "p.font-normal:contains(\"Skåp som låses med hänglås finns i omklädningsrummen\")",
+          "pattern": "^Skåp som låses med hänglås finns i omklädningsrummen[.] Hänglås finns att köpa i shoppen vid kassan[.]$",
+          "text": "Omklädningsskåpen låses med hänglås, som säljs i shoppen vid kassan."
+        }
+      ]
     }],
     "amenitiesPages": [{
       "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/eddahallen",
@@ -13549,6 +13619,19 @@
         "nextLinePattern": "^Gäller om du köper engångs\\s?biljetter\\.$",
         "text": "Med Kompiskortet badar din medföljande kompis gratis när du köper en engångsbiljett."
       }]
+    },
+    {
+      "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/orjanshallen",
+      "title": "Hänglås och skåp på Örjanshallen",
+      "selector": "html:has(head link[rel=canonical][href=\"/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/orjanshallen\"]) h1",
+      "requiredText": "^(?:Välkommen till )?Örjanshallen$",
+      "rules": [
+        {
+          "selector": "p.font-normal:contains(\"Skåp som låses med hänglås finns i omklädningsrummen\")",
+          "pattern": "^Skåp som låses med hänglås finns i omklädningsrummen[.] Hänglås finns att köpa i shoppen vid kassan[.] Skåpen är placerade så att de ska vara tillgängliga från en rullstol[.]$",
+          "text": "Omklädningsskåpen låses med hänglås, som säljs i shoppen vid kassan. Skåpen är placerade så att de kan nås från rullstol."
+        }
+      ]
     }],
     "poolDetailsFormat": "skelleftea",
     "name": "Örjanshallen",
