@@ -8552,6 +8552,36 @@
             "text": "Du får ta med egen matsäck."
           }
         ]
+      },
+      {
+        "url": "https://www.norrtalje.se/nyheterna/2026-12/jullov-pa-rimbo-badhus2/",
+        "title": "Julaftons öppna evenemang på Rimbo badhus",
+        "validTo": "2026-12-24",
+        "selector": "main h1",
+        "requiredText": "^Jullov på Rimbo badhus$",
+        "rules": [
+          {
+            "heading": "En jul för alla – Julafton 24 december",
+            "lineCount": 3,
+            "pattern": "^Klockan 11[.]00[-–]14[.]00 .*Alla är välkomna! Vi bjuder på .*dusch, bastu och bad .*samvaro[.]$",
+            "text": "På julafton 24 december 2026 kl. 11.00–14.00 är alla välkomna till En jul för alla, med bad, dusch och bastu. Det är ett särskilt evenemang."
+          }
+        ]
+      },
+      {
+        "url": "https://www.norrtalje.se/nyheterna/2026-12/jullov-pa-rimbo-badhus2/",
+        "title": "Föranmält bad med särskilda behov i Rimbo",
+        "validTo": "2026-12-29",
+        "selector": "main h1",
+        "requiredText": "^Jullov på Rimbo badhus$",
+        "rules": [
+          {
+            "heading": "Bad för barn med särskilda behov – tisdag 29 december",
+            "lineCount": 3,
+            "pattern": "^Klockan 10[.]00[-–]12[.]00 Badhuset är reserverat för de som har svårt att komma till oss under allmänhetens tider[.] Observera att föranmälan krävs[.]$",
+            "text": "Den 29 december 2026 kl. 10.00–12.00 är badhuset reserverat för ett föranmält pass för barn med särskilda behov."
+          }
+        ]
       }
     ],
     "visit": {
