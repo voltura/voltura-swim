@@ -2305,6 +2305,21 @@
   },
   {
     "id": "stodehuset-utebad",
+    "visitPages": [
+      {
+        "url": "https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/badstrander",
+        "title": "Kiosk intill Stödehusets utebad",
+        "selector": "h2",
+        "requiredText": "^Edeforsen, Stöde$",
+        "rules": [
+          {
+            "selector": "p:contains(\"Intill badet ligger Stödehuset\")",
+            "pattern": "Intill badet ligger Stödehuset med bland annat tempererad utebassäng, kiosk, tennisbanor och Stöde camping[.]$",
+            "text": "Kommunen anger att det finns en kiosk vid Stödehuset intill utebadet."
+          }
+        ]
+      }
+    ],
     "reviewedLapPoolLaneCounts": {
       "Utomhusbassäng": {
         "lanes": 4,
@@ -37851,6 +37866,26 @@
             "text": "25-metersbassängen inomhus har hopptorn på 1 och 3 meter."
           }
         ]
+      },
+      {
+        "url": "https://www.falkoping.se/odenbadet/oppettider-och-priser-pa-odenbadet",
+        "title": "Ordinarie öppettider för Odenbadets relax",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.falkoping.se/odenbadet/oppettider-och-priser-pa-odenbadet\"]) #h-Oppettiderrelaxavdelningen",
+        "requiredText": "^Öppettider relaxavdelningen$",
+        "rules": [
+          {
+            "selector": "#h-Oppettiderrelaxavdelningen + table tbody tr:has(td)",
+            "lineCount": 5,
+            "pattern": "^Onsdag\\s*12[-–]20 Torsdag\\s*12[-–]20 Fredag\\s*12[-–]20 Lördag\\s*10[-–]17 Söndag\\s*11[-–]17$",
+            "text": "Relaxens ordinarie tider: ons–fre 12.00–20.00, lör 10.00–17.00 och sön 11.00–17.00."
+          },
+          {
+            "selector": "#h-Oppettiderrelaxavdelningen ~ p:contains(\"Relaxen är öppen\"), #h-Oppettiderrelaxavdelningen ~ p:contains(\"tillkommer en tilläggsavgift\")",
+            "lineCount": 2,
+            "pattern": "^Relaxen är öppen för dig som är 18 eller äldre[.] För att nyttja relaxavdelningen tillkommer en tilläggsavgift.* Entré till relaxen ingår inte årskort eller i den ordinarie entréavgiften[.]$",
+            "text": "Relaxen har 18-årsgräns. Entrén betalas separat varje gång och ingår inte i ordinarie badentré eller årskort."
+          }
+        ]
       }
     ],
     "amenitiesPage": {
@@ -38448,6 +38483,19 @@
             "text": "Tävlingsbassängen är 50 × 25 m och har delvis reglerbar botten."
           }
         ]
+      },
+      {
+        "url": "https://navet.umea.se/sidor/infordittbesok/fragorochsvar.4.cfe8cf1192b3eb72212a1ed.html",
+        "title": "Lås och skåp på Navet",
+        "selector": "h2#h-Mastejaghamedmighanglastillskapet",
+        "requiredText": "^Måste jag ha med mig hänglås till skåpet[?]$",
+        "rules": [
+          {
+            "selector": "h2#h-Mastejaghamedmighanglastillskapet + p, main p",
+            "pattern": "^Nej, du låser ditt skåp elektroniskt med armbandet som du får låna när du betalar inträde[.]$",
+            "text": "Skåpet låses elektroniskt med lånearmbandet du får vid inträdet. Du behöver inget hänglås."
+          }
+        ]
       }
     ],
     "poolTemperatures": {
@@ -38835,6 +38883,21 @@
     "operator": "Umeå kommun",
     "directory": "https://www.umea.se/bad",
     "id": "umelagun",
+    "visitPages": [
+      {
+        "url": "https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/umelagun/inforbesoket.4.27a2de8b172da059ace1c76.html",
+        "title": "Värdefack på Umelagun",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/umelagun/inforbesoket.4.27a2de8b172da059ace1c76.html\"]) h1",
+        "requiredText": "^Inför besöket$",
+        "rules": [
+          {
+            "selector": "li:contains(\"Värdefack finns vid omklädningsrummen inne på Umelagun\")",
+            "pattern": "^Värdefack finns vid omklädningsrummen inne på Umelagun[.] Du kan använda ditt eget hänglås eller köpa ett i entrén[.]$",
+            "text": "Värdefacken vid omklädningsrummen låses med eget hänglås eller ett lås köpt i entrén."
+          }
+        ]
+      }
+    ],
     "umeaKompiskortName": "Umelagun",
     "amenitiesPages": [
       {
@@ -38940,6 +39003,19 @@
             "selector": "main li",
             "pattern": "^Det finns en toalett med plats för rullstol [(]RWC[)] ute i badhuset[.]$",
             "text": "En rullstolsanpassad toalett finns i badhuset."
+          }
+        ]
+      },
+      {
+        "url": "https://www.umea.se/sida/storsjohallen/infordittbesok/fragorochsvar.4.2ebd6da617dd5bf8f745130.html",
+        "title": "Lås och skåp på Storsjöhallen",
+        "selector": "h2#h-Mastejaghamedmighanglastillskapet",
+        "requiredText": "^Måste jag ha med mig hänglås till skåpet[?]$",
+        "rules": [
+          {
+            "selector": "h2#h-Mastejaghamedmighanglastillskapet + p, main p",
+            "pattern": "^Du behöver ett hänglås för att kunna låsa ditt skåp[.] Har du inte med dig ett hänglås kan du köpa ett i receptionen[.]$",
+            "text": "Ta med hänglås till skåpet eller köp ett i receptionen."
           }
         ]
       }
