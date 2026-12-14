@@ -41394,17 +41394,42 @@
   },
   {
     "id": "dafto-resort-poolomrade",
-    "visitPages": [{
-      "url": "https://www.dafto.se/gora/poolomrade",
-      "title": "Vattentemperatur i poolområdet",
-      "selector": "p:contains(\"förväntas hålla ca 25 grader\")",
-      "rules": [
-        {
-          "pattern": "Poolen är uppvärmd och förväntas hålla ca 25 grader, beroende på väder och vind kan temperaturen variera\\.",
-          "text": "Den uppvärmda poolen är omkring 25 °C. Temperaturen varierar med vädret."
-        }
-      ]
-    }],
+    "visitPages": [
+      {
+        "url": "https://www.dafto.se/gora/poolomrade",
+        "title": "Vattentemperatur i poolområdet",
+        "selector": "p:contains(\"förväntas hålla ca 25 grader\")",
+        "rules": [
+          {
+            "pattern": "Poolen är uppvärmd och förväntas hålla ca 25 grader, beroende på väder och vind kan temperaturen variera\\.",
+            "text": "Den uppvärmda poolen är omkring 25 °C. Temperaturen varierar med vädret."
+          }
+        ]
+      },
+      {
+        "url": "https://www.dafto.se/gora/poolomrade",
+        "title": "Dagsbesök på Daftös poolområde",
+        "selector": "main p",
+        "rules": [
+          {
+            "pattern": "^Ett begränsat antal entrébiljetter finns tillgängliga för dagsbesökare[.] Biljetterna köps i receptionen [(]Förköp är ej möjligt[)][.]?$",
+            "text": "Dagsbiljetter till poolområdet kan inte förköpas."
+          }
+        ]
+      },
+      {
+        "url": "https://www.dafto.se/gora/poolomrade",
+        "title": "Daftös barnpool 2027",
+        "selector": "main p",
+        "validTo": "2027-09-05",
+        "rules": [
+          {
+            "pattern": "^Poolområdet är öppet mellan 21 maj till 5 september 2027[.] Barnpoolen öppnar i juni[.]$",
+            "text": "Barnpoolen öppnar i juni 2027. Daftö har inte angett något exakt öppningsdatum för barnpoolen."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://www.dafto.se/gora/poolomrade",
       "keys": ["cafe"],
