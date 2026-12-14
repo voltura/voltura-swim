@@ -41232,6 +41232,19 @@
             "text": "Anpassad parkering finns bakom Tullhuset. Det finns ramp till bryggan och tillgänglig toalett. Rampen är inte en uppgift om tillträde ner i havet."
           }
         ]
+      },
+      {
+        "url": "https://varbergsfastighets.se/byggprojekt/pagaende-byggprojekt/renovering-och-underhall---kallbadhuset",
+        "title": "Års- och klippkort vid Kallbadhusets renovering 2027",
+        "selector": "main h1",
+        "requiredText": "^Renovering och underhåll [-–] Kallbadhuset$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Vi förlänger också alla årskort och klippkort som är giltiga under renoveringen, så att de kan utnyttjas fullt ut[.]$",
+            "text": "Årskort och klippkort som är giltiga under stängningen januari–mars 2027 förlängs."
+          }
+        ]
       }
     ],
     "visit": {
@@ -41370,6 +41383,20 @@
           }
         ],
         "url": "https://www.stromstad-bad.se/rehabbassang/"
+      },
+      {
+        "url": "https://www.stromstad-bad.se/rehabbassang/",
+        "title": "Engångsentré till Strömstads rehabbassäng",
+        "selector": "h1",
+        "requiredText": "^Rehabbassäng$",
+        "rules": [
+          {
+            "selector": ".page_container_inner:has(>h3:contains(\"Välkommen till Rehabbassängen!\")) > p",
+            "lineCount": 5,
+            "pattern": "^Entrépriser: Klippkort 10 ggr: Pensionär 60 kr 450 kr Vuxen 75 kr 595 kr Ungdom 7[-–]19 år 50 kr 350 kr Barn 2[-–]6 år 40 kr 300 kr$",
+            "text": "Engångsentré till rehabbassängen: vuxen 75 kr, pensionär 60 kr, ungdom 7–19 år 50 kr och barn 2–6 år 40 kr."
+          }
+        ]
       }
     ],
     "name": "Strömstads rehabbassäng",
