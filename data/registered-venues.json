@@ -75211,7 +75211,7 @@
       "url": "https://hotelrivierastrand.se/relax-aktivitet/pool-och-relax/",
       "selectors": {
         "Inomhuspool": "main li:has(> strong:contains('Inomhuspool med bubbelhörna'))",
-        "Japanska utomhusbad": "main li:has(> strong:contains('Två varma japanska utomhusbad'))"
+        "Japanska utomhusbad": "main li:contains('Två varma japanska utomhusbad')"
       },
       "prefixes": {
         "Inomhuspool": "Poolen är ca 20×8 meter och håller ca ",
