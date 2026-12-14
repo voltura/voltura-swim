@@ -746,6 +746,26 @@
       "title": "Priser och betalning för badentré",
       "prices": true,
       "selector": "table:has(tr:first-child > :matches(th,td):contains('Enkel entré'))"
+    },
+    {
+      "url": "https://nordanstig.se/startsida/sidor/uppleva-och-gora/bad/bergsjo-simhall.html#svid12_3fd03eb519319a5364483d07",
+      "title": "10-kort för bad",
+      "prices": true,
+      "selector": "#svid12_3fd03eb519319a5364483d07",
+      "rows": "tr",
+      "priceRows": "^(?:Barn/ungdom|Vuxen)",
+      "requiredPriceRows": 2,
+      "terms": "^Ett 10-kort gäller i 2 år från inköpstillfället$"
+    },
+    {
+      "url": "https://nordanstig.se/startsida/sidor/uppleva-och-gora/bad/bergsjo-simhall.html#svid12_3fd03eb519319a5364483d1e",
+      "title": "Årskort för bad",
+      "prices": true,
+      "selector": "#svid12_3fd03eb519319a5364483d1e",
+      "rows": "tr",
+      "priceRows": "^(?:Barn/ungdom|Vuxen)",
+      "requiredPriceRows": 2,
+      "terms": "^Ett årskort gäller under 365 dagar från inköpstillfället"
     }
   ],
   "billesholms-simhall": [
@@ -2668,7 +2688,8 @@
       "url": "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet/priser",
       "title": "Priser och badentré",
       "prices": true,
-      "heading": "Entrépriser för bad"
+      "heading": "Entrépriser för bad",
+      "validTo": "2026-12-31"
     }
   ],
   "hoors-bad-och-sportcentrum": [
@@ -3492,6 +3513,19 @@
       ],
       "priceRows": "^Enkelbesök|^Barn under 3 år går in gratis",
       "lineBreakRows": true
+    },
+    {
+      "url": "https://leksand.se/uppleva-och-gora/leksandshallen/simhall#svid12_6e3d8d3718c8ad1173724b0f",
+      "title": "Badkort och klippkort i Leksand",
+      "prices": true,
+      "selector": "#svid12_6e3d8d3718c8ad1173724b0f table:has(tr:first-child > :matches(th,td):contains('Simhall/bad'))",
+      "rows": "tr",
+      "priceColumns": [
+        "Pris vuxen",
+        "Pris 3-18 år"
+      ],
+      "priceRows": "^(?:[369] månader|1 år|Klippkort 12 gånger)\\b",
+      "requiredPriceRows": 9
     }
   ],
   "lidhults-simhall": [

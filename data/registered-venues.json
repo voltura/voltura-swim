@@ -33314,7 +33314,34 @@
   },
   {
     "id": "broby-simhall",
-    "visitPages": [{"url":"https://www.ostragoinge.se/uppleva-och-gora/idrott-och-motion/simhall-och-friluftsbad#h-Ordningsreglersimhall","title":"Ordningsregler i Broby simhall","selector":"main #svid12_418d62cd190a64149471d725 li","rules":[{"pattern":"^Allt bad sker på egen risk[.] En vuxen får ansvara för högst tre barn[.] Den vuxne måste vara simkunnig[*]$","text":"En simkunnig vuxen får ansvara för högst tre barn."},{"pattern":"^Barn som är 12 år eller äldre måste vara simkunniga för att få bada utan vuxens sällskap[*]$","text":"Barn får bada utan vuxen från 12 års ålder om de kan simma."},{"pattern":"^Ta med hänglås till skåp, simhallen ansvar inte för värdesaker, kläder och kvarglömda saker[.]$","text":"Ta med hänglås till klädskåpet."}]}],
+    "visitPages": [
+      {
+        "url": "https://www.ostragoinge.se/uppleva-och-gora/idrott-och-motion/simhall-och-friluftsbad",
+        "title": "Kassa och tid att lämna Broby simhall",
+        "selector": "main h1",
+        "requiredText": "^Simhall och friluftsbad$",
+        "rules": [
+          {
+            "selector": "main #svid12_9c47fbc19ab647c600d9532 p:contains('Kassan stänger 30 minuter före angiven sluttid')",
+            "pattern": "^Kassan stänger 30 minuter före angiven sluttid[.] Du som badgäst behöver lämna anläggningen senast 30 minuter efter stängning[.]$",
+            "text": "Kassan stänger 30 minuter före badets sluttid. Lämna anläggningen senast 30 minuter efter stängning."
+          }
+        ]
+      },
+      {
+        "url": "https://ostragoinge.se/download/18.4fbd5b991946f889c5a3efc/1737473413233/Anl%C3%A4ggningsinformation%20-%20m%C3%A5tt.pdf#page=1",
+        "linkedFrom": "https://ostragoinge.se/uppleva-och-gora/idrott-och-motion/boka-idrottsanlaggning-eller-hall",
+        "title": "Brobys simhall: bassängmått",
+        "pdfPage": 1,
+        "requiredText": "^SPORT-, GYMNASTIK- OCH SIMHALLAR$",
+        "rules": [
+          {
+            "pattern": "^Broby simhall 25 8,5 0,8[–-]3,8 4 banor med startpallar, 1m svikt$",
+            "text": "Bassängen är 25 × 8,5 m och 0,8–3,8 m djup."
+          }
+        ]
+      },
+{"url":"https://www.ostragoinge.se/uppleva-och-gora/idrott-och-motion/simhall-och-friluftsbad#h-Ordningsreglersimhall","title":"Ordningsregler i Broby simhall","selector":"main #svid12_418d62cd190a64149471d725 li","rules":[{"pattern":"^Allt bad sker på egen risk[.] En vuxen får ansvara för högst tre barn[.] Den vuxne måste vara simkunnig[*]$","text":"En simkunnig vuxen får ansvara för högst tre barn."},{"pattern":"^Barn som är 12 år eller äldre måste vara simkunniga för att få bada utan vuxens sällskap[*]$","text":"Barn får bada utan vuxen från 12 års ålder om de kan simma."},{"pattern":"^Ta med hänglås till skåp, simhallen ansvar inte för värdesaker, kläder och kvarglömda saker[.]$","text":"Ta med hänglås till klädskåpet."}]}],
     "name": "Broby simhall",
     "operator": "Östra Göinge kommun",
     "municipalityCode": "1256",
@@ -39950,6 +39977,19 @@
     "id": "holjebadet",
     "visitPages": [
       {
+        "url": "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/hallar-och-idrottsanlaggningar/simhallen-holjebadet",
+        "title": "Tillgänglighet på Holjebadet",
+        "selector": "main h1",
+        "requiredText": "^Simhallen, Holjebadet$",
+        "rules": [
+          {
+            "selector": "#svid12_328d64f01932978e0623c3f:has(li:contains('Dörröppnare')) li:contains('Tillgänglig toalett')",
+            "pattern": "^Tillgänglig toalett$",
+            "text": "Det finns tillgänglig toalett och dörröppnare."
+          }
+        ]
+      },
+      {
         "url": "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet/trivselregler",
         "title": "Entré och vuxenansvar i Holjebadet",
         "selector": "html:has(head link[rel=canonical][href='/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet/trivselregler']) main h1",
@@ -39970,6 +40010,7 @@
       {
         "url": "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet/priser",
         "title": "Tillägg för infraröd bastu",
+        "validTo": "2026-12-31",
         "selector": "main h1",
         "requiredText": "^Priser$",
         "rules": [
