@@ -77786,5 +77786,82 @@
       }
     ],
     "photoSources": []
+  },
+  {
+    "id": "burgsviks-havsbastu",
+    "name": "Burgsviks Havsbastu",
+    "operator": "Föreningen Burgsviks Havsbastu",
+    "municipalityCode": "0980",
+    "format": "factsOnly",
+    "requiredText": "Nya allmänna bastutider gäller",
+    "url": "https://burgsvikshavsbastu.se/",
+    "directory": "https://gotland.com/bastu/",
+    "address": "Burgsviks hamn 6",
+    "district": "Burgsvik",
+    "location": [
+      57.035046,
+      18.257788
+    ],
+    "environment": "outdoor",
+    "pools": [],
+    "amenities": [
+      "sauna"
+    ],
+    "visit": {
+      "notes": [],
+      "links": [
+        {
+          "title": "Allmänna bastutider och entrépriser",
+          "url": "https://burgsvikshavsbastu.se/"
+        }
+      ]
+    },
+    "visitPages": [
+      {
+        "url": "https://burgsvikshavsbastu.se/",
+        "title": "Allmänna bastupass i Burgsvik",
+        "selector": "html:has(head link[rel=canonical][href=\"https://burgsvikshavsbastu.se/\"]):has(p:contains(\"Lågsäsong\")):has(p:contains(\"Högsäsong (sommar + storhelger)\")) p.mobile-undersized-upper",
+        "requiredText": "^Nya allmänna bastutider gäller från [0-9]{1,2}/[0-9]{1,2}$",
+        "rules": [
+          {
+            "pattern": "^Onsdag\\s+Söndag$",
+            "text": "Operatören publicerar allmänna bastupass på onsdagar och söndagar. Tiderna skiljer sig mellan låg- och högsäsong. Kontrollera schemat innan du åker."
+          }
+        ]
+      },
+      {
+        "url": "https://burgsvikshavsbastu.se/om-burgsviks-havsbastu-1.html",
+        "title": "Omklädning och havsbad",
+        "rules": [
+          {
+            "selector": "p:contains(\"Havsbastun har två omklädningsrum\")",
+            "pattern": "Havsbastun har två omklädningsrum, duschalkover med draperier",
+            "text": "Det finns två omklädningsrum och duschar."
+          },
+          {
+            "selector": "p:contains(\"trappa ner till vattnet\")",
+            "pattern": "Utanför finns ett soldäck och trappa ner till vattnet[.]",
+            "text": "Från soldäcket leder en trappa ner till havet."
+          }
+        ]
+      },
+      {
+        "url": "https://burgsvikshavsbastu.se/uthyrning-1.html",
+        "title": "Hyr hela havsbastun",
+        "rules": [
+          {
+            "selector": "li",
+            "pattern": "^Man kan hyra hela anläggningen under fyra timmar [(]halvdag[)][.].*För icke medlem kostar det 2000 kr[.]$",
+            "text": "Privat hyra för icke-medlemmar: 2 000 kr för fyra timmar."
+          },
+          {
+            "selector": "li",
+            "pattern": "^Det är möjligt att hyra anläggningen alla dagar förutom söndagar och onsdagar[.]$",
+            "text": "Privat hyra erbjuds inte på onsdagar eller söndagar."
+          }
+        ]
+      }
+    ],
+    "photoSources": []
   }
 ]

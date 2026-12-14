@@ -8182,5 +8182,19 @@
       "requiredPriceRows": 1,
       "retainLastGoodOnFailure": true
     }
+  ],
+  "burgsviks-havsbastu": [
+    {
+      "url": "https://burgsvikshavsbastu.se/",
+      "title": "Bastuentré",
+      "prices": true,
+      "selector": "html:has(head link[rel=canonical][href=\"https://burgsvikshavsbastu.se/\"]) #Section2 table",
+      "match": "PRISER",
+      "rows": "tr",
+      "priceRows": "^(?:Vuxna|Pensionärer|Ungdomar 12[-–]18 år)",
+      "terms": "^Barn under 12 år är gratis$",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
+    }
   ]
 }
