@@ -1,3 +1,4 @@
+import { applyDecemberReview } from "../scripts/fi-december-review.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -40,7 +41,7 @@ test("handover Christmas rows render proven dated state", () => {
   assert.deepEqual(exc("fi-rantalan-sauna-lempaala", "2027-01-01", "entry").intervals,
     [{ start: 960, end: 1320 }]);
   assert.deepEqual(exc("fi-padasjoen-uimahalli-jokihelmi", "2027-01-06", "swim").intervals,
-    [{ start: 840, end: 1080 }]);
+    [{ start: 840, end: 1050 }]);
   // Protective unconfirmed where proof is missing; never guessed closed.
   assert.equal(exc("fi-oriveden-uimahalli", "2027-01-06", "swim").unconfirmed, true);
   assert.equal(exc("fi-kulttuurisauna-helsinki", "2026-12-24", "entry").unconfirmed, true);
@@ -108,4 +109,31 @@ test("handover gallery frames carry exact provenance, pending stays pending", ()
     "fi-uotilantorman-sauna", "fi-vetolan-sauna", "fi-ruostejarven-sauna-tammela",
     "fi-kivirannan-sauna-punkalaidun", "fi-saraisniemen-avantouintipaikka-vaala"])
     assert.ok((section(id).photos ?? []).length > 0, id + " gallery recovered");
+});
+
+test("existing Finnish snapshots gain the reviewed fields once, without replacing newer evidence", () => {
+  const snapshot = structuredClone(catalogue);
+  const allas = snapshot.facilities.find(f => f.id === "fi-allas-pool");
+  allas.operator = "";
+  const kouvola = snapshot.facilities.find(f => f.id === "fi-inkeroisten-uimahalli").sections[0];
+  kouvola.admission[0].checkedAt = "2026-12-12T03:54:00Z";
+  kouvola.admission[0].prices = [];
+  const sauna = snapshot.facilities.find(f => f.id === "fi-sannan-sauna-helsinki").sections[0];
+  sauna.exceptions = [];
+  const refresh = () => applyDecemberReview(snapshot, catalogue, "2026-12-14T07:00:00Z");
+  assert.equal(refresh(), true);
+  assert.equal(allas.operator, facility(allas.id).operator);
+  assert.deepEqual(kouvola.admission, section(kouvola.id).admission);
+  assert.ok(sauna.exceptions.some(e => e.from === "2026-12-24"));
+  assert.equal(refresh(), false);
+  allas.operator = "Updated";
+  kouvola.admission[0].checkedAt = "2026-12-14T06:00:00Z";
+  kouvola.admission[0].prices = ["Updated"];
+  sauna.exceptions.find(e => e.from === "2026-12-24").intervals = [{start:600,end:660}];
+  const before = structuredClone(snapshot);
+  assert.equal(refresh(), false);
+  assert.deepEqual(snapshot,before);
+  sauna.exceptions = [];
+  applyDecemberReview(snapshot, catalogue, "2027-01-07T08:00:00Z");
+  assert.deepEqual(sauna.exceptions, []);
 });
