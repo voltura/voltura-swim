@@ -209,7 +209,6 @@ function keptCalendarWeek(previous, first, to, reference, url, reuseEdition = fa
 
 export async function collectHogbyPackageWindows(primary, previous, reference, stamp, trySource, read = fetchHogbyCalendar) {
   const linked = primary ? await trySource(hogbyPackagePage, () => primaryLinksCalendar(primary)) : undefined;
-  if (linked === false) return [];
   const lastGood = () => {
     const urls = new Set((previous?.hours ?? []).flatMap(group => {
       if (!group.bookingSlots || group.label !== programme || group.kind !== "swim") return [];
@@ -218,6 +217,9 @@ export async function collectHogbyPackageWindows(primary, previous, reference, s
     }));
     return [...urls].flatMap(url => keptCalendarWeek(previous, reference, addDays(reference, 13), reference, url));
   };
+  // A changed/missing CTA is an unverified route, not proof the package
+  // was withdrawn. Remove prior options only when the exact valid dated
+  // calendar was actually readable and no longer offers them.
   if (!linked) return lastGood();
 
   const first = await trySource(hogbyCalendarUrl, async () => {

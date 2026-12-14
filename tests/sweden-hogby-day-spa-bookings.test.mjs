@@ -113,7 +113,9 @@ test("registered Högby collection exposes only live dated choices and preserves
     if (url === hogbyPackagePage) return mode === "withdrawn" ? operator.replace("Boka direkt!","Kontakta oss") : operator;
     if (url === "https://spa.hogbygard.se/spa/dagspa/") return access;
     throw Error("outside fixture");
-  }, scope, { facilities: [prior] }, checkedAt, date, undefined, { readHogbyCalendar: read })
+  }, scope, { facilities: [prior] }, checkedAt, date, undefined, {
+    readHogbyCalendar: mode === "empty" ? async url => (await read(url)).replaceAll('class="slot fourrows"', 'class="slot fourrows closed"') : read,
+  })
     .then(items => items.find(item => item.sections[0].id === "hogby-spa"));
   const scanned = await check(old, stamp);
   assert.ok(isCatalogue({ version: 1, generatedAt: stamp, directories: [], facilities: [scanned] }));
@@ -130,6 +132,8 @@ test("registered Högby collection exposes only live dated choices and preserves
   assert.deepEqual(outage.sections[0].hours.filter(group => group.bookingSlots), dated);
   assert.equal(outage.sections[0].sources.hours.checkedAt, stamp);
   const withdrawn = await check(scanned, nextStamp, "withdrawn");
-  assert.ok(!withdrawn.sections[0].hours.some(group => group.bookingSlots));
-  assert.equal(withdrawn.sections[0].closure, undefined);
+  assert.deepEqual(withdrawn.sections[0].hours.filter(group => group.bookingSlots), dated);
+  const noSlots = await check(scanned, nextStamp, "empty");
+  assert.ok(!noSlots.sections[0].hours.some(group => group.bookingSlots));
+  assert.equal(noSlots.sections[0].closure, undefined);
 });
