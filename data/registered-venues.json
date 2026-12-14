@@ -66121,6 +66121,20 @@
     "visitPages": [
       {
         "url": "https://hallstaberget.se/faq/",
+        "title": "Dagspa söndag–torsdag på Hallstaberget",
+        "selector": "html:has(head link[rel=canonical][href='https://hallstaberget.se/faq/']) .jet-toggle__label-text",
+        "requiredText": "^Vad kostar entré till Spa & Relax\\?$",
+        "rules": [
+          {
+            "selector": ".jet-accordion__item:has(.jet-toggle__label-text:contains('Vad kostar entré till Spa & Relax?')) .jet-toggle__content-inner p",
+            "lineCount": 3,
+            "pattern": "^Söndag\\s*[–-]\\s*Torsdag:\\s*495\\s*kr/person Fredagar: i mån av plats[.] Lördagar: I mån av plats[.]$",
+            "text": "Dagspa kostar 495 kr per person söndag–torsdag. Fredag och lördag gäller i mån av plats; pris för de dagarna anges inte i prisinformationen."
+          }
+        ]
+      },
+      {
+        "url": "https://hallstaberget.se/faq/",
         "title": "Bassängliftar på Hallstaberget",
         "selector": "html:has(head link[rel=canonical][href='https://hallstaberget.se/faq/']) .jet-toggle__label-text",
         "requiredText": "^Hur är hotellet funktionsanpassat[?]$",
@@ -66173,7 +66187,7 @@
         {
           "selector": "p:contains('Entrépriset är')",
           "pattern": "^Entrépriset är 495:- om man inte bor på hotellet[.] Hyrning av badrock och handduk ingår[.]$",
-          "text": "Spaentré för gäster utan övernattning kostar 495 kr. Badrock och handduk ingår."
+          "text": "Badrock och handduk ingår i spaentrén."
         },
         {
           "selector": "p:contains('Gratis entré')",
