@@ -652,3 +652,33 @@ test("Harjagersbadet collects two named multipools but never publishes them as p
   assert.deepEqual(section.hours, (await refresh("wrong")).venues[0].sections[0].hours);
   assert.ok(!section.hours.some(group => group.label.startsWith("Multibassäng")));
 });
+
+test("GoCo pool measurements require its exact swimming page and retain last-good on outage", async () => {
+  const home = "https://www.medley.se/goco/", facts = home + "simning/";
+  const ids = Array.from({ length: 12 }, (_, i) => "fixture-" + i);
+  const roster = '<div class="region"><h4>Stor-Stockholm</h4>' + ids.map(id => '<a href="/' + id + '/">' + id + '</a>').join("")
+    + '</div><div class="region"><h4>Övriga Sverige</h4><a href="/goco/">GoCo Active</a></div>';
+  const body = '<main><h1>Simning på GoCo Active</h1><p>På GoCo finns två bassänger. En är 25×8 m lång och 130-200 cm djup, den andra är 10×6 m lång och 0-200 cm djup.</p></main>';
+  const replay = (mode, previous) => importMedley(async url => {
+    if (url.endsWith("/vara-anlaggningar/")) return roster;
+    if (url === home) return site([], home);
+    if (url === home + "oppettider/") return week;
+    if (url === facts && mode !== "outage") {
+      return '<link rel="canonical" href="' + (mode === "wrong" ? "https://www.medley.se/sibling/" : facts) + '">' + body;
+    }
+    throw new Error("Source unavailable");
+  }, async (url, run) => {
+    if (url.includes("/fixture-")) return;
+    try { return await run(); } catch { return undefined; }
+  }, previous, checkedAt, date);
+  const first = await replay("valid");
+  const [section] = first.venues[0].sections;
+  const note = section.visit.notes.find(value => value.includes("25 × 8 m"));
+  assert.ok(note?.includes("1,30–2,00 m") && note.includes("10 × 6 m") && note.includes("0–2,00 m"));
+  assert.ok(section.visit.links.some(link => link.url === facts));
+  const wrong = (await replay("wrong", { facilities: first.venues })).venues[0].sections[0];
+  const outage = (await replay("outage", { facilities: first.venues })).venues[0].sections[0];
+  assert.ok(!wrong.visit.notes.includes(note));
+  assert.ok(outage.visit.notes.includes(note));
+  assert.deepEqual(outage.hours, section.hours);
+});

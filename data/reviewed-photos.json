@@ -1786,7 +1786,10 @@
       "publisher": "Wikimedia Commons",
       "credit": "Janee",
       "caption": "Sundstabadet från gångvägen, med vattenrutschkanorna till höger (2015).",
-      "license": {"name": "CC BY-SA 3.0", "url": "https://creativecommons.org/licenses/by-sa/3.0/"},
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
       "cover": false
     }
   ],
@@ -1934,7 +1937,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:Vattenrutschkana_Vattenpalatset_i_V%C3%A4nersborg.jpg",
       "publisher": "Johan Jönsson (Julle) / Wikimedia Commons",
       "caption": "Rutschkanans utomhusdel på Vattenpalatset i Vänersborg, 2016",
-      "license": {"name": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"},
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
       "cover": false
     },
     {
@@ -1942,7 +1948,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:Vattenrutschkanor,_Vattenpalatset.jpg",
       "publisher": "Johan Jönsson (Julle) / Wikimedia Commons",
       "caption": "Närbild av Vattenpalatsets utvändiga rutschkanor, 2016",
-      "license": {"name": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"},
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
       "cover": false
     }
   ],
@@ -21422,7 +21431,10 @@
       "publisher": "Allabadplatser.se",
       "credit": "Guillaume Baviere",
       "caption": "Trädäcket vid Kallis med utsikt över Öresund.",
-      "license": {"name": "CC BY 2.0", "url": "https://creativecommons.org/licenses/by/2.0/"},
+      "license": {
+        "name": "CC BY 2.0",
+        "url": "https://creativecommons.org/licenses/by/2.0/"
+      },
       "cover": true
     }
   ],
@@ -21434,7 +21446,10 @@
       "publisher": "Wikimedia Commons",
       "credit": "Bernt Fransson",
       "caption": "Entrén till Emmaboda bad- och träningscenter, februari 2019.",
-      "license": {"name": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"},
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
       "cover": false
     },
     {
@@ -21444,7 +21459,10 @@
       "publisher": "Wikimedia Commons",
       "credit": "Bernt Fransson",
       "caption": "Emmaboda bad- och träningscenter sett från sidan, februari 2019.",
-      "license": {"name": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"},
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
       "cover": false
     }
   ],
@@ -21579,6 +21597,19 @@
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "cover": false
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Arholma_bastu_2026_juni_-_2.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Arholma_bastu_2026_juni_-_2.jpg/960px-Arholma_bastu_2026_juni_-_2.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Arholma_bastu_2026_juni_-_2.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Salgo60",
+      "caption": "Omklädningsrummet i Österhamns bastu på Arholma, juni 2026",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": false
     }
   ],
   "grinda-kallvikens-bastu": [
@@ -21594,6 +21625,19 @@
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "cover": true
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/SAT_Grinda_20250825_vandring_dokumentera_14.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/SAT_Grinda_20250825_vandring_dokumentera_14.jpg/960px-SAT_Grinda_20250825_vandring_dokumentera_14.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:SAT_Grinda_20250825_vandring_dokumentera_14.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Salgo60",
+      "caption": "Utsikt över Källviken från bastuns veranda på Grinda, augusti 2025",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": false
     }
   ],
   "norra-svartso-bastu": [
@@ -22696,6 +22740,77 @@
       "source": "https://haimionsaunat.fi/vapaasauna",
       "publisher": "Jokisivun Nuorisoseura ry (Haimion saunat)",
       "caption": "Haimio bastu (vapaasauna), Nystad",
+      "cover": true
+    }
+  ],
+  "eriksdalsbadets-utomhusbassanger": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Eriksdalsbadet_2008.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Eriksdalsbadet_2008.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Holger.Ellgaard",
+      "caption": "Utomhusbassängerna vid Eriksdalsbadet, 2008 (arkivbild)",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
+  "jarvabadet": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/J%C3%A4rvabadet_19_07_17_027000.jpeg",
+      "source": "https://commons.wikimedia.org/wiki/File:J%C3%A4rvabadet_19_07_17_027000.jpeg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Salgo60",
+      "caption": "Motionsbassängen vid Järvabadets utomhusbad, juni 2020",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "nytorpsbadet": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Nytorpsbadet%2C_aug_2020a.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Nytorpsbadet,_aug_2020a.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Holger.Ellgaard",
+      "caption": "25-metersbassängen vid Nytorpsbadet, augusti 2020 (arkivbild)",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "cover": false
+    }
+  ],
+  "akerblads-spa": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/T%C3%A4llberg_%C3%85kerblads.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:T%C3%A4llberg_%C3%85kerblads.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "TS Eriksson",
+      "caption": "Åkerblads hotell från vägen i Tällberg, 2012 (arkivbild)",
+      "license": {
+        "name": "CC BY 3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "cover": false
+    }
+  ],
+  "burgsviks-havsbastu": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Porto_de_Burgsvik.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Porto_de_Burgsvik.jpg/960px-Porto_de_Burgsvik.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Porto_de_Burgsvik.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Bene Riobó",
+      "caption": "Burgsviks havsbastu från vattnet, april 2020",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
       "cover": true
     }
   ]

@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { load } from "cheerio";
 import babysim from "../data/babysim.json" with { type: "json" };
 import venues from "../data/registered-venues.json" with { type: "json" };
 import { refreshBabysim } from "../scripts/babysim.mjs";
 import { importMedley } from "../scripts/medley.mjs";
-import { parseRegistered } from "../scripts/registered.mjs";
-import { refreshSpaAmenities } from "../scripts/visitor-amenities.mjs";
+import { importRegistered, parseRegistered } from "../scripts/registered.mjs";
+import { refreshSpaAmenities, reviewedAmenityOffers } from "../scripts/visitor-amenities.mjs";
 import { sectionAmenity } from "../src/model.ts";
 import { applyReviewedPhotos } from "../scripts/reviewed-photos.mjs";
 
@@ -75,15 +76,61 @@ test("Fyrishov relax is unavailable only during the confirmed aquatic closure", 
   assert.notEqual(sectionAmenity(section, "gym", day).available, false);
 });
 
-test("Stockholm adventure pool image appends only to the indoor section", () => {
+test("Eriksdalsbadet keeps indoor adventure and archival outdoor gallery photos separate", () => {
   const existing = { url: "https://example.test/cover.jpg", cover: true };
   const inside = { id: "eriksdalsbadet", photos: [existing] };
   const outside = { id: "eriksdalsbadets-utomhusbassanger", photos: [existing] };
   const facility = { id: "eriksdalsbadet", sections: [inside, outside] };
-  assert.equal(applyReviewedPhotos([facility]), 1);
+  assert.equal(applyReviewedPhotos([facility]), 2);
   assert.deepEqual(inside.photos[0], existing);
   assert.match(inside.photos[1].url, /\/eriksdalaventyr\.jpg/u);
   assert.equal(inside.photos[1].cover, false);
-  assert.deepEqual(outside.photos, [existing]);
+  assert.deepEqual(outside.photos[0], existing);
+  assert.ok(outside.photos[1].url.endsWith("/Eriksdalsbadet_2008.jpg"));
+  assert.equal(outside.photos[1].cover, false);
+  assert.ok(outside.photos[1].caption.includes("2008 (arkivbild)"));
   assert.equal(applyReviewedPhotos([facility]), 0);
+});
+
+test("Nässjö tower evidence is regular facility information, not holiday opening availability", () => {
+  const venue = venues.find(v => v.id === "nassjo-simhall");
+  const proof = venue.amenitiesPages.find(p => p.url.endsWith("/besoka-simhallen.html"));
+  assert.equal(proof.validTo, undefined);
+  const content = "<p><strong>Hopptorn</strong> – Utmana dig själv från 3 eller 5 meters höjd.<br>Trampolin</p>";
+  const parse = html => {
+    const $ = load(html);
+    const scope = $(proof.selector);
+    scope.find("br").replaceWith("\n");
+    return reviewedAmenityOffers(scope.text().split("\n"), venue.name, { evidence: proof.evidence });
+  };
+  assert.deepEqual(parse("<main><h1>Besöka simhallen</h1>" + content + "</main>"), { divingTower: { available: true } });
+  assert.deepEqual(parse("<main><h1>En annan anläggning</h1>" + content + "</main>"), {});
+});
+
+test("Utö counts operator-confirmed wooden tubs without adding public hours", () => {
+  const venue = venues.find(v => v.id === "aktiv-skargard-uto-bastu-badtunna");
+  const html = "<main><h1>Bastu &amp; badtunna</h1><p>" + venue.requiredText + "</p></main>";
+  const { sections:[section] } = parseRegistered(venue,html,html,day,stamp);
+  assert.deepEqual(section.pools.map(pool => pool.quantity),[4]);
+  assert.equal(section.reservationOnly,true);
+  assert.deepEqual(section.hours,[]);
+  assert.throws(() => parseRegistered(venue,html.replace("fyra","tre"),html.replace("fyra","tre"),day,stamp));
+});
+
+test("Arken expires only its passed family edition during a full source outage", async () => {
+  const id = "arken-art-garden-spa";
+  const config = venues.find(v => v.id === id);
+  const pages = config.visitPages.slice(-2);
+  const notes = pages.map(p => p.rules[0].text);
+  const h = [{label:"Spa",kind:"swim",week:Array(7).fill(null),source:{url:config.url,checkedAt:stamp}}];
+  const links = [{title:"Unchanged official booking page",url:pages[0].url}];
+  const prior = {facilities:[{id,name:config.name,sections:[{id,hours:h,amenities:{},sources:{hours:h[0].source},visit:{notes:[...notes,"Unrelated detail"],links}}]}]};
+  const run = async (date, previous) => (await importRegistered(async () => { throw Error("offline"); },
+    attempt,previous,date + "T08:30:00Z",date)).find(v => v.id === id).sections[0];
+  const during = await run("2027-01-08",prior);
+  assert.deepEqual(during.visit.notes,[...notes,"Unrelated detail"]);
+  const after = await run("2027-01-09",prior);
+  assert.deepEqual(after.visit.notes,[notes[1],"Unrelated detail"]);
+  assert.deepEqual(after.visit.links,links);
+  assert.deepEqual(after.hours,h);
 });
