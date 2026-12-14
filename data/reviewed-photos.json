@@ -15016,5 +15016,19 @@
       },
       "cover": true
     }
+  ],
+  "akerblads-spa": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/T%C3%A4llberg_%C3%85kerblads.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:T%C3%A4llberg_%C3%85kerblads.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "TS Eriksson",
+      "caption": "Åkerblads hotell från vägen i Tällberg, 2012 (arkivbild)",
+      "license": {
+        "name": "CC BY 3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "cover": false
+    }
   ]
 }
