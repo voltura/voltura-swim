@@ -14204,6 +14204,20 @@
     "id": "askims-simhall",
     "visitPages": [
       {
+        "url": "https://goteborg.se/wps/portal/enheter/askims-simhall/bada/bassanger",
+        "title": "Köregler vid Askims lilla bassäng",
+        "selector": "main h1",
+        "requiredText": "^Bassänger$",
+        "rules": [
+          {
+            "selector": "main p:contains(\"Max antal personer per timme: 30\")",
+            "lineCount": 2,
+            "pattern": "^Max antal personer per timme: 30 Maxantalet finns eftersom reningssystemet inte klarar av att rena vattnet när för många badar samtidigt[.] När det är många besökare samtidigt använder vi kösystem och du får bada i max en timme[.]$",
+            "text": "Vid många besökare används kösystem vid den lilla bassängen. Då är badtiden högst en timme."
+          }
+        ]
+      },
+      {
         "url": "https://goteborg.se/wps/portal/enheter/askims-simhall/infor-ditt-besok/sa-funkar-det-hos-oss",
         "title": "Ledsagare och tillgänglighet vid Askims simhall",
         "selector": "head title",

@@ -1122,6 +1122,20 @@ function appendSafirenPoolDetails(venue, page, visit, prior) {
   if (!visit.links.some(link => link.url === url)) visit.links.push({ title: "Bassängerna på Safiren", url });
 }
 
+const goCoDepthNote = "GoCo: 25-metersbassängen är 25 × 8 m och 1,30–2,00 m djup. Den mindre bassängen är 10 × 6 m och 0–2,00 m djup.";
+function appendGoCoPoolDetails(venue, page, visit, prior) {
+  const url = "https://www.medley.se/goco/simning/";
+  if (venue.id !== "goco" || poolFactsUrl(venue) !== url) return;
+  const title = page && page("main h1");
+  const verified = title?.length === 1 && normal(title.text()) === "Simning på GoCo Active"
+    && page("link[rel=canonical]").attr("href") === url
+    && visitorInfoLines(page).filter(line => /^På GoCo finns två bassänger[.] En är 25×8 m lång och 130[-–]200 cm djup, den andra är 10×6 m lång och 0[-–]200 cm djup[.]/iu.test(line)).length === 1;
+  const retained = !page && prior?.links.some(link => link.url === url) && prior.notes.includes(goCoDepthNote);
+  if (!verified && !retained) return;
+  if (!visit.notes.includes(goCoDepthNote)) visit.notes.push(goCoDepthNote);
+  if (!visit.links.some(link => link.url === url)) visit.links.push({ title: "Bassängmått hos Medley GoCo", url });
+}
+
 export function parseMedley(venue, home, opening, swimming, today, checkedAt, contactHtml, outdoorHtml, priorOutdoor) {
   const $ = load(home), hoursPage = load(opening);
   const factsPage = load(swimming ?? "");
@@ -1206,6 +1220,7 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
   };
   appendStockholmMedleyPoolNotes(venue, factsPage, visit);
   appendSafirenPoolDetails(venue, factsPage, visit);
+  appendGoCoPoolDetails(venue, factsPage, visit);
   const id = "medley-" + venue.id;
   const district = normal(jsonLd.address.addressLocality ?? "").replace(/,\s*Sverige$/iu, "");
   const officialContact = contactHtml ? load(contactHtml) : null;
@@ -1641,6 +1656,7 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
         if (!facts) {
           retainStockholmMedleyPoolNotes(venue, updated.sections[0].visit, prior?.sections[0].visit);
           appendSafirenPoolDetails(venue, undefined, updated.sections[0].visit, prior?.sections[0].visit);
+          appendGoCoPoolDetails(venue, undefined, updated.sections[0].visit, prior?.sections[0].visit);
         }
         if (venue.id === "nackenbadet") await Promise.all([
           collectNackenbadetSauna(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp),
