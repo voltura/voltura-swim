@@ -110142,12 +110142,20 @@
         [
          {
           "start":780,
+          "end":1050
+         },
+         {
+          "start":1080,
           "end":1230
          }
         ],
         [
          {
           "start":780,
+          "end":1050
+         },
+         {
+          "start":1080,
           "end":1230
          }
         ]
@@ -113744,54 +113752,105 @@
      "hours":[
       {
        "kind":"swim",
-       "label":"Uinti",
+       "label":"Yleisöuinti",
        "week":[
         [
          {
           "start":360,
-          "end":1200
+          "end":1170
          }
         ],
         [
          {
           "start":600,
-          "end":1200
+          "end":1170
          }
         ],
         [
          {
           "start":360,
-          "end":1200
+          "end":1170
          }
         ],
         [
          {
           "start":360,
-          "end":1200
+          "end":1170
          }
         ],
         [
          {
           "start":360,
-          "end":1200
+          "end":1170
          }
         ],
         [
          {
           "start":660,
-          "end":1080
+          "end":1050
          }
         ],
         [
          {
           "start":660,
-          "end":1080
+          "end":1050
          }
         ]
        ],
-       "notes":[
-        "Aukioloajat: ma, ke, to ja pe klo 6–20, ti klo 10–20, la–su ja arkipyhinä klo 11–18."
+       "notes":[],
+       "source":{
+        "url":"https://vesimaailmalouhi.fi/",
+        "checkedAt":"2026-12-12T23:18:00.000Z"
+       }
+      },
+      {
+       "kind":"entry",
+       "label":"Lipunmyynti",
+       "week":[
+        [
+         {
+          "start":360,
+          "end":1140
+         }
+        ],
+        [
+         {
+          "start":600,
+          "end":1140
+         }
+        ],
+        [
+         {
+          "start":360,
+          "end":1140
+         }
+        ],
+        [
+         {
+          "start":360,
+          "end":1140
+         }
+        ],
+        [
+         {
+          "start":360,
+          "end":1140
+         }
+        ],
+        [
+         {
+          "start":660,
+          "end":1020
+         }
+        ],
+        [
+         {
+          "start":660,
+          "end":1020
+         }
+        ]
        ],
+       "notes":[],
        "source":{
         "url":"https://vesimaailmalouhi.fi/",
         "checkedAt":"2026-12-12T23:18:00.000Z"
@@ -122828,112 +122887,6 @@
          {
           "start":600,
           "end":945
-         }
-        ]
-       ],
-       "notes":[],
-       "source":{
-        "url":"https://www.ylojarvi.fi/urheilutalo-uimahalli/",
-        "checkedAt":"2026-12-12T22:48:00.000Z"
-       }
-      },
-      {
-       "kind":"swim",
-       "label":"Yleisöuinti",
-       "week":[
-        [
-         {
-          "start":360,
-          "end":1200
-         }
-        ],
-        [
-         {
-          "start":480,
-          "end":1200
-         }
-        ],
-        [
-         {
-          "start":360,
-          "end":1200
-         }
-        ],
-        [
-         {
-          "start":480,
-          "end":1200
-         }
-        ],
-        [
-         {
-          "start":480,
-          "end":1200
-         }
-        ],
-        [
-         {
-          "start":600,
-          "end":1110
-         }
-        ],
-        [
-         {
-          "start":600,
-          "end":1110
-         }
-        ]
-       ],
-       "notes":[],
-       "source":{
-        "url":"https://www.ylojarvi.fi/urheilutalo-uimahalli/",
-        "checkedAt":"2026-12-12T22:48:00.000Z"
-       }
-      },
-      {
-       "kind":"entry",
-       "label":"Lipunmyynti",
-       "week":[
-        [
-         {
-          "start":360,
-          "end":1170
-         }
-        ],
-        [
-         {
-          "start":480,
-          "end":1170
-         }
-        ],
-        [
-         {
-          "start":360,
-          "end":1170
-         }
-        ],
-        [
-         {
-          "start":480,
-          "end":1170
-         }
-        ],
-        [
-         {
-          "start":480,
-          "end":1170
-         }
-        ],
-        [
-         {
-          "start":600,
-          "end":1080
-         }
-        ],
-        [
-         {
-          "start":600,
-          "end":1080
          }
         ]
        ],

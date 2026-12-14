@@ -24,7 +24,8 @@
         "name": "CC0 1.0",
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "cover": true
+      "cover": true,
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Ingmars%C3%B6_G%C3%A4sthamn_20260715_07.jpg/960px-Ingmars%C3%B6_G%C3%A4sthamn_20260715_07.jpg"
     },
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Ingmars%C3%B6_G%C3%A4sthamn_bastun_20260715_09.jpg",
@@ -36,7 +37,8 @@
         "name": "CC0 1.0",
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "cover": false
+      "cover": false,
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Ingmars%C3%B6_G%C3%A4sthamn_bastun_20260715_09.jpg/960px-Ingmars%C3%B6_G%C3%A4sthamn_bastun_20260715_09.jpg"
     }
   ],
   "medley-jarfallabadet": [
@@ -20627,7 +20629,8 @@
       "source": "https://commons.wikimedia.org/wiki/File:Ryttyl%C3%A4_Ykslammen_ranta.jpg",
       "publisher": "Janne Pelkonen / Wikimedia Commons, CC BY-SA 3.0",
       "caption": "Ryttylän Ykslammen ranta",
-      "cover": true
+      "cover": true,
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Ryttyl%C3%A4_Ykslammen_ranta.jpg/960px-Ryttyl%C3%A4_Ykslammen_ranta.jpg"
     }
   ],
   "fi-helsingin-suomalaisen-yhteiskoulun-uimahalli": [
@@ -20883,7 +20886,8 @@
       "license": {
         "name": "CC0 1.0",
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
-      }
+      },
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Bastu_N%C3%A4md%C3%B6_L%C3%A5ngvik.jpg/960px-Bastu_N%C3%A4md%C3%B6_L%C3%A5ngvik.jpg"
     },
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Bastu_N%C3%A4md%C3%B6_2026_aug.jpg/960px-Bastu_N%C3%A4md%C3%B6_2026_aug.jpg",
@@ -20894,7 +20898,8 @@
       "license": {
         "name": "CC0 1.0",
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
-      }
+      },
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Bastu_N%C3%A4md%C3%B6_2026_aug.jpg/960px-Bastu_N%C3%A4md%C3%B6_2026_aug.jpg"
     }
   ],
   "orno-batvarvs-bastu": [
@@ -21095,7 +21100,8 @@
         "name": "CC BY-SA 4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
-      "cover": true
+      "cover": true,
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Str%C3%B6mstads_kallbadhus%2C_november_2017.jpg/960px-Str%C3%B6mstads_kallbadhus%2C_november_2017.jpg"
     }
   ],
   "valbergs-simhall": [
@@ -22323,14 +22329,16 @@
       "source": "https://commons.wikimedia.org/wiki/File:Valasranta_1.jpg",
       "publisher": "Htm, Wikimedia Commons, CC BY-SA 3.0",
       "caption": "Valasranta danspaviljong i Yläne, Pöytyä",
-      "cover": true
+      "cover": true,
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Valasranta_1.jpg/960px-Valasranta_1.jpg"
     },
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Valasranta_3.jpg",
       "source": "https://commons.wikimedia.org/wiki/File:Valasranta_3.jpg",
       "publisher": "Htm, Wikimedia Commons, CC BY-SA 3.0",
       "caption": "Valasrannan ranta ja tanssipaviljonki, Pöytyä",
-      "cover": false
+      "cover": false,
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Valasranta_3.jpg/960px-Valasranta_3.jpg"
     }
   ],
   "fi-sysman-leirintaalueen-talviuintipaikka": [
@@ -22568,7 +22576,8 @@
       "source": "https://commons.wikimedia.org/wiki/File:Hyvink%C3%A4%C3%A4n_kaupunkisillan_maauimala,_Mustam%C3%A4nnist%C3%B6.jpg",
       "publisher": "BluePuddle",
       "caption": "Hyvinkään kaupunkisillan maauimala Mustamännistössä, Hyvinkää",
-      "cover": true
+      "cover": true,
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Hyvink%C3%A4%C3%A4n_kaupunkisillan_maauimala%2C_Mustam%C3%A4nnist%C3%B6.jpg/960px-Hyvink%C3%A4%C3%A4n_kaupunkisillan_maauimala%2C_Mustam%C3%A4nnist%C3%B6.jpg"
     }
   ],
   "fi-koivusaaren-maauimala-kouvola": [
@@ -22812,6 +22821,76 @@
         "url": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
       "cover": true
+    }
+  ],
+  "fi-eskolan-maauimala": [
+    {
+      "url": "https://visitkannus.fi/wp-content/uploads/2025/06/af4d1a7a-1b1c-431d-b573-fdbd524b31ea.jpg",
+      "source": "https://visitkannus.fi/aktiviteetti/uimapaikat/",
+      "publisher": "Visit Kannus",
+      "caption": "Kuvituskuva Kannuksen uimapaikkaoppaasta. Tarkkaa uimapaikkaa ei ole nimetty.",
+      "cover": false
+    }
+  ],
+  "fi-keinonkankaan-maauimala": [
+    {
+      "url": "https://kuvat.kaleva.media/images/v1/kalevacdn/MGeP6slwAgccjb3VUn73SHlltN8aIge7k8RlUeUIOvJYdtnPYDPRvp1aVLs6XvHSAy5l-F_Aouf9S2b75P-vaPARq5RLzWmhAChWftw3V6fTXRSk4fpwpIIoHNv7xPavG3JKOVwUunwvWKIHvlzUmeYKEAZlpVHjHhy9O9-L3Q.jpg?format=jpeg&quality=75&ol=siikajokilaaksofi&width=1200&height=630&mode=crop&center-x=0.44631195068359375&center-y=0.471923828125",
+      "source": "https://www.siikajokilaakso.fi/uudistettu-rantsilan-maauimala-avattiin-nayttavast/12273009",
+      "publisher": "Siikajokilaakso",
+      "caption": "Rantsilan uudistetun maauimalan avajaiset",
+      "cover": true
+    }
+  ],
+  "fi-uotilantorman-sauna": [
+    {
+      "url": "https://img3.localgymsandfitness.com/408/129/1578355754081299.jpg",
+      "source": "https://www.localgymsandfitness.com/FI/Harjavalta/407231579618239/Uotilant%C3%B6rm%C3%A4n-sauna",
+      "publisher": "Uotilantörmän sauna profile via LocalGymsAndFitness",
+      "caption": "Uotilantörmän saunan piha-alue",
+      "cover": true
+    }
+  ],
+  "fi-vetolan-sauna": [
+    {
+      "url": "https://www.alavus.fi/media/alavus-visit-layout/img/luontoa-ja-hevosvoimia/cache/avantouinti-alavus_970-x-400-pix-9999x427,q=85.jpg",
+      "source": "https://www.alavus.fi/fi/vapaa-aika/liikunta/talviliikunta/avantouinti.html",
+      "publisher": "City of Alavus",
+      "caption": "Kuvituskuva Alavuden kaupungin avantouintioppaasta",
+      "cover": false
+    }
+  ],
+  "fi-ruostejarven-sauna-tammela": [
+    {
+      "url": "https://www.visitforssaregion.fi/client/ffo/userfiles/ruostejarven-sauna.jpg",
+      "source": "https://www.visitforssaregion.fi/travel/see-and-experience/?targetid=740&title=Public+sauna+at+Ruostej%C3%A4rvi+Lake",
+      "publisher": "Visit Forssa Region",
+      "caption": "Ruostejärven rantasauna",
+      "cover": true
+    }
+  ],
+  "fi-kivirannan-sauna-punkalaidun": [
+    {
+      "url": "https://www.punkalaidun.fi/punkalaidun_netti/liitetiedostot/editori_materiaali//34307.png?name=Kiviranta",
+      "source": "https://www.punkalaidun.fi/sivu.tmpl?sivu_id=10127",
+      "publisher": "Municipality of Punkalaidun",
+      "caption": "Kivirannan uimaranta",
+      "cover": true
+    },
+    {
+      "url": "https://taikayontie.fi/wp-content/uploads/2024/11/9d6d4fb0-0603-11ef-95fa-33f7dd2e7fc6.jpeg",
+      "source": "https://taikayontie.fi/nahtavyydet/kivirannan-uimaranta-punkalaitumella/",
+      "publisher": "Taikayöntie",
+      "caption": "Kivirannan uimaranta Punkalaitumella",
+      "cover": false
+    }
+  ],
+  "fi-saraisniemen-avantouintipaikka-vaala": [
+    {
+      "url": "https://visitvaala.fi/wp-content/uploads/2024/10/visit-vaala-retkeily-sarkinen.jpg",
+      "source": "https://visitvaala.fi/retkeilykohteet/saraisniemen-uimaranta-ruunutorma/",
+      "publisher": "Visit Vaala",
+      "caption": "Kuvituskuva Visit Vaalan Ruunutörmän uimarantaoppaasta",
+      "cover": false
     }
   ]
 }

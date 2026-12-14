@@ -305,7 +305,19 @@ export const scopedUrheiluhallitPools = offers.map(spec => {
         exceptions:parsed.exceptions.filter(e => e.from !== d(23) && e.from < "2027-03-26")
           .map(e => e.kind === "swim" ? {...e,label:"Yleisuinti"} : e),
       };
-      const candidates = [parsed,previous];
+      // The immediately preceding labelled edition split the notes differently.
+      const priorHours = parsed.hours.map((h,i) => i === 2 ? {...h,notes:h.notes.slice(0,2)} : h);
+      const labelled = spec.slug === "siltamaki" ? {
+        hours:[...priorHours,
+          {...priorHours[0],validFrom:j(11),validTo:j(31),notes:[spec.swimNote,spec.extraNotes[1][1]]},
+          {...priorHours[1],validFrom:j(11),validTo:j(31)}],
+        exceptions:parsed.exceptions.filter(e => e.from !== d(23) && e.from < j(11)),
+      } : {
+        hours:priorHours,
+        exceptions:parsed.exceptions.map(e => e.from === d(23) && e.kind === "swim"
+          ? {from:d(23),to:d(23),kind:"swim",unconfirmed:true} : e),
+      };
+      const candidates = [parsed,previous,labelled];
       if (spec.slug === "siltamaki") candidates.push({
         hours:[...previous.hours,
           {...previous.hours[0],validFrom:j(11),validTo:j(31)},

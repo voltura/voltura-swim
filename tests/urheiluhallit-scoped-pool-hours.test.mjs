@@ -221,3 +221,16 @@ test("exact coordinator seed is owned; migration loses no Easter/23.12/validity/
   assert.deepEqual(windows(siltMigrated,"2027-01-07"),ranges([390,510],[750,1230]));
   assert.equal(windows(siltMigrated,"2027-01-15"),null);
 });
+
+test("labelled 48fabc70 programmes migrate once without accepting a changed week",()=>{
+  const prior=JSON.parse(readFileSync(new URL("./fi14-previous.json",import.meta.url),"utf8"));
+  for (const [i,entry] of adapters.entries()) {
+    const source=prior[i].hours[0].source;
+    const parsed=urheiluhallitScopedProgramme(entry.id,source);
+    const previous={...prior[i],holidays:[],sources:{hours:source}};
+    const now=new Date("2026-12-14T06:00:00Z");
+    assert.equal(entry.ownsPrevious(previous,parsed,now),true,entry.id);
+    previous.hours[0].week[0][0].start++;
+    assert.equal(entry.ownsPrevious(previous,parsed,now),false);
+  }
+});
