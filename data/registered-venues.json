@@ -33557,6 +33557,24 @@
     "id": "gullringens-simhall",
     "visitPages": [
       {
+        "url": "https://gullringenssimhall.eu/om",
+        "title": "Kassans och badets stängning i Gullringen",
+        "selector": "html:has(head link[rel=canonical][href='https://gullringenssimhall.eu/om']) h2",
+        "requiredText": "^Välkomna till Gullringens Simhall$",
+        "rules": [
+          {
+            "selector": "p:contains('Kassan stänger för bad')",
+            "pattern": "^Kassan stänger för bad 30 minuter före ordinarie badtidens slut\\s*,\\s*detta gäller även köket$",
+            "text": "Ordinarie badtid: kassan för bad och köket stänger 30 minuter före badtidens slut."
+          },
+          {
+            "selector": "p:contains('Gå upp ur bassängen')",
+            "pattern": "^Gå upp ur bassängen senast 30 minuter innan stängning$",
+            "text": "Gå upp ur bassängen senast 30 minuter innan simhallen stänger."
+          }
+        ]
+      },
+      {
         "url": "https://gullringenssimhall.eu/priser",
         "title": "Separat pris för solarium",
         "selector": "p:contains(Solarium)",
@@ -34409,6 +34427,21 @@
           }
         ],
         "publisher": "Kristianstads kommun"
+      }
+    ],
+    "visitPages": [
+      {
+        "url": "https://www.kristianstad.se/download/18.62f44a1c1961dfe2370535a3/1745414309730/Anl%25C3%25A4ggningsplan%2520idrottsanl%25C3%25A4ggningar%25202025-2034.pdf#page=37",
+        "title": "Omklädning vid Huarödsbadet",
+        "pdfPage": 37,
+        "requiredText": "^Huarödsbadet Kantarellbadet$",
+        "rules": [
+          {
+            "lineCount": 4,
+            "pattern": "^Huarödsbadet Kantarellbadet 25-meters bassäng 25-meters bassäng Barnbassäng Undervisningsbassäng Omklädningsrumsbyggnad Barnbassäng$",
+            "text": "Det finns en omklädningsbyggnad vid Huarödsbadet."
+          }
+        ]
       }
     ]
   },
@@ -66119,6 +66152,19 @@
       }
     ],
     "visitPages": [
+      {
+        "url": "https://hallstaberget.se/faq/",
+        "title": "Parkering vid Hallstaberget",
+        "selector": "html:has(head link[rel=canonical][href='https://hallstaberget.se/faq/']) .jet-toggle__label-text",
+        "requiredText": "^Vart parkerar jag\\?$",
+        "rules": [
+          {
+            "selector": ".jet-accordion__item:has(.jet-toggle__label-text:contains('Vart parkerar jag?')) #jet-toggle-content-1554 .jet-toggle__content-inner > p",
+            "pattern": "^Vi tillhandahåller gratis parkering i direkt anslutning till hotellet[.] \\(Obevakad\\)[.]$",
+            "text": "Gratis, obevakad parkering finns vid hotellet."
+          }
+        ]
+      },
       {
         "url": "https://hallstaberget.se/faq/",
         "title": "Dagspa söndag–torsdag på Hallstaberget",
