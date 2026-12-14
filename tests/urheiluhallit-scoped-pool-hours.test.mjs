@@ -234,3 +234,17 @@ test("labelled 48fabc70 programmes migrate once without accepting a changed week
     assert.equal(entry.ownsPrevious(previous,parsed,now),false);
   }
 });
+
+test("Vuosaari plain-label swim and admission both expired on 19 February",()=>{
+  const source={url:vuo.url,checkedAt:"2026-12-12T11:16:43.582Z"};
+  const parsed=urheiluhallitScopedProgramme(vuo.id,source);
+  const old={sources:{hours:source},holidays:[],
+    hours:parsed.hours.map((h,i)=>({...h,...(i>=2?{validTo:"2027-02-19"}:{}),
+      ...(h.kind==="swim"?{label:"Yleisuinti",notes:h.notes.slice(0,1)}:{})})),
+    exceptions:parsed.exceptions.filter(e=>e.from>"2026-12-23"&&e.from<"2027-03-26")
+      .map(e=>e.kind==="swim"?{...e,label:"Yleisuinti"}:e)};
+  const now=new Date("2026-12-14T06:00:00Z");
+  assert.equal(vuo.ownsPrevious(old,parsed,now),true);
+  old.hours[3].validTo="2027-02-20";
+  assert.equal(vuo.ownsPrevious(old,parsed,now),false);
+});

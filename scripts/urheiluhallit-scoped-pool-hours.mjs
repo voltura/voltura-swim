@@ -318,6 +318,10 @@ export const scopedUrheiluhallitPools = offers.map(spec => {
           ? {from:d(23),to:d(23),kind:"swim",unconfirmed:true} : e),
       };
       const candidates = [parsed,previous,labelled];
+      // The deployed plain-label edition ended both entry and swim on 19 February.
+      if (spec.slug === "vuosaari") candidates.push({...previous,
+        hours:previous.hours.map(h => h.kind === "entry" && h.validFrom === j(25)
+          ? {...h,validTo:"2027-02-19"} : h)});
       if (spec.slug === "siltamaki") candidates.push({
         hours:[...previous.hours,
           {...previous.hours[0],validFrom:j(11),validTo:j(31)},
