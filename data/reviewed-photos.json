@@ -1,4 +1,18 @@
 {
+  "strand-hotel-visby-relax": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Visby_-_KMB_-_16001000153286.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Visby_-_KMB_-_16001000153286.jpg",
+      "publisher": "Wikimedia Commons / Riksantikvarieämbetet",
+      "credit": "Bengt A Lundberg / Riksantikvarieämbetet",
+      "caption": "Strand Hotels fasad med hotellskylten vid Strandgatan i Visby, 2008 (utsida)",
+      "license": {
+        "name": "CC BY 2.5",
+        "url": "https://creativecommons.org/licenses/by/2.5/"
+      },
+      "cover": true
+    }
+  ],
   "kosta-boda-art-hotel-spa": [
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/010KOSTA_BODA_ART_HOTEL.jpg",

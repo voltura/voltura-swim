@@ -2248,6 +2248,28 @@
       "heading": "Badpriser 2026",
       "priceColumn": "Ett tillfälle",
       "priceRows": "^(?:Barn|Vuxen|Pensionär|Familj:)"
+    },
+    {
+      "url": "https://www.nordmaling.se/aktiv/idrott-motion-och-friluftsliv/idrottsanlaggningar-och-hallar/hammarhallen-sim--och-sporthall/hammarhallens-simhall#h-Badpriser2026",
+      "title": "Hammarhallen: 10-kort 2026",
+      "prices": true,
+      "heading": "Badpriser 2026",
+      "selector": "#svid12_44c9d7e017c842051e0c92",
+      "priceColumn": "10-kort",
+      "priceRows": "^(?:Barn|Vuxen|Pensionär)",
+      "requiredPriceRows": 3,
+      "validTo": "2026-12-31"
+    },
+    {
+      "url": "https://www.nordmaling.se/aktiv/idrott-motion-och-friluftsliv/idrottsanlaggningar-och-hallar/hammarhallen-sim--och-sporthall/hammarhallens-simhall#svid12_44c9d7e017c842051e0c92",
+      "title": "Hammarhallen: terminskort 2026",
+      "prices": true,
+      "heading": "Badpriser 2026",
+      "selector": "#svid12_44c9d7e017c842051e0c92",
+      "priceColumn": "Terminskort",
+      "priceRows": "^(?:Barn|Vuxen|Pensionär|Familj:)",
+      "requiredPriceRows": 4,
+      "validTo": "2026-12-31"
     }
   ],
   "hammenhogsbadet": [
@@ -4706,6 +4728,16 @@
       "heading": "Simhall",
       "rows": "tr",
       "priceRows": "^Enkel entré (?:vuxen|\\d)"
+    },
+    {
+      "url": "https://www.hylte.se/uppleva-och-gora/ornahallens-halsocenter/priser#svid12_400db282187fe7ade1926e",
+      "title": "Simhallens 11-kort och årskort",
+      "selector": "#svid12_400db282187fe7ade1926e, #svid12_400db282187fe7ade19272",
+      "rows": "tr,p",
+      "prices": true,
+      "priceRows": "^(?:11-kort|Årskort)",
+      "requiredPriceRows": 4,
+      "terms": "^\\*\\* Årskort familj gäller för två vuxna och 3 barn[.] Eller en vuxen och fyra barn[.] Barn räknas upp till det år barnet fyller 19 år[.]$"
     }
   ],
   "orsa-simhall": [
@@ -5958,6 +5990,17 @@
     {
       "url": "https://www.markaryd.se/sidor/uppleva-och-gora/bad/stromsnasbadet.html",
       "title": "Priser och badentré"
+    }
+  ],
+  "strand-hotel-visby-relax": [
+    {
+      "url": "https://www.strandhotel.se/relax/",
+      "title": "Relaxentré utan övernattning",
+      "prices": true,
+      "selector": "html:has(head link[rel=canonical][href='https://www.strandhotel.se/relax/']) p:contains('Du som inte övernattar på hotellet')",
+      "rows": "p",
+      "priceRows": "^Du som inte övernattar på hotellet",
+      "requiredPriceRows": 1
     }
   ],
   "stromstad-flow-spa": [

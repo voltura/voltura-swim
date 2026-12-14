@@ -28,8 +28,8 @@ test("Leksand eight pass cells plus adult-only nine months do not become single 
  const [single,cards]=section.admission;
  assert.deepEqual(single.prices,["Enkelbesök (Pris vuxen) – 70 kr","Enkelbesök (Pris 3-18 år) – 45 kr"]);
  assert.equal(cards.prices.length,9);
- assert.equal(cards.prices.filter(p=>/^9 månader/.test(p)).length,1);
- assert.ok(cards.prices.every(p=>!/^Enkelbesök/.test(p)));
+ assert.equal(cards.prices.filter(p=>p.startsWith("9 månader")).length,1);
+ assert.ok(cards.prices.every(p=>!p.startsWith("Enkelbesök")));
  const missing=await admission("leksandshallen",leksand.replace('1750 kr',''),"2026-12-14");
  assert.equal(missing.admission.length,1);
 });

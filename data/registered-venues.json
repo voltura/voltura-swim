@@ -903,6 +903,19 @@
             "text": "Kommuninvånare kan boka privat bassänghyra för 300 kr per timme."
           }
         ]
+      },
+      {
+        "url": "https://www.filipstadsk.com/aktiviteter/minisim/",
+        "title": "Minisim i Storfors",
+        "selector": "a#minisim-3-4-ar-storfors",
+        "requiredText": "^Minisim 3-4 år, Storfors$",
+        "rules": [
+          {
+            "selector": ".card-body:has(a#minisim-3-4-ar-storfors) > p",
+            "pattern": "^Här är alla barn i åldrarna 3-4 år välkomna tillsammans i vattnet med en förälder eller annan anhörig över 18 år[.] Vi arbetar med vattenvana och grundläggande simkunnighet[.] Gäller i första hand boende i Storfors kommun[.] 10 tillfällen[.]$",
+            "text": "Minisim i Storfors: tio tillfällen för barn 3–4 år med en förälder eller annan anhörig över 18 år i vattnet. Storforsbor har förtur."
+          }
+        ]
       }
     ],
     "name": "Storfors simbassäng",
@@ -20874,8 +20887,9 @@
         "selector": "main p, main li, main td, article p",
         "rules": [
           {
-            "pattern": "200 meter varav 50 meter på rygg",
-            "text": "För att bada utan vuxen ska du kunna simma 200 meter, varav 50 meter på rygg, och uppfylla simhallens åldersregel."
+            "selector": "#svid12_2bdce350187f95311abd37 li:contains('Från det året man fyller 12 år')",
+            "pattern": "^Från det året man fyller 12 år samt är simkunnig får man vistas själv i simhallen[.].*200 meter varav 50 meter på rygg",
+            "text": "Från året du fyller 12 får du bada utan vuxen om du kan simma 200 meter, varav 50 meter på rygg."
           }
         ]
       }
@@ -33628,6 +33642,31 @@
             "selector": "p:contains('simkunnighet under 50 meter')",
             "pattern": "För allas trivsel och säkerhet vill vi att barn under 7 år eller med simkunnighet under 50 meter ska vara i sällskap med ansvarande förälder eller vuxen[.]",
             "text": "Barn under 7 år eller barn som inte kan simma 50 meter ska ha en ansvarig vuxen med sig."
+          }
+        ]
+      },
+      {
+        "url": "https://www.simmotionbowling.se/%C3%B6ppettider-jul-och-ny%C3%A5r-.html",
+        "title": "Lovbiljett för barn",
+        "selector": "h1",
+        "requiredText": "^Öppettider Jul & Nyår 2026/2027$",
+        "validTo": "2027-01-10",
+        "rules": [
+          {
+            "selector": "p:contains('Köp vår lovbiljett')",
+            "pattern": "^Köp vår lovbiljett där det ingår entré bad barn, 1 serie bowling.*Gäller 28 december - 10 januari[.] Pris 80 kr[.]$",
+            "text": "Lovbiljetten för barn kostar 80 kr den 28 december–10 januari. Bad, en bowlingserie och smoothie, milkshake eller mjukglass ingår."
+          }
+        ]
+      },
+      {
+        "url": "https://www.simmotionbowling.se/simhall-2/",
+        "title": "Bassängernas lekutbud",
+        "rules": [
+          {
+            "selector": "p:contains('Vår simhall har två bassänger')",
+            "pattern": "^Vår simhall har två bassänger.*En större bassäng med flera olika rutschkanor, klättervägg och badleksaker.*och en barnpool med vattensprutande djur och leksaker",
+            "text": "Stora bassängen har rutschkanor och klättervägg. Barnbassängen har vattensprutande djur och leksaker."
           }
         ]
       }
@@ -51170,7 +51209,46 @@
         "pattern": "Vid lågsäsong erbjuds förtäring via receptionen\\b",
         "text": "Under lågsäsong erbjuds förtäring via receptionen."
       }]
-    }],
+    },
+      {
+        "url": "https://hasselaski.se/app/uploads/2024/03/badpalatset-badregler-2324.pdf#page=1",
+        "title": "Badregler för små barn",
+        "linkedFrom": "https://hasselaski.se/badpalatset/",
+        "pdfPage": 1,
+        "rules": [
+          {
+            "pattern": "^•\\s*Små barn ska använda badblöja[.]?$",
+            "text": "Små barn ska använda badblöja."
+          }
+        ]
+      },
+      {
+        "url": "https://hasselaski.se/spa/",
+        "title": "Privat VIP-bastu och relax",
+        "selector": "main h1",
+        "requiredText": "^Badpalatset SPA$",
+        "rules": [
+          {
+            "selector": "main table:has(tr:first-child :contains('VIP-bastu & Relax')) tr:has(td:first-child:contains('60 minuter')) td:last-child",
+            "pattern": "^1200 kr / grupp max 10 personer$",
+            "text": "Privat VIP-bastu och relax: 60 minuter för högst tio personer, 1 200 kr per grupp."
+          }
+        ]
+      },
+      {
+        "url": "https://hasselaski.se/gym/",
+        "title": "Kombinationsbiljett för gym och bad",
+        "selector": "main h1",
+        "requiredText": "^Gym$",
+        "rules": [
+          {
+            "selector": "main table:has(tr:first-child :contains('Gym & Badpass')) tr:has(td:first-child:contains('1 dag')) td:last-child",
+            "pattern": "^175 kr$",
+            "text": "Ett kombinerat gym- och badpass för en dag kostar 175 kr per person."
+          }
+        ]
+      }
+    ],
     "name": "Badpalatset Hassela",
     "municipalityCode": "2132",
     "operator": "Hassela Ski Resort",
@@ -76940,5 +77018,70 @@
         ]
       }
     ]
+  },
+  {
+    "id": "strand-hotel-visby-relax",
+    "name": "Strand Hotel Relax",
+    "hotel": "Best Western Strand Hotel",
+    "operator": "Strand Hotel i Visby",
+    "municipalityCode": "0980",
+    "format": "spaDayHours",
+    "url": "https://www.strandhotel.se/relax/",
+    "requiredSourceHeading": "Välkommen till relaxen",
+    "requiredText": "Du som inte övernattar på hotellet är lika välkommen till vår relaxavdelning",
+    "district": "Visby",
+    "address": "Strandgatan 34",
+    "location": [
+      57.6416459,
+      18.2926397
+    ],
+    "environment": "indoor",
+    "pools": [
+      {
+        "name": "Rumstempererad pool",
+        "kind": "leisure"
+      }
+    ],
+    "amenities": [
+      "sauna",
+      "relaxArea"
+    ],
+    "groups": [
+      {
+        "kind": "swim",
+        "label": "Relax"
+      }
+    ],
+    "spaDayHours": {
+      "selector": "html:has(head link[rel=canonical][href='https://www.strandhotel.se/relax/']) p:contains('Öppettider relaxen:'), html:has(head link[rel=canonical][href='https://www.strandhotel.se/relax/']) p:contains('Du som inte övernattar på hotellet')",
+      "match": "Du som inte övernattar på hotellet är lika välkommen till vår relaxavdelning",
+      "week": [
+        {
+          "from": 0,
+          "to": 6,
+          "pattern": "^Öppettider relaxen:\\s*(\\d{2}:\\d{2}\\s*[-–]\\s*\\d{2}:\\d{2}) alla dagar i veckan[.]$"
+        }
+      ]
+    },
+    "contact": {
+      "phone": "0498-25 88 00",
+      "email": "info@strandhotel.se"
+    },
+    "visitPages": [
+      {
+        "url": "https://www.strandhotel.se/relax/",
+        "title": "Dagentré till Strand Hotels relax",
+        "selector": "h1",
+        "requiredText": "^Välkommen till relaxen$",
+        "rules": [
+          {
+            "selector": "html:has(head link[rel=canonical][href='https://www.strandhotel.se/relax/']) p:contains('den rumstempererade poolen')",
+            "pattern": "^I vår inbjudande relaxavdelning kan du koppla av med såväl traditionell torrbastu som ångbastu och uppiggande dopp i den rumstempererade poolen[.]$",
+            "text": "Relaxen har torrbastu, ångbastu och en rumstempererad pool."
+          }
+        ]
+      }
+    ],
+    "photoSources": []
   }
 ]
