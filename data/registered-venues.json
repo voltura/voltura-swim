@@ -13775,7 +13775,32 @@
   },
   {
     "id": "jorns-badhus",
-    "visitPages": [{"url":"https://jornsbadochsport.se/","title":"Bad- och basturegler i Jörn","rules":[{"selector":"[data-id=\"0c34bea\"] p","pattern":"^Blöjbarn ska ha blöjbadbyxa eller badblöja på sig i bassängen[.]$","text":"Barn som använder blöja ska ha badblöja eller blöjbadbyxor i bassängen."},{"selector":"[data-id=\"0c34bea\"] p","pattern":"^Medhavd mat få[rt] inte intagas i poolområdet[.]$","text":"Medhavd mat får inte ätas vid bassängen."},{"selector":"[data-id=\"869d966\"] p","pattern":"^I bastun ska du inte ha på dig badkläder[.] Vi vill också att du använder en handduk att sitta på i bastun[.]$","text":"Bada bastu utan badkläder och sitt på en handduk."}]},{"url":"https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/jorns-badhus","title":"Foajé och privat bad i Jörn","rules":[{"selector":"#svid12_6a260bec193decd14071c88b p","pattern":"^Medhavd matsäck kan ätas i foajén[.]$","text":"Medhavd matsäck får ätas i foajén."},{"selector":"#svid12_6a260bec193decd14071c890 p","pattern":"^Hyr badet för personalgruppen, kalaset, syjuntan, kvartersfesten eller annat skoj[.] Det kostar 600 kronor per timme plus 20 kronor per person[.]$","text":"Privat hyra av badet kostar 600 kr per timme plus 20 kr per person."}]}],
+    "visitPages": [{"url":"https://jornsbadochsport.se/","title":"Bad- och basturegler i Jörn","rules":[{"selector":"[data-id=\"0c34bea\"] p","pattern":"^Blöjbarn ska ha blöjbadbyxa eller badblöja på sig i bassängen[.]$","text":"Barn som använder blöja ska ha badblöja eller blöjbadbyxor i bassängen."},{"selector":"[data-id=\"0c34bea\"] p","pattern":"^Medhavd mat få[rt] inte intagas i poolområdet[.]$","text":"Medhavd mat får inte ätas vid bassängen."},{"selector":"[data-id=\"869d966\"] p","pattern":"^I bastun ska du inte ha på dig badkläder[.] Vi vill också att du använder en handduk att sitta på i bastun[.]$","text":"Bada bastu utan badkläder och sitt på en handduk."}]},{"url":"https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/jorns-badhus","title":"Foajé och privat bad i Jörn","rules":[{"selector":"#svid12_6a260bec193decd14071c88b p","pattern":"^Medhavd matsäck kan ätas i foajén[.]$","text":"Medhavd matsäck får ätas i foajén."},{"selector":"#svid12_6a260bec193decd14071c890 p","pattern":"^Hyr badet för personalgruppen, kalaset, syjuntan, kvartersfesten eller annat skoj[.] Det kostar 600 kronor per timme plus 20 kronor per person[.]$","text":"Privat hyra av badet kostar 600 kr per timme plus 20 kr per person."}]},
+      {
+        "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/jorns-badhus",
+        "title": "Flytredskap på Jörns badhus",
+        "selector": "main h1",
+        "requiredText": "^Välkommen till Jörns badhus$",
+        "rules": [
+          {
+            "selector": "#svid12_6a260bec193decd14071c887 tr:has(:first-child:contains('Möjlighet att låna flytredskap')) :last-child",
+            "pattern": "^Ja$",
+            "text": "Flytredskap finns att låna."
+          }
+        ]
+      },
+      {
+        "url": "https://jornsbadochsport.se/",
+        "title": "Bastu i omklädningsrummen",
+        "rules": [
+          {
+            "selector": "#badet [data-id='eba5ac2'] p",
+            "pattern": "^Det finns bastu i både dam- och herromklädningsrummen[.]",
+            "text": "Det finns bastu i både dam- och herromklädningsrummen."
+          }
+        ]
+      }
+    ],
     "amenitiesPages": [
       {
         "url": "https://skelleftea.se/invanare/startsida/uppleva-och-gora/idrott-motion-och-hallar/badhus/jorns-badhus",
@@ -13791,7 +13816,7 @@
     "contactSelector": ".elementor-element-9c012f5",
     "visit": {
       "notes": [
-        "Jörns Evenemang & Samhällsservice listar allmänt bad måndag, tisdag och fredag 15.00–19.00. Kontrollera aktuella tider med badet.",
+        "Badet hänvisar till Jörns Bad & Sports Instagram för aktuella öppettider.",
         "För att bada utan vuxen behöver du vara minst åtta år och kunna simma 25 meter.",
         "Kommunen anger delvis tillgänglighetsanpassning med stort omklädningsrum och dusch samt trappa längs bassängens långsida."
       ],
@@ -33669,6 +33694,25 @@
             "text": "Stora bassängen har rutschkanor och klättervägg. Barnbassängen har vattensprutande djur och leksaker."
           }
         ]
+      },
+      {
+        "url": "https://www.simmotionbowling.se/simhall-2/",
+        "title": "Badkort för vuxna 2026",
+        "selector": "table tr:contains('Våra priser Bad 2026')",
+        "requiredText": "^Våra priser Bad 2026$",
+        "validTo": "2026-12-31",
+        "rules": [
+          {
+            "selector": "table:has(tr:contains('Våra priser Bad 2026')):has(tr:contains('Pensionär fyllt 65 år')) tr:has(td:contains('Vuxen 16 år')) + tr :last-child",
+            "pattern": "^1695 kr$",
+            "text": "Årskort för vuxna kostar 1 695 kr enligt 2026 års badtaxa."
+          },
+          {
+            "selector": "table:has(tr:contains('Våra priser Bad 2026')):has(tr:contains('Pensionär fyllt 65 år')) tr:has(td:contains('Vuxen 16 år')) + tr + tr :last-child",
+            "pattern": "^594 kr$",
+            "text": "10-kort för vuxna kostar 594 kr enligt 2026 års badtaxa."
+          }
+        ]
       }
     ],
     "amenitiesPages": [
@@ -40382,7 +40426,35 @@
     "id": "victoriabadet",
     "amenitiesPages": [{"url":"https://valjeviken.se/victoriabadet/","keys":["babysim"],"selector":".et_pb_slide_description:has(> .et_pb_slide_title:contains(\"Babysim!\")) > .et_pb_slide_content:has(a[href=\"mailto:babysim@valjehalsan.se\"]) > p","evidence":{"babysim":"^Babysim är en fantastisk möjlighet för de minsta att börja sin resa i vattnet"}}],
     "poolTemperatures": {"url":"https://valjeviken.se/victoriabadet/","selector":".et_pb_blurb_content:has(img[src$='/Victoriabadet-Barnpool-1.jpg']) h4","prefixes":{"Barnbassäng":"Barnbassäng, "},"valueOnly":true},
-    "visitPages": [{"url":"https://solvesborg.se/uppleva-och-gora/friluftsliv/badplatser/simhall-badhus.html","title":"Skåp i Victoriabadet","selector":"main #svid12_502ccd6c17941cd416215065 p","rules":[{"pattern":"^Skåpen i simhallens omklädningsrum går att låsa med nyckel, du behöver inga mynt för att låsa ditt skåp[.]$","text":"Skåpen låses med nyckel. Du behöver inga mynt."}]}],
+    "visitPages": [{"url":"https://solvesborg.se/uppleva-och-gora/friluftsliv/badplatser/simhall-badhus.html","title":"Skåp i Victoriabadet","selector":"main #svid12_502ccd6c17941cd416215065 p","rules":[{"pattern":"^Skåpen i simhallens omklädningsrum går att låsa med nyckel, du behöver inga mynt för att låsa ditt skåp[.]$","text":"Skåpen låses med nyckel. Du behöver inga mynt."}]},
+      {
+        "url": "https://solvesborg.se/uppleva-och-gora/friluftsliv/badplatser/simhall-badhus.html#h-Bassanger",
+        "title": "Motionsbana i stora bassängen",
+        "rules": [
+          {
+            "selector": "main #svid12_32046af3198e609c4a0119eb > .sv-text-portlet-content > ul > li",
+            "pattern": "^En 25-metersbassäng \\(27 °C\\), med avdelning för simning på ena sidan och fri lek på den andra[.] Det finns även en motionsbana[.]$",
+            "text": "I 25-metersbassängen finns en motionsbana. Bassängen har separata delar för simning och lek."
+          }
+        ]
+      },
+      {
+        "url": "https://valjeviken.se/victoriabadet/",
+        "title": "Bassänger och besöksregler på Victoriabadet",
+        "rules": [
+          {
+            "selector": ".et_pb_text_0 > .et_pb_text_inner > p",
+            "pattern": "2 st varmvattenbassänger på 34°, varav den ena har höj- och sänkbar botten[.]",
+            "text": "En av två varmvattensbassänger har höj- och sänkbar botten."
+          },
+          {
+            "selector": ".et_pb_text_1 > .et_pb_text_inner > ul > li",
+            "pattern": "^Det år man fyller 12 år och kan simma själv får man vara i simhallen utan förälder[.] Uppfyller man inte detta måste man vara i vuxens sällskap[.]$",
+            "text": "Från året du fyller 12 får du bada utan vuxen om du kan simma. Annars måste en vuxen följa med."
+          }
+        ]
+      }
+    ],
     "amenitiesPage": {
       "url": "https://valjeviken.se/victoriabadet/",
       "accessibilityGuide": {
@@ -54558,6 +54630,19 @@
             "text": "Den ursprungliga simbassängen är 1,35 meter djup."
           }
         ]
+      },
+      {
+        "url": "https://book.slottsholmen.com/en/extras/7a1df387-e0bf-4887-81d0-50633d8306d5",
+        "title": "Vad som ingår i Warmbadhusets spaentré",
+        "selector": "h1",
+        "requiredText": "^Spaentré tisdag-söndag$",
+        "rules": [
+          {
+            "selector": "html:has(head link[rel=canonical][href='https://book.slottsholmen.com/en/extras/7a1df387-e0bf-4887-81d0-50633d8306d5']) div[class~='bv:flex-1']:has(>h1)",
+            "pattern": "^Lån av badrock, handdukar och tofflor ingår i entréavgiften[.]$",
+            "text": "Badrock, handdukar och tofflor ingår i spaentrén."
+          }
+        ]
       }
     ]
   },
@@ -68122,6 +68207,38 @@
             "text": "Familjespa 4 och 5 januari kostar 225 kr för barn 4–11 år och 395 kr för äldre barn och vuxna."
           }
         ]
+      },
+      {
+        "url": "https://www.gastis.se/spa",
+        "title": "Spaentré utan måltid på vardagar",
+        "selector": "html:has(head link[rel=canonical][href='https://www.gastis.se/spa']) #comp-lcjo8gpc p",
+        "requiredText": "^ENTRÉ TILL SPA$",
+        "rules": [
+          {
+            "pattern": "^Måndag\\s*[-–]\\s*torsdag\\s+12:00[-–]15:00\\s*[-–]\\s*395 kr\\s+16:00[-–]19:00\\s*[-–]\\s*450 kr$",
+            "lineCount": 5,
+            "text": "Spaentré mån–tors: 12.00–15.00 för 395 kr eller 16.00–19.00 för 450 kr."
+          },
+          {
+            "pattern": "^Fredagar\\s+12:00[-–]15:00\\s*[-–]\\s*475 kr\\s+16:00[-–]19:00\\s*[-–]\\s*525 kr$",
+            "lineCount": 3,
+            "text": "Spaentré fredagar: 12.00–15.00 för 475 kr eller 16.00–19.00 för 525 kr."
+          }
+        ]
+      },
+      {
+        "url": "https://www.gastis.se/spa",
+        "title": "Helgens spaerbjudanden under mellandagarna 2026",
+        "validTo": "2026-12-30",
+        "selector": "html:has(head link[rel=canonical][href='https://www.gastis.se/spa']) #comp-lcjnyvdv p",
+        "requiredText": "^Gäller ej helgdagar och klämdagar; 26-30 december 2026 samt$",
+        "rules": [
+          {
+            "lineCount": 5,
+            "pattern": "^Gäller ej helgdagar och klämdagar; 26-30 december 2026 samt\\s+26 mars, 6-7 maj & 26-30 dec 2027\\s+Under dessa dagar erbjuder vi samma paket som lördagar och söndagar[.]$",
+            "text": "26–30 december 2026 gäller helgens spaerbjudanden. Se bokningen för lediga pass."
+          }
+        ]
       }
     ],
     "poolTemperatures": {
@@ -68196,7 +68313,6 @@
       "notes": [
         "Spaentré bokas separat. De publicerade tiderna gäller entré utan måltid. Dagspapaket har egna tider.",
         "Barn under 4 år får inte vistas i spaet. Efter kl. 14.00 är åldersgränsen 12 år. Se särskilda familjetider på spats webbplats.",
-        "Spaentré utan måltid kostar 395–450 kr måndag–torsdag och 475–525 kr fredag.",
         "Inomhus finns en bubbelpool på cirka 37–38 °C. Badrock, handduk och tofflor ingår vid bokad spaentré."
       ],
       "links": [

@@ -20491,6 +20491,13 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           notes: section.visit.notes.map(note => note === former ? venue.visit.notes[0] : note),
         } }] };
       }
+      if (fallback && venue.id === "jorns-badhus" && fallback.sections[0].visit) {
+        const [section] = fallback.sections;
+        const oldHoursNote = "Jörns Evenemang & Samhällsservice listar allmänt bad måndag, tisdag och fredag 15.00–19.00. Kontrollera aktuella tider med badet.";
+        const currentHoursLinkNote = "Badet hänvisar till Jörns Bad & Sports Instagram för aktuella öppettider.";
+        const notes = section.visit.notes.map(note => note === oldHoursNote ? currentHoursLinkNote : note);
+        fallback = { ...fallback, sections: [{ ...section, visit: { ...section.visit, notes: [...new Set(notes)] } }] };
+      }
       if (venue.format === "maryhillDayPass") fallback = forgetMaryhillPropertyHours(fallback, venue);
       const previousSection = fallback?.sections[0];
       const previousContactSource = previousSection?.contact?.source;
