@@ -53895,6 +53895,7 @@
         "name": "Varmvattenbassäng 1",
         "kind": "teaching",
         "length": 10,
+        "width": 10,
         "temperature": [
           32,
           32
@@ -53904,6 +53905,7 @@
         "name": "Varmvattenbassäng 2",
         "kind": "teaching",
         "length": 10,
+        "width": 10,
         "temperature": [
           32,
           32
@@ -54035,6 +54037,7 @@
         "name": "Varmvattenbassäng",
         "kind": "teaching",
         "length": 10,
+        "width": 5,
         "temperature": [
           32,
           32
