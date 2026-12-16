@@ -458,6 +458,7 @@ export function medleyHours($, venue, today, checkedAt) {
   const source = { url: venue.url + "oppettider/", checkedAt };
   const currentMonday = addDays(today, -weekday(today));
   const amenityHours = new Set();
+  const lidingoOneOff = [];
   const fjarasEarlyCardholders = venue.id === "fjaras-simhall" &&
     normal($("main h1").text()) === "Öppettider på Fjärås Simhall" &&
     $("main p").toArray().some(node =>
@@ -492,6 +493,25 @@ export function medleyHours($, venue, today, checkedAt) {
         return { ...interval, ...(restricted && { restricted: true }), ...(note && { note }) };
       }) ?? null;
     });
+    if (venue.id === "lidingo-simhall" && label === "25m bassängen" && kind === "swim" &&
+        source.url === "https://www.medley.se/lidingo-simhall/oppettider/" &&
+        $("link[rel=canonical]").attr("href") === source.url &&
+        normal($("main h1").text()) === "Öppettider på Lidingö Simhall") {
+      const friday = $(cells[5]).find("small.oh-info").toArray().filter(node =>
+        !$(node).closest("[hidden],[aria-hidden='true'],[inert]").length);
+      const notes = friday.map(node => normal($(node).text()));
+      if (notes.some(text => /^Dagens öppettider gäller endast \d{1,2}\/\d{1,2}[.]?$/iu.test(text))) {
+        const date = "2026-12-11";
+        const [interval] = week[4] ?? [];
+        // The source doesn't print a year. Never renew a dated Friday as a regular Friday.
+        if (today >= "2026-12-07" && today <= date && notes.length === 1 &&
+            /^Dagens öppettider gäller endast 11\/12[.]?$/iu.test(notes[0]) &&
+            week[4]?.length === 1 && interval.start === 360 && interval.end === 1050 && interval.note === notes[0]) {
+          lidingoOneOff.push({ from: date, to: date, label, kind, intervals: [{ start: 360, end: 1050 }] });
+        }
+        week[4] = null;
+      }
+    }
     if (amenity) {
       if (week.some(day => day?.length)) amenityHours.add(amenity);
       return [];
@@ -670,6 +690,8 @@ export function medleyHours($, venue, today, checkedAt) {
     }
   }
   if (venue.id === "lidingo-simhall") {
+    exceptions.push(...lidingoOneOff.filter(row => !exceptions.some(other =>
+      other.from === row.from && other.to === row.to && other.label === row.label && other.kind === row.kind)));
     const multi = hours.find(group => group.label === "Multibassängen");
     if (multi) lidingoMultiHours(multi, info.get(multi.label) ?? [], exceptions, today);
   }
