@@ -21,6 +21,8 @@ test("Österåsbadet holiday lap dates cross the year and do not treat obstacle 
   assert.deepEqual(values.filter(x=>!x.intervals.length).map(x=>x.date), ["2026-12-24","2026-12-25","2026-12-31","2027-01-01"]);
   assert.deepEqual(osterasChristmas(load(table()), "2027-01-04", "Motionsbassängen"), []);
   assert.throws(() => osterasChristmas(load(table().replace("Måndag 21/12","Tisdag 21/12")), "2026-12-13", "Motionsbassängen"), /Unexpected date/);
+  assert.deepEqual(osterasChristmas(load(table().replace("8 december", "14 december")), "2026-12-16", "Motionsbassängen"),
+    osterasChristmas(load(table()), "2026-12-16", "Motionsbassängen"));
   assert.throws(() => osterasChristmas(load(table().replace("8 december 2026","8 december 2025")), "2026-12-13", "Motionsbassängen"), /Unconfirmed/);
   assert.throws(() => osterasChristmas(load(table(x=>x.replace("hinderbana 11:00–17:00","hinderbana"))), "2026-12-13", "Motionsbassängen"), /restriction/);
 });

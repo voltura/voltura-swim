@@ -13745,7 +13745,7 @@ function parseHorbyIndoor($, _venue, source) {
   };
 }
 
-function parseGoingeIndoor($, _venue, source) {
+function parseGoingeIndoor($, venue, source) {
   const block = heading($, "^Simhallens öppettider$").parent();
   const linesOfHours = lines($, block.find("p"));
   const admission = linesOfHours.find(row => /^Kassan stänger/iu.test(row));
@@ -13756,6 +13756,48 @@ function parseGoingeIndoor($, _venue, source) {
     { label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 },
     { label: "Insläpp", kind: "entry" },
   ];
+  const edition = block.find("#h-JulNyarsoppet2026");
+  if (edition.length) {
+    const canonical = "https://ostragoinge.se/uppleva-och-gora/idrott-och-motion/simhall-och-friluftsbad";
+    if (venue.id !== "broby-simhall" ||
+        source.url !== "https://www.ostragoinge.se/uppleva-och-gora/idrott-och-motion/simhall-och-friluftsbad" ||
+        $("link[rel=canonical]").attr("href") !== canonical || edition.length !== 1 ||
+        normal(edition.text()) !== "Jul & Nyårsöppet 2026" || lead !== 30 ||
+        !linesOfHours.some(row => /^(?:Oridnarie|Ordinarie) öppettider igen from[.] 5\/1 2027,/iu.test(row))) {
+      throw new Error("Unrecognized Broby Christmas edition");
+    }
+    const dates = new Map();
+    const seen = new Set();
+    let date;
+    for (const row of linesOfHours) {
+      const header = /^(Måndag|Tisdag|Onsdag|Torsdag|Fredag|Lördag|Söndag) (\d{1,2})\/12$/iu.exec(row);
+      if (header) {
+        date = "2026-12-" + header[2].padStart(2, "0");
+        if (!["15", "17", "18", "22", "28", "29"].includes(header[2]) || seen.has(date) ||
+            weekday(date) !== weekdays.indexOf(header[1].toLowerCase())) throw new Error("Conflicting Broby Christmas date");
+        seen.add(date);
+        dates.set(date, [[], [], []]);
+        continue;
+      }
+      if (!date) continue;
+      if (/^Kassan stänger/iu.test(row)) break;
+      const match = /^(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})\s*:?\s*(Allmänbad|Motionssim)(?: med julmys| \(OBS! Vi stänger tidigare här[.]\))?$/iu.exec(row);
+      const intervals = match && clockRanges(match[1]);
+      if (intervals?.length !== 1 || intervals[0].end - lead <= intervals[0].start) throw new Error("Unrecognized Broby Christmas session");
+      const [interval] = intervals, day = dates.get(date);
+      const group = /^Allmänbad$/iu.test(match[2]) ? 0 : 1;
+      if (day[2].some(window => interval.start < window.end + lead && interval.end > window.start)) {
+        throw new Error("Overlapping Broby Christmas sessions");
+      }
+      day[group].push(interval);
+      day[2].push({ start: interval.start, end: interval.end - lead });
+    }
+    if (dates.size !== 6 || [...dates.values()].some(day => !day[2].length)) throw new Error("Incomplete Broby Christmas edition");
+    const hours = groups.map(group => ({ ...makeGroup(group, emptyWeek(), source), validFrom: "2026-12-15", validTo: "2026-12-29" }));
+    const exceptions = [...dates].flatMap(([day, windows]) => groups.map(({ label, kind }, index) =>
+      ({ from: day, to: day, label, kind, intervals: windows[index] })));
+    return { hours, exceptions, datedOnly: true };
+  }
   const weeks = groups.map(() => Array.from({ length: 7 }, () => []));
   let day = -1;
   for (const row of linesOfHours) {
