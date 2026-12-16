@@ -5,6 +5,7 @@ import { clockRanges } from "./swedish-timetable.mjs";
 
 const url = "https://lund.se/hogevall/oppettider-priser-och-kontakt/oppettider-pa-hogevall";
 const prefix = "Hopptornet och tävlingsbassängen är öppna för allmänheten kl. ";
+const familyPrefix = "Familjetid i kombibassängen kl. ";
 const end = "2027-01-10";
 const dates = new Map([
   ["21–23 december",["2026-12-21","2026-12-23"]],
@@ -18,11 +19,17 @@ const dates = new Map([
 ]);
 const hm = minute => String(Math.floor(minute/60)).padStart(2,"0")+"."+String(minute%60).padStart(2,"0");
 
+function validEdition($) {
+  const canonical=$('link[rel="canonical"]'), href=canonical.attr("href");
+  return canonical.length===1 && href && URL.parse(href,url)?.href===url &&
+    $("h1#h-OppettiderpaHogevall").length===1 &&
+    $("h2[id^='h-Oppettiderjulochnyar2026']").filter((_, node) =>
+      normal($(node).text())==="Öppettider jul och nyår 2026 (21 dec – 10 jan)").length===1;
+}
+
 export function parseHogevallHolidayDiving(html,today) {
-  const $=load(html), canonical=$('link[rel="canonical"]'), href=canonical.attr("href");
-  if(canonical.length!==1||!href||new URL(href,url).href!==url||
-      $("h1#h-OppettiderpaHogevall").length!==1||
-      normal($("h2#h-Oppettiderjulochnyar2026").text())!=="Öppettider jul och nyår 2026 (21 dec – 10 jan)"||
+  const $=load(html);
+  if(!validEdition($)||
       normal($("h3#h-Oppettiderforhopptornet + p").text())!==
         "Hopptornet finns vid tävlingsbassängen. Hopptornet och bassängen är öppen för allmänheten på tiderna nedan."||
       $("h3#h-Hopptornet").length!==1||normal($("h3#h-Hopptornet").text())!=="Hopptornet") {
@@ -48,10 +55,46 @@ export function parseHogevallHolidayDiving(html,today) {
   return notices;
 }
 
+export function parseHogevallHolidayFamily(html,today) {
+  const $=load(html);
+  const heading=$("h3#h-Familjetiderikombibassangen");
+  const depth=heading.next("p");
+  if(!validEdition($)||heading.length!==1||normal(heading.text())!=="Familjetider i kombibassängen"||
+    !/^Djup 75\s*[-–]\s*80 cm$/u.test(normal(depth.text()))) {
+    throw new Error("Unverified Högevall family-swim edition");
+  }
+  const rows=depth.next("table").children("tbody").children("tr").toArray();
+  const notices=[],seen=new Set();
+  if(rows.length!==15) throw new Error("Incomplete Högevall family timetable");
+  for(const entry of rows){
+    const cells=$(entry).children("td"), label=normal(cells.first().text()), clock=normal(cells.eq(1).text());
+    const match=label.match(/^(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))? (december|januari)( 2027)?(?: \((?:julafton|juldagen|nyårsafton|nyårsdagen)\))?$/u);
+    if(cells.length!==2||!match||!/^\d{1,2}[.:]\d{2}\s*[–-]\s*\d{1,2}[.:]\d{2}$/u.test(clock)) {
+      throw new Error("Invalid Högevall family day or clock");
+    }
+    const [, first,last,month,year]=match, jan=month==="januari";
+    if(jan!==Boolean(year)||Number(last??first)<Number(first)) throw new Error("Invalid Högevall family date range");
+    const [window]=clockRanges(clock)??[];
+    if(!window) throw new Error("Missing Högevall family swim interval");
+    for(let d=Number(first);d<=Number(last??first);d++){
+      const date=(jan?"2027-01-":"2026-12-")+String(d).padStart(2,"0");
+      if(date<"2026-12-21"||date>end||!Number.isFinite(Date.parse(date))||
+        new Date(date).toISOString().slice(0,10)!==date||seen.has(date)) throw new Error("Invalid or duplicate Högevall family date");
+      seen.add(date);
+      if(date>=today)notices.push({from:date,to:date,url,text:familyPrefix+hm(window.start)+"–"+hm(window.end)+" (75–80 cm djup)."});
+    }
+  }
+  if(seen.size!==21) throw new Error("Missing Högevall family dates");
+  return notices;
+}
+
 export async function collectHogevallHolidayDiving(section,previous,today,fetchOfficial,trySource) {
   if(section.id!=="hogevall")return;
-  const ours=n=>n.url===url&&n.text.startsWith(prefix);
-  const old=previous?.notices.filter(n=>ours(n)&&n.from===n.to&&n.to>=today&&n.to<=end)??[];
-  const rows=today<=end?await trySource(url,async()=>parseHogevallHolidayDiving(await fetchOfficial(url),today)):[];
-  section.notices=[...section.notices.filter(n=>!ours(n)),...(rows??old)];
+  const ours=(n,text)=>n.url===url&&n.text.startsWith(text);
+  const recover=text=>previous?.notices.filter(n=>ours(n,text)&&n.from===n.to&&n.to>=today&&n.to<=end)??[];
+  const html=today<=end?await trySource(url,()=>fetchOfficial(url)):undefined;
+  const diving=today>end?[]:html?await trySource(url,async()=>parseHogevallHolidayDiving(html,today)):undefined;
+  const family=today>end?[]:html?await trySource(url,async()=>parseHogevallHolidayFamily(html,today)):undefined;
+  section.notices=[...section.notices.filter(n=>!ours(n,prefix)&&!ours(n,familyPrefix)),
+    ...(diving??recover(prefix)), ...(family??recover(familyPrefix))];
 }
