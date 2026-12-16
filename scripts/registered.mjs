@@ -52,6 +52,7 @@ import { ersbodabadetHoursUrl, fetchErsbodabadetHours } from "./ersbodabadet.mjs
 import { botkyrkaPoolDetails, collectActicPoolTemperature, ekeroPoolDetails, hagabadetPoolDetails, hakkasPoolDetails, halmstadOutdoorPoolDetails, harjedalenPoolDetails, himlabadetOutdoorDetails, huddingePoolDetails, koppelhallanDetails, lundOutdoorPoolDetails, malmoOutdoorPoolDetails, midgardsbadetOutdoorDetails, norrahammarPoolDetails, parkbadetKronanDetails, piteaPoolDetails, refreshNamedPoolLaneCounts, refreshNamedPoolTemperatureMinimums, refreshNamedPoolTemperatures, ronnebyPoolDetails, rosenlundPoolDetails, skellefteaPoolDetails, sommarlandPoolDetails, sorredsbadetPoolDetails, svedalaOutdoorPoolDetails, vallentunaPoolDetails } from "./registered-pool-details.mjs";
 import { norrtaljePoolDetails } from "./norrtalje-pools.mjs";
 import { collectLarslundaCompetition, strangnasWinterHours } from "./larslunda-holiday.mjs";
+import { collectEksjoWinter, eksjoWinterUrl } from "./swedish-eksjo-winter.mjs";
 import { salaWinterMondays } from "./sala-winter-holidays.mjs";
 import { collectForshallenSunday } from "./forshallen-sunday.mjs";
 import { collectVarnamoGirlsSwim, collectVarnamoWinter } from "./varnamo-winter-programme.mjs";
@@ -5305,7 +5306,7 @@ function parseHallsbergOutdoor($, _venue, source, today) {
   return { hours: [outdoor], ...(closure && { closure: { ...closure, text: "Stängt för säsongen", url: source.url } }) };
 }
 
-function parseEksjoHours($, _venue, source, today) {
+function parseEksjoHours($, venue, source, today, calendar, prior) {
   const regular = $("main strong").filter((_, node) => /^Ordinarie öppettider$/iu.test(normal($(node).text()))).first();
   const rows = lines($, regular.closest(".sv-text-portlet-content"));
   const text = rows.join(" ");
@@ -5365,7 +5366,12 @@ function parseEksjoHours($, _venue, source, today) {
       notices.push({ from: date, to: date, text: row, url: source.url });
     }
   }
-  return { hours: [swimming, admission], exceptions, holidays, notices };
+  const hours = [swimming, admission];
+  if (venue.id === "eksjo-simhall" && venue.hoursCalendarUrl === eksjoWinterUrl) {
+    const winter = collectEksjoWinter(calendar, source, today, hours, lead, prior);
+    return { hours, holidays, ...winter, exceptions: [...exceptions, ...winter.exceptions], notices: [...notices, ...winter.notices] };
+  }
+  return { hours, exceptions, holidays, notices };
 }
 
 function parseStrandbadetHours($, venue, source) {
