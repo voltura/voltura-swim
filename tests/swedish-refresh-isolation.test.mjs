@@ -46,7 +46,7 @@ test("a broken historical photo does not drop another photo or stop another venu
     if (url === (second.hoursUrl ?? second.url)) return opening;
     throw new Error("Offline fixture");
   }, async (label, read) => {
-    if (label !== first.name && label !== second.name && !label.startsWith("Photos for ") && label !== first.name + " (venue photos)" && !URL.canParse(label)) return;
+    if (label !== first.name && label !== second.name && !label.startsWith("Photos for ") && !URL.canParse(label)) return;
     try { return await read(); } catch { errors.push(label); }
   }, previous, stamp, "2026-12-29");
   assert.ok(errors.includes(first.name));

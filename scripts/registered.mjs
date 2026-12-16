@@ -21888,9 +21888,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       results[index] = facility;
       if (facility && venue.photoSources) {
-        const photos = await trySource(venue.name + " (venue photos)", () =>
-          registeredPhotos(venue, previousSection, fetchOfficial, trySource));
-        if (!photos) return;
+        const photos = await registeredPhotos(venue, previousSection, fetchOfficial, trySource);
         if (photos.length) photos[0] = { ...photos[0], cover: true };
         if (photos.length || !venue.photoSources.length) {
           results[index] = { ...facility, sections: [{ ...facility.sections[0], photos }] };
