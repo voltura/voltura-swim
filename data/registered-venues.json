@@ -57913,6 +57913,26 @@
     "spaAmenityPages": [
       {
         "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/",
+        "selector": "html:has(head link[rel=canonical][href='https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/']) #spaSectionFour .editorial-card > .inner:has(h3:contains('Barntider')):contains('Barn som är blöjfria är välkomna.'):contains('Endast för hotellgäster & VANA SPA-medlemmar.') p:contains('Endast barn i vuxens sällskap')",
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "^Endast barn i vuxens sällskap för medlemmar och hotellgäster[.] Åldersgräns: 18 år[.]$"
+        }
+      },
+      {
+        "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/",
+        "selector": "html:has(head link[rel=canonical][href='https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/']) #spaSectionOne .featured-content-block__content:has(h2:contains('Besök vårt spa')) .featured-content-block__text p:contains('beställa snacks och dryck')",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Upplev total avkoppling med turkiskt hamam, pool, bastur och sköna relaxbäddar[.] Här finns även gym, och du kan enkelt beställa snacks och dryck direkt till din plats via QR-kod[.]$"
+        }
+      },
+      {
+        "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/",
         "keys": [
           "sauna",
           "gym"
@@ -58228,6 +58248,16 @@
     "spaAmenityPages": [
       {
         "url": "https://www.elite.se/vana-spa/sodertalje/vana-spa-snackviken/",
+        "selector": "html:has(head link[rel=canonical][href='https://www.elite.se/vana-spa/sodertalje/vana-spa-snackviken/']) #spaSectionFour .accordion-block__text p:contains('Barn måste vara blöjfria för att få vistas i våra pooler')",
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "^Barn måste vara blöjfria för att få vistas i våra pooler[.] Observera att den vuxne alltid har det fulla ansvaret för barnets säkerhet i pooler och övriga spaområden[.]$"
+        }
+      },
+      {
+        "url": "https://www.elite.se/vana-spa/sodertalje/vana-spa-snackviken/",
         "keys": [
           "sauna"
         ]
@@ -58445,6 +58475,16 @@
       }
     ],
     "spaAmenityPages": [
+      {
+        "url": "https://www.elite.se/vana-spa/eskilstuna/vana-spa-eskilstuna/",
+        "selector": "html:has(head link[rel=canonical][href='https://www.elite.se/vana-spa/eskilstuna/vana-spa-eskilstuna/']) #spaSectionFour .accordion-block__text:has(p:contains('Åldersgräns: 18 år')) p:contains('Barntimme under lov')",
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "(?:^|\\|\\s*)Gäller barn från 5 år i målsmans sällskap[.](?=\\s*(?:\\||$))"
+        }
+      },
       {
         "url": "https://www.elite.se/vana-spa/eskilstuna/vana-spa-eskilstuna/",
         "keys": [
