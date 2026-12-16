@@ -2605,6 +2605,23 @@
       "priceRows": "^Engångsentré \\("
     }
   ],
+  "himlabadet-utebad": [
+    {
+      "url": "https://himlabadet.se/priser/#motionsimamputebad",
+      "title": "Entré för motionssim och utebad",
+      "prices": true,
+      "selector": "#motionsimamputebad",
+      "rows": "tr",
+      "priceColumns": [
+        "Vuxen",
+        "3-17 år",
+        "Pensionär & student"
+      ],
+      "priceRows": "^Engångsentré \\(",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
+    }
+  ],
   "himmelstalundsbadet": [
     {
       "url": "https://norrkoping.se/se-och-gora/fritid-och-aktiviteter/simhallar-och-utomhusbassanger/himmelstalundsbadet",

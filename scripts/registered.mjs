@@ -53,6 +53,7 @@ import { botkyrkaPoolDetails, collectActicPoolTemperature, ekeroPoolDetails, hag
 import { norrtaljePoolDetails } from "./norrtalje-pools.mjs";
 import { collectLarslundaCompetition, strangnasWinterHours } from "./larslunda-holiday.mjs";
 import { collectEksjoWinter, eksjoWinterUrl } from "./swedish-eksjo-winter.mjs";
+import { kristianstadPrivateSwimCollector } from "./swedish-kristianstad-classes.mjs";
 import { salaWinterMondays } from "./sala-winter-holidays.mjs";
 import { collectForshallenSunday } from "./forshallen-sunday.mjs";
 import { collectVarnamoGirlsSwim, collectVarnamoWinter } from "./varnamo-winter-programme.mjs";
@@ -20972,6 +20973,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
   const old = new Map([...seed?.facilities ?? [], ...previous?.facilities ?? []].flatMap(facility => facility.sections.map(section =>
     [section.id, { ...facility, sections: [section] }])));
   const results = [];
+  const collectKristianstadClasses = kristianstadPrivateSwimCollector(fetchOfficial, trySource, stamp);
   let next = 0;
   let piggelinsIndexRead;
   const fetchPiggelins = (url, ...args) => url === piggelinsCourseIndex
@@ -21849,6 +21851,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           await refreshRegisteredVisitPages(facility.sections[0], previousSection, venue.visitPages, fetchOfficial, trySource, today);
         }
         await collectVarbergColdBath(facility.sections[0], previousSection, fetchOfficial, trySource, stamp, today);
+      }
+      if (venue.municipalityCode === "1290" && facility?.sections[0]) {
+        await collectKristianstadClasses(facility.sections[0], previousSection);
       }
       results[index] = facility;
       if (facility && venue.photoSources) {
