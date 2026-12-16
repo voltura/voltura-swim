@@ -34,7 +34,7 @@ import { load } from "cheerio";
 import { collectGoteborgAccessibility, goteborgContact, goteborgPoolDetails } from "./goteborg-pools.mjs";
 import { applyAccessibilityGuide, sitevisionAccessibility } from "./municipal-accessibility.mjs";
 import { tdAccessibilitySource } from "./td-accessibility-source.mjs";
-import { vattenhusetAccessibility } from "./vattenhuset.mjs";
+import { vattenhusetAccessibility, vattenhusetBabysim } from "./vattenhuset.mjs";
 import { collectValhallaLanes } from "./valhalla-lanes.mjs";
 import { collectValhallaCompetition } from "./valhalla-juldopp.mjs";
 import { interbookPoolContact, pdfReceptionContact, receptionContact } from "./registered-contact.mjs";
@@ -20727,6 +20727,11 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     applyAccessibilityGuide(section, previousSection, factsUrl, checkedAt, parsedFactsPage && sitevisionAccessibility(parsedFactsPage, venue.name));
   } else if (venue.operator === "Vattenhuset") {
     applyAccessibilityGuide(section, previousSection, factsUrl, checkedAt, parsedFactsPage && vattenhusetAccessibility(parsedFactsPage, factsUrl));
+    if (vattenhusetBabysim(parsedFactsPage, factsUrl)) {
+      section.amenities.babysim = { available: true, source: { url: factsUrl, checkedAt } };
+    } else if (!section.amenities.babysim && previousSection?.amenities.babysim?.source?.url === factsUrl) {
+      section.amenities.babysim = previousSection.amenities.babysim;
+    }
   }
   return {
     id: venue.id, name: venue.name, operator: venue.operator, municipality: municipalityNames.get(venue.municipalityCode),

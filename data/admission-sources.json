@@ -1498,6 +1498,17 @@
   ],
   "eriksdalsbadets-utomhusbassanger": [
     {
+      "url": "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/eriksdalsbadets-utomhusbassanger/",
+      "title": "Engångsentré till utomhusbassängerna",
+      "selector": "main:has(h1:contains('Eriksdalsbadets utomhusbassänger')) h2:contains('Priser') + p",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Vuxna|Studerande/pensionärer/arbetslösa|Barn/ungdom 4–19 år):",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
+    },
+    {
       "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
       "title": "Sommarkort, 24 maj–29 augusti 2027",
       "selector": ".section:has(> h2:contains('Sommarkort')):has(> p:contains('24 maj–29 augusti 2027')) .wide-table:has(> h3:contains('Sommarkort för alla våra utomhusbad'))",
@@ -3011,7 +3022,14 @@
   "jarvabadet": [
     {
       "url": "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/jarvabadet/",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "main:has(h1:contains('Järvabadet')) h2:contains('Priser') + p",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Vuxna|Studerande/pensionärer/arbetslösa|Barn/ungdom 4–19 år):",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
     },
     {
       "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
@@ -3125,7 +3143,14 @@
   "kampementsbadet": [
     {
       "url": "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/kampementsbadet/",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "main:has(h1:contains('Kampementsbadet')) h2:contains('Priser') + p",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Vuxna|Studerande/pensionärer/arbetslösa|Barn/ungdom 4–19 år):",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
     },
     {
       "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
@@ -6899,7 +6924,14 @@
   "vanadisbadet": [
     {
       "url": "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/vanadisbadet/",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "main:has(h1:contains('Vanadisbadet')) h2:contains('Priser') + p",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Vuxna|Studerande/pensionärer/arbetslösa|Barn/ungdom 4–19 år):",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
     },
     {
       "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
