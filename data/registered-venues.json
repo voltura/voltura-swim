@@ -4632,6 +4632,14 @@
   },
   {
     "id": "soder-malarstrands-badbrygga",
+    "amenitiesPage": {
+      "url": "https://parker.stockholm/hitta-badplats/badplats/soder-malarstrands-badbrygga/",
+      "heading": "Söder Mälarstrands badbrygga",
+      "keys": ["divingTower"],
+      "unavailableEvidence": {
+        "divingTower": "^Det är förbjudet att dyka från bryggan[.] Det kan finnas föremål i vattnet som är svåra att se[.]$"
+      }
+    },
     "name": "Söder Mälarstrands badbrygga",
     "operator": "Stockholms stad",
     "municipalityCode": "0180",
@@ -15551,6 +15559,14 @@
   {
     "id": "valhallabadet-varmbadet",
     "amenitiesPages": [
+      {
+        "url": "https://gotevent.se/arenor/valhallabadet/varmbadet/vattengympa/",
+        "heading": "Vattengympa i varmbadet",
+        "keys": ["classes"],
+        "evidence": {
+          "classes": "^Öva upp styrka, kondition och rörlighet till härlig musik i Valhallabadets varmvattenbassäng! Passet är cirka en timme långt och leds av en av våra erfarna instruktörer[.]"
+        }
+      },
       {
         "url": "https://www.t-d.se/sv/TD3/Avtal/Goteborgs-stad/Valhallabadet/Valhallabadet-Varmbadet/",
         "accessibilityGuide": {
@@ -68337,6 +68353,14 @@
   {
     "id": "mossbylund-spa",
     "spaAmenityPages": [
+      {
+        "url": "https://mossbylund.se/en/traning/",
+        "selector": ".et_pb_text_inner p:contains('Welcome to our outdoor gym, located east of Ladan')",
+        "keys": ["gym"],
+        "evidence": {
+          "gym": "^Welcome to our outdoor gym, located east of Ladan, where every workout session takes place with nature as a exercise partner[.]"
+        }
+      },
       {
         "url": "https://mossbylund.se/spa/",
         "keys": [
