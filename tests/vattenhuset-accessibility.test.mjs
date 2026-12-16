@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { load } from "cheerio";
 import { parseRegistered } from "../scripts/registered.mjs";
-import { vattenhusetAccessibility, vattenhusetBabysim } from "../scripts/vattenhuset.mjs";
+import { vattenhusetAccessibility } from "../scripts/vattenhuset.mjs";
 
 test("Vattenhuset verifies the location's accessibility symbol and retains published stair directions", () => {
   const url = "https://vattenhuset.com/vara-anlaggningar/alvsjo";
@@ -35,21 +35,4 @@ test("Vattenhuset requires the named location page and keeps class times out of 
   assert.throws(() => parse(page("https://vattenhuset.com/andra-aktiviteter", "Andra aktiviteter")), /Unrecognized facility page/u);
   assert.throws(() => parse(page(url, "Andra aktiviteter")), /Unrecognized facility page/u);
   assert.throws(() => parse(page("https://vattenhuset.com/vara-anlaggningar/tyreso", venue.requiredSourceHeading)), /Unrecognized facility page/u);
-});
-
-test("one Vattenhuset course template verifies the exact venue, not the operator menu", () => {
-  const slugs = [["vasastan", "Vasastan"], ["hammarby-sjostad", "Hammarby Sjöstad"], ["alvsjo", "Älvsjö"],
-    ["ostermalm", "Östermalm"], ["solnabergshamra", "Solna/Bergshamra"], ["tyreso", "Tyresö"],
-    ["saltskogsodertalje", "Saltskog/Södertälje"]];
-  for (const [slug, label] of slugs) {
-    const url = "https://vattenhuset.com/vara-anlaggningar/" + slug;
-    const html = `<head><link rel="canonical" href="${url}"></head><nav>Babysimskola</nav>
-      <div class="column"><h1>${label}</h1><div class="content">
-      <p><strong>Kursutbud</strong></p><p>Här har vi kurserna babysimsimskola nybörjare till 3, miniplask och simskola.</p>
-      </div></div>`;
-    assert.equal(vattenhusetBabysim(load(html), url), true);
-    assert.equal(vattenhusetBabysim(load(html.replace(label, "En annan anläggning")), url), undefined);
-    assert.equal(vattenhusetBabysim(load(html.replace("babysimsimskola nybörjare till 3, ", "")), url), undefined);
-    assert.equal(vattenhusetBabysim(load(html), url + "-annan"), undefined);
-  }
 });

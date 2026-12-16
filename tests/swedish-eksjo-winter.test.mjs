@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { load } from "cheerio";
 import { collectEksjoWinter, eksjoWinterUrl } from "../scripts/swedish-eksjo-winter.mjs";
-import { refreshSpaAmenities } from "../scripts/visitor-amenities.mjs";
 import { weekdays } from "../scripts/swedish-timetable.mjs";
 import { addDays, weekday } from "../src/availability.ts";
 import venues from "../data/registered-venues.json" with { type: "json" };
@@ -55,20 +54,4 @@ test("Eksjö keeps the previous edition timestamp on failure and does not infer 
     assert.equal(result.exceptions.length, 2);
     assert.ok(result.exceptions.every(item => item.unconfirmed));
   }
-});
-
-test("Eksjö babysim evidence requires the swim club's exact pool and keeps its date on outage", async () => {
-  const url = venue.spaAmenityPages[0].url;
-  const html = `<head><link rel="canonical" href="${url}"></head><p class="MsoNormal">
-   <strong>Plats:</strong> Eksjö simhall<br><strong>Tid:</strong> Söndagar kl. 15:30–17:45 (fyra grupper som turas om i bassängen)<br>
-   <strong>Kostnad:</strong> 890 kr per kurs (10 tillfällen)</p>`;
-  const s = { amenities: {}, sources: { facts: source } };
-  const parsed = await refreshSpaAmenities(s, undefined, venue, async () => html, (_label, apply) => apply(), source.checkedAt);
-  assert.deepEqual(parsed.babysim, { available: true, source: { url, checkedAt: source.checkedAt } });
-  const sibling = await refreshSpaAmenities(s, undefined, venue, async () => html.replace("Eksjö simhall", "Annan simhall"),
-    async (_label, apply) => { try { return await apply(); } catch { return undefined; } }, source.checkedAt);
-  assert.equal(sibling.babysim, undefined);
-  const held = await refreshSpaAmenities(s, { ...s, amenities: parsed }, venue, async () => { throw Error("offline"); },
-    async (_label, apply) => { try { return await apply(); } catch { return undefined; } }, "2026-12-17T14:00:00Z");
-  assert.deepEqual(held.babysim, parsed.babysim);
 });

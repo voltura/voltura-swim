@@ -1436,13 +1436,10 @@ async function collectReviewedAmenities(venue, updated, prior, fetchOfficial, tr
 
 const reviewedBabyCourseVenues = new Map([
   ["jarfallabadet", ["Järfällabadet"]],
-  ["goco", ["GoCo Active", 17026]], ["harjagersbadet", ["Harjagersbadet", 16188]],
-  ["hjortensbergsbadet", ["Hjortenbergsbadet", 8342]], ["kungsbacka-badhus", ["Kungsbacka Badhus", 14377]],
-  ["lidingo-simhall", ["Lidingö Simhall", 17357]], ["logarangsbadet", ["Lögarängsbadet", 13307]],
-  ["munktellbadet", ["Munktellbadet", 16781]], ["nackenbadet", ["Näckenbadet", 11109]],
-  ["pingvinen", ["Pingvinen", 14925]], ["ramdalens-sportcenter", ["Ramdalens Simhall", 8341]],
-  ["safiren", ["Safiren", 16782]], ["solna-simhall", ["Solna Simhall", 1]], ["taby-simhall", ["Täby Simhall", 512]],
-  ["tinnerbacksbadet", ["Tinnerbäcksbadet", 1543]], ["tyreso-aquarena", ["Tyresö Aquarena", 506]],
+  // The shared course collector already answers at facility level. Only
+  // keep this extra proof where visitors need to distinguish indoor/outdoor.
+  ["hjortensbergsbadet", ["Hjortenbergsbadet", 8342]], ["logarangsbadet", ["Lögarängsbadet", 13307]],
+  ["tinnerbacksbadet", ["Tinnerbäcksbadet", 1543]],
 ]);
 const reviewedBabyCourseUrl = id => medley + "/" + id + "/babysimskola/";
 

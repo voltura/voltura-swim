@@ -14,8 +14,8 @@ test("Järfällabadet verifies its local baby swimming offer, not sibling or gen
 });
 
 test("Medley requires an upcoming exact-venue offer and retains only verified evidence on failure", async () => {
-    const ids = [["lidingo-simhall","Lidingö Simhall",17357], ["logarangsbadet","Lögarängsbadet",13307],
-      ["goco","GoCo Active",17026], ["nackenbadet","Näckenbadet",11109], ["solna-simhall","Solna Simhall",1]];
+    const ids = [["hjortensbergsbadet","Hjortenbergsbadet",8342], ["logarangsbadet","Lögarängsbadet",13307],
+      ["tinnerbacksbadet","Tinnerbäcksbadet",1543]];
     const stamp = "2026-12-16T14:00:00Z";
     const trySource = async (_label, apply) => { try { return await apply(); } catch { return undefined; } };
     for (const [id, name, key] of ids) {
@@ -53,5 +53,7 @@ test("Medley requires an upcoming exact-venue offer and retains only verified ev
       await collectMedleyBabyCourse(id,outdoor,undefined,async()=>assert.fail("no outdoor course fetch"),trySource,stamp);
       assert.deepEqual(outdoor.amenities,{});
     }
-    for (const id of ["ljungsbro-fritidscenter","abybadet","svedenbadet"]) assert.equal(medleyBabyInventoryUrl(id),undefined);
+    for (const id of ["lidingo-simhall","solna-simhall","ljungsbro-fritidscenter","abybadet","svedenbadet"]) {
+      assert.equal(medleyBabyInventoryUrl(id),undefined);
+    }
 });

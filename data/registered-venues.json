@@ -29184,16 +29184,6 @@
   },
   {
     "id": "eksjo-simhall",
-    "spaAmenityPages": [
-      {
-        "url": "https://esls.web.sportadmin.se/start/?ID=532339",
-        "selector": "html:has(head link[rel=canonical][href='https://esls.web.sportadmin.se/start/?ID=532339']) p.MsoNormal:contains('Plats: Eksjö simhall'):contains('per kurs')",
-        "keys": ["babysim"],
-        "evidence": {
-          "babysim": "^Plats: Eksjö simhall \\| Tid: Söndagar .*turas om i bassängen.* \\| Kostnad: .* per kurs \\(10 tillfällen\\)$"
-        }
-      }
-    ],
     "visitPages": [
       {
         "url": "https://eksjo.se/kultur-och-fritid/idrott-och-motion/simhall",
