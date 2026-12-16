@@ -6771,6 +6771,15 @@ function parseValhalla($, venue, source, today) {
     if (date && date >= today) for (const published of hours) addOverride(exceptions, published, date, clockRanges(value));
   }
   const notices = [];
+  const valhallaCanonical = "https://gotevent.se/arenor/valhallabadet/oppettider/";
+  if (venue.id === "valhallabadet" && year === 2026 && today <= "2027-01-06" &&
+      [valhallaCanonical, "https://gotevent.se/arenor/valhallabadet/oeppettider/"].includes(source.url) &&
+      $("link[rel=canonical]").attr("href") === valhallaCanonical &&
+      $("main h3").toArray().some(node =>
+        /^Relaxen är stängd från torsdag 24 december t o m[.] onsdag 6 januari[.]$/iu.test(normal($(node).text())))) {
+    notices.push({ from: "2026-12-24", to: "2027-01-06", url: source.url,
+      text: "Relaxen är stängd 24 december–6 januari.", unavailableAmenities: ["relaxArea"] });
+  }
   const schedules = venue.schedule ? [{ title: "Bassängschema", url: new URL(venue.schedule, venue.url).href }] : [];
   for (const text of visitorInfoLines($)) {
     const closed = text.match(/^(?:Från )?(\p{L}+) (\d{1,2} \p{L}+) t o m\. (\p{L}+) (\d{1,2} \p{L}+) är (.+)$/iu);
@@ -10262,10 +10271,33 @@ function knivstaHolidayHours(html, source, today, hours) {
   return { exceptions, notices, ...(exceptions.some(item => item.label === holidaySwim.label) && { hours: [holidaySwim] }) };
 }
 
-function parseYstadArena($, venue, source, today) {
+const ystadChristmasTitle = /^Jullov 21 december 2026\s*[-–]\s*10 januari 2027$/iu;
+const ystadChristmasArticle = "/uppleva-och-gora/idrott-motion-och-aktiviteter/bad/ystad-arena-bad/nyheter-ystad-arena-bad/nyhetsarkiv/2026-11-30-jullov-pa-ystad-arena-bad";
+
+function ystadHeadingTables($) {
+  return $("main .sv-text-portlet-content > table").filter((_, table) => {
+    const node = $(table);
+    return !node.find("caption").length && ystadChristmasTitle.test(normal(node.prev().text()));
+  });
+}
+
+function parseYstadArena($, venue, source, today, _support, previous) {
   const { hours, exceptions } = parseWeeklyTables($, venue, source, today);
+  const ordinary = $("main table").filter((_, table) => normal($(table).find("caption").text()) === "Ordinarie öppettider");
+  const ordinaryHeader = tableRows($, ordinary)[0] ?? [];
+  const modern = venue.id === "ystad-arena-bad" && ordinary.length === 1 &&
+    $("link[rel=canonical]").attr("href") === source.url &&
+    normal($("main h1").text()) === "Öppettider Ystad Arena Bad" &&
+    ordinaryHeader.length === 4 && ordinaryHeader[1] === "Reception och café" &&
+    /^Motions-?\s*bassäng$/iu.test(ordinaryHeader[2]) && ordinaryHeader[3] === "Familjebad";
+  const modernHoliday = modern && ystadHeadingTables($);
+  if (modern && (hours.slice(0, 3).some(group => group.week.some(day => day === null)) ||
+      today <= "2027-01-10" && today >= "2026-12-01" && modernHoliday.length !== 1)) {
+    throw Error("Incomplete current Ystad timetable");
+  }
   for (const table of $("main table").toArray()) {
-    const caption = normal($(table).find("caption").text());
+    const headingEdition = modern && modernHoliday.toArray().includes(table);
+    const caption = headingEdition ? normal($(table).prev().text()) : normal($(table).find("caption").text());
     const period = caption.match(/(\d{1,2} \p{L}+ 20\d{2})\s*[-–]\s*(\d{1,2} \p{L}+ 20\d{2})/u);
     if (!period) continue;
     const from = dateOf(period[1], today);
@@ -10274,12 +10306,30 @@ function parseYstadArena($, venue, source, today) {
 
     const holidayDate = label => [Number(from.slice(0, 4)), Number(to.slice(0, 4))]
       .map(year => dateOf(label, today, year)).find(date => date && date >= from && date <= to);
+    const dateMatches = (label, date) => {
+      const printedDay = label.match(weekdayStart)?.[0].toLowerCase();
+      const named = label.replace(/\s+\d{1,2}\/\d{1,2}.*$/u, "").toLowerCase();
+      const holidays = { julafton: "12-24", juldagen: "12-25", "annandag jul": "12-26",
+        nyårsafton: "12-31", nyårsdagen: "01-01" };
+      return printedDay ? weekdays[weekday(date)] === printedDay : holidays[named] === date.slice(5);
+    };
     const [header, ...rows] = tableRows($, table);
+    const verified = new Set();
+    if (headingEdition && (from !== "2026-12-21" || to !== "2027-01-10" || rows.length !== 21 ||
+      header.length !== 4 || header[1] !== "Reception och café" || header[2] !== "Motionsbassäng" ||
+      header[3] !== "Familjebad")) throw Error("Incomplete reviewed Ystad holiday columns");
     for (const [label, ...cells] of rows) {
       const date = holidayDate(label);
+      if (headingEdition && (!date || !dateMatches(label, date) ||
+          verified.has(date) || cells.length !== 3)) throw Error("Ambiguous Ystad holiday date");
+      if (date) verified.add(date);
       for (const [index, group] of hours.entries()) {
         const column = venue.groups[index].columns[0];
-        if (column < header.length) addOverride(exceptions, group, date, clockRanges(cells[column - 1] ?? ""));
+        if (column < header.length) {
+          const values = clockRanges(cells[column - 1] ?? "");
+          if (headingEdition && values === null) throw Error("Missing verified Ystad holiday clocks");
+          if (!headingEdition || date >= today) addOverride(exceptions, group, date, values);
+        }
       }
     }
 
@@ -10287,19 +10337,32 @@ function parseYstadArena($, venue, source, today) {
     const [extraHeader, ...extraRows] = tableRows($, extra);
     const multiColumn = extraHeader?.findIndex(label => /^multibassängen$/iu.test(label)) ?? -1;
     const multi = hours.find(group => group.label === "Multibassäng");
+    if (headingEdition && today <= to && multiColumn < 0 && previous?.exceptions.some(row =>
+      row.label === "Multibassäng" && row.from >= from && row.to <= to && row.to >= today && row.intervals)) {
+      throw Error("Could not reverify Ystad holiday multibassäng");
+    }
     if (multi && multiColumn >= 0) {
+      const seen = new Set();
       for (const row of extraRows) {
-        addOverride(exceptions, multi, holidayDate(row[0]), clockRanges(row[multiColumn] ?? ""));
+        const date = holidayDate(row[0]), values = clockRanges(row[multiColumn] ?? "");
+        if (headingEdition && (!date || !verified.has(date) || seen.has(date) ||
+            !dateMatches(row[0], date) || values === null)) {
+          throw Error("Unverified Ystad holiday multibassäng");
+        }
+        seen.add(date);
+        if (!headingEdition || date >= today) addOverride(exceptions, multi, date, values);
       }
+      if (headingEdition && seen.size !== 21) throw Error("Incomplete Ystad holiday multibassäng");
     }
   }
-  return { hours, exceptions };
+  return { hours, exceptions, ...(modern && { datedOnly: true }) };
 }
 
 async function fetchYstadArenaHours(url, venue, fetchOfficial, trySource) {
   const opening = await fetchOfficial(url);
   const $ = load(opening);
-  const announced = $("main table caption").toArray().map(node =>
+  const newer = $("link[rel=canonical]").attr("href") === url && ystadHeadingTables($).length === 1;
+  const announced = newer ? "Jullov" : $("main table caption").toArray().map(node =>
     normal($(node).text()).match(/^(\p{L}+lov)\b/iu)?.[1]).find(Boolean);
   if (!announced) return opening;
   const homepage = await trySource(venue.url, () => fetchOfficial(venue.url));
@@ -10310,10 +10373,12 @@ async function fetchYstadArenaHours(url, venue, fetchOfficial, trySource) {
   const href = source && details(source).attr("href");
   if (!href) return opening;
   const requested = new URL(href, url);
-  if (requested.origin !== new URL(url).origin) return opening;
+  if (requested.origin !== new URL(url).origin || newer && requested.pathname !== ystadChristmasArticle) return opening;
   const article = await trySource(requested.href, () => fetchOfficial(requested.href));
   if (!article) return opening;
   const news = load(article);
+  if (newer && (news("link[rel=canonical]").attr("href") !== requested.href ||
+      normal(news("main h1").text()) !== "Jullov på Ystad Arena Bad")) return opening;
   const table = news("main table").filter((_, node) => /multibassängen/iu.test(news(node).find("thead").text())).first();
   if (!table.length) return opening;
   $("main").append(`<div data-ystad-holiday>${news.html(table)}</div>`);
@@ -20237,6 +20302,25 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   if (venue.id === "rosenlundsbadet") rosenlundCompetition(published, source, timetable, today);
   if (venue.id === "sense-spa-lulea" && venue.hoursCalendarUrl === "https://sensespa.se/") {
     timetable.visit = senseSpaVisit(venue, previousSection, supportingPage);
+  }
+  if (venue.id === "oxievangsbadet" && today <= "2027-01-05") {
+    const from = "2026-12-28", to = "2027-01-05";
+    const text = "Stängt för renovering 28 december–5 januari. Öppnar igen 6 januari kl. 09.00.";
+    const heading = parsedFactsPage && parsedFactsPage("main h2").filter((_, node) =>
+      /^Stängt för renovering 28 december–5 januari$/u.test(normal(parsedFactsPage(node).text())));
+    const exact = heading?.length === 1 && parsedFactsPage("link[rel=canonical]").attr("href") === factsUrl &&
+      normal(parsedFactsPage("main h1").text()) === "Oxievångsbadet" &&
+      /^Vi håller stängt för renovering 28 december–5 januari och öppnar igen 6 januari klockan 09[.]00[.]/u
+        .test(normal(heading.closest("div").find("p").first().text()));
+    const retained = !parsedFactsPage && previousSection?.notices?.some(notice =>
+      notice.from === from && notice.to === to && notice.url === factsUrl && notice.text === text);
+    if (exact || retained) {
+      (timetable.notices ??= []).push({ from, to, url: factsUrl, text });
+      for (const group of timetable.hours ?? []) {
+        // Put the closure last so it supersedes day-specific holiday windows inside this period.
+        (timetable.exceptions ??= []).push({ from, to, label: group.label, kind: group.kind, intervals: [] });
+      }
+    }
   }
   const { hours = [], exceptions = [], holidays = [], notices = [], visit = venue.visit } = timetable;
   const month = Number(today.slice(5, 7));

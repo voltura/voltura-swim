@@ -7446,6 +7446,17 @@
       "rows": "tr",
       "priceColumn": "Enkelbiljett",
       "priceRows": "^(?:Småbarn|Barn|Ungdom|Vuxen|Pensionär|Familj)\\b"
+    },
+    {
+      "url": "https://ystad.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bad/ystad-arena-bad/priser#h-Motionsbassangen",
+      "title": "Motionssim – ordinarie entré",
+      "prices": true,
+      "heading": "Motionsbassängen",
+      "rows": "tr",
+      "priceColumn": "Enkelbiljett",
+      "priceRows": "^(?:Småbarn|Barn|Ungdom|Vuxen|Pensionär)\\b",
+      "requiredPriceRows": 5,
+      "retainLastGoodOnFailure": true
     }
   ],
   "ystad-saltsjobad": [

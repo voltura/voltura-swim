@@ -15703,8 +15703,9 @@
     },
     "amenitiesPages": [{
       "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Traning--motionssim/Grupptraning-vattentraning.html",
+      "selector": "main .pagecontent p:contains('Det är drop-in på vattengympan i Simmet')",
       "keys": ["classes"],
-      "evidence": { "classes": "Testa klassisk vattengympa i Simmet" }
+      "evidence": { "classes": "Det är drop-in på vattengympan i Simmet på måndagar, onsdagar och fredagar" }
     }, {
       "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Familjebad--vattenlek/Barn--och-familjebad.html",
       "selector": "main .pagecontent p:contains('I familjebadet Bubblan')",
@@ -39993,6 +39994,8 @@
     "pluspolareName": "Stadsgårdsbadet, Råslätt",
     "amenitiesPage": {
       "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/stadsgardsbadet-raslatt/besoka-stadsgardsbadet/tillganglighet",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "^Breda dörrar in till relaxavdelningen$" },
       "accessibilityGuide": {
         "pattern": "Duschstol finns för utlåning Omklädningsrummet nås med rullstol via personalingång\\..*?Lift till bassänger saknas, smala trappor ned i bassäng",
         "summary": "Duschstol finns att låna. Omklädningsrummet nås med rullstol via personalingången. Bassängerna har smala trappor och saknar lift."

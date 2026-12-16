@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import venues from "../data/registered-venues.json" with { type: "json" };
-import { importRegistered } from "../scripts/registered.mjs";
+import { importRegistered, parseRegistered } from "../scripts/registered.mjs";
 import { city, parseSection } from "../scripts/stockholm.mjs";
 import { hoursFor } from "../src/availability.ts";
 
@@ -78,4 +78,20 @@ test("Åkeshov reads named basin depths only from its own facility facts", () =>
   assert.ok(!visitor.visit.notes.some(note => note.includes("alltid är öppen")));
   assert.ok(!parseSection(withAge.replace("Ordinarie öppettider", "Annan anläggning"), item, stamp)
     .visit.notes.includes("Äventyrsbadet är avsett för barn 0–6 år."));
+});
+
+test("Valhallabadet family swimming accepts the exact standalone bounded public edition", () => {
+  const url = "https://gotevent.se/arenor/valhallabadet/varmbadet/familjebad/";
+  const venue = warm;
+  const page = '<link rel="canonical" href="' + url + '"><main><h1>Familjebad i varmbadet</h1><div class="rich-text">'
+    + '<p>I varmbadet måste alla barn ha sällskap av minst en vuxen, som får ha med sig max tre barn. Alla medföljande barn ska vara under sju år.</p>'
+    + '<h3>Ändrade öppettider för Familjebad V 51 - V 3 (14 december- 22 januari)</h3>'
+    + '<p>Tisdag kl. 09.00 - 13.00<br>Torsdag kl. 09.00 - 13.00</p><p>Bassängtid en halvtimme därefter.</p>'
+    + '<h3>Dagar med ändrade öppettider</h3><p>Torsdag 24/12 Julafton Stängt</p><h3>Priser</h3><p>100 kronor.</p></div></main>';
+  const one = parseRegistered(venue, page, undefined, "2026-12-16", "2026-12-16T12:09:00Z").sections[0];
+  const [bath, entry] = one.hours;
+  assert.deepEqual(hoursFor(one,bath,"2026-12-22"),[{start:540,end:810}]);
+  assert.deepEqual(hoursFor(one,entry,"2026-12-22"),[{start:540,end:780}]);
+  assert.deepEqual(hoursFor(one,bath,"2026-12-24"),[]);
+  assert.equal(hoursFor(one,bath,"2027-01-23"),null);
 });
