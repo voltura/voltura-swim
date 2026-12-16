@@ -15862,7 +15862,7 @@
         "title": "Medlemskap för unga utan vuxet sällskap",
         "rules": [{
           "selector": "main p",
-          "pattern": "Du som är 12[–-]17 år måste vara registrerad medlem för att bada på Oxievångsbadet utan vuxet sällskap[.] Du måste också vara simkunnig[.]",
+          "pattern": "(?:Du som är 12[–-]17 år måste|Från 7 oktober 2026 måste du som är 12[–-]17 år) vara registrerad medlem för att bada på Oxievångsbadet utan vuxet sällskap[.] Du måste också vara simkunnig[.]",
           "text": "Unga 12–17 år måste vara registrerade medlemmar och simkunniga för att bada utan vuxet sällskap."
         }]
       },

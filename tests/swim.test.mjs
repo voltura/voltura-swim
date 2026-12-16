@@ -1983,7 +1983,8 @@ test("Malmö youth membership notes are venue-specific and apply only without an
   for (const [id, name, sibling] of [["hylliebadet", "Hylliebadet", "Oxievångsbadet"], ["oxievangsbadet", "Oxievångsbadet", "Hylliebadet"]]) {
     const venue = registry.find(entry => entry.id === id);
     const rule = venue.visitPages.find(page => page.url.includes("Medlemskap-for-unga"));
-    const source = bath => `<main><p>Du som är 12–17 år måste vara registrerad medlem för att bada på ${bath} utan vuxet sällskap. Du måste också vara simkunnig.</p></main>`;
+    const opening = id === "oxievangsbadet" ? "Från 7 oktober 2026 måste du som är 12–17 år" : "Du som är 12–17 år måste";
+    const source = bath => `<main><p>${opening} vara registrerad medlem för att bada på ${bath} utan vuxet sällskap. Du måste också vara simkunnig.</p></main>`;
     const collect = (html, previous) => importRegistered(async url => {
       if (url === venue.url || url === venue.hoursUrl) return `<main><h1>${name}</h1><h2>Ordinarie öppettider</h2>` +
         "<p>Måndag–söndag: 09.00–20.00</p><p>Följande öppettider gäller 1 januari–31 maj och 1 september–31 december.</p>" +
