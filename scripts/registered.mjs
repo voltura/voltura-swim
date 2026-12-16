@@ -13,6 +13,7 @@ import { torvallaHoursUrl, torvallaWinterHours } from "./torvalla-winter-hours.m
 import { kalixHoliday } from "./kalix-holiday-hours.mjs";
 import { sysslebacksHoliday } from "./sysslebacks-holiday.mjs";
 import { osterasChristmas } from "./osteras-christmas.mjs";
+import { vaggerydWinterEdition } from "./vaggeryd-winter-edition.mjs";
 import { weekdays, weekdayStart, months, bookingHidden, minutes, clockRanges, dateOf, lines, heading, addOverride, combineSwimWindows, weeklyCell, publicHolidays, emptyWeek, makeGroup, poolHoursWithin, fullClock, isoWeekStart, eslovClock } from "./swedish-timetable.mjs";
 import { parseSeason, parseSatraBrunnSwim, parseSpaDayHours, martenslundPensionerId, removeObsoleteMartenslundHours, parseMoraHotelSpa, parseHallstabergetSpa, parseStrawberrySpaHours, parseArlandaPool, parseElementsSundsvall, parseSanktJorgenPoolClub, parseVanaSpa, parseElementsGoteborg, parseHotelSkansenSpa, parseElementsUmea, parseElementsStockholm, parseRonnebyGardenSpa } from "./swedish-spa-season.mjs";
 import { listedAdmission, municipalExceptions, rimboHolidayNotice, rimboRestrictedHolidayNotice } from "./municipal-exceptions.mjs";
@@ -6944,7 +6945,7 @@ function parseValhallaReferral($, venue, source, today) {
   return { title: "Remissbad i varmbadet", ...source, from, to, windows };
 }
 
-function parseVaggerydWeek($, _venue, source, today) {
+function parseVaggerydWeek($, venue, source, today) {
   const table = $("main caption").filter((_, node) => /^Ordinarie öppettider$/iu.test(normal($(node).text()))).first().parent("table");
   const rule = lines($, $("main p")).find(line => /får du vara kvar i bassängen i \d+ minuter/iu.test(line));
   const afterEntry = Number(rule?.match(/bassängen i (\d+) minuter/iu)?.[1]);
@@ -6983,7 +6984,9 @@ function parseVaggerydWeek($, _venue, source, today) {
       }
     }
   }
-  return { hours: [swim, entry], exceptions };
+  const winter = vaggerydWinterEdition($, venue, source, today, swim, entry);
+  const winterDates = new Set(winter.exceptions.map(row => row.from));
+  return { hours: [swim, entry], exceptions: [...exceptions.filter(row => !winterDates.has(row.from)), ...winter.exceptions], notices: winter.notices };
 }
 
 function parseGullmarsborgHours($, venue, source, today) {
