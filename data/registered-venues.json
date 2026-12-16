@@ -39097,6 +39097,17 @@
     "id": "umelagun",
     "visitPages": [
       {
+        "url": "https://www.umea.se/umelagun",
+        "title": "Åldersgräns för bad utan vuxen",
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/umelagun.4.27a2de8b172da059ace1c6a.html\"]) main h1",
+        "requiredText": "^Umelagun$",
+        "rules": [{
+          "selector": "main p",
+          "pattern": "^För att bada utan sällskap av en vuxen måste du fylla 12 i år och vara simkunnig[.] Med \"vuxens sällskap\" menas person som är minst 18 år, simkunnig och ombytt till simkläder[.]$",
+          "text": "För att bada utan vuxet sällskap måste du fylla minst 12 år under året och vara simkunnig. Medföljande vuxen ska vara minst 18 år, simkunnig och ombytt till badkläder."
+        }]
+      },
+      {
         "url": "https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/umelagun/inforbesoket.4.27a2de8b172da059ace1c76.html",
         "title": "Värdefack på Umelagun",
         "selector": "html:has(head link[rel=canonical][href=\"https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/umelagun/inforbesoket.4.27a2de8b172da059ace1c76.html\"]) h1",
