@@ -17,13 +17,21 @@ export function goteborgContact(html, name, url) {
 const numeric = value => Number(value.replace(",", "."));
 const swedishNumber = value => value.replace(".", ",");
 
-function basinDimensions($, node, name, length) {
+function basinWidth(lines) {
+  return lines.find(line => line.startsWith("Bredd:"))?.match(/^Bredd:\s*(\d{1,2}(?:[.,]\d+)?) meter[.]?$/iu)?.[1];
+}
+
+function basinLines($, node) {
   const paragraph = $(node).clone();
   paragraph.find("br").replaceWith("\n");
-  const lines = paragraph.text().split("\n").map(normal);
+  return paragraph.text().split("\n").map(normal);
+}
+
+function basinDimensions($, node, name, length) {
+  const lines = basinLines($, node);
   const widthLine = lines.find(line => line.startsWith("Bredd:"));
   const depthLine = lines.find(line => line.startsWith("Djup:"));
-  const width = widthLine?.match(/^Bredd:\s*(\d{1,2}(?:[.,]\d+)?) meter$/u)?.[1];
+  const width = basinWidth(lines);
   const depth = depthLine?.match(
     /^Djup:\s*(\d{1,3}(?:[.,]\d+)?)(?:\s*[-–—]\s*(\d{1,3}(?:[.,]\d+)?))? (meter|centimeter)(?: \((djupaste delen|höj[-–—] och sänkbar botten)\))?\.?$/iu);
   const size = length && width && `${swedishNumber(length)} × ${swedishNumber(width)} m`;
@@ -40,7 +48,7 @@ function basinDimensions($, node, name, length) {
   if (ends && depths) return `${name} – ${ends[1]} m bred och cirka ${depths[1]} cm djup vid grunda änden, ${ends[2]} m bred och ${depths[2]} cm djup vid djupa änden.`;
 }
 
-export function goteborgPoolDetails(section, html) {
+export function goteborgPoolDetails(section, html, source) {
   const $ = cityPage(html, section.name);
   const pools = [], amenities = new Set(), notes = [];
   let heading = "";
@@ -55,7 +63,7 @@ export function goteborgPoolDetails(section, html) {
         const temperature = Number(match[2]);
         if (temperature < 1 || temperature > 45) continue;
         const name = match[1][0].toUpperCase() + match[1].slice(1);
-        pools.push({ name, kind: "leisure", temperature: [temperature, temperature] });
+        pools.push({ name, kind: "leisure", temperature: [temperature, temperature], ...(source && { temperatureSource: source }) });
         amenities.add("relaxArea");
         if (name === "Bubbelpool") amenities.add("hotTub");
       }
@@ -73,14 +81,21 @@ export function goteborgPoolDetails(section, html) {
     if (!/bassäng|aktivitetsbad/iu.test(heading) || !/^Temperatur:/iu.test(text)) continue;
     const value = text.match(/^Temperatur:\s*(?:cirka\s+)?(\d{1,2}(?:[.,]\d+)?)(?:\s*[-–]\s*(\d{1,2}(?:[.,]\d+)?))?\s*grader/iu);
     const length = text.match(/Längd:\s*(\d{1,2}(?:[.,]\d+)?)\s*meter/iu);
+    const width = basinWidth(basinLines($, node));
     const lanes = text.match(/Antal banor:\s*(\d{1,2})(?!\d)/iu);
     const name = heading.replace(/^Om Hammarbadets bassäng$/u, "Bassäng");
     const kind = /^\d+[- ]metersbassäng/iu.test(name) ? "lap" : /undervisning|rehab/iu.test(name) ? "teaching"
       : /hoppbassäng/iu.test(name) ? "diving" : /plask|barn|aktivitetsbad/iu.test(name) ? "leisure"
       : length ? section.pools.find(pool => pool.length === numeric(length[1]))?.kind : undefined;
     const min = value && numeric(value[1]), max = value && numeric(value[2] ?? value[1]);
+    const approximate = /^Temperatur:\s*cirka\s/iu.test(text) && min === max;
     pools.push({ name, ...(kind && { kind }), ...(length && { length: numeric(length[1]) }),
-      ...(lanes && Number(lanes[1]) > 0 && { lanes: Number(lanes[1]) }), ...(min > 0 && max >= min && max <= 45 && { temperature: [min, max] }) });
+      ...(width && numeric(width) > 0 && { width: numeric(width) }),
+      ...(lanes && Number(lanes[1]) > 0 && { lanes: Number(lanes[1]) }),
+      ...(min > 0 && max >= min && max <= 45 && {
+        ...(approximate ? { temperatureApproximate: min } : { temperature: [min, max] }),
+        ...(source && { temperatureSource: source }),
+      }) });
     const dimensions = basinDimensions($, node, name, length?.[1]);
     if (dimensions) notes.push(dimensions);
   }

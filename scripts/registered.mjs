@@ -21423,7 +21423,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           const parsePools = venue.format === "botkyrkaTable" ? botkyrkaPoolDetails : norrtaljePoolDetails;
           const details = await trySource(url, async () => {
             const html = await fetchOfficial(url);
-            if (serviceGuide) return goteborgPoolDetails(section, html);
+            if (serviceGuide) return goteborgPoolDetails(section, html, { url, checkedAt: stamp });
             if (venue.format === "harjedalenMunicipalSwim") return harjedalenPoolDetails(load(html), venue);
             if (venue.id === "varby-simhall") return varbyPoolDetails(load(html));
             if (venue.id === "hylliebadet") return hylliePoolDetails(load(html), section);
@@ -21441,7 +21441,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
               if (serviceGuide && section.amenities[key]?.source) continue;
               section.amenities[key] = serviceGuide ? { available: true, source: section.sources.details } : { available: true };
             }
-          } else if (prior?.sources.details?.url === url) {
+          } else if (prior?.sources.details?.url === url ||
+            serviceGuide && venue.supplementalPoolsLegacyUrl &&
+              prior?.sources.details?.url === venue.supplementalPoolsLegacyUrl) {
             section.pools = prior.pools;
             section.sources.details = prior.sources.details;
             if (venue.id === "hylliebadet") {
