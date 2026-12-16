@@ -1,5 +1,5 @@
 
-import {collectMedleyBabyCourse, jarfallabadetBabyCourse, medleyBabyCourse} from "../scripts/medley.mjs";
+import {collectMedleyBabyCourse, jarfallabadetBabyCourse, medleyBabyCourse, medleyBabyInventoryUrl} from "../scripts/medley.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 const u="https://www.medley.se/jarfallabadet/babysimskola/";
@@ -13,29 +13,45 @@ test("Järfällabadet verifies its local baby swimming offer, not sibling or gen
     assert.equal(jarfallabadetBabyCourse(fixture.replace("enable-event-search","disable-event-search")),false);
 });
 
-test("Medley's shared baby course rule verifies each indoor location and preserves prior proof on failure", async () => {
-    const ids = [["lidingo-simhall","Lidingö Simhall"], ["ljungsbro-fritidscenter","Ljungsbro Fritidscenter"],
-      ["logarangsbadet","Lögarängsbadet"], ["abybadet","Åbybadet"], ["goco","GoCo Active"], ["nackenbadet","Näckenbadet"]];
+test("Medley requires an upcoming exact-venue offer and retains only verified evidence on failure", async () => {
+    const ids = [["lidingo-simhall","Lidingö Simhall",17357], ["logarangsbadet","Lögarängsbadet",13307],
+      ["goco","GoCo Active",17026], ["nackenbadet","Näckenbadet",11109], ["solna-simhall","Solna Simhall",1]];
     const stamp = "2026-12-16T14:00:00Z";
     const trySource = async (_label, apply) => { try { return await apply(); } catch { return undefined; } };
-    for (const [id, name] of ids) {
+    for (const [id, name, key] of ids) {
       const url = u.replace("jarfallabadet",id);
-      const html = fixture.replace(u,url).replace("Järfällabadet",name);
+      const inventory = medleyBabyInventoryUrl(id);
+      const html = fixture.replace(u,url).replace("Järfällabadet",name) +
+        `<script>const facility = ${JSON.stringify({id:42,key,title:name,slug:id})}; window.currentFacility = facility;</script>`;
       assert.equal(medleyBabyCourse(html,id),true);
       assert.equal(medleyBabyCourse(html.replace("*babysimskola steg 1*","*simskola*"),id),false);
+      assert.equal(medleyBabyCourse(html.replace('"key":'+key,'"key":9999'),id),false);
       assert.equal(medleyBabyCourse(html,"unreviewed"),false);
       const section = { id:"medley-"+id, amenities:{}, visit:{links:[]}, hours:[] };
-      await collectMedleyBabyCourse(id, section, undefined, async address => {
-        assert.equal(address,url); return html;
-      }, trySource, stamp);
-      assert.deepEqual(section.amenities.babysim,{available:true,source:{url,checkedAt:stamp}});
+      const events = [[{ businessUnit:{id:key},name:"Babysimskola steg 1",events:[
+        {name:"Babysimskola steg 1, 8 ggr",duration:{start:"2027-01-11T00:00:00"}},
+      ]}]];
+      await collectMedleyBabyCourse(id, section, undefined, async (address,type) => {
+        if (address===url) return html;
+        assert.equal(address,inventory); assert.equal(type,"json"); return events;
+      }, trySource, stamp, "2026-12-16");
+      assert.deepEqual(section.amenities.babysim,{available:true,source:{url:inventory,checkedAt:stamp}});
       assert.deepEqual(section.hours,[]);
       const later = { id:section.id, amenities:{}, visit:{links:[]} };
       await collectMedleyBabyCourse(id,later,section,async()=>fixture,trySource,"2026-12-17T14:00:00Z");
       assert.deepEqual(later.amenities,section.amenities);
       assert.deepEqual(later.visit,section.visit);
+      const empty = {id:section.id,amenities:{},visit:{links:[]}};
+      await collectMedleyBabyCourse(id,empty,section,async address => address===url?html:[[]],
+        trySource,"2026-12-17T14:00:00Z");
+      assert.deepEqual(empty.amenities.babysim,
+        {available:null,source:{url:inventory,checkedAt:"2026-12-17T14:00:00Z"}});
+      const cached = {id:section.id,amenities:{},visit:{links:[]}};
+      await collectMedleyBabyCourse(id,cached,section,async()=>assert.fail("no repeat in the day"),trySource,"2026-12-16T15:00:00Z");
+      assert.deepEqual(cached.amenities,section.amenities);
       const outdoor = { id:section.id+"-utomhusbad", amenities:{}, visit:{links:[]} };
       await collectMedleyBabyCourse(id,outdoor,undefined,async()=>assert.fail("no outdoor course fetch"),trySource,stamp);
       assert.deepEqual(outdoor.amenities,{});
     }
+    for (const id of ["ljungsbro-fritidscenter","abybadet","svedenbadet"]) assert.equal(medleyBabyInventoryUrl(id),undefined);
 });

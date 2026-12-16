@@ -1435,22 +1435,37 @@ async function collectReviewedAmenities(venue, updated, prior, fetchOfficial, tr
 }
 
 const reviewedBabyCourseVenues = new Map([
-  ["jarfallabadet", "Järfällabadet"], ["lidingo-simhall", "Lidingö Simhall"],
-  ["ljungsbro-fritidscenter", "Ljungsbro Fritidscenter"], ["logarangsbadet", "Lögarängsbadet"],
-  ["abybadet", "Åbybadet"], ["goco", "GoCo Active"], ["nackenbadet", "Näckenbadet"],
+  ["jarfallabadet", ["Järfällabadet"]],
+  ["goco", ["GoCo Active", 17026]], ["harjagersbadet", ["Harjagersbadet", 16188]],
+  ["hjortensbergsbadet", ["Hjortenbergsbadet", 8342]], ["kungsbacka-badhus", ["Kungsbacka Badhus", 14377]],
+  ["lidingo-simhall", ["Lidingö Simhall", 17357]], ["logarangsbadet", ["Lögarängsbadet", 13307]],
+  ["munktellbadet", ["Munktellbadet", 16781]], ["nackenbadet", ["Näckenbadet", 11109]],
+  ["pingvinen", ["Pingvinen", 14925]], ["ramdalens-sportcenter", ["Ramdalens Simhall", 8341]],
+  ["safiren", ["Safiren", 16782]], ["solna-simhall", ["Solna Simhall", 1]], ["taby-simhall", ["Täby Simhall", 512]],
+  ["tinnerbacksbadet", ["Tinnerbäcksbadet", 1543]], ["tyreso-aquarena", ["Tyresö Aquarena", 506]],
 ]);
 const reviewedBabyCourseUrl = id => medley + "/" + id + "/babysimskola/";
 
 export function medleyBabyCourse(html, id) {
-  const name = reviewedBabyCourseVenues.get(id);
+  const [name, key] = reviewedBabyCourseVenues.get(id) ?? [];
   if (!name) return false;
   const page = load(html);
   const canonical = page("link[rel=canonical]");
   const title = page("h1");
   const lesson = page(".tab-panel[data-title='Babysimskola - steg 1']");
   const bookable = lesson.find("medley-product-search[enable-event-search=true][event-search-name='*babysimskola steg 1*']");
+  const facilityKeys = key === undefined ? [] : page("script:not([src])").toArray().flatMap(element => {
+    const text = page(element).text();
+    const match = text.match(/const facility = (\{"id":\d+,"key":\d+,[^;\n]+?\});\s*window.currentFacility = facility;/u);
+    if (!match) return [];
+    try {
+      const data = JSON.parse(match[1]);
+      return data.slug === id ? [data.key] : [];
+    } catch { return []; }
+  });
   return canonical.length === 1 && canonical.attr("href") === reviewedBabyCourseUrl(id) &&
     title.length === 1 && normal(title.text()) === "Simskola för baby " + name &&
+    (key === undefined || facilityKeys.length === 1 && facilityKeys[0] === key) &&
     lesson.length === 1 && bookable.length === 1 && /Från ca 3[-–]11 månader, med läkt navel[.]/iu.test(normal(lesson.text()));
 }
 
@@ -1458,24 +1473,63 @@ export function jarfallabadetBabyCourse(html) {
   return medleyBabyCourse(html, "jarfallabadet");
 }
 
-export async function collectMedleyBabyCourse(id, section, prior, fetchOfficial, trySource, checkedAt) {
+export function medleyBabyInventoryUrl(id) {
+  const key = reviewedBabyCourseVenues.get(id)?.[1];
+  if (!key) return;
+  const link = new URL("https://api-brp.medley.se/Products/ExtendedEventProducts");
+  link.searchParams.set("businessUnitIds", String(key));
+  link.searchParams.set("nameWildcard", "*babysimskola steg 1*");
+  return link.href;
+}
+
+function medleyBabyInventory(payload, id, today) {
+  const key = reviewedBabyCourseVenues.get(id)?.[1];
+  if (!Array.isArray(payload) || payload.length !== 1 || !Array.isArray(payload[0]) ||
+    payload[0].some(item => item?.businessUnit?.id !== key || !Array.isArray(item.events))) {
+    throw new Error("Unrecognized Medley baby swimming inventory");
+  }
+  return payload[0].some(item => /babysimskola steg 1/iu.test(item.name ?? "") && item.events.some(event => {
+    const day = event?.duration?.start?.slice(0, 10);
+    return typeof day === "string" && /^20\d\d-\d\d-\d\d$/u.test(day) && Number.isFinite(Date.parse(day)) &&
+      new Date(day).toISOString().slice(0, 10) === day &&
+      day >= today && /babysimskola steg 1/iu.test(event?.name ?? "");
+  }));
+}
+
+export async function collectMedleyBabyCourse(id, section, prior, fetchOfficial, trySource, checkedAt, today = checkedAt.slice(0, 10)) {
   if (!reviewedBabyCourseVenues.has(id) || section.id !== "medley-" + id) return;
   const url = reviewedBabyCourseUrl(id);
-  const verified = await trySource(url, async () => {
+  const inventory = medleyBabyInventoryUrl(id);
+  const proofUrl = inventory ?? url;
+  const previous = prior?.amenities.babysim?.source?.url === proofUrl ? prior.amenities.babysim : undefined;
+  const rememberLink = () => {
+    if (!section.visit.links.some(link => link.url === url)) {
+      section.visit.links.push({ title: "Babysimskola på " + reviewedBabyCourseVenues.get(id)[0], url });
+    }
+  };
+  const age = Date.parse(checkedAt) - Date.parse(previous?.source?.checkedAt ?? "");
+  if (inventory && previous && age >= 0 && age < 24 * 60 * 60 * 1000) {
+    if (previous.available === true || section.amenities.babysim?.available == null) section.amenities.babysim = previous;
+    if (previous.available === true) rememberLink();
+    return;
+  }
+  const verified = await trySource(proofUrl, async () => {
     if (!medleyBabyCourse(await fetchOfficial(url), id)) {
       throw new Error("Unrecognized Medley baby swimming course on " + url);
     }
-    return true;
+    return inventory ? medleyBabyInventory(await fetchOfficial(inventory, "json"), id, today) : true;
   });
-  if (verified) {
-    section.amenities.babysim = { available: true, source: { url, checkedAt } };
-    if (!section.visit.links.some(link => link.url === url)) {
-      section.visit.links.push({ title: "Babysimskola på " + reviewedBabyCourseVenues.get(id), url });
-    }
-  } else if (prior?.amenities.babysim?.source?.url === url) {
-    section.amenities.babysim = prior.amenities.babysim;
-    const link = prior.visit?.links?.find(link => link.url === url);
-    if (link && !section.visit.links.some(item => item.url === url)) section.visit.links.push(link);
+  if (verified === true) {
+    section.amenities.babysim = { available: true, source: { url: proofUrl, checkedAt } };
+    rememberLink();
+  } else if (verified === false && (section.amenities.babysim?.available == null ||
+    section.amenities.babysim?.source?.url === proofUrl)) {
+    // An empty booking feed does not prove that the pool never offers this course.
+    section.amenities.babysim = { available: null, source: { url: proofUrl, checkedAt } };
+  } else if (verified === undefined && previous &&
+    (previous.available === true || section.amenities.babysim?.available == null)) {
+    section.amenities.babysim = previous;
+    if (previous.available === true) rememberLink();
   }
 }
 
@@ -1783,7 +1837,7 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
           }
         }
         if (reviewedBabyCourseVenues.has(venue.id)) {
-          await collectMedleyBabyCourse(venue.id, updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
+          await collectMedleyBabyCourse(venue.id, updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp, today);
         }
         if (venue.id === "myrsjo-badhus" || venue.id === "sora-simhall") {
           await collectReviewedAmenities(venue, updated, prior?.sections[0], fetchOfficial, trySource, stamp);
