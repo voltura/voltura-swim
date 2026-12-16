@@ -33,7 +33,7 @@ test("a broken historical photo does not drop another photo or stop another venu
   const first = byId("osmo-simhall");
   const second = byId("oxievangsbadet");
   const source = new URL(first.photoSources[0].url ?? first.url, first.url).href;
-  const photo = { source, url: new URL("/existing.jpg", source).href, caption: "Existing photo", cover: true };
+  const photo = { source, url: new URL("/simhallen.jpg", source).href, caption: "Existing photo", cover: true };
   const previous = { facilities: [{ id: first.id, sections: [{ id: first.id, photos: [
     { source, url: "relative-url" }, photo,
   ] }] }] };

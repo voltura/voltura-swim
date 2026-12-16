@@ -20837,6 +20837,18 @@ export function registeredImages(source, html, rule, venue) {
   return links;
 }
 
+function retainedGalleryPhoto(photo, source, rule) {
+  if (photo?.source !== source) return false;
+  const url = URL.parse(photo.url);
+  if (!url || url.protocol !== "https:" || !/\.(?:avif|jpe?g|png|webp)$/iu.test(url.pathname)) return false;
+  if (!rule.match || rule.images?.some(image => URL.parse(image.url, source)?.href === url.href)) return true;
+  try {
+    return new RegExp(rule.match, "iu").test(decodeURIComponent(url.pathname.split("/").at(-1)));
+  } catch {
+    return false;
+  }
+}
+
 async function registeredPhotos(venue, previous, fetchOfficial, trySource) {
   const groups = await Promise.all(venue.photoSources.map(async rule => {
     const source = new URL(rule.url ?? venue.url, venue.url).href;
@@ -20845,19 +20857,25 @@ async function registeredPhotos(venue, previous, fetchOfficial, trySource) {
       if (!photos.length) throw new Error("No facility photos matched " + source);
       return photos;
     });
-    return verified ?? (previous?.photos ?? []).filter(photo => photo.source === source);
+    const prior = (previous?.photos ?? []).filter(photo => retainedGalleryPhoto(photo, source, rule));
+    // A selector can return a partial gallery without throwing. An explicit image list, on the other hand,
+    // is the maintained allowlist and should replace the previous list when it loads.
+    return { prior: rule.selector ? prior : verified ? [] : prior, verified: verified ?? [] };
   }));
   const unique = new Map();
-  for (const photo of groups.flat()) {
+  for (const photo of [...groups.flatMap(group => group.prior), ...groups.flatMap(group => group.verified)]) {
     // A malformed historical image record is not a failure of other images or venues.
     const url = URL.parse(photo?.url);
     if (!url || url.protocol !== "https:") continue;
     const key = url.origin + "/" + url.pathname.split("/").at(-1).toLowerCase();
     const existing = unique.get(key);
-    if (!existing) unique.set(key, photo);
+    if (!existing) unique.set(key, { ...photo });
     else if (!existing.preview && photo.preview && photo.preview !== existing.url) existing.preview = photo.preview;
   }
-  return [...unique.values()].slice(0, 9);
+  const photos = [...unique.values()];
+  const keeper = photos.findIndex(photo => photo.cover === true);
+  if (keeper >= 9) photos.unshift(...photos.splice(keeper, 1));
+  return photos.slice(0, 9);
 }
 
 async function refreshRegisteredContact(venue, section, prior, fetchOfficial, trySource) {
@@ -21889,7 +21907,10 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       results[index] = facility;
       if (facility && venue.photoSources) {
         const photos = await registeredPhotos(venue, previousSection, fetchOfficial, trySource);
-        if (photos.length) photos[0] = { ...photos[0], cover: true };
+        if (!photos.some(photo => photo.cover)) {
+          const index = photos.findIndex(photo => !photo.license || photo.cover !== false);
+          if (index >= 0) photos[index].cover = true;
+        }
         if (photos.length || !venue.photoSources.length) {
           results[index] = { ...facility, sections: [{ ...facility.sections[0], photos }] };
         }
