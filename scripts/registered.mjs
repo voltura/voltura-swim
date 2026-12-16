@@ -18438,7 +18438,7 @@ export function parseFagerstaHours($, venue, source, today) {
   const table = fall.length ? fall.next("table") : candidate;
   let validity = {};
   let christmas;
-  if (venue.id === "fagerstahallen" && fall.length === 1 &&
+  if (venue?.id === "fagerstahallen" && fall.length === 1 &&
       /^Höstens öppettider från 2 september\s*[–-]\s*20 december$/iu.test(normal(fall.text()))) {
     const title = $("main h2, main h3").filter((_, node) =>
       /^Jul öppettider [–-] 21 december till 10 januari$/iu.test(normal($(node).text())));
