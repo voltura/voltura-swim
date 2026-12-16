@@ -36030,6 +36030,25 @@
         "poolKind": "leisure"
       }
     ],
+    "poolTemperatures": [
+      {
+        "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/bad/undervisningsbassangen",
+        "selector": "main .sv-text-portlet-content:has(>h2#h-Hojochsankbar) > p:contains('Temperatur:')",
+        "valueOnly": true,
+        "prefixes": {
+          "Undervisningsbassängen (bokade aktiviteter)": "Temperatur:"
+        }
+      },
+      {
+        "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/relax",
+        "selector": "main .sv-text-portlet-content:has(>h2#h-Kallpool) > p:contains('Vår kallpool')",
+        "valueOnly": true,
+        "valueBefore": " – ",
+        "prefixes": {
+          "Kallpool i Relaxavdelningen": "Vår kallpool håller en uppfriskande temperatur på"
+        }
+      }
+    ],
     "pools": [
       {
         "name": "Motionsbassängen",
@@ -36045,6 +36064,11 @@
         "name": "Undervisningsbassängen (bokade aktiviteter)",
         "length": 25,
         "kind": "teaching"
+      },
+      {
+        "name": "Kallpool i Relaxavdelningen",
+        "kind": "leisure",
+        "restricted": true
       }
     ],
     "amenities": [
@@ -36126,8 +36150,7 @@
       }
     ],
     "amenities": [
-      "sauna",
-      "hotTub"
+      "sauna"
     ],
     "visit": {
       "notes": [
@@ -69849,6 +69872,7 @@
     "format": "bastadKallbadhuset",
     "url": "https://hotelskansen.se/spa/kallbadhuset/",
     "hoursUrl": "https://hotelskansen.se/kontakta-oss/oppettider/",
+    "hoursCalendarUrl": "https://hotelskansen.se/calendar/stark-genom-klimakteriet-forelasning-med-monika-bjorn/",
     "directory": "https://bthab.se/sv/kallbadhuset",
     "environment": "outdoor",
     "photoSources": [],

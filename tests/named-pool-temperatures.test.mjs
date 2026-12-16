@@ -806,3 +806,24 @@ test("Järvsöbaden refreshes only the spring-fed cellar pool", () => {
   assert.equal(section.pools[1].temperature,undefined);
   assert.equal(section.pools[1].temperatureSource,undefined);
 });
+
+test("Österåsbadet keeps booked teaching and separately ticketed cold pool temperatures scoped", () => {
+  const venue = venues.find(v => v.id === "osterasbadet");
+  const section = { pools: structuredClone(venue.pools), sources: {} };
+  const old = "2026-12-16T11:46:00Z";
+  const [teaching, relax] = venue.poolTemperatures;
+  const teachingPage = "<main><div class='sv-text-portlet-content'><h2 id='h-Hojochsankbar'>Höj- och sänkbar</h2>"
+    + "<p>Temperatur: 32 grader</p></div></main>";
+  const relaxPage = "<main><div class='sv-text-portlet-content'><h2 id='h-Kallpool'>Kallpool</h2>"
+    + "<p>Vår kallpool håller en uppfriskande temperatur på 12 grader – perfekt efter bastun.</p></div></main>";
+  refreshNamedPoolTemperatures(section, undefined, teaching, teachingPage, { url: teaching.url, checkedAt: old });
+  refreshNamedPoolTemperatures(section, undefined, relax, relaxPage, { url: relax.url, checkedAt: old });
+  const forPool = term => section.pools.find(pool => pool.name.startsWith(term));
+  assert.deepEqual(forPool("Undervisningsbassängen").temperature, [32, 32]);
+  assert.deepEqual(forPool("Kallpool").temperature, [12, 12]);
+  assert.equal(forPool("Kallpool").restricted, true);
+  assert.equal(forPool("Familjebadet").temperature, undefined);
+  const retry = { pools: structuredClone(venue.pools), sources: {} };
+  refreshNamedPoolTemperatures(retry, section, relax, undefined, { url: relax.url, checkedAt: "2026-12-17T11:46:00Z" });
+  assert.equal(retry.pools.find(pool => pool.name.startsWith("Kallpool")).temperatureSource.checkedAt, old);
+});

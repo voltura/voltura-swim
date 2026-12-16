@@ -12,10 +12,10 @@ const holiday = '<p><strong>En liten paus före jul:</strong><br>13 december: 07
   '<em>(Ovan tider gäller för externa gäster, inte övernattande hotellgäster)</em></p>';
 const source = {url:kallbadhusetHoursUrl,checkedAt:"2026-12-12T23:10:00.000Z"};
 const venue = {groups:[{label:"Kallbadhuset",kind:"swim"}]};
-const read = (today, block = normal + holiday, year = 2026, previous) => parseBastadKallbadhuset(load(
+const read = (today, block = normal + holiday, year = 2026, previous, support) => parseBastadKallbadhuset(load(
   '<link rel="canonical" href="' + source.url + '"><meta property="article:modified_time" content="' + year +
   '-12-10T12:00:00Z"><main><h3>SPA</h3>' + normal + '<h3><strong>KALLBADHUSET</strong></h3>' +
-  block + '<h3>GYM</h3>' + holiday + '</main>'), venue, source, today, undefined, previous);
+  block + '<h3>GYM</h3>' + holiday + '</main>'), venue, source, today, support, previous);
 
 test("Båstad bathhouse keeps public hours, separates hotel and sibling hours, and expires Christmas 2026", () => {
   const result = read("2026-12-13");
@@ -31,4 +31,21 @@ test("Båstad bathhouse keeps public hours, separates hotel and sibling hours, a
   assert.throws(()=>read("2027-12-13",undefined,2027),/Unverified/u);
   assert.throws(()=>read("2026-12-13",normal.replace(/Externa gäster[^<]+/u,"")),/Missing public/u);
   assert.throws(()=>read("2026-12-13",normal+holiday.replace("24 december: 07.00–11.00<br>","")),/Incomplete/u);
+});
+
+test("Båstad handles the revised public wording and splits only the verified Feb 6 event date", () => {
+  const block = normal + holiday.replace("(Ovan tider gäller för externa gäster, inte övernattande hotellgäster)",
+    "Ovanstående tider gäller för gäster som besöker oss över dagen.");
+  const eventUrl = "https://hotelskansen.se/calendar/stark-genom-klimakteriet-forelasning-med-monika-bjorn/";
+  const notice = '<div><p><strong>Avvikande öppettider:</strong><br><strong>6 februari:</strong> '
+    + 'Abonnerat 11.00–12.30 med anledning av ”Ett salt dopp” med Monika Björn, den 5 februari. '
+    + '<a href="' + eventUrl + '?source=site">Läs mer</a></p></div>';
+  const event = '<link rel="canonical" href="' + eventUrl + '"><main><p>Föreläsning 5 februari 2027.</p>'
+    + '<h3>LÖRDAG 6 FEBRUARI – ETT SALT VINTERDOPP</h3></main>';
+  const exact = read("2026-12-16", block + notice, 2026, undefined, load(event));
+  assert.deepEqual(exact.exceptions.at(-1), { from: "2027-02-06", to: "2027-02-06", label: "Kallbadhuset",
+    kind: "swim", intervals: [{ start: 600, end: 660 }, { start: 750, end: 960 }] });
+  assert.equal(read("2026-12-16", block + notice, 2026, undefined, load(event.replace("2027", "2028"))).exceptions.at(-1).unconfirmed, true);
+  assert.throws(() => read("2026-12-16", block + notice, 2026, exact), /Could not reverify dated/u);
+  assert.deepEqual(read("2027-02-07", block + notice, 2026, exact, load(event)).exceptions, []);
 });

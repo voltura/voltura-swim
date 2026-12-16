@@ -4455,7 +4455,35 @@ function parseMoreHotell($, _venue, source) {
   return { hours: [makeGroup({ label: "Simhall", kind: "swim", poolKind: "lap", poolLength: 25 }, week, source)] };
 }
 
-function parseStromstadSimhall($, _venue, source) {
+function stromstadNewWeek($, region, rowSelector, daySelector, timeSelector, count) {
+  const values = region.find(rowSelector).toArray().map(node =>
+    [normal($(node).children(daySelector).text()), normal($(node).children(timeSelector).text())]);
+  if (region.length !== 1 || values.length !== count || values.some(([day, time], index) =>
+    day.toLowerCase() !== weekdays[index] || !time)) throw new Error("Unrecognized Strömstad opening-hours rows");
+  return values;
+}
+
+function parseStromstadSimhall($, venue, source) {
+  if ($("link[rel=canonical]").attr("href") === "https://stromstad-bad.se/simhall") {
+    const area = $("main section[aria-labelledby='oppettider-rubrik']");
+    const mobile = stromstadNewWeek($, area, "dl > div[data-day]", "dt", "dd", 7);
+    const desktop = stromstadNewWeek($, area, "table tbody > tr[data-day]", "th[scope=row]", "td", 7);
+    if (venue.id !== "stromstads-badanstalt" || $("main h1").length !== 1 ||
+        normal($("main h1").text()) !== "Simhall med saltvatten" ||
+        JSON.stringify(mobile) !== JSON.stringify(desktop)) throw new Error("Unverified Strömstad swim timetable");
+    const adult = /(\(Vuxensim kl: (\d{1,2})[–-](\d{1,2})\))$/iu.exec(mobile[0][1]);
+    if (!adult || mobile.slice(1).some(([, time]) => /vuxensim/iu.test(time))) {
+      throw new Error("Unverified Strömstad adult swimming slot");
+    }
+    const week = parseWeek(mobile.map(([day, time]) => day + " " + time.replace(adult[1], "").trim()));
+    const from = Number(adult[2]) * 60, to = Number(adult[3]) * 60;
+    const monday = week[0]?.[0];
+    if (week.some(value => value?.length !== 1) || !monday || from <= monday.start || to !== monday.end || from >= to) {
+      throw new Error("Conflicting Strömstad adult swim hours");
+    }
+    week[0] = [{ ...monday, end: from }, { start: from, end: to, restricted: true, note: "Vuxensim" }];
+    return { hours: [makeGroup({ label: "Simhall", kind: "swim", poolKind: "lap", poolLength: 25 }, week, source)] };
+  }
   const header = heading($, "^Öppettider$");
   const list = header.closest(".qode-advanced-pricing-list");
   const rows = list.find(".qode-apl-item").toArray().map(node => ({
@@ -4476,7 +4504,24 @@ function parseStromstadSimhall($, _venue, source) {
   return { hours: [makeGroup({ label: "Simhall", kind: "swim", poolKind: "lap", poolLength: 25 }, week, source)] };
 }
 
-function parseStromstadRehab($, _venue, source) {
+function parseStromstadRehab($, venue, source) {
+  if ($("link[rel=canonical]").attr("href") === "https://stromstad-bad.se/rehabbassang") {
+    const heading = $("main h3").filter((_, node) => normal($(node).text()) === "Öppettider:");
+    const proof = $("main h2").filter((_, node) => normal($(node).text()) === "Välkommen till Rehabbassängen!").parent();
+    if (venue.id !== "stromstads-rehabbassang" || $("main h1").length !== 1 ||
+        normal($("main h1").text()) !== "Rehabbassäng" || heading.length !== 1 || proof.length !== 1 ||
+        !lines($, proof.find("p")).some(row =>
+          /^Bassängen är tillgänglig för dig med särskilda behov av vattenträning och rehabilitering[.]/u.test(row))) {
+      throw new Error("Missing admission rules for Strömstads Rehabbassäng");
+    }
+    const rows = stromstadNewWeek($, heading.parent(), "h3 + dl > div", "dt", "dd", 5);
+    const week = parseWeek(rows.map(([day, time]) => day + " " + time));
+    if (week.slice(0, 5).some(day => day?.length !== 1)) throw new Error("Incomplete Strömstad rehab timetable");
+    const restricted = week.map(day => day?.map(value => ({
+      ...value, restricted: true, note: "För dig med behov av vattenträning eller rehabilitering",
+    })) ?? []);
+    return { hours: [makeGroup({ label: "Rehabbassäng", kind: "swim", poolLength: 15 }, restricted, source)] };
+  }
   const region = heading($, "^Välkommen till Rehabbassängen!$").parent();
   const title = region.find("p").filter((_, node) => /^Öppettider:?$/iu.test(normal($(node).text()))).first();
   if (!/behov av vattenträning och rehabilitering/iu.test(normal(region.text()))) {
@@ -20053,6 +20098,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     const schedule = borasTeachingHoliday(hoursCalendar, previousSection, today, checkedAt);
     if (schedule) section.schedules = [...section.schedules.filter(item => item.url !== schedule.url), schedule];
   }
+  if (venue.id === "osterasbadet-utebadet") scopeOsterasFamilyTerrace(section.amenities);
   if (venue.id === "sturebadet") Object.assign(section.amenities, timetable.sturebadetOffers);
   if (venue.id === "rimbo-badhus" && lines(published, published("main li")).some(line =>
     /^Vi har alltid en bana reserverad för motionssim[.]?$/iu.test(line))) {
@@ -20364,6 +20410,14 @@ async function refreshRegisteredVisitPages(section, prior, pages, fetchOfficial,
   }
 }
 
+function scopeOsterasFamilyTerrace(amenities) {
+  // The family terrace has a warm pool. The bubble/massage pool and Relax area
+  // are separately ticketed on another terrace; shared visitor copy proves neither here.
+  for (const key of ["hotTub", "relaxArea"]) {
+    if (amenities[key]?.available === true && !amenities[key].source) amenities[key] = { available: null };
+  }
+}
+
 export async function importRegistered(fetchOfficial, trySource, previous, stamp, today, seed,
   { readHogbyCalendar, readCopperhillInventory, readWellboxSessions, readFrosoSessions, readStenungsbadenSessions } = {}) {
   // Prefer last-published evidence. The verified seed covers venues awaiting their first successful refresh.
@@ -20395,6 +20449,12 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
           const visit = { ...section.visit, notes: section.visit.notes.filter(note => note !== outdatedNote) };
           fallback = { ...fallback, sections: [{ ...section, amenities, visit }] };
         }
+      }
+      if (venue.id === "osterasbadet-utebadet" && fallback?.sections[0]?.id === venue.id) {
+        const [section] = fallback.sections;
+        const amenities = { ...section.amenities };
+        scopeOsterasFamilyTerrace(amenities);
+        fallback = { ...fallback, sections: [{ ...section, amenities }] };
       }
       if (venue.id === "strandangsbadet" && fallback?.sections.length === 1) {
         const [section] = fallback.sections;

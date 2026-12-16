@@ -2,13 +2,16 @@
 import { lines, makeGroup } from "./swedish-timetable.mjs";
 const official = "https://www.stromstad-bad.se/kallbadhus/";
 
-function card($, title) {
+function card($, title, modern) {
   const match = $("h3").filter((_, node) => $(node).text().trim() === title);
-  const scope = match.closest(".q_elements_item_content");
+  const scope = modern ? match.parent() : match.closest(".q_elements_item_content");
   if (match.length !== 1 || scope.length !== 1 || scope.find("h3").length !== 1) {
     throw new Error("Unverified Strömstad Kallbadhus public card: " + title);
   }
-  return lines($,scope.find("p"));
+  if (modern && !scope.closest("section[aria-labelledby='oppettider-priser-rubrik']").length) {
+    throw new Error("Missing Strömstad Kallbadhus hour section");
+  }
+  return lines($, scope.find(modern ? "p,li" : "p"));
 }
 
 function range(rows, label) {
@@ -21,12 +24,16 @@ function range(rows, label) {
 }
 
 export function parseStromstadKallbadhus($, venue, source, today) {
-  if (source.url !== official || $("link[rel=canonical]").attr("href") !== official ||
-      $("h1").length !== 1 || $("h1").text().trim() !== "Kallbadhus" ||
-      !/^Kallbadhus - Strömstads Badanstalt$/u.test($("title").text().trim())) {
+  const canonical = $("link[rel=canonical]").attr("href");
+  const title = $("title").text().trim();
+  const modern = canonical === "https://stromstad-bad.se/kallbadhus" &&
+    title === "Kallbadhus i Strömstad – Strömstads Badanstalt";
+  const legacy = canonical === official && title === "Kallbadhus - Strömstads Badanstalt";
+  if (source.url !== official || (!modern && !legacy) ||
+      $("h1").length !== 1 || $("h1").text().trim() !== "Kallbadhus") {
     throw new Error("Wrong Strömstad Kallbadhus venue page");
   }
-  const summer = card($, "Sommarbad"), winter = card($, "Vinterbad med bastu");
+  const summer = card($, "Sommarbad", modern), winter = card($, "Vinterbad med bastu", modern);
   if (summer.length !== 5 || winter.length !== 7 ||
       !/^Öppet juni\s*[-–]\s*juli\s*[-–]\s*augusti$/iu.test(summer[0]) ||
       !/^Fri entré!$/u.test(summer[4]) ||

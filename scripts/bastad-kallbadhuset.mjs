@@ -2,17 +2,21 @@ import { normal } from "./stockholm.mjs";
 import { addOverride, clockRanges, lines, makeGroup } from "./swedish-timetable.mjs";
 
 export const kallbadhusetHoursUrl = "https://hotelskansen.se/kontakta-oss/oppettider/";
+const privateEventUrl = "https://hotelskansen.se/calendar/stark-genom-klimakteriet-forelasning-med-monika-bjorn/";
+const privateDate = "2027-02-06";
 const clock = String.raw`(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})`;
 const regular = new RegExp("^Externa gäster måndag[-–]fredag " + clock + " samt lördag[-–]söndag " + clock + " i mån av plats[.]?$", "iu");
 const dated = /^(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\s+(december|januari):\s*(.+)$/iu;
 const editionRules = { pause: [13, 14, 15, 16, 17, 18, 19], holiday: [23, 24, 25, 31, 1] };
 
-export function parseBastadKallbadhuset($, venue, source, today, _support, previous) {
+export function parseBastadKallbadhuset($, venue, source, today, support, previous) {
   const title = $("main h3").filter((_, el) => normal($(el).text()) === "KALLBADHUSET");
   if (title.length !== 1 || $("link[rel=canonical]").attr("href") !== kallbadhusetHoursUrl) {
     throw new Error("Missing Båstad Kallbadhuset source identity");
   }
-  const paragraphs = title.nextUntil("h1,h2,h3,h4", "p");
+  const siblings = title.nextUntil("h1,h2,h3,h4");
+  const paragraphs = siblings.filter("p");
+  const nested = siblings.filter("div").find("p");
   const matches = lines($, paragraphs.first()).map(row => regular.exec(row)).filter(Boolean);
   if (matches.length !== 1) throw new Error("Missing public Kallbadhuset opening hours");
   const workdays = clockRanges(matches[0][1]), weekend = clockRanges(matches[0][2]);
@@ -29,7 +33,9 @@ export function parseBastadKallbadhuset($, venue, source, today, _support, previ
     // This reviewed edition is dated by the source metadata and exact December 2026 calendar.
     // Unknown future editions fail closed rather than treating a repeat of these rows as annual.
     if (!edition || edition[1] !== "2026" || p.length !== 1 ||
-      head === "Jul och nyår:" && !rows.some(row => /gäller för externa gäster, inte övernattande hotellgäster/iu.test(row))) {
+      head === "Jul och nyår:" && !rows.some(row =>
+        /gäller för externa gäster, inte övernattande hotellgäster/iu.test(row) ||
+        /^Ovanstående tider gäller för gäster som besöker oss över dagen[.]$/iu.test(row))) {
       if (today > "2027-01-01" && edition?.[1] === "2026") continue;
       throw new Error("Unverified Kallbadhuset holiday edition");
     }
@@ -49,6 +55,34 @@ export function parseBastadKallbadhuset($, venue, source, today, _support, previ
       }
     }
     if (found.size !== days.length) throw new Error("Incomplete Kallbadhuset holiday schedule");
+  }
+  if (today <= privateDate) {
+    const privateRows = paragraphs.add(nested).filter((_, node) =>
+      $(node).find("strong").toArray().some(el => normal($(el).text()) === "6 februari:"));
+    if (privateRows.length) {
+      const row = privateRows.first();
+      const links = row.find("a[href]").toArray().map(node =>
+        String($(node).attr("href")).split("?")[0]);
+      const proof = lines($, row).find(line =>
+        /^6 februari: Abonnerat 11[.]00[–-]12[.]30 med anledning av .Ett salt dopp. med Monika Björn,/u.test(line));
+      const eventProof = support?.("link[rel=canonical]").attr("href") === privateEventUrl &&
+        lines(support, support("main p")).some(line => /\b5 februari 2027\b/u.test(line)) &&
+        lines(support, support("main h2, main h3, main h4, main p")).some(line =>
+          /^LÖRDAG 6 FEBRUARI [–-] ETT SALT VINTERDOPP$/iu.test(line));
+      if (privateRows.length !== 1 || !proof || !links.includes(privateEventUrl)) {
+        throw new Error("Unverified dated Kallbadhuset reservation");
+      }
+      if (!eventProof || weekend[0].start >= 660 || weekend[0].end <= 750) {
+        if (previous?.exceptions?.some(row => row.from === privateDate && row.to === privateDate &&
+          row.label === group.label && row.kind === group.kind && row.intervals?.length === 2)) {
+          throw new Error("Could not reverify dated Kallbadhuset reservation");
+        }
+        exceptions.push({ from: privateDate, to: privateDate, label: group.label, kind: group.kind, unconfirmed: true });
+      } else {
+        addOverride(exceptions, group, privateDate,
+          [{ start: weekend[0].start, end: 660 }, { start: 750, end: weekend[0].end }]);
+      }
+    }
   }
   if (previous?.exceptions?.some(old => old.to >= today && !exceptions.some(row => row.from === old.from))) {
     throw new Error("Could not reverify current Kallbadhuset holiday hours");

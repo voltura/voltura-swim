@@ -6045,10 +6045,13 @@
       "url": "https://www.stromstad-bad.se/simhall/",
       "title": "Priser och badentré",
       "prices": true,
-      "heading": "Prislista:",
-      "rows": ".qode-apl-item-top",
-      "audienceHeading": "h3.qode-apl-title",
-      "priceRows": " – Engångsbad \\d+ kr$"
+      "selector": "html:has(head link[rel=canonical][href='https://stromstad-bad.se/simhall']) main section[aria-labelledby='prislista-rubrik']",
+      "heading": "Prislista",
+      "rows": "dl > div:has(>dt:contains('Engångsbad'))",
+      "audienceHeading": "h3",
+      "priceRows": "^Vuxen \\(20\\+\\) – Engångsbad \\d+ kr$",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true
     }
   ],
   "stromstads-rehabbassang": [
