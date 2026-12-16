@@ -27,3 +27,14 @@ test("The credited Eddahallen exterior goes in the gallery without changing the 
   assert.equal(added.cover,false);
   assert.equal(added.license.name,"CC BY-SA 3.0");
 });
+
+test("Halmstad adds three exact pool photos without changing either previous photo or cover", () => {
+  const id = "halmstad-arena-bad";
+  const old = [{url:"https://example.test/halmstad-cover.jpg",cover:true},{url:"https://example.test/existing.jpg",cover:false}];
+  const item = {id,name:"Halmstad Arena Bad",sections:[{id,photos:old}]};
+  assert.equal(applyReviewedPhotos([item],photos),3);
+  assert.deepEqual(item.sections[0].photos.slice(0,2),old);
+  assert.equal(facilityThumbnails([item]).get(id)?.url,old[0].url);
+  assert.deepEqual(gallery(item).filter(x=>x.publisher==="Halmstad Arena / Halmstads kommun").map(x=>x.caption),
+    ["Äventyrsbassängen","Undervisningsbassängen","Hoppbassängen"]);
+});

@@ -1,4 +1,27 @@
 {
+  "halmstad-arena-bad": [
+    {
+      "url": "https://www.halmstadarena.se/images/18.1c60d2fe16007b0dceb375b2/1621971208968/halmstad-arena-bad-badfakta-aventyr-faq.jpg",
+      "source": "https://www.halmstadarena.se/bad/fakta-om-badet.html",
+      "publisher": "Halmstad Arena / Halmstads kommun",
+      "caption": "Äventyrsbassängen",
+      "cover": false
+    },
+    {
+      "url": "https://www.halmstadarena.se/images/18.1c60d2fe16007b0dceb37610/1621971209197/halmstad-arena-bad-aktivitetsbassang-faq.jpg",
+      "source": "https://www.halmstadarena.se/bad/fakta-om-badet.html",
+      "publisher": "Halmstad Arena / Halmstads kommun",
+      "caption": "Undervisningsbassängen",
+      "cover": false
+    },
+    {
+      "url": "https://www.halmstadarena.se/images/18.1c60d2fe16007b0dceb378b0/1621971209602/halmstad-arena-bad-hoppbassang-faq.jpg",
+      "source": "https://www.halmstadarena.se/bad/fakta-om-badet.html",
+      "publisher": "Halmstad Arena / Halmstads kommun",
+      "caption": "Hoppbassängen",
+      "cover": false
+    }
+  ],
   "eddahallen": [
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Eddahallen_skelleftea.jpg",
