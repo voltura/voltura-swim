@@ -7762,13 +7762,19 @@ function trelleborgAdventureWindows(rows, header, day, ranges) {
   return ordinary;
 }
 
-function parseTrelleborgBadhus($, _venue, source, today) {
+function parseTrelleborgBadhus($, venue, source, today) {
   const region = heading($, "^Ordinarie öppettider").closest(".c-card");
   if (!region.length) throw new Error("Missing Trelleborg badhus timetable");
   const lapWeek = emptyWeek(), leisureWeek = emptyWeek(), warmWeek = emptyWeek(), entryWeek = emptyWeek();
   const ranges = row => clockRanges(fullClock(row.replace(/klockan(?=\d)/giu, "klockan ").replace(/\.$/u, "").replace(/, (?=klockan)/giu, " ")));
-  for (const accordion of region.find(".c-accordion__button").toArray()) {
-    const header = normal($(accordion).find(".c-accordion__button-column").text());
+  const legacy = region.find(".c-accordion__button");
+  const modern = !legacy.length && venue.id === "trelleborgs-badhus" &&
+    $("link[rel=canonical]").attr("href") === source.url &&
+    normal($("main h1").text()) === "Trelleborgs badhus";
+  const ordinaryRows = modern ? region.find("details > summary.c-accordion__item__heading") : legacy;
+  if (modern && (region.length !== 1 || ordinaryRows.length !== 7)) throw new Error("Missing ordinary Trelleborg rows");
+  for (const accordion of ordinaryRows.toArray()) {
+    const header = normal($(accordion).find(modern ? ".c-accordion__item__heading-item" : ".c-accordion__button-column").text());
     const day = weekdays.indexOf(header.match(weekdayStart)?.[0].toLowerCase());
     if (day < 0) continue;
     const windows = ranges(header);
@@ -7806,6 +7812,76 @@ function parseTrelleborgBadhus($, _venue, source, today) {
       hours.forEach(group => addOverride(exceptions, group, date, []));
       notices.push({ from: date, to: date, text: message, url: source.url });
     }
+  }
+  const christmas = modern && year === 2026 && heading($, "^Öppettider under julen$").closest(".c-card");
+  if (christmas?.length && today <= "2027-01-01") {
+    const dated = new Set();
+    const leaveUnknown = (group, day) => exceptions.push({ from: day, to: day,
+      label: group.label, kind: group.kind, unconfirmed: true });
+    for (const summary of christmas.find("details > summary.c-accordion__item__heading").toArray()) {
+      const header = normal($(summary).text());
+      const rows = lines($, $(summary).next(".c-accordion__item__content").find("p,li").filter((_, node) =>
+        !$(node).find("p,li").length));
+      if (/^Julafton[–-]Juldagen stängt$/iu.test(header)) {
+        for (const day of ["2026-12-24", "2026-12-25"]) {
+          if (dated.has(day)) throw new Error("Repeated Trelleborg Christmas date");
+          dated.add(day);
+          if (day >= today) hours.forEach(group => addOverride(exceptions, group, day, []));
+        }
+        continue;
+      }
+      const match = /^(\p{L}+) (\d{1,2}) (december|januari)(?:, (.*))?$/iu.exec(header);
+      const day = match && dateOf(match[2] + " " + match[3], today, match[3] === "januari" ? 2027 : 2026);
+      if (!day || day < "2026-12-17" || day > "2027-01-01" || dated.has(day) ||
+          weekdays[weekday(day)] !== match[1].toLowerCase()) throw new Error("Invalid Trelleborg Christmas date");
+      dated.add(day);
+      if (day < today) continue;
+      if (/^stängt$/iu.test(match[4] ?? "")) {
+        hours.forEach(group => addOverride(exceptions, group, day, []));
+        continue;
+      }
+      const cutoff = [match[4], ...rows].filter(Boolean).map(row =>
+        /^Kassan stänger kl[.]? (\d{1,2})[.:](\d{2})$/iu.exec(row)).filter(Boolean);
+      if (cutoff.length === 1) notices.push({ from: day, to: day, url: source.url,
+        text: "Kassan stänger kl. " + cutoff[0][1] + "." + cutoff[0][2] + "." });
+      // The holiday board publishes only the cashier cutoff, not when entry starts.
+      leaveUnknown(hours[3], day);
+      const lap = rows.filter(row => /^Motionssim kl[.]? /iu.test(row));
+      const adventure = rows.filter(row => /^Äventyrsbad (?:kl[.]? )?/iu.test(row));
+      if (lap.length === 1 && ranges(lap[0])?.length === 1) addOverride(exceptions, hours[0], day, ranges(lap[0]));
+      else leaveUnknown(hours[0], day);
+      if (adventure.length === 1 && ranges(adventure[0])?.length === 1) {
+        const [interval] = ranges(adventure[0]);
+        const note = adventure[0].match(/\(([^()]+)\)/u)?.[1];
+        const gate = note?.match(/^(?:vuxenkväll|familjekväll) efter kl[.] (\d{1,2})[.:](\d{2})/iu);
+        const split = gate && minutes(gate[1], gate[2]);
+        if (note && (!(split > interval.start && split < interval.end) || !/18\+|1 vuxen\/3 barn/iu.test(note))) {
+          leaveUnknown(hours[1], day);
+        } else {
+          const values = note ? [{ ...interval, end: split }, { start: split, end: interval.end,
+            ...(/^vuxenkväll/iu.test(note) && { restricted: true }), note: normal(note) }] : [interval];
+          addOverride(exceptions, hours[1], day, values);
+        }
+      } else leaveUnknown(hours[1], day);
+      const warmStart = rows.findIndex(row => /^Rehabbassängen \(varmvattenbassängen\):$/iu.test(row));
+      const warm = warmStart >= 0 ? rows.slice(warmStart + 1).filter(row => /^kl[.]? /iu.test(row) && /\b\d[.:]\d{1,2}\s*m\b/iu.test(row)) : [];
+      const restrictions = warm.filter(row => /endast vuxna/iu.test(row));
+      const adult = restrictions.length === 1 &&
+        /efter kl[.]? (\d{1,2})(?:[.:](\d{2}))? endast vuxna, 18\s*\+/iu.exec(restrictions[0]);
+      const after = adult && minutes(adult[1], adult[2]);
+      const windows = warm.flatMap(row => {
+        const [range] = ranges(row) ?? [];
+        if (!range || (restrictions.length && !Number.isFinite(after))) return [];
+        const flag = { restricted: true, note: "18-årsgräns" };
+        if (!adult || range.end <= after) return [range];
+        if (range.start >= after) return [{ ...range, ...flag }];
+        return [{ ...range, end: after }, { start: after, end: range.end, ...flag }];
+      }).sort((a, b) => a.start - b.start);
+      if (windows.length >= warm.length && warm.length && windows.every((item, index) =>
+        !index || item.start >= windows[index - 1].end)) addOverride(exceptions, hours[2], day, windows);
+      else leaveUnknown(hours[2], day);
+    }
+    if (christmas.length !== 1 || dated.size !== 16) throw new Error("Incomplete Trelleborg Christmas edition");
   }
   return { hours, exceptions, notices };
 }
@@ -18346,13 +18422,59 @@ function parseVingakerSwim($, venue, source, today) {
   return { hours: [makeGroup(venue.groups[0], week, source)] };
 }
 
-export function parseFagerstaHours($, _venue, source, today) {
+export function parseFagerstaHours($, venue, source, today) {
   const fall = $("main h2, main h3").filter((_, node) => /^Höstens öppettider från /iu.test(normal($(node).text())));
   const candidate = $("main table").filter((_, node) => $(node).find("tr").first().children().toArray()
     .some(cell => /^Simhallen$/iu.test(normal($(cell).text())))).first();
   const table = fall.length ? fall.next("table") : candidate;
   let validity = {};
-  if (fall.length) {
+  let christmas;
+  if (venue.id === "fagerstahallen" && fall.length === 1 &&
+      /^Höstens öppettider från 2 september\s*[–-]\s*20 december$/iu.test(normal(fall.text()))) {
+    const title = $("main h2, main h3").filter((_, node) =>
+      /^Jul öppettider [–-] 21 december till 10 januari$/iu.test(normal($(node).text())));
+    const festiveTable = title.nextUntil("h2,h3", "table");
+    const reviewed = $("meta[name='rek:moddate']").attr("content")?.slice(0, 10);
+    if ($("link[rel=canonical]").attr("href") !== source.url ||
+        normal($("main h1").text()) !== "Öppettider och kontakt Fagerstahallen" ||
+        !/^2026-12-\d{2}$/u.test(reviewed ?? "") || title.length !== 1 || festiveTable.length !== 1 ||
+        !lines($, festiveTable.find("tr td:first-child")).some(line => /^Nyårsdagen 1\/1 [–-] 27$/u.test(line))) {
+      throw new Error("Unclear Fagerstahallen Christmas swimming edition");
+    }
+    if (today > "2027-01-10") return { hours: [], autumnEditionExpired: true };
+    const cols = festiveTable.find("tr").first().children("th,td");
+    const swim = cols.toArray().findIndex(col => normal($(col).text()) === "Simhallen");
+    if (swim < 1) throw new Error("Missing Fagerstahallen Christmas swim column");
+    const dates = new Set(), exceptions = [];
+    for (const row of festiveTable.find("tr").toArray().slice(1)) {
+      const cells = $(row).children("th,td");
+      const label = lines($, cells.first()).join(" ");
+      const parts = /^(\p{L}+)\s*(\d{1,2})\/(12|1)(?: [–-] 27)?$/u.exec(label);
+      const day = parts && dateOf(parts[2] + "/" + parts[3], today, parts[3] === "12" ? 2026 : 2027);
+      if (!day || day < "2026-12-21" || day > "2027-01-10" || dates.has(day)) {
+        throw new Error("Invalid Fagerstahallen Christmas date");
+      }
+      const specialDays = { "2026-12-24": "julafton", "2026-12-25": "juldagen",
+        "2026-12-31": "nyårsafton", "2027-01-01": "nyårsdagen" };
+      if (parts[1].toLowerCase() !== (specialDays[day] ?? weekdays[weekday(day)])) {
+        throw new Error("Conflicting Fagerstahallen Christmas date");
+      }
+      const text = lines($, cells.eq(swim));
+      const intervals = text.length === 1 && clockRanges(text[0]);
+      if (!intervals || intervals.length !== (specialDays[day] ? 0 : 1)) {
+        throw new Error("Unrecognized Fagerstahallen Christmas swim hours");
+      }
+      dates.add(day);
+      if (day >= today) {
+        addOverride(exceptions, { label: "Allmänt bad", kind: "swim" }, day, intervals);
+        if (!intervals.length) addOverride(exceptions, { label: "Motionssim", kind: "swim" }, day, []);
+        else exceptions.push({ from: day, to: day, label: "Motionssim", kind: "swim", unconfirmed: true });
+      }
+    }
+    if (dates.size !== 21) throw new Error("Incomplete Fagerstahallen Christmas timetable");
+    christmas = exceptions;
+    validity = { validFrom: "2026-09-02", validTo: "2026-12-20" };
+  } else if (fall.length) {
     const dateText = /^Höstens öppettider från (\d{1,2} \p{L}+)(?: (20\d{2}))?$/iu.exec(normal(fall.text()));
     const published = $("meta[name='rek:moddate']").attr("content")?.slice(0, 10);
     const season = $("main h2, main h3").toArray().flatMap(node =>
@@ -18389,7 +18511,7 @@ export function parseFagerstaHours($, _venue, source, today) {
   return { hours: [
     makeGroup({ label: "Allmänt bad", kind: "swim" }, regular, source),
     makeGroup({ label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 }, lap, source),
-  ].map(group => ({ ...group, ...validity })) };
+  ].map(group => ({ ...group, ...validity })), ...(christmas && { exceptions: christmas }) };
 }
 
 function parseBergPoolHours($, venue, source, today) {
@@ -20596,7 +20718,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const { closure: _closure, ...section } = fallback.sections[0];
         fallback = { ...fallback, sections: [section] };
       }
-      if (fallback && ["karlsrobadet", "skepparholmen-nacka-spa", "brosarps-gastgifveri-spa", "froso-park-spa", "sundstabadet", "pepparrotsbadet", "steam-hotel-voltage-lounge", "farna-herrgard-spa", "hallstavik-badhus", "hallstavik-utomhusbad", "gustavsbergsbadet", "blommenhof-skogens-ro", "marholmen-spa", "hamnbadet-jubileumsparken", "forshallen", "arena-alvhogsborg", "parydsbadet", "selma-city-spa-stockholm", "paloma-pool-club-spa", "holjebadet", "orkelljunga-simhall", "arken-art-garden-spa", "vann-spa", "ojeby-simhall", "rimbo-badhus"].includes(venue.id)) {
+      if (fallback && ["karlsrobadet", "skepparholmen-nacka-spa", "brosarps-gastgifveri-spa", "elisefarm-spa", "froso-park-spa", "sundstabadet", "pepparrotsbadet", "steam-hotel-voltage-lounge", "farna-herrgard-spa", "hallstavik-badhus", "hallstavik-utomhusbad", "gustavsbergsbadet", "blommenhof-skogens-ro", "marholmen-spa", "hamnbadet-jubileumsparken", "forshallen", "arena-alvhogsborg", "parydsbadet", "selma-city-spa-stockholm", "paloma-pool-club-spa", "holjebadet", "orkelljunga-simhall", "arken-art-garden-spa", "vann-spa", "ojeby-simhall", "rimbo-badhus"].includes(venue.id)) {
         const section = fallback.sections[0];
         const expired = venue.visitPages?.filter(page => page.validTo && page.validTo < today) ?? [];
         if (section.visit && expired.length) {

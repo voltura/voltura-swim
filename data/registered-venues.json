@@ -69000,6 +69000,16 @@
     "spaAmenityPages": [
       {
         "url": "https://www.gastis.se/spa",
+        "selector": "html:has(head link[rel=canonical][href='https://www.gastis.se/spa']) #comp-lcji52k0 p",
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "(?:^|\\|\\s*)Barn under 4 år får inte vistas på vårt spa(?=\\s*(?:\\||$))"
+        }
+      },
+      {
+        "url": "https://www.gastis.se/spa",
         "keys": [
           "sauna",
           "hotTub",
@@ -71030,6 +71040,22 @@
   },
   {
     "id": "elisefarm-spa",
+    "visitPages": [
+      {
+        "url": "https://elisefarm.se/skollov/",
+        "title": "Jullovsdagspa på utvalda datum",
+        "selector": "html:has(head link[rel=canonical][href='https://elisefarm.se/skollov/']) .et_pb_toggle:has(>h5:contains('Jullov 2026/2027')) .et_pb_toggle_content p",
+        "requiredText": "^28 December 2026 [–-] 8 Januari 2027$",
+        "validTo": "2027-01-08",
+        "rules": [
+          {
+            "selector": "html:has(head link[rel=canonical][href='https://elisefarm.se/skollov/']) .et_pb_promo_description:has(>h2:contains('Dagspa under Skollov')):has(p:contains('från kl. 08.30 till 11.30 under utvalda datum')):has(p:contains('Här kan ungdomar i vuxet sällskap')) > div > p",
+            "pattern": "^Vuxen 395:- \\| Ungdom \\(10-15 år\\) 250:-$",
+            "text": "Förbokat dagspa på utvalda dagar 28 december 2026–8 januari 2027 kl. 08.30–11.30. Vuxna 395 kr, ungdomar 10–15 år i vuxet sällskap 250 kr."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://elisefarm.se/spa/",
@@ -72161,7 +72187,20 @@
   },
   {
     "id": "hotel-1622-spa",
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://book.hotel1622.se/sv/extras/21a6925c-fc91-48d1-b0cb-60254ab494a0",
+        "title": "Dagspa utan måltid och övernattning",
+        "selector": "html:has(head link[rel=canonical][href='https://book.hotel1622.se/sv/extras/21a6925c-fc91-48d1-b0cb-60254ab494a0']) h1",
+        "requiredText": "^DAY SPA // LATE SPA$",
+        "rules": [
+          {
+            "selector": "html:has(head link[rel=canonical][href='https://book.hotel1622.se/sv/extras/21a6925c-fc91-48d1-b0cb-60254ab494a0']) div:has(>h1:contains('DAY SPA // LATE SPA'))",
+            "pattern": "^DAY SPA // LATE SPA\\s*För er som bara önskar ett par sköna timmar i vårt spa men inte vill spendera natten[.] Lägg gärna till något gott att äta innan eller efter ert spabesök \\(bokas separat\\)[.] Sök i kalendern för pris och tillgänglighet \\(fr[.] 395 SEK\\)[.]$",
+            "text": "Förbokad spaentré utan måltid och övernattning från 395 kr. Se bokningskalendern för aktuella tider och pris."
+          }
+        ]
+      }, {
       "url": "https://www.hotel1622.se/sv/dagspa",
       "title": "Priser för dagspa med måltid",
       "selector": "h1",
@@ -76071,6 +76110,16 @@
   {
     "id": "smygehus-havsbad-spa",
     "spaAmenityPages": [
+      {
+        "url": "https://smygehushavsbad.se/spa-relax/",
+        "selector": "html:has(head link[rel=canonical][href='https://smygehushavsbad.se/spa-relax/']) p:contains('Av hygien- och säkerhetsskäl är blöjbarn')",
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "^Av hygien- och säkerhetsskäl är blöjbarn inte tillåtna i våra pooler, detta gäller även vid användning av badblöja[.]$"
+        }
+      },
       {
         "url": "https://smygehushavsbad.se/nyheter/ny-snacksmeny/",
         "selector": "p:contains('Beställ enkelt i matsalen, baren eller i spabaren')",

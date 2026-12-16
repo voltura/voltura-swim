@@ -45,3 +45,29 @@ test("Mossbylund's outdoor gym source refreshes the filter and survives a downlo
     () => { throw new Error("offline"); }, trySource, "2026-12-16T12:00:00Z");
   assert.deepEqual(retained.gym, result.gym);
 });
+
+test("Brösarp and Smygehus reject babysim only on explicit operator restrictions", async () => {
+  const cases = [
+    ["brosarps-gastgifveri-spa", "<div id='comp-lcji52k0'><p>Barn under 4 år får inte vistas på vårt spa</p></div>"],
+    ["smygehus-havsbad-spa", "<p>Av hygien- och säkerhetsskäl är blöjbarn inte tillåtna i våra pooler, detta gäller även vid användning av badblöja.</p>"],
+  ];
+  for (const [id, body] of cases) {
+    const spa = venue(id);
+    const rule = spa.spaAmenityPages.find(page => page.keys.includes("babysim"));
+    const html = '<link rel="canonical" href="' + rule.url + '"><main>' + body + '</main>';
+    const section = { amenities: { babysim: { available: null } }, sources: { facts: { checkedAt } } };
+    const read = async (raw, prior) => refreshSpaAmenities(section, prior, { ...spa, spaAmenityPages: [rule] },
+      async () => {
+        if (!raw) throw Error("offline");
+        return raw;
+      }, trySource, checkedAt);
+    const answer = await read(html);
+    assert.deepEqual(answer.babysim, { available: false, source: { url: rule.url, checkedAt } });
+    const changed = html.replace("får inte vistas", "får vistas").replace("är blöjbarn inte tillåtna", "är blöjbarn tillåtna");
+    const result = await read(changed, { amenities: answer });
+    assert.notEqual(result.babysim?.available, false);
+    assert.deepEqual((await read(html.replace(rule.url, "https://example.test/"), { amenities: answer })).babysim,
+      answer.babysim);
+    assert.deepEqual((await read(undefined, { amenities: answer })).babysim, answer.babysim);
+  }
+});
