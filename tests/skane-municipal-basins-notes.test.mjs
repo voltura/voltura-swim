@@ -25,7 +25,7 @@ const get = (snapshot, id) => snapshot.facilities.find(f => f.id === id).section
 
 async function replay(previous, bodies) {
   const sources = new Map([
-    [oxie.hoursUrl, "<main><h2>Ordinarie öppettider</h2><p>Måndag-söndag: 09.00-20.00</p><h2>Avvikande öppettider</h2><p>Stängt: Julafton.</p><p>60 minuter innan stängning: kassan stänger.</p><p>30 minuter innan stängning: bassänger stänger.</p></main>"],
+    [oxie.hoursUrl, "<main><h2>Ordinarie öppettider</h2><p>Måndag-söndag: 09.00-20.00</p><p>Följande öppettider gäller 1 januari–31 maj och 1 september–31 december.</p><h2>Avvikande öppettider</h2><p>Stängt: Julafton.</p><p>60 minuter innan stängning: kassan stänger.</p><p>30 minuter innan stängning: bassänger stänger.</p></main>"],
     [oxie.url, "<main><p>Under vissa tider används två av fyra banor i stora bassängen för skolsim.</p></main>"],
     [malmo.url, "<main><p>Motionssim för privatpersoner mellan klockan 09.00–13.00 på vardagar. Receptionen stänger klockan 12.30.</p></main>"],
     ...opt.map(({ url }, i) => [url, bodies[i]]),
