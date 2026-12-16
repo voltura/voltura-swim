@@ -17900,7 +17900,13 @@ function parseGustavsvikCalendar($, _venue, source, today) {
   const maintenance = /håller Lost City, motionsbadet och Relaxen stängt för ett större underhållsarbete/iu.test(page);
   let to = today;
   while (closedDates.get(to) === hours.length) to = addDays(to, 1);
-  const closure = maintenance && to > today ? {
+  // The earlier calendar stops at December 31, not at a published reopening.
+  // Only the exact ongoing 2026/27 edition may extend the swimming closure.
+  const winterNotice = /Från 1 september till början av 2027 håller Lost City, motionsbadet och Relaxen stängt för ett större underhållsarbete[.]/iu.test(page) &&
+    /Vi planerar att öppna igen i början av 2027[.] Ett mer exakt öppningsdatum meddelas längre fram[.]/iu.test(page);
+  const closure = winterNotice && today >= "2026-09-01" ? {
+    from: "2026-09-01", text: "Stängt för planerat underhåll. Öppningsdatum meddelas senare.", url: source.url,
+  } : maintenance && to > today ? {
     from: today, to: addDays(to, -1), text: "Stängt för planerat underhåll", url: source.url,
   } : undefined;
   return { hours, exceptions, closure };
