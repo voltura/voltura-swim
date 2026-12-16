@@ -13,6 +13,7 @@ import { torvallaHoursUrl, torvallaWinterHours } from "./torvalla-winter-hours.m
 import { kalixHoliday } from "./kalix-holiday-hours.mjs";
 import { sysslebacksHoliday } from "./sysslebacks-holiday.mjs";
 import { osterasChristmas } from "./osteras-christmas.mjs";
+import { malaWinterEdition, malaWinterStatusRequired } from "./mala-winter-edition.mjs";
 import { vaggerydWinterEdition } from "./vaggeryd-winter-edition.mjs";
 import { weekdays, weekdayStart, months, bookingHidden, minutes, clockRanges, dateOf, lines, heading, addOverride, combineSwimWindows, weeklyCell, publicHolidays, emptyWeek, makeGroup, poolHoursWithin, fullClock, isoWeekStart, eslovClock } from "./swedish-timetable.mjs";
 import { parseSeason, parseSatraBrunnSwim, parseSpaDayHours, martenslundPensionerId, removeObsoleteMartenslundHours, parseMoraHotelSpa, parseHallstabergetSpa, parseStrawberrySpaHours, parseArlandaPool, parseElementsSundsvall, parseSanktJorgenPoolClub, parseVanaSpa, parseElementsGoteborg, parseHotelSkansenSpa, parseElementsUmea, parseElementsStockholm, parseRonnebyGardenSpa } from "./swedish-spa-season.mjs";
@@ -20482,6 +20483,7 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
     },
     statusRequired: venue.format === "horbyIndoor" ? horbyHolidayStatusRequired(today)
       : venue.format === orkelljungaFormat ? orkelljungaHolidayRelevant(today)
+      : venue.format === "malaHours" ? malaWinterStatusRequired(today)
       : Boolean(venue.exceptionsUrl) && !["datedArenaSkovde", "tanumHorisontHours", "datedUlricehamnSimhall", "bjurholmHours"].includes(venue.format),
     ...((timetable.reservationOnly ?? venue.reservationOnly) && { reservationOnly: true }),
     ...(venue.memberSwimming && { memberSwimming: true }),
@@ -20594,6 +20596,7 @@ function registeredExceptions(venue, html, today, hours, admissionLead, checkedA
   if (venue.format === "bjurholmHours" && hours.length) return bjurholmChristmas(venue, html, today, hours, previous);
   if (venue.id === "navet-umea") return navetWinterHours(venue, html, today, hours, opening);
   if (venue.format === "radahallenWeek") return radahallenHolidayHours(html, today, hours);
+  if (venue.format === "malaHours") return malaWinterEdition(venue, html, today, hours);
   if (venue.format === "borgholmHours") return borgholmNotices(venue, html);
   if (venue.format === "gnestaSwim") return gnestaHolidaySwim(html, today, hours);
   if (venue.format === "hudikSwim") return hudikChristmas(venue, html, today, hours);
