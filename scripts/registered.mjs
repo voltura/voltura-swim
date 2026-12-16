@@ -6473,7 +6473,7 @@ function parseAquasundOpenSwim($, _venue, source) {
   return { hours: [makeGroup({ label: "Öppet bad", kind: "swim", poolKind: "teaching" }, week, source)] };
 }
 
-function parseMalmoHours($, _venue, source, today) {
+function parseMalmoHours($, venue, source, today) {
   const section = $("main h2").filter((_, node) => /^ordinarie öppettider$/iu.test(normal($(node).text()))).first();
   const week = parseWeek(lines($, section.nextUntil("h2,h3", "p")));
   const page = normal($("main").text());
@@ -6496,6 +6496,9 @@ function parseMalmoHours($, _venue, source, today) {
   const additionalDate = allPublic?.match(/\bröda dagar och (\d{1,2} \p{L}+)/iu)?.[1];
   const maintenanceWeeks = page.match(/vecka (\d{1,2}) och (\d{1,2}) varje år är hela anläggningen stängd/iu);
   const maintenanceDates = page.match(/hela anläggningen håller stängt under perioden (\d{1,2} \p{L}+)\s*[-–]\s*(\d{1,2} \p{L}+)/iu);
+  const oxie = venue.id === "oxievangsbadet";
+  if (oxie && !/Följande öppettider gäller 1 januari\s*[-–]\s*31 maj och 1 september\s*[-–]\s*31 december\./u.test(page))
+    throw new Error("Missing Oxievångsbadet regular-hours edition dates");
   const apply = (date, windows, exceptions) => hours.forEach((group, i) => addOverride(exceptions, group, date, shorten(windows, specs[i][1])));
   const exceptions = [];
   const thisYear = Number(today.slice(0, 4));
@@ -6517,6 +6520,24 @@ function parseMalmoHours($, _venue, source, today) {
     const from = maintenanceWeeks ? addDays(firstMonday, (Number(maintenanceWeeks[1]) - 1) * 7) : maintenanceDates && dateOf(maintenanceDates[1], today, year);
     const to = maintenanceWeeks ? addDays(firstMonday, Number(maintenanceWeeks[2]) * 7 - 1) : maintenanceDates && dateOf(maintenanceDates[2], today, year);
     if (from && to && from <= to) for (const group of hours) exceptions.push({ from, to, label: group.label, kind: group.kind, intervals: [] });
+    if (oxie) {
+      // Only remove the unproven regular fallback. Published summer holidays
+      // and the dated maintenance closure still take precedence over a gap.
+      for (const { label, kind } of hours) {
+        const published = exceptions.filter(e => e.kind === kind && e.label === label);
+        let gap;
+        for (let date = `${year}-06-01`; date <= `${year}-08-31`; date = addDays(date, 1)) {
+          if (published.some(e => e.from <= date && date <= e.to)) {
+            gap = undefined;
+          } else if (gap) {
+            gap.to = date;
+          } else {
+            gap = { from: date, to: date, kind, label, unconfirmed: true };
+            exceptions.push(gap);
+          }
+        }
+      }
+    }
   }
   return { hours, exceptions: exceptions.filter(entry => entry.to >= today) };
 }

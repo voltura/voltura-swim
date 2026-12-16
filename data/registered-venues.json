@@ -15658,6 +15658,15 @@
     "id": "hylliebadet",
     "visitPages": [
       {
+        "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Besoka-Hylliebadet/Medlemskap-for-unga-12-17-ar.html",
+        "title": "Medlemskap för unga utan vuxet sällskap",
+        "rules": [{
+          "selector": "main p",
+          "pattern": "Du som är 12[–-]17 år måste vara registrerad medlem för att bada på Hylliebadet utan vuxet sällskap[.] Du måste också vara simkunnig[.]",
+          "text": "Unga 12–17 år måste vara registrerade medlemmar och simkunniga för att bada utan vuxet sällskap."
+        }]
+      },
+      {
         "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Besoka-Hylliebadet/Tillganglighet-pa-Hylliebadet/Hjalpmedel-pa-Hylliebadet.html",
         "title": "Badliftar på Hylliebadet",
         "rules": [
@@ -15848,6 +15857,15 @@
       "valueOnly": true
     },
     "visitPages": [
+      {
+        "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Besok-Oxievangsbadet/Medlemskap-for-unga-12-17-ar.html",
+        "title": "Medlemskap för unga utan vuxet sällskap",
+        "rules": [{
+          "selector": "main p",
+          "pattern": "Du som är 12[–-]17 år måste vara registrerad medlem för att bada på Oxievångsbadet utan vuxet sällskap[.] Du måste också vara simkunnig[.]",
+          "text": "Unga 12–17 år måste vara registrerade medlemmar och simkunniga för att bada utan vuxet sällskap."
+        }]
+      },
       {
         "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Besok-Oxievangsbadet/Nar-du-kommer-hit.html",
         "title": "Betalning och hänglås",
