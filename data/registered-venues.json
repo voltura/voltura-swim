@@ -8710,6 +8710,12 @@
   },
   {
     "id": "lycksele-simhall",
+    "amenitiesPages": [{
+      "url": "https://www.lyckselesimhall.se/bra-att-veta-foumlre-ditt-besoumlk.html",
+      "selector": "div.paragraph:has(strong:contains('Servering')) span:contains('På simhallen finns en enklare servering')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^På simhallen finns en enklare servering där du kan köpa varmkorv, toast, fika, godis och glass[.]" }
+    }],
     "visitPages": [
       {
         "title": "Bassängdjup i Lycksele simhall",
@@ -46964,7 +46970,11 @@
       "keys": ["cafe"],
       "evidence": { "cafe": "Inne på poolområdet finns en kiosk som säljer korv med bröd" }
     }],
-    "poolTemperatures": { "prefixes": { "25-metersbassäng": "Poolen förväntas hålla" } },
+    "poolTemperatures": {
+      "prefixes": { "25-metersbassäng": "Poolen förväntas hålla" },
+      "approximate": true,
+      "replaceEqualParsedExact": true
+    },
     "visitPages": [{
       "url": "https://hargeresort.se/poolomrade/",
       "title": "Bastu på Hargebadets poolområde",
