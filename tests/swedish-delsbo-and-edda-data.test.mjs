@@ -5,6 +5,7 @@ import venues from "../data/registered-venues.json" with { type: "json" };
 import photos from "../data/reviewed-photos.json" with { type: "json" };
 import { visitorInfoLines, reviewedAmenityOffers } from "../scripts/visitor-amenities.mjs";
 import { applyReviewedPhotos } from "../scripts/reviewed-photos.mjs";
+import { refreshNamedPoolTemperatures } from "../scripts/registered-pool-details.mjs";
 import { facilityThumbnails, gallery } from "../src/photos.ts";
 
 test("Delsbo's quiet rooms prove a relax area, not separate public spa hours", () => {
@@ -37,4 +38,15 @@ test("Halmstad adds three exact pool photos without changing either previous pho
   assert.equal(facilityThumbnails([item]).get(id)?.url,old[0].url);
   assert.deepEqual(gallery(item).filter(x=>x.publisher==="Halmstad Arena / Halmstads kommun").map(x=>x.caption),
     ["Äventyrsbassängen","Undervisningsbassängen","Hoppbassängen"]);
+});
+
+test("Sannabadet uses the exact park-wide temperature range, with last-good fallback", () => {
+  const venue = venues.find(v=>v.id==="sannabadet"), cfg=venue.poolTemperatures;
+  const section = {pools:structuredClone(venue.pools)};
+  const source = {url:cfg.url,checkedAt:"2026-12-16T12:23:00Z"};
+  refreshNamedPoolTemperatures(section,undefined,cfg,"<main><p>Alla bassänger håller en temperatur på 27-28 grader.</p></main>",source);
+  assert.deepEqual(section.pools.map(p=>p.temperature),[[27,28],[27,28],[27,28]]);
+  const prior=structuredClone(section), offline={pools:structuredClone(venue.pools)};
+  refreshNamedPoolTemperatures(offline,prior,cfg,undefined,{...source,checkedAt:"2026-12-16T13:23:00Z"});
+  assert.deepEqual(offline,prior);
 });

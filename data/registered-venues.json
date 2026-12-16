@@ -47026,6 +47026,10 @@
   },
   {
     "id": "sannabadet",
+    "poolTemperatures": {
+      "url": "https://sannabadet.se/saker-att-g-ra-p-sannabadet",
+      "allPoolsPrefix": "Alla bassänger håller en temperatur på"
+    },
     "amenitiesPage": {
       "url": "https://sannabadet.se/saker-att-g-ra-p-sannabadet",
       "selector": "p:contains('Restaurangen håller öppet')",
