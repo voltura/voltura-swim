@@ -1,3 +1,4 @@
+import { linkedMetropoolenPoster, metropoolenPosterExceptions, verifyMetropoolenPoster } from "./metropoolen-christmas-poster.mjs";
 import { filbornaMultibasinGroups } from "./filborna-multibasin-se.mjs";
 import { ludvikaChristmas } from "./ludvika-holiday-hours.mjs";
 import { ulricehamnChristmas, ulricehamnWinterEvent } from "./ulricehamn-christmas.mjs";
@@ -9870,7 +9871,7 @@ function metropoolenChristmas($, source, today, swim) {
   return exceptions;
 }
 
-function parseAvestaPool($, venue, source, today, _support, previous) {
+function parseAvestaPool($, venue, source, today, poster, previous) {
   const content = $(".page-content-main").first();
   const expected = venue.groups.length === 1 ? weekdays : weekdays.slice(0, 5);
   const rows = content.find("table").toArray().map(table => tableRows($, $(table))
@@ -9893,6 +9894,14 @@ function parseAvestaPool($, venue, source, today, _support, previous) {
   const notices = [];
   const exceptions = [];
   if (venue.id === "metropoolen") {
+    if (linkedMetropoolenPoster($, today)) {
+      if (poster !== true) throw Error("Unverified Metropoolen Christmas poster");
+      return { hours, notices, exceptions: metropoolenPosterExceptions(hours[0], today) };
+    }
+    if (today <= "2027-01-17" && previous?.exceptions.some(row => row.kind === "swim" &&
+      row.label === "Badhuset" && row.from >= "2027-01-07" && row.to <= "2027-01-17" && row.to >= today)) {
+      throw Error("Could not reverify Metropoolen Christmas poster");
+    }
     return {hours, notices, ...retainSwedishChristmas(metropoolenChristmas($, source, today, hours[0]), previous, source, today, "23", hours)};
   }
   if (venue.id === "horndals-badhus") {
@@ -20050,7 +20059,8 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   const decodedFactsPage = facts ? load(facts) : undefined;
   const parsedFactsPage = venue.format === "klippanHours" && !isKlippanHolidayPage(decodedFactsPage, factsUrl)
     ? undefined : decodedFactsPage;
-  const supportingPage = venue.hoursCalendarUrl ? hoursCalendar && load(hoursCalendar)
+  const supportingPage = venue.id === "metropoolen" ? hoursCalendar
+    : venue.hoursCalendarUrl ? hoursCalendar && load(hoursCalendar)
     : ["datedMarieviksbadet", "datedLandbadet", "sjoboIndoor", "datedSjoboOutdoor", "datedEslovOutdoor", "solvikenPool", "datedGoingeSummer", "klippanHours", "datedSunnePark", "datedHasselaSwim", "arbogaWeek", "datedPlasket", "datedLeksandSommarland", "skonvikWarmWeek", "datedBreviksbadet", "kalixSportCity"].includes(venue.format) ? parsedFactsPage : specialHours;
   const missingOptionalHours = venue.hoursOptional && !opening;
   if (!missingOptionalHours && venue.requiredSourceHeading &&
@@ -20786,7 +20796,8 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         const gymUrl = venue.medleyGymUrl && new URL("oppettider/", venue.medleyGymUrl).href;
         const [openingHtml, factsHtml, hoursCalendar, special, eveningHtml, gym] = await Promise.all([opening,
           facts === hours && !serviceGuide ? limepark ? opening.then(pages => pages[0]) : opening : trySource(facts, () => fetchOfficial(facts)),
-          venue.hoursCalendarUrl ? trySource(venue.hoursCalendarUrl, () => fetchOfficial(venue.hoursCalendarUrl)) : undefined,
+          venue.id === "metropoolen" ? opening.then(html => verifyMetropoolenPoster(html, today, fetchOfficial, trySource))
+            : venue.hoursCalendarUrl ? trySource(venue.hoursCalendarUrl, () => fetchOfficial(venue.hoursCalendarUrl)) : undefined,
           venue.exceptionsUrl ? trySource(venue.exceptionsUrl, () => fetchRegisteredExceptions(venue, fetchOfficial)) : undefined,
           venue.format === "elisefarmDaySpa" ? trySource(venue.eveningBookingUrl, () => fetchOfficial(venue.eveningBookingUrl)) : undefined,
           gymUrl ? trySource(gymUrl, async () => {
