@@ -2735,7 +2735,11 @@
       "url": "https://www.hoor.se/uppleva-gora/hoors-bad-och-sportcentrum/simhall-badhus/priser/",
       "title": "Priser och badentré",
       "prices": true,
-      "heading": "Enstaka besök"
+      "selector": ".c-accordion__section:has(.c-accordion__button-column:contains(\"Enstaka besök\")) > .c-accordion__content",
+      "rows": "li",
+      "priceRows": "^(?:Barn 3-17 år|Vuxen från 18 år|Senior och student|Grupp [12]):",
+      "requiredPriceRows": 5,
+      "retainLastGoodOnFailure": true
     }
   ],
   "horndals-badhus": [

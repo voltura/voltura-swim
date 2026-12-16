@@ -27674,12 +27674,14 @@
         "name": "Stora bassängen",
         "kind": "lap",
         "length": 25,
+        "width": 12,
         "lanes": 6
       },
       {
         "name": "Lilla bassängen",
         "kind": "teaching",
-        "length": 10
+        "length": 10,
+        "width": 6
       }
     ],
     "photoSources": [
@@ -70554,6 +70556,30 @@
   },
   {
     "id": "granso-slott-spa",
+    "poolTemperatures": {
+      "url": "https://www.granso.se/spa/",
+      "selector": "html:has(head link[rel=canonical][href='https://www.granso.se/spa/']) main p",
+      "valueOnly": true,
+      "valueBefore": " varma året runt",
+      "prefixes": {
+        "Isländska källor utomhus": "Utanför med havsvy en massagepool samt våra heta isländska källor, "
+      }
+    },
+    "visitPages": [
+      {
+        "url": "https://www.granso.se/bokningsvillkor/",
+        "title": "Bokningsvillkor för dagspa",
+        "selector": "html:has(head link[rel=canonical][href='https://www.granso.se/bokningsvillkor/']) main h2.twoColumns__heading",
+        "requiredText": "^Bokningsvillkor$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^För dagspa ska du ha fyllt 16 år för att besöka oss på egen hand[.] Gäster under 16 år får besöka dagspa i sällskap med någon som har fyllt 18 år under de tider barn är välkomna i spa[.]",
+            "text": "Dagspa: Du måste ha fyllt 16 år för att komma själv. Yngre gäster behöver sällskap av någon som fyllt 18 år och får komma under spaets barntider."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://www.granso.se/spa/infor-din-spaupplevelse/",

@@ -1,11 +1,78 @@
 import { load } from "cheerio";
 import { addDays, weekday } from "../src/availability.ts";
-import { minutes, weekdays } from "./swedish-timetable.mjs";
+import { clockRanges, combineSwimWindows, dateOf, minutes, weekdays } from "./swedish-timetable.mjs";
 
 const venue = "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/larslunda-simhall";
 const guide = venue + "/infor-ditt-besok-i-larslunda-simhall";
 const prefix = "Simtävling: simhallen stänger kl. ";
 const norm = value => value.replace(/\s+/gu, " ").trim();
+
+export function strangnasWinterHours($, venueId, source, today, hours, takeRows, offsets) {
+  const lars = venueId === "larslunda-simhall";
+  if (!lars && venueId !== "akersbadet") return [];
+  const centre = lars ? "Larslunda simhall" : "Åkersbadet";
+  const sourceUrl = lars ? venue + "/oppettider-i-larslunda-simhall" :
+    "https://www.strangnas.se/uppleva-och-gora/idrott-motion-och-friluftsliv/simhallar/akersbadet";
+  const first = "2026-12-21", last = lars ? "2027-01-08" : "2027-01-09";
+  const beforeRegular = lars ? last : "2027-01-10";
+  if (today < "2026-12-14" || today > beforeRegular) return [];
+  const caption = "Öppettider " + centre + (lars ? " från 21 december till 8 januari" : " 21 december till 9 januari");
+  const tables = $("table").filter((_, node) => norm($(node).children("caption").text()) === caption);
+  if (!tables.length && today < first) return [];
+  const meta = $('meta[name="Last-Modified"]');
+  if (source.url !== sourceUrl || !isPage($, sourceUrl, lars ? "Öppettider i Larslunda simhall" : centre) ||
+    meta.length !== 1 || !meta.attr("content")?.startsWith("2026-12-14T") || tables.length !== 1 ||
+    hours.length !== 3 || hours[2].kind !== "entry") {
+    throw new Error("Unverified " + centre + " holiday edition");
+  }
+  const [header, ...data] = takeRows($, tables);
+  if (header?.join("|") !== (lars ? "Dag|Datum|Motionssim|Allmänbad" : "Dag|Datum|Typ av bad|Öppettider")) {
+    throw new Error("Changed " + centre + " holiday columns");
+  }
+  const parsed = new Map();
+  for (const [label, rawDate, a, b] of data) {
+    const date = /^\d{1,2}\/(?:12|1)$/u.test(rawDate) && dateOf(rawDate, today, rawDate.endsWith("/12") ? 2026 : 2027);
+    if (!date || date < first || date > last || weekdays[weekday(date)] !== label?.toLowerCase()) {
+      throw new Error("Invalid " + centre + " holiday date");
+    }
+    if (lars) {
+      const lap = clockRanges(a ?? ""), leisure = clockRanges(b ?? "");
+      if (lap === null || leisure === null || parsed.has(date)) throw new Error("Invalid Larslunda holiday swim hours");
+      parsed.set(date, [leisure, lap, leisure.length || lap.length ? null : []]);
+    } else {
+      const idx = a === "Allmänbad" ? 0 : a === "Motionssim" ? 1 : -1;
+      const intervals = clockRanges(b ?? "");
+      const entries = parsed.get(date) ?? [null, null];
+      if (!intervals?.length || idx < 0 || entries[idx] !== null) throw new Error("Invalid Åkersbadet holiday swim hours");
+      entries[idx] = intervals;
+      parsed.set(date, entries);
+    }
+  }
+  if (lars ? parsed.size !== 19 : parsed.size < 14 || !parsed.has(first) || !parsed.has(last)) {
+    throw new Error("Incomplete " + centre + " holiday edition");
+  }
+  const exceptions = [];
+  for (let date = first; date <= beforeRegular; date = addDays(date, 1)) {
+    let rows = parsed.get(date) ?? [null, null, null];
+    if (!lars && parsed.has(date)) {
+      const [leisure = [], lap = []] = rows.map(x => x ?? []);
+      const sorted = [...leisure, ...lap].sort((a, b) => a.start - b.start);
+      if (sorted.some((x, i) => i > 0 && x.start < sorted[i - 1].end)) throw new Error("Overlapping Åkersbadet activities");
+      const open = combineSwimWindows(sorted);
+      const clip = (windows, lead) => windows.flatMap(window => {
+        const continuous = open.find(span => window.start >= span.start && window.end <= span.end);
+        const end = Math.min(window.end, continuous.end - lead);
+        return end > window.start ? [{ ...window, end }] : [];
+      });
+      rows = [clip(leisure, offsets.swimLead), clip(lap, offsets.swimLead), clip(open, offsets.lead)];
+    }
+    for (const [index, group] of hours.entries()) exceptions.push({
+      from: date, to: date, label: group.label, kind: group.kind,
+      ...(rows[index] === null ? { unconfirmed: true } : { intervals: rows[index] }),
+    });
+  }
+  return exceptions;
+}
 
 function isPage($, url, title) {
   const canonical = URL.parse($('link[rel="canonical"]').attr("href") ?? "", url);

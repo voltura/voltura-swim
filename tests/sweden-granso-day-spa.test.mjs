@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { load } from "cheerio";
 import { gransoSpa, gransoPass, parseGransoDaySpa } from "../scripts/swedish-granso-day-spa.mjs";
 import { hoursFor } from "../src/availability.ts";
+import venues from "../data/registered-venues.json" with { type: "json" };
+import { refreshNamedPoolTemperatures } from "../scripts/registered-pool-details.mjs";
 
 const main = '<link rel="canonical" href="' + gransoSpa + '"><h1>Spa på Gränsö Slott vid havet</h1>'
   + '<div class="content"><h3>Priser Dagspa</h3><p>Dagspa avser 3 timmar</p>'
@@ -36,4 +38,18 @@ test("Gränsö rejects hotel-only, invalid and hidden slot evidence", () => {
   assert.throws(() => replay(main.replace("09-12 samt 18", "09-12 samt 25")), /Invalid/u);
   assert.throws(() => replay(main.replace("<h3>", "<h3 hidden>")), /Hidden/u);
   assert.throws(() => replay(main.replace("samt 18", "eller 18")), /Unverified/u);
+});
+
+test("Gränsö water temperature attaches to the outdoor springs, not its other pools", () => {
+  const config = venues.find(item => item.id === venue.id);
+  const section = { pools: structuredClone(config.pools) };
+  const html = `<head><link rel="canonical" href="${gransoSpa}"></head><main><p>
+    Utanför med havsvy en massagepool samt våra heta isländska källor, 37 grader varma året runt och byggda i vacker skiffer.
+    </p></main>`;
+  refreshNamedPoolTemperatures(section, undefined, config.poolTemperatures, html, source);
+  assert.deepEqual(section.pools.filter(pool => pool.temperature).map(pool => [pool.name, pool.temperature]),
+    [["Isländska källor utomhus", [37, 37]]]);
+  const next = { pools: structuredClone(config.pools) };
+  refreshNamedPoolTemperatures(next, section, config.poolTemperatures, undefined, { ...source, checkedAt: "2026-12-17T10:00:00Z" });
+  assert.deepEqual(next.pools, section.pools);
 });
