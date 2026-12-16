@@ -71,3 +71,22 @@ test("Brösarp and Smygehus reject babysim only on explicit operator restriction
     assert.deepEqual((await read(undefined, { amenities: answer })).babysim, answer.babysim);
   }
 });
+
+test("Only the named Actic bath with exact 16+ swimming rules excludes babysim", () => {
+  const ageRule = "Åldersgräns på 16 år samt krav på simkunnighet för att nyttja badet (simkunnig anses den vara som kan simma 200 meter)";
+  const targets = [["actic-uppsala-centralbadet", "Bad på Actic Uppsala Centralbadet"],
+    ["kristiansborgsbadet", "Actic Kristiansborgsbadet"]];
+  for (const [id, title] of targets) {
+    const pool = venue(id);
+    const rule = pool.amenitiesPages.find(page => page.keys?.includes("babysim"));
+    const html = '<title>' + title + '</title><main><ul class="page-component-accordion-item-content"><li>'
+      + ageRule + '</li></ul></main>';
+    const read = value => {
+      const $ = load(value);
+      return reviewedAmenityOffers($(rule.selector).toArray().map(node => $(node).text()), pool.name, rule).babysim;
+    };
+    assert.deepEqual(read(html), { available: false });
+    assert.equal(read(html.replace(title, "Annan simhall")), undefined);
+    assert.equal(read(html.replace("16 år", "6 år")), undefined);
+  }
+});

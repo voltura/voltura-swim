@@ -6171,7 +6171,10 @@ function parseArvidsjaur($, venue, source, today, holiday, prior) {
 }
 
 function parseOverkalixIndoor($, venue, source, today, specialHours) {
-  const section = heading($, "^Öppettider$");
+  const identity = venue.id === "badhuset-overkalix" &&
+    $("link[rel=canonical]").attr("href") === source.url && normal($("main h1").text()) === "Badhuset";
+  const updated = identity && heading($, "^Ordinarie öppettider$");
+  const section = updated?.length === 1 ? updated : heading($, "^Öppettider$");
   const groups = venue.groups.map(spec => ({
     ...spec, pattern: new RegExp(spec.heading, "iu"), week: Array.from({ length: 7 }, () => []),
   }));
@@ -6202,7 +6205,33 @@ function parseOverkalixIndoor($, venue, source, today, specialHours) {
   const closure = /öppetsäsong är från början av september till slutet av maj/iu.test(season)
     && today >= year + "-06-01" && today < end
     ? { from: year + "-06-01", to: addDays(end, -1), text: "Stängt för säsongen", url: source.url } : undefined;
-  return { hours, closure };
+  const exceptions = [];
+  if (updated?.length && today >= "2026-12-01" && today <= "2027-01-10") {
+    const title = heading($, "^Öppettider jullovet$");
+    const rows = lines($, title.nextUntil("h2,h3", "p"));
+    const edition = normal($(".last-update-date").text());
+    if (title.length === 1 && /^Senast uppdaterad \d{1,2} dec[.] 2026\b/iu.test(edition) &&
+        rows.at(-1) === "Därefter ordinarie öppettider.") {
+      const dates = new Map();
+      for (const row of rows.slice(0, -1)) {
+        const match = /^(\p{L}+) (\d{1,2})\/(12|1) kl[.] (\d{1,2})[–-](\d{1,2})$/iu.exec(row);
+        const date = match && dateOf(match[2] + "/" + match[3], today, match[3] === "12" ? 2026 : 2027);
+        const start = match && minutes(match[4]), end = match && minutes(match[5]);
+        if (!date || date < "2026-12-21" || date > "2027-01-10" || dates.has(date) ||
+            weekdays[weekday(date)] !== match[1].toLowerCase() || !(start < end)) throw Error("Invalid Överkalix holiday row");
+        dates.set(date, [{ start, end }]);
+      }
+      if (dates.size !== 11) throw Error("Incomplete Överkalix holiday row set");
+      for (let date = today < "2026-12-21" ? "2026-12-21" : today; date <= "2027-01-10"; date = addDays(date, 1)) {
+        for (const group of hours) {
+          const windows = group.label === "Öppet bad" && dates.get(date);
+          if (windows) addOverride(exceptions, group, date, windows);
+          else exceptions.push({ from: date, to: date, kind: group.kind, label: group.label, unconfirmed: true });
+        }
+      }
+    } else if (title.length) throw Error("Unverified Överkalix holiday edition");
+  }
+  return { hours, closure, exceptions };
 }
 
 function overkalixClosureNews(venue, html, today, hours) {
@@ -6786,13 +6815,22 @@ function valhallaWarmPeriod(label, today) {
 
 function parseValhallaWarmHours($, venue, source, today, referral) {
   const first = $("main .rich-text p").first();
-  const rows = lines($, first.add(first.nextUntil("h1,h2,h3", "p")));
+  const boundedFamily = !referral && venue.id === "valhallabadet-varmbadet" &&
+    source.url === "https://gotevent.se/arenor/valhallabadet/varmbadet/familjebad/" &&
+    $("link[rel=canonical]").attr("href") === source.url &&
+    first.parent(".rich-text").children("h3").filter((_, node) =>
+      /^Ändrade öppettider för familjebad\b/iu.test(normal($(node).text()))).length === 1;
+  const scoped = boundedFamily ? first.parent(".rich-text").children("p,h3").toArray() : [];
+  const end = scoped.findIndex(node => node.tagName === "h3" && normal($(node).text()) === "Priser");
+  const rows = boundedFamily && end >= 0 ? lines($, scoped.slice(0, end))
+    : lines($, first.add(first.nextUntil("h1,h2,h3", "p")));
   const regular = rows.findIndex(row => /^Ordinarie öppettider$/iu.test(row));
   const title = referral ? "Bassängträning i varmbadet" : "Familjebad i varmbadet";
   const eligibility = referral
     ? /fysisk aktivitet på recept \(FaR\) eller ett badintyg från legitimerad vårdpersonal\b/iu.test(normal($("main .article-page__preamble").text()))
-    : /minst en vuxen\b.*max tre barn\b.*under sju år\b/iu.test(rows.slice(0, regular).join(" "));
-  if (!heading($, "^" + title + "$").length || !eligibility || regular < 0 && !referral) {
+    : /minst en vuxen\b.*max tre barn\b.*under sju år\b/iu.test(rows.slice(0,
+      regular >= 0 ? regular : rows.findIndex(row => /^Ändrade öppettider för familjebad\b/iu.test(row))).join(" "));
+  if (!heading($, "^" + title + "$").length || !eligibility || regular < 0 && !referral && !boundedFamily) {
     throw new Error("Missing Varmbadet opening hours or eligibility rule");
   }
   const changedHours = referral ? /^Ändrade öppettider för remissbad\b/iu : /^Ändrade öppettider för familjebad\b/iu;
@@ -16707,8 +16745,11 @@ function parseVattufjall($, _venue, source, today) {
   return { hours: [{ ...group, validFrom, validTo }], exceptions, closure };
 }
 
-function parseDoroteaHours($, _venue, source) {
-  const title = heading($, "^öppettider från");
+function parseDoroteaHours($, venue, source, today) {
+  const identity = venue.id === "dorotea-simhall" &&
+    $("link[rel=canonical]").attr("href") === source.url && normal($("main h1").text()) === "Simhall";
+  const updated = identity && heading($, "^Ordinarie öppettider$");
+  const title = updated?.length === 1 ? updated : heading($, "^öppettider från");
   if (!title.length && /simhallen sommarstängt/iu.test(normal($("main").text()))) {
     return { closure: { text: "Stängt för sommaren", url: source.url } };
   }
@@ -16725,7 +16766,46 @@ function parseDoroteaHours($, _venue, source) {
     week[day] = intervals;
   }
   if (week.some(value => value === null)) throw new Error("Incomplete Dorotea swimming schedule");
-  return { hours: [makeGroup({ label: "Simhall", kind: "swim" }, week, source)] };
+  const swim = makeGroup({ label: "Simhall", kind: "swim" }, week, source);
+  const exceptions = [];
+  if (updated?.length && today >= "2026-12-01" && today <= "2027-01-10") {
+    const holiday = heading($, "^Öppettider jul- och nyårsveckorna$");
+    if (holiday.length === 1) {
+      const blocks = holiday.nextUntil("h2", "h3").toArray();
+      const names = blocks.map(node => normal($(node).text()));
+      if (names.join("|") !== "Vecka 51|Vecka 52|Vecka 53|Vecka 1") throw Error("Unclear Dorotea Christmas weeks");
+      const dates = new Map();
+      for (const [index, node] of blocks.entries()) {
+        if (!index) continue;
+        const monthYear = (month) => month === "december" ? 2026 : 2027;
+        for (const row of lines($, $(node).nextUntil("h2,h3", "p"))) {
+          const detail = /^(\p{L}+) (\d{1,2}) (december|januari)\s*[–-]\s*(.+)$/iu.exec(row);
+          const day = detail && dateOf(detail[2] + " " + detail[3], today, monthYear(detail[3]));
+          const weekYear = index === 3 ? 2027 : 2026;
+          const weekNo = [51, 52, 53, 1][index];
+          if (!day || weekdays[weekday(day)] !== detail[1].toLowerCase() ||
+              addDays(day, -weekday(day)) !== isoWeekStart(weekYear, weekNo) || dates.has(day)) {
+            throw Error("Conflicting Dorotea Christmas date");
+          }
+          const intervals = detail[4].split(/,\s*/u).map(part => {
+            const note = /\b(motionssim|lek och (?:plask|motion))$/iu.exec(part)?.[1];
+            const ranges = clockRanges(part);
+            if (!note || ranges?.length !== 1) throw Error("Unverified Dorotea Christmas swimming session");
+            return { ...ranges[0], note };
+          });
+          if (intervals.some((range, i) => i && range.start < intervals[i - 1].end)) throw Error("Overlapping Dorotea swim programmes");
+          dates.set(day, intervals);
+        }
+      }
+      if (dates.size !== 10) throw Error("Incomplete Dorotea Christmas timetable");
+      for (let day = today < "2026-12-21" ? "2026-12-21" : today; day <= "2027-01-10"; day = addDays(day, 1)) {
+        const windows = dates.get(day);
+        if (windows) addOverride(exceptions, swim, day, windows);
+        else exceptions.push({ from: day, to: day, label: swim.label, kind: swim.kind, unconfirmed: true });
+      }
+    }
+  }
+  return { hours: [swim], exceptions };
 }
 
 function parseVilhelminaHours($, _venue, source) {

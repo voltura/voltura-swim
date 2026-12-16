@@ -5051,6 +5051,16 @@
     "id": "sydpoolen",
     "spaAmenityPages": [
       {
+        "url": "https://www.sodertalje.se/kultur-och-fritid/boka-idrottsanlaggning/anlaggningsregister/actic-sydpoolen/",
+        "selector": "p:contains('I motionsbassängen finns hopptorn')",
+        "keys": [
+          "divingTower"
+        ],
+        "evidence": {
+          "divingTower": "I motionsbassängen finns hopptorn på 1 och 3 meters höjd"
+        }
+      },
+      {
         "url": "https://www.actic.se/hitta-gym/gym-i-sodertalje/stockholm-sodertalje-sydpoolen/simskola/",
         "selector": "main p:contains(\"På Actic Södertälje Sydpoolen hittar du en lekfull och trygg simskola med babysim\")",
         "keys": [
@@ -11876,6 +11886,18 @@
   },
   {
     "id": "actic-uppsala-centralbadet",
+    "amenitiesPages": [
+      {
+        "url": "https://www.actic.se/hitta-gym/gym-i-uppsala/uppsala-centralbadet/bad/",
+        "selector": "html:has(head title:contains('Bad på Actic Uppsala Centralbadet')) .page-component-accordion-item-content li:contains('Åldersgräns på 16 år samt krav på simkunnighet för att nyttja badet')",
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "^Åldersgräns på 16 år samt krav på simkunnighet för att nyttja badet \\(simkunnig anses den vara som kan simma 200 meter\\)$"
+        }
+      }
+    ],
     "name": "Actic Centralbadet Uppsala",
     "municipalityCode": "0380",
     "operator": "Actic",
@@ -24521,7 +24543,17 @@
       "center": 32,
       "pools": { "25 m": "Motionsbassängen" }
     },
-    "amenitiesPages": [{
+    "amenitiesPages": [
+      {
+        "url": "https://www.actic.se/hitta-gym/gym-i-vasteras/vasteras-kristiansborgsbadet/bad/",
+        "selector": "html:has(head title:contains('Actic Kristiansborgsbadet')) .page-component-accordion-item-content li:contains('Åldersgräns på 16 år samt krav på simkunnighet för att nyttja badet')",
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "^Åldersgräns på 16 år samt krav på simkunnighet för att nyttja badet \\(simkunnig anses den vara som kan simma 200 meter\\)$"
+        }
+      }, {
       "url": "https://www.hemso.se/press/nyheter/hemso-raddade-vasterasarnas-favoritbad/",
       "keys": ["divingTower"],
       "unavailableEvidence": { "divingTower": "hopptornet är kvar, men utan trappan upp\\." }
@@ -51240,7 +51272,17 @@
   },
   {
     "id": "dorotea-simhall",
-    "amenitiesPages": [{
+    "amenitiesPages": [
+      {
+        "url": "https://www.dorotea.se/uppleva-och-gora/aktiviteter-anlaggningar-och-oppettider/medborgarhuset/",
+        "selector": "html:has(head link[rel=canonical][href='https://www.dorotea.se/uppleva-och-gora/aktiviteter-anlaggningar-och-oppettider/medborgarhuset/']) main .article__text p:contains('Utöver badhus och sporthall')",
+        "keys": [
+          "gym"
+        ],
+        "evidence": {
+          "gym": "^Medborgarhuset är Doroteas mötesplats[.] Utöver badhus och sporthall har MB även en lokal för spinning, ett gym och en träningslokal"
+        }
+      }, {
       "url": "https://www.dorotea.se/uppleva-och-gora/aktiviteter-anlaggningar-och-oppettider/grupptraningar/",
       "selector": "p:contains(\"Vattengympa\"):contains(\"Simhallen\")",
       "keys": [
