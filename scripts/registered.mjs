@@ -17633,7 +17633,7 @@ function ljungbyInterruptions(windows, interruptions, note) {
   }), windows);
 }
 
-function parseLjungbyIndoor($, venue, source, today) {
+function parseLjungbyIndoor($, venue, source, today, _supporting, prior) {
   const table = heading($, "^Öppettider$").next("table");
   const specs = [
     { label: "Simhall", kind: "swim", poolKind: "lap", poolLength: 25 },
@@ -17649,7 +17649,7 @@ function parseLjungbyIndoor($, venue, source, today) {
   }), source));
   const exceptions = [];
   const notices = [];
-  if (ljungbyWinterEdition($, venue, source, today, hours, exceptions, notices)) return { hours, exceptions, notices };
+  if (ljungbyWinterEdition($, venue, source, today, hours, exceptions, notices, prior?.notices)) return { hours, exceptions, notices };
   const special = heading($, "^Avvikande öppettider").next("ul").children("li");
   for (const published of special.toArray().map(node => lines($, node).join(" "))) {
     const text = published.replace(/\.$/u, "");
@@ -20579,7 +20579,8 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
       normal(parsedFactsPage("main h1").text()) === "Oxievångsbadet" &&
       /^Vi håller stängt för renovering 28 december–5 januari och öppnar igen 6 januari klockan 09[.]00[.]/u
         .test(normal(heading.closest("div").find("p").first().text()));
-    const retained = !parsedFactsPage && previousSection?.notices?.some(notice =>
+    // An incomplete facts page is not evidence that the dated closure was cancelled.
+    const retained = previousSection?.notices?.some(notice =>
       notice.from === from && notice.to === to && notice.url === factsUrl && notice.text === text);
     if (exact || retained) {
       (timetable.notices ??= []).push({ from, to, url: factsUrl, text });
@@ -20848,7 +20849,9 @@ async function registeredPhotos(venue, previous, fetchOfficial, trySource) {
   }));
   const unique = new Map();
   for (const photo of groups.flat()) {
-    const url = new URL(photo.url);
+    // A malformed historical image record is not a failure of other images or venues.
+    const url = URL.parse(photo?.url);
+    if (!url || url.protocol !== "https:") continue;
     const key = url.origin + "/" + url.pathname.split("/").at(-1).toLowerCase();
     const existing = unique.get(key);
     if (!existing) unique.set(key, photo);
@@ -20928,7 +20931,7 @@ async function refreshJonkopingPluspolare(section, prior, name, fetchOfficial, t
 }
 
 async function refreshRegisteredVisitPages(section, prior, pages, fetchOfficial, trySource, today) {
-  for (const { url, title, rules, selector, requiredText, pdfPage, linkedFrom, validTo } of pages) {
+  for (const { url, title, rules, selector, requiredText, pdfPage, linkedFrom, validTo, retainOnMissing } of pages) {
     if (validTo && validTo < today) continue;
     const confirmed = await trySource(url, async () => {
       if (linkedFrom) {
@@ -20966,7 +20969,9 @@ async function refreshRegisteredVisitPages(section, prior, pages, fetchOfficial,
       }).map(rule => rule.text);
     });
     const previousNotes = prior?.visit?.links.some(link => link.url === url) ? prior.visit.notes : [];
-    const published = confirmed ?? rules.map(rule => rule.text).filter(note => previousNotes.includes(note));
+    // Individually reviewed visitor guidance is not an exhaustive listing, unlike linked tariff/offer documents.
+    const published = rules.map(rule => rule.text).filter(note => confirmed?.includes(note) ||
+      (confirmed === undefined || retainOnMissing) && previousNotes.includes(note));
     const reviewed = new Set(rules.map(rule => rule.text));
     const notes = (section.visit?.notes ?? []).filter(note => !reviewed.has(note)).concat(published);
     const links = (section.visit?.links ?? []).filter(link => !(link.title === title && link.url === url));
@@ -21000,6 +21005,15 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
     while (next < venues.length) {
       const index = next++;
       const venue = venues[index];
+      try {
+        await refreshVenue(venue, index);
+      } catch (error) {
+        results[index] ??= old.get(venue.id);
+        await trySource(venue.name + " (venue refresh)", () => { throw error; });
+      }
+    }
+  }));
+  async function refreshVenue(venue, index) {
       const cloudRead = venue.id === "hotell-ostersund-cloud-spa" ? cloudSpaSourceReader(fetchOfficial) : null;
       const amenityPages = [...(venue.amenitiesPage ? [venue.amenitiesPage] : []), ...(venue.amenitiesPages ?? [])];
       let fallback = old.get(venue.id);
@@ -21770,8 +21784,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       if (facility && venue.id === "pepparrotsbadet") {
         const [section] = facility.sections;
-        const html = await trySource(pepparrotsRehabUrl, () => fetchOfficial(pepparrotsRehabUrl));
-        const published = pepparrotsRehabSchedule(html, previousSection, today, stamp);
+        const published = await trySource(pepparrotsRehabUrl, async () =>
+          pepparrotsRehabSchedule(await fetchOfficial(pepparrotsRehabUrl), previousSection, today, stamp))
+          ?? pepparrotsRehabSchedule(undefined, previousSection, today, stamp);
         section.schedules = section.schedules.filter(item => item.url !== pepparrotsRehabUrl);
         if (published) section.schedules.push(published);
       }
@@ -21873,14 +21888,15 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       results[index] = facility;
       if (facility && venue.photoSources) {
-        const photos = await registeredPhotos(venue, previousSection, fetchOfficial, trySource);
+        const photos = await trySource(venue.name + " (venue photos)", () =>
+          registeredPhotos(venue, previousSection, fetchOfficial, trySource));
+        if (!photos) return;
         if (photos.length) photos[0] = { ...photos[0], cover: true };
         if (photos.length || !venue.photoSources.length) {
           results[index] = { ...facility, sections: [{ ...facility.sections[0], photos }] };
         }
       }
-    }
-  }));
+  }
   const facilities = new Map();
   for (const [index, facility] of results.entries()) {
     if (!facility) continue;

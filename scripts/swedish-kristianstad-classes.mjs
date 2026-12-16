@@ -30,10 +30,14 @@ export function kristianstadPrivateSwimCollector(fetchOfficial, trySource, check
     if (!pools.has(section.id) || section.environment !== "outdoor" || section.amenities.classes?.available === false) return;
     shared ??= Promise.resolve(trySource(requestUrl, async () => kristianstadPrivateSwimPoolIds(await fetchOfficial(requestUrl))));
     const matches = await shared;
+    const current = section.amenities.classes;
+    const previous = prior?.amenities.classes;
+    if (current?.available === true && current.source?.url && current.source.url !== canonicalUrl) return;
     if (matches?.has(section.id)) {
       section.amenities.classes = { available: true, source: { url: canonicalUrl, checkedAt } };
-    } else if (matches === undefined && prior?.amenities.classes?.source?.url === canonicalUrl) {
-      section.amenities.classes = prior.amenities.classes;
+    } else if (current?.available == null && previous?.available === true && previous.source?.url === canonicalUrl) {
+      // The seasonal course page names pools that are open; omission proves neither withdrawal nor closure.
+      section.amenities.classes = previous;
     }
   };
 }

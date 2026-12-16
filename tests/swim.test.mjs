@@ -2002,8 +2002,11 @@ test("Malmö youth membership notes are venue-specific and apply only without an
     assert.ok(facilities[0].sections[0].visit.links.some(link => link.url === rule.url));
     const [outage] = await collect(undefined, { facilities });
     assert.ok(outage.sections[0].visit.notes.includes(note));
+    const [wrongWithoutPrior] = await collect(source(sibling));
+    assert.ok(!wrongWithoutPrior.sections[0].visit?.notes.includes(note));
     const [wrong] = await collect(source(sibling), { facilities });
-    assert.ok(!wrong.sections[0].visit?.notes.includes(note));
+    assert.ok(wrong.sections[0].visit.notes.includes(note));
+    assert.ok(wrong.sections[0].visit.links.some(link => link.url === rule.url));
   }
 });
 

@@ -15660,6 +15660,7 @@
       {
         "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Besoka-Hylliebadet/Medlemskap-for-unga-12-17-ar.html",
         "title": "Medlemskap för unga utan vuxet sällskap",
+        "retainOnMissing": true,
         "rules": [{
           "selector": "main p",
           "pattern": "Du som är 12[–-]17 år måste vara registrerad medlem för att bada på Hylliebadet utan vuxet sällskap[.] Du måste också vara simkunnig[.]",
@@ -15860,6 +15861,7 @@
       {
         "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Besok-Oxievangsbadet/Medlemskap-for-unga-12-17-ar.html",
         "title": "Medlemskap för unga utan vuxet sällskap",
+        "retainOnMissing": true,
         "rules": [{
           "selector": "main p",
           "pattern": "(?:Du som är 12[–-]17 år måste|Från 7 oktober 2026 måste du som är 12[–-]17 år) vara registrerad medlem för att bada på Oxievångsbadet utan vuxet sällskap[.] Du måste också vara simkunnig[.]",
@@ -39099,6 +39101,7 @@
       {
         "url": "https://www.umea.se/umelagun",
         "title": "Åldersgräns för bad utan vuxen",
+        "retainOnMissing": true,
         "selector": "html:has(head link[rel=canonical][href=\"https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/umelagun.4.27a2de8b172da059ace1c6a.html\"]) main h1",
         "requiredText": "^Umelagun$",
         "rules": [{

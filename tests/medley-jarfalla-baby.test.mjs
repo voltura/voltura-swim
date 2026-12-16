@@ -46,6 +46,13 @@ test("Medley requires an upcoming exact-venue offer and retains only verified ev
         trySource,"2026-12-17T14:00:00Z");
       assert.deepEqual(empty.amenities.babysim,
         {available:null,source:{url:inventory,checkedAt:"2026-12-17T14:00:00Z"}});
+      const independent = { available: true, source: { url: "https://example.se/courses", checkedAt: stamp } };
+      const lastKnown = { id: section.id, amenities: { babysim: independent }, visit: { links: [] } };
+      for (const fetch of [async address => address === url ? html : [[]], async () => { throw Error("offline"); }]) {
+        const next = { id: section.id, amenities: {}, visit: { links: [] } };
+        await collectMedleyBabyCourse(id, next, lastKnown, fetch, trySource, "2026-12-17T14:00:00Z");
+        assert.deepEqual(next.amenities.babysim, independent);
+      }
       const cached = {id:section.id,amenities:{},visit:{links:[]}};
       await collectMedleyBabyCourse(id,cached,section,async()=>assert.fail("no repeat in the day"),trySource,"2026-12-16T15:00:00Z");
       assert.deepEqual(cached.amenities,section.amenities);

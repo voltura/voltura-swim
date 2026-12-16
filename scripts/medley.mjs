@@ -1498,7 +1498,12 @@ export async function collectMedleyBabyCourse(id, section, prior, fetchOfficial,
   const url = reviewedBabyCourseUrl(id);
   const inventory = medleyBabyInventoryUrl(id);
   const proofUrl = inventory ?? url;
-  const previous = prior?.amenities.babysim?.source?.url === proofUrl ? prior.amenities.babysim : undefined;
+  const priorValue = prior?.amenities.babysim;
+  const previous = priorValue?.source?.url === proofUrl ? priorValue : undefined;
+  // No upcoming sessions in this feed says nothing about separately sourced venue information.
+  if (!previous && priorValue?.source?.url && priorValue.available != null && section.amenities.babysim?.available == null) {
+    section.amenities.babysim = priorValue;
+  }
   const rememberLink = () => {
     if (!section.visit.links.some(link => link.url === url)) {
       section.visit.links.push({ title: "Babysimskola på " + reviewedBabyCourseVenues.get(id)[0], url });

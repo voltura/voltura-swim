@@ -36,6 +36,18 @@ test("one Kristianstads SLS fetch verifies seven named seasonal classes, not ven
   const failed = kristianstadPrivateSwimCollector(async () => { throw Error("offline"); }, safe, "2026-12-17T14:00:00Z");
   await failed(next, targets[0]);
   assert.deepEqual(next.amenities, targets[0].amenities);
+
+  const omitted = section("huarodsbadet");
+  const refreshed = section("vabadet");
+  const otherSource = { available: true, source: { url: "https://example.se/courses", checkedAt: stamp } };
+  const existing = section("tollarpsbadet");
+  existing.amenities.classes = otherSource;
+  const newer = "2026-12-17T14:00:00Z";
+  const partial = kristianstadPrivateSwimCollector(async () => page.replace(", Huaröd", ""), safe, newer);
+  await Promise.all([partial(omitted, targets[2]), partial(refreshed, targets[5]), partial(existing, targets[3])]);
+  assert.deepEqual(omitted.amenities.classes, targets[2].amenities.classes);
+  assert.deepEqual(refreshed.amenities.classes, { available: true, source: { url: uk, checkedAt: newer } });
+  assert.deepEqual(existing.amenities.classes, otherSource);
 });
 
 test("Himlabadet Utebad uses its joint single-visit tariff, excluding adventure pool prices", async () => {
