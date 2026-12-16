@@ -16677,8 +16677,45 @@ function laholmIntervals($, cell) {
   });
 }
 
+function svegHolidayOverrides($, today, group) {
+  const title = $("main h2,main h3").filter((_, node) => /^Öppettider jullov \d{4}\/\d{4}$/iu.test(normal($(node).text())));
+  if (!title.length) return [];
+  const years = normal(title.text()).match(/(20\d{2})\/(20\d{2})/u);
+  const year = Number(years?.[1]), next = Number(years?.[2]);
+  if (title.length !== 1 || next !== year + 1) throw new Error("Ambiguous Svegsbadet winter edition");
+  if (today > next + "-01-31" || today < year + "-11-01") return [];
+  const tables = $("main table").filter((_, node) => /^Badtider på Svegsbadet vecka \d{1,2}$/iu.test(normal($(node).find("caption").text())));
+  const out = [], seen = new Set();
+  for (const table of tables) {
+    const week = Number(normal($(table).find("caption").text()).match(/\d+$/u)[0]);
+    const weekYear = week < 5 ? next : year;
+    if ((week < 1 || week > 53 || week >= 5 && week < 49) || seen.has(week)) throw new Error("Invalid Svegsbadet winter week");
+    seen.add(week);
+    const start = isoWeekStart(weekYear, week);
+    if (start >= isoWeekStart(weekYear + 1, 1)) throw new Error("Invalid Svegsbadet ISO week");
+    const rows = tableRows($, table).filter(([label]) => label?.match(weekdayStart));
+    if (rows.length !== 7) throw new Error("Incomplete Svegsbadet winter week");
+    for (const [[label, raw], offset] of rows.map((row, index) => [row, index])) {
+      const expected = addDays(start, offset);
+      const date = dateOf(label, today, Number(expected.slice(0, 4)));
+      if (date !== expected || !label.toLowerCase().startsWith(weekdays[offset])) throw new Error("Invalid Svegsbadet winter date");
+      const intervals = clockRanges(raw ?? "");
+      if (intervals === null || /\d+\s*år|endast|candle light/iu.test(label + " " + raw)) throw new Error("Unverified Svegsbadet winter intervals");
+      if (date >= today) addOverride(out, group, date, intervals.map((interval, i) =>
+        i === 0 && /morgonsim/iu.test(raw) ? { ...interval, note: "Morgonsim" } : interval));
+    }
+  }
+  if (!seen.size) throw new Error("Missing Svegsbadet winter tables");
+  return out;
+}
+
 function parseHarjedalenMunicipal($, venue, source, today) {
-  const ordinary = $("table").first();
+  const sveg = venue.id === "svegsbadet";
+  const ordinary = sveg ? $("main table").filter((_, node) =>
+    /^Badtider på Svegsbadet$/iu.test(normal($(node).find("caption").text()))) : $("table").first();
+  if (sveg && (normal($("main h1").text()) !== "Svegsbadet" || ordinary.length !== 1)) {
+    throw new Error("Missing exact Svegsbadet ordinary timetable");
+  }
   const week = Array.from({ length: 7 }, () => []);
   const notes = [];
   for (const [label, raw] of tableRows($, ordinary)) {
@@ -16709,6 +16746,13 @@ function parseHarjedalenMunicipal($, venue, source, today) {
       const date = dates[aliases[key] ?? key];
       if (date && date >= today) addOverride(exceptions, group, date, clockRanges(time ?? ""));
     }
+  }
+
+  if (sveg) {
+    const winter = svegHolidayOverrides($, today, group);
+    const covered = new Set(winter.map(({ from }) => from));
+    const other = exceptions.filter(({ from }) => !covered.has(from));
+    exceptions.splice(0, exceptions.length, ...other, ...winter);
   }
 
   const closureRange = lines($, $("main p")).map(row => row.match(
@@ -17280,6 +17324,51 @@ function parseKostaLodge($, _venue, source, today) {
   return { hours: [group] };
 }
 
+function virdaWinterHours($, hours, today) {
+  const title = $("main h2,main h3").filter((_, node) => /^Öppettider jul och nyår 20\d{2}$/iu.test(normal($(node).text())));
+  if (!title.length) return [];
+  const year = Number(normal(title.text()).match(/20\d{2}$/u)?.[0]);
+  if (title.length !== 1 || !year) throw new Error("Ambiguous Virda winter edition");
+  if (today < year + "-11-01" || today > (year + 1) + "-01-31") return [];
+  const editions = $("main table.wp-block-advgb-table").toArray().filter(node =>
+    /^Vecka (?:5[23]|1)$/u.test(normal($(node).find("tbody tr").first().children().first().text())));
+  const [entry, gym, swim, warm] = hours;
+  const out = [], seen = new Set();
+  for (const table of editions) {
+    const [header, ...rows] = tableRows($, $(table).children("tbody"));
+    const week = Number(header?.[0]?.match(/\d+$/u)?.[0]);
+    const footer = tableRows($, $(table).children("tfoot"));
+    if (!week || seen.has(week) || header[1] !== "Gym" || header[2] !== "Simhall" || rows.length !== 7 ||
+      footer.length !== 1 || footer[0][0] !== "Receptionen följer simhallens öppettider." ||
+      !/^\*\s*Endast motionssim vuxna klockan 18[.:]00[-–]20[.:]00$/iu.test(footer[0][2] ?? "")) {
+      throw new Error("Incomplete or changed Virda winter table");
+    }
+    seen.add(week);
+    const weekYear = week === 1 ? year + 1 : year;
+    const monday = isoWeekStart(weekYear, week);
+    if (monday >= isoWeekStart(weekYear + 1, 1)) throw new Error("Invalid Virda winter week");
+    rows.forEach(([day, gymText, swimText], i) => {
+      if (day?.toLowerCase() !== weekdays[i]) throw new Error("Invalid Virda winter weekday");
+      const date = addDays(monday, i);
+      const gymTimes = clockRanges(gymText ?? ""), swimTimes = clockRanges(swimText ?? "");
+      if (gymTimes === null || swimTimes === null) throw new Error("Missing Virda winter intervals");
+      const restricted = swimText.endsWith("*");
+      if (restricted && !swimTimes.some(window => window.start < 1080 && window.end === 1200)) throw new Error("Unsupported Virda adult-swim window");
+      if (date < today) return;
+      addOverride(out, entry, date, swimTimes);
+      addOverride(out, gym, date, gymTimes);
+      addOverride(out, swim, date, swimTimes.flatMap(window => restricted && window.end === 1200
+        ? [{ ...window, end: 1080 }, { start: 1080, end: 1200, restricted: true, note: "Endast motionssim för vuxna" }]
+        : [window]));
+      if (swimTimes.length) out.push({ from: date, to: date, label: warm.label, kind: warm.kind, unconfirmed: true });
+      else addOverride(out, warm, date, []);
+    });
+  }
+  if (!seen.has(52) || !seen.has(1) ||
+    (isoWeekStart(year, 53) < isoWeekStart(year + 1, 1) && !seen.has(53))) throw new Error("Missing Virda winter weeks");
+  return out;
+}
+
 function parseVirdaHours($, _venue, source, today) {
   const table = $("main table").filter((_, node) => {
     const header = $(node).find("tr").first().text();
@@ -17342,6 +17431,10 @@ function parseVirdaHours($, _venue, source, today) {
       hours.forEach(group => addOverride(exceptions, group, date, intervals));
     }
   }
+  const winter = virdaWinterHours($, hours, today);
+  const covered = new Set(winter.map(({ from }) => from));
+  const other = exceptions.filter(({ from }) => !covered.has(from));
+  exceptions.splice(0, exceptions.length, ...other, ...winter);
   const notices = [];
   for (const text of lines($, $(".faktaruta p"))) {
     const end = text.match(/stänger både badet och gymmet kl\.\s*(\d{1,2})[.:](\d{2})/iu);

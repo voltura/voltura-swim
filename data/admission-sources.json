@@ -3396,8 +3396,13 @@
   ],
   "kronoskogsbadet": [
     {
-      "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhusbassanger#h-KronoskogsbadetLjungby",
-      "title": "Badentré och öppettider"
+      "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhusbassanger",
+      "title": "Fri entré",
+      "selector": "main p",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^I kommunen finns det två utomhusbassänger: Ringbadet i Lagan och Kronoskogsbadet i Ljungby[.] Det är gratis för alla att bada[.]$",
+      "requiredPriceRows": 1
     }
   ],
   "kumlabybadet": [
@@ -5161,8 +5166,13 @@
   ],
   "ringbadet-lagan": [
     {
-      "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhusbassanger#h-RingbadetiLagan",
-      "title": "Badentré och öppettider"
+      "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhusbassanger",
+      "title": "Fri entré",
+      "selector": "main p",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^I kommunen finns det två utomhusbassänger: Ringbadet i Lagan och Kronoskogsbadet i Ljungby[.] Det är gratis för alla att bada[.]$",
+      "requiredPriceRows": 1
     }
   ],
   "risobadet": [

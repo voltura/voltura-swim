@@ -43629,6 +43629,7 @@
         "name": "Äventyrsbassängen",
         "kind": "leisure"
       },
+      { "name": "Hoppbassängen", "kind": "diving", "depth": [4, 4] },
       {
         "name": "Barnlandskapet",
         "kind": "leisure"
