@@ -48644,11 +48644,10 @@
     "amenitiesPages": [
       {
         "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Delsbo-simhall.html",
-        "keys": [
-          "cafe"
-        ],
+        "keys": ["cafe", "relaxArea"],
         "evidence": {
-          "cafe": "^I vår kiosk kan du köpa lättare fika\\b"
+          "cafe": "^I vår kiosk kan du köpa lättare fika\\b",
+          "relaxArea": "^en fuktig bastu samt ett skönt vilorum på både dam- och herravdelningen$"
         }
       }
     ],

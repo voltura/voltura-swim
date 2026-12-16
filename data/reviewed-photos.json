@@ -1,4 +1,18 @@
 {
+  "eddahallen": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Eddahallen_skelleftea.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Eddahallen_skelleftea.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Enar Nordvik",
+      "caption": "Eddahallens exteriör i Skellefteå (2011)",
+      "license": {
+        "name": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "cover": false
+    }
+  ],
   "finnhamns-bastu": [
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Finnhamns_bastu.jpg",
