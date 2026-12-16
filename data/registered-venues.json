@@ -4632,6 +4632,14 @@
   },
   {
     "id": "soder-malarstrands-badbrygga",
+    "amenitiesPage": {
+      "url": "https://parker.stockholm/hitta-badplats/badplats/soder-malarstrands-badbrygga/",
+      "heading": "Söder Mälarstrands badbrygga",
+      "keys": ["divingTower"],
+      "unavailableEvidence": {
+        "divingTower": "^Det är förbjudet att dyka från bryggan[.] Det kan finnas föremål i vattnet som är svåra att se[.]$"
+      }
+    },
     "name": "Söder Mälarstrands badbrygga",
     "operator": "Stockholms stad",
     "municipalityCode": "0180",
@@ -5042,6 +5050,16 @@
   {
     "id": "sydpoolen",
     "spaAmenityPages": [
+      {
+        "url": "https://www.sodertalje.se/kultur-och-fritid/boka-idrottsanlaggning/anlaggningsregister/actic-sydpoolen/",
+        "selector": "p:contains('I motionsbassängen finns hopptorn')",
+        "keys": [
+          "divingTower"
+        ],
+        "evidence": {
+          "divingTower": "I motionsbassängen finns hopptorn på 1 och 3 meters höjd"
+        }
+      },
       {
         "url": "https://www.actic.se/hitta-gym/gym-i-sodertalje/stockholm-sodertalje-sydpoolen/simskola/",
         "selector": "main p:contains(\"På Actic Södertälje Sydpoolen hittar du en lekfull och trygg simskola med babysim\")",
@@ -5961,6 +5979,7 @@
   },
   {
     "id": "mala-simhall",
+    "exceptionsUrl": "https://www.mala.se/nyheter/oppettider-mala-simhall-jullov/",
     "amenitiesPages": [{
       "url": "https://www.mala.se/media/gbgfozlb/nyhetsbrev-februari.pdf#page=4",
       "pdfPage": 4,
@@ -8691,6 +8710,12 @@
   },
   {
     "id": "lycksele-simhall",
+    "amenitiesPages": [{
+      "url": "https://www.lyckselesimhall.se/bra-att-veta-foumlre-ditt-besoumlk.html",
+      "selector": "div.paragraph:has(strong:contains('Servering')) span:contains('På simhallen finns en enklare servering')",
+      "keys": ["cafe"],
+      "evidence": { "cafe": "^På simhallen finns en enklare servering där du kan köpa varmkorv, toast, fika, godis och glass[.]" }
+    }],
     "visitPages": [
       {
         "title": "Bassängdjup i Lycksele simhall",
@@ -11868,6 +11893,18 @@
   },
   {
     "id": "actic-uppsala-centralbadet",
+    "amenitiesPages": [
+      {
+        "url": "https://www.actic.se/hitta-gym/gym-i-uppsala/uppsala-centralbadet/bad/",
+        "selector": "html:has(head title:contains('Bad på Actic Uppsala Centralbadet')) .page-component-accordion-item-content li:contains('Åldersgräns på 16 år samt krav på simkunnighet för att nyttja badet')",
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "^Åldersgräns på 16 år samt krav på simkunnighet för att nyttja badet \\(simkunnig anses den vara som kan simma 200 meter\\)$"
+        }
+      }
+    ],
     "name": "Actic Centralbadet Uppsala",
     "municipalityCode": "0380",
     "operator": "Actic",
@@ -14346,7 +14383,8 @@
       "evidence": { "gym": "^Välkommen till Angered Arenas gym!" }
     }],
     "contactUrl": "https://goteborg.se/wps/portal/enheter/angered-arena/kontakt",
-    "supplementalPoolsUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3A202511716613317",
+    "supplementalPoolsUrl": "https://goteborg.se/wps/portal/enheter/angered-arena/bada/bassanger",
+    "supplementalPoolsLegacyUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3A202511716613317",
     "amenitiesPage": {
       "url": "https://goteborg.se/wps/portal/enheter/angered-arena/bada/relax",
       "keys": ["relaxArea", "hotTub"],
@@ -14468,7 +14506,8 @@
       "prefixes": { "25-metersbassängen": "I 25-metersbassängen finns" }
     },
     "contactUrl": "https://goteborg.se/wps/portal/enheter/askims-simhall/kontakt",
-    "supplementalPoolsUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3A20251113134112214",
+    "supplementalPoolsUrl": "https://goteborg.se/wps/portal/enheter/askims-simhall/bada/bassanger",
+    "supplementalPoolsLegacyUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3A20251113134112214",
     "name": "Askims simhall",
     "municipalityCode": "1480",
     "operator": "Göteborgs Stad",
@@ -14579,7 +14618,8 @@
       }
     },
     "contactUrl": "https://goteborg.se/wps/portal/enheter/karra-simhall/kontakt",
-    "supplementalPoolsUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3A202511131460236",
+    "supplementalPoolsUrl": "https://goteborg.se/wps/portal/enheter/karra-simhall/bada/bassanger",
+    "supplementalPoolsLegacyUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3A202511131460236",
     "name": "Kärra simhall",
     "municipalityCode": "1480",
     "operator": "Göteborgs Stad",
@@ -15552,6 +15592,14 @@
     "id": "valhallabadet-varmbadet",
     "amenitiesPages": [
       {
+        "url": "https://gotevent.se/arenor/valhallabadet/varmbadet/vattengympa/",
+        "heading": "Vattengympa i varmbadet",
+        "keys": ["classes"],
+        "evidence": {
+          "classes": "^Öva upp styrka, kondition och rörlighet till härlig musik i Valhallabadets varmvattenbassäng! Passet är cirka en timme långt och leds av en av våra erfarna instruktörer[.]"
+        }
+      },
+      {
         "url": "https://www.t-d.se/sv/TD3/Avtal/Goteborgs-stad/Valhallabadet/Valhallabadet-Varmbadet/",
         "accessibilityGuide": {
           "format": "tdInventory"
@@ -15610,6 +15658,16 @@
     "id": "hylliebadet",
     "visitPages": [
       {
+        "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Besoka-Hylliebadet/Medlemskap-for-unga-12-17-ar.html",
+        "title": "Medlemskap för unga utan vuxet sällskap",
+        "retainOnMissing": true,
+        "rules": [{
+          "selector": "main p",
+          "pattern": "Du som är 12[–-]17 år måste vara registrerad medlem för att bada på Hylliebadet utan vuxet sällskap[.] Du måste också vara simkunnig[.]",
+          "text": "Unga 12–17 år måste vara registrerade medlemmar och simkunniga för att bada utan vuxet sällskap."
+        }]
+      },
+      {
         "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Besoka-Hylliebadet/Tillganglighet-pa-Hylliebadet/Hjalpmedel-pa-Hylliebadet.html",
         "title": "Badliftar på Hylliebadet",
         "rules": [
@@ -15665,8 +15723,9 @@
     },
     "amenitiesPages": [{
       "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Traning--motionssim/Grupptraning-vattentraning.html",
+      "selector": "main .pagecontent p:contains('Det är drop-in på vattengympan i Simmet')",
       "keys": ["classes"],
-      "evidence": { "classes": "Testa klassisk vattengympa i Simmet" }
+      "evidence": { "classes": "Det är drop-in på vattengympan i Simmet på måndagar, onsdagar och fredagar" }
     }, {
       "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Familjebad--vattenlek/Barn--och-familjebad.html",
       "selector": "main .pagecontent p:contains('I familjebadet Bubblan')",
@@ -15799,6 +15858,16 @@
       "valueOnly": true
     },
     "visitPages": [
+      {
+        "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Besok-Oxievangsbadet/Medlemskap-for-unga-12-17-ar.html",
+        "title": "Medlemskap för unga utan vuxet sällskap",
+        "retainOnMissing": true,
+        "rules": [{
+          "selector": "main p",
+          "pattern": "(?:Du som är 12[–-]17 år måste|Från 7 oktober 2026 måste du som är 12[–-]17 år) vara registrerad medlem för att bada på Oxievångsbadet utan vuxet sällskap[.] Du måste också vara simkunnig[.]",
+          "text": "Unga 12–17 år måste vara registrerade medlemmar och simkunniga för att bada utan vuxet sällskap."
+        }]
+      },
       {
         "url": "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Oxievangsbadet/Besok-Oxievangsbadet/Nar-du-kommer-hit.html",
         "title": "Betalning och hänglås",
@@ -24505,7 +24574,17 @@
       "center": 32,
       "pools": { "25 m": "Motionsbassängen" }
     },
-    "amenitiesPages": [{
+    "amenitiesPages": [
+      {
+        "url": "https://www.actic.se/hitta-gym/gym-i-vasteras/vasteras-kristiansborgsbadet/bad/",
+        "selector": "html:has(head title:contains('Actic Kristiansborgsbadet')) .page-component-accordion-item-content li:contains('Åldersgräns på 16 år samt krav på simkunnighet för att nyttja badet')",
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "^Åldersgräns på 16 år samt krav på simkunnighet för att nyttja badet \\(simkunnig anses den vara som kan simma 200 meter\\)$"
+        }
+      }, {
       "url": "https://www.hemso.se/press/nyheter/hemso-raddade-vasterasarnas-favoritbad/",
       "keys": ["divingTower"],
       "unavailableEvidence": { "divingTower": "hopptornet är kvar, men utan trappan upp\\." }
@@ -27618,12 +27697,14 @@
         "name": "Stora bassängen",
         "kind": "lap",
         "length": 25,
+        "width": 12,
         "lanes": 6
       },
       {
         "name": "Lilla bassängen",
         "kind": "teaching",
-        "length": 10
+        "length": 10,
+        "width": 6
       }
     ],
     "photoSources": [
@@ -29166,6 +29247,7 @@
     "municipalityCode": "0686",
     "format": "eksjoHours",
     "url": "https://eksjo.se/kultur-och-fritid/idrott-och-motion/simhall",
+    "hoursCalendarUrl": "https://eksjo.se/kultur-och-fritid/ungdomsaktiviteter/lovprogram/jullov-2026",
     "factsUrl": "https://visiteksjo.se/upplev/artikelarkiv/upplev/2025-06-11-prastangshallens-simhall",
     "address": "Storegårdsgatan 3B",
     "district": "Eksjö",
@@ -36014,6 +36096,25 @@
         "poolKind": "leisure"
       }
     ],
+    "poolTemperatures": [
+      {
+        "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/bad/undervisningsbassangen",
+        "selector": "main .sv-text-portlet-content:has(>h2#h-Hojochsankbar) > p:contains('Temperatur:')",
+        "valueOnly": true,
+        "prefixes": {
+          "Undervisningsbassängen (bokade aktiviteter)": "Temperatur:"
+        }
+      },
+      {
+        "url": "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/relax",
+        "selector": "main .sv-text-portlet-content:has(>h2#h-Kallpool) > p:contains('Vår kallpool')",
+        "valueOnly": true,
+        "valueBefore": " – ",
+        "prefixes": {
+          "Kallpool i Relaxavdelningen": "Vår kallpool håller en uppfriskande temperatur på"
+        }
+      }
+    ],
     "pools": [
       {
         "name": "Motionsbassängen",
@@ -36029,6 +36130,11 @@
         "name": "Undervisningsbassängen (bokade aktiviteter)",
         "length": 25,
         "kind": "teaching"
+      },
+      {
+        "name": "Kallpool i Relaxavdelningen",
+        "kind": "leisure",
+        "restricted": true
       }
     ],
     "amenities": [
@@ -36110,8 +36216,7 @@
       }
     ],
     "amenities": [
-      "sauna",
-      "hotTub"
+      "sauna"
     ],
     "visit": {
       "notes": [
@@ -37683,11 +37788,12 @@
       "selector": "main .c-page-heading__content-inner p",
       "evidence": { "gym": "^Välkommen till Hammarbadets gym!" }
     }],
-    "supplementalPoolsUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3A202511131690244",
+    "supplementalPoolsUrl": "https://goteborg.se/wps/portal/enheter/hammarbadet/bada/bassanger",
+    "supplementalPoolsLegacyUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3A202511131690244",
     "name": "Hammarbadet",
     "format": "datedServiceGuide",
     "url": "https://goteborg.se/hammarbadet",
-    "factsUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3A202511131690244",
+    "factsUrl": "https://goteborg.se/wps/portal/enheter/hammarbadet/bada/bassanger",
     "hoursUrl": "https://goteborg.se/wps/portal?uri=gbglnk%3A2015711052442",
     "district": "Hammarkullen",
     "address": "Hammarkulletorget 63",
@@ -38993,6 +39099,18 @@
     "id": "umelagun",
     "visitPages": [
       {
+        "url": "https://www.umea.se/umelagun",
+        "title": "Åldersgräns för bad utan vuxen",
+        "retainOnMissing": true,
+        "selector": "html:has(head link[rel=canonical][href=\"https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/umelagun.4.27a2de8b172da059ace1c6a.html\"]) main h1",
+        "requiredText": "^Umelagun$",
+        "rules": [{
+          "selector": "main p",
+          "pattern": "^För att bada utan sällskap av en vuxen måste du fylla 12 i år och vara simkunnig[.] Med \"vuxens sällskap\" menas person som är minst 18 år, simkunnig och ombytt till simkläder[.]$",
+          "text": "För att bada utan vuxet sällskap måste du fylla minst 12 år under året och vara simkunnig. Medföljande vuxen ska vara minst 18 år, simkunnig och ombytt till badkläder."
+        }]
+      },
+      {
         "url": "https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/umelagun/inforbesoket.4.27a2de8b172da059ace1c76.html",
         "title": "Värdefack på Umelagun",
         "selector": "html:has(head link[rel=canonical][href=\"https://www.umea.se/upplevaochgora/idrottmotionochfriluftsliv/simhallarbadhusutebassanger/umelagun/inforbesoket.4.27a2de8b172da059ace1c76.html\"]) h1",
@@ -39922,6 +40040,8 @@
     "pluspolareName": "Stadsgårdsbadet, Råslätt",
     "amenitiesPage": {
       "url": "https://www.jonkoping.se/fritid-kultur--natur/idrott-motion-och-bad/bad-simhallar-och-utomhusbassanger/stadsgardsbadet-raslatt/besoka-stadsgardsbadet/tillganglighet",
+      "keys": ["relaxArea"],
+      "evidence": { "relaxArea": "^Breda dörrar in till relaxavdelningen$" },
       "accessibilityGuide": {
         "pattern": "Duschstol finns för utlåning Omklädningsrummet nås med rullstol via personalingång\\..*?Lift till bassänger saknas, smala trappor ned i bassäng",
         "summary": "Duschstol finns att låna. Omklädningsrummet nås med rullstol via personalingången. Bassängerna har smala trappor och saknar lift."
@@ -43555,6 +43675,7 @@
         "name": "Äventyrsbassängen",
         "kind": "leisure"
       },
+      { "name": "Hoppbassängen", "kind": "diving", "depth": [4, 4] },
       {
         "name": "Barnlandskapet",
         "kind": "leisure"
@@ -46888,7 +47009,11 @@
       "keys": ["cafe"],
       "evidence": { "cafe": "Inne på poolområdet finns en kiosk som säljer korv med bröd" }
     }],
-    "poolTemperatures": { "prefixes": { "25-metersbassäng": "Poolen förväntas hålla" } },
+    "poolTemperatures": {
+      "prefixes": { "25-metersbassäng": "Poolen förväntas hålla" },
+      "approximate": true,
+      "replaceEqualParsedExact": true
+    },
     "visitPages": [{
       "url": "https://hargeresort.se/poolomrade/",
       "title": "Bastu på Hargebadets poolområde",
@@ -46951,6 +47076,10 @@
   },
   {
     "id": "sannabadet",
+    "poolTemperatures": {
+      "url": "https://sannabadet.se/saker-att-g-ra-p-sannabadet",
+      "allPoolsPrefix": "Alla bassänger håller en temperatur på"
+    },
     "amenitiesPage": {
       "url": "https://sannabadet.se/saker-att-g-ra-p-sannabadet",
       "selector": "p:contains('Restaurangen håller öppet')",
@@ -48569,11 +48698,10 @@
     "amenitiesPages": [
       {
         "url": "https://hudiksvall.se/Sidor/Uppleva-och-gora/Bada/Vara-badhus/Delsbo-simhall.html",
-        "keys": [
-          "cafe"
-        ],
+        "keys": ["cafe", "relaxArea"],
         "evidence": {
-          "cafe": "^I vår kiosk kan du köpa lättare fika\\b"
+          "cafe": "^I vår kiosk kan du köpa lättare fika\\b",
+          "relaxArea": "^en fuktig bastu samt ett skönt vilorum på både dam- och herravdelningen$"
         }
       }
     ],
@@ -51201,7 +51329,17 @@
   },
   {
     "id": "dorotea-simhall",
-    "amenitiesPages": [{
+    "amenitiesPages": [
+      {
+        "url": "https://www.dorotea.se/uppleva-och-gora/aktiviteter-anlaggningar-och-oppettider/medborgarhuset/",
+        "selector": "html:has(head link[rel=canonical][href='https://www.dorotea.se/uppleva-och-gora/aktiviteter-anlaggningar-och-oppettider/medborgarhuset/']) main .article__text p:contains('Utöver badhus och sporthall')",
+        "keys": [
+          "gym"
+        ],
+        "evidence": {
+          "gym": "^Medborgarhuset är Doroteas mötesplats[.] Utöver badhus och sporthall har MB även en lokal för spinning, ett gym och en träningslokal"
+        }
+      }, {
       "url": "https://www.dorotea.se/uppleva-och-gora/aktiviteter-anlaggningar-och-oppettider/grupptraningar/",
       "selector": "p:contains(\"Vattengympa\"):contains(\"Simhallen\")",
       "keys": [
@@ -53523,6 +53661,7 @@
         "name": "Varmvattenbassäng",
         "kind": "teaching",
         "length": 15,
+        "width": 5,
         "temperature": [
           32,
           32
@@ -53652,6 +53791,7 @@
         "name": "Varmvattenbassäng",
         "kind": "teaching",
         "length": 15,
+        "width": 4,
         "temperature": [
           32,
           32
@@ -53781,6 +53921,7 @@
         "name": "Varmvattenbassäng 1",
         "kind": "teaching",
         "length": 10,
+        "width": 10,
         "temperature": [
           32,
           32
@@ -53790,6 +53931,7 @@
         "name": "Varmvattenbassäng 2",
         "kind": "teaching",
         "length": 10,
+        "width": 10,
         "temperature": [
           32,
           32
@@ -53921,6 +54063,7 @@
         "name": "Varmvattenbassäng",
         "kind": "teaching",
         "length": 10,
+        "width": 5,
         "temperature": [
           32,
           32
@@ -54045,6 +54188,7 @@
         "name": "Varmvattenbassäng",
         "kind": "teaching",
         "length": 12.5,
+        "width": 5,
         "temperature": [
           32,
           32
@@ -54172,6 +54316,7 @@
         "name": "Varmvattenbassäng",
         "kind": "teaching",
         "length": 12.5,
+        "width": 6.5,
         "temperature": [
           32,
           32
@@ -54303,6 +54448,7 @@
         "name": "Varmvattenbassäng",
         "kind": "teaching",
         "length": 10,
+        "width": 10,
         "temperatureMinimum": 32
       }
     ],
@@ -54403,6 +54549,7 @@
         "name": "Varmvattenbassäng",
         "kind": "teaching",
         "length": 10,
+        "width": 5,
         "temperature": [
           32,
           32
@@ -57832,6 +57979,26 @@
     "spaAmenityPages": [
       {
         "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/",
+        "selector": "html:has(head link[rel=canonical][href='https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/']) #spaSectionFour .editorial-card > .inner:has(h3:contains('Barntider')):contains('Barn som är blöjfria är välkomna.'):contains('Endast för hotellgäster & VANA SPA-medlemmar.') p:contains('Endast barn i vuxens sällskap')",
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "^Endast barn i vuxens sällskap för medlemmar och hotellgäster[.] Åldersgräns: 18 år[.]$"
+        }
+      },
+      {
+        "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/",
+        "selector": "html:has(head link[rel=canonical][href='https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/']) #spaSectionOne .featured-content-block__content:has(h2:contains('Besök vårt spa')) .featured-content-block__text p:contains('beställa snacks och dryck')",
+        "keys": [
+          "cafe"
+        ],
+        "evidence": {
+          "cafe": "^Upplev total avkoppling med turkiskt hamam, pool, bastur och sköna relaxbäddar[.] Här finns även gym, och du kan enkelt beställa snacks och dryck direkt till din plats via QR-kod[.]$"
+        }
+      },
+      {
+        "url": "https://www.elite.se/vana-spa/stockholm/vana-spa-saltsjoqvarn/",
         "keys": [
           "sauna",
           "gym"
@@ -58147,6 +58314,16 @@
     "spaAmenityPages": [
       {
         "url": "https://www.elite.se/vana-spa/sodertalje/vana-spa-snackviken/",
+        "selector": "html:has(head link[rel=canonical][href='https://www.elite.se/vana-spa/sodertalje/vana-spa-snackviken/']) #spaSectionFour .accordion-block__text p:contains('Barn måste vara blöjfria för att få vistas i våra pooler')",
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "^Barn måste vara blöjfria för att få vistas i våra pooler[.] Observera att den vuxne alltid har det fulla ansvaret för barnets säkerhet i pooler och övriga spaområden[.]$"
+        }
+      },
+      {
+        "url": "https://www.elite.se/vana-spa/sodertalje/vana-spa-snackviken/",
         "keys": [
           "sauna"
         ]
@@ -58364,6 +58541,16 @@
       }
     ],
     "spaAmenityPages": [
+      {
+        "url": "https://www.elite.se/vana-spa/eskilstuna/vana-spa-eskilstuna/",
+        "selector": "html:has(head link[rel=canonical][href='https://www.elite.se/vana-spa/eskilstuna/vana-spa-eskilstuna/']) #spaSectionFour .accordion-block__text:has(p:contains('Åldersgräns: 18 år')) p:contains('Barntimme under lov')",
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "(?:^|\\|\\s*)Gäller barn från 5 år i målsmans sällskap[.](?=\\s*(?:\\||$))"
+        }
+      },
       {
         "url": "https://www.elite.se/vana-spa/eskilstuna/vana-spa-eskilstuna/",
         "keys": [
@@ -68338,6 +68525,14 @@
     "id": "mossbylund-spa",
     "spaAmenityPages": [
       {
+        "url": "https://mossbylund.se/en/traning/",
+        "selector": ".et_pb_text_inner p:contains('Welcome to our outdoor gym, located east of Ladan')",
+        "keys": ["gym"],
+        "evidence": {
+          "gym": "^Welcome to our outdoor gym, located east of Ladan, where every workout session takes place with nature as a exercise partner[.]"
+        }
+      },
+      {
         "url": "https://mossbylund.se/spa/",
         "keys": [
           "sauna",
@@ -68951,6 +69146,16 @@
       "splitLineBreaks": true
     },
     "spaAmenityPages": [
+      {
+        "url": "https://www.gastis.se/spa",
+        "selector": "html:has(head link[rel=canonical][href='https://www.gastis.se/spa']) #comp-lcji52k0 p",
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "(?:^|\\|\\s*)Barn under 4 år får inte vistas på vårt spa(?=\\s*(?:\\||$))"
+        }
+      },
       {
         "url": "https://www.gastis.se/spa",
         "keys": [
@@ -69825,6 +70030,7 @@
     "format": "bastadKallbadhuset",
     "url": "https://hotelskansen.se/spa/kallbadhuset/",
     "hoursUrl": "https://hotelskansen.se/kontakta-oss/oppettider/",
+    "hoursCalendarUrl": "https://hotelskansen.se/calendar/stark-genom-klimakteriet-forelasning-med-monika-bjorn/",
     "directory": "https://bthab.se/sv/kallbadhuset",
     "environment": "outdoor",
     "photoSources": [],
@@ -70396,6 +70602,30 @@
   },
   {
     "id": "granso-slott-spa",
+    "poolTemperatures": {
+      "url": "https://www.granso.se/spa/",
+      "selector": "html:has(head link[rel=canonical][href='https://www.granso.se/spa/']) main p",
+      "valueOnly": true,
+      "valueBefore": " varma året runt",
+      "prefixes": {
+        "Isländska källor utomhus": "Utanför med havsvy en massagepool samt våra heta isländska källor, "
+      }
+    },
+    "visitPages": [
+      {
+        "url": "https://www.granso.se/bokningsvillkor/",
+        "title": "Bokningsvillkor för dagspa",
+        "selector": "html:has(head link[rel=canonical][href='https://www.granso.se/bokningsvillkor/']) main h2.twoColumns__heading",
+        "requiredText": "^Bokningsvillkor$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^För dagspa ska du ha fyllt 16 år för att besöka oss på egen hand[.] Gäster under 16 år får besöka dagspa i sällskap med någon som har fyllt 18 år under de tider barn är välkomna i spa[.]",
+            "text": "Dagspa: Du måste ha fyllt 16 år för att komma själv. Yngre gäster behöver sällskap av någon som fyllt 18 år och får komma under spaets barntider."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://www.granso.se/spa/infor-din-spaupplevelse/",
@@ -70982,6 +71212,22 @@
   },
   {
     "id": "elisefarm-spa",
+    "visitPages": [
+      {
+        "url": "https://elisefarm.se/skollov/",
+        "title": "Jullovsdagspa på utvalda datum",
+        "selector": "html:has(head link[rel=canonical][href='https://elisefarm.se/skollov/']) .et_pb_toggle:has(>h5:contains('Jullov 2026/2027')) .et_pb_toggle_content p",
+        "requiredText": "^28 December 2026 [–-] 8 Januari 2027$",
+        "validTo": "2027-01-08",
+        "rules": [
+          {
+            "selector": "html:has(head link[rel=canonical][href='https://elisefarm.se/skollov/']) .et_pb_promo_description:has(>h2:contains('Dagspa under Skollov')):has(p:contains('från kl. 08.30 till 11.30 under utvalda datum')):has(p:contains('Här kan ungdomar i vuxet sällskap')) > div > p",
+            "pattern": "^Vuxen 395:- \\| Ungdom \\(10-15 år\\) 250:-$",
+            "text": "Förbokat dagspa på utvalda dagar 28 december 2026–8 januari 2027 kl. 08.30–11.30. Vuxna 395 kr, ungdomar 10–15 år i vuxet sällskap 250 kr."
+          }
+        ]
+      }
+    ],
     "spaAmenityPages": [
       {
         "url": "https://elisefarm.se/spa/",
@@ -72113,7 +72359,20 @@
   },
   {
     "id": "hotel-1622-spa",
-    "visitPages": [{
+    "visitPages": [
+      {
+        "url": "https://book.hotel1622.se/sv/extras/21a6925c-fc91-48d1-b0cb-60254ab494a0",
+        "title": "Dagspa utan måltid och övernattning",
+        "selector": "html:has(head link[rel=canonical][href='https://book.hotel1622.se/sv/extras/21a6925c-fc91-48d1-b0cb-60254ab494a0']) h1",
+        "requiredText": "^DAY SPA // LATE SPA$",
+        "rules": [
+          {
+            "selector": "html:has(head link[rel=canonical][href='https://book.hotel1622.se/sv/extras/21a6925c-fc91-48d1-b0cb-60254ab494a0']) div:has(>h1:contains('DAY SPA // LATE SPA'))",
+            "pattern": "^DAY SPA // LATE SPA\\s*För er som bara önskar ett par sköna timmar i vårt spa men inte vill spendera natten[.] Lägg gärna till något gott att äta innan eller efter ert spabesök \\(bokas separat\\)[.] Sök i kalendern för pris och tillgänglighet \\(fr[.] 395 SEK\\)[.]$",
+            "text": "Förbokad spaentré utan måltid och övernattning från 395 kr. Se bokningskalendern för aktuella tider och pris."
+          }
+        ]
+      }, {
       "url": "https://www.hotel1622.se/sv/dagspa",
       "title": "Priser för dagspa med måltid",
       "selector": "h1",
@@ -76023,6 +76282,16 @@
   {
     "id": "smygehus-havsbad-spa",
     "spaAmenityPages": [
+      {
+        "url": "https://smygehushavsbad.se/spa-relax/",
+        "selector": "html:has(head link[rel=canonical][href='https://smygehushavsbad.se/spa-relax/']) p:contains('Av hygien- och säkerhetsskäl är blöjbarn')",
+        "keys": [
+          "babysim"
+        ],
+        "unavailableEvidence": {
+          "babysim": "^Av hygien- och säkerhetsskäl är blöjbarn inte tillåtna i våra pooler, detta gäller även vid användning av badblöja[.]$"
+        }
+      },
       {
         "url": "https://smygehushavsbad.se/nyheter/ny-snacksmeny/",
         "selector": "p:contains('Beställ enkelt i matsalen, baren eller i spabaren')",

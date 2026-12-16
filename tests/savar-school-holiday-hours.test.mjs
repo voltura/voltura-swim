@@ -30,3 +30,36 @@ test("Sävar flags the official school break without guessing hours or closing S
   assert.deepEqual(outage.exceptions, now.exceptions.filter(x => x.unconfirmed));
   assert.deepEqual(outage.sources.status, now.sources.status);
 });
+
+test("Sävar takes the complete venue holiday edition before school-calendar holds", async () => {
+  const holiday = "<div class='sv-text-portlet-content'><h2>Badets öppettider under jullovet</h2>"
+    + "<p>Följande öppettider gäller från och med 19 december till och med 10 januari.</p><h3>Bad</h3><ul>"
+    + ["19 december till 23 december: 11.00–15.00", "24 och 25 december: Stängt",
+      "26 december till 30 december: 11.00–15.00", "31 december och 1 januari: Stängt",
+      "2 januari till 5 januari: 11.00–15.00", "6 januari: Stängt", "7 januari till 10 januari: 11.00–15.00"]
+      .map(row => "<li>" + row + "</li>").join("")
+    + "</ul><h3>Motionssim</h3><ul><li>Inget motionssim under jullovet.</li></ul></div>"
+    + "<span class='sol-toolbar-item'><time>2026-12-14</time></span>";
+  const live = venue.replace("</main>", holiday + "</main>");
+  const stamp = "2026-12-16T11:30:00Z";
+  const replay = async (html, previous, date, time = stamp, fetch = async () => school) => {
+    const out = section();
+    await collectSavarSchoolBreaks(out, previous, html, date, time, fetch, trySource);
+    return out;
+  };
+  const out = await replay(live, undefined, "2026-12-16");
+  assert.equal(out.exceptions.length, 7);
+  const on = (x, day) => x.exceptions.find(row => row.from <= day && row.to >= day)?.intervals;
+  for (const date of ["2026-12-19", "2026-12-20", "2026-12-26", "2027-01-10"]) {
+    assert.deepEqual(on(out, date), [{ start: 660, end: 900 }]);
+  }
+  for (const date of ["2026-12-24", "2027-01-01", "2027-01-06"]) assert.deepEqual(on(out, date), []);
+  assert.match(out.notices[0].text, /Inget motionssim/u);
+  const later = "2026-12-17T11:30:00Z";
+  assert.deepEqual(await replay(live, out, "2026-12-17", later), out);
+  const offline = async () => { throw Error("offline"); };
+  assert.deepEqual(await replay(undefined, out, "2026-12-17", later, offline), out);
+  assert.deepEqual((await replay(live.replace("2026-12-14", "2025-12-14"), undefined, "2026-12-17")).notices, undefined);
+  assert.deepEqual((await replay(live.replace("6 januari: Stängt", "6 januari: Se receptionen"), undefined, "2026-12-17")).notices, undefined);
+  assert.deepEqual((await replay(live, out, "2027-01-11", "2027-01-11T12:00:00Z")).notices, undefined);
+});

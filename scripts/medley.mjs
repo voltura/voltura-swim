@@ -457,7 +457,13 @@ function lidingoMultiHours(group, lines, exceptions, today) {
 export function medleyHours($, venue, today, checkedAt) {
   const source = { url: venue.url + "oppettider/", checkedAt };
   const currentMonday = addDays(today, -weekday(today));
+  const central = venue.id === "centralbadet" && source.url === medley + "/centralbadet/oppettider/" &&
+    $("link[rel=canonical]").attr("href") === source.url &&
+    normal($("main h1").text()) === "Öppettider på Centralbadet";
+  const centralLap = "25-m bassängen motionssim", centralPlay = "Lek/Hopptorn 25-m bassängen", centralCrocco = "Crocco Island";
+  let centralSaturdayPlay = false;
   const amenityHours = new Set();
+  const lidingoOneOff = [];
   const fjarasEarlyCardholders = venue.id === "fjaras-simhall" &&
     normal($("main h1").text()) === "Öppettider på Fjärås Simhall" &&
     $("main p").toArray().some(node =>
@@ -472,8 +478,9 @@ export function medleyHours($, venue, today, checkedAt) {
   const groups = $("table tbody tr").toArray().flatMap(row => {
     const cells = $(row).children("td").toArray();
     const label = normal($(cells[0]).text());
-    const play = /^(?:Lek & Rutschkanor|Lek i (?:25\s*m\s+|multi)bassängen)$/iu.test(label);
-    const kind = play || Object.hasOwn(outdoorSections, venue.id) && outdoorHoursPattern.test(label)
+    const play = /^(?:Lek & Rutschkanor|Lek i (?:25\s*m\s+|multi)bassängen)$/iu.test(label) || central && label === centralPlay;
+    const crocco = central && label === centralCrocco;
+    const kind = play || crocco || Object.hasOwn(outdoorSections, venue.id) && outdoorHoursPattern.test(label)
       ? "swim" : rowKind(label, venue.environment === "outdoor");
     const amenity = /^(?:café|kafé)$/iu.test(label) ? "cafe"
       : /^hopptorn$/iu.test(label) ? "divingTower" : undefined;
@@ -492,6 +499,25 @@ export function medleyHours($, venue, today, checkedAt) {
         return { ...interval, ...(restricted && { restricted: true }), ...(note && { note }) };
       }) ?? null;
     });
+    if (venue.id === "lidingo-simhall" && label === "25m bassängen" && kind === "swim" &&
+        source.url === "https://www.medley.se/lidingo-simhall/oppettider/" &&
+        $("link[rel=canonical]").attr("href") === source.url &&
+        normal($("main h1").text()) === "Öppettider på Lidingö Simhall") {
+      const friday = $(cells[5]).find("small.oh-info").toArray().filter(node =>
+        !$(node).closest("[hidden],[aria-hidden='true'],[inert]").length);
+      const notes = friday.map(node => normal($(node).text()));
+      if (notes.some(text => /^Dagens öppettider gäller endast \d{1,2}\/\d{1,2}[.]?$/iu.test(text))) {
+        const date = "2026-12-11";
+        const [interval] = week[4] ?? [];
+        // The source doesn't print a year. Never renew a dated Friday as a regular Friday.
+        if (today >= "2026-12-07" && today <= date && notes.length === 1 &&
+            /^Dagens öppettider gäller endast 11\/12[.]?$/iu.test(notes[0]) &&
+            week[4]?.length === 1 && interval.start === 360 && interval.end === 1050 && interval.note === notes[0]) {
+          lidingoOneOff.push({ from: date, to: date, label, kind, intervals: [{ start: 360, end: 1050 }] });
+        }
+        week[4] = null;
+      }
+    }
     if (amenity) {
       if (week.some(day => day?.length)) amenityHours.add(amenity);
       return [];
@@ -499,7 +525,21 @@ export function medleyHours($, venue, today, checkedAt) {
     const poolLength = play ? undefined : label.match(/\b(25|50)[ -]*m(?:eters?)?\b/iu)?.[1];
     const poolKind = poolLength || /motions(?:sim|bassäng)/iu.test(label) ? "lap"
       : /undervisningsbassäng|multibassäng/iu.test(label) ? "teaching"
-        : play || /äventyrs|familjebad|aktivitetsbad/iu.test(label) ? "leisure" : undefined;
+        : play || crocco || /äventyrs|familjebad|aktivitetsbad/iu.test(label) ? "leisure" : undefined;
+    if (central && label === centralLap) {
+      const flags = $(cells[6]).find("small.oh-info").toArray().filter(node =>
+        !$(node).closest("[hidden],[aria-hidden=true i],[inert]").length);
+      const cutoff = flags.map(node => normal($(node).text())).find(text => /^Endast lek från \d{1,2}:\d{2}$/iu.test(text));
+      if (cutoff) {
+        const end = minute(cutoff.split(" ").at(-1));
+        const saturday = week[5];
+        if (saturday?.length !== 1 || !(saturday[0].start < end && end < saturday[0].end)) {
+          throw new Error("Unrecognized Centralbadet Saturday lap cutoff");
+        }
+        centralSaturdayPlay = true;
+        week[5] = [{ ...saturday[0], end }];
+      }
+    }
     const notes = restricted ? [label] : [];
     if ($("link[rel=canonical]").attr("href") === source.url && kind === "swim") {
       const fridayInfo = $(cells[5]).find("small.oh-info").toArray().filter(node =>
@@ -527,7 +567,8 @@ export function medleyHours($, venue, today, checkedAt) {
   });
   // An explicit admission row takes precedence over a longer staffed reception window.
   const explicit = groups.some(group => group.kind === "entry" && /entré|insläpp/iu.test(group.label));
-  const hours = groups.filter(group => !explicit || group.kind !== "entry" || /entré|insläpp/iu.test(group.label));
+  const hours = groups.filter(group => (!explicit || group.kind !== "entry" || /entré|insläpp/iu.test(group.label)) &&
+    (group.label !== centralPlay || central && centralSaturdayPlay));
   const exceptions = [];
   const notices = [];
   const holidaySwimming = [];
@@ -648,6 +689,22 @@ export function medleyHours($, venue, today, checkedAt) {
       }
     }
   }
+  if (central) {
+    const playGroup = hours.find(group => group.label === centralPlay);
+    const croccoGroup = hours.find(group => group.label === centralCrocco);
+    const lapOverrides = exceptions.filter(row => row.kind === "swim" && row.label === centralLap);
+    // An ordinary Saturday's play session or Crocco hours are not evidence for a dated holiday.
+    for (const { from, to, intervals, unconfirmed } of lapOverrides) {
+      if (playGroup && !exceptions.some(row => row.label === centralPlay && row.from === from)) {
+        const closed = !unconfirmed && intervals?.length === 0;
+        exceptions.push({ from, to, kind: "swim", label: centralPlay, ...(closed ? { intervals: [] } : { unconfirmed: true }) });
+      }
+    }
+    if (croccoGroup) {
+      const affected = new Set(exceptions.filter(row => row.kind === "swim").map(row => row.from));
+      for (const date of affected) leaveUnconfirmed(croccoGroup, date);
+    }
+  }
   for (const [date, kinds] of staleFjaras) {
     for (const group of hours.filter(group => kinds.has(group.kind))) {
       const prior = exceptions.find(row => row.label === group.label && row.kind === group.kind && row.from === date);
@@ -670,6 +727,8 @@ export function medleyHours($, venue, today, checkedAt) {
     }
   }
   if (venue.id === "lidingo-simhall") {
+    exceptions.push(...lidingoOneOff.filter(row => !exceptions.some(other =>
+      other.from === row.from && other.to === row.to && other.label === row.label && other.kind === row.kind)));
     const multi = hours.find(group => group.label === "Multibassängen");
     if (multi) lidingoMultiHours(multi, info.get(multi.label) ?? [], exceptions, today);
   }
@@ -1218,6 +1277,17 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
     links: [...new Map(links.filter(link => /^(?:priser|hitta hit(?:\/kontakt)?|trivselregler|inför ditt besök)$/iu.test(link.title))
       .filter(link => new URL(link.url).pathname.startsWith("/" + venue.id + "/")).map(link => [link.url, link])).values()].slice(0, 5),
   };
+  if (venue.id === "centralbadet" && source.url === medley + "/centralbadet/oppettider/" &&
+      hoursPage("link[rel=canonical]").attr("href") === source.url &&
+      normal(hoursPage("main h1").text()) === "Öppettider på Centralbadet") {
+    const relax = hoursPage("main h4").filter((_, node) => normal(hoursPage(node).text()) === "Relaxen")
+      .toArray().flatMap(node => hoursPage(node).nextUntil("h4,h3", "p").toArray().map(p => normal(hoursPage(p).text())));
+    if (relax.includes("På måndagar är det endast damer på relaxen. Torsdagar endast herrar på relaxen.") &&
+        relax.includes("Övriga dagar gemensamt dam och herr.")) {
+      visit.notes.push("Relaxen: endast damer på måndagar och endast herrar på torsdagar. Övriga dagar är gemensamma.");
+      visit.links.push({ title: "Relaxens tider och information", url: source.url });
+    }
+  }
   appendStockholmMedleyPoolNotes(venue, factsPage, visit);
   appendSafirenPoolDetails(venue, factsPage, visit);
   appendGoCoPoolDetails(venue, factsPage, visit);
@@ -1364,32 +1434,104 @@ async function collectReviewedAmenities(venue, updated, prior, fetchOfficial, tr
   }
 }
 
-const jarfallabadetBabyUrl = medley + "/jarfallabadet/babysimskola/";
+const reviewedBabyCourseVenues = new Map([
+  ["jarfallabadet", ["Järfällabadet"]],
+  // The shared course collector already answers at facility level. Only
+  // keep this extra proof where visitors need to distinguish indoor/outdoor.
+  ["hjortensbergsbadet", ["Hjortenbergsbadet", 8342]], ["logarangsbadet", ["Lögarängsbadet", 13307]],
+  ["tinnerbacksbadet", ["Tinnerbäcksbadet", 1543]],
+]);
+const reviewedBabyCourseUrl = id => medley + "/" + id + "/babysimskola/";
 
-export function jarfallabadetBabyCourse(html) {
+export function medleyBabyCourse(html, id) {
+  const [name, key] = reviewedBabyCourseVenues.get(id) ?? [];
+  if (!name) return false;
   const page = load(html);
+  const canonical = page("link[rel=canonical]");
   const title = page("h1");
   const lesson = page(".tab-panel[data-title='Babysimskola - steg 1']");
   const bookable = lesson.find("medley-product-search[enable-event-search=true][event-search-name='*babysimskola steg 1*']");
-  return page("link[rel=canonical]").attr("href") === jarfallabadetBabyUrl &&
-    title.length === 1 && normal(title.text()) === "Simskola för baby Järfällabadet" &&
+  const facilityKeys = key === undefined ? [] : page("script:not([src])").toArray().flatMap(element => {
+    const text = page(element).text();
+    const match = text.match(/const facility = (\{"id":\d+,"key":\d+,[^;\n]+?\});\s*window.currentFacility = facility;/u);
+    if (!match) return [];
+    try {
+      const data = JSON.parse(match[1]);
+      return data.slug === id ? [data.key] : [];
+    } catch { return []; }
+  });
+  return canonical.length === 1 && canonical.attr("href") === reviewedBabyCourseUrl(id) &&
+    title.length === 1 && normal(title.text()) === "Simskola för baby " + name &&
+    (key === undefined || facilityKeys.length === 1 && facilityKeys[0] === key) &&
     lesson.length === 1 && bookable.length === 1 && /Från ca 3[-–]11 månader, med läkt navel[.]/iu.test(normal(lesson.text()));
 }
 
-async function collectJarfallabadetBabyCourse(section, prior, fetchOfficial, trySource, checkedAt) {
-  const verified = await trySource(jarfallabadetBabyUrl, async () => {
-    if (!jarfallabadetBabyCourse(await fetchOfficial(jarfallabadetBabyUrl))) {
-      throw new Error("Unrecognized Järfällabadet baby swimming course");
+export function jarfallabadetBabyCourse(html) {
+  return medleyBabyCourse(html, "jarfallabadet");
+}
+
+export function medleyBabyInventoryUrl(id) {
+  const key = reviewedBabyCourseVenues.get(id)?.[1];
+  if (!key) return;
+  const link = new URL("https://api-brp.medley.se/Products/ExtendedEventProducts");
+  link.searchParams.set("businessUnitIds", String(key));
+  link.searchParams.set("nameWildcard", "*babysimskola steg 1*");
+  return link.href;
+}
+
+function medleyBabyInventory(payload, id, today) {
+  const key = reviewedBabyCourseVenues.get(id)?.[1];
+  if (!Array.isArray(payload) || payload.length !== 1 || !Array.isArray(payload[0]) ||
+    payload[0].some(item => item?.businessUnit?.id !== key || !Array.isArray(item.events))) {
+    throw new Error("Unrecognized Medley baby swimming inventory");
+  }
+  return payload[0].some(item => /babysimskola steg 1/iu.test(item.name ?? "") && item.events.some(event => {
+    const day = event?.duration?.start?.slice(0, 10);
+    return typeof day === "string" && /^20\d\d-\d\d-\d\d$/u.test(day) && Number.isFinite(Date.parse(day)) &&
+      new Date(day).toISOString().slice(0, 10) === day &&
+      day >= today && /babysimskola steg 1/iu.test(event?.name ?? "");
+  }));
+}
+
+export async function collectMedleyBabyCourse(id, section, prior, fetchOfficial, trySource, checkedAt, today = checkedAt.slice(0, 10)) {
+  if (!reviewedBabyCourseVenues.has(id) || section.id !== "medley-" + id) return;
+  const url = reviewedBabyCourseUrl(id);
+  const inventory = medleyBabyInventoryUrl(id);
+  const proofUrl = inventory ?? url;
+  const priorValue = prior?.amenities.babysim;
+  const previous = priorValue?.source?.url === proofUrl ? priorValue : undefined;
+  // No upcoming sessions in this feed says nothing about separately sourced venue information.
+  if (!previous && priorValue?.source?.url && priorValue.available != null && section.amenities.babysim?.available == null) {
+    section.amenities.babysim = priorValue;
+  }
+  const rememberLink = () => {
+    if (!section.visit.links.some(link => link.url === url)) {
+      section.visit.links.push({ title: "Babysimskola på " + reviewedBabyCourseVenues.get(id)[0], url });
     }
-    return true;
+  };
+  const age = Date.parse(checkedAt) - Date.parse(previous?.source?.checkedAt ?? "");
+  if (inventory && previous && age >= 0 && age < 24 * 60 * 60 * 1000) {
+    if (previous.available === true || section.amenities.babysim?.available == null) section.amenities.babysim = previous;
+    if (previous.available === true) rememberLink();
+    return;
+  }
+  const verified = await trySource(proofUrl, async () => {
+    if (!medleyBabyCourse(await fetchOfficial(url), id)) {
+      throw new Error("Unrecognized Medley baby swimming course on " + url);
+    }
+    return inventory ? medleyBabyInventory(await fetchOfficial(inventory, "json"), id, today) : true;
   });
-  if (verified) {
-    section.amenities.babysim = { available: true, source: { url: jarfallabadetBabyUrl, checkedAt } };
-    if (!section.visit.links.some(link => link.url === jarfallabadetBabyUrl)) {
-      section.visit.links.push({ title: "Babysimskola på Järfällabadet", url: jarfallabadetBabyUrl });
-    }
-  } else if (prior?.amenities.babysim?.source?.url === jarfallabadetBabyUrl) {
-    section.amenities.babysim = prior.amenities.babysim;
+  if (verified === true) {
+    section.amenities.babysim = { available: true, source: { url: proofUrl, checkedAt } };
+    rememberLink();
+  } else if (verified === false && (section.amenities.babysim?.available == null ||
+    section.amenities.babysim?.source?.url === proofUrl)) {
+    // An empty booking feed does not prove that the pool never offers this course.
+    section.amenities.babysim = { available: null, source: { url: proofUrl, checkedAt } };
+  } else if (verified === undefined && previous &&
+    (previous.available === true || section.amenities.babysim?.available == null)) {
+    section.amenities.babysim = previous;
+    if (previous.available === true) rememberLink();
   }
 }
 
@@ -1696,7 +1838,9 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
             delete section.amenities.babysim;
           }
         }
-        if (venue.id === "jarfallabadet") await collectJarfallabadetBabyCourse(updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp);
+        if (reviewedBabyCourseVenues.has(venue.id)) {
+          await collectMedleyBabyCourse(venue.id, updated.sections[0], prior?.sections[0], fetchOfficial, trySource, stamp, today);
+        }
         if (venue.id === "myrsjo-badhus" || venue.id === "sora-simhall") {
           await collectReviewedAmenities(venue, updated, prior?.sections[0], fetchOfficial, trySource, stamp);
         }

@@ -6,6 +6,7 @@ const id = "vana-spa-skelleftea";
 const url = "https://www.elite.se/vana-spa/skelleftea/vana-spa-skelleftea/";
 const midnightLabel = "Midnight Spa";
 const midnightDates = ["2026-12-25","2026-12-26","2027-01-01","2027-01-02"];
+const holidayAdmissionDates = ["2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01"];
 const asBooking = interval => ({ ...interval, restricted: true, publicBookable: true });
 const selectVisible = ($, list) => list.filter((_,el)=>!$(el).closest("[hidden],[aria-hidden='true'],[inert]").length);
 const heading = ($, list, title) => selectVisible($,list).filter((_,el)=>normal($(el).text())===title);
@@ -55,5 +56,17 @@ export function skellefteaDaySpa($, venue, source, today, previous, group, excep
         validFrom:date,validTo:date,week,notes:[],source });
     }
   } else if (old.length) throw new Error("Missing previously verified Skellefteå Midnight Spa dates");
-  return { hours, exceptions, datedOnly: true };
+  const normalHours = heading($, part.children("h3"), "Öppettider");
+  const holidayLine = "25-26 /12 samt 31/12-1/1 är entrépriset 550kr";
+  const ordinary = normalHours.length === 1 ? normalHours.next("p") : $();
+  const strong = ordinary.find("strong em");
+  const notes = selectVisible($, strong).toArray().map(el => normal($(el).text()));
+  // The offer is in the ordinary hours paragraph, not the separate Midnight
+  // Spa sessions or the January promotional package.
+  const verifiedTariff = exact && notes.includes("Under julen har vi avvikande öppettider och priser.") &&
+    notes.includes("Julafton 24 dec -stängt") && notes.includes(holidayLine);
+  const notices = verifiedTariff ? holidayAdmissionDates.filter(valid).map(date => ({
+    from: date, to: date, url, text: "Ordinarie spaentré kostar 550 kr per person denna dag.",
+  })) : [];
+  return { hours, exceptions, notices, datedOnly: true };
 }

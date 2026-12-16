@@ -1021,6 +1021,17 @@ export function parseSection(html, item, checkedAt, extras = {}) {
         notices.unshift({ text, url: item.url, from: override.from, to: override.to });
       }
     }
+    if (item.id === "beckomberga-simhall" && item.environment === "indoor" &&
+        item.url === city + "/trana-gymma-simma/beckomberga-simhall/" && heading === "Beckomberga simhall" &&
+        /^Stängt 21[–-]22 december på grund av underhåll$/iu.test(title) &&
+        main.find(".last-updated time").attr("datetime") === "2026-12-15") {
+      const text = normal($(top).next("p").text());
+      if (/^Måndag 21 december och tisdag 22 december håller Beckomberga sim- och idrottshall stängt på grund av planerat elunderhåll\.$/iu.test(text)) {
+        const [from, to] = dateSpan(text, 2026);
+        alertDetails.push({ from, to, intervals: [] });
+        notices.unshift({ text, url: item.url, from, to });
+      }
+    }
     if (/pågående underhåll|driftstörning i|stängd för renovering|stängt för renovering|stängda \d|vi stänger tidigare/iu.test(title)) {
       const detail = $(top).next("p");
       const text = detail.length ? normal(detail.text()) : title;

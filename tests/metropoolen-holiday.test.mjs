@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {hoursFor} from "../src/availability.ts";
 import {parseRegistered} from "../scripts/registered.mjs";
+import {verifyMetropoolenPoster} from "../scripts/metropoolen-christmas-poster.mjs";
 import venues from "../data/registered-venues.json" with {type:"json"};
 const venue=venues.find(v=>v.id==="metropoolen");
 const days=["Måndag","Tisdag","Onsdag","Torsdag","Fredag","Lördag","Söndag"];
@@ -45,4 +46,28 @@ test("A January CMS update cannot certify regular holiday hours on cold starts",
 
 test("Metropoolen does not recast a group-only interval as public swim",()=>{
   assert.throws(()=>run(page.replace("06:00-09:00","06:00-09:00 (skolbad)"),"2026-12-13"),/Ambiguous Metropoolen holiday hours/);
+});
+
+test("Metropoolen's verified replacement poster applies only through January 17", async () => {
+  const img = "/contentassets/f5991573d5ba42f89d30462aaab9691f/image.png";
+  const poster = page.replace('<main class="page-content-main">', '<main class="page-content-main"><h1>Metropoolen</h1>')
+    .replace('<div class="collapsible-body"><table>' + rows.map(r => tr(...r)).join("") + '</table>',
+      '<div class="collapsible-body"><img src="' + img + '">');
+  const current = "2026-12-16", stamp = current + "T11:55:00Z";
+  const read = (html, at, proof, prior) => parseRegistered(venue, html, undefined, at, stamp,
+    undefined, prior, proof).sections[0];
+  const section = read(poster, current, true);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2026-12-21"), [{ start: 360, end: 1260 }]);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2027-01-15"), [{ start: 360, end: 1200 }]);
+  assert.deepEqual(hoursFor(section, section.hours[0], "2027-01-06"), [{ start: 600, end: 1020 }]);
+  assert.equal(hoursFor(section, { ...section.hours[0], label: "Undervisningsbassängen" }, "2027-01-06"), null);
+  assert.deepEqual(read(poster, "2027-01-18", undefined, section).exceptions, []);
+  assert.throws(() => read(poster.replace(img, "/another.png"), "2027-01-08", undefined, section), /Could not reverify/u);
+  const proof = await verifyMetropoolenPoster(poster, current, async (url, format) => {
+    assert.equal(url, "https://avesta.se" + img);
+    assert.equal(format, "bytes");
+    return Buffer.from("modified image");
+  }, (_, fn) => fn());
+  assert.equal(proof, false);
+  assert.throws(() => read(poster, current, proof), /Unverified Metropoolen Christmas poster/u);
 });

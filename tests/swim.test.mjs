@@ -1931,18 +1931,22 @@ test("Oxievångsbadet imports two public lanes only during dated school swimming
   const { default: registry } = await import("../data/registered-venues.json", { with: { type: "json" } });
   const venue = registry.find(entry => entry.id === "oxievangsbadet");
   const hours = '<main><h2>Ordinarie öppettider</h2><p>Måndag–söndag: 09.00–20.00</p>' +
-    "<h2>Avvikande öppettider</h2><p>Stängt: Julafton.</p>" +
+    "<p>Följande öppettider gäller 1 januari–31 maj och 1 september–31 december.</p>" +
+    "<h2>Avvikande öppettider</h2><p>Stängt: Julafton, Midsommarafton, Midsommardagen.</p>" +
+    "<h3>Begränsade öppettider</h3><ul><li>Nationaldagen: 10.00–15.00</li></ul>" +
+    "<p>Hela anläggningen håller stängt under perioden 1 juli–1 augusti för årligt underhåll av badet.</p>" +
     "<p>60 minuter innan stängning: kassan stänger.</p><p>30 minuter innan stängning: bassänger stänger.</p></main>";
   const allocation = "Då används två av bassängens fyra banor för undervisning, medan de två övriga banorna är öppna för motionssim.";
   const published = '<main><div class="pagecontent"><p>' + allocation + "</p>" +
     '<div class="sv-text-portlet"><h3>Kommande tider för skolsim</h3><h4>2026</h4>' +
     "<ul><li>Måndag 26 oktober kl. 08.30–11.00</li><li>Torsdag 24 december kl. 09.00–11.35</li></ul>" +
-    "<h4>2027</h4><ul><li>Måndag 22 februari kl. 08.30–11.00</li><li>Tisdag 23 februari kl. 10.00–12.00</li></ul>" +
+    "<h4>2027</h4><ul><li>Måndag 22 februari kl. 08.30–11.00</li><li>Tisdag 23 februari kl. 10.00–12.00</li>" +
+    "<li>Tisdag 1 juni kl. 10.00–11.00</li><li>Onsdag 1 september kl. 08.30–11.00</li></ul>" +
     '</div><div class="sv-text-portlet"><h4>2027</h4><ul><li>Onsdag 24 februari kl. 09.05–11.35</li></ul></div></div></main>';
   const checkedAt = "2026-12-03T08:30:00Z";
-  const collect = (school, previous, stamp = checkedAt, day = "2026-12-03") => importRegistered(async url => {
+  const collect = (school, previous, stamp = checkedAt, day = "2026-12-03", edition = hours) => importRegistered(async url => {
     if (url === venue.url) return "<main><p>Under vissa tider används två av fyra banor i stora bassängen för skolsim.</p></main>";
-    if (url === venue.hoursUrl) return hours;
+    if (url === venue.hoursUrl) return edition;
     if (url === venue.supplementalPoolsUrl && school) return school;
     throw new Error("Unrelated or unavailable fixture URL");
   }, async (label, read) => {
@@ -1952,15 +1956,58 @@ test("Oxievångsbadet imports two public lanes only during dated school swimming
   const facilities = await collect(published);
   const [section] = facilities[0].sections;
   assert.equal(section.pools[0].lanes, 4);
+  for (const kind of ["swim", "entry"]) {
+    const regular = section.hours.find(group => group.kind === kind);
+    for (const date of ["2027-05-31", "2027-06-06", "2027-09-01"]) assert.ok(hoursFor(section, regular, date)?.length, date);
+    for (const date of ["2027-06-01", "2027-08-02", "2027-08-31"]) assert.equal(hoursFor(section, regular, date), null, date);
+    for (const date of ["2027-06-25", "2027-07-01", "2027-08-01"]) assert.deepEqual(hoursFor(section, regular, date), [], date);
+  }
   assert.deepEqual(section.schedules.map(({ length, windows }) => [length, windows]), [[25, [
     { date: "2027-02-22", start: 540, end: 660, publicLanes: 2, activities: ["Skolsim"] },
     { date: "2027-02-23", start: 600, end: 720, publicLanes: 2, activities: ["Skolsim"] },
+    { date: "2027-09-01", start: 540, end: 660, publicLanes: 2, activities: ["Skolsim"] },
   ]]]);
   const [outage] = await collect(undefined, { facilities }, "2027-02-23T09:00:00Z", "2027-02-23");
   assert.equal(outage.sections[0].schedules[0].checkedAt, checkedAt);
-  assert.deepEqual(outage.sections[0].schedules[0].windows.map(window => window.date), ["2027-02-23"]);
+  assert.deepEqual(outage.sections[0].schedules[0].windows.map(window => window.date), ["2027-02-23", "2027-09-01"]);
+  const [unrecognised] = await collect(published, { facilities }, "2026-12-04T08:30:00Z", "2026-12-04",
+    hours.replace("Följande öppettider gäller 1 januari–31 maj och 1 september–31 december.", "Se sommarens öppettider."));
+  assert.deepEqual(unrecognised.sections[0].sources.hours, section.sources.hours);
+  assert.equal(hoursFor(unrecognised.sections[0], unrecognised.sections[0].hours[0], "2027-06-01"), null);
   const [changed] = await collect(published.replace(allocation, ""), { facilities });
   assert.deepEqual(changed.sections[0].schedules, []);
+});
+
+test("Malmö youth membership notes are venue-specific and apply only without an adult", async () => {
+  const { default: registry } = await import("../data/registered-venues.json", { with: { type: "json" } });
+  for (const [id, name, sibling] of [["hylliebadet", "Hylliebadet", "Oxievångsbadet"], ["oxievangsbadet", "Oxievångsbadet", "Hylliebadet"]]) {
+    const venue = registry.find(entry => entry.id === id);
+    const rule = venue.visitPages.find(page => page.url.includes("Medlemskap-for-unga"));
+    const opening = id === "oxievangsbadet" ? "Från 7 oktober 2026 måste du som är 12–17 år" : "Du som är 12–17 år måste";
+    const source = bath => `<main><p>${opening} vara registrerad medlem för att bada på ${bath} utan vuxet sällskap. Du måste också vara simkunnig.</p></main>`;
+    const collect = (html, previous) => importRegistered(async url => {
+      if (url === venue.url || url === venue.hoursUrl) return `<main><h1>${name}</h1><h2>Ordinarie öppettider</h2>` +
+        "<p>Måndag–söndag: 09.00–20.00</p><p>Följande öppettider gäller 1 januari–31 maj och 1 september–31 december.</p>" +
+        "<h2>Avvikande öppettider</h2><p>Stängt: Julafton.</p>" +
+        "<p>60 minuter innan stängning: kassan stänger.</p><p>30 minuter innan stängning: bassänger stänger.</p></main>";
+      if (url === rule.url && html) return html;
+      throw new Error("Unavailable fixture URL");
+    }, async (label, read) => {
+      if (label !== venue.name && !URL.canParse(label)) return;
+      try { return await read(); } catch { return undefined; }
+    }, previous, "2026-12-16T13:00:00Z", "2026-12-16");
+    const note = rule.rules[0].text;
+    const facilities = await collect(source(name));
+    assert.ok(facilities[0].sections[0].visit.notes.includes(note));
+    assert.ok(facilities[0].sections[0].visit.links.some(link => link.url === rule.url));
+    const [outage] = await collect(undefined, { facilities });
+    assert.ok(outage.sections[0].visit.notes.includes(note));
+    const [wrongWithoutPrior] = await collect(source(sibling));
+    assert.ok(!wrongWithoutPrior.sections[0].visit?.notes.includes(note));
+    const [wrong] = await collect(source(sibling), { facilities });
+    assert.ok(wrong.sections[0].visit.notes.includes(note));
+    assert.ok(wrong.sections[0].visit.links.some(link => link.url === rule.url));
+  }
 });
 
 test("venue-specific visitor offers respect a documented closure on the same page", () => {

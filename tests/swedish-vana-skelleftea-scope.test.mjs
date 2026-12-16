@@ -34,3 +34,15 @@ test("Lost or conflicting Skellefteå proof cannot overwrite an accepted timetab
  assert.throws(()=>run(fixture.replace("Vana Spa i Skellefteå","Vana Spa i ett annat hotell")),/Unrecognized/u);
  assert.throws(()=>run(fixture.replace("Fredagar 25 december, 1 januari","Fredagar 25 december"),"2026-12-12",prior),/Midnight Spa/u);
 });
+test("Skellefteå publishes its holiday price only for ordinary admission and the four named dates",()=>{
+ const price = '<h3>Öppettider</h3><p><strong><em>Under julen har vi avvikande öppettider och priser.</em></strong><br>' +
+  '<strong><em>Julafton 24 dec -stängt</em></strong><br><strong><em>25-26 /12 samt 31/12-1/1 är entrépriset 550kr</em></strong></p>';
+ const current = fixture.replace("<h4>",price+"<h4>");
+ const parsed=run(current);
+ assert.deepEqual(parsed.notices.map(n=>[n.from,n.to,n.text]),["2026-12-25","2026-12-26","2026-12-31","2027-01-01"].map(d=>
+   [d,d,"Ordinarie spaentré kostar 550 kr per person denna dag."]));
+ assert.deepEqual(run(current.replace("Öppettider", "Nyårspaket")).notices, []);
+ assert.deepEqual(run(current,"2027-01-02").notices, []);
+ assert.deepEqual(run(current.replace("550kr", "500kr")).notices, []);
+ assert.deepEqual(parsed.hours,run().hours);
+});

@@ -11,7 +11,7 @@ test("Göteborg reads pool measurements under their own heading and distinguishe
     "<h2>Undervisningsbassäng</h2><p>Temperatur: cirka 31–32 grader<br>Längd: 12,5 meter<br>Max antal personer per simbana: 6</p>" +
     "<h2>Havsbadet</h2><p>Temperatur: cirka 18 grader</p></main>";
   assert.deepEqual(goteborgPoolDetails(section, html).pools, [
-    { name: "25-metersbassäng", kind: "lap", length: 25, lanes: 9, temperature: [26, 26] },
+    { name: "25-metersbassäng", kind: "lap", length: 25, lanes: 9, temperatureApproximate: 26 },
     { name: "Undervisningsbassäng", kind: "teaching", length: 12.5, temperature: [31, 32] },
   ]);
   assert.throws(() => goteborgPoolDetails({ name: "Kärra simhall" }, html), /Unexpected Göteborg/);
@@ -42,6 +42,12 @@ test("Göteborg reports each basin's own dimensions and qualifies maximum and ad
     "Barnbassäng – maxdjup 75 cm.",
     "Undervisnings- och rehabbassäng – 13 × 8 m, justerbart djup 0–1,8 m.",
   ]);
+  const source = { url: "https://goteborg.se/wps/portal/enheter/angered-arena/bada/bassanger", checkedAt: "2026-12-16T14:00:00Z" };
+  const { pools } = goteborgPoolDetails(section, html, source);
+  assert.deepEqual(pools.map(p => p.width), [20, undefined, 8]);
+  assert.deepEqual(pools.map(p => p.temperatureSource), [source, source, source]);
+  assert.equal(pools[0].temperature, undefined);
+  assert.equal(pools[0].temperatureApproximate, 26);
 });
 
 test("Lilla Amundön keeps the shallow and deep ends distinct", () => {
@@ -80,4 +86,41 @@ test("Lundbybadet refreshes its café directly and retains the source during a d
   assert.deepEqual(cafe(facilities), { available: true, source: { url: source, checkedAt: first } });
   assert.deepEqual(cafe(await run(undefined, next, { facilities })), cafe(facilities));
   assert.equal(cafe(await run("<main><p>Du får äta medhavd fika.</p></main>", next, { facilities })), undefined);
+});
+
+test("Göteborg canonical pool route preserves prior alias measurements if the new URL fails", async () => {
+  const venue = venues.find(item => item.id === "angered-arena");
+  const stamp = "2026-12-16T11:00:00Z";
+  const old = { url: venue.supplementalPoolsLegacyUrl, checkedAt: stamp };
+  const html = '<title>Bassänger - Angered Arena - Göteborgs Stad</title><main>' +
+    "<h2>25-metersbassäng</h2><p>Temperatur: cirka 26 grader<br>Längd: 25 meter<br>Bredd: 20 meter</p></main>";
+  const oldPools = [{ name: "25-metersbassäng", kind: "lap", length: 25, temperatureApproximate: 26, temperatureSource: old }];
+  const previous = { facilities: [{ id: venue.id, sections: [{
+    id: venue.id, sources: { details: old }, pools: oldPools, amenities: {}, visit: { notes: [], links: [] },
+    hours: [], exceptions: [], notices: [], holidays: [],
+  }] }] };
+  const checkedAt = "2026-12-16T12:00:00Z";
+  const today = "2026-12-16";
+  const opening = { entries: Array.from({ length: 7 }, (_, index) => ({
+    date: `2026-12-${16 + index}`, entries: [{ type: "function", visit: { open: true, times: [{ start: "08:00", end: "17:00" }] } }],
+  })) };
+  const run = async body => {
+    const result = await importRegistered(async url => {
+      if (new URL(url).hostname === "microservices.goteborg.se") return opening;
+      if (url === venue.url) return "<main><h1>Angered Arena</h1></main>";
+      if (url === venue.supplementalPoolsUrl && body) return body;
+      throw new Error("Source unavailable");
+    }, async (label, read) => {
+      if (label === venue.name || URL.canParse(label)) {
+        try { return await read(); } catch { return undefined; }
+      }
+    }, previous, checkedAt, today);
+    return result.find(item => item.id === venue.id).sections[0];
+  };
+  const failed = await run();
+  assert.deepEqual(failed.pools, oldPools);
+  assert.deepEqual(failed.sources.details, old);
+  const resolved = await run(html);
+  assert.deepEqual(resolved.pools[0].temperatureSource, { url: venue.supplementalPoolsUrl, checkedAt });
+  assert.equal(resolved.pools[0].width, 20);
 });

@@ -1498,6 +1498,17 @@
   ],
   "eriksdalsbadets-utomhusbassanger": [
     {
+      "url": "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/eriksdalsbadets-utomhusbassanger/",
+      "title": "Engångsentré till utomhusbassängerna",
+      "selector": "main:has(h1:contains('Eriksdalsbadets utomhusbassänger')) h2:contains('Priser') + p",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Vuxna|Studerande/pensionärer/arbetslösa|Barn/ungdom 4–19 år):",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
+    },
+    {
       "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
       "title": "Sommarkort, 24 maj–29 augusti 2027",
       "selector": ".section:has(> h2:contains('Sommarkort')):has(> p:contains('24 maj–29 augusti 2027')) .wide-table:has(> h3:contains('Sommarkort för alla våra utomhusbad'))",
@@ -2594,6 +2605,23 @@
       "priceRows": "^Engångsentré \\("
     }
   ],
+  "himlabadet-utebad": [
+    {
+      "url": "https://himlabadet.se/priser/#motionsimamputebad",
+      "title": "Entré för motionssim och utebad",
+      "prices": true,
+      "selector": "#motionsimamputebad",
+      "rows": "tr",
+      "priceColumns": [
+        "Vuxen",
+        "3-17 år",
+        "Pensionär & student"
+      ],
+      "priceRows": "^Engångsentré \\(",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
+    }
+  ],
   "himmelstalundsbadet": [
     {
       "url": "https://norrkoping.se/se-och-gora/fritid-och-aktiviteter/simhallar-och-utomhusbassanger/himmelstalundsbadet",
@@ -2735,7 +2763,11 @@
       "url": "https://www.hoor.se/uppleva-gora/hoors-bad-och-sportcentrum/simhall-badhus/priser/",
       "title": "Priser och badentré",
       "prices": true,
-      "heading": "Enstaka besök"
+      "selector": ".c-accordion__section:has(.c-accordion__button-column:contains(\"Enstaka besök\")) > .c-accordion__content",
+      "rows": "li",
+      "priceRows": "^(?:Barn 3-17 år|Vuxen från 18 år|Senior och student|Grupp [12]):",
+      "requiredPriceRows": 5,
+      "retainLastGoodOnFailure": true
     }
   ],
   "horndals-badhus": [
@@ -3007,7 +3039,14 @@
   "jarvabadet": [
     {
       "url": "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/jarvabadet/",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "main:has(h1:contains('Järvabadet')) h2:contains('Priser') + p",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Vuxna|Studerande/pensionärer/arbetslösa|Barn/ungdom 4–19 år):",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
     },
     {
       "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
@@ -3121,7 +3160,14 @@
   "kampementsbadet": [
     {
       "url": "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/kampementsbadet/",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "main:has(h1:contains('Kampementsbadet')) h2:contains('Priser') + p",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Vuxna|Studerande/pensionärer/arbetslösa|Barn/ungdom 4–19 år):",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
     },
     {
       "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
@@ -3396,8 +3442,13 @@
   ],
   "kronoskogsbadet": [
     {
-      "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhusbassanger#h-KronoskogsbadetLjungby",
-      "title": "Badentré och öppettider"
+      "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhusbassanger",
+      "title": "Fri entré",
+      "selector": "main p",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^I kommunen finns det två utomhusbassänger: Ringbadet i Lagan och Kronoskogsbadet i Ljungby[.] Det är gratis för alla att bada[.]$",
+      "requiredPriceRows": 1
     }
   ],
   "kumlabybadet": [
@@ -5161,8 +5212,13 @@
   ],
   "ringbadet-lagan": [
     {
-      "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhusbassanger#h-RingbadetiLagan",
-      "title": "Badentré och öppettider"
+      "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/utomhusbassanger",
+      "title": "Fri entré",
+      "selector": "main p",
+      "rows": "p",
+      "prices": true,
+      "priceRows": "^I kommunen finns det två utomhusbassänger: Ringbadet i Lagan och Kronoskogsbadet i Ljungby[.] Det är gratis för alla att bada[.]$",
+      "requiredPriceRows": 1
     }
   ],
   "risobadet": [
@@ -6045,10 +6101,13 @@
       "url": "https://www.stromstad-bad.se/simhall/",
       "title": "Priser och badentré",
       "prices": true,
-      "heading": "Prislista:",
-      "rows": ".qode-apl-item-top",
-      "audienceHeading": "h3.qode-apl-title",
-      "priceRows": " – Engångsbad \\d+ kr$"
+      "selector": "html:has(head link[rel=canonical][href='https://stromstad-bad.se/simhall']) main section[aria-labelledby='prislista-rubrik']",
+      "heading": "Prislista",
+      "rows": "dl > div:has(>dt:contains('Engångsbad'))",
+      "audienceHeading": "h3",
+      "priceRows": "^Vuxen \\(20\\+\\) – Engångsbad \\d+ kr$",
+      "requiredPriceRows": 1,
+      "retainLastGoodOnFailure": true
     }
   ],
   "stromstads-rehabbassang": [
@@ -6882,7 +6941,14 @@
   "vanadisbadet": [
     {
       "url": "https://motionera.stockholm/hitta-utomhusbassang/utomhusbassang/vanadisbadet/",
-      "title": "Priser och badentré"
+      "title": "Priser och badentré",
+      "selector": "main:has(h1:contains('Vanadisbadet')) h2:contains('Priser') + p",
+      "rows": "p",
+      "lineBreakRows": true,
+      "prices": true,
+      "priceRows": "^(?:Vuxna|Studerande/pensionärer/arbetslösa|Barn/ungdom 4–19 år):",
+      "requiredPriceRows": 3,
+      "retainLastGoodOnFailure": true
     },
     {
       "url": "https://motionera.stockholm/trana-gymma-simma/priser/",
@@ -7443,6 +7509,17 @@
       "rows": "tr",
       "priceColumn": "Enkelbiljett",
       "priceRows": "^(?:Småbarn|Barn|Ungdom|Vuxen|Pensionär|Familj)\\b"
+    },
+    {
+      "url": "https://ystad.se/uppleva-och-gora/idrott-motion-och-aktiviteter/bad/ystad-arena-bad/priser#h-Motionsbassangen",
+      "title": "Motionssim – ordinarie entré",
+      "prices": true,
+      "heading": "Motionsbassängen",
+      "rows": "tr",
+      "priceColumn": "Enkelbiljett",
+      "priceRows": "^(?:Småbarn|Barn|Ungdom|Vuxen|Pensionär)\\b",
+      "requiredPriceRows": 5,
+      "retainLastGoodOnFailure": true
     }
   ],
   "ystad-saltsjobad": [

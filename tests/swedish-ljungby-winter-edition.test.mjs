@@ -23,9 +23,9 @@ const html = '<link rel="canonical" href="' + url + '"><meta name="rek:moddate" 
   "<h2>Avvikande öppettider/information</h2><p>Följande datum har ändrade öppettider. Du hittar ordinarie öppettider längre ner på sidan.</p>" +
   "<ul>" + rows.map(row => "<li>" + row + "</li>").join("") + "</ul></div></div></main>";
 
-function parse(source = html, today = day, facility = venue) {
+function parse(source = html, today = day, facility = venue, priorNotices) {
   const exceptions = [], notices = [];
-  const matched = ljungbyWinterEdition(load(source), facility, { url }, today, hours, exceptions, notices);
+  const matched = ljungbyWinterEdition(load(source), facility, { url }, today, hours, exceptions, notices, priorNotices);
   return { matched, exceptions, notices };
 }
 
@@ -50,4 +50,23 @@ test("Ljungby fails closed on changed scope or incomplete current dates", () => 
   assert.throws(() => parse(html.replace("Ljungby simhall och äventyrsbad", "Ljungby gym")), /Missing/u);
   assert.equal(parse(html, "2027-05-07").matched, false);
   assert.equal(parse(html, day, { id: "lidhults-simhall" }).matched, false);
+});
+test("Ljungby's Wibit activity notices do not change the swimming timetable", () => {
+  const activity = '<div class="sv-text-portlet-content"><p>Under december finns hinderbanan (Wibitbanan) i simhallens stora bassäng.</p>' +
+    '<p>Banan är öppen följande tider i december:</p><ul>' +
+    ["21 december kl. 12.00-16.00", "28 december kl. 11.00-15.00", "30 december kl. 12.00-16.00", "2 december kl. 12.00-16.00",
+      "29 december kl. 12.00-16.00", "27 december kl. 12.00-16.00"].map(row => `<li>${row}</li>`).join("") + '</ul></div>';
+  const source = html.replace("2026-12-10T08", "2026-12-15T08").replace("</main>", activity + "</main>");
+  const latest = parse(source,"2026-12-16");
+  const upcoming = result => result.notices.filter(n => n.text.startsWith("Wibit-"));
+  assert.deepEqual(upcoming(latest).map(n => n.from), ["2026-12-21", "2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30"]);
+  assert.deepEqual(latest.exceptions, parse(html,"2026-12-16").exceptions);
+  assert.deepEqual(upcoming(parse(source.replace("2 december kl.", "22 december kl."),"2026-12-16")), []);
+  assert.deepEqual(upcoming(parse(source,"2026-12-31",venue,latest.notices)), []);
+  const partial = parse(source.replace("<li>21 december kl. 12.00-16.00</li>", ""), "2026-12-22", venue, latest.notices);
+  assert.deepEqual(upcoming(partial), upcoming(latest).filter(notice => notice.from > "2026-12-21"));
+  assert.deepEqual(partial.exceptions, parse(html, "2026-12-22").exceptions);
+  const updated = parse(source.replace("21 december kl. 12.00-16.00", "21 december kl. 13.00-16.00"),
+    "2026-12-16", venue, latest.notices);
+  assert.match(upcoming(updated)[0].text, /13[.]00–16[.]00/u);
 });

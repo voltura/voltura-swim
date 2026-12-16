@@ -17,7 +17,7 @@ export function osterasChristmas($, today, label) {
   if (!title.length && !table.length) return [];
   if (title.length !== 1 || table.length !== 1 ||
       !/^Vecka 52\s*[−–-]\s*53:/u.test(title.text().trim()) ||
-      !lines($, $("main p")).includes("Uppdaterad: 8 december 2026")) {
+      !lines($, $("main p")).some(row => /^Uppdaterad: (?:8|14) december 2026$/u.test(row))) {
     throw Error("Unconfirmed Österåsbadet holiday edition");
   }
   const rows = table.find("tr").toArray();

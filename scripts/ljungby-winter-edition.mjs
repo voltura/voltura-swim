@@ -8,8 +8,32 @@ const end = "2027-05-06";
 const identity = "Ljungby simhall och äventyrsbad";
 const officialDays = new Set(["2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-30","2026-12-31","2027-01-01","2027-01-05","2027-01-06"]);
 const actualTime = str => clockRanges("00:00-" + str)?.[0]?.end;
+const wibitDays = new Set(["02", "21", "27", "28", "29", "30"]);
 
-export function ljungbyWinterEdition($, venue, source, today, hours, exceptions, notices) {
+function wibitProgramme($, today) {
+  if (today > "2026-12-30") return [];
+  if (!/^2026-12-(?:1[5-9]|2\d|3\d)T/u.test($("meta[name='rek:moddate']").attr("content") ?? "")) return;
+  const label = $("main .sv-text-portlet-content > p").filter((_, node) =>
+    normal($(node).text()) === "Banan är öppen följande tider i december:" &&
+    normal($(node).prev("p").text()).startsWith("Under december finns hinderbanan (Wibitbanan) i simhallens stora bassäng."));
+  if (label.length !== 1 || label.closest("[hidden],[aria-hidden='true'],[inert]").length) return;
+  const days = new Set();
+  const programme = [];
+  for (const node of label.next("ul").children("li").toArray()) {
+    const text = normal($(node).text());
+    const match = /^(\d{1,2}) december kl\. (\d{1,2}[.:]\d{2}[-–]\d{1,2}[.:]\d{2})$/u.exec(text);
+    const clock = match && clockRanges(match[2]);
+    const day = match?.[1].padStart(2, "0");
+    if ($(node).closest("[hidden],[aria-hidden='true'],[inert]").length || !wibitDays.has(day) || days.has(day) || clock?.length !== 1) return;
+    days.add(day);
+    const date = `2026-12-${day}`;
+    if (date >= today) programme.push({ from: date, to: date, url,
+      text: `Wibit-hinderbanan i stora bassängen är öppen kl. ${match[2].replace("-", "–")}.` });
+  }
+  return days.size === wibitDays.size ? programme.sort((a, b) => a.from.localeCompare(b.from)) : undefined;
+}
+
+export function ljungbyWinterEdition($, venue, source, today, hours, exceptions, notices, priorNotices = []) {
   if (venue.id !== "ljungby-simhall" || today < start || today > end || source.url !== url) return false;
   const anchor = $("#svid12_39b9eecc18df28a9e454b54d > .sv-text-portlet-content");
   const isSmallBlock = anchor.length === 1 && anchor.children("ul").length === 1 &&
@@ -60,5 +84,10 @@ export function ljungbyWinterEdition($, venue, source, today, hours, exceptions,
     // A general facility clock may differ from each water programme.
     notices.push({ from: date, to: date, text: event.text, url });
   }
+  // This is a timed activity, not admission, general hours or a lap closure.
+  const activity = wibitProgramme($, today) ?? priorNotices.filter(notice => notice.from === notice.to &&
+    notice.from >= today && notice.url === url && /^2026-12-(?:21|27|28|29|30)$/u.test(notice.from) &&
+    /^Wibit-hinderbanan i stora bassängen är öppen kl[.] \d{1,2}[.:]\d{2}–\d{1,2}[.:]\d{2}[.]$/u.test(notice.text));
+  notices.push(...activity);
   return true;
 }

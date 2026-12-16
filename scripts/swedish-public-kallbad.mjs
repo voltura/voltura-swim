@@ -71,9 +71,10 @@ export function sibbarpsPublicSauna($, _venue, source, today) {
   const rows = lines($, scope.children("p"));
   const winter = rows.indexOf("VINTERTID 1 OKT- 31 MARS");
   const summer = rows.indexOf("SOMMARTID");
+  const christmas = summer === 18 && rows[8] === "ÖPPETIDER I JUL";
   const fee = lines($, $("main .sqs-html-content").children("p")).join(" ");
   if (!canonical($, source, url) || !$("title").text().includes("Sibbarps Kallbadhus") || scope.length !== 1 ||
-      winter !== 0 || summer !== 8 || rows[summer + 1] !== "1 APRIL -30 SEP" ||
+      winter !== 0 || (!christmas && summer !== 8) || rows[summer + 1] !== "1 APRIL -30 SEP" ||
       !/Vuxen.{0,80}Engångsbesök.{0,40}\d+\s*(?:kr|:-)/iu.test(fee)) throw Error("Missing Sibbarps public hours or admission");
   const parse = parts => {
     const week = weekdays.map(() => []);
@@ -108,7 +109,7 @@ export function sibbarpsPublicSauna($, _venue, source, today) {
     return { week, holiday };
   };
 
-  const season = [parse(rows.slice(1, summer)), parse(rows.slice(summer + 2))];
+  const season = [parse(rows.slice(1, christmas ? 8 : summer)), parse(rows.slice(summer + 2))];
   const year = Number(today.slice(0, 4));
   const spec = { label: "Kallbad med bastu", kind: "swim" };
   const hours = [];
@@ -136,9 +137,30 @@ export function sibbarpsPublicSauna($, _venue, source, today) {
       if (date >= today && !byDateOverride.has(date)) byDateOverride.set(date, byDate(date).holiday);
     }
   }
+  let newYearEvent = false;
+  if (christmas && today <= "2027-01-01" && closures.includes("Julafton") &&
+      closures.includes("Nyårsafton - Dock öppet för event")) {
+    const dates = rows.slice(9, summer);
+    if (!/^24 dec julafton stängt$/iu.test(dates[0]) ||
+        !/^25 dec 10-14 öppet som vanligt Sip&Dip 14-17 mix med badkläder$/iu.test(dates[1]) ||
+        !/^1 jan som vanligt 10-14 , Sip&Dip 14-17 mix med badkläder & Aufguss$/iu.test(dates[8])) {
+      throw Error("Unverified Sibbarps Christmas edition");
+    }
+    const mixed = [{ start: 600, end: 840 }, { start: 840, end: 1020, note: "Mix med badkläder" }];
+    for (const date of ["2026-12-25", "2027-01-01"]) if (date >= today) byDateOverride.set(date, mixed);
+    for (const [i, expected] of [26, 27, 28, 29, 30].entries()) {
+      const row = /^(\d{2}) dec (\d{1,2}[-–]\d{1,2})$/iu.exec(dates[i + 2]);
+      const range = row && Number(row[1]) === expected && clockRanges(fullClock(row[2]));
+      if (range?.length !== 1) throw Error("Invalid dated Sibbarps hours");
+      const date = "2026-12-" + expected;
+      if (date >= today) byDateOverride.set(date, range);
+    }
+    newYearEvent = /^31 dec Nyårsdoppet mix med badkläder hela anläggningen\s*, fri entré öppen kl 10-15\b/iu.test(dates[7]);
+  }
   const exceptions = [];
   for (const [date, intervals] of byDateOverride) addOverride(exceptions, spec, date, intervals);
   const notices = today <= "2026-12-31" ? [{ from: "2026-12-31", to: "2026-12-31",
-    text: "Stängt för ordinarie bad på nyårsafton. Event har egna villkor.", url }] : [];
+    text: newYearEvent ? "Stängt för ordinarie bad. Nyårsdoppet kl. 10.00–15.00, fri entré och badkläder i hela anläggningen."
+      : "Stängt för ordinarie bad på nyårsafton. Event har egna villkor.", url }] : [];
   return { hours, exceptions, notices };
 }
