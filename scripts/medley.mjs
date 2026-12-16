@@ -457,6 +457,11 @@ function lidingoMultiHours(group, lines, exceptions, today) {
 export function medleyHours($, venue, today, checkedAt) {
   const source = { url: venue.url + "oppettider/", checkedAt };
   const currentMonday = addDays(today, -weekday(today));
+  const central = venue.id === "centralbadet" && source.url === medley + "/centralbadet/oppettider/" &&
+    $("link[rel=canonical]").attr("href") === source.url &&
+    normal($("main h1").text()) === "Öppettider på Centralbadet";
+  const centralLap = "25-m bassängen motionssim", centralPlay = "Lek/Hopptorn 25-m bassängen", centralCrocco = "Crocco Island";
+  let centralSaturdayPlay = false;
   const amenityHours = new Set();
   const lidingoOneOff = [];
   const fjarasEarlyCardholders = venue.id === "fjaras-simhall" &&
@@ -473,8 +478,9 @@ export function medleyHours($, venue, today, checkedAt) {
   const groups = $("table tbody tr").toArray().flatMap(row => {
     const cells = $(row).children("td").toArray();
     const label = normal($(cells[0]).text());
-    const play = /^(?:Lek & Rutschkanor|Lek i (?:25\s*m\s+|multi)bassängen)$/iu.test(label);
-    const kind = play || Object.hasOwn(outdoorSections, venue.id) && outdoorHoursPattern.test(label)
+    const play = /^(?:Lek & Rutschkanor|Lek i (?:25\s*m\s+|multi)bassängen)$/iu.test(label) || central && label === centralPlay;
+    const crocco = central && label === centralCrocco;
+    const kind = play || crocco || Object.hasOwn(outdoorSections, venue.id) && outdoorHoursPattern.test(label)
       ? "swim" : rowKind(label, venue.environment === "outdoor");
     const amenity = /^(?:café|kafé)$/iu.test(label) ? "cafe"
       : /^hopptorn$/iu.test(label) ? "divingTower" : undefined;
@@ -519,7 +525,21 @@ export function medleyHours($, venue, today, checkedAt) {
     const poolLength = play ? undefined : label.match(/\b(25|50)[ -]*m(?:eters?)?\b/iu)?.[1];
     const poolKind = poolLength || /motions(?:sim|bassäng)/iu.test(label) ? "lap"
       : /undervisningsbassäng|multibassäng/iu.test(label) ? "teaching"
-        : play || /äventyrs|familjebad|aktivitetsbad/iu.test(label) ? "leisure" : undefined;
+        : play || crocco || /äventyrs|familjebad|aktivitetsbad/iu.test(label) ? "leisure" : undefined;
+    if (central && label === centralLap) {
+      const flags = $(cells[6]).find("small.oh-info").toArray().filter(node =>
+        !$(node).closest("[hidden],[aria-hidden=true i],[inert]").length);
+      const cutoff = flags.map(node => normal($(node).text())).find(text => /^Endast lek från \d{1,2}:\d{2}$/iu.test(text));
+      if (cutoff) {
+        const end = minute(cutoff.split(" ").at(-1));
+        const saturday = week[5];
+        if (saturday?.length !== 1 || !(saturday[0].start < end && end < saturday[0].end)) {
+          throw new Error("Unrecognized Centralbadet Saturday lap cutoff");
+        }
+        centralSaturdayPlay = true;
+        week[5] = [{ ...saturday[0], end }];
+      }
+    }
     const notes = restricted ? [label] : [];
     if ($("link[rel=canonical]").attr("href") === source.url && kind === "swim") {
       const fridayInfo = $(cells[5]).find("small.oh-info").toArray().filter(node =>
@@ -547,7 +567,8 @@ export function medleyHours($, venue, today, checkedAt) {
   });
   // An explicit admission row takes precedence over a longer staffed reception window.
   const explicit = groups.some(group => group.kind === "entry" && /entré|insläpp/iu.test(group.label));
-  const hours = groups.filter(group => !explicit || group.kind !== "entry" || /entré|insläpp/iu.test(group.label));
+  const hours = groups.filter(group => (!explicit || group.kind !== "entry" || /entré|insläpp/iu.test(group.label)) &&
+    (group.label !== centralPlay || central && centralSaturdayPlay));
   const exceptions = [];
   const notices = [];
   const holidaySwimming = [];
@@ -666,6 +687,22 @@ export function medleyHours($, venue, today, checkedAt) {
         ["Äventyrsbadet & Rutschkana", "Lek i 25m bassängen", "Lek i multibassängen"].includes(group.label))) {
         for (const date of affected) leaveUnconfirmed(group, date);
       }
+    }
+  }
+  if (central) {
+    const playGroup = hours.find(group => group.label === centralPlay);
+    const croccoGroup = hours.find(group => group.label === centralCrocco);
+    const lapOverrides = exceptions.filter(row => row.kind === "swim" && row.label === centralLap);
+    // An ordinary Saturday's play session or Crocco hours are not evidence for a dated holiday.
+    for (const { from, to, intervals, unconfirmed } of lapOverrides) {
+      if (playGroup && !exceptions.some(row => row.label === centralPlay && row.from === from)) {
+        const closed = !unconfirmed && intervals?.length === 0;
+        exceptions.push({ from, to, kind: "swim", label: centralPlay, ...(closed ? { intervals: [] } : { unconfirmed: true }) });
+      }
+    }
+    if (croccoGroup) {
+      const affected = new Set(exceptions.filter(row => row.kind === "swim").map(row => row.from));
+      for (const date of affected) leaveUnconfirmed(croccoGroup, date);
     }
   }
   for (const [date, kinds] of staleFjaras) {
@@ -1240,6 +1277,17 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
     links: [...new Map(links.filter(link => /^(?:priser|hitta hit(?:\/kontakt)?|trivselregler|inför ditt besök)$/iu.test(link.title))
       .filter(link => new URL(link.url).pathname.startsWith("/" + venue.id + "/")).map(link => [link.url, link])).values()].slice(0, 5),
   };
+  if (venue.id === "centralbadet" && source.url === medley + "/centralbadet/oppettider/" &&
+      hoursPage("link[rel=canonical]").attr("href") === source.url &&
+      normal(hoursPage("main h1").text()) === "Öppettider på Centralbadet") {
+    const relax = hoursPage("main h4").filter((_, node) => normal(hoursPage(node).text()) === "Relaxen")
+      .toArray().flatMap(node => hoursPage(node).nextUntil("h4,h3", "p").toArray().map(p => normal(hoursPage(p).text())));
+    if (relax.includes("På måndagar är det endast damer på relaxen. Torsdagar endast herrar på relaxen.") &&
+        relax.includes("Övriga dagar gemensamt dam och herr.")) {
+      visit.notes.push("Relaxen: endast damer på måndagar och endast herrar på torsdagar. Övriga dagar är gemensamma.");
+      visit.links.push({ title: "Relaxens tider och information", url: source.url });
+    }
+  }
   appendStockholmMedleyPoolNotes(venue, factsPage, visit);
   appendSafirenPoolDetails(venue, factsPage, visit);
   appendGoCoPoolDetails(venue, factsPage, visit);
