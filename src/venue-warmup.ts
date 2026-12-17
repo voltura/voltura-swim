@@ -45,15 +45,23 @@ function warmImage(url: string, done: () => void) {
 
 export type VenueWarmupPlan = { venueId: string; photos: () => string[]; map: boolean };
 
-function prefetchMapAssets() {
+function prefetchMapAssets(pending: Map<string, () => void>, completed: Set<string>) {
   // An installed service worker already caches these same-origin chunks.
   if (navigator.serviceWorker?.controller) return;
   for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="voltura-swim-map-asset"]')) {
     const url = new URL(meta.content, location.href);
-    if (url.origin !== location.origin) continue;
+    if (url.origin !== location.origin || pending.has(url.href) || completed.has(url.href)) continue;
     const link = document.createElement("link");
     link.rel = "prefetch";
     link.href = url.href;
+    function remove() {
+      link.onload = link.onerror = null;
+      pending.delete(url.href);
+      link.remove();
+    }
+    link.onload = () => { completed.add(url.href); remove(); };
+    link.onerror = remove;
+    pending.set(url.href, remove);
     document.head.append(link);
   }
 }
@@ -61,13 +69,22 @@ function prefetchMapAssets() {
 export function createVenueWarmup() {
   let plan: VenueWarmupPlan | undefined, photos: string[] | undefined;
   let cancelIdle: (() => void) | undefined, cancelImage: (() => void) | undefined;
-  let mapStarted = false, eligible = false;
+  let mapStarted = false, mapOpened = false, eligible = false;
+  const pendingMapAssets = new Map<string, () => void>();
+  const cachedMapAssets = new Set<string>();
   const attemptedPhotos = new Set<string>();
+
+  function cancelMapHints() {
+    if (!pendingMapAssets.size) return;
+    for (const cancel of pendingMapAssets.values()) cancel();
+    mapStarted = false;
+  }
 
   function stop(keepCurrentPhoto = false) {
     eligible = false;
     cancelIdle?.();
     cancelIdle = undefined;
+    cancelMapHints();
     if (!keepCurrentPhoto) {
       cancelImage?.();
       cancelImage = undefined;
@@ -76,16 +93,16 @@ export function createVenueWarmup() {
 
   function schedule() {
     if (!eligible || !plan || cancelIdle || cancelImage) return;
-    if (!(plan.map && !mapStarted) && photos && !photos.some(url => !attemptedPhotos.has(url))) return;
+    if (!(plan.map && !mapOpened && !mapStarted) && photos && !photos.some(url => !attemptedPhotos.has(url))) return;
     cancelIdle = afterPaintAndIdle(() => {
       cancelIdle = undefined;
       if (!eligible || !plan) return;
-      if (plan.map && !mapStarted) {
+      if (plan.map && !mapOpened && !mapStarted) {
         mapStarted = true;
         // Only local JS/CSS. OpenStreetMap tile policy prohibits fetching tiles
         // before a person views the map. Leaflet mounts in the actual Map tab.
         // An inert resource hint cannot poison a failed dynamic import.
-        prefetchMapAssets();
+        prefetchMapAssets(pendingMapAssets, cachedMapAssets);
         schedule();
       } else {
         photos ??= [...new Set(plan.photos().map(httpsUrl).filter(url => url !== "#"))];
@@ -112,6 +129,11 @@ export function createVenueWarmup() {
       if (!plan || !enabled) { stop(keepCurrentPhoto); return; }
       eligible = true;
       schedule();
+    },
+    openMap() {
+      // Cancel an unfinished hint before the foreground import requests the same bytes.
+      mapOpened = true;
+      cancelMapHints();
     },
     stop,
   };

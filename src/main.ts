@@ -1659,6 +1659,7 @@ function mountMap(target: HTMLElement, results: ReturnType<typeof findFacilities
   const surface = target.querySelector<HTMLDialogElement>("#map-surface")!;
   const sequence = ++mapSequence;
   const onError = (failed: boolean) => { error.hidden = !failed; };
+  venueWarmup.openMap();
   void import("./map").then(({ createMap }) => {
     if (sequence !== mapSequence || !container.isConnected) return;
     map = createMap(container, surface, onError, {

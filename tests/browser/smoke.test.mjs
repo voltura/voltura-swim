@@ -854,6 +854,53 @@ test("a live catalogue update replaces queued photos for the current venue", asy
   } finally { pending.resolve(); }
 });
 
+
+test("slow map hints stop when leaving, hiding, opting out or opening Map", async t => {
+  const hints = 'link[rel="prefetch"][href*="/assets/map-"]';
+  const mapChunk = /\/assets\/map-[^/]+\.(?:js|css)$/u;
+  const mapScript = /\/assets\/map-[^/]+\.js$/u;
+  for (const action of ["opt-out", "navigate", "pagehide", "open-map"]) await t.test(action, async t => {
+    const page = await openPage(t, { ...devices["iPhone 13"] });
+    await serveSearchFixture(page);
+    const held = Promise.withResolvers();
+    let foreground = false;
+    await page.route(mapChunk, async route => {
+      if (foreground) return route.continue();
+      await held.promise;
+      await route.abort().catch(() => undefined);
+    });
+    try {
+      await page.goto(origin + "/bad/" + poolId + "/");
+      await page.locator(hints + '[href$=".js"]').waitFor({ state: "attached" });
+      await page.locator(hints + '[href$=".css"]').waitFor({ state: "attached" });
+      if (action === "opt-out") {
+        await page.locator('[data-action="settings"]').tap();
+        const optOut = page.getByLabel("Load tabs on demand");
+        await optOut.check();
+        assert.equal(await page.locator(hints).count(), 0);
+        await optOut.uncheck();
+        await page.locator(hints + '[href$=".js"]').waitFor({ state: "attached" });
+      } else if (action === "navigate") {
+        await page.locator('a.back[data-nav="home"]').tap();
+        await page.locator("#filtered-cards").waitFor();
+        assert.equal(await page.locator(hints).count(), 0);
+      } else if (action === "pagehide") {
+        await page.evaluate(() => dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true })));
+        assert.equal(await page.locator(hints).count(), 0);
+        await page.evaluate(() => dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
+        await page.locator(hints + '[href$=".js"]').waitFor({ state: "attached" });
+      } else {
+        foreground = true;
+        const script = page.waitForRequest(request => mapScript.test(request.url()));
+        await page.locator('[data-tab="map"]').tap();
+        await script;
+        assert.equal(await page.locator(hints).count(), 0);
+        await page.locator(".leaflet-container").waitFor();
+      }
+    } finally { held.resolve(); }
+  });
+});
+
 test("licensed archive photo keeps credits visible in fullscreen without changing an ordinary photo", async t => {
   const page = await openPage(t, { locale: "en-US", viewport: { width: 390, height: 620 } });
   const license = "https://creativecommons.org/licenses/by-sa/3.0/";
