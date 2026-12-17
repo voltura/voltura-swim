@@ -813,11 +813,6 @@ function render({ restoreSearchFocus = true } = {}) {
       input.setSelectionRange(selection.start, selection.end, selection.direction ?? undefined);
     }
   }
-  const selectedTab = root.querySelector<HTMLElement>('.detail-tabs [aria-pressed="true"]');
-  if (selectedTab?.parentElement) {
-    const strip = selectedTab.parentElement;
-    strip.scrollLeft = selectedTab.offsetLeft - strip.offsetLeft - (strip.clientWidth - selectedTab.offsetWidth) / 2;
-  }
   if (venue && detailTab === "map") renderDetailMap(venue);
   syncVenueWarmup(venue);
   if (selectedFacility && hash === "#notices") requestAnimationFrame(() => root.querySelector("#notices")?.scrollIntoView());
@@ -2636,7 +2631,11 @@ document.addEventListener("click", event => {
     detailTab = tab;
     revealMapOnMount = tab === "map";
     render();
-    root.querySelector<HTMLElement>(`[data-tab="${tab}"]`)?.focus({ preventScroll: true });
+    const selectedTab = root.querySelector<HTMLElement>(`.detail-tabs [data-tab="${tab}"]`);
+    selectedTab?.focus({ preventScroll: true });
+    // Align the navigation with the sticky header so the selected content is
+    // revealed without losing the controls or moving keyboard focus.
+    if (tab !== "map") selectedTab?.closest(".detail-tabs")?.scrollIntoView({ block: "start" });
   }
   if (photo !== undefined && venue) showPhoto(venue, Number(photo));
   if (action === "filter-help") {

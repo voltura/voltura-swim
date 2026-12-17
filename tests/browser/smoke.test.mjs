@@ -927,6 +927,66 @@ test("licensed archive photo keeps credits visible in fullscreen without changin
   assert.ok(await viewer.getByRole("link", { name: "CC BY-SA 3.0" }).isVisible());
 });
 
+test("mobile venue tabs stay visible and tapping them reveals the selected content", async t => {
+  for (const [language, width] of [["sv", 390], ["de", 320]]) await t.test(language, async t => {
+    const page = await openPage(t, { ...devices["iPhone 13"], viewport: { width, height: 620 } });
+    await page.addInitScript(locale => {
+      localStorage.setItem("voltura-swim-settings", JSON.stringify({ language: locale, tabsOnDemand: true }));
+      const original = Element.prototype.scrollIntoView;
+      window.detailTabReveals = 0;
+      Element.prototype.scrollIntoView = function (...options) {
+        if (this.matches(".detail-tabs")) window.detailTabReveals++;
+        return original.apply(this, options);
+      };
+    }, language);
+    await serveSearchFixture(page, section => {
+      section.booking = [{ title: "Classes", url: "https://example.com/simskola/example" }];
+      section.photos = [{ url: "https://example.com/current.jpg", source: "https://example.com/current",
+        caption: "Current pool view", cover: true }];
+    });
+    const path = `/bad/${poolId}/`;
+    await page.goto(origin + path);
+    const tabs = page.locator(".detail-tabs");
+    const photos = tabs.locator('[data-tab="photos"]');
+    await photos.waitFor();
+    assert.equal(await tabs.locator("button").count(), 5);
+    assert.deepEqual(await tabs.evaluate(nav => {
+      const area = nav.getBoundingClientRect();
+      const buttons = [...nav.querySelectorAll("button")];
+      return {
+        allFit: buttons.every(button => {
+          const box = button.getBoundingClientRect();
+          return box.height >= 44 && box.width >= 44 && box.left >= area.left - 1 && box.right <= area.right + 1
+            && getComputedStyle(button.querySelector("span")).display !== "none";
+        }),
+        horizontalOverflow: nav.scrollWidth > nav.clientWidth,
+        rows: new Set(buttons.map(button => button.getBoundingClientRect().top)).size,
+      };
+    }), { allFit: true, horizontalOverflow: false, rows: 2 });
+    assert.equal(await page.evaluate(() => window.detailTabReveals), 0);
+    for (const [tab, content] of [["photos", ".photo-grid"], ["pools", ".pool-list"], ["classes", ".classes-panel"], ["hours", ".detail-tabs + .panel"]]) {
+      const button = tabs.locator(`[data-tab="${tab}"]`);
+      await button.tap();
+      assert.equal(await button.getAttribute("aria-pressed"), "true");
+      assert.ok(await button.evaluate(element => element === document.activeElement));
+      const firstContent = page.locator(content).first();
+      await firstContent.waitFor();
+      await page.waitForFunction(selector => {
+        const nav = document.querySelector(".detail-tabs").getBoundingClientRect();
+        const content = document.querySelector(selector).getBoundingClientRect();
+        const stickyTop = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        return nav.top >= stickyTop - 1 && content.top < innerHeight;
+      }, content);
+    }
+    assert.equal(await page.evaluate(() => window.detailTabReveals), 4);
+    await photos.tap();
+    await page.reload();
+    await page.locator(".photo-grid").waitFor();
+    assert.equal(await photos.getAttribute("aria-pressed"), "true");
+    assert.equal(await page.evaluate(() => window.detailTabReveals), 0);
+  });
+});
+
 test("switching to Map reveals the whole map across the app", async t => {
   const page = await openPage(t, { locale: "sv-SE", viewport: { width: 390, height: 620 }, reducedMotion: "reduce" });
   const directoryToggle = 'button[data-view="map"]';
