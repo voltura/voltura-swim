@@ -7,6 +7,7 @@ import { browseAreaParam, countyPagePath, escape as html, facilityPagePath, filt
 import { amenityKeys, backfillReviewedSpas, publicLapLengths, sectionAmenity, swimmingLength } from "../src/model.ts";
 import { facilityThumbnails } from "../src/photos.ts";
 import { spaCountyIndexPath, spaFacilities, spaGuideCopy, spaPagePath } from "../src/spa-guides.ts";
+import { staticVisitorFacts } from "./static-visitor-facts.mjs";
 import { stockholmCountyCode, stockholmLongCourseBody, stockholmLongCourseCopy, stockholmLongCoursePath } from "../src/stockholm-long-course.ts";
 
 const byName = (a, b) => a.name.localeCompare(b.name, "sv");
@@ -320,11 +321,12 @@ export async function publishSearchPages({ dist, template, base, site, catalogue
           }
         }
       }
-      const available = amenityKeys.filter(key => sectionAmenity(section, key).available === true);
+      const available = amenityKeys.filter(key => sectionAmenity(section, key, today).available === true);
       if (available.length) {
         parts.push(`<${heading}>${html(words.amenities)}</${heading}>`);
         parts.push(list(available.map(key => html(words.amenity[key]))));
       }
+      parts.push(staticVisitorFacts(section, { locale: language, market: "se", now, heading }));
       const contact = section.contact;
       if (contact?.phone || contact?.email) {
         const ways = [
