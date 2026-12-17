@@ -202,6 +202,49 @@ function migrateElnesvagenPage(candidate, seed, facility, section, review) {
   return true;
 }
 
+// Scoped one-time correction of the exact old Scandic seed. The general
+// spa timetable is not new proof for every visitor group or holiday.
+const scandicWaterOut = new Map([
+  ["fi-kylpyla-scandic-laajavuori", {
+    url: "https://www.scandichotels.com/fi/hotellit/scandic-laajavuori/kylpyla",
+    hours: "ad0f0ced08a69a0f348ff611d5d532aec9a532ad712dcf9f8f35855d874b6306",
+  }],
+  ["fi-nokian-kylpylahotelli-eden", {
+    url: "https://www.scandichotels.com/fi/hotellit/scandic-eden-nokia/kylpyla",
+    hours: "8c7eca46c8a8b623f2c0261bba52f5b4ae2bb41cbdb0a55081192caeb2faa980",
+    exceptions: "508f59077511cbff763dc410c2e50ff62299d5c420c54ca8573bacc350df8cff",
+  }],
+]);
+const sha256Json = value => createHash("sha256").update(JSON.stringify(value)).digest("hex");
+
+function migrateScandicWaterOut(facility, section, entry, reviewed) {
+  const fix = scandicWaterOut.get(facility.id);
+  if (!fix || !reviewed || entry.facility.id !== facility.id || section.id !== facility.id ||
+      facility.name !== entry.facility.name || facility.municipalityCode !== entry.facility.municipalityCode ||
+      section.name !== reviewed.name || section.address !== reviewed.address || section.environment !== reviewed.environment ||
+      [section, reviewed].some(row => row.website !== fix.url || row.sources?.hours?.url !== fix.url ||
+        row.sources.hours.checkedAt !== "2026-12-11T23:41:00.000Z")) return false;
+  const shortening = (active, replacement, intervals) => {
+    if (!active || !replacement) return false;
+    const corrected = structuredClone(active);
+    for (const interval of intervals(corrected)) interval.end -= 30;
+    return sha256Json(corrected) === sha256Json(replacement);
+  };
+  let changed = false;
+  if (section.hours && sha256Json(section.hours) === fix.hours &&
+      shortening(section.hours, reviewed.hours, groups => groups.flatMap(group => group.week.flat())
+        .filter(Boolean))) {
+    section.hours = structuredClone(reviewed.hours);
+    changed = true;
+  }
+  if (fix.exceptions && section.exceptions && sha256Json(section.exceptions) === fix.exceptions &&
+      shortening(section.exceptions, reviewed.exceptions, rows => rows.flatMap(row => row.intervals ?? []))) {
+    section.exceptions = structuredClone(reviewed.exceptions);
+    changed = true;
+  }
+  return changed;
+}
+
 function applyReviewedSections(candidate, seed, checkedAt, report = console.warn) {
   const validReview = (source, previous) => newerSource(source, previous) &&
     (candidate.market !== "is" || Date.parse(source.checkedAt) <= Date.parse(checkedAt));
@@ -213,6 +256,8 @@ function applyReviewedSections(candidate, seed, checkedAt, report = console.warn
     if (candidate.market === "dk" && facility.id === aarsId && !isAarsSuccessor(facility)) continue;
     const reviewedEntry = sections.get(section.id);
     const reviewed = fenceKildeskovVisitorReview(candidate.market, facility, section, reviewedEntry?.section, checkedAt);
+    if (candidate.market === "fi" && seed.market === "fi" &&
+        migrateScandicWaterOut(facility, section, reviewedEntry, reviewed)) changed = true;
     // Correct only the previously published continuous weekend row. Its proof date stays unchanged.
     if (candidate.market === "fi" && section.id === "fi-valkealatalon-rantasauna" &&
         reviewed?.hours?.length === 1 && section.sources?.hours?.checkedAt === reviewed.sources?.hours?.checkedAt &&
