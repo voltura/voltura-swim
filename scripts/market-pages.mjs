@@ -9,9 +9,10 @@ import { catalogueIntro } from "../src/market-translations.ts";
 import { amenityKeys, publicLapLengths, sectionAmenity } from "../src/model.ts";
 import { featuredNordicCities } from "../src/nordic-cities.ts";
 import { spaFacilities, spaPagePath, spaRegionIndexPath } from "../src/spa-guides.ts";
+import { localBuildDate, staticNordicHours, staticVisitorFacts } from "./static-visitor-facts.mjs";
 import { withAppRevision } from "./search-pages.mjs";
 
-export async function publishMarketPages({ dist, template, base, site, revision, catalogue, catalogues, locations, production }) {
+export async function publishMarketPages({ dist, template, base, site, revision, catalogue, catalogues, locations, production, now = new Date() }) {
   const link = (path, name) => `<a href="${e(base + path)}">${e(name)}</a>`;
   const list = entries => `<ul>${entries.map(entry => `<li>${entry}</li>`).join("")}</ul>`;
   const publish = async ({ path, locale = "en", title, description = title, body, alternates, canonicalPath = path, index = true }) => {
@@ -51,6 +52,7 @@ export async function publishMarketPages({ dist, template, base, site, revision,
   }
   for (const { market, snapshot, pilot } of catalogues) {
     const info = markets[market];
+    const today = localBuildDate(now, market);
     const geo = geographyForMarket(market);
     const marketLanguages = market === "fi" ? ["en", "fi", "sv"] : ["en", info.language];
     const byMunicipality = Map.groupBy(snapshot.facilities, facility => facility.municipalityCode);
@@ -131,13 +133,16 @@ export async function publishMarketPages({ dist, template, base, site, revision,
         const details = facility.sections.map(section => {
           const { address, website, sources, contact } = section;
           const setting = t(section.environment);
-          const amenities = amenityKeys.filter(key => sectionAmenity(section, key).available === true).map(key => t(key));
+          const amenities = amenityKeys.filter(key => sectionAmenity(section, key, today).available === true).map(key => t(key));
           const heading = facility.sections.length > 1 ? `${section.name} · ${setting}` : setting;
+          const facts = { locale, market, now, heading: "h3" };
           const links = [[website, t("website")], [sources.hours.url, t("officialHours")]]
             .filter(([url], i) => url && href(url) !== "#" && (i === 1 || url !== sources.hours.url))
             .map(([url, label]) => `<a href="${href(url)}">${e(label)}</a>`);
           return `<section><h2>${e(heading)}</h2><p>${e(address || facility.municipality)}</p>
             ${section.reservationOnly ? `<p>${e(t("bookingRequired"))}</p>` : ""}
+            ${section.memberSwimming ? `<p>${e(t("memberSwimming"))}</p>` : ""}
+            ${staticNordicHours(section, facts)}${staticVisitorFacts(section, facts)}
             ${amenities.length ? `<h3>${e(t("amenity"))}</h3>${list(amenities.map(e))}` : ""}
             ${contact?.phone ? `<p>${e(t("phone"))} · ${e(contact.phone)}</p>` : ""}
             ${links.length ? `<p>${links.join(" · ")}</p>` : ""}</section>`;

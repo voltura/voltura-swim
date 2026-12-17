@@ -41,12 +41,13 @@ import { installTooltips } from "./tooltips";
 import { watchForAppUpdates } from "./updates";
 import { backToTopButton, cardThumbnail, coverageLocationButton, facilityCard, facilityCardRoute, facilityDetail, formattedDate, laneRows, mapAvailabilitySummary, type DetailTab, type ViewContext } from "./views";
 import { facilityThumbnails, gallery, type Photo } from "./photos";
+import { createVenueWarmup, type VenueWarmupPlan } from "./venue-warmup";
 
 const travelModes = [["", "routeDefault", "directions"], ["driving", "driving", "car"], ["transit", "transit", "train"],
   ["walking", "walking", "walking"], ["cycling", "cycling", "bicycle"]] as const;
 type TravelMode = (typeof travelModes)[number][0];
 type Settings = { language: LanguagePreference; mode: "system" | "light" | "dark"; theme: Theme; uiWeight: "default" | "light"; compact: boolean;
-  units: DistanceUnits; pointerLight: boolean; travelMode: TravelMode };
+  units: DistanceUnits; pointerLight: boolean; travelMode: TravelMode; tabsOnDemand: boolean };
 type InstallEvent = Event & { prompt(): Promise<void> };
 type DetailHistory = { returnGuide?: string; detailLanguage?: Language; detailTab?: DetailTab };
 type DirectoryPicker = "operator" | "county" | "municipality";
@@ -63,7 +64,7 @@ function savedDetailTab(): DetailTab {
   return isDetailTab(tab) ? tab : "hours";
 }
 const fallbackSettings: Settings = {
-  language: "auto", mode: "system", theme: defaultTheme, uiWeight: "default", compact: false, units: "metric", pointerLight: true, travelMode: "",
+  language: "auto", mode: "system", theme: defaultTheme, uiWeight: "default", compact: false, units: "metric", pointerLight: true, travelMode: "", tabsOnDemand: false,
 };
 const languageChoices: LanguagePreference[] = ["auto", ...Object.keys(languages) as Language[]];
 const favoritesKey = "voltura-swim-favorites";
@@ -98,6 +99,8 @@ let view: "list" | "map" = isPoolMap(location.pathname) || isGuideMap() || mapPr
 let guideOperator = "";
 let detailTab = savedDetailTab();
 let settings = restoreSettings();
+const venueWarmup = createVenueWarmup();
+let warmupVenue: Facility | undefined, warmupPlan: VenueWarmupPlan | undefined;
 let marketLocationStatus: MarketLocationStatus = "idle";
 const setPointerLightEnabled = installPointerLight();
 let favorites = restoreFavorites();
@@ -363,6 +366,7 @@ function restoreSettings(): Settings {
       units: stored.units === "imperial" ? "imperial" : "metric",
       pointerLight: typeof stored.pointerLight === "boolean" ? stored.pointerLight : fallbackSettings.pointerLight,
       travelMode: parseTravelMode(stored.travelMode),
+      tabsOnDemand: stored.tabsOnDemand === true,
     };
   } catch { return { ...fallbackSettings }; }
 }
@@ -727,6 +731,7 @@ function nearestCoverageArea() {
 }
 
 function render({ restoreSearchFocus = true } = {}) {
+  if (!selectedFacility) venueWarmup.sync(undefined, false);
   if (isArmsCreditsPage()) {
     const title = imageCredits(locale);
     document.title = `${title} · Voltura Swim`;
@@ -814,9 +819,21 @@ function render({ restoreSearchFocus = true } = {}) {
     strip.scrollLeft = selectedTab.offsetLeft - strip.offsetLeft - (strip.clientWidth - selectedTab.offsetWidth) / 2;
   }
   if (venue && detailTab === "map") renderDetailMap(venue);
+  syncVenueWarmup(venue);
   if (selectedFacility && hash === "#notices") requestAnimationFrame(() => root.querySelector("#notices")?.scrollIntoView());
   if (venue || (!browse || guide) && popularDirectory() || popularCoverage()) void loadRatings();
   maybeOfferWelcome();
+}
+
+function syncVenueWarmup(venue = catalogue?.facilities.find(facility => facility.id === selectedFacility)) {
+  if (venue !== warmupVenue) {
+    warmupVenue = venue;
+    warmupPlan = venue && { venueId: venue.id, photos: () => gallery(venue).map(photo => photo.url),
+      map: venue.sections.some(section => section.location) };
+  }
+  const allowed = !settings.tabsOnDemand && navigator.onLine && document.visibilityState === "visible";
+  // When Photos opens, leave its one in-progress image available to the visible grid.
+  venueWarmup.sync(warmupPlan, allowed && detailTab !== "photos" && detailTab !== "map", allowed && detailTab === "photos");
 }
 
 function maybeOfferWelcome() {
@@ -963,6 +980,7 @@ function updateDetail() {
   const venue = catalogue?.facilities.find(facility => facility.id === selectedFacility);
   const main = root.querySelector<HTMLElement>("#main");
   if (!venue || !main) return;
+  syncVenueWarmup(venue);
   document.title = `${facilityPageTitle(venue.name, venue.municipality, locale === "sv")} · Voltura Swim`;
   if (detailTab === "map" && map) {
     renderDetailMap(venue);
@@ -1641,6 +1659,7 @@ function mountMap(target: HTMLElement, results: ReturnType<typeof findFacilities
   const surface = target.querySelector<HTMLDialogElement>("#map-surface")!;
   const sequence = ++mapSequence;
   const onError = (failed: boolean) => { error.hidden = !failed; };
+  venueWarmup.openMap();
   void import("./map").then(({ createMap }) => {
     if (sequence !== mapSequence || !container.isConnected) return;
     map = createMap(container, surface, onError, {
@@ -1977,6 +1996,7 @@ function showSettings(showInstall = false) {
       <label><span>${tHtml("language")}</span><select class="language-select" name="preference-language"><button><selectedcontent></selectedcontent></button>${languageOptions}</select></label>
       <label><span>${tHtml("distanceUnits")}</span><select class="select-preview" name="preference-units"><button><selectedcontent></selectedcontent></button>${unitOptions}</select></label>
       <label><span>${tHtml("travelMode")}</span><select class="select-preview" name="preference-travel-mode"><button><selectedcontent></selectedcontent></button>${travelModeOptions(settings.travelMode)}</select></label>
+      <label class="tabs-on-demand-preference"><span>${tHtml("tabsOnDemand")}</span><input type="checkbox" name="preference-tabs-on-demand"${settings.tabsOnDemand ? " checked" : ""}></label>
       <label class="pointer-light-preference"><span>${tHtml("pointerLight")}</span><input type="checkbox" name="preference-pointer-light"${settings.pointerLight ? " checked" : ""}></label>
     </div>${installation}
     ${catalogue?.facilities.length ? `<button class="button" data-action="replay-tour">${icon("route")}${e(replayTourLabel[locale])}</button>` : ""}
@@ -2904,6 +2924,10 @@ document.addEventListener("change", event => {
     if (control.name === "preference-units") settings.units = control.value === "imperial" ? "imperial" : "metric";
     if (control.name === "preference-travel-mode") settings.travelMode = parseTravelMode(control.value);
     if (control.name === "preference-pointer-light" && control instanceof HTMLInputElement) settings.pointerLight = control.checked;
+    if (control.name === "preference-tabs-on-demand" && control instanceof HTMLInputElement) {
+      settings.tabsOnDemand = control.checked;
+      syncVenueWarmup();
+    }
     saveSettings();
     if (control.name === "preference-units") {
       if (selectedFacility) updateDetail();
@@ -3188,10 +3212,13 @@ window.setInterval(() => {
 }, 60_000);
 window.setInterval(() => { if (document.visibilityState === "visible") void loadCatalogue(false); }, 5 * 60_000);
 window.addEventListener("pagehide", () => {
+  venueWarmup.stop();
   saveExpandedListPosition();
   stopLocationRefinement?.();
 });
+window.addEventListener("pageshow", event => { if (event.persisted) syncVenueWarmup(); });
 document.addEventListener("visibilitychange", () => {
+  syncVenueWarmup();
   if (document.visibilityState !== "visible") {
     saveExpandedListPosition();
     stopLocationRefinement?.();

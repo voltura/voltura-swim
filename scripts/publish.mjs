@@ -13,13 +13,16 @@ const base = process.env.SWIM_BASE || "/";
 const canonical = "https://swim.voltura.se";
 const site = process.env.SWIM_SITE_URL?.replace(/^http:/u, "https:").replace(/\/$/u, "") || canonical;
 const rootPath = new URL("index.html", dist);
-const template = (await readFile(rootPath, "utf8")).replaceAll(canonical, site);
+const assets = (await readdir(new URL("assets/", dist))).sort().map(path => "assets/" + path);
+const mapWarmup = assets.filter(path => /^assets\/map-[\w-]+\.(?:js|css)$/u.test(path))
+  .map(path => `<meta name="voltura-swim-map-asset" content="${html(base + path)}">`).join("\n    ");
+const template = (await readFile(rootPath, "utf8")).replaceAll(canonical, site)
+  .replace("</head>", `${mapWarmup}\n  </head>`);
 const catalogue = JSON.parse(await readFile(new URL("data/catalog.v1.json", dist), "utf8"));
 await rm(new URL("data/", dist), { recursive: true });
 if (!isCatalogSnapshot(catalogue) || catalogue.facilities.some(({ id }) => isInternationalVenueId(id))) {
   throw new Error("Cannot publish an invalid Swedish catalogue.");
 }
-const assets = (await readdir(new URL("assets/", dist))).sort().map(path => "assets/" + path);
 const worker = await readFile(new URL("sw.template.js", import.meta.url), "utf8");
 const installIcons = ["apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable.png"];
 const variants = themeIds.flatMap(theme => colorModes.map(mode => `${theme}-${mode}`)).filter(variant => variant !== "baltic-light");

@@ -63,7 +63,10 @@ test("facility pages carry hours, photo, directions, contact and structured data
   const catalogue = {
     generatedAt: now.toISOString(),
     facilities: [
-      facility("full-pool", "Full Pool", [section()]),
+      facility("full-pool", "Full Pool", [section({ reservationOnly: false, admission: [{
+        url: "https://pool.example/admission", checkedAt: new Date(+now - 3_600_000).toISOString(),
+        title: "Pool tickets", scope: "Single visit", prices: ["Adults 80 kr"], terms: [],
+      }] })]),
       facility("bare-pool", "Bare Pool", [section({
         id: "section-2", name: "Bare Pool", hours: [], photos: [], contact: undefined,
         location: undefined, address: undefined, amenities: {},
@@ -131,6 +134,7 @@ test("facility pages carry hours, photo, directions, contact and structured data
   assert.match(full, /tel:\+46700000000/);
   assert.match(full, /mailto:pool@example\.se/);
   assert.match(full, /Sauna/);
+  assert.match(full, /<main[^>]*>[^]*?href="https:\/\/pool\.example\/admission"[^]*?Adults 80 SEK[^]*?<\/main>/u);
   assert.doesNotMatch(full, /Hot tub/);
   const jsonLd = JSON.parse(full.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(jsonLd["@type"], "SportsActivityLocation");
