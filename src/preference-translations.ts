@@ -96,6 +96,14 @@ const uiWeightLabels: Record<Exclude<Language, "en">, readonly [label: string, s
   "zh-TW": ["介面樣式", "預設", "輕量"],
 };
 
+const tabsOnDemandLabels: Record<Exclude<Language, "en">, string> = {
+  sv: "Ladda flikar först när de öppnas", da: "Indlæs faner ved åbning", de: "Tabs erst beim Öffnen laden",
+  es: "Cargar pestañas al abrirlas", fr: "Charger les onglets à l’ouverture", is: "Hlaða flipa við opnun",
+  it: "Carica le schede all’apertura", ja: "タブを開いたときに読み込む", nl: "Tabbladen laden bij openen",
+  nb: "Last inn faner ved åpning", pl: "Wczytuj karty przy otwarciu", fi: "Lataa välilehdet avattaessa",
+  "pt-BR": "Carregar abas ao abrir", "pt-PT": "Carregar separadores ao abrir", "zh-TW": "開啟分頁時才載入",
+};
+
 export const preferenceTranslations = Object.fromEntries(Object.entries(copy).map(([key, instructions]) => {
   const locale = key as Exclude<Language, "en">;
   const values = instructions.split("|");
@@ -106,5 +114,5 @@ export const preferenceTranslations = Object.fromEntries(Object.entries(copy).ma
   const [uiWeight, uiWeightDefault, uiWeightLight] = uiWeightLabels[locale];
   return [locale, { ...Object.fromEntries(keys.map((key, index) => [key, values[index]])),
     sourceOriginal, sourceTranslation, otherNotices: otherNotices[locale], hour, minute, quarterHours, otherMinutes,
-    pointerLight: pointerLightLabels[locale], darkMode: darkModeLabels[locale], uiWeight, uiWeightDefault, uiWeightLight }];
+    pointerLight: pointerLightLabels[locale], tabsOnDemand: tabsOnDemandLabels[locale], darkMode: darkModeLabels[locale], uiWeight, uiWeightDefault, uiWeightLight }];
 })) as Record<Exclude<Language, "en">, Partial<Record<Message, string>>>;

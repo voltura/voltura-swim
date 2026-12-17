@@ -687,6 +687,75 @@ test("facility photos expand, support touch swipes, and restore the current phot
   await viewer.getByRole("link", { name: "Öppna original" }).waitFor();
 });
 
+
+test("venue tabs warm after paint on mobile and the on-demand setting survives reload", async t => {
+  const page = await openPage(t, { ...devices["iPhone 13"] });
+  await page.addInitScript(() => {
+    // Let the test open the idle gate separately from the normal page lifecycle.
+    const queued = new Map();
+    let next = 0, released = false;
+    window.requestIdleCallback = run => {
+      if (released) return window.setTimeout(run, 0);
+      queued.set(++next, run);
+      return next;
+    };
+    window.cancelIdleCallback = id => { queued.delete(id); if (released) window.clearTimeout(id); };
+    window.releaseIdle = () => {
+      released = true;
+      for (const run of queued.values()) window.setTimeout(run, 0);
+      queued.clear();
+    };
+  });
+  const imageUrls = ["https://example.com/swim-tab-1.png", "https://example.com/swim-tab-2.png"];
+  await serveSearchFixture(page, section => {
+    section.photos = imageUrls.map(url => ({ url, caption: "Exact venue", source: "https://example.com/gallery" }));
+  });
+  const requested = [];
+  page.on("request", request => {
+    const url = request.url();
+    if (imageUrls.includes(url) || /\/assets\/map-[^/]+\.(?:js|css)$|https:\/\/tile\.openstreetmap\.org\//u.test(url)) requested.push(url);
+  });
+  await page.route(/https:\/\/example\.com\/swim-tab-[12]\.png$/u, route => route.fulfill({
+    contentType: "image/png", body: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACklEQVR42mNgAAAAAgAB4iG8MwAAAABJRU5ErkJggg==", "base64"),
+  }));
+  const detail = origin + "/bad/" + poolId + "/";
+  await page.goto(detail);
+  await page.locator('[data-tab="hours"][aria-pressed="true"]').waitFor();
+  assert.deepEqual(requested, []);
+  const warmed = Promise.all(imageUrls.map(url => page.waitForRequest(url)));
+  await page.evaluate(() => window.releaseIdle());
+  const photos = await warmed;
+  assert.ok(photos.every(request => !request.headers().referer));
+  assert.equal(requested.filter(url => /\/assets\/map-[^/]+\.js$/u.test(url)).length, 1);
+  assert.equal(requested.some(url => url.includes("tile.openstreetmap.org")), false);
+  assert.equal(await page.locator(".leaflet-container,.photo-grid").count(), 0);
+
+  await page.locator('[data-action="settings"]').tap();
+  const optOut = page.getByLabel("Load tabs on demand");
+  await optOut.check();
+  assert.equal(await optOut.isChecked(), true);
+  requested.length = 0;
+  await page.reload();
+  await page.locator('[data-tab="hours"][aria-pressed="true"]').waitFor();
+  await page.evaluate(() => window.releaseIdle());
+  await page.locator('[data-action="settings"]').tap();
+  assert.equal(await optOut.isChecked(), true);
+  await page.locator("#dialog [data-close]").first().count().then(async count => {
+    if (count) await page.locator("#dialog [data-close]").first().click();
+    else await page.keyboard.press("Escape");
+  });
+  assert.deepEqual(requested, []);
+  const mapLoaded = page.waitForRequest(url => /\/assets\/map-[^/]+\.js$/u.test(url.url()));
+  await page.locator('[data-tab="map"]').tap();
+  await mapLoaded;
+  await page.locator(".leaflet-container").waitFor();
+  assert.equal(requested.some(url => imageUrls.includes(url)), false);
+  const photoLoaded = page.waitForRequest(request => imageUrls.includes(request.url()));
+  await page.locator('[data-tab="photos"]').tap();
+  await photoLoaded;
+  assert.equal(await page.locator(".photo-grid img").count(), 2);
+});
+
 test("licensed archive photo keeps credits visible in fullscreen without changing an ordinary photo", async t => {
   const page = await openPage(t, { locale: "en-US", viewport: { width: 390, height: 620 } });
   const license = "https://creativecommons.org/licenses/by-sa/3.0/";
