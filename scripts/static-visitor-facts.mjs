@@ -49,6 +49,28 @@ export function staticVisitorFacts(section, { locale, market, now, heading = "h2
   ].join("");
 }
 
+function scopedHoursFor(section, hours, date) {
+  if (section.closure && noticeApplies(section.closure, date)) return [];
+  const relevant = (section.exceptions ?? []).filter(rule => noticeApplies(rule, date) &&
+    (!rule.kind || rule.kind === hours.kind) && (!rule.label || rule.label === hours.label));
+  if (relevant.some(rule => rule.unconfirmed)) return null;
+  const exact = relevant.filter(rule => rule.intervals);
+  if (!exact.length) return hoursFor(section, hours, date);
+  // A named programme override wins over the generic section schedule, and a
+  // narrower date span wins over a broader otherwise equally scoped rule.
+  const rank = rule => [Number(Boolean(rule.label)), Number(Boolean(rule.kind)), Date.parse(rule.from) - Date.parse(rule.to)];
+  const compare = (a, b) => rank(a).map((value, i) => value - rank(b)[i]).find(Boolean) ?? 0;
+  exact.sort((a, b) => compare(b, a));
+  const top = exact[0];
+  const signature = intervals => JSON.stringify(intervals.map(interval =>
+    [interval.start, interval.end, Boolean(interval.restricted), interval.note ?? "", Boolean(interval.publicBookable)]));
+  if (exact.some(rule => compare(rule, top) === 0 && signature(rule.intervals) !== signature(top.intervals))) return null;
+  // Preserve applicable floor/cap constraints, but give the shared evaluator
+  // only the selected replacement intervals.
+  const exceptions = [...relevant.filter(rule => !rule.intervals || rule.floor !== undefined || rule.cap !== undefined)
+    .map(rule => rule.intervals ? { ...rule, intervals: undefined } : rule), top];
+  return hoursFor({ ...section, exceptions }, hours, date);
+}
 export function staticNordicHours(section, { locale, market, now, heading = "h3" }) {
   const today = localBuildDate(now, market);
   const dates = Array.from({ length: 7 }, (_, index) => addDays(today, index));
@@ -81,7 +103,7 @@ export function staticNordicHours(section, { locale, market, now, heading = "h3"
       // checked edition can be shown as a dated snapshot (not live admission).
       if (!current.length || current.some(hours => !(fresh(hours.source, now) ||
         hours.validFrom && hours.validTo && Date.parse(hours.source.checkedAt) <= +now))) return [];
-      const variants = current.map(hours => hoursFor(section, hours, date));
+      const variants = current.map(hours => scopedHoursFor(section, hours, date));
       const intervals = variants[0];
       if (!intervals || variants.some(variant => JSON.stringify(variant) !== JSON.stringify(intervals))) return [];
       const times = intervals.length ? intervals.map(interval =>
@@ -93,7 +115,16 @@ export function staticNordicHours(section, { locale, market, now, heading = "h3"
     const scope = section.reservationOnly || first.bookingSlots || first.weeklyBookingSlots ? t("swimBooking")
       : section.memberSwimming ? t("memberSwimming") : t("hours");
     const official = sourceLink(first.source.url, t("officialHours"));
-    const programmeTitle = [scope, first.kind === "entry" ? t("swimAccess") : "", first.label].filter(Boolean).join(" · ");
+    const size = first.poolLength ? `${new Intl.NumberFormat(locale).format(first.poolLength)} m` : "";
+    const genericPool = { lap: "Lap pool", teaching: "Teaching pool", diving: "Diving pool", leisure: "Leisure pool" }[first.poolKind];
+    const native = markets[market].language;
+    const key = text => text.normalize("NFKC").toLowerCase().replace(/\s+/gu, "");
+    const poolName = first.poolName && (!first.label || key(first.label) !== key(first.poolName))
+      ? poolLabel(first.poolName, locale, native) || first.poolName : "";
+    const poolType = !first.poolName && genericPool && (poolLabel(genericPool, locale, "en") || genericPool);
+    const labels = [scope, first.kind === "entry" ? t("swimAccess") : "", first.label, poolName || poolType].filter(Boolean);
+    if (size && !labels.some(label => key(label).includes(key(size)))) labels.push(size);
+    const programmeTitle = [...new Map(labels.map(label => [key(label), label])).values()].join(" · ");
     const checkedDates = distinct(programme.filter(hours => dates.some(date => hoursInPeriod(hours, date)))
       .map(hours => hours.source.checkedAt)).sort();
     const checked = checkedDates.find(stamp => Date.parse(stamp) <= +now);

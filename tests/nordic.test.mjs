@@ -10,6 +10,7 @@ import { parseGodby } from "../scripts/godby-pool.mjs";
 import { availability, hoursFor } from "../src/availability.ts";
 import { validateMarketCatalogue } from "../scripts/market-catalogue.mjs";
 import { publishMarketPages } from "../scripts/market-pages.mjs";
+import { staticNordicHours } from "../scripts/static-visitor-facts.mjs";
 import { refreshNordicCatalogue } from "../scripts/prepare-nordic-catalogue.mjs";
 import { parseMariebad } from "../scripts/mariebad.mjs";
 import { parseOsloPool } from "../scripts/oslo-pool.mjs";
@@ -210,6 +211,29 @@ test("Nordic venue initial markup includes only sourced visitor information", as
   const tronderhallen = await main("no/bad/tronderhallen/");
   assert.match(tronderhallen, /Voksen fra 18 år 170 NOK/u);
   assert.doesNotMatch(tronderhallen, /<table>|Booking required/u);
+});
+
+test("Nordic static hours retain basin scope and reject disagreeing equal-specificity overrides", async () => {
+  const dk = await pilot("dk");
+  const section = id => dk.facilities.find(venue => venue.id === id).sections[0];
+  const options = { locale: "da", market: "dk", now: new Date("2026-12-20T23:30:00Z") };
+  const aqua = structuredClone(section("dk-aqua-forum"));
+  assert.match(staticNordicHours(aqua, options), /<h4>[^<]*Aqua Forum · Motionsbassin<\/h4>/u);
+  const known = aqua.exceptions.find(rule => rule.label === "Aqua Forum" && rule.from === "2026-12-21");
+  aqua.exceptions.push({ ...known, intervals: [{ start: 600, end: 660 }] });
+  const exercise = staticNordicHours(aqua, options).match(/Aqua Forum · Motionsbassin<\/h4>[^]*?<\/table>/u)[0];
+  assert.doesNotMatch(exercise, /datetime="2026-12-21"|10:00–11:00/u);
+  assert.match(exercise, /datetime="2026-12-22"/u);
+
+  const bjerringbro = structuredClone(section("dk-bjerringbro-svoemmehal"));
+  // Reverse source order to ensure a broad public period never re-opens the
+  // separately closed 15+ programme.
+  bjerringbro.exceptions.reverse();
+  const rendered = staticNordicHours(bjerringbro, { ...options, locale: "en" });
+  const quiet = rendered.match(/Stillesvømning \(\+15 år\)<\/h4>[^]*?<\/table>/u)[0];
+  assert.match(quiet, /datetime="2026-12-22"[^<]*>[^<]*<\/time><\/th><td>Closed<\/td>/u);
+  const publicSwim = rendered.match(/Offentlig svømning<\/h4>[^]*?<\/table>/u)[0];
+  assert.match(publicSwim, /datetime="2026-12-22"[^<]*>[^<]*<\/time><\/th><td>06:00–11:45<\/td>/u);
 });
 test("Espoo distinguishes the ticket gate, pool exit and unconfirmed holiday dates", () => {
   const html = `<main><p>Kassan aukioloajat:<br>– ma-pe 7.00-20.00<br>– la-su 9.00-19.00<br>
