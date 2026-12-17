@@ -711,6 +711,13 @@ test("venue tabs warm after paint on mobile and the on-demand setting survives r
     section.photos = imageUrls.map(url => ({ url, caption: "Exact venue", source: "https://example.com/gallery" }));
   });
   const requested = [];
+  const mapChunk = /\/assets\/map-[^/]+\.js$/u;
+  let firstMapRequest = true;
+  await page.route(mapChunk, route => {
+    if (!firstMapRequest) return route.continue();
+    firstMapRequest = false;
+    return route.abort("connectionreset");
+  });
   page.on("request", request => {
     const url = request.url();
     if (imageUrls.includes(url) || /\/assets\/map-[^/]+\.(?:js|css)$|https:\/\/tile\.openstreetmap\.org\//u.test(url)) requested.push(url);
@@ -722,13 +729,19 @@ test("venue tabs warm after paint on mobile and the on-demand setting survives r
   await page.goto(detail);
   await page.locator('[data-tab="hours"][aria-pressed="true"]').waitFor();
   assert.deepEqual(requested, []);
+  const prefetched = page.waitForEvent("requestfailed", { predicate: request => mapChunk.test(request.url()) });
   const warmed = Promise.all(imageUrls.map(url => page.waitForRequest(url)));
   await page.evaluate(() => window.releaseIdle());
   const photos = await warmed;
+  await prefetched;
   assert.ok(photos.every(request => !request.headers().referer));
   assert.equal(requested.filter(url => /\/assets\/map-[^/]+\.js$/u.test(url)).length, 1);
   assert.equal(requested.some(url => url.includes("tile.openstreetmap.org")), false);
   assert.equal(await page.locator(".leaflet-container,.photo-grid").count(), 0);
+  await page.locator('[data-tab="map"]').tap();
+  await page.locator(".leaflet-container").waitFor();
+  assert.equal(requested.filter(url => mapChunk.test(url)).length, 2, "foreground map loads even after a failed hint");
+  await page.locator('[data-tab="hours"]').tap();
 
   await page.locator('[data-action="settings"]').tap();
   const optOut = page.getByLabel("Load tabs on demand");
@@ -740,10 +753,7 @@ test("venue tabs warm after paint on mobile and the on-demand setting survives r
   await page.evaluate(() => window.releaseIdle());
   await page.locator('[data-action="settings"]').tap();
   assert.equal(await optOut.isChecked(), true);
-  await page.locator("#dialog [data-close]").first().count().then(async count => {
-    if (count) await page.locator("#dialog [data-close]").first().click();
-    else await page.keyboard.press("Escape");
-  });
+  await page.locator('#dialog [data-action="close"]').tap();
   assert.deepEqual(requested, []);
   const mapLoaded = page.waitForRequest(url => /\/assets\/map-[^/]+\.js$/u.test(url.url()));
   await page.locator('[data-tab="map"]').tap();
@@ -754,6 +764,94 @@ test("venue tabs warm after paint on mobile and the on-demand setting survives r
   await page.locator('[data-tab="photos"]').tap();
   await photoLoaded;
   assert.equal(await page.locator(".photo-grid img").count(), 2);
+});
+
+
+test("venue warmup resumes after a restored page but stops the gallery queue on navigation", async t => {
+  const page = await openPage(t, { ...devices["iPhone 13"] });
+  await page.addInitScript(() => {
+    window.venueIdle = new Map();
+    let next = 0;
+    window.requestIdleCallback = run => { window.venueIdle.set(++next, run); return next; };
+    window.cancelIdleCallback = id => window.venueIdle.delete(id);
+  });
+  const firstUrl = "https://example.com/swim-held-1.gif";
+  const secondUrl = "https://example.com/swim-held-2.gif";
+  await serveSearchFixture(page, section => {
+    // No map task so the first work after restoring the page is observable directly.
+    delete section.location;
+    section.photos = [firstUrl, secondUrl].map(url => ({
+      url, caption: "Exact venue", source: "https://example.com/gallery", cover: false,
+    }));
+  });
+  const pending = Promise.withResolvers();
+  let secondRequests = 0;
+  page.on("request", request => { if (request.url() === secondUrl) secondRequests++; });
+  await page.route(firstUrl, async route => {
+    await pending.promise;
+    await route.abort().catch(() => undefined);
+  });
+
+  await page.goto(origin + "/bad/" + poolId + "/");
+  await page.locator('[data-tab="hours"]').waitFor();
+  await page.waitForFunction(() => window.venueIdle.size > 0);
+  assert.equal(await page.evaluate(() => {
+    dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
+    return window.venueIdle.size;
+  }), 0);
+  await page.evaluate(() => dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
+  await page.waitForFunction(() => window.venueIdle.size > 0);
+  const started = page.waitForRequest(firstUrl);
+  await page.evaluate(() => {
+    const [id, run] = window.venueIdle.entries().next().value;
+    window.venueIdle.delete(id);
+    run();
+  });
+  await started;
+  try {
+    await page.locator('a.back[data-nav="home"]').tap();
+    await page.locator('#filtered-cards').waitFor();
+    assert.equal(await page.evaluate(() => window.venueIdle.size), 0);
+  } finally { pending.resolve(); }
+  assert.equal(secondRequests, 0);
+});
+
+
+test("a live catalogue update replaces queued photos for the current venue", async t => {
+  const page = await openPage(t, { ...devices["iPhone 13"] });
+  const heldUrl = "https://example.com/swim-live-held.gif";
+  const removedUrl = "https://example.com/swim-live-removed.gif";
+  const replacementUrl = "https://example.com/swim-live-replacement.gif";
+  const photos = urls => urls.map(url => ({ url, caption: "Exact venue", source: "https://example.com/gallery", cover: false }));
+  const oldSection = await serveSearchFixture(page, section => {
+    delete section.location;
+    section.photos = photos([heldUrl, removedUrl]);
+  });
+  const fresh = JSON.parse(await readFile(catalogueFile, "utf8"));
+  const venue = fresh.facilities.find(facility => facility.id === poolId);
+  fresh.facilities = [{ ...venue, sections: [{ ...oldSection, photos: photos([replacementUrl]) }] }];
+  fresh.generatedAt = new Date(Date.parse(catalogue.generatedAt) + 60_000).toISOString();
+  const next = { ...catalogue, release: fresh.generatedAt.replace(/[-:.]/gu, ""), generatedAt: fresh.generatedAt, publishedAt: fresh.generatedAt };
+  let refresh = false;
+  await page.route(dataHost + "data/current.v1.json", route => reply(route, refresh ? next : catalogue));
+  await page.route(dataHost + "data/releases/" + next.release + "/catalog.v1.json", route => reply(route, fresh));
+  const pending = Promise.withResolvers();
+  await page.route(heldUrl, async route => {
+    await pending.promise;
+    await route.abort().catch(() => undefined);
+  });
+  let removed = 0;
+  page.on("request", request => { if (request.url() === removedUrl) removed++; });
+  const started = page.waitForRequest(heldUrl);
+  await page.goto(origin + "/bad/" + poolId + "/");
+  await started;
+  try {
+    refresh = true;
+    const updated = page.waitForRequest(replacementUrl);
+    await page.evaluate(() => dispatchEvent(new Event("online")));
+    await updated;
+    assert.equal(removed, 0);
+  } finally { pending.resolve(); }
 });
 
 test("licensed archive photo keeps credits visible in fullscreen without changing an ordinary photo", async t => {

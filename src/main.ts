@@ -41,7 +41,7 @@ import { installTooltips } from "./tooltips";
 import { watchForAppUpdates } from "./updates";
 import { backToTopButton, cardThumbnail, coverageLocationButton, facilityCard, facilityCardRoute, facilityDetail, formattedDate, laneRows, mapAvailabilitySummary, type DetailTab, type ViewContext } from "./views";
 import { facilityThumbnails, gallery, type Photo } from "./photos";
-import { createVenueWarmup } from "./venue-warmup";
+import { createVenueWarmup, type VenueWarmupPlan } from "./venue-warmup";
 
 const travelModes = [["", "routeDefault", "directions"], ["driving", "driving", "car"], ["transit", "transit", "train"],
   ["walking", "walking", "walking"], ["cycling", "cycling", "bicycle"]] as const;
@@ -99,8 +99,8 @@ let view: "list" | "map" = isPoolMap(location.pathname) || isGuideMap() || mapPr
 let guideOperator = "";
 let detailTab = savedDetailTab();
 let settings = restoreSettings();
-const loadMap = () => import("./map");
-const venueWarmup = createVenueWarmup(loadMap);
+const venueWarmup = createVenueWarmup();
+let warmupVenue: Facility | undefined, warmupPlan: VenueWarmupPlan | undefined;
 let marketLocationStatus: MarketLocationStatus = "idle";
 const setPointerLightEnabled = installPointerLight();
 let favorites = restoreFavorites();
@@ -826,10 +826,14 @@ function render({ restoreSearchFocus = true } = {}) {
 }
 
 function syncVenueWarmup(venue = catalogue?.facilities.find(facility => facility.id === selectedFacility)) {
-  const enabled = !settings.tabsOnDemand && navigator.onLine && document.visibilityState === "visible"
-    && detailTab !== "photos" && detailTab !== "map";
-  venueWarmup.sync(venue && { path: location.pathname, photos: gallery(venue).map(photo => photo.url),
-    map: venue.sections.some(section => section.location) }, enabled);
+  if (venue !== warmupVenue) {
+    warmupVenue = venue;
+    warmupPlan = venue && { venueId: venue.id, photos: () => gallery(venue).map(photo => photo.url),
+      map: venue.sections.some(section => section.location) };
+  }
+  const allowed = !settings.tabsOnDemand && navigator.onLine && document.visibilityState === "visible";
+  // When Photos opens, leave its one in-progress image available to the visible grid.
+  venueWarmup.sync(warmupPlan, allowed && detailTab !== "photos" && detailTab !== "map", allowed && detailTab === "photos");
 }
 
 function maybeOfferWelcome() {
@@ -976,6 +980,7 @@ function updateDetail() {
   const venue = catalogue?.facilities.find(facility => facility.id === selectedFacility);
   const main = root.querySelector<HTMLElement>("#main");
   if (!venue || !main) return;
+  syncVenueWarmup(venue);
   document.title = `${facilityPageTitle(venue.name, venue.municipality, locale === "sv")} · Voltura Swim`;
   if (detailTab === "map" && map) {
     renderDetailMap(venue);
@@ -1654,7 +1659,7 @@ function mountMap(target: HTMLElement, results: ReturnType<typeof findFacilities
   const surface = target.querySelector<HTMLDialogElement>("#map-surface")!;
   const sequence = ++mapSequence;
   const onError = (failed: boolean) => { error.hidden = !failed; };
-  void loadMap().then(({ createMap }) => {
+  void import("./map").then(({ createMap }) => {
     if (sequence !== mapSequence || !container.isConnected) return;
     map = createMap(container, surface, onError, {
       fullscreen: { open: t("fullscreenMap"), close: t("exitFullscreenMap") },
@@ -3210,6 +3215,7 @@ window.addEventListener("pagehide", () => {
   saveExpandedListPosition();
   stopLocationRefinement?.();
 });
+window.addEventListener("pageshow", event => { if (event.persisted) syncVenueWarmup(); });
 document.addEventListener("visibilitychange", () => {
   syncVenueWarmup();
   if (document.visibilityState !== "visible") {
