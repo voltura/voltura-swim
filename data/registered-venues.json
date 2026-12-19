@@ -59284,6 +59284,12 @@
             "pattern": "^Ordinarie pris från 595 SEK/person[.].*Lido Club & Spa kl[.] 10:30 - 13:30.*Bokningsbart utvalda dagar",
             "lineCount": 7,
             "text": "Frukostpaket från 595 kr: spa 10.30–13.30 på utvalda datum."
+          },
+          {
+            "selector": "div:has(>h1:contains('Day Pass & Breakfast'))",
+            "pattern": "^• Frukost i Restaurang Port med start mellan kl[.] 9:00 - 9:30",
+            "lineCount": 3,
+            "text": "Frukostpaket: frukosten börjar 09.00–09.30 på Restaurang Port. Exakt tid bekräftas separat."
           }
         ]
       },
@@ -59299,6 +59305,12 @@
             "pattern": "^Ordinarie pris 825 SEK/person[.].*Lido Club & Spa klockan 09:00 -12:30.*Bokningsbart utvalda helger",
             "lineCount": 7,
             "text": "Brunchpaket 825 kr: spa 09.00–12.30 på utvalda helger."
+          },
+          {
+            "selector": "div:has(>h1:contains('Day Pass & Brunch'))",
+            "pattern": "Brunch-buffé i Restaurang Port.*13:00\\s*[-–]\\s*13:30",
+            "lineCount": 3,
+            "text": "Brunchpaket: brunchen serveras efter spa på Restaurang Port. Ankomsttid 13.00–13.30 tilldelas på plats."
           }
         ]
       },
@@ -59326,7 +59338,7 @@
           {
             "selector": "p:contains('shallow hot pool')",
             "pattern": "^Step through the glass door and you[’']re at our shallow hot pool with a pleasant undercurrent .* Just outside you[’']ll find four heated hot springs, two on each side of the big pool house[.]",
-            "text": "Det finns en grund varm inomhuspool med ström och fyra uppvärmda varmkällor utomhus."
+            "text": "Det finns en grund varm inomhuspool med ström och fyra uppvärmda bad utomhus."
           }
         ]
       },
@@ -59348,6 +59360,17 @@
             "lineCount": 8,
             "pattern": "Ordinarie pris från 995 SEK/person\\..*Bowl \\(välj ditt protein på plats\\) till lunch.*Sparitualen",
             "text": "Dagspapaketet med lunch och sparitual kostar från 995 kr per person."
+          },
+          {
+            "selector": "div:has(> h1:contains('The Creek Experience Day'))",
+            "pattern": "Bowl \\(välj ditt protein på plats\\) till lunch från klockan 13:00.*Sparitualen - The Creek Experience 120 minuter[.] Tid tilldelas vid ankomst",
+            "lineCount": 3,
+            "text": "The Creek Experience Day: lunch från 13.00 och en två timmar lång sparitual. Ritualtiden tilldelas vid ankomst."
+          },
+          {
+            "selector": "div:has(> h1:contains('The Creek Experience Day'))",
+            "pattern": "Utomhuspoolen på innergården inkluderas inte under sommarperioden 16 Juni till 17 augusti",
+            "text": "Innergårdens utomhuspool ingår inte i The Creek Experience Day 16 juni–17 augusti."
           }
         ]
       },
@@ -59383,10 +59406,14 @@
             "pattern": "Cheers to 2027!\\s+-?\\s*Inkluderar:\\s+- Lido Club & Spa klockan 20:30-00:30",
             "lineCount": 7,
             "text": "Nyårsafton 2026: Pool Club Edition kl. 20.30–00.30 är ett förbokningsbart specialpaket, inte ordinarie öppettider."
+          },
+          {
+            "selector": "div:has(> h1:contains(\"Pool Club Edition\"))",
+            "pattern": "Det är ej möjligt att ta emot drop in-gäster",
+            "text": "Pool Club Edition på nyårsafton tar inte emot drop-in."
           }
         ]
       },
-
       {
         "url": "https://booking.ysb.se/se/extras/029ccb1f-8155-4c97-bf39-1f2201274846",
         "linkedFrom": "https://booking.ysb.se/se/standalone-extras",
@@ -59396,15 +59423,31 @@
         "rules": [
           {
             "selector": "div:has(> h1:contains(\"Pool Club Entré\"))",
-            "pattern": "^POOL CLUB DAY\\s+• Lido Club & Spa kl[.] 12:00-15:00$",
+            "pattern": "^POOL CLUB DAY\\s+• Lido Club & Spa kl[.] 12:00-15:00(?:\\s|$)",
             "lineCount": 3,
             "text": "Dagspass för Pool Club Entré anges kl. 12–15. Se lediga datum och pris vid bokning."
           },
           {
             "selector": "div:has(> h1:contains(\"Pool Club Entré\"))",
-            "pattern": "^POOL CLUB EVENING\\s+• Lido Club & Spa kl[.] 20:00-23:15$",
+            "pattern": "^POOL CLUB EVENING\\s+• Lido Club & Spa kl[.] 20:00-23:15(?:\\s|$)",
             "lineCount": 3,
             "text": "Kvällspass för Pool Club Entré anges kl. 20–23.15. Se lediga datum och pris vid bokning."
+          },
+          {
+            "selector": "div:has(> h1:contains(\"Pool Club Entré\"))",
+            "pattern": "Gym & anslutande gruppträningspass i mån av plats.*Lån av morgonrock, tofflor och handduk",
+            "lineCount": 3,
+            "text": "Pool Club Entré inkluderar lån av badrock, tofflor och handduk samt gym och gruppträning i mån av plats."
+          },
+          {
+            "selector": "div:has(> h1:contains(\"Pool Club Entré\"))",
+            "pattern": "Uppvärmda pooler, jacuzzi, bastu, kallbad, isvak och öppna brasor",
+            "text": "Pool Club Entré omfattar även kallbad och isvak."
+          },
+          {
+            "selector": "div:has(> h1:contains(\"Pool Club Entré\"))",
+            "pattern": "Utomhuspoolen på innergården inkluderas inte under sommarperioden 16 Juni till 17 augusti",
+            "text": "Innergårdens utomhuspool ingår inte i Pool Club Entré 16 juni–17 augusti."
           }
         ]
       }
@@ -59412,8 +59455,12 @@
     "amenitiesPages": [
       {
         "url": "https://www.ysb.se/traning-i-grupp/",
-        "keys": ["classes"],
-        "evidence": {"classes": "Du måste inte ha ett medlemskap i Lido Club för att boka dessa klasser\\."}
+        "keys": [
+          "classes"
+        ],
+        "evidence": {
+          "classes": "Du måste inte ha ett medlemskap i Lido Club för att boka dessa klasser\\."
+        }
       }
     ],
     "spaAmenityPages": [
@@ -59422,8 +59469,12 @@
         "keys": [
           "sauna",
           "hotTub",
-          "gym"
-        ]
+          "gym",
+          "relaxArea"
+        ],
+        "evidence": {
+          "relaxArea": "Seaview Relax"
+        }
       },
       {
         "url": "https://www.ysb.se/spa/dagspa/",
@@ -59476,7 +59527,7 @@
     "booking": [
       {
         "title": "Boka dagspa",
-        "url": "https://www.ysb.se/spa/dagspa/"
+        "url": "https://booking.ysb.se/sv/extras"
       }
     ],
     "visit": {
@@ -59486,8 +59537,8 @@
       ],
       "links": [
         {
-          "title": "Villkor för dagspass",
-          "url": "https://booking.ysb.se/sv/extras/f7aa6def-52ca-439b-afc6-dd1287e960b2"
+          "title": "Dagspa hos Ystad Saltsjöbad",
+          "url": "https://www.ysb.se/spa/dagspa/"
         },
         {
           "title": "Pooler och bastu",
@@ -59504,7 +59555,7 @@
         "url": "https://www.ysb.se/spa/",
         "images": [
           {
-            "url": "https://cdn5-8e4c.kxcdn.com/wp-content/uploads/2026/09/Spa-Ystad-Saltsjobad-Ystad.webp",
+            "url": "https://media.essgroup.se/ystad/media/Spa-Ystad-Saltsjobad-Ystad.webp",
             "caption": "Pool på Lido Club & Spa vid Ystad Saltsjöbad"
           }
         ]
