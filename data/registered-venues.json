@@ -65842,8 +65842,8 @@
         "requiredText": "^Dagspa$",
         "rules": [
           {
-            "selector": "main p",
-            "pattern": "^Söndag-torsdag från 395:-/person Starttid bokas mellan kl 09[.]00-15[.]30[.]",
+            "selector": "html:has(head link[rel=canonical][href=\"https://upperhouse.se/erbjudanden/dagspa/\"]) main p",
+            "pattern": "^Starttid bokas mellan kl 09[.]00-15[.]30[.]$",
             "text": "För dagspapaketet söndag–torsdag väljer man starttid mellan 09.00 och 15.30."
           },
           {
@@ -65863,6 +65863,11 @@
             "selector": "html:has(head link[rel=canonical][href=\"https://upperhouse.se/erbjudanden/kvallsspa/\"]) main p > strong",
             "pattern": "^Söndag-torsdag från 495:-/person$",
             "text": "Kvällsspa i två timmar söndag–torsdag från 495 kr per person. Kontrollera lediga tider och aktuellt pris i bokningen."
+          },
+          {
+            "selector": "html:has(head link[rel=canonical][href=\"https://upperhouse.se/erbjudanden/kvallsspa/\"]) main p",
+            "pattern": "^Starttid bokas kl 16[.]00, 16[.]30, 17[.]00, 17[.]30 eller 18[.]00[.] På söndagar kan du boka starttid fram till 19[.]00[.]$",
+            "text": "Kvällsspa kan bokas med start 16.00, 16.30, 17.00, 17.30 eller 18.00 söndag–torsdag. På söndagar finns starttider fram till 19.00. Kontrollera lediga tider i bokningen."
           }
         ]
       },
@@ -65876,6 +65881,11 @@
             "selector": "main p",
             "pattern": "^Upper House Spa är kontantfritt och åldersgräns är 18 år[.] Från 15 år i målsmans sällskap[.]$",
             "text": "Åldersgränsen är 18 år eller från 15 år med målsman."
+          },
+          {
+            "selector": "html:has(head link[rel=canonical][href=\"https://upperhouse.se/spa/oppettider/\"]) main p",
+            "pattern": "^Upper House Spa är kontantfritt och åldersgräns är 18 år[.] Från 15 år i målsmans sällskap[.]$",
+            "text": "Upper House Spa är kontantfritt."
           }
         ]
       },
@@ -65889,6 +65899,32 @@
             "text": "Gym, träning och yoga erbjuds med separat träningskort."
           }
         ]
+      },
+      {
+        "url": "https://upperhouse.se/spa/spaentre/",
+        "title": "Spaentréer och vad som ingår",
+        "requiredText": "^Våra spaentréer$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^I vårt spa får du bland annat tillgång till alla våra pooler, bastur, hamam och upplevelsedusch[.] Det ingår även badrock, handduk, tofflor",
+            "text": "Spaentrén omfattar hamam och upplevelsedusch. Badrock, handduk och tofflor ingår som lån."
+          }
+        ],
+        "selector": "html:has(head link[rel=canonical][href=\"https://upperhouse.se/spa/spaentre/\"]) main h1"
+      },
+      {
+        "url": "https://upperhouse.se/hotell-med-pool/",
+        "title": "Pooler och besöksinformation",
+        "requiredText": "^Hotell med pool i Göteborg$",
+        "rules": [
+          {
+            "selector": "main p",
+            "pattern": "^Upper House Spa erbjuder tre magiska pooler.*utomhuspool med glasgolv.*varma vattnet.*öppet året om.*bubblor i poolen[.]$",
+            "text": "Den uppvärmda utomhuspoolen har glasgolv och bubblor och är öppen året om."
+          }
+        ],
+        "selector": "html:has(head link[rel=canonical][href=\"https://upperhouse.se/hotell-med-pool/\"]) main h1"
       }
     ],
     "visit": {
@@ -65913,6 +65949,11 @@
           {
             "url": "https://upperhouse.se/uploads/sites/77/2021/10/jetstreampool2-1.jpg",
             "caption": "Inomhuspoolen med motström på Upper House"
+          },
+          {
+            "url": "https://upperhouse.se/uploads/sites/77/2021/09/upperhouse-utomhuspool.jpeg",
+            "caption": "Utomhuspoolen med glasgolv på Upper House",
+            "preview": "https://upperhouse.se/uploads/sites/77/2021/09/upperhouse-utomhuspool-300x200.jpeg"
           }
         ]
       }
