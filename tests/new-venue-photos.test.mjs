@@ -23,3 +23,13 @@ test("a second section can supply the cover but gallery-only and uncredited imag
     assert.deepEqual(check(changes), [venue.id]);
   }
 });
+
+test("a credited display rendition can satisfy the new-venue check for its original cover", () => {
+  const img = "https://motionera.stockholm/optimized/";
+  const path = "/siteassets/swim/pool.jpeg";
+  const cover = {...photo,url:img+"c2x1_medium"+path+"?format=jpeg"};
+  const credited = {...photo,url:img+"large"+path,cover:false,
+    license:{ name:"CC BY 4.0", url:"https://creativecommons.org/licenses/by/4.0/" }};
+  const duplicate = {...venue,sections:[{...venue.sections[0],photos:[cover,credited]}]};
+  assert.deepEqual(missingVenuePhotos([], [duplicate], {}), []);
+});

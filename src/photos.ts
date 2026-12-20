@@ -48,7 +48,7 @@ export function facilityThumbnails(facilities: Facility[]) {
 
 // Only canonicalize transformations we recognize. On other hosts a query
 // parameter may be the image ID itself (for example Luleå's archive).
-function galleryIdentity(photo: Photo) {
+export function galleryIdentity(photo: Photo) {
   const url = new URL(photo.url);
   if (url.origin === "https://motionera.stockholm" &&
       /^\/(?:optimized\/[a-z\d_]+\/)?siteassets\//iu.test(url.pathname) &&

@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { facilityThumbnails, gallery } from "../src/photos.ts";
+import { facilityThumbnails, gallery, galleryIdentity } from "../src/photos.ts";
 import { applyReviewedPhotos } from "./reviewed-photos.mjs";
 
 const secure = value => URL.canParse(value) && new URL(value).protocol === "https:";
@@ -16,7 +16,7 @@ export function missingVenuePhotos(previous, current, reviewed) {
   for (const facility of facilities) {
     if (known.has(facility.id)) continue;
     const cover = facility.sections.map(s => covers.get(s.id)).find(Boolean);
-    const photo = cover && gallery(facility).find(item => item.url === cover.url);
+    const photo = cover && gallery(facility).find(item => galleryIdentity(item) === galleryIdentity(cover));
     if (!photo || !secure(photo.url) || !secure(photo.source) ||
         !(photo.publisher ?? facility.operator)?.trim() || !photo.caption?.trim()) {
       missing.push(facility.id);
