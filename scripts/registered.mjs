@@ -3343,7 +3343,7 @@ function kramforsChristmas($, venue, source, today, hours, poolPortlet) {
   const dates = kramforsChristmasDates[venue.id];
   if (!dates || today < "2026-12-16" || today > "2027-01-06") return [];
   const checked = $("time[datetime]").filter((_, node) =>
-    /^Uppdaterad:/u.test(normal($(node).parent().text()))).attr("datetime")?.split("T")[0];
+    normal($(node).parent().text()).startsWith("Uppdaterad:")).attr("datetime")?.split("T")[0];
   const canonical = $("link[rel=canonical]").attr("href");
   if (source.url !== venue.url || !canonical || !URL.canParse(canonical, source.url) ||
       new URL(canonical, source.url).href !== venue.url || !checked || checked < "2026-12-16" || checked > today) {
