@@ -666,3 +666,37 @@ test("Tanumstrand Spa Horisont uses verified capacity-dependent drop-in, not boo
   assert.throws(() => parseRegistered(spa, "<main><h1>Dagspa</h1><p>Boka dagspa.</p></main>", undefined, summer, checkedAt),
     /Unrecognized Spa Horisont hours page/u);
 });
+
+test("Spångbergshallen reads the replacement holiday list without backdating the January timetable", () => {
+  const opening=[
+    ["Måndag 21/12","Stängt"],["Tisdag 22/12","10-20 Allmänt bad, Relax","12-14 Rehab i multibassängen"],
+    ["Onsdag 23/12","10-16 Allmänt bad, Relax","12-13 Rehab i multibassängen"],["Torsdag 24/12 - Fredag 25/12","Stängt"],
+    ["Lördag 26/12","10-16 Allmänt bad, Relax"],["Söndag 27/12","10-14 Allmänt bad, Relax"],["Måndag 28/12","Stängt"],
+    ["Tisdag 29/12","10-20 Allmänt bad, Relax","12-14 Rehab i multibassängen"],
+    ["Onsdag 30/12","10-20 Allmänt bad, Relax","12-13 Rehab i multibassängen"],["Torsdag 31/12 - Fredag 1/1","Stängt"],
+    ["Lördag 2/1","10-16 Allmänt bad, Relax"],["Söndag 3/1","10-14 Allmänt bad, Relax"],["Måndag 4/1","Stängt"],
+    ["Tisdag 5/1","10-20 Allmänt bad, Relax","12-14 Rehab i multibassängen"],
+    ["Onsdag 6/1","10-20 Allmänt bad, Relax","12-13 Rehab i multibassängen"],
+    ["Torsdag 7/1","6-20 Vuxenbad från 18 år, Relax"],["Fredag 8/1","12-14 Pensionärsbad, Relax","14-20 Allmänt bad, Relax"],
+    ["Lördag 9/1","10-16 Allmänt bad, Relax"],["Söndag 10/1","10-14 Allmänt bad, Relax"],
+  ].map(([label,...slots])=>"<h3>"+label+"</h3><ul>"+slots.map(s=>"<li>"+s+"</li>").join("")+"</ul>").join("");
+  const heading='<div class="sv-text-portlet"><h2>Öppettider 21/12 2026 - 10/1 2027</h2>'+opening+'</div>';
+  const updated='<link rel="canonical" href="https://www.filipstad.se/toppmeny/upplevaochgora/sportochfritid/simhallenspangbergshallenbad.1504.html">'
+    +filipstadFixture.replace(/<table>[\s\S]+?<\/table>/u,heading).replace("<h2>Öppettider</h2>","<h2>Öppettider från 11/1 2027</h2>").replace("<li>6-9 Morgonsim</li><li>6-11 Knattebad, Relax</li><li>12-14 Rehab, Relax</li>","<li>6-9 Morgonsim<br>6-11 Knattebad, Relax<br>12-14 Rehab, Relax</li>");
+  const s=parse("spangbergshallen-bad",updated);
+  const [all,lap,rehab,,adult]=s.hours;
+  assert.equal(s.exceptions.filter(x=>x.from>="2026-12-21"&&x.to<="2027-01-10").length,105);
+  assert.equal(hoursFor(s,all,"2026-12-20"),null);
+  assert.deepEqual(hoursFor(s,all,"2026-12-25"),[]);
+  assert.deepEqual(hoursFor(s,lap,"2026-12-29"),[{start:600,end:1170}]);
+  assert.deepEqual(hoursFor(s,rehab,"2026-12-29"),[
+    {start:720,end:840,restricted:true,note:"Avsatt tid för rehabträning i multibassängen"}]);
+  assert.deepEqual(hoursFor(s,adult,"2027-01-07"),[
+    {start:360,end:1170,restricted:true,note:"Vuxenbad från 18 år"}]);
+  assert.deepEqual(hoursFor(s,all,"2027-01-10"),[{start:600,end:810}]);
+  assert.deepEqual(hoursFor(s,lap,"2027-01-11"),[{start:360,end:540}]);
+  assert.throws(()=>parse("spangbergshallen-bad",updated.replace("<li>12-14 Rehab i multibassängen</li>","")),
+    /Incomplete Spångbergshallen/u);
+  assert.throws(()=>parse("spangbergshallen-bad",updated.replace("Torsdag 31/12 - Fredag 1/1","Torsdag 31/12 - Lördag 1/1")),
+    /Invalid Spångbergshallen/u);
+});

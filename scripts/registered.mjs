@@ -19056,13 +19056,15 @@ function parseFilipstadSwim($, venue, source, today, _supportingPage, previousSe
       continue;
     }
     if (weekday < 0 || node.name !== "li") continue;
-    const row = text.match(/^([\d.:]+\s*[-–]\s*[\d.:]+)\s+(.+)$/u);
-    if (!row) continue;
-    const [, time, label] = row;
-    const windows = clockRanges(fullClock(time)) ?? [];
-    for (const [index, pattern] of patterns.entries()) {
-      if (!pattern.test(label)) continue;
-      week[index][weekday].push(...windows.map(window => ({ ...window, ...restriction(index, label) })));
+    for (const line of lines($, node)) {
+      const row = line.match(/^([\d.:]+\s*[-–]\s*[\d.:]+)\s+(.+)$/u);
+      if (!row) continue;
+      const [, time, label] = row;
+      const windows = clockRanges(fullClock(time)) ?? [];
+      for (const [index, pattern] of patterns.entries()) {
+        if (!pattern.test(label)) continue;
+        week[index][weekday].push(...windows.map(window => ({ ...window, ...restriction(index, label) })));
+      }
     }
   }
   if (days.size !== 7 || !week[0].some(day => day.length)) throw new Error("Incomplete Spångbergshallen public schedule");
@@ -19071,7 +19073,13 @@ function parseFilipstadSwim($, venue, source, today, _supportingPage, previousSe
     for (const group of week) group[day] = group[day].map(window => ({ ...window, end: Math.min(window.end, poolEnd) }))
       .filter(window => window.start < window.end);
   }
-  const hours = venue.groups.map((group, index) => makeGroup(group, week[index], source));
+  const future = heading($, "^Öppettider från 11/1 2027$");
+  if (future.length > 1 || previousSection?.hours?.some(group => group.validFrom === "2027-01-11") &&
+      today <= "2027-01-10" && !future.length) {
+    throw new Error("Missing verified Spångbergshallen timetable boundary");
+  }
+  const hours = venue.groups.map((group, index) => ({ ...makeGroup(group, week[index], source),
+    ...(future.length && { validFrom: "2027-01-11" }) }));
   const exceptions = [];
   const holidayFrom = "2026-12-21", holidayTo = "2027-01-10";
   const inHoliday = date => date >= holidayFrom && date <= holidayTo;
@@ -19103,7 +19111,62 @@ function parseFilipstadSwim($, venue, source, today, _supportingPage, previousSe
     normal($(node).children("caption:not([hidden])").text()) === "Öppettider jul och nyår 2026/2027");
   const records = new Map();
   const typePatterns = [/^Allmänt bad/iu, /^Motionssim|^Allmänt bad/iu, /^Rehab/iu, /^Knattebad/iu, /^Vuxenbad|^Pensionärsbad/iu];
-  if (table.length === 1 && /Typ av bad/iu.test($(table.find("tr").first()).text())) {
+  const scopedWindows = slots => {
+    const poolEnd = Math.max(...slots.map(slot => slot.intervals[0].end)) - cutoff;
+    return typePatterns.map((pattern, index) => slots.filter(slot => pattern.test(slot.type))
+      .flatMap(slot => slot.intervals.map(window => ({ ...window, end: Math.min(window.end, poolEnd), ...restriction(index, slot.type) })))
+      .filter(window => window.start < window.end));
+  };
+  const listTitle = heading($, String.raw`^Öppettider 21/12 2026\s*[-–]\s*10/1 2027$`);
+  if (listTitle.length && today <= holidayTo) {
+    const canonical = $("link[rel=canonical]").attr("href");
+    const content = listTitle.closest(".sv-text-portlet");
+    if (source.url !== "https://www.filipstad.se/simhall" || listTitle.length !== 1 || !content.length ||
+        canonical !== "https://www.filipstad.se/toppmeny/upplevaochgora/sportochfritid/simhallenspangbergshallenbad.1504.html") {
+      throw new Error("Unrecognized Spångbergshallen holiday list edition");
+    }
+    const headings = /^(\p{L}+)\s+(\d{1,2})\/(12|1)(?:\s*[-–]\s*(\p{L}+)\s+(\d{1,2})\/(12|1))?$/u;
+    const iso = (d, m) => (m === "12" ? "2026-12-" : "2027-01-") + d.padStart(2, "0");
+    const dayNameIs = (name, day) => weekdays.indexOf(name.toLowerCase()) === (new Date(day).getUTCDay() + 6) % 7;
+    const twoSlots = new Set(["2026-12-22", "2026-12-23", "2026-12-29", "2026-12-30", "2027-01-05", "2027-01-06", "2027-01-08"]);
+    let block;
+    const finish = () => {
+      if (!block) return;
+      const { from, to, entries } = block;
+      const closed = entries.length === 1 && entries[0] === "Stängt";
+      if (!entries.length || (!closed && (from !== to || entries.length !== (twoSlots.has(from) ? 2 : 1)))) {
+        throw new Error("Incomplete Spångbergshallen holiday list");
+      }
+      const slots = closed ? [] : entries.map(text => {
+        const match = /^(\d{1,2}(?:[.:]\d{2})?\s*[-–]\s*\d{1,2}(?:[.:]\d{2})?)\s+(.+)$/u.exec(text);
+        const intervals = match && clockRanges(fullClock(match[1]));
+        if (intervals?.length !== 1 || !typePatterns.some(pattern => pattern.test(match[2]))) {
+          throw new Error("Invalid Spångbergshallen holiday activity");
+        }
+        return { intervals, type: match[2] };
+      });
+      for (let date = from; date <= to; date = addDays(date, 1)) {
+        if (records.has(date)) throw new Error("Overlapping Spångbergshallen holiday list dates");
+        records.set(date, closed ? hours.map(() => []) : scopedWindows(slots));
+      }
+    };
+    for (const row of lines($, content.find("h2,h3,h4,p,li")).slice(1)) {
+      const match = headings.exec(row);
+      if (!match) {
+        if (!block) throw new Error("Unanchored Spångbergshallen holiday slot");
+        block.entries.push(row);
+        continue;
+      }
+      finish();
+      const [, day, d, m, endDay, ed, em] = match;
+      const from = iso(d, m), to = ed ? iso(ed, em) : from;
+      if (!inHoliday(from) || !inHoliday(to) || to < from || !dayNameIs(day, from) ||
+          (endDay && !dayNameIs(endDay, to))) throw new Error("Invalid Spångbergshallen holiday list dates");
+      block = { from, to, entries: [] };
+    }
+    finish();
+    if (records.size !== 21) throw new Error("Incomplete Spångbergshallen holiday date coverage");
+  } else if (table.length === 1 && /Typ av bad/iu.test($(table.find("tr").first()).text())) {
     for (const row of table.find("tr").toArray()) {
       const cells = $(row).children("th,td");
       const label = normal(cells.eq(0).text());
@@ -19127,10 +19190,7 @@ function parseFilipstadSwim($, venue, source, today, _supportingPage, previousSe
         records.set(date, null);
         continue;
       }
-      const poolEnd = Math.max(...slots.map(slot => slot.intervals[0].end)) - cutoff;
-      records.set(date, typePatterns.map((pattern, index) => slots.filter(slot => pattern.test(slot.type))
-        .flatMap(slot => slot.intervals.map(window => ({ ...window, end: Math.min(window.end, poolEnd), ...restriction(index, slot.type) })))
-        .filter(window => window.start < window.end)));
+      records.set(date, scopedWindows(slots));
     }
   }
   // Reject the new observation if an active verified same-edition day was
