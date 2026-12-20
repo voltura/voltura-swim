@@ -29,8 +29,8 @@ export function nybroChristmas($, source, today, { detailed, generic }) {
   let day;
   const finish = () => {
     if (!day) return;
-    if (day.closed ? day.passes.length > 0 || day.drop.length > 0 || day.link || day.break
-      : !day.passes.length || !day.link) throw new Error("Missing Nybro holiday admission proof on " + day.date);
+    if (day.earlyLap !== day.lateFamily || (day.closed ? day.passes.length > 0 || day.drop.length > 0 || day.link || day.break || day.earlyLap
+      : !day.passes.length || !day.link)) throw new Error("Missing Nybro holiday admission proof on " + day.date);
     const all = [...day.passes, ...day.drop].sort((a, b) => a.start - b.start);
     if (all.some((item, index) => index > 0 && item.start < all[index - 1].end)) throw new Error("Overlapping Nybro badpass on " + day.date);
     days.set(day.date, day);
@@ -38,6 +38,7 @@ export function nybroChristmas($, source, today, { detailed, generic }) {
   };
   for (const node of detailed.children("h2,p,hr").toArray()) {
     const row = $(node), text = normal(row.text());
+    if (node.tagName === "h2" && !text && week === -1) continue;
     if (node.tagName === "h2") {
       finish();
       const heading = text.match(/^Vecka (\d{1,2})$/iu);
@@ -46,7 +47,7 @@ export function nybroChristmas($, source, today, { detailed, generic }) {
     }
     if (node.tagName === "hr") { finish(); continue; }
     if (!text) continue;
-    const dateRow = normal(row.find("strong").text()).match(/^(.+) (\d{1,2})\/(12|1)$/u);
+    const dateRow = text.match(/^(.+) (\d{1,2})\/(12|1)$/u);
     if (dateRow) {
       finish();
       const date = addDays(start, days.size);
@@ -63,6 +64,8 @@ export function nybroChristmas($, source, today, { detailed, generic }) {
     if (/^Stängt$/iu.test(text) && !day.closed) day.closed = true;
     else if (pass && Number(pass[1]) === day.passes.length + 1) day.passes.push(clockRanges(pass[2])[0]);
     else if (drop) day.drop.push(clockRanges(drop[1])[0]);
+    else if (day.date === "2026-12-22" && text === "Motionssim/frisim från kl. 10:00" && !day.earlyLap) day.earlyLap = true;
+    else if (day.date === "2026-12-22" && text === "Familjebad öppnar 12:30 pga Babysim" && !day.lateFamily) day.lateFamily = true;
     else if (gap && !day.break) day.break = clockRanges(gap[1])[0];
     else if (/^Boka badpass$/iu.test(text) && !day.link && row.find("a[href]").length === 1 &&
       row.find("a[href]").attr("href") === booking) day.link = true;

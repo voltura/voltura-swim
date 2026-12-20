@@ -1908,7 +1908,8 @@ function parseMarkKaskad($, _venue, source, today, _supportingPage, previousSect
     }) : intervals;
   }
   const group = makeGroup({ label: "Simhall", kind: "swim" }, week, source);
-  const holiday = facilityPageText($, "Öppettider under jul-, nyårs- och trettondagshelgerna");
+  const holiday = facilityPageText($, "Öppettider under jul-, nyårs- och trettondagshelgerna")
+    .flatMap(row => row.split(/(?<=[.])\s*(?=Från och med \d{1,2} januari 20\d{2} gäller våra ordinarie öppettider[.]$)/iu));
   const exceptions = [];
   if (holiday.length) {
     const span = holiday.map(line => line.match(/^(\d{1,2}) december\s*[-–]\s*(\d{1,2}) januari (20\d{2}) har Kaskad öppet klockan ([\d.:]+\s*[-–]\s*[\d.:]+) varje dag förutom på julafton och juldagen samt nyårsafton och nyårsdagen, då det är stängt[.]/iu)).filter(Boolean);
@@ -8018,7 +8019,58 @@ function parseAnderslövSummer($, _venue, source, today) {
   ]) };
 }
 
+const holjeUrl = "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet/oppettider";
+function holjebadetChristmas($, source, today) {
+  const from = "2026-12-21", to = "2027-01-10";
+  if (source.url !== holjeUrl || today < "2026-12-20" || today > to) return;
+  const title = $("main h3").filter((_, node) => normal($(node).text()) === "Jullovsöppettider");
+  if (title.length === 0) return;
+  const table = title.closest(".olof-expandable-box").find("table");
+  const edition = lines($, $("main p")).some(text => /^Uppdaterad: (?:2[0-9]|3[01]) december 2026$/iu.test(text));
+  if (title.length !== 1 || table.length !== 1 || !edition) throw new Error("Unconfirmed Holjebadet Christmas edition");
+  const [header, ...days] = tableRows($, table[0]);
+  const expected = ["", "Reception", "Bad", "Relaxsim 16-årsgräns", "Bastu och IR-Bastu", "Gym"];
+  if (header?.length !== expected.length || !expected.every((label, index) => header[index] === label) || days.length !== 21) {
+    throw new Error("Incomplete Holjebadet Christmas table");
+  }
+  const specs = [
+    { column: 1, label: "Reception", kind: "entry" },
+    { column: 2, label: "Allmänbad", kind: "swim" },
+    { column: 3, label: "Relaxsim", kind: "swim", restricted: true },
+  ];
+  const hours = specs.map(spec => ({
+    ...makeGroup({ label: spec.label, kind: spec.kind }, emptyWeek(), source), validFrom: from, validTo: to,
+  }));
+  const exceptions = [];
+  for (const [index, row] of days.entries()) {
+    const day = addDays(from, index);
+    const match = /^(\d{1,2})\/(12|1)\s+(måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag)/iu.exec(row[0] ?? "");
+    if (row.length !== expected.length || !match || Number(match[1]) !== Number(day.slice(8, 10)) ||
+        Number(match[2]) !== Number(day.slice(5, 7)) || weekdays[(new Date(day).getUTCDay() + 6) % 7] !== match[3].toLowerCase()) {
+      throw new Error("Invalid Holjebadet Christmas date");
+    }
+    for (const [groupIndex, { column, restricted }] of specs.entries()) {
+      const group = hours[groupIndex];
+      const text = row[column];
+      if (!text && restricted) {
+        exceptions.push({ from: day, to: day, label: group.label, kind: group.kind, unconfirmed: true });
+        continue;
+      }
+      const result = /^(?:[-–—]|stängt)$/iu.test(text) ? [] : clockRanges(text);
+      if (!result || (!result.length && !/^(?:[-–—]|stängt)$/iu.test(text))) {
+        throw new Error("Unrecognized Holjebadet Christmas swim or admission time");
+      }
+      addOverride(exceptions, group, day, restricted ? result.map(interval => ({
+        ...interval, restricted: true, note: "Från 16 år",
+      })) : result);
+    }
+  }
+  return { hours, exceptions, datedOnly: true };
+}
+
 function parseHoljebadet($, _venue, source, today) {
+  const christmas = holjebadetChristmas($, source, today);
+  if (christmas) return christmas;
   const rows = lines($, $("main"));
   const period = rows.map(row => row.match(
     /^gäller från och med den (\d{1,2} \p{L}+)(?: (20\d{2}))? till och med (?:den )?(\d{1,2} \p{L}+) (20\d{2})$/iu,
@@ -18097,7 +18149,7 @@ function parseNybroHours($, _venue, source, today) {
     return makeGroup({ label, kind: "swim", poolKind: "lap", poolLength: 25 }, parseRows(rows), source);
   });
   const hours = [
-    makeGroup({ label: "Reception", kind: "entry" }, parseRows(answer("Receptionstider").children("p")), source),
+    makeGroup({ label: "Reception", kind: "entry" }, parseRows(answer("Receptionstider").children("p").filter((_, node) => !$(node).prevAll("h2").length)), source),
     ...mainGroups,
     makeGroup({ label: "Familjebad", kind: "swim" }, parseRows(answer("Familjebad").children("p")), source),
   ];
@@ -18134,7 +18186,8 @@ function parseNybroHours($, _venue, source, today) {
     for (const group of activities) exceptions.push({ from: date, to: date, label: group.label, kind: group.kind, unconfirmed: true });
   }
   const detailed = nybroChristmas($, source, today, {
-    detailed: answer("Jullovs öppettider v.53-1"),
+    detailed: $("main .faq-button").filter((_, node) =>
+      /^Jullovs öppettider (?:v[.]53-1|vecka 52-1)$/u.test(normal($(node).text()))).next(".faq_answer"),
     generic: answer("Avvikande tider"),
   });
   const notices = [];
@@ -18178,6 +18231,8 @@ function parseNybroHours($, _venue, source, today) {
         unknown(reception, date);
       }
       // Nybro is not globally booking-only. Keep advertised passes separate from planner availability.
+      if (day.earlyLap && day.lateFamily) notices.push({ from: date, to: date, url: source.url,
+        text: "Motionssim och frisim börjar 10.00. Familjebadet börjar 12.30 på grund av babysim. Sluttiderna för de enskilda aktiviteterna anges inte." });
       const clock = day.passes.map(display).join(", ");
       const lunch = day.break ? " Receptionen har lunchstängt " + display(day.break) + "." : "";
       notices.push({ from: date, to: date, url: source.url,
@@ -18185,7 +18240,7 @@ function parseNybroHours($, _venue, source, today) {
     }
   }
   if (exceptions.some(item => item.label === holidaySwim.label && item.from >= addDays(today, -6))) hours.push(holidaySwim);
-  return { hours, exceptions, notices };
+  return { hours, exceptions, notices, datedOnly: Boolean(detailed) };
 }
 
 function leksandSwimCells($, swimCell, receptionCell) {
