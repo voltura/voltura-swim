@@ -79,3 +79,36 @@ test("Oasen recovers two exact Jan 2 member windows only with the whole-pool leg
   assert.deepEqual(actual.closed,["2027-01-01"]);
   assert.ok(!parseOasenWeekItems(page.filter(row=>!row.text.includes("motionssim utgår")),edition).windows.some(row=>row.date==="2027-01-02"));
 });
+
+test("Oasen replacement week 51 PDF excludes the separate Friday pool closure", async () => {
+  const from = "2026-12-14", to = "2026-12-20";
+  const updated = "https://www.oasenbadmotion.com/uploads/ALzLp3sR/BASSNGSCHEMAJULv.51.pdf";
+  const oldPdf = "https://www.oasenbadmotion.com/uploads/Da6RslsU/BASSNGSCHEMAJULv.51.pdf";
+  const slots = [item("www.oasenbadmotion.com",550,480),item("Vänligen tvätta dig med tvål och duscha dig utan badkläder innan bad.",80,98)];
+  for (const [i,name] of weekdays.entries()) {
+    const x = 120 + 100*i;
+    slots.push(item(name.toUpperCase(),x,464), item((14+i)+"/12",x,450));
+    if(i===4) {
+      slots.push(item("06.30-07.55",x,432), item("Motionssim",x,420),
+        item("BASSÄNG",x,400), item("AVSTÄNGD",x-20,386), item("MELLAN",x+17,386), item("08.00-10.00",x,373),
+        item("10.50-14.55",x,350), item("Motionssim",x,338));
+    } else slots.push(item("09.00-17.30",x,424),item("Motionssim",x,412));
+  }
+  const exact = {from,to,url:updated};
+  const verified = parseOasenWeekItems(slots,exact);
+  assert.deepEqual(verified.windows.filter(row=>row.date==="2026-12-18").map(x=>[x.start,x.end]),[[390,475],[650,895]]);
+  assert.ok(verified.windows.every(row=>row.activities[0]==="Motionssim med medlemskap" && row.publicLanes===null));
+  assert.deepEqual(verified.closed,[]);
+  assert.throws(()=>parseOasenWeekItems(slots.filter(x=>x.text!=="MELLAN"),exact),/temporary Oasen pool closure/u);
+  assert.throws(()=>parseOasenWeekItems(slots,{...exact,url:oldPdf}),/Incomplete|orphaned/u);
+
+  const prior = {title:"Motionssim för medlemmar (PDF)",url:oldPdf,from,to,checkedAt:stamp,windows:verified.windows};
+  const shell = '<link rel="canonical" href="'+index+'"><title>Oasen Bad &amp; Motion</title>'
+    + '<div role="main"><h1>Här bokar du din gruppträning på land &amp; i vatten, se även simtider i bassängschemat hos Oasen Bad &amp; Motion</h1>'
+    + '<div><div><p>Se vårt bassängschema</p></div><a href="'+updated+'">Julschema v 51</a><p>Våra bokningsregler för Gruppträning</p></div></div>';
+  const safe = async (_url, read)=>{try{return await read();}catch{}};
+  assert.deepEqual(await collectOasenMemberSchedule(shell,{schedules:[prior]},"2026-12-20","new",
+    async()=>{throw Error("offline");},safe),[prior]);
+  assert.deepEqual(await collectOasenMemberSchedule(shell,{schedules:[prior]},"2026-12-21","new",
+    async()=>{throw Error("offline");},safe),[]);
+});

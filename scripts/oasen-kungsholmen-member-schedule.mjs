@@ -10,8 +10,10 @@ const contactUrl = origin + "/kontakt--oeppettider";
 const facilityPdf = origin + "/uploads/7if9Y7pp/ppettider2026-2027.pdf";
 const allowedClosures = Array.from({ length: 3 }, (_, i) => addDays("2026-12-24", i)).concat("2027-01-01");
 const titlePrefix = "Motionssim för medlemmar (PDF)";
+const revisedWeek51 = origin + "/uploads/ALzLp3sR/BASSNGSCHEMAJULv.51.pdf";
+const previousWeek51 = origin + "/uploads/Da6RslsU/BASSNGSCHEMAJULv.51.pdf";
 const editions = [
-  ["Julschema v 51", "Da6RslsU/BASSNGSCHEMAJULv.51.pdf", "2026-12-14"],
+  ["Julschema v 51", "ALzLp3sR/BASSNGSCHEMAJULv.51.pdf", "2026-12-14"],
   ["Julschema v 52", "kW6GKyOJ/BASSNGSCHEMAJULv.52.pdf", "2026-12-21"],
   ["Jul/nyårsschema v 53", "h6006yQZ/BASSNGSCHEMAJULv.53.pdf", "2026-12-28"],
   ["Jul/nyårsschema v 1", "5G3a9WUF/BASSNGSCHEMAJULv.1.pdf", "2027-01-04"],
@@ -22,7 +24,7 @@ const clock = /^(\d{1,2})\.(\d{2})-(\d{1,2})\.(\d{2})$/u;
 const activities = /^(?:Motionssim|Vattengympa[*]{1,2}|Vattentabata[*]{1,2}|Abonnerat[*]|Familjesim[*])$/u;
 const closureDate = date => Number(date.slice(8)) + "/" + Number(date.slice(5, 7));
 const knownPdf = ({ url, from, to, checkedAt, title, windows }, edition) =>
-  url === edition.url && from === edition.from && to === edition.to && Boolean(checkedAt) && title.startsWith(titlePrefix) &&
+  (url === edition.url || edition.url === revisedWeek51 && url === previousWeek51) && from === edition.from && to === edition.to && Boolean(checkedAt) && title.startsWith(titlePrefix) &&
   windows?.every(row => row.publicLanes === null && row.activities[0] === "Motionssim med medlemskap");
 
 function readClock(row) {
@@ -81,6 +83,15 @@ export function parseOasenWeekItems(items, edition) {
       continue;
     }
     const pairs = [];
+    if (date === "2026-12-18" && edition.url === revisedWeek51) {
+      const row = rows.findIndex(({ text }) => text === "BASSÄNG");
+      if (row < 0 || rows[row + 1]?.text !== "AVSTÄNGDMELLAN" || rows[row + 2]?.text !== "08.00-10.00" ||
+        rows.filter(({ text }) => text === "BASSÄNG").length !== 1 || rows[row].y - rows[row + 2].y > 32) {
+        throw new Error("Missing verified temporary Oasen pool closure");
+      }
+      pairs.push({ ...readClock(rows[row + 2].text), activity: "Tillfällig bassängstängning" });
+      rows.splice(row, 3);
+    }
     if (!rows.length || rows.length % 2 !== 0 || allowedClosures.includes(date)) throw new Error("Incomplete Oasen dated column");
     for (let j = 0; j < rows.length; j += 2) {
       const interval = readClock(rows[j].text);
