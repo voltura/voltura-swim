@@ -14471,7 +14471,7 @@ function parseHorbyIndoor($, _venue, source) {
   };
 }
 
-function parseGoingeIndoor($, venue, source) {
+function parseGoingeIndoor($, venue, source, today, _companion, prior) {
   const block = heading($, "^Simhallens öppettider$").parent();
   const linesOfHours = lines($, block.find("p"));
   const admission = linesOfHours.find(row => /^Kassan stänger/iu.test(row));
@@ -14482,24 +14482,29 @@ function parseGoingeIndoor($, venue, source) {
     { label: "Motionssim", kind: "swim", poolKind: "lap", poolLength: 25 },
     { label: "Insläpp", kind: "entry" },
   ];
-  const edition = block.find("#h-JulNyarsoppet2026");
+  const edition = block.find("#h-JulNyarsoppet2026, #h-Julochnyarsoppet");
   if (edition.length) {
+    const revised = edition.is("#h-Julochnyarsoppet");
+    const updated = lines($, $("main")).some(row => /^Senast uppdaterad:\s*\d{1,2} december 2026\b/iu.test(row));
+    const exact = revised ? updated && normal(edition.text()) === "Jul- och nyårsöppet" &&
+      linesOfHours.includes("Ordinarie öppettider gäller igen från den 5 januari. Vattengympa startar igen vecka 4.")
+      : normal(edition.text()) === "Jul & Nyårsöppet 2026" &&
+        linesOfHours.some(row => /^(?:Oridnarie|Ordinarie) öppettider igen from[.] 5\/1 2027,/iu.test(row));
     const canonical = "https://ostragoinge.se/uppleva-och-gora/idrott-och-motion/simhall-och-friluftsbad";
     if (venue.id !== "broby-simhall" ||
         source.url !== "https://www.ostragoinge.se/uppleva-och-gora/idrott-och-motion/simhall-och-friluftsbad" ||
-        $("link[rel=canonical]").attr("href") !== canonical || edition.length !== 1 ||
-        normal(edition.text()) !== "Jul & Nyårsöppet 2026" || lead !== 30 ||
-        !linesOfHours.some(row => /^(?:Oridnarie|Ordinarie) öppettider igen from[.] 5\/1 2027,/iu.test(row))) {
+        $("link[rel=canonical]").attr("href") !== canonical || edition.length !== 1 || !exact || lead !== 30) {
       throw new Error("Unrecognized Broby Christmas edition");
     }
     const dates = new Map();
+    const counts = { 15: [0, 2], 17: [0, 2], 18: [1, 0], 22: [1, 2], 28: [1, 0], 29: [1, 1] };
     const seen = new Set();
     let date;
     for (const row of linesOfHours) {
-      const header = /^(Måndag|Tisdag|Onsdag|Torsdag|Fredag|Lördag|Söndag) (\d{1,2})\/12$/iu.exec(row);
+      const header = /^(Måndag|Tisdag|Onsdag|Torsdag|Fredag|Lördag|Söndag) (\d{1,2})(?:\/12| december)$/iu.exec(row);
       if (header) {
         date = "2026-12-" + header[2].padStart(2, "0");
-        if (!["15", "17", "18", "22", "28", "29"].includes(header[2]) || seen.has(date) ||
+        if (!Object.hasOwn(counts, header[2]) || seen.has(date) ||
             weekday(date) !== weekdays.indexOf(header[1].toLowerCase())) throw new Error("Conflicting Broby Christmas date");
         seen.add(date);
         dates.set(date, [[], [], []]);
@@ -14507,7 +14512,7 @@ function parseGoingeIndoor($, venue, source) {
       }
       if (!date) continue;
       if (/^Kassan stänger/iu.test(row)) break;
-      const match = /^(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})\s*:?\s*(Allmänbad|Motionssim)(?: med julmys| \(OBS! Vi stänger tidigare här[.]\))?$/iu.exec(row);
+      const match = /^(\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2})\s*:?\s*(Allmänbad|Motionssim)(?: med julmys| \((?:OBS! Vi stänger tidigare här[.]|observera att vi stänger tidigare)\))?$/iu.exec(row);
       const intervals = match && clockRanges(match[1]);
       if (intervals?.length !== 1 || intervals[0].end - lead <= intervals[0].start) throw new Error("Unrecognized Broby Christmas session");
       const [interval] = intervals, day = dates.get(date);
@@ -14518,11 +14523,18 @@ function parseGoingeIndoor($, venue, source) {
       day[group].push(interval);
       day[2].push({ start: interval.start, end: interval.end - lead });
     }
-    if (dates.size !== 6 || [...dates.values()].some(day => !day[2].length)) throw new Error("Incomplete Broby Christmas edition");
+    if (dates.size !== 6 || [...dates].some(([date, day]) =>
+        counts[Number(date.slice(8))].some((count, i) => day[i].length !== count))) {
+      throw new Error("Incomplete Broby Christmas edition");
+    }
     const hours = groups.map(group => ({ ...makeGroup(group, emptyWeek(), source), validFrom: "2026-12-15", validTo: "2026-12-29" }));
     const exceptions = [...dates].flatMap(([day, windows]) => groups.map(({ label, kind }, index) =>
       ({ from: day, to: day, label, kind, intervals: windows[index] })));
     return { hours, exceptions, datedOnly: true };
+  }
+  if (today <= "2026-12-29" && prior?.sources?.hours?.url === source.url &&
+      prior.hours.some(group => group.validFrom === "2026-12-15" && group.validTo === "2026-12-29")) {
+    throw new Error("Missing previously verified Broby Christmas edition");
   }
   const weeks = groups.map(() => Array.from({ length: 7 }, () => []));
   let day = -1;

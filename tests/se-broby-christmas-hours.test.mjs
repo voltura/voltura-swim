@@ -17,7 +17,7 @@ const page = '<link rel="canonical" href="' + url + '"><main><h1>Simhall och fri
   + '<p>Tisdag 29/12</p><p>06.00-09.00 Motionssim</p><p>10.00-14.00 Allmänbad</p>'
   + '<p>Kassan stänger 30 minuter före angiven sluttid.</p></div></main>';
 const stamp = "2026-12-16T11:40:00Z";
-const parse = (html, date = "2026-12-16") => parseRegistered(broby, html, html, date, stamp).sections[0];
+const parse = (html, date = "2026-12-16", prior) => parseRegistered(broby, html, html, date, stamp, undefined, prior).sections[0];
 
 test("Broby's dated edition separates public swim, lap swim and last entry", () => {
   const section = parse(page);
@@ -38,4 +38,23 @@ test("Broby rejects a wrong canonical, conflicting weekday, missing hours and ov
     page.replace("10.00-14.00 Allmänbad", "08.00-14.00 Allmänbad")]) {
     assert.throws(() => parse(bad), /Broby/u);
   }
+});
+
+test("Broby accepts its revised December 19 page and fails closed on a partial edit", () => {
+  const now = "2026-12-20";
+  const updated = page.replace("Oridnarie öppettider igen from. 5/1 2027, vattengymporna startar igen vecka 4.",
+    "Ordinarie öppettider gäller igen från den 5 januari. Vattengympa startar igen vecka 4.")
+    .replace("h-JulNyarsoppet2026", "h-Julochnyarsoppet")
+    .replace("Jul &amp; Nyårsöppet 2026", "Jul- och nyårsöppet")
+    .replaceAll("/12", " december")
+    .replace("OBS! Vi stänger tidigare här.", "observera att vi stänger tidigare")
+    .replace("</main>", "<p>Senast uppdaterad: 19 december 2026</p></main>");
+  const complete = parse(updated, now);
+  assert.deepEqual(complete.exceptions, parse(page).exceptions);
+  assert.throws(() => parse(updated.replace("<p>15.00-18.00 Motionssim</p>", ""), now, complete), /Incomplete Broby/u);
+  assert.throws(() => parse(updated.replace("19 december 2026", "19 december 2025"), now, complete), /Broby Christmas edition/u);
+  const weeklyOnly = page.replace(/(<h2>Simhallens öppettider<\/h2>).*?(<p>Kassan stänger)/u,
+    "$1<p>Måndag</p><p>16.00-19.00 Allmänbad</p>$2");
+  assert.throws(() => parse(weeklyOnly, now, complete), /Missing previously verified Broby/u);
+  assert.equal(parse(weeklyOnly, "2027-01-05", complete).hours[0].week[0][0].start, 960);
 });
