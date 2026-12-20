@@ -1271,14 +1271,52 @@ function stenungsundArenaNotices(html, url, today) {
   return { exceptions, notices };
 }
 
-function parseHedensBy($, _venue, source, today) {
+function parseHedensBy($, venue, source, today, _supportingPage, previousSection) {
   const title = heading($, "^Terminstider:?$");
   const rows = lines($, title.nextAll("p,ul"));
   const group = makeGroup({ label: "Bokningsbart bad", kind: "swim", poolKind: "teaching", poolLength: 12 }, emptyWeek(), source);
   const seasons = [];
   const exceptions = [];
+  const annualTitles = $("main h1,main h2,main h3,main h4").filter((_, node) =>
+    /^Terminstider 20\d{2}:$/u.test(normal($(node).text())));
+  if (annualTitles.length) {
+    const canonical = $("link[rel=canonical]");
+    const href = canonical.attr("href");
+    if (annualTitles.length !== 1 || title.length || source.url !== venue.url || canonical.length !== 1 ||
+        !href || !URL.canParse(href, source.url) || new URL(href, source.url).href !== venue.url ||
+        $("main h1").length !== 1 || normal($("main h1").text()) !== "Bassängen på Hedens by") {
+      throw new Error("Unrecognized Hedens by annual timetable page");
+    }
+    const year = Number(/20\d{2}/u.exec(normal(annualTitles.text()))[0]);
+    const yearNow = Number(today.slice(0, 4));
+    if (year < yearNow || year > yearNow + 1) throw new Error("Unrecognized Hedens by annual timetable year");
+    const scoped = lines($, annualTitles.nextUntil("h1,h2,h3,h4", "p,ul"));
+    const termDate = (pattern, month) => {
+      const match = scoped.flatMap(line => pattern.exec(line)?.slice(1) ?? []);
+      if (match.length !== 1) throw new Error("Missing unique Hedens by annual on or off date");
+      const iso = /^20\d{2}-\d{2}-\d{2}$/u.test(match[0]) ? match[0] : dateOf(match[0], today, year);
+      if (!iso || !iso.startsWith(year + "-" + month + "-") || !Number.isFinite(Date.parse(iso)) ||
+          new Date(iso).toISOString().slice(0, 10) !== iso) throw new Error("Invalid Hedens by annual timetable date");
+      return iso;
+    };
+    const spring = termDate(/^Vårterminen startar den (20\d{2}-\d{2}-\d{2}|\d{1,2} januari)(?: |$)/u, "01");
+    const summer = termDate(/^Vi stänger för sommaruppehåll den (20\d{2}-\d{2}-\d{2}|\d{1,2} juni)(?: |$)/u, "06");
+    const autumn = termDate(/^Höstterminen startar den (20\d{2}-\d{2}-\d{2}|\d{1,2} augusti)(?: |$)/u, "08");
+    const winter = termDate(/^Vi stänger över jul och nyår den (20\d{2}-\d{2}-\d{2}|\d{1,2} december)(?: |$)/u, "12");
+    seasons.push({ year, from:spring, until:summer, reason:"Stängt för sommaruppehåll" },
+      { year, from:autumn, until:winter, reason:"Stängt för jul- och nyårsuppehåll" });
+    const dates = scoped.filter(line => line.startsWith("Stängda dagar: "));
+    if (dates.length !== 1) throw new Error("Missing Hedens by annual closed days");
+    for (const part of dates[0].slice("Stängda dagar: ".length).split(/,\s*|\s+och\s+/u)) {
+      const date = /^\d{1,2} \p{L}+/u.test(part) && dateOf(part, today, year);
+      if (!date || date < spring || date >= summer || exceptions.some(item => item.from === date)) {
+        throw new Error("Invalid Hedens by annual closed day");
+      }
+      exceptions.push({ from:date, to:date, intervals:[] });
+    }
+  }
   let season;
-  for (const row of rows) {
+  for (const row of annualTitles.length ? [] : rows) {
     const term = row.match(/^(?:vår|höst)termin\s+(20\d{2})$/iu);
     if (term) {
       season = { year: Number(term[1]) };
@@ -1304,6 +1342,12 @@ function parseHedensBy($, _venue, source, today) {
     const next = seasons[index + 1];
     return { from: term.until, ...(next && { to: addDays(next.from, -1) }), text: term.reason, url: source.url };
   });
+  const priorWinter = previousSection?.closure;
+  const winterEnd = addDays(seasons[0].from, -1);
+  if (annualTitles.length && previousSection?.sources?.hours?.url === source.url && priorWinter?.url === source.url && priorWinter.text === "Stängt för jul- och nyårsuppehåll" &&
+      priorWinter.from >= addDays(seasons[0].from, -60) && priorWinter.from <= today && today <= winterEnd) {
+    breaks.unshift({ ...priorWinter, to:winterEnd });
+  }
   const closure = breaks.find(period => period.from <= today && (!period.to || today <= period.to));
   const reservationOnly = $("main p").toArray().some(node =>
     /varje timm[ae] är bokad för olika grupper och föreningar/iu.test(normal($(node).text())));
@@ -1823,7 +1867,7 @@ function parseSundstabadet($, _venue, source) {
   return { hours: [swim, adventure], exceptions };
 }
 
-function parseSundstaActivity($, _venue, source) {
+function parseSundstaActivity($, _venue, source, today) {
   const identity = "https://karlstad.se/sundstabadet/oppettider/aktivitetsbassangen";
   if (source.url !== identity || $("main h1").length !== 1 || normal($("main h1").text()) !== "Aktivitetsbassängen" ||
       new URL($("link[rel=canonical]").attr("href") ?? "", identity).href !== identity) {
@@ -1837,19 +1881,24 @@ function parseSundstaActivity($, _venue, source) {
   const autumn = matchCaption(/^Tillgängliga tider för allmänheten hösten (20\d{2})$/iu);
   const christmas = matchCaption(/^Tillgängliga tider för allmänheten jullov (\d{1,2} december) t o m (\d{1,2} januari)$/iu);
   const datedPage = lines($, $("main p")).flatMap(line => /^Sidan uppdaterad:\s*(20\d{2}-\d{2}-\d{2})$/iu.exec(line)?.[1] ?? []);
-  if (autumn.length !== 1 || christmas.length !== 1 || datedPage.length !== 1 ||
-      !datedPage[0].startsWith(autumn[0].match[1]+"-") || !Number.isFinite(Date.parse(datedPage[0]))) {
+  if (autumn.length > 1 || christmas.length !== 1 || datedPage.length !== 1 ||
+      !Number.isFinite(Date.parse(datedPage[0])) || datedPage[0] > today) {
     throw new Error("Unrecognized Sundstabadet activity pool edition");
   }
-  const year=Number(autumn[0].match[1]), anchor=datedPage[0];
-  const first=dateOf(christmas[0].match[1], anchor, year), last=dateOf(christmas[0].match[2], anchor, year+1);
-  if (!first || !last || anchor >= first || addDays(anchor, 100) < first || addDays(first, 31) < last) {
+  const anchor = datedPage[0], holidayOnly = autumn.length === 0;
+  // When the operator removes autumn after the holiday starts, the dated
+  // Christmas table still confirms that edition, but not any regular week.
+  const year = holidayOnly ? Number(anchor.slice(0, 4)) - (anchor.slice(5, 7) === "01" ? 1 : 0)
+    : Number(autumn[0].match[1]);
+  const first = dateOf(christmas[0].match[1], anchor, year), last = dateOf(christmas[0].match[2], anchor, year + 1);
+  if (!first || !last || first >= last || addDays(first, 31) < last ||
+      (holidayOnly ? anchor < first || anchor > last : !anchor.startsWith(year + "-") || anchor >= first || addDays(anchor, 100) < first)) {
     throw new Error("Invalid Sundstabadet activity pool edition bounds");
   }
-  const week = parseWeek(tableRows($, autumn[0].table).map(([day, time]) => day + " " + time));
-  if (week.some(value => value === null)) throw new Error("Incomplete Sundstabadet autumn activity week");
+  const week = holidayOnly ? emptyWeek() : parseWeek(tableRows($, autumn[0].table).map(([day, time]) => day + " " + time));
+  if (!holidayOnly && week.some(value => value === null)) throw new Error("Incomplete Sundstabadet autumn activity week");
   const group = {...makeGroup({ label:"Aktivitetsbassängen", kind:"swim", poolKind:"teaching" }, week, source),
-    validFrom:anchor, validTo:last};
+    validFrom:holidayOnly ? first : anchor, validTo:last};
   const exceptions = [];
   let expected=first;
   for (const [label, time] of tableRows($, christmas[0].table)) {
@@ -1863,7 +1912,7 @@ function parseSundstaActivity($, _venue, source) {
     expected=addDays(expected,1);
   }
   if (expected !== addDays(last,1)) throw new Error("Incomplete Sundstabadet Christmas activity schedule");
-  return { hours:[group], exceptions };
+  return { hours:[group], exceptions, datedOnly:holidayOnly };
 }
 
 const borasWeekday = /^(mån(?:dag)?|tis(?:dag)?|ons(?:dag)?|tor(?:sdag)?|fre(?:dag)?|lör(?:dag)?|sön(?:dag)?)(?:\s*:\s*|\s+)(?:kl\.?\s*)?(.+)$/iu;
