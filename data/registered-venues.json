@@ -46174,11 +46174,11 @@
     "format": "ljungbySmallPool",
     "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/lidhults-simhall",
     "directory": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad",
-    "address": "Prästgårdsvägen 2",
+    "address": "Torggatan",
     "district": "Lidhult",
     "location": [
-      56.829455,
-      13.448457
+      56.827747,
+      13.43569
     ],
     "pools": [
       {
@@ -46193,9 +46193,13 @@
     ],
     "visit": {
       "notes": [
-        "Simhallen ligger vid Lidhultsskolan."
+        "Simhallen ligger vid Torggatan i centrala Lidhult."
       ],
       "links": [
+        {
+          "title": "Kommunens karta till simhallen",
+          "url": "https://www.naturkartan.se/sv/kronobergs-lan/lidhults-simhall"
+        },
         {
           "title": "Badentré och priser",
           "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/lidhults-simhall#h-Prislista"
@@ -46235,8 +46239,8 @@
     "address": "Kyrkogatan 3",
     "district": "Ryssby",
     "location": [
-      56.86544,
-      14.15981
+      56.865246,
+      14.158661
     ],
     "pools": [
       {
@@ -46250,6 +46254,10 @@
         "Simhallen ligger vid Ryssbyskolan."
       ],
       "links": [
+        {
+          "title": "Kommunens karta till simhallen",
+          "url": "https://www.naturkartan.se/sv/kronobergs-lan/ryssby-simhall"
+        },
         {
           "title": "Badentré och priser",
           "url": "https://www.ljungby.se/uppleva-och-gora/idrott-motion-och-friluftsliv/bad/ryssby-simhall#h-Prislista"

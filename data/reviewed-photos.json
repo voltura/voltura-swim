@@ -1,4 +1,52 @@
 {
+  "lillpitepoolen": [
+    {
+      "url": "https://swim.voltura.se/photos/lillpitepoolen-min-karta.jpg",
+      "source": "https://minkarta.lantmateriet.se/plats/3006/v2.0/?e=785064&n=7264399&z=15&mapprofile=flygbild&name=Lillpitepoolen&layers=%5B%5B%227%22%5D%5D",
+      "publisher": "Lantmäteriets Min karta, © Lantmäteriet",
+      "caption": "Flygfoto över Lillpitepoolens utomhusbassäng (beskuret).",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "sundinska-vreten": [
+    {
+      "url": "https://swim.voltura.se/photos/sundinska-vreten-min-karta.jpg",
+      "source": "https://minkarta.lantmateriet.se/plats/3006/v2.0/?e=589570&n=6610219&z=15&mapprofile=flygbild&name=Sundinska%20Vreten&layers=%5B%5B%227%22%5D%5D",
+      "publisher": "Lantmäteriets Min karta, © Lantmäteriet",
+      "caption": "Flygfoto över Sundinska Vreten vid ingång 22 (beskuret). Bassängerna ligger inomhus.",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "lidhults-simhall": [
+    {
+      "url": "https://swim.voltura.se/photos/lidhults-simhall-min-karta.jpg",
+      "source": "https://minkarta.lantmateriet.se/plats/3006/v2.0/?e=404538&n=6299303&z=15&mapprofile=flygbild&name=Lidhults%20simhall&layers=%5B%5B%227%22%5D%5D",
+      "publisher": "Lantmäteriets Min karta, © Lantmäteriet",
+      "caption": "Flygfoto över byggnaden med Lidhults simhall (beskuret). Bassängen ligger inomhus.",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
+  "ryssby-simhall": [
+    {
+      "url": "https://swim.voltura.se/photos/ryssby-simhall-min-karta.jpg",
+      "source": "https://minkarta.lantmateriet.se/plats/3006/v2.0/?e=448707&n=6302703&z=15&mapprofile=flygbild&name=Ryssby%20simhall&layers=%5B%5B%227%22%5D%5D",
+      "publisher": "Lantmäteriets Min karta, © Lantmäteriet",
+      "caption": "Flygfoto över byggnaden med Ryssby simhall (beskuret). Bassängen ligger inomhus.",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ],
   "badholmarna-bovallstrand": [
     {
       "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Badholmarna.jpg",
