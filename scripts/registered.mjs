@@ -32,6 +32,7 @@ import { collectDuvaFamilySwim } from "./swedish-duva-family-swim.mjs";
 import { collectHagastrandBookings } from "./swedish-hagastrand-bookings.mjs";
 import { parseSkjulstabastun } from "./swedish-skjulstabastun.mjs";
 import { load } from "cheerio";
+import { arjeplogConsolidatedWeek } from "./arjeplog-swim-editions.mjs";
 import { collectGoteborgAccessibility, goteborgContact, goteborgPoolDetails } from "./goteborg-pools.mjs";
 import { applyAccessibilityGuide, sitevisionAccessibility } from "./municipal-accessibility.mjs";
 import { tdAccessibilitySource } from "./td-accessibility-source.mjs";
@@ -6160,7 +6161,9 @@ function parseHalledal($, venue, source, today) {
   return { hours, exceptions, notices };
 }
 
-function parseArjeplogWeek($, venue, source, today) {
+function parseArjeplogWeek($, venue, source, today, calendar, previous) {
+  const consolidated = arjeplogConsolidatedWeek($, venue, source, today, calendar, previous);
+  if (consolidated) return consolidated;
   const sections = $(".accordion-item").toArray();
   const regular = sections.find(node => /^Övriga öppettider Sporthall och simhall/iu.test(normal($(node).children().first().text())));
   const paragraphs = $(regular).find(".accordion-item__content p").toArray().map(node => lines($, node));
