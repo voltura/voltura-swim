@@ -37,3 +37,21 @@ test("Ludvika refuses an unknown audience or wrong holiday year and retains only
   assert.deepEqual(current.schedules, old.schedules);
   assert.deepEqual(current.visit.notes, old.visit.notes);
 });
+
+test("Ludvika revised Relax board publishes the private booking separately and retains dates when partial", async () => {
+  const late="2026-12-20";
+  const updated=html.replace("2026-12-10T","2026-12-17T")
+    .replace(row("Onsdag 23 december","08.00–15.00"),
+      row("Måndag 21 decemcer","08.00–17.30")+row("Tisdag 22 december","08.00-19.00","Herrar")+row("Onsdag 23 december","08.00–15.00"))
+    .replace(row("Tisdag 5 januari","08.00-15.00"),row("Lördag 2 januari","Abonnerat","Abonnerat")
+      +row("Måndag 4 januari","08.00-17.30")+row("Tisdag 5 januari","08.00-15.00"));
+  const old=section(), next=section();
+  await collectLudvikaRelax(old,undefined,late,at,async()=>updated,use);
+  assert.equal(old.schedules[0].windows.length,10);
+  assert.ok(old.visit.notes.includes("Relaxen är privatbokad: 2 januari."));
+  assert.ok(!old.schedules[0].windows.some(w=>w.date==="2027-01-02"));
+  const damaged=updated.replace(row("Tisdag 22 december","08.00-19.00","Herrar"),"");
+  await collectLudvikaRelax(next,old,late,"2026-12-20T14:00:00Z",async()=>damaged,use);
+  assert.deepEqual(next.schedules,old.schedules);
+  assert.deepEqual(next.visit.notes,old.visit.notes);
+});

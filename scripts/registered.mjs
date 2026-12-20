@@ -1,6 +1,6 @@
 import { linkedMetropoolenPoster, metropoolenPosterExceptions, verifyMetropoolenPoster } from "./metropoolen-christmas-poster.mjs";
 import { filbornaMultibasinGroups, filbornaMultibasinLabels, filbornaService } from "./filborna-multibasin-se.mjs";
-import { ludvikaChristmas } from "./ludvika-holiday-hours.mjs";
+import { ludvikaChristmas, ludvikaCompetitionDay } from "./ludvika-holiday-hours.mjs";
 import { ulricehamnChristmas, ulricehamnWinterEvent } from "./ulricehamn-christmas.mjs";
 import { lysekilPublicSauna, ulricehamnPublicSauna, sibbarpsPublicSauna } from "./swedish-public-kallbad.mjs";
 import { nolhagaChristmas } from "./nolhaga-holiday-hours.mjs";
@@ -20970,8 +20970,9 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
   }
   if (venue.id === "ludvikabadet" && !missingOptionalHours) {
     const dated = ludvikaChristmas(published, source, today, timetable.hours, previousSection);
-    timetable.exceptions = [...(timetable.exceptions ?? []), ...dated.exceptions];
-    timetable.notices = [...(timetable.notices ?? []), ...dated.notices];
+    const competition = ludvikaCompetitionDay(published, source, today, timetable.hours, previousSection);
+    timetable.exceptions = [...(timetable.exceptions ?? []), ...competition.exceptions, ...dated.exceptions];
+    timetable.notices = [...(timetable.notices ?? []), ...competition.notices, ...dated.notices];
   }
   if (venue.format === "datedUlricehamnSimhall") {
     ulricehamnWinterEvent(venue, specialHours && load(specialHours), today, timetable, previousSection);

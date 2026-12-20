@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { load } from "cheerio";
 import { addDays, weekday } from "../src/availability.ts";
 import { weekdays } from "../scripts/swedish-timetable.mjs";
-import { ludvikaChristmas } from "../scripts/ludvika-holiday-hours.mjs";
+import { ludvikaChristmas, ludvikaCompetitionDay } from "../scripts/ludvika-holiday-hours.mjs";
 
 const url = "https://www.ludvika.se/uppleva-och-gora/sporthallen-ludvika/sporthallen-och-badets-oppettider-och-priser";
 const source = { url, checkedAt: "2026-12-13T10:00:00Z" };
@@ -41,4 +41,32 @@ test("Ludvika keeps four holiday columns and does not invent the disputed family
   assert.throws(() => run(fixture.replace("2026-12-10", "2025-12-10")), /edition/);
   assert.throws(() => run(fixture.replace("h-SporthallenJulNyar21december6januari", "annet"), undefined, x), /Missing Ludvika/);
   assert.deepEqual(run(fixture, "2027-01-07").exceptions, []);
+});
+
+test("Ludvika accepts the corrected December 17 water rows and guards newer evidence", () => {
+  const doubled = "<td><p>10.30-12.30</p><p>13.00-15.00</p></td>";
+  const next = fixture.replace("2026-12-10","2026-12-17")
+    .replace("<td></td><td></td><td></td><td></td><td><p>Stängt</p></td>",
+      "<td><p></p>Stängt</td>".repeat(4)+"<td><p>Stängt</p></td>")
+    .replace("<td><p>10.30-12.30</p><p>13.00-15.30</p></td>",doubled)
+    .replace(/((?:2|3|6) januari<\/p><\/td>)(?:<td>.*?<\/td>){3}/gu, "$1"+doubled.repeat(3));
+  const result = run(next,"2026-12-20");
+  assert.deepEqual(result.exceptions.find(x=>x.from==="2026-12-26"&&x.label==="Stora bassängen").intervals, []);
+  assert.deepEqual(result.exceptions.find(x=>x.from==="2026-12-27"&&x.label==="Familjebadet").intervals,
+    [{start:630,end:750},{start:780,end:900}]);
+  assert.throws(()=>run(fixture,"2026-12-20",result), /Older Ludvika/u);
+  assert.throws(()=>run(next.replace("<p>13.00-15.00</p>",""),"2026-12-20",result), /Invalid Ludvika/u);
+});
+
+test("December 20 competition caps only the swim and family groups, not reception", () => {
+  const html='<link rel="canonical" href="'+url+'"><main><p>Sidan uppdaterades: 2026-12-17</p>'
+    + '<h2 id="h-Oppettidersondag20december">Öppettider söndag 20 december</h2>'
+    + '<p>Familjebadet: 10.30–12.30<br>Simhallen: 10.30–12.30 (Abonnerat för simtävling 13.00–19.00)'
+    + '<br>Omklädningsrummen: 10.30–13.00<br>Receptionen: 10.30–14.45.</p></main>';
+  const hours=groups.map(group=>({...group,week:Array.from({length:7},()=>[{start:630,end:750},{start:780,end:900}])}));
+  const current=ludvikaCompetitionDay(load(html),source,"2026-12-20",hours);
+  assert.deepEqual(current.exceptions.map(x=>x.intervals),[
+    [{start:630,end:750}],[{start:630,end:750}],[{start:630,end:750}],[{start:630,end:885}],
+  ]);
+  assert.throws(()=>ludvikaCompetitionDay(load(html.replace("Simhallen:","Simhall:")),source,"2026-12-20",hours,current), /Incomplete/u);
 });
