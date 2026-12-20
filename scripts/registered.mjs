@@ -21114,6 +21114,79 @@ async function refreshJonkopingPluspolare(section, prior, name, fetchOfficial, t
   if (section.visit || included) section.visit = { notes, links };
 }
 
+const osterasRelaxUrl = "https://www.hassleholm.se/uppleva-och-gora/simhall-och-friluftsbad/osterasbadet/relax";
+const osterasBookingsUrl = "https://hassleholmkommun.actorsmartbook.se/";
+const osterasEvents = [
+  {
+    id: "h-FamiljedagpaRelaxen", title: "Familjedag på Relaxen", date: "2026-12-29",
+    proof: [/^Datum: 29 december$/u, /^Tider: 11:00[-–]14:00 och 14:00[-–]17:00 \(max 3 timmar per besök\)$/u,
+      /^Åldersgräns: Från 6 år[.] Du som är 17 år eller yngre behöver vara i sällskap med vuxen \(max två barn per vuxen\)[.]$/u],
+    text: "Familjedag i relaxen 29 december: boka 11.00–14.00 eller 14.00–17.00. Från 6 år; barn till och med 17 år i vuxens sällskap, högst två barn per vuxen.",
+  },
+  {
+    id: "h-SaunaReboot", title: "Sauna Reboot", date: "2027-01-15",
+    proof: [/^Datum: 15 januari$/u, /^Tid: 06:30[-–]09:30, eventet startar 06[.]45$/u,
+      /^Åldersgräns: Från 18 år$/u, /^Pris: 250 kr \+ serviceavgift \(Obs! Inga årskort eller klippkort gäller\)$/u,
+      /^Endast förköp gäller denna morgon!$/u],
+    text: "Sauna Reboot 15 januari: relaxen 06.30–09.30, start 06.45. Från 18 år. Endast förköp: 250 kr plus serviceavgift. Års- och klippkort gäller inte.",
+  },
+];
+
+export function osterasRelaxNotices(html, today) {
+  const page = load(html);
+  if (page("link[rel=canonical]").length !== 1 || page("link[rel=canonical]").attr("href") !== osterasRelaxUrl ||
+      normal(page("main h1").text()) !== "Relaxavdelningen" ||
+      !page("time[datetime]").first().attr("datetime")?.startsWith("2026-12-15T")) {
+    throw new Error("Unverified Österåsbadet Relax events edition");
+  }
+  return osterasEvents.flatMap(({ id, title, date, proof, text }) => {
+    if (date < today) return [];
+    const scope = page("main h2#" + id).filter((_, node) => !page(node).closest(bookingHidden).length);
+    if (scope.length !== 1 || normal(scope.text()) !== title) return [];
+    const related = scope.nextUntil("h1,h2").filter((_, node) => !page(node).closest(bookingHidden).length);
+    const rows = lines(page, related);
+    if (rows.some(row => /\binställ[dt]\b/iu.test(row)) ||
+        !proof.every(expected => rows.some(row => expected.test(row))) ||
+        !related.find("a[href]").toArray().some(node =>
+          page(node).attr("href") === osterasBookingsUrl && /\bboka din plats här\b/iu.test(normal(page(node).text())))) return [];
+    return [{ from: date, to: date, text, url: osterasRelaxUrl + "#" + id }];
+  });
+}
+
+const osterasTariffUrl = "https://www.hassleholm.se/alla-nyheter/nyheter/2026-12-17-osterasbadet-far-nya-arskort-till-relaxen-och-andrade-priser";
+export function osterasRelaxPriceNotice(html, today) {
+  if (today > "2027-01-31") return;
+  const page = load(html);
+  if (page("link[rel=canonical]").length !== 1 || page("link[rel=canonical]").attr("href") !== osterasTariffUrl ||
+      normal(page("main h1").text()) !== "Österåsbadet får nya årskort till relaxen och ändrade priser" ||
+      !page("main time[datetime]").first().attr("datetime")?.startsWith("2026-12-17T")) {
+    throw new Error("Unverified Österåsbadet tariff announcement");
+  }
+  const linesOf = selector => lines(page, page(selector).filter((_, node) => !page(node).closest(bookingHidden).length));
+  const copy = linesOf("main p");
+  const prices = linesOf("main li");
+  if (!copy.includes("De nya priserna och avgifterna gäller från och med den 1 januari 2027.") ||
+      !prices.includes("Röd avgång på Relaxavdelningen höjs från 140 till 150 kr.") ||
+      !prices.some(line => /^Vattengympa: Drop-in höjs från 100 till 150 kr per tillfälle[.]/u.test(line))) return null;
+  return { from: "2027-01-01", to: "2027-01-31", url: osterasTariffUrl,
+    text: "Från 1 januari kostar Röd avgång på relaxen 150 kr. Drop-in på vattengympa kostar 150 kr per tillfälle. Ordinarie badentréer visas separat.",
+  };
+}
+
+async function collectOsterasRelaxEvents(section, prior, today, fetchOfficial, trySource) {
+  const own = item => item.url === osterasTariffUrl || osterasEvents.some(event => item.url === osterasRelaxUrl + "#" + event.id && item.from === event.date);
+  const old = prior?.notices?.filter(item => own(item) && item.to >= today) ?? [];
+  const checked = today >= "2026-12-15" && today <= "2027-01-15"
+    ? await trySource(osterasRelaxUrl, async () => osterasRelaxNotices(await fetchOfficial(osterasRelaxUrl), today))
+    : [];
+  const tariff = today >= "2026-12-17" && today <= "2027-01-31"
+    ? await trySource(osterasTariffUrl, async () => osterasRelaxPriceNotice(await fetchOfficial(osterasTariffUrl), today))
+    : null;
+  const price = tariff === undefined ? old.find(item => item.url === osterasTariffUrl) : tariff;
+  section.notices = [...section.notices.filter(item => !own(item)),
+    ...(checked ?? old.filter(item => item.url !== osterasTariffUrl)), ...(price ? [price] : [])];
+}
+
 async function refreshRegisteredVisitPages(section, prior, pages, fetchOfficial, trySource, today) {
   for (const { url, title, rules, selector, requiredText, pdfPage, linkedFrom, validTo, retainOnMissing } of pages) {
     if (validTo && validTo < today) continue;
@@ -21978,6 +22051,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       }
       if (facility && venue.id === "tranas-simhall") {
         await collectTranasNewYearEvent(facility.sections[0], previousSection, today, fetchOfficial, trySource);
+      }
+      if (facility && venue.id === "osterasbadet") {
+        await collectOsterasRelaxEvents(facility.sections[0], previousSection, today, fetchOfficial, trySource);
       }
       if (facility && venue.id === "hallstavik-badhus") {
         const [section] = facility.sections;
