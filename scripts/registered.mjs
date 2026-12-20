@@ -7943,16 +7943,26 @@ function parseBergslagenOutdoor($, venue, source, today) {
   return { hours: [hours], closure };
 }
 
-function parseTollstorpsHours($, _venue, source, today) {
+function parseTollstorpsHours($, venue, source, today) {
   const texts = lines($, $("main li"));
   const admissionLead = Number(texts.join(" ").match(/Kassan stänger (\d+) minuter före/iu)?.[1]);
   const swimLead = Number(texts.join(" ").match(/stiga upp ur bassängen (\d+) minuter innan/iu)?.[1]);
   const family = texts.find(text => /^Familjebad: Fredagar efter/iu.test(text))?.match(/efter (\d{1,2})[.:](\d{2})/iu);
   if (!admissionLead || !swimLead || !family) throw new Error("Missing Töllstorpshallen swim and entry rules");
   const familyStart = minutes(family[1], family[2]);
-  const table = $("main table").filter((_, node) =>
-    weekdays.includes(normal($(node).find("tr").first().children("th,td").first().text()).toLowerCase())).first();
-  const weekly = parseWeek(tableRows($, table).map(row => row.join(" ")));
+  const scopedTable = title => $("main .pagecontent .sv-collapsible-content").filter((_, node) =>
+    $(node).children("p").toArray().some(p => normal($(p).text()) === title)).find("table");
+  const regular = scopedTable("Ordinarie öppettider");
+  if (regular.length !== 1) throw new Error("Missing or ambiguous Töllstorpshallen regular table");
+  const fullWeek = (table, name) => {
+    const rows = tableRows($, table);
+    if (table.length !== 1 || rows.length !== 7 ||
+      rows.some(([day], i) => day.toLowerCase() !== weekdays[i])) throw new Error("Incomplete Töllstorpshallen " + name);
+    const parsed = parseWeek(rows.map(row => row.join(" ")));
+    if (parsed.some(windows => windows === null)) throw new Error("Invalid Töllstorpshallen " + name);
+    return parsed;
+  };
+  const weekly = fullWeek(regular, "regular timetable");
   const adjustEnd = (intervals, lead) => intervals?.map(({ start, end }) => ({ start, end: end - lead }))
     .filter(window => window.start < window.end) ?? null;
   const swimming = (intervals, day) => {
@@ -7967,6 +7977,22 @@ function parseTollstorpsHours($, _venue, source, today) {
   const entry = makeGroup({ label: "Insläpp", kind: "entry" }, weekly.map(day => adjustEnd(day, admissionLead)), source);
   const exceptions = [];
   const notices = [];
+  if (today >= "2026-12-10" && today <= "2027-01-10") {
+    const updated = $('meta[name="rek:moddate"],meta[property="rek:moddate"]').attr("content")?.split("T")[0];
+    const canonical = $("link[rel=canonical]").attr("href");
+    if (source.url !== venue.url || !canonical || !URL.canParse(canonical, source.url) ||
+        new URL(canonical, source.url).href !== venue.url || !updated || updated < "2026-12-10" || updated > today) {
+      throw new Error("Unverified Töllstorpshallen holiday edition");
+    }
+    for (const [label, monday] of [["Öppettider v. 52", "2026-12-21"], ["Öppettider v. 53", "2026-12-28"], ["Öppettider v. 1", "2027-01-04"]]) {
+      const week = fullWeek(scopedTable(label), label);
+      for (const [day, windows] of week.entries()) {
+        const date = addDays(monday, day);
+        addOverride(exceptions, swim, date, swimming(windows, day));
+        addOverride(exceptions, entry, date, adjustEnd(windows, admissionLead));
+      }
+    }
+  }
   const updates = $("main h2,h3").filter((_, node) => /^Ändrade öppettider\b/iu.test(normal($(node).text())));
   for (const node of updates.toArray()) {
     const text = lines($, $(node).parent()).join(" ");
@@ -7979,6 +8005,9 @@ function parseTollstorpsHours($, _venue, source, today) {
     const start = delayed ? minutes(delayed[1], delayed[2]) : 0;
     const exact = closed ? [] : weekly[day]?.map(window => ({ ...window, start: Math.max(window.start, start) }))
       .filter(window => window.start < window.end) ?? [];
+    if (exceptions.some(item => item.from === date && item.to === date)) {
+      throw new Error("Competing Töllstorpshallen holiday notice");
+    }
     addOverride(exceptions, swim, date, swimming(exact, day));
     addOverride(exceptions, entry, date, adjustEnd(exact, admissionLead));
     notices.push({ from: date, to: date, text: normal($(node).text()), url: source.url });
