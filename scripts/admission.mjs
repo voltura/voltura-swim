@@ -188,7 +188,9 @@ export async function refreshAdmission(facilities, rules, previousSections, fetc
     const checked = await Promise.all(sources.map(async rule => {
       const current = await trySource(`${facility.name} admission · ${rule.advertisedAt ?? rule.url}`, () => verifiedAdmission(rule, fetchOfficial, stamp, today));
       if (current !== undefined) return current;
-      const previous = previousSections.get(section.id)?.admission?.find(source => source.url === rule.url);
+      const matching = previousSections.get(section.id)?.admission?.filter(source => source.url === rule.url) ?? [];
+      const previous = matching.find(source => source.title === rule.title)
+        ?? (matching.length === 1 && sources.filter(other => other.url === rule.url).length === 1 ? matching[0] : undefined);
       if (rule.retainLastGoodOnFailure && previous?.prices.length === rule.requiredPriceRows) return previous;
       return previous && { ...previous, title: rule.title, prices: [], terms: [] };
     }));

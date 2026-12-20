@@ -4,9 +4,9 @@ import { readFile } from "node:fs/promises";
 import { parseRegistered } from "../scripts/registered.mjs";
 
 const registry = JSON.parse(await readFile(new URL("../data/registered-venues.json", import.meta.url), "utf8"));
-const read = (id, html, date = "2026-12-20") => {
+const read = (id, html, date = "2026-12-20", prior) => {
   const venue = registry.find(v => v.id === id);
-  return parseRegistered(venue, html, html, date, date + "T12:00:00Z").sections[0];
+  return parseRegistered(venue, html, html, date, date + "T12:00:00Z", undefined, prior).sections[0];
 };
 
 test("Holjebadet's December edition distinguishes reception, public swimming and 16+ relax", () => {
@@ -30,6 +30,11 @@ test("Holjebadet's December edition distinguishes reception, public swimming and
   assert.deepEqual(on("2026-12-24", "Allmänbad").intervals, []);
   assert.equal(on("2027-01-06","Relaxsim").unconfirmed, true);
   assert.throws(() => read("holjebadet", html.replace(rows[5], rows[6])), /Invalid Holjebadet Christmas date/u);
+  assert.throws(() => read("holjebadet", html.replace("<h3>Jullovsöppettider</h3>", ""), "2026-12-21", s),
+    /Missing previously verified Holjebadet Christmas edition/u);
+  assert.throws(() => read("holjebadet", html.replace("06.00-08.00", ""), "2026-12-21", s),
+    /Missing previously verified Holjebadet Relaxsim hours on 2026-12-22/u);
+  assert.equal(read("holjebadet", html, "2026-12-21", s).exceptions.length, 63);
   assert.throws(() => read("holjebadet", html.replace("Uppdaterad: 20 december 2026", "Uppdaterad: 20 december 2025")), /Unconfirmed/u);
 });
 
@@ -98,4 +103,10 @@ test("Aquarena accepts the municipal caption change and never treats Monday cash
   assert.deepEqual(result.exceptions.filter(x=>x.from==="2027-01-06").map(x=>x.intervals),
     [[{start:570,end:810}],[{start:570,end:840}]]);
   assert.throws(()=>read("aquarena-soderhamn",html.replace("Ordinarie öppettider","Reception")), /Missing Aquarena hours/u);
+  const partial=html.replace(/<tr><th>Trettondagen.*?<[/]tr>/u, "");
+  assert.throws(()=>read("aquarena-soderhamn",partial,"2026-12-21",result),
+    /Missing previously verified Aquarena holiday or term hours/u);
+  const revised=read("aquarena-soderhamn",html.replace("09.30-14.30","09.30-15.30"),"2026-12-21",result);
+  assert.deepEqual(revised.exceptions.filter(x=>x.from==="2027-01-06").map(x=>x.intervals),
+    [[{start:570,end:870}],[{start:570,end:900}]]);
 });

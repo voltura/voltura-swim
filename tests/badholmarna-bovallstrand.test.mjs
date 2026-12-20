@@ -52,3 +52,31 @@ test("Badholmarna rejects a generic sauna or a page on a different official rout
   assert.throws(() => parseRegistered(venue, site.replace(url, "https://www.badholmarna.se/"), site, today, stamp), /Unrecognized facility page/u);
   assert.throws(() => parseRegistered(venue, site.replace("<h1>Bastu", "<h1>Badholmarna"), site, today, stamp), /Unrecognized facility page/u);
 });
+
+test("Badholmarna retains each tariff from its same-URL sibling on outage or incomplete source", async () => {
+  const sources = await readData("admission-sources.json");
+  const rule = { [id]: sources[id] };
+  const makeFacility = () => ({ id, name: "Badholmarna i Bovallstrand", sections: [{ id }] });
+  const errors = [];
+  const attempt = async (label, run) => {
+    try { return await run(); } catch (error) { errors.push([label, error.message]); return undefined; }
+  };
+  const first = makeFacility();
+  await refreshAdmission([first], rule, new Map(), async () => site, attempt, stamp, today);
+  const old = first.sections[0];
+  const prior = new Map([[id, old]]);
+  const nextStamp = today + "T13:20:00Z";
+  const failed = makeFacility();
+  await refreshAdmission([failed], rule, prior, async () => { throw new Error("HTTP 503"); }, attempt, nextStamp, today);
+  assert.deepEqual(failed.sections[0].admission, old.admission);
+  const partial = makeFacility();
+  await refreshAdmission([partial], rule, prior,
+    async () => site.replace(/<p class="boka-pris">.*?<\/p>/u, ""), attempt, nextStamp, today);
+  assert.equal(partial.sections[0].admission[0].checkedAt, nextStamp);
+  assert.deepEqual(partial.sections[0].admission[1], old.admission[1]);
+  const withoutPrivateHistory = makeFacility();
+  await refreshAdmission([withoutPrivateHistory], rule, new Map([[id, { ...old, admission: [old.admission[0]] }]]),
+    async () => { throw new Error("HTTP 503"); }, attempt, nextStamp, today);
+  assert.deepEqual(withoutPrivateHistory.sections[0].admission, [old.admission[0]]);
+  assert.equal(errors.length, 5);
+});

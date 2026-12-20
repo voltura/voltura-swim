@@ -33,3 +33,16 @@ test("Hallstavik rejects wrong editions, stale times and hidden or cancelled act
     .replace("<p>För simkunniga barn", "<p hidden>För simkunniga barn");
   assert.deepEqual(hallstavikHolidayNotices(updated, "2026-12-20"), []);
 });
+
+test("Hallstavik retains individual notices on partial reads, but not after explicit cancellation", () => {
+  const prior = hallstavikHolidayNotices(article, "2026-12-20");
+  const damaged = article.replace("<p>Klockan 09.00–11.00</p>", "")
+    .replace("<p>För simkunniga barn", "<p hidden>För simkunniga barn");
+  const retained = hallstavikHolidayNotices(damaged, "2026-12-20", prior);
+  assert.deepEqual(retained, prior);
+  assert.strictEqual(retained[1], prior[1]);
+  assert.strictEqual(retained[2], prior[2]);
+  const cancelled = damaged.replace("<h2>Wibitbana</h2>", "<h2>Wibitbana</h2><p>Aktiviteten är inställd.</p>");
+  assert.deepEqual(hallstavikHolidayNotices(cancelled, "2026-12-20", prior), prior.slice(1));
+  assert.deepEqual(hallstavikHolidayNotices(cancelled, "2027-01-06", prior), []);
+});

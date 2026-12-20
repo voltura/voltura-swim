@@ -78585,6 +78585,7 @@
       {
         "url": "https://www.badholmarna.se/bastu/",
         "title": "Badholmarnas bastu och besöksregler",
+        "retainOnMissing": true,
         "selector": "main h1",
         "requiredText": "^Bastu$",
         "rules": [

@@ -8166,11 +8166,16 @@ function parseAnderslövSummer($, _venue, source, today) {
 }
 
 const holjeUrl = "https://olofstrom.se/uppleva-och-gora/idrott-motion-och-friluftsliv/holjebadet/oppettider";
-function holjebadetChristmas($, source, today) {
+function holjebadetChristmas($, source, today, prior) {
   const from = "2026-12-21", to = "2027-01-10";
   if (source.url !== holjeUrl || today < "2026-12-20" || today > to) return;
   const title = $("main h3").filter((_, node) => normal($(node).text()) === "Jullovsöppettider");
-  if (title.length === 0) return;
+  const reviewed = prior?.hours?.some(group => group.label === "Reception" && group.kind === "entry" &&
+    group.source?.url === holjeUrl && group.validFrom === from && group.validTo === to);
+  if (title.length === 0) {
+    if (reviewed) throw new Error("Missing previously verified Holjebadet Christmas edition");
+    return;
+  }
   const table = title.closest(".olof-expandable-box").find("table");
   const edition = lines($, $("main p")).some(text => /^Uppdaterad: (?:2[0-9]|3[01]) december 2026$/iu.test(text));
   if (title.length !== 1 || table.length !== 1 || !edition) throw new Error("Unconfirmed Holjebadet Christmas edition");
@@ -8199,6 +8204,10 @@ function holjebadetChristmas($, source, today) {
       const group = hours[groupIndex];
       const text = row[column];
       if (!text && restricted) {
+        if (reviewed && day >= today && prior.exceptions?.some(item => item.from === day && item.to === day &&
+            item.label === group.label && item.kind === group.kind && Array.isArray(item.intervals))) {
+          throw new Error("Missing previously verified Holjebadet Relaxsim hours on " + day);
+        }
         exceptions.push({ from: day, to: day, label: group.label, kind: group.kind, unconfirmed: true });
         continue;
       }
@@ -8214,8 +8223,8 @@ function holjebadetChristmas($, source, today) {
   return { hours, exceptions, datedOnly: true };
 }
 
-function parseHoljebadet($, _venue, source, today) {
-  const christmas = holjebadetChristmas($, source, today);
+function parseHoljebadet($, _venue, source, today, _companion, prior) {
+  const christmas = holjebadetChristmas($, source, today, prior);
   if (christmas) return christmas;
   const rows = lines($, $("main"));
   const period = rows.map(row => row.match(
@@ -19642,7 +19651,7 @@ function applyRonnebyAdmission(venue, prices, timetable, prior, checkedAt) {
   timetable.hours.push(entry);
 }
 
-function parseSoderhamnAquarena($, venue, source, today, schoolPage) {
+function parseSoderhamnAquarena($, venue, source, today, schoolPage, prior) {
   const tables = $("table").toArray();
   const byCaption = pattern => tables.find(table => pattern.test(normal($(table).find("caption").text())));
   const regular = tableRows($, byCaption(/^(?:Öppettider Aquarena|Ordinarie öppettider)$/iu));
@@ -19721,6 +19730,15 @@ function parseSoderhamnAquarena($, venue, source, today, schoolPage) {
       if (windows === null) throw new Error("Missing Aquarena holiday hours for " + label);
       for (const group of hours) addOverride(exceptions, group, date, forGroup(group, windows));
     }
+  }
+  const isNamedHoliday = item => item.from === item.to &&
+    Object.values(holidayDates(Number(item.from.slice(0, 4)))).includes(item.from);
+  if (prior?.sources?.hours?.url === source.url && prior.exceptions?.some(item =>
+      item.to >= today && (isNamedHoliday(item) || !terms.length) &&
+      hours.some(group => group.label === item.label && group.kind === item.kind) &&
+      !exceptions.some(next => next.from === item.from && next.to === item.to &&
+        next.label === item.label && next.kind === item.kind))) {
+    throw new Error("Missing previously verified Aquarena holiday or term hours");
   }
   return { hours, exceptions };
 }
@@ -22130,9 +22148,9 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
       if (facility && venue.id === "hallstavik-badhus") {
         const [section] = facility.sections;
         const isProgramme = notice => notice.url === hallstavikHolidayUrl;
-        const published = today >= "2026-12-15" && today <= "2027-01-11" ? await trySource(hallstavikHolidayUrl, async () =>
-          hallstavikHolidayNotices(await fetchOfficial(hallstavikHolidayUrl), today)) : [];
         const retained = previousSection?.notices.filter(item => isProgramme(item) && item.to >= today) ?? [];
+        const published = today >= "2026-12-15" && today <= "2027-01-11" ? await trySource(hallstavikHolidayUrl, async () =>
+          hallstavikHolidayNotices(await fetchOfficial(hallstavikHolidayUrl), today, retained)) : [];
         section.notices = [...section.notices.filter(item => !isProgramme(item)), ...(published ?? retained)];
       }
       if (facility && venue.id === "rimbo-badhus" && venue.restrictedHolidayEvent?.date >= today) {
