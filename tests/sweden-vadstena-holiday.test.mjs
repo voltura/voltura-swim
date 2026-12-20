@@ -29,3 +29,20 @@ test("Vadstena uses the dated Christmas timetable instead of mixing in ordinary 
  assert.throws(()=>read(page(exact,2025),date,section),/previously verified/);
  assert(!read(page(exact,2026),"2027-01-13").hours.some(g=>g.label==="Jullovsbad"));
 });
+
+test("Vadstena combines its unconditional 25 m lap-lane rule with dated holiday swimming",()=>{
+  const laneNote="Två banor är alltid reserverade för motionssim.";
+  const overview="<p>Simhallen ligger centralt i Vadstena i anslutning till sporthallen. Det finns en stor bassäng som är 25 meter lång, en undervisningsbassäng och en plaskbassäng för de allra minsta. "+laneNote+"</p>";
+  const html=page().replace("<main>","<main>"+overview);
+  const section=read(html),lap=section.hours[1],play=section.hours[2],teaching=section.hours[3];
+  assert.deepEqual(hoursFor(section,lap,"2026-12-21"),[{start:600,end:855,note:laneNote}]);
+  assert.deepEqual(publicHoursFor(section,lap,"2027-01-05"),[{start:600,end:1020,note:laneNote}]);
+  assert.deepEqual(hoursFor(section,lap,"2026-12-24"),[]);
+  assert.equal(hoursFor(section,play,"2026-12-21"),null);
+  assert.equal(hoursFor(section,teaching,"2026-12-21"),null);
+  const holiday=section.hours.find(g=>g.label==="Jullovsbad");
+  assert.equal(hoursFor(section,holiday,"2026-12-27"),null);
+  assert.equal(hoursFor(read(html.replace(overview,overview.replace("<p>","<p hidden>"))),lap,"2026-12-21"),null);
+  assert.throws(()=>read(page(),"2026-12-20",section),/previously verified Vadstena holiday lap-lane policy/u);
+  assert.throws(()=>read(html.replace(/<link[^>]+>/u,""),"2026-12-20",section),/previously verified Vadstena Christmas timetable/u);
+});

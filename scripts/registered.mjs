@@ -20425,14 +20425,17 @@ function parseBoxholmSwim($, venue, source, today, holidayHtml) {
 
 function vadstenaChristmas($, source, today, hours, prior) {
   const end = "2027-01-12";
-  if (today > end || $('link[rel="canonical"]').attr("href") !== source.url ||
-      source.url !== "https://www.vadstena.se/kultur-fritid/sportanlaggningar/simhall/") return {};
+  if (today > end) return {};
+  const previouslyReviewed = prior?.hours?.some(group => group.label === "Jullovsbad" && group.validTo === end);
+  if ($('link[rel="canonical"]').attr("href") !== source.url ||
+      source.url !== "https://www.vadstena.se/kultur-fritid/sportanlaggningar/simhall/") {
+    if (previouslyReviewed) throw new Error("Missing previously verified Vadstena Christmas timetable");
+    return {};
+  }
   const head = $("h2").filter((_, node) => /^Avvikande öppettider 17\/12\s*[-–]\s*12\/1$/u.test(normal($(node).text())));
   const updated = $("time[datetime]").filter((_, el) => normal($(el).parent().text()).startsWith("Senast uppdaterad:")).attr("datetime");
   if (head.length !== 1 || !/^2026-12-\d{2}T/u.test(updated ?? "")) {
-    if (prior?.hours?.some(group => group.label === "Jullovsbad" && group.validTo === end)) {
-      throw new Error("Missing previously verified Vadstena Christmas timetable");
-    }
+    if (previouslyReviewed) throw new Error("Missing previously verified Vadstena Christmas timetable");
     return {};
   }
   const texts = lines($, head.parent().next(".c-card__body").find("p,li"));
@@ -20458,15 +20461,29 @@ function vadstenaChristmas($, source, today, hours, prior) {
   for (let d = "2026-12-17"; d <= end; d = addDays(d, 1)) {
     if (weekday(d) !== 6 && !days.has(d)) throw new Error("Incomplete Vadstena Christmas timetable");
   }
+  const laneNote = "Två banor är alltid reserverade för motionssim.";
+  const exactLanePolicy = $("main p").filter((_, node) => {
+    const row = normal($(node).text());
+    return !$(node).closest("[hidden],[aria-hidden=true],template,nav").length &&
+      /^Simhallen ligger centralt i Vadstena i anslutning till sporthallen[.]/u.test(row) &&
+      /Det finns en stor bassäng som är 25 meter lång,/u.test(row) && row.endsWith(laneNote);
+  }).length === 1;
+  if (!exactLanePolicy && prior?.exceptions?.some(item => item.label === "Motionssim" && item.to >= today &&
+      item.intervals?.some(slot => slot.note === laneNote))) {
+    throw new Error("Missing previously verified Vadstena holiday lap-lane policy");
+  }
   const group = { ...makeGroup({ label: "Jullovsbad", kind: "swim" }, emptyWeek(), source),
     validFrom: "2026-12-17", validTo: end };
-  group.notes.push("Jullovstabellen anger inte separata tider för motionssim, lek eller undervisning.");
+  group.notes.push(exactLanePolicy ? "Jullovstabellen anger inte separata tider för lek eller undervisning."
+    : "Jullovstabellen anger inte separata tider för motionssim, lek eller undervisning.");
   const exceptions = [];
   for (const [d, slots] of days) {
     for (const old of hours) {
       if (old.kind === "entry") addOverride(exceptions, old, d, slots.map(x => ({ start: x.start, end: x.end - lead })));
       else if (!slots.length) addOverride(exceptions, old, d, []);
-      else exceptions.push({ from:d, to:d, kind:old.kind, label:old.label, unconfirmed:true });
+      else if (exactLanePolicy && old.label === "Motionssim" && old.poolKind === "lap" && old.poolLength === 25) {
+        addOverride(exceptions, old, d, slots.map(slot => ({ ...slot, note: laneNote })));
+      } else exceptions.push({ from:d, to:d, kind:old.kind, label:old.label, unconfirmed:true });
     }
     addOverride(exceptions, group, d, slots);
   }
