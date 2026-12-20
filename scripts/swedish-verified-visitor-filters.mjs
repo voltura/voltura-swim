@@ -14,6 +14,39 @@ const varvetClosure = {
 };
 const kungalvOasen = "https://www.kungalv.se/kultur--fritid/idrottsanlaggningar/oasen-sim-och-ishall/";
 const reviewed = new Map([
+  ["lunnevibadet", [
+    { url: "https://www.grastorp.se/uppleva-och-gora/lunnevibadet/tillganglighet-pa-lunnevibadet.html",
+      title: "Tillgänglighet på Lunnevibadet", heading: "Tillgänglighet på Lunnevibadet",
+      proof: [/^Ramp upp till Lunnevibadets entré\.$/u, /^Ramp från receptionen\/korridoren ner till simhallen\.$/u,
+        /^Låsbart omklädningsrum med egen dusch och duschstol vid receptionen\.$/u,
+        /^Stora bassängen har en bred trappa med ledstänger ner i bassängen\. Det finns ingen personhiss eller lift ner i bassängen\.$/u,
+        /^Lilla bassängen har en trappa med ledstänger ner i bassängen\. Det finns ingen personhiss eller lift ner i bassängen\.$/u],
+      note: "Ramp finns till entrén och ner till simhallen. Det finns ett låsbart omklädningsrum med duschstol. Båda bassängerna nås via trappor med ledstänger; ingen bassänglift finns.",
+      linkTitle: "Ramper, omklädningsrum och bassängtrappor" },
+  ]],
+  ["ranea-badhus", [
+    { url: "https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/ranea-badhus.html",
+      title: "Råneå badhus", heading: "Tillgänglighet",
+      proof: [/^Hiss finns ej ner till gymmet\.$/u],
+      note: "Det finns ingen hiss ner till gymmet.",
+      linkTitle: "Tillgänglighet på Råneå badhus" },
+  ]],
+  ["hestraviken-riverside-spa", [
+    { url: "https://www.hestraviken.se/spa-isaberg-smaland/dagspa-pa-riverside-spa-hestraviken-smaland/", region: "body",
+      pageTitle: "Dagspa - Hestraviken hotell & spa vid Isaberg i Småland",
+      title: "Dagspa", heading: "Hitta till Riverside Spa",
+      proof: [/Riverside Spa.*Entrén ligger på markplan, och själva spaavdelningen finns en våning ner\.$/u],
+      note: "Entrén till Riverside Spa ligger på markplan, men spaavdelningen ligger en våning ner. Operatören anger inte om det finns hiss ner till spaet.",
+      linkTitle: "Hitta till Riverside Spa" },
+  ]],
+  ["kallan-hotell-spa", [
+    { key: "cafe", url: "https://kallan.kub.se/serviceutbud/", region: '.elementor-widget-container:has(> p > strong:contains("RESTAURANG och CAFÉ"))',
+      pageTitle: "Serviceutbud | Källan Hotel Spa & Konferens", identitySelector: "p > strong", directProofTags: "p",
+      title: "RESTAURANG och CAFÉ",
+      proof: [/^Bar, café och kök är öppna under bemannad tid måndag-lördag\.$/u],
+      note: "Det finns en restaurang på hotellet.",
+      linkTitle: "Hotellets restaurang" },
+  ]],
   ["smogens-hafvsbad", [
     { key: "cafe", url: "https://www.smogenshafvsbad.se/spa/dagspa/", region: "body",
       pageTitle: "Njutningsfulla Dagspa & Spapaket på Smögens Hafvsbad", title: "Dagspa", heading: "Morgonsol",

@@ -7,6 +7,19 @@ const day="2026-12-20", before=day+"T13:00:00Z", after=day+"T14:00:00Z";
 const f=(id)=>({id,sections:[{id,amenities:{sauna:{available:true}},hours:[{label:"Public swim"}],visit:{notes:["Existing visit fact"],links:[]}}]});
 const rule=(id,key,url,title,html)=>({id,key,url,title,html:'<link rel="canonical" href="'+url+'"><title>'+title+'</title>'+html});
 const entries=[
+  rule("lunnevibadet",null,"https://www.grastorp.se/uppleva-och-gora/lunnevibadet/tillganglighet-pa-lunnevibadet.html",
+    "Tillgänglighet på Lunnevibadet",
+    '<main><h1>Tillgänglighet på Lunnevibadet</h1><p>Ramp upp till Lunnevibadets entré.</p>'+
+    '<p>Låsbart omklädningsrum med egen dusch och duschstol vid receptionen.</p><p>Ramp från receptionen/korridoren ner till simhallen.</p>'+
+    '<p>Stora bassängen har en bred trappa med ledstänger ner i bassängen. Det finns ingen personhiss eller lift ner i bassängen.</p>'+
+    '<p>Lilla bassängen har en trappa med ledstänger ner i bassängen. Det finns ingen personhiss eller lift ner i bassängen.</p></main>'),
+  rule("ranea-badhus",null,"https://www.lulea.se/uppleva--gora/idrott-och-motion/bad/ranea-badhus.html",
+    "Råneå badhus",'<main><h1>Råneå badhus</h1><h2>Tillgänglighet</h2><p>Hiss finns ej ner till gymmet.</p></main>'),
+  rule("hestraviken-riverside-spa",null,"https://www.hestraviken.se/spa-isaberg-smaland/dagspa-pa-riverside-spa-hestraviken-smaland/",
+    "Dagspa - Hestraviken hotell & spa vid Isaberg i Småland",
+    '<h1>Dagspa</h1><h2>Hitta till Riverside Spa</h2><p>På fasaden finns en stor skylt med texten Riverside Spa. Entrén ligger på markplan, och själva spaavdelningen finns en våning ner.</p>'),
+  rule("kallan-hotell-spa","cafe","https://kallan.kub.se/serviceutbud/","Serviceutbud | Källan Hotel Spa & Konferens",
+    '<div class="elementor-widget-container"><p><strong>RESTAURANG och CAFÉ</strong></p><p>Bar, café och kök är öppna under bemannad tid måndag-lördag.</p></div>'),
   rule("bjorna-simhall","gym","https://bjorna.nu/service-tjanster/bjorna-sim-sporthall/","Björna Sim- & sporthall",
     '<div data-elementor-type="wp-page"><h1>Björna Sim- &amp; sporthall</h1><h2>Björnahallen</h2>'+
     '<p>Björnahallen är en samlingsplats för badminton och gym.</p><p>Genom att vi byggt ihop den med simhallen kan vi erbjuda mer.</p></div>'),
