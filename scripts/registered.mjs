@@ -105,6 +105,7 @@ import { parseSkutbergetSauna } from "./skutberget-sauna-hours.mjs";
 import { nayaWinter } from "./naya-winter-access.mjs";
 import { brosarpFamilySpa, brosarpHoliday } from "./brosarp-holiday.mjs";
 import { namdoSeason } from "./namdo-sauna-season.mjs";
+import { selmaCitySpaWorks } from "./selma-city-spa-works.mjs";
 import { grasgardsBastuHours } from "./grasgards-bastu.mjs";
 import { upperHouseMaintenance } from "./upper-house-maintenance.mjs";
 import { collectGallivareEpiphany, gallivareHoliday } from "./gallivare-holiday-hours.mjs";
@@ -20522,6 +20523,10 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
       timetable.notices = [...(timetable.notices ?? []), ...holiday.notices];
       timetable.hoursSource = holiday.source;
     }
+  }
+  if (venue.id === "selma-city-spa-stockholm" && !missingOptionalHours) {
+    const renovation = selmaCitySpaWorks(venue, supportingPage, today, checkedAt, previousSection);
+    if (renovation) Object.assign(timetable, renovation);
   }
   if (venue.id === "ludvikabadet" && !missingOptionalHours) {
     const dated = ludvikaChristmas(published, source, today, timetable.hours, previousSection);

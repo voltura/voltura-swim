@@ -1,4 +1,19 @@
 {
+  "grinda-sea-lodge-bastu": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/SAT_Grinda_20250825_Batch_15.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/SAT_Grinda_20250825_Batch_15.jpg/960px-SAT_Grinda_20250825_Batch_15.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:SAT_Grinda_20250825_Batch_15.jpg",
+      "publisher": "Wikimedia Commons",
+      "credit": "Salgo60",
+      "caption": "Sea Lodge-bastuns byggnad på södra Grinda.",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "cover": true
+    }
+  ],
   "halmstad-arena-bad": [
     {
       "url": "https://www.halmstadarena.se/images/18.1c60d2fe16007b0dceb375b2/1621971208968/halmstad-arena-bad-badfakta-aventyr-faq.jpg",

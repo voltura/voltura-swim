@@ -61396,7 +61396,23 @@
   },
   {
     "id": "selma-city-spa-stockholm",
+    "hoursCalendarUrl": "https://stockholm.selmacityspa.se/faq-stangning",
     "visitPages": [
+      {
+        "url": "https://stockholm.selmacityspa.se/barn-pa-spa",
+        "title": "Bekräftade barnpass under jullovet",
+        "selector": "html:has(head link[rel=\"canonical\"][href=\"https://stockholm.selmacityspa.se/barn-pa-spa\"]) main p > strong",
+        "requiredText": "^Jullov på Selma$",
+        "validTo": "2027-01-10",
+        "rules": [
+          {
+            "selector": "main p:has(> strong:contains('Jullov på Selma')) + p:contains('21/12-10/1') + p",
+          "lineCount": 3,
+            "pattern": "^9:00-11:30 & 11:30-14:00\\s+\\*31/12 endast 09:00-11:30$",
+            "text": "Jullov 21 december–10 januari: barnpass 09.00–11.30 och 11.30–14.00 på öppetdagar. Nyårsafton endast 09.00–11.30."
+          }
+        ]
+      },
       {
         "url": "https://stockholm.selmacityspa.se/nyarspaket",
         "title": "Bokat nyårsspa på Selma City Spa",
@@ -78073,6 +78089,72 @@
         }
       ]
     }
+  },
+  {
+    "id": "grinda-sea-lodge-bastu",
+    "name": "Sea Lodge-bastun på Grinda",
+    "operator": "Grinda Wärdshus",
+    "municipalityCode": "0120",
+    "format": "factsOnly",
+    "requiredSourceHeading": "Bastu Sea Lodge",
+    "url": "https://boka.grinda.se/sv/extras/6350d86a-3bc1-4a5c-a4cb-39875438117b",
+    "factsUrl": "https://grinda.se/aktiviteter/",
+    "reservationEvidence": { "selector": "h1", "pattern": "^Bastu Sea Lodge$", "title": "Boka Sea Lodge-bastun" },
+    "address": "Vid vattnet nedanför Grinda Sea Lodge, Grinda",
+    "district": "Grinda",
+    "location": [
+      59.406297,
+      18.5659
+    ],
+    "environment": "indoor",
+    "pools": [],
+    "amenities": [
+      "sauna"
+    ],
+    "reservationOnly": true,
+    "booking": [
+      {
+        "title": "Boka Sea Lodge-bastun",
+        "url": "https://boka.grinda.se/sv/extras/6350d86a-3bc1-4a5c-a4cb-39875438117b"
+      }
+    ],
+    "visit": {
+      "notes": [
+        "Sea Lodge-bastun på södra Grinda är en separat bokning från Källvikens bastu.",
+        "Bastun bokas för det egna sällskapet. Tillgängliga tider visas i bokningen."
+      ],
+      "links": [
+        {
+          "title": "Se läget på Stockholm Archipelago Trails karta",
+          "url": "https://map.stockholmarchipelagotrail.com/en?id=sat:poi:t6xyk"
+        }
+      ]
+    },
+    "visitPages": [
+      {
+        "url": "https://boka.grinda.se/sv/extras/6350d86a-3bc1-4a5c-a4cb-39875438117b",
+        "title": "Om Sea Lodge-bastun och bokning",
+        "selector": "html:has(head link[rel=\"canonical\"][href=\"https://boka.grinda.se/sv/extras/6350d86a-3bc1-4a5c-a4cb-39875438117b\"]) h1",
+        "requiredText": "^Bastu Sea Lodge$",
+        "rules": [
+          {
+            "selector": "div:has(> h1:contains('Bastu Sea Lodge'))",
+            "pattern": "eluppvärmd bastu precis vid vattnet på Grindas södra sida[.]",
+            "text": "Eluppvärmd bastu vid vattnet på Grindas södra sida."
+          },
+          {
+            "selector": "div:has(> h1:contains('Bastu Sea Lodge'))",
+            "pattern": "^Utanför bastun finns ett omklädningsrum med duschar och en brygga som bjuder in till svalkande dopp[.]$",
+            "text": "Omklädningsrum, duschar och badbrygga finns vid bastun."
+          },
+          {
+            "selector": "div:has(> h1:contains('Bastu Sea Lodge'))",
+            "pattern": "handdukar kan man hyra i receptionen för 60:-/styck[.]$",
+            "text": "Handduk kan hyras i receptionen för 60 kr."
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "grinda-kallvikens-bastu",

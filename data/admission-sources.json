@@ -1,4 +1,46 @@
 {
+  "grinda-sea-lodge-bastu": [
+    {
+      "url": "https://grinda.se/aktiviteter/",
+      "title": "Hyra i en timme: Sea Lodge-bastun",
+      "selector": ".pricemenu--item-row:has(.pricemenu-text:contains('Bastu / Sauna Sea Lodge 1 tim / hour 1-4 pers')), .pricemenu--item-row:has(.pricemenu-text:contains('Bastu / Sauna Sea Lodge 1 tim / hour 1-4 pers')) + .pricemenu--item-row:has(.pricemenu-text:contains('Grupp / Group'))",
+      "rows": ".pricemenu--item-row",
+      "prices": true,
+      "priceRows": "^(?:Bastu / Sauna Sea Lodge 1 tim / hour 1-4 pers|Grupp / Group) \\d+ kr$",
+      "requiredPriceRows": 2
+    }
+  ],
+  "selma-city-spa-stockholm": [
+    {
+      "url": "https://stockholm.selmacityspa.se/dagspa",
+      "title": "Dagspa för externa gäster: måndag–torsdag",
+      "selector": "main .product-menu__group-item:has(.product-menu__group-item__heading:contains('Måndag - Torsdag'))",
+      "rows": "li.product-menu__group-item li",
+      "prices": true,
+      "priceRows": "^\\d+ sek Extern (?:gäst|barn)(?: |$)",
+      "requiredPriceRows": 2
+    },
+    {
+      "url": "https://stockholm.selmacityspa.se/dagspa",
+      "title": "Dagspa för externa gäster: fredag–söndag",
+      "selector": "main .product-menu__group-item:has(.product-menu__group-item__heading:contains('Fredag - Söndag'))",
+      "rows": "li.product-menu__group-item li",
+      "prices": true,
+      "priceRows": "^\\d+ sek Extern (?:gäst|barn)(?: |$)",
+      "requiredPriceRows": 2
+    }
+  ],
+  "villa-foresta-acqua-di-foresta": [
+    {
+      "url": "https://villaforesta.se/",
+      "title": "Dagspa utan övernattning",
+      "selector": "main a[href*='boka.villaforesta.se']:contains('Boka dagspa från')",
+      "rows": "a",
+      "prices": true,
+      "priceRows": "^Boka dagspa från \\d+ kr$",
+      "requiredPriceRows": 1
+    }
+  ],
   "aquasund-malmo": [
     {
       "url": "https://aquasund.se/aktiviteter/oppet-bad/",
