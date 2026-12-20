@@ -262,14 +262,16 @@ export async function collectLateSwedishBabyCourse(id, section, prior, checkedAt
   const { url, title, age, book } = config;
   const found = await trySource(url, async () => {
     const page = load(await fetchOfficial(url));
-    return canonical(page, config.canonical ?? url) && normal(visible(page, "main h1").text()) === title &&
-      visible(page, "main p").toArray().some(node => age.test(normal(page(node).text()))) &&
-      visible(page, "main a[href]").toArray().some(node => page(node).attr("href") === book);
+    if (!canonical(page, config.canonical ?? url) || normal(visible(page, "main h1").text()) !== title ||
+        !visible(page, "main p").toArray().some(node => age.test(normal(page(node).text()))) ||
+        !visible(page, "main a[href]").toArray().some(node => page(node).attr("href") === book)) {
+      throw new Error("Missing verified babysim course proof");
+    }
+    return true;
   });
   const old = prior?.amenities.babysim;
   if (found) section.amenities.babysim = { available: true, source: { url, checkedAt } };
-  else if (found === undefined && old?.available === true && old.source?.url === url) section.amenities.babysim = old;
-  else if (old?.source?.url === url && section.amenities.babysim?.source?.url === url) delete section.amenities.babysim;
+  else if (old?.available === true && old.source?.url === url) section.amenities.babysim = old;
   if (section.amenities.babysim?.source?.url === url) {
     section.visit ??= { notes: [], links: [] };
     if (!section.visit.links.some(link => link.url === url)) section.visit.links.push({ title, url });

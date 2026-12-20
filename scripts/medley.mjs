@@ -19,6 +19,10 @@ import { advertisedPreview, minute, normal, parseContact, parsePools, slug, sour
 const medley = "https://www.medley.se";
 export const medleyDirectory = medley + "/vara-anlaggningar/";
 const medleySitemap = medley + "/sitemap-0.xml";
+const tabyLap = "50-m motionssim";
+const tabySplitDates = new Set(["2026-12-28", "2026-12-29", "2027-01-04", "2027-01-05", "2027-01-07"]);
+const myrsjoExactOpeningDate = "2027-02-22";
+const myrsjoExactOpeningNotice = "Medley anger 22 februari 2027 som öppningsdatum för Myrsjö badhus.";
 const bookedActivityHours = /^öppet (?:endast )?i samband med bokad(?: aktivitet|e aktiviteter)$/iu;
 const openSwimUrl = website => website + "oppet-bad/";
 
@@ -577,8 +581,6 @@ export function medleyHours($, venue, today, checkedAt) {
   const exactHoursPage = $("link[rel=canonical]").attr("href") === source.url;
   const hidden = "[hidden],[aria-hidden=true i],[inert]";
   const holidayHeaders = $(".info-box h4").toArray();
-  const tabyLap = "50-m motionssim";
-  const tabySplitDates = new Set(["2026-12-28", "2026-12-29", "2027-01-04", "2027-01-05", "2027-01-07"]);
   const tabySplitPage = exactHoursPage && venue.id === "taby-simhall" &&
     source.url === medley + "/taby-simhall/oppettider/" &&
     normal($("main h1").text()) === "Öppettider på Täby Simhall" &&
@@ -1259,11 +1261,11 @@ export function parseMedley(venue, home, opening, swimming, today, checkedAt, co
   const myrsjoHeadline = $("main h1").filter((_, node) => !$(node).closest("[hidden],[aria-hidden=true i],[inert]").length);
   const myrsjoOpening = venue.id === "myrsjo-badhus" && venue.url === medley + "/myrsjo-badhus/" &&
     $("link[rel=canonical]").attr("href") === venue.url && myrsjoHeadline.length === 1 &&
-    normal(myrsjoHeadline.text()) === "Den 22 februari 2027 öppnar Myrsjö badhus" ? "2027-02-22" : undefined;
+    normal(myrsjoHeadline.text()) === "Den 22 februari 2027 öppnar Myrsjö badhus" ? myrsjoExactOpeningDate : undefined;
   const myrsjoPending = myrsjoOpening && today < myrsjoOpening;
   const upcoming = venue.id === "myrsjo-badhus" && Boolean(myrsjoPending || !hasSwim && upcomingHeading);
   if (myrsjoPending) {
-    notices.push({ text: "Medley anger 22 februari 2027 som öppningsdatum för Myrsjö badhus.", url: venue.url, to: myrsjoOpening });
+    notices.push({ text: myrsjoExactOpeningNotice, url: venue.url, to: myrsjoOpening });
   } else if (upcoming) notices.push({ text: upcomingHeading, url: venue.url });
   if (venue.id === "solskiftesbadet" && !reservationOnly) {
     const bookingText = factsPage("main p").toArray().map(item => normal(factsPage(item).text())).find(line => /öppet i samband med bokade aktiviteter/iu.test(line));
@@ -1828,6 +1830,26 @@ export async function importMedley(fetchOfficial, trySource, previous, stamp, to
           Object.hasOwn(outdoorSections, venue.id) ? trySource(outdoorUrl, () => fetchOfficial(outdoorUrl)) : undefined,
         ]);
         const updated = parseMedley(venue, home, hours, facts, today, stamp, contact, outdoorFacts, prior?.sections[1]);
+        const before = prior?.sections[0], after = updated.sections[0];
+        if (venue.id === "myrsjo-badhus" && venue.url === medley + "/myrsjo-badhus/" &&
+            today < myrsjoExactOpeningDate && before?.closure?.to === addDays(myrsjoExactOpeningDate, -1) &&
+            before.closure.url === venue.url && before.notices?.some(note =>
+              note.url === venue.url && note.to === myrsjoExactOpeningDate && note.text === myrsjoExactOpeningNotice) &&
+            !after.notices.some(note => note.url === venue.url && note.text === myrsjoExactOpeningNotice)) {
+          throw new Error("Missing previously verified Myrsjö opening announcement");
+        }
+        if (venue.id === "taby-simhall" && before?.sources.hours.url === medley + "/taby-simhall/oppettider/") {
+          for (const row of before.exceptions) {
+            if (row.label !== tabyLap || row.kind !== "swim" || row.from !== row.to || row.from < today ||
+                !tabySplitDates.has(row.from) || row.intervals?.length !== 2) continue;
+            const candidate = after.exceptions.find(item => item.label === row.label && item.kind === row.kind &&
+              item.from === row.from && item.to === row.to);
+            if (!candidate || candidate.unconfirmed || candidate.intervals?.length === 1) {
+              // One remaining row cannot establish whether the other session was withdrawn or lost by the source.
+              throw new Error("Incomplete previously verified Täby split-session timetable");
+            }
+          }
+        }
         updated.sections[0].address ??= prior?.sections[0].address;
         if (!contact && prior?.sections[0].contact) updated.sections[0].contact ??= prior.sections[0].contact;
         if (!facts && prior && (!poolFactsPaths[venue.id] && venue.id !== "skarblackabadet" || prior.sections[0].sources.facts.url === factsUrl)) Object.assign(updated.sections[0], {

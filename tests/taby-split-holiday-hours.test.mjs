@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { load } from "cheerio";
-import { medleyHours } from "../scripts/medley.mjs";
+import { importMedley, medleyHours } from "../scripts/medley.mjs";
 
 const url = "https://www.medley.se/taby-simhall/";
 const taby = { id: "taby-simhall", url };
@@ -51,4 +51,33 @@ test("Täby leaves overlaps, hidden candidates, changed scope and competing rows
   const split = page(first + second, panel("50-m snabbsim", first + second));
   assert.equal(get(parse(split), "2026-12-28", "50-m snabbsim").unconfirmed, true);
   assert.equal(get(parse(split, "2027-12-20"), "2027-12-28").unconfirmed, true);
+});
+
+test("An incomplete Täby sync preserves the entire verified split and still refreshes another venue", async () => {
+  const d = "2026-12-20";
+  const sibling = "https://www.medley.se/solna-simhall/";
+  const directory = '<div class="region"><h4>Stor-Stockholm</h4>' + [
+    "taby-simhall", "solna-simhall", ...Array.from({ length: 10 }, (_, i) => "fixture-" + i),
+  ].map(id => '<a href="/' + id + '/">' + id + '</a>').join("") + '</div>';
+  const home = '<script type="application/ld+json">{"geo":{"latitude":59,"longitude":18},"address":{"streetAddress":"Gatan 1"}}</script>';
+  const first = row("(28 Dec)", "06:00-10:00"), second = row("(28 Dec)", "16:00-22:00");
+  const sync = (tabyMarkup, prior, hour) => importMedley(async target => {
+    if (target.endsWith("/vara-anlaggningar/")) return directory;
+    if (target === url || target === sibling) return home;
+    if (target === url + "oppettider/") {
+      if (!tabyMarkup) throw new Error("Source unavailable");
+      return tabyMarkup;
+    }
+    if (target === sibling + "oppettider/") return "<table><tbody><tr><td>Simhall</td>" + weekdayCells + "</tr></tbody></table>";
+    throw Error("Source unavailable");
+  }, async (_, run) => { try { return await run(); } catch { return undefined; } }, prior, d + "T" + hour + ":00:00Z", d);
+  const old = await sync(page(first + second), undefined, "11");
+  const find = (result,id) => result.venues.find(venue => venue.id === id);
+  const verified = find(old, "medley-taby-simhall");
+  assert.deepEqual(get(verified.sections[0], "2026-12-28").intervals, [{start:360,end:600},{start:960,end:1320}]);
+  for (const bad of [undefined, page(first), page(""), page(first + second, "", sibling)]) {
+    const current = await sync(bad, {facilities:old.venues}, "12");
+    assert.deepEqual(find(current, "medley-taby-simhall"), verified);
+    assert.equal(find(current, "medley-solna-simhall").sections[0].sources.hours.checkedAt, d + "T12:00:00Z");
+  }
 });

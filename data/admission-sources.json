@@ -23,6 +23,7 @@
     {
       "url": "https://grinda.se/aktiviteter/",
       "title": "Hyra i en timme: Sea Lodge-bastun",
+      "retainLastGoodOnFailure": true,
       "selector": ".pricemenu--item-row:has(.pricemenu-text:contains('Bastu / Sauna Sea Lodge 1 tim / hour 1-4 pers')), .pricemenu--item-row:has(.pricemenu-text:contains('Bastu / Sauna Sea Lodge 1 tim / hour 1-4 pers')) + .pricemenu--item-row:has(.pricemenu-text:contains('Grupp / Group'))",
       "rows": ".pricemenu--item-row",
       "prices": true,
@@ -34,6 +35,7 @@
     {
       "url": "https://stockholm.selmacityspa.se/dagspa",
       "title": "Dagspa för externa gäster: måndag–torsdag",
+      "retainLastGoodOnFailure": true,
       "selector": "main .product-menu__group-item:has(.product-menu__group-item__heading:contains('Måndag - Torsdag'))",
       "rows": "li.product-menu__group-item li",
       "prices": true,
@@ -43,6 +45,7 @@
     {
       "url": "https://stockholm.selmacityspa.se/dagspa",
       "title": "Dagspa för externa gäster: fredag–söndag",
+      "retainLastGoodOnFailure": true,
       "selector": "main .product-menu__group-item:has(.product-menu__group-item__heading:contains('Fredag - Söndag'))",
       "rows": "li.product-menu__group-item li",
       "prices": true,
@@ -54,6 +57,7 @@
     {
       "url": "https://villaforesta.se/",
       "title": "Dagspa utan övernattning",
+      "retainLastGoodOnFailure": true,
       "selector": "main a[href*='boka.villaforesta.se']:contains('Boka dagspa från')",
       "rows": "a",
       "prices": true,

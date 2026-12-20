@@ -61401,13 +61401,14 @@
       {
         "url": "https://stockholm.selmacityspa.se/barn-pa-spa",
         "title": "Bekräftade barnpass under jullovet",
+        "retainOnMissing": true,
         "selector": "html:has(head link[rel=\"canonical\"][href=\"https://stockholm.selmacityspa.se/barn-pa-spa\"]) main p > strong",
         "requiredText": "^Jullov på Selma$",
         "validTo": "2027-01-10",
         "rules": [
           {
             "selector": "main p:has(> strong:contains('Jullov på Selma')) + p:contains('21/12-10/1') + p",
-          "lineCount": 3,
+            "lineCount": 3,
             "pattern": "^9:00-11:30 & 11:30-14:00\\s+\\*31/12 endast 09:00-11:30$",
             "text": "Jullov 21 december–10 januari: barnpass 09.00–11.30 och 11.30–14.00 på öppetdagar. Nyårsafton endast 09.00–11.30."
           }
@@ -78134,6 +78135,7 @@
       {
         "url": "https://boka.grinda.se/sv/extras/6350d86a-3bc1-4a5c-a4cb-39875438117b",
         "title": "Om Sea Lodge-bastun och bokning",
+        "retainOnMissing": true,
         "selector": "html:has(head link[rel=\"canonical\"][href=\"https://boka.grinda.se/sv/extras/6350d86a-3bc1-4a5c-a4cb-39875438117b\"]) h1",
         "requiredText": "^Bastu Sea Lodge$",
         "rules": [

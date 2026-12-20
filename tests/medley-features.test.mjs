@@ -310,7 +310,9 @@ test("Medley shows the Myrsjö opening estimate only before regular public swimm
   assert.deepEqual(exact.sections[0].notices, [{
     text: "Medley anger 22 februari 2027 som öppningsdatum för Myrsjö badhus.", url: myrsjo, to: "2027-02-22",
   }]);
-  const openingDay = await refresh("2027-02-22", regular, edition, undefined, headline);
+  const lostHeading = await refresh("2027-02-21", regular, edition, {facilities:[exact]}, "<h1>Myrsjö badhus</h1>");
+  assert.deepEqual(lostHeading, exact);
+  const openingDay = await refresh("2027-02-22", regular, edition, {facilities:[exact]}, headline);
   assert.equal(openingDay.upcoming, undefined);
   assert.equal(openingDay.sections[0].closure, undefined);
   assert.deepEqual(openingDay.sections[0].notices, []);

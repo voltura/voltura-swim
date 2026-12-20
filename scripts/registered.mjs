@@ -2353,8 +2353,9 @@ function parseTorvalla($, venue, source, today, calendar, prior) {
     const group = makeGroup({ label, kind, poolKind }, week.some(value => value !== null) ? week : simple, source);
     const special = part.find("h3").filter((_, node) => /^Avvikande öppettider$/iu.test(normal($(node).text())));
     const deviations = lines($, special.next("ul"));
-    if (source.url === torvallaHoursUrl && $("link[rel=canonical]").attr("href") === torvallaHoursUrl) {
-      const verified = torvallaWinterHours(deviations, label, today, updated);
+    if (source.url === torvallaHoursUrl) {
+      const verified = $("link[rel=canonical]").attr("href") === torvallaHoursUrl
+        ? torvallaWinterHours(deviations, label, today, updated) : [];
       const previouslyReviewed = prior?.sources?.hours?.url === torvallaHoursUrl &&
         prior.exceptions?.some(e => e.label === label && e.from >= "2026-12-22" &&
           e.from <= "2027-01-03" && e.from >= today && e.from === e.to);
@@ -2393,7 +2394,7 @@ function parseTorvalla($, venue, source, today, calendar, prior) {
   return {
     hours: programme ? [...hours, programme.play] : hours,
     exceptions: [...regular, ...(programme?.exceptions ?? [])],
-    notices: [...notices.values(), ...(programme?.notices ?? []), ...torvallaRomanClosures($, today, updated)],
+    notices: [...notices.values(), ...(programme?.notices ?? []), ...torvallaRomanClosures($, today, updated, prior)],
   };
 }
 

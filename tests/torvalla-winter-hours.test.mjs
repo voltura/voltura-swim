@@ -80,6 +80,10 @@ test("The Roman bath closing dates affect the relaxation amenity, not the public
   assert.equal(notices.length,3);
   assert.deepEqual(notices.at(-1),{from:"2026-12-31",to:"2027-01-01",url:torvallaHoursUrl,
     text:"Romerska badet är stängt.",unavailableAmenities:["relaxArea"]});
+  const partial = load(hours.html().replace("<li>28 december: stängt</li>", ""));
+  assert.deepEqual(torvallaRomanClosures(partial,date,"2026-12-21",{notices}),notices);
+  assert.deepEqual(torvallaRomanClosures(load("<main/>"),"2026-12-26","2026-12-21",{notices}),notices.slice(1));
+  assert.deepEqual(torvallaRomanClosures(partial,"2027-01-02","2026-12-21",{notices}),[]);
   const section = {notices, amenities: {relaxArea:{available:true}, sauna:{available:true}}};
   assert.equal(sectionAmenity(section,"relaxArea","2026-12-31").available,false);
   assert.equal(sectionAmenity(section,"relaxArea","2027-01-02").available,true);

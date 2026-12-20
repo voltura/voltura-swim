@@ -97,21 +97,28 @@ export function torvallaHolidayProgramme(page, today, checkedAt, prior) {
   }
 }
 
-export function torvallaRomanClosures(page, today, updated) {
-  if (today < "2026-12-14" || today > "2027-01-03" || !/^2026-\d\d-\d\d$/u.test(updated ?? "") ||
-      page("link[rel=canonical]").attr("href") !== torvallaHoursUrl) return [];
-  const heading = page(".faq-block h2, .faq-block h3").filter((_,h)=>!page(h).closest(hidden).length &&
-    normal(page(h).text())==="Romerska badet");
-  if (heading.length !== 1) return [];
-  const body = heading.closest(".faq-block").find(".faq-block__body");
-  const blocks = body.find("h3").filter((_,h)=>normal(page(h).text())==="Avvikande öppettider");
-  if (blocks.length !== 1) return [];
-  const rows = new Set(lines(page, blocks.next("ul")));
-  return [
+export function torvallaRomanClosures(page, today, updated, prior) {
+  if (today < "2026-12-14" || today > "2027-01-03") return [];
+  const text = "Romerska badet är stängt.";
+  const dates = [
     ["24–25 december: stängt", "2026-12-24", "2026-12-25"],
     ["28 december: stängt", "2026-12-28", "2026-12-28"],
     ["31 december–1 januari: stängt", "2026-12-31", "2027-01-01"],
-  ].filter(([line,,to])=>to>=today&&rows.has(line)).map(([,from,to])=>({
-    from,to, url:torvallaHoursUrl, text:"Romerska badet är stängt.", unavailableAmenities:["relaxArea"],
-  }));
+  ];
+  const retain = (from, to) => prior?.notices?.find(n => n.url === torvallaHoursUrl &&
+    n.text === text && n.from === from && n.to === to &&
+    n.unavailableAmenities?.length === 1 && n.unavailableAmenities[0] === "relaxArea");
+  const collect = rows => dates.filter(([, , to]) => to >= today).flatMap(([line, from, to]) =>
+    rows.has(line) ? [{ from, to, url: torvallaHoursUrl, text, unavailableAmenities: ["relaxArea"] }]
+      : [retain(from, to)].filter(Boolean));
+  if (!/^2026-\d\d-\d\d$/u.test(updated ?? "") ||
+      page("link[rel=canonical]").attr("href") !== torvallaHoursUrl) return collect(new Set());
+  const heading = page(".faq-block h2, .faq-block h3").filter((_,h)=>!page(h).closest(hidden).length &&
+    normal(page(h).text())==="Romerska badet");
+  if (heading.length !== 1) return collect(new Set());
+  const body = heading.closest(".faq-block").find(".faq-block__body");
+  const blocks = body.find("h3").filter((_,h)=>normal(page(h).text())==="Avvikande öppettider");
+  if (blocks.length !== 1) return collect(new Set());
+  return collect(new Set(lines(page, blocks.next("ul").children("li")
+    .filter((_, node) => !page(node).closest(hidden).length))));
 }

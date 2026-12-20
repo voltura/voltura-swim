@@ -104,7 +104,7 @@ test("Official course confirmation adds a filter and link, while an outage keeps
   const safe=async(_, fn)=>{try{return await fn();}catch{return undefined;}};
   const run=async (html,prior)=>{
     const section={amenities:{},visit:{notes:[],links:[]}};
-    await collectLateSwedishBabyCourse(h.id,section,prior,stamp,async target=>{
+    await collectLateSwedishBabyCourse(h.id,section,prior,prior ? "2026-12-20T13:00:00Z" : stamp,async target=>{
       assert.equal(target,url);
       if(!html)throw Error("Offline");
       return html;
@@ -115,5 +115,9 @@ test("Official course confirmation adds a filter and link, while an outage keeps
   assert.deepEqual(yes.amenities.babysim,{available:true,source:{url,checkedAt:stamp}});
   assert.equal(yes.visit.links[0].url,url);
   assert.deepEqual(await run(undefined,yes),yes);
-  assert.equal((await run(valid.replace("4 månaders","8 månaders"),yes)).amenities.babysim,undefined);
+  for (const html of [valid.replace("4 månaders", "8 månaders"), valid.replace("Boka</a>", "Information</a>")
+    .replace("https://herrljunga.actorsmartbook.se/", "https://example.org/"), "<main>Try again later</main>"]) {
+    assert.deepEqual(await run(html,yes),yes);
+    assert.equal((await run(html)).amenities.babysim,undefined);
+  }
 });

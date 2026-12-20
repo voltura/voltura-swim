@@ -52,8 +52,13 @@ test("Selma's published closure is inclusive, but never changes winter hours out
   assert.equal(selmaCitySpaWorks(selma,closureHtml(), "2027-05-16",stamp),undefined);
   assert.deepEqual(selmaCitySpaWorks(selma,undefined,date,"2026-12-20T13:00:00Z",
     {closure:x.closure,sources:{hours:x.hoursSource}}),x);
-  assert.equal(selmaCitySpaWorks(selma,closureHtml("Vi har öppnat igen."),date,stamp,
-    {closure:x.closure,sources:{hours:x.hoursSource}}),undefined);
+  for (const unverified of [closureHtml("Vi har öppnat igen."), closureHtml(undefined, undefined, "hidden"),
+    closureHtml(undefined, "https://www.example.org/"), closureHtml("Selma City Spa håller stängt från och med 15 maj 2027 till och med 1 februari 2027.")]) {
+    assert.deepEqual(selmaCitySpaWorks(selma,unverified,date,"2026-12-20T13:00:00Z",
+      {closure:x.closure,sources:{hours:x.hoursSource}}),x);
+    assert.equal(selmaCitySpaWorks(selma,unverified,"2027-05-16",stamp,
+      {closure:x.closure,sources:{hours:x.hoursSource}}),undefined);
+  }
 });
 test("Admission keeps separate weekday and weekend external fares and Sea Lodge group rates",async()=>{
   const grindaHtml='<div class="pricemenu--item-row"><span class="pricemenu-text">Bastu / Sauna Källviken</span> 800 kr</div>'+
@@ -68,4 +73,22 @@ test("Admission keeps separate weekday and weekend external fares and Sea Lodge 
   assert.deepEqual(f[0].sections[0].admission[0].prices,["Bastu / Sauna Sea Lodge 1 tim / hour 1-4 pers 500 kr","Grupp / Group 1000 kr"]);
   assert.deepEqual(f[1].sections[0].admission.map(x=>x.prices[0]),["445 sek Extern gäst","645 sek Extern gäst"]);
   assert.ok(f[1].sections[0].admission.every(x=>x.prices.length===2&&x.prices.every(line=>!line.includes("Hotellgäst"))));
+});
+
+test("A partial Sea Lodge price page retains both rates and the old stamp while Villa Foresta refreshes", async () => {
+  const villa = venues.find(v=>v.id==="villa-foresta-acqua-di-foresta");
+  const fresh = () => [grinda,villa].map(v=>({name:v.name,sections:[{id:v.id}]}));
+  const html = '<div class="pricemenu--item-row"><span class="pricemenu-text">Bastu / Sauna Sea Lodge 1 tim / hour 1-4 pers</span> 500 kr</div>';
+  const group = '<div class="pricemenu--item-row"><span class="pricemenu-text">Grupp / Group</span> 1000 kr</div>';
+  const villaHtml = price => '<main><a href="https://boka.villaforesta.se/">Boka dagspa från '+price+' kr</a></main>';
+  const old = fresh(), now = fresh();
+  await refreshAdmission(old,admission,new Map(),async url => url.includes("grinda.se") ? html + group : villaHtml(495),safe,stamp,date);
+  const retained = old[0].sections[0].admission;
+  assert.equal(retained[0].prices.length,2);
+  const nextStamp = "2026-12-20T13:00:00Z";
+  await refreshAdmission(now,admission,new Map(old.map(f=>[f.sections[0].id,f.sections[0]])),
+    async url => url.includes("grinda.se") ? html : villaHtml(545),safe,nextStamp,date);
+  assert.deepEqual(now[0].sections[0].admission,retained);
+  assert.equal(now[1].sections[0].admission[0].checkedAt,nextStamp);
+  assert.deepEqual(now[1].sections[0].admission[0].prices,["Boka dagspa från 545 kr"]);
 });
