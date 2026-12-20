@@ -1,6 +1,7 @@
 import { linkedMetropoolenPoster, metropoolenPosterExceptions, verifyMetropoolenPoster } from "./metropoolen-christmas-poster.mjs";
 import { filbornaMultibasinGroups, filbornaMultibasinLabels, filbornaService } from "./filborna-multibasin-se.mjs";
 import { ludvikaChristmas, ludvikaCompetitionDay } from "./ludvika-holiday-hours.mjs";
+import { stromsundHolidayStatus } from "./stromsund-holiday-status.mjs";
 import { vanningenChristmas, vanningenChristmasTable, vanningenTeachingChristmas } from "./vanningen-christmas.mjs";
 import { ulricehamnChristmas, ulricehamnWinterEvent } from "./ulricehamn-christmas.mjs";
 import { lysekilPublicSauna, ulricehamnPublicSauna, sibbarpsPublicSauna } from "./swedish-public-kallbad.mjs";
@@ -9526,7 +9527,7 @@ function bjursasSchoolHolidayHours(venue, html, today, hours) {
   return { exceptions, notices: [] };
 }
 
-function parseStromsundIndoor($, venue, source, today) {
+function parseStromsundIndoor($, venue, source, today, _companion, prior) {
   const title = heading($, "^öppettider allmänna badet i " + venue.district + "$");
   const rows = lines($, title.nextUntil("h2").filter("p,ul"));
   const terms = rows.find(row => row.includes("reservation för ändringar") && row.includes("–"));
@@ -9563,8 +9564,11 @@ function parseStromsundIndoor($, venue, source, today) {
     notices.push({ from, to, text, url: source.url });
   };
 
+  const current = heading($, "^aktuellt just nu").closest(".sv-text-portlet");
+  const reviewed = stromsundHolidayStatus($, current, venue, source, today, prior, hours);
   const holidayList = heading($, "^följande tider är simhallarna stängda").nextUntil("h2").filter("ul");
   for (const row of lines($, holidayList)) {
+    if (reviewed.shared && /^(?:julstängt|trettondag jul)/iu.test(row)) continue;
     const currentYear = Number((/oktober|december/iu.test(row) ? dates[0][0] : dates.at(-1)[1]).slice(0, 4));
     const full = [...row.matchAll(/\b\d{1,2}\s+\p{L}+(?:\s+20\d{2})?/gu)].map(match => match[0]);
     if (/skärtorsdag/iu.test(row) && full.length === 1) {
@@ -9580,7 +9584,6 @@ function parseStromsundIndoor($, venue, source, today) {
     addClosure(addDays(dates[0][1], 1), addDays(dates[1][0], -1), "Terminsuppehåll för allmänbad");
   }
 
-  const current = heading($, "^aktuellt just nu").closest(".sv-text-portlet");
   for (const row of lines($, current.find("li"))) {
     if (!row.includes("Allmänna badet i " + venue.district) || !/\bstängt\b/iu.test(row)) continue;
     const mentions = row.matchAll(/\b(lördag|söndag|måndag|tisdag|onsdag|torsdag|fredag)\s+(\d{1,2}\s+\p{L}+(?:\s+20\d{2})?)/giu);
@@ -9596,7 +9599,8 @@ function parseStromsundIndoor($, venue, source, today) {
     /^(?:gratis bad|fri entré) i alla simhallar[.!]?$/iu.test(text));
   const visitNotes = lines($, rules.filter("ul,p")).filter(text =>
     /^max \d+ personer får bada samtidigt/iu.test(text) || /barn under \d+ år.*ansvarig vuxen/iu.test(text));
-  return { hours, exceptions, notices, visit: { notes: [admission, ...visitNotes].filter(Boolean), links: [] } };
+  return { hours, exceptions: [...exceptions, ...reviewed.exceptions], notices: [...notices, ...reviewed.notices],
+    visit: { notes: [admission, ...visitNotes].filter(Boolean), links: [] } };
 }
 
 const stromsundBookingUrl = "https://www.stromsund.se/1666.html";
