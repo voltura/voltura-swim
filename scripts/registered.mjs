@@ -3652,15 +3652,53 @@ function parseOskarshamnSwim($, _venue, source, today) {
   return { hours, exceptions, notices };
 }
 
-function parseGallivareSwim($, venue, source, today, _supportingPage, prior) {
+function parseGallivareSwim($, venue, source, today, supportingPage, prior) {
   const normalizeTimes = text => text.replace(/(\d),(\d{2})/gu, "$1:$2");
   if (venue.id === "hakkas-simhall") {
-    const block = $("#h-Hakkassimhall").closest(".sv-text-portlet").nextAll(".sv-text-portlet");
-    const rows = lines($, block.find("p,li"));
-    const closed = rows.find(row => /^stängt tills\s*vidare/iu.test(row));
-    if (closed) return { closure: { text: closed, url: source.url } };
-    const week = parseWeek(rows.map(normalizeTimes));
-    return { hours: [makeGroup({ label: "Bad", kind: "swim" }, week, source)] };
+    const marker = $("main #h-Hakkassimhall").closest(".sv-text-portlet");
+    const block = marker.nextUntil(".sv-text-portlet:has(h2)", ".sv-text-portlet");
+    const reopenDate = "2026-12-18";
+    const retainedReopening = prior?.hours.some(group => group.kind === "swim" && group.source.url === source.url &&
+      group.validFrom === reopenDate) && !prior.closure;
+    const closed = lines($, block.find("p,li")).find(row => /^stängt tills\s*vidare/iu.test(row));
+    if (closed) {
+      const modified = $("meta[name='rek:moddate']").attr("content")?.match(/^\d{4}-\d{2}-\d{2}(?=T)/u)?.[0];
+      if (retainedReopening && (!modified || modified <= reopenDate || modified > today)) {
+        throw Error("Hakkas closure page is not newer than the verified reopening");
+      }
+      return { closure: { text: closed, url: source.url } };
+    }
+    const canonical = $("link[rel=canonical]").attr("href");
+    const hoursBlock = block.filter((_, node) => normal($(node).find("h3").text()) === "Öppettider");
+    if (marker.length !== 1 || hoursBlock.length !== 1 || !canonical || new URL(canonical, source.url).href !== source.url ||
+        normal($("main h1").text()) !== "Simhallar och badhus") throw Error("Unrecognized Hakkas municipal hours");
+    const reopenUrl = venue.hoursCalendarUrl;
+    const reopenTitle = "Hakkas badhus öppnar igen";
+    const noticeText = "Hakkas simhall öppnade igen den 18 december 2026.";
+    const note = { from: reopenDate, text: noticeText, url: reopenUrl };
+    const newsCanonical = supportingPage?.("link[rel=canonical]").attr("href");
+    const news = supportingPage ? lines(supportingPage, supportingPage("main p")) : [];
+    const confirmedReopening = newsCanonical && new URL(newsCanonical, reopenUrl).href === reopenUrl &&
+      normal(supportingPage("main h1").text()) === reopenTitle &&
+      supportingPage("meta[name='rek:pubdate']").attr("content")?.startsWith(reopenDate + "T") &&
+      news.includes("De tekniska problemen i Hakkas simhall är nu åtgärdade och hela simhallen öppnar igen.") &&
+      news.includes("Öppningen gäller från och med idag, den 18 december.") &&
+      supportingPage("main a[href]").toArray().some(a => new URL(supportingPage(a).attr("href"), reopenUrl).href === source.url);
+    if (today < reopenDate || (!confirmedReopening && !retainedReopening)) {
+      throw Error("Missing verified Hakkas reopening");
+    }
+    const rows = lines($, hoursBlock.find("p,li"));
+    const shared = rows.filter(row => /^Måndag och onsdag:/iu.test(row));
+    const friday = rows.filter(row => /^Fredag:/iu.test(row));
+    const validRow = /^[\p{L} ]+:\s*\d{1,2}[.:]\d{2}\s*[-–]\s*\d{1,2}[.:]\d{2}$/u;
+    if (rows.length !== 2 || shared.length !== 1 || friday.length !== 1 || !rows.every(row => validRow.test(row))) {
+      throw Error("Incomplete Hakkas public swim week");
+    }
+    const [monWed, fri] = [shared[0], friday[0]].map(row => clockRanges(normalizeTimes(row)));
+    const group = { ...makeGroup({ label: "Bad", kind: "swim" }, [monWed, [], monWed, [], fri, [], []], source), validFrom: reopenDate };
+    const exceptions = ["2026-12-25", "2027-01-01", "2027-01-06"].filter(day => day >= today)
+      .map(day => ({ from: day, to: day, kind: group.kind, label: group.label, unconfirmed: true }));
+    return { hours: [group], exceptions, notices: [note] };
   }
   const rows = lines($, $("#h-Oppettider").next("p")).map(normalizeTimes);
   const week = parseWeek(rows);
