@@ -28,7 +28,7 @@ export function gullringenReviewedOrdinary($, url) {
   if (heading.length !== 1 || url !== page || $("link[rel=canonical]").length !== 1 || $("link[rel=canonical]").attr("href") !== page ||
     $("h1,h2,h3").filter((_, x) => normal($(x).text()) === "Välkomna till Gullringens Simhall").length !== 1 ||
     !$("img[src]").toArray().some(x => $(x).attr("src") === gullringenHolidayImage) ||
-    !$("p").toArray().some(x => normal($(x).text()) === "Hemsidan uppdaterades 10 December 2026")) {
+    !$("p").toArray().some(x => normal($(x).text()) === "Hemsidan uppdaterades 15 December 2026")) {
     throw Error("Missing Gullringen reviewed ordinary edition");
   }
   return heading[0];

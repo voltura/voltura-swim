@@ -8647,7 +8647,10 @@ function balstaClosureNews(html, url, today, hours) {
   };
 }
 
-function parseNassjoHours($, _venue, source, today) {
+function parseNassjoHours($, _venue, source, today, _supportingPage, previous) {
+  const canonical = $("link[rel=canonical]").attr("href");
+  if (!canonical || new URL(canonical, source.url).href !== source.url ||
+    normal($("main h1").text()) !== "Simhallens öppettider") throw new Error("Unrecognized Nässjö pool hours page");
   const table = $("main table").filter((_, node) => /^Öppettider Simhallen$/iu.test(normal($(node).children("caption").text()))).first();
   const swimming = emptyWeek();
   const entry = emptyWeek();
@@ -8658,27 +8661,50 @@ function parseNassjoHours($, _venue, source, today) {
 
     const publicTimes = lines($, cells.eq(1));
     const intervals = clockRanges(publicTimes.join(" "));
-    if (intervals === null) continue;
+    if (cells.length !== 3 || intervals === null || swimming[day] !== null) {
+      throw new Error("Incomplete or duplicate Nässjö weekday: " + weekdays[day]);
+    }
     swimming[day] = publicTimes.flatMap(line => (clockRanges(line) ?? []).map(interval =>
       /\b18\s*\+/u.test(line) ? { ...interval, restricted: true, note: "18-årsgräns" } : interval));
 
     const cutoff = lines($, cells.eq(2)).join(" ").match(/(\d{1,2})[.:](\d{2})\s+Kassan stänger/iu);
-    const end = cutoff ? minutes(cutoff[1], cutoff[2]) : 1440;
+    const end = cutoff ? minutes(cutoff[1], cutoff[2]) : NaN;
+    if (intervals.length && (!Number.isFinite(end) || end > 1440 || !intervals.some(window => window.start < end && end <= window.end))) {
+      throw new Error("Missing or invalid Nässjö ordinary admission cutoff: " + weekdays[day]);
+    }
     entry[day] = swimming[day].map(window => ({ start: window.start, end: Math.min(end, window.end) }))
       .filter(window => window.start < window.end);
   }
+  if (swimming.includes(null)) throw new Error("Incomplete Nässjö ordinary swim week");
   const hours = [
     makeGroup({ label: "Simhall", kind: "swim" }, swimming, source),
     makeGroup({ label: "Insläpp", kind: "entry" }, entry, source),
   ];
   const exceptions = [];
+  const holidayDates = new Set();
   for (const line of lines($, heading($, "^Ändrade öppettider$").parent())) {
     const day = line.match(weekdayStart)?.[1].toLowerCase();
     const date = day && dateOf(line, today);
     if (!date || (new Date(date).getUTCDay() + 6) % 7 !== weekdays.indexOf(day)) continue;
 
     const intervals = clockRanges(line.replace(/\.$/u, ""));
-    for (const group of hours) addOverride(exceptions, group, date, intervals);
+    if (intervals === null || holidayDates.has(date)) throw new Error("Invalid Nässjö holiday date: " + date);
+    holidayDates.add(date);
+    addOverride(exceptions, hours[0], date, intervals);
+    // Holiday pool hours do not establish when the cashier last admits visitors.
+    if (intervals.length) exceptions.push({ from: date, to: date, label: hours[1].label, kind: "entry", unconfirmed: true });
+    else addOverride(exceptions, hours[1], date, []);
+  }
+  // This edition explicitly covers every date. A stale or incomplete 200 must
+  // not replace the last verified edition during the advertised period.
+  if (today >= "2026-12-20" && today <= "2027-01-09" &&
+    !Array.from({ length: 18 }, (_, i) => addDays("2026-12-23", i)).every(date => holidayDates.has(date))) {
+    throw new Error("Incomplete Nässjö 2026–27 holiday edition");
+  }
+  if (previous?.sources.hours.url === source.url && previous.exceptions.some(rule =>
+    rule.kind === "swim" && rule.label === hours[0].label && rule.from === rule.to &&
+    rule.from >= today && !holidayDates.has(rule.from))) {
+    throw new Error("Nässjö page dropped a previously published future swim date");
   }
   return { hours, exceptions };
 }

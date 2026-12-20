@@ -34,7 +34,7 @@ const { default: registry } = await import("../data/registered-venues.json", { w
 const { fetchGullringenOpening, gullringenReviewedOrdinary } = await import("../scripts/gullringen-holiday-edition.mjs");
 const g = registry.find(v => v.id === "gullringens-simhall");
 const current = `<link rel="canonical" href="${g.hoursUrl}"><h2>Välkomna till Gullringens Simhall</h2>` +
-  `<p>Hemsidan uppdaterades 10 December 2026</p><img src="${gullringenHolidayImage}">` +
+  `<p>Hemsidan uppdaterades 15 December 2026</p><img src="${gullringenHolidayImage}">` +
   "<div><p>Ordinarie Öppertider</p><p>Gå upp ur bassängen senast 30 minuter innan stängning</p>" +
   "<p>Månd 14,00 - 18:00 Vuxensim &amp; Crawl</p><p>18,00 - 19,00 Vattengympa</p>" +
   "<p>Tisd 08,00 - 11,00 Bad och motionssim</p><p>11,00 - 12,00 Vattengympa</p><p>12,00 - 20,00 Bad och motionssim</p>" +
@@ -46,7 +46,7 @@ test("Gullringen accepts the reviewed undated ordinary heading only after the ho
   assert.ok(gullringenReviewedOrdinary(load(current), g.hoursUrl));
   await assert.rejects(() => fetchGullringenOpening(g.hoursUrl, async (_url, mode) =>
     mode === "bytes" ? new Uint8Array(29_364) : current), /Unreviewed Gullringen holiday image/u);
-  assert.throws(() => parseRegistered(g, current.replace("10 December 2026", "10 December 2025"), undefined,
+  assert.throws(() => parseRegistered(g, current.replace("15 December 2026", "15 December 2025"), undefined,
     "2026-12-13", source.checkedAt), /reviewed ordinary edition/u);
   const parsed = parseRegistered(g, current, undefined, "2026-12-13", source.checkedAt).sections[0];
   const [ordinary] = parsed.hours;
