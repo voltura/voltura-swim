@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {hoursFor} from "../src/availability.ts";
+import {refreshAdmission} from "../scripts/admission.mjs";
+import admissionRules from "../data/admission-sources.json" with {type:"json"};
 import {parseRegistered} from "../scripts/registered.mjs";
 import venues from "../data/registered-venues.json" with {type:"json"};
 const venue=venues.find(v=>v.id==="landskrona-tillfalliga-simhall");
@@ -71,4 +73,20 @@ test("Landskrona reads scoped heading tables, retains the last verified January 
   assert.throws(()=>read(modPage().replace("<tr><td>Onsdag</td><td>19.00-20.30 (insläpp 18.45)</td></tr>",""),day,fresh),/Missing previously verified regular/u);
   assert.throws(()=>read(modPage().replace(holidayTitle,"Ny information"),day,old),/previously verified/u);
   assert.throws(()=>read(modPage().replace("landskrona.se/","example.com/"),day,old),/Unverified/u);
+});
+
+test("Landskrona’s new price table publishes only verified single-visit tariffs and preserves them on partial refresh", async () => {
+  const tariffs = [["Barn 0-2 år","Gratis"],["Barn 3-17 år","35 kr"],["Vuxen (18+)","55 kr"],["Familj*","150 kr"],["Skoltaxa","1 000 kr"]];
+  const page = rates => "<main>"+clockTable("Pris engångsbesök",["Kategori","Engångsentré"],rates)+
+    clockTable("Pris kort",["Korttyp","Pris"],[["Vuxen årskort","1800 kr"]])+"</main>";
+  const checkedAt = "2026-12-20T13:32:00Z";
+  const initial = [{ name: venue.name, sections: [{ id: venue.id }] }];
+  await refreshAdmission(initial,admissionRules,new Map(),async()=>page(tariffs),async(_label,fetch)=>fetch(),checkedAt,"2026-12-20");
+  const [last] = initial[0].sections;
+  assert.deepEqual(last.admission[0].prices,["Barn 0-2 år – Gratis","Barn 3-17 år – 35 kr","Vuxen (18+) – 55 kr","Familj* – 150 kr"]);
+  const refresh = [{ name: venue.name, sections: [{ id: venue.id }] }];
+  await refreshAdmission(refresh,admissionRules,new Map([[venue.id,last]]),async()=>page(tariffs.slice(1)),
+    async(_label,fetch)=>{try{return await fetch();}catch{return undefined;}}, "2026-12-21T12:00:00Z","2026-12-21");
+  assert.deepEqual(refresh[0].sections[0].admission,last.admission);
+  assert.equal(refresh[0].sections[0].admission[0].checkedAt,checkedAt);
 });

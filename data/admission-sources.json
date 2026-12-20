@@ -3617,8 +3617,11 @@
       "url": "https://www.landskrona.se/uppleva-och-gora/idrott-motion-och-friluftsliv/badhus-och-friluftsbad/tillfallig-simhall-2/priser-for-tillfalliga-simhallen/",
       "title": "Priser och badentré",
       "prices": true,
-      "caption": "Pris engångsbesök",
-      "priceRows": "^(?:Vuxen|Barn|Pensionär|Student)"
+      "heading": "Pris engångsbesök",
+      "rows": "tr",
+      "priceRows": "^(?:Barn (?:0-2|3-17) år|Vuxen \\(18\\+\\)|Familj\\*)",
+      "requiredPriceRows": 4,
+      "retainLastGoodOnFailure": true
     }
   ],
   "langbrohallen": [
