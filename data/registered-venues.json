@@ -9604,6 +9604,7 @@
   },
   {
     "id": "badet-vargarda",
+    "hoursCalendarUrl": "https://www.vargarda.se/fritid-natur-och-kultur/simhall---badet/oppettider-jul-och-nyar-2026-2027.html",
     "visitPages": [
       {
         "url": "https://nordicwellness.se/klubbar/gym-i-vargarda/vargarda-kungsgatan/",
@@ -9777,6 +9778,7 @@
   },
   {
     "id": "herrljunga-sportcenter",
+    "hoursCalendarUrl": "https://www.herrljunga.se/uppleva-och-gora/simma-och-trana/oppettider-jul--och-nyar",
     "poolTemperatures": {
       "url": "https://www.herrljunga.se/uppleva-och-gora/simma-och-trana/simhall-och-gym-oppettider-och-priser/simhallsfakta",
       "valueOnly": true,
@@ -23259,6 +23261,7 @@
   },
   {
     "id": "gimo-simhall",
+    "hoursCalendarUrl": "https://www.osthammar.se/nyheter/2026/oppettider-under-jul-och-nyar/",
     "amenitiesPages": [
       {
         "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/vara-simhallar/gimo-simhall/",
@@ -23383,6 +23386,7 @@
   },
   {
     "id": "osterbybruks-simhall",
+    "hoursCalendarUrl": "https://www.osthammar.se/nyheter/2026/oppettider-under-jul-och-nyar/",
     "amenitiesPages": [
       {
         "url": "https://www.osthammar.se/uppleva-och-gora/idrott-motion-och-friluftsliv/osterbybruks-simhall-fakta/",

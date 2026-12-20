@@ -14,6 +14,7 @@ import { kalixHoliday } from "./kalix-holiday-hours.mjs";
 import { sysslebacksHoliday } from "./sysslebacks-holiday.mjs";
 import { osterasChristmas } from "./osteras-christmas.mjs";
 import { malaWinterEdition, malaWinterStatusRequired } from "./mala-winter-edition.mjs";
+import { collectLateSwedishBabyCourse, lateSwedishHoliday } from "./swedish-late-holiday.mjs";
 import { vaggerydWinterEdition } from "./vaggeryd-winter-edition.mjs";
 import { weekdays, weekdayStart, months, bookingHidden, minutes, clockRanges, dateOf, lines, heading, addOverride, combineSwimWindows, weeklyCell, publicHolidays, emptyWeek, makeGroup, poolHoursWithin, fullClock, isoWeekStart, eslovClock } from "./swedish-timetable.mjs";
 import { parseSeason, parseSatraBrunnSwim, parseSpaDayHours, martenslundPensionerId, removeObsoleteMartenslundHours, parseMoraHotelSpa, parseHallstabergetSpa, parseStrawberrySpaHours, parseArlandaPool, parseElementsSundsvall, parseSanktJorgenPoolClub, parseVanaSpa, parseElementsGoteborg, parseHotelSkansenSpa, parseElementsUmea, parseElementsStockholm, parseRonnebyGardenSpa } from "./swedish-spa-season.mjs";
@@ -20505,6 +20506,15 @@ export function parseRegistered(venue, opening, facts, today, checkedAt, special
       : venue.format === "tanumHorisontHours"
         ? tanumHorisontHours(published, venue, source, today, supportingPage, specialHours)
         : parsers[venue.format](published, venue, source, today, supportingPage, previousSection));
+  if (timetable.hours?.length && !timetable.closure) {
+    const holiday = lateSwedishHoliday(venue, published, supportingPage, today, checkedAt, timetable.hours, previousSection);
+    if (holiday) {
+      timetable.hours = [...timetable.hours, ...holiday.extra];
+      timetable.exceptions = [...(timetable.exceptions ?? []), ...holiday.exceptions];
+      timetable.notices = [...(timetable.notices ?? []), ...holiday.notices];
+      timetable.hoursSource = holiday.source;
+    }
+  }
   if (venue.id === "ludvikabadet" && !missingOptionalHours) {
     const dated = ludvikaChristmas(published, source, today, timetable.hours, previousSection);
     timetable.exceptions = [...(timetable.exceptions ?? []), ...dated.exceptions];
@@ -21446,6 +21456,7 @@ export async function importRegistered(fetchOfficial, trySource, previous, stamp
         if (venue.id === "grand-hotel-nordic-spa" && venue.grandHotelDatedSpaPreview === true) {
           await collectGrandDaySpa(section, prior, today, stamp, fetchOfficial, trySource);
         }
+        await collectLateSwedishBabyCourse(venue.id, facility.sections[0], prior, stamp, fetchOfficial, trySource);
         if (venue.id === "sydpoolen") {
           await collectSydpoolenDetails(facility.sections[0], prior, venue.supplementalPoolsUrl, today, stamp, fetchOfficial, trySource);
         } else if (venue.id === "morbybadet") {
