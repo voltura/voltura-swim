@@ -5,7 +5,7 @@ import { addDays, hoursFor } from "../src/availability.ts";
 import venues from "../data/registered-venues.json" with { type: "json" };
 import { almhultNextWeek } from "../scripts/almhult-limepark.mjs";
 import { arvidsjaurHoliday } from "../scripts/arvidsjaur-holiday.mjs";
-import { parseRegistered } from "../scripts/registered.mjs";
+import { importRegistered, parseRegistered } from "../scripts/registered.mjs";
 
 const stamp = "2026-12-12T02:00:00Z";
 const today = "2026-12-12";
@@ -191,4 +191,77 @@ test("Haganäsbadet independently recovers the next holiday week from exact date
     await assert.rejects(almhultNextWeek(first, venue, url, day, failing, prior), /Could not reverify/u);
   }
   assert.equal(prior.sources.hours.checkedAt, stamp);
+});
+
+test("Haganäsbadet collects the new primary daily timetable including the current day", async () => {
+  const venue = venues.find(v => v.id === "haganasbadet");
+  const url = venue.hoursUrl, day = "2026-12-20", stamp = day + "T08:30:00Z";
+  const id = "12.72983aaa19bfbeb147016b50", parameter = "date12_72983aaa19bfbeb147016b50";
+  const codes = ["eb93e0c0-9a24-11ec-8c76-3cecef0e24c0", "3c394d90-a140-11ec-912d-3cecef5f2400",
+    "ebaa27e0-9a24-11ec-8c76-3cecef0e24c0", "eb24f250-9a24-11ec-8c76-3cecef0e24c0",
+    "eb5fd870-9a24-11ec-8c76-3cecef0e24c0", "eb88e440-9a24-11ec-8c76-3cecef0e24c0"];
+  const data = (date, inline = false) => ({
+    dateParameter: parameter, scheduleIds: codes, onlyShowOpen: null, route: "/", useNavigation: true, disableNext: false,
+    navigation: { next: { date: addDays(date, 1) } },
+    schedules: venue.groups.map(({ calendar, label }, index) => {
+      const hour = date === day && label === "Allmänt bad" ? 13
+        : date === "2026-12-22" && ["Lunchsim", "Multibassängen, 130 cm"].includes(label) ? 12 : 0;
+      return { dsid: codes[index], name: calendar, currentRule: {
+        date: inline ? date + "T14:07:22.143Z" : addDays(date, -1) + "T23:00:00.000Z",
+        openType: "time", opensFreeText: "", isOpen: Boolean(hour), isClosed: !hour,
+        opens: hour ? [hour + ".00"] : [], closes: hour ? [(hour + 1) + ".00"] : [],
+        openhours: hour ? [{ opens: date + "T" + (hour - 1) + ":00:00.000Z", closes: date + "T" + hour + ":00:00.000Z" }] : [],
+      } };
+    }),
+  });
+  const primary = '<link rel="canonical" href="' + url + '"><main><h1>Öppettider och våra bassänger</h1></main>' +
+    "<script>AppRegistry.registerInitialState('" + id + "'," + JSON.stringify(data(day, true)) + ");</script>";
+  const calls = [];
+  const fetcher = async (target, format, options) => {
+    const endpoint = new URL(target);
+    assert.equal(endpoint.origin + endpoint.pathname, url);
+    assert.equal(endpoint.searchParams.get("sv.target"), id);
+    assert.equal(endpoint.searchParams.get("sv." + id + ".route"), "/");
+    assert.equal(format, "json");
+    assert.equal(options.headers["X-Requested-With"], "XMLHttpRequest");
+    const date = endpoint.searchParams.get(parameter);
+    calls.push(date);
+    return data(date);
+  };
+  const collected = await almhultNextWeek(primary, venue, url, day, fetcher);
+  assert.deepEqual(calls, Array.from({ length: 8 }, (_, i) => addDays(day, i)));
+  const facility = parseRegistered(venue, collected, undefined, day, stamp);
+  const [section] = facility.sections;
+  assert.equal(section.exceptions.length, 48);
+  const lookup = (label, date) => hoursFor(section, section.hours.find(group => group.label === label), date);
+  assert.deepEqual(lookup("Allmänt bad", day), [{ start: 780, end: 840 }]);
+  assert.deepEqual(lookup("Lunchsim", "2026-12-22"), [{ start: 720, end: 780, note: "Endast en bana" }]);
+  assert.deepEqual(lookup("Multibassängen, 130 cm", "2026-12-22"),
+    [{ start: 720, end: 780, note: "Endast för vuxna", restricted: true }]);
+  assert.deepEqual(lookup("Allmänt bad", "2026-12-24"), []);
+  assert.equal(lookup("Allmänt bad", "2026-12-28"), null);
+
+  await assert.rejects(almhultNextWeek(primary.replace(url, venue.url), venue, url, day, fetcher), /Unrecognized Haganäsbadet/u);
+  const trySource = async (label, read) => {
+    if (label !== url && !label.startsWith(venue.name)) return;
+    try { return await read(); } catch { return undefined; }
+  };
+  for (const fail of ["partial", "offline"]) {
+    const importFetch = async (target, ...args) => {
+      if (target === url) return primary;
+      const date = new URL(target).searchParams.get(parameter);
+      if (!date) throw new Error("Offline");
+      const json = await fetcher(target, ...args);
+      if (date === "2026-12-22") {
+        if (fail === "offline") throw Error("HTTP 503");
+        json.schedules.pop();
+      }
+      return json;
+    };
+    const census = await importRegistered(importFetch, trySource, { facilities: [facility] }, day + "T09:30:00Z", day);
+    const [retained] = census.find(f => f.id === venue.id).sections;
+    assert.deepEqual(retained.hours, section.hours);
+    assert.deepEqual(retained.exceptions, section.exceptions);
+    assert.deepEqual(retained.sources.hours, section.sources.hours);
+  }
 });
